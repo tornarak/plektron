@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Layout>
+    <Page ID="corr_page_1-299" PHYSICAL_IMG_NR="1" WIDTH="4784" HEIGHT="6976">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4784" HEIGHT="6976">
+        <TextBlock ID="corr_1-299-5683_block" HPOS="844" VPOS="5683" WIDTH="1995" HEIGHT="75">
+          <Shape>
+            <Polygon POINTS="844 5683 2839 5683 2839 5758 844 5758"/>
+          </Shape>
+          <TextLine ID="corr_1-299-5683" BASELINE="844 5758 2839 5758" HPOS="844" VPOS="5683" WIDTH="1995" HEIGHT="75">
+            <Shape>
+              <Polygon POINTS="844 5683 2839 5683 2839 5758 844 5758"/>
+            </Shape>
+            <String CONTENT="4) Выражаетъ отказъ; равносильно русскому «не дамъ!»" HPOS="844" VPOS="5683" WIDTH="1995" HEIGHT="75"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
