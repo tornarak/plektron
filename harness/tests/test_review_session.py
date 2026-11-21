@@ -817,6 +817,23 @@ def test_a_decided_line_no_longer_stands(tmp_path):
     assert "data-sline" not in html and "0 standing as prose" in html
 
 
+def test_a_line_with_no_text_neither_stands_nor_crashes_the_index(tmp_path):
+    """A reader's note on a discarded line left `{"note": ""}` (1-063 l12), and
+    `standing` reading `text` bare took the whole review index down; the check
+    now names the entry as a defect."""
+    from harness.proposal_check import check
+    from harness.review import adjudicated, standing
+    _prose_stands(tmp_path, "2-046")
+    p = tmp_path / "review" / "2-046" / "proposal.json"
+    data = json.loads(p.read_text())
+    data["lines"]["2"] = {"note": ""}
+    p.write_text(json.dumps(data))
+    assert set(standing("2-046", tmp_path)) == {0}
+    assert adjudicated("2-046", tmp_path) is False
+    assert any(i["line"] == "2" and i["issue"] == "line has no text field"
+               and i["severity"] == "defect" for i in check(p, "2-046", tmp_path))
+
+
 def test_without_the_ruling_every_line_is_posted(tmp_path):
     _page(tmp_path, "2-046")
     html = render_queue_html("2-046", "mz/ocr", tmp_path)
