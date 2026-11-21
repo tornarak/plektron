@@ -103,6 +103,12 @@ finish.
   a native form (`ја́нр̌а-ка́lат`, `а́таl-та́н̀ӈыт`, 1-126 l29) as in Russian
   (`изъ-за`, `Орелъ-шаманъ`). Its `native` entry is the one hyphened form. The
   short hyphen is not the dash, so zoom a mark whose length is in question.
+- **A low quote is single or double, and the copies do not say which.** The
+  face sets both: `„…“` for a quotation in running prose (1-015 l7), and the
+  single `‚…‘` for one nested inside `«…»` (1-258 l3, 1-328 l12–13 and l27,
+  1-383 l22 twice). Readers keyed `„` for a printed `‚` on all four of those
+  pages, and dropped a closing `‘` before `»` once (1-328 l13). Zoom every low
+  quote and its close; 2× shows it: a double is two commas side by side.
 - `differ`, `alone`, or Russian whose sense does not hold (a wrong ending, a
   non-word, a Latin letter inside a Cyrillic word — `Tоже`, `ОГЛАВЛЕНIE`,
   `миөологическаго` for `миѳологическаго`): read it at the scan.
@@ -130,7 +136,8 @@ finish.
 - **The Chukchi stream of a Section I page is not read** (the editor,
   2026-11-16). It is a `DiscardZone`: the witness leaves its lines out
   (`discarded` counts them), `ocr zoom` refuses them, and `restore` keys them
-  empty. Write no key for them. A Chukchi row in `b_only` is the other copy's
+  empty. Write no entry for them, not even a note: an entry with no `text` is
+  a defect (1-063 l12). A Chukchi row in `b_only` is the other copy's
   reading of one; leave it. Every line outside the zone is read as on any
   page, native forms in it included.
 - **A parallel block that sets Chukchi beside Russian is keyed Russian column
