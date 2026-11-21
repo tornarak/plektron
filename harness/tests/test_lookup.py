@@ -23,6 +23,7 @@ from pathlib import Path
 import pytest
 from conftest import jesup_rules, write_project
 
+import harness.lookup as L
 from harness import marks
 from harness.detectors import native_corpus
 from harness.lookup import (
@@ -30,7 +31,6 @@ from harness.lookup import (
     _raise_case,
     bare,
     expand,
-    index,
     resolve,
     search,
 )
@@ -46,50 +46,24 @@ REPO = Path(__file__).resolve().parent.parent.parent
 PROJECT = REPO / "jesup" / "bogoras-chukchi"
 
 
-@pytest.fixture(scope="session", autouse=True)
-def _memoised_corpus_index():
-    """Build the real corpus index once for this module instead of 77 times.
+def index(*a, **k):
+    """`lookup.index` as the module holds it *at call time*, so the conftest's
+    session memo is reached. Importing the name would bind the unpatched one."""
+    return L.index(*a, **k)
 
-    `lookup.index` walks every keyed page — `detectors._restored_refs` parses all
-    664 to find them, then `native_corpus_context` parses them again — and it is
-    not cached, which `context.py:696` states outright. Every `resolve`, `search`
-    and `expand` call below rebuilt it: measured at **147.9 s** for this file
-    alone, 2.4 s on the cheapest test and 9.7 s on the dearest.
 
-    **Only the real corpus is memoised.** A tmp root is cheap and, more to the
-    point, a test that builds one and queries it twice must see its own store —
-    so anything that is not `PROJECT` goes straight through. The real corpus does
-    not change during a run, so one build is one answer.
-
-    This is the test half of the finding. The production half — the same walk,
-    per page, on every corpus-wide TEI pass — wants `idx=` threaded through the
-    per-page callers and is deliberately not done here: `README.md` holds that a
-    cache is a property of a server and the CLI reads a store once and exits.
-    """
-    import harness.lookup as L
-    real = L.index
-    memo: dict = {}
-
-    def index_(root=Path("."), *a, **k):
-        # Only the bare whole-corpus call is memoised. `TestLeaveOneOut` passes
-        # `exclude=`, and an index built for one exclusion is a different answer
-        # — returning the cached full one made two of those tests pass a set
-        # that still contained the ref they had just excluded.
-        if a or k or Path(root).resolve() != PROJECT:
-            return real(root, *a, **k)
-        if "v" not in memo:
-            memo["v"] = real(root, *a, **k)
-        return memo["v"]
-
-    L.index = index_
-    # This module imported `index` by name, so the bare `index(PROJECT)` calls in
-    # the tests below would otherwise reach past the patch to the original.
-    globals()["index"] = index_
-    try:
-        yield
-    finally:
-        L.index = real
-        globals()["index"] = real
+def test_every_corpus_caller_reaches_the_memo():
+    """**The guard on the conftest memo.** It once bypassed any keyword, and
+    `search` passes `tick=`, so every search rebuilt the index (~5 s) with nothing
+    failing. Counted as a difference, so whatever ran first in this worker is
+    irrelevant."""
+    from conftest import CORPUS_INDEX
+    L.index(PROJECT)
+    before = CORPUS_INDEX["builds"]
+    search(["kulu"], PROJECT)
+    resolve("Kulu'c^i", PROJECT)
+    expand("{Kulu'c^i}", PROJECT)
+    assert CORPUS_INDEX["builds"] == before
 
 
 def nfd(s: str) -> str:

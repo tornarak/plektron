@@ -72,6 +72,18 @@ WORKSPACE = PROJECT.parent
 os.chdir(PROJECT)
 
 
+@pytest.hookimpl(optionalhook=True)
+def pytest_xdist_setupnodes(config, specs):
+    """Start each xdist worker where the run was invoked, not in `PROJECT`.
+
+    A worker resolves its arguments against the directory it starts in. The
+    controller has already taken the `chdir` above, so `harness/tests` meant
+    `PROJECT/harness/tests` and the run collected nothing. Each worker takes the
+    `chdir` itself when it imports this file.
+    """
+    os.chdir(config.invocation_params.dir)
+
+
 #: The Jesup workspace's keying rules, which every fixture text is keyed against:
 #: a fixture is a page of *The Chukchee* unless it says otherwise, and a text with
 #: no rules written down is refused by `keying.rules`, rightly.
@@ -123,6 +135,52 @@ def jesup_rules():
     handed rules rather than a root."""
     from harness import keying
     return keying.rules(Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi")
+
+
+#: Whole-corpus `lookup.index` builds over `PROJECT` this session. The guard in
+#: `test_lookup.py` reads the difference across a call, never the absolute count.
+CORPUS_INDEX = {"builds": 0}
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _memoised_corpus_index():
+    """Build the real corpus's index once a session, not once per caller.
+
+    A build walks every keyed page and costs ~5 s; `lookup`, `alphabet` and every
+    other live-corpus test rebuilt it per call. The corpus does not change during
+    a run, so one build is one answer.
+
+    **Only a bare call over `PROJECT` is memoised.** `tick` is ignored, being a
+    progress callback with no effect on the result. A bypass on any keyword let
+    `search`'s `tick=` miss the memo silently; `test_lookup.py` now guards that.
+    An explicit `exclude`, even `None` or `[]`, is built fresh: a leave-one-out
+    answer is a different answer, and `TestLeaveOneOut` compares
+    `exclude=None` with a bare call, which a shared memo would make one witness.
+    A tmp root always goes straight through.
+    """
+    import harness.lookup as L
+    real = L.index
+    memo: dict = {}
+
+    def build(root, *a, **k):
+        # Counted here, at the real call, so a call that bypasses the memo is
+        # counted too. Counting inside the memo branch made the guard vacuous.
+        if Path(root).resolve() == PROJECT:
+            CORPUS_INDEX["builds"] += 1
+        return real(root, *a, **k)
+
+    def index_(root=Path("."), *a, **k):
+        if a or "exclude" in k or Path(root).resolve() != PROJECT:
+            return build(root, *a, **k)
+        if "v" not in memo:
+            memo["v"] = build(root)
+        return memo["v"]
+
+    L.index = index_
+    try:
+        yield
+    finally:
+        L.index = real
 
 
 @pytest.fixture(autouse=True)
