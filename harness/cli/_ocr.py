@@ -75,6 +75,7 @@ from ..review import (
     DEFAULT_FONT,
     DEFAULT_FONT_SIZE,
     corrections,
+    doubt_items,
     group_spans,
     page_context,
     page_spans,
@@ -459,7 +460,7 @@ def register(cli):
     # *is*, and a flag asking for it was only ever distinguishing it from the diff
     # that has now left. `zones edit` and `lines edit` never had one.
     p = _store(add("review", pageable=False,
-               constraints=(exclusive("issues", "html"),),
+               constraints=(exclusive("issues", "html", "doubts"),),
                help="adjudicate reading proposals in the browser, one or more "
                     "pages in one session — serves on 127.0.0.1 and accepts "
                     "saves into review/PP-NNN/decision.json"))
@@ -484,8 +485,16 @@ def register(cli):
                          "the reading is pre-filled and most will not need it "
                          "changed. It **patches** adjudicated pages: a ref with no "
                          "decision is refused, since the unlisted lines would be "
-                         "written as though somebody had read them. Saves whole or "
+                         "written as though somebody had read them — except under "
+                         "a text's `prose_stands`, where it writes a partial "
+                         "decision that the page review completes. Saves whole or "
                          "not at all")
+    opt(p, "--doubts", is_flag=True,
+                    help="serve the --issues document built from the named pages' "
+                         "`doubt` lines, one cross-page pass before the page-at-"
+                         "a-time go-over. On a page with no decision yet the save "
+                         "is partial, which keeps the page in the queue and off "
+                         "`restore` until it has been reviewed whole")
     opt(p, "--port", type=int, default=8731, help="this editor's door onto the shared server")
     # **Type, for the two rendered modes.** A review is an hour of comparing a crop
     # against an entry box, so the face those are set in is an ergonomic
@@ -1369,24 +1378,37 @@ def run_blot(a) -> int:
 
 
 def _pending_review(root: Path) -> list[str]:
-    """Pages holding a proposal and no decision — the adjudication queue.
+    """Pages holding a proposal and no decision — the adjudication queue —
+    and pages whose decision is a doubt pass's alone (`review.is_partial`).
 
     Not a farm and not a store: `review/` is authored working state, so an empty
     answer here is a true statement (nothing is waiting) rather than a tree
     nobody built.
     """
     from ..paths import decisions_path, page_refs_under, proposal_path
+    from ..review import is_partial
     return [r for r in page_refs_under(root)
             if proposal_path(r, root).exists()
-            and not decisions_path(r, root).exists()]
+            and (not decisions_path(r, root).exists() or is_partial(r, root))]
 
 
 def run_review(a) -> int:
+    from ..layout import prose_stands
     from ..web import Sessions
     from ..web import serve as web
 
     items = None
-    if getattr(a, "issues", None):
+    if getattr(a, "doubts", False):
+        # The list is computed rather than written, out of the pages' own
+        # proposals: the refs name the batch, and its doubt lines are the issues.
+        refs = page_refs(a) or _pending_review(a.root)
+        items = doubt_items(refs, a.root)
+        if not items:
+            print(f"no doubt lines on {' '.join(refs)}: nothing for a doubt pass. "
+                  f"Review the pages whole: `harness ocr review {' '.join(refs)}`.",
+                  file=sys.stderr)
+            return 0
+    elif getattr(a, "issues", None):
         # `page_refs` already refused refs alongside `--issues` — it is the fourth
         # way of naming a work-list and is held apart from the other three there,
         # so there is nothing to re-check here.
@@ -1400,12 +1422,16 @@ def run_review(a) -> int:
         except ValueError as e:
             print(f"ERROR: {e}", file=sys.stderr)
             return 2
+    if items:
         # **Every ref must already be adjudicated, and it is said here rather than
         # discovered at the save.** A reviewer who has filled in fourteen fields
         # should not be told at that point that one of the pages was never a legal
         # target; the invocation is where a fact about the invocation belongs.
-        bad = [r for r in dict.fromkeys(i["ref"] for i in items)
-               if not decisions_path(r, a.root).exists()]
+        # Under `prose_stands` an unadjudicated page is a legal target: the save is
+        # a partial decision (`review.is_partial`).
+        bad = [] if prose_stands(a.root) else [
+            r for r in dict.fromkeys(i["ref"] for i in items)
+            if not decisions_path(r, a.root).exists()]
         if bad:
             print("ERROR: no decision.json for " + ", ".join(bad)
                   + " — an issue list patches an adjudicated page and cannot make "
@@ -1470,6 +1496,10 @@ def run_review(a) -> int:
                       f"{web.url_for('review', path='/issues', port=a.port)}   "
                       "(Save all, then ctrl-c)"]
             banner += [f"  {i['ref']}:{i['index']}  {i['issue']}" for i in items]
+            if getattr(a, "doubts", False):
+                whole = page_refs(a) or _pending_review(a.root)
+                banner += ["then the page go-over: harness ocr review "
+                           + " ".join(whole)]
             # `open_at`, not the editor's registered `home`: this session's
             # document is the worklist, and opening the page-at-a-time queue
             # instead lands the reviewer on the one view that does not contain

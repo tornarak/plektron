@@ -33,9 +33,21 @@ the last look a Russian line gets. Per page:
   is in a `doubt`. Readers in one batch do not see each other's forms, so this is
   the only place two spellings meet before the editor's queue.
 
-Then one review server for the batch (`ocr review …`), and `ocr restore … --commit`
-once the editor has saved. **Restore before dispatching the next batch**: the
-next lookup sees only restored pages.
+Then the editor reviews the batch **in two passes, doubts first** (the editor,
+2026-11-21):
+
+1. `ocr review --doubts REF …` — every `doubt` line of the batch on one
+   document, each under the reader's note, each needing a ruling. A doubt read
+   mid-page is one the editor has to carry through everything else on it; here
+   it is the only question on screen. The save is a *partial* decision.
+2. `ocr review REF …` — each page whole, in its natural flow, with the doubt
+   rulings shown as decided. This save completes the decision.
+
+**Never hand over one pass without the other**, and say in the hand-off which
+one is open. A page with only its doubt pass saved stays in the queue and
+`restore` refuses it. Then `ocr restore … --commit` once the editor has saved
+the second pass. **Restore before dispatching the next batch**: the next lookup
+sees only restored pages.
 
 ## What the editor does with it
 

@@ -1,0 +1,39 @@
+{#- What a line's native forms are, against the ratified corpus and the other text.
+    One macro for both review documents, the page at a time and the issue list,
+    because the issue list grew without it and showed a reviewer who reads no
+    Russian a line with nothing saying which of its words were the question
+    (the editor, 2026-11-21). A copy in each template is how they drifted. -#}
+
+{% macro native_tags(ln, stands_on) -%}
+{%- if ln.typed %}<span class='nb nb-corpus'>CORPUS</span>{% endif %}
+{%- if ln.glyphs and stands_on and ln.native_status %}<span class=badge>NATIVE</span>
+{#- Each form against the ratified corpus, other pages only (`review._native_status`):
+    seen is a spelling another page ratified; ≠ is one that nearly matches a ratified
+    spelling, which is where to look on the scan; parts is a compound new whole whose
+    every hyphened part another page ratified, each part's spelling named (≠ after
+    one that differs from this form's); new is none of these. #}
+{%- for s in ln.native_status %}<span class="ns ns-{{ s.status }}" title="
+{%- if s.status == 'seen' %}ratified on {{ s.pages }} other page{{ 's' if s.pages != 1 }}
+{%- elif s.status == 'near' %}not a ratified spelling; ratified: {{ s.near }}
+{%- elif s.status == 'parts' %}not ratified whole; each part is ratified elsewhere: {{ s.parts }}. Check each part at the scan: two ratified parts do not ratify the compound
+{%- else %}no other page has ratified this form or one like it{% endif %}">
+<span class=t1glyphs>{{ s.form }}</span>
+{%- if s.status == 'seen' %} ✓{{ s.pages }}{% elif s.status == 'near' %} ≠ {{ s.near }}{% elif s.status == 'parts' %} ⊕ {{ s.parts }}{% else %} new{% endif %}</span>
+{#- Its counterpart in the other text by this author (`review._counterparts`): = a
+    spelling the table derives is ratified there; ≈ the letters agree but a mark,
+    a vowel or an ending does not, which is where to look on the scan. A witness
+    against a misreading, never a source; one the reader was shown is no check. #}
+{%- if s.cp %}<span class="cpx cpx-{{ s.cp }}{{ ' cpx-seen' if s.cp_seen }}" title="{{ s.cp_line }} ({{ s.cp_pages }} p.{{ ', part of a compound' if s.cp_part }}{{ '; the reader was shown this before keying, so agreement is not a check' if s.cp_seen }})">
+{{- '=' if s.cp == 'exact' else '≈' }} {{ s.cp_form }}{{ ' · reader saw it' if s.cp_seen }}</span>{% endif %} {% endfor %}· {% endif %}
+{%- if ln.glyphs and stands_on and not ln.native_status %}<span class=badge>RULE</span><span class=t1glyphs>{{ ln.glyphs }}</span> · {% endif %}
+{%- if ln.glyphs and not stands_on %}<span class=badge>TIER 1</span><span class=t1glyphs>{{ ln.glyphs }}</span> · {% endif %}
+{%- endmacro %}
+
+{% macro cp_lines(ln) -%}
+{#- The other text's line for each counterpart, so a disagreement is judged with
+    both books' sentences in view. #}
+{%- for s in ln.native_status if s.cp or s.cp_gloss %}<div class=cpctx><span class=t1glyphs>{{ s.form }}</span>
+{%- if s.cp %} ↔ <i>{{ s.cp_form }}</i> — {{ s.cp_line }}{% endif %}
+{#- The editor's gloss of a short element the form holds (config/counterpart.json `elements`). #}
+{%- if s.cp_gloss %} · editor's gloss: {{ s.cp_gloss }}{% endif %}</div>{% endfor %}
+{%- endmacro %}

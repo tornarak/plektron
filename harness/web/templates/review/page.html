@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "review/_native.html" import native_tags, cp_lines %}
 {% block title %}review {{ ref }}{% endblock %}
 
 {% block styles %}
@@ -84,28 +85,7 @@ line is English.</div>{% endif %}
 {% for ln in lines %}
 <div class="{{ ln.cls }}" id="l{{ ln.idx }}"{% if ln.glyphs %} data-t1=1{% endif %}>
 <div class=tags>
-{%- if ln.typed %}<span class='nb nb-corpus'>CORPUS</span>{% endif %}
-{%- if ln.glyphs and stands_on and ln.native_status %}<span class=badge>NATIVE</span>
-{#- Each form against the ratified corpus, other pages only (`review._native_status`):
-    seen is a spelling another page ratified; ≠ is one that nearly matches a ratified
-    spelling, which is where to look on the scan; parts is a compound new whole whose
-    every hyphened part another page ratified, each part's spelling named (≠ after
-    one that differs from this form's); new is none of these. #}
-{%- for s in ln.native_status %}<span class="ns ns-{{ s.status }}" title="
-{%- if s.status == 'seen' %}ratified on {{ s.pages }} other page{{ 's' if s.pages != 1 }}
-{%- elif s.status == 'near' %}not a ratified spelling; ratified: {{ s.near }}
-{%- elif s.status == 'parts' %}not ratified whole; each part is ratified elsewhere: {{ s.parts }}. Check each part at the scan: two ratified parts do not ratify the compound
-{%- else %}no other page has ratified this form or one like it{% endif %}">
-<span class=t1glyphs>{{ s.form }}</span>
-{%- if s.status == 'seen' %} ✓{{ s.pages }}{% elif s.status == 'near' %} ≠ {{ s.near }}{% elif s.status == 'parts' %} ⊕ {{ s.parts }}{% else %} new{% endif %}</span>
-{#- Its counterpart in the other text by this author (`review._counterparts`): = a
-    spelling the table derives is ratified there; ≈ the letters agree but a mark,
-    a vowel or an ending does not, which is where to look on the scan. A witness
-    against a misreading, never a source; one the reader was shown is no check. #}
-{%- if s.cp %}<span class="cpx cpx-{{ s.cp }}{{ ' cpx-seen' if s.cp_seen }}" title="{{ s.cp_line }} ({{ s.cp_pages }} p.{{ ', part of a compound' if s.cp_part }}{{ '; the reader was shown this before keying, so agreement is not a check' if s.cp_seen }})">
-{{- '=' if s.cp == 'exact' else '≈' }} {{ s.cp_form }}{{ ' · reader saw it' if s.cp_seen }}</span>{% endif %} {% endfor %}· {% endif %}
-{%- if ln.glyphs and stands_on and not ln.native_status %}<span class=badge>RULE</span><span class=t1glyphs>{{ ln.glyphs }}</span> · {% endif %}
-{%- if ln.glyphs and not stands_on %}<span class=badge>TIER 1</span><span class=t1glyphs>{{ ln.glyphs }}</span> · {% endif %}
+{{- native_tags(ln, stands_on) }}
 {%- if ln.stands %}<button type=button class=ovr data-line="{{ ln.idx }}"
   title="make this line yours to decide: it is then saved as your ruling">overrule</button> stands as prose · {% endif %}
 line {{ ln.idx }} · {{ ln.line_id }}
@@ -114,12 +94,7 @@ line {{ ln.idx }} · {{ ln.line_id }}
 {%- if not ln.agree %} · differs from catmus{% endif %}
 <span class=editflag id="ef{{ ln.idx }}"
   style="display:{{ 'inline' if ln.edited else 'none' }}"> · <b>edited</b></span></div>
-{#- The other text's line for each counterpart, so a disagreement is judged with
-    both books' sentences in view. #}
-{%- for s in ln.native_status if s.cp or s.cp_gloss %}<div class=cpctx><span class=t1glyphs>{{ s.form }}</span>
-{%- if s.cp %} ↔ <i>{{ s.cp_form }}</i> — {{ s.cp_line }}{% endif %}
-{#- The editor's gloss of a short element the form holds (config/counterpart.json `elements`). #}
-{%- if s.cp_gloss %} · editor's gloss: {{ s.cp_gloss }}{% endif %}</div>{% endfor %}
+{{- cp_lines(ln) }}
 {# The crop is an `<img>` off disk, not a base64 background. `loading=lazy` so a
    400-line page does not fetch every crop before showing anything, and the
    dimensions are attributes so the box reserves its height before the image

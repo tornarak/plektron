@@ -21,7 +21,9 @@ back to `--root .` (1-058–062).
 3. `uv run harness ocr reconcile 1-026 …` says which came back.
 4. Check what came back, before the editor sees it (SKILL.md, "Checking a
    batch").
-5. `uv run harness ocr review 1-026 …`, one server for the batch, then
+5. `uv run harness ocr review --doubts 1-026 …`, the batch's doubt lines on one
+   document; once the editor has saved it, `uv run harness ocr review 1-026 …`,
+   each page whole (SKILL.md, "Checking a batch" says why in that order). Then
    `ocr restore … --commit`. **Restore a batch before dispatching the next**:
    a restored page's forms are what the next batch's lookup sees.
 
