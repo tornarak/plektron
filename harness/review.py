@@ -322,7 +322,8 @@ def load_decisions(ref: str, root: Path = Path(".")) -> dict[int, dict]:
 
 
 def save_decisions(ref: str, lines: dict, root: Path = Path("."),
-                   stamp: str | None = None, withdraw: bool = False) -> dict:
+                   stamp: str | None = None, withdraw: bool = False,
+                   partial: bool = False) -> dict:
     """Write adjudicated lines, recording for each whether it differs from the proposal.
 
     **An empty `lines` replaces the page's whole adjudication with nothing**, and
@@ -364,6 +365,11 @@ def save_decisions(ref: str, lines: dict, root: Path = Path("."),
     `1-073`'s fields with `1-151`'s text, and one keystroke autosaved all 47 lines.
     `.prev` happened to still hold the real pass. A third save would have taken it.
 
+    `partial` marks the file as a doubt pass's (`is_partial`), and only
+    `patch_decisions` passes it. Every other save writes the page whole, and so
+    clears it: the page-at-a-time review posting its lines is the go-over the
+    mark was waiting for.
+
     `changed` is returned so the page can show it, because that incident was invisible
     at every layer that could have caught it — well-formed payload, real transcription,
     plausible counts. A save reporting 38 changed lines after one keystroke is the one
@@ -404,6 +410,7 @@ def save_decisions(ref: str, lines: dict, root: Path = Path("."),
            # adjudicated, and an absolute path names a machine rather than a file.
            "proposal": proposal_path(ref).as_posix(),
            "saved_at": stamp,
+           **({"partial": True} if partial else {}),
            "lines": out}
     p = decisions_path(ref, root)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -596,11 +603,32 @@ def adjudicated(ref: str, root: Path = Path(".")) -> bool:
     already-reviewed line — is not finished: the picker skipped 1-029 with its
     new doubt unseen. The test is the two files' mtimes, which a checkout can
     disturb; the cost of that is a page offered again, never a write.
+
+    A **partial** decision (`is_partial`) is not finished either: it holds only
+    the lines a cross-page doubt pass ruled on, and the page-at-a-time go-over is
+    still owed.
     """
     dec, prop = decisions_path(ref, root), proposal_path(ref, root)
     if dec.exists():
+        if is_partial(ref, root):
+            return False
         return not prop.exists() or dec.stat().st_mtime >= prop.stat().st_mtime
     return prop.exists() and len(standing(ref, root)) == len(load_proposal(ref, root))
+
+
+def is_partial(ref: str, root: Path = Path(".")) -> bool:
+    """Whether this page's `decision.json` holds only a doubt pass's lines.
+
+    Written by `patch_decisions` when an issue list rules on a page that had no
+    decision yet, which only a `prose_stands` text allows, and cleared by the
+    page's own whole save. **Stored, not derived**, because it records which act
+    wrote the file — a page whose every queued line happened to be a doubt is
+    still a page nobody has looked at whole.
+    """
+    p = decisions_path(ref, root)
+    if not p.exists():
+        return False
+    return bool(json.loads(p.read_text(encoding="utf-8")).get("partial"))
 
 
 def restore_skip(ref: str, root: Path = Path("."), force: bool = False) -> str:
@@ -628,6 +656,8 @@ def restore_skip(ref: str, root: Path = Path("."), force: bool = False) -> str:
     not an adjudication, and re-authoring one does not license a write.
     """
     dec = decisions_path(ref, root)
+    if is_partial(ref, root):
+        return "only the doubt pass is saved; the page review is still owed"
     # Under `prose_stands` the proposal is a licence for the lines that stand, so
     # a page whose every line stands needs no decision.json, and its proposal's
     # mtime is the act the sweep compares against.
@@ -699,6 +729,8 @@ def restore(ref: str, root: Path, store: str,
         every page in `gt/ocr/` holds text, so this is now the guard that separates
         a deliberate `revision` from an accidental overwrite — `force` is how a
         caller says which it meant, and it is required for every revision.
+      * the decision is a doubt pass's alone (`is_partial`): the page was never
+        looked at whole, whatever its lines happen to cover.
       * any line lacks a decision. A partial restore yields ground truth with
         invisible holes, which is worse than no ground truth. Under a text's
         `prose_stands` ruling a plain prose line needs none (`standing`), and
@@ -711,6 +743,11 @@ def restore(ref: str, root: Path, store: str,
         A restore is the last point at which that is still cheap to fix.
     """
     ref = norm_ref(ref)
+    if is_partial(ref, root):
+        raise ValueError(
+            f"{ref}: decision.json holds only the doubt pass's lines — the page "
+            f"has not been reviewed whole. Go over it first: "
+            f"`harness ocr review {ref}`.")
     dec = load_decisions(ref, root)
     # Prose that stands on the reading fills what the human left undecided, and
     # nothing they decided: their record is laid over it, never under.
@@ -1388,6 +1425,16 @@ def summary(spans: list[dict], n_lines: int) -> dict:
 # accepted-unread. That is `docs/decisions.md`'s "an empty list meant delete
 # everything" in a new costume — the payload says a little and the write would
 # mean a lot.
+#
+# **Except under `prose_stands`, where it runs first.** There a decision holds
+# only the lines a human ruled on and never the prose, so a file of just the
+# listed lines claims nothing about the unlisted ones. It is written `partial`
+# (`is_partial`), which keeps the page open in the page-at-a-time queue and
+# keeps `restore` off it until that go-over posts it whole. That order is the
+# *Materials*' standing procedure: the doubts across a batch first, each with
+# its own question, then each page in its natural flow (the editor,
+# 2026-11-21) — a doubt indexed into the middle of a page is one the reviewer
+# has to carry in memory while reading everything else.
 # ---------------------------------------------------------------------------
 
 ISSUE = re.compile(r"^(?P<ref>\d+-\d+)\s*:\s*(?P<index>\d+)\s+(?P<issue>\S.*)$")
@@ -1452,8 +1499,9 @@ def issues_context(items: list[dict], root: Path,
     """
     from PIL import Image
 
+    from .layout import prose_stands
     from .lines import write_line_crops
-
+    stands_on = bool(prose_stands(root))
     blocks, missing = [], []
     cache: dict[str, tuple] = {}
     for it in items:
@@ -1463,9 +1511,14 @@ def issues_context(items: list[dict], root: Path,
                     for r in write_line_crops(ref, crops_dir(ref, root),
                                               root, store)}
             order = sorted(recs, key=lambda i: recs[i]["y_rank"])
-            cache[ref] = (recs, order, load_proposal(ref, root),
-                          load_decisions(ref, root))
-        recs, order, prop, saved = cache[ref]
+            prop_ = load_proposal(ref, root)
+            # The page review's account of each native form (`page_context`),
+            # so a flagged line says which of its words are the question and how
+            # each stands against the ratified corpus.
+            cache[ref] = (recs, order, prop_, load_decisions(ref, root),
+                          _native_status(ref, prop_, root) if stands_on else {},
+                          ocr_source(alto_for_lines(ref, root, store), store))
+        recs, order, prop, saved, nstat, source = cache[ref]
         idx = it["index"]
         if idx not in recs:
             missing.append(f"{ref}:{idx}")
@@ -1476,6 +1529,8 @@ def issues_context(items: list[dict], root: Path,
         w, ht = Image.open(path).size
         scale = min(1.0, 1040 / w)
         text = _text_now(idx, prop, saved)
+        mine = prop.get(idx) or {}
+        typed = mine.get("as_typed", "")
         blocks.append({
             "ref": ref, "idx": idx, "issue": it["issue"],
             "field": f"{ref}:{idx}",
@@ -1500,8 +1555,20 @@ def issues_context(items: list[dict], root: Path,
             "hnote": (saved.get(idx) or {}).get("note", ""),
             "marks": codepoints("".join(
                 dict.fromkeys(notable(text, keying.rules(root))))),
+            # The fields `review/_native.html` reads, named as `page_context`
+            # names them.
+            "native": mine.get("native", ""), "native_status": nstat.get(idx, []),
+            "glyphs": (mine.get("native")
+                       or ("doubt" if mine.get("class") == "doubt" else "")),
+            "typed": typed,
+            "typed_html": HANDLE.sub(lambda m: f"<b>{_esc(m.group(0))}</b>",
+                                     _esc(typed)) if typed else "",
+            "extra": [(k, mine[k]) for k in ("resolved", "corrected")
+                      if mine.get(k)],
+            "catmus": rec["text"], "source": source,
         })
     return {"blocks": blocks, "missing": missing, **kbd_context(root),
+            "stands_on": stands_on,
             "refs": list(dict.fromkeys(b["ref"] for b in blocks)),
             "count": len(blocks),
             "font": font or DEFAULT_FONT,
@@ -1519,7 +1586,9 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
     half:
 
     * a ref with no `decision.json` is refused — this patches adjudications, it
-      does not make them;
+      does not make them — unless the text carries `prose_stands`, where the
+      listed lines become a `partial` decision and nothing else is written (the
+      section header says why that is honest there and nowhere else);
     * a line whose `prior` no longer matches the store is refused, naming both, so
       a stale tab or a positionally-refilled form fails loudly instead of writing;
     * the write goes through `save_decisions` with the ref's **whole** line set, so
@@ -1533,27 +1602,35 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
     for e in edits:
         by_ref.setdefault(norm_ref(e["ref"]), []).append(e)
 
+    from .layout import prose_stands
+    first_pass_ok = bool(prose_stands(root))
+
     planned = []
     for ref, group in by_ref.items():
         saved = load_decisions(ref, root)
-        if not saved:
+        has_file = decisions_path(ref, root).exists()
+        if not has_file and not first_pass_ok:
             raise ValueError(
                 f"{ref} has no decision.json — an issue list patches an "
                 f"adjudicated page and cannot make one. Saving here would write "
                 f"the proposal's text for every line nobody listed, which reads "
                 f"downstream as a human having accepted them. Adjudicate the page "
                 f"first: `harness ocr review {ref}`.")
+        # A first pass, or a second doubt pass over one: the file holds only what
+        # a doubt pass ruled, so a listed line it lacks is added, not refused.
+        partial = not has_file or is_partial(ref, root)
         prop = load_proposal(ref, root)
         lines = {str(i): {"text": _nfd(v["text"]),
                           **({"note": v["note"]} if v.get("note") else {})}
                  for i, v in saved.items()}
         for e in group:
             idx = int(e["index"])
-            if idx not in saved:
+            if idx not in saved and not (partial and idx in prop):
                 raise ValueError(
                     f"{ref}:{idx} is not in that page's decision — "
                     f"it holds {len(saved)} line(s)")
-            have, prior = _nfd(saved[idx]["text"]), _nfd(e.get("prior", ""))
+            have = _text_now(idx, prop, saved)
+            prior = _nfd(e.get("prior", ""))
             if have != prior:
                 raise ValueError(
                     f"{ref}:{idx} changed under this page since it was built. "
@@ -1571,9 +1648,28 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
             # exists to answer a specific flag, and a note that accreted every
             # pass's remark would stop being the answer to the current one.
             lines[str(idx)] = {"text": _nfd(e.get("text", "")), "note": note}
-        planned.append((ref, lines, prop))
+        planned.append((ref, lines, partial))
 
     out = []
-    for ref, lines, _prop in planned:
-        out.append(save_decisions(ref, lines, root, stamp=stamp))
+    for ref, lines, partial in planned:
+        out.append({**save_decisions(ref, lines, root, stamp=stamp,
+                                     partial=partial),
+                    "partial": partial})
     return out
+
+
+def doubt_items(refs: list[str], root: Path = Path(".")) -> list[dict]:
+    """The issue list a doubt pass serves: every `doubt` line of the named pages.
+
+    In `parse_issues`' shape, so `issues_context` and the save guards take it as
+    they take a hand-written list. The issue is the line's native forms, since the
+    reader's note, which says what is in doubt, already heads the block.
+    """
+    items = []
+    for ref in refs:
+        for idx, v in sorted(load_proposal(ref, root).items()):
+            if v.get("class") == "doubt":
+                items.append({"ref": norm_ref(ref), "index": idx,
+                              "issue": "doubt" + (f": {v['native']}"
+                                                  if v.get("native") else "")})
+    return items

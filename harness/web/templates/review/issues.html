@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "review/_native.html" import native_tags, cp_lines %}
 {% block title %}review — {{ count }} flagged lines{% endblock %}
 
 {% block styles %}
@@ -48,10 +49,14 @@ non-answer.<br>
 <b>This page holds fields belonging to different files.</b> That is the one thing
 the single-page review exists to prevent, so this one saves <b>whole or not at
 all</b> and checks every box against the text the server sent for it — a form
-refilled by the browser after a crash fails that check instead of writing. It
-<b>patches</b> adjudicated pages and cannot create an adjudication: a ref with no
-decision is refused, because the unlisted lines would be written as though
-somebody had read them.<br>
+refilled by the browser after a crash fails that check instead of writing.
+{% if stands_on %}On a page with no decision yet it saves a <b>partial</b> one,
+holding these lines alone: the page stays open in the page-at-a-time review,
+where they show as decided and the rest of the page is still yours to go over,
+and it cannot be restored until you have.{% else %}It <b>patches</b> adjudicated
+pages and cannot create an adjudication: a ref with no decision is refused,
+because the unlisted lines would be written as though somebody had read
+them.{% endif %}<br>
 Context lines above and below each field are read-only and are there for what a
 crop alone cannot settle — whether a wrap took a hyphen, whether a quote opened
 on the line before.
@@ -85,6 +90,8 @@ that page's ALTO has no such line. Nothing on this page will write to them.</div
 {% if b.note or b.nclass %}<div class=rnote>
 {%- if b.nclass %}<span class="nb nb-{{ b.nclass }}">{{ b.nclass | upper }}</span>{% endif %}
 {{- b.note }}</div>{% endif %}</div>
+<div class=tags>{{- native_tags(b, stands_on) }}line {{ b.idx }}</div>
+{{- cp_lines(b) }}
 
 {% if b.before %}<div class=ctx><span class=n>{{ b.before.idx }}</span>{{ b.before.text }}</div>
 {% else %}<div class='ctx none'>— first line in reading order —</div>{% endif %}
@@ -99,6 +106,9 @@ that page's ALTO has no such line. Nothing on this page will write to them.</div
 
 <div class=meta><div class=metaL>
 {% if b.marks %}<div class=cp>{{ b.marks }}</div>{% endif %}
+{% if b.catmus is defined %}<div class=ref>{{ b.source }}: {{ b.catmus or '(empty)' }}</div>{% endif %}
+{% if b.typed %}<div class=astyped>as typed: {{ b.typed_html | safe }}</div>{% endif %}
+{% for k, v in b.extra or [] %}<div class=note>{{ k }}: {{ v }}</div>{% endfor %}
 </div>
 {# The ruling, and it is required. Most flagged lines will not need their text
    touched — "looked, it is fine" is the commonest outcome — so the field that

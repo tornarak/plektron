@@ -836,3 +836,73 @@ def test_a_proposal_revised_after_its_decision_is_offered_again(two):
     assert adjudicated("2-046", two)
     os.utime(prop, (t + 10, t + 10))
     assert not adjudicated("2-046", two)
+
+
+# ------------------------------------------- the doubt pass, before the page
+
+def _doubtful(root: Path, ref: str) -> None:
+    """`_prose_stands`, with its native line carrying the reader's doubt."""
+    _prose_stands(root, ref)
+    (root / "review" / ref / "proposal.json").write_text(json.dumps({
+        "ref": ref, "lines": {
+            "0": {"text": "простое слово"},
+            "1": {"text": "слово ӄора", "native": "ӄора", "class": "doubt",
+                  "note": "ӄ or к?"}}}))
+
+
+def test_doubt_items_lists_the_doubt_lines_and_nothing_else(tmp_path):
+    from harness.review import doubt_items
+    _doubtful(tmp_path, "2-046")
+    assert doubt_items(["2-046"], tmp_path) == [
+        {"ref": "2-046", "index": 1, "issue": "doubt: ӄора"}]
+
+
+def test_under_prose_stands_a_doubt_pass_writes_a_partial_decision(tmp_path):
+    """The editor's order (2026-11-21): the batch's doubts on one document first,
+    then each page whole. The first save holds the ruled lines alone and must
+    keep the page open and off `restore` until the page review posts it."""
+    from harness.review import (
+        adjudicated,
+        doubt_items,
+        is_partial,
+        restore,
+        restore_skip,
+        save_decisions,
+    )
+    _doubtful(tmp_path, "2-046")
+    items = doubt_items(["2-046"], tmp_path)
+    with Session(["2-046"], tmp_path, issues=items) as s:
+        page = s.get("/issues")
+        assert "partial" in page
+        # The native forms are named and judged, as on the page review: a
+        # reviewer who reads no Russian is otherwise left to find them.
+        assert ">NATIVE<" in page and "ӄора" in page and "ns-new" in page
+        s.post("/issues/save", {"edits": [
+            {"ref": "2-046", "index": 1, "text": "слово кора",
+             "prior": "слово ӄора", "note": "separate curl: к"}]})
+    doc = json.loads(decisions_path("2-046", tmp_path).read_text())
+    assert doc["partial"] is True and set(doc["lines"]) == {"1"}
+    assert is_partial("2-046", tmp_path) and not adjudicated("2-046", tmp_path)
+    assert "doubt pass" in restore_skip("2-046", tmp_path)
+    with pytest.raises(ValueError, match="doubt pass"):
+        restore("2-046", tmp_path, "mz/ocr")
+    # The page review shows the ruling as decided, note open, and its whole save
+    # is the go-over the mark was waiting for.
+    html = render_queue_html("2-046", "mz/ocr", tmp_path)
+    assert "слово кора" in html and "separate curl: к" in html
+    save_decisions("2-046", {"1": {"text": "слово кора",
+                                   "note": "separate curl: к"}}, tmp_path)
+    assert not is_partial("2-046", tmp_path) and adjudicated("2-046", tmp_path)
+
+
+def test_a_stale_prior_on_a_first_pass_is_refused_against_the_proposal(tmp_path):
+    from harness.review import doubt_items
+    _doubtful(tmp_path, "2-046")
+    with Session(["2-046"], tmp_path,
+                 issues=doubt_items(["2-046"], tmp_path)) as s:
+        with pytest.raises(HTTPError) as e:
+            s.post("/issues/save", {"edits": [
+                {"ref": "2-046", "index": 1, "text": "x",
+                 "prior": "what another page held", "note": "fine"}]})
+        assert "changed under this page" in e.value.body
+    assert not decisions_path("2-046", tmp_path).exists()
