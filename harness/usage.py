@@ -242,6 +242,7 @@ def _read(path: Path) -> tuple[list[dict], dict]:
                 continue
             if "session" not in meta:
                 meta |= {"session": rec.get("slug") or rec.get("sessionId", "")[:8],
+                         "sid": rec.get("sessionId", ""),
                          "branch": rec.get("gitBranch", "")}
             # `attributionAgent` names the agent type outright, which is what a
             # reader of this table actually wants to group by; it appears on
@@ -441,6 +442,7 @@ def _agent(path: Path) -> dict | None:
     first = reqs[0]
     return {
         "session": meta.get("session", ""),
+        "sid": meta.get("sid", ""),
         "agent": _ident(path)[:8],
         "type": meta.get("type", ""),
         "task": meta.get("task", "")[:32],
@@ -558,8 +560,21 @@ def batch(root: Path, tasks: Path | None = None, *, session: str | None = None,
     # that opened first and ran long below one dispatched minutes later.
     agents = sorted((a for d in dirs for f in _transcripts(d)
                      if (a := _agent(f))), key=lambda a: a["first"])
+    # **One session, one label.** A transcript is labelled from its first record,
+    # and a session gains its slug partway through: the batch dispatched before
+    # that carried the bare id and the one after it the slug, so `--session` by
+    # id prefix dropped the later batch and every count by label split one
+    # session in two (2026-11-21). The slug wins wherever any agent carries it,
+    # and the match is against the label or the id.
+    label = {}
+    for a in agents:
+        if a["sid"] and (a["sid"] not in label or a["session"] != a["sid"][:8]):
+            label[a["sid"]] = a["session"]
+    for a in agents:
+        a["session"] = label.get(a["sid"], a["session"])
     if session:
-        agents = [a for a in agents if a["session"].startswith(session)]
+        agents = [a for a in agents
+                  if a["session"].startswith(session) or a["sid"].startswith(session)]
     if since:
         cut = since_stamp(since)
         agents = [a for a in agents if not a["first"] or a["first"] >= cut]

@@ -29,6 +29,13 @@ the last look a Russian line gets. Per page:
 - Every line whose text departs from both copies has a reason a reader of the
   note could check. A native form that both copies agree on and the reader
   changed is the place to zoom yourself.
+- **Zoom every `ӄ Ӄ ӈ Ӈ ђ Ђ` in a native form the reader keyed by hand** — one
+  `as_typed` does not cover with a key — whether or not it carries a doubt. The
+  readers have the ҕ-shape rule and still miss it: the editor's go-over of the
+  2026-11-21 batch turned four of them to `ђ`/`Ђ` (1-063 l11, 1-103 l16 and l29,
+  1-172 l13), none of which the check had zoomed, against five ђ/ӄ calls the
+  check did zoom and found right. A form typed from a key is the ratified
+  spelling and needs no second look for its letters.
 - The same name across the batch's pages is spelled one way, or the difference
   is in a `doubt`. Readers in one batch do not see each other's forms, so this is
   the only place two spellings meet before the editor's queue.

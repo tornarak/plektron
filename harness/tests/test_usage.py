@@ -803,3 +803,20 @@ def test_an_explicit_tasks_dir_claims_no_other_session(sessions):
     mine = _session(sessions, "aaaaaaaa-1111", "a1", age_s=0)
     _session(sessions, "bbbbbbbb-2222", "b1", age_s=1)
     assert usage.elsewhere(sessions, [mine], mine, 300) == []
+
+
+def test_a_session_that_gains_its_slug_midway_is_one_session(tmp_path):
+    """The batch before the slug was labelled by the bare id and the one after by
+    the slug, so `--session <id>` dropped the later batch (2026-11-21)."""
+    sid = "49712105-b759-42e0-a2ae-1a688704abdf"
+    for name, at, slug in (("a1", "2026-11-21T09:32:00.000Z", None),
+                           ("b1", "2026-11-21T10:55:00.000Z", "noble-popping-gray")):
+        rec = json.loads(_line(0, 100, at=at)) | {"sessionId": sid}
+        if slug:
+            rec["slug"] = slug
+        (tmp_path / f"{name}.output").write_text(json.dumps(rec) + "\n")
+    _, agents = usage.batch(tmp_path, tmp_path, session="49712105")
+    assert [a["agent"] for a in agents] == ["a1", "b1"]
+    assert {a["session"] for a in agents} == {"noble-popping-gray"}
+    _, by_slug = usage.batch(tmp_path, tmp_path, session="noble")
+    assert len(by_slug) == 2
