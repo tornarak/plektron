@@ -1,0 +1,124 @@
+{
+ "ref": "1-136",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "80 Г. БОГОРАЗЪ, I,13",
+   "note": "running head letterspaced, keyed unspaced; initial В. boxed separately on line 1",
+   "class": "layout"
+  },
+  "1": {
+   "text": "В.",
+   "note": "initial В. of the running head, boxed apart from line 0",
+   "class": "layout"
+  },
+  "4": {
+   "text": "Записано отъ чукчи Тынпу́урђын’а осенью 1897 года въ урочищѣ Ка-",
+   "native": "Тынпу́урђын’а",
+   "resolved": "Тынпу́урђын’а: U+0301 acute on у, U+0452 ђ, U+2019 curly apostrophe"
+  },
+  "5": {
+   "text": "менномъ."
+  },
+  "6": {
+   "text": "огонь положили, всѣ ягодицы обожжены, вся задница. Ротастый плачетъ:"
+  },
+  "7": {
+   "text": "18 «Охъ, охъ, охъ!» Другіе засмѣялись, сказали: «Понапрасну ты (плачешь),"
+  },
+  "8": {
+   "text": "смѣшной ты человѣкъ!»"
+  },
+  "9": {
+   "text": "Примѣчанія къ № 13."
+  },
+  "10": {
+   "text": "1 (стр. 1). мі́lђыр «ружье», сокращено изъ мі́lђырыт «лукъ съ огни-",
+   "native": "мі́lђыр мі́lђырыт",
+   "resolved": "мі́lђыр мі́lђырыт: U+0301 acute on і, U+006C tall l, U+0452 ђ",
+   "note": "«ружье», gun; «лукъ съ огнивомъ», bow with a flint (firing mechanism)",
+   "class": "semantic"
+  },
+  "11": {
+   "text": "вомъ». Состязаніе въ стрѣльбѣ изъ лука и ружья составляетъ одно изъ обычныхъ"
+  },
+  "12": {
+   "text": "развлеченій для всѣхъ племенъ сѣверовостока Азіи, такъ какъ всѣ они занимаются"
+  },
+  "13": {
+   "text": "охотою. мі́lђыр собственно ружье кремневое, между тѣмъ какъ пистонное ружье",
+   "native": "мі́lђыр",
+   "resolved": "мі́lђыр: U+0301 acute on і, U+006C tall l, U+0452 ђ"
+  },
+  "14": {
+   "text": "называется ве́lыlын «наперсточникъ», а американское центральнаго боя Винчестеръ",
+   "native": "ве́lыlын",
+   "resolved": "ве́lыlын: U+0301 acute on е, U+006C tall l twice",
+   "note": "ве́lыlын «наперсточникъ», the percussion gun. The copies read вélulын and ве́lіlын; the scan shows ы between the two tall l's (coordinator, 2x).",
+   "class": "draft"
+  },
+  "15": {
+   "text": "че́ðыӄ «извороть» отъ внезапнаго поворота курка.",
+   "native": "че́ðыӄ",
+   "resolved": "че́ðыӄ: U+0301 acute on е, U+00F0 forked d, U+04C4 ӄ",
+   "note": "«извороть», a turn/twist, from the sudden turning of the hammer",
+   "class": "semantic"
+  },
+  "16": {
+   "text": "2 (стр. 2). јыкырђа́ўlын «ротастый», отъ јыкы́рђын «роть». Такъ на-",
+   "native": "јыкырђа́ўlын јыкы́рђын",
+   "resolved": "јыкырђа́ўlын јыкы́рђын: U+0458 ј, U+0452 ђ, U+0301 acute on а and on ы, U+0443 у with U+0306 breve (ў), U+006C tall l",
+   "note": "јыкырђа́ўlын «ротастый», big-mouthed, from јыкы́рђын «ротъ», mouth. The acute on ы and the ђ in both words were confirmed by the coordinator at 2x.",
+   "class": "semantic"
+  },
+  "17": {
+   "text": "зываютъ чукчи островитянъ Берингова пролива, а также нѣкоторыхъ прибрежныхъ"
+  },
+  "18": {
+   "text": "жителей американскаго материка изъ-за ихъ привычки вставлять костяныя втулки"
+  },
+  "19": {
+   "text": "по сторонамъ рта."
+  },
+  "20": {
+   "text": "3 (стр. 6). че́ӄы-ја́а єннэ́н̀ кокоӈа́lђын ныні́łітӄін; сравнить искусство",
+   "native": "че́ӄы-ја́а єннэ́н̀ кокоӈа́lђын ныні́łітӄін",
+   "resolved": "че́ӄы-ја́а єннэ́н̀ кокоӈа́lђын ныні́łітӄін: U+0301 acute on е, а, э, а, і; U+0300 grave on н; U+04C4 ӄ; U+0458 ј; U+0454 є; U+04C8 ӈ; U+006C tall l; U+0452 ђ; U+0142 ł",
+   "note": "The grave over the final н of єннэ́н̀ is read off the scan; the ratified єннэ́н (1-182) has the acute only. In ныні́łітӄін the coordinator read the barred ł (a tall stem with a crossbar at x-height, as in ӄӓ́łе on 1-090), where the reader had keyed т.",
+   "class": "doubt"
+  },
+  "21": {
+   "text": "въ стрѣльбѣ братьевъ мстителей № 4 стр. 47."
+  },
+  "22": {
+   "text": "4 (стр. 12). опо́пө мыlӄајӈаўчһа́т̀-һыт «вотъ мы тебя выстрѣлимъ!»",
+   "native": "опо́пө мыlӄајӈаўчһа́т̀-һыт",
+   "resolved": "опо́пө мыlӄајӈаўчһа́т̀-һыт: U+0301 acute on о and а, U+0300 grave on т, U+04E9 ө, U+006C tall l, U+04C4 ӄ, U+0458 ј, U+04C8 ӈ, U+0443 with U+0306 breve (ў), U+04BB һ",
+   "note": "threat form: опопө is an exclamation, мыlӄајӈаўчһа́т̀-һыт «вотъ мы тебя выстрѣлимъ», we will shoot you; spaced hyphen keyed tight",
+   "class": "semantic"
+  },
+  "23": {
+   "text": "Также, какъ и по русски, обыкновенный глаголъ дѣйствія пріобрѣтаетъ значеніе"
+  },
+  "24": {
+   "text": "угрозы за неблагопріятное исполненіе этого дѣйствія."
+  },
+  "25": {
+   "text": "5 (стр. 14). Точно такой же способъ мученія плѣнниковъ встрѣчается въ"
+  },
+  "26": {
+   "text": "разсказахъ о Якуннинѣ (см. отд. II). Замѣчательно, что отъ плѣнника требуется",
+   "note": "Roman numeral II, Latin",
+   "class": "draft"
+  },
+  "27": {
+   "text": "полное безстрастіе въ перенесеніи мученій подъ угрозой быть осмѣяннымъ. Черта,"
+  },
+  "28": {
+   "text": "напоминающая индійцевъ."
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "ref": "1-168",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "112 БОГОРАЗЪ, I,23."
+  },
+  "1": {
+   "text": "В. Г.",
+   "note": "initials of the running head boxed apart from line 0",
+   "class": "layout"
+  },
+  "8": {
+   "text": "Записано на верховьяхъ р. Каменной отъ чукчи Нува́т’а.",
+   "native": "Нува́т’а",
+   "resolved": "Нува́т’а: U+0301 acute on а, U+2019 curly apostrophe",
+   "note": "a dot sits below the а of Нува́т’а, beside the acute; keyed with the acute only (no ruled codepoint for the dot); the name is not in the lexicon",
+   "class": "doubt"
+  },
+  "9": {
+   "text": "никъ), еще вонъ тамъ иные виднѣются волки. Если же еще не умеръ,",
+   "note": "draft: both copies read пикъ); the scan ink for н/п is lost to the bitonal scan, and only никъ) is a word ending, so н",
+   "class": "draft"
+  },
+  "10": {
+   "text": "25 очень медленъ, скоро его настигаютъ. Опять брюхо распарываютъ, китово-"
+  },
+  "11": {
+   "text": "усовыя (приманки) считаютъ. Всѣ считаютъ. Ухъ! одной еще нѣтъ китово-"
+  },
+  "12": {
+   "text": "усовой (приманки), или же двухъ. Слѣдъ ищутъ, гдѣ увидятъ, туда идетъ"
+  },
+  "13": {
+   "text": "волкъ. Но быстръ онъ, скоро не догонятъ. Дѣйствительно быстро-оленная"
+  },
+  "14": {
+   "text": "упряжка кое-какъ нагоняетъ. Приносятъ домой, сколько волковъ (есть),"
+  },
+  "15": {
+   "text": "всѣхъ."
+  },
+  "16": {
+   "text": "Примѣчанія къ №23."
+  },
+  "17": {
+   "text": "1 (стр. 2). та́lатаl — кости, размельченныя молотомъ и вываренныя для до-",
+   "native": "та́lатаl",
+   "resolved": "та́lатаl: U+0301 acute on а, U+006C tall l",
+   "note": "тálatal, bones broken with a hammer and boiled for fat (the footnote defines it); the copies mix Latin t and a into it, keyed Cyrillic а, т with tall l",
+   "class": "semantic"
+  },
+  "18": {
+   "text": "быванія жира. Продуктъ, остающійся отъ выварки, буроватаго цвѣта и употребляется"
+  },
+  "19": {
+   "text": "на кормъ собакамъ."
+  },
+  "20": {
+   "text": "2 (стр. 8). тот-тө́мыкен lоlо́lђычһын «временъ начала творенія грудь».",
+   "native": "тот-тө́мыкен lоlо́lђычһын",
+   "resolved": "тот-тө́мыкен lоlо́lђычһын: U+04E9 barred o, U+0301 acute on ө and on о, U+006C tall l, U+0452 ђ, U+04BB һ",
+   "note": "«временъ начала творенія грудь» = \"breast of the time of the beginning of creation\" (the gloss of lоlо́lђычһын); тот-тө́мыкен also glossed as an old-time word",
+   "class": "semantic"
+  },
+  "21": {
+   "text": "Странное опредѣленіе тот-тө́мыкен и аналогичныя ему тот-тө́мӈынӄа́ткен и",
+   "native": "тот-тө́мыкен тот-тө́мӈынӄа́ткен",
+   "resolved": "тот-тө́мыкен тот-тө́мӈынӄа́ткен: U+04E9 barred o, U+0301 acute on ө and on а, U+04C8 ӈ, U+04C4 ӄ"
+  },
+  "22": {
+   "text": "тенантө́мӈынкен употребляются всегда для указанія большой древности происхож-",
+   "native": "тенантө́мӈынкен",
+   "resolved": "тенантө́мӈынкен: U+04E9 barred o, U+0301 acute on ө, U+04C8 ӈ"
+  },
+  "23": {
+   "text": "денія. lоlо́lђын вымя, женская грудь.",
+   "native": "lоlо́lђын",
+   "resolved": "lоlо́lђын: U+006C tall l, U+0301 acute on о, U+0452 ђ",
+   "note": "lоlо́lђын = udder, woman's breast",
+   "class": "semantic"
+  },
+  "24": {
+   "text": "3 (стр. 10). этэчэ́lђӓӄӓј — значеніе этого слова я не могъ узнать; разсказ-",
+   "native": "этэчэ́lђӓӄӓј",
+   "resolved": "этэчэ́lђӓӄӓј: U+0301 acute on э, U+006C tall l, U+0452 ђ, U+0308 diaeresis on а twice, U+04C4 ӄ",
+   "note": "этэчэ́lђӓӄӓј: the author says he could not learn the meaning of this word. The э after ч is broken in the print and read э́; the ӄ's stroke runs into its hook (4x). The copies dropped both the acute and the tall l.",
+   "class": "semantic"
+  },
+  "25": {
+   "text": "чикъ и окружавшіе его люди называли его «стариннымъ временъ начала творенія"
+  },
+  "26": {
+   "text": "словомъ» тот-тө́мыкен wе́т̀һаw (сравнить №1, стр. 13).",
+   "as_typed": "словомъ» тот-тө́мыкен {w_0e't.haw_0} (сравнить №1, стр. 13).",
+   "native": "тот-тө́мыкен wе́т̀һаw",
+   "resolved": "тот-тө́мыкен wе́т̀һаw: U+04E9 barred o, U+0301 acute on ө and on е, U+0300 grave on т, U+04BB һ, U+0077 w"
+  },
+  "27": {
+   "text": "4 (стр. 13). і́lђыlкӓн «бѣлое мѣсто, бѣлокъ» въ отличіе отъ «тундры» єłӓк,",
+   "native": "і́lђыlкӓн єłӓк",
+   "resolved": "і́lђыlкӓн єłӓк: U+0301 acute on і, U+006C tall l (x2), U+0452 ђ, plain к, U+0308 diaeresis on а (x2), U+0454 є, U+0142 ł",
+   "note": "і́lђыlкӓн «бѣлое мѣсто, бѣлокъ», white place: a бѣлокъ is the Siberian Russian word for a bare snow-covered summit (l29: the treeless hilltops are і́lђыlӄӓн). As against «тундры» єłӓк, tundra. The coordinator rekeyed two letters off the scan (4x). The к after the second tall l has no hook here, though l29 sets the same word with ӄ, so the two lines differ. The letter after є is the barred ł (a tall stem with a crossbar), not т: compare єłа́ in the contract.",
+   "class": "doubt"
+  },
+  "28": {
+   "text": "обозначаетъ всякое мѣсто, находящееся за предѣломъ лѣсовъ и конечно 9 мѣсяцевъ"
+  },
+  "29": {
+   "text": "изъ 12 покрытое снѣгомъ. Такимъ образомъ безлѣсныя вершины сопокъ — і́lђыlӄӓн,",
+   "native": "і́lђыlӄӓн",
+   "resolved": "і́lђыlӄӓн: U+0301 acute on і, U+006C tall l, U+0452 ђ, U+04C4 ӄ, U+0308 diaeresis on а",
+   "note": "ӄ read as in line 24; the dash is set tight in print, keyed spaced",
+   "class": "layout"
+  },
+  "30": {
+   "text": "но не є́łӓк.",
+   "native": "є́łӓк",
+   "resolved": "є́łӓк: U+0454 є, U+0301 acute on є, U+0142 ł, U+0308 diaeresis on а",
+   "note": "є́łӓк, tundra (the prose contrasts it with і́lђыlӄӓн). The letter after є is the barred ł, as on l27; the reader had keyed т.",
+   "class": "semantic"
+  },
+  "31": {
+   "text": "5 (стр. 20). Не лишне указать, что волковъ, застигнутыхъ живыми, дозво-"
+  },
+  "32": {
+   "text": "ляется умерщвлять только при помощи аркана, такъ какъ убить волка желѣзомъ, а"
+  },
+  "33": {
+   "text": "тѣмъ болѣе свинцомъ, — грѣхъ. Это запрещеніе находится въ связи съ суевѣрнымъ",
+   "note": "the copies dropped the dash after свинцомъ,; it is printed",
+   "class": "draft"
+  },
+  "34": {
+   "text": "отношеніемъ къ волку (сравн. №9, стр. 78)."
+  }
+ }
+}
