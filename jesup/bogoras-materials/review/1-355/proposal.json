@@ -1,0 +1,153 @@
+{
+ "ref": "1-355",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "II,116. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 299"
+  },
+  "1": {
+   "text": "Люди на берегу встали, поставили копья. Потомъ кольнули зятя, убили."
+  },
+  "2": {
+   "text": "Родила дѣвка дома китенка. Матери говоритъ: «Положи меня въ ча́шу съ",
+   "class": "print",
+   "note": "A stress acute is printed over the а of Russian «ча́шу» (acute U+0301 keyed as set).",
+   "resolved": "ча́шу: U+0301 acute on а (Russian word, printed stress mark)"
+  },
+  "3": {
+   "text": "водою!» Туда и положила, тамъ и плаваетъ. Она собираетъ всякихъ червей,"
+  },
+  "4": {
+   "text": "носитъ ребенку, роститъ его. Выросъ: тѣсно ему въ посудинѣ, — унесли"
+  },
+  "5": {
+   "text": "его на озеро. Захочетъ сосать, высунетъ голову изъ озера, — кормитъ его"
+  },
+  "6": {
+   "text": "мать грудью. Опять и въ озеркѣ ѣды не стало — червей. Говоритъ матери:"
+  },
+  "7": {
+   "text": "«Развѣ на море унеси!» — «О, убѣжишь!» — «Нѣтъ!» Выросъ. Онъ уходитъ,",
+   "class": "layout",
+   "note": "The dashes are set tight in the print (justification); keyed spaced per convention."
+  },
+  "8": {
+   "text": "",
+   "class": "artifact",
+   "note": "A small second box over a dash that line 7 already holds (the first dash, after «унеси!»); keyed empty."
+  },
+  "9": {
+   "text": "приводитъ китовъ; люди убиваютъ. Еще не выросъ, стали люди говорить:"
+  },
+  "10": {
+   "text": "«Смотри, не узнаемъ, убьемъ! Надо ему на спину мѣтку пришить». При-"
+  },
+  "11": {
+   "text": "шили пенака́lђын. Потомъ китовъ не стало; тотъ остался одинъ. Чужой,",
+   "native": "пенака́lђын",
+   "resolved": "пенака́lђын: U+0301 acute on а, U+006C tall l, U+0452 ђ",
+   "class": "semantic",
+   "note": "пенака́lђын: set lower-case in the print; context «мѣтку пришить», the mark sewn on the whale child's back, so apparently the name of that mark/garment (not glossed). The corpus holds it capitalised only (1-277); no counterpart in The Chukchee. Scan: acute on а, tall l, ђ."
+  },
+  "12": {
+   "text": "житель своровалъ, убилъ его. Говорятъ дядья: «Ухъ! Куда-же онъ дѣлся?»"
+  },
+  "13": {
+   "text": "Другіе ходятъ взадъ и впередъ по сѣндухѣ. Сказали дядьямъ. Они узнали."
+  },
+  "14": {
+   "text": "Стали съ убійцей драться. Пришли и всѣ взаимно убили другъ друга."
+  },
+  "15": {
+   "text": "Записано отъ чукчанки Кутјэ́ўт на р. Молондѣ.",
+   "as_typed": "Записано отъ чукчанки {Kutje_1'u~t} на р. Молондѣ.",
+   "native": "Кутјэ́ўт",
+   "resolved": "Кутјэ́ўт: U+0301 acute on э, U+0458 ј, U+0443 у with U+0306 breve (ў), U+044D э",
+   "class": "semantic",
+   "note": "Informant name (Chukchi woman Кутјэ́ўт, on the Molonda); key from lookup, matches scan (acute on э, breve on у)."
+  },
+  "16": {
+   "text": "116."
+  },
+  "17": {
+   "text": "Меlота́чһын арма́чычһын. Заяцъ богатырь.",
+   "native": "Меlота́чһын арма́чычһын",
+   "resolved": "Меlота́чһын арма́чычһын: U+006C tall l, U+0301 acute on а (both words), U+04BB ruled һ (both words)",
+   "class": "doubt",
+   "note": "Heading «Меlота́чһын арма́чычһын. Заяцъ богатырь.» — «Заяцъ богатырь», Hare the hero. DOUBT: a small dot sits well below the initial М (a speck or an underdot, М with dot below); keyed plain М as an unconnected speck. The н of армачычһын also shows speckle in the scan. First word begins with Cyrillic М then Latin-shaped tall l (keyed l)."
+  },
+  "18": {
+   "text": "Одинъ человѣкъ, одна жена безъ дѣтей, двѣ племянницы-сестры,"
+  },
+  "19": {
+   "text": "вмѣстѣ живутъ. Худо держитъ дядя племянницъ. По приморскому высо-"
+  },
+  "20": {
+   "text": "кому берегу идутъ. Моржъ спитъ. Говорятъ: «Это что, развѣ издохъ? Это"
+  },
+  "21": {
+   "text": "что?» Весьма близко подошли, посмотрѣли; дышетъ, спитъ, не издохъ."
+  },
+  "22": {
+   "text": "Подошли вплотную. Песокъ, мелкіе камешки скрипятъ. Крѣпко спитъ, не"
+  },
+  "23": {
+   "text": "дышетъ. У дѣвушекъ ножъ есть. Старшая сестра говоритъ: «Съ боку"
+  },
+  "24": {
+   "text": "прорѣжемъ отверстіе!» Отверстіе сдѣлали, еще спитъ. Подругѣ говоритъ:"
+  },
+  "25": {
+   "text": "«Въ брюхо войдемъ!» Обѣ вошли въ брюхо, какъ въ домъ. Хорошо за-"
+  },
+  "26": {
+   "text": "крыли. Шкура какъ прежняя. Моржъ пробудился, ушелъ въ воду. Младшая"
+  },
+  "27": {
+   "text": "сестра скоро заснула; другая не спитъ, постоянно поетъ, очень худо поетъ."
+  },
+  "28": {
+   "text": "«Јоӈа́і, јоӈа́і, јоӈа́і!» Прямо за море моржъ идетъ: то поверхъ воды, то",
+   "native": "Јоӈа́і јоӈа́і јоӈа́і",
+   "resolved": "Јоӈа́і јоӈа́і јоӈа́і: U+0408/U+0458 је, U+04C8 ӈ, U+0301 acute on а, U+0456 і",
+   "class": "semantic",
+   "note": "Јоӈа́і: the song of the girl in the walrus, repeated three times, no gloss in the Russian text; ӈ with hook below read as ӈ (not ӈ), acute on а."
+  },
+  "29": {
+   "text": "внутри воды, прямо за море. Еще спитъ (дѣвушка), все спитъ. Уже за"
+  },
+  "30": {
+   "text": "моремъ подъ моржемъ зашумѣлъ песокъ (прибрежный). Поющая дѣвка"
+  },
+  "31": {
+   "text": "вышла на берегъ и говоритъ: «Или мы за море пришли? Ко!» Пошла на"
+  },
+  "32": {
+   "text": "берегъ вверхъ, землю оглядѣла: островъ! Озеро есть, яръ есть тамъ у"
+  },
+  "33": {
+   "text": "озера. На яру нарвала листьевъ ветчо́ўт¹) (камлейка есть, въ камлейку на-",
+   "native": "ветчо́ўт",
+   "resolved": "ветчо́ўт: U+0301 acute on о, U+0443 у with U+0306 breve (ў)",
+   "class": "semantic",
+   "note": "ветчо́ўт: footnote 1 gives «Съѣдобное растеніе … Oxyria digyna», i.e. edible plant (mountain sorrel, Oxyria digyna, determined by Kjellmann). Acute on о and breve on у read off the scan."
+  },
+  "34": {
+   "text": "клала). Всю камлейку наполнила, въ брюхо спустилась и камлейку съ собой"
+  },
+  "35": {
+   "text": "взяла на запасъ, такъ велико брюхо моржа. Тамъ снова очутились, моржъ"
+  },
+  "36": {
+   "text": "пошелъ дальше, прямо черезъ море. Все еще поетъ дѣвка, не спитъ:"
+  },
+  "37": {
+   "text": "1) Съѣдобное растеніе; по опредѣленію Kjellmann’a — Oxyria digyna.",
+   "class": "semantic",
+   "note": "Footnote: «edible plant; determined by Kjellmann — Oxyria digyna». The Latin names (Kjellmann, Oxyria digyna) are not native forms; apostrophe is the curly ’ as printed; the dash is long."
+  }
+ }
+}
