@@ -20,7 +20,7 @@ import pytest
 
 from harness import lines_config as lc
 
-REAL = json.loads((Path("config") / "lines.json").read_text(encoding="utf-8"))
+REAL = json.loads(lc.config_path(Path(".")).read_text(encoding="utf-8"))
 
 
 def _write(tmp_path: Path, cfg: dict) -> Path:
@@ -174,3 +174,17 @@ def test_a_cleared_action_still_renders_as_a_control(tmp_path):
     html = _page(tmp_path, cfg)
     assert 'data-act="blot"' in html
     assert "kbd class=none" in html
+
+
+def test_a_text_without_its_own_config_reads_its_workspaces(tmp_path):
+    """The editor's colours and keys describe the tool, not a book, so one copy
+    sits in the workspace's `config/`. A second text held none, and the line
+    editor answered it with a 500 (1-299, the 1900 Materials, 2026-11-21)."""
+    ws = tmp_path / "ws"
+    (ws / "workspace.json").parent.mkdir(parents=True)
+    (ws / "workspace.json").write_text("{}", encoding="utf-8")
+    _write(ws, REAL)
+    text = ws / "some-text"
+    text.mkdir()
+    assert lc.config_path(text) == ws / "config" / "lines.json"
+    assert lc.load_config(text)["actions"] == REAL["actions"]

@@ -47,7 +47,11 @@ class ConfigError(ValueError):
 
 
 def config_path(root: Path = Path(".")) -> Path:
-    return Path(root) / CONFIG
+    """The text's own config if it holds one, else its workspace's
+    (`layout.shared`). The editor's colours and keys describe the tool, not a
+    book, so the workspace holds the one copy every text reads."""
+    from .layout import shared
+    return shared(Path(root), CONFIG)
 
 
 def load_config(root: Path = Path(".")) -> dict:
