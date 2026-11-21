@@ -447,7 +447,7 @@ class HandleTable:
     reduces: bool = False
     #: Letters a layer has been seen to drop outright, casefolded (`reduce`'s
     #: `dropped`). A confusion class cannot merge a letter that is not there, so
-    #: `dropped_reduction` takes these out of a ratified form instead.
+    #: `dropped_reductions` takes these out of a ratified form instead.
     dropped: frozenset[str] = frozenset()
 
     def passes(self, ch: str) -> bool:
@@ -659,17 +659,36 @@ def reduction(form: str, table: HandleTable) -> str:
     return "".join(out)
 
 
-def dropped_reduction(form: str, table: HandleTable) -> str:
-    """`reduction(form)` with every `table.dropped` letter taken out first: what a
-    layer that dropped them reads, reduced. Applied to the *ratified* side only,
-    so a query is compared against the form as a layer would have lost it, and a
-    letter the query does have is never removed from it. `""` for a form holding
-    none of them, which then has no dropped variant to match."""
+#: The most droppable letters a form may hold and still have every subset of
+#: them tried (at most 15 variants). Past it, each one alone and all at once. A
+#: guard against 2^n on a long compound, not a measured ceiling.
+DROPPED_SUBSETS_MAX = 4
+
+
+def dropped_reductions(form: str, table: HandleTable) -> set[str]:
+    """`reduction(form)` with `table.dropped` letters taken out first — **each
+    subset of them, not only all at once**: what a layer that dropped some of
+    them reads, reduced. Applied to the *ratified* side only, so a query is
+    compared against the form as a layer would have lost it, and a letter the
+    query does have is never removed from it. Empty for a form holding none.
+
+    Every subset because the layers drop the letter where they lose it, not
+    everywhere: copy A read `Кэє` for `Кэ́lє` (1-380), one tall l of one, but
+    `Lýмны` for `Lѵ́мӈыl`, the final tall l gone and the initial capital kept, so
+    the all-at-once variant `ѵмны` left the tale heading on seventeen unread
+    pages unseen behind a ratified one (2026-11-21)."""
+    from itertools import combinations
     nfd = unicodedata.normalize("NFD", form)
-    if not table.dropped or not any(c.casefold() in table.dropped for c in nfd):
-        return ""
-    return reduction("".join(c for c in nfd if c.casefold() not in table.dropped),
-                     table)
+    at = [i for i, c in enumerate(nfd) if c.casefold() in table.dropped] \
+        if table.dropped else []
+    if not at:
+        return set()
+    if len(at) <= DROPPED_SUBSETS_MAX:
+        cuts = [set(s) for n in range(1, len(at) + 1) for s in combinations(at, n)]
+    else:
+        cuts = [{i} for i in at] + [set(at)]
+    return {reduction("".join(c for i, c in enumerate(nfd) if i not in cut), table)
+            for cut in cuts}
 
 
 def form_from_key(key: str, table: HandleTable) -> str:
