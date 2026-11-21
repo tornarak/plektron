@@ -1263,7 +1263,14 @@ columns and neither has to say so. Four properties bind callers:
 
 ## Tests
 
-`uv run pytest`, which also runs `ruff check` (`test_lint.py`), and **`bun test
+`uv run pytest -n auto --dist loadfile` for the whole suite, and `uv run pytest
+harness/tests/test_<x>.py` for the files a change touches. `loadfile` keeps a
+module on one worker, so a module-scoped fixture is built once. Either form also
+runs `ruff check` (`test_lint.py`). The ten slowest tests print under every run
+(`addopts` in `pyproject.toml`). A whole-corpus answer, such as `lookup.index`
+over the real text or `figrefs --all`, belongs in a session- or module-scoped
+fixture, never recomputed per test; `conftest._memoised_corpus_index` is the
+pattern. And **`bun test
 harness/tests/js`** for the one piece of logic that runs in the browser — the map
 composed from a selection (`harness/web/static/js/geomap.js`). Separate runners on
 purpose: pytest says whether the atlas data is right, bun whether a map is

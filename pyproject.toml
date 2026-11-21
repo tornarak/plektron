@@ -95,7 +95,18 @@ dev = [
     # client and says so on every import. Taking the warning on a dependency
     # added today would be inheriting a migration we can simply not need.
     "httpx2>=2.9",
+    # `-n auto --dist loadfile` for a full run (`harness/README.md` §Tests).
+    "pytest-xdist>=3.8.0",
 ]
+
+# -------------------------------------------------------------------- pytest
+#
+# **`--durations=10` on every run, as measurement, never a gate.** A memo that
+# stopped hitting once cost two minutes a run with nothing failing; the ten
+# slowest tests printed under every run are how the next one gets seen.
+# `-n` is deliberately absent: a single-file run should not start a worker per core.
+[tool.pytest.ini_options]
+addopts = "--durations=10"
 
 # ---------------------------------------------------------------------- ruff
 #

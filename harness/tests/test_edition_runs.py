@@ -797,24 +797,32 @@ def _figrefs_cli(*argv):
     return json.loads(r.output[r.output.index("{"):])
 
 
-def test_the_counts_are_over_every_mark_and_not_over_the_listing():
+@pytest.fixture(scope="module")
+def figrefs_all():
+    """`figrefs --all`, once for the module: a whole-corpus walk, and every test
+    below that reads it bare reads the same answer. A flag under test stays its
+    own invocation."""
+    return _figrefs_cli("--all")
+
+
+def test_the_counts_are_over_every_mark_and_not_over_the_listing(figrefs_all):
     """A `--refused` listing is a worklist. One reporting its own length as the
     census would say the corpus is nothing but its defects, which is the reading
     a reader takes from a count printed under a table."""
-    whole = _figrefs_cli("--all")
+    whole = figrefs_all
     refused = _figrefs_cli("--all", "--refused")
     assert whole["counts"] == refused["counts"]
     assert len(refused.get("figrefs", [])) < len(whole["figrefs"])
     assert all(r["state"] != "link" for r in refused.get("figrefs", []))
 
 
-def test_limit_cuts_the_listing_and_leaves_the_counts():
+def test_limit_cuts_the_listing_and_leaves_the_counts(figrefs_all):
     one = _figrefs_cli("--all", "--limit", "1")
     assert len(one["figrefs"]) == 1
-    assert one["counts"] == _figrefs_cli("--all")["counts"]
+    assert one["counts"] == figrefs_all["counts"]
 
 
-def test_the_census_agrees_with_what_the_reading_view_serves():
+def test_the_census_agrees_with_what_the_reading_view_serves(figrefs_all):
     """**The point of routing the census through `figref_rows`.** Two answers to
     one question are free to disagree and to go on disagreeing unnoticed, which
     is what a census exists to prevent — so this asserts they are one answer:
@@ -824,7 +832,7 @@ def test_the_census_agrees_with_what_the_reading_view_serves():
     from fastapi.testclient import TestClient
 
     from harness.web import create_app
-    rows = _figrefs_cli("--all")["figrefs"]
+    rows = figrefs_all["figrefs"]
     refs = sorted({r["ref"] for r in rows if r["state"] != "link"})
     c = TestClient(create_app(Path("."), drafts=True))
     for ref in refs:
