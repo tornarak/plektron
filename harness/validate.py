@@ -818,6 +818,11 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
     cited = apparatus.authority_names(
         Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
     marked = unmarked = 0
+    # **The elements, not their `id()`s.** An lxml element is a proxy made on
+    # demand. Once `marks` is rebound the proxy is freed, and the node's next
+    # proxy may or may not land at the same address. An id set therefore passed
+    # or failed on heap state: a spurious error, or a ref outside every block
+    # wrongly cleared. Holding the proxy keeps it the node's one proxy.
     seen = set()
     for block in root.iter():
         if not isinstance(block.tag, str):
@@ -825,7 +830,7 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
         if etree.QName(block).localname not in FIGREF_BLOCKS:
             continue
         flat, marks = _figref_flat(block)
-        seen.update(id(el) for _, _, el in marks)
+        seen.update(el for _, _, el in marks)
         want = {(s["start"], s["end"]): s for s in figrefs.scan(flat)
                 if not figrefs.foreign_citation(flat[:s["start"]], cited)}
         # **A footnote reference is re-derived here too, by its own rule.** It is
@@ -923,7 +928,7 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
     # block — inside a `<figDesc>`, or loose in the body — is an error rather
     # than a silent pass.
     for el in root.iter(f"{{{TEI_NS}}}ref"):
-        if id(el) in seen:
+        if el in seen:
             continue
         marked += 1
         r.errors.append(
