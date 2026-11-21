@@ -584,7 +584,10 @@ def standing(ref: str, root: Path = Path(".")) -> dict[int, dict]:
     for i, v in load_proposal(ref, root).items():
         if v.get("native") or v.get("class") == "doubt":
             continue
-        if not prose_only(v["text"], rules):
+        # A line with no `text` key is one a reader touched without keying (a note
+        # set on a discarded line, 1-063 l12): nothing of it stands, and reading
+        # the key bare took the whole review index down.
+        if "text" not in v or not prose_only(v["text"], rules):
             continue
         out[i] = {k: v[k] for k in ("text", "note", "class") if k in v}
     return out

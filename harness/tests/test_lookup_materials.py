@@ -238,6 +238,20 @@ def test_a_form_listed_as_its_stem_is_in_the_text(text):
                    for i in check(p, "1-024", text))
 
 
+def test_a_form_after_the_single_low_quote_is_in_the_text(text):
+    """The nested quotation inside `«…»` opens with the single `‚` (1-383 l22),
+    which the strip once kept, so the form after it read as not set."""
+    from harness.proposal_check import check
+    rv = text / "review" / "1-025"
+    rv.mkdir(parents=True)
+    p = rv / "proposal.json"
+    p.write_text(json.dumps({"ref": "1-025", "lines": {
+        "0": {"text": nfd("говори: ‚Эђэ́ј!‘» Пошелъ"), "native": nfd("Эђэ́ј")}}},
+        ensure_ascii=False), encoding="utf-8")
+    assert not any(i["issue"] == "native form not in the line's text"
+                   for i in check(p, "1-025", text))
+
+
 def test_a_page_whose_every_line_stands_is_adjudicated_without_a_decision(text):
     """It posts nothing, by design, so the file never appears; counting only the
     file sent the next-page picker back to 1-052 forever."""

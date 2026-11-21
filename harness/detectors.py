@@ -333,11 +333,12 @@ SUFFIX_MARK_DROPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 # store, each splitting a real form's count.
 #
 # **The guillemets and the low-9 quote are the Russian print's quotes**, the 1900
-# *Materials*' `«…»` and `„…“`, and they are here for the curly quotes' reason:
+# *Materials*' `«…»` and `„…“`, and the single `‚…‘` it sets for a quotation
+# inside `«…»` (1-258, 1-328, 1-383), here for the curly quotes' reason:
 # that book's machine-read native candidates carried 340 `«` and 154 `»` stuck
 # to an edge, each making its token unkeyable for `lexicon lookup`. *The Chukchee* sets none but
 # one `„` in English (`3-158`), so its native tokens are unchanged.
-EDGE_PUNCT = "\"()[]{}.,;:!?—\u2013-*\u2020\u2021\u00A7\u00B6“”‘’„«»¹²³⁴⁵⁶⁷⁸⁹"
+EDGE_PUNCT = "\"()[]{}.,;:!?—\u2013-*\u2020\u2021\u00A7\u00B6“”‘’„‚«»¹²³⁴⁵⁶⁷⁸⁹"
 
 #: An English possessive, straight or curly. `EDGE_PUNCT` cannot reach it: the
 #: token ends in `s`, so the strip stops before the apostrophe and `Orion’s`

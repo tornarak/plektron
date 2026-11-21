@@ -974,6 +974,12 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     if lex_all is None:
         lex_all = _lexicon_loader(root, ())
     for idx, rec in sorted(data.get("lines", {}).items(), key=key_order):
+        # A line with no `text` key is not a blank line, which is keyed `""`: it
+        # is one a reader set some other field on without keying (a note on a
+        # discarded line, 1-063 l12), and `ocr review` read it as a reading.
+        if "text" not in rec:
+            out.append(issue(idx, "line has no text field",
+                             detail="key it (an empty box is \"\") or remove the entry"))
         text = rec.get("text", "")
         resolved = rec.get("resolved", "")
         nclass, note = rec.get("class", ""), rec.get("note", "")
