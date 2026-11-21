@@ -117,6 +117,9 @@ finish.
 - **Pre-1918 orthography as printed**: `ѣ і ѳ ъ`, `-аго`. Never modernise, never
   correct the author. A compositor's slip is keyed as set, with a `print` note
   (`неподвлежно`, `повѣстиванія`).
+- **A stress acute printed on a Russian word is keyed**, as U+0301 on its
+  vowel (the editor, 2026-11-21: `о́ставка`, 1-391 l32). Zoom it first: a
+  speck above a Russian letter is not an accent (1-325 l6, l16).
 - **The copies' `ь` after a finite verb is weak evidence.** Both read the hard
   sign as `ь` (`говоритъ`, `сидятъ`, `сталъ`, `тотъ`) on most pages: readers
   corrected it some 650 times on 81 of the first 93 restored pages, and the
