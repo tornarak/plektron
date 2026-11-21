@@ -281,8 +281,13 @@ def test_a_layer_that_dropped_the_tall_l_still_reaches_the_form(text):
     that is not there, so the ratified side is also compared with its tall l
     taken out — and only that side, and only as a whole word."""
     t = marks.handle_table(text)
-    assert marks.dropped_reduction(nfd("Кэ́lє"), t) == marks.reduction(nfd("Кэє"), t)
-    assert marks.dropped_reduction(nfd("Ајӈан̀ва́т"), t) == ""   # no l to drop
+    assert marks.dropped_reductions(nfd("Кэ́lє"), t) == {marks.reduction(nfd("Кэє"), t)}
+    assert marks.dropped_reductions(nfd("Ајӈан̀ва́т"), t) == set()   # no l to drop
+    # Some of them, not only all: copy A kept the heading's capital L and lost
+    # the final tall l, `Lýмны` for `Lѵ́мӈыl` (1-337, 2026-11-21).
+    got = marks.dropped_reductions(nfd("Lѵ́мӈыl"), t)
+    assert marks.reduction(nfd("Lѵ́мӈы"), t) in got
+    assert marks.reduction(nfd("ѵ́мӈы"), t) in got and len(got) == 3
     lines = LINES + [nfd("съ Кэ́lє, а также")]
     (text / "gt" / "ocr" / f"chukchi-materials-{REF}.xml").write_text(
         _alto(lines), encoding="utf-8")

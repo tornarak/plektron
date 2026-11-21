@@ -56,8 +56,9 @@ def page_forms(path: Path, ref: str, root: Path, rules, table,
             tok = m.group().strip(EDGE_PUNCT)
             if tok and not tier2(tok, rules) and bears_inventory(tok, rules):
                 out[marks.reduction(tok, table)] += 1
-                if dropped and (d := marks.dropped_reduction(tok, table)):
-                    out[d] += 1
+                if dropped:
+                    for d in marks.dropped_reductions(tok, table):
+                        out[d] += 1
     return out
 
 
