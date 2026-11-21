@@ -70,7 +70,8 @@ def root(tmp_path: Path) -> Path:
     (tmp_path / "config").mkdir(exist_ok=True)
     from conftest import write_zone_config
     write_zone_config(tmp_path)
-    shutil.copy(Path("config") / "lines.json", tmp_path / "config")
+    from harness.lines_config import config_path
+    shutil.copy(config_path(Path(".")), tmp_path / "config")
     alto = tmp_path / "gt" / "ocr" / "chukchi-1-048.xml"
     alto.parent.mkdir(parents=True)
     alto.write_text(

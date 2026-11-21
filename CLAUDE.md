@@ -144,7 +144,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             entity-images.json  the picture ledger, derived but tracked for
               geo/'s reason; tools/entity_images.py writes it.
     config/ what a pass is tuned by, validated at load — zones.json
-            lines.json marks.json — and the editor's rulings over
+            marks.json (lines.json is the workspace's) — and the editor's rulings over
             one: marks_exempt.json lexicon_extra.txt, `#ed` **rank** but no part
             of the edition, which is why they sit here and not in it. keying.json
             is the notation's tables: the workspace's, with a text's attested
