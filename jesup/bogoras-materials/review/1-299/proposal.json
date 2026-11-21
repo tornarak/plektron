@@ -1,0 +1,186 @@
+{
+ "ref": "1-299",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "II, 89. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 243"
+  },
+  "1": {
+   "text": "«Нѣтъ, смотрятъ глазами.» — «Ч́эк-а́lва-ва́lађ¹)! Единственную дочку",
+   "native": "Ч́эк-а́lва-ва́lађ",
+   "resolved": "Ч́эк-а́lва-ва́lађ: U+0301 acute on Ч (sits above the stem of Ч, not on э), U+0301 acute on а in а́lва, U+006C tall l twice, U+0301 acute on а in ва́lађ, U+0452 ђ",
+   "note": "Acute sits over the right stem of Ч, left of э; keyed Ч́эк. Footnote 1 glosses the exclamation «весьма странно!», very strange!. The copies read ђ at the end as g/ag; scan shows ђ. Doubt: acute on Ч versus a displaced acute for э (Чэ́к).",
+   "class": "doubt"
+  },
+  "2": {
+   "text": "хочешь увезти?» — «Ы!» — «Ну, если увезешь, то надо дорожный мѣшокъ."
+  },
+  "3": {
+   "text": "Пойди въ жилище на правой сторонѣ, на задней стѣнѣ виситъ тюленій"
+  },
+  "4": {
+   "text": "чемоданъ, принеси сюда!» Въ жилищѣ на правой сторонѣ живетъ одинъ"
+  },
+  "5": {
+   "text": "духъ, всѣхъ страшнѣе. Четыре ноги, четыре руки, лица нѣтъ, только"
+  },
+  "6": {
+   "text": "насть; вмѣсто зубовъ желѣзныя крючья. Половина тѣла желѣзная, поло-"
+  },
+  "7": {
+   "text": "вина каменная. Онъ еще не ѣлъ отъ начала вѣковъ²), ибо зарытъ не-"
+  },
+  "8": {
+   "text": "движно въ скалу, только долгими руками шаритъ вокругъ себя, не видя."
+  },
+  "9": {
+   "text": "Пошелъ парень на гору, повернулся къ югу, поставилъ подолъ, прибѣжала"
+  },
+  "10": {
+   "text": "горная живность. Олени, бараны, россомахи, медвѣди нападали въ подолъ."
+  },
+  "11": {
+   "text": "Подошелъ ко входу, швырнулъ внутрь. О, задвигались руки, одна у другой"
+  },
+  "12": {
+   "text": "отнимаютъ куски, суютъ по четыре цѣлыхъ туши въ ротъ всѣ вмѣстѣ,"
+  },
+  "13": {
+   "text": "давится Кэ́lє отъ радости! Сдернулъ мѣшокъ съ задней стѣны прямо надъ",
+   "as_typed": "давится {Ke_1'l_0e_2} отъ радости! Сдернулъ мѣшокъ съ задней стѣны прямо надъ",
+   "native": "Кэ́lє",
+   "resolved": "Кэ́lє: U+0301 acute on э, U+006C tall l, U+0454 є"
+  },
+  "14": {
+   "text": "его пастью, скорѣе вонъ! Пришелъ къ тещѣ. «Wађо́!» — «Принесъ?» —",
+   "as_typed": "его пастью, скорѣе вонъ! Пришелъ къ тещѣ. «{W_0ag_1o'}!» — «Принесъ?» —",
+   "native": "Wађо́",
+   "resolved": "Wађо́: U+0057 Latin W, U+0452 ђ, U+0301 acute on о"
+  },
+  "15": {
+   "text": "«Принесъ.» — «А тамошній хозяинъ что?» — «Ничего.» — «Онъ спитъ,",
+   "note": "Box 15 and the overlapping box 16 cover one printed row; the row is keyed whole here and 16 empty. Box 15 itself ends at the opening « before Онъ, box 16 starts at «Ничего.», so the split of the tail between the two boxes is the editor to look at.",
+   "class": "layout"
+  },
+  "16": {
+   "text": "",
+   "note": "Second box lying inside the full row of box 15 (starts at «Ничего.» and runs to «Онъ спитъ,); same print as line 15, keyed empty there.",
+   "class": "artifact"
+  },
+  "17": {
+   "text": "должны быть?» — «Нѣтъ, движетъ руками, глазами не смотритъ, глазъ"
+  },
+  "18": {
+   "text": "нѣтъ.» — «Тытэ́ӈэт вэ́рін³)! Послѣднюю дочку хочешь увезти! Если хочешь",
+   "native": "Тытэ́ӈэт вэ́рін",
+   "resolved": "Тытэ́ӈэт вэ́рін: U+0301 acute on э, U+04C8 ӈ, U+0301 acute on э of вэ́рін, U+0456 і",
+   "note": "Footnote 3 glosses вэ́рін as «вотъ такъ, диво!», an exclamation of surprise, what a marvel!. The print sets a space between Тытэ́ӈэт and вэ́рін, whereas the ratified spelling in another place is one word Тытэ́ӈэтвэрін; keyed as the scan shows.",
+   "class": "semantic"
+  },
+  "19": {
+   "text": "увезти, гдѣ твои олени? Поди, лови!» — «Эђэ́й!» Пошелъ по сѣндухѣ,",
+   "native": "Эђэ́й",
+   "resolved": "Эђэ́й: U+0452 ђ, U+0301 acute on э, U+0439 й"
+  },
+  "20": {
+   "text": "нашелъ густой тальникъ, толкнулъ ногой, стало большое стадо; бѣгутъ"
+  },
+  "21": {
+   "text": "олени въ разныя стороны. «Если есть олени, гдѣ погонщики?» — «Эђэ́й!»",
+   "native": "Эђэ́й",
+   "resolved": "Эђэ́й: U+0452 ђ, U+0301 acute on э, U+0439 й"
+  },
+  "22": {
+   "text": "Пошелъ на сѣндуху, нашелъ чащинникъ, толкнулъ ногой, стали погонщики,"
+  },
+  "23": {
+   "text": "бѣгутъ справа и слѣва у стада. «Моя дочка не привыкла работать. Она"
+  },
+  "24": {
+   "text": "будетъ ѣхать въ кибиткѣ. Гдѣ домашняя работница?» Тутъ разсердился"
+  },
+  "25": {
+   "text": "Јэјэ́мђун: «Катта́м ме́ркычђіін! Я много сдѣлалъ, сдѣлай ты хоть одно!",
+   "as_typed": "{Je_1je_1'mg_1un}: «{Katta'm} {me'rkyc_1g_1i_1i_1n}! Я много сдѣлалъ, сдѣлай ты хоть одно!",
+   "native": "Јэјэ́мђун Катта́м ме́ркычђіін",
+   "resolved": "Јэјэ́мђун: U+0408 Ј, U+0301 acute on э, U+0452 ђ; Катта́м: U+0301 acute on а; ме́ркычђіін: U+0301 acute on е, U+0452 ђ, U+0456 і twice"
+  },
+  "26": {
+   "text": "Или ты можешь только истреблять людей?» Сдѣлала Аӈӄа́lө рабыню; лицомъ",
+   "as_typed": "Или ты можешь только истреблять людей?» Сдѣлала {An_1k_1a'l_0o_1} рабыню; лицомъ",
+   "native": "Аӈӄа́lө",
+   "resolved": "Аӈӄа́lө: U+04C8 ӈ, U+04C4 ӄ, U+0301 acute on а, U+006C tall l, U+04E9 ө"
+  },
+  "27": {
+   "text": "красива, но одинъ глазъ кривъ. Въ насмѣшку сдѣлала кривую рабыню."
+  },
+  "28": {
+   "text": "«Пускай», подумалъ. Покочевалъ со стадомъ въ свою землю. Со всѣхъ сто-"
+  },
+  "29": {
+   "text": "ронъ съѣзжаются люди смотрѣть на его поѣздъ. Молодые парни говорятъ:"
+  },
+  "30": {
+   "text": "«О, дочь жены Аӈӄа́lө очень красива по слухамъ, посмотримъ хоть разъ!»",
+   "as_typed": "«О, дочь жены {An_1k_1a'l_0o_1} очень красива по слухамъ, посмотримъ хоть разъ!»",
+   "native": "Аӈӄа́lө",
+   "resolved": "Аӈӄа́lө: U+04C8 ӈ, U+04C4 ӄ, U+0301 acute on а, U+006C tall l, U+04E9 ө"
+  },
+  "31": {
+   "text": "Увидѣли лицо рабыни: «Ого», говорятъ, «не слишкомъ красива. Лицо"
+  },
+  "32": {
+   "text": "смѣется глазамъ, но все-таки кривая!» Другіе говорятъ: «Нѣтъ, это не та,"
+  },
+  "33": {
+   "text": "это — рабыня! Хозяйка въ кибиткѣ.» Пристали къ мужу: «Дай взглянуть"
+  },
+  "34": {
+   "text": "на дочь жены Аӈӄа́lө!» — «Ӄаре́м⁴)! Если посмотрите, умрете!» — «Э-э-э!»",
+   "as_typed": "на дочь жены {An_1k_1a'l_0o_1}!» — «{K_1are'm}⁴)! Если посмотрите, умрете!» — «Э-э-э!»",
+   "native": "Аӈӄа́lө Ӄаре́м",
+   "resolved": "Аӈӄа́lө: U+04C8 ӈ, U+04C4 ӄ, U+0301 acute on а, U+006C tall l, U+04E9 ө; Ӄаре́м: U+04C3 Ӄ, U+0301 acute on е",
+   "note": "Footnote 4 glosses Ӄаре́м as «не дамъ!», a refusal, I will not give!. Hook of Ӄ runs into the stroke, so ӄ.",
+   "class": "semantic"
+  },
+  "35": {
+   "text": "Пріѣхали на мѣсто. Съѣзжается народъ больше прежняго. Старики о по-"
+  },
+  "36": {
+   "text": "сохахъ, пожилые люди, средняго возраста, молодые люди. Старики говорятъ:"
+  },
+  "37": {
+   "text": "",
+   "note": "A box over the footnote rule, with no letters: keyed empty. The footnote lines below are keyed by the scan; the text layers pair them one box early.",
+   "class": "layout"
+  },
+  "38": {
+   "text": "1) Въ буквальномъ переводѣ: «весьма странно!» равносильно нашему «ахъ,",
+   "note": "layout: box order is footnote 1 line 1 here, whereas the witness paired this text with box 37.",
+   "class": "layout"
+  },
+  "39": {
+   "text": "чортъ возьми!»"
+  },
+  "40": {
+   "text": "2) тот-төмwатађне́пу — буквально «отъ начала перваго созданія».",
+   "native": "тот-төмwатађне́пу",
+   "resolved": "тот-төмwатађне́пу: U+04E9 ө, U+0077 Latin w, U+0452 ђ, U+0301 acute on е",
+   "note": "Footnote 2 glosses тот-төмwатађне́пу as «отъ начала перваго созданія», from the beginning of the first creation. Copies read ђ as д; scan shows the ђ shape. буквально: the print sets the н of буквально like п at 2x; sense decides.",
+   "class": "semantic"
+  },
+  "41": {
+   "text": "3) Выраженіе удивленія, равносильно нашему «вотъ такъ, диво!»",
+   "note": "Box 41 holds footnote 3 only (zoomed); footnote 4 is line 42.",
+   "class": "layout"
+  },
+  "42": {
+   "text": "4) Выражаетъ отказъ; равносильно русскому «не дамъ!»",
+   "class": "semantic",
+   "note": "Footnote 4, in the box the editor drew on 2026-11-21: «Выражаетъ отказъ; равносильно русскому „не дамъ!“», expresses refusal, equal to the Russian 'I won't give it!' It glosses Ӄаре́м (l34)."
+  }
+ }
+}

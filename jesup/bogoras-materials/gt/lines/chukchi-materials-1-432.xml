@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Layout>
+    <Page ID="corr_page_1-432" PHYSICAL_IMG_NR="1" WIDTH="4768" HEIGHT="7008">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4768" HEIGHT="7008">
+        <TextBlock ID="corr_1-432-5430_block" HPOS="1173" VPOS="5430" WIDTH="2984" HEIGHT="92">
+          <Shape>
+            <Polygon POINTS="1173 5430 4157 5430 4157 5522 1173 5522"/>
+          </Shape>
+          <TextLine ID="corr_1-432-5430" BASELINE="1173 5522 4157 5522" HPOS="1173" VPOS="5430" WIDTH="2984" HEIGHT="92">
+            <Shape>
+              <Polygon POINTS="1173 5430 4157 5430 4157 5522 1173 5522"/>
+            </Shape>
+            <String CONTENT="ходилъ.» Говоритъ: «Ну-ка, пойдемъ! Я нашелъ (на комъ) свататься. А" HPOS="1173" VPOS="5430" WIDTH="2984" HEIGHT="92"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
