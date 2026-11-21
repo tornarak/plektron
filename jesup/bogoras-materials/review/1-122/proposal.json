@@ -1,0 +1,152 @@
+{
+ "ref": "1-122",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "66 Г. БОГОРАЗЪ, I,10."
+  },
+  "1": {
+   "text": "В.",
+   "class": "layout",
+   "note": "initial В. of the running head \"В. Г. БОГОРАЗЪ\" boxed on its own beside line 0; line 0 keyed without it"
+  },
+  "9": {
+   "text": "Записано отъ чукчи Тынпу́урђын’а осенью 1897 года на Походской вискѣ.",
+   "native": "Тынпу́урђын’а",
+   "resolved": "Тынпу́урђын’а: U+0301 acute on first у, U+0452 ђ, U+2019 curly apostrophe before ending а",
+   "class": "semantic",
+   "note": "Тынпу́урђын’а: name of the narrator, a чукча, recorded autumn 1897; ’ is the printed curly apostrophe before the Russian ending"
+  },
+  "10": {
+   "text": "130 тэкаю пойди! Потомъ Походскую виску деревомъ мы перегородимъ, опять",
+   "class": "print",
+   "note": "тэкаю is keyed as printed (э between т and к; the dot above т is a speck), confirmed at 2x. The 130 at the head of the line is printed. Russian, not native."
+  },
+  "11": {
+   "text": "тотъ пай тебѣ дамъ. Потомъ сельдятку неводомъ полови, опять часть сель-"
+  },
+  "12": {
+   "text": "дятки тебѣ дамъ! Потомъ зимой продавай, обогащайся!» Такъ то настала"
+  },
+  "13": {
+   "text": "зима, я сказалъ: «Пусть я порознь стану (жить)!» Сказалъ: «Да! какъ"
+  },
+  "14": {
+   "text": "хочешь!» Я сказалъ: «Ну, мой пай дай!» Васька заговорилъ, сказалъ мнѣ:"
+  },
+  "15": {
+   "text": "135 «Нѣтъ твоего пая!» Ничего не далъ. Негодяй этотъ русакъ, лживый"
+  },
+  "16": {
+   "text": "человѣкъ!..."
+  },
+  "17": {
+   "text": "Примѣчанія къ № 10."
+  },
+  "18": {
+   "text": "1 (стр. 2). а̂ттоора́lын «хозяинъ стойбища», собственно, человѣкъ, по-",
+   "native": "а̂ттоора́lын",
+   "resolved": "а̂ттоора́lын: U+0302 circumflex on initial а (no diaeresis), U+0301 acute on а, U+006C tall l",
+   "class": "semantic",
+   "note": "а̂ттоора́lын «хозяинъ стойбища», master of the camp (lit. the man who pitches his tent in front)"
+  },
+  "19": {
+   "text": "ставившій свой шатеръ впереди, такъ какъ главный человѣкъ на стойбищѣ всегда"
+  },
+  "20": {
+   "text": "выдвигаетъ свое жилище впередъ."
+  },
+  "21": {
+   "text": "2 (стр. 4). чаwчуwа̀-ђа́јмычы̂-lа́ўlчыӈын «богатый оленями, разбога-",
+   "native": "чаwчуwа̀-ђа́јмычы̂-lа́ўlчыӈын",
+   "resolved": "чаwчуwа̀-ђа́јмычы̂-lа́ўlчыӈын: U+0077 w twice, U+0300 grave on а after w, U+0452 ђ, U+0301 acute on а, U+0458 ј, U+0302 circumflex on ы, U+006C tall l twice, U+0301 acute on а, U+0306 breve on у, U+04C8 ӈ",
+   "class": "semantic",
+   "note": "чаwчуwа̀-ђа́јмычы̂-lа́ўlчыӈын, «богатый оленями, разбогатѣвшій человѣкъ», rich in reindeer, a man grown rich: a hyphened compound. The coordinator confirmed at 2x the ђ (a flat top bar), the circumflex over the final ы of -мычы̂, the two tall l's, the ӈ, and the grave on the а after w."
+  },
+  "22": {
+   "text": "тѣвшій человѣкъ». ча́wчу «богатый оленями», также служитъ племеннымъ именемъ",
+   "native": "ча́wчу",
+   "resolved": "ча́wчу: U+0301 acute on а, U+0077 w",
+   "class": "semantic",
+   "note": "ча́wчу «богатый оленями», rich in reindeer; also a tribal name of the reindeer Chukchee in contrast to the maritime"
+  },
+  "23": {
+   "text": "оленныхъ чукочъ въ противоположность приморскимъ. ђа́јмычыlын «человѣкъ,",
+   "native": "ђа́јмычыlын",
+   "resolved": "ђа́јмычыlын: U+0452 ђ, U+0301 acute on а, U+0458 ј, U+006C tall l",
+   "class": "semantic",
+   "note": "ђа́јмычыlын «человѣкъ, богатый тѣмъ богатствомъ, которое пріобрѣтается торговлей», man rich in trade goods (furs, tea, tobacco); ђ read with continuous top bar"
+  },
+  "24": {
+   "text": "богатый тѣмъ богатствомъ, которое пріобрѣтается торговлей», — мѣхами, чаемъ, таба-"
+  },
+  "25": {
+   "text": "комъ и другими товарами, наконецъ даже деньгами. Въ данномъ случаѣ оленеводъ"
+  },
+  "26": {
+   "text": "Айгынто, отправляющійся для торга въ Среднеколымскъ, является и ча́wчу и ђа́јмы-",
+   "native": "ча́wчу ђа́јмы-",
+   "resolved": "ча́wчу ђа́јмы-: U+0301 acute on а, U+0077 w, U+0452 ђ, U+0301 acute on second а, U+0458 ј"
+  },
+  "27": {
+   "text": "чыlын; но очень часто эти богатства являются отдѣльно другъ отъ друга; богатый",
+   "native": "чыlын",
+   "resolved": "чыlын: U+006C tall l"
+  },
+  "28": {
+   "text": "оленеводъ не имѣетъ ни чаю, ни табаку, ничего, кромѣ оленей; а богатый мѣхами,"
+  },
+  "29": {
+   "text": "русскими и американскими товарами приморскій торговецъ покупаетъ себѣ на пищу"
+  },
+  "30": {
+   "text": "убойныхъ оленей на сосѣднихъ стойбищахъ."
+  },
+  "31": {
+   "text": "3 (стр. 6). кы́т-ӄамы́твае̂ «сильно наѣлся, нажрался». У чукочъ главное",
+   "native": "кы́т-ӄамы́твае̂",
+   "resolved": "кы́т-ӄамы́твае̂: U+0301 acute on first ы, U+04C4 ӄ, U+0301 acute on second ы, U+0302 circumflex on final е",
+   "class": "semantic",
+   "note": "кы́т-ӄамы́твае̂ «сильно наѣлся, нажрался», ate his fill, gorged; ӄ has the separate arm of К"
+  },
+  "32": {
+   "text": "значеніе имѣетъ вечерняя трапеза и большей частью они отъ вечера до вечера почти"
+  },
+  "33": {
+   "text": "ничего не ѣдятъ, особенно если заняты какой нибудь работой."
+  },
+  "34": {
+   "text": "4 (стр. 12). кона́ђте нэ́ђтынэт, ъмыlо́ і́рыт «штаны сняли, все платье».",
+   "as_typed": "4 (стр. 12). кона́ђте нэ́ђтынэт, {qmyl_0o'} і́рыт «штаны сняли, все платье».",
+   "native": "кона́ђте нэ́ђтынэт ъмыlо́ і́рыт",
+   "resolved": "кона́ђте нэ́ђтынэт ъмыlо́ і́рыт: U+0301 acute on а, U+0452 ђ, U+0301 acute on э, U+0452 ђ, U+044A ъ, U+006C tall l, U+0301 acute on о, U+0456 і with U+0301 acute",
+   "class": "doubt",
+   "note": "кона́ђте нэ́ђтынэт ... «штаны сняли, все платье», they took off the trousers, all the clothing. Both letters keyed ђ by the coordinator at 4x, against the reader's ӄ and copy A: a flat top bar with a serif, and the bowl falling into the hook, as in ђа́јмычыlын l21 and l23, not the к-armed ӄ of ӄӓнпэ́тынэт l39. Copy B read the second word подтынэт."
+  },
+  "35": {
+   "text": "Трупъ умершаго человѣка немедленно раздѣваютъ до нага и кладутъ на новыя"
+  },
+  "36": {
+   "text": "шкуры, обернутыя шерстью внизъ, а мездрой вверхъ, и укрываютъ его съ головой"
+  },
+  "37": {
+   "text": "оленьими шкурами, тоже мездрой вверхъ. Одѣваютъ его въ смертное платье только"
+  },
+  "38": {
+   "text": "на другой день передъ погребеніемъ."
+  },
+  "39": {
+   "text": "5 (стр. 17). ӄӓнпэ́тынэт «разбери ихъ, т. е. туши». рыпэ́эркын «раз-",
+   "native": "ӄӓнпэ́тынэт рыпэ́эркын",
+   "resolved": "ӄӓнпэ́тынэт рыпэ́эркын: U+04C4 ӄ, U+0308 diaeresis on а, U+0301 acute on э, U+0301 acute on first э of рыпэ́эркын",
+   "class": "semantic",
+   "note": "ӄӓнпэ́тынэт «разбери ихъ, т. е. туши», take them apart, i.e. the carcasses; рыпэ́эркын «разбивать, разбирать тушу мяса на части», to cut a carcass into parts. ӄ (a К-arm into the hook) and the diaeresis on ӓ were confirmed at 2x; the н lacks its crossbar in the print."
+  },
+  "40": {
+   "text": "бивать, разбирать тушу мяса на части»."
+  }
+ }
+}

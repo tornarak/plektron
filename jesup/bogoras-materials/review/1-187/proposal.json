@@ -1,0 +1,93 @@
+{
+ "ref": "1-187",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,32. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 131",
+   "class": "layout",
+   "note": "Running head: copy boxes I,32. as part of line 0; Roman numeral keyed Latin I."
+  },
+  "1": {
+   "text": "32."
+  },
+  "2": {
+   "text": "Lѵ́˙мӈыl.",
+   "native": "Lѵ́˙мӈыl",
+   "resolved": "Lѵ́˙мӈыl: U+004C Latin L, U+0475 ѵ, U+0301 acute on ѵ, U+02D9 dot above (raised dot right of ѵ), U+043C м, U+04C8 ӈ, U+044B ы, U+006C tall l",
+   "class": "doubt",
+   "note": "Heading. The coordinator rekeyed it off the scan (2x): the vowel is ѵ with an acute, not у, and the letter after м is the hooked н, ӈ, not ц. The copies read Lумны and Lумцы. A raised dot stands right of ѵ, the same mark as wѵ́˙lђы and lѵ́˙мђыlѵ˙м on 1-144, keyed U+02D9 as there. No ruling covers that dot. The ratified Lѵ́мӈыl (1-180 l3, with no dot on its scan) lacks it."
+  },
+  "3": {
+   "text": "",
+   "class": "artifact",
+   "note": "Small box over the full stop already inside line 2 box; keyed empty."
+  },
+  "17": {
+   "text": "Записано на р. Молондѣ отъ чукчи Рэ́мкыlын’а.",
+   "as_typed": "Записано на р. Молондѣ отъ чукчи {Re_1'mkyl_0yn}’а.",
+   "native": "Рэ́мкыlын",
+   "resolved": "Рэ́мкыlын: U+0301 acute on э, U+006C tall l",
+   "class": "semantic",
+   "note": "Рэ́мкыlын’а: informant name (Remkylin), the narrator; counterpart in The Chukchee is Reˊmkɪlɪn, Guest."
+  },
+  "18": {
+   "text": "Сказка."
+  },
+  "19": {
+   "text": "Волкъ по полю ходилъ, дикаго оленя теленка нашелъ. «Такъ», гово-"
+  },
+  "20": {
+   "text": "рить, «пусть съѣмъ тебя!» «Напрасно ты! слишкомъ я сухъ. Пусть ты от-"
+  },
+  "21": {
+   "text": "пустишь меня. Пусть на будущій годъ двухлѣткомъ стану!» — «Согласенъ!"
+  },
+  "22": {
+   "text": "пусть на будущій годъ!» Отпустилъ. Насталъ будущій годъ опять, нашелъ"
+  },
+  "23": {
+   "text": "его снова. «А что? въ какомъ положеніи твое спокойствіе?» — «Худо, право. 5"
+  },
+  "24": {
+   "text": "Все въ бѣготнѣ я пребывалъ. Очень я сухъ. Пусть на будущій годъ, трех-"
+  },
+  "25": {
+   "text": "лѣткомъ стану!» Насталъ будущій годъ опять, все еще отказывается: пусть"
+  },
+  "26": {
+   "text": "четырехлѣткомъ. Наконецъ сталъ быкомъ. Навѣстилъ его опять волкъ:"
+  },
+  "27": {
+   "text": "«А что? дѣйствительно, рости ты окончилъ; ожирѣлъ. Какъ разъ теперь"
+  },
+  "28": {
+   "text": "мы закусимъ, вдвоемъ съ тобой!» — «Согласенъ, но въ состязаніи бѣгомъ"
+  },
+  "29": {
+   "text": "хватай меня. Настигнешь, убьешь!» Побѣжали, стали состязаться. Весьма 10"
+  },
+  "30": {
+   "text": "быстръ дикій олень, догнать его не можетъ волкъ. «Стой, стой! подожди"
+  },
+  "31": {
+   "text": "меня! я не могу!» — «Ухъ! Къ сожалѣнію, какже (ждать)? вѣдь я торо-"
+  },
+  "32": {
+   "text": "плюсь, какже... не могу ждать!» Стали ругаться, заговорили. Говорилъ"
+  },
+  "33": {
+   "text": "волкъ, сказалъ ему: «Ты худо-рогаго (оленя) сынъ!» Дикій олень сказалъ:"
+  },
+  "34": {
+   "text": "«Ты облѣзло-хвостаго (волка) сынъ!»"
+  },
+  "35": {
+   "text": "",
+   "class": "artifact",
+   "note": "Speck (a tick below the text), no letters; apparatus signature mark, keyed empty."
+  }
+ }
+}
