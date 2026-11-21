@@ -1,0 +1,206 @@
+{
+ "ref": "1-328",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "272 Г. БОГОРАЗЪ, II,100.",
+   "note": "running head; II,100 keyed tight, the form restored pages carry 71 times to 3; В. is boxed separately as line 1",
+   "class": "layout"
+  },
+  "1": {
+   "text": "В.",
+   "note": "Initial В. of the running head «В. Г. БОГОРАЗЪ», boxed on its own beside line 0.",
+   "class": "layout"
+  },
+  "2": {
+   "text": "ни косточки. Человѣкъ не листокъ, на сѣндухѣ куда спрячется? Какой"
+  },
+  "3": {
+   "text": "Ва́ырђын¹) его унесъ?» Въ эту ночь легли спать. На утро говоритъ второй",
+   "native": "Ва́ырђын",
+   "resolved": "Ва́ырђын: U+0301 acute on а, U+0452 ђ",
+   "note": "Copies read the form Ваыркын; scan shows ђ and acute on а. Verb ending говоритъ keyed ъ by prior.",
+   "class": "draft"
+  },
+  "4": {
+   "text": "братъ: «Я видѣлъ сонъ. Братъ нашъ взятъ Ӈа́рђынен’омъ, Верхнимъ наро-",
+   "native": "Ӈа́рђынен",
+   "resolved": "Ӈа́рђынен: U+04C7 Ӈ (Н with hook), U+0301 acute on а, U+0452 ђ",
+   "note": "Ӈа́рђынен’омъ: Н with a hook below read as Ӈ; copies read Нардынен. Finite/participle endings keyed ъ (взятъ, братъ), copies have ь.",
+   "class": "draft"
+  },
+  "5": {
+   "text": "домъ²), тамъ въ пологѣ, въ дорожномъ мѣшкѣ, весь обвязанъ узами.» —",
+   "note": "footnote mark ²): the marks on this page run ¹) l3, ²) l5, ³) l8, ⁴) l17, ⁵) l18 against notes 1 to 5; the digit is broken on the scan, copies read 2) and ³)",
+   "class": "draft"
+  },
+  "6": {
+   "text": "«О-о!» говоритъ старшій послѣднему предъ младшимъ, «пойди на морской"
+  },
+  "7": {
+   "text": "берегъ, тамъ живетъ въ утесѣ каменный народъ; оттуда приведи Морского"
+  },
+  "8": {
+   "text": "Оборотня шамана³), пусть скажетъ, какой Ва́ырђын сотворилъ издѣва-",
+   "native": "Ва́ырђын",
+   "resolved": "Ва́ырђын: U+0301 acute on а, U+0452 ђ"
+  },
+  "9": {
+   "text": "тельство надъ нашимъ братомъ.» Пошелъ, пришелъ, вошелъ къ каменному"
+  },
+  "10": {
+   "text": "народу. Говорятъ: «Како! пришелъ ты сюда?» — «Ы!» — «Зачѣмъ?» —",
+   "note": "Copies end this line differently; the scan sets dashes after «сюда?» «Ы!» and «Зачѣмъ?».",
+   "class": "draft"
+  },
+  "11": {
+   "text": "",
+   "note": "Small box over the dash already inside line 10 (end of line); second box over the same print, keyed empty.",
+   "class": "artifact"
+  },
+  "12": {
+   "text": "«Братъ послалъ, говоритъ: ‚Пойди, приведи Оборотня Шамана, пусть",
+   "note": "Nested quotation opens with the single low ‚ (zoomed 4x), closing ‘ on l13; the face sets a nested quote single, as on l27",
+   "class": "layout"
+  },
+  "13": {
+   "text": "узнаетъ, какой Ва́ырђын сотворилъ издѣвательство надъ нами!‘» — «Самъ",
+   "native": "Ва́ырђын",
+   "resolved": "Ва́ырђын: U+0301 acute on а, U+0452 ђ",
+   "note": "the nested quotation opened on l12 closes with ‘ before » (seen at 2x); the copies drop it",
+   "class": "draft"
+  },
+  "14": {
+   "text": "Ӈа́рђынен унесъ вашего брата, верхній народъ похитилъ. Ибо отецъ вашъ",
+   "native": "Ӈа́рђынен",
+   "resolved": "Ӈа́рђынен: U+04C7 Ӈ (Н with hook), U+0301 acute on а, U+0452 ђ"
+  },
+  "15": {
+   "text": "утопая обѣщалъ ему за спасеніе пестраго кита безъ ласть и не далъ. Они",
+   "note": "Копии read даль; keyed далъ (past verb, ъ by prior).",
+   "class": "draft"
+  },
+  "16": {
+   "text": "взяли взамѣнъ! Теперь какъ будетъ? Развѣ ты (наложешь)?» — «Однако,"
+  },
+  "17": {
+   "text": "нѣтъ! Ибо плохъ я. Прямо говорю, безсиленъ. Вотъ въ дальнемъ кекурѣ⁴)"
+  },
+  "18": {
+   "text": "есть Каменный Хозяинъ⁵), поди, его позови: тотъ могущественный!» — «Я"
+  },
+  "19": {
+   "text": "не нуженъ, такъ какъ я не въ силахъ.» Пошелъ, пришелъ, стучитъ камнемъ"
+  },
+  "20": {
+   "text": "о камень. Оттуда голосъ: «Пришелъ?» — «Ы!» — «Зачѣмъ ты?» — «Братъ",
+   "note": "Scan sets a dash between each quotation here (copy A drops them).",
+   "class": "draft"
+  },
+  "21": {
+   "text": "",
+   "note": "Small box lying inside line 20 over its dashes; second box over the same print, keyed empty.",
+   "class": "artifact"
+  },
+  "22": {
+   "text": "послалъ къ Морскому Оборотню. Оборотень послалъ къ тебѣ.» — «Чего"
+  },
+  "23": {
+   "text": "нужно?» — «Ӈа́рђынен похитилъ моего брата. Попробуй, не выручишь-ли?» —",
+   "native": "Ӈа́рђынен",
+   "resolved": "Ӈа́рђынен: U+04C7 Ӈ (Н with hook), U+0301 acute on а, U+0452 ђ"
+  },
+  "24": {
+   "text": "«Э-э-эй! Чтожъ, попробую!» — «Ну, пойдемъ!» Пришли въ ихъ жилище."
+  },
+  "25": {
+   "text": "Поѣли, попили. «Что-же», говоритъ старшій братъ, «попробуешь-ли?» —"
+  },
+  "26": {
+   "text": "«Пусть завтра! Теперь надо спать. Дорожные мы, — стало быть устали."
+  },
+  "27": {
+   "text": "Ляжемъ! А утромъ, когда закричу: ‚пробудитесь!‘ вы скоро вставайте!»",
+   "note": "nested quotation set single, ‚ … ‘ (both zoomed, the opener at 4x)",
+   "class": "draft"
+  },
+  "28": {
+   "text": "Легли спать, а онъ ихъ во снѣ перенесъ на верхнюю вселенную. Пришло"
+  },
+  "29": {
+   "text": "утро. «Ну», кричитъ, «пробудитесь!» Пробудились люди. «А что?» говорятъ."
+  },
+  "30": {
+   "text": "«Да вотъ пойдите, посмотрите на дворѣ, не видно-ли чего новаго?» Вышелъ"
+  },
+  "31": {
+   "text": "братъ послѣдній передъ младшимъ. Смотритъ: виднѣется впереди жилище."
+  },
+  "32": {
+   "text": "1) Ва́ырђын — собств. бытіе; также свойство, сила.",
+   "native": "Ва́ырђын",
+   "resolved": "Ва́ырђын: U+0301 acute on а, U+0452 ђ",
+   "note": "semantic: Ва́ырђын — «собств. бытіе; также свойство, сила», literally being; also property, power.",
+   "class": "semantic"
+  },
+  "33": {
+   "text": "2) Ӈа́рђынен — вселенная; также придается въ названіе Верховной Боже-",
+   "native": "Ӈа́рђынен",
+   "resolved": "Ӈа́рђынен: U+04C7 Ӈ (Н with hook), U+0301 acute on а, U+0452 ђ",
+   "note": "semantic: Ӈа́рђынен — «вселенная», universe; also applied to the Supreme Divine Power (cf. Chukchee Ñaˊrg̣ɪnên).",
+   "class": "semantic"
+  },
+  "34": {
+   "text": "ственной Силѣ. Верхній народъ — жители Верхней Вселенной, находящейся надъ"
+  },
+  "35": {
+   "text": "нашими небесами."
+  },
+  "36": {
+   "text": "3) Іӈыпчі́ӄ-јырка̂́-lа̀уl. і́ӈыпчіӄ — морское чудовище, похожее на дельфина.",
+   "native": "Іӈыпчі́ӄ-јырка̂́-lа̀уl і́ӈыпчіӄ",
+   "resolved": "Іӈыпчі́ӄ-јырка̂́-lа̀уl: U+0456 і, U+04C8 ӈ, U+0301 acute on чі, U+04C4 ӄ, U+0458 ј, U+0302 circumflex and U+0301 acute on а of ка, U+006C tall l, U+0300 grave on а; і́ӈыпчіӄ: U+0301 acute on initial і, U+04C8 ӈ, U+04C4 ӄ",
+   "note": "semantic: Іӈыпчі́ӄ-јырка̂́-lа̀уl — «морское чудовище, похожее на дельфина», a sea monster like a dolphin. doubt: а of ка carries both a circumflex and an acute (acute above the caret); ratified јырка̀-lа́ўl elsewhere has a grave on ка; keyed as printed. The hooked к is ӄ (stroke into hook).",
+   "class": "doubt"
+  },
+  "37": {
+   "text": "По повѣрью чукочъ эти чудовища лѣтомъ подстерегаютъ одинокихъ мореходовъ и по-"
+  },
+  "38": {
+   "text": "жираютъ ихъ, опрокидывая байдару, а на зиму обращаются въ волковъ и выходятъ"
+  },
+  "39": {
+   "text": "на сушу. Имъ приписывается великая шаманская сила. Јырка̂́-lа̀уl — женоподобный",
+   "native": "Јырка̂́-lа̀уl",
+   "resolved": "Јырка̂́-lа̀уl: U+0408 Ј, U+0302 circumflex and U+0301 acute on а of ка, U+006C tall l, U+0300 grave on а",
+   "note": "semantic: Јырка̂́-lа̀уl — «женоподобный шаманъ», woman-like shaman. doubt: circumflex plus acute over а of ка, grave on а of lа̀уl, differing from the ratified јырка̀-lа́ўl; keyed as printed.",
+   "class": "doubt"
+  },
+  "40": {
+   "text": "шаманъ, см. ниже."
+  },
+  "41": {
+   "text": "4) Кекуръ, по чукотски перка́пер, — каменный столбъ причудливой формы.",
+   "native": "перка́пер",
+   "resolved": "перка́пер: U+0301 acute on а",
+   "note": "semantic: перка́пер — «каменный столбъ причудливой формы», a stone pillar of odd shape (kekur); counterpart pêrkaˊpêr.",
+   "class": "semantic"
+  },
+  "42": {
+   "text": "Прибрежные морскіе утесы мѣстами изобилуютъ кекурьями самыхъ разнообразныхъ"
+  },
+  "43": {
+   "text": "очертаній."
+  },
+  "44": {
+   "text": "5) Пе́рка-ӈа̀ђ-е́тын.",
+   "native": "Пе́рка-ӈа̀ђ-е́тын",
+   "resolved": "Пе́рка-ӈа̀ђ-е́тын: U+0301 acute on е, U+04C8 ӈ, U+0300 grave on а, U+0452 ђ, U+0301 acute on е",
+   "note": "the last consonant of -ӈа̀ђ- is ҕ-shaped at 2x (a top bar running into a hook, no к-stroke), which the contract rules ђ; the copies read ӄ",
+   "class": "draft"
+  }
+ }
+}

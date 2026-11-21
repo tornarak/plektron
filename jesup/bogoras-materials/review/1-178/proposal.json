@@ -1,0 +1,137 @@
+{
+ "ref": "1-178",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "122 Г. БОГОРАЗЪ, I,27.",
+   "note": "initial В. is boxed separately (line 1); letterspaced head keyed unspaced",
+   "class": "layout"
+  },
+  "1": {
+   "text": "В.",
+   "note": "box holds the running-head initial В. alone beside line 0; line 0 keyed without it",
+   "class": "layout"
+  },
+  "5": {
+   "text": "Записано на р. Острокаменной отъ чукчанки Кутјэ́ўт.",
+   "as_typed": "Записано на р. Острокаменной отъ чукчанки {Kutje_1'u~t}.",
+   "native": "Кутјэ́ўт",
+   "resolved": "Кутјэ́ўт: U+0301 acute on э, U+0306 breve on у (ў)"
+  },
+  "6": {
+   "text": "20 всѣхъ покинула товарищей, призъ взяла. Иные медленные только на завтра"
+  },
+  "7": {
+   "text": "пришли. Другіе совсѣмъ ушли, еще теперь движутся."
+  },
+  "8": {
+   "text": "Примѣчанія къ № 26."
+  },
+  "9": {
+   "text": "1 (стр. 1). Сказка такого же характера, какъ и № 19."
+  },
+  "10": {
+   "text": "2 (стр. 3). ђыто́-каlе́lы — крупная гусеница, у русскихъ называется пестро-",
+   "native": "ђыто́-каlе́lы",
+   "resolved": "ђыто́-каlе́lы: U+0452 ђ, U+0301 acute on о, U+006C tall l (twice), U+0301 acute on е",
+   "note": "Hook below final ы ignored per hooks rule; ratified Ђыто̀-каlе́lы (1-386) has grave on о, this print has acute; first letter ђ read at 2x (copy A had ӄ). Gloss: large caterpillar, called пестробокъ in Russian.",
+   "class": "doubt"
+  },
+  "11": {
+   "text": "бокъ, что вполнѣ соотвѣтствуетъ чукотскому названію; каlче́lђын — маленькій бурый",
+   "native": "каlче́lђын",
+   "resolved": "каlче́lђын: U+006C tall l (twice), U+0301 acute on е, U+0452 ђ"
+  },
+  "12": {
+   "text": "жучекъ съ бѣлой головкой, у русскихъ называется «бѣлошапка»."
+  },
+  "13": {
+   "text": "3 (стр. 6). ко́рђыlђын маленькій паучекъ, летающій на паутинкѣ по воз-",
+   "as_typed": "3 (стр. 6). {ko'rg_1yl_0g_1yn} маленькій паучекъ, летающій на паутинкѣ по воз-",
+   "native": "ко́рђыlђын",
+   "resolved": "ко́рђыlђын: U+0301 acute on о, U+0452 ђ, U+006C tall l"
+  },
+  "14": {
+   "text": "духу; въ сказкахъ онъ называется женщиной Ко́рђыlђы-ӈа́ўт. Тӓ́ӄі-нэ́ўт — бук-",
+   "native": "Ко́рђыlђы-ӈа́ўт Тӓ́ӄі-нэ́ўт",
+   "resolved": "Ко́рђыlђы-ӈа́ўт: U+0301 acute on о, U+0452 ђ, U+006C tall l, U+04C8 ӈ, U+0301 acute on а, U+0306 breve on у; Тӓ́ӄі-нэ́ўт: U+0308 diaeresis and U+0301 acute on а, U+04C4 ӄ, U+0301 acute on э, U+0306 breve on у",
+   "note": "Тӓ́ӄі-нэ́ўт: scan shows plain н (no hook); ratified Тӓ́ӄі-ӈэ́ўт has ӈ. Gloss: Тӓ́ӄі-нэ́ўт буквально «Блестящая женщина», small black beetle.",
+   "class": "doubt"
+  },
+  "15": {
+   "text": "вально «Блестящая женщина»; такъ называется небольшой черный жучекъ, который"
+  },
+  "16": {
+   "text": "между прочимъ играетъ довольно видную роль во многихъ сказкахъ; онъ считается"
+  },
+  "17": {
+   "text": "женщиной, которая принимаетъ человѣческую форму и выходитъ замужъ за чело-"
+  },
+  "18": {
+   "text": "вѣка, умертвивъ или околдовавъ его предшествовавшую жену. Въ концѣ концовъ"
+  },
+  "19": {
+   "text": "мужъ открываетъ обманъ и убиваетъ «Блестящую женщину». По передъ смертью"
+  },
+  "20": {
+   "text": "она проклинаетъ его потомство, обѣщая послать ему сифилисъ а́таl-тє́чірђын. Со-",
+   "native": "а́таl-тє́чірђын",
+   "resolved": "а́таl-тє́чірђын: U+0301 acute on а, U+006C tall l, U+0301 acute on є, U+0452 ђ",
+   "note": "а́таl-тє́чірђын: syphilis sent as a curse. є (open to the right) with acute, at 2x; the copies read е. Hook below ignored",
+   "class": "semantic"
+  },
+  "21": {
+   "text": "отвѣтственно этому она называется чуванкой а́таl-та́н̀ӈын. Многоножка — сороко-",
+   "native": "а́таl-та́н̀ӈын",
+   "resolved": "а́таl-та́н̀ӈын: U+0301 acute on а, U+006C tall l, U+0301 acute on а, U+0300 grave on н, U+04C8 ӈ",
+   "note": "Gloss: а́таl-та́н̀ӈын, Chuvan woman (чуванка).",
+   "class": "semantic"
+  },
+  "22": {
+   "text": "ножка."
+  },
+  "23": {
+   "text": "4 (стр. 11). ја́нр̌а-ӈа́јӄај рыкавра́wђо «кругомъ отдѣльно стоящей скалы",
+   "native": "ја́нр̌а-ӈа́јӄај рыкавра́wђо",
+   "resolved": "ја́нр̌а-ӈа́јӄај: U+0301 acute on а, U+030C caron on р, U+04C8 ӈ, U+0301 acute on а, U+04C4 ӄ; рыкавра́wђо: U+0301 acute on а, U+0077 w, U+0452 ђ",
+   "note": "ја́нр̌а-ӈа́јӄај рыкавра́wђо «кругомъ отдѣльно стоящей скалы нужно обогнуть», one must go round the solitary rock. At 2x: ӄ in -ӄај (stroke into hook), w and ђ in рыкавра́wђо where the copies read рыкаврашно",
+   "class": "semantic"
+  },
+  "24": {
+   "text": "нужно обогнуть». Отдѣльно стоящей скалой здѣсь шутливо названъ большой камень,"
+  },
+  "25": {
+   "text": "вокругъ котораго совершается бѣгъ. Многоножка подрылась подъ камень, но заблу-"
+  },
+  "26": {
+   "text": "дилась въ своихъ собственныхъ ходахъ."
+  },
+  "27": {
+   "text": "27."
+  },
+  "28": {
+   "text": "Мӈѐ-мца́нlыӈын. Мӈѐ-мра́нlыӈын.",
+   "native": "Мӈѐ-мца́нlыӈын Мӈѐ-мра́нlыӈын",
+   "resolved": "Мӈѐ-мца́нlыӈын: U+04C8 ӈ, U+0300 grave on е, U+0301 acute on а, U+006C tall l, U+04C8 ӈ; Мӈѐ-мра́нlыӈын: U+04C8 ӈ, U+0300 grave on е, U+0301 acute on а, U+006C tall l, U+04C8 ӈ",
+   "note": "Two headings side by side, both Chukchi; hooked н read as ӈ, distinct from the tailed ц in мца́н.",
+   "class": "layout"
+  },
+  "33": {
+   "text": "Справляющій служеніе комаръ."
+  },
+  "34": {
+   "text": "Комаръ съ женой справляли служеніе: «Ђэ́wэ, эђэђэ́ј!... Однако пусть",
+   "as_typed": "Комаръ съ женой справляли служеніе: «{G_1e_1'w_0e_1}, эђэђэ́ј!... Однако пусть",
+   "native": "Ђэ́wэ эђэђэ́ј",
+   "resolved": "Ђэ́wэ: U+0452 Ђ, U+0301 acute on э, U+0077 w; эђэђэ́ј: U+0452 ђ twice, U+0301 acute on э",
+   "note": "Ђэ́wэ, эђэђэ́ј: ђ twice at 2x where the copies read энэнэј / энэђај; Ђэ́wэ matches its key",
+   "class": "draft"
+  },
+  "35": {
+   "text": "мнѣ теперь хорошее приснится!» Заснулъ. Тотчасъ по пробужденіи гово-"
+  }
+ }
+}
