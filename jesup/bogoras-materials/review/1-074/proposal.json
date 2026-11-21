@@ -1,0 +1,205 @@
+{
+ "ref": "1-074",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "18 В. Г. БОГОРАЗЪ, I,3.",
+   "note": "running head: folio 18, letterspaced БОГОРАЗЪ keyed unspaced. The section number prints small and з-like; it is 3 by the sequence (I,2 on p. 7, I,12 on p. 75), as the copy reads.",
+   "class": "print"
+  },
+  "1": {
+   "text": "съ исчезновеніемъ всѣхъ уwі́ріт — смерть. Задача шамана состоитъ въ томъ, чтобы",
+   "as_typed": "съ исчезновеніемъ всѣхъ {uw_0i_1'ri_1t} — смерть. Задача шамана состоитъ въ томъ, чтобы",
+   "native": "уwі́ріт",
+   "resolved": "уwі́ріт: U+0077 w, U+0301 acute on і"
+  },
+  "2": {
+   "text": "розыскать уwі́ріт въ подземномъ или надземномъ царствѣ и вернуть его больному,",
+   "as_typed": "розыскать {uw_0i_1'ri_1t} въ подземномъ или надземномъ царствѣ и вернуть его больному,",
+   "native": "уwі́ріт",
+   "resolved": "уwі́ріт: U+0077 w, U+0301 acute on і"
+  },
+  "3": {
+   "text": "или даже мертвому человѣку. Обыкновенно при такихъ поискахъ дѣло идетъ о воз-"
+  },
+  "4": {
+   "text": "вращеніи одного уwі́ріт, а остальные игнорируются. Шаманъ, найдя уwі́ріт, можетъ",
+   "as_typed": "вращеніи одного {uw_0i_1'ri_1t}, а остальные игнорируются. Шаманъ, найдя {uw_0i_1'ri_1t}, можетъ",
+   "native": "уwі́ріт",
+   "resolved": "уwі́ріт: U+0077 w, U+0301 acute on і"
+  },
+  "5": {
+   "text": "оживить имъ даже совершенно сгнившій полуразложившійся трупъ, какъ это описано"
+  },
+  "6": {
+   "text": "въ сказкѣ о чесоточномъ шаманѣ, помѣщенной ниже."
+  },
+  "7": {
+   "text": "12 (стр. 51). нымтака́чһын «житель сосѣдняго. стойбища». Чукотскія",
+   "native": "нымтака́чһын",
+   "resolved": "нымтака́чһын: U+0301 acute on а, U+04BB һ",
+   "note": "the print sets a full stop after сосѣдняго, before стойбища; keyed as set. нымтака́чһын «житель сосѣдняго стойбища», neighbour from the nearby camp (Chukchee: nɪm-takaˊčhɪn, neighbouring camp)",
+   "class": "semantic"
+  },
+  "8": {
+   "text": "стойбища расположены на разстояніи 5—20 верстъ одно отъ другого. Но большая"
+  },
+  "9": {
+   "text": "часть сосѣдей связаны другъ съ другомъ узами родства или перемѣннаго брака и"
+  },
+  "10": {
+   "text": "составляютъ естественный союзъ, хотя неимѣющій никакихъ опредѣленныхъ границъ."
+  },
+  "11": {
+   "text": "13 (стр. 54). Сладострастіе составляетъ очень замѣтную черту чукотскаго"
+  },
+  "12": {
+   "text": "характера."
+  },
+  "13": {
+   "text": "14 (стр. 55). мына̂lа̂ра́нтомык — сдѣлаемъ «выходъ скуки». а̂lа̂ра̂нто́-",
+   "native": "мына̂lа̂ра́нтомык а̂lа̂ра̂нто́-",
+   "resolved": "мына̂lа̂ра́нтомык: U+0302 circumflex on first а, U+006C tall l, U+0302 circumflex on second а, U+0301 acute on third а; а̂lа̂ра̂нто́-: U+0302 circumflex on three а, U+006C tall l, U+0301 acute on о",
+   "note": "мына̂lа̂ра́нтомык «сдѣлаемъ выходъ скуки» as glossed; а̂lа̂ра̂нто́-урђын, a ceremony some days after marriage, the leaving-of-boredom; the third vowel of the first word carries an acute and of the second a circumflex, as the scan shows them",
+   "class": "semantic"
+  },
+  "14": {
+   "text": "урђын имѣетъ мѣсто черезъ нѣсколько дней послѣ совершенія брака. Новобрачные",
+   "native": "урђын",
+   "resolved": "урђын: U+0452 ђ"
+  },
+  "15": {
+   "text": "посѣщаютъ домъ тестя, приводятъ ему двѣ пары упряжныхъ оленей и привозятъ"
+  },
+  "16": {
+   "text": "прэ́рэм, круглые колобки изъ тертаго мяса, смѣшаннаго съ саломъ и съѣдобными",
+   "as_typed": "{pre_1're_1m}, круглые колобки изъ тертаго мяса, смѣшаннаго съ саломъ и съѣдобными",
+   "native": "прэ́рэм",
+   "resolved": "прэ́рэм: U+0301 acute on first э",
+   "note": "прэ́рэм, round balls of ground meat mixed with fat and edible roots, brought by newlyweds",
+   "class": "semantic"
+  },
+  "17": {
+   "text": "кореньями. прэ́рэм привозится по числу упряжныхъ оленей, отдаваемыхъ въ даръ.",
+   "as_typed": "кореньями. {pre_1're_1m} привозится по числу упряжныхъ оленей, отдаваемыхъ въ даръ.",
+   "native": "прэ́рэм",
+   "resolved": "прэ́рэм: U+0301 acute on first э"
+  },
+  "18": {
+   "text": "Въ домѣ тестя устраивается пиръ, нерѣдко сопровождаемый скачками, манаӈа́аркын.",
+   "native": "манаӈа́аркын",
+   "resolved": "манаӈа́аркын: U+04C8 ӈ, U+0301 acute on а",
+   "note": "манаӈа́аркын, jumping games at the feast",
+   "class": "semantic"
+  },
+  "19": {
+   "text": "Стадо, оставленное безъ призора, очень скоро распадается и дичаетъ."
+  },
+  "20": {
+   "text": "15 (стр. 58). ӈэlӄі́wкӓ̂т «усѣлись верхомъ». На чукотскую ѣздовую нарту",
+   "native": "ӈэlӄі́wкӓ̂т",
+   "resolved": "ӈэlӄі́wкӓ̂т: U+04C8 ӈ, U+006C tall l, U+04C4 ӄ, U+0301 acute on і, U+0077 w, U+04D3 ӓ, U+0302 circumflex on ӓ",
+   "note": "ӈэlӄі́wкӓ̂т «усѣлись верхомъ», sat astride. The last letter is open (zoomed 4x): a wedge-shaped tick stands at x-height, clear of a г-shaped letter that has no left arm. Keyed т, as if the tick were its broken left arm; the other reading is ’ then г. The first к runs into its hook (ӄ); the second has a detached curl (к).",
+   "class": "doubt"
+  },
+  "21": {
+   "text": "приходится садиться верхомъ, спустивъ ноги по сторонамъ. На одной нартѣ никоимъ"
+  },
+  "22": {
+   "text": "образомъ не могутъ усѣсться четыре человѣка, по крайней мѣрѣ безъ содѣйствія"
+  },
+  "23": {
+   "text": "шаманской силы, какъ въ данномъ случаѣ."
+  },
+  "24": {
+   "text": "16 (стр. 68). ӓ̂с̧ӄэ́ку «яловая важенка». Въ каждомъ стадѣ есть нѣсколько",
+   "as_typed": "16 (стр. 68). {a:^s)k_1e_1'ku} «яловая важенка». Въ каждомъ стадѣ есть нѣсколько",
+   "native": "ӓ̂с̧ӄэ́ку",
+   "resolved": "ӓ̂с̧ӄэ́ку: U+04D3 ӓ with U+0302 circumflex, U+0327 cedilla under с, U+04C4 ӄ, U+0301 acute on э",
+   "note": "ӓ̂с̧ӄэ́ку «яловая важенка», barren female reindeer",
+   "class": "semantic"
+  },
+  "25": {
+   "text": "важенокъ, уклоняющихся отъ обыкновеннаго типа въ сторону самца. ӓ̂с̧ӄэ́ку —",
+   "as_typed": "важенокъ, уклоняющихся отъ обыкновеннаго типа въ сторону самца. {a:^s)k_1e_1'ku} —",
+   "native": "ӓ̂с̧ӄэ́ку",
+   "resolved": "ӓ̂с̧ӄэ́ку: U+04D3 ӓ with U+0302 circumflex, U+0327 cedilla under с, U+04C4 ӄ, U+0301 acute on э"
+  },
+  "26": {
+   "text": "крупнѣе обыкновенной важенки, имѣетъ болѣе толстые и вѣтвистые рога и никогда"
+  },
+  "27": {
+   "text": "не приноситъ телятъ. Чукчи очень цѣнятъ ӓ̂с̧ӄэ́ку и считаютъ ихъ носителями",
+   "as_typed": "не приноситъ телятъ. Чукчи очень цѣнятъ {a:^s)k_1e_1'ku} и считаютъ ихъ носителями",
+   "native": "ӓ̂с̧ӄэ́ку",
+   "resolved": "ӓ̂с̧ӄэ́ку: U+04D3 ӓ with U+0302 circumflex, U+0327 cedilla under с, U+04C4 ӄ, U+0301 acute on э"
+  },
+  "28": {
+   "text": "счастья стада. Между прочимъ по своей сравнительной кротости ӓ̂с̧ӄэ́ку очень при-",
+   "as_typed": "счастья стада. Между прочимъ по своей сравнительной кротости {a:^s)k_1e_1'ku} очень при-",
+   "native": "ӓ̂с̧ӄэ́ку",
+   "resolved": "ӓ̂с̧ӄэ́ку: U+04D3 ӓ with U+0302 circumflex, U+0327 cedilla under с, U+04C4 ӄ, U+0301 acute on э"
+  },
+  "29": {
+   "text": "годны для упряжки, хотя обыкновенныя важенки по ихъ слабосилію не употребля-"
+  },
+  "30": {
+   "text": "ются въ видѣ упряжныхъ животныхъ."
+  },
+  "31": {
+   "text": "17 (стр. 69). lэwміlэ́ӈіт — собственно «дружные между собою». Но такіе",
+   "native": "lэwміlэ́ӈіт",
+   "resolved": "lэwміlэ́ӈіт: U+006C tall l (x2), U+0077 w, U+0301 acute on э, U+04C8 ӈ",
+   "note": "lэwміlэ́ӈіт «дружные между собою», friendly with each other; copy B read lэміціт, copy A Лэшмірэніт",
+   "class": "semantic"
+  },
+  "32": {
+   "text": "дружные олени являются наилучше выѣзженными и послушными въ упряжкѣ. еlђа́тте",
+   "native": "еlђа́тте",
+   "resolved": "еlђа́тте: U+006C tall l, U+0452 ђ, U+0301 acute on а",
+   "note": "еlђа́тте «бѣлые олени», white reindeer",
+   "class": "semantic"
+  },
+  "33": {
+   "text": "«бѣлые олени», которые считаются самыми красивыми для упряжки."
+  },
+  "34": {
+   "text": "18 (стр. 72). ја́нр̌а-качађе́неw «собраніе особыхъ духовъ». ја́нр̌а-ка́lат —",
+   "native": "ја́нр̌а-качађе́неw ја́нр̌а-ка́lат",
+   "resolved": "ја́нр̌а-качађе́неw: U+0301 acute on а, U+030C caron on р, U+0452 ђ, U+0301 acute on е, U+0077 w; ја́нр̌а-ка́lат: U+0301 acute on а (x2), U+030C caron on р, U+006C tall l",
+   "note": "ја́нр̌а-качађе́неw «собраніе особыхъ духовъ», assembly of special spirits; ја́нр̌а-ка́lат, spirits called by the shaman; copies read the first word ending м, the scan shows w",
+   "class": "semantic"
+  },
+  "35": {
+   "text": "духи, вызываемые шаманомъ и подвластные ему. Они называются также ја́нр̌а",
+   "native": "ја́нр̌а",
+   "resolved": "ја́нр̌а: U+0301 acute on а, U+030C caron on р"
+  },
+  "36": {
+   "text": "-ӄоlе́т — «особые голоса», потому что шаманъ обыкновенно вызываетъ ихъ при по-",
+   "native": "ӄоlе́т",
+   "resolved": "ӄоlе́т: U+04C4 ӄ, U+006C tall l, U+0301 acute on е",
+   "note": "ја́нр̌а-ӄоlе́т «особые голоса», special voices; the word is broken across the line end, with the hyphen opening this line",
+   "class": "layout"
+  },
+  "37": {
+   "text": "мощи чревовѣщанія."
+  },
+  "38": {
+   "text": "19 (стр. 79). му́уlӄӓтјӓ̂т «ушли кочевымъ поѣздомъ, ушли обозомъ». Чу-",
+   "native": "му́уlӄӓтјӓ̂т",
+   "resolved": "му́уlӄӓтјӓ̂т: U+0301 acute on first у, U+006C tall l, U+04C4 ӄ, U+04D3 ӓ (x2) with U+0302 circumflex on the second",
+   "note": "му́уlӄӓтјӓ̂т «ушли кочевымъ поѣздомъ, ушли обозомъ», went off in a migrating train. The last letter is open, as on l20 (zoomed 2x): after ӓ̂ a tick stands at x-height, clear of a г-shaped letter with no left arm. Keyed т; the other reading is ’ then г. On this page т prints whole everywhere else, including the т after ӄӓ in this word; the break comes only after ӓ̂.",
+   "class": "doubt"
+  },
+  "39": {
+   "text": "котскій обозъ очень грузенъ и нерѣдко состоитъ изъ цѣлой сотни саней для одного"
+  },
+  "40": {
+   "text": "стойбища. Онъ движется поэтому очень медленно, 10—15 верстъ въ день."
+  }
+ }
+}
