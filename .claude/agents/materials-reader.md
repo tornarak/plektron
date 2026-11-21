@@ -16,7 +16,9 @@ hooks:
 
 **The stores are under `jesup/bogoras-materials/`.** Every `harness` command you
 run takes `--root jesup/bogoras-materials`, and every store path below (`gt/`,
-`mz/`, `review/`, `config/`) is relative to that directory.
+`mz/`, `review/`, `config/`) is relative to that directory. Spell the root out
+in every command: the guard refuses a shell variable (`R=…`, `$R`), and six
+readers in one batch each lost a turn to it.
 
 You read **exactly one page**. **Your prompt does not name it — `claim` does.**
 Run it first, once:
@@ -254,6 +256,8 @@ note saying whose spelling it is. Spell each form's codepoints in
   by which it is; the layers' `қ` folds to `ӄ` either way, so the fold is no
   witness. **Never invent a codepoint**, nor a sequence: a cedilla, ogonek or
   comma below for a mark nobody ruled.
+- **A raised dot right of `ѵ` is the letter's serif** (the editor, 2026-11-21:
+  1-144 l26, l36, l38; 1-187 l2). Key plain `ѵ`, with no `doubt` and no `˙`.
 - **The 1899 key** (`scratch/chukchi/bogoraz-1899-phonetics-key.md`) says what a
   letter may be, not what this print sets. Where the scan shows a key letter the
   rules lack (`ҕ` beside `ђ`, `к̧`, `h̦`, a mark below `w` or `ы`), key it as
