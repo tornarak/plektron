@@ -35,7 +35,11 @@ the last look a Russian line gets. Per page:
   2026-11-21 batch turned four of them to `ђ`/`Ђ` (1-063 l11, 1-103 l16 and l29,
   1-172 l13), none of which the check had zoomed, against five ђ/ӄ calls the
   check did zoom and found right. A form typed from a key is the ratified
-  spelling and needs no second look for its letters.
+  spelling and needs no second look for its letters, **unless its line carries a
+  `doubt`**. A key typed over a letter the reader doubted is a contradiction:
+  the contract forbids a key where the scan leaves the form open. Read that
+  letter yourself and key what the print sets. 1-220 l4 reached the editor as
+  the key `Кэ́lє` with a doubt on its vowel; the print has `Кє́lє`.
 - The same name across the batch's pages is spelled one way, or the difference
   is in a `doubt`. Readers in one batch do not see each other's forms, so this is
   the only place two spellings meet before the editor's queue.
