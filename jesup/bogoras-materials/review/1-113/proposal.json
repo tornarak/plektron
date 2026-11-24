@@ -1,0 +1,191 @@
+{
+ "ref": "1-113",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,9. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 57",
+   "class": "layout",
+   "note": "Running head: left folio mark I,9. (Latin I, roman numeral) and page number 57; the copies read the I as 1."
+  },
+  "1": {
+   "text": "Примѣчанія къ № 9."
+  },
+  "2": {
+   "text": "1 (стр. 4). єнӄана́та ӄе́мwа вере́тыӈое̂ «на это изъ гнѣва запросилъ",
+   "native": "єнӄана́та ӄе́мwа вере́тыӈое̂",
+   "resolved": "єнӄана́та ӄе́мwа вере́тыӈое̂: U+0454 є, U+04C4 ӄ (stroke into hook), U+0301 acute on а/е, U+0077 w, U+04C8 ӈ, U+0302 circumflex on final е",
+   "class": "doubt",
+   "note": "Doubt: ӄ keyed (stroke running into the hook) in єнӄана́та and ӄе́мwа; both copies read plain к in the first, hook seen at 2x. Final е of вере́тыӈое̂ carries a circumflex, which both copies drop. Russian гнѣва read off scan (copies гиѣва/гнѣва)."
+  },
+  "3": {
+   "text": "смерти». Самоубійство и вере́тірђын вслѣдствіе гнѣва совершенно свойственны",
+   "native": "вере́тірђын",
+   "resolved": "вере́тірђын: U+0301 acute on е, U+0452 ђ",
+   "class": "semantic",
+   "note": "вере́тірђын, lowercase mid-sentence on the scan (ratified spelling Вере́тірђын is capitalised); ђ and the acute on the first е confirmed at 2× by reader and coordinator. Counterpart in The Chukchee: vêrêˊtɪrg̣ɪn single fight."
+  },
+  "4": {
+   "text": "чукотскому темпераменту. Вообще чукчи сравнительно меньше привязаны къ жизни,"
+  },
+  "5": {
+   "text": "чѣмъ можно было бы предполагать. Мнѣ извѣстенъ случай самоубійства изъ-за"
+  },
+  "6": {
+   "text": "потери любимаго оленя."
+  },
+  "7": {
+   "text": "2 (стр. 5). эм-му́уlыт «имѣющіе только упряжныхъ оленей», ја́нр̌а-ӄа́ат",
+   "as_typed": "2 (стр. 5). эм-му́уlыт «имѣющіе только упряжныхъ оленей», ја́нр̌а-{k_1a'at}",
+   "native": "эм-му́уlыт ја́нр̌а-ӄа́ат",
+   "resolved": "эм-му́уlыт ја́нр̌а-ӄа́ат: U+0301 acute on у/а, U+006C tall l, U+030C caron on р, U+04C4 ӄ",
+   "class": "semantic",
+   "note": "эм-му́уlыт — «имѣющіе только упряжныхъ оленей», i.e. having only draught reindeer; ја́нр̌а-ӄа́ат — «особые олени», special reindeer (not trained, destined for slaughter). Caron on р keyed per the licence; acute on first у of му́уlыт."
+  },
+  "8": {
+   "text": "«особые олени», т. е. олени, не дрессированные, назначенные для убоя. Не имѣть"
+  },
+  "9": {
+   "text": "такихъ оленей конечно составляетъ высшую степень бѣдности. рырвенр̌ыјо́-чѵм-",
+   "native": "рырвенр̌ыјо́-чѵм-",
+   "resolved": "рырвенр̌ыјо́-чѵм-: U+030C caron on р, U+0301 acute on о, U+0475 ѵ",
+   "class": "doubt",
+   "note": "Doubt: the word is broken across the line; the middle glyph of чѵм- is a V-shape which I key as ѵ (copies чим/чум). Caron on the second р of рырвенр̌ыјо́. Rejoined is рырвенр̌ыјо́-чѵмӈа̀чһын."
+  },
+  "10": {
+   "text": "ӈа̀чһын «женскій, ведомый сзади быкъ». Женщины обыкновенно во время кочевокъ",
+   "native": "ӈа̀чһын",
+   "resolved": "ӈа̀чһын: U+04C8 ӈ, U+0300 grave on а, U+04BB һ",
+   "class": "semantic",
+   "note": "ӈа̀чһын «женскій, ведомый сзади быкъ» — female, led-from-behind bull (the ѵм-ӈа̀чһын second half of the word begun on l9); grave on а."
+  },
+  "11": {
+   "text": "ведутъ обозъ нагруженныхъ нартъ. Впереди обоза легкая ѣздовая нарта, запря-"
+  },
+  "12": {
+   "text": "женная парой; кладовыя нарты всѣ запряжены по одному оленю и привязаны одна"
+  },
+  "13": {
+   "text": "къ другой. Но такъ какъ упряжные олени сравнительно худо выдрессированы, то"
+  },
+  "14": {
+   "text": "они часто путаются въ упряжи, и женщинѣ, ведущей обозъ, приходится часто по-"
+  },
+  "15": {
+   "text": "кидать свою нарту и поправлять заднія упряжки. Поэтому подъ ея нарту выбираются"
+  },
+  "16": {
+   "text": "самые смирные олени, привыкшіе идти медленно, останавливаться среди дороги,"
+  },
+  "17": {
+   "text": "идти въ поводу сзади хозяина, между тѣмъ какъ мужскіе ѣздовые олени пріучены"
+  },
+  "18": {
+   "text": "къ быстрой ѣздѣ и рѣдкимъ остановкамъ."
+  },
+  "19": {
+   "text": "3 (стр. 8). рӓ̂́нут Pron. «что»; въ смыслѣ Sb. означаетъ «предметъ, вещь».",
+   "native": "рӓ̂́нут",
+   "resolved": "рӓ̂́нут: U+0308 diaeresis, U+0302 circumflex, U+0301 acute on а",
+   "class": "doubt",
+   "note": "Doubt: рӓ̂́нут keyed with diaeresis, circumflex and an acute above (the acute is clipped by the crop edge at 4x, seen whole at 2x); lexicon has Рӓ̂́нут and рӓ̂нут. Pron. and Sb. are Latin abbreviations as printed."
+  },
+  "20": {
+   "text": "4 (стр. 9). мы̆lэ́lыт јы́lђыlыт «изломанныя и притачанныя». Чукотская",
+   "native": "мы̆lэ́lыт јы́lђыlыт",
+   "resolved": "мы̆lэ́lыт јы́lђыlыт: U+0306 breve on ы, U+006C tall l, U+0301 acute on э/ы, U+0452 ђ",
+   "class": "doubt",
+   "note": "Doubt: first word has a breve (rounded) over ы, keyed U+0306 as in the ratified кы́ры̆ӈы elsewhere; copies read мыэлыт / јылӄыһыт. Second word read јы́lђыlыт: the tall l, ђ with curl, acute on ы; A has ӄ and һ where I read ђ and tall l."
+  },
+  "21": {
+   "text": "Ѣздовая нарта вообще имѣетъ множество короткихъ жердочекъ, связанныхъ между",
+   "class": "draft",
+   "note": "Line opens with capital Ѣ (copies read В)."
+  },
+  "22": {
+   "text": "собою ремнями, но каждый излишній изломъ и связка считаются урономъ ея красотѣ"
+  },
+  "23": {
+   "text": "и цѣнности. Прочность же ея и въ самомъ исправномъ видѣ очень не велика."
+  },
+  "24": {
+   "text": "5 (стр. 12). а̂́тты-ра́мкычһын ва́јєнӄат ва́ркын «собачій народъ поближе",
+   "native": "а̂́тты-ра́мкычһын ва́јєнӄат ва́ркын",
+   "resolved": "а̂́тты-ра́мкычһын ва́јєнӄат ва́ркын: U+0302 circumflex and U+0301 acute on а, U+0301 acute, U+04BB һ, U+0454 є, U+04C4 ӄ",
+   "class": "doubt",
+   "note": "Doubt: а̂́тты — circumflex with an acute above, no diaeresis. The mark between тты and ра́мкычһын is a raised dot like a middle dot rather than a hyphen; keyed as the hyphen. вајєнӄат: є then н then hooked к read ӄ."
+  },
+  "25": {
+   "text": "есть». По дорогѣ къ загробному міру находится область, населенная собаками. Между"
+  },
+  "26": {
+   "text": "прочимъ онѣ нападаютъ и кусаютъ всякаго, кто при жизни обращается худо съ соба-"
+  },
+  "27": {
+   "text": "ками. Это представленіе въ связи съ дальнѣйшими сообщеніями текста относительно"
+  },
+  "28": {
+   "text": "собакъ, и также многія другія обстоятельства указываютъ на то, что въ жизни"
+  },
+  "29": {
+   "text": "чукотскаго племени прирученіе собаки должно считаться наиболѣе древнимъ."
+  },
+  "30": {
+   "text": "6 (стр. 36). тэӈ-кӓчы́кун ым «соотвѣтственно твоему знанію, соотвѣт-",
+   "native": "тэӈ-кӓчы́кун ым",
+   "resolved": "тэӈ-кӓчы́кун ым: U+04C8 ӈ, U+0308 diaeresis on а, U+0301 acute on ы",
+   "class": "semantic",
+   "note": "тэӈ-кӓчы́кун ым «соотвѣтственно твоему знанію, соотвѣт-ственно твоей волѣ» — according to thy knowledge/will. Diaeresis on а of кӓ (both copies read plain а); ым kept as a native particle."
+  },
+  "31": {
+   "text": "ственно твоей волѣ»."
+  },
+  "32": {
+   "text": "7 (стр. 38). ры́нђы-ӄора́ӈы «пугливый олень». Олень вдали отъ стада,",
+   "native": "ры́нђы-ӄора́ӈы",
+   "resolved": "ры́нђы-ӄора́ӈы: U+0301 acute on ы/а, U+0452 ђ, U+04C4 ӄ, U+04C8 ӈ",
+   "class": "doubt",
+   "note": "Doubt: ры́нђы — the letter after н read as ђ (ҕ-like with curl), copies ды/нды; ð not excluded. ӄора́ӈы «пугливый олень», timid reindeer."
+  },
+  "33": {
+   "text": "даже ѣздовой, съ большимъ трудомъ дается владѣльцу. Ѣздоки на оленяхъ, ночующіе",
+   "class": "draft",
+   "note": "Capital Ѣ at sentence start (copies Б/В); same on l21."
+  },
+  "34": {
+   "text": "на полѣ, на ночь отпускаютъ оленей спутанными, или привязываютъ ихъ на длин-"
+  },
+  "35": {
+   "text": "номъ ремнѣ. По отношенію къ загробному міру олень имѣетъ меньше значенія, чѣмъ"
+  },
+  "36": {
+   "text": "собака. Но при погребеніи убиваютъ оленей для того, чтобы покойнику было на"
+  },
+  "37": {
+   "text": "чемъ ѣхать."
+  },
+  "38": {
+   "text": "8 (стр. 46). нуwапа́ӄөӄен рэ́мкын «ѣдятъ мухоморъ люди». Собственно",
+   "as_typed": "8 (стр. 46). нуwапа́ӄөӄен {re_1'mkyn} «ѣдятъ мухоморъ люди». Собственно",
+   "native": "нуwапа́ӄөӄен рэ́мкын",
+   "resolved": "нуwапа́ӄөӄен рэ́мкын: U+0077 w, U+0301 acute, U+04C4 ӄ twice, U+04E9 ө, U+0301 on э",
+   "class": "doubt",
+   "note": "Doubt: нуwапа́ӄөӄен — both к on either side of ө carry the hook-with-curl as the ӄ in ӄе́мwа; copies read ӄөкен. нуwапа́ӄөӄен рэ́мкын «ѣдятъ мухоморъ люди», men eat fly-agaric."
+  },
+  "39": {
+   "text": "мухоморъ wа́паӄ употребляется, какъ опьяняющее средство, коряками, а у чукочъ",
+   "native": "wа́паӄ",
+   "resolved": "wа́паӄ: U+0077 w, U+0301 acute on а, U+04C4 ӄ",
+   "class": "semantic",
+   "note": "wа́паӄ — «мухоморъ», the fly-agaric; copies шапаӄ read w as ш."
+  },
+  "40": {
+   "text": "встрѣчается рѣдко, особенно въ Колымскомъ краѣ, гдѣ мухомора нѣтъ. Анадырскіе"
+  },
+  "41": {
+   "text": "8"
+  }
+ }
+}

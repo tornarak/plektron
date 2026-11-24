@@ -1,0 +1,184 @@
+{
+ "ref": "1-107",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,8. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 51"
+  },
+  "1": {
+   "text": "видно изъ текста № 9. Обязанности умереть насильственной смертью отъ руки"
+  },
+  "2": {
+   "text": "близкихъ людей у чукочъ не существуетъ, хотя во многихъ семьяхъ такая кончина"
+  },
+  "3": {
+   "text": "переходитъ отъ поколѣнія къ поколѣнію, какъ доблестный примѣръ, и еще болѣе,"
+  },
+  "4": {
+   "text": "какъ fatum, уклониться отъ котораго могутъ только немногіе."
+  },
+  "5": {
+   "text": "2 (стр. 4). Омыlо́ђ ђі̂́ѵін «Омолонъ перешелъ». Р. Омолонъ наибольшій",
+   "native": "Омыlо́ђ ђі̂́ѵін",
+   "resolved": "Омыlо́ђ ђі̂́ѵін: U+006C tall l, U+0301 acute on о, U+0452 ђ, U+0301 acute and U+0302 circumflex on і, U+0475 ѵ",
+   "note": "«Омолонъ перешелъ», Omolon has crossed. Both ђ have the ҕ shape (copy A ӄ); acute and circumflex stacked on і. Coordinator at 4×: the letter keyed ѵ is an а (bowl and stem, as in ва́ырђын) with a full-size serifed ѵ standing on its stem, the two touching — not a lone ѵ. Keyed ѵ as the reader had it; the editor's to say what this sort is.",
+   "class": "doubt"
+  },
+  "6": {
+   "text": "изъ притоковъ р. Колымы. Чукчи западной тундры, ближайшіе къ Колымѣ, на зиму"
+  },
+  "7": {
+   "text": "обыкновенно удаляются въ лѣсистыя мѣстности по устьямъ р. Омолона. Для весенней"
+  },
+  "8": {
+   "text": "торговли нѣкоторые изъ нихъ отправляются въ г. Среднеколымскъ, по чукотски"
+  },
+  "9": {
+   "text": "Тре́н̀н̀он, хотя большая часть все еще тяготѣетъ къ Нижнеколымску и Анюйской",
+   "native": "Тре́н̀н̀он",
+   "resolved": "Тре́н̀н̀он: U+0301 acute on е, U+0300 grave on each н",
+   "note": "Chukchi place name Треннон, Srednekolymsk in Chukchi; graves over both н.",
+   "class": "semantic"
+  },
+  "10": {
+   "text": "крѣпости."
+  },
+  "11": {
+   "text": "3 (стр. 7). ӄа́с̧му-wа́ырђып «несчастье», въ отличіе отъ та́јӈу-wа́ырђын,",
+   "native": "ӄа́с̧му-wа́ырђып та́јӈу-wа́ырђын",
+   "resolved": "ӄа́с̧му-wа́ырђып та́јӈу-wа́ырђын: U+04C4 ӄ, U+0301 acute on а, U+0441 с, U+0327 cedilla, U+0077 w, U+0452 ђ, U+04C8 ӈ",
+   "note": "«несчастье», misfortune; tajŋu-wairqyn contrasted. ђ-shaped (bar across top) in all three ђ; copies read ӄ. First form ends in п as inked (top joined, not a lost hairline), second in н. Coordinator at 2×: a thin hairline over с̧, off-seat and unlike the face's acute — a speck, not keyed.",
+   "class": "doubt"
+  },
+  "12": {
+   "text": "выражаетъ зло, происходящее отъ внѣшнихъ причинъ безъ всякихъ элементовъ соб-"
+  },
+  "13": {
+   "text": "ственнаго преступленія."
+  },
+  "14": {
+   "text": "4 (стр. 9). Унку́уl — тундренный тунгусъ Прокопій Атласовъ, женатый",
+   "native": "Унку́уl",
+   "resolved": "Унку́уl: U+0301 acute on first у, U+006C tall l",
+   "note": "Унку́уl: acute on first у, final tall l; the copies read it Ункуу with a paren.",
+   "class": "draft"
+  },
+  "15": {
+   "text": "на чукчанкѣ, въ данномъ случаѣ является смѣннымъ товарищемъ въ бракѣ чукчи"
+  },
+  "16": {
+   "text": "Элигыкы.",
+   "native": "Элигыкы",
+   "resolved": "Элигыкы: no notation glyph"
+  },
+  "17": {
+   "text": "5 (стр. 10). етынва́та трен̀н̀онта́е̂ «при чужомъ хозяйствѣ въ Средне-",
+   "native": "етынва́та трен̀н̀онта́е̂",
+   "resolved": "етынва́та трен̀н̀онта́е̂: U+0301 acute on а, U+0300 grave on each н, U+0302 circumflex on е",
+   "note": "«при чужомъ хозяйствѣ», at a stranger's household; graves on both н, circumflex on final е.",
+   "class": "semantic"
+  },
+  "18": {
+   "text": "колымскъ отправился», т. е. противно чукотскому обыкновенію налегкѣ при чужомъ"
+  },
+  "19": {
+   "text": "шатрѣ, такъ какъ жена Элигыкы, имѣвшая грудного младенца, не могла участвовать",
+   "native": "Элигыкы",
+   "resolved": "Элигыкы: no notation glyph"
+  },
+  "20": {
+   "text": "въ путешествіи."
+  },
+  "21": {
+   "text": "6 (стр. 14). нануwђе́чыку ві̂̀-нlы́ткук нэнчічэ́тјан «въ прямой кишкѣ",
+   "native": "нануwђе́чыку ві̂̀-нlы́ткук нэнчічэ́тјан",
+   "resolved": "нануwђе́чыку ві̂̀-нlы́ткук нэнчічэ́тјан: U+0077 w, U+0452 ђ, U+0301 acute on е, U+0302 circumflex and U+0300 grave on і, U+006C tall l, U+0301 acute on ы and on э",
+   "note": "«въ прямой кишкѣ», in the rectum. нlы́ткук: tall l read between н and ы, copies drop it; ví̂̀ carries circumflex and grave.",
+   "class": "doubt"
+  },
+  "22": {
+   "text": "послѣ смерти разсматривали». Во время погребенія ближайшіе родственники обыкно-"
+  },
+  "23": {
+   "text": "венно разрѣзываютъ трупъ для разсмотрѣнія причины болѣзни, преимущественно"
+  },
+  "24": {
+   "text": "для того, чтобы не упустить возможныхъ признаковъ чужой «порчи», требующей"
+  },
+  "25": {
+   "text": "отмщенія."
+  },
+  "26": {
+   "text": "7 (стр. 15). рырыlны́рыркын — «провожать». Говорится также о людяхъ,",
+   "native": "рырыlны́рыркын",
+   "resolved": "рырыlны́рыркын: U+006C tall l, U+0301 acute on ы",
+   "note": "«провожать», to see off. Tall l between ы and н, copies drop it; acute on ы.",
+   "class": "doubt"
+  },
+  "27": {
+   "text": "принимающихъ непосредственное участіе въ умерщвленіи такого вірі́тыlын.",
+   "native": "вірі́тыlын",
+   "resolved": "вірі́тыlын: U+0301 acute on і, U+006C tall l",
+   "note": "Tall l inside the word, copies read һ.",
+   "class": "draft"
+  },
+  "28": {
+   "text": "8 (стр. 16). тыђі́нр̌ыркын «выдергивать что нибудь застрявшее». Чукчи",
+   "native": "тыђі́нр̌ыркын",
+   "resolved": "тыђі́нр̌ыркын: U+0452 ђ, U+0301 acute on і, U+030C caron on р",
+   "note": "«выдергивать что нибудь застрявшее», to pull out something stuck. First letter after ы is ђ-shaped (copy A ӄ); caron on р.",
+   "class": "doubt"
+  },
+  "29": {
+   "text": "говорятъ, что убитый, имѣвшій силу выдернуть ножъ изъ раны, не умираетъ сразу;"
+  },
+  "30": {
+   "text": "поэтому, если вірі́тыlын выдернетъ изъ своей груди ножъ или копье, то его обы-",
+   "native": "вірі́тыlын",
+   "resolved": "вірі́тыlын: U+0301 acute on і, U+006C tall l",
+   "note": "Tall l inside the word, copies read л.",
+   "class": "draft"
+  },
+  "31": {
+   "text": "кновенно приканчиваютъ посредствомъ удушенія, какъ въ данномъ случаѣ. Удушеніе"
+  },
+  "32": {
+   "text": "впрочемъ бываетъ также и самостоятельной формою добровольной смерти. При этомъ"
+  },
+  "33": {
+   "text": "жена обыкновенно держитъ голову удушаемаго на колѣняхъ, а сыновья или братья"
+  },
+  "34": {
+   "text": "затягиваютъ ремень."
+  },
+  "35": {
+   "text": "9 (стр. 18). нота́-н-рѐlык «унеся на поле». Трупы или сожигаютъ, или",
+   "native": "нота́-н-рѐlык",
+   "resolved": "нота́-н-рѐlык: U+0301 acute on а, U+0300 grave on е, U+006C tall l",
+   "note": "«унеся на поле», having carried to the field. Copy A reads нөта-и-; the scan shows plain о (no bar), first letter с a speck of н crossbar, middle letter two stems with no bar (н, copy A и). Editor: check ө/о and н/и.",
+   "class": "doubt"
+  },
+  "36": {
+   "text": "покидаютъ на полѣ на съѣденіе хищнымъ звѣрямъ, соотвѣтственно наслѣдственному"
+  },
+  "37": {
+   "text": "преданію каждой семьи."
+  },
+  "38": {
+   "text": "10 (стр. 22). па́ра-а́ттек «нарта съ грядкой», т. е. окруженная тонкими",
+   "native": "па́ра-а́ттек",
+   "resolved": "па́ра-а́ттек: U+0301 acute on each а",
+   "note": "«нарта съ грядкой», sledge with a rail.",
+   "class": "semantic"
+  },
+  "39": {
+   "text": "и невысокими перилами. Такая нарта употребляется для перевозки посуды и всякихъ"
+  },
+  "40": {
+   "text": "мелочей. Больного повезли на такой нартѣ для того, чтобы онъ дорогой не выпалъ."
+  }
+ }
+}
