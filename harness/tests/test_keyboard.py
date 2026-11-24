@@ -23,7 +23,9 @@ def test_the_chukchee_types_the_layout_it_always_had():
 def test_the_materials_type_cyrillic_and_the_notation():
     kb = keyboard(JESUP / "bogoras-materials")
     keys = kb["keys"]
-    assert keys["a"] == "а" and keys["A"] == "А" and keys["1"] == "ӄ"
+    assert keys["a"] == "а" and keys["A"] == "А"
+    assert keys["q"] == "ӄ" and keys["Q"] == "Ӄ" and keys["N"] == "ӈ"
+    assert {"я", "Я", "Н", "Ӈ"} <= set(keys.values())
     assert keys["'"] == "́"
     # Every letter this book's notation adds is reachable from a key (its inventory
     # also inherits the workspace's Latin letters, which it does not print).

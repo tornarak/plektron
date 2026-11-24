@@ -1,0 +1,125 @@
+{
+ "ref": "1-100",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "44 В. Г. БОГОРАЗЪ, I,7.",
+   "class": "layout",
+   "note": "Running head in one box with the initials. Coordinator, scan crop: the numeral is a serifed Roman I, keyed Latin I."
+  },
+  "1": {
+   "text": "къ оленьимъ санкамъ при помощи простой лямки, переходящей черезъ грудь. На"
+  },
+  "2": {
+   "text": "такой упряжкѣ можно везти только немного клади, идя пѣшкомъ рядомъ съ нартой"
+  },
+  "3": {
+   "text": "и помогая собакамъ тащить ее."
+  },
+  "4": {
+   "text": "21 (стр. 81). Єlы́ђыкына вірітыlэ́къ, см. ниже текстъ № 8.",
+   "native": "Єlы́ђыкына вірітыlэ́къ",
+   "resolved": "Єlы́ђыкына: U+0404 Є, U+006C tall l, U+0301 acute on ы, U+0452 ђ; вірітыlэ́къ: U+0456 і, U+006C tall l, U+0301 acute on э",
+   "class": "doubt",
+   "note": "Єlы́ђыкына: copies read ӄ or н and drop the tall l and acute; scan shows ђ (loop below, as in чо́урђын) and acute over ы. Initial Є hook ignored. вірітыlэ́къ: copies dropped tall l and acute on э. Not in the lexicon. Coordinator at 2×: ђ and both acutes confirmed; «текстъ» ends in ъ on the scan (reader had ь)."
+  },
+  "5": {
+   "text": "22 (стр. 84). вачһа́аркын уничижительная форма отъ глагола ва́ркын",
+   "native": "вачһа́аркын ва́ркын",
+   "resolved": "вачһа́аркын: U+04BB һ, U+0301 acute on first а after һ; ва́ркын: U+0301 acute on а",
+   "class": "semantic",
+   "note": "вачһа́аркын, the derogatory form (Russian: уничижительная форма) of the verb ва́ркын «быть», to be. Acutes read off the scan. ва́ркын compares Chukchee t-ɪt-vaˊrkɪn, I exist."
+  },
+  "6": {
+   "text": "«быть». Слѣдуетъ отмѣтить, что разсказчикъ выражаетъ свое презрѣніе къ бѣглянкѣ"
+  },
+  "7": {
+   "text": "только за то, что она покинула стадо безъ призора, до такой степени въ представленіи"
+  },
+  "8": {
+   "text": "чукчи интересы стада преобладаютъ надъ всѣми другими."
+  },
+  "9": {
+   "text": "23 (стр. 89). а̂ӄа̀-вэ̂̀-ва́lын, эӈэ́ӈыlын «не поддающійся смерти, шаманъ».",
+   "as_typed": "23 (стр. 89). а̂ӄа̀-вэ̂̀-ва́lын, {e_1n_1e_1'n_1yl_0yn} «не поддающійся смерти, шаманъ».",
+   "native": "а̂ӄа̀-вэ̂̀-ва́lын эӈэ́ӈыlын",
+   "resolved": "а̂ӄа̀-вэ̂̀-ва́lын: U+0302 circumflex on first а, U+04C4 ӄ, U+0300 grave on second а, U+0302 circumflex and U+0300 grave on э, U+0301 acute on а, U+006C tall l; эӈэ́ӈыlын: U+04C8 ӈ, U+0301 acute on second э, U+006C tall l",
+   "class": "doubt",
+   "note": "а̂ӄа̀-вэ̂̀-ва́lын: the э of the middle syllable carries both a circumflex and a grave, keyed as printed; copies read вэ and во. Not in the lexicon. эӈэ́ӈыlын is the ratified key and matches the scan. Gloss «не поддающійся смерти, шаманъ», not yielding to death, shaman."
+  },
+  "10": {
+   "text": "Сравнить № 5, прим. 26."
+  },
+  "11": {
+   "text": "24 (стр. 95). чо́урђын «передняя стѣна полога, приподнимаемая для входа».",
+   "native": "чо́урђын",
+   "resolved": "чо́урђын: U+0301 acute on о, U+0452 ђ",
+   "class": "draft",
+   "note": "Copies read чбурђын; the scan shows о with an acute: чо́урђын. Gloss «передняя стѣна полога», front wall of the sleeping-chamber, raised for entry."
+  },
+  "12": {
+   "text": "25 (стр. 103). ва́та і́тыlын буквально «проживая пребывающій». Это опре-",
+   "native": "ва́та і́тыlын",
+   "resolved": "ва́та: U+0301 acute on а; і́тыlын: U+0456 і, U+0301 acute on і, U+006C tall l",
+   "class": "semantic",
+   "note": "ва́та і́тыlын, gloss «проживая пребывающій», living, residing. Copies read ітыһын and ітыын; scan shows a tall l and an acute on і."
+  },
+  "13": {
+   "text": "дѣленіе прилагается ко всѣмъ людямъ, которые живуть при чужомъ хозяйствѣ на",
+   "class": "artifact",
+   "note": "A speck at the left edge of the box, read by copy A as a brace; the line is keyed as the print, дѣленіе."
+  },
+  "14": {
+   "text": "полномъ иждивеніи хозяина, преимущественно же къ пріемнымъ зятьямъ. lі́ђlіӄӄӓђті",
+   "native": "lі́ђlіӄӄӓђті",
+   "resolved": "lі́ђlіӄӄӓђті: U+006C tall l, U+0456 і with U+0301 acute, U+0452 ђ, U+006C tall l, U+0456 і, U+04C4 ӄ twice, U+04D3 ӓ, U+0452 ђ, U+0456 і",
+   "class": "doubt",
+   "note": "Copies read lígliӄӄаӄті and lígliӄӄанті. Gloss «яички», little testicles, rendered in the translation as «сѣмена». Not in the lexicon. Coordinator at 2×: the acute stands on an і after the first tall l (the reader had dropped that і and set the acute on the l); both ӄ run into the hook, both ђ are the ҕ shape, ӓ carries a diaeresis."
+  },
+  "15": {
+   "text": "«яички»; я предпочелъ перевести болѣе въ духѣ русскаго языка «сѣмена»."
+  },
+  "16": {
+   "text": "7."
+  },
+  "17": {
+   "text": "Ђѵмні́н ва́ырђын.",
+   "as_typed": "{G_1v_1mni_1'n} {va'yrg_1yn}.",
+   "native": "Ђѵмні́н ва́ырђын",
+   "resolved": "Ђѵмні́н: U+0402 Ђ, U+0475 ѵ, U+0301 acute on і; ва́ырђын: U+0301 acute on а, U+0452 ђ"
+  },
+  "28": {
+   "text": "Моя жизнь."
+  },
+  "29": {
+   "text": "Но вѣдь я встарину богатый оленями! ... Правда, прежде родились"
+  },
+  "30": {
+   "text": "мы отъ отца двое насъ. Мало-оленный отецъ, немногочисленное стадо."
+  },
+  "31": {
+   "text": "Дядя нашъ бездѣтный, старшій мой братъ дядей взрощенъ. То богатый"
+  },
+  "32": {
+   "text": "5 оленями дядюшка, моего отца старшій братъ. Потомъ умеръ дядя, мой стар-"
+  },
+  "33": {
+   "text": "шій братъ къ другой посватался, Арынныки дочь взялъ, хромая женщина,"
+  },
+  "34": {
+   "text": "бездѣтная, покинулъ; на другой посватался; большое стадо, богатый оле-"
+  },
+  "35": {
+   "text": "нями, тамъ посватался, Пелавія имя. Эттыгина старшая жена, къ ея сестрѣ"
+  },
+  "36": {
+   "text": "посватался, такъ какъ нѣтъ сыновей, трое ихъ дѣвушекъ даже. Потомъ тесть,"
+  },
+  "37": {
+   "text": "10 Пелавія, умеръ, послѣ того Колыма заголодала, нѣтъ ѣды, не добываютъ рыбу,"
+  }
+ }
+}

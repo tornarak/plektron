@@ -1,0 +1,92 @@
+{
+ "ref": "1-115",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,10. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 59",
+   "note": "head: I,10. is the text number at left of the running head, kept in the line box",
+   "class": "layout"
+  },
+  "1": {
+   "text": "10."
+  },
+  "2": {
+   "text": "Ђѵмні́н ым ва́ырђын ъмыlо́.",
+   "as_typed": "{G_1v_1mni_1'n} ым {va'yrg_1yn} {qmyl_0o'}.",
+   "native": "Ђѵмні́н ым ва́ырђын ъмыlо́",
+   "resolved": "Ђѵмні́н: U+0402 Ђ capital, U+0475 ѵ, U+0301 acute on і; ва́ырђын: U+0301 acute on а, U+0452 ђ; ъмыlо́: U+006C tall l, U+0301 acute on о",
+   "note": "Title. Copies read the first letter Б; coordinator at 2×: a capital Ђ (the ҕ shape), as the ratified Ђѵмні́н. ым listed native, as on 1-113 l30. Phrase glossed nowhere on the page.",
+   "class": "semantic"
+  },
+  "18": {
+   "text": "Моя жизнь вся."
+  },
+  "19": {
+   "text": "Отецъ мой сначала въ Среднеколымскъ отправился, хозяинъ стойбища"
+  },
+  "20": {
+   "text": "богатый оленями впереди идетъ обозомъ, Айгынто по имени. Пришли туда.",
+   "native": "Айгынто",
+   "resolved": "Айгынто: plain Cyrillic, no marks (ratified key {Ai~gynto}, 1-053)"
+  },
+  "21": {
+   "text": "Говоритъ Айгынто, богатый оленями, разбогатѣвшій человѣкъ: «Походи,",
+   "native": "Айгынто",
+   "resolved": "Айгынто: plain Cyrillic, no marks (ratified key {Ai~gynto}, 1-053)"
+  },
+  "22": {
+   "text": "поторгуй!» Говоритъ такъ (отецъ): «Пусть сначала поѣмъ!» Говоритъ Ай-",
+   "native": "Ай-",
+   "resolved": "Ай-: plain, no marks"
+  },
+  "23": {
+   "text": "гынто: «Нѣтъ! пусть сначала настанетъ вечеръ!» Насталъ вечеръ, на- 5",
+   "native": "гынто",
+   "resolved": "гынто: plain, no marks"
+  },
+  "24": {
+   "text": "жрался, животъ заболѣлъ. Говоритъ такъ: «Ухъ! животъ болитъ!» Айгынто",
+   "native": "Айгынто",
+   "resolved": "Айгынто: plain Cyrillic, no marks (ratified key {Ai~gynto}, 1-053)"
+  },
+  "25": {
+   "text": "заговорилъ, сказалъ: «Пусть неподвижнымъ будешь!» Наступила ночь,"
+  },
+  "26": {
+   "text": "совсѣмъ сильно заболѣлъ, говорить не могъ, безъ языка сталъ. Немного"
+  },
+  "27": {
+   "text": "заря взошла, сильно началъ биться. Айгынто жену разбудилъ. «Ну!",
+   "native": "Айгынто",
+   "resolved": "Айгынто: plain Cyrillic, no marks (ratified key {Ai~gynto}, 1-053)"
+  },
+  "28": {
+   "text": "бьется! вставай!» Зажгли лампу, посмотрѣли: человѣкъ спитъ. Стали 10"
+  },
+  "29": {
+   "text": "будить: «Эй, эй! проснись!» Не могли (разбудить). Женщина ухомъ по-"
+  },
+  "30": {
+   "text": "слушала. Нѣтъ, не дышетъ. Сказалъ Айгынто: «Охъ! нѣтъ (дыханія),",
+   "note": "дышетъ as printed (zoomed); the standard spelling is дышитъ.",
+   "class": "print",
+   "native": "Айгынто",
+   "resolved": "Айгынто: plain Cyrillic, no marks (ratified key {Ai~gynto}, 1-053)"
+  },
+  "31": {
+   "text": "умеръ!» Штаны сняли, все платье. Потомъ мездрой вверхъ постлали шкуры"
+  },
+  "32": {
+   "text": "(такъ какъ умеръ человѣкъ). Потомъ на постель положили, два человѣка"
+  },
+  "33": {
+   "text": "взяли, одинъ за ноги, другой за голову, мездрою накрыли, положили въ 15"
+  },
+  "34": {
+   "text": "длину. Сказалъ теперь хозяинъ: «Ну, стадо сюда пригоните!» Стадо пришло,"
+  }
+ }
+}
