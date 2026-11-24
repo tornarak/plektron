@@ -18,11 +18,12 @@ What gates — exit 1, one row each:
 
   * a URL the pages link to that answers with no page (a 404 that is not a
     refusal page, a 400, a query string a host cannot serve);
-  * two URLs that would land on one file — compared case-folded **only where
-    the disk being written to folds case**. The lexicon's handle keys tell
-    `Ke'let` from `KE'LET` on purpose, and the hosts a site goes to are
-    case-sensitive; what a folding disk does is overwrite one with the other in
-    silence, and that is the case worth refusing;
+  * **a file name outside `addresses.SAFE`**, lowercase `[a-z0-9._/-]`. An
+    address is made by `harness/addresses.py` alone, so one that is not in the
+    alphabet is a writer that went around it. Lowercase means no two names fold
+    together on any disk, and nothing needs encoding, so a link has one
+    spelling and there is nothing to reconcile;
+  * two URLs that would land on one file;
   * an orphan.
 
 A 3xx is written as a stub that forwards, fragment and all. A locator's refusal
@@ -47,7 +48,7 @@ from html import escape
 from itertools import chain
 from pathlib import Path
 from typing import NamedTuple
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -61,10 +62,6 @@ from . import STATIC, cache, stores
 #: What marks a directory as a build's own to clear. Fixed text, so two builds of
 #: one tree are still the same bytes.
 OUT_MARK = ".edition-build"
-
-#: What `encodeURIComponent` leaves alone beyond what `quote` always does, so a
-#: URL derived here is the one the script builds, character for character.
-_JS_SAFE = "!~*'()"
 
 
 
@@ -114,10 +111,6 @@ class Site:
     def refuse(self, url: str, why: str) -> None:
         self.rows.append({"url": url, "why": why,
                           "from": sorted(self.linked_from.get(url, ()))[:3]})
-
-
-def _enc(s: str) -> str:
-    return quote(s, safe=_JS_SAFE)
 
 
 def _derived(tree, base: str) -> list[str]:
@@ -194,29 +187,23 @@ def _links(text: str, base: str) -> list[str]:
     return found + _derived(tree, base)
 
 
-def _canon(path: str) -> str:
-    """One spelling per path. The renderer quotes with Python's `quote` and the
-    scripts with `encodeURIComponent`, which differ on `'` and four others; the
-    host decodes both to one file, so they are one URL here too."""
-    p, q, query = path.partition("?")
-    return quote(unquote(p), safe="/") + q + query
-
-
 def _internal(link: str, base: str) -> str | None:
-    """The path a link names on this site, or None for one that leaves it."""
+    """The path a link names on this site, or None for one that leaves it. Taken
+    as written: an address needs no encoding, so it has one spelling, and one
+    that was encoded is refused at `_write` rather than reconciled here."""
     parts = urlsplit(link)
     if parts.scheme or parts.netloc or not parts.path.startswith("/"):
         return None
     if base and not (parts.path == base or parts.path.startswith(base + "/")):
         return None
-    return _canon(parts.path + (f"?{parts.query}" if parts.query else ""))
+    return parts.path + (f"?{parts.query}" if parts.query else "")
 
 
 def _disk(path: str, base: str, html: bool) -> str:
     """Where a URL path is written: a page becomes `index.html` in a directory
     of its own name, so `/leaf/1-361` and `/leaf/1-361/colour.jpg` could both be
     pages and files at once; anything else keeps its name."""
-    rel = unquote(path)[len(base):].lstrip("/")
+    rel = path[len(base):].lstrip("/")
     if html:
         return (rel.rstrip("/") + "/index.html").lstrip("/")
     return rel
@@ -236,16 +223,6 @@ def _stub(target: str) -> str:
             f"<p><a href='{t}'>{t}</a></p>\n")
 
 
-def _folds(d: Path) -> bool:
-    """Whether the filesystem under `d` treats `A` and `a` as one name."""
-    probe = d / ".Case-Probe"
-    probe.write_text("")
-    try:
-        return (d / ".case-probe").exists()
-    finally:
-        probe.unlink()
-
-
 def _expected(root: Path, base: str) -> set[str]:
     """What the stores say exists and a reader should be able to reach, as the
     URL each is served at. The orphan check is against this."""
@@ -260,7 +237,7 @@ def _expected(root: Path, base: str) -> set[str]:
     out |= {f"{base}/{addresses.annotation_class(c)}" for c in ANNOTATION_CLASSES}
     # One address per form, as every link to it is written (`addresses.lexicon`).
     out |= {f"{base}/{addresses.lexicon(r['form'])}" for r in edition._forms(root)}
-    return {_canon(u) for u in out}
+    return out
 
 
 class _Fetched(NamedTuple):
@@ -327,11 +304,16 @@ def build(root: Path, out: Path, base: str = "", drafts: bool = False,
     out.mkdir(parents=True)
     (out / OUT_MARK).write_text("written by `harness edition build`, which clears "
                                 "this directory\n", encoding="utf-8")
-    fold = str.casefold if _folds(out) else str
     # A folder's README documents the folder for whoever edits it; it is not an
     # asset, and nothing links one.
     shutil.copytree(STATIC, out / "static", ignore=shutil.ignore_patterns("README.md"))
     site = Site(out=out, base=base)
+    # The static files are copied rather than crawled, so the alphabet is held
+    # over them here; everything else meets it in `_write`.
+    for p in sorted((out / "static").rglob("*")):
+        rel = p.relative_to(out).as_posix()
+        if p.is_file() and not addresses.is_safe(rel):
+            site.refuse(f"{base}/{rel}", _UNSAFE)
     # One snapshot of the stores for the whole crawl: `cache.frozen`'s contract.
     with cache.frozen():
         n = parallel.cpu_workers(jobs, MAX_LEVEL)
@@ -339,9 +321,9 @@ def build(root: Path, out: Path, base: str = "", drafts: bool = False,
             # The control arm: no pool at all, one client, today's crawl.
             with TestClient(site_app(root, base, drafts, home)) as client:
                 seen = _crawl(lambda urls: (_fetch(client, u, base) for u in urls),
-                              site, fold, tick)
+                              site, tick)
         else:
-            seen = _pooled(root, base, drafts, home, n, site, fold, tick)
+            seen = _pooled(root, base, drafts, home, n, site, tick)
         # Not reached, as distinct from reached and refused: that row is written.
         for url in sorted(_expected(root, base) - seen):
             site.refuse(url, "nothing links to it")
@@ -413,7 +395,7 @@ def _work(urls: list[str]) -> list[_Fetched]:
 
 
 def _pooled(root: Path, base: str, drafts: bool, home: str | None, n: int, site: Site,
-            fold, tick) -> set[str]:
+            tick) -> set[str]:
     _warm(Path(root))
     method = "fork" if threading.active_count() == 1 else "forkserver"
     log_dir = tempfile.mkdtemp(prefix="edition-build-")
@@ -426,12 +408,12 @@ def _pooled(root: Path, base: str, drafts: bool, home: str | None, n: int, site:
             size = max(1, min(32, len(urls) // (n * 4)))
             chunks = [urls[i:i + size] for i in range(0, len(urls), size)]
             return chain.from_iterable(pool.map(_work, chunks, buffersize=2 * n))
-        seen = _crawl(fetch, site, fold, tick)
+        seen = _crawl(fetch, site, tick)
     site.worker_log = parallel.worker_output(log_dir)
     return seen
 
 
-def _crawl(fetch, site: Site, fold, tick) -> set[str]:
+def _crawl(fetch, site: Site, tick) -> set[str]:
     """Breadth-first from the index over sorted links, writing as it goes.
     `fetch` maps a level's URLs to their `_Fetched`, lazily and in order.
     Returns every URL it reached."""
@@ -449,7 +431,7 @@ def _crawl(fetch, site: Site, fold, tick) -> set[str]:
                 continue
             site.linked_from.setdefault(path, set()).add(src)
             if path.startswith(assets):
-                if not (out / unquote(path)[len(base):].lstrip("/")).is_file():
+                if not (out / path[len(base):].lstrip("/")).is_file():
                     if path not in seen:
                         seen.add(path)
                         site.refuse(path, "no such static file")
@@ -475,20 +457,28 @@ def _crawl(fetch, site: Site, fold, tick) -> set[str]:
                 site.refuse(url, f.refused)
                 continue
             follow(url, f.links)
-            _write(site, url, f, by_disk, fold)
+            _write(site, url, f, by_disk)
     return seen
 
 
-def _write(site: Site, url: str, f: _Fetched, by_disk: dict[str, str], fold) -> None:
+#: Why a file name outside the alphabet is refused, said once.
+_UNSAFE = ("an address outside [a-z0-9._/-] — every address is written by "
+           "harness/addresses.py, and this one went around it")
+
+
+def _write(site: Site, url: str, f: _Fetched, by_disk: dict[str, str]) -> None:
     rel = _disk(url, site.base, f.html)
+    if not addresses.is_safe(rel):
+        site.refuse(url, _UNSAFE)
+        return
     if not f.html and not Path(rel).suffix:
         site.refuse(url, f"{f.ctype} at an address with no extension")
         return
-    clash = by_disk.get(fold(rel))
+    clash = by_disk.get(rel)
     if clash is not None:
         site.refuse(url, f"lands on {rel}, which {clash} already holds")
         return
-    by_disk[fold(rel)] = url
+    by_disk[rel] = url
     dest = site.out / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(f.body)

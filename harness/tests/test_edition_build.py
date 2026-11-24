@@ -20,7 +20,7 @@ from test_edition_runs import _scan
 from test_entities import entry
 
 from harness import web
-from harness.web.build import _canon, build, norm_base
+from harness.web.build import build, norm_base
 
 #: The tooling's words, none of which a reader's page has a use for.
 READER_FORBIDDEN = re.compile(
@@ -184,10 +184,31 @@ def test_the_base_is_normalised(given, want):
     assert norm_base(given) == want
 
 
-def test_two_spellings_of_one_path_are_one_url():
-    """`quote` and `encodeURIComponent` disagree on `'`, and a host decodes both
-    to the one file."""
-    assert _canon("/lexicon/Ke%27let") == _canon("/lexicon/Ke'let")
+@pytest.mark.parametrize("url", ["/x/lexicon/Ke%27let", "/x/lexicon/Ke'let",
+                                 "/x/entity/person:x", "/x/run/chXII"])
+def test_a_file_name_outside_the_alphabet_is_refused_and_never_written(tmp_path, url):
+    """Every address is `addresses.py`'s, so one outside `[a-z0-9._/-]` is a writer
+    that went around it — and the gate is what keeps an encoded name, a colon or
+    a capital from ever needing a second spelling or folding into another."""
+    from harness.web.build import Site, _Fetched, _write
+    out = tmp_path / "out"
+    out.mkdir()
+    site = Site(out=out, base="/x")
+    _write(site, url, _Fetched(body=b"<p>x</p>", html=True, ctype="text/html",
+                               links=[], redirect=False, refused=""), {})
+    assert [r["url"] for r in site.rows] == [url]
+    assert "outside [a-z0-9._/-]" in site.rows[0]["why"]
+    assert site.files == {} and list(out.iterdir()) == []
+
+
+def test_a_clean_build_writes_only_safe_names(tree, tmp_path):
+    site = build(tree, tmp_path / "site")
+    assert site.rows == []
+    from harness import addresses
+    names = [p.relative_to(tmp_path / "site").as_posix()
+             for p in (tmp_path / "site").rglob("*") if p.is_file()]
+    assert names and all(addresses.is_safe(p) for p in names), \
+        [p for p in names if not addresses.is_safe(p)]
 
 
 def test_the_title_is_the_books_own_and_a_text_with_no_header_shows_its_folder(tree, tmp_path):
