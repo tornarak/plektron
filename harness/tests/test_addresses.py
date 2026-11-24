@@ -26,7 +26,10 @@ def nfd(s: str) -> str:
     ("ɵˊmñɪ", "omni"),
     ("Kereˊtkun’s", "keretkuns"),
     ("□ña", "na"),
-    ("Чукотскій", ""),
+    ("Чукотскій", "chukotskii"),                 # pre-reform Russian, romanized
+    ("дѣланіи", "delanii"),                       # ѣ and і read
+    ("заговоръ", "zagovor"),                      # the hard sign dropped
+    ("□□", ""),                                   # nothing to read
 ])
 def test_a_stem_is_the_form_read_in_ascii(form, stem):
     assert A.stem(nfd(form)) == stem
@@ -49,8 +52,8 @@ def test_an_address_is_a_function_of_the_form_alone():
 
 
 def test_a_form_with_no_stem_is_addressed_by_its_hash():
-    name = A.lexicon_name("Чукотскій")
-    assert name == A.form_hash("Чукотскій") and A.lexicon_hash(name) == name
+    name = A.lexicon_name("□□")
+    assert name == A.form_hash("□□") and A.lexicon_hash(name) == name
 
 
 def test_the_hash_is_read_back_off_a_name():

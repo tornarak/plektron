@@ -1358,11 +1358,14 @@ and then the title as two segments, so `/chapter/xii` is the chapter by number.
 fragment by the same rule, `#animals-as-men` (`chapters.fragments`), and a
 chapter's heading fragment is the two segments hyphenated, `#xii-religious-ideas`
 (`chapters.heading`). **One rule
-for both**, `chapters.slugify`: NFD, lowercase, combining marks, spacing modifiers
-and apostrophes deleted, every other run of non-letters one `-`, and a base letter
-outside ASCII kept — `Taˊn˙ñɪn Wars` is `tannɪn-wars`. **An address, not a
-reading:** a Tier-1 form stripped of its marks is not a form, so a slug is never
-displayed.
+for both**, `chapters.slugify`: the title read in ASCII by `addresses.ascii_letters`
+(the same frozen table a lexicon stem uses), lowercase, apostrophes deleted, and
+every run of what is not an ASCII letter or digit one `-`. So `Taˊn˙ñɪn Wars` is
+`tannin-wars`, and the 1900 *Materials*' pre-reform Russian is romanized as the
+Library of Congress does with its diacritics off: «Сказка. Два двоюродныхъ
+брата.» ("Tale. Two cousins.") is `2-skazka-dva-dvoiurodnykh-brata`. A slug is
+therefore always in `addresses.SAFE`. **An address, not a reading:** a Tier-1
+form stripped of its marks is not a form, so a slug is never displayed.
 
 **The roman is the segment that does not move.** `toc.json` is amended, so a title
 can change under a link. `/chapter/{roman}/{title}` matches the roman
