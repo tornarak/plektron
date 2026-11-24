@@ -139,12 +139,14 @@ def test_a_chapter_previews_its_own_picture_else_the_texts(repo):
     (root / "edition").mkdir(exist_ok=True)
     (root / "edition" / edition.CHAPTER_IMAGES).write_text(json.dumps({"images": {
         "chI": {"fig": "1-021/001", "turn": 90, "caption": "Its own."}}}), encoding="utf-8")
-    assert edition.preview(root, "chI") == {"src": "/cover/chI-1200.jpg", "alt": "Its own."}
+    # Lowercased (`addresses.cover`): a toc id's capitals are no part of an address.
+    assert edition.preview(root, "chI") == {"src": "/cover/chi-1200.jpg", "alt": "Its own."}
     assert edition.preview(root, "chII")["src"] == "/cover-1200.jpg"
     client = TestClient(site_app(root, "", False, None))
-    assert client.get("/cover/chI-1200.jpg").headers["content-type"] == "image/jpeg"
+    assert client.get("/cover/chi-1200.jpg").headers["content-type"] == "image/jpeg"
+    assert client.get("/cover/chI-1200.jpg").status_code == 404
     # A chapter's own address never serves the text's picture in its place.
-    assert client.get("/cover/chII-1200.jpg").status_code == 404
+    assert client.get("/cover/chii-1200.jpg").status_code == 404
 
 
 def test_an_entity_previews_its_map_else_its_picture_else_nothing(repo, monkeypatch):

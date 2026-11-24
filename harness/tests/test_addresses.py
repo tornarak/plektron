@@ -65,7 +65,7 @@ def test_the_hash_is_read_back_off_a_name():
     A.annotation("notice:animism"), A.annotation_class("notice"),
     A.annotation_fragment("notice:animism"),
     A.shape({"file": "watershed/anadyr.json"}),
-    A.map_preview("place:uelen"), A.chapter_ref("XII"),
+    A.map_preview("place:uelen"), A.chapter_ref("XII"), A.cover("chXII", 1200),
     A.lexicon(nfd("yɪrkaˊᵋ-laˊul-vaˊɪrg̣ɪn")), A.speech(nfd("Kuluˊči")),
     A.lexicon("Чукотскій"),
 ])

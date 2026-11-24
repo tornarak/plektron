@@ -9,7 +9,7 @@
    is a plain string through Jinja's autoescaping. #}
 {% macro blocks(items) %}
 {% for a in items %}
-<aside class='ann {{ a.class }}' id='ann-{{ a.id }}'>
+<aside class='ann {{ a.class }}' id='{{ addr.annotation_fragment(a.id) }}'>
     <h5><a target="_blank" href='{{ a.url }}'>{{ a.title }}</a>
     {%- if a.status != 'ratified' %}
     <span class='pill {{ a.status }}'>{{ a.status }}</span>{% endif %}</h5>

@@ -154,32 +154,28 @@ def test_a_redirect_is_a_stub_that_keeps_the_fragment(tmp_path):
     assert "location.replace" in stub and "url=/x/run/chI#leaf-1-004" in stub
 
 
-def test_a_chapters_old_addresses_are_written_as_stubs(tree, tmp_path):
-    """Nothing links to them any more, so the crawl alone would never reach them,
-    and a link already out in the world would 404 on the published site."""
+def test_a_chapter_is_written_at_its_name_and_a_reference_forwards_to_it(tree, tmp_path):
+    """The page cannot know a chapter's name, so `See Chapter I.` links the
+    number and the route forwards it; the build writes that as a stub because
+    the text links it, and writes no other address for the chapter."""
     (tree / "edition").mkdir(exist_ok=True)
     (tree / "edition" / "toc.json").write_text(json.dumps({"entries": [
         {"level": 1, "chapter": "I", "number": "I", "title": "The Land",
          "page_start": 1, "id": "chI"}]}), encoding="utf-8")
     page(tree, "1-021", '<pb n="1"/><milestone unit="chapter" n="chI" resp="#mz"/>'
-         '<p>At <rs ref="place:markova" resp="#mz">Markova</rs>.</p>')
+         '<p>At <rs ref="place:markova" resp="#mz">Markova</rs>. See Chapter '
+         '<ref type="chapter" n="I" resp="#mz">I</ref>.</p>')
     site = build(tree, tmp_path / "site", base="/x")
     assert site.rows == []
     out = tmp_path / "site"
     full = (out / "chapter" / "i" / "the-land" / "index.html").read_text(encoding="utf-8")
     assert "location.replace" not in full and 'id="i-the-land"' in full
-    for rel in ("run/chI", "chapter/I", "chapter/i"):
-        stub = (out / rel / "index.html").read_text(encoding="utf-8")
-        assert "url=/x/chapter/i/the-land" in stub, rel
-
-
-def test_a_retired_address_that_answers_with_a_page_is_refused(tree, tmp_path, monkeypatch):
-    from harness.web import build as B
-    # A class page: a page, and nothing is reachable only through it.
-    monkeypatch.setattr(B, "_retired", lambda root, base: {f"{base}/entity/place"})
-    site = build(tree, tmp_path / "site")
-    assert [(r["url"], r["why"]) for r in site.rows] == [
-        ("/entity/place", "a retired address, which must forward, answers with a page")]
+    # The reference links the number, lowercased, and that is a stub forwarding
+    # to the name. Nothing else is written for the chapter: no run id, and no
+    # number in the printed case.
+    stub = (out / "chapter" / "i" / "index.html").read_text(encoding="utf-8")
+    assert "url=/x/chapter/i/the-land" in stub
+    assert not (out / "run" / "chI").exists() and not (out / "chapter" / "I").exists()
 
 
 @pytest.mark.parametrize("given,want", [("/", ""), ("", ""), ("/bogoras/", "/bogoras"),

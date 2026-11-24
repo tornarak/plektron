@@ -236,10 +236,10 @@ def test_notices_and_supplements_are_pooled_once(tmp_path, client):
     annotation(tmp_path, "supplement", "more", attaches=("page:1-004",),
                title="Further", links="", summary="And this.")
     body = client().get("/edition/chapter/i/chapter-i").text
-    assert body.count("id='ann-notice:warn'") == 1
-    assert body.count("id='ann-supplement:more'") == 1
-    assert body.index("ann-notice:warn") < _at(body, "leaf-1-003")
-    assert body.index("ann-supplement:more") > body.index("Second leaf.")
+    assert body.count("id='ann-notice-warn'") == 1
+    assert body.count("id='ann-supplement-more'") == 1
+    assert body.index("ann-notice-warn") < _at(body, "leaf-1-003")
+    assert body.index("ann-supplement-more") > body.index("Second leaf.")
 
 
 def test_a_shared_leaf_greys_the_other_chapters_part_and_links_to_it(tmp_path, client):
@@ -353,12 +353,15 @@ def test_a_heading_carries_its_fragment_and_its_old_id(tmp_path, client):
     assert 'id="i-names-and-habitat"' in body
 
 
-def test_a_chapters_old_addresses_forward_to_its_name(tmp_path, client):
+def test_a_chapter_by_number_forwards_to_its_name(tmp_path, client):
+    """`See Chapter XII.` links the number, since the page cannot know the name,
+    and the route forwards it. Its run id is not an address at all: nothing links
+    one, and nothing is kept for an address that changed."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI"))
     c = client()
     r = c.get("/edition/run/chI", follow_redirects=False)
-    assert (r.status_code, r.headers["location"]) == (302, "/edition/chapter/i/chapter-i")
+    assert r.status_code == 404 and "/chapter/i/chapter-i" in r.text
     for name in ("I", "i", "i/a-title-since-amended", "I/chapter-i", "i/CHAPTER-I"):
         r = c.get(f"/edition/chapter/{name}", follow_redirects=False)
         assert (r.status_code, r.headers["location"]) == (
