@@ -454,7 +454,8 @@ def cover_source(root: Path, toc_id: str = "") -> Path | None:
 def cover_url(root: Path, base: str, width: int, toc_id: str = "") -> str | None:
     if not _declared(root, toc_id):
         return None
-    return f"{base}/cover/{toc_id}-{width}.jpg" if toc_id else f"{base}/cover-{width}.jpg"
+    return (f"{base}/{addresses.cover(toc_id, width)}" if toc_id
+            else f"{base}/cover-{width}.jpg")
 
 
 def preview(root: Path, toc_id: str = "") -> dict | None:
@@ -489,10 +490,20 @@ def cover(request: Request, width: int):
 
 @router.get("/cover/{name}.jpg")
 def chapter_cover(request: Request, name: str):
-    toc_id, _, width = name.rpartition("-")
-    if not toc_id or not width.isdigit():
+    """At `addresses.cover`'s address, whose toc id is lowercased. Folded back
+    through the ids that declare a picture (`chapter_images`), refusing two that
+    fold together rather than picking one."""
+    lowered, _, width = name.rpartition("-")
+    if not lowered or not width.isdigit():
         raise HTTPException(404, f"{name!r} is not TOC-ID-WIDTH")
-    return _cover(_root(request), int(width), toc_id)
+    root = _root(request)
+    ids = [t for t in chapter_images(root) if t.lower() == lowered]
+    if len(ids) > 1:
+        raise HTTPException(500, f"toc ids {ids} fold to one cover address")
+    if not ids:
+        raise HTTPException(404, f"no image declared for a toc id folding to {lowered!r}"
+                                 f" in edition/{CHAPTER_IMAGES}")
+    return _cover(root, int(width), ids[0])
 
 
 def _entity_preview(root: Path, rec: dict | None) -> dict | None:
@@ -1260,12 +1271,11 @@ def run_page(request: Request, run_id: str):
         raise HTTPException(404, f"no run {run_id!r} in edition/runs.json "
                                  "or among the chapters the text opens")
     if run.get("kind") == chapters.KIND:
-        # **A chapter's address is its name** (`/chapter/{slug}`), and this was
-        # its address before it had one. The `Location` names no fragment, so
-        # the browser keeps the reader's own — `#chXII.3`, which the page still
-        # carries. The static build writes this as a stub that does the same.
-        return RedirectResponse(_base(request) + apparatus.run_url(run),
-                                status_code=302)
+        # **A chapter's address is its name** (`apparatus.run_url`), and this
+        # was its address before it had one. Nothing links here and nothing is
+        # kept for an old address, so it is not a second spelling of the page.
+        raise HTTPException(404, f"{run_id!r} is a chapter, at "
+                                 f"{apparatus.run_url(run)}")
     head = ui.norm_ref((run.get("refs") or [""])[0])
     prev, next_ = _neighbours(request, head)
     leaves, tail = _run_leaves(run, root, _base(request), drafts=_drafts(request))

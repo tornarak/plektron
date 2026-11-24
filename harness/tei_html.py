@@ -28,7 +28,6 @@ import re
 import unicodedata
 from html import escape
 from pathlib import Path
-from urllib.parse import quote
 
 from lxml import etree
 
@@ -616,10 +615,11 @@ class Renderer:
         # looks the id up in `edition/toc.json` and locates its opening folio, so
         # nothing about the store's key scheme is written into the page.
         if handle["kind"] == "chapter":
-            return (
-                f'<a class="chapref" target="_blank" href="{self.base}/chapter/'
-                f'{quote(handle["number"], safe="")}">{body}</a>'
-            )
+            # Lowercased (`addresses.chapter_ref`): the roman as printed is not
+            # part of the address, and `XII` beside the named chapter's `xii` is
+            # two files a folding disk would merge.
+            href = f"{self.base}/{addresses.chapter_ref(handle['number'])}"
+            return f'<a class="chapref" target="_blank" href="{escape(href)}">{body}</a>'
         i = len(self.figrefs)
         self.figrefs.append(dict(handle, before=before))
         return f'<a class="figref" data-fr="{i}" tabindex="0">{body}</a>'

@@ -1370,12 +1370,12 @@ case-insensitively and renders only the derived chapter's own slug; every other
 spelling — the number alone, `XII` as the prose prints it, a title from before an
 amendment — goes through `locate`, which answers with the slug, or the head's leaf
 for a chapter whose span is underived. It cannot loop: `locate` names a slug only
-for a chapter that renders at it. `/run/{id}`, a chapter's address before it had a
-name, redirects with no fragment of its own, so the reader's survives.
-`edition build` writes `/run/{id}`, `/chapter/XII` and `/chapter/xii` as stubs
-(`build._retired`), since nothing links to them and the crawl alone would never
-reach them. A disk that folds case cannot hold both romans and refuses the second;
-the hosts are case-sensitive.
+for a chapter that renders at it. **The text links the number, lowercased**
+(`addresses.chapter_ref`): `See Chapter XII.` cannot know the name, so it goes
+to `/chapter/xii`, which forwards, and the build writes that stub because the
+page links it. Nothing else is kept. `/run/{id}`, a chapter's address before it
+had a name, is a 404 naming the chapter's address, and no stub is written for
+it or for the roman's printed case: there are no in-links to forward.
 
 **A section title twice in the Contents is told apart by what holds it, never by
 order.** Uniqueness is over the whole ToC, because a chapter page renders its

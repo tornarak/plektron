@@ -104,6 +104,13 @@ def map_preview(ident: str) -> str:
     return f"map/{cls}/{slug}.png"
 
 
+def cover(toc_id: str, width: int) -> str:
+    """A chapter's link-preview picture: `cover/chxii-1200.jpg`. Toc ids keep the
+    roman's capitals (`chXII`), which a folding disk would merge with nothing but
+    which this alphabet has no room for; the route folds them back."""
+    return f"cover/{toc_id.lower()}-{width}.jpg"
+
+
 def chapter_ref(roman: str) -> str:
     """`See Chapter XII.` → `chapter/xii`. The route forwards a number to its named
     chapter; the printed case is not part of the address."""
