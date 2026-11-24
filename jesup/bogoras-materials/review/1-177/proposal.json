@@ -1,0 +1,76 @@
+{
+ "ref": "1-177",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,26. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 121"
+  },
+  "1": {
+   "text": "богаче хозяинъ ны́мным’а, тѣмъ чаще онъ устраиваетъ бѣга и разные праздники,",
+   "native": "ны́мным’а",
+   "resolved": "ны́мным’а: U+0301 acute on first ы, U+2019 curly apostrophe",
+   "class": "semantic",
+   "note": "ны́мным’а = habitation, camp (counterpart nɪˊmnɪm)"
+  },
+  "2": {
+   "text": "куда со всѣхъ сторонъ собираются родственники и сосѣди. Въ этомъ состоитъ един-"
+  },
+  "3": {
+   "text": "ственное проявленіе общественной жизни чукочъ."
+  },
+  "4": {
+   "text": "26."
+  },
+  "5": {
+   "text": "Lцэ́lыт. Lрэ́lыт.",
+   "native": "Lцэ́lыт. Lрэ́lыт.",
+   "resolved": "Lцэ́lыт Lрэ́lыт: U+004C tall capital l (serifed palochka), U+0301 acute on э, U+006C tall l",
+   "class": "semantic",
+   "note": "Lцэ́lыт. Lрэ́lыт.: the two column headings. The serifed capital-height initial is the capital of the tall l, L (ruled 2026-11-07, keying.json), as in Lѵ́мӈыl (1-185); the inner l is the lowercase. Acute on э in both; no caron on р. Settled at 2x by the coordinator."
+  },
+  "25": {
+   "text": "Устроители скачекъ."
+  },
+  "26": {
+   "text": "Паучій родъ собирается, всѣ пауки. Пестробокъ разноситъ вѣсти,"
+  },
+  "27": {
+   "text": "бурый жучокъ его двоюродный братъ (вмѣстѣ). «Пусть весь паучиный на-"
+  },
+  "28": {
+   "text": "родъ соберется, моя троюродная сестра Паучья женщина, чуванка Блестя- 5"
+  },
+  "29": {
+   "text": "щая женщина, Многоножка внучка, пусть всѣ соберутся. Мышь устраи-"
+  },
+  "30": {
+   "text": "ваетъ скачки, корешокъ попо́каlђын втыкаетъ (на призъ). (Кругомъ) 10",
+   "as_typed": "ваетъ скачки, корешокъ {popo'kal_0g_1yn} втыкаетъ (на призъ). (Кругомъ) 10",
+   "native": "попо́каlђын",
+   "resolved": "попо́каlђын: U+0301 acute on second о, U+006C tall l, U+0452 ђ"
+  },
+  "31": {
+   "text": "отдѣльно стоящей скалы нужно обогнуть!» Собрались, прибыли. Пестро-"
+  },
+  "32": {
+   "text": "боки пришли первыми, паучій родъ позади. Начали бѣгъ. Многоножка,"
+  },
+  "33": {
+   "text": "15",
+   "class": "layout",
+   "note": "margin line number 15 boxed on its own beside line 32"
+  },
+  "34": {
+   "text": "конечно, первая пришла бы, ибо подъ камнемъ разрыла землю; заблудилась"
+  },
+  "35": {
+   "text": "однако, такъ какъ много разныхъ дорогъ. Паучья женщина опередила,"
+  },
+  "36": {
+   "text": "16"
+  }
+ }
+}
