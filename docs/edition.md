@@ -2661,9 +2661,12 @@ yields **23 pairs differing only in case** — `Aiˊwan` and `aiˊwan` both redu
 keys containing `:`**, the portability trap `entities.py` says the
 class-as-directory layout exists to avoid. Worse, the obvious check cannot see
 it: "the heading's form re-keys to the filename" passes on *both* of a colliding
-pair while only one file can exist. So the slug is authored, `lexicon new` prints
-the reduced key as a suggestion, and `check` refuses two slugs a filesystem might
-not tell apart.
+pair while only one file can exist. That was the reason file names were once
+authored. **Now a note file is named by its form's address**, the same
+`<stem>-<hash8>` the card is served at: lowercase, so no two fold together, and
+hashed, so `Aiˊwan` and `aiˊwan` are two files on any disk. `lexicon new` writes
+the name and nobody chooses it, and `check` refuses a file whose name is not its
+heading's address.
 
 ### The index is the collation worklist
 

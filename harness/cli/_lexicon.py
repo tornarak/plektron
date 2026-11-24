@@ -193,15 +193,11 @@ def register(cli):
                "the form itself** — the exact string as the page sets it, NFD, "
                "with no language: a form only becomes `ckt` when a collator "
                "judges it, and most of the corpus is unjudged, so a key holding "
-               "a language would leave those forms unaddressable. The file name "
-               "is a slug you choose; the default is the typeable key reduced "
-               "to what a filesystem is safe with, which is not the key itself "
-               "because `handle_key` keeps case and emits colons"
+               "a language would leave those forms unaddressable. The file is "
+               "named by the form's address (`addresses.lexicon_name`), the "
+               "same `<stem>-<hash8>` its card is served at, so nobody names it"
                "\n\nFORM: the form, e.g. `Kuluˊči`")
     arg(p, "form", metavar="FORM")
-    opt(p, "--slug", metavar="SLUG",
-        help="the file name, without `.md`. Defaults to the reduced key; give "
-             "one where that collides or reads badly")
     opt(p, "--see", metavar="FORM",
         help="another form in the store this one points at — a variant setting, "
              "a related word. **A pointer and not a claim that the two are one "
@@ -211,12 +207,11 @@ def register(cli):
         help="write it. Without this the file is reported and not created")
 
     action(g, "check", run_check,
-           help="the store gate: every file parses, every identity is unique, no "
-           "two slugs differ only in case — which a case-insensitive filesystem "
-           "would collapse to one file, silently — and every `see:` resolves. "
-           "Exit 1 on any of it. A form the handle key cannot spell is reported "
-           "and never fatal: the entry is fine, what it has not got is a "
-           "canonical URL, and a reader is owed that fact")
+           help="the store gate: every file parses, every identity is unique, "
+           "every file is named by its heading's address, and every `see:` "
+           "resolves. Exit 1 on any of it. A form the handle key cannot spell "
+           "is reported and never fatal: the entry is fine and has its address, "
+           "and what it has not got is a typeable key")
 
     p = action(g, "show", run_show,
                help="whole records, the editor's note included"
@@ -254,8 +249,7 @@ def run_new(a) -> int:
     form = lex.norm_form(str(a.form))
     if not form:
         raise ValueError("the form is empty")
-    slug = a.slug or lex.suggest_slug(form, a.root)
-    p = lex.path_for(slug, a.root)
+    p = lex.path_for(form, a.root)
     if p.exists():
         out(a, {"form": form, "path": str(p), "wrote": False,
                 "means": "already exists"})
@@ -274,7 +268,7 @@ def run_new(a) -> int:
             out(a, {"form": form, "path": str(p), "wrote": False,
                     "means": "already exists — written while this ran"})
             return 1
-    out(a, {"form": form, "slug": slug, "path": str(p), "wrote": bool(a.commit),
+    out(a, {"form": form, "path": str(p), "wrote": bool(a.commit),
             "means": "written, status proposed" if a.commit
                      else "would write — pass --commit"})
     return 0
