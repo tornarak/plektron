@@ -33,6 +33,8 @@ a table padded with plausible codes would refuse nothing.
 """
 from __future__ import annotations
 
+import re
+
 #: code → (the name a reader wants, is it Tier-1)
 #:
 #: The Tier-1 names carry the book's own term where it differs, because the
@@ -79,6 +81,15 @@ ALIAS_LANGS = frozenset(LANGS)
 #: the lexicon is keyed over. Derived, so a code cannot be Tier-1 in one file and
 #: not in another.
 TIER1 = frozenset(c for c, (_, t) in LANGS.items() if t)
+
+#: **A native form in authored prose is a markdown link whose target is its
+#: language**: `[lɪˊê-oraˊwêʟ̣at](#lang-ckt)`. Explicit rather than detected,
+#: because the inventory fires on German and French as readily as on Chukchi
+#: (`Müller`, `rôle`), and a link the author did not write is a claim nobody
+#: made. The text is the form, which is the lexicon's identity; the target says
+#: what the author asserts it is a word of. One pattern for the renderer and the
+#: two store gates, so the three cannot disagree about what counts as one.
+LANG_LINK = re.compile(r"\[([^\]\n]+)\]\(#lang-([A-Za-z]+(?:-[A-Za-z]+)?)\)")
 
 
 # --- a tag is a language and, sometimes, a script ---------------------------

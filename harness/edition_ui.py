@@ -34,6 +34,7 @@ rather than about HTTP.
 from __future__ import annotations
 
 import re
+import unicodedata
 from functools import lru_cache
 from html import escape
 from io import BytesIO
@@ -276,6 +277,11 @@ _BULLET = re.compile(r"^[-*]\s+(.*)$")
 #: them — and it widens nothing that matters for safety: the tag is fixed and
 #: its content still goes through `inline_html`, which escapes first.
 _HEADING = re.compile(r"^(#{3,6})\s+(.*)$")
+#: A block quotation, `> ` at the start of a line. Admitted on the same
+#: argument: an annotation quoting a source at length was written with it before
+#: it rendered, and the reader got a paragraph opening on a literal `&gt;`. Safe
+#: for the same reason as the heading — a fixed tag around `inline_html`.
+_QUOTE = re.compile(r"^>\s?(.*)$")
 
 
 #: A YouTube address this view will hold in place. Host first, so nothing else
@@ -330,7 +336,24 @@ def youtube_embed(url: str) -> str | None:
     return None
 
 
-def _link_html(m: re.Match) -> str:
+def _lang_link(label: str, code: str, base: str = BASE) -> str:
+    """`[form](#lang-ckt)` → the lexicon link `tei_html` writes for a Tier-1
+    span, so authored prose and the book's own text open one card the same way.
+    Empty for a code that is not Tier-1: the lexicon holds nothing else, and the
+    caller then prints the markdown as written, where it can be seen and fixed."""
+    from html import unescape
+    from urllib.parse import quote
+
+    from . import langs
+    if not langs.is_tier1(code):
+        return ""
+    form = unicodedata.normalize("NFD", unescape(label))
+    return (f'<a class="tier1 lex" lang="{escape(code)}" '
+            f'href="{base}/lexicon/{quote(form, safe="")}" '
+            f'data-key="{escape(form)}">{label}</a>')
+
+
+def _link_html(m: re.Match, base: str = BASE) -> str:
     """`[text](url)` → an anchor, or the literal text where the scheme is not ours.
 
     Rendered as the source wrote it rather than dropped, because a gloss that
@@ -346,6 +369,8 @@ def _link_html(m: re.Match) -> str:
     is `a.fig`'s arrangement.
     """
     label, href = m.group(1), m.group(2)
+    if href.startswith("#lang-"):
+        return _lang_link(label, href[len("#lang-"):], base) or m.group(0)
     if (emb := youtube_embed(href)):
         return (f'<a class="yt" data-embed="{emb}" href="{href}" '
                 f'title="play here">{label}</a>')
@@ -369,7 +394,7 @@ def inline_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
     """
     out = escape(bare_own_citations(text, own) if own else text)
     out = WIKILINK.sub(lambda m: _entity_link(m.group(1), store, base), out)
-    out = _LINK.sub(_link_html, out)
+    out = _LINK.sub(lambda m: _link_html(m, base), out)
     out = _CODE.sub(r"<code>\1</code>", out)
     out = _STRONG.sub(r"<strong>\1</strong>", out)
     return _EM.sub(r"<em>\1</em>", out)
@@ -425,6 +450,25 @@ def gloss_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
                     items[-1] += " " + line.strip()
             out.append("<ul>" + "".join(
                 f"<li>{inline_html(i, store, base, own)}</li>" for i in items) + "</ul>")
+        elif _QUOTE.match(lines[0].strip()):
+            # Decided on the first line, as a list is. A line without the `>`
+            # continues the quotation, which is markdown's lazy reading of a
+            # wrapped quote; a bare `>` separates paragraphs inside it.
+            paras, cur = [], []
+            for line in lines:
+                q = _QUOTE.match(line.strip())
+                body = (q.group(1) if q else line).strip()
+                if q and not body:
+                    if cur:
+                        paras.append(cur)
+                    cur = []
+                elif body:
+                    cur.append(body)
+            if cur:
+                paras.append(cur)
+            out.append("<blockquote>" + "".join(
+                f"<p>{inline_html(' '.join(p), store, base, own)}</p>"
+                for p in paras) + "</blockquote>")
         elif m := _HEADING.match(lines[0].strip()):
             # `###` and deeper. `#` and `##` cannot reach here — both stores
             # slice their files on `##`, so a heading that shallow is a section
@@ -1111,6 +1155,9 @@ def annotation_full_html(rec: dict, store: dict, base: str = BASE) -> str:
 #: span carrying the toc id, the empty anchor span, or the block `<h2>`. Exact to
 #: its output, for `_FIGURE_OPEN`'s reason below.
 _MILESTONE = re.compile(r'<(span|h2) class="milestone[^"]*" id="([^"]+)">')
+#: `tei_html._head_link`'s output, exactly, for the same reason.
+_HEAD_LINK = re.compile(r'<a class="head-link" href="#[^"]*" '
+                        r'aria-label="Link to this section">#</a>')
 
 
 def section_marks(html: str, frags: dict[str, str],
@@ -1172,6 +1219,7 @@ def place_annotations(html: str, notices: list[dict], supplements: list[dict],
     and the notice scrolls off at exactly the moment it was written for.
     """
     inserts: list[tuple[int, int, int, dict]] = []   # (at, kind, seq, block)
+    carry: dict[int, tuple[int, int]] = {}   # at -> the head-link span to move past it
     left: dict[str, list[dict]] = {"top": [], "bottom": []}
     opened = set(opened)
 
@@ -1194,6 +1242,15 @@ def place_annotations(html: str, notices: list[dict], supplements: list[dict],
                     left[side].append(b)
                     continue
                 at = mark["close"]
+                # **A run-in head's `#` follows the notice down.** The boundary
+                # there is an empty anchor span, and the head itself is the label
+                # opening the next paragraph, so `close` falls between the link
+                # and the words it is the address of. Left in place, the link —
+                # absolute, at its static position — hung in the margin of the
+                # notice. The anchor stays above, where a contents link lands.
+                link = _HEAD_LINK.search(html, mark["start"], at)
+                if link and html.endswith("</span>", 0, at):
+                    carry[at] = link.span()
             else:
                 at = foot(levels[tid], mark["close"] if mark else 0)
             inserts.append((at, kind, seq, b))
@@ -1204,8 +1261,12 @@ def place_annotations(html: str, notices: list[dict], supplements: list[dict],
     out, prev = [], 0
     inserts.sort(key=lambda i: (i[0], -i[1], i[2]))
     for at in dict.fromkeys(i[0] for i in inserts):
-        out.append(html[prev:at])
+        ls, le = carry.get(at, (at, at))
+        if ls < prev:
+            ls = le = at
+        out.append(html[prev:ls] + html[le:at])
         out.append(render([i[3] for i in inserts if i[0] == at]))
+        out.append(html[ls:le])
         prev = at
     out.append(html[prev:])
     return "".join(out), left["top"], left["bottom"]

@@ -40,7 +40,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from . import entities
+from . import entities, langs
 from .refs import norm_ref
 
 ANNDIR = "edition/annotations"
@@ -594,6 +594,7 @@ def check(root: Path = Path("."), tick=None) -> dict:
     toc_ids = {e["id"] for e in load_toc(root)}
 
     unused: list[str] = []
+    attested: frozenset[str] | None = None   # built on the first lexicon link
     for ident, rec in sorted(store.items()):
         where = rec["path"]
         if not rec["attaches"]:
@@ -627,6 +628,24 @@ def check(root: Path = Path("."), tick=None) -> dict:
             elif target not in ents:
                 errors.append(f"{where}: `[[{target}]]` resolves to nothing")
 
+        # `[form](#lang-ckt)` is a link into the lexicon, which holds only the
+        # Tier-1 languages and only what `gt/ocr/` attests. Either failure renders
+        # — the first as literal markdown, the second as a card with nothing on
+        # it — so both are refused here, before a reader finds them.
+        for form, code in langs.LANG_LINK.findall(prose):
+            if not langs.is_tier1(code):
+                errors.append(
+                    f"{where}: `[{form}](#lang-{code})` — `{code}` is not a "
+                    f"Tier-1 language, and the lexicon holds no other")
+                continue
+            if attested is None:
+                attested = _attested(root)
+            if unicodedata.normalize("NFD", form) not in attested:
+                errors.append(
+                    f"{where}: `[{form}](#lang-{code})` — no such form in "
+                    f"gt/ocr/, so its lexicon card would be empty. Copy the form "
+                    f"from the page (`ocr grep`), mark for mark")
+
         # A shelf may hold more than the summary discusses, so this is a row in
         # the report and never a gate.
         for row in rec["links"]:
@@ -646,6 +665,17 @@ def check(root: Path = Path("."), tick=None) -> dict:
         "errors": errors,
         "ok": not errors,
     }
+
+
+def _attested(root: Path) -> frozenset[str]:
+    """Every Tier-1 form `gt/ocr/` attests, keyable or not — the lexicon's own
+    population, which is the union `web.edition._attested_forms` documents. A
+    corpus walk, so `check` asks for it only when some prose links a form."""
+    from . import lookup
+    idx = lookup.index(root)
+    forms = [f for b in idx["buckets"].values() for f in b["forms"].values()]
+    forms += list(idx["unkeyable"].values())
+    return frozenset(unicodedata.normalize("NFD", f["form"]) for f in forms)
 
 
 def reach(store: dict[str, dict], root: Path = Path("."),

@@ -337,5 +337,26 @@ See [[supplement:music]].
     assert "/edition/annotation/supplement:music" in errs
 
 
+def test_a_lexicon_link_needs_a_tier1_code_and_an_attested_form(tmp_path, monkeypatch):
+    """Both failures render — the first as literal markdown, the second as an
+    empty card — so the gate refuses them. The attested set is stubbed: building
+    it is a walk over `gt/ocr/`, which a tmp root does not have."""
+    monkeypatch.setattr(ann, "_attested", lambda root: frozenset({"keˊlet"}))
+    _write(tmp_path, "notice", "x", _file("""
+# notice:x — X
+
+- status: proposed
+- attaches: page:1-001
+
+## summary
+
+The [keˊlet](#lang-ckt), not [keˊlit](#lang-ckt), nor [Geist](#lang-de).
+"""))
+    errs = ann.check(tmp_path)["errors"]
+    assert len(errs) == 2, errs
+    assert "keˊlit" in errs[0] and "no such form in gt/ocr/" in errs[0]
+    assert "`de` is not a Tier-1 language" in errs[1]
+
+
 def test_the_committed_store_checks_out():
     assert ann.check(Path("."))["ok"]

@@ -606,6 +606,36 @@ def test_a_subheading_renders_and_only_from_three_hashes(tmp_path):
     assert "<script>" not in got and "&lt;script&gt;" in got
 
 
+def test_a_native_form_is_a_link_that_names_its_language(tmp_path):
+    """`[form](#lang-ckt)` is the explicit mark, because detecting forms in
+    prose would link `rôle` and `Müller`. It opens the card `tei_html` opens."""
+    got = edition_ui.gloss_html("called [lɪˊê-oraˊwêʟ̣at](#lang-ckt) there", {})
+    form = unicodedata.normalize("NFD", "lɪˊê-oraˊwêʟ̣at")
+    assert 'class="tier1 lex" lang="ckt"' in got
+    assert f'href="/edition/lexicon/{quote(form, safe="")}"' in got
+    # The key is NFD whatever arrived; the text is shown as written (the stores
+    # normalize prose on read, so in practice the two agree).
+    assert f'data-key="{form}"' in got and ">lɪˊê-oraˊwêʟ̣at</a>" in got
+    # Only the Tier-1 codes: the lexicon holds nothing else, so another code is
+    # printed as written rather than linked into an empty card.
+    assert edition_ui.gloss_html("[Müller](#lang-de)", {}) == "<p>[Müller](#lang-de)</p>"
+    assert "lex" not in edition_ui.gloss_html("[x](#lang-zz)", {})
+
+
+def test_a_block_quotation_renders_and_stays_escaped(tmp_path):
+    """Two notices quoted their sources with `> ` before it rendered, and the
+    reader got paragraphs opening on a literal `&gt;`."""
+    got = edition_ui.gloss_html(
+        "Before.\n\n> Socially, the shaman\n> does not belong\nto either.\n>\n> Second.\n\nAfter.", {})
+    assert got.count("<blockquote>") == 1 and "&gt;" not in got
+    assert "<p>Socially, the shaman does not belong to either.</p><p>Second.</p>" in got
+    assert got.count("<p>") == 4
+    got = edition_ui.gloss_html("> <script>alert(1)</script>", {})
+    assert "<script>" not in got and "&lt;script&gt;" in got
+    # Only a block that opens on `>` is a quotation.
+    assert "<blockquote>" not in edition_ui.gloss_html("a > b\n> c", {})
+
+
 def test_a_gloss_may_link_out_and_only_over_http(tmp_path):
     """The allowlist is the point of escaping first: `escape()` fixes the *text*
     of an attribute and says nothing about its scheme, so `javascript:` in an

@@ -10,7 +10,7 @@
 {% macro blocks(items) %}
 {% for a in items %}
 <aside class='ann {{ a.class }}' id='ann-{{ a.id }}'>
-    <h5>{%- if a.class == 'notice' %}⚠{% else %}ℹ{% endif %}&nbsp;<a target="_blank" href='{{ a.url }}'>{{ a.title }}</a>
+    <h5><a target="_blank" href='{{ a.url }}'>{{ a.title }}</a>
     {%- if a.status != 'ratified' %}
     <span class='pill {{ a.status }}'>{{ a.status }}</span>{% endif %}</h5>
   <div class='summary'>{{ a.summary_html | safe }}</div>
