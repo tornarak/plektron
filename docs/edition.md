@@ -72,6 +72,17 @@ compares them, and the reason is the ground-truth loss: **a file's role must not
 live only in its directory name**, or nothing can tell what a file is once the
 directory is gone.
 
+**An identity is not an address.** The reading view serves `person:jochelson` at
+`/edition/entity/person/jochelson`, and `/edition/entity/person` is that class's own page, the
+encyclopedia's tree for it. The colon is legal in a URL and fatal nearly
+everywhere an address ends up: NTFS reserves it, EPUB 3.3 forbids it in a file
+name, and a relative `href="person:x"` is read as the URI scheme `person`. So
+every address is lowercase `[a-z0-9._/-]` and is written by `harness/addresses.py`
+alone. Templates call it, and the scripts read the result off the page or out of
+`atlas.json` (each entity's `path`, each shape's file) rather than building one
+from an id. `data-ref` still carries the identity, because the link colours key
+on its `class:` prefix.
+
 In TEI the class is a private-URI prefix, one `<prefixDef>` per class in the
 corpus header's `<encodingDesc>`, so `ref="place:markovo"` resolves to the file
 on disk by machinery TEI already defines. `harness tei header` checks that the
@@ -1920,7 +1931,8 @@ Omolon has a shape of its own and is still on no layer of the RFE's, because the
 descent stopped at the Kolyma above it, and Markova is a point three levels down
 past `pins_under`'s depth. Both are a click away. So `geo.relatives` — every
 ancestor and descendant at any depth — rides in the pane (`.warm`), and it warms
-that union with its own `data-ent`s when it loads. That is the whole of "an entry
+that union with its own `data-ent`s when it loads, each id mapped to its card
+through the `path` `atlas.json` records for it. That is the whole of "an entry
 preloads its ancestors and descendants".
 
 **Resting on a link fetches its card, and resting longer floats it**
@@ -1928,7 +1940,10 @@ preloads its ancestors and descendants".
 string this and the stack both already hold, so a card rested on before it was
 clicked opens with nothing to wait for. The preview renders the *same*
 `/partial/` fragment the stack renders; there is one template per kind of card
-and this adds no second one. A figure link — `a.fig`, in the prose or on the
+and this adds no second one. **The fragment is found from the link's own
+`href`**, its address with `/partial` after the base (`CARDS.partialOf`), and
+never built from `data-ref`: the address is `addresses.py`'s to write, and a
+pinned card stores the address it was filled from, not an id to rebuild one from. A figure link — `a.fig`, in the prose or on the
 List of Illustrations — has no fragment to fetch: its card is built in the script
 from the link's own attributes (`figureCard`), and the preview floats that card's
 body, so resting on `Fig. 87` shows the crop before any click and the look and
@@ -2111,7 +2126,7 @@ for the live server too, so the two cannot drift into two URL schemes:
 - **`app.state.static` drops what only a server answers**: the search form and
   the ratify button. Search is a lacuna for now. The map is not among them: it
   is composed in the page, so the build writes `/geo/atlas.json` and every shape
-  it names (found by reading that file), and no map at all.
+  it names, at the address the file's `files` map records, and no map at all.
 
 **It crawls from the index; the stores do not seed it.** A page's hrefs are
 followed, along with the URLs its scripts build out of `data-` attributes.
@@ -2479,8 +2494,8 @@ URL, a `]` in a title, whitespace or parens in a URL — the last two because
 and an alias the prose reaches for that no row defines. A row nothing references
 is reported and never gated: a shelf may hold more than the summary discusses.
 
-**`[[notice:…]]` is refused**, with a markdown link to `/edition/annotation/<id>`
-named as the alternative. It looks exactly like an entity reference and
+**`[[notice:…]]` is refused**, with a markdown link to
+`/edition/annotation/<class>/<slug>` named as the alternative. It looks exactly like an entity reference and
 `_entity_link` would render it as a dangling one, silently, in the reader's
 prose. Teaching that function a second store is a change of its own.
 

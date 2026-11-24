@@ -361,14 +361,18 @@ return {show(name) {
     }
     return p;
   }
-  window.CARDS = {get, place, GRACE_MS};
-
-  /* The same URLs `edition.js` builds, character for character. */
-  function urlFor(a) {
-    if (a.classList.contains('lex'))
-      return B + '/partial/lexicon/' + encodeURIComponent(a.dataset.key);
-    return B + '/partial/entity/' + encodeURIComponent(a.dataset.ref);
+  /* **A card's fragment is its address with `/partial` after the base**, and that
+     is the one rule: no URL here is built from an id. The address is the link's
+     own `href`, written by `harness/addresses.py`; the crawler restates this
+     rule as `build._derived` restates every rule a script owns. Null for a link
+     that leaves the edition. */
+  function partialOf(href) {
+    const p = new URL(href, location.href).pathname;
+    return p.startsWith(B + '/') ? B + '/partial' + p.slice(B.length) : null;
   }
+  window.CARDS = {get, place, GRACE_MS, partialOf};
+
+  function urlFor(a) { return partialOf(a.href); }
 
   /* What the preview shows for a link: the fetched fragment, or for a figure
      link the body of the card `openFigure` would push. Building that card sets
@@ -716,10 +720,14 @@ const KEY = 'edition-pins-' + STATE.base + '-' + STATE.ref;
 let pins = [];
 try { pins = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
 
+/* A card filled from a fragment keeps its fragment's address, and its pin is the
+   pair: the id still keys the stack, and the address is what reopens it, so a
+   reload never rebuilds one from an id. Other cards rebuild from their id. */
 function savePins() {
   const ids = [...STACK.children].filter(c => c.classList.contains('pinned'))
-                                 .map(c => c.dataset.id);
-  localStorage.setItem(KEY, JSON.stringify(ids));
+                                 .map(c => c.dataset.src ? {id: c.dataset.id, src: c.dataset.src}
+                                                         : c.dataset.id);
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
 }
 
 /* A card already open is raised rather than duplicated: the stack is a set in
@@ -765,6 +773,7 @@ function card(id, title, meta, html, extra) {
    already fetched and the `loading…` state never paints. */
 async function fill(id, url, title) {
   const c = push(id, () => card(id, title, 'loading…', ''));
+  c.dataset.src = url;
   const html = await window.CARDS.get(url);
   c.querySelector('.body').innerHTML = html;
   return c;
@@ -777,15 +786,16 @@ function togglePin(c) {
   return pinned;
 }
 
-const openEntity = ref =>
-  fill('ent:' + ref, B + '/partial/entity/' + encodeURIComponent(ref), ref);
+/* By the link's own address: `ref` names the card, `href` is where it lives. */
+const openEntity = (ref, href) =>
+  fill('ent:' + ref, window.CARDS.partialOf(href), ref);
 
 /* The stack, for `map.js` to reach when a click turns out to want a card. That
    file owns the pane and this one owns the stack, and neither reaches into the
    other's DOM, which is why the hand-off is a named function. `figureCard` is
    for the preview section above, which floats a figure's card before it is
    pushed — looked up at hover time, so it is published here after the fact. */
-window.EDITION = {openEntity: ref => openEntity(ref),
+window.EDITION = {openEntity: (ref, href) => openEntity(ref, href),
                   figureCard: (p, l, c) => figureCard(p, l, c)};
 
 /* A recording, played where it is cited. **The one outbound address the stack
@@ -810,8 +820,8 @@ const openYouTube = (embed, title) =>
        allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"
        frameborder="0"></iframe></div>`));
 
-const openLexicon = key =>
-  fill('lex:' + key, B + '/partial/lexicon/' + encodeURIComponent(key), key);
+const openLexicon = (key, href) =>
+  fill('lex:' + key, window.CARDS.partialOf(href), key);
 
 /* One leaf's scan, named by whatever carries `data-scan`, so a run's leaves each
    open their own and two of them can sit in the stack side by side. */
@@ -1220,7 +1230,7 @@ document.addEventListener('click', ev => {
        second ask is the entry. So the map keeps what it has and answers
        `'card'`. */
     MAP_READY.then(() => window.MAP ? window.MAP.click(ref, {toggle: false}) : 'card')
-             .then(w => { if (w == 'card') openEntity(ref); });
+             .then(w => { if (w == 'card') openEntity(ref, a.href); });
     return;
   }
   /* Before the `a.out` guard would matter: a `yt` link is outbound by `href`
@@ -1233,7 +1243,7 @@ document.addEventListener('click', ev => {
     return;
   }
   const x = ev.target.closest('a.lex');
-  if (x) { ev.preventDefault(); openLexicon(x.dataset.key); return; }
+  if (x) { ev.preventDefault(); openLexicon(x.dataset.key, x.href); return; }
   /* The List of Illustrations' own links — see `openFigure` for why a picture
      goes to the stack there and to the lightbox everywhere else. The `href` is
      a real crop URL, so this works with no JS and a middle-click still opens
@@ -1385,13 +1395,20 @@ function repin(c) {
   togglePin(c);
 }
 for (const id of pins) {
-  if (id.startsWith('ent:')) openEntity(id.slice(4)).then(repin);
-  else if (id.startsWith('lex:')) openLexicon(id.slice(4)).then(repin);
-  /* No `note:` branch, and no `map:` branch any more — notes are read at the
-     foot and a map is the pane's, neither of them a card. A pin saved before
-     either changed names a card nothing opens now, and is ignored rather than
-     special-cased: it costs an unrestored pin once. */
-  else if (id.startsWith('fig:')) openFigure(id.slice(4).split(','), '', '');
+  /* A fragment card reopens from the address it was filled from. One whose
+     address no longer answers is dropped rather than left saying "loading…". */
+  if (id && typeof id == 'object' && id.id && id.src) {
+    fill(id.id, id.src, id.id.slice(id.id.indexOf(':') + 1)).then(repin)
+      .catch(() => { STACK.querySelector(`[data-id="${CSS.escape(id.id)}"]`)?.remove();
+                     savePins(); });
+    continue;
+  }
+  if (typeof id != 'string') continue;
+  /* No `ent:`/`lex:` string branch, nor `note:` or `map:`: an entity or lexicon
+     pin saved before cards kept their address names no address, notes are read
+     at the foot and a map is the pane's. Each is ignored rather than
+     special-cased, at the cost of an unrestored pin once. */
+  if (id.startsWith('fig:')) openFigure(id.slice(4).split(','), '', '');
   else if (id.startsWith('scan:') && id != 'scan:page') openScan(id.slice(5));
 }
 

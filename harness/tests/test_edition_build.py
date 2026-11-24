@@ -49,8 +49,8 @@ def test_a_tree_with_nothing_missing_builds_clean(tree, tmp_path):
     # The page, the card on its own page, and the bare fragment the stack and the
     # hover preview fetch — the last reached only through a `data-ref`.
     for rel in ("index.html", "page/1-021/index.html", "page/1-021.png",
-                "entity/place:markova/index.html",
-                "partial/entity/place:markova/index.html",
+                "entity/place/markova/index.html", "entity/place/index.html",
+                "partial/entity/place/markova/index.html",
                 "annotations/index.html", "static/js/edition.js",
                 "static/js/geomap.js", "geo/atlas.json"):
         assert (out / rel).is_file(), rel
@@ -64,13 +64,13 @@ def test_every_link_names_the_base_and_none_names_the_live_mount(tree, tmp_path)
         text = p.read_text(encoding="utf-8")
         assert "'/edition/" not in text and '"/edition/' not in text, p
         assert "'/static/" not in text and '"/static/' not in text, p
-    assert "/bogoras/entity/place:markova" in (
+    assert "/bogoras/entity/place/markova" in (
         tmp_path / "site" / "page" / "1-021" / "index.html").read_text()
 
 
 def test_a_static_page_offers_no_search_and_no_ratify(tree, tmp_path):
     build(tree, tmp_path / "site")
-    card = (tmp_path / "site" / "entity" / "place:markova" / "index.html").read_text()
+    card = (tmp_path / "site" / "entity" / "place" / "markova" / "index.html").read_text()
     assert "/search" not in card
     assert "class='ratify'" not in card
 
@@ -85,7 +85,7 @@ def test_a_static_page_speaks_to_a_reader(tree, tmp_path):
     site = tmp_path / "site"
     leaf = (site / "page" / "1-021" / "index.html").read_text(encoding="utf-8")
     assert "entity candidate" not in leaf and 'class="flag' not in leaf
-    card = (site / "entity" / "place:markova" / "index.html").read_text(encoding="utf-8")
+    card = (site / "entity" / "place" / "markova" / "index.html").read_text(encoding="utf-8")
     assert "<code>place:markova</code>" not in card
     assert ">auto<" not in card and "linked</span>" not in card
     for f in site.rglob("*.html"):
@@ -128,7 +128,7 @@ def test_an_entry_nothing_mentions_is_still_reached_through_its_index(
     entry(tree, "person:unmentioned", aliases=[("Unmentioned", False)])
     site = build(tree, tmp_path / "site")
     assert site.rows == []
-    assert "/entity/person%3Aunmentioned" in site.files
+    assert "/entity/person/unmentioned" in site.files
 
 
 def test_what_nothing_links_to_is_an_orphan(tree, tmp_path, monkeypatch):
@@ -141,8 +141,10 @@ def test_what_nothing_links_to_is_an_orphan(tree, tmp_path, monkeypatch):
     monkeypatch.setattr(B, "_links", lambda text, base: [
         x for x in links(text, base) if not x.endswith("/annotations")])
     site = build(tree, tmp_path / "site")
-    assert site.rows == [{"url": "/annotations", "why": "nothing links to it",
-                          "from": []}]
+    # The class pages are reached only through the index, so they go with it.
+    assert site.rows == [{"url": u, "why": "nothing links to it", "from": []}
+                         for u in ("/annotation/notice", "/annotation/supplement",
+                                   "/annotations")]
     assert not (tmp_path / "site" / "annotations").exists()
 
 
@@ -173,10 +175,11 @@ def test_a_chapters_old_addresses_are_written_as_stubs(tree, tmp_path):
 
 def test_a_retired_address_that_answers_with_a_page_is_refused(tree, tmp_path, monkeypatch):
     from harness.web import build as B
-    monkeypatch.setattr(B, "_retired", lambda root, base: {f"{base}/annotations"})
+    # A class page: a page, and nothing is reachable only through it.
+    monkeypatch.setattr(B, "_retired", lambda root, base: {f"{base}/entity/place"})
     site = build(tree, tmp_path / "site")
     assert [(r["url"], r["why"]) for r in site.rows] == [
-        ("/annotations", "a retired address, which must forward, answers with a page")]
+        ("/entity/place", "a retired address, which must forward, answers with a page")]
 
 
 @pytest.mark.parametrize("given,want", [("/", ""), ("", ""), ("/bogoras/", "/bogoras"),

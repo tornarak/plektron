@@ -10,7 +10,7 @@
    `node` stays on it for the colour and the hover target, nothing more. #}
 {% macro node(n) %}
 <li><a class='ent node' data-ref='{{ n.id }}'
-       href='{{ base }}/entity/{{ n.id }}'>{{ n.canonical }}</a>
+       href='{{ base }}/{{ addr.entity(n.id) }}'>{{ n.canonical }}</a>
 {# Two pills, because they answer two questions and one used to answer neither.
    `cls` is what the thing is — a point on the ground, a land region, a river
    and its basin, a body of open water — and it is the reason those four are

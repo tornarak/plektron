@@ -19,7 +19,7 @@
    neither their family's colour nor a preview on hover. #}
 <ul>{% for r in ents %}
 <li><a class='ent' data-ref='{{ r.id }}'
-       href='{{ base }}/entity/{{ r.id }}'>{{ r.canonical }}</a>
+       href='{{ base }}/{{ addr.entity(r.id) }}'>{{ r.canonical }}</a>
 <code>{{ r.id }}</code>
 <span class='pill {{ r.status }}'>{{ r.status }}</span></li>
 {% endfor %}</ul>

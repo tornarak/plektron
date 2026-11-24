@@ -196,11 +196,13 @@ describe('composition', () => {
     expect(paneHtml(compose(ATLAS, shape, ['place:nobody']), '/b')).toContain('No entry for');
   });
 
-  test('the pane links under the base and escapes what it is given', () => {
+  test('the pane links each entry at the address the atlas records, under the base', () => {
     const atlas = structuredClone(ATLAS);
     atlas.entities['place:v'].canonical = "V'<b>";
-    const h = paneHtml(compose(atlas, shape, ['place:v']), '/b');
-    expect(h).toContain("href='/b/entity/river:big'");
+    atlas.entities['river:big'].path = 'entity/river/big';
+    const h = paneHtml(compose(atlas, shape, ['place:v']), '/b', atlas);
+    expect(h).toContain("href='/b/entity/river/big'");
+    expect(h).not.toContain("/entity/river:big");
     expect(h).not.toContain('<b>');
     expect(h).toContain("data-sel='place:v'");
   });

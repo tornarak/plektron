@@ -40,7 +40,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from . import entities, langs
+from . import addresses, entities, langs
 from .refs import norm_ref
 
 ANNDIR = "edition/annotations"
@@ -624,7 +624,7 @@ def check(root: Path = Path("."), tick=None) -> dict:
                     f"{where}: `[[{target}]]` — one annotation cannot reference "
                     f"another with brackets, because only the entity store is "
                     f"resolved there. Write a markdown link to "
-                    f"`/edition/annotation/{target}` instead")
+                    f"`/edition/{addresses.annotation(target)}` instead")
             elif target not in ents:
                 errors.append(f"{where}: `[[{target}]]` resolves to nothing")
 

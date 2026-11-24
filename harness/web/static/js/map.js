@@ -81,8 +81,12 @@ import {compose, paneHtml} from './geomap.js';
     }
     return atlas;
   }
+  /* By the address the atlas records for the shape (`addresses.shape`), never
+     one built from its id: a shape the atlas does not list is not fetched. */
   async function fetchShape(sid) {
-    const r = await fetch(B + '/geo/shape/' + encodeURIComponent(sid) + '.json');
+    const path = (await facts()).files[sid];
+    if (!path) return;
+    const r = await fetch(B + '/' + path);
     if (r.ok) shapes.set(sid, await r.json());
   }
 
@@ -118,9 +122,14 @@ import {compose, paneHtml} from './geomap.js';
     for (const el of root.querySelectorAll('.warm[data-warm]'))
       for (const id of el.dataset.warm.split(/\s+/)) ids.add(id);
     ids.delete('');
-    for (const id of ids)
-      window.CARDS.get(B + '/partial/entity/' + encodeURIComponent(id))
-                  .catch(() => {});
+    /* The card's address is the atlas's (`path`), with `partial/` after the base
+       — the one rule every fragment follows. An id the atlas does not hold, or
+       an atlas not yet loaded, warms nothing. */
+    const ents = (atlas && atlas.entities) || {};
+    for (const id of ids) {
+      const path = ents[id] && ents[id].path;
+      if (path) window.CARDS.get(B + '/partial/' + path).catch(() => {});
+    }
   }
 
   /* --- the frame, chosen out here ---
@@ -214,7 +223,7 @@ import {compose, paneHtml} from './geomap.js';
     if (!p) return false;
     let ctx;
     try { ctx = await composed(); } catch (e) { return false; }
-    p.querySelector('.body').innerHTML = paneHtml(ctx, B);
+    p.querySelector('.body').innerHTML = paneHtml(ctx, B, atlas);
     p.hidden = false;
     keepFolds(p);
     warm(p);
@@ -378,7 +387,7 @@ import {compose, paneHtml} from './geomap.js';
     const doc = ev.target.closest('.map-tree a.entry[data-ref]');
     if (doc && window.EDITION) {
       ev.preventDefault();
-      window.EDITION.openEntity(doc.dataset.ref);
+      window.EDITION.openEntity(doc.dataset.ref, doc.href);
       return;
     }
     if (doc) return;
@@ -398,15 +407,18 @@ import {compose, paneHtml} from './geomap.js';
       const ref = n.dataset.ref || n.dataset.ent;
       if (!ref) return;
       ev.preventDefault();
-      const href = n.href || (B + '/entity/' + encodeURIComponent(ref));
+      /* A tree node is a link with its address; a shape is not, and takes the
+         address the atlas records for its entity. Neither is built from the id. */
+      const path = atlas && atlas.entities[ref] && atlas.entities[ref].path;
+      const href = (typeof n.href == 'string' && n.href) || (path ? B + '/' + path : '');
       /* **Shift takes the children with it, shift+ctrl the whole subtree.** A
          node in this tree is usually a container — a district, a river, a
          language area — and putting its dozen villages on the map one at a time
          was the commonest thing anybody did here. The plain click is unchanged,
          so the shortcut costs the reader who does not know it nothing. */
       subtreeClick(ev, ref).then(what => {
-        if (what != 'card') return;
-        if (window.EDITION) window.EDITION.openEntity(ref);
+        if (what != 'card' || !href) return;
+        if (window.EDITION) window.EDITION.openEntity(ref, href);
         else window.location = href;
       });
     }

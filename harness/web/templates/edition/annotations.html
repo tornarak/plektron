@@ -1,20 +1,25 @@
 {% extends "edition/base.html" %}
-{% block title %}Notices and supplements — {{ work.title }}{% endblock %}
+{% block title %}{{ card_title }} — {{ work.title }}{% endblock %}
 
 {% block main %}
 {% include "edition/_sidebar.html" %}
 <div id='primary'>
-<h1 class='view-title'>Notices and supplements</h1>
+<h1 class='view-title'>{{ card_title }}</h1>
 <p class='meta'>The editor's own voice over the book. A <strong>notice</strong>
 appears above what it attaches to; a <strong>supplement</strong> below. A proposed
 one appears here and nowhere else.</p>
-{% if rows %}
+{# One table per class, under a heading that is an anchor here and a link to the
+   class's own page — `annotation/notice/` is what a reader trims a notice's
+   address to. On that page the heading would only link to itself. #}
+{% for g in groups %}
+<h2 id='{{ g.cls }}'>{% if one_class %}{{ g.title }}{% else %}<a
+  href='{{ base }}/{{ addr.annotation_class(g.cls) }}'>{{ g.title }}</a>{% endif %}</h2>
+{% if g.rows %}
 <table>
-<tr><th>title</th><th></th><th></th><th>attached to</th></tr>
-{% for r in rows %}
+<tr><th>title</th><th></th><th>attached to</th></tr>
+{% for r in g.rows %}
 <tr>
   <td><a href='{{ r.url }}'>{{ r.title }}</a></td>
-  <td><span class='dim'>{{ r.class }}</span></td>
   <td>{% if r.status != 'ratified' %}<span class='pill {{ r.status }}'
     >{{ r.status }}</span>{% endif %}</td>
   <td>{{ r.attaches }}</td>
@@ -24,5 +29,6 @@ one appears here and nowhere else.</p>
 {% else %}
 <p>None yet.</p>
 {% endif %}
+{% endfor %}
 </div>
 {% endblock %}

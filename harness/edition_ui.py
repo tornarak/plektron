@@ -40,7 +40,7 @@ from html import escape
 from io import BytesIO
 from pathlib import Path
 
-from . import geo
+from . import addresses, geo
 from .cli._entity import TEMPLATE
 from .entities import (
     GEO_CLASSES,
@@ -404,7 +404,7 @@ def _entity_link(ident: str, store: dict, base: str = BASE) -> str:
     rec = store.get(ident)
     return (
         f'<a class="ent{"" if rec else " dangling"}" data-ref="{ident}" '
-        f'href="{base}/entity/{ident}" title="{escape(ident)}">'
+        f'href="{base}/{addresses.entity(ident)}" title="{escape(ident)}">'
         f'{escape(rec["canonical"] if rec else ident)}</a>'
     )
 
@@ -903,11 +903,19 @@ def atlas_data(root: Path, store: dict | None = None) -> dict:
             "extents": [[e, list(b)] for e, b in geo.member_extents(i, store, root)],
             "basis": _basis(i, store, root),
             "absent": note(rec),
+            # The card's address, under the base, so the map's links and
+            # warming never assemble one from the id (`addresses`).
+            "path": addresses.entity(i),
         }
     # The coastline and the lakes, where the store has them: no record names
     # them, so nothing else here would say whether they are there to ask for.
     base = [s for s in ("base:land", "base:lakes") if s in idx["shapes"]]
-    return {"geo_classes": list(GEO_CLASSES), "base": base, "entities": out}
+    # Every shape's address, so `map.js` fetches what the index records rather
+    # than a URL it built from the shape's id.
+    files = {sid: addresses.shape(row) for sid, row in idx["shapes"].items()
+             if row.get("file")}
+    return {"geo_classes": list(GEO_CLASSES), "base": base, "entities": out,
+            "files": files}
 
 
 #: How many children a card lists before they go behind a fold. The map's fold is
@@ -1127,7 +1135,7 @@ def annotation_blocks(recs: list[dict], store: dict,
             "placement": rec["placement"],
             "title": rec["title"],
             "status": rec["status"],
-            "url": f"{base}/annotation/{rec['id']}",
+            "url": f"{base}/{addresses.annotation(rec['id'])}",
             "summary_html": gloss_html(
                 ann.expand_links(rec["summary"], rows), store, base),
             # `video` where the row's URL names one, so the shelf opens a player

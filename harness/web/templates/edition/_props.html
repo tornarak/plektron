@@ -20,10 +20,10 @@
 {% for row in props if not (static and row.working) %}
 <tr><th>{{ row.label }}</th><td>
 {%- if row.kind == 'entity' -%}
-  <a class='ent' data-ref='{{ row.id }}' href='{{ base }}/entity/{{ row.id }}'>{{ row.name }}</a>
+  <a class='ent' data-ref='{{ row.id }}' href='{{ base }}/{{ addr.entity(row.id) }}'>{{ row.name }}</a>
 {%- elif row.kind == 'entities' -%}
   {% for it in row.entries %}<a class='ent' data-ref='{{ it.id }}'
-     href='{{ base }}/entity/{{ it.id }}'>{{ it.name }}</a>
+     href='{{ base }}/{{ addr.entity(it.id) }}'>{{ it.name }}</a>
   {%- if not loop.last %}, {% endif %}{% endfor %}
 {%- elif row.kind == 'area' -%}
   {% if not static %}<code>{{ row.id }}</code>{% if row.detail %} — {% endif %}{% endif %}{{ row.detail }}

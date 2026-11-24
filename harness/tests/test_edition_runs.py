@@ -896,7 +896,7 @@ def test_an_authority_with_an_entry_links_as_an_entity(tmp_path: Path):
     e = _decorate({"key": "bogoras1904"}, "authorities", tmp_path, {},
                   {"bogoras1904": "source:bogoras1904"}, {}, base="/site")
     assert e["entity_id"] == "source:bogoras1904"
-    assert e["entity"] == "/site/entity/source:bogoras1904"
+    assert e["entity"] == "/site/entity/source/bogoras1904"
     assert "class='ent' data-ref='{{ e.entity_id }}'" in (
         Path(__file__).parent.parent / "web" / "templates" / "edition"
         / "_authorities.html").read_text(encoding="utf-8")

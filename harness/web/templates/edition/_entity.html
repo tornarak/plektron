@@ -14,12 +14,12 @@
 {% if located or not static %}
 <div class='meta'>{% if not static %}<code>{{ ident }}</code>{% endif %}
   {%- if located %}{% if not static %} · {% endif %}<a class='mapref' data-ref='{{ ident }}'
-     href='{{ base }}/entity/{{ ident }}'>map</a>{% endif %}</div>
+     href='{{ base }}/{{ addr.entity(ident) }}'>map</a>{% endif %}</div>
 {% endif %}
 {% if contested %}
 <div class='meta'>shares a form with
 {% for c in contested %}<a class='ent' data-ref='{{ c.id }}'
-   href='{{ base }}/entity/{{ c.id }}'>{{ c.canonical }}</a>
+   href='{{ base }}/{{ addr.entity(c.id) }}'>{{ c.canonical }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
 {# The picture, hotlinked from Commons — the one thing on a card the edition
