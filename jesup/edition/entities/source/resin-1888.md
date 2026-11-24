@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| A. A. Resin | | yes | |
 | Resin | | yes | |
 ## gloss
 
