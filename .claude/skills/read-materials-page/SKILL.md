@@ -65,8 +65,16 @@ Then the editor reviews the batch **in two passes, doubts first** (the editor,
 
 **Never hand over one pass without the other**, and say in the hand-off which
 one is open. A page with only its doubt pass saved stays in the queue and
-`restore` refuses it. Then `ocr restore … --commit` once the editor has saved
-the second pass. **Restore before dispatching the next batch**: the next lookup
+`restore` refuses it.
+
+**After each save, read every note the editor wrote**, not only the edited
+lines: each `decision.json` note that differs from the proposal's (the
+editor, 2026-11-24). A note is often a request — "corpus check again", "check
+graphs", "scan for barred l occurrences" — and one asked in the doubts pass is
+answered before the page pass opens. Report each with what you did about it.
+1-083 l6, 1-107 l16 and 1-146 l9 asked for checks across three batches, and none
+was read until the editor said so. Then `ocr restore … --commit` once the
+editor has saved the second pass. **Restore before dispatching the next batch**: the next lookup
 sees only restored pages.
 
 ## What the editor does with it
