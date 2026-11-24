@@ -156,7 +156,7 @@ def test_an_entity_previews_its_map_else_its_picture_else_nothing(repo, monkeypa
     monkeypatch.setattr(edition.stores, "map_svgs", lambda _r: {})
     assert edition._entity_preview(root, rec) is None
     monkeypatch.setattr(edition.stores, "map_svgs", lambda _r: {"place:x": "<svg/>"})
-    assert edition._entity_preview(root, rec) == {"src": "/map/place%3Ax.png",
+    assert edition._entity_preview(root, rec) == {"src": "/map/place/x.png",
                                                  "alt": "X, on the map"}
 
     def missing(_r):

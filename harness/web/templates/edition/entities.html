@@ -1,5 +1,5 @@
 {% extends "edition/base.html" %}
-{% block title %}Encyclopedia — {{ work.title }}{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
 
 {% block main %}
 {% include "edition/_sidebar.html" %}
@@ -23,7 +23,7 @@
    anything here. The two share `ul.tree` and the recursion, not the node. #}
 {% macro node(n) %}
 <li><a class='ent' data-ref='{{ n.rec.id }}'
-       href='{{ base }}/entity/{{ n.rec.id }}'>{{ n.rec.canonical }}</a>
+       href='{{ base }}/{{ addr.entity(n.rec.id) }}'>{{ n.rec.canonical }}</a>
     {% if n.rec.status != 'ratified' %}<span class='pill {{ n.rec.status }}'>{{ n.rec.status }}</span>{% endif %}
     {% if not static %}<span class='dim'>{{ n.rec.aliases | length }} alias(es)</span>{% endif %}
 {%- if n.kids %}
@@ -33,7 +33,13 @@
 {% endmacro %}
 <ul class='tree'>
 {% for g in groups %}
-<li><code class='cls{{ " empty" if not g.count }}'>{{ g.cls }}</code>
+{# A class heading is an anchor here and a link to the class's own page, which
+   is this tree for that class alone: `entity/person/` is what a reader trims a
+   card's address to, so it has to be somewhere. On that page the link would
+   only point at itself. #}
+<li id='{{ g.cls }}'>{% if one_class %}<code class='cls'>{{ g.cls }}</code>
+    {%- else %}<a class='cls-link' href='{{ base }}/{{ addr.entity_class(g.cls) }}'><code
+    class='cls{{ " empty" if not g.count }}'>{{ g.cls }}</code></a>{% endif %}
     <span class='dim'>({{ g.count }})</span>
 {%- if g.nodes %}
 <ul>{% for n in g.nodes %}{{ node(n) }}{% endfor %}</ul>

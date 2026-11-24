@@ -32,7 +32,7 @@ from urllib.parse import quote
 
 from lxml import etree
 
-from . import figrefs
+from . import addresses, figrefs
 from .edition_ui import BASE
 from .langs import is_tier1
 from .layout import page_files, ref_of, stem_for
@@ -783,7 +783,13 @@ class Renderer:
             body = self.inline(el)
         finally:
             self.in_ref = inside
-        if not ref:
+        try:
+            href = f"{self.base}/{addresses.entity(ref)}" if ref else ""
+        except ValueError:
+            # A `@ref` that is not `class:slug` names nothing, and `tei validate`
+            # says so; the page still renders, with the words and no link.
+            href = ""
+        if not href:
             return f'<span class="{kind}" data-type="{escape(typ)}">{body}</span>'
         self.tabindex += 1
         tabindex = self.tabindex
@@ -793,7 +799,7 @@ class Renderer:
         # "open in new tab" keep working, which is what a reader expects of
         # something that looks like a link.
         return (
-            f'<a class="{kind} ent{cls}" tabindex="{tabindex}" href="{self.base}/entity/{escape(ref)}" '
+            f'<a class="{kind} ent{cls}" tabindex="{tabindex}" href="{escape(href)}" '
             f'data-ref="{escape(ref)}" data-type="{escape(typ)}" '
             f'title="{escape(why or ref)}">{body}</a>'
         )

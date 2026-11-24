@@ -527,8 +527,13 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
 
 /* What `edition/_map.html` was. Every interpolation goes through `esc`, and the
    SVG is the one piece that is markup by design. */
-export function paneHtml(ctx, base) {
-  const ref = id => `${base}/entity/${encodeURI(id)}`;
+export function paneHtml(ctx, base, atlas) {
+  /* Each entry's address is the one the atlas records (`addresses.entity`), never
+     one built here from its id. */
+  const ref = id => {
+    const e = atlas && atlas.entities[id];
+    return e && e.path ? `${base}/${e.path}` : '';
+  };
   let h = '';
   /* Who to fetch, which is not the set of `data-ent`s below: those are what can
      be highlighted. */

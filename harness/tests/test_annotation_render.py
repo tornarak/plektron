@@ -78,7 +78,7 @@ def test_a_proposed_annotation_attaches_to_nothing_but_keeps_its_own_page(client
     # Reachable at its own URL, which is where a reviewer reads it before
     # ratifying. A store whose unratified entries were unreachable would have no
     # review step at all.
-    own = c.get("/edition/annotation/notice:n")
+    own = c.get("/edition/annotation/notice/n")
     assert own.status_code == 200
     assert "Unsigned" in own.text
 
@@ -301,7 +301,7 @@ def test_an_attached_section_links_to_its_heading_not_its_leaf(client):
     page(root, "1-023",
          '<pb n="3"/><milestone unit="section" n="chI.1"/><p>Of names.</p>')
     annotation(root, "supplement", "s", attaches=("toc:chI.1",))
-    html = make().get("/edition/annotation/supplement:s").text
+    html = make().get("/edition/annotation/supplement/s").text
     assert "#names" in html, "the row names the heading's fragment"
     assert "/edition/page/1-023'" not in html and '/edition/page/1-023"' not in html
 
@@ -323,7 +323,7 @@ def test_placing_a_notice_does_not_poison_the_render_cache(client):
 def test_an_annotation_reaches_an_entity_card(client):
     root, make = client
     annotation(root, "notice", "n", attaches=("entity:place:markova",))
-    html = make().get("/edition/partial/entity/place:markova").text
+    html = make().get("/edition/partial/entity/place/markova").text
     assert html.find("class='ann notice") < html.find("class='gloss'")
 
 
@@ -353,10 +353,10 @@ def test_the_inline_preview_does_not_reprint_the_whole_shelf(client):
     assert "<li>" not in block, "the preview reprinted the shelf"
     assert "example.test/0" in block, "the summary's own link should survive"
     assert "example.test/7" not in block, "an unnamed row leaked into the preview"
-    assert "/edition/annotation/supplement:s" in block, "no way through"
+    assert "/edition/annotation/supplement/s" in block, "no way through"
 
     # The record itself keeps every row.
-    own = c.get("/edition/annotation/supplement:s").text
+    own = c.get("/edition/annotation/supplement/s").text
     assert own.count("example.test/") >= 12
 
 
@@ -379,8 +379,8 @@ def test_a_card_page_loads_the_script_that_makes_its_links_work(client):
                      "&list=OLAK5uy_k7wp4QTiM | An album | |\n",
                summary="Hear [[album]].")
     c = make()
-    for url in ("/edition/annotation/supplement:s",
-                "/edition/entity/place:markova"):
+    for url in ("/edition/annotation/supplement/s",
+                "/edition/entity/place/markova"):
         html = c.get(url).text
         assert "class='yt'" in html or 'class="yt"' in html, f"no yt anchor on {url}"
         assert "edition.js" in html, f"{url} shows yt links and loads no handler"
@@ -397,7 +397,7 @@ def test_every_parsed_key_is_rendered_or_declared(client):
     root, make = client
     annotation(root, "notice", "n", full="The long text.")
     rec = ann.load(root)["notice:n"]
-    html = make().get("/edition/annotation/notice:n").text
+    html = make().get("/edition/annotation/notice/n").text
 
     shown_elsewhere = {
         "slug", "class", "id",        # in the ident line, as `notice:n`

@@ -14,7 +14,7 @@
 {% macro kin(n) %}
 <li class='{{ "sel" if n.selected }}'>
   <a class='node' data-ref='{{ n.id }}'
-     href='{{ base }}/entity/{{ n.id }}'>{{ n.canonical }}</a>
+     href='{{ base }}/{{ addr.entity(n.id) }}'>{{ n.canonical }}</a>
   <span class='pill cls' data-ref='{{ n.id }}'>{{ n.cls }}</span>
   {#- An unaudited entry says so wherever it is named, as it does in the class
       index and on its own heading: a tree is exactly where a reader would

@@ -52,6 +52,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from .. import addresses
 from . import errors
 
 HERE = Path(__file__).parent
@@ -63,6 +64,11 @@ TEMPLATES = HERE / "templates"
 # author has to remember at each interpolation. The old code escaped
 # `canonical` in one function and interpolated it raw in the next.
 templates = Jinja2Templates(directory=str(TEMPLATES))
+# **A template names a thing by its identity and asks for its address**:
+# `{{ base }}/{{ addr.entity(id) }}`, never `{{ base }}/entity/{{ id }}`. One
+# writer of addresses (`harness/addresses.py`), so a template cannot spell one
+# its own way.
+templates.env.globals["addr"] = addresses
 
 
 @dataclass(frozen=True)

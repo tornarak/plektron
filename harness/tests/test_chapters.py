@@ -424,7 +424,7 @@ def test_sweeps_over_the_text_reach_the_inside_of_a_chapter(tmp_path, client):
                             '<rs ref="place:markova" resp="#mz">Markova</rs>.</p>')
     c = client()
     assert "/edition/page/1-004" in c.get("/edition/search?q=walrus").text
-    assert "/page/1-004" in c.get("/edition/entity/place:markova").text
+    assert "/page/1-004" in c.get("/edition/entity/place/markova").text
 
 
 def test_the_index_counts_leaves_and_not_the_listing(tmp_path, client):

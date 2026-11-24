@@ -334,7 +334,7 @@ def test_an_annotation_wikilink_is_refused_with_its_alternative(tmp_path):
 See [[supplement:music]].
 """))
     errs = " ".join(ann.check(tmp_path)["errors"])
-    assert "/edition/annotation/supplement:music" in errs
+    assert "/edition/annotation/supplement/music" in errs
 
 
 def test_a_lexicon_link_needs_a_tier1_code_and_an_attested_form(tmp_path, monkeypatch):

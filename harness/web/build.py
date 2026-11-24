@@ -55,7 +55,9 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from lxml import html as LH
 
-from .. import apparatus, chapters, parallel
+from .. import addresses, apparatus, chapters, parallel
+from ..annotations import ANNOTATION_CLASSES
+from ..entities import ENTITY_CLASSES
 from ..state import load_toc
 from . import STATIC, cache, stores
 
@@ -129,20 +131,31 @@ def _derived(tree, base: str) -> list[str]:
     which is the direction a drift should fail in.
     """
     out = []
+
+    def card(ident: str) -> str | None:
+        # `map.js` `warm` and `click`: an id mapped through the atlas's `path`,
+        # which `addresses.entity` wrote, so the same function answers here.
+        try:
+            return addresses.partial(f"{base}/{addresses.entity(ident)}", base)
+        except ValueError:
+            return None
+
     for el in tree.iter():
         a = el.attrib
         cls = f" {a.get('class', '')} "
-        if "data-ref" in a:
-            # `edition.js` `urlFor`, `edition.js` `openEntity`, `map.js` `click`.
-            out.append(f"{base}/partial/entity/{_enc(a['data-ref'])}")
+        # `edition.js` `PREVIEWED` (`a[data-ref], a.lex[data-key]`), `urlFor`,
+        # `openEntity`, `openLexicon`: a card's fragment is its link's own
+        # address with `/partial` after the base (`addresses.partial`).
+        if el.tag == "a" and ("data-ref" in a or (" lex " in cls and "data-key" in a)):
+            path = urlsplit(a.get("href", "")).path
+            if path.startswith(f"{base}/"):
+                out.append(addresses.partial(path, base))
         if "data-atlas" in a:                                   # `map.js` `paint`
             out.append(a["data-atlas"])
-        if " lex " in cls and "data-key" in a:
-            out.append(f"{base}/partial/lexicon/{_enc(a['data-key'])}")
         if "data-ent" in a and a["data-ent"]:
-            out.append(f"{base}/partial/entity/{_enc(a['data-ent'])}")   # `map.js` `warm`
+            out.append(card(a["data-ent"]))
         if " warm " in cls and "data-warm" in a:
-            out += [f"{base}/partial/entity/{_enc(i)}" for i in a["data-warm"].split()]
+            out += [card(i) for i in a["data-warm"].split()]
         if "data-fig" in a:                                     # `edition.js` `openFigure`
             out += [f"{base}/fig/{p}.png" for p in a["data-fig"].split(",") if p]
         if "data-ipa" in a:                                     # `edition.js`
@@ -163,18 +176,19 @@ def _derived(tree, base: str) -> list[str]:
             path = urlsplit(a.get("content", "")).path
             if path.startswith(f"{base}/"):
                 out.append(path)
-    return out
+    return [u for u in out if u]
 
 
 def _shapes(atlas: dict, base: str) -> list[str]:
     """Every shape `geomap.js` can ask for: the coastline and lakes the store
     has, and each shape an entity names or draws beneath it. Kin and a holder's
-    outline are some other entity's own shapes, so they are in here already."""
+    outline are some other entity's own shapes, so they are in here already.
+    Each at the address the atlas records for it (`files`), as `map.js` fetches."""
     sids = set(atlas["base"])
     for e in atlas["entities"].values():
         sids.update(e["shapes"])
         sids.update(sid for _ent, sid in e["members"])
-    return [f"{base}/geo/shape/{_enc(s)}.json" for s in sids]
+    return [f"{base}/{atlas['files'][s]}" for s in sorted(sids) if s in atlas["files"]]
 
 
 def _links(text: str, base: str) -> list[str]:
@@ -243,8 +257,10 @@ def _expected(root: Path, base: str) -> set[str]:
     out = {f"{base}/", f"{base}/atlas", f"{base}/entities",
            f"{base}/annotations", f"{base}/lexicon"}
     out |= {base + apparatus.run_url(r) for r in stores.runs(root) if r.get("id")}
-    out |= {f"{base}/entity/{_enc(i)}" for i in stores.load(root)}
-    out |= {f"{base}/annotation/{_enc(i)}" for i in stores.annotations(root)}
+    out |= {f"{base}/{addresses.entity(i)}" for i in stores.load(root)}
+    out |= {f"{base}/{addresses.entity_class(c)}" for c in ENTITY_CLASSES}
+    out |= {f"{base}/{addresses.annotation(i)}" for i in stores.annotations(root)}
+    out |= {f"{base}/{addresses.annotation_class(c)}" for c in ANNOTATION_CLASSES}
     # Addressed as the lexicon index addresses them: the key, else the form.
     out |= {f"{base}/lexicon/{_enc(r['key'] or r['form'])}"
             for r in edition._forms(root)}

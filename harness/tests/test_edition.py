@@ -144,7 +144,7 @@ def test_an_entity_link_is_a_link_with_its_ref(tmp_path):
     """A link and not a button: it has a URL that works on its own, so middle-click
     and open-in-new-tab keep doing what a reader expects."""
     got = render(tmp_path, '<p><rs ref="place:markova" resp="#mz">M</rs></p>')
-    assert 'href="/edition/entity/place:markova"' in got["html"]
+    assert 'href="/edition/entity/place/markova"' in got["html"]
     assert got["refs"] == ["place:markova"]
 
 
@@ -164,7 +164,7 @@ def test_an_entity_reference_over_a_tier1_handle_is_one_anchor(tmp_path):
                  '<foreign xml:lang="ckt" resp="#gt">Uweˊlen</foreign>'
                  "</rs></p>")
     html = got["html"]
-    assert 'href="/edition/entity/place:uelen"' in html
+    assert 'href="/edition/entity/place/uelen"' in html
     assert "/edition/lexicon/" not in html
     assert 'data-key="Uweˊlen"' in html          # still a known form
     assert not re.search(r"<a\b[^>]*>(?:(?!</a>).)*<a\b", html, re.S)
@@ -199,7 +199,7 @@ def test_a_name_with_an_entity_still_links_to_the_entity(tmp_path):
     got = render(tmp_path,
                  '<p><name type="toponym" ref="place:markova" xml:lang="ckt" '
                  'resp="#gt">Uweˊlen</name></p>')
-    assert "/edition/entity/place:markova" in got["html"]
+    assert "/edition/entity/place/markova" in got["html"]
     assert "/edition/lexicon/" not in got["html"]
 
 
@@ -406,7 +406,7 @@ def test_an_entry_names_another_in_double_brackets(tmp_path):
     indistinguishable from prose that merely mentions the shape of an id."""
     store = {"person:x": {"canonical": "Waldemar X"}}
     got = edition_ui.gloss_html("worked with [[person:x]] there", store)
-    assert 'href="/edition/entity/person:x"' in got and "Waldemar X" in got
+    assert 'href="/edition/entity/person/x"' in got and "Waldemar X" in got
 
 
 def test_a_gloss_is_escaped_before_anything_else(tmp_path):
@@ -900,7 +900,7 @@ def test_an_entry_that_can_be_drawn_arrives_with_its_map(server):
     the facts are, and `map.js` puts the subject on the sitting's map."""
     base, root = server
     entry(root, "place:uelen", extra="- geo: 66.16 -169.8\n")
-    body = get(base + "/entity/place:uelen")
+    body = get(base + "/entity/place/uelen")
     assert "data-sel='place:uelen'" in body
     assert f"data-atlas='{base}/geo/atlas.json'" in body
     # The attribute is what loads the map; the page has no tag for it.
@@ -918,7 +918,7 @@ def test_a_point_can_be_opened_on_a_map_that_is_not_ours(server):
     """
     base, root = server
     entry(root, "place:uelen", extra="- geo: 66.16 -169.8\n")
-    body = get(base + "/entity/place:uelen")
+    body = get(base + "/entity/place/uelen")
 
     assert "66.1600, -169.8000" in body, "the value still leads; links follow it"
     assert ("https://www.openstreetmap.org/?mlat=66.1600&amp;mlon=-169.8000"
@@ -934,7 +934,7 @@ def test_a_map_link_leaves_the_edition_without_handing_it_the_referrer(server):
     being read. `rel='noreferrer'` is what the `link:` rows already do."""
     base, root = server
     entry(root, "place:uelen", extra="- geo: 66.16 -169.8\n")
-    body = get(base + "/entity/place:uelen")
+    body = get(base + "/entity/place/uelen")
     for anchor in re.findall(r"<a class='maplink'[^>]*>", body):
         assert "rel='noreferrer'" in anchor and "target='_blank'" in anchor
 
@@ -947,7 +947,7 @@ def test_an_entry_with_nothing_to_draw_opens_no_pane(server):
     **Shipped shut, not absent**: the page's other place links still put places
     on a map, and with no pane in the column they had nowhere to go."""
     base, _ = server
-    body = get(base + "/entity/place:markova")
+    body = get(base + "/entity/place/markova")
     assert "<div id='map-pane' hidden" in body
     assert "data-sel=" not in body
 
@@ -958,7 +958,7 @@ def test_the_fragment_the_stack_and_the_preview_use_carries_no_map(server):
     nothing was asking, and cost a map render per hover."""
     base, root = server
     entry(root, "place:uelen", extra="- geo: 66.16 -169.8\n")
-    bare = get(base + "/partial/entity/place:uelen")
+    bare = get(base + "/partial/entity/place/uelen")
     assert "Uelen" in bare
     assert "<svg" not in bare and "map-pane" not in bare
 
@@ -1148,7 +1148,7 @@ def test_an_entity_marks_every_division_it_is_mentioned_in(server):
     for i, folio in enumerate(range(1, 12)):
         page(root, f"1-{100 + i}", f'<pb n="{folio}"/><p>At '
              f'<rs ref="place:markova" resp="#mz">Markova</rs>.</p>')
-    body = get(base + "/entity/place:markova")
+    body = get(base + "/entity/place/markova")
     panel = _panel(body)
     assert "Neighbors" in panel
     # Every division holds mentions, so every one of them opens and counts.
@@ -1260,12 +1260,12 @@ def test_an_entity_with_no_map_still_has_a_sidebar(server):
     base, root = server
     _toc(root)
     entry(root, "person:bogoras", status="proposed")
-    body = get(base + "/entity/person:bogoras")
+    body = get(base + "/entity/person/bogoras")
     assert "id='secondary'" in body and "id='panel-contents'" in body
     assert "<div id='map-pane' hidden" in body
 
 
-@pytest.mark.parametrize("path", ["/atlas", "/entities", "/entity/person:bogoras"])
+@pytest.mark.parametrize("path", ["/atlas", "/entities", "/entity/person/bogoras"])
 def test_a_reference_view_carries_the_sidebar_fixed_open(server, path):
     """The entry, the atlas and the encyclopedia are lists of names whose click
     is a request for the map or the card, so the column is their point: the
@@ -1283,7 +1283,7 @@ def test_a_reference_view_carries_the_sidebar_fixed_open(server, path):
     assert "atlas?at=" not in body
 
 
-@pytest.mark.parametrize("path", ["/entity/person:bogoras", "/lexicon/notaform"])
+@pytest.mark.parametrize("path", ["/entity/person/bogoras", "/lexicon/notaform"])
 def test_a_card_fragment_is_its_own_path(server, path):
     """The bare card the stack and a preview fetch lives under `/partial/`, not
     behind a query: a static host serves by path and drops the query, so a
@@ -1317,7 +1317,7 @@ def test_hover_publishes_the_placement_it_shares(server):
     version closing over its own box could not be shared. And one grace period,
     so a note and a preview wait the same time for the pointer to arrive."""
     src = _section("the preview")
-    assert "window.CARDS = {get, place, GRACE_MS}" in src
+    assert "window.CARDS = {get, place, GRACE_MS, partialOf}" in src
     assert "function place(a, el)" in src
     assert "window.CARDS.GRACE_MS" in _section("the notes")
 
@@ -1425,8 +1425,8 @@ def test_a_page_with_no_notes_binds_nothing(server):
 def test_the_entity_panel_is_the_same_content_bare(server):
     """One template, wrapped or bare, so a permalink and a click land identically."""
     base, _ = server
-    whole = get(base + "/entity/place:markova")
-    bare = get(base + "/partial/entity/place:markova")
+    whole = get(base + "/entity/place/markova")
+    bare = get(base + "/partial/entity/place/markova")
     assert "<main" in whole and "<main" not in bare
     assert "Markova" in bare
 
@@ -1438,7 +1438,7 @@ def test_an_entity_card_says_where_it_is_mentioned(server):
     has resolved, and it arrives with the prose either side of it."""
     base, root = server
     page(root, "1-030", "<pb n='2'/><p>They wintered at Markova that year.</p>")
-    body = get(base + "/entity/place:markova")
+    body = get(base + "/entity/place/markova")
 
     assert "mentioned on 2 of 2 page(s), 2 time(s)" in body
     assert "1-021" in body and "1-030" in body
@@ -1453,12 +1453,12 @@ def test_a_draft_mention_is_out_of_scope_until_drafts_is_on(server):
     so a row naming one would send a reader nowhere."""
     base, root = server
     draft(root, "1-040", "<pb n='3'/><p>Beyond Markova lies the pass.</p>")
-    body = get(base + "/entity/place:markova")
+    body = get(base + "/entity/place/markova")
     assert "1-040" not in body
 
     _CLIENT.app.state.drafts = True
     try:
-        body = get(base + "/entity/place:markova")
+        body = get(base + "/entity/place/markova")
         assert "1-040" in body and "draft" in body
     finally:
         _CLIENT.app.state.drafts = False
@@ -1469,7 +1469,7 @@ def test_no_mention_says_how_many_pages_it_looked_at(server):
     of two other things entirely — nothing collated, or `mz/tei/` not built."""
     base, root = server
     entry(root, "person:ghost", aliases=[("Nobody", True)])
-    body = get(base + "/entity/person:ghost")
+    body = get(base + "/entity/person/ghost")
     assert "Not mentioned on any of the 1 page(s)" in body
 
 
@@ -1496,7 +1496,7 @@ def test_the_mention_list_is_capped_and_says_what_it_left_out(server):
     base, root = server
     for i in range(MENTIONS + 3):
         page(root, f"1-1{i:02}", f"<pb n='{i}'/><p>Past Markova, mile {i}.</p>")
-    body = get(base + "/entity/place:markova")
+    body = get(base + "/entity/place/markova")
 
     # `MENTIONS` rows, of which 1-021 sorts first and is the linked one.
     assert body.count("<mark>Markova</mark>") == MENTIONS - 1
@@ -1511,7 +1511,7 @@ def test_several_mentions_on_one_page_are_one_row_with_a_count(server):
     base, root = server
     page(root, "1-030", "<pb n='2'/><p>Markova, and beyond Markova, and "
                         "past Markova again.</p>")
-    body = get(base + "/entity/place:markova")
+    body = get(base + "/entity/place/markova")
 
     assert "mentioned on 2 of 2 page(s), 4 time(s)" in body
     assert "3 unlinked" in body
@@ -1616,12 +1616,12 @@ def test_the_card_carries_its_tree_and_the_stack_fragment_carries_it_too(tmp_pat
     from harness.web import Sessions, create_app
 
     c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="edition"))
-    for url in ("/edition/entity/taxon:oncorhynchus",
-                "/edition/partial/entity/taxon:oncorhynchus"):
+    for url in ("/edition/entity/taxon/oncorhynchus",
+                "/edition/partial/entity/taxon/oncorhynchus"):
         body = c.get(url).text
         assert "kin-tree" in body
-        assert "/edition/entity/taxon:salmonidae" in body
-        assert "/edition/entity/taxon:oncorhynchus-keta" in body
+        assert "/edition/entity/taxon/salmonidae" in body
+        assert "/edition/entity/taxon/oncorhynchus-keta" in body
 
 
 def test_both_trees_are_drawn_by_one_stylesheet_rule(tmp_path):
@@ -1833,11 +1833,11 @@ def test_the_properties_block_shows_the_geography(tmp_path):
     from harness.web import Sessions, create_app
 
     c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="edition"))
-    got = c.get("/edition/partial/entity/place:x").text
+    got = c.get("/edition/partial/entity/place/x").text
     assert "within" in got and "66.0000, 170.0000" in got
     # The inverse too: a parent that could not list its own members would send
     # a reader to the atlas to find out what it holds.
-    assert "contains" in c.get("/edition/partial/entity/place:y").text
+    assert "contains" in c.get("/edition/partial/entity/place/y").text
 
 
 def test_a_geo_member_reads_both_ways(tmp_path):
@@ -1920,8 +1920,12 @@ def test_the_atlas_travels_as_facts_the_store_already_answers(server):
     assert parent["basis"] == {"kind": "framed"}
 
 
-def test_a_shape_is_addressed_by_its_id_and_an_unknown_one_is_a_404(server):
+def test_a_shape_is_addressed_by_its_indexed_file_and_an_unknown_one_is_a_404(server):
+    """The index's `file` is the address; a path it does not record is a 404, never
+    a read of whatever happens to sit there."""
     base, _ = server
+    with pytest.raises(HTTPError, match="404"):
+        get(base + "/geo/shape/watershed/nowhere.json")
     with pytest.raises(HTTPError, match="404"):
         get(base + "/geo/shape/watershed:nowhere.json")
 

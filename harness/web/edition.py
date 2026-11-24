@@ -20,18 +20,14 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
 from lxml import html as LH
 from pydantic import BaseModel
 
-# `annots`, not `annotations`: `from __future__ import annotations` above already
-# binds that name at module scope, and the shadowing would be silent until
-# something called a method on the feature object.
-from .. import annotations as annots
 from .. import (
+    addresses,
     apparatus,
     chapters,
     entities,
@@ -47,6 +43,11 @@ from .. import (
     speech,
     tei_html,
 )
+
+# `annots`, not `annotations`: `from __future__ import annotations` above already
+# binds that name at module scope, and the shadowing would be silent until
+# something called a method on the feature object.
+from .. import annotations as annots
 from .. import edition_ui as ui
 from .. import figures as F
 from ..detectors import resolve_break_hyphens
@@ -513,14 +514,14 @@ def map_preview(root: Path, ident: str) -> dict | None:
         drawn = ident in stores.map_svgs(root)
     except mapshots.Unavailable:
         return None
-    # Spelled as the host stores it: a colon is `%3A` there (`build._canon`).
-    return {"src": f"/map/{quote(ident, safe='')}.png",
+    return {"src": f"/{addresses.map_preview(ident)}",
             "alt": f"{stores.load(root)[ident]['canonical']}, on the map"} if drawn else None
 
 
-@router.get("/map/{ident:path}.png")
-def entity_map(request: Request, ident: str):
+@router.get("/map/{cls}/{slug}.png")
+def entity_map(request: Request, cls: str, slug: str):
     """`map_preview`'s picture: the atlas pane's map of one entity (`mapshots`)."""
+    ident = f"{cls}:{slug}"
     try:
         png = stores.mapshots(_root(request)).get(ident)
     except mapshots.Unavailable as e:
@@ -1056,7 +1057,7 @@ def _decorate(entry: dict, kind: str, root: Path, index: dict,
     elif kind == "authorities":
         ident = by_authority.get(e.get("key"))
         e["entity_id"] = ident or ""
-        e["entity"] = f"{base}/entity/{ident}" if ident else ""
+        e["entity"] = f"{base}/{addresses.entity(ident)}" if ident else ""
     return e
 
 
@@ -2062,10 +2063,11 @@ def _ann_ctx(anns: dict, store: dict, base: str = ui.BASE) -> dict:
             "supplements": ui.annotation_blocks(anns["bottom"], store, base)}
 
 
-@router.get("/entity/{ident:path}")
-@router.get("/partial/entity/{ident:path}")
-def entity(request: Request, ident: str):
-    """The entry, and — on a page of its own — its map beside it.
+@router.get("/entity/{cls}/{slug}")
+@router.get("/partial/entity/{cls}/{slug}")
+def entity(request: Request, cls: str, slug: str):
+    """The entry, and — on a page of its own — its map beside it. Addressed as
+    `addresses.entity` writes it: the identity's colon is a directory.
 
     **The `/partial/` fragment deliberately carries no map.** It is what the
     stack injects and what a hover preview floats, and both of those are read *while*
@@ -2074,7 +2076,8 @@ def entity(request: Request, ident: str):
     hover. The pane is the one place a map is.
     """
     root = _root(request)
-    ctx = _entity_ctx(_ident(ident), _leaves(request), root, _base(request),
+    ident = _ident(f"{cls}:{slug}")
+    ctx = _entity_ctx(ident, _leaves(request), root, _base(request),
                       _assets(request)) | {"static": _static(request)}
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_entity.html", ctx)
@@ -2212,20 +2215,39 @@ def _ann_macro():
     return templates.env.get_template("edition/_annotations.html").module
 
 
+#: A class's heading, as the index and its class page print it.
+_ANN_TITLES = {"notice": "Notices", "supplement": "Supplements"}
+
+
 @router.get("/annotations")
 def annotations_index(request: Request):
     """Every annotation, so the store is reachable without knowing a slug."""
+    return _annotations_page(request)
+
+
+@router.get("/annotation/{cls}")
+def annotation_class_index(request: Request, cls: str):
+    """One class of annotation: what a reader trims a notice's address to."""
+    if cls not in annots.ANNOTATION_CLASSES:
+        raise HTTPException(404, f"no annotation class {cls!r}")
+    return _annotations_page(request, cls)
+
+
+def _annotations_page(request: Request, only: str | None = None):
     root = _root(request)
     store = stores.annotations(root)
-    rows = [{"id": k, "title": v["title"], "class": v["class"],
-             "status": v["status"], "placement": v["placement"],
-             "attaches": len(v["attaches"]),
-             "url": f"{_base(request)}/annotation/{k}"}
-            for k, v in sorted(store.items())]
+    base = _base(request)
+    groups = [{"cls": cls, "title": _ANN_TITLES[cls],
+               "rows": [{"id": k, "title": v["title"], "status": v["status"],
+                         "attaches": len(v["attaches"]),
+                         "url": f"{base}/{addresses.annotation(k)}"}
+                        for k, v in sorted(store.items()) if v["class"] == cls]}
+              for cls in annots.ANNOTATION_CLASSES if only in (None, cls)]
+    title = _ANN_TITLES[only] if only else "Notices and supplements"
     return templates.TemplateResponse(
         request, "edition/annotations.html",
-        _ctx(request, rows=rows, card_title="Notices and supplements",
-             meta={"title": f"Notices and supplements — {stores.work(root)['title']}",
+        _ctx(request, groups=groups, one_class=only is not None, card_title=title,
+             meta={"title": f"{title} — {stores.work(root)['title']}",
                    "description": "The editor's own notes over the book: a notice "
                                   "above what it attaches to, a supplement below."}))
 
@@ -2250,7 +2272,7 @@ def _attached_rows(rec: dict, root: Path, located: dict,
             ent = store.get(t["value"])
             rows.append({"label": ent["canonical"] if ent else t["value"],
                          "why": t["value"],
-                         "url": f"{base}/entity/{t['value']}"})
+                         "url": f"{base}/{addresses.entity(t['value'])}"})
         else:
             entry = toc.get(t["value"])
             label = entry["title"] if entry else t["value"]
@@ -2273,10 +2295,10 @@ def _attached_rows(rec: dict, root: Path, located: dict,
     return rows
 
 
-@router.get("/annotation/{ident:path}")
-@router.get("/partial/annotation/{ident:path}")
-def annotation_card(request: Request, ident: str):
-    """One annotation's own page.
+@router.get("/annotation/{cls}/{slug}")
+@router.get("/partial/annotation/{cls}/{slug}")
+def annotation_card(request: Request, cls: str, slug: str):
+    """One annotation's own page, at `addresses.annotation`'s address.
 
     **Served whatever its status**, unlike the blocks it puts on a page. A
     `proposed` annotation attaches to nothing, and this is where a reviewer reads
@@ -2284,6 +2306,7 @@ def annotation_card(request: Request, ident: str):
     have no review step at all.
     """
     root = _root(request)
+    ident = f"{cls}:{slug}"
     try:
         annots.split_id(ident)
     except ValueError as e:
@@ -2588,16 +2611,16 @@ def atlas_json(request: Request):
     return Response(body, media_type="application/json")
 
 
-@router.get("/geo/shape/{name}")
-def geo_shape(request: Request, name: str):
-    """One shape out of `edition/geo/`, as the file its build wrote — addressed
-    by the shape's id, which is what the atlas data names, and not by where
-    the build happened to put it."""
-    sid, dot, ext = name.rpartition(".")
+@router.get("/geo/shape/{file:path}")
+def geo_shape(request: Request, file: str):
+    """One shape out of `edition/geo/`, at `addresses.shape`'s address: the file
+    the index records for it, served only if the index records it. A path the
+    index does not name is a 404 and never a read of whatever sits there."""
     root = _root(request)
-    row = geo.index(root)["shapes"].get(sid) if dot and ext == "json" else None
-    if not row or not row.get("file"):
-        raise HTTPException(404, f"no shape {name!r} in {geo.GEODIR}/index.json")
+    row = next((r for r in geo.index(root)["shapes"].values()
+                if r.get("file") == file), None)
+    if row is None:
+        raise HTTPException(404, f"no shape at {file!r} in {geo.GEODIR}/index.json")
     return send_file(request, geo.geodir(root) / row["file"],
                      media_type="application/json")
 
@@ -2677,6 +2700,19 @@ def atlas(request: Request):
 
 @router.get("/entities")
 def entity_index(request: Request):
+    return _encyclopedia(request)
+
+
+@router.get("/entity/{cls}")
+def entity_class_index(request: Request, cls: str):
+    """One class of the encyclopedia: the same tree, that class alone. It is what
+    a reader trims `entity/person/bogoras` to, so it is a page and not a 404."""
+    if cls not in ENTITY_CLASSES:
+        raise HTTPException(404, f"no entity class {cls!r}")
+    return _encyclopedia(request, cls)
+
+
+def _encyclopedia(request: Request, only: str | None = None):
     """The encyclopedia, grouped by class and then by containment.
 
     **`within:` is containment in general, not the geography's.** This page used
@@ -2720,27 +2756,38 @@ def entity_index(request: Request):
                          if store[k]["class"] == cls]}
 
     groups = []
-    for cls in ENTITY_CLASSES:
+    for cls in ENTITY_CLASSES if only is None else (only,):
         here = [r["id"] for r in store.values() if r["class"] == cls]
         # A parent in another class does not nest, so it is a top-level row of
         # its own class rather than one this page silently drops.
         tops = [i for i in here if not entities.kin_parent(store[i], store)]
         groups.append({"cls": cls, "count": len(here),
                        "nodes": [node(i, cls) for i in sorted(tops, key=rank)]})
+    title = stores.work(root)["title"]
+    if only is None:
+        here = f"{rep['entities']} entries · {rep['proposed']} awaiting review"
+        meta = {"title": f"Encyclopedia — {title}",
+                "description": f"The people, places, beings and things named in "
+                               f"{title}: {rep['entities']} entries."}
+    else:
+        n = groups[0]["count"]
+        here = f"{only} · {n} entries"
+        meta = {"title": f"{only} — Encyclopedia — {title}",
+                "description": f"The {only} entries of the encyclopedia of "
+                               f"{title}: {n} entries."}
     return templates.TemplateResponse(
         request,
         "edition/entities.html",
         _ctx(
             request,
             groups=groups,
+            one_class=only is not None,
+            page_title=meta["title"],
             pane=True,
             side_fixed=True,
             problems=rep["errors"],
-            here=f"{rep['entities']} entries · {rep['proposed']} awaiting review",
-            meta={"title": f"Encyclopedia — {stores.work(root)['title']}",
-                  "description": f"The people, places, beings and things named in "
-                                 f"{stores.work(root)['title']}: "
-                                 f"{rep['entities']} entries."},
+            here=here,
+            meta=meta,
         ),
     )
 
