@@ -1,0 +1,100 @@
+{
+ "ref": "1-185",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,30—31. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 129"
+  },
+  "1": {
+   "text": "30."
+  },
+  "2": {
+   "text": "Lѵ́мӈыl.",
+   "as_typed": "{L_0v_1'mn_1yl_0}.",
+   "native": "Lѵ́мӈыl",
+   "resolved": "Lѵ́мӈыl: U+006C tall l, U+0475 ѵ, U+0301 acute on ѵ, U+04C8 ӈ, U+044B ы, U+006C tall l",
+   "class": "semantic",
+   "note": "title of tale 30: lѵ́мӈыl, tale (cf. та́н̀ӈен lѵ́мӈыl, Russian tale)"
+  },
+  "3": {
+   "text": "",
+   "class": "artifact",
+   "note": "small box over the period of line 2 / a speck; keyed empty"
+  },
+  "9": {
+   "text": "Записано на р. Молондѣ отъ чукчи Рэ́мкыlын’а.",
+   "as_typed": "Записано на р. Молондѣ отъ чукчи {Re_1'mkyl_0yn}’а.",
+   "native": "Рэ́мкыlын’а",
+   "resolved": "Рэ́мкыlын’а: U+0301 acute on э, U+006C tall l, U+2019 curly apostrophe"
+  },
+  "10": {
+   "text": "Сказка."
+  },
+  "11": {
+   "text": "Собака россомаху звала: «Ну!» говоритъ, «пусть на поле пойдемъ!» —"
+  },
+  "12": {
+   "text": "«Нѣтъ!» — «Почему это?» — «Упавшій рогъ нашла; съ меня довольно!»..."
+  },
+  "13": {
+   "text": "«Ага!... ухъ!» говоритъ, «пусть хозяина поищу!» Хозяинъ пришелъ, сла-"
+  },
+  "14": {
+   "text": "битъ его. Съѣла, истребила скоро. Говоритъ: «сладко!» 5"
+  },
+  "15": {
+   "text": "Примѣчанія къ № 30."
+  },
+  "16": {
+   "text": "1 (стр. 2). Россомаха, благодаря своей неповоротливости, встрѣчаетъ много"
+  },
+  "17": {
+   "text": "затрудненій въ добываніи пищи; за то она весьма не взыскательна и легко пере-"
+  },
+  "18": {
+   "text": "носитъ голодъ."
+  },
+  "19": {
+   "text": "2 (стр. 4). ныпі́ркыӄін, ныперкыјо́ӄен; ру́нін ку́ннін — тоже созвучія",
+   "native": "ныпі́ркыӄін ныперкыјо́ӄен ру́нін ку́ннін",
+   "resolved": "ныпі́ркыӄін: U+0301 acute on і, U+04C4 ӄ; ныперкыјо́ӄен: U+0301 acute on о, U+04C4 ӄ; ру́нін: U+0301 acute on у; ку́ннін: U+0301 acute on у",
+   "class": "semantic",
+   "note": "note says ныпі́ркыӄін, ныперкыјо́ӄен; ру́нін ку́ннін are mere assonances (созвучія): sound-play forms in the tale"
+  },
+  "20": {
+   "text": "(сравнить № 12, прим. 6)."
+  },
+  "21": {
+   "text": "31."
+  },
+  "22": {
+   "text": "Төјка̀-lѵ́мӈыl.",
+   "native": "Төјка̀-lѵ́мӈыl",
+   "resolved": "Төјка̀-lѵ́мӈыl: U+04E9 ө, U+0300 grave on а, U+006C tall l, U+0475 ѵ, U+0301 acute on ѵ, U+04C8 ӈ, U+006C tall l",
+   "class": "semantic",
+   "note": "title of tale 31: Төјка-lѵ́мӈыl, tale of Төјка (name or title; no gloss in print)"
+  },
+  "26": {
+   "text": "Сказка о (рыбѣ) Туйкетуй."
+  },
+  "27": {
+   "text": "На верховьѣ Березовой рѣки, на самомъ верховьѣ, озеро есть, Эlу́кы",
+   "native": "Эlу́кы",
+   "resolved": "Эlу́кы: U+006C tall l, U+0301 acute on у",
+   "class": "semantic",
+   "note": "name of the lake Эlу́кы ('по имени'), at the headwaters of the Березовая river"
+  },
+  "28": {
+   "text": "по имени. Нѣкогда въ озерѣ въ старину рыбина жила, огромная, щука"
+  },
+  "29": {
+   "text": "или что, Туйкетуй по имени. И вотъ юноша по берегу озера ходилъ, тотъ"
+  },
+  "30": {
+   "text": "17"
+  }
+ }
+}

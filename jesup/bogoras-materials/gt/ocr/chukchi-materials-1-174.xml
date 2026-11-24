@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>chukchi-materials-1-174.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_harness-ocr-import">
+      <processingStepDescription>text layer of the source PDF, harness ocr import</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: model; step: harness ocr import; label: text layer of the source PDF; version: pymupdf 1.28.2; model: pdfs/bogoras-1900-chukchee-materials.pdf; sha256: a8e4f046eb19336b0fe1e72b3215701a76da30de62a68481646223855374e32d; in.engine: the OCR that made the text layer; in.copy: master; in.pdf_page: 174; in.text_layer_producer: Google Books PDF Converter (rel 3 12/12/14); in.row_overlap: 0.5; in.align: drift 0.1 px at y=0, -9.95 px per 1000 px, 24 rows, median residual 1.4 px, less a 25 px baseline drop; in.folds: Ä&gt;Ӓ Ď&gt;Ð ä&gt;ӓ ď&gt;ð Қ&gt;Ӄ қ&gt;ӄ Ң&gt;Ӈ ң&gt;ӈ Ӏ&gt;l ӏ&gt;l Ә&gt;Э ә&gt;э</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Layout>
+    <Page WIDTH="4832" HEIGHT="7008" PHYSICAL_IMG_NR="0" ID="page_0">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4832" HEIGHT="7008">
+        <TextBlock ID="text_1-174" HPOS="1094" VPOS="550" WIDTH="3110" HEIGHT="5235">
+          <TextLine ID="mz_1-174_l1" HPOS="1218" VPOS="550" WIDTH="2976" HEIGHT="117" BASELINE="1218 661 4194 661">
+            <Shape>
+              <Polygon POINTS="1218 550 4194 550 4194 667 1218 667"/>
+            </Shape>
+            <String CONTENT="118 Г. БОГОРАЗЪ, I,25." HPOS="1218" VPOS="550" WIDTH="2976" HEIGHT="117"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l2" HPOS="2347" VPOS="601" WIDTH="55" HEIGHT="61" BASELINE="2347 661 2402 661">
+            <Shape>
+              <Polygon POINTS="2347 601 2402 601 2402 662 2347 662"/>
+            </Shape>
+            <String CONTENT="В." HPOS="2347" VPOS="601" WIDTH="55" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l3" HPOS="1204" VPOS="769" WIDTH="2982" HEIGHT="112" BASELINE="1204 881 4186 881">
+            <Shape>
+              <Polygon POINTS="1204 769 4186 769 4186 881 1204 881"/>
+            </Shape>
+            <String CONTENT="" HPOS="1204" VPOS="769" WIDTH="2982" HEIGHT="112"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l4" HPOS="1207" VPOS="901" WIDTH="2981" HEIGHT="106" BASELINE="1207 1005 4188 1005">
+            <Shape>
+              <Polygon POINTS="1207 901 4188 901 4188 1007 1207 1007"/>
+            </Shape>
+            <String CONTENT="" HPOS="1207" VPOS="901" WIDTH="2981" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l5" HPOS="1195" VPOS="1023" WIDTH="2999" HEIGHT="108" BASELINE="1195 1130 4194 1130">
+            <Shape>
+              <Polygon POINTS="1195 1023 4194 1023 4194 1131 1195 1131"/>
+            </Shape>
+            <String CONTENT="" HPOS="1195" VPOS="1023" WIDTH="2999" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l6" HPOS="1094" VPOS="1119" WIDTH="3095" HEIGHT="143" BASELINE="1094 1262 4189 1262">
+            <Shape>
+              <Polygon POINTS="1094 1119 4189 1119 4189 1262 1094 1262"/>
+            </Shape>
+            <String CONTENT="" HPOS="1094" VPOS="1119" WIDTH="3095" HEIGHT="143"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l7" HPOS="1204" VPOS="1245" WIDTH="2985" HEIGHT="147" BASELINE="1204 1392 4189 1392">
+            <Shape>
+              <Polygon POINTS="1204 1245 4189 1245 4189 1392 1204 1392"/>
+            </Shape>
+            <String CONTENT="" HPOS="1204" VPOS="1245" WIDTH="2985" HEIGHT="147"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l8" HPOS="1200" VPOS="1411" WIDTH="2989" HEIGHT="101" BASELINE="1200 1511 4189 1511">
+            <Shape>
+              <Polygon POINTS="1200 1411 4189 1411 4189 1512 1200 1512"/>
+            </Shape>
+            <String CONTENT="" HPOS="1200" VPOS="1411" WIDTH="2989" HEIGHT="101"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l9" HPOS="1205" VPOS="1530" WIDTH="2990" HEIGHT="107" BASELINE="1205 1635 4195 1635">
+            <Shape>
+              <Polygon POINTS="1205 1530 4195 1530 4195 1637 1205 1637"/>
+            </Shape>
+            <String CONTENT="" HPOS="1205" VPOS="1530" WIDTH="2990" HEIGHT="107"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l10" HPOS="1202" VPOS="1648" WIDTH="2995" HEIGHT="117" BASELINE="1202 1764 4197 1764">
+            <Shape>
+              <Polygon POINTS="1202 1648 4197 1648 4197 1765 1202 1765"/>
+            </Shape>
+            <String CONTENT="" HPOS="1202" VPOS="1648" WIDTH="2995" HEIGHT="117"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l11" HPOS="1096" VPOS="1780" WIDTH="3095" HEIGHT="106" BASELINE="1096 1886 4191 1886">
+            <Shape>
+              <Polygon POINTS="1096 1780 4191 1780 4191 1886 1096 1886"/>
+            </Shape>
+            <String CONTENT="" HPOS="1096" VPOS="1780" WIDTH="3095" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l12" HPOS="1205" VPOS="1908" WIDTH="2990" HEIGHT="105" BASELINE="1205 2012 4195 2012">
+            <Shape>
+              <Polygon POINTS="1205 1908 4195 1908 4195 2013 1205 2013"/>
+            </Shape>
+            <String CONTENT="" HPOS="1205" VPOS="1908" WIDTH="2990" HEIGHT="105"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l13" HPOS="1204" VPOS="2037" WIDTH="2989" HEIGHT="103" BASELINE="1204 2139 4193 2139">
+            <Shape>
+              <Polygon POINTS="1204 2037 4193 2037 4193 2140 1204 2140"/>
+            </Shape>
+            <String CONTENT="" HPOS="1204" VPOS="2037" WIDTH="2989" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l14" HPOS="1206" VPOS="2158" WIDTH="2986" HEIGHT="104" BASELINE="1206 2261 4192 2261">
+            <Shape>
+              <Polygon POINTS="1206 2158 4192 2158 4192 2262 1206 2262"/>
+            </Shape>
+            <String CONTENT="" HPOS="1206" VPOS="2158" WIDTH="2986" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l15" HPOS="1205" VPOS="2278" WIDTH="2991" HEIGHT="108" BASELINE="1205 2386 4196 2386">
+            <Shape>
+              <Polygon POINTS="1205 2278 4196 2278 4196 2386 1205 2386"/>
+            </Shape>
+            <String CONTENT="" HPOS="1205" VPOS="2278" WIDTH="2991" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l16" HPOS="1101" VPOS="2413" WIDTH="3096" HEIGHT="100" BASELINE="1101 2512 4197 2512">
+            <Shape>
+              <Polygon POINTS="1101 2413 4197 2413 4197 2513 1101 2513"/>
+            </Shape>
+            <String CONTENT="" HPOS="1101" VPOS="2413" WIDTH="3096" HEIGHT="100"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l17" HPOS="1206" VPOS="2515" WIDTH="2987" HEIGHT="124" BASELINE="1206 2639 4193 2639">
+            <Shape>
+              <Polygon POINTS="1206 2515 4193 2515 4193 2639 1206 2639"/>
+            </Shape>
+            <String CONTENT="" HPOS="1206" VPOS="2515" WIDTH="2987" HEIGHT="124"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l18" HPOS="1205" VPOS="2644" WIDTH="2996" HEIGHT="114" BASELINE="1205 2758 4201 2758">
+            <Shape>
+              <Polygon POINTS="1205 2644 4201 2644 4201 2758 1205 2758"/>
+            </Shape>
+            <String CONTENT="" HPOS="1205" VPOS="2644" WIDTH="2996" HEIGHT="114"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l19" HPOS="1204" VPOS="2777" WIDTH="2987" HEIGHT="111" BASELINE="1204 2887 4191 2887">
+            <Shape>
+              <Polygon POINTS="1204 2777 4191 2777 4191 2888 1204 2888"/>
+            </Shape>
+            <String CONTENT="" HPOS="1204" VPOS="2777" WIDTH="2987" HEIGHT="111"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l20" HPOS="1205" VPOS="2881" WIDTH="2989" HEIGHT="131" BASELINE="1205 3011 4194 3011">
+            <Shape>
+              <Polygon POINTS="1205 2881 4194 2881 4194 3012 1205 3012"/>
+            </Shape>
+            <String CONTENT="" HPOS="1205" VPOS="2881" WIDTH="2989" HEIGHT="131"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l21" HPOS="1099" VPOS="3009" WIDTH="3097" HEIGHT="131" BASELINE="1099 3140 4196 3140">
+            <Shape>
+              <Polygon POINTS="1099 3009 4196 3009 4196 3140 1099 3140"/>
+            </Shape>
+            <String CONTENT="" HPOS="1099" VPOS="3009" WIDTH="3097" HEIGHT="131"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l22" HPOS="1205" VPOS="3125" WIDTH="2992" HEIGHT="137" BASELINE="1205 3261 4197 3261">
+            <Shape>
+              <Polygon POINTS="1205 3125 4197 3125 4197 3262 1205 3262"/>
+            </Shape>
+            <String CONTENT="" HPOS="1205" VPOS="3125" WIDTH="2992" HEIGHT="137"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l23" HPOS="1206" VPOS="3253" WIDTH="2993" HEIGHT="131" BASELINE="1206 3351 4199 3351">
+            <Shape>
+              <Polygon POINTS="1206 3253 4199 3253 4199 3384 1206 3384"/>
+            </Shape>
+            <String CONTENT="" HPOS="1206" VPOS="3253" WIDTH="2993" HEIGHT="131"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l24" HPOS="1207" VPOS="3380" WIDTH="2997" HEIGHT="132" BASELINE="1207 3511 4204 3511">
+            <Shape>
+              <Polygon POINTS="1207 3380 4204 3380 4204 3512 1207 3512"/>
+            </Shape>
+            <String CONTENT="" HPOS="1207" VPOS="3380" WIDTH="2997" HEIGHT="132"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l25" HPOS="1209" VPOS="3493" WIDTH="2991" HEIGHT="145" BASELINE="1209 3637 4200 3637">
+            <Shape>
+              <Polygon POINTS="1209 3493 4200 3493 4200 3638 1209 3638"/>
+            </Shape>
+            <String CONTENT="" HPOS="1209" VPOS="3493" WIDTH="2991" HEIGHT="145"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l26" HPOS="1101" VPOS="3629" WIDTH="3098" HEIGHT="133" BASELINE="1101 3762 4199 3762">
+            <Shape>
+              <Polygon POINTS="1101 3629 4199 3629 4199 3762 1101 3762"/>
+            </Shape>
+            <String CONTENT="" HPOS="1101" VPOS="3629" WIDTH="3098" HEIGHT="133"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l27" HPOS="1211" VPOS="3752" WIDTH="2986" HEIGHT="137" BASELINE="1211 3888 4197 3888">
+            <Shape>
+              <Polygon POINTS="1211 3752 4197 3752 4197 3889 1211 3889"/>
+            </Shape>
+            <String CONTENT="" HPOS="1211" VPOS="3752" WIDTH="2986" HEIGHT="137"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l28" HPOS="1207" VPOS="3871" WIDTH="2996" HEIGHT="149" BASELINE="1207 4020 4203 4020">
+            <Shape>
+              <Polygon POINTS="1207 3871 4203 3871 4203 4020 1207 4020"/>
+            </Shape>
+            <String CONTENT="" HPOS="1207" VPOS="3871" WIDTH="2996" HEIGHT="149"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l29" HPOS="1211" VPOS="4159" WIDTH="2985" HEIGHT="106" BASELINE="1211 4262 4196 4262">
+            <Shape>
+              <Polygon POINTS="1211 4159 4196 4159 4196 4265 1211 4265"/>
+            </Shape>
+            <String CONTENT="Говоритъ бабушка: «Послушай, пойди, посватайся!» Пошелъ противъ" HPOS="1211" VPOS="4159" WIDTH="2985" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l30" HPOS="1208" VPOS="4236" WIDTH="2988" HEIGHT="149" BASELINE="1208 4384 4196 4384">
+            <Shape>
+              <Polygon POINTS="1208 4236 4196 4236 4196 4385 1208 4385"/>
+            </Shape>
+            <String CONTENT="вѣтра, тамъ жительство нашелъ. «Эй! зачѣмъ ты?» — «Бабушка мнѣ ска-" HPOS="1208" VPOS="4236" WIDTH="2988" HEIGHT="149"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l31" HPOS="1097" VPOS="4407" WIDTH="3099" HEIGHT="111" BASELINE="1097 4517 4196 4517">
+            <Shape>
+              <Polygon POINTS="1097 4407 4196 4407 4196 4518 1097 4518"/>
+            </Shape>
+            <String CONTENT="40 зала: пусть посватайся!» — «Да! войди! поспи!» На завтра по пробужденіи;" HPOS="1097" VPOS="4407" WIDTH="3099" HEIGHT="111"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l32" HPOS="1210" VPOS="4539" WIDTH="2982" HEIGHT="105" BASELINE="1210 4643 4192 4643">
+            <Shape>
+              <Polygon POINTS="1210 4539 4192 4539 4192 4644 1210 4644"/>
+            </Shape>
+            <String CONTENT="гдѣ онъ? нѣтъ, домой вернулся. Во время сна Сострадательное бытіе ска-" HPOS="1210" VPOS="4539" WIDTH="2982" HEIGHT="105"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l33" HPOS="1103" VPOS="4667" WIDTH="3087" HEIGHT="106" BASELINE="1103 4772 4190 4772">
+            <Shape>
+              <Polygon POINTS="1103 4667 4190 4667 4190 4773 1103 4773"/>
+            </Shape>
+            <String CONTENT="45 зало ему опять: «Въ свой домъ вернись, вокругъ жилища бѣгай, въ землю" HPOS="1103" VPOS="4667" WIDTH="3087" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l34" HPOS="1204" VPOS="4800" WIDTH="2987" HEIGHT="100" BASELINE="1204 4900 4191 4900">
+            <Shape>
+              <Polygon POINTS="1204 4800 4191 4800 4191 4900 1204 4900"/>
+            </Shape>
+            <String CONTENT="увязни, этимъ чесотка вылечится!» Бѣгаетъ, бѣгаетъ, бѣгаетъ, все вокругъ" HPOS="1204" VPOS="4800" WIDTH="2987" HEIGHT="100"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l35" HPOS="1100" VPOS="4924" WIDTH="3091" HEIGHT="98" BASELINE="1100 5021 4191 5021">
+            <Shape>
+              <Polygon POINTS="1100 4924 4191 4924 4191 5022 1100 5022"/>
+            </Shape>
+            <String CONTENT="50 жилища; потомъ погрузился по щиколотку, до того мѣста чесотки не стало." HPOS="1100" VPOS="4924" WIDTH="3091" HEIGHT="98"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l36" HPOS="1205" VPOS="5043" WIDTH="2989" HEIGHT="106" BASELINE="1205 5148 4194 5148">
+            <Shape>
+              <Polygon POINTS="1205 5043 4194 5043 4194 5149 1205 5149"/>
+            </Shape>
+            <String CONTENT="Потомъ опять бѣгалъ, погрузился до колѣнъ, опять до этой мѣры чесотки не" HPOS="1205" VPOS="5043" WIDTH="2989" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l37" HPOS="1211" VPOS="5179" WIDTH="2978" HEIGHT="101" BASELINE="1211 5279 4189 5279">
+            <Shape>
+              <Polygon POINTS="1211 5179 4189 5179 4189 5280 1211 5280"/>
+            </Shape>
+            <String CONTENT="стало. Потомъ до penis, потомъ до пупа, до плеча, до глазъ, до макушки," HPOS="1211" VPOS="5179" WIDTH="2978" HEIGHT="101"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l38" HPOS="1108" VPOS="5300" WIDTH="3082" HEIGHT="104" BASELINE="1108 5403 4190 5403">
+            <Shape>
+              <Polygon POINTS="1108 5300 4190 5300 4190 5404 1108 5404"/>
+            </Shape>
+            <String CONTENT="55 потомъ совсѣмъ выздоровѣлъ, очень хорошимъ молодымъ человѣкомъ сталъ," HPOS="1108" VPOS="5300" WIDTH="3082" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l39" HPOS="1210" VPOS="5425" WIDTH="2979" HEIGHT="105" BASELINE="1210 5529 4189 5529">
+            <Shape>
+              <Polygon POINTS="1210 5425 4189 5425 4189 5530 1210 5530"/>
+            </Shape>
+            <String CONTENT="лицо совсѣмъ кровь; но изъ земли слѣдуя по его слѣдамъ вылѣзли три мѣшка," HPOS="1210" VPOS="5425" WIDTH="2979" HEIGHT="105"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l40" HPOS="1105" VPOS="5556" WIDTH="3084" HEIGHT="103" BASELINE="1105 5658 4189 5658">
+            <Shape>
+              <Polygon POINTS="1105 5556 4189 5556 4189 5659 1105 5659"/>
+            </Shape>
+            <String CONTENT="60 одинъ бобрами наполненный, другой одеждой, мужская одежда, кукашка," HPOS="1105" VPOS="5556" WIDTH="3084" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-174_l41" HPOS="1219" VPOS="5678" WIDTH="2971" HEIGHT="107" BASELINE="1219 5785 4190 5785">
+            <Shape>
+              <Polygon POINTS="1219 5678 4190 5678 4190 5785 1219 5785"/>
+            </Shape>
+            <String CONTENT="штаны, сапоги, какъ есть все. Третій все женская одежда, кэркэр, бала-" HPOS="1219" VPOS="5678" WIDTH="2971" HEIGHT="107"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
