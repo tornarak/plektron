@@ -1,0 +1,86 @@
+{
+  "ref": "1-202",
+  "contamination": {
+    "blind": false,
+    "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+  },
+  "lines": {
+    "0": {
+      "text": "146 Г. БОГОРАЗЪ, I,46."
+    },
+    "1": {
+      "text": "В.",
+      "class": "layout",
+      "note": "Initial В. of the running head boxed alone; line 0 keyed without it."
+    },
+    "2": {
+      "text": "46."
+    },
+    "3": {
+      "text": "Ђцэ́пыт. Ђрэ́пыт.",
+      "native": "Ђцэ́пыт Ђрэ́пыт",
+      "resolved": "Ђцэ́пыт: U+0402 Ђ, U+0446 ц, U+044D э, U+0301 acute on э; Ђрэ́пыт: U+0402 Ђ, U+044D э, U+0301 acute",
+      "class": "semantic",
+      "note": "Ђцэ́пыт. Ђрэ́пыт.: headings of the women's and men's columns. The capital has a full top bar and the hook (coordinator, 2x): Ђ, as in Ђа́ðє (1-171 l15). Ratified lowercase ђрэ́пыт on 1 page."
+    },
+    "4": {
+      "text": "Въ женскомъ произношеніи. Въ мужскомъ произношеніи."
+    },
+    "11": {
+      "text": "Записано отъ чукчанки Чэ́јвуӈэ на р. Молондѣ.",
+      "native": "Чэ́јвуӈэ",
+      "resolved": "Чэ́јвуӈэ: U+044D э, U+0301 acute on first э, U+0458 ј, U+04C8 ӈ",
+      "class": "semantic",
+      "note": "Чэ́јвуӈэ: a woman's name (informant), cf. Tñe-čeiˊvuñe in The Chukchee. The curl under the final э is not keyed, as the editor kept plain ы under the same hook on 1-176 l27."
+    },
+    "16": {
+      "text": "Записано на р. Молондѣ отъ чукчанки Па́ркаl.",
+      "native": "Па́ркаl",
+      "resolved": "Па́ркаl: U+0301 acute on а, U+006C tall l"
+    },
+    "19": {
+      "text": "Записано отъ чукчанки Кутјэ́ўт на урочищѣ Акона́јке.",
+      "native": "Кутјэ́ўт Акона́јке",
+      "resolved": "Кутјэ́ўт: U+0301 on э, U+045E ў; Акона́јке: U+0301 on а, U+0458 ј",
+      "as_typed": "Записано отъ чукчанки {Kutje_1'u~t} на урочищѣ {Akona'jke}."
+    },
+    "22": {
+      "text": "Записано отъ чукчанки Кутјэ́ўт на урочищѣ Акона́јке.",
+      "native": "Кутјэ́ўт Акона́јке",
+      "resolved": "Кутјэ́ўт: U+0301 on э, U+045E ў; Акона́јке: U+0301 on а, U+0458 ј",
+      "class": "doubt",
+      "note": "Акона́јке typed from the ratified key (6 pages), but at 2x (coordinator) the letter after о has a joined top like п: н with its bar lost, or п?",
+      "as_typed": "Записано отъ чукчанки {Kutje_1'u~t} на урочищѣ {Akona'jke}."
+    },
+    "23": {
+      "text": "Пѣсни."
+    },
+    "24": {
+      "text": "1) Большая скала, повернись въ сторону! Чайвуургына увижу! Большая"
+    },
+    "25": {
+      "text": "кочка, повернись въ сторону! Чайвуургына увижу! (Во время пѣнія попе-"
+    },
+    "26": {
+      "text": "рекъ буду качаться, горломъ буду хрипѣть, не перестану, Чайвуургына"
+    },
+    "27": {
+      "text": "желая увидѣть)."
+    },
+    "28": {
+      "text": "2) Народъ весь вымеръ, народъ весь истребился. Паркали весьма"
+    },
+    "29": {
+      "text": "хочется имѣть мужа. Только вдвоемъ мы будемъ жить."
+    },
+    "30": {
+      "text": "3) Однажды Йоомкай на поперечно тянущемъ быкѣ поперекъ (сидя)"
+    },
+    "31": {
+      "text": "на нартѣ ѣхалъ."
+    },
+    "32": {
+      "text": "4) Черный жучище на жертвенной землѣ въ щели справлялъ служеніе."
+    }
+  }
+}

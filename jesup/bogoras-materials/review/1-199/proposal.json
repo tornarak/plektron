@@ -1,0 +1,90 @@
+{
+ "ref": "1-199",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,43. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 143"
+  },
+  "1": {
+   "text": "Примѣчанія къ № 42."
+  },
+  "2": {
+   "text": "1 (стр. 2). Ку́рђы-ӈэ́ўт то-же что ко́рђыlђы-ӈа́ўт, — сказочное названіе",
+   "as_typed": "1 (стр. 2). {Ku'rg_1y-n_1e_1'u~t} то-же что ко́рђыlђы-ӈа́ўт, — сказочное названіе",
+   "native": "Ку́рђы-ӈэ́ўт ко́рђыlђы-ӈа́ўт",
+   "resolved": "Ку́рђы-ӈэ́ўт: U+0301 acute on у and э, U+04C8 ӈ, U+045E ў; ко́рђыlђы-ӈа́ўт: U+0301 acute on о and а, U+006C tall l, U+0452 ђ, U+04C8 ӈ, U+045E ў",
+   "note": "Ку́рђы-ӈэ́ўт — fairy-tale name of the small spider; same as ко́рђыlђы-ӈа́ўт",
+   "class": "semantic"
+  },
+  "3": {
+   "text": "мелкаго паучка ко́рђыlђын. Сравн. № 26, прим. 3.",
+   "as_typed": "мелкаго паучка {ko'rg_1yl_0g_1yn}. Сравн. № 26, прим. 3.",
+   "native": "ко́рђыlђын",
+   "resolved": "ко́рђыlђын: U+0301 acute on о, U+0452 ђ, U+006C tall l"
+  },
+  "4": {
+   "text": "2 (стр. 4). ратһыто́а̂ «вспотѣеть». Чукчи вообще легко потѣютъ, почему",
+   "native": "ратһыто́а̂",
+   "resolved": "ратһыто́а̂: U+04BB һ, U+0301 acute on о, U+0302 circumflex on а",
+   "note": "ратһыто́а — «вспотѣеть», to sweat",
+   "class": "semantic"
+  },
+  "5": {
+   "text": "и называютъ сами себя между прочимъ ђыłо̀-ра́мкын «потѣющій народъ».",
+   "native": "ђыłо̀-ра́мкын",
+   "resolved": "ђыłо̀-ра́мкын: U+0452 ђ, U+0142 barred l, U+0300 grave on о, U+0301 acute on а",
+   "note": "ђыłо̀-ра́мкын «потѣющій народъ», sweating people. The coordinator reads the letter after ы at 2x as the barred l: it rises to ascender height with a bar through the stem, between two vowels like every ł in the census; the reader keyed т, the copies Быто.",
+   "class": "doubt"
+  },
+  "6": {
+   "text": "43."
+  },
+  "7": {
+   "text": "Ӄааlва̀т-е́wђан.",
+   "as_typed": "{K_1aal_0va.t-e'w_0g_1an}.",
+   "native": "Ӄааlва̀т-е́wђан",
+   "resolved": "Ӄааlва̀т-е́wђан: U+04C4 Ӄ, U+006C tall l, U+0300 grave on а, U+0301 acute on е, U+0077 w, U+0452 ђ",
+   "note": "Ӄ: the К arm with its ball and the stroke running into the hook (coordinator, 2x), as on 1-200 l9 and 1-201 l9; the capital Ђ (1-171 l15) has a full top bar instead.",
+   "class": "semantic"
+  },
+  "19": {
+   "text": "Заговоръ о прирученіи дикаго оленя."
+  },
+  "20": {
+   "text": "Отъ Вселенной заговоръ прошу. Отъ Передней головы праваго упряж-"
+  },
+  "21": {
+   "text": "наго оленя прошу; смирнаго быка прошу, впереди идущаго въ обозѣ. Съ"
+  },
+  "22": {
+   "text": "аортой дикаго оленя я ихъ связываю. Отъ средины зенита сердечную"
+  },
+  "23": {
+   "text": "жизнь извлекаю, этимъ ударяю тебя. Потомъ зову: «Ка, ка, ка!» Убѣжать 5"
+  },
+  "24": {
+   "text": "не можетъ, по окончаніи завязыванія. Песчаную рѣку дорогой дѣлаю, за-"
+  },
+  "25": {
+   "text": "падный вѣтеръ зову и восточный вѣтеръ, чтобы отъ всѣхъ жительствъ"
+  },
+  "26": {
+   "text": "дымъ принесли. Костеръ передъ дверью развожу, большой очагъ дѣлаю."
+  },
+  "27": {
+   "text": "Потомъ я говорю: «Главный гость ты! Войди! Потомъ поѣдимъ дома,"
+  },
+  "28": {
+   "text": "самую лучшую ѣду поѣдимъ. Ты же жену возьми, главный зять ты!» На 10"
+  },
+  "29": {
+   "text": "завтра кочуетъ народъ, дѣйствительно стремленіе идти съ обозомъ обнару-"
+  },
+  "30": {
+   "text": "живаетъ (дикій олень). Немного погодя прирученнаго дикаго оленя уби-"
+  }
+ }
+}

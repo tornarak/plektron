@@ -1,0 +1,86 @@
+{
+ "ref": "1-191",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,34—35. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 135"
+  },
+  "1": {
+   "text": "34."
+  },
+  "2": {
+   "text": "Енанмаlа̀w-е́wђан.",
+   "as_typed": "{Enanmal_0a.w_0-e'w_0g_1an}.",
+   "native": "Енанмаlа̀w-е́wђан",
+   "resolved": "Енанмаlа̀w-е́wђан: U+006C tall l, U+0300 grave on а, U+0301 acute on е, U+0077 w, U+0452 ђ"
+  },
+  "8": {
+   "text": "Записано отъ чукчи Ајӈаѝва́т’а въ Анюйской крѣпости.",
+   "native": "Ајӈаѝва́т’а",
+   "resolved": "Ајӈаѝва́т’а: U+04C8 ӈ, U+0438 и, U+0300 grave on и, U+0301 acute on а, U+2019 ’",
+   "class": "doubt",
+   "note": "Scan: Ајӈаѝва́т’а, grave over an и after а; ratified form elsewhere is Ајӈан̀ва́т (grave on н). Copies read Ајнанвата / Ајӈайват’а. Keyed as the scan shows. Coordinator at 2x: the letter has no crossbar, where н in the l2 heading has one; the ratified Ајӈан̀ва́т’а (1-189, 1-360) carries its grave on н."
+  },
+  "9": {
+   "text": "Лечебный заговоръ."
+  },
+  "10": {
+   "text": "Если вотъ хвораетъ человѣкъ. Старый вотъ медвѣдь, (временъ) пер-"
+  },
+  "11": {
+   "text": "ваго творенія медвѣдище, этимъ я сдѣлался; старые волосы его всѣ совер-"
+  },
+  "12": {
+   "text": "шенно бѣлы. Однако не бѣлый медвѣдь, (бурый) медвѣдь. Собственные"
+  },
+  "13": {
+   "text": "когти облизываю, больного человѣка этимъ схватываю. Гдѣ больно, этимъ"
+  },
+  "14": {
+   "text": "схватываю вездѣ больнаго человѣка; схвативши дую на совершенно нагого, 5",
+   "class": "layout",
+   "note": "Margin line number 5 kept at line end."
+  },
+  "15": {
+   "text": "безъ платья."
+  },
+  "16": {
+   "text": "Примѣчанія къ №34."
+  },
+  "17": {
+   "text": "1 (стр. 4). у́мкы «бѣлый медвѣдь»; кэ́јӈын «бурый медвѣдь», отъ старости",
+   "native": "у́мкы кэ́јӈын",
+   "resolved": "у́мкы: U+0301 acute on у; кэ́јӈын: U+0301 acute on э, U+04C8 ӈ",
+   "class": "semantic",
+   "note": "у́мкы «бѣлый медвѣдь», polar bear; кэ́јӈын «бурый медвѣдь», brown bear. Coordinator at 2x: acute on the у of у́мкы (copies ў) and э in кэ́јӈын. Lowercase here; 1-040 ratifies the capitalised Кэ́јӈын."
+  },
+  "18": {
+   "text": "впрочемъ тоже побѣлѣвшій. Всѣ описанныя дѣйствія исполняются человѣкомъ, произ-"
+  },
+  "19": {
+   "text": "носящимъ заговоръ."
+  },
+  "20": {
+   "text": "35."
+  },
+  "21": {
+   "text": "Енапмаlа̀w-е́wђан.",
+   "native": "Енапмаlа̀w-е́wђан",
+   "resolved": "Енапмаlа̀w-е́wђан: U+043F п, U+006C tall l, U+0300 grave on а, U+0301 acute on е, U+0077 w, U+0452 ђ",
+   "class": "doubt",
+   "note": "Third letter of the heading looks like п (no crossbar) where line 2 shows н; ratified form is Енанмаlа̀w-е́wђан. Keyed п as the scan shows; may be lost hairline."
+  },
+  "24": {
+   "text": "Лечебный заговоръ."
+  },
+  "25": {
+   "text": "Что же, если опять порѣзался, сильно порѣзался, или же топоромъ"
+  },
+  "26": {
+   "text": "работая ногу порѣзалъ, или же жилу перерѣзалъ кто-нибудь, если много"
+  }
+ }
+}
