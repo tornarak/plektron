@@ -268,12 +268,29 @@ def test_a_shared_leaf_greys_the_other_chapters_part_and_links_to_it(tmp_path, c
 @pytest.mark.parametrize("title,want", [
     ("Hunting and Fishing; War", "hunting-and-fishing-war"),
     ("Family, Marriage", "family-marriage"),
-    ("Taˊn˙ñɪn Wars", "tannɪn-wars"),          # marks gone, a base letter kept
+    ("Taˊn˙ñɪn Wars", "tannin-wars"),          # marks gone, `ɪ` read as `i`
+    ("Заговоръ о дѣланіи дикихъ оленей.", "zagovor-o-delanii-dikikh-olenei"),
+    ("Сказка. Два двоюродныхъ брата.", "skazka-dva-dvoiurodnykh-brata"),
+    ("Pehiˊttin and ᴇnnaˊn", "pehittin-and-ennan"),
     ("Ke'let", "kelet"),                          # an apostrophe joins, not splits
     ("Other “Beings”", "other-beings"),
 ])
 def test_a_title_slugs_by_one_rule(title, want):
+    from harness import addresses
     assert chapters.slugify(title) == want
+    assert addresses.is_safe(want)
+
+
+def test_every_heading_in_the_contents_slugs_to_a_safe_address():
+    """Measured over the real ToC, since a title is amended apparatus and the next
+    one with a native form in it should fail here rather than in a copied URL."""
+    import json
+    from pathlib import Path
+
+    from harness import addresses
+    toc = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi" / "edition" / "toc.json"
+    titles = [e.get("title") or "" for e in json.loads(toc.read_text("utf-8"))["entries"]]
+    assert titles and all(addresses.is_safe(chapters.slugify(t)) for t in titles)
 
 
 def test_a_chapters_slug_leads_with_its_roman():
@@ -337,7 +354,7 @@ def test_a_printed_number_parts_twins_and_names_an_untitled_item():
     frags, collisions = chapters.fragments(toc)
     assert collisions == []
     assert (frags["n18"], frags["n30"], frags["n168"]) == (
-        "18-сказка", "30-сказка", "168")
+        "18-skazka", "30-skazka", "168")
 
 
 def test_a_heading_carries_its_fragment_and_its_old_id(tmp_path, client):

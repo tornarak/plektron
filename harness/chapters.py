@@ -31,11 +31,11 @@ under another's title, and look exactly like one that had not.
 from __future__ import annotations
 
 import re
-import unicodedata
 from pathlib import Path
 
 from lxml import etree
 
+from . import addresses
 from .layout import page_files
 from .ns import TEI_NS
 from .refs import norm_ref, parse_ref
@@ -101,27 +101,31 @@ def _title(e: dict) -> str:
 
 # ------------------------------------------------------------ readable addresses
 
-#: Deleted outright rather than turned into a separator: combining marks, spacing
-#: modifiers, and the two apostrophes. `Ke'let` is one word, and `Taˊn˙ñɪn` too.
-_DROP_CATS = frozenset({"Mn", "Lm", "Sk"})
+#: Deleted outright rather than turned into a separator: the two apostrophes, as
+#: `addresses.ascii_letters` deletes the marks. `Ke'let` is one word, and
+#: `Taˊn˙ñɪn` too.
 _DROP_CHARS = frozenset({"'", "’"})
-_WORD = re.compile(r"[^\W_]+")
+#: A word of an address: ASCII letters and digits only. Whatever `ascii_letters`
+#: could not read separates words rather than surviving into the path.
+_WORD = re.compile(r"[a-z0-9]+")
 
 
 def slugify(text: str) -> str:
-    """A title as an address: `Taˊn˙ñɪn Wars` -> `tannɪn-wars`.
+    """A title as an address: `Taˊn˙ñɪn Wars` -> `tannin-wars`.
 
-    NFD and lowercase, the marks and apostrophes deleted, and every run of what is
-    not a letter or a digit one `-`. A base letter outside ASCII survives.
+    The notation read in ASCII (`addresses.ascii_letters`, the table a lexicon
+    stem uses), lowercase, apostrophes deleted, and every run of what is not an
+    ASCII letter or digit one `-`. So a slug is always in `addresses.SAFE`: a
+    fragment ends up in a URL someone copies and in an epub's ids, and `ɪ` there
+    percent-encodes.
 
     **An address, not a reading.** It asserts no glyph, and a Tier-1 form with its
     marks stripped is not a form, so a slug is never displayed as text. It is one
     rule for every readable address, the chapter's path and a heading's fragment
     alike, so the two cannot drift apart.
     """
-    s = unicodedata.normalize("NFD", text).lower()
-    s = "".join(c for c in s
-                if c not in _DROP_CHARS and unicodedata.category(c) not in _DROP_CATS)
+    s = addresses.ascii_letters(text).lower()
+    s = "".join(c for c in s if c not in _DROP_CHARS)
     return "-".join(_WORD.findall(s))
 
 

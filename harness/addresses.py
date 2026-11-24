@@ -43,10 +43,24 @@ from collections.abc import Iterable
 #: together on a case-insensitive disk; no `%`, so nothing needs encoding twice.
 SAFE = re.compile(r"[a-z0-9._/-]*")
 
+#: Russian, romanized as the Library of Congress does with its diacritics left
+#: off, plus the four letters the 1918 reform removed. The 1900 *Materials* is
+#: titled in pre-reform Russian, so its headings' addresses read
+#: `18-skazka` and not `18-сказка`. `й` and `ё` need no row: NFD splits off the
+#: breve and the diaeresis, and the marks are dropped. Frozen with the rest.
+_CYRILLIC = {
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ж": "zh", "з": "z",
+    "и": "i", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r",
+    "с": "s", "т": "t", "у": "u", "ф": "f", "х": "kh", "ц": "ts", "ч": "ch",
+    "ш": "sh", "щ": "shch", "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "iu",
+    "я": "ia", "і": "i", "ѣ": "e", "ѳ": "f", "ѵ": "i",
+}
 #: The notation's letters that NFD leaves whole and that are not ASCII. Measured
 #: over every attested form: these five, plus modifier letters and marks the stem
-#: drops. Frozen — see the module docstring.
-_STEM_LETTERS = str.maketrans({"ɪ": "i", "ᴇ": "e", "ʟ": "l", "ᴀ": "a", "ɵ": "o"})
+#: drops, and the Russian above in either case. Frozen — see the module docstring.
+_STEM_LETTERS = str.maketrans(
+    {"ɪ": "i", "ᴇ": "e", "ʟ": "l", "ᴀ": "a", "ɵ": "o"}
+    | _CYRILLIC | {k.upper(): v.capitalize() for k, v in _CYRILLIC.items()})
 #: Combining marks, modifier letters (`ˊ ᵋ ᵉ`) and modifier symbols (`˙`): the
 #: notation's diacritics, which a stem drops rather than spells.
 _DROPPED = {"Mn", "Lm", "Sk"}
@@ -122,13 +136,25 @@ def form_hash(form: str) -> str:
     return hashlib.sha256(nfd.encode("utf-8")).hexdigest()[:HASH_DIGITS]
 
 
+def ascii_letters(text: str) -> str:
+    """`text` read in ASCII: NFD, the notation's five letters with no decomposition
+    and the Russian alphabet mapped, marks and modifier letters dropped. Case is
+    kept and anything else outside ASCII passes through, for the caller to
+    discard.
+
+    **The one reading of the notation into an address**, shared by a lexicon
+    stem and a heading's slug (`chapters.slugify`), so `Taˊn˙ñɪn` is `tannin`
+    wherever it is read."""
+    nfd = unicodedata.normalize("NFD", text).translate(_STEM_LETTERS)
+    return "".join(c for c in nfd if unicodedata.category(c) not in _DROPPED)
+
+
 def stem(form: str) -> str:
     """The legible part of a lexicon address: `yɪrkaˊᵋ-laˊul` → `yirka-laul`. Empty
-    where nothing of the form survives (a Cyrillic form), and then the address is
-    the hash alone."""
-    nfd = unicodedata.normalize("NFD", form).translate(_STEM_LETTERS)
-    kept = "".join(c for c in nfd if unicodedata.category(c) not in _DROPPED)
-    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9-]", "", kept.lower())).strip("-")
+    where nothing of the form survives (`□□`, two unread glyphs), and then the
+    address is the hash alone."""
+    kept = ascii_letters(form).lower()
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9-]", "", kept)).strip("-")
 
 
 def lexicon_name(form: str) -> str:
