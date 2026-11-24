@@ -42,6 +42,7 @@ from .. import (
     langs,
     layout,
     lexicon,
+    lookup,
     pictures,
     speech,
     tei_html,
@@ -2389,22 +2390,13 @@ def _forms(root: Path) -> list[dict]:
 
 
 def _attested_forms(native: dict) -> list[dict]:
-    """Every Tier-1 form `gt/ocr/` attests, addressable or not.
-
-    **The union is the point.** `lookup.index` buckets only what `handle_key`
-    can spell and files the rest under `unkeyable` — right for an instrument
-    whose product *is* the key, wrong for a lexicon, whose question is what the
-    corpus contains. Three forms are in that position today: `□ña`, whose first
-    character is a reader's mark for an unread glyph, and `Kereˊt-kun’s` /
-    `Kereˊtkun’s`, a Tier-1 stem taking an English possessive in U+2019. All
-    three are real Tier-1 forms and every one was invisible here.
+    """Every Tier-1 form `gt/ocr/` attests, addressable or not (`lookup.attested`).
 
     A form with no key is reachable by its exact spelling and by nothing else.
     That is a real limitation of the address, not of the entry, and the index
     says so in the row rather than leaving the column blank.
     """
-    return [f for b in native["buckets"].values() for f in b["forms"].values()] \
-        + list(native["unkeyable"].values())
+    return lookup.attested(native)
 
 
 @router.get("/partial/alphabet")
