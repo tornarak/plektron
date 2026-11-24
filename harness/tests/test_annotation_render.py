@@ -255,6 +255,30 @@ def test_blocks_at_one_place_keep_their_order():
     assert out.index('id="x"') < out.index("[one]") < out.index("<p>b</p>")
 
 
+def test_a_run_in_heads_link_stays_with_the_head_not_the_notice():
+    """The `#` is hung at its static position, so left in front of the anchor it
+    sat in the margin of the notice placed after it. A block head carries its link
+    inside the `<h2>` and is unaffected."""
+    from harness import edition_ui, tei_html
+
+    link = tei_html._head_link("x")
+    html = (f'<p>a</p>{link}<span class="milestone anchor section" id="x"></span>'
+            '<p><label>HEAD.</label> b</p>')
+    levels = {"chI": 1, "chI.1": 2}
+    marks = edition_ui.section_marks(html, {"chI.1": "x"}, levels)
+    assert marks["chI.1"]["start"] == html.index(link)
+    out, _, _ = edition_ui.place_annotations(
+        html, [{"id": "n", "toc": ["chI.1"]}], [], marks, levels, lambda bs: "[n]")
+    assert out.count(link) == 1
+    assert out.index('id="x"') < out.index("[n]") < out.index(link) < out.index("<p><label>")
+
+    block = f'<h2 class="milestone section" id="x">{link}Head</h2><p>b</p>'
+    marks = edition_ui.section_marks(block, {"chI.1": "x"}, levels)
+    out, _, _ = edition_ui.place_annotations(
+        block, [{"id": "n", "toc": ["chI.1"]}], [], marks, levels, lambda bs: "[n]")
+    assert out == block.replace("</h2>", "</h2>[n]")
+
+
 def test_the_views_own_division_is_left_to_the_caller():
     """A chapter shown whole sets its own blocks above and below the text, after
     its footnotes; splicing one at the body's end would put it above them."""

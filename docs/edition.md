@@ -2484,6 +2484,26 @@ named as the alternative. It looks exactly like an entity reference and
 `_entity_link` would render it as a dangling one, silently, in the reader's
 prose. Teaching that function a second store is a change of its own.
 
+### A native form in the prose is a link that names its language
+
+`[yɪrkaˊᵋ-laˊul](#lang-ckt)` links the form to its lexicon card, as the same
+`tier1 lex` anchor `tei_html` writes for a span in the book. **The mark is
+explicit and never detected.** The inventory fires on `rôle` and `Müller` as
+readily as on a Chukchi word, so a rule finding forms in an editor's prose would
+put claims in it the editor never made. The link text is the form, which is the
+lexicon's identity; the target is the language the author asserts it is a word
+of. It is an ordinary markdown link, so `_LINK` carries it and no new markup
+path exists.
+
+`langs.LANG_LINK` is the one pattern, read by the renderer and both gates. A code
+that is not Tier-1 is printed as written, since the lexicon holds nothing else,
+and both `entity check` and `annotation check` refuse it. `annotation check` also
+refuses a form `gt/ocr/` does not attest, whose card would be empty — which makes
+the link a witness to the copy: a form retyped from the page with one mark
+dropped fails here rather than reading correctly to everyone. The entity store
+is shared across texts and has no one `gt/ocr/` to ask, so its gate checks the
+code only.
+
 ### Reaching a section's pages, and the refusal that has to be spoken
 
 A notice on `chII.1` must surface on that section's pages, and there is no

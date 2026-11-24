@@ -78,7 +78,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import TypedDict
 
-from . import pictures
+from . import langs, pictures
 from .geo import index as geo_index
 from .langs import ALIAS_LANGS, is_known
 from .layout import STEM_RE, citation_errors, shared, stem, workspace_stems
@@ -1519,6 +1519,16 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
                                 for m in WIKILINK.findall(t["note"])}):
             if target not in store:
                 errors.append(f"{rec['path']}: [[{target}]] resolves to nothing")
+        # `[form](#lang-xx)` must name a Tier-1 language, or it renders as the
+        # markdown it is. Whether the form is attested is a question about one
+        # text's `gt/ocr/`, and this store is shared across texts, so it is
+        # `annotation check`'s to ask and not this gate's.
+        for prose in (rec["gloss"], *(t["note"] for t in rec["aliases"])):
+            for form, code in langs.LANG_LINK.findall(prose):
+                if not langs.is_tier1(code):
+                    errors.append(
+                        f"{rec['path']}: `[{form}](#lang-{code})` — `{code}` is "
+                        f"not a Tier-1 language, and the lexicon holds no other")
         # A bare ref means nothing once a workspace has two texts. Only a store the
         # workspace holds has that problem; a text's own may say what it likes.
         if ent_dir(root) != Path(root) / ENTDIR:

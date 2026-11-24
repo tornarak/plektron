@@ -414,7 +414,8 @@ span.milestone.legacy { display:inline; scroll-margin-top:4rem }
 :is(h1,h2).milestone { position:relative }
 :is(h1,h2).milestone > .head-link { left:0; top:0 }
 .head-link:hover, .head-link:focus-visible, :is(h1,h2).milestone:hover > .head-link,
-.head-link:has(+ .milestone + p:hover) { opacity:1; color:var(--link) }
+.head-link:has(+ .milestone + p:hover),
+.head-link:has(+ p:hover) { opacity:1; color:var(--link) }
 html.copying .head-link { display:none }
 /* --- the run-in head itself ---
    Styled by being run-in first and by depth second, because the page decides
@@ -1399,13 +1400,18 @@ a.chapref:hover, a.chapref:focus { color:var(--link); border-bottom-color:var(--
 /* The editor's own blocks. Two classes, and they are deliberately not
    symmetrical: a notice interrupts and a supplement offers. Both are set between
    rules, a heavy one above and a hairline below, in their own colour with the
-   heading to match: enough to read as *not* the text without a filled box
-   competing with the page.
+   heading to match, on a ground tinted with that colour. The rules alone left
+   the summary reading as one more paragraph of the book once the heading had
+   scrolled away. The tint is mixed into `--bg`, so it follows the theme and the
+   text keeps its contrast; `--card` is the fallback where `color-mix` is absent.
 
-   `.unplaced` is the refusal, not an annotation — dashed rather than solid,
-   because what it says is that something is *missing* from this page. */
-aside.ann { margin:1.2rem 0; padding:.6rem 0;
-  font-size:.94em }
+   `.unplaced` is the refusal, not an annotation — dashed rather than solid, and
+   on the page's own ground, because what it says is that something is *missing*
+   from this page. */
+aside.ann { margin:1.2rem 0; padding:.6rem 1rem;
+  font-size:.94em; background:var(--card) }
+aside.ann.notice { background:color-mix(in srgb, var(--warn) 9%, var(--bg)) }
+aside.ann.supplement { background:color-mix(in srgb, var(--info) 9%, var(--bg)) }
 aside.ann h5 { margin:0 0 .35rem; font-size:1.4em; font-weight:bold; text-align: center }
 aside.ann h5 a { color: var(--fg); text-decoration:none }
 aside.ann h5 a:hover { border-bottom-color:var(--link); color:var(--link) }
@@ -1415,10 +1421,26 @@ aside.ann.notice { border-top:3px solid var(--warn) }
 aside.ann.notice h5, aside.ann.notice h5 a { color:var(--warn) }
 aside.ann.supplement { border-top:3px solid var(--info); border-bottom:1px solid var(--info) }
 aside.ann.supplement h5, aside.ann.supplement h5 a { color:var(--info) }
+/* The class mark is decoration, so it is a `::before` and not a character in the
+   heading. The supplement's is drawn as a block: U+2139 in the text face is an
+   italic serif `i` and reads as the first letter of the title, and an upright `i`
+   reversed out of a square does not. Square and in the text face, as the site
+   is. The `/ ""` keeps both marks out of the accessible name; the first
+   declaration is the fallback for a browser that drops the second. */
+aside.ann h5::before { margin-right:.35em }
+aside.ann.notice h5::before { content:"⚠"; content:"⚠" / "" }
+aside.ann.supplement h5::before { content:"i"; content:"i" / "";
+  display:inline-block; width:1.1em; height:1.1em;
+  background:var(--info); color:var(--bg); vertical-align:.1em;
+  font:normal bold .72em/1.1em var(--text); text-align:center }
 aside.ann ul.shelf { margin:.5rem 0 0; padding-left:1.1rem }
 aside.ann ul.shelf .note { color:var(--dim) }
 aside.ann p.more { margin:.45rem 0 0; font-size:.92em }
-aside.ann.unplaced { border-left:3px dashed var(--dim); padding-left:.9rem;
+/* Centred on the link and not the paragraph: `#primary p` outranks any class rule
+   here and sets justify and an indent, and the indent is inherited. */
+aside.ann p.more a { display:block; width:100%; text-decoration:none;
+  text-align:center; text-indent:0 }
+aside.ann.unplaced { background:none; border-left:3px dashed var(--dim); padding-left:.9rem;
   color:var(--dim); font-style:italic }
 
 /* A YouTube link, and the card it opens. Marked like an outbound link because
