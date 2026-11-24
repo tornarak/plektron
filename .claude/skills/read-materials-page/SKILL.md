@@ -41,8 +41,10 @@ the last look a Russian line gets. Per page:
   letter yourself and key what the print sets. 1-220 l4 reached the editor as
   the key `Кэ́lє` with a doubt on its vowel; the print has `Кє́lє`.
 - **A lone mark is a speck until its shape and seat match the face's accent.**
-  An acute here is a tapered slant centred over its vowel; a grave mirrors it.
-  A mark off-centre, round, or between letters is not keyed on the
+  An acute here is a tapered slant centred over the letter it marks; a grave
+  mirrors it. That letter may be a consonant (`н̀` in `Та́н̀ӈен`, `р̌` in
+  `ја́нр̌а-ка́lат`), so the seat is any letter, not only a vowel. A mark
+  off-centre, round, or between letters is not keyed on the
   coordinator's 2× alone: key without it and say what was seen in the note.
   The editor ruled specks on both such marks in the 2026-11-24 batches: 1-066
   l21 «припекѣ», which the coordinator keyed as an acute, and 1-082 l21 `таӈ`,
