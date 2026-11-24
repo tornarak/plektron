@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>chukchi-materials-1-016.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_harness-ocr-import">
+      <processingStepDescription>text layer of the source PDF, harness ocr import</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: model; step: harness ocr import; label: text layer of the source PDF; version: pymupdf 1.28.2; model: pdfs/bogoras-1900-chukchee-materials.pdf; sha256: a8e4f046eb19336b0fe1e72b3215701a76da30de62a68481646223855374e32d; in.engine: the OCR that made the text layer; in.copy: master; in.pdf_page: 16; in.text_layer_producer: Google Books PDF Converter (rel 3 12/12/14); in.row_overlap: 0.5; in.align: drift -3.1 px at y=0, -0.62 px per 1000 px, 5 rows, median residual 0.2 px, less a 25 px baseline drop; in.folds: Ä&gt;Ӓ Ď&gt;Ð ä&gt;ӓ ď&gt;ð Қ&gt;Ӄ қ&gt;ӄ Ң&gt;Ӈ ң&gt;ӈ Ӏ&gt;l ӏ&gt;l Ә&gt;Э ә&gt;э</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Layout>
+    <Page WIDTH="4656" HEIGHT="6992" PHYSICAL_IMG_NR="0" ID="page_0">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4656" HEIGHT="6992">
+        <TextBlock ID="text_1-016" HPOS="1138" VPOS="555" WIDTH="2994" HEIGHT="1506">
+          <TextLine ID="mz_1-016_l1" HPOS="1138" VPOS="555" WIDTH="79" HEIGHT="63" BASELINE="1138 617 1217 617">
+            <Shape>
+              <Polygon POINTS="1138 555 1217 555 1217 618 1138 618"/>
+            </Shape>
+            <String CONTENT="VI" HPOS="1138" VPOS="555" WIDTH="79" HEIGHT="63"/>
+          </TextLine>
+          <TextLine ID="mz_1-016_l2" HPOS="1358" VPOS="749" WIDTH="2774" HEIGHT="118" BASELINE="1358 866 4132 866">
+            <Shape>
+              <Polygon POINTS="1358 749 4132 749 4132 867 1358 867"/>
+            </Shape>
+            <String CONTENT="Остается надѣяться, что В. Г. Богоразу удастся пополнить" HPOS="1358" VPOS="749" WIDTH="2774" HEIGHT="118"/>
+          </TextLine>
+          <TextLine ID="mz_1-016_l3" HPOS="1149" VPOS="910" WIDTH="2977" HEIGHT="115" BASELINE="1149 1025 4126 1025">
+            <Shape>
+              <Polygon POINTS="1149 910 4126 910 4126 1025 1149 1025"/>
+            </Shape>
+            <String CONTENT="и расширить свои коллекціи и, по возвращеніи изъ вторичной" HPOS="1149" VPOS="910" WIDTH="2977" HEIGHT="115"/>
+          </TextLine>
+          <TextLine ID="mz_1-016_l4" HPOS="1147" VPOS="1081" WIDTH="2981" HEIGHT="108" BASELINE="1147 1188 4128 1188">
+            <Shape>
+              <Polygon POINTS="1147 1081 4128 1081 4128 1189 1147 1189"/>
+            </Shape>
+            <String CONTENT="поѣздки, окончить столь удачно начатое дѣло изданіемъ словаря" HPOS="1147" VPOS="1081" WIDTH="2981" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-016_l5" HPOS="1145" VPOS="1240" WIDTH="2983" HEIGHT="109" BASELINE="1145 1348 4128 1348">
+            <Shape>
+              <Polygon POINTS="1145 1240 4128 1240 4128 1349 1145 1349"/>
+            </Shape>
+            <String CONTENT="и грамматики. Такимъ образомъ слава перваго научнаго изслѣдо-" HPOS="1145" VPOS="1240" WIDTH="2983" HEIGHT="109"/>
+          </TextLine>
+          <TextLine ID="mz_1-016_l6" HPOS="1145" VPOS="1400" WIDTH="2986" HEIGHT="112" BASELINE="1145 1511 4131 1511">
+            <Shape>
+              <Polygon POINTS="1145 1400 4131 1400 4131 1512 1145 1512"/>
+            </Shape>
+            <String CONTENT="вателя чукотскаго языка навсегда будетъ связана съ его именемъ." HPOS="1145" VPOS="1400" WIDTH="2986" HEIGHT="112"/>
+          </TextLine>
+          <TextLine ID="mz_1-016_l7" HPOS="2731" VPOS="1675" WIDTH="1177" HEIGHT="110" BASELINE="2731 1784 3908 1784">
+            <Shape>
+              <Polygon POINTS="2731 1675 3908 1675 3908 1785 2731 1785"/>
+            </Shape>
+            <String CONTENT="Академикъ К. Залеманъ." HPOS="2731" VPOS="1675" WIDTH="1177" HEIGHT="110"/>
+          </TextLine>
+          <TextLine ID="mz_1-016_l8" HPOS="1359" VPOS="1986" WIDTH="537" HEIGHT="75" BASELINE="1359 2060 1896 2060">
+            <Shape>
+              <Polygon POINTS="1359 1986 1896 1986 1896 2061 1359 2061"/>
+            </Shape>
+            <String CONTENT="Сентябрь 1900 г." HPOS="1359" VPOS="1986" WIDTH="537" HEIGHT="75"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

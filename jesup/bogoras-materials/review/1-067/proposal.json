@@ -1,0 +1,176 @@
+{
+ "ref": "1-067",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,2. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 11",
+   "class": "layout",
+   "note": "The initial I,2. (Roman numeral I, Latin) sits in the same box as the running head; keyed whole in line 0."
+  },
+  "4": {
+   "text": "Записано отъ чукчи Кыітэ́ђына весной 1897 г. на урочищѣ Сухарномъ.",
+   "native": "Кыітэ́ђына",
+   "resolved": "Кыітэ́ђына: U+0301 acute on э, U+0452 ђ"
+  },
+  "5": {
+   "text": "пнулъ. «Какъ разъ по твоему сдѣланное! Но ты значитъ сострадательнымъ"
+  },
+  "6": {
+   "text": "бытіемъ не былъ усмотрѣнъ?» Покинулъ, домой вернулся, всѣхъ женъ 70"
+  },
+  "7": {
+   "text": "взялъ. Потомъ сталъ жить, съ четырьмя женами сталъ."
+  },
+  "8": {
+   "text": "Примѣчанія къ № 2."
+  },
+  "9": {
+   "text": "1 (стр. 2). У приморскихъ чукочъ всѣ жители поселка получаютъ часть"
+  },
+  "10": {
+   "text": "добычи удачливаго охотника."
+  },
+  "11": {
+   "text": "2 (стр. 6). тэ́ђрінэ́ и і̂́ннэпін — различнаго вида метательныя копья для",
+   "native": "тэ́ђрінэ́ і̂́ннэпін",
+   "resolved": "тэ́ђрінэ́ і̂́ннэпін: U+0301 acute on first э, U+0452 ђ, U+0301 acute on final э, U+0302 circumflex and U+0301 acute on first і",
+   "class": "doubt",
+   "note": "Both copies read тэђрін and іннэпін. Coordinator at 2× and 4×: the first э (after т) carries a clear acute, which the reader missed; added. The mark over the final э is a more upright, tapered tick than that acute: kept as the reader's acute, editor to rule whether it is one. Hook below the final э ignored per ruling. First і of the second word: circumflex in place of its dot with an acute above, keyed і + U+0302 + U+0301 (order of а̂́ттын)."
+  },
+  "12": {
+   "text": "промысла тюленей и моржей; чэру́нэ — крюкъ, укрѣпленный на длинномъ ратовищѣ,",
+   "native": "чэру́нэ",
+   "resolved": "чэру́нэ: U+0301 acute on у"
+  },
+  "13": {
+   "text": "употребляемый для доставанія убитаго тюленя изъ проруби."
+  },
+  "14": {
+   "text": "3 (стр. 7). у́нэl (у́нэр) «тюлень лахтакъ» (Phoca barbata).",
+   "native": "у́нэl у́нэр",
+   "resolved": "у́нэl у́нэр: U+0301 acute on у, U+006C tall l",
+   "class": "semantic",
+   "note": "«тюлень лахтакъ», bearded seal (Phoca barbata); у́нэl with the second form у́нэр in parentheses."
+  },
+  "15": {
+   "text": "4 (стр. 8). пэwра̀-ме́мыlӄај — мелкая порода тюленя, составляющая глав-",
+   "as_typed": "4 (стр. 8). пэwра̀-{me'myl_0k_1aj} — мелкая порода тюленя, составляющая глав-",
+   "native": "пэwра̀-ме́мыlӄај",
+   "resolved": "пэwра̀-ме́мыlӄај: U+0077 w, U+0300 grave on а, U+0301 acute on е, U+006C tall l, U+04C4 ӄ",
+   "class": "semantic",
+   "note": "мелкая порода тюленя, small seal species; ме́мыlӄај matches the ratified ме́мыlӄај (small seal). Prefix пэwра̀- hand-keyed; grave on а."
+  },
+  "16": {
+   "text": "ный предметъ промысла приморскихъ чукочъ."
+  },
+  "17": {
+   "text": "5 (стр. 14). пэ́нін тірву́ӈыlын. Характерно, что одинъ изъ промышлен-",
+   "as_typed": "5 (стр. 14). {pe_1'ni_1n} тірву́ӈыlын. Характерно, что одинъ изъ промышлен-",
+   "native": "пэ́нін тірву́ӈыlын",
+   "resolved": "пэ́нін тірву́ӈыlын: U+0301 acute, U+04C8 ӈ, U+006C tall l",
+   "class": "semantic",
+   "note": "пэ́нін тірву́ӈыlын: a sentence-like phrase, not glossed by the prose."
+  },
+  "18": {
+   "text": "никовъ долженъ былъ оставаться дома, чтобы чинить оружіе; очевидно, что каменныя"
+  },
+  "19": {
+   "text": "и костяныя копья и стрѣлы портились такъ быстро, что требовали постоянной починки."
+  },
+  "20": {
+   "text": "6 (стр. 25). јо́а нінэнlэ́ӄӓэт. Приморскіе чукчи выѣзжаютъ на промыселъ,",
+   "native": "јо́а нінэнlэ́ӄӓэт",
+   "resolved": "јо́а нінэнlэ́ӄӓэт: U+0458 ј, U+0301 acute on о, U+0301 acute on э, U+006C tall l, U+04C4 ӄ, U+04D3 ӓ",
+   "class": "doubt",
+   "note": "Third glyph of нінэнlэ́ӄӓэт is a wide н with heavy bar (copies read нінэнэӄаэт, dropping the tall l, the acute and the diaeresis); read as н, l, э́. Final К is ӄ (stroke runs into the hook). Please check the н."
+  },
+  "21": {
+   "text": "въ легкихъ кожаныхъ байдаркахъ, отверстіе которыхъ наглухо стягивается у пояса."
+  },
+  "22": {
+   "text": "Такія байдарки не опрокидываются при извѣстномъ искусствѣ гребца даже въ самую"
+  },
+  "23": {
+   "text": "сильную бурю; но сильный вѣтеръ уноситъ ихъ вмѣстѣ съ собой."
+  },
+  "24": {
+   "text": "7 (стр. 29). рыђынтэwэ́эркын собственно «обратить въ бѣгство»; также",
+   "native": "рыђынтэwэ́эркын",
+   "resolved": "рыђынтэwэ́эркын: U+0452 ђ, U+0077 w, U+0301 acute on э",
+   "class": "doubt",
+   "note": "Copies read ӄ (рыӄынтэмээркын); scan shows ђ (top-barred, tail curl, same shape as in ва́ырђын), and w not м. Prose: «обратить въ бѣгство», put to flight (run away)."
+  },
+  "25": {
+   "text": "въ переносномъ смыслѣ «украсть, стянуть, стибрить». Кражи довольно распростра-"
+  },
+  "26": {
+   "text": "нены среди чукочъ, чтобы оправдать образованіе лишняго выраженія."
+  },
+  "27": {
+   "text": "8 (стр. 31). тыlв-а́керкє̆lен. Чукчи вообще легко разогрѣваются при вся-",
+   "native": "тыlв-а́керкє̆lен",
+   "resolved": "тыlв-а́керкє̆lен: U+006C tall l, U+0301 acute on а, U+0454 є, U+0306 breve on є",
+   "class": "doubt",
+   "note": "A breve U+0306 sits over є in кєlен (copies drop it). Not a licensed mark that I know of; keyed as seen. Editor to rule on breve vs caron (reads as U-shaped breve)."
+  },
+  "28": {
+   "text": "кой физической работѣ и очень охотно снимаютъ верхнее платье; при усиленной"
+  },
+  "29": {
+   "text": "гребкѣ въ байдаркѣ или челнокѣ, гребецъ обыкновенно совершенно обнажается"
+  },
+  "30": {
+   "text": "до пояса."
+  },
+  "31": {
+   "text": "9 (стр. 34). ја́јвач-ва́ырђын «сострадательное бытіе»: чукчи даютъ боже-",
+   "as_typed": "9 (стр. 34). {ja'jvac_1-va'yrg_1yn} «сострадательное бытіе»: чукчи даютъ боже-",
+   "native": "ја́јвач-ва́ырђын",
+   "resolved": "ја́јвач-ва́ырђын: U+0458 ј, U+0301 acute on а twice, U+0452 ђ",
+   "class": "semantic",
+   "note": "сострадательное бытіе, merciful being; matches ratified Ја́јвач-ва́ырђын."
+  },
+  "32": {
+   "text": "ственной силѣ различныя неопредѣленныя названія, напр. ӈа́рђынен «вселенная»,",
+   "native": "ӈа́рђынен",
+   "resolved": "ӈа́рђынен: U+04C8 ӈ, U+0301 acute on а, U+0452 ђ",
+   "class": "doubt",
+   "note": "Copies read ӈарӄынен / нарђынен; scan shows ђ and a hooked н (ӈ) with acute on а, as ratified Ӈа́рђынен; lowercase hand-keyed. «вселенная», universe."
+  },
+  "33": {
+   "text": "кынта-ва́ырђын «удачливое бытіе» и т. п. Повидимому это вытекаетъ изъ общаго",
+   "native": "кынта-ва́ырђын",
+   "resolved": "кынта-ва́ырђын: U+0301 acute on а, U+0452 ђ",
+   "class": "doubt",
+   "note": "кынта-ва́ырђын: ratified кынта̀-ва́ырђын (1-126) has a grave on the first а; at 2x the scan here shows no mark on кынта, so keyed bare. «удачливое бытіе», lucky being."
+  },
+  "34": {
+   "text": "смутнаго и мало-дифференцированнаго представленія о божествѣ."
+  },
+  "35": {
+   "text": "10 (стр. 43). Человѣкъ, нашедшій на уединенномъ островѣ выброшеннаго"
+  },
+  "36": {
+   "text": "кита, при помощи дерева, камня и китоваго уса создаетъ для себя возможность су-"
+  },
+  "37": {
+   "text": "ществованія, не нуждаясь въ желѣзныхъ орудіяхъ и котлахъ."
+  },
+  "38": {
+   "text": "11 (стр. 44). туттымі́lђыӈђі̂ «сдѣлалъ деревянное огниво». Чукотскій",
+   "native": "туттымі́lђыӈђі̂",
+   "resolved": "туттымі́lђыӈђі̂: U+0301 acute on і, U+006C tall l, U+0452 ђ, U+04C8 ӈ, U+0302 circumflex on final і",
+   "class": "doubt",
+   "note": "Copies read туттымі ӄыӈӄі / туттыміђыӈђі; scan shows ђ twice (not ӄ), tall l after the acute-marked і, ӈ, and a circumflex over the final і. Prose: «сдѣлалъ деревянное огниво», made a wooden fire-drill."
+  },
+  "39": {
+   "text": "деревянный приборъ для добыванія огня можетъ появиться вездѣ, гдѣ есть кусокъ"
+  },
+  "40": {
+   "text": "сухой осины или американской сплавной сосны; на берегахъ Ледовитаго Океана отъ"
+  }
+ }
+}
