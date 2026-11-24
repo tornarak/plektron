@@ -65,7 +65,7 @@
 :root[data-theme="light"] { color-scheme: light }
 * { box-sizing:border-box }
 body { margin:0; background:var(--bg) var(--grain); color:var(--fg);
-  font:16px/1.5 var(--text); }
+  font:18px/1.4 var(--text); }
 a { color:var(--accent) }
 /* **Small capitals on the site's own words only.** Capital against small capital
    is a distinction in the notation (`keying_spec.md`), so this class of rule must
@@ -334,7 +334,7 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
   #bar .bar-right input { width:100% }
 }
 /* --- the text --- */
-#primary p { margin:0 0 .35rem; text-align: justify; text-indent:1.4rem }
+#primary p { hyphens: auto; margin:0 0 .35rem; text-align: justify; text-indent:1.4rem }
 /* The paragraph that opens the leaf is the only one whose indent is not the
    default, and the class on it is what the page's own witnesses said — `@part`
    from an adjudicated seam, else the collator's `opens:`, else the keyed zone
@@ -649,6 +649,7 @@ html.reader .unsettled { background:none; border-bottom-style:solid }
 .card { background:var(--card); border:1px solid var(--rule);
   padding:.6rem .75rem; margin-bottom:.6rem;
   font-family:var(--ui); font-size:.85rem; line-height:1.5 }
+#primary > .card { font-size: .95rem; }
 .card.pinned { border-color:var(--pin) }
 /* `h1` on a card that is a page of its own (`card.html`), `h4` in the stack: the
    same card, so the same look, at the level each document needs. */
@@ -1409,7 +1410,7 @@ a.chapref:hover, a.chapref:focus { color:var(--link); border-bottom-color:var(--
    on the page's own ground, because what it says is that something is *missing*
    from this page. */
 aside.ann { margin:1.2rem 0; padding:.6rem 1rem;
-  font-size:.94em; background:var(--card) }
+            font-size:.9rem; line-height: 1.5; background:var(--card) }
 aside.ann.notice { background:color-mix(in srgb, var(--warn) 9%, var(--bg)) }
 aside.ann.supplement { background:color-mix(in srgb, var(--info) 9%, var(--bg)) }
 aside.ann h5 { margin:0 0 .35rem; font-size:1.4em; font-weight:bold; text-align: center }

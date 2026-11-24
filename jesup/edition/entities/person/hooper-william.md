@@ -8,6 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| W. H. Hooper | | yes | |
 | Hooper | | no | also the work, [[source:hooper-1853]] |
 
 ## gloss
