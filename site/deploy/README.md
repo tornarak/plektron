@@ -22,8 +22,9 @@ Run `cf` from here, never from inside the site's directory: it leaves its
 there would publish that cache, which holds the account's details.
 
 **Addresses.** A page is `x/index.html` and is served at `x`. `x/` and
-`x/index.html` redirect there, and a colon in a path redirects once to `%3A`.
-Anything else gets the site's `404.html`.
+`x/index.html` redirect there. Anything else gets the site's `404.html`. Every
+path the build writes is lowercase `[a-z0-9._/-]`, so nothing the host serves
+needs encoding.
 
 **Left out of the upload:** whatever `.assetsignore` names, which `site build`
 writes (`harness/web/site.py`).

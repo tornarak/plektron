@@ -2141,6 +2141,17 @@ refusal, such as a folio no witness places, is a page, and is written as one.
 Two builds of one tree are byte-identical, so a refactor can be checked by
 rebuilding and diffing.
 
+**Every file name is in `addresses.SAFE`, or the build refuses it**: lowercase
+`[a-z0-9._/-]`, pages and static files alike. Every address is
+`harness/addresses.py`'s to write, so a name outside the alphabet is a writer
+that went around it, and the gate is what keeps it that way. It replaced two
+pieces of machinery that existed only because addresses had not been safe: a
+probe for whether the output disk folds case (lowercase names cannot fold into
+each other), and a normalizer reconciling `quote` against `encodeURIComponent`
+(an address that needs no encoding has one spelling). The result checks out
+onto any filesystem and can be packed into an epub as it stands, where EPUB 3.3
+forbids a colon in a file name outright.
+
 **A build holds the stores still** (`cache.frozen`). The live view digests every
 file it reads on every request, which is right under an editor and was most of
 a build's time. A build is one snapshot whatever the cache does, so inside it
