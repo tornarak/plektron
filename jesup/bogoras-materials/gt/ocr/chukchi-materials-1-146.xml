@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>chukchi-materials-1-146.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_harness-ocr-import">
+      <processingStepDescription>text layer of the source PDF, harness ocr import</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: model; step: harness ocr import; label: text layer of the source PDF; version: pymupdf 1.28.2; model: pdfs/bogoras-1900-chukchee-materials.pdf; sha256: a8e4f046eb19336b0fe1e72b3215701a76da30de62a68481646223855374e32d; in.engine: the OCR that made the text layer; in.copy: master; in.pdf_page: 146; in.text_layer_producer: Google Books PDF Converter (rel 3 12/12/14); in.row_overlap: 0.5; in.align: drift 1.8 px at y=0, -0.53 px per 1000 px, 41 rows, median residual 2.2 px, less a 25 px baseline drop; in.folds: Ä&gt;Ӓ Ď&gt;Ð ä&gt;ӓ ď&gt;ð Қ&gt;Ӄ қ&gt;ӄ Ң&gt;Ӈ ң&gt;ӈ Ӏ&gt;l ӏ&gt;l Ә&gt;Э ә&gt;э</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Layout>
+    <Page WIDTH="4816" HEIGHT="6960" PHYSICAL_IMG_NR="0" ID="page_0">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4816" HEIGHT="6960">
+        <TextBlock ID="text_1-146" HPOS="1186" VPOS="567" WIDTH="3005" HEIGHT="5222">
+          <TextLine ID="mz_1-146_l1" HPOS="1201" VPOS="567" WIDTH="2982" HEIGHT="119" BASELINE="1201 684 4183 684">
+            <Shape>
+              <Polygon POINTS="1201 567 4183 567 4183 686 1201 686"/>
+            </Shape>
+            <String CONTENT="90 Г. БОГОРАЗЪ, I,14." HPOS="1201" VPOS="567" WIDTH="2982" HEIGHT="119"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l2" HPOS="2348" VPOS="618" WIDTH="61" HEIGHT="68" BASELINE="2348 685 2409 685">
+            <Shape>
+              <Polygon POINTS="2348 618 2409 618 2409 686 2348 686"/>
+            </Shape>
+            <String CONTENT="В." HPOS="2348" VPOS="618" WIDTH="61" HEIGHT="68"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l3" HPOS="1208" VPOS="816" WIDTH="2982" HEIGHT="94" BASELINE="1208 910 4190 910">
+            <Shape>
+              <Polygon POINTS="1208 816 4190 816 4190 910 1208 910"/>
+            </Shape>
+            <String CONTENT="снѣжныя глыбы, заранѣе заготовленныя. Эти глыбы замораживаютъ и раздробляя" HPOS="1208" VPOS="816" WIDTH="2982" HEIGHT="94"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l4" HPOS="1201" VPOS="927" WIDTH="1773" HEIGHT="88" BASELINE="1201 1014 2974 1014">
+            <Shape>
+              <Polygon POINTS="1201 927 2974 927 2974 1015 1201 1015"/>
+            </Shape>
+            <String CONTENT="ихъ на мелкія крохи, тоже скармливаютъ оленямъ." HPOS="1201" VPOS="927" WIDTH="1773" HEIGHT="88"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l5" HPOS="1418" VPOS="1026" WIDTH="2772" HEIGHT="103" BASELINE="1418 1128 4190 1128">
+            <Shape>
+              <Polygon POINTS="1418 1026 4190 1026 4190 1129 1418 1129"/>
+            </Shape>
+            <String CONTENT="13 (стр. 46). кэђынмі́lђын «петля возжей», надѣваемая на кисть руки." HPOS="1418" VPOS="1026" WIDTH="2772" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l6" HPOS="1204" VPOS="1143" WIDTH="2880" HEIGHT="89" BASELINE="1204 1231 4084 1231">
+            <Shape>
+              <Polygon POINTS="1204 1143 4084 1143 4084 1232 1204 1232"/>
+            </Shape>
+            <String CONTENT="Обѣ возжи оканчиваются такими петлями, которыя надѣваются поверхъ рукавицъ." HPOS="1204" VPOS="1143" WIDTH="2880" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l7" HPOS="1414" VPOS="1234" WIDTH="2777" HEIGHT="106" BASELINE="1414 1340 4191 1340">
+            <Shape>
+              <Polygon POINTS="1414 1234 4191 1234 4191 1340 1414 1340"/>
+            </Shape>
+            <String CONTENT="14 (стр. 54). ро́рат «четвертый желудокъ оленя». Чукчи начиняютъ его" HPOS="1414" VPOS="1234" WIDTH="2777" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l8" HPOS="1202" VPOS="1356" WIDTH="2985" HEIGHT="89" BASELINE="1202 1445 4187 1445">
+            <Shape>
+              <Polygon POINTS="1202 1356 4187 1356 4187 1445 1202 1445"/>
+            </Shape>
+            <String CONTENT="рубленнымъ мясомъ или саломъ, приготовляя родъ колбасы, которая считается самымъ" HPOS="1202" VPOS="1356" WIDTH="2985" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l9" HPOS="1202" VPOS="1463" WIDTH="2846" HEIGHT="89" BASELINE="1202 1551 4048 1551">
+            <Shape>
+              <Polygon POINTS="1202 1463 4048 1463 4048 1552 1202 1552"/>
+            </Shape>
+            <String CONTENT="лакомымъ угощеніемъ и вмѣстѣ съ тѣмъ употребляется и для жертвоприношеній." HPOS="1202" VPOS="1463" WIDTH="2846" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l10" HPOS="1411" VPOS="1564" WIDTH="2774" HEIGHT="106" BASELINE="1411 1670 4185 1670">
+            <Shape>
+              <Polygon POINTS="1411 1564 4185 1564 4185 1670 1411 1670"/>
+            </Shape>
+            <String CONTENT="15 (стр. 54). пана́аlу-wа́н̀вук «на мѣсто (назначенное) для покойника»." HPOS="1411" VPOS="1564" WIDTH="2774" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l11" HPOS="1196" VPOS="1682" WIDTH="2991" HEIGHT="89" BASELINE="1196 1771 4187 1771">
+            <Shape>
+              <Polygon POINTS="1196 1682 4187 1682 4187 1771 1196 1771"/>
+            </Shape>
+            <String CONTENT="Для того, чтобы положить трупъ, выбираютъ ровное и сухое мѣсто, очищаютъ его" HPOS="1196" VPOS="1682" WIDTH="2991" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l12" HPOS="1204" VPOS="1793" WIDTH="2983" HEIGHT="83" BASELINE="1204 1875 4187 1875">
+            <Shape>
+              <Polygon POINTS="1204 1793 4187 1793 4187 1876 1204 1876"/>
+            </Shape>
+            <String CONTENT="отъ упавшихъ сучьевъ, а зимой отъ снѣга, и обкладываютъ камнями, или, если нѣтъ" HPOS="1204" VPOS="1793" WIDTH="2983" HEIGHT="83"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l13" HPOS="1202" VPOS="1902" WIDTH="2989" HEIGHT="86" BASELINE="1202 1987 4191 1987">
+            <Shape>
+              <Polygon POINTS="1202 1902 4191 1902 4191 1988 1202 1988"/>
+            </Shape>
+            <String CONTENT="камней, кусками дерева, оставляя столько свободнаго пространства, чтобы трупъ" HPOS="1202" VPOS="1902" WIDTH="2989" HEIGHT="86"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l14" HPOS="1194" VPOS="2004" WIDTH="633" HEIGHT="69" BASELINE="1194 2072 1827 2072">
+            <Shape>
+              <Polygon POINTS="1194 2004 1827 2004 1827 2073 1194 2073"/>
+            </Shape>
+            <String CONTENT="могъ помѣститься." HPOS="1194" VPOS="2004" WIDTH="633" HEIGHT="69"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l15" HPOS="1418" VPOS="2097" WIDTH="2773" HEIGHT="108" BASELINE="1418 2204 4191 2204">
+            <Shape>
+              <Polygon POINTS="1418 2097 4191 2097 4191 2205 1418 2205"/>
+            </Shape>
+            <String CONTENT="16 (стр. 58). кы́мыl «костный мозгъ». Въ сыромъ и вареномъ видѣ онъ" HPOS="1418" VPOS="2097" WIDTH="2773" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l16" HPOS="1196" VPOS="2223" WIDTH="2992" HEIGHT="87" BASELINE="1196 2309 4188 2309">
+            <Shape>
+              <Polygon POINTS="1196 2223 4188 2223 4188 2310 1196 2310"/>
+            </Shape>
+            <String CONTENT="составляетъ лакомство для всѣхъ илеменъ азіатскаго сѣверовостока. Для того, чтобы" HPOS="1196" VPOS="2223" WIDTH="2992" HEIGHT="87"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l17" HPOS="1199" VPOS="2331" WIDTH="2992" HEIGHT="88" BASELINE="1199 2418 4191 2418">
+            <Shape>
+              <Polygon POINTS="1199 2331 4191 2331 4191 2419 1199 2419"/>
+            </Shape>
+            <String CONTENT="извлечь его, всѣ костяныя трубки (а также нижняя челюсть) тщательно раскалы-" HPOS="1199" VPOS="2331" WIDTH="2992" HEIGHT="88"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l18" HPOS="1199" VPOS="2428" WIDTH="2448" HEIGHT="76" BASELINE="1199 2503 3647 2503">
+            <Shape>
+              <Polygon POINTS="1199 2428 3647 2428 3647 2504 1199 2504"/>
+            </Shape>
+            <String CONTENT="ваются спинкой тяжелаго желѣзнаго ножа или каменнымъ молоткомъ." HPOS="1199" VPOS="2428" WIDTH="2448" HEIGHT="76"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l19" HPOS="1411" VPOS="2534" WIDTH="2777" HEIGHT="103" BASELINE="1411 2636 4188 2636">
+            <Shape>
+              <Polygon POINTS="1411 2534 4188 2534 4188 2637 1411 2637"/>
+            </Shape>
+            <String CONTENT="17 (стр. 64). ныпіlђычві́ӄін «перерѣзываютъ горло». Перерѣзываніе горла" HPOS="1411" VPOS="2534" WIDTH="2777" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l20" HPOS="1193" VPOS="2651" WIDTH="2996" HEIGHT="86" BASELINE="1193 2737 4189 2737">
+            <Shape>
+              <Polygon POINTS="1193 2651 4189 2651 4189 2737 1193 2737"/>
+            </Shape>
+            <String CONTENT="у трупа считается обезпеченіемъ отъ возможности его возвращенія въ видѣ злого" HPOS="1193" VPOS="2651" WIDTH="2996" HEIGHT="86"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l21" HPOS="1195" VPOS="2739" WIDTH="535" HEIGHT="108" BASELINE="1195 2846 1730 2846">
+            <Shape>
+              <Polygon POINTS="1195 2739 1730 2739 1730 2847 1195 2847"/>
+            </Shape>
+            <String CONTENT="духа — кэlэ́ну." HPOS="1195" VPOS="2739" WIDTH="535" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l22" HPOS="1414" VPOS="2867" WIDTH="2773" HEIGHT="108" BASELINE="1414 2974 4187 2974">
+            <Shape>
+              <Polygon POINTS="1414 2867 4187 2867 4187 2975 1414 2975"/>
+            </Shape>
+            <String CONTENT="18 (стр. 67). ђы́нмыlкін ту́wђо ва́ревар и т. д. Палки кладутъ у ногъ" HPOS="1414" VPOS="2867" WIDTH="2773" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l23" HPOS="1192" VPOS="2983" WIDTH="2993" HEIGHT="84" BASELINE="1192 3067 4185 3067">
+            <Shape>
+              <Polygon POINTS="1192 2983 4185 2983 4185 3067 1192 3067"/>
+            </Shape>
+            <String CONTENT="покойника для того, чтобы ноги его были длиннѣе; безъ этого онъ не могъ бы" HPOS="1192" VPOS="2983" WIDTH="2993" HEIGHT="84"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l24" HPOS="1192" VPOS="3094" WIDTH="2993" HEIGHT="88" BASELINE="1192 3181 4185 3181">
+            <Shape>
+              <Polygon POINTS="1192 3094 4185 3094 4185 3182 1192 3182"/>
+            </Shape>
+            <String CONTENT="перейти черезъ рѣки, отдѣляющія царство мертвыхъ отъ области, занятой собаками" HPOS="1192" VPOS="3094" WIDTH="2993" HEIGHT="88"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l25" HPOS="1190" VPOS="3172" WIDTH="728" HEIGHT="120" BASELINE="1190 3291 1918 3291">
+            <Shape>
+              <Polygon POINTS="1190 3172 1918 3172 1918 3292 1190 3292"/>
+            </Shape>
+            <String CONTENT="(см. № 9, стр. 12)." HPOS="1190" VPOS="3172" WIDTH="728" HEIGHT="120"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l26" HPOS="1415" VPOS="3297" WIDTH="2765" HEIGHT="110" BASELINE="1415 3406 4180 3406">
+            <Shape>
+              <Polygon POINTS="1415 3297 4180 3297 4180 3407 1415 3407"/>
+            </Shape>
+            <String CONTENT="19 (стр. 72). ју́рӓӄ ӄаара́мӄа нэ́јмітјӓ̂н «быть можетъ, тунгусы возьмутъ»." HPOS="1415" VPOS="3297" WIDTH="2765" HEIGHT="110"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l27" HPOS="1189" VPOS="3420" WIDTH="2991" HEIGHT="91" BASELINE="1189 3510 4180 3510">
+            <Shape>
+              <Polygon POINTS="1189 3420 4180 3420 4180 3511 1189 3511"/>
+            </Shape>
+            <String CONTENT="Какъ тунгусы, такъ и русскіе при случаѣ очень охотно уносятъ жертвы, покидаемыя" HPOS="1189" VPOS="3420" WIDTH="2991" HEIGHT="91"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l28" HPOS="1191" VPOS="3531" WIDTH="2992" HEIGHT="88" BASELINE="1191 3618 4183 3618">
+            <Shape>
+              <Polygon POINTS="1191 3531 4183 3531 4183 3619 1191 3619"/>
+            </Shape>
+            <String CONTENT="чукчами на могилахъ. Тундренные тунгусы кромѣ того въ значительной степени" HPOS="1191" VPOS="3531" WIDTH="2992" HEIGHT="88"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l29" HPOS="1196" VPOS="3643" WIDTH="2986" HEIGHT="80" BASELINE="1196 3723 4182 3723">
+            <Shape>
+              <Polygon POINTS="1196 3643 4182 3643 4182 3723 1196 3723"/>
+            </Shape>
+            <String CONTENT="существуютъ подачками чукочъ, уплачивая за нихъ песцовыми шкурами и разными" HPOS="1196" VPOS="3643" WIDTH="2986" HEIGHT="80"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l30" HPOS="1195" VPOS="3749" WIDTH="1103" HEIGHT="81" BASELINE="1195 3829 2298 3829">
+            <Shape>
+              <Polygon POINTS="1195 3749 2298 3749 2298 3830 1195 3830"/>
+            </Shape>
+            <String CONTENT="услугами по мѣрѣ возможности." HPOS="1195" VPOS="3749" WIDTH="1103" HEIGHT="81"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l31" HPOS="1408" VPOS="3838" WIDTH="2770" HEIGHT="104" BASELINE="1408 3942 4178 3942">
+            <Shape>
+              <Polygon POINTS="1408 3838 4178 3838 4178 3942 1408 3942"/>
+            </Shape>
+            <String CONTENT="20 (стр. 74 и слѣд.). Всѣ эти предосторожности предпринимаются для того," HPOS="1408" VPOS="3838" WIDTH="2770" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l32" HPOS="1195" VPOS="3960" WIDTH="2984" HEIGHT="90" BASELINE="1195 4049 4179 4049">
+            <Shape>
+              <Polygon POINTS="1195 3960 4179 3960 4179 4050 1195 4050"/>
+            </Shape>
+            <String CONTENT="чтобы обезопасить себя отъ злобы покойника, если онъ возвратится кэlэ́ну. Превращеніе" HPOS="1195" VPOS="3960" WIDTH="2984" HEIGHT="90"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l33" HPOS="1192" VPOS="4070" WIDTH="2982" HEIGHT="83" BASELINE="1192 4152 4174 4152">
+            <Shape>
+              <Polygon POINTS="1192 4070 4174 4070 4174 4153 1192 4153"/>
+            </Shape>
+            <String CONTENT="маленькихъ камешковъ въ утесы, былинокъ въ волшебницъ, всякихъ мелкихъ живот-" HPOS="1192" VPOS="4070" WIDTH="2982" HEIGHT="83"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l34" HPOS="1195" VPOS="4182" WIDTH="2982" HEIGHT="86" BASELINE="1195 4267 4177 4267">
+            <Shape>
+              <Polygon POINTS="1195 4182 4177 4182 4177 4268 1195 4268"/>
+            </Shape>
+            <String CONTENT="ныхъ въ охранительныхъ или мстящихъ служебныхъ духовъ составляетъ существенную" HPOS="1195" VPOS="4182" WIDTH="2982" HEIGHT="86"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l35" HPOS="1195" VPOS="4259" WIDTH="2684" HEIGHT="118" BASELINE="1195 4377 3879 4377">
+            <Shape>
+              <Polygon POINTS="1195 4259 3879 4259 3879 4377 1195 4377"/>
+            </Shape>
+            <String CONTENT="особенность чукотскихъ заклинательныхъ обрядовъ (см. ниже №№ 33—43)." HPOS="1195" VPOS="4259" WIDTH="2684" HEIGHT="118"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l36" HPOS="1408" VPOS="4386" WIDTH="2771" HEIGHT="104" BASELINE="1408 4489 4179 4489">
+            <Shape>
+              <Polygon POINTS="1408 4386 4179 4386 4179 4490 1408 4490"/>
+            </Shape>
+            <String CONTENT="21 (стр. 76). тыу́јђын «роговая колотушка». Она имѣетъ видъ тонкаго" HPOS="1408" VPOS="4386" WIDTH="2771" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l37" HPOS="1194" VPOS="4505" WIDTH="2980" HEIGHT="84" BASELINE="1194 4588 4174 4588">
+            <Shape>
+              <Polygon POINTS="1194 4505 4174 4505 4174 4589 1194 4589"/>
+            </Shape>
+            <String CONTENT="изогнутаго жезла и служитъ для выколачиванія малѣйшихъ частицъ снѣга изъ мѣ-" HPOS="1194" VPOS="4505" WIDTH="2980" HEIGHT="84"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l38" HPOS="1187" VPOS="4614" WIDTH="2992" HEIGHT="84" BASELINE="1187 4697 4179 4697">
+            <Shape>
+              <Polygon POINTS="1187 4614 4179 4614 4179 4698 1187 4698"/>
+            </Shape>
+            <String CONTENT="ховой одежды, такъ какъ въ спальную палатку нужно входить, вычистившись воз-" HPOS="1187" VPOS="4614" WIDTH="2992" HEIGHT="84"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l39" HPOS="1194" VPOS="4716" WIDTH="1904" HEIGHT="89" BASELINE="1194 4804 3098 4804">
+            <Shape>
+              <Polygon POINTS="1194 4716 3098 4716 3098 4805 1194 4805"/>
+            </Shape>
+            <String CONTENT="можно тщательнѣе, для того чтобы избѣжать сырости." HPOS="1194" VPOS="4716" WIDTH="1904" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l40" HPOS="1408" VPOS="4816" WIDTH="2765" HEIGHT="104" BASELINE="1408 4919 4173 4919">
+            <Shape>
+              <Polygon POINTS="1408 4816 4173 4816 4173 4920 1408 4920"/>
+            </Shape>
+            <String CONTENT="22 (стр. 87). ры́ррыӄађте мынђе́пу ныјпа́тӄенат «ниточки на руки на-" HPOS="1408" VPOS="4816" WIDTH="2765" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l41" HPOS="1192" VPOS="4938" WIDTH="2983" HEIGHT="88" BASELINE="1192 5025 4175 5025">
+            <Shape>
+              <Polygon POINTS="1192 4938 4175 4938 4175 5026 1192 5026"/>
+            </Shape>
+            <String CONTENT="вивають». Чукчи вообще носять на рукѣ въ видѣ амулета тонкій ремешокъ съ бусинкой" HPOS="1192" VPOS="4938" WIDTH="2983" HEIGHT="88"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l42" HPOS="1192" VPOS="5043" WIDTH="2981" HEIGHT="93" BASELINE="1192 5135 4173 5135">
+            <Shape>
+              <Polygon POINTS="1192 5043 4173 5043 4173 5136 1192 5136"/>
+            </Shape>
+            <String CONTENT="на одномъ концѣ. На этотъ ремешокъ навиваются предохранительныя нити, ссученныя" HPOS="1192" VPOS="5043" WIDTH="2981" HEIGHT="93"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l43" HPOS="1186" VPOS="5149" WIDTH="2803" HEIGHT="93" BASELINE="1186 5241 3989 5241">
+            <Shape>
+              <Polygon POINTS="1186 5149 3989 5149 3989 5242 1186 5242"/>
+            </Shape>
+            <String CONTENT="изъ оленьихъ сухожилій. Ихъ носять до тѣхъ поръ, пока онѣ сами не спадутъ." HPOS="1186" VPOS="5149" WIDTH="2803" HEIGHT="93"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l44" HPOS="1405" VPOS="5242" WIDTH="2772" HEIGHT="116" BASELINE="1405 5357 4177 5357">
+            <Shape>
+              <Polygon POINTS="1405 5242 4177 5242 4177 5358 1405 5358"/>
+            </Shape>
+            <String CONTENT="23 (стр. 93). аwчѐр-пыlвы́нтын «пробитое желѣзо» — кусочекъ котельной" HPOS="1405" VPOS="5242" WIDTH="2772" HEIGHT="116"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l45" HPOS="1194" VPOS="5373" WIDTH="2973" HEIGHT="93" BASELINE="1194 5466 4167 5466">
+            <Shape>
+              <Polygon POINTS="1194 5373 4167 5373 4167 5466 1194 5466"/>
+            </Shape>
+            <String CONTENT="жести, испещренный отверстіями. Его припасають заранѣе и, обращаясь къ зениту," HPOS="1194" VPOS="5373" WIDTH="2973" HEIGHT="93"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l46" HPOS="1186" VPOS="5483" WIDTH="2986" HEIGHT="89" BASELINE="1186 5572 4172 5572">
+            <Shape>
+              <Polygon POINTS="1186 5483 4172 5483 4172 5572 1186 5572"/>
+            </Shape>
+            <String CONTENT="держать въ рукавѣ. Потомъ вносять въ пологъ и кладуть на голую землю, подъ" HPOS="1186" VPOS="5483" WIDTH="2986" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l47" HPOS="1191" VPOS="5588" WIDTH="2981" HEIGHT="93" BASELINE="1191 5680 4172 5680">
+            <Shape>
+              <Polygon POINTS="1191 5588 4172 5588 4172 5681 1191 5681"/>
+            </Shape>
+            <String CONTENT="подстилку. По объясненію стариковъ, когда злой духъ захочетъ проникнуть изъ подъ" HPOS="1191" VPOS="5588" WIDTH="2981" HEIGHT="93"/>
+          </TextLine>
+          <TextLine ID="mz_1-146_l48" HPOS="1188" VPOS="5702" WIDTH="2982" HEIGHT="87" BASELINE="1188 5788 4170 5788">
+            <Shape>
+              <Polygon POINTS="1188 5702 4170 5702 4170 5789 1188 5789"/>
+            </Shape>
+            <String CONTENT="земли, земля будетъ ему сыпаться въ глаза сквозь отверстія желѣзной пластинки." HPOS="1188" VPOS="5702" WIDTH="2982" HEIGHT="87"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
