@@ -768,6 +768,8 @@ This exists because clipping does not cost a bad image, it costs a *re-call*. `2
 **`@LO-HI` names a percentage of the line's width, and it is where the saving at this rung is.** A doubt is about a mark, not a line, and a mark is a few percent of a full measure — `3-063`'s footnote openers sat in the first characters of their lines, so `42-43` rendered four strips apiece of which three bore on nothing, where `42-43@0-25` renders one each. Percentages, not pixels: the caller is reading a report, not measuring a raster, and a pixel span would demand a measurement nobody has taken. **One line may be named at several places and renders one crop each** — `1@0 1@100` is a line's two ends, one call. That was refused for a while on the ground that unioning two spans returns the whole-line hull, which is true of a union and was the wrong conclusion: two places are two pictures, nothing is merged, and three readers in one batch each typed exactly this and were told to pick one and come back. A whole-line request absorbs the places on that line, since it already contains them. `ocr sheets` refuses a span outright — it shows whole lines and has nowhere to honour one.
 
 Each sheet is named for the lines it holds and the settings that drew them — `zoom2-26-27.png` is lines 26–27 at `--zoom 2`, `s` marks `--smooth`, and a line whose strips straddle two sheets takes a `-b` suffix. **Two selections over one page therefore cannot overwrite each other**, and an overlapping selection reuses the sheet it already agrees with. They could: sheets were numbered `-001` upward per call, so a second `--only` replaced the first's images while the first's returned index went on naming them — three parallel calls yielded one call's pictures and three reports of them. Finer overrides (`--window`, `--overlap`, `--client-w`, `--height`) are *not* in the name and do reuse it.
+
+**A text with a glyph key gets it under every sheet** (`ocr key`), at the sheet's own scale and inside `--height`, which is why the capacity line counts it. At 2× that is the key's `default` sets, one row; at 4× nothing unless `--key` names a set, since each set is then a row to itself. The key is what made the 4× warning's "not a comparison" too broad: the rule is against comparing one unsettled glyph with another, and a ratified print of the letter is not one.
 ```
 --store {gt,mz}  which store to read [mz]
 --reason TEXT why this crop, in a few words (required)
@@ -778,6 +780,22 @@ Each sheet is named for the lines it holds and the settings that drew them — `
 --height N    max sheet height in px [1600]
 --smooth      Lanczos instead of nearest-neighbour [off]
 --out PATH    write elsewhere [review/PP-NNN/zoom]
+--key ID[,ID]  glyph-key sets under each sheet [the key's default at 2x; none at 4x]
+--root --json --toon --pager
+```
+
+### ocr key
+**Does** renders the text's glyph key, `config/glyph_key.json` — the cells `ocr zoom` hangs under its sheets, each cut from a ratified line — drafts included and marked; or, with `--ruler`, one ratified line with ticks in ALTO coordinates, to read a cell's `x` off.
+**Reads** `config/glyph_key.json` (the text's, else its workspace's, whole), `gt/ocr/`, `scans/`.
+**Writes** into `review/_key/` (derived) the key as `key2.png` or `key4.png`, or a ruler as `ruler-` plus the ref and line; or `--out`.
+**Exit** 0; exit 2 for a missing or malformed key, an unknown `--set`, or a cell the ratified line does not bear out — the glyph absent from its gt text, the line missing, or `x` outside its box.
+
+**A cell is an example only once the editor has ruled it.** Each carries `ruled`, the editor's approval of that crop as that letter; a cell without one is a draft, shown here marked and attached to no zoom sheet. The loader checks that the letter is on the ratified line, which it can; whether the crop holds *that* occurrence of it is what only a look at this render settles, and that look is the ruling. Cells are aligned on each line's baseline, measured off the whole line's ink, since a text-layer box's bottom is the font's and not the print's. **No `--all` and no ref**: the key is one per text.
+```
+--zoom {2,4}  display px per source px, as `ocr zoom` delivers [2]
+--set ID      only this set; repeatable [every set]
+--ruler REF N  gt line N of REF with ALTO-coordinate ticks, instead of the key
+--out PATH    write elsewhere [review/_key/]
 --root --json --toon --pager
 ```
 

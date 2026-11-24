@@ -409,6 +409,29 @@ def register(cli):
                         "faint mark is present, since it invents greys")
     opt(p, "--out", type=click.Path(path_type=Path), default=None,
                    help="output directory (default review/PP-NNN/zoom)")
+    opt(p, "--key", "key_sets", default=None, metavar="ID[,ID]",
+                   help="which sets of the text's glyph key hang under each sheet, "
+                        "by id (`ocr key` lists them): the face's own print of the "
+                        "letters a reader confuses, cut from ratified lines, at the "
+                        "sheet's scale. Default: the key's own `default` sets at 2x "
+                        "(one row), none at 4x, where a set is a row to itself — "
+                        "name the set the question is about. A text without a key "
+                        "gets none")
+
+    p = add("key", help="render the text's glyph key, config/glyph_key.json — the "
+            "editor-ruled crops `ocr zoom` hangs under its sheets, drafts included "
+            "and marked, for the editor to approve — or, with --ruler, one ratified "
+            "line with ticks in ALTO coordinates to read a cell's x range off")
+    opt(p, "--zoom", type=click.Choice(ZOOM_STEPS), default=ZOOM,
+                   help=f"display px per source px, as `ocr zoom` delivers (default {ZOOM})")
+    opt(p, "--set", "sets", multiple=True,
+                   help="only this set, by id; repeatable [every set]")
+    opt(p, "--ruler", nargs=2, default=None, metavar="REF N",
+                   help="instead of the key, gt line N of REF with ticks every 10 "
+                        "ALTO units, numbered every 50")
+    opt(p, "--out", type=click.Path(path_type=Path), default=None,
+                   help="output file (default review/_key/key{zoom}.png, or "
+                        "review/_key/ruler-REF-lN.png)")
 
     p = _store(refs_arg(add("blot", help="write the page to scans/w-blotted/ with every "
               "line box and figure zone painted out, so whatever remains is "
@@ -1189,6 +1212,10 @@ def run_zoom(a) -> int:
     # Whether this page has ever been zoomed, asked *before* this call is logged:
     # the standing guidance below prints once per page, not once per crop.
     first = not any(c.get("action") == "zoom" for c in read_calls(refs[0], a.root))
+    from .. import glyph_key
+    wanted = ([s for s in a.key_sets.split(",") if s] if a.key_sets is not None
+              else (None if a.zoom != ZOOM_MAX else []))
+    footer = glyph_key.footer(a.root, a.zoom, a.client_w, wanted) if wanted != [] else None
     pairs = []
     with progress("zooming") as tick:
         for r in ptrack(refs, tick):
@@ -1199,7 +1226,7 @@ def run_zoom(a) -> int:
                 zoom=a.zoom, window=a.window, overlap=a.overlap,
                 sheet_h=a.sheet_h, client_w=a.client_w,
                 store=_store_dir(a), root=a.root,
-                smooth=a.smooth)))
+                smooth=a.smooth, footer=footer)))
             log_call(r, "zoom", a.root, reason=a.reason, zoom=a.zoom,
                      only=spec or "all", smooth=a.smooth,
                      images=len(pairs[-1][1]))
@@ -1216,7 +1243,10 @@ def run_zoom(a) -> int:
     caps = zoom_capacity([int(r["width"]) for r in recs if r.get("width")],
                          [int(r["height"]) for r in recs if r.get("height")],
                          overlap=a.overlap, client_w=a.client_w,
-                         sheet_h=a.sheet_h)
+                         sheet_h=a.sheet_h,
+                         footer_h={a.zoom: footer.height if footer else 0,
+                                   **({ZOOM: _key_h(a, ZOOM)}
+                                      if first and a.zoom != ZOOM else {})})
     here = next((c for c in caps if c["zoom"] == a.zoom), None)
     if first:
         for row in caps:
@@ -1255,10 +1285,63 @@ def run_zoom(a) -> int:
             "detail above it, so a second call at the same scale on the same ink "
             "returns the same picture and answers nothing new. If this crop did "
             "not settle it, the next move is a different question, or `note` "
-            "saying it is unresolved. Not a comparison: a glyph is read from its "
-            "own ink, and a reader who has just said it cannot read this one is "
-            "the last one who should go looking for a difference.",
+            "saying it is unresolved. Not a comparison with another unsettled "
+            "glyph on the page: a reader who has just said it cannot read this "
+            "one is the last one who should go looking for a difference between "
+            "two unknowns. The glyph key under the sheet is not that — it is the "
+            "face's print of each letter, cut from ratified lines — and reading "
+            "the ink against its row is the comparison this step is for.",
             err=True)
+        if footer is None and a.key_sets is None:
+            from .. import glyph_key
+            key = glyph_key.load(a.root)
+            sets = key["sets"] if key else []
+            if sets:
+                click.echo(
+                    "No key on this sheet: at 4x name the set the question is about, "
+                    "`--key " + ",".join(s["id"] for s in sets[:2]) + "` — the sets "
+                    "are " + "; ".join(f"{s['id']} {s['label']}" for s in sets) + ".",
+                    err=True)
+    return 0
+
+
+def _key_h(a, zoom: int) -> int:
+    """The height the default key takes on a sheet at `zoom`, for the capacity line."""
+    from .. import glyph_key
+    f = glyph_key.footer(a.root, zoom, a.client_w, None if zoom != ZOOM_MAX else [])
+    return f.height if f is not None else 0
+
+
+def run_key(a) -> int:
+    """Render the glyph key, or a ruler over one ratified line."""
+    from .. import glyph_key
+    out_dir = a.root / glyph_key.KEY_DIR
+    if a.ruler:
+        ref, n = norm_ref(a.ruler[0]), int(a.ruler[1])
+        img, rec = glyph_key.ruler(ref, n, a.root, a.zoom, ZOOM_CLIENT_W)
+        dest = a.out or out_dir / f"ruler-{ref}-l{n}.png"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        img.save(dest)
+        out(a, [{"ref": ref, "line": n, "text": rec.get("text") or "",
+                 "image": str(dest)}])
+        return 0
+    key = glyph_key.load(a.root)
+    if key is None:
+        raise glyph_key.GlyphKeyError(
+            f"no {glyph_key.KEY} at {a.root} or its workspace: this text has no key")
+    chosen = glyph_key.choose(key, list(a.sets) or None)
+    img = glyph_key.strip(a.root, a.zoom, ZOOM_CLIENT_W, chosen, drafts=True,
+                          note=f"KEY at {a.zoom}x — DRAFT cells are not yet ruled "
+                               "and no zoom sheet carries them")
+    dest = a.out or out_dir / f"key{a.zoom}.png"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.save(dest)
+    out(a, [{"set": c["set"], "default": c["set"] in key["default"],
+             "glyph": c["glyph"], "note": c["note"],
+             "ref": c["ref"], "line": c["line"], "x": f"{c['x'][0]}-{c['x'][1]}",
+             "ruled": c.get("ruled") or "DRAFT"}
+            for s in chosen for c in s["cells"]])
+    click.echo(f"key -> {dest}", err=True)
     return 0
 
 

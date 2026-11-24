@@ -231,8 +231,12 @@ def fill_last_strip(a: int, b: int, full: int, window: int,
 def zoom_capacity(widths: list[int], heights: list[int] | None = None,
                   overlap: int = ZOOM_OVERLAP,
                   client_w: int = ZOOM_CLIENT_W,
-                  sheet_h: int = ZOOM_SHEET_H) -> list[dict]:
+                  sheet_h: int = ZOOM_SHEET_H,
+                  footer_h: dict[int, int] | None = None) -> list[dict]:
     """What each step costs on *this* page, in strips and in sheets per line.
+
+    `footer_h` is the height each step's sheet gives to the glyph key, which
+    comes out of `sheet_h` before a strip is packed, so it comes out here too.
 
     A reader choosing a magnification is choosing how much wrapping to accept,
     and until this existed the trade was stated in prose ("higher wraps each line
@@ -284,7 +288,8 @@ def zoom_capacity(widths: list[int], heights: list[int] | None = None,
         # costs a re-call: a reader told it can batch thirteen doubts and getting
         # four sheets back learns to distrust the table.
         strip_h = (line_h + PAD_TOP + PAD_BOTTOM) * z
-        per_sheet = (sheet_h // strip_h) // point if line_h and strip_h else 0
+        room = max(0, sheet_h - (footer_h or {}).get(z, 0))
+        per_sheet = (room // strip_h) // point if line_h and strip_h else 0
         out.append({"zoom": z, "measure_px": measure, "window_px": window,
                     "full_strips": full, "point_strips": point,
                     "covers_pct": covers, "points_per_sheet": per_sheet})
@@ -2266,8 +2271,11 @@ def write_line_zoom(ref: str, out_dir: Path,
                     client_w: int = ZOOM_CLIENT_W, *,
                     root: Path, store: str,
                     scans: str = "scans",
-                    smooth: bool = False) -> list[dict]:
+                    smooth: bool = False, footer=None) -> list[dict]:
     """Magnified lines, sliced into overlapping strips and packed into few sheets.
+
+    `footer` is hung under every sheet within `sheet_h` — the glyph key, which
+    the caller renders at this `zoom` (`glyph_key.footer`).
 
     The reading pass needs this constantly — a contact sheet settles most of a line
     and leaves two or three forms wanting a closer look, and until this existed that
@@ -2341,7 +2349,7 @@ def write_line_zoom(ref: str, out_dir: Path,
     # magnification on every selection. Padding costs white pixels and buys a number
     # that is the same every time.
     sheets, index = compose_sheets(strips, out_dir, per_sheet=len(strips),
-                                  sheet_w=client_w, max_h=sheet_h,
+                                  sheet_w=client_w, max_h=sheet_h, footer=footer,
                                   name_for=sheet_namer(f"zoom{zoom}", smooth),
                                   producer=_sheet_producer(
                                       "harness ocr zoom",

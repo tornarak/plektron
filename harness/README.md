@@ -595,6 +595,13 @@ report-only, because it is a human ruling.
 **`lines.py`** — line identity as the addressable unit, plus the crop/sheet/zoom
 writers. Best-documented module; read it before touching geometry.
 
+**`glyph_key.py`** — a text's glyph key, `config/glyph_key.json`: crops of the
+face's confusable letters cut from `gt/ocr/` lines, which `ocr zoom` hangs under
+its sheets and `ocr key` renders. A cell without the editor's `ruled` is a draft
+and reaches no sheet; the loader holds each cell to its ratified line (the glyph
+in the line's text, the crop inside its box) and aligns cells on a baseline
+measured off each line's ink.
+
 **`recognize.py`** — zones to text: `blla` baselines, CATMuS recognition, the whole
 thing structured by the zones the `zones/` view supplies, written to `mz/ocr/`.
 Also `link_view`/`link_one`, the `ocr/` farm — `zones.link_view`'s twin, and

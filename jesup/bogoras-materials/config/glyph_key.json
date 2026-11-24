@@ -1,0 +1,52 @@
+{
+  "_doc": "The glyph key `ocr zoom` hangs under its sheets (harness/glyph_key.py): the face's own print of the letters readers confuse, each cell cut from a line of gt/ocr/. `x` is [x0, x1] in ALTO coordinates, read off `ocr key --ruler REF N`; the height is the line's, cut to the row's ink. A cell without `ruled` is a draft, shown by `ocr key` and attached to no sheet. `default` is the sets a 2x sheet carries unasked, one row's worth; the others are `ocr zoom --key ID`. Only intact shapes: a н whose crossbar the scan lost is not a key to anything.",
+  "default": ["q", "l", "a"],
+  "sets": [
+    {"id": "q", "label": "ӄ ђ к", "cells": [
+      {"glyph": "ӄ", "ref": "1-190", "line": 11, "x": [2215, 2262], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "ђ", "ref": "1-190", "line": 11, "x": [3030, 3076], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "к", "ref": "1-190", "line": 11, "x": [2630, 2664], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "к", "note": "curl apart", "ref": "1-176", "line": 10, "x": [2824, 2866], "ruled": "the editor, 2026-11-24"}
+    ]},
+    {"id": "l", "label": "т ł l", "cells": [
+      {"glyph": "т", "ref": "1-177", "line": 5, "x": [1466, 1516], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "ł", "ref": "1-176", "line": 18, "x": [2556, 2598], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "l", "ref": "1-176", "line": 18, "x": [2357, 2388], "ruled": "the editor, 2026-11-24"}
+    ]},
+    {"id": "a", "label": "acute, grave, ӓ̂", "cells": [
+      {"glyph": "е́", "ref": "1-201", "line": 9, "x": [1435, 1480], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "т̀", "ref": "1-201", "line": 9, "x": [2588, 2640], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "ӓ̂", "ref": "1-162", "line": 21, "x": [3928, 3976], "ruled": "the editor, 2026-11-24"}
+    ]},
+    {"id": "q2", "label": "ӄ ђ, second prints", "cells": [
+      {"glyph": "ӄ", "ref": "1-150", "line": 19, "x": [2366, 2408], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "ђ", "ref": "1-176", "line": 10, "x": [2103, 2142], "ruled": "the editor, 2026-11-24"}
+    ]},
+    {"id": "Q", "label": "Ӄ Ђ К", "cells": [
+      {"glyph": "Ӄ", "ref": "1-201", "line": 9, "x": [1362, 1435], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "Ђ", "ref": "1-171", "line": 15, "x": [2418, 2484], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "К", "ref": "1-161", "line": 16, "x": [2094, 2160], "ruled": "the editor, 2026-11-24"}
+    ]},
+    {"id": "n", "label": "н п ӈ и", "cells": [
+      {"glyph": "н", "ref": "1-162", "line": 21, "x": [2716, 2754], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "п", "ref": "1-162", "line": 21, "x": [2490, 2531], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "ӈ", "ref": "1-150", "line": 19, "x": [2993, 3036], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "и", "ref": "1-176", "line": 18, "x": [2888, 2930], "ruled": "the editor, 2026-11-24"}
+    ]},
+    {"id": "d", "label": "ð ѵ һ", "cells": [
+      {"glyph": "ð", "ref": "1-171", "line": 15, "x": [2526, 2583], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "ѵ", "ref": "1-157", "line": 10, "x": [2090, 2133], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "һ", "ref": "1-201", "line": 9, "x": [2643, 2697], "ruled": "the editor, 2026-11-24"}
+    ]},
+    {"id": "I", "label": "І l", "cells": [
+      {"glyph": "І", "ref": "1-177", "line": 5, "x": [1212, 1256], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "l", "ref": "1-177", "line": 5, "x": [1357, 1390], "ruled": "the editor, 2026-11-24"}
+    ]},
+    {"id": "A", "label": "circumflex, breve, stacked", "cells": [
+      {"glyph": "е̂", "ref": "1-176", "line": 10, "x": [2870, 2912], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "у̂́", "ref": "1-176", "line": 18, "x": [1978, 2024], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "ў", "ref": "1-161", "line": 16, "x": [2204, 2254], "ruled": "the editor, 2026-11-24"},
+      {"glyph": "Ӓ̂", "ref": "1-150", "line": 19, "x": [2290, 2360], "ruled": "the editor, 2026-11-24"}
+    ]}
+  ]
+}
