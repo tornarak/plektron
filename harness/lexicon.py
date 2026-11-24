@@ -28,16 +28,16 @@ containing a language would leave every unjudged form unaddressable, in a store
 whose whole point is that Americanist notation is phonetic and a form is
 readable before anyone knows what language it is in.
 
-**The slug is authored, and `handle_key` is only a suggestion.** The obvious
-scheme — name the file after the form's typeable key — is measurably unusable:
-over the corpus's 609 attested forms it produces 23 pairs differing only in case
-(`Aiˊwan`/`aiˊwan` key to `Ai'wan`/`ai'wan`), which a case-insensitive filesystem
-collapses to one file, and 34 keys containing a colon, the portability trap
-`entities.py` says the class-as-directory layout exists to avoid. The key being
-one-to-one does not help: the pair is two keys, and the filesystem is what
-merges them. A human names the file, `check` refuses two names
-that a filesystem might not tell apart, and the key stays what it was built to
-be — a way to say a form out loud without retyping its glyphs.
+**A file is named by its form's address** (`addresses.lexicon_name`), the same
+`<stem>-<hash8>` the card is served at, so nothing is authored and nothing can
+disagree. The obvious scheme — name the file after the form's typeable key — was
+measurably unusable: over the corpus's 609 attested forms it produced 23 pairs
+differing only in case (`Aiˊwan`/`aiˊwan` key to `Ai'wan`/`ai'wan`), which a
+case-insensitive filesystem collapses to one file, and 34 keys containing a
+colon. An address is lowercase and colon-free, and the hash keeps the pair two
+files. `check` refuses a file whose name is not its heading's address. The key
+stays what it was built to be — a way to say a form out loud without retyping
+its glyphs.
 """
 from __future__ import annotations
 
@@ -45,6 +45,7 @@ import re
 import unicodedata
 from pathlib import Path
 
+from . import addresses
 from .layout import shared
 from .marks import handle_key, handle_table
 
@@ -87,23 +88,9 @@ def norm_form(form: str) -> str:
     return unicodedata.normalize("NFD", " ".join(form.split()))
 
 
-def suggest_slug(form: str, root: Path = Path(".")) -> str:
-    """What `lexicon new` prints for a human to accept or override.
-
-    The typeable key, reduced to what a filesystem is safe with. Reduced and not
-    used raw: `handle_key`'s alphabet includes `:` and distinguishes case, and
-    both are exactly what a filename must not depend on.
-    """
-    try:
-        key = handle_key(form, handle_table(root))
-    except ValueError:
-        key = unicodedata.normalize("NFKD", form)
-    slug = re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-")
-    return slug or "form"
-
-
-def path_for(slug: str, root: Path = Path(".")) -> Path:
-    return lex_dir(root) / f"{slug}.md"
+def path_for(form: str, root: Path = Path(".")) -> Path:
+    """Where `form`'s entry lives: its address's last segment, `.md`."""
+    return lex_dir(root) / f"{addresses.lexicon_name(norm_form(form))}.md"
 
 
 def parse(text: str, where: str = "") -> dict:
@@ -209,7 +196,6 @@ def check(root: Path = Path(".")) -> dict:
     errors: list[str] = []
     unkeyable: list[dict] = []
     by_form: dict[str, str] = {}
-    by_lower: dict[str, str] = {}
     store: dict[str, dict] = {}
 
     for p in sorted(d.glob("*.md")) if d.is_dir() else []:
@@ -224,22 +210,20 @@ def check(root: Path = Path(".")) -> dict:
                 f"{p}: form {rec['form']!r} is already the identity of "
                 f"{by_form[rec['form']]}. Two files, one entry")
         by_form[rec["form"]] = str(p)
-        # Case-insensitively, because a case-insensitive filesystem is not a
-        # hypothetical: `Aiˊwan` and `aiˊwan` are two forms of this corpus whose
-        # obvious slugs differ only in case, and there one file would overwrite
-        # the other with nothing to show for it.
-        if p.stem.lower() in by_lower and by_lower[p.stem.lower()] != str(p):
+        # The name is the heading's address and nothing else, so it is derived
+        # and never chosen: lowercase, so no two fold together, and hashed, so
+        # `Aiˊwan` and `aiˊwan` stay two files on any disk.
+        want = addresses.lexicon_name(rec["form"])
+        if p.stem != want:
             errors.append(
-                f"{p}: the slug {p.stem!r} differs from "
-                f"{by_lower[p.stem.lower()]} only in case. A case-insensitive "
-                f"filesystem holds one of these two files, silently")
-        by_lower[p.stem.lower()] = str(p)
+                f"{p}: named {p.stem!r}, but its heading's address is {want!r}. "
+                f"A file is named by its form (`lexicon new` writes it so)")
         try:
             handle_key(rec["form"], handle_table(root))
         except ValueError as e:
-            # Reported, never fatal and never dropped. The form is real and the
-            # entry is fine; what it has not got is a canonical URL, and a
-            # reader is owed that fact rather than left to find it.
+            # Reported, never fatal and never dropped. The form is real, the
+            # entry is fine and it has its address; what it has not got is a
+            # typeable key, so `lexicon lookup` cannot find it by one.
             unkeyable.append({"form": rec["form"], "slug": p.stem,
                               "why": str(e)})
         store[rec["form"]] = rec

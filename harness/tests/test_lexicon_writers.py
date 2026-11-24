@@ -25,9 +25,9 @@ from harness.tests.test_lexicon_store import FORM, entry
 class _NewArgs:
     """`run_new`'s argument object."""
 
-    def __init__(self, root, form, slug="", see="", commit=True):
+    def __init__(self, root, form, see="", commit=True):
         self.root, self.form = root, form
-        self.slug, self.see, self.commit = slug, see, commit
+        self.see, self.commit = see, commit
         self.json = self.toon = self.pager = False
 
 
@@ -55,7 +55,7 @@ def test_a_reported_new_writes_nothing(tmp_path):
     A scaffold is the cheapest thing in the repo to run by accident, and a file
     left behind by a dry run is indistinguishable from one an editor minted."""
     _new(tmp_path, FORM, commit=False)
-    assert not lex.path_for(lex.suggest_slug(FORM), tmp_path).exists()
+    assert not lex.path_for(FORM, tmp_path).exists()
     assert not lex.lex_dir(tmp_path).exists(), "not even the directory"
     assert lex.load(tmp_path) == {}
 
@@ -83,22 +83,25 @@ def test_the_form_is_nfd_in_the_file_and_not_only_in_the_report(tmp_path):
     decomposed = unicodedata.normalize("NFD", "Nordenskiöld")
     assert composed != decomposed, "the fixture must actually differ"
 
-    _new(tmp_path, composed, slug="nordenskiold")
-    text = lex.path_for("nordenskiold", tmp_path).read_text(encoding="utf-8")
+    _new(tmp_path, composed)
+    # One name whichever spelling arrives: the address is over NFD.
+    assert lex.path_for(composed, tmp_path) == lex.path_for(decomposed, tmp_path)
+    text = lex.path_for(decomposed, tmp_path).read_text(encoding="utf-8")
     assert decomposed in text
     assert composed not in text
     assert decomposed in lex.load(tmp_path)
 
 
-def test_a_slug_is_suggested_from_the_key_and_the_flag_overrides_it(tmp_path):
-    """The default is `suggest_slug`, not the handle key itself: the key keeps
-    case and emits colons, and both are what a filename must not depend on. The
-    flag exists because the suggestion collides — 23 pairs over the corpus differ
-    only in case — so an author must be able to name the file."""
-    _new(tmp_path, FORM)
-    assert lex.path_for(lex.suggest_slug(FORM), tmp_path).exists()
-    _new(tmp_path, "Aiˊwan", slug="aiwan-upper")
-    assert lex.path_for("aiwan-upper", tmp_path).exists()
+def test_new_names_the_file_by_its_address_and_nobody_chooses_it(tmp_path):
+    """The key keeps case and emits colons, and the 23 pairs differing only in
+    case are why an author once had to be able to name a file. An address cannot
+    collide that way, so there is nothing left to choose, and what `check`
+    requires is exactly what `new` writes."""
+    for form in (FORM, "Aiˊwan", "aiˊwan"):
+        assert _new(tmp_path, form) == 0
+        assert lex.path_for(form, tmp_path).exists()
+    assert len(list(lex.lex_dir(tmp_path).glob("*.md"))) == 3
+    assert lex.check(tmp_path)["ok"]
 
 
 def test_an_empty_form_is_refused(tmp_path):
@@ -121,8 +124,8 @@ def test_a_see_cannot_forge_a_second_field(tmp_path):
     never actually fires — see the note on the next test. It is worth pinning
     from the other side: the reason nothing gets through is the normalization,
     and if that ever stopped collapsing newlines this would break loudly."""
-    _new(tmp_path, FORM, slug="k", see="Aiˊwan\n- status: ratified")
-    text = lex.path_for("k", tmp_path).read_text(encoding="utf-8")
+    _new(tmp_path, FORM, see="Aiˊwan\n- status: ratified")
+    text = lex.path_for(FORM, tmp_path).read_text(encoding="utf-8")
     assert [ln for ln in text.splitlines() if ln.startswith("- status:")] \
         == ["- status: proposed"], "the injection is not on a line of its own"
     rec = lex.parse(text)
@@ -137,8 +140,8 @@ def test_a_dangling_see_is_written_and_left_to_the_gate(tmp_path):
     entry may be minted next) and the gate is what refuses a store where it never
     arrived. Recorded here because the alternative reading — that `new` validates
     the pointer — would leave a reviewer trusting a check that is not run."""
-    _new(tmp_path, FORM, slug="k", see="Nobody")
-    assert lex.path_for("k", tmp_path).exists()
+    _new(tmp_path, FORM, see="Nobody")
+    assert lex.path_for(FORM, tmp_path).exists()
     got = lex.check(tmp_path)
     assert not got["ok"]
     assert any("resolves to no entry" in e for e in got["errors"])
@@ -154,9 +157,9 @@ def test_nothing_is_written_when_the_scaffold_would_not_parse(tmp_path, monkeypa
         raise lex.Malformed(f"{where}: injected")
 
     monkeypatch.setattr(lex, "parse", refuse)
-    p = lex.path_for("k", tmp_path)
+    p = lex.path_for(FORM, tmp_path)
     with pytest.raises(lex.Malformed, match="injected"):
-        _new(tmp_path, FORM, slug="k")
+        _new(tmp_path, FORM)
     assert not p.exists()
 
 
@@ -181,7 +184,7 @@ def test_scaffold_then_ratify_round_trips(tmp_path):
     """Both writers over one file, in the order a real entry sees them, ending at
     the gate — the only assertion that says the two verbs agree about the file
     format they share."""
-    _new(tmp_path, FORM, slug="k", see="")
+    _new(tmp_path, FORM, see="")
     assert _ratify(tmp_path, [FORM]) == 0
     assert lex.load(tmp_path)[lex.norm_form(FORM)]["status"] == "ratified"
     assert lex.check(tmp_path)["ok"]
@@ -192,7 +195,7 @@ def test_ratify_resolves_a_composed_form_on_the_command_line(tmp_path):
     """`_resolve_forms` normalizes what was typed, so a form pasted out of a
     terminal that composed it still names its entry. Without this the verb would
     report "no such entry" for a form plainly visible in the store."""
-    entry(tmp_path, unicodedata.normalize("NFD", "Nordenskiöld"), slug="n")
+    entry(tmp_path, unicodedata.normalize("NFD", "Nordenskiöld"))
     _ratify(tmp_path, [unicodedata.normalize("NFC", "Nordenskiöld")])
     assert lex.load(tmp_path)[unicodedata.normalize("NFD", "Nordenskiöld")][
         "status"] == "ratified"
@@ -201,22 +204,22 @@ def test_ratify_resolves_a_composed_form_on_the_command_line(tmp_path):
 def test_an_unknown_form_is_refused_before_any_of_the_batch_is_written(tmp_path):
     """Refused up front, so a batch is all-or-nothing: a typo in the third form
     must not leave the first two ratified and the run reported as failed."""
-    entry(tmp_path, FORM, slug="k")
-    before = lex.path_for("k", tmp_path).read_text(encoding="utf-8")
+    entry(tmp_path, FORM)
+    before = lex.path_for(FORM, tmp_path).read_text(encoding="utf-8")
     with pytest.raises(ValueError, match="no such lexicon entry"):
         _ratify(tmp_path, [FORM, "Nobody"])
-    assert lex.path_for("k", tmp_path).read_text(encoding="utf-8") == before
+    assert lex.path_for(FORM, tmp_path).read_text(encoding="utf-8") == before
 
 
 # --- not minting over something that exists -----------------------------------
 
 def test_an_existing_file_is_never_overwritten(tmp_path):
     """The store is tracked and an entry is an editor's note nothing can rebuild.
-    `new` reports the collision and exits 1 rather than writing through it, and
-    the slug is authored precisely because collisions are expected."""
-    p = entry(tmp_path, FORM, slug="k", note="a note nobody can regenerate")
+    `new` on a form that already has one reports it and exits 1 rather than
+    writing a fresh scaffold over the note."""
+    p = entry(tmp_path, FORM, note="a note nobody can regenerate")
     before = p.read_text(encoding="utf-8")
-    assert _new(tmp_path, "Something Else", slug="k") == 1
+    assert _new(tmp_path, FORM) == 1
     assert p.read_text(encoding="utf-8") == before
 
 
@@ -229,7 +232,7 @@ def test_ratifying_a_ratified_entry_is_a_no_op_row_and_not_a_rewrite(tmp_path):
     the same status would still be this verb writing over an editor's file on a
     run that had nothing to do, and `run_ratify`'s replacement would find no
     `- status: proposed` line and raise."""
-    p = entry(tmp_path, FORM, slug="k", status="ratified")
+    p = entry(tmp_path, FORM, status="ratified")
     before = p.read_text(encoding="utf-8")
     mtime = p.stat().st_mtime_ns
     assert _ratify(tmp_path, [FORM]) == 0
@@ -244,7 +247,7 @@ def test_ratify_changes_the_field_and_not_a_note_that_quotes_it(tmp_path):
     count of 1 is load-bearing: it must land on the field, which the template
     puts above the note, and leave the prose exactly as keyed."""
     quoted = "the card read `- status: proposed` until 1904"
-    p = entry(tmp_path, FORM, slug="k", note=quoted)
+    p = entry(tmp_path, FORM, note=quoted)
     _ratify(tmp_path, [FORM])
     text = p.read_text(encoding="utf-8")
     assert "- status: ratified\n" in text

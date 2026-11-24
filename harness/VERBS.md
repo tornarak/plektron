@@ -1364,22 +1364,21 @@ would go stale in the direction that hides it — the entry would still read as 
 entry.
 
 ### lexicon new FORM
-**Does** scaffolds an entry at `status: proposed`. The file name is a slug you choose; the default is `handle_key` reduced to `[a-z0-9-]`.
-**Reads** `edition/lexicon/`. **Writes** `edition/lexicon/<slug>.md`, with `--commit`.
+**Does** scaffolds an entry at `status: proposed`, named by the form's address (`addresses.lexicon_name`): the same `<stem>-<hash8>` its card is served at.
+**Reads** `edition/lexicon/`. **Writes** `edition/lexicon/<stem>-<hash8>.md`, with `--commit`.
 **Exit** 0, or 1 if the file exists.
-**Note** the slug is **not** the key. Over the corpus's 609 attested forms `handle_key` yields 23 pairs differing only in case (`Aiˊwan`/`aiˊwan` → `Ai'wan`/`ai'wan`), two keys that a case-insensitive filesystem collapses to one file, and 34 keys containing `:`. A human names the file; `check` refuses two names a filesystem might not tell apart.
+**Note** the name is **not** the key, and nobody chooses it. Over the corpus's 609 attested forms `handle_key` yields 23 pairs differing only in case (`Aiˊwan`/`aiˊwan` → `Ai'wan`/`ai'wan`), two keys that a case-insensitive filesystem collapses to one file, and 34 keys containing `:`. An address is lowercase and colon-free, and its hash keeps such a pair two files on any disk.
 **Note** `--see` is a pointer and never a claim that two forms are one word. The book sets `Čeˊwɪn` and `Čeˊwin`, and `config/marks_exempt.json` rules that ambiguity real; nothing in this store overrides that ruling.
 ```
---slug SLUG      the file name, without `.md` [the reduced key]
 --see FORM       another form in the store this one points at
 --commit         write it
 --root --json --toon --pager
 ```
 
 ### lexicon check
-**Does** the store gate: every file parses, every identity is unique, no two slugs differ only in case, every `see:` resolves.
+**Does** the store gate: every file parses, every identity is unique, every file is named by its heading's address, every `see:` resolves.
 **Reads** `edition/lexicon/`. **Writes** — **Exit** 1 on any defect.
-**Note** a form `handle_key` cannot spell is **reported, never fatal**. Three of the corpus's 609 carry a character outside the inventory (`Kereˊt-kun’s`, `□ña`). The entry is fine; what it has not got is a canonical URL, and a reader is owed that fact rather than left to discover it.
+**Note** a form `handle_key` cannot spell is **reported, never fatal**. Three of the corpus's 609 carry a character outside the inventory (`Kereˊt-kun’s`, `□ña`). The entry is fine and has its address; what it has not got is a typeable key, so `lexicon lookup` cannot reach it by one.
 ```
 --root --json --toon --pager
 ```
@@ -1393,7 +1392,7 @@ entry.
 
 ### lexicon ratify FORM...
 **Does** `proposed` → `ratified`.
-**Reads** `edition/lexicon/`. **Writes** `edition/lexicon/<slug>.md`, with `--commit`. **Exit** 0.
+**Reads** `edition/lexicon/`. **Writes** `edition/lexicon/<stem>-<hash8>.md`, with `--commit`. **Exit** 0.
 **Note** unlike `entity ratify` this licenses no rule — nothing links a form because its note was ratified. It says the note has been read against the pages the form occurs on.
 ```
 --commit         write the change

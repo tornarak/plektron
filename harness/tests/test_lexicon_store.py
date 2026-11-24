@@ -7,8 +7,8 @@ derived on every load and a copy would go stale in the direction that hides it.
 The rest is the filename problem. Naming a file after the form's typeable key is
 the obvious scheme and it is measurably unusable — over the corpus's 609
 attested forms it yields 23 pairs differing only in case, which are two keys and
-one file on a case-insensitive filesystem. So the slug is authored and the gate
-is about the filesystem, not about the key.
+one file on a case-insensitive filesystem. So a file is named by its form's
+address, lowercase and hashed, and the gate refuses any other name.
 """
 from __future__ import annotations
 
@@ -21,9 +21,11 @@ from harness import lexicon as lex
 FORM = "Kuluˊči"
 
 
-def entry(root: Path, form: str, *, slug: str = "", status: str = "proposed",
+def entry(root: Path, form: str, *, name: str = "", status: str = "proposed",
           see: str = "", note: str = "a note") -> Path:
-    p = lex.lex_dir(root) / f"{slug or lex.suggest_slug(form)}.md"
+    """One entry, at the name `lexicon new` gives it — or at `name`, which is
+    only ever a test of a file the gate must refuse."""
+    p = lex.lex_dir(root) / f"{name}.md" if name else lex.path_for(form, root)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(f"# {form}\n\n- status: {status}\n"
                  + (f"- see: {see}\n" if see else "")
@@ -60,20 +62,25 @@ def test_a_form_that_is_not_nfd_is_normalized_rather_than_refused(tmp_path):
 
 # --- the filesystem, which is the part that bites -----------------------------
 
-def test_two_slugs_differing_only_in_case_are_refused(tmp_path):
-    """`Aiˊwan` and `aiˊwan` are both this corpus's, and both key to `ai'wan`.
-    On a case-insensitive filesystem one file holds them and the other is gone
-    with nothing to show for it."""
-    entry(tmp_path, "Aiˊwan", slug="Aiwan")
-    entry(tmp_path, "aiˊwan", slug="aiwan")
+def test_forms_differing_only_in_case_are_two_lowercase_files(tmp_path):
+    """`Aiˊwan` and `aiˊwan` are both this corpus's, and both key to `ai'wan`:
+    named by the key, a case-insensitive filesystem held one of them. Named by
+    the address, they share a lowercase stem and differ in the hash."""
+    a, b = entry(tmp_path, "Aiˊwan"), entry(tmp_path, "aiˊwan")
+    assert a != b and a.name == a.name.lower() and b.name == b.name.lower()
+    assert lex.check(tmp_path)["ok"]
+
+
+def test_a_file_not_named_by_its_address_is_refused(tmp_path):
+    entry(tmp_path, FORM, name="kulu-c-i")
     got = lex.check(tmp_path)
     assert not got["ok"]
-    assert any("only in case" in e for e in got["errors"])
+    assert any("its heading's address is" in e for e in got["errors"])
 
 
 def test_two_files_claiming_one_form_are_refused(tmp_path):
-    entry(tmp_path, FORM, slug="one")
-    entry(tmp_path, FORM, slug="two")
+    entry(tmp_path, FORM)
+    entry(tmp_path, FORM, name="two")
     got = lex.check(tmp_path)
     assert not got["ok"]
     assert any("already the identity" in e for e in got["errors"])
@@ -83,18 +90,20 @@ def test_an_unkeyable_form_is_reported_and_never_fatal(tmp_path):
     """`Kereˊt-kun’s` carries U+2019, which is outside the inventory, so it has
     no canonical URL. The entry is not wrong for that — but a reader is owed the
     fact rather than left to find it when the link does not resolve."""
-    entry(tmp_path, "Kereˊt-kun’s", slug="keretkuns")
+    entry(tmp_path, "Kereˊt-kun’s")
     got = lex.check(tmp_path)
     assert got["ok"]
     assert [u["form"] for u in got["unkeyable"]] == [
         lex.norm_form("Kereˊt-kun’s")]
 
 
-def test_the_suggested_slug_is_a_reduction_and_not_the_key(tmp_path):
+def test_the_file_name_is_the_address_and_not_the_key(tmp_path):
     """`handle_key` keeps case and emits `:` — both are exactly what a filename
-    must not depend on."""
-    assert lex.suggest_slug(FORM) == "kulu-c-i"
-    assert ":" not in lex.suggest_slug("Telqäˊp")
+    must not depend on. The address is neither, and it is the card's own."""
+    from harness import addresses
+    assert lex.path_for(FORM, tmp_path).stem == addresses.lexicon_name(lex.norm_form(FORM))
+    assert lex.path_for(FORM, tmp_path).stem.startswith("kuluci-")
+    assert ":" not in lex.path_for("Telqäˊp", tmp_path).name
 
 
 # --- the fields ---------------------------------------------------------------
@@ -121,8 +130,8 @@ def test_a_resolving_see_is_not(tmp_path):
     """A pointer, and deliberately not a claim that the two are one word: the
     book sets `Čeˊwɪn` and `Čeˊwin`, and `config/marks_exempt.json` rules that
     ambiguity real. Nothing in this store overrides a ruling."""
-    entry(tmp_path, "Čeˊwɪn", slug="cewin-1", see="Čeˊwin")
-    entry(tmp_path, "Čeˊwin", slug="cewin-2")
+    entry(tmp_path, "Čeˊwɪn", see="Čeˊwin")
+    entry(tmp_path, "Čeˊwin")
     assert lex.check(tmp_path)["ok"]
 
 

@@ -433,17 +433,17 @@ behind a legible stem, both functions of the form alone, so `tei_html` can write
 one into a render cached on the page's bytes. The scripts and the crawler read
 addresses off the page and never build one from an id.
 
-**`lexicon.py`** — the edition lexicon, `lexicon/<slug>.md`, on `entities.py`'s
+**`lexicon.py`** — the edition lexicon, `lexicon/<stem>-<hash8>.md`, on `entities.py`'s
 pattern and **deliberately thin**: an entry holds an editor's note and nothing
 else, because the pronunciation, the attesting pages and the printed glosses are
 all derived on every load and a copy of one would go stale while still reading as
 an entry. The identity is the **exact surface form**, NFD, carrying no language —
 a form only becomes `ckt` when a collator judges it, and an id holding one would
-leave every unjudged form unaddressable. The slug is authored, not the form's
-`handle_key`: over the corpus's 609 forms that key yields 23 pairs differing only
-in case and 34 containing a colon: two keys apiece, one file apiece on a
-case-insensitive filesystem. `check` refuses two slugs such a filesystem could not
-tell apart.
+leave every unjudged form unaddressable. A file is named by its form's address
+(`addresses.lexicon_name`), not by the form's `handle_key`: over the corpus's 609
+forms that key yields 23 pairs differing only in case and 34 containing a colon,
+two keys apiece and one file apiece on a case-insensitive filesystem. The address
+is lowercase and hashed, so `new` derives the name and `check` refuses any other.
 
 **`tei_html.py`** — committed TEI to HTML, for the reading view. The apparatus is
 rendered rather than tidied away: an unratified rank is marked and an editorial
