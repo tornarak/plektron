@@ -39,8 +39,11 @@ the last look a Russian line gets. Per page:
   `doubt`**. A key typed over a letter the reader doubted is a contradiction:
   the contract forbids a key where the scan leaves the form open. Read that
   letter yourself and key what the print sets. 1-220 l4 reached the editor as
-  the key `Кэ́lє` with a doubt on its vowel; the print has `Кє́lє`.
-- **A lone mark is a speck until its shape and seat match the face's accent.**
+  the key `Кэ́lє` with a doubt on its vowel; the print has `Кє́lє`. Read each
+  against the glyph key under the sheet (`ocr key`; at 4× name the set,
+  `--key q` or `--key Q`), which is the face's print, not a description of it.
+- **A lone mark is a speck until its shape and seat match the face's accent**,
+  which is the key's set `a` under every 2× sheet.
   An acute here is a tapered slant centred over the letter it marks; a grave
   mirrors it. That letter may be a consonant (`н̀` in `Та́н̀ӈен`, `р̌` in
   `ја́нр̌а-ка́lат`), so the seat is any letter, not only a vowel. A mark

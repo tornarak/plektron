@@ -72,6 +72,14 @@ finish.
    Russian word whose sense does not hold. Name points (`N@60`), not ranges;
    `@0` and `@100` are the line's head and tail. 4× (`--zoom 4`) is for one mark
    on one word, after 2× left it open.
+   - **Every 2× sheet ends with the glyph key**: this face's own print of `ӄ ђ к`
+     (and a `к` whose curl stands apart), `т ł l`, and the acute, grave and
+     `ӓ̂`, each cut from a line the editor ratified. Read a letter of those sets
+     against its cell, not against the words used for it below; a mark is an
+     accent when it has the key's shape and seat, and a speck otherwise. At 4×
+     the key is not attached unless you name its set, `--key q`; the call lists
+     the others (capitals, `н п ӈ и`, `ð ѵ һ`, `І l`, the circumflex and breve). The prose rules and the ending priors below still say what the
+     letter is when the ink is broken; the key is the intact print.
    - **The running head, folio and signature cannot be zoomed** (the verb refuses
      apparatus). Read them off `uv run harness ocr numbered REF`.
 4. **`uv run harness lexicon lookup --for REF Q …` again, once, with every

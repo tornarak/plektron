@@ -3270,7 +3270,8 @@ def _sheet_producer(step: str, label: str, inputs: dict) -> provenance.Producer:
 
 def compose_sheets(items, out_dir: Path, per_sheet: int = 10, prefix: str = "sheet",
                    sheet_w: int = SHEET_W, max_h: int | None = None,
-                   name_for=None, producer: provenance.Producer | None = None):
+                   name_for=None, producer: provenance.Producer | None = None,
+                   footer=None):
     """Tile (label, image) pairs into indexed composite sheets.
 
     Each strip gets its index drawn in the left margin and a rule beneath it, so
@@ -3285,6 +3286,10 @@ def compose_sheets(items, out_dir: Path, per_sheet: int = 10, prefix: str = "she
     which sizes the sheet to the widest crop for exactly that reason.
 
     `max_h` caps a sheet's height as well as its strip count; see `_chunk_sheets`.
+
+    `footer`, an image as wide as the sheet, is pasted under the strips of every
+    sheet and paid for out of `max_h`, so a sheet never grows past the budget the
+    caller set: `ocr zoom` hangs the glyph key there (`glyph_key.footer`).
 
     **`producer` is the caller's, because only the caller knows what was cut.**
     This function tiles labelled pictures and has no idea whether they are caption
@@ -3312,7 +3317,9 @@ def compose_sheets(items, out_dir: Path, per_sheet: int = 10, prefix: str = "she
         font = ImageFont.load_default()
 
     sheets, index, used = [], [], {}
-    for chunk in _chunk_sheets(items, per_sheet, max_h):
+    foot_h = footer.height if footer is not None else 0
+    budget = None if max_h is None else max(1, max_h - foot_h)
+    for chunk in _chunk_sheets(items, per_sheet, budget):
         scaled = []
         for label, im in chunk:
             avail = sheet_w - LABEL_W - 20
@@ -3320,7 +3327,7 @@ def compose_sheets(items, out_dir: Path, per_sheet: int = 10, prefix: str = "she
                 h = max(1, round(im.height * avail / im.width))
                 im = im.resize((avail, h), Image.Resampling.LANCZOS)
             scaled.append((label, im))
-        height = sum(im.height + GUTTER for _, im in scaled) + GUTTER
+        height = sum(im.height + GUTTER for _, im in scaled) + GUTTER + foot_h
         sheet = Image.new("L", (sheet_w, height), 255)
         draw = ImageDraw.Draw(sheet)
         y = GUTTER
@@ -3329,6 +3336,8 @@ def compose_sheets(items, out_dir: Path, per_sheet: int = 10, prefix: str = "she
             draw.text((10, y + 4), label.split(":")[0], fill=0, font=font)
             y += im.height + GUTTER
             draw.line([(0, y - GUTTER // 2), (sheet_w, y - GUTTER // 2)], fill=180, width=1)
+        if footer is not None:
+            sheet.paste(footer.convert("L"), (0, y))
         if name_for is None:
             stem = f"{prefix}-{len(sheets) + 1:03d}"
         else:
