@@ -40,6 +40,13 @@ the last look a Russian line gets. Per page:
   the contract forbids a key where the scan leaves the form open. Read that
   letter yourself and key what the print sets. 1-220 l4 reached the editor as
   the key `Кэ́lє` with a doubt on its vowel; the print has `Кє́lє`.
+- **A lone mark is a speck until its shape and seat match the face's accent.**
+  An acute here is a tapered slant centred over its vowel; a grave mirrors it.
+  A mark off-centre, round, or between letters is not keyed on the
+  coordinator's 2× alone: key without it and say what was seen in the note.
+  The editor ruled specks on both such marks in the 2026-11-24 batches: 1-066
+  l21 «припекѣ», which the coordinator keyed as an acute, and 1-082 l21 `таӈ`,
+  whose dot a reader keyed and the coordinator let stand.
 - The same name across the batch's pages is spelled one way, or the difference
   is in a `doubt`. Readers in one batch do not see each other's forms, so this is
   the only place two spellings meet before the editor's queue.
