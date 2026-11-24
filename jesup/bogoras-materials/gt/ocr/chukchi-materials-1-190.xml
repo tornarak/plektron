@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>chukchi-materials-1-190.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_harness-ocr-import">
+      <processingStepDescription>text layer of the source PDF, harness ocr import</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: model; step: harness ocr import; label: text layer of the source PDF; version: pymupdf 1.28.2; model: pdfs/bogoras-1900-chukchee-materials.pdf; sha256: a8e4f046eb19336b0fe1e72b3215701a76da30de62a68481646223855374e32d; in.engine: the OCR that made the text layer; in.copy: master; in.pdf_page: 190; in.text_layer_producer: Google Books PDF Converter (rel 3 12/12/14); in.row_overlap: 0.5; in.align: drift 8.1 px at y=0, -1.94 px per 1000 px, 30 rows, median residual 2.8 px, less a 25 px baseline drop; in.folds: Ä&gt;Ӓ Ď&gt;Ð ä&gt;ӓ ď&gt;ð Қ&gt;Ӄ қ&gt;ӄ Ң&gt;Ӈ ң&gt;ӈ Ӏ&gt;l ӏ&gt;l Ә&gt;Э ә&gt;э</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Layout>
+    <Page WIDTH="4832" HEIGHT="7008" PHYSICAL_IMG_NR="0" ID="page_0">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4832" HEIGHT="7008">
+        <TextBlock ID="text_1-190" HPOS="1161" VPOS="582" WIDTH="2998" HEIGHT="4210">
+          <TextLine ID="mz_1-190_l1" HPOS="1170" VPOS="582" WIDTH="2984" HEIGHT="108" BASELINE="1170 684 4154 684">
+            <Shape>
+              <Polygon POINTS="1170 582 4154 582 4154 690 1170 690"/>
+            </Shape>
+            <String CONTENT="134 Г. БОГОРАЗЪ, I,33." HPOS="1170" VPOS="582" WIDTH="2984" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l2" HPOS="2316" VPOS="629" WIDTH="55" HEIGHT="62" BASELINE="2316 690 2371 690">
+            <Shape>
+              <Polygon POINTS="2316 629 2371 629 2371 691 2316 691"/>
+            </Shape>
+            <String CONTENT="В." HPOS="2316" VPOS="629" WIDTH="55" HEIGHT="62"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l3" HPOS="2228" VPOS="1137" WIDTH="881" HEIGHT="127" BASELINE="2228 1262 3109 1262">
+            <Shape>
+              <Polygon POINTS="2228 1137 3109 1137 3109 1264 2228 1264"/>
+            </Shape>
+            <String CONTENT="Примѣчанія къ № 33." HPOS="2228" VPOS="1137" WIDTH="881" HEIGHT="127"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l4" HPOS="1395" VPOS="1428" WIDTH="2763" HEIGHT="104" BASELINE="1395 1531 4158 1531">
+            <Shape>
+              <Polygon POINTS="1395 1428 4158 1428 4158 1532 1395 1532"/>
+            </Shape>
+            <String CONTENT="1 (стр. 1). Этотъ заговоръ со своей символикой совершенно типиченъ для" HPOS="1395" VPOS="1428" WIDTH="2763" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l5" HPOS="1177" VPOS="1545" WIDTH="2982" HEIGHT="98" BASELINE="1177 1642 4159 1642">
+            <Shape>
+              <Polygon POINTS="1177 1545 4159 1545 4159 1643 1177 1643"/>
+            </Shape>
+            <String CONTENT="всѣхъ чукотскихъ заговоровъ, въ особенности же для лечебныхъ. Заклинатель при" HPOS="1177" VPOS="1545" WIDTH="2982" HEIGHT="98"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l6" HPOS="1178" VPOS="1659" WIDTH="2980" HEIGHT="89" BASELINE="1178 1747 4158 1747">
+            <Shape>
+              <Polygon POINTS="1178 1659 4158 1659 4158 1748 1178 1748"/>
+            </Shape>
+            <String CONTENT="помощи камешковъ, былинокъ и т. п. мелочей разыгриваетъ въ драматической формѣ" HPOS="1178" VPOS="1659" WIDTH="2980" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l7" HPOS="1175" VPOS="1762" WIDTH="2981" HEIGHT="89" BASELINE="1175 1851 4156 1851">
+            <Shape>
+              <Polygon POINTS="1175 1762 4156 1762 4156 1851 1175 1851"/>
+            </Shape>
+            <String CONTENT="сцену предполагающагося воздѣйствія и считаетъ, какъ будто она дѣйствительно" HPOS="1175" VPOS="1762" WIDTH="2981" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l8" HPOS="1175" VPOS="1872" WIDTH="2980" HEIGHT="87" BASELINE="1175 1959 4155 1959">
+            <Shape>
+              <Polygon POINTS="1175 1872 4155 1872 4155 1959 1175 1959"/>
+            </Shape>
+            <String CONTENT="имѣла мѣсто. Нужно сказать, что помимо заговоровъ у чукочъ не существуетъ ни-" HPOS="1175" VPOS="1872" WIDTH="2980" HEIGHT="87"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l9" HPOS="1176" VPOS="1983" WIDTH="2980" HEIGHT="84" BASELINE="1176 2066 4156 2066">
+            <Shape>
+              <Polygon POINTS="1176 1983 4156 1983 4156 2067 1176 2067"/>
+            </Shape>
+            <String CONTENT="какихъ цѣлебныхъ средствъ и что въ этомъ они далеко уступаютъ напр. русскимъ" HPOS="1176" VPOS="1983" WIDTH="2980" HEIGHT="84"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l10" HPOS="1170" VPOS="2088" WIDTH="2982" HEIGHT="86" BASELINE="1170 2174 4152 2174">
+            <Shape>
+              <Polygon POINTS="1170 2088 4152 2088 4152 2174 1170 2174"/>
+            </Shape>
+            <String CONTENT="порѣчанамъ, которые умѣютъ примѣнять въ подходящихъ случаяхъ различныя травы" HPOS="1170" VPOS="2088" WIDTH="2982" HEIGHT="86"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l11" HPOS="1173" VPOS="2208" WIDTH="351" HEIGHT="70" BASELINE="1173 2277 1524 2277">
+            <Shape>
+              <Polygon POINTS="1173 2208 1524 2208 1524 2278 1173 2278"/>
+            </Shape>
+            <String CONTENT="и коренья." HPOS="1173" VPOS="2208" WIDTH="351" HEIGHT="70"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l12" HPOS="1388" VPOS="2319" WIDTH="2762" HEIGHT="111" BASELINE="1388 2429 4150 2429">
+            <Shape>
+              <Polygon POINTS="1388 2319 4150 2319 4150 2430 1388 2430"/>
+            </Shape>
+            <String CONTENT="2 (стр. 4). ва́єӈӄач ӄӓну́р јє́јекык рыма́ђты «по эту сторону какъ-бы" HPOS="1388" VPOS="2319" WIDTH="2762" HEIGHT="111"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l13" HPOS="1175" VPOS="2436" WIDTH="2980" HEIGHT="94" BASELINE="1175 2529 4155 2529">
+            <Shape>
+              <Polygon POINTS="1175 2436 4155 2436 4155 2530 1175 2530"/>
+            </Shape>
+            <String CONTENT="неба дальше». Въ этихъ словахъ заключается несомнѣнное противорѣчіе, такъ какъ" HPOS="1175" VPOS="2436" WIDTH="2980" HEIGHT="94"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l14" HPOS="1170" VPOS="2525" WIDTH="2983" HEIGHT="103" BASELINE="1170 2627 4153 2627">
+            <Shape>
+              <Polygon POINTS="1170 2525 4153 2525 4153 2628 1170 2628"/>
+            </Shape>
+            <String CONTENT="ва́єӈӄач означаетъ нахожденіе ближе чего нибудь, а рыма́ђты — дальше чего" HPOS="1170" VPOS="2525" WIDTH="2983" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l15" HPOS="1172" VPOS="2658" WIDTH="2981" HEIGHT="87" BASELINE="1172 2744 4153 2744">
+            <Shape>
+              <Polygon POINTS="1172 2658 4153 2658 4153 2745 1172 2745"/>
+            </Shape>
+            <String CONTENT="нибудь; объясняется это неопредѣленностью представленія о томъ, гдѣ собственно" HPOS="1172" VPOS="2658" WIDTH="2981" HEIGHT="87"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l16" HPOS="1172" VPOS="2766" WIDTH="2980" HEIGHT="89" BASELINE="1172 2854 4152 2854">
+            <Shape>
+              <Polygon POINTS="1172 2766 4152 2766 4152 2855 1172 2855"/>
+            </Shape>
+            <String CONTENT="нужно искать старушекъ исцѣлительницъ по сю сторону или по ту сторону небес-" HPOS="1172" VPOS="2766" WIDTH="2980" HEIGHT="89"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l17" HPOS="1173" VPOS="2864" WIDTH="2980" HEIGHT="106" BASELINE="1173 2969 4153 2969">
+            <Shape>
+              <Polygon POINTS="1173 2864 4153 2864 4153 2970 1173 2970"/>
+            </Shape>
+            <String CONTENT="наго предѣла; по јє́јекыђ рыма́ђты есть обыкновенный терминъ для обозначенія" HPOS="1173" VPOS="2864" WIDTH="2980" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l18" HPOS="1172" VPOS="2981" WIDTH="2977" HEIGHT="82" BASELINE="1172 3063 4149 3063">
+            <Shape>
+              <Polygon POINTS="1172 2981 4149 2981 4149 3063 1172 3063"/>
+            </Shape>
+            <String CONTENT="области заклинаній и шаманскаго исканія, такъ какъ для того, чтобы найти источники" HPOS="1172" VPOS="2981" WIDTH="2977" HEIGHT="82"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l19" HPOS="1170" VPOS="3091" WIDTH="2257" HEIGHT="84" BASELINE="1170 3174 3427 3174">
+            <Shape>
+              <Polygon POINTS="1170 3091 3427 3091 3427 3175 1170 3175"/>
+            </Shape>
+            <String CONTENT="сверхъестественнаго нужно выйти за предѣлы нашей вселенной." HPOS="1170" VPOS="3091" WIDTH="2257" HEIGHT="84"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l20" HPOS="1380" VPOS="3208" WIDTH="2766" HEIGHT="114" BASELINE="1380 3322 4146 3322">
+            <Shape>
+              <Polygon POINTS="1380 3208 4146 3208 4146 3322 1380 3322"/>
+            </Shape>
+            <String CONTENT="3 (стр. 8). Къ сожалѣнію я не могъ узнать никакихъ дальнѣйшихъ подроб-" HPOS="1380" VPOS="3208" WIDTH="2766" HEIGHT="114"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l21" HPOS="1165" VPOS="3330" WIDTH="2985" HEIGHT="101" BASELINE="1165 3431 4150 3431">
+            <Shape>
+              <Polygon POINTS="1165 3330 4150 3330 4150 3431 1165 3431"/>
+            </Shape>
+            <String CONTENT="ностей о двухъ старушкахъ заговоровъ Ку́чӓ-ӈэ́ўт и Ра́ўчһа-ӈа́ўт или Ра́ўчһа" HPOS="1165" VPOS="3330" WIDTH="2985" HEIGHT="101"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l22" HPOS="1163" VPOS="3442" WIDTH="2985" HEIGHT="95" BASELINE="1163 3537 4148 3537">
+            <Shape>
+              <Polygon POINTS="1163 3442 4148 3442 4148 3537 1163 3537"/>
+            </Shape>
+            <String CONTENT="ӈа́wӄај. Маленькія очень дряхлыя старушки вообще являются у чукочъ владѣлицами" HPOS="1163" VPOS="3442" WIDTH="2985" HEIGHT="95"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l23" HPOS="1165" VPOS="3554" WIDTH="2988" HEIGHT="97" BASELINE="1165 3651 4153 3651">
+            <Shape>
+              <Polygon POINTS="1165 3554 4153 3554 4153 3651 1165 3651"/>
+            </Shape>
+            <String CONTENT="всякихъ волшебствъ, такова напр. у́јwэl-ынпыӈэ́wӄӓј «старушка съ чарами», которая" HPOS="1165" VPOS="3554" WIDTH="2988" HEIGHT="97"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l24" HPOS="1162" VPOS="3662" WIDTH="2983" HEIGHT="94" BASELINE="1162 3755 4145 3755">
+            <Shape>
+              <Polygon POINTS="1162 3662 4145 3662 4145 3756 1162 3756"/>
+            </Shape>
+            <String CONTENT="встрѣчается въ иныхъ сказкахъ (см. Отдѣлъ II). Это злая волшебница; въ противо-" HPOS="1162" VPOS="3662" WIDTH="2983" HEIGHT="94"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l25" HPOS="1161" VPOS="3764" WIDTH="2983" HEIGHT="103" BASELINE="1161 3867 4144 3867">
+            <Shape>
+              <Polygon POINTS="1161 3764 4144 3764 4144 3867 1161 3867"/>
+            </Shape>
+            <String CONTENT="положность ей Ра́ўчһа-ӈа́wӄај е́wђан-ынпыӈа́wӄај «старушка съ заговорами»," HPOS="1161" VPOS="3764" WIDTH="2983" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l26" HPOS="1165" VPOS="3849" WIDTH="2179" HEIGHT="117" BASELINE="1165 3966 3344 3966">
+            <Shape>
+              <Polygon POINTS="1165 3849 3344 3849 3344 3966 1165 3966"/>
+            </Shape>
+            <String CONTENT="по преимуществу добрая волшебница (сравн. № 4, прим. III)." HPOS="1165" VPOS="3849" WIDTH="2179" HEIGHT="117"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l27" HPOS="1378" VPOS="4005" WIDTH="2456" HEIGHT="105" BASELINE="1378 4110 3834 4110">
+            <Shape>
+              <Polygon POINTS="1378 4005 3834 4005 3834 4110 1378 4110"/>
+            </Shape>
+            <String CONTENT="4 (стр. 19). ӈа́ўl спеціальное слово обращенія между женщинами." HPOS="1378" VPOS="4005" WIDTH="2456" HEIGHT="105"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l28" HPOS="1380" VPOS="4153" WIDTH="2773" HEIGHT="107" BASELINE="1380 4260 4153 4260">
+            <Shape>
+              <Polygon POINTS="1380 4153 4153 4153 4153 4260 1380 4260"/>
+            </Shape>
+            <String CONTENT="5 (стр. 28). є́рђін ӈє́lђычһын ӄӓну́р «ихъ ремни какъ будто». Въ составѣ" HPOS="1380" VPOS="4153" WIDTH="2773" HEIGHT="107"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l29" HPOS="1168" VPOS="4277" WIDTH="2977" HEIGHT="84" BASELINE="1168 4361 4145 4361">
+            <Shape>
+              <Polygon POINTS="1168 4277 4145 4277 4145 4361 1168 4361"/>
+            </Shape>
+            <String CONTENT="подарковъ шаману ремни изъ моржовой или лахтачной кожи играютъ видное мѣсто," HPOS="1168" VPOS="4277" WIDTH="2977" HEIGHT="84"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l30" HPOS="1162" VPOS="4380" WIDTH="2985" HEIGHT="84" BASELINE="1162 4464 4147 4464">
+            <Shape>
+              <Polygon POINTS="1162 4380 4147 4380 4147 4464 1162 4464"/>
+            </Shape>
+            <String CONTENT="такъ какъ вообще для оленныхъ чукочъ они имѣютъ не малую цѣнность и по-" HPOS="1162" VPOS="4380" WIDTH="2985" HEIGHT="84"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l31" HPOS="1168" VPOS="4485" WIDTH="2978" HEIGHT="92" BASELINE="1168 4576 4146 4576">
+            <Shape>
+              <Polygon POINTS="1168 4485 4146 4485 4146 4577 1168 4577"/>
+            </Shape>
+            <String CONTENT="купаются отъ приморскихъ торговцевъ въ обмѣнъ за самые лучшіе пыжики. Въ" HPOS="1168" VPOS="4485" WIDTH="2978" HEIGHT="92"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l32" HPOS="1165" VPOS="4597" WIDTH="2978" HEIGHT="88" BASELINE="1165 4685 4143 4685">
+            <Shape>
+              <Polygon POINTS="1165 4597 4143 4597 4143 4685 1165 4685"/>
+            </Shape>
+            <String CONTENT="ремесленномъ быту племенъ азіатскаго сѣверовостока ременная связка замѣняетъ" HPOS="1165" VPOS="4597" WIDTH="2978" HEIGHT="88"/>
+          </TextLine>
+          <TextLine ID="mz_1-190_l33" HPOS="1164" VPOS="4701" WIDTH="2612" HEIGHT="91" BASELINE="1164 4791 3776 4791">
+            <Shape>
+              <Polygon POINTS="1164 4701 3776 4701 3776 4792 1164 4792"/>
+            </Shape>
+            <String CONTENT="отсутствующіе гвозди и втулки и имѣетъ очень разнообразное примѣненіе." HPOS="1164" VPOS="4701" WIDTH="2612" HEIGHT="91"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

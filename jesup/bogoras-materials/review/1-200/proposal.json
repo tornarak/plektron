@@ -1,0 +1,113 @@
+{
+ "ref": "1-200",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "144 БОГОРАЗЪ, I,44."
+  },
+  "1": {
+   "text": "В.",
+   "class": "layout",
+   "note": "initial of the running head boxed on its own; line 0 keyed without it"
+  },
+  "4": {
+   "text": "Записано отъ чукчи Рэ́мкыlын’а на р. Молондѣ.",
+   "as_typed": "Записано отъ чукчи {Re_1'mkyl_0yn}’а на р. Молондѣ.",
+   "native": "Рэ́мкыlын",
+   "resolved": "Рэ́мкыlын: U+0301 acute on э, U+006C tall l",
+   "class": "semantic",
+   "note": "«Записано отъ чукчи Рэмкылын’а», recorded from the Chukchi Remkylyn (Reˊmkɪlɪn)."
+  },
+  "5": {
+   "text": "ваютъ, весь заговоръ возвращаютъ обратно. Праваго оленя Передней"
+  },
+  "6": {
+   "text": "15 головы возвращаютъ. Потомъ дѣлаютъ колобки, всѣ вѣтры кормятъ, въ"
+  },
+  "7": {
+   "text": "разныя стороны бросаютъ. Только."
+  },
+  "8": {
+   "text": "Примѣчанія къ № 43."
+  },
+  "9": {
+   "text": "1 (стр. 1). Ӄааlва̀т-е́wђан сравнить № 1. Ја́нөт-lа́ўт и Ја́аl-lа́ўт сравн.",
+   "as_typed": "1 (стр. 1). {K_1aal_0va.t-e'w_0g_1an} сравнить № 1. {Ja'no_1t-l_0a'u~t} и {Ja'al_0-l_0a'u~t} сравн.",
+   "native": "Ӄааlва̀т-е́wђан Ја́нөт-lа́ўт Ја́аl-lа́ўт",
+   "resolved": "Ӄааlва̀т-е́wђан: U+04C4 ӄ, U+006C tall l, U+0300 grave on а, U+0301 acute on е, U+0077 w, U+0452 ђ; Ја́нөт-lа́ўт: U+0301 acute on а, U+04E9 ө, U+006C, U+0301 acute on а, U+045E ў; Ја́аl-lа́ўт: U+0301, U+006C, U+0301, U+045E"
+  },
+  "10": {
+   "text": "№ 38, прим. 2."
+  },
+  "11": {
+   "text": "2 (стр. 6). Чіђэ̀ј-вэ́эм буквально «песчаная рѣка». Такъ называютъ чукчи",
+   "as_typed": "2 (стр. 6). {C_1i_1g_1e_1.j-ve_1'e_1m} буквально «песчаная рѣка». Такъ называютъ чукчи",
+   "native": "Чіђэ̀ј-вэ́эм",
+   "resolved": "Чіђэ̀ј-вэ́эм: U+0452 ђ, U+0300 grave on э, U+0301 acute on э",
+   "class": "semantic",
+   "note": "«песчаная рѣка», Sand River, the Milky Way (The Chukchee: Chigei-veem)."
+  },
+  "12": {
+   "text": "Млечный путь."
+  },
+  "13": {
+   "text": "3 (стр. 6). Эм-нуӈ-і́ђын — восточный вѣтеръ, то-же что эӈэ́нэӈэ (смотр.",
+   "native": "Эм-нуӈ-і́ђын эӈэ́нэӈэ",
+   "resolved": "Эм-нуӈ-і́ђын: U+04C8 ӈ, U+0301 acute on і, U+0452 ђ; эӈэ́нэӈэ: U+04C8 ӈ twice, U+0301 acute on third э",
+   "class": "doubt",
+   "note": "Acute printed on the э after the first ӈ: эӈэ́нэӈэ; the ratified эӈэнэ́ӈэ (1-194) has it on the next э. Scan keyed. Hook below ӈ read as ӈ."
+  },
+  "14": {
+   "text": "№ 38, прим. 2."
+  },
+  "15": {
+   "text": "44."
+  },
+  "16": {
+   "text": "Ва́ырђу-wе́т̀һаw",
+   "as_typed": "{Va'yrg_1u-w_0e't.haw_0}",
+   "native": "Ва́ырђу-wе́т̀һаw",
+   "resolved": "Ва́ырђу-wе́т̀һаw: U+0301 acute on а, U+0452 ђ, U+0077 w, U+0301 acute on е, U+0300 grave on т, U+04BB һ"
+  },
+  "21": {
+   "text": "Отъ разныхъ лицъ."
+  },
+  "22": {
+   "text": "Пословицы (бытовыя слова)."
+  },
+  "23": {
+   "text": "1) Лживого человѣка слушать, какъ теплую воду пить, не будешь"
+  },
+  "24": {
+   "text": "(удовлетворенъ) слушая. 2) Калъ-великаго начальника больше. 3) Даже и",
+   "class": "print",
+   "note": "The hyphen in Калъ-великаго is printed broken (dot and short dash); keyed as a hyphen."
+  },
+  "25": {
+   "text": "мышка съ гнѣвомъ. 4) Моя душа какъ топленое сало. 5) До задницы про-"
+  },
+  "26": {
+   "text": "учили его. 6) Немногочисленное стадо — какъ короткій арканъ. 7) Лѣнивому"
+  },
+  "27": {
+   "text": "сосѣду старый олень."
+  },
+  "28": {
+   "text": "Примѣчанія къ № 44."
+  },
+  "29": {
+   "text": "Ва́ырђу-wе́т̀һаw буквально «бытовое слово», пословица. Пословицы мало упо-",
+   "as_typed": "{Va'yrg_1u-w_0e't.haw_0} буквально «бытовое слово», пословица. Пословицы мало упо-",
+   "native": "Ва́ырђу-wе́т̀һаw",
+   "resolved": "Ва́ырђу-wе́т̀һаw: U+0301 acute on а, U+0452 ђ, U+0077 w, U+0301 acute on е, U+0300 grave on т, U+04BB һ",
+   "class": "semantic",
+   "note": "«бытовое слово», proverb; literally everyday/being word (vaˊɪrg̣ɪn-)."
+  },
+  "30": {
+   "text": "требительны у чукочъ и я могъ записать только нѣсколько примѣровъ, которые тоже"
+  }
+ }
+}

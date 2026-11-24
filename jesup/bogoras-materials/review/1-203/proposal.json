@@ -1,0 +1,150 @@
+{
+ "ref": "1-203",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,47. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 147",
+   "class": "layout",
+   "note": "Roman numeral I in the folio-head is Latin; a speck before it left unkeyed."
+  },
+  "1": {
+   "text": "Примѣчанія къ № 46."
+  },
+  "2": {
+   "text": "Приведенныя здѣсь нѣсколько образцовъ пѣсенъ всѣ записаны отъ женщинъ и"
+  },
+  "3": {
+   "text": "составляютъ весьма безыскусственную, короткую импровизацію."
+  },
+  "4": {
+   "text": "Въ № 1 ўчвыні́чуркын «качаться». Чукчанки сопровождаютъ свое пѣніе",
+   "native": "ўчвыні́чуркын",
+   "resolved": "ўчвыні́чуркын: U+045E ў (у with breve), U+0301 acute on і",
+   "class": "semantic",
+   "note": "ўчвыні́чуркын «качаться», to sway. Coordinator at 2x: a cup-shaped breve over у."
+  },
+  "5": {
+   "text": "мѣрнымъ раскачиваніемъ корпуса изъ стороны въ сторону. пі̀lђ-эјӈэ́ркын «хрипѣть",
+   "native": "пі̀lђ-эјӈэ́ркын",
+   "resolved": "пі̀lђ-эјӈэ́ркын: U+0300 grave on і, U+006C tall l, U+0452 ђ, U+04C8 ӈ, U+0301 acute on э",
+   "class": "doubt",
+   "note": "піlђ-эјӈэ́ркын «хрипѣть горломъ», to call with the throat: mark over і looks like a grave (U+0300), while the ratified пі́lђын has an acute. Ratified эјӈэ́ркын matches the second half. ђ after tall l read as ђ (flat-topped curl)."
+  },
+  "6": {
+   "text": "горломъ». Такъ называется своеобразный видъ пѣнія, въ которомъ вмѣсто полныхъ"
+  },
+  "7": {
+   "text": "звуковъ является рядъ хриповъ, производимыхъ не только выдыханіемъ, но и вды-"
+  },
+  "8": {
+   "text": "ханіемъ воздуха. Онъ почти исключительно свойственъ женщинамъ."
+  },
+  "9": {
+   "text": "№ 2 принадлежитъ чукчанкѣ Па́ркаl, молодой вдовѣ, семья которой вымерла",
+   "native": "Па́ркаl",
+   "resolved": "Па́ркаl: U+0301 acute on а, U+006C tall l",
+   "class": "semantic",
+   "note": "Па́ркаl: a woman's name, young Chukchi widow."
+  },
+  "10": {
+   "text": "отъ повѣтрія."
+  },
+  "11": {
+   "text": "Въ № 4 тӓ́ӄі-ӈэ́ўт «жучья женщина» см. № 26, прим. 3. мы́lђымыl —",
+   "native": "тӓ́ӄі-ӈэ́ўт мы́lђымыl",
+   "resolved": "тӓ́ӄі-ӈэ́ўт: U+04D3 ӓ with U+0301, U+04C4 ӄ, U+04C8 ӈ, U+0301 on э, U+045E ў; мы́lђымыl: U+0301 on ы, U+006C, U+0452 ђ, U+006C",
+   "class": "semantic",
+   "note": "тӓ́ӄі-ӈэ́ўт «жучья женщина», beetle woman (ratified as Тӓ́ӄі-ӈэ́ўт, 1-041); мы́lђымыl: «бугорокъ жертвенной земли» mound of sacrificial earth."
+  },
+  "12": {
+   "text": "бугорокъ жертвенной земли, насыпаемый надъ кучкой раздробленныхъ костей и остат-"
+  },
+  "13": {
+   "text": "ковъ ѣды послѣ главнаго осеньяго праздника, убойки неполношерстныхъ (оленей) —"
+  },
+  "14": {
+   "text": "wѵ́lђы-ӄаанма́тірђын.",
+   "native": "wѵ́lђы-ӄаанма́тірђын",
+   "resolved": "wѵ́lђы-ӄаанма́тірђын: U+0077 w, U+0475 ѵ with U+0301, U+006C, U+0452 ђ, U+04C4 ӄ, U+0301 on а, U+0452 ђ",
+   "class": "semantic",
+   "note": "wѵ́lђы-ӄаанма́тірђын. The baseline dot between а and н is a speck (coordinator, 2x), not keyed; ӄ has the stroke running into the hook."
+  },
+  "15": {
+   "text": "47."
+  },
+  "16": {
+   "text": "Русскій переводъ присяги на",
+   "class": "layout",
+   "note": "Parallel block (oath no. 47): Russian column only keyed, Chukchi half dropped. Heading is letterspaced, keyed unspaced; lines 16-36 are Russian column only."
+  },
+  "17": {
+   "text": "подданство для чукчей."
+  },
+  "18": {
+   "text": "Я,",
+   "class": "layout",
+   "note": "Chukchi half (Гумъ) dropped; margin box covers Russian Я, only."
+  },
+  "19": {
+   "text": ",",
+   "class": "artifact",
+   "note": "Box over the far-right comma of line 18 (second printed comma), keyed as a comma."
+  },
+  "20": {
+   "text": "обѣщаюсь Создателю Богу, что я"
+  },
+  "21": {
+   "text": "Великому, настоящему доброму Ца-"
+  },
+  "22": {
+   "text": "рю всей Россіи АЛЕКСАНДРУ НИ-"
+  },
+  "23": {
+   "text": "КОЛАЕВИЧУ, Его Царской Власти"
+  },
+  "24": {
+   "text": "Наслѣднику Николаю Александро-"
+  },
+  "25": {
+   "text": "вичу хочу вѣрнымъ, послушнымъ,"
+  },
+  "26": {
+   "text": "добрымъ, со всѣмъ подданнымъ быть",
+   "class": "draft",
+   "note": "Print sets т as a ш-like glyph in бышь/принадлежишь per both copies; at the scan the glyph is the face's т, keyed by the Russian sense (быть, принадлежитъ, ходить, щадить, Власти) throughout lines 26-35."
+  },
+  "27": {
+   "text": "со всѣмъ семействомъ; за границу"
+  },
+  "28": {
+   "text": "не буду ходить, съ непріятелями"
+  },
+  "29": {
+   "text": "Его Царской Власти не буду дру-"
+  },
+  "30": {
+   "text": "женъ; все, что высокой Его Цар-"
+  },
+  "31": {
+   "text": "ской Власти Ему принадлежитъ,"
+  },
+  "32": {
+   "text": "по моему уму, какъ я силенъ пре-"
+  },
+  "33": {
+   "text": "достерегать, защищать; и жизни"
+  },
+  "34": {
+   "text": "щадить не буду; хочу помогать во"
+  },
+  "35": {
+   "text": "всемъ Его Царской Власти. Узнаю"
+  },
+  "36": {
+   "text": "вредное что, худое что Царю,"
+  }
+ }
+}
