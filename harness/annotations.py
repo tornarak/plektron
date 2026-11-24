@@ -668,14 +668,11 @@ def check(root: Path = Path("."), tick=None) -> dict:
 
 
 def _attested(root: Path) -> frozenset[str]:
-    """Every Tier-1 form `gt/ocr/` attests, keyable or not — the lexicon's own
-    population, which is the union `web.edition._attested_forms` documents. A
+    """Every Tier-1 form `gt/ocr/` attests (`lookup.attested`), as NFD strings. A
     corpus walk, so `check` asks for it only when some prose links a form."""
     from . import lookup
-    idx = lookup.index(root)
-    forms = [f for b in idx["buckets"].values() for f in b["forms"].values()]
-    forms += list(idx["unkeyable"].values())
-    return frozenset(unicodedata.normalize("NFD", f["form"]) for f in forms)
+    return frozenset(unicodedata.normalize("NFD", f["form"])
+                     for f in lookup.attested(lookup.index(root)))
 
 
 def reach(store: dict[str, dict], root: Path = Path("."),

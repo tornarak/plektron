@@ -134,6 +134,22 @@ def index(root: Path = Path("."),
     return {"buckets": buckets, "by_key": by_key, "unkeyable": unkeyable}
 
 
+def attested(idx: dict) -> list[dict]:
+    """Every Tier-1 form `gt/ocr/` attests, keyable or not: the lexicon's
+    population, out of an `index()`.
+
+    **The union is the point.** `index` buckets only what `handle_key` can spell
+    and files the rest under `unkeyable` — right for an instrument whose product
+    *is* the key, wrong for a lexicon, whose question is what the corpus
+    contains. Three forms are in that position: `□ña`, whose first character is a
+    reader's mark for an unread glyph, and `Kereˊt-kun’s` / `Kereˊtkun’s`, a
+    Tier-1 stem taking an English possessive in U+2019. All three are real forms,
+    and every one was invisible to a caller that read the buckets alone.
+    """
+    return [f for b in idx["buckets"].values() for f in b["forms"].values()] \
+        + list(idx["unkeyable"].values())
+
+
 def spellings(bucket: dict) -> set[str]:
     """A bucket's distinct spellings, **case aside** — what "the book sets this word
     more than one way" counts, and the one definition `resolve` and `search` share.

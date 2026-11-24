@@ -424,6 +424,15 @@ sweeps what it is actually serving, and neither inherits the other's corpus.
 `harness entity rename` is the only thing that moves an identity, and it refuses
 while committed `tei/` names the old one.
 
+**`addresses.py`** — every address the edition writes for a thing whose identity
+is not already one, and a leaf. An identity (`person:bogoras`, a form's exact NFD
+string) is what the stores hold; an address (`entity/<class>/<slug>`,
+`lexicon/<stem>-<hash8>`) is what a reader, a static host and an epub see, and is
+always lowercase `[a-z0-9._/-]`. A lexicon address is the form's SHA-256 prefix
+behind a legible stem, both functions of the form alone, so `tei_html` can write
+one into a render cached on the page's bytes. The scripts and the crawler read
+addresses off the page and never build one from an id.
+
 **`lexicon.py`** — the edition lexicon, `lexicon/<slug>.md`, on `entities.py`'s
 pattern and **deliberately thin**: an entry holds an editor's note and nothing
 else, because the pronunciation, the attesting pages and the printed glosses are
