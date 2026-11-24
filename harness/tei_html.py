@@ -672,15 +672,15 @@ class Renderer:
     ) -> str:
         """A Tier-1 span as a link into the lexicon, or a plain span if it is not one.
 
-        **The key is the bare form**, url-encoded on the way out, because that is
-        the lexicon's identity: an entry carries no language, since a form only
-        becomes `ckt` when a collator judges it. The language rides as `lang=`
-        where one is known and changes nothing about which card opens — so the
-        same word reached from a collated page and from a generated draft is one
-        card, which is the whole point of keying it this way.
+        **`data-key` is the bare form**, because that is the lexicon's identity:
+        an entry carries no language, since a form only becomes `ckt` when a
+        collator judges it. The language rides as `lang=` where one is known and
+        changes nothing about which card opens — so the same word reached from a
+        collated page and from a generated draft is one card.
 
-        `lang:form` used to be the key and still resolves; the route accepts all
-        three spellings.
+        **The `href` is `addresses.lexicon(form)`**, a function of the form alone,
+        which is what lets it be written into a render cached on this page's bytes.
+        The handle key could never be: it is spelled by `config/handle.json`.
         """
         lang = el.get(XML_LANG) or ""
         if not _is_tier1(el) or not body.strip():
@@ -702,7 +702,7 @@ class Renderer:
             )
         return (
             f'<a class="{base}{cls}"{_lang_attr(lang)} '
-            f'href="{self.base}/lexicon/{quote(key, safe="")}" '
+            f'href="{self.base}/{addresses.lexicon(key)}" '
             f'data-key="{escape(key)}" title="{escape(why)}"{extra}>'
             f"{body}</a>"
         )

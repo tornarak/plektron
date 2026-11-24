@@ -60,10 +60,10 @@ alone. A scheme without the class resolves one to the other silently.
 
 **The slug is an opaque label, never a spelling.** `being:kaleli-tairgin` drops
 the `ɪ` and `ˊ` of Kalêˊlɪ-taˊɪrg̣ɪn on purpose, and nothing may read it back as
-the form. Unlike a lexicon entry, whose identity *is* its form and whose URL
-therefore carries that form whole, an entity has many aliases and no one
-spelling to encode; the slug stays put while the canonical name in the heading
-is corrected under it.
+the form. Unlike a lexicon entry, whose identity *is* its form and whose address
+is therefore a hash of it, an entity has many aliases and no one spelling to
+encode; the slug stays put while the canonical name in the heading is corrected
+under it.
 
 The class lives twice, deliberately. On disk it is the directory —
 `edition/entities/person/jochelson.md`, because a colon in a filename is a portability
@@ -2043,8 +2043,8 @@ it away would present a draft as finished — the failure this project is arrang
 against, appearing at the last possible moment.
 
 **A Tier-1 form is a link too**, into the lexicon — the next section is what it
-opens. **The key is the bare form**, not `lang:form` as it was at first, and that
-is what lets a *generated* page link: the generator's handle is deliberately
+opens. **Its address is the bare form's** (`addresses.lexicon`), never
+`lang:form` as it was at first, and that is what lets a *generated* page link: the generator's handle is deliberately
 lang-less, because which language a form is in is the collator's judgement, so a
 key holding a language linked nothing until a page had been collated. The
 handle's glyphs came off adjudicated ground truth and are as settled as a
@@ -2122,7 +2122,7 @@ for the live server too, so the two cannot drift into two URL schemes:
 - **An address is a file's address.** A card's bare fragment is `/partial/…`, not
   `?partial=1`, because a host ignores the query. An image or a sound carries its
   file's own extension (`/leaf/1-361.png`, `/leaf/1-361/colour.jpg`,
-  `/tts/….wav`), because a host types a file by its name.
+  `/lexicon/…/speech.wav`), because a host types a file by its name.
 - **`app.state.static` drops what only a server answers**: the search form and
   the ratify button. Search is a lacuna for now. The map is not among them: it
   is composed in the page, so the build writes `/geo/atlas.json` and every shape
@@ -2624,23 +2624,37 @@ without going back to the corpus, and the index prints `—` in the key column
 rather than leaving it blank: the missing address is a limitation of the
 instrument, not a gap in the row.
 
-### The address, and why it is not the filename
+### The address, and why it is not the key
 
-The canonical URL is the **handle key**: `/lexicon/Kulu'c^i`. *The Chukchee*'s
-key alphabet (`config/handle.json`) is the ASCII letters, `-`, `!`, `_`, the digits
-and `'.:~)=^*+`, every character of which is RFC 3986 path-safe except `^`, the
-caron (`č` → `c^`), which percent-encodes. Mean URL length is **14.6 against 31.7** for the form itself, max
-**42 against 85**: `Kulu%27c%5Ei` against `ckt%3AKulu%CB%8Ac%CC%8Ci`. The exact
-form still resolves, because that is what `data-key` holds and what the reading
-view's own links send, and so does `lang:form`, because a URL somebody wrote down
-should not stop resolving.
+A form's card is at `addresses.lexicon(form)`: `/edition/lexicon/kuluci-031cab7e`.
+The last eight characters are the first eight hex digits of SHA-256 over the NFD
+form; the rest is a **stem**, the form read in ASCII by a frozen table (marks and
+modifier letters dropped, `ɪ ᴇ ʟ ᴀ ɵ` as `i e l a o`). The route finds the form by
+the hash, then requires the whole address to be that form's, so a wrong stem is a
+404. Nothing else is an address: not the form, not its handle key, not
+`lang:form`.
 
-A key naming two forms **refuses and names both**. Both jesup tables are
-one-to-one, so only a text declaring `"injective": false` can produce one;
-resolution scans every bucket rather than going through `lookup`'s `by_key`,
-which holds one bucket per key and would drop the second silently.
+**It had to be a function of the form alone.** The handle key was the canonical
+address once, `/lexicon/Kulu'c^i`, and the page's own links could never use it:
+the key is spelled by `config/handle.json`, and `stores.render` caches a page on
+its TEI bytes, so a key written into a page would go on being served after the
+table changed. The links sent the form instead, percent-encoded to twice its
+length, and the site held both. A hash of the form is in those bytes. So is the
+stem, which is why its table is code and not the keying config. The key stays
+what it is good for: a typeable handle that `lexicon lookup` finds a form by, shown
+beside each row of the index.
 
-**The same key is unusable as a filename**, and that is not a contradiction: URLs
+**Collisions are measured, not assumed.** Over the attested population, 99 stems
+are shared by two or three forms (`keˊlet`, `Keˊlet`, `KEˊLET`) and no two forms
+share a hash; `test_addresses` counts both. Eight digits keep a collision anywhere
+in the population near 0.03%, which is the bar because the lookup is by hash
+alone. If one ever appears, the index refuses to load
+(`stores.lexicon_addresses`) and the build refuses the page: one card never opens
+for another's address. The population is every form `gt/ocr/` attests, every form
+a collated page sets, and every form the note store holds, so every form the
+reading view links has a card.
+
+**The key is unusable as a filename**, and that is not a contradiction: URLs
 are case-sensitive and filesystems are not reliably. Over the 609 forms the key
 yields **23 pairs differing only in case** — `Aiˊwan` and `aiˊwan` both reduce to
 `ai'wan` — which a case-insensitive filesystem collapses to one file, and **34
@@ -2789,10 +2803,12 @@ which `edition serve` probes once at startup and reports on its banner. Without
 it the speaker buttons disable themselves on the first press and everything else
 works; that is a supported state, not a broken one.
 
-`/tts/<ipa>.wav` is a **pure function of the string in the URL** and deliberately does
-not check that the IPA is one this edition imputed, which is what makes it
-cacheable on the string alone. Nothing from the URL reaches a command line: the
-phoneme string handed to espeak is assembled only from table values.
+**A form's sound lives under its card**, at `addresses.speech(form)`
+(`/edition/lexicon/kuluci-031cab7e/speech.wav`). The route resolves the form as
+the card does and speaks the IPA the card shows, so there is a sound only for a
+form the lexicon holds, and none was ever named by its phonemes, a file name of
+combining marks. Nothing from the URL reaches a command line: the phoneme string
+handed to espeak is assembled only from table values.
 
 **Crops are computed, never cut.** A figure or a line is the whole page raster,
 scaled and offset inside a clipping box, in percentages (`tei_html.crop_style`).

@@ -1435,7 +1435,8 @@ document.addEventListener('click', ev => {
   const say = ev.target.closest('button.speak');
   if (say) {
     ev.preventDefault();
-    const a = new Audio(STATE.base + '/tts/' + encodeURIComponent(say.dataset.ipa) + '.wav');
+    /* The sound's address is the button's (`addresses.speech`), never built here. */
+    const a = new Audio(say.dataset.audio);
     a.play().catch(() => {
       say.disabled = true;
       say.title = 'no audio — espeak-ng is not installed on the host';

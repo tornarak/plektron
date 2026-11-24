@@ -19,13 +19,14 @@
 <ul>{% for r in g.rows %}
 <li><a class='tier1 lex'{% if r.lang %} lang='{{ r.lang }}'{% endif %}
        data-key='{{ r.form }}'
-       href='{{ base }}/lexicon/{{ (r.key or r.form) | urlencode }}'>{{ r.form }}</a>
-{#- A form the handle key cannot spell — Cyrillic, mostly — is reachable by its
-    exact spelling and by nothing else. Said rather than left blank: the missing
-    key is a real limitation of the instrument, not a gap in the row. #}
+       href='{{ base }}/{{ addr.lexicon(r.form) }}'>{{ r.form }}</a>
+{#- The typeable key, which `lexicon lookup` finds a form by; it is not the
+    address. A form the handle key cannot spell — Cyrillic, mostly — has none.
+    Said rather than left blank: the missing key is a real limitation of the
+    instrument, not a gap in the row. #}
     {% if r.key %}<code class='dim'>{{ r.key }}</code>
     {%- else %}<span class='dim' title='no typeable key: this form carries a
-character outside the notation, so only its exact spelling reaches it'>—</span>{% endif %}
+character outside the notation'>—</span>{% endif %}
     <span class='dim'>{{ r.count }}×</span>
     {%- if r.langs | length > 1 %}
     <span class='pill unsettled'>read as {{ r.langs | join(", ") }}</span>

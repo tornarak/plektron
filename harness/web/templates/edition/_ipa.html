@@ -13,7 +13,7 @@
 <div class='ipa'>
   <span class='val' lang='und-fonipa'>/{{ ipa.value }}/</span>
   {%- if ipa.speakable %}
-  <button class='speak' data-ipa='{{ ipa.value }}'
+  <button class='speak' data-audio='{{ base }}/{{ ipa.audio }}'
     title='espeak-ng reading the imputed phonemes — there is no voice for this language,
 so this is a sketch of a sketch'>&#128266;</button>
   {%- endif %}

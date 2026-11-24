@@ -60,7 +60,7 @@
    lives: in the page text the entity reference is the anchor, because an
    anchor inside an anchor is not markup HTML has. #}
 <tr><td>{% if t.lex %}<a class='tier1 lex' data-key='{{ t.lex }}'
-        href='{{ base }}/lexicon/{{ t.lex | urlencode }}'>{{ t.form }}</a>
+        href='{{ base }}/{{ addr.lexicon(t.lex) }}'>{{ t.form }}</a>
     {%- else %}{{ t.form }}{% endif %}</td>
     {# The language, where the author stated one. Blank is unstated and prints
        as nothing rather than as "unknown": most of these are the book's own

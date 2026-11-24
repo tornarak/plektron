@@ -20,6 +20,7 @@ from pathlib import Path
 from lxml import etree
 
 from .. import (
+    addresses,
     alphabet,
     apparatus,
     chapters,
@@ -651,10 +652,40 @@ def native(root: Path) -> dict:
     table (`config/handle.json`, the text's or its workspace's), since the keys
     are spelled by it.
     """
+    return _native(str(root), _native_key(root))
+
+
+def _native_key(root: Path) -> bytes:
     from ..layout import shared
     from ..marks import CONFIG, HANDLE
-    return _native(str(root), stamp(_gt_ocr_files(root) + [Path(root) / CONFIG,
-                                                          shared(Path(root), HANDLE)]))
+    return stamp(_gt_ocr_files(root) + [Path(root) / CONFIG, shared(Path(root), HANDLE)])
+
+
+class AddressCollision(ValueError):
+    """Two forms share a lexicon address's hash. Never resolved by picking one."""
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _lexicon_addresses(root: str, _key: bytes, _lkey: bytes, _tkey: bytes) -> dict[str, str]:
+    r = Path(root)
+    forms = ({lexicon.norm_form(f["form"]) for f in lookup.attested(native(r))}
+             | set(attestations(r)) | set(lexicon_store(r)))
+    if clash := addresses.collisions(forms):
+        raise AddressCollision(
+            "two forms share a lexicon address: "
+            + "; ".join(f"{h}: {', '.join(fs)}" for h, fs in sorted(clash.items())))
+    return {addresses.form_hash(f): f for f in forms}
+
+
+def lexicon_addresses(root: Path) -> dict[str, str]:
+    """`{hash: form}` over the lexicon's whole population — every form `gt/ocr/`
+    attests, every one a collated page sets (which a collator may have typed and
+    `gt/ocr/` never held), and every one the note store holds. It is what a
+    card's address is looked up in (`addresses.lexicon_hash`), so every form the
+    reading view links has a card. Refuses to build if two forms share a hash:
+    the route must never open one card for another's address."""
+    return _lexicon_addresses(str(root), _native_key(root),
+                              stamp(_lexicon_files(root)), stamp(_tei_files(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
