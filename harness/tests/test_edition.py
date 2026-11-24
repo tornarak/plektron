@@ -18,8 +18,13 @@ import pytest
 from markupsafe import escape
 from test_entities import entry
 
-from harness import edition_ui, entities, langs, speech, tei_html
+from harness import addresses, edition_ui, entities, langs, speech, tei_html
 from harness.entities import ENTITY_CLASSES
+
+
+def lex(form: str) -> str:
+    """A form's card, at the one address every link to it is written with."""
+    return "/" + addresses.lexicon(unicodedata.normalize("NFD", form))
 
 TEI_NS = "http://www.tei-c.org/ns/1.0"
 CSS = Path(__file__).resolve().parent.parent / "web" / "static" / "css" / "edition.css"
@@ -44,6 +49,24 @@ def page(root: Path, ref: str, body: str) -> Path:
         f"<sourceDesc><p>s</p></sourceDesc></fileDesc></teiHeader>"
         f"<text><body>{body}</body></text></TEI>", encoding="utf-8")
     return p
+
+
+def attest(root: Path, form: str, ref: str = "1-090", lang: str = "ckt") -> str:
+    """Put `form` on a collated page as a judged Tier-1 span, which is what makes
+    it one of the lexicon's forms, and return its card's address."""
+    page(root, ref, f'<p><foreign xml:lang="{lang}" resp="#ed">{form}</foreign></p>')
+    return lex(form)
+
+
+def note(root: Path, form: str, text: str = "a note") -> str:
+    """An editor's note on `form`, which makes it one of the lexicon's forms
+    whether or not any page sets it; returns its card's address."""
+    from harness import lexicon
+    p = lexicon.lex_dir(root) / f"{addresses.lexicon_name(form)}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f"# {form}\n\n- status: proposed\n\n## editor's note\n\n{text}\n",
+                 encoding="utf-8")
+    return lex(form)
 
 
 def draft(root: Path, ref: str, body: str) -> Path:
@@ -612,7 +635,7 @@ def test_a_native_form_is_a_link_that_names_its_language(tmp_path):
     got = edition_ui.gloss_html("called [lɪˊê-oraˊwêʟ̣at](#lang-ckt) there", {})
     form = unicodedata.normalize("NFD", "lɪˊê-oraˊwêʟ̣at")
     assert 'class="tier1 lex" lang="ckt"' in got
-    assert f'href="/edition/lexicon/{quote(form, safe="")}"' in got
+    assert f'href="/edition{lex(form)}"' in got
     # The key is NFD whatever arrived; the text is shown as written (the stores
     # normalize prose on read, so in practice the two agree).
     assert f'data-key="{form}"' in got and ">lɪˊê-oraˊwêʟ̣at</a>" in got
@@ -1179,7 +1202,7 @@ def test_a_lexicon_card_marks_where_the_form_is_attested(server):
     for ref, folio in (("1-040", 4), ("1-041", 11)):
         page(root, ref, f'<pb n="{folio}"/><p>The form is '
              f'<foreign xml:lang="ckt" resp="#ed">o\u02cara\u02c8w\u01ddʟ\u0323at</foreign>.</p>')
-    panel = _panel(get(base + f"/lexicon/{quote('ckt:oˊraˈwǝʟ̣at')}"))
+    panel = _panel(get(base + lex("oˊraˈwǝʟ̣at")))
     hits = [int(n) for n in re.findall(r"class='hits' title='(\d+) mention", panel)]
     assert hits, "the form is attested and nothing was marked"
     # Two chapters, one page each, and the chapters' own numbers are that sum.
@@ -1187,7 +1210,7 @@ def test_a_lexicon_card_marks_where_the_form_is_attested(server):
     assert " here'" not in panel, "a form has no position, only attestations"
 
 
-FORM = 'ckt:oˊraˈwǝʟ̣at'
+FORM = 'oˊraˈwǝʟ̣at'
 _FOREIGN = ('<p>The form is <foreign xml:lang="ckt" resp="#ed">oˊraˈwǝ'
             'ʟ̣at</foreign>.</p>')
 
@@ -1198,7 +1221,7 @@ def test_a_mention_tree_holds_only_the_rows_with_a_count_and_what_holds_them(ser
     base, root = server
     _toc(root)
     page(root, "1-040", f'<pb n="11"/>{_FOREIGN}')
-    panel = _panel(get(base + f"/lexicon/{quote(FORM)}"))
+    panel = _panel(get(base + lex(FORM)))
     assert "Neighbors" in panel and "Appearance" in panel
     for elsewhere in ("Introductory", "Names and Habitat", "Ancient Habitat"):
         assert elsewhere not in panel, elsewhere
@@ -1212,7 +1235,7 @@ def test_a_mention_tree_counts_what_it_could_not_place(server):
     _toc(root)
     page(root, "1-040", f'<pb n="11"/>{_FOREIGN}')
     page(root, "1-042", _FOREIGN)
-    panel = _panel(get(base + f"/lexicon/{quote(FORM)}"))
+    panel = _panel(get(base + lex(FORM)))
     assert "Appearance" in panel
     assert "1 page of 2 not placed in the printed Contents." in panel
 
@@ -1232,10 +1255,12 @@ def test_a_form_the_corpus_does_not_attest_blames_no_contents(server):
     the printed Contents — it is simply not in the book, which the card's own rows
     say. Sourced from committed `tei/` alone, this note appeared on every card in
     the lexicon, because 0 pages are collated: the corpus's state reported as the
-    Contents' failure, which is the one thing this panel must not do."""
+    Contents' failure, which is the one thing this panel must not do. A form
+    with an editor's note and no attesting page is that case now: every other
+    card has a page behind it."""
     base, root = server
     _toc(root)
-    panel = _panel(get(base + "/lexicon/ckt%3AUwe%CB%8Alen"))
+    panel = _panel(get(base + note(root, "Uweˊlen")))
     assert "printed Contents" not in panel
     assert " here'" not in panel
 
@@ -1249,7 +1274,7 @@ def test_a_form_placed_nowhere_says_so(server):
     # Attested, and on a page carrying no `<pb>`, so nothing witnesses its folio.
     page(root, "1-050", '<p>Here is <foreign xml:lang="ckt" '
          'resp="#ed">qoraˈŋy</foreign>.</p>')
-    panel = _panel(get(base + "/lexicon/" + quote("ckt:qoraˈŋy")))
+    panel = _panel(get(base + lex("qoraˈŋy")))
     assert "No attestation of this form is placed in the printed Contents." in panel
 
 
@@ -1283,8 +1308,8 @@ def test_a_reference_view_carries_the_sidebar_fixed_open(server, path):
     assert "atlas?at=" not in body
 
 
-@pytest.mark.parametrize("path", ["/entity/person/bogoras", "/lexicon/notaform"])
-def test_a_card_fragment_is_its_own_path(server, path):
+@pytest.mark.parametrize("kind", ["entity", "lexicon"])
+def test_a_card_fragment_is_its_own_path(server, kind):
     """The bare card the stack and a preview fetch lives under `/partial/`, not
     behind a query: a static host serves by path and drops the query, so a
     fragment told apart only by `?partial=1` would collide with its page. The
@@ -1292,6 +1317,7 @@ def test_a_card_fragment_is_its_own_path(server, path):
     base, root = server
     _toc(root)
     entry(root, "person:bogoras", status="proposed")
+    path = "/entity/person/bogoras" if kind == "entity" else attest(root, "Uweˊlen")
     page = get(base + path)
     assert "<html" in page.lower()
     assert "<html" not in get(base + "/partial" + path).lower()
@@ -1732,8 +1758,8 @@ def test_a_lexicon_card_says_that_nothing_stands_behind_it(server):
     lexicon, and now it is this form's note. The rest of the card is not empty
     and never was — the notation is phonetic, so the pronunciation follows by
     rule whether or not anybody has written a word."""
-    base, _ = server
-    got = get(base + "/partial/lexicon/ckt%3AUwe%CB%8Alen")
+    base, root = server
+    got = get(base + "/partial" + attest(root, "Uweˊlen"))
     assert "No editor's note" in got and "Chukchi" in got
 
 
@@ -1866,26 +1892,29 @@ def test_a_lexicon_card_carries_the_imputed_pronunciation(server):
     """Labelled `imputed`, and the label is not decoration: the IPA is a rule
     table's output and the audio is espeak with no Chukchi voice behind it, so
     the card is where a reader is told that rather than a doc nobody opens."""
-    base, _ = server
-    got = get(base + "/partial/lexicon/ckt%3AUwe%CB%8Alen")
+    base, root = server
+    path = attest(root, "Uweˊlen")
+    got = get(base + "/partial" + path)
     assert "/uːweːleːn/" in got
     assert "imputed" in got
     assert "class='speak'" in got
+    # The button names the sound by the form's own address, never by its IPA.
+    assert f"data-audio='{base}{path}/speech.wav'" in got
 
 
 def test_a_partial_imputation_is_shown_and_names_what_it_could_not_read(server):
     """Withholding it would say the form is unpronounceable, when what is true
     is that no rule reaches one of its letters."""
-    base, _ = server
-    got = get(base + "/partial/lexicon/ckt%3APo%C5%A1a")
+    base, root = server
+    got = get(base + "/partial" + attest(root, "Poša"))
     assert "partial" in got and "no rule reaches" in got
 
 
 @pytest.mark.skipif(shutil.which(speech.ESPEAK) is None,
                     reason="espeak-ng is not installed")
-def test_the_speaker_endpoint_returns_a_wav(server):
-    base, _ = server
-    r = _client().get(base + "/tts/u%CB%90we%CB%90le%CB%90n.wav")
+def test_a_form_speaks_under_its_own_card(server):
+    base, root = server
+    r = _client().get(base + attest(root, "Uweˊlen") + "/speech.wav")
     assert r.headers["content-type"] == "audio/wav"
     assert r.content[:4] == b"RIFF"
 
@@ -1930,21 +1959,30 @@ def test_a_shape_is_addressed_by_its_indexed_file_and_an_unknown_one_is_a_404(se
         get(base + "/geo/shape/watershed:nowhere.json")
 
 
-def test_a_string_with_nothing_speakable_in_it_is_a_400_not_a_crash(server):
-    """The endpoint is a pure function of the URL and does not check that the
-    IPA is one this edition imputed, so it has to answer for anything."""
-    base, _ = server
-    assert _client().get(base + "/tts/%E2%96%A1%E2%96%A1.wav").status_code == 400
+def test_a_form_with_nothing_speakable_in_it_is_a_400_not_a_crash(server):
+    """`□□` is a reader's mark for two unread glyphs: the imputation passes it
+    through, espeak has no phoneme for it, and the card offers no button. Asked
+    for anyway, the sound is refused — and an address that is no form's has no
+    sound at all."""
+    base, root = server
+    c = _client()
+    assert c.get(base + attest(root, "□□") + "/speech.wav").status_code == 400
+    assert c.get(base + "/lexicon/x-00000000/speech.wav").status_code == 404
 
 
-def test_a_key_nothing_answers_to_is_refused(server):
-    """Refused on what the corpus knows, not on the key's shape. Any string
-    could be a Tier-1 form, so there is nothing here to validate — and a card
-    that rendered an arbitrary one as a headword, with an imputed pronunciation
-    under it, would be inventing a word."""
-    base, _ = server
-    assert "Nothing in the lexicon" in get(base + "/partial/lexicon/xx%3Afoo")
-    assert "Nothing in the lexicon" in get(base + "/partial/lexicon/notaform")
+def test_only_a_forms_own_address_opens_its_card(server):
+    """Found by the hash, then the whole name checked: a wrong stem, an unknown
+    hash, the bare form, its handle key and `lang:form` are all 404s. A card
+    that rendered an arbitrary string as a headword, with an imputed
+    pronunciation under it, would be inventing a word."""
+    base, root = server
+    good = attest(root, "Uweˊlen")
+    assert "Uwe" in get(base + "/partial" + good)
+    h = addresses.form_hash(unicodedata.normalize("NFD", "Uweˊlen"))
+    for bad in (f"/lexicon/wrong-{h}", "/lexicon/uwelen-00000000",
+                "/lexicon/" + quote(unicodedata.normalize("NFD", "Uweˊlen")),
+                "/lexicon/Uwe'len", "/lexicon/ckt%3AUwe%CB%8Alen", "/lexicon/notaform"):
+        assert _client().get(base + "/partial" + bad).status_code == 404, bad
 
 
 def test_the_site_marks_are_served(server):
@@ -2122,49 +2160,61 @@ def test_an_unwritten_unjudged_form_still_renders_a_card(server):
     printed on, because all three are derived from stores that already exist."""
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the", "second settlement"])
-    got = get(base + "/partial/lexicon/Kulu'c^i")
+    got = get(base + "/partial" + lex("Kuluˊči"))
     assert "language not yet identified" in got
     assert "south of" in got and "1-042" in got
     assert "No editor's note" in got
 
 
-def test_all_three_key_forms_reach_the_same_card(server):
-    """The handle key is canonical because it is ASCII and half the length; the
-    exact form works because that is what `data-key` holds; `lang:form` works
-    because a URL somebody wrote down should not stop resolving."""
+def test_a_tier1_alias_links_to_its_card_only_where_the_lexicon_holds_it(server):
+    """The card's alias row is where the form's own entry is reachable from. A
+    Tier-1 alias no page sets has no card, and linking it anyway opened a page
+    saying nothing answered — which is how `Vanker` and `kavraˊlɪn` were found."""
+    base, root = server
+    entry(root, "people:kavralit", aliases=[("Kavraˊlɪn", True, "ckt"),
+                                            ("kavraˊlɪn", True, "ckt")])
+    attest(root, "Kavraˊlɪn")
+    card = get(base + "/partial/entity/people/kavralit")
+    assert f"href='{base}{lex('Kavraˊlɪn')}'" in card
+    assert lex("kavraˊlɪn") not in card
+    assert "kavraˊlɪn" in unicodedata.normalize("NFC", card) or \
+        unicodedata.normalize("NFD", "kavraˊlɪn") in card
+
+
+def test_the_index_links_the_address_and_shows_the_key(server):
+    """One address per form, and the index's link is it. The handle key is shown
+    beside it as what a reader types into `lexicon lookup`; it opens nothing."""
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the"])
-    from urllib.parse import quote
-    form = unicodedata.normalize("NFD", "Kuluˊči")
-    for key in ("Kulu'c^i", form, f"ckt:{form}"):
-        got = get(base + "/partial/lexicon/" + quote(key, safe=""))
-        assert "south of" in got, key
+    got = get(base + "/lexicon")
+    assert f"href='{base}{lex('Kuluˊči')}'" in got
+    assert "Kulu&#39;c^i" in got or "Kulu'c^i" in got
+    assert _client().get(base + "/partial/lexicon/Kulu'c^i").status_code == 404
 
 
 def test_forms_differing_only_in_a_superscript_have_two_addresses(server):
     """`ᵋ` U+1D4B and `ᵉ` U+1D49 are both inventory glyphs, and once both keyed
-    `e^`: two words with one address, which the page could only refuse. The
-    table is injective now, so each key names its own form."""
+    `e^`: two words with one address. The stem drops both, so the hash is what
+    tells the two cards apart."""
     base, root = server
     _gt(root, "1-042", ["the keᵋlin here", "and the keᵉlin there"])
-    one = get(base + "/partial/lexicon/kee_1lin")
-    two = get(base + "/partial/lexicon/kee_2lin")
-    assert "more than one form" not in one + two
+    assert lex("keᵋlin") != lex("keᵉlin")
+    one = get(base + "/partial" + lex("keᵋlin"))
+    two = get(base + "/partial" + lex("keᵉlin"))
     assert unicodedata.normalize("NFD", "keᵋlin") in one
     assert unicodedata.normalize("NFD", "keᵉlin") in two
 
 
-def test_the_key_is_case_sensitive_where_a_filename_could_not_be(server):
-    """`Aiˊwan` and `aiˊwan` are both this corpus's and key to `Ai'wan` and
-    `ai'wan`. A URL keeps them apart; the filesystem the store is *filed* on may
-    not, which is why the slug is authored and the key is only the address."""
+def test_forms_differing_only_in_case_have_two_lowercase_addresses(server):
+    """`Aiˊwan` and `aiˊwan` are both this corpus's. Their keys differ only in
+    case, which a case-folding disk cannot hold apart; their addresses share a
+    lowercase stem and differ in the hash, which any disk can."""
     base, root = server
     _gt(root, "1-042", ["the Aiˊwan came", "and the aiˊwan went"])
-    upper = get(base + "/partial/lexicon/Ai'wan")
-    lower = get(base + "/partial/lexicon/ai'wan")
-    assert "more than one form" not in upper
-    assert unicodedata.normalize("NFD", "Aiˊwan") in upper
-    assert unicodedata.normalize("NFD", "aiˊwan") in lower
+    up, low = lex("Aiˊwan"), lex("aiˊwan")
+    assert up != low and up.lower() == up and low.lower() == low
+    assert unicodedata.normalize("NFD", "Aiˊwan") in get(base + "/partial" + up)
+    assert unicodedata.normalize("NFD", "aiˊwan") in get(base + "/partial" + low)
 
 
 def test_the_index_lists_every_language_and_the_unjudged(server):
@@ -2196,12 +2246,8 @@ def test_the_lexicon_index_has_the_encyclopedias_column_and_measure(server):
 def test_an_editors_note_reaches_the_card(server):
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the"])
-    (root / "edition" / "lexicon").mkdir(parents=True, exist_ok=True)
-    (root / "edition" / "lexicon" / "kulu-c-i.md").write_text(
-        "# Kuluˊči\n\n- status: proposed\n- since: 1-042\n\n"
-        "## editor's note\n\nA bay on the [[place:markova]] side.\n",
-        encoding="utf-8")
-    got = get(base + "/partial/lexicon/Kulu'c^i")
+    path = note(root, "Kuluˊči", "A bay on the [[place:markova]] side.")
+    got = get(base + "/partial" + path)
     assert "A bay on the" in got
     assert "No editor's note" not in got
 

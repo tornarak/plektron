@@ -342,14 +342,13 @@ def _lang_link(label: str, code: str, base: str = BASE) -> str:
     Empty for a code that is not Tier-1: the lexicon holds nothing else, and the
     caller then prints the markdown as written, where it can be seen and fixed."""
     from html import unescape
-    from urllib.parse import quote
 
     from . import langs
     if not langs.is_tier1(code):
         return ""
     form = unicodedata.normalize("NFD", unescape(label))
     return (f'<a class="tier1 lex" lang="{escape(code)}" '
-            f'href="{base}/lexicon/{quote(form, safe="")}" '
+            f'href="{base}/{addresses.lexicon(form)}" '
             f'data-key="{escape(form)}">{label}</a>')
 
 

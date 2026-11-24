@@ -10,25 +10,11 @@
    Nothing here is stored. The languages, the attesting pages and the note come
    from three different stores and are re-read on every request, so the card
    fails rather than goes stale. #}
-{# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. The
-   two refusals below are headed by the key asked for, so their page has one too. #}
+{# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. An
+   address that is no form's never reaches here: the route answers it with a 404,
+   since rendering a string as a headword with an imputed pronunciation under it
+   would be inventing a word. #}
 {% set h = card_h | default('h4') %}
-{% if candidates or not form or not known %}<{{ h }}><code>{{ key }}</code></{{ h }}>{% endif %}
-{% if candidates %}
-<p>The key <code>{{ key }}</code> names more than one form, and this corpus does
-not pick between two settings of a word: {% for f in candidates %}<a
-class='tier1 lex' data-key='{{ f }}'
-href='{{ base }}/lexicon/{{ f | urlencode }}'>{{ f }}</a>{% if not loop.last %},
-{% endif %}{% endfor %}.</p>
-{% elif not form or not known %}
-{# Refused on what the corpus knows, not on the key's shape: any string could be
-   a form, so there is nothing here to validate. Rendering one as a headword with
-   an imputed pronunciation under it would be inventing a word. #}
-<p>Nothing in the lexicon answers to <code>{{ key }}</code>. A key is a native
-form as the page sets it, its typeable key — <code>Kulu'c^i</code> — or
-<code>lang:form</code>. <a href='{{ base }}/lexicon'>Every attested form</a> is
-one list.</p>
-{% else %}
 {# `lang` only where one is known. An empty `lang=""` is not "no language" to a
    screen reader or a font stack — it is a claim that the element has no language
    at all, which is a different and wrong thing to say about a word in the language
@@ -50,14 +36,14 @@ class='pill {{ rec.status }}'>{{ rec.status }}</span>{% endif %}</div>
 
 {% if rec and rec.see %}
 <div class='meta'>see also <a class='tier1 lex' data-key='{{ rec.see }}'
-href='{{ base }}/lexicon/{{ rec.see | urlencode }}'>{{ rec.see }}</a> — a
+href='{{ base }}/{{ addr.lexicon(rec.see) }}'>{{ rec.see }}</a> — a
 pointer, not a claim that the two are one word</div>
 {% endif %}
 {# The inverse is derived rather than written back: a hand-maintained pair of
    pointers is two facts that will disagree. #}
 {% if seen_by %}
 <div class='meta'>pointed at by {% for f in seen_by %}<a class='tier1 lex'
-data-key='{{ f }}' href='{{ base }}/lexicon/{{ f | urlencode }}'>{{ f }}</a>
+data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
 
@@ -81,5 +67,4 @@ href='{{ base }}/page/{{ r }}'>{{ r }}</a>{% if not loop.last %}, {% endif %}
 {% if not note %}
 <p class='meta'>No editor's note on this form yet. The pronunciation above follows
 by rule from the notation, and the lines are the book's.</p>
-{% endif %}
 {% endif %}

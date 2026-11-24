@@ -158,8 +158,8 @@ def _derived(tree, base: str) -> list[str]:
             out += [card(i) for i in a["data-warm"].split()]
         if "data-fig" in a:                                     # `edition.js` `openFigure`
             out += [f"{base}/fig/{p}.png" for p in a["data-fig"].split(",") if p]
-        if "data-ipa" in a:                                     # `edition.js`
-            out.append(f"{base}/tts/{_enc(a['data-ipa'])}.wav")
+        if "data-audio" in a:                                   # `edition.js`, the speak button
+            out.append(a["data-audio"])
         if "data-full" in a:                                    # the lightbox
             out.append(a["data-full"])
         if "data-lightbox" in a:                                # `edition.js`, the same
@@ -261,9 +261,8 @@ def _expected(root: Path, base: str) -> set[str]:
     out |= {f"{base}/{addresses.entity_class(c)}" for c in ENTITY_CLASSES}
     out |= {f"{base}/{addresses.annotation(i)}" for i in stores.annotations(root)}
     out |= {f"{base}/{addresses.annotation_class(c)}" for c in ANNOTATION_CLASSES}
-    # Addressed as the lexicon index addresses them: the key, else the form.
-    out |= {f"{base}/lexicon/{_enc(r['key'] or r['form'])}"
-            for r in edition._forms(root)}
+    # One address per form, as every link to it is written (`addresses.lexicon`).
+    out |= {f"{base}/{addresses.lexicon(r['form'])}" for r in edition._forms(root)}
     return {_canon(u) for u in out}
 
 

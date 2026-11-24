@@ -2030,10 +2030,23 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
     # link wins, since an anchor inside an anchor is not markup — so the card is
     # where the form's own entry has to be reachable, and this row is the place:
     # it is the one spot that says "this entity is called that, in Chukchi".
+    #
+    # **Only where the lexicon holds the form.** A Tier-1 alias the corpus never
+    # attests — `Vanker`, which carries no inventory glyph, or `kavraˊlɪn` where
+    # the page sets `Kavraˊlɪn` — has no card, and a link to nothing reads as a
+    # card that exists. The row still says the language; it just links nowhere.
+    held = stores.lexicon_addresses(root)
+
+    def lex(t: dict) -> str:
+        if not langs.is_tier1(t["lang"]):
+            return ""
+        form = lexicon.norm_form(t["form"])
+        return form if held.get(addresses.form_hash(form)) == form else ""
+
     aliases = [
         {**t, "note_html": ui.inline_html(t["note"], store, base, layout.stem(root)),
          "lang_name": langs.name(t["lang"]) if t["lang"] else "",
-         "lex": t["form"] if langs.is_tier1(t["lang"]) else ""}
+         "lex": lex(t)}
         for t in rec["aliases"]
     ]
     return {
@@ -2435,73 +2448,46 @@ def alphabet_fragment(request: Request):
         _ctx(request, run=run, chart=stores.alphabet_chart(root)))
 
 
-@router.get("/lexicon/{key:path}")
-@router.get("/partial/lexicon/{key:path}")
-def lexicon_card(request: Request, key: str):
-    """One form's card. The key arrives three ways and all three are real.
+def _form_at(request: Request, name: str) -> str:
+    """The form a lexicon address names, or a 404.
 
-    The canonical one is the **handle key** — `/lexicon/Kulu'c^i` — because it is
-    ASCII, short and legible where the form itself percent-encodes to twice the
-    length. The **exact form** works because that is what `data-key` holds and
-    what the reading view's own links send. And `lang:form` works because it is
-    what those links used to hold, and a URL somebody has already written down
-    should not stop resolving.
-
-    An ambiguous handle key **refuses and names the candidates**. Only a table
-    declaring `"injective": false` can produce one, and there picking one of two
-    forms would be the table's collision resolved by an accident of iteration
-    order.
+    **Found by the hash, then the whole name checked.** `addresses.lexicon_hash`
+    reads the hash off the end, the index (`stores.lexicon_addresses`) maps it to
+    a form, and the address must then be exactly that form's
+    `addresses.lexicon_name` — so a wrong stem is a 404 rather than a second
+    spelling of one card. Nothing else is an address: not the form, not its handle
+    key, not `lang:form`. The key is a typing handle (`lexicon lookup`).
     """
+    h = addresses.lexicon_hash(name)
+    try:
+        form = stores.lexicon_addresses(_root(request)).get(h) if h else None
+    except stores.AddressCollision as e:
+        raise HTTPException(500, str(e)) from None
+    if form is None or addresses.lexicon_name(form) != name:
+        raise HTTPException(404, f"no form in the lexicon is at {name!r}")
+    return form
+
+
+@router.get("/lexicon/{name}")
+@router.get("/partial/lexicon/{name}")
+def lexicon_card(request: Request, name: str):
+    """One form's card, at `addresses.lexicon(form)`: `lexicon/kuluci-<hash8>`."""
     root = _root(request)
     native = stores.native(root)
     store = stores.lexicon_store(root)
-
-    lang, sep, rest = key.partition(":")
-    form = lexicon.norm_form(rest if sep and langs.is_tier1(lang) else key)
-    if not sep or not langs.is_tier1(lang):
-        lang = ""
-
-    candidates: list[str] = []
-    if form not in store and form not in _all_forms(native):
-        # Scanned across every bucket rather than through `by_key`, which holds
-        # one bucket per key and so drops the second silently when two buckets
-        # share one. Both jesup tables are injective and the loader proves it,
-        # but a text may declare `"injective": false`, and The Chukchee's did
-        # until `ᵋ`, `ᵉ` and `ê` all keyed `e^`; the two need not fold together.
-        matched = sorted({lexicon.norm_form(f["form"])
-                          for b in native["buckets"].values()
-                          for f in b["forms"].values()
-                          if f["key"] in (form, key)})
-        if len(matched) == 1:
-            form = matched[0]
-        elif len(matched) > 1:
-            candidates = matched
+    form = _form_at(request, name)
 
     rec = store.get(form)
     attested = stores.attestations(root).get(form, [])
-    # The key's own language counts as one of the readings. It came off a
-    # collated page's link, where a collator wrote it; dropping it and reporting
-    # "unjudged" would be the card contradicting the URL that opened it.
     # Named `assigned`, not `langs`: this function imports the `langs` module,
     # and a local of that name shadows it three lines later — the same shadow
     # that once hid the `lexicon` module from this file.
-    assigned = sorted({la for _r, la in attested} | ({lang} if lang else set()))
+    assigned = sorted({la for _r, la in attested})
     ctx: dict = {
-        "key": key,
         "form": form,
         "base": _base(request),
-        "candidates": candidates,
-        # **Known, and the two key shapes are known differently.** A
-        # `lang:form` key carries an assertion with it — it is what a collated
-        # page's own link holds, and the language in it is a judgement somebody
-        # made — so it renders on its own authority, as it always has. A bare
-        # form or handle key asserts nothing, so it has to be corroborated by
-        # the corpus or the store; rendering an arbitrary string as a headword
-        # with an imputed pronunciation under it would be inventing a word.
-        "known": bool(lang or rec or attested or form in _all_forms(native)),
-        "lang": lang or (assigned[0] if len(assigned) == 1 else ""),
+        "lang": assigned[0] if len(assigned) == 1 else "",
         "langs": [{"code": la, "name": langs.name(la)} for la in assigned],
-        "lang_name": langs.name(lang) if lang else None,
         "pages": sorted({r for r, _la in attested}),
         "lines": _printed_lines(native, form),
         "ipa": _ipa_ctx(form) if form else None,
@@ -2538,9 +2524,9 @@ def lexicon_card(request: Request, key: str):
     return templates.TemplateResponse(
         request,
         "edition/card.html",
-        _ctx(request, partial="edition/_lexicon.html", card_title=form or key,
-             meta={"title": f"{form or key} — {stores.work(root)['title']}",
-                   "description": f"The form {form or key} as printed in "
+        _ctx(request, partial="edition/_lexicon.html", card_title=form,
+             meta={"title": f"{form} — {stores.work(root)['title']}",
+                   "description": f"The form {form} as printed in "
                                   f"{stores.work(root)['title']}: on {len(refs)} "
                                   f"page{'' if len(refs) == 1 else 's'}."},
              toc_panel=_toc_panel(
@@ -2554,10 +2540,6 @@ def lexicon_card(request: Request, key: str):
                          "Contents." if refs else "")),
              **ctx),
     )
-
-
-def _all_forms(native: dict) -> set[str]:
-    return {lexicon.norm_form(f["form"]) for f in _attested_forms(native)}
 
 
 def _native_form(native: dict, form: str) -> dict | None:
@@ -2592,6 +2574,10 @@ def _ipa_ctx(form: str) -> dict | None:
     return {
         "value": r.ipa,
         "speakable": bool(phonemes),
+        # Under the form's own card (`addresses.speech`), never a URL built from
+        # the IPA: speech is only ever offered here, and a sound named by its
+        # phonemes was a file name of combining marks.
+        "audio": addresses.speech(form),
         "complete": r.complete,
         "unresolved": list(r.unresolved),
         "hedged": list(r.hedged),
@@ -2849,17 +2835,19 @@ def search(request: Request, q: str = ""):
     )
 
 
-@router.get("/tts/{spoken:path}.wav")
-def tts(spoken: str):
-    """A pure function of the string in the URL, which is what makes it cacheable
-    on the string alone. It deliberately does not check that the IPA is one this
-    edition imputed — there is nothing to protect, since `to_espeak` builds the
-    command from its own table and nothing from here reaches a shell.
+@router.get("/lexicon/{name}/speech.wav")
+def lexicon_speech(request: Request, name: str):
+    """A form's imputed pronunciation, spoken, at `addresses.speech(form)`. The
+    form is found as its card's is (`_form_at`), so a sound exists only for a
+    form the lexicon holds, and its IPA is the one the card shows.
 
     `.wav` on the address for `_leaf_urls`' reason: it is what lets a static
     build write the sound to disk and a host serve it as one."""
+    r = ipa.impute(_form_at(request, name))
+    if not r.ipa:
+        raise HTTPException(404, f"no pronunciation is imputed for {name!r}")
     try:
-        wav = speech.wav_for(spoken)
+        wav = speech.wav_for(r.ipa)
     except speech.Unspeakable as e:
         return Response(str(e), status_code=400, media_type="text/plain")
     return Response(wav, media_type="audio/wav")
