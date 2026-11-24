@@ -1,0 +1,78 @@
+{
+ "ref": "1-137",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,14. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 81"
+  },
+  "1": {
+   "text": "14.",
+   "class": "layout",
+   "note": "layout: section number 14 as its own box, no margin number"
+  },
+  "2": {
+   "text": "Ве̂̀l-ора́wеðа-ва́ырђын. — Пана̀аlынlата́тірђын.",
+   "native": "Ве̂̀l-ора́wеðа-ва́ырђын Пана̀аlынlата́тірђын",
+   "resolved": "Ве̂̀l-ора́wеðа-ва́ырђын: U+0302 circumflex and U+0300 grave stacked on е, U+006C tall l, U+0301 acute on а, U+0077 w, U+00F0 ð forked d, U+0301 acute on а, U+0452 ђ. Пана̀аlынlата́тірђын: U+0300 grave on а, U+006C tall l twice, U+0301 acute on а, U+0452 ђ",
+   "class": "doubt",
+   "note": "Heading in native forms. Over the е of Ве̂l the scan shows a circumflex with a grave stacked above it; keyed both (circumflex first). Пана̀аlынlата́тірђын set with no word space visible (gaps like the letter gaps); the copies split it Панааһын ататірђын, reading the first l as һ and dropping the second. Could be two words Пана̀аlын lата́тірђын."
+  },
+  "18": {
+   "text": "Обрядъ надъ покойникомъ. — Похороны."
+  },
+  "19": {
+   "text": "Если умираетъ человѣкъ, особое платье дѣлаютъ, старое платье не"
+  },
+  "20": {
+   "text": "употребляютъ, иное. Если же богатый оленями, или старый человѣкъ, все"
+  },
+  "21": {
+   "text": "же хорошихъ пыжиковъ сколько нибудь, три или же пять, внутри въ мѣшкѣ"
+  },
+  "22": {
+   "text": "будетъ; новыя шкуры также, все, что (нужно). Если умираетъ, тѣ пыжики 5"
+  },
+  "23": {
+   "text": "изъ мѣшка достаютъ, и ремни. Выдѣлываютъ заново шкуры, только ско-"
+  },
+  "24": {
+   "text": "блятъ, не натираютъ ольхой, грѣхъ натирать ольхой. Никакихъ не завязы-"
+  },
+  "25": {
+   "text": "ваютъ узловъ также. Все такъ сшиваютъ. Дѣлаютъ капюшонъ; новую"
+  },
+  "26": {
+   "text": "упряжь дѣлаютъ, если новый ремень, на груди все складываютъ. Изгото-"
+  },
+  "27": {
+   "text": "вятъ всякую одежду, предметы употребленія также дѣлаютъ, мѣшочекъ для 10"
+  },
+  "28": {
+   "text": "оселка, кисетъ, все, что нужно, приготовляютъ. Потомъ бѣлый шкурный"
+  },
+  "29": {
+   "text": "лоскутокъ приготовляютъ, лоскутокъ собачьяго мѣха по краю пристеги-"
+  },
+  "30": {
+   "text": "ваютъ, какъ будто опушку. Конечно посохъ есть, за́ голову ремнемъ при-",
+   "class": "print",
+   "note": "stress acute printed on Russian за́, keyed",
+   "resolved": "за́: U+0301 acute on а (Russian stress)"
+  },
+  "31": {
+   "text": "вязываютъ умершаго человѣка, къ концу посоха подвязываютъ. Какъ разъ"
+  },
+  "32": {
+   "text": "по срединѣ полога, на изголовьѣ кладутъ. Посохомъ кверху приподнимаютъ"
+  },
+  "33": {
+   "text": "голову, сказываютъ, говорятъ: «На какую землю хочешь ты? Тамъ есть 15"
+  },
+  "34": {
+   "text": "11"
+  }
+ }
+}

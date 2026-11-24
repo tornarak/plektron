@@ -1,0 +1,102 @@
+{
+ "ref": "1-155",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,20. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 99",
+   "class": "layout",
+   "note": "Roman numeral I in the running head (copies read 1); the line is keyed with its folio."
+  },
+  "1": {
+   "text": "4 (стр. 6). вѐl-а̂́тты-ђытка́lђӓӄај «гнилая собачья ножка». Лисицы и",
+   "native": "вѐl-а̂́тты-ђытка́lђӓӄај",
+   "resolved": "вѐl-а̂́тты-ђы́ткаlђӓӄај: U+0300 grave on е, U+006C tall l, U+0302 circumflex and U+0301 acute on а, U+0452 ђ, U+0301 acute on ы, U+006C tall l, U+0452 ђ, U+04D3 ӓ, U+04C4 ӄ",
+   "class": "semantic",
+   "note": "«гнилая собачья ножка», rotten dog little-leg; copies read the first stem Bèl and the closing кај with plain к, scan shows ӄ. The third element's acute sits on а (ђытка́l), not on ы: the reader had ђы́ткаl (coordinator, 2×)."
+  },
+  "2": {
+   "text": "песцы очень охотно посѣщаютъ мѣста стойбищъ для того, чтобы подбирать тамъ"
+  },
+  "3": {
+   "text": "всякія крохи и остатки."
+  },
+  "4": {
+   "text": "5 (стр. 7). мача́кыlђын — небольшое кустарниковое растеніе, изъ вѣтвей",
+   "native": "мача́кыlђын",
+   "resolved": "мача́кыlђын: U+0301 acute on а, U+006C tall l, U+0452 ђ",
+   "class": "semantic",
+   "note": "небольшое кустарниковое растеніе: small shrub (used for coarse mats); copies read ђ/ӄ without the tall l, scan has tall l before ђ."
+  },
+  "5": {
+   "text": "котораго чукчи между прочимъ дѣлаютъ очень грубые маты для подстилки подъ"
+  },
+  "6": {
+   "text": "шкуры въ спальной палаткѣ."
+  },
+  "7": {
+   "text": "6 (стр. 7). раlӄа́ӈын «ночевище», — мѣсто, гдѣ стоялъ шатеръ. Послѣ ко-",
+   "native": "раlӄа́ӈын",
+   "resolved": "раlӄа́ӈын: U+006C tall l, U+04C4 ӄ, U+0301 acute on а, U+04C8 ӈ",
+   "class": "semantic",
+   "note": "«ночевище», a camp-site where a tent stood; copies dropped the tall l or read it differently."
+  },
+  "8": {
+   "text": "чевки оно остается на землѣ, покрытой снѣгомъ, въ видѣ большого круглаго пятна,"
+  },
+  "9": {
+   "text": "усѣяннаго разными остатками и осколками дерева."
+  },
+  "10": {
+   "text": "20."
+  },
+  "11": {
+   "text": "Кэ́јӈу-wі́lу-э́рмэчын.",
+   "native": "Кэ́јӈу-wі́lу-э́рмэчын",
+   "resolved": "Кэ́јӈу-wі́lу-э́рмэчын: U+0301 acute on э, U+04C8 ӈ, U+0077 w, U+0301 acute on і, U+006C tall l, U+0301 acute on э",
+   "class": "draft",
+   "note": "Heading form keyed as one hyphened compound (copies read Кајӈу); first letter after К is э with acute on scan. Hyphens printed spaced by justification, keyed tight. Not found in lexicon. The reader filed this as a doubt only for being unratified; the coordinator read every letter clear at 2× (ӈ hook, і́, э́ twice), so it is a new form, not an open one."
+  },
+  "24": {
+   "text": "Медвѣжье Ухо богатырь."
+  },
+  "25": {
+   "text": "Медвѣжье Ухо богатырь, съ нимъ никто не состязается. Какъ то"
+  },
+  "26": {
+   "text": "сосѣдъ двухъ быковъ привелъ, совершенно непокорны. Сосѣдъ повалить"
+  },
+  "27": {
+   "text": "ихъ не можетъ. Потомъ вышелъ Медвѣжье Ухо, схватилъ за ноги, въ ша-"
+  },
+  "28": {
+   "text": "теръ втащилъ. Въ Чейтунѣ другой жилъ богатырь, про силу Медвѣжьяго 5"
+  },
+  "29": {
+   "text": "Уха услышалъ и вотъ ушелъ съ копьемъ. Совершенно не спитъ. Постоянно"
+  },
+  "30": {
+   "text": "идетъ, по всѣмъ жительствамъ разспрашиваетъ. «Почему же не спишь?» —"
+  },
+  "31": {
+   "text": "сказали жители. «Однако не могу! Отъ обширнаго духа, отъ великаго"
+  },
+  "32": {
+   "text": "сердца!» Наконецъ Медвѣжьяго Уха домъ увидѣлъ: «Гдѣ Медвѣжье Ухо?»"
+  },
+  "33": {
+   "text": "Отецъ Медвѣжьяго Уха говоритъ: «Отдохни, подожди! На поле ушелъ, 10"
+  },
+  "34": {
+   "text": "скоро придетъ». — «Нѣтъ, нѣтъ! Куда пошелъ, въ какую сторону?» —"
+  },
+  "35": {
+   "text": "«Право, придетъ скоро! Немного отдохни!» — «Нѣтъ, отъ обширнаго духа"
+  },
+  "36": {
+   "text": "не могу отдыхать! Гдѣ Медвѣжье Ухо?» — «Какъ ты хочешь! Въ эту сто-"
+  }
+ }
+}

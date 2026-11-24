@@ -1,0 +1,212 @@
+{
+ "ref": "1-125",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "I,10. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 69"
+  },
+  "1": {
+   "text": "16 (стр. 50). ре́ечһатја̂ — уничижительная форма отъ глагола і́іркын",
+   "native": "ре́ечһатја̂ і́іркын",
+   "resolved": "ре́ечһатја̂: U+0301 acute on second е, U+04BB һ, U+0302 circumflex on final а; і́іркын: U+0301 acute on first і",
+   "note": "Copies read «біркын»; scan shows two і, the first with an acute (і́іркын). Reading uncertain: the first glyph could be a single accented letter.",
+   "class": "doubt"
+  },
+  "2": {
+   "text": "«быть» для выраженія презрѣнія со стороны говорящаго. Сравн. № 6, прим. 22."
+  },
+  "3": {
+   "text": "17 (стр. 54). Вы́lен-Омру́wђе «Сопливый Омрувія». Чукчи очень любятъ",
+   "native": "Вы́lен-Омру́wђе",
+   "resolved": "Вы́lен-Омру́wђе: U+0301 acute on ы, U+006C tall l, U+0301 acute on у, U+0077 w, U+0452 ђ",
+   "note": "«Сопливый Омрувія»: Snotty Omruvia (nickname).",
+   "class": "semantic"
+  },
+  "4": {
+   "text": "другъ другу давать насмѣшливыя прозвища, иногда весьма непристойнаго характера."
+  },
+  "5": {
+   "text": "Пріятели разсказчика Сопливый Омрувія и Вуквукай успѣли прокутить и проиграть"
+  },
+  "6": {
+   "text": "почти всѣхъ оленей и были настолько бѣдны, что не могли содержать лишняго"
+  },
+  "7": {
+   "text": "человѣка."
+  },
+  "8": {
+   "text": "18 (стр. 63). веlо́lђын — собств. «ухо». Чукчи дѣлаютъ мѣтку на оленьемъ",
+   "native": "веlо́lђын",
+   "resolved": "веlо́lђын: U+006C tall l twice, U+0301 acute on о, U+0452 ђ",
+   "note": "веlо́lђын = «ухо», ear (earmark). Final ђ read at 2x by the top bar and hook; -ђын prior.",
+   "class": "semantic"
+  },
+  "9": {
+   "text": "ухѣ, выкусывая ее зубами. При этомъ у многихъ владѣльцевъ мѣтки совпадаютъ,"
+  },
+  "10": {
+   "text": "что даетъ поводъ ко многимъ недоразумѣніямъ."
+  },
+  "11": {
+   "text": "19 (стр. 64). ђэрэ́чэłін «соединились вмѣстѣ» говорится о стадахъ. Вла-",
+   "native": "ђэрэ́чэłін",
+   "resolved": "ђэрэ́чэłін: U+0452 ђ, U+0301 acute on second э, U+0142 barred l",
+   "note": "«соединились вмѣстѣ», united together. Initial ђ (copies Б); the letter before і is a barred l ł (copies т) read at 2x; first letter has no ђ/ӄ prior. Coordinator: every letter read clear at 2×; settled at the scan, not open.",
+   "class": "semantic"
+  },
+  "12": {
+   "text": "дѣльцы стадъ часто соединяютъ ихъ вмѣстѣ, особенно лѣтомъ, такъ какъ вообще"
+  },
+  "13": {
+   "text": "пасти два стада близко другъ отъ друга и раздѣльно — почти совершенно невозможно,"
+  },
+  "14": {
+   "text": "ибо олени перестанутъ повиноваться пастухамъ."
+  },
+  "15": {
+   "text": "20 (стр. 76). ађн-ары́lђаłатка «не позволяйте оленямъ ложиться». Искус-",
+   "native": "ађн-ары́lђаłатка",
+   "resolved": "ађн-ары́lђаłатка: U+0452 ђ twice, U+0301 acute on ы, U+006C tall l, U+0142 barred l",
+   "note": "«не позволяйте оленямъ ложиться», do not let the reindeer lie down. First l after ы plain tall, second after а barred ł (copies l). Coordinator: every letter read clear at 2×; settled at the scan, not open.",
+   "class": "semantic"
+  },
+  "16": {
+   "text": "ство пастьбы оленей заключаетъ между прочимъ въ томъ, чтобы не позволять имъ"
+  },
+  "17": {
+   "text": "лежать слишкомъ долго и заставлять ихъ побольше ходить по моховищу. Въ особен-"
+  },
+  "18": {
+   "text": "ности въ многоснѣжныя зимы олени довольно неохотно раскапываютъ пастбище и"
+  },
+  "19": {
+   "text": "безъ постоянныхъ понужденій со стороны пастуха начинаютъ худѣть. мынђын̀кы-",
+   "native": "мынђын̀кы-",
+   "resolved": "мынђын̀кы-: U+0452 ђ, U+0300 grave on н",
+   "note": "Copies read «мындынкы»; scan shows ђ and a grave over the н before к. Word continues on next line.",
+   "class": "draft"
+  },
+  "20": {
+   "text": "тоlо́ӈомык «жирный кусокъ мы ѣсть станемъ». Для чукчи это высшая возможная",
+   "native": "тоlо́ӈомык",
+   "resolved": "тоlо́ӈомык: U+006C tall l, U+0301 acute on о, U+04C8 ӈ",
+   "note": "«жирный кусокъ мы ѣсть станемъ», we shall eat a fat piece.",
+   "class": "semantic"
+  },
+  "21": {
+   "text": "степень благосостоянія."
+  },
+  "22": {
+   "text": "21 (стр. 78). а̂нтајваlка́lӈы-ђыт «сдѣлаютъ тебѣ могильникъ изъ роговъ».",
+   "native": "а̂нтајваlка́lӈы-ђыт",
+   "resolved": "а̂нтајваlка́lӈы-ђыт: U+0302 circumflex on а, U+006C tall l twice, U+0301 acute on а, U+04C8 ӈ, U+0452 ђ",
+   "note": "«сдѣлаютъ тебѣ могильникъ изъ роговъ», they will make you a grave-heap of antlers. Letter after hyphen has the ђ top bar (copies ӄ). Coordinator: every letter read clear at 2×; settled at the scan, not open.",
+   "class": "semantic"
+  },
+  "23": {
+   "text": "Чукчи выламываютъ у каждаго убиваемаго оленя темянную кость вмѣстѣ съ рогами,"
+  },
+  "24": {
+   "text": "что называется ајва́lкаl. Такіе рога они оставляютъ на мѣстахъ весенняго праздника",
+   "native": "ајва́lкаl",
+   "resolved": "ајва́lкаl: U+0301 acute on а, U+006C tall l twice"
+  },
+  "25": {
+   "text": "роговъ, а также нагромождаютъ ихъ въ видѣ памятника на могилахъ родственниковъ."
+  },
+  "26": {
+   "text": "Чѣмъ болѣе уважаемъ былъ покойникъ, тѣмъ большая груда роговъ собирается надъ"
+  },
+  "27": {
+   "text": "его могилой. У нѣкоторыхъ богатыхъ и многосемейныхъ стариковъ на могилѣ со-"
+  },
+  "28": {
+   "text": "бирается цѣлый бугоръ жертвенныхъ роговъ, иногда выше человѣческаго роста."
+  },
+  "29": {
+   "text": "Понятно человѣкъ, имѣющій надъ собою такой бугоръ, долженъ вызывать похвалы"
+  },
+  "30": {
+   "text": "людей, проѣзжающихъ мимо."
+  },
+  "31": {
+   "text": "22 (стр. 84). чіӄ-ӓму̂́lын «совершенно безсильный человѣкъ, рабъ». См.",
+   "native": "чіӄ-ӓму̂́lын",
+   "resolved": "чіӄ-ӓму̂́lын: U+04C4 ӄ, U+04D3 ӓ, U+0302 circumflex and U+0301 acute on у, U+006C tall l",
+   "note": "«совершенно безсильный человѣкъ, рабъ», utterly powerless man, slave. Circumflex plus acute sit over у, not ӓ (ӓ plain with diaeresis); ӄ after чі has its stroke running into the hook (4x).",
+   "class": "doubt"
+  },
+  "32": {
+   "text": "выше № 4, прим. 30."
+  },
+  "33": {
+   "text": "23 (стр. 85). ныкочера́ткөђенат — игра въ карты въ настоящее время",
+   "native": "ныкочера́ткөђенат",
+   "resolved": "ныкочера́ткөђенат: U+0301 acute on а, U+04E9 ө, U+0452 ђ",
+   "note": "ө then ђ read at 2x; ђ has a short top stroke.",
+   "class": "doubt"
+  },
+  "34": {
+   "text": "сильно распространена среди чукочъ. Карты по чукотски ко́чер отъ русскаго слова",
+   "native": "ко́чер",
+   "resolved": "ко́чер: U+0301 acute on о"
+  },
+  "35": {
+   "text": "«козырь»."
+  },
+  "36": {
+   "text": "24 (стр. 88). тѵ́мӈе-lа́јвѵlын «напрасно ходящій человѣкъ, бродяга». Это",
+   "native": "тѵ́мӈе-lа́јвѵlын",
+   "resolved": "тѵ́мӈе-lа́јвѵlын: U+0475 ѵ, U+0301 acute on first ѵ, U+04C8 ӈ, U+006C tall l twice, U+0301 acute on а",
+   "note": "«напрасно ходящій человѣкъ, бродяга», one who walks in vain, vagabond.",
+   "class": "semantic"
+  },
+  "37": {
+   "text": "названіе прилагается къ разряду людей, которые не имѣя собственнаго стада и семьи,",
+   "note": "Copy A has a leading asterisk; the scan shows only a speck, not keyed.",
+   "class": "artifact"
+  },
+  "38": {
+   "text": "въ тоже время не желаютъ остаться работниками на чужомъ стойбищѣ и проводятъ"
+  },
+  "39": {
+   "text": "свою жизнь, переѣзжая или переходя пѣшкомъ отъ одного стойбища къ другому, не-",
+   "note": "Copies read иѣшкомъ; scan is пѣшкомъ.",
+   "class": "draft"
+  },
+  "40": {
+   "text": "смотря на голодъ и холодъ такой бродячей жизни."
+  },
+  "41": {
+   "text": "25 (стр. 89). ко́червеl «картежный проигрышъ». Ко́чер «карты», веl",
+   "native": "ко́червеl Ко́чер веl",
+   "resolved": "ко́червеl ко́чер веl: U+0301 acute on о, U+006C tall l",
+   "note": "«картежный проигрышъ», card loss; кочер «карты», cards. Line ends in веl, tall l.",
+   "class": "semantic"
+  },
+  "42": {
+   "text": "слабая основа отъ ві́lвіl «всякое имущество, назначенное для торговли или пріобрѣ-",
+   "native": "ві́lвіl",
+   "resolved": "ві́lвіl: U+0301 acute on first і, U+006C tall l twice",
+   "note": "«всякое имущество, назначенное для торговли или пріобрѣтенное въ ней», any property meant for trade.",
+   "class": "semantic"
+  },
+  "43": {
+   "text": "тенное въ ней; покупательное средство»."
+  },
+  "44": {
+   "text": "26 (стр. 96). Татк-Омру́wђе. Первое имя принадлежитъ отцу Омрувіи.",
+   "native": "Татк-Омру́wђе",
+   "resolved": "Татк-Омру́wђе: U+0301 acute on у, U+0077 w, U+0452 ђ"
+  },
+  "45": {
+   "text": "Такое присоединеніе имени отца, аналогичное русскому отчеству, встрѣчается до-"
+  },
+  "46": {
+   "text": "вольно часто."
+  }
+ }
+}
