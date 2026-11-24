@@ -59,11 +59,13 @@
 
 ## summary
 
-Bogoras transcribes songs and describes drumming he had no way to record. 1-350
-gives "The Song of the Fox", a dialogue between the fox and the bear sung in two
-voices — "the fox speaks in a thin treble voice; the bear" in another — and
-2-166 reports that in imitative song "the walrus and the bear roar, the reindeer
-snorts". A page of text cannot carry either.
+Bogoras transcribes songs and describes drumming. He had a way to record them
+(2-164 has him make "a phonographic record" of a shaman's séance on a
+graphophone), but the book can give a reader only the words. 1-350 gives "The
+Song of the Fox", a dialogue between the fox and the bear sung in two voices —
+"the fox speaks in a thin treble voice; the bear" in another — and 2-166 reports
+that in imitative song "the walrus and the bear roar, the reindeer snorts". A
+page of text cannot carry either.
 
 Two published collections can. [[melodiya-1974]] is field recording from both
 peoples of the book's own coast. [[kolyma]] is Henri Lecomte's **Sibérie 3**,
@@ -198,9 +200,12 @@ Nugundannoe, seamstress. Nelemnoe, 19 November 1992. — [[t43]].
 ### What it is worth to this book
 
 The animal imitations are the direct match. 2-166 says the walrus and the bear
-roar and the reindeer snorts; Bogoras describes imitative singing repeatedly and
-could record none of it. [[t27]] to [[t31]] are that genre, from the same tundra,
-ninety years later.
+roar and the reindeer snorts; Bogoras describes imitative singing repeatedly. The
+one recording the book describes is of something close to it: the "separate
+voices" of Scratching-Woman's spirits, one of them a wild-reindeer fawn that
+announced itself "by characteristic short snorts" (2-164). The book prints a
+description of that record, not the sound. [[t27]] to [[t31]] are that genre,
+from the same tundra, ninety years later.
 
 The drum is the second. 1-350 has the two-voice fox-and-bear dialogue, and the
 chapter on games and songs describes drumming throughout; [[t11]] is a wordless
