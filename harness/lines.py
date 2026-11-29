@@ -615,6 +615,10 @@ def _fold_corrections(out: list[dict], root: Path | None, ref: str | None,
 
     page_zones = zones if zones is not None else _zones_for(ref, root or Path("."))
     aw, ah = float(page.get("WIDTH") or 0), float(page.get("HEIGHT") or 0)
+    # The ALTO's count, taken once: `out` grows as each correction is appended,
+    # so `len(out) + j` inside the loop counted the offset twice and numbered a
+    # page's three corrections 41, 43, 45 — holes `restore` refuses (1-215).
+    base = len(out)
     for j, r in enumerate(recs):
         rw, rh = r["page_w"] or aw, r["page_h"] or ah
         sx, sy = (rw / aw if aw else 1.0), (rh / ah if ah else 1.0)
@@ -624,7 +628,7 @@ def _fold_corrections(out: list[dict], root: Path | None, ref: str | None,
         x, y = round(r["x0"] / sx), round(r["y0"] / sy)
         w, h = round((r["x1"] - r["x0"]) / sx), round(band["height"] / sy)
         out.append({
-            "index": len(out) + j,
+            "index": base + j,
             "line_id": r["id"],
             "block_id": f"{r['id']}_block",
             "zone": _line_zone(band, page_zones),
