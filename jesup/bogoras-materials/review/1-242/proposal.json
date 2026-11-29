@@ -1,0 +1,184 @@
+{
+ "ref": "1-242",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "186 Г. БОГОРАЗЪ, II,69.",
+   "class": "layout",
+   "note": "Running head read off the numbered sheet (apparatus, not zoomable); keyed tight as the copies read it."
+  },
+  "1": {
+   "text": "В.",
+   "class": "layout",
+   "note": "the initial of the running head sits in its own box; line 0 keyed without it."
+  },
+  "2": {
+   "text": "слова. Зачѣмъ тебѣ служить хозяину; онъ тебя съ утра до вечера разста-"
+  },
+  "3": {
+   "text": "вляетъ здѣсь; ты стала, какъ тѣнь; не лучше ли тебѣ быть въ покоѣ?» —"
+  },
+  "4": {
+   "text": "«Но вѣдь онъ великій шаманъ!» — «Но и я шаманъ». — «Пусть послушаю,",
+   "class": "draft",
+   "note": "dashes read at the scan: spaced em dashes between speeches; copy A drops the first."
+  },
+  "5": {
+   "text": "твое шаманенье!» Сѣлъ онъ и сталъ шаманить. Шаманилъ, шаманилъ."
+  },
+  "6": {
+   "text": "Пришелъ Кэ́lє, говоритъ: «Ко-ко-ко! Вотъ такъ дичина попала! Ну чтожъ,",
+   "as_typed": "Пришелъ {Ke_1'l_0e_2}, говоритъ: «Ко-ко-ко! Вотъ такъ дичина попала! Ну чтожъ,",
+   "native": "Кэ́lє",
+   "resolved": "Кэ́lє: U+0301 acute on э, U+006C tall l, U+0454 є",
+   "class": "semantic",
+   "note": "Кэ́lє, the evil spirit (counterpart keˊlᴇ, The Chukchee). Scan shows acute on э; copy B reads Коє, copy A Кэлє."
+  },
+  "7": {
+   "text": "развѣ ее съѣсть? Нѣтъ, подожду до утра. Спать хочется». А это отъ ша-"
+  },
+  "8": {
+   "text": "маненья. Легъ спать. А тотъ еще шаманить. Наконецъ разверзлась земля,"
+  },
+  "9": {
+   "text": "выступила вода и поглотила Кэ́lє. Парень обратился въ бѣгство. По дорогѣ",
+   "as_typed": "выступила вода и поглотила {Ke_1'l_0e_2}. Парень обратился въ бѣгство. По дорогѣ",
+   "native": "Кэ́lє",
+   "resolved": "Кэ́lє: U+0301 acute on э, U+006C tall l, U+0454 є"
+  },
+  "10": {
+   "text": "видитъ его воронъ. «Кра-кра-кра! Лучше спрячься, догонятъ тебя¹)!» —",
+   "class": "draft",
+   "note": "footnote mark ¹ is raised digit then full-size paren; footnotes 2-6 likewise. Copies read ъ as ь in finite verbs (говорить, видить): keyed ъ."
+  },
+  "11": {
+   "text": "«О, какъ сердце дрожитъ²)!» говоритъ жена Кэ́lє. «Ну-ка, пойду, провѣдаю",
+   "as_typed": "«О, какъ сердце дрожитъ²)!» говоритъ жена {Ke_1'l_0e_2}. «Ну-ка, пойду, провѣдаю",
+   "native": "Кэ́lє",
+   "resolved": "Кэ́lє: U+0301 acute on э, U+006C tall l, U+0454 є"
+  },
+  "12": {
+   "text": "мужа. О, какъ же сердце дрожитъ! Пойду, посмотрю на мужа!» Пришла,"
+  },
+  "13": {
+   "text": "а мужа нѣтъ; только вода въ пропасти клокочетъ. Перескочила черезъ"
+  },
+  "14": {
+   "text": "пропасть, погналась. «Лучше спрячься въ это дупло³)!» Онъ и спрятался."
+  },
+  "15": {
+   "text": "Подошла жена Кэ́lє, говоритъ: «Что за диво! Куда же дѣлись слѣды?",
+   "as_typed": "Подошла жена {Ke_1'l_0e_2}, говоритъ: «Что за диво! Куда же дѣлись слѣды?",
+   "native": "Кэ́lє",
+   "resolved": "Кэ́lє: U+0301 acute on э, U+006C tall l, U+0454 є"
+  },
+  "16": {
+   "text": "Вотъ есть, а вотъ не стало. Ужь, не въ этомъ-ли деревѣ? Что-то жиромъ"
+  },
+  "17": {
+   "text": "пахнетъ». Воронъ говоритъ: «Напрасно! Онъ ужъ давно ушелъ, ѣдетъ по"
+  },
+  "18": {
+   "text": "водѣ. Это пахнетъ старая оставка⁴). А вода эта идетъ сюда на встрѣчу!»"
+  },
+  "19": {
+   "text": "Убѣжала жена Кэ́lє. Доѣхалъ домой. Пожилъ немного времени. Вышелъ",
+   "as_typed": "Убѣжала жена {Ke_1'l_0e_2}. Доѣхалъ домой. Пожилъ немного времени. Вышелъ",
+   "native": "Кэ́lє",
+   "resolved": "Кэ́lє: U+0301 acute on э, U+006C tall l, U+0454 є"
+  },
+  "20": {
+   "text": "на дворъ; видитъ: бѣжитъ дикій олень. Подбѣгаетъ къ нему олень, языкъ"
+  },
+  "21": {
+   "text": "вывалился изо рта, волочится по землѣ, по языку бѣжитъ кровавая пѣна."
+  },
+  "22": {
+   "text": "«Отчего ты такъ бѣжишь?» — «Какже мнѣ не бѣжать, сзади погоня го-"
+  },
+  "23": {
+   "text": "нится. Не дашь ли помощи?» — «А что дашь?» — «Да прибѣжитъ волкъ по"
+  },
+  "24": {
+   "text": "моимъ слѣдамъ, глаза огненные, дышетъ дымомъ⁵); онъ меня испортилъ."
+  },
+  "25": {
+   "text": "Прибѣжитъ онъ на будущій мѣсяцъ. Отдамъ тебѣ свое тѣло и будешь"
+  },
+  "26": {
+   "text": "такъ быстръ, какъ олень. Если защитишь меня отъ волка, дамъ тебѣ свое"
+  },
+  "27": {
+   "text": "тѣло, дамъ тебѣ счастье и будетъ удача во всемъ. Если же не защитишь,"
+  },
+  "28": {
+   "text": "будетъ тебѣ во всемъ несчастье⁶)!» Ушелъ олень. Задумался парень, сидитъ",
+   "class": "print",
+   "note": "footnote 6 mark: copies drop the digit; the scan shows a raised 6 before the paren."
+  },
+  "29": {
+   "text": "въ пологу. Отецъ спрашиваетъ: «О чемъ же ты такъ печалишься?»"
+  },
+  "30": {
+   "text": "—",
+   "class": "layout",
+   "note": "box over the dialogue dash that ends the previous line (29); keyed as the box shows it."
+  },
+  "31": {
+   "text": "«Такъ себѣ!» отвѣчаетъ. Прошло четырнадцать дней, насталъ слѣдующій"
+  },
+  "32": {
+   "text": "мѣсяцъ. Ходитъ по сѣндухѣ парень; выбѣгаетъ волкъ. «Что за бѣда! Ис-"
+  },
+  "33": {
+   "text": "портилъ его уже два года назадъ, гонюсь по слѣду, не могу догнать; до"
+  },
+  "34": {
+   "text": "сихъ поръ слѣды его предо мной мерзлы. Худо: обувь всю изорвалъ, со-"
+  },
+  "35": {
+   "text": "всѣмъ босымъ сталъ, подошвы протерлись. Другъ! Не видѣлъ ли ты про-"
+  },
+  "36": {
+   "text": "бѣгающую дичь?» — «Какже, видѣлъ; а только очень далеко ушелъ; но"
+  },
+  "37": {
+   "text": "1) ӄаw, ӄаw, ӄаw! вэlэ́р-ым ӄӓтчы́е̂! нарајо́-ј-ӄыт!",
+   "native": "ӄаw вэlэ́р-ым ӄӓтчы́е̂ нарајо́-ј-ӄыт",
+   "resolved": "U+04C4 ӄ (x4), U+0077 w (x3), U+006C tall l, U+0301 acute on э, U+0301 acute on ы, U+0301 acute on о, U+0308 diaeresis on а, U+0302 circumflex on е, U+0458 ј",
+   "class": "semantic",
+   "note": "footnote 1, the bird-cry: «ӄаw, ӄаw, ӄаw! вэlэ́р-ым ӄӓтчы́е̂! нарајо́-ј-ӄыт!» — Chukchi, unglossed in the print (the Russian speech above is this bird cry: «Лучше спрячься, догонятъ тебя»). Circumflex over е; ӓ has diaeresis only."
+  },
+  "38": {
+   "text": "2) тыlіӈіlуlэ́тјӓ̂ӄ — я чувствую дрожь въ сердцѣ.",
+   "native": "тыlіӈіlуlэ́тјӓ̂ӄ",
+   "resolved": "тыlіӈіlуlэ́тјӓ̂ӄ: U+006C tall l (x3), U+0456 і, U+04C8 ӈ, U+0301 acute on э, U+0458 ј, U+0308 diaeresis and U+0302 circumflex on а, U+04C4 ӄ",
+   "class": "semantic",
+   "note": "footnote 2: «тыlіӈіlуlэ́тјӓ̂ӄ — я чувствую дрожь въ сердцѣ», I feel a trembling in the heart. Fourth letter is н with a hook (ӈ), diaeresis and circumflex both on the final-syllable а."
+  },
+  "39": {
+   "text": "3) Говоритъ воронъ."
+  },
+  "40": {
+   "text": "4) мазны."
+  },
+  "41": {
+   "text": "5) ђајынlеlа́lен ђанlыwђенто́lен.",
+   "native": "ђајынlеlа́lен ђанlыwђенто́lен",
+   "resolved": "ђајынlеlа́lен ђанlыwђенто́lен: U+0452 ђ (x3), U+0458 ј, U+006C tall l (x4), U+0301 acute on а and on о, U+0077 w",
+   "class": "doubt",
+   "note": "Footnote 5, unglossed. The coordinator read both words' first letters at 4x against the key: each is ђ (a flat top bar with a down-serif, the bowl falling into the hook), with no К-arm, so not ӄ as the reader keyed. ђ and w inside the second word are as the reader read them."
+  },
+  "42": {
+   "text": "6) ӄа́с̧му-wа́ырђын.",
+   "as_typed": "6) {k_1a's)mu-w_0a'yrg_1yn}.",
+   "native": "ӄа́с̧му-wа́ырђын",
+   "resolved": "ӄа́с̧му-wа́ырђын: U+04C4 ӄ, U+0301 acute on а (x2), U+0327 cedilla on с, U+0077 w, U+0452 ђ",
+   "class": "semantic",
+   "note": "Footnote 6: ӄа́с̧му-wа́ырђын, typed from its key, and the scan agrees. This page gives no gloss; 1-107 glosses the form «несчастье», misfortune."
+  }
+ }
+}

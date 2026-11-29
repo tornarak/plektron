@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Layout>
+    <Page ID="corr_page_1-215" PHYSICAL_IMG_NR="1" WIDTH="4752" HEIGHT="6944">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4752" HEIGHT="6944">
+        <TextBlock ID="corr_1-215-747_block" HPOS="993" VPOS="747" WIDTH="2647" HEIGHT="109">
+          <Shape>
+            <Polygon POINTS="993 747 3640 747 3640 856 993 856"/>
+          </Shape>
+          <TextLine ID="corr_1-215-747" BASELINE="993 856 3640 856" HPOS="993" VPOS="747" WIDTH="2647" HEIGHT="109">
+            <Shape>
+              <Polygon POINTS="993 747 3640 747 3640 856 993 856"/>
+            </Shape>
+            <String CONTENT="Изъ четырехъ камешковъ — четыре человѣка, тоже стоятъ." HPOS="993" VPOS="747" WIDTH="2647" HEIGHT="109"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="corr_1-215-767_block" HPOS="602" VPOS="767" WIDTH="334" HEIGHT="82">
+          <Shape>
+            <Polygon POINTS="602 767 936 767 936 849 602 849"/>
+          </Shape>
+          <TextLine ID="corr_1-215-767" BASELINE="602 849 936 849" HPOS="602" VPOS="767" WIDTH="334" HEIGHT="82">
+            <Shape>
+              <Polygon POINTS="602 767 936 767 936 849 602 849"/>
+            </Shape>
+            <String CONTENT="хребетъ." HPOS="602" VPOS="767" WIDTH="334" HEIGHT="82"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="corr_1-215-2121_block" HPOS="606" VPOS="2121" WIDTH="3023" HEIGHT="120">
+          <Shape>
+            <Polygon POINTS="606 2121 3629 2121 3629 2241 606 2241"/>
+          </Shape>
+          <TextLine ID="corr_1-215-2121" BASELINE="606 2241 3629 2241" HPOS="606" VPOS="2121" WIDTH="3023" HEIGHT="120">
+            <Shape>
+              <Polygon POINTS="606 2121 3629 2121 3629 2241 606 2241"/>
+            </Shape>
+            <String CONTENT="" HPOS="606" VPOS="2121" WIDTH="3023" HEIGHT="120"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

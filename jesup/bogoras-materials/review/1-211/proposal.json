@@ -1,0 +1,74 @@
+{
+  "ref": "1-211",
+  "contamination": {
+    "blind": false,
+    "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+  },
+  "lines": {
+    "0": {
+      "text": "I,48 МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 155"
+    },
+    "4": {
+      "text": "182. мелко, мелко! 183. лодка разбилась. 184. лодка починена. 185. вверхъ"
+    },
+    "5": {
+      "text": "парусъ! 186. міръ спокоенъ (погода хороша)."
+    },
+    "6": {
+      "text": "Примѣчанія къ №48."
+    },
+    "7": {
+      "text": "1. Mémoires de l’Académie Impériale des Sciences de St.-Pétersbourg. VII-e",
+      "resolved": "French: U+0301 acute on é in Mémoires, Académie, Impériale, Pétersbourg"
+    },
+    "8": {
+      "text": "Série. Tome III, №10. Всѣ образцы фразъ возстановлены мной по возможности",
+      "resolved": "French: U+0301 acute on é in Série"
+    },
+    "9": {
+      "text": "близко къ подлиннику за исключеніемъ отступленій, потребовавшихся для сохраненія"
+    },
+    "10": {
+      "text": "",
+      "note": "speck, a copy read it as a digit",
+      "class": "artifact"
+    },
+    "11": {
+      "text": "смысла."
+    },
+    "12": {
+      "text": "2. 114. Кукэ̀ł-і́рын — собственно «одежда изъ американской выхухоли",
+      "native": "Кукэ̀ł-і́рын",
+      "resolved": "Кукэ̀ł-і́рын: U+0300 grave on э, U+0142 barred ł (read as т by copies), U+0301 acute on і",
+      "note": "Кукэ̀ł-і́рын: read by the coordinator against the 2x glyph key. The letter before the hyphen is the barred ł (a stem crossed at mid-height), not the T-shaped т the copies read. The curl under the к stands apart, so it is plain к; the mark over э is a grave. Gloss: «одежда изъ американской выхухоли», a garment of American desman (skin).",
+      "class": "draft"
+    },
+    "13": {
+      "text": "кукэ́ðӓн». Приморскіе чукчи привозятъ такія одежды на Анюйскую ярмарку для",
+      "native": "кукэ́ðӓн",
+      "resolved": "кукэ́ðӓн: U+0301 acute on э, U+00F0 forked ð, U+04D3 ӓ (diaeresis)",
+      "note": "кукэ́ðӓн: acute on э, forked ð, ӓ with diaeresis; copies read кукэдан",
+      "class": "draft"
+    },
+    "14": {
+      "text": "продажи; колымчане называютъ ихъ «мышьими парками». Человѣкъ, переводившій"
+    },
+    "15": {
+      "text": "русскія фразы на чукотскій языкъ, смѣшалъ кукэ́ðӓн съ обыкновенной мышью пі-",
+      "native": "кукэ́ðӓн пі-",
+      "resolved": "кукэ́ðӓн: U+0301 acute on э, U+00F0 forked ð, U+04D3 ӓ; пі-: plain",
+      "note": "кукэ́ðӓн: forked ð and ӓ with diaeresis (no circumflex); copies read кукэдан/куколан",
+      "class": "draft"
+    },
+    "16": {
+      "text": "пы́кыlђын и у него вышло pipixilnit irenit (піпы́кыlђ-і́рыт), т. е. нѣчто вовсе",
+      "native": "пы́кыlђын pipixilnit irenit піпы́кыlђ-і́рыт",
+      "resolved": "пы́кыlђын: U+0301 acute on ы, U+006C tall l, U+0452 ђ; pipixilnit irenit Latin; піпы́кыlђ-і́рыт: U+0301 acute on ы and on і, U+006C tall l, U+0452 ђ",
+      "note": "pipixilnit irenit: a Latin transcription as printed, quoting the Russian's mistranslation; піпы́кыlђ-і́рыт is given in brackets as the Chukchi, and піпы́кыlђын (l15-16) is the mouse. The stray curl under the i of nit is ignored.",
+      "class": "semantic"
+    },
+    "17": {
+      "text": "не существующее въ дѣйствительности."
+    }
+  }
+}
