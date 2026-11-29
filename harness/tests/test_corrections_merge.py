@@ -110,6 +110,20 @@ def test_a_correction_takes_an_index_after_the_altos_last(corrected):
     assert added[0]["line_id"] == "corr_1-048-300"
 
 
+def test_several_corrections_take_consecutive_indices(page):
+    """`restore` joins on `range(len(recs))`, so an index space with holes is a
+    page it refuses. Three corrections were numbered 4, 6, 8 — the ALTO's count
+    added once per append on top of the loop counter (1-215, 2026-11-29)."""
+    tmp_path, alto = page
+    corr.save_lines("1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340},
+                              {"x0": 100, "y0": 320, "x1": 500, "y1": 360},
+                              {"x0": 100, "y0": 1450, "x1": 900, "y1": 1500}],
+                    tmp_path)
+    recs = page_lines(alto, tmp_path)
+    assert sorted(r["index"] for r in recs) == list(range(len(recs)))
+    assert sorted(r["index"] for r in recs if r["src"] == "corr") == [4, 5, 6]
+
+
 def test_no_existing_identity_moves(corrected):
     """The whole reason the overlay is safe: every decision keyed against this
     page before the correction existed still names the line it named."""
