@@ -52,6 +52,19 @@ the last look a Russian line gets. Per page:
   The editor ruled specks on both such marks in the 2026-11-24 batches: 1-066
   l21 «припекѣ», which the coordinator keyed as an acute, and 1-082 l21 `таӈ`,
   whose dot a reader keyed and the coordinator let stand.
+- **Every `н` and `п` in a native form gets a corpus check** (the editor,
+  2026-11-29; the contract's rule, run again across the batch).
+  `proposal marks` folds the pair (`en-pe` in `config/marks.json`), so its
+  `conflict` rows are the batch's н/п spellings against the store and against
+  each other; `lexicon conflicts` is the same over all of `gt/ocr/`. For each
+  form, look up both spellings and the stem, and read the counterpart. A split
+  goes to the editor as a `doubt` naming both spellings and their pages, and the
+  editor keys what the print sets: the check finds the question, it does not
+  answer it. The first census (2026-11-29, 245 restored pages) raised three:
+  `ђрэ́н` 1-163 l13, ruled `ђрэ́п` (1-256 l36, and the plural `ђрэ́пыт` four
+  times); `Пэрру́нэр` against `Пэрру́пэр` on one page (1-273 l12, l32), both kept
+  as printed; and `һѵні́lыт` 1-257 l36 against 1-086's `ђѵпі́lын`, kept, which
+  only the stem lookup reached, since two letters differ.
 - The same name across the batch's pages is spelled one way, or the difference
   is in a `doubt`. Readers in one batch do not see each other's forms, so this is
   the only place two spellings meet before the editor's queue.

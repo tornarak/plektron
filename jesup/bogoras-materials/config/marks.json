@@ -25,6 +25,20 @@
    "ending": ["ін", "ен"],
    "prefix": ["ны", "ні", "не"],
    "note": "2026-11-16: -ӄін/-ӄен after ны-/ні-/не- 8, -ђін/-ђен there 0 (ныкіlвэ́јӄін, нена́реӄен); The Chukchee nɪ-…-qin/-qen 23. Without the prefix there is no prior (-ӄін 1, -ђін 2), which is why the prefix scopes it."
+  },
+  {
+   "name": "en-pe",
+   "expected": "н",
+   "confusable": "п",
+   "position": "any",
+   "note": "2026-11-29: the bitonal scan loses н's hairline crossbar and п's top bar alike, so the letter's shape does not separate them. Sense settled the Russian both ways: н read as п 1-207 l34 l38, 1-215 l5, 1-253 l3, 1-271 l6; п read as н or и 1-224 l25, 1-250 l19. Unscoped, so conflict's fold collapses the pair and a native word spelled both ways across pages surfaces (1-257 l36 һѵні́lыт against 1-086 ђѵпі́lын). The editor, 2026-11-29: н/п is settled by corpus analysis, not by the shape."
+  },
+  {
+   "name": "en-pe-capital",
+   "expected": "Н",
+   "confusable": "П",
+   "position": "initial",
+   "note": "2026-11-29: en-pe for the capital. The fold replaces before it casefolds, so a lowercase pair alone leaves Нетра́ӈ and Петра́ӈ in two buckets."
   }
  ],
  "rare_max_pct": 10.0,

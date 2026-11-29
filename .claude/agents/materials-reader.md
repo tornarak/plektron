@@ -136,7 +136,8 @@ finish.
   Read it where the sense is not plain.
 - **Where the bitonal scan loses a hairline**, so the ink cannot tell `н` from
   `п` (`на-/сквозь`, `свирѣпый`), the Russian sense decides, and a `draft` note
-  says so. That is Russian, which is yours; a native form never gets this.
+  says so. That is Russian, which is yours; a native form never gets this: its
+  `н`/`п` is checked against the corpus (Keying conventions).
 - A line that is a speck (a box a few pixels wide that a copy read as `1`) is
   keyed empty, with an `artifact` note.
 - **Each box holds what is printed under it.** The copies often box one initial
@@ -255,6 +256,23 @@ note saying whose spelling it is. Spell each form's codepoints in
   editor's corrections cluster where there is no prior, on the first letter
   (1-039, 1-182, 1-283, 1-362, 1-086). **A curl under a plain `К`, separate from
   its stroke, is `к`**: only a stroke that runs into the hook is `ӄ` (below).
+- **In a native form, every `н` and `п` is checked against the corpus** (the
+  editor, 2026-11-29). The bitonal scan loses `н`'s hairline crossbar and `п`'s
+  top bar alike, so two bare stems are either letter, and a stub where a bar
+  was is no evidence: 1-163 l13's reader read one as `н`, and the editor ruled
+  `ђрэ́п`. The step-4 lookup asks the form with each letter and its stem with
+  the ending cut (`ѵні ѵпі` reached 1-086's `ђѵпі́lын`, "worker", for 1-257's
+  `һѵні́lыт`, "workers"), and the counterpart is read (*The Chukchee*'s Latin
+  type does not confuse `p` with `n`). Key what the print sets. Where the
+  corpus spells the word with the other letter, put a `doubt` on the line
+  naming both spellings and where each is printed; the editor rules. Never
+  respell to match: the book sets one word both ways, and both stand as
+  printed (`Пэрру́нэр` 1-273 l12 and `Пэрру́пэр` l32, a guillemot; `һѵні́lыт`
+  against `ђѵпі́lын`). Frequency decides nothing either. At the head of a word
+  there is no prior (counted 2026-11-29 by `harness lexicon native`:
+  *Materials* `н` 105 / `п` 77 types, *The Chukchee* `n` 83 / `p` 79), and
+  inside a word `н`'s lead (852 / 105 types; *The Chukchee* 816 / 130) did not
+  hold for `ђрэ́п`.
 - **The tall `l` is one letter however the layers read it.** `һ` is also a real
   letter (`-чһын`), so the scan decides each one.
 - **A hook below `є` or `һ` is ignored** (the editor, 2026-11-16: printed
