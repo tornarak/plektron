@@ -227,6 +227,25 @@ def test_an_explanation_downgrades_but_does_not_delete(tmp_path):
     assert "2-035" in fn[0]["detail"]
     # The problem is not displaced by the explanation — both are present.
     assert "occur once" in fn[0]["detail"]
+    # And it stops gating: the explanation is all a reader can do about it.
+    from harness.proposal_check import ADVISORY
+    assert fn[0]["severity"] == ADVISORY
+
+
+def test_an_unexplained_pairing_still_gates(tmp_path):
+    fn = [i for i in check(_proposal(tmp_path, ["dances.¹ The woman"]))
+          if i["issue"] == "footnote markers"]
+    assert fn[0]["severity"] == DEFECT
+
+
+def test_an_explanation_does_not_discharge_a_bare_ascii_opener(tmp_path):
+    """An ASCII digit opening a note is the keying, not the print: the remedy is
+    the superscript, and a sentence about it must not stop the gate."""
+    path = _proposal(tmp_path, ["dances.¹ The woman", "1 See Chapter XIV."],
+                     footnotes="the opener is printed as a full-size digit")
+    fn = [i for i in check(path) if i["issue"] == "footnote markers"]
+    assert len(fn) == 1 and fn[0]["severity"] == DEFECT
+    assert "bare ASCII" in fn[0]["detail"]
 
 
 def test_explanation_accepts_a_bare_string_too(tmp_path):

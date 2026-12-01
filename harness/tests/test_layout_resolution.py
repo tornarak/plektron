@@ -84,6 +84,14 @@ def test_the_cli_exits_2_outside_a_text_and_the_repo_groups_still_answer(capsys)
         os.chdir(repo_root() / "jesup" / "bogoras-chukchi")
 
 
+def test_verbs_reads_the_harness_reference_whatever_root_names(capsys):
+    """A reading pass types `--root jesup/bogoras-materials` on every call, and
+    `verbs show` looked for `harness/VERBS.md` under it."""
+    text = repo_root() / "jesup" / "bogoras-materials"
+    assert cli.main(["verbs", "show", "tei diff", "--root", str(text)]) == 0
+    assert "### tei diff" in capsys.readouterr().out
+
+
 def test_a_text_composes_over_its_workspace_by_relative_path(tmp_path):
     """Reads fall through; a write lands in the workspace unless the text holds the
     store, so adding one entry cannot start shadowing all of them."""
