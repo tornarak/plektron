@@ -23,7 +23,7 @@ from ..detectors import native_corpus
 from ..marks import marks as marks_report
 from ..parallel import ptrack
 from ..paths import proposal_path
-from ..proposal_check import DEFECT, _parse_which, line_codepoints, replace_in_field
+from ..proposal_check import DEFECT, _parse_which, line_codepoints, replace_in_field, shift_lines
 from ..proposal_check import _lexicon_loader as lexicon_loader
 from ..proposal_check import check as check_proposal
 from ..proposal_check import fix as fix_proposal
@@ -177,6 +177,21 @@ def register(cli):
              "(default), \"first\", \"last\", an occurrence number "
              "(\"3\"), or an inclusive range (\"2:4\"), all 1-based, "
              "left to right")
+
+    p = _target(action(g, "shift", run_shift, section="Editing one field",
+                       help="move a run of lines' entries one box, every field "
+                       "with its text, when the text layer set that block a whole "
+                       "line off its print: one box of the run lies on blank paper "
+                       "and one printed line had none until it was drawn in `ocr "
+                       "edit`. The decision, if there is one, moves the same way"
+                       "\n\nFIRST, LAST: the run's first and last line index."))
+    arg(p, "first", metavar="FIRST", type=int)
+    arg(p, "last", metavar="LAST", type=int)
+    opt(p, "--into", required=True, type=int,
+        help="the drawn box's index, which takes the text that leaves the run")
+    opt(p, "--move", required=True, type=click.Choice(["down", "up"]),
+        help="which way each text moves: down for a run set a line high (its "
+             "first box empty, its last line unboxed), up for one set a line low")
 
     p = action(g, "marks", run_marks, section="Checking",
                help="is the character distribution of these readings "
@@ -367,6 +382,21 @@ def run_set(a) -> int:
         raise ValueError(f"{', '.join(bad[:5])}: every key is a line index and "
                          "every value is the field's text")
     out(a, set_proposal_fields(_path(a), values, a.field, a.root))
+    return 0
+
+
+def run_shift(a) -> int:
+    from ..lines import alto_for_lines, page_lines
+    from ..recognize import MZDIR
+    alto = alto_for_lines(a.ref, a.root, MZDIR)
+    # The page's lines, drawn ones included: a target the page does not hold is
+    # refused before anything moves, since restore would drop its text in silence.
+    known = ({str(r["index"]) for r in page_lines(alto, a.root, ref=a.ref)}
+             if alto.exists() else None)
+    path = _path(a)
+    out(a, shift_lines(path, a.first, a.last, a.into,
+                       1 if a.move == "down" else -1, known,
+                       path.with_name("decision.json")))
     return 0
 
 

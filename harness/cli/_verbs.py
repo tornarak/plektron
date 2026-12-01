@@ -31,7 +31,11 @@ def register(cli):
 
 def run_show(a) -> int:
     q = " ".join(a.query or ())
-    rec = lookup(q, a.root)
+    # **The reference is the harness's, not the text's**, so it is read from the
+    # checkout this code runs from, whatever `--root` names. Passing `a.root`
+    # made `--root jesup/bogoras-materials` — the form every reading pass types —
+    # look for `harness/VERBS.md` inside the text and report it missing.
+    rec = lookup(q)
     # The prose goes to stdout as prose. `out()` would wrap it in a table, which
     # is the one shape a reference entry must not arrive in — it is written to be
     # read, and the tables in it are part of the text.

@@ -217,3 +217,25 @@ def test_the_write_is_atomic_leaving_no_temp_behind(tmp_path):
     p = _proposal(tmp_path, {"1": {"text": "a"}})
     set_fields(p, {"1": "one"}, "text")
     assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_an_empty_value_removes_a_field_but_never_the_text(tmp_path):
+    """A note moved to another line left its class stranded on the first, and the
+    one value meaning "none" was refused: `""` is outside the closed vocabulary.
+    An empty `text` is a blank line, which is a reading, so it is kept."""
+    from harness.proposal_check import set_field
+    p = _proposal(tmp_path, {"1": {"text": "a", "class": "draft", "note": "n"},
+                             "2": {"text": "b", "class": "print", "note": "m"}})
+    r = set_fields(p, {"1": "", "2": ""}, "class")
+    assert r["changed"] == "1,2"
+    set_field(p, "1", "note", "")
+    set_field(p, "2", "text", "")
+    assert _lines(p) == {"1": {"text": "a"}, "2": {"text": "", "note": "m"}}
+    # Removing what is already absent changes nothing, and says so.
+    assert set_fields(p, {"1": ""}, "note")["unchanged"] == "1"
+
+
+def test_a_class_outside_the_vocabulary_is_still_refused(tmp_path):
+    p = _proposal(tmp_path, {"1": {"text": "a"}})
+    with pytest.raises(ValueError, match="not a note class"):
+        set_fields(p, {"1": "drafty"}, "class")

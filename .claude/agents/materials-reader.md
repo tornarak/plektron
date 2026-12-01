@@ -339,7 +339,9 @@ the line to them:
 `--values` takes the JSON inline: the guard refuses redirection and pipes. **Type
 the characters themselves**, never `\u` escapes, and check after each write that
 no Latin letter reached a Cyrillic word: `proposal codepoints REF N` spells a
-line out.
+line out. A value holding an apostrophe — a handle's stress, `{Katta'm}` — ends a
+single-quoted argument, so put that call's object in double quotes and escape its
+own: `--values "{\"20\": \"… {Katta'm} …\"}"`.
 
 ## What to report back
 

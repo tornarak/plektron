@@ -612,7 +612,7 @@ def _validated(field: str, value: str) -> str:
     missing class to everything downstream, and a note whose class silently means
     nothing is exactly the unmarked span the pass exists to prevent.
     """
-    if field == "class" and value not in NOTE_CLASSES:
+    if field == "class" and value and value not in NOTE_CLASSES:
         raise ValueError(
             f"{value!r} is not a note class — expected one of "
             f"{', '.join(NOTE_CLASSES)}")
@@ -635,13 +635,27 @@ def set_field(path: Path, line: str, field: str, value: str,
     rec = data.setdefault("lines", {}).setdefault(line, {})
     text, typed = _expanded(_validated(field, value), field, root)
     before = rec.get(field)
-    rec[field] = unicodedata.normalize("NFD", text)
+    _put(rec, field, unicodedata.normalize("NFD", text))
     _set_as_typed(rec, field, typed)
     _write_json(path, data, _src,
                 {"by": "proposal set", "field": field,
-                 "edits": [{"line": line, "from": before, "to": rec[field]}]})
+                 "edits": [{"line": line, "from": before, "to": rec.get(field)}]})
     return {"path": str(path), "line": line, "field": field,
             "expanded": typed or ""}
+
+
+def _put(rec: dict, field: str, value: str) -> None:
+    """Write a line's field; **an empty value removes any field but `text`.**
+
+    An empty `text` is a reading — the line is blank — so it is kept. An empty
+    `class`, `note`, `native` or `resolved` asserts nothing, and leaving `""`
+    behind made a withdrawn class unwithdrawable: `""` is outside the closed
+    vocabulary, so the one value that meant "none" was refused at the write, and
+    a note moved to another line left its class stranded on the first."""
+    if value or field == "text":
+        rec[field] = value
+    else:
+        rec.pop(field, None)
 
 
 def _set_as_typed(rec: dict, field: str, typed: str | None) -> None:
@@ -702,10 +716,11 @@ def set_fields(path: Path, values: dict, field: str,
         text, typed = resolved[str(line)]
         new = unicodedata.normalize("NFD", text)
         before = rec.get(field)
-        (same if before == new else changed).append(str(line))
-        if before != new:
-            edits.append({"line": str(line), "from": before, "to": new})
-        rec[field] = new
+        after = new if new or field == "text" else None
+        (same if before == after else changed).append(str(line))
+        if before != after:
+            edits.append({"line": str(line), "from": before, "to": after})
+        _put(rec, field, new)
         _set_as_typed(rec, field, typed)
         if typed is not None:
             expanded.append(str(line))
@@ -717,6 +732,97 @@ def set_fields(path: Path, values: dict, field: str,
     return {"path": str(path), "field": field, "set": len(values),
             "changed": ",".join(changed), "unchanged": ",".join(same),
             "expanded": ",".join(expanded)}
+
+
+def shift_lines(path: Path, first: int, last: int, into: int, by: int,
+                known: set[str] | None = None,
+                decision: Path | None = None) -> dict:
+    """Move a run of lines' entries one box, whole, when the boxes sit a line off.
+
+    **The shape it repairs.** The text layer can set a block of rows a whole line
+    off its print (`1-432`, `1-342`; a sweep of the unread pages found four more):
+    one box of the run lies on blank paper or a rule, and one printed line has no
+    box until the editor draws it (`ocr edit`), which appends it after the page's
+    last index. Read by witness index, every text of the run then sits in the box
+    beside its own. `by=1` is a run set a line high — each entry moves down a box,
+    the last into the drawn one, and the first is left empty; `by=-1` is a run set
+    a line low — each moves up, the first into the drawn one, the last left empty.
+
+    **Whole entries, not fields.** Every field travels with its text — `class`,
+    `note`, `native`, `resolved` and `as_typed` — which `proposal set` cannot do: a
+    text written there is a new reading and drops `as_typed`, as it should, and
+    `1-342`'s move by `set` lost one and stranded five notes on the lines they had
+    left. The vacated box gets an empty `text` and nothing else; what it is (an
+    `artifact`, and why) is the caller's to say with `proposal set`.
+
+    `decision`, when it exists, moves by the same map: an adjudication belongs to
+    the text it adjudicated, and left in place it would be restored onto the
+    neighbouring line. Every check runs before either file is written.
+    """
+    if by not in (1, -1):
+        raise ValueError(f"--by is 1 (the run sits a line high) or -1 (a line "
+                         f"low), not {by}")
+    if not first < last:
+        raise ValueError(f"the run {first}..{last} must name at least two lines, "
+                         "first before last")
+    if first <= into <= last:
+        raise ValueError(f"{into} is inside the run {first}..{last}: the drawn box "
+                         "takes the text that leaves the run, so it lies outside it")
+    run = [str(i) for i in range(first, last + 1)]
+    if known is not None:
+        missing = [k for k in [*run, str(into)] if k not in known]
+        if missing:
+            raise ValueError(f"no line {', '.join(missing)} on the page — draw the "
+                             "missing box in `ocr edit` first; its index is the "
+                             "one it is given there")
+    # The map, old index -> new. The end that leaves the run goes into the drawn
+    # box; the other end is vacated.
+    if by == 1:
+        moves = {run[i]: run[i + 1] for i in range(len(run) - 1)} | {run[-1]: str(into)}
+        vacated = run[0]
+    else:
+        moves = {run[i]: run[i - 1] for i in range(1, len(run))} | {run[0]: str(into)}
+        vacated = run[-1]
+
+    def remap(lines: dict, what: str) -> dict:
+        held = lines.get(str(into))
+        if held and (held.get("text") if isinstance(held, dict) else held):
+            raise ValueError(f"{what} line {into} already holds text; the drawn box "
+                             "must be empty before a text moves into it")
+        out = {k: v for k, v in lines.items() if k not in moves}
+        out.pop(str(into), None)
+        for old, new in moves.items():
+            if old in lines:
+                out[new] = lines[old]
+        return out
+
+    _src = path.read_text(encoding="utf-8")
+    data = json.loads(_src)
+    lines = data.setdefault("lines", {})
+    new_lines = remap(lines, "proposal")
+    new_lines[vacated] = {"text": ""}
+    dec_src = dec = None
+    if decision is not None and decision.exists():
+        dec_src = decision.read_text(encoding="utf-8")
+        dec = json.loads(dec_src)
+        dec["lines"] = remap(dec.get("lines", {}), "decision")
+
+    def ordered(d: dict) -> dict:
+        return dict(sorted(d.items(), key=lambda kv: (len(kv[0]), kv[0])))
+
+    data["lines"] = ordered(new_lines)
+    act = {"by": "proposal shift", "first": first, "last": last, "into": into,
+           "by_lines": by, "moves": moves, "vacated": vacated}
+    _write_json(path, data, _src, act)
+    moved_decisions = []
+    if dec is not None:
+        moved_decisions = [old for old in moves
+                           if old in json.loads(dec_src).get("lines", {})]
+        dec["lines"] = ordered(dec["lines"])
+        _write_json(decision, dec, dec_src, act)
+    return {"path": str(path), "moved": len(moves),
+            "map": ", ".join(f"{o}->{n}" for o, n in moves.items()),
+            "vacated": vacated, "decisions_moved": ",".join(moved_decisions)}
 
 
 def _write_json(path: Path, data: dict, original: str, act: dict,
@@ -1249,6 +1355,10 @@ def _footnote_issues(data: dict, paren_opener: bool = False) -> list[dict]:
     if rep["singletons"]:
         problems.append(f"marker(s) {rep['singletons']} occur once; each is printed "
                         "twice (body reference + note opener)")
+    # A broken pairing can be the print's (a seam, a compositor's slip), so the
+    # reader discharges it by saying why. A bare ASCII opener cannot: it is the
+    # keying, and the remedy is the superscript, never a sentence about it.
+    pairing_only = not rep["ascii_openers"]
     for op in rep["ascii_openers"]:
         problems.append(f"line {op['line']} opens with bare ASCII {op['digit']!r} — "
                         f"footnote markers are keyed as the superscript digit, never "
@@ -1271,7 +1381,13 @@ def _footnote_issues(data: dict, paren_opener: bool = False) -> list[dict]:
     detail = "; ".join(problems)
     if explained:
         detail += f" — explained: {explained}"
-    return out + [issue("-", "footnote markers", detail=detail)]
+    # **Explained, it is an advisory**: a gate must be satisfiable by the actor it
+    # gates, and the explanation is everything a reader can do about a marker the
+    # print itself left unpaired. It gated anyway, so `1-297` (a body reference
+    # set as ² against its note's ¹) exited 1 with the reason written, and exit 1
+    # stopped telling a miskeyed marker from an explained one.
+    return out + [issue("-", "footnote markers", detail=detail,
+                        severity=ADVISORY if explained and pairing_only else DEFECT)]
 
 
 def fix(path: Path, root: Path | None = None) -> dict:

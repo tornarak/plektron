@@ -379,6 +379,8 @@ SINGLE_REF_OK = {
         "LINE/--field/--value name one entry of one proposal",
     ("proposal", "replace"):
         "the same; a line index is an identity belonging to exactly one page",
+    ("proposal", "shift"):
+        "the same; FIRST, LAST and --into are line indices of one page",
 }
 
 # **Plural actions that deliberately have no corpus form.** The rule is that a

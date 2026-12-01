@@ -68,6 +68,13 @@ the last look a Russian line gets. Per page:
 - The same name across the batch's pages is spelled one way, or the difference
   is in a `doubt`. Readers in one batch do not see each other's forms, so this is
   the only place two spellings meet before the editor's queue.
+- No block of boxes sits a line off its print. `ocr gaps` shows it as a
+  full-width band in the text column: one printed line with no box, and one box
+  of the block on blank paper or a rule. The editor draws the missing box in
+  `ocr edit`; then `proposal shift REF FIRST LAST --into N --move down|up` moves
+  the block's entries, and `proposal set` gives the vacated box `artifact` and
+  why. `1-432`, `1-342`; a sweep on 2026-12-01 found `1-361` and `1-423` (body)
+  and `1-363` and `1-387` (footnotes) among the unread pages.
 
 Then the editor reviews the batch **in two passes, doubts first** (the editor,
 2026-11-21):
