@@ -1,0 +1,158 @@
+{
+ "ref": "1-278",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "222 Г. БОГОРАЗЪ, II,82.",
+   "class": "layout",
+   "note": "Running head letterspaced, keyed unspaced; folio 222 and II,82 read off the copies (apparatus cannot be zoomed)."
+  },
+  "1": {
+   "text": "В.",
+   "class": "layout",
+   "note": "The copies box the initial В. of the running head separately; keyed on its own, line 0 without it."
+  },
+  "2": {
+   "text": "ставилъ противъ двери. Тогда пришелъ (гость). «Пришелъ?» — «Да¹)!» —",
+   "class": "print",
+   "note": "Footnote mark keyed as printed: raised 1 then full-size paren, Да¹), footnote 1 at foot (l39)."
+  },
+  "3": {
+   "text": "«Ну, входи!» Полѣзъ, не могъ пролѣзть; пролѣзъ подъ землею, вышелъ за"
+  },
+  "4": {
+   "text": "задней стѣной. «Гдѣ ты?» — «Снаружи. Вотъ!» — «Отчего ты не входишь?"
+  },
+  "5": {
+   "text": "Какой ты, право!» Гость обошелъ кругомъ. «Войди!» Опять полѣзъ, опять"
+  },
+  "6": {
+   "text": "не смогъ; прошелъ подъ землею, вышелъ наружу. «Гдѣ ты?» — «Вотъ я"
+  },
+  "7": {
+   "text": "(снаружи)!» — «Отчего ты не входишь? Какой ты, право!» Тогда Кукуль-"
+  },
+  "8": {
+   "text": "пынъ снялъ преграду, — гость влѣзъ въ пологъ. «Однако, ты хотѣлъ видѣть"
+  },
+  "9": {
+   "text": "Кукульпына! Какой ты, право! Подайте ѣду!» Взяли по позвонку. Кукуль-"
+  },
+  "10": {
+   "text": "пынъ свой ѣстъ, ѣстъ, ѣстъ; тяпкинецъ взялъ позвонокъ, только куснулъ.",
+   "class": "draft",
+   "note": "ѣстъ, ѣстъ, ѣстъ, \"eats, eats, eats\": the finite verb, and the scan prints ъ on all three (coordinator, 2×). Both copies read ѣсть, the infinitive, in two or three places."
+  },
+  "11": {
+   "text": "«А-а! камень!» Смотритъ: мясо, настоящее; только въ ротъ камень."
+  },
+  "12": {
+   "text": "Кукульпынъ съѣлъ свой. «Ты отчего не ѣшь?» — «Ӄо!» Отнялъ у него,",
+   "as_typed": "Кукульпынъ съѣлъ свой. «Ты отчего не ѣшь?» — «{K_1o}!» Отнялъ у него,",
+   "native": "Ӄо",
+   "resolved": "Ӄо: U+04C3 Ӄ capital ka with hook (stroke runs into the hook), U+043E о",
+   "class": "draft",
+   "note": "Ӄо!: a К whose stroke runs into the hook, as the key's ӄ and the ratified Ӄо (1-229, 1-246); both copies Ко. No gloss is printed for it."
+  },
+  "13": {
+   "text": "самъ съѣлъ. «Ну, я не голоденъ, пусть такъ буду!» — «Однако ты хотѣлъ"
+  },
+  "14": {
+   "text": "видѣть Кукульпына! Какой же ты, право!» Во время ѣды кричитъ на"
+  },
+  "15": {
+   "text": "дворъ: «Гага! Гость! Ставь другой пологъ!» О! кто-то суетится на дворѣ,"
+  },
+  "16": {
+   "text": "такъ и разставляетъ жерди, звенитъ браслетами, гремитъ ожерельями,"
+  },
+  "17": {
+   "text": "торопится. «Ты гдѣ станешь спать?» — «Самъ знаешь!» — «Спи здѣсь!» —"
+  },
+  "18": {
+   "text": "«Пусть я стану спать въ другомъ пологу!» — «Э-э!» Вышелъ, вошелъ въ"
+  },
+  "19": {
+   "text": "другой пологъ. Гость слышитъ у нихъ такое веселье, такой смѣхъ, возня,"
+  },
+  "20": {
+   "text": "звонъ браслетовъ, громъ ожерелій. Имъ, видно, весело. Протянулъ руки,"
+  },
+  "21": {
+   "text": "снялъ свою обувь съ грядки, выворотилъ, надѣлъ, вылѣзъ. Вошелъ въ"
+  },
+  "22": {
+   "text": "другой пологъ: одинъ Кукульпынъ. «Ты зачѣмъ?» Говоритъ: «Я здѣсь"
+  },
+  "23": {
+   "text": "спать стану!» — «Твой умъ!» Вышелъ Кукульпынъ, пролѣзъ къ первой"
+  },
+  "24": {
+   "text": "женѣ. Тяпкинецъ сидитъ одинъ, ждетъ. Нѣту. «Войди», говоритъ; «гдѣ ты?»"
+  },
+  "25": {
+   "text": "Кто войдетъ? Никого нѣту. Сидитъ, сидитъ; полѣзъ въ первый пологъ."
+  },
+  "26": {
+   "text": "«Ты зачѣмъ?» — «Тутъ стану спать!» — «Ладно!» Вышелъ Кукульпынъ,"
+  },
+  "27": {
+   "text": "полѣзъ въ тотъ пологъ; опять такой шумъ, возня, веселье, громъ ожерелій,"
+  },
+  "28": {
+   "text": "звонъ браслетовъ. Тяпкинецъ слушалъ, слушалъ, опять снялъ обувь съ"
+  },
+  "29": {
+   "text": "грядки, выворотилъ ее, надѣлъ, полѣзъ въ другой пологъ: опять Кукуль-"
+  },
+  "30": {
+   "text": "пынъ одинъ. «Ты зачѣмъ?» — «Я тутъ спать стану.» — «Самъ знаешь!»",
+   "class": "draft",
+   "note": "Closing quote follows the full stop: стану.» ; finite verbs in the copies read ь (говорить, кричить, смотрить, ждеть, войдеть, значить, гремить) are keyed ъ by the ь prior; scan confirmed only for сидитъ (l31)."
+  },
+  "31": {
+   "text": "Ушелъ Кукульпынъ въ первый пологъ. Сидитъ тяпкинецъ — нѣту! «Войди!»",
+   "class": "draft",
+   "note": "Scan shows a long dash after тяпкинецъ (copy A has a tight hyphen); keyed spaced dash. Сидитъ read ъ at the scan."
+  },
+  "32": {
+   "text": "кричитъ. Кто войдетъ? Нѣту! Опять вернулся въ первый пологъ. «Ты за-"
+  },
+  "33": {
+   "text": "чѣмъ?» — «Здѣсь спать стану!» — «Самъ знаешь!» Вышелъ Кукульпынъ,"
+  },
+  "34": {
+   "text": "вошелъ въ другой пологъ: опять шумъ, веселье, звонъ браслетовъ, громъ"
+  },
+  "35": {
+   "text": "ожерелій, смѣхъ. Гость опять за обувью. Старая жена говоритъ: «Куда"
+  },
+  "36": {
+   "text": "лѣзешь? Отчего такой безпокойный?» — «Хочу съ той женой лечь спать!» —"
+  },
+  "37": {
+   "text": "«Ты, значитъ, можешь удачно спать съ чужой дьявольской женой²)? А?»"
+  },
+  "38": {
+   "text": "Тогда пересталъ. На утро Кукульпынъ говоритъ: «Въ Американской землѣ,"
+  },
+  "39": {
+   "text": "1) Јэ́ті? — Тыјэ́тјӓ̂ӄ — замѣняетъ обмѣнъ привѣтствій при приходѣ гостя.",
+   "as_typed": "1) {Je_1'ti_1}? — Тыјэ́тјӓ̂ӄ — замѣняетъ обмѣнъ привѣтствій при приходѣ гостя.",
+   "native": "Јэ́ті Тыјэ́тјӓ̂ӄ",
+   "resolved": "Јэ́ті: U+0408 Ј, U+044D э, U+0301 acute on э, U+0456 і. Тыјэ́тјӓ̂ӄ: U+0458 ј, U+0301 acute on э, U+0430 а with U+0308 diaeresis and U+0302 circumflex, U+04C4 ӄ",
+   "class": "doubt",
+   "note": "Тыјэ́тјӓ̂ӄ: final letter is К with stroke running into the hook, so ӄ; 1-134 prints тыјэ́тјӓ̂к with plain к. Јэ́ті keyed by lexicon key. Gloss: јэ́ті? arrived? and тыјэ́тјӓ̂ӄ he has arrived: the greeting exchange on a guest arriving."
+  },
+  "40": {
+   "text": "2) Ту́мђын ым кэ́lэ-ӈэ́wӓн мэ́чєӈ̀къ рэнд̀іlӄӓтэ́wӈын?",
+   "native": "Ту́мђын ым кэ́lэ-ӈэ́wӓн мэ́чєӈ̀къ рэнд̀іlӄӓтэ́wӈын",
+   "resolved": "Ту́мђын: U+0301 acute on у, U+0452 ђ. кэ́lэ-ӈэ́wӓн: U+0301 acute on first э, U+006C tall l, U+04C8 ӈ, U+0301 acute on second э, U+0077 w, U+0308 diaeresis on а. мэ́чєӈ̀къ: U+0301 acute on э, U+0454 є, U+04C8 ӈ, U+0300 grave on ӈ. рэнд̀іlӄӓтэ́wӈын: U+0300 grave on д, U+006C tall l, U+04C4 ӄ, U+0308 diaeresis on а, U+0301 acute on э, U+0077 w, U+04C8 ӈ (final)",
+   "class": "draft",
+   "note": "Read off the scan (coordinator, 2×, agreeing with the reader): both ӈ hooked. In мэ́чєӈ̀къ the grave stands over the ӈ, centred on it rather than on the є, and the word ends in a printed ъ; in рэнд̀іlӄӓтэ́wӈын the grave is on д, the acute on э, the diaeresis on а. Copies read кэлэ-нэшан and рэнді ӄатэшӈын. Ту́мђын has no ratified form at word head (cf. ным-ту́мђын 1-054); кэ́lэ-ӈэ́wӓн is hyphened in print, cf. Кэlэӈэ́wӓн 1-272. Counterpart keˊlᴇ is the evil spirit."
+  }
+ }
+}

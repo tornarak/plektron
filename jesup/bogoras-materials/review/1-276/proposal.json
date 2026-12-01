@@ -1,0 +1,189 @@
+{
+ "ref": "1-276",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "220 Г. БОГОРАЗЪ, II,82."
+  },
+  "1": {
+   "text": "В.",
+   "class": "layout",
+   "note": "Initial В. of the running head «В. Г. БОГОРАЗЪ», boxed apart; line 0 holds the rest. Letterspaced head keyed unspaced."
+  },
+  "2": {
+   "text": "летитъ, летитъ. Дѣвушка подняла голову, — нѣту; выскочила въ погоню.",
+   "class": "draft",
+   "note": "Finite verb ending ъ keyed by prior (летитъ); copies read ь. Every finite verb zoomed on the page sets ъ (позовутъ, умретъ, пойдетъ, привозятъ, говоритъ)."
+  },
+  "3": {
+   "text": "Летятъ, летятъ. Наконецъ стала догонять. Тогда долетѣвши до дому, упала"
+  },
+  "4": {
+   "text": "внизъ птичка. «Вотъ онъ!» Дѣвушка упала вслѣдъ. Тоо́к! Стали жить всѣ",
+   "native": "Тоо́к",
+   "resolved": "Тоо́к: U+0301 acute on second о",
+   "class": "semantic",
+   "note": "Тоо́к!, an interjection, glossed nowhere on the page; acute on the second о (coordinator, 2×; both copies Тоок)."
+  },
+  "5": {
+   "text": "вмѣстѣ. Дѣвушка осталась тутъ-же. Всѣ трое шаманы. Со всѣхъ сторонъ"
+  },
+  "6": {
+   "text": "зовутъ къ больнымъ. Къ кому не позовутъ, тотъ умретъ; когда къ кому-"
+  },
+  "7": {
+   "text": "нибудь позовутъ, ходятъ по очереди: сперва одинъ пойдетъ, другой пойдетъ,"
+  },
+  "8": {
+   "text": "третій пойдетъ, привозятъ плату, разбогатѣли; ѣды много. Стали жить."
+  },
+  "9": {
+   "text": "Записано отъ чукчи Чэ́ӈэ на р. Россомашьей въ 1896 г.",
+   "as_typed": "Записано отъ чукчи {C_1e_1'n_1e_1} на р. Россомашьей въ 1896 г.",
+   "native": "Чэ́ӈэ",
+   "resolved": "Чэ́ӈэ: U+0301 acute on э, U+04C8 ӈ hooked н",
+   "class": "semantic",
+   "note": "Чэ́ӈэ, name of the informant; copies read н, the scan shows hooked н = ӈ (matches ratified Чэ́ӈэ)."
+  },
+  "10": {
+   "text": "82."
+  },
+  "11": {
+   "text": "Куку́lпынін lѵ́мӈыl. Сказка о бородавчатомъ шаманѣ.",
+   "as_typed": "Куку́lпынін {l_0v_1'mn_1yl_0}. Сказка о бородавчатомъ шаманѣ.",
+   "native": "Куку́lпынін lѵ́мӈыl",
+   "resolved": "Куку́lпынін: U+0301 acute on second у, U+006C tall l; lѵ́мӈыl: U+0301 acute on ѵ, U+04C8 ӈ, U+006C tall l",
+   "class": "semantic",
+   "note": "Куку́lпынін lѵ́мӈыl, Kukulpynin tale, the heading: Сказка о бородавчатомъ шаманѣ. Tall l in both words; counterpart Kukuˊlpɪn."
+  },
+  "12": {
+   "text": "Былъ шаманъ великій. Жилъ съ женой у Тяпка¹), другой шаманъ"
+  },
+  "13": {
+   "text": "Кукульпынъ (бородавчатый) на материкѣ противъ Нуукана, на мысу Кэ́у-",
+   "native": "Кукульпынъ Нуукана Кэ́у-",
+   "resolved": "Кэ́у-: U+0301 acute on э",
+   "class": "doubt",
+   "note": "Keyed Кукульпынъ, without the acute the reader keyed: the mark over the second у is a flat stub about 10 px wide and 4 high, at the height of an acute's head, with no tapered tail (coordinator, 4×, against the key's set a). The page prints the acute on Куку́льпына in l16, l19 and l22, none in l26, l29 and l32; ratified Куку́lпын 1-039, 1-277. Is the stub an acute? Кэ́у- / мынъ is split at the line end (footnote l34 Кэ́ўмын, with breve; no breve here at 2×)."
+  },
+  "14": {
+   "text": "мынъ²). У него на щекахъ двѣ бородавки, толстыя и длинныя, какъ двѣ",
+   "native": "мынъ"
+  },
+  "15": {
+   "text": "руки. Говоритъ Тяпкинскій шаманъ женѣ: «Ђу́к! Увидѣть хотѣлъ-бы",
+   "as_typed": "руки. Говоритъ Тяпкинскій шаманъ женѣ: «{G_1u'k}! Увидѣть хотѣлъ-бы",
+   "native": "Ђу́к",
+   "resolved": "Ђу́к: U+0402 capital ђ, U+0301 acute on у",
+   "class": "draft",
+   "note": "Ђу́к: the capital ђ, flat top bar and bowl falling into the hook, as the key; both copies Бук. Ratified Ђу́к."
+  },
+  "16": {
+   "text": "Куку́льпына! Станемъ состязаться въ искусствѣ!» Жена говоритъ: «Эђэ́ј!»",
+   "as_typed": "Куку́льпына! Станемъ состязаться въ искусствѣ!» Жена говоритъ: «{E_1g_1e_1'j}!»",
+   "native": "Куку́льпына Эђэ́ј",
+   "resolved": "Куку́льпына: U+0301 acute on second у; Эђэ́ј: U+0452 ђ, U+0301 acute on э"
+  },
+  "17": {
+   "text": "Поутру обернулся мышеловкой³). Ђуу́п! Улетѣлъ. Раньше полудня до-",
+   "native": "Ђуу́п",
+   "resolved": "Ђуу́п: U+0402 capital ђ, U+0301 acute on second у",
+   "class": "draft",
+   "note": "Ђуу́п: the capital ђ as in l15, acute on the second у (coordinator, 2×); both copies Бууп. Not in the corpus."
+  },
+  "18": {
+   "text": "летѣлъ до Нуукана, сѣлъ на самомъ высокомъ мысу, на скалистой вер-",
+   "as_typed": "летѣлъ до {Nuukana}, сѣлъ на самомъ высокомъ мысу, на скалистой вер-",
+   "native": "Нуукана"
+  },
+  "19": {
+   "text": "хушкѣ, сталъ человѣкомъ; посмотрѣлъ впередъ, Куку́льпына шамана-",
+   "native": "Куку́льпына",
+   "resolved": "Куку́льпына: U+0301 acute on second у"
+  },
+  "20": {
+   "text": "увидѣть не могъ. Сталъ птицой, полетѣлъ домой; прилетѣлъ къ женѣ"
+  },
+  "21": {
+   "text": "прежде вечера, говоритъ: «Былъ я на мысу, сидѣлъ на высокомъ мысу,"
+  },
+  "22": {
+   "text": "на скалистой верхушкѣ, Куку́льпына шамана увидѣть не могъ!» — «А-а!»",
+   "native": "Куку́льпына",
+   "resolved": "Куку́льпына: U+0301 acute on second у"
+  },
+  "23": {
+   "text": "На другой день всталъ рано, обернулся мышеловкой, полетѣлъ до края"
+  },
+  "24": {
+   "text": "земли, облетѣлъ край земли, у По́утына дальше крайняго мыса, сѣлъ на",
+   "native": "По́утына",
+   "resolved": "По́утына: U+0301 acute on о",
+   "class": "draft",
+   "note": "По́утына: an acute over о (coordinator, 2×), which both copies drop; l28 and l31 print Поутына without it. п clear, top bar whole; not in the corpus."
+  },
+  "25": {
+   "text": "мысу, на самомъ высокомъ, на скалистой верхушкѣ, сталъ человѣкомъ,"
+  },
+  "26": {
+   "text": "посмотрѣлъ впередъ, Кукульпына шамана увидѣть не могъ. Обернулся",
+   "native": "Кукульпына"
+  },
+  "27": {
+   "text": "птицей, полетѣлъ домой, прежде вечера прилетѣлъ домой, говоритъ женѣ:"
+  },
+  "28": {
+   "text": "«Былъ я за краемъ земли, былъ у Поутына, сидѣлъ на самомъ высокомъ",
+   "native": "Поутына"
+  },
+  "29": {
+   "text": "мысу, на скалистой верхушкѣ, Кукульпына шамана увидѣть не могъ». —",
+   "native": "Кукульпына"
+  },
+  "30": {
+   "text": "«А-а!» На третій день всталъ утромъ рано, обернулся мышеловкой, обле-"
+  },
+  "31": {
+   "text": "тѣлъ край земли, долетѣлъ до Поутына, сѣлъ на ке́куръ⁴) надъ прилав-",
+   "native": "Поутына",
+   "class": "print",
+   "note": "Acute printed on the Russian ке́куръ, on the first е (zoomed); footnote mark ⁴) is a raised digit, keyed as printed (copies read * or ¹).",
+   "resolved": "ке́куръ: U+0301 acute on first е (Russian word)"
+  },
+  "32": {
+   "text": "комъ, надъ уступомъ мыса. Кукульпынъ дома говоритъ женѣ: «Тяпкинскій",
+   "native": "Кукульпынъ"
+  },
+  "33": {
+   "text": "1) Тэ́пӄан на Ледовитомъ побережьѣ.",
+   "native": "Тэ́пӄан",
+   "resolved": "Тэ́пӄан: U+0301 acute on э, U+04C4 ӄ hooked к"
+  },
+  "34": {
+   "text": "2) Кэ́ўмын на Американскомъ материкѣ.",
+   "native": "Кэ́ўмын",
+   "resolved": "Кэ́ўмын: U+0301 acute on э, U+045E ў breve on у"
+  },
+  "35": {
+   "text": "3) Рэ́ўlын — мелкій соколъ, у русскихъ носить имя мышеловки.",
+   "native": "Рэ́ўlын",
+   "resolved": "Рэ́ўlын: U+0301 acute on э, U+045E ў breve on у, U+006C tall l",
+   "class": "semantic",
+   "note": "Рэ́ўlын, small falcon (мелкій соколъ), which the Russians call mousetrap; copies read һ, the scan shows tall l, as ratified рэ́ўlын."
+  },
+  "36": {
+   "text": "4) Перка́пер — столпообразные утесы, издали дѣйствительно похожіе на людей,",
+   "as_typed": "4) {Perka'per} — столпообразные утесы, издали дѣйствительно похожіе на людей,",
+   "native": "Перка́пер",
+   "resolved": "Перка́пер: U+0301 acute on а",
+   "class": "semantic",
+   "note": "Перка́пер, rock pillars (столпообразные утесы), Russian кекуръ; one copy reads столнообразные, the scan has п."
+  },
+  "37": {
+   "text": "на развалины домовъ, и т. п."
+  }
+ }
+}

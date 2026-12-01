@@ -1,0 +1,155 @@
+{
+ "ref": "1-306",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "250 Г. БОГОРАЗЪ, II,92."
+  },
+  "1": {
+   "text": "В.",
+   "class": "layout",
+   "note": "Initial В. of the running head boxed alone; line 0 keyed without it. Head reads В. Г. БОГОРАЗЪ with II,92 (Latin numerals)."
+  },
+  "2": {
+   "text": "Ждутъ, ждутъ дома, — нѣтъ. Отецъ созываетъ шамановъ со всѣхъ окрест-"
+  },
+  "3": {
+   "text": "ныхъ земель и даже изъ иныхъ вселенныхъ. Никто не можетъ ее увидѣть."
+  },
+  "4": {
+   "text": "Наконецъ одинъ Женоподобный¹) изъ Ванкарэма говоритъ: «Я знаю, гдѣ"
+  },
+  "5": {
+   "text": "она. Если будете меня слушать, то я верну ее назадъ.» — «Какже!» гово-"
+  },
+  "6": {
+   "text": "ритъ отецъ, «какже!» — «Вотъ изъ этого дерева сдѣлайте судно, выдолбите"
+  },
+  "7": {
+   "text": "",
+   "class": "artifact",
+   "note": "Small box over the hyphen of гово-/ритъ already in line 5; second box over the same print."
+  },
+  "8": {
+   "text": "его и обдѣлайте какъ птицу и придѣлайте крылья изъ русской ткани, ибо"
+  },
+  "9": {
+   "text": "она (дочь) за предѣлами птичьей дороги²), и туда надо летѣть по воздуху.»"
+  },
+  "10": {
+   "text": "Сдѣлали судно; полетѣли по верху. Долетѣли до предѣла вселенной. Тамъ"
+  },
+  "11": {
+   "text": "пролетаютъ птицы: иныхъ убиваетъ скалами, иныхъ нѣтъ. Мертвыя птицы"
+  },
+  "12": {
+   "text": "навалены грудой. Скользнуло судно быстрѣе птицъ; пролетѣли благополучно"
+  },
+  "13": {
+   "text": "сквозь птичій предѣлъ и очутились на той сторонѣ міра. Тамъ женщина"
+  },
+  "14": {
+   "text": "замужемъ за первымъ силачемъ страны и уже беременна отъ него. Спря-"
+  },
+  "15": {
+   "text": "тались они подъ яромъ, сидятъ. Отецъ высунулъ голову: «тудлик! тудлик³)!»",
+   "native": "тудлик",
+   "resolved": "тудлик: plain Cyrillic, no marks",
+   "class": "semantic",
+   "note": "«тудлик», onomatopoeia of the plover (зуйка) cry, per fn 3 (туðэ́кыlђын); real tales aside, gloss: sound imitation of a plover cry."
+  },
+  "16": {
+   "text": "Услышала женщина, тотчасъ-же вышла на дворъ, а онъ закусилъ губу и"
+  },
+  "17": {
+   "text": "говоритъ ей: «Молчи!» — «Что тамъ такое?» закричалъ мужъ. «Да такъ-"
+  },
+  "18": {
+   "text": "себѣ. Птички кричатъ пустое.» Ночью легли они спать. Вошелъ Жено-"
+  },
+  "19": {
+   "text": "подобный тайно въ пологъ съ задней стѣны, вынулъ ребенка изъ брюха"
+  },
+  "20": {
+   "text": "женщины и вложилъ его въ брюхо сестры начальника, которая спала"
+  },
+  "21": {
+   "text": "тутъ-же, а его самого лишилъ ума. На утро мужъ выходитъ на площадь"
+  },
+  "22": {
+   "text": "и кричитъ: «Собирайтесь, люди, смотрѣть, какъ моя жена будетъ рожать, —"
+  },
+  "23": {
+   "text": "у меня ребенокъ есть!» Раздвинулъ сестрѣ ноги, а оттуда ребенокъ такъ и"
+  },
+  "24": {
+   "text": "торчитъ. Пришельцы тутъ-же въ толпѣ, прошла мимо его бывшая жена,"
+  },
+  "25": {
+   "text": "коснулась рукавомъ его лба. «Посмотри, развѣ не меня ты привезъ сюда"
+  },
+  "26": {
+   "text": "съ человѣческой земли?» Сѣли на свое крылатое судно и умчались на ро-"
+  },
+  "27": {
+   "text": "дину. Тогда Эрмэчэн пришелъ въ умъ, говоритъ: «У моей сестры ребенокъ"
+  },
+  "28": {
+   "text": "отъ меня, — это грѣхъ! Пусть разорву!» И какъ держалъ его за ноги,"
+  },
+  "29": {
+   "text": "такъ и разорвалъ пополамъ; бросилъ съ утеса въ море и самъ бросился"
+  },
+  "30": {
+   "text": "вслѣдъ. А бѣглецы счастливо достигли своей земли и стали жить."
+  },
+  "31": {
+   "text": "Записано отъ чукчи Ӈы̆ро́н’а въ 1897 г. на урочищѣ Акона́јке.",
+   "native": "Ӈы̆ро́н’а Акона́јке",
+   "resolved": "Ӈы̆ро́н’а: U+04C7 Ӈ hooked, U+0306 breve on ы, U+0301 acute on о, U+2019 curly apostrophe; Акона́јке: U+0301 acute on а, U+0458 ј",
+   "class": "doubt",
+   "note": "Ӈы̆ро́н’а, the narrator: the hook under Н shows on a direct crop of the scan (the line box clips it), and a breve stands over ы (coordinator, 3×). The ratified spelling is Ӈыро́н’а (1-380, 1-389), but the book sets it both ways: 1-389 l23 prints no breve, while 1-380 l14 prints one that its ground truth dropped, and 1-316 l30 in this batch prints one too. Ӈы̆ро́н’а with the breve, as printed here?"
+  },
+  "32": {
+   "text": "93."
+  },
+  "33": {
+   "text": "Ӈэ́ўндуlын. Сватающійся.",
+   "native": "Ӈэ́ўндуlын",
+   "resolved": "Ӈэ́ўндуlын: U+04C7 hooked capital Ӈ, U+0301 acute on э, U+0306 breve on у, U+006C tall l"
+  },
+  "34": {
+   "text": "Сирота только съ сестрой, сестрѣ говоритъ: «Пойду свататься! Сдѣлай"
+  },
+  "35": {
+   "text": "обувь, пойду свататься!» Говорятъ такъ, разговариваютъ. Надѣлала обуви."
+  },
+  "36": {
+   "text": "Ушелъ по жителямъ. Ходитъ по каждому жительству, все по прежнему"
+  },
+  "37": {
+   "text": "1) јырка̂́-lа́ўl.",
+   "native": "јырка̂́-lа́ўl",
+   "resolved": "јырка̂́-lа́ўl: U+0458 ј, U+0302 circumflex and U+0301 acute stacked on first а, U+0301 acute on second а, U+0306 breve on у, U+006C tall l",
+   "class": "doubt",
+   "note": "Keyed with acute on lа́ўl as the ink rises to the right; ratified 1-296 spelling is Јырка̂́-lа̀ўl with grave. Also lowercase ј where ratified is capital (footnote start)."
+  },
+  "38": {
+   "text": "2) ђаlђа-пкѐт-та́ђын — «рубежъ, достигаемый птицами».",
+   "native": "ђаlђа-пкѐт-та́ђын",
+   "resolved": "ђаlђа-пкѐт-та́ђын: U+0452 ђ, U+006C tall l, U+0300 grave on е, U+0301 acute on а",
+   "class": "doubt",
+   "note": "First two ђ read as ђ (flat top bar with flag, per key) not ӄ; lookup has ђа́lђа with acute on first а, scan shows no mark on it. Grave on е of пкѐт as printed. Counterpart: Yêᵋ-pkêt-taˊg̣ɪn, G̣aˊlha-pkêt-taˊg̣ɪn. Gloss: «рубежъ, достигаемый птицами», attainable border of the birds."
+  },
+  "39": {
+   "text": "3) Звукоподраженіе крику зуйка туðэ́кыlђын.",
+   "native": "туðэ́кыlђын",
+   "resolved": "туðэ́кыlђын: U+00F0 forked ð, U+0301 acute on э, U+006C tall l, U+0452 ђ",
+   "class": "semantic",
+   "note": "Footnote 3: «Звукоподраженіе крику зуйка», imitation of the cry of the plover: туðэ́кыlђын. Acute read over э, not ð; final ђ per -ђын prior and ink."
+  }
+ }
+}
