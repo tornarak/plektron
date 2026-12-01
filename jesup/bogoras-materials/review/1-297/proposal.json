@@ -1,0 +1,161 @@
+{
+ "ref": "1-297",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "footnotes": "Marker 1 occurs once, at its note's opener (line 35): its body reference on line 9 («велико, какъ земля²)») is printed as a raised 2, a compositor's slip, keyed as set. The note glosses that phrase («Обычное сравненіе для обозначенія большой массы», the usual comparison for a great mass); the page's own marker 2 is line 28's, to note 2 on line 36.",
+ "lines": {
+  "0": {
+   "text": "II,88. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 241",
+   "note": "running head: «II,88.» a small speck left of it; Roman numeral keyed Latin",
+   "class": "layout"
+  },
+  "1": {
+   "text": "Ну что, еще не гаснетъ?» — «Еще нѣтъ!» — «Ну, когда погаснетъ, скажи!»"
+  },
+  "2": {
+   "text": "Говоритъ: «Вађо́! Погасло теперь.» — «Ну, пойдемъ, домъ свой покинемъ!»",
+   "native": "Вађо́",
+   "resolved": "Вађо́: U+0452 ђ, U+0301 acute on о",
+   "note": "Вађо́, the ratified spelling (1-384; вађо́ 1-240): the letter after а is ђ, a flat top bar running right from the stem and the bowl falling into the hook, as the key (coordinator, 2×); the reader keyed ӄ. Both copies Вадо. The speck the reader saw above пойдемъ sits half a line up, in the line above's descenders, and is not keyed.",
+   "class": "draft"
+  },
+  "3": {
+   "text": "Всѣ шатры осмотрѣли: все тамъ покончено, истреблено. Кучка дѣвочекъ и"
+  },
+  "4": {
+   "text": "подростковъ осталась не сгорѣвшими, — ихъ нашли. Они только увидѣли"
+  },
+  "5": {
+   "text": "ихъ лица, всѣ убѣжали. Они имъ сказали: «Придите, мы вамъ ничего не"
+  },
+  "6": {
+   "text": "сдѣлаемъ.» Всѣ хорошія вещи и сани тамъ однако не сгорѣли. Покочевалъ"
+  },
+  "7": {
+   "text": "женоподобный и всѣ бывшія врозь стада соединилъ въ одно и увелъ съ"
+  },
+  "8": {
+   "text": "собой. Двинулись кочевой дорогой; дѣти гонятъ стадо. Все стадо собрали,"
+  },
+  "9": {
+   "text": "велико, какъ земля²). Пришелъ къ братьямъ оставленнымъ. Братишкѣ",
+   "note": "The reference is a raised ² (coordinator, 2×), though its note at the foot is 1) («Обычное сравненіе для обозначенія большой массы», the usual comparison for a great mass, which glosses «велико, какъ земля», big as the earth); ² is l28's, to footnote 2. A compositor's slip, keyed as set, so the marker gate counts 1 once (the page's footnotes note says so).",
+   "class": "print"
+  },
+  "10": {
+   "text": "говоритъ: «Поѣдемъ-ка на оленяхъ!» Поѣхали. А одинъ изъ братьевъ,"
+  },
+  "11": {
+   "text": "живущихъ врозь, говоритъ: «Кажется, это женоподобный оленей гонитъ!»"
+  },
+  "12": {
+   "text": "Пришли туда, говорятъ: «Другъ, это ты?» Обрадовались. «Мы между собой"
+  },
+  "13": {
+   "text": "говоримъ: ‚Гдѣ-же онъ? Вѣрно, высохъ‘, говоримъ, ‚и умеръ‘». Стадо",
+   "note": "low quotes zoomed: single ‚…‘ nested inside «…»",
+   "class": "layout"
+  },
+  "14": {
+   "text": "приблизилось. Погонщики: дѣвочки и мальчики шумятъ, кричатъ. Стопъ"
+  },
+  "15": {
+   "text": "стоитъ надъ стадомъ. Говоритъ женоподобный: «Сюда подгоните стадо!»"
+  },
+  "16": {
+   "text": "Братъ сказалъ: «Чье-же это стадо? О, какое огромное!» Говоритъ:"
+  },
+  "17": {
+   "text": "«Мое!» — «Ну, разрѣжемъ его пополамъ!» Разрѣзали стадо. Тогда гово-"
+  },
+  "18": {
+   "text": "ритъ невѣсткѣ: «Вотъ теперь у тебя стадо отъ одѣтаго въ женскіе штаны"
+  },
+  "19": {
+   "text": "(съ женскимъ подгузьемъ). Вотъ у тебя мои дѣвочки и мальчики будутъ въ"
+  },
+  "20": {
+   "text": "работникахъ. Вотъ я тебѣ отрѣзалъ стадо!» Разрѣзалъ стадо, раздѣлилъ и"
+  },
+  "21": {
+   "text": "людей."
+  },
+  "22": {
+   "text": "Записано отъ чукчи Ва́аl на р. Омолонѣ въ 1895 г.",
+   "native": "Ва́аl",
+   "resolved": "Ва́аl: U+0301 acute on first а, U+006C tall l",
+   "note": "Ва́аl, the informant's name, as ratified on four pages (1-232, 1-234, 1-255, 1-272): В, acute on the first а, tall l (coordinator, 2×). Both copies Baal.",
+   "class": "semantic"
+  },
+  "23": {
+   "text": "89."
+  },
+  "24": {
+   "text": "Аӈӄа́lө-ӈа̀wан̀. Жена Аӈӄа́lө.",
+   "as_typed": "{An_1k_1a'l_0o_1}-ӈа̀wан̀. Жена {An_1k_1a'l_0o_1}.",
+   "native": "Аӈӄа́lө-ӈа̀wан̀ Аӈӄа́lө",
+   "resolved": "U+0301 acute on а, U+04C8 ӈ, U+04C4 ӄ, U+006C tall l, U+04E9 ө, U+0300 grave on а and on final н, U+0077 w",
+   "note": "Аӈӄа́lө-ӈа̀wан̀, the tale's title: hooked ӈ with a grave on the а after it, w, and a final н with its crossbar and a grave over it, no hook (coordinator, 2×). The copies read Аӈӄалө - наман; ӈа̀wан̀ is not in the corpus.",
+   "class": "draft"
+  },
+  "25": {
+   "text": "Жена А́ӈӄаlө великая шаманка. Днемъ и ночью стучитъ въ бубенъ,",
+   "native": "А́ӈӄаlө",
+   "resolved": "U+0301 acute on А, U+04C8 ӈ, U+04C4 ӄ, U+006C tall l, U+04E9 ө",
+   "note": "acute over capital А (А́ӈӄаlө) vs ratified Аӈӄа́lө (acute on а, as in l24); keyed as seen",
+   "class": "doubt"
+  },
+  "26": {
+   "text": "протерла на правой рукѣ четыре пальца до кости, на лѣвой — указа-"
+  },
+  "27": {
+   "text": "тельный и большой палецъ, рукава избила до локтя. По прежнему стучитъ"
+  },
+  "28": {
+   "text": "въ бубенъ. Злые Кэ́lє у нея въ подсусѣдкахъ²), живутъ рядомъ. Шатеръ",
+   "as_typed": "въ бубенъ. Злые {Ke_1'l_0e_2} у нея въ подсусѣдкахъ²), живутъ рядомъ. Шатеръ",
+   "native": "Кэ́lє",
+   "resolved": "U+0301 acute on э, U+006C tall l, U+0454 є",
+   "note": "Кэ́lє злые духи, evil spirits; footnote mark ²",
+   "class": "semantic"
+  },
+  "29": {
+   "text": "биткомъ набитъ. У нея дочь красавица, первая въ мірѣ. Ее никому не"
+  },
+  "30": {
+   "text": "показываетъ, держитъ въ пологу, кормитъ готовой ѣдой, одѣваетъ въ ново-"
+  },
+  "31": {
+   "text": "сшитое платье. Она не моетъ и не скоблитъ, вѣтра не ощущаетъ, солнца"
+  },
+  "32": {
+   "text": "не видитъ, — лицо бѣлѣе снѣга. Каждый день приходятъ женихи. До-"
+  },
+  "33": {
+   "text": "рога — по тропѣ между двухъ озеръ. Поперекъ дороги стоитъ желѣзно-"
+  },
+  "34": {
+   "text": "рогій Ыlвыlу-Кэ́lє. Задними ногами вскопанъ въ землю, рога по два роз-",
+   "as_typed": "рогій Ыlвыlу-{Ke_1'l_0e_2}. Задними ногами вскопанъ въ землю, рога по два роз-",
+   "native": "Ыlвыlу-Кэ́lє",
+   "resolved": "U+006C tall l twice, U+0301 acute on э, U+0454 є",
+   "note": "Ыlвыlу-Кэ́lє: no acute on у visible vs ratified Ыlвыlу́-Кэ́lє (1-298); keyed as seen",
+   "class": "doubt"
+  },
+  "35": {
+   "text": "1) Обычное сравненіе для обозначенія большой массы."
+  },
+  "36": {
+   "text": "2) Нымту́мђыт — зависимые сосѣди. См. № 3, прим. 6.",
+   "native": "Нымту́мђыт",
+   "resolved": "U+0301 acute on у, U+0452 ђ",
+   "note": "Нымту́мђыт — зависимые сосѣди, dependent neighbours",
+   "class": "semantic"
+  },
+  "37": {
+   "text": "31"
+  }
+ }
+}
