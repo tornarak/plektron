@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import re
+from html import escape
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
@@ -33,6 +34,7 @@ from .. import (
     entities,
     figrefs,
     geo,
+    intertext,
     ipa,
     keying,
     langs,
@@ -482,6 +484,13 @@ def cover_source(root: Path, toc_id: str = "") -> Path | None:
     declared = _declared(root, toc_id)
     if not declared:
         return None
+    if "file" in declared:
+        # A picture from outside the book, kept in the text's tree.
+        return Path(root) / declared["file"]
+    if "leaf" in declared:
+        # The leaf's own raster, as `scans extract` cut it.
+        from ..lines import raster_path
+        return raster_path(declared["leaf"], root)
     ref, key = declared["fig"].split("/")
     return F.crop_source(ref, key, root)[0]
 
@@ -513,7 +522,7 @@ def _cover(root: Path, width: int, toc_id: str = "") -> Response:
     try:
         data = ui.leaf_thumb(cover_source(root, toc_id), width, declared.get("turn", 0))
     except OSError:
-        raise HTTPException(404, f"no crop for {declared['fig']} — "
+        raise HTTPException(404, f"no crop for {declared.get('fig') or declared.get('leaf') or declared.get('file')} — "
                                  "`harness fig crops --all` builds them") from None
     return Response(data, media_type="image/jpeg")
 
@@ -1438,14 +1447,14 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
                     rec["before"], doc["html"] = cut
                     rec["other_url"] = (f"{base}{prev_ch['url']}#{rec['anchor']}"
                                         if prev_ch["id"] in served else "")
-                    rec["other_title"] = prev_ch["title"]
+                    rec["other_title"] = prev_ch.get("title_en") or prev_ch["title"]
             if k == len(refs) - 1 and next_ch is not None:
                 cut = _split_at(doc["html"], next_ch["id"])
                 if cut:
                     doc["html"], rec["after"] = cut
                     rec["other_url"] = (f"{base}{next_ch['url']}#{next_ch['heading']}"
                                         if next_ch["id"] in served else "")
-                    rec["other_title"] = next_ch["title"]
+                    rec["other_title"] = next_ch.get("title_en") or next_ch["title"]
         elif path is None and ref in exempt:
             rec.update(kind="exempt", leaf_kind=tei_html.leaf_kind(ref, root),
                        plates=_plates(ref, root, base))
@@ -1729,6 +1738,16 @@ def _chapter_page(request: Request, run: dict, root: Path):
     neighbours treat it as the leaf it opens on, as they do every run."""
     leaves = _chapter_leaves(request, run, root)
     head = leaves[0]["ref"]
+    # **A run's declared picture heads it** (`chapter_images.json`): the one that
+    # stands for it in a link preview, shown as its hero too (the editor,
+    # 2026-12-01). For the 1900 *Materials*, which prints none, it is an AMNH
+    # photograph set with the tale it fits; for *The Chukchee*, a figure the
+    # chapter also prints where the binding put it.
+    tid = run.get("toc_id") or ""
+    own = chapter_images(root).get(tid) if tid else None
+    picture = ({"src": cover_url(root, _base(request), COVER_WIDTHS[0], tid),
+                "full": cover_url(root, _base(request), COVER_WIDTHS[-1], tid),
+                "caption": own["caption"]} if own else None)
     prev, next_ = _neighbours(request, head)
     drafts = sum(1 for leaf in leaves if leaf.get("rank") == "draft")
     gaps = sum(1 for leaf in leaves if leaf["kind"] == "gap")
@@ -1747,6 +1766,8 @@ def _chapter_page(request: Request, run: dict, root: Path):
         request,
         "edition/chapter.html",
         _ctx(request, run=run, leaves=leaves, drafts=drafts, gaps=gaps,
+             translated=sum(leaf["doc"].get("translated", 0) for leaf in text),
+             picture=picture,
              body=body, has_h1=has_h1, notices=notices, supplements=supplements,
              meta={"title": title, "kind": "article", "draft": bool(drafts),
                    "image": preview(root, run.get("toc_id") or ""),
@@ -2046,6 +2067,14 @@ def _leaf_doc(path: Path, ref: str, root: Path, place: bool = True,
     section's into it: a chapter pools them and places them in its own body.
     """
     doc = stores.render(path, root, base, flags=flags)
+    # **A page cited in another text of the workspace links there** (`intertext`):
+    # after the memoised render, since where that text places a folio is its
+    # stores' to say and none of this page's.
+    if cited := intertext.sources(root):
+        def cite(html: str) -> str:
+            return intertext.link_citations(html, root, cited)[0]
+        doc = {**doc, "html": cite(doc["html"]),
+               "notes": [{**n, "html": cite(n["html"])} for n in doc.get("notes") or []]}
     doc = _hang_pictures(doc, _figures(ref, root, doc, base),
                          figref_rows(doc, root, base))
     # **The folio is resolved here and handed down**, never looked up inside
@@ -2144,6 +2173,25 @@ def _mentions(ident: str, refs: list[str], root: Path) -> dict:
             "swept": len(refs)}
 
 
+def _text_link_html(row: str, root: Path) -> str:
+    """A `text:` row on a card (`intertext`): the cited text in its own edition —
+    its index, or the run of the entry named — or, where this workspace cannot
+    place it, the row as written, which is the store's own word for it."""
+    val = row.partition(":")[2]
+    href = intertext.url(val, root)
+    hit = intertext.target(val, root)
+    if href is None or hit is None:
+        return f"<div class='meta'>{escape(row)}</div>"
+    t, tid = hit
+    label = stores.work(t)["short"]
+    if tid:
+        entry = next((e for e in load_toc(t) if e.get("id") == tid), {})
+        name = entry.get("title_en") or entry.get("title") or tid
+        label = f"{label}, {entry['number']}. {name}" if entry.get("number") else f"{label}, {name}"
+    return (f"<div class='meta'><a class='out intertext' href='{escape(href)}'>"
+            f"<span class='site'>↗</span>Read it in this edition: {escape(label)}</a></div>")
+
+
 def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
                 assets: str = ui.ASSETS) -> dict:
     store = stores.load(root)
@@ -2188,7 +2236,8 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         "base": base,
         "gloss": ("" if rec["gloss"] == UNWRITTEN else
                   ui.gloss_html(rec["gloss"], store, base, layout.stem(root))),
-        "links": [ui.link_html(ln, assets) for ln in rec["links"]],
+        "links": [_text_link_html(ln, root) if ln.startswith(f"{intertext.KIND}:")
+                  else ui.link_html(ln, assets) for ln in rec["links"]],
         "image": pictures.resolve(rec, stores.picture_ledger(root)),
         "contested": [{"id": c, "canonical": store[c]["canonical"]} for c in contested],
         "located": bool(geo.located(ident, store, root)),

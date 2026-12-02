@@ -1,5 +1,6 @@
 {% extends "edition/base.html" %}
 {% import "edition/_annotations.html" as ann %}
+{% import "edition/_translation_note.html" as tr %}
 {% block title %}{{ run.title_en or run.title }} — {{ work.short }}{% endblock %}
 
 {% block btn_extra %}
@@ -36,6 +37,15 @@ and foreign forms aren't yet identified by language. Each is marked
 {% if gaps %}{{ gaps }} leaf/leaves hold no text that can be shown here, and say
 so where they fall.{% endif %}</p>
 {% endif %}
+{# Wherever the run sets any English (`translated`, counted by the renderer);
+   the scan it points to is the run's first leaf. #}
+{% if translated %}{{ tr.disclaimer(translators, run.refs | first) }}{% endif %}
+{# The run's declared picture (`edition._chapter_page`), set as the index sets
+   the text's. #}
+{% if picture %}<figure class='index-cover run-picture'><a href='{{ picture.full }}'
+  data-lightbox='{{ picture.full }}' data-full='{{ picture.full }}'
+  data-caption='{{ picture.caption }}'><img src='{{ picture.src }}'
+  alt='{{ picture.caption }}'></a><figcaption>{{ picture.caption }}</figcaption></figure>{% endif %}
 
 {# Pooled: every notice any leaf of the chapter carries, once. One keyed to a
    section of the chapter is already in `body`, at that section's top or foot

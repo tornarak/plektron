@@ -523,6 +523,8 @@ class Renderer:
         #: (`translation.lookup`), None for one that keeps none. `render` sets it,
         #: and the caller's cache names the file among its inputs, as for `titles`.
         self.translations: dict[str, str] | None = None
+        #: Blocks rendered with their English, for the view's notice.
+        self.translated_n = 0
         #: The text's `marks.stem`, which a lexicon link is keyed by; the identity
         #: where `render` was given no root to read the text's config from.
         self.stem = lambda t: t
@@ -1067,6 +1069,7 @@ class Renderer:
                 return wrap("p", "", "", html) if block else html
             return wrap(tag, "untranslated", lang, html)
         outer = "div" if block else "span"
+        self.translated_n += 1
         return (f'<{outer} class="tr">'
                 + wrap(tag, "en", ' lang="en"', self._english(en))
                 + wrap(tag, "src", lang, html) + f"</{outer}>")
@@ -1381,6 +1384,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r = Renderer(ref, titles=titles, base=base)
     r.flags = flags
     r.translations = translations
+    r.translated_n = 0
     r.known = known
     if text_root is not None:
         from .marks import stem
@@ -1399,4 +1403,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
         "figures": r.figures,
         "figrefs": r.figrefs,
         "folio": (pb.get("n") if pb is not None else None),
+        # Blocks set with their English: what puts the translation's notice
+        # on a view, which carries it exactly where it shows a translation.
+        "translated": r.translated_n,
     }

@@ -160,6 +160,19 @@ def test_untranslated_source_is_never_hidden(tmp_path):
     assert 'class="src' not in html.split('notes-head')[1].split('commentary')[1]
 
 
+def test_the_render_counts_what_it_set_in_english(tmp_path):
+    """The count is what puts the translation's notice on a view: a page or a
+    run carries it wherever it shows English, and only there."""
+    page = text(tmp_path)
+    store(tmp_path, [])
+    assert tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))[
+        "translated"] == 0
+    units = translation.units(tmp_path, "1-061")
+    store(tmp_path, english(units))
+    assert tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))[
+        "translated"] == len(units)
+
+
 def test_a_text_with_no_store_renders_as_before(tmp_path):
     page = text(tmp_path)
     assert translation.lookup(tmp_path, "1-061") is None

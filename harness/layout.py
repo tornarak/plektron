@@ -54,6 +54,14 @@ READERS = frozenset({"groundtruth-reader", "materials-reader"})
 DEFAULT_READER = "groundtruth-reader"
 #: A figure by its leaf and the zone's suffix, as `/fig/{ref}/{key}.png` names one.
 FIG_RE = re.compile(r"^\d+-\d+/\w+$")
+LEAF_RE = re.compile(r"^\d+-\d{3}$")
+#: An `image`'s possible sources, each with its shape test. A `file` is a path
+#: inside the text's tree: relative, and never climbing out of it.
+IMAGE_SOURCES = {
+    "fig": lambda v: bool(FIG_RE.match(v)),
+    "leaf": lambda v: bool(LEAF_RE.match(v)),
+    "file": lambda v: bool(v) and not v.startswith("/") and ".." not in Path(v).parts,
+}
 
 #: What a manifest that says nothing about these means: what *The Chukchee* has
 #: always been, so the first text's manifest needs no edit to keep its meaning.
@@ -153,13 +161,22 @@ def _project(path: str) -> dict:
                            f"{sorted(k for k in PUBLISH if k)}, or absent; "
                            f"got {rec['publish']!r}")
     image = rec.get("image")
+    # Exactly one source: a figure's crop; a whole leaf, for a text with no
+    # pictures in it; or a picture from outside the book, kept in the text's tree
+    # (`file`, relative, with the `source` it was taken from) — the 1900
+    # *Materials*, whose image is an AMNH photograph (the editor, 2026-12-01).
+    sources = [k for k in IMAGE_SOURCES if isinstance(image, dict) and k in image]
     if image is not None and not (
             isinstance(image, dict) and isinstance(image.get("caption"), str)
-            and image["caption"] and FIG_RE.match(str(image.get("fig")))
+            and image["caption"] and len(sources) == 1
+            and IMAGE_SOURCES[sources[0]](str(image[sources[0]]))
+            and ("file" not in image or (isinstance(image.get("source"), str)
+                                         and image["source"]))
             and image.get("turn", 0) in (0, 90, 180, 270)):
-        raise ProjectError(f"{p}: `image` must be {{\"fig\": \"PP-NNN/key\", \"caption\": "
-                           f"…}} with an optional `turn` of 90, 180 or 270, or absent; "
-                           f"got {image!r}")
+        raise ProjectError(f"{p}: `image` must be one of {{\"fig\": \"PP-NNN/key\"}}, "
+                           f"{{\"leaf\": \"PP-NNN\"}} or {{\"file\": \"relative/path\", "
+                           f"\"source\": \"where it came from\"}}, with a \"caption\" and "
+                           f"an optional `turn` of 90, 180 or 270, or absent; got {image!r}")
     _check_texts_fields(p, rec)
     return rec
 

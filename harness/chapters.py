@@ -265,7 +265,10 @@ def neighbours(root: Path, cid: str) -> tuple[dict | None, dict | None]:
     of derived chapters closes over a gap, so its neighbour would be a chapter
     further off, and its title would go on text that is not its own.
     """
-    order = [{"id": e["id"], "title": _title(e), "url": url(e), "heading": heading(e)}
+    order = [{"id": e["id"], "title": _title(e), "url": url(e), "heading": heading(e),
+              # The ToC's English where it has one, numbered as the run's is.
+              "title_en": (f"{e['number']}. {e['title_en']}" if e.get("number")
+                           and e.get("title_en") else e.get("title_en") or "")}
              for e in _in_toc(Path(root))]
     at = next((i for i, e in enumerate(order) if e["id"] == cid), None)
     if at is None:

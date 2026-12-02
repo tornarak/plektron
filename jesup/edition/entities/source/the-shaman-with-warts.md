@@ -2,6 +2,7 @@
 
 - status: ratified chukchi
 - part-of: source:bogoras-1900
+- link: text:bogoras-materials/n82
 
 ## aliases
 

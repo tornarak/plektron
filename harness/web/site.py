@@ -84,6 +84,12 @@ def upstream(root: Path) -> Iterator[Path]:
     if ws is not None:
         siblings = {p.parent.name for p in ws.glob(f"*/{layout.PROJECT_JSON}")}
         yield from _walk(ws, frozenset({"models"}) | siblings)
+        # **A sibling this text's pages link into is read too** (`intertext`):
+        # where it places a cited folio is its stores' answer, so a page keyed
+        # there changes a link here.
+        from .. import intertext
+        for t in sorted(set(intertext.sources(root).values()) - {root}):
+            yield from _walk(t.resolve(), _UNREAD)
     code = layout.repo_root()
     yield from _walk(code / "harness", frozenset({"tests", STATIC.name}))
     # Static files are copied, not read — but these paint an entity's map picture.
@@ -341,7 +347,7 @@ def build_site(repo: Path, out: Path, force: bool = False, jobs: int | None = No
 
     for root in published:
         if (declared := layout.image(root)) and not cover_source(root).is_file():
-            raise ValueError(f"{root}: `image` names {declared['fig']}, which has no crop: "
+            raise ValueError(f"{root}: `image` names {declared.get('fig') or declared.get('leaf') or declared.get('file')}, which has no crop: "
                              "`harness fig crops --all` builds them")
 
     out.mkdir(parents=True, exist_ok=True)

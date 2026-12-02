@@ -67,7 +67,7 @@ by line and checked against the scan. Final review is still to come: headings,
 tables and notes may be misplaced, and foreign forms aren't yet identified by
 language.</p>
 {% endif %}
-{{ tr.disclaimer(translators, ref) }}
+{% if doc.translated %}{{ tr.disclaimer(translators, ref) }}{% endif %}
 {{ neighbours() }}
 {# Notices sit here and **not** beside the draft banner above. The banner is
    furniture about the page's *rank* and belongs with the navigation; a notice is

@@ -20,6 +20,7 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `omit` | none | leaves the *digitizer* added, never cut |
 | `masterless` | none | leaves taken at their own size; the copy's, not the digitizer's |
 | `prose_stands` | nothing stands | the editor's ruling, in words, that plain prose may reach `gt/ocr/` on a model's reading |
+| `image` | no picture | the editor's picture for the text, on the landing page, its index and link previews. One source, with a `caption`: `fig` (`PP-NNN/key`, the figure's crop), `leaf` (`PP-NNN`, the whole raster) or `file` (a path inside the text's tree, with the `source` it came from) |
 | `reader` | `groundtruth-reader` | the agent `ocr queue`, `ocr claim` and `ocr reconcile` dispatch for this text, one of `layout.READERS`; each has its track in `dispatch.READING_TRACKS` |
 
 `omit` and `masterless` are two rules, not one with two names. A QR code or a
@@ -309,6 +310,25 @@ word, and widening it would make one field mean two things on the card. The
 
 **Open:** whether a form with no counterpart shows a rule-made Americanist
 transliteration in the edition, marked as machine output, or shows none.
+
+## Citations between texts
+
+*The Chukchee* cites the 1900 *Materials* 85 times, 82 of them as
+`Bogoras, Chukchee Materials, p. N`, and names six of its tales. Both are
+editions here, so each citation can land where it points (`harness/intertext.py`).
+
+- **The source card says which text it is**: `source:bogoras-1900` carries
+  `link: text:bogoras-materials`. Nothing infers it from a title.
+- **A tale's card names its entry**, `text:bogoras-materials/n134`, each with two
+  witnesses (2026-12-01): its title, and either a page *The Chukchee* cites
+  inside that tale (Warts p. 222 in No. 82; Transformed p. 241 in No. 88) or the
+  same episode in both books (the Happy Suitor's pasture arrow in No. 93, the
+  Scabby Shaman's soul bound in iron in No. 78).
+- **A page citation is linked by rule**, `#mz`, at render time: `p. N` after a
+  text-linked source goes to the run and folio anchor the Materials' own locator
+  gives. A folio it cannot place stays print: 72 linked and 8 not on
+  2026-12-01, the 8 all on leaves not yet keyed. `Ibid.`, a plate and the title
+  in quotes are left as print.
 
 ## Zoning by rule, off the text layer
 
