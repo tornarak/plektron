@@ -110,10 +110,20 @@ def _running_title(recs: list[dict], ref: str, root: Path) -> dict | None:
     if not any(by_zone.values()):
         return None
 
+    # **Which of the three places this book prints its folio in, and how**
+    # (`zones_config.GENERATE_DEFAULTS`). The *Materials* sets the number on the
+    # head line itself and its signature in `QuireMarksZone`, so a signature read
+    # there would be a confident wrong folio: `1-177` prints `16` at its foot and
+    # `121` in its head.
+    from .zones_config import generate_rules
+    rules = generate_rules(root)["folio"]
+    zones = [z for z in FOLIO_ZONES
+             if rules["quire_marks"] or z != "QuireMarksZone"]
     folio = bracketed = None
     source = ""
-    for z in FOLIO_ZONES:
-        hit = _folio_in(by_zone[z])
+    for z in zones:
+        hit = _folio_in(by_zone[z], edge=(z == "RunningTitleZone"
+                                          and rules["running_title"] == "edge"))
         if hit:
             folio, bracketed = hit
             source = z

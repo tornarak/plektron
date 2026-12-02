@@ -89,9 +89,25 @@ def milestones(root: Path = Path("."), sources: dict[str, Path] | None = None
     return out
 
 
+def level(root: Path) -> int:
+    """The ToC level a text reads as runs: `edition/runs.json` `chapter_level`,
+    else `LEVEL`. *The Chukchee*'s chapters are its level 1. The 1900
+    *Materials*' level 1 is three Sections of up to 230 pages, and the unit a
+    reader reads whole is the numbered text, its level 2 — so that book
+    declares it."""
+    import json
+    p = Path(root) / "edition" / "runs.json"
+    if p.exists():
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        if isinstance(doc, dict) and isinstance(doc.get("chapter_level"), int):
+            return doc["chapter_level"]
+    return LEVEL
+
+
 def _in_toc(root: Path) -> list[dict]:
-    """The ToC's chapters, in the ToC's order."""
-    return [e for e in load_toc(root) if e.get("level") == LEVEL and e.get("id")]
+    """The ToC's chapters (at the text's run `level`), in the ToC's order."""
+    lv = level(root)
+    return [e for e in load_toc(root) if e.get("level") == lv and e.get("id")]
 
 
 def _title(e: dict) -> str:
@@ -130,8 +146,14 @@ def slugify(text: str) -> str:
 
 
 def _parts(entry: dict) -> tuple[str, ...]:
+    # **Below a chapter, the entry's own printed number leads the title**: the
+    # 1900 *Materials* titles nos. 4 and 5 both «Разсказъ.», and two runs at one
+    # address is one run unreachable. The chapter keeps its number in the roman.
+    title = entry.get("title") or ""
+    if (entry.get("level") or 0) > 1 and entry.get("number"):
+        title = f"{entry['number']} {title}"
     return tuple(p for p in ((entry.get("chapter") or "").lower(),
-                             slugify(entry.get("title") or "")) if p)
+                             slugify(title)) if p)
 
 
 def slug(entry: dict) -> str:
@@ -245,7 +267,11 @@ def neighbours(root: Path, cid: str) -> tuple[dict | None, dict | None]:
     """
     order = [{"id": e["id"], "title": _title(e), "url": url(e), "heading": heading(e)}
              for e in _in_toc(Path(root))]
-    at = next(i for i, e in enumerate(order) if e["id"] == cid)
+    at = next((i for i, e in enumerate(order) if e["id"] == cid), None)
+    if at is None:
+        # A declared run (`declared`: front matter) stands outside the ToC's
+        # chapters, so the ToC names no neighbour for it.
+        return None, None
     return (order[at - 1] if at > 0 else None,
             order[at + 1] if at + 1 < len(order) else None)
 
@@ -322,13 +348,45 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
             "id": e["id"],
             "kind": KIND,
             "title": _title(e),
+            # The ToC's English where it carries one (`#llm`), numbered as the
+            # printed title is; the view lists a run by it, the print behind it.
+            "title_en": (f"{e['number']}. {e['title_en']}" if e.get("number")
+                         and e.get("title_en") else e.get("title_en") or ""),
             "refs": [f"{part}-{i:03d}" for i in range(start, end + 1)],
             "toc_id": e["id"],
             "slug": slug(e),
             "head_shared": head["shared"],
             "tail_shared": tail_shared,
         })
-    return runs, problems
+    return declared(root) + runs, problems
+
+
+def declared(root: Path) -> list[dict]:
+    """Text runs the editor declares in `edition/runs.json` `text_runs`.
+
+    **For the text no milestone can open**: front matter sits at ToC level 0,
+    which produces no milestone by design, and Salemann's foreword in the 1900
+    *Materials* is in no ToC at all. So its leaves are named, as an apparatus run
+    names its own, and it serves as a chapter does: one document, leaf breaks
+    marked, a paragraph the turn cut joined. `title` is what the page prints
+    (empty where it prints none), `title_en` the English the run is listed by.
+    """
+    import json
+    p = Path(root) / "edition" / "runs.json"
+    if not p.exists():
+        return []
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    out = []
+    for r in (doc.get("text_runs") or []) if isinstance(doc, dict) else []:
+        title = r.get("title") or ""
+        title_en = r.get("title_en") or ""
+        out.append({"id": r["id"], "kind": KIND, "title": title or title_en,
+                    "title_en": title_en,
+                    "refs": [norm_ref(x) for x in r.get("refs") or []],
+                    "toc_id": r.get("toc_id") or "",
+                    "slug": f"front/{slugify(title_en or title)}",
+                    "head_shared": False, "tail_shared": False})
+    return out
 
 
 def runs(root: Path = Path(".")) -> list[dict]:

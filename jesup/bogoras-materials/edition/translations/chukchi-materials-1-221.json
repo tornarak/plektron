@@ -1,0 +1,55 @@
+{
+ "ref": "1-221",
+ "resp": "#llm",
+ "producer": {
+  "agent": "translator",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-01"
+ },
+ "units": [
+  {
+   "src": "3fa4d2fe3e19f84c",
+   "kind": "p",
+   "en": "They drove off with the dogs, began to live by the sea. Others began to live on the river. They moved camp, left one dog at the night camp. The raven snatched it up and carried it off to his house, became a dog-owner, began to drive."
+  },
+  {
+   "src": "b5f214b02c089976",
+   "kind": "p",
+   "en": "Recorded from the Chukchi woman Кутјэ́ўт in 1895 on the Molonda River."
+  },
+  {
+   "src": "150a0a2e6d67faf3",
+   "kind": "p",
+   "en": "Two өккама́к’а¹), having become people, went to one holding a shamanistic festival²). Two tents. They came to the rear tent: there too they are shamanizing. The main tent, the front great house, cries out discordantly with many voices. One says: “Where then shall we go in?” The other says: “Into the main house, let it be!” The other says: “Эђэ́ј!” Then they said: “But this rear one arouses pity! Loud weeping they use instead of singing!” — “Well, so what? We'll go in there!” — “Well, good!” They went in: only (the master) with his wife; the children had died not long ago. Over the sacrifice they chant with weeping. They say: “What! you have come? We killed a bull and are chanting over it. Well then, let us eat!” — “Good!” They ate some fat. “Having eaten well, go straight into the crowded front house, to the merry company of people!” They said: “No! here we will sing!” — “Ah, but the merry ones are together; only we are not (merry). Let it be us³)!” — “Why should you sing alone? Here we too will sing! We are your companions in sadness!” One began to sing; the other stood up⁴). One came out of the crowded house, went to the rear little house. He went in, asks: “Who then has arrived? Here they are singing!” Gradually all the people came to the rear tent. And little by little all gathered there. In the big tent they left only the singing hosts, left those singing ones. At last they too came. One empty house remained. They lifted up all the tent's skirts, thrusting their heads in. They climbed onto the tent poles, made holes (in the cover) and look down. From the reindeer antlers a living body grew, walks around the hearth. They broke the whole tent; fell down, crushed the singers. Then those stopped, having become өккама́к again.",
+   "note": {
+    "class": "doubt",
+    "text": "«Пусть мы³)!» is literally “Let (it be) we!”; the footnote glosses the native phrase as “no concern of ours, no need to worry about us”. «товарищи скуки» is rendered “companions in sadness”; скука is literally boredom or tedium. In «Наконецъ и они пришли» it is not said whether “they” are the hosts of the big tent or the singers just named. The first өккама́к’а¹) is copied whole, Russian genitive ending included, because translation check reads the raised note marker as part of the word and rejects the form cut at ’; the last, өккама́к’ами, is cut at ’ as usual."
+   }
+  },
+  {
+   "src": "0a6099c09be2a3b9",
+   "kind": "p",
+   "en": "Recorded from the Chukchi Рэ́мкыlын in 1895."
+  },
+  {
+   "src": "59ba32da6ac28104",
+   "kind": "footnote",
+   "en": "өкка́мак — an amulet of wood in the form of a crude image of a man."
+  },
+  {
+   "src": "9a2e2fc3da1c42a3",
+   "kind": "footnote",
+   "en": "During festivals and services, guests from neighbouring camps gather at rich people's houses, and shamanize and sing together with the hosts."
+  },
+  {
+   "src": "bcba4a3e7f9824d9",
+   "kind": "footnote",
+   "en": "атта́w мөрђына́н — it is no concern of ours, there is no need to trouble about us."
+  },
+  {
+   "src": "1a1e1817f98c9a0d",
+   "kind": "footnote",
+   "en": "In order to begin the ritual dance."
+  }
+ ]
+}

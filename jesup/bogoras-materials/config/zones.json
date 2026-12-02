@@ -50,6 +50,23 @@
     }
   },
 
+  "generate": {
+    "_about": "What `tei generate` reads off this book's own conventions (harness/zones_config.py GENERATE_DEFAULTS). Measured with `ocr grep` over the 351 keyed pages of gt/ocr/ (2026-12-01).",
+    "folio": {
+      "running_title": "edge",
+      "_running_title": "The folio is set on the head line: first on a verso (`2 Г. БОГОРАЗЪ, I,1.`, `X В. Г. БОГОРАЗЪ,`), last on a recto (`I,26. МАТЕРІАЛЫ … ФОЛЬКЛОРА. 121`). All 348 such heads carry exactly one bare numeral, at one edge, in Latin letters; `1-016`'s head is the number alone.",
+      "quire_marks": false,
+      "_quire_marks": "QuireMarksZone holds the gathering signature: 43 lines, at most one a page, `I` `II` `III` at 1-021, 1-029, 1-037 (eight leaves apart) and `16` on 1-177, whose head prints 121. 1-021 is the one keyed page with a signature and no head; that its `I` equals the Введеніе's first folio is a coincidence, not a witness, so it gets no folio. text_rule's foot_max_w provenance calls the same line a chapter-foot folio; the I/II/III sequence says signature, and the editor settles it."
+    },
+    "attribution": "^Записано",
+    "_attribution": "The «Записано отъ …» line that names where and from whom a text was taken down: all 124 keyed are MainZone-Other and open the line with Записано (2026-12-01). On a Section I page it is printed at the foot of the Chukchi, above the rule, so in reading order it falls before the Russian translation ends. Where it follows the discarded Chukchi it is set after the Russian it stands above (the editor, 2026-12-01).",
+    "commentary": {
+      "heading": "^Примѣчанія къ №\\s?\\d+\\.$",
+      "opener": "^(?:\\w\\) )?(?P<n>\\d+) \\((?:(?:стр\\.|къ строкѣ) (?P<line>\\d+)(?: и слѣд\\.)?|къ общему содержанію)\\)\\.",
+      "_why": "Section I's «Примѣчанія» (the editor's zoning: the heading MainZone-Other, each note one MainZone-P). All 46 headings keyed so far read `Примѣчанія къ № N.`, five without the space. Every one of the 389 MainZone-P lines opening `N (` is an opener, in six shapes: `N (стр. M).` 381, with `и слѣд.` (and following) 4, `N (къ строкѣ M).` 1, `N (къ общему содержанію).` (on the text as a whole, no line) 1, and two on 1-184 leading with a sub-text letter (`а) 1 (стр. 1).`, `b) 1 (стр. 6).`). «стр.» is строка: M is a line of the item, as its margin numbers count them."
+    }
+  },
+
   "text_rule": {
     "_about": "What `harness zones propose` reads (harness/zones_rule.py): the thresholds of the rule that zones this book off its text layer's rows. Measured with `ocr lines` over the 451 text pages of mz/ocr/ (2026-11-07). A row's box is a font-metric one, not ink.",
     "_provenance": {

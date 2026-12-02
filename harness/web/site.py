@@ -285,6 +285,8 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
             "work": stores.work(root),
             "collated": len(collated),
             "drafts": len(read) - len(collated) if drafts else 0,
+            # Who translated it, for the disclaimer; None where nothing did.
+            "translators": stores.translators(root),
         })
     text = prose.read_text(encoding="utf-8")
     # The site's address, where every published text's header agrees on one.

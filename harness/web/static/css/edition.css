@@ -645,6 +645,38 @@ html.reader .unsettled { background:none; border-bottom-style:solid }
 /* One pair of rules around two notes in a row, as on a leaf an editor has worked. */
 #primary p.draft-note:has(+ p.draft-note) { border-bottom:0; margin-bottom:0 }
 .draft-note code { font-size:.9em }
+/* --- a translated text: the English, and its printed source on a toggle ---
+   `.src` is the source of a block that has its English; hidden until the reader
+   asks (`html.show-source`), then set apart from the English by a rule and the
+   dimmer colour, never by size alone. A block with no English is `.untranslated`
+   and is never hidden: what the reader cannot have in English, they get as printed. */
+.src { display:none }
+html.show-source .src { display:revert }
+html.show-source .tr > .src { color:var(--dim); border-inline-start:3px solid var(--rule);
+  padding-inline-start:.6rem; margin-top:.25rem }
+html.show-source .milestone-t + .src, html.show-source .toc-title .src,
+html.show-source .notes-head .src, html.show-source .c-n.src
+  { margin-inline-start:.5em; color:var(--dim) }
+html.show-source .toc-title .src::before, html.show-source .c-n.src::before { content:'· ' }
+.untranslated { border-inline-start:3px dotted var(--warn); padding-inline-start:.6rem }
+.untranslated::before { content:'untranslated'; font-family:var(--ui); font-size:.7rem;
+  font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--warn);
+  margin-inline-end:.5rem }
+span.untranslated::before { content:'untranslated '; }
+.translation-note { font-family:var(--ui); font-size:.9rem; color:var(--fg);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  margin:0 0 1rem; padding:.4rem 0; font-weight:600 }
+#primary p.translation-note { text-indent:0; text-align:left }
+#primary p.gap { text-indent:0; font-family:var(--ui); font-size:.9rem; color:var(--dim);
+  border:1px dashed var(--rule); padding:.4rem .6rem; margin:1rem 0 }
+.notes-head { font-size:1.05rem; margin:1.5rem 0 .5rem }
+/* Where and from whom a text was taken down, after the text. */
+.attribution { margin:.75rem 0 1.25rem; font-style:italic }
+#primary .attribution p { text-indent:0; text-align:right }
+.commentary { margin:.4rem 0 }
+.commentary .c-n { font-weight:700; margin-inline-end:.35rem }
+.commentary .tr { display:inline }
+html.show-source .commentary .tr > .src { display:block }
 /* --- the stack --- */
 .card { background:var(--card); border:1px solid var(--rule);
   padding:.6rem .75rem; margin-bottom:.6rem;
@@ -1201,6 +1233,11 @@ html.copying .leaf-at { display:none }
   color:var(--dim); border-bottom:1px solid var(--rule);
   padding-bottom:.15rem }
 .outline .ol-toc { margin-top:.9rem }
+/* A division above the run level: the heading its runs stand under, ruled off as
+   a part is, and set larger than the runs so the two do not read as one list. */
+.outline .ol-head { margin-top:1.8rem; border-bottom:1px solid var(--rule);
+  padding-bottom:.2rem }
+.outline .ol-head > .toc-title { font-size:1.2rem }
 .outline .ol-run > .toc-title, .outline .ol-toc > .toc-title,
 .outline .ol-page > .toc-title, .outline .ol-leaf > .toc-title {
   font-size:1.05rem; font-weight:600; text-decoration:none; color:inherit }

@@ -93,7 +93,8 @@ _watched = listing(chapters.watched)
 def _work(root: str, _key: bytes) -> dict:
     p = Path(root) / "tei" / "corpus-header.xml"
     if not p.exists():
-        return {"title": Path(root).resolve().name, "author": "", "date": "",
+        return {"title": Path(root).resolve().name, "short": Path(root).resolve().name,
+                "author": "", "date": "",
                 "sources": [], "licences": [], "subtitle": "", "author_parts": {},
                 "origin": "", "licence_urls": [], "publishers": [], "places": [],
                 "series": [], "parts": {}}
@@ -118,7 +119,13 @@ def _work(root: str, _key: bytes) -> dict:
     # Read here rather than stated in code: the header is where the edition says
     # where it is, and a second copy would be a fact stated twice.
     ptr = doc.find(f".//{tei}publicationStmt/{tei}ptr")
+    # **The short title, where the header gives one**, for the furniture a long
+    # title crowds: the bar, the tab. The 1900 *Materials*' printed title is
+    # eighty-odd characters of pre-reform Russian; *The Chukchee* cites the book
+    # 85 times as "Chukchee Materials", which is the short title its header gives.
+    short = doc.findtext(f".//{tei}titleStmt/{tei}title[@type='short']")
     return {"title": title or Path(root).resolve().name,
+            "short": short or title or Path(root).resolve().name,
             "subtitle": text(doc.find(f".//{tei}titleStmt/{tei}title[@type='sub']")),
             "author": "" if author is None else " ".join(
                 "".join(el.itertext()).strip() for el in author),
@@ -167,6 +174,20 @@ def _header_html(el) -> str:
             inner = f"<strong>{inner}</strong>"
         return inner + (escape(node.tail) if node is not el and node.tail else "")
     return " ".join(walk(el).split())
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _translators(root: str, _key: bytes) -> list[str] | None:
+    from .. import translation
+    return translation.disclaimer_models(Path(root))
+
+
+def translators(root: Path) -> list[str] | None:
+    """Who translated this text, by the store's own producer records — what the
+    disclaimer names — or None where the text keeps no translation store."""
+    from .. import translation
+    d = Path(root) / translation.DIR
+    return _translators(str(root), stamp(sorted(d.glob("*.json")) if d.is_dir() else []))
 
 
 def work(root: Path) -> dict:
@@ -768,7 +789,32 @@ def attestations(root: Path) -> dict:
 @lru_cache(maxsize=MAXSIZE)
 def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
             flags: bool) -> dict:
-    return tei_html.render(Path(path), toc_titles(Path(root)), base, flags)
+    return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
+                           _translations(Path(root), Path(path)), Path(root),
+                           _known(Path(root)))
+
+
+def _known(root: Path) -> frozenset[str]:
+    return _known_once(str(root))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _known_once(root: str) -> frozenset[str]:
+    """The forms the lexicon has a card for, which a page may link — **once per
+    process, and deliberately not in the page's key.** Keyed on what
+    `lexicon_addresses` is keyed on, it cost 0.08 s a render outside a request
+    snapshot and took the reading-view census tests from ~10 s to ~2 min
+    (2026-12-01). The price of the memo: a running server links a form that
+    gains a card only after a restart, and until then shows it unlinked, never
+    as a dead link. A site build is a fresh process, so it is exact."""
+    return frozenset(lexicon_addresses(Path(root)).values())
+
+
+def _translations(root: Path, path: Path) -> dict[str, str] | None:
+    """The page's English by source digest, or None for a text that keeps none."""
+    from .. import translation
+    from ..refs import ref_in
+    return translation.lookup(root, ref_in(path.stem))
 
 
 def render(path: Path, root: Path = Path("."), base: str = BASE,
@@ -788,15 +834,24 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
     join is per-figure over three stores and produces *placement*, where a page
     that placed a picture from a stale cache would look right and be wrong.
 
-    `base` is in the key too: every link in the body names the mount.
+    `base` is in the key too: every link in the body names the mount. So is the
+    page's translation file (`translation.path_for`), a third file deciding these
+    bytes where a text keeps one: an English unit added or removed changes the
+    page as surely as an edited heading.
     """
-    key = stamp([Path(root) / "edition" / "toc.json"])
+    from .. import translation
+    from ..refs import ref_in
+
+    key = stamp([Path(root) / "edition" / "toc.json",
+                 translation.path_for(Path(root), ref_in(Path(path).stem))])
     page = file_digest(Path(path))
     if page is None:
         # A missing file is not cached at all — absence is the ordinary state of a
         # derived tree here, and caching it would outlive the build that fixes it.
         # `cache.by_file`'s rule, kept because this is no longer using it.
-        return tei_html.render(Path(path), toc_titles(Path(root)), base, flags)
+        return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
+                               _translations(Path(root), Path(path)), Path(root),
+                               _known(Path(root)))
     return _render(str(path), page, key, str(root), base, flags)
 
 
@@ -808,13 +863,15 @@ render.cache_info = _render.cache_info                 # type: ignore[attr-defin
 def _toc_titles(root: str, _key: bytes) -> dict[str, dict]:
     frags = fragments(Path(root))
     return {e["id"]: {"number": e.get("number") or "", "title": e.get("title") or "",
+                      "title_en": e.get("title_en") or "",
                       "fragment": frags.get(e["id"], "")}
             for e in load_toc(Path(root)) if e.get("id")}
 
 
 def toc_titles(root: Path) -> dict[str, dict]:
-    """`{toc id: {number, title, fragment}}` — what a `<milestone n>` is displayed
-    as, and the id it carries (`chapters.fragments`).
+    """`{toc id: {number, title, title_en, fragment}}` — what a `<milestone n>` is
+    displayed as, and the id it carries (`chapters.fragments`). `title_en` is the
+    ToC's English where it carries one (the 1900 *Materials*, at `#llm`), else "".
 
     The number is carried because the book prints one on every chapter head and
     on nothing else, and a heading that dropped it would be citing a chapter the

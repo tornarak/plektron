@@ -1,0 +1,23 @@
+{"ref": "1-024",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "63abb5e396ee1868", "kind": "p",
+   "en": "rials one text has been printed, with the corresponding grammatical analysis and explanations giving some idea of the structure of the language¹). The present volume contains all the folklore records, with texts and without texts, with the notes necessary to explain the substance of the content. Explanations relating to the language I have avoided, since that work is to be published separately.",
+   "note": {"class": "doubt", "text": "The unit opens mid-word («ріаловъ», the end of 'materials' begun on the previous page as 'from my mate-')."}},
+  {"src": "cbb331dc54dcf1a0", "kind": "p",
+   "en": "The storytellers are men and women alike, and the young on an equal footing with the old. A good storyteller can go on without breaking off his stories for many hours on end, and string together one after another different episodes so skilfully that the listeners do not notice the joins. But in general the Chukchi say that the very last нымту́мђын also has his own tales, more or less different from the tales of other people. Indeed, I have had to record texts from a whole multitude of people, at different times and in different places, and comparatively fewer from real storytellers (Кыі-тэ́ђын, Кутјэ́ўт)."},
+  {"src": "6250c1f55318058f", "kind": "p",
+   "en": "If one separates out among my records all the fabulous and semi-fabulous stories, which make up about two thirds of the whole material, they can in their turn be divided into three groups, in accordance with the division also adopted by the Chukchi storytellers."},
+  {"src": "51cb4cba32f01bb9", "kind": "p",
+   "en": "Group I: Тот-төмwа́ткен пы́ӈыlте or тот-төмwатта́ђныкен пы́ӈыlте (of the times) “of the beginning of creation tidings”. The storytellers often add as well па́-нена а̂тто́оl, i.e. “still earlier (than that)”. Here belong stories of cosmogonic and mythological content about the creation of the world, the sun, the moon, the stars, man, various animals and in particular reindeer, about the multiplication of the human race, and others of the like kind (Nos. 49–61).",
+   "note": {"class": "doubt", "text": "«(временъ) «начала творенія вѣсти»» is kept in Bogoras's literal word order, '(of the times) “of the beginning of creation tidings”'; «вѣсти» is 'news, tidings'. «о сотворенія міра» has a genitive ending after «о» where the prepositional «сотвореніи» is expected; read as 'about the creation of the world'. «па́-нена а̂тто́оl» is printed across a line break and is given with a space."}},
+  {"src": "b01703f4c2fcce70", "kind": "p",
+   "en": "Strictly speaking, to this same group belong the records obtained by questioning, about the number and structure of the universes, about various deities, about the star system, etc. But a consideration of these data would carry me too far beyond the limits of the present sketch, which will be confined chiefly to a consideration of the content of the records placed in this issue of my materials.",
+   "note": {"class": "doubt", "text": "«вселенныхъ» is literally 'universes' (plural), rendered as printed; «примыкаютъ» is 'adjoin, are attached to', rendered 'belong'."}},
+  {"src": "98b73b605fb887a5", "kind": "p",
+   "en": "Group II: by the definition of the Chukchi storytellers lы́l-lѵ́мӈыlте “real tales”, comprises stories about the exploits of shamans, about various encounters with Кэ́lє, and also some stories of everyday-life content, where the fantastic element plays a secondary role. Here belong Nos. 2, 3, 11, 13, 18–20, 25–32, Nos. 63–120 and Nos. 153–168. The Chukchi storytellers attach to all these tales less signi-",
+   "note": {"class": "doubt", "text": "The unit ends mid-word at the page break («зна-», the start of 'significance'), and the English is cut at the same point."}},
+  {"src": "768800067c47c7a2", "kind": "footnote",
+   "en": "Izvestiia of the Imperial Academy of Sciences, vol. X, No. 3, March 1899, pp. 269–318."}
+ ]}

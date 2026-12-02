@@ -169,6 +169,8 @@ def _ctx(request: Request, **kw) -> dict:
                              for r in tei_html._sorted_refs(
                [r for r, k in stores.leaf_kinds(_root(request)).items() if k == "map"])), None),
            "work": work,
+           # The translation's authors, for the disclaimer; None where none.
+           "translators": stores.translators(root),
            # The landing page above this text, on a site that has one.
            "home": getattr(request.app.state, "home", None),
            **kw}
@@ -178,6 +180,34 @@ def _ctx(request: Request, **kw) -> dict:
 
 
 # ------------------------------------------------------------------ the text
+
+
+def _run_level(tree: list[dict], root: Path) -> list[dict]:
+    """The outline's divisions at the level a text's runs are cut at.
+
+    *The Chukchee*'s runs are its chapters, the ToC's top level, and the tree is
+    returned as it is. The 1900 *Materials* runs its numbered texts, one level
+    down: there a Section is a heading over its texts and no destination, and
+    listed as a division it carried every text again beneath it, after each had
+    its own row (the editor, 2026-12-01). So a division above the run level
+    stands as a heading alone (`heading_only`), and its sections follow it as
+    divisions of their own, each placed or listed unlocated by the same rule.
+    """
+    depth = chapters.level(root)
+    if depth <= chapters.LEVEL:
+        return tree
+    out: list[dict] = []
+
+    def walk(nodes: list[dict]) -> None:
+        for n in nodes:
+            if n["children"] and n["depth"] < depth:
+                out.append({**n, "children": [], "heading_only": True})
+                walk(n["children"])
+            else:
+                out.append(n)
+
+    walk(tree)
+    return out
 
 
 def _outline(request: Request) -> list[dict]:
@@ -239,7 +269,7 @@ def _outline(request: Request) -> list[dict]:
     kinds = stores.leaf_kinds(root)
     served = stores.served_folios(root, drafts)
     folios = stores.folio_by_ref(root)
-    tree = _toc_tree(load_toc(root), root, served, base)
+    tree = _run_level(_toc_tree(load_toc(root), root, served, base), root)
     by_toc = {r["toc_id"]: r for r in every if r.get("toc_id") and r.get("refs")}
 
     def _stands_for(ref: str) -> str:
@@ -294,9 +324,12 @@ def _outline(request: Request) -> list[dict]:
     rows: list[dict] = []
     part = None
     k = 0           # the next top-level division not yet emitted, in ToC order
+    # A part heading divides volumes; a text bound in one (the 1900 *Materials*)
+    # has nothing to divide, and "Part 1" over the whole book says nothing.
+    several = len({parse_ref(r)[0] for r in walk}) > 1
     for ref in walk:
         p = parse_ref(ref)[0]
-        if p != part:
+        if p != part and several:
             rows.append({"kind": "part", "n": p})
             part = p
         here = placed_at.get(ref, [])
@@ -322,7 +355,7 @@ def _outline(request: Request) -> list[dict]:
             thumb = f"{base}/thumb/{ref}.jpg" if kind in ui.THUMBS else ""
             shown = _lightbox(ref, kind, root, base) if thumb else None
             if kind == "cover" and not here:
-                if rows[-1]["kind"] != "covers":
+                if not rows or rows[-1]["kind"] != "covers":
                     rows.append({"kind": "covers", "leaves": []})
                 rows[-1]["leaves"].append({"ref": ref, "url": url, "thumb": thumb,
                                            "lightbox": shown})
@@ -333,7 +366,9 @@ def _outline(request: Request) -> list[dict]:
                          "lightbox": shown})
         else:
             leaf = {"ref": ref, "url": f"{base}/page/{ref}", "folio": folios.get(ref)}
-            prev = rows[-1]
+            # No part heading opens a one-part text's outline, so a first page can
+            # find no row before it.
+            prev = rows[-1] if rows else {"kind": None}
             if (not here and prev["kind"] == "page" and prev["nodes"]
                     and parse_ref(prev["leaves"][-1]["ref"])[1] + 1 == parse_ref(ref)[1]
                     and (k >= len(tree) or tree[k].get("id") in at)):
@@ -1216,6 +1251,15 @@ def _toc_panel(root: Path, folios: list,
     for node in tree:
         if node["open"] and here:
             _unroll(node["children"])
+    # **Above the run level every division stands open**, mentions aside. A
+    # *Materials* Section is a heading over its numbered texts with no leaf of its
+    # own, so shut it was a row that went nowhere, and outside a text the panel
+    # was four dead lines (the editor, 2026-12-01). Its 168 rows are the locator.
+    if not tally and chapters.level(root) > chapters.LEVEL:
+        for node in tree:
+            if node["children"]:
+                node["open"] = True
+                _unroll(node["children"])
 
     marked = bool(here or tally)
     # **The empty answer is said out loud, and the caller says it.** A panel
@@ -1429,8 +1473,14 @@ _FLOAT_TAGS = {"figure", "aside"}
 
 
 def _is_float(el) -> bool:
+    # A `<gap>` (`p.gap`) floats too: a parallel text sets its untranscribed
+    # stream above the translation on every leaf, and in a run that stream is
+    # what stands between the two halves of the translation's paragraph — so the
+    # gaps gather above it and the translation reads through (the 1900 *Materials*).
+    cls = (el.get("class") or "").split()
     return (el.tag in _FLOAT_TAGS
-            or (el.tag == "span" and "flag" in (el.get("class") or "").split()))
+            or (el.tag == "span" and "flag" in cls)
+            or (el.tag == "p" and "gap" in cls))
 
 
 def _blocks(html: str) -> list:
@@ -1482,6 +1532,18 @@ def _turn_word(open_p, first, ref: str, idx: dict, words=frozenset(), *, rules) 
     return True
 
 
+def _halves(el) -> list | None:
+    """The paragraph(s) a leaf-break join works on: a `<p>` is one, a translated
+    block (`<div class="tr">`, English then source) is its two `<p>`s; anything
+    else is not a paragraph and never joins."""
+    if el.tag == "p":
+        return [el]
+    if el.tag == "div" and "tr" in (el.get("class") or "").split():
+        ps = [k for k in el if k.tag == "p"]
+        return ps if len(ps) == 2 else None
+    return None
+
+
 def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset(),
                   rules=None) -> str:
     """The chapter's text as one HTML string, with the leaf breaks closed.
@@ -1527,9 +1589,28 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
         while lead < len(blocks) and _is_float(blocks[lead]):
             lead += 1
         first = blocks[lead] if lead < len(blocks) else None
-        continues = (open_p is not None and first is not None and first.tag == "p"
-                     and "opens-continued" in (first.get("class") or "").split())
-        if continues:
+        continues = (open_p is not None and first is not None
+                     and _halves(first) is not None
+                     and len(_halves(first)) == len(_halves(open_p))
+                     and "opens-continued" in (_halves(first)[0].get("class") or "").split())
+        if continues and first.tag != "p":
+            # **A translated paragraph is two, joined half to half**: the English
+            # to the English and the source to the source, each with the leaf's
+            # mark where the page turned (`tei_html.Renderer.translated`).
+            at = items.index(open_p)
+            between = items[at + 1:]
+            del items[at:]
+            items.extend(between)
+            items.extend(blocks[:lead])
+            for into, frm in zip(_halves(open_p), _halves(first), strict=True):
+                marked = LH.fragment_fromstring(mark)
+                marked.tail = " " + (frm.text or "")
+                into.append(marked)
+                for child in list(frm):
+                    into.append(child)
+            items.append(open_p)
+            rest = blocks[lead + 1:]
+        elif continues:
             # The floats at the head of this leaf join everything else that came
             # between, above the paragraph: out of `items` and back in after it.
             at = items.index(open_p)
@@ -1556,12 +1637,45 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
                      if not (not isinstance(items[i], str) and _is_float(items[i]))),
                     None)
         open_p = (items[last] if last is not None and not isinstance(items[last], str)
-                  and items[last].tag == "p" else None)
+                  and _halves(items[last]) is not None else None)
         if leaf.get("after"):
             items.append(str(m.other(leaf["after"], leaf, "after")))
             open_p = None
-    return "".join(i if isinstance(i, str) else LH.tostring(i, encoding="unicode")
-                   for i in items)
+    return _place_attributions(
+        "".join(i if isinstance(i, str) else LH.tostring(i, encoding="unicode")
+                for i in items))
+
+
+def _place_attributions(html: str) -> str:
+    """Each attribution set where its text ends, across the leaves of a run.
+
+    `tei generate` sets a parallel text's «Записано отъ …» after the translation
+    on the leaf it is printed on, which is all one leaf can do. Where the
+    translation runs on to the next leaf, the run is the first place that holds
+    its end, so here it moves on: to just before the next heading — the
+    commentary's, or the next text's milestone — or to the run's end. Nothing
+    else moves, and a body holding no attribution is returned untouched.
+    """
+    if 'class="attribution"' not in html:
+        return html
+    parts = LH.fragments_fromstring(html)
+    lead = parts.pop(0) if parts and isinstance(parts[0], str) else ""
+    out, pending = [], []
+
+    def heading(el) -> bool:
+        cls = (el.get("class") or "").split()
+        return "notes-head" in cls or "milestone" in cls
+
+    for el in parts:
+        if "attribution" in (el.get("class") or "").split():
+            pending.append(el)
+            continue
+        if pending and heading(el):
+            out.extend(pending)
+            pending = []
+        out.append(el)
+    out.extend(pending)
+    return lead + "".join(LH.tostring(e, encoding="unicode") for e in out)
 
 
 def _pooled(per_leaf) -> list[dict]:
@@ -1644,9 +1758,9 @@ def _chapter_page(request: Request, run: dict, root: Path):
              notes=_pooled_notes(text),
              placed=all(leaf["placed"] for leaf in text),
              store_has_toc=any(leaf["store_has_toc"] for leaf in text),
-             here=run["title"], pane=True,
+             here=run.get("title_en") or run["title"], pane=True,
              toc_panel=_toc_panel(root, [leaf["folio"] for leaf in leaves],
-                                  base=_base(request), division=run["id"],
+                                  base=_base(request), division=run.get("toc_id") or run["id"],
                                   drafts=_drafts(request)),
              state={"ref": head},
              prev=prev, next=next_),
@@ -1741,6 +1855,15 @@ def chapter(request: Request, roman: str, title: str):
     about a store that can be incomplete.
     """
     root = _root(request)
+    # **A served run's own slug is served first.** A text whose runs are a deeper
+    # ToC level (`chapters.level`: the 1900 *Materials*' numbered texts) shares
+    # one roman across many runs, so the roman alone cannot find the entry; the
+    # slug the run itself carries can, and it is the address every link uses.
+    if title:
+        run = next((r for r in stores.runs(root) if r.get("kind") == chapters.KIND
+                    and r.get("slug") == f"{roman}/{title}"), None)
+        if run is not None:
+            return _chapter_page(request, run, root)
     entry = next((e for e in load_toc(root)
                   if (e.get("chapter") or "").lower() == roman.lower()
                   and e.get("level") == chapters.LEVEL and e.get("id")), None)

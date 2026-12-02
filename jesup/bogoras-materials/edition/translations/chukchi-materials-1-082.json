@@ -1,0 +1,20 @@
+{"ref": "1-082",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "5a7a7c3d7d4cc1d2", "kind": "p",
+   "en": "Recorded from the Chukchi Ајӈан̀ва́та in the spring of 1897 at the locality Sukharnoye.",
+   "note": {"class": "doubt", "text": "The name Ајӈан̀ва́та is printed with a Russian genitive ending and no ’, so it is copied whole, ending included; the nominative is not printed here. The place name is printed in the locative (урочищѣ Сухарномъ) and romanized from its nominative, Sukharnoye."}},
+  {"src": "bfdbae07e0f70a62", "kind": "p",
+   "en": "another brother was among the neighbours. They brought him. As is proper, they dressed him. Probably by charms from knowing people, from afar, during his unwariness, he 128 was bewitched. They must have made the reindeer a servant just last year.",
+   "note": {"class": "doubt", "text": "The number 128 stands at the start of a printed line inside the sentence (“онъ / 128 околдованъ”); presumably a marginal line reference, kept where it is printed. “обрядили” (dressed, i.e. prepared him for burial) is rendered “dressed him”."}},
+  {"src": "00d39c217ee1f403", "kind": "commentary",
+   "en": "The events described in this tale really took place on the tundra, the death of the last brother, who broke his neck in falling on the ice while pursuing a wild reindeer, having occurred in the autumn of 1896."},
+  {"src": "09c991eeea98ad8e", "kind": "commentary",
+   "en": "туlэ́эркын properly “to steal”, also “to commit secret crimes”."},
+  {"src": "7b34e085d540d43b", "kind": "commentary",
+   "en": "е́wђан — “spell”, see above No. 1, line 1. Besides shamanism in the proper sense, the Chukchi also have numerous spells, е́wђанте, and “spoilings”, у́јwеlті. Spells are definite verbal formulas, often accompanied by corresponding actions, intended to act directly on some person or object. The greater part of spells are directed toward good (таӈ-е́wђан or кынта̀-е́wђан). By a spell one can attract game, or, as in text No. 1, a wild reindeer buck into a tame herd, during trade incline the trader's heart to more generous terms, protect the herd from wolves, etc. But in the present case the murderers by means of a spell brought drowsiness upon the victim. Spells are so widespread that there is not a single Chukchi who does not have at least one or two. But every owner jealously guards his spells, for when communicated to another person they lose all force. Even certain animals also possess spells. Thus, e.g., the wolf, before attacking a reindeer herd, brings sleep upon the herdsman by means of incantations. у́јwеlті, “spoilings, charms”, are directed exclusively toward evil. At its owner's wish the у́јwэl is embodied in the form of a definite object and, setting off to the intended victim, does it harm in one way or another within the limits of its new existence. In the present case a fine example is the ојва́чірђ-ыlва́чһын, which was the cause of death of the youngest of the avenger brothers. People who possess powerful spells and spoilings are called ђіуlэ̀р-рэ́мкын, “knowing people”, but at the same time they need not be shamans. Many families and even whole districts are considered, every member, to be such ђіуlэ̀р-рэ́мкын, ђіоlа̀т-ва́рат.",
+   "note": {"class": "doubt", "text": "“см. выше № 1 стр. 1” is rendered “see above No. 1, line 1” per the edition's convention for стр.; стр. may here mean page rather than line. The last sentence's word order is rearranged for English; the Russian is “Такими ђіуlэ̀р-рэ́мкын, ђіоlа̀т-ва́рат считаются поголовно многія семьи и даже цѣлые околотки”."}},
+  {"src": "e0d5b5a44cc95404", "kind": "commentary",
+   "en": "пі́lђы-lві́нін “he cut the throat”. At burial the throat of the corpse is usually cut in order to prevent the dead man from coming back in the form of an evil spirit, кэ́lє, and tormenting the living. All the more obligatory is such a precaution in a murder."}
+ ]}

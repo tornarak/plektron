@@ -38,7 +38,12 @@ from .layout import page_files, ref_of, stem_for
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .refs import norm_ref, ref_in
 from .seam import OPENS_MEANS
+from .state import NOTE_MARKERS
 from .validate import TIER1
+
+#: A raised note marker → the note's number, for the English, whose markers are
+#: plain characters a translator copied rather than `<ref>`s a rule marked.
+NOTE_DIGITS = {m: str(i) for i, m in enumerate(NOTE_MARKERS)}
 
 #: The languages a lexicon key may name. `validate.TIER1` and nothing else — the
 #: forms this edition keys character by character are the ones worth an entry,
@@ -179,6 +184,45 @@ def _head_only(block):
     return None
 
 
+def _only_label(block):
+    """The `<label>` a block holds and nothing else beside it, or None."""
+    kids = [k for k in block if isinstance(k.tag, str)]
+    if (len(kids) != 1 or etree.QName(kids[0]).localname != "label"
+            or (block.text or "").strip() or (kids[0].tail or "").strip()):
+        return None
+    return kids[0]
+
+
+def _prose_outside_foreign(el) -> bool:
+    """Is there a letter in `el` outside its `<foreign>` spans, notes and labels?
+    The render's cheap reading of `translation.units`' test, which also reads the
+    reader's native lists: here an unlisted all-native line still says
+    "untranslated", which is the safe side."""
+    parts: list[str] = []
+
+    def walk(e) -> None:
+        if e.text:
+            parts.append(e.text)
+        for k in e:
+            if (isinstance(k.tag, str)
+                    and etree.QName(k).localname not in ("foreign", "note", "label")):
+                walk(k)
+            if k.tail:
+                parts.append(k.tail)
+
+    walk(el)
+    return any(c.isalpha() for c in "".join(parts))
+
+
+def _text_lang(el) -> str:
+    """The language `el` is in, by `xml:lang` on it or an ancestor; "" if none."""
+    while el is not None:
+        if v := el.get(XML_LANG):
+            return v
+        el = el.getparent()
+    return ""
+
+
 def _set_in_title_case(label) -> bool:
     """Does a run-in head carry lowercase of its own, outside any transcribed form?
 
@@ -224,7 +268,11 @@ def _is_tier1(el) -> bool:
 #: Blocks that are not the prose flow, and so do not decide how the page opens. A
 #: figure at the head of a leaf sits above a paragraph that may still be carrying
 #: over from the page before; the `<pb>` is the page itself.
-_NOT_FLOW = {"pb", "figure"}
+#: Not the prose flow: the page break, a figure, and a `<gap>` — the untranscribed
+#: stream of a parallel text, set above its translation on every leaf. Whether
+#: the page continues a paragraph is a question about the translation under it,
+#: which is the stream `generate`'s `zone-opens` already describes.
+_NOT_FLOW = {"pb", "figure", "gap"}
 
 
 def first_flow(body):
@@ -471,6 +519,16 @@ class Renderer:
         #: resolve against whichever of them owned the root.
         self.base = base
         self.tabindex = tabindex_offset
+        #: `{source digest: English}` for a text that keeps a translation store
+        #: (`translation.lookup`), None for one that keeps none. `render` sets it,
+        #: and the caller's cache names the file among its inputs, as for `titles`.
+        self.translations: dict[str, str] | None = None
+        #: The text's `marks.stem`, which a lexicon link is keyed by; the identity
+        #: where `render` was given no root to read the text's config from.
+        self.stem = lambda t: t
+        #: The forms the lexicon has a card for (`stores.lexicon_addresses`); a
+        #: Tier-1 span outside it renders unlinked. None links every span.
+        self.known: set[str] | None = None
         #: `{toc id: {number, title}}`, what a `<milestone n>` is displayed as.
         #: Passed in rather than read here so the caller's cache can name
         #: `edition/toc.json` among its inputs — a title that changed under a memoised
@@ -517,8 +575,9 @@ class Renderer:
 
     # -- inline ------------------------------------------------------------
 
-    def inline(self, el) -> str:
-        """An element's children, marked up. Recursive; text nodes are escaped."""
+    def inline(self, el, skip=None) -> str:
+        """An element's children, marked up. Recursive; text nodes are escaped.
+        `skip` is one child to leave out, its tail kept (a note's `<label>`)."""
         out = []
         if el.text:
             out.append(self.text(el.text))
@@ -529,7 +588,8 @@ class Renderer:
                 if kid.tail:
                     out.append(self.text(kid.tail))
                 continue
-            out.append(self.element(kid))
+            if kid is not skip:
+                out.append(self.element(kid))
             if kid.tail:
                 out.append(self.text(kid.tail))
         return "".join(out)
@@ -688,7 +748,17 @@ class Renderer:
                 f'<span class="tier1{cls}"{_lang_attr(lang)} '
                 f'title="{escape(why)}"{extra}>{body}</span>'
             )
-        key = unicodedata.normalize("NFD", strip_tags(body))
+        # **The stem, as the lexicon keys it** (`marks.stem`): the 1900 *Materials*
+        # print a Russian case ending after `’` (`А́йван’а`), and a card exists for
+        # the form before it, so linking the whole token sent 51 links to nothing.
+        key = self.stem(unicodedata.normalize("NFD", strip_tags(body)))
+        if self.known is not None and key not in self.known:
+            # **No link to a card that does not exist.** A draft page can wrap a
+            # token the lexicon holds no card for — the generator's detector
+            # fired on `Kjelmann’у`, a Swedish name with a Russian ending
+            # (`1-273`) — and the link would open nothing.
+            return (f'<span class="tier1{cls}"{_lang_attr(lang)} '
+                    f'title="{escape(why)}"{extra}>{body}</span>')
         self.forms.append(key)
         # Inside an entity reference the enclosing `<a>` is the link, so this is
         # a span. `data-key` stays on it: the form is still what it is, and the
@@ -848,11 +918,14 @@ class Renderer:
         of their own note bodies — the one arrangement that is wrong in both
         places at once.
         """
+        if el.get("type") == "commentary":
+            return self.commentary(el)
         # **A note with no `@n` is foot-text running over from the page before**, and
         # the print gives it no number. Counting one up put a `1` on `3-045`'s
         # overrun beside the page's real notes, so it read as a note of its own.
         i = len(self.notes) + 1
-        self.notes.append({"n": el.get("n") or "", "i": i, "html": self.inline(el)})
+        self.notes.append({"n": el.get("n") or "", "i": i,
+                           "html": self.translated(el, self.inline(el))})
         return ""
 
     def el_figure(self, el) -> str:
@@ -906,9 +979,134 @@ class Renderer:
             marks = "".join(self.element(k) for k in el if isinstance(k.tag, str)
                             and etree.QName(k).localname == "ref")
             return self.milestone_heading(milestone, marks, anchored=True)
-        if el is self.page_first:
-            return f'<p class="opens-{self.opens}">{self.inline(el)}</p>'
+        if (self.translations is not None and len(el) == 0
+                and re.fullmatch(r"\s*\d{1,3}\.\s*", el.text or "")):
+            # A numbered text's number on its own line (`1.`): its English heading
+            # prints the number already, so the line is set as the source behind
+            # the toggle, as the printed head line under that heading is.
+            return f'<p class="src printed-head"{_lang_attr(_text_lang(el))}>{escape(el.text.strip())}</p>'
+        if el.get("rend") == "attribution":
+            # Where and from whom the text was taken down, set after the
+            # translation (`generate`); a run moves it on to where the text ends.
+            return (f'<div class="attribution">'
+                    f'{self.translated(el, self.inline(el), block=True)}</div>')
+        only = _only_label(el)
+        if only is not None and only.get("type") == "notes":
+            # The commentary's heading (`Примѣчанія къ № 1.`). Its English is the
+            # number the print gives, in a fixed frame: no reading of the words.
+            nums = re.findall(r"\d+", "".join(only.itertext()))
+            en = f"Notes to No. {nums[0]}" if len(nums) == 1 else ""
+            src = (f'<span class="src"{_lang_attr(_text_lang(el))}>'
+                   f'{self.inline(only)}</span>')
+            return (f'<h3 class="notes-head"><span lang="en">{escape(en)}</span>{src}</h3>'
+                    if en else f'<h3 class="notes-head">{self.inline(only)}</h3>')
+        if only is not None and self._printed_head(el):
+            # The printed head a bilingual milestone stands for: the keyed line,
+            # set as the source under the English heading above it.
+            return (f'<p class="src printed-head"{_lang_attr(_text_lang(el))}>'
+                    f'{self.inline(only)}</p>')
+        cls = f"opens-{self.opens}" if el is self.page_first else ""
+        if self.translations is not None:
+            return self.translated(el, self.inline(el), block=True, cls=cls)
+        if cls:
+            return f'<p class="{cls}">{self.inline(el)}</p>'
         return f"<p>{self.inline(el)}</p>"
+
+    def commentary(self, el) -> str:
+        """A note of the book's own commentary, in the flow where the book sets it.
+
+        Not a footnote: the 1900 *Materials* prints its «Примѣчанія» as a run of
+        paragraphs after each text, each opening `21 (стр. 81).` — note 21, on line
+        81. The opener is `<label>`. Its English is built from **its numbers
+        alone** (`21 (line 81)`), so nothing about the words is read into it; the
+        printed opener is kept beside it as the source.
+        """
+        label = next((k for k in el if isinstance(k.tag, str)
+                      and etree.QName(k).localname == "label"), None)
+        lang = _lang_attr(_text_lang(el))
+        head = ""
+        if label is not None:
+            nums = re.findall(r"\d+", "".join(label.itertext()))
+            en = (f"{nums[0]} (line {nums[1]})." if len(nums) == 2
+                  else f"{nums[0]}." if len(nums) == 1 else "")
+            printed = self.inline(label)
+            head = (f'<span class="c-n" lang="en">{escape(en)}</span>'
+                    f'<span class="c-n src"{lang}>{printed}</span> ' if en
+                    else f'<span class="c-n"{lang}>{printed}</span> ')
+        body = self.inline(el, skip=label)
+        return (f'<div class="commentary" id="c-{escape(el.get("n") or "")}">'
+                f'{head}{self.translated(el, body)}</div>')
+
+    def translated(self, el, html: str, block: bool = False, cls: str = "") -> str:
+        """`html` (the source, rendered) with its English, where the text keeps one.
+
+        `self.translations` is None for a text with no translation store, and then
+        this is the identity: *The Chukchee* renders exactly as it did. Otherwise
+        the block's English is found by the digest of its source text
+        (`translation.source_text`), so English made from text since corrected no
+        longer matches and the source shows instead, marked untranslated. The
+        source of a translated block is `.src`, behind the reader's toggle; the
+        source of an untranslated one is never hidden.
+        """
+        def wrap(tag: str, classes: str, attrs: str, inner: str) -> str:
+            c = " ".join(x for x in (cls if tag == "p" else "", classes) if x)
+            return f'<{tag}{f' class="{c}"' if c else ""}{attrs}>{inner}</{tag}>'
+
+        tag = "p" if block else "span"
+        if self.translations is None:
+            return wrap("p", "", "", html) if block else html
+        from .translation import digest, source_text
+
+        src = source_text(el)
+        en = self.translations.get(digest(src)) if src else None
+        lang = _lang_attr(_text_lang(el))
+        if not en:
+            if not src or not _prose_outside_foreign(el):
+                # Nothing to translate: a bare number line, a title that is all
+                # native form. `translation.units` skips the same blocks.
+                return wrap("p", "", "", html) if block else html
+            return wrap(tag, "untranslated", lang, html)
+        outer = "div" if block else "span"
+        return (f'<{outer} class="tr">'
+                + wrap(tag, "en", ' lang="en"', self._english(en))
+                + wrap(tag, "src", lang, html) + f"</{outer}>")
+
+    def _english(self, en: str) -> str:
+        """The English, escaped, with each raised note marker linked to its note,
+        as the source's own markers are (`el_ref`)."""
+        out = []
+        for ch in escape(en).replace("\n", "<br>"):
+            n = NOTE_DIGITS.get(ch)
+            out.append(f'<a class="noteref" href="#note-{n}" data-note="{n}" '
+                       f'role="doc-noteref">{ch}</a>' if n else ch)
+        return "".join(out)
+
+    def _printed_head(self, p) -> bool:
+        """Is `p` the keyed head line of a milestone that heads in English?"""
+        for prev in p.itersiblings(preceding=True):
+            if not isinstance(prev.tag, str):
+                continue
+            if etree.QName(prev).localname != "milestone":
+                return False
+            if (self.titles.get(prev.get("n") or "") or {}).get("title_en"):
+                return True
+        return False
+
+    def el_gap(self, el) -> str:
+        """Printed matter this edition does not transcribe, said so where it stands.
+
+        The 1900 *Materials* sets each Section I text in Chukchi above its
+        Russian, and the Chukchi is not read (the editor, 2026-11-16). A page
+        that showed only the Russian would read as though nothing stood there.
+        """
+        # Neutral on purpose: `<gap>` records how much and why, not what language
+        # stands there, and a renderer naming one would be asserting it.
+        n = el.get("quantity") or ""
+        what = el.get("reason") or "omitted"
+        lines = f"{n} printed line{'' if n == '1' else 's'}" if n else "printed text"
+        return (f'<p class="gap"><span class="gap-what">{escape(lines.capitalize())} '
+                f'{escape(what)} here</span> — <a href="#" data-scan="{escape(self.ref)}">'
+                f'see the scan</a></p>')
 
     def el_quote(self, el) -> str:
         return f"<blockquote>{self.blocks(el)}</blockquote>"
@@ -941,6 +1139,13 @@ class Renderer:
         # made of `::after` can change without touching what the page asserts.
         n = el.get("n") or ""
         unit = el.get("unit") or ""
+        if (self.titles.get(n) or {}).get("title_en"):
+            # **A ToC that carries English heads its section in English**, and the
+            # page's own printed line — which `generate` keeps when the ToC's
+            # title is a model's reading — renders after it as the source
+            # (`el_p`), behind the reader's toggle. So the heading is set here
+            # even where the page prints one.
+            return self.milestone_heading(el)
         if _leads_a_block(el):
             # **The page already prints this one, so nothing is printed here.**
             # The book sets its deeper heads run-in — `SEAL-HUNTING. — The
@@ -998,9 +1203,13 @@ class Renderer:
             if label.get("number")
             else ""
         )
+        # The English where the ToC carries it, marked as English: it is the
+        # edition's translation (`#llm`), and the printed title is the source.
+        title, lang = ((label["title_en"], ' lang="en"') if label.get("title_en")
+                       else (label["title"], ""))
         return (
             f'{legacy}<h2 class="milestone {escape(unit)}"{id_attr}>{link}{num}'
-            f'<span class="milestone-t">{escape(label["title"])}{marks}</span></h2>'
+            f'<span class="milestone-t"{lang}>{escape(title)}{marks}</span></h2>'
         )
 
     def el_list(self, el) -> str:
@@ -1128,7 +1337,10 @@ class Renderer:
 
 
 def render(path: Path, titles: dict[str, dict] | None = None,
-           base: str = BASE, flags: bool = True) -> dict:
+           base: str = BASE, flags: bool = True,
+           translations: dict[str, str] | None = None,
+           text_root: Path | None = None,
+           known: set[str] | None = None) -> dict:
     """One committed page → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
@@ -1168,6 +1380,11 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     ref = ref_in(path.stem)
     r = Renderer(ref, titles=titles, base=base)
     r.flags = flags
+    r.translations = translations
+    r.known = known
+    if text_root is not None:
+        from .marks import stem
+        r.stem = lambda t: stem(t, text_root)
     r.opens = page_opens(body)
     r.page_first = first_flow(body)
     html = r.blocks(body)

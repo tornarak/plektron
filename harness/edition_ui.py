@@ -731,8 +731,16 @@ def _authority_rows(key: str, root: Path) -> list[dict]:
     entry and Bogoras's own English rendering — shows both, because the page did.
     """
     from . import authorities
+    from .apparatus import _authorities
 
-    got = authorities.record(authorities.load(root), key)
+    # Through the text's runs (`apparatus._authorities`), not `authorities.load`:
+    # an authority is a workspace-shared entity, and a text that prints no
+    # Authorities Quoted (the 1900 *Materials*) has no bibliography to resolve
+    # it against. Its card then carries the key and no record, rather than the
+    # whole build refusing. A text that *does* keep one still raises on a key it
+    # lacks: there an unknown key is a broken store, not an absent one.
+    works = _authorities(root)
+    got = authorities.record(works, key) if works else None
     rows = [{"kind": "authority", "label": "authority", "id": key,
              "title": got.get("title", "") if got else ""}]
     if not got:

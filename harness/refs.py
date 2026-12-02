@@ -152,12 +152,32 @@ def parse_context(spec: str) -> tuple[int, int]:
 _FOLIO_RE = re.compile(r"^(\[)?(\d{1,4}|[ivxlcdm]{1,7}|[IVXLCDM]{1,7})(?(1)\])$")
 
 
-def _folio_in(lines: list[dict]) -> tuple[str, bool] | None:
-    """First line that is nothing but a page number. `(folio, bracketed)`."""
+def _folio_in(lines: list[dict], edge: bool = False) -> tuple[str, bool] | None:
+    """First line that is nothing but a page number. `(folio, bracketed)`.
+
+    **`edge` is a book that sets the number on the head line itself**: the 1900
+    *Materials* prints `2 Г. БОГОРАЗЪ, I,1.` on a verso and `I,26. МАТЕРІАЛЫ …
+    ФОЛЬКЛОРА. 121` on a recto. There the folio is the first or the last
+    whitespace-separated token, and it must satisfy `_FOLIO_RE` on its own — so
+    `I,1.`, the section and item mark, never does, and no repair is made to a
+    token that nearly does. **A line with a number at both edges answers
+    nothing**: which one is the folio would be a guess, and none occurs (348
+    heads, 2026-12-01). A line that is the number alone still answers first.
+    """
     for r in lines:
-        m = _FOLIO_RE.match((r["text"] or "").strip())
+        text = (r["text"] or "").strip()
+        m = _FOLIO_RE.match(text)
         if m:
             return m.group(2), bool(m.group(1))
+    if not edge:
+        return None
+    for r in lines:
+        toks = (r["text"] or "").split()
+        if len(toks) < 2:
+            continue
+        ends = [m for m in (_FOLIO_RE.match(toks[0]), _FOLIO_RE.match(toks[-1])) if m]
+        if len(ends) == 1:
+            return ends[0].group(2), bool(ends[0].group(1))
     return None
 
 

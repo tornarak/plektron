@@ -22,6 +22,7 @@ it as a fact rather than a starting guess would be inventing evidence.
 """
 from __future__ import annotations
 
+import re
 from itertools import pairwise
 from pathlib import Path
 
@@ -40,6 +41,29 @@ TEXT_RULE_KEYS = ("head_max_y", "foot_max_w", "number_pad", "gap_min_px",
                   "footrule_max_start", "footrule_max_end", "stream_rule_min_px",
                   "stream_rule_band_px", "stream_rule_bridge_px",
                   "speck_max_chars", "speck_max_px", "missing_min_h", "missing_edge_px")
+
+
+#: The per-text rules `tei generate` reads off a book's own conventions, and the
+#: shape each takes. Absent, a text gets *The Chukchee*'s behaviour, which is what
+#: every key's default is: that book needed none of this, so its manifest names
+#: none of it.
+#:
+#: `folio.running_title`: `alone` takes a folio only from a head line that is
+#:   nothing but a number; `edge` also takes one standing first or last on the line
+#:   (the 1900 *Materials* sets `2 Г. БОГОРАЗЪ, I,1.` and `… ФОЛЬКЛОРА. 121`).
+#: `folio.quire_marks`: whether `QuireMarksZone` may supply a folio. *The
+#:   Chukchee* prints a chapter opening's bracketed folio there; the *Materials*
+#:   prints its gathering signature there, which is no folio at all.
+#: `commentary`: two patterns for an endnote apparatus set as prose — the heading
+#:   that opens it and the opener each note starts with. The opener's groups name
+#:   the note's number (`n`) and, where it names one, the line it comments on
+#:   (`line`; a note on the text as a whole names none).
+#: `attribution`: a pattern for the line naming where and from whom a text was
+#:   taken down (`Записано отъ …`). Where one closes the untranscribed stream of
+#:   a parallel text, it is set after the translation the stream sits above.
+GENERATE_DEFAULTS = {"folio": {"running_title": "alone", "quire_marks": True},
+                     "commentary": None, "attribution": None}
+FOLIO_MODES = ("alone", "edge")
 
 
 class ConfigError(ValueError):
@@ -278,7 +302,73 @@ def load_config(root: Path = Path(".")) -> dict:
             v = rule[k]
             if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
                 raise ConfigError(f"{p}: text_rule.{k} must be a non-negative number")
+    _check_generate(cfg.get("generate"), p)
     return cfg
+
+
+def _check_generate(block, p: Path) -> None:
+    """Refuse a malformed `generate` block at load, key by key."""
+    if block is None:
+        return
+    if not isinstance(block, dict):
+        raise ConfigError(f"{p}: generate must be an object")
+    unknown = [k for k in block if not k.startswith("_") and k not in GENERATE_DEFAULTS]
+    if unknown:
+        raise ConfigError(f"{p}: generate names {', '.join(unknown)}, which "
+                          "`tei generate` does not read")
+    folio = block.get("folio")
+    if folio is not None:
+        if not isinstance(folio, dict):
+            raise ConfigError(f"{p}: generate.folio must be an object")
+        extra = [k for k in folio if not k.startswith("_")
+                 and k not in GENERATE_DEFAULTS["folio"]]
+        if extra:
+            raise ConfigError(f"{p}: generate.folio names {', '.join(extra)}")
+        if folio.get("running_title", "alone") not in FOLIO_MODES:
+            raise ConfigError(f"{p}: generate.folio.running_title must be one of "
+                              f"{', '.join(FOLIO_MODES)}")
+        if not isinstance(folio.get("quire_marks", True), bool):
+            raise ConfigError(f"{p}: generate.folio.quire_marks must be true or false")
+    com = block.get("commentary")
+    if com is not None:
+        if not isinstance(com, dict) or not {"heading", "opener"} <= set(com):
+            raise ConfigError(f"{p}: generate.commentary needs heading and opener")
+        for k in ("heading", "opener"):
+            try:
+                rx = re.compile(com[k])
+            except (re.error, TypeError) as e:
+                raise ConfigError(f"{p}: generate.commentary.{k} is no pattern: {e}") from e
+            if k == "opener" and "n" not in rx.groupindex:
+                raise ConfigError(f"{p}: generate.commentary.opener must name the "
+                                  "group n (and may name line)")
+    att = block.get("attribution")
+    if att is not None:
+        try:
+            re.compile(att)
+        except (re.error, TypeError) as e:
+            raise ConfigError(f"{p}: generate.attribution is no pattern: {e}") from e
+
+
+def generate_rules(root: Path = Path(".")) -> dict:
+    """The text's `generate` block, checked, over `GENERATE_DEFAULTS` key by key.
+
+    Read from the raw composition rather than `load_config`, because the folio is
+    wanted wherever a page says what page it is (`context._running_title`, the
+    view's folio index) and those readers have no reason to pay for, or fail on,
+    the editor's whole vocabulary check. The block itself is still checked.
+    """
+    try:
+        cfg = raw_config(root)
+    except ConfigError:
+        cfg = {}
+    block = cfg.get("generate")
+    _check_generate(block, config_path(root))
+    block = block or {}
+    return {"folio": {**GENERATE_DEFAULTS["folio"],
+                      **{k: v for k, v in (block.get("folio") or {}).items()
+                         if not k.startswith("_")}},
+            "commentary": block.get("commentary"),
+            "attribution": block.get("attribution")}
 
 
 def types_by_key(cfg: dict) -> dict[str, dict]:

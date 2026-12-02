@@ -1,0 +1,22 @@
+{"ref": "1-122",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "09a6ffeb252dc74b", "kind": "p",
+   "en": "Recorded from the Chukchi Тынпу́урђын in the autumn of 1897 at the Pokhodsk channel.",
+   "note": {"class": "doubt", "text": "«виска» is a Kolyma local word for a channel or creek (here a named one, the Походская виска); rendered “channel”."}},
+  {"src": "7961f2997ae24f26", "kind": "p",
+   "en": "тэкаю go! Then we will bar off the Pokhodsk channel with wood, again I will give you that share. Then fish for little herring with the seine, again I will give you a part of the little herring! Then in winter sell, get rich!” So then winter came, I said: “Let me become (live) separately!” He said: “Yes! as you wish!” I said: “Well, give my share!” Vaska began to speak, said to me: “There is no share of yours!” He gave nothing. A scoundrel, this Russian, a lying man!...",
+   "note": {"class": "doubt", "text": "The page opens on «тэкаю», the end of a name begun as «Ут-» on 1-121; it is copied as printed, its ending presumably the Russian dative. «сельдятка» (a Kolyma local fish name, literally “little herring”) is rendered literally. «виска» is rendered “channel”. «русакъ» is a colloquial word for a Russian, rendered “Russian”."}},
+  {"src": "a1f20589987f757d", "kind": "commentary",
+   "en": "а̂ттоора́lын “master of the camp”, properly, a man who has set up his tent in front, since the chief man in a camp always moves his dwelling forward."},
+  {"src": "b47964d34ba3d888", "kind": "commentary",
+   "en": "чаwчуwа̀-ђа́јмычы̂-lа́ўlчыӈын “rich in reindeer, a man who has grown rich”. ча́wчу “rich in reindeer”, also serves as the tribal name of the reindeer Chukchi as opposed to the maritime ones. ђа́јмычыlын “a man rich in that wealth which is acquired by trade”, — furs, tea, tobacco and other goods, finally even money. In the present case the reindeer-breeder Айгынто, who travels to Srednekolymsk for trade, is both ча́wчу and ђа́јмы-чыlын; but very often these riches occur separately from each other; a rich reindeer-breeder has neither tea, nor tobacco, nothing except reindeer; while a maritime trader rich in furs and in Russian and American goods buys himself reindeer for slaughter, for food, at the neighbouring camps.",
+   "note": {"class": "doubt", "text": "«ђа́јмы-чыlын» is printed hyphenated across a line break and is kept as the native list gives it; the hyphen may not belong to the form."}},
+  {"src": "acaf2ea1bf56ebcd", "kind": "commentary",
+   "en": "кы́т-ӄамы́твае̂ “ate heavily, gorged himself”. Among the Chukchi the evening meal has the chief importance, and for the most part they eat almost nothing from evening to evening, especially if they are busy with some work."},
+  {"src": "a6adf327d24b87fa", "kind": "commentary",
+   "en": "кона́ђте нэ́ђтынэт, ъмыlо́ і́рыт “they took off the trousers, all the clothing”. The corpse of a dead man is immediately stripped naked and laid on new skins, turned with the fur downward and the flesh side upward, and he is covered, head and all, with reindeer skins, also flesh side upward. He is dressed in the burial clothing only on the next day, before the funeral."},
+  {"src": "67ec346bbef075a3", "kind": "commentary",
+   "en": "ӄӓнпэ́тынэт “take them apart, i.e. the carcasses”. рыпэ́эркын “to break up, to take a carcass of meat apart into pieces”."}
+ ]}

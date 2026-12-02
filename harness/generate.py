@@ -72,7 +72,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from . import apparatus, citations, figrefs, keying, provenance
+from . import apparatus, citations, figrefs, keying, layout, provenance
 from .context import _running_title, tier1_terms
 from .detectors import EDGE_PUNCT, _lexicon, joined_words, midline_forms, resolve_break_hyphens
 from .entities import alias_index, auto_forms, load
@@ -80,14 +80,23 @@ from .layout import stem_for
 from .lines import page_lines
 from .ns import TEI_NS
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
-from .state import MILESTONE_UNITS, NOTE_MARKERS, heads_on, load_toc, printed_head, toc_starts
+from .state import (
+    MILESTONE_UNITS,
+    NOTE_MARKERS,
+    heads_on,
+    load_toc,
+    printed_head,
+    toc_starts,
+    toc_title_resp,
+)
 from .zones import read_zones
+from .zones_config import generate_rules
 
 #: Bumped when the emitted shape changes in a way that makes an older file a
 #: different artifact rather than an older copy of the same one. It rides in the
 #: stamp, so `tei diff` can say "this baseline predates the current rules" instead
 #: of reporting the difference as something review did.
-VERSION = 5
+VERSION = 6
 
 GENDIR = "mz/tei"
 
@@ -168,7 +177,14 @@ def gen_dir(root: Path = Path(".")) -> Path:
     return root / GENDIR
 
 
-def _split_notes(rows: list[tuple[int, str]]) \
+#: A note opened by a full-size digit and paren, `1) Извѣстія…` — the 1900
+#: *Materials*' shape, where the reference in the prose is `языка¹)`. Read only
+#: where the text's keying rules turn `footnote_paren_opener` on (the editor's
+#: ruling, `config/keying.json`), never inferred from a page.
+_PAREN_OPENER = re.compile(r"(\d)\)\s")
+
+
+def _split_notes(rows: list[tuple[int, str]], paren: bool = False) \
         -> list[tuple[str, list[tuple[int, str]]]]:
     """`MarginTextZone-Notes` cut into the individual notes the printer set.
 
@@ -220,6 +236,10 @@ def _split_notes(rows: list[tuple[int, str]]) \
         head = text.lstrip()
         if head and head[0] in NOTE_MARKERS:
             out.append((head[0], []))
+        elif paren and (m := _PAREN_OPENER.match(head)):
+            # Kept as the raised marker it answers, so the prose's `¹` is found
+            # by the same search a raised opener uses.
+            out.append((NOTE_MARKERS[int(m.group(1))], []))
         elif not out:
             out.append(("", []))
         pos = 0
@@ -285,8 +305,8 @@ def _figures_with_geometry(ref: str, root: Path,
             for f in figure_boxes(ref, root, all_readings)]
 
 
-def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered) \
-        -> tuple[int, int, list[tuple[str, str]]]:
+def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
+                paren: bool = False) -> tuple[int, int, list[tuple[str, str]]]:
     """Mark each printed footnote marker in the prose, and render the notes.
 
     Returns `(marked, refs, notes)` — how many distinct notes were referenced at
@@ -318,7 +338,7 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered) \
     carries no marker is emitted with no `@n` and a comment, as before — that is
     a question about the page and not about anchoring.
     """
-    parts = _split_notes(rows)
+    parts = _split_notes(rows, paren)
     notes: list[tuple[str, str]] = []
     edits: dict[int, list[tuple[int, int, str]]] = {}
     marked = refs = 0
@@ -331,6 +351,9 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered) \
         # because the Tier-1 spans are offsets into the row's own text.
         if marker and text.startswith(marker):
             text = text[len(marker):].lstrip()
+        elif marker and paren and (m := _PAREN_OPENER.match(text)) \
+                and NOTE_MARKERS[int(m.group(1))] == marker:
+            text = text[m.end():].lstrip()
         if not marker:
             notes.append(("", text))
             continue
@@ -817,8 +840,11 @@ def _emit(full: str, spans: list, indent: str) -> str:
         return escape(s).replace("\n", f"\n{indent}")
 
     # Outermost first where two spans start together, so the container is the one
-    # that claims the text and the contained one renders inside it.
-    ordered = sorted(spans, key=lambda s: (s[0], -(s[1] - s[0])))
+    # that claims the text and the contained one renders inside it. A zero-width
+    # span (`<lb n>`, a margin line number) goes before everything at its offset:
+    # it covers no text, so it contains nothing, and set after a span opening at
+    # the same place it would fall inside that span's range and be dropped.
+    ordered = sorted(spans, key=lambda s: (s[0], s[1] != s[0], -(s[1] - s[0])))
 
     def render(items: list, lo: int, hi: int) -> str:
         out, pos, i = [], lo, 0
@@ -843,6 +869,95 @@ def _emit(full: str, spans: list, indent: str) -> str:
         return "".join(out)
 
     return render(ordered, 0, len(full))
+
+
+#: A block that is a number and its full stop and nothing else (`17.`).
+_NUMBER_LINE = re.compile(r"\s*(\d{1,3})\.\s*$")
+
+
+def comment_safe(text: str) -> str:
+    """`text` as an XML comment may hold it: no `--`, which XML forbids there.
+
+    A comment that quotes the page can meet one — `1-379` breaks `Чело-` at a
+    line end and opens the next line `-вѣкъ`, so the joined token reads
+    `Чело--вѣкъ` — and one such comment made the whole page unparseable. A WORD
+    JOINER (U+2060) goes between the two hyphens: invisible, so the quote still
+    reads as printed, and not a hyphen, so the comment is legal.
+    """
+    while "--" in text:
+        text = text.replace("--", "-⁠-")
+    return text
+
+
+def _commentary_check(rows: list[tuple[int, str]], folio: str | None,
+                      toc: list[dict]) -> list[str]:
+    """A comment where the commentary's heading and the ToC disagree on its folio.
+
+    Two printed witnesses, nothing inferred: the heading names its item
+    (`Примѣчанія къ № 7.`), and the Contents print the folio that item's notes
+    begin on (`toc.json` `notes`). They agree, or the page says so. Silent where
+    either is missing, since then there is nothing to compare.
+    """
+    nums = re.findall(r"\d+", " ".join(t for _, t in rows))
+    if len(nums) != 1 or folio is None or not folio.isdigit():
+        return []
+    entry = next((e for e in toc if str(e.get("number")) == nums[0]
+                  and e.get("notes") is not None), None)
+    if entry is None or entry["notes"] == int(folio):
+        return []
+    return [f'      <!-- commentary heading for № {nums[0]} on folio {folio}, '
+            f'but edition/toc.json prints its notes at folio {entry["notes"]}. '
+            f'One of the two is misread -->']
+
+
+def margin_numbers(recs: list[dict], root: Path, ref: str) -> dict[int, tuple[str, str]]:
+    """The printed line numbers set in the margin: `{line index: (n, text without it)}`.
+
+    **Two witnesses, both the print's.** The 1900 *Materials* numbers the lines
+    of its texts in fives, in the margin beside the line (`5 мѣщаютъ…`), and the
+    text layer read the number into the line. A number alone could be prose (`10
+    сына принесла`, a count of sons, would be fluent nonsense to lift out), so it
+    is taken only where the line's box also **overhangs the column** by the
+    book's measured `text_rule.number_pad` on the side the number stands: 60–104
+    px on the left, ~120 on the right, against ~15 px of ordinary wander. The
+    column is `zones_rule.row_column`'s, the median left edge of the page's full
+    lines, measured here and never copied.
+
+    Only a text whose zones were derived by that rule carries `text_rule`, so a
+    book without one — *The Chukchee* — gets nothing from this.
+    """
+    from . import zones_config as zc
+    from .zones_rule import row_column
+
+    try:
+        cfg = zc.raw_config(root)
+    except zc.ConfigError:
+        return {}
+    rule = cfg.get("text_rule")
+    if not rule:
+        return {}
+    measure = int(zc.part_spec(cfg, ref)["measure"])
+    x0 = row_column([r for r in recs if r.get("hpos") is not None], measure,
+                    float(cfg["width_tolerance_px"]))
+    if x0 is None:
+        return {}
+    pad = rule["number_pad"]
+    out: dict[int, tuple[str, str]] = {}
+    for r in recs:
+        if not (r.get("zone") or "").startswith("MainZone") or r.get("hpos") is None:
+            continue
+        text = r.get("text") or ""
+        toks = text.split()
+        if len(toks) < 2:
+            continue
+        left, right = int(r["hpos"]), int(r["hpos"]) + int(r["width"])
+        if (toks[0].isdigit() and int(toks[0]) % 5 == 0
+                and left <= x0 - pad):
+            out[r["index"]] = (toks[0], text.lstrip()[len(toks[0]):].lstrip())
+        elif (toks[-1].isdigit() and int(toks[-1]) % 5 == 0
+                and right >= x0 + measure + pad):
+            out[r["index"]] = (toks[-1], text.rstrip()[:-len(toks[-1])].rstrip())
+    return out
 
 
 def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
@@ -876,6 +991,11 @@ def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
     """
     ocr, _ = _inputs(ref, root)
     recs = page_lines(ocr, root, ref=ref)
+    # Out of the text before the join, or `по-` at one line end takes the next
+    # line's margin `5` as the rest of its word (`1-058`).
+    margins = margin_numbers(recs, root, ref)
+    recs = [r | {"text": margins[r["index"]][1]} if r["index"] in margins else r
+            for r in recs]
     joined, cuts = joined_words(recs)
     idx = (shared.midline if shared is not None else midline_forms(root))
     words = _lexicon(root, shared.store if shared is not None else store)
@@ -930,7 +1050,9 @@ def build(ref: str, root: Path = Path("."),
     # this page's line-end hyphens the corpus can account for.
     sh = shared if shared is not None else stores(root)
 
-    running = _running_title(page_lines(ocr, root, ref=ref), ref, root)
+    recs = page_lines(ocr, root, ref=ref)
+    running = _running_title(recs, ref, root)
+    margins = margin_numbers(recs, root, ref)
     blocks, hyphens = page_blocks(ref, root, sh)
     bands = [b for b, _ in blocks[:-1]]
     buckets = [rows for _, rows in blocks]
@@ -987,7 +1109,10 @@ def build(ref: str, root: Path = Path("."),
         spans, links, cands = _entity_spans(full, spans, ents, autos,
                                             sigla, store, once)
         pending.extend(cands)
-        return _emit(full, (heads or []) + spans + links
+        # The margin's line number, at the head of the line it numbers.
+        lbs = [(at, at, f'<lb n="{margins[ln][0]}"/>')
+               for (ln, _), at in zip(rows, offsets, strict=True) if ln in margins]
+        return _emit(full, lbs + (heads or []) + spans + links
                      + _figref_spans(full, cited), indent)
 
     body: list[str] = []
@@ -1000,7 +1125,7 @@ def build(ref: str, root: Path = Path("."),
            "handles": 0, "links": 0, "figrefs": 0, "candidates": 0,
            "outside_zones": 0, "unknown_labels": "",
            "figures": 0, "notes_anchored": 0, "noterefs": 0,
-           "milestones": 0, "milestones_missing": 0,
+           "milestones": 0, "milestones_missing": 0, "commentary": 0,
            "hyphens_closed": 0, "hyphens_open": 0}
     # Counted off the verdicts and not off the comments below, because the two
     # answer different questions and only one of them is about this page: a
@@ -1118,7 +1243,8 @@ def build(ref: str, root: Path = Path("."),
                        f'{escape(v["resolved"])!r} away from a line end, so no '
                        f'page witnesses the spelling. Read this one, and close '
                        f'the hyphen or leave it')
-            body.append(f'      <!-- line-end hyphen, line {v["line"]}: {say} -->')
+            body.append(f'      <!-- line-end hyphen, line {v["line"]}: '
+                        f'{comment_safe(say)} -->')
         hyph_open[:] = [h for h in hyph_open if not take(h)]
 
     folio = (running or {}).get("folio")
@@ -1162,6 +1288,13 @@ def build(ref: str, root: Path = Path("."),
     # for `28` must go on refusing here rather than joining on a repair.
     printed = int(folio) if (folio or "").isdigit() else None
     expected = toc_starts(load_toc(root), printed)
+    # **Whose words a heading is set in.** A ToC the editor ratified may stand in
+    # for the printed head, which is why a heading-only block is dropped below.
+    # One whose titles are a model's reading may not (`toc_title_resp`): there the
+    # keyed line stays, as `<label>`, and the reader sees the `#gt` glyphs.
+    keep_heads = toc_title_resp(root) not in (None, "#ed")
+    commentary = generate_rules(root)["commentary"]
+    attribution = generate_rules(root)["attribution"]
     missing = {e["id"]: e for e in expected}
 
     def milestones(rows: list[tuple[int, str]]) -> tuple[list[str], str, list]:
@@ -1329,7 +1462,18 @@ def build(ref: str, root: Path = Path("."),
         # milestones, so a figure lands under the heading it opens rather than
         # above it.
         top = len(body)
-        body.append(f'      <p>{rendered(para, heads=heads)}</p>')
+        opener = commentary and re.match(commentary["opener"], para[0][1])
+        if opener:
+            # **A note of the book's own commentary, set as prose.** The opener
+            # (`21 (стр. 81).`) is the printer's, and it is what makes this a
+            # note and not a paragraph: its number, and the line of the item it
+            # comments on, which `<label>` keeps where the print sets it.
+            rep["commentary"] += 1
+            label = [(0, opener.end(), "<label>", "</label>")]
+            body.append(f'      <note type="commentary" n="{opener["n"]}" place="end">'
+                        f'{rendered(para, heads=label)}</note>')
+        else:
+            body.append(f'      <p>{rendered(para, heads=heads)}</p>')
         flush_candidates()
         para.clear()
         # **Against the paragraph's own bottom, not against the band that
@@ -1344,7 +1488,56 @@ def build(ref: str, root: Path = Path("."),
         # end being at or above the next one's start.
         emit_figures(para_y1, at=top)
 
-    for band, bucket in zip(bands, buckets[:-1], strict=True):
+    #: `{printed number: index in body}` of each block that is a number and nothing
+    #: else (`17.`): a numbered text's opening line, where its title did not join.
+    number_lines: dict[str, int] = {}
+    pairs = list(zip(bands, buckets[:-1], strict=True))
+    absorbed: set[int] = set()
+
+    def heading_run(i: int, rows: list[tuple[int, str]]) -> list[tuple[int, str]]:
+        """This `MainZone-Other` band's rows, or a run of them that is one heading.
+
+        **A title the compositor set over two lines can arrive as two bands**,
+        each short and centred, and then neither alone is the ToC's title: the
+        1900 *Materials* sets item 1's `Заговоръ о дѣланіи дикихъ оленей
+        домашними.` over `Бычачій заговоръ.` (`1-058`). So where this band does
+        not resolve on its own, the `MainZone-Other` bands directly after it are
+        added one at a time, and the run is taken only if the ToC's title then
+        accounts for **all** of it. Nothing partial is taken: a run that still
+        leaves text over is left as the separate bands it was keyed as.
+        """
+        def whole(run: list[tuple[int, str]]) -> bool:
+            hits, rest = heads_on("\n".join(t for _, t in run), list(missing.values()))
+            return bool(hits) and not rest.strip()
+
+        if not missing or whole(rows):
+            return rows
+        run = list(rows)
+        for j in range(i + 1, min(i + 4, len(pairs))):
+            nxt, more = pairs[j]
+            if nxt["label"] != OTHER_ZONE or not more:
+                break
+            run += more
+            if whole(run):
+                absorbed.update(range(i + 1, j + 1))
+                return run
+        return rows
+
+    #: Attribution lines waiting for the end of the translation they follow.
+    held: list[str] = []
+    #: The last body band's label, apparatus aside: an attribution moves only when
+    #: it closes the untranscribed stream.
+    last_label: str | None = None
+
+    def flush_held() -> None:
+        """Close the paragraph, then set any held attribution after it."""
+        close_paragraph()
+        body.extend(held)
+        held.clear()
+
+    for i, (band, bucket) in enumerate(pairs):
+        if i in absorbed:
+            continue
         label = band["label"]
         at_y = band["y0"]
         if not para:
@@ -1356,15 +1549,28 @@ def build(ref: str, root: Path = Path("."),
             # not have its paragraph broken by it.
             continue
         rows = bucket
+        after_discard, last_label = last_label in DISCARD_ZONES, label
         if label in DISCARD_ZONES:
             # **Printed, and deliberately not transcribed** (the 1900
             # *Materials*' Chukchi stream): a <gap> saying so, so a reader of
             # the page knows text stands there. It closes the paragraph, and it
             # is no prose band, so the stream the page continues — the `zone-opens`
             # comment's question — is the one below it.
-            close_paragraph()
+            flush_held()
             body.append(f'      <gap reason="not transcribed" unit="line" '
                         f'quantity="{len(rows)}"/>')
+            continue
+        if (label == OTHER_ZONE and attribution and after_discard and rows
+                and re.match(attribution, rows[0][1])):
+            # **The attribution of a parallel text, set after its translation.**
+            # The book prints «Записано отъ …» at the foot of the Chukchi stream,
+            # above the rule, so in reading order it would fall before the Russian
+            # it belongs to has ended. Held, and set after the Russian below it on
+            # this page (`flush_held`); a run carries it further, to where the
+            # text ends (`web/edition._chapter_body`). Marked so either can find it.
+            close_paragraph()
+            held.append(f'      <p rend="attribution">{rendered(rows)}</p>')
+            flush_candidates()
             continue
         if not rows:
             continue
@@ -1392,10 +1598,21 @@ def build(ref: str, root: Path = Path("."),
                 # figure inside this paragraph has to be measured against.
                 para_y1 = band["y1"]
             continue
-        close_paragraph()
+        flush_held()            # a heading, a number line: the translation ended
+        if label == OTHER_ZONE and commentary and re.match(
+                commentary["heading"], "\n".join(t for _, t in rows).strip()):
+            # The commentary's own heading (`Примѣчанія къ № 1.`), by the book's
+            # printed pattern, which resolves the catch-all. A `<label>` in a
+            # `<p>`, the run-in shape already used beside a milestone: a page
+            # file is div-less, and TEI has no `<head>` for the middle of a body.
+            body.append(f'      <p><label type="notes">{rendered(rows)}</label></p>')
+            body.extend(_commentary_check(rows, folio, load_toc(root)))
+            flush_candidates()
+            continue
         if label == OTHER_ZONE:
+            rows = heading_run(i, rows)
             marks, rest, heads = milestones(rows)
-            if marks and not rest.strip():
+            if marks and not rest.strip() and not keep_heads:
                 # **The catch-all's question, answered by the ToC rather than by a
                 # reader.** `MainZone-Other` holds a heading, a table, verse or a
                 # caption and its `rank: null` says the store declines to tell them
@@ -1419,6 +1636,9 @@ def build(ref: str, root: Path = Path("."),
                 body.extend(marks)
                 continue
             if marks and not rest.strip(NOTE_MARKERS + " \t\n"):
+                # (Also where a whole heading block lands under `keep_heads`: the
+                # ToC's title is a model's reading there, so the keyed line stays
+                # and the milestone names the boundary beside it.)
                 # **A heading carrying a footnote marker keeps its words.** `3-146`
                 # prints `… WITH THE RUSSIANS.¹`, and the note is about the whole
                 # chapter. Dropping the block as above would drop the marker with
@@ -1430,6 +1650,11 @@ def build(ref: str, root: Path = Path("."),
                 body.extend(marks)
                 body.append(f'      <p>{rendered(rows, heads=heads)}</p>')
                 continue
+            if not marks and (m := _NUMBER_LINE.match(
+                    "\n".join(t for _, t in rows))):
+                # Where this page's number line stands, in case its title does
+                # not join (`number_openers` below decides after the walk).
+                number_lines.setdefault(m.group(1), len(body))
             rep["unresolved"] += 1
             body.append('      <!-- unresolved zone (MainZone-Other): a heading, a '
                         'table, verse, or a caption — the store does not '
@@ -1445,8 +1670,26 @@ def build(ref: str, root: Path = Path("."),
             body.append(f'      <p>{rendered(rows)}</p>')
         flush_candidates()
 
-    close_paragraph()
+    flush_held()
     emit_figures(None)          # anything below the last band of prose
+
+    # **A numbered text opens on its number, where its title did not join.** The
+    # 1900 *Materials* sets each text's number on a line of its own (`4.`) above
+    # its Chukchi title, and the ToC prints both the number and the folio it opens
+    # on. A block that is that number and nothing else, on that folio, is the
+    # text's opening by two printed witnesses — and it is the better place for
+    # the milestone anyway, being where the text begins rather than its Russian
+    # title below the Chukchi. Only for an entry the title join left unfound, so a
+    # page that joined is untouched. Inserted back to front, so an earlier index
+    # is not moved by a later insertion.
+    for e, at in sorted(((e, number_lines[str(e.get("number"))])
+                         for e in list(missing.values())
+                         if str(e.get("number") or "") in number_lines),
+                        key=lambda p: -p[1]):
+        body.insert(at, f'      <milestone unit="{MILESTONE_UNITS[e["level"]]}" '
+                        f'n="{escape(e["id"])}" resp="#mz"/>')
+        del missing[e["id"]]
+        rep["milestones"] += 1
 
     # **What the join expected and did not find**, one comment each, at the foot
     # where a reader meets them after the page rather than inside it. Every one is
@@ -1506,7 +1749,9 @@ def build(ref: str, root: Path = Path("."),
         # **A marker printed twice is two references to one note**, which is what
         # `1-147` and `1-226` do and what the splice could not express: it had to
         # choose, so it refused and called the page ambiguous instead.
-        marked, refs, made = _mark_notes(body, notes, rendered)
+        marked, refs, made = _mark_notes(
+            body, notes, rendered,
+            paren=keying.rules(root).on("footnote_paren_opener"))
         rep["notes"] = len(made)
         rep["notes_anchored"] = marked
         rep["noterefs"] = refs
@@ -1574,9 +1819,18 @@ def build(ref: str, root: Path = Path("."),
         '      </sourceDesc>\n    </fileDesc>\n'
         f'    <encodingDesc>\n      {appinfo}\n    </encodingDesc>\n'
         '  </teiHeader>\n'
-        '  <text>\n    <body>\n'
+        # The prose's language, from the manifest: a reader of the page, and the
+        # view setting `lang`, should not have to know which book it came from.
+        f'  <text xml:lang="{escape(layout.lang(root))}">\n    <body>\n'
         + "\n".join(body)
         + '\n    </body>\n  </text>\n</TEI>\n')
+    # **A page that does not parse is never written.** `1-379` did, over one
+    # comment quoting `Чело--вѣкъ`, and the first reader to fail on it was a
+    # downstream sweep, far from the cause. Refused here, it names its page.
+    try:
+        etree.fromstring(doc.encode("utf-8"))
+    except etree.XMLSyntaxError as e:
+        raise ValueError(f"{ref}: the generated page is not well-formed XML ({e})") from e
     return doc, rep
 
 
@@ -1764,6 +2018,6 @@ def skipped(ref: str, why: str = "") -> dict:
             "handles": 0, "links": 0, "figrefs": 0, "candidates": 0,
             "outside_zones": 0, "unknown_labels": "",
             "figures": 0, "notes_anchored": 0, "noterefs": 0,
-            "milestones": 0, "milestones_missing": 0,
+            "milestones": 0, "milestones_missing": 0, "commentary": 0,
             "hyphens_closed": 0, "hyphens_open": 0,
             "written": False, "why": why}

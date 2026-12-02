@@ -1,0 +1,8 @@
+{"ref": "1-015",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "79e1f15eb8168076", "kind": "p", "en": "In November 1897 the East Siberian Section of the Imperial Geographical Society applied to the Imperial Academy of Sciences with a request for assistance in the working-up and publication of the linguistic and ethnographic materials collected by the Yakut expedition, organized by the Section on funds donated by Innokentiy Mikhaylovich Sibiryakov. Having been convinced by the “Samples” *) submitted by V. G. Bogoraz of the high scholarly merit of his researches among the Chukchi, the Historical-Philological Division, at its session of 7/19 April 1899, resolved to publish his “Materials” at the Academy’s expense, the supervision of the printing being entrusted to the undersigned."},
+  {"src": "9479f890ad2766d8", "kind": "p", "en": "But even before the typesetting was finished the author had to leave the capital, in consequence of a flattering offer from the American Museum of Natural History to take part in a new expedition to north-eastern Siberia (the Jesup North Pacific Expedition). Thus the last sheets of the edition were printed without the author’s assistance, and the responsibility for any oversights that may be met with in them falls entirely on me."},
+  {"src": "76210c85f45196b3", "kind": "footnote", "en": "*) Samples of materials for the study of the Chukchi language and folklore, collected in the Kolyma district: Izvestiya I. A. N. (Bulletin de l’Académie Impériale des Sciences. 5° sér.) X, 3 (March 1899), pp. 269—318."}
+ ]}

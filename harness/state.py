@@ -133,7 +133,7 @@ def toc_window(toc: list[dict], folio: int | None, open_ids: list[str],
     open_set = set(open_ids)
     out = []
     for e in toc:
-        ps = e.get("page_start")
+        ps = _arabic(e.get("page_start"))
         near = folio is not None and ps is not None and abs(ps - folio) <= span
         if not (near or e.get("id") in open_set):
             continue
@@ -141,13 +141,25 @@ def toc_window(toc: list[dict], folio: int | None, open_ids: list[str],
             "id": e.get("id"),
             "level": e.get("level"),
             "title": e.get("title"),
-            "page_start": ps,
+            "page_start": e.get("page_start"),
             "open": e.get("id") in open_set,
             "starts_here": folio is not None and ps == folio,
             "distance": (ps - folio) if (folio is not None and ps is not None) else None,
         })
-    return sorted(out, key=lambda e: (e["page_start"] if e["page_start"] is not None
-                                      else 10**9, e["level"] or 0))
+    return sorted(out, key=lambda e: (_arabic(e["page_start"]) if _arabic(e["page_start"])
+                                      is not None else 10**9, e["level"] or 0))
+
+
+def _arabic(v) -> int | None:
+    """A ToC `page_start` as an arabic folio, or None where it is not one.
+
+    **The front matter is roman and outside the arabic index** (`edition/toc.json`
+    of the 1900 *Materials* opens its Введеніе at `"I"`), so it has no distance
+    from an arabic folio and never contains one. Answering `None` keeps it out of
+    every comparison rather than raising on `"I" - 121` — which is what every page
+    with a folio did, in the view and in `tei context`, while that entry existed.
+    """
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
 
 
 def build_ledger(root: Path = Path(".")) -> dict[str, dict]:
@@ -412,6 +424,23 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
     }
 
 
+def toc_title_resp(root: Path = Path(".")) -> str | None:
+    """The rank `toc.json` declares for its `title`s (`source.resp.title`), or None.
+
+    None is the editor's apparatus, which is what a ToC with no `source` block has
+    always been (*The Chukchee*'s is a bare list). The 1900 *Materials* declares
+    `#llm`: its Contents were read by a model and await ratification glyph by
+    glyph, so a title there is no substitute for the heading a human keyed.
+    """
+    p = root / "edition/toc.json"
+    if not p.exists():
+        return None
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    if not isinstance(doc, dict):
+        return None
+    return ((doc.get("source") or {}).get("resp") or {}).get("title")
+
+
 def load_toc(root: Path = Path(".")) -> list[dict]:
     """The ToC entries, from either of the file's two top-level shapes.
 
@@ -428,16 +457,23 @@ def load_toc(root: Path = Path(".")) -> list[dict]:
     return doc if isinstance(doc, list) else doc.get("entries", [])
 
 
-_WORD_RE = re.compile(r"[a-z0-9]+")
+#: A word is a run of ASCII letters and digits **or Cyrillic letters**. It was
+#: `[a-z0-9]+` alone, which matched nothing in a Cyrillic title, so the 1900
+#: *Materials*' ToC joined no heading and every item opened without a milestone.
+#: Not `[^\W_]+`, which was tried: it makes the stress mark `ˊ` (U+02CA, a
+#: modifier *letter*) part of a word, so *The Chukchee*'s `Pehiˊttin` stopped
+#: matching its ToC's `Pehi'ttin` and five milestones went (2026-12-01). Every
+#: other codepoint — the inventory's marks and modifier letters, combining
+#: accents — still separates, exactly as before.
+_WORD_RE = re.compile(r"[a-z0-9Ѐ-ԯ]+")
 
 
 def _norm_words(s: str) -> set[str]:
     """Word set for mechanical title matching, independent of normal form.
 
-    NFD first, because `[a-z0-9]` treats every non-ASCII codepoint as a separator
-    and so a precomposed letter splits where its decomposed twin does not:
-    "señor" tokenizes to {se, or} composed but {sen, or} decomposed, and the two
-    sets never match. Both sides of every comparison come through here, so folding
+    NFD first, because a combining mark separates words and so a precomposed
+    letter would hold together where its decomposed twin splits: "señor" is one
+    word composed but {sen, or} decomposed, and the two sets never match. Both sides of every comparison come through here, so folding
     them to one form is enough — NFD rather than NFC because that is the corpus
     form (keying spec section 1), never NFKC, which would rewrite the inventory.
 
@@ -475,11 +511,11 @@ def toc_search(toc: list[dict], query: str, folio: int | None = None,
         t = _norm_words(title)
         if not t or not (t <= q or q <= t):
             continue
-        ps = e.get("page_start")
+        ps = _arabic(e.get("page_start"))
         dist = (ps - folio) if (folio is not None and ps is not None) else None
         out.append({
             "id": e.get("id"), "level": e.get("level"), "title": title,
-            "page_start": ps, "distance": dist,
+            "page_start": e.get("page_start"), "distance": dist,
         })
     near = lambda r: r["distance"] is not None and abs(r["distance"]) <= span
     out.sort(key=lambda r: (0 if near(r) else 1,
@@ -589,7 +625,7 @@ def toc_containing(toc: list[dict], folio: int | None) -> list[str]:
         return []
     open_h: dict[int, str] = {}
     for e in toc:
-        ps = e.get("page_start")
+        ps = _arabic(e.get("page_start"))
         if ps is None or ps > folio or not e.get("id"):
             continue
         lvl = max(e.get("level") or 0, 1)

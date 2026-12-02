@@ -1,0 +1,10 @@
+{"ref": "1-056",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "1b5d401568e24cda", "kind": "p",
+   "en": "A special kind of singing is the so-called throat-rasping, пѐч -ајӈа́ырђын. It is an amusement of young girls and consists of a series of peculiar sounds that are produced chiefly by breathing in, not breathing out. Throat-rasping is also a competition, and the winner is the one who holds out longest. It is accompanied by a very simple dance of a rather frank character, imitating the act of coitus. Usually the tune is accompanied by words, in order to make the competition harder. The usual words are: Коwlа́јӈын пі̀ч-эјӈэ́і̂, рыпэ́т lѵ́мӈа lеlанто́е̂ — “The one-eyed one rasped with his throat until his eye came out again.” Or else instead of this the word коwlа́јӈын, “one-eyed”, or ваlвы́јӈын, “raven”, is simply repeated. During the dance they usually sing the refrain: Һу́нӓ ва́ј, һу́нӓ ва́ј! эты́мкэ тынэ́lђӓ̂к! — “Truly so, truly so! I have become boneless!”",
+   "note": {"class": "doubt", "text": "The native term is printed broken across a line, «пѐч» at the end of one line and «-ајӈа́ырђын» at the start of the next. It is kept as two pieces with a space. Whether the print means one hyphenated word (пѐч-ајӈа́ырђын) cannot be settled from the text. «Кривой» means both “crooked” and “one-eyed”. I used “one-eyed” because of the eye in the same line."}},
+  {"src": "34fc5331d5d0eb5a", "kind": "p",
+   "en": "Much more rarely, throat-rasping is used by grown people to express their mood. Compare No. 124, but that tale is borrowed from the Russian."}
+ ]}

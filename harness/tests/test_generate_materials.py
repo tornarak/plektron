@@ -1,0 +1,315 @@
+"""`tei generate` on a book set the 1900 *Materials*' way.
+
+The generator was written against *The Chukchee*, and four of its rules read that
+book's conventions as if they were everyone's: where a folio is printed, what a
+note opens with, whose words a ToC title is, which characters make a word. Each is
+now the text's to declare (`config/zones.json` `generate`, `config/keying.json`,
+`toc.json`'s `source.resp`), and each test here sets one up the way the *Materials*
+does and checks *The Chukchee*'s behaviour is what it was where it does not.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from conftest import chukchi_zone_config, write_zone_config
+
+from harness import generate as gen
+from harness.context import _running_title
+from harness.refs import _folio_in
+from harness.state import toc_containing, toc_search, toc_window
+from harness.tests.test_generate import LINE_H, _entry, lines_at, toc
+from harness.tests.test_lexicon_tokens import nfd
+
+MATERIALS = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-materials"
+
+
+def _materials_generate() -> dict:
+    """The *Materials*' own `generate` block, read from its config — so a test of
+    the commentary or the folio rule tests the patterns the book actually ships."""
+    cfg = json.loads((MATERIALS / "config" / "zones.json").read_text(encoding="utf-8"))
+    return cfg["generate"]
+
+
+def materials(tmp_path: Path, paren: bool = True) -> None:
+    """Make `tmp_path` a text set the *Materials*' way: its `generate` block, and
+    the `footnote_paren_opener` detector its keying rules turn on."""
+    cfg = chukchi_zone_config()
+    cfg["generate"] = _materials_generate()
+    write_zone_config(tmp_path, cfg)
+    if paren:
+        p = tmp_path / "config" / "keying.json"
+        rules = json.loads(p.read_text(encoding="utf-8"))
+        rules["detectors"]["footnote_paren_opener"] = "the Materials' note opener"
+        p.write_text(json.dumps(rules), encoding="utf-8")
+
+
+def _page(tmp_path, blocks, paren=True):
+    """`page`, with the *Materials*' config laid over the one `stores` writes."""
+    from harness.tests.test_generate import stores
+    stores(tmp_path, "1-058", blocks)
+    materials(tmp_path, paren)
+    return gen.build("1-058", tmp_path)
+
+
+def _blocks(*spec):
+    """`(label, [text, …])` pairs, laid down one under another, in NFD as the
+    corpus is (this file's literals are not: `й` is one codepoint here)."""
+    out, y = [], 200
+    for label, texts in spec:
+        out.append((label, lines_at([nfd(t) for t in texts], y)))
+        y += LINE_H * len(texts)
+    return out
+
+
+# --- the folio ---------------------------------------------------------------
+
+def test_an_edge_folio_is_read_off_the_head_line():
+    rows = lambda t: [{"text": t}]
+    assert _folio_in(rows("2 Г. БОГОРАЗЪ, I,1."), edge=True) == ("2", False)
+    assert _folio_in(rows("I,26. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 121"),
+                     edge=True) == ("121", False)
+    assert _folio_in(rows("X В. Г. БОГОРАЗЪ,"), edge=True) == ("X", False)
+
+
+def test_the_section_mark_is_never_a_folio():
+    """`I,1.` carries a comma, so it is not a bare numeral and is never repaired
+    into one; a head that carries nothing else answers nothing."""
+    assert _folio_in([{"text": "Г. БОГОРАЗЪ, I,1."}], edge=True) is None
+
+
+def test_a_number_at_both_edges_answers_nothing():
+    """Which one is the folio would be a guess, so neither is."""
+    assert _folio_in([{"text": "12 Г. БОГОРАЗЪ, 13"}], edge=True) is None
+
+
+def test_the_edge_rule_is_the_text_s_to_turn_on():
+    """*The Chukchee* reads a folio only off a line that is nothing but one."""
+    assert _folio_in([{"text": "2 BOGORAS, THE CHUKCHEE."}]) is None
+    assert _folio_in([{"text": "2"}]) == ("2", False)
+
+
+def test_a_signature_is_not_a_folio_where_the_text_says_so(tmp_path):
+    """`1-177` prints `16` at its foot and `121` in its head. Where the head
+    answers, the foot is never reached; where it does not, the *Materials* reads
+    no folio off the signature rather than a confident wrong one."""
+    recs = [{"zone": "QuireMarksZone", "text": "16"}]
+    write_zone_config(tmp_path)
+    assert _running_title(recs, "1-177", tmp_path)["folio"] == "16"
+    materials(tmp_path)
+    assert _running_title(recs, "1-177", tmp_path)["folio"] is None
+    head = [{"zone": "RunningTitleZone",
+             "text": "I,26. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 121"}]
+    got = _running_title(head + recs, "1-177", tmp_path)
+    assert got["folio"] == "121" and got["folio_from"] == "RunningTitleZone"
+
+
+# --- a roman page_start ------------------------------------------------------
+
+def test_a_roman_page_start_stays_out_of_folio_arithmetic():
+    """The Введеніе opens at `"I"`. Every page with an arabic folio raised
+    `TypeError` on it, in the view and in `tei context`, while it was listed."""
+    entries = [{"id": "front.introduction", "level": 0, "title": "Введеніе",
+                "page_start": "I"},
+               {"id": "n1", "level": 2, "title": "Заговоръ.", "page_start": 2}]
+    assert toc_containing(entries, 5) == ["n1"]
+    window = toc_window(entries, 2, ["front.introduction"])
+    assert [e["id"] for e in window] == ["n1", "front.introduction"]
+    assert window[1]["page_start"] == "I" and window[1]["distance"] is None
+    assert toc_search(entries, "Введеніе", folio=5)[0]["distance"] is None
+
+
+# --- the ToC join --------------------------------------------------------------
+
+def _item1(tmp_path, resp):
+    entries = [_entry("n1", nfd("Заговоръ о дѣланіи дикихъ оленей домашними. "
+                                "Бычачій заговоръ."), 2, number="1")]
+    toc(tmp_path, entries)
+    if resp:
+        (tmp_path / "edition" / "toc.json").write_text(json.dumps(
+            {"source": {"resp": {"title": resp}}, "entries": entries}),
+            encoding="utf-8")
+    return _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["2 Г. БОГОРАЗЪ, I,1."]),
+        ("MainZone-Other", ["Заговоръ о дѣланіи дикихъ оленей домашними."]),
+        ("MainZone-Other", ["Бычачій заговоръ."]),
+        ("MainZone-P", ["Что за диво, что за диво!"])))
+
+
+def test_a_cyrillic_title_set_over_two_bands_opens_its_item(tmp_path):
+    """Item 1's title is two short centred lines, keyed as two bands; neither
+    alone is the ToC's title and the run of both is, so the run is the heading."""
+    doc, rep = _item1(tmp_path, "#llm")
+    assert rep["folio"] == "2"
+    assert rep["milestones"] == 1 and rep["milestones_missing"] == 0
+    assert '<milestone unit="section" n="n1" resp="#mz"/>' in doc
+
+
+def test_a_heading_stays_when_the_toc_title_is_a_model_s_reading(tmp_path):
+    """The ToC's title is `#llm`, so the keyed line is what the reader sees."""
+    doc, _ = _item1(tmp_path, "#llm")
+    assert nfd("<p><label>Заговоръ о дѣланіи дикихъ оленей домашними.\n"
+            "Бычачій заговоръ.</label></p>") in doc
+
+
+def test_a_heading_goes_when_the_editor_s_toc_stands_for_it(tmp_path):
+    """*The Chukchee*'s ToC declares no rank: the editor's apparatus, which the
+    milestone renders from, so the block is not set twice."""
+    doc, rep = _item1(tmp_path, None)
+    assert rep["milestones"] == 1
+    assert "Бычачій заговоръ." not in doc.split("<body>")[1]
+
+
+def test_a_stress_mark_still_separates_words_in_a_latin_title(tmp_path):
+    """`[^\\W_]` was tried and made the modifier letter `ˊ` part of a word, so the
+    page's `Pehiˊttin` stopped matching the ToC's `Pehi'ttin` and *The Chukchee*
+    lost five milestones. Cyrillic is the only widening."""
+    from harness.tests.test_generate import _joined
+    doc, rep = _joined(tmp_path, [_entry("s", "Sacrifice to Pehi'ttin", 11)],
+                       ["Sacrifice to Pehiˊttin. — I mentioned the sacrifice"])
+    assert rep["milestones"] == 1
+
+
+# --- notes -----------------------------------------------------------------------
+
+def _footnoted(tmp_path, paren):
+    return _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["4 Г. БОГОРАЗЪ, I,1."]),
+        ("MainZone-P", ["о строѣ языка¹). Далѣе."]),
+        ("MarginTextZone-Notes", ["1) Извѣстія Императорской Академіи Наукъ."])),
+        paren=paren)
+
+
+def test_a_paren_opener_is_a_note_where_the_rules_say_so(tmp_path):
+    doc, rep = _footnoted(tmp_path, paren=True)
+    assert rep["notes"] == 1 and rep["noterefs"] == 1
+    assert '<ref type="note" n="1" resp="#mz">¹</ref>)' in doc
+    assert nfd('<note n="1" place="bottom">Извѣстія Императорской') in doc
+
+
+def test_without_the_ruling_a_paren_opener_is_a_question(tmp_path):
+    doc, rep = _footnoted(tmp_path, paren=False)
+    assert rep["noterefs"] == 0
+    assert "note (no marker)" in doc
+
+
+def test_the_commentary_is_notes_by_the_book_s_own_pattern(tmp_path):
+    doc, rep = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["5 Г. БОГОРАЗЪ, I,1."]),
+        ("MainZone-Other", ["Примѣчанія къ № 1."]),
+        ("MainZone-P", ["1 (къ общему содержанію). Во время течки."]),
+        ("MainZone-P", ["3 (стр. 4). Выниманіе слѣда играетъ"]),
+        ("MainZone-Continued", ["видную роль."]),
+        ("MainZone-P", ["Обыкновенный абзацъ."])))
+    assert rep["commentary"] == 2 and rep["unresolved"] == 0
+    assert nfd('<p><label type="notes">Примѣчанія къ № 1.</label></p>') in doc
+    assert nfd('<note type="commentary" n="1" place="end"><label>1 (къ общему '
+            'содержанію).</label> Во время течки.</note>') in doc
+    assert nfd('<note type="commentary" n="3" place="end"><label>3 (стр. 4).</label> '
+            'Выниманіе слѣда играетъ\nвидную роль.</note>') in doc
+    assert nfd("<p>Обыкновенный абзацъ.</p>") in doc
+
+
+def test_a_commentary_heading_off_its_toc_folio_says_so(tmp_path):
+    toc(tmp_path, [{"id": "n1", "level": 2, "number": "1", "title": "Заговоръ.",
+                    "page_start": 2, "notes": 5}])
+    doc, _ = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["6 Г. БОГОРАЗЪ, I,1."]),
+        ("MainZone-Other", ["Примѣчанія къ № 1."])))
+    assert "prints its notes at folio 5" in doc
+
+
+# --- margin line numbers -------------------------------------------------------------
+
+def test_a_margin_number_needs_the_overhang_as_well_as_the_number(tmp_path):
+    """`10 сына принесла` reads the same whether the `10` is the margin's or the
+    prose's; only the box standing out of the column says which."""
+    cfg = chukchi_zone_config()
+    cfg["text_rule"] = {"number_pad": 40}
+    write_zone_config(tmp_path, cfg)
+    from harness import zones_config as zc
+    measure = int(zc.part_spec(cfg, "1-058")["measure"])
+    x0 = 300
+
+    def rec(i, text, hpos, width=measure):
+        return {"index": i, "zone": "MainZone-P", "text": text, "hpos": hpos,
+                "width": width, "vpos": 100 * i, "height": 40}
+
+    recs = [rec(0, "full line one here", x0), rec(1, "full line two here", x0),
+            rec(2, "5 мѣщаютъ. По приходѣ", x0 - 74, measure + 74),
+            rec(3, "10 сына принесла", x0)]
+    got = gen.margin_numbers(recs, tmp_path, "1-058")
+    assert got == {2: ("5", "мѣщаютъ. По приходѣ")}
+
+
+def test_a_book_without_the_text_rule_has_no_margin_numbers(tmp_path):
+    write_zone_config(tmp_path)
+    recs = [{"index": 0, "zone": "MainZone-P", "text": "5 lines", "hpos": 0,
+             "width": 10, "vpos": 0, "height": 1}]
+    assert gen.margin_numbers(recs, tmp_path, "1-021") == {}
+
+
+# --- where a text opens, and its attribution ------------------------------------------
+
+def test_a_text_opens_on_its_number_line_where_its_title_does_not_join(tmp_path):
+    """The ToC opens No. 4 on folio 19 as `Разсказъ.`; the page prints `Разсказъ
+    (буквально: правдивая вѣсть).`, which the title join rightly refuses. The
+    number line `4.` on that folio is the second printed witness."""
+    toc(tmp_path, [_entry("n4", nfd("Разсказъ."), 19, number="4")])
+    doc, rep = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["I,4. МАТЕРІАЛЫ. 19"]),
+        ("MainZone-Other", ["4."]),
+        ("DiscardZone", [""]),
+        ("MainZone-Other", ["Разсказъ (буквально: правдивая вѣсть)."]),
+        ("MainZone-P", ["Одинъ шаманъ."])))
+    assert rep["milestones"] == 1 and rep["milestones_missing"] == 0
+    assert doc.index('n="n4"') < doc.index("<p>4.</p>") < doc.index("<gap")
+
+
+def test_a_number_line_is_not_used_where_the_title_joined(tmp_path):
+    toc(tmp_path, [_entry("n4", nfd("Разсказъ."), 19, number="4")])
+    doc, rep = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["I,4. МАТЕРІАЛЫ. 19"]),
+        ("MainZone-Other", ["4."]),
+        ("MainZone-Other", ["Разсказъ."]),
+        ("MainZone-P", ["Одинъ шаманъ."])))
+    # The number and the title, adjacent, join as one head (`heading_run`); the
+    # number-line fallback adds no second milestone.
+    assert doc.count('n="n4"') == 1 and rep["milestones"] == 1
+
+
+def test_an_attribution_closing_the_chukchi_is_set_after_the_translation(tmp_path):
+    doc, rep = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["4 Г. БОГОРАЗЪ, I,1."]),
+        ("DiscardZone", ["", ""]),
+        ("MainZone-Other", ["Записано весной 1897 г. отъ чукчи."]),
+        ("MainZone-Continued", ["кладутъ. Надѣваютъ узду."]),
+        ("MainZone-Other", ["Примѣчанія къ № 1."])))
+    assert rep["unresolved"] == 0
+    body = doc.split("<body>")[1]
+    assert (body.index(nfd("кладутъ")) < body.index('rend="attribution"')
+            < body.index('type="notes"'))
+
+
+def test_an_attribution_after_the_translation_stays_where_it_is(tmp_path):
+    """Section II prints no Chukchi: its attribution already follows the text."""
+    doc, _ = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["158 Г. БОГОРАЗЪ, II,49."]),
+        ("MainZone-P", ["Жилъ одинъ человѣкъ."]),
+        ("MainZone-Other", ["Записано отъ чукчи."])))
+    assert 'rend="attribution"' not in doc
+
+
+# --- well-formedness ---------------------------------------------------------------
+
+def test_a_quoted_double_hyphen_cannot_break_the_page(tmp_path):
+    """`1-379` breaks `Чело-` at a line end and opens the next line `-вѣкъ`: the
+    hyphen comment quoted `Чело--вѣкъ`, and `--` inside a comment made the page
+    unparseable. The quote keeps its look; the comment stays legal."""
+    assert "--" not in gen.comment_safe("'Чело--вѣкъ' and a---b")
+    assert gen.comment_safe("plain") == "plain"
+    doc, _ = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["4 Г. БОГОРАЗЪ, I,1."]),
+        ("MainZone-P", ["Чело-", "-вѣкъ пришелъ."])))
+    from lxml import etree
+    etree.fromstring(doc.encode("utf-8"))

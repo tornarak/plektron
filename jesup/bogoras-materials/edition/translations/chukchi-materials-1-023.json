@@ -1,0 +1,19 @@
+{"ref": "1-023",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "497df306c3295af9", "kind": "p",
+   "en": "Forms of unfamiliar formation began to be met comparatively rarely. In the same way, in conversations with the Chukchi, on meeting new forms I entered them in a general notebook, in order to examine their formation later."},
+  {"src": "ed8f76e803b7eddf", "kind": "p",
+   "en": "In this way I gradually studied the main foundations of Chukchi etymology and partly of the syntax, and afterwards made a summary of my materials in the form of a sketch of the grammar; I also collected lexicological material and worked it over by the card system into a Chukchi-Russian dictionary containing up to 6000 words and the corresponding phraseology, which was afterwards checked with the help of Ајӈан̀ва́т and other Chukchi."},
+  {"src": "c595f315a786b5b5", "kind": "p",
+   "en": "All these materials were collected among the Kolyma reindeer Chukchi, although with respect to the language this is of no great significance, for the differences between the speech of the reindeer and the maritime Chukchi are very slight."},
+  {"src": "44bd25fd22cc588f", "kind": "p",
+   "en": "In establishing the orthography I tried to express as exactly as possible the shades of living pronunciation, but the final transcription of many sounds was changed and simplified on the instructions of Academician K. G. Zaleman, who afterwards undertook to present my materials to the Historical-Philological Division of the Imperial Academy of Sciences."},
+  {"src": "b0b071787d56fa7d", "kind": "p",
+   "en": "The records of Chukchi folklore made by me consist of 3 sections: 1) 48 texts with interlinear translation, 2) 96 retellings without the Chukchi text, but as literal as possible, and 3) 24 retellings recorded in 1895 with the help of an interpreter. Of these, 20 numbers of section I are arranged in the order of the time the records were made, and the rest in systematic order according to content. Recorded with the Chukchi text are all the spells, the autobiographies and the stories from real life, and also part of the tales. In retelling without text are all the remaining tales, legends and traditions, and also the descriptions of shamanic visions, the so-called эӈэ́ӈэlыӈӓ lо́о or ан̀а́ӈыlы-ва́ырђын. It was not possible to make all the records together with texts, since it is very difficult to make a Chukchi storyteller dictate his story word by word, and constant life in the open air moreover does not leave enough time for it; for during the seven cold months records can be made only in the short interval between supper and sleep, while in the warmer summer time one has to live almost without moving at some secluded camp, since one can travel only on foot and with very great difficulties. This applies chiefly to the reindeer Chukchi, among whom my records were made, while between the maritime settlements it is of course much more convenient to travel in summer.",
+   "note": {"class": "doubt", "text": "The printed «неподвлежно» is not a Russian word; it is read as «неподвижно» ('motionless'), hence 'almost without moving'."}},
+  {"src": "3be1d42a97f305ed", "kind": "p",
+   "en": "In the Izvestiia of the Imperial Academy of Sciences, from my mate-",
+   "note": {"class": "doubt", "text": "The unit ends mid-word at the page break («мате-», 'mate[rials]'), and the English is cut at the same point. «Извѣстія» is romanized as a journal title. In the Russian the verb ('has been printed') follows on the next page."}}
+ ]}

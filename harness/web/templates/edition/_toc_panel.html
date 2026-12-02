@@ -34,6 +34,7 @@
    two renderings of one store share their vocabulary and their link rule: live
    only where a witness places the folio, and where it does not, the title is not
    a link either. #}
+{% import "edition/_bilingual.html" as bi %}
 
 {# The row's own contents, which are the same whether or not it has children.
    `hits` sits between the title and the folio because it belongs to the heading
@@ -42,7 +43,7 @@
   {% if n.folio_url %}<a class='toc-title plain' href='{{ n.folio_url }}'>{%
     else %}<span class='toc-title'>{% endif
     %}{% if n.number %}<span class='toc-num'>{{ n.number }}.</span> {% endif
-    %}{{ n.title }}{% if n.folio_url %}</a>{% else %}</span>{% endif %}
+    %}{{ bi.title(n, lang) }}{% if n.folio_url %}</a>{% else %}</span>{% endif %}
   {% if n.hits %}<span class='hits' title='{{ n.hits }} mention(s)'>{{
     n.hits }}</span>{% endif %}
   {% if n.folio_url %}<a class='page-no' href='{{ n.folio_url }}'>{{
