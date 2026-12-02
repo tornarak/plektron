@@ -1,6 +1,6 @@
 {% extends "edition/base.html" %}
 {% import "edition/_annotations.html" as ann %}
-{% block title %}{{ run.title }} — {{ work.title }}{% endblock %}
+{% block title %}{{ run.title_en or run.title }} — {{ work.short }}{% endblock %}
 
 {% block btn_extra %}
     <button data-toggle-class='reader' data-toggle-store='edition-reader' title='Reader View'>📕</button>
@@ -21,7 +21,7 @@
 <div id='primary'>
 {# The chapter's own heading is the `<h1>` where the body opens with one
    (`edition._view_h1`); where it does not, the title is still the document's. #}
-{% if not has_h1 %}<h1 class='visually-hidden'>{{ run.title }}</h1>{% endif %}
+{% if not has_h1 %}<h1 class='visually-hidden'>{{ run.title_en or run.title }}</h1>{% endif %}
 {{ neighbours() }}
 
 {# Said on the page, for `page.html`'s draft-note reason. Counts rather than a

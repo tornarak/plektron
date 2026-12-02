@@ -1972,6 +1972,39 @@ OUT       the directory to write the site into
 --root --json --toon --pager
 ```
 
+## translation
+
+The edition's English translation of a text whose prose is not English (the 1900
+*Materials*): `edition/translations/<stem>-PP-NNN.json`, at `#llm`, authored by the
+`translator` agent and gated here. Nothing in this group writes the store. The
+design is `docs/multitext.md`, "The English translation".
+
+### translation units PP-NNN [PP-NNN ...]
+**Does** the translator's input. One row per translatable block of each page's TEI (a `<p>`, a `<note>`, read through `tei_html.page_source`, so `tei/` where collated and `mz/tei/` else), in page order: `src` is the digest of the block's source text and the key its English is filed under, `kind` is `p`, `quote`, `footnote` or `commentary`, `text` is the source with its printed line breaks, `native` is the forms that must reach the English verbatim. Rows with `role: context` are the last unit of the page before and the first of the page after, in the view's reading order: read for sense across the seam, never translated there.
+**Reads** `tei/` or `mz/tei/`, the keying rules, `review/PP-NNN/proposal.json` for the reader's `native` lists. **Writes** —. **Exit** always 0.
+**Note** **a block is a unit when a letter is left once its native forms are taken out.** A line that is all native form (the Chukchi title above a Section I text) has nothing to translate and renders as printed. A `<label>` is never source: a commentary note's `21 (стр. 81).` is rendered by rule from its numbers, and a heading line the ToC's `title_en` covers. Comments are skipped by hand, `itertext` would read the generator's questions as prose.
+```
+--all  every page with generated or collated TEI
+--root --json --toon --pager
+```
+
+### translation pending [PP-NNN ...]
+**Does** the pages with units missing from the store or translated from text since changed (`stale`), grouped into runs of consecutive pages, two scans' gap at most — what a batch of translators is dispatched over.
+**Reads** what `translation check` reads. **Writes** — (no queue file: `review/_queue.txt` is `ocr queue`'s, and a skill names each agent's refs). **Exit** always 0.
+```
+--all  every page with generated or collated TEI
+--root --json --toon --pager
+```
+
+### translation check [PP-NNN ...]
+**Does** the gate on `edition/translations/`. Errors: a file not NFD, a `ref` not the page's, a `resp` other than `#llm`, a `producer` without `agent`, `model` and `date`, a unit without `src` and `en`, an empty English, and **a native form of the unit's source missing from its English verbatim** (a form carrying `’` by its stem, `marks.stem`, so `Ку́ркыl’s` passes). Counted, never failed: `translated`, `missing` (units with no English yet) and `stale` (English whose `src` no unit has any more).
+**Reads** `edition/translations/`, `tei/` or `mz/tei/`, the keying rules, `review/*/proposal.json`. **Writes** —. **Exit** 0 clean / 1 on any error.
+**Note** **`stale` is measurement because it is the design working.** A unit is keyed by its source's digest, so a corrected `gt/ocr/` line, once the page is regenerated, orphans the English made from the old text: the view shows the source, marked untranslated, rather than English for words that are no longer there. Failing on it would make every correction a gate failure.
+```
+--all  every page with generated or collated TEI
+--root --json --toon --pager
+```
+
 ## find
 
 Apparatus lookups. Every one returns candidates a human then reads; none

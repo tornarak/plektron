@@ -17,6 +17,7 @@
    nothing, since every row that can be followed already carries its number as
    the visible affordance. Where nothing witnesses the folio the title is not a
    link either — the two are one target and go live together. #}
+{% import "edition/_bilingual.html" as bi %}
 <ul class='toc'>
 {% for it in items %}
   <li class='toc-l{{ it.entry.level or 0 if it.entry else 0 }}{{
@@ -32,7 +33,7 @@
       else %}<span class='toc-title'>{% endif
       %}{% if it.entry.number
       %}<span class='toc-num'>{{ it.entry.number }}.</span> {% endif
-      %}{{ it.entry.title }}{% if it.entry.folio_url %}</a>{% else %}</span>{% endif %}
+      %}{{ bi.title(it.entry, lang) }}{% if it.entry.folio_url %}</a>{% else %}</span>{% endif %}
     {% if it.entry.folio_url %}<a class='page-no' target='_blank' rel='noopener'
       href='{{ it.entry.folio_url }}'>{{ it.entry.page_start }}</a>{%
       elif it.entry.page_start %}<span

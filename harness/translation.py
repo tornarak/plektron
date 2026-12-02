@@ -1,0 +1,302 @@
+"""The edition's English translation of a text whose prose is not English.
+
+**A translation is apparatus, at `#llm`, and never more.** It is authored English
+— a model's, orchestrated by an editor who reads neither the source language nor
+the native forms inside it — so nothing can ratify it against the source, and
+nothing here pretends to (`docs/multitext.md`, "The English translation"). It lives
+in `edition/translations/<stem>-PP-NNN.json`, tracked, because it is expensive and
+not deterministic; `translation check` gates it.
+
+**A unit is keyed by its source text, not by its place.** Each translatable block
+of a page's TEI — a `<p>`, a `<note>` — is identified by the digest of its
+`source_text`, and the renderer looks its English up by the same digest. A
+correction to the Russian changes the digest, so the English made from the old
+text simply stops matching: the block shows its source, marked untranslated, and
+`translation pending` lists it again. A translation can fail; it cannot go stale
+in front of a reader.
+
+**Native forms pass through untouched.** The one mechanical check that reaches
+into the English: every native form in a unit's source must stand verbatim in its
+translation. Respelling one would carry a model's spelling of a Tier-1 form into
+the served edition (CLAUDE.md, Firewall). A gloss the source does not give is the
+contract's to forbid (`.claude/agents/translator.md`); no rule can see one.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+from lxml import etree
+
+from .ns import TEI_NS
+
+#: The rank a translation carries. The gate refuses any other.
+RESP = "#llm"
+DIR = "edition/translations"
+
+#: Elements whose text is not the block's own prose: a nested note is a unit of
+#: its own, and a `<label>` is rendered by rule (a commentary note's `21 (стр.
+#: 81).`, a heading the ToC's `title_en` covers).
+_NOT_SOURCE = {"note", "label"}
+
+#: A word, for finding native forms. Quotation marks and punctuation stand
+#: outside one; `’` does not, being this book's stem boundary (`marks.stem`).
+#: Raised note markers stand outside a word too: `өккама́к’а¹)` is the form and
+#: its note reference, and kept together the stem rule could not see the ending
+#: (1-221, 2026-12-01).
+_TOKEN = re.compile(r"[^\s«»„“”‘\"()\[\],.;:!?—–…⁰¹²³⁴⁵⁶⁷⁸⁹]+")
+_CYRILLIC = re.compile(r"[Ѐ-ԯ]")
+
+
+def _local(el) -> str:
+    return etree.QName(el).localname if isinstance(el.tag, str) else ""
+
+
+def _walk(el, top: bool = True):
+    """The text of `el`, leaving out `_NOT_SOURCE` children and every comment,
+    tails kept. Comments are skipped by hand: `itertext` would read the
+    generator's questions to the reviewer as part of the prose."""
+    if el.text and (top or _local(el) not in _NOT_SOURCE):
+        yield el.text
+    for kid in el:
+        if isinstance(kid.tag, str) and _local(kid) not in _NOT_SOURCE:
+            yield from _walk(kid, top=False)
+        if kid.tail:
+            yield kid.tail
+
+
+def source_text(el) -> str:
+    """The block's own prose, whitespace collapsed, NFD. What a unit is keyed by."""
+    return unicodedata.normalize("NFD", " ".join("".join(_walk(el)).split()))
+
+
+def source_lines(el) -> str:
+    """The same text with the printed line breaks kept, for the translator."""
+    text = "".join(_walk(el))
+    return unicodedata.normalize(
+        "NFD", "\n".join(" ".join(ln.split()) for ln in text.split("\n") if ln.strip()))
+
+
+def digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def _kind(el) -> str:
+    name = _local(el)
+    if name == "note":
+        return "commentary" if el.get("type") == "commentary" else "footnote"
+    parent = el.getparent()
+    if parent is not None and _local(parent) == "quote":
+        return "quote"
+    return "p"
+
+
+def blocks(page: Path) -> list:
+    """The page's translatable elements in document order: every `<p>` and every
+    `<note>`. Whether one is a *unit* is `units`' question."""
+    root = etree.parse(str(page)).getroot()
+    body = root.find(f".//{{{TEI_NS}}}body")
+    if body is None:
+        return []
+    return list(body.iter(f"{{{TEI_NS}}}p", f"{{{TEI_NS}}}note"))
+
+
+def native_forms(text: str, rules, listed: set[str]) -> list[str]:
+    """The native forms in `text`: tokens that bear an inventory glyph as
+    notation, and tokens the page's reader listed as native (which catches the
+    forms no glyph marks, `терк-арм`). In order, without repeats."""
+    from .detectors import bears_inventory
+
+    out: list[str] = []
+    for tok in _TOKEN.findall(text):
+        if (bears_inventory(tok, rules) or tok in listed) and tok not in out:
+            out.append(tok)
+    return out
+
+
+def listed_native(root: Path, ref: str) -> set[str]:
+    """Every form the page's reader listed as native (`review/PP-NNN/proposal.json`
+    `lines.*.native`, space-separated), NFD. Empty where there is no proposal."""
+    p = root / "review" / ref / "proposal.json"
+    if not p.exists():
+        return set()
+    try:
+        lines = json.loads(p.read_text(encoding="utf-8")).get("lines") or {}
+    except (OSError, json.JSONDecodeError):
+        return set()
+    out: set[str] = set()
+    for row in lines.values():
+        for f in (row.get("native") or "").split():
+            out.add(unicodedata.normalize("NFD", f))
+    return out
+
+
+def _has_prose(text: str, native: list[str]) -> bool:
+    """Is there a letter left once the native forms are taken out?"""
+    rest = text
+    for f in native:
+        rest = rest.replace(f, " ")
+    return any(c.isalpha() for c in rest)
+
+
+def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
+    """`[{src, kind, text, native}]` — the page's units, in order.
+
+    A block is a unit when its source text holds a letter outside its native
+    forms: a line that is all native form (the Chukchi title above a Section I
+    text) has nothing to translate and renders as it is.
+    """
+    from . import keying
+    from .tei_html import page_source
+
+    if page is None:
+        page, _ = page_source(ref, root)
+    if page is None:
+        return []
+    rules = keying.rules(root)
+    listed = listed_native(root, ref)
+    out = []
+    for el in blocks(page):
+        text = source_text(el)
+        if not text:
+            continue
+        native = native_forms(text, rules, listed)
+        if not _has_prose(text, native):
+            continue
+        out.append({"src": digest(text), "kind": _kind(el),
+                    "text": source_lines(el), "native": native})
+    return out
+
+
+def path_for(root: Path, ref: str) -> Path:
+    from .layout import stem_for
+    return root / DIR / f"{stem_for(ref, root)}.json"
+
+
+def load(root: Path, ref: str) -> dict:
+    """The page's translation file, or {} where there is none."""
+    p = path_for(root, ref)
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def lookup(root: Path, ref: str) -> dict[str, str] | None:
+    """`{src digest: English}` for the renderer, or None where the text keeps no
+    translations at all (so *The Chukchee*'s pages render exactly as before)."""
+    if not (root / DIR).is_dir():
+        return None
+    doc = load(root, ref)
+    return {u["src"]: u["en"] for u in doc.get("units") or []
+            if u.get("src") and u.get("en")}
+
+
+def has_store(root: Path) -> bool:
+    return (root / DIR).is_dir()
+
+
+def models(root: Path) -> list[str]:
+    """Every model named in the store's producers, sorted: what the disclaimer
+    names, so it can never name a model that did not do the work."""
+    d = root / DIR
+    seen: set[str] = set()
+    for p in sorted(d.glob("*.json")) if d.is_dir() else []:
+        try:
+            m = (json.loads(p.read_text(encoding="utf-8")).get("producer") or {}).get("model")
+        except (OSError, json.JSONDecodeError):
+            continue
+        if m:
+            seen.add(m)
+    return sorted(seen)
+
+
+def model_name(model: str) -> str:
+    """`claude-opus-5-5` → `Claude Opus 5.5`: words capitalised, the version's
+    numbers joined by points. Mechanical, so the name shown is the id recorded."""
+    words, nums = [], []
+    for part in model.split("-"):
+        (nums if part.isdigit() else words).append(part)
+    return " ".join([w.capitalize() for w in words] + ([".".join(nums)] if nums else []))
+
+
+def disclaimer_models(root: Path) -> list[str] | None:
+    """The display names of every model the store's producers record, or None for
+    a text that keeps no translation store (and so shows no disclaimer)."""
+    if not has_store(root):
+        return None
+    return [model_name(m) for m in models(root)]
+
+
+def check(root: Path, ref: str) -> dict:
+    """One page's file against the gate. `{ref, errors, translated, missing,
+    stale}` — errors fail the gate; the counts are measurement."""
+    from .marks import stem
+
+    row = {"ref": ref, "errors": [], "units": 0, "translated": 0,
+           "missing": 0, "stale": 0}
+    want = units(root, ref)
+    row["units"] = len(want)
+    p = path_for(root, ref)
+    if not p.exists():
+        row["missing"] = len(want)
+        return row
+    raw = p.read_text(encoding="utf-8")
+    if unicodedata.normalize("NFD", raw) != raw:
+        row["errors"].append("the file is not NFD — run `harness corpus normalize --commit`")
+    try:
+        doc = json.loads(raw)
+    except json.JSONDecodeError as e:
+        row["errors"].append(f"not JSON: {e}")
+        return row
+    if doc.get("ref") != ref:
+        row["errors"].append(f"ref is {doc.get('ref')!r}, not {ref!r}")
+    if doc.get("resp") != RESP:
+        row["errors"].append(f"resp is {doc.get('resp')!r}: a translation is "
+                             f"{RESP}, and no other rank may be claimed for it")
+    prod = doc.get("producer") or {}
+    for k in ("agent", "model", "date"):
+        if not prod.get(k):
+            row["errors"].append(f"producer.{k} is missing: provenance that cannot "
+                                 "be read back counts as none")
+    have = {}
+    for i, u in enumerate(doc.get("units") or []):
+        if not isinstance(u, dict) or not u.get("src") or not isinstance(u.get("en"), str):
+            row["errors"].append(f"unit {i} needs src and en")
+            continue
+        have[u["src"]] = unicodedata.normalize("NFD", u["en"])
+    by_src = {u["src"]: u for u in want}
+    for src, en in have.items():
+        u = by_src.get(src)
+        if u is None:
+            row["stale"] += 1
+            continue
+        if not en.strip():
+            row["errors"].append(f"unit {src}: empty English")
+            continue
+        row["translated"] += 1
+        for form in u["native"]:
+            s = stem(form, root)
+            if s not in en:
+                row["errors"].append(
+                    f"unit {src}: the native form {s!r} is not in the English "
+                    "verbatim — copy it exactly as the source prints it")
+        # **The other direction: nothing in Cyrillic the page does not print.** A
+        # word of the source in the English is a copy; anything else in that
+        # script is a form a model wrote — `Роровальгин` cut out of the printed
+        # `Роровальгинѣ` (the pilot, 2026-12-01). A token passes as a printed word,
+        # or as the stem a printed `’` marks off (`marks.stem`), and in no other way.
+        printed = set(_TOKEN.findall(unicodedata.normalize("NFD", u["text"])))
+        printed |= {stem(t, root) for t in printed}
+        for tok in _TOKEN.findall(en):
+            # An English possessive, either apostrophe, is not part of the word.
+            word = re.split("[’']", tok)[0]
+            if _CYRILLIC.search(word) and word not in printed and tok not in printed:
+                row["errors"].append(
+                    f"unit {src}: {word!r} is in the English but not printed in "
+                    "the source — copy a Cyrillic word whole, as printed, or "
+                    "translate it")
+    row["missing"] = sum(1 for u in want if u["src"] not in have)
+    return row

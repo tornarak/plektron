@@ -1,0 +1,123 @@
+"""`harness translation` — the edition's English translation of a text whose prose
+is not English: the translator's input, the work still to do, and the gate.
+
+The group's domain is `edition/translations/` (`harness/translation.py`). Nothing
+here writes it: a translator agent does, and `check` is the gate on what it wrote.
+"""
+from __future__ import annotations
+
+from .. import translation
+from ..parallel import ptrack
+from ..render import progress
+from ._common import action, group, out, page_refs, refs_arg
+
+
+def register(cli):
+    g = group(cli, "translation", "the English translation of a non-English "
+              "text: the translator's input, what is left to translate, and the "
+              "gate on edition/translations/", section="The passes")
+
+    p = action(g, "units", run_units,
+               help="the translator's input: each translatable block of a page's "
+               "TEI as `src` (the digest the English is filed under), `kind`, "
+               "`text` with the printed line breaks, and `native` — the forms "
+               "that must reach the English verbatim. The page's last unit before "
+               "and first after are its neighbours' (`context`), for the sense of "
+               "a block the page seam cuts")
+    refs_arg(p, all_="every page with generated or collated TEI")
+
+    p = action(g, "pending", run_pending,
+               help="the pages with units not yet translated or translated from "
+               "text since changed, as runs of consecutive pages — what a batch of "
+               "translators is dispatched over. Measurement: always exit 0, and "
+               "writes nothing")
+    refs_arg(p, all_="every page with generated or collated TEI")
+
+    p = action(g, "check", run_check,
+               help="the gate on edition/translations/. Exit 1 on any error: a "
+               "file that is not NFD, a resp other than #llm, a producer not "
+               "recorded, an empty unit, or a native form in the source missing "
+               "from the English verbatim. Units translated from text since "
+               "changed (`stale`) and units still to do (`missing`) are counted, "
+               "never failed")
+    refs_arg(p, all_="every page with generated or collated TEI")
+
+
+def _pages(a) -> list[str]:
+    from ..paths import all_refs
+    refs = page_refs(a)
+    if refs:
+        return refs
+    return sorted(set(all_refs(a.root, "tei")) | set(all_refs(a.root, "mz/tei")))
+
+
+def _checked(a, refs: list[str], what: str) -> list[dict]:
+    with progress(what) as tick:
+        return [translation.check(a.root, ref) for ref in ptrack(refs, tick)]
+
+
+def run_units(a) -> int:
+    from ..web.stores import in_reading_order
+
+    refs = _pages(a)
+    order = in_reading_order(a.root, drafts=True)
+    rows = []
+    with progress("reading") as tick:
+        for ref in ptrack(refs, tick):
+            rows += _units_of(a, ref, order)
+    out(a, rows)
+    return 0
+
+
+def _units_of(a, ref: str, order: list[str]) -> list[dict]:
+    """One page's units, between its neighbours' edge units as `context`."""
+    i = order.index(ref) if ref in order else -1
+    prev_ = translation.units(a.root, order[i - 1]) if i > 0 else []
+    next_ = translation.units(a.root, order[i + 1]) if 0 <= i < len(order) - 1 else []
+    rows = []
+    if prev_:
+        rows.append({"ref": order[i - 1], "role": "context", **_row(prev_[-1])})
+    rows += [{"ref": ref, "role": "translate", **_row(u)}
+             for u in translation.units(a.root, ref)]
+    if next_:
+        rows.append({"ref": order[i + 1], "role": "context", **_row(next_[0])})
+    return rows
+
+
+def _row(u: dict) -> dict:
+    return {"src": u["src"], "kind": u["kind"], "text": u["text"],
+            "native": " ".join(u["native"])}
+
+
+def run_pending(a) -> int:
+    from ..refs import parse_ref
+
+    rows = [r for r in _checked(a, _pages(a), "measuring")
+            if r["missing"] or r["stale"]]
+    runs, cur = [], []
+    for r in rows:
+        if cur and (parse_ref(r["ref"])[0] != parse_ref(cur[-1]["ref"])[0]
+                    or parse_ref(r["ref"])[1] - parse_ref(cur[-1]["ref"])[1] > 2):
+            runs.append(cur)
+            cur = []
+        cur.append(r)
+    if cur:
+        runs.append(cur)
+    out(a, [{"first": run[0]["ref"], "last": run[-1]["ref"], "pages": len(run),
+             "missing": sum(r["missing"] for r in run),
+             "stale": sum(r["stale"] for r in run),
+             "refs": " ".join(r["ref"] for r in run)} for run in runs])
+    return 0
+
+
+def run_check(a) -> int:
+    rows = _checked(a, _pages(a), "checking")
+    errors = [{"ref": r["ref"], "error": e} for r in rows for e in r["errors"]]
+    out(a, {"pages": len(rows),
+             "translated": sum(r["translated"] for r in rows),
+             "missing": sum(r["missing"] for r in rows),
+             "stale": sum(r["stale"] for r in rows),
+             "errors": len(errors)}, name="summary")
+    if errors:
+        out(a, errors, name="errors")
+    return 1 if errors else 0

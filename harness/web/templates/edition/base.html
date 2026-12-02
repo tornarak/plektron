@@ -19,6 +19,9 @@
      document.documentElement.classList.add('reader');
 if(localStorage.getItem('edition-cols-reversed'))
      document.documentElement.classList.add('cols-reversed');
+/* The source of a translated text, shown beside its English (`.src`). */
+if(localStorage.getItem('edition-show-source'))
+     document.documentElement.classList.add('show-source');
 /* The sidebar's open tab, and here for the same reason as the two above: the
    contents tab holds the column open against the idle rule, so read after the
    stylesheet it would collapse the column and then push the text sideways on
@@ -58,7 +61,7 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
 <a class='skip-link' href='#primary'>Skip to text</a>
 <header id='bar'>
     <span class="site-title">
-        <a href='{{ base }}/'>{{ work.title }}</a>
+        <a href='{{ base }}/'>{{ work.short }}</a>
         {# **Opens the sidebar's contents tab, and keeps its href.** The printed
            Contents as a document is still a real page and still at this URL —
            reachable from the index listing, and what this link does where the
@@ -79,6 +82,13 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
   <span class='page-specific-buttons'>
       <button data-toggle-class='cols-reversed' data-toggle-store='edition-cols-reversed'
               title='Reverse Columns'>⇄</button>
+      {# Only where the prose is not English: the English is the edition's
+         translation, and this shows the printed source beside it. #}
+      {% if lang and lang != 'en' %}
+      <button data-toggle-class='show-source' data-toggle-store='edition-show-source'
+              title='Show the printed source beside the translation'
+              aria-label='Show the source'>Аа</button>
+      {% endif %}
       {% block btn_extra %}{% endblock %}
   </span>
   {# Search and the page's identity, hard right. Search is on top with the

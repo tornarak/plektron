@@ -1,0 +1,12 @@
+{# A Contents entry's title, in English where the ToC carries one (`title_en`,
+   the edition's translation at `#llm`), with the printed title on hover. A ToC
+   with no English — *The Chukchee*'s — prints its title exactly as before.
+
+   **Not a `.src` beside it, as the text's own blocks have.** In a list of titles
+   the reader's source toggle set every row twice, English and printed side by
+   side, which read as the whole Contents duplicated (the editor, 2026-12-01). The
+   printed title is still there for anyone who points at the row. #}
+{% macro title(n, lang) -%}
+{% if n.title_en %}<span lang='en' title='{{ n.title }}'>{{ n.title_en }}</span>{%
+else %}{{ n.title }}{% endif %}
+{%- endmacro %}

@@ -30,6 +30,7 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
 {# Decorative beside the `<h1>` the prose opens with, which says the name. #}
 <img class="logo" src="/static/site/plektron.svg" alt="" width="180" height="180">
 {{ prose | safe }}
+{% import "edition/_translation_note.html" as tr %}
 {% for ws in workspaces %}
 <section>
   <h2>{{ ws.title }}</h2>
@@ -45,6 +46,7 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
       {% set read = t.collated + t.drafts %}
       <span class="text-state">{% if t.drafts %}{{ read }} page{{ '' if read == 1 else 's' }} transcribed, {{ t.collated }} fully collated{%
         else %}{{ t.collated }} page{{ '' if t.collated == 1 else 's' }} collated{% endif %}</span>
+      {{ tr.disclaimer(t.translators) }}
       </div>
     </li>
   {% endfor %}

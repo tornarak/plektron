@@ -274,6 +274,10 @@ SCOPE_GLOBS = ("gt/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
                # class. Whatever else moves, the count `corpus normalize --all`
                # reports must not change with it.
                "edition/*.json",
+               # The English translation, one file a page: authored by a model
+               # whose Cyrillic arrives precomposed, so the NFD fold is the
+               # translator's last step (`translation check` refuses without it).
+               "edition/translations/*.json",
                "config/*.json", "config/lexicon_extra.txt",
                "data/*.json",
                # decision.json is an editorial act — the adjudicated record that

@@ -1,6 +1,7 @@
 {% extends "edition/base.html" %}
 {% import "edition/_annotations.html" as ann %}
-{% block title %}{{ ref }} — {{ work.title }}{% endblock %}
+{% import "edition/_translation_note.html" as tr %}
+{% block title %}{{ ref }} — {{ work.short }}{% endblock %}
 
 {% block btn_extra %}
     <button data-scan='{{ state.ref }}' title='Scan of this leaf'>🗗</button>
@@ -66,6 +67,7 @@ by line and checked against the scan. Final review is still to come: headings,
 tables and notes may be misplaced, and foreign forms aren't yet identified by
 language.</p>
 {% endif %}
+{{ tr.disclaimer(translators, ref) }}
 {{ neighbours() }}
 {# Notices sit here and **not** beside the draft banner above. The banner is
    furniture about the page's *rank* and belongs with the navigation; a notice is

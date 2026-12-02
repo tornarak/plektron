@@ -136,6 +136,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
               sections or entities. `annotation check` gates it.
             fig-img/, page-img/  the touch-ups. An improvement on the page is
               what `gt/` may not be (`docs/apparatus.md`).
+            translations/  a non-English text's English, at `#llm`, by the
+              translator agent; `translation check` gates it. `docs/multitext.md`.
             geo/  the atlas — watersheds, language areas, named features,
               coastline. **Derived but tracked**: its sources are outside
               the repo, so a clone cannot rebuild it.
@@ -180,7 +182,7 @@ directory: `--root`, else the one the cwd is in.
 
 **Two tiers: a group, then an action** — `tei`, `ocr`, `proposal`, `zones`, `fig`,
 `scans`, `views`, `train`, `lexicon`, `entity`, `annotation`, `geo`, `edition`,
-`site`, `find`, `corpus`, `agents`, `verbs`. The group names what it touches; the
+`site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
 **`harness/VERBS.md` is the reference** — one entry per action: what it does,
@@ -239,6 +241,8 @@ every byte of this file on every page.
 | `README.md` | the four provenance levels, and the edition for a reader |
 | `.claude/agents/materials-reader.md` | the 1900 *Materials* reading contract, whole: two text-layer copies, the scan, the Russian; native forms listed for the editor |
 | `.claude/skills/read-materials-page/` | dispatching and checking a batch of Materials readers |
+| `.claude/agents/translator.md` | the *Materials*' Russian→English contract, whole: units by digest, native forms verbatim, no gloss the source lacks |
+| `.claude/skills/translate-materials/` | dispatching and gating a batch of translators |
 | `.claude/agents/zones-reviewer.md` | the 1900 *Materials* zone review contract, whole: edits against the rule's `mz/zones/`, rulings transcluded |
 | `.claude/skills/review-zones/` | dispatching zone reviewers, and the editor's zoning rulings for that book (`rulings.md`) |
 | `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Not a Bogoras corpus track; nothing it produces enters `gt/` or `tei/` |

@@ -187,7 +187,7 @@ def _targets(a) -> list[Path] | None:
         except ValueError:
             p = Path(t)
             p = p if p.is_absolute() else a.root / p
-            # A ref fans out to five candidates below and most pages hold only
+            # A ref fans out to six candidates below and most pages hold only
             # some of them, so absence has to be tolerated there. A path typed
             # out is the opposite act: it names one file, and if it is not there
             # the honest answer is a usage error, not `files: 0` under a verdict
@@ -207,7 +207,10 @@ def _targets(a) -> list[Path] | None:
                   for d in ("ocr", "fig")]
         paths += [a.root / "tei" / f"{stem_for(ref, a.root)}.xml",
                   a.root / "review" / ref / "decision.json",
-                  a.root / "review" / ref / "proposal.json"]
+                  a.root / "review" / ref / "proposal.json",
+                  # The page's English: the translator's last step is this fold,
+                  # and the pilot had to spell the path out to reach it.
+                  a.root / "edition" / "translations" / f"{stem_for(ref, a.root)}.json"]
     return paths
 
 

@@ -455,6 +455,105 @@ the Chukchi a `DiscardZone`, `tei generate` writes a `<gap>` for it and the
 page's first prose band is the Russian, which is what the page before's last
 paragraph continues.
 
+## Generating the TEI: the book's own conventions
+
+`tei generate` was written against *The Chukchee*, and four of its rules took
+that book's conventions for everyone's. Each is now the text's to declare, and
+*The Chukchee* declares none, so it regenerates byte-identical but for the page's
+`xml:lang` (all 717 pages, 2026-12-01).
+
+- **The folio is on the head line**: first on a verso (`2 Г. БОГОРАЗЪ, I,1.`),
+  last on a recto (`… ФОЛЬКЛОРА. 121`), in all 348 heads keyed by 2026-12-01.
+  `config/zones.json` `generate.folio.running_title: "edge"` lets `refs._folio_in`
+  take a bare numeral standing at either edge. A head with one at both edges
+  answers nothing. **`QuireMarksZone` is the gathering signature here**, `I`, `II`,
+  `III` eight leaves apart and `16` under folio 121, so `quire_marks: false` keeps
+  it out of the folio search. The one keyed page whose head is absent, `1-021`,
+  then has no folio. Its `I` equals the Введеніе's first folio only by
+  coincidence.
+- **A Cyrillic title joins its ToC entry.** `state._WORD_RE` reads Cyrillic as
+  word letters, and nothing else new. `[^\W_]+` was tried and made *The
+  Chukchee*'s stress mark `ˊ` (a modifier letter) part of a word, which cost five
+  milestones. A title the compositor set over two lines arrives as two
+  `MainZone-Other` bands, so the run of them is tried as one heading, and taken
+  only if the ToC's title then accounts for all of it.
+- **A heading keeps its keyed line where the ToC's title is a model's reading.**
+  `toc.json` declares `source.resp.title: "#llm"`, so the milestone's `<label>`
+  keeps the `#gt` line instead of standing in for it. A ToC with no declared rank
+  is the editor's apparatus and replaces the line, as before.
+- **Footnotes open `1)`**, by the editor's ruling (`footnote_paren_opener`). The
+  prose's `языка¹)` is marked as the reference.
+- **Margin line numbers become `<lb n>`**, taken out of the line before the
+  hyphen join, which otherwise read `по-` + `5` as one word. Two witnesses: a
+  multiple of five at the line's edge, and the box overhanging the column by
+  `text_rule.number_pad`. A bare number inside the column is prose.
+- **A numbered text opens on its number line where its title does not join.**
+  The book sets each text's number alone (`4.`) above its Chukchi title, on the
+  folio the ToC gives. That is two printed witnesses, so the milestone stands
+  there, and only for an entry the title join left unfound. With it, 129 texts
+  open where 38 did (2026-12-01).
+- **The run is the numbered text.** `edition/runs.json` `chapter_level: 2`
+  (`chapters.level`) derives one run per text, its notes included. A Section of
+  up to 230 pages is no reading unit. In a run, each leaf's `<gap>` floats above
+  the translation (`edition._is_float`) and is no flow element (`tei_html.
+  _NOT_FLOW`), so the Russian joins across the page turn as one paragraph,
+  English to English and source to source.
+- **The attribution follows the translation.** A `«Записано отъ …»` line
+  (`generate.attribution`) is printed at the foot of the Chukchi, above the rule.
+  Where it closes the discarded stream it is held and set after the Russian below
+  it on its leaf, as `<p rend="attribution">`. A run carries it on to where the
+  text ends, before the next heading (`edition._place_attributions`). That covers
+  the 11 of 41 whose Russian runs onto the next leaf. Section II's already follow
+  their text and do not move.
+- **The «Примѣчанія»** are `<note type="commentary">`, each with its opener as
+  `<label>`, by two patterns in `generate.commentary`. The heading is a `<label
+  type="notes">` in a `<p>`. A page file is div-less, and TEI has no mid-body
+  `<head>`. Their heading's folio is checked against the ToC's `notes` folio.
+
+## The English translation
+
+The corpus header declares it: "an annotated digital edition, with a translation
+into English", authored by this edition at `#llm`, licensed with the apparatus,
+in `edition/translations/`. The editor reads neither Russian nor Chukchi, so a
+human Save over it would be a stamp and not a check (`docs/decisions.md`,
+"Russian prose is on English's tier"). **It stays `#llm` for good**, and every
+page, the index and the site's landing page carry the editor's disclaimer
+(2026-12-01): "This translation was done by Claude Opus 5.5 and orchestrated by an
+individual with no working knowledge of Russian or Chukchi. Please consult the
+original scan if anything looks off!" The model's name is filled from the store's
+own `producer` records, never typed (`translation.disclaimer_models`).
+
+**A unit is a block, keyed by its source text.** Each `<p>` and `<note>` of a
+page's TEI with a letter left once its native forms are taken out is one unit,
+filed under the digest of its source text (`translation.source_text`: the block
+without nested notes, labels and comments, whitespace collapsed, NFD). The view
+finds the English by the same digest. A corrected `gt/ocr/` line, once the page
+is regenerated, changes the digest, and the English made from the old words
+stops matching. The block then shows its Russian, marked untranslated, and
+`translation pending` lists it again. **A translation can fail, but it cannot go
+stale in front of a reader.** The cost: a generator change that moves text
+re-translates the blocks it touches.
+
+**Native forms are the one thing the gate reads in the English.** Every form in
+a unit's source (an inventory glyph as notation, or the page reader's `native`
+list) must stand in its English verbatim, a form with a Russian ending after `’`
+by its stem. Respelling one would carry a model's spelling of a Tier-1 form into
+the served edition. A gloss the Russian does not give is the contract's to
+forbid, since no rule can see one.
+
+**Labels are set by rule, from their numbers.** A commentary note's `21 (стр.
+81).` renders as `21 (line 81).`, the notes heading as `Notes to No. 1`, and a
+ToC heading from `title_en`. The printed source sits beside each behind the
+toggle.
+
+**English first, the source on a toggle.** The view sets each translated block's
+English and hides its source as `.src` until the reader asks (`Аа`, stored like
+the reader view). A block with no English is never hidden.
+
+The contract is `.claude/agents/translator.md`, dispatch is
+`.claude/skills/translate-materials/`, and the verbs are `translation units`,
+`pending` and `check`.
+
 ## Waits on the editor
 
 - **The 1900 notation key: found in the 1899 «Образцы», not yet reconciled with

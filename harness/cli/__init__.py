@@ -76,6 +76,7 @@ from . import (
     _site,
     _tei,
     _train,
+    _translation,
     _verbs,
     _views,
     _zones,
@@ -94,7 +95,7 @@ from ._common import (
 
 GROUPS = (_tei, _ocr, _proposal, _zones, _fig, _lexicon, _entity, _annotation,
           _geo, _edition, _site, _find, _corpus, _scans, _views, _train, _agents,
-          _verbs)
+          _translation, _verbs)
 
 
 def build_parser() -> click.Group:

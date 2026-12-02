@@ -1,0 +1,8 @@
+{"ref": "1-016",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "c1a739b8f9a05d0e", "kind": "p", "en": "It remains to be hoped that V. G. Bogoraz will succeed in supplementing and extending his collections and, on his return from his second journey, in completing the work so successfully begun by publishing a dictionary and a grammar. Thus the glory of the first scholarly investigator of the Chukchi language will be forever bound up with his name."},
+  {"src": "d26f1a1a4d6d3665", "kind": "p", "en": "Academician K. Zaleman."},
+  {"src": "f5bc5847e6948f23", "kind": "p", "en": "September 1900."}
+ ]}

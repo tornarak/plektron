@@ -1,5 +1,17 @@
 {
   "_about": "Page-runs of the 1900 «Матеріалы»: spans of scans the edition serves as one document rather than one leaf at a time. The shape is The Chukchee's (its runs.json carries `_shape`; harness/apparatus.py reads both). This book prints one piece of apparatus, the Оглавленіе over four leaves; it has no List of Illustrations, no Authorities Quoted and no alphabet. Chapters are runs too, derived from edition/toc.json and the milestones in the text (harness/chapters.py) rather than declared here.",
+  "chapter_level": 2,
+  "text_runs": [
+    {"id": "foreword", "title_en": "Salemann's foreword",
+     "refs": ["1-015", "1-016"],
+     "_why": "Folios V-VI, which the printed Contents does not list (toc.json's caveat); the page prints no heading, so the run has no printed title."},
+    {"id": "introduction", "toc_id": "front.introduction",
+     "title": "Введеніе", "title_en": "Introduction",
+     "refs": ["1-021", "1-022", "1-023", "1-024", "1-025", "1-026", "1-027", "1-028", "1-029", "1-030", "1-031", "1-032", "1-033", "1-034", "1-035", "1-036", "1-037", "1-038", "1-039", "1-040", "1-041", "1-042", "1-043", "1-044", "1-045", "1-046", "1-047", "1-048", "1-049", "1-050", "1-051", "1-052", "1-053", "1-054", "1-055", "1-056"],
+     "_why": "Folios I-XXXVI (toc.json front.introduction), the Введеніе's 36 leaves from its heading on 1-021 to 1-056, before Section I's title leaf 1-057. Level 0 of the ToC, which opens no milestone, so the run is named here."}
+  ],
+  "_text_runs": "Runs of text no milestone can open (harness/chapters.py `declared`): served as the derived ones are.",
+  "_chapter_level": "The derived runs are the numbered texts (ToC level 2), not the three Sections (level 1): a Section runs to 230 pages, and the unit a reader reads whole is the text, with its notes (harness/chapters.py `level`).",
   "runs": [
     {"id": "contents", "kind": "toc", "title": "Оглавленіе",
      "refs": ["1-017", "1-018", "1-019", "1-020"],

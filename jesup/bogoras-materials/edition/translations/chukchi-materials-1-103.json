@@ -1,0 +1,20 @@
+{"ref": "1-103",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "6a97ca2e5927165e", "kind": "p",
+   "en": "Recorded from the Chukchi Ајӈан̀ва́та in the summer of 1897 in Nizhnekolymsk."},
+  {"src": "b2d611391cf31b14", "kind": "p",
+   "en": "in wild reindeer I want (to go), also where there are birds' eggs,\nperhaps I will find some. Also truly to make a big cellar,\nsince there is none; last year I killed many wild\nreindeer, made an о́ставку, a little cellar, put the meat in there,\nso that it all went rotten. Therefore also into the region of the wild reindeer I very much\nwant, my wintering place; if next year the ground freezes, is covered\nwith snow, only then will I stop, at the freeze-up.",
+   "note": {"class": "doubt", "text": "о́ставку is passed through as printed because the reader listed it as a native form, but it is a Russian word (оставка) with a Russian accusative ending and a stress mark; Bogoras's note on ма́ђны (page 1-104) glosses оставка as a cache. The English line reads oddly with the Russian ending kept."}},
+  {"src": "bbea9429c142214a", "kind": "commentary",
+   "en": "ђэӈэ́ўнд̀уlін literally: “guarded for a wife”. According to Chukchi marriage customs the bridegroom, by way of bride-price, must serve for one year as herdsman with his father-in-law's herd and in general perform all kinds of work at his direction."},
+  {"src": "23cc1ac41ff9e530", "kind": "commentary",
+   "en": "эӈінӄӓ́јкє̆lін, пеlа́нен “childless, he abandoned”. Chukchi marriages are in general not distinguished by durability and are very often dissolved on the initiative of the bridegroom or of the bride's male relatives. Childless marriages are dissolved even after two or three years' duration."},
+  {"src": "41f678fd8cc7e67a", "kind": "commentary",
+   "en": "пэ́нін-ӈэ́wӓн “elder wife” usually has precedence over the wife taken later, тур-ӈэ́wӓн “younger wife”. The younger wife, in relation to the elder, often occupies the position of a slave, especially when there is a great difference in age."},
+  {"src": "1e1d3689013681bc", "kind": "commentary",
+   "en": "Пантеlе́јӄан — the village of Panteleikha near the hill of the same name, 40 versts from Nizhnekolymsk."},
+  {"src": "63e800d11b9c8244", "kind": "commentary",
+   "en": "ъмыlо́ ӈочє́ты ђа́нмыткөlаат ӄа́ат. Relations between the Chukchi and the Russians even some thirty years ago were of a very peculiar character. Despite all the estrangement between the two tribes, the rich reindeer-breeders, at times when the spring famines on the Kolyma River grew acute, were in the literal sense of the word the saviours of the river-dwellers, and killed hundreds of animals for all who asked, for the most trifling payment or with no payment at all. Some part was played here by the wish to receive a medal, although medals were given only to the richest reindeer-breeders, but the chief significance belonged to elementary compassion for the hungry man, even one of another tribe, as is indicated in the story. At the present time, however, this attitude has almost disappeared, and the Chukchi demand a higher and higher payment for every reindeer killed."}
+ ]}

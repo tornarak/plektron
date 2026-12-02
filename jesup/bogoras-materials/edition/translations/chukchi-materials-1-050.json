@@ -1,0 +1,20 @@
+{"ref": "1-050",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "9d29edaf0cf026f6", "kind": "p",
+   "en": "the Chukchi living nearby complained insistently about the destruction of trade relations. But the statement concerning the establishment of tribute as retribution for the death of the Cossacks who perished in the Chukchi-Russian campaigns bears no resemblance whatever to the truth, since until the time of Baron Maydell (1870) the Chukchi gave tribute only in exchange for government gifts of equal and higher value."},
+  {"src": "54344b8615039490", "kind": "p",
+   "en": "No. 148 tells of a clash of the Chukchi with the Lamut, also in a rather confused form. By contrast, the tales of such clashes that I recorded from the Lamut are much more circumstantial and plausible."},
+  {"src": "15c2f522010ef3ac", "kind": "p",
+   "en": "Connected partly with а̂ӄӓlыlэ́ткін пы́ӈыl, and partly with the tales about Кэ́lє, are half-fabulous accounts of various distant tribes, of which Chukchi traders and travellers (кавра́lыт) have had occasion to hear. To these belong Nos. 62 and 166. A part of such accounts, obtained by way of questioning, has not been entered in this collection. Of them the most interesting is the tale about the tobacco trade, which I recorded from the Chukchi Ятиргина on the Rossomashya River¹).",
+   "note": {"class": "doubt", "text": "“Ятиргина” is the informant’s name printed in Russian spelling with the Russian genitive ending (“from Ятиргина”); it is copied whole as printed, so the English carries the ending."}},
+  {"src": "ff6980f6f96c5e41", "kind": "p",
+   "en": "I place it here."},
+  {"src": "f7a82dee53592b81", "kind": "p",
+   "en": "“Beyond the sea, from here on, there is on a distant shore a great forest which has no end. In that forest live invisible people. When they come out to trade, one can see only the foxes and beavers which they carry in their hands, for they themselves are more elusive than a shadow. It seems as if the furs move through the air by themselves. When the traders come to them, they run out to the edge of the forest and shout: “let us trade!” Then the merchants throw a bundle of leaf tobacco as far as they can into the depths of the forest. “O-o, tobacco, tobacco!” a cry rings out in the forest. At the forest edge a noise begins, quarrels. But who is clamouring cannot be seen. Then out of the forest fly beavers, or a bag of arctic foxes. For one bundle they give a full bag of arctic foxes. And there are also lakes there, and on the shore under the trees sit half-people, as if split lengthwise, and when they hear someone’s steps, they stick themselves together in pairs and throw themselves into the water. They too want tobacco. In the ground burrows are dug, and in the burrows live people as small as hares, and they too want tobacco. There are yet others, giants, taller than standing trees; they live in the hills, in mountain caves, and when they cook food, fire comes out of the top of the hill. They too want tobacco. And all the people on that shore crave only tobacco, and for a lump of pipe residue the size of half a thimble are ready",
+   "note": {"class": "doubt", "text": "“отъ сихъ поръ” (“from here on”) can be spatial (“from this point”) or temporal (“from that time to this”); rendered literally, the sense left open."}},
+  {"src": "857528006fffd030", "kind": "footnote",
+   "en": "See Tan, Chukchi Tales, St Petersburg 1900, pp. 285—6. [Tan is the pseudonym of the author of these “Materials”].",
+   "note": {"class": "doubt", "text": "“стр.” is rendered “pp.” (pages), since it cites a printed book rather than a line of this one."}}
+ ]}

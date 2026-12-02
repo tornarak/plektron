@@ -460,7 +460,10 @@ def test_a_ratified_form_arrives_in_place_with_no_language(tmp_path):
     doc, rep = page(tmp_path, "1-021", blocks)
     assert rep["handles"] == 1
     assert '<foreign index="1">kełiˊlın</foreign>' in doc
-    assert "xml:lang" not in doc
+    # The one language on the page is the prose's, from the manifest, on
+    # `<text>`; the validator's gate reads a `<foreign>`'s own attribute, so that
+    # inherited language does not answer it.
+    assert doc.count("xml:lang") == 1 and '<text xml:lang="en">' in doc
 
 
 def test_the_handle_is_what_the_gate_refuses(tmp_path):
@@ -960,7 +963,7 @@ def test_an_alias_coinciding_with_a_handle_is_wrapped_not_dropped(tmp_path):
     assert nfd('<name type="toponym" ref="place:anadyr" resp="#mz">'
                '<foreign index="1">Veᵋñ</foreign></name>') in doc
     assert rep["handles"] == 1
-    assert "xml:lang" not in doc
+    assert doc.count("xml:lang") == 1          # `<text>`'s, the prose's own
 
 
 def test_an_alias_that_contains_a_handle_encloses_it(tmp_path):

@@ -1,5 +1,5 @@
 {% extends "edition/base.html" %}
-{% block title %}{{ run.title }} — {{ work.title }}{% endblock %}
+{% block title %}{{ run.title_en or run.title }} — {{ work.short }}{% endblock %}
 
 {% block btn_extra %}
     <button data-toggle-class='reader' data-toggle-store='edition-reader' title='Reader View'>📕</button>

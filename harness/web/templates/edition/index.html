@@ -1,6 +1,8 @@
 {% extends "edition/base.html" %}
 {% from "edition/_lightbox.html" import lightbox %}
-{% block title %}{{ work.title }}{% endblock %}
+{% import "edition/_translation_note.html" as tr %}
+{% import "edition/_bilingual.html" as bi %}
+{% block title %}{{ work.short }}{% endblock %}
 
 {# The book's outline, in the binding's order — `edition._outline` says how the
    two orders are reconciled and what each row kind is. This is the printed
@@ -19,7 +21,7 @@
   {% if n.folio_url %}<a class='toc-title plain' href='{{ n.folio_url }}'>{%
     else %}<span class='toc-title'>{% endif
     %}{% if n.number %}<span class='toc-num'>{{ n.number }}.</span> {% endif
-    %}{{ n.title }}{% if n.folio_url %}</a>{% else %}</span>{% endif %}
+    %}{{ bi.title(n, lang) }}{% if n.folio_url %}</a>{% else %}</span>{% endif %}
   {% if n.folio_url %}<a class='page-no' href='{{ n.folio_url }}'>{{
     n.page_start }}</a>{% elif n.page_start %}<span
     class='page-no'>{{ n.page_start }}</span>{% endif %}
@@ -58,13 +60,17 @@
    target twice. #}
 {% macro division(n, url) -%}
   <a class='toc-title' href='{{ url }}'>{% if n.number
-    %}<span class='toc-num'>{{ n.number }}.</span> {% endif %}{{ n.title }}</a>
+    %}<span class='toc-num'>{{ n.number }}.</span> {% endif %}{{ bi.title(n, lang) }}</a>
 {%- endmacro %}
 
 {% block main %}
 <div id='primary'>
 <div class='index-head'>
-  <h1>{{ work.title }}</h1>
+  {# The short title heads the page where the header gives one, and the printed
+     title stands under it as the source, behind the reader's toggle. #}
+  {% if work.short != work.title %}<h1 lang='en'>{{ work.short }}</h1>
+  <p class='src printed-title'{% if lang %} lang='{{ lang }}'{% endif %}>{{ work.title }}</p>{%
+  else %}<h1>{{ work.title }}</h1>{% endif %}
   {% if work.author or work.date %}<p>{{ work.author }}{%
     if work.author and work.date %}, {% endif %}{{ work.date }}</p>{% endif %}
   {# The text's one declared picture, the landing's: an editor's choice
@@ -83,6 +89,7 @@ headings, tables and notes may be misplaced, and foreign forms aren't yet
 identified by language. Each chapter gives the number of its pages that have been
 collated.</p>
 {% endif %}
+{{ tr.disclaimer(translators) }}
 {% if refs %}
 <ul class='outline'>
 {% for row in rows %}
@@ -91,7 +98,9 @@ collated.</p>
 {% elif row.kind == 'run' %}
   <li class='ol-run'>
     {% for n in row.nodes %}{{ division(n, row.url) }}{% else
-    %}<a class='toc-title' href='{{ row.url }}'>{{ row.run.title }}</a>{% endfor %}
+    %}<a class='toc-title' href='{{ row.url }}'>{% if row.run.title_en
+      and row.run.title_en != row.run.title %}<span lang='en' title='{{ row.run.title
+      }}'>{{ row.run.title_en }}</span>{% else %}{{ row.run.title }}{% endif %}</a>{% endfor %}
     {% if row.status %}<span class='draft-tag'>{{ row.status }}</span>{% endif %}
     {{ at(row.ref, row.url, row.folio) }}
     {% for n in row.nodes %}{{ sections(n.children) }}{% endfor %}
@@ -125,9 +134,11 @@ collated.</p>
   {# Nothing places it: no run opens it and no served leaf prints its folio. It
      keeps its place in the Contents and says so, rather than being hung on the
      nearest leaf. #}
-  <li class='ol-toc'>
+  {# A division above the run level (`_run_level`) is a heading over the runs
+     that follow it, not a destination, so it is never "not located". #}
+  <li class='ol-toc{{ ' ol-head' if row.nodes and row.nodes[0].heading_only }}'>
     {% for n in row.nodes %}{{ label(n) }}
-    <span class='leaf-tag'>not located</span>
+    {% if not n.heading_only %}<span class='leaf-tag'>not located</span>{% endif %}
     {{ sections(n.children) }}{% endfor %}
   </li>
 {% endif %}

@@ -1,0 +1,19 @@
+{"ref": "1-021",
+ "resp": "#llm",
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "units": [
+  {"src": "564522e5bf6a7815", "kind": "p",
+   "en": "INTRODUCTION."},
+  {"src": "af2ca44370e05940", "kind": "p",
+   "en": "The Yakut ethnographic expedition was organized by the East Siberian Section of the Imperial Russian Geographical Society on funds donated by Inokentii Mikhailovich Sibiryakov. The investigations were carried out in 1894–97 in three districts: Yakutsk, Olekminsk and Kolyma. In the Kolyma district V. Iokhelson and I worked, studying chiefly the most ancient inhabitants of the region; Mr. Iokhelson was occupied with the study of the Yukaghir, and I with that of the Chukchi. More detailed information on the course and results of my work is set out in my preliminary report¹)."},
+  {"src": "58b683e670909196", "kind": "p",
+   "en": "In my study of the Chukchi I devoted my chief attention to the language and folklore."},
+  {"src": "1c6ded5afbb706c2", "kind": "p",
+   "en": "From the very beginning of the work I considered that without knowledge of the language no ethnographic investigations of any seriousness whatever are conceivable. Later on, the conditions of Chukchi–Russian relations showed me that knowledge of the language is the only key to communication with the Chukchi, and obliged me to give the greater half of my time to the study of its lexicology and grammar."},
+  {"src": "299dd829330514db", "kind": "p",
+   "en": "Among the Russian river-dwellers there are a fair number of people more or less acquainted with the Chukchi language, but their knowledge does not go beyond the sphere of uncomplicated trading relations and of what are called on the Kolyma “straight talks”, i.e. short sentences expressing in the simplest form some wish or thought. For greater",
+   "note": {"class": "doubt", "text": "«порѣчане» is rendered 'river-dwellers' (people living along the river); Bogoras uses it of the Russian settlers on the Kolyma. «прямые разговоры» is rendered literally as 'straight talks'; it is a local expression he puts in quotation marks. The unit ends mid-sentence at the page break, as printed."}},
+  {"src": "d0153b92e89c110a", "kind": "footnote",
+   "en": "V. G. Bogoraz, A Brief Report on the Investigation of the Chukchi of the Kolyma Region (with a map of the routes): Izvestiia V. S. O. I. R. G. O. for 1899, vol. XXX, issue 1, pp. 1–51. 8°.",
+   "note": {"class": "doubt", "text": "The journal title «Извѣстія» and its printed abbreviation «В. С. О. И. Р. Г. О.» are romanized, not expanded or translated; the abbreviation evidently stands for the East Siberian Section of the Imperial Russian Geographical Society named in the text, but the page does not expand it."}}
+ ]}
