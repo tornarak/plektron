@@ -1,6 +1,9 @@
 {
   "stem": "chukchi-materials",
   "publish": "drafts",
+  "image": {"file": "edition/images/amnh-2URM1TH46S5Q.jpg",
+            "source": "https://digitalcollections.amnh.org/asset-management/2URM1TH46S5Q",
+            "caption": "Ceremony inside tent, possibly Chukchi, Siberia, 1895. Photograph by Waldemar Bogoras. AMNH Special Collections, Photographic Negative Collection, 5 x 7: 11115."},
   "lang": "ru",
   "dpi": 600,
   "reader": "materials-reader",

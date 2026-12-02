@@ -703,6 +703,14 @@ establishing the intent the flag would. Deliberately not keyed on the *proposal*
 mtime — a proposal is a reading, not an adjudication, and re-authoring one licenses
 no write.
 
+**`intertext.py`** — links from one text of the workspace into another. An entity
+card's `link: text:NAME` says which sibling text is a source's edition (and
+`text:NAME/TOC-ID` which tale in it); `link_citations` makes `p. N` after such a
+source a link to wherever that edition places folio N, through its own
+`apparatus.locate`. Applied in `edition._leaf_doc`, after the memoised render, for
+`figrefs`' reason: where the other text places a folio is its stores' answer.
+`site.upstream` reads the cited text for the same reason.
+
 **`figrefs.py`** — the cross-references the prose sets at its own pictures:
 `(Plate XXVII, Fig. 3)`, `Fig. 87 represents a knife`. `scan` reads a string and
 reports what the page prints; `resolve` takes those spans plus `figures.by_number`

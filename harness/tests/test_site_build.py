@@ -403,6 +403,39 @@ def test_a_declared_image_stands_on_the_landing_page_and_links_to_its_text(repo,
     assert "index-cover" not in (tmp_path / "out" / TWO / "index.html").read_text("utf-8")
 
 
+def test_a_whole_leaf_can_stand_for_a_text_with_no_pictures(repo, tmp_path):
+    """The 1900 *Materials* has no figures; its printed wrapper stands for it."""
+    from PIL import Image
+    p = repo / ONE / layout.PROJECT_JSON
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    rec["image"] = {"leaf": "1-021", "caption": "The wrapper."}
+    p.write_text(json.dumps(rec), encoding="utf-8")
+    layout._project.cache_clear()
+    scans = repo / ONE / "scans"
+    scans.mkdir(exist_ok=True)
+    Image.new("L", (800, 1200), 200).save(scans / "one-1-021.png")
+    build_site(repo, tmp_path / "out", jobs=1)
+    html = (tmp_path / "out" / "index.html").read_text(encoding="utf-8")
+    assert f'src="/{ONE}/cover-640.jpg"' in html and 'alt="The wrapper."' in html
+    assert (tmp_path / "out" / ONE / "cover-1200.jpg").is_file()
+
+
+def test_a_picture_from_outside_the_book_is_kept_in_its_tree(repo, tmp_path):
+    """A `file` with the `source` it came from: the 1900 *Materials*' AMNH photograph."""
+    from PIL import Image
+    p = repo / ONE / layout.PROJECT_JSON
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    rec["image"] = {"file": "edition/cover.jpg", "source": "https://example.org/a",
+                    "caption": "A photograph."}
+    p.write_text(json.dumps(rec), encoding="utf-8")
+    layout._project.cache_clear()
+    (repo / ONE / "edition").mkdir(exist_ok=True)
+    Image.new("RGB", (900, 600), (120, 100, 80)).save(repo / ONE / "edition" / "cover.jpg")
+    build_site(repo, tmp_path / "out", jobs=1)
+    html = (tmp_path / "out" / "index.html").read_text(encoding="utf-8")
+    assert f'src="/{ONE}/cover-640.jpg"' in html and 'alt="A photograph."' in html
+
+
 def test_a_cover_comes_down_with_its_declaration(repo, tmp_path):
     _declare_image(repo / ONE, "one")
     build_site(repo, tmp_path / "out", jobs=1)
@@ -423,7 +456,11 @@ def test_a_declared_image_with_no_crop_refuses_before_anything_builds(repo, tmp_
     assert not (tmp_path / "out" / ONE).exists()
 
 
-@pytest.mark.parametrize("image", ["1-021/001", {"fig": "1-021/001"}, {"fig": "21", "caption": "x"}])
+@pytest.mark.parametrize("image", ["1-021/001", {"fig": "1-021/001"}, {"fig": "21", "caption": "x"},
+                                   {"leaf": "21", "caption": "x"},
+                                   {"fig": "1-021/001", "leaf": "1-021", "caption": "x"},
+                                   {"file": "edition/cover.jpg", "caption": "x"},
+                                   {"file": "../cover.jpg", "source": "s", "caption": "x"}])
 def test_a_malformed_image_is_a_manifest_error(repo, image):
     p = repo / ONE / layout.PROJECT_JSON
     rec = json.loads(p.read_text(encoding="utf-8"))

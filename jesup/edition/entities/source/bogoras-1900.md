@@ -2,6 +2,7 @@
 
 - status: ratified chukchi
 - authority: bogoras1900
+- link: text:bogoras-materials
 
 ## aliases
 

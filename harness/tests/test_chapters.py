@@ -193,6 +193,23 @@ def test_the_contents_links_a_heading_into_its_chapter(tmp_path, client):
     assert "href='/edition/chapter/i/one#i-one'" in body
 
 
+def test_a_run_with_a_declared_picture_is_headed_by_it(tmp_path, client):
+    """`chapter_images.json`'s picture stands for a run in its link preview and
+    heads it as its hero; a run that declares none shows none."""
+    _toc(tmp_path, "chI", "chII")
+    page(tmp_path, "1-003", _opens("chI"))
+    page(tmp_path, "1-004", _opens("chII"))
+    tmp_path.joinpath("edition", "chapter_images.json").write_text(json.dumps({"images": {
+        "chI": {"file": "edition/one.jpg", "source": "s", "caption": "A tale's picture."}}}),
+        encoding="utf-8")
+    c = client()
+    one = c.get("/edition/chapter/i/chapter-i").text
+    assert "run-picture" in one and "<figcaption>A tale&#39;s picture." in one
+    assert "/cover/chi-640.jpg" in one
+    two = c.get("/edition/chapter/ii/chapter-ii").text
+    assert "run-picture" not in two
+
+
 def test_a_leaf_redirects_into_its_chapter(tmp_path, client):
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI"))

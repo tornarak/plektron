@@ -440,7 +440,11 @@ row cannot be answered by writing a number in a file.
 - **`link:`** holds an *identifier*, never a URL — `wikipedia:Chukchi_people`,
   not the address. `edition_ui.LINK_KINDS` maps the prefix to the address and to
   the site's mark, so a site that moves its paths costs one line there rather
-  than an edit to every record. Repeatable.
+  than an edit to every record. Repeatable. One kind is internal: `text:NAME`
+  names a sibling text of the workspace as this source's edition
+  (`source:bogoras-1900` → `text:bogoras-materials`), and `text:NAME/TOC-ID` a
+  tale in it, by that text's ToC id. Each is the editor's word, two witnesses
+  behind each tale (`docs/multitext.md`, "Citations between texts").
 - **`image:`** is an editor's choice of picture: `commons:<file title>` — the
   title, no `File:`, never a URL — or `none`. It overrides the picture the entry
   would otherwise take from its item's Wikidata P18, and `none` refuses one.

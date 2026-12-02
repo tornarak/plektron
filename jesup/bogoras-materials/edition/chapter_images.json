@@ -1,0 +1,12 @@
+{
+  "what": "The picture that heads a numbered text's run and stands for it in a link preview, keyed by ToC id. The 1900 Materials prints no pictures, so each is a `file` from outside the book, kept under edition/images/, with the `source` it was taken from; `caption` is the repository's own title and credit.",
+  "why": "An editor's choice, as project.json's `image` is, so it is declared and nothing infers one. A text with no entry takes the book's image in its link preview and shows none at its head (the editor, 2026-12-01).",
+  "images": {
+    "n134": {
+      "file": "edition/images/amnh-2URM1TH08N4G.jpg",
+      "source": "https://digitalcollections.amnh.org/asset-management/2URM1TH08N4G",
+      "turn": 0,
+      "caption": "Man in armor with spear, Siberia, 1901. Photograph by Waldemar Bogoras. AMNH Special Collections, Photographic Negative Collection, 4 x 5: 2391."
+    }
+  }
+}
