@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Layout>
+    <Page ID="corr_page_1-363" PHYSICAL_IMG_NR="1" WIDTH="4720" HEIGHT="7024">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4720" HEIGHT="7024">
+        <TextBlock ID="corr_1-363-5687_block" HPOS="535" VPOS="5687" WIDTH="249" HEIGHT="49">
+          <Shape>
+            <Polygon POINTS="535 5687 784 5687 784 5736 535 5736"/>
+          </Shape>
+          <TextLine ID="corr_1-363-5687" BASELINE="535 5736 784 5736" HPOS="535" VPOS="5687" WIDTH="249" HEIGHT="49">
+            <Shape>
+              <Polygon POINTS="535 5687 784 5687 784 5736 535 5736"/>
+            </Shape>
+            <String CONTENT="" HPOS="535" VPOS="5687" WIDTH="249" HEIGHT="49"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

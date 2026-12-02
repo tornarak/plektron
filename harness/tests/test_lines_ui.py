@@ -251,6 +251,17 @@ def test_every_bound_action_has_a_row_and_a_handler(root):
         assert name in dispatched, f"{name} is listed but nothing dispatches it"
 
 
+def test_every_required_action_is_named_so_the_panel_draws_it():
+    """The other direction. The panel draws a row only for a named action, so a
+    bound one without a name was a key with no row: `c` (cover_band) was bound
+    and dispatched, and its row never appeared — the editor, asked to use it on
+    `1-361`, found nothing in the sidebar, and the band it settled was the first
+    one on the page rather than the one meant."""
+    from harness.lines_config import REQUIRED_ACTIONS
+    from harness.lines_ui import ACTION_NAMES
+    assert set(REQUIRED_ACTIONS) <= set(ACTION_NAMES)
+
+
 def test_the_script_and_styles_are_linked_not_inlined(root):
     """The whole point of the port for this editor: it is navigated page-to-page
     with the arrow keys, and 19 KB of JS plus three stylesheets were re-sent on

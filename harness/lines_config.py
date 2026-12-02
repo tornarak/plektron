@@ -20,7 +20,7 @@ CONFIG = "config/lines.json"
 # whatever the file happens to list, because a renamed layer would otherwise
 # vanish from the page in silence — the drawing code asks for these by name.
 REQUIRED_LAYERS = (
-    "zone", "line", "line_pick", "band", "band_no_zone", "correction",
+    "zone", "line", "line_pick", "band", "band_next", "band_no_zone", "correction",
     "correction_selected", "drag", "ruling_line", "ruling_covered",
     "ruling_zone")
 
