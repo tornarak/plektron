@@ -202,6 +202,7 @@ def save_payload(payload: dict, root: Path, store: str) -> dict:
 # human rebinding a key should not have to restate its name in English.
 ACTION_NAMES = {
     "rule_band": "rule a band not type",
+    "cover_band": "rule a band covered by a line",
     "withdraw_ruling": "withdraw a ruling",
     "delete": "delete selected",
     "zoom_in": "zoom in",

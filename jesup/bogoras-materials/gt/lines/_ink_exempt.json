@@ -1,3 +1,73 @@
 {
- "_about": "Bands of ink **inside a zone** that a human has ruled are not a dropped line. Two dispositions: without `covered_by` the ruling says the ink is not type — a printed rule, a footnote separator, a smudge the zoning covers. With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose box strangled it; a clipped folio is the standing case. Each carries the reason it was ruled so, and each is scoped to its own band: exempting a whole page would hide the next dropped line on it. A matched band still reports, flagged `exempted` and carrying its note. This is the *line* layer; ink outside every zone is the zoning's question and lives in gt/zones/_ink_exempt.json. Keyed PP-NNN."
+ "_about": "Bands of ink **inside a zone** that a human has ruled are not a dropped line. Two dispositions: without `covered_by` the ruling says the ink is not type — a printed rule, a footnote separator, a smudge the zoning covers. With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose box strangled it; a clipped folio is the standing case. Each carries the reason it was ruled so, and each is scoped to its own band: exempting a whole page would hide the next dropped line on it. A matched band still reports, flagged `exempted` and carrying its note. This is the *line* layer; ink outside every zone is the zoning's question and lives in gt/zones/_ink_exempt.json. Keyed PP-NNN.",
+ "1-361": [
+  {
+   "y0": 3051,
+   "y1": 3149,
+   "note": "continuation",
+   "covered_by": 20
+  }
+ ],
+ "1-363": [
+  {
+   "y0": 4318,
+   "y1": 4346,
+   "note": "speck"
+  },
+  {
+   "y0": 5147,
+   "y1": 5225,
+   "note": "continuation",
+   "covered_by": 36
+  },
+  {
+   "y0": 5252,
+   "y1": 5329,
+   "note": "prelude",
+   "covered_by": 37
+  },
+  {
+   "y0": 5355,
+   "y1": 5435,
+   "note": "continuation",
+   "covered_by": 38
+  },
+  {
+   "y0": 5567,
+   "y1": 5652,
+   "note": "continuation",
+   "covered_by": 40
+  }
+ ],
+ "1-387": [
+  {
+   "y0": 4202,
+   "y1": 4235,
+   "note": "edge mark"
+  },
+  {
+   "y0": 5418,
+   "y1": 5482,
+   "note": "continuation",
+   "covered_by": 39
+  },
+  {
+   "y0": 5515,
+   "y1": 5550,
+   "note": "continuation",
+   "covered_by": 40
+  },
+  {
+   "y0": 5621,
+   "y1": 5676,
+   "note": "continuation",
+   "covered_by": 41
+  },
+  {
+   "y0": 5732,
+   "y1": 5803,
+   "note": "continuation",
+   "covered_by": 42
+  }
+ ]
 }

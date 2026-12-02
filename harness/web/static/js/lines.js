@@ -111,14 +111,20 @@ function draw() {
       : band_(e.y0, e.y1, 'ruling_covered',
               'keyed in line ' + e.covered_by + ': ' + e.note));
   });
+  // **The band `r` and `c` act on is drawn as such.** Both take the first live
+  // band, not one the human points at, and nothing showed which that was: on
+  // `1-361` the editor pressed `c` meaning the band beside a line, and the
+  // ruling settled the scan-edge strip at the foot of the leaf, the only band
+  // then live. While a pick is armed it is the armed band that is marked.
+  const next = covering !== null ? S.bands.find(b => b.vpos === covering)
+                                 : first_undecided();
   for (const b of S.bands) {
-    if (b.exempted) continue;
-    if (ruled(b)) continue;
-    if (corr.some(c => c.y0 < b.vpos + b.height && b.vpos < c.y1)) continue;
+    if (!undecided(b)) continue;
     const box = {x0: b.hpos, y0: b.vpos, x1: b.hpos + b.width,
                  y1: b.vpos + b.height};
-    s += rect(box, b.zone ? 'band' : 'band_no_zone',
-              b.zone || 'in no zone — a gap in the zoning, not a line',
+    s += rect(box, b === next ? 'band_next' : (b.zone ? 'band' : 'band_no_zone'),
+              (b === next ? 'next — r and c act on this band. ' : '')
+              + (b.zone || 'in no zone — a gap in the zoning, not a line'),
               `data-v="${b.vpos}"`);
   }
   corr.forEach((c, i) => {
@@ -130,7 +136,7 @@ function draw() {
   if (drag) s += rect(drag, 'drag');
   ov.innerHTML = s;
   $('#nc').textContent = corr.length;
-  $('#nb').textContent = S.bands.filter(b => !b.exempted && !ruled(b)).length;
+  $('#nb').textContent = S.bands.filter(undecided).length;
   $('#nx').textContent = exempt.length;
   $('#dirty').style.visibility = dirty ? 'visible' : 'hidden';
   drawRulings();
@@ -363,8 +369,16 @@ const ACT = Object.fromEntries(
   Object.entries(CFG.actions).filter(([k, v]) => !k.startsWith('_') && v)
         .map(([name, key]) => [key, name]));
 
+// One test for "still to decide", shared by the drawing, the count and the keys:
+// the keys used to skip only rulings, so a band under a box drawn this session
+// was hidden on the page and still the one `c` would settle.
+function undecided(b) {
+  return !b.exempted && !ruled(b)
+    && !corr.some(c => c.y0 < b.vpos + b.height && b.vpos < c.y1);
+}
+
 function first_undecided() {
-  return S.bands.filter(x => !x.exempted && !ruled(x))[0];
+  return S.bands.filter(undecided)[0];
 }
 
 const DO = {

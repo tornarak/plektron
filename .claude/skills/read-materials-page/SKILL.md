@@ -74,7 +74,9 @@ the last look a Russian line gets. Per page:
   `ocr edit`; then `proposal shift REF FIRST LAST --into N --move down|up` moves
   the block's entries, and `proposal set` gives the vacated box `artifact` and
   why. `1-432`, `1-342`; a sweep on 2026-12-01 found `1-361` and `1-423` (body)
-  and `1-363` and `1-387` (footnotes) among the unread pages.
+  and `1-363` (footnotes) among the unread pages. Draw the page first: a block
+  only *half* a line high (`1-387`'s footnotes) has every box on its own line,
+  needs no shift, and its bands are ruled covered by the box beside them.
 
 Then the editor reviews the batch **in two passes, doubts first** (the editor,
 2026-11-21):
