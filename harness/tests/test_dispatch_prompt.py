@@ -308,6 +308,21 @@ def test_claim_renders_that_page_and_no_other(tmp_path):
     assert "3-064" not in first["page_block"]
 
 
+def test_the_claimed_page_names_its_root_absolutely(tmp_path):
+    """A reader's shell starts in the dispatcher's directory, so a relative root
+    in the page block is only right from the repo root (1-396–420: 25 misses)."""
+    _queued(tmp_path, "3-063")
+    assert f"--root {tmp_path.resolve()}" in claim(tmp_path)["page_block"]
+
+
+def test_queue_warns_when_not_run_from_the_repo_root(tmp_path, capsys, monkeypatch):
+    from harness import cli
+    make_page(tmp_path, "3-063")
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(["ocr", "queue", "3-063", "--root", str(tmp_path)]) == 0
+    assert "not the repo root" in capsys.readouterr().err
+
+
 def test_the_note_reaches_the_page_block_through_the_queue(tmp_path):
     _queued(tmp_path, "3-063", note="Sparse page; watch the gaps.")
     assert "does not exist. Sparse page; watch the gaps." in claim(tmp_path)["page_block"]

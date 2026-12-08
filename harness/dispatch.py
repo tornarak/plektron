@@ -783,9 +783,14 @@ def claim_one(root: Path = Path("."),
 
 
 def _project_line(root: Path) -> str:
-    """Which text a claimed page is in. An agent's shell starts at the repo root, so
-    the cwd cannot say, and the template's commands are the text's own."""
-    at = Path(os.path.relpath(Path(root).resolve(), repo_root()))
+    """Which text a claimed page is in, as an **absolute** path.
+
+    An agent's shell starts in its dispatcher's working directory, not at the
+    repo root: a batch of 25 sent from inside `jesup/bogoras-materials` found the
+    relative `--root jesup/bogoras-materials` resolving one level too deep, and
+    every reader spent its first calls finding that only the absolute path
+    worked. The absolute path holds from wherever the shell starts."""
+    at = Path(root).resolve()
     return (f"Project: `{at}`. Add `--root {at}` to every `harness` command below, "
             "and read every store path as relative to it.\n\n")
 
