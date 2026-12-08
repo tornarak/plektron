@@ -537,11 +537,12 @@ into English", authored by this edition at `#llm`, licensed with the apparatus,
 in `edition/translations/`. The editor reads neither Russian nor Chukchi, so a
 human Save over it would be a stamp and not a check (`docs/decisions.md`,
 "Russian prose is on English's tier"). **It stays `#llm` for good**, and every
-page, the index and the site's landing page carry the editor's disclaimer
-(2026-12-01): "This translation was done by Claude Opus 5.5 and orchestrated by an
-individual with no working knowledge of Russian or Chukchi. Please consult the
-original scan if anything looks off!" The model's name is filled from the store's
-own `producer` records, never typed (`translation.disclaimer_models`).
+page and run that sets English, and the text's index, carry the editor's
+disclaimer (2026-12-01): "This translation was done by Claude Opus 5.5 and
+orchestrated by an individual with no working knowledge of Russian or Chukchi.
+Please consult the original scan if anything looks off!" The model's name is
+filled from the store's own `producer` records, never typed
+(`translation.disclaimer_models`).
 
 **A unit is a block, keyed by its source text.** Each `<p>` and `<note>` of a
 page's TEI with a letter left once its native forms are taken out is one unit,
