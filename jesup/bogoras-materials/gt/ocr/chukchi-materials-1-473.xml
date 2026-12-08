@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>chukchi-materials-1-473.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_harness-ocr-import">
+      <processingStepDescription>text layer of the source PDF, harness ocr import</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: model; step: harness ocr import; label: text layer of the source PDF; version: pymupdf 1.28.2; model: pdfs/bogoras-1900-chukchee-materials.pdf; sha256: a8e4f046eb19336b0fe1e72b3215701a76da30de62a68481646223855374e32d; in.engine: the OCR that made the text layer; in.copy: master; in.pdf_page: 473; in.text_layer_producer: Google Books PDF Converter (rel 3 12/12/14); in.row_overlap: 0.5; in.align: drift 4.3 px at y=0, -3.28 px per 1000 px, 15 rows, median residual 1.5 px, less a 25 px baseline drop; in.folds: Ä&gt;Ӓ Ď&gt;Ð ä&gt;ӓ ď&gt;ð Қ&gt;Ӄ қ&gt;ӄ Ң&gt;Ӈ ң&gt;ӈ Ӏ&gt;l ӏ&gt;l Ә&gt;Э ә&gt;э</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Layout>
+    <Page WIDTH="4672" HEIGHT="6944" PHYSICAL_IMG_NR="0" ID="page_0">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4672" HEIGHT="6944">
+        <TextBlock ID="text_1-473" HPOS="570" VPOS="591" WIDTH="3008" HEIGHT="5219">
+          <TextLine ID="mz_1-473_l1" HPOS="570" VPOS="591" WIDTH="2993" HEIGHT="118" BASELINE="570 685 3563 685">
+            <Shape>
+              <Polygon POINTS="570 591 3563 591 3563 709 570 709"/>
+            </Shape>
+            <String CONTENT="III,168. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 417" HPOS="570" VPOS="591" WIDTH="2993" HEIGHT="118"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l2" HPOS="578" VPOS="796" WIDTH="2982" HEIGHT="106" BASELINE="578 901 3560 901">
+            <Shape>
+              <Polygon POINTS="578 796 3560 796 3560 902 578 902"/>
+            </Shape>
+            <String CONTENT="которое время не стало у жителей рыбы, не стало у Кветчо́уна корму для" HPOS="578" VPOS="796" WIDTH="2982" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l3" HPOS="580" VPOS="919" WIDTH="2978" HEIGHT="103" BASELINE="580 1022 3558 1022">
+            <Shape>
+              <Polygon POINTS="580 919 3558 919 3558 1022 580 1022"/>
+            </Shape>
+            <String CONTENT="собакъ. «Если вы не можете кормить собакъ», сказалъ Кветчо́унъ жите-" HPOS="580" VPOS="919" WIDTH="2978" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l4" HPOS="580" VPOS="1028" WIDTH="2982" HEIGHT="123" BASELINE="580 1150 3562 1150">
+            <Shape>
+              <Polygon POINTS="580 1028 3562 1028 3562 1151 580 1151"/>
+            </Shape>
+            <String CONTENT="лямъ, «я васъ самихъ запрягу въ нарту!» И запрягъ въ свою нарту двѣ-" HPOS="580" VPOS="1028" WIDTH="2982" HEIGHT="123"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l5" HPOS="581" VPOS="1169" WIDTH="2978" HEIGHT="99" BASELINE="581 1267 3559 1267">
+            <Shape>
+              <Polygon POINTS="581 1169 3559 1169 3559 1268 581 1268"/>
+            </Shape>
+            <String CONTENT="надцать человѣкъ и поѣхалъ быстрѣе, чѣмъ на собакахъ и оставилъ всѣхъ" HPOS="581" VPOS="1169" WIDTH="2978" HEIGHT="99"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l6" HPOS="580" VPOS="1302" WIDTH="2982" HEIGHT="99" BASELINE="580 1400 3562 1400">
+            <Shape>
+              <Polygon POINTS="580 1302 3562 1302 3562 1401 580 1401"/>
+            </Shape>
+            <String CONTENT="товарищей позади и пріѣхалъ въ Пидлинъ. Когда доѣхалъ до Пидлина, всѣ" HPOS="580" VPOS="1302" WIDTH="2982" HEIGHT="99"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l7" HPOS="579" VPOS="1420" WIDTH="2987" HEIGHT="100" BASELINE="579 1520 3566 1520">
+            <Shape>
+              <Polygon POINTS="579 1420 3566 1420 3566 1520 579 1520"/>
+            </Shape>
+            <String CONTENT="двѣнадцать человѣкъ упали и умерли. Старшина Пидлина Иликляръ сталъ" HPOS="579" VPOS="1420" WIDTH="2987" HEIGHT="100"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l8" HPOS="575" VPOS="1540" WIDTH="2989" HEIGHT="105" BASELINE="575 1644 3564 1644">
+            <Shape>
+              <Polygon POINTS="575 1540 3564 1540 3564 1645 575 1645"/>
+            </Shape>
+            <String CONTENT="Кветчо́уну выговаривать: «Зачѣмъ ты у всѣхъ жителей отнялъ ѣду и за-" HPOS="575" VPOS="1540" WIDTH="2989" HEIGHT="105"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l9" HPOS="580" VPOS="1666" WIDTH="2988" HEIGHT="100" BASELINE="580 1765 3568 1765">
+            <Shape>
+              <Polygon POINTS="580 1666 3568 1666 3568 1766 580 1766"/>
+            </Shape>
+            <String CONTENT="чѣмъ ты ѣздишь на людяхъ? Развѣ они собаки?» Но Кветчо́унъ схватилъ" HPOS="580" VPOS="1666" WIDTH="2988" HEIGHT="100"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l10" HPOS="583" VPOS="1780" WIDTH="2984" HEIGHT="114" BASELINE="583 1894 3567 1894">
+            <Shape>
+              <Polygon POINTS="583 1780 3567 1780 3567 1894 583 1894"/>
+            </Shape>
+            <String CONTENT="его за членъ вмѣсто отвѣта. И убѣжалъ Кветчо́унъ изъ Пидлина и бѣжалъ" HPOS="583" VPOS="1780" WIDTH="2984" HEIGHT="114"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l11" HPOS="583" VPOS="1921" WIDTH="2986" HEIGHT="96" BASELINE="583 2016 3569 2016">
+            <Shape>
+              <Polygon POINTS="583 1921 3569 1921 3569 2017 583 2017"/>
+            </Shape>
+            <String CONTENT="цѣлый день и усталъ и остановился ночевать на морскомъ берегу въ пу-" HPOS="583" VPOS="1921" WIDTH="2986" HEIGHT="96"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l12" HPOS="590" VPOS="2049" WIDTH="2980" HEIGHT="94" BASELINE="590 2142 3570 2142">
+            <Shape>
+              <Polygon POINTS="590 2049 3570 2049 3570 2143 590 2143"/>
+            </Shape>
+            <String CONTENT="стынѣ. Иликляръ сильно разгнѣвался и снарядился въ погоню и вечеромъ" HPOS="590" VPOS="2049" WIDTH="2980" HEIGHT="94"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l13" HPOS="585" VPOS="2168" WIDTH="2985" HEIGHT="99" BASELINE="585 2266 3570 2266">
+            <Shape>
+              <Polygon POINTS="585 2168 3570 2168 3570 2267 585 2267"/>
+            </Shape>
+            <String CONTENT="догналъ Кветчо́уна на поглегѣ со многими людьми изъ Пидлина и изъ Ко-" HPOS="585" VPOS="2168" WIDTH="2985" HEIGHT="99"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l14" HPOS="586" VPOS="2274" WIDTH="2992" HEIGHT="114" BASELINE="586 2388 3578 2388">
+            <Shape>
+              <Polygon POINTS="586 2274 3578 2274 3578 2388 586 2388"/>
+            </Shape>
+            <String CONTENT="тэна. И ударилъ Иликляръ Кветчо́уна по спинѣ тѣмъ самымъ за" HPOS="586" VPOS="2274" WIDTH="2992" HEIGHT="114"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l15" HPOS="588" VPOS="2414" WIDTH="2982" HEIGHT="101" BASELINE="588 2514 3570 2514">
+            <Shape>
+              <Polygon POINTS="588 2414 3570 2414 3570 2515 588 2515"/>
+            </Shape>
+            <String CONTENT="который онъ схватилъ и переломилъ ему спину. Такъ Кветчо́унъ окончилъ" HPOS="588" VPOS="2414" WIDTH="2982" HEIGHT="101"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l16" HPOS="585" VPOS="2544" WIDTH="2988" HEIGHT="99" BASELINE="585 2643 3573 2643">
+            <Shape>
+              <Polygon POINTS="585 2544 3573 2544 3573 2643 585 2643"/>
+            </Shape>
+            <String CONTENT="жизнь, а дѣти и братья тѣхъ людей, которыхъ онъ загналъ на смерть," HPOS="585" VPOS="2544" WIDTH="2988" HEIGHT="99"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l17" HPOS="590" VPOS="2666" WIDTH="1229" HEIGHT="95" BASELINE="590 2760 1819 2760">
+            <Shape>
+              <Polygon POINTS="590 2666 1819 2666 1819 2761 590 2761"/>
+            </Shape>
+            <String CONTENT="стояли, смотрѣли и радовались." HPOS="590" VPOS="2666" WIDTH="1229" HEIGHT="95"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l18" HPOS="795" VPOS="2819" WIDTH="1579" HEIGHT="99" BASELINE="795 2917 2374 2917">
+            <Shape>
+              <Polygon POINTS="795 2819 2374 2819 2374 2918 795 2918"/>
+            </Shape>
+            <String CONTENT="Разсказано чукчей Кіа́łын на р. Каменной." HPOS="795" VPOS="2819" WIDTH="1579" HEIGHT="99"/>
+          </TextLine>
+          <TextLine ID="mz_1-473_l19" HPOS="3304" VPOS="5742" WIDTH="91" HEIGHT="68" BASELINE="3304 5809 3395 5809">
+            <Shape>
+              <Polygon POINTS="3304 5742 3395 5742 3395 5810 3304 5810"/>
+            </Shape>
+            <String CONTENT="53" HPOS="3304" VPOS="5742" WIDTH="91" HEIGHT="68"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,252 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>chukchi-materials-1-454.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_harness-ocr-import">
+      <processingStepDescription>text layer of the source PDF, harness ocr import</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: model; step: harness ocr import; label: text layer of the source PDF; version: pymupdf 1.28.2; model: pdfs/bogoras-1900-chukchee-materials.pdf; sha256: a8e4f046eb19336b0fe1e72b3215701a76da30de62a68481646223855374e32d; in.engine: the OCR that made the text layer; in.copy: master; in.pdf_page: 454; in.text_layer_producer: Google Books PDF Converter (rel 3 12/12/14); in.row_overlap: 0.5; in.align: drift 9.2 px at y=0, -7.28 px per 1000 px, 36 rows, median residual 1.6 px, less a 25 px baseline drop; in.folds: Ä&gt;Ӓ Ď&gt;Ð ä&gt;ӓ ď&gt;ð Қ&gt;Ӄ қ&gt;ӄ Ң&gt;Ӈ ң&gt;ӈ Ӏ&gt;l ӏ&gt;l Ә&gt;Э ә&gt;э</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Layout>
+    <Page WIDTH="4768" HEIGHT="6976" PHYSICAL_IMG_NR="0" ID="page_0">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4768" HEIGHT="6976">
+        <TextBlock ID="text_1-454" HPOS="1181" VPOS="550" WIDTH="3001" HEIGHT="5230">
+          <TextLine ID="mz_1-454_l1" HPOS="1190" VPOS="550" WIDTH="2982" HEIGHT="121" BASELINE="1190 666 4172 666">
+            <Shape>
+              <Polygon POINTS="1190 550 4172 550 4172 671 1190 671"/>
+            </Shape>
+            <String CONTENT="398 Г. БОГОРАЗЪ, III,155." HPOS="1190" VPOS="550" WIDTH="2982" HEIGHT="121"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l2" HPOS="2349" VPOS="605" WIDTH="55" HEIGHT="61" BASELINE="2349 666 2404 666">
+            <Shape>
+              <Polygon POINTS="2349 605 2404 605 2404 666 2349 666"/>
+            </Shape>
+            <String CONTENT="В." HPOS="2349" VPOS="605" WIDTH="55" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l3" HPOS="2588" VPOS="1125" WIDTH="176" HEIGHT="98" BASELINE="2588 1222 2764 1222">
+            <Shape>
+              <Polygon POINTS="2588 1125 2764 1125 2764 1223 2588 1223"/>
+            </Shape>
+            <String CONTENT="155." HPOS="2588" VPOS="1125" WIDTH="176" HEIGHT="98"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l4" HPOS="1395" VPOS="1323" WIDTH="2577" HEIGHT="113" BASELINE="1395 1435 3972 1435">
+            <Shape>
+              <Polygon POINTS="1395 1323 3972 1323 3972 1436 1395 1436"/>
+            </Shape>
+            <String CONTENT="О Кэ́lє, сосватавшемъ женщину (варіантъ предыдущей.)" HPOS="1395" VPOS="1323" WIDTH="2577" HEIGHT="113"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l5" HPOS="1405" VPOS="1526" WIDTH="2777" HEIGHT="104" BASELINE="1405 1629 4182 1629">
+            <Shape>
+              <Polygon POINTS="1405 1526 4182 1526 4182 1630 1405 1630"/>
+            </Shape>
+            <String CONTENT="Была старушка, у ней была дочь. Приходятъ люди свататься, она" HPOS="1405" VPOS="1526" WIDTH="2777" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l6" HPOS="1194" VPOS="1653" WIDTH="2983" HEIGHT="101" BASELINE="1194 1754 4177 1754">
+            <Shape>
+              <Polygon POINTS="1194 1653 4177 1653 4177 1754 1194 1754"/>
+            </Shape>
+            <String CONTENT="всѣмъ отказываетъ; парни приходятъ свататься, она ихъ гонитъ прочь." HPOS="1194" VPOS="1653" WIDTH="2983" HEIGHT="101"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l7" HPOS="1194" VPOS="1776" WIDTH="2984" HEIGHT="107" BASELINE="1194 1882 4178 1882">
+            <Shape>
+              <Polygon POINTS="1194 1776 4178 1776 4178 1883 1194 1883"/>
+            </Shape>
+            <String CONTENT="«Ну», говоритъ мать, «людямъ ты отказываешь! Должно-быть хочешь ты" HPOS="1194" VPOS="1776" WIDTH="2984" HEIGHT="107"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l8" HPOS="1190" VPOS="1893" WIDTH="2980" HEIGHT="115" BASELINE="1190 2008 4170 2008">
+            <Shape>
+              <Polygon POINTS="1190 1893 4170 1893 4170 2008 1190 2008"/>
+            </Shape>
+            <String CONTENT="за Кэ́lє замужъ выйти?» И дѣйствительно Кэ́lє пришелъ въ ту-же ночь." HPOS="1190" VPOS="1893" WIDTH="2980" HEIGHT="115"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l9" HPOS="1193" VPOS="1988" WIDTH="2985" HEIGHT="144" BASELINE="1193 2131 4178 2131">
+            <Shape>
+              <Polygon POINTS="1193 1988 4178 1988 4178 2132 1193 2132"/>
+            </Shape>
+            <String CONTENT="«Ты кто?» спрашиваютъ его изъ полога. «Я, я самъ!» — «Ну, войди!»" HPOS="1193" VPOS="1988" WIDTH="2985" HEIGHT="144"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l10" HPOS="1193" VPOS="2160" WIDTH="2982" HEIGHT="102" BASELINE="1193 2262 4175 2262">
+            <Shape>
+              <Polygon POINTS="1193 2160 4175 2160 4175 2262 1193 2262"/>
+            </Shape>
+            <String CONTENT="Вошелъ онъ въ дверь и прошелъ сквозь заднюю стѣну, насквозь прошелъ" HPOS="1193" VPOS="2160" WIDTH="2982" HEIGHT="102"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l11" HPOS="1192" VPOS="2278" WIDTH="2976" HEIGHT="108" BASELINE="1192 2386 4168 2386">
+            <Shape>
+              <Polygon POINTS="1192 2278 4168 2278 4168 2386 1192 2386"/>
+            </Shape>
+            <String CONTENT="сквозь жилище и ушелъ далеко въ лѣсъ. «Куда ты?» спрашиваютъ люди;" HPOS="1192" VPOS="2278" WIDTH="2976" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l12" HPOS="1195" VPOS="2413" WIDTH="2981" HEIGHT="102" BASELINE="1195 2515 4176 2515">
+            <Shape>
+              <Polygon POINTS="1195 2413 4176 2413 4176 2515 1195 2515"/>
+            </Shape>
+            <String CONTENT="«зачѣмъ ушелъ?» Вернулся Кэ́lє изъ лѣсу, опять подошелъ ко входу, со-" HPOS="1195" VPOS="2413" WIDTH="2981" HEIGHT="102"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l13" HPOS="1194" VPOS="2536" WIDTH="2984" HEIGHT="102" BASELINE="1194 2638 4178 2638">
+            <Shape>
+              <Polygon POINTS="1194 2536 4178 2536 4178 2638 1194 2638"/>
+            </Shape>
+            <String CONTENT="гнуться не можетъ, влѣзть не можетъ, вошелъ въ дверь, прошелъ сквозь" HPOS="1194" VPOS="2536" WIDTH="2984" HEIGHT="102"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l14" HPOS="1193" VPOS="2643" WIDTH="2981" HEIGHT="114" BASELINE="1193 2756 4174 2756">
+            <Shape>
+              <Polygon POINTS="1193 2643 4174 2643 4174 2757 1193 2757"/>
+            </Shape>
+            <String CONTENT="стѣну, ушелъ въ лѣсъ. Смѣются люди: «Ты зачѣмъ не сядешь? Какой" HPOS="1193" VPOS="2643" WIDTH="2981" HEIGHT="114"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l15" HPOS="1190" VPOS="2749" WIDTH="2982" HEIGHT="135" BASELINE="1190 2883 4172 2883">
+            <Shape>
+              <Polygon POINTS="1190 2749 4172 2749 4172 2884 1190 2884"/>
+            </Shape>
+            <String CONTENT="оводъ тебя ужалилъ?» — «А вотъ я снова войду!» говоритъ Кэ́lє; «только" HPOS="1190" VPOS="2749" WIDTH="2982" HEIGHT="135"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l16" HPOS="1191" VPOS="2906" WIDTH="2985" HEIGHT="107" BASELINE="1191 3012 4176 3012">
+            <Shape>
+              <Polygon POINTS="1191 2906 4176 2906 4176 3013 1191 3013"/>
+            </Shape>
+            <String CONTENT="вы проворнѣе схватите меня за полу кукашки, я и сяду! Да крѣпко не" HPOS="1191" VPOS="2906" WIDTH="2985" HEIGHT="107"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l17" HPOS="1190" VPOS="3036" WIDTH="2986" HEIGHT="103" BASELINE="1190 3138 4176 3138">
+            <Shape>
+              <Polygon POINTS="1190 3036 4176 3036 4176 3139 1190 3139"/>
+            </Shape>
+            <String CONTENT="держите, всего тремя пальцами!» Вошелъ Кэ́lє въ пологъ, схватили его за" HPOS="1190" VPOS="3036" WIDTH="2986" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l18" HPOS="1190" VPOS="3155" WIDTH="2986" HEIGHT="112" BASELINE="1190 3266 4176 3266">
+            <Shape>
+              <Polygon POINTS="1190 3155 4176 3155 4176 3267 1190 3267"/>
+            </Shape>
+            <String CONTENT="полу, онъ и сѣлъ на шкуру. «Ты зачѣмъ?» говоритъ старуха. «Дѣвку" HPOS="1190" VPOS="3155" WIDTH="2986" HEIGHT="112"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l19" HPOS="1194" VPOS="3253" WIDTH="2978" HEIGHT="134" BASELINE="1194 3387 4172 3387">
+            <Shape>
+              <Polygon POINTS="1194 3253 4172 3253 4172 3387 1194 3387"/>
+            </Shape>
+            <String CONTENT="сватать!» — «Ладно, вотъ дѣвка! Ложитесь спать вмѣстѣ! Вотъ не хотѣла" HPOS="1194" VPOS="3253" WIDTH="2978" HEIGHT="134"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l20" HPOS="1190" VPOS="3406" WIDTH="2976" HEIGHT="112" BASELINE="1190 3517 4166 3517">
+            <Shape>
+              <Polygon POINTS="1190 3406 4166 3406 4166 3518 1190 3518"/>
+            </Shape>
+            <String CONTENT="изъ молодыхъ парней мужа выбрать, теперь ложись спать съ Кэ́lє!»..." HPOS="1190" VPOS="3406" WIDTH="2976" HEIGHT="112"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l21" HPOS="1190" VPOS="3542" WIDTH="2983" HEIGHT="100" BASELINE="1190 3642 4173 3642">
+            <Shape>
+              <Polygon POINTS="1190 3542 4173 3542 4173 3642 1190 3642"/>
+            </Shape>
+            <String CONTENT="Сталъ Кэ́lє у нихъ жить. Одна лишь бѣда, не можетъ Кэ́lє ѣсть оленьяго" HPOS="1190" VPOS="3542" WIDTH="2983" HEIGHT="100"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l22" HPOS="1192" VPOS="3665" WIDTH="2985" HEIGHT="105" BASELINE="1192 3770 4177 3770">
+            <Shape>
+              <Polygon POINTS="1192 3665 4177 3665 4177 3770 1192 3770"/>
+            </Shape>
+            <String CONTENT="мяса, все хочетъ человѣчьяго; достаетъ у сосѣдей души, рубитъ ихъ на" HPOS="1192" VPOS="3665" WIDTH="2985" HEIGHT="105"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l23" HPOS="1184" VPOS="3787" WIDTH="2992" HEIGHT="108" BASELINE="1184 3895 4176 3895">
+            <Shape>
+              <Polygon POINTS="1184 3787 4176 3787 4176 3895 1184 3895"/>
+            </Shape>
+            <String CONTENT="мелкіе куски, варитъ въ котлѣ и ѣстъ. Услышалъ про то дядя его жены и" HPOS="1184" VPOS="3787" WIDTH="2992" HEIGHT="108"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l24" HPOS="1193" VPOS="3916" WIDTH="2979" HEIGHT="106" BASELINE="1193 4021 4172 4021">
+            <Shape>
+              <Polygon POINTS="1193 3916 4172 3916 4172 4022 1193 4022"/>
+            </Shape>
+            <String CONTENT="сказалъ: «Ого, онъ и ее съѣстъ! Надо ее выручить! Поищемъ шамана!»..." HPOS="1193" VPOS="3916" WIDTH="2979" HEIGHT="106"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l25" HPOS="1181" VPOS="4022" WIDTH="3000" HEIGHT="127" BASELINE="1181 4148 4181 4148">
+            <Shape>
+              <Polygon POINTS="1181 4022 4181 4022 4181 4149 1181 4149"/>
+            </Shape>
+            <String CONTENT="Пошелъ онъ въ дальнюю страну, шелъ полгода, нашелъ шамана. А Кэ́lє" HPOS="1181" VPOS="4022" WIDTH="3000" HEIGHT="127"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l26" HPOS="1190" VPOS="4168" WIDTH="2989" HEIGHT="104" BASELINE="1190 4272 4179 4272">
+            <Shape>
+              <Polygon POINTS="1190 4168 4179 4168 4179 4272 1190 4272"/>
+            </Shape>
+            <String CONTENT="въ это время уже задумалъ съѣсть жену, да поглядѣлъ на нее, а у ней" HPOS="1190" VPOS="4168" WIDTH="2989" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l27" HPOS="1193" VPOS="4302" WIDTH="2983" HEIGHT="101" BASELINE="1193 4401 4176 4401">
+            <Shape>
+              <Polygon POINTS="1193 4302 4176 4302 4176 4403 1193 4403"/>
+            </Shape>
+            <String CONTENT="только кожа и кости. «Подожду», думаетъ, «пусть поправится за зиму," HPOS="1193" VPOS="4302" WIDTH="2983" HEIGHT="101"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l28" HPOS="1193" VPOS="4422" WIDTH="2981" HEIGHT="103" BASELINE="1193 4525 4174 4525">
+            <Shape>
+              <Polygon POINTS="1193 4422 4174 4422 4174 4525 1193 4525"/>
+            </Shape>
+            <String CONTENT="весной съѣмъ!» Пришла весна. «Пора», думаетъ Кэ́lє, «теперь съѣдимъ!..." HPOS="1193" VPOS="4422" WIDTH="2981" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l29" HPOS="1191" VPOS="4539" WIDTH="2985" HEIGHT="111" BASELINE="1191 4649 4176 4649">
+            <Shape>
+              <Polygon POINTS="1191 4539 4176 4539 4176 4650 1191 4650"/>
+            </Shape>
+            <String CONTENT="Только прежде надо дровъ привезти!» Связалъ Кэ́lє вмѣстѣ сорокъ саней," HPOS="1191" VPOS="4539" WIDTH="2985" HEIGHT="111"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l30" HPOS="1193" VPOS="4667" WIDTH="2983" HEIGHT="105" BASELINE="1193 4772 4176 4772">
+            <Shape>
+              <Polygon POINTS="1193 4667 4176 4667 4176 4772 1193 4772"/>
+            </Shape>
+            <String CONTENT="привязалъ на одинъ ремень, потащилъ по дорогѣ. Нашелъ дядя бѣдной" HPOS="1193" VPOS="4667" WIDTH="2983" HEIGHT="105"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l31" HPOS="1193" VPOS="4795" WIDTH="2982" HEIGHT="104" BASELINE="1193 4897 4175 4897">
+            <Shape>
+              <Polygon POINTS="1193 4795 4175 4795 4175 4899 1193 4899"/>
+            </Shape>
+            <String CONTENT="бабы шамана, поѣхали они вмѣстѣ съ шаманомъ назадъ. Ѣхали они" HPOS="1193" VPOS="4795" WIDTH="2982" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l32" HPOS="1192" VPOS="4917" WIDTH="2986" HEIGHT="111" BASELINE="1192 5027 4178 5027">
+            <Shape>
+              <Polygon POINTS="1192 4917 4178 4917 4178 5028 1192 5028"/>
+            </Shape>
+            <String CONTENT="цѣлый годъ, стали приближаться къ жилищу Кэ́lє. Остановилъ шаманъ на" HPOS="1192" VPOS="4917" WIDTH="2986" HEIGHT="111"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l33" HPOS="1193" VPOS="5052" WIDTH="2982" HEIGHT="103" BASELINE="1193 5155 4175 5155">
+            <Shape>
+              <Polygon POINTS="1193 5052 4175 5052 4175 5155 1193 5155"/>
+            </Shape>
+            <String CONTENT="минуту оленей, досталъ у правого быка внутренности изъ утробы и спряталъ" HPOS="1193" VPOS="5052" WIDTH="2982" HEIGHT="103"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l34" HPOS="1192" VPOS="5168" WIDTH="2980" HEIGHT="109" BASELINE="1192 5276 4172 5276">
+            <Shape>
+              <Polygon POINTS="1192 5168 4172 5168 4172 5277 1192 5277"/>
+            </Shape>
+            <String CONTENT="ихъ за пазуху, сѣлъ на нарту и поѣхалъ дальше. Идетъ Кэ́lє по дорогѣ." HPOS="1192" VPOS="5168" WIDTH="2980" HEIGHT="109"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l35" HPOS="1187" VPOS="5293" WIDTH="2985" HEIGHT="104" BASELINE="1187 5394 4172 5394">
+            <Shape>
+              <Polygon POINTS="1187 5293 4172 5293 4172 5397 1187 5397"/>
+            </Shape>
+            <String CONTENT="Видитъ, ѣдутъ двое на встрѣчу. «Ага», говоритъ, «гости пріѣхали!»" HPOS="1187" VPOS="5293" WIDTH="2985" HEIGHT="104"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l36" HPOS="1190" VPOS="5425" WIDTH="2984" HEIGHT="101" BASELINE="1190 5525 4174 5525">
+            <Shape>
+              <Polygon POINTS="1190 5425 4174 5425 4174 5526 1190 5526"/>
+            </Shape>
+            <String CONTENT="Бросилъ свои сани и вернулся съ ними домой. Пріѣхали, вошли въ пологъ." HPOS="1190" VPOS="5425" WIDTH="2984" HEIGHT="101"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l37" HPOS="1195" VPOS="5544" WIDTH="2977" HEIGHT="111" BASELINE="1195 5654 4172 5654">
+            <Shape>
+              <Polygon POINTS="1195 5544 4172 5544 4172 5655 1195 5655"/>
+            </Shape>
+            <String CONTENT="«Хотите закусить съ дороги?» спрашиваетъ баба. «А чего закусить?» гово-" HPOS="1195" VPOS="5544" WIDTH="2977" HEIGHT="111"/>
+          </TextLine>
+          <TextLine ID="mz_1-454_l38" HPOS="1194" VPOS="5672" WIDTH="2983" HEIGHT="108" BASELINE="1194 5780 4177 5780">
+            <Shape>
+              <Polygon POINTS="1194 5672 4177 5672 4177 5780 1194 5780"/>
+            </Shape>
+            <String CONTENT="ритъ шаманъ; «мяса не стану, развѣ мху?» Пошла баба на моховище, со" HPOS="1194" VPOS="5672" WIDTH="2983" HEIGHT="108"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

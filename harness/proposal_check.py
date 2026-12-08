@@ -1362,12 +1362,20 @@ def _running_head_issues(data: dict, ref: str, root: Path) -> list[dict]:
             continue
         text = (rec or {}).get("text") or ""
         if m := SPACED_HEAD_REF.search(text):
+            # Name only the fault that fired. One message for both told three
+            # readers of a spaced «III, 156» to turn the section's III into
+            # digits; the roman to fix is the *page* number after the comma.
+            roman = not m.group(0).rstrip(".").split(",")[1].strip().isdigit()
             out.append(issue(k, "spaced reference in a running head",
                              token=m.group(0), context=text,
-                             detail="the head sets the reference tight and in "
-                                    "digits (II,134.): close up the space, and "
-                                    "read a roman number after the comma as its "
-                                    "digits"))
+                             detail=("the page number after the comma is set in "
+                                     "digits (II,134.): this is a digit run read "
+                                     "as a roman numeral; the section's roman "
+                                     "before the comma stays")
+                                    if roman else
+                                    ("the head sets the reference tight "
+                                     "(II,134.): close up the space after the "
+                                     "comma; the section's roman before it stays")))
     return out
 
 
