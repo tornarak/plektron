@@ -1327,9 +1327,11 @@ def _orphan_caption_issues(data: dict, root: Path) -> list[dict]:
     return out
 
 
-#: A running head's numbered reference keyed with a space after its comma:
-#: `II, 134` where the head sets `II,134.`.
-SPACED_HEAD_REF = re.compile(r"\b[IVX]+, \d")
+#: A running head's numbered reference keyed with a space after its comma —
+#: `II, 134` where the head sets `II,134.` — or with its number read as a roman
+#: numeral, `II, III.` for `II,111.` (1-345: the copies took the digits 111
+#: for III, and the space pattern alone let it through).
+SPACED_HEAD_REF = re.compile(r"\b[IVX]+,(?: \d| ?[IVX]+\.)")
 
 
 def _running_head_issues(data: dict, ref: str, root: Path) -> list[dict]:
@@ -1362,8 +1364,10 @@ def _running_head_issues(data: dict, ref: str, root: Path) -> list[dict]:
         if m := SPACED_HEAD_REF.search(text):
             out.append(issue(k, "spaced reference in a running head",
                              token=m.group(0), context=text,
-                             detail="the head sets the reference tight (II,134.); "
-                                    "close up the space after the comma"))
+                             detail="the head sets the reference tight and in "
+                                    "digits (II,134.): close up the space, and "
+                                    "read a roman number after the comma as its "
+                                    "digits"))
     return out
 
 

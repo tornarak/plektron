@@ -1,0 +1,192 @@
+{
+ "ref": "1-371",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "II,120. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 315"
+  },
+  "1": {
+   "text": "ѣду, постучу въ бубенъ хоть рукавицей!» Убѣжала на сѣндуху. Мышь"
+  },
+  "2": {
+   "text": "пищитъ: «Гдѣ, гдѣ, гдѣ? Достаньте, приведите чайку!» Чайка пришла."
+  },
+  "3": {
+   "text": "«Зачѣмъ вы меня призвали?» — «Женщина больна! Посмотрѣть, полечить"
+  },
+  "4": {
+   "text": "призвали тебя!» — «Каа, каа, каа! ка-ка-ка-ка!... Я хожу, вѣчно отыскивая"
+  },
+  "5": {
+   "text": "ѣду. Зачѣмъ издѣваясь потревожили меня?» Убили ей оленя. «Такъ, такъ,"
+  },
+  "6": {
+   "text": "такъ! Пойду искать душу, пойду! Правда, правда, ђыч, ђыч!» Вернулась.",
+   "native": "ђыч",
+   "resolved": "ђыч: U+0452 ђ x2",
+   "class": "print",
+   "note": "Confirmed on a direct crop of the scan (coordinator, 2026-12-08): both cries are the flat-topped ђ. Reader's note: ђыч: first letter has a top bar like the key's ђ, not the plain hooked ӄ; both copies read ӄ/ђ unreliably. Keyed ђ; ӄыч is the alternative."
+  },
+  "7": {
+   "text": "«Ухъ, не могла найти! Не хватило силы.» — «О, какая худая! Отбросьте"
+  },
+  "8": {
+   "text": "ее! Позовите Когтистую женщину¹)!» Бѣлка явилась въ припрыжку. «За-",
+   "class": "layout",
+   "note": "Footnote marks keyed as raised digit plus full-size paren throughout (l8, l12, l15, l16, l24, l32)."
+  },
+  "9": {
+   "text": "чѣмъ потревожили меня? Мнѣ нужно смотрѣть за своимъ домомъ. Не надо"
+  },
+  "10": {
+   "text": "васъ!» Лисица шипитъ: «Достаньте, достаньте, достаньте пеструю плиску!"
+  },
+  "11": {
+   "text": "Призовите ее сюда!» Она совсѣмъ не хочетъ итти. Отказалась. «Позовите,"
+  },
+  "12": {
+   "text": "позовите, позовите изъ созвѣздія Толпа Женщинъ²) самую старшую!» —"
+  },
+  "13": {
+   "text": "«Нѣтъ, нѣтъ! Меня хотятъ взять женихи! Я не пойду!» Опять лисица за-"
+  },
+  "14": {
+   "text": "пѣла: «Ӄе́ðа, ӄе́ðа, ӄе́ðа! Ӄы, ӄы, ӄы! Ссс!... Что дадите мнѣ на искупи-",
+   "as_typed": "пѣла: «{K_1e'd_1a}, {k_1e'd_1a}, {k_1e'd_1a}! Ӄы, ӄы, ӄы! Ссс!... Что дадите мнѣ на искупи-",
+   "native": "Ӄе́ðа ӄе́ðа Ӄы ӄы",
+   "resolved": "Ӄе́ðа: U+04C3 Ӄ, U+0301 acute on е, U+00F0 ð; ӄе́ðа: U+04C4 ӄ, U+0301, U+00F0; Ӄы U+04C3; ӄы U+04C4",
+   "class": "doubt",
+   "note": "Ӄы ӄы ӄы: ratified Ђы/ђы exist; the glyph here is the same as Ӄе́ðа (stroke running into hook), keyed ӄ. ђ vs ӄ for the first letter is the open question. Cry of the fox shaman."
+  },
+  "15": {
+   "text": "тельную плату³)?» — «Что хочешь? Сама подумай!» говоритъ хозяинъ."
+  },
+  "16": {
+   "text": "«Позовите, позовите, позовите жучью женщину⁴)!» Пришла жучиха. Ли-"
+  },
+  "17": {
+   "text": "сица говоритъ: «Мы попросимъ на выкупъ жирную ѣду! Обѣимъ намъ"
+  },
+  "18": {
+   "text": "одинаково.» Жучиха трещитъ: «Что-же намъ дадутъ на выкупъ?» — «Что"
+  },
+  "19": {
+   "text": "хотите! Сами выберите!» говоритъ хозяинъ. «Жирныхъ быковъ!» говоритъ"
+  },
+  "20": {
+   "text": "Ны́пlыӈа (имя, даваемое жуку). «Убейте сначала!« Убили два жирныхъ",
+   "native": "Ны́пlыӈа",
+   "resolved": "Ны́пlыӈа: U+0301 acute on first ы, U+006C tall l, U+04C8 ӈ",
+   "class": "semantic",
+   "note": "«Ныпlыӈа (имя, даваемое жуку)», name given to the beetle. п has no crossbar visible (not н)."
+  },
+  "21": {
+   "text": "быка при жилищѣ лисицы. «Пойдемъ-ка, прежде посмотримъ на выкупъ!»"
+  },
+  "22": {
+   "text": "Лисица при видѣ жира сопитъ: «Аӄ-а, аӄ-а, аӄ-а!» Поѣвши уходитъ. «Ага,",
+   "native": "Аӄ-а аӄ-а",
+   "resolved": "Аӄ-а: U+04C4 ӄ"
+  },
+  "23": {
+   "text": "видѣли мы ѣду свою! Гм!»... Ушла лисица домой, перестала шаманить.",
+   "class": "artifact",
+   "note": "A small comma-like tick left of «ѣду» is a speck, not a stress mark."
+  },
+  "24": {
+   "text": "«А ну васъ⁵)!» говоритъ хозяинъ. «Пойдите лучше, позовите бѣлаго мед-"
+  },
+  "25": {
+   "text": "вѣдя!» Пришелъ бѣлый медвѣдь. «Зачѣмъ вы меня призвали?» — «Вотъ"
+  },
+  "26": {
+   "text": "эту больную провѣдать призвали тебя!» Бѣлый медвѣдь поетъ: «Ђук-эн̀,",
+   "native": "Ђук-эн̀",
+   "resolved": "Ђук-эн̀: U+0402 Ђ, U+0300 grave on н",
+   "class": "print",
+   "note": "Confirmed on a direct crop of the scan (coordinator, 2026-12-08): the grave sits over н. Reader's note: Bear's song: grave sits above н, keyed н̀. Bar-topped capital keyed Ђ (also ђ in l27, l29, l30). The ђ/ӄ choice in these exclamations is the top bar vs plain hook."
+  },
+  "27": {
+   "text": "ђук-эн̀! Сильнѣе всѣхъ я! Како мэ́ј! Ђу, ђу! Силачъ я! Ђу!» Дышетъ у",
+   "native": "ђук-эн̀ мэ́ј Ђу ђу",
+   "resolved": "ђук-эн̀: U+0452 ђ, U+0300 grave on н; мэ́ј: U+0301 on э, U+0458 ј; Ђу U+0402; ђу U+0452",
+   "class": "print",
+   "note": "Confirmed on a direct crop of the scan (coordinator, 2026-12-08): the grave sits over н, and the cries are the flat-topped ђ. Reader's note: ђук-эн̀ l27: grave above н as in l26; мэ́ј acute over э."
+  },
+  "28": {
+   "text": "края льдины! «Јаў, јаў, јаў! Снова, снова!» Дышетъ у края торосовъ:",
+   "native": "Јаў јаў",
+   "resolved": "Јаў: U+0458 ј, U+0306 breve on у"
+  },
+  "29": {
+   "text": "«Ђооо, ђооо! Кооой! Еще, еще!» Дышетъ у конца песчаной косы: «Эвээ́!",
+   "native": "Ђооо ђооо Эвээ́",
+   "resolved": "Ђооо U+0402; ђооо U+0452; Эвээ́: U+0301 acute on final э"
+  },
+  "30": {
+   "text": "эвээ́! Коонык! Коооонык! Ђооой! Э-ђэ-ђэ-ђэй!» Дышетъ сквозь ледяную",
+   "native": "эвээ́ Коонык Коооонык Ђооой Э-ђэ-ђэ-ђэй",
+   "resolved": "эвээ́: U+0301 on final э; Ђооой U+0402; ђэ U+0452"
+  },
+  "31": {
+   "text": "щель: «Ђэ́wјэ, ђэ́wјэ, кон, коооны́к! Нерпичьяго дѣтеныша черезъ силу",
+   "native": "Ђэ́wјэ ђэ́wјэ кон коооны́к",
+   "resolved": "Ђэ́wјэ: U+0402, U+0301 on э, U+0077 w, U+0458 ј; ђэ́wјэ U+0452; коооны́к: U+0301 on ы",
+   "class": "doubt",
+   "note": "кон keyed plain by the reader, who took the mark over н for spill from the line above. Coordinator, at 1.6× on the scan: the mark is a tapered stroke over н, shaped and placed like the grave of эн̀ on lines 26–27, which would make it кон̀. The editor looks at the mark over н."
+  },
+  "32": {
+   "text": "тащилъ я по морскому льду⁶). Эвээ́ кооо́нык ђэwјэ́!... Свою бабушку",
+   "native": "Эвээ́ кооо́нык ђэwјэ́",
+   "resolved": "кооо́нык: U+0301 on third о; ђэwјэ́: U+0452, U+0077, U+0458, U+0301 on final э"
+  },
+  "33": {
+   "text": "1) Вэ́ђ-ӈэ́ўт — имя, даваемое бѣлкѣ.",
+   "native": "Вэ́ђ-ӈэ́ўт",
+   "resolved": "Вэ́ђ-ӈэ́ўт: U+0301 on both э, U+0452 ђ, U+04C8 ӈ, U+0306 breve on у",
+   "class": "semantic",
+   "note": "«Вэ́ђ-ӈэ́ўт — имя, даваемое бѣлкѣ», name given to the squirrel. Acute on first э drawn as tall tick with a small caret."
+  },
+  "34": {
+   "text": "2) Ӈаўс̧ӄађо́мкын — толпа женщинъ, ждущихъ жениха (плеяды).",
+   "native": "Ӈаўс̧ӄађо́мкын",
+   "resolved": "Ӈаўс̧ӄађо́мкын: U+04C7 Ӈ, U+0306 breve on у, U+0327 cedilla on с, U+04C4 ӄ, U+0452 ђ, U+0301 on о",
+   "class": "print",
+   "note": "Confirmed on a direct crop of the scan (coordinator, 2026-12-08): the form matches the ratified ӈаўс̧ӄађо́мкын, one word. Reader's note: Breve over у (ў) seen at 2x, as in ratified ӈаўс̧ӄађо́мкын. Both copies set a space before ӄ; the scan has none. «толпа женщинъ», Pleiades."
+  },
+  "35": {
+   "text": "3) Кы́ткаw — искупительная плата шаману за опасности, которымъ онъ под-",
+   "native": "Кы́ткаw",
+   "resolved": "Кы́ткаw: U+0301 on ы, U+0077 w",
+   "class": "semantic",
+   "note": "«Кы́ткаw — искупительная плата», kɪˊtkaw, ransom (per The Chukchee 3-127)."
+  },
+  "36": {
+   "text": "вергается въ борьбѣ съ духами."
+  },
+  "37": {
+   "text": "4) Тӓӄі-ӈэ́ўт, см. выше № 26, прим. 3).",
+   "native": "Тӓӄі-ӈэ́ўт",
+   "resolved": "Тӓӄі-ӈэ́ўт: U+0308 diaeresis on а (no acute seen), U+04C4 ӄ, U+04C8 ӈ, U+0301 on э, U+0306 breve on у",
+   "class": "doubt",
+   "note": "Ratified Тӓ́ӄі-ӈэ́ўт carries an acute on ӓ; the scan shows only the diaeresis, so keyed without. Counterpart Tӓˊqɪ has the acute."
+  },
+  "38": {
+   "text": "5) Вэрын-ым-э́ун!",
+   "native": "Вэрын-ым-э́ун",
+   "resolved": "Вэрын-ым-э́ун: U+0301 on э"
+  },
+  "39": {
+   "text": "6) Чукчи говорятъ, что бѣлый медвѣдь въ состояніи тащить въ зубахъ моржа,"
+  },
+  "40": {
+   "text": "перекинувъ его черезъ спину, но самого мелкаго тюленя можетъ только волочить по"
+  },
+  "41": {
+   "text": "льду за ногу."
+  }
+ }
+}

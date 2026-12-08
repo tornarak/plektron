@@ -1,0 +1,183 @@
+{
+ "ref": "1-361",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "II,118. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 305"
+  },
+  "1": {
+   "text": "",
+   "class": "artifact",
+   "note": "An empty box under the running head: no print in it. The text layer set the body one box too high and left the last body line unboxed; the editor drew that box (index 38), and each body text moved down one index by proposal shift (coordinator, 2026-12-08)."
+  },
+  "2": {
+   "text": "родича!» Тотъ опять выскочилъ на другомъ свѣтѣ. Увидѣлъ землю совсѣмъ,"
+  },
+  "3": {
+   "text": "безъ жителей, только жучковъ Тӓ́ӄі-ӈэ́ўт много, много. Взялъ у нихъ жен-",
+   "native": "Тӓ́ӄі-ӈэ́ўт",
+   "resolved": "Тӓ́ӄі-ӈэ́ўт: U+04D3 ӓ with U+0301 acute, U+04C4 ӄ, U+0456 і, U+04C8 ӈ, U+0301 acute on э, U+0443 у with U+0306 breve",
+   "class": "print",
+   "note": "Coordinator, on a direct crop of the scan after the box shift: ӓ carries an acute above its diaeresis, which the reader's displaced box had cut off. This is the ratified spelling (1-041, 1-233, 1-289). 1-371 l37 sets the same name with no acute."
+  },
+  "4": {
+   "text": "щину, женился. Постоянно ходитъ за дикими оленями, убиваетъ много."
+  },
+  "5": {
+   "text": "Жена дѣлаетъ одежду; все дѣлаетъ величиной со шкурный наперстокъ, на"
+  },
+  "6": {
+   "text": "жучій рость. Хвастаетъ: «Я одежду сдѣлала двойную.» Старыя жены"
+  },
+  "7": {
+   "text": "пошли по полю, дошли до другаго свѣта. Увидѣли домъ: тамъ его жучья"
+  },
+  "8": {
+   "text": "жена работаетъ. Говорятъ: «Кто ты, чья жена ты?» — «Я Эмэмку́това жена.",
+   "native": "Эмэмку́това",
+   "resolved": "Эмэмку́това: U+0301 acute on у"
+  },
+  "9": {
+   "text": "А вы кто?» спрашиваетъ жучья женщина. «Я куропаточья женщина¹)!» —",
+   "class": "layout",
+   "note": "footnote marks ¹) keyed as printed: raised digit, full-size paren"
+  },
+  "10": {
+   "text": "«Я еврашечья женщина²)!» Наварили ѣды. При варкѣ одна сшила верхнее",
+   "class": "layout",
+   "note": "footnote mark ²) as printed"
+  },
+  "11": {
+   "text": "платье, другая — нижнее, быстро. «Эмэмку́тъ придетъ, спроситъ: ‚Кто",
+   "native": "Эмэмку́тъ",
+   "resolved": "Эмэмку́тъ: U+0301 acute on у"
+  },
+  "12": {
+   "text": "сдѣлалъ?‘ Скажи: ‚Кто сдѣлалъ? Я!‘ Мы уйдемъ; ты про насъ не го-",
+   "class": "layout",
+   "note": "closing single quote ‘ follows ? directly (‚Кто сдѣлалъ?‘), opening ‚ at end of previous line; both single low-nested quotes inside «…»"
+  },
+  "13": {
+   "text": "вори!» Ушли. Вернулся мужъ. Жена варитъ ѣду. Увидѣлъ новое платье,"
+  },
+  "14": {
+   "text": "говоритъ: «Это кто сдѣлалъ?» Швы всѣ разсмотрѣлъ. «Кто сдѣлалъ? Я!» —"
+  },
+  "15": {
+   "text": "«Это не твои швы; ровные швы моей куропаточки.» — «Ну», говоритъ, «ты"
+  },
+  "16": {
+   "text": "развѣ многоженецъ? О какихъ женахъ говоришь?» — «Нѣтъ, такъ-себѣ я"
+  },
+  "17": {
+   "text": "говорю.» Соснули. На утро Эмэмку́тъ пошелъ на сѣндуху, ищетъ женъ.",
+   "native": "Эмэмку́тъ",
+   "resolved": "Эмэмку́тъ: U+0301 acute on у"
+  },
+  "18": {
+   "text": "Нашелъ, домой привелъ. На другое утро сдѣлалъ на дворѣ большой костеръ,"
+  },
+  "19": {
+   "text": "бросилъ туда жучью жену. Легла навзничь, брыкается, говоритъ: «Потомъ"
+  },
+  "20": {
+   "text": "хворать станутъ люди.» Порчу создаетъ, мстя. Потомъ умерла. Они стали"
+  },
+  "21": {
+   "text": "Записано отъ чукчанки Кутјэ́ўт на р. Молондѣ.",
+   "as_typed": "Записано отъ чукчанки {Kutje_1'u~t} на р. Молондѣ.",
+   "native": "Кутјэ́ўт",
+   "resolved": "Кутјэ́ўт: U+0458 ј, U+0301 acute on э, U+0443 у with U+0306 breve",
+   "class": "semantic",
+   "note": "Кутјэ́ўт, name of the narrator (Chukchi woman); counterpart Qutyeˊut"
+  },
+  "22": {
+   "text": "119."
+  },
+  "23": {
+   "text": "Мӈі́кін. О служеніи (обрядовомъ).",
+   "as_typed": "{Mn_1i_1'ki_1n}. О служеніи (обрядовомъ).",
+   "native": "Мӈі́кін",
+   "resolved": "Мӈі́кін: U+04C8 ӈ, U+0456 і, U+0301 acute on first і"
+  },
+  "24": {
+   "text": "Нѣкогда Большая чайка (Ја́јаӄ); жена его Лисица. Постоянно удитъ,",
+   "as_typed": "Нѣкогда Большая чайка ({Ja'jak_1}); жена его Лисица. Постоянно удитъ,",
+   "native": "Ја́јаӄ",
+   "resolved": "Ја́јаӄ: U+0458 ј, U+0301 acute on first а, U+04C4 ӄ"
+  },
+  "25": {
+   "text": "постоянно рыбу ищетъ Ја́јаӄ. Постоянно ищетъ, но не убиваетъ. Не-",
+   "as_typed": "постоянно рыбу ищетъ {Ja'jak_1}. Постоянно ищетъ, но не убиваетъ. Не-",
+   "native": "Ја́јаӄ",
+   "resolved": "Ја́јаӄ: U+0458 ј, U+0301 acute on first а, U+04C4 ӄ"
+  },
+  "26": {
+   "text": "счастливъ на промыслѣ. Въ морѣ сталъ удить. Изъ моря во время уженья,"
+  },
+  "27": {
+   "text": "какъ рыбу, ребенка Кэ́lє добылъ. Отнесъ его Ворону для обрядоваго слу-",
+   "as_typed": "какъ рыбу, ребенка {Ke_1'l_0e_2} добылъ. Отнесъ его Ворону для обрядоваго слу-",
+   "native": "Кэ́lє",
+   "resolved": "Кэ́lє: U+0301 acute on э, U+006C tall l, U+0454 є (hook ignored)"
+  },
+  "28": {
+   "text": "женія³). Пошелъ, собираясь совершить обрядъ — мӈі́кін. Зашаманилъ надъ",
+   "as_typed": "женія³). Пошелъ, собираясь совершить обрядъ — {mn_1i_1'ki_1n}. Зашаманилъ надъ",
+   "native": "мӈі́кін",
+   "resolved": "мӈі́кін: U+04C8 ӈ, U+0456 і, U+0301 acute on first і",
+   "class": "semantic",
+   "note": "мӈі́кін, a ceremony, 'rite of service'; the heading 'Мӈі́кін. О служеніи (обрядовомъ)' glosses it 'On service (ritual)'. Footnote mark ³) as printed"
+  },
+  "29": {
+   "text": "ребенкомъ Кэ́lє, поетъ. Варенаго нѣтъ⁴). Зашаманилъ Воронъ, запѣлъ:",
+   "as_typed": "ребенкомъ {Ke_1'l_0e_2}, поетъ. Варенаго нѣтъ⁴). Зашаманилъ Воронъ, запѣлъ:",
+   "native": "Кэ́lє",
+   "resolved": "Кэ́lє: U+0301 acute on э, U+006C tall l, U+0454 є (hook ignored)"
+  },
+  "30": {
+   "text": "1) Рэ́ўмрэў-ӈэ́ўт.",
+   "native": "Рэ́ўмрэў-ӈэ́ўт",
+   "resolved": "Рэ́ўмрэў-ӈэ́ўт: U+0301 acute on first э and on э of ӈэ́ўт, U+0306 breve on у, U+04C8 ӈ",
+   "class": "semantic",
+   "note": "footnote 1: Рэўмрэў-ӈэўт; compare Ну́тэ-ӈэ́ўт etc 'X-woman' names (-ӈэ́ўт 'woman'), no gloss given on this page"
+  },
+  "31": {
+   "text": "2) Јі́lэ-ӈэ́ўт.",
+   "as_typed": "2) {Ji_1'l_0e_1-n_1e_1'u~t}.",
+   "native": "Јі́lэ-ӈэ́ўт",
+   "resolved": "Јі́lэ-ӈэ́ўт: U+0458 ј, U+0301 acute on і and on э, U+006C tall l, U+04C8 ӈ, U+0306 breve on у"
+  },
+  "32": {
+   "text": "3) Мӈе́ырђын — особый обрядъ, справляемый надъ добычей промысла, преи-",
+   "as_typed": "3) {Mn_1e'yrg_1yn} — особый обрядъ, справляемый надъ добычей промысла, преи-",
+   "native": "Мӈе́ырђын",
+   "resolved": "Мӈе́ырђын: U+04C8 ӈ, U+0301 acute on е, U+0452 ђ",
+   "class": "semantic",
+   "note": "Мӈе́ырђын — 'особый обрядъ, справляемый надъ добычей промысла', a special rite performed over the catch of the hunt, esp. a large game animal; a thanksgiving feast to the slain animal's spirit"
+  },
+  "33": {
+   "text": "мущественно надъ крупной дичью. Родъ благодарственной тризны въ честь духа"
+  },
+  "34": {
+   "text": "убитаго животнаго."
+  },
+  "35": {
+   "text": "4) Принадлежностью этого обряда является особымъ образомъ сваренная кро-"
+  },
+  "36": {
+   "text": "вяная похлебка. Въ отсутствіи ея выражается насмѣшка надъ ворономъ."
+  },
+  "37": {
+   "text": "39",
+   "class": "layout",
+   "note": "39: bottom-of-page figure, probably the signature or sheet number, kept as read"
+  },
+  "38": {
+   "text": "жить; другой шатеръ разбили."
+  }
+ }
+}
