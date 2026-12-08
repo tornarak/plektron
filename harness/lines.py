@@ -875,12 +875,38 @@ def line_crops(ref: str, root: Path, store: str,
     page = etree.parse(str(alto)).find(".//{*}Page")
     img = Image.open(raster_path(ref, root, scans))
     sx, sy = _scale_for(page, img.size)
+    annexed = annexed_bands(ref, root)
 
     for rec in page_lines(alto, root, ref=ref):
         box = line_box(rec, sx, sy, img.size)
         if box is None:
             continue
+        if int(rec["index"]) in annexed:
+            box = _annexed_box(box, annexed[int(rec["index"])], page, sx, sy,
+                               img.size)
         yield rec, img.crop(box)
+
+
+def _annexed_box(box: tuple, rulings: list[dict], page, sx: float, sy: float,
+                 size: tuple[int, int]) -> tuple:
+    """A line's crop widened to hold the ink a human ruled it covers.
+
+    **A `covered_by` ruling says this line's box does not hold all its ink**, and
+    every crop was still cut from the box alone. On `1-363` footnote 1's box is
+    683 px wide on a line of 2,980, the rest ruled covered by it in `ocr edit`, so
+    the review page showed the editor the line's first three words and asked for
+    a ruling on all nine: "cant see the line". A ruling records only a vertical
+    span, since the ink is beside the box rather than at any one x, so the crop
+    widens to the print space across that span. That is what `annexed_bands` was
+    written to make visible to readers; the crops were the one place it never
+    reached.
+    """
+    ps = printspace_x(page)
+    x0, x1 = (round(ps[0] * sx), round(ps[1] * sx)) if ps else (0, size[0])
+    y0 = min([box[1]] + [round(r["y0"] * sy) for r in rulings])
+    y1 = max([box[3]] + [round(r["y1"] * sy) for r in rulings])
+    return (max(0, min(box[0], x0)), max(0, y0),
+            min(size[0], max(box[2], x1)), min(size[1], y1))
 
 
 # A band of ink shorter than this is a rule, a speck or a stray descender, not a
@@ -2390,8 +2416,13 @@ def write_line_crops(ref: str, out_dir: Path, root: Path,
     ref = norm_ref(ref)
     out_dir.mkdir(parents=True, exist_ok=True)
     raster = raster_path(ref, root, scans)
+    # The line rulings are an input too: a `covered_by` ruling widens its line's
+    # crop (`_annexed_box`), so a crop cut before the ruling is not the crop the
+    # page now produces, though its name still matches.
+    from . import corrections as corr
+    rulings = corr.lines_dir(root) / corr.INK_EXEMPT_JSON
     src = max((p.stat().st_mtime for p in
-               (alto_for_lines(ref, root, store), raster)
+               (alto_for_lines(ref, root, store), raster, rulings)
                if p.exists()), default=0.0)
     # One digest for the page, not one per line — see `_raster_producer`. Read
     # before the loop rather than lazily inside it, so a page whose every crop is

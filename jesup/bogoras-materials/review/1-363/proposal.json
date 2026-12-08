@@ -1,0 +1,165 @@
+{
+ "ref": "1-363",
+ "contamination": {
+  "blind": false,
+  "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
+ },
+ "lines": {
+  "0": {
+   "text": "II,119. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 307"
+  },
+  "1": {
+   "text": "тали. Сынъ еще живую принесъ. Домой пришелъ, живую ощипывать сталъ."
+  },
+  "2": {
+   "text": "Мать говоритъ: «Живую отнесите мужу, отцу покойному, корене-саламат-"
+  },
+  "3": {
+   "text": "чику¹). Правда, туда пришли. Воронъ стоитъ, носъ вверхъ поднялъ. Заря"
+  },
+  "4": {
+   "text": "стала. Говоритъ воронъ: «Оленій задъ теперь стану варить!» Передъ"
+  },
+  "5": {
+   "text": "входомъ, скинувъ штаны, возится у огня на корточкахъ. Дѣти съ задней"
+  },
+  "6": {
+   "text": "стороны дома тихонько спрятались. Онъ хлопочетъ, воронъ-дружочекъ²)"
+  },
+  "7": {
+   "text": "варитъ ѣду. Куропатку ощипанную въ домъ вбросили. Она порхнула по"
+  },
+  "8": {
+   "text": "пологу. «Ђо-о! Пээ, пээ! Кабэ́у! Кабэ́у³)!» Воронъ, притворно-мертвый,",
+   "native": "Ђо-о Пээ Кабэ́у",
+   "resolved": "Ђо-о: U+0402 capital ђ; Пээ: plain; Кабэ́у: U+0301 acute on э",
+   "class": "print",
+   "note": "Confirmed on a direct crop of the scan (coordinator, 2026-12-08): Ђо-о has the flat-topped Ђ (the copies' Б is their misreading), and both Кабэ́у carry the acute on э. Reader's note: Ђо-о: initial printed as capital Ђ (copies read Бо-о). Ђ vs Ӄ by shape: Ђ per the key. Кабэ́у: acute on э seen on both occurrences; footnote 3 calls it sound-imitation (звукоподражаніе). Both copies lack the accent."
+  },
+  "9": {
+   "text": "удралъ со всѣхъ ногъ къ женѣ. Къ женѣ туда вошелъ. «Ого, что-то худое"
+  },
+  "10": {
+   "text": "увидѣлъ, нагое!» Говоритъ: «Значитъ, ты не мертвъ? Лгунъ ты!» — «О»,"
+  },
+  "11": {
+   "text": "говоритъ, «мертвые люди сказали: ‚уйди домой, ты безъ ѣды!‘ Худо!",
+   "class": "layout",
+   "note": "low single quote ‚ opened (single comma at 2x), closed by ‘ before Худо."
+  },
+  "12": {
+   "text": "Хитры стали, мертваго племени люди!» На завтра говоритъ: «Ну-ка, пойду,"
+  },
+  "13": {
+   "text": "ѣду поищу!» Вышелъ на дворъ. «Эйа, эйа, эйа⁴)!» Пришелъ бѣлый медвѣ-",
+   "native": "Эйа",
+   "resolved": "Эйа: no notation glyph"
+  },
+  "14": {
+   "text": "дище, по носу ударилъ его: «Ты зачѣмъ пришелъ? Эйа, эйа, эйа!» Медвѣдь",
+   "native": "Эйа",
+   "resolved": "Эйа: no notation glyph"
+  },
+  "15": {
+   "text": "черный пришелъ, по носу ударилъ его: «Этотъ откуда приплелся? Эйа, эйа,",
+   "native": "Эйа",
+   "resolved": "Эйа: no notation glyph"
+  },
+  "16": {
+   "text": "эйа!» Волчище пришелъ, опять по носу ударилъ: «Эти зачѣмъ ходятъ? Эйа,",
+   "native": "Эйа",
+   "resolved": "Эйа: no notation glyph"
+  },
+  "17": {
+   "text": "эйа, эйа!» Пришли зайчики. Ихъ взялъ и запрягъ. Вмѣсто нарты лодка.",
+   "native": "эйа",
+   "resolved": "эйа: no notation glyph"
+  },
+  "18": {
+   "text": "Туда припрягъ зайцевъ. Въ ту сторону, откуда всегда дуетъ вѣтеръ,"
+  },
+  "19": {
+   "text": "уѣхали, въ сторону разсвѣта. Ѣдетъ на двухъ зайцахъ. Пришелъ къ Раз-"
+  },
+  "20": {
+   "text": "свѣту: тамъ Разсвѣтъ лопатой гребетъ. «Всѣхъ людей загребете, пере-"
+  },
+  "21": {
+   "text": "станьте! Зачѣмъ это вы вѣтеръ постоянно дѣлаете?» Перестали. Вечеръ"
+  },
+  "22": {
+   "text": "сталъ; сталъ шаманить Разсвѣтъ. У него шатровые ремни изъ оленьихъ"
+  },
+  "23": {
+   "text": "кишекъ. Покончивъ, легли спать. Зайцы обгрызли ремни ночью. «Вотъ,"
+  },
+  "24": {
+   "text": "вотъ, зачѣмъ вы пришли? Ремни у шатра съѣдены!» — «А ты», говоритъ,"
+  },
+  "25": {
+   "text": "«по сѣндухѣ все ходящее безъ ѣды сдѣлалъ и уморилъ съ голоду своей"
+  },
+  "26": {
+   "text": "лопатой!» Пришли въ домъ. «Дай хоть одну нарту мяса! Намъ надо ѣсть.»"
+  },
+  "27": {
+   "text": "Дали одинъ мѣшокъ. Покончивъ (переговоры), уѣхалъ. Лодка тяжела."
+  },
+  "28": {
+   "text": "Кричитъ: «Что за диво! Не могутъ зайцы тащить.» Всѣ хозяева въ на-"
+  },
+  "29": {
+   "text": "смѣшку набрасываютъ мясо въ лодку. Весь запасъ мяса принесли и набро-"
+  },
+  "30": {
+   "text": "сали; ибо смѣется (надъ тѣмъ, что) не могутъ (тащить) зайцы-ремнеѣды."
+  },
+  "31": {
+   "text": "«Зачѣмъ васъ принесло?» Чего, чего ни набросали: мужчины верхнее платье"
+  },
+  "32": {
+   "text": "поснимали, женщины верхнее платье поснимали; все набросали. Все на-"
+  },
+  "33": {
+   "text": "бросали, а сами стоятъ и смѣются. Вдругъ воронъ какъ ухнетъ! По-"
+  },
+  "34": {
+   "text": "мчались; сразу исчезъ. Быстрая ѣзда! Кто только давалъ, всѣ гонятся"
+  },
+  "35": {
+   "text": "",
+   "class": "artifact",
+   "note": "An empty box above footnote 1: no print in it. The text layer set the footnotes one box too high and left the last footnote line unboxed; the editor drew that box (index 41), and each footnote text moved down one index by proposal shift (coordinator, 2026-12-08)."
+  },
+  "36": {
+   "text": "1) Јэ́п јэђтэ́тэ̂н ӄӓнlэтэ́тјыткы уwӓӄөче́ђты єłыђэ́ты папааlе́ты та-пөпө",
+   "native": "Јэ́п јэђтэ́тэ̂н ӄӓнlэтэ́тјыткы уwӓӄөче́ђты єłыђэ́ты папааlе́ты та-пөпө",
+   "resolved": "Јэ́п: U+0458 Ј, U+0301 acute on э; јэђтэ́тэ̂н: U+0452 ђ, U+0301 acute on the second э, U+0302 circumflex on the third э; ӄӓнlэтэ́тјыткы: U+04C4 ӄ, U+04D3 ӓ, U+006C tall l, U+0301 acute on the second э, U+0458 ј; уwӓӄөче́ђты: U+0077 w, U+04D3 ӓ, U+04C4 ӄ, U+04E9 ө, U+0301 acute on е, U+0452 ђ; єłыђэ́ты: U+0454 є, U+0142 barred l, U+0452 ђ, U+0301 acute on э; папааlе́ты: U+006C tall l, U+0301 acute on е; та-пөпө: U+04E9 ө twice",
+   "class": "doubt",
+   "note": "Coordinator, on a direct crop of the whole printed line (the reader's zoom reached only its start, the box being narrow and the block shifted): keyed as printed, changing the reader's јэђтэтэн, ӄанlэтэтјыткы, уwаӄөченты, єтыђэты, панааlе́ты. The print sets the acute and circumflex in јэђтэ́тэ̂н; ӓ and an acute in ӄӓнlэтэ́тјыткы; ӓ, an acute and ђ (not н) in уwӓӄөче́ђты; the barred ł (no barred т, by the ruling) and an acute in єłыђэ́ты. Editor, look first at папааlе́ты: its third letter reads п to me, flat-topped like the first, where the reader had н. Јэ́п against the ratified јэ́н (1-198) is the reader's п, seen."
+  },
+  "37": {
+   "text": "-прарамы́ӈыlеты.",
+   "native": "-прарамы́ӈыlеты",
+   "resolved": "U+0301 acute on ы, U+04C8 ӈ, U+006C tall l",
+   "class": "doubt",
+   "note": "-прарамы́ӈыlеты: continuation of the footnote word та-пөпө-прарамы́ӈыlеты (hyphen at line head). Acute on ы seen at 2x. п vs н of -пра- not checked against corpus; no counterpart."
+  },
+  "38": {
+   "text": "2) Ваlвы́јӈын төмwа́јӈын — увеличительная ласкательная.",
+   "native": "Ваlвы́јӈын төмwа́јӈын",
+   "resolved": "Ваlвы́јӈын: U+006C tall l, U+0301 acute on ы, U+0458 ј, U+04C8 ӈ; төмwа́јӈын: U+04E9 ө, U+0077 w, U+0301 acute on а, U+04C8 ӈ",
+   "class": "print",
+   "note": "Coordinator, on a direct crop after the block shift: ы carries an acute, Ваlвы́јӈын, the ratified spelling (1-056) with its sentence capital; the reader's displaced box had clipped it. төмwа́јӈын: acute on а, barred ө. Gloss in the line: an augmentative-diminutive."
+  },
+  "39": {
+   "text": "3) Звукоподражаніе."
+  },
+  "40": {
+   "text": "4) Призывный крикъ оленьяго пастуха. Такъ призываютъ именно упряжныхъ"
+  },
+  "41": {
+   "text": "оленей."
+  }
+ }
+}

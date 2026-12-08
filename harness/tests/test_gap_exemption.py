@@ -325,6 +325,28 @@ def _covered(tmp_path: Path, y0: int, y1: int, line: int,
                            "covered_by": line}]}), encoding="utf-8")
 
 
+def _narrow_line(tmp_path: Path) -> None:
+    """The fixture's line with a box over only its first fifth: the ink still
+    runs 50–550, as a strangled box leaves it on 1-363."""
+    p = tmp_path / "gt" / "ocr" / "chukchi-1-048.xml"
+    p.write_text(p.read_text(encoding="utf-8").replace('WIDTH="500"', 'WIDTH="100"')
+                 .replace("50 130 550 130", "50 130 150 130"), encoding="utf-8")
+
+
+def test_a_line_crop_widens_over_the_ink_ruled_covered_by_it(page):
+    """1-363: the review page showed a footnote's first three words, because its
+    crop was cut from a box ruled short of the line, and the editor could not
+    rule on the rest. A covered_by ruling now widens that line's crop."""
+    from harness.lines import line_crops
+    tmp_path, _alto = page
+    _narrow_line(tmp_path)
+    [(_, bare)] = list(line_crops("1-048", tmp_path, "gt/ocr"))
+    assert bare.size[0] < 300                    # the box and its pad, no more
+    _covered(tmp_path, 95, 135, line=0, note="box too narrow for its line")
+    [(_, wide)] = list(line_crops("1-048", tmp_path, "gt/ocr"))
+    assert wide.size[0] == 600                   # the whole print space
+
+
 def test_a_ruling_without_covered_by_reports_as_not_type(in_zone):
     """The original disposition, unchanged — and it must stay distinguishable,
     or separating the two bought nothing."""

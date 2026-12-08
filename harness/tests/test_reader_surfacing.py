@@ -229,6 +229,13 @@ def test_a_spaced_reference_in_a_running_head_is_a_defect(tmp_path):
     assert hit[0]["line"] == "0"
 
 
+def test_a_head_number_read_as_a_roman_numeral_is_a_defect(tmp_path):
+    """1-345: the copies took the digits 111 for III."""
+    hit = _head_issues(tmp_path, {"0": {"text": "II, III. МАТЕРІАЛЫ … 289"},
+                                  "1": {"text": "Говоритъ."}})
+    assert len(hit) == 1
+
+
 def test_a_tight_head_and_a_spaced_numeral_in_the_body_raise_nothing(tmp_path):
     assert not _head_issues(tmp_path, {"0": {"text": "352 Г. БОГОРАЗЪ, II,134."},
                                        "1": {"text": "см. главу II, 3 и далѣе"}})
