@@ -234,6 +234,17 @@ def test_a_head_number_read_as_a_roman_numeral_is_a_defect(tmp_path):
     hit = _head_issues(tmp_path, {"0": {"text": "II, III. МАТЕРІАЛЫ … 289"},
                                   "1": {"text": "Говоритъ."}})
     assert len(hit) == 1
+    assert "roman" in hit[0]["detail"]
+
+
+def test_a_spaced_head_is_not_told_to_convert_the_section_numeral(tmp_path):
+    """1-451, 1-456, 1-472: one message for both faults told readers of a
+    spaced «III, 156» to read the section's III as digits."""
+    hit = _head_issues(tmp_path, {"0": {"text": "400 В. Г. БОГОРАЗЪ, III, 156."},
+                                  "1": {"text": "Говоритъ."}})
+    assert len(hit) == 1
+    assert "close up the space" in hit[0]["detail"]
+    assert "read as a roman" not in hit[0]["detail"]
 
 
 def test_a_tight_head_and_a_spaced_numeral_in_the_body_raise_nothing(tmp_path):
