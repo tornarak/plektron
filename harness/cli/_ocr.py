@@ -1023,6 +1023,19 @@ def run_queue(a) -> int:
         "is what lets them share a cached context. Each takes its own ref off "
         "the queue. Stagger the first launch about ten seconds so it writes the "
         "context the rest read; `ocr reconcile` checks what came back.", err=True)
+    # **The readers start in this shell's directory**, and their contract's
+    # relative `--root` resolves only from the repo root. Written in the skill
+    # after 1-058–062, and missed again by a coordinator on 1-396–420, where all
+    # 25 readers lost their first call to it: a sentence the dispatcher has to
+    # remember is the wrong place for it, so the verb that precedes every
+    # dispatch says it. A warning, not a refusal: the batch is valid either way.
+    from ..layout import repo_root
+    if Path.cwd().resolve() != repo_root():
+        click.echo(
+            f"\nWARNING: this shell is in {Path.cwd()}, not the repo root "
+            f"({repo_root()}). The readers start where you are, and their "
+            "`--root jesup/…` resolves only from the root: `cd` there before "
+            "you spawn them.", err=True)
     return 0
 
 

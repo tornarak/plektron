@@ -1058,6 +1058,7 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
             from .marks import page_issues
 
             out += _added_terminal_punctuation(data, ref, root)
+            out += _running_head_issues(data, ref, root)
             out += page_issues(path, ref, root, cohort, corpus)
     # Built once for the page and only when some note could name a key at all —
     # `index` walks the whole corpus, and most pages carry no such note.
@@ -1323,6 +1324,46 @@ def _orphan_caption_issues(data: dict, root: Path) -> list[dict]:
                "invent a block for it.",
             context=(lines[k] or {}).get("text", "")[:60],
             detail=f"{ref} holds {len(have[ref])} caption block(s)"))
+    return out
+
+
+#: A running head's numbered reference keyed with a space after its comma:
+#: `II, 134` where the head sets `II,134.`.
+SPACED_HEAD_REF = re.compile(r"\b[IVX]+, \d")
+
+
+def _running_head_issues(data: dict, ref: str, root: Path) -> list[dict]:
+    """A running head's `II,134.` keyed with a space after the comma.
+
+    **The reader cannot zoom the head** (`ocr zoom` refuses every line in a
+    folio zone, for the token cost that VERBS.md records), so it keys the head
+    from the text-layer copies, and the copies space the comma. Counted on
+    2026-12-08: of the 1900 *Materials*' 333 restored heads carrying such a
+    reference, 13 were keyed spaced, and all 13 print tight on the scan; the two
+    batches before that keyed 16 more spaced, all tight in print. *The Chukchee*
+    sets none. So it is a defect, and the reader satisfies it by closing up the
+    space; the head is plain type, legible on `ocr numbered`.
+
+    Only lines whose zone, derived by containment, is a folio zone are asked:
+    a comma after a roman numeral is ordinary in running text.
+    """
+    from .lines import alto_for_lines, page_lines
+    from .recognize import MZDIR
+    from .refs import FOLIO_ZONES
+    alto = alto_for_lines(ref, root, MZDIR)
+    if not alto.exists():
+        return []
+    zone = {str(r["index"]): r.get("zone") for r in page_lines(alto, root, ref=ref)}
+    out = []
+    for k, rec in data.get("lines", {}).items():
+        if zone.get(str(k)) not in FOLIO_ZONES:
+            continue
+        text = (rec or {}).get("text") or ""
+        if m := SPACED_HEAD_REF.search(text):
+            out.append(issue(k, "spaced reference in a running head",
+                             token=m.group(0), context=text,
+                             detail="the head sets the reference tight (II,134.); "
+                                    "close up the space after the comma"))
     return out
 
 

@@ -211,6 +211,29 @@ def _terminal(out: list[dict]) -> list[dict]:
     return [i for i in out if "line ends" in i["issue"]]
 
 
+def _head_issues(root: Path, lines: dict) -> list[dict]:
+    """Line 0 in a running-title band, the rest in the body, then checked."""
+    from harness.tests.conftest import write_zones
+    write_zones(root, "1-048", [("RunningTitleZone", 580, 670),
+                                ("MainZone-P", 670, 1400)], x0=600, x1=2200)
+    out = _check_with(root, lines)
+    return [i for i in out if i["issue"] == "spaced reference in a running head"]
+
+
+def test_a_spaced_reference_in_a_running_head_is_a_defect(tmp_path):
+    """The 1900 Materials prints `II,134.` tight; the copies space it, and the
+    reader cannot zoom the head to see otherwise (29 such slips counted)."""
+    hit = _head_issues(tmp_path, {"0": {"text": "352 Г. БОГОРАЗЪ, II, 134."},
+                                  "1": {"text": "Говоритъ."}})
+    assert len(hit) == 1 and hit[0]["severity"] == DEFECT
+    assert hit[0]["line"] == "0"
+
+
+def test_a_tight_head_and_a_spaced_numeral_in_the_body_raise_nothing(tmp_path):
+    assert not _head_issues(tmp_path, {"0": {"text": "352 Г. БОГОРАЗЪ, II,134."},
+                                       "1": {"text": "см. главу II, 3 и далѣе"}})
+
+
 def test_a_comma_the_draft_does_not_have_is_a_defect(tmp_path):
     """The whole class, reduced: the draft is the witness, and it disagrees."""
     hit = _terminal(_checked(tmp_path, {"0": {"text": "afraid of anything unusual,"}}))
