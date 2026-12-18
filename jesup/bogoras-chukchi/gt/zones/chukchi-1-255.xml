@@ -8,9 +8,8 @@
   </Description>
   <Tags>
     <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
-    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
-    <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
-    <OtherTag ID="BT4" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
+    <OtherTag ID="BT2" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+    <OtherTag ID="BT3" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
   </Tags>
   <Layout>
     <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
@@ -25,32 +24,32 @@
             <Polygon POINTS="359 726 2137 726 2137 1028 359 1028"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="359" VPOS="1028" WIDTH="1778" HEIGHT="602" ID="mz_1-255_003" TAGREFS="BT3">
+        <TextBlock HPOS="359" VPOS="1028" WIDTH="1778" HEIGHT="602" ID="mz_1-255_003" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="359 1028 2137 1028 2137 1630 359 1630"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="359" VPOS="1630" WIDTH="1778" HEIGHT="479" ID="mz_1-255_004" TAGREFS="BT3">
+        <TextBlock HPOS="359" VPOS="1630" WIDTH="1778" HEIGHT="479" ID="mz_1-255_004" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="359 1630 2137 1630 2137 2109 359 2109"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="359" VPOS="2109" WIDTH="1778" HEIGHT="480" ID="mz_1-255_005" TAGREFS="BT3">
+        <TextBlock HPOS="359" VPOS="2109" WIDTH="1778" HEIGHT="480" ID="mz_1-255_005" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="359 2109 2137 2109 2137 2589 359 2589"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="359" VPOS="2589" WIDTH="1778" HEIGHT="355" ID="mz_1-255_006" TAGREFS="BT3">
+        <TextBlock HPOS="359" VPOS="2589" WIDTH="1778" HEIGHT="355" ID="mz_1-255_006" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="359 2589 2137 2589 2137 2944 359 2944"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="359" VPOS="2944" WIDTH="1778" HEIGHT="246" ID="mz_1-255_007" TAGREFS="BT3">
+        <TextBlock HPOS="359" VPOS="2944" WIDTH="1778" HEIGHT="246" ID="mz_1-255_007" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="359 2944 2137 2944 2137 3190 359 3190"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="359" VPOS="3201" WIDTH="1778" HEIGHT="60" ID="mz_1-255_008" TAGREFS="BT4">
+        <TextBlock HPOS="359" VPOS="3201" WIDTH="1778" HEIGHT="60" ID="mz_1-255_008" TAGREFS="BT3">
           <Shape>
             <Polygon POINTS="359 3201 2137 3201 2137 3261 359 3261"/>
           </Shape>
