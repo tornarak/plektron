@@ -1,13 +1,18 @@
 # source:hildebrandsson-observations — Hildebrandsson, Observations Météorologiques
 
 - status: proposed
+- part-of: source:vega-1882
 
 ## aliases
 
 | form | lang | auto | note |
 |---|---|---|---|
 | Hildebrandsson | | yes | |
+| Observations Météorologiques | | yes | |
 
 ## gloss
 
-The meteorological observations of the *Vega* expedition, in [[source:vega-1882]], I, pp. 598 to 649 (chukchi-1-045).
+The meteorological observations of the *Vega*'s wintering, reduced by
+the Swedish meteorologist Hugo Hildebrand Hildebrandsson and printed in
+[[source:vega-1882]], I, pp. 598 to 649; the book's average temperatures at
+[[place:pitlekai]] come from it (chukchi-1-045).

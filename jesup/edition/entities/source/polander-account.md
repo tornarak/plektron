@@ -1,4 +1,4 @@
-# source:polander-account — Polander's account
+# source:polander-account — Palander's account
 
 - status: proposed
 
@@ -6,8 +6,11 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Polander | | yes | |
+| Polander | | yes | the book's spelling of Palander |
 
 ## gloss
 
-Lieut. Polander's eye-witness account of a Chukchee herd, as [[source:nordenskiold-1882]] gives it (chukchi-1-122).
+Lieutenant Louis Palander, who commanded the *Vega*, describing as an eye-witness a
+docile Chukchee herd that came every morning to greet its master (chukchi-1-122),
+as [[source:nordenskiold-1882]] gives it, II, pp. 17, 18. The book spells him
+*Polander*.
