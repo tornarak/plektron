@@ -11,6 +11,7 @@
 | Monuments, I | | yes | |
 | Monuments II | | yes | |
 | Monuments I | | yes | |
+| Monuments of the History of Siberia in the XVIII Century | | yes | |
 
 ## gloss
 

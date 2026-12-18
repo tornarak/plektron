@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Müller | | yes | |
 
 ## gloss
 

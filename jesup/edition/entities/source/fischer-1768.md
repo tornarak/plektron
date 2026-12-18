@@ -11,6 +11,7 @@
 | Fischer, I | | yes | |
 | Fischer II | | yes | |
 | Fischer I | | yes | |
+| Fischer | | yes | |
 
 ## gloss
 

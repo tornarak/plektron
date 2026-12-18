@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Supplements to the Works of the Holy Fathers | | yes | |
 
 ## gloss
 

@@ -11,6 +11,7 @@
 | Andriyevich, I | | yes | |
 | Andriyevich II | | yes | |
 | Andriyevich I | | yes | |
+| Andriyevich | | yes | |
 
 ## gloss
 

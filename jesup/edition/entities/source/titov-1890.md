@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Titov | | yes | |
 
 ## gloss
 

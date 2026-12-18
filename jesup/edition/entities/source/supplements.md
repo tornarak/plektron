@@ -13,6 +13,7 @@
 | Supplements IV | | yes | |
 | Supplements, V | | yes | |
 | Supplements V | | yes | |
+| Supplements to the Historical Acts | | yes | |
 
 ## gloss
 

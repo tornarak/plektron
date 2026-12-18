@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Archive of the Senate | | yes | |
 
 ## gloss
 

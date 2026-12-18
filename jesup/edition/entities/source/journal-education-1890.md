@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Journal of the Department of Education | | yes | |
 
 ## gloss
 
