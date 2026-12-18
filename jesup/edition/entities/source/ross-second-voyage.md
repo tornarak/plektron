@@ -1,6 +1,8 @@
 # source:ross-second-voyage — Ross, Second Voyage
 
 - status: proposed
+- link: wikidata:Q139977433
+- link: url:https://archive.org/details/narrativeofsecon00ross_2
 
 ## aliases
 

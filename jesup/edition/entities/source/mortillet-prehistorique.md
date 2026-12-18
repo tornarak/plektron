@@ -1,6 +1,8 @@
 # source:mortillet-prehistorique — Mortillet, Le Préhistorique
 
 - status: proposed
+- link: wikidata:Q51376445
+- link: url:https://archive.org/details/leprehistoriquea00mort
 
 ## aliases
 

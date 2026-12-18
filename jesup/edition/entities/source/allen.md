@@ -1,6 +1,7 @@
-# source:allen — Allen, on the spotted seal
+# source:allen — Allen, The Hair Seals of the North Pacific
 
 - status: proposed
+- link: url:https://archive.org/details/bulletinofameri161902newy
 
 ## aliases
 
@@ -10,7 +11,9 @@
 
 ## gloss
 
-Professor J. A. Allen's identification of the spotted seal as a new sub-species of
-*Phoca ochotensis* (chukchi-1-151) — [[taxon:phoca-ochotensis-macrodens]]. The book
-names no work; the description is probably Allen's 1902 paper on the hair seals of
-the North Pacific, in the American Museum's *Bulletin*.
+J. A. Allen's "The Hair Seals (Family Phocidæ) of the North Pacific Ocean and
+Bering Sea", *Bulletin of the American Museum of Natural History* XVI (1902),
+article XXXIV, from p. 459, written on seals Bogoras collected for the Jesup
+expedition. It names the spotted seal a new sub-species of *Phoca ochotensis*,
+[[taxon:phoca-ochotensis-macrodens]] — the identification chukchi-1-151 reports.
+The book names no work.

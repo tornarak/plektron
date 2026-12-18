@@ -2,6 +2,7 @@
 
 - status: proposed
 - part-of: source:vega-1882
+- link: url:https://archive.org/details/vegaexpeditionen01nord
 
 ## aliases
 
