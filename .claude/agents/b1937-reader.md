@@ -164,6 +164,9 @@ Not entries, and no row:
   `note:`
 - a **quire mark** at the foot of a column: digits and a dash (`1—1796`). Say so
   in `note:`
+- a **footnote** under a short rule at the foot of a column. Key it whole, as
+  printed, in its own comment, `<!-- footnote 1: … -->`, and keep its marker
+  (`¹`) where it prints in the row it belongs to
 
 ## Rows
 
@@ -177,6 +180,11 @@ example. A run-over line is not a row; join it to the row it continues.
 | stem header | the header: `inæp/enap`, or `aacek` when one line | empty | whatever is printed with it (`см. ælvæ/alva`), else empty | initials to its right |
 | derived word / phrase | empty | the Chukchi up to the POS tag or the dash | everything after, verbatim | initials to its left |
 | page opens mid-gloss | empty | empty | the carried-over text | empty |
+| Russian-only line under a header (`-lqəl (1)`, then `суфф. …` on its own line) | empty | empty | the line | empty |
+
+A header row's `gloss` takes only what prints **on the header's own line**. A
+line printed under it with no Chukchi form is a line-start like any other: a
+row of its own, the header row's `gloss` left empty.
 
 - **The stem is written in one cell, row 1 before row 2, joined by `/`.**
   The same `/` notation for a stacked pair anywhere else: inside a gloss

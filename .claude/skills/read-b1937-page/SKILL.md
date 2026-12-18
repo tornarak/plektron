@@ -57,7 +57,10 @@ for linking, not for checking a reading):
   Russian: on the Chukchi the layer is no witness. Most disagreements are the
   layer's own garbles. A **long `keyed only` run** is a stretch the layer does
   not have (a lacuna), and there the scan is the only check: read the block
-  yourself.
+  yourself. On the Chukchi the layer cannot say which letter, but it can say
+  **how many strokes**: for `ƅl` against `ƅll`, or `m` against `n`, its line
+  (`pdftotext -f N -l N -layout` on the PDF) counted the uprights without
+  knowing the language, and twice settled what a 4× crop did not.
 - **The reports.** A reader that says it guessed without marking `{?}` has
   told you where to look; a reader that reports no doubt on a poor raster has
   not.
