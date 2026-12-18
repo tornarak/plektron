@@ -1,6 +1,10 @@
 # place:pokhotsk — Pokhotsk
 
 - status: proposed
+- within: river:kolyma
+- geo: 69.0842 160.972
+- link: wikidata:Q2238874
+- link: wikipedia:Pokhodsk
 
 ## aliases
 
@@ -10,4 +14,9 @@
 
 ## gloss
 
-(unwritten)
+The Cossack village on the Lower Kolyma, "the centre of the ancient Cossack
+population" (chukchi-3-119), where Bogoras collected; modern Pokhodsk, on the
+left bank of the Pokhodskaya channel, the delta's western arm — the book's "at the
+western mouth" (chukchi-3-164) — about 40 km north-west of Chersky. A settlement
+since the 1640s, so the book's village and the modern one are taken to be the
+same site.
