@@ -61,9 +61,14 @@ case "$COMMAND" in
     exit 2 ;;
 esac
 
-if printf '%s' "$COMMAND" | grep -qE '^uv run python scratch/chukchi/b1937\.py zoom b1937-[0-9]{3} [LR] [0-9]+ [0-9]+( --scale [1-4])?$'; then
+# The script by its repo-relative path, or by its absolute path in this
+# project: a reader inherits the coordinator's cwd, and from anywhere but the
+# repo root the relative path does not resolve (batch 14 lost every zoom).
+ZOOM_ARGS=' zoom b1937-[0-9]{3} [LR] [0-9]+ [0-9]+( --scale [1-4])?$'
+SCRIPT_ABS=$(printf '%s' "$CLAUDE_PROJECT_DIR/scratch/chukchi/b1937.py" | sed 's/[.[\*^$/]/\\&/g')
+if printf '%s' "$COMMAND" | grep -qE "^uv run python (scratch/chukchi/b1937\\.py|$SCRIPT_ABS)$ZOOM_ARGS"; then
   allow "b1937.py zoom on a page raster"
 fi
 
-echo "Blocked. Your Bash surface is exactly: uv run python scratch/chukchi/b1937.py zoom b1937-NNN L|R Y0 Y1 [--scale 1-4]. Read answers what is in a file and zoom prints the path it wrote; there is no ls, cat, grep, convert or python here. If something you need is missing, say so in your report." >&2
+echo "Blocked. Your Bash surface is exactly: uv run python $CLAUDE_PROJECT_DIR/scratch/chukchi/b1937.py zoom b1937-NNN L|R Y0 Y1 [--scale 1-4] (the relative scratch/chukchi/b1937.py works from the repo root). Read answers what is in a file and zoom prints the path it wrote; there is no ls, cat, grep, convert or python here. If something you need is missing, say so in your report." >&2
 exit 2

@@ -24,6 +24,11 @@ Which pages are keyed is the `entries/` directory itself.
   `$CLAUDE_PROJECT_DIR`, and so does the agent's memory. From `scratch/` the hook
   path does not exist and **the guard silently never runs**: no reader is blind
   to the text layer, and nothing says so.
+- **Dispatch with the shell at the repo root.** Readers inherit the
+  coordinator's working directory. From `entries/` the zoom command's
+  relative path does not resolve, and a reader then reads the whole page
+  unzoomed (batch 14). The guard now also accepts the absolute path, but the
+  memory and raster paths a reader builds are still relative.
 - **An edit to the agent file reaches readers only after a restart.** If the
   contract was amended this session, the next batch runs the old one.
 - Pages are `b1937-NNN`, the PDF page; the body is 049–212. **The contract's

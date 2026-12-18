@@ -199,7 +199,10 @@ row of its own, the header row's `gloss` left empty.
   `form`). A header that prints **several pairs** keeps them in one cell with
   the connective as printed (`cƅcgƅ; -cgƅ; -lgƅ`). Stems printed side by side
   are often separated on the lower line by a raised `’` alone: key it as `’`
-  U+2019 where it prints (`giwkæw/gewkaw’ giwqæw/gewqaw`).
+  U+2019 where it prints (`giwkæw/gewkaw’ giwqæw/gewqaw`). Where the upper line
+  prints `;` (or a dot) and the lower a `’` between the same two pairs, the two
+  marks are one semicolon split across the lines: key `;` once, pair by pair
+  (`kƅŋæw/kƅŋaw; -tkƅŋæw/-tkƅŋaw`), never line by line.
 - **`(1)` or `(2)` after a stem is the book's row mark** — it says which vowel
   row a stem with only neutral vowels belongs to. It stays in the `stem` cell
   exactly as printed, spacing included (`mƅmn(2)`, `pƅtqə (2)`).
