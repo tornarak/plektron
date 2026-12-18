@@ -8,7 +8,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Small-pox | en | no | |
 | small-pox | en | once | |
 
 ## gloss
