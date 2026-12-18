@@ -7,7 +7,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Europeans | | yes | |
-| European | | no | |
 
 ## gloss
 

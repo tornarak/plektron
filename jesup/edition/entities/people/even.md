@@ -10,7 +10,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Lamut | | once | |
-| Lamut language | | no | |
 
 ## gloss
 

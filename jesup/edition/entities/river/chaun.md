@@ -10,7 +10,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Chaun | | no | can be the river, the bay, or the surrounding plain |
+| Chaun | | no | also the country around it |
+| Chaun River | | yes | |
 
 ## gloss
 

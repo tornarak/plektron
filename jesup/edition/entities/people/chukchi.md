@@ -19,7 +19,6 @@
 | lɪˊê-oraˊwêʟ̣at | ckt | yes | |
 | Luoravetlan | | yes | |
 | Chukchee | | once | |
-| Chukchee language | | no | |
 
 ## gloss
 

@@ -12,6 +12,5 @@
 | Koryak | | once | |
 | Reindeer Koryak | | yes | |
 | Maritime Koryak | | yes | |
-| Koryak language | | no | |
 | Lɪˊê-taˊn˙ñɪt | ckt | yes | |
 
