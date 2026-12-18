@@ -51,9 +51,14 @@ from lxml import etree
 
 from .context import tier1_terms
 from .langs import is_tier1
-from .ns import XML_LANG
 from .refs import norm_ref
-from .validate import ADOPTED
+from .validate import ADOPTED, _lang_of
+
+
+def lang_of(el) -> str | None:
+    """The element's language, its own or an ancestor's; None where none says."""
+    v = _lang_of(el, default="")
+    return v or None
 
 
 def expand_page(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
@@ -92,7 +97,11 @@ def expand_page(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
         name = etree.QName(el).localname
         got = terms.get(idx.strip())
         held = "".join(el.itertext()).strip()
-        if not is_tier1(el.get(XML_LANG)):
+        # Inherited, not only its own: a ruled form arrives as
+        # `<foreign xml:lang resp><seg index>…</seg></foreign>`, the language and
+        # its rank on the outer element and the glyphs on the inner one, which is
+        # the one this stamps.
+        if not is_tier1(lang_of(el)):
             reason = f"<{name}> carries no Tier-1 xml:lang"
         elif got is None:
             reason = (f"no term {idx} on this page — "

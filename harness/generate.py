@@ -72,6 +72,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -488,8 +489,10 @@ def _digest(ref: str, root: Path) -> str:
         h.update(p.read_bytes())
     h.update(json.dumps(load_opens(root).get("pages", {}).get(norm_ref(ref)),
                         sort_keys=True).encode())
-    for name in (rulings.HYPHENS, rulings.NOTES):
-        if (p := root / "config" / name).exists():
+    for p in (root / "config" / rulings.HYPHENS, root / "config" / rulings.NOTES,
+              rulings.lang_dir(root) / rulings.LANG_FORMS,
+              rulings.lang_dir(root) / rulings.LANG_OVERRIDES):
+        if p.exists():
             h.update(p.read_bytes())
     return h.hexdigest()[:16]
 
@@ -661,7 +664,7 @@ def _assign(recs: list[dict], bands: list[dict]) -> list[list[dict]]:
 
 
 def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
-                 offsets: list[int]) -> list[tuple[int, int, str, str]]:
+                 offsets: list[int], lang_of=None) -> list[tuple[int, int, str, str]]:
     """Ratified Tier-1 tokens, as spans over the block's joined text.
 
     The wrap is `<foreign index="N">Uweˊlen</foreign>` — **the ratified text in
@@ -694,6 +697,15 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
     than searched for in the joined block: `tier1_terms` reports which line it
     found a token on, and a token occurring on two lines would otherwise resolve
     to the first both times.
+
+    **A ruled language nests, one claim per element.** Where `lang_of` answers —
+    an override, the language table, or an entity alias's language — the span is
+    `<foreign xml:lang="ckt" resp="#llm"><seg index="7">Uweˊlen</seg></foreign>`:
+    the outer `@resp` is the language's rank and holds no text of its own, the
+    inner `<seg>` holds the glyphs and takes `#gt` from `tei expand`, so neither
+    rank is made to speak for the other. That is the shape `<rs resp="#mz">`
+    already has over a `<foreign>`, and for the same reason. A form ruled not
+    foreign (`none`) gets no wrap at all.
     """
     spans = []
     for (index, text), base in zip(rows, offsets, strict=True):
@@ -707,10 +719,42 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                 # reviewer is told to read the page rather than handed a handle
                 # pointing at half a word.
                 continue
-            spans.append((base + i, base + i + len(t["text"]),
-                          f'<foreign index="{t["index"]}">', "</foreign>"))
             pos = i + len(t["text"])
+            ruled = lang_of(t["text"], index) if lang_of else None
+            if ruled is None:
+                tags = (f'<foreign index="{t["index"]}">', "</foreign>")
+            elif ruled[0] == rulings.NOT_FOREIGN:
+                continue
+            else:
+                tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">'
+                        f'<seg index="{t["index"]}">', "</seg></foreign>")
+            spans.append((base + i, base + i + len(t["text"]), *tags))
     return spans
+
+
+def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict):
+    """`(form, line index) → (lang, rank) | None`: override, then the language
+    table, then an entity alias's language (`#mz`), else unjudged.
+
+    An override is keyed by the line's ALTO `@ID`, which `gt/ocr/` never
+    renumbers, so it outlives every edit but one to the line it judged.
+    """
+    from .entities import alias_langs
+    page = stem_for(ref, root)
+    line_id = {r["index"]: r.get("line_id") for r in recs}
+    over = rulings.language_overrides(root)
+    forms = rulings.languages(root)
+    aliases = alias_langs(ents)
+
+    def lang_of(form: str, index: int) -> tuple[str, str] | None:
+        form = unicodedata.normalize("NFD", form)
+        hit = over.get((page, line_id.get(index), form)) or forms.get(form)
+        if hit is not None:
+            return hit[0], rulings.LANG_RANK[hit[1]]
+        if form in aliases:
+            return aliases[form], "#mz"
+        return None
+    return lang_of
 
 
 def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict) -> str | None:
@@ -1130,6 +1174,7 @@ def build(ref: str, root: Path = Path("."),
     # page until a sweep's profile put `entities.load` alone at 68% of the run.
     store, ents, autos = sh.store, sh.ents, sh.autos
     cited, sigla = sh.cited, sh.sigla
+    lang_of = _lang_resolver(ref, root, recs, ents)
     pending: list[dict] = []          # candidates, to be commented after the block
     # **The hyphens the corpus could not account for, and the lines already set.**
     # A verdict is commented after the block its line sits in, which is where a
@@ -1166,7 +1211,7 @@ def build(ref: str, root: Path = Path("."),
             offsets.append(at)
             at += len(t) + 1                  # +1 for the joining newline
         full = "\n".join(texts)
-        spans = _tier1_spans(rows, by_line, offsets)
+        spans = _tier1_spans(rows, by_line, offsets, lang_of)
         spans, links, cands = _entity_spans(full, spans, ents, autos,
                                             sigla, store, once)
         pending.extend(cands)
@@ -1187,7 +1232,7 @@ def build(ref: str, root: Path = Path("."),
            "outside_zones": 0, "unknown_labels": "",
            "figures": 0, "notes_anchored": 0, "noterefs": 0,
            "milestones": 0, "milestones_missing": 0, "commentary": 0,
-           "hyphens_closed": 0, "hyphens_open": 0}
+           "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0}
     # Counted off the verdicts and not off the comments below, because the two
     # answer different questions and only one of them is about this page: a
     # closed hyphen leaves no mark in the file at all, which is the point of
@@ -1823,7 +1868,7 @@ def build(ref: str, root: Path = Path("."),
             if not n and (ref, line_ids.get(head)) in runovers:
                 # Ruled foot-text running over from the previous page
                 # (`config/notes.md`): the question is answered, so not asked.
-                rep["notes_ruled"] = rep.get("notes_ruled", 0) + 1
+                rep["notes_ruled"] += 1
             elif not n:
                 body.append(
                     '      <!-- note (no marker): no marker at the head of this '
@@ -1856,7 +1901,10 @@ def build(ref: str, root: Path = Path("."),
     # file actually carries is the thing a reviewer meets, and a counter kept
     # alongside can disagree with it.
     doc_body = "\n".join(body)
-    rep["handles"] = doc_body.count("<foreign index=")
+    # A judged form's handle is on its inner `<seg>`; an unjudged one's on the
+    # `<foreign>` itself. Both are handles `tei expand` resolves.
+    rep["handles"] = doc_body.count("<foreign index=") + doc_body.count("<seg index=")
+    rep["langs_ruled"] = doc_body.count("<foreign xml:lang=")
     # Two things now carry `#mz` and they are two different acts, so they are
     # counted apart: `links` is the entity store applied to a name, `figrefs` the
     # printed cross-references marked. Counting the rank alone would have folded
@@ -2087,5 +2135,5 @@ def skipped(ref: str, why: str = "") -> dict:
             "outside_zones": 0, "unknown_labels": "",
             "figures": 0, "notes_anchored": 0, "noterefs": 0,
             "milestones": 0, "milestones_missing": 0, "commentary": 0,
-            "hyphens_closed": 0, "hyphens_open": 0,
+            "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
             "written": False, "why": why}

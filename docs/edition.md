@@ -2646,7 +2646,7 @@ hand-maintained pair of pointers is two facts that will disagree.
 
 **An entry holds an editor's note and nothing else.** Everything else on the card
 — the imputed pronunciation, the pages and printed lines from `gt/ocr/`, the
-language and the printed gloss from committed TEI — is derived on every load and
+language from its ruling (below) and the printed gloss from committed TEI — is derived on every load and
 never copied in. A stored copy would go stale in the direction that hides it: the
 entry would still read as an entry. `## glosses` and `## attestations` are
 refused at the parser so they cannot be written by accident, not merely left
@@ -2673,6 +2673,52 @@ bucket's form does, so a caller wanting every attested form can union the two
 without going back to the corpus, and the index prints `—` in the key column
 rather than leaving it blank: the missing address is a limitation of the
 instrument, not a gap in the row.
+
+### A form's language is ruled once, by form
+
+Which language a Tier-1 form is in was a collator's to say, on every page, by
+writing `xml:lang` onto the generated `<foreign>` — 2,997 questions on 492 pages
+as of 2026-12-17, most of them forms set once. It is a ruling now, and the page
+carries it by construction (`docs/open-questions.md`, "Collation could write
+rulings rather than pages").
+
+**The rulings are the lexicon's**, in `edition/lexicon/languages/`: `forms.md`
+rules a form wherever it stands (`| form | lang | status | note |`), and
+`overrides.md` one occurrence of it, keyed by its book-qualified page and its
+line's ALTO `@ID`, for a form the book sets in two languages. `lang` is a
+`langs.py` code, or `none` for a form that is not foreign at all — `Döring`,
+whose diaeresis the detector rightly fires on. The form is the lexicon's own
+identity, exact and NFD. A subdirectory, so the store's per-form note files and
+the two tables never meet in one glob. `lexicon check` gates them.
+
+**Where no ruling stands, the entity store may answer.** An alias already says
+what language a name is in; where every claim on a form is ratified and names
+one language (`entities.alias_langs`), the generator writes it at `#mz`. An
+override outranks a form's row, and a row outranks an alias.
+
+**The language and the glyphs are two claims, so they are two elements.**
+
+```xml
+<foreign xml:lang="ckt" resp="#llm"><seg index="7">Uweˊlen</seg></foreign>
+```
+
+The outer `@resp` is the language's rank and the element holds no text of its
+own; the inner `<seg>` holds the glyphs and `tei expand` gives it `#gt` against
+`gt/ocr/`. One `@resp` had been made to speak for both, and `tei expand` rewrote
+it to `#gt` — so a model's language came out reading as ratified. It is the shape
+`<rs resp="#mz">` already has over a `<foreign>`. A proposed ruling is `#llm`, a
+ratified one `#gt`, an alias's `#mz`; `validate` re-derives the last two from
+their stores on every run, so a ruling withdrawn or an alias un-ratified fails
+the page rather than standing.
+
+**The proposals come by form, from a reader that sees every context.**
+`lexicon pending` lists every form nothing rules yet with each line it stands on;
+the `lang-reader` agent (`.claude/agents/lang-reader.md`) takes one batch and
+writes its proposals to a file of its own; `lexicon propose` merges a batch at
+`proposed`, refused whole on any defect. The evidence is the book's — the
+sentence that names the language, the people the passage is about — and never a
+form's shape: deciding from spelling is the firewall's failure one category over
+from glyphs. A form the reader cannot decide stays unjudged.
 
 ### The address, and why it is not the key
 

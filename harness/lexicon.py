@@ -237,9 +237,23 @@ def check(root: Path = Path(".")) -> dict:
         if rec["see"] == form:
             errors.append(f"{rec['path']}: `see:` points at its own form")
 
+    # The language rulings sit in a subdirectory, so the per-form glob above never
+    # meets them; a malformed table is the store's error like any other.
+    from . import rulings
+    langs: dict = {}
+    over: dict = {}
+    try:
+        langs = rulings.languages(root)
+        over = rulings.language_overrides(root)
+    except rulings.Malformed as e:
+        errors.append(f"{rulings.LANG_DIR}/{e}")
+
     return {"entries": len(store),
             "proposed": sum(1 for r in store.values()
                             if r["status"] == "proposed"),
+            "languages": len(langs),
+            "languages_proposed": sum(1 for v in langs.values() if v[1] == "proposed"),
+            "language_overrides": len(over),
             "unkeyable": unkeyable,
             "errors": errors,
             "ok": not errors}

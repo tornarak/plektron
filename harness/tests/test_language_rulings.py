@@ -1,0 +1,220 @@
+"""Language rulings: a form's language from the store, nested apart from its glyphs.
+
+`edition/lexicon/languages/` rules a form (`forms.md`) or one occurrence of it
+(`overrides.md`); an entity alias's language is the rule's fallback. The page
+carries `<foreign xml:lang resp><seg index>…</seg></foreign>` — the language's
+rank on the outer element, the glyphs' on the inner — and `validate`
+re-derives the language's rank from the stores.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+from harness import generate as gen
+from harness import rulings
+from harness.tests.test_entities import entry
+from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_lexicon_tokens import nfd
+
+FORM = nfd("Uweˊlen")
+BLOCKS = [("MainZone-P", lines_at([nfd("They came to Uweˊlen in the spring.")]))]
+
+
+def _table(tmp_path: Path, name: str, header: str, rows: list[str]) -> None:
+    d = tmp_path / "edition" / "lexicon" / "languages"
+    d.mkdir(parents=True, exist_ok=True)
+    cols = header.count("|") - 1
+    (d / name).write_text(header + "\n|" + "---|" * cols + "\n"
+                          + "\n".join(nfd(r) for r in rows) + "\n", encoding="utf-8")
+
+
+FORMS = "| form | lang | status | note |"
+OVER = "| page | line | form | lang | status | note |"
+
+
+def _page(tmp_path: Path) -> str:
+    stores(tmp_path, "1-021", BLOCKS)
+    doc, _ = gen.build("1-021", tmp_path)
+    return doc
+
+
+def _claim(doc: str) -> tuple[str, str] | None:
+    m = re.search(r'<foreign xml:lang="([^"]+)" resp="([^"]+)"><seg index="\d+">'
+                  + re.escape(FORM) + r"</seg></foreign>", doc)
+    return (m.group(1), m.group(2)) if m else None
+
+
+def test_an_unruled_form_stays_the_question_it_was(tmp_path):
+    doc = _page(tmp_path)
+    assert _claim(doc) is None
+    assert re.search(r'<foreign index="\d+">' + re.escape(FORM), doc)
+
+
+def test_an_alias_language_is_written_by_rule(tmp_path):
+    """The alias table already says the name is Chukchi; nested, at `#mz`."""
+    entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
+    assert _claim(_page(tmp_path)) == ("ckt", "#mz")
+
+
+def test_an_unratified_alias_writes_nothing(tmp_path):
+    entry(tmp_path, "place:uelen", status="proposed", aliases=[("Uweˊlen", "yes", "ckt")])
+    assert _claim(_page(tmp_path)) is None
+
+
+def test_a_proposed_ruling_is_llm_and_a_ratified_one_gt(tmp_path):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
+    assert _claim(_page(tmp_path)) == ("ckt", "#llm")
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | ratified | |"])
+    assert _claim(_page(tmp_path)) == ("ckt", "#gt")
+
+
+def test_the_table_outranks_the_alias_and_an_override_outranks_both(tmp_path):
+    entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | kpy | proposed | |"])
+    assert _claim(_page(tmp_path)) == ("kpy", "#llm")
+    _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
+           ["| chukchi-1-021 | l1_1 | Uweˊlen | ypk | ratified | |"])
+    assert _claim(_page(tmp_path)) == ("ypk", "#gt")
+
+
+def test_an_override_on_another_line_applies_to_nothing(tmp_path):
+    _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
+           ["| chukchi-1-021 | l9_9 | Uweˊlen | ypk | ratified | |"])
+    assert _claim(_page(tmp_path)) is None
+
+
+def test_a_form_ruled_not_foreign_is_set_as_text(tmp_path):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | none | proposed | |"])
+    doc = _page(tmp_path)
+    assert "<foreign" not in doc and FORM in doc
+
+
+@pytest.mark.parametrize("row", [
+    "| Uweˊlen | xx | proposed | |",          # not a langs.py code
+    "| Uweˊlen | ckt | maybe | |",             # not a status
+    "| Uweˊlen | ckt | proposed |",            # a cell short
+])
+def test_a_malformed_language_row_raises(tmp_path, row):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, [row])
+    with pytest.raises(rulings.Malformed):
+        rulings.languages(tmp_path)
+
+
+def test_a_form_ruled_twice_raises(tmp_path):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS,
+           ["| Uweˊlen | ckt | proposed | |", "| Uweˊlen | kpy | proposed | |"])
+    with pytest.raises(rulings.Malformed, match="ruled twice"):
+        rulings.languages(tmp_path)
+
+
+# --- validate re-derives the language's rank ---------------------------------
+
+
+def _errors(tmp_path: Path, doc: str) -> list[str]:
+    from harness.validate import validate
+    out = tmp_path / "tei" / "chukchi-1-021.xml"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc, encoding="utf-8")
+    return validate(out, {"page_ref": "1-021", "root": str(tmp_path),
+                          "figures_on_page": [], "ocr_lines": [],
+                          "toc_window": []}).errors
+
+
+def _lang_errors(errs: list[str]) -> list[str]:
+    return [e for e in errs if "for its language" in e or "took from the entity" in e]
+
+
+def test_a_rule_language_the_store_still_backs_passes(tmp_path):
+    entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
+    assert not _lang_errors(_errors(tmp_path, _page(tmp_path)))
+
+
+def test_a_rule_language_the_store_no_longer_backs_fails(tmp_path):
+    p = entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
+    doc = _page(tmp_path)
+    p.unlink()
+    assert _lang_errors(_errors(tmp_path, doc))
+
+
+def test_a_gt_language_whose_ruling_was_withdrawn_fails(tmp_path):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | ratified | |"])
+    doc = _page(tmp_path)
+    assert not _lang_errors(_errors(tmp_path, doc))
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
+    assert _lang_errors(_errors(tmp_path, doc))
+
+
+def test_expand_stamps_the_glyphs_not_the_language(tmp_path):
+    """`tei expand` resolves the inner handle and rewrites the inner rank; the
+    language keeps its own."""
+    from harness.expand import expand_page
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
+    doc = _page(tmp_path)
+    _errors(tmp_path, doc)                      # writes tei/chukchi-1-021.xml
+    rep = expand_page("1-021", tmp_path, commit=True)
+    assert [x["element"] for x in rep["resolved"]] == ["seg"]
+    got = (tmp_path / "tei" / "chukchi-1-021.xml").read_text(encoding="utf-8")
+    assert (f'<foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">{FORM}</seg>'
+            f"</foreign>") in got
+
+
+# --- the pass: pending, and a reader's batch merged ---------------------------
+
+
+def _batch(tmp_path: Path, forms: list[str], overrides: list[str] = ()) -> Path:
+    p = tmp_path / "batch-01.md"
+    text = FORMS + "\n|---|---|---|---|\n" + "\n".join(nfd(r) for r in forms) + "\n"
+    if overrides:
+        text += "\n" + OVER + "\n|---|---|---|---|---|---|\n" + \
+            "\n".join(nfd(r) for r in overrides) + "\n"
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def test_pending_lists_an_unruled_form_with_its_line(tmp_path):
+    stores(tmp_path, "1-021", BLOCKS)
+    got = rulings.language_pending(tmp_path, ["1-021"])
+    assert [f["form"] for f in got] == [FORM]
+    occ = got[0]["occurrences"][0]
+    assert occ["page"] == "chukchi-1-021" and occ["line"] == "l1_1"
+    assert "came to" in occ["text"]
+
+
+def test_pending_skips_a_ruled_form_and_an_alias_language(tmp_path):
+    stores(tmp_path, "1-021", BLOCKS)
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
+    assert rulings.language_pending(tmp_path, ["1-021"]) == []
+    (tmp_path / "edition" / "lexicon" / "languages" / rulings.LANG_FORMS).unlink()
+    entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
+    assert rulings.language_pending(tmp_path, ["1-021"]) == []
+
+
+def test_a_batch_merges_at_proposed(tmp_path):
+    b = _batch(tmp_path, ["| Uweˊlen | ckt | proposed | a Chukchee village |"],
+               ["| chukchi-1-021 | l1_1 | Keˊlet | ckt | proposed | |"])
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert (rep["forms"], rep["overrides"], rep["errors"]) == (1, 1, [])
+    assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}
+    assert len(rulings.language_overrides(tmp_path)) == 1
+
+
+@pytest.mark.parametrize("row,why", [
+    ("| Uweˊlen | ckt | ratified | |", "only a human ratifies"),
+    ("| Uweˊlen | xx | proposed | |", "langs.py code"),
+])
+def test_a_bad_batch_is_refused_whole(tmp_path, row, why):
+    b = _batch(tmp_path, ["| Keˊlet | ckt | proposed | |", row])
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any(why in e for e in rep["errors"]) and not rep["committed"]
+    assert rulings.languages(tmp_path) == {}
+
+
+def test_a_form_already_ruled_is_refused(tmp_path):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
+    b = _batch(tmp_path, ["| Uweˊlen | kpy | proposed | |"])
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any("already ruled" in e for e in rep["errors"])
+    assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}

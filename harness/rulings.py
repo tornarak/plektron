@@ -26,16 +26,41 @@ front of a reader; it can only stop applying.
 
 Malformed tables raise rather than skip a row, because a ruling silently dropped
 reads exactly like a question nobody answered.
+
+**Languages are the one kind that is not the text's**, and so live in the
+workspace's lexicon, `edition/lexicon/languages/`, not in `config/`: which
+language a form is in is something a reader is shown (the card names it, the
+TEI's `xml:lang` carries it), and the same form in another of the author's
+books is the same word. `forms.md` rules a form wherever it stands —
+`| form | lang | status | note |` — and `overrides.md` rules one occurrence,
+`| page | line | form | lang | status | note |`, the page book-qualified
+(`chukchi-1-044`) because the store is shared. `lang` is a `langs.py` code, or
+`none` for a form that is not foreign at all (`Döring`); `status` is `proposed`
+until a human ratifies it, and the rank the TEI carries follows it.
 """
 from __future__ import annotations
 
 import unicodedata
 from pathlib import Path
 
+from .langs import LANGS
+from .layout import shared
+
 HYPHENS = "hyphens.md"
 NOTES = "notes.md"
 HYPHEN_RULINGS = ("close", "keep")
 NOTE_RULINGS = ("continues",)
+
+LANG_DIR = "edition/lexicon/languages"
+LANG_FORMS = "forms.md"
+LANG_OVERRIDES = "overrides.md"
+#: The ruling that a detected form is not foreign: the generator sets it as text.
+NOT_FOREIGN = "none"
+LANG_STATUSES = ("proposed", "ratified")
+#: The rank a ruled language carries in the TEI. A proposal is a model's work
+#: awaiting ratification; a ratified ruling is transcluded from this store and
+#: re-derived from it by `validate` on every run.
+LANG_RANK = {"proposed": "#llm", "ratified": "#gt"}
 
 
 class Malformed(ValueError):
@@ -46,8 +71,12 @@ def _rows(path: Path, width: int) -> list[tuple[int, list[str]]]:
     """A markdown table's body rows as `(line number, cells)`; none if absent."""
     if not path.exists():
         return []
+    return _table_rows(path.read_text(encoding="utf-8"), path.name, width)
+
+
+def _table_rows(text: str, name: str, width: int) -> list[tuple[int, list[str]]]:
     out, seen_rule = [], False
-    for no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for no, line in enumerate(text.splitlines(), 1):
         s = line.strip()
         if not s.startswith("|"):
             continue
@@ -56,7 +85,7 @@ def _rows(path: Path, width: int) -> list[tuple[int, list[str]]]:
             seen_rule = set(s) <= set("|-: ")
             continue                                  # the header, then the rule
         if len(cells) != width:
-            raise Malformed(f"{path.name}:{no}: {len(cells)} cells, expected {width}")
+            raise Malformed(f"{name}:{no}: {len(cells)} cells, expected {width}")
         out.append((no, [unicodedata.normalize("NFD", c) for c in cells]))
     return out
 
@@ -88,3 +117,192 @@ def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
                             f"{', '.join(NOTE_RULINGS)}")
         out.add((ref, line))
     return out
+
+
+def lang_dir(root: Path = Path(".")) -> Path:
+    return shared(root, LANG_DIR)
+
+
+def _lang_row(path: Path, no: int, form: str, lang: str, status: str) -> None:
+    if not form or (lang != NOT_FOREIGN and lang not in LANGS) \
+            or status not in LANG_STATUSES:
+        raise Malformed(
+            f"{path.name}:{no}: {form!r} {lang!r} {status!r} — a form, a langs.py "
+            f"code or {NOT_FOREIGN!r}, and one of {', '.join(LANG_STATUSES)}")
+
+
+def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
+    """`{form: (lang, status)}` from `edition/lexicon/languages/forms.md`.
+
+    The form is the lexicon's identity — the exact surface form, NFD, case kept —
+    so `Keˊlet` and `keˊlet` are two rulings, as they are two cards."""
+    path = lang_dir(root) / LANG_FORMS
+    out: dict[str, tuple[str, str]] = {}
+    for no, (form, lang, status, _note) in _rows(path, 4):
+        _lang_row(path, no, form, lang, status)
+        if form in out:
+            raise Malformed(f"{path.name}:{no}: {form!r} is ruled twice")
+        out[form] = (lang, status)
+    return out
+
+
+def language_overrides(root: Path = Path(".")) -> dict[tuple[str, str, str],
+                                                      tuple[str, str]]:
+    """`{(page, line @ID, form): (lang, status)}` from `overrides.md` — one
+    occurrence ruled apart from its form, `page` book-qualified."""
+    path = lang_dir(root) / LANG_OVERRIDES
+    out: dict[tuple[str, str, str], tuple[str, str]] = {}
+    for no, (page, line, form, lang, status, _note) in _rows(path, 6):
+        _lang_row(path, no, form, lang, status)
+        if not page or not line:
+            raise Malformed(f"{path.name}:{no}: an override needs its page and line")
+        key = (page, line, form)
+        if key in out:
+            raise Malformed(f"{path.name}:{no}: {key} is ruled twice")
+        out[key] = (lang, status)
+    return out
+
+
+def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
+    """Every Tier-1 form on `refs` that nothing rules yet, with every place it
+    stands: `{form, count, occurrences: [{page, line, chapter, text}]}`, in the
+    order the forms first occur.
+
+    **By form, because the question is the form's.** Three quarters of the
+    untagged forms are set once, so asking per form costs nothing there, and
+    where a form recurs the reader sees all its contexts at once rather than
+    one per page visit — which is also how a form set in two languages shows
+    itself. `text` is the line with its neighbours, from `gt/ocr/`, so the
+    sentence around the form is readable; `line` is the ALTO `@ID` an override
+    is keyed by. A form ruled, overridden at that occurrence, or given a single
+    language by its ratified aliases is not pending.
+    """
+    from .apparatus import folio_index, folio_of
+    from .context import tier1_terms
+    from .entities import alias_index, alias_langs, load
+    from .layout import stem_for
+    from .lines import page_lines
+    from .state import load_toc, toc_containing
+
+    forms, over = languages(root), language_overrides(root)
+    aliases = alias_langs(alias_index(load(root)))
+    toc = load_toc(root)
+    titles = {e["id"]: e["title"] for e in toc}
+    fidx = folio_index(root)
+    acc: dict[str, dict] = {}
+    for done, ref in enumerate(refs, 1):
+        if tick is not None:
+            tick(ref, done, len(refs))
+        terms = tier1_terms(ref, root, keys=False)
+        if not terms:
+            continue
+        page = stem_for(ref, root)
+        recs = page_lines(Path(root) / "gt" / "ocr" / f"{page}.xml", root, ref=ref)
+        order = [r["index"] for r in recs]
+        by_idx = {r["index"]: r for r in recs}
+        open_ = toc_containing(toc, folio_of(ref, fidx))
+        chapter = " › ".join(titles[i] for i in open_ if i in titles)
+        for t in terms:
+            form = unicodedata.normalize("NFD", t["text"])
+            rec = by_idx.get(t["line"])
+            lid = rec.get("line_id") if rec else None
+            if (page, lid, form) in over or form in forms or form in aliases:
+                continue
+            at = order.index(t["line"]) if t["line"] in order else -1
+            near = [by_idx[order[j]].get("text") or ""
+                    for j in (at - 1, at, at + 1) if 0 <= j < len(order)] if at >= 0 else []
+            acc.setdefault(form, {"form": form, "occurrences": []})["occurrences"].append(
+                {"page": page, "line": lid, "chapter": chapter,
+                 "text": " / ".join(s for s in near if s)})
+    out = list(acc.values())
+    for f in out:
+        f["count"] = len(f["occurrences"])
+    return out
+
+
+_FORMS_HEAD = """# Languages: one ruling per form
+
+Which language each Tier-1 form is in, wherever it stands. `lang` is a code from
+`harness/langs.py`, or `none` for a form that is not foreign at all. `status` is
+`proposed` until a human ratifies it; the TEI carries `#llm` for a proposal and
+`#gt` once ratified. Read by `harness/rulings.py`; gated by `lexicon check`.
+
+| form | lang | status | note |
+|---|---|---|---|
+"""
+_OVER_HEAD = """# Languages: one ruling per occurrence
+
+An occurrence ruled apart from its form — the same form set in another language
+on this line. `page` is book-qualified, `line` the ALTO `@ID` in `gt/ocr/`.
+Wins over the form's row and over an entity alias's language.
+
+| page | line | form | lang | status | note |
+|---|---|---|---|---|---|
+"""
+
+
+def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) -> dict:
+    """A reader's batch files into the store, at `proposed` and nothing higher.
+
+    A batch is the two tables of the store's own shape, one reader's, in its own
+    file — so readers working in parallel never write one file, and what a reader
+    proposed can be read whole before it is merged. **Refused whole, not row by
+    row**: a malformed row, a `ratified` row (a reader cannot ratify), or a form
+    the store or another batch already rules, and nothing is written.
+    """
+    from .atomic import write_atomic
+    have_f, have_o = languages(root), language_overrides(root)
+    new_f: dict[str, tuple[str, str, str]] = {}
+    new_o: dict[tuple[str, str, str], tuple[str, str, str]] = {}
+    errors: list[str] = []
+    for p in paths:
+        p = Path(p)
+        text = p.read_text(encoding="utf-8")
+        tables = [t for t in text.split("\n\n") if t.lstrip().startswith("|")]
+        for tbl in tables:
+            width = tbl.lstrip().splitlines()[0].count("|") - 1
+            try:
+                rows = _table_rows(tbl, p.name, width)
+            except Malformed as e:
+                errors.append(str(e))
+                continue
+            for no, cells in rows:
+                try:
+                    if width == 4:
+                        form, lang, status, note = cells
+                        _lang_row(p, no, form, lang, status)
+                    elif width == 6:
+                        page, line, form, lang, status, note = cells
+                        _lang_row(p, no, form, lang, status)
+                    else:
+                        raise Malformed(f"a table of {width} columns is neither kind")
+                except Malformed as e:
+                    errors.append(f"{p.name}: {e}")
+                    continue
+                if status != "proposed":
+                    errors.append(f"{p.name}: {form!r} arrives {status!r} — a batch "
+                                  "proposes; only a human ratifies")
+                elif width == 4 and (form in have_f or form in new_f):
+                    errors.append(f"{p.name}: {form!r} is already ruled")
+                elif width == 4:
+                    new_f[form] = (lang, status, note)
+                elif (page, line, form) in have_o or (page, line, form) in new_o:
+                    errors.append(f"{p.name}: {(page, line, form)} is already ruled")
+                else:
+                    new_o[(page, line, form)] = (lang, status, note)
+    if commit and not errors and (new_f or new_o):
+        d = lang_dir(root)
+        for name, head, rows in (
+                (LANG_FORMS, _FORMS_HEAD,
+                 [f"| {f} | {lang} | {s} | {n} |"
+                  for f, (lang, s, n) in new_f.items()]),
+                (LANG_OVERRIDES, _OVER_HEAD,
+                 [f"| {pg} | {ln} | {f} | {lang} | {s} | {n} |"
+                  for (pg, ln, f), (lang, s, n) in new_o.items()])):
+            if not rows:
+                continue
+            path = d / name
+            old = path.read_text(encoding="utf-8") if path.exists() else head
+            write_atomic(path, old.rstrip("\n") + "\n" + "\n".join(rows) + "\n")
+    return {"forms": len(new_f), "overrides": len(new_o), "errors": errors,
+            "committed": bool(commit and not errors and (new_f or new_o))}

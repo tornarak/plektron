@@ -1012,6 +1012,28 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
     return idx
 
 
+def alias_langs(idx: dict[str, list[dict]]) -> dict[str, str]:
+    """`{form: lang}` for every form whose claims all name one language and all
+    stand ratified — the language a rule may write on a Tier-1 form, at `#mz`.
+
+    The alias table already says what language a name is in (`docs/edition.md`,
+    "An alias says what language it is a name in"), so for a form the store
+    claims this is a lookup, not a reading. **Every claim has to agree and carry
+    a language**: `Aiˊwan` claimed by a Yupik people and a Chukchee one under two
+    languages is a question, and so is a claim with the column blank, which says
+    nobody stated one. Ratified for the same reason `auto_forms` wants it — a rule
+    writing into committed TEI on the strength of an entry nobody has accepted
+    would be a proposal wearing a rule's rank.
+    """
+    out: dict[str, str] = {}
+    for form, claims in idx.items():
+        langs = {c["lang"] or "" for c in claims}
+        if len(langs) == 1 and "" not in langs \
+                and all(c["status"] == "ratified" for c in claims):
+            out[form] = next(iter(langs))
+    return out
+
+
 def auto_forms(idx: dict[str, list[dict]]) -> dict[str, str]:
     """The forms a rule may link without asking → the identity each resolves to.
 

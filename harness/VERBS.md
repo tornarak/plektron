@@ -1434,6 +1434,26 @@ entry.
 --root --json --toon --pager
 ```
 
+### lexicon pending [REF ...]
+**Does** the language pass's worklist: every Tier-1 form on the named pages that no ruling in `edition/lexicon/languages/`, no override at that occurrence and no ratified single-language alias covers, each with every line it stands on — the line and its neighbours, the page, the line's ALTO `@ID` and the chapter — in the order the forms first occur, cut into batches of `--size`.
+**Reads** `gt/ocr/`, `edition/lexicon/languages/`, the entity store, `edition/toc.json`. **Writes** — **Exit** 0.
+**Note** **by form, because the question is the form's.** Three quarters of the untagged forms are set once, and where a form recurs the reader sees every context at once — which is also how a form set in two languages shows itself, and why each occurrence carries the line an override would be keyed by.
+```
+--all      every page gt/ocr/ holds
+--size N   forms per batch [50]
+--batch K  emit batch K only, 1-based; the summary counts them all [all]
+--root --json --toon --pager
+```
+
+### lexicon propose FILE...
+**Does** merges a language reader's batch files — the store's two tables, `| form | lang | status | note |` and `| page | line | form | lang | status | note |` — into `edition/lexicon/languages/forms.md` and `overrides.md`, at `proposed`.
+**Reads** the batch files, `edition/lexicon/languages/`. **Writes** those two tables, with `--commit`. **Exit** 0, or 1 if anything was refused.
+**Note** **refused whole, not row by row**: a malformed row, a `ratified` row — a reader proposes, only a human ratifies — or a form the store or another batch already rules, and nothing is written. A batch per reader is what lets readers work in parallel without writing one file, and lets what a reader proposed be read whole before it lands.
+```
+--commit  write the rows; report otherwise
+--root --json --toon --pager
+```
+
 ### lexicon show FORM...
 **Does** whole records, the editor's note included.
 **Reads** `edition/lexicon/`. **Writes** — **Exit** 0, or 1 if a named form is not in the store.

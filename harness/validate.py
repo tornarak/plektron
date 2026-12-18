@@ -1005,7 +1005,7 @@ def _rule_unexpanded_handle(root, q, ctx, r: Report) -> None:
     """
     for el in root.iter():
         if (isinstance(el.tag, str) and el.get("index") is not None
-                and is_tier1(el.get(XML_LANG))):
+                and is_tier1(_lang_of(el, ""))):
             r.errors.append(
                 f"<{etree.QName(el).localname} index='{el.get('index')}'> was "
                 "never expanded — run `harness tei expand` to write the "
@@ -1298,6 +1298,71 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict,
     return 1
 
 
+def _glyph_child(el):
+    """The `<seg>` holding a language claim's glyphs, or None for a span that
+    holds its own text — the shape a ruled language is generated in
+    (`generate._tier1_spans`): no text of its own, one `<seg>` child."""
+    kids = [c for c in el if isinstance(c.tag, str)]
+    if (len(kids) == 1 and etree.QName(kids[0]).localname == "seg"
+            and not (el.text or "").strip() and not (kids[0].tail or "").strip()):
+        return kids[0]
+    return None
+
+
+def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> None:
+    """The rank of a **language** claim, which holds no glyph of its own.
+
+    `#llm` is a proposal and `#ed` a human's act, as anywhere. `#mz` and `#gt`
+    assert a store and are **re-derived from it here**, so a claim the store no
+    longer backs fails rather than standing: `#mz`, that every claim on the form
+    in the entity store is ratified and names this language
+    (`entities.alias_langs`); `#gt`, that the language table rules it so,
+    ratified — for this form, or for this form on this page
+    (`rulings.languages`, `rulings.language_overrides`). An override's line is
+    not checkable from the page, which carries no line ids, so the page is.
+    """
+    lang = el.get(XML_LANG)
+    if resp is None:
+        r.errors.append(f"PROVENANCE: <{name} xml:lang='{lang}'> {span!r} carries no "
+                        f"@resp — say whose the language is; use resp='{PROPOSED}'")
+        return
+    if resp not in RESP_RANKS:
+        r.errors.append(f"PROVENANCE: <{name}> resp={resp!r} is not a declared rank "
+                        f"({', '.join(sorted(RESP_RANKS))})")
+        return
+    if resp in (PROPOSED, RATIFIED):
+        if ratified and resp == PROPOSED:
+            r.worklist.append(f"unratified language: <{name} xml:lang='{lang}'> "
+                              f"{span!r} still at {PROPOSED}")
+        return
+    if ctx is None or not ctx.get("root"):
+        r.errors.append(f"PROVENANCE: <{name}> {span!r} claims resp={resp!r} for its "
+                        "language, which only the stores can back, and this run has "
+                        "no root to read them from")
+        return
+    from . import rulings
+    from .entities import alias_langs
+    from .layout import stem_for
+    root_p = Path(ctx["root"])
+    form = unicodedata.normalize("NFD", "".join(el.itertext())).strip()
+    if resp == RULED:
+        if alias_langs(alias_index(load(root_p))).get(form) != lang:
+            r.errors.append(
+                f"PROVENANCE: <{name} xml:lang='{lang}'> {span!r} claims {RULED}, a "
+                "language a rule took from the entity store, but no ratified alias "
+                "set gives this form that language alone. Regenerate the page")
+        return
+    page = stem_for(ctx["page_ref"], root_p)
+    backed = rulings.languages(root_p).get(form) == (lang, "ratified") or any(
+        k[0] == page and k[2] == form and v == (lang, "ratified")
+        for k, v in rulings.language_overrides(root_p).items())
+    if not backed:
+        r.errors.append(
+            f"PROVENANCE: <{name} xml:lang='{lang}'> {span!r} claims {resp!r} for its "
+            "language, but edition/lexicon/languages/ holds no ratified ruling of "
+            "this form in this language. Regenerate the page")
+
+
 def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
     """THE check, re-anchored: provenance rank, not agreement with an upstream file.
 
@@ -1365,6 +1430,13 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
         name = etree.QName(el).localname
         span = " ".join("".join(el.itertext()).split())[:40]
         resp = el.get("resp")
+        if (glyphs := _glyph_child(el)) is not None:
+            # The nested shape: the language and its rank here, the glyphs and
+            # theirs on the inner `<seg>`. Each is checked as what it claims.
+            _lang_claim_rank(el, name, span, resp, ctx, r, ratified)
+            el, name, resp = glyphs, "seg", glyphs.get("resp")
+            if resp is None and el.get("index") is not None:
+                continue              # `_rule_unexpanded_handle` names this one
         if resp is None:
             r.errors.append(
                 f"PROVENANCE: <{name} xml:lang='{el.get(XML_LANG)}'> {span!r} carries "
@@ -1449,7 +1521,11 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
         if is_tier1(lang):
             if is_tier1(el.get(XML_LANG)):
                 tier1_spans += 1
-                tier1_adopted += 1 if el.get("resp") == ADOPTED else 0
+                # The glyphs' rank: the inner `<seg>`'s on a nested span, where
+                # the outer `@resp` is the language's.
+                held = _glyph_child(el)
+                tier1_adopted += 1 if (held if held is not None else el).get(
+                    "resp") == ADOPTED else 0
             for ch_ in own_text:
                 if ch_ in rules.lookalike_greps:
                     r.worklist.append(

@@ -32,7 +32,7 @@ from ..ipa import rows as ipa_rows
 from ..lookup import search
 from ..marks import gt_conflicts
 from ..render import progress
-from ._common import action, arg, group, opt, out, verdict
+from ._common import action, arg, group, opt, out, page_refs, refs_arg, verdict
 
 
 def register(cli):
@@ -100,6 +100,25 @@ def register(cli):
             "longer occurs reports as stale. Nothing here is exempted in "
             "`proposal marks`: a proposal records what a reader wrote, and that "
             "is the measurement rather than a defect to silence")
+
+    p = action(g, "pending", run_pending,
+            help="the Tier-1 forms no language ruling, override or ratified alias "
+            "covers yet, each with every line it stands on (with its neighbours), "
+            "its page, line @ID and chapter — the language pass's worklist, in "
+            "batches of --size forms in the order they first occur")
+    refs_arg(p, all_="every page gt/ocr/ holds")
+    opt(p, "--size", type=int, default=50, metavar="N",
+        help="forms per batch [50]")
+    opt(p, "--batch", type=int, default=None, metavar="K",
+        help="emit batch K only, 1-based; the summary counts them all [all]")
+
+    p = action(g, "propose", run_propose,
+            help="merge language-pass batch files — the store's two tables, one "
+            "reader's each — into edition/lexicon/languages/, at `proposed`. "
+            "Refused whole on a malformed or `ratified` row, or a form already "
+            "ruled. Report by default")
+    arg(p, "batches", nargs=-1, required=True, metavar="FILE...")
+    opt(p, "--commit", is_flag=True, help="write the rows; report otherwise")
 
     p = action(g, "lookup", run_lookup,
                help="a ratified native form by a typeable key, with the lines it "
@@ -395,6 +414,32 @@ def run_misses(a) -> int:
         rep = suggest_lexicon(a.root, common=a.common, tick=tick)
     out(a, rep)
     return 0
+
+
+def run_pending(a) -> int:
+    from ..paths import all_refs
+    from ..rulings import language_pending
+    refs = page_refs(a) or all_refs(a.root, "gt/ocr")
+    with progress("reading the pages") as tick:
+        rows = language_pending(a.root, refs, tick=tick)
+    size = max(1, a.size)
+    batches = [rows[i:i + size] for i in range(0, len(rows), size)]
+    out(a, {"forms": len(rows), "occurrences": sum(r["count"] for r in rows),
+            "batches": len(batches), "size": size})
+    if a.batch is not None:
+        if not 1 <= a.batch <= len(batches):
+            raise click.UsageError(f"--batch {a.batch}: there are {len(batches)}")
+        out(a, batches[a.batch - 1], "forms")
+    return 0
+
+
+def run_propose(a) -> int:
+    from pathlib import Path
+
+    from ..rulings import merge_language_batches
+    rep = merge_language_batches(a.root, [Path(b) for b in a.batches], a.commit)
+    out(a, rep)
+    return 1 if rep["errors"] else 0
 
 
 def _emit(a, fn) -> int:
