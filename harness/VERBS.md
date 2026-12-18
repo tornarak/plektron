@@ -146,7 +146,7 @@ whose appearance depends on when the machine last cleared its temp directory is
 not a property of the verb.
 
 **Where `--jobs` appears the sweep is pooled, and it means two different things.**
-Threads on the raster sweeps — `zones check`, `zones paragraphs`, `zones blot`,
+Threads on the raster sweeps — `zones check`, `zones paragraphs`, `zones opens`, `zones blot`,
 `ocr gaps`, `ocr blot`, `fig crops`, `views build`, `scans info`, `scans census`,
 `scans audit`, `scans space` — where the per-page cost is a PNG decode and the
 inflate releases the GIL. **Processes** on the model sweeps — `ocr predict`,
@@ -1367,6 +1367,18 @@ SPLIT     what the leaf is. One of: train, eval, plate, blank, cover, map, appar
 --root --json --toon --pager
 ```
 
+### zones opens [REF ...]
+**Does** measures how each page's first prose line sits — `indented`, `flush to the measure`, or `no witness` where the first flow band is `MainZone-Other` — and sets it beside what the keyed label of the same band asserts (`P` indented, `Continued` flush). Reports the tallies, and a row for every disagreement and every weld (a first line over 1.5× the page's median height, which can hide an indent).
+**Reads** `gt/zones/`, `gt/fig/`, `scans/w-figs-blotted/`, `config/zones.json`.
+**Writes** —
+**Exit** always 0 — measurement.
+**Note** the seam's ink witness, independent of the label by construction: one reads ink, the other is a human's keying, and neither is derived from the other. A disagreement is either a keying slip or a misreading, and this cannot say which. Lines come from `zones paragraphs`' detector; a leading ink cluster at most 4 px wide and 70 px clear of the next is dropped as a speck.
+```
+--all     every keyed page
+--jobs N  worker threads; 1 runs serially and builds no pool [cores, capped]
+--root --json --toon --pager
+```
+
 ### zones blot [REF ...]
 **Does** the figure-blotted training raster — `gt/fig/` zones painted **white**, the declared box and not a pixel more. Distinct from `ocr blot`, which paints in conspicuous colours for a human; this one has to look like blank paper.
 **Reads** `scans/`, `gt/fig/`.
@@ -2179,7 +2191,7 @@ PP-NNN...     which pages; several may be given
 ```
 **Note** **three errors, and the list is short on purpose.** A label the store does not declare; a `Shape/Polygon` that is not the rectangle its own bbox claims; a box off the raster. Each is unarguable — nothing could read the first, nothing does read the second, and the third describes part of a page that does not exist.
 **Note** everything else is a **warning**: configured in `config/zones.json`, exemptable per page, never gating. `captions-lte-figures` is a fact about *this book* (414 pictures to 395 captions, and every caption-heavy page this store ever held turned out to be a segmentation fault). `picture-overlap` and `tiny-picture` were briefly written as errors, on the zone track's model, and that was importing a rule from a geometry regime that does not apply: zones partition the page and form a chain, so an overlap there is unrepresentable and can be refused, while figures are freely placed — an inset sits inside the frame it insets, two pictures on a plate may abut, and a 14×38 px box is suspicious rather than impossible. Over the migrated store the two produce exactly three findings (`1-189`, `1-334`, `2-085`), every one a real thing to look at and not one a thing the store must refuse to hold.
-**Note** a corpus sweep of `gt/` also checks `edition/figure_numbers.json`, the hand-keyed table for the three figures whose number no rule can derive (`docs/apparatus.md`). Each entry names picture zones on a leaf, so it is a claim about *this* store and is verified against it rather than trusted — re-box that leaf and the patch must fail, not go stale.
+**Note** a corpus sweep of `gt/` also checks `edition/figure_numbers.json`, the hand-keyed table for the figures whose number no rule can derive, and for the ones the book numbers nowhere (`docs/apparatus.md`). Each entry names picture zones on a leaf, so it is a claim about *this* store and is verified against it rather than trusted — re-box that leaf and the patch must fail, not go stale.
 **Note** an exempted rule **still reports**, flagged, the way the zone track's do — a warning that vanished when excused would leave no way to notice the excuse had outlived its page. An exemption naming a rule the config does not declare is an *error*, since a typo would otherwise excuse nothing while reading as a considered judgement.
 
 ### fig delete PP-NNN ...

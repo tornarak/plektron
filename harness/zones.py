@@ -2983,6 +2983,107 @@ def paragraph_starts(ref: str, root: Path = Path("."), cfg: dict | None = None,
     return out
 
 
+#: Bands that carry the prose flow, so the first of them decides how a page opens.
+#: A running title, a quire mark and the foot apparatus do not.
+FLOW_LABELS = ("MainZone-P", "MainZone-Continued", "MainZone-Quote", "MainZone-Other")
+#: What each keyed label asserts about the page's opening — the other witness,
+#: the one `generate` writes as `zone-opens:`. `Other` asserts nothing.
+LABEL_OPENS = {"MainZone-P": "indented", "MainZone-Continued": "flush to the measure",
+               "MainZone-Quote": "indented"}
+
+
+#: A leading ink cluster this narrow, standing this far clear of the next, is
+#: dirt and not type. Measured on the four pages it misread (`1-226`, `1-309`,
+#: `2-128`, `2-160`): specks 1-3 px wide, 73-120 px left of the text, where a
+#: justified line's widest word space runs to ~60 px and the narrowest letter
+#: stem is wider than 4.
+SPECK_MAX_W, SPECK_MIN_GAP = 4, 70
+
+
+def _speck_lead(row) -> int:
+    """How far the row's leftmost ink moves once leading specks are dropped."""
+    import numpy as np
+    c = np.flatnonzero(row.any(axis=0))
+    if not c.size:
+        return 0
+    start = i = 0
+    while True:
+        j = i
+        while j + 1 < c.size and c[j + 1] - c[j] == 1:
+            j += 1                                   # one contiguous cluster: c[i]..c[j]
+        if j + 1 >= c.size or c[j] - c[i] + 1 > SPECK_MAX_W \
+                or c[j + 1] - c[j] < SPECK_MIN_GAP:
+            return int(c[i] - c[start])
+        i = j + 1
+
+
+def page_opens(ref: str, root: Path = Path("."), cfg: dict | None = None,
+               store: str = ZONEDIR) -> dict | None:
+    """How the page's first prose line sits, measured off the raster.
+
+    The seam's positive witness — a paragraph opening indented is a new one, one
+    running flush to the measure carries over — in validate's own three values:
+    `indented`, `flush to the measure`, `no witness`. **Independent of the zone
+    label by construction**: this reads ink, the label is a human's keying, and
+    `label_says` is reported beside it so the two can be compared, never derived
+    one from the other.
+
+    The band is the first flow band in reading order. `MainZone-Other` there is a
+    heading, a table or verse, and the answer is `no witness`, which is what a
+    reader would write for a page whose first line is not prose.
+
+    The line is the band's first *real* row. `_ink_lines`' floors pass a sliver of
+    descender from the paragraph above (`1-075`, 6 px), so a leading row under half
+    the page's median line height is skipped. A first row over 1.5× the median is
+    a weld — one dark pixel joining two lines, which reports the leftmost ink of
+    both and so reads an indent as flush — and is returned with `welded` set
+    rather than trusted. A quotation is set narrower than the measure, so its
+    first line is judged against the band's own lines instead of the page margin.
+
+    Returns None for a page with no zones or no raster.
+    """
+    import statistics
+
+    cfg = cfg or zc.load_config(root)
+    spec = cfg.get("paragraph_split") or {}
+    indent = int(spec.get("indent_px", 40))
+    min_h = int(spec.get("min_line_h_px", 6))
+    min_w = int(spec.get("min_line_w_px", 50))
+    margin_pct = int(spec.get("margin_pct", 25))
+    ref = norm_ref(ref)
+    zones = read_zones(ref, root, store=store)
+    if not zones:
+        return None
+    try:
+        mask = _para_ink(ref, root)
+    except FileNotFoundError:
+        return None
+    by_zone = _page_lines(zones, mask, _figure_rects(ref, root), min_h, min_w,
+                          margin_pct)
+    heights = [b - a for v in by_zone.values() for a, b, _l, _r in v]
+    med = statistics.median(heights) if heights else 0
+    row = {"ref": ref, "opens": "no witness", "label": "", "label_says": None,
+           "indent": None, "y": None, "welded": False}
+    for zi, z in enumerate(zones):
+        if z["label"] not in FLOW_LABELS:
+            continue
+        rows = [r for r in by_zone[zi] if r[1] - r[0] >= med / 2]
+        if not rows:
+            continue
+        row["label"] = z["label"]
+        row["label_says"] = LABEL_OPENS.get(z["label"])
+        if z["label"] == "MainZone-Other":
+            return row
+        y0, y1, left, _right = rows[0]
+        left += _speck_lead(mask[y0:y1, z["x0"]:z["x1"]])
+        if z["label"] == "MainZone-Quote" and len(rows) > 1:
+            left -= statistics.median(r[2] for r in rows[1:])
+        row |= {"indent": int(left), "y": int(y0), "welded": (y1 - y0) > 1.5 * med,
+                "opens": "indented" if left >= indent else "flush to the measure"}
+        return row
+    return row
+
+
 def split_at_paragraphs(zones: list[dict], ref: str, root: Path = Path("."),
                         cfg: dict | None = None, mask=None) -> list[dict]:
     """Cut each body zone at the paragraph openings inside it.

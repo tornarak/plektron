@@ -275,6 +275,13 @@ def register(cli):
     add_jobs(p)
     opt(p, "--itinerary", metavar="LST", default=None, help=ITIN_HELP)
 
+    p = action(g, "opens", run_opens, section="The store", help="how each page's first "
+            "prose line sits, measured off the raster — indented, flush to the "
+            "measure, or no witness — beside what the keyed label of the same band "
+            "says. The seam's ink witness, independent of the label. Measurement — exit 0")
+    refs_arg(p, all_="every keyed page")
+    add_jobs(p)
+
     p = action(g, "blot", run_blot, section="The store", help="write the figure-blotted raster the segmenter trains "
             "on — gt/fig/ zones painted **white**, so paragraph wrap around an "
             "illustration cannot shape what the model learns about zone geometry. "
@@ -764,6 +771,30 @@ def run_paragraphs(a) -> int:
     out(a, summary)
     if rows:
         out(a, rows, "boundaries")
+    return 0
+
+
+def run_opens(a) -> int:
+    zmod, load_config = _mod()
+    from ..parallel import pmap
+    refs = page_refs(a) or [r for r in zmod.settled_refs(a.root)
+                            if zmod.has_zones(r, a.root)]
+    cfg = load_config(a.root)
+    with progress("measuring openings") as tick:
+        rows = [r for r in pmap(lambda r: zmod.page_opens(r, a.root, cfg), refs,
+                                a.jobs, tick) if r is not None]
+    for r in rows:
+        r["agree"] = (None if r["opens"] == "no witness" or r["label_says"] is None
+                      else r["opens"] == r["label_says"])
+    out(a, {"pages": len(rows),
+            "agree": sum(r["agree"] is True for r in rows),
+            "disagree": sum(r["agree"] is False for r in rows),
+            "no_witness": sum(r["opens"] == "no witness" for r in rows),
+            "welded": sum(r["welded"] for r in rows)})
+    # Rows only where there is something to read: a disagreement or a weld.
+    shown = [r for r in rows if r["agree"] is False or r["welded"]]
+    if shown:
+        out(a, shown, "findings")
     return 0
 
 
