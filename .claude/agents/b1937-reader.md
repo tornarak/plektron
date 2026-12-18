@@ -107,7 +107,10 @@ re-checking the codepoint. The Russian keeps its own `ь`.
   use the doubt marker below. Never key a codepoint outside this list.
 - **Punctuation the Chukchi carries, as printed:** `-` `(` `)` `,` `;` `!`, and
   `?` — **a printed question mark is data.** Chukchi questions end in one
-  (`ǽmi?`, "where?"), so `?` is never your doubt marker.
+  (`ǽmi?`, "where?"), so `?` is never your doubt marker. A **colon** stands
+  inside a word after a vowel (`qæ:ǽw-qun`, `tƅlv-lá:n`): key `:` as printed.
+  A colon-like pair of dots where a *letter* should stand can be a broken `l`
+  (`qola`, once read `qo:a`); if the ink does not decide, key `{?}`.
 - **`*` before a form** marks a word coined recently. Keep it, with the spacing
   printed (`*tamƅcéŋƅgƅrgƅn`, `* tapƅlvƅ́ntƅn-ran`).
 - **`·`, a raised dot where a hyphen might be** (`ƅlwæ·gilírkƅn`). Key U+00B7 as
