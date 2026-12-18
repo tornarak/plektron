@@ -14,7 +14,7 @@ sentence decides which.</p>
 <ul class='disambig'>
 {% for m in members %}
 <li><a class='ent' data-ref='{{ m.id }}' href='{{ base }}/{{ addr.entity(m.id) }}'>{{ m.canonical }}</a>
-  <span class='dim'>{{ m.cls }}</span>
+  <span class='pill cls' data-ref='{{ m.id }}'>{{ m.cls }}</span>
   {%- if m.gloss %}<div class='gloss'>{{ m.gloss | safe }}</div>{% endif %}</li>
 {% endfor %}
 </ul>
