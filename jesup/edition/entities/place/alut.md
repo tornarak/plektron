@@ -1,6 +1,6 @@
 # place:alut — Aˊlut
 
-- status: proposed
+- status: ratified chukchi
 - within: land:kamchatka
 - geo: 60.3667 166.317
 - link: geonames:2122524

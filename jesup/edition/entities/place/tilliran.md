@@ -1,6 +1,6 @@
 # place:tilliran — Tɪˊḷḷɪran
 
-- status: proposed
+- status: ratified chukchi
 - within: land:kamchatka
 - geo: 60.4297 166.066
 - link: geonames:2120591

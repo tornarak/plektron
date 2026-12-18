@@ -1,6 +1,6 @@
 # place:pitlekai — Pitlekai
 
-- status: proposed
+- status: ratified chukchi
 - within: land:chukotka
 - geo: 67.08 -173.38
 

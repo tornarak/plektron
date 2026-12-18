@@ -1,6 +1,6 @@
 # people:american-indians — American Indians
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q36747
 - link: wikipedia:Indigenous_peoples_of_the_Americas
 

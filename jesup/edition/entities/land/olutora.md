@@ -1,6 +1,6 @@
 # land:olutora — Olutora
 
-- status: proposed
+- status: ratified chukchi
 - within: land:kamchatka
 
 ## aliases

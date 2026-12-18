@@ -1,6 +1,6 @@
 # land:lapland — Lapland
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q62132
 - link: wikipedia:Sápmi
 
