@@ -1,6 +1,6 @@
 # source:plenisner-1852 — Plenisner 1852
 
-- status: proposed
+- status: ratified chukchi
 - authority: plenisner1852
 
 ## aliases

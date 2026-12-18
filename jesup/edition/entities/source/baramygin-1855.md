@@ -1,6 +1,6 @@
 # source:baramygin-1855 — Baramygin 1855
 
-- status: proposed
+- status: ratified chukchi
 - authority: baramygin1855
 
 ## aliases

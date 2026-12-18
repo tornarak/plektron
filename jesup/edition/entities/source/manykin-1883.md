@@ -1,6 +1,6 @@
 # source:manykin-1883 — Manykin-Nevstruyev 1883
 
-- status: proposed
+- status: ratified chukchi
 - authority: manykin1883
 
 ## aliases

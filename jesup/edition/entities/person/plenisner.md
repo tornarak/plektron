@@ -1,6 +1,6 @@
 # person:plenisner — Plenisner
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 
