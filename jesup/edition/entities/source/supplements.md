@@ -1,6 +1,6 @@
 # source:supplements — Supplements, III, IV, V
 
-- status: proposed
+- status: ratified chukchi
 - authority: supplements
 
 ## aliases
