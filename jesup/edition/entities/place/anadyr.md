@@ -10,12 +10,12 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Anadyrsk | | yes | |
 | Mariinsky Post | | yes | |
 | Veᵋñ | ckt | yes | |
 
 ## gloss
 
-Present capital of [[land:chukotka]]
-and historical limit of Russian Siberia.
-Destroyed and rebuilt many times, under many names.
+The book's Mariinsky Post, the Russian station at the mouth of the
+[[river:anadyr]], founded beside the Chukchee village Veᵋñ. It later took the
+river's name and is the present capital of [[land:chukotka]]. Not the old
+fortress of [[place:anadyrsk]] on the middle river.
