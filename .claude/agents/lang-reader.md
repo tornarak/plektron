@@ -2,6 +2,7 @@
 name: lang-reader
 description: Proposes the language of each Tier-1 form in one batch of Bogoras, *The Chukchee*, from the form's every context, into scratch/languages/batch-KK.md at `proposed`. Stops there — merging into edition/lexicon/languages/ and ratifying are the coordinator's and the editor's. The batch number is named in the prompt.
 tools: Bash, Read, Write
+model: sonnet
 maxTurns: 40
 color: cyan
 ---
@@ -47,10 +48,14 @@ Four kinds of answer:
 
 - **One code** — the book uses the form as a word of that language.
 - **Several codes, space-separated** (`ckt kpy`) — the book gives it as a word of
-  each: "both tribes call each other taˊn˙ñɪtan".
-- **`und`** — you read every context and the book does not settle it: two
-  statements that pull apart, a word quoted with no language named. Doubt is
-  this answer; never round it to the likelier language.
+  each: "both tribes call each other taˊn˙ñɪtan". **Two statements that each name
+  a language are both true, not a conflict**: `Aˊtal` is the Chuvantzy's name for
+  themselves *and* a stem that varies by Chukchee vowel harmony, so `ckt xcv`.
+- **`und`** — you read every context and the book names no language for it: a word
+  quoted with no speaker, the source of a form some people mispronounce. Doubt
+  about a word's *origin* is not doubt about who uses it — "no Chukchee or Koryak
+  root akin to it" leaves a word the Chukchee use as `ckt`. Never round `und` to
+  the likelier language.
 - **`none`** — **not foreign at all**: a European name or word in its own
   orthography whose accent tripped the detector — `Döring`, `Müller`, `rôle`.
 
