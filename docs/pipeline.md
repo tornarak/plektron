@@ -220,7 +220,8 @@ text added, is `docs/multitext.md`'s.
 5. **Annotation** — partly built, and it turned out not to be a stage after the
    others so much as a store the earlier ones consult. `edition/entities/` holds one
    markdown record per entity; `tei generate` links the unambiguous forms by rule
-   at `#mz` while it is building the page, and everything contested arrives as a
+   at `#mz` while it is building the page, a form several entries claim links to its
+   disambiguation card, and everything doubtful arrives as a
    candidate comment for the collator to settle. So annotation is **continuous with
    collation** rather than a pass over finished TEI, which is what makes it
    affordable: the reader who is already looking at the page decides, once, and
@@ -247,7 +248,7 @@ text added, is `docs/multitext.md`'s.
    alias propagates just as widely, which is what `auto: no` and `licensed: false`
    are for, and why a proposal is inert until a human ratifies it.
 
-   What the collator still owns is the contested case: two entities sharing a form,
+   What the collator still owns is the doubtful case: a form marked `auto: no`,
    a link no alias table may license, a form whose language is a judgement. Those
    wait as candidate comments in `mz/tei/` until the pass runs, and waiting costs
    nothing, because the comments are rebuilt with the page.

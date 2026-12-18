@@ -79,6 +79,7 @@ from pathlib import Path
 from typing import TypedDict
 
 from . import langs, pictures
+from .chapters import slugify
 from .geo import index as geo_index
 from .langs import ALIAS_LANGS, is_known
 from .layout import STEM_RE, citation_errors, shared, stem, workspace_stems
@@ -186,7 +187,15 @@ ENTITY_CLASSES = {
     "taxon": None,
     "institution": None,
     "source": None,
+    "disambig": None,
 }
+
+#: The one derived class: a form two or more entities claim, as a referent of
+#: its own. **Not a file the store holds** — `disambiguations` makes one per
+#: collision on every read, so it cannot drift from the claims that make it; the
+#: class is in `ENTITY_CLASSES` so that `disambig:anadyr` parses as an identity
+#: like any other and every caller of `split_id` accepts it.
+DISAMBIG = "disambig"
 
 #: The classes that name somewhere on the earth, and so the ones a `within:`
 #: chain is *about*. Named here rather than inferred from `ENTITY_CLASSES`'
@@ -231,6 +240,8 @@ def link_tags(owner: str, over_name: bool = False) -> tuple[str, str]:
     thing, so those take the typed `<name>` like bare prose.
     """
     cls = split_id(owner)[0]
+    # A disambiguation falls through to `<rs>` with the rest: "one of these" is
+    # never a proper noun of one category, whichever classes its members are.
     if cls in GEO_CLASSES and not over_name:
         return (f'<name type="{ENTITY_CLASSES[cls]}" ref="{owner}" resp="#mz">',
                 "</name>")
@@ -1024,6 +1035,61 @@ def auto_forms(idx: dict[str, list[dict]]) -> dict[str, str]:
     return out
 
 
+def disambig_id(form: str) -> str:
+    """The disambiguation a contested form resolves to: `Eskimo` → `disambig:eskimo`.
+
+    **Keyed on the form's address, so every case of it is one identity.** `Raven`
+    and `raven` meet on the case ladder at the `Raven` a sentence opens with, and
+    are one collision there (`check`'s census says so); `chapters.slugify`
+    lowercases, so both spell the same slug and land on one card.
+    """
+    return f"{DISAMBIG}:{slugify(form)}"
+
+
+def disambiguations(idx: dict[str, list[dict]]) -> dict[str, dict]:
+    """Every contested form as a referent: `{id: {id, forms, ids, ratified}}`.
+
+    **A form two entities claim is ambiguous by construction, and one link is
+    still true of it**: "one of these". `auto_forms` refuses a link to any single
+    claimant, because only the sentence decides which; a link to the set of them
+    asserts nothing the sentence has to decide, so a rule may write it and
+    re-derive it like any other `#mz` link, and nobody owes it a correction.
+
+    **Derived on every read, never authored.** The members are exactly the
+    entities claiming the form, so a card listing them can no more drift from the
+    alias table than `auto_forms` can. Its limit is the same one: a sense the
+    store has not minted is a sense the card does not list — bare *Anadyr* was
+    claimed by the river alone while the book also uses it for a district, a bay
+    and a fortress. That is curation's to fix, one form at a time, against the
+    concordance.
+
+    Grouped by casefold, since the case ladder makes every case of a form meet
+    (see `disambig_id`). `ratified` is whether every claimant is: a link resting
+    on a claim nobody audited is the store's unread half reaching a page, which
+    `auto_forms` refuses for one claimant and this refuses for several.
+    """
+    groups: dict[str, tuple[set[str], dict[str, str]]] = {}
+    for form, claims in idx.items():
+        forms, ids = groups.setdefault(form.casefold(), (set(), {}))
+        forms.add(form)
+        for c in claims:
+            ids.setdefault(c["id"], c["status"])
+    by_id: dict[str, tuple[set[str], dict[str, str], int]] = {}
+    for forms, ids in groups.values():
+        if len(ids) < 2:
+            continue
+        ident = disambig_id(min(forms))
+        # Two contested spellings that differ beyond case but share an address
+        # (`Kiˊhi` and `Kihi` would) land on one card. That card is still true of
+        # each; `clash` makes it visible, so `check` can say it is a choice.
+        f0, i0, n = by_id.get(ident, (set(), {}, 0))
+        by_id[ident] = (f0 | forms, i0 | ids, n + 1)
+    return {ident: {"id": ident, "forms": sorted(forms), "ids": sorted(ids),
+                    "ratified": all(s == "ratified" for s in ids.values()),
+                    "clash": n > 1}
+            for ident, (forms, ids, n) in sorted(by_id.items())}
+
+
 def _pattern(forms) -> re.Pattern | None:
     """One alternation over every alias form, longest first.
 
@@ -1229,16 +1295,42 @@ def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
         if not claims:
             continue
         form = forms[0]
+        contested = len(claims) > 1
         out.append({
             "start": m.start(), "end": m.end(), "text": m.group(0), "form": form,
             "ids": [c["id"] for c in claims],
-            "auto": (not hyphenated and len(claims) == 1 and claims[0]["auto"]),
-            "scope": claims[0]["scope"] if len(claims) == 1 else "",
+            "auto": (not hyphenated and not contested and claims[0]["auto"]),
+            "scope": claims[0]["scope"] if not contested else "",
             "hyphenated": hyphenated,
             "broken": broken,
-            "status": claims[0]["status"] if len(claims) == 1 else "",
+            "status": claims[0]["status"] if not contested else "",
+            # The disambiguation a rule may link a contested hit to — on the
+            # same two conditions as any rule link: the spelling is the store's
+            # (no unexplained hyphen), and every claim behind it is audited.
+            "disambig": (disambig_id(form) if contested and not hyphenated
+                         and all(c["status"] == "ratified" for c in claims)
+                         else ""),
         })
     return out
+
+
+def link_owner(hit: dict, autos: dict[str, str]) -> str | None:
+    """The identity a rule may link this hit to, before `once` is counted.
+
+    The alias table's single licensed claimant, else the disambiguation of a
+    contested form, else nothing. **Two answers and no third**: a printed
+    citation (`citations.py`) can also resolve a contested surname, and the
+    callers that apply it ask it *first*, since `Wrangell, p. 338` names the
+    book and a card offering the man as well would be the weaker statement.
+    """
+    if hit["hyphenated"]:
+        return None
+    # A contested hit is never the single claimant's, even where that claimant
+    # holds a licence of its own: `Raven` opening a sentence reaches `raven` and
+    # `Raven` both, and `autos["Raven"]` alone would pick one of them silently.
+    if len(hit["ids"]) > 1:
+        return hit["disambig"] or None
+    return autos.get(hit["form"])
 
 
 def rule_links(hits: list[dict], autos: dict[str, str],
@@ -1264,13 +1356,27 @@ def rule_links(hits: list[dict], autos: dict[str, str],
     first as `Chuk-chee` spends its one link there, which is where the reader
     meets the name. A hit whose hyphen the position does *not* explain is never
     `auto`, so it neither takes the link nor consumes it.
+
+    **A disambiguation link is always `once`, and counted on its identity.**
+    `Eskimo` stands on a page dozens of times and a card on each would bury the
+    prose; and every case of a contested form is one card (`disambig_id`), so
+    `Raven` opening a sentence and `raven` later spend one link between them.
+    A hit a citation resolved is the caller's to leave out of `hits`: it links
+    the work, and must not spend the card's one link on the way.
     """
     seen = set() if seen is None else seen
     out = []
     for h in hits:
-        if not h["auto"] or autos.get(h["form"]) is None:
+        owner = link_owner(h, autos)
+        if owner is None:
             continue
-        if h["scope"] == "first":
+        if len(h["ids"]) > 1:
+            if owner in seen:
+                continue
+            seen.add(owner)
+        elif not h["auto"]:
+            continue
+        elif h["scope"] == "first":
             if h["form"] in seen:
                 continue
             seen.add(h["form"])
@@ -1426,6 +1532,12 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
             rec["dir_class"] = p.parent.name
             rec["stem"] = p.stem
             rec["path"] = str(p)
+            if DISAMBIG in (rec["class"], rec["dir_class"]):
+                errors.append(
+                    f"{p}: `{DISAMBIG}:` is derived from the alias tables — a "
+                    f"form two or more entries claim — and is never a file. To "
+                    f"change what a disambiguation lists, change the claims; an "
+                    f"authored note on one is not built yet")
             if rec["class"] != rec["dir_class"]:
                 errors.append(
                     f"{p}: the heading says `{rec['class']}:` and the directory "
@@ -1633,11 +1745,23 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
             errors.append(
                 f"alias {form!r} is rule-linked for "
                 f"{' and '.join(sorted(autos))}. Two entities cannot both own a "
-                f"form unconditionally — set all but one to `auto: no` and let "
-                f"the reader choose, or narrow the forms until they no longer "
-                f"collide. `once` collides exactly as `yes` does: it narrows how "
-                f"many links a page gets, not which entity the form means."
+                f"form unconditionally — set all but one to `auto: no` (the form "
+                f"links to {disambig_id(form)} either way), or narrow the forms "
+                f"until they no longer collide. `once` collides exactly as `yes` "
+                f"does: it narrows how many links a page gets, not which entity "
+                f"the form means."
                 + raised)
+
+    # Two contested spellings sharing one card's address is a card that lists
+    # both sets of claimants under one heading: true of each, and still worth a
+    # human's yes, since it was the slug rule's doing and nobody's choice.
+    for d in disambiguations(idx).values():
+        if d["clash"]:
+            errors.append(
+                f"{d['id']} is the address of more than one contested spelling "
+                f"({', '.join(repr(f) for f in d['forms'])}), so one card lists "
+                f"{', '.join(d['ids'])}. Rename one claimant's alias or accept "
+                f"that they are one question")
 
     # **A worklist, never a gate.** An alias whose language nobody has stated is
     # not a defect — most of the store's forms are the book's own English and

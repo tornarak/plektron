@@ -213,11 +213,14 @@ in for an unread glyph.
   `auto: no`, 92 are 58 forms whose entry is still `proposed`, 6 are other. A
   collator answering one on every page answers the same question up to 191 times
   (`Eskimo`), separately each time, and leaves a link nobody needed and somebody
-  will later want to correct. The proposed answer is to stop asking: a form
-  several entities claim links at `#mz` to a disambiguation card listing them,
-  which is true whichever the sentence meant; a form marked `auto: no` either gets
-  its other senses minted (and so becomes the first case) or drops to `once`; a
-  `proposed` entry waits for `entity ratify` without a comment. **The senses have
+  will later want to correct. The answer is to stop asking. **The collision half
+  is settled**: a form several ratified entities claim now links at `#mz` to its
+  derived disambiguation card (`docs/edition.md`), and regenerating the drafts took
+  the 513 collision questions to 3 — the one collision with a proposed claimant.
+  **Open still**: a form marked `auto: no` should either get its other senses
+  minted (and so become a collision) or drop to `once`, 59 forms and 694
+  candidates as of the same run; and a `proposed` entry's comment, 103 over 59
+  forms, which for now stays as a prompt to ratify. **The senses have
   to come from the concordance, not from the alias note.** Bare `Anadyr` was
   claimed by the river alone, its note read "also the region, the bay and the
   town", and the book in fact uses it for the river, the district, the bay, the

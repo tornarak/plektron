@@ -525,7 +525,7 @@ def entity_hits(ref: str, root: Path = Path("."),
     one and `linked` is still false, its author declared the form unsafe out of
     context. Both are the reader's to settle and neither is the tool's.
     """
-    from .entities import alias_index, auto_forms, load, match
+    from .entities import alias_index, auto_forms, link_owner, load, match
     from .generate import page_blocks
 
     path = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
@@ -567,8 +567,7 @@ def entity_hits(ref: str, root: Path = Path("."),
                         # spelling is never linked by rule, so it must not show
                         # as linked here either or the table and the file
                         # disagree about which questions are open.
-                        "linked": (not h["hyphenated"]
-                                   and autos.get(h["form"]) is not None),
+                        "linked": link_owner(h, autos) is not None,
                         "status": h["status"] or "(several claim it)"})
     out.sort(key=lambda r: (r["line"], r["form"]))
     return out

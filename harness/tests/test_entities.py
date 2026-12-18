@@ -1030,3 +1030,15 @@ def test_a_reported_run_writes_nothing(tmp_path):
     before = p.read_text(encoding="utf-8")
     _sigla(tmp_path, commit=False)
     assert p.read_text(encoding="utf-8") == before
+
+
+def test_a_disambiguation_is_never_a_file(tmp_path):
+    """Derived from the claims; a file under `disambig/` would be a second
+    statement of the member list, free to drift from the first."""
+    p = tmp_path / "edition" / "entities" / "disambig" / "eskimo.md"
+    p.parent.mkdir(parents=True)
+    p.write_text("# disambig:eskimo — Eskimo\n\n- status: ratified chukchi\n\n"
+                 "## aliases\n\n| form | lang | auto | note |\n|---|---|---|---|\n\n"
+                 "## gloss\n\nx\n", encoding="utf-8")
+    errors = E.check(tmp_path)["errors"]
+    assert any("never a file" in e for e in errors), errors

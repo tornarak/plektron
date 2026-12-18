@@ -189,12 +189,12 @@ tell you which entry to look at first, and the page decides.
 
 # 1. Entity candidates
 
-    <!-- entity candidate: 'Eskimo' — several entities claim this form:
-         people:eskimo, people:inupiat, people:yupik. Wrap the one this
-         sentence means, or delete this comment -->
+    <!-- entity candidate: 'Anadyr' — river:anadyr, but the store marks this
+         form `auto: no` — it means other things elsewhere in the book. Link it
+         if the page means this one, or delete this comment -->
 
-The rules found a form and are not allowed to resolve it — either several entities
-claim it, or its author marked it unsafe out of context. Read
+The rules found a form and are not allowed to resolve it — its author marked it
+unsafe out of context, or its entry is still `proposed`. Read
 `edition/entities/<class>/<slug>.md` for the ones named, decide **from the sentence**, and
 do one of two things:
 
@@ -206,6 +206,11 @@ Every one must go before the page is done. This is the largest single call on yo
 attention and it is the one that most rewards reading the sentence rather than the
 form: `Chukchee` is the people, the language, and half a place-name, and nothing but
 the clause it sits in says which.
+
+**A form several entities claim is not a candidate: it arrives linked to its
+disambiguation**, `<rs ref="disambig:eskimo" resp="#mz">Eskimo</rs>` — a card listing
+the claimants, true whichever the sentence means. **Leave it.** It owes nobody a
+choice, and narrowing it to one entity is not this pass's work.
 
 ## The links already in your page
 
@@ -234,8 +239,8 @@ hunch is a fact removed.
 **A name inside a citation arrives linked, and that is a rule's doing.** `Nelson` is
 a man and a book; a page locator attached to a name is what a citation *is*, so the
 generator writes `<rs ref="source:nelson-1899" resp="#mz">Nelson</rs>, pp. 27, 28.`
-and leaves no candidate comment. The same name with **no** locator arrives unlinked
-with both claimants named, because there the sentence is the only evidence.
+and leaves no candidate comment. The same name with **no** locator arrives linked to
+its disambiguation, like any other contested form.
 
 ## Proposing an entry
 

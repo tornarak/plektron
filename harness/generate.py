@@ -752,17 +752,28 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     later occurrence that also straddles a handle asks nothing — the question
     was already put where the link is.
     """
-    from .entities import link_tags, match, rule_links
+    from .entities import link_owner, link_tags, match, rule_links
 
     by_bounds = {(s[0], s[1]): i for i, s in enumerate(taken)}
     tier1 = list(taken)
     links, candidates = [], []
     hits = match(full, ents)
-    allowed = {(h["start"], h["end"]) for h in rule_links(hits, autos, once)}
+    # **A citation resolves a contested surname before the card does**, and is
+    # left out of `rule_links` so it does not spend the card's one link: `Boas,
+    # p. 569` is the book, and the bare `Boas` two lines on still gets the card.
+    cited = {}
+    for h in hits:
+        if len(h["ids"]) > 1 and not h["hyphenated"]:
+            work = _cited_owner(h, full, sigla, store)
+            if work:
+                cited[(h["start"], h["end"])] = work
+    allowed = {(h["start"], h["end"]) for h in rule_links(
+        [h for h in hits if (h["start"], h["end"]) not in cited], autos, once)}
     for h in hits:
         at = by_bounds.get((h["start"], h["end"]))
-        owner = None if h["hyphenated"] else autos.get(h["form"])
-        if (owner is not None and h["scope"] == "first"
+        owner = cited.get((h["start"], h["end"])) or link_owner(h, autos)
+        if (owner is not None and (h["start"], h["end"]) not in cited
+                and (h["scope"] == "first" or len(h["ids"]) > 1)
                 and (h["start"], h["end"]) not in allowed):
             continue
         if owner is None and not h["hyphenated"]:

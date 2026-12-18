@@ -528,6 +528,8 @@ td,th { border:1px solid var(--rule); padding:.2rem .5rem; text-align:left }
 [data-ref^="event:"],  [data-ref^="source:"],
 [data-ref^="institution:"], [data-ref^="being:"],
 [data-ref^="sky:"]                                 { --link:var(--abstract) }
+/* "One of these": no family of its own, so the body's secondary ink. */
+[data-ref^="disambig:"]                            { --link:var(--dim) }
 .ent { color:var(--link); text-decoration:none;
   border-bottom:1px solid color-mix(in srgb,var(--link) 70%,transparent) }
 .ent:hover { border-bottom-color:var(--link);
