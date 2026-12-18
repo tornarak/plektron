@@ -60,7 +60,8 @@ ones:
 
 `ы` and a `ƅ` with an `l` set apart from it are keyed **the same** — `ƅl` — so
 whether they touch never needs deciding. **The upright stroke of an `ы` is its
-`l`.** `ьmыló` is `ƅmƅló`.
+`l`.** What the eye takes for `ы` followed by an `l` (`ьmыló`) is one `ƅl`:
+`ƅmƅló`. An `ы` before any other letter is `ƅl` too (`ыm` is `ƅlm`).
 
 **Never key `ƅll` from the raster.** This face makes `ƅl` look like `ы` followed
 by a further `l`, at every zoom. As of 2026-12-18 readers keyed `ƅll` 17 times;
@@ -175,7 +176,9 @@ Not entries, and no row:
 ## Rows
 
 One row per **printed line-start**: a header, a derived word, a phrase or
-example. A run-over line is not a row; join it to the row it continues.
+example. A run-over line is not a row; join it to the row it continues. That
+includes a line carried from the foot of one column, or block, to the top of
+the next: one row, and a Russian word split there is joined as at a line end.
 
     | stem | form | gloss | by | note |
 
