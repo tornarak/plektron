@@ -1,6 +1,6 @@
 # place:helsingfors — Helsingfors
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q1757
 - link: wikipedia:Helsinki
 

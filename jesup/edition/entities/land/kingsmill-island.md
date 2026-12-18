@@ -1,6 +1,6 @@
 # land:kingsmill-island — Kingsmill Island
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q271876
 - link: wikipedia:Gilbert_Islands
 

@@ -1,6 +1,6 @@
 # place:pokhotsk — Pokhotsk
 
-- status: proposed
+- status: ratified chukchi
 - within: river:kolyma
 - geo: 69.0842 160.972
 - link: wikidata:Q2238874
