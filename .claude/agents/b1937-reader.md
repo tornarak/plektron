@@ -205,7 +205,9 @@ row of its own, the header row's `gloss` left empty.
   aátir`). A Russian label printed between variants stays in place
   (`újŋə, у приморских uwƅ́jŋə`): it is what the line opens with. Multi-word
   phrases keep their spaces, and an example of several Chukchi clauses puts
-  **all** of them in `form`, up to the dash.
+  **all** of them in `form`, up to the **first** dash. A Chukchi reply printed
+  after that dash (`itgi? —ə́nkri! —почему…? —так!`) goes in `gloss` with the
+  rest of the line, as printed.
 - **`gloss`** holds the rest of the line, verbatim: the POS tag with its
   parentheses (`(сущ.)`, `(гл.)`, `(прил.)`, `(нар.)`, `(союз)` …), the
   Russian, every `‖` (U+2016, not `||` or `II`), `1)` `2)`, `(отпр. пад. …)`
