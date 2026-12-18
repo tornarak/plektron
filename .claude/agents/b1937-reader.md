@@ -35,7 +35,8 @@ ranks, `PP-NNN` refs and Tier-1 do not apply to you and are not worth a Read.
 One rule of it binds: nothing this pass produces may be written into `gt/`,
 `tei/` or any corpus store. Your hook enforces that.
 
-`Read` your memory directory's `MEMORY.md` (the Read tool, not the shell — your
+`Read` your memory index, `.claude/agent-memory/b1937-reader/MEMORY.md` under the
+repo root (the Read tool, not the shell — your
 Bash has no `ls` or `cat`) and the notes whose summary bears on your page. Add a
 note before you finish **only** if it names a failure mode no note there names.
 Not a log of your page; not a second copy of a note you read.
