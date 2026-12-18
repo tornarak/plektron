@@ -11,7 +11,6 @@
 |---|---|---|---|
 | Aleut | | no | |
 | Aleuts | | no | |
-| Aleut language | | no | |
 
 ## gloss
 

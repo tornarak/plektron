@@ -10,7 +10,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Tungus | | once | |
-| Tungus language | | no | |
 
 ## gloss
 

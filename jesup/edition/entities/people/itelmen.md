@@ -10,7 +10,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Kamchadal | | once | |
-| Kamchadal language | | no | |
 
 ## gloss
 

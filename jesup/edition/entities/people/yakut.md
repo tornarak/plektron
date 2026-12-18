@@ -10,7 +10,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Yakut | | once | |
-| Yakut language | | no | |
 
 ## gloss
 

@@ -12,7 +12,6 @@
 | Yukaghir | | once | |
 | Omoki | | yes | the old Russian name for the Yukaghir |
 | Russianized Yukaghir | | yes | |
-| Yukaghir language | | no | |
 | Russo-Yukaghir | | yes | |
 
 ## gloss
