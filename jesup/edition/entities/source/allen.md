@@ -1,6 +1,6 @@
 # source:allen — Allen, The Hair Seals of the North Pacific
 
-- status: proposed
+- status: ratified chukchi
 - link: url:https://archive.org/details/bulletinofameri161902newy
 
 ## aliases

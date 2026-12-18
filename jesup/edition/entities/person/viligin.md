@@ -1,6 +1,6 @@
 # person:viligin — Ivan Viligin
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

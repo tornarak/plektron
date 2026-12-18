@@ -1,6 +1,6 @@
 # person:weber — Rudolf Weber
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

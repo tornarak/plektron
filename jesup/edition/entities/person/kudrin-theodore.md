@@ -1,6 +1,6 @@
 # person:kudrin-theodore — Theodore Kudrin
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

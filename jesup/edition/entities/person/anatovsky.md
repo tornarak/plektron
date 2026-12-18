@@ -1,6 +1,6 @@
 # person:anatovsky — Anatovsky
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

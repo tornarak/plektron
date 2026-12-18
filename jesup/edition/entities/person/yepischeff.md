@@ -1,6 +1,6 @@
 # person:yepischeff — S. Yepischeff
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

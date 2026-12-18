@@ -1,6 +1,6 @@
 # person:kudrin-ivan — Ivan Kudrin
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

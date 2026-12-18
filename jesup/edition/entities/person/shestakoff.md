@@ -1,6 +1,6 @@
 # person:shestakoff — A. Shestakoff
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

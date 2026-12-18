@@ -1,6 +1,6 @@
 # person:kelly — J. Kelly
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

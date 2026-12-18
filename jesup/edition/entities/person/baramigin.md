@@ -1,6 +1,6 @@
 # person:baramigin — Baramigin
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

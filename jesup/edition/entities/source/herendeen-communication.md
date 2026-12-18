@@ -1,6 +1,6 @@
 # source:herendeen-communication — Herendeen's communication
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

@@ -1,6 +1,6 @@
 # person:kamakai — Kamakai
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

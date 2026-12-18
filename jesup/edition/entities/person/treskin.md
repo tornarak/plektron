@@ -1,6 +1,6 @@
 # person:treskin — Treskin
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

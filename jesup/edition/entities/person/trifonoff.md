@@ -1,6 +1,6 @@
 # person:trifonoff — Trifonoff
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

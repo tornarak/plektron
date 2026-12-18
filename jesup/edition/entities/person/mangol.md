@@ -1,6 +1,6 @@
 # person:mangol — Peter Mangol
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

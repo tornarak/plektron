@@ -1,6 +1,6 @@
 # person:axelrod — Alexander Axelrod
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

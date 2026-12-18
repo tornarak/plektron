@@ -1,6 +1,6 @@
 # person:lerrigo — Lerrigo
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

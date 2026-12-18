@@ -1,6 +1,6 @@
 # source:parry-second-voyage — Parry, Second Voyage
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q51496923
 - link: url:https://archive.org/details/journalofsecondv00parr
 

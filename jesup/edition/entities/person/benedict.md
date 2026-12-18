@@ -1,6 +1,6 @@
 # person:benedict — Benedict
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

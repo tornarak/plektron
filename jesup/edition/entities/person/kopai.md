@@ -1,6 +1,6 @@
 # person:kopai — Kopai
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 

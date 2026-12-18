@@ -1,6 +1,6 @@
 # person:dezhnev — Semyon Dezhnev
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q333210
 - link: wikipedia:Semyon_Dezhnev
 

@@ -1,6 +1,6 @@
 # source:matiushkin-report — Matiushkin's report
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q3655843
 
 ## aliases

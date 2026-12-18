@@ -1,6 +1,6 @@
 # source:lotteri-chart — Lotteri's chart
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q106511
 
 ## aliases

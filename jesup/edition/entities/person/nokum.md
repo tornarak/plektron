@@ -1,6 +1,6 @@
 # person:nokum — Nokum
 
-- status: proposed
+- status: ratified chukchi
 
 ## aliases
 
