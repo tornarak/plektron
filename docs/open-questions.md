@@ -178,12 +178,62 @@ in for an unread glyph.
   anything may be measured against. Whoever restarts collation should treat the
   first collated page as the first, not the second.
 
-  **The batch that would turn it into a rate now waits on the OCR pass finishing.**
-  The corpus is being read end to end before any of it is collated, for the reason
-  in `docs/pipeline.md` §4: `edition serve --drafts` renders `mz/tei/`, so the text
-  is readable without this stage, and the encyclopedic work is worth more right now
-  than the measurement is. So "one page is not a rate" stands, and stands on
-  purpose — not because nobody got to it.
+  **The batch that would turn it into a rate waited on the OCR pass, and the OCR
+  pass is done**: as of 2026-12-17 all 717 text pages of *The Chukchee* stand at
+  `generated` and the other 115 leaves are exempt. Nothing now stands between the
+  corpus and a pilot but the four entries below. The pilot should be about ten
+  pages chosen to cover the residue rather than taken in scan order — a page with
+  `MainZone-Other` bands, one opening mid-sentence, one with an unanchored note,
+  one with an unnumbered figure, one with a mid-line hyphen, and one whose only
+  comment is the opens witness — and it measures two things: the generator's
+  agreement with a reviewed page (`tei diff`), and what a page costs.
+- **Whether the generator has settled is the editor's call, and the rewrites
+  `jesup/.gitignore` waits on have all landed.** The temporary entry keeping
+  `tei/` pages out of history names three: figures anchored by default, footnote
+  parsing, consecutive `MainZone-Continued`. Placement is now final and the
+  reference a link (`generate.py`, "Figures arrive placed"), 241 of 250 notes
+  anchor by rule, and a run of `Continued` bands is one `<p>`. The entry says to
+  delete itself the moment the generator settles; that ruling waits on the
+  editor, and a page collated before it is made is collated against a generator
+  nobody has declared trustworthy.
+- **What a collator is still for, measured 2026-12-17 over the 717 drafts.** The
+  generator leaves its judgements as comments, and the census is the worklist:
+  2,997 `<foreign>` handles with no `xml:lang` on 492 pages (1,535 distinct forms,
+  1,169 of them set once); 1,305 entity candidates; 127 unresolved zones on 73
+  pages; 102 mid-line hyphens on 92 pages; 5 figures with no number; 4 notes the
+  rule could not anchor; and the opens witness on every page with a body. 171
+  pages carry nothing but that witness. **Language is the per-page judgement that
+  remains** — mostly hapax, decided by the sentence around the form — with the
+  unresolved zones (heading, table or verse) a distant second. The entity
+  candidates are the next entry's question, and should not be counted as the
+  pass's work until it is answered.
+- **The entity candidate asks a store question on a page.** 1,305 candidates are
+  157 forms, and the reason for each is a fact about the store rather than the
+  page: 513 are 37 forms two or more entities claim, 694 are 59 forms marked
+  `auto: no`, 92 are 58 forms whose entry is still `proposed`, 6 are other. A
+  collator answering one on every page answers the same question up to 191 times
+  (`Eskimo`), separately each time, and leaves a link nobody needed and somebody
+  will later want to correct. The proposed answer is to stop asking: a form
+  several entities claim links at `#mz` to a disambiguation card listing them,
+  which is true whichever the sentence meant; a form marked `auto: no` either gets
+  its other senses minted (and so becomes the first case) or drops to `once`; a
+  `proposed` entry waits for `entity ratify` without a comment. **The senses have
+  to come from the concordance, not from the alias note.** Bare `Anadyr` was
+  claimed by the river alone, its note read "also the region, the bay and the
+  town", and the book in fact uses it for the river, the district, the bay, the
+  estuary, the spit, a cape the eighteenth-century documents name, and — under
+  `Anadyrsk` — a fortress on the middle river that the store had filed as
+  Mariinsky Post at its mouth. A
+  card derived from the claims would have listed one sense.
+- **The collator's contract has not contracted with the pass.** `collator.md` is
+  68 KB, about 17,000 tokens paid on every page before the page is read — some 12
+  million over the corpus. It was rewritten whole on 2026-08-17 and last revised
+  by more than a few lines on 2026-08-28; `generate.py` has had seven commits
+  since, and over the same months took paragraphs, note anchors, figure
+  placement, `#mz` links and `<foreign>` handles off the pass (`docs/pipeline.md`
+  §4: it "has contracted, rung by rung"). Each section should be read against
+  what the generator now does before any pilot is dispatched, and §1 goes whole
+  if the entry above is settled as proposed.
 - ~~**The geography view is deferred to a sprint of its own.**~~ **Settled — the
   sprint happened.** The entry wanted a hierarchy of locations navigable as a
   tree, built from GeoJSON then dumped loose in `scratch/`, with no external
