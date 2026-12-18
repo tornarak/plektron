@@ -463,7 +463,12 @@ def path_for(ent_id: str, root: Path = Path(".")) -> Path:
 
 
 def _cells(line: str) -> list[str]:
-    return [c.strip() for c in line.strip().strip("|").split("|")]
+    """The cells of a row whose outer pipes `_ROW` has already taken off.
+
+    **Split, never stripped of `|` first.** It used to strip every pipe at both
+    ends, which ate any empty cell there: `| | ckt | yes | |` came back as two
+    cells, its missing form invisible to the check that refuses one."""
+    return [c.strip() for c in line.split("|")]
 
 
 def _geo_member(raw: str, at: str = "") -> dict:
@@ -673,13 +678,19 @@ def parse(text: str, where: str = "") -> dict:
     seen = set()
     for row in _ROW.finditer(sections.get(ALIASES, "")):
         cells = _cells(row.group(1))
-        if len(cells) < 3 or set("".join(cells)) <= set("-: "):
-            continue              # the header rule, or the header row's own labels
-        if cells[0].lower() == "form":
-            continue
+        if set("".join(cells)) <= set("-: "):
+            continue              # the header rule
+        # **A row with no form is refused, whatever else it holds.** `entity
+        # new` once wrote `| | | no | |` so the table had a body, and this
+        # skipped it as too short to be a row — 36 of them stood in the store,
+        # each one claiming nothing, and a scrape that counted rows counted
+        # them. A header-only table is a table; a formless row is a defect.
+        if not " ".join(cells[0].split()):
+            raise Malformed(f"{at}an alias row with an empty form — a row says "
+                            f"what form names this entry; delete it")
+        if len(cells) < 3 or cells[0].lower() == "form":
+            continue              # the header row's own labels
         form = " ".join(cells[0].split())
-        if not form:
-            raise Malformed(f"{at}an alias row with an empty form")
         if form in seen:
             raise Malformed(f"{at}alias {form!r} listed twice in one file")
         seen.add(form)

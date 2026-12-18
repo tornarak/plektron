@@ -6,7 +6,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| | | no | |
 
 ## gloss
 

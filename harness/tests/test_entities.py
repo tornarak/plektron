@@ -871,27 +871,24 @@ def _scaffold(tmp_path, ident, canonical="X"):
     return tmp_path / "edition" / "entities" / cls / f"{slug}.md"
 
 
-def test_the_scaffolds_placeholder_row_goes_when_a_real_one_arrives(tmp_path):
-    """`entity new` writes `| | | no | |` so the table has a body, and `parse`
-    reads it as nothing at all. Left standing under a form that *is* an alias it
-    reads as an alias whose form went missing — a worse claim than the empty
-    table it stood for, and one no human put there."""
+def test_a_scaffold_with_no_alias_has_a_header_only_table(tmp_path):
+    """`entity new` used to write `| | | no | |` so the table had a body — a row
+    claiming nothing, which `parse` skipped and a row count did not. The first
+    real alias lands directly under the header."""
     p = _scaffold(tmp_path, "place:x")
-    assert "| | | no | |" in p.read_text(encoding="utf-8")
+    assert "|---|---|---|---|\n\n## gloss" in p.read_text(encoding="utf-8")
+    assert E.load(tmp_path)["place:x"]["aliases"] == []
     _alias(tmp_path, "place:x", "Markova")
-    text = p.read_text(encoding="utf-8")
-    assert "| | | no | |" not in text
-    assert "| Markova | | no | |" in text
+    assert "|---|---|---|---|\n| Markova | | no | |\n" in p.read_text(encoding="utf-8")
     assert [t["form"] for t in E.load(tmp_path)["place:x"]["aliases"]] == ["Markova"]
 
 
-def test_the_placeholder_is_the_only_empty_row_the_store_tolerates(tmp_path):
-    """Which is what makes dropping it safe: it cannot be carrying anything. Put
-    a note in that same row and `parse` refuses the file outright, so no row the
-    verb erases was ever a row someone wrote something in."""
+@pytest.mark.parametrize("row", ["| | | no | |", "| | | no | the form is lost |",
+                                 "| | ckt | yes | |"])
+def test_a_row_with_no_form_is_refused(tmp_path, row):
     p = entry(tmp_path, "place:x")
     text = p.read_text(encoding="utf-8").replace(
-        "|---|---|---|---|\n", "|---|---|---|---|\n| | | no | the form is lost |\n")
+        "|---|---|---|---|\n", f"|---|---|---|---|\n{row}\n")
     p.write_text(text, encoding="utf-8")
     with pytest.raises(E.Malformed, match="empty form"):
         E.load(tmp_path)
