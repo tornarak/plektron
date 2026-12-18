@@ -237,6 +237,69 @@ in for an unread glyph.
   §4: it "has contracted, rung by rung"). Each section should be read against
   what the generator now does before any pilot is dispatched, and §1 goes whole
   if the entry above is settled as proposed.
+- **Collation could write rulings rather than pages** (proposed 2026-12-18).
+  As built, a collator edits a copy of the generated page, and every later change
+  upstream — a `gt/ocr/` correction, an entity curated, a generator fix — leaves
+  that copy `drifted`, with its edits to be carried across by hand. Every rung of
+  the contraction in `docs/pipeline.md` §4 went the other way: a finding answered
+  in a store (`gt/zones/` and `_para_exempt.json`, the entity store and its
+  derived disambiguation cards), the page a pure function of those stores. The
+  proposal finishes the move: the collator writes rulings, the generator joins
+  them, and `tei/` stops being authored.
+
+  What each remaining judgement would key on:
+  - **language**: the form, in the lexicon store (`edition/lexicon/`, whose
+    identity is already the form), with an occurrence override at (line `@ID`,
+    form) where one form is set in two languages. Three quarters of the untagged
+    forms are set once, so ruling by form costs nothing, and it lets the pass run
+    form by form over the concordance rather than page by page.
+  - **a line-end hyphen**: the line `@ID`.
+  - **an unnumbered figure**: `edition/figure_numbers.json`, which exists; **an
+    unanchored note**: (ref, marker).
+  - **the opens witness and the folio**: a per-ref record a reader writes, kept
+    apart from the zone label — two witnesses only while they stay two files.
+  - **heading, table or verse for `MainZone-Other`**: below.
+
+  **Line identity holds.** Every line in `gt/ocr/` carries an ALTO `@ID` minted
+  at segmentation (`mz_1-100_l7`); nothing in the harness renumbers or deletes a
+  `TextLine` — an unwanted one is kept empty, and `ocr restore` refuses a write
+  that gains or loses one — and an added line lives in `gt/lines/` under its own
+  `corr_` id. A ruling keyed by line id outlives every edit but one to the thing
+  it judged.
+
+  **Zone ids do not.** `zones.write` re-mints every region id on each save,
+  deliberately: nothing points at a zone id. **So a zone-kind ruling keys on the
+  line ids the band holds** (the editor's ruling, 2026-12-18): nothing upstream
+  changes, and re-cutting the band orphans the ruling, as it should. Not chosen:
+  keeping zone ids as the figure store does, which would make the zone editor
+  carry ids through every save; and a label refinement in `gt/zones/` itself,
+  whose vocabulary is the segmenter's training target.
+
+  **Two checks, two jobs.** An anchor decides whether a ruling *applies*: one
+  whose form or line is gone applies to nothing, and the span returns to the
+  worklist unruled, as a translation unit already does (`translation.py`). The
+  page digest decides when someone *looks*: a ruling records the digest of the
+  inputs it was made against, and where that has moved the generator still
+  applies it and lists the page for a check — the juncture `drifted` marks now,
+  without the hand merge after it. The digest covers `gt/ocr/`, `gt/zones/` and
+  the generator version, not the entity store; a ruling that depends on the store
+  would need it in.
+
+  **Rank comes from the ruling's record**, a `provenance` producer (model or
+  human, contract version): a proposed ruling renders `#llm` and a ratified one
+  `#gt`, `corpus provenance` can count them, and a rewritten contract can list
+  what was ruled under the old one.
+
+  **What it costs.** The lexicon derives a form's language from committed TEI,
+  and `tei ledger` and `tei seam` fold committed pages; all three would read
+  rulings instead, and `tei diff` loses its role. Structure no key reaches — a
+  table's cells, verse lineation, `1-359`'s two gazetteer columns interleaved
+  (a reading-order fact, arguably `gt/zones/`'s) — would need a
+  per-page override, built when one is attested. It also changes CLAUDE.md's
+  "collation → `tei/`", which is why it is written here before anything is built.
+  If it lands, the generator's expiry above dissolves, since nothing authored
+  rides on the generator, and the contract entry becomes a rewrite rather than a
+  trim.
 - ~~**The geography view is deferred to a sprint of its own.**~~ **Settled — the
   sprint happened.** The entry wanted a hierarchy of locations navigable as a
   tree, built from GeoJSON then dumped loose in `scratch/`, with no external

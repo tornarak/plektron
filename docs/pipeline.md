@@ -215,7 +215,8 @@ text added, is `docs/multitext.md`'s.
    page into a rate. The OCR pass has now finished (2026-12-17), so the deferral has
    run out; what stands in front of the pilot — the generator's expiry, the
    worklist, the entity candidates and the contract's size — is
-   `docs/open-questions.md`'s, one entry each.
+   `docs/open-questions.md`'s, one entry each. So is the proposal after them:
+   that a collator write rulings the generator joins, and not pages.
 
 5. **Annotation** — partly built, and it turned out not to be a stage after the
    others so much as a store the earlier ones consult. `edition/entities/` holds one
