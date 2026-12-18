@@ -60,8 +60,12 @@ ones:
 
 `ы` and a `ƅ` with an `l` set apart from it are keyed **the same** — `ƅl` — so
 whether they touch never needs deciding. **The upright stroke of an `ы` is its
-`l`.** What you count is upright strokes: `ьmыló` is `ƅmƅló`, and `ƅll` only
-where a second full-height stroke stands after the `ы`.
+`l`.** `ьmыló` is `ƅmƅló`.
+
+**Never key `ƅll` from the raster.** This face makes `ƅl` look like `ы` followed
+by a further `l`, at every zoom. As of 2026-12-18 readers keyed `ƅll` 17 times;
+the 16 a second witness could check were all `ƅl`. Key the shape `ƅl`; if you
+still see a second upright, key `ƅl{?}` and say so in `note`.
 
 **The field decides the script, never the letterform.** A Chukchi form contains
 no Cyrillic letter at all; a Russian gloss contains no Latin letter except
