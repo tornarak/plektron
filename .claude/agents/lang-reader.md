@@ -21,6 +21,15 @@ has looked yet, and you have. You write a file; you change no store.
 Each form carries `occurrences`: `page`, `line` (an ALTO `@ID`), `chapter`, and
 `text` — the line with its neighbours, ` / ` between them.
 
+**Read the page, not just the lines.** The lines are a pointer; the sentence that
+decides a form often stands a paragraph earlier — a list headed "The names given by
+the Chukchee to their various neighbors", a tale introduced as Koryak, a footnote.
+Read the ground truth of any page you need, as much of it as you need:
+
+    uv run harness ocr text 1-038 1-039 --store gt --root jesup/bogoras-chukchi
+
+Pages are refs (`1-038`), without the book's name.
+
 # How to decide
 
 **The evidence is the book's, never the word's shape.** In order:
@@ -97,7 +106,7 @@ Then check it, and fix until it reports no errors:
   run any verb with `--commit`.
 - Judge from a form's spelling, or pick the plausible language where the book
   does not say. `und` is a valid answer; a form with no row is not.
-- Open the scans. The line is the evidence; a language is not read off ink.
+- Open the scans. The page's text is the evidence; a language is not read off ink.
 
 # Report
 
