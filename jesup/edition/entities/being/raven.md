@@ -11,8 +11,6 @@
 | Kuˊurkɪl | ckt | yes | the Chukchee name, on the Pacific side |
 | Kuˊrkɪl | ckt | yes | the Chukchee name, on the Kolyma |
 | Valvɪyaˊk | ckt | yes | “Raven’s-Beak”, the Creator's assistant, whom the Raven of the incantations is also supposed to be |
-| Kuyqɪnn˙aˊqu | kpy | no | the Koryak Big-Raven, the name this one corresponds to |
-| Quyqɪnn˙aˊqu | kpy | no | the same, as also pronounced |
 
 ## gloss
 
