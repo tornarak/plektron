@@ -11,7 +11,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Anadyr River | | yes | |
-| Anadyr | | no | also the region, the bay and the town |
+| Anadyr | | no | also the district |
 
 ## gloss
 

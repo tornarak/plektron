@@ -9,6 +9,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Anadyr Bay | | yes | |
+| Bay of Anadyr | | yes | |
 
 ## gloss
 
