@@ -1,5 +1,7 @@
 # Plektron
 
+![One page of Bogoras, The Chukchee (scan 2-036), through the pipeline: the scan; its zones; machine OCR corrected to ground truth on the phonetic forms; the TEI built from it; the reading view with an encyclopedia card open](docs/pipeline.png)
+
 > καὶ ὥσπερ ὄργανον πρὸ ὀργάνων πᾶς ὑπηρέτης· εἰ γὰρ ἠδύνατο ἕκαστον τῶν
 > ὀργάνων κελευσθὲν ἢ προαισθανόμενον ἀποτελεῖν τὸ αὑτοῦ ἔργον, ὥσπερ τὰ
 > Δαιδάλου φασὶν ἢ τοὺς τοῦ Ἡφαίστου τρίποδας, οὕς φησιν ὁ ποιητὴς αὐτομάτους
