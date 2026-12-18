@@ -26,8 +26,11 @@ Which pages are keyed is the `entries/` directory itself.
   to the text layer, and nothing says so.
 - **An edit to the agent file reaches readers only after a restart.** If the
   contract was amended this session, the next batch runs the old one.
-- Pages are `b1937-NNN`, the PDF page; the body is 049–212. **Not 049 or 100**:
-  the contract's examples were read off them.
+- Pages are `b1937-NNN`, the PDF page; the body is 049–212. **The contract's
+  examples come only from pages already keyed and checked.** An example taken
+  from an unread page would show that page's reader a reading of its own page
+  — one that no second witness has checked. Any new example follows the same
+  rule.
 - **Prefer a contiguous run.** It exercises the seam, which scattered pages
   never do.
 

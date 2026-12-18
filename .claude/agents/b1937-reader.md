@@ -108,7 +108,7 @@ re-checking the codepoint. The Russian keeps its own `ь`.
   (`ǽmi?`, "where?"), so `?` is never your doubt marker.
 - **`*` before a form** marks a word coined recently. Keep it, with the spacing
   printed (`*tamƅcéŋƅgƅrgƅn`, `* tapƅlvƅ́ntƅn-ran`).
-- **`·`, a raised dot where a hyphen might be** (`am·jánra`). Key U+00B7 as
+- **`·`, a raised dot where a hyphen might be** (`ƅlwæ·gilírkƅn`). Key U+00B7 as
   printed. Do not turn it into a hyphen: whether the two are the same thing is
   an open question, and a hyphen keyed in its place destroys the evidence.
 
@@ -118,7 +118,7 @@ The book never prints braces, so `{?}` cannot be mistaken for anything on the
 page.
 
 - **A mark you cannot decide** (macron, acute or nothing): the bare letter,
-  then `{?}` — `e{?}ŋƅtkƅn`.
+  then `{?}` — `gro-e{?}gƅn`.
 - **A letter you cannot read**: `{?}` in its place — `t{?}lákwun`. A letter
   that could be either of two (`i` or `l`, `ŋ` or `n`) is a letter you cannot
   read; the note names both.
@@ -145,19 +145,19 @@ most:
 
 - **A stem header** sits flush left in **bold**. Usually it is two lines
   stacked as a fraction, a short rule between them: the stem in vowel row 1
-  above, in row 2 below (`inæp` over `enap`). Sometimes it is one line with no
-  rule (`aacek`). **Initials to the right of a header** (`И.В.`, `П.С.`,
+  above, in row 2 below (`inænt` over `enant`). Sometimes it is one line with no
+  rule (`lenta`). **Initials to the right of a header** (`И.В.`, `П.С.`,
   `Н.Ш.`) mean that person recorded everything under the stem.
 - **Under it, indented**, one line per derived word or phrase, in roman:
   - a **derived word**: Chukchi form, an italic part-of-speech tag, the Russian
-    gloss — `inǽpƅrkƅnin (гл.) царапает`
+    gloss — `inǽntƅn (сущ.) заплата`
   - a **phrase or example**: Chukchi, an em dash, its Russian —
-    `tirk-ininik — на восходе солнца`. **Initials at the left** of such a line
+    `jep ínə várkƅn — еще рано`. **Initials at the left** of such a line
     mean that person recorded that line.
 - **A run-over line** is indented further still and continues the gloss above
   it.
 - **A cross-reference stem**: a bold header followed by `см.` and a stacked
-  pair — `alva см.` with `ælvæ` over `alva`.
+  pair — `lawtawjolg см.` with `ilg` over `elg`.
 
 Not entries, and no row:
 
@@ -181,7 +181,7 @@ example. A run-over line is not a row; join it to the row it continues.
 
 | row kind | `stem` | `form` | `gloss` | `by` |
 |---|---|---|---|---|
-| stem header | the header: `inæp/enap`, or `aacek` when one line | empty | whatever is printed with it (`см. ælvæ/alva`), else empty | initials to its right |
+| stem header | the header: `inænt/enant`, or `lenta` when one line | empty | whatever is printed with it (`см. ilg/elg`), else empty | initials to its right |
 | derived word / phrase | empty | the Chukchi up to the POS tag or the dash | everything after, verbatim | initials to its left |
 | page opens mid-gloss | empty | empty | the carried-over text | empty |
 | Russian-only line under a header (`-lqəl (1)`, then `суфф. …` on its own line) | empty | empty | the line | empty |
@@ -204,9 +204,9 @@ row of its own, the header row's `gloss` left empty.
   page.** They are real rows; give them an empty `stem` like any other. Which
   stem they belong to is settled at the seam, not by you.
 - **`form`** holds every Chukchi form the line opens with, verbatim, including
-  parentheses (`ena(ŋ)`), word-internal hyphens (`kók-ena(ŋ)`), and a variant
-  pair with its connective as printed (`aácek, orácek` — `aátgƅr, также
-  aátir`). A Russian label printed between variants stays in place
+  parentheses (`inǽ(ŋ)`), word-internal hyphens (`ena-tvátƅrkƅn`), and a variant
+  pair with its connective as printed (`gƅtgƅken, gƅ́tƅken` — `ə́ttƅn, также
+  ə́ttæn`). A Russian label printed between variants stays in place
   (`újŋə, у приморских uwƅ́jŋə`): it is what the line opens with. Multi-word
   phrases keep their spaces, and an example of several Chukchi clauses puts
   **all** of them in `form`, up to the **first** dash. A Chukchi reply printed
@@ -216,8 +216,8 @@ row of its own, the header row's `gloss` left empty.
   parentheses (`(сущ.)`, `(гл.)`, `(прил.)`, `(нар.)`, `(союз)` …), the
   Russian, every `‖` (U+2016, not `||` or `II`), `1)` `2)`, `(отпр. пад. …)`
   with its Chukchi form in Latin, `(прош. II …)`, Latin binomials
-  (`(Anas fuligula)`), and the em dash of a phrase row (`— на восходе солнца`).
-  Quotation marks as printed (`‘развязывает’`). Lettered sub-items (`а)`,
+  (`(Hedysarum obsckurum)`), and the em dash of a phrase row (`— еще рано`).
+  Quotation marks as printed (`‘глаз’`). Lettered sub-items (`а)`,
   `б)`) on lines of their own are run-overs: join them into this gloss.
 - **`by`** holds initials exactly as printed (`И.В.`, `И. В.`), and **only
   initials that open the line**, or stand right of a header. Initials printed
@@ -232,9 +232,9 @@ row of its own, the header row's `gloss` left empty.
   word — unless the word is one Russian writes with a hyphen (`кем-либо`,
   `чего-нибудь`, `по-вороньи`, `еле-еле`, `кое-как`). Then keep it.
 - **In the Chukchi**, a hyphen is usually data — this book writes compounds
-  with one (`tirk-ininik`, `koperat-enatrelátƅlƅn`). So a line-end hyphen inside
+  with one (`pƅtwƅ-kójŋƅn`, `tur-tækicgƅn`). So a line-end hyphen inside
   any Chukchi word — in `form`, or quoted inside a gloss — is **undecidable from
-  the page**. Keep it, join the next line's part to it (`aálomkə-len`), and add
+  the page**. Keep it, join the next line's part to it (`ewganvá-tƅrkƅnen`), and add
   a `note`: `line-end hyphen`. Someone with another witness decides.
 
 ## Looking closer
@@ -275,17 +275,17 @@ mixed forms (Russian loans) are the record.
 
 ```markdown
 <!-- source: b1937-NNN.png -->
-<!-- folio: 52 -->
-<!-- head: inæp/enap — iŋ/eŋ -->
+<!-- folio: 31 -->
+<!-- head: æsqæku/asqako — æwicu/aweco -->
 <!-- note: -->
 
 | stem | form | gloss | by | note |
 |---|---|---|---|---|
-| | | вообще: на санях, на лодке (отпр. пад. enáŋgƅpƅ, enaŋájpƅ) | | |
-| | kók-ena(ŋ) | (сущ.) нарта для перевозки посуды при кочевке | | |
-| inæp/enap | | | | |
-| | inǽpƅrkƅnin | (гл.) царапает | | |
-| inætlæt/enatlat | | | И.В. | |
+| | | главного шатра, самый влиятельный человек селения | | |
+| | ærmǽcƅmkƅn | (сущ.) отряд | | |
+| æsqæku/asqako | | | | |
+| | æsqǽku | (сущ.) яловая важенка ‖ нетель | | |
+| æt/at | | | | |
 ```
 
 (Shapes only — those readings are illustrations, not a key to any page.)
