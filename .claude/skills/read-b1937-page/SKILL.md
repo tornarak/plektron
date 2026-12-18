@@ -52,8 +52,9 @@ One `b1937-reader` per page, all in one message, page named in the prompt:
     uv run python scratch/chukchi/b1937.py witness REF...
     uv run python scratch/chukchi/b1937.py moll REF...      # derived words vs Moll headwords
     uv run python scratch/chukchi/b1937.py chukchee REF...  # every word vs The Chukchee, spelling only
+    uv run python scratch/chukchi/b1937.py order            # stem headers across the run, in the book's collation
 
-What the first three are witnesses to (the last two are cross-witness joins,
+What `check`, `witness` and `order` are witnesses to (`moll` and `chukchee` are cross-witness joins,
 for linking, not for checking a reading):
 
 - **`check`** reads the book's own redundancy. Its **stem-pair** warning is
@@ -69,6 +70,14 @@ for linking, not for checking a reading):
   **how many strokes**: for `ƅl` against `ƅll`, or `m` against `n`, its line
   (`pdftotext -f N -l N -layout` on the PDF) counted the uprights without
   knowing the language, and twice settled what a 4× crop did not.
+- **`order`** files every stem header by the book's collation (front matter,
+  p. V) and checks each `см.` target against the headers and derived words. A
+  misread first or middle letter sorts out of place or orphans a cross-reference
+  even when the page reads smoothly: on its first run (2026-12-18) 12 of 16
+  out-of-order headers were misreads (`ŋaa` for `paa`, `ororo` for `opopo`).
+  It sees stem headers only — derived words are ordered by currency, not
+  alphabet. Pairs the book itself misfiles go in `b1937-md/_order_exempt.md`,
+  with the reason; they still print.
 - **The reports.** A reader that says it guessed without marking `{?}` has
   told you where to look; a reader that reports no doubt on a poor raster has
   not. A report of two or three zooms for a whole page means the page was read
