@@ -7,7 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| | | no | |
+| Nordquist | | no | the bare surname, which each of his works in Authorities Quoted claims |
 
 ## gloss
 
