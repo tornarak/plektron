@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Chart of the Chukchee Land | | yes | |
 
 ## gloss
 

@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Diary of the Voyage to Anui Fair | | yes | |
 
 ## gloss
 
