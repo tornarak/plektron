@@ -764,7 +764,7 @@ a.maplink:hover { color:var(--accent); border-bottom-color:var(--accent) }
    is smaller, lighter in weight and in neutral ink, while the name is heavier and
    in its family's full colour, so the two part at a glance. A status is the
    exception, since it is news about the entry: it keeps a colour and takes weight. */
-.pill { display:inline-block; font-size:.78rem; font-weight:400; color:var(--dim);
+.pill { display:inline-block; font-size:.9rem; font-weight:400; color:var(--dim);
   margin-left:.45rem }
 .pill.proposed { color:var(--mark); font-weight:700 }
 .pill.imputed { font-style:italic }
@@ -1158,7 +1158,7 @@ html.copying .leaf-at { display:none }
    takes the row shape a summary has, plus the indent the missing triangle would
    have given it. */
 #panel-contents li:not(:has(> details)) { display:flex; align-items:baseline;
-  gap:.35rem; padding-left:1.1rem }
+  gap:.35rem; padding-left:0.6rem }
 /* **Depth reads as scale**, `.run .toc`'s rule and for its reason: borrowing the
    printed page's caps and small caps would put four typefaces in one narrow
    column. Here it is colour alone, the indent saying the rest. */
@@ -1187,7 +1187,7 @@ html.copying .leaf-at { display:none }
    fringe per level and pushed each one further in. Below the division, colour and
    weight say it. */
 #panel-contents .here { color:var(--fg) }
-#panel-contents .toc-d1.here { box-shadow:-.3rem 0 0 -.15rem var(--accent); padding-left:.5em }
+#panel-contents .toc-d1.here { box-shadow:-.3rem 0 0 -.15rem var(--accent); padding-left:0.6rem }
 #panel-contents .here > details > summary, #panel-contents .here > .toc-title
   { font-weight:600 }
 /* A mention count. Beside the title and before the folio, because it belongs to
