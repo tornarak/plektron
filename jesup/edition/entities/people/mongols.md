@@ -1,6 +1,6 @@
 # people:mongols — Mongols
 
-- status: proposed
+- status: ratified chukchi
 - link: wikidata:Q41975
 - link: wikipedia:Mongols
 
