@@ -50,8 +50,8 @@ One `b1937-reader` per page, all in one message, page named in the prompt:
     uv run python scratch/chukchi/b1937.py normalize REF... --commit
     uv run python scratch/chukchi/b1937.py check REF...
     uv run python scratch/chukchi/b1937.py witness REF...
-    uv run python scratch/chukchi/b1937.py moll REF...      # derived words vs Moll headwords
-    uv run python scratch/chukchi/b1937.py chukchee REF...  # every word vs The Chukchee, spelling only
+    uv run --with rapidfuzz python scratch/chukchi/b1937.py moll REF...      # derived words vs Moll headwords
+    uv run --with rapidfuzz python scratch/chukchi/b1937.py chukchee REF...  # every word vs The Chukchee, spelling only
     uv run python scratch/chukchi/b1937.py order            # stem headers across the run, in the book's collation
 
 What `check`, `witness` and `order` are witnesses to (`moll` and `chukchee` are cross-witness joins,
