@@ -1,6 +1,6 @@
 # source:fischer-1768 — Fischer, I, II
 
-- status: proposed
+- status: ratified chukchi
 - authority: fischer1768
 
 ## aliases

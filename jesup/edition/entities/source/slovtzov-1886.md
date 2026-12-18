@@ -1,6 +1,6 @@
 # source:slovtzov-1886 — Slovtzov 1886
 
-- status: proposed
+- status: ratified chukchi
 - authority: slovtzov1886
 
 ## aliases

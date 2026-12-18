@@ -1,6 +1,6 @@
 # source:senate-archive — Archive of the Senate
 
-- status: proposed
+- status: ratified chukchi
 - authority: senatearchive
 
 ## aliases

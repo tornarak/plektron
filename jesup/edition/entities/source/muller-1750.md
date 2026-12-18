@@ -1,6 +1,6 @@
 # source:muller-1750 — Müller 1750
 
-- status: proposed
+- status: ratified chukchi
 - authority: muller1750
 
 ## aliases

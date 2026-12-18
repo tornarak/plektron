@@ -1,6 +1,6 @@
 # source:shcheglov-1883 — Shcheglov 1883
 
-- status: proposed
+- status: ratified chukchi
 - authority: shcheglov1883
 
 ## aliases

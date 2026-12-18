@@ -1,6 +1,6 @@
 # source:north-archive-1825 — North Archive 1825
 
-- status: proposed
+- status: ratified chukchi
 - authority: northarchive1825
 
 ## aliases

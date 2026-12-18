@@ -1,6 +1,6 @@
 # source:holy-fathers-1850 — Supplements to the Works of the Holy Fathers
 
-- status: proposed
+- status: ratified chukchi
 - authority: holyfathers1850
 
 ## aliases

@@ -1,6 +1,6 @@
 # source:priklonsky-1896 — Priklonsky 1896
 
-- status: proposed
+- status: ratified chukchi
 - authority: priklonsky1896
 
 ## aliases

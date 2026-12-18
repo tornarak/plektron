@@ -1,6 +1,6 @@
 # source:pilgrim-1887 — Russian Pilgrim 1887
 
-- status: proposed
+- status: ratified chukchi
 - authority: pilgrim1887
 
 ## aliases

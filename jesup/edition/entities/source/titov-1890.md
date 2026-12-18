@@ -1,6 +1,6 @@
 # source:titov-1890 — Titov 1890
 
-- status: proposed
+- status: ratified chukchi
 - authority: titov1890
 
 ## aliases

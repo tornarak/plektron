@@ -1,6 +1,6 @@
 # source:journal-education-1890 — Journal of the Department of Education 1890
 
-- status: proposed
+- status: ratified chukchi
 - authority: journaleducation1890
 
 ## aliases

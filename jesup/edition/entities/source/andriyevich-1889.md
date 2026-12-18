@@ -1,6 +1,6 @@
 # source:andriyevich-1889 — Andriyevich, I, II
 
-- status: proposed
+- status: ratified chukchi
 - authority: andriyevich1889
 
 ## aliases
