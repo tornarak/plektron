@@ -14,6 +14,6 @@ sign and one upright each time.
 **Why:** a reader primed by the Cyrillic `ы` sees the bowl-plus-stroke as a
 letter of its own, and then counts the same upright again as an `l`.
 
-**How to apply:** count uprights **after the bowl**, and only full-height ones.
-One is `ƅl`. `ƅll` needs a second, separate full-height stroke with a gap
-before it. If the crop does not show two distinct strokes, it is one.
+**How to apply:** key every such shape `ƅl`, with no `{?}`, however clearly a
+second upright seems to stand after the bowl. The contract's census (34 checked,
+all `ƅl`, some of them "clear" at 4×) is the evidence; the eye is not.
