@@ -225,8 +225,9 @@ row of its own, the header row's `gloss` left empty.
   rest of the line, as printed.
 - **`gloss`** holds the rest of the line, verbatim: the POS tag with its
   parentheses (`(сущ.)`, `(гл.)`, `(прил.)`, `(нар.)`, `(союз)` …), the
-  Russian, every `‖` (U+2016, not `||` or `II`), `1)` `2)`, `(отпр. пад. …)`
-  with its Chukchi form in Latin, `(прош. II …)`, Latin binomials
+  Russian, the double bar between senses keyed `‖` (U+2016, never typed `||`),
+  `1)` `2)`, `(отпр. пад. …)` with its Chukchi form in Latin, `(прош. II …)`
+  — that `II` is the Roman numeral, never `‖` — Latin binomials
   (`(Hedysarum obsckurum)`), and the em dash of a phrase row (`— еще рано`).
   Quotation marks as printed (`‘глаз’`). Lettered sub-items (`а)`,
   `б)`) on lines of their own are run-overs: join them into this gloss.

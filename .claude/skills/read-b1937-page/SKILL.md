@@ -94,7 +94,11 @@ that is a rule gap is a contract edit.
 
 **The entry files are NFD.** An `Edit` whose anchor contains a precomposed
 accent will not match. Anchor on unaccented text, and run `normalize --commit`
-after any hand edit.
+after any hand edit. `sed` reads byte escapes (`a\xcc\x81`) but `grep` does
+not, so a `grep -n` meant to find a row's line number comes back empty. **Never
+pass an unchecked line number to `sed -i`**: an empty `${n}s/…/` address edits
+every line, and on b1937-181 it overwrote the whole note column. Test `[ -n "$n" ]`
+first, or anchor the substitution itself.
 
 ## If you are reading a page yourself
 
