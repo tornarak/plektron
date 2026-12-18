@@ -10,7 +10,6 @@
 |---|---|---|---|
 | Elendi and his Sons | | yes | |
 | Eleˊndi and His Sons | | yes | |
-| Elendi | | no | also the character in it |
 
 ## gloss
 
