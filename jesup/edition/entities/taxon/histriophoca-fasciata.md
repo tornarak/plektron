@@ -12,6 +12,7 @@
 | Histriophoca fasciata | | yes | |
 | ribbon-seal | | yes | |
 | крылатая нерпа | ru | yes | |
+| winged seal | en | yes | |
 
 ## gloss
 

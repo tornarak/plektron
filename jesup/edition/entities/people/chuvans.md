@@ -10,7 +10,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Čaˊačên | ckt | yes | |
-| Chuvantzy | | no | the book's spelling |
+| Chuvantzy | | once | the book's spelling |
 | Aˊtal-taˊn˙ñɪtan | ckt | yes | |
 
 ## gloss

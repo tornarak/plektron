@@ -8,7 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kerek | | no | |
+| Kerek | | once | |
 
 ## gloss
 

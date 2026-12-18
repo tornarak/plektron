@@ -9,7 +9,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| bear | en | no | the word runs to either species and only the sentence says which |
+| bear | en | no | the word runs to either species and only the sentence says which; also the verb, first on about 23 of its pages |
 | bears | en | no | |
 
 ## gloss

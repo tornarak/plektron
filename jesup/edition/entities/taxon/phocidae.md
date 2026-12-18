@@ -9,7 +9,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| seal | en | no | |
+| seal | en | once | |
+| seals | en | once | |
 
 ## gloss
 

@@ -8,8 +8,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| influenza | en | no | |
-| grippe | en | no | |
+| influenza | en | once | |
+| grippe | en | once | |
 
 ## gloss
 
