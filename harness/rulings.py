@@ -249,7 +249,9 @@ def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
 _FORMS_HEAD = """# Languages: one ruling per form
 
 Which language each Tier-1 form is in, wherever it stands. `lang` is a code from
-`harness/langs.py`, or `none` for a form that is not foreign at all. `status` is
+`harness/langs.py`; several, space-separated, for a word of each (the page says
+`mul`); `und` where the book names no language for it; or `none` for a form that
+is not foreign at all. `status` is
 `proposed` until a human ratifies it; the TEI carries `#llm` for a proposal and
 `#gt` once ratified. Read by `harness/rulings.py`; gated by `lexicon check`.
 
