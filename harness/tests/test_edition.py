@@ -1789,7 +1789,7 @@ def test_every_field_in_a_record_reaches_the_card(tmp_path):
         "- within: place:y\n- area: watershed:anadyr\n"
         "- frame: 160.0 60.0 170.0 70.0\n"
         "- authority: k\n- link: wikidata:Q1\n\n## aliases\n\n"
-        "| form | lang | auto | note |\n|---|---|---|---|\n| X | no | |\n\n"
+        "| form | lang | auto | note |\n|---|---|---|---|\n| X | | no | |\n\n"
         "## gloss\n\nx\n", encoding="utf-8")
     rec = entities.parse(text.read_text(encoding="utf-8"))
     covered = set(edition_ui.SHOWN_ELSEWHERE) | set(edition_ui.PROPERTY_FIELDS)

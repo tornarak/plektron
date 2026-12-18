@@ -50,11 +50,6 @@ from ._common import (
     verdict,
 )
 
-#: The row `entity new` writes so the alias table has a body — no form, no
-#: language, no note. `parse` reads it as nothing at all; `entity alias`
-#: replaces it rather than writing under it.
-_EMPTY_ROW = re.compile(r"^\|\s*\|\s*\|\s*(?:yes|no)?\s*\|\s*\|\s*$")
-
 
 def register(cli):
     g = group(cli, "entity",
@@ -295,8 +290,7 @@ TEMPLATE = """# {ident} — {canonical}
 ## aliases
 
 | form | lang | auto | note |
-|---|---|---|---|
-{rows}
+|---|---|---|---|{rows}
 
 ## gloss
 
@@ -316,8 +310,10 @@ def run_new(a) -> int:
     # spacing to `corpus normalize`, so the naive f-string made every scaffolded
     # entry fail the NFD gate on the run after it was written.
     cell = f" {(a.lang or '').strip()} ".replace("  ", " ")
-    rows = "\n".join(f"| {unicodedata.normalize('NFD', t)} |{cell}| no | |"
-                     for t in a.aliases) or f"| |{cell}| no | |"
+    # No `--alias`, no row: a header-only table is a table, and a placeholder
+    # row with no form is a claim about nothing that `parse` refuses.
+    rows = "".join(f"\n| {unicodedata.normalize('NFD', t)} |{cell}| no | |"
+                   for t in a.aliases)
     # In `FIELD_ORDER`, and `geo` is the one that may repeat — one line per
     # member, since the field is the union of what it holds.
     extra = "".join(f"- {k}: {v}\n" for k, v in
@@ -615,16 +611,7 @@ def run_alias(a) -> int:
     cells = " | ".join(str(v) for v in
                        (form, lang, a.auto, a.note or ""))
     row = f"| {cells} |".replace("|  |", "| |")
-    # **The scaffold's placeholder row goes when a real one arrives.**
-    # `entity new` writes `| | | no | |` so the table has a body, and `parse`
-    # drops it on the floor — a row with no form is not an alias. Left in place
-    # under a form that *is* one, it reads as an alias whose form went missing,
-    # which is a different and worse claim than the empty table it stood for.
-    # Matched on the whole shape, `auto` apart, which is safe because it is the
-    # only empty-form row the store tolerates: put a note in one and `parse`
-    # refuses the file. So nothing dropped here was ever written by a human.
-    body = "\n".join(ln for ln in text[start:end].split("\n")
-                     if not _EMPTY_ROW.match(ln)).rstrip("\n")
+    body = text[start:end].rstrip("\n")
     text = text[:start] + body + f"\n{row}\n\n" + text[end:]
 
     from ..entities import alias_index, auto_forms, for_text, parse
@@ -953,8 +940,7 @@ def run_sigla(a) -> int:
             text = text.replace(f"— {rec['canonical']}\n", f"— {name}\n", 1)
         if want:
             start, end = _alias_rows(text)
-            body = "\n".join(ln for ln in text[start:end].split("\n")
-                             if not _EMPTY_ROW.match(ln)).rstrip("\n")
+            body = text[start:end].rstrip("\n")
             new = []
             for f in want:
                 # Contested here means contested in the file afterwards, which
