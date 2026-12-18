@@ -1,7 +1,7 @@
 # taxon:ovis-nivicola — Ovis nivicola
 
 - status: ratified chukchi
-- part-of: taxon:mammalia
+- part-of: taxon:ovis
 - link: wikidata:Q918400
 - link: wikipedia:Snow_sheep
 
@@ -12,7 +12,7 @@
 | Ovis nivicola | en | no | |
 | mountain sheep | en | yes | |
 | mountain-sheep | en | yes | |
-| sheep | en | no | also the domestic animal |
+| wild sheep | en | yes | |
 
 ## gloss
 
