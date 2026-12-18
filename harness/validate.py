@@ -1353,8 +1353,13 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
                 "set gives this form that language alone. Regenerate the page")
         return
     page = stem_for(ctx["page_ref"], root_p)
-    backed = rulings.languages(root_p).get(form) == (lang, "ratified") or any(
-        k[0] == page and k[2] == form and v == (lang, "ratified")
+
+    def says(v) -> bool:
+        # A ruling of several codes is `mul` on the page (`rulings.tei_lang`).
+        return v is not None and v[1] == "ratified" and rulings.tei_lang(v[0]) == lang
+
+    backed = says(rulings.languages(root_p).get(form)) or any(
+        k[0] == page and k[2] == form and says(v)
         for k, v in rulings.language_overrides(root_p).items())
     if not backed:
         r.errors.append(

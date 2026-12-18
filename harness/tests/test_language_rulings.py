@@ -96,6 +96,10 @@ def test_a_form_ruled_not_foreign_is_set_as_text(tmp_path):
     "| Uweˊlen | xx | proposed | |",          # not a langs.py code
     "| Uweˊlen | ckt | maybe | |",             # not a status
     "| Uweˊlen | ckt | proposed |",            # a cell short
+    "| Uweˊlen | mul | proposed | |",          # `mul` is the page's, never a ruling's
+    "| Uweˊlen | ckt und | proposed | |",      # `und` stands alone
+    "| Uweˊlen | ckt none | proposed | |",     # so does `none`
+    "| Uweˊlen | ckt ckt | proposed | |",      # a code twice
 ])
 def test_a_malformed_language_row_raises(tmp_path, row):
     _table(tmp_path, rulings.LANG_FORMS, FORMS, [row])
@@ -218,3 +222,27 @@ def test_a_form_already_ruled_is_refused(tmp_path):
     rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
     assert any("already ruled" in e for e in rep["errors"])
     assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}
+
+
+# --- several languages, and undetermined --------------------------------------
+
+
+def test_several_languages_are_mul_on_the_page(tmp_path):
+    """TEI's `xml:lang` holds one tag; the store says which languages."""
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt  kpy | proposed | |"])
+    assert rulings.languages(tmp_path)[FORM] == ("ckt kpy", "proposed")
+    assert _claim(_page(tmp_path)) == ("mul", "#llm")
+
+
+def test_undetermined_is_an_answer_on_the_page(tmp_path):
+    """`und` — read, and the book does not settle it — is not the unjudged
+    `<foreign index>`, which says nobody has looked."""
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | und | proposed | |"])
+    assert _claim(_page(tmp_path)) == ("und", "#llm")
+
+
+def test_a_ratified_mul_is_backed_by_its_codes(tmp_path):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt kpy | ratified | |"])
+    doc = _page(tmp_path)
+    assert _claim(doc) == ("mul", "#gt")
+    assert not _lang_errors(_errors(tmp_path, doc))

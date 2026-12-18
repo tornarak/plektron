@@ -750,7 +750,7 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict):
         form = unicodedata.normalize("NFD", form)
         hit = over.get((page, line_id.get(index), form)) or forms.get(form)
         if hit is not None:
-            return hit[0], rulings.LANG_RANK[hit[1]]
+            return rulings.tei_lang(hit[0]), rulings.LANG_RANK[hit[1]]
         if form in aliases:
             return aliases[form], "#mz"
         return None

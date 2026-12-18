@@ -70,6 +70,13 @@ LANGS: dict[str, tuple[str, bool]] = {
     "la": ("Latin", False),
     "ru": ("Russian", False),
     "sv": ("Swedish", False),
+    # BCP-47's two special codes, which are answers rather than languages. `und`:
+    # the contexts were read and the book does not settle which language a form
+    # is in. `mul`: it is in several, and the language rulings say which. Tier-1,
+    # because the form is still in the book's notation and the firewall's
+    # question is the notation's, not the language's.
+    "und": ("undetermined", True),
+    "mul": ("several languages", True),
 }
 
 #: Every code an alias may declare. Blank is not in here and is not meant to be

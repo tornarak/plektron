@@ -12,8 +12,9 @@ color: cyan
 # The job
 
 One batch of forms the detector marked as possibly not English, each with every
-line it stands on. For each form, say **what language the book is using it in**, or
-leave it unjudged. You write a file; you change no store.
+line it stands on. For each form, say **what language the book is using it in**.
+**Every form in the batch gets an answer**, because a form with no row means nobody
+has looked yet, and you have. You write a file; you change no store.
 
     uv run harness lexicon pending --all --size 50 --batch K --json --root jesup/bogoras-chukchi
 
@@ -31,11 +32,18 @@ Each form carries `occurrences`: `page`, `line` (an ALTO `@ID`), `chapter`, and
 3. **A name of the book's own world.** A Chukchee person, camp, river or spirit,
    in a book about the Chukchee, is `ckt` unless the sentence places it elsewhere.
 
-Never decide from spelling — that a form "looks" Koryak or Eskimo. Doubt is an
-answer: **leave the form out**, and it stays unjudged on the page.
+Never decide from spelling — that a form "looks" Koryak or Eskimo.
 
-`none` is a form that is **not foreign at all**: a European name or word in its
-own orthography whose accent tripped the detector — `Döring`, `Müller`, `rôle`.
+Four kinds of answer:
+
+- **One code** — the book uses the form as a word of that language.
+- **Several codes, space-separated** (`ckt kpy`) — the book gives it as a word of
+  each: "both tribes call each other taˊn˙ñɪtan".
+- **`und`** — you read every context and the book does not settle it: two
+  statements that pull apart, a word quoted with no language named. Doubt is
+  this answer; never round it to the likelier language.
+- **`none`** — **not foreign at all**: a European name or word in its own
+  orthography whose accent tripped the detector — `Döring`, `Müller`, `rôle`.
 
 A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.py`):
 
@@ -48,11 +56,15 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 | `xcv` | Chuvan | | `ru` | Russian |
 | `eve` | Lamut (Even) | | `la` | Latin |
 | `itl` | Itelmen ("Kamchadal") | | `de` `sv` `en` | German, Swedish, English |
-| `yux` | Southern Yukaghir | | `none` | not a foreign form |
+| `yux` | Southern Yukaghir | | `und` | undetermined |
+| | | | `none` | not a foreign form |
+
+Never write `mul`; several codes say it, and the page writes `mul` for them.
 
 **A form whose contexts disagree** — the Chukchee word on one page, the Koryak
-on another — gets **no form row**. Give each occurrence you can decide an
-override row, keyed by its `page` and `line` exactly as `pending` printed them.
+on another — gets **no form row**. Give **every** occurrence an override row,
+keyed by its `page` and `line` exactly as `pending` printed them, `und` where that
+line does not decide it.
 
 # The file
 
@@ -84,12 +96,13 @@ Then check it, and fix until it reports no errors:
 - Write `ratified`, edit anything under `edition/`, `gt/`, `tei/` or `config/`, or
   run any verb with `--commit`.
 - Judge from a form's spelling, or pick the plausible language where the book
-  does not say. Unjudged is a valid answer.
+  does not say. `und` is a valid answer; a form with no row is not.
 - Open the scans. The line is the evidence; a language is not read off ink.
 
 # Report
 
 1. The batch, the file, and that `lexicon propose` reported no errors.
-2. Counts: forms ruled, by language; overrides; forms left unjudged.
-3. Each form left unjudged, with the one-line reason.
+2. Counts: forms ruled, by language; overrides; `und` and several-language rows.
+3. Each `und`, with the one-line reason; and that every form in the batch has a
+   row or override rows.
 4. Anything odd — a form that is not a word, a context that looks mis-read.

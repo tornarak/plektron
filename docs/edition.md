@@ -2686,7 +2686,11 @@ rulings rather than pages").
 rules a form wherever it stands (`| form | lang | status | note |`), and
 `overrides.md` one occurrence of it, keyed by its book-qualified page and its
 line's ALTO `@ID`, for a form the book sets in two languages. `lang` is a
-`langs.py` code, or `none` for a form that is not foreign at all — `Döring`,
+`langs.py` code; or **several**, space-separated, for a form the book gives as a
+word of each (`taˊn˙ñɪtan`, which "both tribes call each other"), which the page
+writes as BCP-47's `mul` because `xml:lang` holds one tag; or **`und`**, the
+contexts read and the book not settling it — an answer, where no row means
+nobody has looked; or `none` for a form that is not foreign at all — `Döring`,
 whose diaeresis the detector rightly fires on. The form is the lexicon's own
 identity, exact and NFD. A subdirectory, so the store's per-form note files and
 the two tables never meet in one glob. `lexicon check` gates them.

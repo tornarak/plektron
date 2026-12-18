@@ -34,9 +34,16 @@ TEI's `xml:lang` carries it), and the same form in another of the author's
 books is the same word. `forms.md` rules a form wherever it stands —
 `| form | lang | status | note |` — and `overrides.md` rules one occurrence,
 `| page | line | form | lang | status | note |`, the page book-qualified
-(`chukchi-1-044`) because the store is shared. `lang` is a `langs.py` code, or
-`none` for a form that is not foreign at all (`Döring`); `status` is `proposed`
-until a human ratifies it, and the rank the TEI carries follows it.
+(`chukchi-1-044`) because the store is shared. `status` is `proposed` until a
+human ratifies it, and the rank the TEI carries follows it. `lang` is one of:
+
+- a `langs.py` code — the form is a word of that language;
+- **several codes, space-separated** (`ckt kpy`) — the book gives it as a word of
+  each, as it does `taˊn˙ñɪtan`, which "both tribes call each other". TEI's
+  `xml:lang` holds one tag, so the page says `mul` and this store says which;
+- **`und`** — the contexts were read and the book does not settle it. Not the same
+  as no row, which means nobody has looked;
+- **`none`** — not a foreign form at all (`Döring`), set as plain text.
 """
 from __future__ import annotations
 
@@ -56,6 +63,9 @@ LANG_FORMS = "forms.md"
 LANG_OVERRIDES = "overrides.md"
 #: The ruling that a detected form is not foreign: the generator sets it as text.
 NOT_FOREIGN = "none"
+#: BCP-47's undetermined and multiple-languages codes. `und` is written in a
+#: ruling; `mul` never is — it is what the page says for a ruling of several codes.
+UNDETERMINED, SEVERAL = "und", "mul"
 LANG_STATUSES = ("proposed", "ratified")
 #: The rank a ruled language carries in the TEI. A proposal is a model's work
 #: awaiting ratification; a ratified ruling is transcluded from this store and
@@ -123,12 +133,28 @@ def lang_dir(root: Path = Path(".")) -> Path:
     return shared(root, LANG_DIR)
 
 
-def _lang_row(path: Path, no: int, form: str, lang: str, status: str) -> None:
-    if not form or (lang != NOT_FOREIGN and lang not in LANGS) \
-            or status not in LANG_STATUSES:
+def _lang_row(path: Path, no: int, form: str, lang: str, status: str) -> str:
+    """Check one row; return its `lang` with the codes single-spaced.
+
+    One code, or several — each a language, none repeated, and none of the three
+    answers that are not languages (`und`, `none`, and `mul`, which only the page
+    writes). `und` and `none` stand alone."""
+    codes = lang.split()
+    alone = len(codes) == 1 and (codes[0] == NOT_FOREIGN
+                                 or (codes[0] in LANGS and codes[0] != SEVERAL))
+    several = len(codes) > 1 and len(set(codes)) == len(codes) and all(
+        c in LANGS and c not in (UNDETERMINED, SEVERAL) for c in codes)
+    if not form or not (alone or several) or status not in LANG_STATUSES:
         raise Malformed(
-            f"{path.name}:{no}: {form!r} {lang!r} {status!r} — a form, a langs.py "
-            f"code or {NOT_FOREIGN!r}, and one of {', '.join(LANG_STATUSES)}")
+            f"{path.name}:{no}: {form!r} {lang!r} {status!r} — a form; a langs.py "
+            f"code, several space-separated, {UNDETERMINED!r} or {NOT_FOREIGN!r}; "
+            f"and one of {', '.join(LANG_STATUSES)}")
+    return " ".join(codes)
+
+
+def tei_lang(lang: str) -> str:
+    """What a ruling's `lang` is on the page: the code, or `mul` for several."""
+    return SEVERAL if len(lang.split()) > 1 else lang
 
 
 def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
@@ -139,7 +165,7 @@ def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
     path = lang_dir(root) / LANG_FORMS
     out: dict[str, tuple[str, str]] = {}
     for no, (form, lang, status, _note) in _rows(path, 4):
-        _lang_row(path, no, form, lang, status)
+        lang = _lang_row(path, no, form, lang, status)
         if form in out:
             raise Malformed(f"{path.name}:{no}: {form!r} is ruled twice")
         out[form] = (lang, status)
@@ -153,7 +179,7 @@ def language_overrides(root: Path = Path(".")) -> dict[tuple[str, str, str],
     path = lang_dir(root) / LANG_OVERRIDES
     out: dict[tuple[str, str, str], tuple[str, str]] = {}
     for no, (page, line, form, lang, status, _note) in _rows(path, 6):
-        _lang_row(path, no, form, lang, status)
+        lang = _lang_row(path, no, form, lang, status)
         if not page or not line:
             raise Malformed(f"{path.name}:{no}: an override needs its page and line")
         key = (page, line, form)
@@ -270,10 +296,10 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                 try:
                     if width == 4:
                         form, lang, status, note = cells
-                        _lang_row(p, no, form, lang, status)
+                        lang = _lang_row(p, no, form, lang, status)
                     elif width == 6:
                         page, line, form, lang, status, note = cells
-                        _lang_row(p, no, form, lang, status)
+                        lang = _lang_row(p, no, form, lang, status)
                     else:
                         raise Malformed(f"a table of {width} columns is neither kind")
                 except Malformed as e:
