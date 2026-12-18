@@ -2,10 +2,13 @@
   color-scheme: light;
   --bg:#eee8d5; --fg:#16140f; --dim:#463b28; --rule:#8c7f5e; --card:#f6f2e5;
   --board:#c4ae80; --on-board:#16140f; --block:#16140f; --on-block:#eee8d5;
-  --accent:#084a1c; --mark:#5a3e00; --pin:#5c3500; --warn:#801c0a; --info:#0a4a4a;
-  --sea:#b6c7cc; --land:#f1e9cb; --water:#0c4468;
-  --sel: #801c0a;
-  --flora:#424500; --abstract:#6a1f66; --lex:#742b00; --basin:#6e2418;
+  /* The hues are the dark theme's, darkened only as far as cream paper needs:
+     5–6:1 on --bg, the saturation kept. Darker than that every warm hue reaches
+     the same brown and the families stop being told apart by colour at all. */
+  --accent:#076b28; --mark:#7f5400; --pin:#a04200; --warn:#a81e0a; --info:#006665;
+  --sea:#b6c7cc; --land:#f1e9cb; --water:#0853a0;
+  --sel: #a81e0a;
+  --flora:#506400; --abstract:#8f2496; --lex:#b8104e; --basin:#983426;
   --hi:#c8200a;
   --print:multiply;
   --text:Charter,Georgia,"Times New Roman",serif; --ui:var(--text);
@@ -42,7 +45,7 @@
   --accent:#6fe08a; --mark:#f2c23e; --pin:#eda75f; --warn:#ff8a6b; --info:#6fdcdc;
   --sea:#161722; --land:#2b2633; --water:#6cc6f7;
   --sel: #ff8a6b;
-  --flora:#d6dc4e; --abstract:#e3a0e6; --lex:#ffa04d; --basin:#e09a88;
+  --flora:#d6dc4e; --abstract:#e3a0e6; --lex:#ff7aa6; --basin:#e09a88;
   --hi:#ff6a4d;
   --print:normal;
   --grain:var(--grain-dark);
@@ -54,7 +57,7 @@
   --accent:#6fe08a; --mark:#f2c23e; --pin:#eda75f; --warn:#ff8a6b; --info:#6fdcdc;
   --sea:#161722; --land:#2b2633; --water:#6cc6f7;
   --sel: #ff8a6b;
-  --flora:#d6dc4e; --abstract:#e3a0e6; --lex:#ffa04d; --basin:#e09a88;
+  --flora:#d6dc4e; --abstract:#e3a0e6; --lex:#ff7aa6; --basin:#e09a88;
   --hi:#ff6a4d;
   --print:normal;
   --grain:var(--grain-dark);
@@ -725,9 +728,10 @@ html.show-source .commentary .tr > .src { display:block }
    nowhere" has to beat "this is a place". */
 .dangling { color:var(--mark); border-bottom-style:dotted }
 a.ent.dangling { --link:var(--mark) }
-/* A Tier-1 form. In dark mode `--lex` and `--accent` are both warm and the
-   colour alone is thin; the italic and the dotted rule are what actually tell a
-   keyed form from an entity link, and they are why that is tolerable. */
+/* A Tier-1 form. `--lex` is crimson, in the widest gap the families leave on
+   the wheel — between `--abstract`'s magenta and `--pin`'s orange. It was an
+   orange of its own once and read as a place in both themes. The italic and the
+   dotted rule still carry the distinction where colour cannot. */
 a.lex { --link:var(--lex); color:var(--link); text-decoration:none;
   border-bottom:1px dotted var(--link); font-style:italic }
 a.lex:hover { border-bottom-style:solid;
