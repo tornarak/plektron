@@ -154,11 +154,12 @@ text added, is `docs/multitext.md`'s.
    the two happened. Notes in this book anchor on their own page, so an unmatched
    marker means the marker did not read.
 
-   **Figures are placed by geometry and are meant to be moved.** The box's
+   **Figures are placed by geometry, and the placement is final.** The box's
    position is real evidence and puts the figure on the right part of the right
-   page; the anchor the edition wants is where the prose says "(Fig. 87, a)",
-   which is a reading. So each one carries a comment saying exactly that. A figure
-   whose box falls inside a paragraph comes out at the *head* of it rather than splitting
+   page; where the prose says "(Fig. 87, a)" is a *link*, written by `figrefs` and
+   resolved when the page is served, so neither fact has to be traded for the
+   other and no figure carries a comment asking to be moved. A figure whose box
+   falls inside a paragraph comes out at the *head* of it rather than splitting
    it — which would undo what `MainZone-Continued` records. Note that
    `context._figures_on_page` withholds geometry from the *model* on purpose and
    this stage keeps it: a rule may use what a model may not, because a rule cannot
@@ -166,8 +167,7 @@ text added, is `docs/multitext.md`'s.
 
    **What it will not do is the other half.** Headings, tables, verse and captions
    all land in `MainZone-Other`, whose `rank: null` says the store declines to tell
-   them apart; a figure's place in the prose is a reading; language is a judgement
-   no inventory-mark detector can make. Each of those leaves a comment naming
+   them apart; language is a judgement no inventory-mark detector can make. Each of those leaves a comment naming
    itself, and the set of those comments is the next stage's worklist.
 
 4. **Collation** — an LLM reviews the generated page against the scan, and its
@@ -209,11 +209,13 @@ text added, is `docs/multitext.md`'s.
    and not this stage. Collation becomes enrichment over a readable edition rather
    than the gate in front of one.
 
-   **What that costs is the measurement `docs/open-questions.md` is waiting for.**
+   **What that cost is the measurement `docs/open-questions.md` is waiting for.**
    The generator's agreement with a human pass is still measured on `1-021`/`1-022`
-   alone, and finishing the OCR pass first defers the batch that would turn one page
-   into a rate. A deliberate trade rather than an oversight: the evidence is cheaper
-   to collect against a finished corpus, and the pages are not going anywhere.
+   alone, and finishing the OCR pass first deferred the batch that would turn one
+   page into a rate. The OCR pass has now finished (2026-12-17), so the deferral has
+   run out; what stands in front of the pilot — the generator's expiry, the
+   worklist, the entity candidates and the contract's size — is
+   `docs/open-questions.md`'s, one entry each.
 
 5. **Annotation** — partly built, and it turned out not to be a stage after the
    others so much as a store the earlier ones consult. `edition/entities/` holds one
