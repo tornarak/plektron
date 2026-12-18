@@ -51,6 +51,8 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Maritime Chukchee | | once | |
+| Aiˊwan | ckt | no | also, and chiefly, the Asiatic Eskimo |
+| Aiˊwanat | ckt | no | also, and chiefly, the Asiatic Eskimo |
 
 ## gloss
 

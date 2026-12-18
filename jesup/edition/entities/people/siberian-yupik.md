@@ -19,6 +19,8 @@
 | Asiatic Eskimo | | once | |
 | Siberian Eskimo | | once | |
 | Aiˊwan Eskimo | | once | |
+| Aiˊwan | ckt | no | also the Maritime Chukchee, as the inland herders name them |
+| Aiˊwanat | ckt | no | also the Maritime Chukchee, as the inland herders name them |
 
 ## gloss
 
