@@ -139,7 +139,7 @@ did that — which is the same act, extracted under duress and at the wrong mome
 
 Two rules stand between a picture and its printed number. `refs.figure_number`
 reads the number off the caption, and the pairing decides from the page's geometry
-which picture a caption belongs to. Three figures in this corpus defeat one or the
+which picture a caption belongs to. Five figures in this corpus defeat one or the
 other, and **the answer is not to widen the rule**: a derivation loosened to admit
 one odd leaf mis-fires on the several hundred ordinary ones, and it does so
 silently, which is exactly the failure this project is built against. So they are
@@ -155,8 +155,20 @@ zones it is and recording in `why` what the rule saw.
   corpus's one caption with no picture. Which is which was settled from the
   pictures: 004 is the carved wooden figure with the bead and fur tassel, 002 the
   long hatched strap with thongs and beads — the leather ornament.
+- **figs. 117 and 292** on `1-254` and `2-198`, lettered parts set in separate
+  boxes over one caption, where the pairing reached the caption from one box and
+  left another standing as a picture with no caption and no number. Each entry
+  names every box, and the figure folds into one.
 
-`figures.paired` honours the table too, so the page sets both figures. `2-068` also
+**A figure the book numbers nowhere is an answer too**, and the table's
+`unnumbered` list records it on the same terms — leaf, zones, `why`, checked
+against `gt/fig/`. `3-006`'s and `3-007`'s kinship charts are the two: set in
+type, titled inside the box, called "the following table" by the prose. Listed,
+the generator stops asking about them.
+
+`figures.paired` and `figures.figure_boxes` honour the table too, so the page
+sets the patched number; until the second did, `1-037` set its map unnumbered
+while every reference to Fig. 1 resolved. `paired` sets both of `2-068`'s figures. `2-068` also
 prints a bare `Fig. 239.` and `Fig. 240.` under the pictures, above the captions;
 they carry nothing the captions do not, and are in neither store.
 

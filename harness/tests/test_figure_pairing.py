@@ -358,10 +358,61 @@ def test_no_patch_table_is_not_an_error(tmp_path):
     assert F.check_number_patches(tmp_path) == []
 
 
+def test_a_patch_numbers_the_figure_on_its_own_page(tmp_path):
+    """`1-037`: the caption ends "… Fig. 1." and parses no number, so the page
+    set its map unnumbered while every reference to Fig. 1 resolved through
+    `by_number`. The patch has to reach the figure record the page is built
+    from, not only the index."""
+    from harness import figures as F
+    _fig_alto(tmp_path, "1-037", [
+        ("fig_1-037_001", "GraphicZone", 400, 600, 1700, 2400),
+        ("fig_1-037_002", "GraphicZone-FigDesc", 400, 3020, 1700, 60)])
+    _readings(tmp_path, {"1-037|002": "Map showing Ancient Distribution of Tribes. Fig. 1."})
+    assert [f["n"] for f in F.figure_boxes("1-037", tmp_path)] == [None]
+    _patches(tmp_path, {"n": "1", "ref": "1-037", "keys": ["001"], "why": "after the title"})
+    assert [f["n"] for f in F.figure_boxes("1-037", tmp_path)] == ["1"]
+
+
+def _unnumbered(tmp_path: Path, *entries) -> None:
+    import json
+    p = tmp_path / "edition" / "figure_numbers.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"figures": [], "unnumbered": list(entries)}),
+                 encoding="utf-8")
+
+
+def _chart(tmp_path: Path) -> None:
+    """`3-006`: one picture, no caption anywhere — a kinship chart set in type."""
+    _fig_alto(tmp_path, "3-006", [
+        ("fig_3-006_001", "GraphicZone", 400, 2155, 1700, 1008)])
+
+
+def test_an_unnumbered_figure_is_an_answer_the_generator_stops_asking(tmp_path):
+    """No number parsed and no number printed are different states, and only
+    the second is settled. Listed, the figure is no longer a question."""
+    from harness.generate import _figures_with_geometry
+    _chart(tmp_path)
+    assert [f["unnumbered"] for f in _figures_with_geometry("3-006", tmp_path)] == [False]
+    _unnumbered(tmp_path, {"ref": "3-006", "keys": ["001"], "why": "a chart"})
+    assert [f["unnumbered"] for f in _figures_with_geometry("3-006", tmp_path)] == [True]
+
+
+def test_an_unnumbered_entry_is_held_to_a_patchs_terms(tmp_path):
+    """It too is a claim about a leaf a human looked at: it says why, and it
+    fails when the zone it names is gone."""
+    from harness import figures as F
+    _chart(tmp_path)
+    _unnumbered(tmp_path, {"ref": "3-006", "keys": ["001"]},
+                {"ref": "3-006", "keys": ["009"], "why": "a chart"})
+    assert [b["rule"] for b in F.check_number_patches(tmp_path)] == [
+        "an unnumbered entry needs ref, keys and why", "no such picture zone: 009"]
+
+
 def test_the_repositorys_own_patches_hold():
-    """The live gate, over the real store: three entries, each naming zones
-    `gt/fig/` still holds."""
+    """The live gate, over the real store: every entry names zones `gt/fig/`
+    still holds."""
     from harness import figures as F
     root = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchi"
-    assert {p["n"] for p in F.number_patches(root)} == {"1", "239", "240"}
+    assert {p["n"] for p in F.number_patches(root)} == {"1", "117", "239", "240", "292"}
+    assert {u["ref"] for u in F.unnumbered(root)} == {"3-006", "3-007"}
     assert F.check_number_patches(root) == []

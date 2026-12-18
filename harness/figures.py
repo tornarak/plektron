@@ -2037,7 +2037,7 @@ def figure_boxes(ref: str, root: Path = Path("."),
     record is a thing the book numbers:
 
         {"key": "001",                    # the topmost picture zone's suffix
-         "n": "87" | None,                # refs.figure_number(caption)
+         "n": "87" | None,                # a patch's, else refs.figure_number(caption)
          "zone_ids": ["fig_1-207_001",…], # every picture box under this caption
          "caption_zone": "fig_1-207_004", # full id, as `paired` gives it; "" if none
          "caption": "Fig. 87, a …",
@@ -2077,6 +2077,12 @@ def figure_boxes(ref: str, root: Path = Path("."),
     """
     ref = norm_ref(ref)
     boxes = {b["id"]: b for b in zones(ref, root)}
+    # A patch outranks the caption's own number here as it does in `by_number`:
+    # `1-037`'s map prints "Fig. 1." after its title, the caption parses no
+    # number, and without this the page itself set the figure unnumbered while
+    # every reference to Fig. 1 resolved.
+    patch_n = {k: str(p["n"]) for p in number_patches(root)
+               if norm_ref(p.get("ref", "")) == ref for k in p.get("keys") or []}
     groups: dict[str, list[dict]] = {}
     for f in paired(ref, root, all_readings)["figures"]:
         # An empty caption groups by zone id, i.e. not at all. `paired` has
@@ -2093,7 +2099,9 @@ def figure_boxes(ref: str, root: Path = Path("."),
                 if z in boxes]
         rec = {
             "key": zone_suffix(first["zone_id"]),
-            "n": figure_number(first["caption"]),
+            "n": next((patch_n[zone_suffix(m["zone_id"])] for m in members
+                       if zone_suffix(m["zone_id"]) in patch_n), None)
+                 or figure_number(first["caption"]),
             "zone_ids": [m["zone_id"] for m in members],
             "caption_zone": first["caption_zone"],
             "caption": first["caption"],
@@ -2275,10 +2283,26 @@ def number_patches(root: Path = Path(".")) -> list[dict]:
     instead. Absent is empty rather than an error — a corpus whose printers
     behaved needs no patches, and this reads as a store like any other.
     """
+    return _number_table(root).get("figures") or []
+
+
+def unnumbered(root: Path = Path(".")) -> list[dict]:
+    """`edition/figure_numbers.json`'s `unnumbered` list: artwork the book numbers
+    nowhere, each entry naming its leaf and zones and saying `why`.
+
+    The table's other half. A patch says *which* number a picture is; this says
+    the picture has none, which is an answer and not a parse that failed — so
+    the generator stops asking about it. `3-006`'s and `3-007`'s kinship charts
+    are the case: set in type, titled inside the box, numbered nowhere.
+    """
+    return _number_table(root).get("unnumbered") or []
+
+
+def _number_table(root: Path) -> dict:
     p = Path(root) / "edition" / "figure_numbers.json"
     if not p.exists():
-        return []
-    return json.loads(p.read_text(encoding="utf-8")).get("figures") or []
+        return {}
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def check_number_patches(root: Path = Path(".")) -> list[dict]:
@@ -2309,6 +2333,17 @@ def check_number_patches(root: Path = Path(".")) -> list[dict]:
         seen[str(p.get("n", ""))] = seen.get(str(p.get("n", "")), 0) + 1
     bad += [{"n": n, "ref": "", "rule": f"{c} entries patch this number"}
             for n, c in sorted(seen.items()) if c > 1]
+    for u in unnumbered(root):
+        ref, keys = u.get("ref", ""), u.get("keys") or []
+        if not ref or not keys or not str(u.get("why", "")).strip():
+            bad.append({"n": "", "ref": ref,
+                        "rule": "an unnumbered entry needs ref, keys and why"})
+            continue
+        have = {k for f in figure_boxes(ref, root) for k in crop_keys(f)}
+        missing = [k for k in keys if k not in have]
+        if missing:
+            bad.append({"n": "", "ref": ref,
+                        "rule": f"no such picture zone: {', '.join(missing)}"})
     return bad
 
 

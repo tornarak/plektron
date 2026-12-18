@@ -300,8 +300,11 @@ def _figures_with_geometry(ref: str, root: Path,
     function also returns is exactly what a *placement* rule may read and the
     model may not — the asymmetry above, unchanged.
     """
-    from .figures import figure_boxes
-    return [{"n": f["n"], "caption": f["caption"], "y": f["y"]}
+    from .figures import crop_keys, figure_boxes, unnumbered
+    none = {k for u in unnumbered(root) if norm_ref(u.get("ref", "")) == ref
+            for k in u.get("keys") or []}
+    return [{"n": f["n"], "caption": f["caption"], "y": f["y"],
+             "unnumbered": bool(none & set(crop_keys(f)))}
             for f in figure_boxes(ref, root, all_readings)]
 
 
@@ -1413,12 +1416,13 @@ def build(ref: str, root: Path = Path("."),
             f = figs[fig_at]
             fig_at += 1
             n = f["n"]
-            if not n:
-                # The one figure question left, and it is about the store rather
-                # than the page: `1-037`'s caption ends "Fig. 1." and the number
-                # never parsed, while `1-254`'s artwork prints none at all. Two
-                # pages, and neither is fixable from here — the caption store is
-                # off the collator's surface — so it asks for a report line.
+            if not n and not f["unnumbered"]:
+                # A question about the store rather than the page, and every case
+                # the corpus had is answered in `edition/figure_numbers.json`: a
+                # patch numbers a picture the caption could not (`1-037`'s map,
+                # the stray boxes of 117 and 292), and `unnumbered` says the book
+                # numbers one nowhere (`3-006`'s and `3-007`'s kinship charts). A
+                # new instance is answered there too, so it asks for a report line.
                 out.append(
                     '      <!-- figure with no number: no number parsed from this '
                     'caption in gt/fig/. Say in your report whether the page '
