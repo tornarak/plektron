@@ -8,6 +8,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Anadyrsk | | yes | |
+| fortress of Anadyr | | yes | |
 
 ## gloss
 

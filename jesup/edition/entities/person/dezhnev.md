@@ -8,13 +8,13 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Deshneff | | yes | the book's spelling |
+| Deshneff | | yes | Part I's spelling |
+| Semen Deshnev | | yes | Part III's spelling |
+| Deshnev | | yes | |
 
 ## gloss
 
-"In the middle of the seventeenth century, Deshneff, in his well-known report
-to the government about his travels and discoveries, mentions, in connection
-with the Chuvantzy, the tribe or the clan of the Anauly" (chukchi-1-038, footnote).
-Identifying him with Semyon Dezhnyov, whose name the modern chart carries at
-[[place:dezhnyovo]], is the obvious reading, not the book's own statement. See
-[[people:chuvans]].
+One man in the book's two spellings: *Deshneff* in a footnote of Part I
+(chukchi-1-038), and *Semen Deshnev* in Part III's seventeenth-century wars
+(chukchi-3-148 to chukchi-3-156), where one report has him founding the fortress
+of [[place:anadyrsk]]. The modern chart carries his name at [[place:dezhnyovo]].
