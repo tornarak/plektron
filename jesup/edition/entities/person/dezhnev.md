@@ -1,4 +1,4 @@
-# person:deshneff — Deshneff
+# person:dezhnev — Semyon Dezhnev
 
 - status: proposed
 - link: wikidata:Q333210
@@ -8,7 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Deshneff | | yes | |
+| Deshneff | | yes | the book's spelling |
 
 ## gloss
 
