@@ -10,8 +10,10 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Chaun | | no | also the country around it |
+| Chaun | | once | |
 | Chaun River | | yes | |
+| Chaun country | | yes | |
+| Chaun tundra | | yes | |
 
 ## gloss
 
