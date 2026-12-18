@@ -196,17 +196,23 @@ in for an unread glyph.
   delete itself the moment the generator settles; that ruling waits on the
   editor, and a page collated before it is made is collated against a generator
   nobody has declared trustworthy.
-- **What a collator is still for, measured 2026-12-17 over the 717 drafts.** The
+- **What a collator is still for, measured 2026-12-18 over the 717 drafts.** The
   generator leaves its judgements as comments, and the census is the worklist:
   2,997 `<foreign>` handles with no `xml:lang` on 492 pages (1,535 distinct forms,
-  1,169 of them set once); 1,305 entity candidates; 127 unresolved zones on 73
-  pages; 102 mid-line hyphens on 92 pages; 5 figures with no number; 4 notes the
-  rule could not anchor; and the opens witness on every page with a body. 171
-  pages carry nothing but that witness. **Language is the per-page judgement that
+  1,169 of them set once); 128 unresolved zones on 74 pages; 113 entity
+  candidates on 83; one line-end hyphen (`1-100`'s `light-2`, a two-column list
+  read across) and one unparsed folio (`1-359`, the two-column gazetteer). **195
+  pages carry no question at all.** **Language is the per-page judgement that
   remains** — mostly hapax, decided by the sentence around the form — with the
-  unresolved zones (heading, table or verse) a distant second. The entity
-  candidates are the next entry's question, and should not be counted as the
-  pass's work until it is answered.
+  unresolved zones (heading, table or verse) a distant second.
+
+  A day earlier the list also held 102 line-end hyphens, 5 unnumbered figures,
+  4 markerless notes and the opens witness on every page. Each left as a ruling or
+  a measurement in a store, which is the shape the entry on rulings below
+  proposes: the hyphens and notes as the editor's tables in `config/`
+  (`harness/rulings.py`), the figures in `edition/figure_numbers.json`, and the
+  opens witness measured by `zones opens` into `data/opens.json`
+  (`docs/decisions.md`).
 - **The entity candidate asks a store question on a page.** 1,305 candidates are
   157 forms, and the reason for each is a fact about the store rather than the
   page: 513 are 37 forms two or more entities claim, 694 are 59 forms marked
@@ -217,10 +223,12 @@ in for an unread glyph.
   is settled**: a form several ratified entities claim now links at `#mz` to its
   derived disambiguation card (`docs/edition.md`), and regenerating the drafts took
   the 513 collision questions to 3 — the one collision with a proposed claimant.
-  **Open still**: a form marked `auto: no` should either get its other senses
-  minted (and so become a collision) or drop to `once`, 59 forms and 694
-  candidates as of the same run; and a `proposed` entry's comment, 103 over 59
-  forms, which for now stays as a prompt to ratify. **The senses have
+  **The `auto: no` half is mostly settled too**: worked form by form against the
+  concordance, 1,305 candidates fell to 113 by 2026-12-18. What is left is 85
+  `bear` (the noun and the verb, ruled to stay a question), 18 titles of cited
+  papers (`Anthropologist`, `Traps`, `Lamp`) nobody has ruled on, 6 names that
+  straddle a Tier-1 handle, where no rule may say where the name ends, and 4 on
+  entries the editor is holding at `proposed`. **The senses have
   to come from the concordance, not from the alias note.** Bare `Anadyr` was
   claimed by the river alone, its note read "also the region, the bay and the
   town", and the book in fact uses it for the river, the district, the bay, the
