@@ -6,7 +6,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Arctic hysteria | en | no | |
+| Arctic hysteria | en | once | |
 
 ## gloss
 

@@ -9,7 +9,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kalêˊlɪ-taˊɪrg̣ɪn | ckt | no | |
+| Kalêˊlɪ-taˊɪrg̣ɪn | ckt | yes | |
 
 ## gloss
 

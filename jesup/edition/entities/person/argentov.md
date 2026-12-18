@@ -7,7 +7,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Argentoff | | no | the running text's spelling |
-| Argentov | | no | the bibliography's spelling |
+| Argentov | | once | the bibliography's spelling |
 
 ## gloss
 

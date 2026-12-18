@@ -7,7 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Ayo | | no | |
+| Ayo | | yes | |
 
 ## gloss
 

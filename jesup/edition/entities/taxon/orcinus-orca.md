@@ -9,9 +9,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| killer-whale | en | no | |
-| killer-whales | en | no | |
-| killerwhales | en | no | |
+| killer-whale | en | once | |
+| killer-whales | en | once | |
+| killerwhales | en | once | |
 
 ## gloss
 

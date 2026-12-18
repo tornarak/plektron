@@ -6,9 +6,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Shelag | | no | |
+| Shelag | | once | |
 | Шелаги | ru | yes | |
-| Shelags | | no | |
+| Shelags | | once | |
 
 ## gloss
 

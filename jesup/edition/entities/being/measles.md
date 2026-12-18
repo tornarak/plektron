@@ -8,7 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| measles | en | no | |
+| measles | en | once | |
 
 ## gloss
 

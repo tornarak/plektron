@@ -9,8 +9,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Aleut | | no | |
-| Aleuts | | no | |
+| Aleut | | once | |
+| Aleuts | | once | |
 
 ## gloss
 

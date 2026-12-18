@@ -8,7 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Gishiga | | no | the river, the town [[place:gizhiginsk]], [[water:gizhiga-bay]] and the district all bear it |
+| Gishiga | | no | also the town |
 
 ## gloss
 

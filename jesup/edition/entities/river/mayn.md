@@ -10,7 +10,7 @@
 |---|---|---|---|
 | Maiˊn | | yes | |
 | Maïn | | yes | |
-| Big River | | no | the English name; the phrase is not this river's alone |
+| Big River | | no | also the Rauchua |
 | Большая рѣка | ru | no | the same, in Russian |
 
 ## gloss

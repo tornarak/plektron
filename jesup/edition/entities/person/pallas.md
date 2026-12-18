@@ -6,7 +6,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Pallas | | no | |
+| Pallas | | yes | |
 
 ## gloss
 

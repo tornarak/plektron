@@ -10,7 +10,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Karagha | | no | bare, it is as often the bay — [[water:karaginsky-gulf]] |
+| Karagha | | no | also the gulf |
 | Karagha Island | | yes | the book's spelling |
 
 ## gloss
