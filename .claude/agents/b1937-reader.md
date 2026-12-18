@@ -222,7 +222,9 @@ row of its own, the header row's `gloss` left empty.
   phrases keep their spaces, and an example of several Chukchi clauses puts
   **all** of them in `form`, up to the **first** dash. A Chukchi reply printed
   after that dash (`itgi? —ə́nkri! —почему…? —так!`) goes in `gloss` with the
-  rest of the line, as printed.
+  rest of the line, as printed. A dash with **no space on either side and
+  Chukchi on both** joins two Chukchi words: it is not "the first dash", and it
+  stays in `form` (`kƅt-ómom—ǽtqi — очень жарко—плохо`).
 - **`gloss`** holds the rest of the line, verbatim: the POS tag with its
   parentheses (`(сущ.)`, `(гл.)`, `(прил.)`, `(нар.)`, `(союз)` …), the
   Russian, the double bar between senses keyed `‖` (U+2016, never typed `||`),

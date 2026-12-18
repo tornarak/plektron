@@ -6,3 +6,4 @@ One line per note: `- [title](file.md) — what failure mode it names`.
 - [ьг is ƅr, not ƅlr](soft-sign-r-is-not-yl.md) — the г's upright against the bowl looks like ы; one upright with a bar off its top is г
 - [m loses a leg](m-loses-a-leg.md) — a stub before an n-shape is the third leg of an m
 - [ьt is not ы](soft-sign-t-is-not-yl.md) — a short crossbar on the upright after ь makes it t: ƅt, never ƅlt
+- [Grit over n is not a mark](grit-over-n-is-not-a-mark.md) — a curved speck or tick over a consonant is print grit: key the plain letter, never {?}
