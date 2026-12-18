@@ -1002,6 +1002,82 @@ def kin_tree(ident: str, store: dict) -> list[dict]:
     return [out] if (out is not mine or kids) else []
 
 
+def _spine(ident: str, store: dict, parent) -> list[str] | None:
+    """`ident` and every node above it under `parent`, **top first**. `None`
+    where the walk leaves the store or meets itself. A chain that reaches an id
+    nobody holds hangs from nothing on either index page, so the trail would
+    lead somewhere neither page goes."""
+    chain = [ident]
+    up = parent(store[ident])
+    while up:
+        if up not in store or up in chain:
+            return None
+        chain.append(up)
+        up = parent(store[up])
+    return chain[::-1]
+
+
+def entity_trails(ident: str, store: dict, root: Path,
+                  base: str = BASE) -> list[dict]:
+    """**The card's breadcrumbs: one per index page that holds the entry.**
+
+    Two and not one, for `kin_parent`'s reason: the encyclopedia files a thing
+    by what it *belongs to* and the atlas by where it *is*, so `people:naukans`
+    is Yupik in one and Naukan in the other. A single trail would have to pick
+    one, and it would be the wrong one on half of the cards.
+
+    **Each trail is its page's own rule, read from the entry upward.** The
+    encyclopedia (`edition._encyclopedia`) heads a class and nests under
+    `kin_parent`; the atlas (`edition.atlas`) heads the class of a root with no
+    `tree_parent`, nests under `geo.children`, and keeps a node only where
+    `geo.located` holds — so the atlas trail exists only where every rung of it
+    is located, which is exactly when that page draws the entry at all. A trail
+    to a node the atlas does not show would be a path to nowhere.
+
+    A step is `{label, href, ref}`: `ref` set makes it an entity link, which
+    takes its family colour and opens in the stack like any other; the last
+    step is the entry itself, with no `href`.
+    """
+    rec = store.get(ident)
+    if rec is None:
+        return []
+
+    def steps(chain: list[str]) -> list[dict]:
+        return [{"label": store[i]["canonical"], "ref": i,
+                 "href": "" if i == ident else f"{base}/{addresses.entity(i)}"}
+                for i in chain]
+
+    trails = []
+    kin = _spine(ident, store, lambda r: kin_parent(r, store))
+    if kin is not None:
+        cls = rec["class"]
+        trails.append({"name": "Encyclopedia", "steps": [
+            {"label": "Encyclopedia", "href": f"{base}/entities", "ref": ""},
+            {"label": cls, "href": f"{base}/{addresses.entity_class(cls)}",
+             "ref": ""},
+            *steps(kin)]})
+    atlas = _spine(ident, store, tree_parent)
+    if atlas is not None and all(geo.located(i, store, root) for i in atlas):
+        top = store[atlas[0]]["class"]
+        trails.append({"name": "Atlas", "steps": [
+            {"label": "Atlas", "href": f"{base}/atlas", "ref": ""},
+            {"label": top, "href": f"{base}/atlas#{top}", "ref": ""},
+            *steps(atlas)]})
+    return trails
+
+
+def annotation_trail(rec: dict, title: str, base: str = BASE) -> list[dict]:
+    """An annotation's one breadcrumb: the index, its class, itself. `title` is
+    the class's heading as the index prints it, so the trail and the page it
+    leads back to name the class the same way."""
+    cls = rec["class"]
+    return [{"name": "Annotations", "steps": [
+        {"label": "Annotations", "href": f"{base}/annotations", "ref": ""},
+        {"label": title, "href": f"{base}/{addresses.annotation_class(cls)}",
+         "ref": ""},
+        {"label": rec["title"], "href": "", "ref": ""}]}]
+
+
 def _guarded(root: Path, write, report=None) -> dict:
     """Run a write, then refuse it if the store no longer checks out.
 

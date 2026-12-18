@@ -2,9 +2,13 @@
    a page of its own — the same fragment either way, which is why it is a
    partial rather than two renderers that could drift. #}
 {% import "edition/_annotations.html" as ann %}
+{% import "edition/_crumbs.html" as crumbs %}
 {% if not rec %}
 <p>No entry for <code>{{ ident }}</code>.</p>
 {% else %}
+{# Breadcrumbs only on a page of its own: in the stack the card sits beside the
+   text it was opened from, and a trail there is clutter, not orientation. #}
+{% if card_h == 'h1' %}{{ crumbs.trails(trails) }}{% endif %}
 {# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. #}
 {% set h = card_h | default('h4') %}
 <{{ h }}>{{ rec.canonical }}{% if rec.status != 'ratified' %}<span class='pill {{ rec.status }}'>{{ rec.status }}</span>{% endif %}</{{ h }}>

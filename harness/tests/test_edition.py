@@ -1650,6 +1650,58 @@ def test_the_card_carries_its_tree_and_the_stack_fragment_carries_it_too(tmp_pat
         assert "/edition/entity/taxon/oncorhynchus-keta" in body
 
 
+def _labels(trail: dict) -> list[str]:
+    return [s["label"] for s in trail["steps"]]
+
+
+def test_a_card_has_one_trail_per_index_and_each_follows_its_own_edge(tmp_path):
+    """`people:naukans` is Yupik in the encyclopedia and Naukan in the atlas.
+    One trail would be wrong on one of the two pages, whichever edge it took."""
+    entry(tmp_path, "people:yupik", canonical="Yupik")
+    entry(tmp_path, "place:naukan", canonical="Naukan", extra="- geo: 66.0 -169.8\n")
+    entry(tmp_path, "people:naukans", canonical="Naukans",
+          extra="- within: place:naukan\n- part-of: people:yupik\n")
+    from harness.web import stores
+
+    store = stores.load(tmp_path)
+    enc, atlas = edition_ui.entity_trails("people:naukans", store, tmp_path)
+    assert _labels(enc) == ["Encyclopedia", "people", "Yupik", "Naukans"]
+    assert _labels(atlas) == ["Atlas", "place", "Naukan", "Naukans"]
+    # The class step goes to the place the atlas heads that class, and the
+    # entry itself is the end of the line, not a link back to its own card.
+    assert atlas["steps"][1]["href"] == "/edition/atlas#place"
+    assert atlas["steps"][-1]["href"] == ""
+    assert enc["steps"][2]["ref"] == "people:yupik"
+
+
+def test_there_is_no_atlas_trail_where_the_atlas_does_not_draw_the_entry(tmp_path):
+    """The atlas keeps a node only where it is located at every rung. A trail
+    to an entry the atlas page does not show would lead nowhere."""
+    entry(tmp_path, "person:bogoras", canonical="Bogoras")
+    from harness.web import stores
+
+    trails = edition_ui.entity_trails("person:bogoras", stores.load(tmp_path),
+                                      tmp_path)
+    assert [t["name"] for t in trails] == ["Encyclopedia"]
+    assert _labels(trails[0]) == ["Encyclopedia", "person", "Bogoras"]
+
+
+def test_the_trail_is_on_the_card_page_and_not_in_the_stack(tmp_path):
+    """In the stack the card sits beside the text it was opened from; a trail
+    there is clutter, not orientation."""
+    _taxa(tmp_path)
+    from starlette.testclient import TestClient
+
+    from harness.web import Sessions, create_app
+
+    c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="edition"))
+    body = c.get("/edition/entity/taxon/oncorhynchus").text
+    assert "<nav class='crumbs' aria-label='Encyclopedia'>" in body
+    assert "href='/edition/entity/taxon'>taxon</a>" in body
+    assert "<span aria-current='page'>Oncorhynchus</span>" in body
+    assert "crumbs" not in c.get("/edition/partial/entity/taxon/oncorhynchus").text
+
+
 def test_both_trees_are_drawn_by_one_stylesheet_rule(tmp_path):
     """`ent-tree` is the shape and `map-tree` is what only a map means. Two
     hierarchies a reader is told apart by what they say, not by having to learn

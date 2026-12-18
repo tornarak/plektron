@@ -83,6 +83,18 @@ def test_a_proposed_annotation_attaches_to_nothing_but_keeps_its_own_page(client
     assert "Unsigned" in own.text
 
 
+def test_an_annotation_card_leads_back_through_its_class(client):
+    """The trail names the class as the index heads it, so the word a reader
+    clicks is the word the page it opens is headed with."""
+    root, make = client
+    annotation(root, "notice", "n", title="A notice")
+    body = make().get("/edition/annotation/notice/n").text
+    assert "<nav class='crumbs' aria-label='Annotations'>" in body
+    assert "href='/edition/annotations'>Annotations</a>" in body
+    assert "href='/edition/annotation/notice'>Notices</a>" in body
+    assert "<span aria-current='page'>A notice</span>" in body
+
+
 def test_a_link_alias_resolves_and_a_hostile_one_cannot_emit_markup(client):
     root, make = client
     annotation(root, "notice", "n",

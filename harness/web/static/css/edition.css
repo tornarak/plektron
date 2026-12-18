@@ -694,6 +694,19 @@ html.show-source .commentary .tr > .src { display:block }
 .card h1 { font-size:1.1rem }
 .card h5 { margin:0 0 .3rem; font-size:.9rem; font-family:inherit }
 .card .meta { color:var(--dim); font-size:.75rem; margin-bottom:.4rem }
+/* Breadcrumbs above a card's name, one line per index page that holds it
+   (`_crumbs.html`). The separators and the index words are dim ink. An entity step
+   keeps its family colour, so the trail reads with the same key as the text.
+   The last step is the card itself and takes the body ink: it is where the
+   trail ends, not somewhere else to go. */
+.crumbs { font-size:.75rem; color:var(--dim); line-height:1.4 }
+.crumbs + :is(h1,h4) { margin-top:.25rem }
+.crumbs ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap }
+.crumbs li + li::before { content:'›'; margin:0 .35em; color:var(--rule) }
+.crumbs a:not(.ent) { color:var(--dim); text-decoration:none;
+  border-bottom:1px solid color-mix(in srgb,var(--dim) 40%,transparent) }
+.crumbs a:not(.ent):hover { color:var(--fg); border-bottom-color:var(--fg) }
+.crumbs [aria-current] { color:var(--fg) }
 .card .tools { float:right; display:flex; gap:.25rem }
 .card .tools button { padding:.05rem .35rem; font-size:.7rem; line-height:1.4 }
 /* No `white-space:pre-wrap`. It was right when the gloss went in as raw text and
@@ -1145,7 +1158,7 @@ html.copying .leaf-at { display:none }
    not saying. `.toc-d{n}` is the depth a row is *at*, not the indent it takes —
    the classes are here for weight and colour, and level 0 shares depth 1 with
    the chapters because front matter is a top-level division too. */
-#panel-contents { font-family:var(--ui); font-size:.78rem;
+#panel-contents { font-family:var(--ui); font-size:.85rem;
   line-height:1.45 }
 #panel-contents ul { list-style:none; padding:0; margin:0 }
 #panel-contents li { display:block; padding:.05rem 0 }

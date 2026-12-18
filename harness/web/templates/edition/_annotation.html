@@ -1,9 +1,12 @@
 {# One annotation on a page of its own: the summary, then the long text, then
    what it is attached to. The same fragment serves `/partial/annotation/…`, so the stack
    and the standalone page cannot drift apart. #}
+{% import "edition/_crumbs.html" as crumbs %}
 {% if not rec %}
 <p>No annotation at <code>{{ ident }}</code>.</p>
 {% else %}
+{# Page of its own only, `_entity.html`'s rule and reason. #}
+{% if card_h == 'h1' %}{{ crumbs.trails(trails) }}{% endif %}
 {# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. #}
 {% set h = card_h | default('h4') %}
 <{{ h }}>{{ rec.title }}{% if rec.status != 'ratified' %}<span class='pill {{ rec.status }}'>{{ rec.status }}</span>{% endif %}</{{ h }}>

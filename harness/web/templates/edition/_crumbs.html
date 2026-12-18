@@ -1,0 +1,19 @@
+{# A card's breadcrumbs: where the entry sits on each index page that holds it.
+   An entity can have two, since the encyclopedia and the atlas file it under
+   different parents (`edition_ui.entity_trails`), so every trail starts with the
+   name of its page. That first word is what tells the two lines apart.
+
+   An entity step is `a.ent`, the same link as anywhere else: it takes its
+   family's colour and opens in the stack. The last step is the card itself,
+   with no link, and `aria-current` says so to a screen reader. #}
+{% macro trails(ts) %}
+{% for t in ts %}
+<nav class='crumbs' aria-label='{{ t.name }}'><ol>
+{%- for s in t.steps %}
+<li>{% if not s.href %}<span aria-current='page'>{{ s.label }}</span>
+  {%- elif s.ref %}<a class='ent' data-ref='{{ s.ref }}' href='{{ s.href }}'>{{ s.label }}</a>
+  {%- else %}<a href='{{ s.href }}'>{{ s.label }}</a>{% endif %}</li>
+{%- endfor %}
+</ol></nav>
+{% endfor %}
+{% endmacro %}

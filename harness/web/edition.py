@@ -2255,6 +2255,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         # entry has that in the map pane beside it, and the two hierarchies are
         # kept apart on purpose (`entities.kin_parent`).
         "kin_nodes": ui.kin_tree(ident, store),
+        "trails": ui.entity_trails(ident, store, root, base),
         "mentions": _mentions(ident, refs, root),
         # No folio is in play here, so there is no refusal to state: an entity
         # attachment names the entry outright.
@@ -2562,6 +2563,8 @@ def annotation_card(request: Request, cls: str, slug: str):
            if rec else "",
            "full_html": ui.annotation_full_html(rec, store, base) if rec else "",
            "attached": _attached_rows(rec, root, _located(request), base)
+           if rec else [],
+           "trails": ui.annotation_trail(rec, _ANN_TITLES[rec["class"]], base)
            if rec else []}
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_annotation.html", ctx)
