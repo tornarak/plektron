@@ -12,6 +12,7 @@
 |---|---|---|---|
 | Penshina Bay | | yes | the book's spelling |
 | Пенжинская губа | ru | no | |
+| Penshina | | no | also the river |
 
 ## gloss
 

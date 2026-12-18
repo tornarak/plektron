@@ -10,6 +10,7 @@
 |---|---|---|---|
 | Under the Cliffs | | yes | |
 | У Утесика | ru | yes | |
+| Under-the-Cliffs | | yes | |
 
 ## gloss
 

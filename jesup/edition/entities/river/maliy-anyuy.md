@@ -10,6 +10,7 @@
 |---|---|---|---|
 | Small Anui | | yes | |
 | Dry Anui | | yes | |
+| Anui | | no | also the Large Anui; the Anui country is both |
 
 ## gloss
 

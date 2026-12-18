@@ -12,6 +12,7 @@
 | Ostrovnoye | | yes | |
 | Fort Anuisk | | yes | the wooden fort the Russians built there |
 | Anuisk | | no | bare, it is as easily the fort, the fair or the river |
+| Anui fair | | yes | |
 
 ## gloss
 

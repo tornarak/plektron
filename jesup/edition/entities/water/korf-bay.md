@@ -11,6 +11,7 @@
 |---|---|---|---|
 | Baron Korff’s Bay | | yes | the book's only form |
 | Залив Корфа | ru | no | |
+| Baron Korff’s Bays | | yes | |
 
 ## gloss
 

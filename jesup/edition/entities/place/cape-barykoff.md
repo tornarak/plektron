@@ -9,6 +9,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Cape Barykoff | | yes | |
+| Capes Barykoff | | yes | |
 
 ## gloss
 

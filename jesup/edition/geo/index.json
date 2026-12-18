@@ -1134,6 +1134,28 @@
    ]
   },
   {
+   "id": "watershed:penzhina-or-penshina",
+   "kind": "watershed",
+   "name": "penzhina",
+   "area_km2": 73000.0,
+   "source": "mghydro",
+   "precision": "low",
+   "message": "⚠ Unfortunately, your watershed is too large for higher-precision mode (over 50,000 km²). Reverting to low-precision mode. Delineated a watershed of 73,000 km² (28,000 sq. miles) with an outlet near coordinates: 62.468, 165.106.",
+   "wid": "M35046203",
+   "retrieved": "2026-12-18T17:46:48.849Z",
+   "rivers_kept": 137,
+   "rivers_total": 445,
+   "sorder_floor": 5,
+   "file": "watershed/penzhina-or-penshina.json",
+   "points": 843,
+   "bounds": [
+    162.71,
+    61.914,
+    170.214,
+    64.945
+   ]
+  },
+  {
    "id": "watershed:protoka-chukochya-or-small-chukchee",
    "kind": "watershed",
    "name": "small chukchi",

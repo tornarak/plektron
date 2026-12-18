@@ -11,6 +11,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Cape Navarin | | yes | |
+| Navarin | | yes | |
 
 ## gloss
 
