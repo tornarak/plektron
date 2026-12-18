@@ -24,7 +24,10 @@ point on the ground — a village, a camp, a cape, a single peak. `land:` a terr
 *region* — a peninsula, a range, an upland, an island, a district. `river:` a
 watercourse and the basin it drains. `water:` a body of standing or open water — a
 sea, a bay, a strait, a lake. Picking the wrong one is a rename later
-(`entity rename`), not a re-reading of the page.
+(`entity rename`), not a re-reading of the page. **A river's country is the river's**:
+*the Chaun tundra*, *the Anadyr District*, bare *Anadyr* as a place one lives in —
+the `river:` entry's watershed is that region, so the forms go on it, and a `land:`
+beside it would be a second entry for one place.
 
 **`taxon:` — the binomial is the entry; the book's own word rides on it as an alias.**
 `taxon:gulo-gulo` is the entry and *wolverene* is the alias, because *wolverene* is what
@@ -83,7 +86,7 @@ sits on `taxon:diptera`, whence both are one click away. Do not alias it to both
 a form two entries claim links to its **disambiguation** (`disambig:reindeer-fly`), a
 card listing the claimants, and where a parent already says "one of these" the card
 says it worse. **Where there is no common parent, two claims are the right shape** —
-`person:maydell` and `source:maydell-1893`, `river:anadyr` and the district — and the
+`person:maydell` and `source:maydell-1893`, `being:raven` and `taxon:corvus-corax` — and the
 mode on each row then matters less than that every sense is minted: the card lists
 exactly the entries claiming the form, so **a sense with no entry is a sense the card
 leaves out**. Read the form's concordance (`harness ocr grep`), not its alias note, to

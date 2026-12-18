@@ -11,7 +11,9 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Anadyr River | | yes | |
-| Anadyr | | no | also the district |
+| Anadyr | | once | |
+| Anadyr District | | yes | |
+| Anadyr country | | yes | |
 
 ## gloss
 
