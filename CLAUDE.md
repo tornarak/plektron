@@ -246,6 +246,7 @@ every byte of this file on every page.
 | `.claude/agents/zones-reviewer.md` | the 1900 *Materials* zone review contract, whole: edits against the rule's `mz/zones/`, rulings transcluded |
 | `.claude/skills/review-zones/` | dispatching zone reviewers, and the editor's zoning rulings for that book (`rulings.md`) |
 | `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Not a Bogoras corpus track; nothing it produces enters `gt/` or `tei/` |
+| `.claude/skills/read-b1937-page/` | the Bogoraz 1937 dictionary pass, dispatch and checking; its contract is the `b1937-reader` agent. Same exclusion |
 
 Two passes: the ground-truth loop (raster → ALTO, `gt/ocr/`) and collation
 (generated TEI → `tei/`). Both dispatch one agent per page off a queue, contract in

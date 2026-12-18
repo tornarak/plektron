@@ -1,0 +1,87 @@
+---
+name: read-b1937-page
+description: Dispatch and check a batch of readers over Bogoraz 1937, «Луораветланско-русский словарь». Use when reading pages of the 1937 Chukchi–Russian dictionary into scratch/chukchi/b1937-md/entries/, or on /read-b1937-page. The reading contract itself lives in the b1937-reader agent, not here. Not a Bogoras corpus pass — nothing it produces may enter gt/ or tei/.
+---
+
+# Run a batch over the 1937 dictionary
+
+**This is the coordinator's document. The reading contract is not in it.** It
+is the body of `.claude/agents/b1937-reader.md`, for the reason
+`read-moll-page` gives: an agent's system prompt is the only context siblings
+share. **Do not restate any of it here.**
+
+The contract is a **pilot**, amended after each batch from the readers' reports
+of where it did not fit. That section of every report is the batch's most
+useful output; read it before adjudicating anything else.
+
+Rasters, encoding and the page range: `scratch/chukchi/b1937-md/README.md`. The
+tool for every step below is `scratch/chukchi/b1937.py`; `--help` lists its verbs.
+Which pages are keyed is the `entries/` directory itself.
+
+## Before dispatch
+
+- **Start the session at the repo root.** The guard hook resolves against
+  `$CLAUDE_PROJECT_DIR`, and so does the agent's memory. From `scratch/` the hook
+  path does not exist and **the guard silently never runs**: no reader is blind
+  to the text layer, and nothing says so.
+- **An edit to the agent file reaches readers only after a restart.** If the
+  contract was amended this session, the next batch runs the old one.
+- Pages are `b1937-NNN`, the PDF page; the body is 049–212. **Not 049 or 100**:
+  the contract's examples were read off them.
+- **Prefer a contiguous run.** It exercises the seam, which scattered pages
+  never do.
+
+One `b1937-reader` per page, all in one message, page named in the prompt:
+
+    Your page is b1937-NNN. Its raster is scratch/chukchi/b1937-scans/b1937-NNN.png;
+    write scratch/chukchi/b1937-md/entries/b1937-NNN.md under your contract.
+
+## When they come back
+
+    uv run python scratch/chukchi/b1937.py normalize REF...            # report
+    uv run python scratch/chukchi/b1937.py normalize REF... --commit
+    uv run python scratch/chukchi/b1937.py check REF...
+    uv run python scratch/chukchi/b1937.py witness REF...
+    uv run python scratch/chukchi/b1937.py moll REF...      # derived words vs Moll headwords
+    uv run python scratch/chukchi/b1937.py chukchee REF...  # every word vs The Chukchee, spelling only
+
+What the first three are witnesses to (the last two are cross-witness joins,
+for linking, not for checking a reading):
+
+- **`check`** reads the book's own redundancy. Its **stem-pair** warning is
+  the strongest signal it has: a stem printed in both vowel rows that does not
+  map is a misread letter more often than a misprint (a blotted `ii` keyed `il`
+  was caught this way). A harmony warning alone is weak — loans and `u` forms
+  fire it constantly.
+- **`witness`** compares the Russian against the PDF's text layer, and only the
+  Russian: on the Chukchi the layer is no witness. Most disagreements are the
+  layer's own garbles. A **long `keyed only` run** is a stretch the layer does
+  not have (a lacuna), and there the scan is the only check: read the block
+  yourself.
+- **The reports.** A reader that says it guessed without marking `{?}` has
+  told you where to look; a reader that reports no doubt on a poor raster has
+  not.
+
+Then the seam: each page's `head:` against its first and last stems, the
+rows before a page's first header against the previous page's last stem, and
+the folios for a gap.
+
+## Adjudicating
+
+The editor rules on the scan: show the crop and the keyed row side by side
+rather than describing either. A ruling goes into the row's `note` with
+`(editor, date)`; a coordinator fix that two witnesses agree on (the scan and
+the text layer) is marked `(coordinator)`. A reader failure mode that is a
+letterform lesson goes in the agent's memory, so the next reader loads it; one
+that is a rule gap is a contract edit.
+
+**The entry files are NFD.** An `Edit` whose anchor contains a precomposed
+accent will not match. Anchor on unaccented text, and run `normalize --commit`
+after any hand edit.
+
+## If you are reading a page yourself
+
+You are not a `b1937-reader`, so you do not have the contract: read the agent
+file and follow it as written. Its blindness rule assumes the guard hook, which
+fires only for the subagent; by hand, keeping off the PDF's text layer is yours
+to do.
