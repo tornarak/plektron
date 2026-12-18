@@ -1467,7 +1467,7 @@ a fresh leaf, so here the case is held by tests alone.
 
 **A paragraph the leaf break cut is one paragraph again.** Whether a leaf continues
 the paragraph before it is what that leaf already says — `tei_html.page_opens`, off
-`@part` where the seam is written, else the collator's `opens:`, else the keyed zone
+`@part` where the seam is written, else the measured `opens:`, else the keyed zone
 label — and that is the whole test. Whatever stood between the halves, a figure, a
 flag or a plate on a leaf of its own, moves to the top of the joined paragraph:
 `tei generate`'s rule for a figure the prose runs past, one level up. A gap leaf

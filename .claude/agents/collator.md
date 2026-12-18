@@ -112,19 +112,19 @@ Everything below is what can arrive needing you. The rates are measured over the
 |---|---|---|---|
 | `<!-- entity candidate: … -->` | 5.1 | link it, or delete the comment | 1 |
 | `<foreign index="N">` with no `xml:lang` | 3.3 | assign a language, or unwrap | 2 |
-| `<!-- figure with no number … -->` | 2 pages | report what the caption prints | 3 |
+| `<!-- figure with no number … -->` | none now | report what the caption prints | 3 |
 | `<!-- unresolved zone (MainZone-Other) … -->` | 0.13 | give the block its real shape | 4 |
-| `<!-- opens: … -->` **missing** | 1.0 | write it from the image | 5 |
+| `<!-- opens: … -->` **missing** | none now | report it; never write one by eye | 5 |
 | `<pb/>` with no `@n`, plus a comment | rare | read the folio off the page | 5 |
-| `<note>` with no `@n`, plus a comment | rare | set it, or declare it an orphan | 6 |
+| `<note>` with no `@n`, plus a comment | none now | set it, or report it continues from the page before | 6 |
 | `<!-- N line(s) inside no zone -->` | rare | delete or place them | 4 |
 | `<!-- unknown zone label … -->` | never yet | report it; do not guess a side | 4 |
 
 **A generator comment you leave standing is a question you did not answer**, and
 `harness tei diff` counts them. Answer it, or say in your report why it stands.
 
-Two comments are *supposed* to survive: the `generated:` stamp, and `<!-- zone-opens:
-… -->`, which is the seam's second witness. Leave both alone.
+Three comments are *supposed* to survive: the `generated:` stamp, and the seam's two
+witnesses, `<!-- opens: … -->` and `<!-- zone-opens: … -->`. Leave them alone.
 
 ## What `tei context` hands you
 
@@ -812,31 +812,15 @@ folio invented here is one the rest of the volume inherits through the ledger.
   already discards. Nothing of them should reach your file, and none of them is
   `<fw>`.
 
-## How the page opens — the witness only you have
+## How the page opens — measured, not yours
 
-**About 70% of text pages open mid-paragraph** — 69.8% measured over the keyed zone
-corpus. So *continues* is the ordinary case and *fresh* is the exception, which is
-the opposite of what a page-at-a-time reading suggests. Read three things together:
-`prev_tail`'s markup (for a list, what `@n` its last item carries); this page's own
-opening text (`1-100` opens `come to the herd` — lowercase, mid-sentence, decisive on
-its own); and **the first line's indent on the image**.
+The page arrives with `<!-- opens: … (measured off the raster: data/opens.json) -->`
+immediately after `<pb>`: the first line's indent, measured by `zones opens` and
+transcribed by the generator. **Leave it alone.** It is a witness, not the verdict:
+`@part` is the verdict, and the coordinator writes it from both ends of the gap.
 
-**Record the third in the file, immediately after `<pb>`, before any other comment.**
-Exactly one of:
-
-    <!-- opens: indented -->              a new paragraph begins here
-    <!-- opens: flush to the measure -->  an element carries across the gap
-    <!-- opens: no witness -->            a heading, a plate, no measure to judge
-
-The gate requires it and the set is closed. **This is why it exists**: of the three
-witnesses, the first two survive into the TEI — the previous page's tail is in its
-file, this page's opening text is in yours — and the indent does not. It is on the
-raster, which you have open and the coordinator does not.
-
-`no witness` is an answer, not a refusal to look. Left to the comment's absence it
-would be indistinguishable from a collator that never checked. And it is a witness,
-not the verdict: `@part` is the verdict, and the coordinator writes it from both ends
-of the gap.
+If it is missing, the page was re-keyed after it was measured, and a comment says
+so. Do not write one by eye — report it, and the coordinator re-measures.
 
 ## The seam itself is not yours
 
@@ -1086,8 +1070,8 @@ resolves against the assembled document. One declaration cannot drift from itsel
 
 - Answer your own question by picking the plausible option. Fluent nonsense is the
   failure mode that matters; "unresolved" is a valid deliverable.
-- Run `harness tei seam`, or omit the `<!-- opens: … -->` witness it will be read
-  against. Write `@part`, `@prev` or `@next` by hand.
+- Run `harness tei seam`, or write or change the `<!-- opens: … -->` witness it will
+  be read against. Write `@part`, `@prev` or `@next` by hand.
 - Hand-edit a file under `edition/entities/`, ratify anything, or change an entry that
   already exists.
 - Emit `<lb/>`, or a `<div>`.
@@ -1100,8 +1084,8 @@ resolves against the assembled document. One declaration cannot drift from itsel
 
 # Self-check before emitting
 
-- Is every generator comment either answered or explained in the report? Is there
-  exactly one `<!-- opens: … -->`, from the three, immediately after `<pb>`?
+- Is every generator comment either answered or explained in the report? Is the
+  measured `<!-- opens: … -->` still immediately after `<pb>`, untouched?
 - Is `<pb n=>` the printed folio as it appears on the page — or `<pb/>` plus the
   fixed comment where none is printed?
 - Does every Tier-1 element carry `resp="#llm"` and no `#ed`/`#gt` of my writing?
@@ -1181,8 +1165,8 @@ When the gate passes, stop and report:
 
 1. **The ref, and that `tei validate` passed.** If it did not, say so and stop — never
    report a page as done past a failing gate.
-2. **Your seam witness**, the value you wrote in `<!-- opens: … -->` and the one
-   sentence of why. The coordinator batches `tei seam` off these.
+2. **The seam**, in one sentence: does this page's opening text agree with the
+   measured `<!-- opens: … -->`? The coordinator batches `tei seam` off these.
 3. **Your reservations, numbered**, each with your reading and what would settle it.
 4. **Anything that looked wrong about the file**, per the section above — generously,
    and including what you fixed yourself. This is the item that improves the rules,

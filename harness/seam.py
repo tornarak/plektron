@@ -239,15 +239,15 @@ OPENS_MEANS = {"indented": "fresh", "flush to the measure": "continued"}
 def _witnesses(page: Path) -> str:
     """The two independent statements about how this page opens, compared.
 
-    `opens:` is a reader's, off the raster — whether the first line is indented.
-    `zone-opens:` is the generator's, off the keyed zone label — whether the page's
-    first body zone is `MainZone-Continued`. They are genuinely independent: one is
-    a measurement of ink, the other a human's segmentation act recorded months
-    earlier, and neither is derived from the other.
+    `opens:` is the raster's — whether the first line is indented, as `zones
+    opens` measured it. `zone-opens:` is the generator's, off the keyed zone label —
+    whether the page's first body zone is `MainZone-Continued`. They are genuinely
+    independent: one is a measurement of ink, the other a human's segmentation act,
+    and neither is derived from the other.
 
-    **Reported, never enforced.** Both are human-rank, so a disagreement is not a
-    fault in either — it is an editorial question about the page, and this verb has
-    no standing to decide it. Silence when either is absent, and silence for `no
+    **Reported, never enforced.** A disagreement is either a keying slip or a
+    misreading, and nothing here can say which — it is an editorial question about
+    the page, and this verb has no standing to decide it. Silence when either is absent, and silence for `no
     witness`, because a comparison with one witness is the thing this project keeps
     finding in new costumes.
 
@@ -271,7 +271,7 @@ def _witnesses(page: Path) -> str:
     for c in root_el.iter(etree.Comment):
         t = (c.text or "").strip()
         if t.startswith("opens:") and not reader:
-            reader = t[len("opens:"):].strip()
+            reader = t[len("opens:"):].split("(")[0].strip()
         elif t.startswith("zone-opens:") and not zones:
             zones = t[len("zone-opens:"):].split("(")[0].strip()
     if not reader or not zones:

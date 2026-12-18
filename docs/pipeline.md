@@ -292,8 +292,8 @@ text added, is `docs/multitext.md`'s.
    same reason: the contract has to sit in a system prompt for siblings to share it.
    The pass looked serial and was not. Only the *seam* is, and it was never the
    page's work — `@part` is `harness tei seam`'s, written from the page holding both
-   ends of the gap, so a collator records the one witness only it has (the first
-   line's indent, as `<!-- opens: … -->`) and the coordinator writes the verdict
+   ends of the gap, so the page carries the first line's indent as `zones opens`
+   measured it (`<!-- opens: … -->`) and the coordinator writes the verdict
    after the batch. What a fan-out gives up is `prev_tail` and `expected_folio` on
    every page but the first; `tei reservations` names what that blinded and
    `tei ledger` is where the folio check comes back, over the whole run at once.

@@ -1,0 +1,4314 @@
+{
+ "what": "How each page's first prose line sits, measured off the raster by `harness zones opens`; the seam's ink witness, read by `tei generate`.",
+ "producer": {
+  "step": "harness zones opens",
+  "kind": "rule",
+  "indent_px": 40,
+  "speck_max_w": 4,
+  "speck_min_gap": 70
+ },
+ "pages": {
+  "1-021": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "01c37cff5ab9e16d"
+  },
+  "1-022": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "8e55e204204387ed"
+  },
+  "1-031": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "5a4aac5e46b9b7a0"
+  },
+  "1-032": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "2e17148cce71ff31"
+  },
+  "1-033": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "715ce08019ce40e6"
+  },
+  "1-034": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "4849e73a722c9876"
+  },
+  "1-035": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "a0cf6d40ddfeea82"
+  },
+  "1-036": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "3e7b5b8c99a856d9"
+  },
+  "1-037": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "b05844a0a5aaca82"
+  },
+  "1-038": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "94be63882a48af3d"
+  },
+  "1-039": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "d4e33234167a3bd9"
+  },
+  "1-040": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "0ddefe80f3bc27fc"
+  },
+  "1-041": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "1855cbd5cf331a5c"
+  },
+  "1-042": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "834b567be581d4a8"
+  },
+  "1-043": {
+   "opens": "flush to the measure",
+   "indent": 10,
+   "welded": false,
+   "zones": "f246c95a89fc1f5d"
+  },
+  "1-044": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "48aa385032568cba"
+  },
+  "1-045": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "7394b2f89b7b4aad"
+  },
+  "1-046": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": false,
+   "zones": "cb666f5db84f5ff2"
+  },
+  "1-047": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "2f8634b0ac282190"
+  },
+  "1-048": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "8d589521140a44a4"
+  },
+  "1-051": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "07c62bfab4789d70"
+  },
+  "1-052": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "3012e4d546a3af5a"
+  },
+  "1-053": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "213875d126715718"
+  },
+  "1-054": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "a62fb11244d9b5ff"
+  },
+  "1-055": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "142ce234e35c1826"
+  },
+  "1-056": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "8eb1d07fe40ffcb5"
+  },
+  "1-057": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "c2f8b556e93530c5"
+  },
+  "1-058": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "a1e78f2ae1ed4c1d"
+  },
+  "1-059": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "7ab6b420c989347a"
+  },
+  "1-060": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "6b927972785fd8bf"
+  },
+  "1-061": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "4410f297199889fb"
+  },
+  "1-062": {
+   "opens": "indented",
+   "indent": 111,
+   "welded": false,
+   "zones": "57d2c97225dc92fb"
+  },
+  "1-063": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "9de22e63e1da3f34"
+  },
+  "1-064": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "0dbf1495ace56789"
+  },
+  "1-065": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "67afe5c794795ee7"
+  },
+  "1-066": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "48a1108c61f81a23"
+  },
+  "1-067": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "693d486ce827c65e"
+  },
+  "1-068": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "224aa726b58ae91e"
+  },
+  "1-069": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "441175199651a5cb"
+  },
+  "1-070": {
+   "opens": "indented",
+   "indent": 110,
+   "welded": false,
+   "zones": "9c4a615a915d2f0a"
+  },
+  "1-071": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "3b6c0a1d901d8c7e"
+  },
+  "1-072": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "f8098e6b72aff0d7"
+  },
+  "1-073": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "7aca36eeaaf6848a"
+  },
+  "1-074": {
+   "opens": "flush to the measure",
+   "indent": 26,
+   "welded": false,
+   "zones": "138b64ea7a9b1f91"
+  },
+  "1-075": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "364d55f1445ac6f8"
+  },
+  "1-076": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "74fce847d5a6a344"
+  },
+  "1-077": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "2ec2dd7d4fe2cf1a"
+  },
+  "1-078": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "35dbc181cdc54a3a"
+  },
+  "1-079": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "42e01ed465104400"
+  },
+  "1-080": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "4e3983272b49b751"
+  },
+  "1-085": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "eeb5039e3ab543b5"
+  },
+  "1-086": {
+   "opens": "indented",
+   "indent": 122,
+   "welded": false,
+   "zones": "09ecf5f3963e0621"
+  },
+  "1-087": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "acfb0e59b95ecabb"
+  },
+  "1-088": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "ab1fe1df5b558712"
+  },
+  "1-089": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "76cad5b14d2b927b"
+  },
+  "1-090": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "0ea18eaea8aa3fa1"
+  },
+  "1-091": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "a069106eaf97a460"
+  },
+  "1-092": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "a3a96e675588cb59"
+  },
+  "1-093": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "1dce10a91ca99846"
+  },
+  "1-094": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "f70526eba56ba883"
+  },
+  "1-095": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "8337d70deaafd83c"
+  },
+  "1-096": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "6b4f2943c938ad55"
+  },
+  "1-097": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "f64df7374f1e8561"
+  },
+  "1-098": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "8c6d71a5551084b7"
+  },
+  "1-099": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "82f5f71f058c98a1"
+  },
+  "1-100": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "e46dba5b2372a55b"
+  },
+  "1-101": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "9df8d1998e51e7fe"
+  },
+  "1-102": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "34ef1f991e0ad303"
+  },
+  "1-103": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "ad1b344cfaba2825"
+  },
+  "1-104": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "65e8c7701572b40f"
+  },
+  "1-107": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "c35aa3fbf3f4945f"
+  },
+  "1-108": {
+   "opens": "indented",
+   "indent": 110,
+   "welded": false,
+   "zones": "5ed74ad9eaad48d5"
+  },
+  "1-109": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "474517c4b898d946"
+  },
+  "1-110": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "9444b52ee566dea7"
+  },
+  "1-111": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "a33b048031d8d6e5"
+  },
+  "1-112": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "b818703a7f700607"
+  },
+  "1-113": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "266ddcf56146ff08"
+  },
+  "1-114": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "88488a9ee6867e76"
+  },
+  "1-115": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "68d6a42bcf65d9fe"
+  },
+  "1-116": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "b0335bce4d240a6b"
+  },
+  "1-117": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "c1f62a9678b206cf"
+  },
+  "1-119": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "72103e079372764e"
+  },
+  "1-121": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "b36da431925af906"
+  },
+  "1-122": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "14a9cfa6c6ddb387"
+  },
+  "1-125": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "5f8f9325d675e34c"
+  },
+  "1-126": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "cda69d784ea70195"
+  },
+  "1-127": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "aefd8c372efff6f6"
+  },
+  "1-128": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "fe9d2fcb3a9275c0"
+  },
+  "1-131": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "98ff098244e99204"
+  },
+  "1-132": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "55d239c293aeaaae"
+  },
+  "1-133": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "bffb6679cbc97ad1"
+  },
+  "1-134": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "b6f98d252def0628"
+  },
+  "1-135": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "5281380becc2f818"
+  },
+  "1-136": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "366de7b5b69f83c0"
+  },
+  "1-137": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "6067c7310f15695f"
+  },
+  "1-138": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "db3b9175204ac529"
+  },
+  "1-143": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "d022cf91b7cb2a45"
+  },
+  "1-144": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "d6784993688b3e5c"
+  },
+  "1-145": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "a4a4d6355673a3de"
+  },
+  "1-146": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "e0d2912d773e59e7"
+  },
+  "1-147": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "9292aa1eff996ec4"
+  },
+  "1-148": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "41ce0be354828620"
+  },
+  "1-149": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "f7d1c0c413d5ea6d"
+  },
+  "1-150": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "96b217a3a1964bc8"
+  },
+  "1-151": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "f1123181a471706d"
+  },
+  "1-152": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "a25079c8049dcae6"
+  },
+  "1-153": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "37e78d95900e358a"
+  },
+  "1-154": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "678c53cdd9bb079a"
+  },
+  "1-157": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "96479153bd0f185a"
+  },
+  "1-158": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "b7d34e5c8d39e5da"
+  },
+  "1-159": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "6f0875a14a233dd0"
+  },
+  "1-160": {
+   "opens": "indented",
+   "indent": 92,
+   "welded": false,
+   "zones": "c32608be567092ad"
+  },
+  "1-163": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "d997845644c754bd"
+  },
+  "1-164": {
+   "opens": "indented",
+   "indent": 111,
+   "welded": false,
+   "zones": "d3a574fc68f76327"
+  },
+  "1-165": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "b48f887664fa4e8f"
+  },
+  "1-166": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "d14bc5a7e103da2a"
+  },
+  "1-169": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "380a3427a7ff2d59"
+  },
+  "1-171": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "ef395a4eead54cf4"
+  },
+  "1-172": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "a6214f71fee294b0"
+  },
+  "1-173": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "1cd8397e8e1615b2"
+  },
+  "1-174": {
+   "opens": "flush to the measure",
+   "indent": 9,
+   "welded": false,
+   "zones": "32314b519ac19e3e"
+  },
+  "1-175": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "92409244447296d1"
+  },
+  "1-176": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "a68ce473b524b8fb"
+  },
+  "1-177": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "3adb40dc07c4c0ef"
+  },
+  "1-178": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "03804cffc0230615"
+  },
+  "1-179": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "8b9bd574f6214702"
+  },
+  "1-180": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "0e523cfe843af6df"
+  },
+  "1-181": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "20381360e8bbaec6"
+  },
+  "1-182": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "a23ac39c7b43c517"
+  },
+  "1-183": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "3922abf7bbca51f5"
+  },
+  "1-184": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "e8c326a50a0f894f"
+  },
+  "1-185": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "d1913f237c3ae1e1"
+  },
+  "1-187": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "1fcfdde1c81c0f0b"
+  },
+  "1-188": {
+   "opens": "indented",
+   "indent": 83,
+   "welded": false,
+   "zones": "ad59403221517c57"
+  },
+  "1-190": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "a2e36903584c601c"
+  },
+  "1-191": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "ad4389839c80a9b9"
+  },
+  "1-192": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "b19ac152d9f2b8dc"
+  },
+  "1-193": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "62136de9b7ac5125"
+  },
+  "1-194": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "720a98268c336391"
+  },
+  "1-195": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "91dbaf5dc7723e90"
+  },
+  "1-196": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "04ce1bb94fcbf345"
+  },
+  "1-197": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "77a7eb6ee7779256"
+  },
+  "1-198": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "c2647f6beb345b99"
+  },
+  "1-199": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "0d0520ac20855b31"
+  },
+  "1-200": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "db3940c67f3bee25"
+  },
+  "1-201": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "c51d17966c878393"
+  },
+  "1-202": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "98386665bd650d1d"
+  },
+  "1-203": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "e98047f51dd8df08"
+  },
+  "1-204": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "f5ab54efaf34fb99"
+  },
+  "1-205": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "b0e84c404712239f"
+  },
+  "1-206": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "47ee011a79fa2911"
+  },
+  "1-207": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "e2ad4b280eccbece"
+  },
+  "1-208": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "ec8ff36f58d40371"
+  },
+  "1-209": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "58201676ba6d553b"
+  },
+  "1-210": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "efcdf766fc3ec42c"
+  },
+  "1-213": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "f767d9a1df5d8604"
+  },
+  "1-214": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "94cc620160b3a6fb"
+  },
+  "1-217": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "d42f597a6ffe06be"
+  },
+  "1-218": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "e2c5cf0299a0c5c4"
+  },
+  "1-221": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "6f297a6718c863e6"
+  },
+  "1-222": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "80df228edc841f0e"
+  },
+  "1-223": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "33ad39fbb8d4846b"
+  },
+  "1-224": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "6b2c0a01890c5ff0"
+  },
+  "1-225": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "a6e104e3747fee67"
+  },
+  "1-226": {
+   "opens": "indented",
+   "indent": 112,
+   "welded": false,
+   "zones": "4c5682b8a6974761"
+  },
+  "1-229": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "c4da8deecec08472"
+  },
+  "1-230": {
+   "opens": "indented",
+   "indent": 104,
+   "welded": false,
+   "zones": "da2017f78b6e17a3"
+  },
+  "1-233": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "582b27e157315926"
+  },
+  "1-234": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "2ea9dca8c81f1f02"
+  },
+  "1-239": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "c85abac753266ce0"
+  },
+  "1-240": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "fc75fc114e642511"
+  },
+  "1-241": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "b5c4fa0fc8a67ed4"
+  },
+  "1-242": {
+   "opens": "indented",
+   "indent": 113,
+   "welded": false,
+   "zones": "4f8295b0c4c878fa"
+  },
+  "1-243": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "9d63188e4b24d5cf"
+  },
+  "1-244": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "a32259f3c7b822e3"
+  },
+  "1-246": {
+   "opens": "flush to the measure",
+   "indent": -10,
+   "welded": false,
+   "zones": "f9a81c3792b81d26"
+  },
+  "1-247": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "3701760dcc423625"
+  },
+  "1-248": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "78c6ed2358269ca0"
+  },
+  "1-249": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "7f883ce1debdd6ce"
+  },
+  "1-250": {
+   "opens": "flush to the measure",
+   "indent": 8,
+   "welded": false,
+   "zones": "e660ae3bef836b8b"
+  },
+  "1-251": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "019e7a2a188c8efc"
+  },
+  "1-252": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "951fad7a9c28bc8a"
+  },
+  "1-253": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "bd41198e65417fcb"
+  },
+  "1-254": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "c609f5cbd4f838a5"
+  },
+  "1-255": {
+   "opens": "indented",
+   "indent": 112,
+   "welded": false,
+   "zones": "c97a51f709017610"
+  },
+  "1-256": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "aa5564cf9c5cb45f"
+  },
+  "1-257": {
+   "opens": "indented",
+   "indent": 103,
+   "welded": false,
+   "zones": "638595722ec29af6"
+  },
+  "1-258": {
+   "opens": "indented",
+   "indent": 111,
+   "welded": false,
+   "zones": "d97f6f6cff207547"
+  },
+  "1-259": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "bc66340492830e59"
+  },
+  "1-260": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "b38c400a035ee6b8"
+  },
+  "1-261": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "b08e299e632eecbc"
+  },
+  "1-262": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "1240b15e1da9eee2"
+  },
+  "1-263": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "126bdef0074af3b3"
+  },
+  "1-264": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "a2ca26477fe27045"
+  },
+  "1-265": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "d944b3889a6fb4ad"
+  },
+  "1-266": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "a5a7c18d9e2afdf3"
+  },
+  "1-267": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "790fd2d8fe72dad8"
+  },
+  "1-268": {
+   "opens": "flush to the measure",
+   "indent": 16,
+   "welded": false,
+   "zones": "9c38b8aace4b54bc"
+  },
+  "1-271": {
+   "opens": "indented",
+   "indent": 116,
+   "welded": false,
+   "zones": "1c959e8ae08e12f7"
+  },
+  "1-272": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "e6ebe9ef14a87be7"
+  },
+  "1-275": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "de4235c93ca169e3"
+  },
+  "1-276": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "c6db49cc8fa50ef3"
+  },
+  "1-277": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "1c44a49fef505d84"
+  },
+  "1-278": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "0b11bf16cdbfd161"
+  },
+  "1-279": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "34348d4bba7c26f5"
+  },
+  "1-280": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "bd1d71cad62b4f32"
+  },
+  "1-281": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "b09de0a3e86a38a7"
+  },
+  "1-282": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "f6cacb867ea60442"
+  },
+  "1-283": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "9889ad07b020daf8"
+  },
+  "1-285": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "18b23e4992d4d1ee"
+  },
+  "1-286": {
+   "opens": "indented",
+   "indent": 110,
+   "welded": false,
+   "zones": "3b436deb59538815"
+  },
+  "1-289": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "1dcc538bbff7153f"
+  },
+  "1-290": {
+   "opens": "indented",
+   "indent": 112,
+   "welded": false,
+   "zones": "8c83d8770b3da129"
+  },
+  "1-293": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "e2c73e13a18ef755"
+  },
+  "1-294": {
+   "opens": "flush to the measure",
+   "indent": -8,
+   "welded": false,
+   "zones": "b15d7afd8da34e4c"
+  },
+  "1-295": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "766533da0d71dd7f"
+  },
+  "1-296": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "dc0cbff857e8271c"
+  },
+  "1-297": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "b39d1a5e289f8360"
+  },
+  "1-298": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "d878790fff193316"
+  },
+  "1-301": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "d0ce0b849d11a8e9"
+  },
+  "1-302": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "862135dbd35e6894"
+  },
+  "1-305": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "61fa8e5f0b32b15c"
+  },
+  "1-306": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "e8e7a6dc8475c471"
+  },
+  "1-307": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "555596c4a60563f4"
+  },
+  "1-308": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "c9510e6d00495e6d"
+  },
+  "1-309": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "8d9ca0c46e9469e6"
+  },
+  "1-310": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "00217ef901f3b1b3"
+  },
+  "1-311": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "74fb557f6cf54987"
+  },
+  "1-312": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "f5fdf992841ec95d"
+  },
+  "1-313": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "350ae1e25b1547c6"
+  },
+  "1-314": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "c372794ede480e00"
+  },
+  "1-317": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "f6fc852f278c27e7"
+  },
+  "1-318": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "1d0c021e0711c993"
+  },
+  "1-319": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "34850bd3124423e7"
+  },
+  "1-320": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "7a46e35b7db057fb"
+  },
+  "1-323": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "c7ffe691a313b892"
+  },
+  "1-324": {
+   "opens": "flush to the measure",
+   "indent": 9,
+   "welded": false,
+   "zones": "fd7cf90317502a9f"
+  },
+  "1-327": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "dda5b1e22009e95c"
+  },
+  "1-328": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "2c2362cc5cce31b8"
+  },
+  "1-334": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "74ad32117eef81e1"
+  },
+  "1-335": {
+   "opens": "indented",
+   "indent": 98,
+   "welded": false,
+   "zones": "24fbec0162a234ec"
+  },
+  "1-336": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "914007bc2c979327"
+  },
+  "1-337": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "79226389233e43e1"
+  },
+  "1-338": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "27797745c2d93ef1"
+  },
+  "1-339": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "7379e5a9b330f586"
+  },
+  "1-340": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "db889403741dec0a"
+  },
+  "1-341": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "50248e5d14f40f36"
+  },
+  "1-342": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "baedd944921e25a1"
+  },
+  "1-343": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "5bfb3d005b9324b9"
+  },
+  "1-344": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "0ced447db31f3956"
+  },
+  "1-349": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "6c53299a31ec9ab1"
+  },
+  "1-350": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "2bb90839e0faca61"
+  },
+  "1-351": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "3a14f6b14711941f"
+  },
+  "1-352": {
+   "opens": "indented",
+   "indent": 103,
+   "welded": false,
+   "zones": "88401f49802873d1"
+  },
+  "1-353": {
+   "opens": "indented",
+   "indent": 113,
+   "welded": false,
+   "zones": "c36b519d3112b020"
+  },
+  "1-354": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "09030138db55114b"
+  },
+  "1-355": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "84efe328fe0ef020"
+  },
+  "1-356": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "f1372913b83f88e8"
+  },
+  "1-358": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "ba7d8a788fc26d41"
+  },
+  "1-359": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "e62cca2bbf0e5791"
+  },
+  "2-003": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "3fec07af3ab2b04b"
+  },
+  "2-004": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "3d5fb5286a6beea8"
+  },
+  "2-005": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "7decce156ae17a5c"
+  },
+  "2-006": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "51c2e26a70a1c337"
+  },
+  "2-007": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "d2179d03cc065b05"
+  },
+  "2-008": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "78ffc286b16588de"
+  },
+  "2-009": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "99d219579438b355"
+  },
+  "2-010": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "4e20523b2ea90e9a"
+  },
+  "2-011": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "bd04f3cf348d3330"
+  },
+  "2-012": {
+   "opens": "flush to the measure",
+   "indent": 10,
+   "welded": false,
+   "zones": "d6482355a168b2ab"
+  },
+  "2-013": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "b128e2936682d868"
+  },
+  "2-014": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "1e2c804c946a9730"
+  },
+  "2-015": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "d865505c187b5797"
+  },
+  "2-016": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "66018f13d90ade6a"
+  },
+  "2-017": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "e76d58a513234fd3"
+  },
+  "2-018": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "8893c109a5d99085"
+  },
+  "2-019": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "e27b1f2f1c8a30d2"
+  },
+  "2-020": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "1cc865018e2d6ff8"
+  },
+  "2-021": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "c0d1a91180b03578"
+  },
+  "2-022": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "7be37febb5562a02"
+  },
+  "2-023": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "3d4ca2afd1da92f8"
+  },
+  "2-024": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "014e27d566230905"
+  },
+  "2-025": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "ad26f10cd5336f4c"
+  },
+  "2-026": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "dedf2ee73dfb2c15"
+  },
+  "2-027": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "26cc4e939bdee14b"
+  },
+  "2-028": {
+   "opens": "indented",
+   "indent": 119,
+   "welded": false,
+   "zones": "d9f9ea2743c46fa8"
+  },
+  "2-029": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "fd577a67e3127e24"
+  },
+  "2-030": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "ca054a738fc09f9a"
+  },
+  "2-031": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "72f11b81f59b9bdd"
+  },
+  "2-032": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "825903b07707c25e"
+  },
+  "2-033": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "32a61eae690cf21c"
+  },
+  "2-034": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "70a6d3139d0ab569"
+  },
+  "2-035": {
+   "opens": "flush to the measure",
+   "indent": -12,
+   "welded": false,
+   "zones": "14cb69d629119592"
+  },
+  "2-036": {
+   "opens": "flush to the measure",
+   "indent": 14,
+   "welded": false,
+   "zones": "ae5f7f5d019e4354"
+  },
+  "2-037": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "b223993a3b7d9040"
+  },
+  "2-038": {
+   "opens": "indented",
+   "indent": 92,
+   "welded": false,
+   "zones": "cc13b73adde4482e"
+  },
+  "2-039": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "82d445cbaa9ddaea"
+  },
+  "2-040": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "0ee8926fedcd7b65"
+  },
+  "2-041": {
+   "opens": "indented",
+   "indent": 117,
+   "welded": false,
+   "zones": "21dde2038558ecda"
+  },
+  "2-042": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "c6c198b72a4ec004"
+  },
+  "2-043": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "9cfad925327b5212"
+  },
+  "2-044": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "0d0ea0c68a61d8e3"
+  },
+  "2-045": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "e465a97be2d1160a"
+  },
+  "2-046": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "eb86abc207226288"
+  },
+  "2-047": {
+   "opens": "indented",
+   "indent": 113,
+   "welded": false,
+   "zones": "0d4d61b9d54352c7"
+  },
+  "2-048": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "a041f4f14a7a68bf"
+  },
+  "2-049": {
+   "opens": "indented",
+   "indent": 111,
+   "welded": false,
+   "zones": "f7011172c9142369"
+  },
+  "2-050": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "a7cb65fb3078025e"
+  },
+  "2-051": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "c7571a8e6f9ab4a5"
+  },
+  "2-052": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "0aada459f91270fe"
+  },
+  "2-053": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "d3180a934c372a29"
+  },
+  "2-054": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "39409640d42cca75"
+  },
+  "2-055": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "6b6c57c8bff86c1e"
+  },
+  "2-056": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "70645a66b9c16c49"
+  },
+  "2-057": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "c23fbe742157b5a0"
+  },
+  "2-058": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "765c51325635419d"
+  },
+  "2-059": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "1abe216f9747c52c"
+  },
+  "2-060": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "b6508ad9c90c4a54"
+  },
+  "2-061": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": false,
+   "zones": "2ada668cb83e0a90"
+  },
+  "2-062": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "49ec8be36f0c9494"
+  },
+  "2-063": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "0b39804839155033"
+  },
+  "2-064": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "cf7a14a028339582"
+  },
+  "2-065": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "d1d9c2c963e8f4ab"
+  },
+  "2-066": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "814cdb92941eb4b5"
+  },
+  "2-067": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "13ea94f36d57ad24"
+  },
+  "2-068": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "0858b1ee1225bcd2"
+  },
+  "2-069": {
+   "opens": "flush to the measure",
+   "indent": -11,
+   "welded": false,
+   "zones": "4c0bb832728e2623"
+  },
+  "2-070": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "5ba0af89dcf68887"
+  },
+  "2-071": {
+   "opens": "indented",
+   "indent": 110,
+   "welded": false,
+   "zones": "150ed5316121d5af"
+  },
+  "2-072": {
+   "opens": "indented",
+   "indent": 99,
+   "welded": false,
+   "zones": "06aace0a9648ff22"
+  },
+  "2-073": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "32668a1fc2172be4"
+  },
+  "2-074": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "05c8fba047eaa645"
+  },
+  "2-075": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "55eed48ee2eca64a"
+  },
+  "2-076": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "73ab749a2e0ba067"
+  },
+  "2-077": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "6a134ed6c640b7a1"
+  },
+  "2-078": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "401502dddd52ee85"
+  },
+  "2-081": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "d686c53b789b729a"
+  },
+  "2-082": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "0ffccdf158240e5d"
+  },
+  "2-083": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "a5c825b43f23001a"
+  },
+  "2-084": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "3bbd273347764454"
+  },
+  "2-085": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "40f15fe27c1e35ab"
+  },
+  "2-086": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "9c4abeec4b8e0bf5"
+  },
+  "2-087": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "45bf333e0a2bee29"
+  },
+  "2-088": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "53f45a9611cf7ecf"
+  },
+  "2-089": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "ba9efd5ecef2f44b"
+  },
+  "2-090": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "7df021a77ab15bc7"
+  },
+  "2-091": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "c914b584bcfd849c"
+  },
+  "2-092": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "3cefe1b3f416cc3a"
+  },
+  "2-093": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "d1fe4d27586d671b"
+  },
+  "2-094": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "9cf90a20919d35b0"
+  },
+  "2-095": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "78b6ebaaa403bbe6"
+  },
+  "2-096": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "8c752264b01f1e00"
+  },
+  "2-097": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "dcd2231f71b486f1"
+  },
+  "2-098": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "446174b27a9cf638"
+  },
+  "2-099": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "3d7814c86ca346e4"
+  },
+  "2-100": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "219c03e6f8d0bfb3"
+  },
+  "2-101": {
+   "opens": "indented",
+   "indent": 99,
+   "welded": false,
+   "zones": "e6a309ff659fc9bf"
+  },
+  "2-102": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "9a2aa4b80f84791e"
+  },
+  "2-103": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "a15e5f8e7dd87d36"
+  },
+  "2-104": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "1e695eb993df2198"
+  },
+  "2-105": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "0077357b01098dd7"
+  },
+  "2-106": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "e82252e90cbd5950"
+  },
+  "2-107": {
+   "opens": "indented",
+   "indent": 112,
+   "welded": false,
+   "zones": "cacc5456344897e5"
+  },
+  "2-108": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "61ffbc8851881617"
+  },
+  "2-109": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "b724eb4895cd2523"
+  },
+  "2-110": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "e11b41c2c19f1930"
+  },
+  "2-111": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "c919af77a7ed9da9"
+  },
+  "2-112": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "5d2180664133b108"
+  },
+  "2-113": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "25cb4acec568545c"
+  },
+  "2-114": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "52a15920423e2b05"
+  },
+  "2-115": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "f4552b94fa3350ca"
+  },
+  "2-116": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "2ef78a6dcb53c815"
+  },
+  "2-117": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "1be48ba60cfe7e73"
+  },
+  "2-118": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "d81d3acc90433b76"
+  },
+  "2-119": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "b307c1783671edf6"
+  },
+  "2-120": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "6ebec63524e758f3"
+  },
+  "2-121": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "63eca2d87d5ab478"
+  },
+  "2-122": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "f070984ebb7b5928"
+  },
+  "2-123": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "10f002444ddef4c9"
+  },
+  "2-124": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "29670f419974948d"
+  },
+  "2-125": {
+   "opens": "flush to the measure",
+   "indent": -8,
+   "welded": false,
+   "zones": "e4fb4114c905c1ac"
+  },
+  "2-126": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "3803e40e9e32a84c"
+  },
+  "2-127": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "53340389b44fa8be"
+  },
+  "2-128": {
+   "opens": "indented",
+   "indent": 114,
+   "welded": false,
+   "zones": "661d9e0b8afe05d1"
+  },
+  "2-129": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "6afe9bd99ca422e2"
+  },
+  "2-130": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "b1e3e7a3ab8c8bef"
+  },
+  "2-131": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "74aedd9de0f66026"
+  },
+  "2-132": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "4846d2c60cf78817"
+  },
+  "2-133": {
+   "opens": "indented",
+   "indent": 110,
+   "welded": false,
+   "zones": "260680ba3716d032"
+  },
+  "2-134": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "d4f339816fda11a8"
+  },
+  "2-135": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "51b43ea3a4708190"
+  },
+  "2-136": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "252c39e78a1d890c"
+  },
+  "2-137": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "241b4f08fb7e24de"
+  },
+  "2-138": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "d712a2615a748fe9"
+  },
+  "2-139": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "303cb350bfdfa20d"
+  },
+  "2-140": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "c05f698239769eb0"
+  },
+  "2-141": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "b478136d5c4a710e"
+  },
+  "2-142": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "374c06110c20b08c"
+  },
+  "2-143": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "1785fe1a4748e581"
+  },
+  "2-144": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "edff6a95f19b5c1e"
+  },
+  "2-145": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "f7b980d86f0fe546"
+  },
+  "2-146": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "94489282123e2a7e"
+  },
+  "2-147": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "4daaa99873cae1ae"
+  },
+  "2-148": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "0e2d97662dab56b2"
+  },
+  "2-149": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": false,
+   "zones": "39c7c56f344618c1"
+  },
+  "2-150": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "d4d15eb287841644"
+  },
+  "2-151": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "1d46659784cb23d8"
+  },
+  "2-152": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "fcfebf96113d0518"
+  },
+  "2-153": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "30e95709e99a97ab"
+  },
+  "2-154": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "c46719002a0ac4bd"
+  },
+  "2-155": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "4ae6794366fc9021"
+  },
+  "2-156": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "5e6de1aba95a2465"
+  },
+  "2-157": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "4284776f649df9e5"
+  },
+  "2-158": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "e6d8785abcdbec36"
+  },
+  "2-159": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "58e3ef1da50fe1dc"
+  },
+  "2-160": {
+   "opens": "indented",
+   "indent": 110,
+   "welded": false,
+   "zones": "a1099a5ba26a7071"
+  },
+  "2-161": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "0f383b962b5e09c5"
+  },
+  "2-162": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "69231c3373b89258"
+  },
+  "2-163": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "9db16831fab0bed9"
+  },
+  "2-164": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "18b98eed11e6bb9f"
+  },
+  "2-165": {
+   "opens": "flush to the measure",
+   "indent": 9,
+   "welded": false,
+   "zones": "4c1c332436b0ab6e"
+  },
+  "2-166": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "a33c037d152f3be3"
+  },
+  "2-167": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "887909f69619e03b"
+  },
+  "2-168": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "90f79f062ab65527"
+  },
+  "2-169": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "12760010bb1d963f"
+  },
+  "2-170": {
+   "opens": "flush to the measure",
+   "indent": 15,
+   "welded": false,
+   "zones": "4223c6bcaec77300"
+  },
+  "2-171": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "d466e5c05ec633c5"
+  },
+  "2-172": {
+   "opens": "flush to the measure",
+   "indent": 17,
+   "welded": false,
+   "zones": "dc066a5145f4e321"
+  },
+  "2-173": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "e529de265e121dbc"
+  },
+  "2-174": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "b219288d581ac091"
+  },
+  "2-175": {
+   "opens": "flush to the measure",
+   "indent": 8,
+   "welded": false,
+   "zones": "fdeb112b896c1756"
+  },
+  "2-176": {
+   "opens": "indented",
+   "indent": 77,
+   "welded": false,
+   "zones": "8717ba0a0dc7ebdc"
+  },
+  "2-177": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "a24cbfc8b056d0d2"
+  },
+  "2-178": {
+   "opens": "flush to the measure",
+   "indent": 12,
+   "welded": false,
+   "zones": "0e74b33b43597cdd"
+  },
+  "2-179": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "76bf0c58270a13cb"
+  },
+  "2-180": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "cddc751d54bce850"
+  },
+  "2-183": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "735b25dc418f1be9"
+  },
+  "2-184": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "6f2a09ec781bc654"
+  },
+  "2-185": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "ac97e4486b01a4f3"
+  },
+  "2-186": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "9f1fc93fc9b66b18"
+  },
+  "2-187": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "a9774bbfa6887ed3"
+  },
+  "2-188": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "da7ee96ef4f014c7"
+  },
+  "2-189": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "39969bd53349ac2d"
+  },
+  "2-190": {
+   "opens": "flush to the measure",
+   "indent": 12,
+   "welded": false,
+   "zones": "61ba2e3ecdbdef7c"
+  },
+  "2-191": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "47797fcf7ffb1280"
+  },
+  "2-192": {
+   "opens": "indented",
+   "indent": 110,
+   "welded": false,
+   "zones": "b24b4de25822c645"
+  },
+  "2-193": {
+   "opens": "flush to the measure",
+   "indent": 8,
+   "welded": false,
+   "zones": "c79619725c205868"
+  },
+  "2-194": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "16e2e73ba51d7122"
+  },
+  "2-195": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "c8635d52d44571dd"
+  },
+  "2-196": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "2c4e34566756c1e0"
+  },
+  "2-197": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "2e2971686bb300df"
+  },
+  "2-198": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "ab6c9d6ba4e528f5"
+  },
+  "2-199": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "e5bd4e972b943a3c"
+  },
+  "2-200": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "965ff4c7c3eb22a9"
+  },
+  "2-201": {
+   "opens": "flush to the measure",
+   "indent": 9,
+   "welded": false,
+   "zones": "8b67d3f44b6b24f6"
+  },
+  "2-202": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "1ebdd5c813add9d4"
+  },
+  "2-203": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "e4201adab72e6f1b"
+  },
+  "2-204": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "b3fc43caa7e56302"
+  },
+  "2-205": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "e6693a66d83e1988"
+  },
+  "2-206": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "5e793747777352d7"
+  },
+  "2-207": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "37ef6f4c4cb3fa06"
+  },
+  "2-208": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "756575a0bc89dc9c"
+  },
+  "2-209": {
+   "opens": "indented",
+   "indent": 116,
+   "welded": false,
+   "zones": "0b8df364349370db"
+  },
+  "2-210": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "cb8215d3b8374366"
+  },
+  "2-211": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "4f15b70e8fdfa655"
+  },
+  "2-212": {
+   "opens": "flush to the measure",
+   "indent": 17,
+   "welded": false,
+   "zones": "7e6fc58f2fd9f47f"
+  },
+  "2-213": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "269887b20722b02a"
+  },
+  "2-214": {
+   "opens": "flush to the measure",
+   "indent": 10,
+   "welded": false,
+   "zones": "aaf326aeb19c7d1e"
+  },
+  "2-215": {
+   "opens": "flush to the measure",
+   "indent": 8,
+   "welded": false,
+   "zones": "491a5576065518b8"
+  },
+  "2-216": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "d0e32f10bf2722ff"
+  },
+  "2-217": {
+   "opens": "flush to the measure",
+   "indent": 10,
+   "welded": false,
+   "zones": "4f551e1a4d9f1ccc"
+  },
+  "2-218": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "a11eb9542b9f0140"
+  },
+  "2-219": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "4d148c0ad5c84aa1"
+  },
+  "2-220": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "4ae4e9aecacf6bea"
+  },
+  "2-221": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "2236a6ab226ec3e9"
+  },
+  "2-222": {
+   "opens": "flush to the measure",
+   "indent": 10,
+   "welded": false,
+   "zones": "3e3a0589e25d85ae"
+  },
+  "2-223": {
+   "opens": "indented",
+   "indent": 121,
+   "welded": false,
+   "zones": "838370a7e1343a39"
+  },
+  "2-224": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "749bfe9a5be10816"
+  },
+  "2-225": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "495d9607b479e03b"
+  },
+  "2-226": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "354753c7e62951ad"
+  },
+  "2-227": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "79716401f19e9875"
+  },
+  "2-228": {
+   "opens": "flush to the measure",
+   "indent": 8,
+   "welded": false,
+   "zones": "38f5ff30546ea664"
+  },
+  "2-229": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "b17171d5317a043c"
+  },
+  "2-230": {
+   "opens": "flush to the measure",
+   "indent": 17,
+   "welded": false,
+   "zones": "06be5a6cd162e095"
+  },
+  "2-231": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "07f8babf02a1c0ce"
+  },
+  "2-232": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "aa4ae026c4866404"
+  },
+  "2-233": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "77a1e5588408c73e"
+  },
+  "2-234": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "7d0a2b5bcdfd966d"
+  },
+  "2-235": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "8319a4611a5ac15c"
+  },
+  "2-236": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "9445239db4d0d5f1"
+  },
+  "2-237": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "0e2f17530c275838"
+  },
+  "2-238": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "dc464dd5ee022855"
+  },
+  "2-239": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "37a5e329f98db0f9"
+  },
+  "2-240": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "5be7a9f82cf9b9e3"
+  },
+  "2-241": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "ab4f702bf086445d"
+  },
+  "2-242": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "586ae698dce33f5c"
+  },
+  "2-243": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "741e43fd0b9d2b32"
+  },
+  "2-244": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "88db92d04b47c038"
+  },
+  "2-245": {
+   "opens": "indented",
+   "indent": 102,
+   "welded": false,
+   "zones": "6037bd7083191835"
+  },
+  "2-246": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "57eae2d3b940c45c"
+  },
+  "2-247": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "47bd58f779c5e786"
+  },
+  "2-248": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "a05eba14608e35d8"
+  },
+  "2-249": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "4f4e5eb97f17d99b"
+  },
+  "2-250": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "71d932a57d46076d"
+  },
+  "2-251": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "8d5bdd74db6cce84"
+  },
+  "2-252": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "1605d8ad80ae2a3a"
+  },
+  "2-253": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "ade0001da6e1eeb4"
+  },
+  "2-254": {
+   "opens": "flush to the measure",
+   "indent": 13,
+   "welded": false,
+   "zones": "7264c241ff7e3de6"
+  },
+  "2-257": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "f87a0e9b3285ceb9"
+  },
+  "2-258": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "be57f374a3f679d4"
+  },
+  "2-259": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "90014bcdb7e13177"
+  },
+  "2-260": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "59507b0c47ca8955"
+  },
+  "2-261": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "07ee99e63787d4db"
+  },
+  "2-262": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "ee737345796eafc8"
+  },
+  "2-263": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "ac3c6a0776f59e6a"
+  },
+  "2-264": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "caf12ff7056fbbc1"
+  },
+  "2-265": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "652b0dc7141effe2"
+  },
+  "2-266": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "c9fa37908ce0d173"
+  },
+  "2-267": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "c0df8bce3b1981ab"
+  },
+  "2-268": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "7a48eb25b879dc82"
+  },
+  "3-003": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "df9f43e7deba02d8"
+  },
+  "3-004": {
+   "opens": "flush to the measure",
+   "indent": 16,
+   "welded": false,
+   "zones": "3ca8df11fc63b813"
+  },
+  "3-005": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "fe9e2f9caffc96e2"
+  },
+  "3-006": {
+   "opens": "indented",
+   "indent": 109,
+   "welded": false,
+   "zones": "f0313b0260908087"
+  },
+  "3-007": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "656da0f2c06a69e9"
+  },
+  "3-008": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "635f0200c9e64d2c"
+  },
+  "3-009": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "c2481194de1f8549"
+  },
+  "3-010": {
+   "opens": "flush to the measure",
+   "indent": 10,
+   "welded": false,
+   "zones": "c515c5101943a6b8"
+  },
+  "3-011": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "dad231c36098b84b"
+  },
+  "3-012": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "ff71afdcfab6efa0"
+  },
+  "3-013": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "2ac3bab7eee8f8ae"
+  },
+  "3-014": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "61748e7ffc248b5c"
+  },
+  "3-015": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": true,
+   "zones": "d6a0da476ee8ea6c"
+  },
+  "3-016": {
+   "opens": "flush to the measure",
+   "indent": 20,
+   "welded": false,
+   "zones": "c74492fde4883d4d"
+  },
+  "3-017": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "5d51e1deb76dce4d"
+  },
+  "3-018": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": true,
+   "zones": "519d9082ad2c89b8"
+  },
+  "3-019": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": true,
+   "zones": "4a1b47a69a298bbe"
+  },
+  "3-020": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "09be1374b6568bf2"
+  },
+  "3-021": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "05ccee0ce078928d"
+  },
+  "3-022": {
+   "opens": "flush to the measure",
+   "indent": -15,
+   "welded": true,
+   "zones": "c9fd0c1d91e5bc75"
+  },
+  "3-023": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "2a9f45f288d69f8d"
+  },
+  "3-024": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "165630b2489b50af"
+  },
+  "3-025": {
+   "opens": "indented",
+   "indent": 103,
+   "welded": false,
+   "zones": "68491396d9cb6d23"
+  },
+  "3-026": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "8e71c1ca8cc16011"
+  },
+  "3-027": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "a4c2da65b2927f65"
+  },
+  "3-028": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "bfc17bc012d1d2fc"
+  },
+  "3-029": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "02396f9760280466"
+  },
+  "3-030": {
+   "opens": "flush to the measure",
+   "indent": -8,
+   "welded": false,
+   "zones": "eef4db03b2380825"
+  },
+  "3-031": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "801e46fbb457e733"
+  },
+  "3-032": {
+   "opens": "flush to the measure",
+   "indent": 13,
+   "welded": false,
+   "zones": "ccd5a8ac985a8bf5"
+  },
+  "3-033": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "6b682b442a499478"
+  },
+  "3-034": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "c16731faf4e8d897"
+  },
+  "3-035": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "1ae4f5d23602a0d8"
+  },
+  "3-036": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "7619526ca32e9eec"
+  },
+  "3-037": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "259ec559787ad206"
+  },
+  "3-038": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "9352f4fc79cff5f9"
+  },
+  "3-039": {
+   "opens": "indented",
+   "indent": 115,
+   "welded": false,
+   "zones": "103114d7ce79ee70"
+  },
+  "3-040": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "a3b49ab0947bd748"
+  },
+  "3-041": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "3649ff1926410785"
+  },
+  "3-042": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "5ddd964330629483"
+  },
+  "3-043": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "90babfd43e60fe16"
+  },
+  "3-044": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "2de4357c5aca731f"
+  },
+  "3-045": {
+   "opens": "indented",
+   "indent": 66,
+   "welded": false,
+   "zones": "73cdbd542c6e556f"
+  },
+  "3-046": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "9fe2ad6c5c11815c"
+  },
+  "3-047": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "cf7db8d75b8195f3"
+  },
+  "3-048": {
+   "opens": "flush to the measure",
+   "indent": 9,
+   "welded": false,
+   "zones": "bf3aa99ab8cd797b"
+  },
+  "3-049": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "728268c91a578bfc"
+  },
+  "3-050": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "8ef1918b9e6d3e90"
+  },
+  "3-051": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "103dd5bc9ab2ce49"
+  },
+  "3-052": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "b9c7eb3d802e883d"
+  },
+  "3-053": {
+   "opens": "flush to the measure",
+   "indent": -8,
+   "welded": false,
+   "zones": "c711764342826e32"
+  },
+  "3-054": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "219678cdcec04d7d"
+  },
+  "3-055": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": false,
+   "zones": "a092782d21f46ab5"
+  },
+  "3-056": {
+   "opens": "indented",
+   "indent": 114,
+   "welded": false,
+   "zones": "ecae19393fdf66e2"
+  },
+  "3-057": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": false,
+   "zones": "14dc19c24b8fd6b3"
+  },
+  "3-058": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "9c371e23d302adc0"
+  },
+  "3-059": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "66bc45d47ddee23f"
+  },
+  "3-060": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "e47ea103e9394722"
+  },
+  "3-061": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "23d67e2d012d7b92"
+  },
+  "3-062": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "de58dbab6b6f0287"
+  },
+  "3-063": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "dbef1c069d6cd10b"
+  },
+  "3-064": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "3d977d0ee9ab78f8"
+  },
+  "3-065": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "2bb3fb33c0dc1dde"
+  },
+  "3-066": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "273bef516561a975"
+  },
+  "3-067": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "d87d7f91b1c92940"
+  },
+  "3-068": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "5ba20e267119d6e4"
+  },
+  "3-069": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "8e14fededdbabd36"
+  },
+  "3-070": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "8a076c526731801c"
+  },
+  "3-071": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "3e9bda56e49856e0"
+  },
+  "3-072": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "925d3100cc3030a2"
+  },
+  "3-073": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": false,
+   "zones": "d80a8e98d3ec9fb2"
+  },
+  "3-074": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "997e2559248d0878"
+  },
+  "3-075": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "8cd1fa6b2fdbec0b"
+  },
+  "3-076": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "69f09cb9452662a1"
+  },
+  "3-077": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "8268064a41f9b2ca"
+  },
+  "3-078": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "1341bfae17951f54"
+  },
+  "3-079": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "603093a22db189c6"
+  },
+  "3-080": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "16384ec7630029a8"
+  },
+  "3-081": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "896da0ba069f7aef"
+  },
+  "3-082": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "662b036435675c78"
+  },
+  "3-083": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "12ea65fed12ced63"
+  },
+  "3-084": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "8df44e1485143541"
+  },
+  "3-085": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "a3663d5ba218be24"
+  },
+  "3-086": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "639e77c155fe1f4c"
+  },
+  "3-087": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "916627d457a1bc4c"
+  },
+  "3-088": {
+   "opens": "flush to the measure",
+   "indent": 9,
+   "welded": false,
+   "zones": "63a2781d1f395b20"
+  },
+  "3-089": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": false,
+   "zones": "e4b9baa7ae6020a5"
+  },
+  "3-090": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "7872604ee51a5aa6"
+  },
+  "3-091": {
+   "opens": "indented",
+   "indent": 105,
+   "welded": false,
+   "zones": "7e43c8a9ad1e688a"
+  },
+  "3-092": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "ceef3e91b2053853"
+  },
+  "3-093": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "75424521df9a8d74"
+  },
+  "3-094": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "6f475324cc1c1d59"
+  },
+  "3-095": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "6d34d5c45f0ef843"
+  },
+  "3-096": {
+   "opens": "indented",
+   "indent": 114,
+   "welded": false,
+   "zones": "5dad1e24df35670e"
+  },
+  "3-097": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "0e6d27ea76f1efcf"
+  },
+  "3-098": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "5a63f97cb5853253"
+  },
+  "3-099": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "b72a75bfd7031504"
+  },
+  "3-100": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "f2b08faefc5b9e58"
+  },
+  "3-101": {
+   "opens": "indented",
+   "indent": 103,
+   "welded": false,
+   "zones": "7dd87e8d076d61b0"
+  },
+  "3-102": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "0b337e29910a3c14"
+  },
+  "3-103": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "21fd9b381c5e6815"
+  },
+  "3-104": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "bd45bce657076777"
+  },
+  "3-105": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "8abbe4aa9c5d576b"
+  },
+  "3-106": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "cc3c187c6e257166"
+  },
+  "3-107": {
+   "opens": "flush to the measure",
+   "indent": 10,
+   "welded": false,
+   "zones": "24718d932d6a6585"
+  },
+  "3-108": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "96b69ee6b2754c80"
+  },
+  "3-109": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "9706c2bfb2be01a6"
+  },
+  "3-110": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "76628aedaa314437"
+  },
+  "3-111": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "06b6ee41940df10e"
+  },
+  "3-112": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "4498af1a12bd3608"
+  },
+  "3-113": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "19e3cae431c2f7d7"
+  },
+  "3-114": {
+   "opens": "indented",
+   "indent": 108,
+   "welded": false,
+   "zones": "569ef019ca7d7ec5"
+  },
+  "3-115": {
+   "opens": "indented",
+   "indent": 106,
+   "welded": false,
+   "zones": "d55e0349c2383187"
+  },
+  "3-116": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "17a90431e39c8144"
+  },
+  "3-117": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "6a5060c32d7d9b60"
+  },
+  "3-118": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "ce8957a6434a5bc1"
+  },
+  "3-119": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "ef8441fadfcdd141"
+  },
+  "3-120": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "2be41cccc2e1543a"
+  },
+  "3-121": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "6c48c78fe66bd254"
+  },
+  "3-122": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "397c31f131e019c0"
+  },
+  "3-123": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "4c26f0d6be786aec"
+  },
+  "3-124": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "26f734e751d7ced6"
+  },
+  "3-125": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "713f93aee3095b87"
+  },
+  "3-126": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "04d5a0692ffebc8a"
+  },
+  "3-127": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "d5438dea1e3d2897"
+  },
+  "3-128": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "9036478c6c28d14b"
+  },
+  "3-129": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "d91ce6c659cd2ef9"
+  },
+  "3-130": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "ad9c2962d328255b"
+  },
+  "3-131": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "2838cd937c82af36"
+  },
+  "3-132": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "528bf963f5f919b0"
+  },
+  "3-133": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "84530fd682e55d96"
+  },
+  "3-134": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "1bdea83d0397b222"
+  },
+  "3-135": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "424cc19e92eb1378"
+  },
+  "3-136": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "fb8b5a2170070fe4"
+  },
+  "3-137": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "b2043f9b7a9b78fd"
+  },
+  "3-138": {
+   "opens": "indented",
+   "indent": 114,
+   "welded": false,
+   "zones": "45f1f30dddf6651d"
+  },
+  "3-139": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "903436a8b32af92f"
+  },
+  "3-140": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "88c0de978c46aa90"
+  },
+  "3-141": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "0e8c91067e9f7001"
+  },
+  "3-142": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "b252c09de4636792"
+  },
+  "3-143": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "ce038741d734b860"
+  },
+  "3-144": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "ef918aa7653e80a8"
+  },
+  "3-145": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "e4b7eb643a487485"
+  },
+  "3-146": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "d6ee4bcd3028754d"
+  },
+  "3-147": {
+   "opens": "indented",
+   "indent": 107,
+   "welded": false,
+   "zones": "b2305d83716b6bbc"
+  },
+  "3-148": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "8f5b90e227d585d6"
+  },
+  "3-149": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "be500ebfd87222e3"
+  },
+  "3-150": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "780343c6a27055f7"
+  },
+  "3-151": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "645da978bf4f6d0f"
+  },
+  "3-152": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "92217993fe2e8a20"
+  },
+  "3-153": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "33284e31b2114c9f"
+  },
+  "3-154": {
+   "opens": "indented",
+   "indent": 118,
+   "welded": false,
+   "zones": "348e9090f7a9ead8"
+  },
+  "3-155": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "ed0b893a4f95733a"
+  },
+  "3-156": {
+   "opens": "indented",
+   "indent": 117,
+   "welded": false,
+   "zones": "dc4c0de54a7a4c88"
+  },
+  "3-157": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "394b0d7b9c14c271"
+  },
+  "3-158": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "d93f08b2f711a580"
+  },
+  "3-159": {
+   "opens": "flush to the measure",
+   "indent": -8,
+   "welded": false,
+   "zones": "f260825185f99800"
+  },
+  "3-160": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "036dcb8fa42571ef"
+  },
+  "3-161": {
+   "opens": "flush to the measure",
+   "indent": -7,
+   "welded": false,
+   "zones": "64cd377eeecd83a3"
+  },
+  "3-162": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "e03da34a507770e0"
+  },
+  "3-163": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "13009cffcf1912c7"
+  },
+  "3-164": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "fa256975b80d33f2"
+  },
+  "3-165": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "d0a25e8def5859b3"
+  },
+  "3-166": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "5f60fd280b988b59"
+  },
+  "3-169": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "3e904063c8a588e7"
+  },
+  "3-170": {
+   "opens": "flush to the measure",
+   "indent": 6,
+   "welded": false,
+   "zones": "908c3999bbb3aefd"
+  },
+  "3-171": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "a9fd7ca637f4fbdc"
+  },
+  "3-172": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "ef1385af9625bb14"
+  },
+  "3-173": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "9f40b472a835b942"
+  },
+  "3-174": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "1688302a7d133deb"
+  },
+  "3-175": {
+   "opens": "indented",
+   "indent": 102,
+   "welded": false,
+   "zones": "5297fd67a40635bd"
+  },
+  "3-176": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "b9379698241875ee"
+  },
+  "3-177": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "2b34b1126464c7dd"
+  },
+  "3-178": {
+   "opens": "flush to the measure",
+   "indent": 7,
+   "welded": false,
+   "zones": "d57a3fe0ab040655"
+  },
+  "3-179": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "035c5d218759f296"
+  },
+  "3-180": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "6421488b990b6ac7"
+  },
+  "3-181": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "e955704e8de236b8"
+  },
+  "3-182": {
+   "opens": "flush to the measure",
+   "indent": 3,
+   "welded": false,
+   "zones": "dc28376a1baec0a5"
+  },
+  "3-183": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "ea387ce16f1d8235"
+  },
+  "3-184": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "7766d0533486b645"
+  },
+  "3-185": {
+   "opens": "flush to the measure",
+   "indent": -3,
+   "welded": false,
+   "zones": "38edc5711e98c9ab"
+  },
+  "3-186": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "642ee091fc0df449"
+  },
+  "3-187": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "502f4e1dcd304cbc"
+  },
+  "3-188": {
+   "opens": "flush to the measure",
+   "indent": 5,
+   "welded": false,
+   "zones": "b64980e237c88df4"
+  },
+  "3-189": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": true,
+   "zones": "3667d6964f13cd4b"
+  },
+  "3-190": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "b0368dd9e19c1aae"
+  },
+  "3-191": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "6d418222b24c6706"
+  },
+  "3-192": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "0aa4960e57d9f2ee"
+  },
+  "3-193": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "d1e6c262eca4989c"
+  },
+  "3-194": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "6fd64897a84a7139"
+  },
+  "3-195": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "a8f19c25e7fa1ca2"
+  },
+  "3-196": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "37c286b54f13a043"
+  },
+  "3-197": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "ed958c7b21a2815f"
+  },
+  "3-198": {
+   "opens": "flush to the measure",
+   "indent": 2,
+   "welded": false,
+   "zones": "70e18de11d2f9a57"
+  },
+  "3-199": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "52309c71d0516ddc"
+  },
+  "3-200": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "a53d45ccac8941d0"
+  },
+  "3-201": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "47f513d00b0ab8cb"
+  }
+ }
+}

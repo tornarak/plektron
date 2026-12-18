@@ -253,7 +253,8 @@ MEASURE_TYPES = {"currency", "barter", "weight"}
 # per-page pass would start inventing conventions, so the field it would invent them
 # in is not available.
 MEASURE_IDENTITY_ATTRS = ("unit", "quantity", "commodity")
-# How the page opens, as the collator saw it on the raster. Closed, and required.
+# How the page opens, as `zones opens` measured it on the raster and `tei generate`
+# transcribed it from `data/opens.json`. Closed, and required.
 #
 # **This is a witness, not a verdict.** `@part` is the verdict and `harness tei seam`
 # is the only thing that writes one, from the page that holds both ends of the gap —
@@ -263,12 +264,12 @@ MEASURE_IDENTITY_ATTRS = ("unit", "quantity", "commodity")
 # text) and the third does not. **The first line's indent is the positive witness —
 # a paragraph opening indented is a new one, running flush to the measure continues
 # one — and it exists only on the image.** A coordinator reading finished TEI cannot
-# recover it, and re-deriving it means reopening rasters the collator already had
-# open.
+# recover it, and re-deriving it means reopening rasters, so it is measured once and
+# written down.
 #
-# That mattered little while the pass ran serially and wrote its own seam. It is
-# load-bearing once collation is dispatched: the collator sees the page, the
-# coordinator writes the seam, and this comment is the whole of what crosses.
+# It was a collator's to read by eye, on every page, while the pass wrote its own
+# seam and then while it was dispatched; the measurement took it over once it agreed
+# with the keyed labels everywhere both spoke (`docs/decisions.md`).
 #
 # One comment on every page, which is a cost worth naming. It earns it because ~70%
 # of text pages open mid-paragraph, so the question is live nearly everywhere —
@@ -692,7 +693,10 @@ def _opening_witness(body, q, r) -> None:
             f"@part cannot recover it from the text. One of: "
             f"{', '.join(sorted(OPENS))}")
         return
-    value = lead[len(OPENS_PREFIX):].strip()
+    # The value, then optionally a parenthetical saying where it came from — the
+    # generator's `(measured off the raster: data/opens.json)`. The provenance is
+    # readable in the page; the closed set is what is checked.
+    value = lead[len(OPENS_PREFIX):].split("(")[0].strip()
     if value not in OPENS:
         r.errors.append(
             f"<!-- opens: {value} --> is not one of the three "

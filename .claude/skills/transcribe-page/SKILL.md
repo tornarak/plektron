@@ -36,9 +36,11 @@ the link, in scan order, once the batch is in.
 
 Of the seam's three witnesses, two survive into the TEI — the previous page's tail
 is in its own file, this page's opening text is in this one — and the third does
-not. The first line's indent lives on the raster, which the collator had open and
-you do not. That is what `<!-- opens: … -->` is for, and it is why every page must
-carry one.
+not. The first line's indent lives on the raster. `zones opens` measures it into
+`data/opens.json` and `tei generate` writes it as `<!-- opens: … -->`, so every page
+arrives carrying one and neither you nor the collator reopens the image for it.
+A page re-keyed since it was measured arrives without one; run `harness zones opens
+REF --commit` and regenerate.
 
 ## Dispatching
 

@@ -57,16 +57,20 @@ made the generated page depend on a derived, untracked raster, so a fresh clone
 built *different TEI* from identical stores. What is left is the property that was
 wanted: a pure function of the tracked stores.
 
-**The seam witness is not generated.** `<!-- opens: … -->` means what a reader saw
-on the raster, and seeding it from the zone label would leave `tei seam` comparing
-a value with itself — the one-witness collapse, in the one place the project has
-already paid for it twice. The generator writes `<!-- zone-opens: … -->` instead,
-which is the *other* witness, and the missing `opens:` is a validate error the
-collator clears by looking at the page.
+**The seam witness is transcribed, never derived.** `<!-- opens: … -->` is the
+first line's indent as `zones opens` measured it off the raster and wrote it to
+`data/opens.json`; seeding it from the zone label instead would leave `tei seam`
+comparing a value with itself — the one-witness collapse, in the one place the
+project has already paid for it twice. The generator also writes
+`<!-- zone-opens: … -->`, the *other* witness, off the keyed label. It used to
+write no `opens:` at all and leave a collator to read the indent by eye on every
+page; a measurement that agreed with the keying on every page that has a
+witness took that over (`docs/decisions.md`).
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -89,14 +93,14 @@ from .state import (
     toc_starts,
     toc_title_resp,
 )
-from .zones import read_zones
+from .zones import load_opens, read_zones
 from .zones_config import generate_rules
 
 #: Bumped when the emitted shape changes in a way that makes an older file a
 #: different artifact rather than an older copy of the same one. It rides in the
 #: stamp, so `tei diff` can say "this baseline predates the current rules" instead
 #: of reporting the difference as something review did.
-VERSION = 6
+VERSION = 7
 
 GENDIR = "mz/tei"
 
@@ -469,11 +473,50 @@ def _inputs(ref: str, root: Path) -> tuple[Path, Path]:
 
 
 def _digest(ref: str, root: Path) -> str:
-    """A digest of both generator inputs. Raises if either is gone."""
+    """A digest of the generator's inputs: both page stores, raising if either
+    is gone, then this page's measured opening and the editor's rulings.
+
+    **Coarse on purpose.** It marks when a page should be looked at again, not
+    which answer on it moved: a ruling file changing marks every page, and that
+    is the juncture `drifted` reports, not a verdict that any of them is wrong.
+    The rulings joined it with the measured opening because a change to either
+    changes a page as surely as an edit to `gt/ocr/` does, and an input the
+    digest leaves out is a change `tei diff` would attribute to review.
+    """
     h = hashlib.sha256()
     for p in _inputs(ref, root):
         h.update(p.read_bytes())
+    h.update(json.dumps(load_opens(root).get("pages", {}).get(norm_ref(ref)),
+                        sort_keys=True).encode())
+    for name in (rulings.HYPHENS, rulings.NOTES):
+        if (p := root / "config" / name).exists():
+            h.update(p.read_bytes())
     return h.hexdigest()[:16]
+
+
+def _opens_comment(ref: str, root: Path) -> str:
+    """`<!-- opens: … -->`, the seam's ink witness, from `data/opens.json`.
+
+    **Measured, not read, and not derived from the label.** `zones opens` takes
+    the first prose line's indent off the raster and writes it down with the
+    `gt/zones` digest it measured against; this transcribes it, so the generator
+    stays a pure function of tracked files. Where the page was re-keyed since, or
+    never measured, no witness is written, and `validate`'s refusal of a page
+    without one is what asks for the re-measure — a stale witness would sit
+    beside the label as a second opinion it no longer is.
+    """
+    from .zones import zones_digest
+    rec = load_opens(root).get("pages", {}).get(norm_ref(ref))
+    if rec is None:
+        # No `--commit` in the wording: a double hyphen ends an XML comment.
+        return ('      <!-- generator: no measured opening for this page in '
+                'data/opens.json; measure it with `harness zones opens` and commit '
+                'the receipt -->')
+    if rec.get("zones") != zones_digest(ref, root):
+        return ('      <!-- generator: data/opens.json measured this page against '
+                'a gt/zones/ it no longer has; measure it again with `harness zones '
+                'opens` and commit the receipt -->')
+    return f'      <!-- opens: {rec["opens"]} (measured off the raster: data/opens.json) -->'
 
 
 def _stamp(ref: str, root: Path) -> str:
@@ -1270,12 +1313,14 @@ def build(ref: str, root: Path = Path("."),
     rep["folio_from"] = (running or {}).get("folio_from") or ""
     if folio is None:
         body.append('      <pb/>')
+        body.append(_opens_comment(ref, root))
         body.append('      <!-- generator: no folio parsed from any of '
                     'RunningTitleZone, QuireMarksZone, NumberingZone. Read it off '
                     'the page and write @n, or say in your report that the page '
                     'prints none -->')
     else:
         body.append(f'      <pb n="{escape(str(folio))}"/>')
+        body.append(_opens_comment(ref, root))
 
     # **The ToC is book-internal apparatus, so it binds** (CLAUDE.md, Firewall),
     # and the printed folio joins it to this page: the ToC prints which folio each
@@ -1355,10 +1400,8 @@ def build(ref: str, root: Path = Path("."),
                        f'n="{escape(e["id"])}" resp="#mz"/>')
         return out, rest, marks
 
-    # **No `opens:` is written here, deliberately.** It records what a reader saw on
-    # the raster; a value derived from the zone label would be the same witness
-    # twice. `validate` errors on the absence, which is the correct state — the
-    # collator has the page open and the coordinator does not.
+    # The *other* witness, off the keyed label; `opens:` above is the ink's, from
+    # `data/opens.json`, and the two are never derived one from the other.
     # `buckets[:-1]` pairs with `bands` exactly — the last bucket is the lines
     # inside no band — so this is `strict=True` against the real invariant rather
     # than a waiver that would also accept the two drifting apart.
@@ -1367,8 +1410,8 @@ def build(ref: str, root: Path = Path("."),
     if first:
         body.append(f'      <!-- zone-opens: '
                     f'{"continued" if first == "MainZone-Continued" else "fresh"} '
-                    f'(from the zone label; the opens: witness above is yours, off '
-                    f'the raster) -->')
+                    f'(from the zone label; the opens: witness above is the '
+                    f'raster\'s) -->')
     notes: list[str] = []
     unknown: set[str] = set()
 

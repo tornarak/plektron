@@ -3084,6 +3084,61 @@ def page_opens(ref: str, root: Path = Path("."), cfg: dict | None = None,
     return row
 
 
+#: The tracked receipt `zones opens --commit` writes and `tei generate` reads.
+OPENS_RECEIPT = "opens.json"
+
+
+def opens_receipt_path(root: Path = Path(".")) -> Path:
+    return Path(root) / "data" / OPENS_RECEIPT
+
+
+def zones_digest(ref: str, root: Path = Path(".")) -> str:
+    """What a measurement of this page's openings was taken against."""
+    return hashlib.sha256(alto_for(ref, root).read_bytes()).hexdigest()[:16]
+
+
+def load_opens(root: Path = Path(".")) -> dict:
+    """The receipt, or an empty one. Keyed `pages[ref]`."""
+    p = opens_receipt_path(root)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def write_opens(rows: list[dict], root: Path, cfg: dict, replace: bool) -> Path:
+    """Record each page's measured opening, with the `gt/zones` digest it was
+    measured against, into `data/opens.json`.
+
+    **Why a tracked receipt and not a read at generation.** The generator is a
+    pure function of tracked files and reads no raster — a fresh clone has no
+    `scans/` and must still build the same TEI — so the measurement is taken here,
+    once, and what it saw is written down. **What it saw includes the zones it
+    measured against**: the band is the keyed one, so a re-keyed page invalidates
+    the measurement, and the generator then writes no witness rather than a
+    stale one. The method's parameters ride along, so two receipts can be told
+    apart by how they were made and not only by what they say.
+
+    `replace` rewrites the page table (an `--all` run); otherwise the named pages
+    are merged into the receipt that exists.
+    """
+    spec = cfg.get("paragraph_split") or {}
+    old = {} if replace else load_opens(root).get("pages", {})
+    pages = dict(old)
+    for r in rows:
+        pages[r["ref"]] = {"opens": r["opens"], "indent": r["indent"],
+                           "welded": r["welded"], "zones": zones_digest(r["ref"], root)}
+    doc = {
+        "what": "How each page's first prose line sits, measured off the raster by "
+                "`harness zones opens`; the seam's ink witness, read by `tei generate`.",
+        "producer": {"step": "harness zones opens", "kind": "rule",
+                     "indent_px": int(spec.get("indent_px", 40)),
+                     "speck_max_w": SPECK_MAX_W, "speck_min_gap": SPECK_MIN_GAP},
+        "pages": {k: pages[k] for k in sorted(pages, key=parse_ref)},
+    }
+    path = opens_receipt_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(path, json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    return path
+
+
 def split_at_paragraphs(zones: list[dict], ref: str, root: Path = Path("."),
                         cfg: dict | None = None, mask=None) -> list[dict]:
     """Cut each body zone at the paragraph openings inside it.

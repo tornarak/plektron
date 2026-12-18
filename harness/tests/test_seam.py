@@ -509,6 +509,15 @@ def test_each_of_the_three_passes(tmp_path, value):
     assert not [e for e in gate(tmp_path, "1-010").errors if "opens:" in e]
 
 
+def test_a_witness_may_say_where_it_came_from(tmp_path):
+    """The generator writes `(measured off the raster: data/opens.json)` after
+    the value; the provenance is for a reader, the closed set is what is checked,
+    and the seam compares the value alone."""
+    page(tmp_path, "1-010", '<pb n="1"/><p>text</p>',
+         opens="indented (measured off the raster: data/opens.json)")
+    assert not [e for e in gate(tmp_path, "1-010").errors if "opens:" in e]
+
+
 def test_a_witness_off_the_set_is_refused(tmp_path):
     """Closed because the coordinator batches `seam --continues/--fresh` off these.
     Free text would have to be read one page at a time, which is the cost that

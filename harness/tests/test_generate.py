@@ -517,16 +517,48 @@ def test_the_handle_is_what_the_gate_refuses(tmp_path):
     assert any("carries no xml:lang" in e for e in errs)
 
 
-def test_the_opens_witness_is_never_generated(tmp_path):
-    """It records what a reader saw on the raster. Deriving it from the zone label
-    would leave `tei seam` comparing a value with itself — the one-witness collapse,
-    in the place this project has already met it twice. The zone label goes in as
-    `zone-opens:`, which is the *other* witness, and the missing `opens:` is a
-    validate error the collator clears by looking at the page."""
+def _measured(tmp_path: Path, ref: str, opens: str, digest: str | None = None) -> None:
+    """A `data/opens.json` entry, as `zones opens --commit` writes one."""
+    from harness.zones import zones_digest
+    p = tmp_path / "data" / "opens.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"pages": {ref: {
+        "opens": opens, "indent": 0, "welded": False,
+        "zones": digest or zones_digest(ref, tmp_path)}}}), encoding="utf-8")
+
+
+def test_an_unmeasured_page_gets_no_opens_witness(tmp_path):
+    """The witness is the raster's, measured by `zones opens` — never derived
+    from the zone label, which would leave `tei seam` comparing a value with
+    itself. A page nobody measured carries none, and says which verb to run."""
     blocks = [("MainZone-Continued", lines_at(["...continuing from the last page."]))]
     doc, _ = page(tmp_path, "1-021", blocks)
     assert "<!-- opens:" not in doc
+    assert "harness zones opens" in doc
     assert "zone-opens: continued" in doc
+
+
+def test_a_measured_opening_is_transcribed_after_pb(tmp_path):
+    """From the tracked receipt, with its provenance readable in the page, and
+    first after `<pb>` where `validate` looks for it."""
+    blocks = [("MainZone-Continued", lines_at(["...continuing from the last page."]))]
+    stores(tmp_path, "1-021", blocks)
+    _measured(tmp_path, "1-021", "flush to the measure")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert re.search(r'<pb[^>]*/>\s*<!-- opens: flush to the measure '
+                     r'\(measured off the raster: data/opens.json\) -->', doc)
+
+
+def test_a_measurement_of_zones_since_rekeyed_is_not_written(tmp_path):
+    """The band is the keyed one, so a re-keyed page invalidates what was
+    measured. No witness is written rather than a stale one, and the page says
+    why."""
+    blocks = [("MainZone-Continued", lines_at(["...continuing from the last page."]))]
+    stores(tmp_path, "1-021", blocks)
+    _measured(tmp_path, "1-021", "flush to the measure", digest="0" * 16)
+    doc, _ = gen.build("1-021", tmp_path)
+    assert "<!-- opens:" not in doc
+    assert "no longer has" in doc
 
 
 def test_a_page_opening_with_a_fresh_paragraph_says_so(tmp_path):
@@ -793,9 +825,8 @@ def test_a_note_at_the_foot_is_not_an_error(tmp_path):
 
 
 def test_the_missing_opens_witness_is_the_error_that_remains(tmp_path):
-    """The generator will not write it — that comment records what a reader saw on
-    the raster — so its absence is the correct state of a generated page and the
-    gate is what makes the collator go and look."""
+    """An unmeasured page carries no `opens:`, and the gate is what makes
+    somebody run `zones opens` on it."""
     assert [e for e in _validated(tmp_path) if "opens:" in e]
 
 

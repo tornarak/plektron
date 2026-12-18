@@ -300,10 +300,10 @@ def page_opens(body) -> str:
        drops the attribute for a closed gap exactly as an unwritten seam leaves it
        absent, so the two are indistinguishable here and absence falls through to
        the witness that can tell them apart rather than asserting a break.
-    2. `<!-- opens: … -->`, the collator's measurement of the first line's indent
-       off the raster.
+    2. `<!-- opens: … -->`, the first line's indent as `zones opens` measured it
+       off the raster — the witness read off the ink itself.
     3. `<!-- zone-opens: … -->`, off the keyed zone label — `MainZone-Continued`
-       or not. Human-rank too: a segmentation act, months earlier.
+       or not. Human-rank: a segmentation act.
 
     Where they disagree the adjudicated one wins, and `tei seam` is what reports
     the disagreement; deciding it is not a renderer's business. Where none of them

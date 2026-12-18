@@ -1672,3 +1672,30 @@ The handles already typed in the old alphabet were re-spelled rather than kept,
 because `proposal check` re-expands `as_typed` against `text`. The reader's act
 was the same; only its spelling changed. `tools/rekey_handles.py` read the old
 table out of git rather than retyping it.
+
+## The seam's ink witness is measured, not read
+
+`<!-- opens: … -->` records whether a page's first line is indented, the one seam
+witness that exists only on the raster. It was a collator's to read by eye on
+every page, and the generator was forbidden to write it: seeded from the zone
+label, it would have left `tei seam` comparing a value with itself.
+
+That reason stands, and it never required a *reader*. It required a witness
+independent of the label. `zones opens` measures the indent off the raster with
+the line finder `zones paragraphs` already uses, so ink is set against a
+human's keying and neither is derived from the other. Over the corpus on
+2026-12-18 it agreed with the label on 663 of 671 pages that had a witness. Four
+of the eight disagreements were 1–3 px specks in the margin, which a speck filter
+now drops. Three were keying slips (`1-065`, `1-068`, `1-255` keyed `Continued`
+over an indented line), and one was a hanging-indent list (`1-047`), re-keyed
+`Other`. After those, it agrees on every page that has a witness. The five welded
+first lines all opened flush, mid-sentence, and were right.
+
+The measurement lives in a tracked receipt, `data/opens.json`, because the
+generator reads no raster. Each entry carries the digest of the `gt/zones` file it
+was measured against: re-key a page and the generator writes no witness, rather
+than a stale one standing beside the label as a second opinion it no longer is.
+
+What was given up is a reader's eye on cases the filter cannot see: a hanging
+indent, a page set in some unusual way. Those surface as disagreements, and the seam
+reports a disagreement rather than resolving it.

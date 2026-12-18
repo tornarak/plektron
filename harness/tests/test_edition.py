@@ -108,7 +108,7 @@ def test_the_keyed_zone_says_whether_the_leaf_opens_a_paragraph(tmp_path):
     assert '<p class="opens-continued">' in cont["html"]
 
 
-def test_the_readers_indent_outranks_the_zone_label(tmp_path):
+def test_the_measured_indent_outranks_the_zone_label(tmp_path):
     """Two independent witnesses, and `opens:` is the one measured off the ink."""
     got = render(tmp_path, "<!-- opens: indented -->"
                            "<!-- zone-opens: continued (from the zone label) -->"

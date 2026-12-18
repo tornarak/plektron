@@ -278,9 +278,12 @@ def register(cli):
     p = action(g, "opens", run_opens, section="The store", help="how each page's first "
             "prose line sits, measured off the raster — indented, flush to the "
             "measure, or no witness — beside what the keyed label of the same band "
-            "says. The seam's ink witness, independent of the label. Measurement — exit 0")
+            "says. The seam's ink witness, independent of the label. --commit writes "
+            "it to data/opens.json, which `tei generate` reads. Exit 0")
     refs_arg(p, all_="every keyed page")
     add_jobs(p)
+    opt(p, "--commit", is_flag=True,
+        help="write the measurements to data/opens.json; report otherwise")
 
     p = action(g, "blot", run_blot, section="The store", help="write the figure-blotted raster the segmenter trains "
             "on — gt/fig/ zones painted **white**, so paragraph wrap around an "
@@ -795,6 +798,9 @@ def run_opens(a) -> int:
     shown = [r for r in rows if r["agree"] is False or r["welded"]]
     if shown:
         out(a, shown, "findings")
+    if a.commit:
+        path = zmod.write_opens(rows, a.root, cfg, replace=not page_refs(a))
+        out(a, {"wrote": str(path), "pages": len(rows)}, "receipt")
     return 0
 
 

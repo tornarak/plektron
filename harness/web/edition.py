@@ -1568,7 +1568,7 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
 
     **A paragraph the leaf break cut is one paragraph again.** Whether the next
     leaf continues it is what that leaf already says — `tei_html.page_opens`,
-    off `@part` where the seam is written, else the collator's `opens:`, else
+    off `@part` where the seam is written, else the measured `opens:`, else
     the keyed zone label — and is carried as `opens-continued` on its first
     paragraph. That is the whole test; nothing here judges a sentence end.
 

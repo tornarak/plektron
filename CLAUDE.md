@@ -254,7 +254,8 @@ the agent body. Ground truth ends the first and is a **precondition** of the sec
 
 What crosses a page boundary crosses through the **committed TEI**, folded by
 `harness tei ledger`. The seam is the coordinator's, after the batch: a page
-records only `<!-- opens: … -->`, the witness nobody else saw.
+carries `<!-- opens: … -->`, the first line's indent as `zones opens` measured it
+off the raster, beside the keyed label's `zone-opens:`.
 
 # Current pipeline
 
