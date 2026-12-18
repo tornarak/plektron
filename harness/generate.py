@@ -72,7 +72,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from . import apparatus, citations, figrefs, keying, layout, provenance
+from . import apparatus, citations, figrefs, keying, layout, provenance, rulings
 from .context import _running_title, tier1_terms
 from .detectors import EDGE_PUNCT, _lexicon, joined_words, midline_forms, resolve_break_hyphens
 from .entities import alias_index, auto_forms, load
@@ -309,13 +309,15 @@ def _figures_with_geometry(ref: str, root: Path,
 
 
 def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
-                paren: bool = False) -> tuple[int, int, list[tuple[str, str]]]:
+                paren: bool = False
+                ) -> tuple[int, int, list[tuple[str, str, int | None]]]:
     """Mark each printed footnote marker in the prose, and render the notes.
 
     Returns `(marked, refs, notes)` — how many distinct notes were referenced at
     least once, how many references were marked in all, and the notes themselves
-    as `(n attribute, rendered text)` in printed order, for the caller to emit at
-    the foot.
+    as `(n attribute, rendered text, first line's index)` in printed order, for
+    the caller to emit at the foot. The index is what a ruling on a markerless
+    note is keyed by (`rulings.note_runovers`), through the line's ALTO `@ID`.
 
     **Nothing moves.** The note stays where the printer set it and the marker
     stays where the printer set *that*; what the rule adds is a `<ref>` over the
@@ -342,7 +344,7 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
     a question about the page and not about anchoring.
     """
     parts = _split_notes(rows, paren)
-    notes: list[tuple[str, str]] = []
+    notes: list[tuple[str, str, int | None]] = []
     edits: dict[int, list[tuple[int, int, str]]] = {}
     marked = refs = 0
     for marker, note_rows in parts:
@@ -357,11 +359,12 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
         elif marker and paren and (m := _PAREN_OPENER.match(text)) \
                 and NOTE_MARKERS[int(m.group(1))] == marker:
             text = text[m.end():].lstrip()
+        head = note_rows[0][0] if note_rows else None
         if not marker:
-            notes.append(("", text))
+            notes.append(("", text, head))
             continue
         n = NOTE_N[marker]
-        notes.append((n, text))
+        notes.append((n, text, head))
         sites = _marker_sites(body, marker)
         if sites:
             marked += 1
@@ -1770,8 +1773,14 @@ def build(ref: str, root: Path = Path("."),
         rep["notes"] = len(made)
         rep["notes_anchored"] = marked
         rep["noterefs"] = refs
-        for n, text in made:
-            if not n:
+        line_ids = {r["index"]: r.get("line_id") for r in recs}
+        runovers = rulings.note_runovers(root)
+        for n, text, head in made:
+            if not n and (ref, line_ids.get(head)) in runovers:
+                # Ruled foot-text running over from the previous page
+                # (`config/notes.md`): the question is answered, so not asked.
+                rep["notes_ruled"] = rep.get("notes_ruled", 0) + 1
+            elif not n:
                 body.append(
                     '      <!-- note (no marker): no marker at the head of this '
                     'note. Either the recognizer dropped it, or this is '

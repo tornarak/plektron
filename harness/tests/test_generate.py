@@ -402,6 +402,40 @@ def test_a_note_whose_marker_did_not_read_gets_no_n(tmp_path):
     assert "the recognizer dropped it" in doc
 
 
+def _ruled_runover(tmp_path: Path, line: str) -> None:
+    (tmp_path / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "config" / "notes.md").write_text(
+        "| ref | line | ruling | note |\n|---|---|---|---|\n"
+        f"| 1-021 | {line} | continues | |\n", encoding="utf-8")
+
+
+def test_a_note_ruled_a_runover_is_no_longer_asked_about(tmp_path):
+    """`config/notes.md` answers the question once, keyed by the note's first
+    line: the note keeps no `@n`, and the page stops asking."""
+    blocks = [("MainZone-P", lines_at(["Body text.¹"])),
+              ("MarginTextZone-Notes",
+               lines_at(["Jackson, II, p. 17.", "¹ A real one."], 245))]
+    stores(tmp_path, "1-021", blocks)
+    _ruled_runover(tmp_path, "l2_1")
+    doc, rep = gen.build("1-021", tmp_path)
+    assert '<note place="bottom">Jackson, II, p. 17.</note>' in doc
+    assert "the recognizer dropped it" not in doc
+    assert rep["notes_ruled"] == 1
+
+
+def test_a_runover_ruling_on_another_line_applies_to_nothing(tmp_path):
+    """The anchor decides whether a ruling applies. One naming a line that no
+    longer heads the markerless note answers nothing, and the question returns —
+    it cannot go stale in front of a reader."""
+    blocks = [("MainZone-P", lines_at(["Body text.¹"])),
+              ("MarginTextZone-Notes",
+               lines_at(["Jackson, II, p. 17.", "¹ A real one."], 245))]
+    stores(tmp_path, "1-021", blocks)
+    _ruled_runover(tmp_path, "l2_2")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert "the recognizer dropped it" in doc
+
+
 def test_a_quote_zone_becomes_a_quote(tmp_path):
     blocks = [("MainZone-Quote", lines_at(["Quoted matter."]))]
     doc, rep = page(tmp_path, "1-021", blocks)
