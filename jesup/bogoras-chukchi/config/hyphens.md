@@ -1,0 +1,105 @@
+# Line-end hyphens: the editor's rulings
+
+A hyphen at a line end the corpus cannot decide — it sets neither spelling away
+from a line end, or both. The scan cannot decide it either: the hyphen stands at
+the line end by definition. So the ruling is about the word, matched without
+regard to case, and holds wherever the word breaks — on a page, in a caption, at
+a page turn. Read by `harness/rulings.py`, after the refusal of any token
+carrying the Tier-1 notation and before the corpus counts.
+
+| token | ruling | note |
+|---|---|---|
+| fore-head | close | the book closes it 16 to 1 |
+| fore-stays | close | forestays is a word, and the book closes fore-head 16 to 1 |
+| sea-coast | close | the book closes it 17 to 1 |
+| дан-нымъ | close | Russian даннымъ, broken by syllable |
+| American-Eskimo | keep |  |
+| beacon-lamp | keep |  |
+| boat-crews | keep |  |
+| call-words | keep |  |
+| cross-section | keep |  |
+| deaf-mute | keep |  |
+| decoy-animal | keep |  |
+| dog-excrement | keep |  |
+| door-keepers | keep | the book hyphenates most such compounds |
+| double-scores | keep |  |
+| double-wooded | keep |  |
+| drop-net | keep |  |
+| elk-hide | keep |  |
+| entrance-room | keep |  |
+| ever-moving | keep |  |
+| family-connection | keep |  |
+| fire-board | keep | the book hyphenates it 19 to 1 |
+| fire-weed | keep | the book hyphenates most such compounds |
+| fishing-villages | keep |  |
+| fleet-footed | keep |  |
+| foot-racing | keep |  |
+| forest-owner | keep |  |
+| fox-spirit | keep |  |
+| Frozen-Carcass | keep |  |
+| fur-seal | keep |  |
+| Goose-Woman | keep |  |
+| ground-bones | keep |  |
+| half-putrid | keep |  |
+| house-mates | keep | the book hyphenates it 15 to 7 |
+| kettle-shaped | keep |  |
+| killer-whales | keep | the book hyphenates it 10 to 1 |
+| lamp-support | keep |  |
+| long-continued | keep |  |
+| long-lashed | keep |  |
+| louse-catcher | keep |  |
+| mammoth-tusks | keep |  |
+| many-branched | keep |  |
+| much-dreaded | keep |  |
+| net-catch | keep |  |
+| nimble-footed | keep |  |
+| non-commissioned | keep |  |
+| nose-plumage | keep |  |
+| oil-drippings | keep |  |
+| old-fashioned | keep |  |
+| paddle-blade | keep |  |
+| panic-stricken | keep |  |
+| pasture-ground | keep |  |
+| poplar-wood | keep |  |
+| powder-measure | keep |  |
+| powder-meat | keep |  |
+| reindeer-bone | keep |  |
+| reindeer-course | keep |  |
+| reindeer-fawn | keep |  |
+| reindeer-halters | keep |  |
+| reindeer-harness | keep |  |
+| Reindeer-Koryak | keep |  |
+| releasing-string | keep |  |
+| Russian-German | keep |  |
+| Seal-drags | keep |  |
+| seaweed-spirit | keep |  |
+| second-cousin | keep |  |
+| sheet-lead | keep |  |
+| Shooting-stars | keep |  |
+| skin-scrapers | keep |  |
+| slaughtering-purposes | keep |  |
+| smoke-drying | keep |  |
+| Snotty-Nosed | keep |  |
+| snowshoe-runners | keep |  |
+| spear-like | keep |  |
+| spring-time | keep | a tie, 3 to 3; kept as winter-time is, 14 to 1 |
+| square-shaped | keep |  |
+| stone-hammer | keep |  |
+| sweat-baths | keep |  |
+| The-quite-Black-One | keep |  |
+| thimble-guard | keep |  |
+| three-fourths | keep |  |
+| trade-acquaintances | keep |  |
+| trade-relations | keep |  |
+| tree-ladder | keep |  |
+| trinket-box | keep |  |
+| two-sided | keep |  |
+| verb-form | keep |  |
+| Walking-around-Woman | keep |  |
+| walrus-skins | keep |  |
+| were-geld | keep | the book never closes it |
+| widow-children | keep |  |
+| wife-companions | keep |  |
+| willow-bushes | keep |  |
+| wing-bone | keep |  |
+| winter-time | keep | the book hyphenates it 14 to 1 |

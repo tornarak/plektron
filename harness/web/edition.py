@@ -42,6 +42,7 @@ from .. import (
     lexicon,
     lookup,
     pictures,
+    rulings,
     speech,
     tei_html,
 )
@@ -1512,7 +1513,8 @@ _CUT_END = re.compile(r"(\S+)-\s*$")
 _CUT_START = re.compile(r"\S+")
 
 
-def _turn_word(open_p, first, ref: str, idx: dict, words=frozenset(), *, rules) -> bool:
+def _turn_word(open_p, first, ref: str, idx: dict, words=frozenset(), *, rules,
+               ruled: dict | None = None) -> bool:
     """Close or keep a word the page turn cut, by the line-end rule; True if done.
 
     **The same rule as a line end inside a page** (`resolve_break_hyphens`): the
@@ -1536,7 +1538,7 @@ def _turn_word(open_p, first, ref: str, idx: dict, words=frozenset(), *, rules) 
         return False
     stem, rest = lm.group(1), rm.group()
     whole, verdicts = resolve_break_hyphens(f"{stem}-{rest}", [len(stem)], ref, idx, words,
-                                            rules=rules)
+                                            rules=rules, ruled=ruled)
     if not verdicts:
         return False
     new = left[:lm.start()] + whole
@@ -1561,7 +1563,7 @@ def _halves(el) -> list | None:
 
 
 def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset(),
-                  rules=None) -> str:
+                  rules=None, ruled: dict | None = None) -> str:
     """The chapter's text as one HTML string, with the leaf breaks closed.
 
     **A paragraph the leaf break cut is one paragraph again.** Whether the next
@@ -1637,7 +1639,7 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
             # A word the turn cut is set whole first, so the mark lands after it
             # rather than between its halves; otherwise the turn is a space.
             cut = idx is not None and _turn_word(open_p, first, leaf["ref"], idx, words,
-                                                 rules=rules)
+                                                 rules=rules, ruled=ruled)
             marked = LH.fragment_fromstring(mark)
             marked.tail = ("" if cut else " ") + (first.text or "")
             open_p.append(marked)
@@ -1763,7 +1765,7 @@ def _chapter_page(request: Request, run: dict, root: Path):
     # Pooled first, so a block every leaf of a section carries is placed once.
     body, notices, supplements = _place_annotations(
         _chapter_body(leaves, stores.midline(root), stores.english(root),
-                      keying.rules(root)),
+                      keying.rules(root), rulings.hyphens(root)),
         _pooled(leaf["notices"] for leaf in text),
         _pooled(leaf["supplements"] for leaf in text),
         root, keep={run.get("toc_id")}, chapter=entry.get("chapter"))

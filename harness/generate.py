@@ -1019,8 +1019,9 @@ def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
     verdicts: list[dict] = []
     text_of = {}
     rules = keying.rules(root)
+    ruled = rulings.hyphens(root)
     for r, t, c in zip(recs, joined, cuts, strict=True):
-        t, vs = resolve_break_hyphens(t, c, ref, idx, words, rules=rules)
+        t, vs = resolve_break_hyphens(t, c, ref, idx, words, rules=rules, ruled=ruled)
         text_of[r["index"]] = t
         verdicts.extend(v | {"line": r["index"]} for v in vs)
     bands = _bands(ref, root)
@@ -1150,7 +1151,7 @@ def build(ref: str, root: Path = Path("."),
     # closing it, and a page reporting `0/0` has to be readable as "no word broke
     # here" rather than as "the rule did not run".
     for v in hyphens:
-        if v["verdict"] in ("joined", "lexicon"):
+        if v["verdict"] in ("joined", "lexicon", "ruled-closed"):
             rep["hyphens_closed"] += 1
         elif v["verdict"] == "open":
             rep["hyphens_open"] += 1

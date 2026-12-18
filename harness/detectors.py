@@ -638,7 +638,7 @@ def _closes_a_word(flat: str, rel: list[int], words) -> bool:
 
 def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
                           words: set[str] | frozenset[str] = frozenset(),
-                          *, rules: Rules
+                          *, rules: Rules, ruled: dict[str, bool] | None = None
                           ) -> tuple[str, list[dict]]:
     """Drop the compositor's hyphens the corpus itself can account for.
 
@@ -672,6 +672,12 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
     The `kept` verdict writes nothing — the hyphen was already there. It is
     reported because "the corpus says this hyphen is real" and "nobody looked"
     are different states, and a count is the difference.
+
+    **`ruled` is the editor's answer where the counts have none**
+    (`rulings.hyphens`, `config/hyphens.md`): `{folded token: close?}`, consulted
+    after the Tier-1 refusal and before the counts, giving `ruled-closed` or
+    `ruled-kept`. Every caller passes it — the page, the caption and the
+    page-turn join — so one word is decided one way wherever it breaks.
     """
     if not cuts:
         return text, []
@@ -685,6 +691,11 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
         flat = "".join(c for i, c in enumerate(tok) if i not in set(rel))
         if bears_inventory(tok, rules):
             verdict, joined, hyph = "tier1", 0, 0
+        elif ruled and (r := ruled.get(_fold(tok))) is not None:
+            # The editor's ruling, ahead of the counts: `config/hyphens.md`
+            # answers a word the corpus could not, so it outranks a rule that
+            # would otherwise ask. After the Tier-1 refusal, never before it.
+            verdict, joined, hyph = ("ruled-closed" if r else "ruled-kept"), 0, 0
         else:
             joined = _attested(idx, _fold(flat), ref)
             hyph = _attested(idx, _fold(tok), ref)
@@ -694,7 +705,7 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
                        else "open")
         verdicts.append({"token": tok, "resolved": flat, "verdict": verdict,
                          "joined": joined, "hyphenated": hyph})
-        if verdict in ("joined", "lexicon"):
+        if verdict in ("joined", "lexicon", "ruled-closed"):
             pieces.append(text[pos:m.start()])
             pieces.append(flat)
             pos = m.end()

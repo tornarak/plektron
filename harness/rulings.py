@@ -69,7 +69,7 @@ def hyphens(root: Path = Path(".")) -> dict[str, bool]:
         if "-" not in token or ruling not in HYPHEN_RULINGS:
             raise Malformed(f"{path.name}:{no}: {token!r} {ruling!r} — a hyphenated "
                             f"token and one of {', '.join(HYPHEN_RULINGS)}")
-        key = token.casefold()
+        key = token.lower()                        # as `detectors._fold` keys it
         if key in out:
             raise Malformed(f"{path.name}:{no}: {token!r} is ruled twice")
         out[key] = ruling == "close"

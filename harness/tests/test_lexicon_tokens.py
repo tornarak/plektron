@@ -828,3 +828,25 @@ def test_a_tier1_form_is_refused_before_any_count_is_consulted(tmp_path):
     assert vs[0]["verdict"] == "tier1"
     assert (vs[0]["joined"], vs[0]["hyphenated"]) == (0, 0), \
         "refused, not outvoted — no count was read"
+
+
+def test_a_ruling_answers_what_the_counts_left_open(tmp_path):
+    """`config/hyphens.md` settles a word once: the tie and the silence above
+    are ruled, matched without regard to case or edge punctuation."""
+    tie = {"spring-time": (6, frozenset({"1-002", "1-003"})),
+           "springtime": (6, frozenset({"1-004", "1-005"}))}
+    text, vs = resolve_break_hyphens("in Spring-time, here", [9], "1-001", tie,
+                                     rules=R, ruled={"spring-time": False})
+    assert text == "in Spring-time, here" and vs[0]["verdict"] == "ruled-kept"
+    text, vs = resolve_break_hyphens("a fore-stays", [6], "1-001", {},
+                                     rules=R, ruled={"fore-stays": True})
+    assert text == "a forestays" and vs[0]["verdict"] == "ruled-closed"
+
+
+def test_a_ruling_does_not_reach_past_the_tier1_refusal(tmp_path):
+    """The editor may rule an English word; a Tier-1 form is refused before the
+    ruling is read, as before the counts."""
+    form = nfd("(Tor-waˊwaq)")
+    text, vs = resolve_break_hyphens(form, [4], "1-001", {}, rules=R,
+                                     ruled={"tor-waˊwaq": True})
+    assert text == form and vs[0]["verdict"] == "tier1"

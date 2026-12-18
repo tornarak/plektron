@@ -1910,8 +1910,10 @@ def caption_as_set(text: str, ref: str, root: Path = Path(".")) -> str:
     key = str(Path(root).resolve())
     if key not in _CAPTION_WORDS:
         _CAPTION_WORDS[key] = _lexicon(root)
+    from .rulings import hyphens
     return resolve_break_hyphens("".join(pieces), cuts, ref, midline_forms(root),
-                                 _CAPTION_WORDS[key], rules=keying.rules(root))[0]
+                                 _CAPTION_WORDS[key], rules=keying.rules(root),
+                                 ruled=hyphens(root))[0]
 
 
 def paired(ref: str, root: Path = Path("."),
