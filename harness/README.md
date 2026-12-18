@@ -380,8 +380,10 @@ reviewed corpus as unstamped — a regression dressed as caution.
 `edition/entities/<class>/<slug>.md` on the caption store's old pattern (heading-sliced, NFD on
 read, absence is `{}`); an identity is `class:slug` and lives twice, as the
 directory and in the heading, so `check` can compare them — a file's role must not
-live only in its directory name. `auto_forms` is the whole bar for a machine link:
-one claimant, not `auto: no`, ratified. **`match` is called by three modules** —
+live only in its directory name. `auto_forms` is the whole bar for a machine link
+to an entry: one claimant, not `auto: no`, ratified; a form two or more ratified
+entries claim links instead to its derived `disambig:` card (`disambiguations`,
+`link_owner`). **`match` is called by three modules** —
 `generate` links with it, `context` reports with it, `validate` re-derives `#mz`
 against it — because three implementations of one rule would be three witnesses
 that are one. **`rule_links` is the same argument one step on**, for the

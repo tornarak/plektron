@@ -191,6 +191,57 @@ def test_a_ruled_link_fails_when_the_form_becomes_ambiguous(tmp_path):
                                    'resp="#mz">Markova</rs></p>'))
 
 
+# ------------------------------------------------------------ disambiguation
+
+def _two_markovas(root: Path, status: str = "ratified") -> None:
+    seeded(root)
+    entry(root, "water:markova", status=status, aliases=[("Markova", False)])
+
+
+def test_a_ruled_disambiguation_the_store_supports_passes(tmp_path):
+    _two_markovas(tmp_path)
+    assert not gate(tmp_path, body='<p><rs ref="disambig:markova" '
+                                   'resp="#mz">Markova</rs></p>')
+
+
+def test_a_disambiguation_resolves_to_nothing_once_the_collision_is_gone(
+        tmp_path):
+    """Derived, so it exists exactly while two entities claim the form: curation
+    that leaves one claimant turns every card link into a pointer to nothing."""
+    seeded(tmp_path)
+    assert any("resolves to nothing" in e for e in
+               gate(tmp_path, body='<p><rs ref="disambig:markova" '
+                                   'resp="#mz">Markova</rs></p>'))
+
+
+def test_a_ruled_disambiguation_needs_every_claimant_ratified(tmp_path):
+    _two_markovas(tmp_path, status="proposed")
+    assert any("not every claimant" in e for e in
+               gate(tmp_path, body='<p><rs ref="disambig:markova" '
+                                   'resp="#mz">Markova</rs></p>'))
+
+
+def test_a_ruled_disambiguation_is_once_a_page(tmp_path):
+    _two_markovas(tmp_path)
+    body = ('<p><rs ref="disambig:markova" resp="#mz">Markova</rs> and '
+            '<rs ref="disambig:markova" resp="#mz">Markova</rs></p>')
+    assert any("once a page" in e for e in gate(tmp_path, body=body))
+
+
+def test_a_ruled_disambiguation_must_be_on_a_contested_spelling(tmp_path):
+    _two_markovas(tmp_path)
+    assert any("not one of the contested spellings" in e for e in
+               gate(tmp_path, body='<p><rs ref="disambig:markova" '
+                                   'resp="#mz">Anadyr</rs></p>'))
+
+
+def test_a_disambiguation_is_never_a_name(tmp_path):
+    _two_markovas(tmp_path)
+    assert any("never a proper noun" in e for e in
+               gate(tmp_path, body='<p><name ref="disambig:markova" '
+                                   'resp="#llm">Markova</name></p>'))
+
+
 def test_a_ruled_link_fails_when_the_form_is_only_a_suggestion(tmp_path):
     seeded(tmp_path, auto=False)
     assert any("needs a reader, not a rule" in e for e in

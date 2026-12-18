@@ -407,7 +407,9 @@
       One prefixDef per class, and the set is closed the way the ranks are:
       harness/entities.py's ENTITY_CLASSES is this list, and `harness tei header`
       fails if the two drift. The replacement is the file on disk, so a reference
-      resolves to a readable record and not to an abstraction.
+      resolves to a readable record and not to an abstraction — for every class
+      but disambig, which is derived from the other classes' alias tables (a form
+      two or more entities claim) and has no file: its record is the claims.
 
       Four classes have no counterpart in the <name @type> vocabulary — language,
       taxon, institution, source. That asymmetry is the reason rs exists here: a
@@ -428,6 +430,7 @@
       <prefixDef ident="taxon" matchPattern="(.+)" replacementPattern="edition/entities/taxon/$1.md"/>
       <prefixDef ident="institution" matchPattern="(.+)" replacementPattern="edition/entities/institution/$1.md"/>
       <prefixDef ident="source" matchPattern="(.+)" replacementPattern="edition/entities/source/$1.md"/>
+      <prefixDef ident="disambig" matchPattern="(.+)" replacementPattern="edition/entities/disambig/$1.md"/>
     </listPrefixDef>
     <projectDesc>
       <p>A proof of concept for an open ethnographic-atlas effort: web and epub

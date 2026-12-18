@@ -1,0 +1,21 @@
+{# A form two or more entries claim, as a card of its own: the link a rule writes
+   where only the sentence could say which entry is meant (`entities.disambiguations`).
+   Derived from the alias tables on every render, so there is nothing here an
+   editor wrote and nothing that can drift from the entries it lists. Rendered
+   alone into the stack or wrapped in `card.html`, like `_entity.html`. #}
+{% if not held %}
+<p>No two entries claim <code>{{ ident }}</code>.</p>
+{% else %}
+{% set h = card_h | default('h4') %}
+<{{ h }}>{{ title }}</{{ h }}>
+{% if not static %}<div class='meta'><code>{{ ident }}</code></div>{% endif %}
+<p class='dim'>The book uses this name for {{ members | length }} different entries; the
+sentence decides which.</p>
+<ul class='disambig'>
+{% for m in members %}
+<li><a class='ent' data-ref='{{ m.id }}' href='{{ base }}/{{ addr.entity(m.id) }}'>{{ m.canonical }}</a>
+  <span class='dim'>{{ m.cls }}</span>
+  {%- if m.gloss %}<div class='gloss'>{{ m.gloss | safe }}</div>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}

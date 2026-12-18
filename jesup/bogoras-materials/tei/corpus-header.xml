@@ -161,6 +161,7 @@
       <prefixDef ident="taxon" matchPattern="(.+)" replacementPattern="edition/entities/taxon/$1.md"/>
       <prefixDef ident="institution" matchPattern="(.+)" replacementPattern="edition/entities/institution/$1.md"/>
       <prefixDef ident="source" matchPattern="(.+)" replacementPattern="edition/entities/source/$1.md"/>
+      <prefixDef ident="disambig" matchPattern="(.+)" replacementPattern="edition/entities/disambig/$1.md"/>
     </listPrefixDef>
     <editorialDecl>
       <normalization method="markup">

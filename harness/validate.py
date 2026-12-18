@@ -24,11 +24,14 @@ from lxml import etree
 from . import apparatus, citations, figrefs, keying
 from .detectors import unlicensed_marks
 from .entities import (
+    DISAMBIG,
     ENTDIR,
     ENTITY_CLASSES,
     GEO_CLASSES,
     alias_index,
     auto_forms,
+    disambig_id,
+    disambiguations,
     ent_dir,
     load,
     split_id,
@@ -1066,6 +1069,7 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
         if store is None else store
     idx = alias_index(store)
     autos = auto_forms(idx)
+    dis = disambiguations(idx)
     # The printed resolution table, for the names the alias table cannot resolve
     # alone: `Nelson` is a man and a book, and a locator after it says which.
     sigla = apparatus.sigla(
@@ -1108,6 +1112,9 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
         if ref is None:
             continue
         refs += 1
+        if ref.startswith(f"{DISAMBIG}:"):
+            ruled += _disambig_ref(el, local, ref, span, dis, spent, r)
+            continue
         rec = store.get(ref)
         if rec is None:
             try:
@@ -1203,7 +1210,9 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                 elif len(claims) > 1:
                     why = (f"{form!r} is now claimed by "
                            f"{' and '.join(sorted(c['id'] for c in claims))}, so "
-                           f"it is ambiguous and no rule may resolve it")
+                           f"it is ambiguous and no rule may resolve it to one "
+                           f"of them — the rule's link is now "
+                           f"{disambig_id(form)}")
                 elif not claims[0]["auto"]:
                     why = f"{form!r} is `auto: no` — it needs a reader, not a rule"
                 elif claims[0]["scope"] == "first" and form in spent:
@@ -1225,6 +1234,64 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                     f"with the rule is the stale stamp {RULED} exists to prevent")
 
     return store, names, untyped, refs, ruled
+
+
+def _disambig_ref(el, local: str, ref: str, span: str, dis: dict,
+                  spent: dict[str, str], r: Report) -> int:
+    """Check one `disambig:` reference; 1 if it is a rule's (`#mz`), else 0.
+
+    **It resolves against the claims, not a file**, since a disambiguation is
+    derived (`entities.disambiguations`): `disambig:eskimo` exists exactly while
+    two entities claim *Eskimo*, and stops existing the moment curation leaves
+    one. A reference to it then resolves to nothing, which is the failure wanted.
+
+    **A rule's link is re-derived on the same terms as any other `#mz` link**:
+    the span is still one of the contested spellings, every claimant is still
+    ratified, and the page links this card once. A collator may write one at
+    `#llm` (a reader declining to choose is a reading too); then only resolution
+    is checked.
+    """
+    held = dis.get(ref)
+    if held is None:
+        r.errors.append(
+            f"<{local} ref={ref!r}> resolves to nothing — no two entities claim "
+            f"that form any more, so there is nothing to disambiguate. Link the "
+            f"one entity the store now resolves it to, or re-run `harness tei "
+            f"generate` for this page")
+        return 0
+    if local == "name":
+        r.errors.append(
+            f"<name ref={ref!r}> — a disambiguation is 'one of "
+            f"{', '.join(held['ids'])}', never a proper noun of one category. "
+            f"Use <rs>")
+    resp = el.get("resp")
+    if resp is not None and resp not in RESP_RANKS:
+        r.errors.append(f"<{local} ref={ref!r}> carries resp={resp!r}, which "
+                        f"is not a declared rank")
+        return 0
+    if resp != RULED:
+        return 0
+    form = " ".join(span.split())
+    why = ""
+    if form.casefold() not in {f.casefold() for f in held["forms"]}:
+        why = (f"{form!r} is not one of the contested spellings "
+               f"({', '.join(held['forms'])}) — the text was edited after the "
+               f"link was made")
+    elif not held["ratified"]:
+        why = (f"not every claimant of {held['forms'][0]!r} is ratified "
+               f"({', '.join(held['ids'])}), and a rule may only apply audited "
+               f"entries")
+    elif ref in spent:
+        why = (f"this page already links {ref}; a disambiguation is linked "
+               f"once a page, on the first occurrence")
+    else:
+        spent[ref] = ref
+    if why:
+        r.errors.append(
+            f"<{local} ref={ref!r} resp=\"{RULED}\"> no longer derives: {why}. "
+            f"Re-run `harness tei generate` for this page, or judge the span "
+            f"yourself and set resp=\"{PROPOSED}\"")
+    return 1
 
 
 def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:

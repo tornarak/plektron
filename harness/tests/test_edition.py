@@ -19,7 +19,7 @@ from markupsafe import escape
 from test_entities import entry
 
 from harness import addresses, edition_ui, entities, langs, speech, tei_html
-from harness.entities import ENTITY_CLASSES
+from harness.entities import DISAMBIG, ENTITY_CLASSES
 
 
 def lex(form: str) -> str:
@@ -1671,6 +1671,11 @@ def test_the_encyclopedia_is_a_tree_over_the_whole_class_vocabulary(server):
     base, _ = server
     body = get(base + "/entities")
     for cls in ENTITY_CLASSES:
+        if cls == DISAMBIG:
+            # Derived from the others' claims: it holds no entry, and a row
+            # reading "(0)" would say the class was empty rather than unfiled.
+            assert f">{cls}</code>" not in body
+            continue
         assert f">{cls}</code>" in body, cls
     # The one populated class says how many; the empty ones say nothing is there.
     assert "(1)" in body and "(0)" in body
@@ -2258,3 +2263,35 @@ def test_the_column_does_not_wake_for_a_map_coming_back():
     src = (JS / "edition.js").read_text(encoding="utf-8")
     assert "window.MAP?.restored" in src
     assert "restored = paint()" in (JS / "map.js").read_text(encoding="utf-8")
+
+
+def test_a_disambiguation_card_lists_the_claimants(tmp_path):
+    """Derived from the claims on every render: both entries, each with the
+    opening of its gloss to choose by, and links on to their own cards."""
+    entry(tmp_path, "people:eskimo", canonical="Eskimo",
+          aliases=[("Eskimo", True)], gloss="The umbrella term.\n\nMore.")
+    entry(tmp_path, "people:yupik", canonical="Yupik",
+          aliases=[("Eskimo", False)], gloss="The Asiatic Eskimo.")
+    from starlette.testclient import TestClient
+
+    from harness.web import Sessions, create_app
+
+    c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="edition"))
+    bare = c.get("/edition/partial/entity/disambig/eskimo").text
+    assert "people:eskimo" in bare and "people:yupik" in bare
+    assert "The umbrella term." in bare and "More." not in bare
+    whole = c.get("/edition/entity/disambig/eskimo").text
+    assert "<main" in whole and "Yupik" in whole
+    # Not a class anyone files under, so no class page either.
+    assert c.get("/edition/entity/disambig").status_code == 404
+
+
+def test_a_disambiguation_nobody_contests_says_so(tmp_path):
+    entry(tmp_path, "people:eskimo", aliases=[("Eskimo", True)])
+    from starlette.testclient import TestClient
+
+    from harness.web import Sessions, create_app
+
+    c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="edition"))
+    assert "No two entries claim" in c.get(
+        "/edition/partial/entity/disambig/eskimo").text

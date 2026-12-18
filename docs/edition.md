@@ -560,10 +560,42 @@ are mechanical:
 3. **The entity is ratified.** A link resting on an unaudited entry would let
    the store's unread half into committed TEI.
 
-Everything failing any of the three is still surfaced — as an `<!-- entity
+Everything failing the second or third is still surfaced — as an `<!-- entity
 candidate -->` comment in the generated page and a row in `tei context` — because
 a suggestion a reader disposes of is the point. What is refused is the *silent*
-link.
+link. **Failing the first is not a question any more: it is a link to the form's
+disambiguation**, below.
+
+### A contested form links to its disambiguation
+
+Two claims make a form ambiguous by construction, and one statement is still true of
+it whichever the sentence means: *one of these*. `entities.disambiguations` makes
+that a referent — `disambig:eskimo`, a card listing every entry claiming the form,
+each with the opening of its gloss — and the rule links it, **once a page**, at
+`#mz`, re-derived by `validate` like any other rule link: the span is still one of
+the contested spellings, every claimant is still ratified, and the page links that
+card once. A collision with a `proposed` claimant stays a candidate, on condition
+three's reason.
+
+**It was a question asked per page about the store.** As a candidate, the collision
+put the same choice in front of a collator up to 191 times (`Eskimo`), each answered
+separately, each answer a link somebody would later want to correct; measured
+2026-12-17 the generator asked 513 such questions over 37 forms. Linked to the
+card, it asks 3 — the one collision with an unaudited claimant.
+
+**Derived, never authored**, so it cannot drift from the claims: the class is in
+`ENTITY_CLASSES` so that `disambig:…` parses as an identity, and `entity check`
+refuses a file under `disambig/`. Its limit is the alias table's. **A sense the
+store has not minted is a sense the card leaves out** — bare *Anadyr* was claimed
+by the river alone, while the book uses it for a district, a bay, an estuary, a spit
+and (as *Anadyrsk*) a fortress — so a contested form is curated against its
+concordance, not its alias note (`/curate-entities`).
+
+**A citation still comes first.** `Boas, p. 569` resolves to the work
+(`citations.py`) and does not spend the card's link; the bare `Boas` after it gets
+the card. **`relink` does not write disambiguations**: it has no citation rule, so
+on a collated page it could not tell the cited surname from the bare one, and it
+links single licensed claims only.
 
 ### The compositor's hyphen is not the word's, and the position says which
 

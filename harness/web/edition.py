@@ -53,7 +53,14 @@ from .. import annotations as annots
 from .. import edition_ui as ui
 from .. import figures as F
 from ..detectors import resolve_break_hyphens
-from ..entities import ENTITY_CLASSES, UNWRITTEN, alias_index, split_id
+from ..entities import (
+    DISAMBIG,
+    ENTITY_CLASSES,
+    UNWRITTEN,
+    alias_index,
+    disambiguations,
+    split_id,
+)
 from ..refs import parse_ref
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from . import Editor, mapshots, register, stores, templates
@@ -2272,6 +2279,8 @@ def entity(request: Request, cls: str, slug: str):
     """
     root = _root(request)
     ident = _ident(f"{cls}:{slug}")
+    if cls == DISAMBIG:
+        return _disambig_card(request, ident, root)
     ctx = _entity_ctx(ident, _leaves(request), root, _base(request),
                       _assets(request)) | {"static": _static(request)}
     if _partial(request):
@@ -2319,6 +2328,37 @@ def entity(request: Request, cls: str, slug: str):
             **ctx,
         ),
     )
+
+
+def _disambig_card(request: Request, ident: str, root: Path):
+    """A contested form's card: the entries claiming it, each with its gloss's
+    opening paragraph — enough to choose by, which is all this card is for.
+
+    **No mentions, no map, no Contents tab.** Each member's own card has those,
+    one click on, and are where they mean something: a page list of every
+    *Anadyr* would be the river's, the district's and the bay's run together.
+    """
+    base = _base(request)
+    store = stores.load(root)
+    held = disambiguations(alias_index(store)).get(ident)
+    members = []
+    for i in held["ids"] if held else []:
+        rec = store[i]
+        first = rec["gloss"].strip().split("\n\n")[0]
+        members.append({
+            "id": i, "canonical": rec["canonical"], "cls": rec["class"],
+            "gloss": ("" if rec["gloss"] == UNWRITTEN else
+                      ui.gloss_html(first, store, base, layout.stem(root)))})
+    title = held["forms"][0] if held else ident
+    ctx = {"held": held, "ident": ident, "title": title, "members": members,
+           "base": base, "static": _static(request)}
+    if _partial(request):
+        return templates.TemplateResponse(request, "edition/_disambig.html", ctx)
+    return templates.TemplateResponse(
+        request, "edition/card.html",
+        _ctx(request, partial="edition/_disambig.html", card_title=title,
+             meta={"title": f"{title} — {stores.work(root)['title']}"},
+             **ctx))
 
 
 def _place_annotations(html: str, notices: list[dict], supplements: list[dict],
@@ -2875,7 +2915,7 @@ def entity_index(request: Request):
 def entity_class_index(request: Request, cls: str):
     """One class of the encyclopedia: the same tree, that class alone. It is what
     a reader trims `entity/person/bogoras` to, so it is a page and not a 404."""
-    if cls not in ENTITY_CLASSES:
+    if cls not in ENTITY_CLASSES or cls == DISAMBIG:
         raise HTTPException(404, f"no entity class {cls!r}")
     return _encyclopedia(request, cls)
 
@@ -2925,6 +2965,8 @@ def _encyclopedia(request: Request, only: str | None = None):
 
     groups = []
     for cls in ENTITY_CLASSES if only is None else (only,):
+        if cls == DISAMBIG:
+            continue   # derived from the others' claims; no entry to list
         here = [r["id"] for r in store.values() if r["class"] == cls]
         # A parent in another class does not nest, so it is a top-level row of
         # its own class rather than one this page silently drops.

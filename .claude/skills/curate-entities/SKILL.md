@@ -73,16 +73,22 @@ how much the entity matters. Decide in this order:
 |---|---|---|
 | `yes` | the corpus uses the form for this entity and nothing else. **Every hapax legomenon and every binomial is `yes`** | `Gulo gulo`, `Uweˊlen`, `carrion-flies` |
 | `once` | a generic, oft-set term with one referent in the store; links the first occurrence per page and leaves the rest bare | *reindeer*, *fungus*, *seaweed*, *moss* |
-| `no` | **genuine ambiguity only**: the form names two entities and only the sentence decides. It costs a `<!-- entity candidate -->` a collator must dispose of on every page; spend it where no rule can decide, never as a default | *black bear* on `taxon:ursus`; a bare surname a `person:` and a `source:` both claim |
+| `no` | **genuine doubt only**: the form names this entity in some sentences and nothing the store holds in others. It costs a `<!-- entity candidate -->` a collator must dispose of on every page; spend it where no rule can decide, never as a default — and where the other sense is a thing the book names, mint it instead (below) | *black bear* on `taxon:ursus` |
 
 **Prefer the parent to a conflict.** Where a hierarchy exists — `part-of:` in `taxon:`,
 `within:` in geography — a form that covers several entries goes on the *parent* as
 `yes` or `once`, and the parent's gloss names the children and the distinction.
 *reindeer-fly* names either of chukchi-1-108's two flies and the page does not say which: it
-sits on `taxon:diptera`, whence both are one click away. Do not alias it to both species
-and kick the can to the collator — two claimants is `entity check`'s error, not a way to
-defer. Where there is no common parent (`person:maydell` / `source:maydell`), `no` is
-the honest mode, and `docs/edition.md` §"The siglum is a name" rules that case.
+sits on `taxon:diptera`, whence both are one click away. Do not alias it to both species:
+a form two entries claim links to its **disambiguation** (`disambig:reindeer-fly`), a
+card listing the claimants, and where a parent already says "one of these" the card
+says it worse. **Where there is no common parent, two claims are the right shape** —
+`person:maydell` and `source:maydell-1893`, `river:anadyr` and the district — and the
+mode on each row then matters less than that every sense is minted: the card lists
+exactly the entries claiming the form, so **a sense with no entry is a sense the card
+leaves out**. Read the form's concordance (`harness ocr grep`), not its alias note, to
+find them all. A citation still resolves a surname to the work (`docs/edition.md`
+§"The siglum is a name").
 
 **The form is what the page sets**, NFD, never a lexicon handle key; `lang` is the
 shortest BCP-47 code or blank for unstated, and a guess is worse than a blank

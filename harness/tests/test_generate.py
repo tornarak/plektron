@@ -1234,29 +1234,64 @@ def test_a_cited_name_is_linked_to_the_work(tmp_path):
     assert "entity candidate" not in doc          # the question is answered
 
 
-def test_the_same_name_without_a_locator_stays_a_question(tmp_path):
-    """`Nelson. Fig. 22, b, shows a sled` is the man, and the store's two claims
-    on the form stand unresolved — which is the honest state, and the comment
-    says both."""
+def test_the_same_name_without_a_locator_links_the_disambiguation(tmp_path):
+    """`Nelson. Fig. 22, b, shows a sled` is the man, and nothing mechanical says
+    so — but "one of the store's Nelsons" is true whichever it is, so the rule
+    links that and asks nobody anything."""
     _authorities(tmp_path)
     _both_nelsons(tmp_path)
     blocks = [("MainZone-P", lines_at(["as Nelson found. The sled is short."]))]
-    doc, _ = page(tmp_path, "1-021", blocks)
-    assert "<rs" not in doc
-    assert "person:nelson or source:nelson-1899" in doc
+    doc, rep = page(tmp_path, "1-021", blocks)
+    assert '<rs ref="disambig:nelson" resp="#mz">Nelson</rs>' in doc
+    assert "entity candidate" not in doc
+    assert rep["links"] == 1
 
 
-def test_a_citation_the_store_cannot_resolve_stays_a_question(tmp_path):
+def test_a_citation_the_store_cannot_resolve_gets_the_card_not_the_work(tmp_path):
     """The entry has to *be* the work. Without `authority:` nothing joins the
-    printed siglum to an entry, and the rule declines rather than picking the
-    only `source:` in sight."""
+    printed siglum to an entry, and the rule declines to pick the only `source:`
+    in sight — falling back to the card, which picks nothing."""
     _authorities(tmp_path)
     entry(tmp_path, "person:nelson", aliases=[("Nelson", False)])
     entry(tmp_path, "source:nelson-1899", aliases=[("Nelson", False)])
     blocks = [("MainZone-P", lines_at(["Compare Nelson, pp. 27, 28."]))]
     doc, _ = page(tmp_path, "1-021", blocks)
-    assert "<rs" not in doc
-    assert "entity candidate" in doc
+    assert 'ref="source:nelson-1899"' not in doc
+    assert '<rs ref="disambig:nelson" resp="#mz">Nelson</rs>' in doc
+
+
+def test_a_citation_does_not_spend_the_cards_one_link(tmp_path):
+    """The cited occurrence links the work; the bare one after it still gets the
+    card, since the page's one disambiguation link was never used."""
+    _authorities(tmp_path)
+    _both_nelsons(tmp_path)
+    blocks = [("MainZone-P", lines_at(
+        ["Compare Nelson, pp. 27, 28. As Nelson found, the sled is short."]))]
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert '<rs ref="source:nelson-1899" resp="#mz">Nelson</rs>, pp. 27' in doc
+    assert '<rs ref="disambig:nelson" resp="#mz">Nelson</rs> found' in doc
+
+
+def test_a_disambiguation_is_linked_once_a_page(tmp_path):
+    entry(tmp_path, "people:eskimo", aliases=[("Eskimo", True)])
+    entry(tmp_path, "people:yupik", aliases=[("Eskimo", False)])
+    blocks = [("MainZone-P", lines_at(["The Eskimo trade.", "An Eskimo boat."])),
+              ("MainZone-P", lines_at(["Eskimo again."]))]
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert doc.count('ref="disambig:eskimo"') == 1
+    assert "entity candidate" not in doc
+
+
+def test_a_collision_with_a_proposed_claimant_stays_a_question(tmp_path):
+    """A card resting on a claim nobody audited is the store's unread half on a
+    page — refused for several claimants exactly as for one."""
+    entry(tmp_path, "people:mongoloids", aliases=[("Mongolian", False)])
+    entry(tmp_path, "people:mongols", status="proposed",
+          aliases=[("Mongolian", False)])
+    blocks = [("MainZone-P", lines_at(["A Mongolian type."]))]
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert "disambig:" not in doc
+    assert "people:mongoloids or people:mongols" in doc
 
 
 def test_the_rule_chooses_among_the_stores_claims_and_never_adds_one(tmp_path):
