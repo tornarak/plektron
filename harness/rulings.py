@@ -47,6 +47,7 @@ human ratifies it, and the rank the TEI carries follows it. `lang` is one of:
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from pathlib import Path
 
@@ -269,16 +270,77 @@ Wins over the form's row and over an entity alias's language.
 """
 
 
+#: A quoted basis in a note: straight double quotes.
+_QUOTE = re.compile(r'"([^"]+)"')
+#: Where a reader elides inside a quote; each piece must be the book's.
+_ELLIPSIS = re.compile(r"\s*(?:\.\.\.|…)\s*")
+
+
+def _book_text(root: Path) -> tuple[str, str]:
+    """`gt/ocr/`, every page, as one string twice: lines joined by a space, and
+    with a line-end hyphen closed — so a quote is found whichever way the reader
+    rejoined a broken word. Whitespace collapsed, NFD, casefolded: a reader who
+    starts a quote mid-sentence lowercases its first word, and that is not a
+    misquotation."""
+    from .layout import stem_for
+    from .lines import page_lines
+    from .paths import all_refs
+    spaced, closed = [], []
+    for ref in all_refs(root, "gt/ocr"):
+        alto = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+        lines = [r.get("text") or "" for r in page_lines(alto, root, ref=ref)]
+        spaced.append(" ".join(lines))
+        closed.append(re.sub(r"-\s+(?=\S)", "", " ".join(lines)))
+    return _norm(" ".join(spaced)), _norm(" ".join(closed))
+
+
+def _norm(s: str) -> str:
+    return " ".join(unicodedata.normalize("NFD", s).casefold().split())
+
+
+def quotes(note: str) -> list[str]:
+    """The straight-quoted spans of a note, normalized as the book text is."""
+    return [_norm(q) for q in _QUOTE.findall(note)]
+
+
+def unquoted(note: str, form: str, book: tuple[str, str]) -> bool:
+    """True when the note quotes nothing the book prints: no straight-quoted span
+    whose every piece (between ellipses) stands in `gt/ocr/`, of three words or
+    more — or two, where the span holds the form itself, `"(Eskimo, Iqaˊluwhak)"`.
+
+    **It raises a floor and proves nothing.** A note that must quote a sentence
+    cannot be written without one in hand, which is what the first wave lacked:
+    five readers of seven wrote every row by script, `ckt` and one stock note for
+    fifty forms. But a common phrase pasted into every row would pass, so the
+    merge also counts how many rows share each quote, for the coordinator."""
+    f = _norm(form)
+    for q in _QUOTE.findall(note):
+        pieces = [_norm(p) for p in _ELLIPSIS.split(q) if p.strip()]
+        words = sum(len(p.split()) for p in pieces)
+        if (words >= 3 or (words >= 2 and any(f in p for p in pieces))) and all(
+                p in book[0] or p in book[1] for p in pieces):
+            return False
+    return True
+
+
 def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) -> dict:
     """A reader's batch files into the store, at `proposed` and nothing higher.
 
     A batch is the two tables of the store's own shape, one reader's, in its own
     file — so readers working in parallel never write one file, and what a reader
     proposed can be read whole before it is merged. **Refused whole, not row by
-    row**: a malformed row, a `ratified` row (a reader cannot ratify), or a form
-    the store or another batch already rules, and nothing is written.
+    row**: a malformed row, a `ratified` row (a reader cannot ratify), a form
+    the store or another batch already rules, or **a note that quotes nothing the
+    book prints** (`unquoted`), and nothing is written.
+
+    The last was measured, not supposed. In the first wave five readers of seven
+    wrote every row by script — `ckt` and one stock note for fifty forms — and
+    then reported rulings the file did not hold: `yaraˊwučɪn` `kpy`, `rôle`
+    `none`, `ūˊlaq` `ypk`, all `ckt` on disk. A note that must quote the sentence
+    that decided its row cannot be written without that sentence in hand.
     """
     from .atomic import write_atomic
+    book = _book_text(root)
     have_f, have_o = languages(root), language_overrides(root)
     new_f: dict[str, tuple[str, str, str]] = {}
     new_o: dict[tuple[str, str, str], tuple[str, str, str]] = {}
@@ -310,6 +372,11 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                 if status != "proposed":
                     errors.append(f"{p.name}: {form!r} arrives {status!r} — a batch "
                                   "proposes; only a human ratifies")
+                elif unquoted(note, form, book):
+                    errors.append(f"{p.name}: {form!r}: the note quotes nothing the "
+                                  "book prints — put the words that decided it, three "
+                                  "or more, in straight double quotes as the page "
+                                  "sets them")
                 elif width == 4 and (form in have_f or form in new_f):
                     errors.append(f"{p.name}: {form!r} is already ruled")
                 elif width == 4:
@@ -332,5 +399,15 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
             path = d / name
             old = path.read_text(encoding="utf-8") if path.exists() else head
             write_atomic(path, old.rstrip("\n") + "\n" + "\n".join(rows) + "\n")
+    # A quote carried by many rows is either a list's heading, which is right, or
+    # a stock phrase pasted down a file, which is the failure the gate cannot see.
+    # Counted, for the coordinator to tell which.
+    seen: dict[str, int] = {}
+    for _lang, _st, note in [*new_f.values(), *new_o.values()]:
+        for q in set(quotes(note)):
+            seen[q] = seen.get(q, 0) + 1
+    shared = [{"quote": q, "rows": n} for q, n in
+              sorted(seen.items(), key=lambda kv: -kv[1]) if n > 3]
     return {"forms": len(new_f), "overrides": len(new_o), "errors": errors,
+            "shared_quotes": shared,
             "committed": bool(commit and not errors and (new_f or new_o))}

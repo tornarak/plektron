@@ -93,10 +93,17 @@ line does not decide it.
     | chukchi-P-NNN | mz_P-NNN_lN | (the form) | kpy | proposed | "the Koryak call it" |
 
 - **The form exactly as `pending` printed it**, every mark kept. Never retype one
-  from memory or from the scan; copy it.
-- **`note` is the basis in a few words**, quoted from the line where you can. If the
-  line prints a gloss straight after the form, add `gloss: “…”` verbatim. Never
-  supply a gloss the line does not print.
+  from memory or from the scan; copy it. A script may copy the forms — **and
+  nothing else**: no script, loop or template may set a `lang` or write a `note`.
+  Each row is decided, and written, one form at a time.
+- **`note` quotes the words that decided the row**, in straight double quotes, as
+  the page sets them: three words or more, or two holding the form itself. A list's
+  heading, the sentence naming the language, the line placing the passage — whatever
+  decided it, quoted. `…` may elide inside a quote. **`lexicon propose` refuses a row
+  whose note quotes nothing the book prints**, and reports every quote more than
+  three rows share. A list's heading shared down its list is right; one phrase
+  pasted down a file is not. If the line prints a gloss straight after the form, add
+  `gloss: “…”` verbatim. Never supply a gloss the line does not print.
 - No `|` inside a cell.
 
 Then check it, and fix until it reports no errors:

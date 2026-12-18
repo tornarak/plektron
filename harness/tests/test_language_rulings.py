@@ -196,9 +196,19 @@ def test_pending_skips_a_ruled_form_and_an_alias_language(tmp_path):
     assert rulings.language_pending(tmp_path, ["1-021"]) == []
 
 
-def test_a_batch_merges_at_proposed(tmp_path):
-    b = _batch(tmp_path, ["| Uweˊlen | ckt | proposed | a Chukchee village |"],
-               ["| chukchi-1-021 | l1_1 | Keˊlet | ckt | proposed | |"])
+#: A note the stubbed book text below backs.
+QUOTED = '"They came to Uweˊlen"'
+
+
+@pytest.fixture
+def book(monkeypatch):
+    """The book a note must quote, stubbed: a tmp root has no `gt/ocr/`."""
+    monkeypatch.setattr(rulings, "_book_text", lambda root: BOOK)
+
+
+def test_a_batch_merges_at_proposed(tmp_path, book):
+    b = _batch(tmp_path, [f"| Uweˊlen | ckt | proposed | {QUOTED} |"],
+               [f"| chukchi-1-021 | l1_1 | Keˊlet | ckt | proposed | {QUOTED} |"])
     rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
     assert (rep["forms"], rep["overrides"], rep["errors"]) == (1, 1, [])
     assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}
@@ -206,19 +216,20 @@ def test_a_batch_merges_at_proposed(tmp_path):
 
 
 @pytest.mark.parametrize("row,why", [
-    ("| Uweˊlen | ckt | ratified | |", "only a human ratifies"),
-    ("| Uweˊlen | xx | proposed | |", "langs.py code"),
+    (f"| Uweˊlen | ckt | ratified | {QUOTED} |", "only a human ratifies"),
+    (f"| Uweˊlen | xx | proposed | {QUOTED} |", "langs.py code"),
+    ("| Uweˊlen | ckt | proposed | a Chukchee village |", "quotes nothing"),
 ])
-def test_a_bad_batch_is_refused_whole(tmp_path, row, why):
-    b = _batch(tmp_path, ["| Keˊlet | ckt | proposed | |", row])
+def test_a_bad_batch_is_refused_whole(tmp_path, book, row, why):
+    b = _batch(tmp_path, [f"| Keˊlet | ckt | proposed | {QUOTED} |", row])
     rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
     assert any(why in e for e in rep["errors"]) and not rep["committed"]
     assert rulings.languages(tmp_path) == {}
 
 
-def test_a_form_already_ruled_is_refused(tmp_path):
+def test_a_form_already_ruled_is_refused(tmp_path, book):
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
-    b = _batch(tmp_path, ["| Uweˊlen | kpy | proposed | |"])
+    b = _batch(tmp_path, [f"| Uweˊlen | kpy | proposed | {QUOTED} |"])
     rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
     assert any("already ruled" in e for e in rep["errors"])
     assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}
@@ -246,3 +257,33 @@ def test_a_ratified_mul_is_backed_by_its_codes(tmp_path):
     doc = _page(tmp_path)
     assert _claim(doc) == ("mul", "#gt")
     assert not _lang_errors(_errors(tmp_path, doc))
+
+
+# --- a note must quote the book -----------------------------------------------
+
+
+BOOK = (rulings._norm("They came to Uweˊlen in the spring. (Eskimo, Iqaˊluwhak) and the word."),
+        rulings._norm("They came to Uweˊlen in the spring. (Eskimo, Iqaˊluwhak) and the word."))
+
+
+@pytest.mark.parametrize("note,form,ok", [
+    ('"They came to Uweˊlen"', "Uweˊlen", True),
+    ('"they came to uweˊlen"', "Uweˊlen", True),            # case is not a misquote
+    ('"came to … the spring"', "Uweˊlen", True),            # an ellipsis elides
+    ('"(Eskimo, Iqaˊluwhak)"', "Iqaˊluwhak", True),          # two words, holding the form
+    ('"Eskimo, Iqaˊluwhak"', "Uweˊlen", False),              # two words, not the form
+    ("Chukchee term in a Chukchee chapter", "Uweˊlen", False),  # quotes nothing
+    ('"the Koryak call it"', "Uweˊlen", False),              # not the book's words
+    ('"came to … the autumn"', "Uweˊlen", False),           # every piece must be
+])
+def test_a_note_must_quote_what_the_book_prints(note, form, ok):
+    assert rulings.unquoted(nfd(note), nfd(form), BOOK) is (not ok)
+
+
+def test_shared_quotes_are_counted_for_the_coordinator(tmp_path, monkeypatch):
+    monkeypatch.setattr(rulings, "_book_text", lambda root: BOOK)
+    rows = [f'| F{i}ˊa | ckt | proposed | "They came to Uweˊlen" |' for i in range(5)]
+    rep = rulings.merge_language_batches(tmp_path, [_batch(tmp_path, rows)])
+    assert rep["errors"] == []
+    assert rep["shared_quotes"] == [{"quote": rulings._norm("They came to Uweˊlen"),
+                                     "rows": 5}]
