@@ -120,9 +120,16 @@ digest of the Russian (`en-units` lists both).
     uv run python scratch/chukchi/b1937.py en-check REF...   # the gate
 
 Size: about 1,400 characters of Russian a page, so one translator takes a run
-of pages, not one, all in one message, model id and date in the prompt:
+of about fourteen pages, model id and date in the prompt:
 
     Your pages are b1937-NNN through b1937-MMM. Model: <id>. Date: <date>.
+
+**Serially, one run at a time**, not a parallel batch: the output is open
+enough that a run teaches rules, and a run takes minutes. Between runs, fold
+what it taught into `b1937-md/translation-conventions.md` — the word table
+from the report's **Choices**, a shape rule from a doubt that recurs — which
+the next translator reads first. That file, not the contract, is where a
+convention goes: it reaches the next run without a restart.
 
 `en-check` checks form, never sense: the Chukchi carried verbatim, no Cyrillic
 left, the `‖`/`{?}`/sense-number counts. A re-keyed gloss turns its English

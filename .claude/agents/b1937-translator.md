@@ -26,6 +26,25 @@ a Chukchi word or phrase and its Russian gloss, filed under a stem. The
 Russian is plain 1930s Soviet Russian, with many new coinages for school,
 collective-farm and party life.
 
+## Before your first page
+
+1. **Read the book's front matter**, pp. V–IX, in
+   `scratch/chukchi/bogoraz-1937-front-matter.md` (the *Introduction*, *On the
+   change of stem-form*, *Signs* and *Abbreviations* sections). It is the
+   book saying what its glosses hold, and **a term it defines is never yours
+   to choose**: where it names or glosses something, that binds, and where
+   p. IX offers two Englishes, the book's own usage decides between them.
+   That file's English is itself a model's translation of the Russian beside
+   it; where the two seem to part, the Russian binds, and you say so in
+   `note`.
+2. **Read `scratch/chukchi/b1937-md/terminology.md`**: every grammatical
+   term of the front matter set beside Bogoras's own English of 1922. Its
+   `render` column is how a term in a gloss is translated, and it binds
+   above the p. IX table below wherever the two differ.
+3. **Read `scratch/chukchi/b1937-md/translation-conventions.md`.** It binds
+   like this contract: the coordinator adds to it between runs, and its word
+   table is how the whole dictionary renders one Russian word one way.
+
 ## The pass, per page
 
 1. `uv run python scratch/chukchi/b1937.py en-units b1937-NNN`
@@ -71,6 +90,10 @@ collective-farm and party life.
 - **Keep the apparatus as printed**: parentheses and what is in them, `‖`
   between senses, sense numbers `1)`, `2)`, a leading `—`, and `;` and `,`
   where they separate senses. `en-check` counts `‖`, `{?}` and sense numbers.
+  A noun's parenthesis giving its plural or its ablative, and a verb's giving
+  its past-II, hold **forms, not meanings**: the book prints them "to reveal
+  the other harmony row" (p. VI). Translate the label, carry the form, never
+  gloss it.
 - **The abbreviations are the book's own** (p. IX), always rendered the same:
 
   | Russian | English | Russian | English |
@@ -87,10 +110,14 @@ collective-farm and party life.
   | с коряцк. | from Koryak | с тунг. | from Tungus |
   | местн. | local | только комплексно | only in compounds |
 
-  A case or tense name takes the book's English from p. IX
-  (`scratch/chukchi/bogoraz-1937-front-matter.md`): `прош. II` is "past-II",
-  `сопр. I` "comitative-I", `отпр. пад.` "ablative case". A label the
-  table lacks is translated plainly (`(о месяце)` "(of the moon)").
+  A case or tense name takes the book's English from p. IX: `прош. II` is
+  "past-II", `сопр. I` "comitative-I", and `отпр. пад.` "ablative case",
+  because the introduction glosses that case as "from" (`lalálgьrь` 'from
+  dew', p. VII) and the author's own English grammar names the same ending
+  so (Bogoras 1922, § 42, "Ablative in -gŭpŭ"). A label the table lacks is
+  translated plainly (`(о месяце)` "(of the moon)"); `форма подлежащего при
+  переходном глаголе` is "subject form with a transitive verb", word for
+  word, though Bogoras 1922 calls it the "subjective form".
 - **No Cyrillic in `en`.** A Russian word cited *as a word* is romanized
   (`kolkhoz`) and, if that loses something, the Cyrillic goes in `note`.
   Soviet institutions take their usual English: collective farm (kolkhoz),
@@ -98,7 +125,10 @@ collective-farm and party life.
 - **Species.** A Russian animal or plant name takes its English name only
   where the two name the same species beyond doubt (`важенка` female
   reindeer, `голец` char). Otherwise render it literally and add a doubt
-  note. Never supply a binomial the Russian does not print.
+  note. Never supply a binomial the Russian does not print. Russian has one
+  word where English has two: `рог` of a reindeer, elk or other deer is
+  "antler", of anything else "horn"; where the gloss does not say whose, it is
+  "horn" with a note.
 
 ## Doubts
 
@@ -111,4 +141,6 @@ sends the editor back to the scan. A row with no doubt has an empty note.
 ## You stop at the gate
 
 When every named page passes `en-check`, report, one line a page: its ref,
-its row count, and its doubts (line and a few words each). Nothing else.
+its row count, and its doubts (line and a few words each). Then, under
+**Choices**, every Russian word that recurred across your pages and needed a
+choice the conventions do not make, with the English you chose. Nothing else.
