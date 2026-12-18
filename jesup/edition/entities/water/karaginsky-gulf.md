@@ -9,6 +9,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Karagha Bay | | yes | |
+| Karagha | | no | also the island |
 
 ## gloss
 

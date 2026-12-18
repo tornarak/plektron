@@ -8,7 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| ᴇnmɪtaˊhɪn | ckt | no | |
+| ᴇnmɪtaˊhɪn | ckt | no | also a village of 3 houses at chukchi-1-053 |
 | Дежнёво | ru | yes | the Soviet-era village name |
 
 ## gloss

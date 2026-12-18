@@ -6,7 +6,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| taˊɪrg̣ɪn | ckt | no | |
+| taˊɪrg̣ɪn | ckt | once | |
 
 ## gloss
 

@@ -13,6 +13,7 @@
 |---|---|---|---|
 | Gishiginsk | | yes | |
 | Гижига | ru | no | the modern village on the site of the old town; not printed in the book |
+| Gishiga | | no | also the river |
 
 ## gloss
 

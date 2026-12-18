@@ -8,7 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Chukchee fair | | no | |
+| Chukchee fair | | yes | |
 
 ## gloss
 

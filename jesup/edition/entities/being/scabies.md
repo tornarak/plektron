@@ -8,7 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| scabies | en | no | |
+| scabies | en | once | |
 
 ## gloss
 

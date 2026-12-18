@@ -8,7 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Tumanskaya fair | | no | |
+| Tumanskaya fair | | yes | |
 
 ## gloss
 

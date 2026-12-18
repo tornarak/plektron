@@ -10,7 +10,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Reindeer Chukchee | | once | |
-| Reindeer people | | no | also used of the Koryak in places |
+| Reindeer people | | once | at chukchi-3-150 a reindeer-breeding people in general |
 
 ## gloss
 
