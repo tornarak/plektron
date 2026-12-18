@@ -63,7 +63,13 @@ for linking, not for checking a reading):
   knowing the language, and twice settled what a 4× crop did not.
 - **The reports.** A reader that says it guessed without marking `{?}` has
   told you where to look; a reader that reports no doubt on a poor raster has
-  not.
+  not. A report of two or three zooms for a whole page means the page was read
+  from the overview: set the file aside and dispatch a second reader, then
+
+      uv run python scratch/chukchi/b1937.py compare REF path/to/first-attempt.md
+
+  lists every row where the two readings part, for the text layer and the scan
+  to settle. Agreement is not proof; disagreement always marks an error.
 
 Then the seam: each page's `head:` against its first and last stems, the
 rows before a page's first header against the previous page's last stem, and

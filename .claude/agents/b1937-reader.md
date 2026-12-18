@@ -229,7 +229,8 @@ row of its own, the header row's `gloss` left empty.
 ### Hyphens
 
 - **In the Russian**, a hyphen at the end of a line is typographic: join the
-  word.
+  word — unless the word is one Russian writes with a hyphen (`кем-либо`,
+  `чего-нибудь`, `по-вороньи`, `еле-еле`, `кое-как`). Then keep it.
 - **In the Chukchi**, a hyphen is usually data — this book writes compounds
   with one (`tirk-ininik`, `koperat-enatrelátƅlƅn`). So a line-end hyphen inside
   any Chukchi word — in `form`, or quoted inside a gloss — is **undecidable from
