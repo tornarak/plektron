@@ -109,6 +109,28 @@ pass an unchecked line number to `sed -i`**: an empty `${n}s/…/` address edits
 every line, and on b1937-181 it overwrote the whole note column. Test `[ -n "$n" ]`
 first, or anchor the substitution itself.
 
+## The English
+
+Last, after keying and the cross-witness joins. The contract is the
+`b1937-translator` agent (`.claude/agents/b1937-translator.md`); its output is
+`b1937-md/en/b1937-NNN.en.md`, one row per glossed row, filed by line and by a
+digest of the Russian (`en-units` lists both).
+
+    uv run python scratch/chukchi/b1937.py en-units REF...   # the worklist
+    uv run python scratch/chukchi/b1937.py en-check REF...   # the gate
+
+Size: about 1,400 characters of Russian a page, so one translator takes a run
+of pages, not one, all in one message, model id and date in the prompt:
+
+    Your pages are b1937-NNN through b1937-MMM. Model: <id>. Date: <date>.
+
+`en-check` checks form, never sense: the Chukchi carried verbatim, no Cyrillic
+left, the `‖`/`{?}`/sense-number counts. A re-keyed gloss turns its English
+**stale** by digest, and stale English is re-translated, never edited to fit.
+The doubt notes are the pass's second use: a translator reading the Russian
+closely is a witness to its misreadings, so check each doubt against the scan
+before the English is trusted.
+
 ## If you are reading a page yourself
 
 You are not a `b1937-reader`, so you do not have the contract: read the agent
