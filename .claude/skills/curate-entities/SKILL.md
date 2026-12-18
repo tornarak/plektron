@@ -15,6 +15,11 @@ against one way an entry goes wrong, and each has gone wrong at least once.
 
 # 1. What earns an entry, and where
 
+**Places must be accounted for; groups need not be.** Every place the book names
+should resolve to an entry, even a stub. A clan, a census group or an old traveller's
+tribal name the book discusses rather than describes — *Onkilon*, *Anauly*, *the Erri
+Group* — stays text: an entry per subgroup buries the peoples that earn one.
+
 **A name that does double duty gets an entry per class**, not one entry stretched over
 both: `river:anadyr`, `place:anadyr`, `water:anadyr-bay`, `land:chukotka`. The page
 decides which a given sentence means.
