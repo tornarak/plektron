@@ -403,14 +403,14 @@ def test_a_note_whose_marker_did_not_read_gets_no_n(tmp_path):
 
 
 def _ruled_runover(tmp_path: Path, line: str) -> None:
-    (tmp_path / "config").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "config" / "notes.md").write_text(
+    (tmp_path / "rulings").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "rulings" / "notes.md").write_text(
         "| ref | line | ruling | note |\n|---|---|---|---|\n"
         f"| 1-021 | {line} | continues | |\n", encoding="utf-8")
 
 
 def test_a_note_ruled_a_runover_is_no_longer_asked_about(tmp_path):
-    """`config/notes.md` answers the question once, keyed by the note's first
+    """`rulings/notes.md` answers the question once, keyed by the note's first
     line: the note keeps no `@n`, and the page stops asking."""
     blocks = [("MainZone-P", lines_at(["Body text.¹"])),
               ("MarginTextZone-Notes",
@@ -639,8 +639,8 @@ def test_a_draft_is_rewritten_exactly_when_its_output_moves(tmp_path):
     again = gen.generate("1-021", tmp_path)
     assert again["written"] is False and again["why"] == "unchanged"
     before = gen.gen_path("1-021", tmp_path).read_text(encoding="utf-8")
-    (tmp_path / "config").mkdir(exist_ok=True)
-    (tmp_path / "config" / "hyphens.md").write_text(
+    (tmp_path / "rulings").mkdir(exist_ok=True)
+    (tmp_path / "rulings" / "hyphens.md").write_text(
         "| token | ruling | note |\n|---|---|---|\n| to-day | keep | |\n",
         encoding="utf-8")
     moved = gen.generate("1-021", tmp_path)

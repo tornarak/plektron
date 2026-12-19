@@ -674,7 +674,7 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
     are different states, and a count is the difference.
 
     **`ruled` is the editor's answer where the counts have none**
-    (`rulings.hyphens`, `config/hyphens.md`): `{folded token: close?}`, consulted
+    (`rulings.hyphens`, `rulings/hyphens.md`): `{folded token: close?}`, consulted
     after the Tier-1 refusal and before the counts, giving `ruled-closed` or
     `ruled-kept`. Every caller passes it — the page, the caption and the
     page-turn join — so one word is decided one way wherever it breaks.
@@ -692,7 +692,7 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
         if bears_inventory(tok, rules):
             verdict, joined, hyph = "tier1", 0, 0
         elif ruled and (r := ruled.get(_fold(tok))) is not None:
-            # The editor's ruling, ahead of the counts: `config/hyphens.md`
+            # The editor's ruling, ahead of the counts: `rulings/hyphens.md`
             # answers a word the corpus could not, so it outranks a rule that
             # would otherwise ask. After the Tier-1 refusal, never before it.
             verdict, joined, hyph = ("ruled-closed" if r else "ruled-kept"), 0, 0

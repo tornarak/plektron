@@ -1,7 +1,7 @@
 """Seams by rule: the generator writes `@part`, from witnesses or a ruling.
 
 A gap's verdict is the two independent witnesses' where they agree — the first
-line's measured indent and the zone label — and `config/seams.md`'s where they
+line's measured indent and the zone label — and `rulings/seams.md`'s where they
 do not (`generate.seam_verdict`). The generator marks both sides: the first
 flow element of the page after the gap, the last of the page before it,
 stepping over a footnote or a figure at the page's foot and over a plate
@@ -22,7 +22,7 @@ RUNS_IN = [("MainZone-Continued", lines_at(["over the tundra."]))]
 
 
 def _rule(tmp_path: Path, *rows: str) -> None:
-    d = tmp_path / "config"
+    d = tmp_path / rulings.DIR
     d.mkdir(parents=True, exist_ok=True)
     (d / rulings.SEAMS).write_text(
         "| ref | ruling | by | note |\n|---|---|---|---|\n" + "\n".join(rows) + "\n",
@@ -128,7 +128,7 @@ def test_tei_seam_writes_a_ruling_and_refuses_one_without_a_reason(tmp_path):
 
 def test_a_report_only_ruling_writes_nothing(tmp_path):
     rulings.set_seam(tmp_path, "1-022", "continues", "runs on")
-    assert not (tmp_path / "config" / rulings.SEAMS).exists()
+    assert not (tmp_path / rulings.DIR / rulings.SEAMS).exists()
 
 
 def test_a_ruling_with_no_page_to_join_is_dead(tmp_path):

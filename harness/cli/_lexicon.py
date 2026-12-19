@@ -114,7 +114,7 @@ def register(cli):
 
     p = action(g, "propose", run_propose,
             help="merge language-pass batch files — the store's two tables, one "
-            "reader's each — into edition/lexicon/languages/, at `proposed`. "
+            "reader's each — into rulings/languages/, at `proposed`. "
             "Refused whole on a malformed or `ratified` row, or a form already "
             "ruled. Report by default")
     arg(p, "batches", nargs=-1, required=True, metavar="FILE...")

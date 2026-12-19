@@ -355,7 +355,7 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
    often the first thing on its page, so the heading sat flush and the ordinary
    paragraphs under it were the indented ones. */
 #primary p:has(> .runin:first-child), .milestone + p { text-indent:1.4rem }
-/* --- blocks `config/blocks.md` rules, as the print sets them -------------------
+/* --- blocks `rulings/blocks.md` rules, as the print sets them -------------------
    An extract — an informant's words, or another author's — is the book's small
    type across the measure (`3-109`). A paraphrase is set the same way in print;
    here a dotted rule says it is Bogoras's wording of a cited source, not the

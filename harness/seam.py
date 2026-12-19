@@ -4,7 +4,7 @@ A gap has one fact — does a paragraph or quotation run across it — and the f
 lands on two elements, one on each side, as `@part`. **The generator writes it**
 (`generate._mark_seams`), from `generate.seam_verdict`: the two independent
 witnesses, the first line's measured indent (`data/opens.json`) and the zone
-label, where they agree, and a ruling in `config/seams.md` where they do not.
+label, where they agree, and a ruling in `rulings/seams.md` where they do not.
 `harness tei gaps` lists the gaps neither settles; `harness tei seam` rules one.
 It was once written into signed pages by hand; no page is signed now
 (`docs/decisions.md`, "The TEI is a join").

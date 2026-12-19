@@ -532,6 +532,10 @@ def _digest(ref: str, root: Path) -> str:
     page_json("columns", column_rulings(ref, root))
     page_json("blocks", sorted([*k, *vars(v).values()]
                                for k, v in rulings.blocks(root).items() if k[0] == ref))
+    # The gap before this page and the one after it: both write @part here.
+    nxt = text_neighbour(ref, root, 1)
+    seams = rulings.seams(root)
+    page_json("seams", [seams.get(r) for r in (ref, nxt)])
     page_json("figure_numbers",
               [e for e in number_patches(root) + unnumbered(root)
                if e.get("ref") and norm_ref(e["ref"]) == ref])
@@ -540,7 +544,7 @@ def _digest(ref: str, root: Path) -> str:
     ws = layout.workspace_root(root)
     for p in (root / "edition" / "toc.json", root / "edition" / "authorities.json",
               root / keying.CONFIG, *([ws / keying.CONFIG] if ws else []),
-              root / "config" / rulings.HYPHENS, root / "config" / rulings.NOTES,
+              root / rulings.DIR / rulings.HYPHENS, root / rulings.DIR / rulings.NOTES,
               rulings.lang_dir(root) / rulings.LANG_FORMS,
               rulings.lang_dir(root) / rulings.LANG_OVERRIDES):
         file(p)
@@ -619,7 +623,7 @@ def seam_verdict(ref: str, root: Path,
     the gap is that (`witnesses`). With no measurable indent (a page opening on a
     heading) the label alone may say `fresh`, which is what an unwritten seam
     means anyway (`label`); it may not alone say `continued`, which writes markup
-    on two pages. Anything else is `unsettled` until `config/seams.md` rules it
+    on two pages. Anything else is `unsettled` until `rulings/seams.md` rules it
     (`ruled`), and `tei gaps` lists it. `seam.OPENS_MEANS` reads the indent.
     """
     from .seam import OPENS_MEANS
@@ -862,7 +866,7 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
 
 def block_anchor(ref: str, rows: list[tuple[int, str]], by_index: dict[int, dict]
                  ) -> tuple[tuple[str, str, str], str]:
-    """A band's `config/blocks.md` key — `(ref, first line @ID, last line @ID)` —
+    """A band's `rulings/blocks.md` key — `(ref, first line @ID, last line @ID)` —
     and its `rulings.band_seen`, over the lines the band sets.
 
     **One function for the generator and the worklist**, so the anchor a ruling
@@ -1939,7 +1943,7 @@ def build(ref: str, root: Path = Path("."),
             key, seen = block_anchor(ref, rows, by_index)
             ruled = block_rulings.get(key)
             if ruled is not None:
-                # **The catch-all's question, answered in `config/blocks.md`.**
+                # **The catch-all's question, answered in `rulings/blocks.md`.**
                 # The band's two end lines are the anchor, so a re-cut band
                 # finds nothing here and asks again. The element carries the
                 # ruling's rank; `validate` re-derives a `#gt` one from the store.
@@ -2069,7 +2073,7 @@ def build(ref: str, root: Path = Path("."),
         for n, text, head in made:
             if not n and (ref, line_ids.get(head)) in runovers:
                 # Ruled foot-text running over from the previous page
-                # (`config/notes.md`): the question is answered, so not asked.
+                # (`rulings/notes.md`): the question is answered, so not asked.
                 rep["notes_ruled"] += 1
                 if consulted is not None:
                     consulted.notes.add((ref, line_ids[head]))

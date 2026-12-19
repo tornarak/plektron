@@ -9,7 +9,7 @@ from harness import rulings
 
 
 def _write(tmp_path: Path, name: str, rows: list[str], header: str) -> None:
-    d = tmp_path / "config"
+    d = tmp_path / rulings.DIR
     d.mkdir(parents=True, exist_ok=True)
     cols = header.count("|") - 1
     (d / name).write_text(

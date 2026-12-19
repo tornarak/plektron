@@ -831,7 +831,7 @@ def test_a_tier1_form_is_refused_before_any_count_is_consulted(tmp_path):
 
 
 def test_a_ruling_answers_what_the_counts_left_open(tmp_path):
-    """`config/hyphens.md` settles a word once: the tie and the silence above
+    """`rulings/hyphens.md` settles a word once: the tie and the silence above
     are ruled, matched without regard to case or edge punctuation."""
     tie = {"spring-time": (6, frozenset({"1-002", "1-003"})),
            "springtime": (6, frozenset({"1-004", "1-005"}))}

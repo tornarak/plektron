@@ -66,7 +66,7 @@ def register(cli):
 
     p = action(g, "blocks", run_blocks, section="The edition",
                help="the MainZone-Other bands no ruling answers — each with the "
-               "first and last line @ID and the `seen` hash a config/blocks.md row "
+               "first and last line @ID and the `seen` hash a rulings/blocks.md row "
                "is written against, and its text. The generator's own list: a band "
                "the ToC or a ruling resolved is not on it. Writes nothing")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
@@ -128,7 +128,7 @@ def register(cli):
     p = action(g, "seam", run_seam, section="Seam state",
                constraints=(require_exactly_one("continues", "fresh"),),
                help="rule whether a paragraph or quotation runs across the gap "
-               "BEFORE this page, in config/seams.md — for a gap `tei gaps` lists. "
+               "BEFORE this page, in rulings/seams.md — for a gap `tei gaps` lists. "
                "The generator writes @part on both sides from the ruling. "
                "Preview unless --commit")
     # No `--all`: `--continues`/`--fresh` is an assertion about *this* seam, and a
@@ -149,7 +149,7 @@ def register(cli):
         help="why — a ruling overrides the witnesses, so it says what the page "
              "shows; required")
     opt(p, "--commit", is_flag=True,
-        help="write config/seams.md; without it, report what would change")
+        help="write rulings/seams.md; without it, report what would change")
 
     p = action(g, "ledger", run_ledger, section="Seam state",
                help="the seam table across every scan — folio, heading "

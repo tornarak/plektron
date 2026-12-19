@@ -1,6 +1,6 @@
 """Language rulings: a form's language from the store, nested apart from its glyphs.
 
-`edition/lexicon/languages/` rules a form (`forms.md`) or one occurrence of it
+`rulings/languages/` rules a form (`forms.md`) or one occurrence of it
 (`overrides.md`); an entity alias's language is the rule's fallback. The page
 carries `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>` — the
 language's rank on the outer element, the glyphs' on the inner — and `validate`
@@ -24,7 +24,7 @@ BLOCKS = [("MainZone-P", lines_at([nfd("They came to Uweˊlen in the spring.")])
 
 
 def _table(tmp_path: Path, name: str, header: str, rows: list[str]) -> None:
-    d = tmp_path / "edition" / "lexicon" / "languages"
+    d = tmp_path / rulings.LANG_DIR
     d.mkdir(parents=True, exist_ok=True)
     cols = header.count("|") - 1
     (d / name).write_text(header + "\n|" + "---|" * cols + "\n"
@@ -192,7 +192,7 @@ def test_pending_skips_a_ruled_form_and_an_alias_language(tmp_path):
     stores(tmp_path, "1-021", BLOCKS)
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
     assert rulings.language_pending(tmp_path, ["1-021"]) == []
-    (tmp_path / "edition" / "lexicon" / "languages" / rulings.LANG_FORMS).unlink()
+    (tmp_path / rulings.LANG_DIR / rulings.LANG_FORMS).unlink()
     entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
     assert rulings.language_pending(tmp_path, ["1-021"]) == []
 
@@ -347,7 +347,7 @@ def test_the_peoples_net_names_every_language_but_the_chukchee():
 # ------------------------------------------------------------ what still applies
 
 def _rulings_file(tmp_path: Path, name: str, header: str, rows: list[str]) -> None:
-    d = tmp_path / "config"
+    d = tmp_path / rulings.DIR
     d.mkdir(parents=True, exist_ok=True)
     cols = header.count("|") - 1
     (d / name).write_text(header + "\n|" + "---|" * cols + "\n" + "\n".join(rows) + "\n",

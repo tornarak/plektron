@@ -296,7 +296,7 @@ text added, is `docs/multitext.md`'s.
    edited by nobody. It records its producer in `<appInfo>` — version and a digest
    of its inputs. `harness tei ledger` folds the pages into the per-ref seam ledger;
    the seam (`@part`) is the generator's, from the two witnesses where they agree
-   and `config/seams.md` where they do not. Until 2026-12-19 this
+   and `rulings/seams.md` where they do not. Until 2026-12-19 this
    was two stores, the generated `mz/tei/` and the pages a collator signed into
    `tei/` (stage 4 above has why that ended).
 6. ???

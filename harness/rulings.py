@@ -1,5 +1,10 @@
 """The editor's rulings over the generator — what a collator used to answer on
-every page, answered once, in a text's `config/`.
+every page, answered once, in a text's `rulings/`.
+
+**`rulings/` is not `config/`.** `config/` tunes a pass; a ruling is a judgement
+about the book, keyed by what it judges, at the rank of whoever made it, and the
+generator joins it into every page. Not `gt/` either, which holds the artifact
+reproduced and human-checked: a ruling may be a model's proposal.
 
 **A ruling is about the thing it judges, not about a page**, and that is what
 lets it outlive regeneration. A collator editing a copy of the generated page
@@ -35,10 +40,9 @@ Malformed tables raise rather than skip a row, because a ruling silently dropped
 reads exactly like a question nobody answered.
 
 **Languages are the one kind that is not the text's**, and so live in the
-workspace's lexicon, `edition/lexicon/languages/`, not in `config/`: which
-language a form is in is something a reader is shown (the card names it, the
-TEI's `xml:lang` carries it), and the same form in another of the author's
-books is the same word. `forms.md` rules a form wherever it stands —
+workspace's `rulings/languages/`, read through `layout.shared` like any store a
+text shares: the same form in another of the author's books is the same word.
+`forms.md` rules a form wherever it stands —
 `| form | lang | status | note |` — and `overrides.md` rules one occurrence,
 `| page | line | form | lang | status | note |`, the page book-qualified
 (`chukchi-1-044`) because the store is shared. `status` is `proposed` until a
@@ -63,12 +67,15 @@ from .langs import LANGS
 from .layout import shared
 from .refs import norm_ref
 
+#: A text's rulings directory, beside `gt/` and `config/`; the workspace holds one
+#: too, for the language rulings.
+DIR = "rulings"
 HYPHENS = "hyphens.md"
 NOTES = "notes.md"
 HYPHEN_RULINGS = ("close", "keep")
 NOTE_RULINGS = ("continues",)
 
-LANG_DIR = "edition/lexicon/languages"
+LANG_DIR = f"{DIR}/languages"
 LANG_FORMS = "forms.md"
 LANG_OVERRIDES = "overrides.md"
 #: The ruling that a detected form is not foreign: the generator sets it as text.
@@ -111,8 +118,8 @@ def _table_rows(text: str, name: str, width: int) -> list[tuple[int, list[str]]]
 
 
 def hyphens(root: Path = Path(".")) -> dict[str, bool]:
-    """`{casefolded token: close?}` from `config/hyphens.md`."""
-    path = Path(root) / "config" / HYPHENS
+    """`{casefolded token: close?}` from `rulings/hyphens.md`."""
+    path = Path(root) / DIR / HYPHENS
     out: dict[str, bool] = {}
     for no, (token, ruling, _note) in _rows(path, 3):
         if "-" not in token or ruling not in HYPHEN_RULINGS:
@@ -127,9 +134,9 @@ def hyphens(root: Path = Path(".")) -> dict[str, bool]:
 
 def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
     """`{(ref, line @ID)}` for every note ruled foot-text running over from the
-    previous page, from `config/notes.md`. Both halves are matched, so a ruling
+    previous page, from `rulings/notes.md`. Both halves are matched, so a ruling
     reaches only the page it names, whatever shape that page's ids have."""
-    path = Path(root) / "config" / NOTES
+    path = Path(root) / DIR / NOTES
     out: set[tuple[str, str]] = set()
     for no, (ref, line, ruling, _note) in _rows(path, 4):
         if not ref or not line or ruling not in NOTE_RULINGS:
@@ -145,10 +152,10 @@ _SEAM_HEADER = "| ref | ruling | by | note |"
 
 
 def seams(root: Path = Path(".")) -> dict[str, tuple[str, str, str]]:
-    """`{ref: (ruling, by, note)}` from `config/seams.md`, keyed by the page *after*
+    """`{ref: (ruling, by, note)}` from `rulings/seams.md`, keyed by the page *after*
     the gap. A ruling settles a gap the two witnesses do not — the measured indent
     (`data/opens.json`) and the zone label — and so must say why (`note`)."""
-    path = Path(root) / "config" / SEAMS
+    path = Path(root) / DIR / SEAMS
     out: dict[str, tuple[str, str, str]] = {}
     for no, (ref, ruling, by, note) in _rows(path, 4):
         where = f"{path.name}:{no}"
@@ -172,7 +179,7 @@ def seams(root: Path = Path(".")) -> dict[str, tuple[str, str, str]]:
 
 def set_seam(root: Path, ref: str, ruling: str, note: str, by: str = "ed",
              commit: bool = False) -> dict:
-    """Write (or replace) the ruling on the gap before `ref` in `config/seams.md`.
+    """Write (or replace) the ruling on the gap before `ref` in `rulings/seams.md`.
     Report-only unless `commit`; the table is checked whole before it is written."""
     ref = norm_ref(ref)
     if ruling not in SEAM_RULINGS:
@@ -180,7 +187,7 @@ def set_seam(root: Path, ref: str, ruling: str, note: str, by: str = "ed",
     note = " ".join(note.split()).replace("|", "/")
     if not note:
         raise Malformed("a seam ruling overrides the witnesses, so it says why")
-    path = Path(root) / "config" / SEAMS
+    path = Path(root) / DIR / SEAMS
     before = seams(root)
     was = before.get(ref)
     rows = {**before, ref: (ruling, by, note)}
@@ -249,7 +256,7 @@ def band_seen(lines: list[tuple[str, str]]) -> str:
 
 def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
     """`{(ref, first line @ID, last line @ID): BlockRuling}` from
-    `config/blocks.md` — `| ref | first | last | kind | status | by | seen | note |`.
+    `rulings/blocks.md` — `| ref | first | last | kind | status | by | seen | note |`.
 
     **Keyed by the band's two end lines**, which `gt/ocr/` never renumbers and
     `gt/zones/` cannot move without moving them: re-cut the band and the ruling
@@ -257,7 +264,7 @@ def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
     a zone-kind ruling, 2026-12-18). A zone's own id is re-minted on every save
     and is no anchor. `ed` is a human's act and so is never `proposed`.
     """
-    path = Path(root) / "config" / BLOCKS
+    path = Path(root) / DIR / BLOCKS
     out: dict[tuple[str, str, str], BlockRuling] = {}
     for no, (ref, first, last, kind, status, by, seen, _note) in _rows(path, 8):
         where = f"{path.name}:{no}"
@@ -312,7 +319,7 @@ def tei_lang(lang: str) -> str:
 
 
 def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
-    """`{form: (lang, status)}` from `edition/lexicon/languages/forms.md`.
+    """`{form: (lang, status)}` from `rulings/languages/forms.md`.
 
     The form is the lexicon's identity — the exact surface form, NFD, case kept —
     so `Keˊlet` and `keˊlet` are two rulings, as they are two cards."""
@@ -732,7 +739,7 @@ class Consulted:
     #: ruling on each would be written against: `tei blocks`' worklist.
     asked: list[dict] = field(default_factory=list)
     #: `{ref: (verdict, basis)}` for every gap the generator judged, keyed by the
-    #: page after it: `tei gaps`' worklist, and `config/seams.md`'s anchors.
+    #: page after it: `tei gaps`' worklist, and `rulings/seams.md`'s anchors.
     gaps: dict[str, tuple[str, str]] = field(default_factory=dict)
 
 
@@ -802,7 +809,7 @@ def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[di
 
 def block_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     """The `MainZone-Other` bands no ruling answers, each with the `first`,
-    `last` and `seen` a `config/blocks.md` row is written against. The generator's
+    `last` and `seen` a `rulings/blocks.md` row is written against. The generator's
     own list: a band it resolved by the ToC, or by a ruling, is not here."""
     used, _ = _consult(root, refs, tick)
     return used.asked

@@ -272,7 +272,7 @@ in for an unread glyph.
     unanchored note**: (ref, marker).
   - **the opens witness and the folio**: a per-ref record a reader writes, kept
     apart from the zone label — two witnesses only while they stay two files.
-  - **what a `MainZone-Other` band is**: built 2026-12-18 as `config/blocks.md`,
+  - **what a `MainZone-Other` band is**: built 2026-12-18 as `rulings/blocks.md`,
     keyed by the band's first and last line `@ID` (below), for six kinds —
     `p`, `quote`, `paraphrase`, `title`, `heading`, `attribution`. Verse stays
     the collator's for the table's reason: its lines are a reading. **A table

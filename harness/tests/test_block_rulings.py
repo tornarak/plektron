@@ -1,4 +1,4 @@
-"""Block rulings: what a `MainZone-Other` band is, answered in `config/blocks.md`.
+"""Block rulings: what a `MainZone-Other` band is, answered in `rulings/blocks.md`.
 
 A ruling is keyed by the band's first and last line `@ID`, carries the `seen`
 hash of what it was ruled on, and names who proposed it. The generator writes
@@ -29,7 +29,7 @@ def _asked(tmp_path: Path) -> dict:
 
 
 def _rule(tmp_path: Path, *rows: str) -> None:
-    d = tmp_path / "config"
+    d = tmp_path / rulings.DIR
     d.mkdir(parents=True, exist_ok=True)
     (d / rulings.BLOCKS).write_text(HEADER + "\n|---|---|---|---|---|---|---|---|\n"
                                     + "\n".join(rows) + "\n", encoding="utf-8")

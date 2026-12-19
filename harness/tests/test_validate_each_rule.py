@@ -452,7 +452,7 @@ class TestBlockKinds:
         r = Report()
         _rule_block_kinds(page(f"<pb n='1'/><quote resp='{ADOPTED}'><p>Q.</p></quote>"),
                           q, None, r, False)
-        assert "config/blocks.md" in only(r)
+        assert "rulings/blocks.md" in only(r)
 
 
 class TestMilestones:

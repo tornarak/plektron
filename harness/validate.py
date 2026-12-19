@@ -1377,7 +1377,7 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
     if not backed:
         r.errors.append(
             f"PROVENANCE: <{name} xml:lang='{lang}'> {span!r} claims {resp!r} for its "
-            "language, but edition/lexicon/languages/ holds no ratified ruling of "
+            "language, but rulings/languages/ holds no ratified ruling of "
             "this form in this language. Regenerate the page")
 
 
@@ -1776,7 +1776,7 @@ def _rule_bibl_extent(root, q, ctx, r: Report) -> int:
 
 
 def _block_claims(root, q) -> list[tuple[str, str, object]]:
-    """`(kind, resp, element)` for every block a `config/blocks.md` ruling could
+    """`(kind, resp, element)` for every block a `rulings/blocks.md` ruling could
     have written: `<p @resp>` (an attribution by its `@rend`), `<quote @resp>`
     (a paraphrase by `type="indirect"`), `<label type="heading">` or
     `type="title"`. A `<p>` inside a ruled quote is the quote's, and carries no
@@ -1799,7 +1799,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
     """A ruled block's rank, which names the ruling that wrote it.
 
     `#llm` is a model's proposal and `#ed` a human's act, as anywhere. **`#gt`
-    asserts `config/blocks.md` and is re-derived from it**: the page must hold no
+    asserts `rulings/blocks.md` and is re-derived from it**: the page must hold no
     more `#gt` blocks of a kind than the store has ratified rulings of that kind
     for this page. A page carries no line ids, so the ruling's band cannot be
     checked from here and the page is — the same scope `_lang_claim_rank` checks
@@ -1823,7 +1823,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
         elif resp == RULED:
             r.errors.append(f"PROVENANCE: ruled {kind} {span!r} claims {RULED}, and no "
                             "rule decides what a MainZone-Other band is — a ruling "
-                            f"in config/blocks.md is {PROPOSED} or {ADOPTED}")
+                            f"in rulings/blocks.md is {PROPOSED} or {ADOPTED}")
         elif resp == ADOPTED:
             gt[kind] = gt.get(kind, 0) + 1
         elif ratified and resp == PROPOSED:
@@ -1832,7 +1832,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
         return
     if ctx is None or not ctx.get("root"):
         r.errors.append(f"PROVENANCE: {sum(gt.values())} block(s) claim {ADOPTED}, "
-                        "which only config/blocks.md can back, and this run has no "
+                        "which only rulings/blocks.md can back, and this run has no "
                         "root to read it from")
         return
     from .refs import norm_ref
@@ -1845,7 +1845,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
     for kind, n in sorted(gt.items()):
         if n > backed.get(kind, 0):
             r.errors.append(f"PROVENANCE: {n} {kind} block(s) claim {ADOPTED}, and "
-                            f"config/blocks.md ratifies {backed.get(kind, 0)} for "
+                            f"rulings/blocks.md ratifies {backed.get(kind, 0)} for "
                             f"{page} — a {ADOPTED} block does not re-derive")
 
 
@@ -2092,7 +2092,7 @@ def validate(tei_path: Path, ctx: dict | None = None,
         seam-shape          @part/@prev/@next legal and only at the edges
         line-and-division   no <lb>, no <div> — ALTO holds lines, pages are div-less
         milestones          heading ids exist in the ToC; #mz ones re-derived
-        block-kinds         a ruled block's rank; #gt re-derived from config/blocks.md
+        block-kinds         a ruled block's rank; #gt re-derived from rulings/blocks.md
         notes             marker/note pairing, and the printed marker's shape
         figures             <figure n> against the page's own printed numbers
         tier1-facs          a cited OCR line must be one the page supplies

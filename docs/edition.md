@@ -1168,7 +1168,7 @@ firewall forbids. With one store there is nothing for a view to blend.
 
 **Attestations come from the page's ruled languages.** An attestation says a
 form was read in a language on a page; that language is a row in
-`edition/lexicon/languages/`, at its rank, joined into every page by the
+`rulings/languages/`, at its rank, joined into every page by the
 generator — which is why a page with no signature can attest at all.
 
 ### The index is the Contents, with the rest of the binding between
@@ -2675,7 +2675,7 @@ as of 2026-12-17, most of them forms set once. It is a ruling now, and the page
 carries it by construction (`docs/open-questions.md`, "Collation could write
 rulings rather than pages").
 
-**The rulings are the lexicon's**, in `edition/lexicon/languages/`: `forms.md`
+**The rulings are the workspace's**, in `rulings/languages/`: `forms.md`
 rules a form wherever it stands (`| form | lang | status | note |`), and
 `overrides.md` one occurrence of it, keyed by its book-qualified page and its
 line's ALTO `@ID`, for a form the book sets in two languages. `lang` is a

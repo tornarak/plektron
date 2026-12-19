@@ -1016,7 +1016,7 @@ class Renderer:
         if el.get("rend") == "attribution":
             # Where and from whom the text was taken down, set after the
             # translation (`generate`); a run moves it on to where the text ends.
-            # **A ruled one stays where the print sets it** (`config/blocks.md`,
+            # **A ruled one stays where the print sets it** (`rulings/blocks.md`,
             # its `@resp` naming the ruling): *The Chukchee* prints `Told by …`
             # right after the incantation it attributes, so the band is already
             # where the text ends and nothing there wants moving.
@@ -1034,7 +1034,7 @@ class Renderer:
             return (f'<h3 class="notes-head"><span lang="en">{escape(en)}</span>{src}</h3>'
                     if en else f'<h3 class="notes-head">{self.head_inline(only)}</h3>')
         if only is not None and only.get("type") == "heading":
-            # A heading `config/blocks.md` ruled, outside the ToC (the
+            # A heading `rulings/blocks.md` ruled, outside the ToC (the
             # incantations' numbered heads): set as one, with no title supplied.
             return f'<h3 class="block-head">{self.head_inline(only)}</h3>'
         if only is not None and only.get("type") == "title":
@@ -1151,7 +1151,7 @@ class Renderer:
 
     def el_quote(self, el) -> str:
         # `type="indirect"`: another author's matter in Bogoras's words
-        # (`config/blocks.md`'s `paraphrase`), set off as the print sets it but
+        # (`rulings/blocks.md`'s `paraphrase`), set off as the print sets it but
         # marked, so it is never taken for the source's own.
         if el.get("type") == "indirect":
             return f'<blockquote class="indirect">{self.blocks(el)}</blockquote>'

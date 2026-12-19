@@ -1712,13 +1712,19 @@ pages") is what this adopts.
 **How it was reached: by subtraction, one judgement at a time.** The collator
 used to answer every question a page raised, on a copy of the generated page.
 Each question turned out to have a key outside the page:
-- a form's language, the form (`edition/lexicon/languages/`);
-- a line-end hyphen, the word (`config/hyphens.md`);
-- a markerless note, its first line's `@ID` (`config/notes.md`);
+- a form's language, the form (`rulings/languages/`);
+- a line-end hyphen, the word (`rulings/hyphens.md`);
+- a markerless note, its first line's `@ID` (`rulings/notes.md`);
 - the seam's ink witness, a measurement (`data/opens.json`);
 - an unnumbered figure, its zones (`edition/figure_numbers.json`);
 - a two-column list's reading order, a band (`gt/zones/_columns.json`);
-- what a `MainZone-Other` band is, its two end lines (`config/blocks.md`).
+- what a `MainZone-Other` band is, its two end lines (`rulings/blocks.md`).
+
+**The stores have a directory of their own**, `rulings/` in the text and in the
+workspace (2026-12-19). They had been put in `config/` beside the files that tune
+a pass, and the language rulings in `edition/`, which holds only what a reader is
+served. Neither is a ruling's kind: a ruling judges the book, at whoever's rank
+made it, so a model's proposal sits there too, which also keeps it out of `gt/`.
 
 After those, the census of 2026-12-18 left 35 bands needing structure (tables,
 lists with headings inside them, verse), one folio, and the entity candidates.

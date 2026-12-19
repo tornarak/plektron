@@ -398,7 +398,7 @@ notation the whole project exists to protect. Closed set:
 - **`und`** — undetermined: the book leaves the form's language open. Rare, and
   never a rounding of doubt toward the likelier code.
 - **`mul`** — several: the book gives the form as a word of each. The page says
-  `mul`; `edition/lexicon/languages/` says which.
+  `mul`; `rulings/languages/` says which.
 
 **Most forms arrive with their language already ruled** (`docs/edition.md`, "A
 form's language is ruled once, by form"), nested as `<foreign xml:lang resp><seg
@@ -602,7 +602,7 @@ The store's catch-all holds headings, tables, verse and captions alike, and its
 `rank: null` says it declines to tell them apart. Give the block its real shape.
 This is the rarest of the comments and the one that authors the most markup.
 
-**A block ruled in `config/blocks.md` arrives shaped and is not yours**:
+**A block ruled in `rulings/blocks.md` arrives shaped and is not yours**:
 `<quote resp>`, `<p resp>`, or `<p><label type="heading" resp>`, its `@resp` the
 ruling's rank. Leave it, as you leave a `#mz` mark; if the page plainly sets the
 block otherwise, say so in your report and do not reshape it. What reaches you

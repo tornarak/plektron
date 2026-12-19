@@ -237,8 +237,8 @@ def check(root: Path = Path(".")) -> dict:
         if rec["see"] == form:
             errors.append(f"{rec['path']}: `see:` points at its own form")
 
-    # The language rulings sit in a subdirectory, so the per-form glob above never
-    # meets them; a malformed table is the store's error like any other.
+    # The language rulings are the cards' languages, though they live in
+    # `rulings/languages/`; a malformed table is this gate's error like any other.
     from . import rulings
     langs: dict = {}
     over: dict = {}
