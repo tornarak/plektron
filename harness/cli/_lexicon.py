@@ -121,8 +121,9 @@ def register(cli):
     opt(p, "--commit", is_flag=True, help="write the rows; report otherwise")
     opt(p, "--audit", is_flag=True,
         help="also run the coordinator's nets: a `ckt` ruling on a form holding "
-        "a sort the Chukchee Mythology key never prints, a `ckt` ruling beside "
-        "another people's name, and every quote more than three rows share")
+        "a sort rare among forms ruled Chukchee (a census of every ruling), a "
+        "`ckt` ruling beside another people's name, and every quote more than "
+        "three rows share")
 
     p = action(g, "lookup", run_lookup,
                help="a ratified native form by a typeable key, with the lines it "

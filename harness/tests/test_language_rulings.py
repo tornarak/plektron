@@ -310,22 +310,13 @@ def test_a_non_tier1_language_is_a_plain_foreign(tmp_path):
 # --- the coordinator's nets ------------------------------------------------------
 
 
-def _alphabet(tmp_path: Path) -> None:
-    """A p. 10 key of five sorts, three of them also in the Mythology key."""
+def test_the_key_sorts_leave_out_the_spirant_series(tmp_path):
     import json
-    sorts = [{"sort": s, "glosses": [{"key": "key"}] + ([{"key": "myth"}] if m else [])}
-             for s, m in [("g̣", True), ("ᵉi", True), ("ᵋ", True), ("x", False),
-                          ("g", False), ("ᵉiᵋ", False), ("b'", False)]]
     p = tmp_path / "edition" / "alphabet.json"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({"sorts": [{**s, "sort": nfd(s["sort"])} for s in sorts]}),
+    p.write_text(json.dumps({"sorts": [{"sort": s} for s in ("x", "g", "b'")]}),
                  encoding="utf-8")
-
-
-def test_the_non_chukchee_sorts_come_from_the_keys_own_glosses(tmp_path):
-    """No `myth` gloss, not the spirant series, not two Chukchee sorts together."""
-    _alphabet(tmp_path)
-    assert rulings.non_chukchee_sorts(tmp_path) == ["x", "g"]
+    assert rulings.key_sorts(tmp_path) == ["x", "g"]
 
 
 @pytest.mark.parametrize("form,hits", [
@@ -334,7 +325,16 @@ def test_the_non_chukchee_sorts_come_from_the_keys_own_glosses(tmp_path):
     ("naˊrgɪn-mñêˊɪrg̣ɪn", ["g"]),       # one plain g beside the dotted ones
 ])
 def test_a_sort_matches_only_without_a_mark_after_it(form, hits):
-    assert rulings.foreign_sorts(nfd(form), ["x", "g"]) == hits
+    assert rulings.sorts_in(nfd(form), ["x", "g"]) == hits
+
+
+def test_the_census_counts_forms_by_ruled_language():
+    """A form in several languages counts on each side; `und` and `none` on
+    neither, having no language to count for."""
+    forms = {nfd("Kīˊxmi"): {"ypk"}, nfd("naˊrgɪn"): {"ckt"},
+             nfd("gaˊx"): {"ckt", "kpy"}, nfd("xaˊx"): {"und"}}
+    assert rulings.sort_census(forms, ["x", "g"]) == {
+        "x": {"ckt": 1, "other": 2}, "g": {"ckt": 2, "other": 1}}
 
 
 def test_the_peoples_net_names_every_language_but_the_chukchee():

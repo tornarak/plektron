@@ -438,28 +438,41 @@ def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
 # question; nothing here changes a row.
 
 
-def non_chukchee_sorts(root: Path = Path(".")) -> list[str]:
-    """The sorts of the p. 10 key that the *Chukchee Mythology* key — Bogoras's
-    notation for Chukchee alone — does not print: `x`, `š`, plain `g`, `c`, `j` …
-    Derived from `edition/alphabet.json`, where every gloss names the key it came
-    from. The spirant series (`b'`, `p'` …) is left out: no instance is confirmed
-    corpus-wide, and a bare `'` is an English apostrophe as often as a sort."""
+#: A sort carried by at most this many forms ruled Chukchee is rare in Chukchee.
+RARE_IN_CKT = 2
+
+
+def key_sorts(root: Path = Path(".")) -> list[str]:
+    """The sorts of the p. 10 key, NFD, from `edition/alphabet.json`. The spirant
+    series (`b'`, `p'` …) is left out: no instance is confirmed corpus-wide, and a
+    bare `'` is an English apostrophe as often as a sort.
+
+    **Not the *Mythology* key's absences**, which were tried first: that key
+    glosses no plain `g`, and plain `g` is 15 of the corpus's 549 g's (`lexicon
+    marks`) and attested in Chukchee — uncommon, not absent. What a key glosses
+    is not what a language uses; a census of the rulings is (`sort_census`)."""
     import json
     p = Path(root) / "edition" / "alphabet.json"
     data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    nfd = lambda s: unicodedata.normalize("NFD", s)  # noqa: E731
-    myth = {nfd(s["sort"]) for s in data.get("sorts", [])
-            if "myth" in {g.get("key") for g in s.get("glosses", [])}}
-    # A sort the p. 10 key lists that is only two of the Chukchee key's sorts set
-    # together — `ᵉiᵋ` is `ᵉi` and `ᵋ` — is no evidence of anything.
-    composite = lambda s: any(s[:i] in myth and s[i:] in myth  # noqa: E731
-                              for i in range(1, len(s)))
-    return [nfd(s["sort"]) for s in data.get("sorts", [])
-            if nfd(s["sort"]) not in myth and not s["sort"].endswith("'")
-            and not composite(nfd(s["sort"]))]
+    return [unicodedata.normalize("NFD", s["sort"]) for s in data.get("sorts", [])
+            if not s["sort"].endswith("'")]
 
 
-def foreign_sorts(form: str, sorts: list[str]) -> list[str]:
+def sort_census(forms: dict[str, set[str]], sorts: list[str]) -> dict[str, dict]:
+    """`{sort: {"ckt": n, "other": m}}` — how many distinct forms ruled Chukchee,
+    and how many ruled any other language, carry each sort. `forms` maps a form to
+    the codes it is ruled in, anywhere: store or batch, form row or override."""
+    out = {s: {"ckt": 0, "other": 0} for s in sorts}
+    for form, langs in forms.items():
+        for s in sorts_in(form, sorts):
+            if "ckt" in langs:
+                out[s]["ckt"] += 1
+            if langs - {"ckt", UNDETERMINED, NOT_FOREIGN}:
+                out[s]["other"] += 1
+    return out
+
+
+def sorts_in(form: str, sorts: list[str]) -> list[str]:
     """Which of `sorts` the form holds. A sort matches only where no combining
     mark follows it, so plain `g` is not found in `g̣`, nor `c` in `č`."""
     f = unicodedata.normalize("NFD", form).casefold()
@@ -491,14 +504,18 @@ def _peoples() -> re.Pattern:
 def audit(root: Path, paths: list[Path]) -> dict:
     """The coordinator's nets over batch files, for a human to read:
 
-    - `foreign_sorts` — a `ckt` ruling on a form holding a sort Bogoras's Chukchee
-      notation never uses (`x`, `š`, plain `g` …), per `non_chukchee_sorts`;
+    - `rare_sorts` — a `ckt` ruling on a form holding a sort that at most
+      `RARE_IN_CKT` forms ruled Chukchee carry, and other languages carry more —
+      from a census of every ruling, store and batches together (`sort_census`).
+      The census is the readers' own rulings, so it can single out an outlier and
+      cannot prove a pattern; it is how a dropped mark (`naˊrgɪn` for `naˊrg̣ɪn`)
+      shows itself, as a frequency did in the ground-truth pass;
     - `beside_another_people` — a `ckt` ruling where a context line names another
       people or language (often right: Bogoras gives the neighbour's form beside
       the Chukchee one);
     - `shared_quotes` — a quote more than three rows carry.
     """
-    sorts, peoples = non_chukchee_sorts(root), _peoples()
+    sorts, peoples = key_sorts(root), _peoples()
     rows: list[tuple[str, str, str]] = []
     for p in paths:
         for line in Path(p).read_text(encoding="utf-8").splitlines():
@@ -507,9 +524,25 @@ def audit(root: Path, paths: list[Path]) -> dict:
                 rows.append((c[0], c[1], c[3]))
             elif len(c) == 6 and c[0] != "page" and not set(c[0]) <= set("-"):
                 rows.append((c[2], c[3], c[5]))
-    ckt = {unicodedata.normalize("NFD", f) for f, lang, _ in rows if "ckt" in lang.split()}
-    by_sort = [{"form": f, "sorts": " ".join(h)} for f, lang, _ in rows
-               if lang == "ckt" and (h := foreign_sorts(f, sorts))]
+    nfd = lambda s: unicodedata.normalize("NFD", s)  # noqa: E731
+    ruled: dict[str, set[str]] = {}
+    for f, (lang, _st) in languages(root).items():
+        ruled.setdefault(nfd(f), set()).update(lang.split())
+    for (_pg, _ln, f), (lang, _st) in language_overrides(root).items():
+        ruled.setdefault(nfd(f), set()).update(lang.split())
+    for f, lang, _ in rows:
+        ruled.setdefault(nfd(f), set()).update(lang.split())
+    census = sort_census(ruled, sorts)
+    ckt = {nfd(f) for f, lang, _ in rows if "ckt" in lang.split()}
+    by_sort = []
+    for f, lang, _ in rows:
+        if "ckt" not in lang.split():
+            continue
+        rare = [f"{s} ({census[s]['ckt']} ckt, {census[s]['other']} other)"
+                for s in sorts_in(f, sorts)
+                if census[s]["ckt"] <= RARE_IN_CKT and census[s]["other"] > census[s]["ckt"]]
+        if rare:
+            by_sort.append({"form": f, "sorts": "; ".join(rare)})
     from .paths import all_refs
     near = []
     for f in language_pending(root, all_refs(root, "gt/ocr")):
@@ -519,5 +552,5 @@ def audit(root: Path, paths: list[Path]) -> dict:
             if named:
                 near.append({"form": f["form"], "names": " ".join(named),
                              "contexts": f["count"]})
-    return {"foreign_sorts": by_sort, "beside_another_people": near,
+    return {"rare_sorts": by_sort, "beside_another_people": near,
             "shared_quotes": shared_quotes(paths)}
