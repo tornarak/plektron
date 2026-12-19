@@ -119,6 +119,24 @@ def test_a_ruled_attribution_stays_where_the_print_sets_it():
         '<p>More.</p><div class="attribution">Recorded from B.</div>')
 
 
+def test_a_heading_links_nothing_but_still_counts_its_mention(tmp_path):
+    """The editor's ruling: no entity or lexicon link inside a heading. The TEI
+    keeps the `<rs>` and the render still lists the ref; only the anchor goes."""
+    from harness.tei_html import render
+    p = tmp_path / "chukchi-1-021.xml"
+    p.write_text(
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/><text><body>'
+        '<pb n="1"/><p><label type="title" resp="#llm">THE '
+        '<rs ref="people:chukchi" resp="#mz">CHUKCHEE</rs>.</label></p>'
+        '<p>The <rs ref="people:chukchi" resp="#mz">Chukchee</rs> live.</p>'
+        "</body></text></TEI>", encoding="utf-8")
+    r = render(p, flags=False)
+    head, prose = r["html"].split("</h2>")
+    assert 'class="book-title"' in head and "<a " not in head
+    assert '<a class="rs ent' in prose
+    assert r["refs"] == ["people:chukchi"]
+
+
 # --- validate re-derives a #gt block ------------------------------------------
 
 def _block_errors(tmp_path: Path, doc: str) -> list[str]:

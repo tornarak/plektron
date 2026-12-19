@@ -553,6 +553,12 @@ class Renderer:
         #: An anchor inside an anchor is not markup HTML has, so the entity link
         #: is the one that survives and a Tier-1 handle inside it renders flat.
         self.in_ref = False
+        #: True while rendering a heading's words. **A heading carries no link**
+        #: (the editor's ruling, 2026-12-18): a title broken up by entity and
+        #: lexicon anchors reads as a list of things to click. The TEI keeps its
+        #: `<rs>` and `<foreign>` — the mention is real, and is still counted in
+        #: `refs` and `forms` — and only the anchor is withheld here.
+        self.in_head = False
         #: `{kind, number, plate}` per marked cross-reference in the prose, in
         #: document order. **Handles, not answers** — where each one points is
         #: `web/edition.figref_rows`'s, for `el_figure`'s reason. Read off the
@@ -595,6 +601,15 @@ class Renderer:
             if kid.tail:
                 out.append(self.text(kid.tail))
         return "".join(out)
+
+    def head_inline(self, el, skip=None) -> str:
+        """`inline`, for a heading's words: every entity and lexicon span in it is
+        set as plain text (`in_head`)."""
+        inside, self.in_head = self.in_head, True
+        try:
+            return self.inline(el, skip)
+        finally:
+            self.in_head = inside
 
     def text(self, s: str) -> str:
         """A text node, escaped, and accumulated for what looks back through it.
@@ -762,6 +777,11 @@ class Renderer:
             return (f'<span class="tier1{cls}"{_lang_attr(lang)} '
                     f'title="{escape(why)}"{extra}>{body}</span>')
         self.forms.append(key)
+        if self.in_head:
+            # A heading's words link nowhere (`in_head`): no `data-key` either,
+            # which is what the preview script hooks.
+            return (f'<span class="tier1{cls}"{_lang_attr(lang)} '
+                    f'title="{escape(why)}"{extra}>{body}</span>')
         # Inside an entity reference the enclosing `<a>` is the link, so this is
         # a span. `data-key` stays on it: the form is still what it is, and the
         # index of forms above is what `lexicon` counts, so neither the styling
@@ -862,6 +882,10 @@ class Renderer:
             # says so; the page still renders, with the words and no link.
             href = ""
         if not href:
+            return f'<span class="{kind}" data-type="{escape(typ)}">{body}</span>'
+        if self.in_head:
+            # Counted, not linked (`in_head`): the mention stays in `refs`.
+            self.refs.append(ref)
             return f'<span class="{kind}" data-type="{escape(typ)}">{body}</span>'
         self.tabindex += 1
         tabindex = self.tabindex
@@ -1004,21 +1028,21 @@ class Renderer:
             nums = re.findall(r"\d+", "".join(only.itertext()))
             en = f"Notes to No. {nums[0]}" if len(nums) == 1 else ""
             src = (f'<span class="src"{_lang_attr(_text_lang(el))}>'
-                   f'{self.inline(only)}</span>')
+                   f'{self.head_inline(only)}</span>')
             return (f'<h3 class="notes-head"><span lang="en">{escape(en)}</span>{src}</h3>'
-                    if en else f'<h3 class="notes-head">{self.inline(only)}</h3>')
+                    if en else f'<h3 class="notes-head">{self.head_inline(only)}</h3>')
         if only is not None and only.get("type") == "heading":
             # A heading `config/blocks.md` ruled, outside the ToC (the
             # incantations' numbered heads): set as one, with no title supplied.
-            return f'<h3 class="block-head">{self.inline(only)}</h3>'
+            return f'<h3 class="block-head">{self.head_inline(only)}</h3>'
         if only is not None and only.get("type") == "title":
             # The work's own title where its text begins (`1-021`), ruled.
-            return f'<h2 class="book-title">{self.inline(only)}</h2>'
+            return f'<h2 class="book-title">{self.head_inline(only)}</h2>'
         if only is not None and self._printed_head(el):
             # The printed head a bilingual milestone stands for: the keyed line,
             # set as the source under the English heading above it.
             return (f'<p class="src printed-head"{_lang_attr(_text_lang(el))}>'
-                    f'{self.inline(only)}</p>')
+                    f'{self.head_inline(only)}</p>')
         cls = f"opens-{self.opens}" if el is self.page_first else ""
         if self.translations is not None:
             return self.translated(el, self.inline(el), block=True, cls=cls)
@@ -1132,7 +1156,7 @@ class Renderer:
         return f"<blockquote>{self.blocks(el)}</blockquote>"
 
     def el_head(self, el) -> str:
-        return f"<h3>{self.inline(el)}</h3>"
+        return f"<h3>{self.head_inline(el)}</h3>"
 
     def el_milestone(self, el) -> str:
         # A milestone is a boundary, not a container — TEI's answer to a heading
@@ -1262,7 +1286,7 @@ class Renderer:
         if parent is not None and etree.QName(parent).localname == "list":
             return f'<li class="label">{self.inline(el)}</li>'
         cls = "runin runin-title" if _set_in_title_case(el) else "runin"
-        return f'<span class="{cls}">{self.inline(el)}</span>'
+        return f'<span class="{cls}">{self.head_inline(el)}</span>'
 
     def el_table(self, el) -> str:
         """A table, and **its `<head>` as the caption**.
