@@ -94,6 +94,7 @@ from .layout import stem_for
 from .lines import page_lines
 from .ns import TEI_NS
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
+from .seam import PART_OF_BITS
 from .state import (
     MILESTONE_UNITS,
     NOTE_MARKERS,
@@ -569,6 +570,111 @@ def _opens_comment(ref: str, root: Path) -> str:
                 'a gt/zones/ it no longer has; measure it again with `harness zones '
                 'opens` and commit the receipt -->')
     return f'      <!-- opens: {rec["opens"]} (measured off the raster: data/opens.json) -->'
+
+
+def _zone_opens(ref: str, root: Path) -> str:
+    """`continued` or `fresh` off the keyed label of the page's first prose band
+    that sets a line, or `""` where it has none. The `zone-opens:` witness, for a
+    page other than the one being built."""
+    ocr, _ = _inputs(ref, root)
+    recs = page_lines(ocr, root, ref=ref)
+    bands = _bands(ref, root)
+    buckets = _assign(recs, bands)
+    for b, k in zip(bands, buckets[:-1], strict=True):
+        if b["label"] in PROSE and any((r.get("text") or "").strip()
+                                       and not r.get("in_figdesc") for r in k):
+            return "continued" if b["label"] == "MainZone-Continued" else "fresh"
+    return ""
+
+
+def text_neighbour(ref: str, root: Path, step: int) -> str | None:
+    """The nearest page before (`step=-1`) or after (`step=1`) `ref` in its part
+    that the generator can build, stepping over leaves ruled not a text page — a
+    paragraph runs past a plate. `None` where a text page without its inputs, or
+    the part's edge, comes first: nothing joins across a page nobody has read."""
+    from .refs import parse_ref
+    from .zones import is_exempt
+    part, idx = parse_ref(ref)
+    while True:
+        idx += step
+        if idx < 1:
+            return None
+        nxt = f"{part}-{idx:03d}"
+        # The exemption ruling first, and never `scans/`: the rasters are derived
+        # and absent from a clone, and the page must build the same without them.
+        if is_exempt(nxt, root):
+            continue
+        ocr, zones = _inputs(nxt, root)
+        return nxt if ocr.exists() and zones.exists() else None
+
+
+def seam_verdict(ref: str, root: Path,
+                 ruled: dict | None = None) -> tuple[str, str]:
+    """`(verdict, basis)` for the gap *before* `ref`: does a paragraph or quotation
+    run across it? `verdict` is `continued`, `fresh`, or `""` (unsettled).
+
+    **Two witnesses, and a ruling where they do not settle it.** The measured
+    first-line indent (`data/opens.json`, `zones opens`) and the keyed zone label
+    are independent — ink against a human's keying — and where both say the same
+    the gap is that (`witnesses`). With no measurable indent (a page opening on a
+    heading) the label alone may say `fresh`, which is what an unwritten seam
+    means anyway (`label`); it may not alone say `continued`, which writes markup
+    on two pages. Anything else is `unsettled` until `config/seams.md` rules it
+    (`ruled`), and `tei gaps` lists it. `seam.OPENS_MEANS` reads the indent.
+    """
+    from .seam import OPENS_MEANS
+    from .zones import zones_digest
+    ruled = rulings.seams(root) if ruled is None else ruled
+    if ref in ruled:
+        g = ruled[ref][0]
+        return ("continued" if g == "continues" else "fresh"), "ruled"
+    rec = load_opens(root).get("pages", {}).get(ref)
+    ink = (OPENS_MEANS.get(rec["opens"])
+           if rec and rec.get("zones") == zones_digest(ref, root) else None)
+    label = _zone_opens(ref, root)
+    if ink and ink == label:
+        return ink, "witnesses"
+    if ink is None and label == "fresh":
+        return "fresh", "label"
+    return "", "unsettled"
+
+
+#: The flow elements a seam marks, and what a page's edge may hold beside them.
+_FLOW = re.compile(r"^\s*<(?:p|quote)(?=[\s>])")
+_FURNITURE = re.compile(r"^\s*(?:<(?:pb|milestone|figure|note|gap)\b|<!--)")
+
+
+def _mark_seams(body: list[str], before: str, after: str) -> list[str]:
+    """`@part` on the page's first and last flow element, from the verdicts on
+    the gaps either side: `F` began earlier, `I` runs past, `M` both. A page
+    edge holding something other than a paragraph or a quotation (a list, a
+    table) is left unmarked — `att.fragmentable` does not reach it."""
+    def edge(order) -> int | None:
+        for i in order:
+            if _FURNITURE.match(body[i]):
+                continue
+            return i if _FLOW.match(body[i]) else None
+        return None
+    first = edge(range(len(body))) if before == "continued" else None
+    last = edge(range(len(body) - 1, -1, -1)) if after == "continued" else None
+    out = list(body)
+    for i in {i for i in (first, last) if i is not None}:
+        # A `<quote>` is outside TEI's `att.fragmentable`: its first or last `<p>`
+        # carries the seam (`seam.part_bearer`), the paragraph that runs across.
+        ps = list(re.finditer(r"<p(?=[\s>])", out[i]))
+        if not ps:
+            continue
+        if not re.match(r"^\s*<quote", out[i]):
+            ps = ps[:1]
+        bits: dict[int, list[bool]] = {}
+        if i == first:
+            bits.setdefault(ps[0].end(), [False, False])[0] = True
+        if i == last:
+            bits.setdefault(ps[-1].end(), [False, False])[1] = True
+        for at in sorted(bits, reverse=True):
+            part = PART_OF_BITS[tuple(bits[at])]
+            out[i] = f'{out[i][:at]} part="{part}"{out[i][at:]}'
+    return out
 
 
 def _producer(ref: str, root: Path) -> provenance.Producer:
@@ -1305,7 +1411,7 @@ def build(ref: str, root: Path = Path("."),
            "figures": 0, "notes_anchored": 0, "noterefs": 0,
            "milestones": 0, "milestones_missing": 0, "commentary": 0,
            "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
-           "blocks_ruled": 0}
+           "blocks_ruled": 0, "seam_before": "", "seam_after": ""}
     # Counted off the verdicts and not off the comments below, because the two
     # answer different questions and only one of them is about this page: a
     # closed hyphen leaves no mark in the file at all, which is the point of
@@ -1995,6 +2101,20 @@ def build(ref: str, root: Path = Path("."),
     flush_hyphens(lambda _: True)
 
     rep["unknown_labels"] = ",".join(sorted(unknown))
+    # **The seam, by rule.** Each gap's verdict is the two witnesses' where they
+    # agree, a ruling where they do not (`seam_verdict`), and it lands on both
+    # sides of the gap: this page's first flow element if a paragraph runs in,
+    # its last if one runs out to the next text page.
+    seam_rulings = rulings.seams(root)
+    before = after = ""
+    if text_neighbour(ref, root, -1) is not None:
+        before, basis = seam_verdict(ref, root, seam_rulings)
+        if consulted is not None:
+            consulted.gaps[ref] = (before, basis)
+    if (nxt := text_neighbour(ref, root, 1)) is not None:
+        after, _ = seam_verdict(nxt, root, seam_rulings)
+    body = _mark_seams(body, before, after)
+    rep["seam_before"], rep["seam_after"] = before, after
     # Counted off the emitted markup rather than tallied as it is built: what the
     # file actually carries is the thing a reviewer meets, and a counter kept
     # alongside can disagree with it.
@@ -2088,5 +2208,5 @@ def skipped(ref: str, why: str = "") -> dict:
             "figures": 0, "notes_anchored": 0, "noterefs": 0,
             "milestones": 0, "milestones_missing": 0, "commentary": 0,
             "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
-            "blocks_ruled": 0,
+            "blocks_ruled": 0, "seam_before": "", "seam_after": "",
             "written": False, "why": why}

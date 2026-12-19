@@ -257,8 +257,9 @@ structure patches (`docs/open-questions.md`).
 
 What crosses a page boundary is folded by `harness tei ledger` out of `tei/`. A page
 carries `<!-- opens: … -->`, the first line's indent as `zones opens` measured it
-off the raster, beside the keyed label's `zone-opens:`; the seam's verdict
-(`@part`) waits on a store of its own.
+off the raster, beside the keyed label's `zone-opens:`. Where the two agree the
+generator writes the seam (`@part`) on both pages; `tei gaps` lists the gaps they
+do not settle, and `tei seam` rules one in `config/seams.md`.
 
 # Current pipeline
 

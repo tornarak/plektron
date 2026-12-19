@@ -139,6 +139,68 @@ def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
     return out
 
 
+SEAMS = "seams.md"
+SEAM_RULINGS = ("continues", "fresh")
+_SEAM_HEADER = "| ref | ruling | by | note |"
+
+
+def seams(root: Path = Path(".")) -> dict[str, tuple[str, str, str]]:
+    """`{ref: (ruling, by, note)}` from `config/seams.md`, keyed by the page *after*
+    the gap. A ruling settles a gap the two witnesses do not — the measured indent
+    (`data/opens.json`) and the zone label — and so must say why (`note`)."""
+    path = Path(root) / "config" / SEAMS
+    out: dict[str, tuple[str, str, str]] = {}
+    for no, (ref, ruling, by, note) in _rows(path, 4):
+        where = f"{path.name}:{no}"
+        try:
+            ref = norm_ref(ref)
+        except ValueError as e:
+            raise Malformed(f"{where}: {e}") from e
+        if ruling not in SEAM_RULINGS:
+            raise Malformed(f"{where}: ruling {ruling!r} — one of "
+                            f"{', '.join(SEAM_RULINGS)}")
+        if not _BY.fullmatch(by):
+            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
+        if not note:
+            raise Malformed(f"{where}: a seam ruling overrides the witnesses, so it "
+                            "says why")
+        if ref in out:
+            raise Malformed(f"{where}: {ref} is ruled twice")
+        out[ref] = (ruling, by, note)
+    return out
+
+
+def set_seam(root: Path, ref: str, ruling: str, note: str, by: str = "ed",
+             commit: bool = False) -> dict:
+    """Write (or replace) the ruling on the gap before `ref` in `config/seams.md`.
+    Report-only unless `commit`; the table is checked whole before it is written."""
+    ref = norm_ref(ref)
+    if ruling not in SEAM_RULINGS:
+        raise Malformed(f"ruling {ruling!r} — one of {', '.join(SEAM_RULINGS)}")
+    note = " ".join(note.split()).replace("|", "/")
+    if not note:
+        raise Malformed("a seam ruling overrides the witnesses, so it says why")
+    path = Path(root) / "config" / SEAMS
+    before = seams(root)
+    was = before.get(ref)
+    rows = {**before, ref: (ruling, by, note)}
+    if commit:
+        text = (path.read_text(encoding="utf-8") if path.exists() else
+                "# The seams the witnesses do not settle: the editor's rulings\n\n"
+                "Keyed by the page *after* the gap. `continues`: a paragraph or "
+                "quotation runs across it, and the generator writes `@part` on both "
+                "sides; `fresh`: it does not. A gap the measured indent and the zone "
+                "label agree on needs no row. Written by `harness tei seam`.\n\n")
+        head = text.split(_SEAM_HEADER)[0].rstrip("\n") + "\n\n"
+        body = "\n".join(f"| {r} | {g} | {b} | {n} |" for r, (g, b, n) in sorted(rows.items()))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"{head}{_SEAM_HEADER}\n|---|---|---|---|\n{body}\n",
+                        encoding="utf-8")
+        seams(root)
+    return {"ref": ref, "ruling": ruling, "was": was[0] if was else "",
+            "by": by, "note": note, "committed": commit}
+
+
 BLOCKS = "blocks.md"
 #: What a `MainZone-Other` band may be ruled. The store's catch-all declines to
 #: tell a heading from a table from verse; these are the shapes a rule can then
@@ -669,6 +731,9 @@ class Consulted:
     #: The bands the generator left unresolved, with the anchor and `seen` a
     #: ruling on each would be written against: `tei blocks`' worklist.
     asked: list[dict] = field(default_factory=list)
+    #: `{ref: (verdict, basis)}` for every gap the generator judged, keyed by the
+    #: page after it: `tei gaps`' worklist, and `config/seams.md`'s anchors.
+    gaps: dict[str, tuple[str, str]] = field(default_factory=dict)
 
 
 #: What a dead row costs, by kind. A dead hyphen, note or form row applies to
@@ -679,7 +744,8 @@ class Consulted:
 #: meant to, or splits what it should not. Those two are errors. A dead block
 #: ruling's band is unresolved again and says so on the page, so it reports.
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
-              "override": "error", "columns": "error", "block": "report"}
+              "override": "error", "columns": "error", "block": "report",
+              "seam": "report"}
 
 
 def _column_rows(root: Path) -> dict[str, list[dict]]:
@@ -773,6 +839,12 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "why": "the form stands on no such line; lookup falls "
                                 "through to the form table"})
     rows.extend(_dead_columns(root))
+    ruled_seams = seams(root)
+    for ref in sorted(ruled_seams):
+        if used.gaps.get(ref, ("", ""))[1] != "ruled":
+            rows.append({"kind": "seam", "key": ref, "cost": DEAD_COSTS["seam"],
+                         "why": "no generated page has a text page before it to "
+                                "join; the ruling applies to nothing"})
     ruled_blocks = blocks(root)
     moved = []
     for key, b in ruled_blocks.items():
@@ -792,7 +864,7 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
               "form": len(languages(root)), "override": len(language_overrides(root)),
               "columns": sum(len(v) for v in _column_rows(root).values()),
-              "block": len(ruled_blocks)}
+              "block": len(ruled_blocks), "seam": len(ruled_seams)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

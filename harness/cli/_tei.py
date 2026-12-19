@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import click
+
 from .. import lookup
 from ..context import build_context
 from ..emit import emit_lines
@@ -20,7 +22,6 @@ from ..ids import fix_page as fix_ids
 from ..layout import stem_for
 from ..parallel import ptrack
 from ..render import mode, progress, report, rule
-from ..seam import set_seam
 from ..state import build_ledger, entry_state, ledger_rows
 from ..validate import check_corpus_header, validate
 from ._common import (
@@ -116,13 +117,20 @@ def register(cli):
         help="write the canonical ids (and neighbours' pointers); "
              "without it, report what would change")
 
+    p = action(g, "gaps", run_gaps, section="Seam state",
+               help="the gaps between text pages that neither the two witnesses "
+               "nor a ruling settle — the measured first-line indent "
+               "(data/opens.json) and the zone label disagree, or only the label "
+               "speaks and it says continued. Each row is the page after the gap, "
+               "its predecessor, and both witnesses. Measurement: always exit 0")
+    refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
+
     p = action(g, "seam", run_seam, section="Seam state",
                constraints=(require_exactly_one("continues", "fresh"),),
-               help="record whether an element runs across the gap BEFORE "
-               "this page, writing @part on this page's first top-level element and "
-               "the previous page's last. The page after the gap writes both ends, "
-               "because it is the only one holding both witnesses. Preview unless "
-               "--commit")
+               help="rule whether a paragraph or quotation runs across the gap "
+               "BEFORE this page, in config/seams.md — for a gap `tei gaps` lists. "
+               "The generator writes @part on both sides from the ruling. "
+               "Preview unless --commit")
     # No `--all`: `--continues`/`--fresh` is an assertion about *this* seam, and a
     # corpus-wide "everything continues" is not a claim anyone could mean.
     refs_arg(p, extra=" — each the page AFTER its gap, e.g. 1-100 for the "
@@ -136,10 +144,12 @@ def register(cli):
     opt(p, "--continues", is_flag=True,
         help="an element carries across: this page opens mid-element")
     opt(p, "--fresh", is_flag=True,
-        help="clean break: this page opens a new element. Clears the "
-             "claim on both sides if one was recorded")
+        help="clean break: this page opens a new element")
+    opt(p, "--note", type=str, default="", metavar="TEXT",
+        help="why — a ruling overrides the witnesses, so it says what the page "
+             "shows; required")
     opt(p, "--commit", is_flag=True,
-        help="write both files; without it, report what would change")
+        help="write config/seams.md; without it, report what would change")
 
     p = action(g, "ledger", run_ledger, section="Seam state",
                help="the seam table across every scan — folio, heading "
@@ -381,16 +391,41 @@ def run_ids(a) -> int:
 def run_seam(a) -> int:
     # Exactly one of `--continues`/`--fresh` is the parser's business and is
     # declared there; by here one of them is set.
-    a.open_gap = a.continues
-    refs = page_refs(a)
-    if a.commit and len(refs) > 1:
-        with progress("previewing") as tick:
-            for r in ptrack(refs, tick):
-                set_seam(r, a.open_gap, a.root, commit=False)
-    with progress("writing" if a.commit else "checking") as tick:
-        rows = [(r, set_seam(r, a.open_gap, a.root, commit=a.commit))
-                for r in ptrack(refs, tick)]
+    from ..rulings import Malformed, set_seam
+
+    ruling = "continues" if a.continues else "fresh"
+    try:
+        rows = [(r, set_seam(a.root, r, ruling, a.note, commit=a.commit))
+                for r in page_refs(a)]
+    except Malformed as e:
+        raise click.UsageError(str(e)) from None
     out_per_ref(a, rows)
+    return 0
+
+
+def run_gaps(a) -> int:
+    """Measurement: always exit 0. One rule with the generator: `seam_verdict`."""
+    from ..generate import _zone_opens, seam_verdict, text_neighbour
+    from ..rulings import seams
+    from ..seam import OPENS_MEANS
+    from ..zones import load_opens
+
+    refs = page_refs(a) or _generatable(a.root)
+    ruled, opens = seams(a.root), load_opens(a.root).get("pages", {})
+    rows = []
+    with progress("judging gaps") as tick:
+        for ref in ptrack(refs, tick):
+            prev = text_neighbour(ref, a.root, -1)
+            if prev is None:
+                continue
+            verdict, basis = seam_verdict(ref, a.root, ruled)
+            if verdict:
+                continue
+            ink = (opens.get(ref) or {}).get("opens", "")
+            rows.append({"ref": ref, "prev": prev, "opens": ink or "unmeasured",
+                         "means": OPENS_MEANS.get(ink, "—"),
+                         "label": _zone_opens(ref, a.root) or "none"})
+    out(a, rows)
     return 0
 
 

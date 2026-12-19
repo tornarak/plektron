@@ -1924,9 +1924,21 @@ def _rule_seam_shape(root, q, ctx, r: Report) -> None:
     unsettled; a run-on <list> or <table> is refused by `seam` for that reason
     rather than given a pointer that resolves to nothing.
     """
-    from .seam import body_elements
-    spanning = body_elements(root)
-    edge = {id(el) for el in (spanning[:1] + spanning[-1:])}
+    from .seam import flow_elements, part_bearer
+    # The edges of the *flow*: a page's notes and figures stand after its last
+    # paragraph, and the paragraph is what runs across the gap — inside a
+    # `<quote>`, its first or last `<p>`, `@part` being undefined on `<quote>`.
+    spanning = flow_elements(root)
+    # **The elements themselves, never `id()`**: lxml frees a proxy nothing holds,
+    # so the id of a bearer found here and dropped is reused by the next element
+    # the walk below touches (`ids.py` has the same trap).
+    edge = spanning[:1] + spanning[-1:]
+    if spanning:
+        edge += [b for b in (part_bearer(spanning[0], "first"),
+                             part_bearer(spanning[-1], "last")) if b is not None]
+
+    def at_edge(el) -> bool:
+        return any(el is e for e in edge)
     for el in root.iter():
         if not isinstance(el.tag, str):
             continue
@@ -1935,13 +1947,13 @@ def _rule_seam_shape(root, q, ctx, r: Report) -> None:
             if el.get("part") not in ("I", "M", "F"):
                 r.errors.append(
                     f"@part={el.get('part')!r} on <{name}> — TEI allows I, M or F")
-            elif id(el) not in edge:
+            elif not at_edge(el):
                 r.errors.append(
                     f"@part on <{name}>, which is neither the first nor the last "
                     "top-level element of <body> — nothing in the middle of a "
                     "page spans either gap")
         for att in ("prev", "next"):
-            if el.get(att) is not None and id(el) not in edge:
+            if el.get(att) is not None and not at_edge(el):
                 r.errors.append(
                     f"@{att} on <{name}>, which is neither the first nor the last "
                     "top-level element of <body> — only those touch a gap")

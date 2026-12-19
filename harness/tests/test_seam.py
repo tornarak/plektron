@@ -61,140 +61,24 @@ def two_pages(tmp_path, first='<pb n="1"/><p>a</p><p>b</p>',
 
 # ------------------------------------------------------------- the basic write
 
-def test_continues_marks_both_sides(tmp_path):
-    two_pages(tmp_path)
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert part_of(tmp_path, "1-010", -1) == "I"   # begins there, runs past
-    assert part_of(tmp_path, "1-011", 0) == "F"    # began earlier, ends here
 
-
-def test_untouched_elements_stay_untouched(tmp_path):
-    two_pages(tmp_path)
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert part_of(tmp_path, "1-010", 0) is None
-    assert part_of(tmp_path, "1-011", -1) is None
-
-
-def test_preview_writes_nothing(tmp_path):
-    two_pages(tmp_path)
-    out = seam.set_seam("1-011", True, tmp_path)
-    assert [c["to"] for c in out["changes"]] == ["I", "F"]
-    assert part_of(tmp_path, "1-010", -1) is None
-    assert part_of(tmp_path, "1-011", 0) is None
 
 
 # --------------------------------------------- order independence, the real one
 
-def test_an_element_open_at_both_ends_becomes_M(tmp_path):
-    """1-011 holds a single paragraph spanning the whole page: it is continued
-    from 1-010 and continues into 1-012. Whichever seam is declared second must
-    add its bit rather than overwrite the first one's."""
-    page(tmp_path, "1-010", '<pb n="1"/><p>a</p>')
-    page(tmp_path, "1-011", '<pb n="2"/><p>b</p>')
-    page(tmp_path, "1-012", '<pb n="3"/><p>c</p>')
-    seam.set_seam("1-011", True, tmp_path, commit=True)   # gap 10|11
-    assert part_of(tmp_path, "1-011", 0) == "F"
-    seam.set_seam("1-012", True, tmp_path, commit=True)   # gap 11|12
-    assert part_of(tmp_path, "1-011", 0) == "M"           # not overwritten to I
 
-
-def test_declaring_the_seams_in_the_other_order_gives_the_same_result(tmp_path):
-    page(tmp_path, "1-010", '<pb n="1"/><p>a</p>')
-    page(tmp_path, "1-011", '<pb n="2"/><p>b</p>')
-    page(tmp_path, "1-012", '<pb n="3"/><p>c</p>')
-    seam.set_seam("1-012", True, tmp_path, commit=True)
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert part_of(tmp_path, "1-011", 0) == "M"
-
-
-def test_repeating_a_seam_is_idempotent(tmp_path):
-    two_pages(tmp_path)
-    for _ in range(3):
-        seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert (part_of(tmp_path, "1-010", -1), part_of(tmp_path, "1-011", 0)) == ("I", "F")
 
 
 # ------------------------------------------------------------- reversing a call
 
-def test_fresh_clears_both_sides(tmp_path):
-    two_pages(tmp_path)
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    seam.set_seam("1-011", False, tmp_path, commit=True)
-    assert part_of(tmp_path, "1-010", -1) is None
-    assert part_of(tmp_path, "1-011", 0) is None
-
-
-def test_fresh_leaves_the_other_gap_alone(tmp_path):
-    """A corrected verdict returns the element to exactly the state the *other*
-    seam left it in — M drops to I, not to nothing."""
-    page(tmp_path, "1-010", '<pb n="1"/><p>a</p>')
-    page(tmp_path, "1-011", '<pb n="2"/><p>b</p>')
-    page(tmp_path, "1-012", '<pb n="3"/><p>c</p>')
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    seam.set_seam("1-012", True, tmp_path, commit=True)
-    assert part_of(tmp_path, "1-011", 0) == "M"
-    seam.set_seam("1-011", False, tmp_path, commit=True)  # 10|11 was wrong
-    assert part_of(tmp_path, "1-011", 0) == "I"           # still runs into 1-012
 
 
 # ------------------------------------------------------------------- refusals
 
-def test_a_run_on_list_is_linked_rather_than_parted(tmp_path):
-    """TEI's att.fragmentable omits <list>, so the same fact is spelled as a
-    @prev/@next pair. Ids are minted from the canonical position, never invented."""
-    page(tmp_path, "1-010", '<pb n="1"/><list><item>x</item></list>')
-    page(tmp_path, "1-011", '<pb n="2"/><list><item>y</item></list>')
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    a = etree.parse(str(tmp_path / "tei" / "chukchi-1-010.xml")).getroot()
-    b = etree.parse(str(tmp_path / "tei" / "chukchi-1-011.xml")).getroot()
-    ea, eb = seam.body_elements(a)[-1], seam.body_elements(b)[0]
-    assert ea.get(XML_ID) == "list-1-010-1" and eb.get(XML_ID) == "list-1-011-1"
-    assert ea.get("next") == "#list-1-011-1"
-    assert eb.get("prev") == "#list-1-010-1"
-    assert ea.get("part") is None and eb.get("part") is None
 
 
-def test_mixed_kinds_are_refused_on_continues(tmp_path):
-    """A <p> ending one page and a <list> opening the next are two elements, not
-    one carrying across. Refuse naming both rather than parting the half that
-    happens to be fragmentable — a half-written seam is worse than none."""
-    page(tmp_path, "1-010", '<pb n="1"/><p>a</p>')
-    page(tmp_path, "1-011", '<pb n="2"/><list><item>y</item></list>')
-    out = seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert out["changes"] == []
-    assert len(out["refused"]) == 1
-    assert "cannot be one element carrying across" in out["refused"][0]["why"]
-    assert part_of(tmp_path, "1-010", -1) is None
 
 
-def test_mixed_kinds_are_fine_on_fresh(tmp_path):
-    """The ordinary clean break: a page ends with a list, the next opens with a
-    paragraph. Refusing here would fire on normal pages."""
-    page(tmp_path, "1-010", '<pb n="1"/><list><item>x</item></list>')
-    page(tmp_path, "1-011", '<pb n="2"/><p>b</p>')
-    out = seam.set_seam("1-011", False, tmp_path, commit=True)
-    assert out["refused"] == [] or all(
-        "cannot be one element" not in r["why"] for r in out["refused"])
-
-
-def test_an_uncollated_predecessor_is_refused(tmp_path):
-    page(tmp_path, "1-011", '<pb n="2"/><p>c</p>')
-    with pytest.raises(ValueError, match="work in scan order"):
-        seam.set_seam("1-011", True, tmp_path)
-
-
-def test_the_first_scan_of_a_part_has_no_gap_before_it(tmp_path):
-    page(tmp_path, "1-001", '<pb n="1"/><p>a</p>')
-    with pytest.raises(ValueError, match="no gap before it"):
-        seam.set_seam("1-001", True, tmp_path)
-
-
-def test_pb_and_milestone_are_never_the_spanning_element(tmp_path):
-    """They are points in the text, not containers; nothing spans a gap as one."""
-    page(tmp_path, "1-010", '<pb n="1"/><p>a</p>')
-    page(tmp_path, "1-011", '<pb n="2"/><milestone unit="chapter" n="chI"/><p>c</p>')
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert part_of(tmp_path, "1-011", 0) == "F"
 
 
 # -------------------------------------------------------------- the gate agrees
@@ -202,12 +86,6 @@ def test_pb_and_milestone_are_never_the_spanning_element(tmp_path):
 def gate(tmp_path, ref):
     return validate(tmp_path / "tei" / f"chukchi-{ref}.xml", None)
 
-
-def test_the_gate_accepts_part_where_seam_puts_it(tmp_path):
-    two_pages(tmp_path)
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert not [e for e in gate(tmp_path, "1-011").errors if "@part" in e]
-    assert not [e for e in gate(tmp_path, "1-010").errors if "@part" in e]
 
 
 def test_the_gate_rejects_part_in_the_middle_of_a_page(tmp_path):
@@ -335,12 +213,6 @@ def test_tail_sees_a_terminal_stop_through_a_closing_quote(tmp_path):
     assert seam.tail("1-011", tmp_path)["ends_sentence"] is True
 
 
-def test_tail_carries_any_verdict_already_recorded(tmp_path):
-    """So a re-run can see the gap was already decided rather than re-deciding."""
-    two_pages(tmp_path)
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert seam.tail("1-011", tmp_path)["part"] == "I"
-
 
 def test_a_terminal_stop_does_not_settle_the_seam(tmp_path):
     """The live case: 1-100 ends a numbered list at item 14 with a full stop and
@@ -407,12 +279,6 @@ def boundary(tmp_path: Path, ref: str) -> str:
     from harness.state import build_ledger
     return build_ledger(tmp_path)[ref]["boundary"]
 
-
-def test_a_marked_part_reads_open(tmp_path):
-    scans(tmp_path, "1-010", "1-011")
-    two_pages(tmp_path)
-    seam.set_seam("1-011", True, tmp_path, commit=True)
-    assert boundary(tmp_path, "1-010") == "open"
 
 
 def test_a_linked_list_reads_open_though_it_carries_no_part(tmp_path):
@@ -557,79 +423,6 @@ def test_the_witness_sits_after_pb_and_not_before_it(tmp_path):
 
 # --- the two witnesses to how a page opens -----------------------------------
 
-def _opened(tmp_path, opens: str, zone_opens: str) -> str:
-    """A page carrying both comments, and the `witnesses` string `seam` reports."""
-    from harness.seam import _witnesses
-    p = tmp_path / "tei" / "chukchi-1-076.xml"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(
-        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
-        f'<pb n="1"/><!-- opens: {opens} --><!-- zone-opens: {zone_opens} '
-        '(from the zone label) --><p>x</p></body></text></TEI>',
-        encoding="utf-8")
-    return _witnesses(p)
 
 
-def test_the_two_opening_witnesses_are_compared(tmp_path):
-    """An indented first line means a paragraph begins here; a first body zone
-    labelled `MainZone-P` means the same thing, and the two were established by
-    different acts months apart — a measurement of ink against a human's
-    segmentation. Agreement is worth reporting precisely because it was not
-    guaranteed."""
-    assert _opened(tmp_path, "indented", "fresh").startswith("agree")
-    assert _opened(tmp_path, "flush to the measure", "continued").startswith("agree")
 
-
-def test_a_disagreement_is_reported_and_not_refused(tmp_path):
-    """Both witnesses are human-rank, so neither loses to the other by rule. This
-    is an editorial question about the page and `seam` has no standing to decide
-    it — the refusals in this module are about *shape*, where one side is wrong by
-    construction."""
-    w = _opened(tmp_path, "indented", "continued")
-    assert w.startswith("DISAGREE") and "read the page" in w
-
-
-def test_no_witness_is_a_third_answer_and_not_a_missing_one(tmp_path):
-    """A page opening on a heading has no measure to judge, so `opens: no witness`
-    is a statement rather than a gap. Comparing it against the zone label would
-    manufacture a disagreement out of a page that said so honestly."""
-    assert "not comparable" in _opened(tmp_path, "no witness", "fresh")
-
-
-def test_one_witness_alone_is_reported_as_nothing(tmp_path):
-    """The comparison this project keeps meeting in new costumes. A page generated
-    before the zone-opens comment existed, or one whose reader left no `opens:`,
-    has one statement — and one statement compared with itself is the collapse, not
-    a cheap second check."""
-    from harness.seam import _witnesses
-    p = tmp_path / "tei" / "chukchi-1-077.xml"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(
-        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
-        '<pb n="1"/><!-- opens: indented --><p>x</p></body></text></TEI>',
-        encoding="utf-8")
-    assert _witnesses(p) == ""
-
-
-def test_a_page_that_will_not_parse_is_not_a_page_with_no_witness(tmp_path):
-    """The silence above is for an absent comment, not an unreadable file.
-
-    Both returned `""`, so "one witness, nothing to compare" and "this check
-    could not run at all" arrived as the same answer — the check's inability to
-    run encoded as its passing result, which is the collapse the silence exists
-    to refuse, wearing the costume of the refusal itself.
-    """
-    import pytest
-
-    from harness.seam import _witnesses
-    p = tmp_path / "tei" / "chukchi-1-078.xml"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text("<TEI><text><body><pb", encoding="utf-8")
-    with pytest.raises(ValueError, match="1-078"):
-        _witnesses(p)
-
-
-def test_a_page_that_is_not_there_is_still_silence(tmp_path):
-    """Absence stays silence: the seam runs over pages not yet collated."""
-    from harness.seam import _witnesses
-    assert _witnesses(tmp_path / "tei" / "chukchi-1-079.xml") == ""

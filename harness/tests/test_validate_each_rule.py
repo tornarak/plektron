@@ -153,6 +153,17 @@ class TestSeamShape:
             page("<pb n='1'/><p>a</p><p part='M'>b</p><p>c</p>"), q, None, r)
         assert any("neither the first nor the last" in e for e in r.errors)
 
+    def test_a_quotations_seam_is_on_its_paragraph_and_a_footnote_is_no_edge(self):
+        """`@part` is undefined on `<quote>`, so an edge quotation's first or last
+        `<p>` carries it; a page's notes stand after its last paragraph and are
+        not the edge. Many elements at once, so a bearer kept by `id()` — freed
+        and its id reused by lxml — would fail here."""
+        r = Report()
+        _rule_seam_shape(page(
+            "<pb n='1'/><quote><p part='F'>a</p><p>b</p></quote>"
+            + "<p>c</p>" * 20 + "<p part='I'>d</p><note n='1'>x</note>"), q, None, r)
+        assert not r.errors
+
     def test_part_at_the_edge_is_allowed(self):
         r = Report()
         _rule_seam_shape(page("<pb n='1'/><p part='F'>a</p><p>b</p>"), q, None, r)

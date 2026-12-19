@@ -37,7 +37,7 @@ from .langs import is_tier1
 from .layout import page_files, ref_of, stem_for
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .refs import norm_ref, ref_in
-from .seam import OPENS_MEANS
+from .seam import OPENS_MEANS, part_bearer
 from .state import NOTE_MARKERS
 from .validate import TIER1
 
@@ -294,9 +294,9 @@ def page_opens(body) -> str:
     **The store says, and until this the rendering guessed.** Three witnesses can
     answer, and they are ranked by how much human judgement is behind them:
 
-    1. `@part`/`@prev` on the page's first flow element, which `tei seam` wrote
-       after a human adjudicated the gap. `F`/`M`/`@prev` means the element began
-       earlier; `I` means it begins here. **Absence is not `I`** — `seam._apply`
+    1. `@part`/`@prev` on the page's first flow element, which the generator writes
+       from the agreed witnesses or a ruling. `F`/`M`/`@prev` means the element began
+       earlier; `I` means it begins here. **Absence is not `I`** — the generator
        drops the attribute for a closed gap exactly as an unwritten seam leaves it
        absent, so the two are indistinguishable here and absence falls through to
        the witness that can tell them apart rather than asserting a break.
@@ -311,9 +311,12 @@ def page_opens(body) -> str:
     drafts say `continued` and an indent claims a break the print may not have.
     """
     if (el := first_flow(body)) is not None:
-        if el.get("prev") or (el.get("part") or "") in ("F", "M"):
+        # A quotation's seam is on its first `<p>` (`seam.part_bearer`).
+        part = (part_bearer(el, "first") if el is not None else None)
+        part = (part.get("part") if part is not None else None) or ""
+        if el.get("prev") or part in ("F", "M"):
             return "continued"
-        if el.get("part") == "I":
+        if part == "I":
             return "fresh"
     seen = {}
     for c in body.iter(etree.Comment):

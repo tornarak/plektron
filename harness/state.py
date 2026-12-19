@@ -84,11 +84,15 @@ def _tei_facts(tei_path: Path) -> dict | None:
     # non-fragmentable one carries @next at its link. Testing only @part would
     # report a page ending in a run-on list as a clean break — which is exactly
     # what 1-100 is not.
-    from .seam import body_elements
-    els = body_elements(tree.getroot())
+    from .seam import flow_elements, part_bearer
+    # The last *flow* element: a page's footnotes stand after its last paragraph.
+    # Its seam is on its last `<p>` where it is a quotation (`seam.part_bearer`).
+    els = flow_elements(tree.getroot())
     last = els[-1] if els else None
+    bearer = part_bearer(last, "last")
     open_after = last is not None and (
-        last.get("part") in ("I", "M") or last.get("next") is not None)
+        (bearer is not None and bearer.get("part") in ("I", "M"))
+        or last.get("next") is not None)
     return {
         "folio": int(n) if n is not None and n.isdigit() else None,
         "folio_raw": n,

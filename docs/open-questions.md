@@ -249,8 +249,9 @@ in for an unread glyph.
   by a structure-patch contract a fraction of its size.
 - ~~**Collation could write rulings rather than pages**~~ **Adopted 2026-12-18**
   (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). What
-  is still open is the migration: the seam's store, structure patches, and
-  retiring `tei/` as an authored store. The proposal as written:
+  was the migration: `tei/` is no longer authored and the seam is written by
+  rule with a ruling table (both 2026-12-19); structure patches are still to
+  come. The proposal as written:
   As built, a collator edits a copy of the generated page, and every later change
   upstream — a `gt/ocr/` correction, an entity curated, a generator fix — leaves
   that copy `drifted`, with its edits to be carried across by hand. Every rung of

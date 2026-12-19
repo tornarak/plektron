@@ -1,15 +1,13 @@
-"""Page seams: which element runs across the gap, recorded in the TEI itself.
+"""Page seams: which element runs across the gap, and the page's tail before it.
 
-A gap has one fact — is the element spanning it open or not — and that fact lands
-on two elements, one on each side. The page *after* the gap is the only place both
-witnesses are available: it carries the previous page's tail in its context, it can
-see its own first line's indent, and it holds the text that either opens
-mid-sentence or does not. So it writes both ends, and nothing else ever does.
-
-**There is no seam sidecar.** The committed TEI is the record. `@part` on the two
-elements *is* the stored fact, not a materialization of one kept elsewhere, and the
-I/M/F arithmetic reads back out of the files it wrote to. A second store would be a
-second thing to drift.
+A gap has one fact — does a paragraph or quotation run across it — and the fact
+lands on two elements, one on each side, as `@part`. **The generator writes it**
+(`generate._mark_seams`), from `generate.seam_verdict`: the two independent
+witnesses, the first line's measured indent (`data/opens.json`) and the zone
+label, where they agree, and a ruling in `config/seams.md` where they do not.
+`harness tei gaps` lists the gaps neither settles; `harness tei seam` rules one.
+It was once written into signed pages by hand; no page is signed now
+(`docs/decisions.md`, "The TEI is a join").
 
 `@part` is two independent bits — does this element begin before this page, does it
 end after it — and TEI spells the four combinations as nothing / I / M / F:
@@ -19,13 +17,8 @@ end after it — and TEI spells the four combinations as nothing / I / M / F:
     began earlier, ends here    F   (final fragment)
     began earlier, runs past    M   (medial fragment)
 
-Declaring a gap open sets one bit on each side: the following page's first element
-gains "began earlier", the preceding page's last element gains "runs past". Each
-leaves the other bit alone, which is what makes the operation order-independent —
-a page whose first element already carries `I` (its own successor having declared
-the next gap open) becomes `M` rather than being overwritten to `F`. The same
-mechanism handles a verdict that changes later: flip the bit back and the element
-returns to exactly the state the other gap left it in.
+What stays here is what reads a seam back: the flow elements a seam marks, the
+neighbouring refs, and the predecessor's tail `tei context` hands a reader.
 """
 from __future__ import annotations
 
@@ -42,22 +35,9 @@ from .refs import parse_ref
 def tei_path(ref: str, root: Path = Path(".")) -> Path:
     return root / "tei" / f"{stem_for(ref, root)}.xml"
 
-# TEI att.fragmentable — the elements @part is defined on. <list> and <table> are
-# deliberately absent from TEI's class and so cannot carry it: a list running across
-# a page break needs prev/next pointers and therefore xml:ids, which is a separate
-# unsettled decision. Reported rather than guessed at.
-FRAGMENTABLE = {"p", "quote", "ab", "l", "lg", "sp"}
-
-# The elements TEI leaves out of att.fragmentable but which do run across a page
-# break in this book. They carry the same single fact as `@part`, spelled as a
-# `@prev`/`@next` pair — which needs ids, which is why the id scheme and this
-# branch landed together.
-LINKABLE = {"list", "table"}
-
 # bit pair -> @part value. (begins_before, runs_past)
 PART_OF_BITS = {(False, False): None, (True, False): "F",
                 (False, True): "I", (True, True): "M"}
-BITS_OF_PART = {v: k for k, v in PART_OF_BITS.items() if v}
 
 
 def _q(tag: str) -> str:
@@ -78,22 +58,29 @@ def body_elements(root) -> list:
             if isinstance(el.tag, str) and el.tag not in skip]
 
 
-def bits(el) -> tuple[bool, bool]:
-    return BITS_OF_PART.get(el.get("part"), (False, False))
+#: Top-level elements that stand beside the prose and never carry it across a gap:
+#: the footnote apparatus at the foot, a picture, an untranscribed stream.
+NOT_FLOW = {"note", "figure", "gap"}
 
 
-def _apply(el, *, begins_before=None, runs_past=None) -> str | None:
-    b, r = bits(el)
-    if begins_before is not None:
-        b = begins_before
-    if runs_past is not None:
-        r = runs_past
-    value = PART_OF_BITS[(b, r)]
-    if value is None:
-        el.attrib.pop("part", None)
-    else:
-        el.set("part", value)
-    return value
+def part_bearer(el, edge: str):
+    """The element that carries a seam's `@part` for flow element `el` at the page's
+    `edge` (`"first"` or `"last"`): `el` itself, or — for a `<quote>`, which TEI
+    leaves out of `att.fragmentable` — its first or last `<p>`, the paragraph that
+    actually runs across the gap. `None` where there is no such paragraph."""
+    if el is None or etree.QName(el).localname != "quote":
+        return el
+    ps = [k for k in el if isinstance(k.tag, str) and etree.QName(k).localname == "p"]
+    return (ps[0] if edge == "first" else ps[-1]) if ps else None
+
+
+def flow_elements(root) -> list:
+    """`body_elements` less the apparatus beside the prose: the elements a seam
+    can mark. A page's footnotes sit after its last paragraph, so the paragraph
+    a gap runs out of is the last *flow* element, not the last element — the one
+    rule `generate._mark_seams` writes by, `validate` checks and the ledger reads."""
+    return [el for el in body_elements(root)
+            if etree.QName(el).localname not in NOT_FLOW]
 
 
 def prev_ref(ref: str) -> str | None:
@@ -234,204 +221,3 @@ def tail(ref: str, root: Path = Path(".")) -> dict | None:
 #: `tei_html.page_opens` reads the same comment for the other purpose — how to set
 #: the leaf's first paragraph — and two copies of this vocabulary could drift.
 OPENS_MEANS = {"indented": "fresh", "flush to the measure": "continued"}
-
-
-def _witnesses(page: Path) -> str:
-    """The two independent statements about how this page opens, compared.
-
-    `opens:` is the raster's — whether the first line is indented, as `zones
-    opens` measured it. `zone-opens:` is the generator's, off the keyed zone label —
-    whether the page's first body zone is `MainZone-Continued`. They are genuinely
-    independent: one is a measurement of ink, the other a human's segmentation act,
-    and neither is derived from the other.
-
-    **Reported, never enforced.** A disagreement is either a keying slip or a
-    misreading, and nothing here can say which — it is an editorial question about
-    the page, and this verb has no standing to decide it. Silence when either is absent, and silence for `no
-    witness`, because a comparison with one witness is the thing this project keeps
-    finding in new costumes.
-
-    **That silence is for an absent comment, not an unreadable page.** A page
-    that will not parse returned `""` too, so "the two witnesses agree, or one is
-    missing" and "this check could not run at all" arrived as the same answer —
-    the check's inability to run encoded as its passing result, which is the
-    shape the paragraph above exists to refuse. A missing file is still silence:
-    the seam runs over pages that may not be collated yet.
-    """
-    from lxml import etree
-    if not page.exists():
-        return ""
-    try:
-        root_el = etree.parse(str(page)).getroot()
-    except (etree.XMLSyntaxError, OSError) as e:
-        raise ValueError(
-            f"{page.name} will not parse ({e}), so its seam witnesses cannot be "
-            f"read — which is not the same as its having none") from e
-    reader = zones = ""
-    for c in root_el.iter(etree.Comment):
-        t = (c.text or "").strip()
-        if t.startswith("opens:") and not reader:
-            reader = t[len("opens:"):].split("(")[0].strip()
-        elif t.startswith("zone-opens:") and not zones:
-            zones = t[len("zone-opens:"):].split("(")[0].strip()
-    if not reader or not zones:
-        return ""
-    implied = OPENS_MEANS.get(reader)
-    if implied is None:
-        return f"opens:{reader} / zone-opens:{zones} — not comparable"
-    if implied == zones:
-        return f"agree ({zones})"
-    return (f"DISAGREE: the raster says {reader!r} (so {implied}) and the keyed "
-            f"zone says {zones!r} — read the page before writing the seam")
-
-
-def set_seam(ref: str, open_gap: bool, root: Path = Path("."),
-             commit: bool = False) -> dict:
-    """Record whether the gap *before* `ref` carries an element across it.
-
-    Writes `@part` on this page's first top-level element and on the previous
-    page's last one. Preview unless `commit`.
-    """
-    part, idx = parse_ref(ref)
-    here = tei_path(ref, root)
-    if not here.exists():
-        raise ValueError(f"no TEI for {ref} at {here} — collate the page first")
-    pref = prev_ref(ref)
-    if pref is None:
-        raise ValueError(
-            f"{ref} is the first scan of part {part} — there is no gap before it")
-    there = tei_path(pref, root)
-    if not there.exists():
-        raise ValueError(
-            f"no TEI for {pref} at {there}. The seam is written by the page after "
-            "the gap because that is where the evidence is, so its predecessor "
-            "must already be collated — work in scan order, or within a chapter.")
-
-    out = {"ref": ref, "prev": pref, "open": open_gap, "committed": commit,
-           "witnesses": _witnesses(here), "changes": [], "refused": []}
-
-    htree = _load(here)
-    ttree = _load(there)
-    hels = body_elements(htree.getroot())
-    tels = body_elements(ttree.getroot())
-    if not hels:
-        raise ValueError(f"{ref} has no top-level body element to mark")
-    if not tels:
-        raise ValueError(f"{pref} has no top-level body element to mark")
-
-    earlier, later = tels[-1], hels[0]
-    ename, lname = etree.QName(earlier).localname, etree.QName(later).localname
-
-    # Non-fragmentable elements are linked rather than parted, and the link is a
-    # pair — so both sides must be the same kind before anything is written.
-    if open_gap and {ename, lname} & LINKABLE and ename != lname:
-        out["refused"].append({
-            "side": "both", "ref": ref, "element": f"{pref}:{ename} / {ref}:{lname}",
-            "part": None,
-            "why": f"the gap is declared open but <{ename}> ends {pref} while "
-                   f"<{lname}> opens {ref} — two different elements cannot be one "
-                   "element carrying across. This is an editorial question, not a "
-                   "branch to pick"})
-        return out
-
-    if open_gap and ename == lname and ename in LINKABLE:
-        return _link(out, ref, pref, htree, ttree, here, there,
-                     earlier, later, commit)
-    if not open_gap and ename in LINKABLE and lname in LINKABLE:
-        return _unlink(out, ref, pref, htree, ttree, here, there,
-                       earlier, later, root, commit)
-
-    for label, tree, path, el, kwargs in (
-            ("prev-last", ttree, there, earlier, {"runs_past": open_gap}),
-            ("this-first", htree, here, later, {"begins_before": open_gap})):
-        name = etree.QName(el).localname
-        before = el.get("part")
-        if name not in FRAGMENTABLE:
-            out["refused"].append({
-                "side": label, "ref": pref if label == "prev-last" else ref,
-                "element": name, "part": before,
-                "why": f"<{name}> is not in TEI att.fragmentable and cannot carry "
-                       f"@part, and <{name}> is not linkable either — only "
-                       f"{sorted(LINKABLE)} are"})
-            continue
-        after = _apply(el, **kwargs)
-        out["changes"].append({
-            "side": label, "ref": pref if label == "prev-last" else ref,
-            "element": name, "from": before, "to": after})
-        if commit and before != after:
-            _save(tree, path)
-
-    return out
-
-
-def _link(out, ref, pref, htree, ttree, here, there, earlier, later, commit):
-    """Join two same-kind non-fragmentable elements across a gap.
-
-    Same single fact as `@part`, spelled differently only because TEI's
-    att.fragmentable omits <list> and <table>. Ids are minted from the canonical
-    position so they are recomputable, never invented.
-    """
-    from .ids import XML_ID, canonical_map
-
-    eid = canonical_map(ttree.getroot(), pref)[earlier]
-    lid = canonical_map(htree.getroot(), ref)[later]
-    earlier.set(XML_ID, eid)
-    later.set(XML_ID, lid)
-    earlier.set("next", f"#{lid}")
-    later.set("prev", f"#{eid}")
-    out["changes"] += [
-        {"side": "prev-last", "ref": pref, "element": etree.QName(earlier).localname,
-         "from": None, "to": f'xml:id={eid} next=#{lid}'},
-        {"side": "this-first", "ref": ref, "element": etree.QName(later).localname,
-         "from": None, "to": f'xml:id={lid} prev=#{eid}'}]
-    if commit:
-        _save(ttree, there)
-        _save(htree, here)
-    return out
-
-
-def _unlink(out, ref, pref, htree, ttree, here, there, earlier, later, root, commit):
-    """Clear a link, and drop each id that no longer has anything pointing at it.
-
-    The sweep reads **both** of an element's gaps, not just the one being edited.
-    A list spanning three pages leaves the middle element carrying `@prev` *and*
-    `@next`; clearing the earlier gap must not delete an id the later gap still
-    names. Same reason `@part` sets one bit and leaves the other alone.
-    """
-    from .ids import XML_ID
-
-    earlier.attrib.pop("next", None)
-    later.attrib.pop("prev", None)
-    for el, tree, path, side, eref in (
-            (earlier, ttree, there, "prev-last", pref),
-            (later, htree, here, "this-first", ref)):
-        dropped = None
-        if el.get(XML_ID) and not _referenced(el, eref, root):
-            dropped = el.get(XML_ID)
-            el.attrib.pop(XML_ID, None)
-        out["changes"].append({
-            "side": side, "ref": eref, "element": etree.QName(el).localname,
-            "from": "linked", "to": f"unlinked, id {dropped} dropped" if dropped
-                                    else "unlinked, id kept (still referenced)"})
-        if commit:
-            _save(tree, path)
-    return out
-
-
-def _referenced(el, ref: str, root: Path) -> bool:
-    """Does anything still point at this element's id — here or in either neighbour?"""
-    from .ids import XML_ID, pointers_in
-
-    ident = el.get(XML_ID)
-    if not ident:
-        return False
-    for cand in (ref, prev_ref(ref), next_ref(ref)):
-        if not cand:
-            continue
-        path = tei_path(cand, root)
-        if not path.exists():
-            continue
-        for p in pointers_in(etree.parse(str(path)).getroot()):
-            if p["id"] == ident and p["el"] is not el:
-                return True
-    return False

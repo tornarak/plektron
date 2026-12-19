@@ -257,7 +257,7 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 
 ### tei generate [REF ...]
 **Does** builds the edition's TEI page into `tei/`, by rule — the join of the stores, which no one edits afterwards (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). Paragraph boundaries from the keyed `MainZone-P`/`MainZone-Continued` labels and from nothing else; `<pb n>` from the running title's folio; each ToC heading the printed folio opens here, and whose title a block prints at its front, marked `<milestone unit n resp="#mz">`; apparatus zones and caption lines dropped; a `DiscardZone` (printed, not transcribed) as `<gap reason="not transcribed" unit="line" quantity="N"/>`, closing the paragraph; `MarginTextZone-Notes` split at its printed markers, each note emitted at the foot with its `@n` and each printed marker in the prose wrapped in `<ref type="note" n resp="#mz">`; figures emitted as `<figure n><figDesc>` where their boxes sit; `MainZone-Quote` → `<quote>`; every ratified `tier1_terms` hit wrapped in place — where `edition/lexicon/languages/` or an alias rules its language, as `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>`, the language at its ruling's rank and the adjudicated glyphs at `#gt`, which `validate` re-derives from `gt/ocr/`; where nothing rules it, as `<foreign index="N">…</foreign>`, the language absent; every printed cross-reference marked as `<ref type n cRef resp="#mz">` over the numeral alone.
-**Reads** `gt/ocr/`, `gt/zones/` (and its `_columns.json`), `gt/lines/`, `gt/fig/` (geometry and captions both), `edition/toc.json`, `edition/authorities.json`, `edition/figure_numbers.json`, `data/opens.json` (the measured opening), the editor's rulings in `config/hyphens.md`, `config/notes.md` and `config/blocks.md` (`harness/rulings.py`), the keying rules, the entity and lexicon stores and the language rulings in `edition/lexicon/languages/` — every one of them tracked, and no raster.
+**Reads** `gt/ocr/`, `gt/zones/` (and its `_columns.json`), `gt/lines/`, `gt/fig/` (geometry and captions both), `edition/toc.json`, `edition/authorities.json`, `edition/figure_numbers.json`, `data/opens.json` (the measured opening), the editor's rulings in `config/hyphens.md`, `config/notes.md`, `config/blocks.md` and `config/seams.md` (`harness/rulings.py`), the keying rules, the entity and lexicon stores and the language rulings in `edition/lexicon/languages/` — every one of them tracked, and no raster.
 **Writes** `tei/chukchi-PP-NNN.xml` — derived, gitignored — wherever the page built differs from the file on disk; `written: false, why: unchanged` where it does not.
 **Exit** always 0. A page it cannot build reports `written: false` with the verb that fixes it; that is a worklist line, not a failure of the run.
 **Note** **no `--commit`.** The conventions reserve it for the authored stores, and this writes a derived one: same inputs, same bytes. Nothing guards a page against regeneration, since nothing in it is anybody's work but the stores'.
@@ -270,6 +270,7 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 **Note** **a head the printer ran into its paragraph is marked `<label>` where it stands, and carries no `@rend`.** The book sets its two deeper levels run-in (`SEAL-HUNTING. — The Maritime Chukchee …`), so those words *are* on the page and the milestone beside them renders as a bare anchor rather than setting the heading twice. The label says which words are the head — the boundary the join already found — and nothing about how they look: this reads no raster, so naming small caps or italics would be asserting the print off the ToC's level. How each of the four levels sets is `edition.css`'s, keyed on the milestone's `@unit`, and which of the two shapes arrived is in the markup rather than in the level, so a chapter head the compositor happened to run in still comes out right.
 **Note** **an expected heading that is not printed is a named question, and it names its cause.** `expected milestone for chVIII (Food) not found on this page` says the ToC opens it at the folio this page prints and no block begins with its title. Where the head *is* in `gt/ocr/` on a line no band covers, the comment says that instead and sends the reader to `harness zones edit` — 2 of the corpus's 2 refusals are that, and both are findings about `gt/zones/` rather than about the page.
 **Note** **a `Continued` band joins the paragraph above it.** Both labels used to map to `p` with a block per band, so a paragraph running across a band boundary came out broken mid-sentence — 15 of them over the 274 generated pages. The other 213 `Continued` bands are page-initial and still open a `<p>`, there being nothing above them on their own page to join. A figure whose box falls inside a paragraph is emitted *after* it for the same reason the merge exists.
+**Note** **the seam is written by rule, on both pages.** `generate.seam_verdict` judges each gap: the first line's measured indent (`data/opens.json`) and the zone label, where they agree; the label alone where it says `fresh`; `config/seams.md` where they do not settle it. A `continued` gap sets `@part` — `F` on this page's first flow element, `I` on the previous text page's last, `M` where one element does both — stepping over a footnote or figure at the foot and over a leaf ruled not a text page between the two. A gap nothing settles writes nothing and is on `tei gaps`.
 **Note** **the footnote rules are the printer's marks, so the generator applies them.** A note begins where its superscript is set and anchors where the same character stands in the body: character identity, not inference. `@n` is the digit (`¹` → `n="1"`), the glyph and any thin space before it are consumed since the element stands in for the marker, and 241 of the corpus's 250 notes place this way. The 9 that do not are the refusals — a marker that reads nowhere, or in more than one place — and each says which.
 
 **Note** **a note begins at its marker, and a line head is not the only place the printer sets one.** Where two notes are short the compositor runs them onto one line, and cutting at line heads only lost three of them — `2-018`, `2-038`, `2-056`. Nothing said so, which is what made it worth fixing over the other note faults: the second note's words stayed inside the first's element, the body's `²` was left plain because no note existed for it, and `validate` compared marks against notes with both sides missing the same note. A page that had lost a footnote read exactly like a page that never printed one. An interior marker carries a second witness the head cut does not need — whitespace on both sides *and* a digit exactly one more than the note currently open — because a mid-line superscript can be a figure's locant. It cuts on 3 pages and nowhere else.
@@ -303,7 +304,7 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 ```
 
 ### tei rulings
-**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a column band no longer holding lines on both sides of its split, a block ruling whose two end lines no unresolved band runs between. Under `moved`, the block rulings that still apply but whose band's `seen` is no longer the one they were ruled on.
+**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a column band no longer holding lines on both sides of its split, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join. Under `moved`, the block rulings that still apply but whose band's `seen` is no longer the one they were ruled on.
 **Reads** `config/hyphens.md`, `config/notes.md`, `config/blocks.md`, `edition/lexicon/languages/`, `gt/zones/_columns.json`, and every store `tei generate` reads.
 **Writes** —
 **Exit** 1 on a dead override or column ruling, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
@@ -375,16 +376,29 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 --root --json --toon --pager
 ```
 
-### tei seam REF [REF ...]
-**Does** records whether an element runs across the gap *before* this page, writing `@part` on both sides.
-**Reads** `tei/` — this page and its predecessor.
-**Writes** `tei/` — two files, under `--commit`.
-**Exit** always 0; exit 2 if the predecessor is not collated.
-**Note** **no `--all`**: `--continues`/`--fresh` is an assertion about *this* seam, and a corpus-wide "everything continues" is not a claim anyone could mean. Several refs each get their own seam, the flag applying to each.
+### tei gaps [REF ...]
+**Does** lists the gaps between text pages that no verdict settles: per gap, the page after it (`ref`), its predecessor (`prev`, stepping over leaves ruled not a text page), the measured first-line indent (`opens`, and what it `means`), and the zone label (`label`). A gap is settled where the two witnesses agree, where the label alone says `fresh`, or where `config/seams.md` rules it; these are the rest.
+**Reads** `gt/ocr/`, `gt/zones/` and its split lists, `data/opens.json`, `config/seams.md`.
+**Writes** —
+**Exit** always 0.
+**Note** **one rule with the generator**: each row is `generate.seam_verdict` answering "unsettled", the same function the generator writes `@part` from. The label alone may say `fresh`, which is what an unwritten seam means anyway; it may not alone say `continued`, which writes markup on two pages.
 ```
---continues  an element carries across: this page opens mid-element   } required,
---fresh      clean break; clears the claim on both sides              } exclusive
---commit     write both files [off]
+--all     every page holding both gt/ocr/ and gt/zones/
+--root --json --toon --pager
+```
+
+### tei seam REF [REF ...]
+**Does** rules whether a paragraph or quotation runs across the gap *before* this page, as a row in `config/seams.md` — for a gap `tei gaps` lists, or to overrule the witnesses. The generator writes `@part` on both sides from the ruling.
+**Reads** `config/seams.md`.
+**Writes** `config/seams.md`, under `--commit`.
+**Exit** 0; 2 on a usage error, including a ruling with no `--note`.
+**Note** **it writes a ruling, not a page.** `@part` was once written into two signed pages by hand; every page is the generator's now, and an edit to one would not survive the next run. A ruling overrides the witnesses, so it says why; `by` is `ed`.
+**Note** **no `--all`**: `--continues`/`--fresh` is an assertion about *this* seam, and a corpus-wide "everything continues" is not a claim anyone could mean. Several refs each get their own ruling, the flag applying to each.
+```
+--continues  a paragraph or quotation carries across: this page opens mid-element   } required,
+--fresh      clean break: this page opens a new element                              } exclusive
+--note TEXT  why — a ruling overrides the witnesses, so it says what the page shows; required
+--commit     write config/seams.md [off]
 --root --json --toon --pager
 ```
 
