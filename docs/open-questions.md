@@ -267,10 +267,10 @@ in for an unread glyph.
   - **the opens witness and the folio**: a per-ref record a reader writes, kept
     apart from the zone label — two witnesses only while they stay two files.
   - **what a `MainZone-Other` band is**: built 2026-12-18 as `config/blocks.md`,
-    keyed by the band's first and last line `@ID` (below), for five kinds —
-    `p`, `quote`, `paraphrase`, `heading`, `attribution`. Verse stays the collator's for the table's reason:
-    its lines are a reading. **A table stays the
-    collator's** (the editor's ruling, 2026-12-18): building rows and cells from a
+    keyed by the band's first and last line `@ID` (below), for six kinds —
+    `p`, `quote`, `paraphrase`, `title`, `heading`, `attribution`. Verse stays
+    the collator's for the table's reason: its lines are a reading. **A table
+    stays the collator's** (the editor's ruling, 2026-12-18): building rows and cells from a
     scan is a reading, of the kind that decades of work on scanned tables never
     made mechanical and a model reading the page now does well. `1-147`'s
     dog-call table shows why a rule could not: cells running over three lines,

@@ -7,7 +7,8 @@ applies to nothing, and `harness tei blocks` lists the band again. Read by
 `harness/rulings.py`; the generator writes the kind at the row's rank.
 
 - **kind**: `quote` (`<quote>`), `paraphrase` (`<quote type="indirect">`, another
-  author's matter in Bogoras's words, cited by a note), `p`, `heading`
+  author's matter in Bogoras's words, cited by a note), `p`, `title`
+  (`<label type="title">`, the work's own title where its text begins), `heading`
   (`<label type="heading">`, outside the ToC), `attribution`
   (`<p rend="attribution">`, the line a text was told by).
   A table, a gloss list and verse have no kind: they stay the collator's.
@@ -22,8 +23,8 @@ applies to nothing, and `harness tei blocks` lists the band again. Read by
 
 | ref | first | last | kind | status | by | seen | note |
 |---|---|---|---|---|---|---|---|
-| 1-021 | mz_1-021_l1 | mz_1-021_l1 | heading | proposed | model:claude-opus-5-5 | e4089b4d7d | text: the part’s opening heads; front matter, which takes no milestone |
-| 1-021 | mz_1-021_l2 | mz_1-021_l2 | heading | proposed | model:claude-opus-5-5 | 42de38d201 | text: the part’s opening heads; front matter, which takes no milestone |
+| 1-021 | mz_1-021_l1 | mz_1-021_l1 | title | proposed | model:claude-opus-5-5 | e4089b4d7d | scan: the work’s own title, large small caps over a short rule |
+| 1-021 | mz_1-021_l2 | mz_1-021_l2 | heading | proposed | model:claude-opus-5-5 | 42de38d201 | scan: centred capitals under the title’s rule; front matter, which takes no milestone |
 | 2-007 | mz_2-007_l14 | mz_2-007_l23 | quote | proposed | model:claude-opus-5-5 | 08dee70083 | text: a quotation opening “, keyed apart from the body |
 | 2-020 | mz_2-020_l41 | mz_2-020_l43 | quote | proposed | model:claude-opus-5-5 | f76c896bc7 | text: a quotation opening “, keyed apart from the body |
 | 2-021 | mz_2-021_l5 | mz_2-021_l7 | quote | proposed | model:claude-opus-5-5 | 26f2590a18 | text: a quotation opening “, keyed apart from the body |

@@ -355,7 +355,25 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
    often the first thing on its page, so the heading sat flush and the ordinary
    paragraphs under it were the indented ones. */
 #primary p:has(> .runin:first-child), .milestone + p { text-indent:1.4rem }
-blockquote { margin:.8rem 0 .8rem 1.5rem; color:var(--dim) }
+/* --- blocks `config/blocks.md` rules, as the print sets them -------------------
+   An extract — an informant's words, or another author's — is the book's small
+   type across the measure (`3-109`). A paraphrase is set the same way in print;
+   here a dotted rule says it is Bogoras's wording of a cited source, not the
+   source's own, which the print leaves to its footnote. */
+blockquote { margin:.8rem 0 .8rem 1.5rem; color:var(--dim); font-size:.92em }
+blockquote.indirect { border-inline-start:2px dotted var(--rule);
+  padding-inline-start:.8rem; margin-inline-start:1.3rem }
+/* A heading outside the ToC (the incantations' numbered heads, `2-228`): on its
+   own line and centred, as the print sets it. The keying holds capitals, so no
+   small-caps is faked over them. */
+h3.block-head { text-align:center; font-size:.95rem; font-weight:500;
+  letter-spacing:.06em; margin:1.8rem 0 .9rem }
+/* The work's own title where its text begins (`1-021`): the largest thing the
+   book sets, with the short rule the print draws under it. */
+h2.book-title { text-align:center; font-size:2.1rem; font-weight:500;
+  letter-spacing:.1em; margin:3rem 0 1.6rem }
+h2.book-title::after { content:""; display:block; width:4.5rem; margin:1.1rem auto 0;
+  border-top:1px solid var(--rule) }
 /* --- the four heading levels, as the book sets them ---------------------------
    The TEI says only which ToC entry opens here and how deep it is; everything
    below is this stylesheet reading `@unit`. The book's own four:
@@ -678,6 +696,9 @@ span.untranslated::before { content:'untranslated '; }
 /* Where and from whom a text was taken down, after the text. */
 .attribution { margin:.75rem 0 1.25rem; font-style:italic }
 #primary .attribution p { text-indent:0; text-align:right }
+/* *The Chukchee*'s `Told by …` (`2-228`): right-aligned in small roman type, not
+   the *Materials*' italic, closing the incantation above it. */
+.attribution.as-printed { font-style:normal; font-size:.88em; margin:.4rem 0 1rem }
 .commentary { margin:.4rem 0 }
 .commentary .c-n { font-weight:700; margin-inline-end:.35rem }
 .commentary .tr { display:inline }

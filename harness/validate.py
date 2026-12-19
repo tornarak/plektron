@@ -1765,14 +1765,14 @@ def _rule_bibl_extent(root, q, ctx, r: Report) -> int:
 def _block_claims(root, q) -> list[tuple[str, str, object]]:
     """`(kind, resp, element)` for every block a `config/blocks.md` ruling could
     have written: `<p @resp>` (an attribution by its `@rend`), `<quote @resp>`
-    (a paraphrase by `type="indirect"`),
-    `<label type="heading">`. A `<p>` inside a ruled quote is the quote's, and
-    carries no rank of its own."""
+    (a paraphrase by `type="indirect"`), `<label type="heading">` or
+    `type="title"`. A `<p>` inside a ruled quote is the quote's, and carries no
+    rank of its own."""
     out = []
     for el in root.iter(q("p"), q("quote"), q("label")):
         name = etree.QName(el).localname
-        if name == "label" and el.get("type") == "heading":
-            out.append(("heading", el.get("resp"), el))
+        if name == "label" and el.get("type") in ("heading", "title"):
+            out.append((el.get("type"), el.get("resp"), el))
         elif name == "quote" and el.get("resp") is not None:
             kind = "paraphrase" if el.get("type") == "indirect" else "quote"
             out.append((kind, el.get("resp"), el))
@@ -1801,7 +1801,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
     for kind, resp, el in claims:
         span = " ".join("".join(el.itertext()).split())[:40]
         if resp is None:
-            r.errors.append(f"PROVENANCE: <label type='heading'> {span!r} carries no "
+            r.errors.append(f"PROVENANCE: <label type='{kind}'> {span!r} carries no "
                             f"@resp — a ruled block names its rank; use "
                             f"resp='{PROPOSED}'")
         elif resp not in RESP_RANKS:

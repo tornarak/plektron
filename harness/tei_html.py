@@ -992,7 +992,8 @@ class Renderer:
             # translation (`generate`); a run moves it on to where the text ends.
             # **A ruled one stays where the print sets it** (`config/blocks.md`,
             # its `@resp` naming the ruling): *The Chukchee* prints `Told by …`
-            # under its incantation's heading, and nothing there wants moving.
+            # right after the incantation it attributes, so the band is already
+            # where the text ends and nothing there wants moving.
             cls = "attribution as-printed" if el.get("resp") else "attribution"
             return (f'<div class="{cls}">'
                     f'{self.translated(el, self.inline(el), block=True)}</div>')
@@ -1010,6 +1011,9 @@ class Renderer:
             # A heading `config/blocks.md` ruled, outside the ToC (the
             # incantations' numbered heads): set as one, with no title supplied.
             return f'<h3 class="block-head">{self.inline(only)}</h3>'
+        if only is not None and only.get("type") == "title":
+            # The work's own title where its text begins (`1-021`), ruled.
+            return f'<h2 class="book-title">{self.inline(only)}</h2>'
         if only is not None and self._printed_head(el):
             # The printed head a bilingual milestone stands for: the keyed line,
             # set as the source under the English heading above it.

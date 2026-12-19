@@ -53,6 +53,7 @@ def test_an_unruled_band_is_on_the_worklist_with_its_anchor(tmp_path):
     ("paraphrase", "proposed", '<quote type="indirect" resp="#llm">'),
     ("p", "proposed", '<p resp="#llm">'),
     ("heading", "ratified", '<label type="heading" resp="#gt">'),
+    ("title", "proposed", '<label type="title" resp="#llm">'),
     ("attribution", "proposed", '<p rend="attribution" resp="#llm">'),
 ])
 def test_a_ruled_band_takes_its_shape_at_its_rank(tmp_path, kind, status, shape):
@@ -109,7 +110,7 @@ def test_a_band_ruled_twice_raises(tmp_path):
 
 def test_a_ruled_attribution_stays_where_the_print_sets_it():
     """The *Materials*' rule-held attribution travels to where its text ends; a
-    ruled one (`Told by …` under its incantation's heading) does not."""
+    ruled one (`Told by …`, printed right after its incantation) does not."""
     from harness.web.edition import _place_attributions
     html = ('<div class="attribution as-printed">Told by A.</div><p>(a) Text.</p>'
             '<div class="attribution">Recorded from B.</div><p>More.</p>')

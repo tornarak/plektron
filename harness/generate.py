@@ -808,8 +808,8 @@ def _ruled_block(ruled: rulings.BlockRuling, inner: str) -> str:
         typed = ' type="indirect"' if ruled.kind == "paraphrase" else ""
         return (f'      <quote{typed} resp="{resp}">\n        <p>{inner}</p>\n'
                 f'      </quote>')
-    if ruled.kind == "heading":
-        return f'      <p><label type="heading" resp="{resp}">{inner}</label></p>'
+    if ruled.kind in ("heading", "title"):
+        return f'      <p><label type="{ruled.kind}" resp="{resp}">{inner}</label></p>'
     if ruled.kind == "attribution":
         return f'      <p rend="attribution" resp="{resp}">{inner}</p>'
     return f'      <p resp="{resp}">{inner}</p>'
@@ -1874,7 +1874,7 @@ def build(ref: str, root: Path = Path("."),
                 # at its front is not wrapped a second time inside it.
                 body.append(_ruled_block(ruled, rendered(
                     rows, "        " if ruled.kind in ("quote", "paraphrase") else "",
-                    heads=None if ruled.kind == "heading" else heads)))
+                    heads=None if ruled.kind in ("heading", "title") else heads)))
                 flush_candidates()
                 continue
             if not marks and (m := _NUMBER_LINE.match(

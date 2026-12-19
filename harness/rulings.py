@@ -19,7 +19,7 @@ Each kind is one markdown table, keyed by what it judges:
   running over from the previous page, keyed by its first line's ALTO `@ID`,
   which `gt/ocr/` never renumbers.
 - `blocks.md` — `| ref | first | last | kind | status | by | seen | note |`, kind
-  `p`, `quote`, `paraphrase`, `heading` or `attribution`. What a
+  `p`, `quote`, `paraphrase`, `title`, `heading` or `attribution`. What a
   `MainZone-Other` band is, keyed by its first and last line `@ID`. **It
   carries a rank, as the language tables do**: `status` says proposed or
   ratified and the page writes `#llm` or `#gt`, `by` names who proposed it, and
@@ -147,10 +147,12 @@ BLOCKS = "blocks.md"
 #: already writes. `paraphrase` is another author's matter in Bogoras's words,
 #: set in the extracts' small type and cited by a note (`2-054`, Jochelson) — a
 #: `<quote type="indirect">`, so it is never read as the source's own words.
+#: `title` is the work's own title where its text begins (`1-021`'s `THE
+#: CHUKCHEE.`), which outranks every heading in it and is none of the ToC's.
 #: A table, a gloss list and verse are not here: building rows, entries or lines
 #: is a reading of the scan, and stays the collator's (`docs/open-questions.md`,
 #: the editor's ruling of 2026-12-18).
-BLOCK_KINDS = ("p", "quote", "paraphrase", "heading", "attribution")
+BLOCK_KINDS = ("p", "quote", "paraphrase", "title", "heading", "attribution")
 #: Who proposed a block ruling. `ed` is the editor's own act; a model names
 #: itself, so a rewritten contract can find what it ruled under the old one.
 _BY = re.compile(r"ed|model:[a-z0-9][a-z0-9.-]*")
