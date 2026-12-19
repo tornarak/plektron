@@ -438,8 +438,11 @@ def test_a_rename_rebuilds_the_drafts_holding_the_old_ref(tmp_path,
     _draft(tmp_path, "1-035",
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
     called = []
-    monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, force=False: called.append(ref))
+
+    def built(ref, root=None, force=False):
+        called.append(ref)
+        return {"written": True, "why": ""}
+    monkeypatch.setattr("harness.generate.generate", built)
     _entity.run_rename(_args(tmp_path, old="place:markovo", new="place:markovo-1",
                              canonical="", commit=True))
     assert called == ["1-035"]

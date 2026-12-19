@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .langs import LANGS
@@ -556,3 +557,114 @@ def audit(root: Path, paths: list[Path]) -> dict:
                              "contexts": f["count"]})
     return {"rare_sorts": by_sort, "beside_another_people": near,
             "shared_quotes": shared_quotes(paths)}
+
+
+# ------------------------------------------------------------- what still applies
+
+@dataclass
+class Consulted:
+    """The ruling keys a generator run consulted — the collector `generate.build`
+    fills when handed one. **The generator is the only witness of "applies"**: a
+    ruling is live where the rule that reads it reached it, and any second
+    derivation of the same question here could agree with itself and not with the
+    page."""
+
+    hyphens: set[str] = field(default_factory=set)
+    notes: set[tuple[str, str]] = field(default_factory=set)
+    forms: set[str] = field(default_factory=set)
+    overrides: set[tuple[str, str, str]] = field(default_factory=set)
+
+
+#: What a dead row costs, by kind. A dead hyphen, note or form row applies to
+#: nothing and its question comes back on its own, so it is a report. **A dead
+#: override does not ask again — it answers differently**: lookup falls through to
+#: the form table, which is the answer the override was written to correct. And a
+#: column ruling whose band no longer holds two columns reorders nothing it was
+#: meant to, or splits what it should not. Those two are errors.
+DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
+              "override": "error", "columns": "error"}
+
+
+def _column_rows(root: Path) -> dict[str, list[dict]]:
+    import json
+
+    from .lines import COLUMNS_JSON
+    from .zones import zone_dir
+    p = zone_dir(root) / COLUMNS_JSON
+    if not p.exists():
+        return {}
+    return {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items()
+            if not k.startswith("_")}
+
+
+def _dead_columns(root: Path) -> list[dict]:
+    """A column ruling is live while its band holds lines on both sides of its
+    split — the one thing it asserts about the page's geometry."""
+    from .layout import stem_for
+    from .lines import _centre, column_rulings, page_lines
+    out = []
+    for ref in _column_rows(root):
+        alto = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+        recs = page_lines(alto, root, ref=ref) if alto.exists() else []
+        for c in column_rulings(ref, root):
+            band = [r for r in recs if (r.get("text") or "").strip()
+                    and (y := _centre(r, "y")) is not None and c["y0"] <= y < c["y1"]]
+            left = sum(1 for r in band if (_centre(r, "x") or 0) < c["split"])
+            right = len(band) - left
+            if not left or not right:
+                out.append({"kind": "columns", "key": f"{ref} y{c['y0']}-{c['y1']}",
+                            "cost": DEAD_COSTS["columns"],
+                            "why": f"the band holds {left} line(s) left of x{c['split']} "
+                                   f"and {right} right of it"
+                                   + ("" if alto.exists() else "; the page has no gt/ocr/")})
+    return out
+
+
+def dead(root: Path, refs: list[str], tick=None) -> dict:
+    """Every ruling the generator joins whose anchor no longer resolves.
+
+    Builds each page in memory with a `Consulted` collector — the generator's own
+    reading of which rulings applied — and lists every row it never reached.
+    `refs` should be every generatable page: a ruling consulted only on a page left
+    out reads as dead. Writes nothing.
+    """
+    from .generate import Unready, build, stores
+    used = Consulted()
+    sh = stores(root)
+    unbuilt = []
+    for done, ref in enumerate(refs, 1):
+        try:
+            build(ref, root, sh, consulted=used)
+        except Unready as e:
+            unbuilt.append({"ref": ref, "why": str(e)})
+        if tick is not None:
+            tick(ref, done, len(refs))
+    rows = []
+    for tok in hyphens(root):
+        if tok not in used.hyphens:
+            rows.append({"kind": "hyphen", "key": tok, "cost": DEAD_COSTS["hyphen"],
+                         "why": "no line-end break folds to this word"})
+    for ref, line in sorted(note_runovers(root)):
+        if (ref, line) not in used.notes:
+            rows.append({"kind": "note", "key": f"{ref} {line}",
+                         "cost": DEAD_COSTS["note"],
+                         "why": "this line heads no markerless note"})
+    for form in languages(root):
+        if form not in used.forms:
+            rows.append({"kind": "form", "key": form, "cost": DEAD_COSTS["form"],
+                         "why": "no Tier-1 handle in the corpus is this form"})
+    for key in language_overrides(root):
+        if key not in used.overrides:
+            page, line, form = key
+            rows.append({"kind": "override", "key": f"{page} {line} {form}",
+                         "cost": DEAD_COSTS["override"],
+                         "why": "the form stands on no such line; lookup falls "
+                                "through to the form table"})
+    rows.extend(_dead_columns(root))
+    counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
+              "form": len(languages(root)), "override": len(language_overrides(root)),
+              "columns": sum(len(v) for v in _column_rows(root).values())}
+    summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
+               for k, n in counts.items()}
+    return {"summary": summary, "dead": rows, "unbuilt": unbuilt,
+            "ok": not any(r["cost"] == "error" for r in rows)}

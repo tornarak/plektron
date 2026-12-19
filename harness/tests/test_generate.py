@@ -629,15 +629,42 @@ def test_a_missing_raster_is_not_an_error_here(tmp_path):
     assert "<p>Body.</p>" in doc
 
 
-def test_a_baseline_is_not_replaced_without_force(tmp_path):
-    """A baseline a collator has already copied is one half of `tei diff`; moving
-    it under a review in progress makes that comparison a lie."""
+def test_a_draft_is_rewritten_exactly_when_its_output_moves(tmp_path):
+    """The page is its own freshness witness: unchanged inputs write nothing, and
+    a ruling edited since — an input the old skip never looked at — rewrites it
+    without `--force`."""
     blocks = [("MainZone-P", lines_at(["Body."]))]
     stores(tmp_path, "1-021", blocks)
     assert gen.generate("1-021", tmp_path)["written"] is True
     again = gen.generate("1-021", tmp_path)
-    assert again["written"] is False and "--force" in again["why"]
-    assert gen.generate("1-021", tmp_path, force=True)["written"] is True
+    assert again["written"] is False and again["why"] == "unchanged"
+    before = gen.gen_path("1-021", tmp_path).read_text(encoding="utf-8")
+    (tmp_path / "config").mkdir(exist_ok=True)
+    (tmp_path / "config" / "hyphens.md").write_text(
+        "| token | ruling | note |\n|---|---|---|\n| to-day | keep | |\n",
+        encoding="utf-8")
+    moved = gen.generate("1-021", tmp_path)
+    assert moved["written"] is True
+    assert gen.gen_path("1-021", tmp_path).read_text(encoding="utf-8") != before
+
+
+def test_a_baseline_under_review_is_not_replaced_without_force(tmp_path):
+    """A baseline a collator has copied or claimed is one half of `tei diff`;
+    moving it under the review makes that comparison a lie."""
+    blocks = [("MainZone-P", lines_at(["Body."]))]
+    stores(tmp_path, "1-021", blocks)
+    assert gen.generate("1-021", tmp_path)["written"] is True
+    claims = tmp_path / "tei" / "_claims"
+    claims.mkdir(parents=True)
+    (claims / "1-021").write_text("now\n", encoding="utf-8")
+    held = gen.generate("1-021", tmp_path)
+    assert held["written"] is False and "claimed" in held["why"]
+    (claims / "1-021").unlink()
+    (tmp_path / "tei" / "chukchi-1-021.xml").write_text("<TEI/>", encoding="utf-8")
+    held = gen.generate("1-021", tmp_path)
+    assert held["written"] is False and "collated" in held["why"]
+    assert "--force" in held["why"]
+    assert gen.generate("1-021", tmp_path, force=True)["written"] is False  # same bytes
 
 
 def test_a_skipped_row_carries_the_whole_key_set(tmp_path):

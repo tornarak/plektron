@@ -1103,7 +1103,10 @@ decide, ruled by word) and `notes.md` (foot-text running over from the previous
 page, by its first line's `@ID`). What a collator used to answer on every page,
 answered once and read on every run, so regeneration carries it. A ruling whose
 anchor no longer resolves applies to nothing and the question returns; a malformed
-table raises rather than drop a row.
+table raises rather than drop a row. `dead` (`tei rulings`) lists those rows, by
+building every page with a `Consulted` collector, so the generator itself says
+which rulings it reached. A dead override is an error, because it does not ask
+again: it falls through to the form table's answer.
 
 **The prompt every reader gets names no page**, and that is the invariant the
 module exists to hold: identity of a subagent's first turn is what makes its

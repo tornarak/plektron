@@ -291,13 +291,18 @@ in for an unread glyph.
 
   **Two checks, two jobs.** An anchor decides whether a ruling *applies*: one
   whose form or line is gone applies to nothing, and the span returns to the
-  worklist unruled, as a translation unit already does (`translation.py`). The
-  page digest decides when someone *looks*: a ruling records the digest of the
-  inputs it was made against, and where that has moved the generator still
-  applies it and lists the page for a check — the juncture `drifted` marks now,
-  without the hand merge after it. The digest covers `gt/ocr/`, `gt/zones/` and
-  the generator version, not the entity store; a ruling that depends on the store
-  would need it in.
+  worklist unruled, as a translation unit already does (`translation.py`).
+  `tei rulings` lists the dead rows (built 2026-12-18), and an override is the
+  exception that gates: a dead one answers with the form table rather than
+  asking again. The page digest decides when someone *looks*: a ruling records
+  the digest of the inputs it was made against, and where that has moved the
+  generator still applies it and lists the page for a check — the juncture
+  `drifted` marks now, without the hand merge after it. **Not built**: no ruling
+  records a digest yet, and this waits on a ratification pass. The digest names
+  every page-keyed store's entry for the page and the book-wide tables whole,
+  not the entity store; a ruling that depends on the store would need it in.
+  A draft's freshness does not rest on it: `tei generate` writes a page wherever
+  its built bytes moved.
 
   **Rank comes from the ruling's record**, a `provenance` producer (model or
   human, contract version): a proposed ruling renders `#llm` and a ratified one

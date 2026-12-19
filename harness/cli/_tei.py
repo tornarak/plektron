@@ -65,9 +65,21 @@ def register(cli):
                "authors nothing the stores already hold")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
     opt(p, "--force", is_flag=True,
-        help="replace a baseline that already exists. Off by default because a "
+        help="replace the baseline of a page under review — collated into tei/ "
+             "or claimed in tei/_claims/. Every other page is rebuilt and written "
+             "wherever its bytes moved, flag or no flag. Off by default because a "
              "baseline a collator has copied is one half of `tei diff`, and moving "
-             "it under a review in progress makes that comparison a lie")
+             "it under the review makes that comparison a lie")
+
+    action(g, "rulings", run_rulings, section="The collation pass",
+           help="every ruling `tei generate` joins whose anchor no longer "
+           "resolves — a hyphen no line-end break reaches, a note line that heads "
+           "no markerless note, a form no handle is, an override whose line no "
+           "longer carries its form, a column band that no longer holds two "
+           "columns. Builds every generatable page in memory and asks the "
+           "generator which rulings it consulted; writes nothing. Exit 1 on a dead "
+           "override or column ruling, which answer differently rather than ask "
+           "again")
 
     p = action(g, "diff", run_diff, section="The collation pass",
                help="what review changed — the generated baseline in mz/tei/ "
@@ -291,6 +303,29 @@ def run_generate(a) -> int:
                 rows.append(skipped(r, str(e)))
     out(a, rows)
     return 0
+
+
+def run_rulings(a) -> int:
+    """Corpus-wide by nature: a ruling is consulted on whichever page reaches it,
+    so a scope narrower than every generatable page would read live rows as dead."""
+    from ..rulings import Malformed, dead
+    from ._common import verdict
+
+    refs = _generatable(a.root)
+    try:
+        with progress("consulting") as tick:
+            r = dead(a.root, refs, tick)
+    except (Malformed, ValueError) as e:
+        out(a, [{"error": str(e)}], "errors", heading=True)
+        return verdict(a, 1, "a ruling table does not parse")
+    out(a, r["summary"])
+    if r["dead"]:
+        out(a, r["dead"], "dead", heading=True)
+    if r["unbuilt"]:
+        out(a, r["unbuilt"], "unbuilt", heading=True)
+    return verdict(a, 0 if r["ok"] else 1,
+                   "every ruling that answers differently when dead still applies"
+                   if r["ok"] else "a dead ruling answers differently from the one written")
 
 
 def run_diff(a) -> int:

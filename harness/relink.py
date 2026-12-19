@@ -294,7 +294,7 @@ def refresh_drafts(root, store: dict, ids, write: bool = True) -> list[str]:
     if write:
         for ref in stale:
             try:
-                generate(ref, root, force=True)
+                generate(ref, root)
             except Unready:
                 # **Ratifying does not fail because a derived file cannot be
                 # rebuilt.** The act is a human's judgement about an entry; a

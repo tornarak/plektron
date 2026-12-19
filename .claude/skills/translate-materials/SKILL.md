@@ -17,7 +17,7 @@ English translation".
 The TEI the units are cut from must be current, since a unit is keyed by its
 source text. After any `gt/ocr/` correction or generator change:
 
-    uv run harness tei generate --all --force --root jesup/bogoras-materials
+    uv run harness tei generate --all --root jesup/bogoras-materials
 
 An unchanged page regenerates byte-identical and keeps its English. A changed
 block's English stops matching and shows in `pending` as `stale`.

@@ -825,7 +825,7 @@ def run_rename(a) -> int:
 
         for r in stale:
             try:
-                generate(r["ref"], a.root, force=True)
+                rep = generate(r["ref"], a.root)
             except Unready as e:
                 # Same refusal `refresh_drafts` makes: renaming an entity is a
                 # judgement about the store, and a draft whose ground truth was
@@ -833,7 +833,10 @@ def run_rename(a) -> int:
                 # is still out of date rather than the rename failing.
                 regenerated.append({**r, "regenerated": False, "why": str(e)})
             else:
-                regenerated.append({**r, "regenerated": True, "why": ""})
+                # A page under review comes back unwritten, and says why.
+                held = not rep["written"] and rep["why"] != "unchanged"
+                regenerated.append({**r, "regenerated": not held,
+                                    "why": rep["why"] if held else ""})
 
     out(a, {"old": old, "new": new, "canonical": canonical,
             "filed_as_alias": filed, "repointed": len(others),

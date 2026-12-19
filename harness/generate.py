@@ -79,7 +79,14 @@ from xml.sax.saxutils import escape
 
 from . import apparatus, citations, figrefs, keying, layout, provenance, rulings
 from .context import _running_title, tier1_terms
-from .detectors import EDGE_PUNCT, _lexicon, joined_words, midline_forms, resolve_break_hyphens
+from .detectors import (
+    EDGE_PUNCT,
+    _fold,
+    _lexicon,
+    joined_words,
+    midline_forms,
+    resolve_break_hyphens,
+)
 from .entities import alias_index, auto_forms, load
 from .langs import is_tier1
 from .layout import stem_for
@@ -484,17 +491,52 @@ def _digest(ref: str, root: Path) -> str:
     The rulings joined it with the measured opening because a change to either
     changes a page as surely as an edit to `gt/ocr/` does, and an input the
     digest leaves out is a change `tei diff` would attribute to review.
+
+    **What it names, by scope.** This page's own entry wherever a store is keyed
+    by page — its line corrections, its figure boxes and captions, its column
+    ruling, its opening, the figure-number entries naming it — so an edit to
+    another page does not move this one. The book-wide tables whole: the ToC the
+    headings join, the authorities the citation guard reads, the keying rules,
+    the editor's rulings. **The entity store is left out on purpose** (the
+    rulings proposal in `docs/open-questions.md`): a curation would mark every
+    reviewed page at once. Freshness does not rest on this list — `generate`
+    compares the built bytes — so what is out here costs `drifted` only.
     """
+    from .corrections import lines_path
+    from .figures import fig_dir, number_patches, unnumbered
+    from .lines import column_rulings
+
+    ref = norm_ref(ref)
     h = hashlib.sha256()
     for p in _inputs(ref, root):
         h.update(p.read_bytes())
-    h.update(json.dumps(load_opens(root).get("pages", {}).get(norm_ref(ref)),
-                        sort_keys=True).encode())
-    for p in (root / "config" / rulings.HYPHENS, root / "config" / rulings.NOTES,
+
+    def part(name: str, data: bytes | None) -> None:
+        h.update(f"\0{name}\0".encode())
+        h.update(b"\0absent" if data is None else data)
+
+    def file(p: Path) -> None:
+        part(str(p.relative_to(root)) if p.is_relative_to(root) else p.name,
+             p.read_bytes() if p.exists() else None)
+
+    def page_json(name: str, value) -> None:
+        part(name, json.dumps(value, sort_keys=True, ensure_ascii=False).encode())
+
+    stem = stem_for(ref, root)
+    page_json("opens", load_opens(root).get("pages", {}).get(ref))
+    page_json("columns", column_rulings(ref, root))
+    page_json("figure_numbers",
+              [e for e in number_patches(root) + unnumbered(root)
+               if e.get("ref") and norm_ref(e["ref"]) == ref])
+    file(lines_path(ref, root))
+    file(fig_dir(root) / f"{stem}.xml")
+    ws = layout.workspace_root(root)
+    for p in (root / "edition" / "toc.json", root / "edition" / "authorities.json",
+              root / keying.CONFIG, *([ws / keying.CONFIG] if ws else []),
+              root / "config" / rulings.HYPHENS, root / "config" / rulings.NOTES,
               rulings.lang_dir(root) / rulings.LANG_FORMS,
               rulings.lang_dir(root) / rulings.LANG_OVERRIDES):
-        if p.exists():
-            h.update(p.read_bytes())
+        file(p)
     return h.hexdigest()[:16]
 
 
@@ -739,7 +781,8 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
     return spans
 
 
-def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict):
+def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
+                   consulted: rulings.Consulted | None = None):
     """`(form, line index) → (lang, rank) | None`: override, then the language
     table, then an entity alias's language (`#mz`), else unjudged.
 
@@ -755,7 +798,13 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict):
 
     def lang_of(form: str, index: int) -> tuple[str, str] | None:
         form = unicodedata.normalize("NFD", form)
-        hit = over.get((page, line_id.get(index), form)) or forms.get(form)
+        key = (page, line_id.get(index), form)
+        hit = over.get(key) or forms.get(form)
+        if consulted is not None:
+            if key in over:
+                consulted.overrides.add(key)
+            if form in forms:
+                consulted.forms.add(form)
         if hit is not None:
             return rulings.tei_lang(hit[0]), rulings.LANG_RANK[hit[1]]
         if form in aliases:
@@ -1072,7 +1121,8 @@ def margin_numbers(recs: list[dict], root: Path, ref: str) -> dict[int, tuple[st
 
 
 def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
-                store: dict | None = None
+                store: dict | None = None,
+                consulted: rulings.Consulted | None = None
                 ) -> tuple[list[tuple[dict | None, list[tuple[int, str]]]],
                            list[dict]]:
     """The page's text in the blocks the rules read it as, and its hyphen verdicts.
@@ -1118,6 +1168,11 @@ def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
         t, vs = resolve_break_hyphens(t, c, ref, idx, words, rules=rules, ruled=ruled)
         text_of[r["index"]] = t
         verdicts.extend(v | {"line": r["index"]} for v in vs)
+        if consulted is not None:
+            # Before the caption filter below: a ruling a caption line reached
+            # applied, though this page's prose does not set that line.
+            consulted.hyphens.update(_fold(v["token"]) for v in vs
+                                     if v["verdict"].startswith("ruled-"))
     bands = _bands(ref, root)
     buckets = _assign(recs, bands)
 
@@ -1147,11 +1202,14 @@ def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
 
 
 def build(ref: str, root: Path = Path("."),
-          shared: Stores | None = None) -> tuple[str, dict]:
+          shared: Stores | None = None,
+          consulted: rulings.Consulted | None = None) -> tuple[str, dict]:
     """The page's generated TEI, and a report of what the rules could and could not do.
 
     `shared` is a `Stores` a caller sweeping pages built once; without one this
     reads all seven itself, so a single-page call is exactly what it was.
+    `consulted`, where given, collects every ruling key the rules reached —
+    `rulings.dead`'s witness of which rulings still apply.
     """
     ref = norm_ref(ref)
     _require(ref, root)
@@ -1165,7 +1223,7 @@ def build(ref: str, root: Path = Path("."),
     recs = page_lines(ocr, root, ref=ref)
     running = _running_title(recs, ref, root)
     margins = margin_numbers(recs, root, ref)
-    blocks, hyphens = page_blocks(ref, root, sh)
+    blocks, hyphens = page_blocks(ref, root, sh, consulted=consulted)
     bands = [b for b, _ in blocks[:-1]]
     buckets = [rows for _, rows in blocks]
 
@@ -1181,7 +1239,7 @@ def build(ref: str, root: Path = Path("."),
     # page until a sweep's profile put `entities.load` alone at 68% of the run.
     store, ents, autos = sh.store, sh.ents, sh.autos
     cited, sigla = sh.cited, sh.sigla
-    lang_of = _lang_resolver(ref, root, recs, ents)
+    lang_of = _lang_resolver(ref, root, recs, ents, consulted)
     pending: list[dict] = []          # candidates, to be commented after the block
     # **The hyphens the corpus could not account for, and the lines already set.**
     # A verdict is commented after the block its line sits in, which is where a
@@ -1876,6 +1934,8 @@ def build(ref: str, root: Path = Path("."),
                 # Ruled foot-text running over from the previous page
                 # (`config/notes.md`): the question is answered, so not asked.
                 rep["notes_ruled"] += 1
+                if consulted is not None:
+                    consulted.notes.add((ref, line_ids[head]))
             elif not n:
                 body.append(
                     '      <!-- note (no marker): no marker at the head of this '
@@ -1959,23 +2019,47 @@ def build(ref: str, root: Path = Path("."),
 
 def generate(ref: str, root: Path = Path("."), force: bool = False,
              shared: Stores | None = None) -> dict:
-    """Build and write one page. Reports `written: False` where a baseline exists.
+    """Build one page, and write it where the bytes moved. Reports `written`.
 
     **Not gated on `--commit`.** The conventions reserve that for the authored
     stores, and this writes `mz/`, which is derived: same inputs, same bytes, and
     regenerating costs a second. `zones predict` and `ocr predict` write their `mz/`
-    stores the same way, and `--force` is the same guard against silently replacing
-    one — here because a baseline a collator has already copied is the other half of
-    a diff, and moving it under a review in progress makes that diff a lie.
+    stores the same way.
+
+    **The page is its own freshness witness.** It is built in memory every time
+    and written only where it differs from the file on disk, so a draft cannot sit
+    behind a ruling, a curated entity, or a fix to the rules: whatever moved the
+    output is seen, including what `_digest` does not name. It used to skip any
+    page with a baseline unless `--force`, so an edited ruling reached the reading
+    view only if someone remembered the flag, and nothing said a draft was behind.
+
+    **`--force` still guards one thing: a page under review.** A baseline a
+    collator has copied (`tei/`) or claimed (`tei/_claims/`) is the other half of
+    `tei diff`, and moving it under the review makes that diff a lie. `diff`'s
+    `drifted` reports such a page's inputs moving; the baseline stays put.
     """
     ref = norm_ref(ref)
     out = gen_path(ref, root)
-    if out.exists() and not force:
-        return {**skipped(ref), "why": "a baseline exists; --force replaces it"}
+    held = under_review(ref, root)
+    if out.exists() and held and not force:
+        return {**skipped(ref), "why": f"{held}; --force replaces it"}
     doc, rep = build(ref, root, shared)
+    if out.exists() and out.read_text(encoding="utf-8") == doc:
+        return {**rep, "written": False, "why": "unchanged"}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
     return {**rep, "written": True, "why": ""}
+
+
+def under_review(ref: str, root: Path = Path(".")) -> str:
+    """Why this page's baseline must not move, or `""` where nothing holds it."""
+    from .dispatch import COLLATE_CLAIMS
+    ref = norm_ref(ref)
+    if (root / "tei" / f"{stem_for(ref, root)}.xml").exists():
+        return "collated: tei/ holds a review of this baseline"
+    if (root / COLLATE_CLAIMS / ref).exists():
+        return "claimed: a collator holds this page in tei/_claims/"
+    return ""
 
 
 #: The comments the generator writes, by their opening words. Their *survival* in a

@@ -341,3 +341,60 @@ def test_the_peoples_net_names_every_language_but_the_chukchee():
     pat = rulings._peoples()
     assert pat.search("among the Koryak") and pat.search("the Chuvantzy say")
     assert pat.search("the book's Kamchadal") and not pat.search("the Chukchee say")
+
+
+# ------------------------------------------------------------ what still applies
+
+def _rulings_file(tmp_path: Path, name: str, header: str, rows: list[str]) -> None:
+    d = tmp_path / "config"
+    d.mkdir(parents=True, exist_ok=True)
+    cols = header.count("|") - 1
+    (d / name).write_text(header + "\n|" + "---|" * cols + "\n" + "\n".join(rows) + "\n",
+                          encoding="utf-8")
+
+
+def _dead(tmp_path: Path) -> dict:
+    r = rulings.dead(tmp_path, ["1-021"])
+    return {(d["kind"], d["key"]): d["cost"] for d in r["dead"]} | {"ok": r["ok"]}
+
+
+def test_a_ruling_the_generator_reached_is_live(tmp_path):
+    stores(tmp_path, "1-021", [("MainZone-P", lines_at(
+        [nfd("They came to Uweˊlen to-"), "day in the spring."]))])
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
+    _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
+           ["| chukchi-1-021 | l1_1 | Uweˊlen | ypk | ratified | |"])
+    _rulings_file(tmp_path, rulings.HYPHENS, "| token | ruling | note |",
+                  ["| to-day | keep | |"])
+    r = rulings.dead(tmp_path, ["1-021"])
+    assert r["dead"] == [] and r["ok"]
+    assert r["summary"]["override"] == "1/1 live"
+
+
+def test_a_dead_row_is_listed_and_only_a_dead_override_gates(tmp_path):
+    """A dead form, hyphen or note row asks again on its own; a dead override
+    falls through to the form table — the answer it was written to correct."""
+    stores(tmp_path, "1-021", BLOCKS)
+    _table(tmp_path, rulings.LANG_FORMS, FORMS,
+           ["| Uweˊlen | ckt | proposed | |", "| Qoˊla | ckt | proposed | |"])
+    _rulings_file(tmp_path, rulings.HYPHENS, "| token | ruling | note |",
+                  ["| light-gray | keep | |"])
+    _rulings_file(tmp_path, rulings.NOTES, "| ref | line | ruling | note |",
+                  ["| 1-021 | l1_1 | continues | |"])
+    assert _dead(tmp_path) == {("form", nfd("Qoˊla")): "report",
+                               ("hyphen", "light-gray"): "report",
+                               ("note", "1-021 l1_1"): "report", "ok": True}
+    _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
+           ["| chukchi-1-021 | l1_9 | Uweˊlen | ypk | ratified | |"])
+    got = _dead(tmp_path)
+    assert got[("override", nfd("chukchi-1-021 l1_9 Uweˊlen"))] == "error"
+    assert got["ok"] is False
+
+
+def test_a_column_band_holding_one_column_is_dead(tmp_path):
+    import json
+    stores(tmp_path, "1-021", BLOCKS)
+    (tmp_path / "gt" / "zones" / "_columns.json").write_text(json.dumps(
+        {"1-021": [{"y0": 0, "y1": 5000, "split": 99999, "note": "two lists"}]}),
+        encoding="utf-8")
+    assert _dead(tmp_path) == {("columns", "1-021 y0-5000"): "error", "ok": False}
