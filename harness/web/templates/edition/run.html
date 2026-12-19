@@ -29,12 +29,15 @@
    which is what a reader wants from a page break. Its scan is the link beside it:
    a reader consulting a run is at one leaf of it, not at all of them. #}
 {% macro leafmark(l) %}
-<span class='leaf-at'><a class='leaf-mark' id='{{ l.anchor }}' href='#{{ l.anchor }}'
+{# The page break's own element, `_chapter.html`'s `leafmark` for its reasons:
+   the label is what the page prints, a roman folio included. #}
+<span class='leaf-at'>{% if l.printed_folio or l.folio %}<span role='doc-pagebreak'{%
+   if l.folio_anchor %} id='{{ l.folio_anchor }}'{% endif %}
+   aria-label='{{ l.printed_folio or l.folio }}'></span>{% endif
+   %}<a class='leaf-mark' id='{{ l.anchor }}' href='#{{ l.anchor }}'
    title='leaf {{ l.ref }}{% if l.printed_folio or l.folio %}, folio {{
      l.printed_folio or l.folio }}{% endif %}{%
-     if l.editor %} — an editor has worked on this leaf{% endif %}'>{%
-   if l.folio_anchor %}<span id='{{ l.folio_anchor }}'></span>{% endif
-   %}{{ l.printed_folio or l.folio or l.ref }}</a><a class='leaf-scan' data-scan='{{ l.ref }}'
+     if l.editor %} — an editor has worked on this leaf{% endif %}'>{{ l.printed_folio or l.folio or l.ref }}</a><a class='leaf-scan' data-scan='{{ l.ref }}'
    href='{{ base }}/page/{{ l.ref }}.png' target='_blank' rel='noopener'
    title='scan of leaf {{ l.ref }}'>🗗</a>{%
    if l.editor %}<span class='run-tag'>ed</span>{% endif %}</span>

@@ -929,7 +929,24 @@ class Renderer:
         return f"<em>{self.inline(el)}</em>"
 
     def el_hi(self, el) -> str:
-        return f"<em>{self.inline(el)}</em>"
+        """A face the print sets, which is not emphasis: `<em>` says stress, and
+        this book's italics are binomials, titles and foreign words — HTML's `<i>`.
+        Italic and bold take their elements; small capitals and letterspacing
+        (`docs/rendition.md`'s `sc` and `sp`) have none, and take a class. `<hi>`
+        with no `@rend` names a face without saying which, and is set italic, the
+        book's commonest."""
+        body = self.inline(el)
+        rend = set((el.get("rend") or "italic").split())
+        classes = [cls for faces, cls in (({"smallcaps", "sc"}, "sc"),
+                                          ({"spaced", "sp"}, "spaced"))
+                   if rend & faces]
+        if classes:
+            body = f'<span class="{" ".join(classes)}">{body}</span>'
+        if rend & {"bold", "b"}:
+            body = f"<b>{body}</b>"
+        if rend & {"italic", "i"}:
+            body = f"<i>{body}</i>"
+        return body
 
     def el_note(self, el) -> str:
         """A note is a body at the foot, and contributes nothing where it stands.

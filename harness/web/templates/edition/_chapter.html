@@ -8,13 +8,19 @@
    mid-sentence, where it does — and drawn in the right margin. Every redirect
    into the chapter lands on it, so it is emitted for every leaf, text or not.
    The printed folio where one is known, else the scan ref; neither is derivable
-   from the other, so the title names both. #}
+   from the other, so the title names both.
+
+   **The printed page break, for a machine as well as a reader**: an empty
+   `doc-pagebreak` (DPUB-ARIA) labelled with the folio, which is what an EPUB page
+   list points at and a screen reader announces. Its own element, because the
+   role is a separator and may not hold the links beside it; only where a folio
+   is known, since a page list names printed pages and a plate prints none. #}
 {% macro leafmark(l) -%}
-<span class='leaf-at'><a class='leaf-mark' id='{{ l.anchor }}' href='#{{ l.anchor }}'
+<span class='leaf-at'>{% if l.folio %}<span role='doc-pagebreak' id='{{ l.folio_anchor }}'
+   aria-label='{{ l.folio }}'></span>{% endif
+   %}<a class='leaf-mark' id='{{ l.anchor }}' href='#{{ l.anchor }}'
    title='leaf {{ l.ref }}{% if l.folio %}, folio {{ l.folio }}{% endif %}{%
-     if l.rank == "draft" %} — uncollated{% endif %}'>{%
-   if l.folio_anchor %}<span id='{{ l.folio_anchor }}'></span>{% endif
-   %}[{{ l.folio or l.ref }}]</a><a class='leaf-scan' data-scan='{{ l.ref }}' href='{{ l.scan }}'
+     if l.rank == "draft" %} — uncollated{% endif %}'>[{{ l.folio or l.ref }}]</a><a class='leaf-scan' data-scan='{{ l.ref }}' href='{{ l.scan }}'
    target='_blank' rel='noopener' title='scan of leaf {{ l.ref }}'>🗗</a>{%
    if l.rank == 'draft' %}<span class='run-tag'>uncollated</span>{% endif %}</span>
 {%- endmacro %}

@@ -515,6 +515,24 @@ def test_a_paragraph_the_leaf_break_cut_is_one_paragraph(tmp_path, client):
     assert body.index("tundra", at) < body.index("</p>", at)
 
 
+def test_the_turn_carries_a_labelled_page_break(tmp_path, client):
+    """EPUB's page list and a screen reader both read `doc-pagebreak`: an empty
+    element of its own (the role is a separator and may hold no links), labelled
+    with the printed folio and carrying the folio anchor, inside the paragraph
+    where the page turned."""
+    _toc(tmp_path, "chI")
+    page(tmp_path, "1-003", _opens("chI") + "<p>The reindeer of the</p>")
+    page(tmp_path, "1-004", '<pb n="2"/><!-- zone-opens: continued (z) -->'
+                            "<p>tundra are small.</p>")
+    body = client().get("/edition/chapter/i/chapter-i").text
+    # Re-serialized by the join (`edition._chapter_body`), so lxml's quoting.
+    brk = '<span role="doc-pagebreak" id="folio-2" aria-label="2"></span>'
+    assert brk in body
+    at = body.index(brk)
+    assert body.rindex("of the", 0, at) > body.rindex("<p", 0, at)
+    assert body.index("tundra", at) < body.index("</p>", at)
+
+
 def test_a_fresh_paragraph_is_not_joined(tmp_path, client):
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI") + "<p>Ends here.</p>")

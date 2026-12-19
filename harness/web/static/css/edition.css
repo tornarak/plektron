@@ -700,6 +700,10 @@ span.untranslated::before { content:'untranslated '; }
 /* *The Chukchee*'s `Told by …` (`2-228`): right-aligned in small roman type, not
    the *Materials*' italic, closing the incantation above it. */
 .attribution.as-printed { font-style:normal; font-size:.88em; margin:.4rem 0 1rem }
+/* The two faces `<hi>` names that HTML has no element for (`tei_html.el_hi`):
+   small capitals, and the *Materials*' letterspaced emphasis (разрядка). */
+.sc { font-variant-caps:small-caps; letter-spacing:.03em }
+.spaced { letter-spacing:.18em }
 .commentary { margin:.4rem 0 }
 .commentary .c-n { font-weight:700; margin-inline-end:.35rem }
 .commentary .tr { display:inline }

@@ -137,6 +137,25 @@ def test_a_heading_links_nothing_but_still_counts_its_mention(tmp_path):
     assert r["refs"] == ["people:chukchi"]
 
 
+@pytest.mark.parametrize("rend,html", [
+    (None, "<i>Gulo gulo</i>"),
+    ("italic", "<i>Gulo gulo</i>"),
+    ("bold", "<b>Gulo gulo</b>"),
+    ("smallcaps", '<span class="sc">Gulo gulo</span>'),
+    ("sp", '<span class="spaced">Gulo gulo</span>'),
+    ("italic smallcaps", '<i><span class="sc">Gulo gulo</span></i>'),
+])
+def test_a_face_is_not_emphasis(tmp_path, rend, html):
+    """`<hi>` names the print's face; `<em>` is HTML's stress, kept for `<emph>`."""
+    from harness.tei_html import render
+    p = tmp_path / "chukchi-1-021.xml"
+    attr = f' rend="{rend}"' if rend else ""
+    p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/><text><body>'
+                 f'<pb n="1"/><p>The <hi{attr}>Gulo gulo</hi> lives.</p>'
+                 "</body></text></TEI>", encoding="utf-8")
+    assert html in render(p, flags=False)["html"]
+
+
 # --- validate re-derives a #gt block ------------------------------------------
 
 def _block_errors(tmp_path: Path, doc: str) -> list[str]:
