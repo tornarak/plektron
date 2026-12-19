@@ -393,6 +393,16 @@ notation the whole project exists to protect. Closed set:
   natives of the Kolyma consist chiefly of Yukaghir with a strong admixture of
   Russian blood, and some of the Yakut and the Chuvantzy"), so a form there is
   `yux` on the strength of that sentence and not of the phrase that opens it.
+- **`krk`** — Kerek. Only when the adjacent English names Kerek ("Its Kerek name
+  is"). Not `kpy`: the book names it as a language of its own.
+- **`und`** — undetermined: the book leaves the form's language open. Rare, and
+  never a rounding of doubt toward the likelier code.
+- **`mul`** — several: the book gives the form as a word of each. The page says
+  `mul`; `edition/lexicon/languages/` says which.
+
+**Most forms arrive with their language already ruled** (`docs/edition.md`, "A
+form's language is ruled once, by form"), nested as `<foreign xml:lang resp><seg
+index>`. Leave a ruled form alone; the codes above are for the rest.
 
 There is **no section- or chapter-level signal for any of this**. A comparative
 citation can appear anywhere the author finds it useful: the Koryak gloss for

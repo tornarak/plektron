@@ -877,11 +877,12 @@ def test_the_figure_shape_is_conformant_on_a_real_figure_page(tmp_path):
     figure — which the fixtures above cannot build, the geometry coming from
     `gt/fig/` rather than from the two stores they write.
 
-    The `index` handles are expected and excluded: a lang-less `<foreign
-    index="N">` is deliberately not conformant, being the one thing every
-    generated page carries that review must replace
-    (`test_the_handle_is_what_the_gate_refuses`). Excluded **by name**, so a
-    different non-conformance still fails this.
+    The `index` handles are expected and excluded: an unexpanded handle is
+    deliberately not conformant, being what `tei expand` replaces
+    (`test_the_handle_is_what_the_gate_refuses`). It stands on a lang-less
+    `<foreign index="N">`, or — where a language ruling answered — on the inner
+    `<seg index="N">` of the nested shape. Excluded **by name**, so a different
+    non-conformance still fails this.
     """
     from lxml import etree
 
@@ -891,7 +892,8 @@ def test_the_figure_shape_is_conformant_on_a_real_figure_page(tmp_path):
     doc, rep = gen.build("1-151", PROJECT)
     assert rep["figures"] == 1
     errs = [e for e in check(etree.ElementTree(etree.fromstring(doc.encode())), PROJECT)
-            if "attribute index for element foreign" not in e]
+            if "attribute index for element foreign" not in e
+            and "attribute index for element seg" not in e]
     assert errs == []
 
 
