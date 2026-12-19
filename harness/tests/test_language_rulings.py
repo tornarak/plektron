@@ -305,3 +305,39 @@ def test_a_non_tier1_language_is_a_plain_foreign(tmp_path):
     doc = _page(tmp_path)
     assert f'<foreign xml:lang="de" resp="#llm">{FORM}</foreign>' in doc
     assert "<seg" not in doc
+
+
+# --- the coordinator's nets ------------------------------------------------------
+
+
+def _alphabet(tmp_path: Path) -> None:
+    """A p. 10 key of five sorts, three of them also in the Mythology key."""
+    import json
+    sorts = [{"sort": s, "glosses": [{"key": "key"}] + ([{"key": "myth"}] if m else [])}
+             for s, m in [("g̣", True), ("ᵉi", True), ("ᵋ", True), ("x", False),
+                          ("g", False), ("ᵉiᵋ", False), ("b'", False)]]
+    p = tmp_path / "edition" / "alphabet.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"sorts": [{**s, "sort": nfd(s["sort"])} for s in sorts]}),
+                 encoding="utf-8")
+
+
+def test_the_non_chukchee_sorts_come_from_the_keys_own_glosses(tmp_path):
+    """No `myth` gloss, not the spirant series, not two Chukchee sorts together."""
+    _alphabet(tmp_path)
+    assert rulings.non_chukchee_sorts(tmp_path) == ["x", "g"]
+
+
+@pytest.mark.parametrize("form,hits", [
+    ("Kīˊxmi", ["x"]),
+    ("g̣ɪˊrg̣ɪr", []),                   # g̣ is not g: a combining mark follows
+    ("naˊrgɪn-mñêˊɪrg̣ɪn", ["g"]),       # one plain g beside the dotted ones
+])
+def test_a_sort_matches_only_without_a_mark_after_it(form, hits):
+    assert rulings.foreign_sorts(nfd(form), ["x", "g"]) == hits
+
+
+def test_the_peoples_net_names_every_language_but_the_chukchee():
+    pat = rulings._peoples()
+    assert pat.search("among the Koryak") and pat.search("the Chuvantzy say")
+    assert pat.search("the book's Kamchadal") and not pat.search("the Chukchee say")

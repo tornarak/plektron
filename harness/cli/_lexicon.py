@@ -119,9 +119,10 @@ def register(cli):
             "ruled. Report by default")
     arg(p, "batches", nargs=-1, required=True, metavar="FILE...")
     opt(p, "--commit", is_flag=True, help="write the rows; report otherwise")
-    opt(p, "--shared", is_flag=True,
-        help="also list every quote more than three rows share — the "
-        "coordinator's check for a stock phrase pasted down a file")
+    opt(p, "--audit", is_flag=True,
+        help="also run the coordinator's nets: a `ckt` ruling on a form holding "
+        "a sort the Chukchee Mythology key never prints, a `ckt` ruling beside "
+        "another people's name, and every quote more than three rows share")
 
     p = action(g, "lookup", run_lookup,
                help="a ratified native form by a typeable key, with the lines it "
@@ -439,12 +440,15 @@ def run_pending(a) -> int:
 def run_propose(a) -> int:
     from pathlib import Path
 
-    from ..rulings import merge_language_batches, shared_quotes
+    from ..rulings import audit, merge_language_batches
     paths = [Path(b) for b in a.batches]
     rep = merge_language_batches(a.root, paths, a.commit)
     out(a, rep)
-    if a.shared:
-        out(a, shared_quotes(paths), "shared")
+    if a.audit:
+        # Measurement for the coordinator; it never changes the exit code.
+        for name, rows in audit(a.root, paths).items():
+            if rows:
+                out(a, rows, name)
     return 1 if rep["errors"] else 0
 
 

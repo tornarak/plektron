@@ -428,3 +428,96 @@ def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
                     seen[q] = seen.get(q, 0) + 1
     return [{"quote": q, "rows": n}
             for q, n in sorted(seen.items(), key=lambda kv: -kv[1]) if n > over]
+
+
+# --- the coordinator's nets ----------------------------------------------------
+#
+# A reader may never decide from a form's spelling, or from a people merely named
+# near it. These look at both anyway — after the reader, as a second witness, to
+# put a `ckt` ruling in front of a human where either disagrees. A flag is a
+# question; nothing here changes a row.
+
+
+def non_chukchee_sorts(root: Path = Path(".")) -> list[str]:
+    """The sorts of the p. 10 key that the *Chukchee Mythology* key — Bogoras's
+    notation for Chukchee alone — does not print: `x`, `š`, plain `g`, `c`, `j` …
+    Derived from `edition/alphabet.json`, where every gloss names the key it came
+    from. The spirant series (`b'`, `p'` …) is left out: no instance is confirmed
+    corpus-wide, and a bare `'` is an English apostrophe as often as a sort."""
+    import json
+    p = Path(root) / "edition" / "alphabet.json"
+    data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    nfd = lambda s: unicodedata.normalize("NFD", s)  # noqa: E731
+    myth = {nfd(s["sort"]) for s in data.get("sorts", [])
+            if "myth" in {g.get("key") for g in s.get("glosses", [])}}
+    # A sort the p. 10 key lists that is only two of the Chukchee key's sorts set
+    # together — `ᵉiᵋ` is `ᵉi` and `ᵋ` — is no evidence of anything.
+    composite = lambda s: any(s[:i] in myth and s[i:] in myth  # noqa: E731
+                              for i in range(1, len(s)))
+    return [nfd(s["sort"]) for s in data.get("sorts", [])
+            if nfd(s["sort"]) not in myth and not s["sort"].endswith("'")
+            and not composite(nfd(s["sort"]))]
+
+
+def foreign_sorts(form: str, sorts: list[str]) -> list[str]:
+    """Which of `sorts` the form holds. A sort matches only where no combining
+    mark follows it, so plain `g` is not found in `g̣`, nor `c` in `č`."""
+    f = unicodedata.normalize("NFD", form).casefold()
+    hits = []
+    for s in sorts:
+        s_ = s.casefold()
+        at = f.find(s_)
+        while at >= 0:
+            nxt = f[at + len(s_):at + len(s_) + 1]
+            if not (nxt and unicodedata.combining(nxt)):
+                hits.append(s)
+                break
+            at = f.find(s_, at + 1)
+    return hits
+
+
+def _peoples() -> re.Pattern:
+    """Every people or language `langs.py` names but the Chukchee, as a pattern —
+    the book's terms included, from the names' own parentheses."""
+    words = set()
+    for code, (name, _t) in LANGS.items():
+        if code in ("ckt", "und", "mul"):
+            continue
+        words |= {w for w in re.findall(r"[A-Z][a-z]+", name)
+                  if w not in ("Southern", "Chukchi", "Chukchee")}
+    return re.compile(r"\b(" + "|".join(sorted(words)) + r")\w*")
+
+
+def audit(root: Path, paths: list[Path]) -> dict:
+    """The coordinator's nets over batch files, for a human to read:
+
+    - `foreign_sorts` — a `ckt` ruling on a form holding a sort Bogoras's Chukchee
+      notation never uses (`x`, `š`, plain `g` …), per `non_chukchee_sorts`;
+    - `beside_another_people` — a `ckt` ruling where a context line names another
+      people or language (often right: Bogoras gives the neighbour's form beside
+      the Chukchee one);
+    - `shared_quotes` — a quote more than three rows carry.
+    """
+    sorts, peoples = non_chukchee_sorts(root), _peoples()
+    rows: list[tuple[str, str, str]] = []
+    for p in paths:
+        for line in Path(p).read_text(encoding="utf-8").splitlines():
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            if len(c) == 4 and c[0] != "form" and not set(c[0]) <= set("-"):
+                rows.append((c[0], c[1], c[3]))
+            elif len(c) == 6 and c[0] != "page" and not set(c[0]) <= set("-"):
+                rows.append((c[2], c[3], c[5]))
+    ckt = {unicodedata.normalize("NFD", f) for f, lang, _ in rows if "ckt" in lang.split()}
+    by_sort = [{"form": f, "sorts": " ".join(h)} for f, lang, _ in rows
+               if lang == "ckt" and (h := foreign_sorts(f, sorts))]
+    from .paths import all_refs
+    near = []
+    for f in language_pending(root, all_refs(root, "gt/ocr")):
+        if f["form"] in ckt:
+            named = sorted({m.group(1) for o in f["occurrences"]
+                            for m in peoples.finditer(o["text"])})
+            if named:
+                near.append({"form": f["form"], "names": " ".join(named),
+                             "contexts": f["count"]})
+    return {"foreign_sorts": by_sort, "beside_another_people": near,
+            "shared_quotes": shared_quotes(paths)}
