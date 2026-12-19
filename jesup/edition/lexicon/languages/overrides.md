@@ -21,3 +21,8 @@ Wins over the form's row and over an entity alias's language.
 | chukchi-1-040 | mz_1-040_l28 | Aiwaˊnat | ckt | proposed | "language of the Nɵˊɵkalɪt is intermediary between that of the Aiwaˊnat and that of the natives of the Diomede Islands"; Chukchee name |
 | chukchi-1-040 | mz_1-040_l36 | Aiwaˊnat | ckt | proposed | Chukchee names for St. Lawrence islanders; "language ... similar to that of the Asiatic Aiwaˊnat" |
 | chukchi-1-040 | mz_1-040_l38 | Aiwaˊnat | ckt ypk | proposed | "The Maritime Chukchee and the Asiatic Eskimo apply the name Aiwaˊnat to the inhabitants of St. Lawrence Island" |
+| chukchi-1-205 | mz_1-205_l8 | Kaˊka | ckt | proposed | the editor's ruling: "One rich reindeer-breeder by the name of Kaˊka"; two peoples named in the paragraph do not place him with the Koryak |
+| chukchi-1-208 | mz_1-208_l24 | Kaˊka | ckt | proposed | the editor's ruling: "Another is that of Kaˊka, whose" name is given on 1-205 |
+| chukchi-2-017 | mz_2-017_l14 | Emeˊmqut | kpy | proposed | "Among the numerous instances of this kind contained in his material" |
+| chukchi-2-017 | mz_2-017_l23 | Emeˊmqut | kpy | proposed | "Other instances given by Mr. Jochelson refer to the transformation" |
+| chukchi-2-041 | mz_2-041_l24 | Emeˊmqut | ckt | proposed | "In Chukchee tales, on the contrary" |
