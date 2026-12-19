@@ -287,3 +287,9 @@ def test_shared_quotes_are_counted_for_the_coordinator(tmp_path, monkeypatch):
     assert rep["errors"] == []
     assert rep["shared_quotes"] == [{"quote": rulings._norm("They came to Uweˊlen"),
                                      "rows": 5}]
+
+
+def test_a_quote_across_a_line_break_keeps_pendings_marker():
+    """`pending` joins lines with ` / `; a quote that copies it is the book's."""
+    assert rulings.unquoted(nfd('"They came to / Uweˊlen in the spring"'),
+                            nfd("Uweˊlen"), BOOK) is False

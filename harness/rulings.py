@@ -294,8 +294,15 @@ def _book_text(root: Path) -> tuple[str, str]:
     return _norm(" ".join(spaced)), _norm(" ".join(closed))
 
 
+#: `lexicon pending` joins a line to its neighbours with ` / `, so a reader quoting
+#: across a line break copies the marker. It is not the book's; read it as the
+#: space the book text joins lines with. Fragments cut to dodge it were what the
+#: gate taught before this: `"Its" "Russian name, мака (maˊka)"`.
+_LINE_MARK = re.compile(r"\s+/\s+")
+
+
 def _norm(s: str) -> str:
-    return " ".join(unicodedata.normalize("NFD", s).casefold().split())
+    return " ".join(_LINE_MARK.sub(" ", unicodedata.normalize("NFD", s)).casefold().split())
 
 
 def quotes(note: str) -> list[str]:
