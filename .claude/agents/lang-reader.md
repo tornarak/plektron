@@ -41,6 +41,13 @@ Pages are refs (`1-038`), without the book's name.
    houses, a Lamut camp — the chapter and the sentence around the form.
 3. **A name of the book's own world.** A Chukchee person, camp, river or spirit,
    in a book about the Chukchee, is `ckt` unless the sentence places it elsewhere.
+4. **The book marks what is not Chukchee.** Bogoras flags a form of another
+   language as he gives it — "(Eskimo, Naˊtak)", "in Koryak", "the Lamut call it",
+   "Its Kerek name is". **A native form he leaves unmarked is Chukchee**, even
+   where the paragraph names another people: "many of the Reindeer Koryak and
+   Chukchee" does not make a breeder named in the next sentence a Koryak. The
+   book's own statements bind too: it gives "vaˊɪrg̣ɪn of the Chukchee" against
+   Koryak "vahɪˊyñɪn", so a form built on `vaˊɪrg̣ɪ` is Chukchee.
 
 Never decide from spelling — that a form "looks" Koryak or Eskimo.
 
@@ -51,11 +58,12 @@ Four kinds of answer:
   each: "both tribes call each other taˊn˙ñɪtan". **Two statements that each name
   a language are both true, not a conflict**: `Aˊtal` is the Chuvantzy's name for
   themselves *and* a stem that varies by Chukchee vowel harmony, so `ckt xcv`.
-- **`und`** — you read every context and the book names no language for it: a word
-  quoted with no speaker, the source of a form some people mispronounce. Doubt
-  about a word's *origin* is not doubt about who uses it — "no Chukchee or Koryak
-  root akin to it" leaves a word the Chukchee use as `ckt`. Never round `und` to
-  the likelier language.
+- **`und`** — the book genuinely leaves it open, after rules 1–4: the source of a
+  form some people mispronounce (`Keˊli-lūˊᵋ`), a page whose layout hides which
+  list a form is in. Rare — a sentence that names no language is not enough, since
+  rule 4 answers an unmarked form. Doubt about a word's *origin* is not doubt about
+  who uses it — "no Chukchee or Koryak root akin to it" leaves a word the Chukchee
+  use as `ckt`. Never round `und` to the likelier language.
 - **`none`** — **not foreign at all**: a European name or word in its own
   orthography whose accent tripped the detector — `Döring`, `Müller`, `rôle`.
 
