@@ -280,13 +280,16 @@ def test_a_note_must_quote_what_the_book_prints(note, form, ok):
     assert rulings.unquoted(nfd(note), nfd(form), BOOK) is (not ok)
 
 
-def test_shared_quotes_are_counted_for_the_coordinator(tmp_path, monkeypatch):
+def test_shared_quotes_are_the_coordinators_not_the_merges(tmp_path, monkeypatch):
+    """Counted on request, outside the merge's report: readers who saw it there
+    took it for a fault and cut a list's heading out of the rows it decided."""
     monkeypatch.setattr(rulings, "_book_text", lambda root: BOOK)
     rows = [f'| F{i}ˊa | ckt | proposed | "They came to Uweˊlen" |' for i in range(5)]
-    rep = rulings.merge_language_batches(tmp_path, [_batch(tmp_path, rows)])
-    assert rep["errors"] == []
-    assert rep["shared_quotes"] == [{"quote": rulings._norm("They came to Uweˊlen"),
-                                     "rows": 5}]
+    b = _batch(tmp_path, rows)
+    rep = rulings.merge_language_batches(tmp_path, [b])
+    assert rep["errors"] == [] and "shared_quotes" not in rep
+    assert rulings.shared_quotes([b]) == [
+        {"quote": rulings._norm("They came to Uweˊlen"), "rows": 5}]
 
 
 def test_a_quote_across_a_line_break_keeps_pendings_marker():

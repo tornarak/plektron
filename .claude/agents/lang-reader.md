@@ -99,11 +99,12 @@ line does not decide it.
 - **`note` quotes the words that decided the row**, in straight double quotes, as
   the page sets them: three words or more, or two holding the form itself. A list's
   heading, the sentence naming the language, the line placing the passage — whatever
-  decided it, quoted. `…` may elide inside a quote. **`lexicon propose` refuses a row
-  whose note quotes nothing the book prints**, and reports every quote more than
-  three rows share. A list's heading shared down its list is right; one phrase
-  pasted down a file is not. If the line prints a gloss straight after the form, add
-  `gloss: “…”` verbatim. Never supply a gloss the line does not print.
+  decided it, quoted. `…` may elide inside a quote, and a quote may run across a line
+  break with `pending`'s ` / ` left in. **`lexicon propose` refuses a row whose note
+  quotes nothing the book prints.** A list's heading quoted on every row of its list
+  is right, however many rows that is — keep it there; one phrase pasted down a file
+  is not. If the line prints a gloss straight after the form, add `gloss: “…”`
+  verbatim. Never supply a gloss the line does not print.
 - No `|` inside a cell.
 
 Then check it, and fix until it reports no errors:

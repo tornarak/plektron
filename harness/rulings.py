@@ -406,15 +406,25 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
             path = d / name
             old = path.read_text(encoding="utf-8") if path.exists() else head
             write_atomic(path, old.rstrip("\n") + "\n" + "\n".join(rows) + "\n")
-    # A quote carried by many rows is either a list's heading, which is right, or
-    # a stock phrase pasted down a file, which is the failure the gate cannot see.
-    # Counted, for the coordinator to tell which.
-    seen: dict[str, int] = {}
-    for _lang, _st, note in [*new_f.values(), *new_o.values()]:
-        for q in set(quotes(note)):
-            seen[q] = seen.get(q, 0) + 1
-    shared = [{"quote": q, "rows": n} for q, n in
-              sorted(seen.items(), key=lambda kv: -kv[1]) if n > 3]
     return {"forms": len(new_f), "overrides": len(new_o), "errors": errors,
-            "shared_quotes": shared,
             "committed": bool(commit and not errors and (new_f or new_o))}
+
+
+def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
+    """Every quote more than `over` rows of the batch files carry, most first.
+
+    A quote many rows share is either a list's heading, which is right, or a
+    stock phrase pasted down a file, the failure `unquoted` cannot see. **The
+    coordinator's to read, never the reader's**: it sat in `lexicon propose`'s
+    report, and readers took it for a fault and cut the heading out of the rows it
+    decided, leaving a bare gloss that named no language."""
+    seen: dict[str, int] = {}
+    for p in paths:
+        for line in Path(p).read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) in (4, 6) and not set(cells[0]) <= set("-") \
+                    and cells[0] not in ("form", "page"):
+                for q in set(quotes(cells[-1])):
+                    seen[q] = seen.get(q, 0) + 1
+    return [{"quote": q, "rows": n}
+            for q, n in sorted(seen.items(), key=lambda kv: -kv[1]) if n > over]
