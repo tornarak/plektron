@@ -45,6 +45,7 @@ carrying the Tier-1 notation and before the corpus counts.
 | kettle-shaped | keep |  |
 | killer-whales | keep | the book hyphenates it 10 to 1 |
 | lamp-support | keep |  |
+| light-gray | keep | 1-100's colour list, a question only once `ocr split` parted its merged line |
 | long-continued | keep |  |
 | long-lashed | keep |  |
 | louse-catcher | keep |  |
