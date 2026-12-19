@@ -990,7 +990,11 @@ class Renderer:
         if el.get("rend") == "attribution":
             # Where and from whom the text was taken down, set after the
             # translation (`generate`); a run moves it on to where the text ends.
-            return (f'<div class="attribution">'
+            # **A ruled one stays where the print sets it** (`config/blocks.md`,
+            # its `@resp` naming the ruling): *The Chukchee* prints `Told by …`
+            # under its incantation's heading, and nothing there wants moving.
+            cls = "attribution as-printed" if el.get("resp") else "attribution"
+            return (f'<div class="{cls}">'
                     f'{self.translated(el, self.inline(el), block=True)}</div>')
         only = _only_label(el)
         if only is not None and only.get("type") == "notes":
@@ -1002,6 +1006,10 @@ class Renderer:
                    f'{self.inline(only)}</span>')
             return (f'<h3 class="notes-head"><span lang="en">{escape(en)}</span>{src}</h3>'
                     if en else f'<h3 class="notes-head">{self.inline(only)}</h3>')
+        if only is not None and only.get("type") == "heading":
+            # A heading `config/blocks.md` ruled, outside the ToC (the
+            # incantations' numbered heads): set as one, with no title supplied.
+            return f'<h3 class="block-head">{self.inline(only)}</h3>'
         if only is not None and self._printed_head(el):
             # The printed head a bilingual milestone stands for: the keyed line,
             # set as the source under the English heading above it.

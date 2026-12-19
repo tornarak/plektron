@@ -71,6 +71,13 @@ def register(cli):
              "baseline a collator has copied is one half of `tei diff`, and moving "
              "it under the review makes that comparison a lie")
 
+    p = action(g, "blocks", run_blocks, section="The collation pass",
+               help="the MainZone-Other bands no ruling answers — each with the "
+               "first and last line @ID and the `seen` hash a config/blocks.md row "
+               "is written against, and its text. The generator's own list: a band "
+               "the ToC or a ruling resolved is not on it. Writes nothing")
+    refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
+
     action(g, "rulings", run_rulings, section="The collation pass",
            help="every ruling `tei generate` joins whose anchor no longer "
            "resolves — a hyphen no line-end break reaches, a note line that heads "
@@ -305,6 +312,17 @@ def run_generate(a) -> int:
     return 0
 
 
+def run_blocks(a) -> int:
+    """Measurement: always exit 0. The worklist a block ruling is written from."""
+    from ..rulings import block_pending
+
+    refs = page_refs(a) or _generatable(a.root)
+    with progress("reading bands") as tick:
+        rows = block_pending(a.root, refs, tick)
+    out(a, rows)
+    return 0
+
+
 def run_rulings(a) -> int:
     """Corpus-wide by nature: a ruling is consulted on whichever page reaches it,
     so a scope narrower than every generatable page would read live rows as dead."""
@@ -321,6 +339,8 @@ def run_rulings(a) -> int:
     out(a, r["summary"])
     if r["dead"]:
         out(a, r["dead"], "dead", heading=True)
+    if r["moved"]:
+        out(a, r["moved"], "moved", heading=True)
     if r["unbuilt"]:
         out(a, r["unbuilt"], "unbuilt", heading=True)
     return verdict(a, 0 if r["ok"] else 1,

@@ -1762,6 +1762,78 @@ def _rule_bibl_extent(root, q, ctx, r: Report) -> int:
     return bibls
 
 
+def _block_claims(root, q) -> list[tuple[str, str, object]]:
+    """`(kind, resp, element)` for every block a `config/blocks.md` ruling could
+    have written: `<p @resp>` (an attribution by its `@rend`), `<quote @resp>`,
+    `<label type="heading">`. A `<p>` inside a ruled quote is the quote's, and
+    carries no rank of its own."""
+    out = []
+    for el in root.iter(q("p"), q("quote"), q("label")):
+        name = etree.QName(el).localname
+        if name == "label" and el.get("type") == "heading":
+            out.append(("heading", el.get("resp"), el))
+        elif name == "quote" and el.get("resp") is not None:
+            out.append(("quote", el.get("resp"), el))
+        elif name == "p" and el.get("resp") is not None:
+            kind = "attribution" if el.get("rend") == "attribution" else "p"
+            out.append((kind, el.get("resp"), el))
+    return out
+
+
+def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
+    """A ruled block's rank, which names the ruling that wrote it.
+
+    `#llm` is a model's proposal and `#ed` a human's act, as anywhere. **`#gt`
+    asserts `config/blocks.md` and is re-derived from it**: the page must hold no
+    more `#gt` blocks of a kind than the store has ratified rulings of that kind
+    for this page. A page carries no line ids, so the ruling's band cannot be
+    checked from here and the page is — the same scope `_lang_claim_rank` checks
+    an override at. `#mz` is refused outright: no rule decides what a
+    `MainZone-Other` band is, which is why the rulings exist. A heading label
+    with no `@resp` is refused too, being a ruled shape that names no ruling.
+    """
+    claims = _block_claims(root, q)
+    if not claims:
+        return
+    gt: dict[str, int] = {}
+    for kind, resp, el in claims:
+        span = " ".join("".join(el.itertext()).split())[:40]
+        if resp is None:
+            r.errors.append(f"PROVENANCE: <label type='heading'> {span!r} carries no "
+                            f"@resp — a ruled block names its rank; use "
+                            f"resp='{PROPOSED}'")
+        elif resp not in RESP_RANKS:
+            r.errors.append(f"PROVENANCE: ruled {kind} {span!r}: resp={resp!r} is not "
+                            f"a declared rank ({', '.join(sorted(RESP_RANKS))})")
+        elif resp == RULED:
+            r.errors.append(f"PROVENANCE: ruled {kind} {span!r} claims {RULED}, and no "
+                            "rule decides what a MainZone-Other band is — a ruling "
+                            f"in config/blocks.md is {PROPOSED} or {ADOPTED}")
+        elif resp == ADOPTED:
+            gt[kind] = gt.get(kind, 0) + 1
+        elif ratified and resp == PROPOSED:
+            r.worklist.append(f"unratified block: {kind} {span!r} still at {PROPOSED}")
+    if not gt:
+        return
+    if ctx is None or not ctx.get("root"):
+        r.errors.append(f"PROVENANCE: {sum(gt.values())} block(s) claim {ADOPTED}, "
+                        "which only config/blocks.md can back, and this run has no "
+                        "root to read it from")
+        return
+    from .refs import norm_ref
+    from .rulings import blocks
+    page = norm_ref(ctx["page_ref"])
+    backed: dict[str, int] = {}
+    for (ref, _first, _last), b in blocks(Path(ctx["root"])).items():
+        if ref == page and b.status == "ratified":
+            backed[b.kind] = backed.get(b.kind, 0) + 1
+    for kind, n in sorted(gt.items()):
+        if n > backed.get(kind, 0):
+            r.errors.append(f"PROVENANCE: {n} {kind} block(s) claim {ADOPTED}, and "
+                            f"config/blocks.md ratifies {backed.get(kind, 0)} for "
+                            f"{page} — a {ADOPTED} block does not re-derive")
+
+
 def _rule_milestones(root, q, ctx, r: Report) -> None:
     """An id must exist in the ToC — that is the hard check. Falling outside the
     supplied window is only a warning: the window is keyed to a predicted folio,
@@ -1982,7 +2054,8 @@ def validate(tei_path: Path, ctx: dict | None = None,
         seam-shape          @part/@prev/@next legal and only at the edges
         line-and-division   no <lb>, no <div> — ALTO holds lines, pages are div-less
         milestones          heading ids exist in the ToC; #mz ones re-derived
-        notes               marker/note pairing, and the printed marker's shape
+        block-kinds         a ruled block's rank; #gt re-derived from config/blocks.md
+        notes             marker/note pairing, and the printed marker's shape
         figures             <figure n> against the page's own printed numbers
         tier1-facs          a cited OCR line must be one the page supplies
         unexpanded-handle   a surviving index= is a file `tei expand` never saw
@@ -2061,6 +2134,9 @@ def validate(tei_path: Path, ctx: dict | None = None,
 
     # ── rule: milestones ─────────────────────────────────────────────────────
     _rule_milestones(root, q, ctx, r)
+
+    # ── rule: block-kinds ────────────────────────────────────────────────────
+    _rule_block_kinds(root, q, ctx, r, ratified)
 
     # ── rule: notes ──────────────────────────────────────────────────────────
     _rule_notes(root, q, ctx, r)

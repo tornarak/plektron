@@ -106,14 +106,14 @@ context`, whose payload does not change while you work.
 # The inbox
 
 Everything below is what can arrive needing you. The rates are measured over the
-274 generated pages, so you can tell an ordinary page from a strange one.
+717 generated pages (2026-12-18), so you can tell an ordinary page from a strange one.
 
 | what arrives | per page | your act | § |
 |---|---|---|---|
-| `<!-- entity candidate: … -->` | 5.1 | link it, or delete the comment | 1 |
-| `<foreign index="N">` with no `xml:lang` | 3.3 | assign a language, or unwrap | 2 |
+| `<!-- entity candidate: … -->` | 0.16 | link it, or delete the comment | 1 |
+| `<foreign index="N">` with no `xml:lang` | none now | assign a language, or unwrap | 2 |
 | `<!-- figure with no number … -->` | none now | report what the caption prints | 3 |
-| `<!-- unresolved zone (MainZone-Other) … -->` | 0.13 | give the block its real shape | 4 |
+| `<!-- unresolved zone (MainZone-Other) … -->` | 0.05 | give the block its real shape | 4 |
 | `<!-- opens: … -->` **missing** | none now | report it; never write one by eye | 5 |
 | `<pb/>` with no `@n`, plus a comment | rare | read the folio off the page | 5 |
 | `<note>` with no `@n`, plus a comment | none now | set it, or report it continues from the page before | 6 |
@@ -601,6 +601,12 @@ figures, and several boxes routinely tile one irregular figure.
 The store's catch-all holds headings, tables, verse and captions alike, and its
 `rank: null` says it declines to tell them apart. Give the block its real shape.
 This is the rarest of the comments and the one that authors the most markup.
+
+**A block ruled in `config/blocks.md` arrives shaped and is not yours**:
+`<quote resp>`, `<p resp>`, or `<p><label type="heading" resp>`, its `@resp` the
+ruling's rank. Leave it, as you leave a `#mz` mark; if the page plainly sets the
+block otherwise, say so in your report and do not reshape it. What reaches you
+unresolved is what no ruling answers yet, and tables and verse are always that.
 
 Two neighbours of it, both rare: `<!-- N line(s) inside no zone -->` is usually a
 baseline raised on artwork — delete or place them. `<!-- unknown zone label … -->`

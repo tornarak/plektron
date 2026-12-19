@@ -1685,7 +1685,10 @@ def _place_attributions(html: str) -> str:
         return "notes-head" in cls or "milestone" in cls
 
     for el in parts:
-        if "attribution" in (el.get("class") or "").split():
+        cls = (el.get("class") or "").split()
+        if "attribution" in cls and "as-printed" not in cls:
+            # An attribution a ruling placed (`as-printed`) is already where
+            # the book sets it; only the rule-held ones travel.
             pending.append(el)
             continue
         if pending and heading(el):

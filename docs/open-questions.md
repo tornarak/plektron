@@ -266,7 +266,10 @@ in for an unread glyph.
     unanchored note**: (ref, marker).
   - **the opens witness and the folio**: a per-ref record a reader writes, kept
     apart from the zone label — two witnesses only while they stay two files.
-  - **heading or verse for `MainZone-Other`**: below. **A table stays the
+  - **what a `MainZone-Other` band is**: built 2026-12-18 as `config/blocks.md`,
+    keyed by the band's first and last line `@ID` (below), for three kinds —
+    `p`, `quote`, `heading`. Verse stays the collator's for the table's reason:
+    its lines are a reading. **A table stays the
     collator's** (the editor's ruling, 2026-12-18): building rows and cells from a
     scan is a reading, of the kind that decades of work on scanned tables never
     made mechanical and a model reading the page now does well. `1-147`'s
@@ -297,8 +300,10 @@ in for an unread glyph.
   asking again. The page digest decides when someone *looks*: a ruling records
   the digest of the inputs it was made against, and where that has moved the
   generator still applies it and lists the page for a check — the juncture
-  `drifted` marks now, without the hand merge after it. **Not built**: no ruling
-  records a digest yet, and this waits on a ratification pass. The digest names
+  `drifted` marks now, without the hand merge after it. **Built for block
+  rulings only**: each records `seen`, a hash of its band's line ids and text,
+  and `tei rulings` lists one whose band has moved; the other kinds record
+  nothing yet, which waits on a ratification pass. The digest names
   every page-keyed store's entry for the page and the book-wide tables whole,
   not the entity store; a ruling that depends on the store would need it in.
   A draft's freshness does not rest on it: `tei generate` writes a page wherever
@@ -307,7 +312,10 @@ in for an unread glyph.
   **Rank comes from the ruling's record**, a `provenance` producer (model or
   human, contract version): a proposed ruling renders `#llm` and a ratified one
   `#gt`, `corpus provenance` can count them, and a rewritten contract can list
-  what was ruled under the old one.
+  what was ruled under the old one. Block rulings carry the first two now —
+  `status` for the rank and `by` for the producer (`ed`, or `model:NAME`), and
+  `tei validate` re-derives a `#gt` block; `corpus provenance` does not read
+  any ruling table yet.
 
   **What it costs.** The lexicon derives a form's language from committed TEI,
   and `tei ledger` and `tei seam` fold committed pages; all three would read

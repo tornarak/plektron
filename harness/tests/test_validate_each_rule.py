@@ -34,6 +34,7 @@ from harness.validate import (
     TEI_NS,
     Report,
     _rule_bibl_extent,
+    _rule_block_kinds,
     _rule_figures,
     _rule_folio,
     _rule_foreign_lang,
@@ -414,6 +415,33 @@ class TestMeasures:
             page("<pb n='1'/><p><measureGrp><measure type='currency'>30 k"
                  "</measure></measureGrp></p>"), q, None, r)
         assert (m, g) == (1, 1) and not r.errors
+
+
+class TestBlockKinds:
+    def test_a_clean_page_and_a_proposed_block_are_silent(self):
+        r = Report()
+        _rule_block_kinds(page("<pb n='1'/><p>Plain.</p>"
+                               f"<quote resp='{PROPOSED}'><p>Q.</p></quote>"),
+                          q, None, r, False)
+        assert not r.errors
+
+    def test_a_rule_rank_is_refused(self):
+        """No rule decides what a MainZone-Other band is."""
+        r = Report()
+        _rule_block_kinds(page(f"<pb n='1'/><p resp='{RULED}'>X.</p>"), q, None, r, False)
+        assert RULED in only(r)
+
+    def test_a_heading_label_names_its_rank(self):
+        r = Report()
+        _rule_block_kinds(page("<pb n='1'/><p><label type='heading'>H.</label></p>"),
+                          q, None, r, False)
+        assert "carries no @resp" in only(r)
+
+    def test_an_adopted_block_with_no_store_to_read_fails(self):
+        r = Report()
+        _rule_block_kinds(page(f"<pb n='1'/><quote resp='{ADOPTED}'><p>Q.</p></quote>"),
+                          q, None, r, False)
+        assert "config/blocks.md" in only(r)
 
 
 class TestMilestones:

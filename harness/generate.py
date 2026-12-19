@@ -525,6 +525,8 @@ def _digest(ref: str, root: Path) -> str:
     stem = stem_for(ref, root)
     page_json("opens", load_opens(root).get("pages", {}).get(ref))
     page_json("columns", column_rulings(ref, root))
+    page_json("blocks", sorted([*k, *vars(v).values()]
+                               for k, v in rulings.blocks(root).items() if k[0] == ref))
     page_json("figure_numbers",
               [e for e in number_patches(root) + unnumbered(root)
                if e.get("ref") and norm_ref(e["ref"]) == ref])
@@ -779,6 +781,37 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                         f'<seg index="{t["index"]}">', "</seg></foreign>")
             spans.append((base + i, base + i + len(t["text"]), *tags))
     return spans
+
+
+def block_anchor(ref: str, rows: list[tuple[int, str]], by_index: dict[int, dict]
+                 ) -> tuple[tuple[str, str, str], str]:
+    """A band's `config/blocks.md` key — `(ref, first line @ID, last line @ID)` —
+    and its `rulings.band_seen`, over the lines the band sets.
+
+    **One function for the generator and the worklist**, so the anchor a ruling
+    is written against is the anchor it is looked up by. `rows` are the band's
+    set lines (captions and empties already out); the text hashed is the line's
+    own, before the hyphen join, since the join reads other pages."""
+    recs = [by_index[i] for i, _ in rows]
+    ids = [r.get("line_id") or f"#{r['index']}" for r in recs]
+    seen = rulings.band_seen([(i, r.get("text") or "")
+                              for i, r in zip(ids, recs, strict=True)])
+    return (ref, ids[0], ids[-1]), seen
+
+
+def _ruled_block(ruled: rulings.BlockRuling, inner: str) -> str:
+    """The element a block ruling writes, carrying the ruling's rank. A heading
+    outside the ToC is a `<label>` in a `<p>`, the commentary heading's shape: a
+    page file is div-less, and TEI has no `<head>` for the middle of a body."""
+    resp = ruled.rank
+    if ruled.kind == "quote":
+        return (f'      <quote resp="{resp}">\n        <p>{inner}</p>\n'
+                f'      </quote>')
+    if ruled.kind == "heading":
+        return f'      <p><label type="heading" resp="{resp}">{inner}</label></p>'
+    if ruled.kind == "attribution":
+        return f'      <p rend="attribution" resp="{resp}">{inner}</p>'
+    return f'      <p resp="{resp}">{inner}</p>'
 
 
 def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
@@ -1240,6 +1273,8 @@ def build(ref: str, root: Path = Path("."),
     store, ents, autos = sh.store, sh.ents, sh.autos
     cited, sigla = sh.cited, sh.sigla
     lang_of = _lang_resolver(ref, root, recs, ents, consulted)
+    by_index = {r["index"]: r for r in recs}
+    block_rulings = rulings.blocks(root)
     pending: list[dict] = []          # candidates, to be commented after the block
     # **The hyphens the corpus could not account for, and the lines already set.**
     # A verdict is commented after the block its line sits in, which is where a
@@ -1297,7 +1332,8 @@ def build(ref: str, root: Path = Path("."),
            "outside_zones": 0, "unknown_labels": "",
            "figures": 0, "notes_anchored": 0, "noterefs": 0,
            "milestones": 0, "milestones_missing": 0, "commentary": 0,
-           "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0}
+           "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
+           "blocks_ruled": 0}
     # Counted off the verdicts and not off the comments below, because the two
     # answer different questions and only one of them is about this page: a
     # closed hyphen leaves no mark in the file at all, which is the point of
@@ -1822,12 +1858,35 @@ def build(ref: str, root: Path = Path("."),
                 body.extend(marks)
                 body.append(f'      <p>{rendered(rows, heads=heads)}</p>')
                 continue
+            key, seen = block_anchor(ref, rows, by_index)
+            ruled = block_rulings.get(key)
+            if ruled is not None:
+                # **The catch-all's question, answered in `config/blocks.md`.**
+                # The band's two end lines are the anchor, so a re-cut band
+                # finds nothing here and asks again. The element carries the
+                # ruling's rank; `validate` re-derives a `#gt` one from the store.
+                if consulted is not None:
+                    consulted.blocks[key] = seen
+                rep["blocks_ruled"] += 1
+                body.extend(marks)
+                # A heading ruling is itself the `<label>`, so a ToC run-in head
+                # at its front is not wrapped a second time inside it.
+                body.append(_ruled_block(ruled, rendered(
+                    rows, "        " if ruled.kind == "quote" else "",
+                    heads=None if ruled.kind == "heading" else heads)))
+                flush_candidates()
+                continue
             if not marks and (m := _NUMBER_LINE.match(
                     "\n".join(t for _, t in rows))):
                 # Where this page's number line stands, in case its title does
                 # not join (`number_openers` below decides after the walk).
                 number_lines.setdefault(m.group(1), len(body))
             rep["unresolved"] += 1
+            if consulted is not None:
+                consulted.asked.append({
+                    "ref": ref, "first": key[1], "last": key[2], "seen": seen,
+                    "lines": len(rows), "milestone": bool(marks),
+                    "text": " / ".join(t for _, t in rows)})
             body.append('      <!-- unresolved zone (MainZone-Other): a heading, a '
                         'table, verse, or a caption — the store does not '
                         'distinguish them. Give it its real shape; a milestone '
@@ -2227,4 +2286,5 @@ def skipped(ref: str, why: str = "") -> dict:
             "figures": 0, "notes_anchored": 0, "noterefs": 0,
             "milestones": 0, "milestones_missing": 0, "commentary": 0,
             "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
+            "blocks_ruled": 0,
             "written": False, "why": why}

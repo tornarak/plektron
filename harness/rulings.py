@@ -18,6 +18,12 @@ Each kind is one markdown table, keyed by what it judges:
 - `notes.md` — `| ref | line | ruling | note |`, ruling `continues`. Foot-text
   running over from the previous page, keyed by its first line's ALTO `@ID`,
   which `gt/ocr/` never renumbers.
+- `blocks.md` — `| ref | first | last | kind | status | by | seen | note |`, kind
+  `p`, `quote` or `heading`. What a `MainZone-Other` band is, keyed by its first
+  and last line `@ID`. **It carries a rank, as the language tables do**: `status`
+  says proposed or ratified and the page writes `#llm` or `#gt`, `by` names who
+  proposed it, and `seen` hashes what the band held when it was ruled, so a
+  band edited since is listed for a second look (`band_seen`).
 
 **An anchor that no longer resolves applies to nothing**, and the question it
 answered comes back: a note ruling whose line no longer heads a markerless note
@@ -54,6 +60,7 @@ from pathlib import Path
 
 from .langs import LANGS
 from .layout import shared
+from .refs import norm_ref
 
 HYPHENS = "hyphens.md"
 NOTES = "notes.md"
@@ -128,6 +135,83 @@ def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
             raise Malformed(f"{path.name}:{no}: needs ref, line and one of "
                             f"{', '.join(NOTE_RULINGS)}")
         out.add((ref, line))
+    return out
+
+
+BLOCKS = "blocks.md"
+#: What a `MainZone-Other` band may be ruled. The store's catch-all declines to
+#: tell a heading from a table from verse; these are the shapes a rule can then
+#: write without reading the page. `attribution` is the informant line a text is
+#: told by (`Told by Qoˊtêrg̣ɪn (man) …`), the shape the 1900 *Materials*' rule
+#: already writes. A table, a gloss list and verse are not here:
+#: building rows, entries or lines is a reading of the scan, and stays the
+#: collator's (`docs/open-questions.md`, the editor's ruling of 2026-12-18).
+BLOCK_KINDS = ("p", "quote", "heading", "attribution")
+#: Who proposed a block ruling. `ed` is the editor's own act; a model names
+#: itself, so a rewritten contract can find what it ruled under the old one.
+_BY = re.compile(r"ed|model:[a-z0-9][a-z0-9.-]*")
+
+
+@dataclass(frozen=True)
+class BlockRuling:
+    kind: str
+    status: str
+    by: str
+    #: `band_seen` of the band when it was ruled: the inputs it was judged on.
+    seen: str
+
+    @property
+    def rank(self) -> str:
+        return LANG_RANK[self.status]
+
+
+def band_seen(lines: list[tuple[str, str]]) -> str:
+    """A band's identity as ruled: its lines' `@ID`s and text, in order.
+
+    **A juncture, not an anchor.** The anchor is the first and last `@ID` and
+    decides whether a ruling applies; this decides whether someone looks again.
+    A typo fixed inside a quotation leaves it a quotation, so a ruling whose band
+    has moved still applies, and `tei rulings` lists it as moved."""
+    import hashlib
+    h = hashlib.sha256()
+    for line_id, text in lines:
+        h.update(f"{line_id}\0{unicodedata.normalize('NFD', text)}\n".encode())
+    return h.hexdigest()[:10]
+
+
+def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
+    """`{(ref, first line @ID, last line @ID): BlockRuling}` from
+    `config/blocks.md` — `| ref | first | last | kind | status | by | seen | note |`.
+
+    **Keyed by the band's two end lines**, which `gt/ocr/` never renumbers and
+    `gt/zones/` cannot move without moving them: re-cut the band and the ruling
+    applies to nothing, and the band asks again (the editor's ruling on keying
+    a zone-kind ruling, 2026-12-18). A zone's own id is re-minted on every save
+    and is no anchor. `ed` is a human's act and so is never `proposed`.
+    """
+    path = Path(root) / "config" / BLOCKS
+    out: dict[tuple[str, str, str], BlockRuling] = {}
+    for no, (ref, first, last, kind, status, by, seen, _note) in _rows(path, 8):
+        where = f"{path.name}:{no}"
+        if not (ref and first and last and seen):
+            raise Malformed(f"{where}: ref, first, last and seen are required")
+        try:
+            ref = norm_ref(ref)
+        except ValueError as e:
+            raise Malformed(f"{where}: {e}") from e
+        if kind not in BLOCK_KINDS:
+            raise Malformed(f"{where}: kind {kind!r} — one of {', '.join(BLOCK_KINDS)}")
+        if status not in LANG_STATUSES:
+            raise Malformed(f"{where}: status {status!r} — one of "
+                            f"{', '.join(LANG_STATUSES)}")
+        if not _BY.fullmatch(by):
+            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
+        if by == "ed" and status != "ratified":
+            raise Malformed(f"{where}: a ruling by `ed` is a human's act, so ratified")
+        key = (ref, first, last)
+        if key in out:
+            raise Malformed(f"{where}: {ref} {first}…{last} is ruled twice")
+        out[key] = BlockRuling(kind, status, by, seen)
     return out
 
 
@@ -573,6 +657,12 @@ class Consulted:
     notes: set[tuple[str, str]] = field(default_factory=set)
     forms: set[str] = field(default_factory=set)
     overrides: set[tuple[str, str, str]] = field(default_factory=set)
+    #: `{(ref, first, last): band_seen now}` — the band a block ruling reached,
+    #: and what it holds today, against the `seen` it was ruled on.
+    blocks: dict[tuple[str, str, str], str] = field(default_factory=dict)
+    #: The bands the generator left unresolved, with the anchor and `seen` a
+    #: ruling on each would be written against: `tei blocks`' worklist.
+    asked: list[dict] = field(default_factory=list)
 
 
 #: What a dead row costs, by kind. A dead hyphen, note or form row applies to
@@ -580,9 +670,10 @@ class Consulted:
 #: override does not ask again — it answers differently**: lookup falls through to
 #: the form table, which is the answer the override was written to correct. And a
 #: column ruling whose band no longer holds two columns reorders nothing it was
-#: meant to, or splits what it should not. Those two are errors.
+#: meant to, or splits what it should not. Those two are errors. A dead block
+#: ruling's band is unresolved again and says so on the page, so it reports.
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
-              "override": "error", "columns": "error"}
+              "override": "error", "columns": "error", "block": "report"}
 
 
 def _column_rows(root: Path) -> dict[str, list[dict]]:
@@ -620,14 +711,9 @@ def _dead_columns(root: Path) -> list[dict]:
     return out
 
 
-def dead(root: Path, refs: list[str], tick=None) -> dict:
-    """Every ruling the generator joins whose anchor no longer resolves.
-
-    Builds each page in memory with a `Consulted` collector — the generator's own
-    reading of which rulings applied — and lists every row it never reached.
-    `refs` should be every generatable page: a ruling consulted only on a page left
-    out reads as dead. Writes nothing.
-    """
+def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[dict]]:
+    """Build each page in memory with a collector: what the rules reached, and the
+    pages they could not build. Writes nothing."""
     from .generate import Unready, build, stores
     used = Consulted()
     sh = stores(root)
@@ -639,6 +725,26 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
             unbuilt.append({"ref": ref, "why": str(e)})
         if tick is not None:
             tick(ref, done, len(refs))
+    return used, unbuilt
+
+
+def block_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
+    """The `MainZone-Other` bands no ruling answers, each with the `first`,
+    `last` and `seen` a `config/blocks.md` row is written against. The generator's
+    own list: a band it resolved by the ToC, or by a ruling, is not here."""
+    used, _ = _consult(root, refs, tick)
+    return used.asked
+
+
+def dead(root: Path, refs: list[str], tick=None) -> dict:
+    """Every ruling the generator joins whose anchor no longer resolves.
+
+    Builds each page in memory with a `Consulted` collector — the generator's own
+    reading of which rulings applied — and lists every row it never reached.
+    `refs` should be every generatable page: a ruling consulted only on a page left
+    out reads as dead. Writes nothing.
+    """
+    used, unbuilt = _consult(root, refs, tick)
     rows = []
     for tok in hyphens(root):
         if tok not in used.hyphens:
@@ -661,10 +767,27 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "why": "the form stands on no such line; lookup falls "
                                 "through to the form table"})
     rows.extend(_dead_columns(root))
+    ruled_blocks = blocks(root)
+    moved = []
+    for key, b in ruled_blocks.items():
+        ref, first, last = key
+        if key not in used.blocks:
+            rows.append({"kind": "block", "key": f"{ref} {first}…{last}",
+                         "cost": DEAD_COSTS["block"],
+                         "why": "no MainZone-Other band left unresolved runs from "
+                                "this line to that one; the band asks again"})
+        elif used.blocks[key] != b.seen:
+            # **Moved is not dead.** The anchor still holds, so the generator
+            # still applies the ruling; the band's text is not what it was ruled
+            # on, which is the juncture for someone to look again.
+            moved.append({"kind": "block", "key": f"{ref} {first}…{last}",
+                          "ruled": b.kind, "status": b.status,
+                          "seen": f"{b.seen} -> {used.blocks[key]}"})
     counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
               "form": len(languages(root)), "override": len(language_overrides(root)),
-              "columns": sum(len(v) for v in _column_rows(root).values())}
+              "columns": sum(len(v) for v in _column_rows(root).values()),
+              "block": len(ruled_blocks)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
-    return {"summary": summary, "dead": rows, "unbuilt": unbuilt,
+    return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,
             "ok": not any(r["cost"] == "error" for r in rows)}
