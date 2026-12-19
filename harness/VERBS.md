@@ -303,9 +303,23 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 --root --json --toon --pager
 ```
 
+### tei patch [REF ...]
+**Does** lists every `MainZone-Other` band a structure patch could set — each one no block ruling answers — with its anchor (`ref`, `first`, `last`, `seen`), its patch in `tei/patches/` if any and what the generator did with it (`state`: `spliced`, `refused: …`, `none`), and its draft in `review/PP-NNN/patches/` if any, checked as the store would check it (`check`: `ok`, `malformed: …`, `refused: …`). `--by` writes a skeleton draft for each band holding neither a spliced patch nor a draft: the band's anchor at the rank `--by` implies, and its text as the generator builds it in one `<p>` — which the store refuses, so a skeleton nobody edited cannot be installed; for a refused patch, a copy of its file to revise. `--commit` installs each draft whose check is `ok` and removes it from `review/`.
+**Reads** `tei/patches/`, `review/PP-NNN/patches/`, and every store `tei generate` reads.
+**Writes** drafts in `review/PP-NNN/patches/` (ignored), with `--by`; `tei/patches/<first>.xml`, with `--commit`.
+**Exit** 1 when a draft's check fails, or a patch in `tei/patches/` does not load; 0 otherwise.
+**Note** **a patch says where the band's text breaks, never what it says.** `patch.splice` lays the generator's own marked-up text — Tier-1 forms, entity links, figure references, a run-in head — into the patch's elements and keeps none of the patch's characters. It refuses where the patch's text, whitespace aside, is not the band's in order (a word is `gt/ocr/`'s to correct, an order the column ruling's), and where something the generator marked would be cut in two by a cell. Note markers are wrapped afterwards, in whatever cell they fall.
+**Note** **what a patch may hold**: at its top `table`, `list`, `lg` or `sp`, with `p` or `quote` beside them and at least one of the four, since a band that is only paragraphs is a `rulings/blocks.md` row; inside, `row cell head item label l speaker trailer p quote`, with only `@n @type @rend @role @rows @cols`. No `@resp` or `@source`: the generator writes each top-level element at the patch's rank (`#llm` proposed, `#gt` ratified) naming its file, and `tei validate` re-derives both. A model's draft enters at `proposed`; a human ratifies by changing the word in the file.
+```
+--by WHO  write a skeleton draft for each band holding neither a spliced patch nor a draft, as `ed` or `model:NAME` — a refused patch's file is copied for revision [none]
+--commit  install each draft that passes into tei/patches/ and remove it from review/; a model's at proposed only
+--all     every page holding both gt/ocr/ and gt/zones/
+--root --json --toon --pager
+```
+
 ### tei rulings
-**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a column band no longer holding lines on both sides of its split, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join. Under `moved`, the block rulings that still apply but whose band's `seen` is no longer the one they were ruled on.
-**Reads** `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/languages/`, `gt/zones/_columns.json`, and every store `tei generate` reads.
+**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a column band no longer holding lines on both sides of its split, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
+**Reads** `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/languages/`, `tei/patches/`, `gt/zones/_columns.json`, and every store `tei generate` reads.
 **Writes** —
 **Exit** 1 on a dead override or column ruling, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
 **Note** **the generator is the witness of "applies".** Every generatable page is built in memory with a collector, and a ruling is live where the rule that reads it reached it. A second derivation of the same question here could agree with itself and not with the page. That is also why it takes no refs: a ruling is consulted on whichever page reaches it, and a narrower scope would read live rows as dead.

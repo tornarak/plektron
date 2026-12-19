@@ -42,6 +42,7 @@ from harness.validate import (
     _rule_measures,
     _rule_milestones,
     _rule_notes,
+    _rule_patches,
     _rule_provenance,
     _rule_provenance_summary,
     _rule_seam_shape,
@@ -453,6 +454,40 @@ class TestBlockKinds:
         _rule_block_kinds(page(f"<pb n='1'/><quote resp='{ADOPTED}'><p>Q.</p></quote>"),
                           q, None, r, False)
         assert "rulings/blocks.md" in only(r)
+
+
+class TestPatches:
+    SRC = "patches/mz_1.xml"
+
+    def test_structure_no_patch_set_is_refused(self):
+        r = Report()
+        _rule_patches(page("<pb n='1'/><table><row><cell>x</cell></row></table>"),
+                      q, None, r, False)
+        assert "structure no patch set" in only(r)
+
+    def test_a_proposed_patch_needs_no_store(self):
+        r = Report()
+        _rule_patches(page(f"<pb n='1'/><list resp='{PROPOSED}' source='{self.SRC}'>"
+                           "<item>x</item></list>"), q, None, r, False)
+        assert not r.errors
+
+    def test_a_patch_is_never_a_rule(self):
+        r = Report()
+        _rule_patches(page(f"<pb n='1'/><lg resp='{RULED}' source='{self.SRC}'>"
+                           "<l>x</l></lg>"), q, None, r, False)
+        assert "from the patch's status" in only(r)
+
+    def test_an_adopted_patch_with_no_store_to_read_fails(self):
+        r = Report()
+        _rule_patches(page(f"<pb n='1'/><sp resp='{ADOPTED}' source='{self.SRC}'>"
+                           "<speaker>A.</speaker><p>x</p></sp>"), q, None, r, False)
+        assert "tei/patches/ can back" in only(r)
+
+    def test_a_patchs_paragraph_is_not_a_block_ruling(self):
+        r = Report()
+        _rule_block_kinds(page(f"<pb n='1'/><p resp='{ADOPTED}' source='{self.SRC}'>"
+                               "x</p>"), q, None, r, False)
+        assert not r.errors
 
 
 class TestMilestones:

@@ -1,0 +1,296 @@
+"""Splice a structure patch into the band the generator built.
+
+A patch (`rulings.patches`, `tei/patches/`) says where a `MainZone-Other`
+band's text breaks into rows and cells, items, lines or speeches. The words, and
+everything the generator marks up in them — Tier-1 forms, entity links, figure
+references, a run-in head — stay the generator's. So the splice runs the other
+way from an edit: the patch's structure is kept, and **every character of text
+in it is replaced by the generator's own**, cut at the patch's boundaries.
+
+Two refusals, and nothing guessed past either:
+
+- **The text must be the band's.** The patch's characters, whitespace aside,
+  must be the generator's for the band, in order. A patch cannot correct,
+  supply, drop or reorder a word: a word is `gt/ocr/`'s, an order is the column
+  ruling's. Whitespace is free because it is where a patch breaks.
+- **Nothing the generator marked may cross a boundary.** A link or a form split
+  between two cells would be two half-elements, and choosing which half keeps
+  it is a reading.
+
+Note markers are not in play here: `generate._mark_notes` wraps them after the
+band is built, in whatever cell they fall.
+"""
+from __future__ import annotations
+
+import copy
+import unicodedata
+from pathlib import Path
+
+from lxml import etree
+
+from .rulings import TEI_NS, Patch
+
+
+class Refused(ValueError):
+    """A patch whose splice would change what the page says."""
+
+
+def _nfd(s: str) -> str:
+    return unicodedata.normalize("NFD", s)
+
+
+def _text(el) -> str:
+    """An element's text, without its tail. Comments contribute nothing."""
+    if not isinstance(el.tag, str):
+        return ""
+    return (el.text or "") + "".join(_text(k) + (k.tail or "") for k in el)
+
+
+def _ink(s: str) -> int:
+    return sum(1 for c in s if not c.isspace())
+
+
+def plain(inner: str) -> str:
+    """The text a patch is written against: the band as the generator built it,
+    markup stripped. `tei patch` puts it in a draft."""
+    return _text(etree.fromstring(f'<p xmlns="{TEI_NS}">{inner}</p>'))
+
+
+def _slots(elements) -> list[tuple[object, str, int, int]]:
+    """Every place a patch holds text — an element's `text`, a child's `tail` —
+    in document order, as `(owner, "text"|"tail", start, end)` over the ink
+    (non-whitespace characters) before it. A top-level element's tail is the
+    patch's own whitespace between elements and holds nothing."""
+    out, at = [], 0
+
+    def walk(el) -> None:
+        nonlocal at
+        n = _ink(el.text or "")
+        out.append((el, "text", at, at + n))
+        at += n
+        for k in el:
+            if isinstance(k.tag, str):
+                walk(k)
+            n = _ink(k.tail or "")
+            out.append((k, "tail", at, at + n))
+            at += n
+
+    for el in elements:
+        walk(el)
+    return out
+
+
+def _where(ink: str, i: int) -> str:
+    return f"…{ink[max(0, i - 20):i]}⟨{ink[i:i + 1]}⟩{ink[i + 1:i + 20]}…"
+
+
+def _assign(slots, s: int, e: int) -> int:
+    """The slot an item spanning ink `[s, e)` falls in, or -1 if it crosses one."""
+    for k, (_, _, a, b) in enumerate(slots):
+        if a <= s < b:
+            return k if e <= b else -1
+    if s == e:      # zero-width, after the last ink: the last slot reaching it
+        for k in range(len(slots) - 1, -1, -1):
+            if slots[k][3] == s:
+                return k
+    return -1
+
+
+def splice(patch: Patch, inner: str, indent: str = "      ") -> str:
+    """The patch's elements with the generator's marked-up `inner` laid into
+    them, each top-level element carrying the patch's rank (`@resp`) and its
+    file (`@source`). Raises `Refused`."""
+    gen = etree.fromstring(f'<p xmlns="{TEI_NS}">{inner}</p>')
+    elements = [copy.deepcopy(e) for e in patch.elements]
+    # Both sides counted in one form. The corpus is NFD already, so the band's
+    # characters are what the generator wrote; the patch's are only a guard.
+    for el in (e for top in [gen, *elements] for e in top.iter()):
+        el.text = _nfd(el.text) if el.text else el.text
+        el.tail = _nfd(el.tail) if el.tail else el.tail
+    slots = _slots(elements)
+
+    want = "".join(c for c in _nfd(_text(gen)) if not c.isspace())
+    have = "".join(c for c in _nfd("".join(
+        (getattr(o, "text" if w == "text" else "tail") or "")
+        for o, w, _, _ in slots)) if not c.isspace())
+    if want != have:
+        i = next((i for i, (a, b) in enumerate(zip(want, have, strict=False)) if a != b),
+                 min(len(want), len(have)))
+        raise Refused(f"the patch's text is not the band's at ink {i}: band "
+                      f"{_where(want, i)}, patch {_where(have, i)}")
+
+    # What goes in each slot: runs of the generator's text, and its elements
+    # whole. Whitespace between two slots is the patch's, so it is dropped here.
+    fill: list[list] = [[] for _ in slots]
+
+    def put(k: int, item) -> None:
+        if isinstance(item, str) and fill[k] and isinstance(fill[k][-1], str):
+            fill[k][-1] += item
+        else:
+            fill[k].append(item)
+
+    # Whitespace waits until the next ink: inside one slot it is the band's and
+    # kept, across two it is where the patch breaks and the patch's own stands.
+    state = {"slot": None, "space": "", "at": 0}
+
+    def place(k: int, item) -> None:
+        if state["slot"] == k and state["space"]:
+            put(k, state["space"])
+        state["slot"], state["space"] = k, ""
+        put(k, item)
+
+    def text(s: str) -> None:
+        for c in s:
+            if c.isspace():
+                state["space"] += c
+                continue
+            place(_assign(slots, state["at"], state["at"] + 1), c)
+            state["at"] += 1
+
+    text(gen.text or "")
+    for child in gen:
+        width = _ink(_text(child))
+        k = _assign(slots, state["at"], state["at"] + width)
+        if k < 0:
+            name = etree.QName(child).localname if isinstance(child.tag, str) else "comment"
+            raise Refused(f"<{name}> {' '.join(_text(child).split())!r} runs across "
+                          "a boundary of the patch's structure")
+        item = copy.deepcopy(child)
+        item.tail = None
+        place(k, item)
+        state["at"] += width
+        text(child.tail or "")
+
+    for (owner, which, a, b), items in zip(slots, fill, strict=True):
+        old = (owner.text if which == "text" else owner.tail) or ""
+        if a == b and not items:
+            continue                        # the patch's own whitespace stays
+        lead = old[:len(old) - len(old.lstrip())]
+        trail = old[len(old.rstrip()):] if old.strip() else ""
+        strs = [lead]
+        els = []
+        for it in items:
+            if isinstance(it, str):
+                if els:
+                    els[-1].tail = (els[-1].tail or "") + it
+                else:
+                    strs[0] += it
+            else:
+                els.append(it)
+        if els:
+            els[-1].tail = (els[-1].tail or "") + trail
+        else:
+            strs[0] += trail
+        if which == "text":
+            owner.text = strs[0]
+            for i, el in enumerate(els):
+                owner.insert(i, el)
+        else:
+            owner.tail = strs[0]
+            parent = owner.getparent()
+            at = parent.index(owner)
+            for i, el in enumerate(els, 1):
+                parent.insert(at + i, el)
+
+    out = []
+    for el in elements:
+        el.tail = None
+        el.set("resp", patch.rank)
+        el.set("source", patch.source)
+        xml = etree.tostring(el, encoding="unicode")
+        out.append(indent + xml.replace(f' xmlns="{TEI_NS}"', "", 1))
+    return "\n".join(out)
+
+
+# ------------------------------------------------------------- drafts, `tei patch`
+
+#: Where a patch is drafted before it enters `tei/patches/`: beside the page's
+#: other review files, ignored. Named as the store names it, so the one loader
+#: checks both.
+DRAFTS = "patches"
+
+
+def draft_dir(ref: str, root) -> Path:
+    from .paths import review_dir
+    return review_dir(ref, root) / DRAFTS
+
+
+def skeleton(ref: str, first: str, last: str, seen: str, inner: str, by: str) -> str:
+    """A draft for one band: its anchor, and its text as one `<p>` — which the
+    store refuses (no structure), so an unedited draft cannot be installed."""
+    from xml.sax.saxutils import escape, quoteattr
+    status = "ratified" if by == "ed" else "proposed"
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f"<!-- The structure of band {first}…{last} on {ref}. Replace the <p> with "
+        "what the scan sets — table, list, lg, sp, with p or quote beside them — "
+        "keeping every character of the text in order; whitespace is yours. Then "
+        f"`harness tei patch {ref}` checks it, and with its commit flag installs "
+        "it. -->\n"
+        f'<patch xmlns="{TEI_NS}" ref={quoteattr(ref)} first={quoteattr(first)} '
+        f"last={quoteattr(last)} seen={quoteattr(seen)} status={quoteattr(status)} "
+        f'by={quoteattr(by)} note="">\n'
+        f"  <p>{escape(plain(inner))}</p>\n"
+        "</patch>\n")
+
+
+def _check(path, key, inner: str) -> str:
+    """'' if the file loads and splices into this band, else why not."""
+    from .rulings import Malformed, load_patch
+    try:
+        got, p = load_patch(path, str(path))
+    except Malformed as e:
+        return f"malformed: {e}"
+    if got != key:
+        return f"malformed: anchored {got[0]} {got[1]}…{got[2]}, not this band"
+    try:
+        splice(p, inner)
+    except Refused as e:
+        return f"refused: {e}"
+    return ""
+
+
+def report(root, refs: list[str], by: str | None = None, commit: bool = False,
+           tick=None) -> list[dict]:
+    """Every band on `refs` a patch could set: its patch and draft, each checked.
+
+    `by` writes a skeleton draft for each band holding neither, or a refused
+    patch's copy to revise. `commit` installs each draft that loads and splices,
+    and removes it from `review/`; a model's draft enters at `proposed` only."""
+    import shutil
+
+    from .rulings import _consult, load_patch, patch_dir, patches
+    root = Path(root)
+    used, _ = _consult(root, refs, tick)
+    store = patches(root)
+    rows = []
+    for key, (inner, seen) in used.bands.items():
+        ref, first, last = key
+        installed = patch_dir(root) / f"{first}.xml"
+        state = ("spliced" if key in used.patches else
+                 f"refused: {used.refused[key]}" if key in used.refused else
+                 "none")
+        draft = draft_dir(ref, root) / f"{first}.xml"
+        if by and not draft.exists() and key not in used.patches:
+            draft.parent.mkdir(parents=True, exist_ok=True)
+            if key in store and installed.exists():
+                shutil.copyfile(installed, draft)
+            else:
+                draft.write_text(skeleton(ref, first, last, seen, inner, by),
+                                 encoding="utf-8")
+        check = _check(draft, key, inner) if draft.exists() else ""
+        if draft.exists() and not check and commit:
+            _, p = load_patch(draft, str(draft))
+            if p.status == "ratified" and p.by != "ed":
+                check = "refused: a model's patch enters at proposed; a human ratifies it"
+            else:
+                installed.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(draft, installed)
+                draft.unlink()
+                state = "installed"
+        rows.append({"ref": ref, "first": first, "last": last, "seen": seen,
+                     "patch": f"tei/patches/{first}.xml" if key in store else "",
+                     "state": state,
+                     "draft": str(draft.relative_to(root)) if draft.exists() else "",
+                     "check": check or ("ok" if draft.exists() else "")})
+    return rows

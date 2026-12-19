@@ -1783,6 +1783,8 @@ def _block_claims(root, q) -> list[tuple[str, str, object]]:
     rank of its own."""
     out = []
     for el in root.iter(q("p"), q("quote"), q("label")):
+        if _patched(el):
+            continue                # a patch's, ranked by `_rule_patches`
         name = etree.QName(el).localname
         if name == "label" and el.get("type") in ("heading", "title"):
             out.append((el.get("type"), el.get("resp"), el))
@@ -1847,6 +1849,85 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
             r.errors.append(f"PROVENANCE: {n} {kind} block(s) claim {ADOPTED}, and "
                             f"rulings/blocks.md ratifies {backed.get(kind, 0)} for "
                             f"{page} — a {ADOPTED} block does not re-derive")
+
+
+#: The `@source` prefix of an element a structure patch set (`patch.splice`).
+PATCH_SOURCE = "patches/"
+#: Elements only a structure patch writes: the generator sets none of them.
+PATCH_ONLY = ("table", "row", "cell", "list", "item", "lg", "l", "sp", "speaker")
+
+
+def _patched(el) -> bool:
+    """Whether `el` is, or is inside, an element a structure patch set."""
+    while el is not None:
+        if (el.get("source") or "").startswith(PATCH_SOURCE):
+            return True
+        el = el.getparent()
+    return False
+
+
+def _rule_patches(root, q, ctx, r: Report, ratified: bool) -> None:
+    """Structure, and the patch that backs it.
+
+    **A table, a list, verse or a speech is a patch's or nothing's.** The
+    generator writes none of them, so one that no patch set was written by hand,
+    in a page nobody edits. **An element a patch set names its file** in
+    `@source`, and its rank re-derives from that file's `status`: `#llm`
+    proposed, `#gt` ratified, for this page. `#mz` would be a rule, and no rule
+    reads a table off a scan.
+    """
+    only = {q(n) for n in PATCH_ONLY}
+    for el in root.iter(*only):
+        if el.getparent() is not None and el.getparent().tag in only:
+            continue                # the outermost says it for its rows and cells
+        if not _patched(el):
+            name = etree.QName(el).localname
+            span = " ".join("".join(el.itertext()).split())[:40]
+            r.errors.append(f"PROVENANCE: <{name}> {span!r} is structure no patch "
+                            "set — tei/patches/ holds a band's structure; the page "
+                            "is generated and edited by nobody")
+    tops = [el for el in root.iter()
+            if isinstance(el.tag, str)
+            and (el.get("source") or "").startswith(PATCH_SOURCE)]
+    if not tops:
+        return
+    known = None
+    if ctx is not None and ctx.get("root"):
+        from .rulings import patches
+        known = {p.source: (ref, p) for (ref, _f, _l), p in
+                 patches(Path(ctx["root"])).items()}
+    page = None
+    if ctx is not None and ctx.get("page_ref"):
+        from .refs import norm_ref
+        page = norm_ref(ctx["page_ref"])
+    for el in tops:
+        name, src, resp = etree.QName(el).localname, el.get("source"), el.get("resp")
+        span = " ".join("".join(el.itertext()).split())[:40]
+        if resp not in (PROPOSED, ADOPTED):
+            r.errors.append(f"PROVENANCE: <{name} source={src!r}> {span!r}: "
+                            f"resp={resp!r} — a patch's element is {PROPOSED} or "
+                            f"{ADOPTED}, from the patch's status")
+            continue
+        if ratified and resp == PROPOSED:
+            r.worklist.append(f"unratified patch: <{name}> {span!r} still at {PROPOSED}")
+        if known is None:
+            if resp == ADOPTED:
+                r.errors.append(f"PROVENANCE: <{name}> {span!r} claims {ADOPTED}, "
+                                "which only tei/patches/ can back, and this run has "
+                                "no root to read it from")
+            continue
+        if src not in known:
+            r.errors.append(f"PROVENANCE: <{name}> {span!r} names {src!r}, which is "
+                            "no patch in tei/patches/")
+            continue
+        ref, patch = known[src]
+        if page is not None and ref != page:
+            r.errors.append(f"PROVENANCE: <{name}> {span!r} names {src!r}, a patch "
+                            f"for {ref}, not {page}")
+        elif resp != patch.rank:
+            r.errors.append(f"PROVENANCE: <{name}> {span!r} claims {resp}, and "
+                            f"{src} is {patch.status} — a patch's rank does not "
+                            "re-derive")
 
 
 def _rule_milestones(root, q, ctx, r: Report) -> None:
@@ -2093,6 +2174,7 @@ def validate(tei_path: Path, ctx: dict | None = None,
         line-and-division   no <lb>, no <div> — ALTO holds lines, pages are div-less
         milestones          heading ids exist in the ToC; #mz ones re-derived
         block-kinds         a ruled block's rank; #gt re-derived from rulings/blocks.md
+        patches             structure only where a patch set it; its rank re-derived
         notes             marker/note pairing, and the printed marker's shape
         figures             <figure n> against the page's own printed numbers
         tier1-facs          a cited OCR line must be one the page supplies
@@ -2175,6 +2257,9 @@ def validate(tei_path: Path, ctx: dict | None = None,
 
     # ── rule: block-kinds ────────────────────────────────────────────────────
     _rule_block_kinds(root, q, ctx, r, ratified)
+
+    # ── rule: patches ────────────────────────────────────────────────────────
+    _rule_patches(root, q, ctx, r, ratified)
 
     # ── rule: notes ──────────────────────────────────────────────────────────
     _rule_notes(root, q, ctx, r)

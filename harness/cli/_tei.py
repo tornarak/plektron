@@ -71,6 +71,22 @@ def register(cli):
                "the ToC or a ruling resolved is not on it. Writes nothing")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
 
+    p = action(g, "patch", run_patch, section="The edition",
+               help="the MainZone-Other bands a structure patch could set — each "
+               "band's patch in tei/patches/ and whether the generator spliced it, "
+               "and its draft in review/PP-NNN/patches/, checked the same way: it "
+               "loads, and its text is the band's with nothing the generator marked "
+               "cut in two. --by writes a skeleton draft for each band with none; "
+               "--commit installs each draft that passes. Exit 1 on a refused draft")
+    refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
+    opt(p, "--by", type=str, default=None, metavar="WHO",
+        help="write a skeleton draft for each band holding neither a spliced "
+             "patch nor a draft, as `ed` or `model:NAME` — a refused patch's file "
+             "is copied for revision [none]")
+    opt(p, "--commit", is_flag=True,
+        help="install each draft that passes into tei/patches/ and remove it "
+             "from review/; a model's at proposed only")
+
     action(g, "rulings", run_rulings, section="The edition",
            help="every ruling `tei generate` joins whose anchor no longer "
            "resolves — a hyphen no line-end break reaches, a note line that heads "
@@ -265,6 +281,28 @@ def run_blocks(a) -> int:
         rows = block_pending(a.root, refs, tick)
     out(a, rows)
     return 0
+
+
+def run_patch(a) -> int:
+    """Exit 1 where a draft is refused: it is the gate a draft passes to enter
+    the store. A refused *installed* patch is `tei rulings`' report."""
+    from ..patch import report
+    from ..rulings import _BY, Malformed
+    from ._common import verdict
+
+    if a.by is not None and not _BY.fullmatch(a.by):
+        raise click.UsageError(f"--by {a.by!r}: `ed`, or `model:NAME`")
+    refs = page_refs(a) or _generatable(a.root)
+    try:
+        with progress("reading bands") as tick:
+            rows = report(a.root, refs, by=a.by, commit=a.commit, tick=tick)
+    except Malformed as e:
+        out(a, [{"error": str(e)}], "errors", heading=True)
+        return verdict(a, 1, "a patch in tei/patches/ does not load")
+    out(a, rows)
+    bad = [r for r in rows if r["check"] not in ("", "ok")]
+    return verdict(a, 1 if bad else 0,
+                   f"{len(bad)} draft(s) refused" if bad else "every draft passes")
 
 
 def run_rulings(a) -> int:

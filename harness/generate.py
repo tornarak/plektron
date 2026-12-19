@@ -93,6 +93,7 @@ from .langs import is_tier1
 from .layout import stem_for
 from .lines import page_lines
 from .ns import TEI_NS
+from .patch import Refused, splice
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
 from .seam import PART_OF_BITS
 from .state import (
@@ -536,6 +537,9 @@ def _digest(ref: str, root: Path) -> str:
     nxt = text_neighbour(ref, root, 1)
     seams = rulings.seams(root)
     page_json("seams", [seams.get(r) for r in (ref, nxt)])
+    for r, first, _last in sorted(rulings.patches(root)):
+        if r == ref:
+            file(rulings.patch_dir(root) / f"{first}.xml")
     page_json("figure_numbers",
               [e for e in number_patches(root) + unnumbered(root)
                if e.get("ref") and norm_ref(e["ref"]) == ref])
@@ -1357,6 +1361,7 @@ def build(ref: str, root: Path = Path("."),
     lang_of = _lang_resolver(ref, root, recs, ents, consulted)
     by_index = {r["index"]: r for r in recs}
     block_rulings = rulings.blocks(root)
+    patch_rulings = rulings.patches(root)
     pending: list[dict] = []          # candidates, to be commented after the block
     # **The hyphens the corpus could not account for, and the lines already set.**
     # A verdict is commented after the block its line sits in, which is where a
@@ -1415,7 +1420,8 @@ def build(ref: str, root: Path = Path("."),
            "figures": 0, "notes_anchored": 0, "noterefs": 0,
            "milestones": 0, "milestones_missing": 0, "commentary": 0,
            "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
-           "blocks_ruled": 0, "seam_before": "", "seam_after": ""}
+           "blocks_ruled": 0, "patches": 0, "patches_refused": 0,
+           "seam_before": "", "seam_after": ""}
     # Counted off the verdicts and not off the comments below, because the two
     # answer different questions and only one of them is about this page: a
     # closed hyphen leaves no mark in the file at all, which is the point of
@@ -1963,6 +1969,32 @@ def build(ref: str, root: Path = Path("."),
                 # Where this page's number line stands, in case its title does
                 # not join (`number_openers` below decides after the walk).
                 number_lines.setdefault(m.group(1), len(body))
+            # Rendered once: `rendered` records the lines it sets and the
+            # candidates it finds, so the splice and the fallback share it.
+            inner = rendered(rows, heads=heads)
+            if consulted is not None:
+                consulted.bands[key] = (inner, seen)
+            refusal = ""
+            if (patch := patch_rulings.get(key)) is not None:
+                # **The band's structure, from `tei/patches/`**, with the
+                # generator's own text laid into it (`patch.splice`). A splice
+                # that would change a word, or cut a link in two, is refused and
+                # the band asks again, saying why.
+                try:
+                    spliced = splice(patch, inner)
+                except Refused as e:
+                    refusal = str(e)
+                    rep["patches_refused"] += 1
+                    if consulted is not None:
+                        consulted.refused[key] = refusal
+                else:
+                    if consulted is not None:
+                        consulted.patches[key] = seen
+                    rep["patches"] += 1
+                    body.extend(marks)
+                    body.append(spliced)
+                    flush_candidates()
+                    continue
             rep["unresolved"] += 1
             if consulted is not None:
                 consulted.asked.append({
@@ -1974,8 +2006,11 @@ def build(ref: str, root: Path = Path("."),
                         'distinguish them. Give it its real shape; a milestone '
                         'above it means the ToC recognized a head at its front, '
                         'and not that the whole block is one -->')
+            if refusal:
+                body.append(f'      <!-- patch refused, {comment_safe(refusal)} '
+                            f'(tei/patches/{key[1]}.xml) -->')
             body.extend(marks)
-            body.append(f'      <p>{rendered(rows, heads=heads)}</p>')
+            body.append(f'      <p>{inner}</p>')
         else:
             unknown.add(label)
             body.append(f'      <!-- unknown zone label {label!r}: the generator '
@@ -2212,5 +2247,6 @@ def skipped(ref: str, why: str = "") -> dict:
             "figures": 0, "notes_anchored": 0, "noterefs": 0,
             "milestones": 0, "milestones_missing": 0, "commentary": 0,
             "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
-            "blocks_ruled": 0, "seam_before": "", "seam_after": "",
+            "blocks_ruled": 0, "patches": 0, "patches_refused": 0,
+            "seam_before": "", "seam_after": "",
             "written": False, "why": why}

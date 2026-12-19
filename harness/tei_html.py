@@ -1327,6 +1327,26 @@ class Renderer:
                 after.append(self.element(k))
         return f"<table>{''.join(head)}{''.join(rows)}</table>" f"{''.join(after)}"
 
+    def el_sp(self, el) -> str:
+        """A speech in a dialogue (a structure patch's): the speaker run in, as
+        the print sets the name at the head of the line."""
+        who = "".join(self.element(k) for k in el if isinstance(k.tag, str)
+                      and etree.QName(k).localname == "speaker")
+        said = "".join(self.inline(k) for k in el if isinstance(k.tag, str)
+                       and etree.QName(k).localname != "speaker")
+        return f'<p class="sp">{who} {said}</p>'
+
+    def el_speaker(self, el) -> str:
+        return f'<span class="speaker">{self.inline(el)}</span>'
+
+    def el_lg(self, el) -> str:
+        """Verse, a line to a line, as the print breaks it."""
+        lines = "".join(self.element(k) for k in el if isinstance(k.tag, str))
+        return f'<div class="lg">{lines}</div>'
+
+    def el_l(self, el) -> str:
+        return f'<span class="l">{self.inline(el)}</span>'
+
     def el_trailer(self, el) -> str:
         return f'<p class="trailer">{self.inline(el)}</p>'
 

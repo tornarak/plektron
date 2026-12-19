@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-351" first="mz_1-351_l35" last="mz_1-351_l42" seen="dbdd611c3a" status="proposed" by="model:claude-opus-5-5" note="a dialogue, each line opening on its speaker">
+  <sp><speaker>Mother.</speaker> <p>What are you doing?</p></sp>
+  <sp><speaker>Raven.</speaker> <p>I am digging a hole.</p></sp>
+  <sp><speaker>Mother.</speaker> <p>What for?</p></sp>
+  <sp><speaker>Raven.</speaker> <p>To put pebbles in.</p></sp>
+  <sp><speaker>Mother.</speaker> <p>What do you want the pebbles for?</p></sp>
+  <sp><speaker>Raven.</speaker> <p>To shoot at your children.</p></sp>
+  <sp><speaker>Mother.</speaker> <p>Why will you shoot?</p></sp>
+  <sp><speaker>Raven.</speaker> <p>They have spoiled my corral.</p></sp>
+</patch>

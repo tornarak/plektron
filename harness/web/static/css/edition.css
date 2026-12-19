@@ -375,6 +375,16 @@ h2.book-title { text-align:center; font-size:2.1rem; font-weight:500;
   letter-spacing:.1em; margin:3rem 0 1.6rem }
 h2.book-title::after { content:""; display:block; width:4.5rem; margin:1.1rem auto 0;
   border-top:1px solid var(--rule) }
+/* --- structure a patch in `tei/patches/` sets -------------------------------
+   A dialogue a speech to a line, the speaker run in (`1-351`); a list and verse
+   an entry or a line apiece, with the hanging indent a turned line takes
+   (`1-100`). The print's own numbers are text, so no marker is added. */
+#primary p.sp { text-indent:0; margin:.15rem 0 .15rem 1.5rem }
+.speaker { font-style:italic }
+#primary ul[class^="list-"] { list-style:none; margin:.8rem 0; padding:0 }
+#primary ul[class^="list-"] > li { padding-inline-start:1.5rem; text-indent:-1.5rem }
+div.lg { margin:.8rem 0 .8rem 1.5rem }
+div.lg .l { display:block; padding-inline-start:1.5rem; text-indent:-1.5rem }
 /* --- the four heading levels, as the book sets them ---------------------------
    The TEI says only which ToC entry opens here and how deep it is; everything
    below is this stylesheet reading `@unit`. The book's own four:

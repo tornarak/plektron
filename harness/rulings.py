@@ -290,6 +290,129 @@ def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
     return out
 
 
+#: Structure patches: a `MainZone-Other` band's table, list, verse or dialogue,
+#: one TEI file each, named by the band's first line `@ID`. **In `tei/`, not
+#: here**: a patch is TEI and sits beside the corpus header, the other authored
+#: TEI the generator draws on; tracked, where the pages beside it are not.
+PATCHES = "tei/patches"
+TEI_NS = "http://www.tei-c.org/ns/1.0"
+#: What a patch may set at its top. At least one must be structure: a band that
+#: is a paragraph, a quotation or a heading is a `blocks.md` row, which needs
+#: no reading of the scan.
+PATCH_STRUCTURE = ("table", "list", "lg", "sp")
+PATCH_TOP = (*PATCH_STRUCTURE, "p", "quote")
+#: Every element a patch may hold. **None of the generator's own** — no
+#: `<foreign>`, `<rs>`, `<ref>`, `<note>`, `<lb>`: links, forms and note markers
+#: are the stores' and the rule's, and the generator writes them into the
+#: patch's cells. A patch says where the text breaks, never what it says.
+PATCH_ELEMENTS = frozenset((*PATCH_TOP, "row", "cell", "head", "item", "label",
+                            "l", "speaker", "trailer"))
+#: Attributes a patch may write. No `@resp` or `@source`: the rank and the
+#: provenance are the generator's to write, from the patch's own `status` and
+#: file. No `@xml:lang`: a language is `rulings/languages/`'.
+PATCH_ATTRS = frozenset(("n", "type", "rend", "role", "rows", "cols"))
+_PATCH_ATTRS = ("ref", "first", "last", "seen", "status", "by")
+
+
+@dataclass(frozen=True, eq=False)
+class Patch:
+    status: str
+    by: str
+    #: `band_seen` of the band when the patch was written against it.
+    seen: str
+    note: str
+    #: The top-level TEI elements, as parsed. `patch.splice` copies them.
+    elements: tuple
+    #: The file, relative to `tei/`, which every element the patch sets names
+    #: as its `@source`.
+    source: str
+
+    @property
+    def rank(self) -> str:
+        return LANG_RANK[self.status]
+
+
+def patch_dir(root: Path = Path(".")) -> Path:
+    return Path(root) / PATCHES
+
+
+def patches(root: Path = Path(".")) -> dict[tuple[str, str, str], Patch]:
+    """`{(ref, first line @ID, last line @ID): Patch}` from `tei/patches/*.xml`.
+
+    Each file is one `<patch>` in the TEI namespace, carrying the band's anchor
+    and the rank as attributes — `ref first last seen status by`, and an
+    optional `note` — and holding the TEI the band is. **Anchored as a block
+    ruling is**, by the band's end lines, so a re-cut band finds no patch and
+    asks again. Whether the patch's text is the band's is not checked here, it
+    is checked where the band is: `patch.splice`, on every run."""
+    d = patch_dir(root)
+    out: dict[tuple[str, str, str], Patch] = {}
+    if not d.is_dir():
+        return out
+    for path in sorted(d.glob("*.xml")):
+        key, patch = load_patch(path, f"{PATCHES}/{path.name}")
+        if key in out:
+            raise Malformed(f"{PATCHES}/{path.name}: {key[0]} {key[1]}…{key[2]} "
+                            "is patched twice")
+        out[key] = patch
+    return out
+
+
+def load_patch(path: Path, where: str) -> tuple[tuple[str, str, str], Patch]:
+    """One patch file, checked as `patches` checks every one — so a draft in
+    `review/` is held to the store's rules before it can enter it."""
+    from lxml import etree
+    try:
+        doc = etree.parse(str(path), etree.XMLParser(remove_comments=True))
+    except etree.XMLSyntaxError as e:
+        raise Malformed(f"{where}: {e}") from e
+    top = doc.getroot()
+    if top.tag != f"{{{TEI_NS}}}patch":
+        raise Malformed(f"{where}: the root is <patch> in the TEI namespace")
+    ref, first, last, seen, status, by = (top.get(a, "").strip()
+                                          for a in _PATCH_ATTRS)
+    if not (ref and first and last and seen):
+        raise Malformed(f"{where}: ref, first, last and seen are required")
+    try:
+        ref = norm_ref(ref)
+    except ValueError as e:
+        raise Malformed(f"{where}: {e}") from e
+    if path.stem != first:
+        raise Malformed(f"{where}: named for its band's first line, {first}.xml")
+    if status not in LANG_STATUSES:
+        raise Malformed(f"{where}: status {status!r} — one of "
+                        f"{', '.join(LANG_STATUSES)}")
+    if not _BY.fullmatch(by):
+        raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
+    if by == "ed" and status != "ratified":
+        raise Malformed(f"{where}: a patch by `ed` is a human's act, so ratified")
+    if (top.text or "").strip():
+        raise Malformed(f"{where}: text outside any element would be lost")
+    els = [k for k in top if isinstance(k.tag, str)]
+    for k in els:
+        if (k.tail or "").strip():
+            raise Malformed(f"{where}: text outside any element would be lost")
+    names = [etree.QName(k).localname for k in els]
+    if bad := [n for n in names if n not in PATCH_TOP]:
+        raise Malformed(f"{where}: <{bad[0]}> at the top — one of "
+                        f"{', '.join(PATCH_TOP)}")
+    if not any(n in PATCH_STRUCTURE for n in names):
+        raise Malformed(f"{where}: no {', '.join(PATCH_STRUCTURE)} — a band that "
+                        "is only paragraphs or quotations is a rulings/blocks.md row")
+    for el in (e for k in els for e in k.iter()):
+        if not isinstance(el.tag, str):
+            continue
+        q = etree.QName(el)
+        if q.namespace != TEI_NS or q.localname not in PATCH_ELEMENTS:
+            raise Malformed(f"{where}: <{q.localname}> is not a patch's — the "
+                            "generator writes links, forms and note markers")
+        if bad := sorted(set(el.attrib) - PATCH_ATTRS):
+            raise Malformed(f"{where}: <{q.localname} {bad[0]}> — a patch writes "
+                            f"only {', '.join(sorted(PATCH_ATTRS))}")
+    return (ref, first, last), Patch(status, by, seen, top.get("note", "").strip(),
+                                     tuple(els), f"patches/{path.name}")
+
+
 def lang_dir(root: Path = Path(".")) -> Path:
     return shared(root, LANG_DIR)
 
@@ -741,6 +864,15 @@ class Consulted:
     #: `{ref: (verdict, basis)}` for every gap the generator judged, keyed by the
     #: page after it: `tei gaps`' worklist, and `rulings/seams.md`'s anchors.
     gaps: dict[str, tuple[str, str]] = field(default_factory=dict)
+    #: `{(ref, first, last): band_seen now}` — the band a patch was spliced into.
+    patches: dict[tuple[str, str, str], str] = field(default_factory=dict)
+    #: `{(ref, first, last): why}` — a patch whose band the generator reached and
+    #: whose splice it refused: the text differs, or a link crosses a cell.
+    refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
+    #: `{(ref, first, last): (marked-up text, band_seen)}` for every band no
+    #: block ruling answered — what a patch for it is checked against
+    #: (`tei patch`).
+    bands: dict[tuple[str, str, str], tuple[str, str]] = field(default_factory=dict)
 
 
 #: What a dead row costs, by kind. A dead hyphen, note or form row applies to
@@ -752,7 +884,7 @@ class Consulted:
 #: ruling's band is unresolved again and says so on the page, so it reports.
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
               "override": "error", "columns": "error", "block": "report",
-              "seam": "report"}
+              "seam": "report", "patch": "report"}
 
 
 def _column_rows(root: Path) -> dict[str, list[dict]]:
@@ -868,10 +1000,30 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
             moved.append({"kind": "block", "key": f"{ref} {first}…{last}",
                           "ruled": b.kind, "status": b.status,
                           "seen": f"{b.seen} -> {used.blocks[key]}"})
+    ruled_patches = patches(root)
+    for key, p in ruled_patches.items():
+        ref, first, last = key
+        label = f"{ref} {first}…{last}"
+        if key in used.refused:
+            # **Refused is dead, not moved.** The anchor holds but the splice
+            # would change what the page says, so the band is unresolved again.
+            rows.append({"kind": "patch", "key": label, "cost": DEAD_COSTS["patch"],
+                         "why": used.refused[key]})
+        elif key not in used.patches:
+            rows.append({"kind": "patch", "key": label, "cost": DEAD_COSTS["patch"],
+                         "why": "a rulings/blocks.md row rules this band"
+                                if key in ruled_blocks else
+                                "no MainZone-Other band runs from this line to that "
+                                "one; the band asks again"})
+        elif used.patches[key] != p.seen:
+            moved.append({"kind": "patch", "key": label, "ruled": p.source,
+                          "status": p.status,
+                          "seen": f"{p.seen} -> {used.patches[key]}"})
     counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
               "form": len(languages(root)), "override": len(language_overrides(root)),
               "columns": sum(len(v) for v in _column_rows(root).values()),
-              "block": len(ruled_blocks), "seam": len(ruled_seams)}
+              "block": len(ruled_blocks), "seam": len(ruled_seams),
+              "patch": len(ruled_patches)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

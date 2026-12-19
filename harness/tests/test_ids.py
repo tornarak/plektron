@@ -52,8 +52,13 @@ def tree(tmp_path: Path, ref: str):
 
 
 def gate(tmp_path: Path, ref: str):
-    return validate(tmp_path / "tei" / f"chukchi-{ref}.xml",
-                    {"page_ref": ref, "root": str(tmp_path)})
+    """`validate`, less the `patches` rule's refusal of structure no patch set:
+    these pages are hand-built lists, and what is tested here is the id and gloss
+    rules over them (`test_patches.py` holds the other)."""
+    rep = validate(tmp_path / "tei" / f"chukchi-{ref}.xml",
+                   {"page_ref": ref, "root": str(tmp_path)})
+    rep.errors[:] = [e for e in rep.errors if "structure no patch set" not in e]
+    return rep
 
 
 # --------------------------------------------------------------- the shape
