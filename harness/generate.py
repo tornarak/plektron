@@ -39,10 +39,11 @@ from the *model* deliberately — placing a figure is not the collator's compete
 — and this reads it anyway. Not an inconsistency: a rule cannot be talked into
 anything by what it sees, so it may use what a model may not.
 
-**`mz/tei/` is to `tei/` what `mz/zones/` is to `gt/zones/`**, and the pairing is
-the point: the generated file stays on disk, so `harness tei diff` can say what
-review changed. The collation pass had no baseline before, which made "did the
-collator invent this?" an unanswerable question about every page it produced.
+**The page it writes is the edition's, into `tei/`, and nobody edits it**
+(`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). It
+once wrote a baseline into `mz/tei/` for a collator to copy and edit, and every
+upstream change then left that copy behind; every judgement a page needs is a
+store's now, joined here on every run.
 
 **The paragraphs are the keyed zones, and this reads no raster at all.**
 `zones.paragraph_starts` measures first-line indents off the scan and used to *cut*
@@ -107,11 +108,14 @@ from .zones_config import generate_rules
 
 #: Bumped when the emitted shape changes in a way that makes an older file a
 #: different artifact rather than an older copy of the same one. It rides in the
-#: stamp, so `tei diff` can say "this baseline predates the current rules" instead
-#: of reporting the difference as something review did.
+#: page's `<appInfo>` producer record.
 VERSION = 7
 
-GENDIR = "mz/tei"
+#: **The edition itself.** No page is authored (`docs/decisions.md`, "The TEI is
+#: a join, and collation is not a pass"), so the generated page is the page, and
+#: it lives where a reader's page lives. Derived and untracked: it is rebuilt on
+#: every run, and `tei/corpus-header.xml` beside it is the one tracked file.
+GENDIR = "tei"
 
 
 @dataclass(frozen=True)
@@ -127,11 +131,11 @@ class Stores:
 
     Measured before it was written, because "obviously the loop reloads too
     much" is exactly the reasoning that produces a wrong optimisation: over 40
-    pages of `tei generate --force`, `entities.load` was **68% of the run** — 30
+    pages of a full `tei generate`, `entities.load` was **68% of the run** — 30
     ms and 482 files, once per page, 19,280 `parse` calls in all — with
     `figures.readings` re-reading the caption store beside it. None of the seven
-    can change during a sweep: `build` writes only `mz/tei/`, which none of them
-    reads.
+    can change during a sweep: `build` writes only `tei/`'s pages, which none of
+    them reads.
 
     `build` still constructs its own when given none, so a single-page call is
     unchanged and no caller is obliged to know this exists.
@@ -567,53 +571,11 @@ def _opens_comment(ref: str, root: Path) -> str:
     return f'      <!-- opens: {rec["opens"]} (measured off the raster: data/opens.json) -->'
 
 
-def _stamp(ref: str, root: Path) -> str:
-    """Version plus a digest of both inputs, so a stale baseline is detectable.
-
-    Without it `tei diff` cannot tell a difference review made from one a
-    regeneration made under it, and would report the second as the first — a diff
-    whose witness may have moved is exactly the comparison that must say so.
-
-    **Still the canonical string, though it is no longer how a page carries it.**
-    A generated page records its producer in `<appInfo>` now; this is the form
-    both sides of `tei diff` are *compared* in, and `_producer_stamp` reconstructs
-    it from the element. Keeping one string means the comparison did not have to
-    learn about two encodings.
-    """
-    return f"generated: harness tei generate v{VERSION} inputs={_digest(ref, root)}"
-
-
 def _producer(ref: str, root: Path) -> provenance.Producer:
     """What `tei generate` records about itself in the page it writes."""
     return provenance.Producer(
         step="harness tei generate", label="rule-built page", kind="rule",
         version=str(VERSION), inputs={"digest": _digest(ref, root)})
-
-
-def _producer_stamp(path: Path) -> str:
-    """The canonical stamp of a TEI page, from `<appInfo>` or from the comment.
-
-    **Both forms, and that is not transitional politeness.** `mz/tei/` records
-    its producer in an element; every page a collator copied before that change
-    carries the old XML comment, and `SURVIVING` deliberately lets the comment
-    live on into `tei/`. A reader of only the element would report every one of
-    those pages as carrying no stamp — `tei diff` would answer "cannot tell" for
-    the whole reviewed corpus, which is a regression dressed as caution. The
-    element is read first because a page carrying both was written by today's
-    generator.
-    """
-    from lxml import etree
-
-    try:
-        root_el = etree.parse(str(path)).getroot()
-    except (OSError, etree.XMLSyntaxError):
-        return ""
-    p = provenance.read_producer(path)
-    if p is not None and p.step == "harness tei generate":
-        return (f"generated: harness tei generate v{p.version} "
-                f"inputs={p.inputs.get('digest', '')}")
-    comments = [(c.text or "").strip() for c in root_el.iter(etree.Comment)]
-    return next((c for c in comments if c.startswith("generated:")), "")
 
 
 class Unready(ValueError):
@@ -2086,198 +2048,28 @@ def build(ref: str, root: Path = Path("."),
     return doc, rep
 
 
-def generate(ref: str, root: Path = Path("."), force: bool = False,
+def generate(ref: str, root: Path = Path("."),
              shared: Stores | None = None) -> dict:
     """Build one page, and write it where the bytes moved. Reports `written`.
 
     **Not gated on `--commit`.** The conventions reserve that for the authored
-    stores, and this writes `mz/`, which is derived: same inputs, same bytes, and
-    regenerating costs a second. `zones predict` and `ocr predict` write their `mz/`
-    stores the same way.
+    stores, and this writes a derived one: same inputs, same bytes, and
+    regenerating costs a second.
 
     **The page is its own freshness witness.** It is built in memory every time
-    and written only where it differs from the file on disk, so a draft cannot sit
+    and written only where it differs from the file on disk, so a page cannot sit
     behind a ruling, a curated entity, or a fix to the rules: whatever moved the
-    output is seen, including what `_digest` does not name. It used to skip any
-    page with a baseline unless `--force`, so an edited ruling reached the reading
-    view only if someone remembered the flag, and nothing said a draft was behind.
-
-    **`--force` still guards one thing: a page under review.** A baseline a
-    collator has copied (`tei/`) or claimed (`tei/_claims/`) is the other half of
-    `tei diff`, and moving it under the review makes that diff a lie. `diff`'s
-    `drifted` reports such a page's inputs moving; the baseline stays put.
+    output is seen, including what `_digest` does not name. Nothing guards a page
+    against regeneration, because nothing in it is anybody's work but the stores'.
     """
     ref = norm_ref(ref)
     out = gen_path(ref, root)
-    held = under_review(ref, root)
-    if out.exists() and held and not force:
-        return {**skipped(ref), "why": f"{held}; --force replaces it"}
     doc, rep = build(ref, root, shared)
     if out.exists() and out.read_text(encoding="utf-8") == doc:
         return {**rep, "written": False, "why": "unchanged"}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
     return {**rep, "written": True, "why": ""}
-
-
-def under_review(ref: str, root: Path = Path(".")) -> str:
-    """Why this page's baseline must not move, or `""` where nothing holds it."""
-    from .dispatch import COLLATE_CLAIMS
-    ref = norm_ref(ref)
-    if (root / "tei" / f"{stem_for(ref, root)}.xml").exists():
-        return "collated: tei/ holds a review of this baseline"
-    if (root / COLLATE_CLAIMS / ref).exists():
-        return "claimed: a collator holds this page in tei/_claims/"
-    return ""
-
-
-#: The comments the generator writes, by their opening words. Their *survival* in a
-#: reviewed page is the measurement `diff` exists for: each one names a judgement
-#: the rules could not make, so one still standing is a page not finished being
-#: read. Matched on a prefix rather than in full — the bodies carry instructions
-#: and will be reworded, and a check that broke when the prose was improved would
-#: be a check nobody kept.
-GEN_MARKS = ("generated:", "zone-opens:", "unresolved zone",
-             # Was "the footnote apparatus", one comment for the whole foot.
-             # There is now one per note the generator would not place, and it
-             # names which of the two refusals happened.
-             "note ",
-             # Was "figures printed on this page", a comment standing in for
-             # figures that were not emitted at all; then one per figure, telling
-             # a reader to move it to the first textual reference. Neither
-             # survives: the figure is really there, and `<ref type="figure">`
-             # is the anchor that instruction was reaching for. What is left
-             # fires on 2 pages, and asks about the caption store.
-             "figure with no number",
-             "line(s) inside no zone", "unknown zone label",
-             "entity candidate")
-
-#: The two that are *supposed* to survive review, and so are not counted as
-#: questions left open. The stamp is the baseline's identity, and `zone-opens:` is
-#: the second seam witness — `tei seam` reads it against the collator's `opens:`
-#: after the batch, so a page that deleted it would have destroyed the comparison.
-#: Counting them made a correctly finished page report an unanswered question,
-#: which is the kind of standing false positive that teaches a reader to skip a
-#: column.
-#:
-#: `generated:` stays here although the generator no longer writes it. Pages
-#: collated before the stamp moved into `<appInfo>` still carry the comment, and
-#: dropping it from this tuple would make every one of them report a standing
-#: unanswered question on the strength of a change they predate.
-SURVIVING = ("generated:", "zone-opens:")
-
-
-
-def _body_text(path: Path) -> str:
-    from lxml import etree
-    b = etree.parse(str(path)).getroot().find(f".//{{{TEI_NS}}}body")
-    return " ".join("".join(b.itertext()).split()) if b is not None else ""
-
-
-def _counts(path: Path) -> dict:
-    """Element counts over the **body**, comments over the whole file.
-
-    Scoped, because `<teiHeader>` carries two boilerplate `<p>`s that both files
-    have and neither means — counting them made `1-021` report 9 paragraphs where
-    the page sets 7, and a column whose baseline is a constant offset is a column
-    read wrong at a glance. The stamp is deliberately outside the body, so comments
-    are still gathered from the root.
-    """
-    from lxml import etree
-    root = etree.parse(str(path)).getroot()
-    body = root.find(f".//{{{TEI_NS}}}body")
-    scope = body if body is not None else root
-    n = {t: len(scope.findall(f".//{{{TEI_NS}}}{t}"))
-         for t in ("p", "note", "figure", "name", "foreign", "milestone",
-                   "quote", "list", "table")}
-    comments = [(c.text or "").strip() for c in root.iter(etree.Comment)]
-    n["stamp"] = _producer_stamp(path)
-    n["gen_comments"] = sum(1 for c in comments
-                            if c.startswith(GEN_MARKS) and
-                            not c.startswith(SURVIVING))
-    n["lang_less"] = len([e for e in scope.findall(f".//{{{TEI_NS}}}foreign")
-                          if not e.get("{http://www.w3.org/XML/1998/namespace}lang")])
-    return n
-
-
-def diff(ref: str, root: Path = Path(".")) -> dict:
-    """What review changed, per page. Measurement — this never gates.
-
-    **The stamp is compared before anything else**, because a difference means two
-    unrelated things and the report has to say which. If `mz/tei/` was regenerated
-    after the collator copied it, the rows below are comparing a review against a
-    baseline it never saw, and every count is noise. `drifted` says so; without it
-    a regeneration would read as work somebody did.
-
-    **`drifted` has three values, and `null` is one of them.** True and False are
-    both claims about a comparison that happened; `null` is where none could —
-    no live stamp, or none on the collated page — and `why` names which. It was
-    False in those cases, which is the *reassuring* answer to a question nothing
-    had answered, on the row a human reads to decide a page is finished.
-
-    `gen_comments` is the row that answers "is this page finished". Each generator
-    comment names a judgement the rules could not make — an unresolved zone, an
-    unanchored note, an unplaced figure — so a reviewed page that still carries one
-    has a question outstanding, whatever else changed. `lang_less` is the same
-    measurement for the wraps and is also a `validate` error, so a page can only
-    reach zero there by a reviewer having disposed of every one.
-    """
-    ref = norm_ref(ref)
-    gen, rev = gen_path(ref, root), root / "tei" / f"{stem_for(ref, root)}.xml"
-    row = {"ref": ref, "baseline": gen.exists(), "reviewed": rev.exists(),
-           "drifted": None, "text_same": False, "p": "", "note": "",
-           "foreign": "", "name": "", "milestone": "", "gen_comments": 0,
-           "lang_less": 0, "why": ""}
-    if not gen.exists():
-        return {**row, "why": "no baseline — `harness tei generate` never ran here"}
-    if not rev.exists():
-        g = _counts(gen)
-        return {**row, "p": str(g["p"]), "gen_comments": g["gen_comments"],
-                "lang_less": g["lang_less"], "why": "not collated yet"}
-
-    g, t = _counts(gen), _counts(rev)
-    # The live stamp, not the baseline's own: a baseline rebuilt from changed
-    # ground truth carries a new digest, so comparing the file against itself would
-    # always agree. What matters is whether the copy the reviewer took still
-    # matches what the rules produce from today's stores.
-    # **`drifted` is null where the comparison could not be made**, never False.
-    # It was False in both of these, which is the *reassuring* answer to a
-    # question nothing had answered — and this row is what a human reads to
-    # decide a page is finished. The whole reason `drifted` exists is that
-    # "without it a regeneration would read as work somebody did"; a False it
-    # could not justify is the same failure by a shorter route.
-    #
-    #   no live stamp     the inputs are gone, so there is nothing to compare
-    #                     the reviewer's copy against.
-    #   no stamp on rev   the collated page carries none — stripped, or written
-    #                     before the generator stamped. Nothing says whether it
-    #                     came from today's baseline.
-    try:
-        live = _stamp(ref, root)
-    except FileNotFoundError:
-        live = ""
-    if not live:
-        row["drifted"], row["why"] = None, (
-            "cannot tell — no live baseline stamp; `harness tei generate` reads "
-            "gt/ocr/ and gt/zones/, and one of them is gone")
-    elif not t["stamp"]:
-        row["drifted"], row["why"] = None, (
-            "cannot tell — the collated page carries no generation stamp")
-    else:
-        row["drifted"] = t["stamp"] != live
-    row["text_same"] = _body_text(gen) == _body_text(rev)
-    for k in ("p", "note", "foreign", "name", "milestone"):
-        row[k] = f"{g[k]}" if g[k] == t[k] else f"{g[k]}->{t[k]}"
-    row["gen_comments"] = t["gen_comments"]
-    row["lang_less"] = t["lang_less"]
-    if row["drifted"]:
-        row["why"] = ("baseline regenerated since review — the counts compare "
-                      "against a file this page was not reviewed from")
-    elif row["why"]:
-        pass                      # a "cannot tell" above outranks a count below
-    elif t["gen_comments"]:
-        row["why"] = f"{t['gen_comments']} generator comment(s) still unanswered"
-    return row
 
 
 def skipped(ref: str, why: str = "") -> dict:

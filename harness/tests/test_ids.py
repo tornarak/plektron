@@ -226,40 +226,6 @@ def test_fix_is_a_preview_without_commit(tmp_path):
     assert "term-1-100-9" in ids.ids_in(tree(tmp_path, "1-100"))
 
 
-# ------------------------------------------------------------------ --pair
-
-def test_pair_links_a_gloss_to_its_term_where_containment_decides(tmp_path):
-    page(tmp_path, "1-100",
-         '<pb n="1"/><list><item n="1"><term>a</term><gloss>g</gloss></item>'
-         '<item n="2"><term>b</term><gloss>h</gloss></item></list>')
-    out = ids.pair_glosses("1-100", tmp_path, commit=True)
-    assert [p["id"] for p in out["paired"]] == ["term-1-100-1", "term-1-100-2"]
-    assert not gate(tmp_path, "1-100").errors
-
-
-def test_pair_refuses_where_containment_does_not_decide(tmp_path):
-    """Two pairs in one item: choosing which gloss belongs to which term would be
-    inference, which is the move this project refuses. Report, write nothing."""
-    page(tmp_path, "1-100",
-         '<pb n="1"/><list><item n="4"><term>a</term><gloss>g</gloss>'
-         '<term>b</term><gloss>h</gloss></item></list>')
-    out = ids.pair_glosses("1-100", tmp_path, commit=True)
-    assert out["paired"] == []
-    assert out["ambiguous"][0]["n"] == "4"
-    assert ids.ids_in(tree(tmp_path, "1-100")) == {}
-
-
-def test_pair_does_not_collapse_containers(tmp_path):
-    """lxml frees element proxies, so `id(element)` is reused and a set of them
-    silently merges distinct nodes. The first version of this loop paired 5 of
-    14 items on the live page and reported success."""
-    items = "".join(f'<item n="{i}"><term>t{i}</term><gloss>g{i}</gloss></item>'
-                    for i in range(1, 15))
-    page(tmp_path, "1-100", f'<pb n="1"/><list>{items}</list>')
-    out = ids.pair_glosses("1-100", tmp_path, commit=True)
-    assert len(out["paired"]) == 14
-
-
 # ------------------------------------------------------- supplied glosses
 
 def test_a_printed_gloss_carries_no_rank(tmp_path):

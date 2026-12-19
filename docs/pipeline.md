@@ -108,7 +108,7 @@ text added, is `docs/multitext.md`'s.
    mis-zoned or a zone is missing — the same finding `zones check --ink` reaches
    from the other side.
 
-3. **Generation** — `harness tei generate` → `mz/tei/`, by rule and no model.
+3. **Generation** — `harness tei generate` → `tei/`, by rule and no model.
    Paragraph boundaries come from the keyed `MainZone-P`/`MainZone-Continued`
    labels and from nothing else, and **the stage reads no raster at all** — its
    output is a pure function of the tracked stores, so a fresh clone reproduces it.
@@ -170,8 +170,9 @@ text added, is `docs/multitext.md`'s.
    them apart; language is a judgement no inventory-mark detector can make. Each of those leaves a comment naming
    itself, and the set of those comments is the next stage's worklist.
 
-4. **Collation** — an LLM reviews the generated page against the scan, and its
-   deliverable is `tei/`. `harness tei claim` copies the baseline into place, so
+4. **Collation — retired 2026-12-19.** The rest of this stage is its record, and the
+   last paragraph says how it ended. It ran as follows: an LLM reviewed the
+   generated page against the scan, and its deliverable was `tei/`. `harness tei claim` copies the baseline into place, so
    the agent opens a file rather than authoring one, and **the difference between
    the two stores is the record of what review judged** (`harness tei diff`) — a
    comparison the pass did not have while it authored from plaintext. Context comes
@@ -218,6 +219,18 @@ text added, is `docs/multitext.md`'s.
    `docs/open-questions.md`'s, one entry each. So is the proposal after them:
    that a collator write rulings the generator joins, and not pages.
 
+   **The last rung took the rest, and the stage is gone** (`docs/decisions.md`,
+   "The TEI is a join, and collation is not a pass"). Each remaining judgement
+   turned out to have a key outside the page — a form, a line `@ID`, a band's two
+   end lines — and moved into a store of rulings the generator joins: languages,
+   line-end hyphens, markerless notes, the opens witness, unnumbered figures,
+   two-column reading order, what a `MainZone-Other` band is. A hand-edited copy
+   of a generated page went `drifted` at every upstream change; a ruling keyed by
+   what it judges outlives regeneration by construction. So `tei/` is the
+   generator's, nobody edits a page, and `--drafts` went with the distinction it
+   drew. What no kind name carries — a table, verse, a list with headings inside
+   it — waits on structure patches, about forty pages' worth.
+
 5. **Annotation** — partly built, and it turned out not to be a stage after the
    others so much as a store the earlier ones consult. `edition/entities/` holds one
    markdown record per entity; `tei generate` links the unambiguous forms by rule
@@ -249,10 +262,10 @@ text added, is `docs/multitext.md`'s.
    alias propagates just as widely, which is what `auto: no` and `licensed: false`
    are for, and why a proposal is inert until a human ratifies it.
 
-   What the collator still owns is the doubtful case: a form marked `auto: no`,
-   a link no alias table may license, a form whose language is a judgement. Those
-   wait as candidate comments in `mz/tei/` until the pass runs, and waiting costs
-   nothing, because the comments are rebuilt with the page.
+   What no rule settles is the doubtful case: a form marked `auto: no`, a link no
+   alias table may license. Those wait as candidate comments in the page until a
+   ruling answers them, and waiting costs nothing, because the comments are
+   rebuilt with the page. (A form's language was the third, and is a store now.)
 
    What is not built is the **published indices** — the toponym gazetteer, the
    species list, the D-PLACE linkage — which are derivable from the store plus
@@ -278,32 +291,12 @@ text added, is `docs/multitext.md`'s.
    see the rank of what it held. **The collation pass never sees this file at
    all**: it reads a generated page built from `gt/ocr/` by name, and the guard
    hook refuses it the raw ALTO.
-5. **Generated TEI** - `mz/tei/chukchi-PP-NNN.xml`. Derived and gitignored, and
-   **there is no view over the tei pair**, nor was there ever: naming the two
-   apart is the whole point. It carries a generation stamp — version
-   plus a digest of both inputs — which is what lets `tei diff` tell a difference
-   review made from one a regeneration made under it.
-6. **TEI** - `tei/chukchi-PP-NNN.xml`. Also the system of record for seam state:
-   its `<pb>` is where the printed folio enters the project, and `harness tei ledger`
-   folds the committed files into the per-ref ledger the next page is built from.
-
-   **Written by a dispatched collator, one agent per page**, off the queue
-   `harness tei queue` writes — the same shape as the ground-truth loop, and for the
-   same reason: the contract has to sit in a system prompt for siblings to share it.
-   The pass looked serial and was not. Only the *seam* is, and it was never the
-   page's work — `@part` is `harness tei seam`'s, written from the page holding both
-   ends of the gap, so the page carries the first line's indent as `zones opens`
-   measured it (`<!-- opens: … -->`) and the coordinator writes the verdict
-   after the batch. What a fan-out gives up is `prev_tail` and `expected_folio` on
-   every page but the first; `tei reservations` names what that blinded and
-   `tei ledger` is where the folio check comes back, over the whole run at once.
-
-   **`claim` puts the working copy here**, copied from `mz/tei/`, because the
-   collator has no `cp` in its allowlist and must not have one — a copy it could
-   perform is a copy it could perform in the wrong direction, over the baseline that
-   is the other half of the diff. That is also why `reconcile` grew a fourth state:
-   once claiming creates the deliverable, the deliverable's existence stops meaning
-   the agent came back, and `CLAIMED, unedited` is byte equality against the
-   baseline saying so.
-7. ???
-8. PROFIT!
+5. **TEI** - `tei/chukchi-PP-NNN.xml`. The edition's page: `tei generate`'s join of
+   `gt/` and every ruling store, rebuilt on every run, derived and gitignored, and
+   edited by nobody. It records its producer in `<appInfo>` — version and a digest
+   of its inputs. `harness tei ledger` folds the pages into the per-ref seam ledger;
+   the seam's verdict (`@part`) waits on a store of its own. Until 2026-12-19 this
+   was two stores, the generated `mz/tei/` and the pages a collator signed into
+   `tei/` (stage 4 above has why that ended).
+6. ???
+7. PROFIT!

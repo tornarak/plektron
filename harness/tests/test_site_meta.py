@@ -142,7 +142,7 @@ def test_a_chapter_previews_its_own_picture_else_the_texts(repo):
     # Lowercased (`addresses.cover`): a toc id's capitals are no part of an address.
     assert edition.preview(root, "chI") == {"src": "/cover/chi-1200.jpg", "alt": "Its own."}
     assert edition.preview(root, "chII")["src"] == "/cover-1200.jpg"
-    client = TestClient(site_app(root, "", False, None))
+    client = TestClient(site_app(root, "", None))
     assert client.get("/cover/chi-1200.jpg").headers["content-type"] == "image/jpeg"
     assert client.get("/cover/chI-1200.jpg").status_code == 404
     # A chapter's own address never serves the text's picture in its place.

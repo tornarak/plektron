@@ -170,15 +170,8 @@ class Sessions:
 
 
 def create_app(root: Path = Path("."), sessions: Sessions | None = None,
-               editor: str = "harness", drafts: bool = False) -> FastAPI:
-    """The whole app. `editor` only names the tool on the error page.
-
-    `drafts` opens the reading view onto `mz/tei/` as well as `tei/`. Off by
-    default and passed in rather than read from the store, because whether an
-    unread page belongs in front of a reader is the operator's call and not a
-    fact about the repo — the same server is a proof reader's workstation with it
-    on and an end-user preview with it off.
-    """
+               editor: str = "harness") -> FastAPI:
+    """The whole app. `editor` only names the tool on the error page."""
     app = FastAPI(
         title="plektron",
         # No docs endpoints: this is a loopback editorial tool, not an API with
@@ -193,7 +186,6 @@ def create_app(root: Path = Path("."), sessions: Sessions | None = None,
     # bound. `GET /` needs both to send a bare root to the right front door.
     app.state.editor = editor
     app.state.ports = {}
-    app.state.drafts = drafts
 
     app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
 

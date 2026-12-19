@@ -102,11 +102,10 @@ amending signed pages.
 and re-points every `within:` and `[[wikilink]]` in the store. Three rules in it
 are load-bearing:
 
-- **It refuses when committed `tei/` names the old identity**, and only reports
-  for `mz/tei/`. A rule may not rewrite a page a human signed; a derived one it
-  need not rewrite at all. The `links` table says which store each stale ref is
-  in, because the two are the same string in the same attribute and only the
-  directory tells them apart.
+- **It regenerates the pages naming the old identity, and rewrites none.**
+  Every page in `tei/` is the generator's, so an edit would only race the next
+  run; once the store has moved, `tei generate` rebuilds each page that holds the
+  old ref, and a page that cannot be rebuilt is reported still out of date.
 - **The old canonical is filed as an alias.** Not politeness:
   `detectors.entity_forms` splits canonicals into the corpus's proper-noun
   dictionary, so a rename that only moved the heading would take the book's own
@@ -978,11 +977,9 @@ on both stores' stamps — the pages and the alias table, either of which can ch
 the answer — and the narrowing is a filter at the route. Keying the cache on the
 mode instead would double it to answer what a filter answers.
 
-**The source is `tei/` where a page is collated and `mz/tei/` otherwise**, which
-`tei_html.page_source` resolves, handing back the rank with the path rather than
-leaving it to be read off the directory — the property the symlink farm
-destroyed, and why a draft row is captioned as one. `mz/tei/` is not a second
-witness against the page: it is `generate.page_blocks`' output written down, so a
+**The source is `tei/`**, which `tei_html.page_source` resolves, handing back the
+rank with the path rather than leaving it to be read off the directory. The page
+is not a second witness against itself: it is `generate.page_blocks`' output written down, so a
 mention row and the page's own `<rs>` are one derivation. It is also what makes
 this affordable — 3,746 rows over 105 entities and 274 pages in under a second,
 where re-sweeping the ALTO through `page_blocks` costs twenty.
@@ -996,8 +993,8 @@ linked one's text is the form itself and a row reading "Markova: Markova" has
 said nothing.
 
 **An empty list names how many pages it looked at.** A bare zero cannot be told
-from "never mentioned", and today it means one of two other things: nothing is
-collated, or `mz/tei/` was never generated in this clone. The cap is eight pages,
+from "never mentioned", and today it means one of two other things: the page
+was never generated in this clone, or the alias was added after it was. The cap is eight pages,
 with the page count and the occurrence count beside it — a silent truncation reads
 as coverage. `entity occurrences` prints the rest.
 
@@ -1076,8 +1073,8 @@ from the same rectangle, which is the property that was missing.
 
 ## The reading view
 
-`harness edition serve` (port 8734). Committed `tei/` only: `mz/tei/` has not had
-its collation, so by default it stays out of an end-user preview.
+`harness edition serve` (port 8734). Every page in `tei/`; what is unsettled
+inside a page is marked span by span, on its `@resp`.
 
 **`--drafts` shows it anyway, and turns the same server into a workstation over
 the generator's output.** The flag exists because `tei generate` is being fixed
@@ -1163,20 +1160,16 @@ reader has to fetch and then read *beside* the text — an entity, a lexicon for
 the raster. A figure is already on the page and the only thing wanted from it is
 to see it bigger.
 
-**It reaches `mz/tei/` by naming it.** There is no view over the tei pair, and a
-symlink farm here is a defect rather than a convenience: nine callers read "a file
-is in `tei/`" as "somebody collated this" — `_collated`, the folio fold, the seam,
-`validate`, `dispatch`, `pipeline`, `tei diff` — and to every one of them a link
-is indistinguishable from a signature. One such farm existed, of 274 links, and it
-made every draft a collated predecessor: `expected_folio` then predicted a folio
-for a page with nothing collated before it, which is precisely the manufactured
-second witness CLAUDE.md's firewall rule forbids. `tei_html.page_source` is the
-shape that replaced it — it hands back the rank *with* the path, so a caller
-cannot hold one without the other.
+**One store, so no view over a pair.** The edition once kept generated drafts
+in `mz/tei/` beside signed pages in `tei/`, and a symlink farm of 274 links once
+made every draft look signed — `expected_folio` then predicted a folio for a page
+with nothing collated before it, the manufactured second witness CLAUDE.md's
+firewall forbids. With one store there is nothing for a view to blend.
 
-**Attestations stay signed-only regardless.** An attestation says a form was read
-in a language on a page; a generated page has read nothing, and this is not the
-server's call to make — `_attestations` sweeps `collated`, never `readable`.
+**Attestations come from the page's ruled languages.** An attestation says a
+form was read in a language on a page; that language is a row in
+`edition/lexicon/languages/`, at its rank, joined into every page by the
+generator — which is why a page with no signature can attest at all.
 
 ### The index is the Contents, with the rest of the binding between
 

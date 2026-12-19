@@ -1,12 +1,16 @@
-"""Rule-applied entity links, applied to a page that was collated without them.
+"""Rule-applied entity links a page lacks: found (`missing`), and repaired by
+regenerating it (`refresh_pages`).
 
 **The gap this closes.** `tei generate` links every auto form the store held
-*at the moment it ran*, and collation follows generation. Ratify an entity
-afterwards and every page already collated keeps plain text where a rule would
-now put a link — silently, because `validate` re-derives the `#mz` links a page
-*has* and has nothing to say about the ones it lacks. Forty-two entries were
-scaffolded in one afternoon; ratifying them would otherwise have left the
-corpus's only collated page behind.
+*at the moment it ran*. Ratify an entity afterwards and every page built before
+keeps plain text where a rule would now put a link — silently, because
+`validate` re-derives the `#mz` links a page *has* and has nothing to say about
+the ones it lacks. `missing` reports them; `refresh_pages` rebuilds the pages.
+
+`relink` itself, below, is the text-level matcher `missing` runs. It once also
+rewrote signed pages in place (`apply_to_corpus`); no page is signed any more,
+so a page is regenerated instead, and the reasoning that follows about
+byte-identical rewriting is the matcher's.
 
 **It rewrites the source text, not a parse tree.** A signed page must come back
 byte-identical everywhere the rule did not act, so that its diff is exactly the
@@ -34,7 +38,6 @@ from __future__ import annotations
 import re
 
 from .entities import alias_index, auto_forms, link_tags, match
-from .layout import stem_for
 
 #: A tag, a comment, or a run of text. Comments first, because one may hold a
 #: `>` — the generator writes prose in them — and a naive `<[^>]*>` would end the
@@ -226,70 +229,26 @@ def missing(text: str, store: dict) -> list[dict]:
     return applied + skipped
 
 
-def apply_to_corpus(root, store: dict,
-                    write: bool = True) -> tuple[list[dict], list[dict], list]:
-    """Every collated page brought up to date with `store`.
+def refresh_pages(root, store: dict, ids, write: bool = True) -> list[str]:
+    """Regenerate the pages holding an unlinked mention of `ids`.
 
-    `(applied, skipped, undo)` — `undo` is a list of thunks restoring each page
-    it wrote, so a caller that gates *after* writing can put the corpus back.
-
-    **`write=False` computes and touches nothing**, rather than writing and
-    undoing. A report-only run that wrote first would leave the corpus edited if
-    anything between the two raised, in the store this project has already lost
-    work in once — and "report by default, `--commit` writes" is meant to hold
-    on the disk and not only in the output.
-
-    **One implementation, two callers**, and the reason is that there are two
-    ways to ratify: `harness entity ratify` and the click in the reading view.
-    They were already two code paths for the status flip alone; adding the page
-    pass to one of them would have made ratifying in the browser and ratifying
-    at the terminal leave the corpus in different states, which is the shape of
-    defect this project is organised against.
-    """
-    from .tei_html import collated
-
-    applied: list[dict] = []
-    skipped: list[dict] = []
-    undo: list = []
-    for ref in collated(root):
-        p = root / "tei" / f"{stem_for(ref, root)}.xml"
-        text = p.read_text(encoding="utf-8")
-        new, got, left = relink(text, store)
-        applied += [{"ref": ref, **r} for r in got]
-        skipped += [{"ref": ref, **r} for r in left]
-        if write and new != text:
-            p.write_text(new, encoding="utf-8")
-            undo.append(lambda p=p, t=text: p.write_text(t, encoding="utf-8"))
-    return applied, skipped, undo
-
-
-def refresh_drafts(root, store: dict, ids, write: bool = True) -> list[str]:
-    """Regenerate the draft pages holding an unlinked mention of `ids`.
-
-    **Regenerated, not relinked, and the difference is the whole reason this is
-    a separate function.** A draft carries the generator's own questions beside
-    its text — `<!-- entity candidate: 'Wrangell’s Land' — …, whose entry is
-    still `proposed` -->` — and applying the link without answering the comment
-    would leave a fresh `<rs>` standing next to a note saying no rule may write
-    one. Half-updating a derived file is worse than leaving it: the two halves
-    contradict each other and neither is marked as the stale one. `tei generate`
-    rebuilds both from the same store in one pass, so it is what runs here.
+    **Regenerated, never relinked in place.** Every page in `tei/` is the
+    generator's (`docs/decisions.md`, "The TEI is a join"), so an edit to one is
+    overwritten by the next run. And a page carries the generator's own
+    questions beside its text — `<!-- entity candidate: 'Wrangell’s Land' — …,
+    whose entry is still `proposed` -->` — which applying the link alone would
+    leave standing beside a fresh `<rs>`. `tei generate` rebuilds both from the
+    same store in one pass, so it is what runs here. There used to be a second,
+    in-place pass for pages a collator had signed; there are none now.
 
     Scoped to the pages that actually mention the entity, because the
-    alternative is a corpus sweep on every click. A page a collator has claimed
-    is in `tei/` and so is not a draft, which is what keeps `--force` from
-    moving a baseline under a review in progress.
+    alternative is a corpus sweep on every click.
     """
     from .entities import occurrences
     from .generate import Unready, generate
-    from .tei_html import collated, readable
+    from .tei_html import collated
 
-    # `set(collated(root))` was inside the comprehension, so `tei/` was globbed
-    # once per element of `readable(root)` — a browser click reaches this
-    # through `_ratify`.
-    done = set(collated(root))
-    drafts = [r for r in readable(root) if r not in done]
-    got = occurrences(ids, drafts, store, root)
+    got = occurrences(ids, collated(root), store, root)
     stale = sorted({r["ref"] for i in ids for r in got[i]["unlinked"]})
     if write:
         for ref in stale:

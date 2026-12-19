@@ -557,7 +557,7 @@ def joined_words(recs: list[dict]) -> tuple[list[str], list[list[int]]]:
 #: `edition/entities/` changes *inside* a process — `edition_ui._guarded` writes it on a
 #: browser click — and `gt/ocr/` does not. `ocr restore` and `ocr edit` are
 #: separate invocations, and the one long-lived process that reads this,
-#: `edition serve`, writes `mz/tei/` and the entity store and never the ALTO.
+#: `edition serve`, writes `tei/` and the entity store and never the ALTO.
 _MIDLINE: dict[str, dict[str, tuple[int, frozenset[str]]]] = {}
 
 

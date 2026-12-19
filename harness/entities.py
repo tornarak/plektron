@@ -1479,7 +1479,7 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
 
     A row's `rank` comes from `tei_html.page_source`, which hands it back with
     the path rather than leaving it to be read off the directory — the property
-    the symlink farm destroyed. `mz/tei/` is not a second witness against the
+    the symlink farm destroyed. `tei/` is not a second witness against the
     page: it is `generate.page_blocks`' output written down, so a mention and
     the page's own `<rs>` are one derivation, and reading it costs a second
     where re-sweeping the ALTO costs twenty.

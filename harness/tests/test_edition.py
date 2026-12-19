@@ -70,10 +70,9 @@ def note(root: Path, form: str, text: str = "a note") -> str:
 
 
 def draft(root: Path, ref: str, body: str) -> Path:
-    """The same page in `mz/tei/` — what `tei generate` would have left. Written
-    by naming the store, which is the only way anything reaches it: `tei/` is
-    never a farm of links over this one (`test_layout.py`)."""
-    p = root / "mz" / "tei" / f"chukchi-{ref}.xml"
+    """A generated page in `tei/` — what `tei generate` would have left. The
+    edition has one store now, so this and `page` write the same place."""
+    p = root / "tei" / f"chukchi-{ref}.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(
         f'<TEI xmlns="{TEI_NS}"><teiHeader><fileDesc><titleStmt><title>t</title>'
@@ -1473,23 +1472,6 @@ def test_an_entity_card_says_where_it_is_mentioned(server):
     assert "wintered at" in body                  # the window before it
 
 
-def test_a_draft_mention_is_out_of_scope_until_drafts_is_on(server):
-    """The sweep is over the whole readable corpus and the card is filtered to
-    what the view is serving. Without `--drafts` a generated page 404s by design,
-    so a row naming one would send a reader nowhere."""
-    base, root = server
-    draft(root, "1-040", "<pb n='3'/><p>Beyond Markova lies the pass.</p>")
-    body = get(base + "/entity/place/markova")
-    assert "1-040" not in body
-
-    _CLIENT.app.state.drafts = True
-    try:
-        body = get(base + "/entity/place/markova")
-        assert "1-040" in body and "draft" in body
-    finally:
-        _CLIENT.app.state.drafts = False
-
-
 def test_no_mention_says_how_many_pages_it_looked_at(server):
     """A bare zero cannot be told from "never mentioned", and today it means one
     of two other things entirely — nothing collated, or `mz/tei/` not built."""
@@ -1510,7 +1492,7 @@ def test_a_linked_mention_is_not_also_counted_unlinked(server):
     assert [r["ref"] for r in got["linked"]] == ["1-021"]
     assert got["unlinked"] == []
     # And the rank travels with the row rather than being read off the path.
-    assert got["linked"][0]["rank"] == "collated"
+    assert got["linked"][0]["rank"] == "edition"
 
 
 def test_the_mention_list_is_capped_and_says_what_it_left_out(server):
@@ -1783,9 +1765,9 @@ def test_ratifying_writes_the_store(server):
     base, root = server
     got = post(base + "/ratify", {"id": "place:markova"})
     # The response says what the act *did*, not only that it worked: ratifying is
-    # also what applies the entry's links to every collated page, and "linked
-    # nothing" is an ordinary outcome a caller must be able to tell from a failure.
-    assert got["ok"] and got["linked"] == [] and got["pages"] == []
+    # also what regenerates every page printing the entry's forms unlinked, and
+    # "none" is an ordinary outcome a caller must be able to tell from a failure.
+    assert got["ok"] and got["pages"] == []
     assert "- status: ratified" in (
         root / "edition" / "entities" / "place" / "markova.md").read_text(encoding="utf-8")
 
@@ -2052,128 +2034,6 @@ def test_an_arbitrary_static_path_is_refused(server):
     with pytest.raises(Exception) as e:
         get(base + "/static/..%2F..%2Fetc%2Fpasswd")
     assert "404" in str(e.value)
-
-
-# --- the generated store, shown on purpose and marked wherever it shows -------
-#
-# `--drafts` turns the reading view into a workstation over `mz/tei/` while the
-# generator is being fixed. Two things are under test throughout: that a draft is
-# reachable *only* when the operator asked for it, and that when it is reachable
-# it never passes for collated text. The second is the one that matters — the
-# store this repo already lost was lost because a file's role lived somewhere
-# other than the file.
-
-
-def _app(root, drafts: bool):
-    from starlette.testclient import TestClient
-
-    from harness.web import Sessions, create_app
-    return TestClient(create_app(root, Sessions(root=root), editor="edition",
-                                 drafts=drafts))
-
-
-def test_page_source_prefers_the_signed_page_and_says_which_it_gave(tmp_path):
-    """Rank comes back with the path, so a caller cannot hold one without the
-    other. `page_path` alone is what let a symlinked draft answer to a signed
-    page's name."""
-    page(tmp_path, "1-021", "<p>signed</p>")
-    draft(tmp_path, "1-021", "<p>generated</p>")
-    draft(tmp_path, "1-022", "<p>generated</p>")
-
-    p, rank = tei_html.page_source("1-021", tmp_path)
-    assert rank == "collated" and p.read_text(encoding="utf-8").count("signed")
-    p, rank = tei_html.page_source("1-022", tmp_path)
-    assert rank == "draft" and "mz" in p.parts
-    assert tei_html.page_source("1-099", tmp_path) == (None, "absent")
-
-
-def test_readable_is_the_union_and_collated_is_not(tmp_path):
-    page(tmp_path, "1-021", "<p>a</p>")
-    draft(tmp_path, "1-021", "<p>a</p>")
-    draft(tmp_path, "1-005", "<p>b</p>")
-    # Scan order, and the page in both stores counted once.
-    assert tei_html.readable(tmp_path) == ["1-005", "1-021"]
-    assert tei_html.collated(tmp_path) == ["1-021"]
-
-
-def test_a_draft_is_not_served_unless_it_was_asked_for(tmp_path):
-    """Default is the reader's view. The 404 names the flag rather than saying
-    only "not collated", because the page does exist and the operator is
-    otherwise left guessing whether the generator ever ran."""
-    draft(tmp_path, "1-022", "<pb n='2'/><p>generated</p>")
-    r = _app(tmp_path, drafts=False).get("/edition/page/1-022")
-    assert r.status_code == 404
-    assert "--drafts" in r.text
-
-
-def test_a_draft_is_served_marked_when_it_was(tmp_path):
-    draft(tmp_path, "1-022", "<pb n='2'/><p>generated</p>")
-    r = _app(tmp_path, drafts=True).get("/edition/page/1-022")
-    assert r.status_code == 200
-    assert "generated" in r.text and "draft-tag" in r.text
-
-
-def test_a_signed_page_is_never_marked_a_draft(tmp_path):
-    """The mark has to be false of collated pages or it says nothing about the
-    ones it appears on."""
-    page(tmp_path, "1-021", "<pb n='1'/><p>signed</p>")
-    draft(tmp_path, "1-021", "<pb n='1'/><p>generated</p>")
-    r = _app(tmp_path, drafts=True).get("/edition/page/1-021")
-    assert "signed" in r.text and "generated" not in r.text
-    assert "draft-tag" not in r.text
-
-
-def test_a_draft_is_described_as_uncollated_and_not_as_unchecked(tmp_path):
-    """Generation refuses a page without `gt/ocr/`, so its text *has* been checked
-    against the scan. What it lacks is the review, and that is what it must say."""
-    draft(tmp_path, "1-022", "<p>generated</p>")
-    client = _app(tmp_path, drafts=True)
-    for route in ("/edition/", "/edition/page/1-022"):
-        text = client.get(route).text
-        assert "uncollated" in text
-        for wrong in ("not yet checked", "machine-generated", "machine draft"):
-            assert wrong not in text
-
-
-def test_the_listing_marks_the_drafts_and_counts_the_two_apart(tmp_path):
-    page(tmp_path, "1-021", "<p>signed</p>")
-    draft(tmp_path, "1-022", "<p>generated</p>")
-    body = _app(tmp_path, drafts=True).get("/edition/").text
-    assert "2 pages transcribed, 1 fully collated" in body
-    assert body.count("draft-tag") >= 2      # the legend, and the one row
-
-
-def test_search_reaches_exactly_what_the_listing_does(tmp_path):
-    """A page reachable at its own URL and absent from search is the worse of the
-    two lies. With drafts off the hit must not appear at all."""
-    draft(tmp_path, "1-022", "<pb n='2'/><p>walrus</p>")
-    # On the hit row, not on the word: the query echoes in the page title, so
-    # "walrus" is in the response either way.
-    off = _app(tmp_path, False).get("/edition/search?q=walrus").text
-    assert "/edition/page/1-022" not in off and "Nothing found" in off
-    on = _app(tmp_path, True).get("/edition/search?q=walrus").text
-    assert "/edition/page/1-022" in on and "draft-tag" in on
-
-
-def test_attestations_never_come_from_a_draft(tmp_path):
-    """An attestation says a form was read in a language on a page. Nothing has
-    read a generated page, so it cannot witness one — whatever the server was
-    started with, since this is not the server's call to make.
-
-    The invariant outlived its first implementation. This used to be a per-form
-    walk in `edition_ui`, which is one parse of every collated page *per form
-    asked about*; the index that replaced it sweeps once, and had to inherit the
-    rule rather than restate it — so the assertion moved with it and the old
-    reader is gone."""
-    from harness.web import stores
-
-    form = unicodedata.normalize("NFD", "mêˊmêl")
-    draft(tmp_path, "1-022",
-          '<pb n="2"/><p><foreign xml:lang="ckt">mêˊmêl</foreign></p>')
-    assert stores.attestations(tmp_path).get(form) is None
-    page(tmp_path, "1-021",
-         '<pb n="1"/><p><foreign xml:lang="ckt">mêˊmêl</foreign></p>')
-    assert stores.attestations(tmp_path)[form] == [("1-021", "ckt")]
 
 
 # --- the lexicon, which does not wait on collation ----------------------------

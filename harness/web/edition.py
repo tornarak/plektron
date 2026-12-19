@@ -110,22 +110,15 @@ def _partial(request: Request) -> bool:
     return path.removeprefix(_base(request)).startswith("/partial/")
 
 
-def _drafts(request: Request) -> bool:
-    """Whether this sitting shows generated pages. `getattr` because an app built
-    by a test or an older caller has no such attribute, and the safe reading of
-    its absence is the reader's view rather than the workstation's."""
-    return bool(getattr(request.app.state, "drafts", False))
-
-
 def _listing(request: Request) -> list[str]:
     """The collapsed listing prev/next walks, a run standing as its first leaf. A
     sweep over the text wants `_leaves`, or it misses the inside of every chapter."""
-    return stores.in_reading_order(_root(request), _drafts(request))
+    return stores.in_reading_order(_root(request))
 
 
 def _leaves(request: Request) -> list[str]:
     """Every leaf of text this sitting can show."""
-    return stores.text_leaves(_root(request), _drafts(request))
+    return stores.text_leaves(_root(request))
 
 
 def _ident(raw: str) -> str:
@@ -263,13 +256,11 @@ def _outline(request: Request) -> list[dict]:
     because an unplaced one might open on this very leaf and nothing is derived
     past a gap.
 
-    The draft tag belongs to text alone. A cover cannot be collated and the
-    Contents is a store, not a transcription; tagging either `draft`, as the
-    flat list did, said something false about 94 leaves to say something true
-    about the rest. A chapter says how much of it is collated, as a count,
-    because "draft" over 24 leaves of which 20 are signed is the wrong word.
+    A chapter says how much of its text can be shown, as a count, where a leaf
+    of it has no generated page yet (no ground truth): a cover or the Contents
+    is not text, so it is never counted.
     """
-    root, base, drafts = _root(request), _base(request), _drafts(request)
+    root, base = _root(request), _base(request)
     refs = _listing(request)
     listed = set(refs)
     signed = set(stores.collated(root))
@@ -277,7 +268,7 @@ def _outline(request: Request) -> list[dict]:
     every = stores.runs(root)
     heads_of = {ui.norm_ref(r["refs"][0]): r for r in every if r.get("refs")}
     kinds = stores.leaf_kinds(root)
-    served = stores.served_folios(root, drafts)
+    served = stores.served_folios(root)
     folios = stores.folio_by_ref(root)
     tree = _run_level(_toc_tree(load_toc(root), root, served, base), root)
     by_toc = {r["toc_id"]: r for r in every if r.get("toc_id") and r.get("refs")}
@@ -316,7 +307,7 @@ def _outline(request: Request) -> list[dict]:
 
     def _collated(text: list[str]) -> str:
         n = sum(1 for r in text if r in signed)
-        return "" if n == len(text) else f"{n} of {len(text)} collated"
+        return "" if n == len(text) else f"{n} of {len(text)} transcribed"
 
     def _status(run: dict) -> str:
         text = [ui.norm_ref(r) for r in run["refs"]
@@ -383,12 +374,10 @@ def _outline(request: Request) -> list[dict]:
                     and parse_ref(prev["leaves"][-1]["ref"])[1] + 1 == parse_ref(ref)[1]
                     and (k >= len(tree) or tree[k].get("id") in at)):
                 prev["leaves"].append(leaf)
-                prev["draft"] = False
                 prev["status"] = _collated([x["ref"] for x in prev["leaves"]])
                 continue
             rows.append({"kind": "page", "leaves": [leaf], "nodes": here,
-                         "url": leaf["url"], "status": "",
-                         "draft": drafts and ref not in signed})
+                         "url": leaf["url"], "status": ""})
     while k < len(tree):
         node = tree[k]
         k += 1
@@ -401,16 +390,9 @@ def _outline(request: Request) -> list[dict]:
 def index(request: Request):
     root = _root(request)
     refs = _listing(request)
-    leaves = _leaves(request)
     signed = stores.collated(root)
-    # The count says both numbers when both are on show: "42 page(s)" over a list
-    # that is nine-tenths unread would be a claim about the edition's progress
-    # that the edition cannot support. Leaves and not `refs`, which is the listing:
-    # a chapter is one entry there, and a cover or a plate is one that nobody collates.
-    def pages(n: int) -> str:
-        return f"{n} page{'' if n == 1 else 's'}"
-    here = (f"{pages(len(leaves))} transcribed, {len(signed)} fully collated"
-            if _drafts(request) else f"{pages(len(signed))} collated")
+    # Pages, not `refs`, which is the listing: a chapter is one entry there.
+    here = f"{len(signed)} page{'' if len(signed) == 1 else 's'}"
     work = stores.work(root)
     by = ", ".join(x for x in (work["author"], work["date"]) if x)
     desc = (f"{work['title']}{f' ({by})' if by else ''}"
@@ -422,7 +404,7 @@ def index(request: Request):
     return templates.TemplateResponse(
         request,
         "edition/index.html",
-        _ctx(request, refs=refs, drafts=_drafts(request), here=here,
+        _ctx(request, refs=refs, here=here,
              rows=_outline(request), cover=cover,
              meta={"title": work["title"], "kind": "book", "description": desc,
                    "image": preview(root)}),
@@ -891,7 +873,7 @@ def _exempt_page(request: Request, ref: str, root):
             # panel is asked what the index says about the leaf and nothing else.
             # Usually that is nothing, and the Contents renders unmarked.
             toc_panel=_toc_panel(root, [stores.folio_by_ref(root).get(ref)],
-                                 base=_base(request), drafts=_drafts(request)),
+                                 base=_base(request)),
             editor_leaf=ui.leaf_source(ref, root)[1] == "ed",
             leaf_url=leaf_url, leaf_layers=layer_urls,
             state={"ref": ref},
@@ -910,8 +892,7 @@ def _neighbours(request: Request, ref: str) -> tuple[str, str]:
             refs[i + 1] if 0 <= i < len(refs) - 1 else "")
 
 
-def _run_leaves(run: dict, root: Path, base: str = ui.BASE, *,
-                drafts: bool) -> list[dict]:
+def _run_leaves(run: dict, root: Path, base: str = ui.BASE) -> list[dict]:
     """`(leaves, tail)` — one record per leaf of the run, then the entries the
     store records as printed on a leaf the run does not cover.
 
@@ -924,7 +905,7 @@ def _run_leaves(run: dict, root: Path, base: str = ui.BASE, *,
     sign of why.
     """
     index = stores.folio_index(root)
-    served = stores.served_folios(root, drafts)
+    served = stores.served_folios(root)
     kind = run.get("kind")
     # One pass over the encyclopedia for the whole run rather than one per entry.
     # The link is the record's own `authority` field and never a match on the
@@ -1203,7 +1184,7 @@ def _unroll(nodes: list[dict]) -> None:
 
 def _toc_panel(root: Path, folios: list,
                hits: dict[int, int] | None = None, absent: str = "",
-               base: str = ui.BASE, division: str = "", *, drafts: bool,
+               base: str = ui.BASE, division: str = "", *,
                total: int = 0, unit: str = "") -> dict:
     """The printed Contents as a locator: the whole outline, and what is marked.
 
@@ -1237,7 +1218,7 @@ def _toc_panel(root: Path, folios: list,
     anything dropped out, so the panel can say how much it could not place.
     """
     toc = load_toc(root)
-    tree = _toc_tree(toc, root, stores.served_folios(root, drafts), base)
+    tree = _toc_tree(toc, root, stores.served_folios(root), base)
     seen = [f for f in (apparatus._as_folio(f) for f in folios) if f is not None]
     if division:
         here = set(_path_to(tree, division))
@@ -1339,7 +1320,7 @@ def run_page(request: Request, run_id: str):
                                  f"{apparatus.run_url(run)}")
     head = ui.norm_ref((run.get("refs") or [""])[0])
     prev, next_ = _neighbours(request, head)
-    leaves, tail = _run_leaves(run, root, _base(request), drafts=_drafts(request))
+    leaves, tail = _run_leaves(run, root, _base(request))
     # The alphabet run is the one whose page is not a list. Its store holds
     # grids as well as entries, and the chart joins them to `ipa.RULES`,
     # `ipa.MODERN` and the corpus's own attestation counts — four witnesses
@@ -1358,7 +1339,7 @@ def run_page(request: Request, run_id: str):
              # Every leaf of the run, since a run is one document over several
              # leaves and the reader is at all of them at once.
              toc_panel=_toc_panel(root, [leaf["folio"] for leaf in leaves],
-                                  base=_base(request), drafts=_drafts(request)),
+                                  base=_base(request)),
              state={"ref": head},
              prev=prev, next=next_),
     )
@@ -1441,7 +1422,7 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
                "scan": f"{base}/page/{ref}.png", "page_url": f"{base}/page/{ref}",
                "rank": ""}
         path, rank = tei_html.page_source(ref, root)
-        if path is not None and (rank == "collated" or _drafts(request)):
+        if path is not None:
             leaf = _leaf_doc(path, ref, root, place=False, base=base,
                              flags=not _static(request))
             doc = dict(leaf["doc"])
@@ -1469,8 +1450,7 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
             folio = apparatus.folio_of(ref, index)
         else:
             rec.update(kind="gap", why=(
-                "not yet collated, so not shown here" if rank == "draft"
-                else "no transcription yet"))
+                "no transcription yet"))
             folio = apparatus.folio_of(ref, index)
         rec["folio"] = folio
         rec["folio_anchor"] = apparatus.anchor("folio", folio) if folio else ""
@@ -1761,7 +1741,6 @@ def _chapter_page(request: Request, run: dict, root: Path):
                 "full": cover_url(root, _base(request), COVER_WIDTHS[-1], tid),
                 "caption": own["caption"]} if own else None)
     prev, next_ = _neighbours(request, head)
-    drafts = sum(1 for leaf in leaves if leaf.get("rank") == "draft")
     gaps = sum(1 for leaf in leaves if leaf["kind"] == "gap")
     text = [leaf for leaf in leaves if leaf["kind"] == "text" and leaf["doc"].get("ok")]
     entry = next((e for e in load_toc(root) if e.get("id") == run.get("toc_id")), {})
@@ -1777,11 +1756,11 @@ def _chapter_page(request: Request, run: dict, root: Path):
     return templates.TemplateResponse(
         request,
         "edition/chapter.html",
-        _ctx(request, run=run, leaves=leaves, drafts=drafts, gaps=gaps,
+        _ctx(request, run=run, leaves=leaves, gaps=gaps,
              translated=sum(leaf["doc"].get("translated", 0) for leaf in text),
              picture=picture,
              body=body, has_h1=has_h1, notices=notices, supplements=supplements,
-             meta={"title": title, "kind": "article", "draft": bool(drafts),
+             meta={"title": title, "kind": "article",
                    "image": preview(root, run.get("toc_id") or ""),
                    "description": M.first_paragraph(body),
                    # The text leaves', in binding order: a plate between them
@@ -1793,8 +1772,7 @@ def _chapter_page(request: Request, run: dict, root: Path):
              store_has_toc=any(leaf["store_has_toc"] for leaf in text),
              here=run.get("title_en") or run["title"], pane=True,
              toc_panel=_toc_panel(root, [leaf["folio"] for leaf in leaves],
-                                  base=_base(request), division=run.get("toc_id") or run["id"],
-                                  drafts=_drafts(request)),
+                                  base=_base(request), division=run.get("toc_id") or run["id"]),
              state={"ref": head},
              prev=prev, next=next_),
     )
@@ -1806,7 +1784,7 @@ def _located(request: Request) -> dict:
     index is the served one, so a folio resolves, and a refusal suggests, only
     where this view will show something."""
     root = _root(request)
-    return {"index": stores.served_folios(root, _drafts(request)),
+    return {"index": stores.served_folios(root),
             "among": stores.runs(root), "heads": stores.heads(root),
             "frags": stores.fragments(root)}
 
@@ -2014,14 +1992,15 @@ def page(request: Request, ref: str):
     path, rank = tei_html.page_source(ref, root)
     if path is None and ref in stores.exempt(root):
         return _exempt_page(request, ref, root)
-    if path is None or (rank == "draft" and not _drafts(request)):
+    if path is None:
         raise HTTPException(
             404,
-            f"{ref} has not been collated yet, so it is not shown here."
-            # For whoever is running the server: the page does exist.
-            + (" A generated draft exists — `edition serve --drafts` shows it."
-               if rank == "draft" and not _static(request) else ""),
-        )
+            f"{ref} has no page in the edition yet."
+            # For whoever is running the server, never in a static build: a
+            # reader is not told the tooling.
+            + ("" if _static(request) else
+               f" `harness tei generate {ref}` builds it, once it has ground "
+               "truth and zones."))
     leaf = _leaf_doc(path, ref, root, base=_base(request),
                      flags=not _static(request))
     doc = dict(leaf["doc"])
@@ -2049,7 +2028,6 @@ def page(request: Request, ref: str):
             rank=rank,
             meta={"title": f"{ref} — {stores.work(root)['title']}", "kind": "article",
                   "image": preview(root),
-                  "draft": rank == "draft",
                   "description": M.first_paragraph(doc.get("html") or ""),
                   "cite": {"title": f"{stores.work(root)['title']}, "
                                     + (f"p. {doc['folio']}" if doc.get("folio")
@@ -2060,8 +2038,7 @@ def page(request: Request, ref: str):
             supplements=leaf["supplements"],
             placed=leaf["placed"],
             store_has_toc=leaf["store_has_toc"],
-            toc_panel=_toc_panel(root, [doc.get("folio")], base=_base(request),
-                                 drafts=_drafts(request)),
+            toc_panel=_toc_panel(root, [doc.get("folio")], base=_base(request)),
             prev=refs[i - 1] if i > 0 else "",
             next=refs[i + 1] if 0 <= i < len(refs) - 1 else "",
         ),
@@ -2147,16 +2124,16 @@ def _mentions(ident: str, refs: list[str], root: Path) -> dict:
     with the same word in them and the reader learned nothing a count would not
     have told them in a quarter of the space.
 
-    **Filtered to `refs`, which is the page list the view is serving.** Without
-    `--drafts` a generated page 404s by design, so a row naming one would send a
-    reader nowhere; the sweep is over everything and the narrowing happens here.
+    **Filtered to `refs`, which is the page list the view is serving**, so a row
+    never names a page that 404s; the sweep is over everything and the
+    narrowing happens here.
 
     The snippet prefers an *unlinked* hit, which carries the prose either side —
     a linked one's text is the form itself, and a row saying "Markova: Markova"
     is a row that has said nothing. `swept` is on the card because a bare zero
     cannot be told from "never mentioned", and today it usually means one of two
-    other things: collation has reached one page, so the default corpus is that
-    page, or `mz/tei/` was never generated and `--drafts` has nothing to add.
+    other things: the page was never generated, or the alias was added after
+    the last `tei generate`.
     """
     got = stores.occurrences(root).get(ident) or {"linked": [], "unlinked": []}
     keep = set(refs)
@@ -2319,7 +2296,7 @@ def entity(request: Request, cls: str, slug: str):
             side_fixed=True,
             pane=True,
             toc_panel=_toc_panel(
-                root, [], by_folio, base=_base(request), drafts=_drafts(request),
+                root, [], by_folio, base=_base(request),
                 total=sum(ctx["mentions"]["by_ref"].values()) if rec else 0,
                 unit="mention",
                 # Only where there were pages to place, on `_mentions`' own
@@ -2760,7 +2737,7 @@ def lexicon_card(request: Request, name: str):
                                   f"{stores.work(root)['title']}: on {len(refs)} "
                                   f"page{'' if len(refs) == 1 else 's'}."},
              toc_panel=_toc_panel(
-                 root, [], by_folio, base=_base(request), drafts=_drafts(request),
+                 root, [], by_folio, base=_base(request),
                  total=len(refs), unit="page",
                  # Only where there were pages to place. A form the corpus does
                  # not attest has not failed to be placed in the Contents — it is

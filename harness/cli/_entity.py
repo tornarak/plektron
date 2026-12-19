@@ -36,7 +36,7 @@ from ..entities import (
     split_id,
 )
 from ..geo import index as geo_index
-from ..layout import page_files, ref_of, stem_for
+from ..layout import page_files, ref_of
 from ..parallel import ptrack
 from ..render import progress
 from ._common import (
@@ -525,21 +525,13 @@ def run_show(a) -> int:
 
 
 def _refs_to(ident: str, root: Path) -> list[dict]:
-    """Every `@ref` naming this identity, by store and page.
-
-    Both stores, and the row says which — `mz/tei/` is derived and regenerates,
-    committed `tei/` is a page a human signed. The two are the same string in
-    the same attribute and only the directory tells them apart, which is exactly
-    why the caller is handed the distinction rather than left to infer it.
-    """
+    """Every page in `tei/` whose `@ref` names this identity, and how often."""
     out_rows = []
-    for store, d in (("tei", root / "tei"), ("mz/tei", root / "mz" / "tei")):
-        for p in sorted(page_files(d, ".xml", root)) if d.is_dir() else []:
-            n = p.read_text(encoding="utf-8").count(f'ref="{ident}"')
-            if n:
-                out_rows.append({"store": store,
-                                 "ref": ref_of(p.stem, root),
-                                 "links": n})
+    d = root / "tei"
+    for p in sorted(page_files(d, ".xml", root)) if d.is_dir() else []:
+        n = p.read_text(encoding="utf-8").count(f'ref="{ident}"')
+        if n:
+            out_rows.append({"ref": ref_of(p.stem, root), "links": n})
     return out_rows
 
 
@@ -641,24 +633,16 @@ def run_alias(a) -> int:
             "auto": a.auto, "expanded": form != str(a.form),
             "licensed": licensed, "wrote": bool(a.commit)})
     if licensed:
-        from ..relink import apply_to_corpus, refresh_drafts
+        from ..relink import refresh_pages
 
         # The store is re-read after a write, so what is applied is what the
         # file now says; the report-only branch runs against the record `parse`
         # returned, which is the same entry as it would be.
         pass_store = _store(a) if a.commit else after
-        links, notes, _undo = apply_to_corpus(
-            a.root, pass_store, write=bool(a.commit))
-        drafts = refresh_drafts(a.root, pass_store, [ident],
-                                write=bool(a.commit))
-        if links:
-            out(a, links, "links applied to collated pages", heading=True)
-        if drafts:
+        stale = refresh_pages(a.root, pass_store, [ident], write=bool(a.commit))
+        if stale:
             # Named without a verb, so the heading reads true in both modes.
-            out(a, [{"ref": r} for r in drafts],
-                "draft pages out of date", heading=True)
-        if notes:
-            out(a, notes, "not applied", heading=True)
+            out(a, [{"ref": r} for r in stale], "pages out of date", heading=True)
     return 0
 
 
@@ -701,25 +685,13 @@ def run_rename(a) -> int:
     if new in store:
         raise ValueError(f"{new} already exists at {store[new]['path']}")
 
-    # **The committed pages are rewritten too, and that is not the firewall
-    # bending.** This used to refuse outright, on "a rule may not rewrite a page
-    # a human signed" — which conflated two different things. The rule protects
-    # what a page *asserts*; an `@ref` asserts "this string names that entity",
-    # and a rename changes neither side of it. Only the spelling of the pointer
-    # moves, and leaving it behind is what would break the assertion: the ref
-    # would resolve to nothing, which `validate` calls worse than no ref at all.
-    #
-    # `mz/tei/` is derived and comes back from `tei generate`, so it is not
-    # rewritten — editing a file the generator is about to replace would only
-    # race it. **What it does instead is run the generator**, below, once the
-    # store has moved. Naming the pages and stopping there was a hand-off with
-    # no receiver: nothing ran the regeneration the table implied, so until
-    # somebody happened to, those drafts carried a `@ref` resolving to an
-    # identity that no longer existed — and `edition serve --drafts` renders
-    # them.
-    links = _refs_to(old, a.root)
-    signed = [r for r in links if r["store"] == "tei"]
-    stale = [r for r in links if r["store"] != "tei"]
+    # **The pages are regenerated, never rewritten.** Every page in `tei/` is the
+    # generator's, so editing one would only race the next run. **What runs
+    # instead is the generator**, below, once the store has moved. Naming the
+    # pages and stopping there was a hand-off with no receiver: until somebody
+    # regenerated, a page carried a `@ref` resolving to an identity that no
+    # longer existed, which `validate` calls worse than no ref at all.
+    stale = _refs_to(old, a.root)
 
     rec = store[old]
     src = Path(rec["path"])
@@ -790,14 +762,6 @@ def run_rename(a) -> int:
     from ..entities import parse
     parse(text, where=str(dst))
 
-    # Committed pages only. The whole-word `ref="…"` match is exact: an identity
-    # is never a prefix of another inside those quotes.
-    pages = []
-    for r in signed:
-        p = a.root / "tei" / f"{stem_for(r['ref'], a.root)}.xml"
-        t0 = p.read_text(encoding="utf-8")
-        pages.append((p, t0.replace(f'ref="{old}"', f'ref="{new}"'), r["ref"]))
-
     if a.commit:
         dst.parent.mkdir(parents=True, exist_ok=True)
         with open(dst, "x", encoding="utf-8") as fh:
@@ -807,14 +771,12 @@ def run_rename(a) -> int:
             p.write_text(t1, encoding="utf-8")
         for p, t1, _i in annotated:
             p.write_text(t1, encoding="utf-8")
-        for p, t1, _i in pages:
-            p.write_text(t1, encoding="utf-8")
 
     # **After the store has moved, never before.** The generator reads the
     # entity store to build its links, so a draft rebuilt while the old file
     # was still on disk would come back with the old ref in it.
     #
-    # Scoped to the refs already found, and not through `refresh_drafts`: that
+    # Scoped to the refs already found, and not through `refresh_pages`: that
     # one asks `occurrences` which pages hold an *unlinked mention*, which is
     # the right question after a ratify and the wrong one here. The pages are
     # known by name — they are the ones holding `ref="old"` — and a mention
@@ -825,30 +787,23 @@ def run_rename(a) -> int:
 
         for r in stale:
             try:
-                rep = generate(r["ref"], a.root)
+                generate(r["ref"], a.root)
             except Unready as e:
-                # Same refusal `refresh_drafts` makes: renaming an entity is a
+                # Same refusal `refresh_pages` makes: renaming an entity is a
                 # judgement about the store, and a draft whose ground truth was
                 # withdrawn is a fact about another one. The row says the page
                 # is still out of date rather than the rename failing.
                 regenerated.append({**r, "regenerated": False, "why": str(e)})
             else:
-                # A page under review comes back unwritten, and says why.
-                held = not rep["written"] and rep["why"] != "unchanged"
-                regenerated.append({**r, "regenerated": not held,
-                                    "why": rep["why"] if held else ""})
+                regenerated.append({**r, "regenerated": True, "why": ""})
 
     out(a, {"old": old, "new": new, "canonical": canonical,
             "filed_as_alias": filed, "repointed": len(others),
             "annotations": len(annotated),
-            "pages": sum(r["links"] for r in signed),
             "stale_refs": sum(r["links"] for r in stale),
             "regenerated": sum(1 for r in regenerated if r["regenerated"]),
             "wrote": bool(a.commit),
             "means": "renamed" if a.commit else "would rename — pass --commit"})
-    if pages:
-        out(a, [{"ref": i, "path": str(p)} for p, _t, i in pages],
-            "collated pages rewritten", heading=True)
     if others:
         out(a, [{"id": i, "path": str(p)} for p, _t, i in others],
             "repointed", heading=True)
@@ -860,7 +815,7 @@ def run_rename(a) -> int:
     if stale:
         out(a, regenerated or [{**r, "regenerated": False, "why": ""}
                                for r in stale],
-            "drafts holding the old ref", heading=True)
+            "pages holding the old ref", heading=True)
     return 0
 
 
@@ -975,18 +930,13 @@ def run_sigla(a) -> int:
         return verdict(a, 0, "reported; --commit writes")
     # An added `auto` form is a licence, and `entity alias` brings the pages it
     # licenses up to date for exactly this reason — the same event, in bulk.
-    from ..relink import apply_to_corpus, refresh_drafts
+    from ..relink import refresh_pages
 
     after = _store(a)
     touched = sorted({r["id"] for r in rows if r["auto"]})
-    links, notes, _undo = apply_to_corpus(a.root, after, write=True)
-    drafts = refresh_drafts(a.root, after, touched, write=True)
-    if links:
-        out(a, links, "links applied to collated pages", heading=True)
-    if drafts:
-        out(a, [{"ref": r} for r in drafts], "drafts regenerated", heading=True)
-    if notes:
-        out(a, notes, "not applied", heading=True)
+    stale = refresh_pages(a.root, after, touched, write=True)
+    if stale:
+        out(a, [{"ref": r} for r in stale], "pages regenerated", heading=True)
     return 0
 
 
@@ -1013,28 +963,21 @@ def run_ratify(a) -> int:
 
     # **Ratifying is what licenses the rule, so the pages it licenses it over
     # are brought up to date here.** `tei generate` links every auto form the
-    # store held when it ran, and collation follows generation: an entry
-    # ratified afterwards leaves plain text on every page already collated,
-    # invisibly — `validate` re-derives the links a page *has* and has nothing
-    # to say about the ones it lacks. The store is re-read rather than mutated
-    # in place, so what gets applied is what the files now say.
-    from ..relink import apply_to_corpus, refresh_drafts
+    # store held when it ran: an entry ratified afterwards leaves plain text on
+    # every page built before, invisibly — `validate` re-derives the links a
+    # page *has* and has nothing to say about the ones it lacks. The pages are
+    # regenerated, not relinked (`relink.refresh_pages`), and the store is
+    # re-read rather than mutated in place, so what is applied is what the
+    # files now say.
+    from ..relink import refresh_pages
 
     after = _store(a) if a.commit else {
         **store, **{i: {**store[i], "status": "ratified"} for i in ids}}
-    links, notes, _undo = apply_to_corpus(a.root, after, write=bool(a.commit))
-    # The drafts are regenerated rather than relinked: a draft carries the
-    # generator's own questions beside its text, and answering the link while
-    # leaving the comment would put two halves of one file in contradiction.
-    drafts = refresh_drafts(a.root, after, ids, write=bool(a.commit))
-    if links:
-        out(a, links, "links applied to collated pages", heading=True)
-    if drafts:
+    stale = refresh_pages(a.root, after, ids, write=bool(a.commit))
+    if stale:
         # Named without a verb, because the heading has to read true in both
         # modes: `--commit` regenerates these and a report-only run does not.
-        out(a, [{"ref": r} for r in drafts], "draft pages out of date", heading=True)
-    if notes:
-        out(a, notes, "not applied", heading=True)
+        out(a, [{"ref": r} for r in stale], "pages out of date", heading=True)
     return 0
 
 

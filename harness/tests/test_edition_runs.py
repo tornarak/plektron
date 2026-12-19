@@ -75,8 +75,8 @@ def _app(root: Path, drafts: bool = False, follow: bool = True):
     from starlette.testclient import TestClient
 
     from harness.web import Sessions, create_app
-    return TestClient(create_app(root, Sessions(root=root), editor="edition",
-                                 drafts=drafts), follow_redirects=follow)
+    return TestClient(create_app(root, Sessions(root=root), editor="edition"),
+                      follow_redirects=follow)
 
 
 @pytest.fixture
@@ -204,7 +204,7 @@ def test_a_mismatched_printed_folio_list_falls_back(book: Path):
 
 def test_a_run_stands_in_the_listing_as_one_entry(book: Path):
     from harness.web import stores
-    refs = stores.in_reading_order(book, False)
+    refs = stores.in_reading_order(book)
     assert "1-014" in refs
     assert "1-015" not in refs and "1-016" not in refs
 
@@ -523,11 +523,11 @@ def test_folio_resolves_through_the_apparatus_witness(tmp_path: Path):
 
 def test_a_folio_on_a_page_this_view_refuses_is_neither_linked_nor_followed(
         tmp_path: Path):
-    """Folio 20 is witnessed on `1-040`, a draft outside every run, and the
-    Contents opens a division there. Without `--drafts` that page 404s, so the
-    panel prints the folio plain and its route refuses rather than redirecting
-    into the 404 — a build would otherwise crawl the link and have to refuse the
-    page. With `--drafts` both work."""
+    """Folio 20 is witnessed on `1-040`, a leaf outside every run, and the
+    Contents opens a division there. While `1-040` has no generated page it
+    404s, so the panel prints the folio plain and its route refuses rather than
+    redirecting into the 404 — a build would otherwise crawl the link and have
+    to refuse the page. Once the page is generated, both work."""
     from harness.tests.test_edition import draft
     _write(tmp_path, "edition/toc.json", json.dumps({"entries": [
         {"level": 0, "title": "Introductory", "page_start": 20,
@@ -541,13 +541,12 @@ def test_a_folio_on_a_page_this_view_refuses_is_neither_linked_nor_followed(
         "refs": ["1-023"], "source": "edition/authorities.json"}]}))
     _exempt(tmp_path, "1-023")
     _scan(tmp_path, "1-023")
-    draft(tmp_path, "1-040", "<pb n='20'/><p>generated</p>")
-
     shut = _app(tmp_path, follow=False)
     assert "/edition/folio/20" not in shut.get("/edition/run/authorities").text
     assert shut.get("/edition/folio/20").status_code == 404
 
-    open_ = _app(tmp_path, drafts=True, follow=False)
+    draft(tmp_path, "1-040", "<pb n='20'/><p>generated</p>")
+    open_ = _app(tmp_path, follow=False)
     assert "/edition/folio/20" in open_.get("/edition/run/authorities").text
     assert open_.get("/edition/folio/20").headers["location"] == "/edition/page/1-040"
 
@@ -671,7 +670,7 @@ def test_the_tail_does_not_join_the_runs_span(open_list: Path):
     from harness.web import edition as E
     run = {"id": "authorities", "kind": "authorities",
            "refs": ["1-023", "1-024"], "source": "edition/authorities.json"}
-    leaves, tail = E._run_leaves(run, open_list, drafts=False)
+    leaves, tail = E._run_leaves(run, open_list)
     assert [leaf["ref"] for leaf in leaves] == ["1-023", "1-024"]
     assert [leaf["ref"] for leaf in tail] == ["3-146"]
 
@@ -834,7 +833,7 @@ def test_the_census_agrees_with_what_the_reading_view_serves(figrefs_all):
     from harness.web import create_app
     rows = figrefs_all["figrefs"]
     refs = sorted({r["ref"] for r in rows if r["state"] != "link"})
-    c = TestClient(create_app(Path("."), drafts=True))
+    c = TestClient(create_app(Path(".")))
     for ref in refs:
         html = c.get(f"/edition/page/{ref}").text
         for r in (x for x in rows if x["ref"] == ref and x["state"] != "link"):

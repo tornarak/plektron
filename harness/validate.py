@@ -1588,8 +1588,8 @@ def _rule_tier1_unglossed(root, q, ctx, r: Report) -> int:
     state the scheme's rule as "no id without a referrer": an id exists *iff*
     something points at it. So absence of an id is absence of an incoming
     gloss, by construction and not by luck — which is why there is no
-    containment fallback here, the inference `ids.pair_glosses` and
-    `ids.page_glossary` both refuse in writing.
+    containment fallback here, the inference `ids.page_glossary`
+    refuses in writing.
 
     **Identified is a `<name>` carrying an approved `@type`, or an `@ref`.**
     A bare `<name>` is not enough here, and `entities`' `names_untyped` count

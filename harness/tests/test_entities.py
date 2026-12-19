@@ -669,44 +669,22 @@ def test_the_old_canonical_is_not_filed_twice(tmp_path):
     assert forms.count("Chukchee") == 1
 
 
-def test_a_rename_carries_a_committed_page_with_it(tmp_path):
-    """This used to refuse, on "a rule may not rewrite a page a human signed" —
-    which conflated two things. The rule protects what a page *asserts*, and an
-    `@ref` asserts "this string names that entity": a rename changes neither
-    side of it, only the spelling of the pointer between them. Leaving it behind
-    is what breaks the assertion, since the ref then resolves to nothing —
-    which `validate` calls worse than no ref at all.
-
-    `mz/tei/` is still named and not touched: it is derived, `tei generate`
-    brings it back, and rewriting it would only race the next regeneration. The
-    distinction is handed to the caller rather than inferred from a path, which
-    is the property the symlink farm destroyed."""
+def test_a_rename_regenerates_its_pages_and_never_rewrites_one(tmp_path):
+    """Every page in `tei/` is the generator's, so a rename rebuilds the pages
+    holding the old ref rather than editing them: an edit would only race the
+    next run. A page with no ground truth to rebuild from is left as it is and
+    reported, not raised — the rename is a judgement about the store."""
     entry(tmp_path, "place:markova")
-    for d, ref in (("tei", "1-021"), (("mz", "tei"), "1-022")):
-        p = tmp_path.joinpath(*([d] if isinstance(d, str) else d))
-        p.mkdir(parents=True, exist_ok=True)
-        (p / f"chukchi-{ref}.xml").write_text(
-            '<TEI><rs ref="place:markova">M</rs></TEI>', encoding="utf-8")
+    p = tmp_path / "tei" / "chukchi-1-021.xml"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text('<TEI><rs ref="place:markova">M</rs></TEI>', encoding="utf-8")
 
     assert _rename(tmp_path, "place:markova", "place:markovo") == 0
     assert not (tmp_path / "edition" / "entities" / "place" / "markova.md").exists()
     assert (tmp_path / "edition" / "entities" / "place" / "markovo.md").exists()
-    assert 'ref="place:markovo"' in (
-        tmp_path / "tei" / "chukchi-1-021.xml").read_text(encoding="utf-8")
-    # Derived, and left alone on purpose.
-    assert 'ref="place:markova"' in (
-        tmp_path / "mz" / "tei" / "chukchi-1-022.xml").read_text(encoding="utf-8")
+    # No `gt/ocr/` here, so nothing could rebuild it, and nothing rewrote it.
+    assert p.read_text(encoding="utf-8") == '<TEI><rs ref="place:markova">M</rs></TEI>'
 
-
-def test_a_draft_only_ref_does_not_refuse_the_rename(tmp_path):
-    entry(tmp_path, "place:markova")
-    d = tmp_path / "mz" / "tei"
-    d.mkdir(parents=True)
-    (d / "chukchi-1-022.xml").write_text(
-        '<TEI><rs ref="place:markova">M</rs></TEI>', encoding="utf-8")
-
-    assert _rename(tmp_path, "place:markova", "place:markovo") == 0
-    assert "place:markovo" in E.load(tmp_path)
 
 
 def test_a_rename_may_not_cross_a_name_type(tmp_path):
@@ -723,8 +701,8 @@ def test_a_rename_within_one_name_type_moves_the_class(tmp_path):
     """The other half of the same rule, and what the four geographical classes
     were migrated by. `place:` and `land:` are both `toponym`: a page recorded
     that a reader saw a place-name, and whether that name denotes a point or a
-    region is a fact about the store that no page ever asserted. So the collated
-    `@ref` is re-pointed like any other rename and the page stays true."""
+    region is a fact about the store that no page ever asserted. So the rename
+    goes through, and the page is regenerated with the new ref."""
     entry(tmp_path, "place:kamchatka")
     entry(tmp_path, "place:golyghina", extra="- within: place:kamchatka\n")
     (tmp_path / "tei").mkdir()
@@ -736,8 +714,6 @@ def test_a_rename_within_one_name_type_moves_the_class(tmp_path):
     store = E.load(tmp_path)
     assert "land:kamchatka" in store and "place:kamchatka" not in store
     assert store["place:golyghina"]["within"] == "land:kamchatka"
-    page = (tmp_path / "tei" / "chukchi-1-021.xml").read_text(encoding="utf-8")
-    assert 'type="toponym" ref="land:kamchatka"' in page
     assert E.check(tmp_path)["ok"]
 
 

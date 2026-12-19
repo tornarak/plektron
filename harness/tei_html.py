@@ -362,13 +362,6 @@ def page_path(ref: str, root: Path = Path(".")) -> Path:
     return root / "tei" / f"{stem_for(ref, root)}.xml"
 
 
-def draft_path(ref: str, root: Path = Path(".")) -> Path:
-    """The generated page. Named, never linked: `tei/` is a store and not a view
-    over this one, and `test_tei_is_a_store_and_never_a_farm` holds the pair apart.
-    A caller that wants the generated file says so here."""
-    return root / "mz" / "tei" / f"{stem_for(ref, root)}.xml"
-
-
 def _sorted_refs(refs) -> list[str]:
     return sorted(set(refs), key=lambda r: tuple(int(x) for x in r.split("-")))
 
@@ -380,47 +373,36 @@ def _refs_in(d: Path, root: Path) -> list[str]:
 
 
 def collated(root: Path = Path(".")) -> list[str]:
-    """Every committed page, in scan order. The edition is what is in `tei/`.
+    """Every page of the edition, in scan order: what is in `tei/`.
 
-    Signed pages only, deliberately, and it stays that way: this is what the CLI
-    banner counts, what `tei expand`/`tei ids` sweep with no refs, and what the
-    reading view lists by default. `readable` is the wider set, and the two are
-    separate functions rather than one with a flag because every caller here means
-    one or the other and none means "whichever".
+    The name outlived its meaning — nothing is collated now (`docs/decisions.md`,
+    "The TEI is a join, and collation is not a pass"), and every page in `tei/` is
+    the generator's join of the stores. It was "signed pages only" while a second,
+    generated store stood beside `tei/`; with one store, it and `readable` are
+    the same set.
     """
     return _sorted_refs(_refs_in(root / "tei", root))
 
 
 def page_source(ref: str, root: Path = Path(".")) -> tuple[Path | None, str]:
-    """Which file renders this page, and what rank it carries: the signed page if
-    there is one, else the generated draft, else nothing.
+    """Which file renders this page, and what it is: `(path, "edition")`, or
+    `(None, "absent")` where no page has been generated.
 
-    **The rank travels with the answer** rather than being inferable from the path
-    by whoever receives it. That is the property the symlink farm destroyed — a
-    link into `mz/tei/` let a draft answer to a signed page's name, and nothing
-    downstream could tell. Here a caller cannot obtain the path without also being
-    handed `"collated"` or `"draft"`, so a view that renders one must decide what
-    to say about it.
-
-    Precedence is signed-wins, which is `ocr/`'s rule and not a new one. What is
-    new is that the loser stays reachable: a draft is not a worse reading of the
-    same page, it is the page before anybody read it, and `tei diff` is the tool
-    that compares them.
+    **The rank travels with the answer**, and there are two now, not three: a
+    signed page and a generated draft were different things while collation
+    existed, and a view had to say which it showed. Every page is the join of the
+    stores, and what is unsettled inside it is marked span by span, on `@resp`.
     """
-    signed = page_path(ref, root)
-    if signed.exists():
-        return signed, "collated"
-    draft = draft_path(ref, root)
-    if draft.exists():
-        return draft, "draft"
+    page = page_path(ref, root)
+    if page.exists():
+        return page, "edition"
     return None, "absent"
 
 
 def readable(root: Path = Path(".")) -> list[str]:
-    """Every page that can be rendered at all, signed or generated, in scan order.
-    The union: a page collated from a draft appears once, under `collated`'s rank.
-    """
-    return _sorted_refs(_refs_in(root / "tei", root) + _refs_in(root / "mz" / "tei", root))
+    """Every page that can be rendered, in scan order — `collated`'s set, kept as a
+    name of its own because callers ask the two questions separately."""
+    return collated(root)
 
 
 def exempt(root: Path = Path(".")) -> list[str]:

@@ -22,8 +22,11 @@ from pathlib import Path
 import pytest
 
 from harness.dispatch import AGENT, TRANSCLUDE, Unready, sync_transcludes
-from harness.dispatch import COLLATE_AGENT as COLLATOR
 from harness.dispatch import ZONE_AGENT as REVIEWER
+
+#: The collator's contract still transcludes the spec, though its dispatch is
+#: retired; stage 4 rewrites it as the structure-patch contract.
+COLLATOR = Path(".claude/agents/collator.md")
 
 REPO = Path(__file__).resolve().parent.parent.parent
 

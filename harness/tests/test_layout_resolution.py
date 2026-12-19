@@ -79,7 +79,7 @@ def test_the_cli_exits_2_outside_a_text_and_the_repo_groups_still_answer(capsys)
     try:
         assert cli.main(["corpus", "state", "--all"]) == 2
         assert "not inside a text" in capsys.readouterr().err
-        assert cli.main(["verbs", "show", "tei diff"]) == 0
+        assert cli.main(["verbs", "show", "tei generate"]) == 0
     finally:
         os.chdir(repo_root() / "jesup" / "bogoras-chukchi")
 
@@ -88,8 +88,8 @@ def test_verbs_reads_the_harness_reference_whatever_root_names(capsys):
     """A reading pass types `--root jesup/bogoras-materials` on every call, and
     `verbs show` looked for `harness/VERBS.md` under it."""
     text = repo_root() / "jesup" / "bogoras-materials"
-    assert cli.main(["verbs", "show", "tei diff", "--root", str(text)]) == 0
-    assert "### tei diff" in capsys.readouterr().out
+    assert cli.main(["verbs", "show", "tei generate", "--root", str(text)]) == 0
+    assert "### tei generate" in capsys.readouterr().out
 
 
 def test_a_text_composes_over_its_workspace_by_relative_path(tmp_path):

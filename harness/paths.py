@@ -97,10 +97,9 @@ def all_refs(root: Path, store: str) -> list[str]:
 
     **No default.** There was one — the `ocr/` view, gt-where-present-else-mz —
     on the reasoning that "what can be collated" was a question `mz/ocr/`
-    legitimately widened. Collation is gated on `gt/ocr/` by name now
-    (`dispatch.collate_build`), and every caller of this names a store: `gt/ocr/`
-    for "what has a human been through", `mz/ocr/` for "what has the recognizer
-    read", `tei/` and `mz/tei/` for the collation pair. A number blended across
+    legitimately widened. Every caller of this names a store: `gt/ocr/` for "what
+    has a human been through", `mz/ocr/` for "what has the recognizer read",
+    `tei/` for the edition's pages. A number blended across
     ranks describes neither, and there is no longer a spelling for one.
     """
     return _refs_under(root, f"{store}/{stem(root)}-*.xml")

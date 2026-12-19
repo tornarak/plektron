@@ -20,8 +20,8 @@ git as the witness. Ratifying an entry here is the same act as
 its attestations and the pages it was read from. Every write runs `entity check`
 on the result first and refuses one that would leave the store incoherent.
 
-Committed `tei/` only. `mz/tei/` is a generated baseline nobody has read, and an
-end-user preview is the last place it belongs.
+Every page in `tei/`, the generator's join of the stores; what is unsettled
+inside a page is marked span by span, on `@resp`.
 
 **This module no longer renders a page.** The routes and every piece of markup
 are `harness/web/edition.py` and the templates beside it. What stays is what a
@@ -136,7 +136,7 @@ def leaf_source(ref: str, root: Path) -> tuple[Path | None, str]:
 
 
 #: Where `tools/build_leaf_layers.py` writes what it derives from a master, and
-#: what the two layers are called. Derived and gitignored, `mz/tei/`'s disposition:
+#: what the two layers are called. Derived and gitignored, `tei/`'s pages' disposition:
 #: a rule's output over a tracked store, rebuilt in one command.
 PAGE_IMG_LAYERS = "mz/page-img"
 LEAF_LAYERS = {"colour": ".colour.jpg", "lines": ".lines.png"}
@@ -1122,42 +1122,21 @@ def _ratify(ent_id: str, root: Path) -> dict:
             after,
             encoding="utf-8",
         )
-        # **The same second half as `harness entity ratify`**, because there are
-        # two ways to ratify and only one of them applying the links it licenses
-        # would leave the browser and the terminal putting the corpus in
-        # different states. `relink.apply_to_corpus` is the one implementation;
-        # its undo list joins this one so a store that fails the gate takes the
-        # pages back with it.
-        from .relink import apply_to_corpus
-
-        got, _left, undo = apply_to_corpus(root, load(root))
-        applied.extend(got)
 
         def back():
-            for fn in undo:
-                fn()
             p.write_text(before, encoding="utf-8")
 
         return back
 
-    applied: list[dict] = []
-
     def report() -> dict:
-        # **The drafts too, and by regenerating them.** `relink` touches
-        # committed `tei/` alone, which is one page — so an entry that page does
-        # not print linked nothing however often the book printed it, and the
-        # click looked like it had failed. The drafts are where a reader with
-        # `--drafts` is actually reading, and leaving them was the wrong half of
-        # the act. They are *regenerated* rather than relinked because a draft
-        # carries the generator's own questions beside its text, and a fresh
-        # `<rs>` standing next to a comment saying no rule may write one is two
-        # halves of a file contradicting each other.
-        from .relink import refresh_drafts
+        # **The same second half as `harness entity ratify`**, because there are
+        # two ways to ratify and only one of them bringing the pages up to date
+        # would leave the browser and the terminal putting the corpus in
+        # different states. `relink.refresh_pages` is the one implementation,
+        # and it runs after the gate, so a store that fails it touches no page.
+        from .relink import refresh_pages
 
-        stale = refresh_drafts(root, load(root), [ent_id])
-        return {"linked": applied,
-                "pages": sorted({r["ref"] for r in applied}),
-                "drafts": stale}
+        return {"pages": refresh_pages(root, load(root), [ent_id])}
 
     return _guarded(root, write, report=report)
 

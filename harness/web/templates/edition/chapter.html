@@ -25,17 +25,11 @@
 {% if not has_h1 %}<h1 class='visually-hidden'>{{ run.title_en or run.title }}</h1>{% endif %}
 {{ neighbours() }}
 
-{# Said on the page, for `page.html`'s draft-note reason. Counts rather than a
-   per-leaf banner: a chapter is twenty leaves, and twenty banners would bury the
-   text they are about; each draft leaf is still marked in the margin. #}
-{% if drafts or gaps %}
-<p class='draft-note'>{% if drafts %}<span class='draft-tag'>uncollated</span>
-{{ drafts }} of {{ leaves | length }} leaves are transcribed and checked against
-the scan but still await final review: headings, tables and notes may be misplaced,
-and foreign forms aren't yet identified by language. Each is marked
-<span class='run-tag'>uncollated</span> in the margin.{% endif %}
-{% if gaps %}{{ gaps }} leaf/leaves hold no text that can be shown here, and say
-so where they fall.{% endif %}</p>
+{# Said on the page: a leaf with no text to show says so where it falls, and the
+   chapter counts them, so a reader is not left to find the gaps. #}
+{% if gaps %}
+<p class='draft-note'>{{ gaps }} leaf/leaves hold no text that can be shown here,
+and say so where they fall.</p>
 {% endif %}
 {# Wherever the run sets any English (`translated`, counted by the renderer);
    the scan it points to is the run's first leaf. #}

@@ -49,14 +49,9 @@ def target(value: str, root: Path) -> tuple[Path, str] | None:
     return (t, tid) if t is not None else None
 
 
-def _drafts(t: Path) -> bool:
-    """Whether the cited text is served with its drafts: what its own site shows."""
-    return layout.project(t).get("publish") == "drafts"
-
-
 def _located(t: Path) -> dict:
     from .web import stores
-    return {"index": stores.served_folios(t, _drafts(t)), "among": stores.runs(t),
+    return {"index": stores.served_folios(t), "among": stores.runs(t),
             "heads": stores.heads(t), "frags": stores.fragments(t)}
 
 

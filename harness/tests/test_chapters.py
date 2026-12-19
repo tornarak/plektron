@@ -170,8 +170,9 @@ def client(tmp_path):
     from harness.web import Sessions, create_app
 
     def make(drafts: bool = False):
+        # `drafts` is accepted and ignored: every page is the edition's now.
         return TestClient(create_app(tmp_path, Sessions(root=tmp_path),
-                                     editor="edition", drafts=drafts))
+                                     editor="edition"))
     return make
 
 
@@ -469,7 +470,7 @@ def test_the_index_counts_leaves_and_not_the_listing(tmp_path, client):
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-004", '<pb n="2"/><p>More.</p>')
     _exempt(tmp_path, "1-001", kind="cover")
-    assert "2 pages collated" in client().get("/edition/").text
+    assert "2 pages" in client().get("/edition/").text
 
 
 def test_a_division_between_two_on_one_leaf_keeps_its_row(tmp_path, client):
@@ -618,18 +619,6 @@ def test_a_gap_is_never_joined_across(tmp_path, client):
     assert not any("Half" in p and "sentence." in p for p in paras)
 
 
-def test_an_unreadable_leaf_is_a_gap_said_in_place(tmp_path, client):
-    """A draft leaf with drafts hidden. The chapter still renders; the leaf says
-    what it is and where the scan is, rather than the text closing over it."""
-    _toc(tmp_path, "chI")
-    page(tmp_path, "1-003", _opens("chI"))
-    draft(tmp_path, "1-004", '<pb n="2"/><p>Unread.</p>')
-    page(tmp_path, "1-005", '<pb n="3"/><p>Read.</p>')
-    body = client().get("/edition/chapter/i/chapter-i").text
-    assert "Unread." not in body and "Read." in body
-    assert "leaf-tag'>gap" in body and "/edition/page/1-004.png" in body
-    assert "Unread." in client(drafts=True).get("/edition/chapter/i/chapter-i").text
-
 
 def test_the_listing_keeps_a_chapter_whose_opener_is_unread(tmp_path, client):
     """The head stands for the run whenever any leaf of it can be shown, or the
@@ -688,20 +677,6 @@ def test_the_index_nests_a_chapters_sections_under_its_row(tmp_path, client):
     assert body.index("Names and Habitat") < body.index(" Trade</a>")
 
 
-def test_a_chapter_with_nothing_collated_still_stands_in_the_outline(tmp_path, client):
-    """The listing drops a chapter no leaf of which can be shown, so prev/next
-    never walk into it; the Contents still has it, so the outline shows it with
-    its count and sends a reader to the run, where every leaf is a gap."""
-    _toc(tmp_path, "chI", "chII")
-    draft(tmp_path, "1-003", _opens("chI"))
-    page(tmp_path, "1-004", '<pb n="2"/><p>x</p>')
-    draft(tmp_path, "1-005", _opens("chII"))
-    body = client().get("/edition/").text
-    row = _li(body, "Chapter II<")
-    assert "href='/edition/chapter/ii/chapter-ii'" in row
-    assert "0 of 1 collated" in row
-    assert "1 of 2 collated" in _li(body, "Chapter I<")
-
 
 def test_a_division_nothing_places_keeps_its_place_and_says_so(tmp_path, client):
     """Chapter III opens nowhere, so neither it nor chapter II derives a run.
@@ -720,20 +695,6 @@ def test_a_division_nothing_places_keeps_its_place_and_says_so(tmp_path, client)
     assert "not located" in three and "href=" not in three
     assert body.index("Chapter I<") < body.index("Chapter II<") < body.index("Chapter III<")
 
-
-def test_a_leaf_that_is_not_text_is_never_a_draft(tmp_path, client):
-    """A cover cannot be collated, and the Contents is a store; tagging either
-    `draft` said something false about them to say something true about the
-    pages. The tag belongs to a text page alone."""
-    _toc(tmp_path, "chI")
-    _exempt(tmp_path, "1-001", kind="cover")
-    draft(tmp_path, "1-003", _opens("chI"))
-    draft(tmp_path, "1-002", '<pb n="1"/><p>front matter</p>')
-    body = client(drafts=True).get("/edition/").text
-    cover = _li(body, ">1-001<")
-    assert "alt='cover, scan 1-001'" in cover and "draft-tag" not in cover
-    assert "draft-tag'>uncollated" in _li(body, ">1-002<")
-    assert "0 of 1 collated" in _li(body, "Chapter I<")
 
 
 def test_the_outline_heads_each_part(tmp_path, client):
@@ -888,17 +849,14 @@ def test_a_book_with_no_key_has_no_fragment_of_one(tmp_path, client):
 
 
 def test_a_page_joins_the_division_before_it(tmp_path, client):
-    """`1-022` under *Introductory*. The row says a count as a chapter's does, since
-    `draft` is a word about one page."""
+    """`1-022` under *Introductory*: one row for the division, not one per page."""
     _front(tmp_path, ("Intro", 1), ("Auth", 3))
-    # Signed where a division opens: a draft's `<pb>` is no folio witness.
     page(tmp_path, "1-021", '<pb n="1"/><p>x</p>')
-    draft(tmp_path, "1-022", '<pb n="2"/><p>x</p>')
+    page(tmp_path, "1-022", '<pb n="2"/><p>x</p>')
     page(tmp_path, "1-023", '<pb n="3"/><p>x</p>')
-    body = client(drafts=True).get("/edition/").text
+    body = client().get("/edition/").text
     row = _li(body, "Intro<")
     assert "href='/edition/page/1-021'" in row
-    assert "1 of 2 collated" in row and "draft-tag'>uncollated" not in row
     assert body.count("<li class='ol-page'>") == 2
     # Located by its first leaf, as a Contents entry is: one number, not two.
     assert row.count("class='ol-at'") == 1 and "scan 1-022" not in body
@@ -947,14 +905,6 @@ def test_a_row_shows_its_folio_and_the_scan_only_where_none_is_known(tmp_path, c
     assert "title='scan 1-003'>1</a>" in row and ">1-003<" not in row
     assert ">1-002</a>" in _li(body, "/edition/page/1-002")
 
-
-def test_a_rows_tags_come_before_its_number(tmp_path, client):
-    _toc(tmp_path, "chI")
-    draft(tmp_path, "1-001", '<pb n="1"/><p>x</p>')
-    draft(tmp_path, "1-003", _opens("chI"))
-    body = client(drafts=True).get("/edition/").text
-    for row in (_li(body, ">1-001<"), _li(body, "Chapter I<")):
-        assert row.index("draft-tag") < row.index("class='ol-at'")
 
 
 def _jpeg(resp):

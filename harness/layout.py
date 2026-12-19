@@ -44,9 +44,10 @@ WORKSPACE_JSON = "workspace.json"
 
 STEM_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*$")
 
-#: What a manifest may say about going public: `drafts` shows `mz/tei/` beside
-#: `tei/`, `collated` shows `tei/` alone, and absent keeps the text off the site.
-PUBLISH = frozenset({"drafts", "collated", None})
+#: What a manifest may say about going public: `edition` publishes the text's
+#: `tei/`, and absent keeps it off the site. There was a `drafts`/`collated`
+#: choice while two stores of pages stood side by side; there is one now.
+PUBLISH = frozenset({"edition", None})
 #: The agents a text's reading pass may dispatch, by their file under
 #: `.claude/agents/`: The Chukchee's raster reader, and the 1900 Materials' pass over
 #: two text-layer copies. Closed, because `dispatch` holds one track for each.

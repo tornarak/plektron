@@ -71,7 +71,7 @@ def norm_base(base: str) -> str:
     return "" if b == "/" else b
 
 
-def site_app(root: Path, base: str, drafts: bool = False,
+def site_app(root: Path, base: str,
              home: str | None = None) -> FastAPI:
     """The reading view alone, mounted at `base`, rendering for a static host.
 
@@ -87,7 +87,6 @@ def site_app(root: Path, base: str, drafts: bool = False,
     app.state.base = base
     app.state.assets = f"{base}/static"
     app.state.static = True
-    app.state.drafts = drafts
     app.state.home = home
     app.include_router(edition.router, prefix=base)
     return app
@@ -291,7 +290,7 @@ def _clearable(root: Path, out: Path) -> None:
                          "own, or delete this one yourself if it is an older site")
 
 
-def build(root: Path, out: Path, base: str = "", drafts: bool = False,
+def build(root: Path, out: Path, base: str = "",
           jobs: int | None = 1, tick=None, home: str | None = None) -> Site:
     """Write the site under `out` and say what failed. `out` is cleared first:
     a file left over from an earlier build would be served as though this one
@@ -321,11 +320,11 @@ def build(root: Path, out: Path, base: str = "", drafts: bool = False,
         n = parallel.cpu_workers(jobs, MAX_LEVEL)
         if n == 1:
             # The control arm: no pool at all, one client, today's crawl.
-            with TestClient(site_app(root, base, drafts, home)) as client:
+            with TestClient(site_app(root, base, home)) as client:
                 seen = _crawl(lambda urls: (_fetch(client, u, base) for u in urls),
                               site, tick)
         else:
-            seen = _pooled(root, base, drafts, home, n, site, tick)
+            seen = _pooled(root, base, home, n, site, tick)
         # Not reached, as distinct from reached and refused: that row is written.
         for url in sorted(_expected(root, base) - seen):
             site.refuse(url, "nothing links to it")
@@ -380,14 +379,14 @@ def _warm(root: Path) -> None:
             pass
 
 
-def _worker_init(root: str, base: str, drafts: bool, home: str | None,
+def _worker_init(root: str, base: str, home: str | None,
                  log_dir: str) -> None:
     global _WORKER
     parallel.capture_stderr(log_dir)
     # Joins the snapshot a fork inherited; starts one in a `forkserver` worker.
     snapshot = cache.frozen()
     snapshot.__enter__()
-    _WORKER = (TestClient(site_app(Path(root), base, drafts, home)), base, snapshot)
+    _WORKER = (TestClient(site_app(Path(root), base, home)), base, snapshot)
 
 
 def _work(urls: list[str]) -> list[_Fetched]:
@@ -396,14 +395,14 @@ def _work(urls: list[str]) -> list[_Fetched]:
     return [_fetch(client, u, base) for u in urls]
 
 
-def _pooled(root: Path, base: str, drafts: bool, home: str | None, n: int, site: Site,
+def _pooled(root: Path, base: str, home: str | None, n: int, site: Site,
             tick) -> set[str]:
     _warm(Path(root))
     method = "fork" if threading.active_count() == 1 else "forkserver"
     log_dir = tempfile.mkdtemp(prefix="edition-build-")
     with ProcessPoolExecutor(n, mp_context=multiprocessing.get_context(method),
                              initializer=_worker_init,
-                             initargs=(str(root), base, drafts, home, log_dir)) as pool:
+                             initargs=(str(root), base, home, log_dir)) as pool:
         def fetch(urls: list[str]):
             # Chunks several times the worker count, so a slow page does not
             # own a level's tail; `buffersize` bounds the bodies held unread.

@@ -53,7 +53,7 @@ def test_a_bare_form_with_nowhere_to_go_warns(tmp_path):
 def test_a_glossed_term_does_not_warn(tmp_path):
     """`@target` and nothing else. The gloss sits beside the term here, but
     containment is not what resolves it — that inference is refused in writing
-    in `ids.pair_glosses`, and this gate does not reintroduce it."""
+    in `ids.page_glossary`, and this gate does not reintroduce it."""
     body = (f'<p><term {CKT} xml:id="term-1-021-1">Elveˊek</term> '
             '(<gloss target="#term-1-021-1">"one hind-leg in white stocking"'
             "</gloss>)</p>")

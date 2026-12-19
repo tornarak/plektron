@@ -328,7 +328,7 @@ def page_glossary(root_el, ref: str, root: Path = Path("."),
     """Resolved term↔gloss pairs on one page, plus what is *not* resolved.
 
     Pairs come from `@target` and from nothing else. Falling back to containment
-    here would re-introduce the inference `pair_glosses` refuses — and worse,
+    here would be the inference this project refuses (which gloss is whose) — and worse,
     silently, in a report someone would read as the corpus's dictionary.
 
     So unlinked terms are counted rather than guessed at. A page collated before
@@ -402,63 +402,6 @@ def glossary(root: Path = Path("."), tick: Callable | None = None) -> dict:
             # but a rising count means terms are being written without their
             # glosses being linked, which is invisible in any per-page view.
             "unlinked_terms": unlinked}
-
-
-def pair_glosses(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
-    """Link each `<gloss>` to the `<term>` it glosses, where containment decides.
-
-    Containment is the association *only* where a container holds exactly one of
-    each. `1-100`'s item 4 holds two `<term>`/`<gloss>` pairs, and choosing which
-    gloss belongs to which term there would be inference — the thing this project
-    refuses — so those are reported for a human and nothing is written. Same shape
-    as `proposal-check --fix`: repair the unambiguous case, report the rest.
-
-    Which is also why this is a convenience and not the authority. The collating
-    pass writes `@target` as it goes, because it knows the pairing from the page;
-    this exists to retrofit pages written before the scheme, and to save 30 hand
-    edits on a file whose Tier-1 spans must not be retyped.
-    """
-    from .seam import _save, tei_path
-
-    ref = norm_ref(ref)
-    path = tei_path(ref, root)
-    if not path.exists():
-        raise ValueError(f"no TEI for {ref} at {path}")
-    tree = etree.parse(str(path))
-    canonical = canonical_map(tree.getroot(), ref)
-    out = {"ref": ref, "paired": [], "ambiguous": [], "committed": commit}
-
-    # Keyed by the element, never by `id(element)`. lxml builds proxy objects on
-    # demand and frees them when nothing holds a reference, so an integer id is
-    # reused by a later element and a set of them silently collapses distinct
-    # nodes. That is not hypothetical: the first version of this loop paired 5 of
-    # 14 items and reported success. A dict keyed by the element both hashes by
-    # identity and keeps the proxy alive.
-    seen = {}
-    for gloss in tree.getroot().iter(f"{{{TEI_NS}}}gloss"):
-        parent = gloss.getparent()
-        if parent is None or parent in seen:
-            continue
-        seen[parent] = True
-        terms = list(parent.iter(f"{{{TEI_NS}}}term"))
-        glosses = list(parent.iter(f"{{{TEI_NS}}}gloss"))
-        where = parent.get("n") or localname(parent)
-        if len(terms) != 1 or len(glosses) != 1:
-            out["ambiguous"].append({
-                "container": localname(parent), "n": where,
-                "terms": len(terms), "glosses": len(glosses),
-                "why": "containment does not decide which gloss belongs to which "
-                       "term; the collating pass writes @target here by hand"})
-            continue
-        term, gl = terms[0], glosses[0]
-        ident = canonical[term]
-        term.set(XML_ID, ident)
-        gl.set("target", f"#{ident}")
-        out["paired"].append({"n": where, "id": ident})
-
-    if commit and out["paired"]:
-        _save(tree, path)
-    return out
 
 
 def fix_page(ref: str, root: Path = Path("."), commit: bool = False) -> dict:

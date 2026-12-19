@@ -6,7 +6,7 @@ it is published in its own manifest (`layout.publish`), so the choice is tracked
 
 **A text is rebuilt only when something upstream is newer than its last clean
 build.** Fresh means all of: a `.edition-built` stamp, which only a build with no
-refused row leaves; a stamp recording this run's base and drafts; and no upstream
+refused row leaves; a stamp recording this run's base; and no upstream
 path as new as the folder's `.edition-build` mark.
 
 **The mark is the reference time because it goes down before anything is read**,
@@ -106,19 +106,19 @@ def _static_gone(dest: Path) -> Path | None:
     return None
 
 
-def _stamp_text(base: str, drafts: bool) -> str:
-    return json.dumps({"base": base, "drafts": drafts}, sort_keys=True) + "\n"
+def _stamp_text(base: str) -> str:
+    return json.dumps({"base": base}, sort_keys=True) + "\n"
 
 
-def stale(root: Path, dest: Path, base: str, drafts: bool) -> str | None:
+def stale(root: Path, dest: Path, base: str) -> str | None:
     """Why this text's folder cannot stand, or None if it can."""
     mark, receipt = dest / OUT_MARK, dest / STAMP
     if not mark.is_file():
         return "never built"
     if not receipt.is_file():
         return "its last build did not finish clean"
-    if receipt.read_text(encoding="utf-8") != _stamp_text(base, drafts):
-        return "built with a different base or drafts setting"
+    if receipt.read_text(encoding="utf-8") != _stamp_text(base):
+        return "built with a different base"
     if (gone := _static_gone(dest)) is not None:
         return f"{gone} is gone from the source"
     since = mark.stat().st_mtime_ns
@@ -278,9 +278,7 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
     for root in published:
         ws = layout.workspace_root(root)
         assert ws is not None             # `build_site` refused any other
-        read = tei_html.readable(root)
         collated = tei_html.collated(root)
-        drafts = layout.publish(root) == "drafts"
         image = None
         if declared := layout.image(root):
             image = {"src": cover_url(root, layout.site_base(root), COVER_WIDTHS[0]),
@@ -289,8 +287,7 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
             "image": image,
             "url": layout.site_base(root) + "/",
             "work": stores.work(root),
-            "collated": len(collated),
-            "drafts": len(read) - len(collated) if drafts else 0,
+            "pages": len(collated),
         })
     text = prose.read_text(encoding="utf-8")
     # The site's address, where every published text's header agrees on one.
@@ -361,13 +358,12 @@ def build_site(repo: Path, out: Path, force: bool = False, jobs: int | None = No
                              "why": f"no `publish` in its {layout.PROJECT_JSON}"})
             continue
         dest, base = dests[root], layout.site_base(root)
-        drafts = layout.publish(root) == "drafts"
-        why = "--force" if force else stale(root, dest, base, drafts)
+        why = "--force" if force else stale(root, dest, base)
         if why is None:
             shutil.copytree(STATIC, dest / "static", dirs_exist_ok=True)
             rep.rows.append({"text": name, "state": "fresh", "why": ""})
             continue
-        site = build(root, dest, base=base, drafts=drafts, jobs=jobs, tick=tick, home="/")
+        site = build(root, dest, base=base, jobs=jobs, tick=tick, home="/")
         if site.worker_log.get("stderr_lines"):
             rep.worker_logs.append({"text": name, **site.worker_log})
         if site.rows:
@@ -376,7 +372,7 @@ def build_site(repo: Path, out: Path, force: bool = False, jobs: int | None = No
                              "why": f"{len(site.rows)} refused, after: {why}"})
             rep.refused += [{"text": name, **r} for r in site.rows]
             continue
-        (dest / STAMP).write_text(_stamp_text(base, drafts), encoding="utf-8")
+        (dest / STAMP).write_text(_stamp_text(base), encoding="utf-8")
         rep.rows.append({"text": name, "state": "built", "why": why})
 
     _landing(repo, out, published)

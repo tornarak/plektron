@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 from conftest import write_project
-from test_edition import draft, page
+from test_edition import page
 from test_edition_build import _files
 from test_edition_runs import _scan
 from test_entities import entry
@@ -24,7 +24,7 @@ from harness.web.build import build
 from harness.web.site import OUT_MARK, SITE_MARK, STAMP, build_site, stale, upstream
 
 
-def _publish(root: Path, value: str | None = "drafts") -> None:
+def _publish(root: Path, value: str | None = "edition") -> None:
     p = root / "project.json"
     rec = json.loads(p.read_text(encoding="utf-8"))
     rec.pop("publish", None)
@@ -101,7 +101,7 @@ def test_both_texts_are_written_and_the_landing_page_links_both(repo, tmp_path):
 def test_a_text_links_back_to_the_landing_page_and_a_plain_build_does_not(repo, tmp_path):
     build_site(repo, tmp_path / "out", jobs=1)
     assert "all editions" in (tmp_path / "out" / ONE / "index.html").read_text("utf-8")
-    build(repo / "ws" / "text-one", tmp_path / "alone", base="/ws/text-one", drafts=True)
+    build(repo / "ws" / "text-one", tmp_path / "alone", base="/ws/text-one")
     assert "all editions" not in (tmp_path / "alone" / "index.html").read_text("utf-8")
 
 
@@ -112,21 +112,6 @@ def test_a_text_that_declares_nothing_is_not_published(repo, tmp_path):
     assert not (tmp_path / "out" / TWO).exists()
     assert "text-two" not in (tmp_path / "out" / "index.html").read_text("utf-8")
 
-
-def test_collated_publishes_no_drafts_and_says_so_on_the_landing_page(repo, tmp_path):
-    # One draft apiece, where `tei generate` writes them; only text-two shows its own.
-    for t, ref in (("one", "1-023"), ("two", "1-024")):
-        root = repo / "ws" / f"text-{t}"
-        _as_own(draft(root, ref, '<pb n="2"/><p>A draft.</p>'), t)
-        _scan(root, ref)
-        _as_own(root / "scans" / f"chukchi-{ref}.png", t)
-    _publish(repo / "ws" / "text-one", "collated")
-    rep = build_site(repo, tmp_path / "out", jobs=1)
-    assert rep.refused == []
-    html = (tmp_path / "out" / "index.html").read_text("utf-8")
-    assert html.count("transcribed,") == 1      # the text showing a draft, alone
-    assert not (tmp_path / "out" / ONE / "page" / "1-023").exists()
-    assert (tmp_path / "out" / TWO / "page" / "1-024" / "index.html").is_file()
 
 
 def test_a_second_run_rebuilds_nothing_and_force_rebuilds(repo, tmp_path):
@@ -181,7 +166,7 @@ def test_a_tie_with_the_mark_rebuilds(repo, tmp_path):
     root = repo / "ws" / "text-one"
     t = (out / ONE / OUT_MARK).stat().st_mtime_ns
     os.utime(root / "project.json", ns=(t, t))
-    assert stale(root, out / ONE, "/ws/text-one", True) == "project.json is newer"
+    assert stale(root, out / ONE, "/ws/text-one") == "project.json is newer"
 
 
 def test_the_code_that_renders_is_upstream(repo):
@@ -224,15 +209,6 @@ def test_a_sibling_text_is_not_upstream(repo):
     assert (repo / "ws" / "text-one" / "project.json").resolve() in paths
     assert (repo / "ws" / "text-two" / "project.json").resolve() not in paths
 
-
-def test_a_changed_publish_setting_rebuilds(repo, tmp_path):
-    out = tmp_path / "out"
-    build_site(repo, out, jobs=1)
-    _publish(repo / "ws" / "text-one", "collated")
-    _age(repo)
-    rep = build_site(repo, out, jobs=1)
-    assert _states(rep) == {ONE: "built", TWO: "fresh"}
-    assert "drafts setting" in next(r["why"] for r in rep.rows if r["text"] == ONE)
 
 
 def test_a_refused_build_leaves_no_stamp_and_the_next_run_retries(
@@ -316,7 +292,7 @@ def test_every_store_a_build_reads_is_upstream(repo, tmp_path, monkeypatch):
         seen.add(Path(path).resolve())
         return real(path)
     monkeypatch.setattr(cache, "file_digest", spying)
-    build(root, tmp_path / "out", base="/ws/text-one", drafts=True)
+    build(root, tmp_path / "out", base="/ws/text-one")
     assert seen, "the build read nothing through the cache: this test has gone blind"
     walked = {p.resolve() for p in upstream(root)}
     assert {p for p in seen if p.exists()} - walked == set()

@@ -1,10 +1,11 @@
-"""`harness tei` — the TEI store, its ids, and the seam state folded out of it.
+"""`harness tei` — the edition's TEI, the rulings it joins, and the seam state.
 
-The group's domain is `tei/`: what the collation pass consumes (`context`),
-what gates its output (`validate`, `header`), what names the elements inside it
-(`ids`, `pair`), and what crosses a page boundary (`seam`, `state`, `ledger`).
-The last three read the committed TEI and nothing else — there is no
-`boundaries.json`, the files are the record.
+The group's domain is `tei/`, which the generator writes and nothing else does
+(`docs/decisions.md`, "The TEI is a join, and collation is not a pass"): how a
+page is built (`generate`), what it joins and what is still unanswered
+(`blocks`, `rulings`), what gates it (`validate`, `header`), what names the
+elements inside it (`ids`), and what crosses a page boundary (`seam`, `state`,
+`ledger`).
 """
 from __future__ import annotations
 
@@ -14,11 +15,8 @@ from .. import lookup
 from ..context import build_context
 from ..emit import emit_lines
 from ..entities import load as load_entities
-from ..expand import expand_page
 from ..generate import Unready, generate
-from ..generate import diff as gen_diff
 from ..ids import fix_page as fix_ids
-from ..ids import pair_glosses
 from ..layout import stem_for
 from ..parallel import ptrack
 from ..render import mode, progress, report, rule
@@ -40,13 +38,13 @@ from ._common import (
 
 
 def register(cli):
-    g = group(cli, "tei", "the TEI store: the collation pass's input "
-              "contract, the gates on its output, structural ids, and "
-              "the seam state folded out of the committed files",
-              sections=("The collation pass", "Dispatch", "Structure",
-                        "Seam state"), section="The passes")
+    g = group(cli, "tei", "the edition's TEI: built by rule from the stores "
+              "and their rulings, the gates on it, structural ids, and the "
+              "seam state",
+              sections=("The edition", "Structure", "Seam state"),
+              section="The passes")
 
-    p = action(g, "context", run_context, section="The collation pass",
+    p = action(g, "context", run_context, section="The edition",
                help="the whole per-page input contract for the collation "
                "pass, on stdout — seam state, ToC neighbourhood, figure zones and "
                "their captions, OCR line ids, detector flags. Deterministic and "
@@ -57,28 +55,22 @@ def register(cli):
     # stream of them is not consumable by the thing it exists for.
     arg(p, "ref", metavar="PP-NNN")
 
-    p = action(g, "generate", run_generate, section="The collation pass",
-               help="build a first-draft TEI page from gt/zones/ and gt/ocr/ into "
-               "mz/tei/ — paragraph boundaries off the keyed zone labels, the folio "
-               "off the running title, the apparatus dropped, every judgement left "
-               "as a comment naming itself. What the collation pass reviews; it "
-               "authors nothing the stores already hold")
+    p = action(g, "generate", run_generate, section="The edition",
+               help="build the edition's TEI page from gt/zones/, gt/ocr/ and the "
+               "stores' rulings into tei/ — paragraph boundaries off the keyed zone "
+               "labels, the folio off the running title, every ruling joined, and "
+               "every judgement no store answers yet left as a comment naming "
+               "itself. Written where the page built differs from the file on disk")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
-    opt(p, "--force", is_flag=True,
-        help="replace the baseline of a page under review — collated into tei/ "
-             "or claimed in tei/_claims/. Every other page is rebuilt and written "
-             "wherever its bytes moved, flag or no flag. Off by default because a "
-             "baseline a collator has copied is one half of `tei diff`, and moving "
-             "it under the review makes that comparison a lie")
 
-    p = action(g, "blocks", run_blocks, section="The collation pass",
+    p = action(g, "blocks", run_blocks, section="The edition",
                help="the MainZone-Other bands no ruling answers — each with the "
                "first and last line @ID and the `seen` hash a config/blocks.md row "
                "is written against, and its text. The generator's own list: a band "
                "the ToC or a ruling resolved is not on it. Writes nothing")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
 
-    action(g, "rulings", run_rulings, section="The collation pass",
+    action(g, "rulings", run_rulings, section="The edition",
            help="every ruling `tei generate` joins whose anchor no longer "
            "resolves — a hyphen no line-end break reaches, a note line that heads "
            "no markerless note, a form no handle is, an override whose line no "
@@ -88,15 +80,7 @@ def register(cli):
            "override or column ruling, which answer differently rather than ask "
            "again")
 
-    p = action(g, "diff", run_diff, section="The collation pass",
-               help="what review changed — the generated baseline in mz/tei/ "
-               "against the collated page in tei/. `gen_comments` is the count of "
-               "generator questions still unanswered, and `drifted` says the "
-               "baseline moved under the review, which makes every other column "
-               "noise. Measurement: always exit 0")
-    refs_arg(p, all_="every page holding a generated baseline")
-
-    p = action(g, "validate", run_validate, section="The collation pass",
+    p = action(g, "validate", run_validate, section="The edition",
                help="the gate on a page's TEI. Exit 1 on FAIL. Checks "
                "the output contract, that every @facs resolves against a supplied "
                "zone or OCR line, and that every Tier-1 span carries a @resp rank — "
@@ -110,16 +94,6 @@ def register(cli):
              "spans instead of the collation pass's '#llm'; a "
              "remaining '#llm' becomes a worklist line")
     _schema_opt(p)
-
-    p = action(g, "expand", run_expand, section="The collation pass",
-               help="write ratified Tier-1 forms into a collated page. The "
-               "pass names a native term by its handle in tier1_terms rather than "
-               "retyping it, and this fills in the string a human adjudicated at "
-               "the raster — the model chooses which token, never the glyphs. "
-               "Only where gt/ocr/ holds the page. Preview unless --commit")
-    refs_arg(p, all_="every collated page in tei/")
-    opt(p, "--commit", is_flag=True,
-        help="write the ratified forms; without it, report what would change")
 
     p = action(g, "state", run_state, section="Seam state",
                help="one page's seam record — the folio predicted for it, "
@@ -141,15 +115,6 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="write the canonical ids (and neighbours' pointers); "
              "without it, report what would change")
-
-    p = action(g, "pair", run_pair, section="Structure",
-               help="link each <gloss> to its <term> where containment "
-               "decides — one of each in a container. Where it does not (two pairs "
-               "in one item), report and write nothing: choosing would be "
-               "inference. --commit to write")
-    refs_arg(p, all_="every collated page in tei/")
-    opt(p, "--commit", is_flag=True,
-        help="write the gloss->term links; without it, report what would change")
 
     p = action(g, "seam", run_seam, section="Seam state",
                constraints=(require_exactly_one("continues", "fresh"),),
@@ -176,37 +141,6 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="write both files; without it, report what would change")
 
-    p = action(g, "queue", run_queue, section="Dispatch",
-               help="validate a batch of pages, write it to the collation "
-               "claim queue, and print the one prompt every collator of the batch "
-               "gets. That prompt names no page: each agent takes its own ref with "
-               "`tei claim`, because identity of the first turn is what caches and a "
-               "ref written into the prompt costs every sibling the shared context")
-    refs_arg(p)
-    opt(p, "--note", type=str, default=None,
-        help="a sentence appended to every page block in this batch; "
-             "per-page notes want separate queue calls")
-
-    p = action(g, "claim", run_claim, section="Dispatch",
-               help="take the next unclaimed ref off the collation queue "
-               "and print that page's block. Takes no ref, which is the point — the "
-               "page arrives from a tool result rather than from a prompt that would "
-               "then differ between siblings. Exit 1 when the queue is out")
-
-    p = action(g, "reconcile", run_reconcile, section="Dispatch",
-               help="what the batch came back with — each ref collated, "
-               "CLAIMED but with no TEI (an agent took the page and did not return), "
-               "or unclaimed (nobody took it). The two misses have different causes "
-               "and want different answers, so they are not one state")
-    refs_arg(p)
-
-    p = action(g, "reservations", run_reservations, section="Dispatch",
-               help="the open questions a batch left in its pages, pooled "
-               "and classified. Read the rows against each other: one page adrift is "
-               "a page to re-read, all of them leaning the same way is the contract "
-               "or the spec. Measurement — always exit 0")
-    refs_arg(p, all_="every collated page in tei/")
-
     p = action(g, "ledger", run_ledger, section="Seam state",
                help="the seam table across every scan — folio, heading "
                "fold, and whether an element runs across the gap after each page. "
@@ -218,7 +152,7 @@ def register(cli):
         help="refs with no committed TEI — bare, one per line, to "
              "pipe into xargs; a JSON array under --json")
 
-    p = action(g, "header", run_header, section="The collation pass",
+    p = action(g, "header", run_header, section="The edition",
                help="the gate on the corpus teiHeader — that it exists, "
                "and that the provenance ranks it declares are exactly the ones "
                "`tei validate` enforces on every page. Two files hold one fact; "
@@ -296,7 +230,7 @@ def run_generate(a) -> int:
     # **Read once for the run, on `run_validate`'s reasoning and its measurement.**
     # `generate.Stores` carries the six stores that are the same on every page;
     # `build` was reading all six per page, and `entities.load` alone was 68% of
-    # a `--force` sweep. Built for a real batch only: a single ref would pay the
+    # a full sweep. Built for a real batch only: a single ref would pay the
     # same read inside `build` either way, so hoisting it there buys nothing and
     # costs a reader the question of why it is out here.
     shared = stores(a.root) if len(refs) > 1 else None
@@ -304,7 +238,7 @@ def run_generate(a) -> int:
     with progress("generating") as tick:
         for r in ptrack(refs, tick):
             try:
-                rows.append(generate(r, a.root, force=a.force, shared=shared))
+                rows.append(generate(r, a.root, shared=shared))
             except Unready as e:
                 from ..generate import skipped
                 rows.append(skipped(r, str(e)))
@@ -346,17 +280,6 @@ def run_rulings(a) -> int:
     return verdict(a, 0 if r["ok"] else 1,
                    "every ruling that answers differently when dead still applies"
                    if r["ok"] else "a dead ruling answers differently from the one written")
-
-
-def run_diff(a) -> int:
-    """An aggregate, like `zones diff`: refs scope the table rather than multiply
-    it, and every row already carries `ref`."""
-    from ..paths import all_refs
-    refs = page_refs(a) or all_refs(a.root, "mz/tei")
-    with progress("diffing") as tick:
-        rows = [gen_diff(r, a.root) for r in ptrack(refs, tick)]
-    out(a, rows)
-    return 0
 
 
 def run_validate(a) -> int:
@@ -455,14 +378,6 @@ def run_ids(a) -> int:
     return _write_all(a, fix_ids)
 
 
-def run_pair(a) -> int:
-    return _write_all(a, pair_glosses)
-
-
-def run_expand(a) -> int:
-    return _write_all(a, expand_page)
-
-
 def run_seam(a) -> int:
     # Exactly one of `--continues`/`--fresh` is the parser's business and is
     # declared there; by here one of them is set.
@@ -476,116 +391,6 @@ def run_seam(a) -> int:
         rows = [(r, set_seam(r, a.open_gap, a.root, commit=a.commit))
                 for r in ptrack(refs, tick)]
     out_per_ref(a, rows)
-    return 0
-
-
-def run_queue(a) -> int:
-    """Write the batch, print the one prompt, or refuse naming the fix.
-
-    The prompt goes to stdout as plain text rather than through a table: it is prose
-    meant to be handed to an agent whole, and a renderer that wrapped or truncated it
-    would corrupt the one artifact this action exists to produce. Everything
-    operational goes to stderr.
-    """
-    import click
-
-    from ..dispatch import COLLATION, Unready, queue_refs
-    try:
-        rec = queue_refs(page_refs(a), a.root, note=a.note, track=COLLATION)
-    except Unready as e:
-        raise click.ClickException(str(e)) from None
-    if getattr(a, "json", False):
-        out(a, [rec])
-        return 0
-    click.echo(rec["prompt"])
-    if rec["resynced"]:
-        click.echo(
-            f"\nthe collator's transcluded contract was out of date and has been "
-            f"rewritten from {', '.join(rec['resynced'])}. The agent file is "
-            "tracked; commit it.", err=True)
-    click.echo(
-        f"\n{len(rec['queued'])} queued: {', '.join(rec['queued'])}. Send that "
-        "prompt unedited and identical to every collator, staggering the first "
-        "launch about ten seconds. The seam is yours afterwards, not theirs.",
-        err=True)
-    return 0
-
-
-def run_claim(a) -> int:
-    """One ref off the queue, rendered. Exit 1 when there is nothing left.
-
-    Exit 1 rather than an empty success: an agent handed a blank answer at exit 0 has
-    been told nothing, and picking a page for itself is exactly what a silence
-    invites.
-    """
-    import click
-
-    from ..dispatch import COLLATION, claim
-    rec = claim(a.root, COLLATION)
-    if rec is None:
-        click.echo(
-            "nothing left to claim — the queue is empty or every ref on it is "
-            "taken. Stop and say so; do not pick a page yourself.", err=True)
-        return 1
-    if getattr(a, "json", False):
-        out(a, [rec])
-    else:
-        click.echo(rec["page_block"])
-    return 0
-
-
-def run_reconcile(a) -> int:
-    import click
-
-    from ..dispatch import COLLATION, reconcile
-    rows = reconcile(page_refs(a), a.root, COLLATION)
-    out(a, rows, name="refs")
-    missing = [r for r in rows if r["state"] != COLLATION.done]
-    if not missing:
-        return 0
-    # **Three ways to come back short, and they want different answers**, so the
-    # summary names each rather than pooling them under "no TEI" — which stopped
-    # being true the moment `claim` began writing the file. An `unedited` page has a
-    # deliverable and no work in it, and telling its coordinator that nothing was
-    # produced sends them looking for a missing file that is sitting right there.
-    unedited = [r["ref"] for r in missing if r["state"] == COLLATION.unedited]
-    held = [r["ref"] for r in missing
-            if r["state"] == COLLATION.missing]
-    parts = [f"{len(missing)} of {len(rows)} did not come back collated: "
-             f"{', '.join(r['ref'] for r in missing)}."]
-    if unedited:
-        parts.append(
-            f"{len(unedited)} byte-identical to the generated baseline "
-            f"({', '.join(unedited)}) — claimed and never edited, so the collator "
-            "died early or is still on its first turns.")
-    if held:
-        parts.append(
-            f"{len(held)} claimed with no file at all ({', '.join(held)}) — check "
-            "it is not simply still running, then decide whether to re-queue.")
-    if not unedited and not held:
-        parts.append("None is claimed, so the queue outran the collators or they "
-                     "were never sent.")
-    click.echo(" ".join(parts), err=True)
-    return 1
-
-
-def run_reservations(a) -> int:
-    """Pooled, and always exit 0 — measurement never gates."""
-    import click
-
-    from ..reservations import page_reservations, unchecked
-    # `--all` is declared on this action and used to reach here as the empty list
-    # `page_refs` returns for it, so the corpus form pooled nothing and reported
-    # no reservations at all — a sweep that answers "none" is indistinguishable
-    # from a corpus with none. Same fallback as every other action in the group.
-    refs = page_refs(a) or _collated(a.root)
-    with progress("reading reservations") as tick:
-        rows = [row for ref in ptrack(refs, tick)
-                for row in page_reservations(ref, a.root)]
-    out(a, rows, name="reservations")
-    if not getattr(a, "json", False):
-        for line in unchecked(refs, a.root):
-            click.echo(f"\n{line}", err=True)
     return 0
 
 

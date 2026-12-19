@@ -89,11 +89,8 @@
 # zones.json`, are authored (`#llm`) and tracked by the rule above this block.
 /*/review/_zones_queue.txt
 /*/review/_zones_claims/
-# The collation pass's pair, same argument. They live beside `tei/` because that is
-# the store this batch deals out, exactly as the two above live beside `review/`.
-# These two used to be the only holes in an otherwise fully tracked `tei/`; the
-# temporary `/tei/chukchi-*.xml` entry below is a third and much larger one, and
-# unlike these it is meant to be removed.
+# The retired collation pass's pair. Kept ignored so a stray file from an old
+# batch never shows up as authored; nothing writes them now.
 /*/tei/_queue.txt
 /*/tei/_claims/
 
@@ -215,40 +212,14 @@
 # thing that must not happen — `zones blot` painting the training rasters from
 # machine figure claims and the zone segmenter then learning them.
 /*/mz/fig/
-# `mz/tei/` is the fourth, and the odd one: not a model's output but a *rule's*.
-# `harness tei generate` reads `gt/zones/` and `gt/ocr/` — both human-adjudicated —
-# and folds them into a first-draft TEI page, so its content is derived in the
-# strongest sense available here: same inputs, same bytes, no checkpoint and no
-# sampling in between. Regenerating it costs a second.
-#
-# It is ignored anyway, and for the reason that decides all four: **it is nobody's
-# judgement.** What a human ruled is already in the two stores it reads, and what
-# the collator ruled is in `tei/`, which is tracked. A committed copy would be a
-# third place the same facts live, going stale against both.
-#
-# **There is deliberately no view over the tei pair**, as with `fig` and unlike
-# `ocr`/`zones`. A view exists to give one stable name to a page's current best
-# reading; here the two files mean *different things* — `mz/tei/` is what the rules
-# produced and `tei/` is what a reader signed — and `harness tei diff` is the whole
-# point of being able to name them apart. A view would make `tei/…` ambiguous
-# between them, which is the one property this pair must not have.
-#
-# Anchored, like its siblings: a bare `tei/` would swallow the tracked `tei/` at the
-# repo root, and a store silently untracked is the failure this repo has already
-# paid for once.
-/*/mz/tei/
-# **TEMPORARY, and the only entry in this file that is.** The collated pages are
-# out of history while the generator is being fixed: `tei generate` is going to be
-# rewritten repeatedly — figures anchored by default, footnote parsing, consecutive
-# `MainZone-Continued` — and every rewrite invalidates every page downstream of it,
-# so what is in `tei/` right now is a draft against a generator nobody trusts yet.
-# Committing that is committing churn, not judgement.
-#
-# **Delete this entry the moment the generator settles**, and re-add the store. A
-# collated page IS somebody's judgement — the one property that decides every other
-# line in this file — so this is a store that belongs in history and is being kept
-# out of it on purpose, for a stated and expiring reason. The longer this sits the
-# more it looks like a rule.
+# **`tei/`'s pages are the generator's join, and ignored for that reason** — no
+# longer temporarily. `harness tei generate` folds `gt/zones/`, `gt/ocr/` and every
+# ruling store into the edition's page, so the content is derived in the strongest
+# sense available here: same inputs, same bytes, rebuilt on every run. Nothing in a
+# page is anybody's judgement that is not already in a tracked store
+# (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"), and a
+# committed copy would be a second place the same facts live, going stale against
+# them. `tei/corpus-header.xml` is authored and stays tracked.
 #
 # Named by pattern rather than `/tei/*` with a negation for `corpus-header.xml`, for
 # the reason `review/` spells out above: under a negation rule a *new* authored file
@@ -256,6 +227,9 @@
 # the losable-file failure in a different costume. This way a new authored name shows
 # up in `git status` and only the page files are dropped.
 /*/tei/*-[0-9]*-[0-9]*.xml
+# `mz/tei/` held the generated pages while `tei/` held signed ones; it is gone, and
+# stays ignored so an old checkout's copy never shows up as new.
+/*/mz/tei/
 
 # **`edition/page-img/` is tracked and is deliberately absent from this file**, on
 # `edition/fig-img/`'s terms one level up: an editor's own version of a whole leaf is

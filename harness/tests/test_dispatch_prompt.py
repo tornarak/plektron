@@ -34,7 +34,6 @@ from harness.dispatch import (
     build,
     claim,
     claim_one,
-    collate_survey,
     queue_refs,
     reconcile,
     survey,
@@ -197,7 +196,7 @@ def test_both_surveys_ask_the_split_rather_than_the_list(tmp_path):
 
     So the mark is made through the store's own API and never by writing a file
     this test names. That is the whole assertion: whatever file `set_split` lands
-    the ruling in, both surveys follow it.
+    the ruling in, the survey follows it.
 
     **The rename is what makes it discriminate**, and it has happened: the ruling
     now lands in `_blank.lst`, so the old containment check against `_exempt.lst`
@@ -209,12 +208,10 @@ def test_both_surveys_ask_the_split_rather_than_the_list(tmp_path):
     from harness.zones import set_split
     root = make_page(tmp_path, exempt=False)
     assert survey("3-063", root)["exempt"] is False
-    assert collate_survey("3-063", root)["exempt"] is False
 
     set_split("3-063", "blank", root)
     assert not (root / "gt/zones/_exempt.lst").exists()
     assert survey("3-063", root)["exempt"] is True
-    assert collate_survey("3-063", root)["exempt"] is True
     with pytest.raises(Unready, match="not a text page"):
         build("3-063", root)
 

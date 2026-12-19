@@ -42,9 +42,7 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
       <a class="text-title" href="{{ t.url }}">{{ t.work.title }}</a>
       {% if t.work.author or t.work.date %}<span class="text-by">{{ t.work.author }}{%
         if t.work.author and t.work.date %}, {% endif %}{{ t.work.date }}</span>{% endif %}
-      {% set read = t.collated + t.drafts %}
-      <span class="text-state">{% if t.drafts %}{{ read }} page{{ '' if read == 1 else 's' }} transcribed, {{ t.collated }} fully collated{%
-        else %}{{ t.collated }} page{{ '' if t.collated == 1 else 's' }} collated{% endif %}</span>
+      <span class="text-state">{{ t.pages }} page{{ '' if t.pages == 1 else 's' }}</span>
       </div>
     </li>
   {% endfor %}

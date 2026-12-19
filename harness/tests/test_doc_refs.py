@@ -112,6 +112,11 @@ EXPECTED_ABSENT = {
     "ocr/chukchi-PP-NNN.xml",
     "tei/chukchi-PP-NNN.xml",
     "gt/zones/_ink_cache.json",
+    # A retired store, named in the record of why it went: generated drafts sat
+    # here beside pages a collator signed into `tei/`, until no page was
+    # authored (`docs/decisions.md`, "The TEI is a join"). The decision log and
+    # the retired collation contract name it as history.
+    "mz/tei",
     # Placeholders in worked examples, not files.
     "review/PP-NNN/proposal.json",
     "review/PP-NNN/decision.json",

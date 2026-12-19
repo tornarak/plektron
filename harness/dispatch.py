@@ -50,7 +50,6 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from .generate import GENDIR
 from .layout import repo_root, stem_for
 from .lines import ZOOM
 from .marks import HandleTableError, MarksConfigError
@@ -325,150 +324,6 @@ def materials_build(ref: str, root: Path = Path("."), note: str | None = None) -
 
 
 # ---------------------------------------------------------------------------
-# The collation track. Same queue, same claim, a different pass at the other end.
-#
-# **What is not shared is the refusal set, and that is the whole of the design.**
-# Reading refuses a page that already has ground truth because a reader sent at one
-# stops being an independent witness; collation refuses a page that already has TEI
-# for a plainer reason — it would overwrite committed work. The two passes also
-# disagree about the *seam*: reading has no cross-page state at all, and collation
-# has one fact that legitimately crosses, which is why an uncollated predecessor is
-# pointedly NOT a refusal here. It used to be an implicit one, because the pass ran
-# serially and `tei seam` refuses without a predecessor; moving the seam to the
-# coordinator is what lets a batch be dispatched in any order.
-
-COLLATE_DOC = Path(".claude/skills/transcribe-page/dispatch.md")
-COLLATE_QUEUE = Path("tei/_queue.txt")
-COLLATE_CLAIMS = Path("tei/_claims")
-COLLATE_AGENT = Path(".claude/agents/collator.md")
-
-
-def collate_survey(ref: str, root: Path = Path(".")) -> dict:
-    """What the stores hold for a page about to be collated.
-
-    Presence only, like `pipeline.page_state` and for the same reason: this runs over
-    a whole batch before any of it is dispatched, and reading files to decide whether
-    to dispatch is how a queue call comes to cost what a page does.
-    """
-    from .zones import is_exempt
-    ref = norm_ref(ref)
-    stem = stem_for(ref, root)
-    return {
-        "ref": ref,
-        # `survey`'s rule, and for its reason: asked of the split, never of the
-        # list's contents, so a renamed list cannot turn the refusal below off.
-        "exempt": is_exempt(ref, root),
-        # **`gt/` by name, never the view.** This used to read `ocr/` and take
-        # either store, on the reasoning that a machine draft is workable and
-        # ground truth merely better. That was true while collation could run ahead
-        # of the reading loop, and it is what the whole `catmus_draft` tautology
-        # hazard existed to defend against — a draft whose rank the pass could not
-        # see. The pass now reviews a generated page built from adjudicated text, so
-        # the ambiguity has nothing left to protect and the gate deletes it instead.
-        "gt": (root / "gt/ocr" / f"{stem}.xml").exists(),
-        "zones": (root / "gt/zones" / f"{stem}.xml").exists(),
-        # The generated baseline the collator reviews. `queue` builds it for any
-        # page lacking one, so this is a state to repair rather than a refusal.
-        "baseline": (root / GENDIR / f"{stem}.xml").exists(),
-        "tei": (root / "tei" / f"{stem}.xml").exists(),
-    }
-
-
-def collate_build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
-    """The page block for one collation, or `Unready` naming the remedy."""
-    s = collate_survey(ref, root)
-    r = s["ref"]
-    if s["exempt"]:
-        raise Unready(
-            f"{r}: ruled `{_kind(r, root)}` in gt/zones/ — a human looked at this "
-            "leaf and recorded that it is not a text page. There is no prose to "
-            "collate, and the ruling is a statement rather than an absence.")
-    if s["tei"]:
-        raise Unready(
-            f"{r}: tei/{stem_for(r, root)}.xml already exists. Collating it again overwrites "
-            "committed work, and the pass's own self-check — re-read your output "
-            "once against the image — would read the *previous* run's file as though "
-            "it were this one's. Revising a collated page is a decision somebody "
-            "makes, not something a batch does on its way past.")
-    if not s["gt"]:
-        raise Unready(
-            f"{r}: nothing at gt/ocr/{stem_for(r, root)}.xml. **Collation runs after the "
-            "reading loop, not beside it** — the pass reviews a page built from "
-            "adjudicated text, and a machine draft would put a reviewer in front of "
-            "prose at ~91% and an inventory at 0% with nothing on the page saying "
-            f"so. Restore it first: `/rebuild-groundtruth {r}`.")
-    if not s["zones"]:
-        raise Unready(
-            f"{r}: nothing at gt/zones/{stem_for(r, root)}.xml. The paragraph boundaries "
-            "*are* the keyed zone labels, and a prediction is not a human's "
-            f"assertion. Key the page: `uv run harness zones edit {r}`.")
-    text = template(repo_root(), (BEGIN, END), COLLATE_DOC).format(
-        ref=r,
-        note=f" {note.strip()}" if note else "")
-    left = sorted(set(re.findall(r"\{(\w+)\}",
-                                 template(repo_root(), (BEGIN, END), COLLATE_DOC))))
-    return {**s, "page_block": text, "placeholders": " ".join(left)}
-
-
-def collate_prepare(ref: str, root: Path = Path(".")) -> None:
-    """Build the baseline for a page that has none, at queue time.
-
-    Generation is deterministic, reads no model and wants no GPU, so requiring the
-    coordinator to run it as a separate step would only create a way to forget it —
-    and a batch queued without baselines fails one page at a time, in front of
-    agents that cannot fix it. Existing baselines are left exactly as they are:
-    `generate` refuses to replace one without `--force`, which is what protects a
-    review already in progress.
-    """
-    from .generate import Unready as GenUnready
-    from .generate import generate
-    try:
-        generate(ref, root)
-    except GenUnready:
-        # The survey refuses this page in a moment, with the verb that fixes it.
-        # Raising here would report the same fault in the generator's words instead
-        # of the dispatcher's, and one of the two has to be the one that speaks.
-        pass
-
-
-def collate_open(ref: str, root: Path = Path(".")) -> dict:
-    """Put the working copy at `tei/`, so the collator opens a file rather than making one.
-
-    **The copy is the harness's and not the agent's.** A collator's Bash surface is
-    an allowlist with no `cp` in it, deliberately — a copy it could perform is a
-    copy it could perform in the wrong direction, back over the baseline that is the
-    other half of `tei diff`. Doing it here also means the review starts from the
-    generated bytes exactly, which is what makes that diff a record of judgement
-    rather than of transcription.
-
-    Never overwrites: `collate_build` has already refused a page whose `tei/` file
-    exists, so arriving here with one present would mean the two disagreed.
-    """
-    from .generate import gen_path
-    src, dst = gen_path(ref, root), _tei_page(ref, root)
-    if not src.exists() or dst.exists():
-        return {"working_file": ""}
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_bytes(src.read_bytes())
-    return {"working_file": str(dst)}
-
-
-def collate_untouched(ref: str, root: Path = Path(".")) -> bool:
-    """Whether the page is still byte-identical to the baseline `claim` copied.
-
-    The deliverable existing stopped meaning the agent came back the moment `claim`
-    began creating it. Byte equality is the honest test and a cheap one: a collator
-    that read the page and changed nothing is not a case the corpus has — every page
-    arrives with at least a lang-less wrap, an unresolved zone, or a missing
-    `opens:` to clear.
-    """
-    from .generate import gen_path
-    src, dst = gen_path(ref, root), _tei_page(ref, root)
-    return (src.exists() and dst.exists()
-            and src.read_bytes() == dst.read_bytes())
-
-
-# ---------------------------------------------------------------------------
 # The zoning track: an agent reviews the rule's zones (`zones propose`) and writes
 # a verdict, `review/PP-NNN/zones.json`, against them (`harness/zones_review.py`).
 #
@@ -653,18 +508,11 @@ def _proposal(ref: str, root: Path) -> Path:
     return proposal_path(ref, root)
 
 
-def _tei_page(ref: str, root: Path) -> Path:
-    from .seam import tei_path
-    return tei_path(ref, root)
-
-
 READING = Track("reading", DOC, AGENT, QUEUE, CLAIMS, build, _proposal,
                 done="keyed", missing="CLAIMED, no proposal")
-COLLATION = Track("collation", COLLATE_DOC, COLLATE_AGENT, COLLATE_QUEUE,
-                  COLLATE_CLAIMS, collate_build, _tei_page,
-                  done="collated", missing="CLAIMED, no TEI",
-                  on_queue=collate_prepare, on_claim=collate_open,
-                  untouched=collate_untouched)
+# The collation track is retired (`docs/decisions.md`, "The TEI is a join, and
+# collation is not a pass"): a page in `tei/` is regenerated on every run, so a
+# collator's edits to one would not survive it.
 # No hooks: `claim` writes nothing, so the verdict's presence means the agent came
 # back. Whether what it came back with is sound is `zones verdict`'s question.
 ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
@@ -672,7 +520,7 @@ ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
 MATERIALS_READING = Track("materials-reading", MATERIALS_DOC, MATERIALS_AGENT, QUEUE,
                           CLAIMS, materials_build, _proposal,
                           done="keyed", missing="CLAIMED, no proposal")
-TRACKS = {t.name: t for t in (READING, COLLATION, ZONING, MATERIALS_READING)}
+TRACKS = {t.name: t for t in (READING, ZONING, MATERIALS_READING)}
 #: The reading track for each reader a text may name (`layout.READERS`).
 READING_TRACKS = {"groundtruth-reader": READING, "materials-reader": MATERIALS_READING}
 

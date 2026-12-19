@@ -33,9 +33,9 @@ human ratified against the artifact (transcluded from its store), `#mz`
 mechanical rule output. The last two assert nothing on their own —
 **re-derived from their store on every run**, so they fail rather than go stale,
 which is the whole of what admits a rank no human wrote directly.
-The ranks are declared once, in the corpus teiHeader, never in a page file. The
-collation pass may emit `#llm` and nothing else; `harness tei validate` errors on a
-higher claim and on a missing `@resp` equally, because an unmarked span is
+The ranks are declared once, in the corpus teiHeader, never in a page file. A
+model's ruling enters a store at `proposed` and renders `#llm`, and nothing else;
+`harness tei validate` errors on a higher claim and on a missing `@resp` equally, because an unmarked span is
 indistinguishable from a ratified one to anything that does not check.
 
 **An `mz/` file names what produced it, machine-readably** — one writer,
@@ -112,14 +112,14 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             every page exemption beside them. Tracked. Caller invariants in
             `harness/README.md`.
     mz/     not-yet-human: zones/, ocr/ and fig/ as the models emitted them,
-            tei/ as the rules built it, and page-img/ as a leaf is *served*: two
+            and page-img/ as a leaf is *served*: two
             layers built from the tracked master. Derived; ignored. **No view over
             any pair**: every read names `gt/` or `mz/`, and the `ocr/` and
             `zones/` symlink views that once blended them are gone.
-    tei/    the collated pages, plus corpus-header.xml — the corpus teiHeader,
-            a fragment gated by `harness tei header`. The header is tracked; the
-            pages are **temporarily ignored** while the generator is rewritten,
-            for the reason and the expiry in .gitignore.
+    tei/    the edition's pages: `tei generate`'s join of gt/ and every ruling
+            store, rebuilt on every run. **Nobody edits one**; derived, ignored.
+            Plus corpus-header.xml — the corpus teiHeader, tracked, a fragment
+            gated by `harness tei header`.
     edition/  what is served to a reader, and nothing else — a **layer**, not a
             rank: `#ed` lives in `@resp` and also covers rulings no reader sees.
             Tracked; no rule writes here but the two tools below. `docs/edition.md`.
@@ -164,7 +164,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
 Counts deliberately absent — they go stale in a file nothing regenerates.
 **`harness corpus state` answers**, across every store at once as no store's own
 verb can; `--stage`/`--refs`/`--limit` make it a worklist, and a page is ready to
-collate when it puts one at `ocr-gt`.
+generate when it puts one at `ocr-gt`.
 
 ## Page segmentation, second attempt
 
@@ -216,8 +216,8 @@ every byte of this file on every page.
 |---|---|
 | `CLAUDE.md` | project invariants, the store layout, and this table |
 | `keying_spec.md` | the character inventory. Binds both passes and the human keying track |
-| `.claude/agents/collator.md` | the TEI review contract, whole — a collator's system prompt, spec transcluded |
-| `.claude/skills/transcribe-page/` | dispatching a batch of collators, and the seam afterwards |
+| `.claude/agents/collator.md` | the TEI encoding rules — the retired collation contract, to be rewritten as the structure-patch contract |
+| `.claude/skills/transcribe-page/` | the retired collation dispatch; the seam's coordinator steps, until the seam has a store |
 | `.claude/agents/groundtruth-reader.md` | the raster→ALTO reading contract, whole — a reader's system prompt, spec transcluded |
 | `.claude/skills/rebuild-groundtruth/` | dispatching and adjudicating a batch of readers |
 | `.claude/skills/read-captions/` | the figure-caption re-read, whole — contact sheets, and the blindness the comparison needs |
@@ -248,38 +248,35 @@ every byte of this file on every page.
 | `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Not a Bogoras corpus track; nothing it produces enters `gt/` or `tei/` |
 | `.claude/skills/read-b1937-page/` | the Bogoraz 1937 dictionary pass, dispatch and checking; its contract is the `b1937-reader` agent. Same exclusion |
 
-Two passes: the ground-truth loop (raster → ALTO, `gt/ocr/`) and collation
-(generated TEI → `tei/`). Both dispatch one agent per page off a queue, contract in
-the agent body. Ground truth ends the first and is a **precondition** of the second.
+One pass reads pages: the ground-truth loop (raster → ALTO, `gt/ocr/`), one agent
+per page off a queue, contract in the agent body. **Collation is retired**
+(`docs/decisions.md`, "The TEI is a join, and collation is not a pass"): every
+judgement a page needs lives once in a store keyed by what it judges, and the
+generator joins them. What no kind name carries — a table, verse — waits on
+structure patches (`docs/open-questions.md`).
 
-What crosses a page boundary crosses through the **committed TEI**, folded by
-`harness tei ledger`. The seam is the coordinator's, after the batch: a page
+What crosses a page boundary is folded by `harness tei ledger` out of `tei/`. A page
 carries `<!-- opens: … -->`, the first line's indent as `zones opens` measured it
-off the raster, beside the keyed label's `zone-opens:`.
+off the raster, beside the keyed label's `zone-opens:`; the seam's verdict
+(`@part`) waits on a store of its own.
 
 # Current pipeline
 
 `zones predict` → editor → `gt/zones/`; `ocr predict` → `/rebuild-groundtruth` →
 `gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
-never stored in the ALTO) → **`tei generate` → `mz/tei/`** (by rule: the keyed
-zone labels are the paragraph boundaries) → collation (an LLM reviews that page
-against the scan, gated by `tei validate`) → `tei/` → `harness edition serve`,
-the reading view. Stage by stage, with the reasoning: `docs/pipeline.md`.
+never stored in the ALTO) → **`tei generate` → `tei/`** (by rule: the keyed
+zone labels are the paragraph boundaries, every ruling store joined, gated by `tei
+validate`) → `harness edition serve`, the reading view. Stage by stage, with the
+reasoning: `docs/pipeline.md`; what each judgement moved to, its §4.
 
-**The reading view renders `mz/tei/` too, under `--drafts`**, so the edition reads
-from ground truth alone and collation is enrichment over a readable text rather than
-the gate in front of one. It has contracted as each rung above took work off it, and
-the corpus is being read end to end *before* it runs; what now stands between the
-store and a usable edition is the encyclopedic work, not this stage.
-`docs/pipeline.md` §4 carries what moved and why.
+# Rulings
 
-# Collation
-
-**A model never authors structure a store already holds.** It judges what no rule
-can — a heading from a table, where a note anchors, what language a form is — and
-`tei diff` is its edits against the baseline. Rules are
-`.claude/agents/collator.md`'s, dispatch is `/transcribe-page`; here, the detector
-formula and the measurements that shaped the tools.
+**A model never authors structure a store already holds.** It proposes what no
+rule can decide — what language a form is, what a `MainZone-Other` band is — as a
+row in that judgement's store, at `proposed`; a human ratifies by changing the
+word, and `tei rulings` says which rows no longer reach anything. The stores are
+`harness/rulings.py`'s; here, the detector formula and the measurements that
+shaped the tools.
 
 **Transcription Detection** (speculative, mechanical, no judgement): inventory-glyph
 match ∪ word-medial `[AEIL]` ∪ dot-above-g ∪ apostrophe-adjacency ∪ **English-lexicon
@@ -296,5 +293,6 @@ new line, not reading one already open, so **review is line-based**.
 **Entities**, the **lexicon**, and the reading view are `docs/edition.md`'s.
 
 **Assembly is still unsettled**; the corpus teiHeader is not, and is
-`tei/corpus-header.xml`. Every encoding rule is the collator's in full.
+`tei/corpus-header.xml`. The encoding rules are `.claude/agents/collator.md`'s
+until its rewrite as the structure-patch contract.
 

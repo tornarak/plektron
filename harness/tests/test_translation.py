@@ -34,7 +34,7 @@ PAGE = nfd(f"""<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>
 
 def text(tmp_path: Path, page: str = PAGE) -> Path:
     """A text with one generated page, and the reader's native list for it."""
-    p = tmp_path / "mz" / "tei" / "chukchi-1-061.xml"
+    p = tmp_path / "tei" / "chukchi-1-061.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(page, encoding="utf-8")
     r = tmp_path / "review" / "1-061"

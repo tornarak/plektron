@@ -62,7 +62,7 @@ def test_the_stage_is_the_furthest_rung_reached(tmp_path):
     touch(tmp_path, "gt/ocr/chukchi-1-151.xml")
     assert page_state("1-151", tmp_path)["stage"] == "ocr-gt"
     touch(tmp_path, "tei/chukchi-1-151.xml")
-    assert page_state("1-151", tmp_path)["stage"] == "collated"
+    assert page_state("1-151", tmp_path)["stage"] == "generated"
 
 
 def test_a_full_run_skips_nothing(tmp_path):
@@ -70,26 +70,10 @@ def test_a_full_run_skips_nothing(tmp_path):
     for rel in ("mz/zones/chukchi-1-151.xml", "gt/zones/chukchi-1-151.xml",
                 "mz/ocr/chukchi-1-151.xml", "review/1-151/proposal.json",
                 "review/1-151/decision.json", "gt/ocr/chukchi-1-151.xml",
-                "mz/tei/chukchi-1-151.xml", "tei/chukchi-1-151.xml"):
+                "tei/chukchi-1-151.xml"):
         touch(tmp_path, rel)
     assert page_state("1-151", tmp_path)["skipped"] == ""
 
-
-def test_a_page_collated_before_the_generator_says_so(tmp_path):
-    """`1-021` and `1-022`, reduced: authored by a collator from a plaintext draft
-    before `tei generate` existed, so they hold `tei/` with no `mz/tei/` behind
-    them. That is a retired route like `2-030`'s and the ladder reports it the same
-    way — the summary alone reads `collated` and says nothing about which pass
-    produced it."""
-    scanned(tmp_path, "1-021")
-    for rel in ("mz/zones/chukchi-1-021.xml", "gt/zones/chukchi-1-021.xml",
-                "mz/ocr/chukchi-1-021.xml", "review/1-021/proposal.json",
-                "review/1-021/decision.json", "gt/ocr/chukchi-1-021.xml",
-                "tei/chukchi-1-021.xml"):
-        touch(tmp_path, rel)
-    row = page_state("1-021", tmp_path)
-    assert row["stage"] == "collated"
-    assert row["skipped"] == "generated"
 
 
 # ------------------------------------------------- the rungs that were missed
@@ -229,7 +213,7 @@ def test_the_context_no_longer_carries_the_page_state(tmp_path):
 
     ctx = build_context("1-151", tmp_path)
     assert "page_state" not in ctx and "catmus_draft" not in ctx
-    assert ctx["generated"].endswith("mz/tei/chukchi-1-151.xml")
+    assert ctx["generated"].endswith("tei/chukchi-1-151.xml")
     # `page_state` itself is untouched and still answers for `corpus state`; what
     # changed is only that the collation payload stops carrying a copy of it.
     assert page_state("1-151", tmp_path)["ocr"] == "gt"

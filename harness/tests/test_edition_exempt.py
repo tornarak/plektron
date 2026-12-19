@@ -74,8 +74,7 @@ def _app(root, drafts: bool = False):
     from starlette.testclient import TestClient
 
     from harness.web import Sessions, create_app
-    return TestClient(create_app(root, Sessions(root=root), editor="edition",
-                                 drafts=drafts))
+    return TestClient(create_app(root, Sessions(root=root), editor="edition"))
 
 
 # -- the two shapes -----------------------------------------------------------
@@ -202,7 +201,7 @@ def test_prev_next_crosses_an_exempt_page(tmp_path):
     assert "/edition/page/1-051" in on_plate
 
 
-def test_a_page_nobody_ruled_on_still_says_it_is_not_collated(tmp_path):
+def test_a_page_nobody_ruled_on_still_says_it_has_no_page_yet(tmp_path):
     """Exemption is a judgement; not-yet-transcribed is an absence. A page that
     is merely untranscribed must not be dressed up as a decision."""
     _exempt_lst(tmp_path)
@@ -211,7 +210,7 @@ def test_a_page_nobody_ruled_on_still_says_it_is_not_collated(tmp_path):
 
     r = _app(tmp_path).get("/edition/page/2-100")
     assert r.status_code == 404
-    assert "not been collated" in r.text
+    assert "no page in the edition yet" in r.text
 
 
 # -- succession ---------------------------------------------------------------

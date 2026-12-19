@@ -48,7 +48,7 @@ def _pages(a) -> list[str]:
     refs = page_refs(a)
     if refs:
         return refs
-    return sorted(set(all_refs(a.root, "tei")) | set(all_refs(a.root, "mz/tei")))
+    return sorted(all_refs(a.root, "tei"))
 
 
 def _checked(a, refs: list[str], what: str) -> list[dict]:
@@ -60,7 +60,7 @@ def run_units(a) -> int:
     from ..web.stores import in_reading_order
 
     refs = _pages(a)
-    order = in_reading_order(a.root, drafts=True)
+    order = in_reading_order(a.root)
     rows = []
     with progress("reading") as tick:
         for ref in ptrack(refs, tick):

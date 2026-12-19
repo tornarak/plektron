@@ -25,14 +25,13 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `gt/fig/` | 252 figure ALTOs, geometry only, **no `TextLine` at all** | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) |
 | `gt/zones/` | the **current** segmentation: seven types, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json gt/zones/_columns.json` | `zones edit` |
 | `mz/zones/` | what the trained segmenter emitted: raw kraken ALTO, free polygons, kraken's ids. Derived, ignored | `zones predict` |
-| `tei/` | the collation output, and the system of record for seam state — including `corpus-header.xml`, which is a fragment, not a page | the collation pass, `tei seam --commit` |
-| `mz/tei/` | the generated first-draft page, by rule from `gt/zones/` + `gt/ocr/`. Derived, ignored; **no view over the tei pair**, since naming the two apart is the point | `tei generate` |
+| `tei/` | the edition's pages, by rule from `gt/zones/` + `gt/ocr/` + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
 | `edition/` | the book's apparatus, amended and so no part of `gt/`: `edition/toc.json` `edition/loi.json` `edition/authorities.json` `edition/alphabet.json` `edition/runs.json` `edition/figure_numbers.json` `edition/chapter_images.json`, and for a text of recorded folklore `edition/informants.json` | by hand |
 | `config/` | what a pass is tuned by — `config/zones.json` `config/lines.json` (the workspace's, `layout.shared`) `config/marks.json`, validated at load — and the editor's rulings over one, `config/marks_exempt.json` `config/lexicon_extra.txt`, which are `#ed` rank and no part of the edition | by hand |
 | `data/` | nothing authored: `data/pdf_images.json` and `data/_migrated.json` are machine receipts, `data/tei_all.rng` the vendored TEI schema | `scans extract --commit`, and not by hand |
 | `edition/page-img/` | an editor's own version of a whole leaf, `edition/fig-img/`'s doctrine one level up. Resolved by `edition_ui.leaf_source`, **reading view only and ruled leaves only** (any `LEAF_KINDS` member, not `map` alone). **Derived but tracked**, `edition/geo/`'s split: `1-361`'s master is ChaiNNer work no script here rebuilds | by hand |
-| `mz/page-img/` | what a leaf is *delivered* as — an anti-aliased linework PNG over a colour JPEG at a third scale, Mixed Raster Content. Derived and gitignored, `mz/tei/`'s disposition; `edition_ui.leaf_layers` returns both or neither | `tools/build_leaf_layers.py` |
+| `mz/page-img/` | what a leaf is *delivered* as — an anti-aliased linework PNG over a colour JPEG at a third scale, Mixed Raster Content. Derived and gitignored, `tei/`'s pages' disposition; `edition_ui.leaf_layers` returns both or neither | `tools/build_leaf_layers.py` |
 | `edition/geo/` | the compiled shape store the atlas draws: watersheds, language areas, coastline, `+ index.json SOURCES.md`. **Derived but tracked** — its sources are outside the repository, so a clone cannot rebuild it | `tools/build_geo.py --commit` |
 | `data/pdf_images.json` | the source PDFs' own embedded-image geometry: each page's master, the photographs on it, the shift from the legacy render space, and `_sources`, which digests the PDFs themselves. **Derived but tracked**, `edition/geo/`'s split and for its reason. The one witness to a figure's place that no person and no model produced | `scans extract --all --commit` |
 | `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `ocr review`, `ocr crops`, `ocr zoom` |
@@ -352,7 +351,7 @@ excluded by the other, invisibly from both sides. It also refuses a token that
 does not survive `join_broken_words` whole — a handle is what `tei expand` stamps
 `#gt`, and the rejoined form is a string no line holds.
 
-**`generate.py`** — the first-draft TEI page, by rule, into `mz/tei/`. Reads
+**`generate.py`** — the edition's TEI page, by rule, into `tei/`. Reads
 `gt/zones/` for the paragraph boundaries (`MainZone-P` opens one,
 `MainZone-Continued` does not) and `gt/ocr/` for the text. A `Continued` band joins
 the paragraph above it rather than opening one. **The keyed bands are the
@@ -494,8 +493,8 @@ path carries the entity it belongs to (`owned`), because nothing about a path
 recovers it — and that is what a hover highlights on. Tested under bun.
 
 **`edition_ui.py`** — the reading view's domain layer; its routes are
-`harness/web/edition.py`. Two columns, a stack of entity/lexicon/scan cards under one map pane, the encyclopedia as a tree over the class, and its audit queue. A footnote marker is not a card — it keeps its href and jumps to the note at the foot, which is already on the page. A map is not a card either: there is only ever one *here*, so it is the pane, and clicking a place moves it. A hover *is* a card, fetched early and floated pointer-inert, which is why it never competes with the stack. Serves committed
-`tei/` only, or `mz/tei/` too under `edition serve --drafts`, every draft marked.
+`harness/web/edition.py`. Two columns, a stack of entity/lexicon/scan cards under one map pane, the encyclopedia as a tree over the class, and its audit queue. A footnote marker is not a card — it keeps its href and jumps to the note at the foot, which is already on the page. A map is not a card either: there is only ever one *here*, so it is the pane, and clicking a place moves it. A hover *is* a card, fetched early and floated pointer-inert, which is why it never competes with the stack. Serves every page in
+`tei/`; what is unsettled inside a page is marked span by span, on `@resp`.
 Writes `edition/entities/` on a click without `--commit`, as the other editors
 write their stores, and **rolls a write back if `entity check` fails on the
 result** — every `@ref` in the corpus resolves against that store.
@@ -1132,9 +1131,9 @@ its value — `zoned-mz` first counted against every exempt page, 83 plates
 drowning the one page that really had no prediction behind it. It reads
 **path presence only**, never a file's contents, which is what makes it ~0.4 s
 over 832 pages and also what it cannot answer — whether a page's zoning is any
-*good* is `zones check`'s question and costs a raster. It gained a `generated`
-rung when collation became gated on one — a page with ground truth and no `mz/tei/`
-is genuinely not ready, and the ladder names which step is missing. It no longer
+*good* is `zones check`'s question and costs a raster. Its top rung is
+`generated`, a page in `tei/`; a page with ground truth and none is a to-do, and
+the ladder names which step is missing. It no longer
 feeds `context.build_context`: with the gate in place that payload could only ever
 have carried one value.
 **`proposal_check.py`** — a proposal's `resolved` field against its `text`, plus the

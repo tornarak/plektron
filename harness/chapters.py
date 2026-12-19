@@ -402,5 +402,4 @@ def watched(root: Path = Path(".")) -> list[Path]:
     every page the edition could render."""
     root = Path(root)
     return ([root / "edition" / "toc.json"]
-            + sorted(page_files(root / "tei", ".xml", root))
-            + sorted(page_files(root / "mz" / "tei", ".xml", root)))
+            + sorted(page_files(root / "tei", ".xml", root)))

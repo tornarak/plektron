@@ -69,11 +69,8 @@ def _tei_files(root: Path) -> list[Path]:
 
 @listing
 def _readable_files(root: Path) -> list[Path]:
-    """Both stores, because `readable` changes when either does — a page collated
-    since the last look moves from one to the other without changing the union's
-    length, so keying on `tei/` alone would serve a stale rank."""
-    return _tei_files(root) + sorted(
-        page_files(Path(root) / "mz" / "tei", ".xml", root))
+    """`tei/`'s pages: one store now, so `readable` is `collated`'s set."""
+    return _tei_files(root)
 
 
 @listing
@@ -261,7 +258,7 @@ def _readable(root: str, _key: bytes) -> list[str]:
 
 
 def readable(root: Path) -> list[str]:
-    """`collated` plus the generated drafts. The draft server's page list."""
+    """`collated`'s set (`tei_html.readable`): one store, so one page list."""
     return _readable(str(root), stamp(_readable_files(root)))
 
 
@@ -371,9 +368,9 @@ def folio_index(root: Path) -> dict:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _served_folios(root: str, drafts: bool, _key: bytes) -> dict:
+def _served_folios(root: str, _key: bytes) -> dict:
     r = Path(root)
-    shown = set(readable(r) if drafts else collated(r)) | set(exempt(r))
+    shown = set(collated(r)) | set(exempt(r))
     among = runs(r)
 
     def served(ref: str) -> bool:
@@ -383,16 +380,16 @@ def _served_folios(root: str, drafts: bool, _key: bytes) -> dict:
             if (kept := [w for w in ws if served(w["ref"])])}
 
 
-def served_folios(root: Path, drafts: bool) -> dict:
+def served_folios(root: Path) -> dict:
     """`folio_index` less every witness on a leaf this view would refuse.
 
     **A run serves every leaf it holds**, a draft one as a gap that says why, so
-    only a leaf outside every run can dead-end: without `--drafts` its page 404s
-    unless it is collated or ruled exempt. A folio witnessed only there is a
+    only a leaf outside every run can dead-end: its page 404s unless it is
+    generated or ruled exempt. A folio witnessed only there is a
     link to a refusal — and, in a build, a page the crawl must refuse — so the
     view links and resolves folios through this and never through the index.
     """
-    return _served_folios(str(root), drafts, stamp(
+    return _served_folios(str(root), stamp(
         _readable_files(root) + _gt_ocr_files(root) + _runs_files(root)
         + _split_files(root)))
 
@@ -595,17 +592,17 @@ def printed_numbers(root: Path) -> tuple[frozenset, frozenset]:
                             stamp([Path(root) / src] if src else []))
 
 
-def text_leaves(root: Path, drafts: bool) -> list[str]:
+def text_leaves(root: Path) -> list[str]:
     """Every leaf of text this sitting can show, one per scan, in scan order.
 
     **What a sweep over the text walks**: search, an entity's mentions, a census.
     `in_reading_order` is the wrong list for any of those, since it keeps only the
     first leaf of a run and so skips the inside of every chapter.
     """
-    return readable(root) if drafts else collated(root)
+    return collated(root)
 
 
-def in_reading_order(root: Path, drafts: bool) -> list[str]:
+def in_reading_order(root: Path) -> list[str]:
     """The listing prev/next walks, in scan order — prose and plates alike.
 
     **Not a list of pages**: a run is one entry here, however many leaves it holds.
@@ -624,7 +621,7 @@ def in_reading_order(root: Path, drafts: bool) -> list[str]:
     arithmetic every caller does on it; what changes is that one member of the
     list can now stand for several scans, and `run_for` is how a caller asks.
     """
-    refs = set(tei_html._sorted_refs([*text_leaves(root, drafts), *exempt(root)]))
+    refs = set(tei_html._sorted_refs([*text_leaves(root), *exempt(root)]))
     every = runs(root)
     # A run's head stands for it whenever *any* of its leaves can be shown: a
     # chapter whose opening leaf is uncollated is still a chapter with collated
@@ -725,8 +722,8 @@ def occurrences(root: Path) -> dict:
     below documents, arrived at the same way.
 
     Widest corpus here and **narrowed per request** at the route, because the
-    reading view serves collated pages only unless `--drafts` says otherwise and
-    a mentions row pointing at a page it would 404 is worse than no row. Keying
+    reading view serves only the pages that exist, and a mentions row pointing
+    at a page it would 404 is worse than no row. Keying
     the cache on the mode instead would double it to answer a question a filter
     answers.
 

@@ -402,7 +402,10 @@ def witnessed(path: str | Path) -> bool:
 #: four of these stores are a shape and not a directory — `review/1-048/crops/`
 #: is one of 718 — and a row per ref would bury the count this exists to show.
 MZ_STORES = (("mz/zones", "mz/zones/*.xml"), ("mz/ocr", "mz/ocr/*.xml"),
-             ("mz/fig", "mz/fig/*.xml"), ("mz/tei", "mz/tei/*.xml"),
+             ("mz/fig", "mz/fig/*.xml"),
+             # The edition itself: a rule's join, rebuilt on every run, so it
+             # names its producer like any derived store (`generate._producer`).
+             ("tei", "tei/*-[0-9]*-[0-9]*.xml"),
              # **`scans/` is `#mz` and belongs in the count.** It is not under
              # `mz/` because it predates that split and every path in the repo
              # names it, but it is a rule's output like the rest: cut from the

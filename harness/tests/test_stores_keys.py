@@ -174,48 +174,6 @@ def test_collated_is_keyed_on_the_tei_store(tmp_path, monkeypatch):
           lambda: tei(tmp_path, "1-022", "<p>three</p>")))
 
 
-def test_readable_is_keyed_on_both_stores(tmp_path, monkeypatch):
-    """The union, not `tei/` alone — `_readable_files`' own comment."""
-    def files():
-        return (sorted((tmp_path / "tei").glob("chukchi-*.xml"))
-                + sorted((tmp_path / "mz" / "tei").glob("chukchi-*.xml")))
-
-    monkeypatch.setattr("harness.tei_html.readable", Probe(files, lambda d: [d]))
-    tei(tmp_path, "1-021", "<p>one</p>")
-
-    pins(lambda: stores.readable(tmp_path),
-         ("an edit under tei/", lambda: tei(tmp_path, "1-021", "<p>two</p>")),
-         ("a new draft under mz/tei/",
-          lambda: tei(tmp_path, "1-022", "<p>d</p>", "mz/tei")),
-         ("an edit under mz/tei/",
-          lambda: tei(tmp_path, "1-022", "<p>e</p>", "mz/tei")))
-
-
-def test_a_page_promoted_out_of_the_drafts_is_seen(tmp_path, monkeypatch):
-    """The stale-rank bug `_readable_files` records, pinned by nothing until now.
-
-    A page collated since the last look leaves `mz/tei/` and arrives in `tei/`.
-    The union's length does not move and neither does `tei/`'s glob if the key
-    were taken over `tei/` alone at the wrong moment — so the mutation here is
-    the promotion itself, one file deleted and one written, and what must change
-    is the rank the reading view shows for that page.
-    """
-    def files():
-        return (sorted((tmp_path / "tei").glob("chukchi-*.xml"))
-                + sorted((tmp_path / "mz" / "tei").glob("chukchi-*.xml")))
-
-    monkeypatch.setattr("harness.tei_html.readable", Probe(files, lambda d: [d]))
-    tei(tmp_path, "1-021", "<p>one</p>")
-    tei(tmp_path, "1-022", "<p>draft</p>", "mz/tei")
-    before = stores.readable(tmp_path)
-
-    def promote():
-        (tmp_path / "mz" / "tei" / "chukchi-1-022.xml").unlink()
-        tei(tmp_path, "1-022", "<p>draft</p>")
-
-    promote()
-    assert len(files()) == 2, "the promotion changed the union's length"
-    assert stores.readable(tmp_path) != before, "the drafts store is not in the key"
 
 
 # --------------------------------------------------------------- leaf rulings
@@ -534,8 +492,7 @@ def test_occurrences_is_keyed_on_the_pages_and_on_the_alias_table(
     the one a key over the corpus alone would miss: a name added to an entity
     makes pages match that matched nothing, with no page having changed."""
     def pages():
-        return (sorted((tmp_path / "tei").glob("chukchi-*.xml"))
-                + sorted((tmp_path / "mz" / "tei").glob("chukchi-*.xml")))
+        return sorted((tmp_path / "tei").glob("chukchi-*.xml"))
 
     def files():
         return pages() + sorted((tmp_path / "edition" / "entities").glob("*/*.md"))
@@ -549,9 +506,7 @@ def test_occurrences_is_keyed_on_the_pages_and_on_the_alias_table(
     tei(tmp_path, "1-021", "<p>Markova</p>")
 
     pins(lambda: stores.occurrences(tmp_path),
-         ("a newly collated page", lambda: tei(tmp_path, "1-022", "<p>x</p>")),
-         ("a generated draft",
-          lambda: tei(tmp_path, "1-023", "<p>y</p>", "mz/tei")),
+         ("a newly generated page", lambda: tei(tmp_path, "1-022", "<p>x</p>")),
          ("an alias added to an entity",
           lambda: entry(tmp_path, "place:markova",
                         aliases=[("Markova", True), ("Markovo", True)])),
@@ -597,10 +552,10 @@ def test_render_is_keyed_on_the_page_and_on_the_toc(tmp_path, monkeypatch):
 
 
 def test_a_missing_page_is_not_cached(tmp_path, monkeypatch):
-    """Absence is the ordinary state of a derived tree here, and `mz/tei/` is
-    one — caching the absence would outlive the `tei generate` that fixes it."""
+    """Absence is the ordinary state of a derived tree here, and `tei/` is one —
+    caching the absence would outlive the `tei generate` that fixes it."""
     write(tmp_path / "edition" / "toc.json", json.dumps([]))
-    p = tmp_path / "mz" / "tei" / "chukchi-1-021.xml"
+    p = tmp_path / "tei" / "chukchi-1-021.xml"
     probe = Probe(lambda: [p])
     monkeypatch.setattr("harness.tei_html.render", probe)
 

@@ -100,8 +100,7 @@ def handoff(editor: str, session: dict, open_at: str = "",
 
 def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
           banner: list[str] | None = None, open_browser: bool = True,
-          open_at: str = "", ports: dict[str, int] | None = None,
-          drafts: bool = False) -> None:
+          open_at: str = "", ports: dict[str, int] | None = None) -> None:
     """Bind every registered editor's port and serve them all from one process.
 
     **`banner` is printed line-buffered**, and that is not cosmetic: these are
@@ -112,7 +111,7 @@ def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
     these never exit on their own.
     """
     sessions = sessions or Sessions(root=Path(root))
-    app = create_app(root, sessions, editor=editor, drafts=drafts)
+    app = create_app(root, sessions, editor=editor)
 
     # The registered editors' ports, which is all four now that every editor is
     # here. Derived from the registry rather than written as a literal, so a port

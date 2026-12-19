@@ -36,10 +36,8 @@ def register(cli):
               section="Whole-corpus")
 
     p = action(g, "serve", run_serve, pageable=False,
-               help="open the reading view in a browser. Shows committed `tei/` "
-               "only unless `--drafts` says otherwise — a generated baseline is "
-               "a draft nobody has read, and an end-user preview is the last "
-               "place it belongs. Ratifying an "
+               help="open the reading view in a browser: every page `tei "
+               "generate` has built into tei/. Ratifying an "
                "entry here writes `edition/entities/` without `--commit`, as the other "
                "editors write their stores: the click is the human act, the "
                "store is tracked, and git is the witness. Every write is "
@@ -50,11 +48,6 @@ def register(cli):
     opt(p, "--no-open", is_flag=True,
         help="do not open a browser; print the URL and wait. For a headless "
              "run, and for the tests")
-    opt(p, "--drafts", is_flag=True,
-        help="also show `mz/tei/` — the pages `tei generate` built and nobody "
-             "has read. Every one is marked as a draft, in the listing, on the "
-             "page and in search results. Read-only: this is a window onto the "
-             "generator's output while it is being fixed, not a way to collate")
 
 
     p = action(g, "build", run_build,
@@ -72,9 +65,6 @@ def register(cli):
     opt(p, "--base", metavar="PATH",
         help="the path the site will be served under, which every link "
              "names [/workspace/text, from the folders]")
-    opt(p, "--drafts", is_flag=True,
-        help="also publish `mz/tei/`, marked as drafts as `edition serve "
-             "--drafts` marks them")
     add_jobs(p, processes=True, help=JOBS_HELP_CRAWL)
 
     p = action(g, "runs", run_runs, pageable=False,
@@ -138,7 +128,7 @@ def run_build(a) -> int:
     from ..web.build import build
 
     with progress("building") as tick:
-        site = build(a.root, Path(a.out), base=a.base or site_base(a.root), drafts=a.drafts,
+        site = build(a.root, Path(a.out), base=a.base or site_base(a.root),
                      jobs=a.jobs, tick=tick)
     sections: dict[str, int] = {}
     for rel in site.files.values():
@@ -164,7 +154,7 @@ def run_figrefs(a) -> int:
     from ..web import stores
     from ..web.edition import figref_census
 
-    refs = page_refs(a) or stores.text_leaves(a.root, True)
+    refs = page_refs(a) or stores.text_leaves(a.root)
     with progress("censusing") as tick:
         rep = figref_census(a.root, refs, tick=tick)
     rows = rep["rows"]
@@ -240,14 +230,7 @@ def run_serve(a) -> int:
             webbrowser.open(joined)
         return 0
 
-    n_collated = len(tei_html.collated(a.root))
-    counts = f"  {n_collated} page(s) collated"
-    if a.drafts:
-        # Named separately rather than summed: the banner is the one place the
-        # operator learns what this sitting is showing, and one total would hide
-        # that almost all of it is unread.
-        counts += (f", {len(tei_html.readable(a.root)) - n_collated} machine "
-                   f"draft(s) shown (--drafts)")
+    counts = f"  {len(tei_html.collated(a.root))} page(s)"
     banner = [f"edition: {web.url_for('edition', port=a.port)}",
               f"{counts}, {len(load(a.root))} entities",
               # Probed once at startup, so a host without espeak-ng says so here
@@ -255,6 +238,6 @@ def run_serve(a) -> int:
               f"  speech: {speech.probe()}",
               "  ctrl-c to stop"]
     web.serve("edition", a.root, Sessions(root=a.root), banner=banner,
-              open_browser=not a.no_open, drafts=a.drafts,
+              open_browser=not a.no_open,
               ports={"edition": a.port} if a.port else None)
     return 0

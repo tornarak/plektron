@@ -225,16 +225,20 @@ def _page(root, ref, body):
     return p
 
 
-def test_both_ways_of_ratifying_leave_the_corpus_in_one_state(tmp_path):
+def test_both_ways_of_ratifying_regenerate_the_same_pages(tmp_path, monkeypatch):
     """There are two: `harness entity ratify` and the click in the reading view.
-    They were already two code paths for the status flip alone, so adding the
-    page pass to one of them would have made the browser and the terminal
-    disagree about what the corpus says — with nothing to notice it, since each
-    is correct on its own terms."""
+    Only one of them bringing the pages up to date would make the browser and
+    the terminal disagree about what the corpus says — with nothing to notice
+    it, since each is correct on its own terms. Both regenerate; neither edits
+    a page in place, since every page is the generator's."""
     from types import SimpleNamespace
 
     from harness import edition_ui
     from harness.cli import _entity
+
+    called = []
+    monkeypatch.setattr("harness.generate.generate",
+                        lambda ref, root=None: called.append((root.name, ref)))
 
     def fresh(root):
         entry(root, "place:markovo", status="proposed", canonical="Markovo",
@@ -243,19 +247,17 @@ def test_both_ways_of_ratifying_leave_the_corpus_in_one_state(tmp_path):
 
     cli_root = write_project(tmp_path / "cli")
     page = fresh(cli_root)
+    before = page.read_text(encoding="utf-8")
     _entity.run_ratify(SimpleNamespace(
         root=cli_root, idents=["place:markovo"], all=False, commit=True,
         json=False, toon=False, pager=False))
-    by_cli = page.read_text(encoding="utf-8")
+    assert page.read_text(encoding="utf-8") == before        # not relinked
 
     web_root = write_project(tmp_path / "web")
-    page = fresh(web_root)
-    assert edition_ui._ratify("place:markovo", web_root)["ok"]
-    by_web = page.read_text(encoding="utf-8")
-
-    assert ('<name type="toponym" ref="place:markovo" resp="#mz">Markova</name>'
-            in by_cli)
-    assert by_cli == by_web
+    fresh(web_root)
+    got = edition_ui._ratify("place:markovo", web_root)
+    assert got["ok"] and got["pages"] == ["1-021"]
+    assert called == [("cli", "1-021"), ("web", "1-021")]
 
 
 def test_a_report_only_ratify_writes_nothing(tmp_path):
@@ -276,46 +278,34 @@ def test_a_report_only_ratify_writes_nothing(tmp_path):
     assert page.read_text(encoding="utf-8") == before
 
 
-def test_the_endpoint_says_where_the_book_prints_it_and_not_only_what_it_linked(
-        tmp_path):
-    """`linked: []` was accurate and useless. `relink` runs over committed `tei/`
-    alone, so an entry the collated pages do not print links nothing however
-    often the book prints it — and the drafts, where a reader with `--drafts` is
-    actually reading, went unmentioned. Three counts: what this act linked, what
-    prints it at all, and the subset no rule has reached, which is the only one
-    that names a command."""
+def test_the_endpoint_names_the_pages_it_regenerated(tmp_path):
+    """A silent reload left "it linked nothing" looking exactly like "it did not
+    run", so the click says which pages print the entry's forms unlinked."""
     from harness import edition_ui
 
     entry(tmp_path, "place:markovo", status="proposed", canonical="Markovo",
           aliases=[("Markova", True)])
     _page(tmp_path, "1-021", "<p>nothing about it here.</p>")
-    d = tmp_path / "mz" / "tei"
-    d.mkdir(parents=True)
-    (d / "chukchi-1-035.xml").write_text(
-        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/><text><body>'
-        "<p>He left Markova in June.</p></body></text></TEI>", encoding="utf-8")
+    p = _page(tmp_path, "1-035", "<p>He left Markova in June.</p>")
 
     got = edition_ui._ratify("place:markovo", tmp_path)
-    assert got["ok"] and got["linked"] == [] and got["pages"] == []
-    assert got["drafts"] == ["1-035"]
+    assert got["ok"] and got["pages"] == ["1-035"]
     # Still out of date, and reported as such rather than raising: the page has
     # no `gt/ocr/` to rebuild from, and ratifying an entry is not the act that
     # should fail because a derived file cannot be built.
-    assert "<rs" not in (d / "chukchi-1-035.xml").read_text(encoding="utf-8")
+    assert "<rs" not in p.read_text(encoding="utf-8")
 
 
-def test_a_draft_is_regenerated_and_not_relinked(tmp_path, monkeypatch):
-    """The distinction the two functions exist to keep. A draft carries the
-    generator's own questions beside its text — "…, whose entry is still
-    `proposed`" — so applying the link without answering the comment leaves a
-    fresh `<rs>` next to a note saying no rule may write one. Two halves of one
-    file contradicting each other, with neither marked as the stale one.
+def test_a_page_is_regenerated_and_not_relinked(tmp_path, monkeypatch):
+    """A page carries the generator's own questions beside its text — "…, whose
+    entry is still `proposed`" — so applying the link without answering the
+    comment leaves a fresh `<rs>` next to a note saying no rule may write one.
     `tei generate` rebuilds both from the same store in one pass."""
     from harness import relink as R
 
     entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
           aliases=[("Markova", True)])
-    d = tmp_path / "mz" / "tei"
+    d = tmp_path / "tei"
     d.mkdir(parents=True)
     src = ('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/><text><body>'
            "<p>He left Markova in June.</p>"
@@ -326,29 +316,29 @@ def test_a_draft_is_regenerated_and_not_relinked(tmp_path, monkeypatch):
 
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, force=False: called.append(ref))
-    assert R.refresh_drafts(tmp_path, entities.load(tmp_path),
-                            ["place:markovo"]) == ["1-035"]
+                        lambda ref, root=None: called.append(ref))
+    assert R.refresh_pages(tmp_path, entities.load(tmp_path),
+                           ["place:markovo"]) == ["1-035"]
     assert called == ["1-035"]
     # Untouched by this function: the rebuild is the generator's, whole.
     assert (d / "chukchi-1-035.xml").read_text(encoding="utf-8") == src
 
 
-def test_refresh_drafts_writes_nothing_when_asked_not_to(tmp_path, monkeypatch):
+def test_refresh_pages_writes_nothing_when_asked_not_to(tmp_path, monkeypatch):
     from harness import relink as R
 
     entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
           aliases=[("Markova", True)])
-    d = tmp_path / "mz" / "tei"
+    d = tmp_path / "tei"
     d.mkdir(parents=True)
     (d / "chukchi-1-035.xml").write_text(
         '<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/><text><body>'
         "<p>Markova</p></body></text></TEI>", encoding="utf-8")
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, force=False: called.append(ref))
-    assert R.refresh_drafts(tmp_path, entities.load(tmp_path),
-                            ["place:markovo"], write=False) == ["1-035"]
+                        lambda ref, root=None: called.append(ref))
+    assert R.refresh_pages(tmp_path, entities.load(tmp_path),
+                           ["place:markovo"], write=False) == ["1-035"]
     assert called == []
 
 
@@ -369,24 +359,27 @@ def _alias(root, ident, form, **kw):
 
 
 def _draft(root, ref, body):
-    p = root / "mz" / "tei" / f"chukchi-{ref}.xml"
+    p = root / "tei" / f"chukchi-{ref}.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(f'<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>'
                  f"<text><body>{body}</body></text></TEI>", encoding="utf-8")
     return p
 
 
-def test_an_auto_alias_on_a_ratified_entry_links_the_pages_it_licenses(tmp_path):
+def test_an_auto_alias_on_a_ratified_entry_regenerates_the_pages_it_licenses(
+        tmp_path, monkeypatch):
     """Ratifying is not the only act that widens what a rule may link. Adding a
     form at `auto: yes` to an entry already ratified is the same licensing
     event, and it used to reach no page at all — silently, since `validate` has
     nothing to say about a link a page *lacks*."""
     entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
           aliases=[("Markova", True)])
-    page = _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
+    _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
+    called = []
+    monkeypatch.setattr("harness.generate.generate",
+                        lambda ref, root=None: called.append(ref))
     _alias(tmp_path, "place:markovo", "Markovo", commit=True)
-    assert ('<name type="toponym" ref="place:markovo" resp="#mz">Markovo</name>'
-            in page.read_text(encoding="utf-8"))
+    assert called == ["1-021"]
 
 
 def test_a_report_only_alias_writes_neither_the_entry_nor_a_page(tmp_path):
@@ -409,8 +402,8 @@ def test_an_alias_that_licenses_nothing_runs_no_pass(tmp_path, monkeypatch):
           aliases=[("Markova", True)])
     _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
     called = []
-    monkeypatch.setattr(R, "apply_to_corpus",
-                        lambda *a, **k: called.append(1) or ([], [], []))
+    monkeypatch.setattr(R, "refresh_pages",
+                        lambda *a, **k: called.append(1) or [])
     _alias(tmp_path, "place:markovo", "Markovo", commit=True)
     assert called == []
 
@@ -422,7 +415,7 @@ def test_an_auto_alias_regenerates_the_drafts_that_print_it(tmp_path,
     _draft(tmp_path, "1-035", "<p>He left Markovo in June.</p>")
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, force=False: called.append(ref))
+                        lambda ref, root=None: called.append(ref))
     _alias(tmp_path, "place:markovo", "Markovo", commit=True)
     assert called == ["1-035"]
 
@@ -439,7 +432,7 @@ def test_a_rename_rebuilds_the_drafts_holding_the_old_ref(tmp_path,
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
     called = []
 
-    def built(ref, root=None, force=False):
+    def built(ref, root=None):
         called.append(ref)
         return {"written": True, "why": ""}
     monkeypatch.setattr("harness.generate.generate", built)
@@ -456,7 +449,7 @@ def test_a_report_only_rename_rebuilds_nothing(tmp_path, monkeypatch):
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, force=False: called.append(ref))
+                        lambda ref, root=None: called.append(ref))
     _entity.run_rename(_args(tmp_path, old="place:markovo",
                              new="place:markovo-1", canonical=""))
     assert called == []
@@ -474,7 +467,7 @@ def test_a_draft_the_generator_will_not_build_does_not_fail_the_rename(
     _draft(tmp_path, "1-035",
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
 
-    def unready(ref, root=None, force=False):
+    def unready(ref, root=None):
         raise Unready(f"{ref}: no gt/ocr/")
 
     monkeypatch.setattr("harness.generate.generate", unready)
