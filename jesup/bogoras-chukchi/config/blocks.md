@@ -105,7 +105,6 @@ applies to nothing, and `harness tei blocks` lists the band again. Read by
 | 3-122 | mz_3-122_l36 | mz_3-122_l44 | quote | proposed | model:claude-opus-5-5 | d817723fbc | text: a quotation opening “, keyed apart from the body |
 | 3-124 | mz_3-124_l7 | mz_3-124_l19 | quote | proposed | model:claude-opus-5-5 | 480c7cb900 | text: a quotation opening “, keyed apart from the body |
 | 3-124 | mz_3-124_l37 | mz_3-124_l46 | quote | proposed | model:claude-opus-5-5 | a41351d1bb | text: a quotation opening “, keyed apart from the body |
-| 3-128 | mz_3-128_l31 | mz_3-128_l31 | p | proposed | model:claude-opus-5-5 | a4f67af7e9 | text: the ToC’s run-in head, then its paragraph |
 | 3-132 | mz_3-132_l5 | mz_3-132_l51 | quote | proposed | model:claude-opus-5-5 | cfc20b88c5 | text: a quotation opening “, keyed apart from the body |
 | 3-133 | mz_3-133_l21 | mz_3-133_l30 | quote | proposed | model:claude-opus-5-5 | ad4d64dbf8 | text: a quotation opening “, keyed apart from the body |
 | 3-137 | mz_3-137_l30 | mz_3-137_l46 | quote | proposed | model:claude-opus-5-5 | 8fa8cc20ca | text: a quotation opening “, keyed apart from the body |
