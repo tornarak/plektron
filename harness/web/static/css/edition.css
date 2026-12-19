@@ -360,7 +360,8 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
    type across the measure (`3-109`). A paraphrase is set the same way in print;
    here a dotted rule says it is Bogoras's wording of a cited source, not the
    source's own, which the print leaves to its footnote. */
-blockquote { margin:.8rem 0 .8rem 1.5rem; color:var(--dim); font-size:.92em }
+blockquote { margin:.8rem 0 .8rem 1.5rem; color:var(--dim); font-size:.92em;
+  line-height:1.3 }
 blockquote.indirect { border-inline-start:2px dotted var(--rule);
   padding-inline-start:.8rem; margin-inline-start:1.3rem }
 /* A heading outside the ToC (the incantations' numbered heads, `2-228`): on its
