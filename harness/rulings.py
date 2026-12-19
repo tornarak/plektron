@@ -497,7 +497,9 @@ def _peoples() -> re.Pattern:
         if code in ("ckt", "und", "mul"):
             continue
         words |= {w for w in re.findall(r"[A-Z][a-z]+", name)
-                  if w not in ("Southern", "Chukchi", "Chukchee")}
+                  # `Even` is the modern name in "Lamut (Even)", and an English
+                  # word opening a sentence; the book says Lamut.
+                  if w not in ("Southern", "Chukchi", "Chukchee", "Even")}
     return re.compile(r"\b(" + "|".join(sorted(words)) + r")\w*")
 
 

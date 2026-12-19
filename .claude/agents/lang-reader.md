@@ -48,6 +48,13 @@ Pages are refs (`1-038`), without the book's name.
    Chukchee" does not make a breeder named in the next sentence a Koryak. The
    book's own statements bind too: it gives "vaˊɪrg̣ɪn of the Chukchee" against
    Koryak "vahɪˊyñɪn", so a form built on `vaˊɪrg̣ɪ` is Chukchee.
+   **Two things already count as marked**, so rule 4 never reaches them:
+   - **A name follows the people the book places its bearer with.** `Kuvaˊr`, "an
+     Eskimo", is a Yupik name; so is a St. Lawrence Island shaman's. A person or
+     place the book assigns to a people takes that people's language, whatever
+     the name's own line says.
+   - **A word the book gives as another people's term is theirs**: "the Eskimo
+     and Koryak … known by the name of 'grandmother' (aˊn˙ai)" marks `aˊn˙ai`.
 
 Never decide from spelling — that a form "looks" Koryak or Eskimo.
 
