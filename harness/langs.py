@@ -57,6 +57,11 @@ LANGS: dict[str, tuple[str, bool]] = {
     # nothing here would catch the difference, the two being separate languages
     # with one English name between them in this book.
     "yux": ("Southern Yukaghir", True),
+    # Kerek, which the book names as a language of its own ("Its Kerek name is"),
+    # spoken by the group `people:kerek` files between the Chukchee and the Koryak.
+    # Tier-1: the book sets its forms in the same notation. Not `kpy` — a reader
+    # once ruled two Kerek forms Koryak for want of this line.
+    "krk": ("Kerek", True),
     # The neighbouring languages the book names peoples by. Each is witnessed by
     # an entry under `edition/entities/people/` or a shape in `edition/geo/`, or both.
     "ale": ("Aleut", False),
