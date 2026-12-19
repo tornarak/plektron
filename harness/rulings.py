@@ -19,11 +19,12 @@ Each kind is one markdown table, keyed by what it judges:
   running over from the previous page, keyed by its first line's ALTO `@ID`,
   which `gt/ocr/` never renumbers.
 - `blocks.md` — `| ref | first | last | kind | status | by | seen | note |`, kind
-  `p`, `quote` or `heading`. What a `MainZone-Other` band is, keyed by its first
-  and last line `@ID`. **It carries a rank, as the language tables do**: `status`
-  says proposed or ratified and the page writes `#llm` or `#gt`, `by` names who
-  proposed it, and `seen` hashes what the band held when it was ruled, so a
-  band edited since is listed for a second look (`band_seen`).
+  `p`, `quote`, `paraphrase`, `heading` or `attribution`. What a
+  `MainZone-Other` band is, keyed by its first and last line `@ID`. **It
+  carries a rank, as the language tables do**: `status` says proposed or
+  ratified and the page writes `#llm` or `#gt`, `by` names who proposed it, and
+  `seen` hashes what the band held when it was ruled, so a band edited since is
+  listed for a second look (`band_seen`).
 
 **An anchor that no longer resolves applies to nothing**, and the question it
 answered comes back: a note ruling whose line no longer heads a markerless note
@@ -143,10 +144,13 @@ BLOCKS = "blocks.md"
 #: tell a heading from a table from verse; these are the shapes a rule can then
 #: write without reading the page. `attribution` is the informant line a text is
 #: told by (`Told by Qoˊtêrg̣ɪn (man) …`), the shape the 1900 *Materials*' rule
-#: already writes. A table, a gloss list and verse are not here:
-#: building rows, entries or lines is a reading of the scan, and stays the
-#: collator's (`docs/open-questions.md`, the editor's ruling of 2026-12-18).
-BLOCK_KINDS = ("p", "quote", "heading", "attribution")
+#: already writes. `paraphrase` is another author's matter in Bogoras's words,
+#: set in the extracts' small type and cited by a note (`2-054`, Jochelson) — a
+#: `<quote type="indirect">`, so it is never read as the source's own words.
+#: A table, a gloss list and verse are not here: building rows, entries or lines
+#: is a reading of the scan, and stays the collator's (`docs/open-questions.md`,
+#: the editor's ruling of 2026-12-18).
+BLOCK_KINDS = ("p", "quote", "paraphrase", "heading", "attribution")
 #: Who proposed a block ruling. `ed` is the editor's own act; a model names
 #: itself, so a rewritten contract can find what it ruled under the old one.
 _BY = re.compile(r"ed|model:[a-z0-9][a-z0-9.-]*")

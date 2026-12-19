@@ -1120,6 +1120,11 @@ class Renderer:
                 f'see the scan</a></p>')
 
     def el_quote(self, el) -> str:
+        # `type="indirect"`: another author's matter in Bogoras's words
+        # (`config/blocks.md`'s `paraphrase`), set off as the print sets it but
+        # marked, so it is never taken for the source's own.
+        if el.get("type") == "indirect":
+            return f'<blockquote class="indirect">{self.blocks(el)}</blockquote>'
         return f"<blockquote>{self.blocks(el)}</blockquote>"
 
     def el_head(self, el) -> str:

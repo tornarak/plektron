@@ -6,8 +6,10 @@ declines to tell them apart. A row here tells one band apart, keyed by the ALTO
 applies to nothing, and `harness tei blocks` lists the band again. Read by
 `harness/rulings.py`; the generator writes the kind at the row's rank.
 
-- **kind**: `quote` (`<quote>`), `p`, `heading` (`<label type="heading">`, outside
-  the ToC), `attribution` (`<p rend="attribution">`, the line a text was told by).
+- **kind**: `quote` (`<quote>`), `paraphrase` (`<quote type="indirect">`, another
+  author's matter in Bogoras's words, cited by a note), `p`, `heading`
+  (`<label type="heading">`, outside the ToC), `attribution`
+  (`<p rend="attribution">`, the line a text was told by).
   A table, a gloss list and verse have no kind: they stay the collator's.
 - **status**: `proposed` renders `#llm`; `ratified` renders `#gt`, which
   `tei validate` re-derives from this table. Ratifying is a human's act: change
@@ -28,8 +30,8 @@ applies to nothing, and `harness tei blocks` lists the band again. Read by
 | 2-021 | mz_2-021_l10 | mz_2-021_l18 | quote | proposed | model:claude-opus-5-5 | f675cfd913 | text: a quotation opening “, keyed apart from the body |
 | 2-021 | mz_2-021_l23 | mz_2-021_l30 | quote | proposed | model:claude-opus-5-5 | f05516bd29 | text: a quotation opening “, keyed apart from the body |
 | 2-022 | mz_2-022_l3 | mz_2-022_l7 | quote | proposed | model:claude-opus-5-5 | cff1b8839f | text: a quotation opening “, keyed apart from the body |
-| 2-054 | mz_2-054_l14 | mz_2-054_l18 | p | proposed | model:claude-opus-5-5 | c97059b9f0 | scan: Bogoras’s own small-type note, no quotation marks |
-| 2-056 | mz_2-056_l28 | mz_2-056_l31 | p | proposed | model:claude-opus-5-5 | 2fb54f6d06 | scan: Bogoras’s own small-type note, no quotation marks |
+| 2-054 | mz_2-054_l14 | mz_2-054_l18 | paraphrase | proposed | model:claude-opus-5-5 | c97059b9f0 | scan: small type, no quotation marks; its note ¹ cites Jochelson, The Koryak, p. 26 |
+| 2-056 | mz_2-056_l28 | mz_2-056_l31 | paraphrase | proposed | model:claude-opus-5-5 | 2fb54f6d06 | scan: small type, no quotation marks; its notes cite Jochelson, The Koryak, p. 27 (²) and Schrenck (³) |
 | 2-145 | mz_2-145_l39 | mz_2-145_l43 | quote | proposed | model:claude-opus-5-5 | 68dc6e6766 | text: a quotation opening “, keyed apart from the body |
 | 2-146 | mz_2-146_l11 | mz_2-146_l14 | quote | proposed | model:claude-opus-5-5 | 22a7090ce4 | text: a quotation opening “, keyed apart from the body |
 | 2-146 | mz_2-146_l17 | mz_2-146_l19 | quote | proposed | model:claude-opus-5-5 | 10eef0910c | text: a quotation opening “, keyed apart from the body |

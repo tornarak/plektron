@@ -804,8 +804,9 @@ def _ruled_block(ruled: rulings.BlockRuling, inner: str) -> str:
     outside the ToC is a `<label>` in a `<p>`, the commentary heading's shape: a
     page file is div-less, and TEI has no `<head>` for the middle of a body."""
     resp = ruled.rank
-    if ruled.kind == "quote":
-        return (f'      <quote resp="{resp}">\n        <p>{inner}</p>\n'
+    if ruled.kind in ("quote", "paraphrase"):
+        typed = ' type="indirect"' if ruled.kind == "paraphrase" else ""
+        return (f'      <quote{typed} resp="{resp}">\n        <p>{inner}</p>\n'
                 f'      </quote>')
     if ruled.kind == "heading":
         return f'      <p><label type="heading" resp="{resp}">{inner}</label></p>'
@@ -1872,7 +1873,7 @@ def build(ref: str, root: Path = Path("."),
                 # A heading ruling is itself the `<label>`, so a ToC run-in head
                 # at its front is not wrapped a second time inside it.
                 body.append(_ruled_block(ruled, rendered(
-                    rows, "        " if ruled.kind == "quote" else "",
+                    rows, "        " if ruled.kind in ("quote", "paraphrase") else "",
                     heads=None if ruled.kind == "heading" else heads)))
                 flush_candidates()
                 continue

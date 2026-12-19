@@ -50,6 +50,7 @@ def test_an_unruled_band_is_on_the_worklist_with_its_anchor(tmp_path):
 @pytest.mark.parametrize("kind,status,shape", [
     ("quote", "proposed", '<quote resp="#llm">'),
     ("quote", "ratified", '<quote resp="#gt">'),
+    ("paraphrase", "proposed", '<quote type="indirect" resp="#llm">'),
     ("p", "proposed", '<p resp="#llm">'),
     ("heading", "ratified", '<label type="heading" resp="#gt">'),
     ("attribution", "proposed", '<p rend="attribution" resp="#llm">'),
@@ -137,6 +138,17 @@ def test_a_gt_block_the_store_ratifies_passes_and_fails_once_withdrawn(tmp_path)
     assert not _block_errors(tmp_path, doc)
     _rule(tmp_path, _row(a, status="proposed"))
     assert _block_errors(tmp_path, doc)
+
+
+def test_a_ratified_quote_does_not_back_an_adopted_paraphrase(tmp_path):
+    """The kinds are counted apart: a verbatim quote the store ratified is no
+    licence for a `#gt` indirect one on the same page."""
+    a = _asked(tmp_path)
+    _rule(tmp_path, _row(a, "quote", "ratified"))
+    doc, _ = gen.build("1-021", tmp_path)
+    assert not _block_errors(tmp_path, doc)
+    forged = doc.replace('<quote resp="#gt">', '<quote type="indirect" resp="#gt">')
+    assert _block_errors(tmp_path, forged)
 
 
 def test_a_proposed_block_needs_no_store_and_a_rule_rank_is_refused(tmp_path):

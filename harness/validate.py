@@ -1764,7 +1764,8 @@ def _rule_bibl_extent(root, q, ctx, r: Report) -> int:
 
 def _block_claims(root, q) -> list[tuple[str, str, object]]:
     """`(kind, resp, element)` for every block a `config/blocks.md` ruling could
-    have written: `<p @resp>` (an attribution by its `@rend`), `<quote @resp>`,
+    have written: `<p @resp>` (an attribution by its `@rend`), `<quote @resp>`
+    (a paraphrase by `type="indirect"`),
     `<label type="heading">`. A `<p>` inside a ruled quote is the quote's, and
     carries no rank of its own."""
     out = []
@@ -1773,7 +1774,8 @@ def _block_claims(root, q) -> list[tuple[str, str, object]]:
         if name == "label" and el.get("type") == "heading":
             out.append(("heading", el.get("resp"), el))
         elif name == "quote" and el.get("resp") is not None:
-            out.append(("quote", el.get("resp"), el))
+            kind = "paraphrase" if el.get("type") == "indirect" else "quote"
+            out.append((kind, el.get("resp"), el))
         elif name == "p" and el.get("resp") is not None:
             kind = "attribution" if el.get("rend") == "attribution" else "p"
             out.append((kind, el.get("resp"), el))
