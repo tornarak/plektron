@@ -1572,7 +1572,8 @@ def build(ref: str, root: Path = Path("."),
     # scoped join confirms 124 of the 126 entries the ToC opens on a generated
     # page, with no ambiguous case at all.
     #
-    # It is *not* the `starts_here` mark that `collator.md` forbids leaning on.
+    # It is *not* the ToC window's `starts_here` mark, which is keyed to a
+    # predicted folio and wrong often enough never to decide a heading.
     # That mark is keyed to a **predicted** folio and may never be the reason a
     # milestone is or is not emitted; this is the folio the page itself prints,
     # and it is still not the evidence a heading exists — the heading printed on

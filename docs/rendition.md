@@ -22,9 +22,10 @@ flattening it into characters or by dropping it:
   the head's depth implies it.
 - **Italics in the body** (binomials, titles, foreign words) were never recorded.
   They are not in *The Chukchee*'s ground truth.
-- **Collation** may add `<hi rend="smallcaps">` "where the emphasis is evidently
-  deliberate" (`.claude/agents/collator.md`). That is a model's markup in the
-  TEI, never ratified against the scan.
+- **Nothing writes `<hi>` into a page.** Collation could add `<hi
+  rend="smallcaps">` "where the emphasis is evidently deliberate", a model's
+  markup never ratified against the scan; it is retired, and a structure patch
+  may not hold `<hi>`.
 
 The 1900 *Materials* set emphasis by **letterspacing** (разрядка), which no
 character can stand for. The reading pass keys it unspaced, with a `layout` note

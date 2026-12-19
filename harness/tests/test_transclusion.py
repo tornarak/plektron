@@ -24,9 +24,9 @@ import pytest
 from harness.dispatch import AGENT, TRANSCLUDE, Unready, sync_transcludes
 from harness.dispatch import ZONE_AGENT as REVIEWER
 
-#: The collator's contract still transcludes the spec, though its dispatch is
-#: retired; stage 4 rewrites it as the structure-patch contract.
-COLLATOR = Path(".claude/agents/collator.md")
+#: The structure patcher's contract. It never sees a glyph it could key: the
+#: generator lays the band's own text into its patch.
+PATCHER = Path(".claude/agents/structure-patcher.md")
 
 REPO = Path(__file__).resolve().parent.parent.parent
 
@@ -43,15 +43,13 @@ def blocks(text: str) -> list[tuple[str, str]]:
 CARRIES = {
     AGENT: {"keying_spec.md",
             ".claude/skills/rebuild-groundtruth/checklist.md"},
-    # **The collator carries nothing, and that is the finding.** It carried the
-    # spec whole — 883 lines — from when the pass authored Tier-1 text out of a
-    # plaintext draft. A rule copies the adjudicated form in now, `tei expand`
-    # confirms it against `gt/ocr/` and `tei validate` gates it whole-token
-    # against `tier1_terms`, so the glyphs are never the collator's to originate
-    # and the inventory answered a question it is no longer asked. The reader
-    # still keeps it: it reads glyphs off the raster, which is what the spec is
-    # for.
-    COLLATOR: set(),
+    # **The structure patcher carries nothing, and that is the finding.** The
+    # collator it replaced once carried the spec whole, 883 lines, from when the
+    # pass authored Tier-1 text. A patch's characters never reach the page — the
+    # splice keeps the generator's — so the inventory answers no question this
+    # pass is asked. The reader keeps it: it reads glyphs off the raster, which
+    # is what the spec is for.
+    PATCHER: set(),
     # The zone reviewer carries the editor's rulings for the 1900 book, which
     # are what its every edit must cite; the types' descriptions reach it from
     # `zones bands`, out of the config that is their one home.
@@ -65,10 +63,9 @@ def test_each_agent_carries_the_texts_it_says_it_does(agent):
 
     The reader's body tells it not to open the spec because it already has it. If
     that block went missing, the instruction would send it into a page with no
-    spec and nothing would say so. The collator's empty set is the same rule
-    pointing the other way: it is refused the spec *and* carries none, so a copy
-    reappearing here would be an unasked-for 883 lines nothing in its contract
-    reads.
+    spec and nothing would say so. The patcher's empty set is the same rule
+    pointing the other way: it carries none, so a copy appearing there would be
+    an unasked-for 883 lines nothing in its contract reads.
     """
     got = {src for src, _ in blocks((REPO / agent).read_text(encoding="utf-8"))}
     assert got == CARRIES[agent]
@@ -86,9 +83,9 @@ def test_every_transcluded_block_matches_its_source_byte_for_byte(agent, src):
 
     **Two agents now carry `keying_spec.md`**, so one edit puts two files out of
     date and `agents sync --commit` is the way to catch both. `ocr queue` re-syncs
-    only the reading agent and `tei queue` only the collator — a batch is dispatched
-    from one contract, and rewriting the other on its way past would put an
-    unrelated tracked file into the commit.
+    only the reading agent — a batch is dispatched from one contract, and
+    rewriting another on its way past would put an unrelated tracked file into
+    the commit.
     """
     text = (REPO / agent).read_text(encoding="utf-8")
     body = dict(blocks(text))[src]

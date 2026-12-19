@@ -14,9 +14,9 @@
 #      ALTO gives neither, and numbering bands by eye is how an edit comes to name
 #      the wrong band.
 #
-# Allow decisions are returned rather than deferred, for collator-guard.sh's
-# reason: an enumerated surface is checked here, and handing it back to the
-# permission flow asks a human about every call of a batch.
+# Allow decisions are returned rather than deferred: an enumerated surface is
+# checked here, and handing it back to the permission flow asks a human about
+# every call of a batch.
 #
 # What this hook CANNOT check: which page is this agent's. It may write any
 # page's verdict; the contract says only the ones `claim` gave it.
@@ -66,7 +66,8 @@ esac
 COMMAND=$(printf '%s' "$INPUT" | jq -r '.tool_input.command // empty')
 [ -z "$COMMAND" ] && exit 0
 
-# One plain invocation, scanned with quote state: collator-guard.sh has the why.
+# One plain invocation, scanned with quote state, so an operator inside a quoted
+# argument (a printed citation's semicolon) is not mistaken for one outside it.
 BAD=$(printf '%s' "$COMMAND" | awk '
   BEGIN { q = "" }
   {

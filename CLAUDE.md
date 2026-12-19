@@ -118,8 +118,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             `zones/` symlink views that once blended them are gone.
     tei/    the edition's pages: `tei generate`'s join of gt/ and every ruling
             store, rebuilt on every run. **Nobody edits one**; derived, ignored.
-            Plus corpus-header.xml — the corpus teiHeader, tracked, a fragment
-            gated by `harness tei header`.
+            Plus, tracked: corpus-header.xml, gated by `harness tei header`, and
+            patches/, a band's structure the generator lays its text into.
     edition/  what is served to a reader, and nothing else — a **layer**, not a
             rank: `#ed` lives in `@resp` and also covers rulings no reader sees.
             Tracked; no rule writes here but the two tools below. `docs/edition.md`.
@@ -219,8 +219,7 @@ every byte of this file on every page.
 |---|---|
 | `CLAUDE.md` | project invariants, the store layout, and this table |
 | `keying_spec.md` | the character inventory. Binds both passes and the human keying track |
-| `.claude/agents/collator.md` | the TEI encoding rules — the retired collation contract, to be rewritten as the structure-patch contract |
-| `.claude/skills/transcribe-page/` | the retired collation dispatch; the seam's coordinator steps, until the seam has a store |
+| `.claude/agents/structure-patcher.md` | a band's table, list, verse or dialogue as a patch in `tei/patches/`: the contract, whole |
 | `.claude/agents/groundtruth-reader.md` | the raster→ALTO reading contract, whole — a reader's system prompt, spec transcluded |
 | `.claude/skills/rebuild-groundtruth/` | dispatching and adjudicating a batch of readers |
 | `.claude/skills/read-captions/` | the figure-caption re-read, whole — contact sheets, and the blindness the comparison needs |
@@ -255,8 +254,8 @@ One pass reads pages: the ground-truth loop (raster → ALTO, `gt/ocr/`), one ag
 per page off a queue, contract in the agent body. **Collation is retired**
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"): every
 judgement a page needs lives once in a store keyed by what it judges, and the
-generator joins them. What no kind name carries — a table, verse — waits on
-structure patches (`docs/open-questions.md`).
+generator joins them. What no kind name carries — a table, verse — is a
+structure patch (`tei patch`), its text the generator's own.
 
 What crosses a page boundary is folded by `harness tei ledger` out of `tei/`. A page
 carries `<!-- opens: … -->`, the first line's indent as `zones opens` measured it
@@ -297,6 +296,5 @@ new line, not reading one already open, so **review is line-based**.
 **Entities**, the **lexicon**, and the reading view are `docs/edition.md`'s.
 
 **Assembly is still unsettled**; the corpus teiHeader is not, and is
-`tei/corpus-header.xml`. The encoding rules are `.claude/agents/collator.md`'s
-until its rewrite as the structure-patch contract.
+`tei/corpus-header.xml`.
 

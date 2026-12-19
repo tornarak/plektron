@@ -145,9 +145,8 @@ in for an unread glyph.
   page, and it is a seam fact, so `tei seam` should write it from both committed
   pages. Until then the reading view decides each word at render time by the
   line-end rule (`resolve_break_hyphens`). That is a frequency count, re-derived on
-  every render, and a recorded `@break` would outrank it. Waits on `tei seam`
-  gaining the flag and on the collation pass reaching these pages; the coordinator's
-  step that would write it is `/transcribe-page`'s seam step, which says so.
+  every render, and a recorded `@break` would outrank it. Waits on a seam ruling
+  that can say it: `rulings/seams.md` gaining a column, and `tei seam` the flag.
 - **Nothing is collated, and that is now the deliberate state.** `1-021` and
   `1-022` were authored from a plaintext draft under the contract this milestone
   replaced, and were deleted rather than carried forward — a page with no baseline
@@ -236,22 +235,15 @@ in for an unread glyph.
   `Anadyrsk` — a fortress on the middle river that the store had filed as
   Mariinsky Post at its mouth. A
   card derived from the claims would have listed one sense.
-- **The collator's contract has not contracted with the pass.** `collator.md` is
-  68 KB, about 17,000 tokens paid on every page before the page is read — some 12
-  million over the corpus. It was rewritten whole on 2026-08-17 and last revised
-  by more than a few lines on 2026-08-28; `generate.py` has had seven commits
-  since, and over the same months took paragraphs, note anchors, figure
-  placement, `#mz` links and `<foreign>` handles off the pass (`docs/pipeline.md`
-  §4: it "has contracted, rung by rung"). Each section should be read against
-  what the generator now does before any pilot is dispatched, and §1 goes whole
-  if the entry above is settled as proposed. **Overtaken 2026-12-18**: with
-  collation retired (the entry below), the contract is not trimmed but replaced
-  by a structure-patch contract a fraction of its size.
+- ~~**The collator's contract has not contracted with the pass.**~~ **Done
+  2026-12-19**: the 68 KB contract is retired with the pass, and replaced by the
+  structure-patch contract, `.claude/agents/structure-patcher.md`, a seventh of
+  its size.
 - ~~**Collation could write rulings rather than pages**~~ **Adopted 2026-12-18**
   (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). What
   was the migration: `tei/` is no longer authored and the seam is written by
-  rule with a ruling table (both 2026-12-19); structure patches are still to
-  come. The proposal as written:
+  rule with a ruling table, and a band's structure is a patch in `tei/patches/`
+  (all 2026-12-19). The proposal as written:
   As built, a collator edits a copy of the generated page, and every later change
   upstream — a `gt/ocr/` correction, an entity curated, a generator fix — leaves
   that copy `drifted`, with its edits to be carried across by hand. Every rung of

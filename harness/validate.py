@@ -1,12 +1,12 @@
-"""The gate. Mechanizes every checkable item of the collation pass's self-check
-(`.claude/skills/transcribe-page/SKILL.md`).
+"""The gate on a generated page: every checkable promise the generator and the
+stores it joins make, checked on the page itself.
 
 Exit contract: ERRORS block (the model must fix and re-run); WARNINGS accompany
 (human review queue); WORKLIST is the Tier-1 lookalike census plus the page's
 provenance state — by design not a failure (keying spec §4, two-scope dashboards).
 
 The firewall here is a **provenance** check and not a text-agreement one. Every
-Tier-1 span declares its rank in `@resp`, the collation pass may only ever claim
+Tier-1 span declares its rank in `@resp`, a model's ruling only ever renders
 `#llm`, and `--ratified` switches the expectation for a page a human has been
 through. What this file deliberately does *not* do is compare Tier-1 text against
 `catmus_draft`; see the long comment at the old check's site for why that was
@@ -46,7 +46,7 @@ from .state import load_toc, toc_starts
 XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
 # TIER1 — the closed set the firewall covers — is `langs.TIER1`, re-exported here
 # because this module is where every caller has always looked for it.
-# `.claude/skills/transcribe-page/SKILL.md` says when each fires.
+# `.claude/agents/lang-reader.md` says when each is written.
 # Provenance ranks, strictly ordered, declared as respStmt/@xml:id once in the corpus
 # teiHeader and never in a page file — a page is a fragment and defers. `harness tei header`
 # (check_corpus_header below) is what holds this dict and that file together; without

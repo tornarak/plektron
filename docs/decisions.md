@@ -1726,6 +1726,18 @@ a pass, and the language rulings in `edition/`, which holds only what a reader i
 served. Neither is a ruling's kind: a ruling judges the book, at whoever's rank
 made it, so a model's proposal sits there too, which also keeps it out of `gt/`.
 
+**Structure is a patch whose text is not its own** (2026-12-19). A table, a list,
+verse or a dialogue is one TEI file per band in `tei/patches/`, tracked beside the
+corpus header (both are authored TEI the generator draws on). The hard part was the
+generator's own markup inside a cell: entity links, Tier-1 forms, note markers. The
+answer is that a patch carries structure and plain text only, and the splice keeps
+none of its characters: it cuts the generator's marked-up band at the patch's
+boundaries. So the patch's text is a guard, compared whitespace aside and in order,
+and a patch cannot correct, drop or reorder a word. A link a boundary would cut in
+two refuses the patch rather than choosing a half. Each element a patch sets
+carries its rank and names its file in `@source`, so `validate` re-derives both,
+and a table no patch set is refused.
+
 After those, the census of 2026-12-18 left 35 bands needing structure (tables,
 lists with headings inside them, verse), one folio, and the entity candidates.
 That is about 40 pages of work, not a pass over 717. Meanwhile every

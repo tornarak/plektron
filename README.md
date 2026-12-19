@@ -109,8 +109,7 @@ the one below it — so a page's `stage` is the furthest rung it has reached, an
 | `proposed`     | agent has read the page off the raster into a line-keyed reading proposal           |
 | `decided`      | human has adjudicated that proposal, line by line                                   |
 | `ocr-gt`       | adjudicated text has been written back over the source geometry as ground truth     |
-| `generated`    | rules built a first-draft TEI page out of that ground truth                         |
-| `collated`     | agent reviewed the draft against the scan and the page was signed off               |
+| `generated`    | the edition's TEI page, built by rule from that ground truth and every ruling store |
 
 #### Stage Transitions
 
@@ -124,10 +123,9 @@ the one below it — so a page's `stage` is the furthest rung it has reached, an
 | `ocr review`                                                  | `proposed`  | `decided`   |
 | `ocr restore --commit`                                                | `decided`   | `ocr-gt`    |
 | `tei generate`                                                        | `ocr-gt`    | `generated` |
-| [`/transcribe-page`](.claude/skills/transcribe-page/SKILL.md)         | `generated` | `collated`  |
 
-Two rungs are worked by agent swarms rather than by a single verb; the skills that
-dispatch them are linked above. `harness ocr edit` advances nothing — it patches
+One rung is worked by an agent swarm rather than by a single verb; the skill that
+dispatches it is linked above. `harness ocr edit` advances nothing — it patches
 segmenter lacunae *within* `ocr-mz`, and the recovered lines are adjudicated and
 written by the same two verbs as every other line.
 
@@ -142,7 +140,7 @@ ask your agent about the relevant config files.
 | `zones edit`         | `scanned`, `zoned-mz` -> `zoned-gt` | segmentation editor                        | 8732 |
 | `ocr edit`           | within `ocr-mz`                     | ink correction: adopt or rule missed bands | 8733 |
 | `ocr review` | `proposed` -> `decided`             | adjudicate a reading proposal              | 8731 |
-| `edition serve`      | reads `generated`, `collated`       | the reading view, drafts included          | 8734 |
+| `edition serve`      | reads `generated`                   | the reading view                           | 8734 |
 
 They share one server, one door apiece; `--port` moves a door.
 
@@ -156,8 +154,8 @@ home, and a test holds the routing table to that. Start there.
 
 A working proof of concept, in motion. The raster, segmentation, recognition
 and ground-truth stages are built and in daily use; the corpus is being read
-end to end; TEI collation and the encyclopedic stores (entities, lexicon) are
-the active front. Counts are deliberately absent from prose everywhere in this
+end to end; the rulings the generator joins and the encyclopedic stores
+(entities, lexicon) are the active front. Counts are deliberately absent from prose everywhere in this
 repo — `harness corpus state` answers, and stays current.
 
 ## The First Title

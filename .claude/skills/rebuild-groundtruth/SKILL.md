@@ -1,6 +1,6 @@
 ---
 name: rebuild-groundtruth
-description: Dispatch and adjudicate a batch of readers over Bogoras, turning rasters into line-keyed proposals and then into ALTO ground truth in gt/ocr/. Use for the ground-truth rebuild, the correction/review workflow, or /rebuild-groundtruth. The reading contract itself lives in the groundtruth-reader agent, not here. Not the TEI collation pass — that is transcribe-page.
+description: Dispatch and adjudicate a batch of readers over Bogoras, turning rasters into line-keyed proposals and then into ALTO ground truth in gt/ocr/. Use for the ground-truth rebuild, the correction/review workflow, or /rebuild-groundtruth. The reading contract itself lives in the groundtruth-reader agent, not here. Not the TEI pages — those are generated (`tei generate`).
 ---
 
 # Run a batch of readers over the rebuild

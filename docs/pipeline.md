@@ -229,7 +229,10 @@ text added, is `docs/multitext.md`'s.
    what it judges outlives regeneration by construction. So `tei/` is the
    generator's, nobody edits a page, and `--drafts` went with the distinction it
    drew. What no kind name carries — a table, verse, a list with headings inside
-   it — waits on structure patches, about forty pages' worth.
+   it — is a structure patch in `tei/patches/`: a model reads the band's shape off
+   the scan into TEI, and the generator lays its own text into it, refusing a
+   patch whose text is not the band's (`tei patch`; the contract is
+   `.claude/agents/structure-patcher.md`). About thirty-five bands want one.
 
 5. **Annotation** — partly built, and it turned out not to be a stage after the
    others so much as a store the earlier ones consult. `edition/entities/` holds one

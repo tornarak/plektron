@@ -4,8 +4,8 @@
 requirement and `tei expand` all apply — so adding a language is a corpus-wide act
 and a code the docs do not name is one no keyer knows to reach for. Three places
 say the set outside the code: `keying_spec.md` §1 scopes the ASCII policy by
-listing it, `.claude/agents/collator.md` gives the closed set with the
-rule for when each fires, and `tei/corpus-header.xml` declares it to the corpus in
+listing it, `.claude/agents/lang-reader.md` gives the codes the language
+pass may write, in a table, and `tei/corpus-header.xml` declares it to the corpus in
 `langUsage`.
 
 `eve` and `ipk` are why this exists. `1-359`'s reader keyed the raised dot in the
@@ -37,7 +37,7 @@ from harness.validate import TIER1
 REPO = Path(__file__).resolve().parent.parent.parent
 PROJECT = REPO / "jesup" / "bogoras-chukchi"
 SPEC = REPO / "keying_spec.md"
-SKILL = REPO / ".claude" / "agents" / "collator.md"
+READER = REPO / ".claude" / "agents" / "lang-reader.md"
 HEADER = PROJECT / "tei" / "corpus-header.xml"
 
 
@@ -69,12 +69,20 @@ def test_the_spec_scopes_the_ascii_policy_by_naming_every_code():
     assert not missing, f"keying_spec §1 scopes the policy without naming {missing}"
 
 
-def test_the_collation_skill_gives_every_code_a_firing_rule():
-    """A code with no rule for when it fires is a code a keyer cannot apply."""
-    body = SKILL.read_text(encoding="utf-8")
-    tier1 = body.split("## Tier 1", 1)[1].split("## Tier 2", 1)[0]
-    missing = sorted(c for c in TIER1 if f"**`{c}`**" not in tier1)
-    assert not missing, f"the collator's closed set omits {missing}"
+def _reader_codes() -> set[str]:
+    """Every code in the language reader's table: `| `ckt` | Chukchi | …`."""
+    import re
+    body = READER.read_text(encoding="utf-8")
+    return {c for row in re.findall(r"^\|.*\|$", body, re.MULTILINE)
+            for c in re.findall(r"`([a-z]{2,4})`", row)}
+
+
+def test_the_language_reader_can_write_every_code():
+    """A Tier-1 code missing from the table is one the language pass never
+    writes. `mul` is the exception the reader is told: the page writes it, for a
+    ruling of several codes."""
+    missing = sorted(TIER1 - {"mul"} - _reader_codes())
+    assert not missing, f"the language reader's table omits {missing}"
 
 
 def test_the_corpus_header_declares_exactly_the_set():
@@ -83,13 +91,12 @@ def test_the_corpus_header_declares_exactly_the_set():
     assert declared_tier1() == TIER1
 
 
-def test_the_skill_declares_no_code_the_set_does_not_carry():
-    """The converse: a documented code outside TIER1 gates nothing it promises."""
-    import re
-    body = SKILL.read_text(encoding="utf-8")
-    tier1 = body.split("## Tier 1", 1)[1].split("## Tier 2", 1)[0]
-    declared = set(re.findall(r"^- \*\*`([a-z]{2,3})`\*\*", tier1, re.MULTILINE))
-    assert declared <= TIER1, f"documented as Tier-1 but not in the set: {sorted(declared - TIER1)}"
+def test_the_reader_offers_no_code_langs_does_not_know():
+    """The converse: a code the table offers and `langs.py` lacks is one the
+    store refuses, after the pass has spent its reading on it."""
+    from harness.langs import LANGS
+    unknown = sorted(_reader_codes() - set(LANGS) - {"none"})
+    assert not unknown, f"the language reader offers codes langs.py lacks: {unknown}"
 
 
 # --- a tag with a script subtag is still its language ----------------------

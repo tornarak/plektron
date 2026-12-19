@@ -486,173 +486,67 @@ def test_moll_may_not_write_into_the_corpus():
     blocked(MOLL_GUARD, "Write", file_path="jesup/bogoras-chukchi/tei/1-031.xml", content="x")
 
 
-# --- collator ---------------------------------------------------------------
+# --- structure-patcher ------------------------------------------------------
 #
-# The third guard, and the first for a pass whose deliverable is a tracked file
-# rather than a proposal under `review/`. Two things make it differ from the two
-# above rather than being a copy of them: the raster is read directly (the collation
-# rules call the image "the only witness that matters", and `tei context` hands over
-# `page_image` for exactly that), and one verb is refused for *ordering* rather than
-# authority — `tei seam` is legitimate work that must happen later, done by someone
-# else, which is a refusal a generic "not in your surface" would teach the wrong
-# lesson about.
+# The guard for the pass that drafts a band's structure. Its one write is a
+# draft under `review/PP-NNN/patches/`; the store, `tei/patches/`, is entered
+# only through `tei patch --commit`, which checks the draft first, so a file
+# written there directly is the route around the check this refuses.
 
-COLLATOR_GUARD = REPO / ".claude/hooks/collator-guard.sh"
+SP_GUARD = REPO / ".claude/hooks/structure-patcher-guard.sh"
+DRAFT = "jesup/bogoras-chukchi/review/1-100/patches/mz_1-100_l33.xml"
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness tei claim",
-    "uv run harness tei context 1-075",
-    "uv run harness tei validate 1-075",
-    "uv run harness tei expand 1-075 --commit",
-    "uv run harness tei ids 1-075",
-    "uv run harness tei pair 1-075",
-    "uv run harness corpus normalize 1-075",
-    "uv run harness ocr zoom 1-075 --only 7,20",
-    "uv run harness ocr zoom 1-075 --only 7 --store gt",
-    "uv run harness find authority 'Dall, I, p. 375.'",
-    "uv run harness lexicon lookup kulu",
-    "uv run harness verbs show tei expand",
+    "uv run harness tei patch 1-100 --root jesup/bogoras-chukchi --by model:x",
+    "uv run harness tei patch 1-100 --root jesup/bogoras-chukchi",
+    "uv run harness tei patch 1-100 --root jesup/bogoras-chukchi --commit",
+    "uv run harness tei blocks 1-100",
+    "uv run harness ocr numbered 1-100 --store gt",
+    "uv run harness ocr zoom 1-100 31 32 --store gt --reason 'cell edges'",
+    "uv run harness verbs show tei patch",
 ])
-def test_the_collator_s_surface_runs_without_a_prompt(cmd):
-    allowed(COLLATOR_GUARD, "Bash", command=cmd)
-
-
-def test_the_collator_may_not_seam_its_own_page():
-    """The one refusal here that is about ordering rather than authority: under a
-    dispatched batch the neighbour may be half-written, so a page that seams itself
-    asserts a gap against a file nobody finished. The message has to say that, or a
-    collator concludes the verb was merely unavailable and looks for another route to
-    the same claim."""
-    err = blocked(COLLATOR_GUARD, "Bash",
-                  command="uv run harness tei seam 1-075 --continues --commit")
-    assert "coordinator" in err and "opens:" in err
+def test_the_patcher_s_surface_runs_without_a_prompt(cmd):
+    allowed(SP_GUARD, "Bash", command=cmd)
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness tei queue 1-075 1-076",
-    "uv run harness tei reconcile 1-075",
-    "uv run harness tei reservations --all",
-    "uv run harness tei ledger",
+    "uv run harness tei generate 1-100",
+    "uv run harness tei seam 1-100 --continues --commit",
+    "uv run harness tei patch --all",
+    "uv run harness ocr zoom 1-100 3 --commit",
+    "uv run harness tei patch 1-100 && rm -rf tei",
 ])
-def test_the_coordinator_s_view_of_the_batch_is_refused(cmd):
-    """A collator that can queue can deal itself pages; one that can reconcile is
-    auditing a run it is a subject of."""
-    blocked(COLLATOR_GUARD, "Bash", command=cmd)
+def test_nothing_else_is_the_patcher_s(cmd):
+    blocked(SP_GUARD, "Bash", command=cmd)
 
 
-def test_the_collator_reads_the_raster_directly():
-    """Unlike the reading loop, which meets the page through an indexed ladder. The
-    collation rules call the image the only witness that matters, and `tei context`
-    hands over `page_image` pointing straight at it — a guard refusing `scans/` here
-    would starve the pass of its primary evidence."""
-    allowed(COLLATOR_GUARD, "Read", file_path="jesup/bogoras-chukchi/scans/chukchi-1-075.png")
-
-
-def test_the_collator_reads_and_writes_its_own_page():
-    allowed(COLLATOR_GUARD, "Read", file_path="jesup/bogoras-chukchi/tei/chukchi-1-075.xml")
-    allowed(COLLATOR_GUARD, "Write", file_path="jesup/bogoras-chukchi/tei/chukchi-1-075.xml")
-
-
-def test_the_generated_baseline_is_readable_and_not_writable():
-    """The over-broad-arm failure this file's docstring names, caught in the act.
-
-    The write allow is `*/tei/chukchi-*.xml`, which matches `mz/tei/chukchi-1-075.xml`
-    exactly as well as `tei/chukchi-1-075.xml` — so before the refusal was added
-    ahead of it, a collator could overwrite the generated baseline it was reviewing
-    and leave `tei diff` comparing the review against itself. Reading it stays
-    allowed: it is the same page and there is nothing secret about it, the working
-    copy `tei claim` made is simply the one that gets edited."""
-    allowed(COLLATOR_GUARD, "Read", file_path="jesup/bogoras-chukchi/mz/tei/chukchi-1-075.xml")
-    err = blocked(COLLATOR_GUARD, "Write", file_path="jesup/bogoras-chukchi/mz/tei/chukchi-1-075.xml")
-    assert "tei diff" in err
-
-
-def test_normalize_is_measurement_here_and_never_a_write():
-    """Caught in the act on `1-031`: a collator ran `corpus normalize --commit` and
-    rewrote `review/1-031/proposal.json`, a signed reading record. The change was
-    correct by the spec and nobody's to make from inside a page review — the verb's
-    scope is the corpus and the collator's is one file. The contract asks for the
-    bare form; this holds the surface to it."""
-    allowed(COLLATOR_GUARD, "Bash",
-            command="uv run harness corpus normalize 1-031")
-    err = blocked(COLLATOR_GUARD, "Bash",
-                  command="uv run harness corpus normalize 1-031 --commit")
-    assert "review/1-031/proposal.json" in err
-
-
-def test_the_encyclopedia_is_readable_and_not_hand_editable():
-    """Judging whether a page means people:eskimo, people:inupiat or people:yupik
-    *is* reading the three glosses, so the entries are open. Editing them is not: the verb
-    parses before it writes and can only mint at `proposed`, while a hand-written
-    file can be malformed or can say `ratified`, which is a human's word."""
-    allowed(COLLATOR_GUARD, "Read", file_path="edition/entities/people/chukchi.md")
-    err = blocked(COLLATOR_GUARD, "Write",
-                  file_path="edition/entities/people/chukchi.md")
-    assert "entity new" in err
-
-
-def test_the_collator_may_propose_an_entry_and_not_ratify_one():
-    """The safety property that makes proposing safe: `entity new` writes
-    `status: proposed`, and `auto_forms` links only ratified entries, so nothing a
-    model mints reaches another page by itself. `ratify` is the act that changes
-    that, and it is off the surface."""
-    allowed(COLLATOR_GUARD, "Bash",
-            command="uv run harness entity new person:x --canonical X "
-                    "--since 1-021 --commit")
-    allowed(COLLATOR_GUARD, "Bash", command="uv run harness entity list")
-    blocked(COLLATOR_GUARD, "Bash",
-            command="uv run harness entity ratify person:x --commit")
-
-
-@pytest.mark.parametrize("path", [
-    "jesup/bogoras-chukchi/gt/ocr/chukchi-1-075.xml",
-    "jesup/bogoras-chukchi/mz/ocr/chukchi-1-075.xml",
-    "ocr/chukchi-1-075.xml",
-    "zones/chukchi-1-075.xml",
+@pytest.mark.parametrize("cmd", [
+    "uv run harness tei patch 1-100 --by ed",
+    "uv run harness tei patch 1-100 --by=ed",
 ])
-def test_the_raw_alto_is_refused_in_favour_of_context(path):
-    err = blocked(COLLATOR_GUARD, "Read", file_path=path)
-    assert "tei context" in err
+def test_a_model_names_itself(cmd):
+    """The store reads `ed` as ratified: a model drafting under it would enter
+    at a human's rank."""
+    assert "names itself" in blocked(SP_GUARD, "Bash", command=cmd)
 
 
-def test_the_keying_spec_is_refused_by_name():
-    """**The refusal outlived the transclusion, and its reason changed.** It used
-    to read "you already have it"; the collator no longer carries the spec and no
-    longer needs it, because the glyphs reach the page adjudicated and are gated
-    whole-token. A guard whose stated reason has gone stale is one an agent can
-    argue its way past, so the message is asserted and not just the block."""
-    err = blocked(COLLATOR_GUARD, "Read", file_path="keying_spec.md")
-    assert "never yours to originate" in err
-    assert "TRANSCLUDED" not in err
+def test_the_patcher_reads_the_scan_its_drafts_and_the_tei():
+    for p in ("jesup/bogoras-chukchi/scans/chukchi-1-100.png", DRAFT,
+              "jesup/bogoras-chukchi/tei/chukchi-1-100.xml"):
+        allowed(SP_GUARD, "Read", file_path=p)
+    blocked(SP_GUARD, "Read", file_path="jesup/bogoras-chukchi/gt/ocr/chukchi-1-100.xml")
 
 
-@pytest.mark.parametrize("path", [
-    "jesup/bogoras-chukchi/gt/ocr/chukchi-1-075.xml",
-    "edition/authorities.json",
-    "jesup/bogoras-chukchi/tei/corpus-header.xml",
-    "../elsewhere/tei/chukchi-1-075.xml",
-])
-def test_the_collator_writes_nowhere_else(path):
-    blocked(COLLATOR_GUARD, "Write", file_path=path)
-
-
-def test_no_corpus_form_of_anything():
-    blocked(COLLATOR_GUARD, "Bash", command="uv run harness tei validate --all")
-
-
-def test_an_operator_cannot_smuggle_a_second_command():
-    blocked(COLLATOR_GUARD, "Bash",
-            command="uv run harness tei validate 1-075 && rm -rf tei")
-
-
-def test_a_citation_with_punctuation_is_not_chaining():
-    """`find authority` takes a printed citation whole, semicolons and all. The
-    reading guard learned this the expensive way: a substring test refused ordinary
-    page text as "chaining", and readers rewrote Bogoras's punctuation to get past
-    it — a guard corrupting the data it exists to protect."""
-    allowed(COLLATOR_GUARD, "Bash",
-            command="uv run harness find authority 'Krause; see also Nordquist, II'")
+def test_the_patcher_writes_drafts_and_never_the_store():
+    allowed(SP_GUARD, "Write", file_path=DRAFT)
+    err = blocked(SP_GUARD, "Write",
+                  file_path="jesup/bogoras-chukchi/tei/patches/mz_1-100_l33.xml")
+    assert "--commit" in err
+    for p in ("jesup/bogoras-chukchi/tei/chukchi-1-100.xml",
+              "jesup/bogoras-chukchi/rulings/blocks.md",
+              "jesup/bogoras-chukchi/review/1-100/../../tei/patches/x.xml"):
+        blocked(SP_GUARD, "Write", file_path=p)
 
 
 # --- materials-reader: the same guard, one verb and one file wider ----------

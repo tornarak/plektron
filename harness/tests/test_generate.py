@@ -1533,7 +1533,7 @@ def test_no_printed_folio_means_the_join_did_not_run(tmp_path):
 
 def test_the_join_takes_the_printed_folio_and_never_a_prediction(tmp_path):
     """`expected_folio` is propagated through the seam ledger and inherits every
-    error upstream of it; `collator.md` forbids leaning on the `starts_here` mark
+    error upstream of it; the `starts_here` mark is never leaned on
     for exactly that reason. This joins on the folio the page itself prints, so a
     recognizer's `2S` for `28` — which `_FOLIO_RE` refuses rather than repairs —
     leaves the join unrun instead of joining on a repair."""

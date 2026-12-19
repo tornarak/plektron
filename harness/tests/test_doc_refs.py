@@ -39,7 +39,6 @@ DOCS = [
     "CLAUDE.md",
     "keying_spec.md",
     "harness/README.md",
-    ".claude/skills/transcribe-page/SKILL.md",
     ".claude/skills/rebuild-groundtruth/SKILL.md",
     "docs/segmentation.md",
     "docs/pipeline.md",
@@ -61,7 +60,7 @@ DOCS = [
     ".claude/skills/train-ocr/SKILL.md",
     ".claude/skills/read-moll-page/SKILL.md",
     ".claude/skills/rebuild-groundtruth/dispatch.md",
-    ".claude/agents/collator.md",
+    ".claude/agents/structure-patcher.md",
     ".claude/agents/groundtruth-reader.md",
     ".claude/rules/zones.md",
 ]
@@ -117,6 +116,9 @@ EXPECTED_ABSENT = {
     # authored (`docs/decisions.md`, "The TEI is a join"). The decision log and
     # the retired collation contract name it as history.
     "mz/tei",
+    # The retired collation contract itself (2026-12-19), named where its git
+    # history holds reasoning worth recovering rather than re-deriving.
+    ".claude/agents/collator.md",
     # Placeholders in worked examples, not files.
     "review/PP-NNN/proposal.json",
     "review/PP-NNN/decision.json",
@@ -312,5 +314,5 @@ def test_the_corpus_header_names_a_real_skill():
     nothing else checks that string."""
     text = (PROJECT / "tei" / "corpus-header.xml").read_text(encoding="utf-8")
     assert "transcriber_harness.md" not in text
-    assert ".claude/skills/transcribe-page/SKILL.md" in text
-    assert (REPO / ".claude/skills/transcribe-page/SKILL.md").exists()
+    assert ".claude/agents/structure-patcher.md" in text
+    assert (REPO / ".claude/agents/structure-patcher.md").exists()

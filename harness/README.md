@@ -1111,6 +1111,15 @@ building every page with a `Consulted` collector, so the generator itself says
 which rulings it reached. A dead override is an error, because it does not ask
 again: it falls through to the form table's answer.
 
+**`patch.py`** — structure patches (`tei/patches/`, loaded by `rulings.patches`):
+a `MainZone-Other` band's table, list, verse or dialogue, one TEI file per band,
+anchored like a block ruling. `splice` lays the generator's own marked-up band
+into the patch's elements and keeps none of the patch's characters, refusing
+(`Refused`) a patch whose text, whitespace aside, is not the band's in order, or
+that would cut something the generator marked in two. `report` is `tei patch`:
+drafts in `review/PP-NNN/patches/`, checked as the store checks them, installed
+with `--commit`.
+
 **The prompt every reader gets names no page**, and that is the invariant the
 module exists to hold: identity of a subagent's first turn is what makes its
 context cacheable, so a ref written into a prompt costs every sibling the whole
