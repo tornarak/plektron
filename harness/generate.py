@@ -81,6 +81,7 @@ from . import apparatus, citations, figrefs, keying, layout, provenance, rulings
 from .context import _running_title, tier1_terms
 from .detectors import EDGE_PUNCT, _lexicon, joined_words, midline_forms, resolve_break_hyphens
 from .entities import alias_index, auto_forms, load
+from .langs import is_tier1
 from .layout import stem_for
 from .lines import page_lines
 from .ns import TEI_NS
@@ -725,6 +726,12 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                 tags = (f'<foreign index="{t["index"]}">', "</foreign>")
             elif ruled[0] == rulings.NOT_FOREIGN:
                 continue
+            elif not is_tier1(ruled[0]):
+                # German, Russian, Latin: no Tier-1 glyphs to stamp, so no inner
+                # element and no handle — `tei expand` resolves only under a
+                # Tier-1 language, and an `@index` left behind is not TEI.
+                tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">',
+                        "</foreign>")
             else:
                 tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">'
                         f'<seg index="{t["index"]}">', "</seg></foreign>")

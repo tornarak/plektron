@@ -296,3 +296,12 @@ def test_a_quote_across_a_line_break_keeps_pendings_marker():
     """`pending` joins lines with ` / `; a quote that copies it is the book's."""
     assert rulings.unquoted(nfd('"They came to / Uweˊlen in the spring"'),
                             nfd("Uweˊlen"), BOOK) is False
+
+
+def test_a_non_tier1_language_is_a_plain_foreign(tmp_path):
+    """German or Russian has no Tier-1 glyphs to stamp: no inner `<seg>`, and no
+    `@index` that `tei expand` would never resolve."""
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | de | proposed | |"])
+    doc = _page(tmp_path)
+    assert f'<foreign xml:lang="de" resp="#llm">{FORM}</foreign>' in doc
+    assert "<seg" not in doc
