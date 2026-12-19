@@ -31,7 +31,6 @@ from .refs import (
     FOLIO_ZONES,
     _folio_in,
     _window_folio,
-    figure_number,
     norm_ref,
 )
 from .state import entry_state, foreign_terms_nearby, load_toc, toc_window
@@ -184,17 +183,14 @@ def _figures_on_page(ref: str, root: Path = Path(".")) -> list[dict]:
     with no captions and nothing said so. An empty caption here is `3-006` and
     `3-007`, artwork the book captions nowhere — two pages, not 252.
     """
-    from .figures import paired
-    out, seen = [], set()
-    for f in paired(ref, root)["figures"]:
-        # One record per *printed figure*, so the pictures sharing fig. 253's
-        # caption are one row and not two. Deduped on the caption itself rather
-        # than on the number, since an uncaptioned zone has neither.
-        if f["caption"] and f["caption"] in seen:
-            continue
-        seen.add(f["caption"])
-        out.append({"n": figure_number(f["caption"]), "caption": f["caption"]})
-    return out
+    # **The number is `figure_boxes`', the generator's own.** This used to run
+    # `figure_number` over the caption itself, a second rule for one fact: it
+    # missed a number printed at the caption's end (`1-037`: "… by W. Bogoras and
+    # W. Jochelson. Fig. 1."), and it never read the editor's patches in
+    # `edition/figure_numbers.json`. So `validate` refused figures the generator
+    # had placed correctly. `figure_boxes` dedupes on the caption, as this did.
+    from .figures import figure_boxes
+    return [{"n": f["n"], "caption": f["caption"]} for f in figure_boxes(ref, root)]
 
 
 

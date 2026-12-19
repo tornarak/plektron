@@ -34,6 +34,7 @@ from .entities import (
     disambiguations,
     ent_dir,
     load,
+    match,
     split_id,
 )
 from .generate import NOTE_MARKERS
@@ -1188,6 +1189,18 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
             # stale — the same maintenance property #gt has, and the only reason
             # a machine-applied rank is admissible at all.
             form = " ".join(span.split())
+            if form not in idx:
+                # **The page's case, back to the store's spelling, by the
+                # generator's own rule.** `entities.match` reaches a row by its
+                # case and every case above (`lookup.case_variants`): `CHUKCHEE`
+                # in a heading, `Small-pox` opening a sentence. An exact lookup
+                # here refused every link the ladder had placed. Only a single
+                # hit spanning the whole text resolves; the ladder never
+                # descends, so nothing is accepted the generator would not link.
+                whole = [h for h in match(form, idx)
+                         if h["start"] == 0 and h["end"] == len(form)]
+                if len(whole) == 1:
+                    form = whole[0]["form"]
             owner = autos.get(form)
             if owner is not None and idx[form][0]["scope"] == "first":
                 # The second `#mz` link on a `once` form derives from nothing:
@@ -1979,9 +1992,20 @@ def _rule_figures(root, q, ctx, r: Report) -> None:
     # handed over: a figure anchored on the wrong page is the error worth
     # catching, and only the book's own numbering can see it.
     printed = {f["n"] for f in ctx.get("figures_on_page", []) if f["n"]}
+    # Artwork `edition/figure_numbers.json` rules numbered nowhere (`3-006`'s
+    # kinship chart): an answer, not a parse that failed, so it stands bare.
+    none_ruled = 0
+    if ctx.get("root") and ctx.get("page_ref"):
+        from .figures import unnumbered
+        from .refs import norm_ref
+        page = norm_ref(ctx["page_ref"])
+        none_ruled = sum(1 for u in unnumbered(Path(ctx["root"]))
+                         if u.get("ref") and norm_ref(u["ref"]) == page)
     for fig in root.iter(q("figure")):
         n = fig.get("n")
-        if n is None:
+        if n is None and none_ruled:
+            none_ruled -= 1
+        elif n is None:
             r.errors.append("<figure> without n= — anchor it at the figure "
                             "number the caption prints")
         elif n not in printed:

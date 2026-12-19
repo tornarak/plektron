@@ -745,10 +745,11 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
 
     **A ruled language nests, one claim per element.** Where `lang_of` answers —
     an override, the language table, or an entity alias's language — the span is
-    `<foreign xml:lang="ckt" resp="#llm"><seg index="7">Uweˊlen</seg></foreign>`:
+    `<foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">Uweˊlen</seg></foreign>`:
     the outer `@resp` is the language's rank and holds no text of its own, the
-    inner `<seg>` holds the glyphs and takes `#gt` from `tei expand`, so neither
-    rank is made to speak for the other. That is the shape `<rs resp="#mz">`
+    inner `<seg>` holds the adjudicated glyphs at `#gt`, so neither rank is made
+    to speak for the other. Only an unruled form keeps a handle (`index`), the
+    question no store has answered yet. That is the shape `<rs resp="#mz">`
     already has over a `<foreign>`, and for the same reason. A form ruled not
     foreign (`none`) gets no wrap at all.
     """
@@ -777,8 +778,16 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                 tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">',
                         "</foreign>")
             else:
+                # **Expanded here, not by a later pass.** The text is
+                # `tier1_terms`' — the adjudicated glyphs out of `gt/ocr/`, which
+                # is all `tei expand` ever checked it against — so the glyphs
+                # are `#gt` as written (`validate.ADOPTED`, spelled out: that
+                # module imports this one), and `validate` re-derives the claim
+                # from `gt/ocr/` on every run. No page is authored any more
+                # (`docs/decisions.md`, "The TEI is a join"), so there is no
+                # collated copy for an expand step to stamp.
                 tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">'
-                        f'<seg index="{t["index"]}">', "</seg></foreign>")
+                        '<seg resp="#gt">', "</seg></foreign>")
             spans.append((base + i, base + i + len(t["text"]), *tags))
     return spans
 

@@ -2,9 +2,9 @@
 
 `edition/lexicon/languages/` rules a form (`forms.md`) or one occurrence of it
 (`overrides.md`); an entity alias's language is the rule's fallback. The page
-carries `<foreign xml:lang resp><seg index>…</seg></foreign>` — the language's
-rank on the outer element, the glyphs' on the inner — and `validate`
-re-derives the language's rank from the stores.
+carries `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>` — the
+language's rank on the outer element, the glyphs' on the inner — and `validate`
+re-derives both from their stores.
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def _page(tmp_path: Path) -> str:
 
 
 def _claim(doc: str) -> tuple[str, str] | None:
-    m = re.search(r'<foreign xml:lang="([^"]+)" resp="([^"]+)"><seg index="\d+">'
+    m = re.search(r'<foreign xml:lang="([^"]+)" resp="([^"]+)"><seg resp="#gt">'
                   + re.escape(FORM) + r"</seg></foreign>", doc)
     return (m.group(1), m.group(2)) if m else None
 
@@ -151,18 +151,19 @@ def test_a_gt_language_whose_ruling_was_withdrawn_fails(tmp_path):
     assert _lang_errors(_errors(tmp_path, doc))
 
 
-def test_expand_stamps_the_glyphs_not_the_language(tmp_path):
-    """`tei expand` resolves the inner handle and rewrites the inner rank; the
-    language keeps its own."""
-    from harness.expand import expand_page
+def test_the_generator_writes_the_glyphs_at_gt_and_the_gate_rederives_them(tmp_path):
+    """No collated copy is left for `tei expand` to stamp: the generator writes
+    the adjudicated glyphs at `#gt` itself, the language keeps its own rank, and
+    `validate` re-derives the glyphs from `gt/ocr/` — so a page whose glyphs
+    were edited after generation fails."""
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | proposed | |"])
     doc = _page(tmp_path)
-    _errors(tmp_path, doc)                      # writes tei/chukchi-1-021.xml
-    rep = expand_page("1-021", tmp_path, commit=True)
-    assert [x["element"] for x in rep["resolved"]] == ["seg"]
-    got = (tmp_path / "tei" / "chukchi-1-021.xml").read_text(encoding="utf-8")
     assert (f'<foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">{FORM}</seg>'
-            f"</foreign>") in got
+            f"</foreign>") in doc
+    assert "index=" not in doc
+    assert not [e for e in _errors(tmp_path, doc) if "seg" in e or "#gt" in e]
+    forged = doc.replace(FORM, nfd("Uweˊlɪn"))
+    assert [e for e in _errors(tmp_path, forged) if "#gt" in e]
 
 
 # --- the pass: pending, and a reader's batch merged ---------------------------
