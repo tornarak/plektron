@@ -244,8 +244,13 @@ in for an unread glyph.
   placement, `#mz` links and `<foreign>` handles off the pass (`docs/pipeline.md`
   §4: it "has contracted, rung by rung"). Each section should be read against
   what the generator now does before any pilot is dispatched, and §1 goes whole
-  if the entry above is settled as proposed.
-- **Collation could write rulings rather than pages** (proposed 2026-12-18).
+  if the entry above is settled as proposed. **Overtaken 2026-12-18**: with
+  collation retired (the entry below), the contract is not trimmed but replaced
+  by a structure-patch contract a fraction of its size.
+- ~~**Collation could write rulings rather than pages**~~ **Adopted 2026-12-18**
+  (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). What
+  is still open is the migration: the seam's store, structure patches, and
+  retiring `tei/` as an authored store. The proposal as written:
   As built, a collator edits a copy of the generated page, and every later change
   upstream — a `gt/ocr/` correction, an entity curated, a generator fix — leaves
   that copy `drifted`, with its edits to be carried across by hand. Every rung of

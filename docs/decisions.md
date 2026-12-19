@@ -1699,3 +1699,60 @@ than a stale one standing beside the label as a second opinion it no longer is.
 What was given up is a reader's eye on cases the filter cannot see: a hanging
 indent, a page set in some unusual way. Those surface as disagreements, and the seam
 reports a disagreement rather than resolving it.
+
+## The TEI is a join, and collation is not a pass
+
+Settled 2026-12-18. **No page of the TEI is authored.** Every judgement a page
+needs lives once, in a store keyed by what it judges. The generator joins the
+stores on every run, and its output is the edition. `tei/` as a store of
+hand-edited pages, and collation as a pass that writes them, are retired. The
+proposal in `docs/open-questions.md` ("Collation could write rulings rather than
+pages") is what this adopts.
+
+**How it was reached: by subtraction, one judgement at a time.** The collator
+used to answer every question a page raised, on a copy of the generated page.
+Each question turned out to have a key outside the page:
+- a form's language, the form (`edition/lexicon/languages/`);
+- a line-end hyphen, the word (`config/hyphens.md`);
+- a markerless note, its first line's `@ID` (`config/notes.md`);
+- the seam's ink witness, a measurement (`data/opens.json`);
+- an unnumbered figure, its zones (`edition/figure_numbers.json`);
+- a two-column list's reading order, a band (`gt/zones/_columns.json`);
+- what a `MainZone-Other` band is, its two end lines (`config/blocks.md`).
+
+After those, the census of 2026-12-18 left 35 bands needing structure (tables,
+lists with headings inside them, verse), one folio, and the entity candidates.
+That is about 40 pages of work, not a pass over 717. Meanwhile every
+upstream edit left a hand-edited copy `drifted`, its answers to be carried
+across by hand. That merge is the cost the stores remove: a ruling keyed by
+what it judges outlives regeneration by construction.
+
+**The stores are the normalized side; the TEI is the denormalized one.** A fact
+lives once, in its store. The page is a view over the stores, rebuilt and never
+edited. So:
+- `tei diff` and `drifted` lose their purpose, since there is no hand-edited
+  copy to compare;
+- the seam's `@part`, `@prev` and `@next` need a store of their own;
+- `tei ledger` reads stores, not committed pages.
+
+**Each store carries its own provenance.** A row says who proposed it (`by`), at
+what rank (`status`: proposed renders `#llm`, ratified renders `#gt`, which
+`tei validate` re-derives from the store), and what it was judged against
+(`seen`, where the store has it). An anchor that no longer resolves applies to
+nothing, and its question comes back: `tei rulings` lists such rows and fails
+on the kinds that would answer differently. The firewall is unchanged. No row
+adopts a glyph, and a rank rises only by a human changing `proposed` to
+`ratified`.
+
+**Structure no kind name can carry becomes a patch with a text guard.** A table,
+a list or verse is a TEI fragment for its band, keyed like a block ruling. The
+fragment's text, with tags stripped, must equal the band's text. So a patch can
+add structure but cannot change a character, and a model writing one cannot
+smuggle in a reading.
+
+**What was given up: a reader of every page.** Three of the collator's duties
+had no comment to prompt them: a Tier-1 form that is a name, a figure reference
+scoped to the wrong plate, and an English OCR slip. A whole-page reader would
+have caught such things in passing. They become targeted worklists, not a
+reason to read 717 pages. That is a real loss for any defect no worklist
+anticipates.
