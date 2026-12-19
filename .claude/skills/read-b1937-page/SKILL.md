@@ -136,7 +136,12 @@ left, the `‖`/`{?}`/sense-number counts. A re-keyed gloss turns its English
 **stale** by digest, and stale English is re-translated, never edited to fit.
 The doubt notes are the pass's second use: a translator reading the Russian
 closely is a witness to its misreadings, so check each doubt against the scan
-before the English is trusted.
+before the English is trusted. **Read the row's `note` first**: a word the
+translator doubts may already carry a ruling against the scan (165's
+`охончательно`, ruled as printed, was nearly "corrected" back to the text
+layer's `окончательно` off a 3× crop; at 5× it is plainly `х`). The text layer
+corrects as it reads, so where it alone disagrees with a careful note, the
+note stands.
 
 ## If you are reading a page yourself
 
