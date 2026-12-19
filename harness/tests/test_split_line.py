@@ -1,0 +1,85 @@
+"""`ocr split`: one gt/ocr/ line the segmenter ran across a gutter, parted in two."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+from conftest import A4_300, write_scan
+
+from harness.corrections import load_lines, split_line
+from harness.lines import page_lines
+
+REF = "1-100"
+TEXT = "1. Teñ-uweˊlᴇ (“quite black”). 9. Čêˊčhên (“under-leg grayish”"
+#: The two entries' ink: left 585–1200, right 1560–2350, a bare gutter between.
+INK = ((585, 2511, 1200, 2561), (1560, 2511, 2350, 2561))
+
+
+def _page(tmp_path: Path) -> Path:
+    import unicodedata
+    write_scan(tmp_path, REF, ink=INK)
+    w, h = A4_300
+    p = tmp_path / "gt" / "ocr" / f"chukchi-{REF}.xml"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    text = unicodedata.normalize("NFD", TEXT)
+    p.write_text(
+        '<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#"><Layout>'
+        f'<Page WIDTH="{w}" HEIGHT="{h}"><PrintSpace><TextBlock ID="b">'
+        '<TextLine ID="l0" HPOS="585" VPOS="2400" WIDTH="1767" HEIGHT="50" '
+        'BASELINE="585 2440 2352 2440"><String CONTENT="above"/></TextLine>'
+        '<TextLine ID="l1" HPOS="585" VPOS="2511" WIDTH="1767" HEIGHT="50" '
+        'BASELINE="585 2541 2352 2541"><Shape><Polygon POINTS="585 2511 2352 2511 '
+        f'2352 2561 585 2561"/></Shape><String CONTENT="{text}"/></TextLine>'
+        '</TextBlock></PrintSpace></Page></Layout></alto>', encoding="utf-8")
+    dec = tmp_path / "review" / REF / "decision.json"
+    dec.parent.mkdir(parents=True, exist_ok=True)
+    dec.write_text(json.dumps({"ref": REF, "lines": {
+        "0": {"text": "above", "edited": False},
+        "1": {"text": text, "edited": False}}}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    return p
+
+
+def test_a_dry_run_reports_the_halves_and_writes_nothing(tmp_path):
+    p = _page(tmp_path)
+    before = p.read_bytes()
+    rep = split_line(REF, 1, 1380, "9. Č", tmp_path)       # a typed, precomposed Č
+    assert rep["left"].endswith("black”).") and rep["right"].startswith("9. ")
+    assert p.read_bytes() == before and load_lines(REF, tmp_path) == []
+
+
+def test_a_cut_through_ink_is_refused_and_says_where_the_paper_is_bare(tmp_path):
+    _page(tmp_path)
+    with pytest.raises(ValueError, match=r"bare runs .* 1201–1559"):
+        split_line(REF, 1, 900, "9. Č", tmp_path)
+
+
+@pytest.mark.parametrize("before", ["X", "1. ", "“"])
+def test_the_text_cut_must_occur_once_and_not_at_the_start(tmp_path, before):
+    _page(tmp_path)
+    with pytest.raises(ValueError, match="exactly once"):
+        split_line(REF, 1, 1380, before, tmp_path)
+
+
+def test_a_committed_split_keeps_the_left_identity_and_adds_the_right(tmp_path):
+    p = _page(tmp_path)
+    split_line(REF, 1, 1380, "9. Č", tmp_path, commit=True)
+    recs = {r["line_id"]: r for r in page_lines(p, tmp_path, ref=REF)}
+    assert recs["l1"]["index"] == 1 and recs["l1"]["width"] == 1380 - 585
+    assert recs["l1"]["text"].endswith("black”).")
+    right = [r for r in recs.values() if r["src"] == "corr"]
+    assert [r["text"][:3] for r in right] == ["9. "]
+    assert right[0]["hpos"] == 1380
+    dec = json.loads((tmp_path / "review" / REF / "decision.json").read_text())
+    assert dec["lines"]["1"]["text"].endswith("black”).")
+    assert "split at x 1380" in dec["lines"]["1"]["note"]
+
+
+def test_nothing_is_retyped(tmp_path):
+    """The two halves are the line, divided: every character kept, in order."""
+    import unicodedata
+    _page(tmp_path)
+    rep = split_line(REF, 1, 1380, "9. Č", tmp_path)
+    whole = unicodedata.normalize("NFD", TEXT)
+    assert rep["left"] + " " + rep["right"] == whole

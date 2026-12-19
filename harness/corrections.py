@@ -226,6 +226,128 @@ def save_lines(ref: str, boxes: list[dict], root: Path = Path("."),
     return {"ref": ref, "path": str(p), "lines": len(boxes), "removed": False}
 
 
+# --------------------------------------------------------------- splitting a line
+
+#: Half-width of the strip at the cut that must hold no ink: a cut through a
+#: letter would part a glyph between two lines.
+SPLIT_CLEAR_PX = 4
+
+
+def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."),
+               commit: bool = False) -> dict:
+    """Part one `gt/ocr/` line that the segmenter ran across a gutter into two.
+
+    `1-100`'s colour list is two columns, and the segmenter boxed four of its rows
+    as single lines from the left margin to the right — "1. Teñ-uweˊlᴇ … 9.
+    Čêˊčhên-yaˊqɪlhɪn …" in one string — so no reading order can set the lists
+    apart (`lines.column_rulings`). This divides it: **the left part keeps the
+    line's identity** (`index`, `@ID`), its box cut at x `at` and its text cut
+    before `before`; **the right part becomes a correction** in `gt/lines/`, the
+    store for lines a human drew, under a `corr_` id of its own.
+
+    **Nothing is retyped**: the text is divided at a substring that must occur once
+    in the line and not at its start, so no glyph is read afresh. **The cut must
+    fall on bare paper** — no ink in the strip `SPLIT_CLEAR_PX` either side of `at`
+    across the line's height, on the scan — or it would part a letter.
+
+    The adjudicated record moves with it: `review/<ref>/decision.json`'s text for
+    the line becomes the left part, with a note saying where the rest went, so a
+    revision `ocr restore` (which reads `gt/ocr/`'s geometry and the decision's
+    text) cannot put the merged line back. Report by default; `commit` writes.
+    """
+    import unicodedata
+
+    from .lines import ink_mask
+    from .paths import scan_for
+    from .zones import raster_size
+
+    ref = norm_ref(ref)
+    before = unicodedata.normalize("NFD", before)   # the store is NFD; a typed Č is not
+    alto = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+    tree = etree.parse(str(alto))
+    lines = list(tree.iter("{*}TextLine"))
+    if not 0 <= index < len(lines):
+        raise ValueError(f"{ref}: no line {index} — gt/ocr/ holds {len(lines)}")
+    tl = lines[index]
+    s = tl.find("{*}String")
+    text = (s.get("CONTENT") or "") if s is not None else ""
+    x, y = int(tl.get("HPOS")), int(tl.get("VPOS"))
+    w, h = int(tl.get("WIDTH")), int(tl.get("HEIGHT"))
+    if not x < at < x + w:
+        raise ValueError(f"{ref} line {index}: x {at} is not inside its box, {x}–{x + w}")
+    if text.count(before) != 1 or text.startswith(before):
+        raise ValueError(f"{ref} line {index}: {before!r} must occur exactly once, "
+                         f"and not at the start, in {text!r}")
+    cut = text.index(before)
+    left, right = text[:cut].rstrip(), text[cut:].strip()
+
+    page = tree.getroot().find(".//{*}Page")
+    size = (int(page.get("WIDTH")), int(page.get("HEIGHT")))
+    if size != tuple(raster_size(ref, root)):
+        raise ValueError(f"{ref}: gt/ocr/ is {size} and the scan "
+                         f"{tuple(raster_size(ref, root))}; the ink check needs one "
+                         "coordinate space")
+    mask = ink_mask(scan_for(ref, root))
+    strip = mask[y:y + h, at - SPLIT_CLEAR_PX:at + SPLIT_CLEAR_PX + 1]
+    if strip.any():
+        # Say where the paper is bare, so the next aim is a measurement rather
+        # than a guess: the widest runs of inkless columns across the line.
+        cols = mask[y:y + h, x:x + w].any(axis=0)
+        runs, start = [], None
+        for i, inked in enumerate([*cols, True]):
+            if not inked and start is None:
+                start = i
+            elif inked and start is not None:
+                runs.append((i - start, x + start, x + i - 1))
+                start = None
+        gaps = ", ".join(f"{a}–{b} ({n} px)" for n, a, b in sorted(runs)[::-1][:3])
+        raise ValueError(f"{ref} line {index}: there is ink at x {at} across the "
+                         f"line — a cut there parts a letter. The widest bare runs "
+                         f"in the line are at x {gaps}")
+
+    cid = f"{CORR_ID_PREFIX}{ref}-{y}-{at}"
+    rep = {"ref": ref, "index": index, "line_id": tl.get("ID"), "at": at,
+           "left": left, "right": right, "right_id": cid, "commit": commit}
+    if not commit:
+        return rep
+
+    # The left part, in place: box, baseline, polygon and text.
+    base = (tl.get("BASELINE") or f"{x} {y + h} {x + w} {y + h}").split()
+    by = base[1] if len(base) > 1 else str(y + h)
+    tl.set("WIDTH", str(at - x))
+    tl.set("BASELINE", f"{x} {by} {at} {by}")
+    poly = tl.find("{*}Shape/{*}Polygon")
+    if poly is not None:
+        poly.set("POINTS", f"{x} {y} {at} {y} {at} {y + h} {x} {y + h}")
+    if s is not None:
+        s.set("CONTENT", left)
+        if s.get("WIDTH") is not None:
+            s.set("WIDTH", str(at - x))
+    tmp = tmp_for(alto)
+    alto.with_suffix(".xml.prev").write_bytes(alto.read_bytes())
+    tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", standalone=None)
+    tmp.replace(alto)
+
+    # The right part, as a correction beside any already drawn.
+    held = [{k: r[k] for k in ("id", "x0", "y0", "x1", "y1", "text")}
+            for r in load_lines(ref, root)]
+    save_lines(ref, held + [{"id": cid, "x0": at, "y0": y, "x1": x + w,
+                             "y1": y + h, "text": right}], root)
+
+    # The adjudicated record, so a revision restore keeps the split.
+    dec = Path(root) / "review" / ref / "decision.json"
+    if dec.exists():
+        data = json.loads(dec.read_text(encoding="utf-8"))
+        line = (data.get("lines") or {}).get(str(index))
+        if line is not None:
+            line["text"] = left
+            line["note"] = (f"split at x {at}: the right column's text is "
+                            f"{cid} in gt/lines/")
+            # The review server's own format, to the byte: indent 1, no final newline.
+            write_atomic(dec, json.dumps(data, ensure_ascii=False, indent=1))
+    return rep
+
+
 # --------------------------------------------------------------- the shared core
 
 def load_exemptions(store: Path, name: str = INK_EXEMPT_JSON

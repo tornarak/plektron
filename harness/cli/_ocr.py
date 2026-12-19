@@ -242,6 +242,21 @@ def register(cli):
                    "sweep, at a raster read per page"))
     add_jobs(p)
 
+    p = add("split", help="part one gt/ocr/ line the segmenter ran across a gutter: "
+            "the left part keeps the line's identity, its box cut at --at and its "
+            "text cut before --before; the right part becomes a correction in "
+            "gt/lines/. Nothing is retyped, and the cut must fall on bare paper. "
+            "Report by default")
+    arg(p, "ref", metavar="PP-NNN")
+    arg(p, "index", type=int, metavar="LINE")
+    opt(p, "--at", type=int, required=True, metavar="X",
+        help="the x of the cut, in the gutter, in the line's own coordinates")
+    opt(p, "--before", required=True, metavar="TEXT",
+        help="where the text divides: the right part starts here. Must occur "
+             "once in the line, and not at its start")
+    opt(p, "--commit", is_flag=True,
+        help="write gt/ocr/, gt/lines/ and the decision; report otherwise")
+
     p = _store(add("edit", pageable=False,
                help="the line-correction editor in the browser: adopt a band "
                     "`gaps` found as a line, or rule it not type. The human end "
@@ -1216,6 +1231,17 @@ def _refuse_apparatus(ref: str, spec: str | None, a) -> None:
         "printed number runs wider than its box, `ocr gaps` says so and you key "
         "what is printed. Re-run naming only the lines you have a letterform "
         "question about.")
+
+
+def run_split(a) -> int:
+    from ..corrections import split_line
+    from ..refs import norm_ref
+    try:
+        rep = split_line(norm_ref(a.ref), a.index, a.at, a.before, a.root, a.commit)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from e
+    out(a, rep)
+    return 0
 
 
 def run_zoom(a) -> int:

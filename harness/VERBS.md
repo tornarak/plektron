@@ -604,6 +604,17 @@ PATTERN          a Python regular expression, normalized to NFD before it compil
 --root --json --toon --pager
 ```
 
+### ocr split PP-NNN LINE
+**Does** parts one `gt/ocr/` line the segmenter ran across a gutter. The left part keeps the line's identity — its index and `@ID` — with its box cut at `--at` and its text cut before `--before`; the right part becomes a correction in `gt/lines/` under a `corr_` id of its own. The adjudicated record follows: the line's text in `review/PP-NNN/decision.json` becomes the left part, with a note naming where the rest went, so a revision `ocr restore` cannot put the merged line back.
+**Reads** `gt/ocr/`, `gt/lines/`, the decision, `scans/`. **Writes** `gt/ocr/` (with `.prev`), `gt/lines/` and the decision, with `--commit`. **Exit** 0; 2 on a cut it refuses.
+**Note** **nothing is retyped and the cut must fall on bare paper.** The text divides at a substring that occurs once in the line and not at its start, normalized to NFD as the store is, so no glyph is read afresh; and the strip either side of `--at` across the line's height must hold no ink on the scan, or the cut would part a letter. A refused cut reports the line's widest bare runs, so the next aim is a measurement. `1-100`'s colour list is why it exists: four rows boxed as single lines from margin to margin, two entries in each string, which no reading order can set apart until they are two lines (`gt/zones/_columns.json`, `docs` in `harness/README.md`).
+```
+--at X         the x of the cut, in the gutter, in the line's own coordinates
+--before TEXT  where the text divides: the right part starts here
+--commit       write gt/ocr/, gt/lines/ and the decision; report otherwise
+--root --json --toon --pager
+```
+
 ### ocr edit [REF ...]
 **Does** the line-correction editor in the browser — the human end of `gaps`, and `zones edit`'s sibling one stage down. Adopt a band as a line, rule it not type, or rule it already keyed by a line whose box strangled it; the verdicts in one sitting, because deciding between them is one act.
 **Reads** the `--store` store, `scans/`, `gt/zones/` and `gt/lines/` with both `_ink_exempt.json` layers, `gt/fig/`, `config/zones.json`.
