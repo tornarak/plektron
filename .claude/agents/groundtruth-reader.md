@@ -820,7 +820,9 @@ ladder, the instruments, what a `note` may claim — is the reader's contract,
   10 key is evidence and binds.
 - **NFD, corpus-wide.** `harness corpus normalize` is the gate.
 - **ASCII policy, scoped to Tier-1.** Inside `ckt`/`kpy`/`ypk`/`xcv`/`eve`/`ipk`/
-  `itl`/`yux`, U+002D is the only hyphen and the §3 lookalike greps run. English
+  `itl`/`yux`/`krk`, and the two answers that are not languages — `und` (the book
+  does not settle it) and `mul` (several) — U+002D is the only hyphen and the §3
+  lookalike greps run: the form is in the notation whatever its language. English
   prose reproduces the print, **curly quotes included** — the book sets them and
   a straight quote is never on the paper. `validate.FORBIDDEN_PROSE` and the
   scoped greps enforce it.
