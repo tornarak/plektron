@@ -475,6 +475,14 @@ def reading_order(recs: list[dict]) -> list[dict]:
     Records with no geometry sort last, in index order: they cannot be placed, and
     guessing a position for them would be worse than admitting it.
     """
+    out = _banded(recs)
+    for rank, r in enumerate(out):
+        r["y_rank"] = rank
+    return out
+
+
+def _banded(recs: list[dict]) -> list[dict]:
+    """`reading_order`'s banding, without the ranks: the order alone."""
     placed = [r for r in recs if r.get("vpos") is not None]
     unplaced = [r for r in recs if r.get("vpos") is None]
     ordered = sorted(placed, key=_baseline_y)
@@ -495,6 +503,79 @@ def reading_order(recs: list[dict]) -> list[dict]:
         band.append(r)
     out += sorted(band, key=lambda r: (r["hpos"] if r["hpos"] is not None else 0))
     out += sorted(unplaced, key=lambda r: r["index"])
+    return out
+
+
+#: The column rulings, beside the zone store's other band-scoped rulings.
+COLUMNS_JSON = "_columns.json"
+
+
+def column_rulings(ref: str, root: Path = Path(".")) -> list[dict]:
+    """This page's rulings from `gt/zones/_columns.json`: `{y0, y1, split, note}`.
+
+    **Two lists set side by side read down, not across.** Row banding is right
+    for a table — `3-005`'s headword and its gloss are one row — and wrong for
+    `1-359`'s gazetteer, two independent lists whose rows only happen to align,
+    where reading across splices `Колючинъ` from the right list between `Iˊlir`
+    and its own `Култусно`. Which a block is cannot be told from geometry; it is
+    a reading of the page, so it is a human's ruling, scoped like
+    `_para_exempt.json` to a band and carrying a required note.
+
+    **A malformed or unreadable file raises**, where the exemption ledgers read
+    as empty: a ruling lost here silently reorders text, which is the failure
+    `reading_order` exists to refuse. Coordinates are the lines' own, as
+    `ocr lines` reports them.
+    """
+    import json
+
+    from .zones import zone_dir
+    p = zone_dir(root) / COLUMNS_JSON
+    if not p.exists():
+        return []
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{p}: not readable JSON ({e}) — a column ruling lost "
+                         "would silently reorder its page") from e
+    rows = data.get(norm_ref(ref), [])
+    for r in rows:
+        if not (isinstance(r.get("y0"), int) and isinstance(r.get("y1"), int)
+                and isinstance(r.get("split"), int) and r["y0"] < r["y1"]
+                and str(r.get("note", "")).strip()):
+            raise ValueError(f"{p}: {ref}: {r!r} — a column ruling needs integer "
+                             "y0 < y1, an integer split, and a note")
+    return rows
+
+
+def _centre(r: dict, axis: str) -> float | None:
+    pos, size = ("vpos", "height") if axis == "y" else ("hpos", "width")
+    if r.get(pos) is None:
+        return None
+    return r[pos] + (r.get(size) or 0) / 2
+
+
+def columned_order(recs: list[dict], rulings: list[dict]) -> list[dict]:
+    """`reading_order`, with each ruled span read down its left column and then
+    its right — each column banded as the page is, so a list whose entries are
+    themselves two cells (a native name and its Russian) still reads across
+    within the column. The block stands where its span begins; everything
+    outside the rulings is ordered exactly as before."""
+    blocks: list[list[dict]] = [[] for _ in rulings]
+    rest: list[dict] = []
+    for r in recs:
+        y = _centre(r, "y")
+        at = next((i for i, c in enumerate(rulings)
+                   if y is not None and c["y0"] <= y < c["y1"]), None)
+        (blocks[at] if at is not None else rest).append(r)
+    out = _banded(rest)
+    for c, block in sorted(zip(rulings, blocks, strict=True), key=lambda cb: -cb[0]["y0"]):
+        if not block:
+            continue
+        left = [r for r in block if (_centre(r, "x") or 0) < c["split"]]
+        right = [r for r in block if (_centre(r, "x") or 0) >= c["split"]]
+        cut = next((i for i, r in enumerate(out)
+                    if (_baseline_y(r) or 0) >= c["y0"]), len(out))
+        out[cut:cut] = _banded(left) + _banded(right)
     for rank, r in enumerate(out):
         r["y_rank"] = rank
     return out
@@ -747,6 +828,8 @@ def page_lines(alto_path: Path, root: Path | None = None,
         for rec in out[before:]:
             rec["src"] = "corr"
             rec["in_figdesc"] = rec["in_graphic"] = rec["figdesc_straddle"] = None
+        if rulings := column_rulings(found, at):
+            return columned_order(out, rulings)
     return reading_order(out)
 
 

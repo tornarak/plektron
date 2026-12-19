@@ -23,7 +23,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all | `ocr edit` (geometry), `ocr restore --commit` (text) |
 | `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `restore` copies this skeleton into it. Derived, ignored | `ocr predict` |
 | `gt/fig/` | 252 figure ALTOs, geometry only, **no `TextLine` at all** | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) |
-| `gt/zones/` | the **current** segmentation: seven types, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
+| `gt/zones/` | the **current** segmentation: seven types, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json gt/zones/_columns.json` | `zones edit` |
 | `mz/zones/` | what the trained segmenter emitted: raw kraken ALTO, free polygons, kraken's ids. Derived, ignored | `zones predict` |
 | `tei/` | the collation output, and the system of record for seam state — including `corpus-header.xml`, which is a fragment, not a page | the collation pass, `tei seam --commit` |
 | `mz/tei/` | the generated first-draft page, by rule from `gt/zones/` + `gt/ocr/`. Derived, ignored; **no view over the tei pair**, since naming the two apart is the point | `tei generate` |
@@ -877,6 +877,14 @@ questions came back on every run. All three are scoped to a band and never to a
 page — the checks are the only thing that can see a dropped zone or a lumped
 paragraph, and a page-wide suppression would hide the next one. All three keep
 reporting what they excuse, flagged and carrying the note.
+
+`_columns.json` is a ruling of another kind: not an excuse but a reading. It says a
+span of a page holds two lists side by side, read down the left list and then the
+right, where `lines.reading_order` would read across rows as for a table — the
+gazetteer on `1-359`, whose lists spliced into each other. `page_lines` applies it
+(`lines.columned_order`), so every consumer of reading order inherits it. Scoped to
+a vertical span with a gutter `split` and a required note; **a malformed file
+raises**, since a ruling lost here reorders text with no signal at all.
 
 The editor's **store selector** (`/`, or the three HUD pills) is orthogonal to the
 itinerary: the itinerary chooses the pages, the selector chooses whose reading of
