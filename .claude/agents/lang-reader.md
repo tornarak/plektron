@@ -75,6 +75,11 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 
 Never write `mul`; several codes say it, and the page writes `mul` for them.
 
+**A language the table lacks is never its nearest neighbour.** Where the book
+names one — "Its Kerek name is" — write `und`, name the language in the note, and
+list it in your report. Adding a code is the editor's act, made with the book's
+evidence in view; a neighbour's code is a confident wrong answer.
+
 **A form whose contexts disagree** — the Chukchee word on one page, the Koryak
 on another — gets **no form row**. Give **every** occurrence an override row,
 keyed by its `page` and `line` exactly as `pending` printed them, `und` where that
