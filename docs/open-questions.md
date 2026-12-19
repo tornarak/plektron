@@ -266,7 +266,13 @@ in for an unread glyph.
     unanchored note**: (ref, marker).
   - **the opens witness and the folio**: a per-ref record a reader writes, kept
     apart from the zone label — two witnesses only while they stay two files.
-  - **heading, table or verse for `MainZone-Other`**: below.
+  - **heading or verse for `MainZone-Other`**: below. **A table stays the
+    collator's** (the editor's ruling, 2026-12-18): building rows and cells from a
+    scan is a reading, of the kind that decades of work on scanned tables never
+    made mechanical and a model reading the page now does well. `1-147`'s
+    dog-call table shows why a rule could not: cells running over three lines,
+    and the segmenter's lines merging up to four cells, which a model rebuilds
+    off the scan where a grid ruling would first need a dozen line splits.
 
   **Line identity holds.** Every line in `gt/ocr/` carries an ALTO `@ID` minted
   at segmentation (`mz_1-100_l7`); nothing in the harness renumbers or deletes a
