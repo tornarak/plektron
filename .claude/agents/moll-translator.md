@@ -94,10 +94,12 @@ a local reader and the cross-book comparison, and is never published.
   хатыр. Khatyrka; кого-л. / чего-л. / что-л. sb / sth.
 - **Stress accents on the Russian are not carried**: they are Moll's
   pronunciation aid for Russian, and `en-check` fails an accented word left
-  in the English. Chukchi is almost never accented, but where the record
-  prints an accent on a Chukchi word (`ры́тык`, a loan like `сове́т`), carry it
-  exactly and **name the word in `note`** ("ры́тык is Chukchi, accented as
-  keyed"): a named word passes. Never drop an accent from Chukchi to pass.
+  in the English. Moll never prints an accent on Chukchi (loans included:
+  all 11 the record once held were keying slips, 2026-12-18). Where the record
+  has one, carry it exactly as keyed and **name the word in `note`** as a
+  likely keying slip ("ры́тык: accent on Chukchi, likely a keying slip"): a
+  named word passes, and the coordinator checks the scan. Never drop an accent
+  from Chukchi to pass.
 - **Species**: an English name only where it is the same species beyond
   doubt; otherwise literal, with a note. Never supply a binomial.
 
