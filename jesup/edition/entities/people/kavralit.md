@@ -11,6 +11,8 @@
 | Kavraˊlɪn | ckt | yes | |
 | kavraˊlɪt | ckt | yes | |
 | kavraˊlɪn | ckt | yes | |
+| Aˊᵋttɪ-kavraˊlɪt | ckt | yes | the dog-driving kavralit |
+| Dog-kavraˊlɪt | | yes | the book's English for Aˊᵋttɪ-kavraˊlɪt |
 
 ## gloss
 
