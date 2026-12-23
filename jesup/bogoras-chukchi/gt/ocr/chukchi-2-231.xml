@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_7" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-                <TextBlock ID="text_2-231" HPOS="426" VPOS="477" WIDTH="1777" HEIGHT="2681"><TextLine ID="mz_2-231_l1" HPOS="2107" VPOS="477" WIDTH="94" HEIGHT="47" BASELINE="2109 509 2201 505" TAGREFS="TYPE_7">
+                <TextBlock ID="text_2-231" HPOS="426" VPOS="477" WIDTH="1777" HEIGHT="2681"><TextLine ID="mz_2-231_l2" HPOS="1010" VPOS="477" WIDTH="607" HEIGHT="49" BASELINE="1012 509 1617 513" TAGREFS="TYPE_7">
+                        <Shape>
+                            <Polygon POINTS="1602 477 1030 477 1016 493 1012 509 1010 522 1613 526 1617 513 1615 491 1602 477"/>
+                        </Shape>
+                        <String CONTENT="BOGORAS, THE CHUKCHEE."/>
+                    </TextLine>
+<TextLine ID="mz_2-231_l1" HPOS="2107" VPOS="477" WIDTH="94" HEIGHT="47" BASELINE="2109 509 2201 505" TAGREFS="TYPE_7">
                         <Shape>
                             <Polygon POINTS="2185 481 2170 477 2117 479 2107 493 2109 509 2109 524 2199 522 2201 505 2195 481 2185 481"/>
                         </Shape>
                         <String CONTENT="501"/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-231_l2" HPOS="1010" VPOS="477" WIDTH="607" HEIGHT="49" BASELINE="1012 509 1617 513" TAGREFS="TYPE_7">
-                        <Shape>
-                            <Polygon POINTS="1602 477 1030 477 1016 493 1012 509 1010 522 1613 526 1617 513 1615 491 1602 477"/>
-                        </Shape>
-                        <String CONTENT="BOGORAS, THE CHUKCHEE."/>
-                    </TextLine>
-<TextLine ID="mz_2-231_l3" HPOS="440" VPOS="571" WIDTH="1763" HEIGHT="65" BASELINE="440 612 2203 612" TAGREFS="TYPE_7">
+                    <TextLine ID="mz_2-231_l3" HPOS="440" VPOS="571" WIDTH="1763" HEIGHT="65" BASELINE="440 612 2203 612" TAGREFS="TYPE_7">
                         <Shape>
                             <Polygon POINTS="597 573 585 573 562 581 479 577 479 577 460 577 440 577 440 612 440 624 460 634 462 634 464 636 577 636 577 634 579 634 581 634 597 624 730 624 746 634 748 634 750 634 752 634 850 624 891 634 893 634 895 636 1106 636 1106 634 1108 634 1110 634 1124 624 1165 634 1167 634 1169 636 1263 636 1263 634 1265 634 1267 634 1280 624 1325 634 1327 634 1392 624 1584 634 1586 634 1641 624 1745 634 1747 634 1811 624 2201 628 2203 612 2203 585 2111 571 2109 571 2107 571 2062 585 1913 585 1895 571 1893 571 1891 571 1889 571 1888 571 1856 583 1797 571 1795 571 1737 581 1674 571 1672 571 1670 571 1668 571 1651 583 1580 571 1523 571 1521 571 1519 571 1517 571 1500 585 1419 585 1402 571 1400 571 1398 571 1396 571 1341 581 1312 571 1310 571 1308 571 1306 571 1304 571 1286 583 1212 571 1147 571 1145 571 1143 571 1141 571 1126 583 1110 571 1108 571 1106 571 1104 571 1016 581 983 571 981 571 979 571 977 571 938 583 783 571 781 571 705 585 624 585 607 573 597 573"/>
                         </Shape>

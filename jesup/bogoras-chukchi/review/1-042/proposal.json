@@ -1,9 +1,9 @@
 {
   "lines": {
-    "0": {
+    "1": {
       "text": "BOGORAS, THE CHUKCHEE."
     },
-    "1": {
+    "0": {
       "text": "22",
       "note": "Folio, RunningTitleZone. Box width 67px, not clipped (>30px threshold, keying_spec.md §2.12). Plain ASCII digits as printed, matches CATMuS reading."
     },
@@ -106,11 +106,11 @@
       "text": "ON THE PACIFIC COAST.",
       "note": "Same small-caps heading convention as line 18. A stray ink speck between PACIFIC and COAST at 4x is not punctuation — no dot keyed."
     },
-    "28": {
+    "29": {
       "text": "Aiˊwan.",
       "resolved": "Aiˊwan = Ai + U+02CA stress + wan."
     },
-    "29": {
+    "28": {
       "text": "Chukchee."
     },
     "30": {

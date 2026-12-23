@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -326,16 +326,16 @@
                         <String CONTENT="called by the Chukchee by the name “Genuine Taˊn˙ñɪt” (see p. 19). Such words are, for instance: —"/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-015_l44" HPOS="1615" VPOS="2812" WIDTH="194" HEIGHT="41" BASELINE="1617 2839 1809 2835" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_2-015_l45" HPOS="916" VPOS="2814" WIDTH="200" HEIGHT="39" BASELINE="916 2837 1116 2837" TAGREFS="TYPE_5">
                         <Shape>
-                            <Polygon POINTS="1617 2839 1617 2853 1809 2849 1809 2835 1803 2812 1615 2814 1617 2839"/>
+                            <Polygon POINTS="916 2837 916 2853 1116 2853 1116 2837 1116 2814 916 2814 916 2837"/>
                         </Shape>
                         <String CONTENT="Meaning in"/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-015_l45" HPOS="916" VPOS="2814" WIDTH="200" HEIGHT="39" BASELINE="916 2837 1116 2837" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_2-015_l44" HPOS="1615" VPOS="2812" WIDTH="194" HEIGHT="41" BASELINE="1617 2839 1809 2835" TAGREFS="TYPE_5">
                         <Shape>
-                            <Polygon POINTS="916 2837 916 2853 1116 2853 1116 2837 1116 2814 916 2814 916 2837"/>
+                            <Polygon POINTS="1617 2839 1617 2853 1809 2849 1809 2835 1803 2812 1615 2814 1617 2839"/>
                         </Shape>
                         <String CONTENT="Meaning in"/>
                     </TextLine>
@@ -354,13 +354,6 @@
                         <String CONTENT="Koryak."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-015_l48" HPOS="1443" VPOS="2894" WIDTH="405" HEIGHT="45" BASELINE="1445 2923 1848 2919" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1445 2923 1445 2939 1848 2937 1848 2919 1842 2894 1443 2896 1445 2923"/>
-                        </Shape>
-                        <String CONTENT="Little father, grandfather."/>
-                    </TextLine>
-
                     <TextLine ID="mz_2-015_l49" HPOS="628" VPOS="2896" WIDTH="143" HEIGHT="45" BASELINE="628 2923 771 2923" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="628 2914 628 2923 628 2941 771 2941 771 2923 771 2896 630 2896 628 2914"/>
@@ -373,6 +366,13 @@
                             <Polygon POINTS="932 2923 932 2939 1049 2939 1049 2923 1049 2898 932 2898 932 2923"/>
                         </Shape>
                         <String CONTENT="Priest,"/>
+                    </TextLine>
+
+                    <TextLine ID="mz_2-015_l48" HPOS="1443" VPOS="2894" WIDTH="405" HEIGHT="45" BASELINE="1445 2923 1848 2919" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1445 2923 1445 2939 1848 2937 1848 2919 1842 2894 1443 2896 1445 2923"/>
+                        </Shape>
+                        <String CONTENT="Little father, grandfather."/>
                     </TextLine>
 
                     <TextLine ID="mz_2-015_l51" HPOS="630" VPOS="2939" WIDTH="145" HEIGHT="43" BASELINE="630 2964 775 2964" TAGREFS="TYPE_5">

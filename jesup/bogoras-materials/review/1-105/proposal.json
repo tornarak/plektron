@@ -5,10 +5,10 @@
     "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
   },
   "lines": {
-    "0": {
+    "1": {
       "text": "МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 49"
     },
-    "1": {
+    "0": {
       "text": "I,8.",
       "class": "layout",
       "note": "left head: Roman numeral I (Latin), signature I,8."
@@ -62,12 +62,12 @@
     "30": {
       "text": "образомъ тогда болѣзнь нашелъ. Такъ какъ притомъ отецъ тоже умеръ убіе-"
     },
-    "31": {
+    "32": {
       "text": "— Ухъ! объ отцѣ отчего впередъ не сказалъ?",
       "class": "layout",
       "note": "box 31 begins over the last dot of the ellipsis that box 32 also holds; same print line, ellipsis keyed once, in 32"
     },
-    "32": {
+    "31": {
       "text": "ніемъ, онъ подражаетъ ему ..."
     },
     "33": {

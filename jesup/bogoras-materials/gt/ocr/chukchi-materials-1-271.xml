@@ -12,22 +12,22 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4752" HEIGHT="6960" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4752" HEIGHT="6960">
         <TextBlock ID="text_1-271" HPOS="548" VPOS="528" WIDTH="3007" HEIGHT="5244">
-          <TextLine ID="mz_1-271_l1" HPOS="1069" VPOS="528" WIDTH="2478" HEIGHT="115" BASELINE="1069 643 3547 643">
-            <Shape>
-              <Polygon POINTS="1069 528 3547 528 3547 643 1069 643"/>
-            </Shape>
-            <String CONTENT="МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 215" HPOS="1069" VPOS="528" WIDTH="2478" HEIGHT="115"/>
-          </TextLine>
           <TextLine ID="mz_1-271_l2" HPOS="565" VPOS="582" WIDTH="195" HEIGHT="81" BASELINE="565 663 760 663">
             <Shape>
               <Polygon POINTS="565 582 760 582 760 663 565 663"/>
             </Shape>
             <String CONTENT="II,80." HPOS="565" VPOS="582" WIDTH="195" HEIGHT="81"/>
+          </TextLine>
+          <TextLine ID="mz_1-271_l1" HPOS="1069" VPOS="528" WIDTH="2478" HEIGHT="115" BASELINE="1069 643 3547 643">
+            <Shape>
+              <Polygon POINTS="1069 528 3547 528 3547 643 1069 643"/>
+            </Shape>
+            <String CONTENT="МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 215" HPOS="1069" VPOS="528" WIDTH="2478" HEIGHT="115"/>
           </TextLine>
           <TextLine ID="mz_1-271_l3" HPOS="1990" VPOS="1073" WIDTH="134" HEIGHT="103" BASELINE="1990 1176 2124 1176">
             <Shape>

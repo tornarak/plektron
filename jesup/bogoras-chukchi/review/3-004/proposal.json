@@ -1,12 +1,12 @@
 {
   "lines": {
-    "0": {
+    "1": {
       "text": "BOGORAS, THE CHUKCHEE.",
       "contamination": {
         "blind": true
       }
     },
-    "1": {
+    "0": {
       "text": "538",
       "contamination": {
         "blind": true
@@ -136,28 +136,28 @@
         "blind": true
       }
     },
-    "19": {
+    "20": {
       "text": "Father.",
       "note": "",
       "contamination": {
         "blind": true
       }
     },
-    "20": {
+    "19": {
       "text": "ᴇʟɪˊhɪn (address: aˊtê, “papa”).",
       "resolved": "ᴇ(U+1D07)+ʟ(U+029F)+ɪ(U+026A) small caps + ˊ(U+02CA) + h + ɪ(U+026A) + n; aˊtê = a+ˊ(U+02CA)+t+ê(e+U+0302)",
       "contamination": {
         "blind": true
       }
     },
-    "21": {
+    "22": {
       "text": "Mother.",
       "note": "",
       "contamination": {
         "blind": true
       }
     },
-    "22": {
+    "21": {
       "text": "ᴇʟaˊ (address: äˊmmê, “mamma”)⁴",
       "resolved": "ᴇ=U+1D07; ʟ=U+029F; ˊ=U+02CA (x2); ä=a+U+0308; ê=e+U+0302; ⁴=U+2074",
       "note": "Trailing mark after the closing paren is the footnote-4 reference, superscript, tight (mz's OCR read it as a bare \"!\" — CATMuS substitutes ASCII for marks it cannot read, per the catmus-substitutes-ascii-for-marks memory).",
@@ -180,13 +180,13 @@
         "blind": true
       }
     },
-    "25": {
+    "26": {
       "text": "Brother.",
       "contamination": {
         "blind": true
       }
     },
-    "26": {
+    "25": {
       "text": "Yiˊčemit-tuˊmg̣ɪn⁵ (“fellow-brother”)",
       "resolved": "ˊ=U+02CA (x2); č=c+U+030C; g+U+0323 dot below g confirmed at 4x; ɪ=U+026A; ⁵=U+2075",
       "note": "",
@@ -207,14 +207,14 @@
         "blind": true
       }
     },
-    "29": {
+    "30": {
       "text": "Younger brother.⁶",
       "resolved": "⁶=U+2076",
       "contamination": {
         "blind": true
       }
     },
-    "30": {
+    "29": {
       "text": "ᴇʟeˊñi",
       "resolved": "ᴇ=U+1D07; ʟ=U+029F; ˊ=U+02CA; ñ=n+U+0303",
       "contamination": {

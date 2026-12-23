@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_6" TYPE="type" LABEL="default"/>
     </Tags>
@@ -318,6 +318,12 @@
                         </Shape>
                         <String CONTENT="roughly flaked, while the butt is firmly fastened in a hollow scooped out of"/>
                     </TextLine>
+<TextLine ID="mz_1-277_l44" HPOS="466" VPOS="3193" WIDTH="448" HEIGHT="52" BASELINE="466 3219 914 3219" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="466 3219 466 3232 607 3245 609 3245 611 3245 633 3234 665 3245 667 3245 669 3245 914 3232 914 3219 914 3193 466 3193 466 3219"/>
+                        </Shape>
+                        <String CONTENT="¹ Nelson, Fig. 32, p. 116."/>
+                    </TextLine>
 <TextLine ID="mz_1-277_l43" HPOS="1170" VPOS="3182" WIDTH="411" HEIGHT="61" BASELINE="1172 3210 1581 3215" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1172 3210 1170 3226 1393 3243 1395 3243 1579 3230 1581 3215 1581 3187 1172 3182 1172 3210"/>
@@ -325,13 +331,7 @@
                         <String CONTENT="² Ibid., Fig. 33, p. 117."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-277_l44" HPOS="466" VPOS="3193" WIDTH="448" HEIGHT="52" BASELINE="466 3219 914 3219" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="466 3219 466 3232 607 3245 609 3245 611 3245 633 3234 665 3245 667 3245 669 3245 914 3232 914 3219 914 3193 466 3193 466 3219"/>
-                        </Shape>
-                        <String CONTENT="¹ Nelson, Fig. 32, p. 116."/>
-                    </TextLine>
-<TextLine ID="mz_1-277_l45" HPOS="355" VPOS="3260" WIDTH="691" HEIGHT="54" BASELINE="357 3297 1046 3288" TAGREFS="TYPE_6">
+                    <TextLine ID="mz_1-277_l45" HPOS="355" VPOS="3260" WIDTH="691" HEIGHT="54" BASELINE="357 3297 1046 3288" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="357 3297 357 3314 1044 3308 1046 3288 1040 3260 355 3267 357 3297"/>
                         </Shape>

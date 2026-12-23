@@ -1,13 +1,13 @@
 {
  "ref": "3-090",
  "proposal": "review/3-090/proposal.json",
- "saved_at": "2026-08-21T05:10:59-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
-  "0": {
+  "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
    "edited": false
   },
-  "1": {
+  "0": {
    "text": "624",
    "edited": false
   },
@@ -68,8 +68,9 @@
    "edited": false
   },
   "16": {
-   "text": "he is ever mindful of the increasc of his animals. This care requires great",
-   "edited": false
+   "text": "he is ever mindful of the increase of his animals. This care requires great",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'he is ever mindful of the increasc of his animals. This care requires great'"
   },
   "17": {
    "text": "alertness and uninterrupted attention to the herd and pasture. The Tungus",

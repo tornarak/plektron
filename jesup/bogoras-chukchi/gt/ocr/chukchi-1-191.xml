@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -226,18 +226,18 @@
                         <String CONTENT="Pacific Ocean."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-191_l30" HPOS="1449" VPOS="3130" WIDTH="604" HEIGHT="132" BASELINE="1451 3187 2053 3178" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1451 3187 1451 3262 2053 3262 2053 3178 2049 3145 1752 3130 1750 3130 1748 3130 1746 3130 1746 3132 1731 3148 1657 3132 1655 3132 1653 3132 1624 3148 1577 3135 1575 3135 1572 3135 1570 3135 1568 3135 1568 3137 1551 3152 1449 3152 1451 3187"/>
-                        </Shape>
-                        <String CONTENT="³ Nordenskiöld, Vol. II, p. 103."/>
-                    </TextLine>
-
                     <TextLine ID="mz_1-191_l31" HPOS="479" VPOS="3137" WIDTH="801" HEIGHT="78" BASELINE="481 3184 1280 3187" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="589 3150 568 3150 546 3150 524 3150 503 3150 481 3150 481 3184 479 3206 814 3215 817 3215 875 3204 992 3215 994 3215 996 3215 1044 3204 1118 3215 1120 3215 1278 3202 1280 3187 1278 3154 1165 3139 1163 3139 1072 3150 1057 3137 1055 3137 1053 3137 806 3137 804 3137 801 3137 799 3137 775 3152 589 3148 589 3150"/>
                         </Shape>
                         <String CONTENT="² Compare Nelson, Plate LXX, Fig. 12, p. 184."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_1-191_l30" HPOS="1449" VPOS="3130" WIDTH="604" HEIGHT="132" BASELINE="1451 3187 2053 3178" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1451 3187 1451 3262 2053 3262 2053 3178 2049 3145 1752 3130 1750 3130 1748 3130 1746 3130 1746 3132 1731 3148 1657 3132 1655 3132 1653 3132 1624 3148 1577 3135 1575 3135 1572 3135 1570 3135 1568 3135 1568 3137 1551 3152 1449 3152 1451 3187"/>
+                        </Shape>
+                        <String CONTENT="³ Nordenskiöld, Vol. II, p. 103."/>
                     </TextLine>
 
                     <TextLine ID="mz_1-191_l32" HPOS="474" VPOS="3193" WIDTH="761" HEIGHT="69" BASELINE="477 3228 1235 3226" TAGREFS="TYPE_5">

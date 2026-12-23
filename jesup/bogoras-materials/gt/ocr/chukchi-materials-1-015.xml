@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4608" HEIGHT="6960" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4608" HEIGHT="6960">
@@ -59,17 +59,17 @@
             </Shape>
             <String CONTENT="ряковымъ. Убѣдившись изъ представленныхъ В. Г. Богоразомъ" HPOS="494" VPOS="3157" WIDTH="2980" HEIGHT="119"/>
           </TextLine>
-          <TextLine ID="mz_1-015_l8" HPOS="548" VPOS="3323" WIDTH="2936" HEIGHT="113" BASELINE="548 3436 3484 3436">
-            <Shape>
-              <Polygon POINTS="548 3323 3484 3323 3484 3436 548 3436"/>
-            </Shape>
-            <String CONTENT="„Образцовъ“ *) въ высокихъ научныхъ достоинствахъ его изслѣдо-" HPOS="548" VPOS="3323" WIDTH="2936" HEIGHT="113"/>
-          </TextLine>
           <TextLine ID="mz_1-015_l9" HPOS="495" VPOS="3386" WIDTH="41" HEIGHT="42" BASELINE="495 3427 536 3427">
             <Shape>
               <Polygon POINTS="495 3386 536 3386 536 3428 495 3428"/>
             </Shape>
             <String CONTENT="" HPOS="495" VPOS="3386" WIDTH="41" HEIGHT="42"/>
+          </TextLine>
+          <TextLine ID="mz_1-015_l8" HPOS="548" VPOS="3323" WIDTH="2936" HEIGHT="113" BASELINE="548 3436 3484 3436">
+            <Shape>
+              <Polygon POINTS="548 3323 3484 3323 3484 3436 548 3436"/>
+            </Shape>
+            <String CONTENT="„Образцовъ“ *) въ высокихъ научныхъ достоинствахъ его изслѣдо-" HPOS="548" VPOS="3323" WIDTH="2936" HEIGHT="113"/>
           </TextLine>
           <TextLine ID="mz_1-015_l10" HPOS="491" VPOS="3484" WIDTH="2992" HEIGHT="114" BASELINE="491 3597 3483 3597">
             <Shape>

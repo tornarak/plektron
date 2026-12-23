@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -310,18 +310,18 @@
                         </Shape>
                         <String CONTENT="The first century of intercourse between the Russians and the Chukchee"/>
                     </TextLine>
-<TextLine ID="mz_1-077_l42" HPOS="1488" VPOS="3091" WIDTH="312" HEIGHT="61" BASELINE="1490 3119 1800 3124" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1490 3119 1488 3137 1663 3152 1666 3152 1798 3141 1800 3124 1798 3096 1490 3091 1490 3119"/>
-                        </Shape>
-                        <String CONTENT="² Slunin, I, p. 12."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_1-077_l43" HPOS="431" VPOS="3096" WIDTH="728" HEIGHT="47" BASELINE="433 3124 1159 3128" TAGREFS="TYPE_5">
+<TextLine ID="mz_1-077_l43" HPOS="431" VPOS="3096" WIDTH="728" HEIGHT="47" BASELINE="433 3124 1159 3128" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="433 3124 431 3139 1154 3143 1159 3128 1157 3100 433 3096 433 3124"/>
                         </Shape>
                         <String CONTENT="¹ Steller, p. 320; Krasheninnikoff, II, p. 49."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_1-077_l42" HPOS="1488" VPOS="3091" WIDTH="312" HEIGHT="61" BASELINE="1490 3119 1800 3124" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1490 3119 1488 3137 1663 3152 1666 3152 1798 3141 1800 3124 1798 3096 1490 3091 1490 3119"/>
+                        </Shape>
+                        <String CONTENT="² Slunin, I, p. 12."/>
                     </TextLine>
 
                     <TextLine ID="mz_1-077_l44" HPOS="438" VPOS="3137" WIDTH="695" HEIGHT="50" BASELINE="440 3165 1133 3169" TAGREFS="TYPE_5">

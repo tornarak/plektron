@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4656" HEIGHT="7024" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4656" HEIGHT="7024">
@@ -161,17 +161,17 @@
             </Shape>
             <String CONTENT="удобнымъ совершенно разъединить ихъ, такъ какъ тонъ и содержаніе тѣхъ" HPOS="453" VPOS="3566" WIDTH="2986" HEIGHT="94"/>
           </TextLine>
-          <TextLine ID="mz_1-025_l25" HPOS="462" VPOS="3703" WIDTH="1765" HEIGHT="84" BASELINE="462 3786 2227 3786">
-            <Shape>
-              <Polygon POINTS="462 3703 2227 3703 2227 3787 462 3787"/>
-            </Shape>
-            <String CONTENT="и другихъ разсказовъ совершенно различны." HPOS="462" VPOS="3703" WIDTH="1765" HEIGHT="84"/>
-          </TextLine>
           <TextLine ID="mz_1-025_l26" HPOS="0" VPOS="3765" WIDTH="19" HEIGHT="25" BASELINE="0 3790 19 3790">
             <Shape>
               <Polygon POINTS="0 3765 19 3765 19 3790 0 3790"/>
             </Shape>
             <String CONTENT="" HPOS="0" VPOS="3765" WIDTH="19" HEIGHT="25"/>
+          </TextLine>
+          <TextLine ID="mz_1-025_l25" HPOS="462" VPOS="3703" WIDTH="1765" HEIGHT="84" BASELINE="462 3786 2227 3786">
+            <Shape>
+              <Polygon POINTS="462 3703 2227 3703 2227 3787 462 3787"/>
+            </Shape>
+            <String CONTENT="и другихъ разсказовъ совершенно различны." HPOS="462" VPOS="3703" WIDTH="1765" HEIGHT="84"/>
           </TextLine>
           <TextLine ID="mz_1-025_l27" HPOS="671" VPOS="3816" WIDTH="2774" HEIGHT="93" BASELINE="671 3908 3445 3908">
             <Shape>

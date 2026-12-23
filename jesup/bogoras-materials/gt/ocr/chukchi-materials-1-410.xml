@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4768" HEIGHT="7024" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4768" HEIGHT="7024">
@@ -101,17 +101,17 @@
             </Shape>
             <String CONTENT="ножемъ. «Ага», говоритъ отецъ, «снова насильника будущаго создалъ я," HPOS="1174" VPOS="2294" WIDTH="2983" HEIGHT="101"/>
           </TextLine>
-          <TextLine ID="mz_1-410_l15" HPOS="1178" VPOS="2406" WIDTH="2978" HEIGHT="112" BASELINE="1178 2511 4156 2511">
-            <Shape>
-              <Polygon POINTS="1178 2406 4156 2406 4156 2518 1178 2518"/>
-            </Shape>
-            <String CONTENT="будущаго отнимателя у всѣхъ людей создалъ; хорошъ, значитъ, я!» — «Но" HPOS="1178" VPOS="2406" WIDTH="2978" HEIGHT="112"/>
-          </TextLine>
           <TextLine ID="mz_1-410_l16" HPOS="3893" VPOS="2467" WIDTH="38" HEIGHT="26" BASELINE="3893 2468 3931 2468">
             <Shape>
               <Polygon POINTS="3893 2467 3931 2467 3931 2493 3893 2493"/>
             </Shape>
             <String CONTENT="" HPOS="3893" VPOS="2467" WIDTH="38" HEIGHT="26"/>
+          </TextLine>
+          <TextLine ID="mz_1-410_l15" HPOS="1178" VPOS="2406" WIDTH="2978" HEIGHT="112" BASELINE="1178 2511 4156 2511">
+            <Shape>
+              <Polygon POINTS="1178 2406 4156 2406 4156 2518 1178 2518"/>
+            </Shape>
+            <String CONTENT="будущаго отнимателя у всѣхъ людей создалъ; хорошъ, значитъ, я!» — «Но" HPOS="1178" VPOS="2406" WIDTH="2978" HEIGHT="112"/>
           </TextLine>
           <TextLine ID="mz_1-410_l17" HPOS="1170" VPOS="2529" WIDTH="2980" HEIGHT="111" BASELINE="1170 2636 4150 2636">
             <Shape>
@@ -203,29 +203,29 @@
             </Shape>
             <String CONTENT="Одинъ ѣздокъ пробѣгаетъ ужъ мимо дома, сильные олени — таньгинскій" HPOS="1155" VPOS="4258" WIDTH="2987" HEIGHT="133"/>
           </TextLine>
-          <TextLine ID="mz_1-410_l32" HPOS="1155" VPOS="4355" WIDTH="2986" HEIGHT="148" BASELINE="1155 4489 4141 4489">
-            <Shape>
-              <Polygon POINTS="1155 4355 4141 4355 4141 4503 1155 4503"/>
-            </Shape>
-            <String CONTENT="витязь. Говоритъ: «А что?» — «Ы!» — «Ты одинъ?» — «Многіе дви-" HPOS="1155" VPOS="4355" WIDTH="2986" HEIGHT="148"/>
-          </TextLine>
           <TextLine ID="mz_1-410_l33" HPOS="2400" VPOS="4430" WIDTH="461" HEIGHT="48" BASELINE="2400 4478 2861 4478">
             <Shape>
               <Polygon POINTS="2400 4430 2861 4430 2861 4478 2400 4478"/>
             </Shape>
             <String CONTENT="" HPOS="2400" VPOS="4430" WIDTH="461" HEIGHT="48"/>
           </TextLine>
-          <TextLine ID="mz_1-410_l34" HPOS="1140" VPOS="4490" WIDTH="3004" HEIGHT="143" BASELINE="1140 4630 4144 4630">
+          <TextLine ID="mz_1-410_l32" HPOS="1155" VPOS="4355" WIDTH="2986" HEIGHT="148" BASELINE="1155 4489 4141 4489">
             <Shape>
-              <Polygon POINTS="1140 4490 4144 4490 4144 4633 1140 4633"/>
+              <Polygon POINTS="1155 4355 4141 4355 4141 4503 1155 4503"/>
             </Shape>
-            <String CONTENT="жутся.» — «Что будемъ дѣлать?» — «Да ужъ посмотримъ!» — «Что, не" HPOS="1140" VPOS="4490" WIDTH="3004" HEIGHT="143"/>
+            <String CONTENT="витязь. Говоритъ: «А что?» — «Ы!» — «Ты одинъ?» — «Многіе дви-" HPOS="1155" VPOS="4355" WIDTH="2986" HEIGHT="148"/>
           </TextLine>
           <TextLine ID="mz_1-410_l35" HPOS="1494" VPOS="4565" WIDTH="99" HEIGHT="42" BASELINE="1494 4606 1593 4606">
             <Shape>
               <Polygon POINTS="1494 4565 1593 4565 1593 4607 1494 4607"/>
             </Shape>
             <String CONTENT="" HPOS="1494" VPOS="4565" WIDTH="99" HEIGHT="42"/>
+          </TextLine>
+          <TextLine ID="mz_1-410_l34" HPOS="1140" VPOS="4490" WIDTH="3004" HEIGHT="143" BASELINE="1140 4630 4144 4630">
+            <Shape>
+              <Polygon POINTS="1140 4490 4144 4490 4144 4633 1140 4633"/>
+            </Shape>
+            <String CONTENT="жутся.» — «Что будемъ дѣлать?» — «Да ужъ посмотримъ!» — «Что, не" HPOS="1140" VPOS="4490" WIDTH="3004" HEIGHT="143"/>
           </TextLine>
           <TextLine ID="mz_1-410_l36" HPOS="1149" VPOS="4626" WIDTH="2988" HEIGHT="133" BASELINE="1149 4753 4137 4753">
             <Shape>

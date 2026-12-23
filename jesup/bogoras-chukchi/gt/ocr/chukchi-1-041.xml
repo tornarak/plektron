@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -331,20 +331,20 @@
                         <String CONTENT="themselves Kiˊñugmut."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-041_l45" HPOS="1460" VPOS="3202" WIDTH="426" HEIGHT="52" BASELINE="1462 3230 1886 3234" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1462 3230 1460 3249 1882 3254 1886 3234 1884 3206 1462 3202 1462 3230"/>
-                        </Shape>
-                        <String CONTENT="⁴ Nordenskiöld, I, p. 406."/>
-                    </TextLine>
-
                     <TextLine ID="mz_1-041_l46" HPOS="479" VPOS="3204" WIDTH="476" HEIGHT="60" BASELINE="481 3232 955 3236" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="481 3232 479 3249 760 3264 762 3264 953 3254 955 3236 953 3208 481 3204 481 3232"/>
                         </Shape>
                         <String CONTENT="³ Plural, añqaˊlɪt (see p. 11)."/>
                     </TextLine>
-</TextBlock></PrintSpace>
+<TextLine ID="mz_1-041_l45" HPOS="1460" VPOS="3202" WIDTH="426" HEIGHT="52" BASELINE="1462 3230 1886 3234" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1462 3230 1460 3249 1882 3254 1886 3234 1884 3206 1462 3202 1462 3230"/>
+                        </Shape>
+                        <String CONTENT="⁴ Nordenskiöld, I, p. 406."/>
+                    </TextLine>
+
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

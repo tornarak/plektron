@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-                <TextBlock ID="text_2-046" HPOS="356" VPOS="471" WIDTH="1782" HEIGHT="2634"><TextLine ID="mz_2-046_l1" HPOS="938" VPOS="471" WIDTH="617" HEIGHT="49" BASELINE="940 503 1555 507" TAGREFS="TYPE_5">
+                <TextBlock ID="text_2-046" HPOS="356" VPOS="471" WIDTH="1782" HEIGHT="2634"><TextLine ID="mz_2-046_l2" HPOS="364" VPOS="479" WIDTH="98" HEIGHT="45" BASELINE="366 511 462 507" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="366 511 366 524 462 522 462 507 456 479 364 481 366 511"/>
+                        </Shape>
+                        <String CONTENT="320"/>
+                    </TextLine>
+<TextLine ID="mz_2-046_l1" HPOS="938" VPOS="471" WIDTH="617" HEIGHT="49" BASELINE="940 503 1555 507" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1547 477 1533 471 1245 471 1233 471 1214 471 1194 471 1175 471 1155 471 1135 471 1116 471 1096 471 1077 471 1057 471 1038 471 1018 471 998 471 979 471 959 471 940 471 940 503 938 517 1551 520 1555 507 1553 489 1547 477"/>
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-046_l2" HPOS="364" VPOS="479" WIDTH="98" HEIGHT="45" BASELINE="366 511 462 507" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="366 511 366 524 462 522 462 507 456 479 364 481 366 511"/>
-                        </Shape>
-                        <String CONTENT="320"/>
-                    </TextLine>
-<TextLine ID="mz_2-046_l3" HPOS="366" VPOS="573" WIDTH="1764" HEIGHT="61" BASELINE="368 611 2130 614" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_2-046_l3" HPOS="366" VPOS="573" WIDTH="1764" HEIGHT="61" BASELINE="368 611 2130 614" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="2117 577 2079 585 1938 575 1936 575 1889 585 1786 575 1784 575 1721 585 1404 575 1402 575 1333 585 1233 573 1139 573 1137 573 1135 573 1133 573 1118 583 368 579 368 611 366 620 395 634 397 634 399 634 401 634 426 624 456 634 458 634 460 634 564 624 591 634 593 634 595 634 597 634 636 624 669 634 671 634 673 634 942 624 1251 634 1253 634 2128 628 2130 614 2126 577 2117 577"/>
                         </Shape>

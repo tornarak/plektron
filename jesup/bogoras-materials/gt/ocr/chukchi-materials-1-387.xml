@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4752" HEIGHT="7088" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4752" HEIGHT="7088">
@@ -77,17 +77,17 @@
             </Shape>
             <String CONTENT="много скрывается птичекъ!» — «Докончу! Пусть перенесутъ большое," HPOS="619" VPOS="1788" WIDTH="2996" HEIGHT="145"/>
           </TextLine>
-          <TextLine ID="mz_1-387_l11" HPOS="620" VPOS="1918" WIDTH="2991" HEIGHT="151" BASELINE="620 2068 3611 2068">
-            <Shape>
-              <Polygon POINTS="620 1918 3611 1918 3611 2069 620 2069"/>
-            </Shape>
-            <String CONTENT="ружье, унесу съ собой!» — «Однако, нѣтъ! Убьютъ тебя!» — «Могу!» Взялъ" HPOS="620" VPOS="1918" WIDTH="2991" HEIGHT="151"/>
-          </TextLine>
           <TextLine ID="mz_1-387_l12" HPOS="1598" VPOS="1969" WIDTH="99" HEIGHT="41" BASELINE="1598 2010 1697 2010">
             <Shape>
               <Polygon POINTS="1598 1969 1697 1969 1697 2010 1598 2010"/>
             </Shape>
             <String CONTENT="" HPOS="1598" VPOS="1969" WIDTH="99" HEIGHT="41"/>
+          </TextLine>
+          <TextLine ID="mz_1-387_l11" HPOS="620" VPOS="1918" WIDTH="2991" HEIGHT="151" BASELINE="620 2068 3611 2068">
+            <Shape>
+              <Polygon POINTS="620 1918 3611 1918 3611 2069 620 2069"/>
+            </Shape>
+            <String CONTENT="ружье, унесу съ собой!» — «Однако, нѣтъ! Убьютъ тебя!» — «Могу!» Взялъ" HPOS="620" VPOS="1918" WIDTH="2991" HEIGHT="151"/>
           </TextLine>
           <TextLine ID="mz_1-387_l13" HPOS="624" VPOS="2092" WIDTH="2986" HEIGHT="101" BASELINE="624 2192 3610 2192">
             <Shape>

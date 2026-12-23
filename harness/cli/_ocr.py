@@ -95,6 +95,7 @@ from ._common import (
     out_per_ref,
     page_refs,
     refs_arg,
+    verdict,
 )
 
 # **A closed set of the two real stores, and the view is not a value in it** —
@@ -244,9 +245,9 @@ def register(cli):
 
     p = add("split", help="part one gt/ocr/ line the segmenter ran across a gutter: "
             "the left part keeps the line's identity, its box cut at --at and its "
-            "text cut before --before; the right part becomes a correction in "
-            "gt/lines/. Nothing is retyped, and the cut must fall on bare paper. "
-            "Report by default")
+            "text cut before --before; the right part becomes a line of its own "
+            "straight after it. Nothing is retyped, and the cut must fall on bare "
+            "paper. Report by default")
     arg(p, "ref", metavar="PP-NNN")
     arg(p, "index", type=int, metavar="LINE")
     opt(p, "--at", type=int, required=True, metavar="X",
@@ -255,7 +256,31 @@ def register(cli):
         help="where the text divides: the right part starts here. Must occur "
              "once in the line, and not at its start")
     opt(p, "--commit", is_flag=True,
-        help="write gt/ocr/, gt/lines/ and the decision; report otherwise")
+        help="write gt/ocr/ and the review files; report otherwise")
+
+    p = refs_arg(add("drift", help="every decision that does not say what its "
+                     "gt/ocr/ line says: a correction made in one file and not the "
+                     "other, which the next revision restore undoes. Exit 1 on any"),
+                 all_="every page with ground truth and a decision")
+    opt(p, "--commit", is_flag=True,
+        help="write gt/ocr/'s text into each drifted decision, keeping what it "
+             "read in its note — right only where gt/ocr/ is the later act; a "
+             "decision not yet restored wants `ocr restore` instead")
+
+    p = add("move", help="set one gt/ocr/ line straight before or after another: "
+            "a gt/ page is read in the order its file holds, so this is how its "
+            "order is corrected. The review files' keys move with their lines. "
+            "Report by default")
+    arg(p, "ref", metavar="PP-NNN")
+    arg(p, "index", type=int, metavar="LINE")
+    opt(p, "--before", type=int, metavar="LINE",
+        help="the line it goes straight before")
+    opt(p, "--after", type=int, metavar="LINE",
+        help="the line it goes straight after")
+    opt(p, "--note", required=True, metavar="TEXT",
+        help="why the page reads it there; kept on the line in decision.json")
+    opt(p, "--commit", is_flag=True,
+        help="write gt/ocr/ and the review files; report otherwise")
 
     p = _store(add("edit", pageable=False,
                help="the line-correction editor in the browser: adopt a band "
@@ -1238,6 +1263,40 @@ def run_split(a) -> int:
     from ..refs import norm_ref
     try:
         rep = split_line(norm_ref(a.ref), a.index, a.at, a.before, a.root, a.commit)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from e
+    out(a, rep)
+    return 0
+
+
+def run_drift(a) -> int:
+    from ..line_order import gt_alto
+    from ..paths import page_refs_under
+    from ..review import sync_decisions
+    refs = page_refs(a) or [r for r in page_refs_under(a.root)
+                            if gt_alto(r, a.root).exists()]
+    rows = []
+    with progress("syncing" if a.commit else "checking") as tick:
+        for r in ptrack(refs, tick):
+            rows += sync_decisions(r, a.root, a.commit)
+    out(a, rows, name="drift")
+    left = [r for r in rows if not r["synced"]]
+    if not rows:
+        return verdict(a, 0, "every decision says what its gt/ocr/ line says")
+    if not left:
+        return verdict(a, 0, f"synced {len(rows)} decision(s) to gt/ocr/")
+    return verdict(a, 1, f"{len(left)} decision(s) differ from gt/ocr/: restore "
+                         "the page if the decision is the later act, else --commit")
+
+
+def run_move(a) -> int:
+    from ..line_order import move_line
+    from ..refs import norm_ref
+    if (a.before is None) == (a.after is None):
+        raise click.UsageError("name exactly one of --before and --after")
+    side, anchor = ("before", a.before) if a.before is not None else ("after", a.after)
+    try:
+        rep = move_line(norm_ref(a.ref), a.index, side, anchor, a.note, a.root, a.commit)
     except ValueError as e:
         raise click.UsageError(str(e)) from e
     out(a, rep)

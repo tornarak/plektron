@@ -954,8 +954,9 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         #
         # **`src: "corr"` lines are counted apart and do not train.** A
         # correction is a box a human drew over ink the segmenter left unboxed;
-        # `page_lines` appends it at read time and it is *not* in the ALTO, so
-        # `ketos compile -f alto` cannot see it. Every other consumer in the
+        # until a `restore` lays it into `gt/ocr/` (whereupon it is a line of the
+        # file and trains), `page_lines` appends it at read time and it is *not*
+        # in the ALTO, so `ketos compile -f alto` cannot see it. Every other consumer in the
         # harness inherits the merge, which makes this the one place where
         # taking the merged view would quietly overstate the training set —
         # by exactly the lines a human went out of their way to add.

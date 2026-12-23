@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4720" HEIGHT="6992" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4720" HEIGHT="6992">
@@ -101,17 +101,17 @@
             </Shape>
             <String CONTENT="старика. Пошелъ снова наверхъ. Съ двумя дочерьми старикъ со старухою." HPOS="1125" VPOS="2132" WIDTH="2987" HEIGHT="102"/>
           </TextLine>
-          <TextLine ID="mz_1-324_l15" HPOS="1119" VPOS="2203" WIDTH="3001" HEIGHT="137" BASELINE="1119 2339 4120 2339">
-            <Shape>
-              <Polygon POINTS="1119 2203 4120 2203 4120 2340 1119 2340"/>
-            </Shape>
-            <String CONTENT="Богатое стадо — олени, какъ земля. «Како́, гость?» — «Ы!» — «Кто ты?" HPOS="1119" VPOS="2203" WIDTH="3001" HEIGHT="137"/>
-          </TextLine>
           <TextLine ID="mz_1-324_l16" HPOS="3618" VPOS="2284" WIDTH="97" HEIGHT="41" BASELINE="3618 2324 3715 2324">
             <Shape>
               <Polygon POINTS="3618 2284 3715 2284 3715 2325 3618 2325"/>
             </Shape>
             <String CONTENT="" HPOS="3618" VPOS="2284" WIDTH="97" HEIGHT="41"/>
+          </TextLine>
+          <TextLine ID="mz_1-324_l15" HPOS="1119" VPOS="2203" WIDTH="3001" HEIGHT="137" BASELINE="1119 2339 4120 2339">
+            <Shape>
+              <Polygon POINTS="1119 2203 4120 2203 4120 2340 1119 2340"/>
+            </Shape>
+            <String CONTENT="Богатое стадо — олени, какъ земля. «Како́, гость?» — «Ы!» — «Кто ты?" HPOS="1119" VPOS="2203" WIDTH="3001" HEIGHT="137"/>
           </TextLine>
           <TextLine ID="mz_1-324_l17" HPOS="1119" VPOS="2346" WIDTH="2996" HEIGHT="140" BASELINE="1119 2485 4115 2485">
             <Shape>

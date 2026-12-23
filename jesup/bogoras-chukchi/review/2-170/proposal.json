@@ -1,8 +1,8 @@
 {
   "contamination": {"blind": true},
   "lines": {
-    "0": {"text": "BOGORAS, THE CHUKCHEE."},
-    "1": {"text": "442"},
+    "1": {"text": "BOGORAS, THE CHUKCHEE."},
+    "0": {"text": "442"},
     "2": {"text": "except that their drumming is more violent and the tunes of their songs"},
     "3": {"text": "more complex and varied."},
     "4": {"text": "The Chukchee shamans do not practise the ventriloquistic art in the"},
@@ -64,11 +64,11 @@
     "39": {"text": "conceal all knives and other sharp weapons. Once, at a thanksgiving cere-"},
     "40": {"text": "monial at which I was present, he began his usual search, and came to me,"},
     "41": {"text": "among others, explaining with signs his desire for a knife, in order to be"},
-    "42": {"text": "² Compare p. 384.",
+    "43": {"text": "² Compare p. 384.",
            "resolved": "² = U+00B2 SUPERSCRIPT TWO, footnote opener, space before text",
            "note": "mz draft read the opener's raised 2 as punctuation (an escaped straight quote); confirmed at 2x (zoom2-42-43_33p7-75_35p5-73.png) it is the superscript sort, pairing with the body reference at line 28 (keying_spec.md §2.10).",
            "class": "print"},
-    "43": {"text": "¹ See Vol. VI, Jochelson, The Koryak p. 140",
+    "42": {"text": "¹ See Vol. VI, Jochelson, The Koryak p. 140",
            "resolved": "¹ = U+00B9 SUPERSCRIPT ONE, footnote opener, space before text",
            "note": "mz draft keyed ASCII '1'; confirmed at 2x it is the superscript sort, pairing with the body reference at line 13.",
            "class": "print"}

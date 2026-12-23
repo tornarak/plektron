@@ -1,13 +1,13 @@
 {
  "ref": "2-169",
  "proposal": "review/2-169/proposal.json",
- "saved_at": "2026-08-18T17:55:15-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
-  "0": {
+  "1": {
    "text": "441",
    "edited": false
   },
-  "1": {
+  "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
    "edited": false
   },
@@ -96,8 +96,9 @@
    "edited": false
   },
   "23": {
-   "text": "In folk-stories the shamans sink into the other worlds. chiefly for the",
-   "edited": false
+   "text": "In folk-stories the shamans sink into the other worlds chiefly for the",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'In folk-stories the shamans sink into the other worlds. chiefly for the'"
   },
   "24": {
    "text": "purpose of finding one of the missing souls of a patient who claims their",

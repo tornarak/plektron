@@ -19,11 +19,11 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | path | what | written by |
 |---|---|---|
 | `scans/` | 832 rasters at 300 dpi, bitonal where the page has no photograph, each carrying a PNG `tEXt` chunk naming the PDF it was cut from. **Derived** from `pdfs/`, not in git | `scans extract --all --rasters DIR`, then `scans swap DIR` |
-| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here | `ocr restore --commit` |
-| `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all | `ocr edit` (geometry), `ocr restore --commit` (text) |
+| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `ocr restore --commit` |
+| `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all. **Staging, for a page with ground truth**: `restore` lays each correction into `gt/ocr/` as a line and takes it out of here | `ocr edit` (geometry), `ocr restore --commit` (into `gt/ocr/`) |
 | `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `restore` copies this skeleton into it. Derived, ignored | `ocr predict` |
 | `gt/fig/` | 252 figure ALTOs, geometry only, **no `TextLine` at all** | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) |
-| `gt/zones/` | the **current** segmentation: seven types, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json gt/zones/_columns.json gt/zones/_order.json` | `zones edit` |
+| `gt/zones/` | the **current** segmentation: seven types, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | what the trained segmenter emitted: raw kraken ALTO, free polygons, kraken's ids. Derived, ignored | `zones predict` |
 | `tei/` | the edition's pages, by rule from `gt/zones/` + `gt/ocr/` + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
@@ -596,6 +596,18 @@ report-only, because it is a human ruling.
 **`lines.py`** — line identity as the addressable unit, plus the crop/sheet/zoom
 writers. Best-documented module; read it before touching geometry.
 
+**`line_order.py`** — a `gt/ocr/` page's reading order is the order of its lines in
+the file: `page_lines` reads it so and never re-sorts it, where an `mz/` page is
+ordered by geometry (`lines.reading_order`). Two halves every act that moves a line
+shares — `lay_out`, setting a tree's lines in an order, and `rekey`, moving every
+key that names a line by index (`decision.json`, `proposal.json`, `covered_by`) with
+its line by `@ID` — and `move_line`, `ocr move`. Caller invariant: **a write that
+moves a line moves its keys in the same act**; a key left behind names whatever line
+comes to stand at its index, which is what `2-068`'s review held for seven weeks.
+An `mz/` read of a checked page takes the checked page's indices by `@ID`
+(`lines.renumber`), so `ocr review`'s and `ocr diff`'s default witness joins the
+lines its keys mean.
+
 **`glyph_key.py`** — a text's glyph key, `config/glyph_key.json`: crops of the
 face's confusable letters cut from `gt/ocr/` lines, which `ocr zoom` hangs under
 its sheets and `ocr key` renders. A cell without the editor's `ruled` is a draft
@@ -877,22 +889,8 @@ page — the checks are the only thing that can see a dropped zone or a lumped
 paragraph, and a page-wide suppression would hide the next one. All three keep
 reporting what they excuse, flagged and carrying the note.
 
-`_columns.json` is a ruling of another kind: not an excuse but a reading. It says a
-span of a page holds two lists side by side, read down the left list and then the
-right, where `lines.reading_order` would read across rows as for a table — the
-gazetteer on `1-359`, whose lists spliced into each other. `page_lines` applies it
-(`lines.columned_order`), so every consumer of reading order inherits it. Scoped to
-a vertical span with a gutter `split` and a required note; **a malformed file
-raises**, since a ruling lost here reorders text with no signal at all.
-
-`_order.json` is the same kind of reading at the grain of one line: a line set
-immediately before or after another, by `@ID`, with a required note. It exists for
-the brace, which no banding rule reads: a value centred against three braced
-alternatives is level with the middle one, so it bands into that row (`3-171`'s
-price, `1-359`'s name against two Russian ones, `1-045`'s second line of a braced
-average). `page_lines` applies the moves after the columns (`lines.moved_order`),
-in file order; a move whose lines its page does not hold is an error in `tei
-rulings`, and a malformed file raises, for the column file's reason.
+**Reading order is no ruling here**: a checked page's order is stored in
+`gt/ocr/` itself, its lines in the order they are read (`line_order.py`).
 
 The editor's **store selector** (`/`, or the three HUD pills) is orthogonal to the
 itinerary: the itinerary chooses the pages, the selector chooses whose reading of

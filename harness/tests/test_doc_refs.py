@@ -119,6 +119,12 @@ EXPECTED_ABSENT = {
     # The retired collation contract itself (2026-12-19), named where its git
     # history holds reasoning worth recovering rather than re-deriving.
     ".claude/agents/collator.md",
+    # The order rulings, retired when a checked page came to hold its own order
+    # (2026-12-23, "A checked page's order is its file's"), and a correction
+    # fragment that went into `gt/ocr/` then: named in the record of each.
+    "gt/zones/_columns.json",
+    "gt/zones/_order.json",
+    "gt/lines/chukchi-1-097.xml",
     # Placeholders in worked examples, not files.
     "review/PP-NNN/proposal.json",
     "review/PP-NNN/decision.json",

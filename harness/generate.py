@@ -499,8 +499,8 @@ def _digest(ref: str, root: Path) -> str:
     digest leaves out is a change `tei diff` would attribute to review.
 
     **What it names, by scope.** This page's own entry wherever a store is keyed
-    by page — its line corrections, its figure boxes and captions, its column
-    and line-order rulings, its opening, the figure-number entries naming it — so an edit to
+    by page — its line corrections, its figure boxes and captions, its
+    opening, the figure-number entries naming it — so an edit to
     another page does not move this one. The book-wide tables whole: the ToC the
     headings join, the authorities the citation guard reads, the keying rules,
     the editor's rulings. **The entity store is left out on purpose** (the
@@ -510,7 +510,6 @@ def _digest(ref: str, root: Path) -> str:
     """
     from .corrections import lines_path
     from .figures import fig_dir, number_patches, unnumbered
-    from .lines import column_rulings, order_rulings
 
     ref = norm_ref(ref)
     h = hashlib.sha256()
@@ -530,8 +529,6 @@ def _digest(ref: str, root: Path) -> str:
 
     stem = stem_for(ref, root)
     page_json("opens", load_opens(root).get("pages", {}).get(ref))
-    page_json("columns", column_rulings(ref, root))
-    page_json("order", order_rulings(ref, root))
     page_json("blocks", sorted([*k, *vars(v).values()]
                                for k, v in rulings.blocks(root).items() if k[0] == ref))
     # The gap before this page and the one after it: both write @part here.

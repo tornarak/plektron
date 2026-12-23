@@ -60,6 +60,7 @@ from .detectors import (
 # Aliased: this module already exposes a `corrections` verb (proposal->decision
 # character diffs), which is a different subject entirely.
 from .layout import stem_for
+from .line_order import lay_out, rekey
 from .lines import alto_for_lines, page_lines, raster_path
 from .lookup import HANDLE
 from .parallel import ptrack
@@ -634,6 +635,72 @@ def is_partial(ref: str, root: Path = Path(".")) -> bool:
     return bool(json.loads(p.read_text(encoding="utf-8")).get("partial"))
 
 
+def decision_drift(ref: str, root: Path = Path(".")) -> list[dict]:
+    """Every decision that does not say what its `gt/ocr/` line says, `[]` if none.
+
+    **The two are one reading in two files**: `restore` writes `gt/ocr/` from
+    `decision.json`, and a revision restore writes it again from the same file. So
+    a line corrected in `gt/ocr/` and not in its decision is undone by the next
+    restore, silently — 23 were, by `cdc3af7b` and `d7aa647a`, found only when
+    the order migration joined the two files line by line (`docs/decisions.md`, "A
+    checked page's order is its file's"). The other direction is the same fault
+    seen from the review side: a decision saved and never restored, so `gt/ocr/`
+    does not hold what was adjudicated. This cannot say which file is the later
+    act, so it reports both texts and leaves the remedy to whoever knows.
+
+    `why` is `text` (the two differ) or `no line` (the key names no line of the
+    page). A page with no `gt/ocr/` or no decision has nothing to compare. A
+    line the decision does not name is no drift: under `prose_stands` it went in
+    on the proposal's reading (`standing`).
+    """
+    from .line_order import gt_alto
+    ref = norm_ref(ref)
+    alto = gt_alto(ref, root)
+    dec = load_decisions(ref, root)
+    if not alto.exists() or not dec:
+        return []
+    text = {r["index"]: r["text"] for r in page_lines(alto, root, ref=ref)}
+    out = []
+    for i, v in sorted(dec.items()):
+        if i not in text:
+            out.append({"ref": ref, "line": i, "why": "no line",
+                        "decision": v["text"], "gt": ""})
+        elif _nfd(v["text"]) != text[i]:
+            out.append({"ref": ref, "line": i, "why": "text",
+                        "decision": v["text"], "gt": text[i]})
+    return out
+
+
+def sync_decisions(ref: str, root: Path = Path("."), commit: bool = False,
+                   stamp: str | None = None) -> list[dict]:
+    """Write `gt/ocr/`'s text into each decision that `decision_drift` finds
+    differs, keeping what the decision read in its note, so nothing a human typed
+    is lost — `ocr drift --commit`. Right only where `gt/ocr/` is the later act;
+    a decision saved and not yet restored wants `ocr restore` instead, which is
+    why this is never run for the caller. A `no line` row is reported and left:
+    what it named is not knowable from here. Through `save_decisions`, so `.prev`
+    and the journal record it. Returns the drift rows, `synced` on each."""
+    import time
+    rows = decision_drift(ref, root)
+    fix = {r["line"]: r for r in rows if r["why"] == "text"}
+    for r in rows:
+        r["synced"] = commit and r["line"] in fix
+    if not (commit and fix):
+        return rows
+    dec = load_decisions(ref, root)
+    lines = {}
+    for i, v in dec.items():
+        if i in fix:
+            was = f"gt/ocr/ corrected since; the decision read {v['text']!r}"
+            note = "; ".join(x for x in (v.get("note", ""), was) if x)
+            lines[i] = {"text": fix[i]["gt"], "note": note}
+        else:
+            lines[i] = {"text": v["text"], "note": v.get("note", "")}
+    save_decisions(ref, lines, root,
+                   stamp=stamp or time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+    return rows
+
+
 def restore_skip(ref: str, root: Path = Path("."), force: bool = False) -> str:
     """Why this page should not be restored in a sweep, or `""` to go ahead.
 
@@ -762,18 +829,17 @@ def restore(ref: str, root: Path, store: str,
 
     src = alto_for_lines(ref, root, store)
     tree = etree.parse(str(src))
-    lines = list(tree.iter("{*}TextLine"))
 
     # **The merged view is the index space, so a correction is not a hole.** A
-    # line a human drew in `ocr edit` lives in `gt/lines/`, is appended after the
-    # ALTO's last index by `page_lines`, and is adjudicated in the browser like any
-    # other line — so it has a decision, and that decision has to land somewhere.
+    # line a human drew in `ocr edit` lives in `gt/lines/` until a restore lays
+    # it into `gt/ocr/`, is appended after the ALTO's last index by `page_lines`,
+    # and is adjudicated in the browser like any other line — so it has a
+    # decision, and that decision lands in the line this writes for it.
     # `ref` is passed explicitly here and on the verification below: `tmp` is
     # `chukchi-PP-NNN.xml.tmp`, whose stem parses as no ref, and a fold that
     # applied to one side and not the other would surface as this function
     # reporting that its own write had lost lines.
     recs = page_lines(src, root, ref=ref)
-    corrected = [r for r in recs if r["src"] == "corr"]
 
     # **A line in a DiscardZone is keyed empty, and the zone is the record of
     # why.** The edition does not transcribe it (the 1900 *Materials*' Chukchi
@@ -789,7 +855,8 @@ def restore(ref: str, root: Path, store: str,
             f"`harness zones edit {ref}` — or the text is, and comes out")
     dec = {**{i: {"text": ""} for i in discarded}, **dec}
 
-    missing = [i for i in range(len(recs)) if i not in dec]
+    held = {r["index"] for r in recs}
+    missing = sorted(i for i in held if i not in dec)
     if missing:
         raise ValueError(f"{ref}: {len(missing)} of {len(recs)} lines have no "
                          f"decision (indices {missing[:12]}…); refusing a partial "
@@ -801,11 +868,12 @@ def restore(ref: str, root: Path, store: str,
     # be `proposal check`'s finding, at the reader, whose remedy it never was
     # ("that is upstream human action and not yours to correct"). The join is
     # here, so both halves of it refuse here.
-    orphans = sorted(i for i in dec if not 0 <= i < len(recs))
+    orphans = sorted(i for i in dec if i not in held)
     if orphans:
         raise ValueError(
             f"{ref}: decisions {orphans[:12]} name no line — the page holds "
-            f"{len(recs)} (indices 0–{len(recs) - 1}, corrections included). "
+            f"{len(recs)} (indices {min(held, default=0)}–{max(held, default=0)}, "
+            "corrections included). "
             "A reading with no box to land in is not a reading; if it is printed "
             "matter the segmenter missed, give the band a box in `harness ocr edit` "
             "and adjudicate it there, otherwise drop the key")
@@ -839,22 +907,20 @@ def restore(ref: str, root: Path, store: str,
                 "overwrite hand-keyed ground truth; pass force=True if that is "
                 "genuinely what you want")
 
-    for i, tl in enumerate(lines):
+    for i, tl in enumerate(tree.iter("{*}TextLine")):
         strings = tl.findall("{*}String")
         if len(strings) != 1:
             raise ValueError(f"{ref} line {i} ({tl.get('ID')}) has {len(strings)} "
                              "String elements, expected exactly 1 — not guessing")
-        strings[0].set("CONTENT", _nfd(dec[i]["text"]))
 
-    # **Text goes to the store its line came from**, which is what keeps `restore`
-    # the only writer of ground-truth *text* now that a line can live in two
-    # places. The join is by `corr_` id rather than by position: the fragment is
-    # ordered by geometry and a human may have nudged a box since, where the id was
-    # minted once and travels with it.
-    frag = _corr.load_lines(ref, root)
-    index_of = {r["line_id"]: r["index"] for r in corrected}
-    boxes = [dict(b, text=_nfd(dec[index_of[b["id"]]]["text"]))
-             for b in frag if b["id"] in index_of]
+    # **The page is written in the order it is read** (`line_order`): a `gt/`
+    # source is already in it, an `mz/` one is laid out in the order geometry
+    # gives, which the adjudicator reviewed it in. Each correction the source
+    # folds from `gt/lines/` becomes a line of the file, the text adjudicated
+    # into it, and leaves the fragment on commit. Joined by `@ID`, never by
+    # position: a correction's id was minted once and travels with it.
+    order = lay_out(tree, recs, {r["line_id"]: _nfd(dec[r["index"]]["text"])
+                                 for r in recs})
 
     # Always written to a scratch path and verified from there — `commit` only
     # gates the final `tmp.replace(target)` below, so dry-run and real-write share
@@ -878,16 +944,17 @@ def restore(ref: str, root: Path, store: str,
         raise ValueError(
             f"{ref}: the written page has {len(b)} lines where the source has "
             f"{len(a)} — the write lost or gained lines and was not committed")
-    geom = ("line_id", "block_id", "hpos", "vpos", "width", "height",
-            "baseline", "points")
+    # Position by position, since the order is part of what was written: the same
+    # line at each, with the same box. A correction's block is its own in the
+    # fragment and the page's once laid in, so it is not compared.
+    geom = ("line_id", "hpos", "vpos", "width", "height", "baseline", "points")
     drift = [x["index"] for x, y in zip(a, b, strict=True)
-             if any(x[k] != y[k] for k in geom)]
-    # Only the ALTO's own lines are verifiable from `tmp`: a correction's text is
-    # written to the fragment, and both sides of this comparison fold the fragment
-    # as it still stands on disk. The corrected lines are verified after their
-    # write, below, by reading the store back.
-    wrong = [y["index"] for y in b if y["src"] == "alto"
-             and y["text"] != _nfd(dec[y["index"]]["text"])]
+             if any(x[k] != y[k] for k in geom)
+             or (x["src"] == "alto" and x["block_id"] != y["block_id"])]
+    if [y["line_id"] for y in b] != order:
+        drift.append("order")
+    wrong = [x["index"] for x, y in zip(a, b, strict=True)
+             if y["text"] != _nfd(dec[x["index"]]["text"])]
     # `edits` names what changed, not just how many lines did — "edited_by_human: 2"
     # used to be the whole answer, and finding out *what* meant hand-rolling a
     # proposal-vs-decision diff script each time. `load_proposal` can be missing a
@@ -929,32 +996,37 @@ def restore(ref: str, root: Path, store: str,
     notes = [{"line": i, "note": v["note"]}
              for i, v in sorted(dec.items()) if v.get("note")]
 
+    # The review files are keyed to the order the page was reviewed in, and the
+    # page is now in the order it is read: each key moves with its line.
+    old: list[str | None] = [None] * (max(held, default=-1) + 1)
+    for r in recs:
+        old[r["index"]] = r["line_id"]
+    folded = [r["line_id"] for r in recs if r["src"] == "corr"]
+    report = {"path": str(target), "source": str(src), "mode": mode,
+              "lines": len(recs), "corrections": len(folded),
+              "chars": sum(len(_nfd(v["text"])) for v in dec.values()),
+              "geometry_drift": drift, "text_mismatch": wrong,
+              "edited_by_human": len(edits), "edits": edits,
+              "noted": len(notes), "notes": notes, "stood": sorted(stood),
+              "rekeyed": 0, "commit": commit}
     if not commit:
         tmp.unlink()
-        return {"path": str(target), "source": str(src), "mode": mode,
-                "lines": len(recs), "corrections": len(boxes),
-                "chars": sum(len(_nfd(v["text"])) for v in dec.values()),
-                "geometry_drift": drift, "text_mismatch": wrong,
-                "edited_by_human": len(edits), "edits": edits,
-                "noted": len(notes), "notes": notes, "stood": sorted(stood),
-                "commit": False}
+        return report
+    if drift or wrong:
+        tmp.unlink()
+        raise ValueError(f"{ref}: the written page does not read back as adjudicated "
+                         f"(geometry or order at {drift[:6]}, text at {wrong[:6]}); "
+                         "nothing was committed")
     tmp.replace(target)
-    # The fragment second, and verified by reading it back rather than trusting the
-    # write — the same rule the ALTO side follows above. `save_lines` rebuilds the
-    # file from these boxes, so it must be handed every correction on the page and
-    # not only the ones whose text changed.
-    if boxes:
-        _corr.save_lines(ref, boxes, root)
-        after = {b["id"]: b["text"] for b in _corr.load_lines(ref, root)}
-        wrong += [i for cid, i in sorted(index_of.items(), key=lambda kv: kv[1])
-                  if after.get(cid) != _nfd(dec[i]["text"])]
-    return {"path": str(target), "source": str(src), "mode": mode,
-            "lines": len(recs), "corrections": len(boxes),
-            "chars": sum(len(_nfd(v["text"])) for v in dec.values()),
-            "geometry_drift": drift, "text_mismatch": wrong,
-            "edited_by_human": len(edits), "edits": edits,
-            "noted": len(notes), "notes": notes, "stood": sorted(stood),
-            "commit": True}
+    keys = rekey(ref, root, old, order, commit=True)
+    report["rekeyed"] = keys["decision"] + keys["proposal"] + keys["covered_by"]
+    # The fragment last: its lines are the file's now. Any it holds that this
+    # restore did not fold stay staged.
+    if folded:
+        rest = [{k: b[k] for k in ("id", "x0", "y0", "x1", "y1", "text")}
+                for b in _corr.load_lines(ref, root) if b["id"] not in folded]
+        _corr.save_lines(ref, rest, root, withdraw=not rest)
+    return report
 
 
 def _esc(s: str) -> str:

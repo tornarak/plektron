@@ -1,9 +1,9 @@
 {
   "lines": {
-    "0": {
+    "1": {
       "text": "BOGORAS, THE CHUKCHEE."
     },
-    "1": {
+    "0": {
       "text": "514"
     },
     "2": {
@@ -86,109 +86,109 @@
     "25": {
       "text": "The One Coming."
     },
-    "26": {
+    "40": {
       "text": "Atčɪˊɪrg̣ɪn,",
       "resolved": "A t č(c+U+030C) ɪ(U+026A) U+02CA ɪ(U+026A) r g̣(g+U+0323) ɪ(U+026A) n",
       "note": "g in word-final -rgɪn suffix confirmed dotted at 4x zoom.",
       "class": "print"
     },
-    "27": {
+    "41": {
       "text": "Reˊmkɪlɪn, Guest.",
       "resolved": "R e U+02CA m k ɪ(U+026A) l ɪ(U+026A) n"
     },
-    "28": {
+    "26": {
       "text": "Roˊčhɪlɪn,",
       "resolved": "R o U+02CA č(c+U+030C) h ɪ(U+026A) l ɪ(U+026A) n"
     },
-    "29": {
+    "27": {
       "text": "The One from Another Shore."
     },
-    "30": {
+    "28": {
       "text": "Notalqoˊt,",
       "resolved": "N o t a l q o U+02CA t"
     },
-    "31": {
+    "29": {
       "text": "The One Standing up from the"
     },
-    "32": {
+    "43": {
       "text": "The One Coming Home."
     },
-    "33": {
+    "42": {
       "text": "Raˊhtɪlɪn,",
       "resolved": "R a U+02CA h t ɪ(U+026A) l ɪ(U+026A) n"
     },
-    "34": {
+    "30": {
       "text": "Ground."
     },
-    "35": {
+    "44": {
       "text": "Omrɪlqoˊt,",
       "resolved": "O m r ɪ(U+026A) l q o U+02CA t"
     },
-    "36": {
+    "45": {
       "text": "The One Standing up Strong."
     },
-    "37": {
+    "32": {
       "text": "The One Standing up after having"
     },
-    "38": {
+    "31": {
       "text": "Penelquˊt,",
       "resolved": "P e n e l q u U+02CA t"
     },
-    "39": {
+    "46": {
       "text": "Kɪtɪlquˊt,",
       "resolved": "K ɪ(U+026A) t ɪ(U+026A) l q u U+02CA t"
     },
-    "40": {
+    "47": {
       "text": "The One Standing up Suddenly."
     },
-    "41": {
+    "33": {
       "text": "Rested."
     },
-    "42": {
+    "49": {
       "text": "The One Brought Back."
     },
-    "43": {
+    "48": {
       "text": "Nuvaˊt,",
       "resolved": "N u v a U+02CA t"
     },
-    "44": {
+    "34": {
       "text": "Peˊlqᴀntɪ,",
       "resolved": "P e U+02CA l q ᴀ(U+1D00 small-cap a) n t ɪ(U+026A)",
       "note": "the vowel after q is a small-cap ᴀ (U+1D00), x-height with serifs, clearly shorter than the ascenders on the same line — confirmed at 4x zoom.",
       "class": "print"
     },
-    "45": {
+    "50": {
       "text": "Pañaˊnto,",
       "resolved": "P a ñ(n+U+0303) a U+02CA n t o"
     },
-    "46": {
+    "35": {
       "text": "The One Coming Back."
     },
-    "47": {
+    "51": {
       "text": "The One Restored from Fatigue."
     },
-    "48": {
+    "52": {
       "text": "Hɪˊuqäi,",
       "resolved": "H ɪ(U+026A) U+02CA u q ä(a+U+0308) i",
       "note": "diaeresis over the vowel after q confirmed at 4x zoom (two clear dots, not a stray speck).",
       "class": "print"
     },
-    "49": {
+    "53": {
       "text": "The Unknown One."
     },
-    "50": {
+    "36": {
       "text": "Vaaˊlɪrg̣ɪn,",
       "resolved": "V a a U+02CA l ɪ(U+026A) r g̣(g+U+0323) ɪ(U+026A) n",
       "note": "g in word-final -rgɪn confirmed dotted at 4x zoom.",
       "class": "print"
     },
-    "51": {
+    "37": {
       "text": "The One who has Rested."
     },
-    "52": {
+    "39": {
       "text": "The Upper One."
     },
-    "53": {
+    "38": {
       "text": "G̣ɪrg̣oˊl,",
       "resolved": "G̣(G+U+0323) ɪ(U+026A) r g̣(g+U+0323) o U+02CA l — both g's carry a dot below, confirmed at 4x zoom",
       "note": "Matches the first element of the ratified compound G̣ɪrg̣oˊl-vaˊɪrg̣ɪn (\"Upper Being\", 2-040/2-232); this line prints only the bare name, so the lexicon handle for the compound was not used.",
@@ -204,10 +204,10 @@
     "56": {
       "text": "The One Coming."
     },
-    "57": {
+    "58": {
       "text": "The One Standing up."
     },
-    "58": {
+    "57": {
       "text": "Qutyeˊut,",
       "resolved": "Q u t y e U+02CA u t"
     },
@@ -222,10 +222,10 @@
     "61": {
       "text": "The Woman Coming Home."
     },
-    "62": {
+    "63": {
       "text": "The Unknown Woman."
     },
-    "63": {
+    "62": {
       "text": "Hɪˊuñe,",
       "resolved": "H ɪ(U+026A) U+02CA u ñ(n+U+0303) e"
     },

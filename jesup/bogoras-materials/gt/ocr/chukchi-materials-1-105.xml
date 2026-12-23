@@ -12,22 +12,22 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4752" HEIGHT="6960" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4752" HEIGHT="6960">
         <TextBlock ID="text_1-105" HPOS="568" VPOS="536" WIDTH="3128" HEIGHT="5269">
-          <TextLine ID="mz_1-105_l1" HPOS="1075" VPOS="536" WIDTH="2492" HEIGHT="109" BASELINE="1075 645 3567 645">
-            <Shape>
-              <Polygon POINTS="1075 536 3567 536 3567 645 1075 645"/>
-            </Shape>
-            <String CONTENT="МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 49" HPOS="1075" VPOS="536" WIDTH="2492" HEIGHT="109"/>
-          </TextLine>
           <TextLine ID="mz_1-105_l2" HPOS="568" VPOS="584" WIDTH="125" HEIGHT="74" BASELINE="568 657 693 657">
             <Shape>
               <Polygon POINTS="568 584 693 584 693 658 568 658"/>
             </Shape>
             <String CONTENT="I,8." HPOS="568" VPOS="584" WIDTH="125" HEIGHT="74"/>
+          </TextLine>
+          <TextLine ID="mz_1-105_l1" HPOS="1075" VPOS="536" WIDTH="2492" HEIGHT="109" BASELINE="1075 645 3567 645">
+            <Shape>
+              <Polygon POINTS="1075 536 3567 536 3567 645 1075 645"/>
+            </Shape>
+            <String CONTENT="МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 49" HPOS="1075" VPOS="536" WIDTH="2492" HEIGHT="109"/>
           </TextLine>
           <TextLine ID="mz_1-105_l3" HPOS="2028" VPOS="1118" WIDTH="81" HEIGHT="102" BASELINE="2028 1220 2109 1220">
             <Shape>
@@ -203,17 +203,17 @@
             </Shape>
             <String CONTENT="образомъ тогда болѣзнь нашелъ. Такъ какъ притомъ отецъ тоже умеръ убіе-" HPOS="598" VPOS="5012" WIDTH="2976" HEIGHT="101"/>
           </TextLine>
-          <TextLine ID="mz_1-105_l32" HPOS="1805" VPOS="5134" WIDTH="1781" HEIGHT="105" BASELINE="1805 5238 3586 5238">
-            <Shape>
-              <Polygon POINTS="1805 5134 3586 5134 3586 5239 1805 5239"/>
-            </Shape>
-            <String CONTENT="— Ухъ! объ отцѣ отчего впередъ не сказалъ?" HPOS="1805" VPOS="5134" WIDTH="1781" HEIGHT="105"/>
-          </TextLine>
           <TextLine ID="mz_1-105_l33" HPOS="594" VPOS="5144" WIDTH="1174" HEIGHT="93" BASELINE="594 5236 1768 5236">
             <Shape>
               <Polygon POINTS="594 5144 1768 5144 1768 5237 594 5237"/>
             </Shape>
             <String CONTENT="ніемъ, онъ подражаетъ ему ..." HPOS="594" VPOS="5144" WIDTH="1174" HEIGHT="93"/>
+          </TextLine>
+          <TextLine ID="mz_1-105_l32" HPOS="1805" VPOS="5134" WIDTH="1781" HEIGHT="105" BASELINE="1805 5238 3586 5238">
+            <Shape>
+              <Polygon POINTS="1805 5134 3586 5134 3586 5239 1805 5239"/>
+            </Shape>
+            <String CONTENT="— Ухъ! объ отцѣ отчего впередъ не сказалъ?" HPOS="1805" VPOS="5134" WIDTH="1781" HEIGHT="105"/>
           </TextLine>
           <TextLine ID="mz_1-105_l34" HPOS="594" VPOS="5253" WIDTH="2989" HEIGHT="114" BASELINE="594 5366 3583 5366">
             <Shape>

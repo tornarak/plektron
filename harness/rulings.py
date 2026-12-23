@@ -978,86 +978,14 @@ class Consulted:
 #: What a dead row costs, by kind. A dead hyphen, note or form row applies to
 #: nothing and its question comes back on its own, so it is a report. **A dead
 #: override does not ask again — it answers differently**: lookup falls through to
-#: the form table, which is the answer the override was written to correct. And a
-#: column ruling whose band no longer holds two columns reorders nothing it was
-#: meant to, or splits what it should not. Those two are errors. A dead block
-#: ruling's band is unresolved again and says so on the page, so it reports, and
-#: so does a dead or refused patch. A dead erratum is an error for the override's
-#: reason: the misprint reads as printed, and nothing asks about it again.
+#: the form table, which is the answer the override was written to correct, so it
+#: is an error. A dead block ruling's band is unresolved again and says so on the
+#: page, so it reports, and so does a dead or refused patch. A dead erratum is an
+#: error for the override's reason: the misprint reads as printed, and nothing
+#: asks about it again.
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
-              "override": "error", "columns": "error", "block": "report",
-              "seam": "report", "patch": "report", "erratum": "error",
-              "order": "error"}
-
-
-def _column_rows(root: Path) -> dict[str, list[dict]]:
-    import json
-
-    from .lines import COLUMNS_JSON
-    from .zones import zone_dir
-    p = zone_dir(root) / COLUMNS_JSON
-    if not p.exists():
-        return {}
-    return {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items()
-            if not k.startswith("_")}
-
-
-def _dead_columns(root: Path) -> list[dict]:
-    """A column ruling is live while its band holds lines on both sides of its
-    split — the one thing it asserts about the page's geometry."""
-    from .layout import stem_for
-    from .lines import _centre, column_rulings, page_lines
-    out = []
-    for ref in _column_rows(root):
-        alto = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-        recs = page_lines(alto, root, ref=ref) if alto.exists() else []
-        for c in column_rulings(ref, root):
-            band = [r for r in recs if (r.get("text") or "").strip()
-                    and (y := _centre(r, "y")) is not None and c["y0"] <= y < c["y1"]]
-            left = sum(1 for r in band if (_centre(r, "x") or 0) < c["split"])
-            right = len(band) - left
-            if not left or not right:
-                out.append({"kind": "columns", "key": f"{ref} y{c['y0']}-{c['y1']}",
-                            "cost": DEAD_COSTS["columns"],
-                            "why": f"the band holds {left} line(s) left of x{c['split']} "
-                                   f"and {right} right of it"
-                                   + ("" if alto.exists() else "; the page has no gt/ocr/")})
-    return out
-
-
-def _order_rows(root: Path) -> dict[str, list[dict]]:
-    import json
-
-    from .lines import ORDER_JSON
-    from .zones import zone_dir
-    p = zone_dir(root) / ORDER_JSON
-    if not p.exists():
-        return {}
-    return {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items()
-            if not k.startswith("_")}
-
-
-def _dead_orders(root: Path) -> list[dict]:
-    """A line move is live while its page holds both lines it names. Dead, it
-    moves nothing, and the brace it set right reads as banding sets it, which is
-    the column ruling's reason for an error."""
-    from .layout import stem_for
-    from .lines import ORDER_SIDES, order_rulings, page_lines
-    out = []
-    for ref in _order_rows(root):
-        alto = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-        ids = ({r.get("line_id") for r in page_lines(alto, root, ref=ref)}
-               if alto.exists() else set())
-        for m in order_rulings(ref, root):
-            side = next(s for s in ORDER_SIDES if s in m)
-            missing = [i for i in (m["line"], m[side]) if i not in ids]
-            if missing:
-                out.append({"kind": "order",
-                            "key": f"{ref} {m['line']} {side} {m[side]}",
-                            "cost": DEAD_COSTS["order"],
-                            "why": f"the page holds no line {', '.join(missing)}"
-                                   + ("" if alto.exists() else "; it has no gt/ocr/")})
-    return out
+              "override": "error", "block": "report",
+              "seam": "report", "patch": "report", "erratum": "error"}
 
 
 def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[dict]]:
@@ -1115,8 +1043,6 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "cost": DEAD_COSTS["override"],
                          "why": "the form stands on no such line; lookup falls "
                                 "through to the form table"})
-    rows.extend(_dead_columns(root))
-    rows.extend(_dead_orders(root))
     ruled_seams = seams(root)
     for ref in sorted(ruled_seams):
         if used.gaps.get(ref, ("", ""))[1] != "ruled":
@@ -1170,10 +1096,8 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                              key, "the line does not print this string")})
     counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
               "form": len(languages(root)), "override": len(language_overrides(root)),
-              "columns": sum(len(v) for v in _column_rows(root).values()),
               "block": len(ruled_blocks), "seam": len(ruled_seams),
-              "patch": len(ruled_patches), "erratum": len(ruled_errata),
-              "order": sum(len(v) for v in _order_rows(root).values())}
+              "patch": len(ruled_patches), "erratum": len(ruled_errata)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

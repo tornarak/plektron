@@ -1,9 +1,9 @@
 {
   "lines": {
-    "0": {
+    "1": {
       "text": "BOGORAS, THE CHUKCHEE."
     },
-    "1": {
+    "0": {
       "text": "74"
     },
     "2": {
@@ -105,85 +105,85 @@
       "text": "1. Teñ-uweˊlᴇ (“quite black” [chestnut brown]). 9. Čêˊčhên-yaˊqɪlhɪn (“under-leg grayish” [light-",
       "resolved": "Teñ = T,e,ñ=n+U+0303; uweˊlᴇ: ˊ=U+02CA stress, ᴇ=U+1D07 small-cap E (confirmed shorter than cap-height T at 4x); Čêˊčhên = Č=c+U+030C, ê=e+U+0302, ˊ=U+02CA, č=c+U+030C, ê=e+U+0302; yaˊqɪlhɪn = ˊ=U+02CA, ɪ=U+026A (×2)"
     },
-    "34": {
+    "33": {
       "text": "2. Uuˊrg̣ɪlɪn (“black hair tipped”).",
       "resolved": "Uuˊrg̣ɪlɪn: ˊ=U+02CA stress, g̣=g+U+0323 dot below (visible at 4x), ɪ=U+026A (×2, dotless)"
     },
-    "33": {
+    "45": {
       "text": "gray spots under the legs and on the groins,"
     },
-    "36": {
+    "34": {
       "text": "3. Čêvaˊro (“gray”).",
       "resolved": "Čêvaˊro = Č=c+U+030C, ê=e+U+0302, ˊ=U+02CA stress"
     },
-    "35": {
+    "46": {
       "text": "body brown])."
     },
-    "37": {
+    "35": {
       "text": "4. Êlhɪ-čêvaˊro (“gray with white”) or yiᵋlɪ-luᵋˊ 10. Uw-yaˊqᴀčhɪn (“black, under-leg grayish”",
       "resolved": "Êlhɪ = E+U+0302, ɪ=U+026A; čêvaˊro as line 36; yiᵋlɪ-luᵋˊ = y, i, ᵋ=U+1D4B (laryngeal), l, ɪ=U+026A, -, l, u, ᵋ=U+1D4B, ˊ=U+02CA (stress); Uw-yaˊqᴀčhɪn: ˊ=U+02CA, ᴀ=U+1D00 small-cap A, č=c+U+030C, ɪ=U+026A",
       "note": "The raised mark after 'yi' and after 'lu' is a small rounded loop with a tail, distinct from the straight comma-tick stress mark seen elsewhere — per keying_spec §2.1/memory record this shape is the laryngeal U+1D4B (the class most often misread as an uncatalogued 'superscript g'), not licensed U+1D49 since it is not immediately before i (§2.1 licensing rule). Keyed as U+1D4B. The printed word has a medial capital A distinctly taller than surrounding lowercase; per §5.2/MEDIAL_CAPS a word-medial ASCII capital is essentially never right, keyed as small-cap U+1D00."
     },
-    "38": {
+    "36": {
       "text": "(“moon-faced,” since the white is usually on"
     },
-    "39": {
+    "48": {
       "text": "[same as before, belly light gray, white spot"
     },
-    "40": {
+    "37": {
       "text": "the face)."
     },
-    "41": {
+    "49": {
       "text": "on the forehead])."
     },
-    "42": {
+    "38": {
       "text": "5. Iᵋˊpɪrg̣ɪn (“yellowish hair tipped” [on brown 11. Yaˊqɪlhɪn (“under-leg grayish” [same as before,",
       "resolved": "Iᵋˊpɪrg̣ɪn: I is a full cap-height capital (entry-initial, matches height of capital U/T beginning other entries on this page, not the short small-cap ɪ seen mid-word) — see note; ᵋ=U+1D4B laryngeal, ˊ=U+02CA stress, both immediately after I; ɪ=U+026A (×2, dotless); g̣=g+U+0323 dot below, visible at 4x, no other stress mark elsewhere in the word; Yaˊqɪlhɪn: ˊ=U+02CA, ɪ=U+026A",
       "note": "Word-initial letter of items 5/7/8's headword reads as full cap-height (matches capital U/T/Č beginning items 1-4/6, distinctly taller than the short dotless ɪ used mid-word, e.g. in 'pɪrgɪn' itself, and confirmed against item 8's 'Ilh-ɪᵋplɪˊlᴇ' on the same page where the entry-initial 'I' and the mid-compound lowercase 'ɪ' are visibly different heights in the same line) — keyed as ASCII capital I representing a capitalized ɪ, per §5.2 this is a genuine ASCII-vs-small-cap call, flagging for adjudicator. The laryngeal (ᵋ) and stress (ˊ) marks print adjacent, loop-then-tick, both immediately after I — this left-to-right order is laryngeal-before-stress, opposite the one worked example in keying_spec §2.1 (1-043, stress-before-laryngeal). Kept as printed rather than reordered to match the other page; flagging the order for adjudication."
     },
-    "44": {
+    "39": {
       "text": "ground])."
     },
-    "43": {
+    "51": {
       "text": "brown parts less extended])."
     },
-    "45": {
+    "40": {
       "text": "6. Uuᵋplɪˊlᴇ (“black yellowish” [somewhat lighter 12. Yɪˊhɪlhɪn (“whitish” [with brown stripe along",
       "resolved": "Uuᵋplɪˊlᴇ = U, u, ᵋ=U+1D4B (laryngeal, immediately after Uu), p, l, ɪ=U+026A, ˊ=U+02CA (stress, before final lᴇ), l, ᴇ=U+1D07 small-cap E; Yɪˊhɪlhɪn = Y, ɪ=U+026A, ˊ=U+02CA, ɪ=U+026A"
     },
-    "46": {
+    "41": {
       "text": "than the preceding one])."
     },
-    "47": {
+    "53": {
       "text": "the back])."
     },
-    "49": {
+    "42": {
       "text": "7. Iᵋplɪˊlᴇ (“yellowish” [on gray ground]).",
       "resolved": "Iᵋplɪˊlᴇ: I capital entry-initial (see note on line 42); ᵋ=U+1D4B laryngeal immediately after I; p, l, ɪ=U+026A; ˊ=U+02CA stress before final lᴇ; ᴇ=U+1D07 small-cap E",
       "note": "Same word shape/mark pattern as line 45 item 6 (laryngeal right after the initial vowel, stress before the final -lᴇ suffix), unlike line 42 item 5 where both marks cluster immediately after the initial vowel — two different stress placements within the same recurring root, kept as printed."
     },
-    "48": {
+    "54": {
       "text": "13. Êˊlhar (“white fox”).",
       "resolved": "Êˊlhar = E+U+0302, ˊ=U+02CA stress"
     },
-    "50": {
+    "43": {
       "text": "8. Ilh-ɪᵋplɪˊlᴇ (“whitish yellow”).",
       "resolved": "Ilh = I, l, h — capital ASCII I, full cap-height, matching entry-initial capitals elsewhere (a separate word/prefix, hyphenated); -ɪᵋplɪˊlᴇ = ɪ=U+026A (short, dotless — visibly shorter than the preceding 'Ilh' on the same line), ᵋ=U+1D4B, p, l, ɪ=U+026A, ˊ=U+02CA, l, ᴇ=U+1D07",
       "note": "This line shows both forms side by side: capital 'I' in 'Ilh' (full height) vs lowercase small-cap 'ɪ' at the start of '-ɪᵋplɪˊlᴇ' (short) — the height contrast on this single line is the evidence behind reading item 5/7's entry-initial letter as the capital form rather than the small-cap form."
     },
-    "51": {
+    "55": {
       "text": "14. Ilhɪ-lileˊ (“white-eyed” [albino] ¹).",
       "resolved": "Ilhɪ = I, l, h, ɪ=U+026A; lileˊ = l, i, l, e, ˊ=U+02CA stress; ¹=U+00B9 superscript footnote marker (not ASCII '1', per §2.10)"
     },
-    "52": {
+    "56": {
       "text": "¹ Albinos have pink eyes. Their velvet is rosy on account of the transparency of the skin. They are",
       "resolved": "¹=U+00B9 footnote opener, per §2.10 keyed as the superscript sort matching the reference on line 51"
     },
-    "53": {
+    "57": {
       "text": "weak and sleepy, though very tame. The Chukchee usually kill them at an early age, as, on the whole, they",
       "note": "Machine text (mz/ocr) has 'eaily' for 'early' — the printed 'r' sort is visibly worn/damaged at 2x (gap in the stem), not a different letter; keyed as the actual word 'early'."
     },
-    "54": {
+    "58": {
       "text": "do not like anything abnormal among their reindeer."
     }
   },

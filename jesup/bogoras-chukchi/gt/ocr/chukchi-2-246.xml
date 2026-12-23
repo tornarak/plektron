@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_6" TYPE="type" LABEL="default"/>
     </Tags>
@@ -309,18 +309,18 @@
                         </Shape>
                         <String CONTENT="adding to the string of household charms small bits of fur taken from the"/>
                     </TextLine>
-<TextLine ID="mz_2-246_l42" HPOS="1116" VPOS="3021" WIDTH="235" HEIGHT="57" BASELINE="1118 3047 1351 3053" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="1118 3047 1116 3058 1218 3076 1220 3076 1222 3076 1255 3066 1269 3078 1271 3078 1273 3078 1275 3078 1349 3064 1351 3053 1349 3027 1118 3021 1118 3047"/>
-                        </Shape>
-                        <String CONTENT="² See p. 452."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_2-246_l43" HPOS="660" VPOS="3027" WIDTH="295" HEIGHT="51" BASELINE="660 3051 955 3051" TAGREFS="TYPE_6">
+<TextLine ID="mz_2-246_l43" HPOS="660" VPOS="3027" WIDTH="295" HEIGHT="51" BASELINE="660 3051 955 3051" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="660 3051 660 3064 757 3078 759 3078 873 3068 908 3078 910 3078 912 3078 914 3078 955 3064 955 3051 955 3027 660 3027 660 3051"/>
                         </Shape>
                         <String CONTENT="¹ Compare p. 49."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_2-246_l42" HPOS="1116" VPOS="3021" WIDTH="235" HEIGHT="57" BASELINE="1118 3047 1351 3053" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="1118 3047 1116 3058 1218 3076 1220 3076 1222 3076 1255 3066 1269 3078 1271 3078 1273 3078 1275 3078 1349 3064 1351 3053 1349 3027 1118 3021 1118 3047"/>
+                        </Shape>
+                        <String CONTENT="² See p. 452."/>
                     </TextLine>
 
                     <TextLine ID="mz_2-246_l44" HPOS="1517" VPOS="3027" WIDTH="394" HEIGHT="51" BASELINE="1517 3051 1911 3051" TAGREFS="TYPE_6">

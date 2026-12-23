@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_6" TYPE="type" LABEL="default"/>
     </Tags>
@@ -325,6 +325,12 @@
                         </Shape>
                         <String CONTENT="If he had had only a small knife, perhaps he would have been able to overpower them. Now,"/>
                     </TextLine>
+<TextLine ID="mz_2-145_l45" HPOS="560" VPOS="3055" WIDTH="301" HEIGHT="54" BASELINE="562 3080 861 3084" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="562 3080 560 3094 742 3109 744 3109 859 3098 861 3084 859 3058 562 3055 562 3080"/>
+                        </Shape>
+                        <String CONTENT="¹ Compare p. 38."/>
+                    </TextLine>
 <TextLine ID="mz_2-145_l44" HPOS="1039" VPOS="3053" WIDTH="1031" HEIGHT="49" BASELINE="1041 3078 2070 3084" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1041 3078 1039 3096 2066 3102 2070 3084 2068 3058 1041 3053 1041 3078"/>
@@ -332,13 +338,7 @@
                         <String CONTENT="² See Jochelson, Yukaghir Materials, Introduction, pp. VI, XIII."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-145_l45" HPOS="560" VPOS="3055" WIDTH="301" HEIGHT="54" BASELINE="562 3080 861 3084" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="562 3080 560 3094 742 3109 744 3109 859 3098 861 3084 859 3058 562 3055 562 3080"/>
-                        </Shape>
-                        <String CONTENT="¹ Compare p. 38."/>
-                    </TextLine>
-</TextBlock></PrintSpace>
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

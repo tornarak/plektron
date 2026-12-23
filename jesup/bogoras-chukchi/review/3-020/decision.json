@@ -1,13 +1,13 @@
 {
  "ref": "3-020",
  "proposal": "review/3-020/proposal.json",
- "saved_at": "2026-08-20T11:35:14-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
-  "0": {
+  "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
    "edited": false
   },
-  "1": {
+  "0": {
    "text": "554",
    "edited": false
   },
@@ -36,8 +36,9 @@
    "edited": false
   },
   "8": {
-   "text": "Even in the summer, young boys, remain alone with the herd for several",
-   "edited": false
+   "text": "Even in the summer, young boys remain alone with the herd for several",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'Even in the summer, young boys, remain alone with the herd for several'"
   },
   "9": {
    "text": "days, using their utmost efforts, notwithstanding their insufficient strength, to",

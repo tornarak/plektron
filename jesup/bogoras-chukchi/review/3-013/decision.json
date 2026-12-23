@@ -1,7 +1,7 @@
 {
  "ref": "3-013",
  "proposal": "review/3-013/proposal.json",
- "saved_at": "2026-08-20T11:31:34-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -16,8 +16,9 @@
    "edited": false
   },
   "3": {
-   "text": "äquˊlike) — these words are repeated every time that a woman severely,",
-   "edited": false
+   "text": "äquˊlike) — these words are repeated every time that a woman severely",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'äquˊlike) — these words are repeated every time that a woman severely,'"
   },
   "4": {
    "text": "reproved dares to say a word back in her own defence.",

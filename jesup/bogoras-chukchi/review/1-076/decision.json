@@ -1,13 +1,13 @@
 {
  "ref": "1-076",
  "proposal": "review/1-076/proposal.json",
- "saved_at": "2026-08-06T00:24:55-0400",
+ "saved_at": "2026-12-23T13:47:14-0500",
  "lines": {
-  "0": {
+  "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
    "edited": false
   },
-  "1": {
+  "0": {
    "text": "54",
    "edited": false
   },
@@ -56,8 +56,9 @@
    "edited": false
   },
   "13": {
-   "text": "while a bag filled with fox or beaver skins is flung from the forest. For one,",
-   "edited": false
+   "text": "while a bag filled with fox or beaver skins is flung from the forest. For one",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'while a bag filled with fox or beaver skins is flung from the forest. For one,'"
   },
   "14": {
    "text": "bundle of tobacco they will give a bagful of white-fox skins.”",

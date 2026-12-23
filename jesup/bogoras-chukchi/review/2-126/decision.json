@@ -1,13 +1,13 @@
 {
  "ref": "2-126",
  "proposal": "review/2-126/proposal.json",
- "saved_at": "2026-08-18T04:30:08-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
-  "0": {
+  "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
    "edited": false
   },
-  "1": {
+  "0": {
    "text": "398",
    "edited": false
   },
@@ -52,8 +52,9 @@
    "edited": false
   },
   "12": {
-   "text": "in those ot the Kamchadal, who declared that Kutq was exceedingly fond of",
-   "edited": false
+   "text": "in those of the Kamchadal, who declared that Kutq was exceedingly fond of",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'in those ot the Kamchadal, who declared that Kutq was exceedingly fond of'"
   },
   "13": {
    "text": "pudding.",

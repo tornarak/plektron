@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -316,25 +316,18 @@
                         </Shape>
                         <String CONTENT="It must be borne in mind that all these psychical motives lead as often"/>
                     </TextLine>
-<TextLine ID="mz_3-027_l43" HPOS="1151" VPOS="3014" WIDTH="606" HEIGHT="52" BASELINE="1153 3041 1757 3047" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1153 3041 1151 3055 1192 3066 1194 3066 1196 3066 1755 3060 1757 3047 1755 3020 1153 3014 1153 3041"/>
-                        </Shape>
-                        <String CONTENT="² Bogoras, Chukchee Materials, p. 53."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_3-027_l44" HPOS="563" VPOS="3020" WIDTH="300" HEIGHT="50" BASELINE="565 3045 863 3049" TAGREFS="TYPE_5">
+<TextLine ID="mz_3-027_l44" HPOS="563" VPOS="3020" WIDTH="300" HEIGHT="50" BASELINE="565 3045 863 3049" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="565 3045 563 3055 746 3070 748 3070 861 3059 863 3049 861 3023 565 3020 565 3045"/>
                         </Shape>
                         <String CONTENT="¹ Compare p. 44."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-027_l45" HPOS="1157" VPOS="3057" WIDTH="287" HEIGHT="56" BASELINE="1159 3082 1444 3086" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_3-027_l43" HPOS="1151" VPOS="3014" WIDTH="606" HEIGHT="52" BASELINE="1153 3041 1757 3047" TAGREFS="TYPE_5">
                         <Shape>
-                            <Polygon POINTS="1159 3082 1157 3097 1340 3113 1342 3113 1442 3101 1444 3086 1442 3060 1159 3057 1159 3082"/>
+                            <Polygon POINTS="1153 3041 1151 3055 1192 3066 1194 3066 1196 3066 1755 3060 1757 3047 1755 3020 1153 3014 1153 3041"/>
                         </Shape>
-                        <String CONTENT="⁴ Compare p. 47."/>
+                        <String CONTENT="² Bogoras, Chukchee Materials, p. 53."/>
                     </TextLine>
 
                     <TextLine ID="mz_3-027_l46" HPOS="592" VPOS="3062" WIDTH="277" HEIGHT="45" BASELINE="594 3088 869 3092" TAGREFS="TYPE_5">
@@ -343,7 +336,14 @@
                         </Shape>
                         <String CONTENT="³ Compare p. 551."/>
                     </TextLine>
-</TextBlock></PrintSpace>
+<TextLine ID="mz_3-027_l45" HPOS="1157" VPOS="3057" WIDTH="287" HEIGHT="56" BASELINE="1159 3082 1444 3086" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1159 3082 1157 3097 1340 3113 1342 3113 1442 3101 1444 3086 1442 3060 1159 3057 1159 3082"/>
+                        </Shape>
+                        <String CONTENT="⁴ Compare p. 47."/>
+                    </TextLine>
+
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

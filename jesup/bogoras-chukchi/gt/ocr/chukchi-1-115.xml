@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_4" TYPE="type" LABEL="default"/>
     </Tags>
@@ -36,7 +36,7 @@
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
-<TextLine ID="mz_1-115_l2" HPOS="340" VPOS="712" WIDTH="1772" HEIGHT="69" BASELINE="342 755 2112 760" TAGREFS="TYPE_4">
+<TextLine ID="corr_1-115-634" HPOS="2042" VPOS="619" WIDTH="64" HEIGHT="55" BASELINE="2042 674 2106 674"><Shape><Polygon POINTS="2042 619 2106 619 2106 674 2042 674"/></Shape><String HPOS="2042" VPOS="619" WIDTH="64" HEIGHT="55" CONTENT="87"/></TextLine><TextLine ID="mz_1-115_l2" HPOS="340" VPOS="712" WIDTH="1772" HEIGHT="69" BASELINE="342 755 2112 760" TAGREFS="TYPE_4">
                         <Shape>
                             <Polygon POINTS="804 712 782 723 743 714 730 716 717 716 704 723 674 716 665 718 643 718 624 718 620 723 604 718 600 721 578 721 557 721 535 723 513 723 492 723 470 723 448 725 427 725 405 725 383 727 362 727 342 727 342 755 340 773 353 781 355 781 357 781 360 781 2109 775 2112 760 2109 727 1782 714 1780 714 1718 725 1666 714 1663 714 1661 714 1635 725 1609 714 1607 714 1605 714 1458 725 1432 714 1429 714 1427 714 1425 714 1393 725 1367 714 1365 714 1362 714 1360 714 1358 714 1341 725 1313 714 1310 714 1308 714 1306 714 1274 725 1170 712 1167 712 1089 723 1038 712 1035 712 1033 712 1009 723 994 712 992 712 990 712 892 712 890 712 888 712 886 712 873 723 812 712 804 712"/>
                         </Shape>

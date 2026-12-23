@@ -240,10 +240,11 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
     `1-100`'s colour list is two columns, and the segmenter boxed four of its rows
     as single lines from the left margin to the right — "1. Teñ-uweˊlᴇ … 9.
     Čêˊčhên-yaˊqɪlhɪn …" in one string — so no reading order can set the lists
-    apart (`lines.column_rulings`). This divides it: **the left part keeps the
-    line's identity** (`index`, `@ID`), its box cut at x `at` and its text cut
-    before `before`; **the right part becomes a correction** in `gt/lines/`, the
-    store for lines a human drew, under a `corr_` id of its own.
+    apart. This divides it: **the left part keeps the line's identity** (`index`,
+    `@ID`), its box cut at x `at` and its text cut before `before`; **the right
+    part becomes a line of its own** in `gt/ocr/`, under a `corr_` id, set
+    straight after the left — where `ocr move` takes it if the page reads the
+    right column after the left one.
 
     **Nothing is retyped**: the text is divided at a substring that must occur once
     in the line and not at its start, so no glyph is read afresh. **The cut must
@@ -251,9 +252,10 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
     across the line's height, on the scan — or it would part a letter.
 
     The adjudicated record moves with it: `review/<ref>/decision.json`'s text for
-    the line becomes the left part, with a note saying where the rest went, so a
-    revision `ocr restore` (which reads `gt/ocr/`'s geometry and the decision's
-    text) cannot put the merged line back. Report by default; `commit` writes.
+    the line becomes the left part and the new line's the right, each with a note
+    saying so, so a revision `ocr restore` (which reads `gt/ocr/`'s geometry and
+    the decision's text) cannot put the merged line back; every key after the
+    line moves down one (`line_order.rekey`). Report by default; `commit` writes.
     """
     import unicodedata
 
@@ -323,26 +325,31 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
         s.set("CONTENT", left)
         if s.get("WIDTH") is not None:
             s.set("WIDTH", str(at - x))
-    tmp = tmp_for(alto)
-    alto.with_suffix(".xml.prev").write_bytes(alto.read_bytes())
-    tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", standalone=None)
-    tmp.replace(alto)
 
-    # The right part, as a correction beside any already drawn.
-    held = [{k: r[k] for k in ("id", "x0", "y0", "x1", "y1", "text")}
-            for r in load_lines(ref, root)]
-    save_lines(ref, held + [{"id": cid, "x0": at, "y0": y, "x1": x + w,
-                             "y1": y + h, "text": right}], root)
+    # The right part, a line of the file straight after the left.
+    from .line_order import new_line, rekey, write_tree
+    old = [ln.get("ID") for ln in lines]
+    tl.addnext(new_line(tl.getparent(), {
+        "line_id": cid, "hpos": at, "vpos": y, "width": x + w - at, "height": h,
+        "baseline": f"{at} {by} {x + w} {by}",
+        "points": f"{at} {y} {x + w} {y} {x + w} {y + h} {at} {y + h}"}, right))
+    new = [ln.get("ID") for ln in tree.iter("{*}TextLine")]
+    write_tree(tree, alto)
+    rekey(ref, root, old, new, commit=True)
 
     # The adjudicated record, so a revision restore keeps the split.
     dec = Path(root) / "review" / ref / "decision.json"
     if dec.exists():
         data = json.loads(dec.read_text(encoding="utf-8"))
-        line = (data.get("lines") or {}).get(str(index))
+        lines_ = data.get("lines") or {}
+        line = lines_.get(str(index))
         if line is not None:
             line["text"] = left
-            line["note"] = (f"split at x {at}: the right column's text is "
-                            f"{cid} in gt/lines/")
+            line["note"] = f"split at x {at}: the right column's text is line {index + 1}"
+            lines_[str(index + 1)] = {
+                "text": right, "edited": False,
+                "note": f"split at x {at} from line {index} ({tl.get('ID')})"}
+            data["lines"] = {k: lines_[k] for k in sorted(lines_, key=int)}
             # The review server's own format, to the byte: indent 1, no final newline.
             write_atomic(dec, json.dumps(data, ensure_ascii=False, indent=1))
     return rep

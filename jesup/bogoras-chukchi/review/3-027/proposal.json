@@ -158,22 +158,22 @@
     "41": {
       "text": "It must be borne in mind that all these psychical motives lead as often"
     },
-    "42": {
+    "43": {
       "text": "² Bogoras, Chukchee Materials, p. 53.",
       "note": "Opener marker is superscript 2 (U+00B2); machine draft had plain '2'.",
       "class": "draft"
     },
-    "43": {
+    "42": {
       "text": "¹ Compare p. 44.",
       "note": "Opener marker is superscript 1 (U+00B9); machine draft had plain '1'.",
       "class": "draft"
     },
-    "44": {
+    "45": {
       "text": "⁴ Compare p. 47.",
       "note": "Opener marker is superscript 4 (U+2074); machine draft had plain '4'.",
       "class": "draft"
     },
-    "45": {
+    "44": {
       "text": "³ Compare p. 551.",
       "note": "This opener's box (hpos 592) runs straight into 'Compare' with no marker glyph visible even in the padded crop -- the printer's impression of the superscript 3 appears to have failed. The value is attested by the body reference (line 29, 'wife.³') and the position by this line being the third of four openers in the MarginTextZone-Notes sequence (1,2,3,4 by y_rank). Marker supplied per §2.10, not read off the raster.",
       "class": "layout"

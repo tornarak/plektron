@@ -383,6 +383,9 @@ SINGLE_REF_OK = {
     ("ocr", "split"):
         "LINE/--at/--before name one cut in one line of one page; a second ref "
         "would need its own line, x and text, which is a second call",
+    ("ocr", "move"):
+        "LINE and --before/--after name two lines of one page, and a line index "
+        "is an identity belonging to exactly one page",
     ("proposal", "replace"):
         "the same; a line index is an identity belonging to exactly one page",
     ("proposal", "shift"):

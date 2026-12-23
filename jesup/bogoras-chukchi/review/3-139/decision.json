@@ -1,7 +1,7 @@
 {
  "ref": "3-139",
  "proposal": "review/3-139/proposal.json",
- "saved_at": "2026-08-21T07:24:04-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -164,8 +164,9 @@
    "edited": false
   },
   "40": {
-   "text": "wrestling-match. At the same time I. did not like the idea of openly retreating",
-   "edited": false
+   "text": "wrestling-match. At the same time I did not like the idea of openly retreating",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'wrestling-match. At the same time I. did not like the idea of openly retreating'"
   },
   "41": {
    "text": "before my adversary, though he stood on his own territory, and I stood on",

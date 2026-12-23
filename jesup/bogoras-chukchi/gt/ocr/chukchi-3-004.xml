@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-                <TextBlock ID="text_3-004" HPOS="366" VPOS="478" WIDTH="1789" HEIGHT="2629"><TextLine ID="mz_3-004_l1" HPOS="960" VPOS="486" WIDTH="618" HEIGHT="51" BASELINE="962 521 1578 517" TAGREFS="TYPE_5">
+                <TextBlock ID="text_3-004" HPOS="366" VPOS="478" WIDTH="1789" HEIGHT="2629"><TextLine ID="mz_3-004_l2" HPOS="387" VPOS="478" WIDTH="94" HEIGHT="63" BASELINE="389 531 481 525" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="387 509 389 531 389 541 479 537 481 525 477 484 455 478 454 478 452 478 395 490 387 509"/>
+                        </Shape>
+                        <String CONTENT="538"/>
+                    </TextLine>
+<TextLine ID="mz_3-004_l1" HPOS="960" VPOS="486" WIDTH="618" HEIGHT="51" BASELINE="962 521 1578 517" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="962 521 962 537 1576 533 1578 517 1572 486 960 488 962 521"/>
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-004_l2" HPOS="387" VPOS="478" WIDTH="94" HEIGHT="63" BASELINE="389 531 481 525" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="387 509 389 531 389 541 479 537 481 525 477 484 455 478 454 478 452 478 395 490 387 509"/>
-                        </Shape>
-                        <String CONTENT="538"/>
-                    </TextLine>
-<TextLine ID="mz_3-004_l3" HPOS="379" VPOS="587" WIDTH="1774" HEIGHT="57" BASELINE="381 630 2153 626" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_3-004_l3" HPOS="379" VPOS="587" WIDTH="1774" HEIGHT="57" BASELINE="381 630 2153 626" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="381 630 381 642 2149 644 2153 626 2149 599 1716 587 1714 587 1638 597 1584 587 1582 587 1580 587 1578 587 1562 599 1327 599 1266 587 1264 587 1262 587 1260 587 1245 599 594 589 592 589 379 601 381 630"/>
                         </Shape>
@@ -161,13 +161,6 @@
                         <String CONTENT="Aunt,³ paternal and maternal."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-004_l20" HPOS="1325" VPOS="1474" WIDTH="191" HEIGHT="55" BASELINE="1327 1513 1516 1511" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1327 1513 1327 1523 1512 1529 1516 1511 1512 1486 1391 1474 1389 1474 1325 1486 1327 1513"/>
-                        </Shape>
-                        <String CONTENT="Father."/>
-                    </TextLine>
-
                     <TextLine ID="mz_3-004_l21" HPOS="537" VPOS="1476" WIDTH="778" HEIGHT="58" BASELINE="537 1513 1315 1513" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="537 1513 537 1525 670 1525 680 1533 680 1534 682 1534 683 1534 685 1534 1315 1523 1315 1513 1315 1488 687 1476 685 1476 683 1476 662 1486 600 1476 598 1476 537 1486 537 1513"/>
@@ -175,11 +168,11 @@
                         <String CONTENT="ᴇʟɪˊhɪn (address: aˊtê, “papa”)."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-004_l22" HPOS="1323" VPOS="1521" WIDTH="208" HEIGHT="52" BASELINE="1325 1560 1531 1556" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_3-004_l20" HPOS="1325" VPOS="1474" WIDTH="191" HEIGHT="55" BASELINE="1327 1513 1516 1511" TAGREFS="TYPE_5">
                         <Shape>
-                            <Polygon POINTS="1325 1560 1325 1570 1527 1573 1531 1556 1527 1533 1426 1521 1424 1521 1323 1534 1325 1560"/>
+                            <Polygon POINTS="1327 1513 1327 1523 1512 1529 1516 1511 1512 1486 1391 1474 1389 1474 1325 1486 1327 1513"/>
                         </Shape>
-                        <String CONTENT="Mother."/>
+                        <String CONTENT="Father."/>
                     </TextLine>
 
                     <TextLine ID="mz_3-004_l23" HPOS="535" VPOS="1533" WIDTH="780" HEIGHT="39" BASELINE="535 1560 1315 1560" TAGREFS="TYPE_5">
@@ -187,6 +180,13 @@
                             <Polygon POINTS="535 1560 535 1572 1315 1572 1315 1560 1315 1533 535 1533 535 1560"/>
                         </Shape>
                         <String CONTENT="ᴇʟaˊ (address: äˊmmê, “mamma”)⁴"/>
+                    </TextLine>
+
+                    <TextLine ID="mz_3-004_l22" HPOS="1323" VPOS="1521" WIDTH="208" HEIGHT="52" BASELINE="1325 1560 1531 1556" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1325 1560 1325 1570 1527 1573 1531 1556 1527 1533 1426 1521 1424 1521 1323 1534 1325 1560"/>
+                        </Shape>
+                        <String CONTENT="Mother."/>
                     </TextLine>
 
                     <TextLine ID="mz_3-004_l24" HPOS="574" VPOS="1577" WIDTH="636" HEIGHT="49" BASELINE="576 1603 1210 1605" TAGREFS="TYPE_5">
@@ -203,18 +203,18 @@
                         <String CONTENT="Parents."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-004_l26" HPOS="1370" VPOS="1614" WIDTH="167" HEIGHT="53" BASELINE="1371 1651 1537 1649" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1371 1651 1371 1665 1533 1667 1537 1649 1533 1624 1391 1614 1389 1614 1387 1614 1370 1622 1371 1651"/>
-                        </Shape>
-                        <String CONTENT="Brother."/>
-                    </TextLine>
-
                     <TextLine ID="mz_3-004_l27" HPOS="539" VPOS="1614" WIDTH="827" HEIGHT="61" BASELINE="539 1651 1366 1651" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="539 1651 539 1663 771 1675 773 1675 837 1665 873 1675 874 1675 876 1675 1331 1665 1340 1673 1340 1675 1342 1675 1344 1675 1346 1675 1348 1675 1350 1675 1366 1665 1366 1651 1366 1626 1182 1626 1173 1616 1173 1614 1171 1614 1169 1614 1167 1614 1110 1624 1099 1614 1097 1614 1095 1614 1093 1614 539 1618 539 1651"/>
                         </Shape>
                         <String CONTENT="Yiˊčemit-tuˊmg̣ɪn⁵ (“fellow-brother”)"/>
+                    </TextLine>
+
+                    <TextLine ID="mz_3-004_l26" HPOS="1370" VPOS="1614" WIDTH="167" HEIGHT="53" BASELINE="1371 1651 1537 1649" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1371 1651 1371 1665 1533 1667 1537 1649 1533 1624 1391 1614 1389 1614 1387 1614 1370 1622 1371 1651"/>
+                        </Shape>
+                        <String CONTENT="Brother."/>
                     </TextLine>
 
                     <TextLine ID="mz_3-004_l28" HPOS="533" VPOS="1671" WIDTH="833" HEIGHT="47" BASELINE="535 1696 1366 1700" TAGREFS="TYPE_5">
@@ -231,18 +231,18 @@
                         <String CONTENT="Elder brother."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-004_l30" HPOS="1375" VPOS="1712" WIDTH="336" HEIGHT="47" BASELINE="1377 1745 1711 1741" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1703 1712 1375 1718 1377 1745 1377 1759 1709 1755 1711 1741 1705 1712 1703 1712"/>
-                        </Shape>
-                        <String CONTENT="Younger brother.⁶"/>
-                    </TextLine>
-
                     <TextLine ID="mz_3-004_l31" HPOS="535" VPOS="1722" WIDTH="825" HEIGHT="33" BASELINE="535 1745 1360 1745" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="535 1745 535 1755 1360 1753 1360 1745 1360 1722 535 1722 535 1745"/>
                         </Shape>
                         <String CONTENT="ᴇʟeˊñi"/>
+                    </TextLine>
+
+                    <TextLine ID="mz_3-004_l30" HPOS="1375" VPOS="1712" WIDTH="336" HEIGHT="47" BASELINE="1377 1745 1711 1741" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1703 1712 1375 1718 1377 1745 1377 1759 1709 1755 1711 1741 1705 1712 1703 1712"/>
+                        </Shape>
+                        <String CONTENT="Younger brother.⁶"/>
                     </TextLine>
 
                     <TextLine ID="mz_3-004_l32" HPOS="531" VPOS="1764" WIDTH="1240" HEIGHT="49" BASELINE="531 1790 1771 1790" TAGREFS="TYPE_5">

@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-                <TextBlock ID="text_2-197" HPOS="448" VPOS="471" WIDTH="1780" HEIGHT="2631"><TextLine ID="mz_2-197_l1" HPOS="2119" VPOS="471" WIDTH="88" HEIGHT="63" BASELINE="2121 513 2207 509" TAGREFS="TYPE_5">
+                <TextBlock ID="text_2-197" HPOS="448" VPOS="471" WIDTH="1780" HEIGHT="2631"><TextLine ID="mz_2-197_l2" HPOS="1032" VPOS="479" WIDTH="607" HEIGHT="49" BASELINE="1032 511 1639 511" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1034 493 1032 511 1032 528 1639 528 1639 511 1639 479 1049 479 1034 493"/>
+                        </Shape>
+                        <String CONTENT="BOGORAS, THE CHUKCHEE."/>
+                    </TextLine>
+<TextLine ID="mz_2-197_l1" HPOS="2119" VPOS="471" WIDTH="88" HEIGHT="63" BASELINE="2121 513 2207 509" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="2197 475 2177 473 2158 473 2142 471 2119 481 2121 513 2121 526 2193 534 2195 534 2197 534 2199 534 2199 532 2201 532 2207 524 2207 509 2203 475 2197 475"/>
                         </Shape>
                         <String CONTENT="467"/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-197_l2" HPOS="1032" VPOS="479" WIDTH="607" HEIGHT="49" BASELINE="1032 511 1639 511" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1034 493 1032 511 1032 528 1639 528 1639 511 1639 479 1049 479 1034 493"/>
-                        </Shape>
-                        <String CONTENT="BOGORAS, THE CHUKCHEE."/>
-                    </TextLine>
-<TextLine ID="mz_2-197_l3" HPOS="452" VPOS="573" WIDTH="1763" HEIGHT="63" BASELINE="452 614 2215 614" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_2-197_l3" HPOS="452" VPOS="573" WIDTH="1763" HEIGHT="63" BASELINE="452 614 2215 614" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="589 575 587 575 517 583 493 577 491 577 472 577 464 577 452 583 452 614 452 626 1004 626 1026 636 1028 636 1030 636 1077 626 1488 626 1504 636 1506 636 1508 636 1510 636 2215 628 2215 614 2215 585 1940 573 1938 573 1936 573 1915 585 1752 585 1719 573 1717 573 1715 573 1713 573 1711 573 1696 585 1341 585 1253 573 1251 573 1249 573 1247 573 1231 585 1069 585 1010 573 1008 573 1006 573 979 583 881 573 879 573 877 573 836 583 802 573 801 573 799 573 646 583 609 573 589 575"/>
                         </Shape>
@@ -318,7 +318,7 @@
                         </Shape>
                         <String CONTENT="The most effective supplementary means against diseases is, however, the"/>
                     </TextLine>
-<TextLine ID="mz_2-197_l43" HPOS="1206" VPOS="3047" WIDTH="272" HEIGHT="55" BASELINE="1208 3072 1478 3078" TAGREFS="TYPE_5">
+<TextLine ID="corr_2-197-2976" HPOS="466" VPOS="2976" WIDTH="1766" HEIGHT="63" BASELINE="466 3039 2232 3039"><Shape><Polygon POINTS="466 2976 2232 2976 2232 3039 466 3039"/></Shape><String HPOS="466" VPOS="2976" WIDTH="1766" HEIGHT="63" CONTENT="use of amulets, which are prepared and given by the shamans. These consist"/></TextLine><TextLine ID="mz_2-197_l43" HPOS="1206" VPOS="3047" WIDTH="272" HEIGHT="55" BASELINE="1208 3072 1478 3078" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1208 3072 1206 3088 1298 3102 1300 3102 1476 3094 1478 3078 1478 3053 1208 3047 1208 3072"/>
                         </Shape>

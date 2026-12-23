@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_6" TYPE="type" LABEL="default"/>
     </Tags>
@@ -367,6 +367,12 @@
                         </Shape>
                         <String CONTENT="“The Eskimo slave whom Eleˊndi made his assistant in the camp at last perfidiously succeeded"/>
                     </TextLine>
+<TextLine ID="mz_3-109_l51" HPOS="457" VPOS="3033" WIDTH="618" HEIGHT="51" BASELINE="459 3059 1075 3057" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="457 3051 459 3059 459 3074 988 3084 989 3084 1075 3072 1075 3057 1069 3033 459 3033 457 3051"/>
+                        </Shape>
+                        <String CONTENT="¹ Bogoras, Chukchee Materials, p. 21."/>
+                    </TextLine>
 <TextLine ID="mz_3-109_l50" HPOS="1297" VPOS="3027" WIDTH="248" HEIGHT="55" BASELINE="1299 3053 1545 3059" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1299 3053 1297 3068 1399 3082 1401 3082 1543 3074 1545 3059 1543 3033 1299 3027 1299 3053"/>
@@ -374,13 +380,7 @@
                         <String CONTENT="² Ibid., p. 31."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-109_l51" HPOS="457" VPOS="3033" WIDTH="618" HEIGHT="51" BASELINE="459 3059 1075 3057" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="457 3051 459 3059 459 3074 988 3084 989 3084 1075 3072 1075 3057 1069 3033 459 3033 457 3051"/>
-                        </Shape>
-                        <String CONTENT="¹ Bogoras, Chukchee Materials, p. 21."/>
-                    </TextLine>
-</TextBlock></PrintSpace>
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

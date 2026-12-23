@@ -1,7 +1,7 @@
 {
  "ref": "2-081",
  "proposal": "review/2-081/proposal.json",
- "saved_at": "2026-08-18T01:54:28-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -24,8 +24,9 @@
    "edited": false
   },
   "5": {
-   "text": "Charm-Strings. — The family charms (Fig. 249, see also Fig. 237).",
-   "edited": false
+   "text": "Charm-Strings. — The family charms (Fig. 249, see also Fig. 237)",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'Charm-Strings. — The family charms (Fig. 249, see also Fig. 237).'"
   },
   "6": {
    "text": "tied on strings are called taiˊñɪkut (sing., taiˊñɪkulhɪn, which, however, is rarely",

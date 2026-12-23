@@ -1,9 +1,9 @@
 {
   "lines": {
-    "0": {
+    "1": {
       "text": "BOGORAS, THE CHUKCHEE."
     },
-    "1": {
+    "0": {
       "text": "86",
       "note": "Folio, RunningTitleZone, plain ASCII digits per §2.12.",
       "class": "layout"
@@ -70,10 +70,10 @@
     "21": {
       "text": "rattling of the"
     },
-    "22": {
+    "23": {
       "text": "Rein-"
     },
-    "23": {
+    "22": {
       "text": "poles.",
       "note": "A faint mark appears near the poles./Rein- boundary in the whole-page composite; at 4x zoom (line22@0) it resolves as descender bleed from line 21 ('rattling of the') above, not a footnote marker or any other character — no footnote zone exists on this page and no superscript digit is actually present. Nothing keyed for it.",
       "class": "artifact"

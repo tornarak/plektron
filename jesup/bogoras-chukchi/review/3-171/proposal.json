@@ -101,12 +101,12 @@
     "32": {
       "text": "1 pud of iron kettles, or"
     },
-    "33": {
+    "34": {
       "text": "10 red foxes.",
       "note": "Dot-leader run dropped per keying_spec.md §2.9/checklist; box also brackets the brace linking rows 31/32/34, exempted not_type per gaps.",
       "class": "layout"
     },
-    "34": {
+    "33": {
       "text": "1 pud of copper kettles"
     },
     "35": {
@@ -119,25 +119,30 @@
       "note": "Item half of a dot-leader row; result (\"2 red foxes.\") is a separate line box (37). Leader dots dropped.",
       "class": "layout"
     },
-    "37": {
+    "39": {
       "text": "2 red foxes."
     },
-    "38": {
+    "37": {
       "text": ".",
       "note": "Isolated dot-leader fragment: the segmenter split the printed leader row between lines 36 and 37 into its own line box with no other content.",
       "class": "layout"
     },
-    "39": {
+    "38": {
       "text": ".",
       "note": "Isolated dot-leader fragment, same row as 36/37/38.",
       "class": "layout"
     },
-    "40": {
+    "45": {
       "text": "2 red foxes."
     },
-    "41": {
+    "40": {
       "text": "1 beaver or otter",
       "note": "Item half of a dot-leader row; result (\"2 red foxes.\", line 40) is a separate box. Leader dots dropped.",
+      "class": "layout"
+    },
+    "41": {
+      "text": ".",
+      "note": "Isolated dot-leader fragment, same row as 41/40.",
       "class": "layout"
     },
     "42": {
@@ -155,17 +160,17 @@
       "note": "Isolated dot-leader fragment, same row as 41/40.",
       "class": "layout"
     },
-    "45": {
-      "text": ".",
-      "note": "Isolated dot-leader fragment, same row as 41/40.",
-      "class": "layout"
-    },
-    "46": {
+    "54": {
       "text": "3 red foxes."
     },
-    "47": {
+    "46": {
       "text": "1 lynx",
       "note": "Item half of a dot-leader row; result (\"3 red foxes.\", line 46) is a separate box. Leader dots dropped.",
+      "class": "layout"
+    },
+    "47": {
+      "text": ".",
+      "note": "Isolated dot-leader fragment, same row as 47/46.",
       "class": "layout"
     },
     "48": {
@@ -198,25 +203,25 @@
       "note": "Isolated dot-leader fragment, same row as 47/46.",
       "class": "layout"
     },
-    "54": {
-      "text": ".",
-      "note": "Isolated dot-leader fragment, same row as 47/46.",
-      "class": "layout"
-    },
-    "55": {
+    "56": {
       "text": "5 red foxes."
     },
-    "56": {
+    "55": {
       "text": "1 overcoat of marten",
       "note": "Item half of a dot-leader row; result (\"5 red foxes.\", line 55) is a separate box. Leader dots dropped.",
       "class": "layout"
     },
-    "57": {
+    "61": {
       "text": "1 red fox."
     },
-    "58": {
+    "57": {
       "text": "1 bear-skin",
       "note": "Item half of a dot-leader row; result (\"1 red fox.\", line 57) is a separate box. Leader dots dropped.",
+      "class": "layout"
+    },
+    "58": {
+      "text": ".",
+      "note": "Isolated dot-leader fragment, same row as 58/57.",
       "class": "layout"
     },
     "59": {
@@ -229,15 +234,10 @@
       "note": "Isolated dot-leader fragment, same row as 58/57.",
       "class": "layout"
     },
-    "61": {
-      "text": ".",
-      "note": "Isolated dot-leader fragment, same row as 58/57.",
-      "class": "layout"
-    },
-    "62": {
+    "63": {
       "text": "1 red fox."
     },
-    "63": {
+    "62": {
       "text": "3 martens",
       "note": "Item half of a dot-leader row; result (\"1 red fox.\", line 62) is a separate box. Leader dots dropped.",
       "class": "layout"

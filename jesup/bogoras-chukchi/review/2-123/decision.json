@@ -1,7 +1,7 @@
 {
  "ref": "2-123",
  "proposal": "review/2-123/proposal.json",
- "saved_at": "2026-08-18T04:17:33-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -24,8 +24,9 @@
    "edited": false
   },
   "5": {
-   "text": "comparatively poor specimens ot art. In some other paintings, however, the",
-   "edited": false
+   "text": "comparatively poor specimens of art. In some other paintings, however, the",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'comparatively poor specimens ot art. In some other paintings, however, the'"
   },
   "6": {
    "text": "work is more clumsily done, and the style less pronounced, in accordance",

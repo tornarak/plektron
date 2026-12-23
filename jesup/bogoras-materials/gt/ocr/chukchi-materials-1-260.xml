@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4736" HEIGHT="6976" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4736" HEIGHT="6976">
@@ -179,17 +179,17 @@
             </Shape>
             <String CONTENT="море и свое солнце и мѣсяцъ. Искалъ-ли между всѣмъ существующимъ на" HPOS="1176" VPOS="3933" WIDTH="2994" HEIGHT="100"/>
           </TextLine>
-          <TextLine ID="mz_1-260_l28" HPOS="1180" VPOS="3998" WIDTH="2990" HEIGHT="139" BASELINE="1180 4136 4170 4136">
-            <Shape>
-              <Polygon POINTS="1180 3998 4170 3998 4170 4137 1180 4137"/>
-            </Shape>
-            <String CONTENT="той землѣ?» — «Искалъ». — «Что-же?» — «Нѣту». — «Надъ нами вверху" HPOS="1180" VPOS="3998" WIDTH="2990" HEIGHT="139"/>
-          </TextLine>
           <TextLine ID="mz_1-260_l29" HPOS="1671" VPOS="4077" WIDTH="644" HEIGHT="43" BASELINE="1671 4120 2315 4120">
             <Shape>
               <Polygon POINTS="1671 4077 2315 4077 2315 4120 1671 4120"/>
             </Shape>
             <String CONTENT="" HPOS="1671" VPOS="4077" WIDTH="644" HEIGHT="43"/>
+          </TextLine>
+          <TextLine ID="mz_1-260_l28" HPOS="1180" VPOS="3998" WIDTH="2990" HEIGHT="139" BASELINE="1180 4136 4170 4136">
+            <Shape>
+              <Polygon POINTS="1180 3998 4170 3998 4170 4137 1180 4137"/>
+            </Shape>
+            <String CONTENT="той землѣ?» — «Искалъ». — «Что-же?» — «Нѣту». — «Надъ нами вверху" HPOS="1180" VPOS="3998" WIDTH="2990" HEIGHT="139"/>
           </TextLine>
           <TextLine ID="mz_1-260_l30" HPOS="1181" VPOS="4187" WIDTH="2988" HEIGHT="94" BASELINE="1181 4280 4169 4280">
             <Shape>
@@ -203,17 +203,17 @@
             </Shape>
             <String CONTENT="духамъ, новыя звѣзды, новая твердь, новое море, — искалъ-ли между" HPOS="1180" VPOS="4308" WIDTH="2988" HEIGHT="99"/>
           </TextLine>
-          <TextLine ID="mz_1-260_l32" HPOS="1166" VPOS="4365" WIDTH="3005" HEIGHT="146" BASELINE="1166 4510 4171 4510">
-            <Shape>
-              <Polygon POINTS="1166 4365 4171 4365 4171 4511 1166 4511"/>
-            </Shape>
-            <String CONTENT="ними?» — «Искалъ». — «Что-же?» — «Нѣту». — «Надъ той вселенной есть" HPOS="1166" VPOS="4365" WIDTH="3005" HEIGHT="146"/>
-          </TextLine>
           <TextLine ID="mz_1-260_l33" HPOS="2001" VPOS="4450" WIDTH="113" HEIGHT="44" BASELINE="2001 4494 2114 4494">
             <Shape>
               <Polygon POINTS="2001 4450 2114 4450 2114 4494 2001 4494"/>
             </Shape>
             <String CONTENT="" HPOS="2001" VPOS="4450" WIDTH="113" HEIGHT="44"/>
+          </TextLine>
+          <TextLine ID="mz_1-260_l32" HPOS="1166" VPOS="4365" WIDTH="3005" HEIGHT="146" BASELINE="1166 4510 4171 4510">
+            <Shape>
+              <Polygon POINTS="1166 4365 4171 4365 4171 4511 1166 4511"/>
+            </Shape>
+            <String CONTENT="ними?» — «Искалъ». — «Что-же?» — «Нѣту». — «Надъ той вселенной есть" HPOS="1166" VPOS="4365" WIDTH="3005" HEIGHT="146"/>
           </TextLine>
           <TextLine ID="mz_1-260_l34" HPOS="1176" VPOS="4567" WIDTH="2994" HEIGHT="94" BASELINE="1176 4660 4170 4660">
             <Shape>

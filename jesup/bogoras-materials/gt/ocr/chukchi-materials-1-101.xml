@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4736" HEIGHT="6960" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4736" HEIGHT="6960">
@@ -59,17 +59,17 @@
             </Shape>
             <String CONTENT="" HPOS="562" VPOS="1411" WIDTH="2990" HEIGHT="114"/>
           </TextLine>
-          <TextLine ID="mz_1-101_l8" HPOS="567" VPOS="1541" WIDTH="2989" HEIGHT="103" BASELINE="567 1644 3556 1644">
-            <Shape>
-              <Polygon POINTS="567 1541 3556 1541 3556 1644 567 1644"/>
-            </Shape>
-            <String CONTENT="" HPOS="567" VPOS="1541" WIDTH="2989" HEIGHT="103"/>
-          </TextLine>
           <TextLine ID="mz_1-101_l9" HPOS="3488" VPOS="1541" WIDTH="69" HEIGHT="77" BASELINE="3488 1617 3557 1617">
             <Shape>
               <Polygon POINTS="3488 1541 3557 1541 3557 1618 3488 1618"/>
             </Shape>
             <String CONTENT="" HPOS="3488" VPOS="1541" WIDTH="69" HEIGHT="77"/>
+          </TextLine>
+          <TextLine ID="mz_1-101_l8" HPOS="567" VPOS="1541" WIDTH="2989" HEIGHT="103" BASELINE="567 1644 3556 1644">
+            <Shape>
+              <Polygon POINTS="567 1541 3556 1541 3556 1644 567 1644"/>
+            </Shape>
+            <String CONTENT="" HPOS="567" VPOS="1541" WIDTH="2989" HEIGHT="103"/>
           </TextLine>
           <TextLine ID="mz_1-101_l10" HPOS="565" VPOS="1667" WIDTH="2988" HEIGHT="106" BASELINE="565 1772 3553 1772">
             <Shape>
@@ -89,17 +89,17 @@
             </Shape>
             <String CONTENT="" HPOS="563" VPOS="1913" WIDTH="2984" HEIGHT="112"/>
           </TextLine>
-          <TextLine ID="mz_1-101_l13" HPOS="563" VPOS="2041" WIDTH="2995" HEIGHT="108" BASELINE="563 2148 3558 2148">
-            <Shape>
-              <Polygon POINTS="563 2041 3558 2041 3558 2149 563 2149"/>
-            </Shape>
-            <String CONTENT="" HPOS="563" VPOS="2041" WIDTH="2995" HEIGHT="108"/>
-          </TextLine>
           <TextLine ID="mz_1-101_l14" HPOS="481" VPOS="2046" WIDTH="38" HEIGHT="44" BASELINE="481 2089 519 2089">
             <Shape>
               <Polygon POINTS="481 2046 519 2046 519 2090 481 2090"/>
             </Shape>
             <String CONTENT="" HPOS="481" VPOS="2046" WIDTH="38" HEIGHT="44"/>
+          </TextLine>
+          <TextLine ID="mz_1-101_l13" HPOS="563" VPOS="2041" WIDTH="2995" HEIGHT="108" BASELINE="563 2148 3558 2148">
+            <Shape>
+              <Polygon POINTS="563 2041 3558 2041 3558 2149 563 2149"/>
+            </Shape>
+            <String CONTENT="" HPOS="563" VPOS="2041" WIDTH="2995" HEIGHT="108"/>
           </TextLine>
           <TextLine ID="mz_1-101_l15" HPOS="569" VPOS="2161" WIDTH="2982" HEIGHT="114" BASELINE="569 2274 3551 2274">
             <Shape>

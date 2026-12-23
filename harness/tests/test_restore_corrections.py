@@ -1,9 +1,9 @@
-"""`restore` writes each line's text into the store that line came from.
+"""`restore` lays each `gt/lines/` correction into `gt/ocr/`, at its place.
 
-A page's lines are now the ALTO's plus `gt/lines/`'s, so the one writer of
-ground-truth *text* has two files to write. The join to the fragment is by `corr_`
-id rather than by position, because the fragment is ordered by geometry and a
-human may have nudged a box since; the id is minted once and travels with it.
+A page's lines are the ALTO's plus `gt/lines/`'s until a restore, which writes the
+page whole in the order it is read: a correction becomes a line of the file under
+its `corr_` id, and leaves the fragment (`line_order`). The review files are keyed
+to the order the page was reviewed in, so each key moves with its line.
 
 **The sharp edge is the verification, not the write.** `restore` proves its own
 write by comparing `page_lines(src)` against `page_lines(tmp)`, and `tmp` is
@@ -87,32 +87,42 @@ def test_a_page_with_a_correction_restores_at_all(page):
     assert rep["text_mismatch"] == []
 
 
-def test_the_correction_text_lands_in_the_fragment(page):
+def test_the_correction_becomes_a_line_of_the_file_where_it_is_read(page):
+    """The box is at y 300, above both ALTO lines, so it is read first."""
+    tmp_path, alto = page
+    _decisions(tmp_path, "1-048", {0: "first", 1: "second", 2: "17"})
+    _restore(tmp_path, commit=True)
+    root = etree.parse(str(alto)).getroot()
+    assert [tl.get("ID") for tl in root.iter("{*}TextLine")] == [
+        "corr_1-048-300", "l0", "l1"]
+    assert [s.get("CONTENT") for s in root.iter("{*}String")] == ["17", "first", "second"]
+
+
+def test_the_fragment_gives_the_line_up(page):
+    """One record of one line: left in the fragment as well, it would be two,
+    free to disagree."""
+    tmp_path, alto = page
+    _decisions(tmp_path, "1-048", {0: "first", 1: "second", 2: "17"})
+    _restore(tmp_path, commit=True)
+    assert corr.load_lines("1-048", tmp_path) == []
+    from harness.lines import page_lines
+    assert [r["text"] for r in page_lines(alto, tmp_path, ref="1-048")] == [
+        "17", "first", "second"]
+
+
+def test_the_review_keys_move_with_their_lines(page):
+    """Reviewed with the correction at index 2, after the ALTO's lines; written
+    first, so its key is 0 and the others move down one."""
     tmp_path, _ = page
     _decisions(tmp_path, "1-048", {0: "first", 1: "second", 2: "17"})
-    _restore(tmp_path, commit=True)
-    assert [r["text"] for r in corr.load_lines("1-048", tmp_path)] == ["17"]
-
-
-def test_the_altos_own_lines_land_in_gt_ocr(page):
-    tmp_path, alto = page
-    _decisions(tmp_path, "1-048", {0: "first", 1: "second", 2: "17"})
-    _restore(tmp_path, commit=True)
-    got = [s.get("CONTENT")
-           for s in etree.parse(str(alto)).getroot().iter("{*}String")]
-    assert got == ["first", "second"]
-
-
-def test_gt_ocr_never_gains_the_corrected_line(page):
-    """The fragment is where it lives. A second copy in `gt/ocr/` would be two
-    records of one line, free to disagree — and `page_lines` would merge it in
-    twice."""
-    tmp_path, alto = page
-    _decisions(tmp_path, "1-048", {0: "first", 1: "second", 2: "17"})
-    _restore(tmp_path, commit=True)
-    ids = [tl.get("ID")
-           for tl in etree.parse(str(alto)).getroot().iter("{*}TextLine")]
-    assert ids == ["l0", "l1"]
+    rep = _restore(tmp_path, commit=True)
+    for name in ("decision", "proposal"):
+        doc = json.loads((tmp_path / "review" / "1-048" / f"{name}.json").read_text())
+        assert {k: v["text"] for k, v in doc["lines"].items()} == {
+            "0": "17", "1": "first", "2": "second"}
+    assert rep["rekeyed"] == 6
+    again = _restore(tmp_path, commit=True, force=True)
+    assert again["rekeyed"] == 0 and again["text_mismatch"] == []
 
 
 def test_a_correction_without_a_decision_is_a_partial_restore(page):
@@ -137,10 +147,9 @@ def test_the_preview_writes_neither_store(page):
     assert corr.lines_path("1-048", tmp_path).read_bytes() == before_frag
 
 
-def test_text_already_in_the_fragment_needs_force(page):
-    """The overwrite guard counts the fragment too. A corrected line's reading
-    lives there and nowhere else, so a guard reading only `gt/ocr/` would wave
-    through the overwrite of the one text with no second copy."""
+def test_text_already_restored_needs_force(page):
+    """Restored once, the correction's reading is in `gt/ocr/`, and a second
+    restore overwrites it only when told to."""
     tmp_path, _ = page
     _decisions(tmp_path, "1-048", {0: "", 1: "", 2: "17"})
     _restore(tmp_path, commit=True)
@@ -170,7 +179,7 @@ def test_a_discarded_line_is_keyed_empty_without_a_decision(page):
     _restore(tmp_path, commit=True)
     got = [s.get("CONTENT")
            for s in etree.parse(str(alto)).getroot().iter("{*}String")]
-    assert got == ["", "second"]
+    assert got == ["17", "", "second"]
 
 
 def test_a_discarded_line_is_no_human_edit(page):

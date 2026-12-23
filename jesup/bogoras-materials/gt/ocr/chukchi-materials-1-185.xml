@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4832" HEIGHT="6992" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4832" HEIGHT="6992">
@@ -53,17 +53,17 @@
             </Shape>
             <String CONTENT="" HPOS="647" VPOS="1590" WIDTH="2987" HEIGHT="127"/>
           </TextLine>
-          <TextLine ID="mz_1-185_l7" HPOS="649" VPOS="1716" WIDTH="2989" HEIGHT="125" BASELINE="649 1840 3638 1840">
-            <Shape>
-              <Polygon POINTS="649 1716 3638 1716 3638 1841 649 1841"/>
-            </Shape>
-            <String CONTENT="" HPOS="649" VPOS="1716" WIDTH="2989" HEIGHT="125"/>
-          </TextLine>
           <TextLine ID="mz_1-185_l8" HPOS="921" VPOS="1759" WIDTH="75" HEIGHT="36" BASELINE="921 1794 996 1794">
             <Shape>
               <Polygon POINTS="921 1759 996 1759 996 1795 921 1795"/>
             </Shape>
             <String CONTENT="" HPOS="921" VPOS="1759" WIDTH="75" HEIGHT="36"/>
+          </TextLine>
+          <TextLine ID="mz_1-185_l7" HPOS="649" VPOS="1716" WIDTH="2989" HEIGHT="125" BASELINE="649 1840 3638 1840">
+            <Shape>
+              <Polygon POINTS="649 1716 3638 1716 3638 1841 649 1841"/>
+            </Shape>
+            <String CONTENT="" HPOS="649" VPOS="1716" WIDTH="2989" HEIGHT="125"/>
           </TextLine>
           <TextLine ID="mz_1-185_l9" HPOS="649" VPOS="1855" WIDTH="3101" HEIGHT="109" BASELINE="649 1963 3750 1963">
             <Shape>

@@ -1,11 +1,11 @@
 {
   "lines": {
-    "0": {
+    "1": {
       "text": "467",
       "note": "Folio, RunningTitleZone. Composite's own index label '0' printed beside it is the renderer's line index, not part of the page.",
       "class": "layout"
     },
-    "1": {
+    "0": {
       "text": "BOGORAS, THE CHUKCHEE.",
       "note": "Running title; mz draft read \"CHURCHEE\", a recognizer error (draft not a witness to Tier-1/apparatus text).",
       "class": "draft"
@@ -155,12 +155,12 @@
     "41": {
       "text": "The most effective supplementary means against diseases is, however, the"
     },
-    "43": {
+    "42": {
       "text": "use of amulets, which are prepared and given by the shamans. These consist",
       "note": "This is a human-drawn corr_ line (gaps band ref 2-197, MainZone-P, vpos 2976, hpos 466): a box with no keyed text yet. Read off the composite/raster like any other line; plain English, no Tier-1 content.",
       "class": "layout"
     },
-    "42": {
+    "43": {
       "text": "¹ Compare p. 18.",
       "note": "Footnote opener; mz draft had a plain ASCII '1', corrected to superscript U+00B9 per §2.10. Pairs with the body reference at line 33.",
       "class": "draft"

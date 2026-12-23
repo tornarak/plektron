@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -331,20 +331,20 @@
                         <String CONTENT="² See p. 19."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-025_l45" HPOS="1069" VPOS="3055" WIDTH="580" HEIGHT="58" BASELINE="1071 3080 1649 3088" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1071 3080 1069 3096 1361 3111 1363 3111 1472 3103 1502 3113 1504 3113 1506 3113 1647 3103 1649 3088 1649 3062 1071 3055 1071 3080"/>
-                        </Shape>
-                        <String CONTENT="⁴ See Boas, Central Eskimo, p. 634."/>
-                    </TextLine>
-
                     <TextLine ID="mz_2-025_l46" HPOS="524" VPOS="3056" WIDTH="208" HEIGHT="53" BASELINE="526 3082 732 3086" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="526 3082 524 3096 628 3109 630 3109 730 3100 732 3086 730 3060 526 3056 526 3082"/>
                         </Shape>
                         <String CONTENT="³ See p. 22."/>
                     </TextLine>
-</TextBlock></PrintSpace>
+<TextLine ID="mz_2-025_l45" HPOS="1069" VPOS="3055" WIDTH="580" HEIGHT="58" BASELINE="1071 3080 1649 3088" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1071 3080 1069 3096 1361 3111 1363 3111 1472 3103 1502 3113 1504 3113 1506 3113 1647 3103 1649 3088 1649 3062 1071 3055 1071 3080"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Boas, Central Eskimo, p. 634."/>
+                    </TextLine>
+
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

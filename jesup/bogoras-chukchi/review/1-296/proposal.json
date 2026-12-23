@@ -1,7 +1,7 @@
 {
   "lines": {
-    "0": {"text": "BOGORAS, THE CHUKCHEE."},
-    "1": {"text": "232"},
+    "1": {"text": "BOGORAS, THE CHUKCHEE."},
+    "0": {"text": "232"},
     "2": {"text": "human form (gɪˊrgɪr), a round wooden drill (ñiˊläq), an upper piece (ñɪrgɪčɪčoˊčin),",
           "resolved": "gɪˊrgɪr = g, ɪ(U+026A), U+02CA, r, g, ɪ(U+026A), r; ñiˊläq = n+U+0303, i, U+02CA, l, a+U+0308, q; ñɪrgɪčɪčoˊčin = n+U+0303, ɪ, r, g, ɪ, c+U+030C, ɪ, c+U+030C, o, U+02CA, c+U+030C, i, n",
           "note": "Three Chukchee ethnographic-term glosses in parens, each read at 4x. gɪˊrgɪr: dotless stem with top/bottom serifs, no dot — small-cap ɪ (U+026A), contrasted directly against 'human'/'wooden' round dotted lowercase i on the same line; distinct from the 'i' in ñiˊläq (x-height, dotted). Raised marks keyed as stress U+02CA per keying_spec.md §4/§5.8 (never apostrophe). ä = a+diaeresis, clearly two dots at 4x. č = c+caron, confirmed visible caron over all three c's in ñɪrgɪčɪčoˊčin. No lexicon.lookup match for any of the three forms (unattested elsewhere in corpus) — keyed directly off the raster. proposal check flagged both g's in gɪˊrgɪr and the g in ñɪrgɪčɪčoˊčin as rare bare-g (keying_spec §5.1, ~87% of Tier-1 g carries dot below): checked all three at 4x, each shows a clean open-tail g with no dot below — no dot visible anywhere near the descender, unlike the unambiguous diaeresis on ä nearby. Answering the advisory as bare g.",

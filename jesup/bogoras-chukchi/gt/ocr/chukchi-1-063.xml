@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_6" TYPE="type" LABEL="default"/>
     </Tags>
@@ -326,6 +326,12 @@
                         </Shape>
                         <String CONTENT="sharp pain in the muscles, etc. It usually spreads from the south and the"/>
                     </TextLine>
+<TextLine ID="mz_1-063_l45" HPOS="498" VPOS="3191" WIDTH="299" HEIGHT="52" BASELINE="498 3217 797 3217" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="498 3217 498 3230 600 3243 602 3243 797 3230 797 3217 797 3191 498 3191 498 3217"/>
+                        </Shape>
+                        <String CONTENT="¹ Compare p. 18."/>
+                    </TextLine>
 <TextLine ID="mz_1-063_l44" HPOS="1269" VPOS="3187" WIDTH="388" HEIGHT="47" BASELINE="1271 3217 1657 3213" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1646 3187 1269 3189 1271 3217 1271 3234 1655 3232 1657 3213 1655 3210 1646 3187"/>
@@ -333,13 +339,7 @@
                         <String CONTENT="² Compare Chapter XI."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-063_l45" HPOS="498" VPOS="3191" WIDTH="299" HEIGHT="52" BASELINE="498 3217 797 3217" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="498 3217 498 3230 600 3243 602 3243 797 3230 797 3217 797 3191 498 3191 498 3217"/>
-                        </Shape>
-                        <String CONTENT="¹ Compare p. 18."/>
-                    </TextLine>
-<TextLine ID="mz_1-063_l46" HPOS="386" VPOS="3262" WIDTH="677" HEIGHT="48" BASELINE="388 3293 1063 3288" TAGREFS="TYPE_6">
+                    <TextLine ID="mz_1-063_l46" HPOS="386" VPOS="3262" WIDTH="677" HEIGHT="48" BASELINE="388 3293 1063 3288" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1057 3284 1053 3262 386 3264 388 3293 388 3310 1063 3306 1063 3288 1061 3284 1057 3284"/>
                         </Shape>

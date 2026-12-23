@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-                <TextBlock ID="text_2-180" HPOS="325" VPOS="473" WIDTH="1772" HEIGHT="2625"><TextLine ID="mz_2-180_l1" HPOS="910" VPOS="473" WIDTH="607" HEIGHT="51" BASELINE="912 505 1517 509" TAGREFS="TYPE_5">
+                <TextBlock ID="text_2-180" HPOS="325" VPOS="473" WIDTH="1772" HEIGHT="2625"><TextLine ID="mz_2-180_l2" HPOS="340" VPOS="481" WIDTH="92" HEIGHT="43" BASELINE="340 513 432 513" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="340 503 340 513 340 524 432 524 432 513 432 481 354 481 340 503"/>
+                        </Shape>
+                        <String CONTENT="452"/>
+                    </TextLine>
+<TextLine ID="mz_2-180_l1" HPOS="910" VPOS="473" WIDTH="607" HEIGHT="51" BASELINE="912 505 1517 509" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1500 483 1488 475 930 473 912 475 912 505 910 520 1513 524 1517 509 1511 495 1500 483"/>
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-180_l2" HPOS="340" VPOS="481" WIDTH="92" HEIGHT="43" BASELINE="340 513 432 513" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="340 503 340 513 340 524 432 524 432 513 432 481 354 481 340 503"/>
-                        </Shape>
-                        <String CONTENT="452"/>
-                    </TextLine>
-<TextLine ID="mz_2-180_l3" HPOS="334" VPOS="571" WIDTH="1755" HEIGHT="55" BASELINE="334 611 2089 611" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_2-180_l3" HPOS="334" VPOS="571" WIDTH="1755" HEIGHT="55" BASELINE="334 611 2089 611" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="2077 577 2058 577 2038 577 2019 577 1999 575 1980 575 1960 575 1940 575 1921 573 1901 573 1882 573 1862 573 1842 573 1837 571 334 579 334 611 334 626 2089 626 2089 611 2087 577 2077 577"/>
                         </Shape>
@@ -291,7 +291,7 @@
                         <String CONTENT="In the tale of Kukuˊlpin, the Shaman with Warts,² the latter bids his"/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-180_l39" HPOS="329" VPOS="2784" WIDTH="1762" HEIGHT="65" BASELINE="330 2823 2091 2829" TAGREFS="TYPE_5">
+                    <TextLine ID="corr_2-180-2731" HPOS="326" VPOS="2731" WIDTH="1767" HEIGHT="56" BASELINE="326 2787 2093 2787"><Shape><Polygon POINTS="326 2731 2093 2731 2093 2787 326 2787"/></Shape><String HPOS="326" VPOS="2731" WIDTH="1767" HEIGHT="56" CONTENT="keˊlᴇ-wife pitch the sleeping-room. He enters it, and from thence is heard"/></TextLine><TextLine ID="mz_2-180_l39" HPOS="329" VPOS="2784" WIDTH="1762" HEIGHT="65" BASELINE="330 2823 2091 2829" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="330 2823 329 2837 426 2849 428 2849 2089 2847 2091 2829 2089 2800 1815 2788 1813 2788 1811 2788 1774 2798 1727 2788 1725 2788 1723 2788 1721 2788 1705 2800 1580 2800 1504 2786 1502 2786 1500 2786 1474 2796 1435 2786 1433 2786 1431 2786 1429 2786 1388 2796 1365 2786 1363 2786 1361 2786 1263 2796 1192 2786 1190 2786 1106 2796 1049 2786 1047 2786 967 2796 918 2784 916 2784 914 2784 912 2784 889 2794 863 2784 861 2784 859 2784 857 2784 818 2794 744 2784 742 2784 679 2794 626 2784 624 2784 622 2784 595 2794 558 2784 556 2784 554 2784 552 2784 515 2794 330 2794 330 2823"/>
                         </Shape>

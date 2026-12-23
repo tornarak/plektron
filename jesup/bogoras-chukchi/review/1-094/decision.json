@@ -1,7 +1,7 @@
 {
  "ref": "1-094",
  "proposal": "review/1-094/proposal.json",
- "saved_at": "2026-08-06T01:01:53-0400",
+ "saved_at": "2026-12-23T13:47:14-0500",
  "lines": {
   "0": {
    "text": "68",
@@ -121,8 +121,9 @@
    "edited": false
   },
   "29": {
-   "text": "pieces of brick-tea, 30 pounds of sugar, 20 pounds of tobacco. — in all, about",
-   "edited": false
+   "text": "pieces of brick-tea, 30 pounds of sugar, 20 pounds of tobacco, — in all, about",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'pieces of brick-tea, 30 pounds of sugar, 20 pounds of tobacco. — in all, about'"
   },
   "30": {
    "text": "50 rubles. Smaller articles, such as powder, percussion-caps, cotton goods,",

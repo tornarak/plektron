@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -282,18 +282,18 @@
                         <String CONTENT="Aačêˊw-mataˊlɪn⁶ Brother-in-law."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-005_l38" HPOS="997" VPOS="2583" WIDTH="694" HEIGHT="49" BASELINE="999 2612 1691 2606" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="999 2612 999 2624 1005 2630 1005 2632 1007 2632 1009 2632 1011 2632 1013 2632 1015 2632 1030 2618 1058 2632 1060 2632 1062 2632 1064 2632 1065 2632 1065 2630 1079 2618 1108 2632 1110 2632 1112 2632 1114 2632 1116 2632 1132 2618 1157 2632 1159 2632 1161 2632 1163 2632 1165 2632 1180 2618 1216 2632 1218 2632 1219 2632 1221 2632 1223 2632 1223 2630 1237 2616 1295 2616 1309 2628 1309 2630 1311 2630 1313 2630 1315 2630 1317 2630 1319 2630 1334 2616 1360 2630 1362 2630 1364 2630 1366 2630 1368 2630 1387 2616 1412 2630 1414 2630 1416 2630 1418 2630 1420 2630 1438 2616 1463 2628 1465 2628 1467 2628 1689 2620 1691 2606 1685 2583 997 2587 999 2612"/>
-                        </Shape>
-                        <String CONTENT="Sister-in-law."/>
-                    </TextLine>
-
                     <TextLine ID="mz_3-005_l39" HPOS="604" VPOS="2573" WIDTH="347" HEIGHT="55" BASELINE="606 2612 951 2608" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="606 2612 606 2628 949 2624 951 2608 947 2581 617 2573 615 2573 613 2573 611 2573 604 2577 606 2612"/>
                         </Shape>
                         <String CONTENT="Ñaučhän-mataˊlɪn⁶"/>
+                    </TextLine>
+
+                    <TextLine ID="mz_3-005_l38" HPOS="997" VPOS="2583" WIDTH="694" HEIGHT="49" BASELINE="999 2612 1691 2606" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="999 2612 999 2624 1005 2630 1005 2632 1007 2632 1009 2632 1011 2632 1013 2632 1015 2632 1030 2618 1058 2632 1060 2632 1062 2632 1064 2632 1065 2632 1065 2630 1079 2618 1108 2632 1110 2632 1112 2632 1114 2632 1116 2632 1132 2618 1157 2632 1159 2632 1161 2632 1163 2632 1165 2632 1180 2618 1216 2632 1218 2632 1219 2632 1221 2632 1223 2632 1223 2630 1237 2616 1295 2616 1309 2628 1309 2630 1311 2630 1313 2630 1315 2630 1317 2630 1319 2630 1334 2616 1360 2630 1362 2630 1364 2630 1366 2630 1368 2630 1387 2616 1412 2630 1414 2630 1416 2630 1418 2630 1420 2630 1438 2616 1463 2628 1465 2628 1467 2628 1689 2620 1691 2606 1685 2583 997 2587 999 2612"/>
+                        </Shape>
+                        <String CONTENT="Sister-in-law."/>
                     </TextLine>
 
                     <TextLine ID="mz_3-005_l40" HPOS="572" VPOS="2630" WIDTH="1330" HEIGHT="39" BASELINE="574 2659 1902 2655" TAGREFS="TYPE_5">

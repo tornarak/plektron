@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4752" HEIGHT="6944" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4752" HEIGHT="6944">
@@ -29,29 +29,29 @@
             </Shape>
             <String CONTENT="ловой молодымъ людямъ. Пошли по воду. Поперекъ проруби стоитъ Та́ве," HPOS="570" VPOS="752" WIDTH="2990" HEIGHT="104"/>
           </TextLine>
-          <TextLine ID="mz_1-393_l3" HPOS="571" VPOS="837" WIDTH="2996" HEIGHT="116" BASELINE="571 953 3567 953">
-            <Shape>
-              <Polygon POINTS="571 837 3567 837 3567 953 571 953"/>
-            </Shape>
-            <String CONTENT="разставивъ ноги. О, огромный человѣкъ, силачъ. «Вы зачѣмъ?» — «По" HPOS="571" VPOS="837" WIDTH="2996" HEIGHT="116"/>
-          </TextLine>
           <TextLine ID="mz_1-393_l4" HPOS="3291" VPOS="899" WIDTH="99" HEIGHT="42" BASELINE="3291 940 3390 940">
             <Shape>
               <Polygon POINTS="3291 899 3390 899 3390 941 3291 941"/>
             </Shape>
             <String CONTENT="" HPOS="3291" VPOS="899" WIDTH="99" HEIGHT="42"/>
           </TextLine>
-          <TextLine ID="mz_1-393_l5" HPOS="823" VPOS="992" WIDTH="2736" HEIGHT="110" BASELINE="823 1101 3559 1101">
+          <TextLine ID="mz_1-393_l3" HPOS="571" VPOS="837" WIDTH="2996" HEIGHT="116" BASELINE="571 953 3567 953">
             <Shape>
-              <Polygon POINTS="823 992 3559 992 3559 1102 823 1102"/>
+              <Polygon POINTS="571 837 3567 837 3567 953 571 953"/>
             </Shape>
-            <String CONTENT="— «Не дамъ, не дамъ!» Вернулись назадъ. «Отчего-же не набрали" HPOS="823" VPOS="992" WIDTH="2736" HEIGHT="110"/>
+            <String CONTENT="разставивъ ноги. О, огромный человѣкъ, силачъ. «Вы зачѣмъ?» — «По" HPOS="571" VPOS="837" WIDTH="2996" HEIGHT="116"/>
           </TextLine>
           <TextLine ID="mz_1-393_l6" HPOS="564" VPOS="1020" WIDTH="233" HEIGHT="82" BASELINE="564 1101 797 1101">
             <Shape>
               <Polygon POINTS="564 1020 797 1020 797 1102 564 1102"/>
             </Shape>
             <String CONTENT="воду.»" HPOS="564" VPOS="1020" WIDTH="233" HEIGHT="82"/>
+          </TextLine>
+          <TextLine ID="mz_1-393_l5" HPOS="823" VPOS="992" WIDTH="2736" HEIGHT="110" BASELINE="823 1101 3559 1101">
+            <Shape>
+              <Polygon POINTS="823 992 3559 992 3559 1102 823 1102"/>
+            </Shape>
+            <String CONTENT="— «Не дамъ, не дамъ!» Вернулись назадъ. «Отчего-же не набрали" HPOS="823" VPOS="992" WIDTH="2736" HEIGHT="110"/>
           </TextLine>
           <TextLine ID="mz_1-393_l7" HPOS="568" VPOS="1090" WIDTH="2987" HEIGHT="140" BASELINE="568 1229 3555 1229">
             <Shape>

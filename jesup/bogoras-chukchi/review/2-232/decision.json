@@ -1,7 +1,7 @@
 {
  "ref": "2-232",
  "proposal": "review/2-232/proposal.json",
- "saved_at": "2026-08-19T14:18:52-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
   "0": {
    "text": "502",
@@ -32,8 +32,9 @@
    "edited": false
   },
   "7": {
-   "text": "Upper Region. Then he demands from the Front Head (the star Arcturus).",
-   "edited": false
+   "text": "Upper Region. Then he demands from the Front Head (the star Arcturus)",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'Upper Region. Then he demands from the Front Head (the star Arcturus).'"
   },
   "8": {
    "text": "its reindeer-team, and says, “O Front Head! give me your best reindeer-bucks.",

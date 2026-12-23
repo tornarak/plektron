@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4784" HEIGHT="6976" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4784" HEIGHT="6976">
@@ -269,7 +269,7 @@
             </Shape>
             <String CONTENT="3) Выраженіе удивленія, равносильно нашему «вотъ такъ, диво!»" HPOS="838" VPOS="5569" WIDTH="1999" HEIGHT="108"/>
           </TextLine>
-        </TextBlock>
+        <TextLine ID="corr_1-299-5683" HPOS="844" VPOS="5683" WIDTH="1995" HEIGHT="75" BASELINE="844 5758 2839 5758"><Shape><Polygon POINTS="844 5683 2839 5683 2839 5758 844 5758"/></Shape><String HPOS="844" VPOS="5683" WIDTH="1995" HEIGHT="75" CONTENT="4) Выражаетъ отказъ; равносильно русскому «не дамъ!»"/></TextLine></TextBlock>
       </PrintSpace>
     </Page>
   </Layout>

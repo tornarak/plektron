@@ -5,10 +5,10 @@
   "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
  },
  "lines": {
-  "0": {
+  "1": {
    "text": "МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 215"
   },
-  "1": {
+  "0": {
    "text": "II,80."
   },
   "2": {

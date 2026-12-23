@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -193,25 +193,11 @@
                         </Shape>
                         <String CONTENT="Moon’s wife is represented with her face half blackened with soot (Fig. 220, d)."/>
                     </TextLine>
-<TextLine ID="mz_2-037_l25" HPOS="1627" VPOS="3058" WIDTH="249" HEIGHT="57" BASELINE="1629 3084 1876 3090" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1629 3084 1627 3096 1754 3113 1756 3113 1758 3113 1790 3103 1797 3113 1799 3113 1799 3115 1801 3115 1803 3115 1805 3115 1874 3103 1876 3090 1874 3064 1629 3058 1629 3084"/>
-                        </Shape>
-                        <String CONTENT="⁴ See p. 303."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_2-037_l26" HPOS="507" VPOS="3060" WIDTH="252" HEIGHT="53" BASELINE="509 3086 759 3090" TAGREFS="TYPE_5">
+<TextLine ID="mz_2-037_l26" HPOS="507" VPOS="3060" WIDTH="252" HEIGHT="53" BASELINE="509 3086 759 3090" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="509 3086 507 3098 661 3113 663 3113 757 3102 759 3090 759 3064 509 3060 509 3086"/>
                         </Shape>
                         <String CONTENT="¹ See p. 307."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_2-037_l27" HPOS="1245" VPOS="3062" WIDTH="261" HEIGHT="49" BASELINE="1247 3088 1506 3086" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1247 3088 1247 3098 1453 3111 1455 3111 1457 3111 1506 3096 1506 3086 1500 3062 1245 3062 1247 3088"/>
-                        </Shape>
-                        <String CONTENT="³ See p. 292."/>
                     </TextLine>
 
                     <TextLine ID="mz_2-037_l28" HPOS="875" VPOS="3064" WIDTH="251" HEIGHT="49" BASELINE="875 3088 1126 3088" TAGREFS="TYPE_5">
@@ -220,7 +206,21 @@
                         </Shape>
                         <String CONTENT="² See p. 13."/>
                     </TextLine>
-</TextBlock></PrintSpace>
+<TextLine ID="mz_2-037_l27" HPOS="1245" VPOS="3062" WIDTH="261" HEIGHT="49" BASELINE="1247 3088 1506 3086" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1247 3088 1247 3098 1453 3111 1455 3111 1457 3111 1506 3096 1506 3086 1500 3062 1245 3062 1247 3088"/>
+                        </Shape>
+                        <String CONTENT="³ See p. 292."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_2-037_l25" HPOS="1627" VPOS="3058" WIDTH="249" HEIGHT="57" BASELINE="1629 3084 1876 3090" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1629 3084 1627 3096 1754 3113 1756 3113 1758 3113 1790 3103 1797 3113 1799 3113 1799 3115 1801 3115 1803 3115 1805 3115 1874 3103 1876 3090 1874 3064 1629 3058 1629 3084"/>
+                        </Shape>
+                        <String CONTENT="⁴ See p. 303."/>
+                    </TextLine>
+
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

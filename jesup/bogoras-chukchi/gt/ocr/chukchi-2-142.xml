@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-                <TextBlock ID="text_2-142" HPOS="381" VPOS="468" WIDTH="1781" HEIGHT="2628"><TextLine ID="mz_2-142_l1" HPOS="965" VPOS="468" WIDTH="613" HEIGHT="50" BASELINE="965 501 1578 501" TAGREFS="TYPE_5">
+                <TextBlock ID="text_2-142" HPOS="381" VPOS="468" WIDTH="1781" HEIGHT="2628"><TextLine ID="mz_2-142_l2" HPOS="389" VPOS="468" WIDTH="104" HEIGHT="62" BASELINE="389 507 493 507" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="389 507 389 522 401 530 403 530 405 530 407 530 493 518 493 507 493 479 413 468 411 468 409 468 389 477 389 507"/>
+                        </Shape>
+                        <String CONTENT="414"/>
+                    </TextLine>
+<TextLine ID="mz_2-142_l1" HPOS="965" VPOS="468" WIDTH="613" HEIGHT="50" BASELINE="965 501 1578 501" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1572 479 1558 468 977 468 965 479 965 501 965 518 1578 518 1578 501 1574 481 1572 479"/>
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-142_l2" HPOS="389" VPOS="468" WIDTH="104" HEIGHT="62" BASELINE="389 507 493 507" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="389 507 389 522 401 530 403 530 405 530 407 530 493 518 493 507 493 479 413 468 411 468 409 468 389 477 389 507"/>
-                        </Shape>
-                        <String CONTENT="414"/>
-                    </TextLine>
-<TextLine ID="mz_2-142_l3" HPOS="385" VPOS="567" WIDTH="1771" HEIGHT="57" BASELINE="385 611 2156 611" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_2-142_l3" HPOS="385" VPOS="567" WIDTH="1771" HEIGHT="57" BASELINE="385 611 2156 611" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="2128 577 2109 575 2089 575 2070 575 2050 573 2042 573 2032 577 1813 567 1811 567 1809 567 1772 577 1741 567 1739 567 1737 567 1735 567 1709 577 1682 567 1680 567 1678 567 1605 577 1545 567 1543 567 1541 567 1519 577 1490 567 1488 567 1486 567 1484 567 1463 577 1408 567 1406 567 1343 577 1282 567 1280 567 1278 567 1249 577 1139 567 1137 567 1092 577 1063 567 1061 567 1059 567 1057 567 1034 577 1006 567 1004 567 1002 567 930 577 863 567 861 567 859 567 857 567 844 577 797 567 795 567 732 577 673 567 671 567 620 577 593 567 591 567 589 567 587 567 566 579 385 579 385 611 385 622 2154 624 2156 611 2156 579 2140 577 2128 577"/>
                         </Shape>
@@ -317,18 +317,18 @@
                         <String CONTENT="² Krasheninnikoff (II, p. 80) says that every woman, especially an old one, and every “transformed"/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-142_l43" HPOS="1846" VPOS="3002" WIDTH="308" HEIGHT="51" BASELINE="1848 3029 2154 3031" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="2148 3002 1848 3002 1848 3029 1846 3039 1950 3053 1952 3053 2152 3043 2154 3031 2152 3011 2148 3002"/>
-                        </Shape>
-                        <String CONTENT="³ Compare p. 356."/>
-                    </TextLine>
-
                     <TextLine ID="mz_2-142_l44" HPOS="391" VPOS="3006" WIDTH="1330" HEIGHT="41" BASELINE="391 3031 1721 3031" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="391 3031 391 3047 1721 3047 1721 3031 1721 3006 391 3006 391 3031"/>
                         </Shape>
                         <String CONTENT="man,” is considered a shaman and interpreter of dreams. See also Steller, p. 277."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_2-142_l43" HPOS="1846" VPOS="3002" WIDTH="308" HEIGHT="51" BASELINE="1848 3029 2154 3031" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="2148 3002 1848 3002 1848 3029 1846 3039 1950 3053 1952 3053 2152 3043 2154 3031 2152 3011 2148 3002"/>
+                        </Shape>
+                        <String CONTENT="³ Compare p. 356."/>
                     </TextLine>
 
                     <TextLine ID="mz_2-142_l45" HPOS="499" VPOS="3041" WIDTH="701" HEIGHT="49" BASELINE="501 3066 1200 3072" TAGREFS="TYPE_5">

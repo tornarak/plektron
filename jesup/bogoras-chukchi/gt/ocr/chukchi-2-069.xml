@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -311,11 +311,11 @@
                         </Shape>
                         <String CONTENT="The figures of these mates are considered highly effective in cases where"/>
                     </TextLine>
-<TextLine ID="mz_2-069_l42" HPOS="1788" VPOS="3017" WIDTH="315" HEIGHT="55" BASELINE="1790 3043 2103 3047" TAGREFS="TYPE_5">
+<TextLine ID="mz_2-069_l44" HPOS="554" VPOS="3025" WIDTH="299" HEIGHT="39" BASELINE="554 3049 853 3049" TAGREFS="TYPE_5">
                         <Shape>
-                            <Polygon POINTS="1790 3043 1788 3056 1976 3072 1978 3072 2101 3060 2103 3047 2103 3021 1790 3017 1790 3043"/>
+                            <Polygon POINTS="554 3049 554 3064 853 3064 853 3049 853 3025 554 3025 554 3049"/>
                         </Shape>
-                        <String CONTENT="³ Compare p. 254."/>
+                        <String CONTENT="¹ Nelson, p. 324."/>
                     </TextLine>
 
                     <TextLine ID="mz_2-069_l43" HPOS="1106" VPOS="3017" WIDTH="429" HEIGHT="57" BASELINE="1108 3045 1535 3049" TAGREFS="TYPE_5">
@@ -325,11 +325,11 @@
                         <String CONTENT="² Ibid., p. 325, Fig. 115."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-069_l44" HPOS="554" VPOS="3025" WIDTH="299" HEIGHT="39" BASELINE="554 3049 853 3049" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_2-069_l42" HPOS="1788" VPOS="3017" WIDTH="315" HEIGHT="55" BASELINE="1790 3043 2103 3047" TAGREFS="TYPE_5">
                         <Shape>
-                            <Polygon POINTS="554 3049 554 3064 853 3064 853 3049 853 3025 554 3025 554 3049"/>
+                            <Polygon POINTS="1790 3043 1788 3056 1976 3072 1978 3072 2101 3060 2103 3047 2103 3021 1790 3017 1790 3043"/>
                         </Shape>
-                        <String CONTENT="¹ Nelson, p. 324."/>
+                        <String CONTENT="³ Compare p. 254."/>
                     </TextLine>
 
                     <TextLine ID="mz_2-069_l45" HPOS="554" VPOS="3060" WIDTH="374" HEIGHT="57" BASELINE="556 3086 928 3092" TAGREFS="TYPE_5">

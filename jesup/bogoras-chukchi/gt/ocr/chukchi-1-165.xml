@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_4" TYPE="type" LABEL="default"/>
     </Tags>
@@ -83,7 +83,14 @@
                         </Shape>
                         <String CONTENT="The more common kind of seal-net has a shape similar to that of the"/>
                     </TextLine>
-<TextLine ID="mz_1-165_l9" HPOS="368" VPOS="2864" WIDTH="1772" HEIGHT="76" BASELINE="370 2916 2140 2907" TAGREFS="TYPE_4">
+<TextLine ID="mz_1-165_unzoned15" HPOS="1250" VPOS="1095" WIDTH="76" HEIGHT="54" BASELINE="1250 1121 1326 1121" TAGREFS="TYPE_4">
+                        <Shape>
+                            <Polygon POINTS="1250 1121 1250 1149 1326 1149 1326 1121 1326 1095 1250 1095 1250 1121"/>
+                        </Shape>
+                        <String CONTENT=""/>
+                    </TextLine>
+
+                <TextLine ID="mz_1-165_l9" HPOS="368" VPOS="2864" WIDTH="1772" HEIGHT="76" BASELINE="370 2916 2140 2907" TAGREFS="TYPE_4">
                         <Shape>
                             <Polygon POINTS="2079 2866 2058 2866 2047 2864 1808 2875 1720 2864 1718 2864 1715 2864 1713 2864 1692 2877 1549 2866 1546 2866 1544 2866 1518 2877 1492 2866 1490 2866 1488 2866 1486 2866 1464 2877 1196 2868 1193 2868 1079 2879 1027 2868 1025 2868 1022 2868 999 2879 925 2868 923 2868 921 2868 875 2879 832 2868 830 2868 827 2868 825 2868 823 2868 799 2881 455 2870 453 2870 368 2883 370 2916 370 2927 468 2940 470 2940 548 2929 858 2938 860 2938 862 2938 864 2938 882 2927 1252 2935 1254 2935 1256 2935 1258 2935 1274 2925 1637 2935 1640 2935 1642 2935 1681 2925 1804 2933 1806 2933 1808 2933 1811 2933 1826 2922 1845 2933 1847 2933 1850 2935 1977 2935 1977 2933 1980 2933 1982 2933 1997 2922 2116 2931 2118 2931 2120 2931 2122 2931 2140 2920 2140 2907 2135 2877 2092 2866 2079 2866"/>
                         </Shape>
@@ -124,14 +131,7 @@
                         </Shape>
                         <String CONTENT="the small bay of ᴇˊnmɪlɪn, near the village of the same name, the nets are"/>
                     </TextLine>
-<TextLine ID="mz_1-165_unzoned15" HPOS="1250" VPOS="1095" WIDTH="76" HEIGHT="54" BASELINE="1250 1121 1326 1121" TAGREFS="TYPE_4">
-                        <Shape>
-                            <Polygon POINTS="1250 1121 1250 1149 1326 1149 1326 1121 1326 1095 1250 1095 1250 1121"/>
-                        </Shape>
-                        <String CONTENT=""/>
-                    </TextLine>
-
-                </TextBlock></PrintSpace>
+</TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

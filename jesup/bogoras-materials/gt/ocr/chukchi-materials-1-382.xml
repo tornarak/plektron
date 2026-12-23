@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4688" HEIGHT="7008" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4688" HEIGHT="7008">
@@ -161,17 +161,17 @@
             </Shape>
             <String CONTENT="есть. Если встрѣтишься съ нимъ, одинъ разъ копьемъ его кольни! Одну" HPOS="1183" VPOS="3567" WIDTH="2982" HEIGHT="95"/>
           </TextLine>
-          <TextLine ID="mz_1-382_l25" HPOS="1180" VPOS="3693" WIDTH="2982" HEIGHT="93" BASELINE="1180 3786 4162 3786">
-            <Shape>
-              <Polygon POINTS="1180 3693 4162 3693 4162 3786 1180 3786"/>
-            </Shape>
-            <String CONTENT="рану сдѣлавъ, рукой захвати!» Копье съ перекладиной, два лезвія. Бро-" HPOS="1180" VPOS="3693" WIDTH="2982" HEIGHT="93"/>
-          </TextLine>
           <TextLine ID="mz_1-382_l26" HPOS="1026" VPOS="3753" WIDTH="19" HEIGHT="31" BASELINE="1026 3784 1045 3784">
             <Shape>
               <Polygon POINTS="1026 3753 1045 3753 1045 3784 1026 3784"/>
             </Shape>
             <String CONTENT="" HPOS="1026" VPOS="3753" WIDTH="19" HEIGHT="31"/>
+          </TextLine>
+          <TextLine ID="mz_1-382_l25" HPOS="1180" VPOS="3693" WIDTH="2982" HEIGHT="93" BASELINE="1180 3786 4162 3786">
+            <Shape>
+              <Polygon POINTS="1180 3693 4162 3693 4162 3786 1180 3786"/>
+            </Shape>
+            <String CONTENT="рану сдѣлавъ, рукой захвати!» Копье съ перекладиной, два лезвія. Бро-" HPOS="1180" VPOS="3693" WIDTH="2982" HEIGHT="93"/>
           </TextLine>
           <TextLine ID="mz_1-382_l27" HPOS="1180" VPOS="3811" WIDTH="2977" HEIGHT="98" BASELINE="1180 3909 4157 3909">
             <Shape>

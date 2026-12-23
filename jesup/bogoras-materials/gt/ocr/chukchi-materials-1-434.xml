@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4736" HEIGHT="6944" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4736" HEIGHT="6944">
@@ -143,17 +143,17 @@
             </Shape>
             <String CONTENT="слѣдуетъ. Почему станетъ биться?» — «Нѣтъ», говоритъ волчеѣдина, «(не" HPOS="1165" VPOS="3092" WIDTH="2994" HEIGHT="145"/>
           </TextLine>
-          <TextLine ID="mz_1-434_l22" HPOS="1162" VPOS="3234" WIDTH="2989" HEIGHT="114" BASELINE="1162 3348 4151 3348">
-            <Shape>
-              <Polygon POINTS="1162 3234 4151 3234 4151 3348 1162 3348"/>
-            </Shape>
-            <String CONTENT="ѣшь меня)! Твое стадо я приведу назадъ!» — «Что за медленный! Я его," HPOS="1162" VPOS="3234" WIDTH="2989" HEIGHT="114"/>
-          </TextLine>
           <TextLine ID="mz_1-434_l23" HPOS="2964" VPOS="3301" WIDTH="39" HEIGHT="26" BASELINE="2964 3327 3003 3327">
             <Shape>
               <Polygon POINTS="2964 3301 3003 3301 3003 3327 2964 3327"/>
             </Shape>
             <String CONTENT="" HPOS="2964" VPOS="3301" WIDTH="39" HEIGHT="26"/>
+          </TextLine>
+          <TextLine ID="mz_1-434_l22" HPOS="1162" VPOS="3234" WIDTH="2989" HEIGHT="114" BASELINE="1162 3348 4151 3348">
+            <Shape>
+              <Polygon POINTS="1162 3234 4151 3234 4151 3348 1162 3348"/>
+            </Shape>
+            <String CONTENT="ѣшь меня)! Твое стадо я приведу назадъ!» — «Что за медленный! Я его," HPOS="1162" VPOS="3234" WIDTH="2989" HEIGHT="114"/>
           </TextLine>
           <TextLine ID="mz_1-434_l24" HPOS="1156" VPOS="3386" WIDTH="2994" HEIGHT="99" BASELINE="1156 3484 4150 3484">
             <Shape>

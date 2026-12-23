@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -333,20 +333,20 @@
                         <String CONTENT="kind to his adopted father.”"/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-053_l45" HPOS="1023" VPOS="3064" WIDTH="1151" HEIGHT="43" BASELINE="1023 3088 2174 3088" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1023 3088 1023 3107 2174 3107 2174 3088 2174 3064 1023 3064 1023 3088"/>
-                        </Shape>
-                        <String CONTENT="³ Bogoras, Chukchee Materials, p. 251; see also p. 581 of this volume."/>
-                    </TextLine>
-
                     <TextLine ID="mz_3-053_l46" HPOS="526" VPOS="3066" WIDTH="321" HEIGHT="51" BASELINE="526 3090 847 3090" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="526 3090 526 3105 627 3117 629 3117 847 3105 847 3090 847 3066 526 3066 526 3090"/>
                         </Shape>
                         <String CONTENT="² Compare p. 556."/>
                     </TextLine>
-</TextBlock></PrintSpace>
+<TextLine ID="mz_3-053_l45" HPOS="1023" VPOS="3064" WIDTH="1151" HEIGHT="43" BASELINE="1023 3088 2174 3088" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1023 3088 1023 3107 2174 3107 2174 3088 2174 3064 1023 3064 1023 3088"/>
+                        </Shape>
+                        <String CONTENT="³ Bogoras, Chukchee Materials, p. 251; see also p. 581 of this volume."/>
+                    </TextLine>
+
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -289,6 +289,12 @@
                         </Shape>
                         <String CONTENT="¹ Compare Nelson, pp. 27, 28."/>
                     </TextLine>
+<TextLine ID="mz_1-055_l40" HPOS="368" VPOS="3293" WIDTH="672" HEIGHT="54" BASELINE="370 3327 1040 3321" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="370 3327 370 3347 1038 3342 1040 3321 1033 3293 368 3297 370 3327"/>
+                        </Shape>
+                        <String CONTENT="5—JESUP NORTH PACIFIC EXPED., VOL. VII."/>
+                    </TextLine>
 <TextLine ID="mz_1-055_l39" HPOS="1202" VPOS="3238" WIDTH="98" HEIGHT="78" BASELINE="1202 3299 1300 3299" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1202 3299 1202 3316 1300 3316 1300 3299 1300 3247 1217 3238 1215 3238 1213 3238 1211 3238 1202 3245 1202 3299"/>
@@ -296,13 +302,7 @@
                         <String CONTENT="[33]"/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-055_l40" HPOS="368" VPOS="3293" WIDTH="672" HEIGHT="54" BASELINE="370 3327 1040 3321" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="370 3327 370 3347 1038 3342 1040 3321 1033 3293 368 3297 370 3327"/>
-                        </Shape>
-                        <String CONTENT="5—JESUP NORTH PACIFIC EXPED., VOL. VII."/>
-                    </TextLine>
-</TextBlock></PrintSpace>
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

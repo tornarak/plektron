@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -36,7 +36,7 @@
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
-<TextLine ID="mz_1-039_l2" HPOS="351" VPOS="736" WIDTH="1776" HEIGHT="65" BASELINE="353 783 2127 777" TAGREFS="TYPE_5">
+<TextLine ID="corr_1-039-662" HPOS="2059" VPOS="647" WIDTH="62" HEIGHT="56" BASELINE="2059 703 2121 703"><Shape><Polygon POINTS="2059 647 2121 647 2121 703 2059 703"/></Shape><String HPOS="2059" VPOS="647" WIDTH="62" HEIGHT="56" CONTENT="19"/></TextLine><TextLine ID="mz_1-039_l2" HPOS="351" VPOS="736" WIDTH="1776" HEIGHT="65" BASELINE="353 783 2127 777" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="353 783 353 801 2125 794 2127 777 2122 749 1999 736 1997 736 1995 736 1971 749 351 749 353 783"/>
                         </Shape>

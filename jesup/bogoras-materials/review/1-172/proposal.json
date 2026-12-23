@@ -5,10 +5,10 @@
     "why": "this pass reads both text-layer copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's proposal, decision or gt/ocr/ was read"
   },
   "lines": {
-    "0": {
+    "1": {
       "text": "116 Г. БОГОРАЗЪ, I,25."
     },
-    "1": {
+    "0": {
       "text": "В.",
       "class": "layout",
       "note": "Initial В. of the running head boxed on its own; line 0 holds the rest."

@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4752" HEIGHT="7040" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4752" HEIGHT="7040">
@@ -59,17 +59,17 @@
             </Shape>
             <String CONTENT="мать грудью. Опять и въ озеркѣ ѣды не стало — червей. Говоритъ матери:" HPOS="638" VPOS="1364" WIDTH="2987" HEIGHT="141"/>
           </TextLine>
-          <TextLine ID="mz_1-355_l8" HPOS="644" VPOS="1494" WIDTH="2979" HEIGHT="142" BASELINE="644 1635 3623 1635">
-            <Shape>
-              <Polygon POINTS="644 1494 3623 1494 3623 1636 644 1636"/>
-            </Shape>
-            <String CONTENT="«Развѣ на море унеси!» — «О, убѣжишь!» — «Нѣтъ!» Выросъ. Онъ уходитъ," HPOS="644" VPOS="1494" WIDTH="2979" HEIGHT="142"/>
-          </TextLine>
           <TextLine ID="mz_1-355_l9" HPOS="1564" VPOS="1544" WIDTH="83" HEIGHT="38" BASELINE="1564 1581 1647 1581">
             <Shape>
               <Polygon POINTS="1564 1544 1647 1544 1647 1582 1564 1582"/>
             </Shape>
             <String CONTENT="" HPOS="1564" VPOS="1544" WIDTH="83" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="mz_1-355_l8" HPOS="644" VPOS="1494" WIDTH="2979" HEIGHT="142" BASELINE="644 1635 3623 1635">
+            <Shape>
+              <Polygon POINTS="644 1494 3623 1494 3623 1636 644 1636"/>
+            </Shape>
+            <String CONTENT="«Развѣ на море унеси!» — «О, убѣжишь!» — «Нѣтъ!» Выросъ. Онъ уходитъ," HPOS="644" VPOS="1494" WIDTH="2979" HEIGHT="142"/>
           </TextLine>
           <TextLine ID="mz_1-355_l10" HPOS="646" VPOS="1654" WIDTH="2978" HEIGHT="110" BASELINE="646 1764 3624 1764">
             <Shape>

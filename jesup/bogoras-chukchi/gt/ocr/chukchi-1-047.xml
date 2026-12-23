@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -36,7 +36,7 @@
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
-<TextLine ID="mz_1-047_l2" HPOS="468" VPOS="727" WIDTH="1693" HEIGHT="48" BASELINE="468 755 2161 755" TAGREFS="TYPE_5">
+<TextLine ID="corr_1-047-639" HPOS="2086" VPOS="624" WIDTH="69" HEIGHT="61" BASELINE="2086 685 2155 685"><Shape><Polygon POINTS="2086 624 2155 624 2155 685 2086 685"/></Shape><String HPOS="2086" VPOS="624" WIDTH="69" HEIGHT="61" CONTENT="27"/></TextLine><TextLine ID="mz_1-047_l2" HPOS="468" VPOS="727" WIDTH="1693" HEIGHT="48" BASELINE="468 755 2161 755" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="468 744 468 755 468 775 2161 775 2161 755 2161 727 479 727 468 744"/>
                         </Shape>
@@ -323,6 +323,12 @@
                         </Shape>
                         <String CONTENT="was made in the spring of 1895. Some data given by Krause, Bogdanovitch,"/>
                     </TextLine>
+<TextLine ID="mz_1-047_l45" HPOS="494" VPOS="3210" WIDTH="290" HEIGHT="48" BASELINE="494 3236 784 3236" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="494 3236 494 3256 782 3258 784 3236 784 3210 494 3210 494 3236"/>
+                        </Shape>
+                        <String CONTENT="¹ Compare p. 15."/>
+                    </TextLine>
 <TextLine ID="mz_1-047_l44" HPOS="1276" VPOS="3206" WIDTH="630" HEIGHT="48" BASELINE="1278 3236 1906 3232" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1278 3236 1278 3254 1904 3251 1906 3232 1899 3206 1276 3208 1278 3236"/>
@@ -330,13 +336,7 @@
                         <String CONTENT="² Compare the Oˊnmɪlɪn Group, p. 26."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-047_l45" HPOS="494" VPOS="3210" WIDTH="290" HEIGHT="48" BASELINE="494 3236 784 3236" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="494 3236 494 3256 782 3258 784 3236 784 3210 494 3210 494 3236"/>
-                        </Shape>
-                        <String CONTENT="¹ Compare p. 15."/>
-                    </TextLine>
-</TextBlock></PrintSpace>
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

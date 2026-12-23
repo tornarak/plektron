@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4736" HEIGHT="6976" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4736" HEIGHT="6976">
@@ -191,17 +191,17 @@
             </Shape>
             <String CONTENT="99." HPOS="2581" VPOS="4352" WIDTH="137" HEIGHT="99"/>
           </TextLine>
-          <TextLine ID="mz_1-322_l30" HPOS="1755" VPOS="4545" WIDTH="1841" HEIGHT="118" BASELINE="1755 4662 3596 4662">
-            <Shape>
-              <Polygon POINTS="1755 4545 3596 4545 3596 4663 1755 4663"/>
-            </Shape>
-            <String CONTENT="У́јwэl-ынпыӈэ́wӄӓј. Старушка съ порчею." HPOS="1755" VPOS="4545" WIDTH="1841" HEIGHT="118"/>
-          </TextLine>
           <TextLine ID="mz_1-322_l31" HPOS="2351" VPOS="4554" WIDTH="81" HEIGHT="83" BASELINE="2351 4636 2432 4636">
             <Shape>
               <Polygon POINTS="2351 4554 2432 4554 2432 4637 2351 4637"/>
             </Shape>
             <String CONTENT="" HPOS="2351" VPOS="4554" WIDTH="81" HEIGHT="83"/>
+          </TextLine>
+          <TextLine ID="mz_1-322_l30" HPOS="1755" VPOS="4545" WIDTH="1841" HEIGHT="118" BASELINE="1755 4662 3596 4662">
+            <Shape>
+              <Polygon POINTS="1755 4545 3596 4545 3596 4663 1755 4663"/>
+            </Shape>
+            <String CONTENT="У́јwэl-ынпыӈэ́wӄӓј. Старушка съ порчею." HPOS="1755" VPOS="4545" WIDTH="1841" HEIGHT="118"/>
           </TextLine>
           <TextLine ID="mz_1-322_l32" HPOS="1369" VPOS="4752" WIDTH="2769" HEIGHT="105" BASELINE="1369 4857 4138 4857">
             <Shape>

@@ -1,7 +1,7 @@
 {
  "ref": "2-208",
  "proposal": "review/2-208/proposal.json",
- "saved_at": "2026-08-19T11:29:17-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
   "0": {
    "text": "478",
@@ -141,8 +141,9 @@
    "edited": false
   },
   "34": {
-   "text": "In details.",
-   "edited": false
+   "text": "in details.",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'In details.'"
   },
   "35": {
    "text": "The so-called “Raven Incantation” (No. 13) stands apart from the other",
@@ -172,7 +173,7 @@
    "text": "pernatural forces to give them power to harm their enemies.",
    "edited": true
   },
-  "42": {
+  "44": {
    "text": "³ Compare p. 13.",
    "edited": false
   },
@@ -180,7 +181,7 @@
    "text": "² Ibid, p. 20.",
    "edited": false
   },
-  "44": {
+  "42": {
    "text": "¹ Bogoras, Chukchee Materials, p. 53.",
    "edited": false
   },

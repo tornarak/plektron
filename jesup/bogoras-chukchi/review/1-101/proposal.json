@@ -23,25 +23,25 @@
       "resolved": "Keˊmg̣ekem: e + U+02CA; g̣ = g + U+0323 dot-below (confirmed at 4x, 5@8 -- a visible dot hangs under the g's bowl, missed on first pass, caught by proposal check's rare-form advisory per keying_spec.md §5.1); Rew-ᵉiˊᵋtɪn: ᵉ = U+1D49 onglide immediately before 'i' (licensed per keying_spec.md §2.1); i + U+02CA stress; ᵋ = U+1D4B laryngeal immediately after the stress mark (two independent superscripts on one vowel, per the-two-superscript-marks memory); tɪn: ɪ = U+026A dotless.",
       "note": "Confirmed at 4x zoom (5@58,5@72,5@8): order is e-onglide, i, stress tick, laryngeal loop, tɪn -- matches keying_spec.md §2.1's stress+laryngeal pairing. g̣ dot-below in Keˊmg̣ekem only found on re-zoom after proposal check flagged the bare-g form as rare (§5.1: dotted g is ~87-93% of the corpus, bare g is the exception needing a reason)."
     },
-    "6": {
+    "7": {
       "text": "with a black head, like a ptarmigan in spring"
     },
-    "7": {
+    "6": {
       "text": "ings”)."
     },
-    "8": {
+    "9": {
       "text": "plumage])."
     },
-    "9": {
+    "8": {
       "text": "17. ᵉIᵋñɪt-qeˊñu (“nose-tip white” [literally, “nose-",
       "resolved": "ᵉIᵋñɪt: ᵉ = U+1D49 onglide before capital I; I = U+0049 (plain ASCII capital); ᵋ = U+1D4B laryngeal directly after I, no separate stress tick on this root; ñɪt: ñ = n+U+0303, ɪ = U+026A dotless; qeˊñu: ˊ = U+02CA stress, ñ = n+U+0303.",
       "note": "Confirmed at 4x (9@0-9@22): laryngeal sits directly after capital I with no intervening stress mark, unlike the compound's second element qeˊñu which carries its own stress -- read as two independently-stressed roots joined by a hyphen (compare vaᵋy-qaˊa-raˊmkɪt cited in the-two-superscript-marks memory)."
     },
-    "10": {
+    "11": {
       "text": "24. Iᵋplɪˊlɪ-qeˊñu (“yellowish gray mixed with",
       "resolved": "Iᵋplɪˊlɪ: ᵋ = U+1D4B laryngeal after capital I; plɪˊlɪ: both ɪ = U+026A dotless, ˊ after first ɪ = U+02CA stress; qeˊñu: ˊ = U+02CA stress, ñ = n + U+0303."
     },
-    "11": {
+    "10": {
       "text": "tip white mixed with brown”])."
     },
     "12": {
@@ -56,10 +56,10 @@
       "resolved": "Rɪˊččit: R + ɪ (U+026A) + U+02CA stress + čč (two c + U+030C in sequence) + plain dotted 'it'; qeˊñu: ˊ = U+02CA, ñ = n+U+0303; Iᵋplɪˊlɪ-keliˊlɪn: ᵋ = U+1D4B after I, ɪ = U+026A in plɪˊlɪ (dotless), root 'keli' plain dotted i as in line 2's Keliˊlin, suffix '-lɪn' dotless ɪ.",
       "note": "čč (doubled c+caron) confirmed at 4x zoom (14@8): two distinct caron marks over adjacent c's, not a single digraph glyph."
     },
-    "15": {
+    "16": {
       "text": "white”)."
     },
-    "16": {
+    "15": {
       "text": "20. Qeˊñu (“white mixed with brown”).",
       "resolved": "Qeˊñu: ˊ = U+02CA stress, ñ = n + U+0303."
     },

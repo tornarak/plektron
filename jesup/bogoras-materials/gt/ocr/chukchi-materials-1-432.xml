@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4768" HEIGHT="7008" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4768" HEIGHT="7008">
@@ -251,7 +251,7 @@
             </Shape>
             <String CONTENT="насилу пришелъ. Откуда ты?» — «Да я по землѣ гулялъ, по сѣндухѣ" HPOS="1160" VPOS="5262" WIDTH="2992" HEIGHT="126"/>
           </TextLine>
-          <TextLine ID="mz_1-432_l40" HPOS="1391" VPOS="5687" WIDTH="443" HEIGHT="104" BASELINE="1391 5790 1834 5790">
+          <TextLine ID="corr_1-432-5430" HPOS="1173" VPOS="5430" WIDTH="2984" HEIGHT="92" BASELINE="1173 5522 4157 5522"><Shape><Polygon POINTS="1173 5430 4157 5430 4157 5522 1173 5522"/></Shape><String HPOS="1173" VPOS="5430" WIDTH="2984" HEIGHT="92" CONTENT="ходилъ.» Говоритъ: «Ну-ка, пойдемъ! Я нашелъ (на комъ) свататься. А"/></TextLine><TextLine ID="mz_1-432_l40" HPOS="1391" VPOS="5687" WIDTH="443" HEIGHT="104" BASELINE="1391 5790 1834 5790">
             <Shape>
               <Polygon POINTS="1391 5687 1834 5687 1834 5791 1391 5791"/>
             </Shape>

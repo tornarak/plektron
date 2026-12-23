@@ -1,9 +1,9 @@
 {
   "lines": {
-    "0": {
+    "1": {
       "text": "BOGORAS, THE CHUKCHEE."
     },
-    "1": {
+    "0": {
       "text": "316",
       "note": "Running-title folio, plain ASCII digits per §2.12."
     },
@@ -108,15 +108,15 @@
       "resolved": "Kereˊtkun = K, e, r, e, U+02CA (word stress), t, k, u, n; Peruˊten = P, e, r, u, U+02CA (word stress), t, e, n; ³ = U+00B3 SUPERSCRIPT THREE",
       "note": "Two Tier-1 (Chukchee) proper names on this line, both keyed character by character; confirmed at 4x (zoom4-30p69-100) — both raised marks are the tapered stress tick, keyed as stress U+02CA per §4/§5.8. Footnote 3 body reference: raster shows a raised superscript digit after 'ten', machine text mis-OCR'd it as '?'; keyed U+00B3 per §2.10. Line ends mid-sentence/mid-quotation (opening curly “ before 'one'), continuing onto the next page; opening quote confirmed curly at 4x, machine text had mis-OCR'd it to a straight/escaped mark."
     },
-    "31": {
+    "32": {
       "text": "² Bogoras, Chukchee Materials, p. 380.",
       "note": "Footnote 2 opener. Machine text keys a plain ASCII '2'; raster prints a raised superscript digit, keyed as U+00B2 per §2.10 (never the plain digit)."
     },
-    "32": {
+    "33": {
       "text": "³ Compare p. 289.",
       "note": "Footnote 3 opener. Machine text keys a plain ASCII '3'; raster prints a raised superscript digit, keyed as U+00B3 per §2.10 (never the plain digit)."
     },
-    "33": {
+    "31": {
       "text": "¹ See p. 281.",
       "note": "Footnote 1 opener. Machine text keys a plain ASCII '1'; raster prints a raised superscript digit, keyed as U+00B9 per §2.10 (never the plain digit). Footnote markers on this page run a continuous 1..3, each occurring exactly twice (reference + opener), consistent with §2.10's counting invariants."
     }

@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4784" HEIGHT="7024" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4784" HEIGHT="7024">
@@ -185,29 +185,29 @@
             </Shape>
             <String CONTENT="Тамъ нашелъ Айвана, сидитъ съ женой на берегу моря. Тамъ застрялъ на" HPOS="1219" VPOS="4266" WIDTH="2995" HEIGHT="97"/>
           </TextLine>
-          <TextLine ID="mz_1-406_l29" HPOS="1219" VPOS="4320" WIDTH="2991" HEIGHT="172" BASELINE="1219 4491 4210 4491">
-            <Shape>
-              <Polygon POINTS="1219 4320 4210 4320 4210 4492 1219 4492"/>
-            </Shape>
-            <String CONTENT="мели и остался китъ. «Ого, пришелъ ты?» — «Ы!» — «Стой, стой, чего" HPOS="1219" VPOS="4320" WIDTH="2991" HEIGHT="172"/>
-          </TextLine>
           <TextLine ID="mz_1-406_l30" HPOS="3015" VPOS="4418" WIDTH="106" HEIGHT="44" BASELINE="3015 4419 3121 4419">
             <Shape>
               <Polygon POINTS="3015 4418 3121 4418 3121 4462 3015 4462"/>
             </Shape>
             <String CONTENT="" HPOS="3015" VPOS="4418" WIDTH="106" HEIGHT="44"/>
           </TextLine>
-          <TextLine ID="mz_1-406_l31" HPOS="1217" VPOS="4477" WIDTH="2991" HEIGHT="138" BASELINE="1217 4614 4208 4614">
+          <TextLine ID="mz_1-406_l29" HPOS="1219" VPOS="4320" WIDTH="2991" HEIGHT="172" BASELINE="1219 4491 4210 4491">
             <Shape>
-              <Polygon POINTS="1217 4477 4208 4477 4208 4615 1217 4615"/>
+              <Polygon POINTS="1219 4320 4210 4320 4210 4492 1219 4492"/>
             </Shape>
-            <String CONTENT="тебѣ?» — «Дѣти меня послали.» — «Ну, ну, я самъ накладу! Сюда, сюда," HPOS="1217" VPOS="4477" WIDTH="2991" HEIGHT="138"/>
+            <String CONTENT="мели и остался китъ. «Ого, пришелъ ты?» — «Ы!» — «Стой, стой, чего" HPOS="1219" VPOS="4320" WIDTH="2991" HEIGHT="172"/>
           </TextLine>
           <TextLine ID="mz_1-406_l32" HPOS="1498" VPOS="4522" WIDTH="33" HEIGHT="25" BASELINE="1498 4546 1531 4546">
             <Shape>
               <Polygon POINTS="1498 4522 1531 4522 1531 4547 1498 4547"/>
             </Shape>
             <String CONTENT="" HPOS="1498" VPOS="4522" WIDTH="33" HEIGHT="25"/>
+          </TextLine>
+          <TextLine ID="mz_1-406_l31" HPOS="1217" VPOS="4477" WIDTH="2991" HEIGHT="138" BASELINE="1217 4614 4208 4614">
+            <Shape>
+              <Polygon POINTS="1217 4477 4208 4477 4208 4615 1217 4615"/>
+            </Shape>
+            <String CONTENT="тебѣ?» — «Дѣти меня послали.» — «Ну, ну, я самъ накладу! Сюда, сюда," HPOS="1217" VPOS="4477" WIDTH="2991" HEIGHT="138"/>
           </TextLine>
           <TextLine ID="mz_1-406_l33" HPOS="1225" VPOS="4641" WIDTH="2988" HEIGHT="101" BASELINE="1225 4741 4213 4741">
             <Shape>

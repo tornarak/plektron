@@ -1,13 +1,13 @@
 {
  "ref": "2-204",
  "proposal": "review/2-204/proposal.json",
- "saved_at": "2026-08-19T11:25:03-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
-  "0": {
+  "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
    "edited": false
   },
-  "1": {
+  "0": {
    "text": "474",
    "edited": false
   },
@@ -52,8 +52,9 @@
    "edited": false
   },
   "12": {
-   "text": "invisible to it. Some of the formulas include the employment. of the sexual",
-   "edited": false
+   "text": "invisible to it. Some of the formulas include the employment of the sexual",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'invisible to it. Some of the formulas include the employment. of the sexual'"
   },
   "13": {
    "text": "parts in a manner similar to that described in connection with shamanism.",

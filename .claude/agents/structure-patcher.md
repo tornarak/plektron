@@ -37,8 +37,9 @@ your characters reach the page. So `tei patch` refuses a draft when:
   does break inside a name, say so in your report.
 
 **When the text is wrong, the fix is upstream, and it is not yours.** A word the
-scan sets differently is a `gt/ocr/` correction; two columns whose lines the
-segmenter merged, so the entries interleave (`1-101`), need a column ruling first.
+scan sets differently is a `gt/ocr/` correction, and so is an order the scan does
+not read in: two columns whose lines the segmenter merged, so the entries
+interleave (`1-101`), need `ocr split` and `ocr move` first.
 Report what the scan shows, with the line, and leave that band unpatched.
 
 ## The loop, one page at a time

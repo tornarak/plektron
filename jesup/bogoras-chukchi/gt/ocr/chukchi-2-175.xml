@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -323,13 +323,6 @@
                         <String CONTENT="¹ See Bogoras, Chukchee Materials, p. 257."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-175_l44" HPOS="1580" VPOS="3049" WIDTH="472" HEIGHT="54" BASELINE="1582 3074 2052 3078" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="2044 3051 1582 3049 1582 3074 1580 3090 1664 3102 1666 3102 1809 3094 1825 3103 1827 3103 1829 3103 1831 3103 2050 3094 2052 3078 2050 3072 2044 3051"/>
-                        </Shape>
-                        <String CONTENT="⁴ Sarytcheff, Voyage, I, p. 30."/>
-                    </TextLine>
-
                     <TextLine ID="mz_2-175_l45" HPOS="487" VPOS="3055" WIDTH="394" HEIGHT="54" BASELINE="489 3080 881 3084" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="489 3076 489 3080 487 3094 685 3109 687 3109 689 3109 708 3100 726 3109 728 3109 730 3109 879 3098 881 3084 879 3058 501 3055 489 3076"/>
@@ -343,7 +336,14 @@
                         </Shape>
                         <String CONTENT="² Compare pp 326, 327."/>
                     </TextLine>
-</TextBlock></PrintSpace>
+<TextLine ID="mz_2-175_l44" HPOS="1580" VPOS="3049" WIDTH="472" HEIGHT="54" BASELINE="1582 3074 2052 3078" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="2044 3051 1582 3049 1582 3074 1580 3090 1664 3102 1666 3102 1809 3094 1825 3103 1827 3103 1829 3103 1831 3103 2050 3094 2052 3078 2050 3072 2044 3051"/>
+                        </Shape>
+                        <String CONTENT="⁴ Sarytcheff, Voyage, I, p. 30."/>
+                    </TextLine>
+
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

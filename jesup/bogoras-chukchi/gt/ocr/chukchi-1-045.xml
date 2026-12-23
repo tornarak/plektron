@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_6" TYPE="type" LABEL="default"/>
     </Tags>
@@ -190,18 +190,18 @@
                         <String CONTENT="December —22.80° “ Average for winter months,"/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-045_l24" HPOS="591" VPOS="1660" WIDTH="767" HEIGHT="59" BASELINE="594 1695 1358 1693" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="594 1695 594 1719 723 1717 726 1717 728 1717 728 1714 739 1706 758 1717 760 1717 762 1717 765 1717 767 1717 769 1717 784 1704 812 1717 814 1717 817 1717 819 1717 821 1717 836 1704 862 1717 864 1717 866 1717 869 1717 871 1717 886 1704 912 1717 914 1717 916 1717 918 1717 921 1717 936 1704 962 1717 964 1717 966 1717 968 1717 970 1717 988 1704 1012 1717 1014 1717 1016 1717 1018 1717 1020 1717 1038 1704 1061 1717 1063 1717 1066 1717 1068 1717 1070 1717 1087 1704 1113 1717 1115 1717 1118 1717 1120 1717 1122 1717 1139 1704 1209 1717 1211 1717 1356 1701 1358 1693 1352 1660 591 1660 594 1695"/>
-                        </Shape>
-                        <String CONTENT="January —25.06° “"/>
-                    </TextLine>
-
                     <TextLine ID="mz_1-045_l25" HPOS="1416" VPOS="1662" WIDTH="464" HEIGHT="57" BASELINE="1419 1693 1880 1695" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1419 1693 1416 1704 1462 1719 1464 1719 1466 1719 1555 1708 1585 1719 1588 1719 1590 1719 1668 1708 1845 1719 1847 1719 1850 1719 1878 1706 1880 1695 1878 1665 1419 1662 1419 1693"/>
                         </Shape>
                         <String CONTENT="—24.32° C. (—11.81° F.)."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_1-045_l24" HPOS="591" VPOS="1660" WIDTH="767" HEIGHT="59" BASELINE="594 1695 1358 1693" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="594 1695 594 1719 723 1717 726 1717 728 1717 728 1714 739 1706 758 1717 760 1717 762 1717 765 1717 767 1717 769 1717 784 1704 812 1717 814 1717 817 1717 819 1717 821 1717 836 1704 862 1717 864 1717 866 1717 869 1717 871 1717 886 1704 912 1717 914 1717 916 1717 918 1717 921 1717 936 1704 962 1717 964 1717 966 1717 968 1717 970 1717 988 1704 1012 1717 1014 1717 1016 1717 1018 1717 1020 1717 1038 1704 1061 1717 1063 1717 1066 1717 1068 1717 1070 1717 1087 1704 1113 1717 1115 1717 1118 1717 1120 1717 1122 1717 1139 1704 1209 1717 1211 1717 1356 1701 1358 1693 1352 1660 591 1660 594 1695"/>
+                        </Shape>
+                        <String CONTENT="January —25.06° “"/>
                     </TextLine>
 
                     <TextLine ID="mz_1-045_l26" HPOS="585" VPOS="1706" WIDTH="760" HEIGHT="56" BASELINE="587 1738 1137 1742 1345 1734" TAGREFS="TYPE_6">
@@ -218,18 +218,18 @@
                         <String CONTENT="March —21.65° “ Average for spring months,"/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-045_l28" HPOS="589" VPOS="1814" WIDTH="773" HEIGHT="48" BASELINE="591 1842 1362 1840" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="591 1842 591 1855 680 1862 682 1862 685 1862 687 1862 702 1849 717 1862 719 1862 721 1862 723 1862 726 1862 749 1849 767 1862 769 1862 771 1862 773 1862 775 1862 799 1849 817 1862 819 1862 821 1862 823 1862 825 1862 851 1849 869 1862 871 1862 873 1862 875 1862 877 1862 901 1849 918 1862 921 1862 923 1862 925 1862 927 1862 951 1849 970 1862 973 1862 975 1862 977 1862 979 1862 981 1862 1001 1849 1020 1862 1022 1862 1025 1862 1027 1862 1029 1862 1031 1862 1050 1849 1070 1862 1072 1862 1074 1862 1076 1862 1079 1862 1081 1862 1102 1849 1122 1862 1124 1862 1126 1862 1128 1862 1131 1862 1159 1849 1300 1862 1302 1862 1304 1862 1306 1862 1306 1859 1319 1849 1360 1849 1362 1840 1356 1814 589 1814 591 1842"/>
-                        </Shape>
-                        <String CONTENT="April —18.93° “"/>
-                    </TextLine>
-
                     <TextLine ID="mz_1-045_l29" HPOS="1419" VPOS="1801" WIDTH="433" HEIGHT="71" BASELINE="1421 1840 1852 1844" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1421 1840 1419 1853 1477 1868 1479 1868 1616 1855 1631 1868 1631 1870 1633 1870 1635 1870 1637 1872 1731 1872 1731 1870 1733 1870 1735 1870 1756 1857 1821 1870 1824 1870 1826 1870 1828 1870 1850 1855 1852 1844 1852 1814 1828 1801 1826 1801 1824 1801 1421 1807 1421 1840"/>
                         </Shape>
                         <String CONTENT="—15.79° C. (+3.58° F.)."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_1-045_l28" HPOS="589" VPOS="1814" WIDTH="773" HEIGHT="48" BASELINE="591 1842 1362 1840" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="591 1842 591 1855 680 1862 682 1862 685 1862 687 1862 702 1849 717 1862 719 1862 721 1862 723 1862 726 1862 749 1849 767 1862 769 1862 771 1862 773 1862 775 1862 799 1849 817 1862 819 1862 821 1862 823 1862 825 1862 851 1849 869 1862 871 1862 873 1862 875 1862 877 1862 901 1849 918 1862 921 1862 923 1862 925 1862 927 1862 951 1849 970 1862 973 1862 975 1862 977 1862 979 1862 981 1862 1001 1849 1020 1862 1022 1862 1025 1862 1027 1862 1029 1862 1031 1862 1050 1849 1070 1862 1072 1862 1074 1862 1076 1862 1079 1862 1081 1862 1102 1849 1122 1862 1124 1862 1126 1862 1128 1862 1131 1862 1159 1849 1300 1862 1302 1862 1304 1862 1306 1862 1306 1859 1319 1849 1360 1849 1362 1840 1356 1814 589 1814 591 1842"/>
+                        </Shape>
+                        <String CONTENT="April —18.93° “"/>
                     </TextLine>
 
                     <TextLine ID="mz_1-045_l30" HPOS="598" VPOS="1853" WIDTH="710" HEIGHT="54" BASELINE="600 1885 1308 1883" TAGREFS="TYPE_6">

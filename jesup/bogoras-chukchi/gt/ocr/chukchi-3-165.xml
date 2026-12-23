@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -323,6 +323,12 @@
                         </Shape>
                         <String CONTENT="the Kolyma is again a separate district, and the Indighirka is subordinate to"/>
                     </TextLine>
+<TextLine ID="mz_3-165_l45" HPOS="444" VPOS="3051" WIDTH="643" HEIGHT="52" BASELINE="446 3076 1087 3080" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="446 3076 444 3092 483 3103 485 3103 487 3103 1085 3096 1087 3080 1085 3055 446 3051 446 3076"/>
+                        </Shape>
+                        <String CONTENT="¹ Papers selected from calendars, 1784."/>
+                    </TextLine>
 <TextLine ID="mz_3-165_l44" HPOS="1235" VPOS="3049" WIDTH="552" HEIGHT="45" BASELINE="1237 3074 1787 3078" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1237 3074 1235 3090 1783 3094 1787 3078 1785 3053 1237 3049 1237 3074"/>
@@ -330,13 +336,7 @@
                         <String CONTENT="² North Archive, Part 18, p. 164."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-165_l45" HPOS="444" VPOS="3051" WIDTH="643" HEIGHT="52" BASELINE="446 3076 1087 3080" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="446 3076 444 3092 483 3103 485 3103 487 3103 1085 3096 1087 3080 1085 3055 446 3051 446 3076"/>
-                        </Shape>
-                        <String CONTENT="¹ Papers selected from calendars, 1784."/>
-                    </TextLine>
-</TextBlock></PrintSpace>
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

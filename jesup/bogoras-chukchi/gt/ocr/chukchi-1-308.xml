@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_4" TYPE="type" LABEL="default"/>
     </Tags>
@@ -326,6 +326,12 @@
                         </Shape>
                         <String CONTENT="dress² has a left-hand glove attached to it."/>
                     </TextLine>
+<TextLine ID="mz_1-308_l45" HPOS="678" VPOS="3189" WIDTH="325" HEIGHT="45" BASELINE="678 3215 1003 3215" TAGREFS="TYPE_4">
+                        <Shape>
+                            <Polygon POINTS="678 3215 678 3234 1003 3234 1003 3215 1003 3189 678 3189 678 3215"/>
+                        </Shape>
+                        <String CONTENT="¹ See Chapter XV."/>
+                    </TextLine>
 <TextLine ID="mz_1-308_l44" HPOS="1295" VPOS="3184" WIDTH="778" HEIGHT="54" BASELINE="1297 3213 2073 3221" TAGREFS="TYPE_4">
                         <Shape>
                             <Polygon POINTS="1297 3213 1295 3230 2068 3238 2073 3221 2073 3193 1297 3184 1297 3213"/>
@@ -333,13 +339,7 @@
                         <String CONTENT="² Bogoras, Chukchee Materials, Plate II, Fig. 3."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-308_l45" HPOS="678" VPOS="3189" WIDTH="325" HEIGHT="45" BASELINE="678 3215 1003 3215" TAGREFS="TYPE_4">
-                        <Shape>
-                            <Polygon POINTS="678 3215 678 3234 1003 3234 1003 3215 1003 3189 678 3189 678 3215"/>
-                        </Shape>
-                        <String CONTENT="¹ See Chapter XV."/>
-                    </TextLine>
-</TextBlock></PrintSpace>
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

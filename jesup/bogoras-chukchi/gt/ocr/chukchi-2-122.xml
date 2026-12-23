@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-                <TextBlock ID="text_2-122" HPOS="330" VPOS="471" WIDTH="1777" HEIGHT="2650"><TextLine ID="mz_2-122_l1" HPOS="908" VPOS="471" WIDTH="619" HEIGHT="67" BASELINE="910 509 1527 505" TAGREFS="TYPE_5">
+                <TextBlock ID="text_2-122" HPOS="330" VPOS="471" WIDTH="1777" HEIGHT="2650"><TextLine ID="mz_2-122_l2" HPOS="334" VPOS="471" WIDTH="108" HEIGHT="63" BASELINE="334 518 442 513" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="428 471 409 471 389 471 370 471 350 471 340 479 334 518 334 534 442 530 442 513 438 473 428 471"/>
+                        </Shape>
+                        <String CONTENT="394"/>
+                    </TextLine>
+<TextLine ID="mz_2-122_l1" HPOS="908" VPOS="471" WIDTH="619" HEIGHT="67" BASELINE="910 509 1527 505" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1515 471 1496 471 1476 471 1457 471 1437 471 1417 471 1398 471 1378 471 1359 471 1339 471 1320 471 1300 471 1280 471 1261 471 1241 471 1222 471 1202 471 1182 471 1163 471 1143 471 1124 471 1104 471 1085 471 1065 471 1045 471 1026 471 1006 471 987 471 967 471 947 471 928 471 908 471 910 509 910 534 1523 538 1527 505 1523 485 1515 471"/>
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-122_l2" HPOS="334" VPOS="471" WIDTH="108" HEIGHT="63" BASELINE="334 518 442 513" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="428 471 409 471 389 471 370 471 350 471 340 479 334 518 334 534 442 530 442 513 438 473 428 471"/>
-                        </Shape>
-                        <String CONTENT="394"/>
-                    </TextLine>
-<TextLine ID="mz_2-122_l3" HPOS="330" VPOS="560" WIDTH="1769" HEIGHT="86" BASELINE="332 618 2099 611" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_2-122_l3" HPOS="330" VPOS="560" WIDTH="1769" HEIGHT="86" BASELINE="332 618 2099 611" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="2093 569 2074 569 2054 569 2034 569 2019 567 1856 573 1837 564 1819 564 1776 573 1750 560 1743 560 1652 575 1519 565 1517 565 1515 565 1472 575 1396 562 1394 562 1392 562 1361 577 1286 577 1237 562 1235 562 1233 562 1231 562 1200 579 1030 579 1000 564 998 564 936 564 934 564 932 564 906 577 879 564 879 565 859 565 840 565 820 565 801 565 797 565 787 573 750 565 748 565 746 565 744 565 724 579 691 565 689 565 687 565 515 577 403 565 401 565 330 581 332 618 334 644 377 634 472 634 499 646 501 646 503 646 505 646 544 634 575 646 577 646 579 646 581 646 616 632 900 632 1153 644 1155 644 1265 632 1355 642 1357 642 1995 640 2097 626 2099 611 2093 569 2093 569"/>
                         </Shape>

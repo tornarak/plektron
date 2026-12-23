@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4768" HEIGHT="6976" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4768" HEIGHT="6976">
@@ -245,17 +245,17 @@
             </Shape>
             <String CONTENT="1) Шатеръ главнаго человѣка на стойбищѣ ставится впереди другихъ." HPOS="784" VPOS="5505" WIDTH="2472" HEIGHT="92"/>
           </TextLine>
-          <TextLine ID="mz_1-269_l39" HPOS="778" VPOS="5586" WIDTH="942" HEIGHT="119" BASELINE="778 5702 1720 5702">
-            <Shape>
-              <Polygon POINTS="778 5586 1720 5586 1720 5705 778 5705"/>
-            </Shape>
-            <String CONTENT="2) Рэ́ӄу lѵ́мӈа — отлично!" HPOS="778" VPOS="5586" WIDTH="942" HEIGHT="119"/>
-          </TextLine>
           <TextLine ID="mz_1-269_l40" HPOS="1378" VPOS="5633" WIDTH="31" HEIGHT="24" BASELINE="1378 5656 1409 5656">
             <Shape>
               <Polygon POINTS="1378 5633 1409 5633 1409 5657 1378 5657"/>
             </Shape>
             <String CONTENT="" HPOS="1378" VPOS="5633" WIDTH="31" HEIGHT="24"/>
+          </TextLine>
+          <TextLine ID="mz_1-269_l39" HPOS="778" VPOS="5586" WIDTH="942" HEIGHT="119" BASELINE="778 5702 1720 5702">
+            <Shape>
+              <Polygon POINTS="778 5586 1720 5586 1720 5705 778 5705"/>
+            </Shape>
+            <String CONTENT="2) Рэ́ӄу lѵ́мӈа — отлично!" HPOS="778" VPOS="5586" WIDTH="942" HEIGHT="119"/>
           </TextLine>
           <TextLine ID="mz_1-269_l41" HPOS="781" VPOS="5692" WIDTH="2201" HEIGHT="123" BASELINE="781 5814 2982 5814">
             <Shape>

@@ -1,7 +1,7 @@
 {
  "ref": "2-111",
  "proposal": "review/2-111/proposal.json",
- "saved_at": "2026-08-18T04:06:27-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -68,8 +68,9 @@
    "edited": false
   },
   "16": {
-   "text": "The dancers are formed into two-sets, placed on opposite sides of the",
-   "edited": false
+   "text": "The dancers are formed into two sets, placed on opposite sides of the",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'The dancers are formed into two-sets, placed on opposite sides of the'"
   },
   "17": {
    "text": "hearth. One set stand on the outer side of the hearth, with their backs",

@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4800" HEIGHT="6976" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4800" HEIGHT="6976">
@@ -101,17 +101,17 @@
             </Shape>
             <String CONTENT="«Развѣ ты безсильна», говоритъ Аӈӄа́lө, «сколько убила, еще можешь" HPOS="1210" VPOS="2126" WIDTH="2978" HEIGHT="104"/>
           </TextLine>
-          <TextLine ID="mz_1-298_l15" HPOS="1209" VPOS="2245" WIDTH="2984" HEIGHT="107" BASELINE="1209 2352 4193 2352">
-            <Shape>
-              <Polygon POINTS="1209 2245 4193 2245 4193 2352 1209 2352"/>
-            </Shape>
-            <String CONTENT="одного убить!» — «Не говори напраснаго! Приближается, подходитъ!»" HPOS="1209" VPOS="2245" WIDTH="2984" HEIGHT="107"/>
-          </TextLine>
           <TextLine ID="mz_1-298_l16" HPOS="1924" VPOS="2302" WIDTH="27" HEIGHT="22" BASELINE="1924 2323 1951 2323">
             <Shape>
               <Polygon POINTS="1924 2302 1951 2302 1951 2324 1924 2324"/>
             </Shape>
             <String CONTENT="" HPOS="1924" VPOS="2302" WIDTH="27" HEIGHT="22"/>
+          </TextLine>
+          <TextLine ID="mz_1-298_l15" HPOS="1209" VPOS="2245" WIDTH="2984" HEIGHT="107" BASELINE="1209 2352 4193 2352">
+            <Shape>
+              <Polygon POINTS="1209 2245 4193 2245 4193 2352 1209 2352"/>
+            </Shape>
+            <String CONTENT="одного убить!» — «Не говори напраснаго! Приближается, подходитъ!»" HPOS="1209" VPOS="2245" WIDTH="2984" HEIGHT="107"/>
           </TextLine>
           <TextLine ID="mz_1-298_l17" HPOS="1208" VPOS="2312" WIDTH="2852" HEIGHT="142" BASELINE="1208 2453 4060 2453">
             <Shape>
@@ -131,17 +131,17 @@
             </Shape>
             <String CONTENT="«Какой дорогой?» — «Между озеръ.» — «А олень гдѣ?» — «Тамъ стоитъ.» —" HPOS="1211" VPOS="2458" WIDTH="2986" HEIGHT="144"/>
           </TextLine>
-          <TextLine ID="mz_1-298_l20" HPOS="1209" VPOS="2584" WIDTH="2985" HEIGHT="141" BASELINE="1209 2717 4194 2717">
-            <Shape>
-              <Polygon POINTS="1209 2584 4194 2584 4194 2725 1209 2725"/>
-            </Shape>
-            <String CONTENT="«Что онъ спитъ, что-ли?» — «Нѣтъ, не спитъ.» — «Что-же онъ сдѣ-" HPOS="1209" VPOS="2584" WIDTH="2985" HEIGHT="141"/>
-          </TextLine>
           <TextLine ID="mz_1-298_l21" HPOS="3289" VPOS="2662" WIDTH="113" HEIGHT="44" BASELINE="3289 2705 3402 2705">
             <Shape>
               <Polygon POINTS="3289 2662 3402 2662 3402 2706 3289 2706"/>
             </Shape>
             <String CONTENT="" HPOS="3289" VPOS="2662" WIDTH="113" HEIGHT="44"/>
+          </TextLine>
+          <TextLine ID="mz_1-298_l20" HPOS="1209" VPOS="2584" WIDTH="2985" HEIGHT="141" BASELINE="1209 2717 4194 2717">
+            <Shape>
+              <Polygon POINTS="1209 2584 4194 2584 4194 2725 1209 2725"/>
+            </Shape>
+            <String CONTENT="«Что онъ спитъ, что-ли?» — «Нѣтъ, не спитъ.» — «Что-же онъ сдѣ-" HPOS="1209" VPOS="2584" WIDTH="2985" HEIGHT="141"/>
           </TextLine>
           <TextLine ID="mz_1-298_l22" HPOS="1205" VPOS="2721" WIDTH="2990" HEIGHT="135" BASELINE="1205 2856 4195 2856">
             <Shape>

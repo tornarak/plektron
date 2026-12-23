@@ -1,9 +1,9 @@
 {
   "lines": {
-    "0": {
+    "1": {
       "text": "BOGORAS, THE CHUKCHEE."
     },
-    "1": {
+    "0": {
       "text": "284"
     },
     "2": {
@@ -149,13 +149,13 @@
     "42": {
       "text": "conception."
     },
-    "43": {
+    "44": {
       "text": "² Bogoras, Chukchee Materials, p. 219.",
       "resolved": "² = U+00B2 superscript footnote-opener digit",
       "note": "Machine draft keyed a plain ASCII '2'; print sets the superscript opener per keying_spec.md §2.10 (marker at reference and opener alike).",
       "class": "print"
     },
-    "44": {
+    "43": {
       "text": "¹ Compare p. 286.",
       "resolved": "¹ = U+00B9 superscript footnote-opener digit",
       "note": "Machine draft keyed a plain ASCII '1'; print sets the superscript opener per keying_spec.md §2.10.",

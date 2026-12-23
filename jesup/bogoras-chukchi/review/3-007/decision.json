@@ -1,7 +1,7 @@
 {
  "ref": "3-007",
  "proposal": "review/3-007/proposal.json",
- "saved_at": "2026-08-20T10:37:09-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -64,8 +64,9 @@
    "edited": false
   },
   "15": {
-   "text": "The Chukchee vaˊrat may perhaps be called an embryo of a clan; it is,",
-   "edited": false
+   "text": "The Chukchee vaˊrat may perhaps be called an embryo of a clan; it is",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'The Chukchee vaˊrat may perhaps be called an embryo of a clan; it is,'"
   },
   "16": {
    "text": "unstable, however, and the number of families that “are together” changes",

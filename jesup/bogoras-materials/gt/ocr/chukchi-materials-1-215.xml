@@ -12,7 +12,7 @@
         <softwareName>harness</softwareName>
       </processingSoftware>
     </Processing>
-  </Description>
+  <Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
   <Layout>
     <Page WIDTH="4752" HEIGHT="6944" PHYSICAL_IMG_NR="0" ID="page_0">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4752" HEIGHT="6944">
@@ -23,7 +23,7 @@
             </Shape>
             <String CONTENT="II,49. МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА. 159" HPOS="598" VPOS="540" WIDTH="3002" HEIGHT="119"/>
           </TextLine>
-          <TextLine ID="mz_1-215_l2" HPOS="1015" VPOS="852" WIDTH="1210" HEIGHT="98" BASELINE="1015 949 2225 949">
+          <TextLine ID="corr_1-215-767" HPOS="602" VPOS="767" WIDTH="334" HEIGHT="82" BASELINE="602 849 936 849"><Shape><Polygon POINTS="602 767 936 767 936 849 602 849"/></Shape><String HPOS="602" VPOS="767" WIDTH="334" HEIGHT="82" CONTENT="хребетъ."/></TextLine><TextLine ID="corr_1-215-747" HPOS="993" VPOS="747" WIDTH="2647" HEIGHT="109" BASELINE="993 856 3640 856"><Shape><Polygon POINTS="993 747 3640 747 3640 856 993 856"/></Shape><String HPOS="993" VPOS="747" WIDTH="2647" HEIGHT="109" CONTENT="Изъ четырехъ камешковъ — четыре человѣка, тоже стоятъ."/></TextLine><TextLine ID="mz_1-215_l2" HPOS="1015" VPOS="852" WIDTH="1210" HEIGHT="98" BASELINE="1015 949 2225 949">
             <Shape>
               <Polygon POINTS="1015 852 2225 852 2225 950 1015 950"/>
             </Shape>
@@ -95,7 +95,7 @@
             </Shape>
             <String CONTENT="сторону: «Негодная! Зачѣмъ пугаешься? Зачѣмъ не приносишь вѣстей?" HPOS="614" VPOS="2087" WIDTH="2993" HEIGHT="116"/>
           </TextLine>
-          <TextLine ID="mz_1-215_l14" HPOS="619" VPOS="2251" WIDTH="2986" HEIGHT="100" BASELINE="619 2350 3605 2350">
+          <TextLine ID="corr_1-215-2121" HPOS="606" VPOS="2121" WIDTH="3023" HEIGHT="120" BASELINE="606 2241 3629 2241"><Shape><Polygon POINTS="606 2121 3629 2121 3629 2241 606 2241"/></Shape><String HPOS="606" VPOS="2121" WIDTH="3023" HEIGHT="120" CONTENT=""/></TextLine><TextLine ID="mz_1-215_l14" HPOS="619" VPOS="2251" WIDTH="2986" HEIGHT="100" BASELINE="619 2350 3605 2350">
             <Shape>
               <Polygon POINTS="619 2251 3605 2251 3605 2351 619 2351"/>
             </Shape>

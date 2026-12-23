@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2781" HEIGHT="3866">
-                <TextBlock ID="text_1-296" HPOS="628" VPOS="608" WIDTH="1778" HEIGHT="2630"><TextLine ID="mz_1-296_l1" HPOS="1211" VPOS="608" WIDTH="619" HEIGHT="54" BASELINE="1213 638 1830 645" TAGREFS="TYPE_5">
+                <TextBlock ID="text_1-296" HPOS="628" VPOS="608" WIDTH="1778" HEIGHT="2630"><TextLine ID="mz_1-296_l2" HPOS="641" VPOS="617" WIDTH="98" HEIGHT="58" BASELINE="643 651 739 647" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="643 651 643 664 687 675 689 675 691 675 739 660 739 647 732 617 641 619 643 651"/>
+                        </Shape>
+                        <String CONTENT="232"/>
+                    </TextLine>
+<TextLine ID="mz_1-296_l1" HPOS="1211" VPOS="608" WIDTH="619" HEIGHT="54" BASELINE="1213 638 1830 645" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="1819 612 1806 608 1620 608 1603 608 1581 608 1559 608 1538 608 1516 608 1494 608 1473 608 1451 608 1429 608 1408 608 1386 608 1365 608 1343 608 1321 608 1300 608 1278 608 1256 608 1235 608 1213 617 1213 638 1211 656 1826 662 1830 645 1828 640 1819 612"/>
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-296_l2" HPOS="641" VPOS="617" WIDTH="98" HEIGHT="58" BASELINE="643 651 739 647" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="643 651 643 664 687 675 689 675 691 675 739 660 739 647 732 617 641 619 643 651"/>
-                        </Shape>
-                        <String CONTENT="232"/>
-                    </TextLine>
-<TextLine ID="mz_1-296_l3" HPOS="630" VPOS="708" WIDTH="1774" HEIGHT="73" BASELINE="633 753 2404 757" TAGREFS="TYPE_5">
+                    <TextLine ID="mz_1-296_l3" HPOS="630" VPOS="708" WIDTH="1774" HEIGHT="73" BASELINE="633 753 2404 757" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="2385 727 2363 727 2341 725 2320 725 2298 723 2276 723 2255 721 2233 721 2211 721 2190 718 2168 718 2146 716 2140 716 2036 721 2019 712 2016 712 1999 712 1969 721 1518 708 1516 708 1514 708 1484 718 1421 708 1419 708 1416 708 1371 718 1289 708 1287 708 1284 708 1237 721 1100 721 1085 708 1083 708 1081 708 1079 708 1076 708 1038 718 1001 708 999 708 996 708 994 708 964 718 942 708 940 708 938 708 936 708 934 708 916 718 827 708 825 708 823 708 799 718 633 716 633 753 630 766 925 779 927 779 1490 770 1601 781 1603 781 2402 770 2404 757 2404 727 2385 727"/>
                         </Shape>

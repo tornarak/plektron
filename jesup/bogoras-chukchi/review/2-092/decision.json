@@ -1,13 +1,13 @@
 {
  "ref": "2-092",
  "proposal": "review/2-092/proposal.json",
- "saved_at": "2026-08-18T02:37:23-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
-  "0": {
+  "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
    "edited": false
   },
-  "1": {
+  "0": {
    "text": "364",
    "edited": false
   },
@@ -128,8 +128,9 @@
    "edited": false
   },
   "31": {
-   "text": "is sufficient for an image of a “guardian.” The mouth is considered the chiet",
-   "edited": false
+   "text": "is sufficient for an image of a “guardian.” The mouth is considered the chief",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read 'is sufficient for an image of a “guardian.” The mouth is considered the chiet'"
   },
   "32": {
    "text": "feature of the image, because it is needed for swallowing the sacrifice. Not",

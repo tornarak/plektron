@@ -65,15 +65,17 @@ def test_the_text_cut_must_occur_once_and_not_at_the_start(tmp_path, before):
 def test_a_committed_split_keeps_the_left_identity_and_adds_the_right(tmp_path):
     p = _page(tmp_path)
     split_line(REF, 1, 1380, "9. Č", tmp_path, commit=True)
-    recs = {r["line_id"]: r for r in page_lines(p, tmp_path, ref=REF)}
-    assert recs["l1"]["index"] == 1 and recs["l1"]["width"] == 1380 - 585
-    assert recs["l1"]["text"].endswith("black”).")
-    right = [r for r in recs.values() if r["src"] == "corr"]
-    assert [r["text"][:3] for r in right] == ["9. "]
-    assert right[0]["hpos"] == 1380
+    recs = page_lines(p, tmp_path, ref=REF)
+    assert [r["line_id"] for r in recs] == ["l0", "l1", "corr_1-100-2511-1380"]
+    left, right = recs[1], recs[2]
+    assert left["index"] == 1 and left["width"] == 1380 - 585
+    assert left["text"].endswith("black”).")
+    assert right["index"] == 2 and right["text"][:3] == "9. "
+    assert right["hpos"] == 1380 and load_lines(REF, tmp_path) == []
     dec = json.loads((tmp_path / "review" / REF / "decision.json").read_text())
     assert dec["lines"]["1"]["text"].endswith("black”).")
     assert "split at x 1380" in dec["lines"]["1"]["note"]
+    assert dec["lines"]["2"]["text"] == right["text"]
 
 
 def test_nothing_is_retyped(tmp_path):

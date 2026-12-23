@@ -390,12 +390,3 @@ def test_a_dead_row_is_listed_and_only_a_dead_override_gates(tmp_path):
     got = _dead(tmp_path)
     assert got[("override", nfd("chukchi-1-021 l1_9 Uweˊlen"))] == "error"
     assert got["ok"] is False
-
-
-def test_a_column_band_holding_one_column_is_dead(tmp_path):
-    import json
-    stores(tmp_path, "1-021", BLOCKS)
-    (tmp_path / "gt" / "zones" / "_columns.json").write_text(json.dumps(
-        {"1-021": [{"y0": 0, "y1": 5000, "split": 99999, "note": "two lists"}]}),
-        encoding="utf-8")
-    assert _dead(tmp_path) == {("columns", "1-021 y0-5000"): "error", "ok": False}

@@ -1,13 +1,13 @@
 {
  "ref": "3-092",
  "proposal": "review/3-092/proposal.json",
- "saved_at": "2026-08-21T05:13:59-0400",
+ "saved_at": "2026-12-23T13:47:15-0500",
  "lines": {
-  "0": {
+  "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
    "edited": false
   },
-  "1": {
+  "0": {
    "text": "626",
    "edited": false
   },
@@ -112,8 +112,9 @@
    "edited": false
   },
   "27": {
-   "text": "“Two years ago I was in the camp of G̣inuˊqäi. His older brother, Tatk-Omruˊwg̣ê, carne",
-   "edited": false
+   "text": "“Two years ago I was in the camp of G̣inuˊqäi. His older brother, Tatk-Omruˊwg̣ê, came",
+   "edited": true,
+   "note": "gt/ocr/ corrected since; the decision read '“Two years ago I was in the camp of G̣inuˊqäi. His older brother, Tatk-Omruˊwg̣ê, carne'"
   },
   "28": {
    "text": "from Umekeˊt-wuiˊwun (‘Gathering Town,’ the name the Chukchee give to Nishne-Kolymsk, because",

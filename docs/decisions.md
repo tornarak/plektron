@@ -1717,8 +1717,8 @@ Each question turned out to have a key outside the page:
 - a markerless note, its first line's `@ID` (`rulings/notes.md`);
 - the seam's ink witness, a measurement (`data/opens.json`);
 - an unnumbered figure, its zones (`edition/figure_numbers.json`);
-- a two-column list's reading order, a band (`gt/zones/_columns.json`);
-- a braced line's place in the order, the line (`gt/zones/_order.json`);
+- a checked page's reading order, the page itself: its lines stand in `gt/ocr/`
+  in the order they are read (below, "A checked page's order is its file's");
 - what a `MainZone-Other` band is, its two end lines (`rulings/blocks.md`).
 
 **The stores have a directory of their own**, `rulings/` in the text and in the
@@ -1788,3 +1788,48 @@ scoped to the wrong plate, and an English OCR slip. A whole-page reader would
 have caught such things in passing. They become targeted worklists, not a
 reason to read 717 pages. That is a real loss for any defect no worklist
 anticipates.
+
+## A checked page's order is its file's
+
+**The order of a `gt/ocr/` page's lines is a fact about the page, like its text,
+and it is stored where the text is** (2026-12-23). `page_lines` used to derive every
+page's order on every read: row banding by geometry, then two ruling stores laid over
+it for what banding gets wrong. `gt/zones/_columns.json` read a span down two lists
+instead of across them (`1-100`'s colours, `1-359`'s gazetteer, `2-244`'s men's
+names). `gt/zones/_order.json` set one line before or after another, for the brace:
+a value centred against three braced alternatives is level with the middle one, so
+banding reads it between them. Each was a join the generator had to make, over a
+fact a human had already checked. Neither is needed once the page holds its own
+order. Banding still orders an `mz/` page, which is the machine's guess.
+`tools/order_ocr.py` wrote the order that was derived then into every page
+already in `gt/ocr/`, under the code that still derived it. The regenerated TEI
+was unchanged, except for its input digest and six comments that name a line by
+its index.
+
+**Why it was a join at all: `index` was identity.** A line's place in the file
+keys every `decision.json` and `proposal.json` line and every `covered_by`. Moving
+a line in the file renumbered the review of every line after it. So order was kept
+out of the file, and a ruling about it went elsewhere. That only moved the problem.
+`3c37c94e` took `2-068`'s two captions out of `gt/ocr/` for `gt/fig/`, and the
+page's review files went on naming lines by their old places. From line 37 on,
+each pointed at the line two after it, for seven weeks. Nothing noticed: `restore`
+refused the page, and the review editor would have shown the wrong text against
+each line. The cure was the rule this kept out of reach: **an act that moves a line
+moves its keys, in the same act, joined by `@ID`** (`line_order.rekey`). `restore`,
+`ocr split` and `ocr move` all do it.
+
+**One numbering per page, whichever store is read.** `ocr review` and `ocr diff`
+read `mz/` by default, even on a checked page, because it is the independent
+witness. They join it to the review files by index. So an `mz/` read of a page
+with ground truth takes the checked page's indices by `@ID` (`lines.renumber`).
+`mz/` cannot hold the numbering itself: it is derived and untracked.
+
+**What the migration found.** 23 decisions differed by a mark or two from the line
+they name. Two later commits had corrected `gt/ocr/` and left `decision.json` as it
+was: `cdc3af7b` (the chapter read's 22) and `d7aa647a` (`3-129`, where the decision
+carried line 13's dot on line 0). The join was right and the decisions were stale,
+so a revision `restore` would have put the old readings back, and reported
+success. They were synced to `gt/ocr/`, each keeping its old reading in its note
+(`ocr drift --commit`). Since a fault with no symptom needs something that looks,
+`test_decision_drift.py` now holds every decision in both texts to its line, on
+every suite run.

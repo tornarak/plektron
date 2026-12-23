@@ -103,13 +103,13 @@
     "28": {
       "text": "Pacific Ocean."
     },
-    "29": {
+    "30": {
       "text": "³ Nordenskiöld, Vol. II, p. 103.",
       "note": "Footnote opener ³ U+00B3. Machine draft badly garbled this line ('Nordenaitalda, Vol. Il, p. 108.'); raster confirms 'Nordenskiöld, Vol. II, p. 103.'",
       "class": "print",
       "resolved": "Nordenskiöld = o+U+0308 (ö), ordinary Scandinavian proper name, not inventory notation; ³ = U+00B3 footnote marker"
     },
-    "30": {
+    "29": {
       "text": "² Compare Nelson, Plate LXX, Fig. 12, p. 184.",
       "note": "Footnote opener ² U+00B2.",
       "class": "print"

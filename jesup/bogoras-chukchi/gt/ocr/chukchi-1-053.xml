@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -36,7 +36,7 @@
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
-<TextLine ID="mz_1-053_l2" HPOS="338" VPOS="705" WIDTH="1769" HEIGHT="50" BASELINE="340 738 2107 742" TAGREFS="TYPE_5">
+<TextLine ID="corr_1-053-620" HPOS="2036" VPOS="605" WIDTH="75" HEIGHT="69" BASELINE="2036 674 2111 674"><Shape><Polygon POINTS="2036 605 2111 605 2111 674 2036 674"/></Shape><String HPOS="2036" VPOS="605" WIDTH="75" HEIGHT="69" CONTENT="31"/></TextLine><TextLine ID="mz_1-053_l2" HPOS="338" VPOS="705" WIDTH="1769" HEIGHT="50" BASELINE="340 738 2107 742" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="340 738 338 751 2103 755 2107 742 2105 710 340 705 340 738"/>
                         </Shape>

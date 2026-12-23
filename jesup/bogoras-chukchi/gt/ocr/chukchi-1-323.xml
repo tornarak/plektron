@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_4" TYPE="type" LABEL="default"/>
     </Tags>
@@ -36,7 +36,7 @@
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
-<TextLine ID="mz_1-323_l2" HPOS="418" VPOS="692" WIDTH="1765" HEIGHT="81" BASELINE="418 749 2183 742" TAGREFS="TYPE_4">
+<TextLine ID="corr_1-323-628" HPOS="2088" VPOS="613" WIDTH="93" HEIGHT="51" BASELINE="2088 664 2181 664"><Shape><Polygon POINTS="2088 613 2181 613 2181 664 2088 664"/></Shape><String HPOS="2088" VPOS="613" WIDTH="93" HEIGHT="51" CONTENT="251"/></TextLine><TextLine ID="mz_1-323_l2" HPOS="418" VPOS="692" WIDTH="1765" HEIGHT="81" BASELINE="418 749 2183 742" TAGREFS="TYPE_4">
                         <Shape>
                             <Polygon POINTS="2177 701 1670 692 1668 692 611 703 611 705 602 705 561 705 546 708 524 708 503 708 481 710 459 710 438 710 420 729 418 749 418 773 2181 773 2183 742 2179 714 2177 701"/>
                         </Shape>

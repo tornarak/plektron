@@ -23,7 +23,7 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_5" TYPE="type" LABEL="default"/>
     </Tags>
@@ -207,20 +207,20 @@
                         <String CONTENT="⁴ Boas, Baffin-Land Eskimo, p. 52, Fig. 76."/>
                     </TextLine>
 
-                    <TextLine ID="mz_2-071_l27" HPOS="1224" VPOS="3070" WIDTH="669" HEIGHT="57" BASELINE="1226 3096 1893 3102" TAGREFS="TYPE_5">
-                        <Shape>
-                            <Polygon POINTS="1226 3096 1224 3111 1265 3123 1267 3123 1269 3123 1664 3117 1696 3127 1698 3127 1700 3127 1891 3117 1893 3102 1891 3076 1226 3070 1226 3096"/>
-                        </Shape>
-                        <String CONTENT="⁶ Compare Nelson, p. 448, Figs. 162-164."/>
-                    </TextLine>
-
                     <TextLine ID="mz_2-071_l28" HPOS="522" VPOS="3072" WIDTH="521" HEIGHT="47" BASELINE="524 3098 1043 3103" TAGREFS="TYPE_5">
                         <Shape>
                             <Polygon POINTS="524 3098 522 3113 1039 3119 1043 3103 1041 3078 524 3072 524 3098"/>
                         </Shape>
                         <String CONTENT="⁵ Compare also p. 176, Fig. 98."/>
                     </TextLine>
-</TextBlock></PrintSpace>
+<TextLine ID="mz_2-071_l27" HPOS="1224" VPOS="3070" WIDTH="669" HEIGHT="57" BASELINE="1226 3096 1893 3102" TAGREFS="TYPE_5">
+                        <Shape>
+                            <Polygon POINTS="1226 3096 1224 3111 1265 3123 1267 3123 1269 3123 1664 3117 1696 3127 1698 3127 1700 3127 1891 3117 1893 3102 1891 3076 1226 3070 1226 3096"/>
+                        </Shape>
+                        <String CONTENT="⁶ Compare Nelson, p. 448, Figs. 162-164."/>
+                    </TextLine>
+
+                    </TextBlock></PrintSpace>
         </Page>
     </Layout>
 </alto>

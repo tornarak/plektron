@@ -23,27 +23,27 @@
                 <softwareVersion>7.0.3</softwareVersion>
             </processingSoftware>
         </Processing>
-    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
+    <Processing ID="OCR_tools-flatten-ocr"><processingStepDescription>flatten, tools/flatten_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/flatten_ocr.py; label: flatten; version: harness 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing><Processing ID="OCR_tools-order-ocr"><processingStepDescription>order, tools/order_ocr.py</processingStepDescription><processingStepSettings>harness: 1; kind: rule; step: tools/order_ocr.py; label: order; version: harness line_order 1</processingStepSettings><processingSoftware><softwareName>harness</softwareName></processingSoftware></Processing></Description>
     <Tags>
         <OtherTag DESCRIPTION="" ID="TYPE_3" TYPE="type" LABEL="default"/>
     </Tags>
     <Layout>
         <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-                <TextBlock ID="text_3-006" HPOS="370" VPOS="504" WIDTH="1779" HEIGHT="1627"><TextLine ID="mz_3-006_l1" HPOS="951" VPOS="504" WIDTH="619" HEIGHT="50" BASELINE="952 539 1570 535" TAGREFS="TYPE_3">
+                <TextBlock ID="text_3-006" HPOS="370" VPOS="504" WIDTH="1779" HEIGHT="1627"><TextLine ID="mz_3-006_l2" HPOS="378" VPOS="504" WIDTH="99" HEIGHT="64" BASELINE="379 546 477 542" TAGREFS="TYPE_3">
+                        <Shape>
+                            <Polygon POINTS="378 511 379 546 379 560 426 568 428 568 430 568 477 554 477 542 473 511 391 504 389 504 378 511"/>
+                        </Shape>
+                        <String CONTENT="540"/>
+                    </TextLine>
+<TextLine ID="mz_3-006_l1" HPOS="951" VPOS="504" WIDTH="619" HEIGHT="50" BASELINE="952 539 1570 535" TAGREFS="TYPE_3">
                         <Shape>
                             <Polygon POINTS="951 517 952 539 952 554 1568 550 1570 535 1564 504 960 505 951 517"/>
                         </Shape>
                         <String CONTENT="BOGORAS, THE CHUKCHEE."/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-006_l2" HPOS="378" VPOS="504" WIDTH="99" HEIGHT="64" BASELINE="379 546 477 542" TAGREFS="TYPE_3">
-                        <Shape>
-                            <Polygon POINTS="378 511 379 546 379 560 426 568 428 568 430 568 477 554 477 542 473 511 391 504 389 504 378 511"/>
-                        </Shape>
-                        <String CONTENT="540"/>
-                    </TextLine>
-<TextLine ID="mz_3-006_l3" HPOS="479" VPOS="605" WIDTH="1670" HEIGHT="58" BASELINE="479 646 2149 646" TAGREFS="TYPE_3">
+                    <TextLine ID="mz_3-006_l3" HPOS="479" VPOS="605" WIDTH="1670" HEIGHT="58" BASELINE="479 646 2149 646" TAGREFS="TYPE_3">
                         <Shape>
                             <Polygon POINTS="2077 607 2069 605 1976 615 1950 605 1948 605 1946 605 1874 617 1736 617 1720 605 1718 605 1716 605 1714 605 1623 615 1594 605 1592 605 1590 605 1508 615 1403 605 1401 605 1399 605 1366 615 1336 605 1334 605 1332 605 1331 605 1292 615 1268 605 1266 605 1264 605 1214 615 1165 605 1163 605 1064 617 923 617 898 605 896 605 894 605 793 615 726 605 724 605 722 605 693 615 617 605 615 605 479 611 479 646 479 663 2147 663 2149 646 2137 615 2095 607 2077 607"/>
                         </Shape>
@@ -140,7 +140,7 @@
                         <String CONTENT="on the same spot. Perhaps this relation may be considered as a survival of"/>
                     </TextLine>
 
-                    <TextLine ID="mz_3-006_l17" HPOS="372" VPOS="1501" WIDTH="1775" HEIGHT="61" BASELINE="374 1548 2147 1542" TAGREFS="TYPE_3">
+                    <TextLine ID="corr_3-006-1435" HPOS="370" VPOS="1444" WIDTH="1782" HEIGHT="58" BASELINE="370 1502 2152 1502"><Shape><Polygon POINTS="370 1444 2152 1444 2152 1502 370 1502"/></Shape><String HPOS="370" VPOS="1444" WIDTH="1782" HEIGHT="58" CONTENT="group-marriage, although at present group-marriage between the takaˊlhɪt"/></TextLine><TextLine ID="mz_3-006_l17" HPOS="372" VPOS="1501" WIDTH="1775" HEIGHT="61" BASELINE="374 1548 2147 1542" TAGREFS="TYPE_3">
                         <Shape>
                             <Polygon POINTS="374 1548 374 1562 2147 1556 2147 1542 2141 1507 2044 1511 2022 1501 2020 1501 2019 1501 2017 1501 1978 1511 1925 1501 1923 1501 1868 1511 1841 1501 1839 1501 1837 1501 1835 1501 1833 1501 1818 1511 1785 1501 1783 1501 1781 1501 1779 1501 1740 1511 1713 1501 1711 1501 1709 1501 1551 1513 1520 1503 1518 1503 1516 1503 1455 1513 1424 1503 1422 1503 1420 1503 1418 1503 1397 1513 1371 1503 1370 1503 1368 1503 1366 1503 1364 1503 1348 1515 1210 1515 1173 1503 1171 1503 1169 1503 1167 1503 1134 1515 900 1515 810 1505 808 1505 740 1515 707 1505 705 1505 703 1505 602 1515 524 1505 522 1505 520 1505 518 1505 502 1515 432 1505 430 1505 372 1517 374 1548"/>
                         </Shape>

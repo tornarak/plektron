@@ -48,6 +48,7 @@ from typing import TYPE_CHECKING, TypedDict
 from lxml import etree
 
 from . import provenance
+from .corrections import CORR_ID_PREFIX
 from .figures import RASTER_VERSION, _bbox, _scale_for
 from .layout import stem_for
 from .refs import norm_ref, ref_in
@@ -506,146 +507,97 @@ def _banded(recs: list[dict]) -> list[dict]:
     return out
 
 
-#: The column rulings, beside the zone store's other band-scoped rulings.
-COLUMNS_JSON = "_columns.json"
+def is_gt_alto(path: Path) -> bool:
+    """Whether `path` is a `gt/ocr/` page (or the temp sibling `restore` writes
+    beside one), whose line order is the file's (`line_order`)."""
+    return path.parent.name == "ocr" and path.parent.parent.name == "gt"
 
 
-def column_rulings(ref: str, root: Path = Path(".")) -> list[dict]:
-    """This page's rulings from `gt/zones/_columns.json`: `{y0, y1, split, note}`.
-
-    **Two lists set side by side read down, not across.** Row banding is right
-    for a table — `3-005`'s headword and its gloss are one row — and wrong for
-    `1-359`'s gazetteer, two independent lists whose rows only happen to align,
-    where reading across splices `Колючинъ` from the right list between `Iˊlir`
-    and its own `Култусно`. Which a block is cannot be told from geometry; it is
-    a reading of the page, so it is a human's ruling, scoped like
-    `_para_exempt.json` to a band and carrying a required note.
-
-    **A malformed or unreadable file raises**, where the exemption ledgers read
-    as empty: a ruling lost here silently reorders text, which is the failure
-    `reading_order` exists to refuse. Coordinates are the lines' own, as
-    `ocr lines` reports them.
-    """
-    import json
-
-    from .zones import zone_dir
-    p = zone_dir(root) / COLUMNS_JSON
-    if not p.exists():
-        return []
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        raise ValueError(f"{p}: not readable JSON ({e}) — a column ruling lost "
-                         "would silently reorder its page") from e
-    rows = data.get(norm_ref(ref), [])
-    for r in rows:
-        if not (isinstance(r.get("y0"), int) and isinstance(r.get("y1"), int)
-                and isinstance(r.get("split"), int) and r["y0"] < r["y1"]
-                and str(r.get("note", "")).strip()):
-            raise ValueError(f"{p}: {ref}: {r!r} — a column ruling needs integer "
-                             "y0 < y1, an integer split, and a note")
-    return rows
+def _gt_tree(ref: str, root: Path):
+    """The page's `gt/ocr/` tree, or `None` for a page without ground truth."""
+    p = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+    return etree.parse(str(p)) if p.exists() else None
 
 
-def _centre(r: dict, axis: str) -> float | None:
-    pos, size = ("vpos", "height") if axis == "y" else ("hpos", "width")
-    if r.get(pos) is None:
-        return None
-    return r[pos] + (r.get(size) or 0) / 2
-
-
-def columned_order(recs: list[dict], rulings: list[dict]) -> list[dict]:
-    """`reading_order`, with each ruled span read down its left column and then
-    its right — each column banded as the page is, so a list whose entries are
-    themselves two cells (a native name and its Russian) still reads across
-    within the column. The block stands where its span begins; everything
-    outside the rulings is ordered exactly as before."""
-    blocks: list[list[dict]] = [[] for _ in rulings]
-    rest: list[dict] = []
-    for r in recs:
-        y = _centre(r, "y")
-        at = next((i for i, c in enumerate(rulings)
-                   if y is not None and c["y0"] <= y < c["y1"]), None)
-        (blocks[at] if at is not None else rest).append(r)
-    out = _banded(rest)
-    for c, block in sorted(zip(rulings, blocks, strict=True), key=lambda cb: -cb[0]["y0"]):
-        if not block:
-            continue
-        left = [r for r in block if (_centre(r, "x") or 0) < c["split"]]
-        right = [r for r in block if (_centre(r, "x") or 0) >= c["split"]]
-        cut = next((i for i, r in enumerate(out)
-                    if (_baseline_y(r) or 0) >= c["y0"]), len(out))
-        out[cut:cut] = _banded(left) + _banded(right)
-    for rank, r in enumerate(out):
+def _ranked(recs: list[dict]) -> list[dict]:
+    for rank, r in enumerate(recs):
         r["y_rank"] = rank
+    return recs
+
+
+def stored_order(recs: list[dict]) -> list[dict]:
+    """A `gt/` page's order: its lines as the file sets them, never re-sorted.
+
+    A `gt/lines/` correction not yet laid into the file (`src: "corr"`) has no
+    place in it, so it takes the one geometry gives: straight after the file line
+    `reading_order` puts before it. That is staging, not a store — the next
+    `restore` lays it into the file, where it stays.
+    """
+    staged = [r for r in recs if r["src"] == "corr"]
+    if not staged:
+        return list(recs)
+    after: dict[str | None, list[dict]] = {}
+    prev = None
+    for r in _banded(recs):
+        if r["src"] == "corr":
+            after.setdefault(prev, []).append(r)
+        else:
+            prev = r["line_id"]
+    out = list(after.get(None, []))
+    for r in recs:
+        if r["src"] != "corr":
+            out += [r, *after.get(r["line_id"], [])]
     return out
 
 
-#: The line moves, beside the column rulings: a reading of the page's order that
-#: no banding rule can make.
-ORDER_JSON = "_order.json"
-ORDER_SIDES = ("before", "after")
+def renumber(recs: list[dict], gt, ref: str, root: Path) -> list[dict]:
+    """Give a machine read of a checked page the checked page's indices, by `@ID`.
 
-
-def order_rulings(ref: str, root: Path = Path(".")) -> list[dict]:
-    """This page's moves from `gt/zones/_order.json`: `{line, before|after, note}`,
-    each a line `@ID` set immediately before or after another.
-
-    **A brace is what banding cannot read.** A value centred against a brace of
-    three alternatives sits level with the middle one, so it bands into that row:
-    `3-171`'s "10 red foxes." falls between the second and third kettles it is the
-    price of, `1-359`'s "Čeˊčin Bay" between the two Russian names braced against
-    it, and `1-045`'s second line of a braced average between the months it
-    averages. Which line belongs where is a reading of the page, so it is a
-    human's ruling with a required note, as a column ruling is.
-
-    **Moves, not a whole order**, so a ruling names the two lines it is about and
-    nothing else on the page depends on it. Applied in file order, after the
-    column rulings, by `page_lines`, so every consumer of reading order inherits
-    them. A move whose lines the page does not hold does nothing here and is an
-    error in `tei rulings`. **A malformed file raises**, for the column file's
-    reason: a lost ruling reorders text with no signal at all.
+    `index` keys the page's `decision.json` and `proposal.json`, and on a page with
+    ground truth those are keyed to `gt/ocr/`'s order. So an `mz/` read of it —
+    `ocr review`'s and `ocr diff`'s default witness — numbers each line by its place
+    there, and a line the checked page lacks (a caption since moved to `gt/fig/`)
+    after every line it holds, where no key names it.
     """
-    import json
-
-    from .zones import zone_dir
-    p = zone_dir(root) / ORDER_JSON
-    if not p.exists():
-        return []
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        raise ValueError(f"{p}: not readable JSON ({e}) — an order ruling lost "
-                         "would silently reorder its page") from e
-    rows = data.get(norm_ref(ref), [])
-    for r in rows:
-        sides = [s for s in ORDER_SIDES if s in r]
-        line = r.get("line")
-        if not (isinstance(line, str) and line and len(sides) == 1
-                and isinstance(r[sides[0]], str) and r[sides[0]] not in ("", line)
-                and str(r.get("note", "")).strip()):
-            raise ValueError(f"{p}: {ref}: {r!r} — an order ruling needs a line, "
-                             "exactly one of before or after naming another line, "
-                             "and a note")
-    return rows
+    from . import corrections as corr
+    ids = [tl.get("ID") for tl in gt.iter("{*}TextLine")]
+    held = set(ids)
+    ids += [r["id"] for r in corr.load_lines(ref, root) if r["id"] not in held]
+    at = {i: n for n, i in enumerate(ids)}
+    extra = len(ids)
+    for r in sorted(recs, key=lambda r: r["index"]):
+        if r["line_id"] in at:
+            r["index"] = at[r["line_id"]]
+        else:
+            r["index"] = extra
+            extra += 1
+    return recs
 
 
-def moved_order(recs: list[dict], moves: list[dict]) -> list[dict]:
-    """`recs` in reading order with each move applied in turn: the named line
-    taken out and set immediately before or after its anchor. A move naming a line
-    the page does not hold is skipped (`rulings.dead` reports it). Ranks follow
-    the new order."""
-    out = list(recs)
-    for m in moves:
-        side = "before" if "before" in m else "after"
-        ids = [r.get("line_id") for r in out]
-        if m["line"] not in ids or m[side] not in ids:
-            continue
-        rec = out.pop(ids.index(m["line"]))
-        at = [r.get("line_id") for r in out].index(m[side])
-        out.insert(at if side == "before" else at + 1, rec)
-    for rank, r in enumerate(out):
-        r["y_rank"] = rank
+def _alto_records(tree) -> list[dict]:
+    """One record per `TextLine`, in file order, `index` its place there."""
+    out = []
+    for i, tl in enumerate(tree.iter("{*}TextLine")):
+        bb = _bbox(tl) or {}
+        blk = tl.getparent()
+        # Bound once. It used to be `find(...)`ed twice on the same line — once for
+        # the guard and once for the value — which parses the XPath and walks the
+        # subtree twice for every line in the corpus.
+        poly = tl.find("{*}Shape/{*}Polygon")
+        out.append({
+            "index": i,
+            "line_id": tl.get("ID") or f"line-{i}",
+            "block_id": (blk.get("ID") if blk is not None else None),
+            "zone": "",
+            "text": _line_text(tl),
+            "hpos": bb.get("HPOS"),
+            "vpos": bb.get("VPOS"),
+            "width": bb.get("WIDTH"),
+            "height": bb.get("HEIGHT"),
+            "baseline": tl.get("BASELINE"),
+            "points": (poly.get("POINTS") if poly is not None else None),
+            "src": "alto",
+        })
     return out
 
 
@@ -758,7 +710,10 @@ def _fold_corrections(out: list[dict], root: Path | None, ref: str | None,
     from . import corrections as corr
     if ref is None or page is None:
         return out
-    recs = corr.load_lines(ref, root or Path("."))
+    # A correction a `restore` has already laid into the ALTO is a line of the
+    # file now: the fragment is staging, and an id in both is the file's.
+    held = {o["line_id"] for o in out}
+    recs = [r for r in corr.load_lines(ref, root or Path(".")) if r["id"] not in held]
     if not recs:
         return out
 
@@ -793,19 +748,23 @@ def page_lines(alto_path: Path, root: Path | None = None,
                ref: str | None = None) -> list[dict]:
     """One flat record per line, **reading order**, empties included.
 
-    `index` is assigned from ALTO **document order, before the reorder**, and is
-    the record's identity: `proposal.json` and `decision.json` are keyed by it and
-    `restore` joins on it. Measured over the 20 restored pages, 18 change order
-    under a reading-order sort (524 positions in all; `1-101` moves every one of
-    its 59), so renumbering would silently mis-map every adjudicated page. Output
-    is reordered; identities never move -- which means the labels appear out of
-    numeric sequence, and that is the tell that `index` means identity rather than
-    position.
+    **A `gt/ocr/` page is read in file order and never re-sorted**: a human has
+    checked it, and its order is stored as its text is (`line_order`). An `mz/`
+    page is ordered by geometry (`reading_order`), which is a guess.
+
+    `index` is the record's identity: `proposal.json` and `decision.json` are keyed
+    by it and `restore` joins on it. It is the line's place in the file — for a
+    `gt/` page, its reading position. An `mz/` read of a page that has ground truth
+    takes the `gt/` page's indices by `@ID` (`renumber`), so the review files mean
+    the same line whichever store is read; an `mz/` page without one keeps its
+    segmenter's order as identity, and its labels then appear out of numeric
+    sequence in reading order.
 
     **A page's lines are the store's plus `gt/lines/`'s**, and this is the one
     place that is decided. A correction is a box a human drew over ink the
-    segmenter left unboxed; it is appended after the ALTO's last index and carries
-    `src: "corr"`, where everything out of the file carries `src: "alto"`. Every
+    segmenter left unboxed; until a `restore` lays it into `gt/ocr/` it is appended
+    after the ALTO's last index and carries `src: "corr"`, where everything out of
+    the file carries `src: "alto"`. Every
     consumer inherits the merge — the reader's sheets and crops, the review
     server, `proposal check`, `ocr gaps`, `tei context` — because a correction
     nobody downstream can point at is not a correction, it is a note.
@@ -839,29 +798,7 @@ def page_lines(alto_path: Path, root: Path | None = None,
     against the bands, y alone.
     """
     tree = etree.parse(str(alto_path))
-    out = []
-    for i, tl in enumerate(tree.iter("{*}TextLine")):
-        bb = _bbox(tl) or {}
-        blk = tl.getparent()
-        # Bound once. It used to be `find(...)`ed twice on the same line — once for
-        # the guard and once for the value — which parses the XPath and walks the
-        # subtree twice for every line in the corpus.
-        poly = tl.find("{*}Shape/{*}Polygon")
-        out.append({
-            "index": i,
-            "line_id": tl.get("ID") or f"line-{i}",
-            "block_id": (blk.get("ID") if blk is not None else None),
-            "zone": "",
-            "text": _line_text(tl),
-            "hpos": bb.get("HPOS"),
-            "vpos": bb.get("VPOS"),
-            "width": bb.get("WIDTH"),
-            "height": bb.get("HEIGHT"),
-            "baseline": tl.get("BASELINE"),
-            "points": (poly.get("POINTS") if poly is not None else None),
-        })
-    for rec in out:
-        rec["src"] = "alto"
+    out = _alto_records(tree)
 
     # Figure-zone marking needs the page's ref and the repo root. Both are derivable
     # from the ALTO's own location (`<root>/<store>/chukchi-<ref>.xml`) so that every
@@ -877,6 +814,7 @@ def page_lines(alto_path: Path, root: Path | None = None,
     # "this line came from the ALTO" from "this build does not know about
     # corrections".
     at = root if root is not None else alto_path.parent.parent
+    gt = None
     try:
         found = norm_ref(ref) if ref else ref_in(alto_path.stem)
         mark_figure_overlap(out, found, at)
@@ -892,16 +830,26 @@ def page_lines(alto_path: Path, root: Path | None = None,
             rec["zone"] = _line_zone(rec, zones)
         page = tree.getroot().find(".//{*}Page")
         before = len(out)
+        # The machine's page of a checked one lacks what a human drew, which
+        # `restore` has laid into `gt/ocr/`; it is shown here as it was before
+        # the fold, a correction beside the segmenter's lines.
+        gt = None if is_gt_alto(alto_path) else _gt_tree(found, at)
+        if gt is not None:
+            held = {r["line_id"] for r in out}
+            for r in _alto_records(gt):
+                if r["line_id"] not in held and r["line_id"].startswith(CORR_ID_PREFIX):
+                    r["zone"] = _line_zone(r, zones)
+                    out.append(r)
         _fold_corrections(out, at, found, page, zones)
         for rec in out[before:]:
             rec["src"] = "corr"
             rec["in_figdesc"] = rec["in_graphic"] = rec["figdesc_straddle"] = None
-        rulings = column_rulings(found, at)
-        out = columned_order(out, rulings) if rulings else reading_order(out)
-        if moves := order_rulings(found, at):
-            out = moved_order(out, moves)
-        return out
-    return reading_order(out)
+    if is_gt_alto(alto_path):
+        return _ranked(stored_order(out))
+    out = reading_order(out)
+    if found and gt is not None:
+        renumber(out, gt, found, at)
+    return out
 
 
 def _line_zone(rec: dict, zones: list[dict]) -> str:
