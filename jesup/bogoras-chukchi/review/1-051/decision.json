@@ -1,7 +1,7 @@
 {
  "ref": "1-051",
  "proposal": "review/1-051/proposal.json",
- "saved_at": "2026-08-05T16:44:21-0400",
+ "saved_at": "2026-12-23T04:54:47-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -112,8 +112,9 @@
    "edited": false
   },
   "27": {
-   "text": "sealing has been very unsuccessful. There were then 98 inhabitants in Euˊnmun (Register, 16,",
-   "edited": false
+   "text": "sealing has been very unsuccessful. There were then 98 inhabitants in Euˊnmun (Register, 16",
+   "edited": true,
+   "note": "hallucinating line-end commas was a common fault. i think we built a net 4 it eventually"
   },
   "28": {
    "text": "houses, 101 inhabitants). The people of Euˊnmun are Aiˊwan.",

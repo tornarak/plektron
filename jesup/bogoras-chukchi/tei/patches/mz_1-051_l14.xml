@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-051_l14…mz_1-051_l34 on 1-051. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-051` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-051" first="mz_1-051_l14" last="mz_1-051_l34" seen="49d10e0fa0" status="proposed" by="model:claude-opus-5-5" note="The ESKIMO. section of the village gazetteer: a centred small-capitals heading, then seven entries each set with a hanging indent. Read off the scan by the structure patcher; drafted by the coordinator once the stray comma on l28 was corrected.">
+  <list>
+    <head>ESKIMO.</head>
+    <item>Wuteˊen or Wuˊturen (Eskimo, Čeṛiˊnak), the first Eskimo village, which lies near Cape Ulakhpen.
+It had 8 houses with 58 inhabitants (Register, 14 houses, 77 inhabitants).²</item>
+    <item>Between Aˊčon and Wuteˊen, in former times, there was a small settlement, Čeˊnlin, occupied by
+the Wuteˊelɪt and the Chukchee. The greater part of its inhabitants, however, perished in the
+famine of 1880. The remainder turned to reindeer-breeding or emigrated to Wuteˊen and to
+St. Lawrence Island.</item>
+    <item>Iˊmtun (Eskimo, Iˊmtuk), a few miles off, which had 12 houses with 65 inhabitants (Register, 9
+houses, 43 inhabitants). Most of the people are Aiˊwan, but four families came from Wuteˊen.</item>
+    <item>Iˊᵋen (Eskimo, Ṛɪˊṛak), in Plover Bay, which had only 2 houses with 9 inhabitants (Register, 4
+houses, 24 inhabitants); but two families moved to Euˊnmun a little while before our coming.
+The people are Aiˊwan, and very poor.</item>
+    <item>Euˊnmun (Eskimo, Aˊvak), near Cape Chukotsky, which during our visit had 12 houses with 88
+inhabitants. Besides these, two families with 10 men came over from Iˊᵋen, where of late
+sealing has been very unsuccessful. There were then 98 inhabitants in Euˊnmun (Register, 16
+houses, 101 inhabitants). The people of Euˊnmun are Aiˊwan.</item>
+    <item>Čeˊčin (Eskimo, Teˊsik), on the west shore of the bay of the same name (Čečiˊkin quˊim, i. e., Čeˊčin
+Bay),³ which had 18 houses with 94 inhabitants (Register, 25 houses, 142 inhabitants). The
+people are Chukchee and Aiˊwan, half and half.</item>
+    <item>Uñiˊin (Eskimo, Uñiˊsak), on Cape Chaplin (Indian Point) (Plate I, Figs. 1, 3), which had 61 houses
+with 442 inhabitants, all of them Aiˊwan (Register, 51 houses, 500 inhabitants).⁴</item>
+  </list>
+</patch>

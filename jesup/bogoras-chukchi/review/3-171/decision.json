@@ -1,7 +1,7 @@
 {
  "ref": "3-171",
  "proposal": "review/3-171/proposal.json",
- "saved_at": "2026-08-22T19:01:03-0400",
+ "saved_at": "2026-12-23T04:54:47-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -138,7 +138,8 @@
   },
   "33": {
    "text": "10 red foxes.",
-   "edited": false
+   "edited": false,
+   "note": "wtf"
   },
   "34": {
    "text": "1 pud of copper kettles",
@@ -154,7 +155,8 @@
   },
   "37": {
    "text": "2 red foxes.",
-   "edited": false
+   "edited": false,
+   "note": "no idea"
   },
   "38": {
    "text": ".",

@@ -1,7 +1,7 @@
 {
  "ref": "1-359",
  "proposal": "review/1-359/proposal.json",
- "saved_at": "2026-08-06T12:53:50-0400",
+ "saved_at": "2026-12-23T04:54:47-0500",
  "lines": {
   "0": {
    "text": "EXPLANATORY NOTE.",
@@ -77,7 +77,8 @@
   },
   "18": {
    "text": "Čeˊčin Bay",
-   "edited": false
+   "edited": false,
+   "note": "... what do do here"
   },
   "19": {
    "text": "Pitkaˊheñ",
@@ -238,7 +239,8 @@
   },
   "58": {
    "text": "Small Boat.",
-   "edited": false
+   "edited": false,
+   "note": "speck"
   },
   "59": {
    "text": "Hare Mountains",

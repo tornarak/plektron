@@ -1,7 +1,7 @@
 {
  "ref": "2-244",
  "proposal": "review/2-244/proposal.json",
- "saved_at": "2026-08-20T00:14:33-0400",
+ "saved_at": "2026-12-23T04:54:47-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -96,8 +96,9 @@
    "edited": false
   },
   "23": {
-   "text": "another world. Such are, for men. —",
-   "edited": false
+   "text": "another world. Such are, for men, —",
+   "edited": true,
+   "note": "ok"
   },
   "24": {
    "text": "Yeˊtɪlɪn,",
@@ -109,7 +110,8 @@
   },
   "26": {
    "text": "Atčɪˊɪrg̣ɪn,",
-   "edited": false
+   "edited": false,
+   "note": "wtf"
   },
   "27": {
    "text": "Reˊmkɪlɪn, Guest.",
