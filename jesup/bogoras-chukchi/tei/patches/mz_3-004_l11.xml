@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-004" first="mz_3-004_l11" last="mz_3-004_l38" seen="d03d412ed9" status="proposed" by="model:claude-opus-5-5" note="kinship terms, consanguinity: term | gloss against dot leaders, the small-caps title its head; seven terms printed one indent in, under Mi'rgɪn, Ela' and Ča'kɪhêt, marked indent">
+  <table>
+    <head>CONSANGUINITY.</head>
+    <row>
+      <cell>Aᵋttuˊuʟɵᵋn (“fore-goer”)</cell>
+      <cell>Forefather.</cell>
+    </row>
+    <row>
+      <cell>Yaˊaʟaᵋn (“behind-goer”).</cell>
+      <cell>Descendant.</cell>
+    </row>
+    <row>
+      <cell>Miˊrg̣ɪn¹</cell>
+      <cell>Grandfather and great-uncle.</cell>
+    </row>
+    <row>
+      <cell rend="indent">Ñew-miˊrg̣ɪn (ñe, ñew, “woman”)</cell>
+      <cell>Grandmother and great-aunt.</cell>
+    </row>
+    <row>
+      <cell>ᴇndiˊw</cell>
+      <cell>Uncle,² paternal and maternal.</cell>
+    </row>
+    <row>
+      <cell>ᴇččaiˊ</cell>
+      <cell>Aunt,³ paternal and maternal.</cell>
+    </row>
+    <row>
+      <cell>ᴇʟɪˊhɪn (address: aˊtê, “papa”).</cell>
+      <cell>Father.</cell>
+    </row>
+    <row>
+      <cell>ᴇʟaˊ (address: äˊmmê, “mamma”)⁴</cell>
+      <cell>Mother.</cell>
+    </row>
+    <row>
+      <cell rend="indent">ᴇʟɪˊhɪt (“fathers”)</cell>
+      <cell>Parents.</cell>
+    </row>
+    <row>
+      <cell>Yiˊčemit-tuˊmg̣ɪn⁵ (“fellow-brother”)</cell>
+      <cell>Brother.</cell>
+    </row>
+    <row>
+      <cell>ɪneˊelin</cell>
+      <cell>Elder brother.</cell>
+    </row>
+    <row>
+      <cell>ᴇʟeˊñi</cell>
+      <cell>Younger brother.⁶</cell>
+    </row>
+    <row>
+      <cell>Čaˊkɪhêt</cell>
+      <cell>Sister (said by male).</cell>
+    </row>
+    <row>
+      <cell rend="indent">ɪˊnpɪčɪ-čaˊkɪhêt</cell>
+      <cell>Elder sister (said by male).</cell>
+    </row>
+    <row>
+      <cell rend="indent">Wuˊthɪtčä-čaˊkɪhêt or wuˊthɪtčeᵋn</cell>
+      <cell>Middle sister (said by male).</cell>
+    </row>
+    <row>
+      <cell rend="indent">Ñêˊnča-čaˊkɪhêt (“younger sister”)</cell>
+      <cell>Younger sister (said by male).</cell>
+    </row>
+    <row>
+      <cell rend="indent">Čaˊkêt-tɵˊmg̣ɪn (“sister-mate”)</cell>
+      <cell>Sister (said by female).</cell>
+    </row>
+    <row>
+      <cell rend="indent">ɪˊnpɪčɪ-čaˊkêt-tɵˊmg̣ɪn (“elder sister-mate”)</cell>
+      <cell>Elder sister (said by female).</cell>
+    </row>
+  </table>
+</patch>

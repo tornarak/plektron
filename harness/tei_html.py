@@ -1471,7 +1471,11 @@ class Renderer:
             for tei_attr, html_attr in (("cols", "colspan"), ("rows", "rowspan"))
             if (v := el.get(tei_attr)) and v.isdigit()
         )
-        return f"<{tag}{span}>{self.inline(el)}</{tag}>"
+        # A term the print sets in under the one above it (`3-004`'s kinship
+        # terms): the patch says so with `@rend="indent"`, and the stylesheet
+        # draws it. Dropped, the hierarchy the column shows was lost.
+        indent = ' class="indent"' if "indent" in (el.get("rend") or "").split() else ""
+        return f"<{tag}{span}{indent}>{self.inline(el)}</{tag}>"
 
     def el_pb(self, el) -> str:
         """Nothing in the text. The folio is reported in `render`'s `folio` and

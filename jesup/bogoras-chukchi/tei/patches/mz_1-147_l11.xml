@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-147" first="mz_1-147_l11" last="mz_1-147_l32" seen="1d3a097c5b" status="proposed" by="model:claude-opus-5-5" note="dog-driving calls by locality: a heading row over four columns with a blank corner, six locality rows; the two braced cells are one cell each, dot leaders not text">
+  <table>
+    <row role="label">
+      <cell></cell>
+      <cell>To the right!</cell>
+      <cell>To the left!</cell>
+      <cell>Go ahead!</cell>
+      <cell>Stop!</cell>
+    </row>
+    <row>
+      <cell>Indighirka Russian and
+Yakut</cell>
+      <cell>Taraˊx, taraˊx, taraˊx.</cell>
+      <cell>Tax, tax, or
+Taiñm, taiñm,
+tax, tax, tax.</cell>
+      <cell>Pošaˊ.</cell>
+      <cell>Toy, to-oy.</cell>
+    </row>
+    <row>
+      <cell>Kolyma Russian</cell>
+      <cell>S˙utaˊ, s˙utaˊ.</cell>
+      <cell>Nax, nax.</cell>
+      <cell>Poša; pod˙, pod˙.</cell>
+      <cell>Toy, to-oy.</cell>
+    </row>
+    <row>
+      <cell>Anadyr Russian</cell>
+      <cell>S˙utaˊ, s˙utaˊ.</cell>
+      <cell>Q!x!, q!x!.</cell>
+      <cell>Ho, ho, ho.</cell>
+      <cell>Toy, to-oy.</cell>
+    </row>
+    <row>
+      <cell>Kamchadal and Koryak,</cell>
+      <cell>S˙utaˊ, s˙utaˊ.</cell>
+      <cell>Q!x!, q!x!.</cell>
+      <cell>Huᵋy, huᵋy.</cell>
+      <cell>□ña.²</cell>
+    </row>
+    <row>
+      <cell>Chukchee</cell>
+      <cell>Čutaˊ, čutaˊ, or Mra.</cell>
+      <cell>Q!x!, q!x!.</cell>
+      <cell>Ho, ho, ho.</cell>
+      <cell>Toy, to-oy.</cell>
+    </row>
+    <row>
+      <cell>Asiatic Eskimo</cell>
+      <cell>Tɪ, tɪ.</cell>
+      <cell>Q!x!, q!x!.</cell>
+      <cell>Qu, qu, or
+Añ, añ, or
+Tuˊlla, tuˊlla.</cell>
+      <cell>Toy, to-oy.</cell>
+    </row>
+  </table>
+</patch>

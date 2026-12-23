@@ -313,6 +313,14 @@ def test_a_label_row_is_the_tables_head(tmp_path):
     assert "<thead>" not in plain["html"]
 
 
+def test_an_indented_cell_keeps_its_indent(tmp_path):
+    """`3-004`'s kinship terms set some terms in under others; the patch's
+    `@rend="indent"` is the only record of it, so it must reach the page."""
+    got = render(tmp_path, "<p>x</p><table><row><cell rend='indent'>t</cell>"
+                           "<cell>g</cell></row></table>")["html"]
+    assert '<td class="indent">t</td><td>g</td>' in got
+
+
 def test_an_unsettled_rank_is_marked_and_a_settled_one_is_not(tmp_path):
     """The audit affordance. `#llm` and `#mz` are readings nobody has ratified, and
     an edition that showed them identically to `#ed` would be asserting a

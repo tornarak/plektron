@@ -491,6 +491,7 @@ table.text caption { font-variant-caps:small-caps; font-weight:700;
 table.text th { font-weight:700; text-align:center; vertical-align:bottom;
   background:color-mix(in srgb,var(--rule) 16%,transparent) }
 table.text thead tr:last-child th { border-bottom:3px double var(--fg) }
+table.text td.indent { padding-inline-start:1.6rem }
 /* The blank corner over a column of row labels is not a heading. */
 table.text th:empty { background:none; border-top-color:transparent;
   border-left-color:transparent }
