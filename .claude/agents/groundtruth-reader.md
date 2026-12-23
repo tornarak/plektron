@@ -257,9 +257,11 @@ telling where; `--out` is for a one-off outside the pass, and is not yours.
 ```
 
 - **Don't reproduce a line's dot-leader typography** (`Term . . . . . . . Gloss`
-  list filler). It carries no semantic content and isn't worth matching
-  dot-for-dot — key the actual word and drop the separator run. `3-005`, a dense
-  kinship-terms table, is the page that raised this.
+  list filler), keying spec §2.16: key the actual word and drop the run. That
+  includes a box holding one leader dot (key it empty, never `.`), and the
+  leader's first dot where it stands against the word, which reads as a full stop
+  and keeps the leaders' rhythm instead. `3-005`, a dense kinship-terms table, is
+  the page that raised this; `3-171` and `3-004` are where it was missed.
 - **`resolved` spells the codepoints out** for any line with notation. Write it as
   you read, not afterwards: a combining mark that fails to render looks exactly
   like its absence, and that is how a U+0323 was mis-keyed once already. It also
