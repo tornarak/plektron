@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-359" first="mz_1-359_l1" last="mz_1-359_l71" seen="0fd8f55461" status="proposed" by="model:claude-opus-5-5" note="map's explanatory note: title and intro as paragraphs, then one two-column table (name, Russian equivalent) per italic regional heading, left page-column read down before the right; Cape Alutorsky line spans both columns; the braced Čečin Bay row holds both Russian names in one cell">
+  <p>EXPLANATORY NOTE.</p>
+  <p>Names of native villages and other localities are given in aboriginal form with phonetic
+spelling. Names of Russian and Russianized villages are printed in the English transcription of the
+Russian form. In a few cases a literal translation of the Russian name is given. Russian equivalents
+of native names or of English translations are given in the following lists.</p>
+  <table>
+    <head>Northern Kamchatka and Adjacent Pacific Shore.</head>
+    <row><cell>Kiˊčhɪn</cell><cell>Кичиги</cell></row>
+    <row><cell>Qareˊñɪn</cell><cell>Карага</cell></row>
+    <row><cell>Ewleˊwun</cell><cell>Пусторѣцкъ</cell></row>
+    <row><cell>Pitkaˊheñ</cell><cell>Подкагерно</cell></row>
+    <row><cell>Tɪˊḷḷɪran</cell><cell>Тилечики</cell></row>
+    <row><cell>Iˊlir</cell><cell>Култусно</cell></row>
+    <row><cell>Aˊlut</cell><cell>Олюторскъ</cell></row>
+    <row><cell>Iˊlpi</cell><cell>Хатырка¹</cell></row>
+    <row><cell>Qaˊyɪlɪn</cell><cell>Хаилино</cell></row>
+    <row><cell cols="2">Cape Alutorsky, Cape Anannon²</cell></row>
+  </table>
+  <table>
+    <head>Gishiga Bay.</head>
+    <row><cell>Poiˊtɪn</cell><cell>Парень</cell></row>
+    <row><cell>Vaiˊkenan</cell><cell>Каменское</cell></row>
+    <row><cell>Egaˊč R.</cell><cell>Шестаковка</cell></row>
+  </table>
+  <table>
+    <head>Anadyr Country.</head>
+    <row><cell>Under the Cliffs</cell><cell>У Утесика</cell></row>
+    <row><cell>Hare Mountains</cell><cell>Ушканій хребетъ</cell></row>
+    <row><cell>White River</cell><cell>Бѣла рѣка</cell></row>
+    <row><cell>Red River</cell><cell>Краснина or Красная</cell></row>
+    <row><cell>Pike River</cell><cell>Щучья рѣка</cell></row>
+    <row><cell>Big River</cell><cell>Большая рѣка</cell></row>
+  </table>
+  <table>
+    <head>Chukchee Peninsula.</head>
+    <row><cell>Indian Point</cell><cell>Мысъ Чаплинъ</cell></row>
+    <row><cell>East Cape</cell><cell>Мысъ Дежневъ</cell></row>
+    <row><cell>Čeˊčin Bay</cell><cell>Чечинская губа or
+Заливъ Адмирала Бутакова</cell></row>
+    <row><cell>Kuluˊči</cell><cell>Колючинъ</cell></row>
+  </table>
+  <table>
+    <head>The Lower Kolyma.</head>
+    <row><cell>Forest Border</cell><cell>Край Лѣсовъ</cell></row>
+    <row><cell>Keiˊñu-weˊem³ (R.)</cell><cell>Медвѣжья рѣка (Bear River)</cell></row>
+    <row><cell>With the Mosquito</cell><cell>У Комарка</cell></row>
+    <row><cell>Large Chukchee River</cell><cell>Большая Чукочья рѣка</cell></row>
+    <row><cell>Small Chukchee River</cell><cell>Малая Чукочья рѣка</cell></row>
+    <row><cell>Two Brooks</cell><cell>У Двухъ Високъ</cell></row>
+    <row><cell>Wolverine River</cell><cell>Россомашья рѣка</cell></row>
+  </table>
+  <table>
+    <head>The Middle Omolon.</head>
+    <row><cell>Karbaschan⁴</cell><cell>Small Boat.</cell></row>
+  </table>
+  <table>
+    <head>The Upper Kolyma.</head>
+    <row><cell>Shoudon⁵ River</cell><cell>Лаудонъ or Сухая</cell></row>
+  </table>
+</patch>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_2-244_l25…mz_2-244_l50 on 2-244. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 2-244` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-244" first="mz_2-244_l25" last="mz_2-244_l50" seen="742cbb3910" status="proposed" by="model:claude-opus-5-5" note="Men's names: two printed columns, each a name column against an aligned rendering column, so one two-column table per printed column, left then right, following the column ruling. A rendering run over two printed lines is one cell.">
+  <table>
+    <row><cell>Yeˊtɪlɪn,</cell><cell>The One Coming.</cell></row>
+    <row><cell>Roˊčhɪlɪn,</cell><cell>The One from Another Shore.</cell></row>
+    <row><cell>Notalqoˊt,</cell><cell>The One Standing up from the
+Ground.</cell></row>
+    <row><cell>Penelquˊt,</cell><cell>The One Standing up after having
+Rested.</cell></row>
+    <row><cell>Peˊlqᴀntɪ,</cell><cell>The One Coming Back.</cell></row>
+    <row><cell>Vaaˊlɪrg̣ɪn,</cell><cell>The One who has Rested.</cell></row>
+    <row><cell>G̣ɪrg̣oˊl,</cell><cell>The Upper One.</cell></row>
+  </table>
+  <table>
+    <row><cell>Atčɪˊɪrg̣ɪn,</cell><cell>The Hidden One.</cell></row>
+    <row><cell>Reˊmkɪlɪn,</cell><cell>Guest.</cell></row>
+    <row><cell>Raˊhtɪlɪn,</cell><cell>The One Coming Home.</cell></row>
+    <row><cell>Omrɪlqoˊt,</cell><cell>The One Standing up Strong.</cell></row>
+    <row><cell>Kɪtɪlquˊt,</cell><cell>The One Standing up Suddenly.</cell></row>
+    <row><cell>Nuvaˊt,</cell><cell>The One Brought Back.</cell></row>
+    <row><cell>Pañaˊnto,</cell><cell>The One Restored from Fatigue.</cell></row>
+    <row><cell>Hɪˊuqäi,</cell><cell>The Unknown One.</cell></row>
+  </table>
+</patch>

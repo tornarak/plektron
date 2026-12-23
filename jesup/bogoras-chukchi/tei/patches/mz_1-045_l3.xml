@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-045" first="mz_1-045_l3" last="mz_1-045_l33" seen="48a1d663dc" status="proposed" by="model:claude-opus-5-5" note="Prose with two temperature tables. Anadyr: season against C. and F. for each station, station names over each pair as a label row, dittos kept; the Absolute lines are paragraphs. Pitlekai: month against value, each braced average one cell rows=3 beside December-February and March-May.">
+  <p>The Kolyma River freezes, at Nishne-Kolymsk, Oct. 12; at Sredne-Kolymsk, Oct. 11. The
+ice breaks up, at Nishne-Kolymsk, June 15; at Sredne-Kolymsk, June. 4.¹</p>
+  <p>The average temperature in the Anadyr country is as follows: —</p>
+  <table>
+    <row role="label"><cell/><cell cols="2">Mariinsky Post.</cell><cell cols="2">Markova.</cell></row>
+    <row><cell>Winter</cell><cell>—18.8° C.</cell><cell>(— 1.84° F.)</cell><cell>—22.4° C.</cell><cell>(— 8.32° F.).</cell></row>
+    <row><cell>Spring</cell><cell>— 13.4° “</cell><cell>(+ 7.88° “)</cell><cell>— 13.2° “</cell><cell>(+ 8.24° “).</cell></row>
+    <row><cell>Summer</cell><cell>+ 9.0° “</cell><cell>(+48.20° “)</cell><cell>+12.6° “</cell><cell>(+54.68° “).</cell></row>
+    <row><cell>Fall</cell><cell>— 4.4° “</cell><cell>(+24.08° “)</cell><cell>— 7.6° “</cell><cell>(+18.34° “).</cell></row>
+    <row><cell>Average</cell><cell>— 6.9°C.</cell><cell>(+19.58° F.)</cell><cell>— 7.6°C.</cell><cell>(+18.34° F.).</cell></row>
+  </table>
+  <p>Absolute maximum, Mariinsky Post, +20.2° C. (+68.36° F.); Markova, +26.6° C. (+79.88° F.).</p>
+  <p>Absolute minimum, Mariinsky Post, —42.7° C. (—44.86° F.); Markova, —47.0° C. (—52.6° F.).</p>
+  <p>The estuary of the Anadyr freezes, at Mariinsky Post, Oct. 17. The ice breaks up in the
+Anadyr River, at Markova, June 5; in the estuary of the Anadyr, at Mariinsky Post, June 17.²</p>
+  <p>The average temperature at Piˊlhäqäi (Pitlekai), Arctic Sea,³ is as follows: —</p>
+  <table>
+    <row><cell>October</cell><cell>— 5.20° C.</cell></row>
+    <row><cell>November</cell><cell>—16.58° “</cell></row>
+    <row><cell>December</cell><cell>—22.80° “</cell><cell rows="3">Average for winter months,
+—24.32° C. (—11.81° F.).</cell></row>
+    <row><cell>January</cell><cell>—25.06° “</cell></row>
+    <row><cell>February</cell><cell>—25.09° “</cell></row>
+    <row><cell>March</cell><cell>—21.65° “</cell><cell rows="3">Average for spring months,
+—15.79° C. (+3.58° F.).</cell></row>
+    <row><cell>April</cell><cell>—18.93° “</cell></row>
+    <row><cell>May</cell><cell>— 6.79° “</cell></row>
+    <row><cell>June</cell><cell>— 0.6° “</cell></row>
+    <row><cell>July (1-17)</cell><cell>+ 2.68° “</cell></row>
+  </table>
+  <p>Absolute maximum, +11.5° C. (+52.7° F.); absolute minimum, —46.1° C. (—50.98° F.).</p>
+</patch>
