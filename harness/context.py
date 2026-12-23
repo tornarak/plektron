@@ -434,10 +434,15 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             # A straight apostrophe makes a token Tier-1 only where the notation
             # reads it as a mistyped stress (`apostrophe_unlicensed`); a book that
             # prints the apostrophe holds it to be a slip for `’`, nothing more.
-            if (tok and tok in whole and not tier2(tok, rules)
-                    and (bears_inventory(tok, rules)
-                         or ("'" in tok and rules.on("apostrophe_unlicensed"))
-                         or tok in overridden.get(rec.get("line_id"), ()))):
+            # An override is one named occurrence and outranks both tests: the
+            # glyph floor, and `tier2`, which takes «Гу-гук» (a fox's cry in a
+            # Chukchi tale, 1-370) for Russian because its letters are.
+            named = tok in overridden.get(rec.get("line_id"), ())
+            if (tok and tok in whole
+                    and (named or (not tier2(tok, rules)
+                                   and (bears_inventory(tok, rules)
+                                        or ("'" in tok
+                                            and rules.on("apostrophe_unlicensed")))))):
                 # After the whole-token test, which is about the printed token.
                 tok = cut(tok)
                 out.append({"index": len(out) + 1, "line": rec["index"],

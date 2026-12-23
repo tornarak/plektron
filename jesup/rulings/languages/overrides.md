@@ -64,3 +64,14 @@ Wins over the form's row and over an entity alias's language.
 | chukchi-1-147 | mz_1-147_l29 | Mra | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
 | chukchi-1-147 | mz_1-147_l29 | Q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
 | chukchi-1-147 | mz_1-147_l29 | q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-materials-1-370 | mz_1-370_l33 | Ӄе́ðа | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-370 | mz_1-370_l33 | ӄе́ðа | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-370 | mz_1-370_l33 | Э-ђэ́й | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-370 | mz_1-370_l33 | Гу-гук | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-370 | mz_1-370_l34 | гу-гук | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-370 | mz_1-370_l34 | Ӄе́ðа | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-371 | mz_1-371_l15 | Ӄе́ðа | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-371 | mz_1-371_l15 | ӄе́ðа | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-371 | mz_1-371_l15 | Ӄы | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-371 | mz_1-371_l15 | ӄы | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
+| chukchi-materials-1-371 | mz_1-371_l15 | Ссс | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |

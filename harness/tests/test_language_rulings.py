@@ -91,6 +91,17 @@ def test_an_override_selects_a_token_with_no_notation_mark(tmp_path):
             '</foreign> to') in _page(tmp_path)
 
 
+def test_another_texts_override_is_not_this_texts_dead_row(tmp_path):
+    """The overrides table is the workspace's and each page is book-qualified;
+    a text's `tei rulings` judges its own rows only. The Materials' fox's cry
+    (`chukchi-materials-1-370`) read as dead from *The Chukchee* and failed it."""
+    _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
+           ["| chukchi-materials-1-370 | l1_1 | Uweˊlen | ckt | ratified | |"])
+    _page(tmp_path)
+    r = rulings.dead(tmp_path, ["1-021"])
+    assert r["summary"]["override"] == "0/0 live" and r["ok"]
+
+
 def test_an_override_on_another_line_applies_to_nothing(tmp_path):
     _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
            ["| chukchi-1-021 | l9_9 | Uweˊlen | ypk | ratified | |"])

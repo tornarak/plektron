@@ -1226,7 +1226,15 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
         if form not in used.forms:
             rows.append({"kind": "form", "key": form, "cost": DEAD_COSTS["form"],
                          "why": "no Tier-1 handle in the corpus is this form"})
+    # **An override belongs to the text its page names.** The store is the
+    # workspace's, shared by every text, and each page is book-qualified
+    # (`chukchi-materials-1-370`): a text's run reaches only its own, so it
+    # judges only its own, or every other text's rows would read as dead.
+    from .layout import stem as text_stem
+    own = text_stem(root)
     for key in language_overrides(root):
+        if key[0].rsplit("-", 2)[0] != own:
+            continue
         if key not in used.overrides:
             page, line, form = key
             rows.append({"kind": "override", "key": f"{page} {line} {form}",
@@ -1293,7 +1301,8 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "why": used.occurrences_refused.get(
                              key, "no unlinked hit of this form starts on this line")})
     counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
-              "form": len(languages(root)), "override": len(language_overrides(root)),
+              "form": len(languages(root)), "override": sum(1 for k in language_overrides(root)
+                                                       if k[0].rsplit("-", 2)[0] == own),
               "block": len(ruled_blocks), "seam": len(ruled_seams),
               "patch": len(ruled_patches), "erratum": len(ruled_errata),
               "occurrence": len(ruled_occurrences)}
