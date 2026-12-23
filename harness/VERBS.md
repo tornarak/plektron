@@ -318,7 +318,7 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 ```
 
 ### tei erratum REF
-**Does** corrects one of the source's own misprints, as the editor: a row in `rulings/errata.md` keyed by the page, the line's ALTO `@ID` (`--line`) and the printed string (`--printed`), at `ratified`. The generator keeps the print in `<sic>`, with every span the rule set inside it, and sets the correction beside it in `<corr resp>` at the row's rank; the reading view shows the correction with a lettered note at the foot giving the print. Without `--line`, lists the page's lines that print the string, with their `@ID`, index, how many times each prints it and its text — the row's anchor, found.
+**Does** corrects one of the source's own misprints, as the editor: a row in `rulings/errata.md` keyed by the page, the line's ALTO `@ID` (`--line`) and the printed string (`--printed`), at `ratified`. The generator keeps the print in `<sic>`, with every span the rule set inside it, refuses a row touching a Tier-1 form, which is never emended, and sets the correction beside it in `<corr resp>` at the row's rank; the reading view shows the correction with a lettered note at the foot giving the print. Without `--line`, lists the page's lines that print the string, with their `@ID`, index, how many times each prints it and its text — the row's anchor, found.
 **Reads** `gt/ocr/`, `rulings/errata.md`.
 **Writes** `rulings/errata.md`, under `--commit`.
 **Exit** 0; 2 where the line does not print the string exactly once, or the row is malformed.

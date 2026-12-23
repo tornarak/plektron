@@ -1744,9 +1744,12 @@ note", but there was no store behind the words. Errata are rows in
 `rulings/errata.md`, keyed by line `@ID` and printed string. They are not patches,
 because a patch's worth is that it cannot change a word: corrections stay where a
 model's word must be ratified row by row, and patches stay checkable. The page
-keeps the print in `<sic>`, which keeps every span the rule set there, so a
-Tier-1 form remains the `#gt` reading of what the page prints. A patch is written
-against the print, so the two compose.
+keeps the print in `<sic>`, which keeps every span the rule set there. A row
+touching a Tier-1 form is refused (the editor's ruling, 2026-12-23): such a form
+is keyed mark by mark and never emended, so a correction beside it would be a
+glyph identity the print does not carry. The refusal reaches only the forms
+the detector finds, the floor's limit. A patch is written against the print,
+so the two compose.
 
 After those, the census of 2026-12-18 left 35 bands needing structure (tables,
 lists with headings inside them, verse), one folio, and the entity candidates.

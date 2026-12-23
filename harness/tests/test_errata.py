@@ -155,3 +155,16 @@ def test_the_reader_sees_the_correction_and_a_lettered_note(tmp_path):
     assert "teh lamp" not in got["html"]
     (note,) = got["notes"]
     assert note["n"] == "a" and 'Printed: <span class="sic">teh lamp</span>' in note["html"]
+
+
+def test_an_erratum_touching_a_tier1_form_is_refused(tmp_path):
+    """The corpus header: a Tier-1 form is never corrected, normalized or
+    emended. A row reaching into one is refused, and is an error until it goes."""
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the word Uweˊlen is old."]))])
+    _rule(tmp_path, _row(ids[0], printed="Uweˊlen is", corrected="Uweˊlin is"))
+    doc, rep = gen.build("1-021", tmp_path)
+    assert "<foreign" in doc, "the fixture must carry a Tier-1 form"
+    assert "<choice>" not in doc and rep["errata"] == 0
+    (d,) = rulings.dead(tmp_path, ["1-021"])["dead"]
+    assert (d["kind"], d["cost"]) == ("erratum", "error")
+    assert "never emended" in d["why"]

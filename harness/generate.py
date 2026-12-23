@@ -1159,11 +1159,11 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
     `(spans, applied keys, {key: why refused})`.
 
     **The print stays, in `<sic>`, and keeps every span the rule set inside it**
-    — a Tier-1 form is still the `#gt` reading of what the page prints. The
-    correction is the row's, at its rank. Refused where the string stands twice
-    on its line, which the row cannot tell apart, or where a span the rule set
-    crosses its edge: `_emit` would then drop one of the two, and either loss is
-    silent."""
+    — a link, a figure reference. The correction is the row's, at its rank.
+    Refused where the string touches a Tier-1 form, which is never emended;
+    where it stands twice on its line, which the row cannot tell apart; or
+    where a span the rule set crosses its edge: `_emit` would then drop one of
+    the two, and either loss is silent."""
     spans, applied, refused = [], set(), {}
     for (idx, text), at in zip(rows, offsets, strict=True):
         line = by_index[idx].get("line_id")
@@ -1177,6 +1177,17 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                 continue
             s = at + text.index(printed)
             end = s + len(printed)
+            # **A Tier-1 form is never emended** (the corpus header): it is keyed
+            # mark by mark off the page, and a correction beside it would be a
+            # glyph identity the print does not carry. Any touch refuses the row.
+            tier1 = [o for o in others if o[0] < end and o[1] > s
+                     and o[2].startswith("<foreign")]
+            if tier1:
+                refused[key] = (f"{printed!r} touches the Tier-1 form "
+                                f"{text[max(0, tier1[0][0] - at):tier1[0][1] - at]!r}"
+                                ", which "
+                                "is never emended")
+                continue
             cross = [o for o in others if o[0] < end and o[1] > s and o[0] != o[1]
                      and not (s <= o[0] and o[1] <= end)
                      and not (o[0] <= s and end <= o[1])]
