@@ -57,6 +57,9 @@ reader finds wrong (`docs/decisions.md`, "A model's language ruling stands").
   `xml:lang` holds one tag, so the page says `mul` and this store says which;
 - **`und`** — the contexts were read and the book does not settle it. Not the same
   as no row, which means nobody has looked;
+- **`mul`** — translingual: used across the region's languages and owned by none,
+  as the dog-driving calls are (the editor, 2026-12-23). The page says `mul` for
+  this and for several codes alike;
 - **`none`** — not a foreign form at all (`Döring`), set as plain text.
 """
 from __future__ import annotations
@@ -623,12 +626,12 @@ def lang_dir(root: Path = Path(".")) -> Path:
 def _lang_row(path: Path, no: int, form: str, lang: str, status: str) -> str:
     """Check one row; return its `lang` with the codes single-spaced.
 
-    One code, or several — each a language, none repeated, and none of the three
-    answers that are not languages (`und`, `none`, and `mul`, which only the page
-    writes). `und` and `none` stand alone."""
+    One code, or several — each a language, none repeated, and none of the
+    answers that are not languages (`und`, `none`, `mul`). `und`, `none` and `mul`
+    stand alone: `mul` written in a row is *translingual*, a form no one language
+    owns (the dog-driving calls, 1-147); several codes are a word of each."""
     codes = lang.split()
-    alone = len(codes) == 1 and (codes[0] == NOT_FOREIGN
-                                 or (codes[0] in LANGS and codes[0] != SEVERAL))
+    alone = len(codes) == 1 and (codes[0] == NOT_FOREIGN or codes[0] in LANGS)
     several = len(codes) > 1 and len(set(codes)) == len(codes) and all(
         c in LANGS and c not in (UNDETERMINED, SEVERAL) for c in codes)
     if not form or not (alone or several) or status not in LANG_STATUSES:

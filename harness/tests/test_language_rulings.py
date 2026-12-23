@@ -96,7 +96,7 @@ def test_a_form_ruled_not_foreign_is_set_as_text(tmp_path):
     "| Uweˊlen | xx | proposed | |",          # not a langs.py code
     "| Uweˊlen | ckt | maybe | |",             # not a status
     "| Uweˊlen | ckt | proposed |",            # a cell short
-    "| Uweˊlen | mul | proposed | |",          # `mul` is the page's, never a ruling's
+    "| Uweˊlen | ckt mul | proposed | |",      # `mul` stands alone, translingual
     "| Uweˊlen | ckt und | proposed | |",      # `und` stands alone
     "| Uweˊlen | ckt none | proposed | |",     # so does `none`
     "| Uweˊlen | ckt ckt | proposed | |",      # a code twice
@@ -251,6 +251,16 @@ def test_undetermined_is_an_answer_on_the_page(tmp_path):
     `<foreign index>`, which says nobody has looked."""
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | und | proposed | |"])
     assert _claim(_page(tmp_path)) == ("und", "#llm")
+
+
+def test_translingual_is_mul_written_in_the_row(tmp_path):
+    """A form no one language owns, as the dog-driving calls of 1-147 are (the
+    editor, 2026-12-23), is `mul` in the row itself, standing alone."""
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | mul | ratified | |"])
+    assert rulings.languages(tmp_path)[FORM] == ("mul", "ratified")
+    doc = _page(tmp_path)
+    assert _claim(doc) == ("mul", "#gt")
+    assert not _lang_errors(_errors(tmp_path, doc))
 
 
 def test_a_ratified_mul_is_backed_by_its_codes(tmp_path):

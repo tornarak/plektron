@@ -321,28 +321,28 @@ is not foreign at all. `status` is
 | titiˊñɪ | ckt | proposed | dog names, "The names of dogs among the Chukchee"; gloss: “needle” |
 | pappaˊlhɪn | ckt | proposed | dog name, "The names of dogs among the Chukchee": "pappaˊlhɪn, which is given only to black dogs" |
 | eliˊhɪkɪ | ckt | proposed | dog name, "The names of dogs among the Chukchee" |
-| Hē | ckt | proposed | "In the old method of Chukchee dog-driving" ... "the slow and drawling “Hē!”" |
-| Taraˊx | ru sah | proposed | table of calls: "Indighirka Russian and" ... "Yakut Taraˊx, taraˊx" |
-| taraˊx | ru sah | proposed | table of calls: "Indighirka Russian and" ... "Yakut Taraˊx, taraˊx" |
-| Taiñm | ru sah | proposed | same row: "Indighirka Russian and" ... "Yakut Taraˊx, taraˊx, taraˊx. Taiñm, taiñm" |
-| taiñm | ru sah | proposed | same row: "Indighirka Russian and" ... "Yakut Taraˊx, taraˊx, taraˊx. Taiñm, taiñm" |
-| Pošaˊ | ru sah | proposed | same row as "Yakut Taraˊx, taraˊx, taraˊx. Taiñm, taiñm, Pošaˊ", headed "Indighirka Russian and" |
-| S˙utaˊ | ru itl kpy | proposed | "Kamchadal and Koryak, S˙utaˊ, s˙utaˊ" and "Kolyma Russian S˙utaˊ, s˙utaˊ"; "are of Russian origin" |
-| s˙utaˊ | ru itl kpy | proposed | "Kamchadal and Koryak, S˙utaˊ, s˙utaˊ" and "Kolyma Russian S˙utaˊ, s˙utaˊ" |
-| Poša | ru | proposed | in the row "Kolyma Russian S˙utaˊ, s˙utaˊ" of the table of calls; Russian origin |
-| pod˙ | ru | proposed | "Pod˙, pod˙ (подь, подь) means “Go," and "are of Russian origin" |
-| Pod˙ | ru | proposed | "Pod˙, pod˙ (подь, подь) means “Go," and "are of Russian origin" |
-| Huᵋy | itl kpy | proposed | row "Kamchadal and Koryak, S˙utaˊ, s˙utaˊ" of the table of calls |
-| huᵋy | itl kpy | proposed | row "Kamchadal and Koryak, S˙utaˊ, s˙utaˊ" of the table of calls |
-| □ña | itl kpy | proposed | last cell of the row "Kamchadal and Koryak, S˙utaˊ, s˙utaˊ"; not a printable word, a placeholder glyph, described in footnote "The first sound is produced by drawing the set lips tightly in" |
-| Čutaˊ | ckt | proposed | "Chukchee Čutaˊ, čutaˊ, or Mra"; "Mra is the Chukchee word for “right.”" |
-| čutaˊ | ckt | proposed | "Chukchee Čutaˊ, čutaˊ, or Mra" |
-| Tɪ | ypk | proposed | "Asiatic Eskimo Tɪ, tɪ" |
-| tɪ | ypk | proposed | "Asiatic Eskimo Tɪ, tɪ" |
-| Añ | ypk ipk | proposed | Asiatic Eskimo row "Qu, qu, or" ... "Asiatic Eskimo Tɪ, tɪ"; "identical with the urging calls of the Point Barrow Eskimo" |
-| añ | ypk ipk | proposed | Asiatic Eskimo row "Qu, qu, or" ... "Asiatic Eskimo Tɪ, tɪ"; "identical with the urging calls of the Point Barrow Eskimo" |
-| Tuˊlla | ypk ipk | proposed | Asiatic Eskimo row "Asiatic Eskimo Tɪ, tɪ"; "identical with the urging calls of the Point Barrow Eskimo" |
-| tuˊlla | ypk ipk | proposed | Asiatic Eskimo row "Asiatic Eskimo Tɪ, tɪ"; "identical with the urging calls of the Point Barrow Eskimo" |
+| Hē | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Taraˊx | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| taraˊx | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Taiñm | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| taiñm | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Pošaˊ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| S˙utaˊ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| s˙utaˊ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Poša | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| pod˙ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Pod˙ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Huᵋy | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| huᵋy | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| □ña | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Čutaˊ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| čutaˊ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Tɪ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| tɪ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Añ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| añ | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Tuˊlla | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| tuˊlla | mul | ratified | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | s˙uda | ru | proposed | "S˙utaˊ (from s˙uda [сюда]) signifies “here.”" |
 | mêˊmêl | ckt | proposed | "Russian Siberian, акипка; Chukchee, mêˊmêl" |
 | keliˊlɪn | ckt | proposed | "Chukchee, keliˊlɪn [“the spotted one”]"; gloss: “the spotted one” |
