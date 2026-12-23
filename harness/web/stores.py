@@ -674,9 +674,33 @@ def native(root: Path) -> dict:
 
 
 def _native_key(root: Path) -> bytes:
+    """`gt/ocr/`, and every file that decides what a token's form is or whether
+    it is native at all: the marks config, the key table, and the two language
+    tables (`marks.prose_cut` reads compounds.md, `not_native` forms.md)."""
     from ..layout import shared
     from ..marks import CONFIG, HANDLE
-    return stamp(_gt_ocr_files(root) + [Path(root) / CONFIG, shared(Path(root), HANDLE)])
+    from ..rulings import LANG_COMPOUNDS, LANG_FORMS, lang_dir
+    lang = lang_dir(Path(root))
+    return stamp(_gt_ocr_files(root) + [Path(root) / CONFIG, shared(Path(root), HANDLE),
+                                        lang / LANG_COMPOUNDS, lang / LANG_FORMS])
+
+
+def not_native(root: Path) -> frozenset[str]:
+    """The forms a language ruling says are not native: ruled `none`, or only
+    languages outside Tier-1 (`bâton`, `Hälfte`, `s˙uda`). A glyph selected them
+    from `gt/ocr/`, which is a floor and no verdict; the page already sets them
+    as prose or as German or Russian, and the lexicon, which is the native
+    forms', holds no card for them. A page that sets one as Tier-1 all the same
+    (an override) brings it back, through `attestations`."""
+    return _not_native(str(root), _native_key(root))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _not_native(root: str, _key: bytes) -> frozenset[str]:
+    from ..langs import is_tier1
+    from ..rulings import NOT_FOREIGN, languages
+    return frozenset(form for form, (lang, _s) in languages(Path(root)).items()
+                     if lang == NOT_FOREIGN or not any(is_tier1(c) for c in lang.split()))
 
 
 class AddressCollision(ValueError):
@@ -686,7 +710,8 @@ class AddressCollision(ValueError):
 @lru_cache(maxsize=MAXSIZE)
 def _lexicon_addresses(root: str, _key: bytes, _lkey: bytes, _tkey: bytes) -> dict[str, str]:
     r = Path(root)
-    forms = ({lexicon.norm_form(f["form"]) for f in lookup.attested(native(r))}
+    forms = (({lexicon.norm_form(f["form"]) for f in lookup.attested(native(r))}
+              - not_native(r))
              | set(attestations(r)) | set(lexicon_store(r)))
     if clash := addresses.collisions(forms):
         raise AddressCollision(

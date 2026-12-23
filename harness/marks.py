@@ -202,18 +202,44 @@ def stem(token: str, root: Path = Path(".")) -> str:
     return stemmer(root)(token)
 
 
+#: An English possessive in the print's own apostrophe, U+2019 then `s`, at a
+#: token's end. Never Tier-1 notation (keying spec §3), so never part of a form.
+_CURLY_POSSESSIVE = re.compile("\u2019s$")
+
+
+def prose_cut(root: Path = Path(".")) -> Callable[[str], str]:
+    """A token without the English the print attached to it, in every text.
+
+    Two shapes, and both were read as native. `Kereˊtkun’s voice` is the Being
+    and an English `’s`: the curly apostrophe is never Tier-1, so the ending goes.
+    `keˊlᴇ-husband` is one token, half English: a row of
+    `rulings/languages/compounds.md` names the non-native half, and the form is the
+    rest. **One cut for every reader of a native form**: `tier1_terms` draws the
+    page's spans with it, and `stemmer` gives it to the corpus walk the lexicon
+    is built from, which is how the two once disagreed about `Aiˊwan’s`."""
+    from .rulings import compounds
+
+    native = compounds(root)
+
+    def cut(token: str) -> str:
+        return native.get(token, None) or _CURLY_POSSESSIVE.sub("", token)
+    return cut
+
+
 def stemmer(root: Path = Path(".")) -> Callable[[str], str]:
     """`stem`, with the text's boundary and prose alphabet read once, for a caller
-    stemming every token of a corpus."""
+    stemming every token of a corpus. `prose_cut` first, in every text."""
+    pc = prose_cut(root)
     try:
         sb = load_config(root).get("stem_boundary")
     except MarksConfigError:
         sb = None
     if not sb:
-        return lambda token: token
+        return pc
     letters = frozenset().union(*keying.rules(root).prose_alphabet.values())
 
     def cut(token: str) -> str:
+        token = pc(token)
         if sb not in token:
             return token
         head, _, tail = token.rpartition(sb)

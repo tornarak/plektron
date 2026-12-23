@@ -467,7 +467,7 @@ is not foreign at all. `status` is
 | pag̣čêˊm-vaˊɪrg̣ɪt | ckt | proposed | "The last name is given chiefly to the" |
 | g̣ɪtteˊpɪčɪt | ckt | proposed | "also called by the / Chukchee" |
 | Iˊlla | ckt | proposed | "Thus, the stone hammers in Tale No. 48" |
-| versâ | und | proposed | the editor's ruling: the English idiom, marked only by the detector — "vice versâ" |
+| versâ | la | proposed | Latin: “vice versâ” |
 | Kɪluˊ | kpy | proposed | "Other instances given by Mr. Jochelson refer to the transformation" |
 | Etɪˊnvaḷaᵋn | kpy | proposed | "Etɪˊnvaḷaᵋn corresponds to the Chukchee êtɪˊnvɪlɪn" |
 | êtɪˊnvɪlɪn | ckt | proposed | "corresponds to the Chukchee êtɪˊnvɪlɪn" |
@@ -812,7 +812,7 @@ is not foreign at all. `status` is
 | Eˊčhuk | ckt | proposed | "Another shaman of transformed sex was Eˊčhuk, whom I met at the / Anui fair"; unmarked |
 | Keeˊᵋulin | ckt | proposed | "Keeˊᵋulin, of the village of Aˊčon"; unmarked |
 | shopoˊnach | itl | proposed | "derived, probably, from the Kamchadal word “shopoˊnach,”" |
-| Rinsô | und | proposed | "Mamia Rinsô, the well-known Japanese traveller"; Japanese is not in the code table |
+| Rinsô | none | proposed | a Japanese name, Mamia Rinsô, set in English prose |
 | liˊñliñkin | ckt | proposed | "as the Chukchee say, “taken to the heart” (liˊñliñkin)"; gloss: “taken to the heart” |
 | Peˊplu | ckt | proposed | "One Peˊplu told / me that, when he was only fifteen"; unmarked |
 | Kukuˊlpɪn | ckt | proposed | "Thus Kukuˊlpɪn, in one of the tales"; "Instances of the swallowing of souls and bodies of men by shamans / frequently occur in Chukchee tales" |
@@ -1096,7 +1096,7 @@ is not foreign at all. `status` is
 | Kraˊtɪčhɪn | ckt | proposed | "A proverb says, “The group of boys / is disposed to scoff” (Kraˊtɪčhɪn nɪkoˊraqên)" after "The Chukchee vaˊrat" |
 | nɪkoˊraqên | ckt | proposed | "is disposed to scoff” (Kraˊtɪčhɪn nɪkoˊraqên)" Chukchee proverb |
 | kuwliˊkɪlɪn | ckt | proposed | "the lonesome one (kuwliˊkɪlɪn)" in the Chukchee family-group passage |
-| č | und | proposed | the editor's ruling: a letter cited as a sound, not a word; "In Chukchee phonetics č and l often replace each other" |
+| č | none | proposed | the letter, discussed in English, not a word |
 | Kauˊno | ckt | proposed | "in a camp on the Oloi River, a man named / Kauˊno" Chukchee camp |
 | Yurg̣umteˊq | ckt | proposed | "“Foolish one!” (Yurg̣umteˊq) they added quite good-humoredly" Chukchee camp |
 | Qailoˊqɪm | ckt | proposed | "(Qailoˊqɪm, miˊñkri, ɪnpɪnaˊčhɪn)" said of an old Chukchee man |

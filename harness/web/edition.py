@@ -2606,9 +2606,12 @@ def _forms(root: Path) -> list[dict]:
     """
     attested = stores.attestations(root)
     store = stores.lexicon_store(root)
+    prose = stores.not_native(root)
     out = []
     for f in _attested_forms(stores.native(root)):
         form = lexicon.norm_form(f["form"])
+        if form in prose and form not in attested:
+            continue                  # ruled prose, German, Russian: not native
         langs = sorted({lang for _ref, lang in attested.get(form, [])})
         rec = store.get(form)
         out.append({

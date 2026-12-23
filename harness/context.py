@@ -17,7 +17,6 @@ recorded one.
 """
 from __future__ import annotations
 
-import re
 import unicodedata
 from pathlib import Path
 
@@ -38,9 +37,6 @@ from .state import entry_state, foreign_terms_nearby, load_toc, toc_window
 
 ALTO_STRING = ".//{*}TextLine"
 
-#: An English possessive in the print's own apostrophe, U+2019 then `s`, at a
-#: token's end. Never Tier-1 notation (keying spec §3), so never part of a form.
-_CURLY_POSSESSIVE = re.compile("\u2019s$")
 
 
 def _lines_from_alto(path: Path) -> list[str]:
@@ -390,28 +386,23 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # `5be1853` preserved rather than decided. So a broken form gets no handle and
     # arrives instead as a `detector_flags` row on the joined text, which is the
     # correct answer: read the page. (`1-101`'s editor did, and left a comment.)
-    # **An English possessive is not part of the form.** `Kereˊtkun’s voice` is
-    # the Being `Kereˊtkun` and an English `’s`, and a handle round both told the
-    # page, the lexicon and the language rulings that the ending was Chukchi.
-    # Only the curly `’`: keying spec §3 forbids it inside Tier-1, so it is
-    # English wherever it stands. The straight `'` is the notation's pause mark
-    # and is left alone.
-    def form(tok: str) -> str:
-        return _CURLY_POSSESSIVE.sub("", tok.strip(EDGE_PUNCT)).strip(EDGE_PUNCT)
-
-    survives = [{form(m.group())
+    survives = [{m.group().strip(EDGE_PUNCT)
                  for m in TOKEN.finditer(unicodedata.normalize("NFD", t))}
                 for t in join_broken_words(recs)]
     out = []
     rules = keying.rules(root)
-    from .rulings import compounds
-    native = {} if printed else compounds(root)
+    # **English the print attached to a form is cut off** (`marks.prose_cut`):
+    # `Kereˊtkun’s` is the handle `Kereˊtkun`, `keˊlᴇ-husband` the handle `keˊlᴇ`.
+    # The same cut the lexicon's corpus walk makes, so page and lexicon agree.
+    # `printed` is the compound first pass's view, which wants the token as set.
+    from .marks import prose_cut
+    cut = (lambda t: t) if printed else prose_cut(root)
     for rec, whole in zip(recs, survives, strict=True):
         if rec["zone"] in APPARATUS_ZONES:
             continue
         text = unicodedata.normalize("NFD", rec.get("text") or "")
         for m in TOKEN.finditer(text):
-            tok = form(m.group())
+            tok = m.group().strip(EDGE_PUNCT)
             # `tier2` is `native_corpus`'s exclusion, shared rather than
             # restated. Pre-1918 Russian sets `й`, which is и + U+0306 under
             # NFD, and U+0306 is an inventory member — so `Чукотскій` on 1-031
@@ -434,13 +425,8 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             if (tok and tok in whole and not tier2(tok, rules)
                     and (bears_inventory(tok, rules)
                          or ("'" in tok and rules.on("apostrophe_unlicensed")))):
-                # **A compound half in English is cut to its native form**
-                # (`rulings/languages/compounds.md`): `keˊlᴇ-husband` is the
-                # handle `keˊlᴇ`, and `-husband` stays prose. After the
-                # whole-token test, which is about the printed token. `printed`
-                # is the first pass's view, which wants the compound as set.
-                if not printed:
-                    tok = native.get(tok, tok)
+                # After the whole-token test, which is about the printed token.
+                tok = cut(tok)
                 out.append({"index": len(out) + 1, "line": rec["index"],
                             "text": tok})
     return _with_keys(out, root, idx) if keys else out

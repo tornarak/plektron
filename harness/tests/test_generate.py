@@ -1928,3 +1928,21 @@ def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
     assert nfd(">keˊlᴇ</foreign>-husband") in doc
     assert nfd(">lɪˊê-ran</foreign>") in doc
     assert not rulings.compound_candidates(tmp_path, ["1-021"])
+
+
+def test_the_lexicons_corpus_walk_cuts_what_the_page_cuts(tmp_path):
+    """The page's spans and the lexicon's forms disagreed: `tier1_terms` cut
+    `Kereˊtkun’s` and `keˊlᴇ-husband` while the corpus walk the lexicon is built
+    from (`marks.stemmer`) did not, so the index still listed both. One cut,
+    `marks.prose_cut`, now serves both."""
+    from harness import rulings
+    from harness.marks import stemmer
+    d = rulings.lang_dir(tmp_path)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "compounds.md").write_text(nfd(
+        "| form | non-native | status | note |\n|---|---|---|---|\n"
+        "| keˊlᴇ-husband | husband | proposed | |\n"), encoding="utf-8")
+    cut = stemmer(tmp_path)
+    assert cut(nfd("Kereˊtkun’s")) == nfd("Kereˊtkun")
+    assert cut(nfd("Kereˊtkun's")) == nfd("Kereˊtkun's")
+    assert cut(nfd("keˊlᴇ-husband")) == nfd("keˊlᴇ")
