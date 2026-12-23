@@ -4,3 +4,4 @@ Keyed by the page, the line's ALTO `@ID` and the printed string, which must stan
 
 | ref | line | printed | corrected | status | by | note |
 |---|---|---|---|---|---|---|
+| 3-184 | mz_3-184_l43 | Russiɐn | Russian | ratified | ed | a turned a: the compositor set the sort upside down (scan, line 42) |
