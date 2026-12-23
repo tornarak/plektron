@@ -1897,8 +1897,15 @@ def build(ref: str, root: Path = Path("."),
             # comments on, which `<label>` keeps where the print sets it.
             rep["commentary"] += 1
             label = [(0, opener.end(), "<label>", "</label>")]
-            body.append(f'      <note type="commentary" n="{opener["n"]}" place="end">'
-                        f'{rendered(para, heads=label)}</note>')
+            # **In an `<ab>`, because a note alone is no block.** TEI's `<body>`
+            # needs a paragraph-level element and `<note>` only ever stands
+            # beside one, so a page holding nothing but commentary (`1-062`,
+            # eleven of them) was not conformant. `ab` is the plain block and
+            # may hold a note; the note, its rank and its translation unit are
+            # what they were (`translation.blocks` reaches inside).
+            body.append(f'      <ab type="commentary"><note type="commentary" '
+                        f'n="{opener["n"]}" place="end">'
+                        f'{rendered(para, heads=label)}</note></ab>')
         else:
             body.append(f'      <p>{rendered(para, heads=heads)}</p>')
         flush_candidates()

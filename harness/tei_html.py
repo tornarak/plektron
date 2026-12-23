@@ -1267,6 +1267,13 @@ class Renderer:
                 f'{escape(what)} here</span> — <a href="#" data-scan="{escape(self.ref)}">'
                 f'see the scan</a></p>')
 
+    def el_ab(self, el) -> str:
+        """A plain block. The *Materials*' commentary note stands in one
+        (`generate`), and renders as the note it holds."""
+        if any(isinstance(k.tag, str) for k in el):
+            return self.blocks(el)
+        return f"<p>{self.inline(el)}</p>"
+
     def el_quote(self, el) -> str:
         # `type="indirect"`: another author's matter in Bogoras's words
         # (`rulings/blocks.md`'s `paraphrase`), set off as the print sets it but

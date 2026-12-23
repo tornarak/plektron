@@ -111,9 +111,14 @@ class TestFolio:
         assert "not the first element" in r.errors[0]
 
     def test_a_non_integer_folio_is_an_error(self):
+        """A misread (`2S` for `28`) is no folio. A roman one is: the front
+        matter prints them, plain ASCII (keying spec §2.12)."""
+        r = Report()
+        _rule_folio(body_of(page(f"<pb n='2S'/>{OPENS}<p>a</p>")), q, None, r)
+        assert "not a printed folio" in only(r)
         r = Report()
         _rule_folio(body_of(page(f"<pb n='vii'/>{OPENS}<p>a</p>")), q, None, r)
-        assert "not an integer folio" in only(r)
+        assert not r.errors
 
     def test_no_n_is_a_warning_not_an_error(self):
         """`<pb/>` with no @n **asserts** the page carries no printed folio — a

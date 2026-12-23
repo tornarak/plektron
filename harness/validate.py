@@ -15,6 +15,7 @@ reading.
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -962,12 +963,23 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
 # nothing — came out first and alone.
 
 
+#: A roman folio, as the front matter prints it (keying spec §2.12).
+ROMAN_FOLIO = re.compile(r"[IVXLCDM]+|[ivxlcdm]+")
+
+
 def _rule_line_and_division(root, q, ctx, r: Report) -> None:
     """Neither element belongs in a page file. ALTO holds the line record, and a
     page is div-less because a chapter spans a hundred of them —
     `docs/edition.md` and the collator's contract carry the reasoning."""
-    if root.find(f".//{q('lb')}") is not None:
-        r.errors.append("<lb/> present — ALTO holds the line record")
+    # **A bare `<lb/>` is a line record, which ALTO holds; `<lb n>` is not.**
+    # The 1900 *Materials* numbers its texts' lines in the margin, and
+    # `generate.margin_numbers` sets the printed number where its line begins:
+    # the print's own apparatus, as a folio is, and nowhere in the ALTO.
+    for lb in root.iter(q("lb")):
+        if not (lb.get("n") or "").isdigit():
+            r.errors.append("<lb/> present — ALTO holds the line record; only the "
+                            "margin's printed line number, <lb n>, belongs here")
+            break
     if root.find(f".//{q('div')}") is not None:
         r.errors.append("<div> present — page files are div-less")
 
@@ -976,8 +988,11 @@ def _rule_notes(root, q, ctx, r: Report) -> None:
     """Marker and note: at the foot, numbered, or explained by a continuation."""
     comments_text = " ".join(c.text or "" for c in root.iter(etree.Comment))
     for note in root.iter(q("note")):
-        if note.get("place") != "bottom":
-            r.errors.append("a <note> lacks place='bottom'")
+        # A footnote is at the foot. The *Materials*' commentary («Примѣчанія»)
+        # is set after its text, and is `type="commentary" place="end"`.
+        want = "end" if note.get("type") == "commentary" else "bottom"
+        if note.get("place") != want:
+            r.errors.append(f"a <note> lacks place='{want}'")
         # Silent on an unanchored note: the anchoring error already tells the
         # reviewer to set `@n` from the printed marker, and a second line naming the
         # same missing attribute in different words reads as a second thing to do.
@@ -2141,8 +2156,9 @@ def _rule_folio(body, q, ctx, r: Report) -> None:
         if n is None:
             r.warnings.append("<pb/> without @n — asserts this page carries no "
                               "printed folio; confirm against the image")
-        elif not n.isdigit():
-            r.errors.append(f"<pb n='{n}'> is not an integer folio")
+        elif not (n.isdigit() or ROMAN_FOLIO.fullmatch(n)):
+            # Roman front matter is a folio too, plain ASCII (keying spec §2.12).
+            r.errors.append(f"<pb n='{n}'> is not a printed folio, arabic or roman")
         elif ctx and ctx.get("expected_folio") is not None \
                 and int(n) != ctx["expected_folio"]:
             basis = ctx.get("folio_basis", {})
