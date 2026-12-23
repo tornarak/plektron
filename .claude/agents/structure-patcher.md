@@ -77,9 +77,18 @@ as a compositor set it.
   the outer one's items, and an entry indented under another is a nested list in
   that entry's item, one level per printed indent. **A number the print sets is
   text**: it stays at the head of its item, and no `@n` doubles it.
-- **`<lg>`** with an `<l>` per printed line: verse, an incantation set line by line,
-  an interlinear text whose original and translation alternate. A stanza is a
-  nested `<lg>`.
+- **`<lg>`** with an `<l>` per printed line: verse, or an incantation set line by
+  line, where an original and its translation alternate line by line. A stanza is
+  a nested `<lg>`.
+- **`<lg type="interlinear">`**: a gloss printed word by word **under** its
+  original (`3-135`). An `<l>` per printed line, as above, and every word group
+  in it a `<seg>`. Each source group has a local id, `<seg xml:id="w4">`. Each
+  gloss group points at the group it is set under, `<seg corresp="#w4">`. A gloss
+  that runs onto a second printed line is a second `<seg>` on that line pointing
+  at the same word. The text stays in printed order, and the alignment is the
+  pointers'. Nothing may stand in a line outside a `<seg>`, or the page renders
+  plain lines and loses the alignment. Ids are plain names (`w1`, `w2`…), used
+  once, each pointed at. The generator makes them the page's.
 - **`<sp>`**: a dialogue, a `<speaker>` and a `<p>` per speech (`1-351`).
 - **`<p>` or `<quote>`** beside these, for a paragraph the band also holds. A band
   that is only paragraphs or quotations is not a patch; report it, and the editor
@@ -90,8 +99,9 @@ and your report says what it looks like. An unresolved band is honest; a wrong
 table reads as a right one.
 
 The elements a patch may hold are those above, with `@n @type @rend @role @rows
-@cols` and nothing else: no `@resp`, which the generator writes from the patch's
-status, no `@xml:lang`, no `<term>` or `<foreign>`. `uv run harness verbs show tei
+@cols`, and `@xml:id @corresp` on a `<seg>` only, and nothing else: no `@resp`,
+which the generator writes from the patch's status, no `@xml:lang`, no `<term>`
+or `<foreign>`. `uv run harness verbs show tei
 patch` has the store's rules whole.
 
 ## Your report

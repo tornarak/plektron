@@ -404,11 +404,22 @@ PATCH_TOP = (*PATCH_STRUCTURE, "p", "quote")
 #: are the stores' and the rule's, and the generator writes them into the
 #: patch's cells. A patch says where the text breaks, never what it says.
 PATCH_ELEMENTS = frozenset((*PATCH_TOP, "row", "cell", "head", "item", "label",
-                            "l", "speaker", "trailer"))
+                            "l", "speaker", "trailer", "seg"))
+#: `xml:id`, in Clark notation, as lxml keys it.
+PATCH_XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 #: Attributes a patch may write. No `@resp` or `@source`: the rank and the
 #: provenance are the generator's to write, from the patch's own `status` and
-#: file. No `@xml:lang`: a language is `rulings/languages/`'.
-PATCH_ATTRS = frozenset(("n", "type", "rend", "role", "rows", "cols"))
+#: file. No `@xml:lang`: a language is `rulings/languages/`'. **An id and a pointer
+#: at it, on a `<seg>` only**: an interlinear gloss is a `<seg corresp="#w4">`
+#: set under the source word `<seg xml:id="w4">`, which says what lines up with
+#: what and nothing about the words. The id is the patch's own. The generator
+#: makes it the page's (`ids`' scheme) once the page is built.
+PATCH_ATTRS = frozenset(("n", "type", "rend", "role", "rows", "cols",
+                         PATCH_XML_ID, "corresp"))
+_SEG_ONLY = (PATCH_XML_ID, "corresp")
+#: A patch-local id: a plain name, no `.` (the generator joins it to the patch's
+#: name with one) and nothing the page's own scheme could be mistaken for.
+_LOCAL_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 _PATCH_ATTRS = ("ref", "first", "last", "seen", "status", "by")
 
 
@@ -507,8 +518,40 @@ def load_patch(path: Path, where: str) -> tuple[tuple[str, str, str], Patch]:
         if bad := sorted(set(el.attrib) - PATCH_ATTRS):
             raise Malformed(f"{where}: <{q.localname} {bad[0]}> — a patch writes "
                             f"only {', '.join(sorted(PATCH_ATTRS))}")
+        if q.localname != "seg" and (bad := [a for a in _SEG_ONLY if a in el.attrib]):
+            raise Malformed(f"{where}: <{q.localname}> carries "
+                            f"{'xml:id' if bad[0] == PATCH_XML_ID else bad[0]} — "
+                            "ids and pointers are a <seg>'s alone")
+    _check_pointers(els, where)
     return (ref, first, last), Patch(status, by, seen, top.get("note", "").strip(),
                                      tuple(els), f"patches/{path.name}")
+
+
+def _check_pointers(els, where: str) -> None:
+    """A patch's ids and pointers close over the patch: every id a plain local
+    name, used once; every `@corresp` naming one of them; every id named. An
+    id nothing points at is dead surface, as `ids` holds it on a page."""
+    ids: set[str] = set()
+    named: set[str] = set()
+    for el in (e for k in els for e in k.iter() if isinstance(e.tag, str)):
+        if (ident := el.get(PATCH_XML_ID)) is not None:
+            if not _LOCAL_ID.fullmatch(ident):
+                raise Malformed(f"{where}: xml:id {ident!r} — a plain local name "
+                                "(a letter, then letters, digits, _); the generator "
+                                "makes it the page's")
+            if ident in ids:
+                raise Malformed(f"{where}: xml:id {ident!r} is used twice")
+            ids.add(ident)
+        for tok in (el.get("corresp") or "").split():
+            if not tok.startswith("#"):
+                raise Malformed(f"{where}: corresp {tok!r} — a pointer is #id, at "
+                                "an id in this patch")
+            named.add(tok[1:])
+    if dangling := sorted(named - ids):
+        raise Malformed(f"{where}: corresp #{dangling[0]} names no xml:id in this patch")
+    if unnamed := sorted(ids - named):
+        raise Malformed(f"{where}: xml:id {unnamed[0]!r} — nothing in the patch "
+                        "points at it")
 
 
 def lang_dir(root: Path = Path(".")) -> Path:

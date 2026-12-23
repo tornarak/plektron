@@ -28,6 +28,7 @@ from pathlib import Path
 
 from lxml import etree
 
+from .rulings import PATCH_XML_ID as XML_ID
 from .rulings import TEI_NS, Patch
 
 
@@ -197,6 +198,17 @@ def splice(patch: Patch, inner: str, indent: str = "      ") -> str:
             at = parent.index(owner)
             for i, el in enumerate(els, 1):
                 parent.insert(at + i, el)
+
+    # **A patch's ids are its own; the page's are the generator's.** Two patches
+    # on one page may both say `w1`, so each id is prefixed here with the patch's
+    # name, which no other patch on the page has, and `generate._mint_ids` turns
+    # it into the page's positional id once the page is whole.
+    stem = Path(patch.source).stem
+    for el in (e for top in elements for e in top.iter() if isinstance(e.tag, str)):
+        if (ident := el.get(XML_ID)) is not None:
+            el.set(XML_ID, f"{stem}.{ident}")
+        if (ptr := el.get("corresp")) is not None:
+            el.set("corresp", " ".join(f"#{stem}.{t[1:]}" for t in ptr.split()))
 
     out = []
     for el in elements:

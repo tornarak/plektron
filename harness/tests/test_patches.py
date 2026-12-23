@@ -124,6 +124,14 @@ def test_plain_is_the_text_a_draft_starts_from():
      "is not a patch's"),
     ({}, '<sp resp="#gt"><speaker>Mother.</speaker></sp>', "a patch writes only"),
     ({}, f"stray {DIALOGUE}", "would be lost"),
+    ({}, '<sp xml:id="a"><speaker>Mother.</speaker></sp>', "a <seg>'s alone"),
+    ({}, '<lg><l><seg xml:id="a">Mother.</seg> <seg corresp="#b">x</seg></l></lg>',
+     "names no xml:id"),
+    ({}, '<lg><l><seg xml:id="a">Mother.</seg></l></lg>', "nothing in the patch points"),
+    ({}, '<lg><l><seg xml:id="w.1">M</seg> <seg corresp="#w.1">x</seg></l></lg>',
+     "a plain local name"),
+    ({}, '<lg><l><seg xml:id="a">M</seg> <seg corresp="a">x</seg></l></lg>',
+     "a pointer is #id"),
 ])
 def test_a_malformed_patch_raises(tmp_path, kw, body, why):
     a = {"ref": "1-021", "first": "mz_1", "last": "mz_2", "seen": "s"}
@@ -256,3 +264,57 @@ def test_structure_no_patch_set_is_refused(tmp_path):
     doc, _ = gen.build("1-021", tmp_path)
     forged = doc.replace(f' resp="#llm" source="patches/{a["first"]}.xml"', "")
     assert any("structure no patch set" in e for e in _patch_errors(tmp_path, forged))
+
+
+# --- an interlinear text -------------------------------------------------------------
+
+GLOSSED = ["Woman, mother, grandmother.", "Wife, mamma, old", "one."]
+INTERLINEAR = ('<lg type="interlinear">'
+               '<l><seg xml:id="a">Woman,</seg> <seg xml:id="b">mother,</seg> '
+               '<seg xml:id="c">grandmother.</seg></l>'
+               '<l><seg corresp="#a">Wife,</seg> <seg corresp="#b">mamma,</seg> '
+               '<seg corresp="#c">old</seg></l>'
+               '<l><seg corresp="#c">one.</seg></l></lg>')
+
+
+def test_an_interlinear_gloss_points_at_its_word_and_the_page_mints_the_ids(tmp_path):
+    """`3-135`'s incantations print each gloss under its word, and a gloss may run
+    to a second printed line (`grandparent` under `woman-`). The patch says which
+    is under which with `@corresp` at its own local ids; the text stays in printed
+    order, so `gt/ocr/` is untouched. The page's ids are positional, among every
+    `<seg>` on it, so the generator mints them, and `validate` checks them and
+    every pointer as it checks any other."""
+    from harness import tei_html
+    from harness.validate import validate
+
+    blocks = [("MainZone-P", lines_at(["The charm runs thus."])),
+              ("MainZone-Other", lines_at(GLOSSED, 200 + LINE_H))]
+    stores(tmp_path, "1-021", blocks)
+    (a,) = rulings.block_pending(tmp_path, ["1-021"])
+    _file(tmp_path, a, INTERLINEAR)
+    doc, rep = gen.build("1-021", tmp_path)
+    assert rep["patches"] == 1
+    assert 'xml:id="seg-1-021-1"' in doc and 'corresp="#seg-1-021-3"' in doc
+    assert "mz_" not in doc.split("<lg", 1)[1].split("</lg>")[0].replace(
+        f'source="patches/{a["first"]}.xml"', "")
+
+    out = tmp_path / "tei" / "chukchi-1-021.xml"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc, encoding="utf-8")
+    errs = validate(out, {"page_ref": "1-021", "root": str(tmp_path),
+                          "figures_on_page": [], "ocr_lines": [],
+                          "toc_window": []}).errors
+    assert not [e for e in errs if "xml:id" in e or "@corresp" in e]
+
+    html = tei_html.render(out)["html"]
+    cols = html.split('<span class="il-col">')[1:]
+    assert len(cols) == 3
+    assert '<span class="il-src">grandmother.</span>' in cols[2]
+    assert cols[2].count('class="il-gloss"') == 2       # old / one., both under it
+
+
+def test_text_outside_a_seg_renders_the_lines_and_loses_only_the_alignment():
+    from harness.tei_html import _interlinear
+    lg = etree.fromstring(f'<lg xmlns="{TEI}" type="interlinear"><l><seg xml:id="a">'
+                          f'x</seg> and</l><l><seg corresp="#a">y</seg></l></lg>')
+    assert _interlinear(lg) is None

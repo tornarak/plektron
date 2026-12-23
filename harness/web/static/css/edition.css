@@ -389,6 +389,12 @@ sup.erratum-ref a { font-style:italic }
 #primary ul[class^="list-"] { list-style:none; margin:.8rem 0; padding:0 }
 #primary ul[class^="list-"] > li { padding-inline-start:1.5rem; text-indent:-1.5rem }
 div.lg { margin:.8rem 0 .8rem 1.5rem }
+/* An interlinear text (`tei_html._interlinear`): each source word over its gloss,
+   one column per word, as the print sets them, and the columns wrap as words do.
+   The gloss is smaller and in the secondary ink, as the print sets it smaller. */
+div.lg.interlinear { display:flex; flex-wrap:wrap; column-gap:.9rem; row-gap:.6rem }
+.il-col { display:inline-flex; flex-direction:column }
+.il-gloss { font-size:.8em; line-height:1.25; color:var(--dim) }
 div.lg .l { display:block; padding-inline-start:1.5rem; text-indent:-1.5rem }
 /* --- the four heading levels, as the book sets them ---------------------------
    The TEI says only which ToC entry opens here and how deep it is; everything

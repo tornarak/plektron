@@ -92,7 +92,7 @@ from .entities import alias_index, auto_forms, load
 from .langs import is_tier1
 from .layout import stem_for
 from .lines import page_lines
-from .ns import TEI_NS
+from .ns import TEI_NS, XML_ID
 from .patch import Refused, splice
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
 from .seam import PART_OF_BITS
@@ -2282,10 +2282,32 @@ def build(ref: str, root: Path = Path("."),
     # comment quoting `Чело--вѣкъ`, and the first reader to fail on it was a
     # downstream sweep, far from the cause. Refused here, it names its page.
     try:
-        etree.fromstring(doc.encode("utf-8"))
+        tree = etree.fromstring(doc.encode("utf-8"))
     except etree.XMLSyntaxError as e:
         raise ValueError(f"{ref}: the generated page is not well-formed XML ({e})") from e
-    return doc, rep
+    return _mint_ids(doc, tree, ref), rep
+
+
+def _mint_ids(doc: str, tree, ref: str) -> str:
+    """The page with each patch's `<seg>` ids made the page's own.
+
+    A structure patch names its segs locally (`patch.splice` prefixes each with
+    the patch's file, `mz_3-135_l11.w4`), because the page's id is a position
+    among every `<seg>` on it (`ids`), and the Tier-1 glyph holders the generator
+    wrote around the band count too. Only the page knows that position, so it is
+    minted here, on the finished tree, and written back into the string, the
+    pointers with it. The patch-local names are unique strings by construction,
+    so replacing them cannot touch anything else.
+    """
+    from . import ids as idmod
+
+    canon = idmod.canonical_map(tree, ref)
+    moves = {el.get(XML_ID): canon[el] for el in tree.iter(f"{{{TEI_NS}}}seg")
+             if el.get(XML_ID) and el.get(XML_ID) != canon[el]}
+    for old, new in moves.items():
+        doc = doc.replace(f'xml:id="{old}"', f'xml:id="{new}"')
+        doc = re.sub(rf'#{re.escape(old)}(?=[\s"])', f"#{new}", doc)
+    return doc
 
 
 def generate(ref: str, root: Path = Path("."),

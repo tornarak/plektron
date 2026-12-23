@@ -56,11 +56,17 @@ from .refs import norm_ref
 # `Young-Lamut-Reindeer (Tor-waˊwaq)` on 1-101 — is a <gloss target> away from a
 # <name>, and nothing about the containment says which gloss belongs to which name
 # any more than it does for a term.
-KINDS = ("term", "name", "list", "table")
-ID_RE = re.compile(r"^(term|name|list|table)-(\d+)-(\d{3})-(\d+)$")
-# Attributes that name an id. `target` resolves inside the page; `prev`/`next`
-# resolve into the adjacent one.
-IN_FILE_POINTERS = ("target",)
+#
+# `seg` joined the same way: an interlinear gloss (`3-135`'s incantations) is a
+# `<seg corresp>` pointing at the source word it is set under, so the word is a
+# `<seg>` with an id. Its ordinal counts every `<seg>` on the page, the Tier-1
+# glyph holders inside a `<foreign>` included, which is why a structure patch
+# writes only local ids and the generator mints these (`generate._mint_ids`).
+KINDS = ("term", "name", "list", "table", "seg")
+ID_RE = re.compile(rf"^({'|'.join(KINDS)})-(\d+)-(\d{{3}})-(\d+)$")
+# Attributes that name an id. `target` and `corresp` resolve inside the page;
+# `prev`/`next` resolve into the adjacent one.
+IN_FILE_POINTERS = ("target", "corresp")
 CROSS_FILE_POINTERS = ("prev", "next")
 
 # A run-on list could in principle chain across a whole chapter. The cap is a

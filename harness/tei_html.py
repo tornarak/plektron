@@ -492,6 +492,37 @@ def _rank_marks(el) -> tuple[str, str]:
     return cls, f"{short} — {why}"
 
 
+def _interlinear(lg) -> list[tuple[object, list]] | None:
+    """An interlinear `<lg>`'s columns: each source `<seg xml:id>` with the
+    `<seg corresp>`s that point at it, in the order the page sets them. A gloss
+    may come in two pieces, on two printed lines (`3-135`'s `(from) mother, woman-
+    / grandparent`), and both point at the one word.
+
+    None where the lines are not wholly segs: text outside a seg has no column to
+    stand in, and laying the rest out as columns would drop it, so the `<lg>`
+    renders as plain lines instead and loses only the alignment."""
+    sources: list = []
+    glosses: dict[str, list] = {}
+    for line in lg:
+        if not isinstance(line.tag, str):
+            continue
+        if etree.QName(line).localname != "l" or (line.text or "").strip():
+            return None
+        for seg in line:
+            if not isinstance(seg.tag, str):
+                continue
+            if etree.QName(seg).localname != "seg" or (seg.tail or "").strip():
+                return None
+            if seg.get(XML_ID):
+                sources.append(seg)
+            for tok in (seg.get("corresp") or "").split():
+                glosses.setdefault(tok.lstrip("#"), []).append(seg)
+    known = {s.get(XML_ID) for s in sources}
+    if not sources or set(glosses) - known:
+        return None
+    return [(s, glosses.get(s.get(XML_ID), [])) for s in sources]
+
+
 def _lang_title(tag: str) -> str:
     """What a language span is, for its tooltip: `Chukchi-language text`.
 
@@ -1436,7 +1467,16 @@ class Renderer:
         return f'<span class="speaker">{self.inline(el)}</span>'
 
     def el_lg(self, el) -> str:
-        """Verse, a line to a line, as the print breaks it."""
+        """Verse, a line to a line, as the print breaks it; an interlinear text
+        (`@type="interlinear"`) a column to a source word, its glosses under it."""
+        if el.get("type") == "interlinear" and (cols := _interlinear(el)) is not None:
+            out = []
+            for src, glosses in cols:
+                under = "".join(f'<span class="il-gloss">{self.inline(g)}</span>'
+                                for g in glosses)
+                out.append(f'<span class="il-col"><span class="il-src">'
+                           f'{self.inline(src)}</span>{under}</span>')
+            return f'<div class="lg interlinear">{"".join(out)}</div>'
         lines = "".join(self.element(k) for k in el if isinstance(k.tag, str))
         return f'<div class="lg">{lines}</div>'
 
