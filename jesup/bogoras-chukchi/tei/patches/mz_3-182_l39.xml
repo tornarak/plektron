@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-182" first="mz_3-182_l39" last="mz_3-182_l41" seen="136facfe03" status="proposed" by="model:claude-opus-5-5" note="quoted report set against dot leaders: name and age per row; the total row is set indented in the print but kept as an ordinary two-cell row">
+  <table>
+    <row><cell>Peter Rybin</cell><cell>52 years old.</cell></row>
+    <row><cell>Semen Bereskin</cell><cell>43 years old, etc.</cell></row>
+    <row><cell>Total the whole village</cell><cell>2236 years old.</cell></row>
+  </table>
+</patch>

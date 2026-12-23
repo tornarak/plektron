@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_3-005_l32…mz_3-005_l42 on 3-005. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 3-005` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-005" first="mz_3-005_l32" last="mz_3-005_l42" seen="bfafab80a7" status="proposed" by="model:claude-opus-5-5" note="AFFINITY table: centred title as head, then native term against English across dot leaders, two cells per row. The print indents derived terms under their base term; the table does not carry that indent.">
+  <table>
+    <head>AFFINITY.</head>
+    <row><cell>Mataˊlɪn⁵</cell><cell>Father-in-law.</cell></row>
+    <row><cell>Ñaw-mataˊlɪn</cell><cell>Mother-in-law.</cell></row>
+    <row><cell>ɪntuˊulpᴇr</cell><cell>Son-in-law.</cell></row>
+    <row><cell>ɪnteˊ</cell><cell>Daughter-in-law.</cell></row>
+    <row><cell>Aačêˊw-mataˊlɪn⁶</cell><cell>Brother-in-law.</cell></row>
+    <row><cell>Ñaučhän-mataˊlɪn⁶</cell><cell>Sister-in-law.</cell></row>
+    <row><cell>Takaˊlhɪn</cell><cell>Husband of wife’s sister.</cell></row>
+    <row><cell>Umiˊrit</cell><cell>Son-in-law’s or daughter-in-law’s father.</cell></row>
+    <row><cell>Ñeumiˊrit (“woman umiˊrit”)</cell><cell>Son-in-law’s or daughter-in-law’s mother.</cell></row>
+  </table>
+</patch>

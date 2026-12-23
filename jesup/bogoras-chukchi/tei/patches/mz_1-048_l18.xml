@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-048_l18…mz_1-048_l30 on 1-048. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-048` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-048" first="mz_1-048_l18" last="mz_1-048_l30" seen="9e09e68d16" status="proposed" by="model:claude-opus-5-5" note="Start of the Pacific-coast village list: the centred small-caps CHUKCHEE. is the list's head, then one item per hanging-indented entry; the list continues on 1-049.">
+  <list>
+    <head>CHUKCHEE.</head>
+    <item>Veᵋñ, in Anadyr Bay, near the mouth of the Anadyr River.² The Russians subsequently founded
+a settlement near by, and called it Mariinsky Post. In former times the Chukchee village lay
+nearer the open sea, on the low sandy shore of Geëk Land. Veᵋñ has at present 7 native
+houses and about 40 inhabitants.</item>
+    <item>Mɪˊs˙qᴀn (“hill”), on the west point of the long, narrow island Mɪˊs˙qᴀn,³ in Holy Cross Bay; and
+Rêˊtkên (“clayish”), on the east point of the same island. During my visit in 1901 the former
+village had 3 houses, and, besides, 1 family was living a few miles off; while in two places
+there were 6 tents of some very poor half Maritime, half Reindeer people. The total population
+was 41 (according to the Register, 7 houses, 30 inhabitants). Rêˊtkên had 6 houses with 35
+inhabitants (Register, 6 houses, 22 inhabitants).</item>
+    <item>Farther along the shore, on Cape Wuˊkwên (“stony”), there used to be a small settlement whose
+inhabitants afterwards turned to reindeer-breeding and went inland.</item>
+  </list>
+</patch>

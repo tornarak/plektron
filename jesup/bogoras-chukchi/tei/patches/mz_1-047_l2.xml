@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-047_l2…mz_1-047_l10 on 1-047. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-047` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-047" first="mz_1-047_l2" last="mz_1-047_l10" seen="278e292fc6" status="proposed" by="model:claude-opus-5-5" note="End of the Reindeer Chukchee group list from 1-046: the first item is the runover of the entry begun there (set at the hanging indent), then two hanging-indented entries.">
+  <list>
+    <item>Dol¹ and in Kamchatka, numbering perhaps 80 in all. Owing to the extent of territory covered
+by them, the strength of their herds is very unequal. Their herds also resort to the mountains
+in summer.</item>
+    <item>The White River Group, numbering about 25 camps; and the group in the Peˊqul-ñei Mountains,
+containing the same number.</item>
+    <item>On the so-called Chukchee Peninsula, between Kuluˊči Bay, Holy Cross Bay, and the Pacific Ocean,
+the whole number of reindeer-camps is from about 80 to 100. The herds are not very large,
+owing to the severity of the climate and to scanty pasturage. Almost half of these camps
+obtain the best part of their food from the sea; they keep dog-teams, own skin boats, etc.</item>
+  </list>
+</patch>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-051_l35…mz_1-051_l37 on 1-051. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-051` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-051" first="mz_1-051_l35" last="mz_1-051_l37" seen="a35ac0e94d" status="proposed" by="model:claude-opus-5-5" note="Start of the NORTH OF INDIAN POINT. village list: the centred small-caps heading (footnote 5 on it) is the list's head, then one hanging-indented entry; the list continues on 1-052.">
+  <list>
+    <head>NORTH OF INDIAN POINT.⁵</head>
+    <item>Nepeˊkuten (Eskimo, Napaˊkutak), on the island called Ipeˊkut in Chukchee (Eskimo, Ciˊṛluk⁶),
+the last Aiˊwan village: 4 houses, 37 inhabitants (Register, 5 houses, 52 inhabitants).</item>
+  </list>
+</patch>

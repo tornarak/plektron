@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_2-244_l67…mz_2-244_l73 on 2-244. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 2-244` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-244" first="mz_2-244_l67" last="mz_2-244_l73" seen="1cb85aac18" status="proposed" by="model:claude-opus-5-5" note="Male 'from Dawn' names: two name/rendering pairs set side by side on shared baselines, so a four-column table, one row per printed row, in the ground truth's row order.">
+  <table>
+    <row><cell>Tñeˊnteg̣rew,</cell><cell>The One Descending from Dawn.</cell><cell>Tñeˊnɪntɪn,</cell><cell>The One Thrown from Dawn.</cell></row>
+    <row><cell>Tñečeiˊvun,</cell><cell>The One Coming Afoot from Dawn.</cell><cell>Tñeruˊltɪn,</cell><cell>The One Going Aside from Dawn.</cell></row>
+    <row><cell>Qêˊrg̣ɪnto,</cell><cell>The One Coming out from the Light.</cell><cell>Qêrg̣ukwaˊt,</cell><cell>The One Sticking in the Light.</cell></row>
+  </table>
+</patch>

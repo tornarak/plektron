@@ -11,7 +11,8 @@ applies to nothing, and `harness tei blocks` lists the band again. Read by
   (`<label type="title">`, the work's own title where its text begins), `heading`
   (`<label type="heading">`, outside the ToC), `attribution`
   (`<p rend="attribution">`, the line a text was told by).
-  A table, a gloss list and verse have no kind: they stay the collator's.
+  A table, a gloss list and verse have no kind: each is a structure patch
+  (`tei patch`, `tei/patches/`).
 - **status**: `proposed` renders `#llm`; `ratified` renders `#gt`, which
   `tei validate` re-derives from this table. Ratifying is a human's act: change
   the word.

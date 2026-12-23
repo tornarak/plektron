@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-102_l12…mz_1-102_l24 on 1-102. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-102` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-102" first="mz_1-102_l12" last="mz_1-102_l24" seen="a9d18f779e" status="proposed" by="model:claude-opus-5-5" note="Numbered list of seven reindeer-mosses, one item per printed number; runover lines hang-indented inside their item. The (a)/(b) varieties in 2 and 5 run on in the line, so stay inside their item.">
+  <list>
+    <item>1. Lêˊê-wattaˊp (“genuine moss,” Cetraria Islandica), otherwise called êˊlhu-wattaˊp (“white moss”)
+or koˊo-wattaˊp (“large moss”).</item>
+    <item>2. Qai-wattaˊpqai (“small moss”) or êˊmu-wattaˊp (“fine moss”), small moss with thin tender fibres.
+There are two varieties of different color: (a) kɪˊmčir, black; and (b) loˊᵋqai, light green, like
+the ordinary large moss.</item>
+    <item>3. Kaimaˊ-wattaˊp (“bald moss,” Stenocaulon paschale), otherwise called aᵋm-tal-wattaˊp (“ground-bones
+moss”). It is light green in color, with small round rolls of fibres.</item>
+    <item>4. Koihuˊ-wattaˊp (“glacier moss”), like the ordinary large moss, but dark brown in color.</item>
+    <item>5. Mɪˊrg̣ɪčhɪn, also of two colors: (a) uwaˊla-mɪˊrg̣ɪčhɪn, black, similar to very rough horse-hair tangled
+together; and (b) êᵋw-mɪˊrg̣ɪčhɪn (“wolf’s moss”), similar to wolf’s hair.</item>
+    <item>6. Kaˊkwêl-wattaˊp (“ear-like moss,” Cetraria arctica), in large flaps, and light green in color.
+Sprouts chiefly on burnt ground.</item>
+    <item>7. Aioˊpɪču-wattaˊp (“pricking moss”), of two different colors, — light green and dark brown.</item>
+  </list>
+</patch>

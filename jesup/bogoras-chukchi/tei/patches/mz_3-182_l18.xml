@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-182" first="mz_3-182_l18" last="mz_3-182_l24" seen="4c722a3999" status="proposed" by="model:claude-opus-5-5" note="statistical form set as two side-by-side leader columns divided by a rule: four cells per printed row (item, ooo, item, ooo); the ooo fillers are printed text">
+  <table>
+    <row><cell>Asses and mules</cell><cell>ooo</cell><cell>Corn gathered</cell><cell>ooo</cell></row>
+    <row><cell>Camels and buffaloes</cell><cell>ooo</cell><cell>Tanneries</cell><cell>ooo</cell></row>
+    <row><cell>Catholics</cell><cell>ooo</cell><cell>Tallow-boileries</cell><cell>ooo</cell></row>
+    <row><cell>Protestants</cell><cell>ooo</cell><cell>Pay to a working-man per day</cell><cell>ooo</cell></row>
+    <row><cell>Corn sowed</cell><cell>ooo</cell><cell>Pay to a working-woman per day</cell><cell>ooo</cell></row>
+  </table>
+</patch>

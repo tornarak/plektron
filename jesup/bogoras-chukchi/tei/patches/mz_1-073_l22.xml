@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-073_l22…mz_1-073_l37 on 1-073. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-073` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-073" first="mz_1-073_l22" last="mz_1-073_l37" seen="2a53eebe6a" status="proposed" by="model:claude-opus-5-5" note="Numbered list of the twelve months, one item per printed number; runover lines of 1 and 11 hang-indented inside their item.">
+  <list>
+    <item>1. ɪnp-luˊwleñ-yiˊᵋlhɪn (“old-buck month”), from about the 20th of December to the 20th of January.
+The origin of the name is uncertain.</item>
+    <item>2. Čačanloˊrg̣ɪn (“cold udder [month]”).</item>
+    <item>3. Lêˊê-loˊrg̣ɪn (“genuine udder [month]”).</item>
+    <item>4. G̣roˊ-êˊᵋlhɪn (“calving month”).</item>
+    <item>5. Imlɪˊrɪlɪn (“water [month]”).</item>
+    <item>6. Taˊwtɪñ-yêˊᵋlhɪn (“making-leaves month”).</item>
+    <item>7. Om-yêˊᵋlhɪn (“warm month”) or Aˊno-yêˊᵋlhɪn (“summer month”).</item>
+    <item>8. Neǰ-iˊᵋlhɪn (“rubbing-off-velvet [antlers] month”) or Eleˊ-yiˊᵋlhɪn (“midsummer month”).</item>
+    <item>9. Ñeˊrg̣eǰ-iˊᵋlhɪn (“light-frost month”).</item>
+    <item>10. G̣ɪthaˊ-êˊᵋlhɪn (“autumn month”), called also ɪlv-eiˊñe-yiˊᵋlhɪn (“wild-reindeer rutting month”).</item>
+    <item>11. Yaraˊučɪn, probably from Yaˊraw (“muscles of the back”), because it is supposed that the
+muscles of a reindeer’s back strengthen in mid-winter. The same name, with the same explanation,
+was found among the Koryak of the western shore of Kamchatka in the form
+yaraˊwučɪn. This month is also called by the Chukchee Tuˊr-eᵋče (“new-snow cover”).</item>
+    <item>12. Quˊuleǰ-iˊᵋlhɪn (“shrinking [days] month”).</item>
+  </list>
+</patch>

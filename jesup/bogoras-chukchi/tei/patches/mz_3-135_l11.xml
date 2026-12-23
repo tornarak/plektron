@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_3-135_l11…mz_3-135_l14 on 3-135. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 3-135` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-135" first="mz_3-135_l11" last="mz_3-135_l14" seen="f851a95f24" status="proposed" by="model:claude-opus-5-5" note="Interlinear incantation: the original line, then the word-by-word gloss on two printed lines; the second gloss line holds only the overflow of two glosses ('grandparent', 'thou;'), kept as one line as the print sets it.">
+  <lg>
+    <l>“Vai, vai, vai, ᴇʟaˊnaw-mêˊrg̣a qamêˊ-loᵋ-tɪˊnpɪk g̣ag̣tɪnɪmčaˊw-ê-hɪt;”</l>
+    <l>“There, there, there, (from) mother, woman- in eating face-kicking having received a lesson-art</l>
+    <l>grandparent thou;”</l>
+  </lg>
+</patch>

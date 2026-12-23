@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_3-005_l3…mz_3-005_l13 on 3-005. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 3-005` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-005" first="mz_3-005_l3" last="mz_3-005_l13" seen="e1e06367e1" status="proposed" by="model:claude-opus-5-5" note="Continuation of the CONSANGUINITY table from 3-004 (no head repeated here): native term against English across dot leaders, two cells per row. The cousin-mate term runs over two printed lines and is one cell. The print indents derived terms under their base term; the table does not carry that indent.">
+  <table>
+    <row><cell>Wuˊthɪtčä-čaˊkêt-tɵˊmg̣ɪn (“middle sister-mate”)</cell><cell>Middle sister (said by female).</cell></row>
+    <row><cell>Ñêˊnča-čaˊkêt-tɵˊmg̣ɪn (“younger sister-mate”).</cell><cell>Younger sister (said by female).</cell></row>
+    <row><cell>Yêᵋˊlhɪ-tɵˊmg̣ɪn (“cousin-mate”), more rarely
+Yêᵋˊlo</cell><cell>Male cousin, paternal and maternal.</cell></row>
+    <row><cell>Ñaw-yêᵋˊlhɪ-tɵˊmg̣ɪn (in respect to male cousins)¹</cell><cell>Female cousin, paternal and maternal.</cell></row>
+    <row><cell>Eˊkɪk</cell><cell>Son.</cell></row>
+    <row><cell>Ñeˊekɪk</cell><cell>Daughter.</cell></row>
+    <row><cell>ᴇʟuˊê (pl. ᴇʟuˊwg̣ot)</cell><cell>Grandson and nephew.</cell></row>
+    <row><cell>Ñauʟuˊê</cell><cell>Grand-daughter and niece.</cell></row>
+    <row><cell>ᴇʟoˊo-tɵˊmg̣ɪn²</cell><cell>Parents’ cousin’s son.</cell></row>
+    <row><cell>Ñauʟoˊo-tɵˊmg̣ɪn³</cell><cell>Parents’ cousin’s daughter.</cell></row>
+  </table>
+</patch>

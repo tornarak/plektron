@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-051_l3…mz_1-051_l13 on 1-051. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-051` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-051" first="mz_1-051_l3" last="mz_1-051_l13" seen="5bdd203b9a" status="proposed" by="model:claude-opus-5-5" note="Last entries of the CHUKCHEE village list (head on 1-048): one item per hanging-indented entry; no heading in this band.">
+  <list>
+    <item>Valkaˊʟ̣ên (“having houses of whale’s jaw-bone”), which had during my visit 4 houses with 28 people
+(Register, 7 houses, 39 inhabitants). The underground houses alluded to in the name went
+out of use long ago, and the inhabitants now live in large “genuine houses” of the usual type.¹</item>
+    <item>ᴇˊnmɪlɪn (“craggy”), in the Aiˊwan Eskimo language Tɪkɪˊvak, which lies five miles farther on, along
+the shore. It had 17 houses, and a mile from it 2 more, with a total population of 126 (Register,
+19 houses, 104 inhabitants).</item>
+    <item>Nuˊnlig̣ren (see Plate I, Fig. 2), which had 17 houses in one place, and 4 in another near by, with
+a population of 104 (Register, 25 houses, 110 inhabitants).</item>
+    <item>Aˊčon, the last Chukchee village, which had during my visit 5 houses with 24 inhabitants. They
+were very poor Reindeer people, who had turned to seal-hunting as a last resort, but were not
+successful even at that (Register, 4 houses, 19 inhabitants).</item>
+  </list>
+</patch>

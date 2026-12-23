@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_2-245_l4…mz_2-245_l5 on 2-245. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 2-245` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-245" first="mz_2-245_l4" last="mz_2-245_l5" seen="89c71c010b" status="proposed" by="model:claude-opus-5-5" note="Women's Dawn/Light names: two name/rendering pairs set side by side on shared baselines, so a four-column table, one row per printed row, in the ground truth's row order.">
+  <table>
+    <row><cell>Tñeñeˊut,</cell><cell>The Woman from Dawn.</cell><cell>Qêˊrg̣ɪña,</cell><cell>The Woman from Light.</cell></row>
+    <row><cell>Qêrg̣uˊkwa-ñaˊut,</cell><cell>The Woman Sticking in Light.</cell></row>
+  </table>
+</patch>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-046_l6…mz_1-046_l50 on 1-046. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-046` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-046" first="mz_1-046_l6" last="mz_1-046_l50" seen="e2032e5ec0" status="proposed" by="model:claude-opus-5-5" note="List of Reindeer Chukchee groups: one item per hanging-indented entry, smaller type; the last entry runs over to the next page.">
+  <list>
+    <item>The Indighirka and Alaseya Group, along the rivers of the same names, — 13 camps, with a population
+of about 150 souls. This is the most westerly group, and its territory is surrounded by
+districts inhabited by Yakut and Tungus. Some of its reindeer-herds consist of as many as
+5,000 head, and their owners reguiarly supply the Russian town of Sredne-Kolymsk and other
+settlements with meat.</item>
+    <item>The Western Kolyma Group, as the name indicates, on the tundra to the west of the Kolyma
+River, — about 35 camps, with a population of 400 souls. This group, on account of a severe
+epidemic of small-pox, which in 1884 devastated it and caused one-third of the population to
+perish, is rather on the decrease. After the epidemic many large herds, left without guards,
+disintegrated, and joined the herds of wild reindeer; while some of the western camps, who
+formerly lived in this district, recrossed the Kolyma River and re-occupied their former territory.</item>
+    <item>The Dry Anui Group, between the Arctic Ocean and the Dry Anui River. This group is the
+largest of all, and its camps extend at intervals of from five to ten miles from the right bank
+of the Kolyma, along the Anui, to the confines of the Chaun tundra. The camps number
+about 100. Their herds are not very large, for the most part consisting of from 300 to 400
+head, which is sufficient to supply two families (i. e., from ten to fifteen persons, the average
+size of a camp) with meat, clothing, and trading-skins. Several herds, however, number 2,000-
+3,000 animals. Farther to the east the herds of this group are of larger size.</item>
+    <item>The Large Anui Group, consisting of hardly 20 camps. Their number has been considerably depleted
+by migration southward to the rivers Oloi and Omolon, where at present the most southerly
+portion of the tribe is living. This is a group of about 45 camps, with a population of 500
+souls. Some of their herds are as large as those of the Indighirka, and supply two Russian
+towns — Sredne-Kolymsk and Gishiginsk — with meat. They have no access to the sea,
+however, and consequently live in the mountains during the summer months, so that there have
+been considerable losses in reindeer among them from time to time.</item>
+    <item>The Upper Anadyr Group, which comprises about 30 camps. These also resort to the mountains
+in summer. Of late their herds, too, have been greatly reduced.</item>
+    <item>The Chaun Group, — about 50 camps, living on the tundra near Chaun Bay. They are separated
+from the Anui Group by the mountains of the watershed. Their herds, like those of the Eastern
+Anui, number about 400 or 500 head, though more numerous herds also occur. The same may
+be said of</item>
+    <item>The Erri Group, whose territory lies farther to the east, and which is made up of about the same
+number (40-50) of camps.</item>
+    <item>The Oˊnmɪlɪn (“the inland one”) Group, living between the north bank of the Anadyr River and
+Holy Cross Bay, — about 60 camps. It varies considerably in the proportion and distribution
+of its herds. Many camps are very poor, and live on fish and seal three seasons out of four,
+while others are well-to-do. This whole group includes a number of Maritime Chukchee from
+the Pacific villages who have turned reindeer-breeders within the last thirty years. Their herds
+have not yet had time to become very large.</item>
+    <item>The Telqäˊp Group, called by the Russians Tumanskiye Chukchee (Туманскіе Чукчи), — about 50
+camps. Their herds are of moderate size (400-500 head). These are the roughest and most
+indomitable of all the Chukchee, and in former times were the leaders in the wars against
+the Koryak.</item>
+    <item>The camps along the river Utteˊg̣nɪčen, a southern affluent of the Anadyr (called by the Russians
+Big River), and farther on along the Koryak border, including those scattered on the Parapolsky</item>
+  </list>
+</patch>

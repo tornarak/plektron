@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_2-245_l10…mz_2-245_l14 on 2-245. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 2-245` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-245" first="mz_2-245_l10" last="mz_2-245_l14" seen="e980fe1f45" status="proposed" by="model:claude-opus-5-5" note="Names from a person's character: two name/rendering pairs set side by side on shared baselines, so a four-column table, one row per printed row, in the ground truth's row order.">
+  <table>
+    <row><cell>Omrɪˊɪrg̣ɪn,</cell><cell>The Strong One.</cell><cell>Aiñaˊɪrg̣ɪn,</cell><cell>The (Loud) Crying One.</cell></row>
+    <row><cell>Ranaˊwkurg̣ɪn,</cell><cell>The Straight One.</cell><cell>Oˊmrɪña,</cell><cell>The Strong Woman.</cell></row>
+    <row><cell>Ranaˊwñaw,</cell><cell>The Straight Woman.</cell></row>
+  </table>
+</patch>

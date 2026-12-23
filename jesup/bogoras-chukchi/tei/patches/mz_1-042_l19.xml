@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-042" first="mz_1-042_l19" last="mz_1-042_l40" seen="a48d831829" status="proposed" by="model:claude-opus-5-5" note="Two two-column tables of village names, Chukchee against Aiwan, each under its centred coast heading; the italic column titles are label rows.">
+  <table>
+    <head>ON THE ARCTIC COAST.</head>
+    <row role="label"><cell>Chukchee.</cell><cell>Aiˊwan.</cell></row>
+    <row><cell>Neˊᵋs˙qᴀn.</cell><cell>Naˊs˙kok (“head”).</cell></row>
+    <row><cell>Kuluˊči.</cell><cell>Kuluˊsik (“old iceberg”).</cell></row>
+    <row><cell>Iqäˊlurun.</cell><cell>Iqaˊluwhak (fish of the species Gadus wachna).</cell></row>
+  </table>
+  <table>
+    <head>ON THE PACIFIC COAST.</head>
+    <row role="label"><cell>Chukchee.</cell><cell>Aiˊwan.</cell></row>
+    <row><cell>Nɪg̣čɪˊen.</cell><cell>Nɪxcɪˊṛak (from nɪˊxcak, “ringed seal”).</cell></row>
+    <row><cell>Nunäˊᵋmun.</cell><cell>Nunaˊmo (“land’s end”).</cell></row>
+    <row><cell>Čeˊwɪn.</cell><cell>Caˊvik (“knife”).</cell></row>
+    <row><cell>Ceˊčin.</cell><cell>Teˊsik.¹</cell></row>
+    <row><cell>Mečiˊwmɪn.</cell><cell>Meˊsik.</cell></row>
+  </table>
+</patch>
