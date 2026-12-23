@@ -44,13 +44,13 @@ the method is the 1937 pass's, run by the same tool, and `read-b1937-page`'s
 **The English** section is the coordinator's whole procedure: serial runs of
 about fourteen pages, conventions folded between runs, every doubt read
 against the row's note and then the scan. The two books share one word table
-(`b1937-md/translation-conventions.md`), so a Russian word reads the same in
+(`scratch/chukchi/b1937-md/translation-conventions.md`), so a Russian word reads the same in
 both.
 
     uv run python scratch/chukchi/b1937.py en-units moll-NNN...   # the worklist
     uv run python scratch/chukchi/b1937.py en-check moll-NNN...   # the gate
 
-Its output is `moll-md/en/moll-NNN.en.md`, filed by the entry's number on
+Its output is `moll-NNN.en.md` under `scratch/chukchi/moll-md/en/`, filed by the entry's number on
 the page (the reader's `moll-073:5`) and a digest of the Russian. **Moll is in
 copyright**: this English serves the local reader and the cross-book
 correspondence, and never enters anything published.

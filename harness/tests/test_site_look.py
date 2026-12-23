@@ -20,12 +20,17 @@ GRAIN_LIMIT = 4096
 #: as washed out nearly everywhere: a floor gets treated as the target.
 MIN_CONTRAST = 7.0
 
+#: The hues a word is coloured in: links, marks, the entity families. Held lower,
+#: and still above AA, because the light theme's were set to 5–6:1 on purpose
+#: (252aca85): darker than that, every warm hue reaches the same brown and the
+#: families stop being told apart by colour, which is the only job they have.
+HUE_CONTRAST = 5.0
+HUES = ("accent", "mark", "pin", "water", "flora", "abstract", "lex", "warn",
+        "info", "sel")
+
 #: Text colour → the grounds it is set on. Grain is ignored: it is capped faint.
 TEXT_ON = {
-    **dict.fromkeys(
-        ("fg", "dim", "accent", "mark", "pin", "water", "flora", "abstract",
-         "lex", "warn", "info", "sel"),
-        ("bg", "card")),
+    **dict.fromkeys(("fg", "dim", *HUES), ("bg", "card")),
     "on-board": ("board", "card"),      # the bar's text, and its buttons' faces
     "on-block": ("block",),
 }
@@ -65,9 +70,11 @@ def test_every_text_colour_is_legible_on_its_ground(theme, tokens):
     failing = {
         f"{text} on {ground}": round(_contrast(tokens[text], tokens[ground]), 2)
         for text, grounds in TEXT_ON.items() for ground in grounds
-        if _contrast(tokens[text], tokens[ground]) < MIN_CONTRAST
+        if _contrast(tokens[text], tokens[ground])
+        < (HUE_CONTRAST if text in HUES else MIN_CONTRAST)
     }
-    assert not failing, f"{theme}: under {MIN_CONTRAST}:1: {failing}"
+    assert not failing, (f"{theme}: under {MIN_CONTRAST}:1 (a hue, "
+                         f"{HUE_CONTRAST}:1): {failing}")
 
 
 def test_the_two_dark_blocks_say_the_same_thing():
