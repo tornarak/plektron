@@ -1,7 +1,7 @@
 {
  "ref": "1-044",
  "proposal": "review/1-044/proposal.json",
- "saved_at": "2026-08-05T11:00:59-0400",
+ "saved_at": "2026-12-23T04:54:47-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -160,8 +160,9 @@
    "edited": false
   },
   "39": {
-   "text": "”).",
-   "edited": false
+   "text": "“).",
+   "edited": true,
+   "note": "wrong way"
   },
   "40": {
    "text": "Summer +10.37° “ (+50.67° “)",

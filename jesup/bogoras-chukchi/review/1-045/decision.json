@@ -1,7 +1,7 @@
 {
  "ref": "1-045",
  "proposal": "review/1-045/proposal.json",
- "saved_at": "2026-08-05T15:01:41-0400",
+ "saved_at": "2026-12-23T04:54:47-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -36,28 +36,34 @@
    "edited": false
   },
   "8": {
-   "text": "Spring — 13.4° ” (+ 7.88° ”)",
-   "edited": false
+   "text": "Spring — 13.4° “ (+ 7.88° “)",
+   "edited": true,
+   "note": "ditto"
   },
   "9": {
-   "text": "— 13.2° ” (+ 8.24° ”).",
-   "edited": false
+   "text": "— 13.2° “ (+ 8.24° “).",
+   "edited": true,
+   "note": "ditto"
   },
   "10": {
-   "text": "Summer + 9.0° ” (+48.20° ”)",
-   "edited": false
+   "text": "Summer + 9.0° “ (+48.20° “)",
+   "edited": true,
+   "note": "ditto"
   },
   "11": {
-   "text": "+12.6° ” (+54.68° ”).",
-   "edited": false
+   "text": "+12.6° “ (+54.68° “).",
+   "edited": true,
+   "note": "ditto"
   },
   "12": {
-   "text": "Fall — 4.4° ” (+24.08° ”)",
-   "edited": false
+   "text": "Fall — 4.4° “ (+24.08° “)",
+   "edited": true,
+   "note": "ditto"
   },
   "13": {
-   "text": "— 7.6° ” (+18.34° ”).",
-   "edited": false
+   "text": "— 7.6° “ (+18.34° “).",
+   "edited": true,
+   "note": "ditto"
   },
   "14": {
    "text": "Average — 6.9°C. (+19.58° F.) — 7.6°C. (+18.34° F.).",
@@ -81,55 +87,64 @@
   },
   "19": {
    "text": "The average temperature at Piˊlhäqäi (Pitlekai), Arctic Sea,³ is as follows: —",
-   "edited": false
+   "edited": true
   },
   "20": {
    "text": "October — 5.20° C.",
    "edited": false
   },
   "21": {
-   "text": "November —16.58°",
-   "edited": false
+   "text": "November —16.58° “",
+   "edited": true,
+   "note": "ditto"
   },
   "22": {
-   "text": "December —22.80° ” Average for winter months,",
-   "edited": false
+   "text": "December —22.80° “ Average for winter months,",
+   "edited": true,
+   "note": "ditto"
   },
   "23": {
-   "text": "January —25.06° ”",
-   "edited": false
+   "text": "January —25.06° “",
+   "edited": true,
+   "note": "ditto"
   },
   "24": {
    "text": "—24.32° C. (—11.81° F.).",
    "edited": false
   },
   "25": {
-   "text": "February —25.09° ”",
-   "edited": false
+   "text": "February —25.09° “",
+   "edited": true,
+   "note": "ditto"
   },
   "26": {
-   "text": "March —21.65° ” Average for spring months,",
-   "edited": false
+   "text": "March —21.65° “ Average for spring months,",
+   "edited": true,
+   "note": "ditto"
   },
   "27": {
-   "text": "April —18.93° ”",
-   "edited": false
+   "text": "April —18.93° “",
+   "edited": true,
+   "note": "ditto"
   },
   "28": {
    "text": "—15.79° C. (+3.58° F.).",
    "edited": false
   },
   "29": {
-   "text": "May — 6.79°",
-   "edited": false
+   "text": "May — 6.79° “",
+   "edited": true,
+   "note": "ditto"
   },
   "30": {
-   "text": "June — 0.6° ”",
-   "edited": false
+   "text": "June — 0.6° “",
+   "edited": true,
+   "note": "ditto"
   },
   "31": {
-   "text": "July (1-17) + 2.68° ”",
-   "edited": false
+   "text": "July (1-17) + 2.68° “",
+   "edited": true,
+   "note": "ditto"
   },
   "32": {
    "text": "Absolute maximum, +11.5° C. (+52.7° F.); absolute minimum, —46.1° C. (—50.98° F.).",
