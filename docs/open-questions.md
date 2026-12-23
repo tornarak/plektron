@@ -235,6 +235,19 @@ in for an unread glyph.
   `Anadyrsk` — a fortress on the middle river that the store had filed as
   Mariinsky Post at its mouth. A
   card derived from the claims would have listed one sense.
+
+  **Nobody answers the 113 now.** The collator settled a candidate on the page,
+  and nobody edits a page since collation retired (2026-12-19), so each comment
+  now says it waits on an occurrence ruling. That would be a store keyed as a
+  language override is, (book-qualified page, line `@ID`, form), saying which
+  entity the occurrence means or `none`, at a rank, with `tei rulings` reporting
+  a row whose line no longer carries its form. Not built.
+- **A page that prints no folio has no ruling to say so.** `1-359` (the
+  Explanatory Note) parses no folio from any zone, so its `<pb>` has no `@n`, the
+  ToC join does not run, and the page comment can only say a gt/ocr/ correction
+  or a folio ruling would answer it. The collator wrote `@n` by hand. A folio
+  ruling, keyed by ref, would carry either the folio the page prints and the
+  recognizer missed or the fact that it prints none. Not built; one page wants it.
 - ~~**The collator's contract has not contracted with the pass.**~~ **Done
   2026-12-19**: the 68 KB contract is retired with the pass, and replaced by the
   structure-patch contract, `.claude/agents/structure-patcher.md`, a seventh of

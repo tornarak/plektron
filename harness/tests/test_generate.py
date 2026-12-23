@@ -1509,14 +1509,15 @@ def test_an_expected_heading_not_printed_is_a_named_question(tmp_path):
     something is true of this page that a reader has to settle — a head broken
     across a line end, a zone merged into the prose, a heading straddling the page
     boundary, or a ToC folio off by one. The comment names the id, the title and the
-    element to write, because a question a reader cannot act on is not a question."""
+    stores that answer it, because a question a reader cannot act on is not a
+    question — and nobody edits a generated page, so no element to write."""
     doc, rep = _joined(tmp_path,
                        [_entry("chVIII", "Food", 11, level=1, number="VIII")],
                        ["of the moment by young men or boys, and the"])
     assert rep["milestones_missing"] == 1
     assert "expected milestone for chVIII (Food) not found on this page" in doc
-    assert '<milestone unit="chapter" n="chVIII"/>' in doc      # what to write
-    assert 'resp="#mz"' not in doc                              # not what a rule wrote
+    assert "`harness zones edit`" in doc and "edition/toc.json if the folio" in doc
+    assert "<milestone" not in doc                              # nothing wrote one
 
 
 def test_no_printed_folio_means_the_join_did_not_run(tmp_path):

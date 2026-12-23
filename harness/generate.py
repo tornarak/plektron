@@ -1153,6 +1153,13 @@ def _emit(full: str, spans: list, indent: str) -> str:
 #: A block that is a number and its full stop and nothing else (`17.`).
 _NUMBER_LINE = re.compile(r"\s*(\d{1,3})\.\s*$")
 
+#: **A page comment names what answers it, never an edit.** Nobody edits a
+#: generated page, so "link it" or "write @n" is an instruction nobody can
+#: follow; each comment says which store or verb settles the question, and where
+#: none exists yet, that it waits on one.
+_OCCURRENCE = ("What this occurrence means waits on an occurrence ruling, "
+               "a store not yet built (docs/open-questions.md)")
+
 
 def comment_safe(text: str) -> str:
     """`text` as an XML comment may hold it: no `--`, which XML forbids there.
@@ -1186,7 +1193,7 @@ def _commentary_check(rows: list[tuple[int, str]], folio: str | None,
         return []
     return [f'      <!-- commentary heading for № {nums[0]} on folio {folio}, '
             f'but edition/toc.json prints its notes at folio {entry["notes"]}. '
-            f'One of the two is misread -->']
+            f'One of the two is misread: correct gt/ocr/ or edition/toc.json -->']
 
 
 def margin_numbers(recs: list[dict], root: Path, ref: str) -> dict[int, tuple[str, str]]:
@@ -1466,20 +1473,18 @@ def build(ref: str, root: Path = Path("."),
                        f'**not at a line end** — the compositor\'s measure does '
                        f'not account for it, which is why this is a question and '
                        f'a line-broken spelling is not. Either the page really '
-                       f'sets the hyphen, in which case say so and leave it '
-                       f'unlinked, or the lines are out of reading order and the '
-                       f'join never saw the break — which is a defect in '
-                       f'`gt/zones/`, not something to fix here')
+                       f'sets the hyphen, and the store wants an alias with it, '
+                       f'or the lines are out of reading order and the join '
+                       f'never saw the break, which `harness zones edit` '
+                       f'corrects')
             elif h.get("straddles"):
                 say = (f'{escape(h["ids"][0] if len(h["ids"]) == 1 else " or ".join(h["ids"]))}'
                        f', but the form straddles a Tier-1 handle without '
                        f'matching it — no rule may say where the name ends. '
-                       f'Link it around the handle if the page means this one, '
-                       f'or delete this comment')
+                       f'{_OCCURRENCE}')
             elif len(h["ids"]) > 1:
-                say = (f'ambiguous — {escape(" or ".join(h["ids"]))}. Link the '
-                       f'one this sentence means, or delete this comment if it '
-                       f'means neither')
+                say = (f'ambiguous — {escape(" or ".join(h["ids"]))}, and only '
+                       f'this sentence says which. {_OCCURRENCE}')
             elif h["auto"] and h["status"] != "ratified":
                 # `auto_forms` withholds a link for three reasons and the reader
                 # can act on only one of them at a time. Saying `auto: no` when
@@ -1487,14 +1492,13 @@ def build(ref: str, root: Path = Path("."),
                 # is already right.
                 say = (f'{escape(h["ids"][0])}, whose entry is still '
                        f'`{escape(h["status"])}` — a rule may not link an '
-                       f'unaudited entry. Link it if the page means this one; '
-                       f'`harness entity ratify {escape(h["ids"][0])}` is what '
-                       f'lets the rule do it everywhere else')
+                       f'unaudited entry. `harness entity ratify '
+                       f'{escape(h["ids"][0])}` links it here and everywhere '
+                       f'else')
             else:
                 say = (f'{escape(h["ids"][0])}, but the store marks this form '
                        f'`auto: no` — it means other things elsewhere in the '
-                       f'book. Link it if the page means this one, or delete '
-                       f'this comment')
+                       f'book. {_OCCURRENCE}')
             # Always the page's spelling. It equals the store's form wherever the
             # two do not differ, so the conditional only ever chose the store's
             # word for the one case that now reaches other branches too.
@@ -1531,13 +1535,13 @@ def build(ref: str, root: Path = Path("."),
                 say = (f'the corpus sets both away from a line end — '
                        f'{v["hyphenated"]}× {escape(v["token"])!r} against '
                        f'{v["joined"]}× {escape(v["resolved"])!r} — so nothing '
-                       f'mechanical decides this one. Read the page and close '
-                       f'the hyphen or leave it')
+                       f'mechanical decides this one. Rule the word close or '
+                       f'keep in rulings/hyphens.md')
             else:
                 say = (f'the corpus sets neither {escape(v["token"])!r} nor '
                        f'{escape(v["resolved"])!r} away from a line end, so no '
-                       f'page witnesses the spelling. Read this one, and close '
-                       f'the hyphen or leave it')
+                       f'page witnesses the spelling. Rule the word close or '
+                       f'keep in rulings/hyphens.md')
             body.append(f'      <!-- line-end hyphen, line {v["line"]}: '
                         f'{comment_safe(say)} -->')
         hyph_open[:] = [h for h in hyph_open if not take(h)]
@@ -1549,9 +1553,10 @@ def build(ref: str, root: Path = Path("."),
         body.append('      <pb/>')
         body.append(_opens_comment(ref, root))
         body.append('      <!-- generator: no folio parsed from any of '
-                    'RunningTitleZone, QuireMarksZone, NumberingZone. Read it off '
-                    'the page and write @n, or say in your report that the page '
-                    'prints none -->')
+                    'RunningTitleZone, QuireMarksZone, NumberingZone. A folio '
+                    'the recognizer misread is a gt/ocr/ correction; that the page '
+                    'prints none waits on a folio ruling, a store not yet built '
+                    '(docs/open-questions.md) -->')
     else:
         body.append(f'      <pb n="{escape(str(folio))}"/>')
         body.append(_opens_comment(ref, root))
@@ -1707,8 +1712,8 @@ def build(ref: str, root: Path = Path("."),
                 # new instance is answered there too, so it asks for a report line.
                 out.append(
                     '      <!-- figure with no number: no number parsed from this '
-                    'caption in gt/fig/. Say in your report whether the page '
-                    'prints one -->')
+                    'caption in gt/fig/. Number it in edition/figure_numbers.json, '
+                    'or mark it unnumbered there if the book numbers it nowhere -->')
             attr = f' n="{escape(n)}"' if n else ""
             if f["caption"]:
                 out.append(f'      <figure{attr}>\n'
@@ -2004,18 +2009,23 @@ def build(ref: str, root: Path = Path("."),
                     "text": " / ".join(t for _, t in rows)})
             body.append('      <!-- unresolved zone (MainZone-Other): a heading, a '
                         'table, verse, or a caption — the store does not '
-                        'distinguish them. Give it its real shape; a milestone '
-                        'above it means the ToC recognized a head at its front, '
-                        'and not that the whole block is one -->')
+                        'distinguish them. A paragraph, quotation or heading is '
+                        'a rulings/blocks.md row (`harness tei blocks`); a table, '
+                        'list, verse or dialogue a structure patch (`harness tei '
+                        'patch`). A milestone above it means the ToC recognized a '
+                        'head at its front, and not that the whole block is one -->')
             if refusal:
                 body.append(f'      <!-- patch refused, {comment_safe(refusal)} '
-                            f'(tei/patches/{key[1]}.xml) -->')
+                            f'(tei/patches/{key[1]}.xml): `harness tei patch '
+                            f'{ref}` with its by flag drafts it again to revise -->')
             body.extend(marks)
             body.append(f'      <p>{inner}</p>')
         else:
             unknown.add(label)
             body.append(f'      <!-- unknown zone label {label!r}: the generator '
-                        f'has no rule for it, so its lines are here as prose -->')
+                        f'has no rule for it, so its lines are here as prose. '
+                        f'Relabel the band in `harness zones edit`, or give the '
+                        f'generator a rule for the label -->')
             body.append(f'      <p>{rendered(rows)}</p>')
         flush_candidates()
 
@@ -2067,17 +2077,18 @@ def build(ref: str, root: Path = Path("."),
             f'      <!-- expected milestone for {escape(e["id"])} '
             f'({escape(e["title"])}) not found on this page: edition/toc.json opens '
             f'it at folio {printed}, which is the folio this page prints, and '
-            f'{why}. Write <milestone unit="{MILESTONE_UNITS[e["level"]]}" '
-            f'n="{escape(e["id"])}"/> where the page opens it, or say in your '
-            f'report that the page does not print this heading -->')
+            f'{why}. If the head is printed here, it is answered upstream: '
+            f'`harness zones edit` so it opens its own band, a gt/ocr/ correction '
+            f'if its title is misread, or edition/toc.json if the folio is -->')
     if printed is None:
         # Not the same finding as "the ToC has no such entry", and reporting it as
         # one would be the fluent-nonsense failure in miniature: nothing said which
         # headings open here, because nothing knew what folio this is.
         body.append('      <!-- ToC join did not run: this page prints no arabic '
-                    'folio, so nothing said which headings open on it. If a '
-                    'heading is printed here, match it yourself against '
-                    'toc_window -->')
+                    'folio, so nothing said which headings open on it. The join '
+                    'waits on the folio: a gt/ocr/ correction if the recognizer '
+                    'missed it, else a folio ruling, a store not yet built '
+                    '(docs/open-questions.md) -->')
 
     if notes:
         # **Split at the printed marker, and the marker is marked where it
@@ -2116,11 +2127,11 @@ def build(ref: str, root: Path = Path("."),
             elif not n:
                 body.append(
                     '      <!-- note (no marker): no marker at the head of this '
-                    'note. Either the recognizer dropped it, or this is '
-                    'foot-text running over from the previous page — which the '
-                    'book does once or twice. Read the page: if it is a note, '
-                    'set @n from its printed marker; if it is a continuation, '
-                    'leave it here with no @n -->')
+                    'note. Either the recognizer dropped it, which is a gt/ocr/ '
+                    'correction, or this is foot-text running over from the '
+                    'previous page — which the book does once or twice, and '
+                    'which rulings/notes.md rules by its first line, '
+                    f'{line_ids.get(head) or "#" + str(head)} -->')
             body.append(f'      <note{f' n="{n}"' if n else ""} '
                         f'place="bottom">{text}</note>')
         flush_candidates()
@@ -2131,7 +2142,8 @@ def build(ref: str, root: Path = Path("."),
         if rows:
             body.append(f'      <!-- {len(buckets[-1])} line(s) inside no zone. '
                         f'Usually artwork the segmenter raised a baseline on; '
-                        f'occasionally a missing zone. Delete or place them -->')
+                        f'occasionally a missing zone. `harness zones edit` '
+                        f'places or discards them -->')
             body.append(f'      <p>{rendered(rows)}</p>')
             flush_candidates()
 
