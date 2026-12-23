@@ -1116,8 +1116,11 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
    text — the printer's way of carrying the eye across a gap this layout does
    not have — and reproducing them would put marks on the page that are in no
    store. The right edge does the same work. */
-.run ul { list-style:none; padding:0; margin:0 }
-.run li { display:flex; align-items:baseline; gap:.5rem;
+/* **Not a chapter's.** A chapter is a run too (`run-chapter`), and its text holds
+   the book's own lists: matched there, `display:flex` made every word, link and
+   form of an item a column of its own. */
+.run:not(.run-chapter) ul { list-style:none; padding:0; margin:0 }
+.run:not(.run-chapter) li { display:flex; align-items:baseline; gap:.5rem;
   padding:.1rem 0 .1rem 3.2rem; position:relative }
 .run .page-no { margin-left:auto; font-variant-numeric:tabular-nums;
   white-space:nowrap; color:var(--dim) }
