@@ -581,6 +581,74 @@ def columned_order(recs: list[dict], rulings: list[dict]) -> list[dict]:
     return out
 
 
+#: The line moves, beside the column rulings: a reading of the page's order that
+#: no banding rule can make.
+ORDER_JSON = "_order.json"
+ORDER_SIDES = ("before", "after")
+
+
+def order_rulings(ref: str, root: Path = Path(".")) -> list[dict]:
+    """This page's moves from `gt/zones/_order.json`: `{line, before|after, note}`,
+    each a line `@ID` set immediately before or after another.
+
+    **A brace is what banding cannot read.** A value centred against a brace of
+    three alternatives sits level with the middle one, so it bands into that row:
+    `3-171`'s "10 red foxes." falls between the second and third kettles it is the
+    price of, `1-359`'s "Čeˊčin Bay" between the two Russian names braced against
+    it, and `1-045`'s second line of a braced average between the months it
+    averages. Which line belongs where is a reading of the page, so it is a
+    human's ruling with a required note, as a column ruling is.
+
+    **Moves, not a whole order**, so a ruling names the two lines it is about and
+    nothing else on the page depends on it. Applied in file order, after the
+    column rulings, by `page_lines`, so every consumer of reading order inherits
+    them. A move whose lines the page does not hold does nothing here and is an
+    error in `tei rulings`. **A malformed file raises**, for the column file's
+    reason: a lost ruling reorders text with no signal at all.
+    """
+    import json
+
+    from .zones import zone_dir
+    p = zone_dir(root) / ORDER_JSON
+    if not p.exists():
+        return []
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{p}: not readable JSON ({e}) — an order ruling lost "
+                         "would silently reorder its page") from e
+    rows = data.get(norm_ref(ref), [])
+    for r in rows:
+        sides = [s for s in ORDER_SIDES if s in r]
+        line = r.get("line")
+        if not (isinstance(line, str) and line and len(sides) == 1
+                and isinstance(r[sides[0]], str) and r[sides[0]] not in ("", line)
+                and str(r.get("note", "")).strip()):
+            raise ValueError(f"{p}: {ref}: {r!r} — an order ruling needs a line, "
+                             "exactly one of before or after naming another line, "
+                             "and a note")
+    return rows
+
+
+def moved_order(recs: list[dict], moves: list[dict]) -> list[dict]:
+    """`recs` in reading order with each move applied in turn: the named line
+    taken out and set immediately before or after its anchor. A move naming a line
+    the page does not hold is skipped (`rulings.dead` reports it). Ranks follow
+    the new order."""
+    out = list(recs)
+    for m in moves:
+        side = "before" if "before" in m else "after"
+        ids = [r.get("line_id") for r in out]
+        if m["line"] not in ids or m[side] not in ids:
+            continue
+        rec = out.pop(ids.index(m["line"]))
+        at = [r.get("line_id") for r in out].index(m[side])
+        out.insert(at if side == "before" else at + 1, rec)
+    for rank, r in enumerate(out):
+        r["y_rank"] = rank
+    return out
+
+
 # A line this much inside a `GraphicZone-FigDesc` is that caption, not body text.
 # Fraction of the *line's* area, so a caption line inside a large zone still scores
 # ~1.0 and a body line merely adjacent to one scores ~0.
@@ -828,8 +896,11 @@ def page_lines(alto_path: Path, root: Path | None = None,
         for rec in out[before:]:
             rec["src"] = "corr"
             rec["in_figdesc"] = rec["in_graphic"] = rec["figdesc_straddle"] = None
-        if rulings := column_rulings(found, at):
-            return columned_order(out, rulings)
+        rulings = column_rulings(found, at)
+        out = columned_order(out, rulings) if rulings else reading_order(out)
+        if moves := order_rulings(found, at):
+            out = moved_order(out, moves)
+        return out
     return reading_order(out)
 
 

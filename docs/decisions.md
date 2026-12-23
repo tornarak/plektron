@@ -1718,6 +1718,7 @@ Each question turned out to have a key outside the page:
 - the seam's ink witness, a measurement (`data/opens.json`);
 - an unnumbered figure, its zones (`edition/figure_numbers.json`);
 - a two-column list's reading order, a band (`gt/zones/_columns.json`);
+- a braced line's place in the order, the line (`gt/zones/_order.json`);
 - what a `MainZone-Other` band is, its two end lines (`rulings/blocks.md`).
 
 **The stores have a directory of their own**, `rulings/` in the text and in the

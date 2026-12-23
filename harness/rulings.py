@@ -315,8 +315,7 @@ BLOCKS = "blocks.md"
 #: `title` is the work's own title where its text begins (`1-021`'s `THE
 #: CHUKCHEE.`), which outranks every heading in it and is none of the ToC's.
 #: A table, a gloss list and verse are not here: building rows, entries or lines
-#: is a reading of the scan, and stays the collator's (`docs/open-questions.md`,
-#: the editor's ruling of 2026-12-18).
+#: is a reading of the scan, and is a structure patch (`PATCHES` below).
 BLOCK_KINDS = ("p", "quote", "paraphrase", "title", "heading", "attribution")
 #: Who proposed a block ruling. `ed` is the editor's own act; a model names
 #: itself, so a rewritten contract can find what it ruled under the old one.
@@ -987,7 +986,8 @@ class Consulted:
 #: reason: the misprint reads as printed, and nothing asks about it again.
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
               "override": "error", "columns": "error", "block": "report",
-              "seam": "report", "patch": "report", "erratum": "error"}
+              "seam": "report", "patch": "report", "erratum": "error",
+              "order": "error"}
 
 
 def _column_rows(root: Path) -> dict[str, list[dict]]:
@@ -1022,6 +1022,41 @@ def _dead_columns(root: Path) -> list[dict]:
                             "why": f"the band holds {left} line(s) left of x{c['split']} "
                                    f"and {right} right of it"
                                    + ("" if alto.exists() else "; the page has no gt/ocr/")})
+    return out
+
+
+def _order_rows(root: Path) -> dict[str, list[dict]]:
+    import json
+
+    from .lines import ORDER_JSON
+    from .zones import zone_dir
+    p = zone_dir(root) / ORDER_JSON
+    if not p.exists():
+        return {}
+    return {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items()
+            if not k.startswith("_")}
+
+
+def _dead_orders(root: Path) -> list[dict]:
+    """A line move is live while its page holds both lines it names. Dead, it
+    moves nothing, and the brace it set right reads as banding sets it, which is
+    the column ruling's reason for an error."""
+    from .layout import stem_for
+    from .lines import ORDER_SIDES, order_rulings, page_lines
+    out = []
+    for ref in _order_rows(root):
+        alto = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+        ids = ({r.get("line_id") for r in page_lines(alto, root, ref=ref)}
+               if alto.exists() else set())
+        for m in order_rulings(ref, root):
+            side = next(s for s in ORDER_SIDES if s in m)
+            missing = [i for i in (m["line"], m[side]) if i not in ids]
+            if missing:
+                out.append({"kind": "order",
+                            "key": f"{ref} {m['line']} {side} {m[side]}",
+                            "cost": DEAD_COSTS["order"],
+                            "why": f"the page holds no line {', '.join(missing)}"
+                                   + ("" if alto.exists() else "; it has no gt/ocr/")})
     return out
 
 
@@ -1081,6 +1116,7 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "why": "the form stands on no such line; lookup falls "
                                 "through to the form table"})
     rows.extend(_dead_columns(root))
+    rows.extend(_dead_orders(root))
     ruled_seams = seams(root)
     for ref in sorted(ruled_seams):
         if used.gaps.get(ref, ("", ""))[1] != "ruled":
@@ -1136,7 +1172,8 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
               "form": len(languages(root)), "override": len(language_overrides(root)),
               "columns": sum(len(v) for v in _column_rows(root).values()),
               "block": len(ruled_blocks), "seam": len(ruled_seams),
-              "patch": len(ruled_patches), "erratum": len(ruled_errata)}
+              "patch": len(ruled_patches), "erratum": len(ruled_errata),
+              "order": sum(len(v) for v in _order_rows(root).values())}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

@@ -23,7 +23,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all | `ocr edit` (geometry), `ocr restore --commit` (text) |
 | `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `restore` copies this skeleton into it. Derived, ignored | `ocr predict` |
 | `gt/fig/` | 252 figure ALTOs, geometry only, **no `TextLine` at all** | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) |
-| `gt/zones/` | the **current** segmentation: seven types, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json gt/zones/_columns.json` | `zones edit` |
+| `gt/zones/` | the **current** segmentation: seven types, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json gt/zones/_columns.json gt/zones/_order.json` | `zones edit` |
 | `mz/zones/` | what the trained segmenter emitted: raw kraken ALTO, free polygons, kraken's ids. Derived, ignored | `zones predict` |
 | `tei/` | the edition's pages, by rule from `gt/zones/` + `gt/ocr/` + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
@@ -884,6 +884,15 @@ gazetteer on `1-359`, whose lists spliced into each other. `page_lines` applies 
 (`lines.columned_order`), so every consumer of reading order inherits it. Scoped to
 a vertical span with a gutter `split` and a required note; **a malformed file
 raises**, since a ruling lost here reorders text with no signal at all.
+
+`_order.json` is the same kind of reading at the grain of one line: a line set
+immediately before or after another, by `@ID`, with a required note. It exists for
+the brace, which no banding rule reads: a value centred against three braced
+alternatives is level with the middle one, so it bands into that row (`3-171`'s
+price, `1-359`'s name against two Russian ones, `1-045`'s second line of a braced
+average). `page_lines` applies the moves after the columns (`lines.moved_order`),
+in file order; a move whose lines its page does not hold is an error in `tei
+rulings`, and a malformed file raises, for the column file's reason.
 
 The editor's **store selector** (`/`, or the three HUD pills) is orthogonal to the
 itinerary: the itinerary chooses the pages, the selector chooses whose reading of

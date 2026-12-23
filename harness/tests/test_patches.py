@@ -183,6 +183,39 @@ def test_a_draft_is_checked_and_installed_only_when_it_passes(tmp_path):
     assert row["state"] == "spliced"
 
 
+def _move_under(draft: Path) -> None:
+    """The band moves under its draft: the draft keeps a `seen` it no longer has."""
+    text = draft.read_text(encoding="utf-8")
+    old = text.split('seen="', 1)[1].split('"', 1)[0]
+    draft.write_text(text.replace(f'seen="{old}"', 'seen="0000000000"'),
+                     encoding="utf-8")
+
+
+def test_a_bare_skeleton_the_band_moved_under_is_drafted_again(tmp_path):
+    a = _asked(tmp_path)
+    (row,) = report(tmp_path, ["1-021"], by="model:x")
+    draft = tmp_path / row["draft"]
+    _move_under(draft)
+    (row,) = report(tmp_path, ["1-021"])
+    assert row["check"].startswith("stale: ")     # said, even without by
+    (row,) = report(tmp_path, ["1-021"], by="model:x")
+    assert f'seen="{a["seen"]}"' in draft.read_text(encoding="utf-8")
+    assert row["check"].startswith("malformed: ")  # a fresh bare skeleton
+
+
+def test_an_edited_draft_the_band_moved_under_is_kept_and_not_installed(tmp_path):
+    _asked(tmp_path)
+    (row,) = report(tmp_path, ["1-021"], by="model:x")
+    draft = tmp_path / row["draft"]
+    draft.write_text(draft.read_text(encoding="utf-8").replace(
+        "<p>Mother. What are you doing?\nRaven. I am digging a hole.</p>", DIALOGUE),
+        encoding="utf-8")
+    _move_under(draft)
+    (row,) = report(tmp_path, ["1-021"], by="model:x", commit=True)
+    assert row["state"] == "none" and row["check"].startswith("stale: ")
+    assert "<sp>" in draft.read_text(encoding="utf-8")
+
+
 def test_a_models_draft_cannot_enter_ratified(tmp_path):
     _asked(tmp_path)
     (row,) = report(tmp_path, ["1-021"], by="model:x")

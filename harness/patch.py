@@ -256,13 +256,39 @@ def _check(path, key, inner: str) -> str:
     return ""
 
 
+def _stale(path: Path, key: tuple[str, str, str], seen: str) -> tuple[str, bool]:
+    """Why a draft no longer answers its band, and whether it is still a bare
+    skeleton. `("", …)` when it was drafted against the band as it stands.
+
+    **A band moves under its draft** when `gt/ocr/` is corrected or a reading-order
+    ruling lands, and the draft keeps the `seen` and the anchor it was written
+    against. Left alone, a skeleton is redrafted against nothing new and an edited
+    draft is checked against text it never saw, and neither says so."""
+    try:
+        el = etree.parse(str(path)).getroot()
+    except etree.XMLSyntaxError:
+        return "", False
+    bare = (el.get("note", "") == "" and len(el) == 1
+            and etree.QName(el[0]).localname == "p")
+    anchor = (el.get("ref"), el.get("first"), el.get("last"))
+    if anchor != key:
+        return (f"stale: drafted for {anchor[1]}…{anchor[2]}, the band now runs "
+                f"{key[1]}…{key[2]}"), bare
+    if el.get("seen") != seen:
+        return (f"stale: drafted against seen {el.get('seen')}, the band is now "
+                f"{seen}; its text or order has moved"), bare
+    return "", bare
+
+
 def report(root, refs: list[str], by: str | None = None, commit: bool = False,
            tick=None) -> list[dict]:
     """Every band on `refs` a patch could set: its patch and draft, each checked.
 
     `by` writes a skeleton draft for each band holding neither, or a refused
-    patch's copy to revise. `commit` installs each draft that loads and splices,
-    and removes it from `review/`; a model's draft enters at `proposed` only."""
+    patch's copy to revise; a bare skeleton the band has moved under is drafted
+    again, and an edited draft it has moved under is reported stale rather than
+    overwritten. `commit` installs each draft that loads and splices, and removes
+    it from `review/`; a model's draft enters at `proposed` only."""
     import shutil
 
     from .rulings import _consult, load_patch, patch_dir, patches
@@ -277,6 +303,10 @@ def report(root, refs: list[str], by: str | None = None, commit: bool = False,
                  f"refused: {used.refused[key]}" if key in used.refused else
                  "none")
         draft = draft_dir(ref, root) / f"{first}.xml"
+        stale, bare = _stale(draft, key, seen) if draft.exists() else ("", False)
+        if by and stale and bare:
+            draft.unlink()
+            stale = ""
         if by and not draft.exists() and key not in used.patches:
             draft.parent.mkdir(parents=True, exist_ok=True)
             if key in store and installed.exists():
@@ -284,7 +314,7 @@ def report(root, refs: list[str], by: str | None = None, commit: bool = False,
             else:
                 draft.write_text(skeleton(ref, first, last, seen, inner, by),
                                  encoding="utf-8")
-        check = _check(draft, key, inner) if draft.exists() else ""
+        check = stale or (_check(draft, key, inner) if draft.exists() else "")
         if draft.exists() and not check and commit:
             _, p = load_patch(draft, str(draft))
             if p.status == "ratified" and p.by != "ed":
