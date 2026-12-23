@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-044" first="mz_1-044_l35" last="mz_1-044_l47" seen="d4bd0df639" status="proposed" by="model:claude-opus-5-5" note="Seasonal temperature table: season against a C. and an F. column for each station, the station names over each pair as a label row; ditto marks kept. The two Absolute lines under the rule are paragraphs beside it.">
+  <table>
+    <row role="label"><cell/><cell cols="2">Nishne-Kolymsk.</cell><cell cols="2">Sredne-Kolymsk.</cell></row>
+    <row><cell>Winter</cell><cell>—32.79° C.</cell><cell>(—27.00° F.)</cell><cell>—35.0° C.</cell><cell>(—31.00° F.).</cell></row>
+    <row><cell>Spring</cell><cell>—13.06° “</cell><cell>(+8.49° “)</cell><cell>—14.6° “</cell><cell>(+5.72° “).</cell></row>
+    <row><cell>Summer</cell><cell>+10.37° “</cell><cell>(+50.67° “)</cell><cell>+11.2° “</cell><cell>(+52.16° “).</cell></row>
+    <row><cell>Fall</cell><cell>—14.66° “</cell><cell>(+5.61° “)</cell><cell>—12.6° “</cell><cell>(+9.32° “).</cell></row>
+    <row><cell>Average of the year</cell><cell>—12.50° C.</cell><cell>(+9.50° F.)</cell><cell>—12.75° C.</cell><cell>(+9.14° F.).</cell></row>
+  </table>
+  <p>Absolute maximum, Sredne-Kolymsk, +29.4° C. (+84.92° F.).</p>
+  <p>Absolute minimum, Sredne-Kolymsk, —54.0° C. (—58.72° F.).</p>
+</patch>
