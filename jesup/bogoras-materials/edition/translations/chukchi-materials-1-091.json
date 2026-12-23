@@ -1,10 +1,10 @@
 {"ref": "1-091",
  "resp": "#llm",
- "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-23"},
  "units": [
   {"src": "5a17bb464b98e05c", "kind": "p",
    "en": "Fort is a group of dilapidated huts, enclosed by a low fence of thin logs and boards. All year round it stands empty, and comes to life only in spring, during the week of the fair. The Chukchi call this fort “the trading fort”, віlіwку́јһун."},
-  {"src": "008c4cc9aa739ea3", "kind": "commentary",
+  {"src": "f85908cd7277b593", "kind": "commentary",
    "en": "мајӈ-арма́ђты lа́wты-таӄаӈӈо́а̂т “they began to bow to the great chief”. э́рэм “chief appointed by the Russians” is a word of the same root as э́рмэчын. Probably the former clan elders were called э́рмэт, — if indeed they existed at all. But now there are no such elders; instead there are a few headmen, whom the Russian district police chiefs appoint, and who enjoy no power whatever and can only collect the scanty fur tribute. Among the Trans-Chaun Chukchi there are at present no э́рмэт at all, and no social organization whatever; but according to traditions and tales, in the old times, with the constant wars, the bond between separate families was in general closer. тэ́-ӄӓркын “to pay tribute, to bow, to make the sign of the cross”. It is not quite clear to me where the Chukchi got a special word for expressing these notions, which were originally foreign to them; but in general one should note the tendency of the Chukchi language, on meeting objects and notions of a foreign way of life, to create its own particular designations for them, shunning borrowings from the speech of other peoples. Thus, e.g., plate — іlђ-у́ккам, literally white vessel; drinking glass — тен -ко́јӈын (ice cup); teapot — пі́lђыкук (kettle with a neck); church — аӈа́нр̌ан (God’s house); to confess — та́јӈы-тора́ркын (“to be freed from sins”, although the Chukchi who go to confession can be counted on one’s fingers); sovereign — тірк-э́рэм (sun lord); district police chief — тэӄ-э́рэм (chief of tribute), etc.",
    "note": {"class": "doubt", "text": "«тен -ко́јӈын» is printed with a line break between «тен» and «-ко́јӈын», the hyphen opening the second line; it is probably one hyphenated compound like the others in the list, but is kept here with the break as a space, exactly as the store has it."}},
   {"src": "1569bade67851d3a", "kind": "commentary",
