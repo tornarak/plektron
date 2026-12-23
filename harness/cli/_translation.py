@@ -9,7 +9,7 @@ from __future__ import annotations
 from .. import translation
 from ..parallel import ptrack
 from ..render import progress
-from ._common import action, group, out, page_refs, refs_arg
+from ._common import action, group, opt, out, page_refs, refs_arg
 
 
 def register(cli):
@@ -41,6 +41,10 @@ def register(cli):
                "changed (`stale`) and units still to do (`missing`) are counted, "
                "never failed")
     refs_arg(p, all_="every page with generated or collated TEI")
+    opt(p, "--breaks-only", "breaks_only", metavar="REV", default=None,
+        help="the gate on a pass that only paragraphs: every unit's English must "
+        "have the same words as at commit REV, whitespace aside, and no unit may "
+        "be added or dropped")
 
 
 def _pages(a) -> list[str]:
@@ -51,9 +55,26 @@ def _pages(a) -> list[str]:
     return sorted(all_refs(a.root, "tei"))
 
 
-def _checked(a, refs: list[str], what: str) -> list[dict]:
+def _checked(a, refs: list[str], what: str, rev: str | None = None) -> list[dict]:
     with progress(what) as tick:
-        return [translation.check(a.root, ref) for ref in ptrack(refs, tick)]
+        return [translation.check(
+                    a.root, ref, rev=rev or "",
+                    before=translation.at_revision(a.root, ref, rev) if rev else None)
+                for ref in ptrack(refs, tick)]
+
+
+def _verified(root, rev: str) -> str:
+    """`rev`, once git has said it names a commit; else a usage error, so a typo
+    is not reported as every unit of every page changed."""
+    import subprocess
+
+    import click
+
+    r = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--quiet",
+                        f"{rev}^{{commit}}"], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise click.BadParameter(f"{rev!r} names no commit", param_hint="--breaks-only")
+    return rev
 
 
 def run_units(a) -> int:
@@ -111,7 +132,8 @@ def run_pending(a) -> int:
 
 
 def run_check(a) -> int:
-    rows = _checked(a, _pages(a), "checking")
+    rev = _verified(a.root, a.breaks_only) if a.breaks_only else None
+    rows = _checked(a, _pages(a), "checking", rev)
     errors = [{"ref": r["ref"], "error": e} for r in rows for e in r["errors"]]
     out(a, {"pages": len(rows),
              "translated": sum(r["translated"] for r in rows),

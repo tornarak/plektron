@@ -20,6 +20,13 @@ into the English: every native form in a unit's source must stand verbatim in it
 translation. Respelling one would carry a model's spelling of a Tier-1 form into
 the served edition (CLAUDE.md, Firewall). A gloss the source does not give is the
 contract's to forbid (`.claude/agents/translator.md`); no rule can see one.
+
+**The English may be paragraphed where the print is not.** Bogoras sets a whole
+tale as one block, so a unit of prose (`kind` `p`) may carry blank lines (`PARA`)
+where the English breaks it, each after the end of a sentence. The source is
+untouched, so the digest is too. A pass that only paragraphs English already
+made is checked against the store as it stood before (`check(before=…)`): the
+words must be the same, and only the whitespace may differ.
 """
 from __future__ import annotations
 
@@ -49,6 +56,12 @@ _NOT_SOURCE = {"note", "label"}
 #: (1-221, 2026-12-01).
 _TOKEN = re.compile(r"[^\s«»„“”‘\"()\[\],.;:!?—–…⁰¹²³⁴⁵⁶⁷⁸⁹]+")
 _CYRILLIC = re.compile(r"[Ѐ-ԯ]")
+
+#: A paragraph break of the English's own, inside one unit's `en`.
+PARA = "\n\n"
+#: What the English before a break must end with: a sentence's last mark, then
+#: any closing quotes, brackets and raised note markers.
+_SENTENCE_END = re.compile(r"[.!?…][”’\")\]⁰¹²³⁴⁵⁶⁷⁸⁹]*$")
 
 
 def _local(el) -> str:
@@ -230,9 +243,49 @@ def disclaimer_models(root: Path) -> list[str] | None:
     return [model_name(m) for m in models(root)]
 
 
-def check(root: Path, ref: str) -> dict:
+def at_revision(root: Path, ref: str, rev: str) -> dict[str, str]:
+    """`{src: English}` of the page's file as committed at `rev`, NFD, or {} where
+    the file did not exist there. `rev` is assumed to name a commit (the CLI
+    verifies it once, so a typo is a usage error and not a page of errors)."""
+    import subprocess
+
+    rel = path_for(root, ref).relative_to(root)
+    r = subprocess.run(["git", "-C", str(root), "show", f"{rev}:./{rel.as_posix()}"],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode != 0:
+        return {}
+    doc = json.loads(r.stdout)
+    return {u["src"]: unicodedata.normalize("NFD", u["en"])
+            for u in doc.get("units") or [] if u.get("src") and isinstance(u.get("en"), str)}
+
+
+def _paragraph_errors(src: str, kind: str, en: str) -> list[str]:
+    """What is wrong with the paragraph breaks in one unit's English (`PARA`)."""
+    if PARA not in en:
+        return []
+    if kind != "p":
+        return [f"unit {src}: a paragraph break in a {kind} — the English is "
+                "paragraphed only in a block of prose (kind p)"]
+    errs = []
+    parts = en.split(PARA)
+    if any(not p.strip() or p != p.strip() for p in parts):
+        errs.append(f"unit {src}: a paragraph break is exactly one blank line, "
+                    "between two paragraphs with text in both")
+    for p in parts[:-1]:
+        if p.strip() and not _SENTENCE_END.search(p.strip()):
+            errs.append(f"unit {src}: a paragraph break after {p.strip()[-40:]!r}, "
+                        "which does not end a sentence")
+    return errs
+
+
+def check(root: Path, ref: str, before: dict[str, str] | None = None,
+          rev: str = "") -> dict:
     """One page's file against the gate. `{ref, errors, translated, missing,
-    stale}` — errors fail the gate; the counts are measurement."""
+    stale}` — errors fail the gate; the counts are measurement.
+
+    `before` is the page's English as it stood at `rev` (`at_revision`), for a
+    pass that may only paragraph: then every unit must be one `before` holds, with
+    the same words, and every unit `before` holds must still be there."""
     from .marks import stem
 
     row = {"ref": ref, "errors": [], "units": 0, "translated": 0,
@@ -242,6 +295,9 @@ def check(root: Path, ref: str) -> dict:
     p = path_for(root, ref)
     if not p.exists():
         row["missing"] = len(want)
+        if before:
+            row["errors"].append(f"the file is gone, and it held {len(before)} "
+                                 f"units at {rev}")
         return row
     raw = p.read_text(encoding="utf-8")
     if unicodedata.normalize("NFD", raw) != raw:
@@ -277,6 +333,7 @@ def check(root: Path, ref: str) -> dict:
             row["errors"].append(f"unit {src}: empty English")
             continue
         row["translated"] += 1
+        row["errors"] += _paragraph_errors(src, u["kind"], en)
         for form in u["native"]:
             s = stem(form, root)
             if s not in en:
@@ -299,4 +356,18 @@ def check(root: Path, ref: str) -> dict:
                     "the source — copy a Cyrillic word whole, as printed, or "
                     "translate it")
     row["missing"] = sum(1 for u in want if u["src"] not in have)
+    if before is not None:
+        # **Words compared, whitespace not.** `split()` with no argument folds
+        # every run of whitespace, so a blank line, a space and a printed line
+        # break are all one separator, and any other difference is a change.
+        for src, en in have.items():
+            if src not in before:
+                row["errors"].append(f"unit {src}: not in the English at {rev} — "
+                                     "a pass that only paragraphs adds no unit")
+            elif en.split() != before[src].split():
+                row["errors"].append(f"unit {src}: its English differs from {rev}'s "
+                                     "in more than whitespace")
+        for src in before.keys() - have.keys():
+            row["errors"].append(f"unit {src}: in the English at {rev} and gone — "
+                                 "a pass that only paragraphs drops no unit")
     return row

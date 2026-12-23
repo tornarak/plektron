@@ -1213,6 +1213,7 @@ class Renderer:
         tag = "p" if block else "span"
         if self.translations is None:
             return wrap("p", "", "", html) if block else html
+        from . import translation
         from .translation import digest, source_text
 
         src = source_text(el)
@@ -1226,8 +1227,14 @@ class Renderer:
             return wrap(tag, "untranslated", lang, html)
         outer = "div" if block else "span"
         self.translated_n += 1
-        return (f'<{outer} class="tr">'
-                + wrap(tag, "en", ' lang="en"', self._english(en))
+        # **A blank line in a block's English is a paragraph of the English's own**
+        # (`translation.PARA`), set as a paragraph after the first. The first keeps
+        # the indent the page's witnesses gave the printed block; the rest are
+        # ordinary breaks. The source behind the toggle stays the one printed block.
+        paras = en.split(translation.PARA) if block else [en]
+        english = wrap(tag, "en", ' lang="en"', self._english(paras[0])) + "".join(
+            f'<p class="en" lang="en">{self._english(p)}</p>' for p in paras[1:])
+        return (f'<{outer} class="tr">' + english
                 + wrap(tag, "src", lang, html) + f"</{outer}>")
 
     def _english(self, en: str) -> str:

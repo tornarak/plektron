@@ -567,6 +567,16 @@ forbid, since no rule can see one.
 ToC heading from `title_en`. The printed source sits beside each behind the
 toggle.
 
+**The English is paragraphed where the print is not** (the editor, 2026-12-23).
+Bogoras sets a whole tale as one block, and English set that way was hard to
+read. A unit of prose may carry blank lines where the translator breaks it, and
+the view sets each as a paragraph, the first keeping the printed block's indent
+class. The source is untouched, so the digest and the toggle are too. The gate
+holds a break to a block of prose and to the end of a sentence. A pass that
+paragraphs English already made is gated by `translation check --breaks-only
+REV`: the same words as at REV, whitespace aside, so a pass that may only add
+breaks can be held to that without reading the Russian.
+
 **English first, the source on a toggle.** The view sets each translated block's
 English and hides its source as `.src` until the reader asks (`Аа`, stored like
 the reader view). A block with no English is never hidden.

@@ -41,13 +41,22 @@ agent told to read the contract instead. If `translator` is not an available age
 type (a session started before the file existed), say so and ask the user to
 restart the session.
 
+## Paragraphing English already made
+
+English made before 2026-12-23 is one paragraph per printed block. The same
+agent paragraphs it (its contract's "Paragraphing English already made"). Commit
+the store first: the commit is what the gate compares against. Each prompt names
+its refs, the words **paragraph only**, and that commit's id (`git rev-parse
+--short HEAD`). Batch and send as above. After the batch,
+`translation check --all --breaks-only <REV>` at exit 0 is the gate.
+
 ## After a batch
 
     uv run harness translation check --all --root jesup/bogoras-materials
 
 Exit 0 is the gate. Then report to the editor: pages done, units translated, and
 every `doubt` note, ref by ref (`jq` over the batch's files). Spot-read two or three
-pages in the view (`harness edition serve --drafts --root jesup/bogoras-materials`)
+pages in the view (`harness edition serve --root jesup/bogoras-materials`)
 with the source toggled on. The editor reads no Russian, so what they can judge is
 the English and whether the native forms came through. Say that plainly rather
 than implying the translation has been checked.

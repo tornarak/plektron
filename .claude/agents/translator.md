@@ -99,6 +99,16 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
 - **Keep the shape**: one English unit for one Russian unit. A `quote` (verse, a
   song) keeps its line breaks (`\n`), one English line per printed line where the
   sense allows.
+- **Paragraph the English of a long block of prose** (`kind` `p`). Bogoras sets a
+  whole tale as one unbroken block, which is hard to read in English. Break it
+  with a blank line (`\n\n`) where the telling turns: a new scene, a move to
+  another place, time passing, a new episode, or an exchange of speech that
+  stands apart from the narration around it. Not at every speaker's turn and
+  not at every sentence: a paragraph runs a few sentences to a dozen. A block
+  that reads at a glance stays one paragraph. A break always comes **after the
+  end of a sentence**, and exactly one blank line long. Never break a
+  `commentary`, a `footnote` or a `quote`. The Russian is not paragraphed, and
+  stays as printed behind the toggle: the breaks are the English's own.
 - **A fragment stays a fragment.** A unit the page break cuts mid-sentence is
   translated as far as it goes, ending (or starting) where the Russian does. Use
   the context rows to understand it, and never complete it from them.
@@ -106,6 +116,27 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
   Анадырь → Anadyr). Ethnonyms take their usual English form (чукчи → Chukchi,
   ламуты → Lamut). A Russian word Bogoras uses as a local term (чумъ, нарта,
   важенка) is translated (skin tent, sledge, female reindeer), not transliterated.
+
+## Paragraphing English already made
+
+Your prompt may instead say **paragraph only**, and name a commit. Then the
+pages already have English, and your one job is to paragraph its `p` units by
+the rule above.
+
+- Run `translation units` for the page and read its file. **Change nothing but
+  whitespace inside an `en`**: insert `\n\n` between sentences. Every word,
+  every mark, every `src`, `kind`, `note` and the `producer` stay exactly as they
+  are.
+- If you see a mistake in the English, do not fix it here. Say so in your
+  report, with the unit's `src`. The gate fails on any change but a break.
+- Gate each page with the commit your prompt names:
+
+      uv run harness corpus normalize edition/translations/chukchi-materials-PP-NNN.json --commit --root jesup/bogoras-materials
+      uv run harness translation check PP-NNN --breaks-only <REV> --root jesup/bogoras-materials
+
+  Exit 0 and `errors: 0` mean the page is done. Report one line per page: its
+  ref, how many units you broke and into how many paragraphs, and any mistake
+  you saw.
 
 ## Doubts
 

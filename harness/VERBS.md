@@ -2056,8 +2056,10 @@ design is `docs/multitext.md`, "The English translation".
 **Does** the gate on `edition/translations/`. Errors: a file not NFD, a `ref` not the page's, a `resp` other than `#llm`, a `producer` without `agent`, `model` and `date`, a unit without `src` and `en`, an empty English, and **a native form of the unit's source missing from its English verbatim** (a form carrying `’` by its stem, `marks.stem`, so `Ку́ркыl’s` passes). Counted, never failed: `translated`, `missing` (units with no English yet) and `stale` (English whose `src` no unit has any more).
 **Reads** `edition/translations/`, `tei/`, the keying rules, `review/*/proposal.json`. **Writes** —. **Exit** 0 clean / 1 on any error.
 **Note** **`stale` is measurement because it is the design working.** A unit is keyed by its source's digest, so a corrected `gt/ocr/` line, once the page is regenerated, orphans the English made from the old text: the view shows the source, marked untranslated, rather than English for words that are no longer there. Failing on it would make every correction a gate failure.
+**Note** **The English may be paragraphed where the print is not**, by a blank line inside a unit's `en`, and the view sets each as a paragraph. The gate errors on a break outside a block of prose (`kind` `p`), on one that does not follow the end of a sentence, and on one that is not exactly one blank line. **`--breaks-only REV` is the gate on a pass that only paragraphs**: every unit's English must have REV's words, compared with all whitespace folded, and no unit may be added or dropped. REV is read with `git show`; one that names no commit is a usage error, since a typo would otherwise report every unit of every page as changed.
 ```
---all  every page with generated or collated TEI
+--all              every page with generated or collated TEI
+--breaks-only REV  the English must have the same words as at commit REV, whitespace aside [off]
 --root --json --toon --pager
 ```
 

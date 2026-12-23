@@ -188,6 +188,84 @@ def test_the_disclaimer_names_the_models_the_store_records(tmp_path):
     assert translation.model_name("claude-sonnet-5-5") == "Claude Sonnet 5.5"
 
 
+def test_a_paragraphed_block_renders_as_paragraphs_behind_one_source(tmp_path):
+    """The English's own paragraphs: the first keeps the printed block's indent
+    class, the rest are ordinary paragraphs, and the source stays one block."""
+    page = text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = "What a wonder!\n\nYour heart’s life.¹"
+    store(tmp_path, units)
+    assert translation.check(tmp_path, "1-061")["errors"] == []
+    html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
+    block = html.split('<div class="tr">')[1].split("</div>")[0]
+    assert re.match(r'<p class="opens-\w+ en" lang="en">What a wonder!</p>'
+                    r'<p class="en" lang="en">Your heart’s life\.<a ', block)
+    assert block.count('class="opens-') == 2 and block.count("src") == 1
+    assert "<br>" not in block
+
+
+def test_a_paragraph_break_must_end_a_sentence(tmp_path):
+    text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = "What a wonder, what\n\na wonder!"
+    store(tmp_path, units)
+    assert any("does not end a sentence" in e
+               for e in translation.check(tmp_path, "1-061")["errors"])
+    for en in ("What a wonder!\n\n\nYes.", "What a wonder!\n\n Yes.", "\n\nWhat."):
+        units[0]["en"] = en
+        store(tmp_path, units)
+        assert any("exactly one blank line" in e
+                   for e in translation.check(tmp_path, "1-061")["errors"]), en
+
+
+def test_only_a_block_of_prose_is_paragraphed(tmp_path):
+    """A commentary note or a footnote is set inline, and a quote's line breaks are
+    its own: a blank line in any of them is an error."""
+    text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    units[1]["en"] = f"{FORM} “life force.”\n\nSo it is."
+    store(tmp_path, units)
+    assert any("paragraph break in a commentary" in e
+               for e in translation.check(tmp_path, "1-061")["errors"])
+
+
+def test_breaks_only_admits_whitespace_and_nothing_else(tmp_path):
+    """The gate on a pass that only paragraphs: the same words as before, every
+    unit still there, none added."""
+    text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = "What a wonder! Your heart’s life."
+    before = {u["src"]: u["en"] for u in units}
+
+    def errors(new_units):
+        store(tmp_path, new_units)
+        return translation.check(tmp_path, "1-061", before=before, rev="HEAD")["errors"]
+
+    para = [dict(u) for u in units]
+    para[0]["en"] = "What a wonder!\n\nYour heart’s life."
+    assert errors(para) == []
+    para[0]["en"] = "What a wonder!\n\nYour heart’s whole life."
+    assert any("more than whitespace" in e for e in errors(para))
+    assert any("and gone" in e for e in errors(units[1:]))
+    assert any("adds no unit" in e
+               for e in errors(units + [{"src": "0" * 16, "kind": "p", "en": "New."}]))
+
+
+def test_the_english_at_a_commit_is_read_from_git(tmp_path):
+    import subprocess
+
+    text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    store(tmp_path, units)
+    git = ["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t"]
+    subprocess.run(git + ["init", "-q"], check=True)
+    subprocess.run(git + ["add", "edition"], check=True)
+    subprocess.run(git + ["commit", "-q", "-m", "x"], check=True)
+    got = translation.at_revision(tmp_path, "1-061", "HEAD")
+    assert got == {u["src"]: unicodedata.normalize("NFD", u["en"]) for u in units}
+    assert translation.at_revision(tmp_path, "1-062", "HEAD") == {}
+
+
 def test_the_commentary_label_is_set_from_its_numbers(tmp_path):
     """`2 (къ строкѣ 2).` → `2 (line 2).`: the numbers, nothing read off the words."""
     page = text(tmp_path)
