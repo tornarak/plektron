@@ -205,7 +205,7 @@ DISAMBIG = "disambig"
 GEO_CLASSES = ("place", "land", "water", "river")
 
 
-def link_tags(owner: str, over_name: bool = False) -> tuple[str, str]:
+def link_tags(owner: str, over_name: bool = False, resp: str = "#mz") -> tuple[str, str]:
     """The open and close tag a rule link takes — the entity's class decides.
 
     **The one place the tag is chosen**, because two writers emit rule links —
@@ -242,10 +242,12 @@ def link_tags(owner: str, over_name: bool = False) -> tuple[str, str]:
     cls = split_id(owner)[0]
     # A disambiguation falls through to `<rs>` with the rest: "one of these" is
     # never a proper noun of one category, whichever classes its members are.
+    # `resp` is the rule's `#mz` but for a link an occurrence ruling made
+    # (`rulings.occurrences`), which carries the ruling's rank.
     if cls in GEO_CLASSES and not over_name:
-        return (f'<name type="{ENTITY_CLASSES[cls]}" ref="{owner}" resp="#mz">',
+        return (f'<name type="{ENTITY_CLASSES[cls]}" ref="{owner}" resp="{resp}">',
                 "</name>")
-    return f'<rs ref="{owner}" resp="#mz">', "</rs>"
+    return f'<rs ref="{owner}" resp="{resp}">', "</rs>"
 
 #: The alias column's three values → how widely a rule may apply the form.
 #:

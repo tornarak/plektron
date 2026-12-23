@@ -70,6 +70,7 @@ witness took that over (`docs/decisions.md`).
 """
 from __future__ import annotations
 
+import bisect
 import hashlib
 import json
 import re
@@ -957,7 +958,8 @@ def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict) -> str | No
 
 
 def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
-                  sigla: list[dict], store: dict, once: set[str]
+                  sigla: list[dict], store: dict, once: set[str],
+                  ruled=None, verdicts: dict | None = None
                   ) -> tuple[list[tuple], list[tuple], list[dict]]:
     """Trigger hits over the block: the ones a rule may link, and the ones it may not.
 
@@ -1019,6 +1021,13 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     `once` exists to remove. It is skipped before the straddle test too, so a
     later occurrence that also straddles a handle asks nothing — the question
     was already put where the link is.
+
+    **A hit no rule may link asks `ruled` first** (`rulings.occurrences`, looked
+    up by the line it starts on): `none` leaves it bare and silent, an entry links
+    it at the ruling's rank. A form inside a longer native name takes `none` and
+    nothing else. Its extent is the question no rule can answer, and a ruling
+    naming an entry there is refused, the hit left asking. `verdicts` collects
+    each ruling's key: `None` applied, else why not.
     """
     from .entities import link_owner, link_tags, match, rule_links
 
@@ -1046,6 +1055,14 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
             continue
         if owner is None and not h["hyphenated"]:
             owner = _cited_owner(h, full, sigla, store)
+        resp, rule = "#mz", None
+        if owner is None and ruled is not None and (rule := ruled(h)) is not None:
+            key, o = rule
+            if o.entity == "none":
+                if verdicts is not None:
+                    verdicts[key] = None
+                continue
+            owner, resp = o.entity, o.rank
         over = [s for s in taken if h["start"] < s[1] and s[0] < h["end"]]
         if at is None and over:
             held = all(h["start"] <= s[0] and s[1] <= h["end"] for s in over)
@@ -1053,19 +1070,34 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
             for s in sorted(over, reverse=True):
                 rest = rest[:s[0] - h["start"]] + rest[s[1] - h["start"]:]
             if not (held and rest.isascii()):
+                # Asked here even where a rule owns the form: a straddle is the
+                # one hit a rule's owner cannot link, so it is a candidate either way.
+                if rule is None and ruled is not None:
+                    rule = ruled(h)
+                if rule is not None and verdicts is not None:
+                    if rule[1].entity == "none":
+                        verdicts[rule[0]] = None
+                        continue
+                    verdicts[rule[0]] = ("the form stands inside a longer native "
+                                         "name, which no ruling may link part of: "
+                                         "rule it `none`, or give the name an alias")
                 candidates.append(dict(h, straddles=True))
                 continue
             if owner:
-                links.append((h["start"], h["end"], *link_tags(owner)))
+                if rule is not None and verdicts is not None:
+                    verdicts[rule[0]] = None
+                links.append((h["start"], h["end"], *link_tags(owner, resp=resp)))
                 continue
         if not owner:
             candidates.append(h)
             continue
+        if rule is not None and verdicts is not None:
+            verdicts[rule[0]] = None
         if at is None:
-            links.append((h["start"], h["end"], *link_tags(owner)))
+            links.append((h["start"], h["end"], *link_tags(owner, resp=resp)))
             continue
         start, end, open_, close = tier1[at]
-        outer, shut = link_tags(owner, over_name=open_.startswith("<name"))
+        outer, shut = link_tags(owner, over_name=open_.startswith("<name"), resp=resp)
         tier1[at] = (start, end, f"{outer}{open_}", f"{close}{shut}")
     return tier1, links, candidates
 
@@ -1208,8 +1240,10 @@ _NUMBER_LINE = re.compile(r"\s*(\d{1,3})\.\s*$")
 #: generated page, so "link it" or "write @n" is an instruction nobody can
 #: follow; each comment says which store or verb settles the question, and where
 #: none exists yet, that it waits on one.
-_OCCURRENCE = ("What this occurrence means waits on an occurrence ruling, "
-               "a store not yet built (docs/open-questions.md)")
+def _occurrence(line: str) -> str:
+    """Where the answer to an entity candidate goes: a row keyed by its line."""
+    return (f"What this occurrence means is a row of rulings/occurrences.md "
+            f"against line {line}: the entry it names, or `none`")
 
 
 def comment_safe(text: str) -> str:
@@ -1421,6 +1455,8 @@ def build(ref: str, root: Path = Path("."),
     block_rulings = rulings.blocks(root)
     patch_rulings = rulings.patches(root)
     page_errata = {k: v for k, v in rulings.errata(root).items() if k[0] == ref}
+    page_occurrences = {k: v for k, v in rulings.occurrences(root).items()
+                        if k[0] == ref}
     pending: list[dict] = []          # candidates, to be commented after the block
     # **The hyphens the corpus could not account for, and the lines already set.**
     # A verdict is commented after the block its line sits in, which is where a
@@ -1458,8 +1494,26 @@ def build(ref: str, root: Path = Path("."),
             at += len(t) + 1                  # +1 for the joining newline
         full = "\n".join(texts)
         spans = _tier1_spans(rows, by_line, offsets, lang_of)
+
+        def ruled(h: dict):
+            # The line the hit starts on, by the block's own offsets.
+            i = bisect.bisect_right(offsets, h["start"]) - 1
+            line = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
+            key = (ref, line, rulings.occurrence_form(full[h["start"]:h["end"]]))
+            o = page_occurrences.get(key)
+            return (key, o) if o is not None else None
+
+        verdicts: dict = {}
         spans, links, cands = _entity_spans(full, spans, ents, autos,
-                                            sigla, store, once)
+                                            sigla, store, once, ruled, verdicts)
+        for c in cands:
+            i = bisect.bisect_right(offsets, c["start"]) - 1
+            c["line"] = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
+        rep["occurrences_ruled"] += sum(1 for v in verdicts.values() if v is None)
+        if consulted is not None:
+            consulted.occurrences |= {k for k, v in verdicts.items() if v is None}
+            consulted.occurrences_refused.update(
+                {k: v for k, v in verdicts.items() if v is not None})
         pending.extend(cands)
         # The margin's line number, at the head of the line it numbers.
         lbs = [(at, at, f'<lb n="{margins[ln][0]}"/>')
@@ -1489,6 +1543,7 @@ def build(ref: str, root: Path = Path("."),
            "milestones": 0, "milestones_missing": 0, "commentary": 0,
            "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
            "blocks_ruled": 0, "patches": 0, "patches_refused": 0, "errata": 0,
+           "occurrences_ruled": 0,
            "seam_before": "", "seam_after": ""}
     # Counted off the verdicts and not off the comments below, because the two
     # answer different questions and only one of them is about this page: a
@@ -1516,9 +1571,11 @@ def build(ref: str, root: Path = Path("."),
             # stand in for it: a break-hyphenated hit is now ordinary, so two
             # spellings of one ambiguous form reach the same branch and the flag
             # no longer tells them apart. The comment quotes what the page sets,
-            # so a reader searching for it has to find it.
+            # so a reader searching for it has to find it. **Per line**, since an
+            # occurrence ruling is keyed by the line: two on one line are one
+            # row, two lines apart are two, and each comment names its own.
             key = (h["form"], " ".join(h["text"].split()),
-                   h.get("straddles", False), tuple(h["ids"]))
+                   h.get("straddles", False), tuple(h["ids"]), h.get("line"))
             if key in seen:
                 continue
             seen.add(key)
@@ -1542,10 +1599,10 @@ def build(ref: str, root: Path = Path("."),
                 say = (f'{escape(h["ids"][0] if len(h["ids"]) == 1 else " or ".join(h["ids"]))}'
                        f', but the form straddles a Tier-1 handle without '
                        f'matching it — no rule may say where the name ends. '
-                       f'{_OCCURRENCE}')
+                       f'{_occurrence(h.get("line", ""))}')
             elif len(h["ids"]) > 1:
                 say = (f'ambiguous — {escape(" or ".join(h["ids"]))}, and only '
-                       f'this sentence says which. {_OCCURRENCE}')
+                       f'this sentence says which. {_occurrence(h.get("line", ""))}')
             elif h["auto"] and h["status"] != "ratified":
                 # `auto_forms` withholds a link for three reasons and the reader
                 # can act on only one of them at a time. Saying `auto: no` when
@@ -1559,7 +1616,7 @@ def build(ref: str, root: Path = Path("."),
             else:
                 say = (f'{escape(h["ids"][0])}, but the store marks this form '
                        f'`auto: no` — it means other things elsewhere in the '
-                       f'book. {_OCCURRENCE}')
+                       f'book. {_occurrence(h.get("line", ""))}')
             # Always the page's spelling. It equals the store's form wherever the
             # two do not differ, so the conditional only ever chose the store's
             # word for the one case that now reaches other branches too.
@@ -2351,5 +2408,6 @@ def skipped(ref: str, why: str = "") -> dict:
             "milestones": 0, "milestones_missing": 0, "commentary": 0,
             "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
             "blocks_ruled": 0, "patches": 0, "patches_refused": 0, "errata": 0,
+           "occurrences_ruled": 0,
             "seam_before": "", "seam_after": "",
             "written": False, "why": why}

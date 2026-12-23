@@ -1080,6 +1080,16 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
     sigla = apparatus.sigla(
         Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
     names = untyped = refs = ruled = 0
+    # This page's occurrence rulings, as `(form, entry, rank)`: what a link the
+    # generator wrote at `#llm` or `#gt` re-derives from. None where the caller
+    # names no page, which leaves those links checked for resolution only.
+    occurrence_rows = None
+    if ctx and ctx.get("page_ref"):
+        from .refs import norm_ref
+        from .rulings import occurrence_form, occurrences
+        page = norm_ref(ctx["page_ref"])
+        occurrence_rows = {(f, o.entity, o.rank) for (rf, _, f), o in occurrences(
+            Path(ctx.get("root") or ".")).items() if rf == page}
     # **The `once` forms this page has already spent its rule-link on.** Filled
     # in document order, `root.iter` yielding it. This checks the *count* and not
     # the position — that the link sits on the page's first occurrence rather
@@ -1179,6 +1189,17 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
         if resp is not None and resp not in RESP_RANKS:
             r.errors.append(f"<{local} ref={ref!r}> carries resp={resp!r}, which "
                             f"is not a declared rank")
+        elif resp in (PROPOSED, ADOPTED) and occurrence_rows is not None:
+            # **A link at a ruling's rank asserts `rulings/occurrences.md`**, and
+            # is re-derived from it as a patch is from its file: some row on this
+            # page rules this form to this entry at this rank. The collator that
+            # once wrote such links by hand is retired, so nothing else may.
+            if (occurrence_form(span), ref, resp) not in occurrence_rows:
+                r.errors.append(
+                    f"<{local} ref={ref!r} resp=\"{resp}\"> {span!r} does not "
+                    f"re-derive: no row of rulings/occurrences.md for this page "
+                    f"rules this form to this entry at this rank. Re-run `harness "
+                    f"tei generate`")
         elif resp == RULED:
             ruled += 1
             # **The whole licence of #mz, re-derived here on every run.** The

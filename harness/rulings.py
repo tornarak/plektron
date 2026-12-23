@@ -307,6 +307,68 @@ def set_erratum(root: Path, ref: str, line: str, printed: str, corrected: str,
             "note": note, "committed": commit}
 
 
+#: **What one occurrence of an entity's form means**, where no rule may say: the
+#: alias is `auto: no` (*bear*, the animal or the verb), several entries claim it,
+#: or the form stands inside a longer native name. Keyed as a language override
+#: is, by the page, the line's `@ID` and the form as the page sets it, so a
+#: re-cut band moves nothing and a corrected line that no longer sets the form
+#: leaves the row reaching nothing, which `tei rulings` reports. `entity` is the
+#: entry it means (`class:slug`), or `none`: not a mention of anything the store
+#: holds (the verb *to bear*, *Mäˊᵋmi* inside *Mäˊᵋmi-piˊlhɪn*).
+OCCURRENCES = "occurrences.md"
+_OCCURRENCES_HEADER = "| ref | line | form | entity | status | by | note |"
+_ENTITY_ID = re.compile(r"[a-z]+:[a-z0-9][a-z0-9-]*")
+
+
+@dataclass(frozen=True)
+class Occurrence:
+    entity: str
+    status: str
+    by: str
+    note: str
+
+    @property
+    def rank(self) -> str:
+        return LANG_RANK[self.status]
+
+
+def occurrence_form(text: str) -> str:
+    """A form as an occurrence row keys it: the page's spelling, NFD, its
+    whitespace (a printed line break) one space."""
+    return unicodedata.normalize("NFD", " ".join(text.split()))
+
+
+def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence]:
+    """`{(ref, line @ID, form): Occurrence}` from `rulings/occurrences.md` —
+    `| ref | line | form | entity | status | by | note |`. A form that starts on
+    one line and runs onto the next is keyed by the line it starts on."""
+    path = Path(root) / DIR / OCCURRENCES
+    out: dict[tuple[str, str, str], Occurrence] = {}
+    for no, (ref, line, form, entity, status, by, note) in _rows(path, 7):
+        where = f"{path.name}:{no}"
+        if not (ref and line and form and entity):
+            raise Malformed(f"{where}: ref, line, form and entity are required")
+        try:
+            ref = norm_ref(ref)
+        except ValueError as e:
+            raise Malformed(f"{where}: {e}") from e
+        if entity != "none" and not _ENTITY_ID.fullmatch(entity):
+            raise Malformed(f"{where}: entity {entity!r} — an entry, `class:slug`, "
+                            "or `none`")
+        if status not in LANG_STATUSES:
+            raise Malformed(f"{where}: status {status!r} — one of "
+                            f"{', '.join(LANG_STATUSES)}")
+        if not _BY.fullmatch(by):
+            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
+        if by == "ed" and status != "ratified":
+            raise Malformed(f"{where}: a ruling by `ed` is a human's act, so ratified")
+        key = (ref, line, occurrence_form(form))
+        if key in out:
+            raise Malformed(f"{where}: {form!r} on {ref} {line} is ruled twice")
+        out[key] = Occurrence(entity, status, by, " ".join(note.split()))
+    return out
+
+
 BLOCKS = "blocks.md"
 #: What a `MainZone-Other` band may be ruled. The store's catch-all declines to
 #: tell a heading from a table from verse; these are the shapes a rule can then
@@ -1019,6 +1081,11 @@ class Consulted:
     #: `{(ref, line, printed): why}` — an erratum whose line the generator
     #: reached and could not set: the string stands twice, or a span crosses it.
     errata_refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
+    #: `{(ref, line, form)}` — the occurrence rulings the generator applied.
+    occurrences: set[tuple[str, str, str]] = field(default_factory=set)
+    #: `{(ref, line, form): why}` — a ruling the generator reached and could not
+    #: apply: an entry named on a form that is part of a longer native name.
+    occurrences_refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
 
 
 #: What a dead row costs, by kind. A dead hyphen, note or form row applies to
@@ -1028,10 +1095,12 @@ class Consulted:
 #: is an error. A dead block ruling's band is unresolved again and says so on the
 #: page, so it reports, and so does a dead or refused patch. A dead erratum is an
 #: error for the override's reason: the misprint reads as printed, and nothing
-#: asks about it again.
+#: asks about it again. A dead occurrence ruling reports: its question comes
+#: back on the page as a candidate.
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
               "override": "error", "block": "report",
-              "seam": "report", "patch": "report", "erratum": "error"}
+              "seam": "report", "patch": "report", "erratum": "error",
+              "occurrence": "report"}
 
 
 def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[dict]]:
@@ -1140,10 +1209,19 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "cost": DEAD_COSTS["erratum"],
                          "why": used.errata_refused.get(
                              key, "the line does not print this string")})
+    ruled_occurrences = occurrences(root)
+    for key in ruled_occurrences:
+        if key not in used.occurrences:
+            ref, line, form = key
+            rows.append({"kind": "occurrence", "key": f"{ref} {line} {form}",
+                         "cost": DEAD_COSTS["occurrence"],
+                         "why": used.occurrences_refused.get(
+                             key, "no unlinked hit of this form starts on this line")})
     counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
               "form": len(languages(root)), "override": len(language_overrides(root)),
               "block": len(ruled_blocks), "seam": len(ruled_seams),
-              "patch": len(ruled_patches), "erratum": len(ruled_errata)}
+              "patch": len(ruled_patches), "erratum": len(ruled_errata),
+              "occurrence": len(ruled_occurrences)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

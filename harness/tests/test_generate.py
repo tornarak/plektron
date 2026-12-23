@@ -1053,6 +1053,73 @@ def test_a_partial_overlap_is_refused_and_leaves_the_question(tmp_path):
     assert "<rs" not in doc
 
 
+def _occurrence_rows(tmp_path, rows: list[tuple[str, str, str, str]]) -> None:
+    d = tmp_path / "rulings"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "occurrences.md").write_text(
+        "| ref | line | form | entity | status | by | note |\n|---|---|---|---|---|---|---|\n"
+        + "".join(f"| {r} | {ln} | {f} | {e} | proposed | model:x | |\n"
+                  for r, ln, f, e in rows), encoding="utf-8")
+
+
+def _asked_lines(doc: str) -> list[str]:
+    import re
+    return re.findall(r"against line (\S+?):", doc)
+
+
+def test_an_occurrence_ruling_links_the_animal_and_leaves_the_verb_bare(tmp_path):
+    """*bear* is `auto: no` because the book uses it for the animal and for the
+    verb, and only the sentence says which. A row of `rulings/occurrences.md` per
+    occurrence answers it: an entry links at the row's rank, `none` leaves the
+    word bare, and neither asks again. `validate` re-derives the link from the
+    row, and `tei rulings` counts both rows live."""
+    from harness import rulings
+    from harness.validate import validate
+    entry(tmp_path, "taxon:ursus", canonical="Ursus", aliases=[("bear", False)])
+    blocks = [("MainZone-P", lines_at(["the bear came near the camp,",
+                                       "and they bear the load home."]))]
+    doc, _ = page(tmp_path, "1-021", blocks)
+    animal, verb = _asked_lines(doc)
+    _occurrence_rows(tmp_path, [("1-021", animal, "bear", "taxon:ursus"),
+                                ("1-021", verb, "bear", "none")])
+    doc, rep = page(tmp_path, "1-021", blocks)
+    assert '<rs ref="taxon:ursus" resp="#llm">bear</rs> came' in doc
+    assert "they bear the load" in doc and "entity candidate" not in doc
+    assert rep["occurrences_ruled"] == 2
+    out = tmp_path / "tei" / "chukchi-1-021.xml"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc, encoding="utf-8")
+    ctx = {"page_ref": "1-021", "root": str(tmp_path), "figures_on_page": [],
+           "ocr_lines": [], "toc_window": []}
+    assert not [e for e in validate(out, ctx).errors if "re-derive" in e]
+    out.write_text(doc.replace('ref="taxon:ursus" resp="#llm"',
+                               'ref="taxon:ursus" resp="#gt"'), encoding="utf-8")
+    assert any("does not re-derive" in e for e in validate(out, ctx).errors)
+    assert rulings.dead(tmp_path, ["1-021"])["summary"]["occurrence"] == "2/2 live"
+
+
+def test_an_entry_ruled_on_a_form_inside_a_longer_name_is_refused(tmp_path):
+    """A straddle's question is the name's extent, which no ruling answers by
+    linking part of it: `Mäˊᵋmi` inside `Mäˊᵋmi-piˊlhɪn` is another place. `none`
+    is the only ruling it takes; an entry is refused, said so by `tei rulings`,
+    and the page still asks."""
+    from harness import rulings
+    entry(tmp_path, "water:keinu-weem", canonical="Bear River",
+          aliases=[(nfd("Keiˊñu"), True)])
+    blocks = [("MainZone-P",
+               lines_at([nfd("beside the Keiˊñu-weˊem they camp")]))]
+    doc, _ = page(tmp_path, "1-021", blocks)
+    (line,) = _asked_lines(doc)
+    _occurrence_rows(tmp_path, [("1-021", line, nfd("Keiˊñu"), "water:keinu-weem")])
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert "straddles a Tier-1 handle" in doc and "<rs" not in doc
+    (dead,) = rulings.dead(tmp_path, ["1-021"])["dead"]
+    assert dead["kind"] == "occurrence" and "longer native name" in dead["why"]
+    _occurrence_rows(tmp_path, [("1-021", line, nfd("Keiˊñu"), "none")])
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert "entity candidate" not in doc
+
+
 def test_an_unratified_owner_is_named_as_unratified_and_not_as_auto_no(tmp_path):
     """`auto_forms` withholds a link for three reasons; the comment used to name
     one of them whatever the reason was. A reader sent to raise an `auto:` that

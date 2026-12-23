@@ -124,9 +124,16 @@ def test_a_ruled_name_is_refused_outside_the_geographic_classes(tmp_path):
 def test_a_human_may_still_mark_a_name_outside_geography(tmp_path):
     """The refusal is about the *rank*, not the tag: a reader who saw a proper
     noun on the page says so at `#llm`, in any class. Refusing that too would
-    have made the gate a rule about what the book may contain."""
+    have made the gate a rule about what the book may contain. A link at `#llm`
+    re-derives from `rulings/occurrences.md` now that nobody edits a page, so the
+    reading is a row here."""
     entry(tmp_path, "people:chukchi", status="ratified",
           aliases=[("Reindeer people", True)])
+    (tmp_path / "rulings").mkdir(exist_ok=True)
+    (tmp_path / "rulings" / "occurrences.md").write_text(
+        "| ref | line | form | entity | status | by | note |\n|---|---|---|---|---|---|---|\n"
+        "| 1-021 | mz_1-021_l1 | Reindeer people | people:chukchi | proposed | model:x | |\n",
+        encoding="utf-8")
     assert not gate(tmp_path, body='<p><name type="ethnonym" '
                                    'ref="people:chukchi" resp="#llm">Reindeer '
                                    "people</name></p>")

@@ -236,12 +236,13 @@ in for an unread glyph.
   Mariinsky Post at its mouth. A
   card derived from the claims would have listed one sense.
 
-  **Nobody answers the 113 now.** The collator settled a candidate on the page,
-  and nobody edits a page since collation retired (2026-12-19), so each comment
-  now says it waits on an occurrence ruling. That would be a store keyed as a
-  language override is, (book-qualified page, line `@ID`, form), saying which
-  entity the occurrence means or `none`, at a rank, with `tei rulings` reporting
-  a row whose line no longer carries its form. Not built.
+  ~~**Nobody answers the 113 now.**~~ **Built 2026-12-23**: `rulings/occurrences.md`,
+  `| ref | line | form | entity | status | by | note |`, an entry or `none` per
+  occurrence, keyed by page, line `@ID` and form as an override is. Each candidate
+  comment names the line its row is written against. An entry links at the
+  row's rank and `validate` re-derives it; `none` leaves the word bare; a form
+  inside a longer native name takes `none` only. `tei rulings` reports a row
+  that reaches nothing.
 - ~~**A page that prints no folio has no ruling to say so.**~~ **Needs none**
   (the editor, 2026-12-23). `1-359`, the map's Explanatory Note, prints no folio,
   and the count runs past it (276 on 1-358, 277 on 2-003). `gt/zones/` and
