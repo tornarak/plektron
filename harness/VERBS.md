@@ -322,7 +322,7 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 **Reads** `gt/ocr/`, `rulings/errata.md`.
 **Writes** `rulings/errata.md`, under `--commit`.
 **Exit** 0; 2 where the line does not print the string exactly once, or the row is malformed.
-**Note** **a misprint is not a misread.** What the recognizer got wrong is a `gt/ocr/` correction, and `gt/` keeps what the page prints; this corrects what Bogoras's compositor got wrong, and never deletes it. A row whose line no longer prints its string reaches nothing, and `tei rulings` reports it as an error, for the override's reason: the misprint would read as printed and nothing would ask about it again. A model's correction is a row at `proposed`, written into the table; this verb writes the editor's.
+**Note** **a misprint is not a misread, and not a damaged sort either.** What the recognizer got wrong is a `gt/ocr/` correction, and so is a letter the type wore down: `1-046`'s "reguiarly" was an abraded l whose damage reads as a dot, and `gt/` keys the letter the sort is. `gt/` keeps what the page prints; this corrects what Bogoras's compositor got wrong, and never deletes it. A row whose line no longer prints its string reaches nothing, and `tei rulings` reports it as an error, for the override's reason: the misprint would read as printed and nothing would ask about it again. A model's correction is a row at `proposed`, written into the table; this verb writes the editor's.
 ```
 --printed TEXT    the string as the page prints it; it must stand once on the line
 --line ID         the line's ALTO @ID; omitted, the lines printing the string are listed [none]
