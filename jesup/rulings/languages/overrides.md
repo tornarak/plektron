@@ -26,3 +26,41 @@ Wins over the form's row and over an entity alias's language.
 | chukchi-2-017 | mz_2-017_l14 | Emeˊmqut | kpy | proposed | "Among the numerous instances of this kind contained in his material" |
 | chukchi-2-017 | mz_2-017_l23 | Emeˊmqut | kpy | proposed | "Other instances given by Mr. Jochelson refer to the transformation" |
 | chukchi-2-041 | mz_2-041_l24 | Emeˊmqut | ckt | proposed | "In Chukchee tales, on the contrary" |
+| chukchi-1-147 | mz_1-147_l5 | Ke | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l5 | ke | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l13 | Tax | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l13 | tax | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l16 | tax | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l17 | Nax | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l17 | nax | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l20 | Ho | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l20 | ho | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l30 | Ho | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l30 | ho | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l31 | Qu | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l31 | qu | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l37 | Toy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l39 | Q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l39 | Toy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l40 | Mra | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l40 | Qu | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l40 | qu | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l15 | Toy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l15 | to-oy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l19 | Toy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l19 | to-oy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l23 | Toy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l23 | to-oy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l28 | Toy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l28 | to-oy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l32 | Toy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l32 | to-oy | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l22 | Q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l22 | q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l27 | Q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l27 | q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l35 | Q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l35 | q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l29 | Mra | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l29 | Q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |
+| chukchi-1-147 | mz_1-147_l29 | q!x | mul | ratified | a dog-driving call with no notation mark: translingual, the editor's ruling 2026-12-23 |

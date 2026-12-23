@@ -397,6 +397,18 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # `printed` is the compound first pass's view, which wants the token as set.
     from .marks import prose_cut
     cut = (lambda t: t) if printed else prose_cut(root)
+    # **An override selects its token, glyph or none.** The glyph test is a
+    # floor: `Toy`, `Mra` and `Q!x!` are dog-driving calls (1-147) with no
+    # notation mark, and `tax` and `Toy` are English words elsewhere, so no
+    # corpus-wide form row may name them. An override in
+    # `rulings/languages/overrides.md` is one occurrence, by page, line `@ID` and
+    # form, so it says exactly which token is native here and nowhere else.
+    from .rulings import language_overrides
+    page = stem_for(ref, root)
+    overridden: dict[str, set[str]] = {}
+    for (pg, line_id, f) in language_overrides(root):
+        if pg == page:
+            overridden.setdefault(line_id, set()).add(f)
     for rec, whole in zip(recs, survives, strict=True):
         if rec["zone"] in APPARATUS_ZONES:
             continue
@@ -424,7 +436,8 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             # prints the apostrophe holds it to be a slip for `’`, nothing more.
             if (tok and tok in whole and not tier2(tok, rules)
                     and (bears_inventory(tok, rules)
-                         or ("'" in tok and rules.on("apostrophe_unlicensed")))):
+                         or ("'" in tok and rules.on("apostrophe_unlicensed"))
+                         or tok in overridden.get(rec.get("line_id"), ()))):
                 # After the whole-token test, which is about the printed token.
                 tok = cut(tok)
                 out.append({"index": len(out) + 1, "line": rec["index"],

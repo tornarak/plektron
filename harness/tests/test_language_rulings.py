@@ -80,6 +80,17 @@ def test_the_table_outranks_the_alias_and_an_override_outranks_both(tmp_path):
     assert _claim(_page(tmp_path)) == ("ypk", "#gt")
 
 
+def test_an_override_selects_a_token_with_no_notation_mark(tmp_path):
+    """The glyph test is a floor: 1-147's dog calls `Toy` and `Q!x!` carry no
+    mark, and `came` here is English everywhere else. An override is one
+    occurrence, so it may say which unmarked token is native on its line."""
+    assert '<foreign xml:lang="mul"' not in _page(tmp_path)
+    _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
+           ["| chukchi-1-021 | l1_1 | came | mul | ratified | |"])
+    assert ('<foreign xml:lang="mul" resp="#gt"><seg resp="#gt">came</seg>'
+            '</foreign> to') in _page(tmp_path)
+
+
 def test_an_override_on_another_line_applies_to_nothing(tmp_path):
     _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
            ["| chukchi-1-021 | l9_9 | Uweˊlen | ypk | ratified | |"])
