@@ -221,7 +221,6 @@ is not foreign at all. `status` is
 | vêlɪˊtko-qlaˊul | ckt | proposed | "with many derivatives, such as viˊlvil (“goods”), vêlɪˊtko-qlaˊul"; gloss: “merchant” |
 | viliˊvikɪn | kpy | proposed | "This word, in Koryak, with the proper phonetic change, is viliˊvikɪn"; gloss: “to make peace with” |
 | Aˊᵋttɪ-kavraˊlɪt | ckt | proposed | "from the Chukchee word kavraˊlɪt (“those going around”)" on the page where kavraˊlɪt is introduced; "These were called Aˊᵋttɪ-kavraˊlɪt" |
-| Dog-kavraˊlɪt | ckt | proposed | "from the Chukchee word kavraˊlɪt (“those going around”)"; the English “Dog-kavraˊlɪt” translates Aˊᵋttɪ-kavraˊlɪt |
 | Iˊrg̣u-ñei | ckt | proposed | "the mountain Iˊrg̣u-ñei (“pointed mountain”)" near the fair "chiefly for the Telqäˊp Chukchee"; gloss: “pointed mountain” |
 | Vaˊkarena | ckt | proposed | "in the small village of Vaˊkarena, on the Middle Anadyr, for the Oˊnmɪlɪn"; a Chukchee fair, place of the book's own world |
 | ačaiˊkᴇlat | ckt | proposed | "derided by their neighbors as “tea-shunners” (ačaiˊkᴇlat)" in the passage on Chukchee trade; gloss: “tea-shunners” |
@@ -487,7 +486,6 @@ is not foreign at all. `status` is
 | aˊlvam-vaˊlɪt | ckt | proposed | "agree that they are numerous" |
 | Keˊlᴇ | ckt | proposed | "says a proverb" |
 | pontaˊɪrɪnkên | ckt | proposed | "is fond of liver" |
-| keˊlᴇ-woman | ckt | proposed | "they gave it to the keˊlᴇ-woman" |
 | reˊkkeñɪt | ckt | proposed | "The Chukchee sacrifice to the reˊkkeñɪt" |
 | reˊkkeñ | ckt | proposed | "The name reˊkkeñ is borrowed by the Eskimo from the Chukchee" |
 | aᵋtw-eˊrmečɪn | ckt | proposed | "the reˊkkeñɪt and of their reindeer and dogs" |
@@ -613,7 +611,6 @@ is not foreign at all. `status` is
 | Nuliˊṛahak | ypk | proposed | "The Eskimo of Indian Point sacrifice also to the old woman"; "She is called Nuliˊṛahak"; gloss: “big woman” |
 | yaˊra-vaˊɪrg̣ɪt | ckt | proposed | "According to the Chukchee, this is because everything"; gloss: “House-beings” |
 | Olvaˊɪrg̣ɪn | ckt | proposed | "a shaman of the country of Anadyr told me"; gloss: “motionless” |
-| reˊkkeñ-spirits | ckt | proposed | "the method usual among the Chukchee"; reˊkkeñ is the Chukchee monster, "The reˊkkeñ of the Kolyma country" |
 | Wuˊlve-ñeˊut | ckt | proposed | "Another man, of the Kolyma country, called his “house-spirit”"; gloss: “motionless woman” |
 | vɪˊyolɪt | ckt | proposed | "Some of the “Beings” have so-called “assistants” (vɪˊyolɪt)" in a chapter on Chukchee beliefs |
 | vɪˊyolɪn | ckt | proposed | "Other synonymes of the word puˊrel are"; "would be called vɪˊyolɪn"; Chukchee amulets, gloss: “assistant” |
@@ -635,7 +632,6 @@ is not foreign at all. `status` is
 | Mɪrg̣-uˊmkɪ | ckt | proposed | "Mɪrg̣-uˊmkɪ (literally, “bald polar bear”)" among the Chukchee monsters after Kočaˊtko |
 | Torgaˊnřa | eve | proposed | "the northern Lamut say that the bear is the elder brother of Torgaˊnřa" |
 | G̣ɪnoˊn-g̣aˊʟᴇ | ckt | proposed | "Another “giant bird” is “middle [sea] bird” (G̣ɪnoˊn-g̣aˊʟᴇ)" among the Chukchee monsters |
-| keˊlᴇ-bird | ckt | proposed | "describing the Chukchee beliefs concerning the fate of the souls" |
 | Tuiˊketui | ckt | proposed | "On the Pacific shore, Tuiˊketui signifies a pike" |
 | Yuˊutku-nnēˊn | ckt | proposed | "Pike, in the Kolyma country, is called “biting fish” (Yuˊutku-nnēˊn)"; Kolyma Chukchee |
 | Kañaˊolhɪn | ckt | proposed | "Chukchee incantations mention another “giant fish,” called Kañaˊolhɪn" |
@@ -772,7 +768,6 @@ is not foreign at all. `status` is
 | tetkeˊyuñ | ckt | proposed | unmarked native word in the Chukchee chapters: "“source of life” (tetkeˊyuñ)" |
 | Telkäˊp | ckt | proposed | "A shaman from the Telkäˊp tundra", Chukchee country, unmarked |
 | Keleˊwg̣i | ckt | proposed | "Some names are even those of spirits, — Keleˊwg̣i (keˊlᴇ-man)" in the Chukchee names; unmarked |
-| Keˊlᴇ-man | ckt | proposed | "by name Keleˊwg̣i (“Keˊlᴇ-man”)", a Chukchee shaman, gloss of the name from keˊlᴇ |
 | Tɪluˊu | ckt | proposed | "He was a grandson of a great shaman, Tɪluˊu, long since deceased", Chukchee shaman, unmarked |
 | G̣ɪyewteˊhɪn | ckt | proposed | "by name G̣ɪyewteˊhɪn", an acquaintance of the Chukchee shaman at "Mariinsky Post", unmarked |
 | tɪleˊᵋkeleˊlɪn | ckt | proposed | "the Chukchee said laughingly" "“with an owl keˊlᴇ” (tɪleˊᵋkeleˊlɪn)" |
@@ -802,24 +797,19 @@ is not foreign at all. `status` is
 | Enmuˊwg̣i | ckt | proposed | "Enmuˊwg̣i by name, who had recently / been vanquished in a wrestling-match", unmarked, in the Chukchee shamanism chapter |
 | Akɪˊmlᴀkê | ckt | proposed | "Among the Reindeer Chukchee on the Wolverene River I knew a man / by the name of Akɪˊmlᴀkê"; unmarked; gloss: “Marrowless” |
 | Uˊpuñe | ckt | proposed | "I met only his wife, Uˊpuñe" among the Chukchee shamans, unmarked |
-| keˊlᴇ-like | ckt | proposed | "in the same keˊlᴇ-like manner"; keˊlᴇ the Chukchee spirit, unmarked |
 | Assuˊnaṛak | ypk | proposed | the editor's ruling, a Yupik name — a St. Lawrence Island shaman: "His name was Assuˊnaṛak"; native name given unmarked (rule 4) |
 | yɪrkaˊᵋ-laˊul-vaˊɪrg̣ɪn | ckt | proposed | "This is called “soft man being” (yɪrkaˊᵋ-laˊul-vaˊɪrg̣ɪn)"; unmarked; gloss: “soft man being” |
 | yɪrkaˊᵋ-laˊul | ckt | proposed | "“soft / man” (yɪrkaˊᵋ-laˊul) meaning a man transformed"; unmarked; gloss: “soft / man” |
 | ñeˊučhičä | ckt | proposed | "“similar to a woman” (ñeˊučhičä)"; unmarked; gloss: “similar to a woman” |
 | qaˊčɪkɪčhêča | ckt | proposed | "“similar to a man” (qaˊčɪkɪčhêča)"; unmarked; gloss: “similar to a man” |
 | Čaivuˊurg̣ɪn | ckt | proposed | "A young man, by name Čaivuˊurg̣ɪn, a native of Indian Point"; name unmarked, rule 4 |
-| Woman’s-Dress-Amoˊᵋlên | ckt | proposed | "“soft men” I met, or of whom I knew, had men’s names"; unmarked |
+| Amoˊᵋlên | ckt | proposed | "“soft men” I met, or of whom I knew, had men’s names"; unmarked |
 | Kêr-Amoˊᵋlên | ckt | proposed | "(Kêr-Amoˊᵋlên), the latter part / being a male name"; unmarked |
-| keˊlᴇ-husband | ckt | proposed | "keˊlᴇ-husband (keˊle-uwäˊᵋquč)"; unmarked, Chukchee shamanism |
 | keˊle-uwäˊᵋquč | ckt | proposed | "keˊlᴇ-husband (keˊle-uwäˊᵋquč)"; unmarked; gloss: “keˊlᴇ-husband” |
 | Têluˊwg̣ê-Yaˊtirg̣ɪn | ckt | proposed | "for instance, Têluˊwg̣ê-Yaˊtirg̣ɪn"; unmarked name |
 | Kokoˊlê-Yaˊtirg̣ɪn | ckt | proposed | "as, Kokoˊlê-Yaˊtirg̣ɪn (“Yaˊtirg̣ɪn, son of Kokoˊlê”)"; unmarked name |
 | Kokoˊlê | ckt | proposed | "“Yaˊtirg̣ɪn, son of Kokoˊlê”"; unmarked name |
-| keˊlᴇ-wives | ckt | proposed | "shamans of untransformed sex are said also to have keˊlᴇ-wives"; unmarked |
-| keˊlᴇ-wife | ckt | proposed | "one of them is said to have a keˊlᴇ-wife"; unmarked |
 | Eˊčhuk | ckt | proposed | "Another shaman of transformed sex was Eˊčhuk, whom I met at the / Anui fair"; unmarked |
-| keˊlᴇ-protector | ckt | proposed | "his keˊlᴇ-protector"; unmarked, Chukchee shamanism |
 | Keeˊᵋulin | ckt | proposed | "Keeˊᵋulin, of the village of Aˊčon"; unmarked |
 | shopoˊnach | itl | proposed | "derived, probably, from the Kamchadal word “shopoˊnach,”" |
 | Rinsô | und | proposed | "Mamia Rinsô, the well-known Japanese traveller"; Japanese is not in the code table |
@@ -834,7 +824,6 @@ is not foreign at all. `status` is
 | Keiˊñɪn | ckt | proposed | "Keiˊñɪn (“bear”)"; unmarked; gloss: “bear” |
 | Êˊᵋhɪlhɪn | ckt | proposed | "Êˊᵋhɪlhɪn (“wolf”)"; unmarked; gloss: “wolf” |
 | Roˊčhɪlêᵋn | ckt | proposed | "Roˊčhɪlêᵋn (that on the other / shore)"; unmarked name among "alien” tribes" names in Chukchee usage |
-| keˊlᴇ-man | ckt | proposed | "Keleˊwg̣i (keˊlᴇ-man)"; unmarked |
 | Keˊle-ñeˊut | ckt | proposed | "Keˊle-ñeˊut / (“keˊlᴇ-woman”)"; unmarked; gloss: “keˊlᴇ-woman” |
 | Kama-taˊhin | ckt | proposed | "Kama-taˊhin (“spirit’s limit”); among the Koryak, Kaˊmak"; Koryak marked only for the following form; gloss: “spirit’s limit” |
 | Ñaw-rɪˊrkᴀ | ckt | proposed | "one / of the shamans was called Ñaw-rɪˊrkᴀ (“she-walrus”)"; unmarked; gloss: “she-walrus” |

@@ -71,6 +71,14 @@ def register(cli):
                "the ToC or a ruling resolved is not on it. Writes nothing")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
 
+    p = action(g, "compounds", run_compounds, section="The edition",
+               help="the first pass over compounds the print sets half in English "
+               "(keˊlᴇ-husband): every hyphenated Tier-1 form with a part the "
+               "English lexicon holds, that rulings/languages/compounds.md does not "
+               "rule yet. A flag, not a verdict — Chukchi has `ran` and `Ot` too. "
+               "Writes nothing")
+    refs_arg(p, all_="every generated page")
+
     p = action(g, "patch", run_patch, section="The edition",
                help="the MainZone-Other bands a structure patch could set — each "
                "band's patch in tei/patches/ and whether the generator spliced it, "
@@ -298,6 +306,18 @@ def run_blocks(a) -> int:
     refs = page_refs(a) or _generatable(a.root)
     with progress("reading bands") as tick:
         rows = block_pending(a.root, refs, tick)
+    out(a, rows)
+    return 0
+
+
+def run_compounds(a) -> int:
+    """Measurement: always exit 0. The worklist a compound row is written from."""
+    from ..rulings import compound_candidates
+    from ..tei_html import collated
+
+    refs = page_refs(a) or collated(a.root)
+    with progress("reading compounds") as tick:
+        rows = compound_candidates(a.root, refs, tick)
     out(a, rows)
     return 0
 

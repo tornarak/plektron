@@ -1904,3 +1904,27 @@ def test_an_english_possessive_stays_outside_the_tier1_span(tmp_path):
     doc, _ = page(tmp_path, "1-021", blocks)
     assert nfd("Kereˊtkun</foreign>’s voice") in doc
     assert nfd(">Kereˊtkun's</foreign> own") in doc
+
+
+def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
+    """`keˊlᴇ-husband` is one printed token and half English. A row of
+    `rulings/languages/compounds.md` names the English half, and the handle is
+    cut to the rest, so `-husband` reads as prose. A `none` row records a compound
+    read as wholly native (`lɪˊê-ran`, "house"), which keeps its handle whole and
+    drops off the first pass."""
+    from harness import rulings
+    blocks = [("MainZone-P", lines_at([nfd("the keˊlᴇ-husband in the lɪˊê-ran")]))]
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert nfd(">keˊlᴇ-husband</foreign>") in doc
+    assert [r["form"] for r in rulings.compound_candidates(tmp_path, ["1-021"])] == [
+        nfd("keˊlᴇ-husband"), nfd("lɪˊê-ran")]
+    d = rulings.lang_dir(tmp_path)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "compounds.md").write_text(nfd(
+        "| form | non-native | status | note |\n|---|---|---|---|\n"
+        "| keˊlᴇ-husband | husband | proposed | |\n"
+        "| lɪˊê-ran | none | proposed | |\n"), encoding="utf-8")
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert nfd(">keˊlᴇ</foreign>-husband") in doc
+    assert nfd(">lɪˊê-ran</foreign>") in doc
+    assert not rulings.compound_candidates(tmp_path, ["1-021"])

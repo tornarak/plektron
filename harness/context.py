@@ -311,7 +311,7 @@ def _ocr_lines(ocr_path: Path, root: Path = Path("."),
 
 
 def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
-                idx: dict | None = None) -> list[dict]:
+                idx: dict | None = None, printed: bool = False) -> list[dict]:
     """Tier-1 tokens a human has already keyed on this page, with a local handle.
 
     **Copying is a fresh error surface bolted onto a solved problem.** Where
@@ -404,6 +404,8 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
                 for t in join_broken_words(recs)]
     out = []
     rules = keying.rules(root)
+    from .rulings import compounds
+    native = {} if printed else compounds(root)
     for rec, whole in zip(recs, survives, strict=True):
         if rec["zone"] in APPARATUS_ZONES:
             continue
@@ -432,6 +434,13 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             if (tok and tok in whole and not tier2(tok, rules)
                     and (bears_inventory(tok, rules)
                          or ("'" in tok and rules.on("apostrophe_unlicensed")))):
+                # **A compound half in English is cut to its native form**
+                # (`rulings/languages/compounds.md`): `keˊlᴇ-husband` is the
+                # handle `keˊlᴇ`, and `-husband` stays prose. After the
+                # whole-token test, which is about the printed token. `printed`
+                # is the first pass's view, which wants the compound as set.
+                if not printed:
+                    tok = native.get(tok, tok)
                 out.append({"index": len(out) + 1, "line": rec["index"],
                             "text": tok})
     return _with_keys(out, root, idx) if keys else out

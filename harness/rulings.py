@@ -676,6 +676,78 @@ def language_overrides(root: Path = Path(".")) -> dict[tuple[str, str, str],
     return out
 
 
+#: **A compound the print sets half in English**, `keˊlᴇ-husband`,
+#: `Dog-kavraˊlɪt`. The token is whole on the line, so a handle round it said the
+#: English half was Chukchi too. A row names the non-native part, a prefix or a
+#: suffix joined by a hyphen. The rest is the form: `tier1_terms` cuts the
+#: handle to it, so the language, the lexicon and the page all see `keˊlᴇ`.
+#: Which half is English is a reading: `lɪˊê-ran`'s `ran` and `Ot-ᴇnmɪtaˊhɪn`'s
+#: `Ot` are dictionary words and Chukchi (`compound_candidates` is the first pass),
+#: and a row whose non-native part is `none` records the reading, so the first
+#: pass does not ask about it again.
+LANG_COMPOUNDS = "compounds.md"
+
+
+def compounds(root: Path = Path(".")) -> dict[str, str]:
+    """`{printed compound: native form}` from `rulings/languages/compounds.md` —
+    `| form | non-native | status | note |`, every status: the row moves no
+    rank, only where the handle ends."""
+    path = lang_dir(root) / LANG_COMPOUNDS
+    out: dict[str, str] = {}
+    for no, (form, other, status, _note) in _rows(path, 4):
+        where = f"{path.name}:{no}"
+        if status not in LANG_STATUSES:
+            raise Malformed(f"{where}: status {status!r} — one of "
+                            f"{', '.join(LANG_STATUSES)}")
+        if other == NOT_FOREIGN:
+            # Read, and wholly native: `lɪˊê-ran`. The row is what keeps the
+            # first pass from asking again; the handle is the token as printed.
+            native = form
+        elif form.startswith(f"{other}-"):
+            native = form[len(other) + 1:]
+        elif form.endswith(f"-{other}"):
+            native = form[:-len(other) - 1]
+        else:
+            raise Malformed(f"{where}: {other!r} is not a hyphen-joined prefix or "
+                            f"suffix of {form!r}")
+        if not native or not other:
+            raise Malformed(f"{where}: nothing native would be left of {form!r}")
+        if form in out:
+            raise Malformed(f"{where}: {form!r} is ruled twice")
+        out[form] = native
+    return out
+
+
+def compound_candidates(root: Path, refs: list[str], tick=None) -> list[dict]:
+    """The first pass over the half-English compounds: every hyphenated Tier-1
+    form, not yet ruled, with a part the English lexicon holds. **A flag, not
+    a verdict**: Chukchi has `ran`, `Ot`, `not`, `kama`, and a reading decides.
+    `{form, count, english, refs}`."""
+    from .context import tier1_terms
+    from .detectors import _lexicon
+
+    lex, ruled = _lexicon(), compounds(root)
+    acc: dict[str, dict] = {}
+    for done, ref in enumerate(refs, 1):
+        if tick is not None:
+            tick(ref, done, len(refs))
+        for t in tier1_terms(ref, root, keys=False, printed=True):
+            form = t["text"]
+            if "-" not in form or form in ruled:
+                continue
+            parts = form.strip(".,;:").split("-")
+            eng = [p for p in parts if p.isascii() and p.isalpha() and len(p) > 1
+                   and p.lower() in lex]
+            if not eng or len(eng) == len(parts):
+                continue
+            row = acc.setdefault(form, {"form": form, "count": 0,
+                                        "english": " ".join(eng), "refs": []})
+            row["count"] += 1
+            if ref not in row["refs"]:
+                row["refs"].append(ref)
+    return sorted(acc.values(), key=lambda r: (-r["count"], r["form"]))
+
+
 def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     """Every Tier-1 form on `refs` that nothing rules yet, with every place it
     stands: `{form, count, occurrences: [{page, line, chapter, text}]}`, in the

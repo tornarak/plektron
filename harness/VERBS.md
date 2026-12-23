@@ -303,6 +303,17 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 --root --json --toon --pager
 ```
 
+### tei compounds [REF ...]
+**Does** lists the first pass over compounds the print sets half in English (`keˊlᴇ-husband`, `Dog-kavraˊlɪt`): every hyphenated Tier-1 form with a part the English lexicon holds, which `rulings/languages/compounds.md` does not rule yet, with how often it stands, the English-looking part and the pages. A row there names the non-native part, a hyphen-joined prefix or suffix, and `tier1_terms` cuts the handle to the rest, so the page, the language rulings and the lexicon all see the native form. A row whose non-native part is `none` records a compound read as wholly native.
+**Reads** `gt/ocr/`, `rulings/languages/compounds.md`, the English lexicon.
+**Writes** —
+**Exit** always 0.
+**Note** **a flag, not a verdict.** Chukchi has `ran` ("house"), `not` ("land"), `Ot`, `kama`: of the first 39 flagged, 12 were half English. Which part is English is a reading of the sentence, and the row is the reading's record.
+```
+--all     every generated page
+--root --json --toon --pager
+```
+
 ### tei patch [REF ...]
 **Does** lists every `MainZone-Other` band a structure patch could set — each one no block ruling answers — with its anchor (`ref`, `first`, `last`, `seen`), its patch in `tei/patches/` if any and what the generator did with it (`state`: `spliced`, `refused: …`, `none`), and its draft in `review/PP-NNN/patches/` if any, checked as the store would check it (`check`: `ok`, `malformed: …`, `refused: …`, `stale: …` where the band has moved under the draft since it was written). `--by` writes a skeleton draft for each band holding neither a spliced patch nor a draft: the band's anchor at the rank `--by` implies, and its text as the generator builds it in one `<p>` — which the store refuses, so a skeleton nobody edited cannot be installed; for a refused patch, a copy of its file to revise. `--commit` installs each draft whose check is `ok` and removes it from `review/`.
 **Reads** `tei/patches/`, `review/PP-NNN/patches/`, and every store `tei generate` reads.
