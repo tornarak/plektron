@@ -242,12 +242,13 @@ in for an unread glyph.
   language override is, (book-qualified page, line `@ID`, form), saying which
   entity the occurrence means or `none`, at a rank, with `tei rulings` reporting
   a row whose line no longer carries its form. Not built.
-- **A page that prints no folio has no ruling to say so.** `1-359` (the
-  Explanatory Note) parses no folio from any zone, so its `<pb>` has no `@n`, the
-  ToC join does not run, and the page comment can only say a gt/ocr/ correction
-  or a folio ruling would answer it. The collator wrote `@n` by hand. A folio
-  ruling, keyed by ref, would carry either the folio the page prints and the
-  recognizer missed or the fact that it prints none. Not built; one page wants it.
+- ~~**A page that prints no folio has no ruling to say so.**~~ **Needs none**
+  (the editor, 2026-12-23). `1-359`, the map's Explanatory Note, prints no folio,
+  and the count runs past it (276 on 1-358, 277 on 2-003). `gt/zones/` and
+  `gt/ocr/` are human-checked, so a page keyed with no folio zone is already the
+  record that it prints none: the generator writes a bare `<pb/>` and asks
+  nothing, and the ToC, which names headings by folio, opens none there. A folio
+  zone whose text will not parse (`2S` for `28`) still asks.
 - ~~**The collator's contract has not contracted with the pass.**~~ **Done
   2026-12-19**: the 68 KB contract is retired with the pass, and replaced by the
   structure-patch contract, `.claude/agents/structure-patcher.md`, a seventh of

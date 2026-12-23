@@ -222,10 +222,22 @@ def test_an_unparsed_folio_is_a_hole_not_a_guess(tmp_path):
     """`2S` for `28` must fail and stay failed. Nothing here repairs a folio, and
     a `<pb>` with no `@n` plus a comment is the honest state — the alternative is
     a page number nobody read, indistinguishable from one somebody did."""
-    blocks = [("MainZone-P", lines_at(["Body text with no running title."]))]
+    blocks = [("RunningTitleZone", lines_at(["2S", "2S BOGORAS, THE CHUKCHEE."])),
+              ("MainZone-P", lines_at(["Body text."], 290))]
     doc, rep = page(tmp_path, "1-021", blocks)
     assert rep["folio"] is None
     assert "<pb/>" in doc and "no folio parsed" in doc
+
+
+def test_a_page_with_no_folio_zone_prints_none_and_asks_nothing(tmp_path):
+    """`1-359`, the map's Explanatory Note, is set with no head and no number, and
+    the count runs past it (276 → 277). The zones and the lines are human-checked,
+    so nothing keyed where a folio stands is the record that none is printed: a
+    bare `<pb/>`, and neither the folio question nor the ToC join's."""
+    blocks = [("MainZone-P", lines_at(["Body text with no running title."]))]
+    doc, rep = page(tmp_path, "1-021", blocks)
+    assert rep["folio"] is None and "<pb/>" in doc
+    assert "no folio parsed" not in doc and "ToC join did not run" not in doc
 
 
 def test_a_note_is_split_at_its_marker_and_the_marker_is_marked_in_place(tmp_path):
@@ -1524,10 +1536,15 @@ def test_no_printed_folio_means_the_join_did_not_run(tmp_path):
     """Two different findings, and reporting the second as the first is the
     fluent-nonsense failure in miniature. "The ToC opens nothing here" is a claim
     about the book; "nothing said which headings open here" is a claim about this
-    page's inputs. With no folio the rule has no scope and says so."""
-    doc, rep = _joined(tmp_path, [_entry("chI.1", "Names", 11)],
-                       ["NAMES. — The name of the Chukchee is derived from"],
-                       folio=None)
+    page's inputs. With no folio the rule has no scope and says so — where the
+    page keys a head that carries none; a page with no folio zone prints none,
+    opens no heading, and asks nothing (the test above)."""
+    toc(tmp_path, [_entry("chI.1", "Names", 11)])
+    doc, rep = page(tmp_path, "1-031", [
+        ("RunningTitleZone", lines_at(["BOGORAS, THE CHUKCHEE."])),
+        ("MainZone-P", lines_at(["NAMES. — The name of the Chukchee is derived from"],
+                                200 + LINE_H))])
+    assert rep["folio"] is None
     assert rep["milestones"] == 0 and rep["milestones_missing"] == 0
     assert "ToC join did not run" in doc
 

@@ -1610,14 +1610,21 @@ def build(ref: str, root: Path = Path("."),
     folio = (running or {}).get("folio")
     rep["folio"] = folio
     rep["folio_from"] = (running or {}).get("folio_from") or ""
+    # **A page with no folio zone prints no folio, and that is not a question.**
+    # `gt/zones/` and `gt/ocr/` are human-checked, so a page keyed with nothing
+    # where a folio stands is the record that nothing stands there (`1-359`, the
+    # map's Explanatory Note, which the count runs past: 276 → 277). Only a folio
+    # zone whose text does not parse asks: `2S` for `28` is a keying slip, and
+    # nothing here repairs one.
+    unread = running is not None
     if folio is None:
         body.append('      <pb/>')
         body.append(_opens_comment(ref, root))
-        body.append('      <!-- generator: no folio parsed from any of '
-                    'RunningTitleZone, QuireMarksZone, NumberingZone. A folio '
-                    'the recognizer misread is a gt/ocr/ correction; that the page '
-                    'prints none waits on a folio ruling, a store not yet built '
-                    '(docs/open-questions.md) -->')
+        if unread:
+            body.append('      <!-- generator: no folio parsed from any of '
+                        'RunningTitleZone, QuireMarksZone, NumberingZone, which '
+                        'hold text on this page. A folio misread there is a '
+                        'gt/ocr/ correction -->')
     else:
         body.append(f'      <pb n="{escape(str(folio))}"/>')
         body.append(_opens_comment(ref, root))
@@ -2141,15 +2148,15 @@ def build(ref: str, root: Path = Path("."),
             f'{why}. If the head is printed here, it is answered upstream: '
             f'`harness zones edit` so it opens its own band, a gt/ocr/ correction '
             f'if its title is misread, or edition/toc.json if the folio is -->')
-    if printed is None:
+    if printed is None and unread:
         # Not the same finding as "the ToC has no such entry", and reporting it as
         # one would be the fluent-nonsense failure in miniature: nothing said which
-        # headings open here, because nothing knew what folio this is.
+        # headings open here, because nothing knew what folio this is. A page with
+        # no folio zone at all is not this case: the ToC names headings by folio,
+        # so a page that prints none opens none.
         body.append('      <!-- ToC join did not run: this page prints no arabic '
-                    'folio, so nothing said which headings open on it. The join '
-                    'waits on the folio: a gt/ocr/ correction if the recognizer '
-                    'missed it, else a folio ruling, a store not yet built '
-                    '(docs/open-questions.md) -->')
+                    'folio, so nothing said which headings open on it. A folio '
+                    'misread is a gt/ocr/ correction -->')
 
     if notes:
         # **Split at the printed marker, and the marker is marked where it
