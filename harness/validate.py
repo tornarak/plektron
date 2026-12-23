@@ -1930,6 +1930,63 @@ def _rule_patches(root, q, ctx, r: Report, ratified: bool) -> None:
                             "re-derive")
 
 
+def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
+    """A correction of the source, and the row that makes it.
+
+    **Only `rulings/errata.md` corrects the print**, and it never deletes it: a
+    `<choice>` holds the printed `<sic>` and the `<corr>`, whose rank re-derives
+    from the row — `#llm` proposed, `#gt` ratified, counted per corrected text
+    for this page. A `<corr>` with no row, or alone, is a correction nobody can
+    trace back to a ruling."""
+    corrs = list(root.iter(q("corr")))
+    for el in root.iter(q("choice")):
+        kids = [etree.QName(k).localname for k in el if isinstance(k.tag, str)]
+        if sorted(kids) != ["corr", "sic"]:
+            r.errors.append(f"ERRATA: <choice> holds {kids} — an erratum is one <sic> "
+                            "and one <corr>")
+    if not corrs:
+        return
+    rows: dict[tuple[str, str], int] = {}
+    known = ctx is not None and ctx.get("root") and ctx.get("page_ref")
+    if known:
+        from .refs import norm_ref
+        from .rulings import errata
+        page = norm_ref(ctx["page_ref"])
+        for (ref, _line, _printed), e in errata(Path(ctx["root"])).items():
+            if ref == page:
+                k = (e.rank, e.corrected)
+                rows[k] = rows.get(k, 0) + 1
+    seen: dict[tuple[str, str], int] = {}
+    for el in corrs:
+        text = "".join(el.itertext())
+        resp = el.get("resp")
+        parent = el.getparent()
+        if parent is None or parent.tag != q("choice"):
+            r.errors.append(f"ERRATA: <corr> {text!r} outside a <choice>: the "
+                            "printed reading it replaces is gone")
+            continue
+        if resp not in (PROPOSED, ADOPTED):
+            r.errors.append(f"PROVENANCE: <corr> {text!r}: resp={resp!r} — a "
+                            f"correction is {PROPOSED} or {ADOPTED}, from its row's "
+                            "status in rulings/errata.md")
+            continue
+        if ratified and resp == PROPOSED:
+            r.worklist.append(f"unratified erratum: {text!r} still at {PROPOSED}")
+        if not known:
+            if resp == ADOPTED:
+                r.errors.append(f"PROVENANCE: <corr> {text!r} claims {ADOPTED}, which "
+                                "only rulings/errata.md can back, and this run has "
+                                "no root to read it from")
+            continue
+        k = (resp, text)
+        seen[k] = seen.get(k, 0) + 1
+    for (resp, text), n in sorted(seen.items()):
+        if n > rows.get((resp, text), 0):
+            r.errors.append(f"PROVENANCE: {n} <corr> {text!r} at {resp}, and "
+                            f"rulings/errata.md has {rows.get((resp, text), 0)} such "
+                            "row(s) for this page — a correction does not re-derive")
+
+
 def _rule_milestones(root, q, ctx, r: Report) -> None:
     """An id must exist in the ToC — that is the hard check. Falling outside the
     supplied window is only a warning: the window is keyed to a predicted folio,
@@ -2175,6 +2232,7 @@ def validate(tei_path: Path, ctx: dict | None = None,
         milestones          heading ids exist in the ToC; #mz ones re-derived
         block-kinds         a ruled block's rank; #gt re-derived from rulings/blocks.md
         patches             structure only where a patch set it; its rank re-derived
+        errata              a <choice> is sic and corr; corr's rank re-derived
         notes             marker/note pairing, and the printed marker's shape
         figures             <figure n> against the page's own printed numbers
         tier1-facs          a cited OCR line must be one the page supplies
@@ -2260,6 +2318,9 @@ def validate(tei_path: Path, ctx: dict | None = None,
 
     # ── rule: patches ────────────────────────────────────────────────────────
     _rule_patches(root, q, ctx, r, ratified)
+
+    # ── rule: errata ─────────────────────────────────────────────────────────
+    _rule_errata(root, q, ctx, r, ratified)
 
     # ── rule: notes ──────────────────────────────────────────────────────────
     _rule_notes(root, q, ctx, r)

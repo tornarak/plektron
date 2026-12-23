@@ -377,6 +377,9 @@ SINGLE_REF_OK = {
         "two would produce a text that names two refs and instructs on neither",
     ("proposal", "set"):
         "LINE/--field/--value name one entry of one proposal",
+    ("tei", "erratum"):
+        "--line/--printed/--corrected name one string on one line of one page; a "
+        "second ref would need its own line and correction, which is a second call",
     ("ocr", "split"):
         "LINE/--at/--before name one cut in one line of one page; a second ref "
         "would need its own line, x and text, which is a second call",

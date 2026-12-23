@@ -525,6 +525,8 @@ class Renderer:
         #: Whether a comment renders as a flag. `render` sets it.
         self.flags = True
         self.notes: list[dict] = []
+        #: The page's errata, lettered, for the foot after the book's own notes.
+        self.errata: list[dict] = []
         #: Note numbers already referenced on this page, so the first
         #: reference to each can carry the id the foot links back to.
         self.noterefs: set[str] = set()
@@ -932,6 +934,30 @@ class Renderer:
         if rend & {"italic", "i"}:
             body = f"<i>{body}</i>"
         return body
+
+    def el_choice(self, el) -> str:
+        """An erratum (`rulings/errata.md`): the correction in the text, at its
+        rank, and a lettered note at the foot giving what the page prints.
+
+        **Letters, not numbers**: the book numbers its own notes from 1 on every
+        page, and an editor's note must never be read as one of Bogoras's. The
+        marker keeps `class="noteref"`, which `web/edition._NOTEREF` scopes per
+        leaf in a chapter, and the `<sup>` around it carries the difference.
+        """
+        part = {etree.QName(k).localname: k for k in el if isinstance(k.tag, str)}
+        sic, corr = part.get("sic"), part.get("corr")
+        if sic is None or corr is None:
+            return self.inline(el)
+        i = len(self.errata)
+        n = "abcdefghijklmnopqrstuvwxyz"[i] if i < 26 else f"e{i + 1}"
+        self.errata.append({"n": n, "i": 0,
+                            "html": f'Printed: <span class="sic">{self.inline(sic)}'
+                                    "</span>"})
+        cls, why = _rank_marks(corr)
+        tip = f' title="{escape(why)}"' if why else ""
+        return (f'<span class="corr{cls}"{tip}>{self.inline(corr)}</span>'
+                f'<sup class="erratum-ref"><a class="noteref" id="ref-{n}" '
+                f'href="#note-{n}" data-note="{n}" role="doc-noteref">{n}</a></sup>')
 
     def el_note(self, el) -> str:
         """A note is a body at the foot, and contributes nothing where it stands.
@@ -1460,7 +1486,9 @@ def render(path: Path, titles: dict[str, dict] | None = None,
         "ok": True,
         "why": "",
         "html": html,
-        "notes": r.notes,
+        # The book's notes, then the editor's errata, lettered, after them.
+        "notes": r.notes + [{**e, "i": len(r.notes) + k}
+                            for k, e in enumerate(r.errata, 1)],
         "refs": sorted(set(r.refs)),
         "forms": sorted(set(r.forms)),
         "figures": r.figures,

@@ -1738,6 +1738,16 @@ two refuses the patch rather than choosing a half. Each element a patch sets
 carries its rank and names its file in `@source`, so `validate` re-derives both,
 and a table no patch set is refused.
 
+**A misprint is corrected beside itself, never over it** (2026-12-23). The
+header had said the source's errors were "recorded as printed and adjudicated in a
+note", but there was no store behind the words. Errata are rows in
+`rulings/errata.md`, keyed by line `@ID` and printed string. They are not patches,
+because a patch's worth is that it cannot change a word: corrections stay where a
+model's word must be ratified row by row, and patches stay checkable. The page
+keeps the print in `<sic>`, which keeps every span the rule set there, so a
+Tier-1 form remains the `#gt` reading of what the page prints. A patch is written
+against the print, so the two compose.
+
 After those, the census of 2026-12-18 left 35 bands needing structure (tables,
 lists with headings inside them, verse), one folio, and the entity candidates.
 That is about 40 pages of work, not a pass over 717. Meanwhile every

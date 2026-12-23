@@ -87,6 +87,25 @@ def register(cli):
         help="install each draft that passes into tei/patches/ and remove it "
              "from review/; a model's at proposed only")
 
+    p = action(g, "erratum", run_erratum, section="The edition",
+               help="correct the source's own misprint, as the editor, in "
+               "rulings/errata.md: the page keeps the print in <sic> and sets the "
+               "correction in <corr>, and the reading view gives the print in a "
+               "lettered note. Without --line, lists the page's lines that print "
+               "the string, with their @ID. Preview unless --commit")
+    arg(p, "ref", metavar="PP-NNN")
+    opt(p, "--printed", type=str, required=True, metavar="TEXT",
+        help="the string as the page prints it; it must stand once on the line")
+    opt(p, "--line", type=str, default=None, metavar="ID",
+        help="the line's ALTO @ID; omitted, the lines printing the string are "
+             "listed [none]")
+    opt(p, "--corrected", type=str, default=None, metavar="TEXT",
+        help="what it should read; required with --line")
+    opt(p, "--note", type=str, default="", metavar="TEXT",
+        help="why, for the editor; the reader sees the print, not this [none]")
+    opt(p, "--commit", is_flag=True,
+        help="write rulings/errata.md; without it, report what would change")
+
     action(g, "rulings", run_rulings, section="The edition",
            help="every ruling `tei generate` joins whose anchor no longer "
            "resolves — a hyphen no line-end break reaches, a note line that heads "
@@ -303,6 +322,44 @@ def run_patch(a) -> int:
     bad = [r for r in rows if r["check"] not in ("", "ok")]
     return verdict(a, 1 if bad else 0,
                    f"{len(bad)} draft(s) refused" if bad else "every draft passes")
+
+
+def run_erratum(a) -> int:
+    """A usage error where the row could not apply: a line that does not print
+    the string once is refused here rather than written and reported dead."""
+    import unicodedata
+
+    from ..lines import page_lines
+    from ..refs import norm_ref
+    from ..rulings import Malformed, set_erratum
+
+    ref = norm_ref(a.ref)
+    alto = a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml"
+    if not alto.exists():
+        raise click.UsageError(f"{ref} has no gt/ocr/ page")
+    printed = unicodedata.normalize("NFD", a.printed.strip())
+    recs = [r for r in page_lines(alto, a.root, ref=ref)
+            if printed in unicodedata.normalize("NFD", r.get("text") or "")]
+    if a.line is None:
+        out(a, [{"line": r.get("line_id") or "", "index": r["index"],
+                 "times": unicodedata.normalize("NFD", r["text"]).count(printed),
+                 "text": r["text"]} for r in recs])
+        return 0
+    if a.corrected is None:
+        raise click.UsageError("--line needs --corrected")
+    rec = next((r for r in recs if r.get("line_id") == a.line), None)
+    times = (unicodedata.normalize("NFD", rec["text"]).count(printed)
+             if rec else 0)
+    if times != 1:
+        raise click.UsageError(f"{a.line} prints {a.printed!r} {times} times; "
+                               "an erratum names a string that stands once")
+    try:
+        row = set_erratum(a.root, ref, a.line, a.printed, a.corrected, a.note,
+                          commit=a.commit)
+    except Malformed as e:
+        raise click.UsageError(str(e)) from None
+    out(a, [row])
+    return 0
 
 
 def run_rulings(a) -> int:

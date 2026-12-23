@@ -375,6 +375,11 @@ h2.book-title { text-align:center; font-size:2.1rem; font-weight:500;
   letter-spacing:.1em; margin:3rem 0 1.6rem }
 h2.book-title::after { content:""; display:block; width:4.5rem; margin:1.1rem auto 0;
   border-top:1px solid var(--rule) }
+/* --- an erratum `rulings/errata.md` corrects ---------------------------------
+   The correction reads in the text; its lettered marker is italic, so it is never
+   taken for one of the book's numbered notes, and the foot gives the print. */
+sup.erratum-ref a { font-style:italic }
+#foot .sic { font-style:italic }
 /* --- structure a patch in `tei/patches/` sets -------------------------------
    A dialogue a speech to a line, the speaker run in (`1-351`); a list and verse
    an entry or a line apiece, with the hanging indent a turned line takes

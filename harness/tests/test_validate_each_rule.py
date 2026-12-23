@@ -35,6 +35,7 @@ from harness.validate import (
     Report,
     _rule_bibl_extent,
     _rule_block_kinds,
+    _rule_errata,
     _rule_figures,
     _rule_folio,
     _rule_foreign_lang,
@@ -454,6 +455,28 @@ class TestBlockKinds:
         _rule_block_kinds(page(f"<pb n='1'/><quote resp='{ADOPTED}'><p>Q.</p></quote>"),
                           q, None, r, False)
         assert "rulings/blocks.md" in only(r)
+
+
+class TestErrata:
+    def test_a_proposed_correction_needs_no_store(self):
+        r = Report()
+        _rule_errata(page(f"<pb n='1'/><p>a <choice><sic>teh</sic>"
+                          f"<corr resp='{PROPOSED}'>the</corr></choice></p>"),
+                     q, None, r, False)
+        assert not r.errors
+
+    def test_a_correction_is_never_a_rule(self):
+        r = Report()
+        _rule_errata(page(f"<pb n='1'/><p><choice><sic>teh</sic>"
+                          f"<corr resp='{RULED}'>the</corr></choice></p>"),
+                     q, None, r, False)
+        assert "from its row's status" in only(r)
+
+    def test_a_correction_without_its_print_is_refused(self):
+        r = Report()
+        _rule_errata(page(f"<pb n='1'/><p><corr resp='{PROPOSED}'>the</corr></p>"),
+                     q, None, r, False)
+        assert "outside a <choice>" in only(r)
 
 
 class TestPatches:

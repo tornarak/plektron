@@ -1109,7 +1109,10 @@ anchor no longer resolves applies to nothing and the question returns; a malform
 table raises rather than drop a row. `dead` (`tei rulings`) lists those rows, by
 building every page with a `Consulted` collector, so the generator itself says
 which rulings it reached. A dead override is an error, because it does not ask
-again: it falls through to the form table's answer.
+again: it falls through to the form table's answer. `errata.md` corrects the
+source's own misprints, keyed by page, line `@ID` and printed string: the page
+keeps the print in `<sic>` beside the `<corr>` (`generate._errata_spans`), and a
+dead row is an error for the override's reason.
 
 **`patch.py`** — structure patches (`tei/patches/`, loaded by `rulings.patches`):
 a `MainZone-Other` band's table, list, verse or dialogue, one TEI file per band,

@@ -208,6 +208,102 @@ def set_seam(root: Path, ref: str, ruling: str, note: str, by: str = "ed",
             "by": by, "note": note, "committed": commit}
 
 
+#: The source's own errors, corrected. **Not a misread**: what the recognizer
+#: got wrong is a `gt/ocr/` correction, and `gt/` keeps what the page prints. A
+#: misprint stays printed in `<sic>`, and the correction stands beside it in
+#: `<corr>` at the row's rank, so the edition never silently says what Bogoras
+#: did not.
+ERRATA = "errata.md"
+_ERRATA_HEADER = "| ref | line | printed | corrected | status | by | note |"
+
+
+@dataclass(frozen=True)
+class Erratum:
+    corrected: str
+    status: str
+    by: str
+    note: str
+
+    @property
+    def rank(self) -> str:
+        return LANG_RANK[self.status]
+
+
+def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
+    """`{(ref, line @ID, printed): Erratum}` from `rulings/errata.md` —
+    `| ref | line | printed | corrected | status | by | note |`.
+
+    **Keyed by the line and the printed string**, as a language override is, so
+    re-cutting a band moves nothing and correcting the line in `gt/ocr/` until it
+    no longer prints the string leaves the row reaching nothing, which `tei
+    rulings` reports. The printed string must stand once on its line: twice, and
+    the row could mean either."""
+    path = Path(root) / DIR / ERRATA
+    out: dict[tuple[str, str, str], Erratum] = {}
+    for no, (ref, line, printed, corrected, status, by, note) in _rows(path, 7):
+        where = f"{path.name}:{no}"
+        if not (ref and line and printed and corrected):
+            raise Malformed(f"{where}: ref, line, printed and corrected are required")
+        try:
+            ref = norm_ref(ref)
+        except ValueError as e:
+            raise Malformed(f"{where}: {e}") from e
+        if printed == corrected:
+            raise Malformed(f"{where}: the correction is the printed text")
+        if status not in LANG_STATUSES:
+            raise Malformed(f"{where}: status {status!r} — one of "
+                            f"{', '.join(LANG_STATUSES)}")
+        if not _BY.fullmatch(by):
+            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
+        if by == "ed" and status != "ratified":
+            raise Malformed(f"{where}: a correction by `ed` is a human's act, so "
+                            "ratified")
+        key = (ref, line, printed)
+        if key in out:
+            raise Malformed(f"{where}: {printed!r} on {ref} {line} is corrected twice")
+        out[key] = Erratum(corrected, status, by, note)
+    return out
+
+
+def set_erratum(root: Path, ref: str, line: str, printed: str, corrected: str,
+                note: str = "", by: str = "ed", commit: bool = False) -> dict:
+    """Write (or replace) the correction of `printed` on `line` in
+    `rulings/errata.md`, as the editor's (`ed`, ratified). Report-only unless
+    `commit`; the table is checked whole before it is written."""
+    ref = norm_ref(ref)
+    printed, corrected = (unicodedata.normalize("NFD", s.strip())
+                          for s in (printed, corrected))
+    if "|" in printed + corrected:
+        raise Malformed("a `|` cannot stand in a table cell")
+    note = " ".join(note.split()).replace("|", "/")
+    status = "ratified" if by == "ed" else "proposed"
+    path = Path(root) / DIR / ERRATA
+    before = errata(root)
+    key = (ref, line, printed)
+    was = before.get(key)
+    rows = {**before, key: Erratum(corrected, status, by, note)}
+    if commit:
+        text = (path.read_text(encoding="utf-8") if path.exists() else
+                "# The source's own errors, corrected\n\n"
+                "Keyed by the page, the line's ALTO `@ID` and the printed string, "
+                "which must stand once on that line. The page keeps the print in "
+                "`<sic>` and sets the correction beside it in `<corr>` at the row's "
+                "rank; the reading view shows the correction with a lettered note "
+                "giving the printed reading. A recognizer's misread is not an "
+                "erratum: it is a `gt/ocr/` correction. Written by `harness tei "
+                "erratum`.\n\n")
+        head = text.split(_ERRATA_HEADER)[0].rstrip("\n") + "\n\n"
+        body = "\n".join(f"| {r} | {ln} | {p} | {e.corrected} | {e.status} | {e.by} "
+                         f"| {e.note} |" for (r, ln, p), e in sorted(rows.items()))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"{head}{_ERRATA_HEADER}\n|---|---|---|---|---|---|---|\n"
+                        f"{body}\n", encoding="utf-8")
+        errata(root)
+    return {"ref": ref, "line": line, "printed": printed, "corrected": corrected,
+            "was": was.corrected if was else "", "status": status, "by": by,
+            "note": note, "committed": commit}
+
+
 BLOCKS = "blocks.md"
 #: What a `MainZone-Other` band may be ruled. The store's catch-all declines to
 #: tell a heading from a table from verse; these are the shapes a rule can then
@@ -873,6 +969,11 @@ class Consulted:
     #: block ruling answered — what a patch for it is checked against
     #: (`tei patch`).
     bands: dict[tuple[str, str, str], tuple[str, str]] = field(default_factory=dict)
+    #: `{(ref, line, printed)}` — the errata the generator set as `<choice>`.
+    errata: set[tuple[str, str, str]] = field(default_factory=set)
+    #: `{(ref, line, printed): why}` — an erratum whose line the generator
+    #: reached and could not set: the string stands twice, or a span crosses it.
+    errata_refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
 
 
 #: What a dead row costs, by kind. A dead hyphen, note or form row applies to
@@ -881,10 +982,12 @@ class Consulted:
 #: the form table, which is the answer the override was written to correct. And a
 #: column ruling whose band no longer holds two columns reorders nothing it was
 #: meant to, or splits what it should not. Those two are errors. A dead block
-#: ruling's band is unresolved again and says so on the page, so it reports.
+#: ruling's band is unresolved again and says so on the page, so it reports, and
+#: so does a dead or refused patch. A dead erratum is an error for the override's
+#: reason: the misprint reads as printed, and nothing asks about it again.
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
               "override": "error", "columns": "error", "block": "report",
-              "seam": "report", "patch": "report"}
+              "seam": "report", "patch": "report", "erratum": "error"}
 
 
 def _column_rows(root: Path) -> dict[str, list[dict]]:
@@ -1019,11 +1122,21 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
             moved.append({"kind": "patch", "key": label, "ruled": p.source,
                           "status": p.status,
                           "seen": f"{p.seen} -> {used.patches[key]}"})
+    ruled_errata = errata(root)
+    for key in ruled_errata:
+        ref, line, printed = key
+        if key not in used.errata:
+            # **A dead erratum does not ask again**: the misprint reads as
+            # printed, unmarked, and nothing on the page says a correction was lost.
+            rows.append({"kind": "erratum", "key": f"{ref} {line} {printed}",
+                         "cost": DEAD_COSTS["erratum"],
+                         "why": used.errata_refused.get(
+                             key, "the line does not print this string")})
     counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
               "form": len(languages(root)), "override": len(language_overrides(root)),
               "columns": sum(len(v) for v in _column_rows(root).values()),
               "block": len(ruled_blocks), "seam": len(ruled_seams),
-              "patch": len(ruled_patches)}
+              "patch": len(ruled_patches), "erratum": len(ruled_errata)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

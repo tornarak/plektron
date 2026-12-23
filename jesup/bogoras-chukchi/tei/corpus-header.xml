@@ -452,11 +452,15 @@
           enforced rather than reported.</p>
       </normalization>
       <correction>
-        <p>Misspellings and orthographic errors in English, Russian and other
-          European languages are corrected silently, and hyphenated words broken
-          across lines are joined. Pre-1918 Russian orthography is not a
-          misspelling and is not touched, nor are the source's own errors, which
-          are recorded as printed and adjudicated in a note.</p>
+        <p>Nothing the page prints is corrected silently. A recognizer's misreading
+          is corrected against the scan in the ground truth, which keeps what the
+          page prints. The source's own errors are kept as printed, in sic; where
+          the editor corrects one, the correction stands beside it in corr, at its
+          rank, from rulings/errata.md, and the reading view gives the printed
+          reading in a lettered note. A word broken at a line end is joined where
+          the book sets it whole elsewhere, or as rulings/hyphens.md rules it.
+          Pre-1918 Russian orthography is not a misspelling and is not
+          touched.</p>
         <p>Forms in Chukchi, Koryak and Yupik are <emph>never</emph> corrected,
           normalized or emended. They are keyed character by character from the
           page, every mark read and accounted for; where the letterform does not

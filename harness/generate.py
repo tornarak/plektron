@@ -537,6 +537,8 @@ def _digest(ref: str, root: Path) -> str:
     nxt = text_neighbour(ref, root, 1)
     seams = rulings.seams(root)
     page_json("seams", [seams.get(r) for r in (ref, nxt)])
+    page_json("errata", sorted([*k, *vars(v).values()]
+                               for k, v in rulings.errata(root).items() if k[0] == ref))
     for r, first, _last in sorted(rulings.patches(root)):
         if r == ref:
             file(rulings.patch_dir(root) / f"{first}.xml")
@@ -1150,6 +1152,46 @@ def _emit(full: str, spans: list, indent: str) -> str:
     return render(ordered, 0, len(full))
 
 
+def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
+                  by_index: dict[int, dict], page_errata: dict, others: list
+                  ) -> tuple[list, set, dict]:
+    """The `<choice>` each `rulings/errata.md` row sets over its printed string:
+    `(spans, applied keys, {key: why refused})`.
+
+    **The print stays, in `<sic>`, and keeps every span the rule set inside it**
+    — a Tier-1 form is still the `#gt` reading of what the page prints. The
+    correction is the row's, at its rank. Refused where the string stands twice
+    on its line, which the row cannot tell apart, or where a span the rule set
+    crosses its edge: `_emit` would then drop one of the two, and either loss is
+    silent."""
+    spans, applied, refused = [], set(), {}
+    for (idx, text), at in zip(rows, offsets, strict=True):
+        line = by_index[idx].get("line_id")
+        for key, e in page_errata.items():
+            if key[1] != line:
+                continue
+            printed = key[2]
+            if text.count(printed) != 1:
+                refused[key] = (f"{printed!r} stands {text.count(printed)} times on "
+                                f"the line")
+                continue
+            s = at + text.index(printed)
+            end = s + len(printed)
+            cross = [o for o in others if o[0] < end and o[1] > s and o[0] != o[1]
+                     and not (s <= o[0] and o[1] <= end)
+                     and not (o[0] <= s and end <= o[1])]
+            if cross:
+                refused[key] = (f"{printed!r} cuts across "
+                                f"{cross[0][2].split()[0].lstrip('<')} markup "
+                                "the rule set")
+                continue
+            applied.add(key)
+            spans.append((s, end, "<choice><sic>",
+                          f'</sic><corr resp="{e.rank}">{escape(e.corrected)}'
+                          f"</corr></choice>"))
+    return spans, applied, refused
+
+
 #: A block that is a number and its full stop and nothing else (`17.`).
 _NUMBER_LINE = re.compile(r"\s*(\d{1,3})\.\s*$")
 
@@ -1369,6 +1411,7 @@ def build(ref: str, root: Path = Path("."),
     by_index = {r["index"]: r for r in recs}
     block_rulings = rulings.blocks(root)
     patch_rulings = rulings.patches(root)
+    page_errata = {k: v for k, v in rulings.errata(root).items() if k[0] == ref}
     pending: list[dict] = []          # candidates, to be commented after the block
     # **The hyphens the corpus could not account for, and the lines already set.**
     # A verdict is commented after the block its line sits in, which is where a
@@ -1412,8 +1455,17 @@ def build(ref: str, root: Path = Path("."),
         # The margin's line number, at the head of the line it numbers.
         lbs = [(at, at, f'<lb n="{margins[ln][0]}"/>')
                for (ln, _), at in zip(rows, offsets, strict=True) if ln in margins]
-        return _emit(full, lbs + (heads or []) + spans + links
-                     + _figref_spans(full, cited), indent)
+        rest = (heads or []) + spans + links + _figref_spans(full, cited)
+        # First in the list, so a correction over exactly a Tier-1 form or a
+        # link contains it rather than sitting inside it (`_emit` keeps list
+        # order among spans of one extent).
+        fixes, done, refused = _errata_spans(rows, offsets, by_index,
+                                             page_errata, rest)
+        rep["errata"] += len(done)
+        if consulted is not None:
+            consulted.errata |= done
+            consulted.errata_refused.update(refused)
+        return _emit(full, lbs + fixes + rest, indent)
 
     body: list[str] = []
     # Every key present from the start, `figures` and `notes_anchored` included:
@@ -1427,7 +1479,7 @@ def build(ref: str, root: Path = Path("."),
            "figures": 0, "notes_anchored": 0, "noterefs": 0,
            "milestones": 0, "milestones_missing": 0, "commentary": 0,
            "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
-           "blocks_ruled": 0, "patches": 0, "patches_refused": 0,
+           "blocks_ruled": 0, "patches": 0, "patches_refused": 0, "errata": 0,
            "seam_before": "", "seam_after": ""}
     # Counted off the verdicts and not off the comments below, because the two
     # answer different questions and only one of them is about this page: a
@@ -2260,6 +2312,6 @@ def skipped(ref: str, why: str = "") -> dict:
             "figures": 0, "notes_anchored": 0, "noterefs": 0,
             "milestones": 0, "milestones_missing": 0, "commentary": 0,
             "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
-            "blocks_ruled": 0, "patches": 0, "patches_refused": 0,
+            "blocks_ruled": 0, "patches": 0, "patches_refused": 0, "errata": 0,
             "seam_before": "", "seam_after": "",
             "written": False, "why": why}

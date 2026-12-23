@@ -39,9 +39,15 @@ def _nfd(s: str) -> str:
     return unicodedata.normalize("NFD", s)
 
 
+#: An erratum's correction (`rulings/errata.md`). Not the band's text: a patch is
+#: written against what the page prints, which `<sic>` keeps.
+_CORR = f"{{{TEI_NS}}}corr"
+
+
 def _text(el) -> str:
-    """An element's text, without its tail. Comments contribute nothing."""
-    if not isinstance(el.tag, str):
+    """An element's printed text, without its tail. Comments contribute nothing,
+    and nor does an erratum's `<corr>`."""
+    if not isinstance(el.tag, str) or el.tag == _CORR:
         return ""
     return (el.text or "") + "".join(_text(k) + (k.tail or "") for k in el)
 
