@@ -1141,6 +1141,18 @@ its elements (`Aˊtal-Taˊn˙ñɪn` misses; `Tannin` does not). Query each eleme
 *Attested:* `3-125` L25, `Taˊn˙ñɪn` hand-keyed against ten ratified occurrences on
 six pages, one miss generalized across four lines.
 
+### 2.16 Leaders — never keyed (SETTLED, editor ruling)
+
+**A dot leader is typesetting, not text.** The run of dots that carries the eye
+from a term to its gloss or price (`Term . . . . . . Gloss`) is keyed as nothing:
+not the run, and not one dot of it. That covers a box the segmenter drew round a
+single leader dot (keyed empty, like any box with no text), and **the first dot
+of the run where it stands against the word**, which reads as a full stop and is
+not one. A leader dot keeps the leaders' rhythm, one step from the next dot; a
+full stop sits against its word at the word's own spacing. Where the two cannot
+be told apart, the other rows of the same table settle it.
+*Attested:* `3-171`'s sixteen dot-only boxes; `3-004` L12 and L19, `”)` then a leader read as `.`.
+
 ## 3. Forbidden lookalikes
 
 Codepoints that are always an error in the scope named. The four marked
