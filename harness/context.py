@@ -17,6 +17,7 @@ recorded one.
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from pathlib import Path
 
@@ -36,6 +37,10 @@ from .refs import (
 from .state import entry_state, foreign_terms_nearby, load_toc, toc_window
 
 ALTO_STRING = ".//{*}TextLine"
+
+#: An English possessive in the print's own apostrophe, U+2019 then `s`, at a
+#: token's end. Never Tier-1 notation (keying spec §3), so never part of a form.
+_CURLY_POSSESSIVE = re.compile("\u2019s$")
 
 
 def _lines_from_alto(path: Path) -> list[str]:
@@ -385,7 +390,16 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # `5be1853` preserved rather than decided. So a broken form gets no handle and
     # arrives instead as a `detector_flags` row on the joined text, which is the
     # correct answer: read the page. (`1-101`'s editor did, and left a comment.)
-    survives = [{m.group().strip(EDGE_PUNCT)
+    # **An English possessive is not part of the form.** `Kereˊtkun’s voice` is
+    # the Being `Kereˊtkun` and an English `’s`, and a handle round both told the
+    # page, the lexicon and the language rulings that the ending was Chukchi.
+    # Only the curly `’`: keying spec §3 forbids it inside Tier-1, so it is
+    # English wherever it stands. The straight `'` is the notation's pause mark
+    # and is left alone.
+    def form(tok: str) -> str:
+        return _CURLY_POSSESSIVE.sub("", tok.strip(EDGE_PUNCT)).strip(EDGE_PUNCT)
+
+    survives = [{form(m.group())
                  for m in TOKEN.finditer(unicodedata.normalize("NFD", t))}
                 for t in join_broken_words(recs)]
     out = []
@@ -395,7 +409,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             continue
         text = unicodedata.normalize("NFD", rec.get("text") or "")
         for m in TOKEN.finditer(text):
-            tok = m.group().strip(EDGE_PUNCT)
+            tok = form(m.group())
             # `tier2` is `native_corpus`'s exclusion, shared rather than
             # restated. Pre-1918 Russian sets `й`, which is и + U+0306 under
             # NFD, and U+0306 is an inventory member — so `Чукотскій` on 1-031

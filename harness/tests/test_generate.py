@@ -1892,3 +1892,15 @@ def test_the_page_does_not_witness_its_own_break(tmp_path):
                                                         "Chukchee all."]))])
     doc, rep = gen.build("1-021", tmp_path)
     assert "Chuk-chee" in doc and rep["hyphens_open"] == 1
+
+
+def test_an_english_possessive_stays_outside_the_tier1_span(tmp_path):
+    """`Kereˊtkun’s voice` is the Being and an English `’s`. A handle round both
+    told the page, the lexicon and the language rulings that the ending was
+    Chukchi, and 31 rows were written against possessives. The curly `’` is
+    never Tier-1 (keying spec §3), so it is cut off; the straight `'` is the
+    notation's pause mark and is not."""
+    blocks = [("MainZone-P", lines_at([nfd("Kereˊtkun’s voice, and Kereˊtkun's own")]))]
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert nfd("Kereˊtkun</foreign>’s voice") in doc
+    assert nfd(">Kereˊtkun's</foreign> own") in doc

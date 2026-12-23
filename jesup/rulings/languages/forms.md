@@ -450,7 +450,6 @@ is not foreign at all. `status` is
 | keˊlet | ckt | proposed | "The Chukchee often call all these “masters” simply “spirits” (keˊlet)" |
 | hɪthaˊ-kal | ckt | proposed | "the “lake-spirit” (hɪthaˊ-kal)" of a lake in Anadyr Bay, a Chukchee sketch; gloss: “lake-spirit” precedes only |
 | aˊnqa-kal | ckt | proposed | "a “spirit” living in the sea (aˊnqa-kal)" among Chukchee sketches of spirits |
-| Pičvuˊčin’s | ckt | proposed | "Pičvuˊčin’s sledge is very small" of the Chukchee owner of game |
 | Pɪpᴇˊkɪlhᴀ-hekeˊñɪlɪn | ckt | proposed | "“Mouse-Driver” (Pɪpᴇˊkɪlhᴀ-hekeˊñɪlɪn) forms one of the favorite figures" of cat's-cradles among Chukchee children |
 | epeˊpil | kpy ckt | proposed | "Even the word “epeˊpil” is rather Koryak than Chukchee"; "in Chukchee it belongs / to the trading-jargon" |
 | apaˊpêl | kpy ckt | proposed | "usually called “grandfather” (epeˊpil, apaˊpêl²)" in Koryak territory; footnote "Compare p. 19, Footnote 2" on vowel-harmony forms in Chukchee |
@@ -610,7 +609,6 @@ is not foreign at all. `status` is
 | Aˊñqa-vaˊɪrg̣ɪt | ckt | proposed | "known only to the Maritime Chukchee"; gloss: “Beings of the Sea” |
 | Quyqɪnn˙aˊqu | kpy | proposed | "Even there it is also pronounced Quyqɪnn˙aˊqu" of the Koryak Big-Raven Kuyqɪnn˙aˊqu, village of Kamenskoye |
 | Čiñeiˊ-ñew | ckt | proposed | "The chief “Beings of the Sea” are Kereˊtkun and his wife, who is sometimes called Čiñeiˊ-ñew" |
-| Kereˊtkun’s | ckt | proposed | "Kereˊtkun’s voice"; Kereˊtkun is a Being of the Maritime Chukchee, "feeds on the bodies of drowned men" |
 | Kaˊcak | ypk | proposed | "By them, Kereˊtkun is called Kaˊcak" after "Some of the Asiatic Eskimo also bring sacrifices" |
 | Nuliˊṛahak | ypk | proposed | "The Eskimo of Indian Point sacrifice also to the old woman"; "She is called Nuliˊṛahak"; gloss: “big woman” |
 | yaˊra-vaˊɪrg̣ɪt | ckt | proposed | "According to the Chukchee, this is because everything"; gloss: “House-beings” |
@@ -636,7 +634,6 @@ is not foreign at all. `status` is
 | Kočaˊtko | ckt | proposed | "the Chukchee idea of the great polar bear Kočaˊtko" |
 | Mɪrg̣-uˊmkɪ | ckt | proposed | "Mɪrg̣-uˊmkɪ (literally, “bald polar bear”)" among the Chukchee monsters after Kočaˊtko |
 | Torgaˊnřa | eve | proposed | "the northern Lamut say that the bear is the elder brother of Torgaˊnřa" |
-| keˊlet’s | ckt | proposed | "The mammoth is believed to be the keˊlet’s reindeer" among Chukchee beliefs |
 | G̣ɪnoˊn-g̣aˊʟᴇ | ckt | proposed | "Another “giant bird” is “middle [sea] bird” (G̣ɪnoˊn-g̣aˊʟᴇ)" among the Chukchee monsters |
 | keˊlᴇ-bird | ckt | proposed | "describing the Chukchee beliefs concerning the fate of the souls" |
 | Tuiˊketui | ckt | proposed | "On the Pacific shore, Tuiˊketui signifies a pike" |
@@ -676,7 +673,6 @@ is not foreign at all. `status` is
 | leiˊg̣ukin | ckt | proposed | "“that used in travel” (leiˊg̣ukin)" Chukchee guardians |
 | leiˊg̣u-tuˊmg̣ɪn | ckt | proposed | "“travelling companion” (leiˊg̣u-tuˊmg̣ɪn)" Chukchee guardians, "those of the Koryak" being only compared |
 | kamaˊg̣rɪtɪn | ckt | proposed | "In genuine Chuk- / chee also, kamaˊg̣rɪtɪn" |
-| kaˊmak’s | kpy | proposed | the editor's ruling, Koryak: "Kaˊmak means in Koryak “evil spirit,”" and "kaˊmak” is Koryak, and is rarely / used by the Chukchee" |
 | Ok-kaˊmak | kpy | proposed | the editor's ruling, Koryak: "Ok-kaˊmak with the / Koryak is the name of a large wooden pole" and the Chukchee "ok-kaˊ- / mak" amulet |
 | kiˊpur | ckt | proposed | "They are called kiˊpur or kêproˊlhɪn" among Chukchee guardian amulets |
 | kêproˊlhɪn | ckt | proposed | "kiˊpur or kêproˊlhɪn" among Chukchee guardian amulets |
@@ -807,8 +803,6 @@ is not foreign at all. `status` is
 | Akɪˊmlᴀkê | ckt | proposed | "Among the Reindeer Chukchee on the Wolverene River I knew a man / by the name of Akɪˊmlᴀkê"; unmarked; gloss: “Marrowless” |
 | Uˊpuñe | ckt | proposed | "I met only his wife, Uˊpuñe" among the Chukchee shamans, unmarked |
 | keˊlᴇ-like | ckt | proposed | "in the same keˊlᴇ-like manner"; keˊlᴇ the Chukchee spirit, unmarked |
-| keˊlᴇ’s | ckt | proposed | "tations in the keˊlᴇ’s manner of speaking"; Chukchee shamanism, unmarked |
-| Uˊpuñe’s | ckt | proposed | "blood from Uˊpuñe’s mouth"; Chukchee shaman's name, unmarked |
 | Assuˊnaṛak | ypk | proposed | the editor's ruling, a Yupik name — a St. Lawrence Island shaman: "His name was Assuˊnaṛak"; native name given unmarked (rule 4) |
 | yɪrkaˊᵋ-laˊul-vaˊɪrg̣ɪn | ckt | proposed | "This is called “soft man being” (yɪrkaˊᵋ-laˊul-vaˊɪrg̣ɪn)"; unmarked; gloss: “soft man being” |
 | yɪrkaˊᵋ-laˊul | ckt | proposed | "“soft / man” (yɪrkaˊᵋ-laˊul) meaning a man transformed"; unmarked; gloss: “soft / man” |
@@ -824,15 +818,12 @@ is not foreign at all. `status` is
 | Kokoˊlê | ckt | proposed | "“Yaˊtirg̣ɪn, son of Kokoˊlê”"; unmarked name |
 | keˊlᴇ-wives | ckt | proposed | "shamans of untransformed sex are said also to have keˊlᴇ-wives"; unmarked |
 | keˊlᴇ-wife | ckt | proposed | "one of them is said to have a keˊlᴇ-wife"; unmarked |
-| Kukuˊlpin’s | ckt | proposed | "Another shaman, / who is visiting Kukuˊlpin’s house"; Chukchee tale, unmarked |
-| Tiluˊwg̣i’s | ckt | proposed | "Tiluˊwg̣i’s / face, encircled with braids of thick hair arranged after the manner of Chukchee"; unmarked |
 | Eˊčhuk | ckt | proposed | "Another shaman of transformed sex was Eˊčhuk, whom I met at the / Anui fair"; unmarked |
 | keˊlᴇ-protector | ckt | proposed | "his keˊlᴇ-protector"; unmarked, Chukchee shamanism |
 | Keeˊᵋulin | ckt | proposed | "Keeˊᵋulin, of the village of Aˊčon"; unmarked |
 | shopoˊnach | itl | proposed | "derived, probably, from the Kamchadal word “shopoˊnach,”" |
 | Rinsô | und | proposed | "Mamia Rinsô, the well-known Japanese traveller"; Japanese is not in the code table |
 | liˊñliñkin | ckt | proposed | "as the Chukchee say, “taken to the heart” (liˊñliñkin)"; gloss: “taken to the heart” |
-| Aˊmčê’s | ckt | proposed | "But none of Aˊmčê’s own offspring"; unmarked name in Chukchee shamanism |
 | Peˊplu | ckt | proposed | "One Peˊplu told / me that, when he was only fifteen"; unmarked |
 | Kukuˊlpɪn | ckt | proposed | "Thus Kukuˊlpɪn, in one of the tales"; "Instances of the swallowing of souls and bodies of men by shamans / frequently occur in Chukchee tales" |
 | Perruˊper | ckt | proposed | "a small bird, Perruˊper (Uria Brünnichi)"; unmarked native name in Chukchee tale |
@@ -1118,7 +1109,6 @@ is not foreign at all. `status` is
 | kuwliˊkɪlɪn | ckt | proposed | "the lonesome one (kuwliˊkɪlɪn)" in the Chukchee family-group passage |
 | č | und | proposed | the editor's ruling: a letter cited as a sound, not a word; "In Chukchee phonetics č and l often replace each other" |
 | Kauˊno | ckt | proposed | "in a camp on the Oloi River, a man named / Kauˊno" Chukchee camp |
-| Kauˊno’s | ckt | proposed | "Kauˊno’s own housemates told me that the old man had grown childish" Chukchee camp |
 | Yurg̣umteˊq | ckt | proposed | "“Foolish one!” (Yurg̣umteˊq) they added quite good-humoredly" Chukchee camp |
 | Qailoˊqɪm | ckt | proposed | "(Qailoˊqɪm, miˊñkri, ɪnpɪnaˊčhɪn)" said of an old Chukchee man |
 | miˊñkri | ckt | proposed | "(Qailoˊqɪm, miˊñkri, ɪnpɪnaˊčhɪn)" Chukchee phrase |
@@ -1139,17 +1129,14 @@ is not foreign at all. `status` is
 | Čeiˊpu | ckt | proposed | "A man, Čeiˊpu by name, expelled his eldest son" Chukchee camp |
 | Nuwaˊt | ckt | proposed | "his eldest son, Nuwaˊt" of Čeiˊpu, Chukchee camp |
 | Yoˊnlɪ | ckt | proposed | "a rich reindeer-breeder, Yoˊnlɪ" Chukchee |
-| Yoˊnlɪ’s | ckt | proposed | "He married Yoˊnlɪ’s daughter" a Chukchee reindeer-breeder |
 | Aiˊo | ckt | proposed | "a small boy of his camp neighbor Aiˊo" on the western tundra, Chukchee |
 | Äqäˊwg̣i | ckt | proposed | "one Qoraˊwg̣ê adopted the / little son of his younger brother Äqäˊwg̣i" Chukchee people |
 | Eiñewg̣i | ckt | proposed | "another man, Eiñewg̣i by name, adopted" among the people met, Chukchee |
 | Aqačaˊut | ckt | proposed | "adopted Aqačaˊut, the son of his second- / cousin" Chukchee |
 | Taˊlo | ckt | proposed | "tale of “Taˊlo, the Taˊn˙ñɪn Nursling,”" a Chukchee tale about "fugitive Chukchee" |
 | rɪmaiñaˊwg̣o | ckt | proposed | "the adopted child of a Taˊn˙ñɪn (Taˊlo, Taˊn˙ñɪn / rɪmaiñaˊwg̣o)" Chukchee tale |
-| Taˊlo’s | ckt | proposed | "They came to Taˊlo’s herd" Chukchee tale |
-| Omrɪtaˊhɪn’s | ckt | proposed | "“I am / Omrɪtaˊhɪn’s son." a Chukchee in the tale of Taˊlo |
+| Omrɪtaˊhɪn | ckt | proposed | "“I am / Omrɪtaˊhɪn’s son." a Chukchee in the tale of Taˊlo |
 | Yäkuˊnnin | ckt | proposed | "Almost all tales mention the name of Yäkuˊnnin, the chief of the Cossacks" in Chukchee tales |
-| Yäkuˊnnin’s | ckt | proposed | "In a tale of Yäkuˊnnin, which describes the struggle of the Chukchee / against the Russian Cossacks, Yäkuˊnnin’s adopted son" |
 | vêrêˊtɪrg̣ɪn | ckt | proposed | "It is called vêrêˊtɪrg̣ɪn (“single fight”)" Chukchee voluntary death; gloss: “single fight” |
 | Mɪnmarauˊmɪk | ckt | proposed | "“Let us have a single fight” / (Mɪnmarauˊmɪk)" Chukchee expression |
 | ɪlveˊnu | ckt | proposed | "“Since like a wild reindeer I became for thee” (Čeˊñet- / ɪm ɪlveˊnu ineˊlhɪiᵋ)" Chukchee request formula |
@@ -1173,8 +1160,8 @@ is not foreign at all. `status` is
 | Yaˊnřa-ñaw | ckt | proposed | "Yaˊnřa-ñaw (“separate woman”) is used for any woman"; unmarked native term |
 | ayaaˊkᴇlên | ckt | proposed | "yep ayaaˊkᴇlên (“not yet / put in use”)"; unmarked paraphrase for Chukchee "chastity" |
 | ɪnaˊn-tam-vaˊɪrg̣ɪn | ckt | proposed | "characteristic of the Chukchee, both male and female"; "Best thing (in the / world)” (ɪnaˊn-tam-vaˊɪrg̣ɪn)" |
-| Aˊñqalo’s | ckt | proposed | "In a tale about Aˊñqalo’s wife"; Chukchee tale name, unmarked |
-| Añqalo’s | ckt | proposed | "young woman, Añqalo’s wife’s daughter"; Chukchee tale name, unmarked |
+| Aˊñqalo | ckt | proposed | "In a tale about Aˊñqalo’s wife"; Chukchee tale name, unmarked |
+| Añqalo | ckt | proposed | "young woman, Añqalo’s wife’s daughter"; Chukchee tale name, unmarked |
 | viˊn˙ | ckt | proposed | "The language has a special term for illegitimate, illegal love, viˊn˙- / vɪtkurkɪn"; unmarked native term |
 | vɪtkurkɪn | ckt | proposed | "illegitimate, illegal love, viˊn˙- / vɪtkurkɪn (“Thou keepest up a clandestine love”)" |
 | viˊn˙vᴇ | ckt | proposed | "derived from the adverb / viˊn˙vᴇ (“clandestinely”)" |
@@ -1182,7 +1169,6 @@ is not foreign at all. `status` is
 | Attowaˊk | ckt | proposed | "Attowaˊk, the eldest son of Ataˊto", a Chukchee |
 | Qerg̣uˊwg̣i | ckt | proposed | "the camp of Qerg̣uˊwg̣i the Lame, on the river Omolon"; unmarked Chukchee camp owner |
 | Keuteˊhɪn | ckt | proposed | "Keuteˊhɪn by name" among the poor neighbors of the Chukchee Qerg̣uˊwg̣i; unmarked |
-| Qerg̣uˊwg̣i’s | ckt | proposed | "the tent of one of Qerg̣uˊwg̣i’s neigh- / bors"; Chukchee camp owner, unmarked |
 | tot-tɵmg̣aˊt-taˊg̣nêpŭ | ckt | proposed | "in several tales “from the / time of the first creation” (tot-tɵmg̣aˊt-taˊg̣nêpŭ)"; unmarked in Chukchee chapter |
 | ñaund˙oˊurg̣ɪn | ckt | proposed | "Serving for a Wife. — The usual method of getting a bride is the so- / called ñaund˙oˊurg̣ɪn"; unmarked Chukchee custom |
 | Yeˊtɪläqäi | ckt | proposed | "one Yeˊtɪläqäi was living with the wife of his minor son"; Wolverene River man, unmarked |
@@ -1201,11 +1187,9 @@ is not foreign at all. `status` is
 | riˊnkur | ckt | proposed | "This gift is called riˊnkur; but the Chukchee insist that it is / a present" |
 | g̣iˊʟi-qäiˊut | ckt | proposed | "“lustful / calves” (g̣iˊʟi-qäiˊut)" in a passage on "the Chukchee"; unmarked |
 | kɪrñeˊ-tuˊmg̣ɪt | ckt | proposed | "blood relatives in the male line (kɪrñeˊ-tuˊmg̣ɪt, / “male-buck companions”)"; unmarked native term |
-| Ataˊto’s | ckt | proposed | "followed his wife to Ataˊto’s camp"; the Chukchee Ataˊto |
 | Luᵋˊren | ckt | proposed | "A Chukchee village Luᵋˊren exists on the Pacific shore" |
 | Meˊwet | ckt | proposed | "Meˊwet, a man from the Dry Anui"; unmarked Chukchee man |
 | ᴇttɪˊhɪn | ckt | proposed | Chukchee reindeer-breeder: "Many rich reindeer-breeders who have two or more herds" |
-| Eiˊheli’s | ckt | proposed | Chukchee reindeer-breeder: "Eiˊheli and had for many years been considered his wife" |
 | Mêwêˊtirg̣ɪn | ckt | proposed | "The Chukchee Mêwêˊtirg̣ɪn, on the Dry Anui River" |
 | Nomg̣aˊʟê | ckt | proposed | "The Chukchee Nomg̣aˊʟê, on the same river" |
 | Tomg̣anêˊntɪñ | ckt | proposed | "rather poor Chukchee, Tomg̣anêˊntɪñ, who also lived on the same river" |
@@ -1220,7 +1204,6 @@ is not foreign at all. `status` is
 | g̣eneˊʟ̣in | ckt | proposed | "repeated by the Chukchee all over their territory"; the phrase "raˊlɵ g̣eneˊʟ̣in, “the entire people become a mixture”" |
 | Tŭmñ-aˊlvalag̣ | ckt | proposed | Maritime Chukchee answer: "Tŭmñ-aˊlvalag̣” (“It makes no difference”)"; gloss: “It makes no difference” |
 | Kuˊvar | ypk | proposed | "a / rich Eskimo trader, Kuˊvar, from the village of Uñiˊsak"; name follows the people the book places him with |
-| Kuˊvar’s | ypk | proposed | "Kuˊvar’s family consisted of himself, his wife"; "Eskimo trader, Kuˊvar" is placed with the Eskimo |
 | eˊrmečɪn | ckt | proposed | "the word “eˊrmečɪn” was mentioned in the previous / chapter"; "Reindeer Chukchee eˊrmečɪn" |
 | aᵋttooraˊlɪn | ckt | proposed | Chukchee camp term: "one of the front house"; "aᵋttooraˊlɪn (“one of the front house”)"; gloss: “one of the front house” |
 | nɪm-tuˊmg̣ɪn | ckt | proposed | "The inhabitants of the other tents are called nɪm-tuˊmg̣ɪt"; gloss: “camp-companion,” “camp-neighbor” |
@@ -1235,11 +1218,9 @@ is not foreign at all. `status` is
 | Êloˊ | ckt | proposed | greeting exchange in a Chukchee sleeping-room: "“Meˊñin?” — “Êloˊ, g̣ŭm!”" |
 | g̣ŭm | ckt | proposed | greeting exchange in a Chukchee sleeping-room: "“Êloˊ, g̣ŭm!”" |
 | toroˊma | ckt | proposed | "the Russian greeting здорово (“Your health”), changed / according to the necessities of Chukchee phonetics" |
-| Omruˊwg̣ê’s | ckt | proposed | name in a Chukchee narrative, unmarked: "Omruˊwg̣ê’s camp on the tundra" |
-| Wuˊkwuqäi’s | ckt | proposed | name in a Chukchee narrative, unmarked: "went / to Wuˊkwuqäi’s" |
-| Eiñeˊwg̣i’s | ckt | proposed | name in a Chukchee narrative, unmarked: "I went to Eiñeˊwg̣i’s" |
+| Eiñeˊwg̣i | ckt | proposed | name in a Chukchee narrative, unmarked: "I went to Eiñeˊwg̣i’s" |
 | ɵtiˊlhɪn | ckt | proposed | name in a Chukchee narrative, unmarked: "ɵtiˊlhɪn by name" |
-| Peˊñelqut’s | ckt | proposed | name in a Chukchee narrative, unmarked: "I went to Peˊñelqut’s" |
+| Peˊñelqut | ckt | proposed | name in a Chukchee narrative, unmarked: "I went to Peˊñelqut’s" |
 | g̣ŭpɪˊlɪn | ckt | proposed | Chukchee camp term: "g̣ŭpɪˊlɪn, which means simply “working one,”"; gloss: “working one” |
 | čawčuwaˊ-aᵋmɵˊlɪn | ckt | proposed | "A third word in usage is čawčuwaˊ-aᵋmɵˊlɪn"; "Reindeer Chukchee" |
 | äᵋmuˊlɪn | ckt | proposed | "The word äᵋmuˊlɪn by itself, when applied to / a man" among the Reindeer Chukchee |
@@ -1252,7 +1233,6 @@ is not foreign at all. `status` is
 | Qeˊñu-kêˊʟaᵋn | ckt | proposed | "a / rich reindeer-breeder of that country" on the Dry Anui River |
 | Qeˊnu-kêˊʟaᵋn | ckt | proposed | "he could have left Qeˊnu-kêˊʟaᵋn and formed / a separate camp" |
 | Čaˊnla | ckt | proposed | Chukchee on the Wolverene River: "I know a case on the Wolverene River where one Čaˊnla married the" ; "the Chukchee village Valkaˊʟ̣ên" |
-| Čaˊnla’s | ckt | proposed | "the death of the boy as a punishment for Čaˊnla’s / trespassing against the marriage-customs" among the Chukchee |
 | Kaˊg̣no | ckt | proposed | Chukchee assistant turned owner: "I may name Kaˊg̣no, Rɪkoˊq-Aiˊwan" |
 | Rɪkoˊq-Aiˊwan | ckt | proposed | a reindeer-owner "on the Oloi River" in the Chukchee camp chapter: "Kaˊg̣no, Rɪkoˊq-Aiˊwan, and several others" |
 | Araˊro | ckt | proposed | rich reindeer-breeder: "Araˊro of the" ; "Thus Araˊro has Tungus / assistants" so he is not Tungus himself |
@@ -1264,7 +1244,6 @@ is not foreign at all. `status` is
 | Ruˊltɪ | ckt | proposed | guest in a Chukchee camp: "many guests, — Vaaˊlɪrg̣ɪn, Ruˊltɪ" |
 | Êˊɪlhɪn | ckt | proposed | guest in a Chukchee camp: "Ruˊltɪ, Êˊɪlhɪn, Rultuˊwg̣i with his wife" |
 | Añqaˊñña | ckt | proposed | wife of a Chukchee pauper: "his / wife Añqaˊñña" |
-| Ranaˊwkurg̣ɪn’s | ckt | proposed | Chukchee pauper: "a man Ranaˊwkurg̣ɪn, and his / wife" |
 | Yaqaˊq | ckt | proposed | Chukchee "idle-wanderer": "Another “idle-wanderer,” Yaqaˊq, was already an old man" |
 | Eleˊpqäi | ckt | proposed | Chukchee wanderer: "Another man, Eleˊpqäi by name, wandered afoot among the camps" |
 | nɪm-takaˊčhɪn | ckt | proposed | Chukchee social term: "It is called / nɪm-takaˊčhɪn"; gloss: “neighboring camp” |
@@ -1283,10 +1262,8 @@ is not foreign at all. `status` is
 | Tŭmg̣änêˊntɪ | ckt | proposed | Chukchee acquaintance: "Tŭmg̣änêˊntɪ by name. He / was of Maritime origin" |
 | Čêpaˊt | ckt | proposed | Chukchee trader: "the Maritime trader Čêpaˊt" |
 | Qančiuˊ | ckt | proposed | Chukchee brother: "two brothers, Čêpaˊt and Qančiuˊ" |
-| Čêpaˊt’s | ckt | proposed | Chukchee trader: "Qančiuˊ, Čêpaˊt’s brother" |
 | Akɪmluˊkê | ckt | proposed | Chukchee reindeer-breeder: "Akɪmluˊkê, from the Wolverene River, was also a reindeer-breeder" |
 | Amonaiˊhɪn | ckt | proposed | Chukchee tale character: "This man, Amonaiˊhɪn by name" an assistant in a reindeer-breeder's camp |
-| Amonaiˊhɪn’s | ckt | proposed | Chukchee tale character: "Amonaiˊhɪn’s wife began to reproach him" |
 | äqälileˊtkɪn | ckt | proposed | Chukchee folk-story division: "äqälileˊtkɪn pɪˊñɪltê (“[from those who led] war tidings”)" |
 | čiˊčɪn | ckt | proposed | "sentinel of the Chukchee tribe (čiˊčɪn, “looking one”)" |
 | Lauˊtɪ-lɪwaˊlɪn | ckt | proposed | Chukchee war hero: "His name is Lauˊtɪ-lɪwaˊlɪn, which means “head-nodder.”" |
@@ -1315,7 +1292,6 @@ is not foreign at all. `status` is
 | wotênqa | ckt | proposed | "“those of this side” (wotênqa / tkênat)"; Chukchee tradition of the Eskimo wars |
 | tkênat | ckt | proposed | "“those of this side” (wotênqa / tkênat)"; Chukchee tradition of the Eskimo wars |
 | ᴇn˙keˊkinet | ckt | proposed | "“those of that side” (ᴇn˙keˊkinet)"; Chukchee tradition of the Eskimo wars |
-| Aiˊwan’s | ckt | proposed | "the name Aiˊwanat, given to them by the inland reindeer-breeders"; in a Chukchee tale: "The Aiˊwan’s working-people are busy carving whale-meat" |
 | Veˊemɪlɪt | ckt | proposed | "the Chukchee / tales contain nothing about the Veˊemɪlɪt (“river-settlers”), the name used for / the Yukaghir" |
 | Yeˊlkelɪt | ckt | proposed | "the so-called / Yeˊlkelɪt of the Upper Anadyr River"; Reindeer Chukchee branch |
 | Aivaˊʟaᵋt | ckt | proposed | "the easterners (“those coming windward,” aivaˊʟaᵋt)"; Chukchee tale "On the way they visited the Aivaˊʟaᵋt" |
@@ -1383,7 +1359,6 @@ is not foreign at all. `status` is
 | Uˊmkuum | ckt | proposed | "the wife of another Chukchee, Oˊoqai" in the Upper Anui country |
 | Oˊoqai | ckt | proposed | "the wife of another Chukchee, Oˊoqai" |
 | Rɪˊnto | ckt | proposed | "of Maritime extraction, Rɪˊnto by name" (Maritime Chukchee) |
-| Rɪˊnto’s | ckt | proposed | "insisted on having Rɪˊnto’s wish gratified"; same Maritime Chukchee man |
 | Leuˊtɪqai | ckt | proposed | "One of my acquaintances, Leuˊtɪqai by name" among the Chukchee |
 | Palauˊ | ckt | proposed | "on the Palauˊ River" in the Chukchee reindeer country |
 | Qoptɪˊɪrg̣ɪn | ckt | proposed | "Qoptɪˊɪrg̣ɪn, son of Tɪˊqo" of Chukchee herdsmen |
@@ -1402,7 +1377,6 @@ is not foreign at all. `status` is
 | Kiˊxmi | ypk | proposed | "Asiatic Eskimo Kiˊxmi (p. 21)" |
 | Keˊka | und | proposed | the editor's ruling: a man of Chuvantzy stock, his name's language unsettled — "Keˊka, a man of Chuvantzy stock"; name follows the people the book places its bearer with |
 | Eeñeiˊvu | ckt | proposed | "Eeñeiˊvu, and carried a paper relating to the stopping of the war" in the Chukchee peace narrative; book does not mark it other (page 168 lacks gt, so bearer's people not seen) |
-| Yaˊtirg̣ɪn’s | ckt | proposed | "His father’s name was Yaˊtirg̣ɪn" of a "Chaun Chukchee Chief" |
 | Gêlaˊɪrg̣ɪn | ckt | proposed | "Gêlaˊɪrg̣ɪn (“Marmot”)" called the "Chaun Chukchee Chief."; gloss: “Marmot” |
 | maˊrxid-uˊo | yux | proposed | "adopted from the Yukaghir maˊrxid-uˊo (i.e., “child born by a maiden”)" |
 | Kɪlaˊtɪ | ckt | proposed | "Kɪlaˊtɪ, a Chukchee in the village of Valkaˊʟ̣ên" |
