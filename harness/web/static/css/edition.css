@@ -663,10 +663,29 @@ a.pic img { cursor:pointer }
   border:1px solid var(--mark); padding:0 .25em;
   cursor:help; margin:0 .15em; vertical-align:super }
 .flag.question { background:color-mix(in srgb,var(--mark) 15%,transparent) }
-.unsettled { background:color-mix(in srgb,var(--mark) 12%,transparent);
-  border-bottom:1px dashed var(--mark) }
+/* Two ranks short of a person's say, held apart because they are different
+   witnesses. **By rule** (`#mz`), a checked list applied by a rule: a dashed
+   underline and nothing more, since it is most of the links on any page.
+   **Proposed** (`#llm`), a model's ruling nobody has checked — a form's language,
+   a band's structure — is framed and filled, so it never reads as one more
+   rule's output. A band (`.proposed-band`, a structure patch's elements or one
+   `rulings/blocks.md` block) is framed whole and badged; a span only framed,
+   since a page can hold a hundred. */
+.unsettled { border-bottom:1px dashed var(--mark) }
+.proposed { background:color-mix(in srgb,var(--mark) 12%,transparent);
+  outline:1px dashed var(--mark); outline-offset:1px }
+.proposed-band { position:relative; margin:1.4rem 0;
+  outline:1px dashed var(--mark); outline-offset:.45rem }
+.proposed-band::before { content:'proposed'; position:absolute; right:.4rem;
+  top:-1.05rem; padding:0 .35em; line-height:1.2; background:var(--bg);
+  font-family:var(--ui); font-size:.68rem; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--mark); cursor:help }
 html.reader .flag { display:none }
-html.reader .unsettled { background:none; border-bottom-style:solid }
+html.reader .unsettled { border-bottom-style:solid }
+/* Reader view keeps the frame, as it keeps `.draft-tag`: unfinished work looks
+   unfinished to anyone reading it. The fill and the badge are what it drops. */
+html.reader .proposed { background:none }
+html.reader .proposed-band::before { display:none }
 /* --- a page not yet collated ---
    `--sel`, the red line, and deliberately not `--mark`: an inventory flag and an
    unsettled span are marks *within* a collated page, and this says the whole page

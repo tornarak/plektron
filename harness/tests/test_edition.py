@@ -307,6 +307,37 @@ def test_an_unsettled_rank_is_marked_and_a_settled_one_is_not(tmp_path):
     assert "unsettled" in unsettled and "unsettled" not in settled
 
 
+def test_a_proposed_span_is_marked_apart_from_a_rules(tmp_path):
+    """`#mz` is a rule applying a checked list and `#llm` a model nobody checked:
+    both unsettled, and only the second proposed."""
+    llm = render(tmp_path, '<p><foreign xml:lang="ckt" resp="#llm">x</foreign></p>')
+    mz = render(tmp_path, '<p><rs ref="a:b" resp="#mz">M</rs></p>')
+    assert "proposed" in llm["html"].split("title=")[0]
+    assert "proposed" not in mz["html"]
+
+
+def test_a_patch_is_one_proposed_band_and_a_ruling_is_one_each(tmp_path):
+    """A structure patch stamps `@resp` and `@source` on every top-level element
+    it lays out, so its table and the paragraphs around it are framed together;
+    two `rulings/blocks.md` blocks in a row are two frames, and a ratified patch
+    is no frame at all. A comment between a patch's elements does not split it."""
+    src = 'source="patches/mz_1-021_l3.xml"'
+    got = render(tmp_path, (
+        f'<p>before</p><p resp="#llm" {src}>a</p><!-- unresolved: x -->'
+        f'<table resp="#llm" {src}><row><cell>c</cell></row></table>'
+        f'<quote resp="#llm"><p>q1</p></quote><quote resp="#llm"><p>q2</p></quote>'
+        f'<p><label type="heading" resp="#llm">HEAD</label></p>'
+        f'<table resp="#ed" source="patches/mz_1-021_l9.xml"><row><cell>d</cell>'
+        f'</row></table><p>after</p>'))["html"]
+    bands = re.findall(r'<div class="proposed-band"[^>]*>(.*?)</div>', got, re.S)
+    assert len(bands) == 4
+    assert "a</p>" in bands[0] and "<table>" in bands[0] and "flag" in bands[0]
+    assert "q1" in bands[1] and "q2" in bands[2] and "HEAD" in bands[3]
+    assert "mz_1-021_l3.xml" in got and "mz_1-021_l9" not in got
+    for outside in ("before", "after", "<td>d</td>"):
+        assert not any(outside in b for b in bands)
+
+
 def test_an_editorial_comment_survives_as_a_flag(tmp_path):
     """A collator's unanswered question is *in* the file and is the honest state of
     the page. Hiding it in the rendering would make an unfinished page look

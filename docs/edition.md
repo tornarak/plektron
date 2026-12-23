@@ -1076,6 +1076,16 @@ from the same rectangle, which is the property that was missing.
 `harness edition serve` (port 8734). Every page in `tei/`; what is unsettled
 inside a page is marked span by span, on its `@resp`.
 
+**What a model proposed is marked apart from what a rule applied.** `#mz` gets a
+dashed underline. `#llm` gets a dashed frame and a fill, because a reader who
+cannot tell the two apart will trust a model's guess as much as a checked list:
+a Tier-1 form's language from `rulings/languages/`, and every band a model set.
+A band is framed whole and badged *proposed*: a structure patch's elements share
+one frame by their `@source`, and a `rulings/blocks.md` block has a frame of its own.
+Ratifying the row or the patch removes the frame. An entity entry
+still `proposed` reaches no page as a link (`entities.for_text`), so there is no
+proposed identification in the text to mark.
+
 **`--drafts` shows it anyway, and turns the same server into a workstation over
 the generator's output.** The flag exists because `tei generate` is being fixed
 and the fastest way to judge what it emits is to read it as a page rather than as

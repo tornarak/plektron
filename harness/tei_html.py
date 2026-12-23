@@ -359,6 +359,9 @@ RANK_NOTE = {
     ),
 }
 UNSETTLED = ("#llm", "#mz")
+#: The rank a model's ruling enters a store at, and the one the view marks hardest:
+#: `#mz` was made by a rule from a checked list, `#llm` by a model nobody checked.
+PROPOSED = "#llm"
 
 
 def page_path(ref: str, root: Path = Path(".")) -> Path:
@@ -482,8 +485,38 @@ def _rank_marks(el) -> tuple[str, str]:
     if resp not in RANK_NOTE:
         return "", ""
     short, why = RANK_NOTE[resp]
-    cls = " rank" + (" unsettled" if resp in UNSETTLED else "")
+    cls = (" rank" + (" unsettled" if resp in UNSETTLED else "")
+           + (" proposed" if resp == PROPOSED else ""))
     return cls, f"{short} — {why}"
+
+
+def _proposed_band(el) -> str | None:
+    """The band a model set this block in, or None for a block nobody proposed.
+
+    Two stores put `#llm` on a block. A structure patch (`tei patch`) stamps it,
+    with `@source`, on every top-level element it lays out, so one table and its
+    caption paragraphs are one band and share the patch's path as a key. A
+    `rulings/blocks.md` row stamps it on the one element it writes: the `<quote>`
+    or `<p>`, or, for a heading, the `<label>` inside the `<p>`. That block is a
+    band of its own, and its key is `""`, which `blocks` never joins to the block
+    before it, so two rulings in a row stay two."""
+    if el.get("resp") != PROPOSED:
+        only = _only_label(el) if etree.QName(el).localname == "p" else None
+        if only is None or only.get("resp") != PROPOSED:
+            return None
+        return ""
+    source = el.get("source") or ""
+    return source if source.startswith("patches/") else ""
+
+
+def _band_wrap(key: str, html: list[str]) -> str:
+    """One proposed band's blocks, in the frame that says a model set them."""
+    if key.startswith("patches/"):
+        what = f"a model set this band's structure (tei/{key})"
+    else:
+        what = "a model ruled what kind of block this is (rulings/blocks.md)"
+    return (f'<div class="proposed-band" title="proposed — {escape(what)}; '
+            f'not yet checked">' + "\n".join(x for x in html if x) + "</div>")
 
 
 class Renderer:
@@ -1414,17 +1447,38 @@ class Renderer:
         return ""
 
     def blocks(self, parent) -> str:
-        out = []
+        """The blocks of `parent`, each **band a model set framed as proposed**
+        (`_proposed_band`): a patch's elements in one frame, a block ruling's in
+        one each. A comment inside a band stays inside it, so a flag between two
+        rows of one table does not cut the table's frame in two."""
+        out: list[str] = []
+        band: list[str] = []
+        held: str | None = None
+
+        def close() -> None:
+            nonlocal band, held
+            if held is not None:
+                out.append(_band_wrap(held, band))
+            band, held = [], None
+
         for kid in parent:
             if not isinstance(kid.tag, str):
                 if kid.tag is etree.Comment:
-                    out.append(self.comment(kid))
+                    (band if held is not None else out).append(self.comment(kid))
                 continue
+            key = _proposed_band(kid)
+            if key != held or not key:
+                close()
             # A block is where a citation's reach ends: the authority that owns
             # a plate is named in the same sentence as the plate, never in the
             # paragraph above it.
             self.seen = ""
-            out.append(self.element(kid))
+            if key is None:
+                out.append(self.element(kid))
+            else:
+                band.append(self.element(kid))
+                held = key
+        close()
         return "\n".join(x for x in out if x)
 
 
