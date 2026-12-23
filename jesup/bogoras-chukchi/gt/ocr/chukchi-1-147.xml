@@ -112,6 +112,13 @@
                         <String CONTENT="Indighirka Russian and"/>
                     </TextLine>
 
+                    <TextLine ID="mz_1-147_l14" HPOS="399" VPOS="1296" WIDTH="831" HEIGHT="57" BASELINE="399 1338 1230 1338" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="399 1296 1230 1296 1230 1353 399 1353"/>
+                        </Shape>
+                        <String CONTENT="Yakut Taraˊx, taraˊx, taraˊx."/>
+                    </TextLine>
+
                     <TextLine ID="mz_1-147_l13" HPOS="1243" VPOS="1255" WIDTH="243" HEIGHT="57" BASELINE="1245 1294 1486 1288" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1245 1294 1245 1303 1458 1312 1460 1312 1462 1312 1464 1312 1486 1299 1486 1288 1481 1262 1261 1255 1258 1255 1256 1255 1254 1255 1243 1262 1245 1294"/>
@@ -119,25 +126,18 @@
                         <String CONTENT="Tax, tax, or"/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-147_l14" HPOS="399" VPOS="1296" WIDTH="1316" HEIGHT="57" BASELINE="399 1338 1715 1338" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="399 1338 399 1353 1715 1353 1715 1338 1715 1312 1674 1312 1661 1299 1661 1296 1659 1296 1657 1296 1575 1296 1572 1296 1570 1296 1568 1296 1568 1299 1555 1309 1447 1296 1445 1296 1442 1296 1399 1309 1319 1296 1217 1296 1215 1296 1213 1296 1211 1296 1211 1299 1198 1309 1157 1296 1154 1296 1152 1296 1079 1309 1033 1296 1031 1296 1029 1296 955 1309 912 1296 910 1296 908 1296 905 1296 862 1307 823 1296 821 1296 819 1296 817 1296 814 1296 814 1299 801 1309 399 1301 399 1338"/>
-                        </Shape>
-                        <String CONTENT="Yakut Taraˊx, taraˊx, taraˊx. Taiñm, taiñm, Pošaˊ."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_1-147_l15" HPOS="1902" VPOS="1309" WIDTH="218" HEIGHT="46" BASELINE="1902 1338 2120 1338" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="1902 1338 1902 1355 2120 1355 2120 1338 2120 1309 1902 1309 1902 1338"/>
-                        </Shape>
-                        <String CONTENT="Toy, to-oy."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_1-147_l16" HPOS="1239" VPOS="1348" WIDTH="258" HEIGHT="55" BASELINE="1239 1383 1497 1383" TAGREFS="TYPE_6">
+                    <TextLine ID="corr_1-147-1296-1230" HPOS="1230" VPOS="1296" WIDTH="310" HEIGHT="57" BASELINE="1230 1338 1540 1338"><Shape><Polygon POINTS="1230 1296 1540 1296 1540 1353 1230 1353"/></Shape><String HPOS="1230" VPOS="1296" WIDTH="310" HEIGHT="57" CONTENT="Taiñm, taiñm,"/></TextLine><TextLine ID="mz_1-147_l16" HPOS="1239" VPOS="1348" WIDTH="258" HEIGHT="55" BASELINE="1239 1383 1497 1383" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1239 1383 1239 1403 1497 1403 1497 1383 1497 1357 1239 1348 1239 1383"/>
                         </Shape>
                         <String CONTENT="tax, tax, tax."/>
+                    </TextLine>
+
+                    <TextLine ID="corr_1-147-1296-1540" HPOS="1540" VPOS="1296" WIDTH="175" HEIGHT="57" BASELINE="1540 1338 1715 1338"><Shape><Polygon POINTS="1540 1296 1715 1296 1715 1353 1540 1353"/></Shape><String HPOS="1540" VPOS="1296" WIDTH="175" HEIGHT="57" CONTENT="Pošaˊ."/></TextLine><TextLine ID="mz_1-147_l15" HPOS="1902" VPOS="1309" WIDTH="218" HEIGHT="46" BASELINE="1902 1338 2120 1338" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="1902 1338 1902 1355 2120 1355 2120 1338 2120 1309 1902 1309 1902 1338"/>
+                        </Shape>
+                        <String CONTENT="Toy, to-oy."/>
                     </TextLine>
 
                     <TextLine ID="mz_1-147_l18" HPOS="349" VPOS="1403" WIDTH="723" HEIGHT="43" BASELINE="349 1431 1072 1431" TAGREFS="TYPE_6">
@@ -238,13 +238,6 @@
                         <String CONTENT="Toy, to-oy."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-147_l31" HPOS="1546" VPOS="1587" WIDTH="215" HEIGHT="65" BASELINE="1549 1619 1761 1615" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="1549 1619 1549 1652 1759 1630 1761 1615 1754 1587 1546 1587 1549 1619"/>
-                        </Shape>
-                        <String CONTENT="Qu, qu, or"/>
-                    </TextLine>
-
                     <TextLine ID="mz_1-147_l33" HPOS="353" VPOS="1634" WIDTH="611" HEIGHT="54" BASELINE="355 1662 964 1665" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="355 1662 353 1680 611 1688 613 1688 615 1688 637 1678 650 1688 652 1688 654 1688 656 1688 659 1688 661 1688 661 1686 672 1678 817 1678 864 1688 866 1688 869 1688 871 1688 873 1688 873 1686 884 1678 962 1678 964 1665 962 1636 355 1634 355 1662"/>
@@ -259,18 +252,18 @@
                         <String CONTENT="Q!x!, q!x!."/>
                     </TextLine>
 
+                    <TextLine ID="mz_1-147_l31" HPOS="1546" VPOS="1587" WIDTH="215" HEIGHT="65" BASELINE="1549 1619 1761 1615" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="1549 1619 1549 1652 1759 1630 1761 1615 1754 1587 1546 1587 1549 1619"/>
+                        </Shape>
+                        <String CONTENT="Qu, qu, or"/>
+                    </TextLine>
+
                     <TextLine ID="mz_1-147_l34" HPOS="1527" VPOS="1634" WIDTH="245" HEIGHT="52" BASELINE="1529 1667 1772 1662" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="1529 1667 1529 1675 1631 1686 1633 1686 1769 1671 1772 1662 1765 1634 1527 1636 1529 1667"/>
                         </Shape>
                         <String CONTENT="Añ, añ, or"/>
-                    </TextLine>
-
-                    <TextLine ID="mz_1-147_l32" HPOS="1906" VPOS="1623" WIDTH="214" HEIGHT="65" BASELINE="1908 1665 2120 1660" TAGREFS="TYPE_6">
-                        <Shape>
-                            <Polygon POINTS="1908 1665 1908 1680 2103 1688 2105 1688 2107 1688 2109 1688 2120 1678 2120 1660 2116 1634 2019 1623 2016 1623 2014 1623 2012 1623 2012 1626 2010 1626 2003 1636 1906 1636 1908 1665"/>
-                        </Shape>
-                        <String CONTENT="Toy, to-oy."/>
                     </TextLine>
 
                     <TextLine ID="mz_1-147_l36" HPOS="1538" VPOS="1673" WIDTH="264" HEIGHT="52" BASELINE="1540 1710 1802 1706" TAGREFS="TYPE_6">
@@ -279,7 +272,14 @@
                         </Shape>
                         <String CONTENT="Tuˊlla, tuˊlla."/>
                     </TextLine>
-<TextLine ID="mz_1-147_l37" HPOS="446" VPOS="1751" WIDTH="1668" HEIGHT="63" BASELINE="448 1799 2114 1794" TAGREFS="TYPE_6">
+<TextLine ID="mz_1-147_l32" HPOS="1906" VPOS="1623" WIDTH="214" HEIGHT="65" BASELINE="1908 1665 2120 1660" TAGREFS="TYPE_6">
+                        <Shape>
+                            <Polygon POINTS="1908 1665 1908 1680 2103 1688 2105 1688 2107 1688 2109 1688 2120 1678 2120 1660 2116 1634 2019 1623 2016 1623 2014 1623 2012 1623 2012 1626 2010 1626 2003 1636 1906 1636 1908 1665"/>
+                        </Shape>
+                        <String CONTENT="Toy, to-oy."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_1-147_l37" HPOS="446" VPOS="1751" WIDTH="1668" HEIGHT="63" BASELINE="448 1799 2114 1794" TAGREFS="TYPE_6">
                         <Shape>
                             <Polygon POINTS="448 1799 448 1814 2112 1812 2114 1794 2112 1764 2066 1751 2064 1751 2062 1751 2060 1751 2040 1762 2025 1751 2023 1751 2021 1751 2019 1751 2016 1751 2014 1751 1999 1762 1752 1751 1750 1751 1748 1751 1746 1751 1731 1764 1603 1764 1492 1751 1490 1751 1395 1762 1369 1751 1367 1751 1365 1751 1278 1764 1250 1753 1248 1753 1245 1753 1243 1753 1222 1764 1198 1753 1196 1753 1193 1753 949 1764 936 1753 934 1753 931 1753 812 1753 810 1753 808 1753 773 1764 728 1753 726 1753 723 1753 628 1764 472 1753 470 1753 468 1753 466 1753 446 1762 448 1799"/>
                         </Shape>

@@ -43,11 +43,11 @@
                         </Shape>
                         <String CONTENT="75"/>
                     </TextLine>
-<TextLine ID="mz_1-101_l3" HPOS="381" VPOS="712" WIDTH="1772" HEIGHT="61" BASELINE="383 755 2153 747" TAGREFS="TYPE_4">
+<TextLine ID="mz_1-101_l3" HPOS="381" VPOS="712" WIDTH="963" HEIGHT="61" BASELINE="381 755 1344 755" TAGREFS="TYPE_4">
                         <Shape>
-                            <Polygon POINTS="823 712 775 712 771 714 758 714 381 725 383 755 383 773 2151 764 2153 747 2148 718 825 712 823 712"/>
+                            <Polygon POINTS="381 712 1344 712 1344 773 381 773"/>
                         </Shape>
-                        <String CONTENT="15. Elveˊek (“one hind-leg in white stocking” 22. Keliˊlɪn (“spotted” [white spots on brown or"/>
+                        <String CONTENT="15. Elveˊek (“one hind-leg in white stocking”"/>
                     </TextLine>
 
                     <TextLine ID="mz_1-101_l4" HPOS="461" VPOS="766" WIDTH="418" HEIGHT="50" BASELINE="464 796 879 801" TAGREFS="TYPE_4">
@@ -57,18 +57,11 @@
                         <String CONTENT="[body gray or brown])."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-101_l5" HPOS="1354" VPOS="773" WIDTH="262" HEIGHT="47" BASELINE="1354 801 1616 801" TAGREFS="TYPE_4">
+                    <TextLine ID="mz_1-101_l6" HPOS="383" VPOS="812" WIDTH="961" HEIGHT="51" BASELINE="383 846 1344 846" TAGREFS="TYPE_4">
                         <Shape>
-                            <Polygon POINTS="1354 801 1354 820 1616 818 1616 801 1616 773 1354 773 1354 801"/>
+                            <Polygon POINTS="383 812 1344 812 1344 863 383 863"/>
                         </Shape>
-                        <String CONTENT="gray ground])."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_1-101_l6" HPOS="383" VPOS="812" WIDTH="1770" HEIGHT="51" BASELINE="386 846 2153 840" TAGREFS="TYPE_4">
-                        <Shape>
-                            <Polygon POINTS="386 846 386 863 2151 857 2153 840 2146 812 383 816 386 846"/>
-                        </Shape>
-                        <String CONTENT="16. Keˊmg̣ekem (“both hind-legs in white stock- 23. Rew-ᵉiˊᵋtɪn (“ptarmigan-neck” [white body"/>
+                        <String CONTENT="16. Keˊmg̣ekem (“both hind-legs in white stock-"/>
                     </TextLine>
 
                     <TextLine ID="mz_1-101_l8" HPOS="459" VPOS="861" WIDTH="132" HEIGHT="57" BASELINE="461 892 591 896" TAGREFS="TYPE_4">
@@ -78,25 +71,11 @@
                         <String CONTENT="ings”)."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-101_l7" HPOS="1352" VPOS="861" WIDTH="801" HEIGHT="50" BASELINE="1354 894 2153 889" TAGREFS="TYPE_4">
-                        <Shape>
-                            <Polygon POINTS="1354 894 1354 911 2151 909 2153 889 2146 861 1352 863 1354 894"/>
-                        </Shape>
-                        <String CONTENT="with a black head, like a ptarmigan in spring"/>
-                    </TextLine>
-
                     <TextLine ID="mz_1-101_l10" HPOS="383" VPOS="905" WIDTH="884" HEIGHT="52" BASELINE="386 944 1267 937" TAGREFS="TYPE_4">
                         <Shape>
                             <Polygon POINTS="386 944 386 957 1265 950 1267 937 1261 905 383 911 386 944"/>
                         </Shape>
                         <String CONTENT="17. ᵉIᵋñɪt-qeˊñu (“nose-tip white” [literally, “nose-"/>
-                    </TextLine>
-
-                    <TextLine ID="mz_1-101_l9" HPOS="1352" VPOS="907" WIDTH="194" HEIGHT="52" BASELINE="1354 935 1546 939" TAGREFS="TYPE_4">
-                        <Shape>
-                            <Polygon POINTS="1354 935 1352 957 1542 959 1546 939 1544 911 1354 907 1354 935"/>
-                        </Shape>
-                        <String CONTENT="plumage])."/>
                     </TextLine>
 
                     <TextLine ID="mz_1-101_l12" HPOS="459" VPOS="954" WIDTH="570" HEIGHT="48" BASELINE="461 987 1029 983" TAGREFS="TYPE_4">
@@ -106,13 +85,6 @@
                         <String CONTENT="tip white mixed with brown”])."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-101_l11" HPOS="1274" VPOS="952" WIDTH="877" HEIGHT="52" BASELINE="1276 989 2151 980" TAGREFS="TYPE_4">
-                        <Shape>
-                            <Polygon POINTS="1276 989 1276 1004 2148 996 2151 980 2144 952 1274 959 1276 989"/>
-                        </Shape>
-                        <String CONTENT="24. ɪᵋplɪˊlɪ-qeˊñu (“yellowish gray mixed with"/>
-                    </TextLine>
-
                     <TextLine ID="mz_1-101_l13" HPOS="383" VPOS="1002" WIDTH="878" HEIGHT="48" BASELINE="386 1035 1261 1030" TAGREFS="TYPE_4">
                         <Shape>
                             <Polygon POINTS="386 1035 386 1050 1258 1045 1261 1030 1254 1002 383 1004 386 1035"/>
@@ -120,18 +92,11 @@
                         <String CONTENT="18. Arê-qaˊño (“groin white mixed with brown”)."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-101_l14" HPOS="1352" VPOS="1002" WIDTH="147" HEIGHT="48" BASELINE="1352 1030 1499 1030" TAGREFS="TYPE_4">
+                    <TextLine ID="mz_1-101_l15" HPOS="383" VPOS="1045" WIDTH="961" HEIGHT="54" BASELINE="383 1082 1344 1082" TAGREFS="TYPE_4">
                         <Shape>
-                            <Polygon POINTS="1352 1030 1352 1050 1499 1050 1499 1030 1499 1002 1352 1002 1352 1030"/>
+                            <Polygon POINTS="383 1045 1344 1045 1344 1099 383 1099"/>
                         </Shape>
-                        <String CONTENT="white”)."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_1-101_l15" HPOS="383" VPOS="1045" WIDTH="1770" HEIGHT="54" BASELINE="386 1082 2153 1073" TAGREFS="TYPE_4">
-                        <Shape>
-                            <Polygon POINTS="386 1082 386 1099 2151 1091 2153 1073 2146 1045 383 1052 386 1082"/>
-                        </Shape>
-                        <String CONTENT="19. Rɪˊččit-qeˊñu (“belt white mixed with brown”). 25. ɪᵋplɪˊlɪ-keliˊlɪn (“yellowish gray spotted with"/>
+                        <String CONTENT="19. Rɪˊččit-qeˊñu (“belt white mixed with brown”)."/>
                     </TextLine>
 
                     <TextLine ID="mz_1-101_l17" HPOS="381" VPOS="1093" WIDTH="721" HEIGHT="52" BASELINE="383 1128 1102 1123" TAGREFS="TYPE_4">
@@ -141,18 +106,11 @@
                         <String CONTENT="20. Qeˊñu (“white mixed with brown”)."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-101_l16" HPOS="1349" VPOS="1091" WIDTH="150" HEIGHT="50" BASELINE="1352 1125 1499 1121" TAGREFS="TYPE_4">
+                    <TextLine ID="mz_1-101_l18" HPOS="383" VPOS="1128" WIDTH="961" HEIGHT="78" BASELINE="383 1173 1344 1173" TAGREFS="TYPE_4">
                         <Shape>
-                            <Polygon POINTS="1352 1125 1352 1141 1499 1136 1499 1121 1492 1091 1349 1093 1352 1125"/>
+                            <Polygon POINTS="383 1128 1344 1128 1344 1206 383 1206"/>
                         </Shape>
-                        <String CONTENT="white”)."/>
-                    </TextLine>
-
-                    <TextLine ID="mz_1-101_l18" HPOS="383" VPOS="1128" WIDTH="1770" HEIGHT="78" BASELINE="386 1173 2153 1164" TAGREFS="TYPE_4">
-                        <Shape>
-                            <Polygon POINTS="386 1173 386 1190 581 1190 604 1203 607 1203 609 1203 611 1203 613 1203 615 1203 637 1188 687 1188 706 1203 708 1203 710 1203 713 1203 715 1203 717 1203 736 1190 788 1203 791 1203 793 1203 795 1203 797 1203 819 1190 927 1190 951 1203 953 1203 955 1203 957 1203 960 1203 962 1203 981 1190 1033 1199 1035 1199 1038 1199 1070 1186 1265 1206 1267 1206 1326 1203 1328 1203 1330 1203 1349 1188 1429 1203 1432 1203 1434 1203 1455 1193 1585 1201 1588 1201 1661 1190 1679 1203 1681 1203 1683 1203 1685 1203 1865 1184 2040 1195 2042 1195 2045 1195 2047 1195 2060 1184 2094 1201 2097 1201 2099 1201 2101 1201 2153 1182 2153 1164 2148 1138 1785 1128 1782 1128 1330 1138 1269 1128 1267 1128 1265 1128 1209 1141 986 1130 983 1130 981 1130 960 1141 901 1132 899 1132 585 1143 470 1132 468 1132 383 1145 386 1173"/>
-                        </Shape>
-                        <String CONTENT="21. Meiˊñɪ-qeˊñu (“very much qeˊñu,” i. e., more 26. Kerg̣ɪˊpɪtku-qeˊñu (“speckled with white” [on"/>
+                        <String CONTENT="21. Meiˊñɪ-qeˊñu (“very much qeˊñu,” i. e., more"/>
                     </TextLine>
 
                     <TextLine ID="mz_1-101_l19" HPOS="459" VPOS="1186" WIDTH="353" HEIGHT="50" BASELINE="461 1216 812 1223" TAGREFS="TYPE_4">
@@ -162,7 +120,49 @@
                         <String CONTENT="white than brown)."/>
                     </TextLine>
 
-                    <TextLine ID="mz_1-101_l20" HPOS="1343" VPOS="1188" WIDTH="439" HEIGHT="50" BASELINE="1345 1221 1782 1216" TAGREFS="TYPE_4">
+                    <TextLine ID="corr_1-101-712-1344" HPOS="1344" VPOS="712" WIDTH="809" HEIGHT="61" BASELINE="1344 755 2153 755"><Shape><Polygon POINTS="1344 712 2153 712 2153 773 1344 773"/></Shape><String HPOS="1344" VPOS="712" WIDTH="809" HEIGHT="61" CONTENT="22. Keliˊlɪn (“spotted” [white spots on brown or"/></TextLine><TextLine ID="mz_1-101_l5" HPOS="1354" VPOS="773" WIDTH="262" HEIGHT="47" BASELINE="1354 801 1616 801" TAGREFS="TYPE_4">
+                        <Shape>
+                            <Polygon POINTS="1354 801 1354 820 1616 818 1616 801 1616 773 1354 773 1354 801"/>
+                        </Shape>
+                        <String CONTENT="gray ground])."/>
+                    </TextLine>
+
+                    <TextLine ID="corr_1-101-812-1344" HPOS="1344" VPOS="812" WIDTH="809" HEIGHT="51" BASELINE="1344 846 2153 846"><Shape><Polygon POINTS="1344 812 2153 812 2153 863 1344 863"/></Shape><String HPOS="1344" VPOS="812" WIDTH="809" HEIGHT="51" CONTENT="23. Rew-ᵉiˊᵋtɪn (“ptarmigan-neck” [white body"/></TextLine><TextLine ID="mz_1-101_l7" HPOS="1352" VPOS="861" WIDTH="801" HEIGHT="50" BASELINE="1354 894 2153 889" TAGREFS="TYPE_4">
+                        <Shape>
+                            <Polygon POINTS="1354 894 1354 911 2151 909 2153 889 2146 861 1352 863 1354 894"/>
+                        </Shape>
+                        <String CONTENT="with a black head, like a ptarmigan in spring"/>
+                    </TextLine>
+
+                    <TextLine ID="mz_1-101_l9" HPOS="1352" VPOS="907" WIDTH="194" HEIGHT="52" BASELINE="1354 935 1546 939" TAGREFS="TYPE_4">
+                        <Shape>
+                            <Polygon POINTS="1354 935 1352 957 1542 959 1546 939 1544 911 1354 907 1354 935"/>
+                        </Shape>
+                        <String CONTENT="plumage])."/>
+                    </TextLine>
+
+                    <TextLine ID="mz_1-101_l11" HPOS="1274" VPOS="952" WIDTH="877" HEIGHT="52" BASELINE="1276 989 2151 980" TAGREFS="TYPE_4">
+                        <Shape>
+                            <Polygon POINTS="1276 989 1276 1004 2148 996 2151 980 2144 952 1274 959 1276 989"/>
+                        </Shape>
+                        <String CONTENT="24. ɪᵋplɪˊlɪ-qeˊñu (“yellowish gray mixed with"/>
+                    </TextLine>
+
+                    <TextLine ID="mz_1-101_l14" HPOS="1352" VPOS="1002" WIDTH="147" HEIGHT="48" BASELINE="1352 1030 1499 1030" TAGREFS="TYPE_4">
+                        <Shape>
+                            <Polygon POINTS="1352 1030 1352 1050 1499 1050 1499 1030 1499 1002 1352 1002 1352 1030"/>
+                        </Shape>
+                        <String CONTENT="white”)."/>
+                    </TextLine>
+
+                    <TextLine ID="corr_1-101-1045-1344" HPOS="1344" VPOS="1045" WIDTH="809" HEIGHT="54" BASELINE="1344 1082 2153 1082"><Shape><Polygon POINTS="1344 1045 2153 1045 2153 1099 1344 1099"/></Shape><String HPOS="1344" VPOS="1045" WIDTH="809" HEIGHT="54" CONTENT="25. ɪᵋplɪˊlɪ-keliˊlɪn (“yellowish gray spotted with"/></TextLine><TextLine ID="mz_1-101_l16" HPOS="1349" VPOS="1091" WIDTH="150" HEIGHT="50" BASELINE="1352 1125 1499 1121" TAGREFS="TYPE_4">
+                        <Shape>
+                            <Polygon POINTS="1352 1125 1352 1141 1499 1136 1499 1121 1492 1091 1349 1093 1352 1125"/>
+                        </Shape>
+                        <String CONTENT="white”)."/>
+                    </TextLine>
+
+                    <TextLine ID="corr_1-101-1128-1344" HPOS="1344" VPOS="1128" WIDTH="809" HEIGHT="78" BASELINE="1344 1173 2153 1173"><Shape><Polygon POINTS="1344 1128 2153 1128 2153 1206 1344 1206"/></Shape><String HPOS="1344" VPOS="1128" WIDTH="809" HEIGHT="78" CONTENT="26. Kerg̣ɪˊpɪtku-qeˊñu (“speckled with white” [on"/></TextLine><TextLine ID="mz_1-101_l20" HPOS="1343" VPOS="1188" WIDTH="439" HEIGHT="50" BASELINE="1345 1221 1782 1216" TAGREFS="TYPE_4">
                         <Shape>
                             <Polygon POINTS="1345 1221 1345 1238 1780 1234 1782 1216 1776 1188 1343 1190 1345 1221"/>
                         </Shape>
