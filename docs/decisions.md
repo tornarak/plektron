@@ -1833,3 +1833,21 @@ success. They were synced to `gt/ocr/`, each keeping its old reading in its note
 (`ocr drift --commit`). Since a fault with no symptom needs something that looks,
 `test_decision_drift.py` now holds every decision in both texts to its line, on
 every suite run.
+
+## A model's language ruling stands
+
+**A language ruling is not ratified row by row, and stays at `#llm`** (the editor,
+2026-12-23). `rulings/languages/` holds about 1,500 rows from lang-reader agents
+that read every context a form stands in, and reading them all back was a review
+that would never happen. A row that waits for a review that never comes is no
+better checked than one that does not wait. So the rows stay `proposed`, and the
+TEI says `#llm`, as the firewall requires. The reading view
+no longer frames each form as unchecked: its title names the language
+("Chukchi-language text"), the way a reference work marks a foreign word. Checking
+happens where a reader notices a misattribution while rereading. Then the editor
+orders a second reading of the form, or rules it in place, at `ratified`.
+
+This changes the workflow and not the rank. A model's row renders `#llm` and
+nothing higher, nothing promotes a row by itself, and `validate` still refuses a
+higher claim. Patches and block
+rulings are not covered. A band's structure keeps its frame and its badge.

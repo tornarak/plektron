@@ -480,6 +480,20 @@ h3 { font-size:1rem; margin:1.2rem 0 .4rem }
 h1.view-title { font-size:1rem; margin:1.2rem 0 .4rem; clear:both }
 table { border-collapse:collapse; margin:.8rem 0 }
 td,th { border:1px solid var(--rule); padding:.2rem .5rem; text-align:left }
+/* The book's own tables (`tei_html.el_table`), centred on the measure as the
+   print centres them. Their heads are set apart the way the print does it, by
+   weight and a heavier rule: the caption in small capitals above, the column
+   headings (a patch's `role="label"` rows) bold over a double rule and a faint
+   ground. Every other table on the site is the apparatus's and keeps its place. */
+table.text { margin:1.1rem auto }
+table.text caption { font-variant-caps:small-caps; font-weight:700;
+  letter-spacing:.04em; text-align:center; padding-bottom:.45rem }
+table.text th { font-weight:700; text-align:center; vertical-align:bottom;
+  background:color-mix(in srgb,var(--rule) 16%,transparent) }
+table.text thead tr:last-child th { border-bottom:3px double var(--fg) }
+/* The blank corner over a column of row labels is not a heading. */
+table.text th:empty { background:none; border-top-color:transparent;
+  border-left-color:transparent }
 /* In the page navigation now, not floated in the margin of the text. A float in
    the running prose is what it could not go on being: a figure floated to the
    head of a page tucked in beside it and shouldered it out of the corner. */
@@ -666,11 +680,12 @@ a.pic img { cursor:pointer }
 /* Two ranks short of a person's say, held apart because they are different
    witnesses. **By rule** (`#mz`), a checked list applied by a rule: a dashed
    underline and nothing more, since it is most of the links on any page.
-   **Proposed** (`#llm`), a model's ruling nobody has checked — a form's language,
-   a band's structure — is framed and filled, so it never reads as one more
-   rule's output. A band (`.proposed-band`, a structure patch's elements or one
-   `rulings/blocks.md` block) is framed whole and badged; a span only framed,
-   since a page can hold a hundred. */
+   **Proposed** (`#llm`), a model's ruling nobody has checked — a band's
+   structure, an erratum's correction — is framed and filled, so it never reads
+   as one more rule's output. A band (`.proposed-band`, a structure patch's
+   elements or one `rulings/blocks.md` block) is framed whole and badged; a span
+   only framed. A language span is neither: `tei_html.el_foreign` titles it with
+   its language instead, since no row-by-row review of those is coming. */
 .unsettled { border-bottom:1px dashed var(--mark) }
 .proposed { background:color-mix(in srgb,var(--mark) 12%,transparent);
   outline:1px dashed var(--mark); outline-offset:1px }

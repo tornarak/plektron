@@ -46,7 +46,10 @@ text shares: the same form in another of the author's books is the same word.
 `| form | lang | status | note |` — and `overrides.md` rules one occurrence,
 `| page | line | form | lang | status | note |`, the page book-qualified
 (`chukchi-1-044`) because the store is shared. `status` is `proposed` until a
-human ratifies it, and the rank the TEI carries follows it. `lang` is one of:
+human ratifies it, and the rank the TEI carries follows it. No row-by-row review
+is coming: a model's row stands at `#llm`, and a human rules only the forms a
+reader finds wrong (`docs/decisions.md`, "A model's language ruling stands").
+`lang` is one of:
 
 - a `langs.py` code — the form is a word of that language;
 - **several codes, space-separated** (`ckt kpy`) — the book gives it as a word of

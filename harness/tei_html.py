@@ -33,7 +33,9 @@ from lxml import etree
 
 from . import addresses, figrefs
 from .edition_ui import BASE
+from .langs import base as langs_base
 from .langs import is_tier1
+from .langs import name as lang_name
 from .layout import page_files, ref_of, stem_for
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .refs import norm_ref, ref_in
@@ -490,6 +492,21 @@ def _rank_marks(el) -> tuple[str, str]:
     return cls, f"{short} — {why}"
 
 
+def _lang_title(tag: str) -> str:
+    """What a language span is, for its tooltip: `Chukchi-language text`.
+
+    The two BCP-47 answers are not languages and are said as what they are. A
+    name the table glosses (`Evenki (the book's “Tungus”)`) keeps its gloss after
+    the phrase rather than inside it."""
+    if langs_base(tag) == "und":
+        return "language undetermined"
+    if langs_base(tag) == "mul":
+        return "text in several languages"
+    full = lang_name(tag)
+    head, sep, rest = full.partition(" (")
+    return f"{head}-language text" + (f" ({rest}" if sep else "")
+
+
 def _proposed_band(el) -> str | None:
     """The band a model set this block in, or None for a block nobody proposed.
 
@@ -820,7 +837,18 @@ class Renderer:
         )
 
     def el_foreign(self, el) -> str:
+        """A form in another language, titled with that language and unframed.
+
+        **A language ruling is not marked as awaiting a check**, at any rank: the
+        editor does not ratify them one by one (`docs/decisions.md`, "A model's
+        language ruling stands"), so a frame on each of 2,500 forms would say a
+        review is coming that is not. The rank stays in `@resp`; the title says
+        what the span claims, as a reference work does: "Chukchi-language text".
+        """
+        lang = el.get(XML_LANG) or ""
         cls, why = _rank_marks(el)
+        if lang:
+            cls, why = (" rank" if cls else ""), _lang_title(lang)
         # An empty handle is a generated page's unanswered question. It should
         # not reach `tei/` at all — the gate refuses a lang-less <foreign> — so
         # if one is here, say so rather than rendering nothing.
@@ -1381,10 +1409,19 @@ class Renderer:
             if name == "head":
                 head.append(f"<caption>{self.inline(k)}</caption>")
             elif name == "row":
-                rows.append(self.element(k))
+                rows.append((k.get("role") == "label", self.element(k)))
             else:
                 after.append(self.element(k))
-        return f"<table>{''.join(head)}{''.join(rows)}</table>" f"{''.join(after)}"
+        # **The column headings the patch marked lead as `<thead>`**: the rows
+        # a structure patch sets `role="label"` before the first row of data.
+        # A label row further down (a table restarting its columns) stays in
+        # place; its cells are `<th>` either way (`el_row`).
+        n = next((i for i, (label, _) in enumerate(rows) if not label), len(rows))
+        thead = "".join(h for _, h in rows[:n])
+        body = "".join(h for _, h in rows[n:])
+        grid = (f"<thead>{thead}</thead><tbody>{body}</tbody>" if thead else body)
+        return (f'<table class="text">{''.join(head)}{grid}</table>'
+                f"{''.join(after)}")
 
     def el_sp(self, el) -> str:
         """A speech in a dialogue (a structure patch's): the speaker run in, as
@@ -1410,19 +1447,25 @@ class Renderer:
         return f'<p class="trailer">{self.inline(el)}</p>'
 
     def el_row(self, el) -> str:
+        """A row; **a `role="label"` row is the table's column headings**, as
+        the structure-patcher contract writes them, so each of its cells is a
+        `<th>`. It used to be read off the cell alone, which the patches never
+        mark, and every heading row rendered as data."""
+        heads = el.get("role") == "label"
         cells = "".join(
-            self.element(c)
+            self.el_cell(c, heads)
             for c in el
             if isinstance(c.tag, str) and etree.QName(c).localname == "cell"
         )
         return f"<tr>{cells}</tr>"
 
-    def el_cell(self, el) -> str:
+    def el_cell(self, el, heads: bool = False) -> str:
         # TEI spells the spans `@cols`/`@rows`; HTML spells them `colspan`/
         # `rowspan`. Dropped, a cell the print runs across the measure — 1-359's
         # "Cape Alutorsky, Cape Anannon", which has no Russian equivalent —
         # renders in the first column and silently misaligns the row.
-        tag = "th" if el.get("role") == "label" else "td"
+        heads = heads or el.get("role") == "label"
+        tag = "th" if heads else "td"
         span = "".join(
             f' {html_attr}="{escape(v)}"'
             for tei_attr, html_attr in (("cols", "colspan"), ("rows", "rowspan"))

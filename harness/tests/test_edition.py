@@ -236,7 +236,7 @@ def test_a_tables_head_becomes_its_caption(tmp_path):
                  "<row><cell>a</cell><cell>b</cell></row></table>")
     assert "<caption>Gishiga Bay.</caption>" in got["html"]
     # First child of the table, which is where HTML requires a caption.
-    assert re.search(r"<table>\s*<caption>", got["html"])
+    assert re.search(r'<table class="text">\s*<caption>', got["html"])
 
 
 def test_a_table_keeps_its_trailing_matter_too(tmp_path):
@@ -298,6 +298,21 @@ def test_a_cell_spanning_the_measure_says_so(tmp_path):
     assert '<td rowspan="2">tall</td>' in got["html"]
 
 
+def test_a_label_row_is_the_tables_head(tmp_path):
+    """The structure-patcher writes column headings as `<row role="label">`;
+    leading ones become `<thead>` of `<th>`, and a later one stays in place,
+    still headings."""
+    got = render(tmp_path,
+                 "<p>x</p><table><row role='label'><cell/><cell cols='2'>A</cell>"
+                 "</row><row><cell>w</cell><cell>1</cell><cell>2</cell></row>"
+                 "<row role='label'><cell>B</cell></row></table>")["html"]
+    assert re.search(r'<thead><tr><th></th><th colspan="2">A</th></tr></thead>'
+                     r'<tbody><tr><td>w</td>', got)
+    assert "<tr><th>B</th></tr></tbody>" in got
+    plain = render(tmp_path, "<p>x</p><table><row><cell>w</cell></row></table>")
+    assert "<thead>" not in plain["html"]
+
+
 def test_an_unsettled_rank_is_marked_and_a_settled_one_is_not(tmp_path):
     """The audit affordance. `#llm` and `#mz` are readings nobody has ratified, and
     an edition that showed them identically to `#ed` would be asserting a
@@ -310,10 +325,26 @@ def test_an_unsettled_rank_is_marked_and_a_settled_one_is_not(tmp_path):
 def test_a_proposed_span_is_marked_apart_from_a_rules(tmp_path):
     """`#mz` is a rule applying a checked list and `#llm` a model nobody checked:
     both unsettled, and only the second proposed."""
-    llm = render(tmp_path, '<p><foreign xml:lang="ckt" resp="#llm">x</foreign></p>')
+    llm = render(tmp_path, '<p><choice><sic>a</sic><corr resp="#llm">b</corr>'
+                           '</choice></p>')
     mz = render(tmp_path, '<p><rs ref="a:b" resp="#mz">M</rs></p>')
     assert "proposed" in llm["html"].split("title=")[0]
     assert "proposed" not in mz["html"]
+
+
+@pytest.mark.parametrize("tag,title", [
+    ("ckt", "Chukchi-language text"),
+    ("ypk", "Yupik-language text (the book’s “Eskimo”)"),
+    ("mul", "text in several languages"),
+    ("und", "language undetermined"),
+])
+def test_a_language_span_says_its_language_and_is_not_framed(tmp_path, tag, title):
+    """The editor does not ratify language rulings one by one, so a model's
+    language is not framed as awaiting a check; its title names the language."""
+    from html import escape
+    got = render(tmp_path, f'<p><foreign xml:lang="{tag}" resp="#llm">x</foreign></p>')
+    assert f'title="{escape(title.replace("’", chr(39)))}"' in got["html"]
+    assert "proposed" not in got["html"] and "unsettled" not in got["html"]
 
 
 def test_a_patch_is_one_proposed_band_and_a_ruling_is_one_each(tmp_path):
@@ -331,7 +362,7 @@ def test_a_patch_is_one_proposed_band_and_a_ruling_is_one_each(tmp_path):
         f'</row></table><p>after</p>'))["html"]
     bands = re.findall(r'<div class="proposed-band"[^>]*>(.*?)</div>', got, re.S)
     assert len(bands) == 4
-    assert "a</p>" in bands[0] and "<table>" in bands[0] and "flag" in bands[0]
+    assert "a</p>" in bands[0] and '<table class="text">' in bands[0] and "flag" in bands[0]
     assert "q1" in bands[1] and "q2" in bands[2] and "HEAD" in bands[3]
     assert "mz_1-021_l3.xml" in got and "mz_1-021_l9" not in got
     for outside in ("before", "after", "<td>d</td>"):
