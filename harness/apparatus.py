@@ -348,9 +348,15 @@ def _heading(toc_id: str, entry: dict, root: Path, among: list[dict],
     ref = occ[0]["ref"]
     holding = [r for r in among if ref in [norm_ref(x) for x in r.get("refs") or []]]
     by_id = {e.get("id"): e for e in load_toc(root)}
-    own = next((r for r in holding
-                if (by_id.get(r.get("toc_id")) or {}).get("chapter")
-                == entry.get("chapter")), None)
+    # **The run this heading opens, first.** Where a run is a chapter (*The
+    # Chukchee*) the chapter test below finds it; where every text is a run of
+    # its own (the 1900 *Materials*), two runs on one leaf share a chapter, and
+    # the test took the first: tale 134's heading on 133's last leaf linked into
+    # 133 (1-395), where the index linked 134 itself.
+    own = (next((r for r in holding if r.get("toc_id") == toc_id), None)
+           or next((r for r in holding
+                    if (by_id.get(r.get("toc_id")) or {}).get("chapter")
+                    == entry.get("chapter")), None))
     run = own or (holding[0] if holding else None)
     if run is None:
         return {"url": _page_url(ref), "anchor": frag, "ref": ref, "run": "",

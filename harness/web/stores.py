@@ -917,11 +917,16 @@ render.cache_info = _render.cache_info                 # type: ignore[attr-defin
 
 @lru_cache(maxsize=MAXSIZE)
 def _toc_titles(root: str, _key: bytes) -> dict[str, dict]:
+    from ..layout import lang
     frags = fragments(Path(root))
-    return {e["id"]: {"number": e.get("number") or "", "title": e.get("title") or "",
-                      "title_en": e.get("title_en") or "",
+    prose = lang(Path(root))
+    # A heading the print leaves untitled is set by the edition's bracketed pair
+    # (`chapters.shown`); the fragment is the entry's own, so no anchor moves.
+    return {e["id"]: {"number": d.get("number") or "", "title": d.get("title") or "",
+                      "title_en": d.get("title_en") or "",
                       "fragment": frags.get(e["id"], "")}
-            for e in load_toc(Path(root)) if e.get("id")}
+            for e in load_toc(Path(root)) if e.get("id")
+            for d in [chapters.shown(e, prose)]}
 
 
 def toc_titles(root: Path) -> dict[str, dict]:

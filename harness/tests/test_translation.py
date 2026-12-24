@@ -75,6 +75,19 @@ def test_a_unit_is_a_block_with_prose_in_it(tmp_path):
     assert got[1]["native"] == [FORM]
 
 
+def test_a_form_ruled_the_texts_own_language_is_translated_not_copied(tmp_path):
+    """`ёкнуло`'s diaeresis fires the detector, and the language store rules it
+    Russian. It is prose then: the gate does not demand it verbatim (1-396's
+    English carried "gave a jolt (ёкнуло)" because it did)."""
+    word = nfd("ёкнуло")
+    text(tmp_path, PAGE.replace(nfd("сердечную"),
+                                f'<foreign xml:lang="ru" resp="#llm">{word}</foreign>'))
+    (tmp_path / "project.json").write_text('{"stem": "chukchi", "lang": "ru"}',
+                                           encoding="utf-8")
+    units = translation.units(tmp_path, "1-061")
+    assert word not in units[0]["native"]
+
+
 def test_the_gate_passes_english_that_keeps_its_native_forms(tmp_path):
     text(tmp_path)
     store(tmp_path, english(translation.units(tmp_path, "1-061")))

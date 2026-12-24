@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from unittest import mock
 
 import pytest
 from conftest import jesup_rules
@@ -66,6 +67,51 @@ def test_a_span_runs_from_one_opener_to_the_leaf_before_the_next(tmp_path):
         ("chI", ["1-003", "1-004", "1-005"]),
         ("chII", ["1-006", "1-007"])]
     assert runs[0]["kind"] == "chapter" and runs[0]["title"] == "I. Chapter I"
+
+
+def test_a_title_page_before_the_next_opener_is_not_this_chapters_tail(tmp_path):
+    """A plate the binding put in a chapter stays in it, but a division's title
+    page before the next opener is the next division's (`Отдѣлъ II.`, 1-213, was
+    the last leaf of text 48), and so is a blank beside it."""
+    _toc(tmp_path, "chI", "chII")
+    page(tmp_path, "1-003", _opens("chI"))
+    _exempt(tmp_path, "1-004")                       # a plate: the chapter's
+    _exempt(tmp_path, "1-005", kind="blank")
+    _exempt(tmp_path, "1-006", kind="cover")         # the next division's title page
+    page(tmp_path, "1-007", _opens("chII"))
+    runs, problems = chapters.derive(tmp_path)
+    assert problems == []
+    assert [(r["id"], r["refs"]) for r in runs] == [
+        ("chI", ["1-003", "1-004"]), ("chII", ["1-007"])]
+
+
+def test_an_untitled_heading_is_shown_bracketed_and_its_address_does_not_move():
+    """The print gives no title (`131.`): the edition's pair, in English and in the
+    book's Russian, for display. The store and the slug keep the empty title."""
+    e = {"id": "n131", "number": "131", "level": 2, "chapter": "II", "title": "",
+         "title_en": ""}
+    assert chapters.shown(e, "ru")["title"] == "[безъ заглавія]"
+    assert chapters.shown(e, "ru")["title_en"] == "[untitled]"
+    assert chapters.shown(e, "en") == {**e, "title": "[untitled]"}
+    assert e["title"] == ""                          # not mutated
+    assert chapters.slug(chapters.shown(e, "ru")) != chapters.slug(e)  # why `slug(e)`
+    titled = {**e, "title": "Сказка"}
+    assert chapters.shown(titled, "ru") is titled
+
+
+def test_a_heading_links_to_the_run_it_opens_on_a_leaf_two_runs_share():
+    """Two texts of one chapter on one leaf: text 134's heading on text 133's last
+    leaf (1-395) linked into 133, the first run holding the leaf. It is 134's."""
+    runs = [{"id": "n133", "toc_id": "n133", "kind": "chapter", "slug": "ii/133",
+             "refs": ["1-390", "1-395"]},
+            {"id": "n134", "toc_id": "n134", "kind": "chapter", "slug": "ii/134",
+             "refs": ["1-395", "1-396"]}]
+    entry = {"id": "n134", "chapter": "II"}
+    with mock.patch.object(apparatus, "load_toc",
+                           return_value=[{"id": "n133", "chapter": "II"}, entry]):
+        got = apparatus._heading("n134", entry, Path("."), runs,
+                                 {"n134": [{"ref": "1-395"}]}, {"n134": "134"})
+    assert got["run"] == "n134"
 
 
 def test_the_last_chapter_of_a_part_ends_at_its_last_text_leaf(tmp_path):

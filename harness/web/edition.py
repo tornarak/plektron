@@ -345,7 +345,20 @@ def _outline(request: Request) -> list[dict]:
                 if node.get("id") not in at:
                     rows.append({"kind": "toc", "nodes": [node]})
         run = heads_of.get(ref)
-        if run is not None:
+        own = [n for n in here if n.get("id") in by_toc]
+        if run is not None and len(own) > 1:
+            # **Several texts open on one leaf** (`157—161`, the fables on 1-458):
+            # each has a run of its own, so each is a row of its own and links to
+            # its own run. Set as one row they read as one line, run together,
+            # and every title linked to whichever run the leaf mapped to.
+            rest = [n for n in here if n not in own]
+            for i, n in enumerate(own):
+                r = by_toc[n["id"]]
+                rows.append({"kind": "run", "ref": ref, "run": r,
+                             "nodes": ([*rest, n] if i == 0 else [n]),
+                             "folio": folios.get(ref),
+                             "url": base + apparatus.run_url(r), "status": _status(r)})
+        elif run is not None:
             rows.append({"kind": "run", "ref": ref, "run": run, "nodes": here,
                          "folio": folios.get(ref),
                          "url": base + apparatus.run_url(run), "status": _status(run)})
@@ -356,6 +369,22 @@ def _outline(request: Request) -> list[dict]:
             thumb = f"{base}/thumb/{ref}.jpg" if kind in ui.THUMBS else ""
             shown = _lightbox(ref, kind, root, base) if thumb else None
             if kind == "cover" and not here:
+                # **A division's title page comes after its heading.** A Section
+                # of the 1900 *Materials* is a heading over its texts, emitted
+                # just before the first one's row — after the title leaf before
+                # it, which was then listed under the previous Section's last text
+                # (`Отдѣлъ II.`, 1-213). So the headings due at the next text leaf
+                # go out first. Front matter claims none: the book's title leaves
+                # are the book's, not its Introduction's.
+                nxt = next((r for r in walk[walk.index(ref) + 1:]
+                            if kinds.get(r) not in ("cover", "blank")), None)
+                due = placed_at.get(nxt or "", [])
+                if due:
+                    last = tree.index(due[-1])
+                    while (k <= last and tree[k].get("id") not in at
+                           and (tree[k].get("level") or 0) >= 1):
+                        rows.append({"kind": "toc", "nodes": [tree[k]]})
+                        k += 1
                 if not rows or rows[-1]["kind"] != "covers":
                     rows.append({"kind": "covers", "leaves": []})
                 rows[-1]["leaves"].append({"ref": ref, "url": url, "thumb": thumb,
@@ -1022,6 +1051,10 @@ def _decorate(entry: dict, kind: str, root: Path, index: dict,
     e["folio_url"] = _folio_url(e.get("folio"), index, base)
 
     if kind == "toc":
+        # A heading the print leaves untitled is listed by the edition's
+        # bracketed pair (`chapters.shown`); its anchor and fragment stay keyed
+        # by id, so no link moves.
+        e = chapters.shown(e, layout.lang(root))
         e["anchor"] = apparatus.anchor("toc", e["id"]) if e.get("id") else ""
         e["folio_url"] = _folio_url(e.get("page_start"), index, base)
         # **The heading's own anchor, appended to the folio link.** `tei_html`
@@ -2202,7 +2235,8 @@ def _text_link_html(row: str, root: Path) -> str:
     t, tid = hit
     label = stores.work(t)["short"]
     if tid:
-        entry = next((e for e in load_toc(t) if e.get("id") == tid), {})
+        entry = chapters.shown(next((e for e in load_toc(t) if e.get("id") == tid), {}),
+                               layout.lang(t))
         name = entry.get("title_en") or entry.get("title") or tid
         label = f"{label}, {entry['number']}. {name}" if entry.get("number") else f"{label}, {name}"
     return (f"<div class='meta'><a class='out intertext' href='{escape(href)}'>"

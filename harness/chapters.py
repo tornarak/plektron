@@ -110,9 +110,38 @@ def _in_toc(root: Path) -> list[dict]:
     return [e for e in load_toc(root) if e.get("level") == lv and e.get("id")]
 
 
+#: What a heading the print leaves untitled is shown as (the editor, 2026-12-23):
+#: the edition's words, bracketed as the edition's, in English and, for a text
+#: whose prose is another language, in that language as the book spells it.
+UNTITLED_EN = "[untitled]"
+UNTITLED = {"ru": "[безъ заглавія]"}
+
+
+def shown(e: dict, lang: str = "en") -> dict:
+    """`e` with the titles a reader is shown: the print's, or for an entry the
+    print gives no title (`131.`, the Section III retellings), the edition's
+    bracketed pair. **For display only.** The store keeps the empty title, and so
+    must everything spelled from it: a run's address and a heading's fragment
+    (`slug`, `fragments`) take the entry as it is, so no link moves."""
+    if (e.get("title") or "").strip() or (e.get("title_en") or "").strip():
+        return e
+    if lang == "en":
+        return {**e, "title": UNTITLED_EN}
+    return {**e, "title": UNTITLED.get(lang, UNTITLED_EN), "title_en": UNTITLED_EN}
+
+
 def _title(e: dict) -> str:
     number = e.get("number") or ""
     return f"{number}. {e.get('title') or ''}" if number else e.get("title", "")
+
+
+def _titles(e: dict, lang: str) -> tuple[str, str]:
+    """A run's `(title, title_en)` as listed: numbered, and filled where the print
+    gives none (`shown`). The ToC's English is the edition's translation (`#llm`)."""
+    d = shown(e, lang)
+    en = (f"{d['number']}. {d['title_en']}" if d.get("number") and d.get("title_en")
+          else d.get("title_en") or "")
+    return _title(d), en
 
 
 # ------------------------------------------------------------ readable addresses
@@ -265,10 +294,11 @@ def neighbours(root: Path, cid: str) -> tuple[dict | None, dict | None]:
     of derived chapters closes over a gap, so its neighbour would be a chapter
     further off, and its title would go on text that is not its own.
     """
-    order = [{"id": e["id"], "title": _title(e), "url": url(e), "heading": heading(e),
+    from .layout import lang
+    prose = lang(Path(root))
+    order = [{"id": e["id"], "url": url(e), "heading": heading(e),
               # The ToC's English where it has one, numbered as the run's is.
-              "title_en": (f"{e['number']}. {e['title_en']}" if e.get("number")
-                           and e.get("title_en") else e.get("title_en") or "")}
+              **dict(zip(("title", "title_en"), _titles(e, prose), strict=True))}
              for e in _in_toc(Path(root))]
     at = next((i for i, e in enumerate(order) if e["id"] == cid), None)
     if at is None:
@@ -293,7 +323,11 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
     `problems` is one row per chapter left underived, and why. It is the gate's
     to report; the view serves those pages one at a time.
     """
+    from .layout import lang
+    from .zones import load_splits
     root = Path(root)
+    prose = lang(root)
+    splits = load_splits(root)
     chapters = _in_toc(root)
     sources = _sources(root)
     found = milestones(root, sources)
@@ -341,20 +375,27 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
             if npart == part:
                 tail_shared = succ["shared"]
                 end = nidx if tail_shared else nidx - 1
+                # **A title page before the next opener is the next division's**,
+                # not this chapter's tail: `Отдѣлъ II.` (1-213) was the last leaf of
+                # text 48. Covers and blanks at the end come off the span; the
+                # index lists them with the division they open.
+                while (not tail_shared and end > start
+                       and splits.get(f"{part}-{end:03d}") in ("cover", "blank")):
+                    end -= 1
                 if end < start:
                     problems.append({
                         "chapter": e["id"], "rule": "no-text",
                         "detail": f"opens on {head['ref']} with {nxt['id']} straight "
                                   "after it, so no text is this chapter's"})
                     continue
+        title, title_en = _titles(e, prose)
         runs.append({
             "id": e["id"],
             "kind": KIND,
-            "title": _title(e),
+            "title": title,
             # The ToC's English where it carries one (`#llm`), numbered as the
             # printed title is; the view lists a run by it, the print behind it.
-            "title_en": (f"{e['number']}. {e['title_en']}" if e.get("number")
-                         and e.get("title_en") else e.get("title_en") or ""),
+            "title_en": title_en,
             "refs": [f"{part}-{i:03d}" for i in range(start, end + 1)],
             "toc_id": e["id"],
             "slug": slug(e),
@@ -398,8 +439,11 @@ def runs(root: Path = Path(".")) -> list[dict]:
 
 
 def watched(root: Path = Path(".")) -> list[Path]:
-    """The files a chapter span is a function of, for a cache key: the ToC and
-    every page the edition could render."""
+    """The files a chapter span is a function of, for a cache key: the ToC, every
+    page the edition could render, and the leaf rulings, since a cover or blank
+    at a span's end comes off it."""
+    from .zones import LEAF_KINDS, zone_dir
     root = Path(root)
     return ([root / "edition" / "toc.json"]
-            + sorted(page_files(root / "tei", ".xml", root)))
+            + sorted(page_files(root / "tei", ".xml", root))
+            + [zone_dir(root) / f"_{k}.lst" for k in LEAF_KINDS])

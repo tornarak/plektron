@@ -38,7 +38,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from .ns import TEI_NS
+from .ns import TEI_NS, XML_LANG
 
 #: The rank a translation carries. The gate refuses any other.
 RESP = "#llm"
@@ -169,14 +169,24 @@ def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
         page, _ = page_source(ref, root)
     if page is None:
         return []
+    from .layout import lang
+
     rules = keying.rules(root)
     listed = listed_native(root, ref)
+    prose = lang(root)
     out = []
     for el in blocks(page):
         text = source_text(el)
         if not text:
             continue
-        native = native_forms(text, rules, listed)
+        # **A form the language store rules the text's own prose language is
+        # prose**, and is translated like the words around it. A detector hit
+        # (`ёкнуло`'s diaeresis) is a candidate, the ruling is the answer, and the
+        # gate demanding it verbatim made the English carry "(ёкнуло)" (1-396).
+        ruled = {unicodedata.normalize("NFD", "".join(f.itertext())).strip()
+                 for f in el.iter(f"{{{TEI_NS}}}foreign")
+                 if (f.get(XML_LANG) or "").split("-")[0] == prose}
+        native = [n for n in native_forms(text, rules, listed) if n not in ruled]
         if not _has_prose(text, native):
             continue
         out.append({"src": digest(text), "kind": _kind(el),
