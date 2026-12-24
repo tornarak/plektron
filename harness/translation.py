@@ -48,6 +48,17 @@ DIR = "edition/translations"
 #: its own, and a `<label>` is rendered by rule (a commentary note's `21 (стр.
 #: 81).`, a heading the ToC's `title_en` covers).
 _NOT_SOURCE = {"note", "label"}
+#: **Except a band `rulings/blocks.md` rules a heading or a title**: no ToC
+#: entry covers it, so its words are the unit's own, and the band keeps the
+#: digest it had as a plain paragraph — ruling it does not orphan its English.
+_RULED_HEADS = {"heading", "title"}
+
+
+def _is_source(el) -> bool:
+    name = _local(el)
+    if name == "label":
+        return el.get("type") in _RULED_HEADS
+    return name not in _NOT_SOURCE
 
 #: A word, for finding native forms. Quotation marks and punctuation stand
 #: outside one; `’` does not, being this book's stem boundary (`marks.stem`).
@@ -69,13 +80,13 @@ def _local(el) -> str:
 
 
 def _walk(el, top: bool = True):
-    """The text of `el`, leaving out `_NOT_SOURCE` children and every comment,
+    """The text of `el`, leaving out what is not source (`_is_source`) and every comment,
     tails kept. Comments are skipped by hand: `itertext` would read the
     generator's questions to the reviewer as part of the prose."""
-    if el.text and (top or _local(el) not in _NOT_SOURCE):
+    if el.text and (top or _is_source(el)):
         yield el.text
     for kid in el:
-        if isinstance(kid.tag, str) and _local(kid) not in _NOT_SOURCE:
+        if isinstance(kid.tag, str) and _is_source(kid):
             yield from _walk(kid, top=False)
         if kid.tail:
             yield kid.tail
@@ -109,12 +120,15 @@ def _kind(el) -> str:
 
 def blocks(page: Path) -> list:
     """The page's translatable elements in document order: every `<p>` and every
-    `<note>`. Whether one is a *unit* is `units`' question."""
+    `<note>`, and a closer's `<signed>` and `<dateline>`, which a patch sets
+    where the band was a paragraph and keep the digest it had as one. Whether one
+    is a *unit* is `units`' question."""
     root = etree.parse(str(page)).getroot()
     body = root.find(f".//{{{TEI_NS}}}body")
     if body is None:
         return []
-    return list(body.iter(f"{{{TEI_NS}}}p", f"{{{TEI_NS}}}note"))
+    return list(body.iter(*(f"{{{TEI_NS}}}{n}"
+                            for n in ("p", "note", "signed", "dateline"))))
 
 
 def native_forms(text: str, rules, listed: set[str]) -> list[str]:

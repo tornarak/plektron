@@ -207,8 +207,13 @@ def _prose_outside_foreign(el) -> bool:
         if e.text:
             parts.append(e.text)
         for k in e:
-            if (isinstance(k.tag, str)
-                    and etree.QName(k).localname not in ("foreign", "note", "label")):
+            if not isinstance(k.tag, str):
+                pass
+            elif etree.QName(k).localname == "label":
+                # A ruled heading's words are its own (`translation._is_source`).
+                if k.get("type") in ("heading", "title"):
+                    walk(k)
+            elif etree.QName(k).localname not in ("foreign", "note"):
                 walk(k)
             if k.tail:
                 parts.append(k.tail)
@@ -1160,10 +1165,10 @@ class Renderer:
         if only is not None and only.get("type") == "heading":
             # A heading `rulings/blocks.md` ruled, outside the ToC (the
             # incantations' numbered heads): set as one, with no title supplied.
-            return f'<h3 class="block-head">{self.head_inline(only)}</h3>'
+            return f'<h3 class="block-head">{self.ruled_head(el, only)}</h3>'
         if only is not None and only.get("type") == "title":
             # The work's own title where its text begins (`1-021`), ruled.
-            return f'<h2 class="book-title">{self.head_inline(only)}</h2>'
+            return f'<h2 class="book-title">{self.ruled_head(el, only)}</h2>'
         if only is not None and self._printed_head(el):
             # The printed head a bilingual milestone stands for: the keyed line,
             # set as the source under the English heading above it.
@@ -1200,6 +1205,27 @@ class Renderer:
         body = self.inline(el, skip=label)
         return (f'<div class="commentary" id="c-{escape(el.get("n") or "")}">'
                 f'{head}{self.translated(el, body)}</div>')
+
+    def ruled_head(self, el, label) -> str:
+        """A ruled heading's or title's inside: its English, with the printed
+        words as `.src` behind the reader's toggle, the commentary heading's
+        shape. A text that keeps no translations, or a head with none (a line
+        that is all native form, or English since outdated), sets the print as it
+        stands, so *The Chukchee* renders exactly as it did."""
+        html = self.head_inline(label)
+        if self.translations is None:
+            return html
+        from .translation import digest, source_text
+
+        src = source_text(el)
+        en = self.translations.get(digest(src)) if src else None
+        if not en:
+            return (f'<span class="untranslated"{_lang_attr(_text_lang(el))}>{html}</span>'
+                    if src and _prose_outside_foreign(el) else html)
+        self.translated_n += 1
+        forms = self._chukchi_forms(el) if self.counterparts else []
+        return (f'<span lang="en">{self._english(en, forms)}</span>'
+                f'<span class="src"{_lang_attr(_text_lang(el))}>{html}</span>')
 
     def translated(self, el, html: str, block: bool = False, cls: str = "") -> str:
         """`html` (the source, rendered) with its English, where the text keeps one.
@@ -1573,6 +1599,21 @@ class Renderer:
 
     def el_trailer(self, el) -> str:
         return f'<p class="trailer">{self.inline(el)}</p>'
+
+    def el_closer(self, el) -> str:
+        """What a preface closes with (a structure patch's: `1-016`, Salemann's
+        name and the month): each part a block of its own, with its English."""
+        return ('<div class="closer">'
+                + "".join(self.element(k) for k in el if isinstance(k.tag, str))
+                + "</div>")
+
+    def el_signed(self, el) -> str:
+        return (f'<div class="signed">'
+                f'{self.translated(el, self.inline(el), block=True)}</div>')
+
+    def el_dateline(self, el) -> str:
+        return (f'<div class="dateline">'
+                f'{self.translated(el, self.inline(el), block=True)}</div>')
 
     def el_row(self, el) -> str:
         """A row; **a `role="label"` row is the table's column headings**, as

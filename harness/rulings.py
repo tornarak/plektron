@@ -462,14 +462,17 @@ TEI_NS = "http://www.tei-c.org/ns/1.0"
 #: What a patch may set at its top. At least one must be structure: a band that
 #: is a paragraph, a quotation or a heading is a `blocks.md` row, which needs
 #: no reading of the scan.
-PATCH_STRUCTURE = ("table", "list", "lg", "sp")
+#: `closer` is what a preface closes with, its `signed` name and its
+#: `dateline` (`1-016`): TEI's shape for them, which must end the page's body.
+PATCH_STRUCTURE = ("table", "list", "lg", "sp", "closer")
 PATCH_TOP = (*PATCH_STRUCTURE, "p", "quote")
 #: Every element a patch may hold. **None of the generator's own** — no
 #: `<foreign>`, `<rs>`, `<ref>`, `<note>`, `<lb>`: links, forms and note markers
 #: are the stores' and the rule's, and the generator writes them into the
 #: patch's cells. A patch says where the text breaks, never what it says.
 PATCH_ELEMENTS = frozenset((*PATCH_TOP, "row", "cell", "head", "item", "label",
-                            "l", "speaker", "trailer", "seg"))
+                            "l", "speaker", "trailer", "seg", "signed",
+                            "dateline"))
 #: `xml:id`, in Clark notation, as lxml keys it.
 PATCH_XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 #: Attributes a patch may write. No `@resp` or `@source`: the rank and the

@@ -28,8 +28,8 @@ from pathlib import Path
 
 from lxml import etree
 
+from .rulings import PATCH_STRUCTURE, TEI_NS, Patch
 from .rulings import PATCH_XML_ID as XML_ID
-from .rulings import TEI_NS, Patch
 
 
 class Refused(ValueError):
@@ -241,7 +241,7 @@ def skeleton(ref: str, first: str, last: str, seen: str, inner: str, by: str) ->
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f"<!-- The structure of band {first}…{last} on {ref}. Replace the <p> with "
-        "what the scan sets — table, list, lg, sp, with p or quote beside them — "
+        f"what the scan sets — {', '.join(PATCH_STRUCTURE)}, with p or quote beside them — "
         "keeping every character of the text in order; whitespace is yours. Then "
         f"`harness tei patch {ref}` checks it, and with its commit flag installs "
         "it. -->\n"

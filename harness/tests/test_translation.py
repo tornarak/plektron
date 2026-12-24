@@ -326,6 +326,42 @@ def test_the_commentary_label_is_set_from_its_numbers(tmp_path):
     assert '<span lang="en">Notes to No. 1</span>' in html
 
 
+HEAD = nfd("Разсказъ (буквально: правдивая вѣсть).")
+
+
+def test_ruling_a_band_a_heading_keeps_its_english(tmp_path):
+    """No ToC entry covers a `rulings/blocks.md` heading, so its words are the
+    unit's own. Ruled, the band keeps the digest it had as a paragraph: the
+    English made for the paragraph still matches the heading. A bare `<label>`,
+    the head the ToC joined, is still not source."""
+    text(tmp_path, PAGE.replace("<pb n=\"5\"/>", f"<pb n=\"5\"/><p>{HEAD}</p>"))
+    store(tmp_path, english(translation.units(tmp_path, "1-061")))
+    for kind in ("heading", "title"):
+        text(tmp_path, PAGE.replace(
+            "<pb n=\"5\"/>", f"<pb n=\"5\"/><p><label type=\"{kind}\">{HEAD}</label></p>"))
+        row = translation.check(tmp_path, "1-061")
+        assert row["stale"] == row["missing"] == 0 and row["errors"] == []
+    text(tmp_path, PAGE.replace("<pb n=\"5\"/>", f"<pb n=\"5\"/><p><label>{HEAD}</label></p>"))
+    assert translation.check(tmp_path, "1-061")["stale"] == 1
+
+
+def test_a_ruled_heading_sets_its_english_with_the_print_behind_it(tmp_path):
+    page = text(tmp_path, PAGE.replace(
+        "<pb n=\"5\"/>", f"<pb n=\"5\"/><p><label type=\"heading\">{HEAD}</label></p>"))
+    src = translation.digest(HEAD)
+    store(tmp_path, [{"src": src, "kind": "p", "en": "A story (literally: truthful tidings)."}])
+    html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
+    assert ('<h3 class="block-head"><span lang="en">A story (literally: truthful '
+            'tidings).</span><span class="src" lang="ru">') in html
+    # Without its English it is marked untranslated and never hidden.
+    store(tmp_path, [])
+    html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
+    assert '<h3 class="block-head"><span class="untranslated" lang="ru">' in html
+    # And a text with no store sets the print alone, as The Chukchee always has.
+    html = tei_html.render(page)["html"]
+    assert f'<h3 class="block-head">{HEAD}</h3>' in html
+
+
 def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
     """After a Chukchi form's first occurrence the English sets its spelling in the
     other text: upright where that text prints it, `cf.` where only a near form

@@ -90,6 +90,9 @@ as a compositor set it.
   plain lines and loses the alignment. Ids are plain names (`w1`, `w2`…), used
   once, each pointed at. The generator makes them the page's.
 - **`<sp>`**: a dialogue, a `<speaker>` and a `<p>` per speech (`1-351`).
+- **`<closer>`**: what a preface closes with, a `<signed>` name and a
+  `<dateline>` (`1-016`). It must end the page, so the band must hold every
+  line printed after it.
 - **`<p>` or `<quote>`** beside these, for a paragraph the band also holds. A band
   that is only paragraphs or quotations is not a patch; report it, and the editor
   rules it in `rulings/blocks.md`.

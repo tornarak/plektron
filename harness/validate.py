@@ -1890,7 +1890,8 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
 #: The `@source` prefix of an element a structure patch set (`patch.splice`).
 PATCH_SOURCE = "patches/"
 #: Elements only a structure patch writes: the generator sets none of them.
-PATCH_ONLY = ("table", "row", "cell", "list", "item", "lg", "l", "sp", "speaker")
+PATCH_ONLY = ("table", "row", "cell", "list", "item", "lg", "l", "sp", "speaker",
+              "closer", "signed", "dateline")
 
 
 def _patched(el) -> bool:

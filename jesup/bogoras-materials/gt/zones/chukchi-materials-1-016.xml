@@ -24,14 +24,9 @@
             <Polygon POINTS="1133 749 4168 749 4168 1512 1133 1512"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="1133" VPOS="1675" WIDTH="3035" HEIGHT="118" ID="mz_1-016_003" TAGREFS="BT3">
+        <TextBlock HPOS="1133" VPOS="1675" WIDTH="3035" HEIGHT="436" ID="mz_1-016_003" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="1133 1675 4168 1675 4168 1793 1133 1793"/>
-          </Shape>
-        </TextBlock>
-        <TextBlock HPOS="1133" VPOS="1986" WIDTH="3035" HEIGHT="75" ID="mz_1-016_004" TAGREFS="BT2">
-          <Shape>
-            <Polygon POINTS="1133 1986 4168 1986 4168 2061 1133 2061"/>
+            <Polygon POINTS="1133 1675 4168 1675 4168 2111 1133 2111"/>
           </Shape>
         </TextBlock>
       </PrintSpace>

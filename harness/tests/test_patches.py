@@ -318,3 +318,23 @@ def test_text_outside_a_seg_renders_the_lines_and_loses_only_the_alignment():
     lg = etree.fromstring(f'<lg xmlns="{TEI}" type="interlinear"><l><seg xml:id="a">'
                           f'x</seg> and</l><l><seg corresp="#a">y</seg></l></lg>')
     assert _interlinear(lg) is None
+
+
+def test_a_closer_sets_the_signature_and_the_date_with_their_english(tmp_path):
+    """`1-016`: a preface's close is TEI's `<closer>`, its `<signed>` and its
+    `<dateline>` each a translation unit that keeps the digest the line had as a
+    paragraph, so the English made before the patch still matches."""
+    from harness import tei_html, translation
+    out = splice(_patch("<closer><signed>A. B.</signed><dateline>May 1900.</dateline>"
+                        "</closer>"), "A. B.\nMay 1900.")
+    assert out.strip().startswith('<closer resp="#llm" source="patches/mz_1.xml">')
+    p = tmp_path / "tei" / "chukchi-1-016.xml"
+    p.parent.mkdir(parents=True)
+    p.write_text(f'<TEI xmlns="{TEI}"><teiHeader/><text xml:lang="ru"><body>'
+                 f'<pb n="6"/><p>Text.</p>{out}</body></text></TEI>', encoding="utf-8")
+    assert [translation.source_text(b) for b in translation.blocks(p)] == [
+        "Text.", "A. B.", "May 1900."]
+    en = {translation.digest("A. B."): "Ay Bee.", translation.digest("May 1900."): "May."}
+    html = tei_html.render(p, translations=en)["html"]
+    assert '<div class="closer"><div class="signed"><div class="tr">' in html
+    assert '<div class="dateline"><div class="tr"><p class="en" lang="en">May.</p>' in html
