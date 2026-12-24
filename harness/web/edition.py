@@ -2978,8 +2978,10 @@ def entity_index(request: Request):
 def entity_class_index(request: Request, cls: str):
     """One class of the encyclopedia: the same tree, that class alone. It is what
     a reader trims `entity/person/bogoras` to, so it is a page and not a 404."""
-    if cls not in ENTITY_CLASSES or cls == DISAMBIG:
+    if cls not in ENTITY_CLASSES:
         raise HTTPException(404, f"no entity class {cls!r}")
+    # `entity/disambig/` is the list of cards: no class files under it, but it is
+    # what a reader trims a card's address to, as for any class.
     return _encyclopedia(request, cls)
 
 
@@ -3036,12 +3038,36 @@ def _encyclopedia(request: Request, only: str | None = None):
         tops = [i for i in here if not entities.kin_parent(store[i], store)]
         groups.append({"cls": cls, "count": len(here),
                        "nodes": [node(i, cls) for i in sorted(tops, key=rank)]})
+    # **The disambiguations, listed.** Derived from the claims, so they have no
+    # entry and no class tree; but a card can carry the editor's account of its
+    # word (`entities.parse_card`), and one nobody could browse was one nobody
+    # could see wanted an account. A row a card: its title, its forms, its
+    # members in reading order, and whether it has an account yet.
+    disambigs = []
+    if only in (None, DISAMBIG):
+        authored = stores.cards(root)
+        for ident, d in disambiguations(alias_index(store)).items():
+            card = authored.get(ident)
+            disambigs.append({
+                "id": ident, "title": (card and card["title"]) or d["forms"][0],
+                "forms": d["forms"],
+                "members": [{"id": i, "canonical": store[i]["canonical"]}
+                            for i in card_members(card, d["ids"]) if i in store],
+                "account": card["status"] if card and card["gloss"] != UNWRITTEN
+                           else ""})
+        disambigs.sort(key=lambda r: r["title"].casefold())
     title = stores.work(root)["title"]
     if only is None:
         here = f"{rep['entities']} entries · {rep['proposed']} awaiting review"
         meta = {"title": f"Encyclopedia — {title}",
                 "description": f"The people, places, beings and things named in "
                                f"{title}: {rep['entities']} entries."}
+    elif only == DISAMBIG:
+        told = sum(1 for r in disambigs if r["account"])
+        here = f"disambiguations · {len(disambigs)} cards · {told} with an account"
+        meta = {"title": f"Disambiguations — Encyclopedia — {title}",
+                "description": f"The names {title} uses for more than one entry: "
+                               f"{len(disambigs)} cards."}
     else:
         n = groups[0]["count"]
         here = f"{only} · {n} entries"
@@ -3054,6 +3080,8 @@ def _encyclopedia(request: Request, only: str | None = None):
         _ctx(
             request,
             groups=groups,
+            disambigs=disambigs,
+            disambig_only=only == DISAMBIG,
             one_class=only is not None,
             page_title=meta["title"],
             pane=True,

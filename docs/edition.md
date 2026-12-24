@@ -601,6 +601,12 @@ one naming no card the claims derive is refused, and `order:` may rank only
 members, so a sense minted later still lists, after the ranked. A `proposed`
 account renders with its pill until the editor sets it `ratified`.
 
+**The cards are listed**, after the classes on the encyclopedia and on a page of
+their own, the `disambig` class's: a row a card, its title, forms and members in reading
+order, and whether it has an account, the rows with none being the editor's
+worklist. Still derived, so it cannot drift; and the site build reaches every
+card through it, linked from a page or not.
+
 **Forms that are one word share one card, by ruling** (the editor, 2026-12-23).
 A card is keyed by the form's address, so a plural, a stress set elsewhere, the
 cases of a Russian noun and one word in two notations each had a card of their

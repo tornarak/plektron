@@ -131,6 +131,16 @@ def test_an_entry_nothing_mentions_is_still_reached_through_its_index(
     assert "/entity/person/unmentioned" in site.files
 
 
+def test_a_card_nothing_links_to_is_still_reached_through_its_list(tree, tmp_path):
+    """Two entries claiming a form make a card; no page here prints the form, so
+    only the encyclopedia's list of cards reaches it, and the build writes both."""
+    entry(tree, "person:twin-a", aliases=[("Twin", False)])
+    entry(tree, "person:twin-b", aliases=[("Twin", False)])
+    site = build(tree, tmp_path / "site")
+    assert site.rows == []
+    assert "/entity/disambig" in site.files and "/entity/disambig/twin" in site.files
+
+
 def test_what_nothing_links_to_is_an_orphan(tree, tmp_path, monkeypatch):
     """Seeding from the stores would publish it, and hide that nobody can find
     it — so the crawl does not seed, and the stores are asked afterwards. The

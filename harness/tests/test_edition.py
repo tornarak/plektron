@@ -2265,8 +2265,14 @@ def test_a_disambiguation_card_lists_the_claimants(tmp_path):
     assert "The umbrella term." in bare and "More." not in bare
     whole = c.get("/edition/entity/disambig/eskimo").text
     assert "<main" in whole and "Yupik" in whole
-    # Not a class anyone files under, so no class page either.
-    assert c.get("/edition/entity/disambig").status_code == 404
+    # No class files under it, but its page lists the cards: a row each, with its
+    # members, and whether it has an account — none here, which is the worklist.
+    listed = c.get("/edition/entity/disambig")
+    assert listed.status_code == 200
+    assert "data-ref='disambig:eskimo'" in listed.text and "no account" in listed.text
+    assert "people:yupik" in listed.text
+    # And the encyclopedia carries the same list after its classes.
+    assert "data-ref='disambig:eskimo'" in c.get("/edition/entities").text
 
 
 def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):

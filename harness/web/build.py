@@ -56,7 +56,7 @@ from lxml import html as LH
 
 from .. import addresses, apparatus, parallel
 from ..annotations import ANNOTATION_CLASSES
-from ..entities import DISAMBIG, ENTITY_CLASSES
+from ..entities import ENTITY_CLASSES
 from . import STATIC, cache, stores
 
 #: What marks a directory as a build's own to clear. Fixed text, so two builds of
@@ -231,9 +231,13 @@ def _expected(root: Path, base: str) -> set[str]:
            f"{base}/annotations", f"{base}/lexicon"}
     out |= {base + apparatus.run_url(r) for r in stores.runs(root) if r.get("id")}
     out |= {f"{base}/{addresses.entity(i)}" for i in stores.load(root)}
-    # A disambiguation is derived and has no class page; it is reached by links.
+    # Every class page, and `entity/disambig/` among them where there are cards:
+    # their list, from which the crawl reaches every card, linked from a page or
+    # not. With no cards the encyclopedia links no list, so none is expected.
+    from ..entities import DISAMBIG, alias_index, disambiguations
+    cards = disambiguations(alias_index(stores.load(root)))
     out |= {f"{base}/{addresses.entity_class(c)}" for c in ENTITY_CLASSES
-            if c != DISAMBIG}
+            if c != DISAMBIG or cards}
     out |= {f"{base}/{addresses.annotation(i)}" for i in stores.annotations(root)}
     out |= {f"{base}/{addresses.annotation_class(c)}" for c in ANNOTATION_CLASSES}
     # One address per form, as every link to it is written (`addresses.lexicon`).

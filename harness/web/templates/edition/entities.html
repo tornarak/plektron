@@ -31,6 +31,7 @@
 {%- endif %}
 </li>
 {% endmacro %}
+{% if not disambig_only %}
 <ul class='tree'>
 {% for g in groups %}
 {# A class heading is an anchor here and a link to the class's own page, which
@@ -53,6 +54,31 @@ people. An entry whose parent is in another class sits at the top of its own, an
 its card names the parent. At each level, proposed entries come first: they have
 not yet been read against the pages they came from, and are not linked from the
 text until they have.</p>
+{% endif %}
+{% if disambigs is defined and (disambigs or disambig_only) and (disambig_only or not one_class) %}
+{# The cards a contested name links to. Derived from the claims, so there is no
+   tree: a row a card, its forms, its members in reading order (the ranked
+   first, where its account ranks them), and whether it has an account yet — the
+   rows with none are the editor's worklist. #}
+<ul class='tree disambigs' id='disambig'>
+<li>{% if disambig_only %}<code class='cls'>disambig</code>{% else %}<a class='cls-link'
+    href='{{ base }}/{{ addr.entity_class("disambig") }}'><code class='cls'>disambig</code></a>{% endif %}
+    <span class='dim'>({{ disambigs | length }})</span>
+<ul>
+{% for d in disambigs %}
+<li><a class='ent' data-ref='{{ d.id }}' href='{{ base }}/{{ addr.entity(d.id) }}'>{{ d.title }}</a>
+  {% if d.account == 'proposed' %}<span class='pill proposed'>proposed account</span>
+  {%- elif not d.account and not static %}<span class='dim'>no account</span>{% endif %}
+  {% if d.forms | length > 1 %}<span class='dim'>{{ d.forms | join(', ') }}</span>{% endif %}
+  <div class='dim'>{% for m in d.members %}<a class='ent' data-ref='{{ m.id }}'
+    href='{{ base }}/{{ addr.entity(m.id) }}'>{{ m.canonical }}</a>{{ ', ' if not loop.last }}{% endfor %}</div></li>
+{% endfor %}
+</ul></li>
+</ul>
+<p class='meta note-small'>A name the book uses for more than one entry links to
+its card, which lists them; the sentence decides which is meant. Where the card
+gives an account of the word, the usual sense comes first.</p>
+{% endif %}
 </div>
 {% endblock %}
 

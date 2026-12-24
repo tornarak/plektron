@@ -1,6 +1,6 @@
 # disambig:tannit
 
-- status: proposed
+- status: ratified
 - title: taˊn˙ñɪt
 - order: people:koryak people:russians people:chuvans people:americans
 

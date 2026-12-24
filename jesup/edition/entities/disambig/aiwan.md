@@ -1,6 +1,6 @@
 # disambig:aiwan
 
-- status: proposed
+- status: ratified
 - title: Aiˊwan
 - order: people:siberian-yupik people:maritime-chukchi
 
