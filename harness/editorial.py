@@ -80,14 +80,21 @@ def load(root: Path, ref: str) -> list[Note]:
 
 def lay(en: str, notes: list[Note]) -> str:
     """`en` with each note set after its phrase, or at the end where the phrase is
-    gone. Laid in file order, each after the first occurrence of its phrase."""
+    gone. Laid in file order, each after the first occurrence of its phrase.
+
+    **The place decides the paragraph, not the spot**: the view sets a note after
+    the paragraph it falls in (the editor, 2026-12-24: inline was too
+    distracting), so the marker carries its phrase, `‹…›`, for the view to quote."""
+    from .translation import end_of
     for n in notes:
-        at = en.find(n.after) if n.after else -1
-        if at < 0:
-            en = f"{en.rstrip()} {n.marker}"
+        end = end_of(en, n.after) if n.after else -1
+        marker = n.marker
+        if n.after:
+            marker = marker.replace(" ", f" ‹{n.after}› ", 1)
+        if end < 0:
+            en = f"{en.rstrip()} {marker}"
         else:
-            end = at + len(n.after)
-            en = f"{en[:end]} {n.marker}{en[end:]}"
+            en = f"{en[:end]} {marker}{en[end:]}"
     return en
 
 
@@ -95,9 +102,10 @@ def check(root: Path, ref: str, english: dict[str, str]) -> dict:
     """The page's notes against its English: `unplaced` where a phrase is no longer
     there, `orphaned` where the unit itself is gone. Both report, never gate: the
     note is the editor's and stays until the editor moves it."""
+    from .translation import end_of
     notes = load(root, ref)
     unplaced = [{"src": n.src, "after": n.after} for n in notes
-                if n.src in english and n.after and n.after not in english[n.src]]
+                if n.src in english and n.after and end_of(english[n.src], n.after) < 0]
     orphaned = [{"src": n.src, "note": n.text[:60]} for n in notes
                 if n.src not in english]
     return {"notes": len(notes), "unplaced": unplaced, "orphaned": orphaned}
@@ -110,7 +118,7 @@ def add(root: Path, ref: str, src: str, after: str, text: str, by: str,
     import unicodedata
 
     from .atomic import write_atomic
-    from .translation import lookup
+    from .translation import end_of, lookup
     ref = norm_ref(ref)
     text, after = (unicodedata.normalize("NFD", " ".join(s.split()))
                    for s in (text, after))
@@ -121,7 +129,7 @@ def add(root: Path, ref: str, src: str, after: str, text: str, by: str,
     english = lookup(root, ref) or {}
     if src not in english:
         raise ValueError(f"{ref}: no English filed under {src}")
-    if after and after not in english[src]:
+    if after and end_of(english[src], after) < 0:
         raise ValueError(f"{ref}: {after!r} is not in that unit's English")
     status = "ratified" if by == "ed" else "proposed"
     row = f"| {src} | {after} | {status} | {by} | {text} |\n"

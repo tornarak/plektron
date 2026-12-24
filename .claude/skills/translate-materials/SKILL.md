@@ -56,6 +56,16 @@ its refs, the words **paragraph only**, and that commit's id (`git rev-parse
 --short HEAD`). Batch and send as above. After the batch,
 `translation check --all --breaks-only <REV>` at exit 0 is the gate.
 
+## Marking entity links in English already made
+
+The English carries the source's entity links as markers (the contract's
+"Marking English already made"). English made before 2026-12-24 has none, and a
+page whose source gained a link since has one fewer than it needs: `translation
+check` fails both on the mention it lists. Regenerate the TEI, commit the store,
+then send the same agent with its refs, the words **marks only**, and the
+commit's id, batched as above. `translation check --all --marks-only <REV>` at
+exit 0 is the gate.
+
 ## After a batch
 
     uv run harness translation check --all --root jesup/bogoras-materials

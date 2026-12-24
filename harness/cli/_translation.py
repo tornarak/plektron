@@ -36,8 +36,9 @@ def register(cli):
     p = action(g, "check", run_check,
                help="the gate on edition/translations/. Exit 1 on any error: a "
                "file that is not NFD, a resp other than #llm, a producer not "
-               "recorded, an empty unit, or a native form in the source missing "
-               "from the English verbatim. Units translated from text since "
+               "recorded, an empty unit, a native form in the source missing "
+               "from the English verbatim, or an entity mention of the source "
+               "the English does not mark. Units translated from text since "
                "changed (`stale`) and units still to do (`missing`) are counted, "
                "never failed")
     refs_arg(p, all_="every page with generated or collated TEI")
@@ -45,6 +46,10 @@ def register(cli):
         help="the gate on a pass that only paragraphs: every unit's English must "
         "have the same words as at commit REV, whitespace aside, and no unit may "
         "be added or dropped")
+    opt(p, "--marks-only", "marks_only", metavar="REV", default=None,
+        help="the gate on a pass that only places entity markers: every unit's "
+        "English must have the same words as at commit REV with its markers "
+        "reduced to their English, and no unit may be added or dropped")
 
     p = action(g, "note", run_note,
                help="add an editor's note to one unit's English, inline after a "
@@ -72,15 +77,17 @@ def _pages(a) -> list[str]:
     return sorted(all_refs(a.root, "tei"))
 
 
-def _checked(a, refs: list[str], what: str, rev: str | None = None) -> list[dict]:
+def _checked(a, refs: list[str], what: str, rev: str | None = None,
+             marks_only: bool = False) -> list[dict]:
     with progress(what) as tick:
         return [translation.check(
                     a.root, ref, rev=rev or "",
-                    before=translation.at_revision(a.root, ref, rev) if rev else None)
+                    before=translation.at_revision(a.root, ref, rev) if rev else None,
+                    marks_only=marks_only)
                 for ref in ptrack(refs, tick)]
 
 
-def _verified(root, rev: str) -> str:
+def _verified(root, rev: str, flag: str = "--breaks-only") -> str:
     """`rev`, once git has said it names a commit; else a usage error, so a typo
     is not reported as every unit of every page changed."""
     import subprocess
@@ -90,7 +97,7 @@ def _verified(root, rev: str) -> str:
     r = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--quiet",
                         f"{rev}^{{commit}}"], capture_output=True, text=True)
     if r.returncode != 0:
-        raise click.BadParameter(f"{rev!r} names no commit", param_hint="--breaks-only")
+        raise click.BadParameter(f"{rev!r} names no commit", param_hint=flag)
     return rev
 
 
@@ -123,8 +130,11 @@ def _units_of(a, ref: str, order: list[str]) -> list[dict]:
 
 
 def _row(u: dict) -> dict:
+    # `mentions`: the printed words of each entity link the source carries, in
+    # order, ` | ` between them, each to be marked `{{words|English}}`.
     return {"src": u["src"], "kind": u["kind"], "text": u["text"],
-            "native": " ".join(u["native"])}
+            "native": " ".join(u["native"]),
+            "mentions": " | ".join(u.get("mentions", []))}
 
 
 def run_pending(a) -> int:
@@ -163,8 +173,12 @@ def run_note(a) -> int:
 
 
 def run_check(a) -> int:
-    rev = _verified(a.root, a.breaks_only) if a.breaks_only else None
-    rows = _checked(a, _pages(a), "checking", rev)
+    import click
+    if a.breaks_only and a.marks_only:
+        raise click.UsageError("--breaks-only and --marks-only are two passes; name one")
+    rev = (_verified(a.root, a.breaks_only) if a.breaks_only else
+           _verified(a.root, a.marks_only, "--marks-only") if a.marks_only else None)
+    rows = _checked(a, _pages(a), "checking", rev, marks_only=bool(a.marks_only))
     errors = [{"ref": r["ref"], "error": e} for r in rows for e in r["errors"]]
     out(a, {"pages": len(rows),
              "translated": sum(r["translated"] for r in rows),

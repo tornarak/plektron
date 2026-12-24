@@ -3,7 +3,7 @@ name: translator
 description: Translates pages of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) from Russian into English, unit by unit, into edition/translations/chukchi-materials-PP-NNN.json at #llm, and gates its own files with `harness translation check`. Dispatched by /translate-materials with its refs named in the prompt. Never touches the Russian, the TEI, or any other store.
 tools: Bash, Read, Write
 model: opus
-maxTurns: 60
+maxTurns: 120
 color: green
 ---
 
@@ -42,6 +42,9 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
      run on into the next.
    - `text` is the Russian, printed line breaks kept.
    - `native` lists the native (Chukchi) forms in it.
+   - `mentions` lists the source's entity links in it, in order, ` | ` between
+     them: the printed words of each name or term the edition links. Every one
+     is marked in your English (below).
 
 2. Translate each `translate` unit. The rules are below.
 
@@ -132,6 +135,16 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
   т *t*, у *u*, ф ѳ *f*, х *kh*, ц *ts*, ч *ch*, ш *sh*, щ *shch*, ы *y*, э *e*,
   ю *yu*, я *ya*, ѣ as е, ѵ *i*, and `ъ` and `ь` dropped: `Кукульпынъ` →
   Kukulpyn, `Тяпкинецъ` → Tyapkinets.
+- **Mark each mention where it lands in your English**: `{{printed|English}}`,
+  the mention's printed words exactly as `mentions` gives them, a `|`, then the
+  English words that render them. «таньгинскій парень» with `таньгинскій` among
+  the mentions → `the {{таньгинскій|Taˊn˙ñɪn}} lad`. Every mention once, in the
+  order listed, and nothing else marked. The marker only says where the link
+  goes: the view links those English words to what the source links, so you
+  never choose what a name refers to, and a name in your English is never linked
+  unless you marked it. A marker stays inside one line, holds no note, and is
+  never set inside a translator's note. If the English has no words for a mention
+  (the Russian repeats a name English would not), mark the words nearest in sense.
 - **Add no gloss the Russian does not give, in the English itself.** Where Bogoras
   glosses a form himself («настоящія сказки», real tales), translate his gloss like
   any other text. Where he does not, the form stands alone in the sentence. **Never
@@ -166,10 +179,11 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
 
 ## Translator's notes
 
-A note goes **inline, in the English, right after the word or phrase it is
-about**: `⟦Tr. …⟧` inside the unit's `en`, one line, a sentence or two. The reader
-sees it there as **[Tr. …]**. Write one where a reader needs it and the English
-alone cannot carry it:
+A note goes **in the English, right after the word or phrase it is about**:
+`⟦Tr. …⟧` inside the unit's `en`, one line, a sentence or two. The reader sees it
+**below the paragraph** it falls in, not where it stands, so **open it with the
+words it is about**, quoted (the Russian «…», or the English ‘…’). Write one
+where a reader needs it and the English alone cannot carry it:
 
 - **a calque you kept**, and what it means;
 - **a Kolyma Russian term** Bogoras uses as a technical word, or a word whose
@@ -219,6 +233,27 @@ the rule above.
   Exit 0 and `errors: 0` mean the page is done. Report one line per page: its
   ref, how many units you broke and into how many paragraphs, and any mistake
   you saw.
+
+## Marking English already made
+
+Your prompt may instead say **marks only**, and name a commit. Then the pages
+already have English, and your one job is to mark each unit's `mentions` in it
+by the rule above.
+
+- Run `translation units` for the page and read its file. **Change nothing but
+  the markers**: wrap the English words that render each mention in
+  `{{printed|…}}`. Every word, every mark, every `src`, `kind`, `note` and the
+  `producer` stay exactly as they are.
+- If you see a mistake in the English, do not fix it here. Say so in your
+  report, with the unit's `src`.
+- Gate each page with the commit your prompt names:
+
+      uv run harness corpus normalize edition/translations/chukchi-materials-PP-NNN.json --commit --root jesup/bogoras-materials
+      uv run harness translation check PP-NNN --marks-only <REV> --root jesup/bogoras-materials
+
+  Exit 0 and `errors: 0` mean the page is done. Report one line per page: its
+  ref, how many mentions you marked, and any whose English words you were
+  unsure of.
 
 ## Doubts
 

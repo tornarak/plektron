@@ -455,36 +455,92 @@ def test_a_native_form_in_the_english_is_set_as_the_source_sets_it(tmp_path):
     assert re.search(rf'<a class="tier1 lex" lang="ckt" href="[^"]*" data-key="{FORM}"', en)
 
 
-def test_the_english_links_names_by_the_sources_rule(tmp_path):
-    """The English is linked by the rule the source is: a licensed alias of a
-    ratified entry, a contested form to its card once a page, nothing for an
-    entry not ratified for this text, and a Chukchi form that is also a name
-    keeps its counterpart, set after the link and never inside it."""
-    from harness import entities as E
+#: A block whose source carries two entity links, the second a native form.
+LINKED = PAGE.replace(
+    nfd("Что за диво"),
+    nfd('<rs ref="disambig:tannit" resp="#mz">Таньги</rs> пришли, '
+        f'<rs ref="being:tetkeyun" resp="#mz"><foreign xml:lang="ckt">{FORM}</foreign></rs> диво'))
 
-    page = text(tmp_path, PAGE.replace(
-        nfd("Что за диво"), nfd(f'<foreign xml:lang="ckt">{FORM}</foreign> диво')))
+
+def test_a_unit_lists_the_entity_links_its_source_carries(tmp_path):
+    text(tmp_path, LINKED)
+    u = translation.units(tmp_path, "1-061")[0]
+    assert u["mentions"] == [nfd("Таньги"), FORM]
+
+
+def test_every_mention_is_marked_once_in_the_sources_order(tmp_path):
+    """The English marks where each source link lands; one it does not mark, one
+    out of order, and a marker naming nothing in the source each fail."""
+    text(tmp_path, LINKED)
     units = english(translation.units(tmp_path, "1-061"))
-    units[0]["en"] = (f"The Tangi herd! The Tangi came. Kolyma. Anadyr. {FORM} wept.")
+    tan = nfd("Таньги")
+
+    def errors(en: str) -> list[str]:
+        units[0]["en"] = nfd(en)
+        store(tmp_path, units)
+        return translation.check(tmp_path, "1-061")["errors"]
+
+    assert errors(f"The {{{{{tan}|Tangi}}}} came; {{{{{FORM}|{FORM}}}}} wondered.") == []
+    assert any("is not marked" in e for e in errors(f"The Tangi came; {{{{{FORM}|{FORM}}}}}."))
+    assert any("is not marked" in e
+               for e in errors(f"{{{{{FORM}|{FORM}}}}} and the {{{{{tan}|Tangi}}}}."))
+    assert any("marks no mention" in e
+               for e in errors(f"{{{{{tan}|Tangi}}}} {{{{Айванъ|Aivan}}}} {{{{{FORM}|{FORM}}}}}."))
+    assert any("no entity marker" in e
+               for e in errors(f"{{{{{tan}|Tangi}}}} {{{{{FORM}|{FORM}}}}} }}}}."))
+    # The native form is found in the marked English's words, not its markup.
+    assert not any("native form" in e
+                   for e in errors(f"{{{{{tan}|Tangi}}}} {{{{{FORM}|{FORM}}}}}."))
+
+
+def test_the_english_carries_the_sources_links_and_finds_none_of_its_own(tmp_path):
+    """A marked word takes the source span's identity and rank; a name the English
+    writes unmarked is not linked, alias or not; a Chukchi form that is also a
+    name keeps its counterpart, set after the link and never inside it."""
+    page = text(tmp_path, LINKED)
+    units = english(translation.units(tmp_path, "1-061"))
+    tan = nfd("Таньги")
+    units[0]["en"] = nfd(f"The {{{{{tan}|Tangi}}}} came. The Tangi again. "
+                         f"{{{{{FORM}|{FORM}}}}} wept.")
     store(tmp_path, units)
-    rat = "ratified"
-    idx = {"Tangi": [{"id": "people:koryak", "status": rat, "auto": False, "scope": "",
-                      "word": "tannit"},
-                     {"id": "people:russians", "status": rat, "auto": False,
-                      "scope": "", "word": "tannit"}],
-           "Kolyma": [{"id": "river:kolyma", "status": rat, "auto": True,
-                       "scope": "all", "word": ""}],
-           "Anadyr": [{"id": "river:anadyr", "status": "proposed", "auto": True,
-                       "scope": "all", "word": ""}],
-           FORM: [{"id": "being:tetkeyun", "status": rat, "auto": True,
-                   "scope": "all", "word": ""}]}
     doc = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"),
                           counterparts=lambda f: ({"status": "exact", "spelling": "tet",
-                                                   "pages": 1} if f == FORM else None),
-                          entity_index=(idx, E.auto_forms(idx)))
+                                                   "pages": 1} if f == FORM else None))
     en = doc["html"].split('lang="en">', 1)[1].split("</p>", 1)[0]
-    assert en.count('data-ref="disambig:tannit"') == 1      # a card, once a page
-    assert 'data-ref="river:kolyma"' in en
-    assert 'river:anadyr' not in en                          # not ratified here
+    assert re.search(r'class="rs ent rank unsettled"[^>]*data-ref="disambig:tannit"[^>]*>'
+                     r'Tangi</a> came\. The Tangi again\.', en)
+    assert en.count("disambig:tannit") == 1
+    assert "{{" not in en and nfd("Таньги") not in en
     assert re.search(rf'data-ref="being:tetkeyun"[^>]*>{FORM}</a> <span class="cp ', en)
-    assert 'disambig:tannit' in doc["refs"] and 'river:kolyma' in doc["refs"]
+    assert {"disambig:tannit", "being:tetkeyun"} <= set(doc["refs"])
+
+
+def test_a_marker_whose_mention_is_gone_renders_as_its_words(tmp_path):
+    page = text(tmp_path, LINKED)
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = nfd("The {{Айванъ|Aivan}} came.")
+    store(tmp_path, units)
+    doc = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))
+    en = doc["html"].split('lang="en">', 1)[1].split("</p>", 1)[0]
+    assert en.startswith("The Aivan came.") and "<a" not in en.split("came.")[0]
+
+
+def test_marks_only_admits_markers_and_nothing_else(tmp_path):
+    text(tmp_path, LINKED)
+    units = english(translation.units(tmp_path, "1-061"))
+    tan = nfd("Таньги")
+    before = {u["src"]: nfd(f"The Tangi came; {FORM} wept.") for u in units[:1]}
+    units = units[:1]
+    units[0]["en"] = nfd(f"The {{{{{tan}|Tangi}}}} came; {{{{{FORM}|{FORM}}}}} wept.")
+    store(tmp_path, units)
+    assert not any("differs" in e for e in translation.check(
+        tmp_path, "1-061", before=before, rev="X", marks_only=True)["errors"])
+    units[0]["en"] = nfd(f"The {{{{{tan}|Tangi}}}} arrived; {{{{{FORM}|{FORM}}}}} wept.")
+    store(tmp_path, units)
+    assert any("differs" in e for e in translation.check(
+        tmp_path, "1-061", before=before, rev="X", marks_only=True)["errors"])
+    # --breaks-only reads markers as words, so a marking pass fails it.
+    units[0]["en"] = nfd(f"The {{{{{tan}|Tangi}}}} came; {{{{{FORM}|{FORM}}}}} wept.")
+    store(tmp_path, units)
+    assert any("differs" in e for e in translation.check(
+        tmp_path, "1-061", before=before, rev="X")["errors"])

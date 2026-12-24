@@ -632,15 +632,17 @@ class Renderer:
         self.counterparts = None
         #: Forms whose counterpart this page has set already: once a page.
         self.cp_shown: set[str] = set()
-        #: `(alias index, autos)` for a text whose English is linked by the same
-        #: rule as its source (`entities.rule_links`), or None for no links.
-        self.entity_index = None
         #: The encyclopedia, for an inline note's `[[class:slug]]` links, set as an
         #: entry's description sets them (`edition_ui.inline_html`). None: unlinked.
         self.entity_store = None
-        #: What the English has linked on this page, for `once`: its own count,
-        #: since the source behind the toggle is a different reading of the page.
-        self.ent_seen_en: set[str] = set()
+        #: Notes `_english_noted` took out of the paragraph it is setting, for
+        #: `_notes_after` to set below it.
+        self.held_notes: list[str] = []
+        #: The block being set in English: its source's entity links
+        #: (`translation.mentions`), and how many of them its markers have taken,
+        #: which is how `_english_links` carries each one across in order.
+        self.unit_mentions: list[dict] = []
+        self.mention_at = 0
         #: The text's `marks.stem`, which a lexicon link is keyed by; the identity
         #: where `render` was given no root to read the text's config from.
         self.stem = lambda t: t
@@ -1282,9 +1284,16 @@ class Renderer:
                     if src and _prose_outside_foreign(el) else html)
         self.translated_n += 1
         forms = self._chukchi_forms(el)
+        self._take_mentions(el)
         english, html = _visible_backrefs(self._english_noted(en, forms), html)
+        english += self._notes_after(False)
         return (f'<span lang="en">{english}</span>'
                 f'<span class="src"{_lang_attr(_text_lang(el))}>{html}</span>')
+
+    def _take_mentions(self, el) -> None:
+        """Set this block's source mentions for `_english_links` to carry across."""
+        from .translation import mentions
+        self.unit_mentions, self.mention_at = mentions(el), 0
 
     def translated(self, el, html: str, block: bool = False, cls: str = "") -> str:
         """`html` (the source, rendered) with its English, where the text keeps one.
@@ -1330,8 +1339,11 @@ class Renderer:
             # document line for line (1-048).
             paras = [re.sub(r"[ \t]*\n[ \t]*", " ", p) for p in paras]
         forms = self._chukchi_forms(el)
-        english = wrap(tag, "en", ' lang="en"', self._english_noted(paras[0], forms)) + "".join(
-            f'<p class="en" lang="en">{self._english_noted(p, forms)}</p>' for p in paras[1:])
+        self._take_mentions(el)
+        english = (wrap(tag, "en", ' lang="en"', self._english_noted(paras[0], forms))
+                   + self._notes_after(block)) + "".join(
+            f'<p class="en" lang="en">{self._english_noted(p, forms)}</p>'
+            f'{self._notes_after(block)}' for p in paras[1:])
         english, html = _visible_backrefs(english, html)
         return (f'<{outer} class="tr">' + english
                 + wrap(tag, "src", lang, html) + f"</{outer}>")
@@ -1389,16 +1401,19 @@ class Renderer:
                 f'title="{escape(title)}">⟨{inner}⟩</span>')
 
     def _english_noted(self, en: str, forms: list[str] = ()) -> str:
-        """The English with its inline notes set where they stand: a translator's
-        `⟦Tr. …⟧`, the editor's `⟦Ed. …⟧`, and a model's draft of one, `⟦Ed? …⟧`
-        (`translation.INLINE_NOTE`). Each is set off by its voice, inline, since
-        locality is the point. The words around a note are `_english`'s; a note's
-        own are an entity description's (`_note_words`)."""
+        """The English without its notes, which are held for the end of the
+        paragraph (`_notes_after`): a translator's `⟦Tr. …⟧`, the editor's
+        `⟦Ed. …⟧`, and a model's draft of one, `⟦Ed? …⟧`
+        (`translation.INLINE_NOTE`). **Set after the paragraph, not where they
+        stand** (the editor, 2026-12-24): inline, they broke the reading. Where a
+        note stands still decides which paragraph it follows, and an editor's
+        note quotes the phrase it is about. The words around a note are
+        `_english`'s; a note's own are an entity description's (`_note_words`)."""
         from .translation import INLINE_NOTE
         out, pos = [], 0
         for m in INLINE_NOTE.finditer(en):
-            out.append(self._english(en[pos:m.start()], forms))
-            kind, words = m.group(1), m.group(2)
+            out.append(self._english(en[pos:m.start()], forms).rstrip())
+            kind, lemma, words = m.group(1), m.group(2), m.group(3)
             cls, who, title = {
                 "Tr.": ("tn", "Tr.", "The translator's note — a model's, as the "
                                      "English is"),
@@ -1406,12 +1421,27 @@ class Renderer:
                 "Ed?": ("ed proposed", "Ed.", "An editor's note a model drafted, "
                                               "not yet the editor's"),
             }[kind]
-            out.append(f'<span class="inote {cls}" title="{escape(title)}">'
-                       f'[<span class="inote-who">{who}</span> '
-                       f'{self._note_words(words)}]</span>')
+            quoted = (f'<span class="inote-lemma">“{escape(lemma)}”</span> '
+                      if lemma else "")
+            self.held_notes.append(
+                f'<span class="inote {cls}" title="{escape(title)}">'
+                f'<span class="inote-who">{who}</span> {quoted}'
+                f'{self._note_words(words)}</span>')
             pos = m.end()
         out.append(self._english(en[pos:], forms))
         return "".join(out)
+
+    def _notes_after(self, block: bool = True) -> str:
+        """The notes `_english_noted` held for this paragraph, set after it, and
+        cleared. A block's go below it; an inline piece's (a cell, a head) after
+        it on the line."""
+        if not self.held_notes:
+            return ""
+        notes, self.held_notes = self.held_notes, []
+        if block:
+            return '<div class="inotes">' + "".join(
+                f"<p>{n}</p>" for n in notes) + "</div>"
+        return '<span class="inotes">' + " ".join(notes) + "</span>"
 
     def _note_words(self, words: str) -> str:
         """An inline note's words, set as an entity's description is
@@ -1454,37 +1484,52 @@ class Renderer:
                     f'data-key="{escape(key)}" title="{title}">{escape(form)}</a>')
         return f'<span class="tier1" lang="ckt" title="{title}">{escape(form)}</span>'
 
-    def _english_links(self, en: str) -> list[tuple[int, int, str]]:
-        """`(start, end, identity)` for each name the rule links in this English,
-        in order: the source's own rule (`entities.rule_links`), over the same
-        alias store, ratified for this text, once a page where the row says so,
-        and a contested form to its card. The English is the model's (`#llm`);
-        a link over it is the rule's, `#mz`, and stored nowhere."""
-        if not self.entity_index:
-            return []
-        from .entities import link_owner, match, rule_links
-        idx, autos = self.entity_index
-        hits = rule_links(match(en, idx), autos, self.ent_seen_en)
-        return [(h["start"], h["end"], link_owner(h, autos)) for h in hits]
+    def _english_links(self, en: str) -> tuple[str, list[tuple[int, int, dict]]]:
+        """The English with its entity markers reduced to their words, and
+        `(start, end, mention)` for each, in order.
+
+        **The link is the source's, carried across** (the editor, 2026-12-24): a
+        marker `{{таньгинскій|the Taˊn˙ñɪn lad}}` names one of the block's
+        mentions by its printed words (`translation.MARK`), and the English words
+        it wraps take that `<rs>`'s identity and rank as the source holds them
+        now. The English is never matched against the alias store: a link that
+        had to be found twice, once in each language, could be found once only.
+        A marker naming no mention still left renders as its words."""
+        from .translation import MARK
+        out, spans, pos = [], [], 0
+        for m in MARK.finditer(en):
+            out.append(en[pos:m.start()])
+            start = sum(len(s) for s in out)
+            words = m.group(2)
+            out.append(words)
+            printed = unicodedata.normalize("NFD", " ".join(m.group(1).split()))
+            left = self.unit_mentions[self.mention_at:]
+            hit = next((i for i, x in enumerate(left) if x["printed"] == printed), None)
+            if hit is not None:
+                spans.append((start, start + len(words), left[hit]))
+                self.mention_at += hit + 1
+            pos = m.end()
+        out.append(en[pos:])
+        return "".join(out), spans
 
     def _english(self, en: str, forms: list[str] = ()) -> str:
         """The English, escaped, with each raised note marker linked to its note,
-        as the source's own markers are (`el_ref`), each name the rule links set
-        as a link (`_english_links`), and each Chukchi form followed by its
-        counterpart."""
-        en = unicodedata.normalize("NFD", en)
+        as the source's own markers are (`el_ref`), each entity link the source
+        carries set over the words its marker wraps (`_english_links`), and each
+        Chukchi form followed by its counterpart."""
+        en, links = self._english_links(unicodedata.normalize("NFD", en))
         parts, pos = [], 0
-        for start, end, ref in self._english_links(en):
+        for start, end, mention in links:
             parts.append(self._english_plain(en[pos:start], forms))
-            seg = en[start:end]
-            cls, why = RANK_NOTE["#mz"]
+            seg, ref = en[start:end], mention["ref"]
+            cls, why = _rank_marks(mention)
             self.tabindex += 1
             self.refs.append(ref)
             parts.append(
-                f'<a class="rs ent rank unsettled" tabindex="{self.tabindex}" '
+                f'<a class="rs ent{cls}" tabindex="{self.tabindex}" '
                 f'href="{escape(f"{self.base}/{addresses.entity(ref)}")}" '
                 f'data-ref="{escape(ref)}" data-type="" '
-                f'title="{escape(f"{cls} — {why}")}">{escape(seg)}</a>')
+                f'title="{escape(why)}">{escape(seg)}</a>')
             # A Chukchi form that is also a name keeps its counterpart, set
             # after the link rather than inside it: no anchor inside an anchor.
             if seg in forms and self.counterparts:
@@ -1869,7 +1914,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
            translations: dict[str, str] | None = None,
            text_root: Path | None = None,
            known: set[str] | None = None,
-           counterparts=None, entity_index=None, entity_store=None) -> dict:
+           counterparts=None, entity_store=None) -> dict:
     """One committed page → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
@@ -1912,7 +1957,6 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r.translations = translations
     r.translated_n = 0
     r.counterparts = counterparts
-    r.entity_index = entity_index
     r.entity_store = entity_store
     r.known = known
     if text_root is not None:

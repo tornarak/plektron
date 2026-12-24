@@ -77,8 +77,45 @@ PARA = "\n\n"
 #: Its words are the model's, as the English is. An editor's note is `⟦Ed. …⟧`
 #: or, proposed, `⟦Ed? …⟧`, and is never in a translation file: `editorial`
 #: lays it into the English for the view, from a store of its own.
-INLINE_NOTE = re.compile(r"⟦(Tr\.|Ed\.|Ed\?) (.+?)⟧", re.S)
+INLINE_NOTE = re.compile(r"⟦(Tr\.|Ed\.|Ed\?) (?:‹([^›]*)› )?(.+?)⟧", re.S)
 TR_NOTE = re.compile(r"⟦Tr\. (.+?)⟧", re.S)
+
+
+def _mark_errors(src: str, wanted: list[str], body: str, tnotes: list[str]) -> list[str]:
+    """What is wrong with one unit's entity markers against its source's mentions.
+
+    **Every mention placed once, in the source's order, and nothing else marked.**
+    A mention the English has no marker for fails too (the editor, 2026-12-24):
+    the English is then behind its source's links, which an agent makes good in
+    place, and an alias added since the English was made is how that happens."""
+    errs = []
+    if any(MARK.search(n) for n in tnotes):
+        errs.append(f"unit {src}: an entity marker inside a translator's note — a "
+                    "note links what it names with [[class:slug]]")
+    if re.search(r"\{\{|\}\}", MARK.sub("", body)):
+        errs.append(f"unit {src}: a {{{{ or }}}} that is no entity marker — a marker "
+                    "is {{printed Russian|English}}, with nothing nested in it")
+    at = 0
+    for m in MARK.finditer(body):
+        if "\n" in m.group(0) or "⟦" in m.group(0):
+            errs.append(f"unit {src}: {m.group(0)[:40]!r} — a marker's words stay on "
+                        "one line and hold no note")
+        printed = unicodedata.normalize("NFD", " ".join(m.group(1).split()))
+        try:
+            hit = wanted.index(printed, at)
+        except ValueError:
+            errs.append(f"unit {src}: {{{{{m.group(1)}|…}}}} marks no mention left "
+                        "in the source, in its order — a marker names the printed "
+                        "words of one of the unit's mentions, each once")
+            continue
+        for skipped in wanted[at:hit]:
+            errs.append(f"unit {src}: the mention «{skipped}» is not marked in the "
+                        "English — place {{" + skipped + "|…}} around its English")
+        at = hit + 1
+    for left in wanted[at:]:
+        errs.append(f"unit {src}: the mention «{left}» is not marked in the English "
+                    "— place {{" + left + "|…}} around its English")
+    return errs
 
 
 def _other_forms(root: Path) -> set[str]:
@@ -98,6 +135,63 @@ def split_notes(en: str) -> tuple[str, list[str]]:
     """A unit's English without its translator's notes, and the notes. The body is
     what the native-form and Cyrillic checks read; a note is held to its own."""
     return TR_NOTE.sub(" ", en), TR_NOTE.findall(en)
+
+
+#: **An entity link carried from the source into the English**:
+#: `{{таньгинскій|the Taˊn˙ñɪn lad}}`, the printed Russian words of one of the
+#: unit's mentions (`mentions`), then the English words that render it (the
+#: editor, 2026-12-24: a link the source matched passes through; the English is
+#: never matched against the alias store a second time). Keyed by the printed
+#: words, not a number, so a mention added or gone elsewhere on the page moves no
+#: other marker. The translator places it; the identity is always the source's.
+MARK = re.compile(r"\{\{([^{}|]+)\|([^{}]+)\}\}")
+
+
+def unmark(en: str) -> str:
+    """The English with its entity markers reduced to their English words."""
+    return MARK.sub(lambda m: m.group(2), en)
+
+
+def end_of(en: str, phrase: str) -> int:
+    """Where in the marked English the first occurrence of `phrase` ends, the
+    phrase read as the reader reads it (`unmark`); -1 where it is not there.
+    **Never inside a marker**: a phrase ending within one ends after it, so what
+    is set there cannot split a link."""
+    at: list[int] = []                  # each unmarked character's index in `en`
+    pos = 0
+    for m in MARK.finditer(en):
+        at += range(pos, m.start())
+        at += range(m.start(2), m.end(2))
+        pos = m.end()
+    at += range(pos, len(en))
+    hit = "".join(en[i] for i in at).find(phrase) if phrase else -1
+    if hit < 0:
+        return -1
+    end = at[hit + len(phrase) - 1] + 1
+    for m in MARK.finditer(en):
+        if m.start() < end < m.end():
+            return m.end()
+    return end
+
+
+def mentions(el) -> list[dict]:
+    """`[{printed, ref, resp}]`: the block's entity links as the source carries
+    them, `<rs ref>`, in order, read as `_walk` reads the block's text, so a
+    mention in a nested note is that note's, not this block's."""
+    out: list[dict] = []
+
+    def walk(e, top: bool) -> None:
+        if not top and _local(e) == "rs" and e.get("ref"):
+            out.append({"printed": unicodedata.normalize(
+                            "NFD", " ".join("".join(e.itertext()).split())),
+                        "ref": e.get("ref"), "resp": e.get("resp") or ""})
+            return
+        for kid in e:
+            if isinstance(kid.tag, str) and _is_source(kid):
+                walk(kid, False)
+
+    walk(el, True)
+    return out
 #: What the English before a break must end with: a sentence's last mark, then
 #: any closing quotes, brackets and raised note markers.
 _SENTENCE_END = re.compile(r"[.!?…][”’\")\]⁰¹²³⁴⁵⁶⁷⁸⁹]*$")
@@ -248,7 +342,8 @@ def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
         if not _has_prose(text, native):
             continue
         out.append({"src": digest(text), "kind": _kind(el),
-                    "text": source_lines(el), "native": native})
+                    "text": source_lines(el), "native": native,
+                    "mentions": [m["printed"] for m in mentions(el)]})
     return out
 
 
@@ -361,7 +456,7 @@ def _paragraph_errors(src: str, kind: str, en: str) -> list[str]:
 
 
 def check(root: Path, ref: str, before: dict[str, str] | None = None,
-          rev: str = "") -> dict:
+          rev: str = "", marks_only: bool = False) -> dict:
     """One page's file against the gate. `{ref, errors, translated, missing,
     stale}` — errors fail the gate; the counts are measurement.
 
@@ -423,7 +518,7 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
             row["errors"].append(f"unit {src}: empty English")
             continue
         row["translated"] += 1
-        row["errors"] += _paragraph_errors(src, u["kind"], en)
+        row["errors"] += _paragraph_errors(src, u["kind"], unmark(en))
         body, tnotes = split_notes(en)
         if "⟦" in body or "⟧" in body:
             row["errors"].append(f"unit {src}: a ⟦ or ⟧ outside a translator's note — "
@@ -450,7 +545,8 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
                         row["errors"].append(
                             f"unit {src}: the note cites {word!r}, which neither this "
                             "page nor The Chukchee prints — cite a form as printed")
-        en = body
+        row["errors"] += _mark_errors(src, u.get("mentions", []), body, tnotes)
+        en = unmark(body)
         for form in u["native"]:
             s = stem(form, root)
             if s not in en:
@@ -521,9 +617,11 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
             if src not in before:
                 row["errors"].append(f"unit {src}: not in the English at {rev} — "
                                      "a pass that only paragraphs adds no unit")
-            elif en.split() != before[src].split():
+            elif ((unmark(en) if marks_only else en).split()
+                  != (unmark(before[src]) if marks_only else before[src]).split()):
                 row["errors"].append(f"unit {src}: its English differs from {rev}'s "
-                                     "in more than whitespace")
+                                     "in more than whitespace"
+                                     + (" and entity markers" if marks_only else ""))
         for src in before.keys() - have.keys():
             row["errors"].append(f"unit {src}: in the English at {rev} and gone — "
                                  "a pass that only paragraphs drops no unit")

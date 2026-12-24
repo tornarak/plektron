@@ -55,17 +55,29 @@ def test_an_editors_note_is_laid_after_its_phrase_and_survives_the_english(tmp_p
     editorial.add(tmp_path, "1-061", src, "", "a model's reading", "model:x",
                   commit=True)
     noted = translation.lookup_noted(tmp_path, "1-061")[src]
-    assert noted == ("What a marvel ⟦Ed. the year turns in autumn⟧, your heart's "
-                     "life. ⟦Ed? a model's reading⟧")
+    assert noted == ("What a marvel ⟦Ed. ‹What a marvel› the year turns in autumn⟧, "
+                     "your heart's life. ⟦Ed? a model's reading⟧")
     # The English revised so the phrase is gone: the note stays, at the end, and
     # the gate says where to look.
     units[0]["en"] = "Such a wonder, your heart's life."
     store(tmp_path, units)
     assert translation.lookup_noted(tmp_path, "1-061")[src].endswith(
-        "⟦Ed. the year turns in autumn⟧ ⟦Ed? a model's reading⟧")
+        "⟦Ed. ‹What a marvel› the year turns in autumn⟧ ⟦Ed? a model's reading⟧")
     row = translation.check(tmp_path, "1-061")
     assert row["ed_unplaced"] == [{"src": src, "after": "What a marvel"}]
     assert row["errors"] == []
+
+
+def test_a_notes_phrase_is_read_through_entity_markers_and_never_splits_one():
+    """The phrase is the reader's words; a marker is markup, so a phrase crossing
+    or ending inside one is found, and the note lands after the whole marker."""
+    en = "The {{Таньги|Taˊn˙ñɪn lad}} came home."
+    note = editorial.Note(src="x", after="The Taˊn˙ñɪn", status="ratified", by="ed",
+                          text="a people")
+    laid = editorial.lay(en, [note])
+    assert laid == "The {{Таньги|Taˊn˙ñɪn lad}} ⟦Ed. ‹The Taˊn˙ñɪn› a people⟧ came home."
+    assert translation.end_of(en, "lad came") == en.index(" home") + 0 \
+        and translation.end_of(en, "nowhere") == -1
 
 
 def test_a_note_needs_a_phrase_the_english_holds_and_a_voice(tmp_path):
@@ -104,5 +116,9 @@ def test_the_view_sets_each_note_in_its_voice(tmp_path):
     html = tei_html.render(page, translations=translation.lookup_noted(
         tmp_path, "1-061"))["html"]
     assert '<span class="inote tn"' in html and '<span class="inote-who">Tr.</span>' in html
-    assert '<span class="inote ed"' in html and "autumn]</span>" in html
+    assert ('<span class="inote-lemma">“your heart&#x27;s life”</span> autumn</span>'
+            in html)
     assert "⟦" not in html and "⟧" not in html
+    # After the paragraph, never inside it: the English reads unbroken.
+    para, rest = html.split('lang="en">', 1)[1].split("</p>", 1)
+    assert "inote" not in para and rest.lstrip().startswith('<div class="inotes">')

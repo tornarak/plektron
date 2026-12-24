@@ -816,7 +816,7 @@ def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
     return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                            _translations(Path(root), Path(path)), Path(root),
                            _known(Path(root)), _counterparts(Path(root)),
-                           _entity_index(Path(root)), load(Path(root)))
+                           load(Path(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -828,22 +828,6 @@ def cards(root: Path) -> dict:
     """The disambiguation cards' authored accounts (`entities.cards`). Their files
     sit in the entity store's tree, so its key covers them."""
     return _cards(str(root), stamp(_entity_files(root)))
-
-
-def _entity_index(root: Path):
-    """`(alias index, autos)` for a text whose English is linked by the source's
-    rule (`tei_html.Renderer._english_links`), or None for a text with no English.
-    Built from the store as this text sees it (`entities.for_text`: ratified per
-    text), and once per store state, which the page key names too."""
-    if not (Path(root) / "edition" / "translations").is_dir():
-        return None
-    return _entity_index_once(str(root), stamp(_entity_files(root)))
-
-
-@lru_cache(maxsize=4)
-def _entity_index_once(root: str, _key: bytes):
-    idx = entities.alias_index(load(Path(root)))
-    return idx, entities.auto_forms(idx)
 
 
 def _counterparts(root: Path):
@@ -945,7 +929,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
         return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                                _translations(Path(root), Path(path)), Path(root),
                                _known(Path(root)), _counterparts(Path(root)),
-                               _entity_index(Path(root)), load(Path(root)))
+                               load(Path(root)))
     return _render(str(path), page, key, str(root), base, flags)
 
 

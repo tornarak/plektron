@@ -609,17 +609,24 @@ paragraphs English already made is gated by `translation check --breaks-only
 REV`: the same words as at REV, whitespace aside, so a pass that may only add
 breaks can be held to that without reading the Russian.
 
-**The English is linked by the source's rule** (the editor, 2026-12-23). The
-view runs the entity matcher over each block's English as it renders it
-(`Renderer._english_links`): the same alias store, ratified for this text
-(`entities.for_text`), once a page where a row says so, and a contested form to
-its card. The English is `#llm`, and a link over it is the rule's, `#mz`,
-derived on render and stored nowhere; it keeps a count of its own, since the
-source behind the toggle is another reading of the page. Its romanized names
-are aliases like any other and ruled the same words as the forms they render
-(`rulings/words.md`): "Tangi" is the card `disambig:tannit`, noun and adjective
-alike, which in the Russian are a dozen forms. A bare "Aivan" has no alias,
-being in the tales mostly a man's name.
+**The English carries the source's links; it is never matched itself** (the
+editor, 2026-12-24). Each `<rs ref>` in a source block is a mention
+(`translation.mentions`), listed in `translation units`, and the English marks
+where each lands: `{{таньгинскій|the Taˊn˙ñɪn lad}}`, the printed words, then
+the English. The view links the English words to the identity and rank the
+source's span holds now (`Renderer._english_links`), so a link is found once, in
+the Russian, by the rule, and a ruling on it reaches both languages at once.
+**This replaced matching the English against the alias store**
+(2026-12-23 to -24), which needed every romanized spelling as an alias as well
+as a row in the romanization table, and agreed with the Russian only where the
+translator's wording happened to hit one: "Tangi" linked, and "the Taˊn˙ñɪn lad"
+did not. The table now says only how a word is spelled in English. **Keyed by the
+printed words, not by position**, so a mention gained or lost elsewhere moves no
+other marker. The gate fails a mention the English does not mark: an alias added
+after the English was made leaves it behind its source, and the fix is a pass that
+only places markers, gated by `translation check --marks-only REV`. Every other
+check, and an editor's note's phrase, reads the English with its markers reduced
+to their words (`translation.unmark`, `end_of`).
 
 **English first, the source on a toggle.** The view sets each translated block's
 English and hides its source as `.src` until the reader asks (`Аа`, stored like
