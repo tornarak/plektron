@@ -308,8 +308,27 @@ another notation". `see:` points between entries without claiming they are one
 word, and widening it would make one field mean two things on the card. The
 *Chukchee* card derives the inverse, as it does for `see:`.
 
-**Open:** whether a form with no counterpart shows a rule-made Americanist
-transliteration in the edition, marked as machine output, or shows none.
+**The English shows every form's counterpart, by rule** (the editor,
+2026-12-23). After a Chukchi form's first occurrence on a page, the English
+sets its spelling in *The Chukchee*'s notation (`counterpart.reading`),
+titled as rule output and linked to that text's card where it has one:
+
+- **attested**, upright: *The Chukchee* prints the word as the table derives it.
+  The link is the rule's, not yet the editor's;
+- **uncertain**, `cf.`: the nearest form it prints, which differs, or of which
+  this form is only a part (`ан̀а́ӈыlы-ва́ырђын`, cf. *vaˊɪrg̣ɪn*);
+- **imputed**, `*` and italic: it prints none, and the spelling is the table's,
+  each sequence by its first spelling, the ones it hedged named in the title.
+  Bogoras never wrote it so. **None is shown** where a glyph falls through the
+  table (a breve, `с̧`), as `harness/ipa.py` withholds an incomplete IPA.
+
+All three are `#mz`, worked out from the table and *The Chukchee*'s ratified
+index on every render and stored nowhere. The source is untouched, and the
+printed form stays the word: the counterpart is apparatus beside it. Over the
+translated pages (2026-12-23), 822 forms: 148 attested (378 occurrences), 245
+uncertain (332), 407 imputed (497), 22 shown nothing (25). A running server
+reads *The Chukchee*'s index once (`stores._counterparts_once`, for
+`_known_once`'s reason), so a correction there shows after a restart.
 
 ## Citations between texts
 

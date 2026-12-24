@@ -111,3 +111,34 @@ def test_an_element_carries_its_gloss_and_why(tmp_path):
         ' "elements": {"ӄор": {"gloss": "reindeer"}}}', encoding="utf-8")
     with pytest.raises(cp.CounterpartError):
         cp.table(tmp_path)
+
+
+# -- what the edition sets beside a form --------------------------------------
+
+def test_an_attested_counterpart_is_shown_as_the_other_text_prints_it(t, oidx):
+    r = cp.reading(nfd("Ку́ркыl"), MATERIALS, t, oidx)
+    assert r["status"] == "exact" and r["spelling"] == nfd("Kuˊrkɪl")
+
+
+def test_a_capitalised_form_prefers_a_capitalised_counterpart(t):
+    """`Кэ́lє` is a name, *Keˊlᴇ*, though *keˊlᴇ* is on more pages."""
+    forms = {nfd("keˊlᴇ"): 9, nfd("Keˊlᴇ"): 2}
+    idx = cp.index_forms({f: {"form": f, "refs": {f"1-{i:03d}" for i in range(n)},
+                              "lines": []} for f, n in forms.items()}, t)
+    assert cp.reading(nfd("Кэ́lє"), MATERIALS, t, idx)["spelling"] == nfd("Keˊlᴇ")
+    assert cp.reading(nfd("кэ́lє"), MATERIALS, t, idx)["spelling"] == nfd("keˊlᴇ")
+
+
+def test_with_no_counterpart_the_spelling_is_imputed_and_says_where_it_chose(t, oidx):
+    r = cp.reading(nfd("Тот-төмwа́ткен"), MATERIALS, t, oidx)
+    assert r["status"] == "imputed"
+    assert r["spelling"] == nfd("Tot-tɵmwaˊtken")
+    # ө is ɵ or o, к is k or q, е is e or ê: the first of each was taken.
+    assert set(r["hedged"]) >= {nfd("ө"), "к", "е"}
+
+
+def test_an_imputed_spelling_that_leaves_a_glyph_unmapped_is_not_shown(t, oidx):
+    """`є̆`'s breve and `с̧` are in no pair: a spelling still holding them would
+    look like one that handled them."""
+    assert cp.impute(nfd("ӈаўс̧ӄађо́мкын"), t)["complete"] is False
+    assert cp.reading(nfd("ӈаўс̧ӄађо́мкын"), MATERIALS, t, oidx) is None

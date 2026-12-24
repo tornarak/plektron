@@ -311,3 +311,28 @@ def test_the_commentary_label_is_set_from_its_numbers(tmp_path):
     html = tei_html.render(page)["html"]
     assert '<span class="c-n" lang="en">2 (line 2).</span>' in html
     assert '<span lang="en">Notes to No. 1</span>' in html
+
+
+def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
+    """After a Chukchi form's first occurrence the English sets its spelling in the
+    other text: upright where that text prints it, `cf.` where only a near form
+    is printed, `*` where the spelling is imputed. Each is titled as rule output."""
+    page = text(tmp_path, PAGE.replace(
+        nfd("Что за диво"), nfd(f'<foreign xml:lang="ckt">{FORM}</foreign> диво')))
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = f"{FORM}’s wonder! {FORM} again."
+    store(tmp_path, units)
+    readings = {"exact": {"status": "exact", "spelling": "tetkeˊyuñ", "pages": 3,
+                          "href": "/x/lexicon/tetkeyun"},
+                "near": {"status": "near", "spelling": "tetkeˊyuñ", "pages": 1},
+                "imputed": {"status": "imputed", "spelling": "tetkeˊyuñ",
+                            "hedged": ["э"]}}
+    for status, label in (("exact", "tetkeˊyuñ"), ("near", "cf. tetkeˊyuñ"),
+                          ("imputed", "*tetkeˊyuñ")):
+        doc = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"),
+                              counterparts=lambda f, s=status: readings[s] if f == FORM else None)
+        en = doc["html"].split('lang="en">', 1)[1].split("</p>", 1)[0]
+        assert en.count('class="cp ') == 1, status          # the first occurrence only
+        assert f"{FORM}’s <span class=\"cp cp-{status}\"" in en  # after the possessive
+        assert f"⟨{label}⟩" in re.sub(r"<a [^>]*>|</a>", "", en)
+    assert "Imputed:" in en and "Read more than one way: э" in en

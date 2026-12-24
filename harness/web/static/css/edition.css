@@ -738,6 +738,16 @@ html.show-source .milestone-t + .src, html.show-source .toc-title .src,
 html.show-source .notes-head .src, html.show-source .c-n.src
   { margin-inline-start:.5em; color:var(--dim) }
 html.show-source .toc-title .src::before, html.show-source .c-n.src::before { content:'· ' }
+/* A Chukchi form's spelling in The Chukchee's notation, set after its first
+   occurrence on a page (`tei_html.Renderer._counterpart`). All three are rule
+   output, and the title says which: attested there (upright), uncertain (`cf.`),
+   imputed (`*`, italic). Smaller than the text and in the UI face, so the
+   printed form stays the word and this reads as apparatus beside it. */
+.cp { font-family:var(--ui); font-size:.82em; white-space:nowrap; color:var(--fg) }
+.cp a { color:inherit; text-decoration:underline dotted; text-underline-offset:.15em }
+.cp-near { font-weight:500 }
+.cp-imputed { font-style:italic; color:var(--dim); text-decoration:underline dotted;
+  text-underline-offset:.15em }
 .untranslated { border-inline-start:3px dotted var(--warn); padding-inline-start:.6rem }
 .untranslated::before { content:'untranslated'; font-family:var(--ui); font-size:.7rem;
   font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--warn);

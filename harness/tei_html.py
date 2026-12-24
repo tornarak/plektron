@@ -27,6 +27,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from html import escape
+from html import unescape as html_unescape
 from pathlib import Path
 
 from lxml import etree
@@ -591,6 +592,11 @@ class Renderer:
         self.translations: dict[str, str] | None = None
         #: Blocks rendered with their English, for the view's notice.
         self.translated_n = 0
+        #: `form -> counterpart.reading` (plus `href`), what the English sets beside
+        #: a Chukchi form: its spelling in the other text, `#mz`. None shows none.
+        self.counterparts = None
+        #: Forms whose counterpart this page has set already: once a page.
+        self.cp_shown: set[str] = set()
         #: The text's `marks.stem`, which a lexicon link is keyed by; the identity
         #: where `render` was given no root to read the text's config from.
         self.stem = lambda t: t
@@ -1238,16 +1244,75 @@ class Renderer:
             # too. Verse keeps them, and so does a footnote, where Bogoras prints a
             # document line for line (1-048).
             paras = [re.sub(r"[ \t]*\n[ \t]*", " ", p) for p in paras]
-        english = wrap(tag, "en", ' lang="en"', self._english(paras[0])) + "".join(
-            f'<p class="en" lang="en">{self._english(p)}</p>' for p in paras[1:])
+        forms = self._chukchi_forms(el) if self.counterparts else []
+        english = wrap(tag, "en", ' lang="en"', self._english(paras[0], forms)) + "".join(
+            f'<p class="en" lang="en">{self._english(p, forms)}</p>' for p in paras[1:])
         return (f'<{outer} class="tr">' + english
                 + wrap(tag, "src", lang, html) + f"</{outer}>")
 
-    def _english(self, en: str) -> str:
-        """The English, escaped, with each raised note marker linked to its note,
-        as the source's own markers are (`el_ref`)."""
+    def _chukchi_forms(self, el) -> list[str]:
+        """The Chukchi forms of block `el` as its English carries them (the stem
+        before `’`, which the translation gate holds the English to), longest
+        first. A nested note is a unit of its own and is left to it."""
         out = []
-        for ch in escape(en).replace("\n", "<br>"):
+        for f in el.iter(f"{{{TEI_NS}}}foreign"):
+            if f.get(XML_LANG) != "ckt":
+                continue
+            a, nested = f.getparent(), False
+            while a is not None and a is not el:
+                nested = nested or etree.QName(a).localname == "note"
+                a = a.getparent()
+            if nested:
+                continue
+            s = self.stem(unicodedata.normalize("NFD", "".join(f.itertext())).strip())
+            if s:
+                out.append(s)
+        return sorted(dict.fromkeys(out), key=len, reverse=True)
+
+    def _counterpart(self, form: str) -> str:
+        """What is set after `form`'s first occurrence on the page: its spelling in
+        the other text, marked by what it is. Empty where there is none to show."""
+        if form in self.cp_shown:
+            return ""
+        self.cp_shown.add(form)
+        r = self.counterparts(form)
+        if not r:
+            return ""
+        sp, n = escape(r["spelling"]), r.get("pages", 0)
+        pages = f"{n} page{'' if n == 1 else 's'}"
+        if r["status"] == "exact":
+            label, title = sp, (f"The Chukchee prints this word as {r['spelling']} "
+                                f"({pages}). Matched by rule, not yet confirmed.")
+        elif r["status"] == "near":
+            label, title = f"cf. {sp}", (
+                f"Uncertain: the nearest form The Chukchee prints is "
+                f"{r['spelling']} ({pages}), and the two differ, or one is only part "
+                "of the other. Matched by rule, not confirmed.")
+        else:
+            hedged = (f" Read more than one way: {', '.join(r['hedged'])}; the first "
+                      "reading was taken." if r.get("hedged") else "")
+            label, title = f"*{sp}", (
+                f"Imputed: {r['spelling']} is this form spelled in The Chukchee's "
+                f"notation by rule. The Chukchee does not print it, and Bogoras never "
+                f"wrote it so.{hedged}")
+        inner = (f'<a href="{escape(r["href"])}">{label}</a>' if r.get("href") else label)
+        return (f' <span class="cp cp-{r["status"]}" lang="ckt-Latn" '
+                f'title="{escape(title)}">⟨{inner}⟩</span>')
+
+    def _english(self, en: str, forms: list[str] = ()) -> str:
+        """The English, escaped, with each raised note marker linked to its note,
+        as the source's own markers are (`el_ref`), and each Chukchi form followed
+        by its counterpart (`_counterpart`) where the page sets one."""
+        text = escape(en)
+        if forms:
+            # A form is a whole token: not inside a longer word, and an English
+            # possessive after it stays on it ("Ку́ркыl’s ⟨Kuˊrkɪl⟩").
+            alt = "|".join(re.escape(escape(f)) for f in forms)
+            pat = re.compile(rf"(?<![\w\u0300-\u036f])({alt})(?![\w\u0300-\u036f])((?:’|')s\b)?")
+            text = pat.sub(lambda m: m.group(0) + self._counterpart(
+                html_unescape(m.group(1))), text)
+        out = []
+        for ch in text.replace("\n", "<br>"):
             n = NOTE_DIGITS.get(ch)
             out.append(f'<a class="noteref" href="#note-{n}" data-note="{n}" '
                        f'role="doc-noteref">{ch}</a>' if n else ch)
@@ -1593,7 +1658,8 @@ def render(path: Path, titles: dict[str, dict] | None = None,
            base: str = BASE, flags: bool = True,
            translations: dict[str, str] | None = None,
            text_root: Path | None = None,
-           known: set[str] | None = None) -> dict:
+           known: set[str] | None = None,
+           counterparts=None) -> dict:
     """One committed page → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
@@ -1635,6 +1701,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r.flags = flags
     r.translations = translations
     r.translated_n = 0
+    r.counterparts = counterparts
     r.known = known
     if text_root is not None:
         from .marks import stem

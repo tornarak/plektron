@@ -13,7 +13,7 @@ the measurement that made that the only safe choice.
 """
 from __future__ import annotations
 
-from functools import lru_cache
+from functools import cache, lru_cache
 from html import escape
 from pathlib import Path
 
@@ -813,7 +813,40 @@ def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
             flags: bool) -> dict:
     return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                            _translations(Path(root), Path(path)), Path(root),
-                           _known(Path(root)))
+                           _known(Path(root)), _counterparts(Path(root)))
+
+
+def _counterparts(root: Path):
+    """`form -> reading` for a text whose English sets each Chukchi form's
+    counterpart (`counterpart.reading`), or None for one that has no table."""
+    from .. import counterpart
+    if counterpart.table(root) is None or not (root / "edition" / "translations").is_dir():
+        return None
+    return _counterparts_once(str(root), counterpart.table(root).path.stat().st_mtime_ns)
+
+
+@lru_cache(maxsize=4)
+def _counterparts_once(root: str, _table: int):
+    """**The other text's index once per process**, as `_known_once` and for its
+    reason: keying every render on *The Chukchee*'s `gt/ocr/` cost 0.06 s a page
+    (2026-12-23). The price: a running server sets a counterpart from that text as
+    it stood at start, until a restart. The table itself is in the page's key, and
+    a site build is a fresh process, so it is exact."""
+    from .. import addresses, counterpart, layout
+    r = Path(root)
+    t = counterpart.table(r)
+    oidx = counterpart.other_index(r, t)
+    other = t.other_root(r)
+    cards = _known(other)
+    base = layout.site_base(other)
+
+    @cache
+    def reading(form: str) -> dict | None:
+        out = counterpart.reading(form, r, t, oidx)
+        if out and out["status"] != "imputed" and out["spelling"] in cards:
+            out = {**out, "href": f"{base}/{addresses.lexicon(out['spelling'])}"}
+        return out
+    return reading
 
 
 def _known(root: Path) -> frozenset[str]:
@@ -861,11 +894,12 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
     bytes where a text keeps one: an English unit added or removed changes the
     page as surely as an edited heading.
     """
-    from .. import translation
+    from .. import counterpart, translation
     from ..refs import ref_in
 
     key = stamp([Path(root) / "edition" / "toc.json",
-                 translation.path_for(Path(root), ref_in(Path(path).stem))])
+                 translation.path_for(Path(root), ref_in(Path(path).stem)),
+                 Path(root) / counterpart.CONFIG])
     page = file_digest(Path(path))
     if page is None:
         # A missing file is not cached at all — absence is the ordinary state of a
@@ -873,7 +907,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
         # `cache.by_file`'s rule, kept because this is no longer using it.
         return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                                _translations(Path(root), Path(path)), Path(root),
-                               _known(Path(root)))
+                               _known(Path(root)), _counterparts(Path(root)))
     return _render(str(path), page, key, str(root), base, flags)
 
 

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import re
 import unicodedata
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
@@ -253,6 +254,80 @@ def match(form: str, root: Path, t: Table | None = None,
                              f"{first.get('text', '')}".strip()})
     rows.sort(key=lambda r: -r["pages"])
     return {"form": form, "status": status, "matches": rows[:5], "glosses": glosses}
+
+
+# ---------------------------------------------------------------------------
+# What a reader of the edition is shown beside a form (the editor, 2026-12-23):
+# its counterpart where the other text prints one, and where it prints none, a
+# spelling imputed by the table and marked as such. Neither is a glyph of either
+# page, and neither is stored: both are worked out from the table and the other
+# text's ratified index, `#mz`.
+
+#: Cyrillic, and the combining marks: what a spelling in the other notation may
+#: not still hold once the table is applied.
+_UNMAPPED = re.compile(r"[\u0400-\u052f]")
+
+
+def impute(form: str, t: Table) -> dict:
+    """`{spelling, hedged, complete}`: `form` spelled in the other notation by the
+    table, each sequence by its first spelling.
+
+    **Nothing here is evidence.** Bogoras never printed this spelling; it is what
+    the table makes of a form the other text does not attest. `hedged` lists the
+    sequences the table gives more than one spelling for (э is *e* or *ê*), whose
+    first was taken. `complete` is False the moment a Cyrillic letter or a mark
+    falls through the table, and then the spelling is not to be shown: one that
+    passed an unmapped glyph along would look like one that handled it
+    (`harness/ipa.py`'s rule, for the same reason)."""
+    stem = _nfd(form).split("’")[0]
+    low = stem.casefold()
+    keys = sorted(t.pairs, key=len, reverse=True)
+    out, hedged, fell = [], [], []
+    i = 0
+    while i < len(low):
+        k = next((k for k in keys if low.startswith(k, i)), None)
+        if k:
+            out.append(t.pairs[k][0])
+            if len(set(t.pairs[k])) > 1:
+                hedged.append(k)
+            i += len(k)
+            continue
+        ch = low[i]
+        if _UNMAPPED.match(ch) or unicodedata.category(ch) == "Mn":
+            fell.append(ch)
+        out.append(ch)
+        i += 1
+    s = _nfd("".join(out))
+    if stem[:1] != low[:1] and s:
+        s = s[:1].upper() + s[1:]
+    return {"spelling": s, "hedged": list(dict.fromkeys(hedged)), "complete": not fell}
+
+
+def reading(form: str, root: Path, t: Table, oidx: dict) -> dict | None:
+    """What the edition shows beside `form`: `{status, spelling, pages, others,
+    hedged}`, or None where there is nothing honest to show.
+
+    - `exact`: the other text prints this word, spelled as the table derives it.
+      `spelling` is its form there (the one on most pages); the link is the
+      rule's, not the editor's.
+    - `near`: the nearest form it prints, which differs: **uncertain**.
+    - `imputed`: it prints none, and `spelling` is the table's (`impute`).
+      None where that spelling is incomplete."""
+    m = match(form, root, t, oidx)
+    if m["matches"]:
+        # A name is a name there too: `Кэ́lє` is *Keˊlᴇ*, though *keˊlᴇ* is on more
+        # pages. The case of the printed initial picks among the matches, and only
+        # among them; the order within each case is still by pages.
+        cap = _nfd(form)[:1].isupper()
+        ms = m["matches"]
+        top = next((x for x in ms if x["form"][:1].isupper() == cap), ms[0])
+        return {"status": m["status"], "spelling": top["form"], "pages": top["pages"],
+                "others": [x["form"] for x in ms if x is not top], "hedged": []}
+    imp = impute(form, t)
+    if not imp["complete"] or not imp["spelling"]:
+        return None
+    return {"status": "imputed", "spelling": imp["spelling"], "pages": 0,
+            "others": [], "hedged": imp["hedged"]}
 
 
 # ---------------------------------------------------------------------------
