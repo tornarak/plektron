@@ -1,6 +1,6 @@
 {"ref": "1-024",
  "resp": "#llm",
- "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-01"},
+ "producer": {"agent": "translator", "model": "claude-opus-5-5", "date": "2026-12-23"},
  "units": [
   {"src": "63abb5e396ee1868", "kind": "p",
    "en": "rials one text has been printed, with the corresponding grammatical analysis and explanations giving some idea of the structure of the language¹). The present volume contains all the folklore records, with texts and without texts, with the notes necessary to explain the substance of the content. Explanations relating to the language I have avoided, since that work is to be published separately.",
@@ -18,6 +18,6 @@
   {"src": "98b73b605fb887a5", "kind": "p",
    "en": "Group II: by the definition of the Chukchi storytellers lы́l-lѵ́мӈыlте “real tales”, comprises stories about the exploits of shamans, about various encounters with Кэ́lє, and also some stories of everyday-life content, where the fantastic element plays a secondary role. Here belong Nos. 2, 3, 11, 13, 18–20, 25–32, Nos. 63–120 and Nos. 153–168. The Chukchi storytellers attach to all these tales less signi-",
    "note": {"class": "doubt", "text": "The unit ends mid-word at the page break («зна-», the start of 'significance'), and the English is cut at the same point."}},
-  {"src": "768800067c47c7a2", "kind": "footnote",
+  {"src": "6cf995abeb98d138", "kind": "footnote",
    "en": "Izvestiia of the Imperial Academy of Sciences, vol. X, No. 3, March 1899, pp. 269–318."}
  ]}

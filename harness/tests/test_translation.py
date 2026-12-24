@@ -204,6 +204,21 @@ def test_a_paragraphed_block_renders_as_paragraphs_behind_one_source(tmp_path):
     assert "<br>" not in block
 
 
+def test_a_printed_line_end_in_prose_english_sets_nothing(tmp_path):
+    """A translator copied the print's line ends into prose (1-227: "died\\nof
+    hunger"): each is a space in the view. A footnote keeps its, since a document
+    can be printed line for line (1-048)."""
+    page = text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = "What a wonder, what\na wonder!\n\nYour heart’s\nlife."
+    units[2]["en"] = "News of the\nAcademy."
+    store(tmp_path, units)
+    doc = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))
+    assert "What a wonder, what a wonder!</p>" in doc["html"]
+    assert "Your heart’s life." in doc["html"]
+    assert "News of the<br>Academy." in doc["notes"][0]["html"]
+
+
 def test_a_paragraph_break_must_end_a_sentence(tmp_path):
     text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))

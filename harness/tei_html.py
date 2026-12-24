@@ -1232,6 +1232,12 @@ class Renderer:
         # the indent the page's witnesses gave the printed block; the rest are
         # ordinary breaks. The source behind the toggle stays the one printed block.
         paras = en.split(translation.PARA) if block else [en]
+        if translation._kind(el) == "p":
+            # **A lone line break in prose is the print's line end, copied**, and
+            # sets nothing: the source's own render as spaces, so the English's do
+            # too. Verse keeps them, and so does a footnote, where Bogoras prints a
+            # document line for line (1-048).
+            paras = [re.sub(r"[ \t]*\n[ \t]*", " ", p) for p in paras]
         english = wrap(tag, "en", ' lang="en"', self._english(paras[0])) + "".join(
             f'<p class="en" lang="en">{self._english(p)}</p>' for p in paras[1:])
         return (f'<{outer} class="tr">' + english
