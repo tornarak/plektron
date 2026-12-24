@@ -21,7 +21,6 @@
   },
   "4": {
    "text": "Дѣвка красивая. Говоритъ Тяпкинецъ: «Ы!» понуривъ голову. Въ душѣ",
-   "native": "Ы",
    "resolved": "Ы: U+042B capital yeru, no mark"
   },
   "5": {
@@ -51,12 +50,10 @@
   },
   "11": {
    "text": "его назадъ въ домъ. Спитъ Тяпкинецъ, обнявъ дѣвку. Толкаетъ его. «Мэй,",
-   "native": "Мэй",
    "resolved": "Мэй: plain, no mark"
   },
   "12": {
    "text": "мэй! Пробудись! Ты завтра съ молодой, сегодня со старой!» Опять обнялъ",
-   "native": "мэй",
    "resolved": "мэй: plain, no mark"
   },
   "13": {
@@ -103,17 +100,14 @@
   },
   "24": {
    "text": "Былъ Нэнэнэкай (малютка) въ Нэтэнѣ¹), жилъ вдвоемъ съ бабушкой",
-   "native": "Нэнэнэкай Нэтэнѣ",
    "resolved": "Нэнэнэкай: plain; Нэтэнѣ: plain, no mark"
   },
   "25": {
    "text": "въ пологу, лежитъ на спинѣ, смотритъ на потолокъ. «Мэй!» — «Вуй!» —",
-   "native": "Мэй Вуй",
    "resolved": "Мэй Вуй: plain, no mark"
   },
   "26": {
    "text": "«Поди въ Нэтэкэнгычвынъ¹), — единственная дочь у отца, — приведи мнѣ",
-   "native": "Нэтэкэнгычвынъ",
    "resolved": "Нэтэкэнгычвынъ: plain, no mark",
    "note": "Scan shows Нэтэкэнгычвынъ plain (н, no acute, no hook); the counterpart in The Chukchee is Neˊte-keˊñičvun, with acute and ñ (ӈ). Not respelled to match; see also l.35 Нэ́тэ-ӄэ́ӈычвын.",
    "class": "doubt"
@@ -126,7 +120,7 @@
   },
   "28": {
    "text": "лютки, два бѣгуна самыхъ быстрыхъ въ Нэтэнѣ. Прибыли въ Нэтэкэнгыч-",
-   "native": "Нэтэнѣ Нэтэкэнгыч-",
+   "native": "Нэтэкэнгыч-",
    "resolved": "Нэтэнѣ: plain; Нэтэкэнгыч-: plain"
   },
   "29": {
@@ -138,7 +132,7 @@
   },
   "30": {
    "text": "Нэтэна! Малютка говоритъ: ‚Поди, посватай мнѣ дѣвку изъ Нэтэкэнгыч-",
-   "native": "Нэтэна Нэтэкэнгыч-",
+   "native": "Нэтэкэнгыч-",
    "resolved": "Нэтэна: plain; Нэтэкэнгыч-: plain",
    "note": "Нэтэна keyed plain: scan shows no acute (ratified Нэ́тэна elsewhere is accented). Also low opening single quote ‚ before Поди and ‘ before », as printed.",
    "class": "doubt"
@@ -153,7 +147,6 @@
   },
   "33": {
    "text": "ремни отъ нарты, побѣжала вскачь, потащила старуху въ Нэтэнъ, скоро-",
-   "native": "Нэтэнъ",
    "resolved": "Нэтэнъ: plain",
    "note": "Both copies partly read парты; sense decides нарты (n/p hairline lost).",
    "class": "draft"

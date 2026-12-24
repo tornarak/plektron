@@ -139,6 +139,7 @@ def run_check(a) -> int:
              "translated": sum(r["translated"] for r in rows),
              "missing": sum(r["missing"] for r in rows),
              "stale": sum(r["stale"] for r in rows),
+             "russian": sum(r["russian"] for r in rows),
              "errors": len(errors)}, name="summary")
     if errors:
         out(a, errors, name="errors")

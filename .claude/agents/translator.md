@@ -80,12 +80,32 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
   case ending on it after `’` (`Ајӈан̀ва́т’омъ`), keep the form up to `’` and render
   the case in English (`with Ајӈан̀ва́т`). An English possessive (`Ку́ркыl’s`) is
   fine.
-- **`’` is the only place a word is ever cut.** A Chukchi word printed in plain
-  Russian spelling, with a Russian ending and no `’` (`Роровальгинѣ`, `таньговъ`),
-  is copied **whole, ending and all**, exactly as printed. Never strip an ending
-  to reach a stem you judge to be there: that writes a form the page does not
-  print, which is the one thing a translation here may never do. If the
-  sentence reads awkwardly with the ending in, add a `doubt` note saying so.
+- **`’` is the only place a form in Bogoras's notation is ever cut.** Never strip
+  an ending from one to reach a stem you judge to be there: that writes a form the
+  page does not print, which is the one thing a translation here may never do.
+- **A word in plain Russian spelling is Russian prose** (the editor,
+  2026-12-23): any Cyrillic word with no mark of the notation, no accent, no
+  `ђ ӈ ӄ l w`, nothing `native` lists. A name built on a Chukchi stem and set in
+  Russian letters with a Russian ending (`Айванъ`, `Кукульпына`, `таньговъ`,
+  `таньгинскій`, `Тяпкинецъ`) is a Russian word, and never copied into the English
+  in Cyrillic:
+  - an ordinary word is translated;
+  - a name, or a borrowed term, is **romanized by the table below**, and its
+    Russian ending becomes English grammar: `Айвана` → "Aivan's" or "of Aivan",
+    `таньговъ` → "of the Tangi", `таньгинскій` → "Tangi" (as an adjective). A
+    well-known Russian name takes its usual English form where the old spelling
+    hides a sound (`Семенъ` → Semyon, the print setting no `ё`);
+  - **a word Bogoras discusses as a word** (a footnote naming the local term
+    `зимушка`) stays as printed, as a form in the notation would;
+  - **add no gloss.** What a name refers to is what the Materials say; a
+    romanized name is still only a name.
+
+  The table, one letter at a time: а *a*, б *b*, в *v*, г *g*, д *d*, е *e*
+  (*ye* at the start of a word and after a vowel, `ъ` or `ь`), ё *yo*, ж *zh*,
+  з *z*, и і й *i*, к *k*, л *l*, м *m*, н *n*, о *o*, п *p*, р *r*, с *s*,
+  т *t*, у *u*, ф ѳ *f*, х *kh*, ц *ts*, ч *ch*, ш *sh*, щ *shch*, ы *y*, э *e*,
+  ю *yu*, я *ya*, ѣ as е, ѵ *i*, and `ъ` and `ь` dropped: `Кукульпынъ` →
+  Kukulpyn, `Тяпкинецъ` → Tyapkinets, `таньги` → tangi.
 - **Add no gloss the Russian does not give.** Where Bogoras glosses a form himself
   («настоящія сказки», real tales), translate his gloss like any other text.
   Where he does not, the form stands alone, unexplained. **Never use what you know
@@ -112,9 +132,9 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
 - **A fragment stays a fragment.** A unit the page break cuts mid-sentence is
   translated as far as it goes, ending (or starting) where the Russian does. Use
   the context rows to understand it, and never complete it from them.
-- **Names of Russian people and places** are romanized plainly (Колыма → Kolyma,
-  Анадырь → Anadyr). Ethnonyms take their usual English form (чукчи → Chukchi,
-  ламуты → Lamut). A Russian word Bogoras uses as a local term (чумъ, нарта,
+- **Names of Russian people and places** are romanized by the table above
+  (Колыма → Kolyma, Анадырь → Anadyr). Ethnonyms take their usual English form
+  (чукчи → Chukchi, ламуты → Lamut). A Russian word Bogoras uses as a local term (чумъ, нарта,
   важенка) is translated (skin tent, sledge, female reindeer), not transliterated.
 
 ## Paragraphing English already made

@@ -296,10 +296,13 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
     `before` is the page's English as it stood at `rev` (`at_revision`), for a
     pass that may only paragraph: then every unit must be one `before` holds, with
     the same words, and every unit `before` holds must still be there."""
+    from .detectors import bears_inventory
+    from .keying import rules as keying_rules
     from .marks import stem
 
+    rules = keying_rules(root)
     row = {"ref": ref, "errors": [], "units": 0, "translated": 0,
-           "missing": 0, "stale": 0}
+           "missing": 0, "stale": 0, "russian": 0}
     want = units(root, ref)
     row["units"] = len(want)
     p = path_for(root, ref)
@@ -360,6 +363,12 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
         for tok in _TOKEN.findall(en):
             # An English possessive, either apostrophe, is not part of the word.
             word = re.split("[’']", tok)[0]
+            # **Counted, never failed: a word in plain Russian spelling** left in
+            # the English (`Айванъ`), which the contract romanizes or translates
+            # (the editor, 2026-12-23). Not an error, because a word Bogoras
+            # discusses as a word (`зимушка`) rightly stays as printed.
+            if _CYRILLIC.search(word) and not bears_inventory(word, rules):
+                row["russian"] += 1
             if _CYRILLIC.search(word) and word not in printed and tok not in printed:
                 row["errors"].append(
                     f"unit {src}: {word!r} is in the English but not printed in "
