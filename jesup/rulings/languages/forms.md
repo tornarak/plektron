@@ -2966,14 +2966,14 @@ is not foreign at all. `status` is
 | рат̀һема́wӈын | ckt | proposed | footnote "Еlо́! рат̀һема́wӈын ђѵ́м!" giving the original of the Chukchi tale's "я вѣдь невзначай²)!" |
 | ђѵ́м | ckt | proposed | footnote "Еlо́! рат̀һема́wӈын ђѵ́м!" giving the original of the Chukchi tale's "я вѣдь невзначай²)!" |
 | Ђэту́мђӓ | ckt | proposed | title "Ђэту́мђӓ ӈі́рӓӄ. Два товарища." of a Chukchi text |
-| Вэ́ӄӓн | ckt | proposed | "Вэ́ӄӓн — вахня, рыбка еще мельче" in a Chukchi tale; gloss: “вахня, рыбка еще мельче, съ бѣлой чешуей” |
+| Вэ́ӄӓн | ckt kpy | proposed | "Вэ́ӄӓн — вахня, рыбка еще мельче" in a Chukchi tale; gloss: “вахня, рыбка еще мельче, съ бѣлой чешуей”; as The Chukchee rules the same fish, veˊqän: "Chukchee and Koryak, veˊqän" |
 | А́чеӄ-ӈа́ўс̧ӄат | ckt | proposed | "А́чеӄ-ӈа́ўс̧ӄат — утку-женщину; утка — а́чеӄ" in the commentary to a Chukchi tale; gloss: “утку-женщину” |
 | Ђајмыча́wке̂ | ckt | proposed | footnote "Ђајмыча́wке̂, нымытва́ӈӈо́е̂." to the Chukchi tale "Эту жену домой привезъ. Сталъ жить богато" |
 | нымытва́ӈӈо́е̂ | ckt | proposed | footnote "Ђајмыча́wке̂, нымытва́ӈӈо́е̂." to the Chukchi tale "Эту жену домой привезъ. Сталъ жить богато" |
 | Ӄӓнпу́ђыткы | ckt | proposed | footnote "Ӄӓнпу́ђыткы! Ставка кладется у тальничной вѣтки" to the Chukchi tale |
 | Ајва́нат | ckt | proposed | footnote to a Chukchi tale, unmarked: "Ајва́нат — приморское племя эскимосскаго происхожденія."; gloss: “приморское племя эскимосскаго происхожденія” |
-| Пічву́чін’а | ckt | proposed | name in a Chukchi tale: "Если такъ, приведите Пічву́чін’а" |
-| Пічву́чін | ckt | proposed | "Пічву́чін" in the tale; footnote: "называется также Пічву́чін" |
+| Пічву́чін’а | ckt kpy | proposed | name in a Chukchi tale: "Если такъ, приведите Пічву́чін’а"; the stem Пічву́чін, as The Chukchee rules Pičvuˊčin |
+| Пічву́чін | ckt kpy | proposed | "Пічву́чін" in the tale; footnote: "называется также Пічву́чін"; as The Chukchee rules Pičvuˊčin, which it says "is known to the Koryak under" the same name |
 | Кэў | ckt | proposed | shaman's call in the Chukchi tale: "Старичекъ морской шаманъ запѣлъ: «Кэў," |
 | кэў | ckt | proposed | the shaman's song: "кэў, кэў, кэў!» зоветъ, зоветъ, зоветъ" |
 | Кэрђынэку | ckt | proposed | sung by the shaman in the Chukchi tale: "«Свѣтъ [Кэрђынэку]⁴) явись!»"; the footnote says the ending marks the name as a таньгинскій spirit's: "желаютъ приписать ихъ таньгамъ" |
@@ -3080,7 +3080,7 @@ is not foreign at all. `status` is
 | Ора́wеðа | ckt | proposed | "чукчи / называютъ себя просто людьми" |
 | пера́ркын | ckt | proposed | "Въ противоположеніи съ другими племенами, чукчи / называютъ себя просто людьми" |
 | Э́урђын | ckt | proposed | "молодой парень, выстрѣлилъ изъ лука стрѣлой изъ китоваго уса" |
-| Э́тэl | ckt | proposed | "заговорили люди Э́тэl¹), / убиваемые съ обѣихъ сторонъ (коряками и чукчами)" |
+| Э́тэl | ckt xcv | proposed | "заговорили люди Э́тэl¹), / убиваемые съ обѣихъ сторонъ (коряками и чукчами)"; as The Chukchee rules eˊtel, the Chuvantzy's self-name; the Materials' own lowercase э́тэl is ckt xcv |
 | Јӓӄа̄́к | ckt | proposed | "Записано отъ чукчи Јӓӄа̄́к на урочищѣ" |
 | Пэ́эк | ckt | proposed | "за / мысомъ Пэ́эк поставили подъ утесомъ"; place in the Chukchi tale |
 | Нэ́тэна | ckt | proposed | "устроили гонку судовъ жители Нэ́тэна"; place name, Russian ’а ending |
@@ -3105,7 +3105,7 @@ is not foreign at all. `status` is
 | Эрмэ́чын | ckt | proposed | "говоритъ Эрмэ́чын, «развѣ онъ натянетъ, негодяй, не пустословь!»" |
 | чі́кіl | ckt | proposed | "величиною стрѣла съ оленью палицу (чі́кіl)" |
 | рымајӈа́wђо | ckt | proposed | "Та́lо, таньгинскій воспитанникъ."; word of the tale's Chukchi title line |
-| Ча́wчуwат | ckt | proposed | "Убѣгали Ча́wчуwат¹), преслѣдуемыя таньгами"; footnote "Оленные чукчи" |
+| Ча́wчуwат | ckt ypk | proposed | "Убѣгали Ча́wчуwат¹), преслѣдуемыя таньгами"; footnote "Оленные чукчи"; as The Chukchee rules Čawčuwaˊt, the "Reindeer tribe" the Asiatic Eskimo also call themselves |
 | ма́ку | ru | proposed | "на мѣстномъ русскомъ нарѣчіи мака"; accusative of the local Russian word |
 | Мэ́й | ckt | proposed | "Пошелъ, смотритъ. «Мэ́й, мальчикъ!"; address in Chukchi tales, the fables told "отъ чукчанки" |
 | Ма́кє | ckt | proposed | "на мѣстномъ русскомъ нарѣчіи мака — мѣховой клапанъ"; the headword is the native word, мака the Russian |
