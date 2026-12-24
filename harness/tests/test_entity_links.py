@@ -228,6 +228,26 @@ def test_a_ruled_disambiguation_needs_every_claimant_ratified(tmp_path):
                                    'resp="#mz">Markova</rs></p>'))
 
 
+def test_a_word_card_link_rests_on_the_claims_of_the_spelling_printed(tmp_path):
+    """Two spellings ruled one word (`rulings/words.md`) share a card whose other
+    spelling's claimant is unaudited: the link to the card still derives where the
+    printed spelling's own claimants are ratified, as the generator links it."""
+    _two_markovas(tmp_path)
+    entry(tmp_path, "river:markovka", status="proposed",
+          aliases=[("Markovka", False)])
+    entry(tmp_path, "land:markovka", aliases=[("Markovka", False)])
+    words = tmp_path / "rulings" / "words.md"
+    words.parent.mkdir(parents=True)
+    words.write_text("| card | form | by | note |\n|---|---|---|---|\n"
+                     "| markova | Markova | ed | |\n| markova | Markovka | ed | |\n",
+                     encoding="utf-8")
+    assert not gate(tmp_path, body='<p><rs ref="disambig:markova" '
+                                   'resp="#mz">Markova</rs></p>')
+    assert any("not every claimant of 'Markovka'" in e for e in
+               gate(tmp_path, body='<p><rs ref="disambig:markova" '
+                                   'resp="#mz">Markovka</rs></p>'))
+
+
 def test_a_ruled_disambiguation_is_once_a_page(tmp_path):
     _two_markovas(tmp_path)
     body = ('<p><rs ref="disambig:markova" resp="#mz">Markova</rs> and '

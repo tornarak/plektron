@@ -44,7 +44,10 @@ from .cache import MAXSIZE, file_digest, listing, stamp
 
 @listing
 def _entity_files(root: Path) -> list[Path]:
-    return sorted(shared(root, entities.ENTDIR).glob("*/*.md"))
+    # The word rulings decide which card a contested form's claims share, so
+    # they are an input to the store as loaded (`entities.load` stamps them).
+    from ..rulings import words_path
+    return sorted(shared(root, entities.ENTDIR).glob("*/*.md")) + [words_path(root)]
 
 
 @listing
@@ -825,13 +828,6 @@ def _counterparts(root: Path):
     return _counterparts_once(str(root), counterpart.table(root).path.stat().st_mtime_ns,
                               stamp(_lexicon_files(root)))
 
-
-def _lexicon_files(root: Path) -> list[Path]:
-    """The lexicon's entries, whose `counterpart:` the English sets: the editor's
-    links, in every key that depends on them, so a link shows as it is written."""
-    from ..lexicon import lex_dir
-    d = lex_dir(Path(root))
-    return sorted(d.glob("*.md")) if d.is_dir() else []
 
 
 @lru_cache(maxsize=4)

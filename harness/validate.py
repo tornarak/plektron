@@ -1143,7 +1143,7 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
             continue
         refs += 1
         if ref.startswith(f"{DISAMBIG}:"):
-            ruled += _disambig_ref(el, local, ref, span, dis, spent, r)
+            ruled += _disambig_ref(el, local, ref, span, dis, idx, spent, r)
             continue
         rec = store.get(ref)
         if rec is None:
@@ -1265,7 +1265,7 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                            f"{' and '.join(sorted(c['id'] for c in claims))}, so "
                            f"it is ambiguous and no rule may resolve it to one "
                            f"of them — the rule's link is now "
-                           f"{disambig_id(form)}")
+                           f"{disambig_id(form, claims)}")
                 elif not claims[0]["auto"]:
                     why = f"{form!r} is `auto: no` — it needs a reader, not a rule"
                 elif claims[0]["scope"] == "first" and form in spent:
@@ -1289,7 +1289,7 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
     return store, names, untyped, refs, ruled
 
 
-def _disambig_ref(el, local: str, ref: str, span: str, dis: dict,
+def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
                   spent: dict[str, str], r: Report) -> int:
     """Check one `disambig:` reference; 1 if it is a rule's (`#mz`), else 0.
 
@@ -1330,9 +1330,17 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict,
         why = (f"{form!r} is not one of the contested spellings "
                f"({', '.join(held['forms'])}) — the text was edited after the "
                f"link was made")
-    elif not held["ratified"]:
-        why = (f"not every claimant of {held['forms'][0]!r} is ratified "
-               f"({', '.join(held['ids'])}), and a rule may only apply audited "
+    elif not all(c["status"] == "ratified" for f in held["forms"]
+                 if f.casefold() == form.casefold() for c in idx.get(f, [])):
+        # **The claims of the spelling the page prints**, as the generator reads
+        # them (`entities.match`), not every claimant the card lists: a card
+        # declared one word (`rulings/words.md`) joins forms whose claimants
+        # differ, and the Americans' claim on *taˊn˙ñɪt* is no claim on the
+        # Materials' «таньги».
+        claimants = sorted({c["id"] for f in held["forms"]
+                            if f.casefold() == form.casefold() for c in idx.get(f, [])})
+        why = (f"not every claimant of {form!r} is ratified "
+               f"({', '.join(claimants)}), and a rule may only apply audited "
                f"entries")
     elif ref in spent:
         why = (f"this page already links {ref}; a disambiguation is linked "

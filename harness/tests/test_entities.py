@@ -83,7 +83,7 @@ def test_a_record_parses(tmp_path):
     rec = E.load(tmp_path)["place:markova"]
     assert rec["class"] == "place" and rec["status"] == "ratified"
     assert rec["aliases"] == [
-        {"form": "Markova", "lang": "", "auto": True, "scope": "all",
+        {"form": "Markova", "lang": "", "auto": True, "scope": "all", "word": "",
          "note": ""}]
 
 
@@ -1003,6 +1003,52 @@ def test_a_reported_run_writes_nothing(tmp_path):
     before = p.read_text(encoding="utf-8")
     _sigla(tmp_path, commit=False)
     assert p.read_text(encoding="utf-8") == before
+
+
+def _claims(*ids, word=""):
+    return [{"id": i, "status": "ratified", "word": word} for i in ids]
+
+
+def test_two_spellings_on_one_address_clash_until_declared_one_word():
+    """`Aiˊwanat` and `Aiwaˊnat` (the stress set two ways) share an address: one
+    card under it is a choice nobody made, so it is a clash. Declared one word
+    (`rulings/words.md`), the card is the word's and the choice is the editor's."""
+    def nfd(s):
+        return unicodedata.normalize("NFD", s)
+    idx = {nfd("Aiˊwanat"): _claims("people:a", "people:b"),
+           nfd("Aiwaˊnat"): _claims("people:a", "people:b")}
+    (card,) = E.disambiguations(idx).values()
+    assert card["id"] == "disambig:aiwanat" and card["clash"]
+    idx = {f: _claims("people:a", "people:b", word="aiwan") for f in idx}
+    (card,) = E.disambiguations(idx).values()
+    assert card["id"] == "disambig:aiwan" and not card["clash"]
+
+
+def test_one_word_in_two_notations_is_one_card_listing_every_claimant():
+    """`taˊn˙ñɪt` and the Materials' `таньги` are one word (the editor,
+    2026-12-23): one card, its members every claimant of either form, and the
+    link a hit gets is that card's."""
+    tannit = unicodedata.normalize("NFD", "taˊn˙ñɪt")
+    idx = {tannit: _claims("people:koryak", "people:americans", word="tannit"),
+           "таньги": _claims("people:koryak", "people:chuvans", word="tannit")}
+    (card,) = E.disambiguations(idx).values()
+    assert card["id"] == "disambig:tannit" and not card["clash"]
+    assert card["ids"] == ["people:americans", "people:chuvans", "people:koryak"]
+    assert E.disambig_id("таньги", idx["таньги"]) == "disambig:tannit"
+    assert E.disambig_id("Eskimo", _claims("people:a", "people:b")) == "disambig:eskimo"
+
+
+def test_a_word_ruling_must_reach_an_alias(tmp_path):
+    entry(tmp_path, "people:koryak", canonical="Koryak")
+    p = tmp_path / "rulings" / "words.md"
+    p.parent.mkdir(parents=True)
+    p.write_text("| card | form | by | note |\n|---|---|---|---|\n"
+                 "| tannit | таньги | ed | |\n", encoding="utf-8")
+    errors = E.check(tmp_path)["errors"]
+    assert any("reaches nothing" in e for e in errors), errors
+    p.write_text("| card | form | by | note |\n|---|---|---|---|\n"
+                 "| Tannit | таньги | ed | |\n", encoding="utf-8")
+    assert any("a slug" in e for e in E.check(tmp_path)["errors"])
 
 
 def test_a_disambiguation_is_never_a_file(tmp_path):

@@ -372,6 +372,56 @@ def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence
     return out
 
 
+# ---------------------------------------------------------------------------
+# Words: forms that are one word, for the disambiguation card they share.
+
+WORDS = "words.md"
+_WORDS_HEADER = "| card | form | by | note |"
+_CARD = re.compile(r"[a-z0-9][a-z0-9-]*")
+
+
+@dataclass(frozen=True)
+class Word:
+    card: str
+    by: str
+    note: str
+
+
+def words_path(root: Path = Path(".")) -> Path:
+    """The workspace's, as the entity store is: a card is the store's, not a text's."""
+    return shared(root, f"{DIR}/{WORDS}")
+
+
+def words(root: Path = Path(".")) -> dict[str, Word]:
+    """`{form: Word}` from the workspace's `rulings/words.md` — `| card | form | by
+    | note |`, one row per form.
+
+    **A ruling that several forms are one word**: a plural (`Aiˊwan`, `Aiwaˊnat`),
+    the stress set two ways (`Aiwaˊnat`, `Aiˊwanat`), the cases of a Russian noun
+    (`таньги`, `таньговъ`), or one word in two notations (`taˊn˙ñɪt`, `таньги`, the
+    editor, 2026-12-23). Contested, they share one disambiguation card,
+    `disambig:CARD`, which lists every claimant of any of them
+    (`entities.disambiguations`). The card's members are still derived from the
+    alias tables; what this decides is only which forms are one question."""
+    path = words_path(root)
+    out: dict[str, Word] = {}
+    for no, (card, form, by, note) in _rows(path, 4):
+        where = f"{path.name}:{no}"
+        if not (card and form):
+            raise Malformed(f"{where}: card and form are required")
+        if not _CARD.fullmatch(card):
+            raise Malformed(f"{where}: card {card!r} — a slug, lower case, "
+                            "letters, digits and hyphens (`disambig:CARD`)")
+        if not _BY.fullmatch(by):
+            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
+        form = occurrence_form(form)
+        if form in out:
+            raise Malformed(f"{where}: {form!r} is declared twice, a form is one "
+                            "word's")
+        out[form] = Word(card, by, " ".join(note.split()))
+    return out
+
+
 BLOCKS = "blocks.md"
 #: What a `MainZone-Other` band may be ruled. The store's catch-all declines to
 #: tell a heading from a table from verse; these are the shapes a rule can then

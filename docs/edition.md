@@ -590,6 +590,20 @@ by the river alone, while the book uses it for a district, a bay, an estuary, a 
 and (as *Anadyrsk*) a fortress — so a contested form is curated against its
 concordance, not its alias note (`/curate-entities`).
 
+**Forms that are one word share one card, by ruling** (the editor, 2026-12-23).
+A card is keyed by the form's address, so a plural, a stress set elsewhere, the
+cases of a Russian noun and one word in two notations each had a card of their
+own: *Aiˊwan* and *Aiwaˊnat*, *taˊn˙ñɪt* and *taˊn˙ñɪtan*, and seven for the
+Materials' «таньги». The workspace's `rulings/words.md` says which forms are one
+word, one row a form: `| card | form | by | note |`. A declared form's card is
+`disambig:CARD`, and it lists every claimant of any of the word's forms, so
+`disambig:tannit` lists the Koryak, the Russians and the Americans *The
+Chukchee* names and the Chuvantsy the Materials add. The members are still
+derived from the alias tables; the ruling decides only which forms are one
+question. It is also what accepts a clash: two spellings on one address with
+different claimants stay an error until declared one word. `entity check`
+refuses a row no alias claims.
+
 **A citation still comes first.** `Boas, p. 569` resolves to the work
 (`citations.py`) and does not spend the card's link; the bare `Boas` after it gets
 the card. **`relink` does not write disambiguations**: it has no citation rule, so

@@ -313,8 +313,10 @@ ENTITY_FIELDS = PARSE_FIELDS + LOAD_FIELDS
 
 #: One row of an entity's alias table. Its own closed set, because the rows are
 #: emitted as a TOON table by `entity show` and carry the same raggedness hazard
-#: one level down: `lang` is `""` where unstated, never absent.
-ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note")
+#: one level down: `lang` is `""` where unstated, never absent. `word` is the
+#: card the editor ruled the form one word under (`rulings/words.md`): `""` from
+#: `parse`, which cannot see the rulings, and filled by `load`.
+ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note", "word")
 
 
 class AliasRow(TypedDict):
@@ -326,6 +328,7 @@ class AliasRow(TypedDict):
     auto: bool
     scope: str
     note: str
+    word: str
 
 
 class ParsedEntity(TypedDict):
@@ -715,7 +718,8 @@ def parse(text: str, where: str = "") -> dict:
                 f"safe out of context, so there is no default for it")
         aliases.append({"form": form, "lang": lang, "auto": auto != "no",
                         "scope": AUTO_VALUES[auto],
-                        "note": cells[3] if len(cells) > 3 else ""})
+                        "note": cells[3] if len(cells) > 3 else "",
+                        "word": ""})
 
     # **One location field, repeatable, and the field is the union of its
     # members.** It held exactly one point until it absorbed `area:`, and the
@@ -820,6 +824,15 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
         rec["stem"] = p.stem
         rec["path"] = str(p)
         out[rec["id"]] = rec
+    # **Which word each form is, where the editor has said** (`rulings.words`):
+    # carried on the alias, so every claim knows the card it shares without a
+    # second store threaded through every caller of `alias_index`.
+    from .rulings import words
+    declared = words(root)
+    for rec in out.values():
+        for t in rec["aliases"]:
+            w = declared.get(t["form"])
+            t["word"] = w.card if w else ""
     return out
 
 
@@ -1010,7 +1023,8 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
         for t in rec["aliases"]:
             idx.setdefault(t["form"], []).append(
                 {"id": rec["id"], "lang": t["lang"], "auto": t["auto"],
-                 "scope": t["scope"], "status": rec["status"]})
+                 "scope": t["scope"], "status": rec["status"],
+                 "word": t.get("word", "")})
     return idx
 
 
@@ -1070,15 +1084,20 @@ def auto_forms(idx: dict[str, list[dict]]) -> dict[str, str]:
     return out
 
 
-def disambig_id(form: str) -> str:
+def disambig_id(form: str, claims: list[dict] = ()) -> str:
     """The disambiguation a contested form resolves to: `Eskimo` → `disambig:eskimo`.
 
     **Keyed on the form's address, so every case of it is one identity.** `Raven`
     and `raven` meet on the case ladder at the `Raven` a sentence opens with, and
     are one collision there (`check`'s census says so); `chapters.slugify`
     lowercases, so both spell the same slug and land on one card.
+
+    **Unless the editor has said which word it is** (`rulings.words`, carried on
+    each claim as `word`): then the card is the word's, `disambig:tannit` for
+    `taˊn˙ñɪt`, `taˊn˙ñɪtan` and the Russian cases of `таньги` alike.
     """
-    return f"{DISAMBIG}:{slugify(form)}"
+    word = next((c["word"] for c in claims if c.get("word")), "")
+    return f"{DISAMBIG}:{word or slugify(form)}"
 
 
 def disambiguations(idx: dict[str, list[dict]]) -> dict[str, dict]:
@@ -1103,26 +1122,30 @@ def disambiguations(idx: dict[str, list[dict]]) -> dict[str, dict]:
     on a claim nobody audited is the store's unread half reaching a page, which
     `auto_forms` refuses for one claimant and this refuses for several.
     """
-    groups: dict[str, tuple[set[str], dict[str, str]]] = {}
+    groups: dict[str, tuple[set[str], dict[str, str], list[dict]]] = {}
     for form, claims in idx.items():
-        forms, ids = groups.setdefault(form.casefold(), (set(), {}))
+        forms, ids, all_claims = groups.setdefault(form.casefold(), (set(), {}, []))
         forms.add(form)
+        all_claims.extend(claims)
         for c in claims:
             ids.setdefault(c["id"], c["status"])
-    by_id: dict[str, tuple[set[str], dict[str, str], int]] = {}
-    for forms, ids in groups.values():
+    by_id: dict[str, tuple[set[str], dict[str, str], int, bool]] = {}
+    for forms, ids, claims in groups.values():
         if len(ids) < 2:
             continue
-        ident = disambig_id(min(forms))
+        ident = disambig_id(min(forms), claims)
+        declared = any(c.get("word") for c in claims)
         # Two contested spellings that differ beyond case but share an address
         # (`Kiˊhi` and `Kihi` would) land on one card. That card is still true of
-        # each; `clash` makes it visible, so `check` can say it is a choice.
-        f0, i0, n = by_id.get(ident, (set(), {}, 0))
-        by_id[ident] = (f0 | forms, i0 | ids, n + 1)
+        # each; `clash` makes it visible, so `check` can say it is a choice. The
+        # choice is made in `rulings/words.md`: forms declared one word share
+        # their card by the editor's say, which is what the slug rule could not.
+        f0, i0, n, d0 = by_id.get(ident, (set(), {}, 0, True))
+        by_id[ident] = (f0 | forms, i0 | ids, n + 1, d0 and declared)
     return {ident: {"id": ident, "forms": sorted(forms), "ids": sorted(ids),
                     "ratified": all(s == "ratified" for s in ids.values()),
-                    "clash": n > 1}
-            for ident, (forms, ids, n) in sorted(by_id.items())}
+                    "clash": n > 1 and not declared}
+            for ident, (forms, ids, n, declared) in sorted(by_id.items())}
 
 
 def _pattern(forms) -> re.Pattern | None:
@@ -1342,7 +1365,7 @@ def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
             # The disambiguation a rule may link a contested hit to — on the
             # same two conditions as any rule link: the spelling is the store's
             # (no unexplained hyphen), and every claim behind it is audited.
-            "disambig": (disambig_id(form) if contested and not hyphenated
+            "disambig": (disambig_id(form, claims) if contested and not hyphenated
                          and all(c["status"] == "ratified" for c in claims)
                          else ""),
         })
@@ -1725,6 +1748,26 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     _cycles(lambda r: [r["part_of"]] if r["part_of"] else [], "part-of")
     _cycles(geo_refs, "geo")
 
+    # **Which forms are one word** (`rulings/words.md`), stamped as `load` stamps
+    # them; a declared form no alias claims is a ruling that reaches nothing, and
+    # says so rather than standing in the table looking like it does.
+    from . import rulings
+    try:
+        declared = rulings.words(root)
+    except rulings.Malformed as e:
+        errors.append(f"{rulings.WORDS}: {e}")
+        declared = {}
+    claimed = set()
+    for rec in store.values():
+        for t in rec["aliases"]:
+            w = declared.get(t["form"])
+            t["word"] = w.card if w else ""
+            claimed.add(t["form"])
+    for form, w in sorted(declared.items()):
+        if form not in claimed:
+            errors.append(f"{rulings.WORDS}: {form!r} (card {w.card}) is no "
+                          "entry's alias, so the ruling reaches nothing")
+
     idx = alias_index(store)
     # **Censused over the case ladder, because that is what `match` will do.**
     # `raven` and `Raven` on two entities are not two forms that happen to look
@@ -1781,7 +1824,8 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
                 f"alias {form!r} is rule-linked for "
                 f"{' and '.join(sorted(autos))}. Two entities cannot both own a "
                 f"form unconditionally — set all but one to `auto: no` (the form "
-                f"links to {disambig_id(form)} either way), or narrow the forms "
+                f"links to {disambig_id(form, [m[1] for m in met.values()])} "
+                f"either way), or narrow the forms "
                 f"until they no longer collide. `once` collides exactly as `yes` "
                 f"does: it narrows how many links a page gets, not which entity "
                 f"the form means."

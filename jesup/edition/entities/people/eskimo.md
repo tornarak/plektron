@@ -1,6 +1,6 @@
 # people:eskimo — Eskimo
 
-- status: ratified chukchi
+- status: ratified chukchi chukchi-materials
 - link: wikidata:Q131242
 - link: wikipedia:Eskimo
 
@@ -9,6 +9,10 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Eskimo | | no | |
+| айваны | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
+| айвановъ | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
+| айванамъ | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
+| айванами | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
 
 ## gloss
 
