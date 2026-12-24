@@ -43,13 +43,16 @@ from pathlib import Path
 from . import addresses, geo
 from .cli._entity import TEMPLATE
 from .entities import (
+    DISAMBIG,
     GEO_CLASSES,
     WIKILINK,
+    cards,
     check,
     kin_children,
     kin_parent,
     load,
     path_for,
+    ratify_card_text,
     ratify_text,
     split_id,
     tree_parent,
@@ -1104,7 +1107,29 @@ def _guarded(root: Path, write, report=None) -> dict:
     return {"ok": True, **(report() if report else {})}
 
 
+def _ratify_card(ident: str, root: Path) -> dict:
+    """A card's account, `proposed` → `ratified`. No page to bring up to date: an
+    account links nothing, so `pages` is empty and `said` tells the button so."""
+    card = cards(root).get(ident)
+    if card is None:
+        return {"error": f"{ident} has no account written, so nothing to ratify"}
+    p = Path(card["path"])
+    before = p.read_text(encoding="utf-8")
+    after = ratify_card_text(before)
+    if after == before:
+        return {"error": "not a proposed account"}
+
+    def write():
+        p.write_text(after, encoding="utf-8")
+        return lambda: p.write_text(before, encoding="utf-8")
+
+    return _guarded(root, write,
+                    report=lambda: {"pages": [], "said": "account ratified"})
+
+
 def _ratify(ent_id: str, root: Path) -> dict:
+    if ent_id.startswith(f"{DISAMBIG}:"):
+        return _ratify_card(ent_id, root)
     try:
         split_id(ent_id)
     except ValueError as e:

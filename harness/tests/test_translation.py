@@ -127,6 +127,21 @@ def test_a_stem_the_page_does_not_print_fails_the_gate(tmp_path):
     assert translation.check(tmp_path, "1-061")["errors"] == []
 
 
+def test_a_plain_russian_word_left_in_the_english_is_named_not_failed(tmp_path):
+    """Counted for the editor to read, and named, since a count alone cannot say
+    whether the word is one Bogoras discusses or one a translator left."""
+    text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = nfd("What a wonder (диво)! Your heart’s life.")
+    store(tmp_path, units)
+    row = translation.check(tmp_path, "1-061")
+    assert row["errors"] == [] and row["russian"] == len(row["russian_words"])
+    assert {"src": units[0]["src"], "word": nfd("диво")} in row["russian_words"]
+    # The commentary's form is on the reader's native list, so it is native
+    # whatever its glyphs say: this tree has no keying tables to mark it.
+    assert FORM not in {w["word"] for w in row["russian_words"]}
+
+
 def test_no_rank_above_llm_may_be_claimed(tmp_path):
     text(tmp_path)
     store(tmp_path, english(translation.units(tmp_path, "1-061")), resp="#ed")

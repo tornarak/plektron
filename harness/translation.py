@@ -332,7 +332,7 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
 
     rules = keying_rules(root)
     row = {"ref": ref, "errors": [], "units": 0, "translated": 0,
-           "missing": 0, "stale": 0, "russian": 0}
+           "missing": 0, "stale": 0, "russian": 0, "russian_words": []}
     want = units(root, ref)
     row["units"] = len(want)
     p = path_for(root, ref)
@@ -390,6 +390,10 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
         # or as the stem a printed `’` marks off (`marks.stem`), and in no other way.
         printed = set(_TOKEN.findall(unicodedata.normalize("NFD", u["text"])))
         printed |= {stem(t, root) for t in printed}
+        # A native form the reader listed is native, marked by the notation or
+        # not (`терк-арм` is all Russian letters): the list says so, not the glyphs.
+        listed = {p for f in u["native"] for s in (f, stem(f, root))
+                  for p in (s, *s.split("-")) if p}
         for tok in _TOKEN.findall(en):
             # An English possessive, either apostrophe, is not part of the word.
             word = re.split("[’']", tok)[0]
@@ -397,8 +401,10 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
             # the English (`Айванъ`), which the contract romanizes or translates
             # (the editor, 2026-12-23). Not an error, because a word Bogoras
             # discusses as a word (`зимушка`) rightly stays as printed.
-            if _CYRILLIC.search(word) and not bears_inventory(word, rules):
+            if (_CYRILLIC.search(word) and not bears_inventory(word, rules)
+                    and word not in listed):
                 row["russian"] += 1
+                row["russian_words"].append({"src": src, "word": word})
             if _CYRILLIC.search(word) and word not in printed and tok not in printed:
                 row["errors"].append(
                     f"unit {src}: {word!r} is in the English but not printed in "

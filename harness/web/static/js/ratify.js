@@ -41,7 +41,8 @@ document.addEventListener('click', async ev => {
      "it linked nothing" looking exactly like "it did not run". */
   const pages = j.pages || [];
   b.disabled = true;
-  b.textContent = pages.length
+  // A card's account links nothing, so the server says what it did instead.
+  b.textContent = j.said ? `${j.said}` : pages.length
     ? `ratified — ${pages.length} page(s) regenerated: ${pages.join(', ')}`
     : 'ratified — no page prints its forms unlinked';
   setTimeout(() => location.reload(), pages.length ? 2600 : 1600);

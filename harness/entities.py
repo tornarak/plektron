@@ -1139,6 +1139,22 @@ def parse_card(text: str, where: str = "") -> dict:
             "title": fields.get("title", ""), "gloss": gloss or UNWRITTEN}
 
 
+def ratify_card_text(text: str) -> str:
+    """A card file with its account ratified; unchanged if it was not `proposed`.
+
+    **One status for the card, not one per text**, unlike an entry's: the account
+    is a statement about the word, which no text's ratification licenses a rule
+    over, so there is nothing a per-text status would gate. Keyed off the head's
+    field, as `ratify_text` is, so a line of the account is never the one changed."""
+    first = _SECTION.search(text)
+    for f in _CARD_FIELD.finditer(text[:first.start()] if first else text):
+        if f[1] == "status":
+            if f[2] != "proposed":
+                return text
+            return f"{text[:f.start(2)]}ratified{text[f.end(2):]}"
+    return text
+
+
 def cards(root: Path = Path(".")) -> dict[str, dict]:
     """Every authored card, `{id: card}`, from `edition/entities/disambig/`."""
     d = ent_dir(root) / DISAMBIG

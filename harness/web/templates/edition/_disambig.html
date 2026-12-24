@@ -23,4 +23,8 @@ sentence decides which.{% if ranked %} The usual sense comes first.{% endif %}</
   {%- if m.gloss %}<div class='gloss'>{{ m.gloss | safe }}</div>{% endif %}</li>
 {% endfor %}
 </ul>
+{% if lore and lore_status == 'proposed' and not static %}
+<div class='ratify-row'><button class='ratify' data-id='{{ ident }}'>ratify the
+account — the edition then shows it as the editor's</button></div>
+{% endif %}
 {% endif %}

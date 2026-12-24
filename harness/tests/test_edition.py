@@ -2300,6 +2300,18 @@ def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
                                                               "americans")]
     assert order == sorted(order)
     assert "The usual sense comes first." in bare
+    # The proposed account carries its button, and the click is the act.
+    assert "button class='ratify' data-id='disambig:tannit'" in bare
+    r = c.post("/edition/ratify", json={"id": "disambig:tannit"}).json()
+    assert r == {"ok": True, "pages": [], "said": "account ratified"}
+    assert "- status: ratified\n" in card.read_text(encoding="utf-8")
+    bare = c.get("/edition/partial/entity/disambig/tannit").text
+    assert "class='ratify'" not in bare and "pill proposed" not in bare
+    # Twice is refused, and so is a card with no account written.
+    assert "not a proposed account" in c.post(
+        "/edition/ratify", json={"id": "disambig:tannit"}).json()["error"]
+    assert "no account written" in c.post(
+        "/edition/ratify", json={"id": "disambig:other"}).json()["error"]
 
 
 def test_a_disambiguation_nobody_contests_says_so(tmp_path):

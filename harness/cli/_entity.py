@@ -25,12 +25,15 @@ import click
 from ..entities import (
     _SECTION,
     ALIASES,
+    DISAMBIG,
     ENTITY_CLASSES,
     Malformed,
+    cards,
     check,
     load,
     occurrences,
     path_for,
+    ratify_card_text,
     ratify_text,
     spell_geo,
     split_id,
@@ -940,10 +943,34 @@ def run_sigla(a) -> int:
     return 0
 
 
+def _ratify_cards(a, idents: list[str]) -> list[dict]:
+    """The cards among the ids: each account `proposed` → `ratified`, every one
+    refused up front if it has no account written. An account links nothing, so
+    no page follows."""
+    authored = cards(a.root)
+    missing = [i for i in idents if i not in authored]
+    if missing:
+        raise ValueError(f"no account written for {', '.join(missing)}: a card "
+                         "file is what holds one (`edition/entities/disambig/`)")
+    rows = []
+    for i in idents:
+        p = Path(authored[i]["path"])
+        text = p.read_text(encoding="utf-8")
+        new = ratify_card_text(text)
+        if a.commit and new != text:
+            p.write_text(new, encoding="utf-8")
+        rows.append({"id": i, "was": authored[i]["status"], "now": "ratified",
+                     "wrote": bool(a.commit) and new != text})
+    return rows
+
+
 def run_ratify(a) -> int:
     store = _store(a)
-    ids = _resolve(a, store)
-    rows = []
+    named = [str(i) for i in a.idents]
+    held = [i for i in named if i.startswith(f"{DISAMBIG}:")]
+    a.idents = [i for i in named if i not in held]
+    ids = _resolve(a, store) if a.idents or not held else []
+    rows = _ratify_cards(a, held)
     for i in ids:
         r = store[i]
         was = r["status"]
@@ -960,6 +987,8 @@ def run_ratify(a) -> int:
         rows.append({"id": i, "was": was, "now": "ratified",
                      "wrote": bool(a.commit)})
     out(a, rows)
+    if not ids:
+        return 0
 
     # **Ratifying is what licenses the rule, so the pages it licenses it over
     # are brought up to date here.** `tei generate` links every auto form the

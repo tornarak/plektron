@@ -141,6 +141,11 @@ def run_check(a) -> int:
              "stale": sum(r["stale"] for r in rows),
              "russian": sum(r["russian"] for r in rows),
              "errors": len(errors)}, name="summary")
+    # A count nobody can read back is no measurement: the words, so the editor can
+    # tell one Bogoras discusses as a word from one a translator left unrendered.
+    russian = [{"ref": r["ref"], **w} for r in rows for w in r["russian_words"]]
+    if russian:
+        out(a, russian, name="russian")
     if errors:
         out(a, errors, name="errors")
     return 1 if errors else 0

@@ -320,6 +320,36 @@ def test_ratifying_reads_the_head_and_leaves_the_gloss_alone(tmp_path):
         "- status:proposed\n", "- status: ratified chukchi\n", 1)
 
 
+def test_a_cards_account_is_ratified_once_and_by_its_head(tmp_path):
+    """One status for the card, not one per text; a line of the account that
+    reads like the field is left alone. The CLI takes a card id beside the
+    entries' and refuses, before writing anything, one with no account."""
+    from types import SimpleNamespace
+
+    from harness.cli._entity import run_ratify
+
+    text = ("# disambig:twin\n\n- status: proposed\n\n## gloss\n\n"
+            "- status: proposed\nis how a draft says it.\n")
+    assert E.ratify_card_text(text) == text.replace(
+        "- status: proposed\n", "- status: ratified\n", 1)
+    assert E.ratify_card_text(E.ratify_card_text(text)) == E.ratify_card_text(text)
+    entry(tmp_path, "person:twin-a", aliases=[("Twin", False)])
+    entry(tmp_path, "person:twin-b", aliases=[("Twin", False)])
+    card = tmp_path / "edition" / "entities" / "disambig" / "twin.md"
+    card.parent.mkdir(parents=True)
+    card.write_text(text, encoding="utf-8")
+    a = SimpleNamespace(root=tmp_path, commit=False, json=False, toon=False,
+                        pager=False, idents=["disambig:twin"])
+    assert run_ratify(a) == 0 and card.read_text(encoding="utf-8") == text
+    with pytest.raises(ValueError, match="no account written"):
+        run_ratify(SimpleNamespace(**{**vars(a), "commit": True,
+                                      "idents": ["disambig:twin", "disambig:x"]}))
+    assert card.read_text(encoding="utf-8") == text
+    run_ratify(SimpleNamespace(**{**vars(a), "commit": True,
+                                  "idents": ["disambig:twin"]}))
+    assert E.cards(tmp_path)["disambig:twin"]["status"] == "ratified"
+
+
 def test_a_collision_is_reported_once_and_not_at_every_rung(tmp_path):
     """`Murdoch` claimed twice is one collision. Climbing reaches `MURDOCH` with
     the same two claimants and nothing has been learned, so the census stays quiet
