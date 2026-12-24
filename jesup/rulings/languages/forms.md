@@ -9,7 +9,7 @@ is not foreign at all. `status` is
 
 | form | lang | status | note |
 |---|---|---|---|
-| čauˊču | ckt | proposed | "The name of the Chukchee is derived from the Chukchee word čauˊču"; gloss: “rich in reindeer” |
+| čauˊču | ckt kpy | ratified | "The name of the Chukchee is derived from the Chukchee word čauˊču"; gloss: “rich in reindeer”; as Čauˊču: the Reindeer Koryak call themselves so too; a name that is a word takes the word's language (the editor, 2026-12-23) |
 | taˊn˙ñɪtan | ckt kpy | proposed | "both tribes call each other taˊn˙ñɪtan" (Chukchee and Reindeer Koryak) |
 | añqaˊlɪt | ckt | proposed | "The Maritime Chukchee call themselves ... añqaˊlɪt"; gloss: “sea people” |
 | aˊñqᴀ | ckt | proposed | from the Maritime Chukchee self-name passage; gloss: “the sea”; p. 2-218 divination, Chukchee usage |
@@ -936,7 +936,7 @@ is not foreign at all. `status` is
 | qoraˊñɪ | ckt | proposed | Chukchee word: "qoraˊñɪ (“reindeer”)"; gloss: “reindeer” |
 | Nuten˙qeˊw | ckt | proposed | "in the Chukchee language" context of Names; "Nuten˙qeˊw (“strong on the ground”)", unmarked name; gloss: “strong on the ground” |
 | Nuteteˊhɪn | ckt | proposed | unmarked name in the Chukchee names chapter: "Nuteteˊhɪn (“ground-limit”)"; gloss: “ground-limit” |
-| Nuteˊwg̣i | und | proposed | the editor's ruling: a man of Chuvantzy stock, his name's language unsettled — unmarked name in a list of family names "derived from the same stem: Nuteˊwg̣i"; p.166 "Nuteˊwg̣i, a man of Chuvantzy stock, went to a Chukchee strong man" leaves it unmarked |
+| Nuteˊwg̣i | ckt | ratified | the editor's ruling: a man of Chuvantzy stock, his name's language unsettled — unmarked name in a list of family names "derived from the same stem: Nuteˊwg̣i"; p.166 "Nuteˊwg̣i, a man of Chuvantzy stock, went to a Chukchee strong man" leaves it unmarked; a Chukchee family name from nute- “ground” (2-245, beside Nuten˙qeˊw “strong on the ground”); a name that is a word takes the word's language, whatever its bearer's stock (the editor, 2026-12-23) |
 | Nuˊte-ñeˊut | ckt | proposed | unmarked in "derived from the same stem; for instance, Notalqoˊt, Nuten˙qeˊw, Nuteˊwg̣i, / Nuteteˊhɪn, Nuˊte-ñeˊut" |
 | Notaˊtvaal | ckt | proposed | unmarked in "Nuteteˊhɪn, Nuˊte-ñeˊut, Notaˊtvaal" |
 | Qlaˊul | ckt | proposed | "Qlaˊul (“man”)" among names, then "have no significance in the Chukchee language" for another class; unmarked; gloss: “man” |
