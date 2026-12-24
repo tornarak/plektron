@@ -51,10 +51,15 @@ Pages are refs (`1-038`), without the book's name.
    book's own statements bind too: it gives "vaˊɪrg̣ɪn of the Chukchee" against
    Koryak "vahɪˊyñɪn", so a form built on `vaˊɪrg̣ɪ` is Chukchee.
    **Two things already count as marked**, so rule 4 never reaches them:
-   - **A name follows the people the book places its bearer with.** `Kuvaˊr`, "an
-     Eskimo", is a Yupik name; so is a St. Lawrence Island shaman's. A person or
-     place the book assigns to a people takes that people's language, whatever
-     the name's own line says.
+   - **A name that is a word takes the word's language** (the editor,
+     2026-12-23). A man called Francis has a French name wherever he lives: a
+     character called `Ча́wчу` ("reindeer man", the word `Čauˊču`, `ckt kpy`) has
+     `Čauˊču`'s ruling, not the tale's people's. Where the book or *The Chukchee*
+     has ruled the word, that ruling is the name's.
+   - **Otherwise a name follows the people the book places its bearer with.**
+     `Kuvaˊr`, "an Eskimo", is a Yupik name; so is a St. Lawrence Island shaman's. A
+     person or place the book assigns to a people takes that people's language,
+     whatever the name's own line says.
    - **A word the book gives as another people's term is theirs**: "the Eskimo
      and Koryak … known by the name of 'grandmother' (aˊn˙ai)" marks `aˊn˙ai`.
 

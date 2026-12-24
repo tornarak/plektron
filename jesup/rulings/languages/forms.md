@@ -3101,7 +3101,7 @@ is not foreign at all. `status` is
 | Чѵмӈа̀-пера́lын | ckt | proposed | "шатеръ, который тамъ-же выдается вели- / чиной среди другихъ шатровъ" |
 | Јо-о́к | ckt | proposed | "Позвали: «Јо-о́к, јо-о́к!» Какъ гагара"; call in the Chukchi tale |
 | јо-о́к | ckt | proposed | "«Јо-о́к, јо-о́к!» Какъ гагара"; call in the Chukchi tale |
-| Ча́wчу | ckt | proposed | "«А что?» кричитъ Ча́wчу, / «такъ ты будешь?»" |
+| Ча́wчу | ckt kpy | proposed | "«А что?» кричитъ Ча́wчу, / «такъ ты будешь?»"; a name that is the word Čauˊču, "reindeer man", takes that word's ruling in The Chukchee: "the Reindeer Koryak call themselves in a similar way Čauˊču" |
 | Эрмэ́чын | ckt | proposed | "говоритъ Эрмэ́чын, «развѣ онъ натянетъ, негодяй, не пустословь!»" |
 | чі́кіl | ckt | proposed | "величиною стрѣла съ оленью палицу (чі́кіl)" |
 | рымајӈа́wђо | ckt | proposed | "Та́lо, таньгинскій воспитанникъ."; word of the tale's Chukchi title line |
