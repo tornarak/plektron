@@ -456,7 +456,7 @@ is not foreign at all. `status` is
 | Peruˊten | ckt | proposed | "one cliff on / the middle of the Anadyr River is called Peruˊten" |
 | Epeˊpil | ckt kpy | proposed | "In Koryak it signifies" and "in Chukchee it belongs to the trading-jargon" |
 | Taˊn˙ñɪn-wêˊthaw | ckt | proposed | "which the Chukchee call" |
-| Kaˊmak | kpy | proposed | the editor's ruling, Koryak: "Kaˊmak means in Koryak" and "The word kaˊmak is used also in Chukchee" |
+| Kaˊmak | ckt kpy | ratified | the editor's ruling, Koryak: "Kaˊmak means in Koryak" and "The word kaˊmak is used also in Chukchee"; ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | Kaitakaˊlhɪn | kpy | proposed | "four-fifths of them belong to the language of the Koryak" |
 | Rɪhnaˊlhɪn | kpy | proposed | "belong to the language of the Koryak" |
 | Pañkaiˊpɪrkɪn | kpy | proposed | "Such words are, for instance" |
@@ -548,7 +548,7 @@ is not foreign at all. `status` is
 | veñkeˊnřu | ckt | proposed | Chukchee star name: "“reindeer-dam” (veñkeˊnřu)"; gloss: “reindeer-dam” |
 | kaˊḷa | kpy | proposed | "In Koryak, keˊlet of all kinds are called kaˊla, kaˊḷa, kaˊḷak" |
 | kaˊḷak | kpy | proposed | "In Koryak, keˊlet of all kinds are called kaˊla, kaˊḷa, kaˊḷak" |
-| kaˊmak | kpy | proposed | the editor's ruling, Koryak: Koryak: "In Koryak, keˊlet of all kinds are called"; also Chukchee: "The word kaˊmak is used also in Chukchee"; and "the word “kaˊmak” is Koryak, and is rarely / used by the Chukchee" |
+| kaˊmak | ckt kpy | ratified | the editor's ruling, Koryak: Koryak: "In Koryak, keˊlet of all kinds are called"; also Chukchee: "The word kaˊmak is used also in Chukchee"; and "the word “kaˊmak” is Koryak, and is rarely / used by the Chukchee"; ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | ñiˊnvit | kpy | proposed | "In Koryak, keˊlet of all kinds are called kaˊla, kaˊḷa, kaˊḷak, kaˊmak, also ñiˊnvit" |
 | toṛnɪṛak | ypk | proposed | "The Asiatic Eskimo call the keˊlᴇ toṛnɪṛak (pl. toṛnɪṛat)" |
 | toṛnɪṛat | ypk | proposed | "The Asiatic Eskimo call the keˊlᴇ toṛnɪṛak (pl. toṛnɪṛat)" |
@@ -669,7 +669,7 @@ is not foreign at all. `status` is
 | leiˊg̣ukin | ckt | proposed | "“that used in travel” (leiˊg̣ukin)" Chukchee guardians |
 | leiˊg̣u-tuˊmg̣ɪn | ckt | proposed | "“travelling companion” (leiˊg̣u-tuˊmg̣ɪn)" Chukchee guardians, "those of the Koryak" being only compared |
 | kamaˊg̣rɪtɪn | ckt | proposed | "In genuine Chuk- / chee also, kamaˊg̣rɪtɪn" |
-| Ok-kaˊmak | kpy | proposed | the editor's ruling, Koryak: "Ok-kaˊmak with the / Koryak is the name of a large wooden pole" and the Chukchee "ok-kaˊ- / mak" amulet |
+| Ok-kaˊmak | ckt kpy | ratified | the editor's ruling, Koryak: "Ok-kaˊmak with the / Koryak is the name of a large wooden pole" and the Chukchee "ok-kaˊ- / mak" amulet; ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | kiˊpur | ckt | proposed | "They are called kiˊpur or kêproˊlhɪn" among Chukchee guardian amulets |
 | kêproˊlhɪn | ckt | proposed | "kiˊpur or kêproˊlhɪn" among Chukchee guardian amulets |
 | mñiˊkin | ckt | proposed | "“cere- / monial husband” (mñiˊkin uwäˊquč)" Chukchee amulets |
@@ -745,8 +745,8 @@ is not foreign at all. `status` is
 | Iˊwtun | ypk | proposed | the editor's ruling, a Yupik name: "Among the Asiatic Eskimo the ceremonial of the winter" "in the villages Wuteˊen and Iˊwtun" |
 | ireˊlɪt | ckt | proposed | the editor's ruling: "“racers” or “masters of the race” (ireˊlɪt)", unmarked where the book marks its Eskimo forms as "(Eskimo, …)" |
 | aᵋm-ɪˊnpɪn | ckt | proposed | "these Chukchee poles" resemble "the “stuck-in poles” (aᵋm-ɪˊnpɪn) of bone of whale" |
-| ot-kaˊmak | kpy | proposed | the editor's ruling, Koryak: "Among the Maritime Koryak, the “guardians of the village”" "called “wooden spirit” (ot-kaˊmak or ok-kaˊmak), the name applied in Chuk- chee to small wooden amulets" |
-| ok-kaˊmak | kpy | proposed | "Among the Maritime Koryak" ... "(ot-kaˊmak or / ok-kaˊmak)"; the Chukchee name for amulets is the bare word; gloss: “wooden spirit” |
+| ot-kaˊmak | ckt kpy | ratified | the editor's ruling, Koryak: "Among the Maritime Koryak, the “guardians of the village”" "called “wooden spirit” (ot-kaˊmak or ok-kaˊmak), the name applied in Chuk- chee to small wooden amulets"; ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
+| ok-kaˊmak | ckt kpy | ratified | "Among the Maritime Koryak" ... "(ot-kaˊmak or / ok-kaˊmak)"; the Chukchee name for amulets is the bare word; gloss: “wooden spirit”; ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | eñeˊñɪlɪt | ckt | proposed | "Individual shamans among the Chukchee / are called" "(eñeˊñɪlɪt"; gloss: “those with spirits” |
 | eñeˊñɪtvɪlɪn | ckt | proposed | unmarked native form in the Chukchee shamanism chapter: "young man slowly “gathering inspiration” (eñeˊñɪtvɪlɪn)" |
 | Teˊlpɪñä | ckt | proposed | "A female shaman, by name Teˊlpɪñä", unmarked, in the Chukchee shamanism chapter |
@@ -1414,8 +1414,8 @@ is not foreign at all. `status` is
 | ӄа́а-ва́ырђын | ckt | proposed | "частную / «оленью вѣру» (ӄа́а-ва́ырђын)"; said of the Chukchi near Russian settlements |
 | Та́н̀ӈен | ckt | proposed | "Та́н̀ӈен wе́т̀һаw — собственно «таньгинское слово». Въ чукотскомъ языкѣ" |
 | wе́т̀һаw | ckt | proposed | "Въ чукотскомъ языкѣ / есть около десятка словъ, которыя чукчи называютъ русскими, таньгинскими"; heading words Та́н̀ӈен wе́т̀һаw are Chukchi |
-| кама́к | kpy | proposed | "Эти слова употребляются исключительно въ чукотско-русскомъ жаргонѣ"; gloss: “болѣзнь”. Bogoras is inclined to think them Chuvan in origin; aligned with The Chukchee (the editor's ruling in The Chukchee: "Kaˊmak means in Koryak “evil spirit,”") |
-| кама́ката | kpy | proposed | "Эти слова употребляются исключительно въ чукотско-русскомъ жаргонѣ"; кама́ката, gloss: “умирать”. Chuvan origin only suspected; aligned with The Chukchee (the plural of кама́к; the editor's ruling in The Chukchee: "Kaˊmak means in Koryak “evil spirit,”") |
+| кама́к | ckt kpy | ratified | "Эти слова употребляются исключительно въ чукотско-русскомъ жаргонѣ"; gloss: “болѣзнь”. Bogoras is inclined to think them Chuvan in origin; aligned with The Chukchee (the editor's ruling in The Chukchee: "Kaˊmak means in Koryak “evil spirit,”"); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
+| кама́ката | ckt kpy | ratified | "Эти слова употребляются исключительно въ чукотско-русскомъ жаргонѣ"; кама́ката, gloss: “умирать”. Chuvan origin only suspected; aligned with The Chukchee (the plural of кама́к; the editor's ruling in The Chukchee: "Kaˊmak means in Koryak “evil spirit,”"); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | кајтака́lђын | kpy | proposed | "кајтака́lђын — «братъ», рыђна́lђын — «волкъ»"; gloss: “братъ”. In the Chukchi-Russian jargon; Chuvan origin only suspected; aligned with The Chukchee (as The Chukchee rules Kaitakaˊlhɪn, Koryak) |
 | рыђна́lђын | kpy | proposed | "рыђна́lђын — «волкъ», эӈэ́ӈ"; gloss: “волкъ”. In the Chukchi-Russian jargon; Chuvan origin only suspected; aligned with The Chukchee (as The Chukchee rules Rɪhnaˊlhɪn, Koryak) |
 | эӈэ́ӈ | ckt | proposed | "отъ эӈэ́ӈ — «шаманскій духъ, богъ»"; also in the Chukchi-Russian jargon list on 1-028 |
@@ -1439,7 +1439,7 @@ is not foreign at all. `status` is
 | Муłу́wђі | ckt | proposed | "Въ сказкѣ о сынѣ Муłу́wђі (№ 84)"; a name in a Chukchi tale |
 | ме́lђы-та́н̀ӈыт | ckt | proposed | "получили у чукочъ названіе огнивныхъ таньговъ — / ме́lђы-та́н̀ӈыт" |
 | ђы́рђыр | ckt | proposed | "ђы́рђыр или өкка́мак, составляющіе / видоизмѣненія деревяннаго огнива, являются у чукочъ идолами" |
-| өкка́мак | kpy | proposed | "өкка́мак, составляющіе / видоизмѣненія деревяннаго огнива, являются у чукочъ идолами"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak) |
+| өкка́мак | ckt kpy | ratified | "өкка́мак, составляющіе / видоизмѣненія деревяннаго огнива, являются у чукочъ идолами"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | ӄа́а-ра́мкын | ckt | proposed | "Ламутъ-тунгусъ по / чукотски ӄа́а-ра́мкын"; gloss: “оленный человѣкъ” |
 | ӄор-емте́ | ckt | proposed | "по / чукотски ӄа́а-ра́мкын «оленный человѣкъ», и въ частности ламутъ ӄор-емте́" |
 | ђырђо̀р-ра́мкын | ckt | proposed | "Жители вселенной, находящейся надъ нами, называются ђырђо̀р-ра́мкын"; gloss: “верхній народъ” |
@@ -2524,9 +2524,9 @@ is not foreign at all. `status` is
 | ма́ка | ru | proposed | "у русскихъ колымчанъ «ма́ка» — клапанъ дѣтской одежды" |
 | Ва́теl’я | ckt | proposed | "Записано отъ чукчи Ва́теl’я на р. Анюѣ въ 1896 г." |
 | Кє́lє | ckt | proposed | "Погнались / сзади Кє́lє. Воронъ летитъ и клюетъ"; the spirit in a Chukchi tale |
-| өккама́к’а | kpy | proposed | "Два өккама́к’а¹), ставъ людьми, пошли къ справляющему шаманскій"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak) |
+| өккама́к’а | ckt kpy | ratified | "Два өккама́к’а¹), ставъ людьми, пошли къ справляющему шаманскій"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | Эђэ́ј | ckt | proposed | interjection in Chukchi tales: "«Эђэ́ј! Да вѣдь не съумѣешь!» — «Посмотримъ!»" |
-| өккама́к’ами | kpy | proposed | "Тогда тѣ перестали, / ставъ снова өккама́к’ами." in a tale "Записано отъ чукчи Рэ́мкыlын’а"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak) |
+| өккама́к’ами | ckt kpy | ratified | "Тогда тѣ перестали, / ставъ снова өккама́к’ами." in a tale "Записано отъ чукчи Рэ́мкыlын’а"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | атта́w | ckt | proposed | "атта́w мөрђына́н — до насъ нѣтъ дѣла" |
 | мөрђына́н | ckt | proposed | "мөрђына́н — до насъ нѣтъ дѣла, не стоитъ заботиться о насъ." |
 | та́јӈыкут’овъ | ckt | proposed | "только въ домѣ вмѣсто нихъ связка та́јӈыкут’овъ"; native word with a Russian ending in a Chukchi tale |
