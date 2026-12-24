@@ -112,6 +112,8 @@ def _kind(el) -> str:
     name = _local(el)
     if name == "note":
         return "commentary" if el.get("type") == "commentary" else "footnote"
+    if name in PATCH_UNITS:
+        return name
     parent = el.getparent()
     if parent is not None and _local(parent) == "quote":
         return "quote"
@@ -127,8 +129,22 @@ def blocks(page: Path) -> list:
     body = root.find(f".//{{{TEI_NS}}}body")
     if body is None:
         return []
-    return list(body.iter(*(f"{{{TEI_NS}}}{n}"
-                            for n in ("p", "note", "signed", "dateline"))))
+    els = list(body.iter(*(f"{{{TEI_NS}}}{n}" for n in
+                           ("p", "note", "signed", "dateline", *PATCH_UNITS))))
+    return [el for el in els if not holds_unit(el)]
+
+
+#: A structure patch's text: a table's cells and its head, a list's items, a
+#: verse line. Each is a unit of its own, kind its element's name, so a cell's
+#: Russian (`1-202`'s «Въ женскомъ произношеніи.») is translated like a paragraph's.
+PATCH_UNITS = ("cell", "item", "head", "l")
+
+
+def holds_unit(el) -> bool:
+    """Is `el` a patch element holding another (an item with a nested list)? Then
+    it is a container, and its text is its parts', not a unit of its own."""
+    return _local(el) in PATCH_UNITS and any(
+        _local(d) in PATCH_UNITS for d in el.iterdescendants())
 
 
 def native_forms(text: str, rules, listed: set[str]) -> list[str]:

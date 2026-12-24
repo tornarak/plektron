@@ -36,7 +36,10 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (Ñ£, Ñ
    context` rows are the neighbouring pages' edge blocks: read them for the sense
    of a sentence the page break cuts, and **never translate them** here.
    - `src` is the digest your English is filed under. Copy it exactly.
-   - `kind` is `p`, `quote`, `footnote` or `commentary`.
+   - `kind` is `p`, `quote`, `footnote` or `commentary`, or a structure patch's
+     piece: `cell` (a table cell), `item` (a list entry), `head` (a table's or
+     list's heading) or `l` (a verse line). Translate a piece as itself, never
+     run on into the next.
    - `text` is the Russian, printed line breaks kept.
    - `native` lists the native (Chukchi) forms in it.
 

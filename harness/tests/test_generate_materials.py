@@ -10,6 +10,7 @@ does and checks *The Chukchee*'s behaviour is what it was where it does not.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from conftest import chukchi_zone_config, write_zone_config
@@ -264,6 +265,44 @@ def test_a_text_opens_on_its_number_line_where_its_title_does_not_join(tmp_path)
         ("MainZone-P", ["Одинъ шаманъ."])))
     assert rep["milestones"] == 1 and rep["milestones_missing"] == 0
     assert doc.index('n="n4"') < doc.index("<p>4.</p>") < doc.index("<gap")
+    # How it was placed is recorded, since it decides what heads the text.
+    assert '<milestone unit="section" n="n4" type="number" resp="#mz"/>' in doc
+
+
+def test_a_number_placed_head_is_the_number_and_the_page_carries_the_title(tmp_path):
+    """The ToC's «Разсказъ.» ("Story.") did not join the page's fuller title, so
+    the head is the number as printed and the title is the page's own line; one
+    title over the text, not two. A title the ToC did join keeps its head."""
+    from harness import tei_html
+    p = tmp_path / "chukchi-1-075.xml"
+    p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>'
+                 '<text xml:lang="ru"><body><pb n="19"/>'
+                 '<milestone unit="section" n="n4" type="number" resp="#mz"/>'
+                 '<p>4.</p><milestone unit="section" n="n5" resp="#mz"/>'
+                 '</body></text></TEI>', encoding="utf-8")
+    titles = {"n4": {"number": "4", "title": nfd("Разсказъ."), "title_en": "Story."},
+              "n5": {"number": "5", "title": nfd("Сказка."), "title_en": "Tale."}}
+    html = tei_html.render(p, titles)["html"]
+    assert "Story." not in html
+    assert re.search(r'class="milestone section number-only"[^>]*>.*?'
+                     r'<span class="milestone-n">4</span></h2>', html)
+    assert '<span class="milestone-t" lang="en">Tale.</span>' in html
+
+
+def test_a_title_the_toc_supplies_in_brackets_still_heads_its_text(tmp_path):
+    """No. 100 prints no title and the ToC supplies «[Пять братьевъ]»: nothing on
+    the page repeats it, so the head carries it."""
+    from harness import tei_html
+    p = tmp_path / "chukchi-1-327.xml"
+    p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>'
+                 '<text xml:lang="ru"><body><pb n="275"/>'
+                 '<milestone unit="section" n="n100" type="number" resp="#mz"/>'
+                 '<p>100.</p></body></text></TEI>', encoding="utf-8")
+    titles = {"n100": {"number": "100", "title": nfd("[Пять братьевъ]"),
+                       "title_en": "[Five brothers]"}}
+    html = tei_html.render(p, titles)["html"]
+    assert '<span class="milestone-t" lang="en">[Five brothers]</span>' in html
+    assert "number-only" not in html
 
 
 def test_a_number_line_with_a_note_marker_still_opens_its_text():

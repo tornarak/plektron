@@ -362,6 +362,42 @@ def test_a_ruled_heading_sets_its_english_with_the_print_behind_it(tmp_path):
     assert f'<h3 class="block-head">{HEAD}</h3>' in html
 
 
+def test_a_notes_way_back_lands_on_the_marker_the_reader_sees(tmp_path):
+    """The foot links back to `#ref-1`. On the source's marker, behind the toggle
+    and hidden, "back" went nowhere in the English view; the id is the English
+    marker's, and the source's keeps none, so there is one."""
+    page = text(tmp_path)
+    units = translation.units(tmp_path, "1-061")
+    en = [{"src": u["src"], "kind": u["kind"],
+           "en": "What a marvel, your heart's life¹." if u["kind"] == "p"
+           else "English. " + " ".join(u["native"])} for u in units]
+    store(tmp_path, en)
+    html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
+    assert html.count('id="ref-1"') == 1
+    en_part = html.split('class="src')[0]
+    assert '<a class="noteref" id="ref-1" href="#note-1"' in en_part
+
+
+def test_a_table_cell_is_a_unit_of_its_own(tmp_path):
+    """`1-202`'s column heads: a Russian cell is translated, a cell that is all
+    native form is not, and a list item holding a nested list is its parts."""
+    page = text(tmp_path, PAGE.replace("<pb n=\"5\"/>", (
+        '<pb n="5"/><table resp="#llm" source="patches/x.xml"><row role="label">'
+        f'<cell><foreign xml:lang="ckt">{FORM}</foreign>.</cell>'
+        f'<cell>{nfd("Въ женскомъ произношеніи.")}</cell></row></table>'
+        '<list resp="#llm" source="patches/y.xml"><item>Одно<list><item>'
+        f'{nfd("Другое слово.")}</item></list></item></list>')))
+    units = translation.units(tmp_path, "1-061")
+    cells = [u for u in units if u["kind"] in translation.PATCH_UNITS]
+    assert [(u["kind"], u["text"]) for u in cells] == [
+        ("cell", nfd("Въ женскомъ произношеніи.")), ("item", nfd("Другое слово."))]
+    store(tmp_path, [{"src": cells[0]["src"], "kind": "cell",
+                      "en": "In women's pronunciation."}])
+    html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
+    assert '<th><span class="tr"><span class="en" lang="en">In women' in html
+    assert '<span class="src" lang="ru">' + nfd("Въ женскомъ") in html
+
+
 def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
     """After a Chukchi form's first occurrence the English sets its spelling in the
     other text: upright where that text prints it, `cf.` where only a near form

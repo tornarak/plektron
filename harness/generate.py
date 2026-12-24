@@ -2203,8 +2203,11 @@ def build(ref: str, root: Path = Path("."),
                          for e in list(missing.values())
                          if str(e.get("number") or "") in number_lines),
                         key=lambda p: -p[1]):
+        # `type="number"` records how it was placed: the page's own lines carry
+        # the title the ToC's did not match, so the view heads it with the
+        # number alone (`tei_html.milestone_heading`).
         body.insert(at, f'      <milestone unit="{MILESTONE_UNITS[e["level"]]}" '
-                        f'n="{escape(e["id"])}" resp="#mz"/>')
+                        f'n="{escape(e["id"])}" type="number" resp="#mz"/>')
         del missing[e["id"]]
         rep["milestones"] += 1
 

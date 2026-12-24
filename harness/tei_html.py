@@ -187,6 +187,26 @@ def _head_only(block):
     return None
 
 
+def _visible_backrefs(english: str, source: str) -> tuple[str, str]:
+    """Each foot's way back onto the marker a reader can see.
+
+    A note's back link targets `#ref-N`, the id `el_ref` puts on the first marker
+    of note N. In a translated block that marker is the source's, behind the
+    toggle and `display:none`, so "back" scrolled to nothing in the English view.
+    Where the English sets the same note's marker, the id moves to it: one id, on
+    the marker that is shown either way. A marker the English lacks keeps its id
+    where it is.
+    """
+    for n in re.findall(r'<a class="noteref" id="ref-([^"]*)" ', source):
+        plain = f'<a class="noteref" href="#note-{n}" '
+        if plain in english:
+            english = english.replace(plain, f'<a class="noteref" id="ref-{n}" '
+                                             f'href="#note-{n}" ', 1)
+            source = source.replace(f'<a class="noteref" id="ref-{n}" ',
+                                    '<a class="noteref" ', 1)
+    return english, source
+
+
 def _number_line(block) -> bool:
     """Is `block` a number and its full stop, and at most a note marker on it
     (`17.`, `145.¹)`)? `generate._NUMBER_LINE`'s test, read off the page."""
@@ -1225,6 +1245,15 @@ class Renderer:
         return (f'<div class="commentary" id="c-{escape(el.get("n") or "")}">'
                 f'{head}{self.translated(el, body)}</div>')
 
+    def patch_unit(self, el, html: str) -> str:
+        """A structure patch's cell, item, head or verse line, with its English
+        where the text keeps one (`translation.PATCH_UNITS`). One that holds
+        another is a container and sets its parts' English, not its own."""
+        if self.translations is None:
+            return html
+        from .translation import holds_unit
+        return html if holds_unit(el) else self.translated(el, html)
+
     def ruled_head(self, el, label) -> str:
         """A ruled heading's or title's inside: its English, with the printed
         words as `.src` behind the reader's toggle, the commentary heading's
@@ -1243,7 +1272,8 @@ class Renderer:
                     if src and _prose_outside_foreign(el) else html)
         self.translated_n += 1
         forms = self._chukchi_forms(el) if self.counterparts else []
-        return (f'<span lang="en">{self._english(en, forms)}</span>'
+        english, html = _visible_backrefs(self._english(en, forms), html)
+        return (f'<span lang="en">{english}</span>'
                 f'<span class="src"{_lang_attr(_text_lang(el))}>{html}</span>')
 
     def translated(self, el, html: str, block: bool = False, cls: str = "") -> str:
@@ -1292,6 +1322,7 @@ class Renderer:
         forms = self._chukchi_forms(el) if self.counterparts else []
         english = wrap(tag, "en", ' lang="en"', self._english(paras[0], forms)) + "".join(
             f'<p class="en" lang="en">{self._english(p, forms)}</p>' for p in paras[1:])
+        english, html = _visible_backrefs(english, html)
         return (f'<{outer} class="tr">' + english
                 + wrap(tag, "src", lang, html) + f"</{outer}>")
 
@@ -1451,7 +1482,7 @@ class Renderer:
         return f"<blockquote>{self.blocks(el)}</blockquote>"
 
     def el_head(self, el) -> str:
-        return f"<h3>{self.head_inline(el)}</h3>"
+        return f"<h3>{self.patch_unit(el, self.head_inline(el))}</h3>"
 
     def el_milestone(self, el) -> str:
         # A milestone is a boundary, not a container — TEI's answer to a heading
@@ -1542,6 +1573,17 @@ class Renderer:
             if label.get("number")
             else ""
         )
+        supplied = re.fullmatch(r"\[.+\]", (label.get("title") or "").strip())
+        if num and el.get("type") == "number" and not supplied:
+            # **Placed on the printed number line, its title not joining** (the
+            # *Materials*' «Разсказъ.» against the page's «Разсказъ (буквально:
+            # правдивая вѣсть).»): the page's own lines carry the title, with
+            # their own English, so the head is the number alone, as printed.
+            # Setting the ToC's title too put two titles over one text. **Except a
+            # title the ToC supplies in brackets** (No. 100's «[Пять братьевъ]»):
+            # the page prints none, so it repeats nothing and is the only one.
+            return (f'{legacy}<h2 class="milestone {escape(unit)} number-only"'
+                    f'{id_attr}>{link}{num}{marks}</h2>')
         # The English where the ToC carries it, marked as English: it is the
         # edition's translation (`#llm`), and the printed title is the source.
         title, lang = ((label["title_en"], ' lang="en"') if label.get("title_en")
@@ -1565,7 +1607,7 @@ class Renderer:
     def el_item(self, el) -> str:
         n = el.get("n")
         val = f' value="{escape(n)}"' if n and n.isdigit() else ""
-        return f"<li{val}>{self.inline(el)}</li>"
+        return f"<li{val}>{self.patch_unit(el, self.inline(el))}</li>"
 
     def el_label(self, el) -> str:
         """A gloss list's term, or a heading the compositor ran into its paragraph.
@@ -1656,7 +1698,7 @@ class Renderer:
         return f'<div class="lg">{lines}</div>'
 
     def el_l(self, el) -> str:
-        return f'<span class="l">{self.inline(el)}</span>'
+        return f'<span class="l">{self.patch_unit(el, self.inline(el))}</span>'
 
     def el_trailer(self, el) -> str:
         return f'<p class="trailer">{self.inline(el)}</p>'
@@ -1705,7 +1747,7 @@ class Renderer:
         # terms): the patch says so with `@rend="indent"`, and the stylesheet
         # draws it. Dropped, the hierarchy the column shows was lost.
         indent = ' class="indent"' if "indent" in (el.get("rend") or "").split() else ""
-        return f"<{tag}{span}{indent}>{self.inline(el)}</{tag}>"
+        return f"<{tag}{span}{indent}>{self.patch_unit(el, self.inline(el))}</{tag}>"
 
     def el_pb(self, el) -> str:
         """Nothing in the text. The folio is reported in `render`'s `folio` and

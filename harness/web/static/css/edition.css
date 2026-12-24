@@ -439,6 +439,9 @@ div.lg .l { display:block; padding-inline-start:1.5rem; text-indent:-1.5rem }
    and `. — ` is how this edition joins them. */
 .milestone-n::after { content:". — " }
 :is(h1,h2).milestone.chapter .milestone-n::after { content:"" }
+/* A head set on its printed number line alone (`tei_html.milestone_heading`):
+   the number and its full stop, as printed; the title follows on the page. */
+:is(h1,h2).milestone.number-only .milestone-n::after { content:"." }
 /* The anchor is the boundary with the words left on the page: no box, no space,
    just something for a link to land on. */
 span.milestone.anchor { display:inline; scroll-margin-top:4rem }

@@ -2059,9 +2059,14 @@ def _rule_milestones(root, q, ctx, r: Report) -> None:
                        toc_starts(toc, int(printed) if (printed or "").isdigit()
                                   else None)}
     for ms in root.iter(q("milestone")):
-        extra = set(ms.keys()) - {"unit", "n", "resp"}
+        extra = set(ms.keys()) - {"unit", "n", "resp", "type"}
         if extra:
             r.errors.append(f"<milestone> carries extra attributes {extra}")
+        if ms.get("type") not in (None, "number"):
+            # `number`: placed on the printed number line, its title not joining
+            # (`generate.number_openers`); the only placement a page records.
+            r.errors.append(f"<milestone type='{ms.get('type')}'>: the one type is "
+                            "`number`")
         if ms.get("resp") is not None and ms.get("resp") != RULED:
             r.errors.append(
                 f"<milestone resp='{ms.get('resp')}'>: a milestone is either a "
