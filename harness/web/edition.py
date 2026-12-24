@@ -59,6 +59,7 @@ from ..entities import (
     ENTITY_CLASSES,
     UNWRITTEN,
     alias_index,
+    card_members,
     disambiguations,
     split_id,
 )
@@ -2387,16 +2388,25 @@ def _disambig_card(request: Request, ident: str, root: Path):
     base = _base(request)
     store = stores.load(root)
     held = disambiguations(alias_index(store)).get(ident)
+    # **The editor's account of the word, and the senses in its order** where a
+    # card file gives them (`entities.parse_card`): the primary sense first, not
+    # whatever the alphabet puts there — "Americans" first for *taˊn˙ñɪt*, which
+    # named the Koryak and the rest by extension, read as the word's meaning.
+    card = stores.cards(root).get(ident)
+    lore = ("" if not card or card["gloss"] == UNWRITTEN else
+            ui.gloss_html(card["gloss"], store, base, layout.stem(root)))
     members = []
-    for i in held["ids"] if held else []:
+    for i in card_members(card, held["ids"]) if held else []:
         rec = store[i]
         first = rec["gloss"].strip().split("\n\n")[0]
         members.append({
             "id": i, "canonical": rec["canonical"], "cls": rec["class"],
             "gloss": ("" if rec["gloss"] == UNWRITTEN else
                       ui.gloss_html(first, store, base, layout.stem(root)))})
-    title = held["forms"][0] if held else ident
+    title = (card and card["title"]) or (held["forms"][0] if held else ident)
     ctx = {"held": held, "ident": ident, "title": title, "members": members,
+           "lore": lore, "lore_status": card["status"] if card else "",
+           "ranked": bool(card and card["order"]),
            "base": base, "static": _static(request)}
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_disambig.html", ctx)

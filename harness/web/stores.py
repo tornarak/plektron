@@ -820,6 +820,17 @@ def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
                            _entity_index(Path(root)))
 
 
+@lru_cache(maxsize=MAXSIZE)
+def _cards(root: str, _key: bytes) -> dict:
+    return entities.cards(Path(root))
+
+
+def cards(root: Path) -> dict:
+    """The disambiguation cards' authored accounts (`entities.cards`). Their files
+    sit in the entity store's tree, so its key covers them."""
+    return _cards(str(root), stamp(_entity_files(root)))
+
+
 def _entity_index(root: Path):
     """`(alias index, autos)` for a text whose English is linked by the source's
     rule (`tei_html.Renderer._english_links`), or None for a text with no English.

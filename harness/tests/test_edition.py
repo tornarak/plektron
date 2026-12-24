@@ -2269,6 +2269,33 @@ def test_a_disambiguation_card_lists_the_claimants(tmp_path):
     assert c.get("/edition/entity/disambig").status_code == 404
 
 
+def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
+    """`taˊn˙ñɪt` named the Koryak and the rest by extension: the card's file says
+    so above the list and ranks the Koryak first, where the alphabet put the
+    Americans; a member it does not rank still lists, after the ranked."""
+    for slug, name in (("americans", "Americans"), ("koryak", "Koryak"),
+                       ("russians", "Russians")):
+        entry(tmp_path, f"people:{slug}", canonical=name,
+              aliases=[("Tannit", False)], gloss=f"The {name}.")
+    card = tmp_path / "edition" / "entities" / "disambig" / "tannit.md"
+    card.parent.mkdir(parents=True)
+    card.write_text("# disambig:tannit\n\n- status: proposed\n"
+                    "- order: people:koryak people:russians\n\n"
+                    "## gloss\n\nFirst the [[people:koryak]], then others.\n",
+                    encoding="utf-8")
+    from starlette.testclient import TestClient
+
+    from harness.web import Sessions, create_app
+
+    c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="edition"))
+    bare = c.get("/edition/partial/entity/disambig/tannit").text
+    assert "First the" in bare and "proposed" in bare
+    order = [bare.index(f"data-ref='people:{s}'>") for s in ("koryak", "russians",
+                                                              "americans")]
+    assert order == sorted(order)
+    assert "The usual sense comes first." in bare
+
+
 def test_a_disambiguation_nobody_contests_says_so(tmp_path):
     entry(tmp_path, "people:eskimo", aliases=[("Eskimo", True)])
     from starlette.testclient import TestClient

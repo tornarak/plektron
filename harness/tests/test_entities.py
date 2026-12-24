@@ -1051,13 +1051,36 @@ def test_a_word_ruling_must_reach_an_alias(tmp_path):
     assert any("a slug" in e for e in E.check(tmp_path)["errors"])
 
 
-def test_a_disambiguation_is_never_a_file(tmp_path):
-    """Derived from the claims; a file under `disambig/` would be a second
-    statement of the member list, free to drift from the first."""
-    p = tmp_path / "edition" / "entities" / "disambig" / "eskimo.md"
-    p.parent.mkdir(parents=True)
-    p.write_text("# disambig:eskimo — Eskimo\n\n- status: ratified chukchi\n\n"
-                 "## aliases\n\n| form | lang | auto | note |\n|---|---|---|---|\n\n"
-                 "## gloss\n\nx\n", encoding="utf-8")
+def _card(root: Path, slug: str, text: str) -> Path:
+    p = root / "edition" / "entities" / "disambig" / f"{slug}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def test_a_card_file_never_lists_members(tmp_path):
+    """Its members are the claims'; an alias table in a card file would be a
+    second statement of the member list, free to drift from the first."""
+    _card(tmp_path, "eskimo", "# disambig:eskimo\n\n- status: proposed\n\n"
+          "## aliases\n\n| form | lang | auto | note |\n|---|---|---|---|\n\n"
+          "## gloss\n\nx\n")
     errors = E.check(tmp_path)["errors"]
-    assert any("never a file" in e for e in errors), errors
+    assert any("one section is `## gloss`" in e for e in errors), errors
+
+
+def test_a_card_file_is_held_to_the_card_the_claims_derive(tmp_path):
+    entry(tmp_path, "people:koryak", aliases=[("Tannit", False)])
+    entry(tmp_path, "people:russians", aliases=[("Tannit", False)])
+    entry(tmp_path, "people:chuvans", aliases=[("Chuvantzy", True)])
+    _card(tmp_path, "tannit", "# disambig:tannit\n\n- status: proposed\n"
+          "- order: people:koryak people:chuvans\n\n## gloss\n\n[[people:nobody]]\n")
+    _card(tmp_path, "eskimo", "# disambig:eskimo\n\n- status: proposed\n\n"
+          "## gloss\n\nx\n")
+    errors = E.check(tmp_path)["errors"]
+    assert any("ranks people:chuvans" in e for e in errors), errors
+    assert any("[[people:nobody]] resolves to nothing" in e for e in errors)
+    assert any("disambig:eskimo is no card the claims derive" in e for e in errors)
+    card = E.cards(tmp_path)["disambig:tannit"]
+    assert E.card_members(card, ["people:chuvans", "people:koryak",
+                                 "people:russians"]) == [
+        "people:koryak", "people:chuvans", "people:russians"]

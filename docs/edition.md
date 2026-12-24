@@ -590,6 +590,17 @@ by the river alone, while the book uses it for a district, a bay, an estuary, a 
 and (as *Anadyrsk*) a fortress — so a contested form is curated against its
 concordance, not its alias note (`/curate-entities`).
 
+**A card may carry the editor's account of the word, never its members**
+(the editor, 2026-12-23). An alphabetical list is no account of a word: it set
+the Americans first under *taˊn˙ñɪt*, which named the Koryak and the rest by
+extension. A file under `edition/entities/disambig/`, `parse_card`'s, holds
+`- status:`, `- title:` (one of the card's forms, to head it), `- order:` (the
+members it ranks, the usual sense first) and `## gloss`, the account, above
+the list. The members stay the claims': a card file holding aliases is refused,
+one naming no card the claims derive is refused, and `order:` may rank only
+members, so a sense minted later still lists, after the ranked. A `proposed`
+account renders with its pill until the editor sets it `ratified`.
+
 **Forms that are one word share one card, by ruling** (the editor, 2026-12-23).
 A card is keyed by the form's address, so a plural, a stress set elsewhere, the
 cases of a Russian noun and one word in two notations each had a card of their

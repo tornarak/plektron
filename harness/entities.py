@@ -819,6 +819,8 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
     if not d.is_dir():
         return out
     for p in sorted(d.glob("*/*.md")):
+        if p.parent.name == DISAMBIG:
+            continue            # a card's authored account, not an entry (`cards`)
         rec = for_text(parse(p.read_text(encoding="utf-8"), where=str(p)), root)
         rec["dir_class"] = p.parent.name
         rec["stem"] = p.stem
@@ -1082,6 +1084,76 @@ def auto_forms(idx: dict[str, list[dict]]) -> dict[str, str]:
         if c["auto"] and c["status"] == "ratified":
             out[form] = c["id"]
     return out
+
+
+#: The two states a card's account can be in: an editor's words, or a draft.
+CARD_STATUSES = ("proposed", "ratified")
+_CARD_FIELD = re.compile(r"^-\s+([a-z]+):\s*(.*?)\s*$", re.M)
+
+
+def parse_card(text: str, where: str = "") -> dict:
+    """A disambiguation card's authored part → `{id, status, order, gloss}`.
+
+    **The editor's account of the word, and the order of its senses; never its
+    members.** The members are derived from the claims (`disambiguations`), so a
+    file cannot list them, and a card file holding aliases is refused: that is the
+    second statement of the member list the derivation exists to prevent. What a
+    card cannot derive is what the word *is* — that *taˊn˙ñɪt* named the Koryak
+    first and the others by extension — and which sense to read first. So the
+    file holds `- order:`, the members it ranks, primary first, and `## gloss`,
+    the account. A member the order leaves out still lists, after the ranked."""
+    text = unicodedata.normalize("NFD", text)
+    at = f"{where}: " if where else ""
+    m = re.match(r"\s*#\s+(\S+)\s*$", text, re.M)
+    if not m or not m.group(1).startswith(f"{DISAMBIG}:"):
+        raise Malformed(f"{at}a card's heading is `# {DISAMBIG}:SLUG`")
+    ident = m.group(1)
+    first = _SECTION.search(text)
+    head = text[:first.start()] if first else text
+    fields: dict[str, str] = {}
+    for f in _CARD_FIELD.finditer(head):
+        if f.group(1) in fields:
+            raise Malformed(f"{at}`{f.group(1)}:` given twice")
+        fields[f.group(1)] = f.group(2)
+    unknown = set(fields) - {"status", "order", "title"}
+    if unknown:
+        raise Malformed(f"{at}{', '.join(sorted(unknown))}: a card holds `status:`, "
+                        f"`title:` and `order:` and nothing else; its members are "
+                        f"the claims'")
+    if fields.get("status") not in CARD_STATUSES:
+        raise Malformed(f"{at}status {fields.get('status')!r} — one of "
+                        f"{', '.join(CARD_STATUSES)}")
+    sections = {s.group(1).lower(): s for s in _SECTION.finditer(text)}
+    if set(sections) - {"gloss"}:
+        raise Malformed(f"{at}a card's one section is `## gloss`: an alias table "
+                        f"here would list members, which the claims decide")
+    gloss = ""
+    if "gloss" in sections:
+        gloss = text[sections["gloss"].end():].strip()
+    order = fields.get("order", "").split()
+    if len(set(order)) != len(order):
+        raise Malformed(f"{at}`order:` names an entry twice")
+    # `title:` heads the card: a word's own name, where its spellings sorted would
+    # put "Tang" over *taˊn˙ñɪt*. It must be one of the card's forms (`check`).
+    return {"id": ident, "status": fields["status"], "order": order,
+            "title": fields.get("title", ""), "gloss": gloss or UNWRITTEN}
+
+
+def cards(root: Path = Path(".")) -> dict[str, dict]:
+    """Every authored card, `{id: card}`, from `edition/entities/disambig/`."""
+    d = ent_dir(root) / DISAMBIG
+    out: dict[str, dict] = {}
+    for p in sorted(d.glob("*.md")) if d.is_dir() else []:
+        card = parse_card(p.read_text(encoding="utf-8"), where=str(p))
+        out[card["id"]] = {**card, "path": str(p), "stem": p.stem}
+    return out
+
+
+def card_members(card: dict | None, ids: list[str]) -> list[str]:
+    """A card's members in reading order: the ones its `order:` ranks, as ranked,
+    then the rest as the derivation sorts them."""
+    ranked = [i for i in (card or {}).get("order", []) if i in ids]
+    return ranked + [i for i in ids if i not in ranked]
 
 
 def disambig_id(form: str, claims: list[dict] = ()) -> str:
@@ -1581,6 +1653,8 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     d = ent_dir(root)
     if d.is_dir():
         for p in ptrack(sorted(d.glob("*/*.md")), tick):
+            if p.parent.name == DISAMBIG:
+                continue        # checked below, against the cards the claims derive
             try:
                 rec = for_text(parse(p.read_text(encoding="utf-8"), where=str(p)),
                                root)
@@ -1590,12 +1664,12 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
             rec["dir_class"] = p.parent.name
             rec["stem"] = p.stem
             rec["path"] = str(p)
-            if DISAMBIG in (rec["class"], rec["dir_class"]):
+            if rec["class"] == DISAMBIG:
                 errors.append(
                     f"{p}: `{DISAMBIG}:` is derived from the alias tables — a "
-                    f"form two or more entries claim — and is never a file. To "
-                    f"change what a disambiguation lists, change the claims; an "
-                    f"authored note on one is not built yet")
+                    f"form two or more entries claim — and is never an entry. Its "
+                    f"members are the claims; the editor's account of the word "
+                    f"is a card file under `{DISAMBIG}/` (`parse_card`)")
             if rec["class"] != rec["dir_class"]:
                 errors.append(
                     f"{p}: the heading says `{rec['class']}:` and the directory "
@@ -1834,13 +1908,43 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     # Two contested spellings sharing one card's address is a card that lists
     # both sets of claimants under one heading: true of each, and still worth a
     # human's yes, since it was the slug rule's doing and nobody's choice.
-    for d in disambiguations(idx).values():
+    derived = disambiguations(idx)
+    for d in derived.values():
         if d["clash"]:
             errors.append(
                 f"{d['id']} is the address of more than one contested spelling "
                 f"({', '.join(repr(f) for f in d['forms'])}), so one card lists "
-                f"{', '.join(d['ids'])}. Rename one claimant's alias or accept "
-                f"that they are one question")
+                f"{', '.join(d['ids'])}. Rename one claimant's alias, or declare "
+                f"them one word in `rulings/{rulings.WORDS}`")
+
+    # **A card's account is held to the card the claims derive**: it must name
+    # one, rank only its members, and link only what resolves.
+    try:
+        authored = cards(root)
+    except Malformed as e:
+        errors.append(str(e))
+        authored = {}
+    for ident, card in authored.items():
+        where = card["path"]
+        slug = ident.split(":", 1)[1]
+        if card["stem"] != slug:
+            errors.append(f"{where}: named {card['stem']!r}, but its heading is "
+                          f"{ident!r}")
+        held = derived.get(ident)
+        if held is None:
+            errors.append(f"{where}: {ident} is no card the claims derive — no two "
+                          f"entries claim its forms, so there is nothing to explain")
+            continue
+        if card["title"] and card["title"] not in held["forms"]:
+            errors.append(f"{where}: `title: {card['title']}` is none of the card's "
+                          f"forms ({', '.join(held['forms'])})")
+        stray = [i for i in card["order"] if i not in held["ids"]]
+        if stray:
+            errors.append(f"{where}: `order:` ranks {', '.join(stray)}, which "
+                          f"claim none of the card's forms ({', '.join(held['ids'])})")
+        for link in WIKILINK.findall(card["gloss"]):
+            if link not in store and link not in derived:
+                errors.append(f"{where}: [[{link}]] resolves to nothing")
 
     # **A worklist, never a gate.** An alias whose language nobody has stated is
     # not a defect — most of the store's forms are the book's own English and
