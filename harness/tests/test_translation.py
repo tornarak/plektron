@@ -219,6 +219,30 @@ def test_a_printed_line_end_in_prose_english_sets_nothing(tmp_path):
     assert "News of the<br>Academy." in doc["notes"][0]["html"]
 
 
+def test_a_paragraphed_block_the_page_turn_cut_is_joined_across_it():
+    """The chapter view rejoins a paragraph the leaf break cut. With the English
+    in paragraphs of its own, the turn falls between the last English paragraph
+    of one leaf and the first of the next: those two become one, with the mark
+    inside, and the rest follow, English first and the one source after."""
+    from lxml import html as LH
+
+    from harness.web import edition
+
+    into = LH.fragment_fromstring(
+        '<div class="tr"><p class="en">One.</p><p class="en">Then she said: “How-</p>'
+        '<p class="src">… «Од-</p></div>')
+    frm = LH.fragment_fromstring(
+        '<div class="tr"><p class="opens-continued en">ever, they have gone.”</p>'
+        '<p class="en">Next day.</p><p class="opens-continued src">нако ушли.»</p></div>')
+    assert edition._halves(frm)[0].get("class") == "opens-continued en"
+    edition._join_translated(into, frm, '<span class="leaf-at">[2]</span>')
+    ps = [(p.get("class"), p.text_content()) for p in into]
+    assert ps == [("en", "One."),
+                  ("en", "Then she said: “How-[2]ever, they have gone.”"),
+                  ("en", "Next day."),
+                  ("src", "… «Од-[2]нако ушли.»")]
+
+
 def test_a_paragraph_break_must_end_a_sentence(tmp_path):
     text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))

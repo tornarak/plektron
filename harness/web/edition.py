@@ -1530,16 +1530,49 @@ def _turn_word(open_p, first, ref: str, idx: dict, words=frozenset(), *, rules,
     return True
 
 
+def _tr_parts(el) -> tuple[list, object] | None:
+    """A translated block's English paragraphs and its one source paragraph, or
+    None where `el` is not one. **The English may be several paragraphs**
+    (`translation.PARA`), and the source is always the one printed block."""
+    if el.tag != "div" or "tr" not in (el.get("class") or "").split():
+        return None
+    en = [k for k in el if k.tag == "p" and "en" in (k.get("class") or "").split()]
+    src = [k for k in el if k.tag == "p" and "src" in (k.get("class") or "").split()]
+    return (en, src[0]) if en and len(src) == 1 else None
+
+
 def _halves(el) -> list | None:
     """The paragraph(s) a leaf-break join works on: a `<p>` is one, a translated
-    block (`<div class="tr">`, English then source) is its two `<p>`s; anything
-    else is not a paragraph and never joins."""
+    block (`<div class="tr">`) is its first English paragraph and its source;
+    anything else is not a paragraph and never joins. The first English
+    paragraph is the one that carries the leaf's `opens-` class."""
     if el.tag == "p":
         return [el]
-    if el.tag == "div" and "tr" in (el.get("class") or "").split():
-        ps = [k for k in el if k.tag == "p"]
-        return ps if len(ps) == 2 else None
-    return None
+    parts = _tr_parts(el)
+    return None if parts is None else [parts[0][0], parts[1]]
+
+
+def _join_translated(into, frm, mark: str) -> None:
+    """Join translated block `frm`, the next leaf's continuation, onto `into`.
+
+    The English that the turn cut is the last English paragraph of `into` and the
+    first of `frm`, and they become one, with the leaf's mark where the page
+    turned. The source joins the same way, half to half. Whatever English
+    paragraphs `frm` carries after its first follow inside `into`, before the
+    source, so the block keeps English first and the source behind it."""
+    (o_en, o_src), (f_en, f_src) = _tr_parts(into), _tr_parts(frm)
+    for a, b in ((o_en[-1], f_en[0]), (o_src, f_src)):
+        marked = LH.fragment_fromstring(mark)
+        # A word the turn cut (`Од-`/`нако`, "How-"/"ever") stays as printed,
+        # hyphen and all, with no space set into it; whether the hyphen is the
+        # word's own is a lexicon's question, which only the untranslated path asks.
+        cut = a.text_content().rstrip().endswith("-")
+        marked.tail = ("" if cut else " ") + (b.text or "")
+        a.append(marked)
+        for child in list(b):
+            a.append(child)
+    for p in f_en[1:]:
+        o_src.addprevious(p)
 
 
 def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset(),
@@ -1592,20 +1625,15 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
                      and len(_halves(first)) == len(_halves(open_p))
                      and "opens-continued" in (_halves(first)[0].get("class") or "").split())
         if continues and first.tag != "p":
-            # **A translated paragraph is two, joined half to half**: the English
-            # to the English and the source to the source, each with the leaf's
-            # mark where the page turned (`tei_html.Renderer.translated`).
+            # **A translated paragraph is joined half to half**: the English to
+            # the English and the source to the source, each with the leaf's
+            # mark where the page turned (`_join_translated`).
             at = items.index(open_p)
             between = items[at + 1:]
             del items[at:]
             items.extend(between)
             items.extend(blocks[:lead])
-            for into, frm in zip(_halves(open_p), _halves(first), strict=True):
-                marked = LH.fragment_fromstring(mark)
-                marked.tail = " " + (frm.text or "")
-                into.append(marked)
-                for child in list(frm):
-                    into.append(child)
+            _join_translated(open_p, first, mark)
             items.append(open_p)
             rest = blocks[lead + 1:]
         elif continues:
