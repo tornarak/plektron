@@ -741,7 +741,8 @@ html.show-source .toc-title .src::before, html.show-source .c-n.src::before { co
 /* A Chukchi form's spelling in The Chukchee's notation, set after its first
    occurrence on a page (`tei_html.Renderer._counterpart`). All three are rule
    output, and the title says which: attested there (upright), uncertain (`cf.`),
-   imputed (`*`, italic). Smaller than the text and in the UI face, so the
+   imputed (`*`, italic) — or the editor's link, `lexicon link`, upright like an
+   attested one and titled as the editor's. Smaller than the text and in the UI face, so the
    printed form stays the word and this reads as apparatus beside it. */
 .cp { font-family:var(--ui); font-size:.82em; white-space:nowrap; color:var(--fg) }
 .cp a { color:inherit; text-decoration:underline dotted; text-underline-offset:.15em }

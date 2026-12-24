@@ -135,6 +135,33 @@ def test_a_resolving_see_is_not(tmp_path):
     assert lex.check(tmp_path)["ok"]
 
 
+def test_a_link_is_written_on_its_own_line_above_the_note():
+    """`_FIELD`'s trailing whitespace runs on through the blank lines, and a field
+    set at the match's end was glued onto `## editor's note`: the link read back
+    as "Taˊn˙ñɪt## editor's note"."""
+    text = "# та́ньга\n\n- status: proposed\n\n## editor's note\n\n(unwritten)\n"
+    new = lex.set_field(text, "counterpart", "Taˊn˙ñɪt")
+    rec = lex.parse(new)
+    assert rec["counterpart"] == lex.norm_form("Taˊn˙ñɪt")
+    assert rec["note"] == "(unwritten)" and rec["status"] == "proposed"
+    again = lex.set_field(new, "counterpart", "taˊn˙ñɪt")      # replaced, not added
+    assert again.count("- counterpart:") == 1
+    assert lex.parse(again)["counterpart"] == lex.norm_form("taˊn˙ñɪt")
+
+
+def test_a_link_must_name_a_form_the_other_text_prints(tmp_path, monkeypatch):
+    p = entry(tmp_path, "та́ньга")
+    p.write_text(lex.set_field(p.read_text(encoding="utf-8"), "counterpart",
+                               "Tangit"), encoding="utf-8")
+    monkeypatch.setattr(lex, "attested_elsewhere",
+                        lambda root: {lex.norm_form("Taˊn˙ñɪt")})
+    got = lex.check(tmp_path)
+    assert any("no ratified form of the other text" in e for e in got["errors"])
+    p.write_text(lex.set_field(p.read_text(encoding="utf-8"), "counterpart",
+                               "Taˊn˙ñɪt"), encoding="utf-8")
+    assert lex.check(tmp_path)["ok"]
+
+
 def test_nothing_derived_may_be_written_into_a_file(tmp_path):
     """**The load-bearing negative.** A `## glosses` or `## attestations`
     section is not merely unused — it is a second copy of a fact the card

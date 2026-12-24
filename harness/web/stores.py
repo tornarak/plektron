@@ -822,27 +822,38 @@ def _counterparts(root: Path):
     from .. import counterpart
     if counterpart.table(root) is None or not (root / "edition" / "translations").is_dir():
         return None
-    return _counterparts_once(str(root), counterpart.table(root).path.stat().st_mtime_ns)
+    return _counterparts_once(str(root), counterpart.table(root).path.stat().st_mtime_ns,
+                              stamp(_lexicon_files(root)))
+
+
+def _lexicon_files(root: Path) -> list[Path]:
+    """The lexicon's entries, whose `counterpart:` the English sets: the editor's
+    links, in every key that depends on them, so a link shows as it is written."""
+    from ..lexicon import lex_dir
+    d = lex_dir(Path(root))
+    return sorted(d.glob("*.md")) if d.is_dir() else []
 
 
 @lru_cache(maxsize=4)
-def _counterparts_once(root: str, _table: int):
+def _counterparts_once(root: str, _table: int, _links: bytes):
     """**The other text's index once per process**, as `_known_once` and for its
     reason: keying every render on *The Chukchee*'s `gt/ocr/` cost 0.06 s a page
     (2026-12-23). The price: a running server sets a counterpart from that text as
     it stood at start, until a restart. The table itself is in the page's key, and
     a site build is a fresh process, so it is exact."""
     from .. import addresses, counterpart, layout
+    from .. import lexicon as lex
     r = Path(root)
     t = counterpart.table(r)
     oidx = counterpart.other_index(r, t)
+    links = {f: rec["counterpart"] for f, rec in lex.load(r).items() if rec["counterpart"]}
     other = t.other_root(r)
     cards = _known(other)
     base = layout.site_base(other)
 
     @cache
     def reading(form: str) -> dict | None:
-        out = counterpart.reading(form, r, t, oidx)
+        out = counterpart.reading(form, r, t, oidx, links)
         if out and out["status"] != "imputed" and out["spelling"] in cards:
             out = {**out, "href": f"{base}/{addresses.lexicon(out['spelling'])}"}
         return out
@@ -899,7 +910,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
 
     key = stamp([Path(root) / "edition" / "toc.json",
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
-                 Path(root) / counterpart.CONFIG])
+                 Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root))])
     page = file_digest(Path(path))
     if page is None:
         # A missing file is not cached at all — absence is the ordinary state of a

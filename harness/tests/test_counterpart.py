@@ -137,6 +137,19 @@ def test_with_no_counterpart_the_spelling_is_imputed_and_says_where_it_chose(t, 
     assert set(r["hedged"]) >= {nfd("ө"), "к", "е"}
 
 
+def test_the_editors_link_wins_over_the_rule(t, oidx):
+    """`та́ньга` is *Taˊn˙ñɪt* (the editor, 2026-12-23), which no pair derives:
+    the rule imputes *taˊnga*. A link is set confirmed, whatever the rule says,
+    and keyed by the stem the English carries."""
+    assert cp.reading(nfd("та́ньга"), MATERIALS, t, oidx)["status"] == "imputed"
+    links = {nfd("та́ньга"): nfd("Taˊn˙ñɪt")}
+    idx = cp.index_forms({nfd("Taˊn˙ñɪt"): {"form": nfd("Taˊn˙ñɪt"),
+                                            "refs": {"1-039", "1-040"}, "lines": []}}, t)
+    r = cp.reading(nfd("та́ньга"), MATERIALS, t, idx, links)
+    assert (r["status"], r["spelling"], r["pages"]) == ("confirmed", nfd("Taˊn˙ñɪt"), 2)
+    assert cp.reading(nfd("та́ньга’ми"), MATERIALS, t, idx, links)["status"] == "confirmed"
+
+
 def test_an_imputed_spelling_that_leaves_a_glyph_unmapped_is_not_shown(t, oidx):
     """`є̆`'s breve and `с̧` are in no pair: a spelling still holding them would
     look like one that handled them."""

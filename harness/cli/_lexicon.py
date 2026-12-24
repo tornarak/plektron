@@ -249,6 +249,18 @@ def register(cli):
     arg(p, "forms", nargs=-1, required=True, metavar="FORM")
     opt(p, "--commit", is_flag=True, help="write the change")
 
+    p = action(g, "link", run_link,
+               help="the editor's link: FORM is the same word as OTHER, which the "
+               "other text prints (`counterpart:`). The English sets OTHER beside "
+               "FORM ahead of anything the correspondence table finds, marked as "
+               "the editor's. Refused where OTHER is no ratified form of the other "
+               "text. Creates FORM's entry where it has none"
+               "\n\nFORM: the form as this text prints it\n\nOTHER: the form as "
+               "the other text prints it, e.g. `Taˊn˙ñɪt`")
+    arg(p, "form", metavar="FORM")
+    arg(p, "other", metavar="OTHER")
+    opt(p, "--commit", is_flag=True, help="write the link")
+
 
 LEX_TEMPLATE = """# {form}
 
@@ -348,6 +360,40 @@ def run_ratify(a) -> int:
         rows.append({"form": f, "was": "proposed", "now": "ratified",
                      "wrote": bool(a.commit)})
     out(a, rows)
+    return 0
+
+
+def run_link(a) -> int:
+    form, other = lex.norm_form(str(a.form)), lex.norm_form(str(a.other))
+    if not form or not other:
+        raise ValueError("FORM and OTHER are both needed")
+    known = lex.attested_elsewhere(a.root)
+    if known is None:
+        raise ValueError("no text in this workspace declares a counterpart table "
+                         "(`config/counterpart.json`), so there is no other text "
+                         "to link into")
+    if other not in known:
+        near = sorted(k for k in known if k.casefold() == other.casefold())
+        out(a, {"form": form, "other": other, "wrote": False,
+                "means": "refused: the other text prints no such form"
+                         + (f" (did you mean {', '.join(near)}?)" if near else "")})
+        return 1
+    p = lex.path_for(form, a.root)
+    existed = p.exists()
+    text = (p.read_text(encoding="utf-8") if existed
+            else LEX_TEMPLATE.format(form=form, extra=""))
+    new = lex.set_field(text, "counterpart", other, where=str(p))
+    # Parsed before it is written: a link that would not load fails here.
+    if lex.parse(new, where=str(p))["counterpart"] != other:
+        raise ValueError(f"{p}: the link did not read back as {other!r}")
+    if a.commit and new != text:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(new, encoding="utf-8")
+    out(a, {"form": form, "other": other, "path": str(p),
+            "created": not existed,
+            "wrote": bool(a.commit) and new != text,
+            "means": ("unchanged" if new == text else "written" if a.commit
+                      else "would write — pass --commit")})
     return 0
 
 

@@ -300,7 +300,10 @@ reading made with the other spelling in view agrees by construction: two
 witnesses collapsed into one, and the page says so. The reader's contract keeps
 the scan as the source and forbids respelling a form to match.
 
-**The editor confirms a link** in review, against the scan. The confirmed link is
+**The editor confirms a link** in review, against the scan, or forces one the
+table cannot find (`lexicon link FORM OTHER`, 2026-12-23: `та́ньга` is *Taˊn˙ñɪt*,
+a Russianization no pair derives). It is the entry's `counterpart:`, and the
+English sets it **confirmed**, ahead of every rule-made reading. The confirmed link is
 `#ed` and lives in the Cyrillic form's entry in the shared `edition/lexicon/`,
 whose identity is the exact surface form with no language, so a Materials form
 has its entry beside *The Chukchee*'s. It is a new relation, "the same word in

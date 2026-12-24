@@ -143,8 +143,48 @@ def parse(text: str, where: str = "") -> dict:
         # derived at render time, as `property_rows` does for `contains`: a
         # hand-maintained back-link is two facts that will disagree.
         "see": norm_form(one("see")),
+        # **The same word in another notation**, as the other text prints it: the
+        # editor's link (`lexicon link`), `#ed`, which the English sets beside
+        # the form ahead of anything the correspondence table finds
+        # (`counterpart.reading`). Unlike `see:`, a claim that the two are one word.
+        "counterpart": norm_form(one("counterpart")),
         "note": sections.get(NOTE, "").strip(),
     }
+
+
+def set_field(text: str, key: str, value: str, where: str = "") -> str:
+    """`text` with field `key` set to `value`: the line replaced where there is one,
+    else added after `- status:`. Through `_FIELD` and over the region `parse`
+    reads, for `set_status`'s reason."""
+    at = f"{where}: " if where else ""
+    first = _SECTION.search(text)
+    head = text[:first.start()] if first else text
+    status_end = None
+    for m in _FIELD.finditer(head):
+        if m.group(1) == key:
+            s, e = m.span(2)
+            return text[:s] + value + text[e:]
+        if m.group(1) == "status":
+            # The value's end, not the match's: `_FIELD`'s trailing `\s*` runs
+            # on through the blank lines, so the match ends at the next heading
+            # and a field put there was glued onto `## editor's note`.
+            status_end = m.end(2)
+    if status_end is None:
+        raise Malformed(f"{at}no `- status:` field above the first `##` section")
+    return text[:status_end] + f"\n- {key}: {value}" + text[status_end:]
+
+
+def attested_elsewhere(root: Path) -> set[str] | None:
+    """Every form a text's counterpart table matches against — the other text's
+    ratified index — over the workspace's texts that declare one, or None where
+    none does. What a `counterpart:` must name."""
+    from . import counterpart, intertext
+    out: set[str] | None = None
+    for t in intertext.texts(root).values():
+        tab = counterpart.table(t)
+        if tab is not None:
+            out = (out or set()) | set(counterpart.other_index(t, tab)["forms"])
+    return out
 
 
 def set_status(text: str, status: str, where: str = "") -> str:
@@ -236,6 +276,21 @@ def check(root: Path = Path(".")) -> dict:
                 f"nothing reads as a resolved one")
         if rec["see"] == form:
             errors.append(f"{rec['path']}: `see:` points at its own form")
+
+    # **A link names a form the other text prints**, or it is a spelling nobody
+    # printed passed off as one that was. Read only where some entry links.
+    linked = {f: r for f, r in store.items() if r["counterpart"]}
+    if linked:
+        known = attested_elsewhere(root)
+        for rec in linked.values():
+            if known is None:
+                errors.append(f"{rec['path']}: `counterpart:` but no text in the "
+                              "workspace declares a counterpart table to link into")
+            elif rec["counterpart"] not in known:
+                errors.append(
+                    f"{rec['path']}: `counterpart: {rec['counterpart']}` is no "
+                    "ratified form of the other text. Link the form exactly as "
+                    "it is printed there")
 
     # The language rulings are the cards' languages, though they live in
     # `rulings/languages/`; a malformed table is this gate's error like any other.

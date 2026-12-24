@@ -1447,7 +1447,7 @@ entry.
 ```
 
 ### lexicon check
-**Does** the store gate: every file parses, every identity is unique, every file is named by its heading's address, every `see:` resolves.
+**Does** the store gate: every file parses, every identity is unique, every file is named by its heading's address, every `see:` resolves, and every `counterpart:` names a ratified form of the other text (`lexicon link`).
 **Reads** `edition/lexicon/`. **Writes** — **Exit** 1 on any defect.
 **Note** a form `handle_key` cannot spell is **reported, never fatal**. Three of the corpus's 609 carry a character outside the inventory (`Kereˊt-kun’s`, `□ña`). The entry is fine and has its address; what it has not got is a typeable key, so `lexicon lookup` cannot reach it by one.
 ```
@@ -1489,6 +1489,15 @@ entry.
 **Note** unlike `entity ratify` this licenses no rule — nothing links a form because its note was ratified. It says the note has been read against the pages the form occurs on.
 ```
 --commit         write the change
+--root --json --toon --pager
+```
+
+### lexicon link FORM OTHER
+**Does** the editor's link: FORM, as this text prints it, is the same word as OTHER, as the other text prints it. Written as FORM's `counterpart:`, creating its entry (at `proposed`, as `lexicon new` writes one) where it has none, or replacing the link it had.
+**Reads** `edition/lexicon/`, `config/counterpart.json` and the other text's ratified index. **Writes** `edition/lexicon/<stem>-<hash8>.md`, with `--commit`. **Exit** 0; 1 where OTHER is no ratified form of the other text, with a case-folded near miss offered.
+**Note** **the one link the English takes over the rule.** The correspondence table can only find what it can derive: `та́ньга` is a Russianization of *taˊn˙ñɪt* (the editor, 2026-12-23), and no pair turns `нь` into *n˙ñ*, so the rule imputed *\*taˊnga*. A linked form is set **confirmed**, upright and linked to the other text's card, titled as the editor's (`counterpart.reading`). Unlike `see:` it claims the two are one word. Only this verb writes the field, and only with `--commit`, so the link is `#ed` whatever the entry's status says about its note.
+```
+--commit         write the link
 --root --json --toon --pager
 ```
 

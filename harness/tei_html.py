@@ -1280,7 +1280,10 @@ class Renderer:
             return ""
         sp, n = escape(r["spelling"]), r.get("pages", 0)
         pages = f"{n} page{'' if n == 1 else 's'}"
-        if r["status"] == "exact":
+        if r["status"] == "confirmed":
+            label, title = sp, (f"The Chukchee prints this word as {r['spelling']} "
+                                f"({pages}). Linked by the editor.")
+        elif r["status"] == "exact":
             label, title = sp, (f"The Chukchee prints this word as {r['spelling']} "
                                 f"({pages}). Matched by rule, not yet confirmed.")
         elif r["status"] == "near":
