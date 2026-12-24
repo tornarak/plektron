@@ -1414,10 +1414,10 @@ is not foreign at all. `status` is
 | ӄа́а-ва́ырђын | ckt | proposed | "частную / «оленью вѣру» (ӄа́а-ва́ырђын)"; said of the Chukchi near Russian settlements |
 | Та́н̀ӈен | ckt | proposed | "Та́н̀ӈен wе́т̀һаw — собственно «таньгинское слово». Въ чукотскомъ языкѣ" |
 | wе́т̀һаw | ckt | proposed | "Въ чукотскомъ языкѣ / есть около десятка словъ, которыя чукчи называютъ русскими, таньгинскими"; heading words Та́н̀ӈен wе́т̀һаw are Chukchi |
-| кама́к | ckt | proposed | "Эти слова употребляются исключительно въ чукотско-русскомъ жаргонѣ"; gloss: “болѣзнь”. Bogoras is inclined to think them Chuvan in origin |
-| кама́ката | ckt | proposed | "Эти слова употребляются исключительно въ чукотско-русскомъ жаргонѣ"; кама́ката, gloss: “умирать”. Chuvan origin only suspected |
-| кајтака́lђын | ckt | proposed | "кајтака́lђын — «братъ», рыђна́lђын — «волкъ»"; gloss: “братъ”. In the Chukchi-Russian jargon; Chuvan origin only suspected |
-| рыђна́lђын | ckt | proposed | "рыђна́lђын — «волкъ», эӈэ́ӈ"; gloss: “волкъ”. In the Chukchi-Russian jargon; Chuvan origin only suspected |
+| кама́к | kpy | proposed | "Эти слова употребляются исключительно въ чукотско-русскомъ жаргонѣ"; gloss: “болѣзнь”. Bogoras is inclined to think them Chuvan in origin; aligned with The Chukchee (the editor's ruling in The Chukchee: "Kaˊmak means in Koryak “evil spirit,”") |
+| кама́ката | kpy | proposed | "Эти слова употребляются исключительно въ чукотско-русскомъ жаргонѣ"; кама́ката, gloss: “умирать”. Chuvan origin only suspected; aligned with The Chukchee (the plural of кама́к; the editor's ruling in The Chukchee: "Kaˊmak means in Koryak “evil spirit,”") |
+| кајтака́lђын | kpy | proposed | "кајтака́lђын — «братъ», рыђна́lђын — «волкъ»"; gloss: “братъ”. In the Chukchi-Russian jargon; Chuvan origin only suspected; aligned with The Chukchee (as The Chukchee rules Kaitakaˊlhɪn, Koryak) |
+| рыђна́lђын | kpy | proposed | "рыђна́lђын — «волкъ», эӈэ́ӈ"; gloss: “волкъ”. In the Chukchi-Russian jargon; Chuvan origin only suspected; aligned with The Chukchee (as The Chukchee rules Rɪhnaˊlhɪn, Koryak) |
 | эӈэ́ӈ | ckt | proposed | "отъ эӈэ́ӈ — «шаманскій духъ, богъ»"; also in the Chukchi-Russian jargon list on 1-028 |
 | а́таl-та́н̀ӈыт | ckt | proposed | "чуванцы а́таl-та́н̀ӈыт (э́тэl/а́таl / есть національное имя чуванцевъ)"; the Chukchi name for the Chuvantzy |
 | ча́ј | ckt | proposed | "ча́ј — «чай»"; "получили / въ языкѣ полное право гражданства"; gloss: “чай”. Russian loan in Chukchi |
@@ -1439,7 +1439,7 @@ is not foreign at all. `status` is
 | Муłу́wђі | ckt | proposed | "Въ сказкѣ о сынѣ Муłу́wђі (№ 84)"; a name in a Chukchi tale |
 | ме́lђы-та́н̀ӈыт | ckt | proposed | "получили у чукочъ названіе огнивныхъ таньговъ — / ме́lђы-та́н̀ӈыт" |
 | ђы́рђыр | ckt | proposed | "ђы́рђыр или өкка́мак, составляющіе / видоизмѣненія деревяннаго огнива, являются у чукочъ идолами" |
-| өкка́мак | ckt | proposed | "өкка́мак, составляющіе / видоизмѣненія деревяннаго огнива, являются у чукочъ идолами" |
+| өкка́мак | kpy | proposed | "өкка́мак, составляющіе / видоизмѣненія деревяннаго огнива, являются у чукочъ идолами"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak) |
 | ӄа́а-ра́мкын | ckt | proposed | "Ламутъ-тунгусъ по / чукотски ӄа́а-ра́мкын"; gloss: “оленный человѣкъ” |
 | ӄор-емте́ | ckt | proposed | "по / чукотски ӄа́а-ра́мкын «оленный человѣкъ», и въ частности ламутъ ӄор-емте́" |
 | ђырђо̀р-ра́мкын | ckt | proposed | "Жители вселенной, находящейся надъ нами, называются ђырђо̀р-ра́мкын"; gloss: “верхній народъ” |
@@ -1546,7 +1546,7 @@ is not foreign at all. `status` is
 | Каӈо́lђын’у | ckt | proposed | "Человѣкъ свертываетъ / Каӈо́lђын’у голову", in the Chukchi tale № 113 |
 | Ме́тыӈо | ckt | proposed | "Въ замѣчательномъ разсказѣ о Ме́тыӈо описы- / вается" |
 | ђеркыча́ўркын | ckt | proposed | "Въ чукотскомъ языкѣ для такого состоянія существуетъ / особый глаголъ ђеркыча́ўркын"; gloss: «уподобляться звѣрю» |
-| вэ́ӄӓн’а | ckt | proposed | "только приключенія одного изъ / «рыбныхъ товарищей», вэ́ӄӓн’а", in a Chukchi tale |
+| вэ́ӄӓн’а | ckt kpy | proposed | "только приключенія одного изъ / «рыбныхъ товарищей», вэ́ӄӓн’а", in a Chukchi tale; aligned with The Chukchee (the stem Вэ́ӄӓн, as The Chukchee rules veˊqän) |
 | а̂ӄӓlыlэ́тӄін | ckt | proposed | "сбивается уже на разсказъ / изъ разряда а̂ӄӓlыlэ́тӄін", a class of Chukchi tales |
 | та́н̀ӈен-lѵ́мӈыl | ckt | proposed | "Эти сказки / такъ и называются «русскими» (та́н̀ӈен-lѵ́мӈыl)" |
 | lые-та́н̀ӈыт | ckt | proposed | "а именно настоящими таньгами / (lые-та́н̀ӈыт) или коряками", the Chukchi term for the Koryak enemy |
@@ -1984,7 +1984,7 @@ is not foreign at all. `status` is
 | кэ́lэ | ckt | proposed | "къ / волку и къ злому духу совершенно одинаково относятся оленные" |
 | таӈ-кы́нмаl | ckt | proposed | in the sentence glossed "волку и къ злому духу совершенно одинаково относятся" |
 | нынте́нмыӄен | ckt | proposed | in the sentence glossed "совершенно одинаково относятся оленные" |
-| чаwчуwа́та | ckt | proposed | the subject, "злому духу совершенно одинаково относятся оленные" |
+| чаwчуwа́та | ckt ypk | proposed | the subject, "злому духу совершенно одинаково относятся оленные"; aligned with The Chukchee (the inflected Ча́wчуwат, as The Chukchee rules Čawčuwaˊt) |
 | чіпчі́ӈыlэт | ckt | proposed | a season of the herders: "«жадная суета», приблизительно во второй поло- / винѣ апрѣля"; gloss: “жадная суета” |
 | Тынпу́урђын’а | ckt | proposed | the teller: "Записано отъ чукчи Тынпу́урђын’а осенью 1897 года" |
 | а̂ттоора́lын | ckt | proposed | "«хозяинъ стойбища», собственно, человѣкъ, по- / ставившій свой шатеръ впереди"; gloss: “хозяинъ стойбища” |
@@ -2049,7 +2049,7 @@ is not foreign at all. `status` is
 | тан̀ӈе́ты | ckt | proposed | in the sentence glossed "«на рѣку къ русскимъ я / ушелъ»" |
 | ты́lӄӓтјӓ̂к | ckt | proposed | closes the sentence glossed "«на рѣку къ русскимъ я / ушелъ»" |
 | вэ́эмыlыт | ckt | proposed | "Чукчи поэтому и тѣхъ, и другихъ называютъ вэ́эмыlыт «порѣчане»"; gloss: “порѣчане” |
-| та́н̀ӈытан | ckt | proposed | the Chukchi name applied to others: "Имя та́н̀ӈытан собственно принадлежитъ корякамъ, также чуванцамъ" |
+| та́н̀ӈытан | ckt kpy | proposed | the Chukchi name applied to others: "Имя та́н̀ӈытан собственно принадлежитъ корякамъ, также чуванцамъ"; aligned with The Chukchee (as The Chukchee rules taˊn˙ñɪtan) |
 | lе́е-та́н̀ӈыт | ckt | proposed | the Chukchi name for the Koryak: "Въ частности коряки / называются lе́е-та́н̀ӈыт «настоящіе таньги»"; gloss: “настоящіе таньги” |
 | э́тэl/а́таl | ckt xcv | proposed | the Chuvan self-name, with a vowel-harmony pair inside the Chukchi compound: "есть національное имя чуванцевъ" |
 | Поӄо́с̧ӄан | ckt | proposed | "селеніе Походское на нижней Колымѣ въ 90 верстахъ отъ океана"; gloss: “селеніе Походское” |
@@ -2358,7 +2358,7 @@ is not foreign at all. `status` is
 | мі́рђын | ckt | proposed | "«дѣдъ»; ӈэ̀w-мі́рђын «бабушка»", notes to a Chukchi text; gloss: “дѣдъ” |
 | ӈэ̀w-мі́рђын | ckt | proposed | "«дѣдъ»; ӈэ̀w-мі́рђын «бабушка»", notes to a Chukchi text; gloss: “бабушка” |
 | апа́јӈын | ckt | proposed | "и эпэ́ӄӓј составляютъ «дѣтскія слова»", "Собственно апа́јӈын / и эпэ́ӄӓј"; gloss: “дѣдъ” |
-| эпэ́ӄӓј | ckt | proposed | "и эпэ́ӄӓј составляютъ «дѣтскія слова»", notes to a Chukchi text; gloss: “бабушка” |
+| эпэ́ӄӓј | ckt kpy | proposed | "и эпэ́ӄӓј составляютъ «дѣтскія слова»", notes to a Chukchi text; gloss: “бабушка”; aligned with The Chukchee (as The Chukchee rules epeˊqäi) |
 | э́пы | ckt | proposed | "формы отъ малоупотребительнаго Sb. э́пы «дѣдъ»", notes to a Chukchi text; gloss: “дѣдъ” |
 | ӄӓпаакыђна́тје̂ | ckt | proposed | "«попроси отъ ласта»", words of the Chukchi text commented; gloss: “попроси отъ ласта” |
 | па́акыlђын | ckt | proposed | "вероногаго и человѣка, ласть кита или тюленя", notes to a Chukchi text |
@@ -2464,7 +2464,7 @@ is not foreign at all. `status` is
 | Ђы́тһыlын | ckt | proposed | "Существуютъ еще другія небесныя родственныя / пары" in notes on the Chukchi incantation |
 | ђэӈэwту́мђӓ | ckt | proposed | "въ перемѣнномъ бракѣ", in Chukchi incantation notes and as title of a tale |
 | Ӄера́lђын | ckt | proposed | "западный / вѣтеръ съ восточнымъ (мужъ) съ женой" |
-| эӈэнэ́ӈэ | ckt | proposed | "вѣтеръ съ восточнымъ (мужъ) съ женой" glosses the pair this belongs to |
+| эӈэнэ́ӈэ | ckt kpy | proposed | "вѣтеръ съ восточнымъ (мужъ) съ женой" glosses the pair this belongs to; aligned with The Chukchee (as The Chukchee rules eñeˊneñe) |
 | ђэӈэ́wӓнӓ | ckt | proposed | "западный / вѣтеръ съ восточнымъ" |
 | Кэ́јміткін | ckt | proposed | "Охраняющій младенцевъ заговоръ" is headed by this title, "отъ чукчи" |
 | Кајме́тірђын | ckt | proposed | "есть особый видъ заговоровъ, охраняющихъ мла- / денцевъ. Чукчи очень дѣтолюбивы" |
@@ -2485,7 +2485,7 @@ is not foreign at all. `status` is
 | ђыłо̀-ра́мкын | ckt | proposed | "называютъ сами себя между прочимъ ђыłо̀-ра́мкын «потѣющій народъ»"; gloss: “потѣющій народъ” |
 | Чіђэ̀ј-вэ́эм | ckt | proposed | "Такъ называютъ чукчи / Млечный путь." |
 | Эм-нуӈ-і́ђын | ckt | proposed | "Эм-нуӈ-і́ђын — восточный вѣтеръ, то-же что эӈэ́нэӈэ"; gloss: “восточный вѣтеръ”; note to a Chukchi incantation |
-| эӈэ́нэӈэ | ckt | proposed | "восточный вѣтеръ, то-же что эӈэ́нэӈэ" |
+| эӈэ́нэӈэ | ckt kpy | proposed | "восточный вѣтеръ, то-же что эӈэ́нэӈэ"; aligned with The Chukchee (as The Chukchee rules eñeˊneñe) |
 | Ва́ырђу-wе́т̀һаw | ckt | proposed | "Ва́ырђу-wе́т̀һаw буквально «бытовое слово», пословица. Пословицы мало упо- / требительны у чукочъ" |
 | Ӄе́wре-је́lы-ра́чвуӈкен | ckt | proposed | "Ӄе́wре-је́lы-ра́чвуӈкен wе́т̀һаw." heads the tongue-twisters in the Chukchi texts; "Скороговорки (торопливо-язычно-состязательныя слова)." |
 | о́броти | ru | proposed | "подъ ремнями оброти стирается шерсть"; Russian word for a halter in the Russian translation and note |
@@ -2524,9 +2524,9 @@ is not foreign at all. `status` is
 | ма́ка | ru | proposed | "у русскихъ колымчанъ «ма́ка» — клапанъ дѣтской одежды" |
 | Ва́теl’я | ckt | proposed | "Записано отъ чукчи Ва́теl’я на р. Анюѣ въ 1896 г." |
 | Кє́lє | ckt | proposed | "Погнались / сзади Кє́lє. Воронъ летитъ и клюетъ"; the spirit in a Chukchi tale |
-| өккама́к’а | ckt | proposed | "Два өккама́к’а¹), ставъ людьми, пошли къ справляющему шаманскій" |
+| өккама́к’а | kpy | proposed | "Два өккама́к’а¹), ставъ людьми, пошли къ справляющему шаманскій"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak) |
 | Эђэ́ј | ckt | proposed | interjection in Chukchi tales: "«Эђэ́ј! Да вѣдь не съумѣешь!» — «Посмотримъ!»" |
-| өккама́к’ами | ckt | proposed | "Тогда тѣ перестали, / ставъ снова өккама́к’ами." in a tale "Записано отъ чукчи Рэ́мкыlын’а" |
+| өккама́к’ами | kpy | proposed | "Тогда тѣ перестали, / ставъ снова өккама́к’ами." in a tale "Записано отъ чукчи Рэ́мкыlын’а"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak) |
 | атта́w | ckt | proposed | "атта́w мөрђына́н — до насъ нѣтъ дѣла" |
 | мөрђына́н | ckt | proposed | "мөрђына́н — до насъ нѣтъ дѣла, не стоитъ заботиться о насъ." |
 | та́јӈыкут’овъ | ckt | proposed | "только въ домѣ вмѣсто нихъ связка та́јӈыкут’овъ"; native word with a Russian ending in a Chukchi tale |
