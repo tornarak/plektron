@@ -75,9 +75,9 @@ Wins over the form's row and over an entity alias's language.
 | chukchi-materials-1-371 | mz_1-371_l15 | Ӄы | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
 | chukchi-materials-1-371 | mz_1-371_l15 | ӄы | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
 | chukchi-materials-1-371 | mz_1-371_l15 | Ссс | ckt | ratified | the fox's cry in a Chukchi tale: onomatopoeia in a Chukchi tale is Chukchi (the editor, 2026-12-23) |
-| chukchi-materials-1-090 | mz_1-090_l10 | ітч | ckt | proposed | "корень ітч отъ" the root of ні́тчӓӄін, Bogoras's gloss “heavy”; the editor's ruling, 2026-12-23 |
-| chukchi-materials-1-126 | mz_1-126_l43 | пін | ckt | proposed | "откуда взятъ корень пін" the root taken from Пі́мпі, Bogoras's gloss “ash, powder”; the editor's ruling, 2026-12-23 |
-| chukchi-materials-1-113 | mz_1-113_l31 | ым | ckt | proposed | "тэӈ-кӓчы́кун ым «соотвѣтственно" the second word of the phrase Bogoras glosses; the editor's ruling, 2026-12-23 |
-| chukchi-materials-1-226 | mz_1-226_l29 | Ы | ckt | proposed | "А что?» — «Ы²)!" a speaker's reply in a tale, an interjection by Bogoras's footnote; the editor's ruling, 2026-12-23 |
-| chukchi-materials-1-261 | mz_1-261_l22 | Рэккэ | ckt | proposed | "двое Рэккэ³). Ихъ уши" the monsters of the footnote, Рэ́ккэт; the editor's ruling, 2026-12-23 |
-| chukchi-materials-1-306 | mz_1-306_l16 | тудлик | ckt | proposed | "«тудлик! тудлик³)!»" the plover's cry, by Bogoras's footnote an imitation of the bird туðэ́кыlђын; the editor's ruling, 2026-12-23 |
+| chukchi-materials-1-090 | mz_1-090_l10 | ітч | ckt | ratified | "корень ітч отъ" the root of ні́тчӓӄін, Bogoras's gloss “heavy”; the editor's ruling, 2026-12-23 |
+| chukchi-materials-1-126 | mz_1-126_l43 | пін | ckt | ratified | "откуда взятъ корень пін" the root taken from Пі́мпі, Bogoras's gloss “ash, powder”; the editor's ruling, 2026-12-23 |
+| chukchi-materials-1-113 | mz_1-113_l31 | ым | ckt | ratified | "тэӈ-кӓчы́кун ым «соотвѣтственно" the second word of the phrase Bogoras glosses; the editor's ruling, 2026-12-23 |
+| chukchi-materials-1-226 | mz_1-226_l29 | Ы | ckt | ratified | "А что?» — «Ы²)!" a speaker's reply in a tale, an interjection by Bogoras's footnote; the editor's ruling, 2026-12-23 |
+| chukchi-materials-1-261 | mz_1-261_l22 | Рэккэ | ckt | ratified | "двое Рэккэ³). Ихъ уши" the monsters of the footnote, Рэ́ккэт; the editor's ruling, 2026-12-23 |
+| chukchi-materials-1-306 | mz_1-306_l16 | тудлик | ckt | ratified | "«тудлик! тудлик³)!»" the plover's cry, by Bogoras's footnote an imitation of the bird туðэ́кыlђын; the editor's ruling, 2026-12-23 |
