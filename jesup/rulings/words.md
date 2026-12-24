@@ -17,6 +17,7 @@ check`, which refuses a row no alias claims.
 | aiwan | айвановъ | ed | |
 | aiwan | айванамъ | ed | |
 | aiwan | айванами | ed | |
+| aiwan | Aivany | ed | the English translation's romanization of айваны |
 | tannit | taˊn˙ñɪt | ed | The Chukchee's plural |
 | tannit | taˊn˙ñɪtan | ed | its singular |
 | tannit | таньги | ed | the Materials' Russianization (та́ньга is taˊn˙ñɪt, the editor, 2026-12-23), and its cases below |
@@ -26,3 +27,5 @@ check`, which refuses a row no alias claims.
 | tannit | таньгъ | ed | |
 | tannit | таньга | ed | |
 | tannit | таньгомъ | ed | |
+| tannit | Tangi | ed | the English translation's romanization of таньги, noun and adjective alike |
+| tannit | Tang | ed | its singular |

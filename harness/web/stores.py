@@ -816,7 +816,24 @@ def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
             flags: bool) -> dict:
     return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                            _translations(Path(root), Path(path)), Path(root),
-                           _known(Path(root)), _counterparts(Path(root)))
+                           _known(Path(root)), _counterparts(Path(root)),
+                           _entity_index(Path(root)))
+
+
+def _entity_index(root: Path):
+    """`(alias index, autos)` for a text whose English is linked by the source's
+    rule (`tei_html.Renderer._english_links`), or None for a text with no English.
+    Built from the store as this text sees it (`entities.for_text`: ratified per
+    text), and once per store state, which the page key names too."""
+    if not (Path(root) / "edition" / "translations").is_dir():
+        return None
+    return _entity_index_once(str(root), stamp(_entity_files(root)))
+
+
+@lru_cache(maxsize=4)
+def _entity_index_once(root: str, _key: bytes):
+    idx = entities.alias_index(load(Path(root)))
+    return idx, entities.auto_forms(idx)
 
 
 def _counterparts(root: Path):
@@ -906,7 +923,8 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
 
     key = stamp([Path(root) / "edition" / "toc.json",
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
-                 Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root))])
+                 Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root)),
+                 *_entity_files(Path(root))])
     page = file_digest(Path(path))
     if page is None:
         # A missing file is not cached at all — absence is the ordinary state of a
@@ -914,7 +932,8 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
         # `cache.by_file`'s rule, kept because this is no longer using it.
         return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                                _translations(Path(root), Path(path)), Path(root),
-                               _known(Path(root)), _counterparts(Path(root)))
+                               _known(Path(root)), _counterparts(Path(root)),
+                           _entity_index(Path(root)))
     return _render(str(path), page, key, str(root), base, flags)
 
 

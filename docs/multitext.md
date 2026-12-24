@@ -602,6 +602,18 @@ paragraphs English already made is gated by `translation check --breaks-only
 REV`: the same words as at REV, whitespace aside, so a pass that may only add
 breaks can be held to that without reading the Russian.
 
+**The English is linked by the source's rule** (the editor, 2026-12-23). The
+view runs the entity matcher over each block's English as it renders it
+(`Renderer._english_links`): the same alias store, ratified for this text
+(`entities.for_text`), once a page where a row says so, and a contested form to
+its card. The English is `#llm`, and a link over it is the rule's, `#mz`,
+derived on render and stored nowhere; it keeps a count of its own, since the
+source behind the toggle is another reading of the page. Its romanized names
+are aliases like any other and ruled the same words as the forms they render
+(`rulings/words.md`): "Tangi" is the card `disambig:tannit`, noun and adjective
+alike, which in the Russian are a dozen forms. A bare "Aivan" has no alias,
+being in the tales mostly a man's name.
+
 **English first, the source on a toggle.** The view sets each translated block's
 English and hides its source as `.src` until the reader asks (`Аа`, stored like
 the reader view). A block with no English is never hidden.

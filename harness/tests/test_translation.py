@@ -385,3 +385,38 @@ def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
         assert f"{FORM}’s <span class=\"cp cp-{status}\"" in en  # after the possessive
         assert f"⟨{label}⟩" in re.sub(r"<a [^>]*>|</a>", "", en)
     assert "Imputed:" in en and "Read more than one way: э" in en
+
+
+def test_the_english_links_names_by_the_sources_rule(tmp_path):
+    """The English is linked by the rule the source is: a licensed alias of a
+    ratified entry, a contested form to its card once a page, nothing for an
+    entry not ratified for this text, and a Chukchi form that is also a name
+    keeps its counterpart, set after the link and never inside it."""
+    from harness import entities as E
+
+    page = text(tmp_path, PAGE.replace(
+        nfd("Что за диво"), nfd(f'<foreign xml:lang="ckt">{FORM}</foreign> диво')))
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = (f"The Tangi herd! The Tangi came. Kolyma. Anadyr. {FORM} wept.")
+    store(tmp_path, units)
+    rat = "ratified"
+    idx = {"Tangi": [{"id": "people:koryak", "status": rat, "auto": False, "scope": "",
+                      "word": "tannit"},
+                     {"id": "people:russians", "status": rat, "auto": False,
+                      "scope": "", "word": "tannit"}],
+           "Kolyma": [{"id": "river:kolyma", "status": rat, "auto": True,
+                       "scope": "all", "word": ""}],
+           "Anadyr": [{"id": "river:anadyr", "status": "proposed", "auto": True,
+                       "scope": "all", "word": ""}],
+           FORM: [{"id": "being:tetkeyun", "status": rat, "auto": True,
+                   "scope": "all", "word": ""}]}
+    doc = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"),
+                          counterparts=lambda f: ({"status": "exact", "spelling": "tet",
+                                                   "pages": 1} if f == FORM else None),
+                          entity_index=(idx, E.auto_forms(idx)))
+    en = doc["html"].split('lang="en">', 1)[1].split("</p>", 1)[0]
+    assert en.count('data-ref="disambig:tannit"') == 1      # a card, once a page
+    assert 'data-ref="river:kolyma"' in en
+    assert 'river:anadyr' not in en                          # not ratified here
+    assert re.search(rf'data-ref="being:tetkeyun"[^>]*>{FORM}</a> <span class="cp ', en)
+    assert 'disambig:tannit' in doc["refs"] and 'river:kolyma' in doc["refs"]

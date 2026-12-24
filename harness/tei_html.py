@@ -612,6 +612,12 @@ class Renderer:
         self.counterparts = None
         #: Forms whose counterpart this page has set already: once a page.
         self.cp_shown: set[str] = set()
+        #: `(alias index, autos)` for a text whose English is linked by the same
+        #: rule as its source (`entities.rule_links`), or None for no links.
+        self.entity_index = None
+        #: What the English has linked on this page, for `once`: its own count,
+        #: since the source behind the toggle is a different reading of the page.
+        self.ent_seen_en: set[str] = set()
         #: The text's `marks.stem`, which a lexicon link is keyed by; the identity
         #: where `render` was given no root to read the text's config from.
         self.stem = lambda t: t
@@ -1341,11 +1347,10 @@ class Renderer:
         return (f' <span class="cp cp-{r["status"]}" lang="ckt-Latn" '
                 f'title="{escape(title)}">⟨{inner}⟩</span>')
 
-    def _english(self, en: str, forms: list[str] = ()) -> str:
-        """The English, escaped, with each raised note marker linked to its note,
-        as the source's own markers are (`el_ref`), and each Chukchi form followed
-        by its counterpart (`_counterpart`) where the page sets one."""
-        text = escape(en)
+    def _english_plain(self, seg: str, forms: list[str]) -> str:
+        """A stretch of English with no entity link in it, escaped, each Chukchi
+        form followed by its counterpart (`_counterpart`) where the page sets one."""
+        text = escape(seg)
         if forms:
             # A form is a whole token: not inside a longer word, and an English
             # possessive after it stays on it ("Ку́ркыl’s ⟨Kuˊrkɪl⟩").
@@ -1353,6 +1358,46 @@ class Renderer:
             pat = re.compile(rf"(?<![\w\u0300-\u036f])({alt})(?![\w\u0300-\u036f])((?:’|')s\b)?")
             text = pat.sub(lambda m: m.group(0) + self._counterpart(
                 html_unescape(m.group(1))), text)
+        return text
+
+    def _english_links(self, en: str) -> list[tuple[int, int, str]]:
+        """`(start, end, identity)` for each name the rule links in this English,
+        in order: the source's own rule (`entities.rule_links`), over the same
+        alias store, ratified for this text, once a page where the row says so,
+        and a contested form to its card. The English is the model's (`#llm`);
+        a link over it is the rule's, `#mz`, and stored nowhere."""
+        if not self.entity_index:
+            return []
+        from .entities import link_owner, match, rule_links
+        idx, autos = self.entity_index
+        hits = rule_links(match(en, idx), autos, self.ent_seen_en)
+        return [(h["start"], h["end"], link_owner(h, autos)) for h in hits]
+
+    def _english(self, en: str, forms: list[str] = ()) -> str:
+        """The English, escaped, with each raised note marker linked to its note,
+        as the source's own markers are (`el_ref`), each name the rule links set
+        as a link (`_english_links`), and each Chukchi form followed by its
+        counterpart."""
+        en = unicodedata.normalize("NFD", en)
+        parts, pos = [], 0
+        for start, end, ref in self._english_links(en):
+            parts.append(self._english_plain(en[pos:start], forms))
+            seg = en[start:end]
+            cls, why = RANK_NOTE["#mz"]
+            self.tabindex += 1
+            self.refs.append(ref)
+            parts.append(
+                f'<a class="rs ent rank unsettled" tabindex="{self.tabindex}" '
+                f'href="{escape(f"{self.base}/{addresses.entity(ref)}")}" '
+                f'data-ref="{escape(ref)}" data-type="" '
+                f'title="{escape(f"{cls} — {why}")}">{escape(seg)}</a>')
+            # A Chukchi form that is also a name keeps its counterpart, set
+            # after the link rather than inside it: no anchor inside an anchor.
+            if seg in forms:
+                parts.append(self._counterpart(seg))
+            pos = end
+        parts.append(self._english_plain(en[pos:], forms))
+        text = "".join(parts)
         out = []
         for ch in text.replace("\n", "<br>"):
             n = NOTE_DIGITS.get(ch)
@@ -1719,7 +1764,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
            translations: dict[str, str] | None = None,
            text_root: Path | None = None,
            known: set[str] | None = None,
-           counterparts=None) -> dict:
+           counterparts=None, entity_index=None) -> dict:
     """One committed page → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
@@ -1762,6 +1807,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r.translations = translations
     r.translated_n = 0
     r.counterparts = counterparts
+    r.entity_index = entity_index
     r.known = known
     if text_root is not None:
         from .marks import stem

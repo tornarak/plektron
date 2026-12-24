@@ -13,6 +13,7 @@
 | айвановъ | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
 | айванамъ | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
 | айванами | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
+| Aivany | | yes | the English's romanization of the Materials' «айваны» |
 
 ## gloss
 

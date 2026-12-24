@@ -19,6 +19,8 @@
 | таньгъ | ru | no | also the Koryak and the Russians: the Materials' collective name for the three |
 | таньга | ru | no | also the Koryak and the Russians: the Materials' collective name for the three |
 | таньгомъ | ru | no | also the Koryak and the Russians: the Materials' collective name for the three |
+| Tangi | | no | the English's romanization of the Materials' «таньги»; the Koryak, the Chuvantsy and the Russians together |
+| Tang | | no | the English's romanization of the Materials' «таньги»; the Koryak, the Chuvantsy and the Russians together |
 
 ## gloss
 
