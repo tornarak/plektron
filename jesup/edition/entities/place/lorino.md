@@ -11,6 +11,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Luˊᵋren | ckt | yes | |
+| Luᵋˊren | ckt | yes | |
 | Nuˊkak | ypk | yes | |
 
 ## gloss
