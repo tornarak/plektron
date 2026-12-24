@@ -3223,3 +3223,4 @@ is not foreign at all. `status` is
 | Кветчо́уна | ckt | proposed | "не стало у Кветчо́уна корму для / собакъ"; name in a tale told by a Chukchi |
 | Кветчо́уну | ckt | proposed | "Кветчо́уну выговаривать: «Зачѣмъ ты у всѣхъ жителей отнялъ ѣду" |
 | Кіа́łын | ckt | proposed | "Разсказано чукчей Кіа́łын на р. Каменной." |
+| Nекрасовъ | none | ratified | a Latin N set for the Cyrillic Н: the surname Некрасовъ, which rulings/errata.md corrects (the editor, 2026-12-23) |
