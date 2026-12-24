@@ -1271,7 +1271,7 @@ class Renderer:
             return (f'<span class="untranslated"{_lang_attr(_text_lang(el))}>{html}</span>'
                     if src and _prose_outside_foreign(el) else html)
         self.translated_n += 1
-        forms = self._chukchi_forms(el) if self.counterparts else []
+        forms = self._chukchi_forms(el)
         english, html = _visible_backrefs(self._english(en, forms), html)
         return (f'<span lang="en">{english}</span>'
                 f'<span class="src"{_lang_attr(_text_lang(el))}>{html}</span>')
@@ -1319,7 +1319,7 @@ class Renderer:
             # too. Verse keeps them, and so does a footnote, where Bogoras prints a
             # document line for line (1-048).
             paras = [re.sub(r"[ \t]*\n[ \t]*", " ", p) for p in paras]
-        forms = self._chukchi_forms(el) if self.counterparts else []
+        forms = self._chukchi_forms(el)
         english = wrap(tag, "en", ' lang="en"', self._english(paras[0], forms)) + "".join(
             f'<p class="en" lang="en">{self._english(p, forms)}</p>' for p in paras[1:])
         english, html = _visible_backrefs(english, html)
@@ -1387,9 +1387,25 @@ class Renderer:
             # possessive after it stays on it ("Ку́ркыl’s ⟨Kuˊrkɪl⟩").
             alt = "|".join(re.escape(escape(f)) for f in forms)
             pat = re.compile(rf"(?<![\w\u0300-\u036f])({alt})(?![\w\u0300-\u036f])((?:’|')s\b)?")
-            text = pat.sub(lambda m: m.group(0) + self._counterpart(
-                html_unescape(m.group(1))), text)
+            text = pat.sub(lambda m: self._english_form(html_unescape(m.group(1)))
+                           + (m.group(2) or "")
+                           + (self._counterpart(html_unescape(m.group(1)))
+                              if self.counterparts else ""), text)
         return text
+
+    def _english_form(self, form: str) -> str:
+        """A Chukchi form the English keeps verbatim, set as the source sets it:
+        a link to its lexicon card where it has one (`_tier1`'s `a.lex`), else the
+        form's span. The English copy was plain text, so the same word was crimson
+        in the Russian and unmarked an inch away in the English. Not counted in
+        `self.forms`: the source's occurrence is the one the lexicon counts."""
+        title = escape(_lang_title("ckt"))
+        key = self.stem(unicodedata.normalize("NFD", form))
+        if self.known is not None and key in self.known and not self.in_head:
+            return (f'<a class="tier1 lex" lang="ckt" '
+                    f'href="{self.base}/{addresses.lexicon(key)}" '
+                    f'data-key="{escape(key)}" title="{title}">{escape(form)}</a>')
+        return f'<span class="tier1" lang="ckt" title="{title}">{escape(form)}</span>'
 
     def _english_links(self, en: str) -> list[tuple[int, int, str]]:
         """`(start, end, identity)` for each name the rule links in this English,
@@ -1424,7 +1440,7 @@ class Renderer:
                 f'title="{escape(f"{cls} — {why}")}">{escape(seg)}</a>')
             # A Chukchi form that is also a name keeps its counterpart, set
             # after the link rather than inside it: no anchor inside an anchor.
-            if seg in forms:
+            if seg in forms and self.counterparts:
                 parts.append(self._counterpart(seg))
             pos = end
         parts.append(self._english_plain(en[pos:], forms))

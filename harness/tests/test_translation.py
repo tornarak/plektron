@@ -418,9 +418,26 @@ def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
                               counterparts=lambda f, s=status: readings[s] if f == FORM else None)
         en = doc["html"].split('lang="en">', 1)[1].split("</p>", 1)[0]
         assert en.count('class="cp ') == 1, status          # the first occurrence only
-        assert f"{FORM}’s <span class=\"cp cp-{status}\"" in en  # after the possessive
+        assert f"{FORM}</span>’s <span class=\"cp cp-{status}\"" in en  # after the possessive
         assert f"⟨{label}⟩" in re.sub(r"<a [^>]*>|</a>", "", en)
     assert "Imputed:" in en and "Read more than one way: э" in en
+
+
+def test_a_native_form_in_the_english_is_set_as_the_source_sets_it(tmp_path):
+    """Crimson in the Russian and plain an inch away in the English was the same
+    word marked once: the English copy is the form's own span, and a link to its
+    card where the lexicon holds one, with or without counterparts."""
+    page = text(tmp_path, PAGE.replace(
+        nfd("Что за диво"), nfd(f'<foreign xml:lang="ckt">{FORM}</foreign> диво')))
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = f"{FORM}’s wonder!"
+    store(tmp_path, units)
+    lookup = translation.lookup(tmp_path, "1-061")
+    en = tei_html.render(page, translations=lookup)["html"].split('lang="en">', 1)[1]
+    assert f'<span class="tier1" lang="ckt" title="Chukchi-language text">{FORM}</span>’s' in en
+    en = tei_html.render(page, translations=lookup,
+                         known=frozenset({FORM}))["html"].split('lang="en">', 1)[1]
+    assert re.search(rf'<a class="tier1 lex" lang="ckt" href="[^"]*" data-key="{FORM}"', en)
 
 
 def test_the_english_links_names_by_the_sources_rule(tmp_path):
