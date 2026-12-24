@@ -750,6 +750,13 @@ html.show-source :is(.block-head, .book-title) > .src { display:block; color:var
    imputed (`*`, italic) — or the editor's link, `lexicon link`, upright like an
    attested one and titled as the editor's. Smaller than the text and in the UI face, so the
    printed form stays the word and this reads as apparatus beside it. */
+/* An inline note, in the English where it applies: the translator's (a model's)
+   and the editor's, told apart by voice as well as colour. A model's draft of an
+   editor's note is marked until the editor makes it theirs. */
+.inote { font-family:var(--ui); font-size:.84em; color:var(--dim) }
+.inote-who { font-weight:600; font-variant-caps:small-caps; letter-spacing:.03em }
+.inote.ed { color:var(--fg) }
+.inote.ed.proposed { border-bottom:1px dashed var(--rule) }
 .cp { font-family:var(--ui); font-size:.82em; white-space:nowrap; color:var(--fg) }
 .cp a { color:inherit; text-decoration:underline dotted; text-underline-offset:.15em }
 .cp-near { font-weight:500 }

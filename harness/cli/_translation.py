@@ -9,7 +9,7 @@ from __future__ import annotations
 from .. import translation
 from ..parallel import ptrack
 from ..render import progress
-from ._common import action, group, opt, out, page_refs, refs_arg
+from ._common import action, arg, group, opt, out, page_refs, refs_arg
 
 
 def register(cli):
@@ -45,6 +45,23 @@ def register(cli):
         help="the gate on a pass that only paragraphs: every unit's English must "
         "have the same words as at commit REV, whitespace aside, and no unit may "
         "be added or dropped")
+
+    p = action(g, "note", run_note,
+               help="add an editor's note to one unit's English, inline after a "
+               "phrase of it, in edition/editorial/: `ratified` as `ed`, "
+               "`proposed` as a model. The translation file is untouched, so no "
+               "revision of the English drops the note. Report by default")
+    arg(p, "ref", metavar="PP-NNN")
+    opt(p, "--unit", "src", required=True, metavar="SRC",
+        help="the unit's digest, as `translation units` gives it")
+    opt(p, "--after", default="", metavar="TEXT",
+        help="the English the note follows; it must be in the unit's English now "
+             "[the unit's end]")
+    opt(p, "--note", "text", required=True, metavar="TEXT", help="the note's words")
+    opt(p, "--by", required=True, metavar="WHO",
+        help="`ed` for the editor's own, or `model:NAME` for a model's draft")
+    opt(p, "--commit", is_flag=True,
+        help="write edition/editorial/; report otherwise")
 
 
 def _pages(a) -> list[str]:
@@ -131,6 +148,20 @@ def run_pending(a) -> int:
     return 0
 
 
+def run_note(a) -> int:
+    import click
+
+    from .. import editorial
+    from ..refs import norm_ref
+    try:
+        rep = editorial.add(a.root, norm_ref(a.ref), a.src, a.after, a.text, a.by,
+                            a.commit)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from e
+    out(a, rep)
+    return 0
+
+
 def run_check(a) -> int:
     rev = _verified(a.root, a.breaks_only) if a.breaks_only else None
     rows = _checked(a, _pages(a), "checking", rev)
@@ -146,6 +177,14 @@ def run_check(a) -> int:
     russian = [{"ref": r["ref"], **w} for r in rows for w in r["russian_words"]]
     if russian:
         out(a, russian, name="russian")
+    # An editor's note whose phrase the English lost, or whose unit is gone: the
+    # note still shows, and this is where the editor finds it to move it.
+    moved = ([{"ref": r["ref"], "state": "unplaced", **n} for r in rows
+              for n in r.get("ed_unplaced", [])]
+             + [{"ref": r["ref"], "state": "orphaned", **n} for r in rows
+                for n in r.get("ed_orphaned", [])])
+    if moved:
+        out(a, moved, name="editorial")
     if errors:
         out(a, errors, name="errors")
     return 1 if errors else 0

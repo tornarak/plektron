@@ -389,6 +389,9 @@ SINGLE_REF_OK = {
     ("ocr", "box"):
         "LINE and its edges are one box on one page; a second ref would need its "
         "own line and its own measurements, which is a second call",
+    ("translation", "note"):
+        "--unit and --after name one unit and a phrase of one page's English; "
+        "another page's is a second call",
     ("ocr", "omit"):
         "the edges are one column measured on one page; another page's column is "
         "its own measurement, which is a second call",

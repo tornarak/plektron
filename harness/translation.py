@@ -70,6 +70,34 @@ _CYRILLIC = re.compile(r"[Ѐ-ԯ]")
 
 #: A paragraph break of the English's own, inside one unit's `en`.
 PARA = "\n\n"
+
+#: **A translator's note, inline where it applies**: `⟦Tr. …⟧` in a unit's
+#: English, after the word or phrase it is about (the editor, 2026-12-23:
+#: locality over the foot, which is the scan's arrangement and not this one's).
+#: Its words are the model's, as the English is. An editor's note is `⟦Ed. …⟧`
+#: or, proposed, `⟦Ed? …⟧`, and is never in a translation file: `editorial`
+#: lays it into the English for the view, from a store of its own.
+INLINE_NOTE = re.compile(r"⟦(Tr\.|Ed\.|Ed\?) (.+?)⟧", re.S)
+TR_NOTE = re.compile(r"⟦Tr\. (.+?)⟧", re.S)
+
+
+def _other_forms(root: Path) -> set[str]:
+    """*The Chukchee*'s ratified native forms, NFD, which a translator's note may
+    cite as that book prints them. Empty for a text with no counterpart table."""
+    from . import counterpart
+    t = counterpart.table(root)
+    if t is None:
+        return set()
+    from .web.stores import native
+    idx = native(t.other_root(root))
+    return {unicodedata.normalize("NFD", f["form"])
+            for b in idx["buckets"].values() for f in b["forms"].values()}
+
+
+def split_notes(en: str) -> tuple[str, list[str]]:
+    """A unit's English without its translator's notes, and the notes. The body is
+    what the native-form and Cyrillic checks read; a note is held to its own."""
+    return TR_NOTE.sub(" ", en), TR_NOTE.findall(en)
 #: What the English before a break must end with: a sentence's last mark, then
 #: any closing quotes, brackets and raised note markers.
 _SENTENCE_END = re.compile(r"[.!?…][”’\")\]⁰¹²³⁴⁵⁶⁷⁸⁹]*$")
@@ -247,6 +275,20 @@ def lookup(root: Path, ref: str) -> dict[str, str] | None:
             if u.get("src") and u.get("en")}
 
 
+def lookup_noted(root: Path, ref: str) -> dict[str, str] | None:
+    """`lookup`, with the editor's notes laid into the English where each
+    applies (`editorial.lay`): what the view draws. The translation file never
+    holds them, so a revision of the English cannot drop one."""
+    english = lookup(root, ref)
+    if not english:
+        return english
+    from . import editorial
+    by_src: dict[str, list] = {}
+    for n in editorial.load(root, ref):
+        by_src.setdefault(n.src, []).append(n)
+    return {src: editorial.lay(en, by_src.get(src, [])) for src, en in english.items()}
+
+
 def has_store(root: Path) -> bool:
     return (root / DIR).is_dir()
 
@@ -360,6 +402,11 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
         if not prod.get(k):
             row["errors"].append(f"producer.{k} is missing: provenance that cannot "
                                  "be read back counts as none")
+    # Every word the page prints, for what a translator's note may quote.
+    page_printed = {t for u in want for t in _TOKEN.findall(
+        unicodedata.normalize("NFD", u["text"]))}
+    page_printed |= {stem(t, root) for t in page_printed}
+    other = None                         # The Chukchee's forms, read once if needed
     have = {}
     for i, u in enumerate(doc.get("units") or []):
         if not isinstance(u, dict) or not u.get("src") or not isinstance(u.get("en"), str):
@@ -377,6 +424,33 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
             continue
         row["translated"] += 1
         row["errors"] += _paragraph_errors(src, u["kind"], en)
+        body, tnotes = split_notes(en)
+        if "⟦" in body or "⟧" in body:
+            row["errors"].append(f"unit {src}: a ⟦ or ⟧ outside a translator's note — "
+                                 "a note is ⟦Tr. …⟧, and an editor's is never yours")
+        for note in tnotes:
+            if not note.strip() or "\n" in note:
+                row["errors"].append(f"unit {src}: a translator's note is one line "
+                                     "of words, inline where it applies")
+            for tok in _TOKEN.findall(note):
+                word = re.split("[’']", tok)[0]
+                if _CYRILLIC.search(word) and word not in page_printed \
+                        and tok not in page_printed:
+                    row["errors"].append(
+                        f"unit {src}: the note quotes {word!r}, which this page does "
+                        "not print — a note quotes the Russian, it does not supply it")
+                elif not _CYRILLIC.search(word) and bears_inventory(word, rules) \
+                        and word not in page_printed:
+                    # **A form in the notation is the book's or nothing.** A note
+                    # may cite how *The Chukchee* prints a word; it may not write
+                    # one, which is the firewall's line for a model's glyphs.
+                    if other is None:
+                        other = _other_forms(root)
+                    if word not in other:
+                        row["errors"].append(
+                            f"unit {src}: the note cites {word!r}, which neither this "
+                            "page nor The Chukchee prints — cite a form as printed")
+        en = body
         for form in u["native"]:
             s = stem(form, root)
             if s not in en:
@@ -411,6 +485,34 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
                     "the source — copy a Cyrillic word whole, as printed, or "
                     "translate it")
     row["missing"] = sum(1 for u in want if u["src"] not in have)
+    # The editor's notes, against the English they sit in: reported, never failed
+    # but where the file itself is malformed (`editorial`).
+    from . import editorial
+    from .rulings import Malformed
+    try:
+        ed = editorial.check(root, ref, have)
+    except Malformed as e:
+        row["errors"].append(str(e))
+        ed = {"unplaced": [], "orphaned": []}
+    row["ed_unplaced"], row["ed_orphaned"] = ed["unplaced"], ed["orphaned"]
+    # **A note's links are explicit, so each is checked**, as `entity check` holds
+    # a description's: a `[[class:slug]]` the store does not hold renders as a
+    # dangling link, and a reader should never be the one to find it.
+    from .entities import WIKILINK
+    linked = [(src, t) for src, en in have.items() for n in split_notes(en)[1]
+              for t in WIKILINK.findall(n)]
+    try:
+        linked += [(n.src, t) for n in editorial.load(root, ref)
+                   for t in WIKILINK.findall(n.text)]
+    except Malformed:
+        pass                             # reported above
+    if linked:
+        from .entities import load as load_entities
+        store = load_entities(root)
+        for src, t in linked:
+            if t not in store:
+                row["errors"].append(f"unit {src}: a note's [[{t}]] resolves to "
+                                     "nothing in the entity store")
     if before is not None:
         # **Words compared, whitespace not.** `split()` with no argument folds
         # every run of whitespace, so a blank line, a space and a printed line

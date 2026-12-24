@@ -72,10 +72,32 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
 
 ## How to translate
 
-- **Translate the Russian as printed**, sentence by sentence and clause by clause.
-  Keep Bogoras's literalness where he is literal ("the dawn-people", "shoulder
-  mouth"): it is evidence of the Chukchi under it, and smoothing it away loses
-  that. Plain, current English, without archaism or pastiche.
+- **Translate the Russian as printed**, sentence by sentence, saying what it says
+  and no more. Two kinds of literalness are in it, and they are not kept alike:
+  - **Keep his images and idioms.** "The dawn-people", "shoulder mouth", "says in
+    her belly", "drive their road", "two-wife men", "food-seeking weapons": these
+    are what the Chukchi says, under the Russian, and English that smooths them
+    away has lost them.
+  - **Write his syntax as English.** Section I's Russian follows the Chukchi
+    word for word: its word order, its participle chains, its runs of clauses
+    with no verb. That shape is kept twice already, in the Russian behind the
+    reader's toggle and in the Chukchi on the scan; carried into the English it
+    makes a gloss nobody can read ("Two with a cousin feed, former food-seekers").
+    Order the words as English does, and supply the verb or the object English
+    needs. A word the sense requires and the Russian leaves implied may stand
+    unmarked; one that adds meaning may not.
+- **The register is a teller's, not a report's.** A light archaic tilt is right
+  for these tales ("on the morrow", "do you at least get home", "he that was
+  sleeping"), and so is the terse, gnomic, paratactic cadence Bogoras keeps from
+  the Chukchi, the way Russian prose reads in a good English translation. The
+  model of the register is the passage below. What to avoid is pastiche: no
+  thee and thou, no mock-medieval diction, no ornament the Russian does not have.
+
+  > Five brothers, two sisters. While they are drawing water their earrings
+  > ring; their metal bracelets, from wrist to elbow, ring. They do not draw the
+  > water, but over the bank they go on ringing with their earrings and bracelets
+  > above the water, laughing to one another, their braids hanging down on either
+  > side. Two lads, meanwhile, come stealing along the top of the bank.
 - **Native forms pass through exactly as printed.** Every form in `native`, and
   any other Chukchi word in Cyrillic or Latin letters, goes into the English
   character for character: accents, `l`, `w`, `ӈ`, `ӄ`, `ђ`, the lot. Never
@@ -95,9 +117,17 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
   - an ordinary word is translated;
   - a name, or a borrowed term, is **romanized by the table below**, and its
     Russian ending becomes English grammar: `Айвана` → "Aivan's" or "of Aivan",
-    `таньговъ` → "of the Tangi", `таньгинскій` → "Tangi" (as an adjective). A
-    well-known Russian name takes its usual English form where the old spelling
-    hides a sound (`Семенъ` → Semyon, the print setting no `ё`);
+    `Кукульпына` → "of Kukulpyn". A well-known Russian name takes its usual
+    English form where the old spelling hides a sound (`Семенъ` → Semyon, the
+    print setting no `ё`);
+  - **except the Taˊn˙ñɪt** (the editor, 2026-12-23), the alien people of these
+    tales: every Russian spelling of that stem, `таньга`, `таньги`, `таньговъ`,
+    `таньгинскій`, is set as *The Chukchee* prints the people, **Taˊn˙ñɪn** for
+    one of them or as an adjective and **Taˊn˙ñɪt** for the people or more than
+    one: «таньгинскій парень» → "the Taˊn˙ñɪn lad", «таньговъ» → "of the
+    Taˊn˙ñɪt". Never "Tang" or "Tangi". A form the page prints in the notation
+    (`та́ньга`, on `native`) is still copied as printed: the view sets its
+    counterpart after it;
   - **a word Bogoras discusses as a word** (a footnote naming the local term
     `зимушка`) stays as printed, as a form in the notation would;
   - **add no gloss.** What a name refers to is what the Materials say; a
@@ -108,12 +138,13 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
   з *z*, и і й *i*, к *k*, л *l*, м *m*, н *n*, о *o*, п *p*, р *r*, с *s*,
   т *t*, у *u*, ф ѳ *f*, х *kh*, ц *ts*, ч *ch*, ш *sh*, щ *shch*, ы *y*, э *e*,
   ю *yu*, я *ya*, ѣ as е, ѵ *i*, and `ъ` and `ь` dropped: `Кукульпынъ` →
-  Kukulpyn, `Тяпкинецъ` → Tyapkinets, `таньги` → tangi.
-- **Add no gloss the Russian does not give.** Where Bogoras glosses a form himself
-  («настоящія сказки», real tales), translate his gloss like any other text.
-  Where he does not, the form stands alone, unexplained. **Never use what you know
-  about Chukchi** to explain it, and never consult *The Chukchee* (the English
-  book in `jesup/bogoras-chukchi/`) or any other source for a rendering.
+  Kukulpyn, `Тяпкинецъ` → Tyapkinets.
+- **Add no gloss the Russian does not give, in the English itself.** Where Bogoras
+  glosses a form himself («настоящія сказки», real tales), translate his gloss like
+  any other text. Where he does not, the form stands alone in the sentence. **Never
+  use what you know about Chukchi** to explain it there, and never consult *The
+  Chukchee* (the English book in `jesup/bogoras-chukchi/`) or any other source for
+  a rendering. What wants explaining goes in a translator's note (below).
 - **Keep the apparatus as printed**: parentheses and their contents,
   «стр.» as "line" where it points into a text of this book (`(стр. 4)`,
   `№ 9, стр. 24`: Bogoras numbers his texts by line) and as "p." in a citation
@@ -139,6 +170,41 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
   (Колыма → Kolyma, Анадырь → Anadyr). Ethnonyms take their usual English form
   (чукчи → Chukchi, ламуты → Lamut). A Russian word Bogoras uses as a local term (чумъ, нарта,
   важенка) is translated (skin tent, sledge, female reindeer), not transliterated.
+
+## Translator's notes
+
+A note goes **inline, in the English, right after the word or phrase it is
+about**: `⟦Tr. …⟧` inside the unit's `en`, one line, a sentence or two. The reader
+sees it there as **[Tr. …]**. Write one where a reader needs it and the English
+alone cannot carry it:
+
+- **a calque you kept**, and what it means: «говоритъ въ утробѣ своей», "says in
+  her belly", the idiom for speaking inwardly;
+- **a Kolyma Russian term** Bogoras uses as a technical word (сѣндуха, the open
+  tundra away from settlement), or a word whose sense here is not its usual one
+  («испорчу душу», distress past bearing, not a religious idiom);
+- **a choice** you made where the Russian allows two readings, or a term you
+  render the same way throughout and why;
+- **a shift the Russian makes** that you kept rather than regularized (the same
+  woman called "sister" and "friend" in one episode).
+
+Not for what the Russian says plainly, and never to restate the English. **A note
+is held to the page, like the English**:
+
+- **quote the Russian as printed.** A Cyrillic word in a note must be one this
+  page prints; the gate fails any other.
+- **cite a form in Bogoras's notation only as it is printed**: on this page, or as
+  *The Chukchee* prints it (`uv run harness lexicon lookup KEY --root
+  jesup/bogoras-chukchi` finds that book's forms and the lines they are on). The
+  gate fails a form neither prints: a note cites a form, it never writes one.
+- **say where a claim comes from** when it is not this page: "as *The Chukchee*
+  has it", "Bogoras's note to No. 9". Nothing you know of Chukchi is a source.
+- **link an entry explicitly**, as an entity's description does: `[[people:koryak]]`
+  sets the entry's own name as a link (`uv run harness entity list --root
+  jesup/bogoras-materials` names them). Nothing in a note is linked by rule, and
+  the gate fails a `[[…]]` the store does not hold. `*italic*` sets a title.
+- **an editor's note is not yours.** `⟦Ed. …⟧` is written by the editor into a
+  store of its own; never write one, and never copy one into the English.
 
 ## Paragraphing English already made
 

@@ -635,6 +635,9 @@ class Renderer:
         #: `(alias index, autos)` for a text whose English is linked by the same
         #: rule as its source (`entities.rule_links`), or None for no links.
         self.entity_index = None
+        #: The encyclopedia, for an inline note's `[[class:slug]]` links, set as an
+        #: entry's description sets them (`edition_ui.inline_html`). None: unlinked.
+        self.entity_store = None
         #: What the English has linked on this page, for `once`: its own count,
         #: since the source behind the toggle is a different reading of the page.
         self.ent_seen_en: set[str] = set()
@@ -1272,7 +1275,7 @@ class Renderer:
                     if src and _prose_outside_foreign(el) else html)
         self.translated_n += 1
         forms = self._chukchi_forms(el)
-        english, html = _visible_backrefs(self._english(en, forms), html)
+        english, html = _visible_backrefs(self._english_noted(en, forms), html)
         return (f'<span lang="en">{english}</span>'
                 f'<span class="src"{_lang_attr(_text_lang(el))}>{html}</span>')
 
@@ -1320,8 +1323,8 @@ class Renderer:
             # document line for line (1-048).
             paras = [re.sub(r"[ \t]*\n[ \t]*", " ", p) for p in paras]
         forms = self._chukchi_forms(el)
-        english = wrap(tag, "en", ' lang="en"', self._english(paras[0], forms)) + "".join(
-            f'<p class="en" lang="en">{self._english(p, forms)}</p>' for p in paras[1:])
+        english = wrap(tag, "en", ' lang="en"', self._english_noted(paras[0], forms)) + "".join(
+            f'<p class="en" lang="en">{self._english_noted(p, forms)}</p>' for p in paras[1:])
         english, html = _visible_backrefs(english, html)
         return (f'<{outer} class="tr">' + english
                 + wrap(tag, "src", lang, html) + f"</{outer}>")
@@ -1377,6 +1380,43 @@ class Renderer:
         inner = (f'<a href="{escape(r["href"])}">{label}</a>' if r.get("href") else label)
         return (f' <span class="cp cp-{r["status"]}" lang="ckt-Latn" '
                 f'title="{escape(title)}">⟨{inner}⟩</span>')
+
+    def _english_noted(self, en: str, forms: list[str] = ()) -> str:
+        """The English with its inline notes set where they stand: a translator's
+        `⟦Tr. …⟧`, the editor's `⟦Ed. …⟧`, and a model's draft of one, `⟦Ed? …⟧`
+        (`translation.INLINE_NOTE`). Each is set off by its voice, inline, since
+        locality is the point. The words around a note are `_english`'s; a note's
+        own are an entity description's (`_note_words`)."""
+        from .translation import INLINE_NOTE
+        out, pos = [], 0
+        for m in INLINE_NOTE.finditer(en):
+            out.append(self._english(en[pos:m.start()], forms))
+            kind, words = m.group(1), m.group(2)
+            cls, who, title = {
+                "Tr.": ("tn", "Tr.", "The translator's note — a model's, as the "
+                                     "English is"),
+                "Ed.": ("ed", "Ed.", "The editor's note"),
+                "Ed?": ("ed proposed", "Ed.", "An editor's note a model drafted, "
+                                              "not yet the editor's"),
+            }[kind]
+            out.append(f'<span class="inote {cls}" title="{escape(title)}">'
+                       f'[<span class="inote-who">{who}</span> '
+                       f'{self._note_words(words)}]</span>')
+            pos = m.end()
+        out.append(self._english(en[pos:], forms))
+        return "".join(out)
+
+    def _note_words(self, words: str) -> str:
+        """An inline note's words, set as an entity's description is
+        (`edition_ui.inline_html`): escaped, then `[[class:slug]]`, `*em*`,
+        `[text](url)` and the rest of that closed set. **Its links are explicit,
+        never the alias rule's**: a note names its referent, which is easier to
+        check, less brittle and louder when wrong, and `translation check` refuses
+        a `[[…]]` the store does not hold."""
+        from .edition_ui import inline_html
+        from .entities import WIKILINK
+        self.refs += WIKILINK.findall(words)
+        return inline_html(words, self.entity_store or {}, self.base)
 
     def _english_plain(self, seg: str, forms: list[str]) -> str:
         """A stretch of English with no entity link in it, escaped, each Chukchi
@@ -1822,7 +1862,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
            translations: dict[str, str] | None = None,
            text_root: Path | None = None,
            known: set[str] | None = None,
-           counterparts=None, entity_index=None) -> dict:
+           counterparts=None, entity_index=None, entity_store=None) -> dict:
     """One committed page → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
@@ -1866,6 +1906,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r.translated_n = 0
     r.counterparts = counterparts
     r.entity_index = entity_index
+    r.entity_store = entity_store
     r.known = known
     if text_root is not None:
         from .marks import stem

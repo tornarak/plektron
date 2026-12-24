@@ -817,7 +817,7 @@ def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
     return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                            _translations(Path(root), Path(path)), Path(root),
                            _known(Path(root)), _counterparts(Path(root)),
-                           _entity_index(Path(root)))
+                           _entity_index(Path(root)), load(Path(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -901,10 +901,11 @@ def _known_once(root: str) -> frozenset[str]:
 
 
 def _translations(root: Path, path: Path) -> dict[str, str] | None:
-    """The page's English by source digest, or None for a text that keeps none."""
+    """The page's English by source digest, or None for a text that keeps none,
+    with the editor's notes laid into it (`translation.lookup_noted`)."""
     from .. import translation
     from ..refs import ref_in
-    return translation.lookup(root, ref_in(path.stem))
+    return translation.lookup_noted(root, ref_in(path.stem))
 
 
 def render(path: Path, root: Path = Path("."), base: str = BASE,
@@ -929,11 +930,12 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
     bytes where a text keeps one: an English unit added or removed changes the
     page as surely as an edited heading.
     """
-    from .. import counterpart, translation
+    from .. import counterpart, editorial, translation
     from ..refs import ref_in
 
     key = stamp([Path(root) / "edition" / "toc.json",
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
+                 editorial.path_for(Path(root), ref_in(Path(path).stem)),
                  Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root)),
                  *_entity_files(Path(root))])
     page = file_digest(Path(path))
@@ -944,7 +946,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
         return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                                _translations(Path(root), Path(path)), Path(root),
                                _known(Path(root)), _counterparts(Path(root)),
-                           _entity_index(Path(root)))
+                               _entity_index(Path(root)), load(Path(root)))
     return _render(str(path), page, key, str(root), base, flags)
 
 

@@ -138,6 +138,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
               what `gt/` may not be (`docs/apparatus.md`).
             translations/  a non-English text's English, at `#llm`, by the
               translator agent; `translation check` gates it. `docs/multitext.md`.
+            editorial/  the editor's notes in that English, set inline where
+              each applies; `translation note` writes one. Not annotations.
             geo/  the atlas — watersheds, language areas, named features,
               coastline. **Derived but tracked**: its sources are outside
               the repo, so a clone cannot rebuild it.
