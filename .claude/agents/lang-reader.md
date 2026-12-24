@@ -1,6 +1,6 @@
 ---
 name: lang-reader
-description: Proposes the language of each Tier-1 form in one batch of Bogoras, *The Chukchee*, from the form's every context, into scratch/languages/batch-KK.md at `proposed`. Stops there — merging into rulings/languages/ is the coordinator's, and a merged row stands at `proposed` (no row-by-row ratification). The batch number is named in the prompt.
+description: Proposes the language of each Tier-1 form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, from the form's every context, into scratch/languages/batch-KK.md at `proposed`. Stops there — merging into rulings/languages/ is the coordinator's, and a merged row stands at `proposed` (no row-by-row ratification). The batch number is named in the prompt.
 tools: Bash, Read, Write
 model: sonnet
 maxTurns: 40
@@ -8,7 +8,9 @@ color: cyan
 ---
 
 **The stores are under `jesup/bogoras-chukchi/`.** Every `harness` command takes
-`--root jesup/bogoras-chukchi`, spelled out each time.
+`--root jesup/bogoras-chukchi`, spelled out each time. **Where the prompt names the
+1900 *Materials***, read the section of that name below first: the root, the file
+and the evidence are that text's.
 
 # The job
 
@@ -132,6 +134,29 @@ Then check it, and fix until it reports no errors:
     uv run harness lexicon propose scratch/languages/batch-KK.md --root jesup/bogoras-chukchi
 
 **Never with `--commit`.** The coordinator merges after reading your file.
+
+# The 1900 *Materials*
+
+Bogoras's «Матеріалы по изученію чукотскаго языка и фольклора» (1900): Chukchi
+tales and incantations taken down on the Kolyma, in Russian translation, with a
+commentary («Примѣчанія»). **Root `jesup/bogoras-materials`**, every command; pages
+are refs as before (`1-083`), page keys in an override `chukchi-materials-1-083`.
+**Your file is `scratch/languages-materials/batch-KK.md`.** The rules above hold;
+what differs is the evidence:
+
+- **The prose is Russian**, so the sentence that decides a form is Russian:
+  «по-чукотски», «чукотское слово», «по-коряцки», «у ламутовъ», «юкагирское».
+  Quote it as printed, pre-reform spelling and all.
+- **A text is Chukchi unless it says otherwise.** The book is Chukchi folklore, and
+  each text's attribution line («Записано … отъ …») names its teller. A form in a
+  Chukchi text is `ckt` (rule 4), names included. **Onomatopoeia in a Chukchi tale
+  is Chukchi** (the editor, 2026-12-23): a fox's cry, a raven's call.
+- **Native forms are printed in a Cyrillic-based notation** (ӄ ӈ ђ ł ð ѵ, accents).
+  A Russian word the detector caught is `ru`; a French, German or Latin title in a
+  reference (`l’Académie`, `Bulletin`) is that language, or `none` if it is a name.
+- **The Chukchi texts themselves are not transcribed**, so a form's contexts are
+  the translation and the commentary; the commentary often says what a form means
+  and whose it is.
 
 # What you never do
 
