@@ -34,9 +34,14 @@
             <Polygon POINTS="660 2961 3695 2961 3695 3119 660 3119"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="660" VPOS="3218" WIDTH="3035" HEIGHT="2554" ID="mz_1-203_005" TAGREFS="BT2">
+        <TextBlock HPOS="660" VPOS="3218" WIDTH="3035" HEIGHT="262" ID="mz_1-203_005" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="660 3218 3695 3218 3695 5772 660 5772"/>
+            <Polygon POINTS="660 3218 3695 3218 3695 3480 660 3480"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="660" VPOS="3480" WIDTH="3035" HEIGHT="2292" ID="mz_1-203_006" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="660 3480 3695 3480 3695 5772 660 5772"/>
           </Shape>
         </TextBlock>
       </PrintSpace>

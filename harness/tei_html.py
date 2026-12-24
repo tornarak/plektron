@@ -187,6 +187,16 @@ def _head_only(block):
     return None
 
 
+def _number_line(block) -> bool:
+    """Is `block` a number and its full stop, and at most a note marker on it
+    (`17.`, `145.¹)`)? `generate._NUMBER_LINE`'s test, read off the page."""
+    kids = [k for k in block if isinstance(k.tag, str)]
+    if not re.fullmatch(r"\s*\d{1,3}\.\s*", block.text or "") or len(kids) > 1:
+        return False
+    return all(etree.QName(k).localname == "ref" and k.get("type") == "note"
+               and re.fullmatch(r"\)?\s*", k.tail or "") for k in kids)
+
+
 def _only_label(block):
     """The `<label>` a block holds and nothing else beside it, or None."""
     kids = [k for k in block if isinstance(k.tag, str)]
@@ -1136,20 +1146,23 @@ class Renderer:
             marks = "".join(self.element(k) for k in el if isinstance(k.tag, str)
                             and etree.QName(k).localname == "ref")
             return self.milestone_heading(milestone, marks, anchored=True)
-        if (self.translations is not None and len(el) == 0
-                and re.fullmatch(r"\s*\d{1,3}\.\s*", el.text or "")):
+        if self.translations is not None and _number_line(el):
             # A numbered text's number on its own line (`1.`): its English heading
             # prints the number already, so the line is set as the source behind
-            # the toggle, as the printed head line under that heading is.
-            return f'<p class="src printed-head"{_lang_attr(_text_lang(el))}>{escape(el.text.strip())}</p>'
-        if el.get("rend") == "attribution":
+            # the toggle, as the printed head line under that heading is. A note
+            # marker on the number (`1-444`'s `145.¹)`) stays, linked.
+            return f'<p class="src printed-head"{_lang_attr(_text_lang(el))}>{self.inline(el).strip()}</p>'
+        rend = (el.get("rend") or "").split()
+        if "attribution" in rend:
             # Where and from whom the text was taken down, set after the
             # translation (`generate`); a run moves it on to where the text ends.
             # **A ruled one stays where the print sets it** (`rulings/blocks.md`,
             # its `@resp` naming the ruling): *The Chukchee* prints `Told by …`
             # right after the incantation it attributes, so the band is already
-            # where the text ends and nothing there wants moving.
-            cls = "attribution as-printed" if el.get("resp") else "attribution"
+            # where the text ends and nothing there wants moving. Nor does one
+            # the rule found already at its text's end (`in-place`).
+            cls = ("attribution as-printed" if el.get("resp") else
+                   "attribution in-place" if "in-place" in rend else "attribution")
             return (f'<div class="{cls}">'
                     f'{self.translated(el, self.inline(el), block=True)}</div>')
         only = _only_label(el)
@@ -1369,7 +1382,10 @@ class Renderer:
         # stands there, and a renderer naming one would be asserting it.
         n = el.get("quantity") or ""
         what = el.get("reason") or "omitted"
-        lines = f"{n} printed line{'' if n == '1' else 's'}" if n else "printed text"
+        unit = "column" if el.get("unit") == "column" else "line"
+        lines = (("a printed column" if unit == "column" and n == "1"
+                  else f"{n} printed {unit}{'' if n == '1' else 's'}") if n
+                 else "printed text")
         return (f'<p class="gap"><span class="gap-what">{escape(lines.capitalize())} '
                 f'{escape(what)} here</span> — <a href="#" data-scan="{escape(self.ref)}">'
                 f'see the scan</a></p>')

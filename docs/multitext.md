@@ -546,7 +546,10 @@ that book's conventions for everyone's. Each is now the text's to declare, and
   it on its leaf, as `<p rend="attribution">`. A run carries it on to where the
   text ends, before the next heading (`edition._place_attributions`). That covers
   the 11 of 41 whose Russian runs onto the next leaf. Section II's already follow
-  their text and do not move.
+  their text: each is marked where the print sets it, as `<p rend="attribution
+  in-place">`, and does not move (91 lines, 2026-12-23). Section III's
+  «Разсказано …», «Отъ разныхъ лицъ.» and «То-же, что и предыдущая.» match no
+  pattern, and are `rulings/blocks.md` rows.
 - **The «Примѣчанія»** are `<note type="commentary">`, each with its opener as
   `<label>`, by two patterns in `generate.commentary`. The heading is a `<label
   type="notes">` in a `<p>`. A page file is div-less, and TEI has no mid-body

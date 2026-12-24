@@ -59,7 +59,7 @@
       "_quire_marks": "QuireMarksZone holds the gathering signature: 43 lines, at most one a page, `I` `II` `III` at 1-021, 1-029, 1-037 (eight leaves apart) and `16` on 1-177, whose head prints 121. 1-021 is the one keyed page with a signature and no head; that its `I` equals the Введеніе's first folio is a coincidence, not a witness, so it gets no folio. text_rule's foot_max_w provenance calls the same line a chapter-foot folio; the I/II/III sequence says signature, and the editor settles it."
     },
     "attribution": "^Записано",
-    "_attribution": "The «Записано отъ …» line that names where and from whom a text was taken down: all 124 keyed are MainZone-Other and open the line with Записано (2026-12-01). On a Section I page it is printed at the foot of the Chukchi, above the rule, so in reading order it falls before the Russian translation ends. Where it follows the discarded Chukchi it is set after the Russian it stands above (the editor, 2026-12-01).",
+    "_attribution": "The «Записано отъ …» line that names where and from whom a text was taken down: all 124 keyed are MainZone-Other and open the line with Записано (2026-12-01). On a Section I page it is printed at the foot of the Chukchi, above the rule, so in reading order it falls before the Russian translation ends. Where it follows the discarded Chukchi it is set after the Russian it stands above (the editor, 2026-12-01); anywhere else it already closes its text and is marked where the print sets it (2026-12-23).",
     "commentary": {
       "heading": "^Примѣчанія къ №\\s?\\d+\\.$",
       "opener": "^(?:\\w\\) )?(?P<n>\\d+) \\((?:(?:стр\\.|къ строкѣ) (?P<line>\\d+)(?: и слѣд\\.)?|къ общему содержанію)\\)\\.",

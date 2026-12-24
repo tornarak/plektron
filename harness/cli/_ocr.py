@@ -282,6 +282,34 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="write gt/ocr/ and the review files; report otherwise")
 
+    p = add("box", help="move edges of one gt/ocr/ line's box onto its ink: each "
+            "of --x0 --x1 --y0 --y1 given replaces that edge, the rest stay. "
+            "Refused where the box's centre would change zone or an edge would "
+            "cut a letter. Report by default")
+    arg(p, "ref", metavar="PP-NNN")
+    arg(p, "index", type=int, metavar="LINE")
+    for edge, what in (("x0", "left"), ("x1", "right"), ("y0", "top"),
+                       ("y1", "bottom")):
+        opt(p, f"--{edge}", type=int, metavar="PX",
+            help=f"the box's {what} edge, in raster coordinates [kept]")
+    opt(p, "--note", required=True, metavar="TEXT",
+        help="what the box missed; kept on the line in decision.json")
+    opt(p, "--commit", is_flag=True, help="write gt/ocr/; report otherwise")
+
+    p = add("omit", help="rule a column of type on one page deliberately not "
+            "transcribed — the Chukchi column of a parallel text — in "
+            "gt/lines/_ink_exempt.json; `tei generate` sets a gap where it stands. "
+            "Refused while a keyed line stands in the column. Report by default")
+    arg(p, "ref", metavar="PP-NNN")
+    for edge, what in (("x0", "left"), ("x1", "right"), ("y0", "top"),
+                       ("y1", "bottom")):
+        opt(p, f"--{edge}", type=int, required=True, metavar="PX",
+            help=f"the column's {what} edge, in raster coordinates")
+    opt(p, "--note", required=True, metavar="TEXT",
+        help="what stands there and who ruled it out")
+    opt(p, "--commit", is_flag=True,
+        help="write gt/lines/_ink_exempt.json; report otherwise")
+
     p = _store(add("edit", pageable=False,
                help="the line-correction editor in the browser: adopt a band "
                     "`gaps` found as a line, or rule it not type. The human end "
@@ -1297,6 +1325,32 @@ def run_move(a) -> int:
     side, anchor = ("before", a.before) if a.before is not None else ("after", a.after)
     try:
         rep = move_line(norm_ref(a.ref), a.index, side, anchor, a.note, a.root, a.commit)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from e
+    out(a, rep)
+    return 0
+
+
+def run_box(a) -> int:
+    from ..corrections import box_line
+    from ..refs import norm_ref
+    edges = {"x0": a.x0, "x1": a.x1, "y0": a.y0, "y1": a.y1}
+    if all(v is None for v in edges.values()):
+        raise click.UsageError("name at least one of --x0 --x1 --y0 --y1")
+    try:
+        rep = box_line(norm_ref(a.ref), a.index, edges, a.note, a.root, a.commit)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from e
+    out(a, rep)
+    return 0
+
+
+def run_omit(a) -> int:
+    from ..corrections import omit_column
+    from ..refs import norm_ref
+    try:
+        rep = omit_column(norm_ref(a.ref), a.x0, a.x1, a.y0, a.y1, a.note, a.root,
+                          a.commit)
     except ValueError as e:
         raise click.UsageError(str(e)) from e
     out(a, rep)

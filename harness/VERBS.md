@@ -581,7 +581,7 @@ PATTERN          a Python regular expression, normalized to NFD before it compil
 **Note** **authority runs downstream only, and `layer` names whichever ruled.** Zoning is the first stage of accounting for the page's ink and recognition is the last — `ocr blot` over a finished page should leave a blank leaf — so `gt/lines/_ink_exempt.json` settles any band, in a zone or not, while `gt/zones/_ink_exempt.json` settles only what is already outside every zone. The upstream direction stays shut: one file used to serve both, so a band ruled "scanner smudge" while zoning — a claim about what the *zoning* need not cover — also stopped this check from ever reporting that strip again, and a folio dropped inside a `RunningTitleZone` is what that hid. Routing *both* directions by zone was the opposite error and left bands no editor could reach, since the two checks do not see the same ink: `zones.uncovered_ink` masks coverage by row, this masks by box, so a band beside a zone rather than below it is visible only here. `1-034`'s two were ruled in `ocr edit` and sat inert with nothing saying so.
 **Note** **Flagged, never suppressed** — an exempted band still reports, carrying `exempted`, its `note` and its `layer`, because dropping it would make this the one place a wrong call could hide. Earlier this verb read no ruling at all, and an OCR-side reader re-adjudicated from the raster a band a human had already settled.
 **Note** a **corrected** band is the one thing that does drop out, since the box now covers the ink — so a `pages_corrected` table reports each correction with its zone, position, size and whether anything is keyed in it. Without it a page that has been worked and a page nobody has opened both report nothing, and silence is what this detector exists to break. **The row carries geometry because a count sends the reader hunting**: it reported `corrections: 1` and nothing more, so `1-039`'s reader knew a box existed but not where, and spent half its zooms crossing the page for a line the store could have named — reading the renderer's own index label as printed ink on the way. `keyed: ""` is a box waiting to be read; the zone usually says what it is, and a narrow correction in `RunningTitleZone` is a folio.
-**Note** **a ruling carries which of two dispositions settled the band, in `reason`.** Without `covered_by` it is `not_type` — the ink is not printing. With it the reason is `covered` and `covered_by` names the line whose box strangled the ink, so the band is not a dropped line because it is not a *separate* line: a clipped folio is the standing case, its box being an identity and an anchor rather than a measurement. One disposition used to carry both claims, and the note people wrote said the opposite of the heading it was filed under — `1-051` still reads "half of undersized folio line" under a ruling meaning "not type". There is deliberately no way to resize a line instead: the extent is not what makes it that line.
+**Note** **a ruling carries which of two dispositions settled the band, in `reason`.** Without `covered_by` it is `not_type` — the ink is not printing. With it the reason is `covered` and `covered_by` names the line whose box strangled the ink, so the band is not a dropped line because it is not a *separate* line: a clipped folio is the standing case, its box being an identity and an anchor rather than a measurement. One disposition used to carry both claims, and the note people wrote said the opposite of the heading it was filed under — `1-051` still reads "half of undersized folio line" under a ruling meaning "not type". A box that plainly misses its ink can be corrected instead, with `ocr box`.
 **Note** **`covered_faults` is the half `not_type` could never have.** A ruling that ink is not printing rests on the paper alone and nothing here can weigh it; a ruling that ink is covered by line N names something the store can be asked about, so it is checked — `no_line` where the index is not in the store, `empty_line` where it is there and keys nothing, which means the reading really is missing and the exemption is hiding what it claims to account for. Reported after the bands, never gated, because measurement never gates. What it cannot check is whether N's text is the *right* text; that is a reading, and the strangulation rule in the reader contract covers it.
 ```
 --store {gt,mz}  which store to read [mz]
@@ -621,6 +621,34 @@ PATTERN          a Python regular expression, normalized to NFD before it compil
 --after LINE   the line it goes straight after   }
 --note TEXT    why the page reads it there; kept on the line in decision.json
 --commit       write gt/ocr/ and the review files; report otherwise
+--root --json --toon --pager
+```
+
+### ocr box PP-NNN LINE
+**Does** moves edges of one `gt/ocr/` line's box onto its ink: each of `--x0 --x1 --y0 --y1` given replaces that edge, the rest stay. The box, baseline, polygon and the line's one `String` move together; the text is untouched.
+**Reads** `gt/ocr/`, `gt/zones/`, `scans/`, the decision. **Writes** `gt/ocr/`, and the note on the line's row in `review/PP-NNN/decision.json` where it has one, with `--commit`. **Exit** 0; 2 on a box it refuses.
+**Note** **a line's identity is its `@ID` and its place in the file**, and this changes neither. What a new box can break is refused: a centre that moves into another zone, since a line's zone is the band holding its vertical centre and that is the keying's to change (`zones edit`); an edge that falls on ink, the strip 4 px either side of it across the box, since it would cut a letter; and a line holding other than one `String`. `1-172`'s `25.`, boxed 50 px above its digits, is why it exists. A box a human leaves as it is takes a `covered_by` ruling instead (`ocr edit`).
+```
+--x0 PX      the box's left edge, in raster coordinates [kept]
+--x1 PX      the box's right edge [kept]
+--y0 PX      the box's top edge [kept]
+--y1 PX      the box's bottom edge [kept]
+--note TEXT  what the box missed; kept on the line in decision.json
+--commit     write gt/ocr/; report otherwise
+--root --json --toon --pager
+```
+
+### ocr omit PP-NNN
+**Does** rules a column of type on one page deliberately not transcribed: a row in `gt/lines/_ink_exempt.json` with `untranscribed` and the column's `x0`/`x1`, the store's third disposition beside `not_type` and `covered`. `tei generate` sets a `<gap reason="not transcribed" unit="column">` where it stands, and `ocr gaps` reports the column's bands with `reason: untranscribed`.
+**Reads** `gt/ocr/`, `gt/lines/_ink_exempt.json`. **Writes** `gt/lines/_ink_exempt.json`, with `--commit`. **Exit** 0; 2 on a ruling it refuses.
+**Note** **why a column and not a zone**: a zone is a full-width band, so a `DiscardZone` cannot hold one column of a parallel text. `1-203`'s oath sets its Chukchi beside the Russian and the edition keys only the Russian (the editor, 2026-12-23). The ruling is scoped to its column on both axes, so a line dropped from the keyed column beside it still reports. **Refused while a line with text lies wholly inside the column**: the two records would contradict each other. An empty line there stands, as a `DiscardZone`'s are written empty, and so does one whose box runs on across the gutter, as `1-204`'s margin-numbered lines do to keep their `<lb n>`; `ocr box` narrows the rest to their own column.
+```
+--x0 PX      the column's left edge, in raster coordinates
+--x1 PX      the column's right edge
+--y0 PX      the column's top edge
+--y1 PX      the column's bottom edge
+--note TEXT  what stands there and who ruled it out
+--commit     write gt/lines/_ink_exempt.json; report otherwise
 --root --json --toon --pager
 ```
 

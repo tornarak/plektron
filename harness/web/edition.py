@@ -1727,9 +1727,10 @@ def _place_attributions(html: str) -> str:
 
     for el in parts:
         cls = (el.get("class") or "").split()
-        if "attribution" in cls and "as-printed" not in cls:
-            # An attribution a ruling placed (`as-printed`) is already where
-            # the book sets it; only the rule-held ones travel.
+        if "attribution" in cls and not {"as-printed", "in-place"} & set(cls):
+            # An attribution a ruling placed (`as-printed`), or one the rule
+            # found at its text's end (`in-place`), is already where the book
+            # sets it; only the rule-held ones travel.
             pending.append(el)
             continue
         if pending and heading(el):

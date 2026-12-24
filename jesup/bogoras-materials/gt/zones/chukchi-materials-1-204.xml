@@ -9,6 +9,8 @@
   <Tags>
     <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
     <OtherTag ID="BT2" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+    <OtherTag ID="BT3" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+    <OtherTag ID="BT4" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
   </Tags>
   <Layout>
     <Page WIDTH="4816" HEIGHT="6976" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
@@ -18,12 +20,12 @@
             <Polygon POINTS="1191 556 4226 556 4226 672 1191 672"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="1191" VPOS="781" WIDTH="3035" HEIGHT="1853" ID="mz_1-204_002" TAGREFS="BT2">
+        <TextBlock HPOS="1191" VPOS="781" WIDTH="3035" HEIGHT="1853" ID="mz_1-204_002" TAGREFS="BT3">
           <Shape>
             <Polygon POINTS="1191 781 4226 781 4226 2634 1191 2634"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="1191" VPOS="2772" WIDTH="3035" HEIGHT="3003" ID="mz_1-204_003" TAGREFS="BT2">
+        <TextBlock HPOS="1191" VPOS="2772" WIDTH="3035" HEIGHT="3003" ID="mz_1-204_003" TAGREFS="BT4">
           <Shape>
             <Polygon POINTS="1191 2772 4226 2772 4226 5775 1191 5775"/>
           </Shape>

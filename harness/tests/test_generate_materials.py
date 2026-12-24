@@ -266,6 +266,26 @@ def test_a_text_opens_on_its_number_line_where_its_title_does_not_join(tmp_path)
     assert doc.index('n="n4"') < doc.index("<p>4.</p>") < doc.index("<gap")
 
 
+def test_a_number_line_with_a_note_marker_still_opens_its_text():
+    """`1-444` prints `145.¹)`, the marker citing a note on Nos. 145 ff.: still a
+    number line, which a number among words is not."""
+    assert gen._NUMBER_LINE.match("145.¹)").group(1) == "145"
+    assert gen._NUMBER_LINE.match("145.¹").group(1) == "145"
+    assert gen._NUMBER_LINE.match("145. Разсказъ.") is None
+
+
+def test_a_number_line_with_its_note_renders_as_the_printed_head(tmp_path):
+    from harness import tei_html
+    p = tmp_path / "chukchi-1-444.xml"
+    p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>'
+                 '<text xml:lang="ru"><body><pb n="388"/>'
+                 '<p>145.<ref type="note" n="1" resp="#mz">¹</ref>)</p>'
+                 '<note n="1" place="bottom">Примѣчаніе.</note></body></text></TEI>',
+                 encoding="utf-8")
+    html = tei_html.render(p, translations={})["html"]
+    assert '<p class="src printed-head" lang="ru">145.<a class="noteref"' in html
+
+
 def test_a_number_line_is_not_used_where_the_title_joined(tmp_path):
     toc(tmp_path, [_entry("n4", nfd("Разсказъ."), 19, number="4")])
     doc, rep = _page(tmp_path, _blocks(
@@ -291,13 +311,27 @@ def test_an_attribution_closing_the_chukchi_is_set_after_the_translation(tmp_pat
             < body.index('type="notes"'))
 
 
-def test_an_attribution_after_the_translation_stays_where_it_is(tmp_path):
-    """Section II prints no Chukchi: its attribution already follows the text."""
-    doc, _ = _page(tmp_path, _blocks(
+def test_an_attribution_after_the_translation_is_marked_where_it_is(tmp_path):
+    """Section II prints no Chukchi: its attribution already follows the text,
+    so it is an attribution all the same, set where the print sets it, and
+    marked `in-place` so the reading view does not carry it on."""
+    doc, rep = _page(tmp_path, _blocks(
         ("RunningTitleZone", ["158 Г. БОГОРАЗЪ, II,49."]),
         ("MainZone-P", ["Жилъ одинъ человѣкъ."]),
         ("MainZone-Other", ["Записано отъ чукчи."])))
-    assert 'rend="attribution"' not in doc
+    assert rep["unresolved"] == 0
+    body = doc.split("<body>")[1]
+    assert body.index(nfd("Жилъ")) < body.index('<p rend="attribution in-place">')
+    assert 'rend="attribution">' not in body
+
+
+def test_an_attribution_in_place_does_not_travel():
+    from harness.web.edition import _place_attributions
+    html = ('<div class="attribution in-place">Recorded from A.</div><p>Next.</p>'
+            '<div class="attribution">Recorded from B.</div><p>More.</p>')
+    assert _place_attributions(html) == (
+        '<div class="attribution in-place">Recorded from A.</div><p>Next.</p>'
+        '<p>More.</p><div class="attribution">Recorded from B.</div>')
 
 
 # --- well-formedness ---------------------------------------------------------------

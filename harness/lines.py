@@ -1472,6 +1472,7 @@ def line_gaps(ref: str, root: Path, store: str,
         b["layer"] = layer if excuse else ""
         covered = excuse.get("covered_by") if excuse else None
         b["reason"] = ("covered" if covered is not None
+                       else "untranscribed" if excuse and excuse.get("untranscribed")
                        else "not_type" if excuse else "")
         b["covered_by"] = covered if covered is not None else ""
     return bands

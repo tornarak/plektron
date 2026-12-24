@@ -386,6 +386,12 @@ SINGLE_REF_OK = {
     ("ocr", "move"):
         "LINE and --before/--after name two lines of one page, and a line index "
         "is an identity belonging to exactly one page",
+    ("ocr", "box"):
+        "LINE and its edges are one box on one page; a second ref would need its "
+        "own line and its own measurements, which is a second call",
+    ("ocr", "omit"):
+        "the edges are one column measured on one page; another page's column is "
+        "its own measurement, which is a second call",
     ("proposal", "replace"):
         "the same; a line index is an identity belonging to exactly one page",
     ("proposal", "shift"):

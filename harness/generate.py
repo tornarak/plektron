@@ -545,6 +545,8 @@ def _digest(ref: str, root: Path) -> str:
               [e for e in number_patches(root) + unnumbered(root)
                if e.get("ref") and norm_ref(e["ref"]) == ref])
     file(lines_path(ref, root))
+    from .corrections import untranscribed
+    page_json("untranscribed", untranscribed(ref, root))
     file(fig_dir(root) / f"{stem}.xml")
     ws = layout.workspace_root(root)
     for p in (root / "edition" / "toc.json", root / "edition" / "authorities.json",
@@ -1233,8 +1235,9 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
     return spans, applied, refused
 
 
-#: A block that is a number and its full stop and nothing else (`17.`).
-_NUMBER_LINE = re.compile(r"\s*(\d{1,3})\.\s*$")
+#: A block that is a number and its full stop and nothing else (`17.`), or
+#: those and a note marker on the number, closed or not (`1-444`'s `145.¹)`).
+_NUMBER_LINE = re.compile(r"\s*(\d{1,3})\.\s*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+\)?)?\s*$")
 
 #: **A page comment names what answers it, never an edit.** Nobody edits a
 #: generated page, so "link it" or "write @n" is an instruction nobody can
@@ -1969,6 +1972,11 @@ def build(ref: str, root: Path = Path("."),
         body.extend(held)
         held.clear()
 
+    #: Columns a human ruled deliberately not transcribed (`ocr omit`), each set
+    #: as a <gap> at the first band it stands in.
+    from .corrections import untranscribed
+    omitted = untranscribed(ref, root)
+
     for i, (band, bucket) in enumerate(pairs):
         if i in absorbed:
             continue
@@ -1982,6 +1990,16 @@ def build(ref: str, root: Path = Path("."),
             # not in it, and a page whose head sits between two body bands must
             # not have its paragraph broken by it.
             continue
+        if due := [g for g in omitted if g["y0"] < band["y1"] and band["y0"] < g["y1"]]:
+            # **A column printed beside the keyed one, and not read** (`1-203`'s
+            # Chukchi oath beside its Russian): said where its band begins, as a
+            # `DiscardZone` says a whole band. A continued paragraph stays open,
+            # so the gap stands before it; any other band starts afresh.
+            if label != "MainZone-Continued":
+                flush_held()
+            body.extend('      <gap reason="not transcribed" unit="column" '
+                        'quantity="1"/>' for _ in due)
+            omitted = [g for g in omitted if g not in due]
         rows = bucket
         after_discard, last_label = last_label in DISCARD_ZONES, label
         if label in DISCARD_ZONES:
@@ -1994,16 +2012,24 @@ def build(ref: str, root: Path = Path("."),
             body.append(f'      <gap reason="not transcribed" unit="line" '
                         f'quantity="{len(rows)}"/>')
             continue
-        if (label == OTHER_ZONE and attribution and after_discard and rows
+        if (label == OTHER_ZONE and attribution and rows
                 and re.match(attribution, rows[0][1])):
-            # **The attribution of a parallel text, set after its translation.**
-            # The book prints «Записано отъ …» at the foot of the Chukchi stream,
-            # above the rule, so in reading order it would fall before the Russian
-            # it belongs to has ended. Held, and set after the Russian below it on
-            # this page (`flush_held`); a run carries it further, to where the
-            # text ends (`web/edition._chapter_body`). Marked so either can find it.
             close_paragraph()
-            held.append(f'      <p rend="attribution">{rendered(rows)}</p>')
+            if after_discard:
+                # **The attribution of a parallel text, set after its translation.**
+                # The book prints «Записано отъ …» at the foot of the Chukchi
+                # stream, above the rule, so in reading order it would fall before
+                # the Russian it belongs to has ended. Held, and set after the
+                # Russian below it on this page (`flush_held`); a run carries it
+                # further, to where the text ends (`web/edition._chapter_body`).
+                # Marked so either can find it.
+                held.append(f'      <p rend="attribution">{rendered(rows)}</p>')
+            else:
+                # **Anywhere else it is already where its text ends** (a Russian
+                # text's close, `1-395`), and is set where the print sets it:
+                # `in-place` says so, and nothing moves it.
+                flush_held()
+                body.append(f'      <p rend="attribution in-place">{rendered(rows)}</p>')
             flush_candidates()
             continue
         if not rows:

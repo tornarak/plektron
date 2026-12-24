@@ -1,5 +1,43 @@
 {
- "_about": "Bands of ink **inside a zone** that a human has ruled are not a dropped line. Two dispositions: without `covered_by` the ruling says the ink is not type — a printed rule, a footnote separator, a smudge the zoning covers. With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose box strangled it; a clipped folio is the standing case. Each carries the reason it was ruled so, and each is scoped to its own band: exempting a whole page would hide the next dropped line on it. A matched band still reports, flagged `exempted` and carrying its note. This is the *line* layer; ink outside every zone is the zoning's question and lives in gt/zones/_ink_exempt.json. Keyed PP-NNN.",
+ "_about": "Bands of ink **inside a zone** that a human has ruled are not a dropped line. Three dispositions: without `covered_by` the ruling says the ink is not type — a printed rule, a footnote separator, a smudge the zoning covers. With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose box strangled it; a clipped folio is the standing case. With `untranscribed` it says the ink IS type and is deliberately NOT keyed, and `x0`/`x1` name its column: the Chukchi column of a parallel text (`1-203`). Each carries the reason it was ruled so, and each is scoped to its own band: exempting a whole page would hide the next dropped line on it. A matched band still reports, flagged `exempted` and carrying its note. This is the *line* layer; ink outside every zone is the zoning's question and lives in gt/zones/_ink_exempt.json. Keyed PP-NNN.",
+ "1-203": [
+  {
+   "y0": 3218,
+   "y1": 5772,
+   "note": "the Chukchi column of No. 47, the oath of allegiance as the Nizhnekolymsk archive has it, beside its Russian; not transcribed (the editor, 2026-12-23)",
+   "x0": 640,
+   "x1": 2168,
+   "untranscribed": true
+  }
+ ],
+ "1-204": [
+  {
+   "y0": 781,
+   "y1": 2634,
+   "note": "the Chukchi column of No. 47, the oath of allegiance as the Nizhnekolymsk archive has it, beside its Russian; not transcribed (the editor, 2026-12-23)",
+   "x0": 1060,
+   "x1": 2695,
+   "untranscribed": true
+  },
+  {
+   "y0": 2772,
+   "y1": 5775,
+   "note": "the Chukchi column of No. 47, Bogoras's reconstruction of the oath, beside its Russian; not transcribed (the editor, 2026-12-23)",
+   "x0": 1060,
+   "x1": 2695,
+   "untranscribed": true
+  }
+ ],
+ "1-205": [
+  {
+   "y0": 777,
+   "y1": 1008,
+   "note": "the Chukchi column of No. 47, Bogoras's reconstruction of the oath, beside its Russian; not transcribed (the editor, 2026-12-23)",
+   "x0": 620,
+   "x1": 2130,
+   "untranscribed": true
+  }
+ ],
  "1-361": [
   {
    "y0": 3051,

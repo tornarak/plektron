@@ -7,6 +7,10 @@ const S = STATE, VIEW = CFG.view;
 // fact, not the script's.
 const B = S.base;
 let corr = S.corr.map(c => ({...c})), exempt = S.line_exempt.map(e => ({...e}));
+// What a ruling says, in words: one of three dispositions (`corrections.py`).
+// `untranscribed` is written by `ocr omit`, never here, and is shown as itself.
+const ruled = e => e.untranscribed ? `not transcribed (x ${e.x0}–${e.x1})`
+  : e.covered_by === undefined ? 'not type' : 'covered by line ' + e.covered_by;
 let sel = null, dirty = false, blot = false, drag = null;
 // The vpos of a band armed for the covered-by pick, or null. A mode, and the only
 // one this editor has — held for exactly one click and cancelled by Escape, since
@@ -106,7 +110,9 @@ function draw() {
   for (const e of S.zone_exempt)
     s += band_(e.y0, e.y1, 'ruling_zone', 'zoning ruled this: ' + e.note);
   exempt.forEach(e => {
-    s += (e.covered_by === undefined
+    s += (e.untranscribed
+      ? band_(e.y0, e.y1, 'ruling_line', ruled(e) + ': ' + e.note)
+      : e.covered_by === undefined
       ? band_(e.y0, e.y1, 'ruling_line', 'not a line: ' + e.note)
       : band_(e.y0, e.y1, 'ruling_covered',
               'keyed in line ' + e.covered_by + ': ' + e.note));
@@ -182,9 +188,7 @@ function drawRulings() {
   el.innerHTML = exempt.map((e, i) =>
     `<li><span class=y>y ${e.y0}–${e.y1}</span>`
     + `<button data-w="${i}" title="withdraw this ruling">×</button><br>`
-    + (e.covered_by === undefined
-        ? '<b>not type</b> — '
-        : `<b>covered by line ${e.covered_by}</b> — `)
+    + `<b>${esc(ruled(e))}</b> — `
     + esc(e.note)
     // Said out loud, because the alternative is what already happened: a ruling
     // that settles nothing looked identical to one that does, and the page
@@ -407,8 +411,7 @@ const DO = {
     if (!e) { say('no ruling of this layer to withdraw', 'bad'); return; }
     exempt.splice(exempt.indexOf(e), 1);
     dirty = true;
-    say('ruling withdrawn (' + (e.covered_by === undefined
-        ? 'not type' : 'covered by line ' + e.covered_by) + '): ' + e.note);
+    say('ruling withdrawn (' + ruled(e) + '): ' + e.note);
     draw();
   },
   list: () => {
