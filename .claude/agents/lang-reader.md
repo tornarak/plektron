@@ -157,6 +157,13 @@ what differs is the evidence:
 - **The Chukchi texts themselves are not transcribed**, so a form's contexts are
   the translation and the commentary; the commentary often says what a form means
   and whose it is.
+- **_The Chukchee_ has usually answered it already.** The same people, places and
+  terms recur there in Americanist spelling, ruled: `Nɵˊɵkan` `ckt` beside
+  `Nabuˊqak` `ypk` for Naukan, `eˊrmečɪn` `ckt`, "Tungus" as `people:evenki` and
+  "Lamut" as `people:even`. Before reasoning a name or term out, look it up there:
+  `uv run harness entity list` and the entity's file under `jesup/edition/entities/`,
+  and the rows in `jesup/rulings/languages/forms.md`. Where it answers, say so in
+  the note.
 
 # What you never do
 
