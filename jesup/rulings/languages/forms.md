@@ -492,7 +492,7 @@ is not foreign at all. `status` is
 | aˊlvam-vaˊlɪn | ckt | proposed | "The outward appearance of the reˊkkeñɪt" |
 | Teˊg̣g̣i | ckt | proposed | "The keˊlet of several diseases have special names" |
 | Piˊti | ckt | proposed | "have special names, and are / described in detail" |
-| Eˊtel | ckt | proposed | "Among them are the names of" |
+| Eˊtel | ckt xcv | ratified | "Among them are the names of"; as eˊtel: the Chuvantzy's self-name and a Chukchee stem, two languages (the editor, 2026-12-23) |
 | Ehreˊer | ckt | proposed | "The “colic-spirit” (Ehreˊer or" |
 | Eˊhrɪp | ckt | proposed | "the drawings of the Chukchee" |
 | loˊlg̣ɪlɪt | ckt | proposed | "The Chukchee also believe in the existence of a race of giants" |
@@ -1277,7 +1277,7 @@ is not foreign at all. `status` is
 | Maˊnê | ckt | proposed | "two Reindeer Chukchee brothers, Maˊnê and Manaˊqtun" |
 | Manaˊqtun | ckt | proposed | "two Reindeer Chukchee brothers, Maˊnê and Manaˊqtun" |
 | Čawčuwaˊt | ckt ypk | proposed | "These are the Reindeer men / (Čawčuwaˊt, or Čaˊwču)"; "call themselves “Reindeer tribe” / (Čawčuwaˊt)" of the Asiatic Eskimo |
-| Čaˊwču | ckt | proposed | "the Reindeer men / (Čawčuwaˊt, or Čaˊwču)"; "Usually under the first name are understood the Chukchee" |
+| Čaˊwču | ckt kpy | ratified | "the Reindeer men / (Čawčuwaˊt, or Čaˊwču)"; "Usually under the first name are understood the Chukchee"; as Čauˊču: the Reindeer Chukchee and Reindeer Koryak both call themselves so, two languages (the editor, 2026-12-23) |
 | wotênqa | ckt | proposed | "“those of this side” (wotênqa / tkênat)"; Chukchee tradition of the Eskimo wars |
 | tkênat | ckt | proposed | "“those of this side” (wotênqa / tkênat)"; Chukchee tradition of the Eskimo wars |
 | ᴇn˙keˊkinet | ckt | proposed | "“those of that side” (ᴇn˙keˊkinet)"; Chukchee tradition of the Eskimo wars |
