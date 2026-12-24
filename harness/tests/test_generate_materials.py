@@ -386,3 +386,38 @@ def test_a_quoted_double_hyphen_cannot_break_the_page(tmp_path):
         ("MainZone-P", ["Чело-", "-вѣкъ пришелъ."])))
     from lxml import etree
     etree.fromstring(doc.encode("utf-8"))
+
+
+#: Two items as the Contents print them: item 4's notes begin on folio 26, and
+#: item 5 begins on 30.
+_NOTED = [{"level": 2, "number": "4", "page_start": 19, "notes": 26},
+          {"level": 2, "number": "5", "page_start": 30}]
+
+
+def test_the_contents_say_which_folios_are_commentary():
+    """After the notes' first folio and up to the next item's first, inclusive:
+    the notes' own first page continues the item's text, not a note."""
+    assert [f for f in range(24, 33) if gen._in_commentary(str(f), _NOTED)] == [
+        27, 28, 29, 30]
+    assert not gen._in_commentary("XII", _NOTED) and not gen._in_commentary(None, _NOTED)
+
+
+def test_a_commentary_notes_tail_is_set_as_its_note():
+    """`1-084`: the page opens continued inside item 4's commentary, so its first
+    block is note 11's tail, numbered as the opener on the page before numbers
+    it, and a block that is not plain, or a page that opens fresh, is left."""
+    body = ['      <pb n="28"/>', "      <!-- opens: flush -->",
+            "      <p>-рэ́мкын, но а́јвар-ра́мӄын.</p>",
+            '      <ab type="commentary"><note type="commentary" n="12" '
+            'place="end"><label>12 (стр. 49).</label> …</note></ab>']
+    got = gen._commentary_tail(body, "continued", "28", _NOTED, lambda: "11")
+    assert got[2] == ('      <ab type="commentary"><note type="commentary" n="11" '
+                      'place="end">-рэ́мкын, но а́јвар-ра́мӄын.</note></ab>')
+    assert got[3] == body[3]
+    assert gen._commentary_tail(body, "fresh", "28", _NOTED, lambda: "11") == body
+    assert gen._commentary_tail(body, "continued", "25", _NOTED, lambda: "11") == body
+    # No page before prints the note's number: the block stays what it was.
+    assert gen._commentary_tail(body, "continued", "28", _NOTED, lambda: None) == body
+    # And the seam lands on the note's `<ab>`, `<note>` not being fragmentable.
+    marked = gen._mark_seams(got, "continued", "")
+    assert marked[2].startswith('      <ab part="F" type="commentary">')

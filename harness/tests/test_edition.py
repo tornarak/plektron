@@ -2323,3 +2323,93 @@ def test_a_disambiguation_nobody_contests_says_so(tmp_path):
     c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="edition"))
     assert "No two entries claim" in c.get(
         "/edition/partial/entity/disambig/eskimo").text
+
+
+def test_a_commentary_note_the_turn_cut_is_one_note_again():
+    """Note 11 runs from 1-083 onto 1-084: two `div.commentary`, the second with
+    no label and the page's `opens-continued`. The chapter joins them English to
+    English and source to source; a note never joins a paragraph."""
+    from lxml import html as LH
+
+    from harness.web import edition
+
+    def note(cls, label, en, src):
+        return LH.fragment_fromstring(
+            f'<div class="commentary{cls}">{label}<span class="tr">'
+            f'<span class="en">{en}</span><span class="src">{src}</span></span></div>')
+
+    a = note("", '<span class="c-n">11 (line 49).</span>', "are called", "называются")
+    b = note(" opens-continued", "", "the rest, but", "остальные, но")
+    assert edition._halves(b) is not None
+    edition._join_translated(a, b, '<span class="leaf-at">[2]</span>')
+    assert [s.text_content() for s in a.iter("span") if s.get("class") in ("en", "src")] \
+        == ["are called[2] the rest, but", "называются[2] остальные, но"]
+    leaves = [{"kind": "text", "ref": r, "doc": {"ok": True, "html": h}}
+              for r, h in (("1-083", '<div class="commentary"><span class="tr">'
+                            '<span class="en">x</span><span class="src">y</span></span></div>'),
+                           ("1-084", '<div class="tr"><p class="opens-continued en">z</p>'
+                            '<p class="opens-continued src">w</p></div>'))]
+    assert edition._chapter_body(leaves).count("<div") == 2
+
+
+@pytest.mark.parametrize("leads, joined", [(True, "э́јђыс̧ӄӓ[2]-рэ́мкын"),
+                                            (False, "э́јђыс̧ӄӓ[2] -рэ́мкын")])
+def test_a_compound_whose_hyphen_opens_the_next_page_meets_without_a_space(
+        leads, joined):
+    """1-083 «э́јђыс̧ӄӓ» / 1-084 «-рэ́мкын»: the line join's `hyphen_leads` case,
+    falling at a page turn, where each half is a tagged form on its own page.
+    Nothing is moved into or out of a tag; the turn just sets no space."""
+    from lxml import html as LH
+
+    from harness.web import edition
+
+    f = '<foreign>{}</foreign>'
+    into = LH.fragment_fromstring(unicodedata.normalize("NFD", (
+        f'<div class="tr"><p class="en">are called {f.format("э́јђыс̧ӄӓ")}</p>'
+        f'<p class="src">называются {f.format("э́јђыс̧ӄӓ")}</p></div>')))
+    frm = LH.fragment_fromstring(unicodedata.normalize("NFD", (
+        f'<div class="tr"><p class="opens-continued en">{f.format("-рэ́мкын")}, but</p>'
+        f'<p class="opens-continued src">{f.format("-рэ́мкын")}, но</p></div>')))
+    edition._join_translated(into, frm, '<span class="leaf-at">[2]</span>', leads=leads)
+    got = [unicodedata.normalize("NFC", p.text_content()) for p in into]
+    want = unicodedata.normalize("NFC", joined)
+    assert got == [f"are called {want}, but", f"называются {want}, но"]
+
+
+@pytest.mark.parametrize("en, src, ruled, english, source", [
+    # The Russian closes: the translator's hyphens go, both of them.
+    (("Then: “In-", "-deed, they have gone.”"), ("… «Дѣй-", "ствительно ушли.»"),
+     {"дѣй-ствительно": True},
+     "Then: “Indeed[2], they have gone.”", "… «Дѣйствительно[2] ушли.»"),
+    # The Russian keeps its own hyphen: so does the English.
+    (("the reindeer-breeder-", "wolf hides the sun"), ("… оленевода-", "волка скрываетъ"),
+     {"оленевода-волка": False},
+     "the reindeer-breeder-wolf[2] hides the sun", "… оленевода-волка[2] скрываетъ"),
+    # The Russian asks (no witness either way): its hyphen stays for the editor,
+    # and says nothing about the English word.
+    (("a part at sacri-", "fices, are"), ("при жертвопри-", "ношеніяхъ, считаются"),
+     {}, "a part at sacrifices[2], are", "при жертвопри-ношеніяхъ,[2] считаются"),
+])
+def test_a_word_the_turn_cut_in_the_english_follows_its_sources_verdict(
+        tmp_path, en, src, ruled, english, source):
+    """The source's word goes to the line-end rule; the English is set whole the
+    same way, its translator's hyphen kept only where the Russian kept its own
+    (`оленевода-` / `волка`) and dropped otherwise (`Дѣй-` / `ствительно`, "In-" /
+    "deed"). A hyphen opening the second half is the translator's too."""
+    from conftest import write_project
+    from lxml import html as LH
+
+    from harness import keying
+    from harness.web import edition
+
+    root = write_project(tmp_path / "repo")
+    into = (f'<div class="tr"><p class="en">{en[0]}</p>'
+            f'<p class="src">{src[0]}</p></div>')
+    frm = (f'<div class="tr"><p class="opens-continued en">{en[1]}</p>'
+           f'<p class="opens-continued src">{src[1]}</p></div>')
+    into, frm = (LH.fragment_fromstring(unicodedata.normalize("NFD", s)) for s in (into, frm))
+    edition._join_translated(into, frm, '<span class="leaf-at">[2]</span>', "1-086", {},
+                             rules=keying.rules(root),
+                             ruled={unicodedata.normalize("NFD", k): v for k, v in ruled.items()})
+    got = [unicodedata.normalize("NFC", p.text_content()) for p in into]
+    assert got == [english, source]

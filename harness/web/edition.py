@@ -1527,9 +1527,15 @@ _CUT_END = re.compile(r"(\S+)-\s*$")
 _CUT_START = re.compile(r"\S+")
 
 
+#: The verdicts of `resolve_break_hyphens` that keep the hyphen as the word's own:
+#: the corpus sets it so, the editor ruled it so, or the word is in the notation.
+_KEPT = ("kept", "ruled-kept", "tier1")
+
+
 def _turn_word(open_p, first, ref: str, idx: dict, words=frozenset(), *, rules,
-               ruled: dict | None = None) -> bool:
-    """Close or keep a word the page turn cut, by the line-end rule; True if done.
+               ruled: dict | None = None) -> str:
+    """Close or keep a word the page turn cut, by the line-end rule; the verdict
+    if done (a closing one, `open`, or one of `_KEPT`), else `""`.
 
     **The same rule as a line end inside a page** (`resolve_break_hyphens`): the
     joined word is offered to the corpus as it stands and with the cut closed, and
@@ -1549,25 +1555,63 @@ def _turn_word(open_p, first, ref: str, idx: dict, words=frozenset(), *, rules,
     left = (holder.tail if len(open_p) else holder.text) or ""
     lm, rm = _CUT_END.search(left), _CUT_START.match(first.text or "")
     if lm is None or rm is None:
-        return False
+        return ""
     stem, rest = lm.group(1), rm.group()
     whole, verdicts = resolve_break_hyphens(f"{stem}-{rest}", [len(stem)], ref, idx, words,
                                             rules=rules, ruled=ruled)
     if not verdicts:
-        return False
+        return ""
     new = left[:lm.start()] + whole
     if len(open_p):
         holder.tail = new
     else:
         holder.text = new
     first.text = first.text[rm.end():]
+    return verdicts[0]["verdict"]
+
+
+#: The English halves of a word the turn cut: `In-` / `deed`, and the second half
+#: opening with a hyphen of its own where the translator set one (`neigh-` / `-bour`).
+_EN_CUT_END = re.compile(r"([^\W\d_][̀-ͯ]*)-\s*$")
+_EN_CUT_START = re.compile(r"-?([^\W\d_][\ẁ-ͯ’']*)")
+
+
+def _turn_english(a, b, close: bool) -> bool:
+    """Set the English word the turn cut whole, as its source's word was set: the
+    translator's hyphen dropped where the Russian closes (`Дѣй-` / `ствительно`,
+    "In-" / "deed" → "Indeed"), kept where the Russian keeps its own (`оленевода-`
+    / `волка`, "reindeer-breeder-wolf"). The English is the model's, so its hyphen
+    says only that the print broke here; the source's verdict says what kind of
+    hyphen it was. Plain text only, as `_turn_word`'s halves are."""
+    holder = a[-1] if len(a) else a
+    left = (holder.tail if len(a) else holder.text) or ""
+    lm, rm = _EN_CUT_END.search(left), _EN_CUT_START.match(b.text or "")
+    if lm is None or rm is None:
+        return False
+    new = left[:lm.start()] + lm.group(1) + ("" if close else "-") + rm.group(1)
+    if len(a):
+        holder.tail = new
+    else:
+        holder.text = new
+    b.text = b.text[rm.end():]
     return True
 
 
 def _tr_parts(el) -> tuple[list, object] | None:
     """A translated block's English paragraphs and its one source paragraph, or
     None where `el` is not one. **The English may be several paragraphs**
-    (`translation.PARA`), and the source is always the one printed block."""
+    (`translation.PARA`), and the source is always the one printed block.
+
+    **A commentary note is one too** (`tei_html.commentary`): its English and its
+    source are the `span.en` and `span.src` of its `span.tr`, after the label."""
+    if el.tag == "div" and "commentary" in (el.get("class") or "").split():
+        tr = next((k for k in el if k.tag == "span"
+                   and "tr" in (k.get("class") or "").split()), None)
+        if tr is None:
+            return None
+        en = [k for k in tr if k.tag == "span" and "en" in (k.get("class") or "").split()]
+        src = [k for k in tr if k.tag == "span" and "src" in (k.get("class") or "").split()]
+        return (en, src[0]) if len(en) == 1 and len(src) == 1 else None
     if el.tag != "div" or "tr" not in (el.get("class") or "").split():
         return None
     en = [k for k in el if k.tag == "p" and "en" in (k.get("class") or "").split()]
@@ -1586,21 +1630,49 @@ def _halves(el) -> list | None:
     return None if parts is None else [parts[0][0], parts[1]]
 
 
-def _join_translated(into, frm, mark: str) -> None:
+#: A half that ends on a letter, and one that opens on a hyphen then a letter.
+_ENDS_LETTER = re.compile(r"[^\W\d_][̀-ͯ]*$")
+_OPENS_HYPHEN = re.compile(r"-[^\W\d_]")
+
+
+def _leads_over(a, b) -> bool:
+    """Does the turn fall where the printer set a compound's hyphen at the head of
+    the continuation (`layout.hyphen_leads`: 1-083 «э́јђыс̧ӄӓ» / 1-084
+    «-рэ́мкын»)? Then the halves meet with no space. Read off the halves' text,
+    so a half inside a tagged form is seen too; nothing is moved or closed."""
+    return bool(_ENDS_LETTER.search(a.text_content().rstrip())
+                and _OPENS_HYPHEN.match(b.text_content().lstrip()))
+
+
+def _join_translated(into, frm, mark: str, ref: str = "", idx: dict | None = None,
+                     words=frozenset(), rules=None, ruled: dict | None = None,
+                     leads: bool = False) -> None:
     """Join translated block `frm`, the next leaf's continuation, onto `into`.
 
     The English that the turn cut is the last English paragraph of `into` and the
     first of `frm`, and they become one, with the leaf's mark where the page
     turned. The source joins the same way, half to half. Whatever English
     paragraphs `frm` carries after its first follow inside `into`, before the
-    source, so the block keeps English first and the source behind it."""
+    source, so the block keeps English first and the source behind it.
+
+    **A word the turn cut is decided once, on the source, and the English
+    follows it.** The Russian halves go to the line-end rule as the untranslated
+    path's do (`_turn_word`), and the word is set whole before the mark; the
+    English is set whole the same way (`_turn_english`), its translator's hyphen
+    kept only where the Russian kept its own (`_KEPT`) and dropped otherwise. With
+    no lexicon to ask, both stay as printed, hyphen and all, with no space."""
     (o_en, o_src), (f_en, f_src) = _tr_parts(into), _tr_parts(frm)
-    for a, b in ((o_en[-1], f_en[0]), (o_src, f_src)):
+    verdict = (_turn_word(o_src, f_src, ref, idx, words, rules=rules, ruled=ruled)
+               if idx is not None else "")
+    # The English keeps its hyphen only where the Russian affirmatively kept its
+    # own (`оленевода-волка`) or the form is the notation's, copied verbatim. An
+    # open verdict is the Russian asking (`жертвопри-ношеніяхъ`, both spellings
+    # or neither attested), and says nothing about the English word, "sacrifices".
+    english = verdict and _turn_english(o_en[-1], f_en[0], verdict not in _KEPT)
+    for a, b, whole in ((o_en[-1], f_en[0], english), (o_src, f_src, verdict)):
         marked = LH.fragment_fromstring(mark)
-        # A word the turn cut (`Од-`/`нако`, "How-"/"ever") stays as printed,
-        # hyphen and all, with no space set into it; whether the hyphen is the
-        # word's own is a lexicon's question, which only the untranslated path asks.
-        cut = a.text_content().rstrip().endswith("-")
+        cut = (whole or a.text_content().rstrip().endswith("-")
+               or (leads and _leads_over(a, b)))
         marked.tail = ("" if cut else " ") + (b.text or "")
         a.append(marked)
         for child in list(b):
@@ -1610,7 +1682,7 @@ def _join_translated(into, frm, mark: str) -> None:
 
 
 def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset(),
-                  rules=None, ruled: dict | None = None) -> str:
+                  rules=None, ruled: dict | None = None, leads: bool = False) -> str:
     """The chapter's text as one HTML string, with the leaf breaks closed.
 
     **A paragraph the leaf break cut is one paragraph again.** Whether the next
@@ -1657,7 +1729,11 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
         continues = (open_p is not None and first is not None
                      and _halves(first) is not None
                      and len(_halves(first)) == len(_halves(open_p))
-                     and "opens-continued" in (_halves(first)[0].get("class") or "").split())
+                     and "opens-continued" in " ".join(
+                         (e.get("class") or "") for e in (_halves(first)[0], first)).split()
+                     # A note joins a note, a paragraph a paragraph.
+                     and ("commentary" in (first.get("class") or "").split())
+                     == ("commentary" in (open_p.get("class") or "").split()))
         if continues and first.tag != "p":
             # **A translated paragraph is joined half to half**: the English to
             # the English and the source to the source, each with the leaf's
@@ -1667,7 +1743,8 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
             del items[at:]
             items.extend(between)
             items.extend(blocks[:lead])
-            _join_translated(open_p, first, mark)
+            _join_translated(open_p, first, mark, leaf["ref"], idx, words, rules, ruled,
+                             leads=leads)
             items.append(open_p)
             rest = blocks[lead + 1:]
         elif continues:
@@ -1680,8 +1757,9 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
             items.extend(blocks[:lead])
             # A word the turn cut is set whole first, so the mark lands after it
             # rather than between its halves; otherwise the turn is a space.
-            cut = idx is not None and _turn_word(open_p, first, leaf["ref"], idx, words,
-                                                 rules=rules, ruled=ruled)
+            cut = (idx is not None and _turn_word(open_p, first, leaf["ref"], idx, words,
+                                                  rules=rules, ruled=ruled)
+                   or (leads and _leads_over(open_p, first)))
             marked = LH.fragment_fromstring(mark)
             marked.tail = ("" if cut else " ") + (first.text or "")
             open_p.append(marked)
@@ -1810,7 +1888,8 @@ def _chapter_page(request: Request, run: dict, root: Path):
     # Pooled first, so a block every leaf of a section carries is placed once.
     body, notices, supplements = _place_annotations(
         _chapter_body(leaves, stores.midline(root), stores.english(root),
-                      keying.rules(root), rulings.hyphens(root)),
+                      keying.rules(root), rulings.hyphens(root),
+                      leads=layout.hyphen_leads(root)),
         _pooled(leaf["notices"] for leaf in text),
         _pooled(leaf["supplements"] for leaf in text),
         root, keep={run.get("toc_id")}, chapter=entry.get("chapter"))

@@ -555,6 +555,12 @@ that book's conventions for everyone's. Each is now the text's to declare, and
   `<label>`, by two patterns in `generate.commentary`. The heading is a `<label
   type="notes">` in a `<p>`. A page file is div-less, and TEI has no mid-body
   `<head>`. Their heading's folio is checked against the ToC's `notes` folio.
+  **A note the page turn cut** has no opener on its second page, so it is
+  known by the Contents instead: where a page opens continued and its folio
+  lies after an item's `notes` folio and up to the next item's first, its first
+  block is the note's tail, set as a note and numbered as the last opener on the
+  pages before numbers it (`generate._commentary_tail`). The seam's `@part` is
+  on the note's `<ab>`, and the chapter view joins the two halves as one note.
 
 ## The English translation
 

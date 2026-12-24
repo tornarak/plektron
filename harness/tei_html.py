@@ -1245,7 +1245,14 @@ class Renderer:
                     f'<span class="c-n src"{lang}>{printed}</span> ' if en
                     else f'<span class="c-n"{lang}>{printed}</span> ')
         body = self.inline(el, skip=label)
-        return (f'<div class="commentary" id="c-{escape(el.get("n") or "")}">'
+        # **A note the page turn carried over** opens the page, so it carries the
+        # page's `opens-` class as a first paragraph does, and the chapter view
+        # joins it to its first half. It has no label of its own, and takes no
+        # id: the note's id is its first half's, which the joined note keeps.
+        cls = (f" opens-{self.opens}" if self.page_first is not None
+               and el.getparent() is self.page_first else "")
+        ident = f' id="c-{escape(el.get("n") or "")}"' if label is not None else ""
+        return (f'<div class="commentary{cls}"{ident}>'
                 f'{head}{self.translated(el, body)}</div>')
 
     def patch_unit(self, el, html: str) -> str:

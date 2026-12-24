@@ -75,6 +75,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -651,7 +652,84 @@ def seam_verdict(ref: str, root: Path,
 
 
 #: The flow elements a seam marks, and what a page's edge may hold beside them.
-_FLOW = re.compile(r"^\s*<(?:p|quote)(?=[\s>])")
+#: A commentary note's `<ab>` is one: the note runs across a page as prose does.
+_FLOW = re.compile(r"^\s*<(?:p|quote|ab)(?=[\s>])")
+
+
+def _in_commentary(folio: str | None, toc: list[dict]) -> bool:
+    """Is printed folio `folio` inside an item's commentary, by the Contents?
+
+    **The book's own apparatus says where its notes are.** An item's entry prints
+    the folio its notes begin on (`notes`), and they run until the next item
+    begins: every page after the notes' first and up to that next item's first
+    is commentary throughout, until the item's heading. The notes' own first page
+    is not counted, since what runs onto it is the item's text."""
+    if not (folio and str(folio).isdigit()):
+        return False
+    f = int(folio)
+    items = sorted((e for e in toc if e.get("level") == 2
+                    and isinstance(e.get("page_start"), int)),
+                   key=lambda e: e["page_start"])
+    for e in items:
+        n = e.get("notes")
+        if not isinstance(n, int) or f <= n:
+            continue
+        nxt = next((x["page_start"] for x in items if x["page_start"] > n), None)
+        if nxt is None or f <= nxt:
+            return True
+    return False
+
+
+_PLAIN_P = re.compile(r"^(\s*)<p>(.*)</p>\s*$", re.S)
+
+
+def _continued_note(ref: str, root: Path, back: int = 3) -> str | None:
+    """The number of the commentary note running onto `ref`: the last opener the
+    pages before it print, read off their `gt/ocr/` lines in reading order. It
+    looks `back` text pages at most, for a note that fills a page of its own;
+    `None` where none prints one, or the text has no commentary rule."""
+    rule = generate_rules(root)["commentary"]
+    if not rule:
+        return None
+    at = ref
+    for _ in range(back):
+        at = text_neighbour(at, root, -1)
+        if at is None:
+            return None
+        recs = page_lines(_inputs(at, root)[0], root, ref=at)
+        for r in reversed(recs):
+            if m := re.match(rule["opener"], r.get("text") or ""):
+                return m["n"]
+    return None
+
+
+def _commentary_tail(body: list[str], before: str, folio: str | None,
+                     toc: list[dict], n: Callable[[], str | None]) -> list[str]:
+    """The page's first block, where it is a commentary note's tail, set as one.
+
+    **A note is recognised by its opener** (`21 (стр. 81).`), and the part of a
+    note the page turn carried over has none, so it was set as a body `<p>` and
+    could join nothing: `1-083`'s note 11 ends «э́јђыс̧ӄӓ» and `1-084` opened with
+    `<p part="F">-рэ́мкын, …`. Where the page opens continued and the Contents put
+    its folio inside a commentary (`_in_commentary`), the block that continues is
+    a note's, and is set as the opener's notes are. Its number is the note's,
+    printed with the opener on the page before (`_continued_note`); where no page
+    prints one, the block stays a paragraph, since a note with no number is a
+    question nobody can answer from this page."""
+    if before != "continued" or not _in_commentary(folio, toc):
+        return body
+    for i, line in enumerate(body):
+        if _FURNITURE.match(line):
+            continue
+        m = _PLAIN_P.match(line)
+        if m and (num := n()) is not None:
+            body = list(body)
+            body[i] = (f'{m[1]}<ab type="commentary"><note type="commentary" '
+                       f'n="{num}" place="end">{m[2]}</note></ab>')
+        return body
+    return body
+
+
 _FURNITURE = re.compile(r"^\s*(?:<(?:pb|milestone|figure|note|gap)\b|<!--)")
 
 
@@ -672,7 +750,12 @@ def _mark_seams(body: list[str], before: str, after: str) -> list[str]:
     for i in {i for i in (first, last) if i is not None}:
         # A `<quote>` is outside TEI's `att.fragmentable`: its first or last `<p>`
         # carries the seam (`seam.part_bearer`), the paragraph that runs across.
-        ps = list(re.finditer(r"<p(?=[\s>])", out[i]))
+        # A commentary note's seam is on its `<ab>`: `<note>` is not in
+        # `att.fragmentable`, and the `<ab>` is the block that runs across.
+        if re.match(r"^\s*<ab(?=[\s>])", out[i]):
+            ps = [re.search(r"<ab(?=[\s>])", out[i])]
+        else:
+            ps = list(re.finditer(r"<p(?=[\s>])", out[i]))
         if not ps:
             continue
         if not re.match(r"^\s*<quote", out[i]):
@@ -2326,6 +2409,8 @@ def build(ref: str, root: Path = Path("."),
             consulted.gaps[ref] = (before, basis)
     if (nxt := text_neighbour(ref, root, 1)) is not None:
         after, _ = seam_verdict(nxt, root, seam_rulings)
+    body = _commentary_tail(body, before, folio, load_toc(root),
+                            lambda: _continued_note(ref, root))
     body = _mark_seams(body, before, after)
     rep["seam_before"], rep["seam_after"] = before, after
     # Counted off the emitted markup rather than tallied as it is built: what the
