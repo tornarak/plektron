@@ -2840,9 +2840,11 @@ def _ipa_ctx(form: str) -> dict | None:
     about the form.
     """
     r = ipa.impute(form)
-    if not r.ipa:
+    # A partial imputation has no `ipa` (`ipa.Imputed`), but still has
+    # something to say: which characters no rule reaches.
+    if not r.ipa and not r.unresolved:
         return None
-    phonemes, _dropped = speech.to_espeak(r.ipa)
+    phonemes, _dropped = speech.to_espeak(r.ipa) if r.ipa else ("", [])
     return {
         "value": r.ipa,
         "speakable": bool(phonemes),

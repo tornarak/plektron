@@ -133,6 +133,22 @@ def test_a_sort_with_no_row_comes_back_partial_and_named(form, char):
     r = ipa.impute(form)
     assert not r.complete
     assert char in r.unresolved
+    assert r.ipa == ""
+
+
+@pytest.mark.parametrize("form", [
+    "та́ньга",
+    "ан̀а́ӈыlы-ва́ырђын",   # a Latin `l` the table has a row for, among Cyrillic
+])
+def test_a_form_in_another_notation_gets_no_ipa(form):
+    """The table reads *The Chukchee*'s notation and takes no language, so a 1900
+    *Materials* form in Cyrillic falls through letter by letter. Carried across,
+    the Cyrillic stood between slashes as if it were IPA, and the one Latin letter
+    in a mixed-script form was turned into IPA alongside it."""
+    r = ipa.impute(form)
+    assert not r.complete
+    assert r.ipa == ""
+    assert "н" in r.unresolved
 
 
 def test_the_undecidable_apostrophe_is_refused_rather_than_read():
@@ -142,6 +158,7 @@ def test_the_undecidable_apostrophe_is_refused_rather_than_read():
     r = ipa.impute("ka'ta")
     assert not r.complete
     assert "'" in r.unresolved
+    assert r.ipa == ""
 
 
 def test_a_hedged_row_is_reported_as_hedged_and_still_emitted():

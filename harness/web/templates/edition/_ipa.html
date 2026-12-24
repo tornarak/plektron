@@ -6,10 +6,13 @@
    is two guesses deep and says so where a reader will see it rather than in a
    page nobody opens.
 
-   A partial imputation still shows — with the characters that fell through
-   named. Withholding it would say the form is unpronounceable, when what is
-   true is that this table does not reach one of its letters. #}
+   A partial imputation is withheld, and the characters that fell through are
+   named, which says what is true: the table does not reach one of the form's
+   letters. It does not say the form is unpronounceable. Shown, a partial one
+   carried those characters between the slashes, and a Cyrillic form became a
+   Russian spelling labelled as IPA. #}
 {% if ipa %}
+{% if ipa.value %}
 <div class='ipa'>
   <span class='val' lang='und-fonipa'>/{{ ipa.value }}/</span>
   {%- if ipa.speakable %}
@@ -19,15 +22,14 @@ so this is a sketch of a sketch'>&#128266;</button>
   {%- endif %}
   <span class='pill imputed'>imputed</span>
 </div>
-{% if not ipa.complete %}
-<div class='meta'>partial — no rule reaches
-{% for c in ipa.unresolved %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %},
-so {{ 'that sort is' if ipa.unresolved | length == 1 else 'those sorts are' }}
-carried across unread</div>
-{% endif %}
 {% if ipa.hedged %}
 <div class='meta'>the source gives two values for
 {% for h in ipa.hedged %}<code>{{ h }}</code>{% if not loop.last %}, {% endif %}{% endfor %};
 the first is what is shown</div>
+{% endif %}
+{% else %}
+<div class='meta'>no pronunciation imputed — no rule reaches
+{% for c in ipa.unresolved %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %},
+and a partial one is not shown</div>
 {% endif %}
 {% endif %}

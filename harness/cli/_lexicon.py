@@ -189,8 +189,9 @@ def register(cli):
                "notation in the front matter to *Chukchee Mythology*, `key` is the "
                "printed key at Part 1 p. 10 for the unmarked ASCII sorts it does "
                "not reach. A form containing a sort with no row, or the "
-               "undecidable U+0027, comes back `partial` with the characters "
-               "named, rather than silently skipping one. Reports; never gates"
+               "undecidable U+0027, or a letter of another script, comes back "
+               "`partial` with the characters named and no IPA, rather than "
+               "carrying them across. Reports; never gates"
                "\n\nFORM: a keyed form, NFD or not; several are several rows")
     arg(p, "forms", nargs=-1, required=False, metavar="FORM")
     opt(p, "--all", "every_form", is_flag=True,

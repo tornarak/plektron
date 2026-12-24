@@ -6,8 +6,12 @@ settles no glyph and proposes none, so the firewall is not what is at stake.
 What is at stake is the other failure mode: a pronunciation that looks
 authoritative because it is spelled in IPA. So every display of this output is
 labelled imputed, and `Imputed.complete` goes False the moment a character
-falls through -- a transliteration that passed an unknown glyph along silently
-would look exactly like one that handled it.
+falls through, **and then there is no IPA at all**: a transliteration that
+passed an unknown glyph along would look exactly like one that handled it. The
+table reads one notation and takes no language, so a 1900 *Materials* form in
+Cyrillic falls through letter by letter. Carried across, it was a Russian
+spelling printed between slashes as IPA, with a Latin `l` among its letters
+turned into IPA as well.
 
 TWO GRADES OF ROW, marked because they are not equally good:
 
@@ -78,8 +82,8 @@ discipline the Moll reader applies to its own undecided `с`.
 **Four sorts have no row**: `š` (~ German *z* [sic]), `ë` (like *a* in *make*),
 `ṛ` (velar) and `ḷ` (tongue-tip above the alveoli, back free). Each has a
 *gloss* in the p. 10 key and nothing more, and turning a gloss into an IPA
-symbol is a judgement rather than a lookup. They fall through and mark the form
-partial. This said "five" while listing four and omitting `g`, which had no row
+symbol is a judgement rather than a lookup. They fall through, mark the form
+partial, and withhold its IPA. This said "five" while listing four and omitting `g`, which had no row
 at all; `g` now has one.
 
 WHAT THIS DOES NOT DO.
@@ -343,9 +347,9 @@ _DROPPED = {STRESS, EMPHATIC}
 class Imputed:
     """One keyed form's imputed pronunciation.
 
-    `complete` is False when anything fell through, which is the only honest
-    default: the reader is told the sketch is partial rather than shown a
-    string that silently skipped a letter.
+    `complete` is False when anything fell through, and `ipa` is then empty:
+    `unresolved` names what no rule reaches, and nothing that one rule did reach
+    is shown as if it were the word's pronunciation.
     """
 
     form: str
@@ -418,18 +422,19 @@ def impute(form: str) -> Imputed:
                 i += len(seq)
                 break
         else:
-            # Something the notation does not account for, or one of the five
-            # sorts deliberately left without a row. Carried across so the
-            # reader sees the whole word, and flagged.
-            ipa.append(c)
-            if not c.isspace():
+            # Something the notation does not account for -- another script,
+            # or one of the sorts deliberately left without a row. Named, and
+            # never carried into the IPA (see the module docstring).
+            if c.isspace():
+                ipa.append(c)
+            else:
                 unresolved.append(c)
                 complete = False
             i += 1
 
     return Imputed(
         form=src,
-        ipa="".join(ipa),
+        ipa="".join(ipa) if complete else "",
         complete=complete,
         unresolved=tuple(dict.fromkeys(unresolved)),
         hedged=tuple(dict.fromkeys(hedged)),

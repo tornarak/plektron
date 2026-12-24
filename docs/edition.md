@@ -2818,7 +2818,8 @@ proposes no glyph identity: it is a rule table applied to a form a human already
 keyed and ratified, so nothing here can adopt a reading or promote one. What it
 answers to is the other governing concern — fluent nonsense — because IPA *looks*
 like a finding. Hence: the pill says imputed on every card, a character with no
-row makes the whole form `partial` and is named rather than skipped, and the
+row makes the whole form `partial`, its IPA withheld and the character named
+rather than skipped or carried across, and the
 speaker's tooltip says outright that espeak is reading the phonemes with no
 Chukchi voice behind it. The sketch is two guesses deep and says which two.
 

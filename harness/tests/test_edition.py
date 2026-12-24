@@ -2011,12 +2011,14 @@ def test_a_lexicon_card_carries_the_imputed_pronunciation(server):
     assert f"data-audio='{base}{path}/speech.wav'" in got
 
 
-def test_a_partial_imputation_is_shown_and_names_what_it_could_not_read(server):
-    """Withholding it would say the form is unpronounceable, when what is true
-    is that no rule reaches one of its letters."""
+def test_a_partial_imputation_is_withheld_and_names_what_it_could_not_read(server):
+    """Shown, a partial imputation carried the letters no rule reaches between
+    the slashes, and a Cyrillic form became a Russian spelling labelled as IPA.
+    What the card says instead is what is true: no rule reaches this letter."""
     base, root = server
     got = get(base + "/partial" + attest(root, "Poša"))
-    assert "partial" in got and "no rule reaches" in got
+    assert "no rule reaches" in got
+    assert "class='ipa'" not in got and "class='speak'" not in got
 
 
 @pytest.mark.skipif(shutil.which(speech.ESPEAK) is None,
@@ -2068,14 +2070,13 @@ def test_a_shape_is_addressed_by_its_indexed_file_and_an_unknown_one_is_a_404(se
         get(base + "/geo/shape/watershed:nowhere.json")
 
 
-def test_a_form_with_nothing_speakable_in_it_is_a_400_not_a_crash(server):
-    """`□□` is a reader's mark for two unread glyphs: the imputation passes it
-    through, espeak has no phoneme for it, and the card offers no button. Asked
-    for anyway, the sound is refused — and an address that is no form's has no
-    sound at all."""
+def test_a_form_with_no_imputation_has_no_sound(server):
+    """`□□` is a reader's mark for two unread glyphs: no rule reaches it, so
+    nothing is imputed and the card offers no button. Asked for anyway, there
+    is no sound — and an address that is no form's has none either."""
     base, root = server
     c = _client()
-    assert c.get(base + attest(root, "□□") + "/speech.wav").status_code == 400
+    assert c.get(base + attest(root, "□□") + "/speech.wav").status_code == 404
     assert c.get(base + "/lexicon/x-00000000/speech.wav").status_code == 404
 
 
