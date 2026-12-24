@@ -8,7 +8,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Eskimo | | no | |
 | айваны | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
 | айвановъ | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
 | айванамъ | ru | yes | the Materials' collective name for the peoples of Eskimo origin |

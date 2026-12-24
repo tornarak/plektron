@@ -570,11 +570,12 @@ disambiguation**, below.
 Two claims make a form ambiguous by construction, and one statement is still true of
 it whichever the sentence means: *one of these*. `entities.disambiguations` makes
 that a referent — `disambig:eskimo`, a card listing every entry claiming the form,
-each with the opening of its gloss — and the rule links it, **once a page**, at
-`#mz`, re-derived by `validate` like any other rule link: the span is still one of
-the contested spellings, every claimant is still ratified, and the page links that
-card once. A collision with a `proposed` claimant stays a candidate, on condition
-three's reason.
+each with the opening of its gloss — and the rule links it, **once a page per
+spelling** (the editor, 2026-12-24: 1-031's "taˊn˙ñɪtan (pl. taˊn˙ñɪt)" links
+both), at `#mz`, re-derived by `validate` like any other rule link: the span is
+still one of the contested spellings, every claimant is still ratified, and the
+page links that spelling to the card once. A collision with a `proposed`
+claimant stays a candidate, on condition three's reason.
 
 **It was a question asked per page about the store.** As a candidate, the collision
 put the same choice in front of a collator up to 191 times (`Eskimo`), each answered
@@ -590,15 +591,32 @@ by the river alone, while the book uses it for a district, a bay, an estuary, a 
 and (as *Anadyrsk*) a fortress — so a contested form is curated against its
 concordance, not its alias note (`/curate-entities`).
 
-**A card may carry the editor's account of the word, never its members**
-(the editor, 2026-12-23). An alphabetical list is no account of a word: it set
-the Americans first under *taˊn˙ñɪt*, which named the Koryak and the rest by
-extension. A file under `edition/entities/disambig/`, `parse_card`'s, holds
-`- status:`, `- title:` (one of the card's forms, to head it), `- order:` (the
-members it ranks, the usual sense first) and `## gloss`, the account, above
-the list. The members stay the claims': a card file holding aliases is refused,
-one naming no card the claims derive is refused, and `order:` may rank only
-members, so a sense minted later still lists, after the ranked. A `proposed`
+**A card file is the word, stated once** (the editor, 2026-12-24, replacing
+the ruling of 2026-12-23 that a card file holds an account and never its
+members). An alphabetical list is no account of a word: it set the Americans
+first under *taˊn˙ñɪt*, which named the Koryak and the rest by extension. And
+a word with eleven spellings, claimed by four entries, was eleven alias rows on
+each of them, each row's note restating the account. So a file under
+`edition/entities/disambig/`, `parse_card`'s, holds `- status:`, `- title:`
+(one of its forms, to head the card), `- members:` (the entries the word can
+mean, the usual sense first), `## forms` (a `| form | lang |` table, the
+word's spellings) and `## gloss`, the account. `entities.card_claims` lends
+each form to each member as `load` reads the store, so every rule that reads a
+claim reads these as it reads an alias row, and an entry's page links back to
+the cards that list it by reading the card files. The entry's file names none
+of it.
+
+**Written once means refused twice.** `entity check` refuses a card form on an
+entry's own alias table, a form on two cards, a casefold variant of a card's
+form on the table of an entry the card does not list (the bird's own `raven`
+is allowed beside the Raven card's `Raven`, because the bird is a member), and
+a member the store does not hold. A spelling only one entry ever names stays
+that entry's alias: *Lɪˊê-taˊn˙ñɪt* is the Koryak's, not the word's, and the
+Materials' «айваны» link to the Eskimo outright. **A card's claim stands at
+the card's status**, not each member's: the member list is what the editor
+read, and that is the audit a link to "one of these" rests on, so the
+Americans, ratified for *The Chukchee* alone, still appear on the card the
+Materials' «таньги» links to. A `proposed` card claims at `proposed`, and its
 account renders with its pill until the editor sets it `ratified`.
 
 **The cards are listed**, after the classes on the encyclopedia and on a page of
@@ -607,19 +625,15 @@ order, and whether it has an account, the rows with none being the editor's
 worklist. Still derived, so it cannot drift; and the site build reaches every
 card through it, linked from a page or not.
 
-**Forms that are one word share one card, by ruling** (the editor, 2026-12-23).
-A card is keyed by the form's address, so a plural, a stress set elsewhere, the
-cases of a Russian noun and one word in two notations each had a card of their
-own: *Aiˊwan* and *Aiwaˊnat*, *taˊn˙ñɪt* and *taˊn˙ñɪtan*, and seven for the
-Materials' «таньги». The workspace's `rulings/words.md` says which forms are one
-word, one row a form: `| card | form | by | note |`. A declared form's card is
-`disambig:CARD`, and it lists every claimant of any of the word's forms, so
-`disambig:tannit` lists the Koryak, the Russians and the Americans *The
-Chukchee* names and the Chuvantsy the Materials add. The members are still
-derived from the alias tables; the ruling decides only which forms are one
-question. It is also what accepts a clash: two spellings on one address with
-different claimants stay an error until declared one word. `entity check`
-refuses a row no alias claims.
+**Forms that are one word share one card** (the editor, 2026-12-23). A card
+is keyed by the form's address, so a plural, a stress set elsewhere, the cases
+of a Russian noun and one word in two notations each had a card of their own:
+*Aiˊwan* and *Aiwaˊnat*, *taˊn˙ñɪt* and *taˊn˙ñɪtan*, and seven for the
+Materials' «таньги». The forms a card file lists are one word, and its card is
+`disambig:SLUG` for the file's slug, so `disambig:tannit` is the Chukchee
+spellings, the Materials' Russian cases and the English's "Tangi" at once. A
+card file is also what accepts a clash: two spellings on one address with
+different claimants stay an error until one card lists both.
 
 **A citation still comes first.** `Boas, p. 569` resolves to the work
 (`citations.py`) and does not spend the card's link; the bare `Boas` after it gets

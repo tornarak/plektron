@@ -10,5 +10,4 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Eskimo | | no | the commonest referent of this word by far; see [[people:eskimo]] |
 

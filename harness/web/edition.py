@@ -2362,6 +2362,11 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
          "lex": lex(t)}
         for t in rec["aliases"]
     ]
+    # **The way back to a word's card**, derived from the card files: the card
+    # names its members, so the entry's own file never has to name the card.
+    words = [{"id": i, "title": c["title"] or c["forms"][0]["form"]}
+             for i, c in sorted(stores.cards(root).items())
+             if ident in c["members"]]
     return {
         "rec": {**rec, "aliases": aliases},
         "ident": ident,
@@ -2372,6 +2377,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
                   else ui.link_html(ln, assets) for ln in rec["links"]],
         "image": pictures.resolve(rec, stores.picture_ledger(root)),
         "contested": [{"id": c, "canonical": store[c]["canonical"]} for c in contested],
+        "words": words,
         "located": bool(geo.located(ident, store, root)),
         "props": ui.property_rows(rec, store, root),
         # Where the entry sits in its own class. Not the atlas's tree — a located
@@ -2485,7 +2491,7 @@ def _disambig_card(request: Request, ident: str, root: Path):
     title = (card and card["title"]) or (held["forms"][0] if held else ident)
     ctx = {"held": held, "ident": ident, "title": title, "members": members,
            "lore": lore, "lore_status": card["status"] if card else "",
-           "ranked": bool(card and card["order"]),
+           "ranked": bool(card),
            "base": base, "static": _static(request)}
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_disambig.html", ctx)

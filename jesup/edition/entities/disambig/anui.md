@@ -2,7 +2,13 @@
 
 - status: ratified
 - title: Anui
-- order: river:bolshoy-anyuy river:maliy-anyuy
+- members: river:bolshoy-anyuy river:maliy-anyuy
+
+## forms
+
+| form | lang |
+|---|---|
+| Anui | |
 
 ## gloss
 

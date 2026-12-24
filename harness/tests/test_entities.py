@@ -84,7 +84,7 @@ def test_a_record_parses(tmp_path):
     assert rec["class"] == "place" and rec["status"] == "ratified"
     assert rec["aliases"] == [
         {"form": "Markova", "lang": "", "auto": True, "scope": "all", "word": "",
-         "note": ""}]
+         "note": "", "status": ""}]
 
 
 def test_the_file_is_read_as_nfd(tmp_path):
@@ -328,13 +328,15 @@ def test_a_cards_account_is_ratified_once_and_by_its_head(tmp_path):
 
     from harness.cli._entity import run_ratify
 
-    text = ("# disambig:twin\n\n- status: proposed\n\n## gloss\n\n"
+    text = ("# disambig:twin\n\n- status: proposed\n"
+            "- members: person:twin-a person:twin-b\n\n"
+            "## forms\n\n| form | lang |\n|---|---|\n| Twin | |\n\n## gloss\n\n"
             "- status: proposed\nis how a draft says it.\n")
     assert E.ratify_card_text(text) == text.replace(
         "- status: proposed\n", "- status: ratified\n", 1)
     assert E.ratify_card_text(E.ratify_card_text(text)) == E.ratify_card_text(text)
-    entry(tmp_path, "person:twin-a", aliases=[("Twin", False)])
-    entry(tmp_path, "person:twin-b", aliases=[("Twin", False)])
+    entry(tmp_path, "person:twin-a")
+    entry(tmp_path, "person:twin-b")
     card = tmp_path / "edition" / "entities" / "disambig" / "twin.md"
     card.parent.mkdir(parents=True)
     card.write_text(text, encoding="utf-8")
@@ -1041,8 +1043,8 @@ def _claims(*ids, word=""):
 
 def test_two_spellings_on_one_address_clash_until_declared_one_word():
     """`Aiˊwanat` and `Aiwaˊnat` (the stress set two ways) share an address: one
-    card under it is a choice nobody made, so it is a clash. Declared one word
-    (`rulings/words.md`), the card is the word's and the choice is the editor's."""
+    card under it is a choice nobody made, so it is a clash. Listed as one word's
+    forms on a card file, the card is the word's and the choice is the editor's."""
     def nfd(s):
         return unicodedata.normalize("NFD", s)
     idx = {nfd("Aiˊwanat"): _claims("people:a", "people:b"),
@@ -1068,19 +1070,6 @@ def test_one_word_in_two_notations_is_one_card_listing_every_claimant():
     assert E.disambig_id("Eskimo", _claims("people:a", "people:b")) == "disambig:eskimo"
 
 
-def test_a_word_ruling_must_reach_an_alias(tmp_path):
-    entry(tmp_path, "people:koryak", canonical="Koryak")
-    p = tmp_path / "rulings" / "words.md"
-    p.parent.mkdir(parents=True)
-    p.write_text("| card | form | by | note |\n|---|---|---|---|\n"
-                 "| tannit | таньги | ed | |\n", encoding="utf-8")
-    errors = E.check(tmp_path)["errors"]
-    assert any("reaches nothing" in e for e in errors), errors
-    p.write_text("| card | form | by | note |\n|---|---|---|---|\n"
-                 "| Tannit | таньги | ed | |\n", encoding="utf-8")
-    assert any("a slug" in e for e in E.check(tmp_path)["errors"])
-
-
 def _card(root: Path, slug: str, text: str) -> Path:
     p = root / "edition" / "entities" / "disambig" / f"{slug}.md"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1088,29 +1077,87 @@ def _card(root: Path, slug: str, text: str) -> Path:
     return p
 
 
-def test_a_card_file_never_lists_members(tmp_path):
-    """Its members are the claims'; an alias table in a card file would be a
-    second statement of the member list, free to drift from the first."""
-    _card(tmp_path, "eskimo", "# disambig:eskimo\n\n- status: proposed\n\n"
-          "## aliases\n\n| form | lang | auto | note |\n|---|---|---|---|\n\n"
-          "## gloss\n\nx\n")
-    errors = E.check(tmp_path)["errors"]
-    assert any("one section is `## gloss`" in e for e in errors), errors
+def _word(root: Path, slug: str, members: str, forms, *, status="ratified",
+          title: str = "", gloss: str = "x") -> Path:
+    """A card file: its members, its `(form, lang)` rows, its account."""
+    rows = "".join(f"| {f} | {lang} |\n" for f, lang in forms)
+    return _card(root, slug, f"# disambig:{slug}\n\n- status: {status}\n"
+                 f"{f'- title: {title}' + chr(10) if title else ''}"
+                 f"- members: {members}\n\n## forms\n\n| form | lang |\n"
+                 f"|---|---|\n{rows}\n## gloss\n\n{gloss}\n")
 
 
-def test_a_card_file_is_held_to_the_card_the_claims_derive(tmp_path):
-    entry(tmp_path, "people:koryak", aliases=[("Tannit", False)])
-    entry(tmp_path, "people:russians", aliases=[("Tannit", False)])
-    entry(tmp_path, "people:chuvans", aliases=[("Chuvantzy", True)])
-    _card(tmp_path, "tannit", "# disambig:tannit\n\n- status: proposed\n"
-          "- order: people:koryak people:chuvans\n\n## gloss\n\n[[people:nobody]]\n")
-    _card(tmp_path, "eskimo", "# disambig:eskimo\n\n- status: proposed\n\n"
-          "## gloss\n\nx\n")
+def test_a_card_lends_its_forms_to_each_of_its_members(tmp_path):
+    """**The word's forms are written once, on its card** (the editor,
+    2026-12-24): each member claims each of them, so neither entry's file
+    repeats a spelling, and the derived card is the word's, in its order."""
+    entry(tmp_path, "people:koryak")
+    entry(tmp_path, "people:chuvans")
+    _word(tmp_path, "tannit", "people:koryak people:chuvans",
+          [("Tannit", "ckt"), ("таньги", "ru")])
+    store = E.load(tmp_path)
+    lent = [t for t in store["people:chuvans"]["aliases"] if t["word"]]
+    assert [(t["form"], t["lang"], t["auto"], t["word"]) for t in lent] == [
+        ("Tannit", "ckt", False, "tannit"), ("таньги", "ru", False, "tannit")]
+    idx = E.alias_index(store)
+    assert sorted(c["id"] for c in idx["таньги"]) == ["people:chuvans", "people:koryak"]
+    (card,) = E.disambiguations(idx).values()
+    assert card["id"] == "disambig:tannit" and card["ratified"]
+    assert E.card_members(E.cards(tmp_path)["disambig:tannit"], card["ids"]) == [
+        "people:koryak", "people:chuvans"]
+    assert not E.check(tmp_path)["errors"]
+
+
+def test_a_card_claim_stands_at_the_card_status(tmp_path):
+    """The card's member list is what the editor read: a member not ratified for
+    this text still claims at the card's status, and a draft card claims at
+    `proposed` whatever its members are."""
+    entry(tmp_path, "people:koryak")
+    entry(tmp_path, "people:americans", status="proposed")
+    _word(tmp_path, "tannit", "people:koryak people:americans", [("Tannit", "ckt")])
+    idx = E.alias_index(E.load(tmp_path))
+    assert {c["status"] for c in idx["Tannit"]} == {"ratified"}
+    _word(tmp_path, "tannit", "people:koryak people:americans", [("Tannit", "ckt")],
+          status="proposed")
+    idx = E.alias_index(E.load(tmp_path))
+    assert {c["status"] for c in idx["Tannit"]} == {"proposed"}
+
+
+def test_a_card_form_is_written_once(tmp_path):
+    """On an entry's own table it is the same claim twice; on a non-member's,
+    in another case, it is a sense the card leaves out; on two cards it is two
+    words with one spelling."""
+    entry(tmp_path, "people:koryak", aliases=[("таньги", False, "ru")])
+    entry(tmp_path, "people:chuvans")
+    entry(tmp_path, "people:yukaghir", aliases=[("tannit", False)])
+    _word(tmp_path, "tannit", "people:koryak people:chuvans",
+          [("Tannit", "ckt"), ("таньги", "ru")])
+    _word(tmp_path, "tang", "people:koryak people:chuvans", [("Tannit", "ckt")])
     errors = E.check(tmp_path)["errors"]
-    assert any("ranks people:chuvans" in e for e in errors), errors
+    assert any("alias 'таньги' is a form of disambig:tannit" in e for e in errors), errors
+    assert any("alias 'tannit' meets disambig:" in e for e in errors), errors
+    assert any("'Tannit' is also a form of" in e for e in errors), errors
+
+
+def test_a_card_file_is_held_to_its_own_shape(tmp_path):
+    entry(tmp_path, "people:koryak")
+    _word(tmp_path, "tannit", "people:koryak people:nobody", [("Tannit", "ckt")],
+          gloss="[[people:nobody]]")
+    errors = E.check(tmp_path)["errors"]
+    assert any("names people:nobody, which the store does not hold" in e
+               for e in errors), errors
     assert any("[[people:nobody]] resolves to nothing" in e for e in errors)
-    assert any("disambig:eskimo is no card the claims derive" in e for e in errors)
-    card = E.cards(tmp_path)["disambig:tannit"]
-    assert E.card_members(card, ["people:chuvans", "people:koryak",
-                                 "people:russians"]) == [
-        "people:koryak", "people:chuvans", "people:russians"]
+    for text, said in [
+        ("- status: proposed\n- members: people:koryak\n\n## forms\n\n"
+         "| form | lang |\n|---|---|\n| Tannit | |\n", "names 1 entry"),
+        ("- status: proposed\n- members: people:a people:b\n\n## gloss\n\nx\n",
+         "lists none"),
+        ("- status: proposed\n- title: Tang\n- members: people:a people:b\n\n"
+         "## forms\n\n| form | lang |\n|---|---|\n| Tannit | |\n", "none of the card's"),
+        ("- status: proposed\n- members: people:a people:b\n\n## aliases\n\nx\n",
+         "a card's sections are"),
+        ("- status: proposed\n- members: people:a people:b\n\n## forms\n\n"
+         "| form | lang |\n|---|---|\n| Tannit | rus |\n", "unknown language"),
+    ]:
+        with pytest.raises(E.Malformed, match=said):
+            E.parse_card(f"# disambig:tannit\n\n{text}")

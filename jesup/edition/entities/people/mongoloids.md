@@ -7,7 +7,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Mongolian | | no | the racial type; at chukchi-1-197 it is [[people:mongols]] |
 
 ## gloss
 

@@ -1316,6 +1316,24 @@ def test_a_disambiguation_is_linked_once_a_page(tmp_path):
     assert "entity candidate" not in doc
 
 
+def test_a_disambiguation_is_linked_once_a_page_per_spelling(tmp_path):
+    """1-031's `taˊn˙ñɪtan (pl. taˊn˙ñɪt)`: two spellings of one card, each a
+    name the reader meets, each linked once (the editor, 2026-12-24). A case
+    variant is the same spelling and spends the same link."""
+    from test_entities import _word
+
+    entry(tmp_path, "people:koryak")
+    entry(tmp_path, "people:russians")
+    _word(tmp_path, "tannit", "people:koryak people:russians",
+          [("Tannitan", ""), ("Tannit", "")])
+    blocks = [("MainZone-P", lines_at(
+        ["call each other Tannitan (pl. Tannit), and", "TANNIT again, Tannitan."]))]
+    doc, _ = page(tmp_path, "1-021", blocks)
+    assert doc.count('ref="disambig:tannit"') == 2
+    assert '<rs ref="disambig:tannit" resp="#mz">Tannitan</rs> (pl. ' \
+           '<rs ref="disambig:tannit" resp="#mz">Tannit</rs>)' in doc
+
+
 def test_a_collision_with_a_proposed_claimant_stays_a_question(tmp_path):
     """A card resting on a claim nobody audited is the store's unread half on a
     page — refused for several claimants exactly as for one."""

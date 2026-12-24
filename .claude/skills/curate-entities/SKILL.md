@@ -103,6 +103,13 @@ leaves out**. Read the form's concordance (`harness ocr grep`), not its alias no
 find them all. A citation still resolves a surname to the work (`docs/edition.md`
 §"The siglum is a name").
 
+**Once a contested word has a card file, its forms live there and nowhere else.**
+`edition/entities/disambig/SLUG.md` lists the word's spellings (`## forms`) and the
+entries it means (`- members:`), and each member claims each spelling. A new sense is a
+name added to `members:`; a new spelling, one row under `## forms`; never an alias row
+on a member, which `entity check` refuses. A spelling only one entry names stays that
+entry's alias (`Lɪˊê-taˊn˙ñɪt` is the Koryak's).
+
 **The form is what the page sets**, NFD, never a lexicon handle key; `lang` is the
 shortest BCP-47 code or blank for unstated, and a guess is worse than a blank
 (`docs/edition.md` §"An alias says what language it is a name in").

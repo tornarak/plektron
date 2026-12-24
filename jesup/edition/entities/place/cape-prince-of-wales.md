@@ -12,7 +12,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Cape Prince of Wales | | yes | |
-| Kiˊhi | ypk | yes | what the Asiatic Eskimo call the cape and its village |
 
 ## gloss
 

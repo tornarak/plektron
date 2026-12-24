@@ -16,7 +16,6 @@
 | Kɪˊɪmɪlɪt | ckt | yes | the inhabitants of Kɪˊɪmɪn, the American Continent |
 | Yɪkɪrg̣aˊulɪt | ckt | yes | “the [large] mouthed”, from yɪkɪˊrg̣ɪn “mouth”, for the labrets |
 | Roˊčhɪlɪt | ckt | yes | “opposite-shore people” |
-| Eskimo | | no | |
 | Inupiat | en | no | |
 | Alaskan Eskimo | en | yes | |
 

@@ -2,7 +2,13 @@
 
 - status: ratified
 - title: Mongolian
-- order: people:mongoloids people:mongols
+- members: people:mongoloids people:mongols
+
+## forms
+
+| form | lang |
+|---|---|
+| Mongolian | |
 
 ## gloss
 

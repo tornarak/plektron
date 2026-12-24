@@ -2,7 +2,13 @@
 
 - status: ratified
 - title: Big River
-- order: river:mayn river:rauchua
+- members: river:mayn river:rauchua
+
+## forms
+
+| form | lang |
+|---|---|
+| Big River | |
 
 ## gloss
 

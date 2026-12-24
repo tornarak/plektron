@@ -2,7 +2,13 @@
 
 - status: ratified
 - title: Kihiˊni
-- order: place:kihini land:kihini
+- members: place:kihini land:kihini
+
+## forms
+
+| form | lang |
+|---|---|
+| Kihiˊni | ckt |
 
 ## gloss
 

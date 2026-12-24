@@ -1334,19 +1334,21 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
                  if f.casefold() == form.casefold() for c in idx.get(f, [])):
         # **The claims of the spelling the page prints**, as the generator reads
         # them (`entities.match`), not every claimant the card lists: a card
-        # declared one word (`rulings/words.md`) joins forms whose claimants
-        # differ, and the Americans' claim on *taˊn˙ñɪt* is no claim on the
-        # Materials' «таньги».
+        # can join spellings whose claims differ, as a card file's form does a
+        # member's own alias in another case (`Raven`, `raven`). A card file's
+        # claims stand at the card's status (`entities.card_claims`).
         claimants = sorted({c["id"] for f in held["forms"]
                             if f.casefold() == form.casefold() for c in idx.get(f, [])})
         why = (f"not every claimant of {form!r} is ratified "
                f"({', '.join(claimants)}), and a rule may only apply audited "
                f"entries")
-    elif ref in spent:
-        why = (f"this page already links {ref}; a disambiguation is linked "
-               f"once a page, on the first occurrence")
+    elif f"{ref}\t{form.casefold()}" in spent:
+        # Once a page **per spelling** (`entities.rule_links`): the plural
+        # beside its singular takes a link of its own.
+        why = (f"this page already links {form!r} to {ref}; a disambiguation is "
+               f"linked once a page per spelling, on its first occurrence")
     else:
-        spent[ref] = ref
+        spent[f"{ref}\t{form.casefold()}"] = ref
     if why:
         r.errors.append(
             f"<{local} ref={ref!r} resp=\"{RULED}\"> no longer derives: {why}. "

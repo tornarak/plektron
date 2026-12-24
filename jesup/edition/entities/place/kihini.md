@@ -8,8 +8,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kihiˊni | ckt | no | chukchi-1-048 sets "On Kihiˊni Island the village Kihiˊni" in one line, so the bare form is the island as often as the town |
-| Kiˊhi | ypk | no | also [[place:cape-prince-of-wales]], at which Bogoras's footnote at chukchi-1-052 points |
 
 ## gloss
 

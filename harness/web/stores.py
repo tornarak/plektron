@@ -44,10 +44,9 @@ from .cache import MAXSIZE, file_digest, listing, stamp
 
 @listing
 def _entity_files(root: Path) -> list[Path]:
-    # The word rulings decide which card a contested form's claims share, so
-    # they are an input to the store as loaded (`entities.load` stamps them).
-    from ..rulings import words_path
-    return sorted(shared(root, entities.ENTDIR).glob("*/*.md")) + [words_path(root)]
+    # The card files under `disambig/` are among these: their forms are lent to
+    # their members as the store loads (`entities.card_claims`).
+    return sorted(shared(root, entities.ENTDIR).glob("*/*.md"))
 
 
 @listing

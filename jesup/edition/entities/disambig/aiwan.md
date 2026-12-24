@@ -2,7 +2,15 @@
 
 - status: ratified
 - title: Aiˊwan
-- order: people:siberian-yupik people:maritime-chukchi
+- members: people:siberian-yupik people:maritime-chukchi
+
+## forms
+
+| form | lang |
+|---|---|
+| Aiˊwan | ckt |
+| Aiwaˊnat | ckt |
+| Aiˊwanat | ckt |
 
 ## gloss
 

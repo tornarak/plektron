@@ -26,6 +26,14 @@
    href='{{ base }}/{{ addr.entity(c.id) }}'>{{ c.canonical }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
+{# The cards of the words this entry is one sense of, read off the card files,
+   which name their members: the entry's file names none. #}
+{% if words %}
+<div class='meta'>one sense of
+{% for w in words %}<a class='ent' data-ref='{{ w.id }}'
+   href='{{ base }}/{{ addr.entity(w.id) }}'>{{ w.title }}</a>
+{%- if not loop.last %}, {% endif %}{% endfor %}</div>
+{% endif %}
 {# The picture, hotlinked from Commons — the one thing on a card the edition
    does not serve itself (`pictures.py`). The caption is the licence's due and
    is not optional: author, licence, the file's page. "via Wikidata" marks the
@@ -80,7 +88,10 @@
     {# The notes carry `[[…]]` too — they are where an author explains *why* a
        form is suggest-only, and the explanation is almost always "it is also
        that other entity", which wants to be clickable. #}
-    <td>{{ t.note_html | safe }}</td></tr>
+    {# A form lent by a card is the card's to explain, so the row points there. #}
+    <td>{% if t.word %}<a class='ent' data-ref='disambig:{{ t.word }}'
+        href='{{ base }}/{{ addr.entity("disambig:" ~ t.word) }}'>the word's card</a>
+        {%- else %}{{ t.note_html | safe }}{% endif %}</td></tr>
 {% endfor %}
 </table>
 {% endif %}

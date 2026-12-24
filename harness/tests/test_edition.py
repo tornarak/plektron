@@ -2277,16 +2277,16 @@ def test_a_disambiguation_card_lists_the_claimants(tmp_path):
 
 def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
     """`taˊn˙ñɪt` named the Koryak and the rest by extension: the card's file says
-    so above the list and ranks the Koryak first, where the alphabet put the
-    Americans; a member it does not rank still lists, after the ranked."""
+    so above the list and lists the Koryak first, where the alphabet put the
+    Americans; and each member's own card links back to the word."""
     for slug, name in (("americans", "Americans"), ("koryak", "Koryak"),
                        ("russians", "Russians")):
-        entry(tmp_path, f"people:{slug}", canonical=name,
-              aliases=[("Tannit", False)], gloss=f"The {name}.")
+        entry(tmp_path, f"people:{slug}", canonical=name, gloss=f"The {name}.")
     card = tmp_path / "edition" / "entities" / "disambig" / "tannit.md"
     card.parent.mkdir(parents=True)
-    card.write_text("# disambig:tannit\n\n- status: proposed\n"
-                    "- order: people:koryak people:russians\n\n"
+    card.write_text("# disambig:tannit\n\n- status: proposed\n- title: Tannit\n"
+                    "- members: people:koryak people:russians people:americans\n\n"
+                    "## forms\n\n| form | lang |\n|---|---|\n| Tannit | ckt |\n\n"
                     "## gloss\n\nFirst the [[people:koryak]], then others.\n",
                     encoding="utf-8")
     from starlette.testclient import TestClient
@@ -2300,6 +2300,12 @@ def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
                                                               "americans")]
     assert order == sorted(order)
     assert "The usual sense comes first." in bare
+    # The way back: the member's own card names the word, and its lent row
+    # points to the card rather than carrying a note of its own.
+    own = c.get("/edition/partial/entity/people/americans").text
+    assert "one sense of" in own and "data-ref='disambig:tannit'" in own
+    assert "/entity/disambig/tannit'>Tannit</a>" in own
+    assert "the word's card" in own
     # The proposed account carries its button, and the click is the act.
     assert "button class='ratify' data-id='disambig:tannit'" in bare
     r = c.post("/edition/ratify", json={"id": "disambig:tannit"}).json()

@@ -10,7 +10,6 @@
 |---|---|---|---|
 | Maiˊn | | yes | |
 | Maïn | | yes | |
-| Big River | | no | also the Rauchua |
 | Большая рѣка | ru | yes | |
 
 ## gloss

@@ -12,8 +12,6 @@
 | American whalers | | yes | |
 | Leluˊᵋtvɪlɪt | ckt | yes | |
 | Pnauˊkulɪt | ckt | yes | |
-| taˊn˙ñɪt | ckt | no | chiefly the Reindeer Koryak; sometimes the Americans, like the Russians |
-| taˊn˙ñɪtan | ckt | no | chiefly the Reindeer Koryak; sometimes the Americans, like the Russians |
 
 ## gloss
 

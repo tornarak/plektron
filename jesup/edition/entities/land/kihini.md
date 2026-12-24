@@ -8,7 +8,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kihiˊni | ckt | no | also [[place:kihini]], which chukchi-1-048 and chukchi-1-160 both set in one sentence with this |
 
 ## gloss
 

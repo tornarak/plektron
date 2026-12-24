@@ -228,24 +228,22 @@ def test_a_ruled_disambiguation_needs_every_claimant_ratified(tmp_path):
                                    'resp="#mz">Markova</rs></p>'))
 
 
-def test_a_word_card_link_rests_on_the_claims_of_the_spelling_printed(tmp_path):
-    """Two spellings ruled one word (`rulings/words.md`) share a card whose other
-    spelling's claimant is unaudited: the link to the card still derives where the
-    printed spelling's own claimants are ratified, as the generator links it."""
-    _two_markovas(tmp_path)
-    entry(tmp_path, "river:markovka", status="proposed",
-          aliases=[("Markovka", False)])
-    entry(tmp_path, "land:markovka", aliases=[("Markovka", False)])
-    words = tmp_path / "rulings" / "words.md"
-    words.parent.mkdir(parents=True)
-    words.write_text("| card | form | by | note |\n|---|---|---|---|\n"
-                     "| markova | Markova | ed | |\n| markova | Markovka | ed | |\n",
-                     encoding="utf-8")
-    assert not gate(tmp_path, body='<p><rs ref="disambig:markova" '
-                                   'resp="#mz">Markova</rs></p>')
+def test_a_word_card_link_rests_on_the_card_status(tmp_path):
+    """A card file's spellings are claimed at the card's status, which is the
+    audit of its member list: a member unratified for this text does not
+    withhold the link to the card, and a draft card does."""
+    from test_entities import _word
+
+    entry(tmp_path, "place:markova")
+    entry(tmp_path, "river:markovka", status="proposed")
+    _word(tmp_path, "markova", "place:markova river:markovka",
+          [("Markova", ""), ("Markovka", "")])
+    body = '<p><rs ref="disambig:markova" resp="#mz">Markovka</rs></p>'
+    assert not gate(tmp_path, body=body)
+    _word(tmp_path, "markova", "place:markova river:markovka",
+          [("Markova", ""), ("Markovka", "")], status="proposed")
     assert any("not every claimant of 'Markovka'" in e for e in
-               gate(tmp_path, body='<p><rs ref="disambig:markova" '
-                                   'resp="#mz">Markovka</rs></p>'))
+               gate(tmp_path, body=body))
 
 
 def test_a_ruled_disambiguation_is_once_a_page(tmp_path):

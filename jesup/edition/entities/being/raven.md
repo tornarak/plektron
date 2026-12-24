@@ -6,7 +6,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Raven | en | no | |
 | the Raven | en | yes | |
 | Kuˊurkɪl | ckt | yes | the Chukchee name, on the Pacific side |
 | Kuˊrkɪl | ckt | yes | the Chukchee name, on the Kolyma |

@@ -191,10 +191,12 @@ ENTITY_CLASSES = {
 }
 
 #: The one derived class: a form two or more entities claim, as a referent of
-#: its own. **Not a file the store holds** — `disambiguations` makes one per
-#: collision on every read, so it cannot drift from the claims that make it; the
-#: class is in `ENTITY_CLASSES` so that `disambig:anadyr` parses as an identity
-#: like any other and every caller of `split_id` accepts it.
+#: its own. **Not an entry** — `disambiguations` makes one per collision on
+#: every read, so it cannot drift from the claims that make it. A card file
+#: under `disambig/` is a word's forms, members and account (`parse_card`), and
+#: its claims are among those it derives from. The class is in `ENTITY_CLASSES`
+#: so that `disambig:anadyr` parses as an identity like any other and every
+#: caller of `split_id` accepts it.
 DISAMBIG = "disambig"
 
 #: The classes that name somewhere on the earth, and so the ones a `within:`
@@ -314,9 +316,11 @@ ENTITY_FIELDS = PARSE_FIELDS + LOAD_FIELDS
 #: One row of an entity's alias table. Its own closed set, because the rows are
 #: emitted as a TOON table by `entity show` and carry the same raggedness hazard
 #: one level down: `lang` is `""` where unstated, never absent. `word` is the
-#: card the editor ruled the form one word under (`rulings/words.md`): `""` from
-#: `parse`, which cannot see the rulings, and filled by `load`.
-ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note", "word")
+#: card a row comes from: `""` on a row the entry's own file holds, and the
+#: card's slug on one `load` lends it from a card file's forms (`card_claims`).
+#: `status` is that card's, which such a claim stands at; `""` on the entry's own
+#: rows, which stand at the entry's.
+ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note", "word", "status")
 
 
 class AliasRow(TypedDict):
@@ -329,6 +333,7 @@ class AliasRow(TypedDict):
     scope: str
     note: str
     word: str
+    status: str
 
 
 class ParsedEntity(TypedDict):
@@ -719,7 +724,7 @@ def parse(text: str, where: str = "") -> dict:
         aliases.append({"form": form, "lang": lang, "auto": auto != "no",
                         "scope": AUTO_VALUES[auto],
                         "note": cells[3] if len(cells) > 3 else "",
-                        "word": ""})
+                        "word": "", "status": ""})
 
     # **One location field, repeatable, and the field is the union of its
     # members.** It held exactly one point until it absorbed `area:`, and the
@@ -826,16 +831,36 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
         rec["stem"] = p.stem
         rec["path"] = str(p)
         out[rec["id"]] = rec
-    # **Which word each form is, where the editor has said** (`rulings.words`):
-    # carried on the alias, so every claim knows the card it shares without a
-    # second store threaded through every caller of `alias_index`.
-    from .rulings import words
-    declared = words(root)
-    for rec in out.values():
-        for t in rec["aliases"]:
-            w = declared.get(t["form"])
-            t["word"] = w.card if w else ""
+    card_claims(out, cards(root))
     return out
+
+
+def card_claims(store: dict[str, dict], authored: dict[str, dict]) -> None:
+    """Lend each card file's forms to each of its members, as alias rows.
+
+    **A word's forms are written once, on its card, and only there.** A card file
+    names the word's spellings and the entries it can mean, so each member claims
+    each spelling. The rows are derived, made fresh on every load and never
+    written back to an entry's file. Every caller of `alias_index`, `match` and
+    the language lookup reads a member's claim exactly as it would read an alias
+    row, with nothing to thread through.
+
+    **The claim stands at the card's status**, not the member's: the account
+    and its member list are what the editor read and ratified, and that is the
+    audit a link to "one of these" rests on. A member not ratified for a text
+    still appears on the card that text links to, as it did when the claims were
+    per spelling. A member the store does not hold claims nothing here; `check`
+    names it."""
+    for card in authored.values():
+        slug = card["id"].split(":", 1)[1]
+        for ident in card["members"]:
+            rec = store.get(ident)
+            if rec is None:
+                continue
+            rec["aliases"] = [*rec["aliases"], *(
+                {"form": f["form"], "lang": f["lang"], "auto": False, "scope": "",
+                 "note": "", "word": slug, "status": card["status"]}
+                for f in card["forms"])]
 
 
 def tree_parent(rec: dict) -> str:
@@ -1025,7 +1050,7 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
         for t in rec["aliases"]:
             idx.setdefault(t["form"], []).append(
                 {"id": rec["id"], "lang": t["lang"], "auto": t["auto"],
-                 "scope": t["scope"], "status": rec["status"],
+                 "scope": t["scope"], "status": t.get("status") or rec["status"],
                  "word": t.get("word", "")})
     return idx
 
@@ -1091,17 +1116,21 @@ CARD_STATUSES = ("proposed", "ratified")
 _CARD_FIELD = re.compile(r"^-\s+([a-z]+):\s*(.*?)\s*$", re.M)
 
 
-def parse_card(text: str, where: str = "") -> dict:
-    """A disambiguation card's authored part → `{id, status, order, gloss}`.
+#: A card file's sections: the word's spellings, and the editor's account of it.
+CARD_SECTIONS = ("forms", "gloss")
 
-    **The editor's account of the word, and the order of its senses; never its
-    members.** The members are derived from the claims (`disambiguations`), so a
-    file cannot list them, and a card file holding aliases is refused: that is the
-    second statement of the member list the derivation exists to prevent. What a
-    card cannot derive is what the word *is* — that *taˊn˙ñɪt* named the Koryak
-    first and the others by extension — and which sense to read first. So the
-    file holds `- order:`, the members it ranks, primary first, and `## gloss`,
-    the account. A member the order leaves out still lists, after the ranked."""
+
+def parse_card(text: str, where: str = "") -> dict:
+    """A disambiguation card file → `{id, status, title, members, forms, gloss}`.
+
+    **The card is the word, stated once** (the editor, 2026-12-24). It holds
+    the word's spellings (`## forms`, a `| form | lang |` table: a plural, a
+    stress set elsewhere, a Russian noun's cases, the word in another notation),
+    the entries the word can mean (`- members:`, the usual sense first), and
+    `## gloss`, the account. Each member claims each form (`card_claims`), so
+    an entry's own file never repeats them, and an entry's page links back to
+    the card by reading the card files. A form only one entry ever names stays
+    on that entry's alias table (`Lɪˊê-taˊn˙ñɪt` is the Koryak alone)."""
     text = unicodedata.normalize("NFD", text)
     at = f"{where}: " if where else ""
     m = re.match(r"\s*#\s+(\S+)\s*$", text, re.M)
@@ -1115,28 +1144,74 @@ def parse_card(text: str, where: str = "") -> dict:
         if f.group(1) in fields:
             raise Malformed(f"{at}`{f.group(1)}:` given twice")
         fields[f.group(1)] = f.group(2)
-    unknown = set(fields) - {"status", "order", "title"}
+    unknown = set(fields) - {"status", "members", "title"}
     if unknown:
         raise Malformed(f"{at}{', '.join(sorted(unknown))}: a card holds `status:`, "
-                        f"`title:` and `order:` and nothing else; its members are "
-                        f"the claims'")
+                        f"`title:` and `members:` and nothing else")
     if fields.get("status") not in CARD_STATUSES:
         raise Malformed(f"{at}status {fields.get('status')!r} — one of "
                         f"{', '.join(CARD_STATUSES)}")
-    sections = {s.group(1).lower(): s for s in _SECTION.finditer(text)}
-    if set(sections) - {"gloss"}:
-        raise Malformed(f"{at}a card's one section is `## gloss`: an alias table "
-                        f"here would list members, which the claims decide")
-    gloss = ""
-    if "gloss" in sections:
-        gloss = text[sections["gloss"].end():].strip()
-    order = fields.get("order", "").split()
-    if len(set(order)) != len(order):
-        raise Malformed(f"{at}`order:` names an entry twice")
+    heads = list(_SECTION.finditer(text))
+    body: dict[str, str] = {}
+    for i, s in enumerate(heads):
+        name = s.group(1).lower()
+        if name not in CARD_SECTIONS:
+            raise Malformed(f"{at}`## {s.group(1)}`: a card's sections are "
+                            f"{' and '.join(f'`## {n}`' for n in CARD_SECTIONS)}")
+        if name in body:
+            raise Malformed(f"{at}`## {name}` given twice")
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        body[name] = text[s.end():end].strip()
+    members = fields.get("members", "").split()
+    if len(set(members)) != len(members):
+        raise Malformed(f"{at}`members:` names an entry twice")
+    if len(members) < 2:
+        raise Malformed(f"{at}`members:` names {len(members)} entr"
+                        f"{'y' if len(members) == 1 else 'ies'}: a card is a word "
+                        f"two or more entries share, and a form one entry alone "
+                        f"names is that entry's alias")
+    forms = _card_forms(body.get("forms", ""), at)
     # `title:` heads the card: a word's own name, where its spellings sorted would
-    # put "Tang" over *taˊn˙ñɪt*. It must be one of the card's forms (`check`).
-    return {"id": ident, "status": fields["status"], "order": order,
-            "title": fields.get("title", ""), "gloss": gloss or UNWRITTEN}
+    # put "Tang" over *taˊn˙ñɪt*. It must be one of the card's forms.
+    title = " ".join(fields.get("title", "").split())
+    if title and title not in {f["form"] for f in forms}:
+        raise Malformed(f"{at}`title: {title}` is none of the card's forms")
+    return {"id": ident, "status": fields["status"], "title": title,
+            "members": members, "forms": forms,
+            "gloss": body.get("gloss") or UNWRITTEN}
+
+
+def _card_forms(table: str, at: str) -> list[dict]:
+    """A card's `## forms` table → `[{form, lang}]`, in the file's order. The
+    language is the alias column's, held to the same vocabulary: blank says
+    nobody stated one, as the book's own English mostly is."""
+    out: list[dict] = []
+    for line in table.splitlines():
+        row = _ROW.match(line.strip())
+        if not row:
+            if line.strip():
+                raise Malformed(f"{at}`## forms` holds the table and nothing "
+                                f"else: {line.strip()!r}")
+            continue
+        cells = _cells(row.group(1))
+        if set("".join(cells)) <= set("-: "):
+            continue                  # the separator row
+        if cells and cells[0].lower() == "form":
+            continue                  # the header row's own labels
+        form = " ".join((cells[0] if cells else "").split())
+        if not form:
+            raise Malformed(f"{at}a forms row with an empty form")
+        lang = cells[1].strip() if len(cells) > 1 else ""
+        if lang and not is_known(lang):
+            raise Malformed(f"{at}form {form!r}: unknown language {lang!r}. One "
+                            f"of: {', '.join(sorted(ALIAS_LANGS))} — or blank")
+        if form in {f["form"] for f in out}:
+            raise Malformed(f"{at}form {form!r} listed twice")
+        out.append({"form": form, "lang": lang})
+    if not out:
+        raise Malformed(f"{at}a card lists its word's forms under `## forms`, a "
+                        f"`| form | lang |` table, and this one lists none")
+    return out
 
 
 def ratify_card_text(text: str) -> str:
@@ -1166,9 +1241,11 @@ def cards(root: Path = Path(".")) -> dict[str, dict]:
 
 
 def card_members(card: dict | None, ids: list[str]) -> list[str]:
-    """A card's members in reading order: the ones its `order:` ranks, as ranked,
-    then the rest as the derivation sorts them."""
-    ranked = [i for i in (card or {}).get("order", []) if i in ids]
+    """A card's members in reading order: a card file's `members:` as it lists
+    them, then any claimant it does not list, as the derivation sorts them — on
+    a card with no file, all of them. (`check` refuses the second case on a card
+    with a file: a casefold variant on a non-member's own alias table.)"""
+    ranked = [i for i in (card or {}).get("members", []) if i in ids]
     return ranked + [i for i in ids if i not in ranked]
 
 
@@ -1180,8 +1257,8 @@ def disambig_id(form: str, claims: list[dict] = ()) -> str:
     are one collision there (`check`'s census says so); `chapters.slugify`
     lowercases, so both spell the same slug and land on one card.
 
-    **Unless the editor has said which word it is** (`rulings.words`, carried on
-    each claim as `word`): then the card is the word's, `disambig:tannit` for
+    **Unless a card file says which word it is** (`parse_card`, carried on each
+    claim it lends as `word`): then the card is the word's, `disambig:tannit` for
     `taˊn˙ñɪt`, `taˊn˙ñɪtan` and the Russian cases of `таньги` alike.
     """
     word = next((c["word"] for c in claims if c.get("word")), "")
@@ -1197,18 +1274,20 @@ def disambiguations(idx: dict[str, list[dict]]) -> dict[str, dict]:
     asserts nothing the sentence has to decide, so a rule may write it and
     re-derive it like any other `#mz` link, and nobody owes it a correction.
 
-    **Derived on every read, never authored.** The members are exactly the
-    entities claiming the form, so a card listing them can no more drift from the
-    alias table than `auto_forms` can. Its limit is the same one: a sense the
+    **Derived on every read.** The members are exactly the entities claiming the
+    form, so a card listing them can no more drift from the claims than
+    `auto_forms` can; where a card file names a word's forms and members, its
+    claims are among them (`card_claims`). Its limit is the same one: a sense the
     store has not minted is a sense the card does not list — bare *Anadyr* was
     claimed by the river alone while the book also uses it for a district, a bay
     and a fortress. That is curation's to fix, one form at a time, against the
     concordance.
 
     Grouped by casefold, since the case ladder makes every case of a form meet
-    (see `disambig_id`). `ratified` is whether every claimant is: a link resting
+    (see `disambig_id`). `ratified` is whether every claim is: a link resting
     on a claim nobody audited is the store's unread half reaching a page, which
-    `auto_forms` refuses for one claimant and this refuses for several.
+    `auto_forms` refuses for one claimant and this refuses for several. A card's
+    claim stands at the card's status, which is the audit of its member list.
     """
     groups: dict[str, tuple[set[str], dict[str, str], list[dict]]] = {}
     for form, claims in idx.items():
@@ -1226,8 +1305,8 @@ def disambiguations(idx: dict[str, list[dict]]) -> dict[str, dict]:
         # Two contested spellings that differ beyond case but share an address
         # (`Kiˊhi` and `Kihi` would) land on one card. That card is still true of
         # each; `clash` makes it visible, so `check` can say it is a choice. The
-        # choice is made in `rulings/words.md`: forms declared one word share
-        # their card by the editor's say, which is what the slug rule could not.
+        # choice is made in a card file: the forms it lists are one word and
+        # share their card by the editor's say, which the slug rule could not.
         f0, i0, n, d0 = by_id.get(ident, (set(), {}, 0, True))
         by_id[ident] = (f0 | forms, i0 | ids, n + 1, d0 and declared)
     return {ident: {"id": ident, "forms": sorted(forms), "ids": sorted(ids),
@@ -1503,12 +1582,14 @@ def rule_links(hits: list[dict], autos: dict[str, str],
     meets the name. A hit whose hyphen the position does *not* explain is never
     `auto`, so it neither takes the link nor consumes it.
 
-    **A disambiguation link is always `once`, and counted on its identity.**
-    `Eskimo` stands on a page dozens of times and a card on each would bury the
-    prose; and every case of a contested form is one card (`disambig_id`), so
-    `Raven` opening a sentence and `raven` later spend one link between them.
+    **A disambiguation link is always `once`, and counted per spelling** (the
+    editor, 2026-12-24): `Eskimo` stands on a page dozens of times and a card on
+    each would bury the prose, but each of a word's forms is a name a reader
+    meets in its own right — 1-031's `taˊn˙ñɪtan (pl. taˊn˙ñɪt)` links both.
+    Counted on the card and the store's form, casefolded, so `Eskimo` opening a
+    sentence and `ESKIMO` in a heading are one spelling and spend one link.
     A hit a citation resolved is the caller's to leave out of `hits`: it links
-    the work, and must not spend the card's one link on the way.
+    the work, and must not spend the card's link on the way.
     """
     seen = set() if seen is None else seen
     out = []
@@ -1517,9 +1598,10 @@ def rule_links(hits: list[dict], autos: dict[str, str],
         if owner is None:
             continue
         if len(h["ids"]) > 1:
-            if owner in seen:
+            key = f"{owner}\t{h['form'].casefold()}"
+            if key in seen:
                 continue
-            seen.add(owner)
+            seen.add(key)
         elif not h["auto"]:
             continue
         elif h["scope"] == "first":
@@ -1682,10 +1764,9 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
             rec["path"] = str(p)
             if rec["class"] == DISAMBIG:
                 errors.append(
-                    f"{p}: `{DISAMBIG}:` is derived from the alias tables — a "
-                    f"form two or more entries claim — and is never an entry. Its "
-                    f"members are the claims; the editor's account of the word "
-                    f"is a card file under `{DISAMBIG}/` (`parse_card`)")
+                    f"{p}: `{DISAMBIG}:` is a form two or more entries claim, "
+                    f"and is never an entry. A word's forms, members and account "
+                    f"are a card file under `{DISAMBIG}/` (`parse_card`)")
             if rec["class"] != rec["dir_class"]:
                 errors.append(
                     f"{p}: the heading says `{rec['class']}:` and the directory "
@@ -1838,25 +1919,50 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     _cycles(lambda r: [r["part_of"]] if r["part_of"] else [], "part-of")
     _cycles(geo_refs, "geo")
 
-    # **Which forms are one word** (`rulings/words.md`), stamped as `load` stamps
-    # them; a declared form no alias claims is a ruling that reaches nothing, and
-    # says so rather than standing in the table looking like it does.
-    from . import rulings
+    # **A card file is the word, stated once** (`parse_card`): its forms are
+    # lent to its members as `load` lends them, and a form is written in one
+    # place. So a card form on an entry's own alias table is the same claim
+    # twice, a form on two cards is two words with one spelling, and a casefold
+    # variant on a non-member's table is a sense the card leaves out.
     try:
-        declared = rulings.words(root)
-    except rulings.Malformed as e:
-        errors.append(f"{rulings.WORDS}: {e}")
-        declared = {}
-    claimed = set()
-    for rec in store.values():
-        for t in rec["aliases"]:
-            w = declared.get(t["form"])
-            t["word"] = w.card if w else ""
-            claimed.add(t["form"])
-    for form, w in sorted(declared.items()):
-        if form not in claimed:
-            errors.append(f"{rulings.WORDS}: {form!r} (card {w.card}) is no "
-                          "entry's alias, so the ruling reaches nothing")
+        authored = cards(root)
+    except Malformed as e:
+        errors.append(str(e))
+        authored = {}
+    own = {i: list(r["aliases"]) for i, r in store.items()}
+    word_of: dict[str, str] = {}
+    for ident, card in authored.items():
+        where = card["path"]
+        slug = ident.split(":", 1)[1]
+        if card["stem"] != slug:
+            errors.append(f"{where}: named {card['stem']!r}, but its heading is "
+                          f"{ident!r}")
+        missing = [i for i in card["members"] if i not in store]
+        if missing:
+            errors.append(f"{where}: `members:` names {', '.join(missing)}, "
+                          f"which the store does not hold")
+        for f in card["forms"]:
+            if f["form"] in word_of:
+                errors.append(f"{where}: {f['form']!r} is also a form of "
+                              f"{word_of[f['form']]}; a spelling is one word's")
+            word_of[f["form"]] = ident
+    folded = {form.casefold(): ident for form, ident in word_of.items()}
+    for i, rows in sorted(own.items()):
+        for t in rows:
+            ident = word_of.get(t["form"])
+            if ident:
+                errors.append(f"{store[i]['path']}: alias {t['form']!r} is a form "
+                              f"of {ident}, whose card lends it to its members; "
+                              f"delete the row (and name the entry in the card's "
+                              f"`members:` if it is a sense the card leaves out)")
+                continue
+            ident = folded.get(t["form"].casefold())
+            if ident and i not in authored[ident]["members"]:
+                errors.append(f"{store[i]['path']}: alias {t['form']!r} meets "
+                              f"{ident}'s forms on the case ladder, so the card "
+                              f"lists {i}; name it in the card's `members:` or "
+                              f"narrow the form")
+    card_claims(store, authored)
 
     idx = alias_index(store)
     # **Censused over the case ladder, because that is what `match` will do.**
@@ -1930,34 +2036,14 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
             errors.append(
                 f"{d['id']} is the address of more than one contested spelling "
                 f"({', '.join(repr(f) for f in d['forms'])}), so one card lists "
-                f"{', '.join(d['ids'])}. Rename one claimant's alias, or declare "
-                f"them one word in `rulings/{rulings.WORDS}`")
+                f"{', '.join(d['ids'])}. Rename one claimant's alias, or make "
+                f"them one word: a card file under `{DISAMBIG}/` listing both "
+                f"as its forms")
 
-    # **A card's account is held to the card the claims derive**: it must name
-    # one, rank only its members, and link only what resolves.
-    try:
-        authored = cards(root)
-    except Malformed as e:
-        errors.append(str(e))
-        authored = {}
-    for ident, card in authored.items():
+    # **A card's account links only what resolves.** Its forms and members
+    # were held to the store above, before they were lent.
+    for card in authored.values():
         where = card["path"]
-        slug = ident.split(":", 1)[1]
-        if card["stem"] != slug:
-            errors.append(f"{where}: named {card['stem']!r}, but its heading is "
-                          f"{ident!r}")
-        held = derived.get(ident)
-        if held is None:
-            errors.append(f"{where}: {ident} is no card the claims derive — no two "
-                          f"entries claim its forms, so there is nothing to explain")
-            continue
-        if card["title"] and card["title"] not in held["forms"]:
-            errors.append(f"{where}: `title: {card['title']}` is none of the card's "
-                          f"forms ({', '.join(held['forms'])})")
-        stray = [i for i in card["order"] if i not in held["ids"]]
-        if stray:
-            errors.append(f"{where}: `order:` ranks {', '.join(stray)}, which "
-                          f"claim none of the card's forms ({', '.join(held['ids'])})")
         for link in WIKILINK.findall(card["gloss"]):
             if link not in store and link not in derived:
                 errors.append(f"{where}: [[{link}]] resolves to nothing")

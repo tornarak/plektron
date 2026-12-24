@@ -9,7 +9,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Large Anui | | yes | |
-| Anui | | no | also the Small Anui; the Anui country is both |
 
 ## gloss
 

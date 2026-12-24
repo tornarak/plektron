@@ -2,7 +2,13 @@
 
 - status: ratified
 - title: Eskimo
-- order: people:yupik people:inupiat people:eskimo
+- members: people:yupik people:inupiat people:eskimo
+
+## forms
+
+| form | lang |
+|---|---|
+| Eskimo | |
 
 ## gloss
 
