@@ -1,6 +1,6 @@
 # disambig:eskimo
 
-- status: proposed
+- status: ratified
 - title: Eskimo
 - order: people:yupik people:inupiat people:eskimo
 

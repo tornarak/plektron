@@ -1,6 +1,6 @@
 # disambig:kihi
 
-- status: proposed
+- status: ratified
 - title: Kiˊhi
 - order: place:cape-prince-of-wales place:kihini
 

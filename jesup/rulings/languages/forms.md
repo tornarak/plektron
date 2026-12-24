@@ -3224,20 +3224,20 @@ is not foreign at all. `status` is
 | Кветчо́уну | ckt | proposed | "Кветчо́уну выговаривать: «Зачѣмъ ты у всѣхъ жителей отнялъ ѣду" |
 | Кіа́łын | ckt | proposed | "Разсказано чукчей Кіа́łын на р. Каменной." |
 | Nекрасовъ | none | ratified | a Latin N set for the Cyrillic Н: the surname Некрасовъ, which rulings/errata.md corrects (the editor, 2026-12-23) |
-| терк-арм-ора́wеðат | ckt | proposed | "солнечнаго владыки», терк-арм … -ора́wеðат, онъ" (1-022), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| еlђ-а́ӈӄа-ӈаw-јыто́от | ckt | proposed | "бѣломорской женщины еlђ … -а́ӈӄа-ӈаw-јыто́от; соотвѣтственно" (1-026), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| ӄор-емте́-ӄа́а-ра́мкын | ckt | proposed | "частности ламутъ ӄор-емте́ … -ӄа́а-ра́мкын «несомый" (1-030), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| еўча̀ӈ-ра́мкын | ckt | proposed | "сами себя еўча̀ӈ … -ра́мкын «нижній" (1-032), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| ра́lе-ана́тте | ckt | proposed | "съ горы» (ра́lе … -ана́тте т." (1-033), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| ты́мкыlђы-lэ́ўт | ckt | proposed | "кошечной головы (ты́мкыlђы … -lэ́ўт), онъ" (1-040), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| пѐч-ајӈа́ырђын | ckt | proposed | "называемое горлохрипѣніе пѐч … -ајӈа́ырђын. Оно" (1-056), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| ђыну̀н-ну́тэнут | ckt | proposed | "срединной земли; ђыну̀н … -ну́тэнут называется" (1-073), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| ја́нр̌а-ӄоlе́т | ckt | proposed | "называются также ја́нр̌а … -ӄоlе́т —" (1-074), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| тен-ко́јӈын | ckt | proposed | "стаканъ — тен … -ко́јӈын (ледяная" (1-091), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| рэ́wкут-кі́lвэј | ckt | proposed | "второй праздникъ рэ́wкут … -кі́lвэј «важеночій" (1-147), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| ве́lын-рыlђы́łыӈын | ckt | proposed | "боковой отростокъ». ве́lын … -рыlђы́łыӈын «палецъ" (1-153), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| вэ̀lв-эјӈэ́ркын | ckt | proposed | "животныхъ; напр. вэ̀lв … -эјӈэ́ркын «каркать»" (1-162), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| кэlі́lы-кӓ́ӈу | ckt | proposed | "также смѣшанный кэlі́lы … -кӓ́ӈу «пестро-пѣгій»" (1-176), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| Аӈаӈ-ва́ырђын | ckt | proposed | "беретъ. Разсердился Аӈаӈ … -ва́ырђын (божественное" (1-222), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| Чек-а́lва-ва́lын | ckt | proposed | "еще смотритъ. «Чек … -а́lва-ва́lын¹)! Кажется," (1-302), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
-| та-пөпө-прарамы́ӈыlеты | ckt | proposed | "єłыђэ́ты папааlе́ты та-пөпө … -прарамы́ӈыlеты. " (1-363), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| терк-арм-ора́wеðат | ckt | ratified | "солнечнаго владыки», терк-арм … -ора́wеðат, онъ" (1-022), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| еlђ-а́ӈӄа-ӈаw-јыто́от | ckt | ratified | "бѣломорской женщины еlђ … -а́ӈӄа-ӈаw-јыто́от; соотвѣтственно" (1-026), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| ӄор-емте́-ӄа́а-ра́мкын | ckt | ratified | "частности ламутъ ӄор-емте́ … -ӄа́а-ра́мкын «несомый" (1-030), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| еўча̀ӈ-ра́мкын | ckt | ratified | "сами себя еўча̀ӈ … -ра́мкын «нижній" (1-032), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| ра́lе-ана́тте | ckt | ratified | "съ горы» (ра́lе … -ана́тте т." (1-033), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| ты́мкыlђы-lэ́ўт | ckt | ratified | "кошечной головы (ты́мкыlђы … -lэ́ўт), онъ" (1-040), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| пѐч-ајӈа́ырђын | ckt | ratified | "называемое горлохрипѣніе пѐч … -ајӈа́ырђын. Оно" (1-056), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| ђыну̀н-ну́тэнут | ckt | ratified | "срединной земли; ђыну̀н … -ну́тэнут называется" (1-073), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| ја́нр̌а-ӄоlе́т | ckt | ratified | "называются также ја́нр̌а … -ӄоlе́т —" (1-074), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| тен-ко́јӈын | ckt | ratified | "стаканъ — тен … -ко́јӈын (ледяная" (1-091), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| рэ́wкут-кі́lвэј | ckt | ratified | "второй праздникъ рэ́wкут … -кі́lвэј «важеночій" (1-147), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| ве́lын-рыlђы́łыӈын | ckt | ratified | "боковой отростокъ». ве́lын … -рыlђы́łыӈын «палецъ" (1-153), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| вэ̀lв-эјӈэ́ркын | ckt | ratified | "животныхъ; напр. вэ̀lв … -эјӈэ́ркын «каркать»" (1-162), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| кэlі́lы-кӓ́ӈу | ckt | ratified | "также смѣшанный кэlі́lы … -кӓ́ӈу «пестро-пѣгій»" (1-176), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| Аӈаӈ-ва́ырђын | ckt | ratified | "беретъ. Разсердился Аӈаӈ … -ва́ырђын (божественное" (1-222), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| Чек-а́lва-ва́lын | ckt | ratified | "еще смотритъ. «Чек … -а́lва-ва́lын¹)! Кажется," (1-302), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
+| та-пөпө-прарамы́ӈыlеты | ckt | ratified | "єłыђэ́ты папааlе́ты та-пөпө … -прарамы́ӈыlеты. " (1-363), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |

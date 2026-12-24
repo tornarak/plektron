@@ -1,6 +1,6 @@
 # disambig:mongolian
 
-- status: proposed
+- status: ratified
 - title: Mongolian
 - order: people:mongoloids people:mongols
 

@@ -1,6 +1,6 @@
 # disambig:big-river
 
-- status: proposed
+- status: ratified
 - title: Big River
 - order: river:mayn river:rauchua
 

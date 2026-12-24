@@ -1,6 +1,6 @@
 # disambig:raven
 
-- status: proposed
+- status: ratified
 - title: Raven
 - order: being:raven taxon:corvus-corax
 

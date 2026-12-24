@@ -1,6 +1,6 @@
 # disambig:kihini
 
-- status: proposed
+- status: ratified
 - title: Kihiˊni
 - order: place:kihini land:kihini
 

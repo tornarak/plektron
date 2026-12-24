@@ -1,6 +1,6 @@
 # disambig:anui
 
-- status: proposed
+- status: ratified
 - title: Anui
 - order: river:bolshoy-anyuy river:maliy-anyuy
 
