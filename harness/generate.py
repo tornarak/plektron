@@ -91,7 +91,7 @@ from .detectors import (
 )
 from .entities import alias_index, auto_forms, load
 from .langs import is_tier1
-from .layout import stem_for
+from .layout import hyphen_leads, stem_for
 from .lines import page_lines
 from .ns import TEI_NS, XML_ID
 from .patch import Refused, splice
@@ -1371,7 +1371,7 @@ def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
     margins = margin_numbers(recs, root, ref)
     recs = [r | {"text": margins[r["index"]][1]} if r["index"] in margins else r
             for r in recs]
-    joined, cuts = joined_words(recs)
+    joined, cuts = joined_words(recs, lead=hyphen_leads(root))
     idx = (shared.midline if shared is not None else midline_forms(root))
     words = _lexicon(root, shared.store if shared is not None else store)
     verdicts: list[dict] = []

@@ -100,13 +100,12 @@
   },
   "28": {
    "text": "ственниковъ, по его опредѣленію «людей солнечнаго владыки», терк-арм",
-   "native": "терк-арм",
+   "native": "терк-арм-ора́wеðат",
    "note": "a native form with no notation glyph, so no rule finds it; it runs on into l29, glossed in this line «людей солнечнаго владыки», 'people of the sun's master'",
    "class": "semantic"
   },
   "29": {
    "text": "-ора́wеðат, онъ отнесся вполнѣ серьезно и считалъ своей обязанностью",
-   "native": "-ора́wеðат",
    "note": "о р а е have one shape in Latin and Cyrillic in this face; keyed Cyrillic, with Latin only for w, which Cyrillic lacks (copy A has Latin o p e, copy B Cyrillic о р а). The letter after е is the forked d, keyed ð by the editor's ruling (2026-11-07); a layer that reads it ђ elsewhere is wrong there",
    "class": "doubt",
    "resolved": "-ора́wеðат = -, о, р, а+U+0301, w (Latin), е, ð U+00F0 (the forked d), а, т"

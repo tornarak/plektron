@@ -411,6 +411,27 @@ def test_the_two_tier1_selections_agree_on_russian():
     assert tier2(nfd("Чукотскій"), R) and not tier2(nfd("kełiˊlın"), R)
 
 
+def test_a_compound_whose_hyphen_opens_the_next_line_gets_one_handle(tmp_path):
+    """Under `hyphen_leads` (`1-091`'s `тен` / `-ко́јӈын`) the compound is offered
+    whole on the line it starts on, and neither piece is; a compound broken at a
+    line-end hyphen is still offered by neither half nor whole."""
+    import json
+
+    from harness.context import tier1_terms
+    from harness.layout import _project
+    p = tmp_path / "project.json"
+    doc = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"stem": "chukchi"}
+    p.write_text(json.dumps(doc | {"hyphen_leads": True}), encoding="utf-8")
+    _project.cache_clear()
+    _gt_page(tmp_path, "1-091", [
+        ("the glass, qaˊa", 400, 1774),
+        ("-raˊmkɪn (ice cup); Tor-", 400, 1774),
+        ("waˊwaq) and raˊmkɪn", 400, 1774),
+    ])
+    got = [(t["line"], t["text"]) for t in tier1_terms("1-091", tmp_path, keys=False)]
+    assert got == [(0, nfd("qaˊa-raˊmkɪn")), (2, nfd("raˊmkɪn"))]
+
+
 def test_a_russian_word_gets_no_tier1_handle(tmp_path):
     """The generator's arm, against the page the class was found on."""
     from harness.context import tier1_terms
@@ -756,6 +777,28 @@ def test_a_donor_line_keeps_its_own_cuts_when_it_loses_its_head():
     texts, cuts = joined_words([rec("trans-"), rec("aaa bbb-"), rec("ccc")])
     assert texts == ["trans-aaa", "bbb-ccc", ""]
     assert [texts[i][c] for i, cs in enumerate(cuts) for c in cs] == ["-", "-"]
+
+
+def test_a_hyphen_set_at_the_continuations_head_joins_where_the_text_says_so():
+    """The *Materials* sets `тен` / `-ко́јӈын` (`1-091`): the compound's own hyphen,
+    moved to the head of the next line. Joined with no cut, so nothing closes it;
+    off by default, because The Chukchee prints `the word` / `-ret`, a suffix."""
+    lines = [rec("стаканъ — тен"), rec("-ко́јӈын (ледяная чаша)")]
+    texts, cuts = joined_words(lines, lead=True)
+    assert texts == ["стаканъ — тен-ко́јӈын", "(ледяная чаша)"] and cuts == [[], []]
+    assert joined_words(lines)[0] == ["стаканъ — тен", "-ко́јӈын (ледяная чаша)"]
+    # A line ending in punctuation, or a dash opening one, is no compound.
+    assert joined_words([rec("strong”),"), rec("-wg̣i (origin)")], lead=True)[0][0] \
+        == "strong”),"
+    # A break hyphen beside it still records its cut, the join's ordinary case.
+    texts, cuts = joined_words([rec("ӄор-емте́"), rec("-ӄа́а-ра́м-"), rec("кын «x»")],
+                               lead=True)
+    assert texts[0] == "ӄор-емте́-ӄа́а-ра́м-кын" and [texts[0][c] for c in cuts[0]] == ["-"]
+    # A hyphen at both ends is one printed twice (`1-379`): the repeat goes, and
+    # the break's cut is left for the ordinary rule to close.
+    texts, cuts = joined_words([rec("дѣти. Чело-"), rec("-вѣкъ сказалъ")], lead=True)
+    assert texts == ["дѣти. Чело-вѣкъ", "сказалъ"] and cuts == [[10], []]
+    assert joined_words([rec("Чело-"), rec("-вѣкъ")])[0][0] == "Чело--вѣкъ"
 
 
 def test_a_token_carrying_a_cut_is_not_a_witness_to_its_own_spelling(tmp_path):

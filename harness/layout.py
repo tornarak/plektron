@@ -178,6 +178,9 @@ def _project(path: str) -> dict:
                            f"{{\"leaf\": \"PP-NNN\"}} or {{\"file\": \"relative/path\", "
                            f"\"source\": \"where it came from\"}}, with a \"caption\" and "
                            f"an optional `turn` of 90, 180 or 270, or absent; got {image!r}")
+    if not isinstance(rec.get("hyphen_leads", False), bool):
+        raise ProjectError(f"{p}: `hyphen_leads` is true or false, or absent; "
+                           f"got {rec['hyphen_leads']!r}")
     _check_texts_fields(p, rec)
     return rec
 
@@ -195,6 +198,14 @@ def stem(root: Path) -> str:
 def lang(root: Path) -> str:
     """The language this text's prose is in, as `xml:lang` spells it."""
     return project(root).get("lang", DEFAULT_LANG)
+
+
+def hyphen_leads(root: Path) -> bool:
+    """Does this book's compositor set a compound's hyphen at the head of the line
+    it continues on, and not at the end of the one it breaks (`тен` / `-ко́јӈын`,
+    the *Materials* `1-091`)? A fact about the print, so the text declares it:
+    The Chukchee prints a suffix there (`the word` / `-ret`, `3-005`)."""
+    return project(root).get("hyphen_leads", False)
 
 
 def reader(root: Path) -> str:

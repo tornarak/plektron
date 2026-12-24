@@ -29,6 +29,7 @@ from pathlib import Path
 from . import keying, marks
 from . import zones as zmod
 from .detectors import EDGE_PUNCT, TOKEN, bears_inventory, tier2
+from .layout import hyphen_leads
 from .lines import page_lines
 from .recognize import MZDIR, alto_for
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
@@ -49,7 +50,7 @@ def page_forms(path: Path, ref: str, root: Path, rules, table,
     # A word broken across a line end is one form, counted once and without the
     # compositor's hyphen (`joined_words` marks where it cut), so `А́й-` and
     # `ђынто` are not two forms and the whole meets its mid-line spelling.
-    texts, cuts = joined_words(folded)
+    texts, cuts = joined_words(folded, lead=hyphen_leads(root))
     for text, cut in zip(texts, cuts, strict=True):
         text = "".join(c for k, c in enumerate(text) if k not in set(cut))
         for m in TOKEN.finditer(text):

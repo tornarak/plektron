@@ -36,7 +36,7 @@ from lxml import etree
 
 from . import keying
 from .keying import Rules
-from .layout import stem_for
+from .layout import hyphen_leads, stem_for
 from .parallel import ptrack
 
 # **The tables this module reads are data, not constants**: a text's `keying.Rules`,
@@ -395,9 +395,13 @@ def opens_sentence(text: str, at: int) -> bool:
 # `reˊkkeñ-` / `spirits` stays broken, i.e. the rule would work on English and
 # quietly fail on exactly the forms with no dictionary to catch them.
 _BREAK_HYPHEN = re.compile(r"[^\W\d_][̀-ͯ]*-$")
+#: The two sides of a hyphen the compositor moved to the continuation's head:
+#: a line ending on a letter, and a next line opening `-` then a letter.
+_ENDS_LETTER = re.compile(r"[^\W\d_][̀-ͯ]*$")
+_LEADS_HYPHEN = re.compile(r"-[^\W\d_]")
 
 
-def join_broken_words(recs: list[dict]) -> list[str]:
+def join_broken_words(recs: list[dict], lead: bool = False) -> list[str]:
     """The texts of `joined_words`, which is where the reasoning lives.
 
     Six callers want exactly this and nothing else — the flag arms, the handle
@@ -405,13 +409,22 @@ def join_broken_words(recs: list[dict]) -> list[str]:
     and not a defect: `lexicon_miss` resolves `Chuk-chee` by testing the
     concatenation as a *reading* of the token, which is only possible while the
     token still says where it was cut. The one caller that must produce prose,
-    `generate.page_blocks`, takes the cuts as well.
+    `generate.page_blocks`, takes the cuts as well. `lead` is `joined_words`'.
     """
-    return joined_words(recs)[0]
+    return joined_words(recs, lead=lead)[0]
 
 
-def joined_words(recs: list[dict]) -> tuple[list[str], list[list[int]]]:
+def joined_words(recs: list[dict], lead: bool = False
+                 ) -> tuple[list[str], list[list[int]]]:
     """Rejoin words the compositor broke across a line end. Same length in, out.
+
+    **`lead` is the text's `hyphen_leads`** (`layout.hyphen_leads`): its printer
+    sets a compound broken at its own hyphen with the hyphen opening the next
+    line, `тен` / `-ко́јӈын` (the *Materials*, 22 times on 20 pages, every one a
+    native compound). Then a line ending on a letter takes a next line's
+    `-`-opened first token, hyphen and all, and no cut is recorded: the hyphen is
+    the word's, so nothing downstream may close it. Off by default, because
+    The Chukchee sets a cited suffix there (`the word` / `-ret`, `3-005`).
 
     Returns the joined texts and, beside each, the character offsets in it that
     hold **a hyphen this function put there** — the compositor's cut, which is
@@ -528,7 +541,8 @@ def joined_words(recs: list[dict]) -> tuple[list[str], list[list[int]]]:
     cuts: list[list[int]] = [[] for _ in out]
     for i in range(len(out) - 2, -1, -1):
         stem = out[i].rstrip()
-        if not _BREAK_HYPHEN.search(stem):
+        broken = bool(_BREAK_HYPHEN.search(stem))
+        if not broken and not (lead and _ENDS_LETTER.search(stem)):
             continue
         nxt = next((k for k in range(i + 1, len(out)) if out[k].strip()), None)
         if nxt is None:
@@ -538,14 +552,33 @@ def joined_words(recs: list[dict]) -> tuple[list[str], list[list[int]]]:
         if recs[i].get("zone") != recs[nxt].get("zone"):
             continue
         parts = out[nxt].split(None, 1)
+        if not broken:
+            # **The compound's own hyphen, set at the head of the continuation**
+            # (`lead`): `тен` / `-ко́јӈын` is `тен-ко́јӈын`. Joined with no cut
+            # recorded, since the hyphen is the word's and no pass may close it.
+            if not _LEADS_HYPHEN.match(parts[0]):
+                continue
+            head = len(stem)
+            rest = len(out[nxt]) - (len(parts[1]) if len(parts) > 1 else 0)
+            cuts[i] = cuts[i] + [c + head for c in cuts[nxt] if c < len(parts[0])]
+            cuts[nxt] = [c - rest for c in cuts[nxt] if c >= rest]
+            out[i] = stem + parts[0]
+            out[nxt] = parts[1] if len(parts) > 1 else ""
+            continue
         # `stem` is a prefix of `out[i]`, so its hyphen's offset is its offset in
         # the joined line too, and the continuation's own cuts shift by exactly
         # the length that now precedes them. The rest of the donor line keeps
         # its cuts, moved back by the head it lost.
         head = len(stem)
         rest = len(out[nxt]) - (len(parts[1]) if len(parts) > 1 else 0)
+        # **Under `lead` a hyphen at both ends is one hyphen printed twice**
+        # (`1-379` «Чело-» / «-вѣкъ»): the repeat is dropped, so the cut is the
+        # break's alone and the ordinary rule may close it, where it set
+        # `Чело--вѣкъ`. The continuation's own cuts move back by the one dropped.
+        rep = 1 if lead and _LEADS_HYPHEN.match(parts[0]) else 0
         cuts[i] = (cuts[i] + [head - 1]
-                   + [c + head for c in cuts[nxt] if c < len(parts[0])])
+                   + [c + head - rep for c in cuts[nxt] if rep <= c < len(parts[0])])
+        parts[0] = parts[0][rep:]
         cuts[nxt] = [c - rest for c in cuts[nxt] if c >= rest]
         out[i] = stem + parts[0]
         out[nxt] = parts[1] if len(parts) > 1 else ""
@@ -1870,7 +1903,7 @@ def native_corpus_context(root: Path = Path("."),
         # are not reordered and `index` is not renumbered, so a token still
         # cites the line it was printed on.
         texts = [unicodedata.normalize("NFD", t)
-                 for t in join_broken_words(recs)]
+                 for t in join_broken_words(recs, lead=hyphen_leads(root))]
         page_listed = listed.get(ref, {})
         for rec, line in zip(recs, texts, strict=True):
             named = page_listed.get(rec["index"], ())

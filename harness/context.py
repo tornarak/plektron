@@ -386,9 +386,28 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # `5be1853` preserved rather than decided. So a broken form gets no handle and
     # arrives instead as a `detector_flags` row on the joined text, which is the
     # correct answer: read the page. (`1-101`'s editor did, and left a comment.)
-    survives = [{m.group().strip(EDGE_PUNCT)
-                 for m in TOKEN.finditer(unicodedata.normalize("NFD", t))}
-                for t in join_broken_words(recs)]
+    #
+    # **A compound whose hyphen opens the next line is the exception, and is
+    # offered whole** (`layout.hyphen_leads`, the *Materials*' `тен` /
+    # `-ко́јӈын`): its hyphen is the word's, so there is no ambiguity to keep, and
+    # neither piece survives the join to be offered by halves. It goes on the
+    # line it starts on, where the generator's own join sets it. A token holding
+    # a break cut is still never offered.
+    from .detectors import joined_words
+    from .layout import hyphen_leads
+    joined, breaks = joined_words(
+        [r | {"text": unicodedata.normalize("NFD", r.get("text") or "")} for r in recs],
+        lead=hyphen_leads(root))
+    survives = [{m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(t)}
+                for t in joined]
+    led = [[] for _ in recs]
+    if hyphen_leads(root):
+        for i, (t, cs) in enumerate(zip(joined, breaks, strict=True)):
+            own = {m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(
+                unicodedata.normalize("NFD", recs[i].get("text") or ""))}
+            led[i] = [m.group() for m in TOKEN.finditer(t)
+                      if m.group().strip(EDGE_PUNCT) not in own
+                      and not any(m.start() <= c < m.end() for c in cs)]
     out = []
     rules = keying.rules(root)
     # **English the print attached to a form is cut off** (`marks.prose_cut`):
@@ -409,12 +428,13 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     for (pg, line_id, f) in language_overrides(root):
         if pg == page:
             overridden.setdefault(line_id, set()).add(f)
-    for rec, whole in zip(recs, survives, strict=True):
+    for rec, whole, extra in zip(recs, survives, led, strict=True):
         if rec["zone"] in APPARATUS_ZONES:
             continue
         text = unicodedata.normalize("NFD", rec.get("text") or "")
-        for m in TOKEN.finditer(text):
-            tok = m.group().strip(EDGE_PUNCT)
+        # The line's own tokens, then the compound it ends on, in reading order.
+        for printed_tok in [m.group() for m in TOKEN.finditer(text)] + extra:
+            tok = printed_tok.strip(EDGE_PUNCT)
             # `tier2` is `native_corpus`'s exclusion, shared rather than
             # restated. Pre-1918 Russian sets `й`, which is и + U+0306 under
             # NFD, and U+0306 is an inventory member — so `Чукотскій` on 1-031

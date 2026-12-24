@@ -207,6 +207,15 @@ def test_a_manifest_naming_a_notation_is_refused_and_told_where_the_rules_are(tm
         project(_manifest(tmp_path / "k", notation="kolyma-1900"))
 
 
+def test_a_hyphen_at_the_lines_head_is_the_texts_to_declare(tmp_path):
+    from harness.layout import hyphen_leads
+
+    assert not hyphen_leads(tmp_path)
+    assert hyphen_leads(_manifest(tmp_path / "m", hyphen_leads=True))
+    with pytest.raises(ProjectError, match="hyphen_leads"):
+        hyphen_leads(_manifest(tmp_path / "x", hyphen_leads="yes"))
+
+
 @pytest.mark.parametrize("bad", [0, -300, 600.0, "600", True])
 def test_dpi_is_a_positive_integer(tmp_path, bad):
     with pytest.raises(ProjectError, match="dpi"):
