@@ -2535,7 +2535,7 @@ is not foreign at all. `status` is
 | аа́ӈку-wа́lын | ckt | proposed | "аа́ӈку-wа́lын. Чукчи насмѣхаются надъ ламутской одеждой, называя ее" |
 | му́рђін | ckt | proposed | "му́рђін Тенантө́мӈы." note on the Creator, "одинъ нашъ Тво- / рецъ", in a Chukchi tale |
 | отпу́стите | ru | proposed | "«Опять отпу́стите на сѣндуху!» / «Не отпустимъ!»"; Russian verb of the translation |
-| та́ньга | ru | proposed | "Посланы два та́ньга, разыскивать вора."; Russian noun таньгъ with a Russian ending, "Таньги есть собирательное имя для коря- / ковъ" |
+| та́ньга | ckt | ratified | "Посланы два та́ньга, разыскивать вора."; the editor's ruling 2026-12-23: a Russianization of Chukchi *taˊn˙ñɪt* "foreigner", with a Russian ending (cf. *The Chukchee*, ch. I, 1-039: "all these Taˊn˙ñɪt") |
 | Ӈэ́ўс̧ӄат | ckt | proposed | "Записано отъ чукчанки Ӈэ́ўс̧ӄат въ 1895 г. на р. Молондѣ." |
 | Ӄо́ | ckt | proposed | "«Ӄо́¹)!» Пошелъ на море, принесъ тюленя." with the note "Междометіе незнанія.", in a Chukchi tale |
 | по́роса | ru | proposed | "на русско-колымскомъ нарѣчіи «по́росъ»" |
