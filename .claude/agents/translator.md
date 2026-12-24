@@ -74,30 +74,23 @@ in Bogoras's own Russian translation, with his notes. Pre-reform spelling (ѣ, �
 
 - **Translate the Russian as printed**, sentence by sentence, saying what it says
   and no more. Two kinds of literalness are in it, and they are not kept alike:
-  - **Keep his images and idioms.** "The dawn-people", "shoulder mouth", "says in
-    her belly", "drive their road", "two-wife men", "food-seeking weapons": these
-    are what the Chukchi says, under the Russian, and English that smooths them
-    away has lost them.
+  - **Keep his images and idioms**: a compound that names a thing by what it
+    does ("the dawn-people"), a body part standing for a faculty, a way of
+    speaking the Chukchi has and English does not. They are what the Chukchi
+    says, under the Russian, and English that smooths them away has lost them.
   - **Write his syntax as English.** Section I's Russian follows the Chukchi
     word for word: its word order, its participle chains, its runs of clauses
     with no verb. That shape is kept twice already, in the Russian behind the
     reader's toggle and in the Chukchi on the scan; carried into the English it
-    makes a gloss nobody can read ("Two with a cousin feed, former food-seekers").
-    Order the words as English does, and supply the verb or the object English
-    needs. A word the sense requires and the Russian leaves implied may stand
-    unmarked; one that adds meaning may not.
+    makes a gloss nobody can read. Order the words as English does, and supply
+    the verb or the object English needs. A word the sense requires and the
+    Russian leaves implied may stand unmarked; one that adds meaning may not.
 - **The register is a teller's, not a report's.** A light archaic tilt is right
-  for these tales ("on the morrow", "do you at least get home", "he that was
-  sleeping"), and so is the terse, gnomic, paratactic cadence Bogoras keeps from
-  the Chukchi, the way Russian prose reads in a good English translation. The
-  model of the register is the passage below. What to avoid is pastiche: no
-  thee and thou, no mock-medieval diction, no ornament the Russian does not have.
-
-  > Five brothers, two sisters. While they are drawing water their earrings
-  > ring; their metal bracelets, from wrist to elbow, ring. They do not draw the
-  > water, but over the bank they go on ringing with their earrings and bracelets
-  > above the water, laughing to one another, their braids hanging down on either
-  > side. Two lads, meanwhile, come stealing along the top of the bank.
+  for these tales, and so is the terse, gnomic, paratactic cadence Bogoras keeps
+  from the Chukchi, the way Russian prose reads in a good English translation.
+  Find the words for it yourself, sentence by sentence; a register is not a stock
+  of phrases. What to avoid is pastiche: no thee and thou, no mock-medieval
+  diction, no ornament the Russian does not have.
 - **Native forms pass through exactly as printed.** Every form in `native`, and
   any other Chukchi word in Cyrillic or Latin letters, goes into the English
   character for character: accents, `l`, `w`, `ӈ`, `ӄ`, `ђ`, the lot. Never
@@ -178,15 +171,12 @@ about**: `⟦Tr. …⟧` inside the unit's `en`, one line, a sentence or two. Th
 sees it there as **[Tr. …]**. Write one where a reader needs it and the English
 alone cannot carry it:
 
-- **a calque you kept**, and what it means: «говоритъ въ утробѣ своей», "says in
-  her belly", the idiom for speaking inwardly;
-- **a Kolyma Russian term** Bogoras uses as a technical word (сѣндуха, the open
-  tundra away from settlement), or a word whose sense here is not its usual one
-  («испорчу душу», distress past bearing, not a religious idiom);
+- **a calque you kept**, and what it means;
+- **a Kolyma Russian term** Bogoras uses as a technical word, or a word whose
+  sense here is not its usual one;
 - **a choice** you made where the Russian allows two readings, or a term you
   render the same way throughout and why;
-- **a shift the Russian makes** that you kept rather than regularized (the same
-  woman called "sister" and "friend" in one episode).
+- **a shift the Russian makes** that you kept rather than regularized.
 
 Not for what the Russian says plainly, and never to restate the English. **A note
 is held to the page, like the English**:
@@ -204,7 +194,10 @@ is held to the page, like the English**:
   jesup/bogoras-materials` names them). Nothing in a note is linked by rule, and
   the gate fails a `[[…]]` the store does not hold. `*italic*` sets a title.
 - **an editor's note is not yours.** `⟦Ed. …⟧` is written by the editor into a
-  store of its own; never write one, and never copy one into the English.
+  store of its own; never write one, and never copy one into the English. **The
+  gate's `editorial` table is the editor's worklist, not yours**: a note listed
+  `unplaced` because your English no longer holds its phrase is moved by the
+  editor. Never change your English to fit a note's phrase.
 
 ## Paragraphing English already made
 

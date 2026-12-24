@@ -47,12 +47,12 @@
   "11": {
    "text": "народомъ жить и такъ соскучилась, совсѣмъ не могу выйти, скуку раз-"
   },
-  "12": {
-   "text": ".» — «Ну, ладно», говоритъ,",
-   "note": "box 12 holds the right-hand tail of the print line whose left part is box 13; the two boxes overlap at .»",
+  "13": {
+   "text": "— «Ну, ладно», говоритъ,",
+   "note": "the right-hand tail of the printed line whose left part is line 12; the two boxes overlap at «.»», which the print sets once and line 12 keys (scan)",
    "class": "layout"
   },
-  "13": {
+  "12": {
    "text": "вѣять. Держишь меня все время въ пологу.»",
    "note": "left part of the print line that continues in box 12 (— «Ну, ладно», говоритъ,)",
    "class": "layout"
@@ -133,12 +133,12 @@
   "34": {
    "text": "«Сейчасъ», говоритъ, «пойду!» Позвалъ сосѣдей. Приходятъ сосѣдніе люди,"
   },
-  "35": {
+  "36": {
    "text": "«На",
    "note": "box over «На, the start of the print line whose rest is line 37 (the copies place it before line 36)",
    "class": "layout"
   },
-  "36": {
+  "35": {
    "text": "собираются. Когда собрались, говоритъ: «Пойдемъ!» — «Куда?» —",
    "note": "line ends with a dash; the following «На is box 35",
    "class": "layout"

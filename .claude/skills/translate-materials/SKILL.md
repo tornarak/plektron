@@ -26,10 +26,16 @@ block's English stops matching and shows in `pending` as `stale`.
 
     uv run harness translation pending --all --root jesup/bogoras-materials
 
-Each row is a run of consecutive pages. Split the runs into batches of **about
-five pages per agent**, keeping consecutive pages together, since a translator
-reads its neighbours' edge blocks for sense. Send **ten agents at a time**, all in
-one message, `subagent_type: translator`. Each prompt names:
+Each row is a run of consecutive pages. **Batch by text: one agent, one whole
+text** (a ToC section, `edition/toc.json`), from its first page to its last
+(the editor, 2026-12-24). There is no natural unit between the page and the
+text: a batch cut mid-text splits one story between two translators, who then
+render its recurring terms and its voice two ways and see the other half only
+as context rows. Several short texts on consecutive pages may share an agent; a
+long one keeps a translator of its own (No. 134 is 20 pages; watch the agent's
+turn budget, and split only at a part numeral the print sets, never mid-part).
+Send **ten agents at a time**, all in one message, `subagent_type: translator`.
+Each prompt names:
 
 - its refs, in order;
 - the model id for `producer.model`: the id the `translator` agent runs on

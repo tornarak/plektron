@@ -89,17 +89,17 @@
             </Shape>
             <String CONTENT="народомъ жить и такъ соскучилась, совсѣмъ не могу выйти, скуку раз-" HPOS="1220" VPOS="1884" WIDTH="2993" HEIGHT="100"/>
           </TextLine>
-          <TextLine ID="mz_1-398_l13" HPOS="3058" VPOS="1966" WIDTH="1152" HEIGHT="139" BASELINE="3058 2104 4210 2104">
-            <Shape>
-              <Polygon POINTS="3058 1966 4210 1966 4210 2105 3058 2105"/>
-            </Shape>
-            <String CONTENT=".» — «Ну, ладно», говоритъ," HPOS="3058" VPOS="1966" WIDTH="1152" HEIGHT="139"/>
-          </TextLine>
           <TextLine ID="mz_1-398_l14" HPOS="1222" VPOS="2006" WIDTH="1889" HEIGHT="99" BASELINE="1222 2104 3111 2104">
             <Shape>
               <Polygon POINTS="1222 2006 3111 2006 3111 2105 1222 2105"/>
             </Shape>
             <String CONTENT="вѣять. Держишь меня все время въ пологу.»" HPOS="1222" VPOS="2006" WIDTH="1889" HEIGHT="99"/>
+          </TextLine>
+          <TextLine ID="mz_1-398_l13" HPOS="3058" VPOS="1966" WIDTH="1152" HEIGHT="139" BASELINE="3058 2104 4210 2104">
+            <Shape>
+              <Polygon POINTS="3058 1966 4210 1966 4210 2105 3058 2105"/>
+            </Shape>
+            <String CONTENT="— «Ну, ладно», говоритъ," HPOS="3058" VPOS="1966" WIDTH="1152" HEIGHT="139"/>
           </TextLine>
           <TextLine ID="mz_1-398_l15" HPOS="1223" VPOS="2130" WIDTH="2989" HEIGHT="101" BASELINE="1223 2230 4212 2230">
             <Shape>
@@ -227,17 +227,17 @@
             </Shape>
             <String CONTENT="«Сейчасъ», говоритъ, «пойду!» Позвалъ сосѣдей. Приходятъ сосѣдніе люди," HPOS="1222" VPOS="4499" WIDTH="2979" HEIGHT="99"/>
           </TextLine>
-          <TextLine ID="mz_1-398_l36" HPOS="4048" VPOS="4557" WIDTH="160" HEIGHT="93" BASELINE="4048 4649 4208 4649">
-            <Shape>
-              <Polygon POINTS="4048 4557 4208 4557 4208 4650 4048 4650"/>
-            </Shape>
-            <String CONTENT="«На" HPOS="4048" VPOS="4557" WIDTH="160" HEIGHT="93"/>
-          </TextLine>
           <TextLine ID="mz_1-398_l37" HPOS="1224" VPOS="4587" WIDTH="2665" HEIGHT="136" BASELINE="1224 4722 3889 4722">
             <Shape>
               <Polygon POINTS="1224 4587 3889 4587 3889 4723 1224 4723"/>
             </Shape>
             <String CONTENT="собираются. Когда собрались, говоритъ: «Пойдемъ!» — «Куда?» —" HPOS="1224" VPOS="4587" WIDTH="2665" HEIGHT="136"/>
+          </TextLine>
+          <TextLine ID="mz_1-398_l36" HPOS="4048" VPOS="4557" WIDTH="160" HEIGHT="93" BASELINE="4048 4649 4208 4649">
+            <Shape>
+              <Polygon POINTS="4048 4557 4208 4557 4208 4650 4048 4650"/>
+            </Shape>
+            <String CONTENT="«На" HPOS="4048" VPOS="4557" WIDTH="160" HEIGHT="93"/>
           </TextLine>
           <TextLine ID="mz_1-398_l39" HPOS="1501" VPOS="4713" WIDTH="101" HEIGHT="42" BASELINE="1501 4754 1602 4754">
             <Shape>
