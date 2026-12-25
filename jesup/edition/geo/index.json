@@ -694,7 +694,7 @@
    ]
   },
   {
-   "id": "watershed:bolshoy-anyuy-or-large",
+   "id": "watershed:bolshoy-anyuy-or-large-anuy",
    "kind": "watershed",
    "name": "bolshoy anyuy",
    "area_km2": 57000.0,
@@ -706,7 +706,7 @@
    "rivers_kept": 140,
    "rivers_total": 649,
    "sorder_floor": 4,
-   "file": "watershed/bolshoy-anyuy-or-large.json",
+   "file": "watershed/bolshoy-anyuy-or-large-anuy.json",
    "points": 958,
    "bounds": [
     159.216,
@@ -980,7 +980,7 @@
    ]
   },
   {
-   "id": "watershed:maliy-anyuy-or-dry",
+   "id": "watershed:maliy-anyuy-or-dry-anuy",
    "kind": "watershed",
    "name": "maliy anyuy",
    "area_km2": 50000.0,
@@ -992,7 +992,7 @@
    "rivers_kept": 100,
    "rivers_total": 290,
    "sorder_floor": 5,
-   "file": "watershed/maliy-anyuy-or-dry.json",
+   "file": "watershed/maliy-anyuy-or-dry-anuy.json",
    "points": 757,
    "bounds": [
     160.778,
@@ -1021,6 +1021,28 @@
     64.87,
     187.496,
     65.067
+   ]
+  },
+  {
+   "id": "watershed:molongda-or-molonda",
+   "kind": "watershed",
+   "name": "molongda or molonda",
+   "area_km2": 4500.0,
+   "source": "mghydro",
+   "precision": "high",
+   "message": " Delineated a watershed of 4,500 km² (1,700 sq. miles) with an outlet near coordinates: 65.158, 160.569.",
+   "wid": "P6eb75ec6f31f",
+   "retrieved": "2026-12-25T07:56:08.239Z",
+   "rivers_kept": 23,
+   "rivers_total": 93,
+   "sorder_floor": 3,
+   "file": "watershed/molongda-or-molonda.json",
+   "points": 165,
+   "bounds": [
+    160.569,
+    64.55,
+    163.267,
+    65.245
    ]
   },
   {

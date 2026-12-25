@@ -2,7 +2,7 @@
 
 - status: ratified
 - within: river:kolyma
-- geo: watershed:maliy-anyuy-or-dry
+- geo: watershed:maliy-anyuy-or-dry-anuy
 
 ## aliases
 
