@@ -6,7 +6,7 @@ Where no rule may say: the alias is `auto: no`, several entries claim it, or the
 |---|---|---|---|---|---|---|
 | 1-052 | mz_1-052_l24 | ᴇnmɪtaˊhɪn | place:dezhnyovo | proposed | model:claude-opus-5-5 | the village of Naukan people, as the entry's gloss locates it |
 | 1-053 | mz_1-053_l9 | ᴇnmɪtaˊhɪn | none | proposed | model:claude-opus-5-5 | inside Nat-ᴇnmɪtaˊhɪn, another village |
-| 1-053 | mz_1-053_l12 | Mäˊᵋmi | none | proposed | model:claude-opus-5-5 | inside Mäˊᵋmi-piˊlhɪn, another place |
+| 1-053 | mz_1-053_l12 | Mäˊᵋmi | none | proposed | model:claude-opus-5-5 | inside Mäˊᵋmi-piˊlhɪn, another place |
 | 1-053 | mz_1-053_l39 | ᴇnmɪtaˊhɪn | none | proposed | model:claude-opus-5-5 | the Arctic-coast village of the same name; no entry |
 | 1-059 | mz_1-059_l13 | bear | none | proposed | model:claude-opus-5-5 | the verb, not the animal |
 | 1-067 | mz_1-067_l18 | bear | none | proposed | model:claude-opus-5-5 | the verb, not the animal |
@@ -21,7 +21,7 @@ Where no rule may say: the alias is `auto: no`, several entries claim it, or the
 | 1-180 | mz_1-180_l19 | TRAPS | none | proposed | model:claude-opus-5-5 | the section's own heading and word, not Mason's book |
 | 1-180 | mz_1-180_l19 | Traps | none | proposed | model:claude-opus-5-5 | the section's own heading and word, not Mason's book |
 | 1-183 | mz_1-183_l37 | bear | taxon:ursus | proposed | model:claude-opus-5-5 |  |
-| 1-183 | mz_1-183_l45 | waˊpak | none | proposed | model:claude-opus-5-5 | inside êˊlhɪ-waˊpak, a herb named after the mushroom |
+| 1-183 | mz_1-183_l45 | waˊpak | none | proposed | model:claude-opus-5-5 | inside êˊlhɪ-waˊpak, a herb named after the mushroom |
 | 1-184 | mz_1-184_l3 | bear | taxon:ursus | proposed | model:claude-opus-5-5 |  |
 | 1-184 | mz_1-184_l13 | bears | taxon:ursus | proposed | model:claude-opus-5-5 |  |
 | 1-184 | mz_1-184_l22 | bear | taxon:ursus | proposed | model:claude-opus-5-5 |  |

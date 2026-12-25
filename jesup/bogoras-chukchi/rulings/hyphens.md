@@ -16,7 +16,7 @@ starts on.
 | fore-stays | close | forestays is a word, and the book closes fore-head 16 to 1 |
 | sea-coast | close | the book closes it 17 to 1 |
 | дан-нымъ | close | Russian даннымъ, broken by syllable |
-| êwg̣anvaˊ-tɪrg̣ɪn | close | vaˊtɪrg̣ɪn is one word, so the hyphen is the compositor's (the editor, 2026-12-24) |
+| êwg̣anvaˊ-tɪrg̣ɪn | close | vaˊtɪrg̣ɪn is one word, so the hyphen is the compositor's (the editor, 2026-12-24) |
 | viˊn˙-vɪtkurkɪn | close | the compositor's hyphen; the page sets viˊn˙vᴇ closed two lines on (the editor, 2026-12-24) |
 | American-Eskimo | keep |  |
 | Karaˊtko-vaˊɪrg̣ɪn | keep | vaˊɪrg̣ɪn is a word, so the hyphen is the word's (the editor, 2026-12-24) |

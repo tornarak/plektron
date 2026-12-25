@@ -16,7 +16,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 
 | form | lang | status | word | gloss | gloss-note | note |
 |---|---|---|---|---|---|---|
-| čauˊču | ckt kpy | ratified |  | rich in reindeer |  | "The name of the Chukchee is derived from the Chukchee word čauˊču"; as Čauˊču: the Reindeer Koryak call themselves so too; a name that is a word takes the word's language (the editor, 2026-12-23) |
+| čauˊču | ckt kpy | ratified |  | rich in reindeer |  | "The name of the Chukchee is derived from the Chukchee word čauˊču"; as Čauˊču: the Reindeer Koryak call themselves so too; a name that is a word takes the word's language (the editor, 2026-12-23) |
 | taˊn˙ñɪtan | ckt kpy | proposed |  | Reindeer Koryak | what the Reindeer Chukchee and the Reindeer Koryak call each other; the singular | "both tribes call each other taˊn˙ñɪtan" (Chukchee and Reindeer Koryak) |
 | añqaˊlɪt | ckt | proposed |  | sea people |  | "The Maritime Chukchee call themselves ... añqaˊlɪt" |
 | aˊñqᴀ | ckt | proposed |  | the sea |  | from the Maritime Chukchee self-name passage; p. 2-218 divination, Chukchee usage |
@@ -803,7 +803,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Tiluˊwg̣i | ckt | proposed |  |  | a man's name: a transformed shaman of Maritime origin from the Chukchee Peninsula, who lived as a woman | "The shaman Tiluˊwg̣i, of whom I shall speak again", Chukchee transformed shaman, unmarked |
 | Enmuˊwg̣i | ckt | proposed |  |  | a man's name: a listener at a séance who had been vanquished in a wrestling-match | "Enmuˊwg̣i by name, who had recently / been vanquished in a wrestling-match", unmarked, in the Chukchee shamanism chapter |
 | Akɪˊmlᴀkê | ckt | proposed |  | Marrowless |  | "Among the Reindeer Chukchee on the Wolverene River I knew a man / by the name of Akɪˊmlᴀkê"; unmarked |
-| Uˊpuñe | und | ratified |  |  | a woman's name: a shaman at Indian Point, wife of a great Eskimo shaman | "I met only his wife, Uˊpuñe"; und, the editor's ruling 2026-12-25: the name's -ñe is the Chukchee "woman", but she is of Indian Point, where Chukchee and Eskimo intermarried much |
+| Uˊpuñe | und | ratified |  |  | a woman's name: a shaman at Indian Point, wife of a great Eskimo shaman | "I met only his wife, Uˊpuñe"; und, the editor's ruling 2026-12-25: the name's -ñe is the Chukchee "woman", but she is of Indian Point, where Chukchee and Eskimo intermarried much |
 | Assuˊnaṛak | ypk | proposed |  |  | a man's name: a shaman of St. Lawrence Island | the editor's ruling, a Yupik name — a St. Lawrence Island shaman: "His name was Assuˊnaṛak"; native name given unmarked (rule 4) |
 | yɪrkaˊᵋ-laˊul-vaˊɪrg̣ɪn | ckt | proposed |  | soft man being |  | "This is called “soft man being” (yɪrkaˊᵋ-laˊul-vaˊɪrg̣ɪn)"; unmarked |
 | yɪrkaˊᵋ-laˊul | ckt | proposed |  | soft man |  | "“soft / man” (yɪrkaˊᵋ-laˊul) meaning a man transformed"; unmarked |
@@ -2316,7 +2316,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | мі́рђын | ckt | proposed |  | дѣдъ |  | "«дѣдъ»; ӈэ̀w-мі́рђын «бабушка»", notes to a Chukchi text |
 | ӈэ̀w-мі́рђын | ckt | proposed |  | бабушка |  | "«дѣдъ»; ӈэ̀w-мі́рђын «бабушка»", notes to a Chukchi text |
 | апа́јӈын | ckt | proposed |  | дѣдъ |  | "и эпэ́ӄӓј составляютъ «дѣтскія слова»", "Собственно апа́јӈын / и эпэ́ӄӓј" |
-| эпэ́ӄӓј | ckt kpy | proposed |  | бабушка |  | "и эпэ́ӄӓј составляютъ «дѣтскія слова»", notes to a Chukchi text; aligned with The Chukchee (as The Chukchee rules epeˊqäi) |
+| эпэ́ӄӓј | ckt kpy | proposed |  | бабушка |  | "и эпэ́ӄӓј составляютъ «дѣтскія слова»", notes to a Chukchi text; aligned with The Chukchee (as The Chukchee rules epeˊqäi) |
 | э́пы | ckt | proposed |  | дѣдъ |  | "формы отъ малоупотребительнаго Sb. э́пы «дѣдъ»", notes to a Chukchi text |
 | ӄӓпаакыђна́тје̂ | ckt | proposed |  | попроси отъ ласта |  | "«попроси отъ ласта»", words of the Chukchi text commented |
 | па́акыlђын | ckt | proposed |  | икра четвероногаго и человѣка, ласть кита или тюленя | "the calf of a quadruped or of a man, the flipper of a whale or seal" | "вероногаго и человѣка, ласть кита или тюленя", notes to a Chukchi text |
@@ -2909,7 +2909,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | рат̀һема́wӈын | ckt | proposed |  |  | a word of the Chukchi original of a tale's protest "I did it by chance!"; not glossed word by word | footnote "Еlо́! рат̀һема́wӈын ђѵ́м!" giving the original of the Chukchi tale's "я вѣдь невзначай²)!" |
 | ђѵ́м | ckt | proposed |  |  | a word of the Chukchi original of a tale's protest "I did it by chance!"; not glossed word by word | footnote "Еlо́! рат̀һема́wӈын ђѵ́м!" giving the original of the Chukchi tale's "я вѣдь невзначай²)!" |
 | Ђэту́мђӓ | ckt | proposed |  |  | the first word of the Chukchi title of tale 120, "Two Comrades" | title "Ђэту́мђӓ ӈі́рӓӄ. Два товарища." of a Chukchi text |
-| Вэ́ӄӓн | ckt kpy | proposed |  | вахня, рыбка еще мельче, съ бѣлой чешуей |  | "Вэ́ӄӓн — вахня, рыбка еще мельче" in a Chukchi tale; as The Chukchee rules the same fish, veˊqän: "Chukchee and Koryak, veˊqän" |
+| Вэ́ӄӓн | ckt kpy | proposed |  | вахня, рыбка еще мельче, съ бѣлой чешуей |  | "Вэ́ӄӓн — вахня, рыбка еще мельче" in a Chukchi tale; as The Chukchee rules the same fish, veˊqän: "Chukchee and Koryak, veˊqän" |
 | А́чеӄ-ӈа́ўс̧ӄат | ckt | proposed |  | утку-женщину |  | "А́чеӄ-ӈа́ўс̧ӄат — утку-женщину; утка — а́чеӄ" in the commentary to a Chukchi tale |
 | Ђајмыча́wке̂ | ckt | proposed |  |  | a word of the Chukchi original of a tale's ending "He began to live richly; he got himself a dwelling"; not glossed word by word | footnote "Ђајмыча́wке̂, нымытва́ӈӈо́е̂." to the Chukchi tale "Эту жену домой привезъ. Сталъ жить богато" |
 | нымытва́ӈӈо́е̂ | ckt | proposed |  |  | a word of the Chukchi original of a tale's ending "He began to live richly; he got himself a dwelling"; not glossed word by word | footnote "Ђајмыча́wке̂, нымытва́ӈӈо́е̂." to the Chukchi tale "Эту жену домой привезъ. Сталъ жить богато" |
