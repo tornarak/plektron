@@ -42,9 +42,10 @@ def register(cli):
               sections=("The store", "The segmenter"), section="The passes")
 
     p = action(g, "check", run_check, section="The store",
-               help="the gate. Errors are the three that are unarguable — a "
+               help="the gate. Errors are the four that are unarguable — a "
                "label the store does not declare, a polygon that is not the "
-               "rectangle its own bbox claims, a box off the raster — and they "
+               "rectangle its own bbox claims, a box off the raster, a turn "
+               "that is not a quarter turn on a picture — and they "
                "set the exit code. Everything else is a warning, configured in "
                "config/zones.json and exemptable per page, because a "
                "picture overlapping a picture or a caption more than its share "
@@ -88,6 +89,16 @@ def register(cli):
     opt(p, "--out", metavar="DIR", default=None,
         help="where to write them [scans/fig-crops/]")
     add_jobs(p)
+
+    p = action(g, "turns", run_turns, section="The store",
+               help="every picture that records a turn, or whose caption "
+               "suggests one, and how the two stand: open (suggested, nobody has "
+               "ruled), ruled, agrees, differs. A picture set sideways records "
+               "the quarter turn clockwise that stands it up, as ALTO's own "
+               "ROTATION, keyed in `zones edit` and never by rule; the suggestion "
+               "reads a caption set on its side beside its picture, and is a "
+               "question for the editor, not a record. Measurement: exits 0")
+    _refs(p, "every page the figure store holds")
 
     p = action(g, "witness", run_witness, section="The store",
                help="compare the fresh caption reading against the caption in gt/fig/, "
@@ -308,6 +319,16 @@ def run_crops(a) -> int:
     # of mostly zeroes buries the totals, which are the answer to "did the sweep
     # run"; naming a page means the page is the question.
     out(a, {**rep, "rows": rows} if page_refs(a) else rep)
+    return 0
+
+
+def run_turns(a) -> int:
+    with progress("reading turns") as tick:
+        rep = F.turn_census(page_refs(a) or None, a.root, tick)
+    rows, open_refs = rep.pop("rows"), rep.pop("open_refs")
+    out(a, {**rep, "open_refs": " ".join(open_refs)})
+    if rows:
+        out(a, rows, "pictures")
     return 0
 
 

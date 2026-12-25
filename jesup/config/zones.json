@@ -141,7 +141,8 @@
     "actions": {
       "_about": "Bound in the same keyboard as the zone track's, and the loader refuses a collision across all three namespaces — zone types, figure types, actions — because one keystroke doing two jobs silently does only one of them. `toggle_track` is the mode switch: with it off the pointer places bands, with it on it drags rectangles.",
       "toggle_track": "b",
-      "caption_beside": "B"
+      "caption_beside": "B",
+      "turn_figure": "R"
     }
   }
 }

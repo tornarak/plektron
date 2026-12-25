@@ -234,7 +234,15 @@ def _fig_state(ref: str, root: Path, cfg: dict) -> dict:
     if not gt and fg.alto_for(ref, root, fg.MZFIGDIR).exists():
         gt = fg.zones(ref, root, fg.MZFIGDIR)
         proposal = "mz"
-    figs = [fg.to_rect(b) for b in gt]
+    # Each picture carries its recorded turn (`None` where nobody has said) and,
+    # beside it, what its caption suggests. The two stay apart all the way to
+    # the screen: the suggestion is drawn as a question on the box, and only a
+    # keystroke moves it into `turn`, which is the only field a save sends.
+    turned = {} if proposal else fg.turns(ref, root)
+    hint = {} if proposal else fg.suggest_turns(ref, root)
+    figs = [fg.to_rect(b) | {"turn": turned.get(b["id"]),
+                             "turn_hint": hint.get(b["id"])}
+            for b in gt]
     exempt = fg.load_rule_exempt(root).get(ref, {})
     return {
         "figs": figs,
@@ -555,6 +563,12 @@ def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
         # with no reading behind it.
         if f.get("id") and payload.get("fig_ids") == "gt":
             b["id"] = f["id"]
+        # Sent whole, `None` included: the editor holds every box's turn, so a
+        # box it sends without one is a box nobody has ruled, not one whose
+        # ruling should be carried over from disk. A caption's is dropped
+        # rather than refused, since the client has no turn to give it.
+        if f["label"] == fg.GRAPHIC and "turn" in f:
+            b["turn"] = f["turn"]
         blocks.append(b)
 
     # None where the key was absent, so `save_figs` leaves the rule exemptions
@@ -634,7 +648,8 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
               "nudge_forward": "resize: edge down 2 px",
               "zoom_in": "zoom in", "zoom_out": "zoom out",
               "toggle_track": "switch to the figure track (and back)",
-              "caption_beside": "put the armed caption beside, not below"}
+              "caption_beside": "put the armed caption beside, not below",
+              "turn_figure": "turn the picture a quarter clockwise, to stand it upright"}
     # One keyboard, so the figure track's actions are listed with the rest rather
     # than in their own panel. `load_config` has already refused any key bound in
     # two of the three namespaces, and `test_zones_ui.py` requires every action

@@ -55,7 +55,9 @@ chain gives the next zone its *top edge* and asks the human for the bottom; so
 committing a picture arms the caption's **first corner** — the picture's
 bottom-left, where the reading continues — and one further click puts the
 opposite corner. `B` moves the corner to the top-right instead, for the ~19 plate
-captions this book sets vertically beside their picture.
+captions this book sets vertically beside their picture. `R` turns the picture
+under the pointer a quarter clockwise, which is how a sideways plate is ruled
+(below, "A sideways picture is stood up in its crop").
 
 It armed a whole finished rectangle first, the picture's width and an assumed
 height, and that was wrong twice over: captions here run from one line to five, so
@@ -386,6 +388,44 @@ opposite choice from `lines.line_box`, which pads `PAD_X = 56` on purpose, a lin
 crop being for a human to read *in context*. A crop newer than both its inputs is
 left alone, `lines.write_line_crops`' rule, so a rebuild does not hand every file
 a new `ETag`.
+
+### A sideways picture is stood up in its crop, on a human's ruling
+
+The binder set many plates sideways, and the reader was meant to turn the volume.
+A screen cannot be turned, so the crop — which exists to *be* the picture — stands
+a picture upright when a human has said which way is up. The page raster is never
+turned: a leaf shown as a leaf is shown as printed, and the lightbox's quarter-turn
+button stays for anything nobody has ruled.
+
+**The record is ALTO's own `ROTATION`** on the picture's block, which the standard
+defines as degrees counterclockwise the content sits at. That is the quarter turn
+*clockwise* that stands it up, so the attribute and the turn the crop applies are
+one number with no second spelling to drift from. Absent and `0` are different
+statements — nobody has said, against a human ruling it upright — and crop alike.
+A turn sits on a picture only; a caption is carried as text and has no orientation
+to record. `save_figs` carries a turn through any save that does not mention it,
+the caption text's rule, so a geometry-only caller cannot erase one.
+
+**The caption is a witness, not the ruling.** A caption box taller than wide is
+type on its side, and `paired` pairs one only to the picture's right, which is
+where an upright caption's place below the picture lands once the sheet is turned
+a quarter anticlockwise. So the pairing already implies a picture whose foot is to
+the right, and `suggest_turns` says so. Over the store on 2026-12-25 that is **65
+pictures on 26 pages, every one suggesting 90**. It is drawn on the box in the
+editor as a question (`↻90°?`) and listed by `fig turns`, and nothing writes it:
+`1-154`'s fig. 35 is a sideways caption beside a drawing whose own lettering reads
+upright, which is the case a rule that wrote its suggestion would turn wrongly.
+A picture is ruled in the editor with `R`, a quarter clockwise per press from
+upright, and an arrow from the box's centre points at the edge the ruling calls the
+top, so the claim can be checked against the picture at a glance — outlined dark,
+since it sits over photographs, and dashed and faint while it is only a
+suggestion. On a suggested picture the first press is the suggestion; cycling on
+round to `upright` answers a wrong one.
+
+A turned picture's crop swaps its sides, so `layout` sizes it by its box's height,
+and keeps the box's `left_frac`: the turn changes the picture, not where the page
+put it. A turn of 0 cuts exactly what a crop cut before turns existed, so
+`RASTER_VERSION` holds and the crop's own provenance records the turn.
 
 ## Enhancement is manual, and has a tracked home
 

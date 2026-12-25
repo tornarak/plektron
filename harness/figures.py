@@ -308,6 +308,113 @@ def zones(ref: str, root: Path = Path("."), store: str = FIGDIR,
     return read_blocks(alto_for(ref, root, store), with_points=with_points)
 
 
+#: The quarter turns, clockwise, that stand a picture upright. Nothing in a printed
+#: book is set at any other angle: every sideways thing here is a plate the binder
+#: turned, square to the page.
+TURNS = (0, 90, 180, 270)
+
+
+def turns(ref: str, root: Path = Path("."), store: str = FIGDIR) -> dict[str, int]:
+    """`{block id: turn}` for every box on a page that records one.
+
+    **The record is ALTO's own `ROTATION`**: "the rotation of e.g. text or
+    illustration within the block", in degrees counterclockwise. A picture printed
+    turned a quarter anticlockwise — its foot to the right, its caption beside it
+    reading bottom-to-top — is `ROTATION="90"`, and a quarter turn *clockwise* is
+    what stands it up. So the attribute and the turn the reader needs are one
+    number, and no second spelling of the fact exists to drift from it.
+
+    **Absent and `0` are different statements.** Absent is "nobody has said";
+    `0` is a human saying the picture is upright as printed. Both crop the same,
+    and only the first is a question still open, which is what `fig turns` and the
+    editor's suggestion need to tell apart.
+
+    Not part of `read_blocks`' record, whose flat shape every consumer of figure
+    geometry and the page context's tables share. A value outside `TURNS` comes
+    back as read and `validate_fig_page` errors on it; nothing here rounds it to
+    the nearest quarter, because that would be deciding what an unreadable
+    record meant.
+    """
+    p = alto_for(ref, root, store)
+    if not p.exists():
+        return {}
+    out = {}
+    for blk in etree.parse(str(p)).iter("{*}TextBlock"):
+        raw = blk.get("ROTATION")
+        if raw is None:
+            continue
+        try:
+            out[blk.get("ID")] = int(float(raw))
+        except ValueError:
+            out[blk.get("ID")] = -1
+    return out
+
+
+def suggest_turns(ref: str, root: Path = Path(".")) -> dict[str, dict]:
+    """`{picture id: {"turn", "why"}}`: the turn a picture's caption implies.
+
+    **A proposal for the editor's eye and never a record.** Nothing writes it:
+    `zones edit` shows it on the box, `fig turns` lists it, and a turn exists only
+    once a human sets one. The caption is one witness, read off geometry a human
+    keyed, and the picture itself is the evidence that decides: a plate whose
+    picture is upright beside a sideways caption is possible, and only somebody
+    looking at it can say.
+
+    The rule is `paired`'s, read for what it already implies. A caption box taller
+    than it is wide is type set on its side, and `_gap` pairs one only to the
+    picture's right — where an upright caption's place below the picture lands once
+    the sheet is turned a quarter anticlockwise. So a picture paired to a sideways
+    caption has its foot to the right, and a quarter turn clockwise stands it up.
+    **One direction only, because the pairing has only one.** A sideways caption
+    on the left pairs with nothing, so it suggests nothing; a page printed the
+    other way round is a turn the editor sets by eye, and a rule that guessed it
+    would be guessing.
+    """
+    boxes = {b["id"]: b for b in zones(ref, root)}
+    out = {}
+    for f in paired(ref, root)["figures"]:
+        c = boxes.get(f["caption_zone"])
+        if c is not None and c["height"] > c["width"]:
+            out[f["zone_id"]] = {"turn": 90, "why": "its caption is set on its side, "
+                                 "to the right, reading bottom-to-top"}
+    return out
+
+
+def turn_census(refs: list[str] | None = None, root: Path = Path("."),
+                tick: Callable | None = None) -> dict:
+    """Every picture that records a turn or has one suggested, and how the two stand.
+
+    `state` per picture: `open` — suggested, nobody has ruled; `ruled` — a human
+    recorded a turn and nothing suggested one; `agrees` / `differs` — both, and
+    whether they match. **`differs` is not a fault**: the suggestion reads the
+    caption and the human read the picture, and the human outranks it. It is listed
+    because a ruling against a witness is worth a second look, not a correction.
+
+    `open` is also returned as a list of refs, which is a work-list `zones edit`
+    takes as it stands: several refs are an itinerary.
+    """
+    from .parallel import ptrack
+    todo = [norm_ref(r) for r in refs] if refs else fig_refs(root)
+    rows = []
+    for ref in ptrack(todo, tick):
+        ruled, hint = turns(ref, root), suggest_turns(ref, root)
+        nums = {z: f["n"] for f in figure_boxes(ref, root) for z in f["zone_ids"]}
+        for zid in sorted(set(ruled) | set(hint)):
+            t, h = ruled.get(zid), hint.get(zid)
+            state = ("open" if t is None else "ruled" if h is None
+                     else "agrees" if t == h["turn"] else "differs")
+            rows.append({"ref": ref, "zone": zone_suffix(zid),
+                         "n": nums.get(zid) or "",
+                         "turn": "" if t is None else t,
+                         "suggested": "" if h is None else h["turn"],
+                         "state": state})
+    states = ("open", "ruled", "agrees", "differs")
+    return {"pages": len(todo),
+            **{s: sum(1 for r in rows if r["state"] == s) for s in states},
+            "rows": rows,
+            "open_refs": sorted({r["ref"] for r in rows if r["state"] == "open"})}
+
+
 def fig_refs(root: Path = Path("."), store: str = FIGDIR) -> list[str]:
     """Every ref with a figure-track ALTO, in (part, scan index) order."""
     refs = []
@@ -1292,11 +1399,13 @@ def validate_fig_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
     domain expectation about *this book*, configurable, exemptable, and never
     gating.
 
-    Only three things qualify as errors, and the list is short on purpose. A label
+    Only four things qualify as errors, and the list is short on purpose. A label
     this store does not declare is one, because nothing could read it. A polygon
     that is not the rectangle its own bbox claims is one, because every reader here
     takes the bbox and the polygon would be a claim nobody consumes. A box off the
-    raster is one, because it describes a region of a page that does not exist.
+    raster is one, because it describes a region of a page that does not exist. A
+    `ROTATION` that is not a quarter turn, or that sits on a caption, is one,
+    because the crop cannot draw it and `turns` will not guess what it meant.
 
     Everything else — a picture overlapping a picture, a box too small to be a
     picture, more captions than pictures — is a warning, and `zones_config.
@@ -1312,6 +1421,7 @@ def validate_fig_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
 
     path = alto_for(ref, root, store)
     blocks = read_blocks(path, with_points=True)
+    turned = turns(ref, root, store)
     errors: list[dict] = []
 
     def err(rule: str, detail: str):
@@ -1336,6 +1446,11 @@ def validate_fig_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
             err("not-a-rectangle",
                 f"{b['id']}'s polygon is not the rectangle its bbox claims — this "
                 "store carries boxes, and every reader of it takes the bbox")
+        t = turned.get(b["id"])
+        if t is not None and (t not in TURNS or b["label"] != GRAPHIC):
+            err("bad-turn",
+                f"{b['id']} ({b['label']}) records ROTATION {t}; a turn is one of "
+                f"{', '.join(map(str, TURNS))}, on a picture only")
 
     pics = [b for b in blocks if b["label"] == GRAPHIC]
     exempt = load_rule_exempt(root, store).get(ref, {})
@@ -1440,6 +1555,12 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
                 f"{ref} carries {b['label']!r}, which is not a figure-track label. "
                 f"This store declares {GRAPHIC} and {FIGDESC} and nothing else; a "
                 "body-text zone belongs in `gt/zones/`.")
+        t = b.get("turn")
+        if t is not None and (t not in TURNS or b["label"] != GRAPHIC):
+            raise ValueError(
+                f"{ref}: a turn of {t!r} on a {b['label']} box. A turn is one of "
+                f"{', '.join(map(str, TURNS))} and only a picture carries one — a "
+                "caption is carried as text, which has no orientation to record.")
 
     p = alto_for(ref, root)
 
@@ -1499,14 +1620,25 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
             f"not something a geometry save should do silently. Pass "
             f"`drop_text=True` if that is really meant.")
 
+    # **A turn is carried the same way, for the same reason.** A box arriving
+    # without a `turn` key keeps the one on disk — `extend_to_rects` and every
+    # other geometry-only caller would otherwise erase a human's ruling by not
+    # knowing it existed. A box arriving with `turn: None` is a caller saying
+    # "nobody has ruled", which is how the editor takes one back.
+    on_disk_turns = turns(ref, root) if p.exists() else {}
+    turn_of = {b["id"]: (b["turn"] if "turn" in b else on_disk_turns.get(b["id"]))
+               for b in blocks}
+
     stamp = stamp or time.strftime("%Y-%m-%dT%H:%M:%S%z")
     tree = build_alto(ref, blocks, raster_size(ref, root), id_prefix="fig_", root=root)
-    if held:
-        labels = _labels(tree)
-        for blk in tree.iter("{*}TextBlock"):
-            lines = held.get(blk.get("ID"))
-            if lines and _block_label(blk, labels) == FIGDESC:
-                _add_text_line(blk, lines)
+    labels = _labels(tree)
+    for blk in tree.iter("{*}TextBlock"):
+        lines = held.get(blk.get("ID"))
+        if lines and _block_label(blk, labels) == FIGDESC:
+            _add_text_line(blk, lines)
+        t = turn_of.get(blk.get("ID"))
+        if t is not None and _block_label(blk, labels) == GRAPHIC:
+            blk.set("ROTATION", str(t))
 
     p.parent.mkdir(parents=True, exist_ok=True)
     if p.exists():
@@ -2195,6 +2327,7 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
     cx0, cx1 = zs[0]["x0"], zs[0]["x1"]
     measure = max(1, cx1 - cx0)
     boxes = {b["id"]: b for b in zones(ref, root)}
+    turned = turns(ref, root)
 
     def place(x0: int, x1: int) -> dict:
         """One rectangle's share of the measure."""
@@ -2231,6 +2364,23 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
         parts = [{"zone_id": z, **place(boxes[z]["hpos"],
                                         boxes[z]["hpos"] + boxes[z]["width"])}
                  for z in f["zone_ids"] if z in boxes]
+        # **A turned picture is as wide on screen as its box is tall**, because
+        # `write_crops` stood it up. Sized by its box's width it would be drawn at
+        # the height of a sideways plate squeezed into the width of one. Where it
+        # sits stays the box's, and so does `left_frac`: the turn changes the
+        # picture, not where the page put it.
+        sideways = {z for z in f["zone_ids"]
+                    if z in boxes and turned.get(z) in (90, 270)}
+        for pt in parts:
+            if pt["zone_id"] in sideways:
+                pt["width_frac"] = round(
+                    min(1.0, boxes[pt["zone_id"]]["height"] / measure), 4)
+        if sideways:
+            shown = max(pt["width_frac"] for pt in parts)
+            out.append({**f, **place(x0, x1), "width_frac": shown,
+                        "side": ("full" if 1 - shown < residual else side),
+                        "parts": parts})
+            continue
         out.append({**f, **place(x0, x1), "side": side, "parts": parts})
     return {"ref": ref, "column": {"x0": cx0, "x1": cx1, "measure": measure},
             "source": "zones", "figures": out}
@@ -2794,10 +2944,23 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
     caches. The name encodes the geometry via the zone id, so a crop whose name
     still matches and whose file postdates the ALTO and the raster is the crop
     those two produce. `force` overrides it.
+
+    **A picture a human recorded a turn for is cut, then stood upright** (`turns`).
+    The crop is the picture, and a plate the binder set sideways is a picture
+    whose top is a quarter turn away; a reader on a screen cannot turn the
+    volume. The turn is the store's, so a save that changes it rewrites the ALTO
+    and the freshness rule above re-cuts the crop. A turn of 0 draws exactly what
+    the crop drew before turns existed, which is why `RASTER_VERSION` does not
+    move and the turn is recorded in the crop's own inputs instead. The page
+    raster is never turned: a leaf shown as a leaf is shown as printed.
     """
     from PIL import Image
 
     from .lines import raster_path
+    # PIL's names run anticlockwise and a turn runs clockwise, so a quarter turn
+    # clockwise is ROTATE_270. `transpose`, not `rotate`: exact, and lossless.
+    upright = {90: Image.Transpose.ROTATE_270, 180: Image.Transpose.ROTATE_180,
+               270: Image.Transpose.ROTATE_90}
     ref = norm_ref(ref)
     figs = figure_boxes(ref, root)
     if not figs:
@@ -2809,6 +2972,7 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
     src = max((p.stat().st_mtime for p in (alto, raster) if p.exists()), default=0.0)
 
     boxes = {b["id"]: b for b in zones(ref, root)}
+    turned = turns(ref, root)
     # Flattened to (figure, picture) pairs first, so the write loop is one level
     # deep and every part still knows the figure it belongs to.
     parts = [(f, boxes[z]) for f in figs for z in f["zone_ids"] if z in boxes]
@@ -2829,8 +2993,9 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
         # this picture exists in `edition/fig-img/` and is what readers will see —
         # reported on every run, because a rebuild that silently shadowed one
         # would make the manual work look lost.
+        turn = turned.get(z["id"]) or 0
         rec = {"ref": ref, "key": key, "n": f["n"], "group": f["key"],
-               "name": path.name,
+               "name": path.name, "turn": turn,
                "human": (root / FIG_IMG / crop_name(ref, key, root)).exists()}
         if not force and path.exists() and path.stat().st_mtime >= src:
             recs.append(rec | {"written": False, "why": "fresh"})
@@ -2852,12 +3017,17 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
             continue
         if sha is None:
             sha = provenance.digest(raster)
-        img.crop(box).save(path, pnginfo=provenance.png_meta(provenance.Producer(
+        cut = img.crop(box)
+        # A turn `fig check` errors on is cut as it sits rather than crashing a
+        # corpus sweep, the off-raster box's treatment above.
+        if turn in upright:
+            cut = cut.transpose(upright[turn])
+        cut.save(path, pnginfo=provenance.png_meta(provenance.Producer(
             step="harness fig crops", label="one figure's box cut from the page",
             kind="rule", version=str(RASTER_VERSION),
             inputs={"source": raster.name, "source_sha256": sha, "ref": ref,
                     "store": "gt/fig", "key": key, "group": f["key"],
-                    "n": f["n"]})))
+                    "n": f["n"], "turn": turn})))
         recs.append(rec | {"written": True, "why": ""})
     return recs
 

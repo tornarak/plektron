@@ -71,20 +71,6 @@ in for an unread glyph.
   one is patched. Whichever the reconciliation ends up wanting, it should say
   which it is measuring and whether the patches are in or out of scope.
 
-- **Where a plate's rotation is recorded, given that no plate reaches a
-  collator.** Rotation is a reading — whether a sideways figure or a
-  bottom-to-top plate caption should be turned upright is a judgement about what
-  the page means, and this pipeline hands judgements to the collation pass. But
-  `dispatch.py` refuses a ruled leaf for both tracks, and every plate is ruled
-  `plate`, so the one person entitled to make that call never sees the page. The
-  gap is not that the evidence is missing: `figures.paired`'s removed
-  `misordered` check found that `1-227` numbers 2, 4, 1, 3 upright and 1, 2, 3, 4
-  once the sheet is turned, so the corpus already contains evidence of rotation
-  in its caption order. It is that the only witness is an inference and there is
-  no store for a human to overrule it in. Crops are taken as the box sits and
-  nothing rotates them; `edition/fig-img/` will hold a corrected picture if somebody
-  makes one, which is a workaround for the image and not an answer for the fact.
-
 - **Where the index lives is answered, and the answer is that there are two
   objects, not one.** This entry asked whether `lexicon lookup`'s per-run index of
   ratified Tier-1 forms should be persisted as the toponym authority, and refused

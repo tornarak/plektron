@@ -150,6 +150,49 @@ function ptAt(ev) {
     y: yAt(ev),
   };
 }
+// A picture's turn, as its label says it. A recorded one is a fact (`↻90°`,
+// or `upright` for a ruled 0); a caption's suggestion on a box nobody has ruled
+// is a question, and is spelled as one. Nothing else in the label changes, so
+// a page with no sideways pictures looks exactly as it did.
+function turnLabel(f) {
+  if (f.label !== 'GraphicZone') return '';
+  if (f.turn === 0) return ' · upright';
+  if (f.turn) return ` · ↻${f.turn}°`;
+  if (f.turn_hint) return ` · ↻${f.turn_hint.turn}°?`;
+  return '';
+}
+
+// The arrow `render` draws towards a picture's top. A turn of N clockwise
+// stands the picture up, so its top is N anticlockwise of the page's: 90 is
+// the left edge, 180 the foot, 270 the right. Drawn twice, a dark stroke
+// under the type colour, because it sits over a photograph and one colour
+// vanishes into half of them. `dim` is the layer's opacity, as for the box.
+function turnArrow(f, dim) {
+  if (f.label !== 'GraphicZone') return '';
+  const ruled = f.turn != null;
+  const t = ruled ? f.turn : (f.turn_hint ? f.turn_hint.turn : null);
+  if (t == null) return '';
+  const [dx, dy] = {0: [0, -1], 90: [-1, 0], 180: [0, 1], 270: [1, 0]}[t] || [0, 0];
+  if (!dx && !dy) return '';
+  const cx = (f.x0 + f.x1) / 2, cy = (f.y0 + f.y1) / 2;
+  const half = (dx ? f.x1 - f.x0 : f.y1 - f.y0) / 2;
+  const len = half * 0.8, head = Math.max(40, Math.min(160, half * 0.35));
+  const w = Math.max(12, head * 0.28);
+  const tx = cx + dx * len, ty = cy + dy * len;         // the tip
+  const bx = tx - dx * head, by = ty - dy * head;       // the head's base
+  const px = -dy * head * 0.6, py = dx * head * 0.6;    // across the shaft
+  const c = FT[f.label] ? FT[f.label].color : '#999';
+  const dash = ruled ? '' : `stroke-dasharray="${w * 2} ${w * 1.5}"`;
+  const op = ruled ? dim : dim * 0.6;
+  const shaft = (col, sw) => `<line x1="${cx - dx * len * 0.5}" y1="${cy - dy * len * 0.5}"
+     x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${sw}"
+     stroke-linecap="round" ${dash} style="opacity:${op}"/>`;
+  const tip = (col, sw) => `<polygon points="${tx},${ty} ${bx + px},${by + py}
+     ${bx - px},${by - py}" fill="${col}" stroke="${col === c ? 'none' : col}"
+     stroke-width="${sw}" stroke-linejoin="round" style="opacity:${op}"/>`;
+  return shaft('#111', w + 10) + tip('#111', 10) + shaft(c, w) + tip(c, 0);
+}
+
 // Topmost box under a point, searched back to front so the one drawn last — the
 // one a human sees on top — is the one that answers.
 function figHit(p) {
@@ -420,7 +463,14 @@ function render() {
        ${ST.fig_proposal ? 'stroke-dasharray="18 10"' : ''}/>`);
     parts.push(`<text x="${f.x0 + 10}" y="${f.y0 + 42}" font-size="34"
        fill="${c}" opacity="${dim}" font-family="ui-sans-serif,sans-serif"
-       >${t ? t.name : f.label}${ST.fig_proposal ? ' (proposed)' : ''}</text>`);
+       >${t ? t.name : f.label}${ST.fig_proposal ? ' (proposed)' : ''}${
+       turnLabel(f)}</text>`);
+    // Which edge is the picture's top: an arrow from the box's centre pointing at
+    // it, so the claim can be checked against the picture at a glance rather than
+    // worked out from a number. Solid for a ruling, `upright` included; dashed
+    // and faint for a suggestion nobody has ruled, so the two never look alike.
+    const up = turnArrow(f, dim);
+    if (up) parts.push(up);
     // Grab handles, on the hovered or selected box only. Eight, not four: a
     // caption's height is the commonest correction — the box was drawn round the
     // wrong number of printed lines — and an edge handle is what changes height
@@ -560,7 +610,12 @@ function bar() {
         + (S.figGrab ? 'drag the handle to resize'
            : 'drag a handle to resize · shift-drag to move')
         + (S.figSel === j ? ' · a figure key retypes it · Esc deselects' : '')
-        + ' · x deletes';
+        + ' · x deletes'
+        + (f.label === 'GraphicZone'
+           ? ` · ${FIG_ACTIONS.turn_figure || 'R'} turns it a quarter`
+             + (f.turn == null && f.turn_hint
+                ? ` (suggested ↻${f.turn_hint.turn}°: ${f.turn_hint.why})` : '')
+           : '');
     } else {
       tgt.textContent = figT
         ? `drag to draw a ${figT.name}`
@@ -1138,7 +1193,8 @@ async function save() {
     body.fig_ids = ST.fig_ids;
     body.fig_exempt = S.figExempt;
     body.figs = S.figs.map(f => ({id: f.id, label: f.label,
-                                  x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1}));
+                                  x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1,
+                                  turn: f.turn ?? null}));
   }
   const res = await post(B+'/save', body);
   if (res.fig_error) { say(res.fig_error, 'bad'); return res; }
@@ -1233,8 +1289,15 @@ async function nav(ref) {
   // nothing in falls back to the highest-provenance store it holds. An unpinned
   // store is the editor's opening choice and is re-made per page.
   location = `${B}/?ref=${ref}` + (S.nudge ? `&nudge=${S.nudge}` : '') +
-    (ST.pin ? `&pin=${ST.pin}` : '');
+    (ST.pin ? `&pin=${ST.pin}` : '') + trackParam();
 }
+
+// The track travels in the URL, as the nudge does, and for the reason a pass
+// gives: an itinerary is walked to do one job, and a reviewer ruling turns on 26
+// plates should not have to press `b` again on every one. In the URL rather than
+// `localStorage` so it belongs to this walk and this tab, and a fresh session
+// still opens on the zone track. The server does not read it.
+function trackParam() { return S.figTrack ? '&track=fig' : ''; }
 
 // Switching store is a navigation, not a client-side toggle: the zones, the
 // proposal snapping and the presence counts are all resolved server-side, and
@@ -1248,7 +1311,7 @@ async function navStore(name) {
     say('not saved: ' + err.message, 'bad'); return; } }
   const unpin = ST.pin && name === ST.pin;
   location = `${B}/?ref=${ST.ref}` + (S.nudge ? `&nudge=${S.nudge}` : '') +
-    (unpin ? '' : `&store=${name}`);
+    (unpin ? '' : `&store=${name}`) + trackParam();
 }
 
 // ---- keys
@@ -1321,6 +1384,24 @@ window.addEventListener('keydown', async e => {
       S.capBeside = !S.capBeside;
       if (S.figPending && S.figPending.from) armCaption(S.figPending.from);
       break;
+    case 'turn_figure': {
+      // A quarter turn clockwise on the picture under the pointer, recorded as
+      // the turn that stands it up. Starts from upright where nobody has ruled,
+      // so on a plate whose caption suggests ↻90° one press is the suggestion
+      // and a confirmation of it at once — the press is the human act, and the
+      // hint alone never reaches the store. Cycling on round to 0 is how a
+      // wrong suggestion is answered: `upright`, ruled, and the question gone.
+      if (!S.figTrack) break;
+      const j = S.figSel >= 0 ? S.figSel : S.figHover;
+      const f = j >= 0 ? S.figs[j] : null;
+      if (!f || f.label !== 'GraphicZone') {
+        say('point at a picture to turn it', 'bad'); break;
+      }
+      f.turn = ((f.turn || 0) + 90) % 360;
+      S.figsDirty = true;
+      say(f.turn ? `turned ↻${f.turn}° to stand upright — the arrow points at its top`
+          : 'ruled upright as printed', 'ok');
+      break; }
     case 'cancel': S.pending = null; S.sel = -1; S.figPending = null; break;
     case 'undo':
       if (S.zones.length) {
@@ -1585,6 +1666,11 @@ if (!S.zones.length) {
 } else {
   const last = S.zones.slice().sort((a, b) => a.y0 - b.y0).pop();
   S.cur = (CFG.auto_select.after || {})[last.label] || last.label;
+}
+// Arriving on the figure track, as the page before was left (`trackParam`).
+if (new URLSearchParams(location.search).get('track') === 'fig') {
+  S.figTrack = true;
+  S.figCur = 'GraphicZone';
 }
 render();
 requestAnimationFrame(centreColumn);

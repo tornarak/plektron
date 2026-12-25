@@ -2314,7 +2314,7 @@ PP-NNN...     which pages; several may be given
 --store {gt,mz} which store to read [gt]
 --root --json --toon --pager
 ```
-**Note** **three errors, and the list is short on purpose.** A label the store does not declare; a `Shape/Polygon` that is not the rectangle its own bbox claims; a box off the raster. Each is unarguable — nothing could read the first, nothing does read the second, and the third describes part of a page that does not exist.
+**Note** **four errors, and the list is short on purpose.** A label the store does not declare; a `Shape/Polygon` that is not the rectangle its own bbox claims; a box off the raster; a `ROTATION` that is not a quarter turn or sits on a caption (`bad-turn`). Each is unarguable — nothing could read the first, nothing does read the second, the third describes part of a page that does not exist, and the fourth is a turn the crop cannot draw.
 **Note** everything else is a **warning**: configured in `config/zones.json`, exemptable per page, never gating. `captions-lte-figures` is a fact about *this book* (414 pictures to 395 captions, and every caption-heavy page this store ever held turned out to be a segmentation fault). `picture-overlap` and `tiny-picture` were briefly written as errors, on the zone track's model, and that was importing a rule from a geometry regime that does not apply: zones partition the page and form a chain, so an overlap there is unrepresentable and can be refused, while figures are freely placed — an inset sits inside the frame it insets, two pictures on a plate may abut, and a 14×38 px box is suspicious rather than impossible. Over the migrated store the two produce exactly three findings (`1-189`, `1-334`, `2-085`), every one a real thing to look at and not one a thing the store must refuse to hold.
 **Note** a corpus sweep of `gt/` also checks `edition/figure_numbers.json`, the hand-keyed table for the figures whose number no rule can derive, and for the ones the book numbers nowhere (`docs/apparatus.md`). Each entry names picture zones on a leaf, so it is a claim about *this* store and is verified against it rather than trusted — re-box that leaf and the patch must fail, not go stale.
 **Note** an exempted rule **still reports**, flagged, the way the zone track's do — a warning that vanished when excused would leave no way to notice the excuse had outlived its page. An exemption naming a rule the config does not declare is an *error*, since a typo would otherwise excuse nothing while reading as a considered judgement.
@@ -2383,6 +2383,21 @@ PP-NNN...     which pages; several may be given
 --out DIR     where to write them [scans/fig-crops/]
 --jobs N      worker threads for the per-page raster work; 1 runs serially and
               builds no pool [cores, capped]
+--root --json --toon --pager
+```
+**Note** **a picture that records a turn is cut, then stood upright** (`fig turns`). The crop is the picture, and a reader on a screen cannot turn the volume. A turn of 0 draws what the crop always drew, so `RASTER_VERSION` holds and the crop's provenance records `turn` instead. The page raster is never turned.
+
+### fig turns [PP-NNN ...]
+**Does** every picture that records a turn, or whose caption suggests one, and how the two stand: `open` (suggested, nobody has ruled), `ruled` (no suggestion), `agrees`, `differs`.
+**Reads** `gt/fig/`, its captions.
+**Writes** —
+**Exit** always 0: a measurement.
+**Emits** the counts, `open_refs` (the pages still open, space-separated — several refs are an itinerary, so `zones edit` takes the list as it stands), and `pictures` (ref, zone, n, turn, suggested, state).
+**Note** **the record is ALTO's own `ROTATION`** on the picture's block — degrees counterclockwise the content sits at, which is the quarter turn clockwise that stands it up, so the attribute and the turn are one number. Absent is "nobody has said"; `0` is a human ruling it upright as printed. Keyed in `zones edit` on the figure track (`R`, a quarter clockwise; an arrow points at the edge it calls the picture's top), carried through every geometry save that does not mention it, and never written by a rule.
+**Note** **the suggestion is a question, not a record.** A caption set on its side to its picture's right — the only sideways pairing `figures.paired` makes — implies a picture whose foot is to the right, so it suggests 90. It is drawn on the box in the editor and listed here, and moves into the store only by a keystroke. `1-154`'s fig. 35 is why: a sideways caption beside a drawing whose own lettering reads upright. `differs` is that case ruled, listed so a ruling against a witness gets a second look, never overruled.
+```
+PP-NNN...     which pages; several may be given
+--all         every page the figure store holds
 --root --json --toon --pager
 ```
 
