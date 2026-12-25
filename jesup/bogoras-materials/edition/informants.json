@@ -216,7 +216,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "spring",
    "year": 1897,
@@ -233,7 +233,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "spring",
    "year": 1897
@@ -249,7 +249,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "spring",
    "year": 1897
@@ -265,7 +265,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "spring",
    "year": 1897
@@ -281,7 +281,7 @@
    "where": {
     "printed": "на урочищѣ Акона́йке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": "spring",
    "year": 1897
@@ -361,7 +361,7 @@
    "where": {
     "printed": "на Походской вискѣ",
     "place": "the Pokhodsk channel",
-    "entity": null
+    "entity": "place:pokhotsk"
    },
    "season": "autumn",
    "year": 1897
@@ -409,7 +409,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "autumn",
    "year": 1897
@@ -425,7 +425,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "autumn",
    "year": 1897
@@ -441,7 +441,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "autumn",
    "year": 1897
@@ -457,7 +457,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "autumn",
    "year": 1897,
@@ -474,7 +474,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "autumn",
    "year": 1897
@@ -490,7 +490,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "autumn",
    "year": 1897
@@ -506,7 +506,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": "autumn",
    "year": 1897
@@ -522,7 +522,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -538,7 +538,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -554,7 +554,7 @@
    "where": {
     "printed": "на верховьяхъ р. Каменной",
     "place": "the upper Kamennaya",
-    "entity": null
+    "entity": "river:kamennaya"
    },
    "season": null,
    "year": null,
@@ -587,7 +587,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -603,7 +603,7 @@
    "where": {
     "printed": "на р. Острокаменной",
     "place": "the Ostrokamennaya",
-    "entity": null
+    "entity": "river:ostro-kamennaya"
    },
    "season": null,
    "year": null
@@ -619,7 +619,7 @@
    "where": {
     "printed": "на р. Острокаменной",
     "place": "the Ostrokamennaya",
-    "entity": null
+    "entity": "river:ostro-kamennaya"
    },
    "season": null,
    "year": null
@@ -635,7 +635,7 @@
    "where": {
     "printed": "на р. Острокаменной",
     "place": "the Ostrokamennaya",
-    "entity": null
+    "entity": "river:ostro-kamennaya"
    },
    "season": null,
    "year": null
@@ -651,7 +651,7 @@
    "where": {
     "printed": "на урочищѣ Аконайке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -667,7 +667,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -683,7 +683,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -699,7 +699,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -763,7 +763,7 @@
    "where": {
     "printed": "на урочищѣ Акона́йке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -779,7 +779,7 @@
    "where": {
     "printed": "на урочищѣ Акона́йке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -795,7 +795,7 @@
    "where": {
     "printed": "на р. Остро-Каменной",
     "place": "the Ostrokamennaya",
-    "entity": null
+    "entity": "river:ostro-kamennaya"
    },
    "season": null,
    "year": null
@@ -843,7 +843,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -859,7 +859,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -875,7 +875,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -891,7 +891,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null,
@@ -908,7 +908,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -924,7 +924,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -940,7 +940,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -1004,7 +1004,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": 1895
@@ -1020,7 +1020,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": 1895
@@ -1072,7 +1072,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": 1895
@@ -1088,7 +1088,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": 1895
@@ -1104,7 +1104,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": 1896
@@ -1208,7 +1208,7 @@
    "where": {
     "printed": "на урочищѣ Акона́йке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": 1896
@@ -1264,7 +1264,7 @@
    "where": {
     "printed": "на урочищѣ Сухарномъ",
     "place": "the Sukharnoe tract",
-    "entity": null
+    "entity": "place:sukharnoye"
    },
    "season": null,
    "year": 1897
@@ -1404,7 +1404,7 @@
    "where": {
     "printed": "на р. Россомашьей",
     "place": "the Rossomashya",
-    "entity": null
+    "entity": "river:keperveyem"
    },
    "season": null,
    "year": 1896
@@ -1420,7 +1420,7 @@
    "where": {
     "printed": "на р. Россомашьей",
     "place": "the Rossomashya",
-    "entity": null
+    "entity": "river:keperveyem"
    },
    "season": null,
    "year": null
@@ -1436,7 +1436,7 @@
    "where": {
     "printed": "на р. Россомашьей",
     "place": "the Rossomashya",
-    "entity": null
+    "entity": "river:keperveyem"
    },
    "season": null,
    "year": null
@@ -1452,7 +1452,7 @@
    "where": {
     "printed": "на Анюйской ярмаркѣ",
     "place": "the Anyui fair",
-    "entity": null
+    "entity": "place:ostrovnoye"
    },
    "season": null,
    "year": null
@@ -1468,7 +1468,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null,
@@ -1485,7 +1485,7 @@
    "where": {
     "printed": "на р. Россомашьей",
     "place": "the Rossomashya",
-    "entity": null
+    "entity": "river:keperveyem"
    },
    "season": null,
    "year": null
@@ -1501,7 +1501,7 @@
    "where": {
     "printed": "на Анюйской ярмаркѣ",
     "place": "the Anyui fair",
-    "entity": null
+    "entity": "place:ostrovnoye"
    },
    "season": null,
    "year": null
@@ -1549,7 +1549,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": 1895
@@ -1577,7 +1577,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": 1897
@@ -1593,7 +1593,7 @@
    "where": {
     "printed": "на р. Россомашьей",
     "place": "the Rossomashya",
-    "entity": null
+    "entity": "river:keperveyem"
    },
    "season": null,
    "year": null
@@ -1637,7 +1637,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -1653,7 +1653,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -1669,7 +1669,7 @@
    "where": {
     "printed": "въ деревнѣ Походской",
     "place": "Pokhodsk village",
-    "entity": null
+    "entity": "place:pokhotsk"
    },
    "season": null,
    "year": 1896
@@ -1697,7 +1697,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": 1896
@@ -1769,7 +1769,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -1817,7 +1817,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -1833,7 +1833,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -1914,7 +1914,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -1930,7 +1930,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -1979,7 +1979,7 @@
    "where": {
     "printed": "на р. Молондѣ",
     "place": "the Molonda",
-    "entity": null
+    "entity": "river:molonda"
    },
    "season": null,
    "year": null
@@ -1995,7 +1995,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -2011,7 +2011,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -2027,7 +2027,7 @@
    "where": {
     "printed": "на р. Россомашьей",
     "place": "the Rossomashya",
-    "entity": null
+    "entity": "river:keperveyem"
    },
    "season": null,
    "year": 1897
@@ -2059,7 +2059,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -2103,7 +2103,7 @@
    "where": {
     "printed": "на Анюйской ярмаркѣ",
     "place": "the Anyui fair",
-    "entity": null
+    "entity": "place:ostrovnoye"
    },
    "season": null,
    "year": null
@@ -2119,7 +2119,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": 1897
@@ -2135,7 +2135,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -2183,7 +2183,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": 1896
@@ -2215,7 +2215,7 @@
    "where": {
     "printed": "на Анюйской ярмаркѣ",
     "place": "the Anyui fair",
-    "entity": null
+    "entity": "place:ostrovnoye"
    },
    "season": null,
    "year": 1896
@@ -2231,7 +2231,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": 1896
@@ -2263,7 +2263,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -2311,7 +2311,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
@@ -2327,7 +2327,7 @@
    "where": {
     "printed": "на урочищѣ Акона́јке",
     "place": "the Akonaike tract",
-    "entity": null
+    "entity": "place:akonaike"
    },
    "season": null,
    "year": null
