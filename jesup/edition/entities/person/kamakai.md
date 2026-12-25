@@ -14,6 +14,16 @@
 |---|---|---|---|
 | Kamakai | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Камакай | ru | yes | |
+| Хамахей | ru | yes | |
+| Хамахай | ru | yes | |
+
 ## gloss
 
 (unwritten)

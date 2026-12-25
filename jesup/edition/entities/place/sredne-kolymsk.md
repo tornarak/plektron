@@ -18,6 +18,15 @@
 |---|---|---|---|
 | Sredne-Kolymsk | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Среднеколымскъ | ru | yes | |
+| Средній (Колымскъ) | ru | yes | |
+
 ## gloss
 
 (unwritten)

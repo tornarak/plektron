@@ -16,6 +16,15 @@
 |---|---|---|---|
 | Kjellman | | no | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Kjellmann | | yes | |
+| Kjelmann | | yes | |
+
 ## gloss
 
 (unwritten)

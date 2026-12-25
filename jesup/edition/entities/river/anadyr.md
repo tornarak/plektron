@@ -22,6 +22,15 @@
 | Anadyr District | | yes | |
 | Anadyr country | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Анадыръ | ru | yes | |
+| Анадырскій | ru | yes | |
+
 ## gloss
 
 The river draining the Anadyr basin into the Bering Sea. [[person:bogoras]]

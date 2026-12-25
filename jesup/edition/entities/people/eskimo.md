@@ -14,6 +14,16 @@
 | айванами | ru | yes | the Materials' collective name for the peoples of Eskimo origin |
 | Aivany | | yes | the English's romanization of the Materials' «айваны» |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| эскимосскій | ru | yes | |
+| айванъ | ru | no | |
+| А́јваłан | ckt | yes | |
+
 ## gloss
 
 Broad, now-outdated (and arguably offensive) grouping of ethnicities who speak [Eskaleut Languages](https://en.wikipedia.org/wiki/Eskaleut_languages) and live around the American Arctic and Bering Strait.

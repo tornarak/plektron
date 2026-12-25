@@ -17,6 +17,17 @@
 | Kuˊrkɪl | ckt | yes | the Chukchee name, on the Kolyma |
 | Valvɪyaˊk | ckt | yes | “Raven’s-Beak”, the Creator's assistant, whom the Raven of the incantations is also supposed to be |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Воронъ | ru | no | |
+| Куркыль | ru | yes | |
+| Ку́ркыль | ru | yes | |
+| Ку́ркыl | ckt | yes | |
+
 ## gloss
 
 The Raven of the tales and the incantations.

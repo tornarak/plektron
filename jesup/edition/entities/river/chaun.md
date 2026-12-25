@@ -22,6 +22,16 @@
 | Chaun country | | yes | |
 | Chaun tundra | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Чаунъ | ru | yes | |
+| чаунскій | ru | yes | |
+| за-чаунскій | ru | yes | |
+
 ## gloss
 
 (unwritten)

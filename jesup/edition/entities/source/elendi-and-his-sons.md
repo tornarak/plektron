@@ -18,6 +18,14 @@
 | Elendi and his Sons | | yes | |
 | Eleˊndi and His Sons | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Эlэ́нді и его сыновьяхъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

@@ -18,6 +18,15 @@
 | American Indians | | yes | |
 | Indians | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| индіецъ | ru | yes | |
+| индійцевъ | ru | yes | |
+
 ## gloss
 
 The book's comparison class, never one people: Bogoras sets Chukchee tales,

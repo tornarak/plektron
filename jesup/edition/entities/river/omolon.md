@@ -17,6 +17,14 @@
 |---|---|---|---|
 | Omolon | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Омолонъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

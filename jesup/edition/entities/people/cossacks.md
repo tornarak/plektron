@@ -18,6 +18,14 @@
 | Cossacks | | yes | |
 | Cossack | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| казакъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

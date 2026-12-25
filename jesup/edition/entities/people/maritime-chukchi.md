@@ -59,6 +59,17 @@
 |---|---|---|---|
 | Maritime Chukchee | | once | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| приморскій чукча | ru | yes | |
+| сидячій чукча | ru | yes | |
+| анкалинъ | ru | yes | |
+| приморскихъ чукочъ | ru | yes | |
+
 ## gloss
 
 The coastal, sea-hunting division of the [[people:chukchi]], as against the

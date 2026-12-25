@@ -17,6 +17,14 @@
 |---|---|---|---|
 | Oloi | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Олой | ru | yes | |
+
 ## gloss
 
 (unwritten)

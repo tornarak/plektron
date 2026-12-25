@@ -14,6 +14,14 @@
 |---|---|---|---|
 | Sibiryakoff Expedition | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Якутская экспедиція | ru | yes | |
+
 ## gloss
 
 The expedition financed by the Siberian gold magnate Alexander Sibiryakoff, under

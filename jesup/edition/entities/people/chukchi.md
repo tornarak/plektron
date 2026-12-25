@@ -27,6 +27,18 @@
 | Luoravetlan | | yes | |
 | Chukchee | | once | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| чукча | ru | yes | |
+| чукчанка | ru | yes | |
+| чукотскій | ru | yes | |
+| чукочъ | ru | yes | |
+| чукотски | ru | yes | |
+
 ## gloss
 
 The people this book is about, in the book’s own spelling. Bogoras divides them

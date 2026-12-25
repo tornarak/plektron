@@ -18,6 +18,15 @@
 |---|---|---|---|
 | Yakut | | once | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| якутъ | ru | yes | |
+| якутскій | ru | no | |
+
 ## gloss
 
 (unwritten)

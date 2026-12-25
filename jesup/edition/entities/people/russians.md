@@ -14,6 +14,15 @@
 | Ruˊssilɪt | ckt | yes | |
 | Leˊlu-reˊmkɪn | ckt | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| русскій | ru | yes | |
+| русакъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

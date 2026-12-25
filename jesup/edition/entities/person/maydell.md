@@ -17,6 +17,14 @@
 |---|---|---|---|
 | Maydell | | no | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Майдель | ru | yes | |
+
 ## gloss
 
 (unwritten)

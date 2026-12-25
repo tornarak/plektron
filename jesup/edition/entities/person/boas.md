@@ -17,6 +17,15 @@
 |---|---|---|---|
 | Boas | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Боазъ | ru | yes | |
+| Францъ Боазъ | ru | yes | |
+
 ## gloss
 
 Franz Boas (1858–1942), editor of the [[event:jesup-expedition]]’s publications

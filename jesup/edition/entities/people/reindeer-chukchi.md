@@ -19,6 +19,15 @@
 | Reindeer Chukchee | | once | |
 | Reindeer people | | once | at chukchi-3-150 a reindeer-breeding people in general |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| оленный чукча | ru | yes | |
+| оленныхъ чукочъ | ru | yes | |
+
 ## gloss
 
 The inland, reindeer-breeding division of the [[people:chukchi]], as against the

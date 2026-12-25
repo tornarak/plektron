@@ -17,6 +17,15 @@
 |---|---|---|---|
 | Large Anui | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Березовая рѣка | ru | no | |
+| Большой Анюй | ru | yes | |
+
 ## gloss
 
 (unwritten)

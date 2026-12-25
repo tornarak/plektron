@@ -20,6 +20,16 @@
 |---|---|---|---|
 | Chukchee Peninsula | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Чукотскій носъ | ru | yes | |
+| Носъ | ru | no | |
+| Носу | ru | no | |
+
 ## gloss
 
 The northeastern tip of Asia, between the Chukchi and Bering Seas.

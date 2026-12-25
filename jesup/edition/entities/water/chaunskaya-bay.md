@@ -22,3 +22,11 @@ The [[people:chuvans]] historically lived here.
 |---|---|---|---|
 | Chaun Bay | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| чаунская бухта | ru | yes | |
+

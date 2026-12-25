@@ -20,6 +20,14 @@
 | spermophiles | en | yes | |
 | ground-squirrels | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Spermophylus Eversmanni | | yes | |
+
 ## gloss
 
 (unwritten)

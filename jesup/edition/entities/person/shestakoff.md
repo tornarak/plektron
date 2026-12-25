@@ -14,6 +14,15 @@
 |---|---|---|---|
 | Shestakoff | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Шестаковъ | ru | yes | |
+| Митрей | ru | yes | |
+
 ## gloss
 
 (unwritten)

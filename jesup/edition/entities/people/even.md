@@ -18,6 +18,16 @@
 |---|---|---|---|
 | Lamut | | once | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| ламутъ | ru | yes | |
+| ламутскій | ru | yes | |
+| ламутски | ru | yes | |
+
 ## gloss
 
 (unwritten)

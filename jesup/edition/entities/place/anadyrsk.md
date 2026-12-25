@@ -17,6 +17,14 @@
 | Anadyrsk | | yes | |
 | fortress of Anadyr | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Анадырская крѣпость | ru | yes | |
+
 ## gloss
 
 The Russian fortress on the middle [[river:anadyr]], given up in the eighteenth

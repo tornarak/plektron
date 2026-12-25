@@ -18,6 +18,14 @@
 |---|---|---|---|
 | Oxyria digina | la | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Oxyria digyna | | yes | |
+
 ## gloss
 
 (unwritten)

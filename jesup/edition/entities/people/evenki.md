@@ -18,6 +18,14 @@
 |---|---|---|---|
 | Tungus | | once | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| тунгусъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

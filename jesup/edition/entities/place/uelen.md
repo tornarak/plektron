@@ -20,6 +20,15 @@
 | Uweˊlen | ckt | yes | |
 | Uˊlak | ypk | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Уэленъ | ru | yes | |
+| Уэ́lэн | ckt | yes | |
+
 ## gloss
 
 (unwritten)

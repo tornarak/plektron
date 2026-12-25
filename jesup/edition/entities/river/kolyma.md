@@ -19,6 +19,15 @@
 |---|---|---|---|
 | Kolyma | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Колыма | ru | yes | |
+| Колымскомъ краѣ | ru | yes | |
+
 ## gloss
 
 (unwritten)

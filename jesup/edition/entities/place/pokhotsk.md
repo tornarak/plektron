@@ -19,6 +19,14 @@
 |---|---|---|---|
 | Pokhotsk | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Походскій | ru | yes | |
+
 ## gloss
 
 The Cossack village on the Lower Kolyma, "the centre of the ancient Cossack

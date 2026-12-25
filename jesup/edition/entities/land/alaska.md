@@ -19,6 +19,14 @@
 | Alaska | en | yes | |
 | Kɪˊɪmɪn | ckt | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Американская земля | ru | yes | |
+
 ## gloss
 
 The far shore, and where the Asiatic Eskimo are argued to have come from.

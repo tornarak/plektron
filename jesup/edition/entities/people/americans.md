@@ -20,6 +20,16 @@
 | Leluˊᵋtvɪlɪt | ckt | yes | |
 | Pnauˊkulɪt | ckt | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| американецъ | ru | yes | |
+| американскій | ru | yes | |
+| американцевъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

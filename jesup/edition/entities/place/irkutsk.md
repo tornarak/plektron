@@ -19,6 +19,15 @@
 |---|---|---|---|
 | Irkutsk | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Иркутскъ | ru | yes | |
+| Иркутскій | ru | yes | |
+
 ## gloss
 
 (unwritten)

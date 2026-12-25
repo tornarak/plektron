@@ -21,6 +21,15 @@
 | Aˊᵋttɪ-kavraˊlɪt | ckt | yes | the dog-driving kavralit |
 | Dog-kavraˊlɪt | | yes | the book's English for Aˊᵋttɪ-kavraˊlɪt |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| кавралинъ | ru | yes | |
+| кавра́lыт | ckt | yes | |
+
 ## gloss
 
 **Coextensive with [[people:chukchi]] for the atlas's purposes**, so the map is

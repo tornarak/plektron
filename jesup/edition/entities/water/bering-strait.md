@@ -19,6 +19,14 @@
 |---|---|---|---|
 | Bering Strait | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Беринговъ проливъ | ru | yes | |
+
 ## gloss
 
 The water between [[land:chukchi-peninsula]] and the Alaskan shore, and the

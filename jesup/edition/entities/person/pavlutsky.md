@@ -15,6 +15,17 @@
 | Pavlutsky | | yes | |
 | Pavlutzky | | yes | the -tzky spelling of the same officer |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Павлуцкій | ru | yes | |
+| Якунинъ | ru | yes | |
+| Якуннинъ | ru | yes | |
+| Јӓку́ннін | ckt | yes | |
+
 ## gloss
 
 (unwritten)

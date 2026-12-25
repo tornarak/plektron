@@ -21,6 +21,15 @@
 | Anui Mountains | | yes | |
 | Анюйский хребет | ru | no | the range's modern name; not printed in the book |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| пріанюйская гора | ru | yes | |
+| Анюйская гора | ru | yes | |
+
 ## gloss
 
 The range above the two Anui rivers, [[river:bolshoy-anyuy]] and

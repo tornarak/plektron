@@ -17,6 +17,15 @@
 |---|---|---|---|
 | The Scabby Shaman | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Чесоточный шаманъ | ru | no | |
+| Чесоточномъ Шаманѣ | ru | yes | |
+
 ## gloss
 
 (unwritten)

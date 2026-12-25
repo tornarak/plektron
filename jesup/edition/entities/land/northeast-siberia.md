@@ -19,6 +19,16 @@
 | north-eastern Siberia | | yes | |
 | northeastern Asia | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| сѣверо-восточная Сибирь | ru | yes | |
+| сѣверовостокъ Азіи | ru | yes | |
+| сѣверовостока | ru | no | |
+
 ## gloss
 
 **The book's own unit of comparison.** Bogoras reaches for it whenever a

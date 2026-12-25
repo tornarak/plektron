@@ -19,6 +19,14 @@
 |---|---|---|---|
 | Yakutsk | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Якутскъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

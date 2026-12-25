@@ -19,6 +19,14 @@
 |---|---|---|---|
 | Cape Chukotsky | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Чукотскій Носъ | ru | no | also the peninsula, land:chukchi-peninsula |
+
 ## gloss
 
 (unwritten)

@@ -18,6 +18,15 @@
 | Indighirka | | yes | |
 | Indighirka River | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Индигирка | ru | yes | |
+| Индигирскій | ru | yes | |
+
 ## gloss
 
 (unwritten)

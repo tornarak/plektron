@@ -18,6 +18,15 @@
 |---|---|---|---|
 | St. Petersburg | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Петербургъ | ru | yes | |
+| С.-Петербургъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

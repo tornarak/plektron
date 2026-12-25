@@ -20,6 +20,16 @@
 |---|---|---|---|
 | Sashiversk | | yes | the book's spelling |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Зашиверскъ | ru | yes | |
+| зашиверскій | ru | yes | |
+| взашиверскую | ru | yes | |
+
 ## gloss
 
 Зашиверск, on the [[river:indigirka]]; abandoned in the nineteenth century.

@@ -21,6 +21,18 @@
 | Anuisk | | no | bare, it is as easily the fort, the fair or the river |
 | Anui fair | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Анюйская ярмарка | ru | yes | |
+| Анюйская крѣпость | ru | yes | |
+| Торговая крѣпость | ru | yes | |
+| Торговая Крѣпость | ru | yes | |
+| Островномъ | ru | yes | |
+
 ## gloss
 
 The Anui fair. Held at irregular intervals "sometimes on the Dry Anui, near

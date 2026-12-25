@@ -20,6 +20,16 @@
 | Wañkarêˊman | ckt | yes | |
 | Wañqarêˊman | ckt | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Ванкарэмъ | ru | yes | |
+| Ванкаремъ | ru | yes | |
+| Ванкарэмскій | ru | yes | |
+
 ## gloss
 
 Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), cross-referenced against Operational Navigation Charts and OpenStreetMap. Bogoras + ONC + OSM; attested in latter two as "vankarem".

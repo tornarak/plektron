@@ -17,6 +17,15 @@
 |---|---|---|---|
 | Bogoras | | yes | the author; in the body it is always a citation of his own earlier work |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Богоразъ | ru | yes | |
+| Танъ | ru | yes | |
+
 ## gloss
 
 Waldemar Bogoras (Владимир Богораз, 1865–1936), the author. Exiled to the Kolyma

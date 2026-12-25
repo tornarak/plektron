@@ -18,6 +18,14 @@
 | Taˊlo, the Taˊn˙ñɪn Nursling | | yes | |
 | Taˊlo the Taˊn˙ñɪn Nursling | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Та́lо, таньгинскомъ воспитанникѣ | ru | yes | |
+
 ## gloss
 
 (unwritten)

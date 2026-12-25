@@ -19,6 +19,14 @@
 |---|---|---|---|
 | Markova | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Марково | ru | yes | |
+
 ## gloss
 
 A Russian settlement on the middle [[river:anadyr]], one of the trading points

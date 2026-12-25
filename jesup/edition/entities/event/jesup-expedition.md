@@ -19,6 +19,14 @@
 | Jesup Expedition | | yes | |
 | Jesup | | no | also Morris K. Jesup the man, whom it is named after |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| экспедиція Джезупа | ru | yes | |
+
 ## gloss
 
 The expedition of 1897–1902, financed by Morris K. Jesup and directed by

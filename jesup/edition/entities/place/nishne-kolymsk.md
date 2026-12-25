@@ -21,6 +21,14 @@
 | Nishne-Kolymsk | | yes | |
 | Нижнеколымск | ru | no | the modern spelling; not printed in the book |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Нижнеколымскъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

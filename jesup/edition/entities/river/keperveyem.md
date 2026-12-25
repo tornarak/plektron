@@ -19,6 +19,14 @@
 | Wolverene River | | yes | the book's other spelling |
 | Россомашья рѣка | ru | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Россомашья | ru | no | |
+
 ## gloss
 
 (unwritten)

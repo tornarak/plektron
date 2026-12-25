@@ -17,6 +17,15 @@
 |---|---|---|---|
 | Kerek | | once | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| кэрэкъ | ru | yes | |
+| Кэ́рэк | ckt | yes | |
+
 ## gloss
 
 An intermediate group between the [[people:chukchi]] and [[people:koryak]] living on the borderland between the two.

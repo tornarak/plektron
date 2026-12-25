@@ -14,3 +14,11 @@
 | Maritime Koryak | | yes | |
 | Lɪˊê-taˊn˙ñɪt | ckt | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| корякъ | ru | yes | |
+

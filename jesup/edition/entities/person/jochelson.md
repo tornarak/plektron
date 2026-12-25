@@ -19,6 +19,14 @@
 | W. Jochelson | | yes | the form Bogoras uses for the man in narrative |
 | Mr. Jochelson | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Іохельсонъ | ru | yes | |
+
 ## gloss
 
 Waldemar Jochelson (1855–1937), ethnographer of the Yukaghir and Koryak and

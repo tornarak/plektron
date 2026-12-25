@@ -16,6 +16,14 @@
 |---|---|---|---|
 | Nordquist | | no | the bare surname, which each of his works in Authorities Quoted claims |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Нордквистъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

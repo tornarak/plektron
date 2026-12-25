@@ -19,6 +19,14 @@
 | Semen Deshnev | | yes | Part III's spelling |
 | Deshnev | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Дежневъ | ru | yes | |
+
 ## gloss
 
 One man in the book's two spellings: *Deshneff* in a footnote of Part I

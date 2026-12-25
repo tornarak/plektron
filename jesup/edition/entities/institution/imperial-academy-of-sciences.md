@@ -14,6 +14,16 @@
 |---|---|---|---|
 | Imperial Academy of Sciences | | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Академія Наукъ | ru | yes | |
+| Имп. Академіи Наукъ | ru | yes | |
+| Académie Impériale des Sciences | | yes | |
+
 ## gloss
 
 (unwritten)

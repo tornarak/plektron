@@ -17,6 +17,15 @@
 |---|---|---|---|
 | Gishiga | | no | also the town |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Гижига | ru | yes | |
+| Гижили | ru | yes | |
+
 ## gloss
 
 (unwritten)

@@ -20,6 +20,16 @@
 | Nɵˊɵkan | ckt | yes | |
 | Nabuˊqak | ypk | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Нууканъ | ru | yes | |
+| Нууканскій | ru | yes | |
+| Ну́укан | ckt | yes | |
+
 ## gloss
 
 Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), cross-referenced against Operational Navigation Charts and OpenStreetMap. Bogoras + ONC.

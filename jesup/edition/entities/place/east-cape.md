@@ -21,6 +21,16 @@
 | East Cape | | yes | |
 | Мысъ Дежневъ | ru | yes | |
 
+## aliases: chukchi-materials
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| мысъ Дежневъ | ru | yes | |
+| мысъ Вежневъ | ru | yes | |
+| Пэ́эк | ckt | yes | |
+
 ## gloss
 
 (unwritten)
