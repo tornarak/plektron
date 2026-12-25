@@ -42,10 +42,12 @@ which put 83 plates in the report and left the one page that really did reach
 human zoning with no prediction behind it (`1-359`) indistinguishable among them
 — 84 rows saying nothing where 1 said something.
 
-**Nothing here reads a file's contents.** Every column is the presence of a path,
-which is what makes the survey affordable over 832 pages — and is also the reason
-it cannot answer "is this page's zoning any good": that is `zones check`'s
-question and it costs a raster. This reports where a page is, never how well.
+**Nothing here reads a file's contents but the English.** Every other column is
+the presence of a path, which is what makes the survey affordable over 832 pages —
+and is also the reason it cannot answer "is this page's zoning any good": that is
+`zones check`'s question and it costs a raster. This reports where a page is,
+never how well. The English column (`english`) reads the page's TEI and its
+translation file, because a unit is a digest of text and no path can say it.
 """
 from __future__ import annotations
 
@@ -85,6 +87,30 @@ EXEMPT_STAGE = "zoned-exempt"
 # `exempt` 115 times could only be crossed off by opening each page; one that says
 # `blank` and `map` is a list somebody can act on, which is the whole complaint the
 # split vocabulary answers.
+
+
+#: **The English, off the side of the ladder as `zoned-exempt` is**: a text that
+#: keeps translations (the 1900 *Materials*) has a second track after
+#: `generated`, and a page's place on it is a word. `""` where the text keeps
+#: none, or the page holds nothing to translate.
+ENGLISH = ("none", "partial", "stale", "done")
+
+
+def english(ref: str, root: Path) -> tuple[str, int, int]:
+    """`(state, missing, stale)` for the page's English (`translation.progress`):
+    `stale` wherever a unit's source changed under it, else `done` with nothing
+    missing, `none` with nothing translated, `partial` between. **The one column
+    here that reads a file's contents**, the page's TEI and its English: units
+    are a digest of the text, which no path can say. 1.2 s over the *Materials*."""
+    from . import translation
+    if not translation.has_store(root):
+        return "", 0, 0
+    p = translation.progress(root, ref)
+    if not p["units"] and not p["stale"]:
+        return "", 0, 0
+    state = ("stale" if p["stale"] else "done" if not p["missing"]
+             else "none" if not p["translated"] else "partial")
+    return state, p["missing"], p["stale"]
 
 
 def page_state(ref: str, root: Path = Path("."),
@@ -154,6 +180,8 @@ def page_state(ref: str, root: Path = Path("."),
     # as damaged rather than done.
     if exempt:
         row["stage"], row["skipped"] = EXEMPT_STAGE, ""
+    row["english"], row["en_missing"], row["en_stale"] = (
+        english(ref, root) if row["tei"] else ("", 0, 0))
     return row
 
 
@@ -180,4 +208,10 @@ def tally(rows: list[dict]) -> list[dict]:
         skipped += 1 if r["skipped"] else 0
     out = [{"stage": s, "pages": n} for s, n in counts.items()]
     out.append({"stage": "(any skipped rung)", "pages": skipped})
+    # The English track, where the text keeps one: pages by state, each listed
+    # whether or not any page is in it, as the rungs are.
+    if any(r["english"] for r in rows):
+        out += [{"stage": f"english {s}", "pages": sum(1 for r in rows
+                                                       if r["english"] == s)}
+                for s in ENGLISH]
     return out

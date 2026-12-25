@@ -220,3 +220,37 @@ def test_the_context_no_longer_carries_the_page_state(tmp_path):
     (tmp_path / "gt" / "ocr" / "chukchi-1-151.xml").unlink()
     with pytest.raises(FileNotFoundError, match="no ground truth yet"):
         build_context("1-151", tmp_path)
+
+
+# --------------------------------------------------------------- the English
+
+@pytest.mark.parametrize("counts, state", [
+    ({"units": 3, "translated": 3, "missing": 0, "stale": 0}, "done"),
+    ({"units": 3, "translated": 1, "missing": 2, "stale": 0}, "partial"),
+    ({"units": 3, "translated": 0, "missing": 3, "stale": 0}, "none"),
+    ({"units": 3, "translated": 2, "missing": 1, "stale": 1}, "stale"),
+    ({"units": 0, "translated": 0, "missing": 0, "stale": 0}, ""),
+])
+def test_a_generated_pages_english_is_a_word_off_the_ladder(tmp_path, monkeypatch,
+                                                           counts, state):
+    """A text that keeps translations has a second track after `generated`: the
+    page's units against its English. Stale outranks the rest, since a changed
+    source is work on a page that looked finished."""
+    from harness import translation
+    monkeypatch.setattr(translation, "progress", lambda root, ref: counts)
+    (tmp_path / translation.DIR).mkdir(parents=True)
+    scanned(tmp_path)
+    touch(tmp_path, "tei/chukchi-1-151.xml")
+    row = page_state("1-151", tmp_path)
+    assert (row["english"], row["en_missing"], row["en_stale"]) == (
+        state, counts["missing"], counts["stale"])
+    rows = tally([row])
+    assert any(r["stage"] == "english done" for r in rows) == bool(state)
+
+
+def test_a_text_that_keeps_no_english_has_no_column_to_fill(tmp_path):
+    scanned(tmp_path)
+    touch(tmp_path, "tei/chukchi-1-151.xml")
+    row = page_state("1-151", tmp_path)
+    assert (row["english"], row["en_missing"], row["en_stale"]) == ("", 0, 0)
+    assert not any(r["stage"].startswith("english") for r in tally([row]))

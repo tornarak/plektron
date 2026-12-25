@@ -347,6 +347,21 @@ def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
     return out
 
 
+def progress(root: Path, ref: str) -> dict[str, int]:
+    """`{units, translated, missing, stale}` for one page, counted as `check`
+    counts them and without its gate: `corpus state`'s English column. A unit is
+    missing where the file holds no English for its source, stale where the file
+    holds English for a source the page no longer sets."""
+    want = units(root, ref)
+    have = {u["src"]: u["en"] for u in load(root, ref).get("units") or []
+            if isinstance(u, dict) and u.get("src") and isinstance(u.get("en"), str)}
+    srcs = {u["src"] for u in want}
+    return {"units": len(want),
+            "translated": sum(1 for s, en in have.items() if s in srcs and en.strip()),
+            "missing": sum(1 for u in want if u["src"] not in have),
+            "stale": sum(1 for s in have if s not in srcs)}
+
+
 def path_for(root: Path, ref: str) -> Path:
     from .layout import stem_for
     return root / DIR / f"{stem_for(ref, root)}.json"
