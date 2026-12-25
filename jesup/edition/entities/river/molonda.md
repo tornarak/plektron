@@ -17,4 +17,4 @@
 
 ## gloss
 
-(unwritten)
+**Not located.** A river near the southern border of the Chukchee country, where Bogoras wrote down tales (chukchi-materials-1-031).
