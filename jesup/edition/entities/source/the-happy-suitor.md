@@ -16,6 +16,8 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | The Happy Suitor | | yes | |
+| Lucky-Suitor | | yes | |
+| Lucky Suitor | | yes | |
 
 ## gloss
 

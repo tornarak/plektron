@@ -16,6 +16,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | The Scabby Shaman | | yes | |
+| Scabby-Shaman | | yes | |
 
 ## aliases: chukchi-materials
 

@@ -21,6 +21,7 @@
 | Peˊkul-ñei | ckt | yes | |
 | Peˊqul-ñei | ckt | yes | |
 | Чукотское нагорье | ru | no | the range's modern name; not printed in the book |
+| Peˊqul-ñeiˊ | ckt | yes | |
 
 ## gloss
 
