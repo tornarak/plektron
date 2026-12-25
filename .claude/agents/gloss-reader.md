@@ -20,7 +20,7 @@ change no store.
 
     uv run harness lexicon pending --all --glosses --size 50 --batch K --json --root jesup/bogoras-chukchi
 
-Each entry is a **word**: its headword `form`, the row's `lang`, `status` and
+Each entry is a **word**: its headword `form`, the row's `lang`, `by` and
 `note`, its `spellings` (every form the table already counts as this word), and
 `occurrences`: `page`, `line`, `chapter`, `spelling`, and `text`, the line with two
 either side, ` / ` between them. Gloss the word once, on its headword.
@@ -98,7 +98,7 @@ down to the rest, now that `gloss` and `gloss-note` say what the form means:
   language, and `lexicon propose` refuses a note that drops one;
 - cut what your two cells now say, and nothing else;
 - leave the cell **blank to keep the note as it is**, which is always allowed, and
-  **always blank where the row's `status` is `ratified`**: that note is the
+  **always blank where the row's `by` is `ed`**: that note is the
   editor's.
 
 **`word` says that this form is another spelling of a word the table holds**,
@@ -232,7 +232,7 @@ Two files, one per book, each one table with the gloss-batch header:
 `scratch/glosses/sound-SS.md` for *The Chukchee*'s forms and
 `scratch/glosses-materials/sound-SS.md` for the *Materials*', two-digit S, your work
 files in `scratch/glosses/work-sound-SS/`. Check each under its own root with
-`lexicon propose`, as above. Every rule of the job holds: `note` blank on a ratified
+`lexicon propose`, as above. Every rule of the job holds: `note` blank on an editor's (`by: ed`)
 row, and a cut note keeps every quote.
 
 The report says, besides the usual: how many sound words the range held, how many
@@ -243,7 +243,7 @@ with why.
 
 - Edit anything under `edition/`, `gt/`, `tei/`, `config/` or `rulings/`, or run
   any verb with `--commit`.
-- Touch a row's language: this file has no `lang` or `status`, and a doubt about
+- Touch a row's language: this file has no `lang` or `by`, and a doubt about
   one goes in the report, not in a cell.
 - Write a gloss the page does not print, or a gloss-note the page does not support.
 - Open the scans. The page's text is the evidence.

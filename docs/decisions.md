@@ -1871,3 +1871,8 @@ This changes the workflow and not the rank. A model's row renders `#llm` and
 nothing higher, nothing promotes a row by itself, and `validate` still refuses a
 higher claim. Patches and block
 rulings are not covered. A band's structure keeps its frame and its badge.
+
+The tables then said so (the editor, 2026-12-25): their `status` column, whose
+`proposed` read as a queue nobody would work, became `by`, `llm` or `ed` — whose
+ruling the row is, which is all the column still records. The rank follows it
+as before.

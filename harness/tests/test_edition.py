@@ -2255,7 +2255,7 @@ def _forms(root: Path, rows: list[str]) -> None:
     d = root / rulings.LANG_DIR
     d.mkdir(parents=True, exist_ok=True)
     (d / rulings.LANG_FORMS).write_text(
-        "| form | lang | status | word | gloss | gloss-note | note |\n"
+        "| form | lang | by | word | gloss | gloss-note | note |\n"
         "|---|---|---|---|---|---|---|\n"
         + "".join(unicodedata.normalize("NFD", r) + "\n" for r in rows),
         encoding="utf-8")
@@ -2266,8 +2266,8 @@ def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
     a spelling shows its word's, and each card names the other."""
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the", "Kuluˊčɪ shore"])
-    _forms(root, ["| Kuluˊči | ckt | proposed |  | bay | a bay on the coast |  |",
-                  "| Kuluˊčɪ | ckt | proposed | Kuluˊči |  |  |  |"])
+    _forms(root, ["| Kuluˊči | ckt | llm |  | bay | a bay on the coast |  |",
+                  "| Kuluˊčɪ | ckt | llm | Kuluˊči |  |  |  |"])
     head = unicodedata.normalize("NFC", get(base + "/partial" + lex("Kuluˊči")))
     assert "“bay” — a bay on the coast" in head and ">#llm</span>" in head
     assert "also spelled" in head
@@ -2281,9 +2281,9 @@ def test_a_form_only_an_override_glosses_reads_it_on_its_card(tmp_path):
     d = tmp_path / rulings.LANG_DIR
     d.mkdir(parents=True, exist_ok=True)
     (d / rulings.LANG_OVERRIDES).write_text(
-        "| page | line | form | lang | status | gloss | gloss-note | note |\n"
+        "| page | line | form | lang | by | gloss | gloss-note | note |\n"
         "|---|---|---|---|---|---|---|---|\n"
-        "| chukchi-1-147 | l20 | Ho | mul | ratified | Go ahead! | interjection |  |\n",
+        "| chukchi-1-147 | l20 | Ho | mul | ed | Go ahead! | interjection |  |\n",
         encoding="utf-8")
     assert edition._reading(tmp_path, "Ho")["reading"] == {"gloss": "Go ahead!",
                                                           "note": "interjection"}

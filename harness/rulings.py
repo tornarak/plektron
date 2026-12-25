@@ -43,13 +43,13 @@ reads exactly like a question nobody answered.
 workspace's `rulings/languages/`, read through `layout.shared` like any store a
 text shares: the same form in another of the author's books is the same word.
 `forms.md` rules a form wherever it stands —
-`| form | lang | status | word | gloss | gloss-note | note |`, the middle three
+`| form | lang | by | word | gloss | gloss-note | note |`, the middle three
 optional (below); a form of several words is a phrase (`phrases`) — and
 `overrides.md` rules one occurrence,
-`| page | line | form | lang | status | note |`, the page book-qualified
-(`chukchi-1-044`) because the store is shared. `status` is `proposed` until a
-human ratifies it, and the rank the TEI carries follows it. No row-by-row review
-is coming: a model's row stands at `#llm`, and a human rules only the forms a
+`| page | line | form | lang | by | note |`, the page book-qualified
+(`chukchi-1-044`) because the store is shared. `by` is whose ruling it is,
+`llm` or `ed`, and the rank the TEI carries follows it. No row-by-row review is
+coming: a model's row stands at `#llm`, and the editor rules only the forms a
 reader finds wrong (`docs/decisions.md`, "A model's language ruling stands").
 `lang` is one of:
 
@@ -94,6 +94,20 @@ NOT_FOREIGN = "none"
 #: ruling; `mul` never is — it is what the page says for a ruling of several codes.
 UNDETERMINED, SEVERAL = "und", "mul"
 LANG_STATUSES = ("proposed", "ratified")
+#: **Who ruled a language row, as its table spells it** — the `by` column:
+#: `llm`, a model's reading, standing at `#llm` with no review coming to raise
+#: it; `ed`, the editor's own ruling. The tables say *whose* because that is the
+#: whole of what the column records now (`docs/decisions.md`, "A model's language
+#: ruling stands"); a status of `proposed` read as a queue nobody would work.
+#: Read into the rank's two words, which every consumer of these stores reads.
+LANG_BY = {"llm": "proposed", "ed": "ratified"}
+BY_OF = {v: k for k, v in LANG_BY.items()}
+
+
+def _by(cell: str) -> str:
+    """A `by` cell as the rank's word; anything else stays unreadable, so the
+    row is refused rather than read as `proposed`."""
+    return LANG_BY.get(cell, f"by {cell!r}")
 #: The rank a ruled language carries in the TEI. A proposal is a model's work
 #: awaiting ratification; a ratified ruling is transcluded from this store and
 #: re-derived from it by `validate` on every run.
@@ -755,9 +769,9 @@ def _lang_row(path: Path, no: int, form: str, lang: str, status: str) -> str:
                         "between each")
     if not form or not (alone or several) or status not in LANG_STATUSES:
         raise Malformed(
-            f"{path.name}:{no}: {form!r} {lang!r} {status!r} — a form; a langs.py "
-            f"code, several space-separated, {UNDETERMINED!r} or {NOT_FOREIGN!r}; "
-            f"and one of {', '.join(LANG_STATUSES)}")
+            f"{path.name}:{no}: {form!r} {lang!r} {BY_OF.get(status, status)!r} — a "
+            f"form; a langs.py code, several space-separated, {UNDETERMINED!r} or "
+            f"{NOT_FOREIGN!r}; and `by` one of {', '.join(LANG_BY)}")
     return " ".join(codes)
 
 
@@ -782,7 +796,7 @@ def tei_lang(lang: str) -> str:
 #: keeps the rest — the quotes that decided the language, and context no
 #: definition needs.
 _OPTIONAL = ("word", "gloss", "gloss-note")
-_FORM_LEAD, _GLOSS_LEAD = ("form", "lang", "status"), ("form",)
+_FORM_LEAD, _GLOSS_LEAD = ("form", "lang", "by"), ("form",)
 _FULL = (*_FORM_LEAD, *_OPTIONAL, "note")
 
 
@@ -820,7 +834,8 @@ def _is_gloss(cols: tuple[str, ...]) -> bool:
 
 def _row_of(cols: tuple[str, ...], cells: list[str]) -> FormRow:
     d = dict(zip(cols, cells, strict=True))
-    return FormRow(d["form"], d.get("lang", ""), d.get("status", ""), d.get("word", ""),
+    return FormRow(d["form"], d.get("lang", ""), _by(d["by"]) if "by" in d else "",
+                   d.get("word", ""),
                    d.get("gloss", ""), d.get("gloss-note", ""), d["note"])
 
 
@@ -920,13 +935,13 @@ def language_overrides(root: Path = Path(".")) -> dict[tuple[str, str, str],
     path = lang_dir(root) / LANG_OVERRIDES
     out: dict[tuple[str, str, str], tuple[str, str]] = {}
     for no, d in _override_rows(path):
-        lang = _lang_row(path, no, d["form"], d["lang"], d["status"])
+        lang = _lang_row(path, no, d["form"], d["lang"], _by(d["by"]))
         if not d["page"] or not d["line"]:
             raise Malformed(f"{path.name}:{no}: an override needs its page and line")
         key = (d["page"], d["line"], d["form"])
         if key in out:
             raise Malformed(f"{path.name}:{no}: {key} is ruled twice")
-        out[key] = (lang, d["status"])
+        out[key] = (lang, _by(d["by"]))
     return out
 
 
@@ -934,7 +949,7 @@ def language_overrides(root: Path = Path(".")) -> dict[tuple[str, str, str],
 #: `gloss-note` if the header has them, as `forms.md` has, then `note`. They are
 #: for a form no `forms.md` row may name, the plain-ASCII dog-driving calls of
 #: 1-147 (`Ho`, `Tax`), whose meaning has nowhere else to go.
-_OVER_LEAD = ("page", "line", "form", "lang", "status")
+_OVER_LEAD = ("page", "line", "form", "lang", "by")
 _OVER_OPTIONAL = ("gloss", "gloss-note")
 
 
@@ -964,7 +979,7 @@ def override_glosses(root: Path = Path(".")) -> dict[str, FormRow]:
     out: dict[str, FormRow] = {}
     for _no, d in _override_rows(lang_dir(root) / LANG_OVERRIDES):
         if (d["gloss"] or d["gloss-note"]) and d["form"] not in out:
-            out[d["form"]] = FormRow(d["form"], d["lang"], d["status"], "",
+            out[d["form"]] = FormRow(d["form"], d["lang"], _by(d["by"]), "",
                                      d["gloss"], d["gloss-note"], d["note"])
     return out
 
@@ -983,15 +998,14 @@ LANG_COMPOUNDS = "compounds.md"
 
 def compounds(root: Path = Path(".")) -> dict[str, str]:
     """`{printed compound: native form}` from `rulings/languages/compounds.md` —
-    `| form | non-native | status | note |`, every status: the row moves no
+    `| form | non-native | by | note |`, either `by`: the row moves no
     rank, only where the handle ends."""
     path = lang_dir(root) / LANG_COMPOUNDS
     out: dict[str, str] = {}
-    for no, (form, other, status, _note) in _rows(path, 4):
+    for no, (form, other, by, _note) in _rows(path, 4):
         where = f"{path.name}:{no}"
-        if status not in LANG_STATUSES:
-            raise Malformed(f"{where}: status {status!r} — one of "
-                            f"{', '.join(LANG_STATUSES)}")
+        if by not in LANG_BY:
+            raise Malformed(f"{where}: by {by!r} — one of {', '.join(LANG_BY)}")
         if other == NOT_FOREIGN:
             # Read, and wholly native: `lɪˊê-ran`. The row is what keeps the
             # first pass from asking again; the handle is the token as printed.
@@ -1172,18 +1186,18 @@ _FORMS_HEAD = """# Languages: one ruling per form
 Which language each Tier-1 form is in, wherever it stands. `lang` is a code from
 `harness/langs.py`; several, space-separated, for a word of each (the page says
 `mul`); `und` where the book names no language for it; or `none` for a form that
-is not foreign at all. `status` is
-`proposed` until a human ratifies it; the TEI carries `#llm` for a proposal and
-`#gt` once ratified. `word` is blank, or names the row this spelling is a
+is not foreign at all. `by` says whose ruling the row is: `llm`, a model's
+reading, which the TEI carries at `#llm` and no review is coming to raise; `ed`,
+the editor's own, carried at `#gt`. `word` is blank, or names the row this spelling is a
 variant of, whose own `word` is blank: the word is that row, and its gloss is
 every spelling's. `gloss` is the gloss the page prints for the form, in the
 book's own words; `gloss-note` says what the form is in the row-writer's, from
 what the page says round it. Any of the three may be blank, and all stand at
-`#llm` whatever `status` says. `note` quotes what decided the language, and
+`#llm` whatever `by` says. `note` quotes what decided the language, and
 keeps any context left over. Read by `harness/rulings.py`; gated by
 `lexicon check`.
 
-| form | lang | status | word | gloss | gloss-note | note |
+| form | lang | by | word | gloss | gloss-note | note |
 |---|---|---|---|---|---|---|
 """
 _OVER_HEAD = """# Languages: one ruling per occurrence
@@ -1192,7 +1206,7 @@ An occurrence ruled apart from its form — the same form set in another languag
 on this line. `page` is book-qualified, `line` the ALTO `@ID` in `gt/ocr/`.
 Wins over the form's row and over an entity alias's language.
 
-| page | line | form | lang | status | note |
+| page | line | form | lang | by | note |
 |---|---|---|---|---|---|
 """
 
@@ -1326,15 +1340,16 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                 if kind == "form":
                     form, lang, status, word, gloss, gloss_note, note = cells
                 else:
-                    (page, line, form, lang, status, note), gloss = cells, ""
+                    (page, line, form, lang, by, note), gloss = cells, ""
+                    status = _by(by)
                 try:
                     lang = _lang_row(p, no, form, lang, status)
                 except Malformed as e:
                     errors.append(f"{p.name}: {e}")
                     continue
                 if status != "proposed":
-                    errors.append(f"{p.name}: {form!r} arrives {status!r} — a batch "
-                                  "proposes; only a human ratifies")
+                    errors.append(f"{p.name}: {form!r} arrives by {BY_OF.get(status, status)!r} — a batch is a model's, `by: llm`; only the "
+                                  "editor writes `ed`")
                 elif unquoted(note, form, book):
                     errors.append(f"{p.name}: {form!r}: the note quotes nothing the "
                                   "book prints — put the words that decided it, three "
@@ -1376,7 +1391,8 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                 (LANG_FORMS, _FORMS_HEAD, [_form_line(r, cols) for r in new_f.values()]),
                 (LANG_OVERRIDES, _OVER_HEAD,
                  ["| " + " | ".join({"page": pg, "line": ln, "form": f, "lang": lang,
-                                     "status": s, "note": n}.get(c, "") for c in ocols)
+                                     "by": BY_OF.get(s, s), "note": n}.get(c, "")
+                                    for c in ocols)
                   + " |" for (pg, ln, f), (lang, s, n) in new_o.items()])):
             if not rows:
                 continue
@@ -1388,7 +1404,7 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
             "committed": bool(commit and not errors and (new_f or new_o or new_g))}
 
 
-_OVER_COLS = ("page", "line", "form", "lang", "status", "note")
+_OVER_COLS = ("page", "line", "form", "lang", "by", "note")
 _UNPRINTED = ("{}: {!r}: the gloss is not the book's words — copy it as the page "
               "prints it, put your own words in gloss-note, or leave it blank")
 
@@ -1413,7 +1429,8 @@ def _batch_lang_rows(p: Path) -> list[tuple[str, str, str]]:
 
 
 def _form_line(r: FormRow, cols: tuple[str, ...]) -> str:
-    cell = {"form": r.form, "lang": r.lang, "status": r.status, "word": r.word,
+    cell = {"form": r.form, "lang": r.lang, "by": BY_OF.get(r.status, r.status),
+            "word": r.word,
             "gloss": r.gloss, "gloss-note": r.gloss_note, "note": r.note}
     return "| " + " | ".join(cell[c] for c in cols) + " |"
 
@@ -1470,7 +1487,7 @@ def _gloss_row(name: str, row: FormRow, stored: dict, new_g: dict,
     _no, old = stored[form]
     if note and note != old.note:
         if old.status != "proposed":
-            return [f"{where}: the row is {old.status} — its note is the editor's, "
+            return [f"{where}: the row is the editor's (`by: ed`) — so is its note, "
                     "and stays as it is; leave the cell blank"]
         if lost := [q for q in _QUOTE.findall(old.note) if f'"{q}"' not in note]:
             return [f"{where}: the note drops a quote that decided its language: "

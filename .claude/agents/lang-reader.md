@@ -1,6 +1,6 @@
 ---
 name: lang-reader
-description: Proposes the language of each Tier-1 form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, from the form's every context, into scratch/languages/batch-KK.md at `proposed`. Stops there — merging into rulings/languages/ is the coordinator's, and a merged row stands at `proposed` (no row-by-row ratification). The batch number is named in the prompt.
+description: Proposes the language of each Tier-1 form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, from the form's every context, into scratch/languages/batch-KK.md, every row `by: llm`. Stops there — merging into rulings/languages/ is the coordinator's, and a merged row stands at `llm`, `#llm` in the page (no row-by-row ratification). The batch number is named in the prompt.
 tools: Bash, Read, Write
 model: sonnet
 maxTurns: 40
@@ -109,15 +109,15 @@ line does not decide it.
 
 # The file
 
-`scratch/languages/batch-KK.md`, two-digit K. Two tables, every row `proposed`:
+`scratch/languages/batch-KK.md`, two-digit K. Two tables, every row `by` `llm`:
 
-    | form | lang | status | gloss | note |
+    | form | lang | by | gloss | note |
     |---|---|---|---|---|
-    | čauˊču | ckt | proposed | rich in reindeer | "the Chukchee word" |
+    | čauˊču | ckt | llm | rich in reindeer | "the Chukchee word" |
 
-    | page | line | form | lang | status | note |
+    | page | line | form | lang | by | note |
     |---|---|---|---|---|---|
-    | chukchi-P-NNN | mz_P-NNN_lN | (the form) | kpy | proposed | "the Koryak call it" |
+    | chukchi-P-NNN | mz_P-NNN_lN | (the form) | kpy | llm | "the Koryak call it" |
 
 - **The form exactly as `pending` printed it**, every mark kept. Never retype one
   from memory or from the scan; copy it. A script may copy the forms — **and
@@ -177,7 +177,7 @@ what differs is the evidence:
 
 # What you never do
 
-- Write `ratified`, edit anything under `edition/`, `gt/`, `tei/` or `config/`, or
+- Write `by` `ed`, the editor's mark, edit anything under `edition/`, `gt/`, `tei/` or `config/`, or
   run any verb with `--commit`.
 - Judge from a form's spelling, or pick the plausible language where the book
   does not say. `und` is a valid answer; a form with no row is not.

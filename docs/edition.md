@@ -2738,7 +2738,8 @@ a pass"). Asked per page it was 2,997 questions on 492 pages (2026-12-17), most
 of them forms set once.
 
 **The rulings are the workspace's**, in `rulings/languages/`: `forms.md`
-rules a form wherever it stands (`| form | lang | status | word | gloss | gloss-note | note |`), and
+rules a form wherever it stands (`| form | lang | by | word | gloss | gloss-note | note |`, `by` saying whose
+ruling the row is: `llm` a model's, `ed` the editor's), and
 `overrides.md` one occurrence of it, keyed by its book-qualified page and its
 line's ALTO `@ID`, for a form the book sets in two languages. `lang` is a
 `langs.py` code; or **several**, space-separated, for a form the book gives as a

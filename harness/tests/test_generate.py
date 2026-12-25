@@ -1951,9 +1951,9 @@ def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
     d = rulings.lang_dir(tmp_path)
     d.mkdir(parents=True, exist_ok=True)
     (d / "compounds.md").write_text(nfd(
-        "| form | non-native | status | note |\n|---|---|---|---|\n"
-        "| keˊlᴇ-husband | husband | proposed | |\n"
-        "| lɪˊê-ran | none | proposed | |\n"), encoding="utf-8")
+        "| form | non-native | by | note |\n|---|---|---|---|\n"
+        "| keˊlᴇ-husband | husband | llm | |\n"
+        "| lɪˊê-ran | none | llm | |\n"), encoding="utf-8")
     doc, _ = page(tmp_path, "1-021", blocks)
     assert nfd(">keˊlᴇ</foreign>-husband") in doc
     assert nfd(">lɪˊê-ran</foreign>") in doc
@@ -1970,8 +1970,8 @@ def test_the_lexicons_corpus_walk_cuts_what_the_page_cuts(tmp_path):
     d = rulings.lang_dir(tmp_path)
     d.mkdir(parents=True, exist_ok=True)
     (d / "compounds.md").write_text(nfd(
-        "| form | non-native | status | note |\n|---|---|---|---|\n"
-        "| keˊlᴇ-husband | husband | proposed | |\n"), encoding="utf-8")
+        "| form | non-native | by | note |\n|---|---|---|---|\n"
+        "| keˊlᴇ-husband | husband | llm | |\n"), encoding="utf-8")
     cut = stemmer(tmp_path)
     assert cut(nfd("Kereˊtkun’s")) == nfd("Kereˊtkun")
     assert cut(nfd("Kereˊtkun's")) == nfd("Kereˊtkun's")
