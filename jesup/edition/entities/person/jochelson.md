@@ -1,4 +1,4 @@
-# person:jochelson — Waldemar Jochelson
+# person:jochelson — Waldemar Ilyich Jochelson
 
 - status: ratified
 - link: wikidata:Q724258

@@ -1,4 +1,4 @@
-# person:gondatti — Nikolai Gondatti
+# person:gondatti — Nikolai Lvovich Gondatti
 
 - status: ratified
 ## aliases

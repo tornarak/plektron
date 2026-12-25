@@ -17,6 +17,7 @@
 |---|---|---|---|
 | Mortillet | | yes | |
 | Préhistorique | | yes | the short title the book cites it by |
+| G. Mortillet | | yes | |
 
 ## gloss
 

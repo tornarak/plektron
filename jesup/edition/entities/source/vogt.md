@@ -15,6 +15,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Vogt | | yes | |
+| Karl Vogt | | yes | |
 
 ## gloss
 

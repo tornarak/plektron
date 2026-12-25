@@ -13,6 +13,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Herendeen | | yes | |
+| E. P. Herendeen | | yes | |
 
 ## gloss
 

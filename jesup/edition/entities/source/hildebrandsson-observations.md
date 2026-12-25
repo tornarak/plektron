@@ -17,6 +17,7 @@
 |---|---|---|---|
 | Hildebrandsson | | yes | |
 | Observations Météorologiques | | yes | |
+| H. Hildebrand Hildebrandsson | | yes | |
 
 ## gloss
 

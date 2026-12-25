@@ -17,6 +17,7 @@
 |---|---|---|---|
 | Ross | | yes | |
 | Narrative of a Second Voyage for the Discovery of a North West Passage | | yes | the book's title for it |
+| J. Ross | | yes | |
 
 ## gloss
 
