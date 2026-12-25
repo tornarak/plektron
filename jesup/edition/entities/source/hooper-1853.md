@@ -15,6 +15,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Hooper | | no | |
+| Ten Months among the Tents of the Tuski | | yes | |
 
 ## gloss
 

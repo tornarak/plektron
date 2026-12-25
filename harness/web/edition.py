@@ -1435,6 +1435,14 @@ def _view_h1(html: str) -> tuple[str, bool]:
 #: href="#note-1" …>` on a note's first reference, without the id on any later one.
 _NOTEREF = re.compile(r'<a class="noteref"(?: id="ref-([^"]*)")? href="#note-([^"]*)"')
 
+#: A commentary note's id in the part of a shared leaf that belongs to the run
+#: before or after. **Dropped, so `#c-12` means this text's note 12**: the 1900
+#: *Materials* numbers each text's notes from 1, and a run of text 3 that opens on
+#: the leaf where text 2's notes end held text 2's `c-12` first, so a reference
+#: to "№ 3, прим. 12" landed on the other text's note. The neighbour's own run
+#: carries the id.
+_NEIGHBOURS_NOTE = re.compile(r' id="c-\d+"')
+
 #: An erratum's marker set flat inside a link (`tei_html._erratum_marker`): no
 #: anchor, but the id the foot's backlink lands on, scoped the same way.
 _FLAT_REF = re.compile(r'<sup class="erratum-ref" id="ref-([^"]*)">')
@@ -1513,6 +1521,7 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
                 cut = _split_at(doc["html"], run["toc_id"])
                 if cut:
                     rec["before"], doc["html"] = cut
+                    rec["before"] = _NEIGHBOURS_NOTE.sub("", rec["before"])
                     rec["other_url"] = (f"{base}{prev_ch['url']}#{rec['anchor']}"
                                         if prev_ch["id"] in served else "")
                     rec["other_title"] = prev_ch.get("title_en") or prev_ch["title"]
@@ -1520,6 +1529,7 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
                 cut = _split_at(doc["html"], next_ch["id"])
                 if cut:
                     doc["html"], rec["after"] = cut
+                    rec["after"] = _NEIGHBOURS_NOTE.sub("", rec["after"])
                     rec["other_url"] = (f"{base}{next_ch['url']}#{next_ch['heading']}"
                                         if next_ch["id"] in served else "")
                     rec["other_title"] = next_ch.get("title_en") or next_ch["title"]

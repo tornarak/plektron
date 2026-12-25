@@ -1006,3 +1006,25 @@ def test_a_numbered_text_redirects_to_its_run_naming_no_fragment(tmp_path, clien
     r = c.get("/edition/text/4", follow_redirects=False)
     assert r.status_code == 302 and r.headers["location"] == "/edition/chapter/i/four"
     assert c.get("/edition/text/8712", follow_redirects=False).status_code == 404
+
+
+def test_a_shared_leaf_s_other_text_keeps_no_note_ids(tmp_path, client):
+    """Text 3's run opens on the leaf where text 2's notes end. Every text
+    numbers its notes from 1, so text 2's `c-1` there would catch `№ 3, прим. 1`
+    before text 3's own note did."""
+    tmp_path.joinpath("edition").mkdir(parents=True, exist_ok=True)
+    tmp_path.joinpath("edition", "toc.json").write_text(json.dumps({"entries": [
+        {"level": 1, "chapter": "I", "number": "2", "title": "Two",
+         "page_start": 10, "id": "n2"},
+        {"level": 1, "chapter": "I", "number": "3", "title": "Three",
+         "page_start": 11, "id": "n3"}]}), encoding="utf-8")
+    note = ('<ab type="commentary"><note type="commentary" n="1" place="end">'
+            '<label>1 (стр. 1).</label> {}.</note></ab>')
+    page(tmp_path, "1-003", _opens("n2"))
+    page(tmp_path, "1-004", '<pb n="11"/>' + note.format("Of text two")
+         + '<milestone unit="chapter" n="n3" resp="#mz"/><p>Text.</p>'
+         + note.format("Of text three"))
+    body = client().get("/edition/chapter/i/three").text
+    ids = re.findall(r"""id=["']c-1["']""", body)
+    assert len(ids) == 1
+    assert "Of text three" in body[_at(body, "c-1"):]

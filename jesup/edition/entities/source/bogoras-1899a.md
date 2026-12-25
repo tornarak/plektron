@@ -19,6 +19,6 @@
 ## gloss
 
 *Образцы матеріаловъ по изученію чукотскаго языка и фольклора* — "Samples of materials for the study of
-the Chukchee language and folklore" — [[person:bogoras]]'s first printing of texts from
-[[source:bogoras-1900]], in the Bulletin of the Imperial Academy of Sciences, X, 3
+the Chukchee language and folklore" — [[person:bogoras]]'s samples, on whose strength the Academy undertook to
+publish [[source:bogoras-1900]]; in the Bulletin of the Imperial Academy of Sciences, X, 3
 (March 1899), pp. 269–318.

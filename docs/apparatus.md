@@ -714,18 +714,19 @@ keyed with a BibTeX-style moniker (`bogoras1900`, `krause1882`, `nordquist1882a`
 third apparatus store alongside `loi.json` and `toc.json`, and apparatus for the same
 reason — reachable without parsing TEI. `find authority` and `entity sigla` read it.
 
-**73 is the printed count, not the record count.** The store holds **128**, the
-extras being the fifty-five `source.unprinted` records the provision below
+**73 is the printed count, not the record count.** The store holds **138**, the
+extras being the sixty-five `source.unprinted` records the provision below
 admits — `jochelson1905`, all twenty-one of the chapter XXIII footnote
-bibliography, and thirty-three works only the footnotes cite (Tylor,
-Westermarck, Crantz and the rest), each keyed from its footnote as printed. Which number a sentence wants turns on whether it is about folios
+bibliography, and forty-three works the text cites and Authorities Quoted
+does not (Tylor, Westermarck, Crantz and the rest), each keyed from its
+footnote as printed. Which number a sentence wants turns on whether it is about folios
 3–9 or about what a reader returns: `source.count` is 73 and `read_from` is true
-of those alone, while `find authority` bare lists 128. The two have been conflated
+of those alone, while `find authority` bare lists 138. The two have been conflated
 in this file and in `authorities.py` before.
 
 `harness find authority` is the reader. It searches `cited_as`, then `author`, then the
 titles, then the printed blocks, reports which of those caught each hit, and
-**returns all of them** — 100 sigla over 72 names means a single answer would be
+**returns all of them** — 106 sigla over 76 names means a single answer would be
 manufactured, and no hit at all is a legitimate outcome on an open list. It
 resolves nothing; a human reads the candidates.
 
@@ -748,8 +749,8 @@ not a string**, because the surface form in the body is not the form printed her
   `Krasheninnikoff, II, p. 49.` in the same apparatus, so the comma carries no
   information: `authorities.parse_citation` splits on commas and whitespace alike and
   asks the same question of every token. Hence `volume` as its own field, and hence a
-  siglum printed over several volumes splits into one entry per volume — 72 printed
-  sigla, 100 `cited_as` entries, the footnotes' forms of the body-keyed works among
+  siglum printed over several volumes splits into one entry per volume — 76 printed
+  sigla, 106 `cited_as` entries, the footnotes' forms of the body-keyed works among
   them.
 - **Most references are not sigla at all.** They are indirect prose — "Krause reports
   that…" — carrying the name alone, no volume, no short title, no footnote. A resolver

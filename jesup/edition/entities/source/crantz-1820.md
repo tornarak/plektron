@@ -16,6 +16,7 @@
 |---|---|---|---|
 | Crantz | | yes | |
 | History of Greenland | | yes | |
+| Cranz | | yes | the spelling Murdoch's quotation sets |
 
 ## gloss
 
