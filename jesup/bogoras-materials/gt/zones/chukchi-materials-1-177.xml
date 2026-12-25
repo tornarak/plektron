@@ -37,22 +37,27 @@
             <Polygon POINTS="642 1617 3677 1617 3677 1719 642 1719"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="642" VPOS="1807" WIDTH="3035" HEIGHT="2403" ID="mz_1-177_005" TAGREFS="BT4">
+        <TextBlock HPOS="642" VPOS="1798" WIDTH="3035" HEIGHT="136" ID="mz_1-177_005" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="642 1807 3677 1807 3677 4210 642 4210"/>
+            <Polygon POINTS="642 1798 3677 1798 3677 1934 642 1934"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="642" VPOS="4452" WIDTH="3035" HEIGHT="99" ID="mz_1-177_006" TAGREFS="BT3">
+        <TextBlock HPOS="642" VPOS="1934" WIDTH="3035" HEIGHT="2276" ID="mz_1-177_006" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="642 1934 3677 1934 3677 4210 642 4210"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="642" VPOS="4452" WIDTH="3035" HEIGHT="99" ID="mz_1-177_007" TAGREFS="BT3">
           <Shape>
             <Polygon POINTS="642 4452 3677 4452 3677 4551 642 4551"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="642" VPOS="4656" WIDTH="3035" HEIGHT="1109" ID="mz_1-177_007" TAGREFS="BT5">
+        <TextBlock HPOS="642" VPOS="4656" WIDTH="3035" HEIGHT="1109" ID="mz_1-177_008" TAGREFS="BT5">
           <Shape>
             <Polygon POINTS="642 4656 3677 4656 3677 5765 642 5765"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="642" VPOS="5768" WIDTH="3035" HEIGHT="62" ID="mz_1-177_008" TAGREFS="BT6">
+        <TextBlock HPOS="642" VPOS="5768" WIDTH="3035" HEIGHT="62" ID="mz_1-177_009" TAGREFS="BT6">
           <Shape>
             <Polygon POINTS="642 5768 3677 5768 3677 5830 642 5830"/>
           </Shape>
