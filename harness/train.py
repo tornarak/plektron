@@ -18,7 +18,7 @@ does and no per-domain verb can: it becomes the **scope of an absence rule**.
 `views check` answers "is any derived tree stale" because there is a list of them;
 before this, "which tracks have a split, a laid-out set, an installed model"
 had no command behind it and no place for one, exactly as "which pages are ready
-to collate" had none before `corpus state`.
+to generate" had none before `corpus state`.
 
 **The split helpers are deliberately NOT merged, and this is the thing that
 resisted.** `zones.load_splits`/`set_split` carry a **seven**-value vocabulary

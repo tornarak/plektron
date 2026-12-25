@@ -1,5 +1,5 @@
-"""The editor's rulings over the generator — what a collator used to answer on
-every page, answered once, in a text's `rulings/`.
+"""The editor's rulings over the generator — each question a page raises that no
+rule can decide, answered once, in a text's `rulings/`.
 
 **`rulings/` is not `config/`.** `config/` tunes a pass; a ruling is a judgement
 about the book, keyed by what it judges, at the rank of whoever made it, and the
@@ -7,11 +7,9 @@ generator joins it into every page. Not `gt/` either, which holds the artifact
 reproduced and human-checked: a ruling may be a model's proposal.
 
 **A ruling is about the thing it judges, not about a page**, and that is what
-lets it outlive regeneration. A collator editing a copy of the generated page
-left that copy `drifted` by every later change upstream, its answers to be
-carried across by hand; a ruling here is read on every run, so a regenerated
-page carries it by construction (`docs/open-questions.md`, "Collation could
-write rulings rather than pages").
+lets it outlive regeneration: a ruling here is read on every run, so a
+regenerated page carries it by construction (`docs/decisions.md`, "The TEI is a
+join, and collation is not a pass").
 
 Each kind is one markdown table, keyed by what it judges:
 

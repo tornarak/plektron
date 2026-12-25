@@ -3,8 +3,8 @@
 **Authority.** The printed key (Part 1, p. 10, scan `1-030` — book-internal
 apparatus, firewall-clean, binds) as corrected by the editor's corpus-scale
 collation. `CLAUDE.md` outranks this file on project invariants. This file is
-normative for the character inventory and binds the ground-truth pass, the
-collation pass and the human keying track. How a page is *read* — the image
+normative for the character inventory and binds the ground-truth pass and the
+human keying track. How a page is *read* — the image
 ladder, the instruments, what a `note` may claim — is the reader's contract,
 `.claude/agents/groundtruth-reader.md`, which cites this file and never restates it.
 
@@ -234,8 +234,8 @@ VII, XIV`, `VOL. VII.`. The book's small-capital setting is an English-register
 display convention, and §2.3 licenses no small-cap `V` or `X`. Two folio slots:
 
 - a **bracketed folio at the foot of a chapter opening** — `[1]`, `[115]` —
-  plain ASCII digits in brackets (`QuireMarksZone`; `context.APPARATUS_ZONES`
-  drops it from the collation draft);
+  plain ASCII digits in brackets (`QuireMarksZone`; `refs.APPARATUS_ZONES`
+  keeps it out of the generated page's body);
 - the **signature line's leading number** — `82—JESUP …` — plain ASCII digits.
 
 **`1` and `I` are homographs in this face** and no zoom separates them, so the
@@ -265,7 +265,7 @@ absent from the contents at `1-009`.
 **A printer's error is keyed as printed; `gt/ocr` never repairs the book.** It is
 a letter or a word, never a mark of punctuation — a stray mark is a blot, keyed
 as nothing, class `artifact`. The store is line images paired with their text,
-so a repaired character teaches a recognizer something false; the collation pass
+so a repaired character teaches a recognizer something false; `tei erratum`
 corrects visibly, with the print beside the correction.
 *Attested:* `1-087` L17 `spririts`.
 
@@ -384,8 +384,7 @@ for g̣: annotate in working docs, correct in normative ones.
 7. Per-language frequency table of the seven lateral/rhotic sorts — the
    mechanical F4 resolution.
 
-Ground truth: zero tolerance. Collation output reproduces Tier-1 draft text
-verbatim, so its hits inside those spans are the to-key worklist, not a defect.
+Ground truth: zero tolerance.
 
 ## 5. Priors (measured; cite the verb, never a number)
 
@@ -413,14 +412,14 @@ says only what the count says.
    bare `a` is still a candidate, because the diaeresis is small. Recompute:
    `harness lexicon marks`.
 4. **Capital vs small-cap is decided by position, not height.** Word-medially
-   an ASCII capital is never right — `detectors.MEDIAL_CAPS` refuses it. Word-
-   initially both are ordinary and **the store supports no prior in either
-   direction**; `harness proposal marks` says so in its `outside` column.
+   an ASCII capital is never right — `detectors.medial_cap_positions` refuses
+   it. Word-initially both are ordinary and **the store supports no prior in
+   either direction**; `harness proposal marks` says so in its `outside` column.
 5. **Stress is culminative per root.** Every polysyllabic Tier-1 root carries
    exactly one U+02CA (§2.1); one with none is not a plausible reading but a flag
    (§2.14). **A hyphen bounds a root here**, so a hyphenated compound carries one
    mark per element — `vinreˊt-tuˊmg̣ɪn` (`2-067`, `3-086`), `tŭmñeˊ-leiˊwulɪt`
    (`3-091`). It bounds nothing for §2.3's medial capitals, where a compound's
-   second element is medial (`detectors.MEDIAL_CAPS`); the two scopes differ and
-   neither follows from the other. Nothing counts the marks — this one is the
-   reader's to apply, and no gate implements it.
+   second element is medial (`detectors.medial_cap_positions`); the two scopes
+   differ and neither follows from the other. Nothing counts the marks — this
+   one is the reader's to apply, and no gate implements it.

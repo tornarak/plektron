@@ -24,14 +24,14 @@ def register(cli):
                "that must reach the English verbatim. The page's last unit before "
                "and first after are its neighbours' (`context`), for the sense of "
                "a block the page seam cuts")
-    refs_arg(p, all_="every page with generated or collated TEI")
+    refs_arg(p, all_="every page in tei/")
 
     p = action(g, "pending", run_pending,
                help="the pages with units not yet translated or translated from "
                "text since changed, as runs of consecutive pages — what a batch of "
                "translators is dispatched over. Measurement: always exit 0, and "
                "writes nothing")
-    refs_arg(p, all_="every page with generated or collated TEI")
+    refs_arg(p, all_="every page in tei/")
 
     p = action(g, "check", run_check,
                help="the gate on edition/translations/. Exit 1 on any error: a "
@@ -41,7 +41,7 @@ def register(cli):
                "the English does not mark. Units translated from text since "
                "changed (`stale`) and units still to do (`missing`) are counted, "
                "never failed")
-    refs_arg(p, all_="every page with generated or collated TEI")
+    refs_arg(p, all_="every page in tei/")
     opt(p, "--breaks-only", "breaks_only", metavar="REV", default=None,
         help="the gate on a pass that only paragraphs: every unit's English must "
         "have the same words as at commit REV, whitespace aside, and no unit may "

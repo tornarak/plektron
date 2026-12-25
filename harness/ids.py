@@ -195,10 +195,9 @@ def text_of(el) -> str:
     for note in list(copy.iter(f"{{{TEI_NS}}}note")):
         parent = note.getparent()
         # `iter` yields the root as well, and the root has no parent. Reached
-        # whenever the element *is* a note, which is what a generated page's body
-        # ends with — the unanchored `<note place="bottom">` the collator has yet
-        # to move. `seam.tail` reads exactly that element off a predecessor still
-        # being collated, so this crashed a live sibling in a dispatched batch
+        # whenever the element *is* a note, which a generated page's body can end
+        # with — an unanchored `<note place="bottom">`. `seam.tail` reads exactly
+        # that element off a predecessor, so this crashed a live sibling
         # (`1-032`, reading half-written `1-031`). Nothing to strip from a note
         # but itself; its own text is its text.
         if parent is None:
@@ -244,7 +243,7 @@ def list_scope(el, ref: str, root: Path = Path("."),
     frame is stated once by the prose introducing the list, and `Qeˊñu` glossed
     "white mixed with brown" means nothing without it. So the frame is written once
     as a supplied `<head>` and resolved here, rather than duplicated into every
-    gloss. See the collation skill, "Glosses, and linking them to their terms".
+    gloss.
 
     Two resolutions, in order:
 
@@ -344,8 +343,8 @@ def page_glossary(root_el, ref: str, root: Path = Path("."),
     here would be the inference this project refuses (which gloss is whose) — and worse,
     silently, in a report someone would read as the corpus's dictionary.
 
-    So unlinked terms are counted rather than guessed at. A page collated before
-    the scheme, or an item whose pairing a human has not written yet, shows up as
+    So unlinked terms are counted rather than guessed at. An item whose pairing
+    nothing has written yet shows up as
     a number instead of vanishing: the gap in the dictionary is visible in the
     dictionary, which is the only place anyone would look for it.
     """
@@ -389,7 +388,7 @@ def page_glossary(root_el, ref: str, root: Path = Path("."),
 
 
 def glossary(root: Path = Path("."), tick: Callable | None = None) -> dict:
-    """Every resolved term↔gloss pair in the committed TEI, corpus-wide."""
+    """Every resolved term↔gloss pair in `tei/`, corpus-wide."""
     from .layout import ref_of as _n
 
     # One cache across the whole sweep, so a run-on list resolving its scope back

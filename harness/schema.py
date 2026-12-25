@@ -4,8 +4,8 @@
 that a `<figure>` names a number the page prints, that no whitespace precedes a
 `<note>`. Every one of those is a statement about this edition, and a file can
 satisfy all of them while using an attribute TEI has never defined. Nothing saw
-that until now — docs/open-questions.md listed nine attribute usages nobody checked, and the
-whole surface was held in place by the collation skill's prose.
+that until now — docs/open-questions.md listed nine attribute usages nobody
+checked.
 
 **What it catches, concretely.** A hand-written `provenance="uncertain"` on
 `<foreign>` is rejected; so is `version="stock"` on `<application>`, because
@@ -28,9 +28,8 @@ reasoning that removed the verbatim firewall and the `misordered` column.
 `tei_all` (identically under `xmllint`, so it is the schema's size and not
 lxml), and then validates a page in ~0.3 ms. So it is cached per process and a
 corpus sweep pays it once: `tei validate --all` over 832 pages is ~17 s plus a
-quarter of a second. Per page it is 17 s against a collation that took minutes,
-which is why the CLI runs it by default and the library function does not — the
-test suite would otherwise pay it on every call.
+quarter of a second. The CLI runs it by default and the library function does
+not — the test suite would otherwise pay it on every call.
 
 **A page file is a complete TEI document and validates standalone.** docs/open-questions.md
 said the opposite for a long time ("a page file is a fragment and will not
@@ -40,10 +39,10 @@ minimal but structurally complete header. The header is wrapped in a minimal
 `<TEI>` in memory to be checked at all — never on disk, since inventing a
 container there would settle the assembly scheme by accident.
 
-**Run it after `harness tei expand`.** The `index=` handle the collation pass
-writes is not a TEI attribute — that is the property that makes an unexpanded
-page detectable — so a page still holding one fails here as well as in
-`validate`. Both name the same missing step.
+**An `index=` handle fails here.** The generator writes one on every Tier-1
+form no language ruling answers, and it is not a TEI attribute, so such a page
+fails the schema as well as `validate`'s `foreign-lang`. Both name the same
+open question.
 """
 from __future__ import annotations
 

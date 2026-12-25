@@ -22,10 +22,8 @@ flattening it into characters or by dropping it:
   the head's depth implies it.
 - **Italics in the body** (binomials, titles, foreign words) were never recorded.
   They are not in *The Chukchee*'s ground truth.
-- **Nothing writes `<hi>` into a page.** Collation could add `<hi
-  rend="smallcaps">` "where the emphasis is evidently deliberate", a model's
-  markup never ratified against the scan; it is retired, and a structure patch
-  may not hold `<hi>`.
+- **Nothing writes `<hi>` into a page**, and a structure patch may not hold one
+  (`rulings.PATCH_ELEMENTS`).
 
 The 1900 *Materials* set emphasis by **letterspacing** (разрядка), which no
 character can stand for. The reading pass keys it unspaced, with a `layout` note

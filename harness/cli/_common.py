@@ -661,7 +661,7 @@ RENAMED_VERBS = {
     "context": "tei context REF",
     "validate": "tei validate REF",
     "state": "tei state REF",
-    "ids": "tei ids REF  (or `tei pair REF`, which was --pair)",
+    "ids": "tei ids REF",
     "seam": "tei seam REF --continues|--fresh",
     "header": "tei header",
     "ledger": "tei ledger",

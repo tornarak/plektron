@@ -182,7 +182,7 @@ def test_a_pointer_into_an_uncollated_page_warns_rather_than_errors(tmp_path):
          '<pb n="2"/><list xml:id="list-1-101-1" prev="#list-1-100-1">'
          '<item>b</item></list>')
     rep = gate(tmp_path, "1-101")
-    assert any("not collated yet" in w for w in rep.warnings)
+    assert any("not been generated" in w for w in rep.warnings)
     assert not [e for e in rep.errors if "prev" in e]
 
 

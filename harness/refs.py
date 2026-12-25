@@ -5,7 +5,7 @@ That is the whole point of the module rather than a property it happens to have:
 `norm_ref` and `parse_ref` are the two most-imported names in the harness — 31
 and 20 non-test call sites — and they lived in `context.py`, which sat in **10 of
 the package's 19 mutual import cycles**. Every module that wanted to spell a ref
-had to reach into the module that assembles a whole collation prompt, and reach
+had to reach into the module that assembles a page's whole context, and reach
 for it through a function body to avoid closing a loop. That is where the 392
 function-local imports came from.
 
@@ -45,7 +45,7 @@ FILE_REF_RE = re.compile(r"(?:^|-)(\d+-\d+)$")
 #   QuireMarksZone    a chapter opening. No running title at all, the number set
 #                     at the **foot** of the page and **in brackets** — `1-151`
 #                     reads `[115]` at vpos 3231 of a 3897 px page, and its
-#                     collated TEI gives `<pb n="115"/>`.
+#                     TEI gives `<pb n="115"/>`.
 #   NumberingZone     the old full-SegmOnto vocabulary `gt/ocr/` descends from,
 #                     which split the folio out of the head as its own zone. The
 #                     current scheme cannot express that split — a fixed-width
@@ -55,14 +55,15 @@ FILE_REF_RE = re.compile(r"(?:^|-)(\d+-\d+)$")
 #                     appears at the head on `1-048` and at the foot on `1-151`.
 #
 # Reading all three matters because the two stores speak different vocabularies for
-# the same ink, and `gt/ocr/` — which speaks the old one — is where the collation
-# frontier is.
+# the same ink, and `gt/ocr/` — which speaks the old one — is what `tei generate`
+# reads.
 FOLIO_ZONES = ("RunningTitleZone", "QuireMarksZone", "NumberingZone")
 
 # Zones whose text the printer set rather than the author: the head line, the
 # signature line at the foot of a gathering, and the folio in whichever of them it
-# lands. `build_context` keeps them out of the collation draft; see the comment at
-# the exclusion for why there and not at the point the page is recognized.
+# lands. `tei generate` keeps them out of the body and `build_context` out of
+# `detector_flags`; see the comment at that exclusion for why there and not at the
+# point the page is recognized.
 APPARATUS_ZONES = frozenset(FOLIO_ZONES)
 
 # Zones whose lines this edition deliberately does not transcribe (the 1900
@@ -145,8 +146,8 @@ def parse_context(spec: str) -> tuple[int, int]:
 # organised against.
 #
 # The brackets are captured rather than tolerated. `1-151` prints `[115]` at the
-# foot of a chapter opening and its collated TEI reads `<pb n="115"/>`, so the
-# editor read through them — but whether a bracketed folio is the printer's or
+# foot of a chapter opening and its TEI reads `<pb n="115"/>`, so the number is
+# read through them — but whether a bracketed folio is the printer's or
 # supplied is a judgement about the book, and `bracketed` carries it forward
 # instead of discarding it at the point the number is parsed.
 _FOLIO_RE = re.compile(r"^(\[)?(\d{1,4}|[ivxlcdm]{1,7}|[IVXLCDM]{1,7})(?(1)\])$")
@@ -185,14 +186,12 @@ def _window_folio(expected: int | None, running: dict | None) -> tuple[int | Non
     """Which folio centres `toc_window`, and which witness supplied it.
 
     **The cold start this exists for.** `expected_folio` is a prediction from the
-    preceding *collated* page, so it is null at the front of any run; `toc_window`
-    filters ToC entries by distance from it, so with a null folio the distance test
-    never fires and the window falls back to `believed_open` — itself a fold over
-    collated pages, and likewise empty when nothing precedes. The window therefore
-    came back empty, no heading could match an entry that was not in it, and the
-    collation rules turn every unmatched heading into an unresolved comment. Serially
-    that was the first page of a run; under a dispatched batch it is all of them.
-    `1-075` is the case: two headings, both chapter openings, both invisible.
+    preceding page in `tei/`, so it is null on a page whose predecessor has none;
+    `toc_window` filters ToC entries by distance from it, so with a null folio the
+    distance test never fires and the window falls back to `believed_open` —
+    itself a fold over preceding pages, and likewise empty when nothing precedes.
+    An empty window matches no heading. `1-075` is the case: two headings, both
+    chapter openings, both invisible.
 
     The page's own running title is the better witness anyway. CLAUDE.md's rule is
     that the page says what page it is and nothing infers it — a running title is the
@@ -220,8 +219,8 @@ def _window_folio(expected: int | None, running: dict | None) -> tuple[int | Non
 
 
 def _draft_text(lines: list[str]) -> str:
-    # Paragraph reconstruction is the model's job (indent/blank-line reading of
-    # the image); the draft is line-per-line, NFD like everything else.
+    # Line-per-line, NFD like everything else. Paragraphs are the keyed zones'
+    # (`tei generate`), never this text's.
     return unicodedata.normalize("NFD", "\n".join(lines))
 
 

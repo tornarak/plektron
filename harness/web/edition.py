@@ -318,8 +318,8 @@ def _outline(request: Request) -> list[dict]:
                 if ui.norm_ref(r) not in exempt]
         return _collated(text) if run.get("kind") == chapters.KIND and text else ""
 
-    # **A division the listing dropped is still in the Contents.** Without
-    # `--drafts` a chapter with no collated page has no leaf to stand for it and
+    # **A division the listing dropped is still in the Contents.** A chapter
+    # with no generated page has no leaf to stand for it and
     # `in_reading_order` leaves it out, rightly — prev/next should not walk a
     # reader into twenty leaves of nothing. The outline is a different question:
     # the book has that chapter, and its row says how much of it is here, which
@@ -762,10 +762,9 @@ def figref_rows(doc: dict, root, base: str = ui.BASE) -> list[dict]:
     **Another author's plate is not a link at all.** Bogoras cites Nelson,
     Schrenck, Murdoch and Sauer by plate number in his footnotes, in the same
     words he uses for his own, and `Sauer, Plate XIV` collides with this book's
-    Plate XIV outright. `tei generate` refuses to *mark* one, so a generated page
-    reaches here carrying none; the guard stays because a mark a collator wrote
-    by hand is not bound by what the generator would have done, and pointing it
-    at this book's leaf is the failure it exists to prevent either way.
+    Plate XIV outright. `tei generate` refuses to *mark* one, so a page reaches
+    here carrying none; the guard keeps that from resting on the generator alone,
+    since pointing one at this book's leaf is the failure it exists to prevent.
     """
     handles = doc.get("figrefs") or []
     if not handles:
@@ -1070,7 +1069,7 @@ def _decorate(entry: dict, kind: str, root: Path, index: dict,
         # Level 0 is skipped because it is skipped everywhere: front matter never
         # produces a milestone, so there would be no such anchor to land on, and a
         # link that cannot resolve is worse than a link to the top of the page.
-        # A page that has one but is not collated yet degrades the same way — to
+        # A heading whose page is not generated yet degrades the same way — to
         # the head of the page, which is where the folio link went anyway.
         if e["folio_url"] and e.get("id") and (e.get("level") or 0) in MILESTONE_UNITS:
             e["folio_url"] += f"#{stores.fragments(root).get(e['id']) or e['id']}"
@@ -2810,14 +2809,13 @@ def annotation_card(request: Request, cls: str, slug: str):
 
 @router.get("/lexicon")
 def lexicon_index(request: Request):
-    """Every attested Tier-1 form, grouped by the language a collator assigned.
+    """Every attested Tier-1 form, grouped by the language its pages set.
 
-    **Grouped by language, and mostly *unassigned*, which is the honest
-    picture.** A form's language is a judgement made during collation, and
-    collation has reached one page — so 18 forms carry a code and the rest of
-    the corpus sits in the last branch. Showing it that way makes the index
-    double as the collation worklist, where a tree over only the assigned forms
-    would show an encouraging empty list.
+    **Grouped by language, unassigned included.** A form's language is a row in
+    `rulings/languages/`, which `tei generate` joins into every page; a form no
+    row rules sits in the last branch. Showing it that way makes the index
+    double as the language worklist, where a tree over only the assigned forms
+    would hide its size.
 
     Every one of the Tier-1 codes appears whether or not it holds anything, for
     the reason the class tree shows its empty classes: a vocabulary that lists
@@ -2827,7 +2825,7 @@ def lexicon_index(request: Request):
     forms = _forms(root)
     groups = [{"lang": lang,
                # The empty branch is labelled rather than left blank: it is the
-               # collation worklist and by far the largest, and a heading with
+               # language worklist and by far the largest, and a heading with
                # no text would read as a rendering fault.
                "name": langs.TIER1_NAMES.get(lang) or "unassigned",
                "rows": [r for r in forms if r["lang"] == lang]}
@@ -2850,9 +2848,10 @@ def _forms(root: Path) -> list[dict]:
 
     Assembled from three stores and owned by none of them — the forms and their
     counts from adjudicated ground truth, the language and attesting pages from
-    committed TEI where a collator has judged one, the note from `edition/lexicon/`
-    where an editor has written one. A form with no entry is not missing from
-    this list; it is a form nobody has written about, which is most of them.
+    `tei/` where a `rulings/languages/` row rules one, the note from
+    `edition/lexicon/` where an editor has written one. A form with no entry is
+    not missing from this list; it is a form nobody has written about, which is
+    most of them.
     """
     attested = stores.attestations(root)
     store = stores.lexicon_store(root)
@@ -2868,9 +2867,9 @@ def _forms(root: Path) -> list[dict]:
             "form": form,
             "key": f["key"] or "",
             "count": f["count"],
-            # Blank rather than a guess where collation has not reached the
-            # form, and the *first* of several rather than a silent pick
-            # where it has read one string as two languages — the row says
+            # Blank rather than a guess where no row rules the form, and the
+            # *first* of several rather than a silent pick
+            # where the pages set one string as two languages — the row says
             # `langs` too, so the grouping never hides the disagreement.
             "lang": langs[0] if len(langs) == 1 else "",
             "langs": langs,
@@ -2988,14 +2987,10 @@ def lexicon_card(request: Request, name: str):
     # pages. There is nothing to be wrong about, and the numbers move only when a
     # page they were read off is corrected.
     #
-    # **Out of `gt/ocr/`, and `tei/` only in addition.** This card does not wait
-    # on collation and neither may its marks: `attestations` sweeps committed TEI,
-    # which is 0 pages today and would have put "nothing places this form" on
-    # every card in the lexicon — the store's state reported as the Contents'
-    # failure. The keyed corpus is the witness that exists: 1562 forms, each
-    # carrying the refs a human keyed it on. The union rather than a choice,
-    # because both answer the same question and a collated page that `gt/ocr/`
-    # has not reached is a page the form is on all the same.
+    # **Out of `gt/ocr/`, and `tei/` only in addition.** `tei/` is generated from
+    # `gt/ocr/`, so the keyed corpus is the witness, each form carrying the refs
+    # a human keyed it on. The union rather than a choice, because both answer
+    # the same question.
     #
     # **A count of pages, not of occurrences.** `f["count"]` is per corpus and
     # `refs` is the set of leaves, so a folio contributes 1 and a division's

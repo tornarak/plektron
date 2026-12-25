@@ -16,7 +16,7 @@ they are two record shapes — `{type, index, token}` and
 `{type, paragraph, detail}`. Interleaved they would be a ragged table, which
 the tabular encoder cannot collapse; see emit.py.
 
-`index` is the ALTO line identity, not a position in the draft — see
+`index` is the ALTO line identity, not a position in a list of lines — see
 `detect_all` for why the position it replaced was worse than no number.
 
 The floor is a floor, but it is not an excuse for noise above it. A detector
@@ -116,8 +116,7 @@ from .russian import lemma
 # carry the nuance; the code should stay dumb.
 #
 # `edition/authorities.json` \u2014 73 bibliography entries, most printed twice, once in
-# pre-1918 Russian \u2014 is what exposed this: 72 errors, no readings. Collation will hit
-# it far harder once Russian body text starts arriving.
+# pre-1918 Russian \u2014 is what exposed this: 72 errors, no readings.
 # The bases on which a mark is ordinary European or Russian orthography rather than
 # notation an editor read off a letterform. `proposal_check._notation_codepoints`
 # reads it to decide what a `resolved` field must account for: that field is an
@@ -209,7 +208,7 @@ def apostrophe_licensing(text: str) -> list[dict]:
 # prose reproduces them, so a flag here fires on correct text: the noise this
 # module's docstring warns about. The rule that survives is narrow, that inside a
 # Tier-1 span U+2019 traps U+0027, and it can only be enforced where the language is
-# known. The draft plaintext carries no markup, so it lives in
+# known. Plain text carries no markup, so it lives in
 # validate.LOOKALIKE_GREPS against the TEI instead.
 # Word-*medial*: an ASCII capital A/E/I/L inside a token, where a small-cap
 # ᴀ/ᴇ/ɪ/ʟ was meant (keying spec §5.4). The first character of a token is
@@ -368,7 +367,7 @@ def opens_sentence(text: str, at: int) -> bool:
     """Is the token at offset `at` the first word of its sentence?
 
     **A line break is not a sentence break**, which is why this walks the joined
-    draft rather than testing an offset against a line. The ALTO holds one
+    text rather than testing an offset against a line. The ALTO holds one
     printed line per record and a sentence runs across as many as the compositor
     needed; asking "is this the first token of its line" would call every line's
     opening word a sentence head, which is most of the page.
@@ -397,8 +396,8 @@ def opens_sentence(text: str, at: int) -> bool:
 # dash used as punctuation and a numeric range are not joined.
 #
 # A word-*internal* hyphen is never touched. It is load-bearing in Americanist
-# notation, and the collation licence to join a broken word is restricted to
-# European languages -- the hyphenated compounds of `3-004`/`3-005` and
+# notation, and a broken word is joined by rule only where it bears no inventory
+# glyph (`resolve_break_hyphens`) -- the hyphenated compounds of `3-004`/`3-005` and
 # `2-045`'s quoted spirit-compound are correct as they stand.
 #
 # The combining run between the letter and the hyphen is not decoration. The
@@ -853,7 +852,7 @@ def entity_forms(root: Path = Path("."), store: dict | None = None) -> set[str]:
     contributing only the joined string would leave both of them missing.
 
     **Status is not consulted.** `auto_forms` demands `ratified` because a
-    machine link into committed TEI is at stake; this writes nothing and only
+    machine link into a page is at stake; this writes nothing and only
     removes a triage flag from a report, so the higher bar would be the reason
     cargo-culted without the stake. What makes it safe is the other half —
     re-derived from the store on every load, so deleting an entry starts the
@@ -1329,14 +1328,10 @@ def detect_all(lines: list[str], root: Path = Path("."),
     would be a ragged table, which the tabular encoder cannot collapse (see
     emit.py); separated, both collapse to a header and rows.
 
-    **A flag carries `index` — the line's ALTO identity — and no longer a `line`
-    position.** It used to carry the 1-based position in `catmus_draft`, which
-    was the only handle the collation pass had and which joined to nothing: the
-    draft drops apparatus zones and figdesc lines, so on `1-151` its 37 entries
-    sit against `ocr_lines`' 39, and draft position 6 is ALTO index 4. A pass
-    told "line 6" and reaching for `harness ocr zoom --only 6` got a different
-    line of the same page, silently. The skill's answer was a rule telling humans
-    never to make that join, on the one number the model was given.
+    **A flag carries `index` — the line's ALTO identity — and never a position.**
+    The text this fires over drops apparatus zones and figdesc lines, so on
+    `1-151` a position 6 is ALTO index 4: told "line 6", `harness ocr zoom --only
+    6` reaches a different line of the same page, silently.
 
     `index` is what `ocr_lines`, `proposal.json`, `decision.json` and `ocr zoom
     --only` all key on, so a flag is now citable in `@facs` and resolvable
@@ -1377,7 +1372,7 @@ def detect_all(lines: list[str], root: Path = Path("."),
             # look were being asked about characters that are not in the word,
             # and the string did not compare equal to the *same form* in
             # `tier1_terms`, which strips. That inequality is what kept the page
-            # context handing a collation pass the same evidence twice.
+            # context handing a reader the same evidence twice.
             #
             # U+0027 survives this deliberately (see `EDGE_PUNCT`): inside a
             # form it is the mistyped-stress error the apostrophe check looks
@@ -1538,12 +1533,9 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
         ocr = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
         if not ocr.exists():
             continue
-        # `page_lines` rather than `context._lines_from_alto`, and the join here
-        # rather than inside that reader. Both are deliberate: it produces
-        # `catmus_draft`, the text handed to the collation pass, which must keep
-        # reproducing the page line for line — the model reads the raster beside
-        # it — and it drops the geometry the column guard needs. Same reading
-        # order either way, `_lines_from_alto` being a projection of this call.
+        # `page_lines` rather than `context._lines_from_alto`, which drops the
+        # geometry the column guard needs. Same reading order either way,
+        # `_lines_from_alto` being a projection of this call.
         lines = [t for t in join_broken_words(page_lines(ocr, root, ref=ref))
                  if t.strip()]
         draft = _draft_text(lines)
@@ -1762,7 +1754,7 @@ def native_corpus(root: Path = Path("."),
     """(ref, token) for every `inventory_glyph`-flagged token in restored ground truth.
 
     Ground truth only, never OCR draft — draft CATMuS output reads 0% of the
-    inventory (the collation skill, "What CATMuS can and cannot read"), so it is not a
+    inventory (`docs/pipeline.md`), so it is not a
     witness to native spelling at all, only to line geometry and English.
     `inventory_glyph` is the exact test `detect_all` already applies, reused
     rather than re-derived so the two stay in lockstep. A floor, not a census,

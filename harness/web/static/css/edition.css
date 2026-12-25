@@ -340,11 +340,11 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
 #primary p { hyphens: auto; margin:0 0 .35rem; text-align: justify; text-indent:1.4rem }
 /* The paragraph that opens the leaf is the only one whose indent is not the
    default, and the class on it is what the page's own witnesses said — `@part`
-   from an adjudicated seam, else the collator's `opens:`, else the keyed zone
+   from an adjudicated seam, else the measured `opens:`, else the keyed zone
    label (`tei_html.page_opens`). Flush where the paragraph carries over, and
-   flush where nothing witnessed it: 305 of the 399 drafts say `zone-opens:
-   continued`, so an unwitnessed indent would claim a break the print mostly does
-   not have. (That measure is the first main zone's label, which
+   flush where nothing witnessed it: most pages say `zone-opens: continued`, so
+   an unwitnessed indent would claim a break the print mostly does not have.
+   (That measure is the first main zone's label, which
    `docs/open-questions.md` holds apart from the stricter one it quotes a rate
    for.) This was `p:first-of-type`, which asserted flush of *every* page — the
    92 that do open a paragraph were set as continuations of the page before. */
@@ -711,14 +711,12 @@ html.reader .unsettled { border-bottom-style:solid }
    unfinished to anyone reading it. The fill and the badge are what it drops. */
 html.reader .proposed { background:none }
 html.reader .proposed-band::before { display:none }
-/* --- a page not yet collated ---
+/* --- a notice about a whole page or listing ---
    `--sel`, the red line, and deliberately not `--mark`: an inventory flag and an
-   unsettled span are marks *within* a collated page, and this says the whole page
-   has not had that review. It has to not read as one more of those.
-   Reader view keeps it, unlike `.flag` and `.unsettled` above. Those hide because
-   reader view is for reading a settled page without the apparatus; this one is
-   the statement that the page is not settled at all, and a reader who has hidden
-   the apparatus needs it more, not less. */
+   unsettled span are marks *within* a page, and this speaks for the whole of it.
+   It has to not read as one more of those. Reader view keeps it, unlike `.flag`
+   and `.unsettled` above: a reader who has hidden the apparatus still needs to
+   know what the page is. */
 .draft-tag { font-family:var(--ui); font-size:.85rem; color:var(--sel);
   white-space:nowrap }
 .draft-note { font-family:var(--ui); font-size:.9rem; color:var(--dim);
@@ -904,7 +902,7 @@ a.maplink:hover { color:var(--accent); border-bottom-color:var(--accent) }
   margin-left:.45rem }
 .pill.proposed { color:var(--mark); font-weight:700 }
 .pill.imputed { font-style:italic }
-/* One form read as two languages on two collated pages. `--mark` is the
+/* One form read as two languages on two pages. `--mark` is the
    apparatus colour and this is apparatus: it says the corpus disagrees with
    itself, which is a finding and not a defect in the card. */
 .pill.unsettled { color:var(--mark); font-weight:700 }
@@ -1007,7 +1005,7 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
                 appearance:none;-webkit-appearance:none}
 /* The scan/reader controls above the card stack. */
 #bar2{display:flex;gap:.4rem;margin-bottom:.6rem}
-/* Previous/next among *collated* pages — what the reader can actually reach.
+/* Previous/next among the pages in `tei/` — what the reader can actually reach.
    Rendered at both ends of the text; the second copy is the last thing in
    `#primary`, and wants its rule above rather than below. */
 .neighbours{display:flex;justify-content:space-between;
@@ -1183,7 +1181,7 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
 .run .leaf-scan { margin-left:.25em; font-size:.9em }
 .run .leaf-at .run-tag { margin-left:.2em; font-size:.95em; color:var(--sel); display: block; }
 /* **A selection runs straight through the marks**, so a passage copied across a
-   page turn comes out as the sentence, with no `[338] uncollated` inside it. They
+   page turn comes out as the sentence, with no `[338] ed` inside it. They
    stay links. The same for an inventory flag, which is apparatus and not text. */
 .leaf-at, .flag { user-select:none; -webkit-user-select:none }
 /* For the instant `edition.js` reads a selection, so a mark leaves no line break. */
@@ -1201,7 +1199,7 @@ html.copying .leaf-at { display:none }
   width:3.6rem; text-align:left; text-indent:0; font-style:normal;
   font-weight:normal; letter-spacing:0; font-variant:normal }
 /* On a phone that reserve was a fifth of the screen and more, for a mark a few
-   characters wide. The mark is `[732]` over `uncollated` at most, and that is all
+   characters wide. The mark is `[732]` over `ed` at most, and that is all
    the margin needs to hold. */
 @media (max-width:600px) {
   #primary:has(.run-chapter) { padding-right:2.9rem }

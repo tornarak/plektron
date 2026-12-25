@@ -1,4 +1,4 @@
-"""Committed TEI, rendered as the reader's page.
+"""The edition's TEI, rendered as the reader's page.
 
 **The first thing in this project that is for a reader rather than an editor**,
 and the shape follows from that: a main column of text, and beside it a stack of
@@ -17,9 +17,9 @@ scaled and offset inside a clipping box, in percentages — `crop_style` below.
 The browser fetches one image per page however many crops the stack holds, and
 nothing on disk has to be kept in step with the ALTO.
 
-What this module does *not* do is decide anything. Every judgement it renders was
-made by a collator and is in the file; where the file says a thing is unresolved,
-this says so too rather than presenting a tidy page.
+What this module does *not* do is decide anything. Every judgement it renders is
+a store's, joined into the file by `tei generate`; where the file says a thing is
+unresolved, this says so too rather than presenting a tidy page.
 """
 
 from __future__ import annotations
@@ -283,12 +283,12 @@ def _set_in_title_case(label) -> bool:
 def _is_tier1(el) -> bool:
     """Does this span hold a form the lexicon keys?
 
-    **Two ways to be one, and the second is why a draft page links.** A judged
-    span says so: `xml:lang` in `TIER1`. An *unjudged* one is the generator's
-    handle — a lang-less element carrying `@index`, which `tier1_terms` put
-    there off adjudicated ground truth. The glyphs in it are as settled as the
-    collated page's; the only thing missing is the language, and the lexicon
-    does not key on language.
+    **Two ways to be one, and the second is why an unruled form links.** A
+    judged span says so: `xml:lang` in `TIER1`. An *unjudged* one is the
+    generator's handle — a lang-less element carrying `@index`, which
+    `tier1_terms` put there off adjudicated ground truth. The glyphs in it are
+    as settled as a ruled span's; the only thing missing is the language, and
+    the lexicon does not key on language.
 
     So the discriminator is `@index` and not "has no language". `<foreign
     xml:lang="de">Döring</foreign>` is a foreign span this edition does not key,
@@ -345,8 +345,9 @@ def page_opens(body) -> str:
 
     Where they disagree the adjudicated one wins, and `tei seam` is what reports
     the disagreement; deciding it is not a renderer's business. Where none of them
-    speaks, `unwitnessed` — which the stylesheet sets flush, because 305 of the 399
-    drafts say `continued` and an indent claims a break the print may not have.
+    speaks, `unwitnessed` — which the stylesheet sets flush, because 305 of the
+    399 generated pages said `continued` and an indent claims a break the print
+    may not have.
     """
     if (el := first_flow(body)) is not None:
         # A quotation's seam is on its first `<p>` (`seam.part_bearer`).
@@ -419,11 +420,9 @@ def _refs_in(d: Path, root: Path) -> list[str]:
 def collated(root: Path = Path(".")) -> list[str]:
     """Every page of the edition, in scan order: what is in `tei/`.
 
-    The name outlived its meaning — nothing is collated now (`docs/decisions.md`,
+    The name outlived its meaning — nothing is collated (`docs/decisions.md`,
     "The TEI is a join, and collation is not a pass"), and every page in `tei/` is
-    the generator's join of the stores. It was "signed pages only" while a second,
-    generated store stood beside `tei/`; with one store, it and `readable` are
-    the same set.
+    the generator's join of the stores. It and `readable` are the same set.
     """
     return _sorted_refs(_refs_in(root / "tei", root))
 
@@ -432,10 +431,8 @@ def page_source(ref: str, root: Path = Path(".")) -> tuple[Path | None, str]:
     """Which file renders this page, and what it is: `(path, "edition")`, or
     `(None, "absent")` where no page has been generated.
 
-    **The rank travels with the answer**, and there are two now, not three: a
-    signed page and a generated draft were different things while collation
-    existed, and a view had to say which it showed. Every page is the join of the
-    stores, and what is unsettled inside it is marked span by span, on `@resp`.
+    **The rank travels with the answer.** Every page is the join of the stores,
+    and what is unsettled inside it is marked span by span, on `@resp`.
     """
     page = page_path(ref, root)
     if page.exists():
@@ -453,7 +450,7 @@ def exempt(root: Path = Path(".")) -> list[str]:
     """Pages a human ruled not a text page, in scan order.
 
     These reach the reader as themselves rather than as prose. `dispatch.py`
-    refuses them for both the ground-truth and the collation tracks — the ruling
+    refuses them for every reading track — the ruling
     is a statement, not an absence — so no amount of transcription will ever
     produce a `tei/` page for one, and leaving them out of the edition would drop
     every plate, foldout and piece of front matter out of the book silently.
@@ -745,11 +742,11 @@ class Renderer:
 
         **The cross-references are not found here any more.** They are marked in
         the page by `tei generate` and rendered by `el_ref`, which is what makes
-        one auditable: found here they existed only in served HTML, where the
-        collator reviewing the page never met one and `tei validate` had nothing
-        to say about it. `self.seen` is still kept, because the authority guard
-        downstream reads the prose in front of a reference and the name is often
-        in an element of its own — `<bibl>Sauer</bibl>, Plate XIV`.
+        one auditable: found here they would exist only in served HTML, where
+        `tei validate` has nothing to say about them. `self.seen` is still kept,
+        because the authority guard downstream reads the prose in front of a
+        reference and the name is often in an element of its own —
+        `<bibl>Sauer</bibl>, Plate XIV`.
         """
         self.seen += s
         return escape(s)
@@ -768,14 +765,14 @@ class Renderer:
         **`before` rides along, and that is what keeps this store-free.** Some of
         these plates are other people's — `Sauer, Plate XIV` is Sauer's, and this
         book has a Plate XIV too. `tei generate` already refuses to *mark* one,
-        so a marked page carries none; a page a collator marked by hand is not
-        bound by that, and the route makes the same call with the store in hand.
+        so a marked page carries none, and the route makes the same call with the
+        store in hand.
 
         A reference inside an entity link renders flat: an anchor inside an
         anchor is not markup HTML has, and `_referring`'s note applies unchanged.
         So does one whose attributes do not spell a reference — `validate` errors
-        on that, so it reaches no collated page, and a draft showing it as text
-        is the honest rendering of a mark nothing can read.
+        on that, and a page showing it as text is the honest rendering of a mark
+        nothing can read.
         """
         # Taken before the body is rendered: `inline` feeds the numeral itself
         # into `seen`, and the guard reads what stands *in front of* a reference.
@@ -833,15 +830,15 @@ class Renderer:
     def comment(self, node) -> str:
         """An editorial comment, as a flag that opens rather than as invisible text.
 
-        A collator's unanswered question is *in* the file and is the honest state
-        of the page; hiding it in the rendering would make an unfinished page
-        look finished, which is the one thing this edition is organised against.
-        Reader view hides them; the audit view does not.
+        The generator's unanswered question is *in* the file, until a ruling
+        answers it, and is the honest state of the page; hiding it in the
+        rendering would make an unfinished page look finished, which is the one
+        thing this edition is organised against. Reader view hides them; the
+        audit view does not.
 
         **A static site does not get them at all.** They are questions to whoever
         works on the page, in that work's vocabulary, and hiding one with a
-        stylesheet would still publish it. What a site's reader is owed is that the
-        page says it is a draft, and it does.
+        stylesheet would still publish it.
         """
         text = " ".join((node.text or "").split())
         if not text or not self.flags:
@@ -880,9 +877,9 @@ class Renderer:
 
         **`data-key` is the bare form**, because that is the lexicon's identity:
         an entry carries no language, since a form only becomes `ckt` when a
-        collator judges it. The language rides as `lang=` where one is known and
-        changes nothing about which card opens — so the same word reached from a
-        collated page and from a generated draft is one card.
+        ruling says so. The language rides as `lang=` where one is known and
+        changes nothing about which card opens — so the same word reached ruled
+        and unruled is one card.
 
         **The `href` is `addresses.lexicon(form)`**, a function of the form alone,
         which is what lets it be written into a render cached on this page's bytes.
@@ -902,7 +899,7 @@ class Renderer:
                  or self.glosses.get(unicodedata.normalize("NFD", strip_tags(body)))):
             why = f"{why} — {g}"
         if self.known is not None and key not in self.known:
-            # **No link to a card that does not exist.** A draft page can wrap a
+            # **No link to a card that does not exist.** A page can wrap a
             # token the lexicon holds no card for — the generator's detector
             # fired on `Kjelmann’у`, a Swedish name with a Russian ending
             # (`1-273`) — and the link would open nothing.
@@ -944,14 +941,14 @@ class Renderer:
         cls, why = _rank_marks(el)
         if lang:
             cls, why = (" rank" if cls else ""), _lang_title(lang)
-        # An empty handle is a generated page's unanswered question. It should
-        # not reach `tei/` at all — the gate refuses a lang-less <foreign> — so
-        # if one is here, say so rather than rendering nothing.
+        # An empty handle. The generator writes its glyphs into every one
+        # (`generate._tier1_spans`), so if one is here, say so rather than
+        # rendering nothing.
         body = self.inline(el)
         if not body.strip():
             return (
                 '<span class="flag question" title="an unfilled handle — '
-                'this page was committed with a question open">◌</span>'
+                'the generator wrote no form into it">◌</span>'
             )
         return self._tier1(el, body, cls, why)
 
@@ -1970,7 +1967,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
            known: set[str] | None = None,
            counterparts=None, entity_store=None,
            glosses: dict[str, str] | None = None) -> dict:
-    """One committed page → `{html, notes, refs, figures, folio, ok}`.
+    """One page of `tei/` → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
     a static site asks for.

@@ -1,9 +1,8 @@
 # Apparatus stores: figures, List of Illustrations, Authorities, Informants
 
 Moved out of `CLAUDE.md` whole; headings kept verbatim so citations resolve.
-The pass-facing rules (figure anchoring, `tier1_terms`, `#gt`) are the
-collation skill's; this file is the stores themselves and what building
-them settled.
+How the generator places a figure is `docs/pipeline.md`'s, stage 3; this file
+is the stores themselves and what building them settled.
 
 # Figure track
 
@@ -635,7 +634,7 @@ the **head** of that paragraph rather than splitting it, since splitting would
 undo what `MainZone-Continued` records.
 
 **The head and not the foot, which is a change.** Both ends are a boundary and
-neither is the anchor, so the only question is which makes the better draft, and
+neither is the anchor, so the only question is which makes the better page, and
 the top wins twice: a picture the text wraps around begins level with the
 paragraph's first lines, so the head is the nearer edge to where the page has
 it, and a reader meets the figure before the prose discussing it rather than
@@ -661,12 +660,6 @@ model is not an inconsistency but the same rule twice. Handing a model coordinat
 invites it to place a figure by eye instead of finding the sentence — the failure
 the two earlier payload shapes above both produced. A rule cannot be persuaded by
 what it sees, so it may use what a model may not.
-
-Only 3 of the 20 OCR'd pilot pages also have figure ALTOs —
-`1-151`, `2-030`, `3-006` — so the figure path is thinly exercised, and thinner
-than that for captions: `3-006` is one of the two zone-with-no-caption pages, and
-`2-030` is fig. 213's 27-line Chukchee gloss list, i.e. the least typical caption
-in the volume. `1-151` is the only ordinary case in the pilot set.
 
 ## List of Illustrations
 
@@ -719,7 +712,7 @@ validator has been enforcing it.
 (printed folios 3–9, ToC `front.authorities-quoted`): **73 works**, one record each,
 keyed with a BibTeX-style moniker (`bogoras1900`, `krause1882`, `nordquist1882a`). The
 third apparatus store alongside `loi.json` and `toc.json`, and apparatus for the same
-reason — reachable without parsing TEI, and the annotation pass is its consumer.
+reason — reachable without parsing TEI. `find authority` and `entity sigla` read it.
 
 **73 is the printed count, not the record count.** The store holds **95**, the
 extras being the twenty-two `source.unprinted` records the provision below
@@ -735,16 +728,13 @@ titles, then the printed blocks, reports which of those caught each hit, and
 manufactured, and no hit at all is a legitimate outcome on an open list. It
 resolves nothing; a human reads the candidates.
 
-**Collation is now a second consumer, and it writes nothing back.** The pass wraps a
-citation in `<bibl>` and marks the author inside it, so the *extent* of a reference —
-the part no string match recovers, since the book cites by bare surname — is recorded
-per page. Which work it names is not: `find authority` is read while collating to
-settle the reading, and its answer never reaches the file, `harness tei validate`
-refusing `@corresp`, `@ref`, `@key` and `@sameAs` on `<bibl>` to make that mechanical.
-The annotation pass remains the only thing that keys a citation, because it resolves
-with the whole corpus in view rather than one page at a time — and because this list
-is open, so a per-page pass keying what it could would leave the store part-resolved
-by accident of which pages ran first.
+**The generator is the second consumer, and it writes nothing back.** `entity sigla`
+carries the printed sigla onto the `source:` entries as aliases, so a siglum links by
+the ordinary alias rule; a bare surname with a page locator after it is resolved by
+`citations.py` among the entries already claiming the name. Both link at `#mz`
+through an entity `@ref`. Nothing draws a reference's *extent* as `<bibl>`
+(`docs/open-questions.md`), and `harness tei validate` refuses `@corresp`, `@ref`,
+`@key` and `@sameAs` on `<bibl>`, so a work is named only through its entry.
 
 **The payload is `cited_as`.** The book cites in short form and this list is the only
 witness to what those resolve to. It is **structured — `{name, volume, short_title}` —
@@ -810,7 +800,7 @@ would render the bibliography a second time.
 The first unprinted record is **`jochelson1905`**, *The Koryak* — Jesup Vol. VI, cited 36 times in parts
 2 and 3 and impossible in part 1's list, which went to press the year before the
 work appeared. It exists so that `Vol. VI, Jochelson, The Koryak, p. 117.`
-resolves when those parts are collated, and it asserts nothing about the print.
+resolves, and it asserts nothing about the print.
 Note where the volume sits: **before the name**, so `cited_as.volume` is null and
 the short title is what discriminates this Jochelson from the other four —
 `citations._fits` reads only what follows the name. Its `url` is also the
@@ -819,9 +809,8 @@ link over directly, which is exactly the human act every `#llm` one is waiting
 for. Its `doi` stays null, none having been looked up.
 
 **Pre-1918 Russian orthography is not a misspelling** — `ъ ѣ і ѳ`, the `-аго/-яго`
-genitives. The collation licence to correct European-language spelling does not reach
-it, and neither does it reach the print's own errors, recorded as printed and
-adjudicated in `note`: `sarytcheff1802`'s *Сѣверо-Востооной* and *ывшей*,
+genitives — and nothing corrects it. The print's own errors are recorded as printed
+and adjudicated in `note`: `sarytcheff1802`'s *Сѣверо-Востооной* and *ывшей*,
 `kjellmann1882`'s *hushallväxter*, `nordquist1882c`'s *kännedomen on*.
 
 **`doi` and `url` are filled where a copy was located, and carry provenance.** Both
@@ -873,8 +862,8 @@ second edition.
 One reading is unresolved and flagged in the file: `melikoff1896`'s Russian quoted
 title closes with a mark whose form is not separable at this magnification. That is
 a **tooling gap** as much as a reading one — these pages have no ALTO, so `harness
-zoom` and `harness ocr lines` cannot reach them, and no verb magnifies an arbitrary
-region of a page outside the pilot 20.
+ocr zoom` and `harness ocr lines` cannot reach them, and no verb magnifies an
+arbitrary region of a page with no lines.
 
 **Cyrillic `й` is `и` + U+0306 by canonical decomposition**, so corpus-wide NFD turns
 every Russian word into base+mark sequences and `unlicensed_marks` once reported all

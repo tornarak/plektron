@@ -5,7 +5,7 @@
 the situation and a cache would be a surprise — `harness entity check` reads the
 store once and exits. What makes caching worth it is a *server*: the reading
 view re-read and re-parsed every entity file on every request, and `search`
-re-parsed every collated page per query. So the memoisation is a property of the
+re-parsed every page in `tei/` per query. So the memoisation is a property of the
 web layer, and the modules underneath stay plain.
 
 Everything here is keyed on contents rather than on a timestamp; `cache.py` has
@@ -71,7 +71,7 @@ def _tei_files(root: Path) -> list[Path]:
 
 @listing
 def _readable_files(root: Path) -> list[Path]:
-    """`tei/`'s pages: one store now, so `readable` is `collated`'s set."""
+    """`tei/`'s pages: `readable` and `collated` are one set."""
     return _tei_files(root)
 
 
@@ -364,7 +364,7 @@ def folio_index(root: Path) -> dict:
     """The folio witnesses. Its third witness is one ALTO parse per keyed page —
     measured at 0.32 s over 275 of them, which is cheap enough that this cache is
     a courtesy rather than the thing that makes the route possible. Keyed on all
-    three witnesses' stores, so a newly collated page moves it."""
+    three witnesses' stores, so a newly generated page moves it."""
     return _folio_index(str(root), stamp(
         _tei_files(root) + _gt_ocr_files(root) + _runs_files(root)))
 
@@ -385,7 +385,7 @@ def _served_folios(root: str, _key: bytes) -> dict:
 def served_folios(root: Path) -> dict:
     """`folio_index` less every witness on a leaf this view would refuse.
 
-    **A run serves every leaf it holds**, a draft one as a gap that says why, so
+    **A run serves every leaf it holds**, one with no page as a gap that says why, so
     only a leaf outside every run can dead-end: its page 404s unless it is
     generated or ruled exempt. A folio witnessed only there is a
     link to a refusal — and, in a build, a page the crawl must refuse — so the
@@ -626,8 +626,8 @@ def in_reading_order(root: Path) -> list[str]:
     refs = set(tei_html._sorted_refs([*text_leaves(root), *exempt(root)]))
     every = runs(root)
     # A run's head stands for it whenever *any* of its leaves can be shown: a
-    # chapter whose opening leaf is uncollated is still a chapter with collated
-    # pages in it, and dropping its interior while its head was absent would
+    # chapter whose opening leaf has no page yet is still a chapter with pages
+    # in it, and dropping its interior while its head was absent would
     # take the whole chapter out of the listing. And a head is never interior,
     # because a leaf two chapters share is the second one's head and the first
     # one's last leaf at once.
@@ -664,10 +664,10 @@ def _native(root: str, _key: bytes) -> dict:
 def native(root: Path) -> dict:
     """Every Tier-1 form attested in `gt/ocr/`, bucketed and keyed.
 
-    **This is the lexicon's population**, and the reason the reading view does
-    not wait on collation: 609 forms with the pages and printed lines they occur
-    on, out of a store a human has already been through. A whole-corpus parse,
-    so it is read once per change to `gt/ocr/` rather than once per card. Keyed
+    **This is the lexicon's population**: the forms with the pages and printed
+    lines they occur on, out of a store a human has already been through. A
+    whole-corpus parse, so it is read once per change to `gt/ocr/` rather than
+    once per card. Keyed
     on the fold table too, since the buckets are drawn by it, and on the key
     table (`config/handle.json`, the text's or its workspace's), since the keys
     are spelled by it.
@@ -775,11 +775,11 @@ def _lexicon_addresses(root: str, _key: bytes, _lkey: bytes, _tkey: bytes) -> di
 
 def lexicon_addresses(root: Path) -> dict[str, str]:
     """`{hash: form}` over the lexicon's whole population — every form `gt/ocr/`
-    attests, every one a collated page sets (which a collator may have typed and
-    `gt/ocr/` never held), and every one the note store holds. It is what a
-    card's address is looked up in (`addresses.lexicon_hash`), so every form the
-    reading view links has a card. Refuses to build if two forms share a hash:
-    the route must never open one card for another's address."""
+    attests, every one a page in `tei/` sets, and every one the note store
+    holds. It is what a card's address is looked up in (`addresses.lexicon_hash`),
+    so every form the reading view links has a card. Refuses to build if two
+    forms share a hash: the route must never open one card for another's
+    address."""
     return _lexicon_addresses(str(root), _native_key(root),
                               stamp(_lexicon_files(root)), stamp(_tei_files(root)))
 
@@ -814,9 +814,9 @@ def occurrences(root: Path) -> dict:
 
 @lru_cache(maxsize=MAXSIZE)
 def _attestations(root: str, _key: bytes) -> dict:
-    """`{form: [(ref, lang), …]}` over every collated page, in one sweep.
+    """`{form: [(ref, lang), …]}` over every page in `tei/`, in one sweep.
 
-    Per-form it was one parse of every collated page *per form asked about*,
+    Per-form it was one parse of every page *per form asked about*,
     which is fine for a card and quadratic for an index: 730 pages against 609
     forms is ~445,000 parses for one page view. Nearly free while `tei/` held
     one page — and that is exactly the kind of cost nothing would announce as it
@@ -853,7 +853,7 @@ def attestations(root: Path) -> dict:
 
 
 #: The expensive one, and the reason the ratio in `cache.py` was measured:
-#: `search` renders every collated page for every query.
+#: `search` renders every page in `tei/` for every query.
 #:
 #: **Keyed on the TEI file's bytes and nothing else, which is why the figure
 #: geometry is deliberately not in what it returns.** `tei_html` emits a

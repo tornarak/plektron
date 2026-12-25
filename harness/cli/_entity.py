@@ -142,9 +142,8 @@ def register(cli):
              "reader is asked on every hit. **`auto` is the author's "
              "declaration**, so the default is the one that claims least. "
              "Where the entry is already ratified `yes` and `once` license a "
-             "link, so the pages they license it over are brought up to date — "
-             "collated pages relinked, drafts regenerated, exactly as `entity "
-             "ratify` does")
+             "link, so the pages they license it over are regenerated, exactly "
+             "as `entity ratify` does")
     opt(p, "--note", metavar="TEXT",
         help="the note cell, shown to a reader — what else the form means, or what "
              "kind of spelling it is. Attestation is the card's")
@@ -224,10 +223,10 @@ def register(cli):
                help="move an entity to a new identity, re-pointing every "
                "`within:` and `[[wikilink]]` in the store. **The identity is "
                "what every @ref holds**, so this is cheap only while the corpus "
-               "holds few of them: a committed page is re-pointed in place — a "
-               "@ref asserts that a string names an entity, and a rename moves "
-               "neither side of that, only the pointer's spelling — and a "
-               "generated draft is rebuilt from the moved store"
+               "holds few of them: every page holding the old @ref is regenerated "
+               "from the moved store — a @ref asserts that a string names an "
+               "entity, and a rename moves neither side of that, only the "
+               "pointer's spelling"
                "\n\nOLD and NEW are both `class:slug`; the class may change "
                "only where the `<name @type>` does not",
                constraints=())
@@ -253,10 +252,10 @@ def register(cli):
 
     p = action(g, "occurrences", run_occurrences,
                help="where an entity appears, by two routes: the @ref links "
-               "already written into committed TEI, and the alias hits nobody "
+               "already written into tei/, and the alias hits nobody "
                "has linked. The second is the interesting one — a large unlinked "
-               "count on a ratified entity means pages collated before the entry "
-               "existed, and `tei generate` will link them on the next run. "
+               "count on a ratified entity means pages generated before the entry "
+               "was ratified, and `tei generate` will link them on the next run. "
                "Measurement; never gates"
                "\n\nID: `class:slug`; several are allowed")
     arg(p, "idents", nargs=-1, metavar="ID")
@@ -346,7 +345,7 @@ def run_new(a) -> int:
     if a.commit:
         p.parent.mkdir(parents=True, exist_ok=True)
         try:
-            # `x`, not `w`: a dispatched batch has several collators proposing
+            # `x`, not `w`: a dispatched batch has several agents proposing
             # into one store at once, and the exists() check above is a courtesy
             # rather than a guarantee. Two agents reaching the same slug is a
             # real outcome — the same man met on two pages — and the loser
@@ -636,10 +635,10 @@ def run_alias(a) -> int:
     # date here.** `ratify` already does this, on the argument that the rule
     # links what the store held *when the generator ran* — and adding a form at
     # `auto: yes` to an entry already ratified is the same licensing event in
-    # miniature. It was not wired, so the new form linked on no collated page
-    # and appeared in no draft until something unrelated regenerated, and
-    # nothing said so: `tei validate` re-derives the links a page *has* and has
-    # nothing to say about the ones it lacks.
+    # miniature. Unwired, the new form would link on no page until something
+    # unrelated regenerated it, and nothing would say so: `tei validate`
+    # re-derives the links a page *has* and has nothing to say about the ones it
+    # lacks.
     #
     # **The trigger is `auto_forms`' own answer, not the three conditions
     # restated.** A form is rule-linkable when exactly one entity claims it,
@@ -811,7 +810,7 @@ def run_rename(a) -> int:
             p.write_text(t1, encoding="utf-8")
 
     # **After the store has moved, never before.** The generator reads the
-    # entity store to build its links, so a draft rebuilt while the old file
+    # entity store to build its links, so a page rebuilt while the old file
     # was still on disk would come back with the old ref in it.
     #
     # Scoped to the refs already found, and not through `refresh_pages`: that
@@ -828,7 +827,7 @@ def run_rename(a) -> int:
                 generate(r["ref"], a.root)
             except Unready as e:
                 # Same refusal `refresh_pages` makes: renaming an entity is a
-                # judgement about the store, and a draft whose ground truth was
+                # judgement about the store, and a page whose ground truth was
                 # withdrawn is a fact about another one. The row says the page
                 # is still out of date rather than the rename failing.
                 regenerated.append({**r, "regenerated": False, "why": str(e)})
@@ -1054,11 +1053,9 @@ def run_occurrences(a) -> int:
 
     store = _store(a)
     ids = _resolve(a, store)
-    # **Committed `tei/` alone**, which is what this action has always audited
-    # and what `VERBS.md` documents. `entities.occurrences` takes its corpus
-    # from its caller precisely so that the reading view's wider one — which
-    # includes the generated drafts under `--drafts` — does not leak in here.
-    with progress("scanning collated pages") as tick:
+    # **`tei/`, every page**, the same list the reading view passes.
+    # `entities.occurrences` takes its corpus from its caller.
+    with progress("scanning pages") as tick:
         got = occurrences(ids, collated(a.root), store, a.root, tick=tick)
 
     out(a, [{"id": i, "linked": len(got[i]["linked"]),

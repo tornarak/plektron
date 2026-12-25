@@ -1765,6 +1765,13 @@ print and the reading both stand and `validate` re-derives the second from the
 row. The editor read the scan; the swap was found by the 2026-12-24
 proofreading.
 
+**A page that prints no folio needs no ruling to say so** (the editor,
+2026-12-23). `1-359`, the map's Explanatory Note, prints no folio, and the count
+runs past it (276 on 1-358, 277 on 2-003). `gt/zones/` and `gt/ocr/` are
+human-checked, so a page keyed with no folio zone is already the record that it
+prints none: the generator writes a bare `<pb/>` and asks nothing. A folio zone
+whose text will not parse (`2S` for `28`) still asks.
+
 After those, the census of 2026-12-18 left 35 bands needing structure (tables,
 lists with headings inside them, verse), one folio, and the entity candidates.
 That is about 40 pages of work, not a pass over 717. Meanwhile every

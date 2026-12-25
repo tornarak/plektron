@@ -2,8 +2,8 @@
 
 `zones propose` writes `mz/zones/` by rule (`#mz`). An agent reviewing that file
 writes `review/PP-NNN/zones.json` (`#llm`): **edits against the file, never a
-restatement of it**, which is the collation principle — a model never authors
-structure a store already holds. The editor opens the rule's bands with the edits
+restatement of it** — a model never authors structure a store already holds
+(CLAUDE.md, "Rulings"). The editor opens the rule's bands with the edits
 applied (`zones edit`, the `llm` view), and a human save is what writes `gt/zones/`.
 Nothing here writes a zone file.
 

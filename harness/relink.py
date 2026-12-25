@@ -7,16 +7,13 @@ keeps plain text where a rule would now put a link — silently, because
 `validate` re-derives the `#mz` links a page *has* and has nothing to say about
 the ones it lacks. `missing` reports them; `refresh_pages` rebuilds the pages.
 
-`relink` itself, below, is the text-level matcher `missing` runs. It once also
-rewrote signed pages in place (`apply_to_corpus`); no page is signed any more,
-so a page is regenerated instead, and the reasoning that follows about
-byte-identical rewriting is the matcher's.
+`relink` itself, below, is the text-level matcher `missing` runs; a page is
+regenerated, never rewritten in place, so its rewritten text is read by the
+tests alone.
 
-**It rewrites the source text, not a parse tree.** A signed page must come back
-byte-identical everywhere the rule did not act, so that its diff is exactly the
-links and a reader can check them by eye. Round-tripping through a parser would
-re-indent, re-quote and re-order attributes across the whole file, and the one
-thing that must be reviewable would be the one thing buried.
+**It rewrites the source text, not a parse tree**, so the result differs from
+the input by exactly the links. Round-tripping through a parser would
+re-indent, re-quote and re-order attributes across the whole file.
 
 **What it will not touch**, each reported rather than skipped in silence:
 
@@ -65,7 +62,7 @@ def _is_ref(tag: str, attrs: str) -> bool:
     """Is this open tag an entity reference, rather than a handle to enclose?
 
     `<rs>` always is. `<name>` is one only when it carries a `@ref` — a bare
-    `<name>` is a proper noun a collator marked and a rule may still enclose,
+    `<name>` is a proper noun the page marks and a rule may still enclose,
     while `<name ref=…>` is already the link this module would be adding.
     """
     return tag == "rs" or (tag == "name" and bool(_REF_ATTR.search(attrs)))
@@ -76,8 +73,7 @@ def relink(text: str, store: dict) -> tuple[str, list[dict], list[dict]]:
     """`(new_text, applied, skipped)` — the page with every missing rule link in it.
 
     `applied` and `skipped` are rows, not counts: a caller reporting "3 links"
-    has told the reader nothing they can check, and the whole point of doing
-    this to a collated page is that it stays checkable.
+    has told the reader nothing they can check.
     """
     idx = alias_index(store)
     autos = auto_forms(idx)
@@ -117,9 +113,8 @@ def relink(text: str, store: dict) -> tuple[str, list[dict], list[dict]]:
         and the enclosure is an edit to the element's *markup*, not to its text.
         This function rewrites text, so it had nothing to say and said nothing:
         the segment was appended and skipped without a row, in a module whose
-        docstring promises every refusal is reported. So a ratified entity whose
-        only form on a page was Tier-1 linked on regeneration and never on a
-        page a collator had already signed.
+        docstring promises every refusal is reported, and `missing` never
+        listed a ratified entity whose only form on a page was Tier-1.
 
         Enclosure is offered only where the element's **whole content** is the
         form. That is narrower than `generate._entity_spans`, which can also take
@@ -222,7 +217,7 @@ def missing(text: str, store: dict) -> list[dict]:
     """Every auto form sitting unlinked in this page — the worklist, no rewriting.
 
     `validate` re-derives the links a page *has*; without this, the ones it
-    lacks are invisible, and an entry ratified after the page was collated looks
+    lacks are invisible, and an entry ratified after the page was generated looks
     from the outside exactly like one whose form the page never printed.
     """
     _new, applied, skipped = relink(text, store)
@@ -238,8 +233,7 @@ def refresh_pages(root, store: dict, ids, write: bool = True) -> list[str]:
     questions beside its text — `<!-- entity candidate: 'Wrangell’s Land' — …,
     whose entry is still `proposed` -->` — which applying the link alone would
     leave standing beside a fresh `<rs>`. `tei generate` rebuilds both from the
-    same store in one pass, so it is what runs here. There used to be a second,
-    in-place pass for pages a collator had signed; there are none now.
+    same store in one pass, so it is what runs here.
 
     Scoped to the pages that actually mention the entity, because the
     alternative is a corpus sweep on every click.
@@ -257,7 +251,7 @@ def refresh_pages(root, store: dict, ids, write: bool = True) -> list[str]:
             except Unready:
                 # **Ratifying does not fail because a derived file cannot be
                 # rebuilt.** The act is a human's judgement about an entry; a
-                # draft whose ground truth was withdrawn is a fact about another
+                # page whose ground truth was withdrawn is a fact about another
                 # store entirely, and letting it raise would turn a click on an
                 # entity card into a 500 naming a page the reader never touched.
                 # The ref stays in the returned list, which is what says the

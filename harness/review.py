@@ -31,7 +31,7 @@ the terminal is not:
     and confirming a mark exists is this tool's job.
 
 CATMuS is a witness to line geometry and to English, and to nothing else. Against
-the human-collated `1-151` it produced 13 non-ASCII characters where the human had
+the human reading of `1-151` it produced 13 non-ASCII characters where the human had
 41, and not one was an inventory glyph. So a non-ASCII span has exactly one
 witness — the image — and is queued unconditionally.
 """
@@ -156,7 +156,7 @@ def tier1_glyphs(text: str, rules: keying.Rules) -> str:
     Used to flag a line as *probably* carrying transcribed notation, which is the
     line the reviewer's attention is worth most on: a misread English word is
     checkable against a dictionary and a second witness, a misread Chukchee form
-    against neither (`keying_spec.md` section 1, and the collation skill's CATMuS notes).
+    against neither (`keying_spec.md` section 1, and `docs/pipeline.md` on CATMuS).
 
     **This is a floor and must be labelled as one wherever it is shown.** Four
     inventory members are unmarked ASCII — `c` for English *sh*, plain `s`, `j`, `x`

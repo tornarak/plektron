@@ -1,4 +1,4 @@
-"""`harness edition` — the reading view over collated TEI and the encyclopedia.
+"""`harness edition` — the reading view over the edition's TEI and the encyclopedia.
 
 Its own group rather than an action under `tei` or `entity`, because it is over
 neither one: the page, the entities it links, and the raster it was read from are
@@ -26,7 +26,7 @@ from ._common import (
 
 def register(cli):
     g = group(cli, "edition",
-              "the reading view: collated TEI in two columns with a stack of "
+              "the reading view: the edition's TEI in two columns with a stack of "
               "entity, note and scan cards beside it, plus the encyclopedia and "
               "its audit queue",
               # "Whole-corpus" and not "The passes": this is not a pass over
@@ -113,8 +113,7 @@ def register(cli):
                "until a sweep counted them. Goes through the same join the "
                "reading view serves, so it cannot report one thing and show "
                "another. Reads and writes nothing; reports, never gates")
-    refs_arg(p, all_="every page the reading view can show, collated and draft "
-             "alike")
+    refs_arg(p, all_="every page the reading view can show")
     opt(p, "--refused", is_flag=True,
         help="only the marks that do not link. The counts are over everything "
              "either way, so a filtered listing still says what it is a part of")

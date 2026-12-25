@@ -46,14 +46,14 @@ def register(cli):
               section="The passes")
 
     p = action(g, "context", run_context, section="The edition",
-               help="the whole per-page input contract for the collation "
-               "pass, on stdout — seam state, ToC neighbourhood, figure zones and "
-               "their captions, OCR line ids, detector flags. Deterministic and "
-               f"precomputed: the pass consumes this and never re-derives it"
+               help="the whole per-page contract, on stdout — seam state, ToC "
+               "neighbourhood, figure zones and their captions, OCR line ids, "
+               "detector flags: everything about the page not in its tei/ file, "
+               "and what `tei validate` checks the page against. Deterministic "
+               f"and precomputed"
                f"\n\nPP-NNN: {REF_HELP}.")
-    # **Singular, and one of only four in the CLI.** The payload is one page's
-    # collation prompt, built to be handed to one model for one page; a merged
-    # stream of them is not consumable by the thing it exists for.
+    # **Singular.** The payload is one page's whole contract, and every reader
+    # of it reads one page.
     arg(p, "ref", metavar="PP-NNN")
 
     p = action(g, "generate", run_generate, section="The edition",
@@ -136,11 +136,11 @@ def register(cli):
            help="every ruling `tei generate` joins whose anchor no longer "
            "resolves — a hyphen no line-end break reaches, a note line that heads "
            "no markerless note, a form no handle is, an override whose line no "
-           "longer carries its form, a column band that no longer holds two "
-           "columns. Builds every generatable page in memory and asks the "
-           "generator which rulings it consulted; writes nothing. Exit 1 on a dead "
-           "override or column ruling, which answer differently rather than ask "
-           "again")
+           "longer carries its form, a block, seam, patch, erratum, transposition "
+           "or occurrence ruling whose anchor is gone. Builds every generatable "
+           "page in memory and asks the generator which rulings it consulted; "
+           "writes nothing. Exit 1 on a dead override, erratum or transposition, "
+           "which answer differently rather than ask again")
 
     p = action(g, "validate", run_validate, section="The edition",
                help="the gate on a page's TEI. Exit 1 on FAIL. Checks "
@@ -148,12 +148,12 @@ def register(cli):
                "zone or OCR line, and that every Tier-1 span carries a @resp rank — "
                "an unmarked span being indistinguishable from a ratified one to "
                "anything that does not look")
-    refs_arg(p, all_="every collated page in tei/",
+    refs_arg(p, all_="every page in tei/",
              extra=", each rendered as its own report under a `# REF` line — "
                    "prose does not pool, so this is the one action that does not")
     opt(p, "--ratified", is_flag=True,
         help="expect human-ratified provenance (resp='#ed') on Tier-1 "
-             "spans instead of the collation pass's '#llm'; a "
+             "spans instead of a model's '#llm'; a "
              "remaining '#llm' becomes a worklist line")
     _schema_opt(p)
 
@@ -173,7 +173,7 @@ def register(cli):
                "position among same-kind elements in document order — so every id "
                "is recomputable from the tree alone. --commit renumbers, repairing "
                "any inbound @prev/@next from a neighbour in the same write")
-    refs_arg(p, all_="every collated page in tei/")
+    refs_arg(p, all_="every page in tei/")
     opt(p, "--commit", is_flag=True,
         help="write the canonical ids (and neighbours' pointers); "
              "without it, report what would change")
@@ -224,12 +224,12 @@ def register(cli):
     p = action(g, "ledger", run_ledger, section="Seam state",
                help="the seam table across every scan — folio, heading "
                "fold, and whether an element runs across the gap after each page. "
-               "That last is read off the committed TEI's @part/@next, where "
-               "`tei seam` puts it; 'unknown' means the page is not collated, not "
-               "that it is closed")
+               "That last is read off the pages' @part/@next in tei/, which the "
+               "generator writes; 'unknown' means this page or the next is not in "
+               "tei/, not that it is closed")
     opt(p, "--part", type=int, default=None, help="restrict to one part")
     opt(p, "--untranscribed", is_flag=True,
-        help="refs with no committed TEI — bare, one per line, to "
+        help="refs with no page in tei/ — bare, one per line, to "
              "pipe into xargs; a JSON array under --json")
 
     p = action(g, "header", run_header, section="The edition",
@@ -252,8 +252,7 @@ def _schema_opt(p) -> None:
 
     `--no-schema` is the escape for a tight loop, and it is a real one: the
     compile dominates, where validating a page afterwards is ~0.3 ms. So a corpus
-    sweep pays it once and per-page it is 17 s against a collation that took
-    minutes.
+    sweep pays it once and a single page pays it whole.
     """
     opt(p, "--schema/--no-schema", "schema", default=True,
         help="also check the file is conformant TEI, against the "
@@ -286,7 +285,7 @@ def _render_gate(a, rep, name: str | None = None) -> int:
 
 
 def _collated(root: Path) -> list[str]:
-    """Every ref with a committed TEI page. `corpus-header.xml` drops out of its
+    """Every ref with a page in `tei/`. `corpus-header.xml` drops out of its
     own accord — its stem is not a ref, and `_refs_under` skips what will not
     parse. A store rather than a farm, so an empty `tei/` answers empty."""
     from ..paths import all_refs
@@ -507,10 +506,8 @@ def run_validate(a) -> int:
     with progress("validating") as tick:
         for r in ptrack(refs, tick):
             ctx = build_context(r, a.root, idx=idx, store=store)
-            # The page's own path, built here rather than read out of `ctx`. It used
-            # to ride in the payload as `output_path`, which put a path the model
-            # never needed into every collation prompt so that this one line could
-            # avoid recomputing it.
+            # The page's own path, built here rather than read out of `ctx`: the
+            # payload carries no path to be right or wrong.
             page = a.root / "tei" / f"{stem_for(ctx['page_ref'], a.root)}.xml"
             reps.append((r if len(refs) > 1 else None,
                          validate(page, ctx, store=store, ratified=a.ratified,
@@ -533,10 +530,10 @@ def run_state(a) -> int:
 
 
 def _write_all(a, fn) -> int:
-    """`ids` and `pair`: the same shape, and the same up-front rule as `restore`.
+    """`ids`: the same up-front rule as `restore`.
 
-    With more than one ref and `--commit`, every page is previewed first — both
-    report what they would change without writing — so a page that cannot be
+    With more than one ref and `--commit`, every page is previewed first —
+    reporting what it would change without writing — so a page that cannot be
     repaired does not arrive with earlier pages already rewritten.
     """
     refs = page_refs(a) or _collated(a.root)

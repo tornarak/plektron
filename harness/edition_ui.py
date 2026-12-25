@@ -1,4 +1,4 @@
-"""The reading view — collated TEI, the encyclopedia, and the scan, in a browser.
+"""The reading view — the generated TEI, the encyclopedia, and the scan, in a browser.
 
 **The first surface in this project aimed at a reader**, and the second thing it
 is for is auditing, which is why both live in one page behind a toggle rather

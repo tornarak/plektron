@@ -124,11 +124,8 @@ def _load(path: Path):
 def _save(tree, path: Path) -> None:
     """Through a temp and a rename, like every other page-scale writer here.
 
-    This was the one exception — a bare `write_text` over a **committed** TEI
-    page, under `--commit`. `review.py`, `corrections.py`, `zones.py` and
-    `recognize.py` all write their pages temp-then-rename; an interruption here
-    left a truncated page in `tei/`, which is gitignored while the generator is
-    being rewritten, so git is not the backstop it is for `gt/`.
+    `tei/` is derived and gitignored, so git is not the backstop for an
+    interrupted write that it is for `gt/`. `ids.fix_page` is the caller.
     """
     text = etree.tostring(tree, encoding="unicode", xml_declaration=False)
     head = '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -190,7 +187,7 @@ def _fragment(el, cap: int = TAIL_CHARS) -> tuple[str, int]:
 def tail(ref: str, root: Path = Path(".")) -> dict | None:
     """The end of the previous page, for deciding whether this page continues it.
 
-    `None` when the predecessor is not collated (or there is none) — the honest
+    `None` when the predecessor has no page in `tei/` (or there is none) — the honest
     answer, and the one `set_seam` gives for the same case, rather than a record
     with empty fields that reads like an observation.
 
@@ -209,12 +206,10 @@ def tail(ref: str, root: Path = Path(".")) -> dict | None:
     if not els:
         return None
     # **The last element of the running prose, not the last element.** A body-level
-    # `<note>` is a validate error on a finished page and the ordinary state of an
-    # unfinished one — the generator leaves the footnote apparatus at the foot for
-    # the collator to anchor. Reading it as the predecessor's tail would answer the
-    # seam question with a footnote, which is apparatus and not the prose the gap
-    # runs through. Under a dispatched batch the predecessor is routinely
-    # half-collated, so this is the common case rather than the odd one.
+    # `<note>` is a footnote the generator could not anchor, left at the foot with
+    # a comment saying why. Reading it as the predecessor's tail would
+    # answer the seam question with a footnote, which is apparatus and not the
+    # prose the gap runs through.
     prose = [e for e in els if etree.QName(e).localname != "note"]
     el = (prose or els)[-1]
     # Computed on note-stripped text: a footnote is anchored in the running text

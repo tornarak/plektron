@@ -19,13 +19,12 @@ text added, is `docs/multitext.md`'s.
    replaces them.** The page is written as bare lines — one unlabelled block,
    lines in geometric order — and a line's `zone` is derived by containment
    against `gt/zones/` on every read (`lines.page_lines`), which is how it
-   surfaces in `harness ocr lines` and reaches the collation draft. This pass
-   used to bake the keyed zones in as labelled regions, so a line "arrived
-   knowing" where it sat; `restore` then copied those labels into `gt/ocr/`, and
-   they went stale on the first re-cut — every consumer had already gone back to
-   geometry for exactly that reason. Document order is geometric in this store
-   and whatever the export assigned in `gt/ocr/`; nothing downstream may assume
-   it is reading order of either.
+   surfaces in `harness ocr lines` and reaches the generated page. A stored
+   label goes stale on the first re-cut (`docs/decisions.md`, "The views were a
+   second name for one store"). Document order is geometric in this store, the
+   machine's guess at reading order; a `gt/ocr/` page's order is its reading
+   order, checked with its text (`docs/decisions.md`, "A checked page's order is
+   its file's").
 
    **Nothing is lost to the blot**, and that is a property of how it paints rather
    than a cost accepted: it fills the *declared* figure box and not a pixel more,
@@ -50,43 +49,43 @@ text added, is `docs/multitext.md`'s.
    The manifest supplements the store; it does not replace it.
 
    **A store keeps every line the page sets; a consumer filters by zone label.**
-   That rule has now been derived three times from scratch — for `mz/ocr/`, for
-   `catmus_draft`/`ocr_lines`, and for the reading proposal — so it is stated here
-   once. **Which side a thing is on is decided by what it writes, not by what it
+   That rule has been derived three times from scratch — for `mz/ocr/`, for
+   `tei context`'s `ocr_lines`, and for the reading proposal — so it is stated
+   here once. **Which side a thing is on is decided by what it writes, not by what it
    looks like**: the proposal → `decision.json` → `restore` chain *writes*
    `gt/ocr/`, so it is a store path and keys the apparatus like everything else.
    The 20 restored pages carry **49 apparatus lines and all 49 are keyed**; a
    proposal that omitted them could not restore anyway, since `restore` refuses a
    partial rather than admit ground truth with invisible holes.
 
-   So `context.APPARATUS_ZONES` — running title, quire marks, and the old
-   vocabulary's numbering zone — leave the **collation draft, not the store**. The
+   So `refs.APPARATUS_ZONES` — running title, quire marks, and the old
+   vocabulary's numbering zone — leave the **generated page, not the store**. The
    filter sits at the consumer rather than at `ocr predict` because those zones
    **carry the printed folio**, and the folio is where page numbering enters the
    project; dropping it at write time would take the OCR's only record of it and
    cost a re-run of the page. An *unlabelled* block is kept, since a store may
-   label none and treating blank as apparatus would empty the draft for every page
+   label none and treating blank as apparatus would empty the page for every leaf
    of it.
 
-   They leave **`ocr_lines`** as well, and for a sharper reason than the draft's:
+   They leave **`ocr_lines`** as well, and for a sharper reason than the page's:
    that list is the set of `@facs` pointer targets, and a running head, a folio or
    a signature line is never in the TEI body, so citing one is a mistake by
    construction. A **caption** is different and stays — it is dropped from the
-   draft only, because the project already holds a human reading of it on the
-   FigDesc block in `gt/fig/`, and it remains legitimately citable.
+   page's prose only, because the project already holds a human reading of it on
+   the FigDesc block in `gt/fig/`, and it remains legitimately citable.
 
-   **They leave the draft and arrive as `running_title`**, a `tei context` field
-   carrying `{text, folio, folio_from, bracketed, lines}` — restructured rather
-   than discarded. That folio is the **second witness** to `expected_folio`, which
-   is a prediction from the preceding transcribed page and knows nothing about this
-   one; the two disagreeing is the signal, and a second witness this cheap is what
-   the governing principle asks for.
+   **They leave the page's prose and arrive as `running_title`**, carrying
+   `{text, folio, folio_from, bracketed, lines}` — restructured rather than
+   discarded, and the source of `<pb n>`. That folio is the **second witness** to
+   `expected_folio`, which is a prediction from the preceding transcribed page and
+   knows nothing about this one; the two disagreeing is the signal, and a second
+   witness this cheap is what the governing principle asks for.
 
    **The book prints the number in three places and the corpus spells them in two
    vocabularies**, so it is looked for in order of confidence: the head line of an
    ordinary page; then a **bracketed** number at the *foot* of a chapter opening,
    which is `QuireMarksZone` in the current scheme (`1-151` reads `[115]` at vpos
-   3231 of a 3897 px page, and its collated TEI gives `<pb n="115"/>`); then
+   3231 of a 3897 px page, and its TEI gives `<pb n="115"/>`); then
    `NumberingZone`, the full-SegmOnto zone `gt/ocr/` descends from, last because it
    names a store's spelling rather than a place on the page — it appears at the
    head on `1-048` and at the foot on `1-151`. `folio_from` records which answered.
@@ -121,14 +120,15 @@ text added, is `docs/multitext.md`'s.
    the running title's folio; apparatus zones and caption lines dropped;
    `MarginTextZone-Notes` split at its printed markers and each note anchored at
    the matching marker in the prose; figures emitted as `<figure n><figDesc>`
-   where their boxes sit; every ratified `tier1_terms` hit lifted into an empty
-   `<foreign index="N"/>`.
+   where their boxes sit; every ratified `tier1_terms` hit wrapped in `<foreign>`
+   under its ruled language, or left a handle (`@index`) where none is ruled; and
+   every store of stage 4 joined. The
+   generator builds a page only where `gt/ocr/` holds it.
 
-   **This stage exists because the collation pass was re-deriving adjudicated
-   facts.** A collator read the raster and decided where paragraphs began — on
-   pages whose `gt/zones/` records exactly that, keyed by a human. The second
-   derivation can disagree with the first, nothing downstream can tell which is
-   right, and the disagreement is invisible because both look like prose.
+   **No adjudicated fact is derived twice.** Reading where paragraphs begin off the
+   raster, on pages whose `gt/zones/` records exactly that, keyed by a human, is a
+   second derivation that can disagree with the first; nothing downstream can tell
+   which is right, and the disagreement is invisible because both look like prose.
 
    **A `Continued` band joins the paragraph above it.** Obvious from the label and
    wrong here for a long time: both labels mapped to `p` and each band emitted its
@@ -167,119 +167,113 @@ text added, is `docs/multitext.md`'s.
 
    **What it will not do is the other half.** Headings, tables, verse and captions
    all land in `MainZone-Other`, whose `rank: null` says the store declines to tell
-   them apart; language is a judgement no inventory-mark detector can make. Each of those leaves a comment naming
-   itself, and the set of those comments is the next stage's worklist.
+   them apart; language is a judgement no inventory-mark detector can make. Where
+   no ruling answers one, the page carries a comment naming the question, rebuilt
+   with the page, and the set of those comments is the next stage's worklist.
 
-4. **Collation — retired 2026-12-19.** The rest of this stage is its record, and the
-   last paragraph says how it ended. It ran as follows: an LLM reviewed the
-   generated page against the scan, and its deliverable was `tei/`. `harness tei claim` copies the baseline into place, so
-   the agent opens a file rather than authoring one, and **the difference between
-   the two stores is the record of what review judged** (`harness tei diff`) — a
-   comparison the pass did not have while it authored from plaintext. Context comes
-   from `harness tei context`, which now carries everything about the page that is
-   *not in the page*; gated by `harness tei validate`.
+4. **Rulings and structure patches** — what no rule decides, answered once in a
+   store keyed by what it judges and joined by `tei generate` on every run
+   (`docs/decisions.md`, "The TEI is a join, and collation is not a pass").
+   Nobody edits a page. An edit to a generated page would go stale at the next
+   upstream change; a ruling keyed by what it judges outlives regeneration by
+   construction. The judgements and their keys (formats in `harness/rulings.py`):
+   - a form's language: the form, in the workspace's `rulings/languages/forms.md`,
+     with `overrides.md` for one occurrence set otherwise and `compounds.md` for a
+     compound half in English (`tei compounds`); `lexicon pending` lists the forms
+     no row answers;
+   - a line-end hyphen the corpus cannot decide, or a break with no hyphen
+     printed: the word, `rulings/hyphens.md`;
+   - foot-text with no marker: its first line's `@ID`, `rulings/notes.md`;
+   - a gap between pages the two witnesses do not settle: the page after it,
+     `rulings/seams.md` (`tei gaps`, `tei seam`); the ink witness is measured by
+     `zones opens` into `data/opens.json`;
+   - what a `MainZone-Other` band is: its first and last line `@ID`,
+     `rulings/blocks.md` (`tei blocks`);
+   - an entity hit no alias may link: page, line `@ID` and form,
+     `rulings/occurrences.md` (stage 5);
+   - a misprint, and two lines set the wrong way round: `rulings/errata.md` and
+     `rulings/transpositions.md` (`tei erratum`, `tei transpose`), the editor's;
+   - an unnumbered figure: its zones, `edition/figure_numbers.json`.
 
-   **Collation runs only after `gt/ocr/`**, which reverses the earlier position that
-   it "runs on whatever draft is current". Taking either store left the pass unable
-   to see, per page, whether it was reading a human's adjudication or a recognizer
-   at 0% on the inventory — and the defence against that was a long section of prose
-   telling the model not to trust its own input. `docs/decisions.md` carries the
-   reversal.
+   **Keyed by line, never by zone.** A line's ALTO `@ID` is minted at
+   segmentation and no act renumbers or deletes one — an unwanted line is kept
+   empty, an added one gets its own id — so a ruling keyed by it outlives every
+   edit but one to the thing it judged. Zone ids are re-minted on every save,
+   deliberately, so a band ruling keys on the band's end lines, and re-cutting
+   the band orphans it, as it should. Not chosen: zone ids carried through every
+   save, or a label refinement in `gt/zones/`, whose vocabulary is the
+   segmenter's training target.
 
-   **And it has contracted, rung by rung, until little is left in it.** Each stage
-   above took something out of collation and gave it to a rule or a gate: the keyed
-   zone labels became the paragraph boundaries (stage 3, built precisely because the
-   pass was re-deriving adjudicated facts); the unambiguous entity links are laid at
-   `#mz` while the page is generated (stage 5); Tier-1 glyph identity is settled in
-   `gt/ocr` before a collator sees anything at all; and the classes that used to fill
-   a collator's worklist — footnote markers keyed as ASCII digits, straight quotes
-   for curly, French spacing — are caught per page by `proposal check` and
-   `corpus normalize` during the reading pass, mechanically and without judgement.
-   What is left is the residue the contract always named: a heading against a table,
-   where a note anchors, whether a form is foreign. Real judgement, and not much of
-   it.
+   **An anchor decides whether a ruling applies; `seen` decides when someone
+   looks.** A row whose anchor no longer resolves applies to nothing, and its
+   question returns to the page. `tei rulings` lists such rows, and fails on the
+   kinds that would answer differently rather than ask again. A block ruling or a
+   patch also records `seen`, a hash of its band, and is listed when the band has
+   moved since.
 
-   **So the sequencing has changed: the OCR pass runs over the whole text first, and
-   collation follows it.** That is not a claim that collation is unnecessary, but one
-   about what is worth doing next, and it rests on a property the reading view
-   already has — `harness edition serve --drafts` renders `mz/tei/` beside the
-   committed pages. A generated page is a draft nobody has read and the view says so
-   on its face, but it *reads*, which makes a **beta edition available from ground
-   truth alone**. What then stands between the corpus and something usable is the
-   encyclopedic work — the entity and lexicon stores, the indices, the geography —
-   and not this stage. Collation becomes enrichment over a readable edition rather
-   than the gate in front of one.
+   **Rank is the row's.** A model's row enters at `proposed`, names its producer
+   in `by`, and renders `#llm`; a human ratifies by changing the word, and the
+   page renders `#gt`, which `tei validate` re-derives from the store. The
+   language rows are the `lang-reader` agent's, merged by `lexicon propose`, and
+   stand at `#llm` with no row-by-row review (`docs/decisions.md`, "A model's
+   language ruling stands").
 
-   **What that cost is the measurement `docs/open-questions.md` is waiting for.**
-   The generator's agreement with a human pass is still measured on `1-021`/`1-022`
-   alone, and finishing the OCR pass first deferred the batch that would turn one
-   page into a rate. The OCR pass has now finished (2026-12-17), so the deferral has
-   run out; what stands in front of the pilot — the generator's expiry, the
-   worklist, the entity candidates and the contract's size — is
-   `docs/open-questions.md`'s, one entry each. So is the proposal after them:
-   that a collator write rulings the generator joins, and not pages.
+   **Structure no kind name carries is a patch.** A table, a list with headings
+   inside it, verse or a dialogue is one TEI file per band in `tei/patches/`: a
+   model reads the band's shape off the scan, and the generator lays its own
+   marked-up text into it, refusing a patch whose text is not the band's — so a
+   patch adds structure and cannot change a word (`tei patch`; the contract is
+   `.claude/agents/structure-patcher.md`). A table is a reading, not a rule (the
+   editor's ruling, 2026-12-18): `1-147`'s dog-call table has cells running over
+   three lines and segmenter lines merging up to four cells, which a model
+   rebuilds off the scan where a grid rule would first need a dozen line splits.
 
-   **The last rung took the rest, and the stage is gone** (`docs/decisions.md`,
-   "The TEI is a join, and collation is not a pass"). Each remaining judgement
-   turned out to have a key outside the page — a form, a line `@ID`, a band's two
-   end lines — and moved into a store of rulings the generator joins: languages,
-   line-end hyphens, markerless notes, the opens witness, unnumbered figures,
-   two-column reading order, what a `MainZone-Other` band is. A hand-edited copy
-   of a generated page went `drifted` at every upstream change; a ruling keyed by
-   what it judges outlives regeneration by construction. So `tei/` is the
-   generator's, nobody edits a page, and `--drafts` went with the distinction it
-   drew. What no kind name carries — a table, verse, a list with headings inside
-   it — is a structure patch in `tei/patches/`: a model reads the band's shape off
-   the scan into TEI, and the generator lays its own text into it, refusing a
-   patch whose text is not the band's (`tei patch`; the contract is
-   `.claude/agents/structure-patcher.md`). About thirty-five bands want one.
+   **No pass reads every page.** A defect no comment prompts — a Tier-1 form
+   that is a name, a figure reference scoped to the wrong plate, an English OCR
+   slip — is found only by a worklist built for it (`docs/decisions.md`, the same
+   entry).
 
-5. **Annotation** — partly built, and it turned out not to be a stage after the
-   others so much as a store the earlier ones consult. `edition/entities/` holds one
-   markdown record per entity; `tei generate` links the unambiguous forms by rule
-   at `#mz` while it is building the page, a form several entries claim links to its
-   disambiguation card, and everything doubtful arrives as a
-   candidate comment for the collator to settle. So annotation is **continuous with
-   collation** rather than a pass over finished TEI, which is what makes it
-   affordable: the reader who is already looking at the page decides, once, and
-   `entity occurrences` finds every other instance afterwards.
+5. **Annotation** — a store the generator consults, not a pass over finished
+   TEI. `edition/entities/` holds one markdown record per entity; `tei generate`
+   links the unambiguous forms by rule at `#mz`, a form several ratified entries
+   claim links to its disambiguation card, and a hit no alias may license stays a
+   candidate comment until a `rulings/occurrences.md` row answers it — an entry,
+   linked at the row's rank, or `none`.
 
-   **That is the per-page route, and it needs a collator. The corpus-wide one does
-   not, and with collation deferred it is the one that runs.**
-   `harness lexicon misses --common` ranks the tokens no English lexicon accounts
-   for across every OCR'd page — a candidate list drawn from ground truth alone, and
-   the reason the entity store and `config/lexicon_extra.txt` suppress `lexicon_miss`
-   and nothing else. `entity new` scaffolds at `proposed`, `entity occurrences`
-   finds the rest of a form once one instance is understood, `entity alias` and
-   `entity locate` fill the record, and `entity check` gates the lot. The store
-   holds **hundreds of entries against zero collated pages** — `0d6fe61` alone
-   added 152 — which is the plainest available statement of the point: the
-   encyclopedia owes this stage nothing.
+   **The store is the unit of work, not the page.** `harness lexicon misses
+   --common` ranks the tokens no English lexicon accounts for across every OCR'd
+   page — a candidate list drawn from ground truth alone, and the reason the
+   entity store and `config/lexicon_extra.txt` suppress `lexicon_miss` and nothing
+   else. `entity new` scaffolds at `proposed`, `entity occurrences` finds the rest
+   of a form once one instance is understood, `entity alias` and `entity locate`
+   fill the record, and `entity check` gates the lot. `#mz` links are re-derived
+   from `edition/entities/` on every `tei generate`, so an alias written today
+   reaches every page, retroactively and without re-reading one. It also sets the
+   failure mode — a careless alias propagates just as widely, which is what
+   `auto: no` and `licensed: false` are for, and why a proposal is inert until a
+   human ratifies it.
 
-   **And the store is the unit of work, not the page.** `#mz` links are re-derived
-   from `edition/entities/` on every `tei generate`, so an alias written today reaches every
-   page that has ever been generated, retroactively and without re-reading one of
-   them. That is why the encyclopedic pass is worth running *ahead* of collation
-   rather than behind it: its output compounds over the whole corpus, where a
-   collator's judgement lands on a page. It also sets the failure mode — a careless
-   alias propagates just as widely, which is what `auto: no` and `licensed: false`
-   are for, and why a proposal is inert until a human ratifies it.
-
-   What no rule settles is the doubtful case: a form marked `auto: no`, a link no
-   alias table may license. Those wait as candidate comments in the page until a
-   ruling answers them, and waiting costs nothing, because the comments are
-   rebuilt with the page. (A form's language was the third, and is a store now.)
+   **A form's gloss** is a column of its row in `rulings/languages/forms.md`,
+   the `gloss-reader` agent's at `#llm`, merged by `lexicon propose`.
+   `edition/lexicon/` holds the forms an editor has noted.
 
    What is not built is the **published indices** — the toponym gazetteer, the
-   species list, the D-PLACE linkage — which are derivable from the store plus
-   committed TEI and want an ordering nothing has yet chosen. `docs/edition.md`
+   species list, the D-PLACE linkage — which are derivable from the stores plus
+   the generated TEI and want an ordering nothing has yet chosen. `docs/edition.md`
    owns the store and the rule; `docs/open-questions.md` carries what is left.
 
-6. **Compilation** — TBD for epub and print. The **reading view exists**:
-   `harness edition serve` renders committed `tei/` in two columns with the
-   entities, notes and scan crops beside it, and is the surface the eventual export
-   has to match. It is not a compiler — nothing is assembled, and the corpus
-   teiHeader is still spliced by nothing — but it is where the edition is now read.
+6. **Translation** — the 1900 *Materials* only, Russian into English.
+   `translation units` cuts a page's TEI into blocks keyed by digest, the
+   `translator` agent writes `edition/translations/` at `#llm`, `translation
+   check` gates it, and `translation pending` is the worklist (`/translate-materials`).
+   `docs/multitext.md`, "The English translation", owns it.
+
+7. **Compilation** — TBD for epub and print. The **reading view exists**:
+   `harness edition serve` renders `tei/` in two columns with the entities, notes
+   and scan crops beside it, and `harness edition build` writes the same routes out
+   as a static site; it is the surface the eventual export has to match. It is not
+   a compiler — nothing is assembled, and the corpus teiHeader is spliced by
+   nothing — but it is where the edition is now read.
 
 ## Final Product
 
@@ -289,18 +283,15 @@ text added, is `docs/multitext.md`'s.
 4. **OCR transcript** - `gt/ocr/chukchi-PP-NNN.xml` where a human has been through
    the page, `mz/ocr/` otherwise, and every reader names which. Bare lines in one
    unlabelled block; the zone a line sits in is `gt/zones/`'s to say and
-   `page_lines`' to derive. There was a view over the pair, `ocr/`, giving one
-   name to whichever was current, and it is gone: a reader handed it could not
-   see the rank of what it held. **The collation pass never sees this file at
-   all**: it reads a generated page built from `gt/ocr/` by name, and the guard
-   hook refuses it the raw ALTO.
+   `page_lines`' to derive. There is no view over the pair: a reader handed one
+   could not see the rank of what it held. `tei generate` reads `gt/ocr/` by name,
+   never `mz/ocr/`, and the structure patcher's guard hook refuses it the raw
+   ALTO: the text a patch is checked against is the generator's.
 5. **TEI** - `tei/chukchi-PP-NNN.xml`. The edition's page: `tei generate`'s join of
    `gt/` and every ruling store, rebuilt on every run, derived and gitignored, and
    edited by nobody. It records its producer in `<appInfo>` — version and a digest
    of its inputs. `harness tei ledger` folds the pages into the per-ref seam ledger;
    the seam (`@part`) is the generator's, from the two witnesses where they agree
-   and `rulings/seams.md` where they do not. Until 2026-12-19 this
-   was two stores, the generated `mz/tei/` and the pages a collator signed into
-   `tei/` (stage 4 above has why that ended).
+   and `rulings/seams.md` where they do not.
 6. ???
 7. PROFIT!

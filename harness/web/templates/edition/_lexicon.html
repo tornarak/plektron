@@ -1,6 +1,6 @@
 {# A Tier-1 form's card.
 
-   **It does not wait on collation, and that is the design.** Americanist
+   **It waits on nobody's word.** Americanist
    notation is phonetic, so the pronunciation follows from the form by rule
    without anyone knowing what language it is in; the pages and the printed
    lines come from adjudicated ground truth. So a form nobody has written a word
@@ -64,7 +64,7 @@ data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
 {% endif %}
 
 {% if pages %}
-<div class='meta'>collated on {% for r in pages %}<a
+<div class='meta'>on {% for r in pages %}<a
 href='{{ base }}/page/{{ r }}'>{{ r }}</a>{% if not loop.last %}, {% endif %}
 {%- endfor %}</div>
 {% endif %}

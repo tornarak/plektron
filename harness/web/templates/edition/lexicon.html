@@ -6,11 +6,9 @@
 <div id='primary'>
 <h1 class='visually-hidden'>Lexicon</h1>
 {# A tree over the language, on the class tree's pattern and sharing `ul.tree`
-   with it. The last branch is the one that matters: a form's language is a
-   judgement made during collation, and until a page is collated the form sits
-   under *unassigned*. That is nearly all of them today, so this index doubles
-   as the collation worklist — which a tree over only the assigned forms would
-   have hidden behind an encouraging empty list. #}
+   with it. The last branch is the one that matters: a form no ruling in
+   `rulings/languages/` covers sits under *unassigned*, which a tree over only
+   the assigned forms would have hidden. #}
 <ul class='tree'>
 {% for g in groups %}
 <li><code class='cls{{ " empty" if not g.rows }}'>{{ g.name }}</code>

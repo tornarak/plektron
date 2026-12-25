@@ -1,11 +1,11 @@
 """Where each page has got to, across every store at once.
 
 The answer was piecemeal and each piece was honest about its own store and blind
-to the rest: `ocr pages --show-store` reports the two OCR stores and the view over
-them, `zones check` the two zone stores, `views check` the derived trees, and
-nothing at all joined `review/`'s two authored files or `tei/` to any of it. So
-"which pages are ready to collate" and "which are half-way through the reading
-loop" were questions with no command behind them, answerable only by listing four
+to the rest: `ocr pages --show-store` reports the two OCR stores, `zones check`
+the two zone stores, `views check` the derived trees, and nothing at all
+joined `review/`'s two authored files or `tei/` to any of it. So "which pages
+are ready to generate" and "which are half-way through the reading loop" were
+questions with no command behind them, answerable only by listing four
 directories and intersecting them by eye.
 
 **The ladder is the pipeline, and it is a ladder rather than a set because each
@@ -23,7 +23,7 @@ rung's input is the one below it**:
 **And one terminus off the side of it**, `zoned-exempt`: a leaf a human ruled a
 plate, blank, cover, map or apparatus is *finished*, not pending. It holds no
 zone file — `exempt => no zones`, the ruling is the record — and it will never
-climb another rung, there being no text to recognize, propose or collate. It
+climb another rung, there being no text to recognize, propose or generate. It
 read as `zoned-gt` until the stage existed, which put 115 leaves in the column a
 reader scans for work still to do.
 
@@ -66,7 +66,7 @@ STAGES = ("scanned", "zoned-mz", "zoned-gt", "ocr-mz",
 
 #: **Where a ruled leaf stops, and it is a terminus rather than a rung.** A plate
 #: or a blank is finished the moment somebody rules it: there is no text to
-#: recognize, nothing to propose, nothing to collate, and it will never climb
+#: recognize, nothing to propose, nothing to generate, and it will never climb
 #: another step. Reported as `zoned-gt` it read as a page *waiting* for OCR, which
 #: put 115 leaves in the same column as work that is genuinely pending — the
 #: summary hiding the distinction it exists to draw.

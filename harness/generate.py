@@ -1,24 +1,20 @@
-"""A first-draft TEI page, built by rule from `gt/zones/` and `gt/ocr/`.
+"""The edition's TEI page, built by rule from `gt/zones/`, `gt/ocr/` and the
+ruling stores.
 
-**The collation pass used to author structure a store already held.** A collator
-read the raster and a plaintext draft and decided, by eye, where paragraphs began
-— on pages whose `gt/zones/` records exactly that, keyed by a human, as
-`MainZone-P` (a paragraph opens here) against `MainZone-Continued` (it does not).
-Re-deriving an adjudicated fact is the shape this project exists to avoid: the
-second derivation can disagree with the first, nothing downstream can tell which
-is right, and the disagreement is invisible because both look like prose.
-
-So the rules run first and the model reviews what they wrote. What changes is not
-how much a reader does but *what kind* of thing it does — every judgement left
-here needs a page in front of it, and none of them is a fact already written down.
+**Structure a store already holds is never re-derived.** `gt/zones/` records
+where paragraphs begin, keyed by a human, as `MainZone-P` (a paragraph opens
+here) against `MainZone-Continued` (it does not). Re-deriving an adjudicated fact
+is the shape this project exists to avoid: the second derivation can disagree
+with the first, nothing downstream can tell which is right, and the disagreement
+is invisible because both look like prose.
 
 **What this can honestly produce, and what it must not.** The store knows where
 paragraphs begin, which lines are apparatus, which block is the footnote
 apparatus, which is a quotation, and what folio the page prints. It does not know
 a heading from a table from a caption — all three land in `MainZone-Other`, whose
 `rank: null` says as much — nor what language a form is in, nor where a figure is
-discussed. Every one of those leaves a comment naming itself, and the review
-contract is the list of comments to clear.
+discussed. Where no ruling or patch answers one of those, the page carries a
+comment naming the question, and the comments are the worklist.
 
 **The line runs between what the printer marked and what a reader must decide**,
 and the footnotes are where it moved. Splitting the apparatus at its superscripts
@@ -33,17 +29,13 @@ which is what a rule that will not guess looks like when it declines.
 evidence and puts the figure on the right part of the right page; the anchor the
 edition wants — where the prose says "(Fig. 87, a)" — is a *link*, written by
 `figrefs` at generation and resolved when the page is served. Those are two
-different facts and both are now recorded, so the pass no longer asks a reader to
-trade one for the other. Note that `context._figures_on_page` withholds geometry
-from the *model* deliberately — placing a figure is not the collator's competence
-— and this reads it anyway. Not an inconsistency: a rule cannot be talked into
+different facts and both are recorded. `context._figures_on_page` withholds
+geometry from a reader's payload and this reads it: a rule cannot be talked into
 anything by what it sees, so it may use what a model may not.
 
 **The page it writes is the edition's, into `tei/`, and nobody edits it**
-(`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). It
-once wrote a baseline into `mz/tei/` for a collator to copy and edit, and every
-upstream change then left that copy behind; every judgement a page needs is a
-store's now, joined here on every run.
+(`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). Every
+judgement a page needs is a store's, joined here on every run.
 
 **The paragraphs are the keyed zones, and this reads no raster at all.**
 `zones.paragraph_starts` measures first-line indents off the scan and used to *cut*
@@ -63,10 +55,9 @@ first line's indent as `zones opens` measured it off the raster and wrote it to
 `data/opens.json`; seeding it from the zone label instead would leave `tei seam`
 comparing a value with itself — the one-witness collapse, in the one place the
 project has already paid for it twice. The generator also writes
-`<!-- zone-opens: … -->`, the *other* witness, off the keyed label. It used to
-write no `opens:` at all and leave a collator to read the indent by eye on every
-page; a measurement that agreed with the keying on every page that has a
-witness took that over (`docs/decisions.md`).
+`<!-- zone-opens: … -->`, the *other* witness, off the keyed label. The
+measurement is trusted because it agreed with the keying on every page that has
+a witness (`docs/decisions.md`).
 """
 from __future__ import annotations
 
@@ -187,8 +178,8 @@ NOTES_ZONE = "MarginTextZone-Notes"
 OTHER_ZONE = "MainZone-Other"
 
 
-#: `@n` is the digit, not the raised glyph. Three reasons and they agree: the
-#: collator contract has always specified an integer, `.noteref` raises and shrinks
+#: `@n` is the digit, not the raised glyph. Three reasons and they agree:
+#: `validate` warns on a non-integer marker, `.noteref` raises and shrinks
 #: whatever `@n` holds so a superscript character there is superscripted twice, and
 #: the number is what a reader cites. Written out rather than reached through
 #: `unicodedata.normalize("NFKC", …)`, which would do it — and which CLAUDE.md
@@ -303,25 +294,18 @@ def _figures_with_geometry(ref: str, root: Path,
     """The page's figures — number, caption, and where the box sits — top first.
 
     **`_figures_on_page` deliberately drops geometry and this deliberately keeps
-    it**, and the two are not in tension. That function builds the *model's*
-    payload, where geometry is withheld on purpose: placing a figure is not the
-    collator's competence, and handing it coordinates invites it to place one by
-    eye instead of finding the sentence that says "(Fig. 87, a)". This is a rule
-    reading a store a human keyed, which is the other half of the same design —
-    the generator may use what the model may not, because a rule cannot be
-    persuaded by what it sees.
+    it**, and the two are not in tension. That function builds a reader's
+    payload, where geometry is withheld on purpose: coordinates invite a model to
+    place a figure by eye instead of finding the sentence that says "(Fig. 87,
+    a)". This is a rule reading a store a human keyed — the generator may use
+    what a model may not, because a rule cannot be persuaded by what it sees.
 
-    Deduped on the caption exactly as `_figures_on_page` dedupes, so the two
-    pictures sharing fig. 253's caption are one figure here too. The survivor is
-    the topmost, `paired` having sorted by position already.
-
-    **That fold is `figures.figure_boxes`' now, and this keeps only the three
-    fields the emitter uses.** It was written out here as well, and two copies of
-    one rule is the shape this project treats as a defect: nothing held them
-    together, so a change to either would have been invisible until a page came
-    out wrong. What stays here is the projection, because the geometry that
-    function also returns is exactly what a *placement* rule may read and the
-    model may not — the asymmetry above, unchanged.
+    **The fold is `figures.figure_boxes`', and this keeps only the fields the
+    emitter uses.** Both functions project it, so they dedupe alike: the two
+    pictures sharing fig. 253's caption are one figure, the topmost, `paired`
+    having sorted by position already. It also means `validate`'s figure check,
+    which reads `_figures_on_page`, and the `<figure n>` written here are one
+    witness, not two.
     """
     from .figures import crop_keys, figure_boxes, unnumbered
     none = {k for u in unnumbered(root) if norm_ref(u.get("ref", "")) == ref
@@ -495,22 +479,20 @@ def _digest(ref: str, root: Path) -> str:
     """A digest of the generator's inputs: both page stores, raising if either
     is gone, then this page's measured opening and the editor's rulings.
 
-    **Coarse on purpose.** It marks when a page should be looked at again, not
-    which answer on it moved: a ruling file changing marks every page, and that
-    is the juncture `drifted` reports, not a verdict that any of them is wrong.
-    The rulings joined it with the measured opening because a change to either
-    changes a page as surely as an edit to `gt/ocr/` does, and an input the
-    digest leaves out is a change `tei diff` would attribute to review.
+    **Coarse on purpose.** It names the inputs a page was built from, not which
+    answer on it moved: a ruling file changing moves every page's digest. The
+    rulings and the measured opening are in it because a change to either
+    changes a page as surely as an edit to `gt/ocr/` does. It rides in the page's
+    producer record (`_producer`), and nothing compares it with anything.
 
     **What it names, by scope.** This page's own entry wherever a store is keyed
     by page — its line corrections, its figure boxes and captions, its
     opening, the figure-number entries naming it — so an edit to
     another page does not move this one. The book-wide tables whole: the ToC the
     headings join, the authorities the citation guard reads, the keying rules,
-    the editor's rulings. **The entity store is left out on purpose** (the
-    rulings proposal in `docs/open-questions.md`): a curation would mark every
-    reviewed page at once. Freshness does not rest on this list — `generate`
-    compares the built bytes — so what is out here costs `drifted` only.
+    the editor's rulings. **The entity store is left out on purpose**: a curation
+    would move every page's digest at once. Freshness does not rest on this list
+    — `generate` compares the built bytes.
     """
     from .corrections import lines_path
     from .figures import fig_dir, number_patches, unnumbered
@@ -986,23 +968,19 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
     one category over from glyphs.
 
     So the wrap says only "a ratified token sits here", and the gate refuses a
-    lang-less `<foreign>` — which turns every one into a question the reviewer has
-    to answer: name the language, or unwrap it because it was never a foreign form.
+    lang-less `<foreign>` — which turns every one into a question a row in
+    `rulings/languages/` answers: a language, or `none` because it was never a
+    foreign form.
 
-    **The handle used to be empty**, and that was right when the collation pass
-    authored the whole file from a plaintext draft: a model that never typed the
-    glyphs could not corrupt them, and `tei expand` filled them in from `gt/ocr/`
-    afterwards. That argument died when the generator started writing the file.
-    A rule copies these characters exactly as it copies every other character on
-    the page, so putting them in costs nothing in fidelity — while leaving them
-    out cost the reviewer a lookup from `index="7"` to `tier1_terms[7]` *before it
-    could judge the language*, which is a judgement about a word it cannot see.
-    `1-032` is what that costs when `tei context` is unavailable: fourteen
-    numbered blanks, and a collator that went to the raster to find out what they
-    said.
+    **The handle holds its glyphs.** A rule copies these characters exactly as it
+    copies every other character on the page, so putting them in costs nothing in
+    fidelity, while an empty `index="7"` would leave whoever judges the language
+    a lookup into `tier1_terms[7]` before they could see the word — on `1-032`,
+    fourteen numbered blanks.
 
-    `@index` stays, and is what `tei expand` verifies the text against before
-    stamping `#gt`. Located per line and then translated to block offsets, rather
+    `@index` is the form's `tier1_terms` row, and marks the question open: the
+    reading view and `validate` read it as such, and a language ruling takes it
+    off on the next run. Located per line and then translated to block offsets, rather
     than searched for in the joined block: `tier1_terms` reports which line it
     found a token on, and a token occurring on two lines would otherwise resolve
     to the first both times.
@@ -1025,8 +1003,8 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
             if i < 0:
                 # The token was found on this line by `tier1_terms` and is not in
                 # the joined text — a broken word rejoined onto its neighbour.
-                # Skipping is right: `detector_flags` still carries it, so the
-                # reviewer is told to read the page rather than handed a handle
+                # Skipping is right: `detector_flags` still carries it, so a
+                # reader is told to read the page rather than handed a handle
                 # pointing at half a word.
                 continue
             pos = i + len(t["text"])
@@ -1037,19 +1015,15 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                 continue
             elif not is_tier1(ruled[0]):
                 # German, Russian, Latin: no Tier-1 glyphs to stamp, so no inner
-                # element and no handle — `tei expand` resolves only under a
-                # Tier-1 language, and an `@index` left behind is not TEI.
+                # element and no handle — an `@index` left behind is not TEI.
                 tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">',
                         "</foreign>")
             else:
-                # **Expanded here, not by a later pass.** The text is
-                # `tier1_terms`' — the adjudicated glyphs out of `gt/ocr/`, which
-                # is all `tei expand` ever checked it against — so the glyphs
-                # are `#gt` as written (`validate.ADOPTED`, spelled out: that
-                # module imports this one), and `validate` re-derives the claim
-                # from `gt/ocr/` on every run. No page is authored any more
-                # (`docs/decisions.md`, "The TEI is a join"), so there is no
-                # collated copy for an expand step to stamp.
+                # The text is `tier1_terms`' — the adjudicated glyphs out of
+                # `gt/ocr/` — so the glyphs are `#gt` as written
+                # (`validate.ADOPTED`, spelled out: that module imports this
+                # one), and `validate` re-derives the claim from `gt/ocr/` on
+                # every run.
                 tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">'
                         '<seg resp="#gt">', "</seg></foreign>")
             spans.append((base + i, base + i + len(t["text"]), *tags))
@@ -1211,8 +1185,8 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     Each `@resp` is a claim about its own element. The outer says which entity
     this string names, which is the alias table's judgement applied by rule;
     the inner says a ratified token sits here, and still carries no `xml:lang`,
-    so the collator's question is untouched and `tei expand` still stamps `#gt`
-    on the element that holds the glyphs. `validate`'s rule that `#mz` is
+    so the language question is untouched and a ruling still nests the `#gt`
+    `<seg>` inside it. `validate`'s rule that `#mz` is
     confined to entity reference "and never carries a glyph" is honoured
     literally: the element carrying `#mz` has no text of its own.
 
@@ -1345,16 +1319,15 @@ def _figref_spans(full: str, names: set[str]) -> list[tuple]:
     way.** A rule reads a printed string, applies a table a human keyed, and
     stamps `#mz` on what it wrote; `validate` re-derives every one of them from
     the page's own text on every run, so a mark whose text was edited afterwards
-    fails rather than going stale. It used to happen in the renderer instead,
-    where the collator could not see it and nothing checked it — the whole reason
-    for moving it here.
+    fails rather than going stale. Marked in the renderer instead, it would be in
+    no file and checked by nothing.
 
     **Another author's plate is not marked at all.** Bogoras cites Nelson,
     Murdoch and Sauer by plate number in his footnotes, in the words he uses for
     his own, and `Sauer, Plate XIV` collides with this book's Plate XIV outright.
     Refusing is the safe direction and it belongs here rather than downstream: a
-    mark the edition is bound to decline is a question put to the collator that
-    the store had already answered.
+    mark the edition is bound to decline is a question put to a reader that the
+    store had already answered.
 
     `before` is the block up to the reference, which is where the citing name
     stands — `Murdoch, Eskimo Bows, Plate X, Fig. 27` is one footnote, and the
@@ -1372,10 +1345,9 @@ def _figref_spans(full: str, names: set[str]) -> list[tuple]:
 def _emit(full: str, spans: list, indent: str) -> str:
     """The block's text with its spans marked, printed line breaks preserved.
 
-    **The printed line breaks are kept**, as the hand-collated pages keep them.
-    They cost nothing — TEI collapses whitespace in prose — and they are what lets
-    a reviewer read the file against the raster a line at a time, which is the
-    comparison the whole pass is built on. A span that straddles one keeps it: the
+    **The printed line breaks are kept.** They cost nothing — TEI collapses
+    whitespace in prose — and they are what lets anyone read the file against
+    the raster a line at a time. A span that straddles one keeps it: the
     break is inside the element, where it belongs.
 
     **Containment nests; anything else is still first-one-wins.** A span wholly
@@ -1665,7 +1637,7 @@ def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
     function and not two. The generator marks up a block at a time, so an alias
     straddling a printed line break inside one — "the Jesup North / Pacific
     Expedition" on `1-021` — is found and linked; `tei context` reports the same
-    hits to the reviewer, and if it derived its own text differently the table
+    hits as `entity_hits`, and if it derived its own text differently the table
     and the file would disagree about which questions are still open. They would
     disagree quietly, and in the direction that makes the file look finished.
     """
@@ -1756,7 +1728,7 @@ def build(ref: str, root: Path = Path("."),
 
     by_line: dict[int, list[dict]] = {}
     # `keys=False`: the generator buckets by `line` and writes `index`; the
-    # `key` column is the collator prompt's and costs a corpus walk to build.
+    # `key` column is `tei context`'s and costs a corpus walk to build.
     for t in tier1_terms(ref, root, keys=False):
         by_line.setdefault(t["line"], []).append(t)
 
@@ -2685,8 +2657,8 @@ def build(ref: str, root: Path = Path("."),
     # file actually carries is the thing a reviewer meets, and a counter kept
     # alongside can disagree with it.
     doc_body = "\n".join(body)
-    # A judged form's handle is on its inner `<seg>`; an unjudged one's on the
-    # `<foreign>` itself. Both are handles `tei expand` resolves.
+    # An unruled form's handle is on the `<foreign>` itself. A ruled form has
+    # none (`_tier1_spans`), so the `<seg index=` term counts nothing.
     rep["handles"] = doc_body.count("<foreign index=") + doc_body.count("<seg index=")
     rep["langs_ruled"] = doc_body.count("<foreign xml:lang=")
     # Two things now carry `#mz` and they are two different acts, so they are

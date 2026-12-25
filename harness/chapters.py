@@ -16,11 +16,9 @@ from a chapter's opening leaf to the leaf before the next one opens, and a leaf
 between them that holds no text — a plate, a blank — is in the chapter because
 the binding put it there, with nothing inferred about what it is.
 
-**Read from whichever page the edition would render**, the signed page over the
-draft (`tei_html.page_source`), and regardless of whether this sitting shows
-drafts. Where a chapter *is* is a fact about the text; whether a reader may see a
-leaf of it is the view's question, and answering the first from the second would
-make the edition's chapters vanish whenever drafts were hidden.
+**Read from the page the edition renders** (`tei_html.page_source`). Where a
+chapter *is* is a fact about the text; whether a reader may see a leaf of it is
+the view's question, and the first is not answered from the second.
 
 **Nothing is derived past a gap.** A chapter whose opener is missing, or found
 twice, gets no run — and neither does the chapter before it, whose end is the
@@ -57,7 +55,7 @@ _BEFORE = etree.XPath("preceding::text()[normalize-space()][ancestor::t:body]",
 
 
 def _sources(root: Path) -> dict[str, Path]:
-    """`{ref: page file}` — the signed page where there is one, else the draft."""
+    """`{ref: page file}` — the page `tei_html.page_source` renders."""
     from .tei_html import page_source, readable
     out = {}
     for ref in readable(root):

@@ -319,7 +319,7 @@ positives at 96.8% recall**:
 
 The mode is the statistic the bimodality calls for and behaves accordingly — it
 finds all but 9 boundaries in the corpus, the best recall of anything measured. It
-is not in the code because the collation path spends false positives, not misses:
+is not in the code because `tei generate` spends false positives, not misses:
 a spurious cut lands in a generated page. **If the decoder path is ever scored on
 its own, the mode is where to start.**
 

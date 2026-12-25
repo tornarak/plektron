@@ -15,7 +15,7 @@ manifest's `lang` against the table without joining a cycle.
 
 **Codes are BCP-47 shortest.** `ru`, not `rus`; `la`, not `lat`; `ckt`, because
 no two-letter code exists for Chukchi. The reason is not tidiness — this is the
-string a collator writes into `xml:lang` on a page, and the string
+string `tei generate` writes into `xml:lang` on a page, and the string
 `edition/authorities.json` already carries in its own `lang` field. A vocabulary
 that disagreed with either would be a fourth spelling of the same fact.
 

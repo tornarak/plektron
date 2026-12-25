@@ -45,7 +45,7 @@ rows worth reading and what a rise in each one means.
 **The prompt names no page.** Each reader runs `ocr claim`, which takes the next ref
 off the queue atomically and prints that page's survey. Identity of the first turn
 is what caches, so a ref written into a prompt costs every sibling the whole shared
-context — which is why `ocr dispatch`, which rendered one prompt per page, is gone.
+context.
 
 The reading half parallelises; **the adjudication half does not**, so the human
 takes the pages one at a time afterwards, through one review server for the whole

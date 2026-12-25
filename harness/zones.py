@@ -611,8 +611,8 @@ def is_exempt(ref: str, root: Path = Path("."),
 
     **The one predicate, so that no caller spells the test itself.** Roughly thirty
     sites across nine modules used to compare the split against the string
-    `"exempt"`, and two of them — `dispatch.survey` and `dispatch.collate_survey` —
-    did not read the split at all but tested for a filename inside `_exempt.lst`.
+    `"exempt"`, and two of them — both dispatch surveys — did not read the split
+    at all but tested for a filename inside `_exempt.lst`.
     That second form **fails open**: the day the list is renamed or its shape
     changes, the test returns `False` and the pass starts dispatching agents at
     plates, silently and with no error to notice. A refusal that quietly stops

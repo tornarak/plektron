@@ -3,7 +3,7 @@
 Two halves under one group, and the split is worth naming because the group used
 to be only the first. **The reports** are frequency arms over restored ground
 truth in `gt/ocr/` — misses to file, forms to compare against, marks, affixes,
-n-grams — plus `glosses`, which reads committed TEI instead and says so in its
+n-grams — plus `glosses`, which reads `tei/` instead and says so in its
 help rather than letting the group heading imply one store. They are report-only
 and exit 0. `conflicts` is the only one that consults a *ruling*,
 `config/marks_exempt.json`; it is here rather than beside `proposal marks` because
@@ -39,7 +39,7 @@ def register(cli):
     g = group(cli, "lexicon", "the edition lexicon — one entry per Tier-1 form "
               "an editor has written a note about — plus the frequency reports "
               "over the native corpus and the term<->gloss dictionary from "
-              "committed TEI",
+              "tei/",
               section="Apparatus and reports")
     add = lambda name, fn, **kw: action(g, name, lambda a: _emit(a, fn), **kw)
 
@@ -209,7 +209,7 @@ def register(cli):
              "the table is extended from [off]")
 
     add("glosses", glossary,
-        help="the corpus's term<->gloss pairs from committed TEI — "
+        help="the corpus's term<->gloss pairs from tei/ — "
             "the dictionary the <gloss target> links make queryable. Pairs come "
             "from @target and never from containment, so terms nobody has linked "
             "are reported as a count rather than guessed at. `scope` is the frame "
@@ -222,9 +222,9 @@ def register(cli):
     p = action(g, "new", run_new,
                help="scaffold an entry at `status: proposed`. **The identity is "
                "the form itself** — the exact string as the page sets it, NFD, "
-               "with no language: a form only becomes `ckt` when a collator "
-               "judges it, and most of the corpus is unjudged, so a key holding "
-               "a language would leave those forms unaddressable. The file is "
+               "with no language: a form's language is a ruling in "
+               "rulings/languages/, not part of the form, so a key holding a "
+               "language would leave an unruled form unaddressable. The file is "
                "named by the form's address (`addresses.lexicon_name`), the "
                "same `<stem>-<hash8>` its card is served at, so nobody names it"
                "\n\nFORM: the form, e.g. `Kuluˊči`")

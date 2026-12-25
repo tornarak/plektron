@@ -45,8 +45,7 @@ WORKSPACE_JSON = "workspace.json"
 STEM_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*$")
 
 #: What a manifest may say about going public: `edition` publishes the text's
-#: `tei/`, and absent keeps it off the site. There was a `drafts`/`collated`
-#: choice while two stores of pages stood side by side; there is one now.
+#: `tei/`, and absent keeps it off the site.
 PUBLISH = frozenset({"edition", None})
 #: The agents a text's reading pass may dispatch, by their file under
 #: `.claude/agents/`: The Chukchee's raster reader, and the 1900 Materials' pass over

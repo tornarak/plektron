@@ -233,11 +233,13 @@ def _as_folio(v) -> int | None:
 def folio_index(root: Path = Path(".")) -> dict[int, list[dict]]:
     """`{folio: [{"ref", "witness"}, …]}`, strongest witness first.
 
-    Re-derived on every call from three independent witnesses and never persisted,
-    which is what makes the two lower ranks admissible at all: they assert nothing
-    on their own authority and fail rather than go stale.
+    Re-derived on every call from three witnesses and never persisted, which is
+    what makes the lower ranks admissible at all: they assert nothing on their
+    own authority and fail rather than go stale.
 
-      1. `tei`            the committed `<pb n>`. A human collated the page.
+      1. `tei`            the generated `<pb n>`. `tei generate` takes it from
+                          `context._running_title`, so it and witness 3 are one
+                          witness, not two.
       2. `apparatus`      a store's own `ref`/`folio` pair. `authorities.json`
                           alone places folios 3-9 at `1-023`-`1-029`; a human read
                           those off the scan while keying the store.

@@ -50,7 +50,7 @@ The second attempt narrows the claim until it is checkable. Three things change:
   worst-case over the 20 line-precise `gt/ocr` pages, 11 px over the 45 keyed by
   hand — because either alone would have missed one of the two failures.
 - **Training runs on figure-blotted rasters** (`harness zones blot`,
-  `scans/w-figs-blotted/`, painted **white** — `lines --blot`'s conspicuous pink and
+  `scans/w-figs-blotted/`, painted **white** — `ocr blot`'s conspicuous pink and
   blue are for a human and would be a feature the model could key on). Whether a
   paragraph wraps around an illustration is a fact about the ink and not about the
   coding, so the figures come out before the segmenter ever sees the page. The
@@ -125,8 +125,8 @@ The `mz/` half is the one with teeth. A segmenter asked about a leaf does not
 decline; it finds the column anyway. 32 predictions outlived a ruling and carried
 98 zones — 57 `MainZone-P`, 27 `MainZone-Other`, 9 `RunningTitleZone` — against 1
 in ground truth, several of them paragraphs on blank paper. Nothing read them
-because `gt/` outranks `mz/` in the view, which is a fact about today's consumers
-and not a property of the store.
+because today's consumers read `gt/`, which is a fact about the consumers and not
+a property of the store.
 
 Two predicates follow, and keeping them apart is the point. `has_zones` is a
 **file** question and is what `present` and `paras_zones` ask; `keyed` is "has a
@@ -235,18 +235,17 @@ and `train score zones` would read whichever lists happened to be lying there re
 which model it was scoring. Nothing detected that.
 
 **Its output does not go in `gt/zones/`, and this is the store rule rather than a
-preference.** Three directories, and the third is a view:
+preference.** Two directories:
 
     gt/zones/     what a human has been through. Tracked.
     mz/zones/     what the model emitted. Derived, ignored.
-    zones/        the read view over both, the human file always winning.
-                  Derived, ignored.
 
-Exactly the shape `ocr/` has over `gt/ocr/`, and for the reason that layout was
-adopted: a file's role must not live only in the directory holding it, so the two
-real stores never alias and the view is the only thing that joins them. **Reads may
-resolve through `zones/`; writes name `gt/zones/`.** `save_zones` takes no store
-argument at all — there is no parameter in which a caller could name somewhere else.
+The shape `mz/ocr/` has beside `gt/ocr/`, and for the same reason: a file's role
+must not live only in the directory holding it, so the two stores never alias.
+**Every read names one; writes name `gt/zones/`.** No view joins them
+(`docs/decisions.md`, "The views were a second name for one store"). `save_zones`
+takes no store argument at all — there is no parameter in which a caller could
+name somewhere else.
 
 Four properties worth knowing before touching any of it:
 
@@ -255,20 +254,20 @@ Four properties worth knowing before touching any of it:
   happens in the editor. A store that normalised its own contents could no longer
   tell you what the model did, which is the only question it exists to answer.
 - **A prediction is measured, never gated.** `harness zones check --store mz` runs the same
-  checks and always exits 0; `--from gt` (the default) is unchanged and still gates.
+  checks and always exits 0; `--store gt` (the default) still gates.
   A raw polygon fails the fixed-measure width check by construction, so gating there
   would be permanent known-false noise — and a machine store could then block a build
-  that has nothing to do with it. `--from` takes a closed set of two and deliberately
-  **not** a free directory path, unlike `lines`/`zoom`/`review`/`restore`: a free path
-  is how a check ends up compared against its own input, and checking through the
-  view would blend ratified and unratified pages under one verdict.
+  that has nothing to do with it. `--store` takes a closed set of two and deliberately
+  **not** a free directory path: a free path is how a check ends up compared against
+  its own input, and a blend of the two would put ratified and unratified pages
+  under one verdict.
 - **The editor is the only route from one store to the other.** `/` and `?` cycle a
-  store selector — `zones` (the view, default), `gt`, `mz`, and `paras` (gt with the
-  paragraph rule applied, computed on open and stored nowhere) — **orthogonal to the
-  itinerary**: the itinerary picks the pages, the selector picks whose reading of
-  them you see. A pinned store holding nothing reports **nothing shown** rather than
-  falling back, because "the model produced nothing here" and "nobody has keyed this"
-  are both answers and a selector that silently redirected would merge them. `mz`
+  store selector — `gt`, `mz`, `llm` (`mz` with the review agent's edits applied)
+  and `paras` (gt with the paragraph rule applied), the last two computed on open
+  and stored nowhere — **orthogonal to the itinerary**: the itinerary picks the
+  pages, the selector picks whose reading of them you see. A pinned store holding
+  nothing reports **nothing shown** rather than falling back, because "the model
+  produced nothing here" and "nobody has keyed this" are both answers and a selector that silently redirected would merge them. `mz`
   shows as an *unsaved proposal*, opening clean so navigating past it writes nothing;
   promoting it takes an edit or an explicit save, and the save goes to `gt/zones/`
   whichever store was on screen — the shape `proposal.json` → `decision.json` →

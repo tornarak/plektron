@@ -1,7 +1,7 @@
 """The gate on a generated page: every checkable promise the generator and the
 stores it joins make, checked on the page itself.
 
-Exit contract: ERRORS block (the model must fix and re-run); WARNINGS accompany
+Exit contract: ERRORS block (fix the store or the rule, and regenerate); WARNINGS accompany
 (human review queue); WORKLIST is the Tier-1 lookalike census plus the page's
 provenance state — by design not a failure (keying spec §4, two-scope dashboards).
 
@@ -9,9 +9,7 @@ The firewall here is a **provenance** check and not a text-agreement one. Every
 Tier-1 span declares its rank in `@resp`, a model's ruling only ever renders
 `#llm`, and `--ratified` switches the expectation for a page a human has been
 through. What this file deliberately does *not* do is compare Tier-1 text against
-`catmus_draft`; see the long comment at the old check's site for why that was
-unsatisfiable against real recognizer output and a tautology against a model's own
-reading.
+an upstream file (`docs/decisions.md`, "What the firewall is not").
 """
 from __future__ import annotations
 
@@ -64,11 +62,11 @@ PROPOSED = "#llm"
 RATIFIED = "#ed"
 # The adopted rank, and the one that needed an argument rather than a slot.
 #
-# A span `harness tei expand` filled did not have its glyphs read by the collation
-# pass at all: they were copied whole out of `gt/ocr/`, where a human adjudicated
-# every mark at the raster. So `#llm` is *false* about it — no model chose those
-# characters — and `#ed` is false too, since no human read this TEI. The human act
-# the firewall requires did happen; it happened one artifact upstream, and the
+# A `#gt` span's glyphs were read by no model: `tei generate` copies them whole
+# out of `gt/ocr/`, where a human adjudicated every mark at the raster. So `#llm`
+# is *false* about it — no model chose those characters — and `#ed` is false too,
+# since no human read this TEI. The human act the firewall requires did happen;
+# it happened one artifact upstream, and the
 # honest record of that is its own rank rather than a promotion.
 #
 # **It is not taken on trust.** Every `#gt` span is checked against
@@ -205,8 +203,7 @@ NAME_IDENTITY_ATTRS = ("key", "nymRef")
 # The same deferral on <bibl>, which marks a citation's extent and nothing more. The
 # attributes differ because TEI spells bibliographic identity differently — @corresp
 # and @sameAs point a citation at the work it names — but the rule is one rule: this
-# pass records that a work is being cited, never *which* work. `find authority` is
-# read while collating and its answer is not written down; `edition/authorities.json`
+# pass records that a work is being cited, never *which* work. `edition/authorities.json`
 # keys belong to the annotation pass, which resolves them with the whole corpus in
 # view rather than one page at a time. The printed list is open ("For other
 # authorities see references in the text"), so a body citation outside it is expected
@@ -261,17 +258,16 @@ MEASURE_IDENTITY_ATTRS = ("unit", "quantity", "commodity")
 # **This is a witness, not a verdict.** `@part` is the verdict and `harness tei seam`
 # is the only thing that writes one, from the page that holds both ends of the gap —
 # so the two are not one fact in two places. What they are is a fact and the evidence
-# for it, and the evidence had nowhere to live: of the three witnesses the collation
-# rules name, two survive into the TEI (the previous page's tail, this page's opening
+# for it, and the evidence had nowhere to live: of the three witnesses to a seam,
+# two survive into the TEI (the previous page's tail, this page's opening
 # text) and the third does not. **The first line's indent is the positive witness —
 # a paragraph opening indented is a new one, running flush to the measure continues
 # one — and it exists only on the image.** A coordinator reading finished TEI cannot
 # recover it, and re-deriving it means reopening rasters, so it is measured once and
 # written down.
 #
-# It was a collator's to read by eye, on every page, while the pass wrote its own
-# seam and then while it was dispatched; the measurement took it over once it agreed
-# with the keyed labels everywhere both spoke (`docs/decisions.md`).
+# Measured rather than read by eye, because the measurement agrees with the keyed
+# labels everywhere both speak (`docs/decisions.md`).
 #
 # One comment on every page, which is a cost worth naming. It earns it because ~70%
 # of text pages open mid-paragraph, so the question is live nearly everywhere —
@@ -619,11 +615,11 @@ def _check_ids(r: Report, root, ctx: dict | None) -> None:
             continue
         npath = tei_path(expect, croot)
         if not Path(npath).exists():
-            # Honest null, same shape as `prev_tail`: the neighbour is not
-            # collated, so the pointer is unresolvable rather than wrong.
+            # Honest null, same shape as `prev_tail`: the neighbour has not
+            # been generated, so the pointer is unresolvable rather than wrong.
             r.warnings.append(
-                f'@{p["attr"]}="#{p["id"]}" cannot be resolved — {expect} is not '
-                "collated yet")
+                f'@{p["attr"]}="#{p["id"]}" cannot be resolved — {expect} has not '
+                "been generated")
             continue
         target = idmod.ids_in(etree.parse(str(npath)).getroot())
         if p["id"] not in target:
@@ -666,11 +662,9 @@ def _opening_witness(body, q, r) -> None:
     """The `opens:` comment: present, leading, and one of the three.
 
     **Checked as the first comment after `<pb>`, not as the first node.** The
-    collation rules also put a folio-disagreement comment immediately after `<pb>`,
-    and two comments cannot both be immediate — an unordered pair would fail
-    validation according to which one the author happened to write first, and a gate
-    that fires on authoring order teaches its reader to work around it. So the order
-    is fixed, `opens:` leads, and the comments after it are not this check's business.
+    generator can put another comment after `<pb>` (no folio parsed), and two
+    comments cannot both be immediate. So the order is fixed, `opens:` leads, and
+    the comments after it are not this check's business.
     """
     # **After `<pb>`, and the walk starts there rather than at the first node.** A
     # comment is not an element, so the "pb is the first element" check above steps
@@ -819,10 +813,8 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
     that reads correctly under it.
 
     Returns `(marked, unmarked)`. **A printed reference with no mark is a
-    worklist line and not an error**, on entity-link terms and for a sharper
-    reason: deleting a mark the sentence does not support is precisely what a
-    collator is being shown it for. The count says how many, so a page nobody has
-    read is not indistinguishable from one where every deletion was somebody's.
+    worklist line and not an error**, on entity-link terms: the page is out of
+    date with the rule, not wrong. The count says how many.
     """
     cited = apparatus.authority_names(
         Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
@@ -892,8 +884,8 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
                                 f"which is not a declared rank")
             # Taken off the expected set whatever the rank, because the other
             # direction asks whether a printed reference is *marked* and a
-            # collator's own `#llm` mark answers that as well as a rule's. Only
-            # the re-derivation below is `#mz`'s: a reading is not re-derivable,
+            # `#llm` mark answers that as well as a rule's. Only the
+            # re-derivation below is `#mz`'s: a reading is not re-derivable,
             # which is the whole difference between the two ranks.
             hit = want.pop((start, end), None)
             if resp != RULED:
@@ -917,19 +909,16 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
                     f'<ref n={el.get("n")!r} resp="{RULED}"> — the page prints '
                     f"{says} here. A rule-applied mark that disagrees with the "
                     f"rule is the stale stamp {RULED} exists to prevent")
-        # The other direction: what the page prints and no mark covers. A page is
-        # collated after it is generated, so a rule that widened afterwards leaves
-        # a reference plain here — indistinguishable, from outside, from one a
-        # collator deleted on purpose.
+        # The other direction: what the page prints and no mark covers. A page
+        # generated before a rule widened leaves a reference plain here.
         unmarked += len(want)
         for s in sorted(want.values(), key=lambda s: s["start"]):
             printed = ("Plate " if s["kind"] == "plate" else "Fig. ") + s["number"]
             if s["plate"]:
                 printed += f" (Plate {s['plate']})"
             r.worklist.append(
-                f"{printed} is printed here and carries no <ref> mark. Either it was "
-                f"generated before the rule found it — `harness tei generate "
-                f"--force` — or a collator judged it not a reference")
+                f"{printed} is printed here and carries no <ref> mark: the page was "
+                f"generated before the rule found it — `harness tei generate`")
 
     # **A mark the check never reached is the state this whole arrangement
     # exists to refuse.** An unchecked `#mz` is indistinguishable from a checked
@@ -970,7 +959,7 @@ ROMAN_FOLIO = re.compile(r"[IVXLCDM]+|[ivxlcdm]+")
 def _rule_line_and_division(root, q, ctx, r: Report) -> None:
     """Neither element belongs in a page file. ALTO holds the line record, and a
     page is div-less because a chapter spans a hundred of them —
-    `docs/edition.md` and the collator's contract carry the reasoning."""
+    `docs/edition.md` carries the reasoning."""
     # **A bare `<lb/>` is a line record, which ALTO holds; `<lb n>` is not.**
     # The 1900 *Materials* numbers its texts' lines in the margin, and
     # `generate.margin_numbers` sets the printed number where its line begins:
@@ -1005,27 +994,24 @@ def _rule_notes(root, q, ctx, r: Report) -> None:
 
 
 def _rule_unexpanded_handle(root, q, ctx, r: Report) -> None:
-    """An unexpanded `index=` is not a dangling pointer — it is a file that never
-    went through `harness tei expand`, holding no text where the ratified form
-    should be. Named as the missing step rather than as a bad reference, and
-    detectable rather than merely suspected: `@index` is not a TEI attribute.
+    """An `index=` on an element carrying a Tier-1 `xml:lang`: a shape `tei
+    generate` does not write, since a ruled form's glyphs sit in a
+    `<seg resp="#gt">` and only an unruled `<foreign>` keeps a handle.
+    Detectable rather than merely suspected: `@index` is not a TEI attribute.
 
-    **Silent where the element carries no Tier-1 `xml:lang`**, because there the
-    missing step is not this one. `expand` refuses a handle whose element is not
-    a Tier-1 span — "English is not transcluded" — so telling a reviewer to run it
-    would send them to a verb that cannot help, and `foreign-lang` already says
-    what actually has to happen. Every generated page arrives with one handle per
-    ratified token, so without this the ordinary state of a page nobody has
-    touched is two errors per handle naming two different remedies, one of them
-    inert. A detector firing on the ordinary case buries the one that is not.
+    **Silent where the element carries no Tier-1 `xml:lang`.** That is the
+    unruled handle every generated page holds one of per unruled token, and
+    `foreign-lang` already says what has to happen; firing here too would be two
+    errors per handle naming two remedies. A detector firing on the ordinary
+    case buries the one that is not.
     """
     for el in root.iter():
         if (isinstance(el.tag, str) and el.get("index") is not None
                 and is_tier1(_lang_of(el, ""))):
             r.errors.append(
                 f"<{etree.QName(el).localname} index='{el.get('index')}'> was "
-                "never expanded — run `harness tei expand` to write the "
-                "ratified form in")
+                "never expanded — the generator writes the form into every "
+                "handle; `harness tei generate` rebuilds the page")
 
 
 def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
@@ -1037,20 +1023,18 @@ def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
     kind", which is a finding — but there is no fact a lang-less <foreign> can be
     recording.
 
-    It is a gate rather than a worklist because the pass cannot leave one behind
-    by accident: `harness tei generate` writes exactly this shape, one per
-    `tier1_terms` hit, precisely so the reviewer has to dispose of each. Two
-    dispositions, and both are cheap — assign the language, and `tei expand` fills
-    the ratified glyphs from `gt/ocr/`; or unwrap, because the detector is a floor
-    over inventory marks and cannot tell a Chukchee form from a German surname
-    carrying the same combining diaeresis. `Döring` on `1-022` is the standing
-    case: U+0308 is an inventory mark, `NON_ENGLISH_HITS` fires correctly, and the
-    word is ordinary German in English prose that was never foreign to mark.
+    It is a gate rather than a worklist because no page reaches it by accident:
+    `harness tei generate` writes exactly this shape, one per unruled
+    `tier1_terms` hit, precisely so `rulings/languages/` has to answer each. Two
+    answers — a language, and the generator sets the form's glyphs at `#gt`; or
+    `none`, and it unwraps, because the detector is a floor over inventory marks
+    and cannot tell a Chukchee form from a German surname carrying the same
+    combining diaeresis. `Döring` on `1-022` is the standing case: U+0308 is an
+    inventory mark, `NON_ENGLISH_HITS` fires correctly, and the word is ordinary
+    German in English prose that was never foreign to mark.
 
-    Unwrapping is the commoner answer on front matter and the rarer one in the
-    body, and nothing here leans either way — that is the judgement being asked
-    for. The check also closes a hole that predates the generator: a hand-written
-    <foreign> with text and no language used to pass in silence.
+    `none` is the commoner answer on front matter and the rarer one in the body,
+    and nothing here leans either way — that is the judgement being asked for.
     """
     for el in root.iter(q("foreign")):
         if el.get(XML_LANG):
@@ -1058,10 +1042,10 @@ def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
         span = " ".join("".join(el.itertext()).split())[:40]
         held = f"index={el.get('index')!r}" if el.get("index") else repr(span)
         r.errors.append(
-            f"<foreign {held}> carries no xml:lang — language unjudged. Assign one "
-            "(and `harness tei expand` writes the ratified form in), or unwrap it: "
-            "an inventory mark is not by itself a foreign form, and a name in an "
-            "ordinary European orthography is not one at all")
+            f"<foreign {held}> carries no xml:lang — language unjudged. Rule one in "
+            "`rulings/languages/`, or `none`: an inventory mark is not by itself "
+            "a foreign form, and a name in an ordinary European orthography is "
+            "not one at all")
 
 
 def _rule_entities(root, q, ctx, r: Report, store=None):
@@ -1074,14 +1058,12 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
 
     Returns `(store, names, untyped, refs, ruled)`.
     """
-    # Proper nouns, and the entity references over them. The pass marks
-    # *category* from the page; identity now resolves, against `edition/entities/`.
+    # Proper nouns, and the entity references over them. The page marks
+    # *category*; identity resolves against `edition/entities/`.
     #
     # **A supplied `store` is not the `tier1_terms` case.** That one is re-read
-    # from `gt/ocr/` on purpose and must never come out of `ctx`, because the
-    # pass authored the TEI *from* `ctx` and checking one against the other would
-    # make the two witnesses one. The entity store is the opposite: it is the
-    # reference this resolves identity against, not anything the pass produced,
+    # from `gt/ocr/` on purpose and never comes out of `ctx`. The entity store is
+    # the reference this resolves identity against, not anything the page holds,
     # and `load(root)` here and in `build_context` read the same files moments
     # apart. Hoisting that read out of a corpus loop shares an input; it does not
     # merge a comparison. Every verdict below is still computed from this page.
@@ -1207,8 +1189,8 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
         elif resp in (PROPOSED, ADOPTED) and occurrence_rows is not None:
             # **A link at a ruling's rank asserts `rulings/occurrences.md`**, and
             # is re-derived from it as a patch is from its file: some row on this
-            # page rules this form to this entry at this rank. The collator that
-            # once wrote such links by hand is retired, so nothing else may.
+            # page rules this form to this entry at this rank. Nothing else
+            # writes one.
             if (occurrence_form(span), ref, resp) not in occurrence_rows:
                 r.errors.append(
                     f"<{local} ref={ref!r} resp=\"{resp}\"> {span!r} does not "
@@ -1328,9 +1310,9 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
 
     **A rule's link is re-derived on the same terms as any other `#mz` link**:
     the span is still one of the contested spellings, every claimant is still
-    ratified, and the page links this card once. A collator may write one at
-    `#llm` (a reader declining to choose is a reading too); then only resolution
-    is checked.
+    ratified, and the page links this card once. One at `#llm` is a reading (a
+    reader declining to choose is a reading too); then only resolution is
+    checked.
     """
     held = dis.get(ref)
     hit = _matched_disambig(span, idx) if held is None or " ".join(span.split()).casefold() \
@@ -1480,41 +1462,21 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
     a defect. `RESP_RANKS` is the closed set, and membership in it is the real
     check.
 
-    **The verbatim-substring test against `catmus_draft` used to live here, and
-    is gone.** It enforced the *canonicity of the upstream* — every Tier-1 span
-    had to appear character-for-character in whatever `ocr/` happened to hold —
-    and that is not what the firewall is about. The firewall is a rule about
-    **hierarchies of provenance**: a glyph identity may not be *originated* by a
-    model reading a scan, and a lower-authority witness may not be promoted to a
-    higher one. It says nothing about whether some particular upstream file
-    agrees.
-
-    Anchored to an upstream instead, it was one of three things depending on what
-    the draft happened to be, and never the intended one:
-
-      * draft is a human key       -> the test binds, but only incidentally; what
-                                      binds is the human's authority, not the bytes.
-      * draft is recognizer output -> unsatisfiable. CATMuS emits no inventory
-                                      glyph at all (0% of the inventory, measured),
-                                      so every Tier-1 span fails on a correct TEI.
-      * draft is an LLM reading    -> tautology. The check compares a TEI against
-                                      its own source and passes unconditionally,
-                                      while still rendering as a verified PASS.
-
-    The replacement belongs in the TEI, not here: each Tier-1 span carries its own
-    provenance, and a ratified build refuses to emit a span whose provenance is
-    machine-proposed. Until that exists this file makes no provenance claim, and
-    `provenance-summary`'s count is a worklist item rather than a verdict — which
-    is the honest state, where a PASS on an unsatisfiable or tautological test was
-    not.
+    **No verbatim-substring test against an upstream file.** The firewall is a
+    rule about **hierarchies of provenance**: a glyph identity may not be
+    *originated* by a model reading a scan, and a lower-authority witness may
+    not be promoted to a higher one. It says nothing about whether some
+    particular upstream file agrees (`docs/decisions.md`, "What the firewall is
+    not").
 
     **`ratified` selects branches here, and never gates the rule.** It is one of
     only two rules it reaches into at all (`provenance-summary` is the other), so
     it is a parameter rather than a dispatch key.
     """
-    # The page's ratified tokens, read once. Not from the context payload: this is
-    # a check against the store, and reading it out of the same dict the pass was
-    # handed would make the two inputs one witness again.
+    # The page's ratified tokens, read once, from the store and not the context
+    # payload. The generator set the `#gt` glyphs from this same `tier1_terms`,
+    # so on a fresh page this is one witness; what it catches is a page older
+    # than the `gt/ocr/` under it.
     adopted: set[str] = set()
     if ctx is not None:
         from .context import tier1_terms
@@ -1578,8 +1540,8 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
         elif not ratified and resp != PROPOSED:
             r.errors.append(
                 f"PROVENANCE: <{name}> {span!r} claims resp={resp!r} "
-                f"({RESP_RANKS[resp]}) — this pass may only emit {PROPOSED!r} or, "
-                f"through `harness tei expand`, {ADOPTED!r}; rank rises by a human "
+                f"({RESP_RANKS[resp]}) — a page may carry only {PROPOSED!r} or, "
+                f"re-derived from gt/ocr/, {ADOPTED!r}; rank rises by a human "
                 "act, never by a pass asserting it")
         elif ratified and resp != RATIFIED:
             r.worklist.append(
@@ -1737,7 +1699,7 @@ def _rule_provenance_summary(tier1_spans: int, tier1_adopted: int,
 
     **Split by rank, because it was written when there were three.** It counted
     every Tier-1 span and called them all proposals "each needing a human reading
-    against the page" — which after `tei expand` is false about exactly the spans
+    against the page" — which is false about exactly the spans
     `#gt` exists to describe: nobody will read those against this page, the
     reading happened one artifact upstream, and demanding it again is asking for
     the retyping the transclusion removed. A worklist line naming work that must
@@ -1765,12 +1727,12 @@ def _rule_provenance_summary(tier1_spans: int, tier1_adopted: int,
 
 def _rule_relink_missing(tei_path, store, r: Report) -> None:
     """**The other direction of the same check.** `entities` re-derives the `#mz`
-    links this page *has*; nothing looked for the ones it lacks. A page is
-    collated after it is generated, so an entry ratified afterwards leaves its
-    form in plain text here — and from the outside that is indistinguishable from
-    a page whose text never printed the form at all. A worklist line, not an
-    error: the page is not wrong, it is out of date with a store that moved under
-    it, and `harness entity ratify` is what brings it up.
+    links this page *has*; nothing looked for the ones it lacks. An entry
+    ratified after the page was generated leaves its form in plain text here —
+    and from the outside that is indistinguishable from a page whose text never
+    printed the form at all. A worklist line, not an error: the page is not
+    wrong, it is out of date with a store that moved under it, and `harness
+    entity ratify` is what brings it up.
 
     **One of the three couplings**, and the reason this signature is not
     `(root, q, ctx, r)`: it reuses the `store` the `entities` rule loaded, and it
@@ -1786,7 +1748,7 @@ def _rule_relink_missing(tei_path, store, r: Report) -> None:
         r.worklist.append(
             f"{len(unlinked)} form(s) a ratified entry now claims sit unlinked "
             f"here: {'; '.join(forms[:6])}"
-            f"{' …' if len(forms) > 6 else ''}. The page was collated before the "
+            f"{' …' if len(forms) > 6 else ''}. The page was generated before the "
             f"store said so; `harness entity ratify` applies them")
 
 
@@ -1850,10 +1812,9 @@ def _rule_bibl_extent(root, q, ctx, r: Report) -> int:
         for attr in BIBL_IDENTITY_ATTRS:
             if el.get(attr) is not None:
                 r.errors.append(
-                    f"<bibl @{attr}> names which work is cited, which this pass "
-                    "does not do — `find authority` is read while collating and "
-                    "its answer is not written down; the key is the annotation "
-                    "pass's, over finished TEI")
+                    f"<bibl @{attr}> names which work is cited, which no page "
+                    "records — `find authority` answers it when the page is read, "
+                    "and its answer is not written down")
     return bibls
 
 
@@ -2172,9 +2133,9 @@ def _rule_milestones(root, q, ctx, r: Report) -> None:
     `#mz`'s whole licence is that the claim is recomputed from its store every
     run rather than trusted because it is written down. What is re-derived is
     the durable half — the ToC opens this id at the folio this page prints —
-    and not the generator's text match, deliberately: review is expected to
-    restructure the block the head sits in, and a check that failed when a
-    collator did its job would be a check nobody could satisfy honestly.
+    and not the generator's text match, deliberately: a structure patch may set
+    the block the head sits in, and a check that failed when one did would
+    refuse a correct page.
     """
     window_ids, all_toc_ids = set(), set()
     starts_here: set[str] = set()
@@ -2324,7 +2285,9 @@ def _rule_figures(root, q, ctx, r: Report) -> None:
         return
     # The page's own captions are the witness, not a set of ids the context
     # handed over: a figure anchored on the wrong page is the error worth
-    # catching, and only the book's own numbering can see it.
+    # catching, and only the book's own numbering can see it. **Not a second
+    # witness to the generator**, though: `figures_on_page` and its `<figure n>`
+    # both come from `figures.figure_boxes`.
     printed = {f["n"] for f in ctx.get("figures_on_page", []) if f["n"]}
     # Artwork `edition/figure_numbers.json` rules numbered nowhere (`3-006`'s
     # kinship chart): an answer, not a parse that failed, so it stands bare.
@@ -2347,9 +2310,8 @@ def _rule_figures(root, q, ctx, r: Report) -> None:
                 f"<figure n='{n}'> — no caption on this page prints that "
                 f"number (this page sets {sorted(printed) or 'none'})")
         if fig.get("facs") is not None:
-            # Geometry is the build's join, through `gt/fig/`. A
-            # zone id here is the pass placing a figure, which is not its
-            # competence and not checkable from the text it can see.
+            # Geometry is the build's join, through `gt/fig/`, and the
+            # generator writes no `@facs` on a figure.
             r.errors.append(
                 f"<figure facs='{fig.get('facs')}'> — figures are anchored "
                 "by the printed number; the build resolves the zones")
@@ -2394,10 +2356,11 @@ def validate(tei_path: Path, ctx: dict | None = None,
     TEI, so the schema is silent on all of them, and a file can satisfy all of
     them while using an attribute TEI never defined. See `schema.py`.
 
-    Default is the collation pass's own self-check, where a Tier-1 span may only
-    claim `#llm` and anything higher is the promotion the firewall forbids. With
-    `ratified` the page has been through a human, so `#ed` is what is expected and
-    a remaining `#llm` becomes a worklist line rather than passing unremarked.
+    Default is the generated page's check, where a Tier-1 span may only claim
+    `#llm`, or a `#gt` re-derived from `gt/ocr/`, and anything higher is the
+    promotion the firewall forbids. With `ratified` the page has been through a
+    human, so `#ed` is what is expected and a remaining `#llm` becomes a worklist
+    line rather than passing unremarked.
 
     Two modes rather than one permissive rule, because a single rule accepting both
     ranks would make the distinction unfalsifiable — which is the failure the old
@@ -2422,7 +2385,7 @@ def validate(tei_path: Path, ctx: dict | None = None,
         notes             marker/note pairing, and the printed marker's shape
         figures             <figure n> against the page's own printed numbers
         tier1-facs          a cited OCR line must be one the page supplies
-        unexpanded-handle   a surviving index= is a file `tei expand` never saw
+        unexpanded-handle   an index= on a Tier-1 span, which the generator never writes
         foreign-lang        <foreign> with no @xml:lang asserts nothing
         provenance          THE check: rank, never agreement with an upstream file
         lang-and-glyphs     declared codes, and codepoint hygiene by scope
@@ -2595,16 +2558,14 @@ def validate(tei_path: Path, ctx: dict | None = None,
         "tier1_unglossed": tier1_unglossed,
         # Entity references, and how many of them a rule wrote rather than a
         # reader. The second is not a quality measure and must not be read as one:
-        # it counts links that still *derive*, not links the sentence supports —
-        # only a collator's deletion says that, and an unreviewed page carries its
-        # rule-applied links unexamined. It is here because a page where the two
-        # numbers are equal has had no entity judged by anybody.
+        # it counts links that still *derive*, not links the sentence supports,
+        # and a page carries its rule-applied links unexamined. It is here
+        # because a page where the two numbers are equal has had no entity
+        # judged by anybody.
         "entity_refs": refs,
         "ruled_links": ruled,
         # Cross-references marked, and printed ones carrying no mark. The second
-        # is not a defect count: a collator who deleted a mark the sentence does
-        # not support is doing the job this element was put in the page for, and
-        # a page generated before the rule changed shows here too.
+        # is not a defect count: it is a page generated before the rule changed.
         "figrefs": figrefs_marked,
         "figrefs_unmarked": figrefs_missing,
         "bibls": bibls,

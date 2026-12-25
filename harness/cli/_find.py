@@ -61,7 +61,7 @@ def register(cli):
                "locator are lifted out and the lift is echoed on stderr. Several "
                "queries are pooled into one table with a `query` column, which is "
                "the ordinary case — a page's footnotes name half a dozen works, "
-               "and asking six times is six turns against a collator's budget. "
+               "and asking six times is six turns against a reader's budget. "
                "Omit to list all 74.")
     arg(p, "queries", nargs=-1, required=False, metavar="QUERY")
     opt(p, "--volume", default=None,

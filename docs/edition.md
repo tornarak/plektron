@@ -2,7 +2,7 @@
 
 Things that arrived together because none is much use alone: a store of entities
 the corpus can point at, a second store of what an editor has written about a
-native word, and a browser that shows a collated page with both beside it. This
+native word, and a browser that shows a page of the edition with both beside it. This
 document owns both stores' formats, the rule that decides when a machine may link
 a form, and the design of the view.
 
@@ -91,12 +91,9 @@ gate the provenance ranks get, for the same reason.
 
 ### Renaming one, and why the entries carry modern titles
 
-An identity is what every `@ref` holds, so moving one is cheap exactly as long
-as the corpus holds few of them. It held **none**: `tei/` had no collated page
-when this was done, and the 684 refs in `mz/tei/` are derived and come back from
-`tei generate`. That is the whole reason `harness entity rename` exists and the
-whole reason it was used when it was — the same pass a year later would mean
-amending signed pages.
+An identity is what every `@ref` holds, and every page in `tei/` is the
+generator's, so moving one costs a regeneration of the pages that hold it and no
+edit to any of them.
 
 `entity rename OLD NEW --canonical NAME` moves the file, rewrites the heading,
 and re-points every `within:` and `[[wikilink]]` in the store. Three rules in it
@@ -203,7 +200,7 @@ a reader saw a place-name — and whether that name denotes a point or a region 
 the store's business and was never recorded on the page. That equality is what
 lets `entity rename` move an entry between `place:` and `land:` while still
 refusing `place:` → `water:`; the 54 entries were migrated through the verb, with
-their `within:` chains, wikilinks and collated `@ref`s carried along, rather than
+their `within:` chains, wikilinks and the pages' `@ref`s carried along, rather than
 by a pass over the files.
 
 **The four with no name-type are why `<rs>` exists here.** `NAME_TYPES` is
@@ -214,9 +211,10 @@ refers to that entity", not "the page marked a proper noun".
 
 ### A geographic rule link is a `<name>`; every other one is an `<rs>`
 
-`entities.link_tags` is the one place the tag is chosen, because two writers emit
-rule links — `generate._entity_spans` on a fresh page, `relink` on a collated one —
-and a page disagreeing with the generator about its own markup is the drift `#mz`
+`entities.link_tags` is the one place the tag is chosen, because two modules emit
+rule links — `generate._entity_spans`, which writes the page, and `relink`, the
+matcher `tei validate`'s `relink-missing` runs for the links a page lacks — and a
+page disagreeing with the generator about its own markup is the drift `#mz`
 exists to make impossible.
 
 **The cut is what the element asserts, not confidence in the alias.** `<rs>` says
@@ -289,14 +287,14 @@ it binds `xml:lang`, `entity check`'s alias-language refusal and the lexicon
 index — and it names its witnesses as a `people:` entry, a `langarea:` shape or
 an authority's `lang`. The class was not among them, and nothing imported it.
 The lexicon is the language's encyclopedia here in the way that counts: `/lexicon`
-serves every attested form and derives each one's language from committed TEI,
+serves every attested form and derives each one's language from its ruling,
 resolved through `langs.py`. Nine of the ten glosses were `(unwritten)`.
 
-**And it was the single largest cost in the collation pass.** The
+**And it was the single largest source of entity candidates.** The
 `people:chukchi` / `language:chukchi` split made "Chukchee" ambiguous *by
-construction*, generating **423 of 1363 entity candidates — 31% of the whole
-inbox**, 1.5 judgements a page, every one asking a reader to choose between two
-entries that drew the identical map and one of which had nothing on its card.
+construction*, generating **423 of 1363 entity candidates — 31% of them**, 1.5
+judgements a page, every one asking a reader to choose between two entries that
+drew the identical map and one of which had nothing on its card.
 
 The distinction was the edition's and not the book's: **every language Bogoras
 names is its people's**, coextensive with the ethnicity, and an edition that
@@ -455,7 +453,7 @@ row cannot be answered by writing a number in a file.
 
 The column is `lang`, from the vocabulary in `harness/langs.py`: shortest
 BCP-47, so `ru` and never `rus`, `ckt` where no two-letter code exists. It is
-the same string a collated page writes in `xml:lang` and the same one
+the same string a page writes in `xml:lang` and the same one
 `edition/authorities.json` already carries, and that is the whole reason the
 spelling is not free — a fourth spelling of one code is how two stores stop
 agreeing without anyone finding out.
@@ -557,13 +555,15 @@ are mechanical:
    means this entity wherever it appears. Bare "Jesup" does not qualify even
    though one entity claims it, because the man it is named after is in the book.
 3. **The entity is ratified.** A link resting on an unaudited entry would let
-   the store's unread half into committed TEI.
+   the store's unread half into the edition.
 
 Everything failing the second or third is still surfaced — as an `<!-- entity
-candidate -->` comment in the generated page and a row in `tei context` — because
-a suggestion a reader disposes of is the point. What is refused is the *silent*
-link. **Failing the first is not a question any more: it is a link to the form's
-disambiguation**, below.
+candidate -->` comment in the generated page and a row in `tei context` — and the
+comment names what answers it: `entity ratify` for an unaudited entry, else a row
+of `rulings/occurrences.md` against its line, naming the entry or `none`, which
+links at the row's rank. What is refused is the *silent* link. **Failing the
+first is not a question any more: it is a link to the form's disambiguation**,
+below.
 
 ### A contested form links to its disambiguation
 
@@ -578,7 +578,7 @@ page links that spelling to the card once. A collision with a `proposed`
 claimant stays a candidate, on condition three's reason.
 
 **It was a question asked per page about the store.** As a candidate, the collision
-put the same choice in front of a collator up to 191 times (`Eskimo`), each answered
+put the same choice in front of a reader up to 191 times (`Eskimo`), each answered
 separately, each answer a link somebody would later want to correct; measured
 2026-12-17 the generator asked 513 such questions over 37 forms. Linked to the
 card, it asks 3 — the one collision with an unaudited claimant.
@@ -637,9 +637,9 @@ different claimants stay an error until one card lists both.
 
 **A citation still comes first.** `Boas, p. 569` resolves to the work
 (`citations.py`) and does not spend the card's link; the bare `Boas` after it gets
-the card. **`relink` does not write disambiguations**: it has no citation rule, so
-on a collated page it could not tell the cited surname from the bare one, and it
-links single licensed claims only.
+the card. **`relink` does not find disambiguations**: it has no citation rule, so
+it could not tell the cited surname from the bare one, and `relink-missing`
+reports single licensed claims only.
 
 ### The compositor's hyphen is not the word's, and the position says which
 
@@ -709,8 +709,8 @@ The two-state column made the store say things its authors did not mean.
 but the book sets it some five thousand times, and a link on every instance is
 a page the reader cannot see the prose through. The only way to keep the text
 readable was `auto: no`, which says the form *needs a reader*; the generator
-believed it and asked, 423 times over the drafts, a third of the entire
-collation inbox, every one of them re-putting a question nobody had. Seven
+believed it and asked, 423 times over the generated pages, a third of every
+entity candidate, every one of them re-putting a question nobody had. Seven
 ethnonyms accounted for 730 of 1363 candidates on that footing alone.
 
 The reader's convention answers it, and answers it *mechanically*, which is
@@ -728,26 +728,23 @@ this store is organised against.
 form is `entity check`'s error whichever of the two they say: `once` narrows how
 many links a page gets, never which entity the form means.
 
-**One predicate, four callers.** `tei generate` places these links, `tei
-validate` re-derives the ones a page has, `relink` writes the ones an entry
-ratified after collation adds, and `relink.missing` reports them. Three of the
-four had no notion of position before `once`, and each computing "is this the
-first occurrence" for itself would let them drift — a disagreement between the
-placer and the re-deriver surfaces as a stale-stamp error on a page nobody
-edited. So the rule is `entities.rule_links` and they all go through it.
+**Three callers count it.** `tei generate` places these links through
+`entities.rule_links`; `tei validate` re-derives the ones a page has, and its
+`relink-missing` check reports the ones an entry ratified since the page was
+built would add, through `relink`. The last two still count the first
+occurrence themselves. Each computing "is this the first occurrence" for itself
+lets them drift, and a disagreement between the placer and the re-deriver
+surfaces as an error on a page nobody edited.
 
 **The count is over the links a page already has, not over the text a pass can
 see.** This is `relink`'s trap specifically: everything else there works on
 unlinked text, because linked text is by definition done, and counting a `once`
 form that way finds the second occurrence with the first one hidden inside an
-`<rs>`, reads it as the first, and links it — turning once per page into twice,
-on exactly the pages that module exists to fix.
+`<rs>`, reads it as the first — turning once per page into twice, on exactly
+the pages that check exists to report.
 
-`tei validate` checks the *count* and not the position. That the link sits on
-the page's first occurrence rather than its third is `tei diff` against a fresh
-baseline, which is where a placement disagreement belongs and where a reader can
-see it; what the gate catches is the failure that is otherwise silent, two `#mz`
-links on one form.
+`tei validate` checks the *count* and not the position: what the gate catches is
+the failure that is otherwise silent, two `#mz` links on one form.
 
 ### The one thing that resolves an ambiguity, because the printer wrote it down
 
@@ -908,9 +905,11 @@ fails. `harness/tests/test_entity_links.py` pins each of those failure modes,
 because a rank that quietly stopped being checked would look exactly like one
 that was.
 
-It is confined to `@ref` on `<rs>`. A Tier-1 span claiming `#mz` is refused in
-both validation modes: a rule may say what a string refers to and may never
-originate a reading of a glyph.
+It is confined to what a store can be asked: a rule link's `@ref`, a printed
+cross-reference's `<ref>`, a heading's `<milestone>` (below), and the language a
+ratified alias states. The `<seg>` holding a Tier-1 form's glyphs claiming `#mz`
+is refused in both validation modes: a rule may say what a string refers to and
+may never originate a reading of a glyph.
 
 ### A surname's link takes in the name and title printed before it
 
@@ -970,16 +969,14 @@ made the judgement anyway: `place:anadyr` carries `Veᵋñ` as an alias, written
 a human with the corpus in view.
 
 ```xml
-<rs ref="place:anadyr" resp="#mz"><foreign index="4">Veᵋñ</foreign></rs>
+<name type="toponym" ref="place:anadyr" resp="#mz"><foreign xml:lang="ckt" resp="#mz"><seg resp="#gt">Veᵋñ</seg></foreign></name>
 ```
 
 Each `@resp` is a claim about its own element. The outer says which entity this
-string names; the inner says a ratified token sits here, still carrying no
-`xml:lang`, so the collator's question is untouched and `tei expand` still stamps
-`#gt` on the element holding the glyphs. The rule that `#mz` never carries a
-glyph is honoured **literally**: the element carrying it has no text of its own.
-All four nestings validate against `data/tei_all.rng`, and `tei expand` walks
-elements rather than positions, so it needed no change at all.
+string names; the `<foreign>` says what language it is in, at its ruling's rank;
+the `<seg>` holds the glyphs, `#gt` against `gt/ocr/`. The rule that `#mz` never
+carries a glyph is honoured **literally**: no element carrying it has text of its
+own. Every nesting validates against `data/tei_all.rng`.
 
 **Only exact coincidence fires.** A hit whose span is byte-identical to a
 handle's is wrapped; one that merely overlaps is dropped, as before. Coincidence
@@ -987,14 +984,14 @@ is the one relation that needs no opinion about where the form ends — an overl
 would mean the store and the detector disagree about the extent of the token, and
 picking a side there is the inference this refuses.
 
-The `<rs>` stays an `<rs>`, never a typed `<name>`: a rule may say *this string
-refers to that record* and not *this is a toponym*. That is why the unglossed
-gate below accepts a bare `@ref` alongside a typed name — the rule-applied link
-has no `@type` to offer, by design.
+The outer tag is `link_tags`' choice, as in bare prose: a `<foreign>` asserts no
+proper noun, so a geographic entry's link around one is a typed `<name>` and any
+other an `<rs>`. That is why the unglossed gate below accepts a bare `@ref`
+alongside a typed name — an `<rs>` link has no `@type` to offer, by design.
 
-A collator that later unwraps the `<foreign>` — deciding it was never a foreign
-span — **leaves the `<rs>` standing**. That a word names Anadyr does not depend on
-what language it is in.
+A language ruling of `none`, saying the form was never foreign, drops the
+`<foreign>` and **leaves the link standing**. That a word names Anadyr does not
+depend on what language it is in.
 
 ### The third thing it carries: a heading
 
@@ -1025,27 +1022,21 @@ run-in depths in small caps and italics.
 
 | act | who | how |
 |---|---|---|
-| propose an entry | a collator, or the coordinator | `entity new` — always `proposed` |
+| propose an entry | a model, or the coordinator | `entity new` — always `proposed` |
 | ratify one | a human | `entity ratify --commit`, or the browser |
 | amend an existing entry | a human | by hand, or the browser |
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
-| link one by reading | a collator | `resp="#llm"` |
+| rule what one occurrence names | a model, or the editor | a row of `rulings/occurrences.md`: `#llm` while `proposed`, `#gt` once ratified |
 
 **An entity is ratified once; its aliases per text.** Whether `river:kolyma` is the Kolyma is one fact, whichever book is open, so `- status:` is the workspace's. What a form means is a fact about a book, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, ratified for that text by its own `- status:` line. `entities.for_text` hands each text the shared rows and its own, its own at the table's status and never above the entity's; another text's table is not there at all. So a new text starts with only the shared forms licensed, and `entity ratify` run from it ratifies the entity and that text's table in one act. A form stands in one table of a card: a form two texts share is one row, in `## aliases`. This replaced a status line naming its texts (`ratified chukchi`), which made the *identity* per text and so ratified every row of a card at once: from the *Materials*, licensing «Колыма» [the Kolyma] would have licensed `place:paren`'s «Парень» [lad] with it. On 2026-12-24 every card's rows went to `## aliases: chukchi` en bloc, the store being *The Chukchee*'s; the four cards ratified for both texts kept theirs in `## aliases`.
 
-**Collators propose, and that is safe because a proposal is inert.** `entity new`
-writes `status: proposed`; `auto_forms` links only ratified entries; `ratify` is
-not on the collator's surface. So nothing a model mints can reach another page by
-itself. What a collator may not do is hand-edit the store or touch an entry that
-exists — an alias added to a ratified entity changes what gets linked on every
-other page, and one page is the wrong vantage for that. The guard hook enforces
-both: reads allowed, file writes refused, `entity new|list|show` on the Bash
-surface and `ratify` off it.
+**A model may propose, and that is safe because a proposal is inert.** `entity
+new` writes `status: proposed` and `auto_forms` links only ratified entries, so
+nothing a model mints can reach a page by itself.
 
-After a batch, the coordinator reads the proposals **against each other**: two
-collators meeting the same man on two pages mint two slugs for him, and only the
-coordinator sees both. Merge before ratifying, never after — a ratified id is one
-other pages' `@ref` may already point at.
+The coordinator reads proposals **against each other**: two proposals meeting
+the same man on two pages mint two slugs for him. Merge before ratifying, never
+after — a ratified id is one other pages' `@ref` may already point at.
 
 ### The mentions took the explaining off the gloss
 
@@ -1060,15 +1051,13 @@ is for once that is true is the curate-entities skill's §3.
 Every occurrence across the pages the view is serving, linked and unlinked apart:
 a linked one already carries an `@ref`, an unlinked one is an alias hit nobody has
 resolved and so is the work outstanding. `entities.occurrences` is the one
-implementation — `entity occurrences` passes committed `tei/` because it audits
-what is committed, and the reading view passes the list it is actually serving.
+implementation — `entity occurrences` passes every page in `tei/`, and the
+reading view passes the list it is actually serving (`stores.text_leaves`).
 
-**The corpus is the caller's, and that is the whole design.** Without `--drafts`
-the view serves collated pages only and 404s a generated one, so a mentions row
-naming a draft would send a reader nowhere. The sweep is over everything, cached
-on both stores' stamps — the pages and the alias table, either of which can change
-the answer — and the narrowing is a filter at the route. Keying the cache on the
-mode instead would double it to answer what a filter answers.
+**The corpus is the caller's**, so a mentions row never names a page the view
+would 404. The sweep is over everything, cached on both stores' stamps — the
+pages and the alias table, either of which can change the answer — and the
+narrowing is a filter at the route.
 
 **The source is `tei/`**, which `tei_html.page_source` resolves, handing back the
 rank with the path rather than leaving it to be read off the directory. The page
@@ -1140,7 +1129,7 @@ not a finding — most of what comes back is ordinary English — and the flag's
 mechanics are `harness/VERBS.md`'s.
 
 Status is deliberately not consulted. `auto_forms` demands `ratified` because a
-machine link into committed TEI is at stake; suppression writes nothing and only
+machine link into the edition is at stake; suppression writes nothing and only
 removes a triage flag, so the higher bar would be that reason cargo-culted
 without the stake. What makes it safe is the other half — the dictionary is
 re-derived from the store on every load, so deleting an entry starts its token
@@ -1181,22 +1170,11 @@ rulings is coming (`docs/decisions.md`, "A model's language ruling stands"). An 
 still `proposed` reaches no page as a link (`entities.for_text`), so there is no
 proposed identification in the text to mark.
 
-**`--drafts` shows it anyway, and turns the same server into a workstation over
-the generator's output.** The flag exists because `tei generate` is being fixed
-and the fastest way to judge what it emits is to read it as a page rather than as
-XML. What it does not do is blur the two: the draft is marked in the listing, on
-the page itself and beside every search hit — on the page because a URL typed
-straight in skips the listing that would otherwise carry the warning — and it is
-read-only, since a store that can be edited here is a store that needs an
-adjudication story this does not have.
-
 **What a reader is shown says nothing about how it was made.** No path, verb, field
-or rank name reaches a reader's page, on either mode; the draft and proposed marks
-stay, since unfinished work must look unfinished, and say so in plain words.
-**The one process word a reader sees is *uncollated*, with *collated* its opposite.**
-It is the ordinary word for this stage of a scholarly edition, and the page's note
-says in plain words what the stage still has to do: the text of such a page is
-ground truth, so calling it unchecked would understate it. A static site (`app.state.static`) also leaves out the working furniture `edition
+or rank name reaches a reader's page; the proposed marks stay, since unfinished
+work must look unfinished, and say so in plain words. **The one process word a
+reader sees is *transcribed***: a chapter's row counts its leaves that are, and a
+leaf that is not says *no transcription yet*. A static site (`app.state.static`) also leaves out the working furniture `edition
 serve` keeps: the comment flags on a page, an alias's mode, the linked/unlinked
 split on a mention, the `class:slug` and shape and authority keys, and an authority's
 `note`. The ratified pill is gone from both, a settled entry being the quiet state.
@@ -1207,9 +1185,9 @@ it is a question for an editor that has not been answered.
 ### Pages that will never be prose
 
 115 pages carry a **leaf kind** in `gt/zones/` — a human ruled them not text
-pages, and said what each one is — and `dispatch.py` refuses them for both the
-ground-truth and the collation tracks. **No amount of transcription will ever
-produce a `tei/` page for one**, so leaving them to the "not collated" 404 would
+pages, and said what each one is — and `dispatch.py` refuses them to every
+reading track. **No amount of transcription will ever
+produce a `tei/` page for one**, so leaving them to the "no page" 404 would
 drop every plate, foldout and piece of front matter out of the book silently.
 They are shown as what they are, threaded into the same scan-ordered listing as
 the prose so prev/next crosses them; a reader walking the book would otherwise
@@ -1274,7 +1252,7 @@ firewall forbids. With one store there is nothing for a view to blend.
 **Attestations come from the page's ruled languages.** An attestation says a
 form was read in a language on a page; that language is a row in
 `rulings/languages/`, at its rank, joined into every page by the
-generator — which is why a page with no signature can attest at all.
+generator.
 
 ### The index is the Contents, with the rest of the binding between
 
@@ -1329,14 +1307,13 @@ by title. A division nothing places is listed where the Contents puts it, just
 before the next placed one, marked *not located* and linking nowhere: the nearest
 chapter would be a guess indistinguishable from knowledge.
 
-**A chapter the listing dropped is still in the outline.** Without `--drafts` a
-chapter with no collated page has no leaf for prev/next to stand it on and
-`in_reading_order` leaves it out; the Contents still has it, so its row stays,
-saying *0 of 22 collated* and sending a reader to the run, where every leaf is a
-gap that says why. The count is what replaced the draft tag on these rows:
-`draft` over twenty-four leaves of which twenty are signed is the wrong word,
-and the flat list had put it on covers and on the Contents itself, neither of
-which can be collated at all. The tag now belongs to a text page alone.
+**A chapter the listing dropped is still in the outline.** A chapter with no
+generated page has no leaf for prev/next to stand it on and `in_reading_order`
+leaves it out; the Contents still has it, so its row stays, saying *0 of 22
+transcribed* and sending a reader to the run, where every leaf is a gap that
+says why. A chapter with some leaves untranscribed carries the same count. Only
+text leaves are counted: a cover or the Contents is not text, so it is never
+part of one.
 
 ### Runs: a span of leaves served as one document
 
@@ -1546,11 +1523,10 @@ milestone stands on to the leaf before the next one's, so a plate or blank betwe
 them is in the chapter because the binding put it there. The last chapter of a part
 ends at the part's last text leaf, and no chapter crosses a part.
 
-**Read from the page the edition would render, whatever a sitting shows** — the
-signed page, else the draft. Where a chapter is, is a fact about the text; whether
-a reader may see a leaf of it is the view's question, and the view answers it
-leaf by leaf: a leaf it cannot show is a **gap**, said in place with its scan
-linked, never closed over and never a reason to refuse the chapter.
+**Read from the pages in `tei/`.** Where a chapter is, is a fact about the text;
+whether a reader may see a leaf of it is the view's question, and the view
+answers it leaf by leaf: a leaf with no page is a **gap**, said in place with its
+scan linked, never closed over and never a reason to refuse the chapter.
 
 **Nothing is derived past a hole.** An opener missing or found twice leaves that
 chapter underived and the one before it too, since its end is the missing start;
@@ -1599,7 +1575,7 @@ and fail rather than go stale.
 
 | rank | witness | what it is | today |
 |---|---|---|---|
-| 1 | `tei` | the committed `<pb n>` | a human collated the page |
+| 1 | `tei` | the generated `<pb n>` | taken from `context._running_title`, so one witness with rank 3, not two |
 | 2 | `apparatus` | a store's own `ref`/`folio` pair | 7 leaves, from `authorities.json` |
 | 3 | `running-title` | `context._running_title` over `gt/ocr/` | 273 pages |
 
@@ -1738,7 +1714,7 @@ builds among them.
 **The stores are read through a cache keyed on their contents**
 (`harness/web/cache.py`). Every request re-walked and re-parsed the whole
 encyclopedia — `entity_index` did it twice, once for `load` and once for
-`check` — and `search` re-rendered every collated page per query. Contents and
+`check` — and `search` re-rendered every page per query. Contents and
 not mtime, because these stores are edited underneath the running server and a
 timestamp key is not fine-grained enough to notice; the measurements are in that
 module.
@@ -1790,7 +1766,7 @@ its own it named the second of them and said nothing about the first, which is a
 locator telling a reader they are in one section of two.
 
 This is **a different answer from `entry_state`'s `believed_open`**, and the two
-must not be run together. That one folds committed `<milestone>`s out of the TEI
+must not be run together. That one folds the `<milestone>`s out of `tei/`
 and says what the corpus witnesses; this one reads the book's own table of
 contents and says what the printed list implies. It is admissible here for the
 firewall's own reason — book-internal apparatus is evidence and it binds — and it
@@ -1826,14 +1802,10 @@ warrant than the entity's: the lexicon's identity *is* the form, so no alias tab
 stands between the word and the pages. There is nothing to be wrong about, and the
 number moves only when a page it was read off is corrected.
 
-**Out of `gt/ocr/`, and `tei/` only in addition** — this card does not wait on
-collation and neither may its marks. Sourced from `attestations` alone, which
-sweeps committed TEI, every card in the lexicon carried "nothing places this form"
-because 0 pages are collated: the *store's* state reported as the Contents'
-failure, which is the one thing a locator must not do. The keyed corpus is the
-witness that exists — 1562 forms, each carrying the refs a human keyed it on — and
-the two are unioned rather than chosen between, because a collated page `gt/ocr/`
-has not reached is a page the form is on all the same. `keˊlet` lands in nine
+**Out of `gt/ocr/`, and `tei/` in addition.** The keyed corpus is the witness —
+1562 forms, each carrying the refs a human keyed it on — and the two are unioned
+rather than chosen between, so a page either attests the form on is a page the
+form is on. `keˊlet` lands in nine
 chapters, 24 of its 73 pages in *Religious Ideas* and 21 in *Shamanism*.
 
 **Pages, not occurrences.** Both stores record which leaves carry a form and
@@ -2174,20 +2146,16 @@ it. Both are the same HTML with a class on `<html>`, set before first paint so i
 never flashes, so the audit view cannot drift into showing something the reading
 view lacks.
 
-**A comment in the file renders as a flag rather than as nothing.** A collator's
-unanswered question is the honest state of the page, and an edition that tidied
-it away would present a draft as finished — the failure this project is arranged
-against, appearing at the last possible moment.
+**A comment in the file renders as a flag rather than as nothing.** A question
+no ruling has answered yet is the honest state of the page, and an edition that
+tidied it away would present unfinished work as finished — the failure this
+project is arranged against, appearing at the last possible moment.
 
 **A Tier-1 form is a link too**, into the lexicon — the next section is what it
 opens. **Its address is the bare form's** (`addresses.lexicon`), never
-`lang:form` as it was at first, and that is what lets a *generated* page link: the generator's handle is deliberately
-lang-less, because which language a form is in is the collator's judgement, so a
-key holding a language linked nothing until a page had been collated. The
-handle's glyphs came off adjudicated ground truth and are as settled as a
-collated page's; the only thing missing is the language, which the lexicon does
-not key on. So the same word opens the same card from either — which matters for
-a while yet, since almost every page is a draft.
+`lang:form`: the handle's glyphs come off adjudicated ground truth, and the
+lexicon does not key on language, so the same word opens the same card whatever
+its ruling says, and a form no ruling has reached yet links all the same.
 
 The discriminator for an unjudged span is **`@index`, not "has no language"**.
 `<foreign xml:lang="de">Döring</foreign>` is a foreign span this edition does not
@@ -2209,15 +2177,16 @@ the generator wraps. They disagreed about Russian.
 Pre-1918 Russian sets `й`, which is `и` + U+0306 under NFD, and U+0306 is an
 inventory member — so the selection fires on `Чукотскій` exactly as on a Chukchee
 form. `native_corpus` excludes it, and the argument is written out in
-`detectors.cyrillic`: Russian is Tier-2, the ASCII policy does not reach it, and
-no Cyrillic string is evidence about Bogoras's notation. `tier1_terms` never
-applied that exclusion.
+`detectors.tier2`: in *The Chukchee* Russian is Tier-2, the ASCII policy does not
+reach it, and no Cyrillic string is evidence about Bogoras's notation (which
+scripts a text holds Tier-2 is its keying rules' `tier2_scripts`).
+`tier1_terms` never applied that exclusion.
 
 **It was invisible from both sides.** The corpus arm looked right because the
 word was absent from its tables; the generator arm looked right because the word
 genuinely does carry an inventory glyph. What made it visible was linking the
 handles: the page offered a link into a lexicon that correctly held nothing for
-it. `cyrillic` is public now and both arms call it — one rule, two callers, the
+it. `tier2` is public and both arms call it — one rule, two callers, the
 shape `entities.match` is held to for the same reason.
 
 ### A form broken across a printed line has no handle, and so no link
@@ -2227,18 +2196,19 @@ start of the next. The form is in the lexicon, citing that page, and the page
 does not mark it. Both are correct and the asymmetry is deliberate.
 
 `tier1_terms` offers a token only if it survives `join_broken_words` **as a whole
-token**, and does not offer the rejoined form in its place. A handle is what `tei
-expand` fills and stamps `#gt`, and `Lhê-qoˊya-yo-yêˊᵋḷhɪn` is a string no line
+token**, and does not offer the rejoined form in its place. A handle's glyphs are
+stamped `#gt` against `gt/ocr/`, and `Lhê-qoˊya-yo-yêˊᵋḷhɪn` is a string no line
 holds — whether that last hyphen is the word's or the compositor's is an
 ambiguity the store preserved rather than decided, and a rule picking one would
 write a form nobody read. The lexicon's population comes from
 `native_corpus_context`, which reads the *joined* text, so the word is there with
 its page.
 
-It is "not yet", not "never": the collator gets it as a `detector_flags` row
-naming the joined form and its line, reads the page, and wraps the span across
-the break — `_emit` keeps printed line breaks *inside* an element for exactly
-this. After collation it links like anything else.
+It is "not yet", not "never": a row of `rulings/hyphens.md` is the human answer
+to that ambiguity, and once the break is ruled the form is offered as the
+generator sets it — whole under `keep`, closed under `close` — across the break,
+`_emit` keeping printed line breaks *inside* an element for exactly this. It
+then links like anything else.
 
 ### The static build is the served output, written down
 
@@ -2303,8 +2273,7 @@ same bytes.
 
 `harness site build OUT` writes `OUT/index.html` and runs that build for each text
 whose `project.json` declares `publish`. Going public is a declared act, per text
-and tracked, so a text can publish its drafts or only what is collated, and a text
-saying nothing stays off. `harness/web/site.py` holds the rule that decides what
+and tracked, and a text saying nothing stays off. `harness/web/site.py` holds the rule that decides what
 to rebuild, and `VERBS.md` the flags and marks.
 
 **A text's picture is an editor's choice**, so `project.json` declares it, as a
@@ -2340,19 +2309,18 @@ about why.
 
 ### The mark is in the page, because a link nobody reviews is not an assertion
 
-**`tei generate` writes the reference into the TEI and the collator sees it**, as
+**`tei generate` writes the reference into the TEI**, as
 `<ref type="figure" n="3" cRef="Plate XXVII" resp="#mz">3</ref>` — the same rank,
 the same licence and the same re-derivation as an entity link. `validate` scans
 each block's own text on every run and checks both directions: a mark the text no
 longer supports is an error, and a printed reference carrying no mark is a
-worklist line, since deleting one is exactly what the collator is shown it for.
+worklist line.
 
-It was found in the renderer until then, and the asymmetry was not principled.
-The link existed only in served HTML: no collator met one, `tei validate` had
-nothing to say about it, and the failure it can produce is not a dead link but a
-*working* one — a number scoped to the wrong plate opens a real leaf whose
-caption reads correctly under the wrong picture. The only witness was a reader
-who clicked.
+A reference found only in the renderer would exist only in served HTML, where
+`tei validate` has nothing to say about it, and the failure it can produce is not
+a dead link but a *working* one — a number scoped to the wrong plate opens a real
+leaf whose caption reads correctly under the wrong picture. The only witness
+would be a reader who clicked.
 
 **What is in the page is the scan; what is not is the resolution.** Which
 numerals the page prints as a reference is a fact about a string that no store
@@ -2367,21 +2335,18 @@ on the client once, and
 the pictures were then the one part of the edition a reader without JavaScript
 never saw — an adjudicated caption over a blank space.
 
-The authority guard moved with the scan, for the same reason in the other
+The authority guard sits with the scan, for the same reason in the other
 direction: `tei generate` refuses to mark another author's plate at all, rather
-than marking one the edition is bound to decline and putting a question to the
-collator that `Authorities Quoted` had already answered. `apparatus.authority_names`
-is the one home of that lookup now — the generator, the validator and the
+than marking one the edition is bound to decline. `apparatus.authority_names`
+is the one home of that lookup — the generator, the validator and the
 resolver ask it the same question.
 
 **The guard reads what stands in front of a reference, and that is a real
 limit.** `Kroeber’s Fig. 52` is caught — the possessive is the printed evidence
-and the store holds the name, and both instances of it were marked as this book's
-until the mark went where somebody could read it. `Fig. 525, a, in Boas’s Central
-Eskimo` is not: the name comes *after* the number, and nothing in front of it
-says whose figure it is. That one is now a `<ref>` in the page rather than a link
-in the HTML, which is the point — a collator with the sentence open can delete
-it, and before this there was nothing to delete.
+and the store holds the name. `Fig. 525, a, in Boas’s Central Eskimo` is not: the
+name comes *after* the number, and nothing in front of it says whose figure it
+is. That one is a `<ref>` in the page, and the range guard below is what keeps
+it from linking.
 
 **The stack, not the lightbox**, which inverts the rule everywhere else and for
 that rule's own reason: a picture goes to the lightbox because it is already on
@@ -2446,8 +2411,8 @@ found the second one needed, and the seven fabricated links it turned up.
 
 The prose guard is asked in three places on the same terms — `tei generate`
 refuses to *mark* another author's plate, `tei validate` re-derives that refusal
-as an `#mz` claim, and the reading view refuses to *link* one a collator wrote by
-hand. **The range guard is the reading view's alone**, because what it asks is
+as an `#mz` claim, and the reading view refuses to *link* one, so the refusal
+does not rest on the generator alone. **The range guard is the reading view's alone**, because what it asks is
 not a fact about the string the page prints: which numerals are set as a
 reference cannot be invalidated by any store, and whether the book prints a
 picture of that number is a join over an amendable List of Illustrations. It
@@ -2460,8 +2425,7 @@ declined, and 1 is outside the book's numbers** — Boas's `Fig. 525`, which nam
 its author after the numeral and so reaches the reading view for the range guard
 to catch. None refuses as another author's, and that is the generator working
 rather than the guard idling: the fourteen it would have caught are no longer
-marked. It stays because a mark a collator wrote by hand is not bound by what the
-generator would have done. Every refusal names what declined and shows it on
+marked. Every refusal names what declined and shows it on
 hover: a reader has to be able to tell a gap in `gt/fig/` from an edition that
 does not link.
 
@@ -2508,9 +2472,8 @@ which is the part worth having. Anything richer is a citation and prints plain.
 citation among them.** The cost is about fifteen page references that *are* this
 book's and stay unmarked — `See Fig. 110, p. 190`, `Compare the Oˊnmɪlɪn Group,
 p. 26` — which is the direction the List of Illustrations already takes on a
-collision, and for its reason. An unmarked reference is a worklist line a
-collator can add by hand. A wrongly marked one is a working link nobody can see
-is wrong.
+collision, and for its reason. An unmarked reference is a line on `validate`'s
+worklist. A wrongly marked one is a working link nobody can see is wrong.
 
 Two near-misses fixed the "nothing between" clause and are pinned as tests,
 because both print a bare parenthesised locator that a looser rule would have
@@ -2717,24 +2680,19 @@ the mechanism relied on. The author names the pages they care about, and
 reaches are already named. That is the honest answer and the verb exists to give
 it.
 
-## The lexicon, which does not wait on collation
+## The lexicon, keyed on the form
 
-The card behind a Tier-1 form used to say, in as many words, that there was no
-lexicon store. There is one now, and the interesting thing about it is how
-little it holds.
+The interesting thing about the lexicon store is how little it holds.
 
 **Americanist notation is phonetic.** A form's sound follows from the notation by
 rule, without anyone knowing what language it is in — which is why `ipa.impute`
-takes a form and no language, and why the lexicon could be stood up on ground
-truth years before collation reaches most of the book. `gt/ocr/` holds **609
-adjudicated Tier-1 forms** with the pages and printed lines they occur on;
-`tei/` held no collated page at all when the store was built, and holds one now.
-A store keyed on anything only collation produces would have been an empty room
-with a sign on it.
+takes a form and no language, and why the lexicon stands on ground truth alone.
+`gt/ocr/` holds **609 adjudicated Tier-1 forms** with the pages and printed lines
+they occur on.
 
 **So the identity is the exact surface form, NFD, and carries no language.** Two
-things follow, both wanted. A form only becomes `ckt` when a collator judges it,
-so an id holding a language would leave every unjudged form unaddressable. And
+things follow, both wanted. A form only becomes `ckt` when a ruling says so, so
+an id holding a language would leave every unruled form unaddressable. And
 the book sets one word two ways — `Čeˊwɪn` on 1-042, `Čeˊwin` on 1-052, ruled a
 real ambiguity in `config/marks_exempt.json` — where a headword scheme would have
 to pick a side, which is exactly what that ruling says not to do. Here they are
@@ -2744,7 +2702,7 @@ hand-maintained pair of pointers is two facts that will disagree.
 
 **An entry holds an editor's note and nothing else.** Everything else on the card
 — the imputed pronunciation, the pages and printed lines from `gt/ocr/`, the
-language from its ruling (below) and the printed gloss from committed TEI — is derived on every load and
+language and the gloss from its ruling (below) — is derived on every load and
 never copied in. A stored copy would go stale in the direction that hides it: the
 entry would still read as an entry. `## glosses` and `## attestations` are
 refused at the parser so they cannot be written by accident, not merely left
@@ -2774,11 +2732,10 @@ instrument, not a gap in the row.
 
 ### A form's language is ruled once, by form
 
-Which language a Tier-1 form is in was a collator's to say, on every page, by
-writing `xml:lang` onto the generated `<foreign>` — 2,997 questions on 492 pages
-as of 2026-12-17, most of them forms set once. It is a ruling now, and the page
-carries it by construction (`docs/open-questions.md`, "Collation could write
-rulings rather than pages").
+Which language a Tier-1 form is in is ruled once, by form, and the page carries
+it by construction (`docs/decisions.md`, "The TEI is a join, and collation is not
+a pass"). Asked per page it was 2,997 questions on 492 pages (2026-12-17), most
+of them forms set once.
 
 **The rulings are the workspace's**, in `rulings/languages/`: `forms.md`
 rules a form wherever it stands (`| form | lang | status | word | gloss | gloss-note | note |`), and
@@ -2873,13 +2830,13 @@ override outranks a form's row, and a row outranks an alias.
 **The language and the glyphs are two claims, so they are two elements.**
 
 ```xml
-<foreign xml:lang="ckt" resp="#llm"><seg index="7">Uweˊlen</seg></foreign>
+<foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">Uweˊlen</seg></foreign>
 ```
 
 The outer `@resp` is the language's rank and the element holds no text of its
-own; the inner `<seg>` holds the glyphs and `tei expand` gives it `#gt` against
-`gt/ocr/`. One `@resp` had been made to speak for both, and `tei expand` rewrote
-it to `#gt` — so a model's language came out reading as ratified. It is the shape
+own; the inner `<seg>` holds the glyphs, `#gt` against `gt/ocr/`. One `@resp`
+speaking for both would carry the glyphs' `#gt` onto the language, and a model's
+language would read as ratified. It is the shape
 `<rs resp="#mz">` already has over a `<foreign>`. A proposed ruling is `#llm`, a
 ratified one `#gt`, an alias's `#mz`; `validate` re-derives the last two from
 their stores on every run, so a ruling withdrawn or an alias un-ratified fails
@@ -2921,7 +2878,7 @@ in the population near 0.03%, which is the bar because the lookup is by hash
 alone. If one ever appears, the index refuses to load
 (`stores.lexicon_addresses`) and the build refuses the page: one card never opens
 for another's address. The population is every form `gt/ocr/` attests, every form
-a collated page sets, and every form the note store holds, so every form the
+a page in `tei/` sets, and every form the note store holds, so every form the
 reading view links has a card.
 
 **The key is unusable as a filename**, and that is not a contradiction: URLs
@@ -2938,18 +2895,16 @@ hashed, so `Aiˊwan` and `aiˊwan` are two files on any disk. `lexicon new` writ
 the name and nobody chooses it, and `check` refuses a file whose name is not its
 heading's address.
 
-### The index is the collation worklist
+### The index is grouped by language, unruled forms included
 
 `/lexicon` is a tree over the eight Tier-1 codes plus an **unassigned** branch,
 every code shown whether or not it holds anything — the class tree's reasoning,
 that a vocabulary listing only its populated half misrepresents its own size.
-Today essentially everything sits under *unassigned*, because a form's language
-is a judgement made during collation and collation has not started. That is the
-honest picture and it doubles as the worklist; a tree over only the assigned
-forms would have shown an encouraging empty list.
+*Unassigned* holds the forms no page sets with a language, which a tree over only
+the assigned forms would hide; `lexicon pending` is their worklist.
 
-A form two collated pages read as two different languages is listed under
-neither, and carries a pill saying so. The corpus disagreeing with itself is a
+A form two pages set in two different languages is listed under neither, and
+carries a pill saying so. The corpus disagreeing with itself is a
 finding, not something for the index to settle.
 
 ### The gate that sends a reader here
@@ -2967,7 +2922,7 @@ filled — failing in the direction nobody would notice.
 Glossed is decided by `xml:id` membership and nothing else. A span with no id is
 unglossed *exactly* rather than approximately, because the id scheme's own rule
 is that an id exists iff something points at it — so there is no containment
-fallback to write, and writing one would be the inference `ids.pair_glosses`
+fallback to write, and writing one would be the inference `ids.page_glossary`
 refuses in writing. A form the same page glosses elsewhere does not warn twice.
 
 A warning and not an error: the book prints bare forms, and clearing the warning

@@ -130,20 +130,19 @@ lesson one of them recorded is quoted where it is load-bearing.
 
 # The derived trees
 
-Seven directories are **derived**: git carries none of them and a fresh clone has
+These directories are **derived**: git carries none of them and a fresh clone has
 none of them. `harness/farms.py` is the one declaration — `harness views check`
 reports them, `harness views build` rebuilds them. **Both name their farms and
 neither has a default**: `views build --all` is a corpus-level sweep costing 252
 repainted page composites, and nothing at the call site said so, so the caller
-who wanted one view relinked after a `restore` was the one paying for it. In a
-per-page loop name the farm — `views build ocr`, `views build zones` —
+who wanted one farm relinked after a `restore` was the one paying for it. In a
+per-page loop name the farm — `views build w-ocr`, `views build w-figs` —
 the same way a per-page normalize names its page rather than sweeping the corpus.
-(That "everything" was spelled `all`, a *value* of the FARM positional, until the
-CLI settled on `--all` for every corpus form; the old spelling is trapped.)
 
-    ocr/  zones/                 the read views over the paired stores
     scans/w-figs-blotted/        the segmenter's training rasters
     scans/w-figs/  scans/w-ocr/  selections over scans/, by criterion
+    scans/plate/  scans/blank/   one per leaf kind: the leaves gt/zones/ rules
+      …                          that kind, derived from LEAF_KINDS
     scans/fig-crops/             the figures themselves, cut out: one PNG per
                                  GraphicZone in gt/fig/, for the edition and
                                  whatever builds an epub. `harness fig crops`
@@ -165,11 +164,10 @@ Three things this settled, each of which had been true and unnoticed:
 
 - **Two of them had no builder at all.** `scans/w-figs/` and `scans/w-ocr/` were
   made by hand, and this file said so. A hand-made farm drifts, and had: `w-ocr`
-  was missing `1-060` the day it was restored. **`w-ocr`'s membership is `gt/ocr/`,
-  not the `ocr/` view** — the farm itself settled that, holding the gt pages and
-  none of the mz-only ones. View membership would also self-destruct, since after a
-  corpus `ocr predict` every page has OCR and the selection becomes all 832.
-- **Nothing relinks a view automatically** after `restore` or `save_zones`, so
+  was missing `1-060` the day it was restored. **`w-ocr`'s membership is `gt/ocr/`**,
+  not every page with OCR: after a corpus `ocr predict` every page has some, and the
+  selection would become all 832.
+- **Nothing relinks a farm automatically** after `restore` or `save_zones`, so
   `views check` reporting `stale` is the normal way to find that out.
 - **`.gitkeep` was considered and is wrong**, which is worth recording because it is
   the obvious fix. A tracked placeholder makes a directory *exist and be empty*,
@@ -180,7 +178,7 @@ Three things this settled, each of which had been true and unnoticed:
 **An absent derived tree refuses; an absent store does not.** This is the fresh-clone
 rule and the line matters. `Path.glob()` on a missing directory returns empty
 silently, so `harness ocr pages` on a clone used to print an empty table and exit 0.
-Now `context._refs_under` asks the registry: a **farm** that was never built raises,
+Now `paths._refs_under` asks the registry: a **farm** that was never built raises,
 naming the command that builds it; a **store** that holds nothing stays a silent
 empty, because "nothing has been predicted" is a true statement about the corpus and
 the ordinary state of a clone. `harness ocr pages --store mz` on a clone still

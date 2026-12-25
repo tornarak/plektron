@@ -1,8 +1,9 @@
-"""Assemble the per-page input contract for the collation pass.
+"""Assemble the per-page input contract: everything about a page that is not in
+the page itself (`tei context`, and what `tei validate` reads back).
 
-Everything here is deterministic. The model consumes this; it never re-derives it.
+Everything here is deterministic. A reader consumes this; it never re-derives it.
 Repo layout assumed:  scans/chukchi-PP-NNN.png   gt/fig/chukchi-PP-NNN.xml
-                      ocr/chukchi-PP-NNN.xml     tei/chukchi-PP-NNN.xml
+                      gt/ocr/chukchi-PP-NNN.xml  tei/chukchi-PP-NNN.xml
                       edition/toc.json              gt/fig/ (captions)
                       config/lexicon_extra.txt
 
@@ -42,29 +43,10 @@ ALTO_STRING = ".//{*}TextLine"
 def _lines_from_alto(path: Path) -> list[str]:
     """ALTO -> plaintext lines, in **reading order**, empties dropped.
 
-    Order comes from `lines.page_lines` rather than a second walk of the tree.
-    This reader produces `catmus_draft`, and `_ocr_lines` beside it in the same
-    page context is built from `page_lines` directly: if one were in segmenter
-    order and the other in reading order, the two halves of a single contract
-    would disagree silently, which is worse than either order alone. Deriving
-    both from one banded source makes that impossible by construction instead of
-    by two implementations agreeing.
-
-    `lines.py`'s module docstring used to say this reader was "deliberately left
-    alone: changing it would move `catmus_draft`, and with it the firewall's
-    substring test and every detector line number." Half of that is spent -- the
-    verbatim-substring test is gone (see the comment at its old site in
-    `validate.validate`). The live half stands: `catmus_draft` and
-    `detector_flags` must agree *with each other*, and they still do, because
-    `build_context` derives both from this one call.
-
-    Empty lines are still dropped, so position *i* here is **not** the *i*-th
-    `TextLine`. That used to be the whole of a detector flag's addressing, and is
-    no longer: `build_context` passes this reader's line indices to `detect_all`,
-    so a flag names the ALTO identity and the position is not published at all.
-
-    Imported locally: `lines` imports `norm_ref` from this module, so a
-    module-level import here would be circular.
+    A projection of `lines.page_lines`, not a second walk of the tree, so it
+    cannot disagree with it about order. Empty lines are dropped, so position *i*
+    here is **not** the *i*-th `TextLine`; a detector flag names the ALTO line
+    `index`, never a position in this list.
     """
     from .lines import page_lines
     return [rec["text"] for rec in page_lines(path) if rec["text"].strip()]
@@ -95,8 +77,8 @@ def _running_title(recs: list[dict], ref: str, root: Path) -> dict | None:
     caller has what the page holds and reads the number itself, the same "null
     means go and look" contract `expected_folio` keeps.
 
-    This is also where the running title *goes*. `build_context` drops all three
-    zones from `catmus_draft` as the printer's text; promoting them here means the
+    This is also where the running title *goes*. `tei generate` drops all three
+    zones from the body as the printer's text; promoting them here means the
     information is restructured rather than discarded, and the folio in particular
     is the part the project needs — `<pb n>` is where page numbering enters the
     corpus.
@@ -141,35 +123,20 @@ def _running_title(recs: list[dict], ref: str, root: Path) -> dict | None:
 def _figures_on_page(ref: str, root: Path = Path(".")) -> list[dict]:
     """The figures the book prints on this page: its own number, and the caption.
 
-    **`n` is the book's identity, not the store's.** The pass anchors
-    `<figure n="87"/>` at the textual reference it is already reading in English
-    prose, and the build joins that number to the zones through
-    `gt/fig/`. Nothing about geometry reaches the model, which is the
-    whole point: **placing a figure is not the collator's competence**. Its
-    competence is finding where the prose says "(Fig. 87, a)".
+    **`n` is the book's identity, not the store's**: the number the caption
+    prints, unique across text-figures 1–302 and corroborated by
+    `edition/loi.json`. No geometry and no box count, because **the zone count is
+    not the figure count in either direction** — `1-207` sets fig. 87 *a, b, c*
+    in two boxes, `a` and `b` sharing one; several boxes routinely tile one
+    irregularly-shaped figure.
 
-    That is a correction of two earlier shapes, and both failed the same way.
-    The payload used to carry raw `zone_id`s — an opaque string a model cannot
-    check, with the `GraphicZone`/FigDesc pairing left to it, which on `1-151`
-    produced a correct anchor plus a permanent known-false orphan comment about
-    the caption zone. Then it carried a page-local ordinal over pictures, which
-    is worse than it looks: **the zone count is not the figure count in either
-    direction**. `1-207` sets fig. 87 *a, b, c* in two boxes, `a` and `b`
-    sharing one; several boxes routinely tile one irregularly-shaped figure. An
-    ordinal over boxes would have told the model "2 figures" on a page the book
-    calls one figure with three parts — the pairing problem again, one level
-    down, and unanswerable from geometry because the evidence is prose inside
-    the caption.
-
-    So the number does the work. It is unique across text-figures 1–302,
-    corroborated by `edition/loi.json`, and `validate` checks the pass's `n`
-    against the numbers printed in *this* page's captions — a real second
-    witness, and the one thing that catches a figure anchored on the wrong page.
+    **It is the generator's own source.** `figures.figure_boxes` gives both this
+    list and the page's `<figure n>`, so `validate` checking one against the
+    other compares the generator with itself: one witness, not two.
 
     `n` is null where the caption prints no number, and where a figure has no
-    caption at all (`3-006`, `3-007`). Neither is an error and neither is the
-    pass's business: an uncaptioned zone has no textual reference either, so
-    there is nothing to anchor, and the build places it by page. Plates restart
+    caption at all (`3-006`, `3-007`). Neither is an error: an uncaptioned zone
+    has no textual reference either, and the build places it by page. Plates restart
     numbering per plate and are full-page artwork with no body text, so they
     reach this list and are never referenced from it.
 
@@ -200,7 +167,7 @@ def _figure_line_warnings(recs: list[dict], ref: str,
                           root: Path = Path(".")) -> list[dict]:
     """Lines the segmenter ran across a figure boundary, and lines inside artwork.
 
-    Two segmenter failures the collation pass has to be told about rather than
+    Two segmenter failures a reader of the page has to be told about rather than
     left to infer:
 
       * `straddles_caption` — one `TextLine` spanning the end of a wrapped caption
@@ -260,47 +227,25 @@ def _figure_line_warnings(recs: list[dict], ref: str,
 
 def _ocr_lines(ocr_path: Path, root: Path = Path("."),
                ref: str | None = None) -> list[dict]:
-    """OCR lines with their ALTO ids, for optional @facs citation on a Tier-1 span.
+    """OCR lines by ALTO `index`, the targets an optional Tier-1 `@facs` cites.
 
-    Deliberately not `catmus_draft`: that reader (`_lines_from_alto`) drops
-    empty lines and discards `@ID`, so its indices don't join back to a real
-    ALTO line. This calls the ID-preserving reader instead, and only the
-    fields the model can usefully cite — no geometry; it never sees pixels
-    here, only proposes a pointer a human later resolves with `harness ocr zoom`.
+    Only the fields a citation needs — no geometry; a pointer is resolved with
+    `harness ocr zoom REF --only <index>`. Read from `gt/ocr/`, the ALTO the page
+    was built from, so a pointer resolves in the text the span came from.
 
-    Reads the same `ocr/{stem}.xml` the draft already reads — not a second
-    ALTO store — since a facs pointer must resolve in the ALTO the model
-    actually saw.
-
-    **`APPARATUS_ZONES` are omitted here as well as from the draft**, and for a
-    sharper reason than there. The draft excludes them because they are the
-    printer's text; this list excludes them because **nothing in the TEI can ever
-    point at one**. `@facs` cites the line a Tier-1 span was read from, and a
-    running head, a folio and a signature line are not in the body at all — so
-    every one of them in this list is a pointer target that would be a mistake to
-    use, offered to a pass that is choosing among them.
-
-    A caption line stays, and the difference is worth keeping straight: a caption
-    is excluded from the *draft* only, because the project already has a human
-    reading of it in `gt/fig/` and showing the model two witnesses of
-    different rank invites it to reconcile them. It remains citable, so it remains
-    here.
+    **`APPARATUS_ZONES` are omitted**, because **nothing in the TEI can ever
+    point at one**: `@facs` cites the line a Tier-1 span was read from, and a
+    running head, a folio and a signature line are not in the body at all, so
+    each would be a pointer target that is a mistake to use. A caption line stays:
+    it leaves the body, but it is citable.
 
     Omitting records cannot disturb the rest: `index` is an identity assigned by
-    ALTO document order, never a position in this list.
-
-    **`line_id` was removed, and `index` is what `@facs` cites.** The ALTO `@ID`
-    was a currency nothing in the harness accepts: the skill told the pass to
-    write `facs="#eSc_line_e5fa4af8"` and then promised the payoff was
-    `harness ocr zoom REF --only <index>`, which are two different keys, so acting
-    on a citation meant translating it back by hand first. `detector_flags` moved
-    off a draft position and onto `index` for exactly this reason; this was the
-    last field left pointing somewhere else. Neither form resolves as a TEI URI
-    today — there is no `<facsimile>` in the corpus — so nothing conformant was
-    given up, and `index` is the one a human and a tool can both act on.
+    ALTO document order, never a position in this list. It is also the key
+    `ocr zoom --only` and `detector_flags` use; the ALTO `@ID` is a currency no
+    harness verb accepts. Neither resolves as a TEI URI today — there is no
+    `<facsimile>` in the corpus.
     """
-    from .lines import page_lines  # local: lines.py imports context at module
-                                    # level, so this avoids a cycle.
+    from .lines import page_lines
     return [{"index": r["index"], "text": r["text"]}
             for r in page_lines(ocr_path, root, ref=ref)
             if r["zone"] not in APPARATUS_ZONES]
@@ -362,19 +307,17 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
 
     **Copying is a fresh error surface bolted onto a solved problem.** Where
     `gt/ocr/` holds the page, every mark on it has been adjudicated at the
-    raster; a collation pass that retypes `ɪᵋplɪˊlᴇ` character by character can
-    drop a U+0323 or read `ɪ` as `i` — §5's two residual classes — and nothing
+    raster; anything that retypes `ɪᵋplɪˊlᴇ` character by character can drop a
+    U+0323 or read `ɪ` as `i` — §5's two residual classes — and nothing
     downstream disagrees, because the form is unfalsifiable by construction. So
-    the pass names the token by `index` and `harness tei expand` writes the
-    ratified string in. The model's judgement is *which* token; the glyphs are
-    never its to originate.
+    `tei generate` copies the token from here and stamps it `#gt`, and a reader
+    names one by `index` or `key`. The glyphs are never a model's to originate.
 
-    **`gt/` only, and never `mz/` or the view.** CATMuS reads 0% of the
-    inventory, so a list built from a prediction would be a list of garbled
-    forms offered to be copied verbatim — the failure this exists to prevent,
-    inverted. A page with no ground truth gets no list at all, which is a true
-    statement about the page rather than an empty one: the pass then reads the
-    raster itself and flags what it wrote.
+    **`gt/` only, and never `mz/`.** CATMuS reads 0% of the inventory, so a list
+    built from a prediction would be a list of garbled forms offered to be copied
+    verbatim — the failure this exists to prevent, inverted. A page with no
+    ground truth gets no list at all, which is a true statement about the page
+    rather than an empty one.
 
     **What counts as Tier-1 here is `NON_ENGLISH_HITS`** — an inventory glyph or
     a straight apostrophe — and not `INVENTORY_CHARS` alone, which omits U+0027
@@ -401,9 +344,8 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     **`keys=False` omits the `key` column, and omits the corpus walk that builds
     it.** Measured at 1.57s a call — `lookup.index` reads every keyed page twice
     — against ~10ms for everything else here, so the key column *is* the cost of
-    this function. Three of its four callers never read the column: `validate`
-    takes `text`, `expand` takes `index` and `text`, `generate` takes `line`.
-    Only `build_context` needs it, because the collator prompt prints it.
+    this function. Only `build_context` reads the column, because `tei context`
+    prints it; `validate`, `generate` and `rulings` pass `keys=False`.
 
     The column is **absent** rather than empty under `keys=False`, and the
     difference is the usual one here: `key: ""` is a claim — no key resolves back
@@ -423,9 +365,9 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     recs = page_lines(path, root, ref=ref)
     # **A half of a broken word is not a form, and must not be offered as one.**
     # `1-101` prints `Torwaˊwaq` as `(Tor-` / `waˊwaq)`, so this list held
-    # `waˊwaq` — a whole token on its line, ratified, and *half the word*. A pass
-    # naming it writes a truncated form that `tei expand` fills and stamps `#gt`,
-    # and every guard passes: it really is a token in this page's ground truth.
+    # `waˊwaq` — a whole token on its line, ratified, and *half the word*. Offered,
+    # it is a truncated form stamped `#gt`, and every guard passes: it really is a
+    # token in this page's ground truth.
     # Same boundary the whole-token check protects at one end (`Qeˊñ` ⊂ `Qeˊñu`),
     # broken at the other by the compositor's measure.
     #
@@ -565,13 +507,11 @@ def _with_keys(rows: list[dict], root: Path,
     """Add the lexicon handle to each term, where one resolves back to it.
 
     **`index` addresses this page and `key` addresses the corpus**, and the
-    second is what makes a form typeable anywhere else. `tei expand` takes the
-    index and writes the ratified string into *this* page; `{key}` is what
-    `entity alias` and `proposal set` expand, so a collator proposing an entity
-    for a Tier-1 toponym can name the form without keying a single glyph of it.
-    Without this the key was reachable only by running `lexicon lookup` against
-    a form the reader would have had to type first, which is the copying this
-    whole list exists to avoid.
+    second is what makes a form typeable anywhere else. `{key}` is what
+    `entity alias` and `proposal set` expand, so a reader proposing an entity for
+    a Tier-1 toponym can name the form without keying a single glyph of it —
+    otherwise it would have to type the form into `lexicon lookup` first, which
+    is the copying this whole list exists to avoid.
 
     **A key is printed only where it resolves back to the very form beside it.**
     `handle_key` is a spelling and `resolve` is a promise: a bucket the book
@@ -581,14 +521,10 @@ def _with_keys(rows: list[dict], root: Path,
     empty cell says "type this one", and the store's own §5 says which forms
     those are.
 
-    **`min_pages=1`, and the difference from `tei expand` is the point.** That
-    floor — "one page is a neighbour, not a corpus" — guards writing a
-    barely-attested form *into* a page. Naming a form is a different act: a
-    toponym printed once is still that toponym, and 1-359 is a gazetteer where
-    nearly every form is a hapax. At the default floor this column came back
-    empty for fifteen of twenty terms on the one page it was asked for. The
-    ambiguity refusal is untouched and is the one that matters, since it is the
-    book disagreeing with itself rather than the corpus being small.
+    **`min_pages=1`.** A toponym printed once is still that toponym, and 1-359
+    is a gazetteer where nearly every form is a hapax. The ambiguity refusal is
+    the one that matters, since it is the book disagreeing with itself rather
+    than the corpus being small.
 
     The index is built once for the page and passed down; `lookup.index` walks
     the whole ground-truth corpus and is not cached. A tree with no lexicon
@@ -603,12 +539,9 @@ def _with_keys(rows: list[dict], root: Path,
     same `idx=` parameter `lookup.resolve`, `search` and `expand` already take,
     extended one layer inward rather than invented.
 
-    **That last sentence is the whole licence, and the guard used to be wider
-    than it.** `except Exception` also swallowed a corpus that would not read —
-    so "there is no config here" and "the index failed to build" reached a
-    collating model as the same empty column, and the model has no way to ask.
-    Narrowed to the config error the sentence is about; anything else is a fault
-    about the corpus and travels.
+    **The guard catches the config error and nothing wider**: "there is no config
+    here" and "the index failed to build" must not reach a reader as the same
+    empty column. Anything else is a fault about the corpus and travels.
     """
     if not rows:
         return rows
@@ -709,18 +642,13 @@ def entity_hits(ref: str, root: Path = Path("."),
 def build_context(ref: str, root: Path = Path("."),
                   idx: dict | None = None,
                   store: dict | None = None) -> dict:
-    """The whole per-page input contract for the collation pass, as one dict.
+    """The whole per-page input contract, as one dict.
 
-    Everything a model needs to produce this page's TEI and nothing it would have
-    to re-derive: the ref and stem, the seam state folded forward from committed
-    TEI, a ToC neighbourhood, the figure zones with their captions, the OCR line
-    ids a Tier-1 span may cite in `@facs`, and the detector flags. Deterministic
-    and precomputed by design — a pass that re-derived any of this could disagree
-    with the validator that checks it.
-
-    Imported locally, not at module scope: `figures` imports `norm_ref` from here,
-    so a top-level import would close a cycle. Three other call sites in this
-    package do the same for the same reason.
+    Everything about the page that is not in the page itself: the seam state
+    folded forward from `tei/`, a ToC neighbourhood, the printed figures with
+    their captions, the OCR lines a Tier-1 span may cite in `@facs`, and the
+    detector flags. Deterministic and precomputed by design — a reader that
+    re-derived any of this could disagree with the validator that checks it.
 
     `idx` is a prebuilt `lookup.index`, passed straight to `tier1_terms` — this
     is the one caller of it that wants the `key` column, and so the one that pays
@@ -732,70 +660,52 @@ def build_context(ref: str, root: Path = Path("."),
     hoisted out of a loop, and neither moves a judgement — every verdict is still
     computed per page from the page's own content.
     """
-    from .generate import GENDIR
+    from .generate import GENDIR  # local: `generate` imports this module
     from .seam import tail as seam_tail
     ref = norm_ref(ref)
     stem = stem_for(ref, root)
-    # **`gt/ocr/` by name.** Collation reviews a page built from adjudicated text
-    # (`dispatch.collate_build` refuses one without it); this is reached directly
-    # by `tei context` and `tei validate` too, outside that gate, and used to open
-    # the `ocr/` view — under which a machine draft would have arrived here with
-    # nothing in the payload saying so.
+    # **`gt/ocr/` by name**, as `tei generate` reads it: the page is built only
+    # from adjudicated text, so its contract is too.
     ocr = root / "gt" / "ocr" / f"{stem}.xml"
     if not ocr.exists():
         raise FileNotFoundError(f"no {ocr} — {ref} has no ground truth yet; "
-                                "collation runs after the reading loop")
+                                "the page is built only from gt/ocr/")
 
     state = entry_state(ref, root)
-    # **`kept` outlived the draft it was built for.** It used to feed
-    # `catmus_draft`; what still needs it is `detector_flags`, which fires over the
-    # same filtered, joined text and must go on doing so — a flag on a running head
-    # or a caption is a flag on text that will never be in the body.
+    # **`kept` is the body text `detector_flags` fires over**: a flag on a running
+    # head or a caption is a flag on text that will never be in the body.
     #
-    # The filtering stays here rather than moving into `_lines_from_alto` because
-    # that reader is shared with `detectors.suggest_lexicon` and the corpus
-    # frequency tables. Excluding caption lines there would silently move published
-    # numbers: `2-030`'s caption alone carries 10 of the corpus's 109 U+0323 marks —
-    # 9.2% of them, from 2.0% of its characters — and keying_spec section 5.1 cites
-    # those tables for the "~90% of g's carry the dot" prior. Same reader, two
+    # The filtering stays here rather than in `lines.page_lines`, which
+    # `detectors.suggest_lexicon` and the corpus frequency tables also read.
+    # Excluding caption lines there would silently move published numbers:
+    # `2-030`'s caption alone carries 10 of the corpus's 109 U+0323 marks — 9.2% of
+    # them, from 2.0% of its characters — and keying_spec section 5.1 cites those
+    # tables for the "~90% of g's carry the dot" prior. Same reader, two
     # consumers, and only one of them wants the exclusion.
     from .lines import page_lines
     recs = page_lines(ocr, root)
-    # A caption is text the project already has a *human* reading of
-    # (`gt/fig/`, all 395), and it reaches the model below as
-    # `figures_on_page[].text`. Leaving the line segment in the draft too would
-    # hand the model the same caption twice, from two witnesses of different rank,
-    # and invite it to reconcile them. Marked lines are excluded from the draft
-    # only — they stay in `gt/ocr/`, in the review queue, and in `ocr_lines`, the
-    # last because that is what a `@facs` pointer resolves against.
-    # The running head with its folio, and the printer's signature line at the foot
-    # of a gathering: the printer's text, not the author's, and now identifiable
-    # because `ocr predict` writes the zones in as the ALTO's regions. Excluded on
-    # the same terms as a caption — from the draft only. They stay in the store, in
-    # `ocr_lines`, and one field away in `harness ocr lines PP-NNN`.
+    # A caption has a *human* reading of its own in `gt/fig/`, and arrives as
+    # `figures_on_page[].caption`. The running head with its folio, and the
+    # printer's signature line at the foot of a gathering, are the printer's text,
+    # not the author's. All three stay in `gt/ocr/` and in `ocr_lines`, the last
+    # because that is what a `@facs` pointer resolves against.
     #
     # **Excluded here and not in `ocr predict`**, because the running head shares
     # its zone with the printed folio, and the folio is where page numbering enters
     # the project (`<pb n>`). Dropping it at write time would take the OCR's only
     # record of it and cost a re-run of the page to get back.
     #
-    # An unlabelled block is *kept*: `gt/ocr/` and `gt/seg/` label none, so treating
-    # blank as apparatus would empty the draft for every ground-truth page.
+    # A line no zone contains is *kept*: only a labelled apparatus band is the
+    # printer's.
     kept = [r for r in recs
             if r["text"].strip() and not r["in_figdesc"]
             and r["zone"] not in APPARATUS_ZONES]
-    # **The flags read the joined text; the draft does not.** `join_broken_words`
-    # rejoins a word the compositor broke across a printed line, and both `lexicon`
-    # arms have read through it since 2026-08-03 — but this arm builds its own
-    # draft and so was never included, which is why the collation payload went on
-    # reporting `Chuk`/`chee`, `Penin`/`sula`, `direc`/`tions` as words no
-    # dictionary knows. About a quarter of the residual flags on a ground-truth
-    # page were the printer's measure running out.
-    #
-    # The draft itself must stay line-per-line: the model reads the raster beside
-    # it, and a draft that silently reflowed would stop being checkable against
-    # the page. So the two diverge here deliberately, which is safe only because
-    # `index` is carried alongside rather than being a position in either list.
+    # **The flags read the joined text.** `join_broken_words` rejoins a word the
+    # compositor broke across a printed line, or `Chuk`/`chee`, `Penin`/`sula`,
+    # `direc`/`tions` are reported as words no dictionary knows — about a quarter
+    # of the residual flags on a ground-truth page, measured before the join. A
+    # flag still names its ALTO line by `index`, never by a position in the joined
+    # list.
     #
     # Emptied lines are dropped **with their index**, exactly as `suggest_lexicon`
     # drops them: a line whose only token moved up now has no text of its own, and
@@ -811,11 +721,9 @@ def build_context(ref: str, root: Path = Path("."),
     figures = _figures_on_page(ref, root)
     # A term this page has already adjudicated at the raster does not also need
     # flagging, and flagging it is worse than redundant: `tier1_terms` gives the
-    # pass a handle that writes the ratified glyphs, and a flag on the same token
-    # invites it to read the form instead — the one thing the handle exists to
-    # stop. So the flags become *what is left*: the Tier-1 material on this page
-    # with no ratified reading behind it, which on an `mz/`-backed page is all of
-    # it and on a ground-truth page is the floor's residue (an unmarked ASCII
+    # reader a handle on the ratified glyphs, and a flag on the same token invites
+    # it to read the form instead — the one thing the handle exists to stop. So
+    # the flags become *what is left*: the floor's residue (an unmarked ASCII
     # inventory member gets no handle and still wants a human).
     #
     # Suppressed on the pair, never on the token alone: `index` is the ALTO line,
@@ -823,8 +731,8 @@ def build_context(ref: str, root: Path = Path("."),
     # flagged. Comparable only because both sides now cut `EDGE_PUNCT` once, at
     # the tokenizer — while `detect_all` published `"mêˊmêl),"` no equality test
     # here could have matched anything.
-    # `t["line"]`, not `t["index"]` — the latter is the handle `tei expand`
-    # resolves, and these two numberings share neither meaning nor range.
+    # `t["line"]`, not `t["index"]` — the latter is the page-local token handle,
+    # and these two numberings share neither meaning nor range.
     terms = tier1_terms(ref, root, idx=idx)
     ratified = {(str(t["line"]), t["text"]) for t in terms}
     detected["tokens"] = [f for f in detected["tokens"]
@@ -834,25 +742,16 @@ def build_context(ref: str, root: Path = Path("."),
     window_folio, window_witness = _window_folio(state["expected_folio"], running)
 
     return {
-        # **The validator's two fields, and not the model's.** `validate` builds its
+        # **The validator's two fields, and not a reader's.** `validate` builds its
         # own context and reads exactly these back — `root` for the full ToC id set
         # (300-odd ids nobody would put in a prompt) and `page_ref` to re-read
         # `tier1_terms` from the store rather than from this dict, which is what
         # keeps the provenance check a second witness instead of the same one twice.
-        # They stay because something reads them; they are named here because
-        # nothing in the pass should.
         "page_ref": ref,
         "root": str(root),
         "page_image": str(scan_for(ref, root)),
-        # The generated page under review. **This replaces `catmus_draft`**, which
-        # was the pass's input while it authored TEI from plaintext, and which had a
-        # whole section of the contract defending against it: what arrived under a
-        # machine label was usually restored human ground truth, so the pass could
-        # not see the rank of its own input and was told at length not to guess.
-        # `tei queue` now refuses a page without `gt/ocr/`, so there is one rank and
-        # `page_state` had nothing left to report either. A lower-ranked second copy
-        # of the page's text, sitting beside the file being reviewed, would be the
-        # two-witnesses-that-are-one hazard pointed the wrong way.
+        # The page itself. No second copy of its text rides here: a lower-ranked
+        # copy beside the file would be the two-witnesses-that-are-one hazard.
         "generated": str(root / GENDIR / f"{stem}.xml"),
         # Folio is a prediction from the preceding transcribed page, or null.
         # Null is not a defect: it means read it off the image and don't guess.
@@ -870,12 +769,12 @@ def build_context(ref: str, root: Path = Path("."),
         "toc_window": toc_window(load_toc(root), window_folio,
                                  state["believed_open"]),
         # WHICH folio centred the window above, because an empty one has two very
-        # different causes and the pass would otherwise have to guess which.
+        # different causes and a reader would otherwise have to guess which.
         "toc_window_folio": {"folio": window_folio, "witness": window_witness},
-        # The end of the previous page's committed TEI, so the pass can see
-        # whether this page opens mid-element instead of inferring it. Null when
-        # the predecessor is not collated — then the seam is genuinely unknown and
-        # `harness tei seam` will refuse it too. About 70% of text pages open
+        # The end of the previous page in `tei/`, so a reader can see whether this
+        # page opens mid-element instead of inferring it. Null when the predecessor
+        # has no page — then the seam is genuinely unknown and `harness tei seam`
+        # will refuse it too. About 70% of text pages open
         # mid-paragraph (measured over the keyed zone corpus), so this is the
         # common case, not an edge one.
         "prev_tail": seam_tail(ref, root),
@@ -886,13 +785,12 @@ def build_context(ref: str, root: Path = Path("."),
         "figure_line_warnings": _figure_line_warnings(recs, ref, root),
         "ocr_lines": _ocr_lines(ocr, root, ref),
         # Tier-1 tokens already adjudicated at the raster, named by a page-local
-        # handle so the pass never retypes one. Empty on a page with no ground
-        # truth, which is 802 of 832 — there the pass reads and flags instead.
+        # handle so a reader never retypes one.
         "tier1_terms": terms,
-        # Foreign spans already committed on the physically neighbouring pages,
-        # recomputed from the TEI each call. For cross-checking a term keyed two
-        # ways — never a source to copy from; this page's draft is the only
-        # source for this page's Tier-1 content.
+        # Foreign spans on the physically neighbouring pages, recomputed from the
+        # TEI each call. For cross-checking a term keyed two ways — never a source
+        # to copy from; this page's `gt/ocr/` is the only source for its Tier-1
+        # content.
         "foreign_terms_nearby": foreign_terms_nearby(ref, root),
         # Every alias hit on this page, whether the generator linked it or not
         # — `linked` says which. An aid to judgement and never an input to
@@ -909,10 +807,4 @@ def build_context(ref: str, root: Path = Path("."),
         # stays uniform.
         "detector_flags": detected["tokens"],
         "balance_flags": detected["balance"],
-        # `stem` and `output_path` are gone with `page_state` and `catmus_draft`.
-        # They were justified as redundancy — the ref arrives in the page block, and
-        # naming the file again could only help — but preventing a write to the
-        # wrong path is the guard hook's job, mechanically, and a prompt variable
-        # cannot do it at all. What redundancy actually bought was a second place
-        # for a path to be right or wrong.
     }

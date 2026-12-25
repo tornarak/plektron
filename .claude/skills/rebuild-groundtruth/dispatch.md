@@ -76,10 +76,8 @@ Several refs route through the sweep for exactly this reason, and they carry the
 single-page override with them — a page a human ruled *not a text page* is still
 predicted when you name it, and refused loudly rather than dropped in silence.
 
-This used to want a scratch `.lst` file written only to be handed to `--itinerary`,
-because the verb took one ref. `--itinerary` remains for a file-based work-list
-(`gt/seg`), and it is exclusive with named refs: three ways of saying what to work
-on, one per invocation.
+`--itinerary` takes a file-based work-list instead, and it is exclusive with named
+refs and `--all`: three ways of saying what to work on, one per invocation.
 
 It is on the GPU by default — `--device auto` resolves to `cuda:0` — so a slow run is
 the load being paid repeatedly, not the device being wrong. Check before blaming it.
@@ -160,7 +158,7 @@ such; and none of the standing text is written per reader, because all of it is
 ahead of the first varying byte.
 
 **The spec is transcluded, not read.** `keying_spec.md` cannot move here — it binds
-the collation pass and the human keying track too — but a `Read` of it costs ~5k
+the human keying track too — but a `Read` of it costs ~5k
 tokens per reader per page, behind the varying turn, where nothing can share it. So
 the agent file carries a copy between markers, `harness ocr queue` re-syncs it from
 the source before every batch, and `test_transclusion.py` fails if the committed

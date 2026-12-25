@@ -3,7 +3,7 @@
 **Two jobs, and the first arrived when `context.py` was split.** Finding pages —
 `all_refs`, `all_scans`, `with_context` and the `_refs_under` walk beneath them —
 needs to know the stores and nothing else, and it had been sitting in the module
-that assembles a whole collation prompt. It belongs with the layout authority
+that assembles a page's whole context. It belongs with the layout authority
 because that is what it is: a question about what is on disk.
 
 Not in `refs.py` with the ref primitives, for a reason worth stating since the
@@ -95,9 +95,7 @@ def _refs_under(root: Path, pattern: str) -> list[str]:
 def all_refs(root: Path, store: str) -> list[str]:
     """Every ref with a page ALTO in `store`.
 
-    **No default.** There was one — the `ocr/` view, gt-where-present-else-mz —
-    on the reasoning that "what can be collated" was a question `mz/ocr/`
-    legitimately widened. Every caller of this names a store: `gt/ocr/` for "what
+    **No default.** Every caller of this names a store: `gt/ocr/` for "what
     has a human been through", `mz/ocr/` for "what has the recognizer read",
     `tei/` for the edition's pages. A number blended across
     ranks describes neither, and there is no longer a spelling for one.

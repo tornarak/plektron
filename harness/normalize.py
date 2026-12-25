@@ -235,7 +235,7 @@ def _spacing_hits(text: str, commentary: bool = False) -> list[dict]:
 # Directories whose XML is corpus, and the individual data files. Prose that *quotes*
 # glyph examples is out of scope, and by two different mechanisms worth seeing
 # together: root-level *.md (CLAUDE.md, keying_spec.md) are excluded by not being
-# listed, and `.claude/skills/*/SKILL.md` — which now carries the collation rules and
+# listed, and `.claude/skills/*/SKILL.md` — which carries the passes' rules and
 # the same kind of examples — is outside every glob here to begin with. Either would
 # fail a gate meant for the corpus text itself.
 #

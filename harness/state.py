@@ -1,35 +1,34 @@
 """Seam state — what is true at the boundary between two pages.
 
-Everything here is *derived*. The per-page model asserts none of it; it reads a
-folio off the image and emits milestones, and this module folds those committed
-facts forward. Three seam facts, three producers, one table keyed by PP-NNN ref:
+Everything here is *derived*. `tei generate` writes each page's `<pb n>` and
+milestones, and this module folds those facts forward. Three seam facts, three
+producers, one table keyed by PP-NNN ref:
 
-  folio        printed folio, from the committed TEI's <pb n>.
+  folio        printed folio, from `tei/`'s <pb n>.
                None = page carries no printed folio (plate, blank, title).
   toc_window   the ToC entries *surrounding* this page's folio, each marked
                open / starts-here — a neighbourhood, not a resolution.
   boundary     whether an element runs across the gap *after* this page, read
-               off the committed TEI: the last top-level body element carries
-               `@part` of I or M, or carries `@next`. Written by `harness tei seam`
-               from the page on the far side of the gap, which is the only one
-               holding both witnesses.
+               off `tei/`: the last top-level body element carries `@part` of I
+               or M, or carries `@next`. Written by `tei generate` where the
+               gap's two witnesses agree, and by a `tei seam` ruling where they
+               do not.
 
                Three states. A mark says "open". Absence of a mark says nothing
-               on its own, so it resolves by whether the *next* page is collated:
-               if it is, that pass had both witnesses and its silence is the
-               `--fresh` verdict ("closed"); if it is not, nothing has been in a
-               position to look ("unknown").
+               on its own, so it resolves by whether the *next* page exists: if
+               it does, absence reads "closed"; if it does not, nothing has been
+               in a position to look ("unknown").
 
 The folio is the reason this exists. NNN is a scan index, not a folio, and the
 two are not derivable from each other (see context.py); so the only way to know
-what folio a scan carries is that someone read it off the page. Once read and
-committed, it predicts its successor's folio, and that prediction is what makes
-a drifting folio visible instead of silent.
+what folio a scan carries is that someone read it off the page. Once read, it
+predicts its successor's folio, and that prediction is what makes a drifting
+folio visible instead of silent.
 
 Two neighbourhood lookups live here for the same reason, though neither is a seam
 fact: `toc_search` (ToC entries whose title matches a heading read off a page)
-and `foreign_terms_nearby` (foreign spans committed on the physically adjacent
-pages). Both are recomputed from committed evidence on every call and both are
+and `foreign_terms_nearby` (foreign spans on the physically adjacent pages).
+Both are recomputed from `tei/` and the ToC on every call and both are
 strictly read-only reference — `foreign_terms_nearby` in particular is for
 *seeing* a term keyed two ways, never for harmonizing one to the other.
 
@@ -62,7 +61,7 @@ NEARBY = 5
 
 
 def _tei_facts(tei_path: Path) -> dict | None:
-    """(folio, milestone ids) from one committed TEI page file.
+    """(folio, milestone ids) from one TEI page file.
 
     Returns None if the file doesn't exist or has no <pb> — i.e. the page has
     not been transcribed, which is distinct from a page transcribed as
@@ -167,7 +166,7 @@ def _arabic(v) -> int | None:
 
 
 def build_ledger(root: Path = Path(".")) -> dict[str, dict]:
-    """Fold every committed TEI page into a per-ref seam record.
+    """Fold every page in `tei/` into a per-ref seam record.
 
     Refs are folded in (part, scan index) order; the fold restarts at each part
     boundary, since heading state does not carry across a physical volume.
@@ -209,12 +208,12 @@ def build_ledger(root: Path = Path(".")) -> dict[str, dict]:
     # where an empty save erased the difference between having made a judgement
     # and not; see docs/segmentation.md on `exempt`.
     #
-    # What separates them here is *who could have written it*. A seam is recorded
-    # by the page after the gap, and `harness tei seam` refuses unless the predecessor
-    # is collated too — so a gap is adjudicable only when **both** its pages exist.
-    # Until then nothing has been in a position to look, and the honest answer is
-    # "unknown". Once both exist, the pass had both witnesses in front of it and
-    # the absence of a mark is its `--fresh` verdict.
+    # What separates them here is *who could have written it*. A seam needs both
+    # pages: the generator reads one witness off each, and `harness tei seam`
+    # refuses unless the predecessor has a page too — so a gap is adjudicable only
+    # when **both** its pages exist. Until then the honest answer is "unknown".
+    # Once both exist, absence reads "closed" — and so does a gap the witnesses
+    # leave unsettled and no ruling answers, which `tei gaps` is what lists.
     for ref, row in ledger.items():
         nxt = _next_scan(ref, ledger)
         adjudicable = row["transcribed"] and nxt and ledger[nxt]["transcribed"]
@@ -262,9 +261,9 @@ def ledger_rows(root: Path = Path("."), part: int | None = None) -> list[dict]:
 
 def foreign_terms_nearby(ref: str, root: Path = Path("."),
                          span: int = NEARBY) -> list[dict]:
-    """Foreign spans already committed on the pages physically around `ref`.
+    """Foreign spans on the pages physically around `ref`.
 
-    Recomputed from the committed TEI on every call — there is no persisted
+    Recomputed from `tei/` on every call — there is no persisted
     carried state to go stale, which is the whole point. Scope is the same part
     (heading and orthographic context do not cross a physical volume) and
     `span` scans either side in `all_scans` order.
@@ -272,8 +271,7 @@ def foreign_terms_nearby(ref: str, root: Path = Path("."),
     This is an error-checking aid, not an input to composition: a term keyed two
     ways on neighbouring pages is worth seeing. It emphatically does not license
     harmonizing one to the other — Tier-1 content is reproduced from *this*
-    page's draft, and the firewall check in validate.py enforces that against
-    the draft alone.
+    page's `gt/ocr/`, and validate.py re-derives every `#gt` span from it.
     """
     from .layout import stem_for
     from .paths import all_scans
@@ -346,9 +344,9 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
     that needs each page's *successor* — none of which is wanted here. What this
     needs is two bounded things: a backward walk that stops at the first
     untranscribed page, and the milestone fold over this page's **own part** up to
-    this page. Neither looks past `ref`, and neither looks at another part. That
-    mattered little at 3 collated pages and is quadratic at 832, since `tei
-    validate --all` and every `tei context` pay it per page.
+    this page. Neither looks past `ref`, and neither looks at another part. The
+    whole ledger per page is quadratic at 832 scans, since `tei validate --all`
+    and every `tei context` pay it per page.
 
     `build_ledger` is untouched and remains what `tei ledger` reports — it wants
     every row, including the boundary column, which is exactly why it is a
@@ -402,8 +400,8 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
     # The believed-open set is a fold and so genuinely wants the prefix — but only
     # this part's, and only up to this page: `open_in` is the state *entering* the
     # page, so its own milestones are not applied. An untranscribed page passes the
-    # state through unchanged, which is what makes a prefix over the collated pages
-    # of one part equivalent to the ledger's whole-corpus fold.
+    # state through unchanged, which is what makes a prefix over the generated
+    # pages of one part equivalent to the ledger's whole-corpus fold.
     levels = {e["id"]: e.get("level", 0) for e in load_toc(root) if e.get("id")}
     open_h: dict[int, str] = {}
     for r in refs[:i]:
@@ -609,7 +607,7 @@ def toc_containing(toc: list[dict], folio: int | None) -> list[str]:
 
     That makes it a *different answer* to a question `entry_state`'s
     `believed_open` already answers, and the two must not be confused: that one
-    folds committed `<milestone>`s out of the TEI and says what the corpus
+    folds the generated `<milestone>`s out of the TEI and says what the corpus
     witnesses; this one reads the book's own table of contents and says what the
     printed list implies. It is a navigation aid — what to open in a contents
     panel, which chapter to mark — and asserts nothing about any page. Nothing
@@ -742,9 +740,5 @@ def heads_on(text: str,
         base += end
 
 
-# `load_boundaries` lived here and read a `boundaries.json` that never existed,
-# because the geometry pass that was to write it was never built. Every ledger row
-# therefore read `boundary=unknown` — a column that looked like a pending
-# measurement and was in fact a dead field. The fact now comes off the committed
-# TEI, where `harness tei seam` puts it, which is what "the committed TEI is the
-# record" already promised.
+# The `boundary` fact comes off `tei/`'s `@part`, where `tei generate` writes it
+# from the two witnesses or a `rulings/seams.md` row.

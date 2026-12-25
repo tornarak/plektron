@@ -33,7 +33,7 @@ in the file you write.
 | `gt/fig/` | the ratified caption you are being compared against. **Do not open it** |
 | `docs/apparatus.md` | quotes the hard adjudications verbatim — the `seated`/`sealed` misprint, `1-049`'s dotted `g̣` |
 | `edition/loi.json` | the List of Illustrations. Book-internal apparatus **binds the adjudicator, not the reader**: completing an illegible word from it makes your proposal a paraphrase, and the List's captions are abbreviated anyway |
-| `mz/tei/`, `tei/` | `<figDesc>` transcludes every caption into 205 generated pages |
+| `tei/` | `<figDesc>` transcludes every caption into the generated pages |
 | `review/<ref>/proposal.json`, `review/<ref>/decision.json` | the line pass's reading of the same pages, same shared ancestor |
 
 Also out: `harness tei context` (prints captions), `harness zones edit`,
@@ -105,7 +105,7 @@ produces a table that looks exactly like a clean one.
      the §2.9/§2.10 spacing rules *by matching the shape of their line*, and it is
      allowed to do that only because these files put one field per line. Compact
      JSON puts a note on the same line as its reading, so a note that quotes a
-     footnote marker or a doubled space is read as corpus drift — and `--convert`
+     footnote marker or a doubled space is read as corpus drift — and `--commit`
      would rewrite your prose to match a rule about print.
    - **Do not indent a caption's continuation lines.** Where a printed line sits
      is the compositor's business; `save_decisions` strips it anyway, but the
@@ -114,10 +114,10 @@ produces a table that looks exactly like a clean one.
 4. **Gate it.** Two verbs, and they do different things — `captions` is the
    target's name, exactly as `1-151` names a page's:
 
-       uv run harness corpus normalize review/captions/proposal.json --convert
+       uv run harness corpus normalize review/captions/proposal.json --commit
        uv run harness proposal check captions
 
-   **`corpus normalize` is what folds to NFD**, and `--convert` writes the fold.
+   **`corpus normalize` is what folds to NFD**, and `--commit` writes the fold.
    `proposal fix` does **not** fold the file: it applies one narrow correction —
    a single mark `resolved` names that `text` lacks, swapped for the single mark
    `text` has that `resolved` does not — and touches nothing else. Run it when

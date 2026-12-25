@@ -233,16 +233,16 @@ def kraken_step(p: Producer, ident: str | None = None):
 def tei_appinfo(p: Producer):
     """`<appInfo>` for a TEI `<encodingDesc>`. Caller appends or serializes it.
 
-    `mz/tei/` recorded its producer as an XML comment, which no XPath reaches and
-    no schema constrains. TEI has an element for exactly this and it is not
-    optional-in-spirit: the collated pages are the corpus, and a fact that only a
-    text search can find is a fact the corpus does not carry.
+    Not an XML comment, which no XPath reaches and no schema constrains. TEI has
+    an element for exactly this and it is not optional-in-spirit: the pages are
+    the corpus, and a fact that only a text search can find is a fact the corpus
+    does not carry.
     """
     from lxml import etree
 
     # `nsmap` so this serializes with TEI as the *default* namespace rather than
     # under a generated `ns0:` prefix. The two are equivalent to a parser and not
-    # to a person, and this element lands in a file humans read and hand-edit.
+    # to a person, and this element lands in a file humans read.
     info = etree.Element(f"{{{TEI_NS}}}appInfo", nsmap={None: TEI_NS})
     app = etree.SubElement(info, f"{{{TEI_NS}}}application", {
         "ident": p.step.replace(" ", "-"), "version": p.version})

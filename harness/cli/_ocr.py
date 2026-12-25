@@ -113,7 +113,7 @@ STORES = {"gt": "gt/ocr", "mz": "mz/ocr"}
 # find the ink the segmenter missed, `diff` and `review` weigh a proposal against
 # the recognizer, and `restore` needs `mz/ocr/` as its skeleton since `gt/ocr/`
 # does not exist until it writes it. `gt/ocr/` is the loop's output, and the
-# readers of the output — collation, the detectors, the apparatus — name it.
+# readers of the output — the generator, the detectors, the apparatus — name it.
 # `--store gt` is how a verb here is pointed at ratified text: a revision, or
 # crops off ground truth. That every page of *this* corpus is restored says
 # nothing about the default, because the next book starts at the top.

@@ -87,10 +87,12 @@ There are four provenance levels:
 3. Ask your agent to parse important metadata pages from the front matter, such as the table of contents, list of figures, bibliography, notes, et al.; these are often specific to the document so the format is quite permissive.
 4. Configure your project's zone types and start annotating the pages in `harness zones edit`. The editor is designed to be fast and frictionless to use; please modify it if it becomes a burden! After ~100 representative pages are labelled you'll have enough data to [train a small neural network](.claude/skills/train-zones/SKILL.md) to classify the remainder. The resulting `#mz` drafts can be approved at a glance, with the push of a button. Figures are annotated and [recognized](.claude/skills/train-figures/SKILL.md) by an identical track.
 5. Generate `#mz` OCR, patch segmenter lacunae with `harness ocr edit`, then [deploy swarms](.claude/skills/rebuild-groundtruth/SKILL.md) of [groundtruth-reader](.claude/agents/groundtruth-reader.md) agents to refine it into adjudicated `#gt`. Difficult lines will be flagged for manual review. As the swarms progress through the document they will build up an internal lexicon and base of domain-knowledge that allow them to make fewer and fewer mistakes as the pass progresses. This is the most stressful, tedious, token- and attention-demanding stage of the pipeline, but if done up to a high standard gets you ~80% of the edition for free.
-6. Generate `#mz` TEI draft. You will probably want document-specific code to exploit the full structure of your meticulously-worked OCR from the last step (e.g. setting footnotes and figures, auto-linking sources or intra-document citations).
-7. Populate the encyclopedia. Read the drafts in `harness edition serve`, taking note of the most frequent references to things that require context or explanation, like obscure places or peoples or recondite historical events. Ask your agent to produce entities from the most disproportionately common content-words in the text as produced by `harness lexicon misses [--common N]`. We're not writing XML schemas here - outside of basic top-level coherence checks (unique names, non-circular parent-child relations) the encyclopedia is quite liberal in what it can represent. Perhaps its most important function is its table of aliases that are auto-linked in the text.
-8. Collate the TEI. This is another document-dependent pass. Collation usually concerns ambiguities & idiosyncrasies of formatting that can only be reconciled by an agent with actual comprehension of the content. This is the brittlest pass and the hardest to retrospectively correct, so you shouldn't give it much leeway.
-9. TBD
+6. Generate the TEI. `harness tei generate` builds every page by rule, joining the ground truth with every ruling store below, and `harness tei validate` gates it. Nobody edits a page in `tei/`; it is rebuilt on every run. You will probably want document-specific code to exploit the full structure of your meticulously-worked OCR from the last step (e.g. setting footnotes and figures, auto-linking sources or intra-document citations).
+7. Rule what no rule can decide. The generator marks what it can't settle: what language a form is, whether a line-end hyphen belongs to the word, which note a markerless footnote is, whether a paragraph runs across a page turn, what an odd band of text is. Each answer is one row in `rulings/`, keyed by what it judges (the form, the word, the line), so it survives every regeneration. Agents propose rows at `#llm` ([lang-reader](.claude/agents/lang-reader.md) for languages); you ratify a row by changing one word. Tables, verse and lists are set by [structure-patcher](.claude/agents/structure-patcher.md) agents as patches the generator lays its own text into. Misprints are corrected beside the print with `harness tei erratum`, never over it. `harness tei rulings` lists the rows that no longer reach anything.
+8. Populate the encyclopedia. Read the pages in `harness edition serve`, taking note of the most frequent references to things that require context or explanation, like obscure places or peoples or recondite historical events. Ask your agent to produce entities from the most disproportionately common content-words in the text as produced by `harness lexicon misses [--common N]`. We're not writing XML schemas here - outside of basic top-level coherence checks (unique names, non-circular parent-child relations) the encyclopedia is quite liberal in what it can represent. Perhaps its most important function is its table of aliases that are auto-linked in the text. See [curate-entities](.claude/skills/curate-entities/SKILL.md).
+9. Gloss the native forms. [gloss-reader](.claude/agents/gloss-reader.md) agents write what each form means, from what the page itself says, into the same table that rules its language; the reading view shows it on hover. `harness lexicon pending` is the worklist.
+10. Translate, if the text isn't in English. [translator](.claude/agents/translator.md) agents write the English unit by unit at `#llm`, native forms verbatim, beside the source the reader can toggle back to. `harness translation pending` lists what is untranslated or stale.
+11. Publish. `harness edition build` writes the reading view as a static site; `harness site build` writes the landing page and every published text. EPUB TBD.
 
 ### Stages
 
@@ -152,11 +154,10 @@ home, and a test holds the routing table to that. Start there.
 
 ## Status
 
-A working proof of concept, in motion. The raster, segmentation, recognition
-and ground-truth stages are built and in daily use; the corpus is being read
-end to end; the rulings the generator joins and the encyclopedic stores
-(entities, lexicon) are the active front. Counts are deliberately absent from prose everywhere in this
-repo — `harness corpus state` answers, and stays current.
+A working proof of concept, in motion. Both texts are read to ground truth and
+generated end to end. The active front is the rulings, the encyclopedia, the
+glosses and the *Materials*' English. For counts, run `harness corpus state`,
+which stays current.
 
 ## The First Title
 
@@ -183,6 +184,10 @@ The rest of Jesup (or at the very least
 [Boas](https://digitallibrary.amnh.org/items/188e9ba1-f563-44be-8737-53a00d654d50), and
 [Swanton](https://digitallibrary.amnh.org/items/e9f6bc84-6d1e-4129-a30c-f2112d8c0b54))
 should follow in short order.
+
+### The Second Title
+
+Waldemar Bogoras, «Матеріалы по изученію чукотскаго языка и фольклора» (*Materials for the Study of the Chukchee Language and Folklore*), St Petersburg, 1900: the tales Bogoras took down on the Kolyma, in Russian, with the Chukchee forms in his Cyrillic transcription. *The Chukchee* cites it throughout. It is the first text with a translation layer. The English is a model's, at `#llm`, and is labelled as such.
 
 ### Rights
 

@@ -25,13 +25,12 @@ were split in the first place: which numerals the page *prints* as a reference i
 a fact about a string that no store can invalidate, and where each one *points*
 is a join over `gt/fig/` that a moved box invalidates at once.
 
-**Which is what makes a cross-reference auditable.** It used to be found in the
-renderer, so it existed only in served HTML: the collator reviewing the page
-never saw it, `tei validate` had nothing to say about it, and a reference scoped
-to the wrong plate — a working link to a picture on another leaf, with a caption
-that reads correctly under it — had no witness but a reader who clicked. In the
-page it is an `#mz` claim like an entity link, re-derived from the printed text
-on every validation run and deletable by the collator who can see it is wrong.
+**Which is what makes a cross-reference auditable.** Found in the renderer, it
+would exist only in served HTML, `tei validate` would have nothing to say about
+it, and a reference scoped to the wrong plate — a working link to a picture on
+another leaf, with a caption that reads correctly under it — would have no
+witness but a reader who clicked. In the page it is an `#mz` claim like an
+entity link, re-derived from the printed text on every validation run.
 
 **Nothing here is a reading.** A cross-reference is set in ASCII by the printer
 and names a number the book assigned; matching one is not a judgement about a
@@ -110,7 +109,7 @@ _CHAP_HEAD = re.compile(r"\bChapters?\.?\s+(?=[IVXLC])")
 #: including several that *are* this book's (`See Fig. 110, p. 190`,
 #: `Compare the Oˊnmɪlɪn Group, p. 26`). **Refusing them is the safe direction**
 #: and the same one the List of Illustrations takes on a collision: an unmarked
-#: reference is a worklist line a collator can add, and a wrongly marked one is a
+#: reference is a worklist line, and a wrongly marked one is a
 #: link that opens a real leaf and reads correctly under it.
 #:
 #: Measured: 69 marked, and reading all 69 against the printed text found no

@@ -294,9 +294,9 @@ def zones(ref: str, root: Path = Path("."), store: str = FIGDIR,
           with_points: bool = False) -> list[dict]:
     """Every declared zone on one page of the **figure** track.
 
-    Three callers need exactly this — `context._figures_on_page` (to hand the model
-    figure geometry and its caption), `lines.line_gaps` (to mask figures out of the
-    dropped-line detector), and `lines`' caption-line marking. The walk itself is
+    Its callers need exactly this — `context._figure_line_warnings` (a line
+    meeting a figure's edge), `lines.line_gaps` (to mask figures out of the
+    dropped-line detector), `lines`' caption-line marking, and `zones`. The walk itself is
     `read_blocks`; what this adds is the binding to `gt/fig/`, which is the part a
     caller must not have to know.
 
@@ -2059,13 +2059,7 @@ def paired(ref: str, root: Path = Path("."),
 
     **The pairing is done here, once, and recorded.** `GraphicZone`↔FigDesc
     pairing is not in the data, and every consumer that re-derives it derives it
-    differently; `context._figures_on_page` used to not derive it at all, handing
-    the collation pass both zones flat and letting the model sort them out. What
-    that produced on `1-151` is in the committed TEI: the model anchored the
-    figure correctly and then emitted an orphan comment about the caption zone,
-    because the skill says to name an unreferenced zone and a FigDesc is
-    unreferenced **by construction**. A permanent known-false comment waiting on
-    all 252 figure pages.
+    differently.
 
     **A figure is a `GraphicZone`.** The FigDesc is its caption, not a second
     figure, so it is a field here rather than a row — which is also why `text: ""`
@@ -2186,7 +2180,7 @@ def figure_boxes(ref: str, root: Path = Path("."),
     for placement purposes, which is the top of whichever of its parts comes
     first — the definition `generate._figures_with_geometry` has always used, and
     it is preserved exactly so that folding that function onto this one cannot
-    move a single figure in `mz/tei/`. Measured: the two agree on all 398 figures
+    move a single figure in `tei/`. Measured: the two agree on all 398 figures
     today, a caption never being set above its picture. The byte-identical
     regeneration is what witnesses it if that ever stops being true.
 
@@ -2629,18 +2623,15 @@ def resolve_figures(handles: list[dict], figs: list[dict]) -> list[dict]:
 
     **The unnumbered fall back to document order, and only while there is one of
     them on the page.** The generator emits a numberless caption as a bare
-    `<figure/>` with no attribute at all, so order is the only handle left — but
-    order in the *file* stops matching order on the *page* the moment a collator
-    moves a figure to the sentence that refers to it, which is exactly what the
-    collation contract asks them to do. With one such figure the question does
-    not arise. With two it is unanswerable by rule, and this refuses instead of
-    pairing them off in the order they happen to appear.
+    `<figure/>` with no attribute at all, so order is the only handle left. With
+    one such figure the question does not arise. With two this refuses instead
+    of pairing them off in the order they happen to appear.
 
     **Anything unresolved shows as a marked gap.** Never "the next unused crop":
     a wrong picture under a right caption is precisely the fluent nonsense this
     project is built against, and it is invisible — the caption reads correctly
     and the image is simply of something else. An unresolved figure is a question
-    on the page, and a question is what a collator answers. That is the division
+    on the page, and a question is what a human answers. That is the division
     throughout: the rule takes what is mechanical and hands over what is not.
 
     One function because the reading view and `corpus figures`' gate both need
@@ -2653,8 +2644,8 @@ def resolve_figures(handles: list[dict], figs: list[dict]) -> list[dict]:
             by_n.setdefault(f["n"], []).append(f)
     unnumbered = [f for f in figs if not f["n"]]
 
-    # More than one numberless figure on a page makes document order a guess
-    # rather than a handle, because collation moves figures. Refuse the lot.
+    # More than one numberless figure on a page: document order is not trusted
+    # as a handle. Refuse the lot.
     ambiguous = len([h for h in handles if not h["n"]]) > 1 or len(unnumbered) > 1
 
     out, used = [], 0

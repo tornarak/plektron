@@ -2,20 +2,10 @@
 
 Nothing else in the repo keys anything at line granularity, and the existing
 reader cannot be pressed into it. `context._lines_from_alto` **drops empty lines
-and discards `@ID`**, so position *i* in `catmus_draft` is not the *i*-th `TextLine`
-in the ALTO. A `detector_flags` record used to carry that position and now carries
-`index`, taken from `page_lines` — so a flag joins `ocr_lines`, resolves with
-`ocr zoom --only`, and is citable in `@facs`.
-
-That reader used to be described here as "deliberately left alone: changing it
-would move `catmus_draft`, and with it the firewall's substring test and every
-detector line number." Half of that is spent — the verbatim-substring test was
-removed (see the comment at its old site in `validate.validate`). The live half
-still binds, and is now satisfied differently: `_lines_from_alto` delegates its
-*order* to `page_lines`, so `catmus_draft` and `detector_flags` cannot disagree
-with each other or with `ocr_lines`. It still drops empty lines, so a draft
-position is still not an ALTO index — which is why a flag now carries the index
-outright instead of a position that had to be trusted not to have drifted.
+and discards `@ID`**, so position *i* in it is not the *i*-th `TextLine` in the
+ALTO. A `detector_flags` record carries `index`, taken from `page_lines` — so a
+flag joins `ocr_lines`, resolves with `ocr zoom --only`, and is citable in
+`@facs`.
 
 **Order is presentation; `index` is identity.** `page_lines` returns lines in
 reading order — banded rows, left to right — while `index` stays the position
@@ -469,9 +459,10 @@ def reading_order(recs: list[dict]) -> list[dict]:
     pitch, order became noise.
 
     **The trade is deliberate and it is not symmetrical.** A table whose rows fail
-    to band is set out of alignment, which the collation pass reads off the scan
-    and repairs; body text and footnotes silently rearranged are fluent nonsense
-    that carries no signal at all. So where the two conflict, the table loses.
+    to band is set out of alignment, which is visible against the scan and
+    corrected in `gt/ocr/` (`ocr move`); body text and footnotes silently
+    rearranged are fluent nonsense that carries no signal at all. So where the
+    two conflict, the table loses.
 
     Records with no geometry sort last, in index order: they cannot be placed, and
     guessing a position for them would be worse than admitting it.
@@ -636,9 +627,8 @@ def mark_figure_overlap(recs: list[dict], ref: str, root: Path = Path(".")) -> l
 
       * `in_figdesc` — the line is a **caption**, ≥`FIGDESC_INSIDE` inside a
         `GraphicZone-FigDesc`. The project already holds a human reading of every
-        caption on its own block in `gt/fig/`, and `harness tei context` hands it to collation
-        from there, so a line segment over one is a redundant second witness —
-        machine-rank, on the 812 pages not yet keyed by hand.
+        caption on its own block in `gt/fig/`, and `harness tei context` hands it
+        out from there, so a line segment over one is a redundant second witness.
       * `in_graphic` — the line lies inside a plain `GraphicZone`. **Flagged, never
         suppressed.** `3-006`'s `CONSANGUINITY.` sits wholly inside a caption-less
         oversized zone and is a genuine section heading; a rule keyed on "inside a

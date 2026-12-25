@@ -1,7 +1,7 @@
 """The editor's own voice over the book: notices and supplements.
 
 Everything else `edition/` serves is either the book or a handle on the book —
-the collated text, an entity's card, a form's card, the atlas. This store is the
+the generated text, an entity's card, a form's card, the atlas. This store is the
 one place the editor speaks *as the editor*, and the two classes exist because
 the two things an editor needs to say want opposite placement:
 

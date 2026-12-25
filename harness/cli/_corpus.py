@@ -8,7 +8,7 @@ page has got to across all of them. Not a miscellaneous bin.
 `state` is the one that does not gate, and it belongs here for the same reason
 the other two do — no single store can answer it. Every store's own verb already
 reports its own presence honestly and is blind to the rest, which is precisely
-what left "which pages are ready to collate" with no command behind it.
+what left "which pages are ready to generate" with no command behind it.
 """
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def register(cli):
     p = action(g, "state", run_state,
                help="where each page has got to, across every store at once — "
                "scanned, zoned (mz/gt), OCR'd (mz/gt), proposed, decided, "
-               "collated. `stage` is the furthest rung reached and `skipped` the "
+               "generated. `stage` is the furthest rung reached and `skipped` the "
                "rungs below it that are not, so a page that took a route the "
                "pipeline no longer offers is visible rather than summarised away")
     refs_arg(p, all_="every scan in scans/, whether or not any store holds it")

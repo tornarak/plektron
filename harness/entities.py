@@ -152,8 +152,8 @@ def apparatus_mentions(store: dict) -> list[dict]:
 #: consulted it — `langs.py` is the language table that binds `xml:lang` and the
 #: lexicon index, and it names its witnesses as a `people:` entry, a `langarea:`
 #: shape or an authority's `lang`. What it did do was make "Chukchee" ambiguous
-#: by construction, which cost 423 candidate comments, a third of the whole
-#: collation inbox, over a distinction this book does not draw: every language in
+#: by construction, which cost 423 candidate comments, a third of the pages'
+#: whole comment worklist, over a distinction this book does not draw: every language in
 #: it is its people's. The lexicon is the language's encyclopedia here.
 #:
 #: **Four geographical classes, not two, and the cut is by what a map draws.**
@@ -212,7 +212,7 @@ def link_tags(owner: str, over_name: bool = False, resp: str = "#mz") -> tuple[s
     """The open and close tag a rule link takes — the entity's class decides.
 
     **The one place the tag is chosen**, because two writers emit rule links —
-    `generate._entity_spans` on a fresh page and `relink` on a collated one —
+    `generate._entity_spans`, and `relink`, whose rewrite `missing` reports —
     and a page that disagrees with the generator about its own markup is the
     drift `#mz` exists to make impossible.
 
@@ -259,8 +259,8 @@ def link_tags(owner: str, over_name: bool = False, resp: str = "#mz") -> tuple[s
 #: the book sets it — but it is set some five thousand times, and a link on
 #: every instance is a page the reader cannot see the prose through. Marking it
 #: `no` to keep the text readable made the store say the opposite of what its
-#: author meant, and cost 423 candidate comments, a third of the whole
-#: collation inbox, asking a reader to re-decide a question nobody had.
+#: author meant, and cost 423 candidate comments, a third of the pages' whole
+#: comment worklist, asking a reader to re-decide a question nobody had.
 #:
 #: The reader's convention answers it: link the **first occurrence on the page**
 #: and leave the rest bare. That is mechanical, so it stays `#mz` and
@@ -767,7 +767,7 @@ def parse(text: str, where: str = "") -> dict:
                     f"{at}alias {form!r}: unknown language {lang!r}. One of: "
                     f"{', '.join(sorted(ALIAS_LANGS))} — or blank, which says the "
                     f"language is unstated. Codes are the shortest BCP-47 form, the "
-                    f"same string a collator writes in `xml:lang`, so it is `ru` "
+                    f"same string a page carries in `xml:lang`, so it is `ru` "
                     f"and never `rus`")
             auto = cells[2].lower()
             if auto not in AUTO_VALUES:
@@ -1753,7 +1753,7 @@ def rule_links(hits: list[dict], autos: dict[str, str],
 
     **One predicate, four callers, and that is the whole reason it exists.**
     `generate` places these links, `validate` re-derives the ones a page has,
-    `relink` writes the ones an entry ratified after collation adds, and
+    `relink` writes the ones an entry ratified after generation adds, and
     `relink.missing` reports them. Three of the four had no notion of position
     before `once`; each computing "is this the first occurrence" for itself
     would let them disagree, and a disagreement between the placer and the
@@ -1855,11 +1855,10 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
     """Where these entities appear across `refs`: `{id: {linked, unlinked}}`.
 
     **The corpus is the caller's and not this function's opinion.** `entity
-    occurrences` passes `tei_html.collated`, because it is an audit of what is
-    committed; the reading view passes the page list it is actually serving,
-    which is collated-only by default and includes the generated drafts under
-    `--drafts`. Neither inherits the other's scope, and a mentions list that
-    named pages the view would 404 was the trap this shape exists to avoid.
+    occurrences` passes `tei_html.collated`, every page in `tei/`; the reading
+    view passes the page list it is actually serving. Neither inherits the
+    other's scope, and a mentions list that named pages the view would 404 was
+    the trap this shape exists to avoid.
 
     A row's `rank` comes from `tei_html.page_source`, which hands it back with
     the path rather than leaving it to be read off the directory — the property

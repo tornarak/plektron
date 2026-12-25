@@ -387,7 +387,7 @@ def sync_transcludes(root: Path = Path("."), agent: Path = AGENT,
 
     **The reader's whole contract has to be in its system prompt, and
     `keying_spec.md` has to stay one file.** Those pull opposite ways. The spec
-    binds the collation pass and the human keying track as well, so it cannot
+    binds the human keying track as well, so it cannot
     move into an agent definition; but a `Read` of it costs ~5k tokens per
     reader per page, behind the turn that varies, where nothing can share it.
 
@@ -460,14 +460,14 @@ class Track:
     """One dispatched pass: where its queue lives, and what it deals out.
 
     The queue, the `O_CREAT|O_EXCL` claim and `reconcile` are the same machinery for
-    reading and for collating — what differs is four paths, the per-page block, and
-    what counts as having come back with something. Holding those in a value rather
-    than in module constants is what let the second pass exist without a second copy
-    of the locking, which is the part it would be worst to have two of.
+    every track — what differs is four paths, the per-page block, and what counts
+    as having come back with something. Holding those in a value rather than in
+    module constants is what lets a pass exist without a second copy of the
+    locking, which is the part it would be worst to have two of.
 
     `deliverable` is the file `reconcile` looks for. It is the pass's whole output
-    contract in one path: a proposal for reading, a page file for collation, and in
-    both cases the thing whose absence means the agent did not come back.
+    contract in one path: a proposal for reading, a verdict for zoning, and in
+    each case the thing whose absence means the agent did not come back.
     """
     name: str
     doc: Path
@@ -478,25 +478,23 @@ class Track:
     deliverable: Callable[[str, Path], Path]
     # `reconcile`'s two words, per track rather than derived, because they are read
     # by a human against a report they already know the shape of. Deriving them from
-    # `name` would have renamed the reading pass's states as a side effect of the
-    # collation pass existing, which is a gratuitous break of a documented surface.
+    # `name` would rename one pass's states as a side effect of another existing,
+    # which is a gratuitous break of a documented surface.
     done: str
     missing: str
-    # **Three optional hooks, and only collation uses any of them.** Reading deals
-    # out a raster, which needs no preparing; collation deals out a *file*, which
-    # has to exist and has to be put where the agent may write it.
+    # **Three optional hooks, and no track sets any of them.** They are for a pass
+    # that deals out a *file* rather than a raster, which has to exist and has to
+    # be put where the agent may write it.
     #
     #   on_queue   per ref, before the survey: build what the batch needs.
     #   on_claim   after the page block is rendered: put the working copy in place.
-    #              Here rather than in the agent because the collator has no `cp`
-    #              and must not have one — its Bash surface is an allowlist, and a
-    #              copy it performed itself would be a copy it could perform in the
-    #              wrong direction.
+    #              Here rather than in the agent, whose Bash surface is an
+    #              allowlist: a copy it performed itself would be a copy it could
+    #              perform in the wrong direction.
     #   untouched  reconcile's fourth state. Once `claim` writes the deliverable,
-    #              its mere existence stops meaning the agent came back — a
-    #              collator that died would leave an unedited copy that reads as a
-    #              finished page, which is precisely the silence `reconcile` exists
-    #              to break.
+    #              its mere existence stops meaning the agent came back — an agent
+    #              that died would leave an unedited copy that reads as finished,
+    #              which is precisely the silence `reconcile` exists to break.
     on_queue: Callable[[str, Path], None] | None = None
     on_claim: Callable[[str, Path], dict] | None = None
     untouched: Callable[[str, Path], bool] | None = None
@@ -510,9 +508,6 @@ def _proposal(ref: str, root: Path) -> Path:
 
 READING = Track("reading", DOC, AGENT, QUEUE, CLAIMS, build, _proposal,
                 done="keyed", missing="CLAIMED, no proposal")
-# The collation track is retired (`docs/decisions.md`, "The TEI is a join, and
-# collation is not a pass"): a page in `tei/` is regenerated on every run, so a
-# collator's edits to one would not survive it.
 # No hooks: `claim` writes nothing, so the verdict's presence means the agent came
 # back. Whether what it came back with is sound is `zones verdict`'s question.
 ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
@@ -691,9 +686,9 @@ def reconcile(refs: list[str], root: Path = Path("."),
         when = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
         if track.untouched and track.untouched(r, root):
             # Checked *before* `done`, because the deliverable exists in this state
-            # too — `claim` put it there. A page that reads as collated and holds
-            # nothing but the generator's own bytes is the failure this ordering
-            # catches, and the one a presence check alone would report as success.
+            # too — `claim` put it there. A deliverable that exists and holds
+            # nothing but what `claim` wrote is the failure this ordering catches,
+            # and the one a presence check alone would report as success.
             state = track.unedited
         elif track.deliverable(r, root).exists():
             state = track.done

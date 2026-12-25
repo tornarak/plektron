@@ -3,8 +3,8 @@
 **Deliberately thin, and the thinness is the design.** Everything a reader wants
 about a native word is already derivable — the pronunciation by rule from the
 notation (`ipa.impute`), the pages and printed lines it occurs on from `gt/ocr/`
-(`lookup.index`), the language a collator assigned and the gloss the book prints
-from committed TEI (`ids.glossary`). None of that is copied in here. A store
+(`lookup.index`), the language `rulings/languages/` assigns and the gloss the
+book prints from the generated TEI (`ids.glossary`). None of that is copied in here. A store
 holding a second copy of a derived fact is the defect this project is organised
 against, and the copy would go stale in the direction that hides it: the entry
 would still read as an entry.
@@ -22,9 +22,9 @@ consequences, both intended. The book sets one word two ways — `Čeˊwɪn` on 
 and `Čeˊwin` on 1-052, ruled a real ambiguity in `config/marks_exempt.json` — and a
 headword scheme would have to pick a side, which is precisely what that ruling
 says not to do; here they are two entries and `see:` may point one at the other
-without asserting they are one word. And a form only becomes `ckt` when a
-collator judges it, which has not happened for most of the corpus: an id
-containing a language would leave every unjudged form unaddressable, in a store
+without asserting they are one word. And a form is `ckt` only where
+`rulings/languages/` says so: an id containing a language would leave every
+unruled form unaddressable, in a store
 whose whole point is that Americanist notation is phonetic and a form is
 readable before anyone knows what language it is in.
 

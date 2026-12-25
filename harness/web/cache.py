@@ -51,7 +51,7 @@ from pathlib import Path
 from typing import Any
 
 # Big enough that a corpus sweep does not evict its own working set — `search`
-# renders every collated page — and small enough to stay a cache rather than a
+# renders every page in `tei/` — and small enough to stay a cache rather than a
 # leak. 730 pages is the whole book.
 MAXSIZE = 1024
 

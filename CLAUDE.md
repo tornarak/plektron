@@ -123,14 +123,14 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
     edition/  what is served to a reader, and nothing else — a **layer**, not a
             rank: `#ed` lives in `@resp` and also covers rulings no reader sees.
             Tracked; no rule writes here but the two tools below. `docs/edition.md`.
-            toc/loi/authorities/alphabet/runs/figure_numbers.json — the book's
-              apparatus, amended, which is why none of it is `gt/`.
+            toc/loi/authorities/alphabet/runs/figure_numbers/informants.json — the
+              book's apparatus, amended, which is why none of it is `gt/`.
             entities/  the encyclopedia, one file per entity under its class
               (person/, place/ …). An identity is `class:slug`, which is what
               every `@ref` holds; `entity check` gates it.
             lexicon/  one file per Tier-1 form an editor has noted; the identity
               is the form, the rest of the card is derived. `lexicon check`
-              gates it. Declared and still empty.
+              gates it.
             annotations/  the editor's own voice — notice/ renders above what it
               attaches to, supplement/ below; each attaches to pages, ToC
               sections or entities. `annotation check` gates it.
@@ -253,7 +253,7 @@ every byte of this file on every page.
 | `.claude/skills/read-b1937-page/` | the Bogoraz 1937 dictionary pass, dispatch and checking; its contract is the `b1937-reader` agent. Same exclusion |
 
 One pass reads pages: the ground-truth loop (raster → ALTO, `gt/ocr/`), one agent
-per page off a queue, contract in the agent body. **Collation is retired**
+per page off a queue, contract in the agent body. **No pass writes a page**
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"): every
 judgement a page needs lives once in a store keyed by what it judges, and the
 generator joins them. What no kind name carries — a table, verse — is a
