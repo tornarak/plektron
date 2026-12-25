@@ -16,6 +16,16 @@
 | Млечный путь | ru | yes | |
 | Чіђэ̀ј-вэ́эм | ckt | yes | |
 
+## aliases: chukchi
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Milky Way | en | yes | |
+| Pebbly River | en | yes | |
+| Čig̣eiˊ-veˊem | ckt | yes | |
+
 ## gloss
 
 (unwritten)

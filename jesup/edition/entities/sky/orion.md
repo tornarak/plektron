@@ -16,6 +16,15 @@
 | Оріонъ | ru | yes | |
 | Руlтэ́ннін | ckt | yes | |
 
+## aliases: chukchi
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Orion | en | yes | |
+| Rulteˊnnin | ckt | yes | |
+
 ## gloss
 
 (unwritten)

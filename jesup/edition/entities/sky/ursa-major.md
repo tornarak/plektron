@@ -1,4 +1,4 @@
-# water:arctic-ocean — Arctic Ocean
+# sky:ursa-major — Ursa Major
 
 - status: proposed
 
@@ -7,14 +7,14 @@
 | form | lang | auto | note |
 |---|---|---|---|
 
-## aliases: chukchi-materials
+## aliases: chukchi
 
 - status: proposed
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Ледовитый океанъ | ru | yes | |
-| Ледовитый Океанъ | ru | yes | |
+| Ursa Major | en | yes | |
+| wɪyotkɪñaˊulɪt | ckt | yes | |
 
 ## gloss
 

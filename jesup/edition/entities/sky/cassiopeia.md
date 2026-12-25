@@ -16,6 +16,14 @@
 | Кассіопея | ru | yes | |
 | ыlвэ́мкын | ckt | yes | |
 
+## aliases: chukchi
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Cassiopeia | en | yes | |
+
 ## gloss
 
 (unwritten)

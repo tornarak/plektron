@@ -16,6 +16,15 @@
 | Альдебаран | ru | yes | |
 | че́lђө-ма́ӄом | ckt | yes | |
 
+## aliases: chukchi
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Aldebaran | en | yes | |
+| Čêˊʟo-maˊᵋqɪm | ckt | yes | |
+
 ## gloss
 
 (unwritten)
