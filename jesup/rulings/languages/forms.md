@@ -1382,10 +1382,8 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | l’Académie | none | proposed |  |  |  | "Bulletin de l’Académie Impériale des Sciences"; part of a French title, French having no code |
 | Impériale | none | proposed |  |  |  | "l’Académie Impériale des Sciences"; part of a French title, French having no code |
 | sér | none | proposed |  |  |  | "des Sciences. 5° / sér.) X, 3"; abbreviated French "série" in a bibliographic reference, French having no code |
-| Ајӈан̀ва́т’омъ | ckt | proposed |  |  | a man's name, here with a Russian case ending: the Chukchee who from January 1896 helped the author learn the language | "послѣ встрѣчи съ чукчей Ајӈан̀ва́т’омъ" |
 | Ајӈан̀ва́т | ckt | proposed |  |  | a man's name: a Chukchee who from January 1896 helped the author learn the language and spoke very poor Russian | "съ чистой чукотской / рѣчью. Этому много способствовало то, что Ајӈан̀ва́т" |
 | ора́wеðат | ckt | proposed |  | людьми | "people" (printed in the instrumental); the Chukchee call only themselves so | "чукчи вообще людьми (ора́wеðат) называютъ только самихъ / себя" |
-| Ајӈан̀ва́т’а | ckt | proposed |  |  | a man's name, here with a Russian case ending: a Chukchee informant and helper from whom the author wrote down texts | "Записано отъ чукчи Ајӈан̀ва́т’а въ Анюйской крѣпости" |
 | эӈэ́ӈэlыӈӓ | ckt | proposed |  |  | part of the term эӈэ́ӈэlыӈӓ lо́о, one of two names for accounts of shamans' visions | "такъ называемыхъ эӈэ́ӈэlыӈӓ lо́о"; a term among the Chukchi texts |
 | lо́о | ckt | proposed |  |  | the word in the titles of accounts of shamans' visions, as in эӈэ́ӈэlыӈӓ lо́о | "такъ называемыхъ эӈэ́ӈэlыӈӓ lо́о или ан̀а́ӈыlы-ва́ырђын"; term in a Chukchi collection |
 | ан̀а́ӈыlы-ва́ырђын | ckt | proposed |  | шаманскихъ видѣній | "shamanistic visions" (printed in the genitive); the other name beside эӈэ́ӈэlыӈӓ lо́о | "эӈэ́ӈэlыӈӓ lо́о или ан̀а́ӈыlы-ва́ырђын"; term in a Chukchi collection |
@@ -1456,11 +1454,9 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | А̂ттыђы́ткы | ckt | proposed |  |  |  | "въ / сказкѣ объ А̂ттыђы́ткы (№ 86)"; a name in a Chukchi tale |
 | еўча̀ӈ | ckt | proposed |  |  |  | "называютъ сами себя еўча̀ӈ / -ра́мкын «нижній народъ»" |
 | ра́мкын | ckt | proposed |  | нижній народъ |  | "называютъ сами себя еўча̀ӈ / -ра́мкын «нижній народъ»" |
-| уwі́ріт | ckt | proposed |  |  |  | "верхняго народа живуть также души (уwі́ріт) съ нашей земли" |
-| Кука́lђон’ѣ | ckt | proposed |  |  |  | "въ / сказкѣ о Кука́lђон’ѣ (№ 69) верхній человѣкъ ловить душу дѣвушки"; a name in a Chukchi tale |
-| Кука́lђон’а | ckt | proposed |  |  |  | "чтобы сдѣлать жену для Кука́lђон’а"; a name in a Chukchi tale |
+| уwі́ріт | ckt | proposed |  | душу | "soul"; the soul of the boy, held bound by the Bird Woman | "верхняго народа живуть также души (уwі́ріт) съ нашей земли" |
 | ђырђо̀р | ckt | proposed |  |  |  | "попадаютъ въ страну ђырђо̀р / -ра́мкын"; of the Chukchi cosmology |
-| Кітыlку́т’ѣ | ckt | proposed |  |  |  | "Такова сказка о Кітыlку́т’ѣ № 66"; a name in a Chukchi tale |
+| Кітыlку́т | ckt | proposed |  |  |  | "Такова сказка о Кітыlку́т’ѣ № 66"; a name in a Chukchi tale |
 | у́нп-э́ӈэр | ckt | proposed |  | Воткнутый Колъ звѣзда |  | "Полярная Звѣзда — у́нп-э́ӈэр «Воткнутый Колъ звѣзда»" |
 | Wу́с̧ӄуус̧ | ckt | proposed |  |  |  | "при / жертвахъ вечеру и тьмѣ (Wу́с̧ӄуус̧) выбираются олени потемнѣе" |
 | Аттыђы́ткы | ckt | proposed |  |  |  | "но шаманъ Аттыђы́ткы побѣждаетъ его"; a name in a Chukchi tale |
@@ -1485,9 +1481,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | э́ррі | ckt | proposed |  |  |  | "смѣнными товарищами въ бракѣ: Ӈі́тһіlын э́ррі" |
 | ђэӈэ́wту́мђӓ | ckt | proposed |  |  |  | "Тӈа́ырђын ђэӈэ́wту́мђӓ", the "смѣнными товарищами въ бракѣ" of the Chukchi account |
 | А̂́ттымlу̂ | ckt | proposed |  |  |  | "настоящій силачъ, прозвище дали ему таньги", hero of a tale "Записано отъ чукчи Айвана"; the form is left unmarked |
-| ӈэw-ту́мђын’омъ | ckt | proposed |  |  |  | "со своимъ ӈэw-ту́мђын’омъ Эlэ́ннут", in the Chukchi tale № 136 |
-| Эlэ́ннут | ckt | proposed |  |  |  | "Эlэ́ннут — это самая любимая фигура этихъ разсказовъ", a hero of Chukchi war traditions |
-| Ну́тэнут’а | ckt | proposed |  |  |  | "въ / жены дочь Ну́тэнут’а (Земли)", a being of the Chukchi tales |
+| Эlэ́ннут | ckt | proposed |  |  | a Chukchee strong man of the war tales | "Эlэ́ннут — это самая любимая фигура этихъ разсказовъ", a hero of Chukchi war traditions |
 | у́тты-рэ́мкын | ckt | proposed |  | люди лѣса |  | "«люди лѣса» (у́тты-рэ́мкын) боятся" |
 | Кора́wђе | ckt | proposed |  |  |  | "Шаманъ Кора́wђе такъ опредѣлялъ мнѣ", a shaman among the Chukchi informants |
 | еты́нвыт | ckt | proposed |  |  |  | "Чукотскіе / еты́нвыт изображаются нѣсколько иначе" |
@@ -1506,9 +1500,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ӄа́чыкычһеча | ckt | proposed |  | подобная мужчинѣ (женщина) |  | "ӄа́чыкычһеча «подобная муж- / чинѣ (женщина)»" |
 | Јырка̀-lа́ўl | ckt | proposed |  |  |  | "Јырка̀-lа́ўl выходить замужъ", the transformed shaman of the Chukchi |
 | ка́чыкычһеча | ckt | proposed |  |  |  | "такъ какъ / онѣ очень рѣдки и во время моего пребыванія среди чукочъ" |
-| јырка̀-lа́ўl’а | ckt | proposed |  |  |  | "Шаманская сила јырка̀-lа́ўl’а совершенно исключительна", of the Chukchi shamans |
 | ја́нр̌а-коlе́коl | ckt | proposed |  |  |  | "особыми духами / и ихъ голосами (ја́нр̌а-коlе́коl)", of the Chukchi transformed shaman |
-| јырка̀-lа́ўl’ей | ckt | proposed |  |  |  | "Про јырка̀-lа́ўl’ей сложено много на- / смѣшливыхъ разсказовъ" |
 | Ја́нр̌а-ка́lат | ckt | proposed |  |  |  | "Ја́нр̌а-ка́lат вызываемые шаманами и шаманками", Chukchi shaman spirits |
 | кэ́lэт | ckt | proposed |  |  |  | "и просто кэ́lэт, вызываемые помимо чревовѣщанія" |
 | ыlвыlу̀-кэ́lє | ckt | proposed |  |  |  | "дикій олень (ыlвыlу̀-кэ́lє), которому даютъ обыкновенно имя" |
@@ -1550,33 +1542,28 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | а̂́ттын | ckt | proposed |  |  |  | "Тюленчикъ (ме́мыlӄај) и песъ (а̂́ттын) выступаютъ" |
 | тыкы́ђаӄ | ckt | proposed |  |  |  | "соколъ и морская крачка (тыкы́ђаӄ¹)", in the Chukchi tales |
 | Каӈо́lђын | ckt | proposed |  |  |  | "Каӈо́lђын является началь- / никомъ страны птицъ", bird of the Chukchi tale № 113 |
-| Каӈо́lђын’у | ckt | proposed |  |  |  | "Человѣкъ свертываетъ / Каӈо́lђын’у голову", in the Chukchi tale № 113 |
 | Ме́тыӈо | ckt | proposed |  |  |  | "Въ замѣчательномъ разсказѣ о Ме́тыӈо описы- / вается" |
 | ђеркыча́ўркын | ckt | proposed |  | уподобляться звѣрю |  | "Въ чукотскомъ языкѣ для такого состоянія существуетъ / особый глаголъ ђеркыча́ўркын" |
-| вэ́ӄӓн’а | ckt kpy | proposed |  |  |  | "только приключенія одного изъ / «рыбныхъ товарищей», вэ́ӄӓн’а", in a Chukchi tale; aligned with The Chukchee (the stem Вэ́ӄӓн, as The Chukchee rules veˊqän) |
+| вэ́ӄӓн | ckt kpy | proposed |  |  |  | "только приключенія одного изъ / «рыбныхъ товарищей», вэ́ӄӓн’а", in a Chukchi tale; aligned with The Chukchee (the stem Вэ́ӄӓн, as The Chukchee rules veˊqän) |
 | а̂ӄӓlыlэ́тӄін | ckt | proposed |  |  |  | "сбивается уже на разсказъ / изъ разряда а̂ӄӓlыlэ́тӄін", a class of Chukchi tales |
 | та́н̀ӈен-lѵ́мӈыl | ckt | proposed |  |  |  | "Эти сказки / такъ и называются «русскими» (та́н̀ӈен-lѵ́мӈыl)" |
 | lые-та́н̀ӈыт | ckt | proposed |  |  |  | "а именно настоящими таньгами / (lые-та́н̀ӈыт) или коряками", the Chukchi term for the Koryak enemy |
 | Lаwтыlыwа́lын | ckt | proposed |  | Кивающій головой |  | "Lаwтыlыwа́lын, — «Кивающій головой», постоянно является главнымъ э́рмэчын’омъ, / предводителемъ чукочъ" |
-| э́рмэчын’омъ | ckt | proposed |  |  |  | "главнымъ э́рмэчын’омъ, / предводителемъ чукочъ" |
 | А́мlу̂ | ckt | proposed |  | Костянолицый |  | "А́мlу̂ (Костянолицый) является побѣдителемъ надъ Кивающимъ" |
 | Јыркытоwа́ðа̂н | ckt | proposed |  | Мягко-задый |  | "Јыркытоwа́ðа̂н (Мягко-задый)", a warrior in the Chukchi tale |
 | Ајӈа́ырђын | ckt | proposed |  |  |  | "Ајӈа́ырђын въ буквальномъ переводѣ «Крикунъ»", a hero of Chukchi war traditions |
 | Нанкачһа́т | ckt | proposed |  |  |  | "Нанкачһа́т одѣтъ въ панцырь изъ лахтачной шкуры", a hero of Chukchi war traditions |
 | Номва́ан | ckt | proposed |  |  |  | "во время ледохода на рѣкѣ Номва́ан ложится поперекъ", in a Chukchi war tale |
 | э́рмечыт | ckt | proposed |  |  |  | "Имена другихъ э́рмечыт, упоминаемыхъ въ преданіяхъ" |
-| Чы́мкыl | ckt | proposed |  |  |  | "Имена другихъ э́рмечыт, упоминаемыхъ въ преданіяхъ: Чы́мкыl" |
+| Чы́мкыl | ckt | proposed |  |  | the name of one of four Chukchee strong men in a war tale | "Имена другихъ э́рмечыт, упоминаемыхъ въ преданіяхъ: Чы́мкыl" |
 | Та́ве | ckt | proposed |  |  |  | "упоминаемыхъ въ преданіяхъ: Чы́мкыl, / Та́ве, Тэмэ́эрэч" |
 | Тэмэ́эрэч | ckt | proposed |  |  |  | "этихъ разсказовъ относятся къ Тэмэ́эрэч’у, / Та́lо, воспитаннику таньговъ" |
-| Тэмэ́эрэч’у | ckt | proposed |  |  |  | "разсказовъ относятся къ Тэмэ́эрэч’у" |
 | пы́ӈыl | ckt | proposed |  |  |  | "Ӓӄӓlыlэ́ткін пы́ӈыl называются вообще всѣ разсказы / изъ времени войнъ съ таньгами" |
 | э́рмэчын | ckt | proposed |  |  |  | "э́рмэчын собственно «болѣе / сильный», Compar. отъ Adj. нэ́рмэӄін" |
 | а́јван-чемча́кен | ckt | proposed |  |  |  | "называютъ родственникомъ изъ айвановъ (а́јван-чемча́кен)" |
-| Јӓку́ннін | ckt | proposed |  |  |  | "Чукчи даютъ имя Јӓку́ннін маіору Павлуцкому" |
+| Јӓку́ннін | ckt | proposed |  |  | the name of an iron-clad Russian in a tale who slaughters the Chukchee | "Чукчи даютъ имя Јӓку́ннін маіору Павлуцкому" |
 | Ээӈэ́јву | ckt | proposed |  |  |  | "Тогда Нутэвія чуванецъ пришелъ къ Ээӈэ́јву", the Chukchi side of the peace ("не чукотская" marks the visitor's dress) |
 | Кы́мыӄај | ckt | proposed |  |  |  | "на имя чукчи Камакая (Кы́мыӄај)" |
-| Lаwтыlыwа́lын’а | ckt | proposed |  |  |  | "имена Lаwтыlыwа́lын’а, Чы́мкыl’а", heroes "предводителемъ чукочъ" and his fellows in Chukchi traditions |
-| Чы́мкыl’а | ckt | proposed |  |  |  | "Въ нѣкоторыхъ варіантахъ имена Lаwтыlыwа́lын’а, Чы́мкыl’а" |
 | плати̂ | ru | proposed |  |  |  | "чтоб онаго тоена / сообезателствомъ сродомъ ево плати̂ Хамахая принимать", the Russian text of the 1789 билетъ |
 | о̂тдавать | ru | proposed |  |  |  | "то о̂тдавать ему безо̂тговорочно", the Russian text of the 1789 билетъ |
 | безо̂тговорочно | ru | proposed |  |  |  | Russian word in a Russian-language official document: "то о̂тдавать ему безо̂тговорочно" |
@@ -1586,17 +1573,14 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | м҃ц | ru | proposed |  |  |  | Russian abbreviation (mesiats) in the document's date: "Ѡктября м҃ц дванадес дня 1791 года" |
 | кавра́lыт | ckt | proposed |  | кружащіе, бродяги |  | "Люди, отправляющіеся изъ приморскихъ чукотскихъ по- / селковъ"; "чукотскимъ торговцамъ и путе- / шественникамъ (кавра́lыт)" |
 | Lо́lђыlын | ckt | proposed |  |  |  | giant in Chukchi tale No. 62, name heads it: "Lо́lђыlын lѵ́мӈыl. О Lо́lђыlын’ѣ сказка." |
-| Э́рмэчын’а | ckt | proposed |  |  |  | Chukchi epithet borne by the Aivan: "э́рмэчын собственно «болѣе"; "Ихъ имя обыкновенно связано съ эпитетомъ э́рмэчын" |
 | е́wђанте | ckt | proposed |  |  |  | "у чукочъ существуютъ еще многочисленные заговоры е́wђанте" |
 | еwђа́нвыткөlын | ckt | proposed |  |  |  | incantation-maker in the Chukchi commentary: "еwђа́нвыткөlын (заклинатель) разыгрываетъ цѣлое драмати-" |
 | Кэlэ́ну | ckt | proposed |  |  |  | "Заговоры имѣютъ въ чукотской / жизни весьма обширное распространеніе"; "возвращающагося Кэlэ́ну (въ видѣ Кэ́lє)" |
 | ным-ту́мђын | ckt | proposed |  |  |  | in the account of Chukchi incantations: "бѣдный ным-ту́мђын (зависимый сосѣдъ)" |
 | эјһуlэ́ткє̆lін | ckt | proposed |  |  |  | in the account of Chukchi incantations: "говорами (эјһуlэ́ткє̆lін еwђа́н̀вук)" |
 | еwђа́н̀вук | ckt | proposed |  |  |  | in the account of Chukchi incantations: "говорами (эјһуlэ́ткє̆lін еwђа́н̀вук)" |
-| Ӈа́рђынен’а | ckt | proposed |  |  |  | heads Chukchi tale No. 125: "Ӈа́рђынен-wе́т̀һаw. Слово Ӈа́рђынен’а." |
 | кэ́јміткін | ckt | proposed |  |  |  | "наиболѣе дѣйствительными чукчи"; "считали №№ 1, 33 и 41. Заговоръ кэ́јміткін" |
 | ва́ырђу-wе́т̀һаw | ckt | proposed |  |  |  | "По- / словицъ ва́ырђу-wе́т̀һаw тоже мало" |
-| Руlтэ́ннін’а | ckt | proposed |  |  |  | "Между прочимъ стрѣлокъ / Руlтэ́ннін (Оріонъ) считается дающимъ хорошіе напѣвы" |
 | пѐч | ckt | proposed |  |  |  | first half of a term split over the line, on Chukchi singing: "такъ называемое горлохрипѣніе пѐч / -ајӈа́ырђын" |
 | ајӈа́ырђын | ckt | proposed |  |  |  | second half of the same term: "такъ называемое горлохрипѣніе пѐч / -ајӈа́ырђын" |
 | Коwlа́јӈын | ckt | proposed |  |  |  | words sung in the Chukchi throat-rattling: "Коwlа́јӈын пі̀ч-эјӈэ́і̂, рыпэ́т lѵ́мӈа lеlанто́е̂" |
@@ -1993,7 +1977,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | нынте́нмыӄен | ckt | proposed |  |  |  | in the sentence glossed "совершенно одинаково относятся оленные" |
 | чаwчуwа́та | ckt ypk | proposed |  |  |  | the subject, "злому духу совершенно одинаково относятся оленные"; aligned with The Chukchee (the inflected Ча́wчуwат, as The Chukchee rules Čawčuwaˊt) |
 | чіпчі́ӈыlэт | ckt | proposed |  | жадная суета |  | a season of the herders: "«жадная суета», приблизительно во второй поло- / винѣ апрѣля" |
-| Тынпу́урђын’а | ckt | proposed |  |  |  | the teller: "Записано отъ чукчи Тынпу́урђын’а осенью 1897 года" |
+| Тынпу́урђын | ckt | proposed |  |  |  | the teller: "Записано отъ чукчи Тынпу́урђын’а осенью 1897 года" |
 | а̂ттоора́lын | ckt | proposed |  | хозяинъ стойбища |  | "«хозяинъ стойбища», собственно, человѣкъ, по- / ставившій свой шатеръ впереди" |
 | чаwчуwа̀-ђа́јмычы̂-lа́ўlчыӈын | ckt | proposed |  |  |  | commentary on a Chukchi text: "«богатый оленями, разбога- / тѣвшій человѣкъ»" |
 | ча́wчу | ckt | proposed |  | богатый оленями |  | "также служитъ племеннымъ именемъ / оленныхъ чукочъ въ противоположность приморскимъ" |
@@ -2126,7 +2110,6 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ве̂̀l-ора́wеðа-ва́ырђын | ckt | proposed |  | Обрядъ надъ покойникомъ | "Rite over the dead"; the first title of a Chukchi text | title of the Chukchi text, printed over "Обрядъ надъ покойникомъ. — Похороны." |
 | Пана̀аlынlата́тірђын | ckt | proposed |  | Похороны | "Funeral"; the second title of a Chukchi text | second title of the Chukchi text, over "Обрядъ надъ покойникомъ. — Похороны." |
 | ена́ђаl | ckt | proposed |  | лоскутокъ шкуры | "a scrap of hide"; the white piece edged with dog fur made at a funeral, later set by the master’s lamp and ritually fed | in the text taken down from a Chukchi: "лоскутокъ шкуры, по имени ена́ђаl), близко лампы помѣщаютъ" |
-| та́јӈыкут’у | ckt | proposed |  |  | a case form of та́јӈыкут, the bundles of small wooden household gods, literally “averters of misfortunes” | in the Chukchi funeral text: "пятый ночлегъ минулъ, къ та́јӈыкут’у его подвѣшиваютъ" |
 | кыlвэ́ј | ckt | proposed |  |  | a time or observance in spring at which a feast of antlers is held | in the Chukchi funeral text: "праздникъ роговъ, какъ будто весной во время кыlвэ́ј" |
 | wѵ́lђы-на́lђын | ckt | proposed |  | тонкая шкура |  | note on the Chukchi funeral text: "лѣтняя шкура оленя / съ низкой шерстью" |
 | эвірэ́ткӓ | ckt | proposed |  | не натираютъ ольхой |  | phrase of the Chukchi text, "«не натираютъ ольхой». При выдѣлываніи оленьихъ" |
@@ -2193,19 +2176,16 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Чукэ́ђређ | ckt | proposed |  |  |  | a person in the Chukchi tale: "два брата Lаwтыlыwа́lын и Чукэ́ђређ" |
 | Чукэ́ђрэђ | ckt | proposed |  |  |  | a Chukchi warrior: "Lаwтыlыwа́lын, Чукэ́ђрэђ и Чы́мкыl обыкновенно пріуро- / чиваются къ борьбѣ" |
 | Ђа́ðє | ckt | proposed |  |  |  | the teller: "Записано отъ чукчи Ђа́ðє на урочищѣ Сухарномъ осенью 1897 г." |
-| Јӓку́ннін’а | ckt | proposed |  |  |  | "Чукчи даютъ имя Јӓку́ннін маіору Павлуцкому" |
 | а̂ӄа̀-тэі́ӈ̀ыlын | ckt | proposed |  | худо убивающій |  | an epithet in the Chukchi tale: "Здѣсь Јӓку́ннін названъ а̂ӄа̀-тэі́ӈ̀ыlын / «худо убивающій»" |
 | та̀канlата́тыlыт | ckt | proposed |  | несущіе запасъ |  | "та̀канlата́тыlыт «несущіе запасъ». Чукотскіе витязи" |
 | му́утӓ | ckt | proposed |  |  |  | of the Chukchi warriors' supplies: "должны были перевозиться обозомъ (му́утӓ)" |
 | э́ккэlӄӓl | ckt | proposed |  | пріемный сынъ, пасынокъ |  | lemma from the Chukchi tale's notes: "э́ккэlӄӓl «пріемный сынъ, пасынокъ»" |
 | мы́рђэw | ckt | proposed |  | панцырь |  | "мы́рђэw «панцырь». У чукотскихъ воиновъ были въ употре- / бленіи панцыри" |
 | По́ђтыlыт | ckt | proposed |  |  |  | left unmarked beside the people it names: "выковывались кузнецами сидячихъ коряковъ (По́ђтыlыт)" |
-| Јӓку́ннін’ѣ | ckt | proposed |  |  |  | the Chukchi name, in the locative: "Чукчи даютъ имя Јӓку́ннін маіору Павлуцкому" … "панцырь надѣтъ именно на Јӓку́ннін’ѣ" |
 | эм-чэ́јвӓ | ckt | proposed |  |  |  | phrase from the Chukchi tale: "эм-чэ́јвӓ кыlа́ўркыт «бѣгутъ пѣшкомъ»" |
 | кыlа́ўркыт | ckt | proposed |  | бѣгутъ пѣшкомъ |  | "эм-чэ́јвӓ кыlа́ўркыт «бѣгутъ пѣшкомъ». Казаки дѣйствительно" |
 | Е́тоӄон | ckt | proposed |  |  |  | speech in the Chukchi tale: "Е́тоӄон мыныlӄӓјӈэ́wкӓ̂н «не выстрѣлимъ ли?»" |
 | мыныlӄӓјӈэ́wкӓ̂н | ckt | proposed |  | не выстрѣлимъ ли? |  | "мыныlӄӓјӈэ́wкӓ̂н «не выстрѣлимъ ли?» Но обыкно- / венно выстрѣлъ" |
-| Чы́мкыl’у | ckt | proposed |  |  |  | a warrior of the Chukchi tale: "приписывается не Чы́мкыl’у, а молодому / воину по имени Е́урђын" |
 | Е́урђын | ckt | proposed |  |  |  | "а молодому / воину по имени Е́урђын или Е́ырђын" |
 | Е́ырђын | ckt | proposed |  |  |  | the text places him: "стоитъ чукотскій парень / Е́ырђын съ лукомъ въ рукахъ" |
 | Ӓ̂ӄӓlыlэ́ткін | ckt | proposed |  |  |  | heading of war tales taken from Chukchi: "Ӓӄӓlыlэ́ткін пы́ӈыl называются вообще всѣ разсказы / изъ времени войнъ съ таньгами" |
@@ -2327,7 +2307,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | і̂́рыркын | ckt | proposed |  |  |  | "брести на другой берегъ рѣки, перейти на другую сторону", verb explained in notes to a Chukchi text |
 | аа́ӈкы | ckt | proposed |  | настежь; зіяя; открыто |  | "«настежь; зіяя; открыто»", notes to a Chukchi text |
 | Ѐђ-ӈытты́ырђын | ckt | proposed |  |  |  | "Волчій промыселъ", the title of a Chukchi text "отъ чукчи Нува́т’а" |
-| Нува́т’а | ckt | proposed |  |  |  | "на верховьяхъ р. Каменной отъ чукчи Нува́т’а", the Chukchi teller's name |
+| Нува́т | ckt | proposed |  |  |  | "на верховьяхъ р. Каменной отъ чукчи Нува́т’а", the Chukchi teller's name |
 | та́lатаl | ckt | proposed |  |  |  | "кости, размельченныя молотомъ и вываренныя для до- / быванія жира", notes to a Chukchi text |
 | тот-тө́мыкен | ckt | proposed |  |  |  | "«временъ начала творенія грудь»", "Странное опредѣленіе тот-тө́мыкен и аналогичныя ему", notes to a Chukchi text |
 | lоlо́lђычһын | ckt | proposed |  |  |  | "«временъ начала творенія грудь»", words of the Chukchi text commented; gloss of the phrase “временъ начала творенія грудь” |
@@ -2381,7 +2361,6 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ны́мныму | ckt | proposed |  |  |  | "«умножился, жителемъ / сталъ, постоянно устраиваетъ бѣга»", words of the Chukchi text commented |
 | нэ́lђі̂ | ckt | proposed |  |  |  | "жителемъ / сталъ, постоянно устраиваетъ бѣга" in the notes to a Chukchi tale |
 | эм-ірэ́lын | ckt | proposed |  |  |  | "постоянно устраиваетъ бѣга" renders the phrase quoted from the Chukchi tale |
-| ны́мным’а | ckt | proposed |  |  |  | "Въ этомъ состоитъ един- / ственное проявленіе общественной жизни чукочъ" closes this passage on the camp's master |
 | Іцэ́lыт | ckt | proposed |  |  |  | "Записано на р. Острокаменной отъ чукчанки" heads the text of this Chukchi tale, of which this is the title |
 | Ірэ́lыт | ckt | proposed |  |  |  | "хозяева, устроившіе бѣгъ" explains it in a Chukchi tale's notes; also the title of "Соперники на скачкахъ" |
 | ђыто́-каlе́lы | ckt | proposed |  |  |  | "что вполнѣ соотвѣтствуетъ чукотскому названію" |
@@ -2433,7 +2412,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ӄlі́ккін | ckt | proposed |  | двадцать |  | "отъ одного человѣка" explains this derivative of the same Chukchi stem |
 | мѵђ-ӈэ́wӓнlыӄӓlті | ckt | proposed |  |  |  | "тебѣ много назначенныхъ въ жены" is the Chukchi tale's phrase, discussed "среди чукочъ" |
 | Мэwэ́тірђын | ckt | proposed |  |  |  | "Изъ извѣстныхъ мнѣ случаевъ чукча" |
-| Рэ́мкыlын’а | ckt | proposed |  |  |  | "отъ чукчи Рэ́мкыlын’а" |
+| Рэ́мкыlын | ckt | proposed |  |  |  | "отъ чукчи Рэ́мкыlын’а"; "Разсказано чукчей Рэ́мкыlын’омъ на р. Омолонѣ." |
 | ныпі́ркыӄін | ckt | proposed |  |  |  | "тоже созвучія / (сравнить № 12, прим. 6)" in the notes to a Chukchi tale |
 | ныперкыјо́ӄен | ckt | proposed |  |  |  | "тоже созвучія (сравнить № 12, прим. 6)" of the Chukchi text's rhyming words |
 | ру́нін | ckt | proposed |  |  |  | "тоже созвучія / (сравнить № 12" names this among the sound-plays of the Chukchi text |
@@ -2462,10 +2441,10 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ӈє́lђычһын | ckt | proposed |  |  |  | "ихъ ремни какъ будто"; "вообще для оленныхъ чукочъ они имѣютъ не малую цѣнность" |
 | у́мкы | ckt | proposed |  | бѣлый медвѣдь |  | "Всѣ описанныя дѣйствія исполняются человѣкомъ" in a note on the Chukchi incantation |
 | кэ́јӈын | ckt | proposed |  | бурый медвѣдь |  | "отъ старости / впрочемъ тоже побѣлѣвшій" in a note on the Chukchi incantation |
-| Ајӈанва́т’а | ckt | proposed |  |  |  | "Записано отъ чукчи Ајӈанва́т’а" |
+| Ајӈанва́т | ckt | proposed |  |  |  | "Записано отъ чукчи Ајӈанва́т’а" |
 | Карпа́јӈын | ckt | proposed |  |  |  | "встрѣчается только въ заговорахъ": the bird of this Chukchi incantation; possible Russian borrowing is said of the charm |
 | Е́wђан | ckt | proposed |  |  |  | "Записано отъ чукчи Ва́теля на урочищѣ Акона́йке" precedes the incantation so titled; also listed in a later tale's notes |
-| Ӓму́lін’а | ckt | proposed |  |  |  | "Записано отъ чукчи Ӓму́lін’а" |
+| Ӓму́lін | ckt | proposed |  |  |  | "Записано отъ чукчи Ӓму́lін’а" |
 | Ја́нөт-lа́ўт | ckt | proposed |  | Передняя голова |  | "Объ эти звѣзды считаются братьями" in the notes to a Chukchi incantation |
 | Ја́аl-lа́ўт | ckt | proposed |  | Задняя голова |  | "звѣзда Вега. Объ эти звѣзды считаются братьями" |
 | Ђы́тһыlын | ckt | proposed |  |  |  | "Существуютъ еще другія небесныя родственныя / пары" in notes on the Chukchi incantation |
@@ -2524,20 +2503,17 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | зиму́шку | ru | proposed |  |  |  | "Lы́е-пче́каl- / ђын — мѣст. русск. нарѣч. «зимушка»" |
 | сѣ́ндуха | ru | proposed |  |  |  | "у русскихъ / колымчанъ «сѣ́ндуха» или «сѣ́нтуха»" |
 | сѣ́нтуха | ru | proposed |  |  |  | "«сѣ́ндуха» или «сѣ́нтуха». За неимѣніемъ точнаго обще-русскаго вы- / раженія" |
-| Ку́ркыl’ю | ckt | proposed |  |  |  | "Собственное имя ворона Ку́ркыl — каркающій."; the raven in a Chukchi tale, with a Russian case ending |
 | Каӄӄе́еlын | ckt | proposed |  |  |  | "Куропатку нашли по дорогѣ. Куропатка Каӄӄе́еlын" |
 | нөта́рмын | ckt | proposed |  |  |  | "нөта́рмын — прозвище сказочное." |
 | Ма́кы | ckt | proposed |  |  |  | "Ма́кы, у русскихъ колымчанъ «ма́ка»"; the native word set against the Russian one, in a Chukchi tale |
 | ма́ка | ru | proposed |  |  |  | "у русскихъ колымчанъ «ма́ка» — клапанъ дѣтской одежды" |
-| Ва́теl’я | ckt | proposed |  |  |  | "Записано отъ чукчи Ва́теl’я на р. Анюѣ въ 1896 г." |
+| Ва́теl | ckt | proposed |  |  |  | "Записано отъ чукчи Ва́теl’я на р. Анюѣ въ 1896 г." |
 | Кє́lє | ckt | proposed |  |  |  | "Погнались / сзади Кє́lє. Воронъ летитъ и клюетъ"; the spirit in a Chukchi tale |
-| өккама́к’а | ckt kpy | ratified |  |  |  | "Два өккама́к’а¹), ставъ людьми, пошли къ справляющему шаманскій"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
+| өккама́к | ckt kpy | ratified |  |  |  | "Два өккама́к’а¹), ставъ людьми, пошли къ справляющему шаманскій"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038); "Тогда тѣ перестали, / ставъ снова өккама́к’ами." in a tale "Записано отъ чукчи Рэ́мкыlын’а"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | Эђэ́ј | ckt | proposed |  |  |  | interjection in Chukchi tales: "«Эђэ́ј! Да вѣдь не съумѣешь!» — «Посмотримъ!»" |
-| өккама́к’ами | ckt kpy | ratified |  |  |  | "Тогда тѣ перестали, / ставъ снова өккама́к’ами." in a tale "Записано отъ чукчи Рэ́мкыlын’а"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | атта́w | ckt | proposed |  |  |  | "атта́w мөрђына́н — до насъ нѣтъ дѣла" |
 | мөрђына́н | ckt | proposed |  |  |  | "мөрђына́н — до насъ нѣтъ дѣла, не стоитъ заботиться о насъ." |
-| та́јӈыкут’овъ | ckt | proposed |  |  |  | "только въ домѣ вмѣсто нихъ связка та́јӈыкут’овъ"; native word with a Russian ending in a Chukchi tale |
-| та́јӈыкуlђын’овъ | ckt | proposed |  |  |  | "было пастуховъ, столько та́јӈыкуlђын’овъ." |
+| та́јӈыкуlђын | ckt | proposed |  |  |  | "было пастуховъ, столько та́јӈыкуlђын’овъ." |
 | Аӈаӈ | ckt | proposed |  |  |  | "Разсердился Аӈаӈ / -ва́ырђын (божественное бытіе)" |
 | аа́ӈку-wа́lын | ckt | proposed |  |  |  | "аа́ӈку-wа́lын. Чукчи насмѣхаются надъ ламутской одеждой, называя ее" |
 | му́рђін | ckt | proposed |  |  |  | "му́рђін Тенантө́мӈы." note on the Creator, "одинъ нашъ Тво- / рецъ", in a Chukchi tale |
@@ -2553,7 +2529,6 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ӄо | ckt | proposed |  | не знаю |  | "«Ӄо (не знаю)! / Ты самъ виноватъ" |
 | Эwы́ | ckt | proposed |  |  |  | "Междометіе сомнительнаго согласія." said in a Chukchi tale |
 | Іw-піпы́кыlђын | ckt | proposed |  | пеструшка |  | "Іw-піпы́кыlђын — пеструшка." |
-| Lо́lђыlын’ѣ | ckt | proposed |  |  |  | "62. / Lо́lђыlын lѵ́мӈыl. О Lо́lђыlын’ѣ сказка."; the hero's name with a Russian ending, told "отъ чукчи Ва́аl" |
 | напа́локъ | ru | proposed |  |  |  | "Большой палецъ рукавицы (русско-колымское нарѣчіе), по чукотски / а́рыłыӈын." |
 | Ва́аl | ckt | proposed |  |  |  | "Разсказано чукчей Ва́аl на р. Омолонѣ." |
 | Ті́ркы-ӈэ́wӓнін | ckt | proposed |  |  |  | "Ті́ркы-ӈэ́wӓнін lѵ́мӈыl. Солнца жены сказка." |
@@ -2657,7 +2632,6 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | мѵђ-ђытка́lыт | ckt | proposed |  | сороконожки | "centipedes"; among the insects that crawl on the earth | "мѵђ-ђытка́lыт, ђыто̀-каlе́lыт, тӓ́ӄі-ӈэ́ўтті."; footnote in the Chukchi tale "Сказка о Чесоточномъ шаманѣ" |
 | ђыто̀-каlе́lыт | ckt | proposed |  | пестробоки | "motley-sides"; named among the insects that crawl on the earth | "ђыто̀-каlе́lыт, тӓ́ӄі-ӈэ́ўтті."; footnote on the words "А лежащую на полдень" |
 | тӓ́ӄі-ӈэ́ўтті | ckt | proposed |  | черные жуки | "black beetles"; among the insects that crawl on the earth | "ђыто̀-каlе́lыт, тӓ́ӄі-ӈэ́ўтті."; footnote on the words "А лежащую на полночь" |
-| уwі́ріт’а | ckt | proposed |  | душу | "soul"; the soul of the boy, held bound by the Bird Woman; here with a Russian genitive ending | "развязалъ желѣзныя связи уwі́ріт’а"; in the tale "Сказка о Чесоточномъ шаманѣ" |
 | ђаlђа̀-ӈа́ў | ckt | proposed |  | чудовище съ птичьими крыльями, женскимъ лицомъ и грудью и желѣзно-когтистыми лапами, питающееся душами людей |  | "ђаlђа̀-ӈа́ў — чудовище съ птичьими крыльями, женскимъ лицомъ" |
 | Рэ́ккэт | ckt | proposed |  | чудовища съ медвѣжьей пастью и огромными парусообразными ушами, способными уловить малѣйшій шорохъ |  | "Рэ́ккэт — чудовища съ медвѣжьей пастью" |
 | Мээ́мђыномъ | ckt | proposed |  |  | the shaman Мээ́мђын of the tale, with a Russian case ending | "Посмотрѣлъ на кучу / гнили передъ Мээ́мђыномъ"; the shaman "именемъ Мээ́мђын, оленный человѣкъ" |
@@ -2688,7 +2662,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ко́ | ckt | proposed |  |  | an exclamation in a tale; the answer the face on the wall gives when asked where the husband is | exclamation in a Chukchi tale: "(говоритъ лицо со стѣны)" after "«Ко́!»" |
 | Wуу́п | ckt | proposed |  |  | the sound a little bird makes with its beak as it swallows a man, in a tale | onomatopoeia in a Chukchi tale: "птичка сдѣлала носомъ: «Wуу́п!»" |
 | Пэрру́пэр | ckt | proposed |  | птичка | "little bird"; the shaman's kele that carries off his rival | a bird of the Chukchi tale: "сидитъ птичка Пэрру́пэр" |
-| Kjelmann’у | none | proposed |  |  | "according to Kjelmann": the authority cited for the bird name Uria Brünnichi | a European author's name with a Russian ending, in a reference: "Uria Brünnichi (по Kjelmann’у)" |
+| Kjelmann | none | proposed |  |  | "according to Kjelmann": the authority cited for the bird name Uria Brünnichi | a European author's name with a Russian ending, in a reference: "Uria Brünnichi (по Kjelmann’у)" |
 | Рӓ́нут | ckt | proposed |  | что именно? | "what exactly?" | footnote giving the native words of the Chukchi tale: "1) Рӓ́нут, ӄо́, рӓ́нут?" |
 | ӄо́ | ckt | proposed |  | не знаю! | "I don't know!" | footnote to the tale's "что именно? не знаю!": "Рӓ́нут, ӄо́, рӓ́нут?" |
 | рӓ́нут | ckt | proposed |  |  |  | footnote giving the native words: "Рӓ́нут, ӄо́, рӓ́нут?" |
@@ -2831,7 +2805,6 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | рэмӈі́ӓ̂ | ckt | proposed |  |  |  | footnoted native question in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | јанр̌а̀-ӄоlе́ӄоl | ckt | proposed |  | голоса духовъ, вызываемыхъ чревовѣщаніемъ |  | "голоса духовъ, вызываемыхъ чревовѣщаніемъ" |
 | тѵмӈѐ-lајwуlу | ckt | proposed |  |  |  | footnoted native wording of a tale "Записано отъ чукчанки Кутјэ́ўт" |
-| Ӈы̆ро́н’а | ckt | proposed |  |  |  | teller's name: "Записано отъ чукчи Ӈы̆ро́н’а" |
 | Ӈэ́ўндуlын | ckt | proposed |  | Сватающійся |  | title of a Chukchi tale, "Сирота только съ сестрой" |
 | јырка̂́-lа́ўl | ckt | proposed |  |  |  | native word footnoted to "Наконецъ одинъ Женоподобный¹) изъ Ванкарэма говоритъ" |
 | ђаlђа-пкѐт-та́ђын | ckt | proposed |  | рубежъ, достигаемый птицами |  | "рубежъ, достигаемый птицами" |
@@ -2864,14 +2837,12 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | А́јђынтонте | ckt | proposed |  |  |  | "вродѣ нашихъ фамилій" says the footnote on this form of the hero's name |
 | А́йђынтовы | ckt | proposed |  |  |  | Russian plural of the Chukchi hero's name: "вродѣ нашихъ фамилій" |
 | А́мђынто | ckt | proposed |  |  |  | the tale's hero as printed: "Помчался А́мђынто. Доѣхалъ до селенія" |
-| Кэўтэ́ђын’а | ckt | proposed |  |  |  | teller's name: "Записано отъ чукчи кривого" |
+| Кэўтэ́ђын | ckt | proposed |  |  |  | teller's name: "Записано отъ чукчи кривого" |
 | У́јwэl-ынпыӈэ́wӄӓј | ckt | proposed |  | Старушка съ порчею. |  | title of a Chukchi tale, "Былъ человѣкъ съ младшимъ братомъ" |
 | Кӓрӓ́wђэlэн | ckt | proposed |  |  |  | land in a tale "отъ чукчи кривого Кэўтэ́ђын’а": "Живетъ на полуостровѣ, на землѣ" |
-| Кӓрӓ́wђэlэн’цы | ckt | proposed |  |  |  | people of that land in the Chukchi tale: "стали жить богато. Морской ѣдой" |
 | Ӈэўмі́ріт | ckt | proposed |  |  |  | footnoted native word for the tale's "У матери есть сватья¹) старуха" |
 | Wутэ́l | ckt | proposed |  | собачье имя |  | "Wутэ́l — собачье имя" |
 | Ва́ырђын | ckt | proposed |  | собств. бытіе; также свойство, сила. |  | "Ва́ырђын — собств. бытіе" |
-| Ӈа́рђынен’омъ | ckt | proposed |  |  |  | native name with a Russian ending: "Братъ нашъ взятъ Ӈа́рђынен’омъ" |
 | Іӈыпчі́ӄ-јырка̂́-lа̀уl | ckt | proposed |  |  |  | "По повѣрью чукочъ эти чудовища лѣтомъ подстерегаютъ одинокихъ мореходовъ" |
 | і́ӈыпчіӄ | ckt | proposed |  | морское чудовище, похожее на дельфина. |  | "По повѣрью чукочъ эти чудовища" |
 | Јырка̂́-lа̀уl | ckt | proposed |  | женоподобный |  | "Имъ приписывается великая шаманская сила" |
@@ -2891,7 +2862,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ты́мкыlђы-lэ́ўт | ckt | proposed |  | имя, придаваемое человѣку въ сказкахъ о животныхъ |  | "имя, придаваемое человѣку въ сказкахъ о животныхъ" |
 | Ӄа́јӈы-lѵ́мӈыl | ckt | proposed |  | О медвѣдѣ сказка |  | title "Ӄа́јӈы-lѵ́мӈыl. О медвѣдѣ сказка." of a tale "Записано отъ чукчи Ӈыро́н’а" |
 | Ђыч | ckt | proposed |  |  |  | exclamation in the Chukchi texts; "составляютъ обычныя отвѣтныя восклицанія / слушателей шамана" |
-| Ӈыро́н’а | ckt | proposed |  |  |  | "Записано отъ чукчи Ӈыро́н’а на урочищѣ Акона́јке." |
+| Ӈыро́н | ckt | proposed |  |  |  | "Записано отъ чукчи Ӈыро́н’а на урочищѣ Акона́јке." |
 | Ма̀јӈ-амчечока̀-lѵ́мӈыl | ckt | proposed |  | Сказка о большомъ горностаѣ |  | title "Ма̀јӈ-амчечока̀-lѵ́мӈыl. Сказка о большомъ горностаѣ." of a tale "Записано отъ чукчи Ђа́ðє" |
 | Уэ́lэн | ckt | proposed |  |  |  | place in a tale "Записано отъ чукчи Ђа́ðє": "въ землѣ Уэ́lэн¹) большой горностай" |
 | А̂́ттычһын | ckt | proposed |  |  |  | title "А̂́ттычһын ӈаwты́ӈыlын. Песъ сватающійся." of a Chukchi tale "Записано отъ чукчанки Парка" |
@@ -2921,10 +2892,10 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ђок | ckt | proposed |  |  |  | call to the boat in a tale "Записано отъ чукчи Ка́ўно": "скажешь: ‚ђок! ђок!‘ лѣвой" |
 | кээ́ | ckt | proposed |  |  |  | call to the boat in a tale "Записано отъ чукчи Ка́ўно": "захочешь пристать, скажи: ‚кээ́!‘" |
 | Мы́с̧ӄӓмыс̧ | ckt | proposed |  | низкая ровная гряда |  | footnote to the Chukchi tales: "Мы́с̧ӄӓмыс̧, у русскихъ «ѣдома» — низкая ровная гряда" |
-| Ајӄан̀ва́т’а | ckt | proposed |  |  |  | "Записано отъ чукчи Ајӄан̀ва́т’а въ Нижнеколымскѣ." |
+| Ајӄан̀ва́т | ckt | proposed |  |  |  | "Записано отъ чукчи Ајӄан̀ва́т’а въ Нижнеколымскѣ." |
 | Lэwlэ́wу | ckt | proposed |  |  |  | title "Lэwlэ́wу lы́нјо. Обиженный." of a Chukchi tale, with "Записано отъ чукчи А́йван’а" |
 | lы́нјо | ckt | proposed |  |  |  | title "lы́нјо. Обиженный." of a Chukchi tale, with "Записано отъ чукчи А́йван’а" |
-| А́йван’а | ckt | proposed |  |  |  | "Записано отъ чукчи А́йван’а на урочищѣ Акона́јке" |
+| А́йван | ckt | proposed |  |  |  | "Записано отъ чукчи А́йван’а на урочищѣ Акона́јке" |
 | Ра̂́w-lѵ́мӈыl | ckt | proposed |  |  |  | title "Ра̂́w-lѵ́мӈыl. / Старая дѣвка." of a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | ӄатаја́lђын | ckt | proposed |  |  |  | "Маленькая бѣлая птичка / ӄатаја́lђын" in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | ку́уlкууl | ckt | proposed |  |  |  | footnote "ку́уlкууl." to the Chukchi tale "Жена внесла катокъ¹)" |
@@ -2979,7 +2950,6 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | нымытва́ӈӈо́е̂ | ckt | proposed |  |  |  | footnote "Ђајмыча́wке̂, нымытва́ӈӈо́е̂." to the Chukchi tale "Эту жену домой привезъ. Сталъ жить богато" |
 | Ӄӓнпу́ђыткы | ckt | proposed |  |  |  | footnote "Ӄӓнпу́ђыткы! Ставка кладется у тальничной вѣтки" to the Chukchi tale |
 | Ајва́нат | ckt | proposed |  | приморское племя эскимосскаго происхожденія |  | footnote to a Chukchi tale, unmarked: "Ајва́нат — приморское племя эскимосскаго происхожденія." |
-| Пічву́чін’а | ckt kpy | proposed |  |  |  | name in a Chukchi tale: "Если такъ, приведите Пічву́чін’а"; the stem Пічву́чін, as The Chukchee rules Pičvuˊčin |
 | Пічву́чін | ckt kpy | proposed |  |  |  | "Пічву́чін" in the tale; footnote: "называется также Пічву́чін"; as The Chukchee rules Pičvuˊčin, which it says "is known to the Koryak under" the same name |
 | Кэў | ckt | proposed |  |  |  | shaman's call in the Chukchi tale: "Старичекъ морской шаманъ запѣлъ: «Кэў," |
 | кэў | ckt | proposed |  |  |  | the shaman's song: "кэў, кэў, кэў!» зоветъ, зоветъ, зоветъ" |
@@ -3067,12 +3037,10 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Кӓкӓ̀-һу́нӓ | ckt | proposed |  | Выраженіе радостнаго изумленія | "an expression of joyful amazement" | wife's exclamation in the Chukchi tale: "Говоритъ: «Кӓкӓ̀-һу́нӓ¹)! Пришелъ нижній человѣкъ" |
 | Ӈа́рђынен-wе́т̀һаw | ckt | proposed |  | Слово Ӈа́рђынен’а |  | title of a Chukchi text: "Ӈа́рђынен-wе́т̀һаw. Слово Ӈа́рђынен’а" |
 | Ма́ђны | ckt | proposed |  | о́ставка, собраніе оставленныхъ на полѣ вещей, сложенныхъ въ груду | "ostavka", a collection of things left behind in the open, piled in a heap | footnote word in Chukchi tales: "Ма́ђны — о́ставка, собраніе оставленныхъ на полѣ вещей" |
-| На́рђынен’а | ckt | proposed |  |  | the Russian genitive of the name of a being in a tale who owns the Word by which the whole world was made | name in a Chukchi tale: "покажи, каково Слово / На́рђынен’а!" |
 | На́рђынен-ӓ̂́ттwэт | ckt | proposed |  | Судно На́рђынен’а |  | title of a Chukchi text: "На́рђынен-ӓ̂́ттwэт. Судно На́рђынен’а" |
 | ӓ̂́ттwєт | ckt | proposed |  | судно | "vessel, boat"; the footnote says a tale has confused it with wє́т̀һаў "word" | "смѣшеніе словъ ӓ̂́ттwєт / «судно» и wє́т̀һаў «слово»" |
 | wє́т̀һаў | ckt | proposed |  | слово |  | "ӓ̂́ттwєт / «судно» и wє́т̀һаў «слово»" |
-| На́рђынен’у | ckt | proposed |  |  | the Russian dative of the name of the being in a tale whose vessel a suitor is sent to fetch | name in the Chukchi tale: "Пришелъ къ На́рђынен’у. «Кто ты?»" |
-| На́рђынен | ckt | proposed |  |  | a being in a tale who lives in a tent of red cloth, sees all that is done in the world and owns a wonderful vessel | name in the Chukchi tale: "На́рђынен живетъ въ шатрѣ изъ" |
+| На́рђынен | ckt | proposed |  |  | a being in a tale who lives in a tent of red cloth, sees all that is done in the world and owns a wonderful vessel; owns the Word by which the whole world was made | name in the Chukchi tale: "На́рђынен живетъ въ шатрѣ изъ" |
 | Јако́нне-lѵ́мӈыl | ckt | proposed |  | О Јӓку́ннін’ѣ сказка |  | title of a Chukchi text: "Јако́нне-lѵ́мӈыl. О Јӓку́ннін’ѣ сказка" |
 | Ђы́нкы-ӈэ́ўт | ckt | proposed |  |  | the name of a girl in a tale | name in the Chukchi tale: "Была дѣвочка, имя Ђы́нкы-ӈэ́ўт" |
 | Ђыто̀-каlе́lы | ckt | proposed |  | насѣкомое вродѣ Божьей коровки |  | "Ђыто̀-каlе́lы — насѣкомое вродѣ Божьей коровки" |
@@ -3080,9 +3048,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Емте́-ӄаl | ckt | proposed |  | побочень (парный вьюкъ) |  | "Емте́-ӄаl т. е. побочень" |
 | Нанкачђа́т | ckt | proposed |  |  | a man's name: in a tale, a huge Chukchee champion clad in bearded-seal hide | the narrator's own side: "Наши: Нанкачђа́т, богатырь, одѣтый въ лахтачную одежду" |
 | Тэмээрэчэӄӓј | ckt | proposed |  |  | a man's name: in a tale, the nimble companion of the champion Нанкачђа́т | "Товарищъ его Тэмээрэчэӄӓј тоже проворный" |
-| Јӓку́ннін’у | ckt | proposed |  |  | the Russian dative of the name of an iron-clad Russian in a tale who slaughters the Chukchee | "Пошли вдвоемъ къ Јӓку́ннін’у"; Russian ’у ending on the name, in the Chukchi tale of Jӓку́ннін |
 | Темээрэчэӄӓј | ckt | proposed |  |  | a man's name, another spelling of Тэмээрэчэӄӓј: the companion of Нанкачђа́т in a tale | "Темээрэчэӄӓј хочетъ его ударить ножомъ" |
-| Нанкачђа́т’а | ckt | proposed |  |  | the Russian genitive of the name of the champion Нанкачђа́т | "Копье Јӓку́ннін’а, остріе длинною въ локоть"; Nankachgat, "Наши: Нанкачђа́т, богатырь" |
 | Ме́lђы-та́н̀ӈытан | ckt | proposed |  | русскій | "a Russian"; the Chukchee behind «огнивный таньгъ», "fire-striking tañg", said of Јӓку́ннін | "Ме́lђы-та́н̀ӈытан т. е. русскій" |
 | Ора́wеðа | ckt | proposed |  |  | the first word of Ора́wеðа пера́ркын, the Chukchee behind "like a real human being"; the footnote says the Chukchee call themselves simply "people" | "чукчи / называютъ себя просто людьми" |
 | пера́ркын | ckt | proposed |  |  | the second word of Ора́wеðа пера́ркын, the Chukchee behind "like a real human being" | "Въ противоположеніи съ другими племенами, чукчи / называютъ себя просто людьми" |
@@ -3092,15 +3058,12 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Пэ́эк | ckt | proposed |  |  | a cape in a tale of the war with the Russians | "за / мысомъ Пэ́эк поставили подъ утесомъ"; place in the Chukchi tale |
 | Нэ́тэна | ckt | proposed |  |  | the Russian genitive of Нэ́тэн, a land in a tale whose inhabitants hold a boat race | "устроили гонку судовъ жители Нэ́тэна"; place name, Russian ’а ending |
 | Эка́люруна | ckt | proposed |  |  | the Russian genitive of the name of the place in a tale from which come two brothers born of a bitch | "два брата, рожденные сукой, изъ Эка́люруна" |
-| Чы́мкыl’я | ckt | proposed |  |  | the Russian genitive of the name of one of four Chukchee strong men in a war tale | "Впереди Чы́мкыl’я / сидитъ его отецъ" |
 | Чі́кіl | ckt | proposed |  | деревянная палица, употребляемая при дрессированій пряговыхъ оленей для натягиванія правой возжи | "a wooden club used in breaking in draught reindeer, for drawing the right rein tight" | "деревянная палица, употребляемая при дрессированій пряговыхъ / оленей" |
 | Омва́ан | ckt | proposed |  |  | a river in a tale | "По сію сторону рѣки Омва́ан жили двѣ семьи" |
 | о́ставка | ru | proposed |  |  |  | "о́ставка, собраніе оставленныхъ на полѣ вещей"; the Russian word glossing Ма́ђны |
 | рі́lӄӓріl | ckt | proposed |  | моняло (мѣстн. русск. нар.), содержимое оленьяго желудка | "monyalo" (local Russian), the contents of a reindeer's stomach | "моняло (мѣстн. русск. нар.), содержимое оленьяго желудка"; the native word is the one glossed by the local Russian |
 | А́јваłан | ckt | proposed |  | Живущихъ къ востоку | "those living to the east" | "содержимое оленьяго желудка. / 2) А́јваłан."; footnote to the Chukchi tale |
 | ӄаре́м | ckt | proposed |  |  | the answer a man barring an ice-hole in a tale gives when told to get away | "Подошелъ къ проруби: «Ступай прочь!» — «Ӄаре́м, ӄаре́м!»"; cry in the Chukchi tale |
-| А́јваłан’ы | ckt | proposed |  |  | the Russian plural of А́јваłан, "those living to the east" | "«Го-го!» схватились А́јваłан’ы за копья"; Russian ’ы plural on the word |
-| Эlэ́ннут’а | ckt | proposed |  |  | the Russian genitive of the name of Эlэ́ннут, a Chukchee strong man of the war tales | "Голова Эlэ́ннут’а у вождя²) около подмышекъ" |
 | Чі́чһы-ва́lын | ckt | proposed |  |  | the first part of Чі́чһы-ва́lын пче́каlђын, which the footnote renders literally as "a little bird that is under the armpits", a helper who follows shoulder to shoulder | "въ буквальномъ переводѣ «птичкой, находящейся / подъ мышками»" |
 | Пlа́ккыӈо | ckt | proposed |  |  | a man's name: a Chukchee from whom a tale was recorded at the Anyui fortress in 1897 | "Записано отъ чукчи Пlа́ккыӈо въ Анюйской крѣпости" |
 | Пэт-э̂́l | ckt | proposed |  | «старый снѣгъ» … «заростель» | "old snow", called "zarostel" by the Russians on the Kolyma: hardened snow that lies all summer in hollows and ravines | "буквально «старый снѣгъ», у русскихъ на Колымѣ «заростель»"; the native term, against the Russian one |
@@ -3119,7 +3082,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | А̂каlе́ӈђырђын | ckt | proposed |  | источникъ страха | "a source of fear", literally; the Chukchee behind «Это страхъ», "This is a terror!" | "собств. источникъ страха" |
 | Wу́lђы-ӄаанма́тірђын | ckt | proposed |  | главный осенній праздникъ | "the chief autumn festival" | "главный осенній праздникъ" |
 | Ђэ́кэ́ӈыlын | ckt | proposed |  |  |  | "человѣкъ, ѣдущій на санкахъ, запряженныхъ оленями" |
-| Омрыта́ђын’а | ckt | proposed |  |  |  | "Я сынъ Омрыта́ђын’а. Насъ было три брата" |
+| Омрыта́ђын | ckt | proposed |  |  |  | "Я сынъ Омрыта́ђын’а. Насъ было три брата" |
 | Ма̂ме́јочһын | ckt | proposed |  |  |  | "кожаный колчанъ для стрѣлъ, на мѣстн. русск. нар. тулъ" |
 | Һытһа̀-ӄа́ат | ckt | proposed |  |  |  | "олени, запрягаемые съ ранней осени, наиболѣе послушны" |
 | Е́ўр | ckt | proposed |  |  |  | "«если я являюсь для тебя дикимъ оленемъ»" |
@@ -3146,7 +3109,6 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ка́элькая | ckt | proposed |  |  |  | "У Ка́элькая / есть сестра. Живутъ на морѣ" |
 | Мы́ткакаю | ckt | proposed |  |  |  | "Говоритъ Мы́ткакаю Ка́элькай: «Женись на моей сестрѣ!»" |
 | Ка́элькаю | ckt | proposed |  |  |  | "Вернулся, говоритъ Ка́элькаю: «Невзначай нашелъ жилище" |
-| Lо́lђыlын’а | ckt | proposed |  |  |  | "«У Lо́lђыlын’а / отнимемъ жену!»" |
 | мы́тӄӓмыт | ckt | proposed |  |  |  | "отъ мы́тӄӓмыт — тюленій жиръ" |
 | Ӄа́єl | ckt | proposed |  |  |  | "Ӄа́єl «гнилое дерево»" |
 | Ӈэw-іткэ́lін | ckt | proposed |  |  |  | "3) Ӈэw-іткэ́lін јара́ӈы."; footnote to the Chukchi tale |
@@ -3161,7 +3123,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Кема́wкурђын | ckt | proposed |  |  |  | "Пошли и принесли, поставили на землю. «Вотъ гости!"; footnote word to the Chukchi tale |
 | аlара́ырђын | ckt | proposed |  |  |  | "«Вотъ гости! Принесите ѣду!»"; footnote word to the Chukchi tale |
 | Э́јву-э́рэм | ckt | proposed |  |  |  | "Айваны — эскимосское племя"; the Chukchi tale's word for the Aivan chief, not an Eskimo's own |
-| А́јван’а | ckt | proposed |  |  |  | "Записано отъ чукчи А́јван’а на урочищѣ" |
+| А́јван | ckt | proposed |  |  |  | "Записано отъ чукчи А́јван’а на урочищѣ" |
 | Э́рмэчын | ckt | proposed |  |  |  | "Морской (житель) силачъ¹), многихъ сосѣдей рядомъ жилища"; word of the Chukchi tale's title and footnote |
 | ты́мјо | ckt | proposed |  |  |  | "Насильникъ убитый. / Морской (житель) силачъ¹)"; word of the tale's Chukchi title |
 | А̂́ттыlын | ckt | proposed |  |  |  | "Собака, величиной съ быка, вмѣстѣ съ нимъ"; footnote word to the Chukchi tale |
@@ -3205,10 +3167,9 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Крэ́кай | ckt | proposed |  |  |  | "Былъ Крэ́кай, любилъ онъ обманывать людей."; hero of a Chukchi tale |
 | Ыкырга́уме | ckt | proposed |  |  |  | "островъ, на которомъ живутъ Ыкырга́уме"; unmarked, Chukchi tale |
 | Крэ́кая | ckt | proposed |  |  |  | "хотѣли попытаться до- / стигнуть земли Крэ́кая"; Chukchi tale |
-| Рэ́мкыlын’омъ | ckt | proposed |  |  |  | "Разсказано чукчей Рэ́мкыlын’омъ на р. Омолонѣ." |
 | Увэ́ургинъ | ckt | proposed |  |  |  | "выстрѣлилъ Увэ́ургинъ и попалъ / ему стрѣлой въ лобъ"; a Chukchi warrior in the tale |
 | Ме́ркичкин | ckt | proposed |  |  |  | "«Ме́ркичкин тури¹)!» говоритъ ламутъ"; footnote "Ругательство"; no language named for the word, Chukchi text |
-| Этты́ђын’омъ | ckt | proposed |  |  |  | "Разсказано чукчей Этты́ђын’омъ на р. Омолонѣ." |
+| Этты́ђын | ckt | proposed |  |  |  | "Разсказано чукчей Этты́ђын’омъ на р. Омолонѣ." |
 | Јэ́тјі | ckt | proposed |  |  |  | "Разсказано чукчанкой Јэ́тјі на р. Омолонѣ." |
 | тађа́м | ckt | proposed |  |  |  | "Только «тађа́м¹)!» никто не говоритъ."; unmarked, Chukchi tale |
 | Тађа́м | ckt | proposed |  |  |  | "Тађа́м — ну! говорится при приглашеніи къ столу" |
@@ -3216,7 +3177,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ярына́утъ | ckt | proposed |  |  |  | "Ярына́утъ одна съ / утра до вечера"; name in a Chukchi tale |
 | а́нво-о-о | ckt | proposed |  |  |  | "а́нво-о-о!» запѣлъ снова гусь"; the goose sings a name in a Chukchi tale |
 | Ӄарэ́м | ckt | proposed |  |  |  | "Я тебѣ пестрый табунъ дамъ!» — «Ӄарэ́м!»"; the raven's answer in a Chukchi tale |
-| Аткаlі́рђын’омъ | ckt | proposed |  |  |  | "Разсказано чукчей Аткаlі́рђын’омъ на р. Омолонѣ." |
+| Аткаlі́рђын | ckt | proposed |  |  |  | "Разсказано чукчей Аткаlі́рђын’омъ на р. Омолонѣ." |
 | ке́ркер | ckt | proposed |  |  |  | "ке́ркер — женское платье"; unmarked, Chukchi tale |
 | Рана́ургину | ckt | proposed |  |  |  | "шепчетъ баба Рана́ургину"; name in a Chukchi tale |
 | Рана́ургинъ | ckt | proposed |  |  |  | "говоритъ Рана́ургинъ, «мы твои / родники.»"; name in a Chukchi tale |

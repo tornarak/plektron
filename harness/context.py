@@ -410,12 +410,16 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
                       and not any(m.start() <= c < m.end() for c in cs)]
     out = []
     rules = keying.rules(root)
-    # **English the print attached to a form is cut off** (`marks.prose_cut`):
-    # `Kereˊtkun’s` is the handle `Kereˊtkun`, `keˊlᴇ-husband` the handle `keˊlᴇ`.
-    # The same cut the lexicon's corpus walk makes, so page and lexicon agree.
+    # **What the print attached to a form is cut off**: English (`marks.prose_cut`,
+    # `Kereˊtkun’s` is the handle `Kereˊtkun`, `keˊlᴇ-husband` the handle `keˊlᴇ`),
+    # and the prose case ending a text's `stem_boundary` marks off
+    # (`Ајӈан̀ва́т’омъ` is the handle `Ајӈан̀ва́т`). `marks.stemmer`, the cut the
+    # lexicon's corpus walk makes, so page and lexicon agree on what a form is:
+    # this took `prose_cut` alone, and the Materials' spans and language rows
+    # were keyed once per case while the lexicon keyed the stem once.
     # `printed` is the compound first pass's view, which wants the token as set.
-    from .marks import prose_cut
-    cut = (lambda t: t) if printed else prose_cut(root)
+    from .marks import stemmer
+    cut = (lambda t: t) if printed else stemmer(root)
     # **An override selects its token, glyph or none.** The glyph test is a
     # floor: `Toy`, `Mra` and `Q!x!` are dog-driving calls (1-147) with no
     # notation mark, and `tax` and `Toy` are English words elsewhere, so no
