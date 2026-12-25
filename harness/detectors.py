@@ -406,10 +406,15 @@ def opens_sentence(text: str, at: int) -> bool:
 # + hyphen, and Python's `\w` does not match a combining mark — without it
 # `reˊkkeñ-` / `spirits` stays broken, i.e. the rule would work on English and
 # quietly fail on exactly the forms with no dictionary to catch them.
-_BREAK_HYPHEN = re.compile(r"[^\W\d_][̀-ͯ]*-$")
+#
+# U+02D9 rides in that run for the same reason. It is the one inventory glyph
+# that is neither a letter nor a combining mark — a spacing modifier, so `\w`
+# refuses it — and it follows its letter as a combining mark would: `3-038`'s
+# `viˊn˙-` / `vɪtkurkɪn` stayed two forms with a hyphen between them.
+_BREAK_HYPHEN = re.compile(r"[^\W\d_][̀-ͯ˙]*-$")
 #: The two sides of a hyphen the compositor moved to the continuation's head:
 #: a line ending on a letter, and a next line opening `-` then a letter.
-_ENDS_LETTER = re.compile(r"[^\W\d_][̀-ͯ]*$")
+_ENDS_LETTER = re.compile(r"[^\W\d_][̀-ͯ˙]*$")
 _LEADS_HYPHEN = re.compile(r"-[^\W\d_]")
 
 
@@ -720,9 +725,11 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
 
     **`ruled` is the editor's answer where the counts have none**
     (`rulings.hyphens`, `rulings/hyphens.md`): `{folded token: close?}`, consulted
-    after the Tier-1 refusal and before the counts, giving `ruled-closed` or
-    `ruled-kept`. Every caller passes it — the page, the caption and the
-    page-turn join — so one word is decided one way wherever it breaks.
+    before the Tier-1 refusal and the counts, giving `ruled-closed` or
+    `ruled-kept`. The refusal is of a rule's say over the notation, not a
+    human's, so a ruled native compound is the one Tier-1 token it reaches.
+    Every caller passes it — the page, the caption and the page-turn join — so
+    one word is decided one way wherever it breaks.
     """
     if not cuts:
         return text, []
@@ -734,13 +741,16 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
             continue
         tok = m.group()
         flat = "".join(c for i, c in enumerate(tok) if i not in set(rel))
-        if bears_inventory(tok, rules):
-            verdict, joined, hyph = "tier1", 0, 0
-        elif ruled and (r := ruled.get(_fold(tok))) is not None:
+        if ruled and (r := ruled.get(_fold(tok))) is not None:
             # The editor's ruling, ahead of the counts: `rulings/hyphens.md`
             # answers a word the corpus could not, so it outranks a rule that
-            # would otherwise ask. After the Tier-1 refusal, never before it.
+            # would otherwise ask. **Ahead of the Tier-1 refusal too**, which
+            # refuses a *rule*: a frequency table may not decide a hyphen inside
+            # the notation, and a human may (`Karaˊtko-vaˊɪrg̣ɪn`, 2-117, the
+            # editor 2026-12-24: vaˊɪrg̣ɪn is a word, so the hyphen is its own).
             verdict, joined, hyph = ("ruled-closed" if r else "ruled-kept"), 0, 0
+        elif bears_inventory(tok, rules):
+            verdict, joined, hyph = "tier1", 0, 0
         else:
             joined = _attested(idx, _fold(flat), ref)
             hyph = _attested(idx, _fold(tok), ref)

@@ -4,8 +4,11 @@ A hyphen at a line end the corpus cannot decide — it sets neither spelling awa
 from a line end, or both. The scan cannot decide it either: the hyphen stands at
 the line end by definition. So the ruling is about the word, matched without
 regard to case, and holds wherever the word breaks — on a page, in a caption, at
-a page turn. Read by `harness/rulings.py`, after the refusal of any token
-carrying the Tier-1 notation and before the corpus counts.
+a page turn. Read by `harness/rulings.py`, before the corpus counts and before
+the refusal of any token carrying the Tier-1 notation: that refusal keeps a
+count from deciding a hyphen inside a native form, and a row here is not a
+count. A ruled native compound is offered whole as a form, on the line it
+starts on.
 
 | token | ruling | note |
 |---|---|---|
@@ -13,7 +16,10 @@ carrying the Tier-1 notation and before the corpus counts.
 | fore-stays | close | forestays is a word, and the book closes fore-head 16 to 1 |
 | sea-coast | close | the book closes it 17 to 1 |
 | дан-нымъ | close | Russian даннымъ, broken by syllable |
+| êwg̣anvaˊ-tɪrg̣ɪn | close | vaˊtɪrg̣ɪn is one word, so the hyphen is the compositor's (the editor, 2026-12-24) |
+| viˊn˙-vɪtkurkɪn | close | the compositor's hyphen; the page sets viˊn˙vᴇ closed two lines on (the editor, 2026-12-24) |
 | American-Eskimo | keep |  |
+| Karaˊtko-vaˊɪrg̣ɪn | keep | vaˊɪrg̣ɪn is a word, so the hyphen is the word's (the editor, 2026-12-24) |
 | beacon-lamp | keep |  |
 | boat-crews | keep |  |
 | call-words | keep |  |

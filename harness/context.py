@@ -306,6 +306,56 @@ def _ocr_lines(ocr_path: Path, root: Path = Path("."),
             if r["zone"] not in APPARATUS_ZONES]
 
 
+def _turn_halves(ref: str, root: Path, recs: list[dict], lead: bool
+                 ) -> dict[int, set[str]]:
+    """`{line index: tokens}` — the page's own tokens a page turn cuts in half.
+
+    `tier1_terms`' survival test stops at the page's edge, so a word the
+    compositor broke across a page (`1-083` «э́јђыс̧ӄӓ» / `1-084` «-рэ́мкын», the
+    *Materials*' `hyphen_leads`) left each page a whole token that is half the
+    word, and five such halves had language rows of their own. The same join
+    `joined_words` makes across a line, made across the page: the page's first
+    and last body lines each beside the neighbour's edge line, and a token that
+    does not survive it is cut. **Only where the seam runs on** (`seam_verdict`
+    in `generate.RUNS_ON`): a page turn the witnesses or a ruling call `fresh`
+    joins nothing, as a line into another zone does not. Nothing is offered in a
+    half's place — the whole word is on neither page's lines."""
+    from .detectors import EDGE_PUNCT, TOKEN, joined_words
+    from .generate import NOTES_ZONE, RUNS_ON, seam_verdict, text_neighbour
+    from .lines import page_lines
+
+    def nfd(r: dict) -> dict:
+        return r | {"text": unicodedata.normalize("NFD", r.get("text") or "")}
+
+    def body(rs: list[dict]) -> list[int]:
+        return [k for k, r in enumerate(rs)
+                if r["zone"] not in APPARATUS_ZONES and r["zone"] != NOTES_ZONE
+                and (r.get("text") or "").strip()]
+
+    mine = body(recs)
+    out: dict[int, set[str]] = {}
+    for step in (-1, 1):
+        nb = text_neighbour(ref, root, step) if mine else None
+        if nb is None or seam_verdict(ref if step < 0 else nb, root)[0] not in RUNS_ON:
+            continue
+        theirs = page_lines(root / "gt" / "ocr" / f"{stem_for(nb, root)}.xml",
+                            root, ref=nb)
+        if not (tb := body(theirs)):
+            continue
+        at = mine[0] if step < 0 else mine[-1]
+        # The borrowed line takes the zone of the line it abuts: a band's label
+        # is a page's own, and `joined_words` refuses a join between two.
+        borrowed = nfd(theirs[tb[-1] if step < 0 else tb[0]]) | {"zone": recs[at]["zone"]}
+        pair = [borrowed, nfd(recs[at])] if step < 0 else [nfd(recs[at]), borrowed]
+        joined, _ = joined_words(pair, lead=lead)
+        kept = {m.group().strip(EDGE_PUNCT)
+                for m in TOKEN.finditer(joined[1] if step < 0 else joined[0])}
+        printed = {m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(nfd(recs[at])["text"])}
+        if cut := printed - kept:
+            out.setdefault(at, set()).update(cut)
+    return out
+
+
 def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
                 idx: dict | None = None, printed: bool = False) -> list[dict]:
     """Tier-1 tokens a human has already keyed on this page, with a local handle.
@@ -391,23 +441,46 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # offered whole** (`layout.hyphen_leads`, the *Materials*' `тен` /
     # `-ко́јӈын`): its hyphen is the word's, so there is no ambiguity to keep, and
     # neither piece survives the join to be offered by halves. It goes on the
-    # line it starts on, where the generator's own join sets it. A token holding
-    # a break cut is still never offered.
-    from .detectors import joined_words
+    # line it starts on, where the generator's own join sets it.
+    #
+    # **So is a compound whose break the editor has ruled** (`rulings/hyphens.md`,
+    # which `resolve_break_hyphens` reads ahead of its Tier-1 refusal): the ruling
+    # is the human answer to the ambiguity above, so there is none left to keep.
+    # It is offered as the generator sets it — whole under `keep`, closed under
+    # `close`. A token holding an unruled break cut is still never offered.
+    from .detectors import _fold, joined_words
     from .layout import hyphen_leads
+    from .rulings import hyphens as ruled_hyphens
+    lead = hyphen_leads(root)
+    ruled = ruled_hyphens(root)
     joined, breaks = joined_words(
         [r | {"text": unicodedata.normalize("NFD", r.get("text") or "")} for r in recs],
-        lead=hyphen_leads(root))
+        lead=lead)
     survives = [{m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(t)}
                 for t in joined]
     led = [[] for _ in recs]
-    if hyphen_leads(root):
-        for i, (t, cs) in enumerate(zip(joined, breaks, strict=True)):
-            own = {m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(
-                unicodedata.normalize("NFD", recs[i].get("text") or ""))}
-            led[i] = [m.group() for m in TOKEN.finditer(t)
-                      if m.group().strip(EDGE_PUNCT) not in own
-                      and not any(m.start() <= c < m.end() for c in cs)]
+    for i, (t, cs) in enumerate(zip(joined, breaks, strict=True)):
+        own = {m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(
+            unicodedata.normalize("NFD", recs[i].get("text") or ""))}
+        for m in TOKEN.finditer(t):
+            if m.group().strip(EDGE_PUNCT) in own:
+                continue
+            held = [c - m.start() for c in cs if m.start() <= c < m.end()]
+            if not held:
+                if lead:
+                    led[i].append(m.group())
+                continue
+            close = ruled.get(_fold(m.group()))
+            if close is None:
+                continue
+            tok = (m.group() if not close else
+                   "".join(c for k, c in enumerate(m.group()) if k not in held))
+            survives[i].add(tok.strip(EDGE_PUNCT))
+            led[i].append(tok)
+    # **Nor is a half the page turn cut** (`_turn_halves`): the same survival
+    # test, with the neighbour's edge line beside the page's own.
+    for i, halves in _turn_halves(ref, root, recs, lead).items():
+        survives[i] -= halves
     out = []
     rules = keying.rules(root)
     # **What the print attached to a form is cut off**: English (`marks.prose_cut`,
