@@ -2897,6 +2897,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Lэwlэ́wу | ckt | proposed |  |  |  | title "Lэwlэ́wу lы́нјо. Обиженный." of a Chukchi tale, with "Записано отъ чукчи А́йван’а" |
 | lы́нјо | ckt | proposed |  |  |  | title "lы́нјо. Обиженный." of a Chukchi tale, with "Записано отъ чукчи А́йван’а" |
 | А́йван | ckt | proposed |  |  |  | "Записано отъ чукчи А́йван’а на урочищѣ Акона́јке" |
+| А́йвана | ckt | proposed | А́йван |  |  | the teller's name with its Russian genitive set on without the apostrophe: "Записано отъ чукчи А́йвана на урочищѣ Акона́јке въ 1896 г." (1-331); the accent the editor's reading of the scan, 2026-12-25 |
 | Ра̂́w-lѵ́мӈыl | ckt | proposed |  |  |  | title "Ра̂́w-lѵ́мӈыl. / Старая дѣвка." of a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | ӄатаја́lђын | ckt | proposed |  |  |  | "Маленькая бѣлая птичка / ӄатаја́lђын" in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | ку́уlкууl | ckt | proposed |  |  |  | footnote "ку́уlкууl." to the Chukchi tale "Жена внесла катокъ¹)" |
