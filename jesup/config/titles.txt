@@ -1,0 +1,30 @@
+# The titles a person's name may carry inside its link: `Mr. Alexander Axelrod`,
+# `Major Pavlutsky`, `Dr. Franz Boas`. One per line, as the page sets it, `#` for
+# comments. Read by `entities.titles` and taken into a link only where it stands
+# directly before a name the link already covers (`entities.match`), so a title
+# never makes a link of its own.
+#
+# Not here, on purpose: `Messrs.`, which introduces several men, so taking it
+# into a link on one of them would be wrong.
+Mr.
+Mrs.
+Dr.
+Professor
+Prof.
+Rev.
+Major
+Mayor
+Col.
+Colonel
+Capt.
+Captain
+Lieut.
+Lieutenant
+General
+Gen.
+Baron
+Count
+Midshipman
+Chief Officer
+Governor
+Sir

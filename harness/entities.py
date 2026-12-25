@@ -71,6 +71,7 @@ they would drift in the direction that hides the drift.
 """
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from collections.abc import Callable
@@ -311,8 +312,10 @@ PARSE_FIELDS = (
     "authority", "image", "aliases", "gloss",
 )
 
-#: What `load` adds on top: where the file was found, which is not in the file.
-LOAD_FIELDS = ("dir_class", "stem", "path")
+#: What `load` adds on top: where the file was found, which is not in the file,
+#: and `lead`, the pattern a surname's link may widen over (`name_lead`), which
+#: needs the text's bibliography and title list as well as the file.
+LOAD_FIELDS = ("dir_class", "stem", "path", "lead")
 
 ENTITY_FIELDS = PARSE_FIELDS + LOAD_FIELDS
 
@@ -883,7 +886,26 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
         rec["path"] = str(p)
         out[rec["id"]] = rec
     card_claims(out, cards(root))
+    # The name a person or a source's author bears, as a pattern for the given
+    # names and title a link on the surname may take in (`name_lead`). Read here,
+    # once, because `match` is called per block and has no root to read from.
+    known = titles(root)
+    authors = _authors(root)
+    for rec in out.values():
+        rec["lead"] = (name_lead(full_name(rec, authors), known)
+                       if rec["class"] in NAMED_CLASSES else "")
     return out
+
+
+def _authors(root: Path) -> dict[str, str]:
+    """`{authority key: author}` out of the text's `edition/authorities.json`;
+    `{}` for a text that keeps none."""
+    p = Path(root) / "edition" / "authorities.json"
+    if not p.exists():
+        return {}
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return {a["key"]: a.get("author") or "" for a in data.get("authorities", [])
+            if a.get("key")}
 
 
 def card_claims(store: dict[str, dict], authored: dict[str, dict]) -> None:
@@ -1102,7 +1124,7 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
             idx.setdefault(t["form"], []).append(
                 {"id": rec["id"], "lang": t["lang"], "auto": t["auto"],
                  "scope": t["scope"], "status": t.get("status") or rec["status"],
-                 "word": t.get("word", "")})
+                 "word": t.get("word", ""), "lead": rec.get("lead", "")})
     return idx
 
 
@@ -1537,6 +1559,81 @@ def _explained_by_break(text: str, start: int, raw: str, form: str) -> bool:
     return True
 
 
+#: The titles a name may carry inside its link, one a line (`config/titles.txt`).
+TITLES = "config/titles.txt"
+
+#: The classes whose surname link may widen over the names printed before it.
+NAMED_CLASSES = ("person", "source")
+
+
+def titles(root: Path = Path(".")) -> tuple[str, ...]:
+    """`config/titles.txt`, the text's else the workspace's. Absent is `()`."""
+    p = shared(root, TITLES)
+    if not p.exists():
+        return ()
+    return tuple(t for line in p.read_text(encoding="utf-8").splitlines()
+                 if (t := " ".join(line.split("#", 1)[0].split())))
+
+
+def full_name(rec: dict, authors: dict[str, str]) -> str:
+    """The name the entry says its subject bears: a person's heading, a source's
+    author in the book's bibliography. `""` for any other class, or none known."""
+    if rec.get("class") == "person":
+        return rec.get("canonical") or ""
+    if rec.get("class") == "source":
+        return authors.get(rec.get("authority") or "", "")
+    return ""
+
+
+def name_lead(full: str, known_titles: tuple[str, ...]) -> str:
+    """A pattern for what may stand before the surname inside its link: a title,
+    then any of the entry's given names or their initials, **in the entry's own
+    order**, ending in the space before the surname. `""` where there is nothing.
+
+    Built from the entry and nothing else, so the link can only grow over what the
+    entry already says the man is called: `W. H. Dall` against William Healey
+    Dall, `L. Schrenck` against Leopold von Schrenck. A printed initial the entry
+    does not have (`D. J. Melikoff` against D. I. Melikoff) stops the widening
+    there — the entry is what to correct, and a rule matching it anyway would be
+    deciding the two are one man."""
+    given = [t for t in full.split()[:-1] if t not in known_titles]
+    parts = []
+    for g in given:
+        bare = g.rstrip(".")
+        alts = {re.escape(bare + "."), re.escape(bare)} if len(bare) == 1 else \
+            {re.escape(bare), re.escape(bare[0] + ".")}
+        # **I and J are one initial.** A Russian И romanizes as either, and the
+        # book prints both for one man: `D. I.` and `D. J. Melikoff` on one topic,
+        # `Mr. I. Kelly` and `Mr. J. Kelly` in one passage. Initials only — a
+        # given name spelled out is matched as the entry spells it.
+        if bare[0] in "IJ":
+            alts |= {"I\\.", "J\\."}
+        parts.append(f"(?:(?:{'|'.join(sorted(alts))})[ \\t]+)?")
+    title = ("(?:(?:" + "|".join(re.escape(t).replace(r"\ ", r"[ \t]+")
+                                 for t in known_titles) + r")[ \t]+)?"
+             if known_titles else "")
+    if not parts and not title:
+        return ""
+    return r"(?<![\w.’'])" + title + "".join(parts) + r"\Z"
+
+
+def _widen(text: str, start: int, floor: int, leads: list[str]) -> int:
+    """Where a surname's link starts once the names before it are taken in.
+
+    The same line only, and never back over `floor` — the end of the hit before —
+    so a widened link never meets another. The longest lead any claimant allows
+    wins: on a contested surname the card's link takes in a given name any member
+    bears."""
+    line = text.rfind("\n", 0, start) + 1
+    lo = max(line, floor)
+    best = start
+    for lead in leads:
+        m = re.search(lead, text[lo:start])
+        if m and m.start() < m.end():
+            best = min(best, lo + m.start())
+    return best
+
+
 def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
     """Every alias hit in `text`, non-overlapping, longest-first.
 
@@ -1605,8 +1702,16 @@ def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
             continue
         form = forms[0]
         contested = len(claims) > 1
+        start = m.start()
+        # **A surname's link takes in the names printed before it** (`name_lead`),
+        # so `W. H. Dall` and `Mr. Alexander Axelrod` link whole. `core` keeps the
+        # alias's own extent, which is what an occurrence ruling is keyed by.
+        leads = sorted({c["lead"] for c in claims if c.get("lead")})
+        if leads:
+            start = _widen(text, start, out[-1]["end"] if out else 0, leads)
         out.append({
-            "start": m.start(), "end": m.end(), "text": m.group(0), "form": form,
+            "start": start, "end": m.end(), "text": text[start:m.end()], "form": form,
+            "core": (m.start(), m.end()),
             "ids": [c["id"] for c in claims],
             "auto": (not hyphenated and not contested and claims[0]["auto"]),
             "scope": claims[0]["scope"] if not contested else "",

@@ -912,6 +912,27 @@ It is confined to `@ref` on `<rs>`. A Tier-1 span claiming `#mz` is refused in
 both validation modes: a rule may say what a string refers to and may never
 originate a reading of a glyph.
 
+### A surname's link takes in the name and title printed before it
+
+The alias is the surname, and the book sets the man's name in front of it:
+`W. H. Dall`, `Mr. Alexander Axelrod`, `Dr. Franz Boas`. A row per full name
+would be one near-duplicate of the surname row for every spelling the book
+uses, so `entities.match` widens the surname's hit leftward instead, over two
+things only. **The given names and initials the entry itself gives**, in its
+order — a person's heading, a source's `author` in `edition/authorities.json` —
+so `L. Schrenck` reaches Leopold von Schrenck and `D. J. Melikoff` does not
+reach an entry spelled D. I. Melikoff: an initial the entry lacks is the entry's
+to correct, and a rule matching it anyway would be deciding the two are one man.
+**Then a title** from `config/titles.txt`, directly in front: `Major
+Pavlutsky`, `Lieut. Nordquist`. `Messrs.` is not on the list, since it
+introduces several men. A contested surname widens by any claimant's name, so
+a card's link takes in a given name any member bears.
+
+The widening stays on the surname's line, never reaches back over the hit
+before it, and never into a Tier-1 handle. An occurrence ruling is keyed by the
+surname and covers the surname alone. Because the widening is in `match`, the
+generator that places a link and `validate` that re-derives one read one rule.
+
 ### A Russian row reaches every case of its word
 
 A row in `ru` holds a name's base form once, and `russian.variants` names every

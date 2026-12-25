@@ -1259,7 +1259,12 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     by_bounds = {(s[0], s[1]): i for i, s in enumerate(taken)}
     tier1 = list(taken)
     links, candidates = [], []
-    hits = match(full, ents)
+    # A name widened over a native form's span (`entities.match`) falls back to the
+    # surname: the handle is the form's, and a link may not take half of it.
+    hits = [h if h.get("core", (h["start"],))[0] == h["start"]
+            or not any(s[0] < h["core"][0] and h["start"] < s[1] for s in taken)
+            else dict(h, start=h["core"][0], text=full[h["core"][0]:h["end"]])
+            for h in match(full, ents)]
     # **A citation resolves a contested surname before the card does**, and is
     # left out of `rule_links` so it does not spend the card's one link: `Boas,
     # p. 569` is the book, and the bare `Boas` two lines on still gets the card.
@@ -1288,6 +1293,11 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
                     verdicts[key] = None
                 continue
             owner, resp = o.entity, o.rank
+            # **An occurrence ruling covers the form it names**, the surname, and
+            # not the names `entities.match` widened it over: the row is keyed by
+            # that form, and `validate` re-derives the span against the row.
+            core = h.get("core", (h["start"], h["end"]))
+            h = dict(h, start=core[0], text=full[core[0]:h["end"]])
         over = [s for s in taken if h["start"] < s[1] and s[0] < h["end"]]
         if at is None and over:
             held = all(h["start"] <= s[0] and s[1] <= h["end"] for s in over)
@@ -1781,10 +1791,13 @@ def build(ref: str, root: Path = Path("."),
         spans = _tier1_spans(rows, by_line, offsets, lang_of)
 
         def ruled(h: dict):
-            # The line the hit starts on, by the block's own offsets.
-            i = bisect.bisect_right(offsets, h["start"]) - 1
+            # The line the hit starts on, by the block's own offsets — the alias's
+            # own extent (`core`), which a row is keyed by, and not the names a
+            # surname's link widened over.
+            start = h.get("core", (h["start"],))[0]
+            i = bisect.bisect_right(offsets, start) - 1
             line = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
-            key = (ref, line, rulings.occurrence_form(full[h["start"]:h["end"]]))
+            key = (ref, line, rulings.occurrence_form(full[start:h["end"]]))
             o = page_occurrences.get(key)
             return (key, o) if o is not None else None
 
