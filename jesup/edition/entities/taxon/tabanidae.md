@@ -1,6 +1,6 @@
 # taxon:tabanidae — Tabanidae
 
-- status: proposed
+- status: ratified
 - part-of: taxon:diptera
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

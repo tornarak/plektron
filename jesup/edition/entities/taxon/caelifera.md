@@ -1,6 +1,6 @@
 # taxon:caelifera — Caelifera
 
-- status: proposed
+- status: ratified
 - part-of: taxon:insecta
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

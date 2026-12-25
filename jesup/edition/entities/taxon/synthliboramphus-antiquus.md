@@ -1,6 +1,6 @@
 # taxon:synthliboramphus-antiquus — Synthliboramphus antiquus
 
-- status: proposed
+- status: ratified
 - part-of: taxon:aves
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
