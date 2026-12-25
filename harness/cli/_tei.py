@@ -372,9 +372,15 @@ def run_patch(a) -> int:
 
 def run_erratum(a) -> int:
     """A usage error where the row could not apply: a line that does not print
-    the string once is refused here rather than written and reported dead."""
+    the string once is refused here rather than written and reported dead.
+
+    **The line is read as the edition sets it** (`generate.page_blocks`), which is
+    the text the generator matches the row against: a word broken across a line
+    end is whole on the line it starts on, and the line after no longer holds its
+    second half («спу-» / «скающемся», 1-031)."""
     import unicodedata
 
+    from ..generate import page_blocks
     from ..lines import page_lines
     from ..refs import norm_ref
     from ..rulings import Malformed, set_erratum
@@ -384,18 +390,18 @@ def run_erratum(a) -> int:
     if not alto.exists():
         raise click.UsageError(f"{ref} has no gt/ocr/ page")
     printed = unicodedata.normalize("NFD", a.printed.strip())
-    recs = [r for r in page_lines(alto, a.root, ref=ref)
-            if printed in unicodedata.normalize("NFD", r.get("text") or "")]
+    ids = {r["index"]: r.get("line_id") or "" for r in page_lines(alto, a.root, ref=ref)}
+    blocks, _ = page_blocks(ref, a.root)
+    recs = [{"line": ids.get(i, ""), "index": i, "text": unicodedata.normalize("NFD", t)}
+            for _, rows in blocks for i, t in rows]
+    recs = [r for r in recs if printed in r["text"]]
     if a.line is None:
-        out(a, [{"line": r.get("line_id") or "", "index": r["index"],
-                 "times": unicodedata.normalize("NFD", r["text"]).count(printed),
-                 "text": r["text"]} for r in recs])
+        out(a, [r | {"times": r["text"].count(printed)} for r in recs])
         return 0
     if a.corrected is None:
         raise click.UsageError("--line needs --corrected")
-    rec = next((r for r in recs if r.get("line_id") == a.line), None)
-    times = (unicodedata.normalize("NFD", rec["text"]).count(printed)
-             if rec else 0)
+    rec = next((r for r in recs if r["line"] == a.line), None)
+    times = rec["text"].count(printed) if rec else 0
     if times != 1:
         raise click.UsageError(f"{a.line} prints {a.printed!r} {times} times; "
                                "an erratum names a string that stands once")

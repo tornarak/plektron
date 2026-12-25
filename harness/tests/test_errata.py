@@ -168,3 +168,24 @@ def test_an_erratum_touching_a_tier1_form_is_refused(tmp_path):
     (d,) = rulings.dead(tmp_path, ["1-021"])["dead"]
     assert (d["kind"], d["cost"]) == ("erratum", "error")
     assert "never emended" in d["why"]
+
+
+def test_a_word_broken_across_a_line_is_ruled_on_the_line_it_starts_on(tmp_path):
+    """The generator sets «спу-» / «скающемся» (1-031) whole on the first line, so
+    the verb reads the lines as the edition sets them: the second half is the
+    first line's, and the line it was keyed on no longer holds it."""
+    import json
+
+    from click.testing import CliRunner
+
+    from harness.cli import build_parser
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["The herdsmen car-",
+                                                     "rying teh lamp with them."]))])
+    r = CliRunner().invoke(build_parser(), ["tei", "erratum", "1-021", "--printed",
+                                            "rying", "--root", str(tmp_path), "--json"])
+    assert r.exit_code == 0, r.output
+    assert [row["line"] for row in json.loads(r.output)] == [ids[0]]
+    r = CliRunner().invoke(build_parser(), ["tei", "erratum", "1-021", "--printed",
+                                            "rying", "--line", ids[1], "--corrected",
+                                            "x", "--root", str(tmp_path)])
+    assert r.exit_code == 2

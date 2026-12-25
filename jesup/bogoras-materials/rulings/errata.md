@@ -8,8 +8,10 @@ Keyed by the page, the line's ALTO `@ID` and the printed string, which must stan
 | 1-024 | mz_1-024_l24 | о сотворенія | о сотвореніи | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-025 | mz_1-025_l17 | повѣстиванія | повѣствованія | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-031 | mz_1-031_l17 | добивали | добывали | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
+| 1-031 | mz_1-031_l35 | спускающемся | спускающимся | ratified | ed | the participle agrees with «шаманомъ», instrumental |
 | 1-034 | mz_1-034_l30 | съ свой | своей | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-035 | mz_1-035_l28 | чукоткихъ | чукотскихъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
+| 1-038 | mz_1-038_l28 | исполнять | исполняютъ | ratified | ed | a finite verb, paired with «являются» |
 | 1-039 | mz_1-039_l35 | расказахъ | разсказахъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-039 | mz_1-039_l40 | охотникотъ | охотникомъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-040 | mz_1-040_l21 | сказочяое | сказочное | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
