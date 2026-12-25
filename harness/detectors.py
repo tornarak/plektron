@@ -1533,9 +1533,7 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
         ocr = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
         if not ocr.exists():
             continue
-        # `page_lines` rather than `context._lines_from_alto`, which drops the
-        # geometry the column guard needs. Same reading order either way,
-        # `_lines_from_alto` being a projection of this call.
+        # `page_lines`, which keeps the geometry the column guard needs.
         lines = [t for t in join_broken_words(page_lines(ocr, root, ref=ref))
                  if t.strip()]
         draft = _draft_text(lines)
@@ -1947,10 +1945,10 @@ def native_corpus_lines(root: Path = Path("."), tick: Callable | None = None
 
     **The index is `page_lines`', which is the one `proposal.json` and
     `decision.json` are keyed by** and the one `harness ocr lines` prints. Not
-    document order and not a counter: `context._lines_from_alto` drops empty
-    lines, so its position is not the ALTO's, and joining through it is the
-    documented way to mis-map an adjudicated page (harness/README.md, "Three invariants
-    from that work").
+    document order and not a counter: a list that drops empty lines has positions
+    that are not the ALTO's, and joining through one is the documented way to
+    mis-map an adjudicated page (harness/README.md, "Three invariants from that
+    work").
     """
     return [(r["ref"], r["line"], r["token"])
             for r in native_corpus_context(root, tick)]

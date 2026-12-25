@@ -643,9 +643,8 @@ def test_a_missing_raster_is_not_an_error_here(tmp_path):
 
 def test_a_draft_is_rewritten_exactly_when_its_output_moves(tmp_path):
     """The page is its own freshness witness: unchanged inputs write nothing, and
-    a ruling edited since — an input the old skip never looked at — rewrites it
-    without `--force`."""
-    blocks = [("MainZone-P", lines_at(["Body."]))]
+    a ruling that moves its output rewrites it."""
+    blocks = [("MainZone-P", lines_at(["Body to-", "day."]))]
     stores(tmp_path, "1-021", blocks)
     assert gen.generate("1-021", tmp_path)["written"] is True
     again = gen.generate("1-021", tmp_path)
@@ -658,6 +657,19 @@ def test_a_draft_is_rewritten_exactly_when_its_output_moves(tmp_path):
     moved = gen.generate("1-021", tmp_path)
     assert moved["written"] is True
     assert gen.gen_path("1-021", tmp_path).read_text(encoding="utf-8") != before
+
+
+def test_a_ruling_that_moves_nothing_rewrites_nothing(tmp_path):
+    """The other half: a ruling on a word the page does not print leaves its bytes
+    where they were, and the page is not rewritten."""
+    blocks = [("MainZone-P", lines_at(["Body."]))]
+    stores(tmp_path, "1-021", blocks)
+    gen.generate("1-021", tmp_path)
+    (tmp_path / "rulings").mkdir(exist_ok=True)
+    (tmp_path / "rulings" / "hyphens.md").write_text(
+        "| token | ruling | note |\n|---|---|---|\n| to-day | keep | |\n",
+        encoding="utf-8")
+    assert gen.generate("1-021", tmp_path)["why"] == "unchanged"
 
 
 def test_a_skipped_row_carries_the_whole_key_set(tmp_path):

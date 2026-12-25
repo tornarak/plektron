@@ -345,7 +345,7 @@ Also `_running_title`, the page's own folio, read from the three zones a number 
 print in — `FOLIO_ZONES`, in order of confidence — and the second witness to
 `state.py`'s prediction. `APPARATUS_ZONES` is the same three, kept out of the body
 `generate.py` writes and out of the text `detector_flags` reads; the exclusion lives
-in `build_context` and **not** in `_lines_from_alto`, which also feeds the lexicon
+in `build_context` and **not** in `lines.page_lines`, which also feeds the lexicon
 frequency tables that `keying_spec.md` §5.1 cites. Same reader, two consumers, one
 exclusion.
 
@@ -1345,8 +1345,8 @@ columns and neither has to say so. Four properties bind callers:
   writer meets it again under the second name, finds it already done, and skips
   silently — the report then undercounts exactly what it touched.
   `normalize.scoped_files` does this.
-- **`context._lines_from_alto` drops empty lines and discards `@ID`**, so a position
-  in the plaintext it produces is *not* an ALTO index. Join through
+- **A page's non-empty texts are not its lines**: a list that drops empty lines
+  and `@ID` has positions that are *not* ALTO indices. Join through
   `lines.page_lines`. `detector_flags` carries `index`, the ALTO identity, so a
   flag joins `ocr_lines` and resolves with `ocr zoom --only` (`detectors.detect_all`).
 - **A line polygon can exclude printed text.** `1-074` prints `5.` and `9.` outside

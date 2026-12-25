@@ -62,8 +62,6 @@ a witness (`docs/decisions.md`).
 from __future__ import annotations
 
 import bisect
-import hashlib
-import json
 import re
 import unicodedata
 from collections import Counter
@@ -75,8 +73,10 @@ from xml.sax.saxutils import escape
 from . import apparatus, citations, figrefs, keying, layout, provenance, rulings
 from .context import _running_title, tier1_terms
 from .detectors import (
-    EDGE_PUNCT,
     CLOSED as CLOSED_HYPHENS,
+)
+from .detectors import (
+    EDGE_PUNCT,
     _fold,
     _lexicon,
     joined_words,
@@ -475,77 +475,6 @@ def _inputs(ref: str, root: Path) -> tuple[Path, Path]:
             root / "gt" / "zones" / f"{stem_for(ref, root)}.xml")
 
 
-def _digest(ref: str, root: Path) -> str:
-    """A digest of the generator's inputs: both page stores, raising if either
-    is gone, then this page's measured opening and the editor's rulings.
-
-    **Coarse on purpose.** It names the inputs a page was built from, not which
-    answer on it moved: a ruling file changing moves every page's digest. The
-    rulings and the measured opening are in it because a change to either
-    changes a page as surely as an edit to `gt/ocr/` does. It rides in the page's
-    producer record (`_producer`), and nothing compares it with anything.
-
-    **What it names, by scope.** This page's own entry wherever a store is keyed
-    by page — its line corrections, its figure boxes and captions, its
-    opening, the figure-number entries naming it — so an edit to
-    another page does not move this one. The book-wide tables whole: the ToC the
-    headings join, the authorities the citation guard reads, the keying rules,
-    the editor's rulings. **The entity store is left out on purpose**: a curation
-    would move every page's digest at once. Freshness does not rest on this list
-    — `generate` compares the built bytes.
-    """
-    from .corrections import lines_path
-    from .figures import fig_dir, number_patches, unnumbered
-
-    ref = norm_ref(ref)
-    h = hashlib.sha256()
-    for p in _inputs(ref, root):
-        h.update(p.read_bytes())
-
-    def part(name: str, data: bytes | None) -> None:
-        h.update(f"\0{name}\0".encode())
-        h.update(b"\0absent" if data is None else data)
-
-    def file(p: Path) -> None:
-        part(str(p.relative_to(root)) if p.is_relative_to(root) else p.name,
-             p.read_bytes() if p.exists() else None)
-
-    def page_json(name: str, value) -> None:
-        part(name, json.dumps(value, sort_keys=True, ensure_ascii=False).encode())
-
-    stem = stem_for(ref, root)
-    page_json("opens", load_opens(root).get("pages", {}).get(ref))
-    page_json("blocks", sorted([*k, *vars(v).values()]
-                               for k, v in rulings.blocks(root).items() if k[0] == ref))
-    # The gap before this page and the one after it: both write @part here.
-    nxt = text_neighbour(ref, root, 1)
-    seams = rulings.seams(root)
-    page_json("seams", [seams.get(r) for r in (ref, nxt)])
-    page_json("errata", sorted([*k, *vars(v).values()]
-                               for k, v in rulings.errata(root).items() if k[0] == ref))
-    page_json("transpositions", sorted([*k, *vars(v).values()]
-                                       for k, v in rulings.transpositions(root).items()
-                                       if k[0] == ref))
-    for r, first, _last in sorted(rulings.patches(root)):
-        if r == ref:
-            file(rulings.patch_dir(root) / f"{first}.xml")
-    page_json("figure_numbers",
-              [e for e in number_patches(root) + unnumbered(root)
-               if e.get("ref") and norm_ref(e["ref"]) == ref])
-    file(lines_path(ref, root))
-    from .corrections import untranscribed
-    page_json("untranscribed", untranscribed(ref, root))
-    file(fig_dir(root) / f"{stem}.xml")
-    ws = layout.workspace_root(root)
-    for p in (root / "edition" / "toc.json", root / "edition" / "authorities.json",
-              root / keying.CONFIG, *([ws / keying.CONFIG] if ws else []),
-              root / rulings.DIR / rulings.HYPHENS, root / rulings.DIR / rulings.NOTES,
-              rulings.lang_dir(root) / rulings.LANG_FORMS,
-              rulings.lang_dir(root) / rulings.LANG_OVERRIDES):
-        file(p)
-    return h.hexdigest()[:16]
-
-
 def _opens_comment(ref: str, root: Path) -> str:
     """`<!-- opens: … -->`, the seam's ink witness, from `data/opens.json`.
 
@@ -859,7 +788,7 @@ def _producer(ref: str, root: Path) -> provenance.Producer:
     """What `tei generate` records about itself in the page it writes."""
     return provenance.Producer(
         step="harness tei generate", label="rule-built page", kind="rule",
-        version=str(VERSION), inputs={"digest": _digest(ref, root)})
+        version=str(VERSION))
 
 
 class Unready(ValueError):
@@ -2032,6 +1961,7 @@ def build(ref: str, root: Path = Path("."),
     commentary = generate_rules(root)["commentary"]
     attribution = generate_rules(root)["attribution"]
     missing = {e["id"]: e for e in expected}
+    joined: dict[str, dict] = {}        # a title-joined milestone line: its entry
 
     def milestones(rows: list[tuple[int, str]]) -> tuple[list[str], str, list]:
         """The milestones this block's printed heads open, and it consumes them.
@@ -2071,6 +2001,7 @@ def build(ref: str, root: Path = Path("."),
             # would spend the review budget the refusals below are for.
             out.append(f'      <milestone unit="{MILESTONE_UNITS[e["level"]]}" '
                        f'n="{escape(e["id"])}" resp="#mz"/>')
+            joined[out[-1]] = e
         return out, rest, marks
 
     # The *other* witness, off the keyed label; `opens:` above is the ink's, from
@@ -2517,18 +2448,35 @@ def build(ref: str, root: Path = Path("."),
     # on. A block that is that number and nothing else, on that folio, is the
     # text's opening by two printed witnesses — and it is the better place for
     # the milestone anyway, being where the text begins rather than its Russian
-    # title below the Chukchi. Only for an entry the title join left unfound, so a
-    # page that joined is untouched. Inserted back to front, so an earlier index
-    # is not moved by a later insertion.
-    for e, at in sorted(((e, number_lines[str(e.get("number"))])
-                         for e in list(missing.values())
-                         if str(e.get("number") or "") in number_lines),
-                        key=lambda p: -p[1]):
-        # `type="number"` records how it was placed: the page's own lines carry
-        # the title the ToC's did not match, so the view heads it with the
-        # number alone (`tei_html.milestone_heading`).
-        body.insert(at, f'      <milestone unit="{MILESTONE_UNITS[e["level"]]}" '
-                        f'n="{escape(e["id"])}" type="number" resp="#mz"/>')
+    # title below the Chukchi. Inserted back to front, so an earlier index is not
+    # moved by a later insertion.
+    #
+    # **A title that joined below its own number line opens there too.** The
+    # section from No. 29 sets a text as `30.`, its Chukchi title, the Chukchi text
+    # (not transcribed), the attribution under it, and only then the Russian title
+    # the ToC matched (1-185 to 1-198), so the milestone at the title left the
+    # number, the native title and the attribution to the text before: its run set
+    # No. 30's attribution after No. 31's preview. The milestone keeps its kind,
+    # the title having joined; only its place moves, up to the number line on the
+    # same page, and the slot it leaves is emptied rather than deleted so every
+    # index still means what it meant.
+    moved = []
+    for mline, e in joined.items():
+        at = number_lines.get(str(e.get("number") or ""))
+        if at is not None and mline in body and at < (j := body.index(mline)):
+            body[j] = None
+            moved.append((mline, at))
+    for mline, at in sorted([*moved, *(
+            (f'      <milestone unit="{MILESTONE_UNITS[e["level"]]}" '
+             f'n="{escape(e["id"])}" type="number" resp="#mz"/>', number_lines[n])
+            for e in missing.values() if (n := str(e.get("number") or "")) in number_lines)],
+            key=lambda p: -p[1]):
+        body.insert(at, mline)
+    body[:] = [b for b in body if b is not None]
+    # `type="number"` records how a number-placed one was placed: the page's own
+    # lines carry the title the ToC's did not match, so the view heads it with the
+    # number alone (`tei_html.milestone_heading`).
+    for e in [e for e in missing.values() if str(e.get("number") or "") in number_lines]:
         del missing[e["id"]]
         rep["milestones"] += 1
 
@@ -2739,7 +2687,7 @@ def generate(ref: str, root: Path = Path("."),
     **The page is its own freshness witness.** It is built in memory every time
     and written only where it differs from the file on disk, so a page cannot sit
     behind a ruling, a curated entity, or a fix to the rules: whatever moved the
-    output is seen, including what `_digest` does not name. Nothing guards a page
+    output is seen. Nothing guards a page
     against regeneration, because nothing in it is anybody's work but the stores'.
     """
     ref = norm_ref(ref)

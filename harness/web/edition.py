@@ -267,7 +267,7 @@ def _outline(request: Request) -> list[dict]:
     root, base = _root(request), _base(request)
     refs = _listing(request)
     listed = set(refs)
-    signed = set(stores.collated(root))
+    generated = set(stores.readable(root))
     exempt = set(stores.exempt(root))
     every = stores.runs(root)
     heads_of = {ui.norm_ref(r["refs"][0]): r for r in every if r.get("refs")}
@@ -309,14 +309,14 @@ def _outline(request: Request) -> list[dict]:
         if node.get("id") in at:
             placed_at.setdefault(at[node["id"]], []).append(node)
 
-    def _collated(text: list[str]) -> str:
-        n = sum(1 for r in text if r in signed)
+    def _transcribed(text: list[str]) -> str:
+        n = sum(1 for r in text if r in generated)
         return "" if n == len(text) else f"{n} of {len(text)} transcribed"
 
     def _status(run: dict) -> str:
         text = [ui.norm_ref(r) for r in run["refs"]
                 if ui.norm_ref(r) not in exempt]
-        return _collated(text) if run.get("kind") == chapters.KIND and text else ""
+        return _transcribed(text) if run.get("kind") == chapters.KIND and text else ""
 
     # **A division the listing dropped is still in the Contents.** A chapter
     # with no generated page has no leaf to stand for it and
@@ -407,7 +407,7 @@ def _outline(request: Request) -> list[dict]:
                     and parse_ref(prev["leaves"][-1]["ref"])[1] + 1 == parse_ref(ref)[1]
                     and (k >= len(tree) or tree[k].get("id") in at)):
                 prev["leaves"].append(leaf)
-                prev["status"] = _collated([x["ref"] for x in prev["leaves"]])
+                prev["status"] = _transcribed([x["ref"] for x in prev["leaves"]])
                 continue
             rows.append({"kind": "page", "leaves": [leaf], "nodes": here,
                          "url": leaf["url"], "status": ""})
@@ -423,9 +423,9 @@ def _outline(request: Request) -> list[dict]:
 def index(request: Request):
     root = _root(request)
     refs = _listing(request)
-    signed = stores.collated(root)
+    generated = stores.readable(root)
     # Pages, not `refs`, which is the listing: a chapter is one entry there.
-    here = f"{len(signed)} page{'' if len(signed) == 1 else 's'}"
+    here = f"{len(generated)} page{'' if len(generated) == 1 else 's'}"
     work = stores.work(root)
     by = ", ".join(x for x in (work["author"], work["date"]) if x)
     desc = (f"{work['title']}{f' ({by})' if by else ''}"
@@ -1822,7 +1822,8 @@ def _place_attributions(html: str) -> str:
     on the leaf it is printed on, which is all one leaf can do. Where the
     translation runs on to the next leaf, the run is the first place that holds
     its end, so here it moves on: to just before the next heading — the
-    commentary's, or the next text's milestone — or to the run's end. Nothing
+    commentary's, the next text's milestone, or the preview of the next text the
+    run's last leaf shares — or to the run's end. Nothing
     else moves, and a body holding no attribution is returned untouched.
     """
     if 'class="attribution"' not in html:
@@ -1832,8 +1833,11 @@ def _place_attributions(html: str) -> str:
     out, pending = [], []
 
     def heading(el) -> bool:
+        # The next text's preview too (`other-chapter after`): its milestone is
+        # inside it, and an attribution carried past it read as that text's.
         cls = (el.get("class") or "").split()
-        return "notes-head" in cls or "milestone" in cls
+        return ("notes-head" in cls or "milestone" in cls
+                or {"other-chapter", "after"} <= set(cls))
 
     for el in parts:
         cls = (el.get("class") or "").split()

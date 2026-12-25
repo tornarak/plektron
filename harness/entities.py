@@ -1855,7 +1855,7 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
     """Where these entities appear across `refs`: `{id: {linked, unlinked}}`.
 
     **The corpus is the caller's and not this function's opinion.** `entity
-    occurrences` passes `tei_html.collated`, every page in `tei/`; the reading
+    occurrences` passes `tei_html.readable`, every page in `tei/`; the reading
     view passes the page list it is actually serving. Neither inherits the
     other's scope, and a mentions list that named pages the view would 404 was
     the trap this shape exists to avoid.

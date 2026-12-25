@@ -375,8 +375,7 @@ def _warm(root: Path) -> None:
                stores.heads, stores.folio_index, stores.folio_by_ref,
                stores.heading_urls, stores.midline, stores.native,
                stores.occurrences, stores.atlas, stores.mapshots,
-               stores.readable,
-               stores.collated, stores.exempt, stores.leaf_kinds):
+               stores.readable, stores.exempt, stores.leaf_kinds):
         try:
             fn(root)
         except Exception:      # noqa: BLE001 — see the docstring; not swallowed

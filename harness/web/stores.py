@@ -71,7 +71,7 @@ def _tei_files(root: Path) -> list[Path]:
 
 @listing
 def _readable_files(root: Path) -> list[Path]:
-    """`tei/`'s pages: `readable` and `collated` are one set."""
+    """`tei/`'s pages: `readable`'s set."""
     return _tei_files(root)
 
 
@@ -246,21 +246,12 @@ def check(root: Path) -> dict:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _collated(root: str, _key: bytes) -> list[str]:
-    return tei_html.collated(Path(root))
-
-
-def collated(root: Path) -> list[str]:
-    return _collated(str(root), stamp(_tei_files(root)))
-
-
-@lru_cache(maxsize=MAXSIZE)
 def _readable(root: str, _key: bytes) -> list[str]:
     return tei_html.readable(Path(root))
 
 
 def readable(root: Path) -> list[str]:
-    """`collated`'s set (`tei_html.readable`): one store, so one page list."""
+    """every page in `tei/` (`tei_html.readable`)."""
     return _readable(str(root), stamp(_readable_files(root)))
 
 
@@ -372,7 +363,7 @@ def folio_index(root: Path) -> dict:
 @lru_cache(maxsize=MAXSIZE)
 def _served_folios(root: str, _key: bytes) -> dict:
     r = Path(root)
-    shown = set(collated(r)) | set(exempt(r))
+    shown = set(readable(r)) | set(exempt(r))
     among = runs(r)
 
     def served(ref: str) -> bool:
@@ -601,7 +592,7 @@ def text_leaves(root: Path) -> list[str]:
     `in_reading_order` is the wrong list for any of those, since it keeps only the
     first leaf of a run and so skips the inside of every chapter.
     """
-    return collated(root)
+    return readable(root)
 
 
 def in_reading_order(root: Path) -> list[str]:
@@ -828,7 +819,7 @@ def _attestations(root: str, _key: bytes) -> dict:
     from ..validate import XML_LANG
 
     out: dict[str, list[tuple[str, str]]] = {}
-    for ref in tei_html.collated(Path(root)):
+    for ref in tei_html.readable(Path(root)):
         try:
             doc = etree.parse(str(tei_html.page_path(ref, Path(root)))).getroot()
         except (OSError, etree.XMLSyntaxError):

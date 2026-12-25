@@ -417,16 +417,6 @@ def _refs_in(d: Path, root: Path) -> list[str]:
     return [ref_of(p.stem, root) for p in page_files(d, ".xml", root)]
 
 
-def collated(root: Path = Path(".")) -> list[str]:
-    """Every page of the edition, in scan order: what is in `tei/`.
-
-    The name outlived its meaning — nothing is collated (`docs/decisions.md`,
-    "The TEI is a join, and collation is not a pass"), and every page in `tei/` is
-    the generator's join of the stores. It and `readable` are the same set.
-    """
-    return _sorted_refs(_refs_in(root / "tei", root))
-
-
 def page_source(ref: str, root: Path = Path(".")) -> tuple[Path | None, str]:
     """Which file renders this page, and what it is: `(path, "edition")`, or
     `(None, "absent")` where no page has been generated.
@@ -441,9 +431,8 @@ def page_source(ref: str, root: Path = Path(".")) -> tuple[Path | None, str]:
 
 
 def readable(root: Path = Path(".")) -> list[str]:
-    """Every page that can be rendered, in scan order — `collated`'s set, kept as a
-    name of its own because callers ask the two questions separately."""
-    return collated(root)
+    """Every page of the edition, in scan order: what is in `tei/`."""
+    return _sorted_refs(_refs_in(root / "tei", root))
 
 
 def exempt(root: Path = Path(".")) -> list[str]:

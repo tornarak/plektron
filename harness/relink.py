@@ -240,9 +240,9 @@ def refresh_pages(root, store: dict, ids, write: bool = True) -> list[str]:
     """
     from .entities import occurrences
     from .generate import Unready, generate
-    from .tei_html import collated
+    from .tei_html import readable
 
-    got = occurrences(ids, collated(root), store, root)
+    got = occurrences(ids, readable(root), store, root)
     stale = sorted({r["ref"] for i in ids for r in got[i]["unlinked"]})
     if write:
         for ref in stale:

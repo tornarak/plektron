@@ -18,7 +18,7 @@ from ..context import build_context
 from ..emit import emit_lines
 from ..entities import load as load_entities
 from ..generate import Unready, generate
-from ..ids import fix_page as fix_ids
+from ..ids import check_page as check_ids
 from ..layout import stem_for
 from ..parallel import ptrack
 from ..render import mode, progress, report, rule
@@ -171,12 +171,10 @@ def register(cli):
                help="check one page's structural ids against the scheme "
                "{kind}-{PP-NNN}-{ordinal}, where the ordinal is the element's "
                "position among same-kind elements in document order — so every id "
-               "is recomputable from the tree alone. --commit renumbers, repairing "
-               "any inbound @prev/@next from a neighbour in the same write")
+               "is recomputable from the tree alone. Each move is listed with the "
+               "neighbours' @prev/@next that name the old id. Writes nothing: the "
+               "generator mints these ids, so a move is a generator defect")
     refs_arg(p, all_="every page in tei/")
-    opt(p, "--commit", is_flag=True,
-        help="write the canonical ids (and neighbours' pointers); "
-             "without it, report what would change")
 
     p = action(g, "gaps", run_gaps, section="Seam state",
                help="the gaps between text pages that neither the two witnesses "
@@ -284,7 +282,7 @@ def _render_gate(a, rep, name: str | None = None) -> int:
     return 0 if rep.ok else 1
 
 
-def _collated(root: Path) -> list[str]:
+def _in_tei(root: Path) -> list[str]:
     """Every ref with a page in `tei/`. `corpus-header.xml` drops out of its
     own accord — its stem is not a ref, and `_refs_under` skips what will not
     parse. A store rather than a farm, so an empty `tei/` answers empty."""
@@ -339,9 +337,9 @@ def run_blocks(a) -> int:
 def run_compounds(a) -> int:
     """Measurement: always exit 0. The worklist a compound row is written from."""
     from ..rulings import compound_candidates
-    from ..tei_html import collated
+    from ..tei_html import readable
 
-    refs = page_refs(a) or collated(a.root)
+    refs = page_refs(a) or readable(a.root)
     with progress("reading compounds") as tick:
         rows = compound_candidates(a.root, refs, tick)
     out(a, rows)
@@ -472,7 +470,7 @@ def run_validate(a) -> int:
     # report and prose does not tabulate. N reports, `# REF` separated — the shape
     # `ocr review` used to have and gave up once its payload turned out to be
     # records after all. Exit is the worst across refs.
-    refs = page_refs(a) or _collated(a.root)
+    refs = page_refs(a) or _in_tei(a.root)
     # **The lexicon index, built once for the run rather than once a page.**
     # `lookup.index` walks every keyed page and costs 1.57s; `build_context` is
     # the only consumer of the `key` column it feeds, and used to rebuild it per
@@ -535,30 +533,12 @@ def run_state(a) -> int:
     return 0
 
 
-def _write_all(a, fn) -> int:
-    """`ids`: the same up-front rule as `restore`.
-
-    With more than one ref and `--commit`, every page is previewed first —
-    reporting what it would change without writing — so a page that cannot be
-    repaired does not arrive with earlier pages already rewritten.
-    """
-    refs = page_refs(a) or _collated(a.root)
-    # **Two bars for the two passes**, on `corpus normalize`'s precedent: the
-    # preview is a whole second sweep of the same length, and one bar spanning
-    # both would run to 100% and start again, which reads as a stall or a
-    # restart rather than as the up-front check it is.
-    if a.commit and len(refs) > 1:
-        with progress("previewing") as tick:
-            for r in ptrack(refs, tick):
-                fn(r, a.root, commit=False)
-    with progress("writing" if a.commit else "checking") as tick:
-        rows = [(r, fn(r, a.root, commit=a.commit)) for r in ptrack(refs, tick)]
+def run_ids(a) -> int:
+    refs = page_refs(a) or _in_tei(a.root)
+    with progress("checking") as tick:
+        rows = [(r, check_ids(r, a.root)) for r in ptrack(refs, tick)]
     out_per_ref(a, rows)
     return 0
-
-
-def run_ids(a) -> int:
-    return _write_all(a, fix_ids)
 
 
 def run_seam(a) -> int:

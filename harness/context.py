@@ -36,23 +36,6 @@ from .refs import (
 )
 from .state import entry_state, foreign_terms_nearby, load_toc, toc_window
 
-ALTO_STRING = ".//{*}TextLine"
-
-
-
-def _lines_from_alto(path: Path) -> list[str]:
-    """ALTO -> plaintext lines, in **reading order**, empties dropped.
-
-    A projection of `lines.page_lines`, not a second walk of the tree, so it
-    cannot disagree with it about order. Empty lines are dropped, so position *i*
-    here is **not** the *i*-th `TextLine`; a detector flag names the ALTO line
-    `index`, never a position in this list.
-    """
-    from .lines import page_lines
-    return [rec["text"] for rec in page_lines(path) if rec["text"].strip()]
-
-
-
 
 def _running_title(recs: list[dict], ref: str, root: Path) -> dict | None:
     """The page's own statement of what page it is.

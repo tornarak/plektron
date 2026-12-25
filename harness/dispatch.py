@@ -482,23 +482,6 @@ class Track:
     # which is a gratuitous break of a documented surface.
     done: str
     missing: str
-    # **Three optional hooks, and no track sets any of them.** They are for a pass
-    # that deals out a *file* rather than a raster, which has to exist and has to
-    # be put where the agent may write it.
-    #
-    #   on_queue   per ref, before the survey: build what the batch needs.
-    #   on_claim   after the page block is rendered: put the working copy in place.
-    #              Here rather than in the agent, whose Bash surface is an
-    #              allowlist: a copy it performed itself would be a copy it could
-    #              perform in the wrong direction.
-    #   untouched  reconcile's fourth state. Once `claim` writes the deliverable,
-    #              its mere existence stops meaning the agent came back — an agent
-    #              that died would leave an unedited copy that reads as finished,
-    #              which is precisely the silence `reconcile` exists to break.
-    on_queue: Callable[[str, Path], None] | None = None
-    on_claim: Callable[[str, Path], dict] | None = None
-    untouched: Callable[[str, Path], bool] | None = None
-    unedited: str = "CLAIMED, unedited"
 
 
 def _proposal(ref: str, root: Path) -> Path:
@@ -508,8 +491,8 @@ def _proposal(ref: str, root: Path) -> Path:
 
 READING = Track("reading", DOC, AGENT, QUEUE, CLAIMS, build, _proposal,
                 done="keyed", missing="CLAIMED, no proposal")
-# No hooks: `claim` writes nothing, so the verdict's presence means the agent came
-# back. Whether what it came back with is sound is `zones verdict`'s question.
+# `claim` writes nothing, so the verdict's presence means the agent came back.
+# Whether what it came back with is sound is `zones verdict`'s question.
 ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
                zoning_build, _verdict, done="reviewed", missing="CLAIMED, no verdict")
 MATERIALS_READING = Track("materials-reading", MATERIALS_DOC, MATERIALS_AGENT, QUEUE,
@@ -561,8 +544,6 @@ def queue_refs(refs: list[str], root: Path = Path("."),
         seen.add(r)
         ordered.append(r)
     for r in ordered:
-        if track.on_queue:
-            track.on_queue(r, root)
         track.build(r, root, note)
     q, c = queue_path(root, track), claims_dir(root, track)
     q.parent.mkdir(parents=True, exist_ok=True)
@@ -660,7 +641,7 @@ def claim(root: Path = Path("."), track: Track = READING) -> dict | None:
     try:
         block = track.build(ref, root, note or None)
         block["page_block"] = _project_line(root) + block["page_block"]
-        return {**block, **(track.on_claim(ref, root) if track.on_claim else {})}
+        return block
     except BaseException:
         (claims_dir(root, track) / ref).unlink(missing_ok=True)
         raise
@@ -684,13 +665,7 @@ def reconcile(refs: list[str], root: Path = Path("."),
         r = norm_ref(ref)
         marker = c / r
         when = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
-        if track.untouched and track.untouched(r, root):
-            # Checked *before* `done`, because the deliverable exists in this state
-            # too — `claim` put it there. A deliverable that exists and holds
-            # nothing but what `claim` wrote is the failure this ordering catches,
-            # and the one a presence check alone would report as success.
-            state = track.unedited
-        elif track.deliverable(r, root).exists():
+        if track.deliverable(r, root).exists():
             state = track.done
         elif marker.exists():
             state = track.missing

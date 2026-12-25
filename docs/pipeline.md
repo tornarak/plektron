@@ -289,8 +289,9 @@ text added, is `docs/multitext.md`'s.
    ALTO: the text a patch is checked against is the generator's.
 5. **TEI** - `tei/chukchi-PP-NNN.xml`. The edition's page: `tei generate`'s join of
    `gt/` and every ruling store, rebuilt on every run, derived and gitignored, and
-   edited by nobody. It records its producer in `<appInfo>` — version and a digest
-   of its inputs. `harness tei ledger` folds the pages into the per-ref seam ledger;
+   edited by nobody. It records its producer in `<appInfo>`, with the generator's
+   version; the page is its own freshness witness, rebuilt and compared byte for
+   byte on every run. `harness tei ledger` folds the pages into the per-ref seam ledger;
    the seam (`@part`) is the generator's, from the two witnesses where they agree
    and `rulings/seams.md` where they do not.
 6. ???

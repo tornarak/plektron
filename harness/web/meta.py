@@ -109,7 +109,7 @@ def _part(ref: str) -> str:
 
 
 def head(root: Path, work: dict, path: str, base: str, *, title: str,
-         description: str = "", draft: bool = False, kind: str = "website",
+         description: str = "", kind: str = "website",
          cite: dict | None = None, entity: dict | None = None,
          links: dict[str, str] | None = None, noindex: bool = False,
          image: dict | None = None) -> dict:
@@ -135,8 +135,6 @@ def head(root: Path, work: dict, path: str, base: str, *, title: str,
         pic = image["src"] if image["src"].startswith(("http://", "https://")) else (
             f"{origin}{layout.site_base(root) if origin else base}{image['src']}")
     desc = clip(description) if description else ""
-    if draft and desc:
-        desc = clip("Uncollated transcription — " + desc)
 
     og = [("og:type", kind), ("og:title", title), ("og:site_name", SITE_NAME),
           ("og:locale", layout.lang(root).replace("-", "_"))]

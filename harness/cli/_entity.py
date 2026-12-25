@@ -1049,14 +1049,14 @@ def run_ratify(a) -> int:
 
 
 def run_occurrences(a) -> int:
-    from ..tei_html import collated
+    from ..tei_html import readable
 
     store = _store(a)
     ids = _resolve(a, store)
     # **`tei/`, every page**, the same list the reading view passes.
     # `entities.occurrences` takes its corpus from its caller.
     with progress("scanning pages") as tick:
-        got = occurrences(ids, collated(a.root), store, a.root, tick=tick)
+        got = occurrences(ids, readable(a.root), store, a.root, tick=tick)
 
     out(a, [{"id": i, "linked": len(got[i]["linked"]),
              "unlinked": len(got[i]["unlinked"]),

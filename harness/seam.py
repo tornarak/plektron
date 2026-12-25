@@ -26,7 +26,6 @@ from pathlib import Path
 
 from lxml import etree
 
-from .atomic import write_atomic
 from .layout import stem_for
 from .ns import TEI_NS
 from .refs import parse_ref
@@ -115,21 +114,6 @@ def next_ref(ref: str) -> str:
     """
     part, idx = parse_ref(ref)
     return f"{part}-{idx + 1:03d}"
-
-
-def _load(path: Path):
-    return etree.parse(str(path))
-
-
-def _save(tree, path: Path) -> None:
-    """Through a temp and a rename, like every other page-scale writer here.
-
-    `tei/` is derived and gitignored, so git is not the backstop for an
-    interrupted write that it is for `gt/`. `ids.fix_page` is the caller.
-    """
-    text = etree.tostring(tree, encoding="unicode", xml_declaration=False)
-    head = '<?xml version="1.0" encoding="UTF-8"?>\n'
-    write_atomic(path, head + text.rstrip("\n") + "\n")
 
 
 # Soft cap on the serialized tail. Elision drops whole leading children, so the

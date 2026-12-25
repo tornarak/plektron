@@ -195,40 +195,36 @@ def test_a_pointer_matching_no_id_in_a_collated_neighbour_errors(tmp_path):
                for e in gate(tmp_path, "1-101").errors)
 
 
-# ------------------------------------------------------------------- --fix
+# ------------------------------------------------------------------- check
 
-def test_fix_moves_pointer_and_target_together(tmp_path):
+def test_check_names_the_move(tmp_path):
     page(tmp_path, "1-100",
          '<pb n="1"/><list><item><term>a</term></item>'
          '<item><term xml:id="term-1-100-9">b</term>'
          '<gloss target="#term-1-100-9">g</gloss></item></list>')
-    ids.fix_page("1-100", tmp_path, commit=True)
-    root = tree(tmp_path, "1-100")
-    assert ids.ids_in(root).keys() == {"term-1-100-2"}
-    assert root.find(f".//{{{TEI_NS}}}gloss").get("target") == "#term-1-100-2"
+    out = ids.check_page("1-100", tmp_path)
+    assert out["moves"] == [{"from": "term-1-100-9", "to": "term-1-100-2"}]
 
 
-def test_fix_repairs_an_inbound_pointer_from_a_neighbour(tmp_path):
-    """Renumbering is a within-file operation, but the referrer may not be in the
-    file. Leaving it behind is a dangling pointer with no error signal."""
+def test_check_names_an_inbound_pointer_from_a_neighbour(tmp_path):
+    """The referrer may not be in the file; a move that left it behind would be a
+    dangling pointer with no error signal, so the report counts it."""
     page(tmp_path, "1-100",
          '<pb n="1"/><p>x</p><list xml:id="list-1-100-9" next="#list-1-101-1">'
          '<item>a</item></list>')
     page(tmp_path, "1-101",
          '<pb n="2"/><list xml:id="list-1-101-1" prev="#list-1-100-9">'
          '<item>b</item></list>')
-    out = ids.fix_page("1-100", tmp_path, commit=True)
+    out = ids.check_page("1-100", tmp_path)
     assert out["neighbours"] == [{"ref": "1-101", "pointers": 1}]
-    assert tree(tmp_path, "1-101").find(
-        f".//{{{TEI_NS}}}list").get("prev") == "#list-1-100-1"
 
 
-def test_fix_is_a_preview_without_commit(tmp_path):
+def test_check_writes_nothing(tmp_path):
     page(tmp_path, "1-100",
          '<pb n="1"/><list><item><term>a</term></item>'
          '<item><term xml:id="term-1-100-9">b</term>'
          '<gloss target="#term-1-100-9">g</gloss></item></list>')
-    ids.fix_page("1-100", tmp_path)
+    ids.check_page("1-100", tmp_path)
     assert "term-1-100-9" in ids.ids_in(tree(tmp_path, "1-100"))
 
 

@@ -1,11 +1,10 @@
 """Line identity and line crops — the addressable unit for span-level review.
 
-Nothing else in the repo keys anything at line granularity, and the existing
-reader cannot be pressed into it. `context._lines_from_alto` **drops empty lines
-and discards `@ID`**, so position *i* in it is not the *i*-th `TextLine` in the
-ALTO. A `detector_flags` record carries `index`, taken from `page_lines` — so a
-flag joins `ocr_lines`, resolves with `ocr zoom --only`, and is citable in
-`@facs`.
+Nothing else in the repo keys anything at line granularity. A list of a page's
+non-empty texts drops empty lines and `@ID`, so position *i* in it is not the
+*i*-th `TextLine` in the ALTO. A `detector_flags` record carries `index`, taken
+from `page_lines` — so a flag joins `ocr_lines`, resolves with `ocr zoom
+--only`, and is citable in `@facs`.
 
 **Order is presentation; `index` is identity.** `page_lines` returns lines in
 reading order — banded rows, left to right — while `index` stays the position

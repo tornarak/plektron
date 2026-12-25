@@ -162,15 +162,15 @@ def test_lexicon_is_keyed_on_every_note(tmp_path, monkeypatch):
 # ------------------------------------------------------------------ page lists
 
 
-def test_collated_is_keyed_on_the_tei_store(tmp_path, monkeypatch):
+def test_readable_is_keyed_on_the_tei_store(tmp_path, monkeypatch):
     files = lambda: sorted((tmp_path / "tei").glob("chukchi-*.xml"))  # noqa: E731
-    monkeypatch.setattr("harness.tei_html.collated", Probe(files, lambda d: [d]))
+    monkeypatch.setattr("harness.tei_html.readable", Probe(files, lambda d: [d]))
     tei(tmp_path, "1-021", "<p>one</p>")
 
-    pins(lambda: stores.collated(tmp_path),
-         ("an edit to a collated page",
+    pins(lambda: stores.readable(tmp_path),
+         ("an edit to a page",
           lambda: tei(tmp_path, "1-021", "<p>two</p>")),
-         ("a newly collated page",
+         ("a newly generated page",
           lambda: tei(tmp_path, "1-022", "<p>three</p>")))
 
 

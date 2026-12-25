@@ -278,7 +278,7 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
     for root in published:
         ws = layout.workspace_root(root)
         assert ws is not None             # `build_site` refused any other
-        collated = tei_html.collated(root)
+        pages = tei_html.readable(root)
         image = None
         if declared := layout.image(root):
             image = {"src": cover_url(root, layout.site_base(root), COVER_WIDTHS[0]),
@@ -287,7 +287,7 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
             "image": image,
             "url": layout.site_base(root) + "/",
             "work": stores.work(root),
-            "pages": len(collated),
+            "pages": len(pages),
         })
     text = prose.read_text(encoding="utf-8")
     # The site's address, where every published text's header agrees on one.

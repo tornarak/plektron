@@ -418,14 +418,12 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 ```
 
 ### tei ids [REF ...]
-**Does** checks structural ids against `{kind}-{PP-NNN}-{ordinal}`.
+**Does** checks structural ids against `{kind}-{PP-NNN}-{ordinal}`, listing each move with the neighbours' `@prev`/`@next` that name the old id.
 **Reads** `tei/` (the page and its neighbours).
-**Writes** `tei/` — the page and any neighbour whose `@prev`/`@next` needs repair, under `--commit`.
+**Writes** — the generator mints these ids, and a page is rebuilt on every run, so a move is a generator defect to fix there.
 **Exit** always 0.
-**Note** with more than one ref and `--commit`, every page is previewed before any is written — the same up-front rule `ocr restore` keeps.
 ```
 --all     every page in tei/
---commit  write the canonical ids and neighbours' pointers [off — reports what would change]
 --root --json --toon --pager
 ```
 

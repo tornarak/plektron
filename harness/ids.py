@@ -151,7 +151,7 @@ def renumber(root_el, ref: str) -> dict:
     be, plus every in-file pointer at one. Cross-file pointers into this page are
     *not* handled here — they live in another file, and silently leaving one
     dangling is the failure this whole scheme is checked against, so the caller
-    (`fix_page`) resolves them explicitly.
+    (`check_page`) reports them.
     """
     canonical = canonical_map(root_el, ref)
     moves = {}
@@ -416,47 +416,33 @@ def glossary(root: Path = Path("."), tick: Callable | None = None) -> dict:
             "unlinked_terms": unlinked}
 
 
-def fix_page(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
-    """Renumber one page, repairing inbound pointers from its neighbours.
+def check_page(ref: str, root: Path = Path(".")) -> dict:
+    """The ids on one page that are not canonical, and the pointers into them.
 
-    A `list-1-100-1` may be the target of `1-101`'s `@prev`. Renumbering within one
-    file would leave that pointer naming an id that no longer exists — a dangling
-    reference with no error signal, which is precisely what this project is
-    organised against. So both neighbours are read, and either repaired in the same
-    write or named in `blocked` if this is a preview.
+    A `list-1-100-1` may be the target of `1-101`'s `@prev`, so a move is
+    reported with every neighbour pointer that names the old id. Nothing is
+    written: the generator mints canonical ids (`generate._mint_ids` and its
+    emitters), and a page in `tei/` is rebuilt on every run, so a move here is a
+    generator defect to fix there.
     """
-    from .seam import _save, next_ref, prev_ref, tei_path
+    from .seam import next_ref, prev_ref, tei_path
 
     ref = norm_ref(ref)
     path = tei_path(ref, root)
     if not path.exists():
         raise ValueError(f"no TEI for {ref} at {path}")
-    tree = etree.parse(str(path))
-    moves = renumber(tree.getroot(), ref)
+    moves = renumber(etree.parse(str(path)).getroot(), ref)
     out = {"ref": ref, "moves": [{"from": k, "to": v} for k, v in moves.items()],
-           "neighbours": [], "committed": commit}
+           "neighbours": []}
     if not moves:
         return out
-
     for nref in (prev_ref(ref), next_ref(ref)):
-        if not nref:
+        npath = tei_path(nref, root) if nref else None
+        if not npath or not npath.exists():
             continue
-        npath = tei_path(nref, root)
-        if not npath.exists():
-            continue
-        ntree = etree.parse(str(npath))
-        touched = 0
-        for p in pointers_in(ntree.getroot(), CROSS_FILE_POINTERS):
-            if p["id"] in moves:
-                el, attr = p["el"], p["attr"]
-                el.set(attr, " ".join(
-                    f"#{moves.get(t.lstrip('#'), t.lstrip('#'))}"
-                    for t in el.get(attr).split()))
-                touched += 1
+        touched = sum(1 for p in pointers_in(etree.parse(str(npath)).getroot(),
+                                              CROSS_FILE_POINTERS)
+                      if p["id"] in moves)
         if touched:
             out["neighbours"].append({"ref": nref, "pointers": touched})
-            if commit:
-                _save(ntree, npath)
-    if commit:
-        _save(tree, path)
     return out
