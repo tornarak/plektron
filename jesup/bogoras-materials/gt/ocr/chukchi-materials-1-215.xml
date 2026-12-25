@@ -177,13 +177,13 @@
             <Shape>
               <Polygon POINTS="625 3903 3612 3903 3612 4001 625 4001"/>
             </Shape>
-            <String CONTENT="мужчину и положилъ сверху." HPOS="625" VPOS="3903" WIDTH="2987" HEIGHT="98"/>
+            <String CONTENT="мужчину и положилъ сверху. . . . . . . . . . . . . . . . . . . . . . . ." HPOS="625" VPOS="3903" WIDTH="2987" HEIGHT="98"/>
           </TextLine>
-          <TextLine ID="mz_1-215_l28" HPOS="621" VPOS="4048" WIDTH="1151" HEIGHT="87" BASELINE="621 4135 1772 4135">
+          <TextLine ID="mz_1-215_l28" HPOS="621" VPOS="4048" WIDTH="2997" HEIGHT="87" BASELINE="621 4135 3618 4135">
             <Shape>
-              <Polygon POINTS="621 4048 1772 4048 1772 4135 621 4135"/>
+              <Polygon POINTS="621 4048 3618 4048 3618 4135 621 4135"/>
             </Shape>
-            <String CONTENT="" HPOS="621" VPOS="4048" WIDTH="1151" HEIGHT="87"/>
+            <String CONTENT=". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." HPOS="621" VPOS="4048" WIDTH="2997" HEIGHT="87"/>
           </TextLine>
           <TextLine ID="mz_1-215_l29" HPOS="618" VPOS="4142" WIDTH="2988" HEIGHT="92" BASELINE="618 4234 3606 4234">
             <Shape>
