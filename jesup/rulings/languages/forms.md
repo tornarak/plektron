@@ -1157,7 +1157,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ayaaˊkᴇlên | ckt | proposed |  |  | in the phrase yep ayaaˊkᴇlên (“not yet put in use”), a paraphrase for “chastity” | "yep ayaaˊkᴇlên (“not yet / put in use”)"; unmarked paraphrase for Chukchee "chastity" |
 | ɪnaˊn-tam-vaˊɪrg̣ɪn | ckt | proposed |  | Best thing (in the world) | said by the Chukchee of sexual life | "characteristic of the Chukchee, both male and female"; "Best thing (in the / world)” (ɪnaˊn-tam-vaˊɪrg̣ɪn)" |
 | Aˊñqalo | ckt | proposed |  |  | a man’s name in a Chukchee tale, which tells of the beauty of his wife | "In a tale about Aˊñqalo’s wife"; Chukchee tale name, unmarked |
-| Añqalo | ckt | proposed | Aˊñqalo |  |  | "young woman, Añqalo’s wife’s daughter"; Chukchee tale name, unmarked |
+| Añqalo | ckt | ratified | Aˊñqalo |  |  | "young woman, Añqalo’s wife’s daughter"; Chukchee tale name, unmarked; a spelling of Aˊñqalo, two lines on, the stress mark dropped (the editor, 2026-12-25) |
 | viˊn˙vᴇ | ckt | proposed |  | clandestinely |  | "derived from the adverb / viˊn˙vᴇ (“clandestinely”)" |
 | Ataˊto | ckt | proposed |  |  | a man’s name: a Chukchee with a camp on the Dry Anui River; also a Chukchee acquaintance of the missionary Argentov | "in the camp of a Chukchee named Ataˊto" |
 | Attowaˊk | ckt | proposed |  |  | a man’s name: the eldest son of Ataˊto | "Attowaˊk, the eldest son of Ataˊto", a Chukchee |
