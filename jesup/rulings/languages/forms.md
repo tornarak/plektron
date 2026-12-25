@@ -2663,6 +2663,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Wуу́п | ckt | proposed |  |  | the sound a little bird makes with its beak as it swallows a man, in a tale | onomatopoeia in a Chukchi tale: "птичка сдѣлала носомъ: «Wуу́п!»" |
 | Пэрру́пэр | ckt | proposed |  | птичка | "little bird"; the shaman's kele that carries off his rival | a bird of the Chukchi tale: "сидитъ птичка Пэрру́пэр" |
 | Kjelmann | none | proposed |  |  | "according to Kjelmann": the authority cited for the bird name Uria Brünnichi | a European author's name with a Russian ending, in a reference: "Uria Brünnichi (по Kjelmann’у)" |
+| Kjellmann | none | proposed |  |  | the authority cited for a plant name (Oxyria digyna, 1-355) and in a note on 1-350 | a European author's name with a Russian ending, in a reference: "по опредѣленію Kjellmann’а — Oxyria digyna" (1-355) |
 | Рӓ́нут | ckt | proposed |  | что именно? | "what exactly?" | footnote giving the native words of the Chukchi tale: "1) Рӓ́нут, ӄо́, рӓ́нут?" |
 | ӄо́ | ckt | proposed |  | не знаю! | "I don't know!" | footnote to the tale's "что именно? не знаю!": "Рӓ́нут, ӄо́, рӓ́нут?" |
 | рӓ́нут | ckt | proposed |  |  |  | footnote giving the native words: "Рӓ́нут, ӄо́, рӓ́нут?" |
@@ -3061,6 +3062,11 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Чі́кіl | ckt | proposed |  | деревянная палица, употребляемая при дрессированій пряговыхъ оленей для натягиванія правой возжи | "a wooden club used in breaking in draught reindeer, for drawing the right rein tight" | "деревянная палица, употребляемая при дрессированій пряговыхъ / оленей" |
 | Омва́ан | ckt | proposed |  |  | a river in a tale | "По сію сторону рѣки Омва́ан жили двѣ семьи" |
 | о́ставка | ru | proposed |  |  |  | "о́ставка, собраніе оставленныхъ на полѣ вещей"; the Russian word glossing Ма́ђны |
+| скре́бокъ | ru | proposed |  |  |  | Russian word in the narrative, set with its stress: "также особый скре́бокъ, которымъ охотникъ за тюленями" (1-172) |
+| облѣзло-хво́стаго | ru | proposed |  |  |  | Russian, a quoted insult set with its stress: "«Ты облѣзло-хво́стаго (волка) сынъ!»" (1-187) |
+| Ке́куръ | ru | proposed |  | каменный столбъ причудливой формы | the Kolyma Russians' word for a tall pillar-like rock (as кеку́рья) | "4) Ке́куръ, по чукотски перка́пер, — каменный столбъ причудливой формы." (1-328) |
+| о́ставкѣ | ru | proposed |  |  |  | Russian word in the narrative, as о́ставка: "на большой о́ставкѣ²) въ мѣшкѣ" (1-383) |
+| что̀ | ru | proposed |  |  |  | Russian, the pronoun set with a grave for its stress: "Думаетъ, что̀ буду дѣлать." (1-422) |
 | рі́lӄӓріl | ckt | proposed |  | моняло (мѣстн. русск. нар.), содержимое оленьяго желудка | "monyalo" (local Russian), the contents of a reindeer's stomach | "моняло (мѣстн. русск. нар.), содержимое оленьяго желудка"; the native word is the one glossed by the local Russian |
 | А́јваłан | ckt | proposed |  | Живущихъ къ востоку | "those living to the east" | "содержимое оленьяго желудка. / 2) А́јваłан."; footnote to the Chukchi tale |
 | ӄаре́м | ckt | proposed |  |  | the answer a man barring an ice-hole in a tale gives when told to get away | "Подошелъ къ проруби: «Ступай прочь!» — «Ӄаре́м, ӄаре́м!»"; cry in the Chukchi tale |
