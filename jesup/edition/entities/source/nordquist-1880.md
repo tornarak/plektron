@@ -22,7 +22,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Нордквистъ | ru | yes | |
+| Нордквистъ | ru | no | the surname, which his Tschuktschisk ordlista also claims |
+| Замѣтки о численности и нынѣшнемъ положеніи чукчей | ru | yes | |
 
 ## gloss
 
