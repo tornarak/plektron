@@ -1,6 +1,6 @@
 # person:kuvar — Kuvaˊr
 
-- status: proposed
+- status: ratified
 - image: file:edition/images/amnh-AN1126381.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1THQ9OB1
 - image-caption: Kuvaˊr. American Museum of Natural History Library, image AN1126381.
@@ -12,7 +12,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
