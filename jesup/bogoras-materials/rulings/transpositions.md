@@ -4,4 +4,4 @@ Keyed by the page and the two lines' ALTO `@ID`s: `first` is the line the print 
 
 | ref | first | second | status | by | note |
 |---|---|---|---|---|---|
-| 1-349 | mz_1-349_l27 | mz_1-349_l28 | ratified | ed | the editor, 2026-12-25: the compositor set these two lines the wrong way round; read on the scan, and only this order closes all three seams (замужъ / вышла, носитъ / двойную кукашку, онъ / пришелъ) |
+| 1-349 | mz_1-349_l27 | mz_1-349_l28 | ratified | ed | the editor, 2026-12-25: the compositor set these two lines the wrong way round; read on the scan, and only this order closes all three seams (замужъ / вышла, носитъ / двойную кукашку, онъ / пришелъ) |

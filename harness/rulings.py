@@ -305,7 +305,7 @@ def set_erratum(root: Path, ref: str, line: str, printed: str, corrected: str,
                           for s in (printed, corrected))
     if "|" in printed + corrected:
         raise Malformed("a `|` cannot stand in a table cell")
-    note = " ".join(note.split()).replace("|", "/")
+    note = unicodedata.normalize("NFD", " ".join(note.split())).replace("|", "/")
     status = "ratified" if by == "ed" else "proposed"
     path = Path(root) / DIR / ERRATA
     before = errata(root)
@@ -397,7 +397,7 @@ def set_transposition(root: Path, ref: str, first: str, second: str, note: str =
     printed transposed, as the editor's (`ed`, ratified). Report-only unless
     `commit`; the table is checked whole before it is written."""
     ref = norm_ref(ref)
-    note = " ".join(note.split()).replace("|", "/")
+    note = unicodedata.normalize("NFD", " ".join(note.split())).replace("|", "/")
     status = "ratified" if by == "ed" else "proposed"
     path = Path(root) / DIR / TRANSPOSITIONS
     before = transpositions(root)
