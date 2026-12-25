@@ -9,7 +9,7 @@ const B = S.base;
 let corr = S.corr.map(c => ({...c})), exempt = S.line_exempt.map(e => ({...e}));
 // What a ruling says, in words: one of three dispositions (`corrections.py`).
 // `untranscribed` is written by `ocr omit`, never here, and is shown as itself.
-const ruled = e => e.untranscribed ? `not transcribed (x ${e.x0}–${e.x1})`
+const says = e => e.untranscribed ? `not transcribed (x ${e.x0}–${e.x1})`
   : e.covered_by === undefined ? 'not type' : 'covered by line ' + e.covered_by;
 let sel = null, dirty = false, blot = false, drag = null;
 // The vpos of a band armed for the covered-by pick, or null. A mode, and the only
@@ -111,7 +111,7 @@ function draw() {
     s += band_(e.y0, e.y1, 'ruling_zone', 'zoning ruled this: ' + e.note);
   exempt.forEach(e => {
     s += (e.untranscribed
-      ? band_(e.y0, e.y1, 'ruling_line', ruled(e) + ': ' + e.note)
+      ? band_(e.y0, e.y1, 'ruling_line', says(e) + ': ' + e.note)
       : e.covered_by === undefined
       ? band_(e.y0, e.y1, 'ruling_line', 'not a line: ' + e.note)
       : band_(e.y0, e.y1, 'ruling_covered',
@@ -188,7 +188,7 @@ function drawRulings() {
   el.innerHTML = exempt.map((e, i) =>
     `<li><span class=y>y ${e.y0}–${e.y1}</span>`
     + `<button data-w="${i}" title="withdraw this ruling">×</button><br>`
-    + `<b>${esc(ruled(e))}</b> — `
+    + `<b>${esc(says(e))}</b> — `
     + esc(e.note)
     // Said out loud, because the alternative is what already happened: a ruling
     // that settles nothing looked identical to one that does, and the page
@@ -411,7 +411,7 @@ const DO = {
     if (!e) { say('no ruling of this layer to withdraw', 'bad'); return; }
     exempt.splice(exempt.indexOf(e), 1);
     dirty = true;
-    say('ruling withdrawn (' + ruled(e) + '): ' + e.note);
+    say('ruling withdrawn (' + says(e) + '): ' + e.note);
     draw();
   },
   list: () => {
