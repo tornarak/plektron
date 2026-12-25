@@ -109,3 +109,4 @@ starts on.
 | willow-bushes | keep |  |
 | wing-bone | keep |  |
 | winter-time | keep | the book hyphenates it 14 to 1 |
+| Čeˊñetɪm | join | 3-028 l16–17 sets «Čeˊñet» / «ɪm» with no hyphen at the break: the word is closed (the editor, 2026-12-25) |
