@@ -1,9 +1,16 @@
 # source:polander-account — Palander's account
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q377125
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

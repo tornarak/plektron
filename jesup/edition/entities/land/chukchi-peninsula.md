@@ -1,6 +1,6 @@
 # land:chukchi-peninsula — Chukchi Peninsula
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: region:chukchi-peninsula
 - frame: 180.7 63.7 190.9 68.6
@@ -8,6 +8,13 @@
 - link: wikidata:Q1002
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

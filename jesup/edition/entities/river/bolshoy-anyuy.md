@@ -1,10 +1,17 @@
 # river:bolshoy-anyuy — Bolshoy Anyuy
 
-- status: ratified chukchi
+- status: ratified
 - within: river:kolyma
 - geo: watershed:bolshoy-anyuy-or-large
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

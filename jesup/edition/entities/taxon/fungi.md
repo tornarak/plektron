@@ -1,10 +1,17 @@
 # taxon:fungi — Fungi
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q764
 - link: wikipedia:Fungus
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

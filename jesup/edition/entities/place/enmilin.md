@@ -1,10 +1,17 @@
 # place:enmilin — ᴇˊnmɪlɪn
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 65.0125 -175.8414
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

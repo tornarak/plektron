@@ -1,10 +1,17 @@
 # place:two-brooks — Two Brooks
 
-- status: ratified chukchi
+- status: ratified
 - within: river:kolyma
 - geo: 68.364978 160.750163
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

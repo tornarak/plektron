@@ -1689,6 +1689,7 @@ Human-authored and tracked, so `--commit` gates the two actions that write.
 --lang CODE  the language the form is a name in, from `harness/langs.py`. Omitted means unstated, which most of the store says and which is a different claim from a wrong code
 --auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]. On a ratified entry `yes` and `once` license a link, so the corpus pass runs
 --note TEXT  the note cell, shown to a reader — what else the form means, or what kind of spelling it is. Attestation is the card's
+--shared  put the row in `## aliases`, which every text reads, rather than this text's `## aliases: STEM` [off]
 --commit  write it; without this the row is reported and not added
 --root --json --toon --pager
 ```
@@ -1699,6 +1700,8 @@ Human-authored and tracked, so `--commit` gates the two actions that write.
 **Note** **an auto form on a ratified entry runs `entity ratify`'s page pass**, for the same reason and by the same code: the rule links what the store held when the generator ran, and adding a licence afterwards left the form linked on no collated page and present in no draft — silently, `tei validate` having nothing to say about a link a page *lacks*. Collated pages are relinked and drafts regenerated, the split being `relink.py`'s.
 **Note** **a row is reached by every case above its own and by none below**, so the case to key is the *lowest* the book sets — `sables` reaches the `Sables` that opens a sentence and the `SABLES` of a run-in heading, and a second row for either is not a second form but the compositor's line break entering the store. A row keyed capitalized claims only the capitalized page, which is what a proper name wants. `lookup.case_variants` holds the ladder, shared with the lexicon handles; a shape it cannot rank (`Brown Bear`) is reached only as itself. Where the exact spelling is another entity's row, the two **collide** rather than one winning — sentence-initial case is the compositor's and settles nothing, so the hit goes to a reader as a candidate and `entity check` reports the pair.
 **Note** **the trigger is `auto_forms`' own answer** and not its three conditions restated. A form is rule-linkable when exactly one entity claims it, that claim is not `auto: no`, and the entity is ratified; asking whether the form came out of `auto_forms` tests all three at once and cannot drift from them. `once` licenses exactly as `yes` does — the two differ in how many of a page's occurrences take the link, which is `entities.rule_links`' business, not this one's. `licensed: false` — a collision, or an entry still proposed — means no page can change and the pass does not run. A form claimed twice is `entity check`'s to gate, and it does.
+
+**Note** **a row goes in this text's table unless `--shared` says otherwise.** An entity is ratified once, for the workspace; what a form means is a fact about a book, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, ratified by its own `- status:` line. A text's table this verb opens starts at `proposed`, whatever the entity's status: ratifying it is that text's act (`entity ratify`, run from it). A form stands in one table of a card, so a form two texts share is one row, in `## aliases` (`docs/edition.md`, "An entity is ratified once; its aliases per text").
 
 ### entity new ID
 **Does** scaffold an entry at `status: proposed`. Nothing mints one ratified — a form a rule may link has to have been read by a human first, and `entity ratify` is that act. Parses the result before writing, so a bad `--within` fails as a message rather than as a file.
@@ -1783,7 +1786,7 @@ Human-authored and tracked, so `--commit` gates the two actions that write.
 **Note** `auto` is `yes` only where nothing else in the store already claims the form — `entity check`'s own rule, applied before the row is written rather than left for it to catch afterwards.
 
 ### entity ratify ID...
-**Does** `proposed` → `ratified`, **and applies the links that ratification licenses to every collated page**. **The human act**, and the only thing that lets a rule link the entry's forms without asking — so it means the entry has been read against the pages it claims, not that it looks plausible.
+**Does** `proposed` → `ratified` for the entry and for this text's alias table (`## aliases: STEM`), whichever was still proposed, **and applies the links that ratification licenses to every collated page**. The entry's status is the workspace's; the table's is this text's, so ratifying from one book licenses no other book's rows. **The human act**, and the only thing that lets a rule link the entry's forms without asking — so it means the entry has been read against the pages it claims, not that it looks plausible.
 **Reads** `edition/entities/`, committed `tei/`. **Writes** the named files and every page that gained a link, under `--commit`. **Exit** 0.
 ```
 --commit

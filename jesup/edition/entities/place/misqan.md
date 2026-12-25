@@ -1,10 +1,17 @@
 # place:misqan — Mɪˊs˙qᴀn
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 65.4777 -178.7466
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,10 +1,17 @@
 # place:chukchee-fair — Chukchee Fair
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 62.427460 169.460155
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

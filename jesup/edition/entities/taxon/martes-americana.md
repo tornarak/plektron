@@ -1,11 +1,18 @@
 # taxon:martes-americana — Martes americana
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mustelidae
 - link: wikidata:Q322145
 - link: wikipedia:American_marten
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,12 +1,19 @@
 # land:st-lawrence-island — St. Lawrence Island
 
-- status: ratified chukchi
+- status: ratified
 - within: water:bering-strait
 - geo: region:st-lawrence-island
 - link: wikipedia:St._Lawrence_Island
 - link: wikidata:Q638407
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

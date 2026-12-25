@@ -1,9 +1,16 @@
 # source:monuments — Monuments, I, II
 
-- status: ratified chukchi
+- status: ratified
 - authority: monuments
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

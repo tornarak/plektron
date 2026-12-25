@@ -1,6 +1,6 @@
 # people:chuvans — Chuvans
 
-- status: ratified chukchi chukchi-materials
+- status: ratified
 - part-of: people:yukaghir
 - link: wikidata:Q1945649
 - link: wikipedia:Chuvans

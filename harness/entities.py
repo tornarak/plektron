@@ -78,7 +78,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import TypedDict
 
-from . import langs, pictures
+from . import langs, pictures, russian
 from .chapters import slugify
 from .geo import index as geo_index
 from .langs import ALIAS_LANGS, is_known
@@ -290,6 +290,9 @@ STATUSES = ("proposed", "ratified")
 #: The section an entity's alias table lives under. Named as a constant because
 #: the parser refuses the *old* spelling by name, and the two must not drift.
 ALIASES = "aliases"
+#: One text's alias table, `## aliases: STEM`: its rows link on that text's pages
+#: only, and only once its own `- status:` line says `ratified`.
+_TEXT_TABLE = re.compile(rf"^{ALIASES}:\s+(\S+)$")
 
 # The entity record's closed key set, in two halves, on `lines.LINE_FIELDS`' and
 # `proposal_check.ISSUE_FIELDS`' arrangement: a tuple naming the keys, and a
@@ -303,7 +306,7 @@ ALIASES = "aliases"
 # neither subscripts `path`. That is luck rather than design, and the split is
 # what turns it into something a checker can state.
 PARSE_FIELDS = (
-    "id", "class", "slug", "canonical", "status", "ratified",
+    "id", "class", "slug", "canonical", "status", "alias_texts",
     "within", "part_of", "geo", "frame", "links",
     "authority", "image", "aliases", "gloss",
 )
@@ -320,7 +323,7 @@ ENTITY_FIELDS = PARSE_FIELDS + LOAD_FIELDS
 #: card's slug on one `load` lends it from a card file's forms (`card_claims`).
 #: `status` is that card's, which such a claim stands at; `""` on the entry's own
 #: rows, which stand at the entry's.
-ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note", "word", "status")
+ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note", "word", "status", "text")
 
 
 class AliasRow(TypedDict):
@@ -395,7 +398,7 @@ KNOWN_FIELDS = frozenset({
 #: rewrote every one, and a copy of this store from before that run should read
 #: as out of date rather than as broken.
 RETIRED_FIELDS = frozenset({"since", "area"})
-_SECTION = re.compile(r"^##\s+(\S+)\s*$", re.M)
+_SECTION = re.compile(r"^##\s+(\S+(?::\s+\S+)?)\s*$", re.M)
 _ROW = re.compile(r"^\|(.*)\|\s*$", re.M)
 #: An alias boundary. `\w` alone is not enough on NFD text: a combining mark is
 #: not a word character to Python, so `\bJesup\b` would happily match the first
@@ -566,33 +569,56 @@ def spell_geo(rec: dict) -> list[str]:
 
 
 def for_text(rec: dict, root: Path) -> dict:
-    """`rec` as this text sees it: ratified only if ratified *for* this text.
+    """`rec` as this text sees it: the workspace's rows and this text's own.
 
-    So a new text starts with no licensed links, and every caller of `auto_forms` gets
-    that without changing: another book's ratification reads here as `proposed`, and
-    the generator asks a human about the form instead of linking it.
+    **The identity is the workspace's; a form's licence is a text's.** `status`
+    passes through untouched, since whether `river:kolyma` is the Kolyma does not
+    depend on which book is open. The alias rows are filtered: `## aliases`
+    (every text) and `## aliases: STEM` for this text, whose rows stand at that
+    table's own status, and never above the entity's. Another text's table is
+    not here at all, so a new text starts with no licensed form but the shared
+    ones, and the generator asks a human about the rest instead of linking them.
     """
-    return {**rec, "status": "ratified" if stem(root) in rec["ratified"] else "proposed"}
+    own = stem(root)
+    table = rec["alias_texts"].get(own, "proposed")
+    here = "ratified" if rec["status"] == "ratified" and table == "ratified" else "proposed"
+    return {**rec, "aliases": [
+        {**t, "status": here} if t["text"] else t
+        for t in rec["aliases"] if t["text"] in ("", own)]}
 
 
 def ratify_text(text: str, root: Path) -> str:
-    """An entry's file with this text added to its ratifications. Unchanged if it
-    had this text already, or holds no status line to change.
+    """An entry's file ratified from this text: the entity's own `- status:` and
+    this text's alias table's. Unchanged if both were ratified already, or the
+    file holds no status line to change.
 
-    **Keyed off the line the parser reads**, `annotations.set_status`'s rule and for
-    its reason: `_FIELD` accepts `- status:proposed`, and fields are read only from
-    the head, so a pattern over the whole file could rewrite a line of the gloss and
-    report a ratification that did not happen.
+    One act, because what a reader at this text affirms is the card as this text
+    shows it: the identity, and the forms this text's pages link by.
+
+    **Keyed off the lines the parser reads**, `annotations.set_status`'s rule and
+    for its reason: `_FIELD` accepts `- status:proposed`, and fields are read only
+    from the head, so a pattern over the whole file could rewrite a line of the
+    gloss and report a ratification that did not happen. The table's status is
+    the first line of its own section, and nowhere else.
     """
-    own = stem(root)
     first = _SECTION.search(text)
     for f in _FIELD.finditer(text[:first.start()] if first else text):
         if f[1] != "status":
             continue
-        status, *have = f[2].split() or [""]
-        if status not in STATUSES or own in have:
-            return text
-        return f"{text[:f.start()]}- status: ratified {' '.join([*have, own])}{text[f.end(2):]}"
+        if f[2] == "proposed":
+            text = f"{text[:f.start()]}- status: ratified{text[f.end(2):]}"
+        break
+    own = stem(root)
+    marks = list(_SECTION.finditer(text))
+    for i, m in enumerate(marks):
+        t = _TEXT_TABLE.match(m.group(1))
+        if t is None or t[1] != own:
+            continue
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        st = _FIELD.search(text, m.end(), end)
+        if st is not None and st[1] == "status" and st[2] == "proposed":
+            text = f"{text[:st.start()]}- status: ratified{text[st.end(2):]}"
+        break
     return text
 
 
@@ -639,15 +665,18 @@ def parse(text: str, where: str = "") -> dict:
             raise Malformed(f"{at}`{key}:` given {len(v)} times; it takes one value")
         return v[0] if v else ""
 
-    status, *ratified = (one("status") or "").split() or [None]
+    status, *texts = (one("status") or "").split() or [None]
     if status not in STATUSES:
         raise Malformed(f"{at}status {status!r} — one of {', '.join(STATUSES)}")
-    # **A ratification names the texts it was made against**, because an alias says
-    # "this form, in this book, means this entity". `load` reads it for one text.
-    if (status == "ratified") != bool(ratified) or not all(
-            STEM_RE.match(s) for s in ratified):
-        raise Malformed(f"{at}status: `proposed`, or `ratified` and the text stems "
-                        f"it was made against, e.g. `ratified chukchi`")
+    # **An entity is ratified once, for the workspace; its aliases per text.** The
+    # identity is one fact whichever book names it. What a form means is a fact
+    # about a book, so the text a ratification was made against lives on the
+    # alias table it ratified (`## aliases: STEM`), and not here.
+    if texts:
+        raise Malformed(
+            f"{at}status: `ratified` or `proposed`, with no text. An entity is "
+            f"ratified for the workspace; the texts are the alias tables' — "
+            f"`## aliases: {texts[0]}`, with its own `- status:` line")
     within = one("within")
     if within:
         split_id(within)          # raises with the same message as everywhere else
@@ -686,45 +715,67 @@ def parse(text: str, where: str = "") -> dict:
 
     aliases = []
     seen = set()
-    for row in _ROW.finditer(sections.get(ALIASES, "")):
-        cells = _cells(row.group(1))
-        if set("".join(cells)) <= set("-: "):
-            continue              # the header rule
-        # **A row with no form is refused, whatever else it holds.** `entity
-        # new` once wrote `| | | no | |` so the table had a body, and this
-        # skipped it as too short to be a row — 36 of them stood in the store,
-        # each one claiming nothing, and a scrape that counted rows counted
-        # them. A header-only table is a table; a formless row is a defect.
-        if not " ".join(cells[0].split()):
-            raise Malformed(f"{at}an alias row with an empty form — a row says "
-                            f"what form names this entry; delete it")
-        if len(cells) < 3 or cells[0].lower() == "form":
-            continue              # the header row's own labels
-        form = " ".join(cells[0].split())
-        if form in seen:
-            raise Malformed(f"{at}alias {form!r} listed twice in one file")
-        seen.add(form)
-        # Blank is unstated, which is a claim the store is allowed to make. A
-        # code that is not in the vocabulary is a typo, and the message names
-        # what is on offer rather than leaving the author to find the table.
-        lang = cells[1].strip()
-        if lang and not is_known(lang):
-            raise Malformed(
-                f"{at}alias {form!r}: unknown language {lang!r}. One of: "
-                f"{', '.join(sorted(ALIAS_LANGS))} — or blank, which says the "
-                f"language is unstated. Codes are the shortest BCP-47 form, the "
-                f"same string a collator writes in `xml:lang`, so it is `ru` "
-                f"and never `rus`")
-        auto = cells[2].lower()
-        if auto not in AUTO_VALUES:
-            raise Malformed(
-                f"{at}alias {form!r}: `auto` is `yes`, `once` or `no` (got "
-                f"{auto!r}). It is the author's declaration that the form is "
-                f"safe out of context, so there is no default for it")
-        aliases.append({"form": form, "lang": lang, "auto": auto != "no",
-                        "scope": AUTO_VALUES[auto],
-                        "note": cells[3] if len(cells) > 3 else "",
-                        "word": "", "status": ""})
+    # `## aliases` is every text's; `## aliases: STEM` is one text's, ratified for
+    # it by its own `- status:` line. A form stands in one table of a card: a row
+    # two texts share belongs in `## aliases`, and a copy of it in each text's
+    # table would be the same claim twice, free to drift.
+    alias_texts: dict[str, str] = {}
+    tables = [("", sections.get(ALIASES, ""))]
+    for name, body in sections.items():
+        t = _TEXT_TABLE.match(name)
+        if t is None:
+            continue
+        own = t[1]
+        if not STEM_RE.match(own):
+            raise Malformed(f"{at}`## {name}`: {own!r} is not a text stem")
+        st = _FIELD.match(body.lstrip("\n"))
+        if st is None or st[1] != "status" or st[2] not in STATUSES:
+            raise Malformed(f"{at}`## {name}` opens with `- status: proposed` or "
+                            f"`- status: ratified`: the text's ratification of "
+                            f"these rows")
+        alias_texts[own] = st[2]
+        tables.append((own, body))
+    for text_stem, body in tables:
+        for row in _ROW.finditer(body):
+            cells = _cells(row.group(1))
+            if set("".join(cells)) <= set("-: "):
+                continue              # the header rule
+            # **A row with no form is refused, whatever else it holds.** `entity
+            # new` once wrote `| | | no | |` so the table had a body, and this
+            # skipped it as too short to be a row — 36 of them stood in the store,
+            # each one claiming nothing, and a scrape that counted rows counted
+            # them. A header-only table is a table; a formless row is a defect.
+            if not " ".join(cells[0].split()):
+                raise Malformed(f"{at}an alias row with an empty form — a row says "
+                                f"what form names this entry; delete it")
+            if len(cells) < 3 or cells[0].lower() == "form":
+                continue              # the header row's own labels
+            form = " ".join(cells[0].split())
+            if form in seen:
+                raise Malformed(f"{at}alias {form!r} listed twice in one file — a row two "
+                                f"texts share is one row, in `## {ALIASES}`")
+            seen.add(form)
+            # Blank is unstated, which is a claim the store is allowed to make. A
+            # code that is not in the vocabulary is a typo, and the message names
+            # what is on offer rather than leaving the author to find the table.
+            lang = cells[1].strip()
+            if lang and not is_known(lang):
+                raise Malformed(
+                    f"{at}alias {form!r}: unknown language {lang!r}. One of: "
+                    f"{', '.join(sorted(ALIAS_LANGS))} — or blank, which says the "
+                    f"language is unstated. Codes are the shortest BCP-47 form, the "
+                    f"same string a collator writes in `xml:lang`, so it is `ru` "
+                    f"and never `rus`")
+            auto = cells[2].lower()
+            if auto not in AUTO_VALUES:
+                raise Malformed(
+                    f"{at}alias {form!r}: `auto` is `yes`, `once` or `no` (got "
+                    f"{auto!r}). It is the author's declaration that the form is "
+                    f"safe out of context, so there is no default for it")
+            aliases.append({"form": form, "lang": lang, "auto": auto != "no",
+                            "scope": AUTO_VALUES[auto],
+                            "note": cells[3] if len(cells) > 3 else "",
+                            "word": "", "status": "", "text": text_stem})
 
     # **One location field, repeatable, and the field is the union of its
     # members.** It held exactly one point until it absorbed `area:`, and the
@@ -799,7 +850,7 @@ def parse(text: str, where: str = "") -> dict:
         "slug": slug,
         "canonical": canonical,
         "status": status,
-        "ratified": tuple(ratified),
+        "alias_texts": alias_texts,
         "within": within,
         "part_of": part_of,
         "geo": geo,
@@ -859,7 +910,7 @@ def card_claims(store: dict[str, dict], authored: dict[str, dict]) -> None:
                 continue
             rec["aliases"] = [*rec["aliases"], *(
                 {"form": f["form"], "lang": f["lang"], "auto": False, "scope": "",
-                 "note": "", "word": slug, "status": card["status"]}
+                 "note": "", "word": slug, "status": card["status"], "text": ""}
                 for f in card["forms"])]
 
 
@@ -1315,6 +1366,27 @@ def disambiguations(idx: dict[str, list[dict]]) -> dict[str, dict]:
             for ident, (forms, ids, n, declared) in sorted(by_id.items())}
 
 
+def is_russian(claims: list[dict]) -> bool:
+    """True when every claim on a form names it Russian: the form declines.
+
+    **Every claim, not any.** A spelling one card calls Russian and another calls
+    a native form is two words, and only the Russian one has a case system; the
+    form then reaches by the ladder alone, which is the narrower net.
+    """
+    return bool(claims) and all(c.get("lang") == "ru" for c in claims)
+
+
+def form_variants(form: str, ru: bool) -> list[str]:
+    """The spellings a store row reaches, its own first: the one definition the
+    matcher and the collision census share.
+
+    A `ru` row reaches its every case and capitalization (`russian.variants`);
+    any other row climbs the case ladder (`lookup.case_variants`), which never
+    descends, and raises no letter it cannot prove has a capital.
+    """
+    return list(russian.variants(form)) if ru else case_variants(form)
+
+
 def _pattern(forms) -> re.Pattern | None:
     """One alternation over every alias form, longest first.
 
@@ -1350,7 +1422,7 @@ def _pattern(forms) -> re.Pattern | None:
 
 
 @lru_cache(maxsize=4)
-def _matcher(forms: tuple[str, ...]) -> tuple[
+def _matcher(forms: tuple[str, ...], ru: tuple[str, ...] = ()) -> tuple[
         re.Pattern | None, dict[str, list[str]], dict[str, list[str]]]:
     """`match`'s three derived tables, built once per distinct form set.
 
@@ -1394,14 +1466,25 @@ def _matcher(forms: tuple[str, ...]) -> tuple[
     thrash between them, which is the shape that turns a memo into a slowdown.
     """
     variants: dict[str, list[str]] = {}
+    ru_forms = frozenset(ru)
     for f in forms:
-        for v in case_variants(f):
+        for v in form_variants(f, f in ru_forms):
             variants.setdefault(v, [])
             if f not in variants[v]:
                 variants[v].append(f)
     for f in forms:                       # the store's own spelling first, so a
         if len(variants[f]) > 1:          # caller reading one form reads that one
             variants[f] = [f] + [g for g in variants[f] if g != f]
+    # **Then the row that is this word in another case, before a row that reaches
+    # it by declension.** «Таньги» heading a sentence is reached by the row
+    # «таньги» raised and by «таньга» declined; both are one card's, so it is one
+    # claimant either way, but `form` is what `once` counts a page's spellings
+    # by, and reporting «таньга» there made the capital and the lower-case
+    # occurrence two spellings, linked twice, where `tei validate` (which folds
+    # case) sees one.
+    for v, fs in variants.items():
+        if len(fs) > 1 and fs[0] != v:
+            fs.sort(key=lambda g: g.casefold() != v.casefold())
     dehyphenated: dict[str, list[str]] = {}
     for v, fs in variants.items():
         dehyphenated.setdefault(v.replace("-", ""), fs)
@@ -1493,7 +1576,8 @@ def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
     # every call; `_matcher` memoises them on it. `dehyphenated` is only consulted
     # when the spelling reaches no variant, so an alias that legitimately carries
     # a hyphen (`Sredne-Kolymsk`) still resolves as itself, not through this.
-    pat, variants, dehyphenated = _matcher(tuple(sorted(idx)))
+    pat, variants, dehyphenated = _matcher(
+        tuple(sorted(idx)), tuple(sorted(f for f, cs in idx.items() if is_russian(cs))))
     if pat is None:
         return []
     out = []
@@ -1876,8 +1960,8 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
             for prose in (rec["gloss"], *(t["note"] for t in rec["aliases"])):
                 errors += [f"{rec['path']}: {e}" for e in citation_errors(prose, root)]
     stems = workspace_stems(root)
-    errors += [f"{r['path']}: ratified for `{s}`, which no text here declares"
-               for r in store.values() for s in r["ratified"] if s not in stems]
+    errors += [f"{r['path']}: `## aliases: {s}` names a text no project here declares"
+               for r in store.values() for s in r["alias_texts"] if s not in stems]
     errors += [f"two texts here declare the stem `{s}`, so `{s}-PP-NNN` names no one page"
                for s in sorted({s for s in stems if stems.count(s) > 1})]
     # Acyclic, so a containment chain terminates. A cycle would hang the
@@ -1984,7 +2068,7 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     rung: dict[str, int] = {}
     raised_from: dict[str, set[str]] = {}
     for form, claims in idx.items():
-        for step, variant in enumerate(case_variants(form)):
+        for step, variant in enumerate(form_variants(form, is_russian(claims))):
             met = by_variant.setdefault(variant, {})
             rung[variant] = min(rung.get(variant, step), step)
             raised_from.setdefault(variant, set()).add(form)

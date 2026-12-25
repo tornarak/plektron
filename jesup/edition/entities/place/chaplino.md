@@ -1,12 +1,19 @@
 # place:chaplino — Chaplino (town)
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 64.4051 -172.2409
 - link: wikipedia:Cape_Chaplino
 - link: wikidata:Q3313853
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

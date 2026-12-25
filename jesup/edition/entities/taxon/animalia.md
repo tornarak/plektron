@@ -1,10 +1,17 @@
 # taxon:animalia — Animalia
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q729
 - link: wikipedia:Animal
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

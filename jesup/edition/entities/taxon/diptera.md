@@ -1,11 +1,18 @@
 # taxon:diptera — Diptera
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:insecta
 - link: wikidata:Q25312
 - link: wikipedia:Fly
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

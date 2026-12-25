@@ -1,10 +1,17 @@
 # source:ross-second-voyage — Ross, Second Voyage
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q139977433
 - link: url:https://archive.org/details/narrativeofsecon00ross_2
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

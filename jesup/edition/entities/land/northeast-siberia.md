@@ -1,10 +1,17 @@
 # land:northeast-siberia — Northeast Siberia
 
-- status: ratified chukchi
+- status: ratified
 - within: land:russian-far-east
 - frame: 128.0 50.9 192.0 71.7
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,10 +1,17 @@
 # person:hooper-william — William Hulme Hooper
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q8012655
 - link: wikipedia:William_Hulme_Hooper
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

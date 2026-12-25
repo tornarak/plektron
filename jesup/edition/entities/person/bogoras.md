@@ -1,10 +1,17 @@
 # person:bogoras — Waldemar Bogoras
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q113480
 - link: wikipedia:Vladimir_Bogoraz
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,10 +1,17 @@
 # place:agritkin — Aˊg̣rɪtkɪn
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 65.4648 -172.1089
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

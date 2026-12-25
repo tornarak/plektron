@@ -1,10 +1,17 @@
 # taxon:gadus-wachna — Gadus wachna
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:gadus
 - link: wikidata:Q106390334
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

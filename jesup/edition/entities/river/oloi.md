@@ -1,10 +1,17 @@
 # river:oloi — Oloi
 
-- status: ratified chukchi
+- status: ratified
 - within: river:kolyma
 - geo: watershed:oloi
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

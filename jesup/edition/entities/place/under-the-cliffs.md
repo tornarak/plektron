@@ -1,10 +1,17 @@
 # place:under-the-cliffs — Under the Cliffs
 
-- status: ratified chukchi
+- status: ratified
 - within: river:anadyr
 - geo: 65.409886 173.445792
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

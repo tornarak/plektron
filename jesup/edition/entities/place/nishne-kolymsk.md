@@ -1,6 +1,6 @@
 # place:nishne-kolymsk — Nishne-Kolymsk
 
-- status: ratified chukchi
+- status: ratified
 - within: river:kolyma
 - geo: 68.5313 160.923
 - link: geonames:2122822
@@ -8,6 +8,13 @@
 - link: wikipedia:Nizhnekolymsk
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

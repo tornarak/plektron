@@ -1,10 +1,17 @@
 # source:parry-second-voyage — Parry, Second Voyage
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q51496923
 - link: url:https://archive.org/details/journalofsecondv00parr
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

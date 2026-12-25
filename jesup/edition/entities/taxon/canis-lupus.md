@@ -1,11 +1,18 @@
 # taxon:canis-lupus — Canis lupus
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:canis
 - link: wikidata:Q18498
 - link: wikipedia:Wolf
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

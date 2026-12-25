@@ -1,10 +1,17 @@
 # place:enmaat-khyr — Enmaat'khyr
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 69.6517 176.8416
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

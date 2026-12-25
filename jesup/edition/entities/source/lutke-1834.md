@@ -1,9 +1,16 @@
 # source:lutke-1834 — Lutke 1834
 
-- status: ratified chukchi
+- status: ratified
 - authority: lutke1834
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,10 +1,17 @@
 # place:nepekuten — Nepekuten
 
-- status: ratified chukchi
+- status: ratified
 - within: land:ipekut
 - geo: 64.6443 -172.5135
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

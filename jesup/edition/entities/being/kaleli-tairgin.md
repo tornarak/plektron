@@ -1,11 +1,18 @@
 # being:kaleli-tairgin — Kalêˊlɪ-taˊɪrg̣ɪn
 
-- status: ratified chukchi
+- status: ratified
 - part-of: being:tairgin
 - link: wikidata:Q180152
 - link: wikipedia:Vitiligo
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

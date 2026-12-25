@@ -7,6 +7,13 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+
+## aliases: chukchi
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
 | Iˊlir | ckt | yes | |
 | Култусно | ru | yes | |
 

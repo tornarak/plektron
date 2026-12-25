@@ -1,9 +1,16 @@
 # taxon:oestrus-tarandi — Œstrus tarandi
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:diptera
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # taxon:stenocaulon-paschale — Stenocaulon paschale
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:lichenes
 - link: wikidata:Q10647928
 - link: wikipedia:Stereocaulon_paschale
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

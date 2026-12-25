@@ -1,10 +1,17 @@
 # river:rauchua — Rauchua
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: watershed:baranikha-or-rauchua
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

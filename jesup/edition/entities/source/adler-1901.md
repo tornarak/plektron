@@ -1,9 +1,16 @@
 # source:adler-1901 — Adler, I
 
-- status: ratified chukchi
+- status: ratified
 - authority: adler1901
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

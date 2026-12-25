@@ -1,11 +1,18 @@
 # people:caucasoids — Caucasoids
 
-- status: ratified chukchi
+- status: ratified
 - part-of: people:physical-anthropology
 - link: wikidata:Q7129609
 - link: wikipedia:Caucasian_race
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

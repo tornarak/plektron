@@ -1,10 +1,17 @@
 # place:kihini — Kihini
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kihini
 - geo: 64.7542 -172.1052
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

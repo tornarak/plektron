@@ -1,11 +1,18 @@
 # taxon:martes-zibellina — Martes zibellina
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mustelidae
 - link: wikidata:Q26423
 - link: wikipedia:Sable
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

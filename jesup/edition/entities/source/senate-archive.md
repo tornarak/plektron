@@ -1,9 +1,16 @@
 # source:senate-archive — Archive of the Senate
 
-- status: ratified chukchi
+- status: ratified
 - authority: senatearchive
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,9 +1,16 @@
 # source:supplements — Supplements, III, IV, V
 
-- status: ratified chukchi
+- status: ratified
 - authority: supplements
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

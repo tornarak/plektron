@@ -1,10 +1,17 @@
 # taxon:phoca-hispida — Phoca hispida
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:phoca
 - link: wikidata:Q23009697
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

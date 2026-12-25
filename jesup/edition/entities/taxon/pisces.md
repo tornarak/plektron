@@ -1,9 +1,16 @@
 # taxon:pisces — Pisces
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:animalia
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

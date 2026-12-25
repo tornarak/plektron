@@ -1,9 +1,16 @@
 # taxon:ovis — Ovis
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mammalia
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

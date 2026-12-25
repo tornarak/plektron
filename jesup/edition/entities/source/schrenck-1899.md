@@ -1,9 +1,16 @@
 # source:schrenck-1899 — Schrenck, II
 
-- status: ratified chukchi
+- status: ratified
 - authority: schrenck1899
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

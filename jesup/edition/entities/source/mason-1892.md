@@ -1,9 +1,16 @@
 # source:mason-1892 — Mason, Woman’s Knife
 
-- status: ratified chukchi
+- status: ratified
 - authority: mason1892
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

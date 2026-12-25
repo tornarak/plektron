@@ -1,10 +1,17 @@
 # source:bogoras-1900 — Bogoras, Chukchee Materials
 
-- status: ratified chukchi
+- status: ratified
 - authority: bogoras1900
 - link: text:bogoras-materials
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

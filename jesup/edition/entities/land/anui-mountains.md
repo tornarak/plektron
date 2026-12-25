@@ -1,6 +1,6 @@
 # land:anui-mountains — Anui Mountains
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 67.5 166
 - link: geonames:2127119
@@ -8,6 +8,13 @@
 - link: wikipedia:Anyuy_Mountains
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

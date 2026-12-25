@@ -1,9 +1,16 @@
 # taxon:phoca-ochotensis-macrodens — Phoca ochotensis macrodens
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:phoca
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

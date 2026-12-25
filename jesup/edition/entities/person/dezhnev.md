@@ -1,10 +1,17 @@
 # person:dezhnev — Semyon Dezhnev
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q333210
 - link: wikipedia:Semyon_Dezhnev
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

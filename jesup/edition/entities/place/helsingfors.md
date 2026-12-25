@@ -1,10 +1,17 @@
 # place:helsingfors — Helsingfors
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q1757
 - link: wikipedia:Helsinki
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

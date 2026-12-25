@@ -1,12 +1,19 @@
 # place:khatyrka — Khatyrka
 
-- status: ratified chukchi
+- status: ratified
 - within: river:khatyrka
 - geo: 62.061 175.29
 - link: wikipedia:Khatyrka
 - link: wikidata:Q4496601
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

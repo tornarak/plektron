@@ -1,10 +1,17 @@
 # place:chikayeva — Chikayeva
 
-- status: ratified chukchi
+- status: ratified
 - within: river:anadyr
 - geo: place:under-the-cliffs
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

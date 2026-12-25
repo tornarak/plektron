@@ -42,7 +42,7 @@ def entry(root: Path, ident: str, *, status: str = "ratified",
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(
         f"# {ident} — {canonical or slug.title()}\n\n"
-        f"- status: {status}{' chukchi' if status == 'ratified' else ''}\n{extra}"
+        f"- status: {status}\n{extra}"
         f"\n## aliases\n\n| form | lang | auto | note |\n|---|---|---|---|\n"
         f"{rows}\n\n## gloss\n\n{gloss}\n", encoding="utf-8")
     return p
@@ -84,7 +84,7 @@ def test_a_record_parses(tmp_path):
     assert rec["class"] == "place" and rec["status"] == "ratified"
     assert rec["aliases"] == [
         {"form": "Markova", "lang": "", "auto": True, "scope": "all", "word": "",
-         "note": "", "status": ""}]
+         "note": "", "status": "", "text": ""}]
 
 
 def test_the_file_is_read_as_nfd(tmp_path):
@@ -115,7 +115,7 @@ def test_there_is_no_since_field(tmp_path):
     no gate, nothing rendering it."""
     p = entry(tmp_path, "place:markova")
     p.write_text(p.read_text(encoding="utf-8").replace(
-        "- status: ratified chukchi\n", "- status: ratified chukchi\n- since: 1-021\n"),
+        "- status: ratified\n", "- status: ratified\n- since: 1-021\n"),
         encoding="utf-8")
     assert "since" not in E.load(tmp_path)["place:markova"]
 
@@ -317,7 +317,7 @@ def test_ratifying_reads_the_head_and_leaves_the_gloss_alone(tmp_path):
     text = ("# place:markova — Markova\n\n- status:proposed\n\n## aliases\n\n"
             "## gloss\n\n- status: proposed\nis how a draft says it.\n")
     assert E.ratify_text(text, root) == text.replace(
-        "- status:proposed\n", "- status: ratified chukchi\n", 1)
+        "- status:proposed\n", "- status: ratified\n", 1)
 
 
 def test_a_cards_account_is_ratified_once_and_by_its_head(tmp_path):
@@ -561,7 +561,7 @@ def test_a_field_that_exists_is_replaced_where_it_stands():
     of an entity file a reordering with a change somewhere inside it."""
     from harness.cli._entity import _set_field
 
-    text = ("# place:x — X\n\n- status: ratified chukchi\n"
+    text = ("# place:x — X\n\n- status: ratified\n"
             "- within: place:y\n- geo: 1.0 2.0\n- link: wikidata:Q1\n\n"
             "## gloss\n\nx\n")
     got = _set_field(text, "geo", "3.0 4.0")
@@ -574,7 +574,7 @@ def test_a_field_that_is_missing_is_inserted_where_the_scaffold_puts_it():
     divided into what was typed and what a command set."""
     from harness.cli._entity import FIELD_ORDER, _set_field
 
-    text = ("# place:x — X\n\n- status: ratified chukchi\n"
+    text = ("# place:x — X\n\n- status: ratified\n"
             "- link: wikidata:Q1\n\n## gloss\n\nx\n")
     got = _set_field(text, "geo", "watershed:anadyr")
     fields = [line[2:].split(":")[0] for line in got.splitlines()
@@ -588,7 +588,7 @@ def test_a_field_is_never_written_into_the_gloss():
     line the same way."""
     from harness.cli._entity import _set_field
 
-    text = ("# place:x — X\n\n- status: ratified chukchi\n- since: 1-021\n\n"
+    text = ("# place:x — X\n\n- status: ratified\n- since: 1-021\n\n"
             "## gloss\n\n- authority: this is prose\n")
     got = _set_field(text, "authority", "k")
     head, _, gloss = got.partition("## gloss")
@@ -785,9 +785,10 @@ def test_the_committed_store_checks_out():
 
 class _AliasArgs:
     def __init__(self, root, ident, form, lang="", auto="no", note="",
-                 commit=True):
+                 commit=True, shared=True):
         self.root, self.ident, self.form = root, ident, form
         self.lang, self.auto, self.note, self.commit = lang, auto, note, commit
+        self.shared = shared
         self.json = self.toon = self.pager = False
 
 

@@ -1,9 +1,16 @@
 # source:slunin-1900 — Slunin, I, II
 
-- status: ratified chukchi
+- status: ratified
 - authority: slunin1900
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # taxon:gadidae — Gadidae
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:pisces
 - link: wikidata:Q208028
 - link: wikipedia:Gadidae
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

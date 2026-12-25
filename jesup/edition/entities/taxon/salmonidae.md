@@ -1,11 +1,18 @@
 # taxon:salmonidae — Salmonidæ
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:pisces
 - link: wikidata:Q184238
 - link: wikipedia:Salmonidae
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

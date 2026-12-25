@@ -1,10 +1,17 @@
 # taxon:oncorhynchus-lagocephalus — Oncorhynchus lagocephalus
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:oncorhynchus
 - link: wikidata:Q106428279
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # land:diomede-islands — Diomede Islands
 
-- status: ratified chukchi
+- status: ratified
 - within: water:bering-strait
 - geo: 65.7658 -168.988
 - link: geonames:4031746
@@ -8,6 +8,13 @@
 - link: wikipedia:Diomede_Islands
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

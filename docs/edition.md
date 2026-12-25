@@ -912,6 +912,33 @@ It is confined to `@ref` on `<rs>`. A Tier-1 span claiming `#mz` is refused in
 both validation modes: a rule may say what a string refers to and may never
 originate a reading of a glyph.
 
+### A Russian row reaches every case of its word
+
+A row in `ru` holds a name's base form once, and `russian.variants` names every
+spelling it reaches. That means its stem with each ending of its declension,
+singular and plural, from a closed table of the pre-reform endings, in every
+capitalization. The 1900 *Materials* decline every name they print: «Колыма» [the
+Kolyma] stands as «Колымы», «Колымѣ», «Колымой». A row per case would record a
+sentence's grammar as though it were something about the river, which is the
+`Brown bears` failure in another language.
+
+**This row descends the case ladder, and the ladder's rule does not.** Russian sets
+an ethnonym and an adjective made from a name in lower case («чукчи» [Chukchee],
+«колымскій» [of the Kolyma]). A ladder that never descended would leave the
+commonest Russian mention unreachable from any row. The cost is the one the ladder
+was built to refuse: a name that is also an ordinary word. On 2026-12-24 the
+*Materials* held 110 hits on «Парень», which is a Koryak village on `place:paren`
+and also «парень» [lad] in the tales, and 32 on `river:krasnaya`'s «Красная», which
+is also «красный» [red]. A hit is still licensed only as a row's `auto` says, so
+such a row is `auto: no` and linked by hand.
+
+**What the endings cannot explain is a row of its own**: the fleeting vowel
+(«чукочъ» beside «чукча») and a stem that changes. The table over-generates, and
+that is harmless: «Колымъ» is no word, and a spelling no page prints is never
+matched. The matcher and `entity check`'s collision census read one definition,
+`entities.form_variants`, so a collision between two cards' cases is listed like
+any other.
+
 ### A Tier-1 alias is linked by enclosing the handle, never by reaching into it
 
 The generator used to drop every alias hit that touched a Tier-1 handle,
@@ -983,7 +1010,7 @@ run-in depths in small caps and italics.
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
 | link one by reading | a collator | `resp="#llm"` |
 
-**A ratification names its texts.** `status: ratified chukchi` licenses the rule on that text's pages alone, because an alias says what a form means *in this book*. To any other text the entry reads as `proposed`: `entities.for_text` does that, so `auto_forms` and its callers do not change, a new text starts with no licensed links, and the generator asks a human about each form until `entity ratify` is run from that text.
+**An entity is ratified once; its aliases per text.** Whether `river:kolyma` is the Kolyma is one fact, whichever book is open, so `- status:` is the workspace's. What a form means is a fact about a book, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, ratified for that text by its own `- status:` line. `entities.for_text` hands each text the shared rows and its own, its own at the table's status and never above the entity's; another text's table is not there at all. So a new text starts with only the shared forms licensed, and `entity ratify` run from it ratifies the entity and that text's table in one act. A form stands in one table of a card: a form two texts share is one row, in `## aliases`. This replaced a status line naming its texts (`ratified chukchi`), which made the *identity* per text and so ratified every row of a card at once: from the *Materials*, licensing «Колыма» [the Kolyma] would have licensed `place:paren`'s «Парень» [lad] with it. On 2026-12-24 every card's rows went to `## aliases: chukchi` en bloc, the store being *The Chukchee*'s; the four cards ratified for both texts kept theirs in `## aliases`.
 
 **Collators propose, and that is safe because a proposal is inert.** `entity new`
 writes `status: proposed`; `auto_forms` links only ratified entries; `ratify` is

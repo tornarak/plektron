@@ -1,12 +1,19 @@
 # land:bear-islands — Bear Islands
 
-- status: ratified chukchi
+- status: ratified
 - within: land:northeast-siberia
 - geo: region:bear-islands
 - link: wikidata:Q1325658
 - link: wikipedia:Medvezhyi_Islands
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,9 +1,16 @@
 # taxon:lichenes — Lichenes
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:pseudo-taxa
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

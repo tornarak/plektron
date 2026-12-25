@@ -1027,6 +1027,11 @@ inside a Tier-1 token a hyphen is word-internal, so a compound's element-initial
 capital is medial, while in English (`Baffin-Land`) it is not. They once agreed on
 the opposite and were wrong together, which `Hɪtoˊ-Lap` cost two pages.
 
+**`russian.py`** — a `ru` alias row's spellings in every case and capitalization,
+from a closed table of the pre-reform endings: the de-inflector `entities.match`
+reads through `entities.form_variants` (`docs/edition.md`, "A Russian row reaches
+every case of its word").
+
 **`lookup.py`** — a ratified native form found by a typeable key, and the handle a
 reader writes instead of retyping its glyphs. **Two strings, and conflating them is
 the trap.** `marks.fold` is the *bucket*: it collapses every contrast axis, which is

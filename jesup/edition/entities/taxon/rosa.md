@@ -1,11 +1,18 @@
 # taxon:rosa — Rosa
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:plantae
 - link: wikidata:Q34687
 - link: wikipedia:Rose
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

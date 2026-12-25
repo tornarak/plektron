@@ -1,10 +1,17 @@
 # land:ipekut — Ipekut
 
-- status: ratified chukchi
+- status: ratified
 - within: water:bering-strait
 - geo: region:ipekut
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

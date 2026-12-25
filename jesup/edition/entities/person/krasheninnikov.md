@@ -1,10 +1,17 @@
 # person:krasheninnikov — Stepan Krasheninnikov
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q469780
 - link: wikipedia:Stepan_Krasheninnikov
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

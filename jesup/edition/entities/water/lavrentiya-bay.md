@@ -1,11 +1,18 @@
 # water:lavrentiya-bay — Lavrentiya Bay
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 65.6642 -171.097
 - link: geonames:2119248
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,10 +1,17 @@
 # person:boas — Franz Boas
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q76857
 - link: wikipedia:Franz_Boas
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

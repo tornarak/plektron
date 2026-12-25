@@ -1,10 +1,17 @@
 # being:scabies — Scabies
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q167178
 - link: wikipedia:Scabies
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # land:alaska — Alaska
 
-- status: ratified chukchi
+- status: ratified
 - link: wikipedia:Alaska
 - link: wikidata:Q797
 - link: geonames:5879092
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

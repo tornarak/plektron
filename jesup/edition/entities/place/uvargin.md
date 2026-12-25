@@ -1,10 +1,17 @@
 # place:uvargin — Uvargin
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 69.7599 176.3612
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

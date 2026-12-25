@@ -1,10 +1,17 @@
 # land:hare-mountains — Hare Mountains
 
-- status: ratified chukchi
+- status: ratified
 - within: river:kanchalan
 - geo: 65.33 177.76
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

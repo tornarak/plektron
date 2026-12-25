@@ -1,10 +1,17 @@
 # river:omolon — Omolon
 
-- status: ratified chukchi
+- status: ratified
 - within: river:kolyma
 - geo: watershed:omolon
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

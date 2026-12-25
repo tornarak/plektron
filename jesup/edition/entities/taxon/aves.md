@@ -1,11 +1,18 @@
 # taxon:aves — Aves
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:animalia
 - link: wikidata:Q5113
 - link: wikipedia:Bird
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

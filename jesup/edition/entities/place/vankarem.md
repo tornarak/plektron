@@ -1,12 +1,19 @@
 # place:vankarem — Vankarem
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 67.8408 -175.8382
 - link: wikidata:Q3536089
 - link: wikipedia:Vankarem
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

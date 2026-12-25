@@ -1,11 +1,18 @@
 # taxon:totanus-pugnax — Totanus pugnax
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:aves
 - link: wikidata:Q28122714
 - link: wikipedia:Ruff_(bird)
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # water:gizhiga-bay — Gizhiga Bay
 
-- status: ratified chukchi
+- status: ratified
 - within: water:okhotsk-sea
 - geo: 61.367 158.152
 - link: geonames:2125556
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

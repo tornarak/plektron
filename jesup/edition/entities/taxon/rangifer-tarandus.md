@@ -1,11 +1,18 @@
 # taxon:rangifer-tarandus — Rangifer tarandus
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mammalia
 - link: wikidata:Q39624
 - link: wikipedia:Reindeer
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

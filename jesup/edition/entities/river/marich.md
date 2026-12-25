@@ -1,10 +1,17 @@
 # river:marich — Marich
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: watershed:marich
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

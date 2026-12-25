@@ -1,10 +1,17 @@
 # people:mongols — Mongols
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q41975
 - link: wikipedia:Mongols
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # place:golyghina — Golyghina
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - geo: 51.8833 156.75
 - link: geonames:2125505
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

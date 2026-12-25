@@ -1,11 +1,18 @@
 # taxon:coregonidae — Coregonidæ
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:pisces
 - link: wikidata:Q782971
 - link: wikipedia:Freshwater_whitefish
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

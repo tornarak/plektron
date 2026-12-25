@@ -1,11 +1,18 @@
 # taxon:nicotiana — Nicotiana
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:plantae
 - link: wikidata:Q851829
 - link: wikipedia:Nicotiana
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

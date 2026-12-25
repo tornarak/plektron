@@ -1,10 +1,17 @@
 # being:syphilis — Syphilis
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q41083
 - link: wikipedia:Syphilis
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

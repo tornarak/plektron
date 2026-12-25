@@ -1,11 +1,18 @@
 # taxon:anser-albifrons — Anser albifrons
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:anatidae
 - link: wikidata:Q172093
 - link: wikipedia:Greater_white-fronted_goose
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

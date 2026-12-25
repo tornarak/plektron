@@ -1,9 +1,16 @@
 # source:vogt — Vogt, on reindeer and the dog
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q76513
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # people:sireniks — Sireniks
 
-- status: ratified chukchi
+- status: ratified
 - part-of: people:siberian-yupik
 - geo: place:sirenik
 - geo: place:chenlin
@@ -11,4 +11,12 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
 | Wuteˊelɪt | ckt | yes | |
+

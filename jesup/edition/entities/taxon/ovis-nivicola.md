@@ -1,11 +1,18 @@
 # taxon:ovis-nivicola — Ovis nivicola
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:ovis
 - link: wikidata:Q918400
 - link: wikipedia:Snow_sheep
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

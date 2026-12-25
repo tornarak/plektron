@@ -1,10 +1,17 @@
 # event:jesup-expedition — Jesup North Pacific Expedition
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q1688349
 - link: wikipedia:Jesup_North_Pacific_Expedition
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

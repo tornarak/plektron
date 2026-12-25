@@ -1,11 +1,18 @@
 # land:kodiak-island — Kodiak Island
 
-- status: ratified chukchi
+- status: ratified
 - within: land:alaska
 - geo: 57.5 -153.5
 - link: wikipedia:Kodiak_Island
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

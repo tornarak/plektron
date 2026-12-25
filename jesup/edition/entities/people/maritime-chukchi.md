@@ -1,6 +1,6 @@
 # people:maritime-chukchi — Maritime Chukchi
 
-- status: ratified chukchi
+- status: ratified
 - part-of: people:chukchi
 - geo: place:anadyr
 - geo: place:misqan
@@ -47,6 +47,13 @@
 - link: wikipedia:Chukchi_people
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

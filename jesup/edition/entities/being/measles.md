@@ -1,10 +1,17 @@
 # being:measles — Measles
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q79793
 - link: wikipedia:Measles
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

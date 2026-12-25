@@ -1,11 +1,18 @@
 # taxon:arvicolinae — Arvicolinae
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:rodentia
 - link: wikidata:Q840750
 - link: wikipedia:Arvicolinae
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

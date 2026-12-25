@@ -348,7 +348,7 @@ def _args(root, **kw):
     from types import SimpleNamespace
 
     return SimpleNamespace(root=root, json=False, toon=False, pager=False,
-                           **{"commit": False, **kw})
+                           **{"commit": False, "shared": True, **kw})
 
 
 def _alias(root, ident, form, **kw):

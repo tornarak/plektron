@@ -1,11 +1,18 @@
 # people:reindeer-chukchi — Reindeer Chukchi
 
-- status: ratified chukchi
+- status: ratified
 - part-of: people:chukchi
 - link: wikidata:Q106991
 - link: wikipedia:Chukchi_people
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

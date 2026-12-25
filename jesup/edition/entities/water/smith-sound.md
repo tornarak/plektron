@@ -1,11 +1,18 @@
 # water:smith-sound — Smith Sound
 
-- status: ratified chukchi
+- status: ratified
 - geo: 78.417 -74.0
 - link: wikipedia:Smith_Sound
 - link: wikidata:Q1164842
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

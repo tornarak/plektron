@@ -1,10 +1,17 @@
 # source:mortillet-prehistorique — Mortillet, Le Préhistorique
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q51376445
 - link: url:https://archive.org/details/leprehistoriquea00mort
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

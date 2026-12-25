@@ -1,9 +1,16 @@
 # source:jochelson-yukaghir — Jochelson, Yukaghir Materials
 
-- status: ratified chukchi
+- status: ratified
 - authority: jochelson1900
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

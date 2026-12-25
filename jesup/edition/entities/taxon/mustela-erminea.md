@@ -1,11 +1,18 @@
 # taxon:mustela-erminea — Mustela erminea
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mustelidae
 - link: wikidata:Q25345
 - link: wikipedia:Stoat
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # taxon:cottus — Cottus
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:pisces
 - link: wikidata:Q134913
 - link: wikipedia:Cottus_(fish)
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

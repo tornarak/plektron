@@ -1,6 +1,6 @@
 # place:paren — Paren
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - geo: 62.4173 163.092
 - link: geonames:2122227
@@ -8,6 +8,13 @@
 - link: wikipedia:Paren,_Kamchatka_Krai
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

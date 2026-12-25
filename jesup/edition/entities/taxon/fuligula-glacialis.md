@@ -1,11 +1,18 @@
 # taxon:fuligula-glacialis — Fuligula glacialis
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:anatidae
 - link: wikidata:Q26597
 - link: wikipedia:Long-tailed_duck
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

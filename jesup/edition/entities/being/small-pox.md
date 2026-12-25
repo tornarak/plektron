@@ -1,10 +1,17 @@
 # being:small-pox — Small-pox
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q12214
 - link: wikipedia:Smallpox
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

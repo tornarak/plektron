@@ -1,11 +1,18 @@
 # taxon:ursus-arctos — Ursus arctos
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:ursus
 - link: wikidata:Q36341
 - link: wikipedia:Brown_bear
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

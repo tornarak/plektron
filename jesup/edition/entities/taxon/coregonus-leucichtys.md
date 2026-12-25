@@ -1,11 +1,18 @@
 # taxon:coregonus-leucichtys — Coregonus leucichtys
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:coregonus
 - link: wikidata:Q855485
 - link: wikipedia:Stenodus_leucichthys
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

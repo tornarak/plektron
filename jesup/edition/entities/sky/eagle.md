@@ -1,10 +1,17 @@
 # sky:eagle — Eagle
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q10586
 - link: wikipedia:Aquila_(constellation)
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

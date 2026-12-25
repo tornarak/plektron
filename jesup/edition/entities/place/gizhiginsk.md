@@ -1,6 +1,6 @@
 # place:gizhiginsk — Gizhiginsk
 
-- status: ratified chukchi
+- status: ratified
 - within: river:gizhiga
 - geo: 61.9502 160.38
 - link: geonames:2125558
@@ -8,6 +8,13 @@
 - link: wikipedia:Gizhiga
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

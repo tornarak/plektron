@@ -1,9 +1,16 @@
 # source:jackson-1900 — Jackson, I
 
-- status: ratified chukchi
+- status: ratified
 - authority: jackson1900
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

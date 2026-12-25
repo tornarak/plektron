@@ -1,10 +1,17 @@
 # person:catharine-ii — Catharine the Second
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q36450
 - link: wikipedia:Catherine_the_Great
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

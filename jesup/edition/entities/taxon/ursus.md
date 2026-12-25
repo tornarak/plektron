@@ -1,11 +1,18 @@
 # taxon:ursus — Ursus
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:carnivora
 - link: wikidata:Q243359
 - link: wikipedia:Ursus_(mammal)
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

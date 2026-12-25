@@ -1,10 +1,17 @@
 # source:talo-the-tannin-nursling — Taˊlo, the Taˊn˙ñɪn Nursling
 
-- status: ratified chukchi
+- status: ratified
 - part-of: source:bogoras-1900
 - link: text:bogoras-materials/n135
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

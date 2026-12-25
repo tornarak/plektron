@@ -1,10 +1,17 @@
 # people:americans — Americans
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q846570
 - link: wikipedia:Americans
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

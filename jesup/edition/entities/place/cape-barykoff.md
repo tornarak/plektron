@@ -1,10 +1,17 @@
 # place:cape-barykoff — Cape Barykoff
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 63.063138 179.439430
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

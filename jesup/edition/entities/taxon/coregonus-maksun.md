@@ -1,11 +1,18 @@
 # taxon:coregonus-maksun — Coregonus maksun
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:coregonus
 - link: wikidata:Q197957
 - link: wikipedia:Muksun
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

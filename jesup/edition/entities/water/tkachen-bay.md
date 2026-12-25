@@ -1,11 +1,18 @@
 # water:tkachen-bay — Tkachen Bay
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 64.474 -172.817
 - link: geonames:4031484
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

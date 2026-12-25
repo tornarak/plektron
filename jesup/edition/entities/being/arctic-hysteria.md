@@ -1,8 +1,14 @@
 # being:arctic-hysteria — Arctic hysteria
 
-- status: ratified chukchi
-
+- status: ratified
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # taxon:oncorhynchus-keta — Oncorhynchus keta
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:oncorhynchus
 - link: wikidata:Q475211
 - link: wikipedia:Chum_salmon
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

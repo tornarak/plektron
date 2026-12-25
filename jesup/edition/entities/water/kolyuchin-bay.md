@@ -1,12 +1,19 @@
 # water:kolyuchin-bay — Kolyuchin Bay
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 66.8333 -174.4
 - link: wikipedia:Kolyuchin_Bay
 - link: wikidata:Q2056703
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

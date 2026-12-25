@@ -1,9 +1,16 @@
 # source:fischer-1768 — Fischer, I, II
 
-- status: ratified chukchi
+- status: ratified
 - authority: fischer1768
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # taxon:larix — Larix
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:plantae
 - link: wikidata:Q25618
 - link: wikipedia:Larch
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

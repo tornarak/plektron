@@ -1,11 +1,18 @@
 # river:anapka — Anapka
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - geo: watershed:anapka
 - link: geonames:2127185
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

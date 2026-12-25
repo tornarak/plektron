@@ -1,6 +1,6 @@
 # land:chukotka-mountains — Chukotka Mountains
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 67 176
 - link: geonames:2126097
@@ -8,6 +8,13 @@
 - link: wikidata:Q1112796
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

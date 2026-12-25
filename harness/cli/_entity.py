@@ -39,7 +39,7 @@ from ..entities import (
     split_id,
 )
 from ..geo import index as geo_index
-from ..layout import page_files, ref_of
+from ..layout import page_files, ref_of, stem
 from ..parallel import ptrack
 from ..render import progress
 from ._common import (
@@ -148,6 +148,9 @@ def register(cli):
     opt(p, "--note", metavar="TEXT",
         help="the note cell, shown to a reader — what else the form means, or what "
              "kind of spelling it is. Attestation is the card's")
+    opt(p, "--shared", is_flag=True,
+        help="put the row in `## aliases`, which every text reads, rather than "
+             "this text's `## aliases: STEM`, which only its pages link by [off]")
     opt(p, "--commit", is_flag=True,
         help="write it. Without this the row is reported and not added")
 
@@ -293,6 +296,13 @@ TEMPLATE = """# {ident} — {canonical}
 ## aliases
 
 | form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: {text}
+
+- status: proposed
+
+| form | lang | auto | note |
 |---|---|---|---|{rows}
 
 ## gloss
@@ -323,8 +333,11 @@ def run_new(a) -> int:
                     [("within", a.within), ("part-of", a.part_of)]
                     + [("geo", g) for g in a.geos]
                     + [("authority", a.authority)] if v)
+    # The rows go in this text's table: a form is proposed for the book it was
+    # met in, and moving it to `## aliases` is the act that says it means the
+    # same in every other.
     text = TEMPLATE.format(ident=ident, canonical=a.canonical,
-                           extra=extra, rows=rows)
+                           extra=extra, rows=rows, text=stem(a.root))
     # Parsed before it is written, so a bad `--within`, an unknown `--lang` or
     # an empty `--alias` fails as a message rather than as a file the next
     # `check` complains about.
@@ -588,13 +601,18 @@ def run_alias(a) -> int:
             f"{ident}: `{lang}` is not in the alias vocabulary. One of: "
             f"{', '.join(sorted(ALIAS_LANGS))}. A blank language is legal and "
             f"means unstated, which is a different claim from a wrong one")
-    if form in {t["form"] for t in rec["aliases"]}:
+    p = Path(rec["path"])
+    text = p.read_text(encoding="utf-8")
+    from ..entities import parse
+    # Against every table of the file, not the rows this text sees: a form in
+    # another text's table is still a form the file lists.
+    if form in {t["form"] for t in parse(text, where=str(p))["aliases"]}:
         raise ValueError(f"{ident}: already lists {form!r}. `parse` refuses a "
                          f"form twice, so this would break the file it wrote")
 
-    p = Path(rec["path"])
-    text = p.read_text(encoding="utf-8")
-    start, end = _alias_rows(text)
+    table = ALIASES if a.shared else f"{ALIASES}: {stem(a.root)}"
+    text = _with_table(text, table)
+    start, end = _alias_rows(text, table)
     # `| |` and never `|  |`: two spaces are §2.9 sentence spacing to the
     # normalizer, which `entity new` learned the same way.
     # **Every cell, not just the language one.** The rule was applied to `lang`
@@ -649,15 +667,32 @@ def run_alias(a) -> int:
     return 0
 
 
-def _alias_rows(text: str) -> tuple[int, int]:
-    """Where the alias table's rows start and end in `text`."""
+def _alias_rows(text: str, table: str = ALIASES) -> tuple[int, int]:
+    """Where the named alias table's rows start and end in `text`."""
     marks = list(_SECTION.finditer(text))
     for i, m in enumerate(marks):
-        if m.group(1) != ALIASES:
+        if m.group(1) != table:
             continue
         end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
         return m.end(), end
-    raise ValueError("the entry has no `## aliases` section")
+    raise ValueError(f"the entry has no `## {table}` section")
+
+
+def _with_table(text: str, table: str) -> str:
+    """`text` holding `## {table}`: a text's table is opened, at `proposed`, after
+    the last alias table, where the file had none for that text. Its ratification
+    is the text's own act, so a table this verb opens never starts ratified."""
+    marks = list(_SECTION.finditer(text))
+    if any(m.group(1) == table for m in marks):
+        return text
+    if table == ALIASES:
+        raise ValueError(f"the entry has no `## {ALIASES}` section")
+    tables = [i for i, m in enumerate(marks) if m.group(1).split(":")[0] == ALIASES]
+    at = (marks[tables[-1] + 1].start() if tables and tables[-1] + 1 < len(marks)
+          else len(text))
+    block = (f"## {table}\n\n- status: proposed\n\n"
+             "| form | lang | auto | note |\n|---|---|---|---|\n\n")
+    return text[:at] + block + text[at:]
 
 
 def run_rename(a) -> int:
@@ -973,14 +1008,18 @@ def run_ratify(a) -> int:
     rows = _ratify_cards(a, held)
     for i in ids:
         r = store[i]
-        was = r["status"]
-        if was == "ratified":
-            rows.append({"id": i, "was": was, "now": was, "wrote": False})
-            continue
+        # What this text sees: the identity, and this text's alias table. Either
+        # may be the one still proposed, and `ratify_text` changes whichever is.
+        own = r["alias_texts"].get(stem(a.root))
+        was = ("ratified" if r["status"] == "ratified" and own in (None, "ratified")
+               else "proposed")
         p = Path(r["path"])
         text = p.read_text(encoding="utf-8")
         new = ratify_text(text, a.root)
         if new == text:
+            if was == "ratified":
+                rows.append({"id": i, "was": was, "now": was, "wrote": False})
+                continue
             raise ValueError(f"{p}: no `- status:` line to change")
         if a.commit:
             p.write_text(new, encoding="utf-8")

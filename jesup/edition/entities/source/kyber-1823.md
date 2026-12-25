@@ -1,9 +1,16 @@
 # source:kyber-1823 — Kyber, I
 
-- status: ratified chukchi
+- status: ratified
 - authority: kyber1823
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

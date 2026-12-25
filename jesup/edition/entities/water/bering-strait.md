@@ -1,12 +1,19 @@
 # water:bering-strait — Bering Strait
 
-- status: ratified chukchi
+- status: ratified
 - within: water:bering-sea
 - frame: 180.0 60.0 200.0 70.0
 - link: wikipedia:Bering_Strait
 - link: wikidata:Q11769
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

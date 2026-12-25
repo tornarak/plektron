@@ -1,9 +1,16 @@
 # source:hough-1892 — Hough, Fire-Making
 
-- status: ratified chukchi
+- status: ratified
 - authority: hough1892
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

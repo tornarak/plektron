@@ -1,11 +1,18 @@
 # taxon:vulpes-vulpes — Vulpes vulpes
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:vulpes
 - link: wikidata:Q8332
 - link: wikipedia:Red_fox
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

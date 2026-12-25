@@ -1,11 +1,18 @@
 # taxon:castor-fiber — Castor fiber
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:rodentia
 - link: wikidata:Q181191
 - link: wikipedia:Eurasian_beaver
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,10 +1,17 @@
 # source:hildebrandsson-observations — Hildebrandsson, Observations Météorologiques
 
-- status: ratified chukchi
+- status: ratified
 - part-of: source:vega-1882
 - link: url:https://archive.org/details/vegaexpeditionen01nord
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,12 +1,19 @@
 # people:chukchi — Chukchi
 
-- status: ratified chukchi
+- status: ratified
 - geo: base:chukotka-east-of-meridian
 - geo: langarea:chuk1273
 - link: wikidata:Q106991
 - link: wikipedia:Chukchi_people
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

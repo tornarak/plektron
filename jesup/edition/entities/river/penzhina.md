@@ -1,11 +1,18 @@
 # river:penzhina — Penzhina
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - geo: watershed:penzhina-or-penshina
 - link: wikidata:Q612112
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

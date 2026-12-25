@@ -1,6 +1,6 @@
 # people:siberian-yupik — Siberian Yupik
 
-- status: ratified chukchi
+- status: ratified
 - part-of: people:yupik
 - geo: place:chaplino
 - geo: place:avan
@@ -13,6 +13,13 @@
 - link: wikipedia:Siberian_Yupik
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

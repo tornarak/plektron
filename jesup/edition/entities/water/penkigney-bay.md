@@ -1,6 +1,6 @@
 # water:penkigney-bay — Penkigney Bay
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 64.8167 -172.817
 - link: wikipedia:Penkigney_Bay
@@ -8,6 +8,13 @@
 - link: geonames:4031477
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

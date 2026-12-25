@@ -1,11 +1,18 @@
 # taxon:vulpes — Vulpes
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:carnivora
 - link: wikidata:Q185194
 - link: wikipedia:Vulpes
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

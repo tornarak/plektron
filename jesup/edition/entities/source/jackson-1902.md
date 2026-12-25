@@ -1,9 +1,16 @@
 # source:jackson-1902 — Jackson, II
 
-- status: ratified chukchi
+- status: ratified
 - authority: jackson1902
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

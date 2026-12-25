@@ -1,11 +1,18 @@
 # land:parapolsky-dol — Parapolsky Dol
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - frame: 161.9 58.9333 166.833 62.35
 - link: wikidata:Q1912239
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

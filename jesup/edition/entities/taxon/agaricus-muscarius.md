@@ -1,11 +1,18 @@
 # taxon:agaricus-muscarius — Agaricus muscarius
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:fungi
 - link: wikipedia:Amanita_muscaria
 - link: wikidata:Q21870095
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

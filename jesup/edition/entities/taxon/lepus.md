@@ -1,11 +1,18 @@
 # taxon:lepus — Lepus
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mammalia
 - link: wikidata:Q46076
 - link: wikipedia:Hare
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

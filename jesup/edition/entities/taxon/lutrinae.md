@@ -1,11 +1,18 @@
 # taxon:lutrinae — Lutrinae
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mustelidae
 - link: wikidata:Q200184
 - link: wikipedia:Otter
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

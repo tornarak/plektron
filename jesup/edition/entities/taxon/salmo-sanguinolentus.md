@@ -1,9 +1,16 @@
 # taxon:salmo-sanguinolentus — Salmo sanguinolentus
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:salmonidae
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

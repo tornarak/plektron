@@ -1,6 +1,6 @@
 # people:russians — Russians
 
-- status: ratified chukchi chukchi-materials
+- status: ratified
 - link: wikidata:Q49542
 - link: wikipedia:Russians
 

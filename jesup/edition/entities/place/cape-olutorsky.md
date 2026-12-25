@@ -1,12 +1,19 @@
 # place:cape-olutorsky — Cape Olutorsky
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - geo: 59.823318 166.127115
 - link: geonames:2125456
 - link: wikidata:Q7223363
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

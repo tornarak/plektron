@@ -1,9 +1,16 @@
 # source:andriyevich-1889 — Andriyevich, I, II
 
-- status: ratified chukchi
+- status: ratified
 - authority: andriyevich1889
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,9 +1,16 @@
 # source:nordquist-1882c — Nordquist 1882c
 
-- status: ratified chukchi
+- status: ratified
 - authority: nordquist1882c
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

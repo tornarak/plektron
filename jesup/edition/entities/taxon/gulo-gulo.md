@@ -1,11 +1,18 @@
 # taxon:gulo-gulo — Gulo gulo
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mustelidae
 - link: wikidata:Q14334
 - link: wikipedia:Wolverine
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

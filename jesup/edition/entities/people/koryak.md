@@ -1,6 +1,6 @@
 # people:koryak — Koryak
 
-- status: ratified chukchi chukchi-materials
+- status: ratified
 - geo: langarea:kory1246
 - link: wikipedia:Koryaks
 - link: wikidata:Q281117

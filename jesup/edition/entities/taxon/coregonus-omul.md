@@ -1,11 +1,18 @@
 # taxon:coregonus-omul — Coregonus omul
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:coregonus
 - link: wikidata:Q6714971
 - link: wikipedia:Arctic_cisco
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

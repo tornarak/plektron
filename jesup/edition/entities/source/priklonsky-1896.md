@@ -1,9 +1,16 @@
 # source:priklonsky-1896 — Priklonsky 1896
 
-- status: ratified chukchi
+- status: ratified
 - authority: priklonsky1896
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

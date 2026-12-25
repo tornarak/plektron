@@ -1,9 +1,16 @@
 # institution:us-national-museum — United States National Museum
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q123562561
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

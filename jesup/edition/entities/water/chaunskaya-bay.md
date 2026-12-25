@@ -1,6 +1,6 @@
 # water:chaunskaya-bay — Chaunskaya Bay
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: marine:chaun-bay
 - link: wikipedia:Chaunskaya_Bay
@@ -13,4 +13,12 @@ The [[people:chuvans]] historically lived here.
 
 | form | lang | auto | note |
 |---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
 | Chaun Bay | | yes | |
+

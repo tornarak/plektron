@@ -1,10 +1,17 @@
 # place:karbaschan — Karbaschan
 
-- status: ratified chukchi
+- status: ratified
 - within: river:omolon
 - geo: 65.653364 159.398822
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,11 +1,18 @@
 # taxon:alces-alces — Alces alces
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:mammalia
 - link: wikidata:Q35517
 - link: wikipedia:Moose
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

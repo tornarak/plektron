@@ -1,10 +1,17 @@
 # river:tumanskaya — Tumanskaya
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: watershed:tumanskaya-or-telqap
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

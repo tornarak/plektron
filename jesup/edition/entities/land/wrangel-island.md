@@ -1,12 +1,19 @@
 # land:wrangel-island — Wrangel Island
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: region:wrangel-island
 - link: wikidata:Q106594
 - link: wikipedia:Wrangel_Island
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,9 +1,16 @@
 # people:kavralit — Kavraˊlɪt
 
-- status: ratified chukchi
+- status: ratified
 - part-of: people:chukchi
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

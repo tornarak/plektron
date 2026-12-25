@@ -540,7 +540,7 @@ SHOWN_ELSEWHERE = {
     "slug",  # the identity, in the heading and the code
     "canonical",
     "status",
-    "ratified",  # read into `status` by `load`, for the text being served
+    "alias_texts",  # read into the alias rows by `for_text`, for the text being served
     "links",
     "image",  # the figure under the heading, `_entity.html`
     "aliases",

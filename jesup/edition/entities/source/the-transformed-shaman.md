@@ -1,10 +1,17 @@
 # source:the-transformed-shaman — The Transformed Shaman
 
-- status: ratified chukchi
+- status: ratified
 - part-of: source:bogoras-1900
 - link: text:bogoras-materials/n88
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

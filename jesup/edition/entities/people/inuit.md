@@ -1,6 +1,6 @@
 # people:inuit — Inuit
 
-- status: ratified chukchi
+- status: ratified
 - link: wikipedia:Inuit
 - link: wikidata:Q189975
 
@@ -8,5 +8,13 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
 | Central Eskimo | en | yes | |
 | Netchillirmiut | en | yes | |
+

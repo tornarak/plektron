@@ -1,8 +1,14 @@
 # source:herendeen-communication — Herendeen's communication
 
-- status: ratified chukchi
-
+- status: ratified
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

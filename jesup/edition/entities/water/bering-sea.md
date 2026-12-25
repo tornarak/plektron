@@ -1,9 +1,16 @@
 # water:bering-sea — Bering Sea
 
-- status: ratified chukchi
+- status: ratified
 - geo: marine:bering-sea
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

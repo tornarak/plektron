@@ -1,9 +1,16 @@
 # source:kjellmann-1882 — Kjellmann 1882
 
-- status: ratified chukchi
+- status: ratified
 - authority: kjellmann1882
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

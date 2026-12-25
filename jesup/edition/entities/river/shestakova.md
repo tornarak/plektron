@@ -1,10 +1,17 @@
 # river:shestakova — Shestakova
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - geo: watershed:shestakova-or-egach
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

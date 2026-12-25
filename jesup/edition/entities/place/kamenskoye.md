@@ -1,6 +1,6 @@
 # place:kamenskoye — Kamenskoye
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - geo: 62.4687 166.207
 - link: wikipedia:Kamenskoye,_Kamchatka_Krai
@@ -8,6 +8,13 @@
 - link: geonames:2125034
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,12 +1,19 @@
 # land:ayo — Ayon Island
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 69.79 168.651
 - link: wikidata:Q1166036
 - link: wikipedia:Ayon_Island
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

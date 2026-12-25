@@ -1,10 +1,17 @@
 # place:kinmankauteser — Kinmankauteser
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 69.5992 177.2827
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

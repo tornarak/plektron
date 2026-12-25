@@ -1,9 +1,16 @@
 # source:krause-1881 — Krause, I
 
-- status: ratified chukchi
+- status: ratified
 - authority: krause1881
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

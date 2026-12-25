@@ -1,11 +1,18 @@
 # river:large-chukchee-river — Large Chukchee River
 
-- status: ratified chukchi
+- status: ratified
 - within: land:northeast-siberia
 - geo: watershed:bolshaya-chukochka-or-large-chukchee
 - link: geonames:2126618
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

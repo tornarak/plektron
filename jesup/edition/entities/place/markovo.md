@@ -1,12 +1,19 @@
 # place:markovo — Markovo
 
-- status: ratified chukchi
+- status: ratified
 - within: river:anadyr
 - geo: 64.68 170.42
 - link: wikidata:Q3849656
 - link: wikipedia:Markovo,_Chukotka_Autonomous_Okrug
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

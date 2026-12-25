@@ -1,11 +1,18 @@
 # place:ostrovnoye — Ostrovnoye
 
-- status: ratified chukchi
+- status: ratified
 - within: river:maliy-anyuy
 - geo: 68.1104 164.175
 - link: geonames:2122356
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

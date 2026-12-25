@@ -1,10 +1,17 @@
 # place:pitlekai — Pitlekai
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukotka
 - geo: 67.08 -173.38
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

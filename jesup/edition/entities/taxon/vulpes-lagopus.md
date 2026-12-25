@@ -1,11 +1,18 @@
 # taxon:vulpes-lagopus — Vulpes lagopus
 
-- status: ratified chukchi
+- status: ratified
 - part-of: taxon:vulpes
 - link: wikidata:Q82738
 - link: wikipedia:Arctic_fox
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

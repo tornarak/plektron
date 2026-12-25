@@ -1,11 +1,18 @@
 # land:russian-far-east — Russian Far East
 
-- status: ratified chukchi
+- status: ratified
 - frame: 108 45 190 75
 - link: wikidata:Q609176
 - link: wikipedia:Russian_Far_East
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

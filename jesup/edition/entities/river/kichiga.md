@@ -1,10 +1,17 @@
 # river:kichiga — Kichiga
 
-- status: ratified chukchi
+- status: ratified
 - within: land:kamchatka
 - geo: watershed:kichiga-or-kichin
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

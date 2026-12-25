@@ -1,11 +1,18 @@
 # people:yukaghir — Yukaghir
 
-- status: ratified chukchi
+- status: ratified
 - geo: langarea:sout2750
 - link: wikipedia:Yukaghir_people
 - link: wikidata:Q720386
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

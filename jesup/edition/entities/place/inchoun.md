@@ -1,12 +1,19 @@
 # place:inchoun — Inchoun
 
-- status: ratified chukchi
+- status: ratified
 - within: land:chukchi-peninsula
 - geo: 66.2971 -170.2757
 - link: wikidata:Q2367259
 - link: wikipedia:Inchoun
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

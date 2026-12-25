@@ -1,10 +1,17 @@
 # people:kerek — Kerek
 
-- status: ratified chukchi
+- status: ratified
 - link: wikipedia:Kereks
 - link: wikidata:Q1190792
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

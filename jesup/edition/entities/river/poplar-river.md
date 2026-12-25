@@ -7,6 +7,13 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+
+## aliases: chukchi
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
 | Poplar River | | yes | |
 
 ## gloss

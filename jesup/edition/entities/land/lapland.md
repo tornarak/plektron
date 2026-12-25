@@ -1,10 +1,17 @@
 # land:lapland — Lapland
 
-- status: ratified chukchi
+- status: ratified
 - link: wikidata:Q62132
 - link: wikipedia:Sápmi
 
 ## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
