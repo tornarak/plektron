@@ -13,7 +13,6 @@
 - attaches: page:3-011
 - attaches: page:3-059
 - attaches: page:3-060
-- attaches: page:3-093
 - attaches: page:3-188
 
 ## links
@@ -55,12 +54,16 @@ The categories Bogoras reaches for are [[people:mongoloids]] and
 [[people:physical-anthropology]], say what this edition does and does not claim
 by recording the words at all.
 
-Two of the book's uses are worse than merely dated. 3-060 explains the
-childlessness of Russian–Chukchee marriages on the Kolyma by "the exhaustion of
-vital force", with the scarcity of "blood really Russian and Caucasian" as the
-reason; that is degeneration theory, not observation. 3-093 calls a man "a
-specimen of some lower type of man". Both are worth reading as evidence about
-their author and his period, and neither is evidence about anybody described.
+3-060 reads like degeneration theory and is not. Explaining why most marriages
+between the Chukchee and the Kolyma's Russians are childless, it notes that
+"even in the veins of the so-called Russian, blood really Russian and Caucasian
+is very scarce", and ties the sterility to "the exhaustion of vital force among
+the Russianized natives of the whole Kolyma region". The point is who those
+Russians are: Russianized natives, the [[people:yukaghir]] above all, whose
+decline 1-058 describes — clans dying out, the unmarried disproportionately
+many, the old pursuits given up, famine every spring, a people "considering
+their tribe doomed to destruction". The vital force is the will to live and to
+raise a family, lost to that collapse, and not a property of blood.
 
 ### Modern Follow-Up
 
