@@ -865,7 +865,8 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Qoˊtêrg̣ɪn | ckt | proposed |  |  | a man's name: a teller of incantations taken down in the village of Mɪˊs˙qᴀn in 1900 | "Told by Qoˊtêrg̣ɪn (man) in the village of Mɪˊs˙qᴀn, 1900"; Chukchee informant, unmarked |
 | Kuˊčä-ñeˊut | ckt | proposed |  |  | the name in an incantation of a little old woman, “a Woman of the First Creation” | "a Woman of the First Creation, / Kuˊčä-ñeˊut by name"; Chukchee incantation spirit, unmarked |
 | Ñeˊut | ckt | proposed |  | woman | an obsolete word, used only in composition with names; an ending of women’s names | "Ñeˊut (ñaˊut) means “woman.” It is an obsolete word, used only in composition with the names"; Chukchee names |
-| ñaˊut | ckt | proposed | Ñeˊut |  |  | "Ñeˊut (ñaˊut) means “woman.” It is an obsolete word"; and "in female names, -ñeˊut -ñaˊut"; Chukchee names, unmarked |
+| -ñaˊut | ckt | proposed | Ñeˊut |  |  | "Ñeˊut (ñaˊut) means “woman.” It is an obsolete word"; and "in female names, -ñeˊut -ñaˊut"; Chukchee names, unmarked |
+| ñaˊut | ckt | proposed | Ñeˊut |  |  | "Ñeˊut (ñaˊut) means “woman.” It is an obsolete word" (2-230); the word, where -ñaˊut is its ending in names |
 | añaˊñ-vaˊɪrg̣ɪn | ckt | proposed |  | Godly Substance |  | "look down upon me with the Godly / Substance (añaˊñ-vaˊɪrg̣ɪn)"; built on vaˊɪrg̣ɪn, the book's Chukchee form |
 | Karpaiˊñin | ckt | proposed |  |  | a bird with iron quills called on in an incantation; the author knows nothing else of it beyond a tale's mention of iron feathers | "The bird Karpaiˊñin! there comes Karpaiˊñin with iron quills"; Chukchee incantation, unmarked |
 | êwg̣aˊnvu-vaˊɪrg̣ɪn | ckt | proposed |  | Being of Incantation |  | "the sacrifice to the Being of Incantation (êwg̣aˊnvu-vaˊɪrg̣ɪn)"; built on vaˊɪrg̣ɪn, Chukchee |
@@ -926,19 +927,21 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Poiˊhɪn | ckt | proposed |  | Spear | a personal name taken from a material object | Chukchee name: "Poiˊhɪn, / Spear." |
 | Vaˊlᴇ | ckt | proposed |  | Knife | a personal name taken from a material object | Chukchee name: "Vaˊlᴇ, / Knife." |
 | Titiˊñᴀ | ckt | proposed |  | Needle | a woman's name taken from a material object | Chukchee name: "Titiˊñᴀ (fem.), Needle." |
-| teg̣ɪn | ckt | proposed |  | limit | a suffix of men's names; the sense is the one it has in other compounds | Chukchee name suffix: "In names of males we find -teg̣ɪn -taˊg̣ɪn" |
-| taˊg̣ɪn | ckt | proposed | teg̣ɪn |  |  | Chukchee name suffix: "-teg̣ɪn -taˊg̣ɪn (in other compounds, / signifying “limit”)" |
-| n˙qew | ckt | proposed |  |  | a suffix of men's names, probably from nɪ-nqeˊw-qin “[he is] strong” | Chukchee name suffix: "-n˙qew -n˙qaw (probably from nɪ-nqeˊw-qin" |
-| n˙qaw | ckt | proposed | n˙qew |  |  | Chukchee name suffix: "-n˙qew -n˙qaw (probably from nɪ-nqeˊw-qin" |
+| -teg̣ɪn | ckt | proposed |  | limit | a suffix of men's names; the sense is the one it has in other compounds | Chukchee name suffix: "In names of males we find -teg̣ɪn -taˊg̣ɪn" |
+| -taˊg̣ɪn | ckt | proposed | -teg̣ɪn |  |  | Chukchee name suffix: "-teg̣ɪn -taˊg̣ɪn (in other compounds, / signifying “limit”)" |
+| -n˙qew | ckt | proposed |  |  | a suffix of men's names, probably from nɪ-nqeˊw-qin “[he is] strong” | Chukchee name suffix: "-n˙qew -n˙qaw (probably from nɪ-nqeˊw-qin" |
+| -n˙qaw | ckt | proposed | -n˙qew |  |  | Chukchee name suffix: "-n˙qew -n˙qaw (probably from nɪ-nqeˊw-qin" |
 | nɪ-nqeˊw-qin | ckt | proposed |  | [he is] strong |  | Chukchee verb form: "nɪ-nqeˊw-qin, “[he is] strong”" |
-| wg̣i | ckt | proposed |  |  | a suffix of men's names, of unknown origin | Chukchee name suffix: "-wg̣i -wg̣ê (origin unknown)" |
-| wg̣ê | ckt | proposed | wg̣i |  |  | Chukchee name suffix: "-wg̣i -wg̣ê (origin unknown)" |
-| ñeˊut | ckt | proposed | Ñeˊut | woman | a suffix of women's names; an obsolete word used only in composition | Chukchee suffix of women's names: "in female names, -ñeˊut -ñaˊut" |
-| ññe | ckt | proposed |  | woman | a suffix of women's names | Chukchee suffix of women's names: "-ññe -ñña, -ñe -ña (all / signifying “woman”)" |
-| ñña | ckt | proposed | ññe |  |  | Chukchee suffix of women's names: "-ññe -ñña, -ñe -ña (all / signifying “woman”)" |
-| ñe | ckt | proposed |  | woman | the form the word for “woman” takes in combination, as in women's names | Chukchee: "-ñe -ña (all / signifying “woman”)"; "Ñew-miˊrg̣ɪn (ñe, ñew, “woman”)" |
-| ña | ckt | proposed | ñe |  |  | Chukchee: "-ñe -ña (all / signifying “woman”)"; "It has only / the word ñeˊus˙qät (“woman”); in combination, also -ñew, -ñaw, -ñe, -ña" |
-| tvaˊal | ckt | proposed |  | repose | a verbal stem used as a suffix of names, listed among those of women's names | Chukchee suffix: "-tvaˊal (verbal stem signifying “repose”)" |
+| -wg̣i | ckt | proposed |  |  | a suffix of men's names, of unknown origin | Chukchee name suffix: "-wg̣i -wg̣ê (origin unknown)" |
+| -wg̣ê | ckt | proposed | -wg̣i |  |  | Chukchee name suffix: "-wg̣i -wg̣ê (origin unknown)" |
+| -ñeˊut | ckt | proposed | Ñeˊut | woman | a suffix of women's names; an obsolete word used only in composition | Chukchee suffix of women's names: "in female names, -ñeˊut -ñaˊut" |
+| -ññe | ckt | proposed |  | woman | a suffix of women's names | Chukchee suffix of women's names: "-ññe -ñña, -ñe -ña (all / signifying “woman”)" |
+| -ñña | ckt | proposed | -ññe |  |  | Chukchee suffix of women's names: "-ññe -ñña, -ñe -ña (all / signifying “woman”)" |
+| -ñe | ckt | proposed |  | woman | the form the word for “woman” takes in combination, as in women's names | Chukchee: "-ñe -ña (all / signifying “woman”)"; "Ñew-miˊrg̣ɪn (ñe, ñew, “woman”)" |
+| ñe | ckt | proposed |  | woman | the form the word for “woman” takes in combination | "Ñew-miˊrg̣ɪn (ñe, ñew, “woman”)" (3-004); the element, where -ñe is the ending of women's names |
+| ñew | ckt | proposed | ñe |  |  | "Ñew-miˊrg̣ɪn (ñe, ñew, “woman”)" (3-004) |
+| -ña | ckt | proposed | -ñe |  |  | Chukchee: "-ñe -ña (all / signifying “woman”)"; "It has only / the word ñeˊus˙qät (“woman”); in combination, also -ñew, -ñaw, -ñe, -ña" |
+| -tvaˊal | ckt | proposed |  | repose | a verbal stem used as a suffix of names, listed among those of women's names | Chukchee suffix: "-tvaˊal (verbal stem signifying “repose”)" |
 | Qoraˊwg̣ê | ckt | proposed |  |  | a man's name, from qoraˊñɪ “reindeer”; one so called adopted his younger brother's little son | Chukchee name, unmarked: "Qoraˊwg̣ê, from qoraˊñɪ (“reindeer”)"; "one Qoraˊwg̣ê adopted the / little son of his younger brother" |
 | qoraˊñɪ | ckt | proposed |  | reindeer |  | Chukchee word: "qoraˊñɪ (“reindeer”)" |
 | Nuten˙qeˊw | ckt | proposed |  | strong on the ground |  | "in the Chukchee language" context of Names; "Nuten˙qeˊw (“strong on the ground”)", unmarked name |
@@ -990,7 +993,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Yaˊaʟaᵋn | ckt | proposed |  | behind-goer |  | unmarked in the Chukchee relationship table: "Yaˊaʟaᵋn (“behind-goer”). Descendant" |
 | Miˊrg̣ɪn | ckt | proposed |  | Grandfather and great-uncle |  | unmarked in the Chukchee relationship table: "Miˊrg̣ɪn¹ Grandfather and great-uncle" |
 | Ñew-miˊrg̣ɪn | ckt | proposed |  | Grandmother and great-aunt |  | unmarked: "Ñew-miˊrg̣ɪn (ñe, ñew, “woman”) Grandmother and great-aunt" |
-| ñew | ckt | proposed | ñe | woman |  | "Ñew-miˊrg̣ɪn (ñe, ñew, “woman”)"; p.037 "in combination, also -ñew, -ñaw, -ñe, -ña" for the Chukchee word ñeˊus˙qät |
+| -ñew | ckt | proposed | -ñe | woman |  | "Ñew-miˊrg̣ɪn (ñe, ñew, “woman”)"; p.037 "in combination, also -ñew, -ñaw, -ñe, -ña" for the Chukchee word ñeˊus˙qät |
 | ᴇndiˊw | ckt | proposed |  | Uncle … paternal and maternal | also a man’s name: a Chukchee wanderer of a happy and serene disposition | unmarked term in the Chukchee list of relationship: "ᴇndiˊw Uncle,² paternal and maternal"; also a Chukchee wanderer's name: "ᴇndiˊw / by name" |
 | ᴇččaiˊ | ckt | proposed |  | Aunt … paternal and maternal |  | unmarked term in the Chukchee list of relationship: "ᴇndiˊw Uncle,² paternal and maternal. / ᴇččaiˊ" |
 | ᴇʟɪˊhɪn | ckt | proposed |  | Father |  | unmarked relationship term: "ᴇʟɪˊhɪn (address: aˊtê, “papa”)" |
@@ -1052,7 +1055,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | yɪlhɪʟoˊo-tɵˊmg̣ɪn | ckt | proposed |  | male cousin twice removed |  | unmarked term: "yɪlhɪʟoˊo-tɵˊmg̣ɪn, “male cousin twice removed,”" |
 | čičeˊtkin | ckt | proposed |  | kinsman |  | unmarked term: "or čičeˊtkin, čičeˊʟeñ, “kinsman.”" |
 | čičeˊʟeñ | ckt | proposed |  | kinsman |  | unmarked term: "čičeˊtkin, čičeˊʟeñ, “kinsman.”" |
-| lqäl | ckt | proposed |  | intended for | a suffix that designates all degrees of step-relations | unmarked suffix: "the suffix -lqäl, meaning / “intended for.”" |
+| -lqäl | ckt | proposed |  | intended for | a suffix that designates all degrees of step-relations | unmarked suffix: "the suffix -lqäl, meaning / “intended for.”" |
 | ᴇʟɪˊhɪlqäl | ckt | proposed |  | step-father |  | unmarked term: "ᴇʟɪˊhɪlqäl, “step-father;”" |
 | ᴇʟaˊlqäl | ckt | proposed |  | step-mother … another wife of my father | the second sense is in polygamous families | unmarked term: "ᴇʟaˊlqäl, step-mother,”" |
 | eˊkkelqäl | ckt | proposed |  | step-son |  | unmarked term: "eˊkkelqäl, “step-son;”" |
@@ -1153,7 +1156,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | totaiñoˊrkɪn | ckt | proposed |  | thou acquirest the swelling on the membrum virile |  | "expressed in the Chukchee language by a special verb, totaiñoˊrkɪn" |
 | Tɪnpuˊurg̣ɪn | ckt | proposed |  |  | a man’s name: a Chukchee whose autobiographical narrative the author published | "an autobiographical narrative by a Chukchee, Tɪnpuˊurg̣ɪn" |
 | Aiˊhɪnto | ckt | proposed |  |  | a man’s name: the master of a camp in Tɪnpuˊurg̣ɪn’s narrative | "[the master of the camp]" in the Chukchee narrative by Tɪnpuˊurg̣ɪn; unmarked Chukchee name |
-| ñaw | ckt | proposed | ñe | woman | a combining form of ñeˊus˙qät (“woman”), used in compounds | "in combination, also -ñew, -ñaw, -ñe, -ña" of the word ñeˊus˙qät, "the Chukchee language" context |
+| -ñaw | ckt | proposed | -ñe | woman | a combining form of ñeˊus˙qät (“woman”), used in compounds | "in combination, also -ñew, -ñaw, -ñe, -ña" of the word ñeˊus˙qät, "the Chukchee language" context |
 | Yaˊnřa-ñaw | ckt | proposed |  | separate woman | any woman who for the time being has no husband: a girl, a widow or a divorced woman | "Yaˊnřa-ñaw (“separate woman”) is used for any woman"; unmarked native term |
 | ayaaˊkᴇlên | ckt | proposed |  |  | in the phrase yep ayaaˊkᴇlên (“not yet put in use”), a paraphrase for “chastity” | "yep ayaaˊkᴇlên (“not yet / put in use”)"; unmarked paraphrase for Chukchee "chastity" |
 | ɪnaˊn-tam-vaˊɪrg̣ɪn | ckt | proposed |  | Best thing (in the world) | said by the Chukchee of sexual life | "characteristic of the Chukchee, both male and female"; "Best thing (in the / world)” (ɪnaˊn-tam-vaˊɪrg̣ɪn)" |
@@ -2450,7 +2453,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | куӄанне́lкан | ckt | proposed |  | рубецъ отъ о́броти |  | "куӄанне́lкан «рубецъ отъ о́броти»" |
 | та-пађты-ӈ-е́чһын | ckt | proposed |  | орудіе для дѣланія саней |  | "та-пађты-ӈ-е́чһын «орудіе для дѣланія саней» — изъ глагольной основы" |
 | пађты | ckt | proposed |  | сани |  | "основы существительнаго пађты — сани, употребляемой только слитно" |
-| ӈ | ckt | proposed |  |  | a suffix of the active verb, in the analysis of the word for a tool for making sledges | "activi verbi -ӈ и суффикса instrumenti ечһын"; verb suffix in the analysis of a Chukchi tongue-twister word |
+| -ӈ | ckt | proposed |  |  | a suffix of the active verb, in the analysis of the word for a tool for making sledges | "activi verbi -ӈ и суффикса instrumenti ечһын"; verb suffix in the analysis of a Chukchi tongue-twister word |
 | ечһын | ckt | proposed |  |  | the suffix of the instrument, in the analysis of the word for a tool for making sledges | "суффикса instrumenti ечһын. Подъ этимъ орудіемъ подразумѣвается" |
 | Ђцэ́пыт | ckt | proposed | Ђрэ́пыт |  |  | song № 46 "Въ женскомъ произношеніи. Въ мужскомъ произношеніи.", taken down "отъ чукчанки Чэ́јвуӈэ" |
 | Ђрэ́пыт | ckt | proposed |  | Пѣсни | "Songs"; the heading of a set of songs, in the male pronunciation; women say Ђцэ́пыт | "Ђцэ́пыт. Ђрэ́пыт." the heading of the songs, women's and men's pronunciation, "Записано отъ чукчанки Чэ́јвуӈэ на р. Молондѣ." |

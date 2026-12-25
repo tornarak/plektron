@@ -975,3 +975,30 @@ def test_a_ruled_tier1_break_is_offered_as_the_generator_sets_it(tmp_path, monke
     ])
     got = [(t["line"], t["text"]) for t in tier1_terms("2-117", tmp_path, keys=False)]
     assert got == [(0, nfd("Karaˊtko-vaˊɪrg̣ɪn")), (1, nfd("êwg̣anvaˊtɪrg̣ɪn"))]
+
+
+def test_a_suffix_keeps_the_hyphen_that_says_it_is_one(tmp_path):
+    """2-245's account of names: `-teg̣ɪn -taˊg̣ɪn` are endings, and the form is
+    the ending. A hyphen opening a token is never a break's in a text that sets
+    the break's hyphen at the line end."""
+    from harness.context import tier1_terms
+    _gt_page(tmp_path, "2-245", [
+        ("In names of males we find -teg̣ɪn -taˊg̣ɪn (in other compounds,", 400, 1774),
+    ])
+    got = [t["text"] for t in tier1_terms("2-245", tmp_path, keys=False)]
+    assert got == [nfd("-teg̣ɪn"), nfd("-taˊg̣ɪn")]
+
+
+def test_a_line_opening_hyphen_is_the_breaks_where_the_text_sets_it_there(tmp_path):
+    """The Materials set the break's hyphen at the head of the next line, so a
+    token opening a line with one is no suffix."""
+    import json
+
+    from harness.context import tier1_terms
+    from harness.layout import _project
+    (tmp_path / "project.json").write_text(
+        json.dumps({"stem": "chukchi", "hyphen_leads": True}), encoding="utf-8")
+    _project.cache_clear()
+    _gt_page(tmp_path, "2-245", [("-taˊg̣ɪn is one", 400, 1774)])
+    got = [t["text"] for t in tier1_terms("2-245", tmp_path, keys=False)]
+    assert nfd("-taˊg̣ɪn") not in got

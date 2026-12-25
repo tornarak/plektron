@@ -544,6 +544,17 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
                                             and rules.on("apostrophe_unlicensed")))))):
                 # After the whole-token test, which is about the printed token.
                 tok = cut(tok)
+                # **A suffix keeps the hyphen that says it is one**: `-teg̣ɪn`,
+                # `-ñeˊut` in 2-245's account of names. A break's hyphen ends a
+                # line, so one opening a token is the book's mark that this is an
+                # ending, not a word, and the form is the ending: the span, its
+                # language row and its lexicon card. **Except at the head of a line
+                # in a text that sets the break's hyphen there** (`hyphen_leads`,
+                # the Materials' `-рэ́мкын`): that hyphen is the break's.
+                at_head = text.lstrip().startswith(printed_tok)
+                if (printed_tok.lstrip(EDGE_PUNCT.replace("-", "")).startswith("-" + tok)
+                        and not (lead and at_head)):
+                    tok = "-" + tok
                 out.append({"index": len(out) + 1, "line": rec["index"],
                             "text": tok})
     return _with_keys(out, root, idx) if keys else out
