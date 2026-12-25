@@ -55,11 +55,7 @@
    differently depending on which half it landed in. #}
 {% if tail_items %}
 <div class='authorities-tail'>
-  <p class='draft-note'><span class='draft-tag'>not printed here</span> — the
-  section above closes with the book's own provision, <em>{{
-  '"For other authorities see references in the text."' }}</em> These are works
-  printed elsewhere in the book and not in {{ run.title | lower }}. The folio in
-  the margin is where each one is actually set.</p>
+  <p class='draft-note'><span class='draft-tag' title='the section above closes with the book&#39;s own provision, &quot;For other authorities see references in the text.&quot; These are set elsewhere in the book, at the folio in the margin'>not printed here</span></p>
   <ul class='authorities'>
   {{ authority_items(tail_items) }}
   </ul>

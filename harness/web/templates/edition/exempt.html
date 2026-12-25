@@ -38,11 +38,8 @@
    human ruled, and the sentence `LEAF_NOTES` gives that kind. A leaf whose kind
    this build does not know still says "not a text page", which is what every one
    of these pages said before the kinds existed. #}
-<p class='draft-note'><span class='draft-tag'>{{ kind or 'not a text page' }}</span>
-— {% if kind_note %}{{ kind_note }}{% else %}scan {{ ref }} is not a page of text,
-so there is no prose here to read.{% endif %}
-{% if plates %}Its {{ plates | length }} figure(s) are below.{% elif kind !=
-'blank' %}The whole leaf is shown.{% endif %}</p>
+<p class='draft-note'><span class='draft-tag' title='scan {{ ref }} is not a page of text'>{{ kind or 'not a text page' }}</span>
+{%- if kind_note %} — {{ kind_note }}{% endif %}</p>
 
 {% if plates %}
 <article class='plates'>
@@ -77,11 +74,9 @@ so there is no prose here to read.{% endif %}
    scan is the evidence neither was allowed to change. Offering only the first
    would leave the page's own provenance unreachable from the page. #}
 {% if editor_leaf %}
-<p class='draft-note'><span class='draft-tag'>editor's version</span> — this leaf
-has been worked on by hand.{% if leaf_layers %} Shown as two layers built from
-the <a href='{{ leaf_url }}' target='_blank' rel='noopener'>full-resolution
-master</a>.{% endif %} <a href='{{ base }}/page/{{ ref }}.png'
-target='_blank' rel='noopener'>The raw scan</a> is unchanged.</p>
+<p class='draft-note'><span class='draft-tag' title='worked on by hand{% if leaf_layers %}, shown as two layers built from the full-resolution master{% endif %}; the raw scan is unchanged'>editor's version</span>
+{%- if leaf_layers %} · <a href='{{ leaf_url }}' target='_blank' rel='noopener'>master</a>{% endif %}
+· <a href='{{ base }}/page/{{ ref }}.png' target='_blank' rel='noopener'>raw scan</a></p>
 {% endif %}
 {# A master is 21 MB, which is not a thing to hand a browser, so where the split
    exists the page loads the two layers and stacks them — linework over colour,

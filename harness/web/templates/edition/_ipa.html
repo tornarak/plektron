@@ -14,22 +14,14 @@
 {% if ipa %}
 {% if ipa.value %}
 <div class='ipa'>
-  <span class='val' lang='und-fonipa'>/{{ ipa.value }}/</span>
+  <span class='val' lang='und-fonipa'{% if ipa.hedged %} title='the source gives two values for {{ ipa.hedged | join(", ") }}; this is the first'{% endif %}>/{{ ipa.value }}/</span>
   {%- if ipa.speakable %}
   <button class='speak' data-audio='{{ base }}/{{ ipa.audio }}'
-    title='espeak-ng reading the imputed phonemes — there is no voice for this language,
-so this is a sketch of a sketch'>&#128266;</button>
+    title='espeak-ng reading the imputed phonemes, with no voice for this language'>&#128266;</button>
   {%- endif %}
-  <span class='pill imputed'>imputed</span>
+  <span class='pill imputed' title='by rule from the notation, not heard'>imputed</span>
 </div>
-{% if ipa.hedged %}
-<div class='meta'>the source gives two values for
-{% for h in ipa.hedged %}<code>{{ h }}</code>{% if not loop.last %}, {% endif %}{% endfor %};
-the first is what is shown</div>
-{% endif %}
 {% else %}
-<div class='meta'>no pronunciation imputed — no rule reaches
-{% for c in ipa.unresolved %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %},
-and a partial one is not shown</div>
+<div class='meta' title='no rule reaches {{ ipa.unresolved | join(", ") }}, and a partial reading is not shown'>no IPA</div>
 {% endif %}
 {% endif %}

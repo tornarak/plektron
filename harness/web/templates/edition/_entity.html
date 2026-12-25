@@ -100,7 +100,7 @@
    nobody has resolved, which is the work outstanding. #}
 {% if mentions.rows %}
 {# One line: the newline a wrap would put here lands in the rendered text. #}
-<div class='meta'>mentioned on {{ mentions.pages }} of {{ mentions.swept }} page(s), {{ mentions.total }} time(s):</div>
+<div class='meta' title='{{ mentions.total }} time(s), on {{ mentions.pages }} of the {{ mentions.swept }} page(s) available'>on {{ mentions.pages }} page(s):</div>
 <ul class='lines'>{% for m in mentions.rows %}
 <li><a href='{{ base }}/page/{{ m.ref }}'>{{ m.ref }}</a>
     {%- if not static %}
@@ -117,12 +117,11 @@
 {% else %}
 {# A bare zero cannot be told from "never mentioned", and today it means one of
    two other things entirely. #}
-<p class='meta'>Not mentioned on any of the {{ mentions.swept }} page(s) available
-here.</p>
+<p class='meta' title='on none of the {{ mentions.swept }} page(s) available'>not mentioned</p>
 {% endif %}
 {{ ann.blocks(supplements) }}
 {% if rec.status != 'ratified' and not static %}
-<div class='ratify-row'><button class='ratify' data-id='{{ ident }}'>ratify — a
-rule may then link its forms</button></div>
+<div class='ratify-row'><button class='ratify' data-id='{{ ident }}'
+title='a rule may then link its forms'>ratify</button></div>
 {% endif %}
 {% endif %}

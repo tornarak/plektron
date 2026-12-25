@@ -9,15 +9,13 @@
 {% if card_h == 'h1' %}{{ crumbs.trails(trails) }}{% endif %}
 {# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. #}
 {% set h = card_h | default('h4') %}
-<{{ h }}>{{ rec.title }}{% if rec.status != 'ratified' %}<span class='pill {{ rec.status }}'>{{ rec.status }}</span>{% endif %}</{{ h }}>
-<div class='meta'>{% if not static %}<code>{{ ident }}</code> · {% endif %}<span>{{ rec.class }}</span>,
-  shown {{ rec.placement }} of what it attaches to</div>
-{% if rec.status != 'ratified' %}
-{# The status pill alone reads as bookkeeping. What a reader actually needs to
-   know is that this text appears nowhere else yet — an unratified notice
-   attaches to nothing, which is the whole of what ratification changes. #}
-<p class='meta'>Proposed, so it appears on no page, card or section — only here.</p>
-{% endif %}
+{# What a reader needs of the status is that an unratified notice attaches to
+   nothing yet, which is the whole of what ratification changes: the pill's
+   title says it. #}
+<{{ h }}>{{ rec.title }}{% if rec.status != 'ratified' %}<span class='pill {{ rec.status }}'
+  title='appears on no page, card or section yet, only here'>{{ rec.status }}</span>{% endif %}</{{ h }}>
+<div class='meta'>{% if not static %}<code>{{ ident }}</code> · {% endif %}<span
+  title='shown {{ rec.placement }} of what it attaches to'>{{ rec.class }}</span></div>
 <div class='gloss'>{{ summary_html | safe }}</div>
 {% if full_html %}<div class='gloss'>{{ full_html | safe }}</div>{% endif %}
 {% if rec.links %}

@@ -1547,7 +1547,7 @@ def test_an_entity_card_says_where_it_is_mentioned(server):
     page(root, "1-030", "<pb n='2'/><p>They wintered at Markova that year.</p>")
     body = get(base + "/entity/place/markova")
 
-    assert "mentioned on 2 of 2 page(s), 2 time(s)" in body
+    assert "2 time(s), on 2 of the 2 page(s) available'>on 2 page(s):" in body
     assert "1-021" in body and "1-030" in body
     assert "1 linked" in body                     # the 1-021 `<rs>`
     assert "<mark>Markova</mark>" in body         # the 1-030 alias hit
@@ -1560,7 +1560,7 @@ def test_no_mention_says_how_many_pages_it_looked_at(server):
     base, root = server
     entry(root, "person:ghost", aliases=[("Nobody", True)])
     body = get(base + "/entity/person/ghost")
-    assert "Not mentioned on any of the 1 page(s)" in body
+    assert "on none of the 1 page(s) available'>not mentioned" in body
 
 
 def test_a_linked_mention_is_not_also_counted_unlinked(server):
@@ -1590,7 +1590,7 @@ def test_the_mention_list_is_capped_and_says_what_it_left_out(server):
 
     # `MENTIONS` rows, of which 1-021 sorts first and is the linked one.
     assert body.count("<mark>Markova</mark>") == MENTIONS - 1
-    assert f"mentioned on {MENTIONS + 4} of {MENTIONS + 4} page(s)" in body
+    assert f"on {MENTIONS + 4} of the {MENTIONS + 4} page(s)" in body
     assert f"and {4} more page(s)" in body
     assert "harness entity" not in body
 
@@ -1603,7 +1603,7 @@ def test_several_mentions_on_one_page_are_one_row_with_a_count(server):
                         "past Markova again.</p>")
     body = get(base + "/entity/place/markova")
 
-    assert "mentioned on 2 of 2 page(s), 4 time(s)" in body
+    assert "4 time(s), on 2 of the 2 page(s)" in body
     assert "3 unlinked" in body
     assert body.count(">1-030</a>") == 1
 
@@ -1881,7 +1881,7 @@ def test_a_lexicon_card_says_that_nothing_stands_behind_it(server):
     rule whether or not anybody has written a word."""
     base, root = server
     got = get(base + "/partial" + attest(root, "Uweˊlen"))
-    assert "No editor's note" in got and "Chukchi" in got
+    assert "Chukchi" in got
 
 
 def test_every_field_in_a_record_reaches_the_card(tmp_path):
@@ -2161,9 +2161,8 @@ def test_an_unwritten_unjudged_form_still_renders_a_card(server):
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the", "second settlement"])
     got = get(base + "/partial" + lex("Kuluˊči"))
-    assert "language not yet identified" in got
+    assert "class='meta'>Chukchi" not in got
     assert "south of" in got and "1-042" in got
-    assert "No editor's note" in got
 
 
 def test_a_tier1_alias_links_to_its_card_only_where_the_lexicon_holds_it(server):
@@ -2249,7 +2248,6 @@ def test_an_editors_note_reaches_the_card(server):
     path = note(root, "Kuluˊči", "A bay on the [[place:markova]] side.")
     got = get(base + "/partial" + path)
     assert "A bay on the" in got
-    assert "No editor's note" not in got
 
 
 def _forms(root: Path, rows: list[str]) -> None:
@@ -2347,7 +2345,7 @@ def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
     order = [bare.index(f"data-ref='people:{s}'>") for s in ("koryak", "russians",
                                                               "americans")]
     assert order == sorted(order)
-    assert "The usual sense comes first." in bare
+    assert "the usual sense first" in bare
     # The way back: the member's own card names the word, and its lent row
     # points to the card rather than carrying a note of its own.
     own = c.get("/edition/partial/entity/people/americans").text

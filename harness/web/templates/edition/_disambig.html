@@ -14,9 +14,7 @@
 {% if lore %}<div class='gloss lore'>{% if lore_status == 'proposed'
   %}<span class='pill proposed' title='drafted; not yet ratified by the editor'>proposed</span> {%
   endif %}{{ lore | safe }}</div>{% endif %}
-<p class='dim'>The book uses this name for {{ members | length }} different entries; the
-sentence decides which.{% if ranked %} The usual sense comes first.{% endif %}</p>
-<ul class='disambig'>
+<ul class='disambig' title='the sentence decides which{% if ranked %}; the usual sense first{% endif %}'>
 {% for m in members %}
 <li><a class='ent' data-ref='{{ m.id }}' href='{{ base }}/{{ addr.entity(m.id) }}'>{{ m.canonical }}</a>
   <span class='pill cls' data-ref='{{ m.id }}'>{{ m.cls }}</span>
@@ -24,7 +22,7 @@ sentence decides which.{% if ranked %} The usual sense comes first.{% endif %}</
 {% endfor %}
 </ul>
 {% if lore and lore_status == 'proposed' and not static %}
-<div class='ratify-row'><button class='ratify' data-id='{{ ident }}'>ratify the
-account — the edition then shows it as the editor's</button></div>
+<div class='ratify-row'><button class='ratify' data-id='{{ ident }}'
+title="the edition then shows the account as the editor's">ratify</button></div>
 {% endif %}
 {% endif %}

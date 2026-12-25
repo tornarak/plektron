@@ -16,23 +16,18 @@
 <h1 class='view-title'>{{ asked }}</h1>
 
 {% if candidates %}
-<p class='draft-note'><span class='draft-tag'>disagreement</span> — more than one
-page records {{ asked }}, and nothing here can say which is right. Both are
-below.</p>
+<p class='draft-note'><span class='draft-tag' title='nothing here can say which is right'>disagreement</span> — more than one page records {{ asked }}</p>
 <ul>{% for c in candidates %}<li><a href='{{ base }}{{ c.url }}{% if c.anchor
   %}#{{ c.anchor }}{% endif %}'>{{ c.ref }}</a>{% if not static %} — {{ c.witness }}{% endif %}</li>{% endfor %}</ul>
 
 {% elif nearest %}
-<p>No page records {{ asked }}. A scan's number and the printed folio are
-separate, and neither can be worked out from the other, so a folio is known only
-where a page says what page it is. The nearest that are recorded:</p>
+<p title='a scan&#39;s number and the printed folio are separate, so a folio is known only where a page says what page it is'>No page records {{ asked }}. The nearest that do:</p>
 <ul class='nearest'>{% for n in nearest %}<li><a href='{{ base }}{{ n.url }}{% if n.anchor
   %}#{{ n.anchor }}{% endif %}'>folio {{ n.folio }}</a> — {{ n.ref }}
   {% if not static %}<span class='witness'>({{ n.witness }})</span>{% endif %}</li>{% endfor %}</ul>
 
 {% else %}
-<p>{{ why or "No page records " ~ asked ~ ", and no recorded folio
-is near enough to be worth naming." }}</p>
+<p>{{ why or "No page records " ~ asked ~ "." }}</p>
 {% endif %}
 
 <p><a href='{{ base }}/'>← the edition</a></p>

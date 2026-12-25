@@ -48,12 +48,6 @@
 </li>
 {% endfor %}
 </ul>
-<p class='meta note-small'>Inside a class, an entry nests under what it sits
-within where that parent is in the same class — a people's branches under the
-people. An entry whose parent is in another class sits at the top of its own, and
-its card names the parent. At each level, proposed entries come first: they have
-not yet been read against the pages they came from, and are not linked from the
-text until they have.</p>
 {% endif %}
 {% if disambigs is defined and (disambigs or disambig_only) and (disambig_only or not one_class) %}
 {# The cards a contested name links to. Derived from the claims, so there is no
@@ -75,9 +69,6 @@ text until they have.</p>
 {% endfor %}
 </ul></li>
 </ul>
-<p class='meta note-small'>A name the book uses for more than one entry links to
-its card, which lists them; the sentence decides which is meant. Where the card
-gives an account of the word, the usual sense comes first.</p>
 {% endif %}
 </div>
 {% endblock %}

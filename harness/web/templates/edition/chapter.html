@@ -28,8 +28,7 @@
 {# Said on the page: a leaf with no text to show says so where it falls, and the
    chapter counts them, so a reader is not left to find the gaps. #}
 {% if gaps %}
-<p class='draft-note'>{{ gaps }} leaf/leaves hold no text that can be shown here,
-and say so where they fall.</p>
+<p class='draft-note' title='each says so where it falls'>{{ gaps }} leaf/leaves with no text to show</p>
 {% endif %}
 {# Wherever the run sets any English (`translated`, counted by the renderer);
    the scan it points to is the run's first leaf. #}

@@ -2320,8 +2320,9 @@ def _text_link_html(row: str, root: Path) -> str:
                                layout.lang(t))
         name = entry.get("title_en") or entry.get("title") or tid
         label = f"{label}, {entry['number']}. {name}" if entry.get("number") else f"{label}, {name}"
-    return (f"<div class='meta'><a class='out intertext' href='{escape(href)}'>"
-            f"<span class='site'>↗</span>Read it in this edition: {escape(label)}</a></div>")
+    return (f"<div class='meta'><a class='out intertext' href='{escape(href)}' "
+            f"title='read it in this edition'><span class='site'>↗</span>"
+            f"{escape(label)}</a></div>")
 
 
 def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
