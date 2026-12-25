@@ -1578,6 +1578,17 @@ def margin_numbers(recs: list[dict], root: Path, ref: str) -> dict[int, tuple[st
     column is `zones_rule.row_column`'s, the median left edge of the page's full
     lines, measured here and never copied.
 
+    **The overhang is the witness, not the count.** The numbers mostly run in
+    fives, but not only: 1-152 sets `12`, 1-082 `128`, 1-136 `18` and 1-184 `7`
+    beside a text's last lines, each 100 px out in the margin like the fives. Over
+    the *Materials* the overhang lifts those four and nothing else the fives did not
+    (2026-12-25).
+
+    **A number keyed as a line of its own**, outside the column the same way,
+    numbers the text line its box overlaps most, and leaves the prose: 1-177's `15`,
+    which the print sets raised between two lines. Where no line overlaps it, or
+    that line has a number already, it stays where it is.
+
     Only a text whose zones were derived by that rule carries `text_rule`, so a
     book without one — *The Chukchee* — gets nothing from this.
     """
@@ -1598,20 +1609,33 @@ def margin_numbers(recs: list[dict], root: Path, ref: str) -> dict[int, tuple[st
         return {}
     pad = rule["number_pad"]
     out: dict[int, tuple[str, str]] = {}
-    for r in recs:
-        if not (r.get("zone") or "").startswith("MainZone") or r.get("hpos") is None:
-            continue
+    body = [r for r in recs if (r.get("zone") or "").startswith("MainZone")
+            and r.get("hpos") is not None]
+    lone = []
+    for r in body:
         text = r.get("text") or ""
         toks = text.split()
-        if len(toks) < 2:
-            continue
         left, right = int(r["hpos"]), int(r["hpos"]) + int(r["width"])
-        if (toks[0].isdigit() and int(toks[0]) % 5 == 0
-                and left <= x0 - pad):
+        if len(toks) == 1 and toks[0].isdigit() and (right <= x0 or left >= x0 + measure):
+            lone.append(r)      # wholly outside the column
+        elif len(toks) < 2:
+            continue
+        elif toks[0].isdigit() and left <= x0 - pad:
             out[r["index"]] = (toks[0], text.lstrip()[len(toks[0]):].lstrip())
-        elif (toks[-1].isdigit() and int(toks[-1]) % 5 == 0
-                and right >= x0 + measure + pad):
+        elif toks[-1].isdigit() and right >= x0 + measure + pad:
             out[r["index"]] = (toks[-1], text.rstrip()[:-len(toks[-1])].rstrip())
+
+    def overlap(a: dict, b: dict) -> int:
+        top = max(int(a["vpos"]), int(b["vpos"]))
+        return min(int(a["vpos"]) + int(a["height"]), int(b["vpos"]) + int(b["height"])) - top
+
+    for n in lone:
+        best = max((r for r in body if r is not n and len((r.get("text") or "").split()) > 1),
+                   key=lambda r: overlap(n, r), default=None)
+        if best is None or overlap(n, best) <= 0 or best["index"] in out:
+            continue
+        out[best["index"]] = (n["text"].strip(), best.get("text") or "")
+        out[n["index"]] = (n["text"].strip(), "")
     return out
 
 

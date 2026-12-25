@@ -243,6 +243,43 @@ def test_a_margin_number_needs_the_overhang_as_well_as_the_number(tmp_path):
     assert got == {2: ("5", "мѣщаютъ. По приходѣ")}
 
 
+def _margin_page(tmp_path):
+    cfg = chukchi_zone_config()
+    cfg["text_rule"] = {"number_pad": 40}
+    write_zone_config(tmp_path, cfg)
+    from harness import zones_config as zc
+    measure = int(zc.part_spec(cfg, "1-058")["measure"])
+
+    def rec(i, text, hpos=300, width=measure, vpos=None, height=40):
+        return {"index": i, "zone": "MainZone-P", "text": text, "hpos": hpos,
+                "width": width, "vpos": 100 * i if vpos is None else vpos,
+                "height": height}
+    return rec, 300, measure
+
+
+def test_a_margin_number_off_the_fives_is_taken_on_its_overhang(tmp_path):
+    """1-152 sets `12` beside a text's last lines, out in the margin like a five."""
+    rec, x0, measure = _margin_page(tmp_path)
+    recs = [rec(0, "full line one here"), rec(1, "full line two here"),
+            rec(2, "12 ваго народа спутникъ", x0 - 100, measure + 100)]
+    assert gen.margin_numbers(recs, tmp_path, "1-152") == {
+        2: ("12", "ваго народа спутникъ")}
+
+
+def test_a_number_keyed_as_its_own_line_numbers_the_line_it_overlaps(tmp_path):
+    """1-177's `15`, raised between two lines in the right margin: the line its box
+    overlaps more takes the number, and the number leaves the prose."""
+    rec, x0, measure = _margin_page(tmp_path)
+    recs = [rec(0, "full line one here"), rec(1, "боки пришли первыми", vpos=100),
+            rec(2, "15", x0 + measure + 30, 90, vpos=125, height=30),
+            rec(3, "конечно, первая пришла", vpos=150)]
+    assert gen.margin_numbers(recs, tmp_path, "1-177") == {
+        1: ("15", "боки пришли первыми"), 2: ("15", "")}
+    # Inside the column it is prose's, and stays.
+    recs[2] = rec(2, "15", x0 + 200, 90, vpos=125, height=30)
+    assert gen.margin_numbers(recs, tmp_path, "1-177") == {}
+
+
 def test_a_book_without_the_text_rule_has_no_margin_numbers(tmp_path):
     write_zone_config(tmp_path)
     recs = [{"index": 0, "zone": "MainZone-P", "text": "5 lines", "hpos": 0,
