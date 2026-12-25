@@ -2957,6 +2957,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | кэў | ckt | proposed |  |  | the old sea shaman's sung call at a ceremony, in a tale | the shaman's song: "кэў, кэў, кэў!» зоветъ, зоветъ, зоветъ" |
 | Кэрђынэку | ckt | proposed |  | Свѣтъ | "Light", called on to appear in a shaman's song; the ending эку is added to names to ascribe them to the tan'gy | sung by the shaman in the Chukchi tale: "«Свѣтъ [Кэрђынэку]⁴) явись!»"; the footnote says the ending marks the name as a таньгинскій spirit's: "желаютъ приписать ихъ таньгамъ" |
 | Ђык-та́м | ckt | proposed |  |  | a cry in the song of the seal son-in-law's shaman performance, in a tale | song in the Chukchi tale: "Запѣлъ дружокъ: «Ђык-та́м! э-ђэ-ђэ́!" |
+| ђык | ckt | proposed |  |  | the Raven's exclamation in a Chukchi tale | "Говоритъ воронъ: «ђык! Ну-ка, на иную" (1-364); the reading the editor's, 2026-12-25, where «Бык» was keyed |
 | э-ђэ-ђэ́ | ckt | proposed |  |  | a sung refrain in a shaman performance, in a tale | the friend's song: "э-ђэ-ђэ́! Ђык-та́м! э-ђэ-ђэ́!" |
 | Јыlму́урђын | ckt | proposed |  | Разсѣшна |  | eagle's name in the Chukchi tale: "Пришелъ орелъ по имени Јыlму́урђын" |
 | Bílli | ckt | proposed | bílli |  |  | eagle's cry in the Chukchi tale: "«Bílli, bílli, / bílli!» поетъ орелъ" |
