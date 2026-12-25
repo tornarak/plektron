@@ -698,3 +698,13 @@ def test_the_line_or_page_after_a_text_is_not_marked():
 
 def test_the_commentary_heading_is_not_a_reference():
     assert _texts("Примѣчанія къ № 1.") == []
+
+
+def test_a_french_volume_s_number_is_not_a_text():
+    """1-211: Radloff's paper is in `Mémoires … Tome III, №10`."""
+    assert _texts("VII-e Série. Tome III, №10. Всѣ образцы фразъ") == []
+
+
+def test_a_document_number_is_not_a_text():
+    """1-049 transcribes a document numbered `№8712`; the texts stop at 168."""
+    assert _texts("Секретарь Герасимъ Некрасовъ. №8712. М. П.") == []

@@ -3525,7 +3525,7 @@
       "author_printed": "named",
       "title": "Nippon",
       "title_en": null,
-      "lang": "de",
+      "lang": null,
       "year": null,
       "place": null,
       "container": null,
@@ -3533,7 +3533,7 @@
       "ref": null,
       "folio": null,
       "printed": [],
-      "note": "NOT PRINTED IN Authorities Quoted: keyed from the body, where it is cited at chukchi-2-186, under folio 9's 'For other authorities see references in the text'. Every field is the footnote's as printed and nothing is from outside the book. The author's initials are as printed.",
+      "note": "NOT PRINTED IN Authorities Quoted: keyed from the body, where it is cited at chukchi-2-186, under folio 9's 'For other authorities see references in the text'. Every field is the footnote's as printed and nothing is from outside the book. The author's initials are as printed. The book does not say what language the work is in.",
       "doi": null,
       "url": null
     },
@@ -3567,7 +3567,7 @@
       "author_printed": "named",
       "title": null,
       "title_en": null,
-      "lang": "de",
+      "lang": null,
       "year": 1906,
       "place": "New-York",
       "container": "Boas Anniversary Volume",
@@ -3575,7 +3575,7 @@
       "ref": null,
       "folio": null,
       "printed": [],
-      "note": "NOT PRINTED IN Authorities Quoted: keyed from the body, where it is cited at chukchi-2-220, on the distribution of 'Scapulimantia', under folio 9's 'For other authorities see references in the text'. Every field is the footnote's as printed and nothing is from outside the book. The article's title is not printed.",
+      "note": "NOT PRINTED IN Authorities Quoted: keyed from the body, where it is cited at chukchi-2-220, on the distribution of 'Scapulimantia', under folio 9's 'For other authorities see references in the text'. Every field is the footnote's as printed and nothing is from outside the book. The article's title is not printed, nor its language.",
       "doi": null,
       "url": null
     },
@@ -3729,8 +3729,8 @@
     {
       "key": "sternberg1893",
       "cited_as": [],
-      "author": null,
-      "author_printed": null,
+      "author": "L. Sternberg",
+      "author_printed": "named",
       "title": "The Giliak of Saghalien",
       "title_en": null,
       "lang": "ru",
@@ -3741,7 +3741,7 @@
       "ref": null,
       "folio": null,
       "printed": [],
-      "note": "NOT PRINTED IN Authorities Quoted: keyed from the body, where it is cited at chukchi-3-074, by title only, under folio 9's 'For other authorities see references in the text'. Every field is the footnote's as printed and nothing is from outside the book. In Russian; the title is given in English.",
+      "note": "NOT PRINTED IN Authorities Quoted: keyed from the body, where it is cited at chukchi-3-074, by title in the footnote, its author named in the sentence that carries the marker ('Thus, L. Sternberg¹ mentions'), under folio 9's 'For other authorities see references in the text'. Every field is the footnote's as printed and nothing is from outside the book. In Russian; the title is given in English.",
       "doi": null,
       "url": null
     },
@@ -4094,12 +4094,10 @@
     },
     {
       "key": "schwatka",
-      "cited_as": [
-        {"name": "Schwatka", "volume": null, "short_title": null}
-      ],
-      "author": "Schwatka",
-      "author_printed": "named",
-      "title": "Search",
+      "cited_as": [],
+      "author": null,
+      "author_printed": null,
+      "title": "Schwatka’s Search",
       "title_en": null,
       "lang": "en",
       "year": null,
@@ -4109,7 +4107,7 @@
       "ref": null,
       "folio": null,
       "printed": [],
-      "note": "NOT PRINTED IN Authorities Quoted: keyed from the body, where it is cited at chukchi-3-070, as 'Schwatka’s Search', under folio 9's 'For other authorities see references in the text'. Every field is the footnote's as printed and nothing is from outside the book. The title is the one word the footnote prints after the name; whether Schwatka is the author or the subject the print does not say.",
+      "note": "NOT PRINTED IN Authorities Quoted: keyed from the body, where it is cited at chukchi-3-070, as 'Schwatka’s Search', under folio 9's 'For other authorities see references in the text'. Every field is the footnote's as printed and nothing is from outside the book. `title` is the footnote's whole phrase: whether Schwatka is the author or the subject the possessive does not say, so `author` is empty.",
       "doi": null,
       "url": null
     },

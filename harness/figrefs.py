@@ -219,8 +219,14 @@ _TEXT_HEAD = re.compile(r"№№?\s*(?=\d)")
 _TEXT_SEP = re.compile(r"\s*(?:,|\bи\b|[-–—])\s*")
 
 #: **A journal's issue is not a text**: `Извѣстія …, т. X, № 3` (1-024) is
-#: volume X, number 3. The volume in front of the sign is what says so.
-_ISSUE = re.compile(r"(?:\bт\.|\bтомъ|\bвып\.|\bвыпускъ)\s*[IVXLC\d]+\s*,?\s*\Z")
+#: volume X, number 3, and `Mémoires … Tome III, №10` (1-211) is Radloff's. The
+#: volume in front of the sign is what says so, in either language.
+_ISSUE = re.compile(r"(?:\bт\.|\bтомъ|\bвып\.|\bвыпускъ|\bTome|\bBd\.|\bVol\.)"
+                    r"\s*[IVXLC\d]+\s*,?\s*\Z")
+
+#: A text's number. **Three digits at most**: the book's texts stop at 168, and
+#: `№8712` on 1-049 is the number of a transcribed document.
+_TEXT_NUM = re.compile(r"(\d{1,3})(?!\d)")
 
 #: **Nor is the commentary's own heading**, `Примѣчанія къ № 1.`: it names the
 #: text the notes under it belong to, which is the run it stands in.
@@ -323,7 +329,7 @@ def scan(text: str) -> list[dict]:
                 or _NOTES_HEAD.search(text, max(0, m.start() - 24), m.start()):
             continue
         pos, run = m.end(), []
-        while (n := _FOLIO.match(text, pos)) is not None:
+        while (n := _TEXT_NUM.match(text, pos)) is not None:
             out.append({"start": n.start(1), "end": n.end(1), "kind": "text",
                         "number": n.group(1), "plate": ""})
             run.append(n)

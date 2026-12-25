@@ -726,7 +726,7 @@ in this file and in `authorities.py` before.
 
 `harness find authority` is the reader. It searches `cited_as`, then `author`, then the
 titles, then the printed blocks, reports which of those caught each hit, and
-**returns all of them** — 106 sigla over 76 names means a single answer would be
+**returns all of them** — 105 sigla over 75 names means a single answer would be
 manufactured, and no hit at all is a legitimate outcome on an open list. It
 resolves nothing; a human reads the candidates.
 
@@ -749,8 +749,8 @@ not a string**, because the surface form in the body is not the form printed her
   `Krasheninnikoff, II, p. 49.` in the same apparatus, so the comma carries no
   information: `authorities.parse_citation` splits on commas and whitespace alike and
   asks the same question of every token. Hence `volume` as its own field, and hence a
-  siglum printed over several volumes splits into one entry per volume — 76 printed
-  sigla, 106 `cited_as` entries, the footnotes' forms of the body-keyed works among
+  siglum printed over several volumes splits into one entry per volume — 75 printed
+  sigla, 105 `cited_as` entries, the footnotes' forms of the body-keyed works among
   them.
 - **Most references are not sigla at all.** They are indirect prose — "Krause reports
   that…" — carrying the name alone, no volume, no short title, no footnote. A resolver

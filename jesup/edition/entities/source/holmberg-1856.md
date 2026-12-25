@@ -1,4 +1,4 @@
-# source:holmberg-1856 — Holmberg, Über die Völker des Russischen Amerika
+# source:holmberg-1856 — Holmsberg, Über die Völker des Russischen Amerika
 
 - status: proposed
 - authority: holmberg1856

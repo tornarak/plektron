@@ -2522,7 +2522,7 @@ resolving unchanged the day that chapter becomes a run with a page of its own �
 which is the chapter's name, `/chapter/xii/religious-ideas`.
 
 **The 1900 *Materials* cites its own texts by number**, `№ 57`, and their notes
-as `№ 4, прим. 12`: 216 and 36 marks over the generated pages, 2026-12-25. `№` is furniture and the numeral the
+as `№ 4, прим. 12`: 214 and 36 marks over the generated pages, 2026-12-25. `№` is furniture and the numeral the
 handle, on the plate's terms; the numbers run 1–168 across all three Sections
 with none repeated, so a numeral names one text, and a note is scoped by the text
 before it (`cRef="№ 4"`) because every text numbers its notes from 1. `/text/{n}`
