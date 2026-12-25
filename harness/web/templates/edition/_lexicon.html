@@ -27,15 +27,12 @@
 {% include "edition/_ipa.html" %}
 
 {# What the language table says the form means (`_reading`): the book's words
-   in quotes, then the note on them. A model's reading at every rank, and the
-   card says so, since nobody proofreads them one by one. #}
+   in quotes, then the note on them, and the rank as the small tag a property
+   carries (`.resp`): a model's at every rank, nobody proofreading them. #}
 {% if reading %}
 <div class='gloss reading'>{% if reading.gloss %}“{{ reading.gloss }}”{% endif %}
-{%- if reading.gloss and reading.note %} — {% endif %}{{ reading.note }}</div>
-<div class='meta'>{% if reading.gloss %}the book's words{% if reading.note %}, and a
-note on them{% endif %}{% else %}a note on what the book says{% endif %}
-{%- if reading.from %}, under <span class='tier1'>{{ reading.from }}</span>{% endif %}
-· <span class='pill proposed'>a model's reading</span></div>
+{%- if reading.gloss and reading.note %} — {% endif %}{{ reading.note }}
+<span class='resp' title="a model's reading of the page, checked by no one">#llm</span></div>
 {% endif %}
 {% if word %}
 <div class='meta'>another spelling of <a class='tier1 lex' data-key='{{ word }}'

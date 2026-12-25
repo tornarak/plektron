@@ -2264,14 +2264,14 @@ def _forms(root: Path, rows: list[str]) -> None:
 
 
 def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
-    """The gloss and gloss-note out of `forms.md`, marked as a model's reading;
+    """The gloss and gloss-note out of `forms.md`, tagged `#llm`;
     a spelling shows its word's, and each card names the other."""
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the", "Kuluˊčɪ shore"])
     _forms(root, ["| Kuluˊči | ckt | proposed |  | bay | a bay on the coast |  |",
                   "| Kuluˊčɪ | ckt | proposed | Kuluˊči |  |  |  |"])
     head = unicodedata.normalize("NFC", get(base + "/partial" + lex("Kuluˊči")))
-    assert "“bay” — a bay on the coast" in head and "a model's reading" in head
+    assert "“bay” — a bay on the coast" in head and ">#llm</span>" in head
     assert "also spelled" in head
     spelt = unicodedata.normalize("NFC", get(base + "/partial" + lex("Kuluˊčɪ")))
     assert "“bay”" in spelt and "another spelling of" in spelt

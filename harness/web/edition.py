@@ -2838,9 +2838,8 @@ def _form_at(request: Request, name: str) -> str:
 
 def _reading(root: Path, form: str) -> dict:
     """What `forms.md` says the form means, for its card: the gloss and gloss-note
-    (`reading`, its word's where the form is a spelling of one, `from` naming
-    that word), the word it is a spelling of, and the word's other spellings that
-    have a card. All `#llm`: a model's reading, which the card says."""
+    (`reading`, its word's where its own row has none), the word it is a
+    spelling of, and the word's other spellings that have a card. All `#llm`."""
     from ..rulings import glossing_row
     rows = stores.form_table(root)
     r = rows.get(form)
@@ -2850,8 +2849,7 @@ def _reading(root: Path, form: str) -> dict:
     head = r.word or form
     carded = set(stores.lexicon_addresses(root).values())
     return {
-        "reading": ({"gloss": g.gloss, "note": g.gloss_note,
-                     "from": g.form if g.form != form else ""} if g else None),
+        "reading": {"gloss": g.gloss, "note": g.gloss_note} if g else None,
         "word": r.word if r.word in carded else "",
         "spellings": sorted(f for f, x in rows.items()
                             if f != form and f in carded
