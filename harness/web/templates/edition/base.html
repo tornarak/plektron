@@ -128,7 +128,8 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
     <a href='{{ base }}/entities'>encyclopedia</a>
     <a href='{{ base }}/lexicon'>lexicon</a>
     <a href='{{ base }}/atlas'>atlas</a>
-    <a href='{{ base }}/annotations'>annotations</a>{% if home %}
+    <a href='{{ base }}/annotations'>annotations</a>{% if has_tellers %}
+    <a href='{{ base }}/informants'>tellers</a>{% endif %}{% if home %}
     <a href='{{ home }}'>all editions</a>{% endif %}
   </nav>
 </footer>

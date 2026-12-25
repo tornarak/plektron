@@ -1,0 +1,39 @@
+{% extends "edition/base.html" %}
+{% block title %}{{ card_title }} — {{ work.short }}{% endblock %}
+
+{% block main %}
+{% include "edition/_sidebar.html" %}
+<div id='primary'>
+<h1 class='view-title' title='who each text was taken down from, where and when, as the line closing it prints it'>{{ card_title }}</h1>
+{# One section per teller, most texts first. A place links to its card where the
+   ledger names one; the printed line stands in the tooltip, as the record keys it. #}
+{% for t in tellers %}
+<h2 id='{{ t.id }}'>{{ t.name }}</h2>
+<p class='teller-meta'>{{ t.people }}{% if t.jesup %} · <i>The Chukchee</i>: {{ t.jesup }}{% endif %}
+  · {{ t.texts | length }} text{{ "" if t.texts | length == 1 else "s" }}</p>
+<table>
+<tr><th>no.</th><th>text</th><th>where</th><th>when</th><th>page</th></tr>
+{% for i in t.texts %}
+<tr title='{{ i.printed }}'>
+  <td>{{ i.number }}</td>
+  <td>{% if i.url %}<a href='{{ i.url }}'>{{ i.title }}</a>{% else %}{{ i.title }}{% endif %}</td>
+  <td>{% if i.place_url %}<a href='{{ i.place_url }}'>{{ i.place }}</a>{% else %}{{ i.place }}{% endif %}</td>
+  <td>{{ i.when }}</td>
+  <td>{% if i.ref %}<a href='{{ base }}/page/{{ i.ref }}'>{{ i.ref }}</a>{% endif %}</td>
+</tr>
+{% endfor %}
+</table>
+{% endfor %}
+{% if unattributed or sections %}
+<h2 id='unattributed'>Told by no one named</h2>
+{% if sections %}<p>Section {{ sections | join(', ') }} names no teller: its retellings were taken
+  down from the words of various interpreters.</p>{% endif %}
+{% if unattributed %}
+<ul>
+{% for u in unattributed %}<li><a href='{{ u.url }}'>{{ u.number }}. {{ u.title }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endif %}
+</div>
+{% endblock %}

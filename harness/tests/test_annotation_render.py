@@ -423,3 +423,23 @@ def test_every_parsed_key_is_rendered_or_declared(client):
         if key in shown_elsewhere or not isinstance(value, str) or not value:
             continue
         assert value in html, f"{key} is parsed and never shown"
+
+
+def test_the_tellers_page_is_the_ledgers_and_only_where_a_ledger_is(client):
+    """`/informants` sets the informant ledger as an apparatus page, one
+    section per teller; a text with no ledger has no such page and no link."""
+    import json
+    root, make = client
+    assert make().get("/edition/informants").status_code == 404
+    assert "/edition/informants" not in make().get("/edition/").text
+    (root / "edition").mkdir(exist_ok=True)
+    (root / "edition" / "informants.json").write_text(json.dumps({
+        "narrators": [{"id": "aivan", "name": "Айванъ", "sex": "m", "people": "чукча"}],
+        "records": [{"item": "x", "ref": "1-021", "narrator": "aivan",
+                     "printed": "Записано отъ чукчи Айвана.", "where": {"place": "the tract"},
+                     "year": 1896}],
+        "unattributed": {}}, ensure_ascii=False), encoding="utf-8")
+    html = make().get("/edition/informants").text
+    assert "<h2 id='aivan'>Айванъ</h2>" in html and "Chukchee" in html
+    assert "the tract" in html and "1896" in html
+    assert "/edition/informants" in make().get("/edition/").text

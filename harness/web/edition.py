@@ -53,6 +53,7 @@ from .. import (
 from .. import annotations as annots
 from .. import edition_ui as ui
 from .. import figures as F
+from .. import informants as informants_store
 from ..detectors import _fold, resolve_break_hyphens
 from ..entities import (
     DISAMBIG,
@@ -173,6 +174,8 @@ def _ctx(request: Request, **kw) -> dict:
                              for r in tei_html._sorted_refs(
                [r for r, k in stores.leaf_kinds(_root(request)).items() if k == "map"])), None),
            "work": work,
+           # The tellers' page, on a text whose items name them.
+           "has_tellers": (Path(root) / informants_store.PATH).exists(),
            # The translation's authors, for the disclaimer; None where none.
            "translators": stores.translators(root),
            # The landing page above this text, on a site that has one.
@@ -2624,6 +2627,64 @@ def _ann_macro():
 
 #: A class's heading, as the index and its class page print it.
 _ANN_TITLES = {"notice": "Notices", "supplement": "Supplements"}
+
+
+#: The ledger's `people`, as a reader of the English needs it.
+_PEOPLE_EN = {"чукча": "Chukchee", "чукчанка": "Chukchee woman"}
+
+
+@router.get("/informants")
+def informants_page(request: Request):
+    """Who told each text: the informant ledger (`edition/informants.json`) as
+    a page of the apparatus, one section per teller. The tellers are the
+    ledger's and not the encyclopedia's: what the book records of them is a
+    line closing a text, and the ledger is that line's store.
+
+    A text with no ledger, a monograph, has no such page.
+    """
+    root = _root(request)
+    doc = informants_store.load(root)
+    if doc is None:
+        raise HTTPException(404, "this text records no tellers")
+    base = _base(request)
+    toc = {e["id"]: e for e in load_toc(root) if e.get("id")}
+    store = stores.load(root)
+
+    def item(r: dict) -> dict:
+        e = toc.get(r.get("item"), {})
+        w = r.get("where") or {}
+        ent = store.get(w.get("entity") or "")
+        return {"number": e.get("number", ""), "title": e.get("title_en") or e.get("title", ""),
+                "url": f"{base}/toc/{r['item']}" if r.get("item") in toc else "",
+                "ref": r.get("ref", ""), "printed": r.get("printed", ""),
+                "place": (ent or {}).get("canonical") or w.get("place") or "",
+                "place_url": (f"{base}/entity/{w['entity'].replace(':', '/', 1)}"
+                              if ent else ""),
+                "when": " ".join(str(x) for x in (r.get("season"), r.get("year")) if x)}
+
+    by: dict[str, list[dict]] = {}
+    for r in doc.get("records", []):
+        by.setdefault(r.get("narrator"), []).append(item(r))
+    tellers = [{"id": n["id"], "name": n.get("name", ""),
+                "people": _PEOPLE_EN.get(n.get("people", ""), n.get("people", "")),
+                "jesup": (n.get("jesup") or {}).get("form", ""),
+                "texts": by.get(n["id"], [])}
+               for n in doc.get("narrators", [])]
+    tellers.sort(key=lambda t: (-len(t["texts"]), t["id"]))
+    told = {r.get("item") for r in doc.get("records", [])}
+    un = doc.get("unattributed") or {}
+    unattributed = [{"number": toc.get(i, {}).get("number", ""),
+                     "title": toc.get(i, {}).get("title_en") or toc.get(i, {}).get("title", ""),
+                     "url": f"{base}/toc/{i}"}
+                    for i in (un.get("items") or []) if i not in told]
+    title = "Tellers"
+    return templates.TemplateResponse(
+        request, "edition/informants.html",
+        _ctx(request, tellers=tellers, unattributed=unattributed,
+             sections=un.get("sections") or [], card_title=title,
+             meta={"title": f"{title} — {stores.work(root)['title']}",
+                   "description": "Who each text was taken down from, where and when, "
+                                  "as the line closing it prints it."}))
 
 
 @router.get("/annotations")

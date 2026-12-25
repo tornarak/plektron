@@ -287,7 +287,10 @@ glyphs: `detectors` (which of the Jesup-only checks run), `tier2_scripts` and
 **`informants.py`** — the informant ledger, `edition/informants.json`: its load,
 its census by narrator and its gate, `edition informants`. The parse of each
 record is held to the printed line it came from; `docs/apparatus.md` owns the
-shape.
+shape. The reading view sets it as the tellers' page, `/informants`
+(`web/edition.informants_page`): one section per teller, each text with its
+place linked where `where.entity` names a card. The tellers stay the ledger's,
+not the encyclopedia's (the editor, 2026-12-25).
 
 **`refs.py`** — the `PP-NNN` contract: `parse_ref`, `norm_ref`, `ref_in`,
 `parse_context`, `figure_number`, the folio reader `_folio_in`, and the
