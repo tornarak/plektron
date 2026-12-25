@@ -584,18 +584,48 @@ def _opens_comment(ref: str, root: Path) -> str:
     return f'      <!-- opens: {rec["opens"]} (measured off the raster: data/opens.json) -->'
 
 
+#: The block kinds that open an element of their own wherever they stand, so a
+#: page opening on one may still take the label witness from the band below.
+_OPENING_KINDS = frozenset({"heading", "title"})
+
+
 def _zone_opens(ref: str, root: Path) -> str:
     """`continued` or `fresh` off the keyed label of the page's first prose band
     that sets a line, or `""` where it has none. The `zone-opens:` witness, for a
-    page other than the one being built."""
+    page other than the one being built.
+
+    **A page opening on an Other band ruled as flow has no label witness.** The
+    convention for an element crossing a page (the editor, 2026-12-24): the same
+    Other kind on both pages, and the seam ruled `continues` — the kind stated on
+    each page, never inferred from the neighbour. A quotation, a paragraph, a
+    table or verse at the head of a page may be that continuation, and the label
+    of the prose band *below* it says nothing about the gap, so reading it there
+    called 3-055's quotation `fresh` and nothing asked. The band is ruled when a
+    `rulings/blocks.md` row or a patch starts on its first line; a heading or a
+    title, or an Other band nothing rules yet, is passed over as before."""
     ocr, _ = _inputs(ref, root)
     recs = page_lines(ocr, root, ref=ref)
     bands = _bands(ref, root)
     buckets = _assign(recs, bands)
+    head = True
     for b, k in zip(bands, buckets[:-1], strict=True):
-        if b["label"] in PROSE and any((r.get("text") or "").strip()
-                                       and not r.get("in_figdesc") for r in k):
+        set_lines = [r for r in k if (r.get("text") or "").strip()
+                     and not r.get("in_figdesc")]
+        if not set_lines or b["label"] in APPARATUS_ZONES:
+            continue
+        if b["label"] in PROSE:
             return "continued" if b["label"] == "MainZone-Continued" else "fresh"
+        if head and b["label"] == OTHER_ZONE:
+            # Only the band the page opens on: a quotation below a heading is
+            # opened by the heading, and the label below answers as before.
+            flow_starts = (
+                {f for (r, f, _), v in rulings.blocks(root).items()
+                 if r == ref and v.kind not in _OPENING_KINDS}
+                | {f for (r, f, _) in rulings.patches(root) if r == ref})
+            first = set_lines[0].get("line_id") or f"#{set_lines[0]['index']}"
+            if first in flow_starts:
+                return ""
+        head = False
     return ""
 
 
@@ -620,10 +650,18 @@ def text_neighbour(ref: str, root: Path, step: int) -> str | None:
         return nxt if ocr.exists() and zones.exists() else None
 
 
+#: A `rulings/seams.md` ruling → the verdict the generator marks by.
+SEAM_VERDICTS = {"continues": "continued", "resumes": "resumed", "fresh": "fresh"}
+#: The verdicts under which an element runs across the gap.
+RUNS_ON = ("continued", "resumed")
+
+
 def seam_verdict(ref: str, root: Path,
                  ruled: dict | None = None) -> tuple[str, str]:
     """`(verdict, basis)` for the gap *before* `ref`: does a paragraph or quotation
-    run across it? `verdict` is `continued`, `fresh`, or `""` (unsettled).
+    run across it? `verdict` is `continued`, `resumed`, `fresh`, or `""`
+    (unsettled). `resumed` — an element runs across and its unit does not, a list
+    going on at a new item — is a ruling's alone: no witness reads a container.
 
     **Two witnesses, and a ruling where they do not settle it.** The measured
     first-line indent (`data/opens.json`, `zones opens`) and the keyed zone label
@@ -638,8 +676,7 @@ def seam_verdict(ref: str, root: Path,
     from .zones import zones_digest
     ruled = rulings.seams(root) if ruled is None else ruled
     if ref in ruled:
-        g = ruled[ref][0]
-        return ("continued" if g == "continues" else "fresh"), "ruled"
+        return SEAM_VERDICTS[ruled[ref][0]], "ruled"
     rec = load_opens(root).get("pages", {}).get(ref)
     ink = (OPENS_MEANS.get(rec["opens"])
            if rec and rec.get("zones") == zones_digest(ref, root) else None)
@@ -653,7 +690,7 @@ def seam_verdict(ref: str, root: Path,
 
 #: The flow elements a seam marks, and what a page's edge may hold beside them.
 #: A commentary note's `<ab>` is one: the note runs across a page as prose does.
-_FLOW = re.compile(r"^\s*<(?:p|quote|ab)(?=[\s>])")
+_FLOW = re.compile(r"^\s*<(?:p|quote|ab|list|table)(?=[\s>])")
 
 
 def _in_commentary(folio: str | None, toc: list[dict]) -> bool:
@@ -733,42 +770,102 @@ def _commentary_tail(body: list[str], before: str, folio: str | None,
 _FURNITURE = re.compile(r"^\s*(?:<(?:pb|milestone|figure|note|gap)\b|<!--)")
 
 
-def _mark_seams(body: list[str], before: str, after: str) -> list[str]:
-    """`@part` on the page's first and last flow element, from the verdicts on
-    the gaps either side: `F` began earlier, `I` runs past, `M` both. A page
-    edge holding something other than a paragraph or a quotation (a list, a
-    table) is left unmarked — `att.fragmentable` does not reach it."""
+def _mark_seams(body: list[str], before: str, after: str, ref: str = "",
+                nxt: str = "") -> list[str]:
+    """The seam on the page's first and last flow element, from the verdicts on
+    the gaps either side.
+
+    **A paragraph is parted**: `@part` `F` began earlier, `I` runs past, `M` both,
+    under `continued` only — a paragraph cannot resume.
+
+    **A container is linked** — a `<quote>`, `<list>` or `<table>`, none of them in
+    `att.fragmentable` — under `continued` and `resumed` both: `@next` on the
+    half that runs out, pointing at the next page's first of its kind, and that
+    half's `xml:id`. Both are ordinal 1 by construction, the element being its
+    page's first flow element; `validate` recomputes the id and resolves the
+    pointer. Only the forward link: `@prev` would need the previous page's
+    count of the kind, which this page's build does not have. **Its unit runs on
+    under `continued` alone** (`seam.UNITS`): a quotation's paragraph parted as
+    above, a list's item or a table's row linked the same way as its container.
+    Same kind on both sides is the convention (`rulings/blocks.md`); a link that
+    meets another kind resolves to nothing, and `validate` says so."""
     def edge(order) -> int | None:
         for i in order:
             if _FURNITURE.match(body[i]):
                 continue
             return i if _FLOW.match(body[i]) else None
         return None
-    first = edge(range(len(body))) if before == "continued" else None
-    last = edge(range(len(body) - 1, -1, -1)) if after == "continued" else None
+    first = edge(range(len(body))) if before in RUNS_ON else None
+    last = edge(range(len(body) - 1, -1, -1)) if after in RUNS_ON else None
     out = list(body)
     for i in {i for i in (first, last) if i is not None}:
-        # A `<quote>` is outside TEI's `att.fragmentable`: its first or last `<p>`
-        # carries the seam (`seam.part_bearer`), the paragraph that runs across.
-        # A commentary note's seam is on its `<ab>`: `<note>` is not in
-        # `att.fragmentable`, and the `<ab>` is the block that runs across.
-        if re.match(r"^\s*<ab(?=[\s>])", out[i]):
-            ps = [re.search(r"<ab(?=[\s>])", out[i])]
-        else:
-            ps = list(re.finditer(r"<p(?=[\s>])", out[i]))
-        if not ps:
+        if _LINKED_HEAD.match(out[i]) or 'source="patches/' in out[i].split(">", 1)[0]:
+            out[i] = _link_block(out[i], before if i == first else "",
+                                 after if i == last else "", ref, nxt)
             continue
-        if not re.match(r"^\s*<quote", out[i]):
-            ps = ps[:1]
-        bits: dict[int, list[bool]] = {}
-        if i == first:
-            bits.setdefault(ps[0].end(), [False, False])[0] = True
-        if i == last:
-            bits.setdefault(ps[-1].end(), [False, False])[1] = True
-        for at in sorted(bits, reverse=True):
-            part = PART_OF_BITS[tuple(bits[at])]
-            out[i] = f'{out[i][:at]} part="{part}"{out[i][at:]}'
+        opens = before == "continued" and i == first
+        closes = after == "continued" and i == last
+        if not (opens or closes):
+            continue
+        # A paragraph, or a commentary note's `<ab>`: `<note>` is not in
+        # `att.fragmentable`, and the `<ab>` is the block that runs across.
+        m = (re.match(r"^\s*<ab(?=[\s>])", out[i])
+             or re.search(r"<p(?=[\s>])", out[i]))
+        if m is None:
+            continue
+        at = m.end()
+        out[i] = f'{out[i][:at]} part="{PART_OF_BITS[(opens, closes)]}"{out[i][at:]}'
     return out
+
+
+#: A block whose seam is a link: a container outside `att.fragmentable`.
+_LINKED_HEAD = re.compile(r"^\s*<(?:quote|list|table)(?=[\s>])")
+
+
+def _link_block(block: str, opens: str, closes: str, ref: str, nxt: str) -> str:
+    """One edge block, its seam written (`_mark_seams`). `opens` and `closes` are
+    the verdicts on the gap before and after where this block touches it, else
+    `""`. A patch's block may hold several top-level elements, so the first
+    touches the gap before and the last the gap after."""
+    from lxml import etree
+
+    from .seam import UNITS, unit_bearer
+    w = etree.fromstring(f"<w>{block}</w>")
+    kids = [k for k in w if isinstance(k.tag, str)]
+    if not kids:
+        return block
+
+    def mark(el, before: str, after: str) -> None:
+        name = etree.QName(el).localname
+        if name in ("p", "ab"):
+            if part := PART_OF_BITS[(before == "continued", after == "continued")]:
+                el.set("part", part)
+            return
+        if name not in UNITS:
+            return
+        if before in RUNS_ON and ref:
+            el.set(XML_ID, f"{name}-{ref}-1")
+        if after in RUNS_ON and nxt:
+            el.set("next", f"#{name}-{nxt}-1")
+        head, tail = unit_bearer(el, "first"), unit_bearer(el, "last")
+        if name == "quote":
+            # Its paragraph is parted, as a paragraph is anywhere.
+            for u in {id(x): x for x in (head, tail) if x is not None}.values():
+                mark(u, before if u is head else "", after if u is tail else "")
+            return
+        unit = UNITS[name]
+        if before == "continued" and head is not None and ref:
+            head.set(XML_ID, f"{unit}-{ref}-1")
+        if after == "continued" and tail is not None and nxt:
+            tail.set("next", f"#{unit}-{nxt}-1")
+
+    if kids[0] is kids[-1]:
+        mark(kids[0], opens, closes)
+    else:
+        mark(kids[0], opens, "")
+        mark(kids[-1], "", closes)
+    return (w.text or "") + "".join(etree.tostring(k, encoding="unicode", with_tail=True)
+                                    for k in w)
 
 
 def _producer(ref: str, root: Path) -> provenance.Producer:
@@ -2048,6 +2145,12 @@ def build(ref: str, root: Path = Path("."),
     #: The last body band's label, apparatus aside: an attribution moves only when
     #: it closes the untranscribed stream.
     last_label: str | None = None
+    #: What each band that set text resolved to, in reading order: its label for
+    #: a prose band, and for `MainZone-Other` the answer the generator found —
+    #: the ruled kind, `heading` by the ToC, `patch`, or `unresolved`. The page's
+    #: two ends are `tei gaps --edges`' census (`Consulted.edges`): a seam whose
+    #: side opens or closes on an Other band is one neither witness can see.
+    flow: list[str] = []
 
     def flush_held() -> None:
         """Close the paragraph, then set any held attribution after it."""
@@ -2094,6 +2197,7 @@ def build(ref: str, root: Path = Path("."),
             flush_held()
             body.append(f'      <gap reason="not transcribed" unit="line" '
                         f'quantity="{len(rows)}"/>')
+            flow.append(label)
             continue
         if (label == OTHER_ZONE and attribution and rows
                 and re.match(attribution, rows[0][1])):
@@ -2113,6 +2217,7 @@ def build(ref: str, root: Path = Path("."),
                 # `in-place` says so, and nothing moves it.
                 flush_held()
                 body.append(f'      <p rend="attribution in-place">{rendered(rows)}</p>')
+            flow.append("attribution")
             flush_candidates()
             continue
         if not rows:
@@ -2121,6 +2226,7 @@ def build(ref: str, root: Path = Path("."),
             notes += rows
             continue
         if label in PROSE:
+            flow.append(label)
             tag = PROSE[label]
             if tag == "quote":
                 close_paragraph()
@@ -2149,6 +2255,7 @@ def build(ref: str, root: Path = Path("."),
             # `<p>`, the run-in shape already used beside a milestone: a page
             # file is div-less, and TEI has no `<head>` for the middle of a body.
             body.append(f'      <p><label type="notes">{rendered(rows)}</label></p>')
+            flow.append("notes-heading")
             body.extend(_commentary_check(rows, folio, load_toc(root)))
             flush_candidates()
             continue
@@ -2177,6 +2284,7 @@ def build(ref: str, root: Path = Path("."),
                 # printed line is not lost either way, `gt/ocr/` being where the
                 # page's own words live.
                 body.extend(marks)
+                flow.append("heading")
                 continue
             if marks and not rest.strip(NOTE_MARKERS + " \t\n"):
                 # (Also where a whole heading block lands under `keep_heads`: the
@@ -2192,6 +2300,7 @@ def build(ref: str, root: Path = Path("."),
                 # resolved: a heading and its note reference, and nothing else.
                 body.extend(marks)
                 body.append(f'      <p>{rendered(rows, heads=heads)}</p>')
+                flow.append("heading")
                 continue
             key, seen = block_anchor(ref, rows, by_index)
             ruled = block_rulings.get(key)
@@ -2203,6 +2312,7 @@ def build(ref: str, root: Path = Path("."),
                 if consulted is not None:
                     consulted.blocks[key] = seen
                 rep["blocks_ruled"] += 1
+                flow.append(ruled.kind)
                 body.extend(marks)
                 # A heading ruling is itself the `<label>`, so a ToC run-in head
                 # at its front is not wrapped a second time inside it.
@@ -2238,11 +2348,13 @@ def build(ref: str, root: Path = Path("."),
                     if consulted is not None:
                         consulted.patches[key] = seen
                     rep["patches"] += 1
+                    flow.append("patch")
                     body.extend(marks)
                     body.append(spliced)
                     flush_candidates()
                     continue
             rep["unresolved"] += 1
+            flow.append("unresolved")
             if consulted is not None:
                 consulted.asked.append({
                     "ref": ref, "first": key[1], "last": key[2], "seen": seen,
@@ -2263,6 +2375,7 @@ def build(ref: str, root: Path = Path("."),
             body.append(f'      <p>{inner}</p>')
         else:
             unknown.add(label)
+            flow.append(label)
             body.append(f'      <!-- unknown zone label {label!r}: the generator '
                         f'has no rule for it, so its lines are here as prose. '
                         f'Relabel the band in `harness zones edit`, or give the '
@@ -2407,11 +2520,13 @@ def build(ref: str, root: Path = Path("."),
         before, basis = seam_verdict(ref, root, seam_rulings)
         if consulted is not None:
             consulted.gaps[ref] = (before, basis)
+    if consulted is not None:
+        consulted.edges[ref] = (flow[0], flow[-1]) if flow else ("", "")
     if (nxt := text_neighbour(ref, root, 1)) is not None:
         after, _ = seam_verdict(nxt, root, seam_rulings)
     body = _commentary_tail(body, before, folio, load_toc(root),
                             lambda: _continued_note(ref, root))
-    body = _mark_seams(body, before, after)
+    body = _mark_seams(body, before, after, ref, nxt or "")
     rep["seam_before"], rep["seam_after"] = before, after
     # Counted off the emitted markup rather than tallied as it is built: what the
     # file actually carries is the thing a reviewer meets, and a counter kept

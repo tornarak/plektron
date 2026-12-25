@@ -25,7 +25,8 @@ it: **the ordinal is not the printed item number.** `1-100`'s item 4 holds two
 `term-1-100-6`.
 
 **The kind set is exactly the elements something can point at** — `term` (by a
-`<gloss target>`), `list` and `table` (by a seam's `@prev`/`@next`). Not `gloss`:
+`<gloss target>`), `list`, `table`, `quote`, `item` and `row` (by a seam's
+`@prev`/`@next`). Not `gloss`:
 nothing references one. Not `note`, until a note running across a page seam is
 actually attested. A kind no referrer can name is dead surface in the gate, so
 this is "no id without a referrer" applied one level up, to the kinds themselves.
@@ -62,7 +63,13 @@ from .refs import norm_ref
 # `<seg>` with an id. Its ordinal counts every `<seg>` on the page, the Tier-1
 # glyph holders inside a `<foreign>` included, which is why a structure patch
 # writes only local ids and the generator mints these (`generate._mint_ids`).
-KINDS = ("term", "name", "list", "table", "seg")
+#
+# `quote`, `item` and `row` joined by a seam (the editor, 2026-12-24): an element
+# running across a page is linked by `@next` from its first half to the second
+# (`generate._mark_seams`), and a `<quote>`, an `<item>` and a `<row>` are outside
+# `att.fragmentable`, so a link is their only spelling. The target is the next
+# page's first of its kind, ordinal 1 — which `validate` recomputes like any id.
+KINDS = ("term", "name", "list", "table", "seg", "quote", "item", "row")
 ID_RE = re.compile(rf"^({'|'.join(KINDS)})-(\d+)-(\d{{3}})-(\d+)$")
 # Attributes that name an id. `target` and `corresp` resolve inside the page;
 # `prev`/`next` resolve into the adjacent one.

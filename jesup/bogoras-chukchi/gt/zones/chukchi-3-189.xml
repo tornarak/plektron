@@ -11,29 +11,28 @@
     <OtherTag ID="BT2" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
     <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
     <OtherTag ID="BT4" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
-    <OtherTag ID="BT5" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
   </Tags>
   <Layout>
     <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-        <TextBlock HPOS="428" VPOS="465" WIDTH="1782" HEIGHT="90" ID="mz_3-189_001" TAGREFS="BT1">
+        <TextBlock HPOS="424" VPOS="465" WIDTH="1782" HEIGHT="90" ID="mz_3-189_001" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="428 465 2210 465 2210 555 428 555"/>
+            <Polygon POINTS="424 465 2206 465 2206 555 424 555"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="428" VPOS="584" WIDTH="1782" HEIGHT="1558" ID="mz_3-189_002" TAGREFS="BT5">
+        <TextBlock HPOS="424" VPOS="584" WIDTH="1782" HEIGHT="1558" ID="mz_3-189_002" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="428 584 2210 584 2210 2142 428 2142"/>
+            <Polygon POINTS="424 584 2206 584 2206 2142 424 2142"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="428" VPOS="2166" WIDTH="1782" HEIGHT="852" ID="mz_3-189_003" TAGREFS="BT3">
+        <TextBlock HPOS="424" VPOS="2166" WIDTH="1782" HEIGHT="852" ID="mz_3-189_003" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="428 2166 2210 2166 2210 3018 428 3018"/>
+            <Polygon POINTS="424 2166 2206 2166 2206 3018 424 3018"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="428" VPOS="3059" WIDTH="1782" HEIGHT="68" ID="mz_3-189_004" TAGREFS="BT4">
+        <TextBlock HPOS="424" VPOS="3059" WIDTH="1782" HEIGHT="68" ID="mz_3-189_004" TAGREFS="BT4">
           <Shape>
-            <Polygon POINTS="428 3059 2210 3059 2210 3127 428 3127"/>
+            <Polygon POINTS="424 3059 2206 3059 2206 3127 424 3127"/>
           </Shape>
         </TextBlock>
       </PrintSpace>

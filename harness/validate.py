@@ -2110,14 +2110,16 @@ def _rule_seam_shape(root, q, ctx, r: Report) -> None:
     What is checked here is therefore the *shape*: a legal I/M/F value, on a
     direct child of <body>, and only on the first or last of them. An element
     in the middle of a page cannot span either gap, so @part there is always
-    wrong. @prev/@next stay banned — they carry ids, and the id scheme is
-    unsettled; a run-on <list> or <table> is refused by `seam` for that reason
-    rather than given a pointer that resolves to nothing.
+    wrong. @prev/@next are the same fact for a container outside
+    `att.fragmentable` — a `<quote>`, `<list>` or `<table>`, and an `<item>` or
+    `<row>` inside one — and stand at the same edges; that the pointer resolves
+    into the neighbour and its target's id is canonical is `_check_ids`'.
     """
-    from .seam import flow_elements, part_bearer
+    from .seam import flow_elements, part_bearer, unit_bearer
     # The edges of the *flow*: a page's notes and figures stand after its last
     # paragraph, and the paragraph is what runs across the gap — inside a
-    # `<quote>`, its first or last `<p>`, `@part` being undefined on `<quote>`.
+    # `<quote>`, its first or last `<p>`, `@part` being undefined on `<quote>`;
+    # inside a `<list>` or `<table>`, its first or last item or row, linked.
     spanning = flow_elements(root)
     # **The elements themselves, never `id()`**: lxml frees a proxy nothing holds,
     # so the id of a bearer found here and dropped is reused by the next element
@@ -2125,7 +2127,9 @@ def _rule_seam_shape(root, q, ctx, r: Report) -> None:
     edge = spanning[:1] + spanning[-1:]
     if spanning:
         edge += [b for b in (part_bearer(spanning[0], "first"),
-                             part_bearer(spanning[-1], "last")) if b is not None]
+                             part_bearer(spanning[-1], "last"),
+                             unit_bearer(spanning[0], "first"),
+                             unit_bearer(spanning[-1], "last")) if b is not None]
 
     def at_edge(el) -> bool:
         return any(el is e for e in edge)

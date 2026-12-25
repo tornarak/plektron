@@ -99,6 +99,7 @@ def test_the_ordinal_counts_elements_not_ids(tmp_path):
          '<item n="5"><term>c</term></item></list>')
     got = ids.canonical_map(tree(tmp_path, "1-100"), "1-100")
     assert sorted(got.values()) == [
+        "item-1-100-1", "item-1-100-2",
         "list-1-100-1", "term-1-100-1", "term-1-100-2", "term-1-100-3"]
 
 

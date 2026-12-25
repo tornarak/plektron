@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The structure of band mz_1-046_l6…mz_1-046_l50 on 1-046. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 1-046` checks it, and with its commit flag installs it. -->
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-046" first="mz_1-046_l6" last="mz_1-046_l50" seen="e2032e5ec0" status="proposed" by="model:claude-opus-5-5" note="List of Reindeer Chukchee groups: one item per hanging-indented entry, smaller type; the last entry runs over to the next page.">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-046" first="mz_1-046_l6" last="mz_1-046_l50" seen="e9d96b6bff" status="proposed" by="model:claude-opus-5-5" note="List of Reindeer Chukchee groups: one item per hanging-indented entry, smaller type; the last entry runs over to the next page.">
   <list>
     <item>The Indighirka and Alaseya Group, along the rivers of the same names, — 13 camps, with a population
 of about 150 souls. This is the most westerly group, and its territory is surrounded by
 districts inhabited by Yakut and Tungus. Some of its reindeer-herds consist of as many as
-5,000 head, and their owners reguiarly supply the Russian town of Sredne-Kolymsk and other
+5,000 head, and their owners regularly supply the Russian town of Sredne-Kolymsk and other
 settlements with meat.</item>
     <item>The Western Kolyma Group, as the name indicates, on the tundra to the west of the Kolyma
 River, — about 35 camps, with a population of 400 souls. This group, on account of a severe

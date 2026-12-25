@@ -195,3 +195,34 @@ def test_a_proposed_block_needs_no_store_and_a_rule_rank_is_refused(tmp_path):
     doc, _ = gen.build("1-021", tmp_path)
     assert not _block_errors(tmp_path, doc)
     assert _block_errors(tmp_path, doc.replace('resp="#llm">', 'resp="#mz">'))
+
+
+# --- an element across a page: the same kind on both pages, the seam continues --
+
+OPENS_ON_OTHER = [("MainZone-Other", lines_at(["went home at last.”"])),
+                  ("MainZone-P", lines_at(["Then follows a raid."], 200 + LINE_H))]
+
+
+def _opening(tmp_path: Path) -> dict:
+    stores(tmp_path, "1-020", [("MainZone-P", lines_at(["The tale runs thus."]))])
+    stores(tmp_path, "1-021", OPENS_ON_OTHER)
+    (got,) = rulings.block_pending(tmp_path, ["1-021"])
+    return got
+
+
+@pytest.mark.parametrize("kind", ["quote", "paraphrase", "p", "attribution"])
+def test_a_page_opening_on_a_ruled_flow_band_has_no_label_witness(tmp_path, kind):
+    """`3-055`: the label of the paragraph *below* the band says nothing about the
+    gap, and read there it settled a quotation's continuation as `fresh` with
+    nothing asking. Ruled as flow, the band may be a continuation, so the gap
+    waits for `rulings/seams.md` (the editor, 2026-12-24)."""
+    a = _opening(tmp_path)
+    assert gen.seam_verdict("1-021", tmp_path) == ("fresh", "label")
+    _rule(tmp_path, _row(a, kind))
+    assert gen.seam_verdict("1-021", tmp_path) == ("", "unsettled")
+
+
+def test_a_page_opening_on_a_heading_still_opens_fresh(tmp_path):
+    a = _opening(tmp_path)
+    _rule(tmp_path, _row(a, "heading"))
+    assert gen.seam_verdict("1-021", tmp_path) == ("fresh", "label")

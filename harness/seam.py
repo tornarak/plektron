@@ -74,6 +74,23 @@ def part_bearer(el, edge: str):
     return (ps[0] if edge == "first" else ps[-1]) if ps else None
 
 
+#: A linked container and the unit inside it a page turn can cut: a quotation's
+#: paragraph, a list's item, a table's row. A container is linked by `@next`
+#: under `continues` and `resumes` alike; its unit only under `continues`.
+UNITS = {"quote": "p", "list": "item", "table": "row"}
+
+
+def unit_bearer(el, edge: str):
+    """The unit of container `el` at the page's `edge` — its first or last direct
+    child of the `UNITS` kind — or `None` where `el` is no container or holds
+    none. Direct children only: a nested list's item is inside the item that
+    runs across, never itself the one at the edge."""
+    if el is None or (unit := UNITS.get(etree.QName(el).localname)) is None:
+        return None
+    ks = [k for k in el if isinstance(k.tag, str) and etree.QName(k).localname == unit]
+    return (ks[0] if edge == "first" else ks[-1]) if ks else None
+
+
 def flow_elements(root) -> list:
     """`body_elements` less the apparatus beside the prose: the elements a seam
     can mark. A page's footnotes sit after its last paragraph, so the paragraph

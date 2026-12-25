@@ -101,6 +101,72 @@ def test_the_edges_are_the_flow_and_not_the_foot(body, before, after, want):
     assert [x for x in got if x in want] == want
 
 
+LIST = '      <list type="numbered" resp="#llm" source="patches/x.xml">\n' \
+       '    <item>14. a</item>\n    <item>15. b</item>\n  </list>'
+TABLE = '      <table resp="#llm" source="patches/y.xml">\n' \
+        '    <row><cell>a</cell></row>\n    <row><cell>b</cell></row>\n  </table>'
+QUOTE = '      <quote resp="#llm">\n        <p>“a</p>\n        <p>b</p>\n      </quote>'
+
+
+def test_a_ruled_resume_is_its_own_verdict(tmp_path):
+    _two(tmp_path)
+    _rule(tmp_path, "| 1-022 | resumes | ed | the list goes on at item 15 |")
+    assert gen.seam_verdict("1-022", tmp_path) == ("resumed", "ruled")
+
+
+@pytest.mark.parametrize("verdict,unit_linked", [("continued", True),
+                                                 ("resumed", False)])
+@pytest.mark.parametrize("block,kind,unit", [(LIST, "list", "item"),
+                                             (TABLE, "table", "row")])
+def test_a_container_running_out_is_linked_forward(verdict, unit_linked, block,
+                                                   kind, unit):
+    """`1-100` → `1-101`: `@next` at the first of its kind on the next page, the
+    container under both verdicts, its last unit under `continued` alone."""
+    (got,) = [b for b in gen._mark_seams(["  <pb/>", block], "", verdict,
+                                         "1-100", "1-101") if kind in b]
+    assert f'<{kind} ' in got and f'next="#{kind}-1-101-1"' in got
+    assert (f'next="#{unit}-1-101-1"' in got) == unit_linked
+    assert got.count("next=") == (2 if unit_linked else 1)
+    assert "xml:id" not in got and "part=" not in got
+
+
+@pytest.mark.parametrize("verdict,unit_id", [("continued", True), ("resumed", False)])
+def test_a_container_running_in_carries_the_id_it_is_linked_by(verdict, unit_id):
+    (got,) = [b for b in gen._mark_seams([LIST, "  <p>after</p>"], verdict, "",
+                                         "1-101", "1-102") if "list" in b]
+    assert 'xml:id="list-1-101-1"' in got
+    assert ('xml:id="item-1-101-1"' in got) == unit_id
+    assert "next=" not in got
+
+
+def test_a_quotation_is_linked_and_its_paragraph_parted_only_if_it_continues():
+    """`3-054` → `3-055` mid-sentence; `3-115` → `3-116` at a new paragraph."""
+    (out_c,) = gen._mark_seams([QUOTE], "", "continued", "3-054", "3-055")
+    assert 'next="#quote-3-055-1"' in out_c and out_c.count('part="I"') == 1
+    assert out_c.index('part="I"') > out_c.index("<p>“a</p>")
+    (in_c,) = gen._mark_seams([QUOTE], "continued", "", "3-055", "3-056")
+    assert 'xml:id="quote-3-055-1"' in in_c and '<p part="F">“a</p>' in in_c
+    (in_r,) = gen._mark_seams([QUOTE], "resumed", "", "3-116", "3-117")
+    assert 'xml:id="quote-3-116-1"' in in_r and "part=" not in in_r
+
+
+def test_a_resumed_paragraph_is_not_parted():
+    """A paragraph has no unit to resume: `resumed` at a `<p>` writes nothing,
+    which is what `fresh` writes there too."""
+    assert gen._mark_seams(["  <p>a</p>"], "resumed", "resumed", "1-021",
+                           "1-022") == ["  <p>a</p>"]
+
+
+def test_a_patch_block_marks_its_first_and_last_elements(tmp_path):
+    """A structure patch may set a `<p>` beside its table: the gap before is the
+    paragraph's, the gap after the table's."""
+    block = ('      <p resp="#llm" source="patches/z.xml">head</p>\n'
+             + TABLE.lstrip())
+    (got,) = gen._mark_seams([block], "continued", "resumed", "3-004", "3-005")
+    assert '<p resp="#llm" source="patches/z.xml" part="F">' in got
+    assert 'next="#table-3-005-1"' in got and 'next="#row-' not in got
+
+
 def test_a_plate_between_the_pages_is_stepped_over(tmp_path):
     from harness.zones import set_split
     stores(tmp_path, "1-021", PROSE)

@@ -167,13 +167,18 @@ def register(cli):
                "speaks and it says continued. Each row is the page after the gap, "
                "its predecessor, and both witnesses. Measurement: always exit 0")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
+    opt(p, "--edges", is_flag=True,
+        help="instead, every gap, settled or not, with the band the page before "
+             "closes on and the page after opens on — MainZone-Other by what the "
+             "generator resolved it to — the verdict and its basis, and whether "
+             "both sides are bands the witnesses read")
 
     p = action(g, "seam", run_seam, section="Seam state",
-               constraints=(require_exactly_one("continues", "fresh"),),
-               help="rule whether a paragraph or quotation runs across the gap "
-               "BEFORE this page, in rulings/seams.md — for a gap `tei gaps` lists. "
-               "The generator writes @part on both sides from the ruling. "
-               "Preview unless --commit")
+               constraints=(require_exactly_one("continues", "resumes", "fresh"),),
+               help="rule whether an element runs across the gap BEFORE this page, "
+               "in rulings/seams.md — for a gap `tei gaps` lists. The generator "
+               "writes @part on a paragraph and @next on a quotation, list or table "
+               "from the ruling. Preview unless --commit")
     # No `--all`: `--continues`/`--fresh` is an assertion about *this* seam, and a
     # corpus-wide "everything continues" is not a claim anyone could mean.
     refs_arg(p, extra=" — each the page AFTER its gap, e.g. 1-100 for the "
@@ -186,6 +191,10 @@ def register(cli):
     # rejection, and this verb writes *two* pages on the strength of the answer.
     opt(p, "--continues", is_flag=True,
         help="an element carries across: this page opens mid-element")
+    opt(p, "--resumes", is_flag=True,
+        help="an element carries across and this page opens a new unit of it: a "
+             "list at its next item, a table at its next row, a quotation at a "
+             "new paragraph")
     opt(p, "--fresh", is_flag=True,
         help="clean break: this page opens a new element")
     opt(p, "--note", type=str, default="", metavar="TEXT",
@@ -504,11 +513,11 @@ def run_ids(a) -> int:
 
 
 def run_seam(a) -> int:
-    # Exactly one of `--continues`/`--fresh` is the parser's business and is
-    # declared there; by here one of them is set.
+    # Exactly one of `--continues`/`--resumes`/`--fresh` is the parser's business
+    # and is declared there; by here one of them is set.
     from ..rulings import Malformed, set_seam
 
-    ruling = "continues" if a.continues else "fresh"
+    ruling = "continues" if a.continues else "resumes" if a.resumes else "fresh"
     try:
         rows = [(r, set_seam(a.root, r, ruling, a.note, commit=a.commit))
                 for r in page_refs(a)]
@@ -526,6 +535,11 @@ def run_gaps(a) -> int:
     from ..zones import load_opens
 
     refs = page_refs(a) or _generatable(a.root)
+    if a.edges:
+        from ..rulings import seam_edges
+        with progress("reading page edges") as tick:
+            out(a, seam_edges(a.root, refs, tick))
+        return 0
     ruled, opens = seams(a.root), load_opens(a.root).get("pages", {})
     rows = []
     with progress("judging gaps") as tick:

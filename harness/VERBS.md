@@ -417,26 +417,31 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 ```
 
 ### tei gaps [REF ...]
-**Does** lists the gaps between text pages that no verdict settles: per gap, the page after it (`ref`), its predecessor (`prev`, stepping over leaves ruled not a text page), the measured first-line indent (`opens`, and what it `means`), and the zone label (`label`). A gap is settled where the two witnesses agree, where the label alone says `fresh`, or where `rulings/seams.md` rules it; these are the rest.
-**Reads** `gt/ocr/`, `gt/zones/` and its split lists, `data/opens.json`, `rulings/seams.md`.
+**Does** lists the gaps between text pages that no verdict settles: per gap, the page after it (`ref`), its predecessor (`prev`, stepping over leaves ruled not a text page), the measured first-line indent (`opens`, and what it `means`), and the zone label (`label`). A gap is settled where the two witnesses agree, where the label alone says `fresh`, or where `rulings/seams.md` rules it; these are the rest. **A page opening on a `MainZone-Other` band ruled as flow** — a `rulings/blocks.md` kind other than `heading`/`title`, or a patch — has no label witness, since it may continue an element of the same kind on the page before (`rulings/blocks.md`'s convention), so its gap is always here until ruled.
+**Reads** `gt/ocr/`, `gt/zones/` and its split lists, `data/opens.json`, `rulings/seams.md`, `rulings/blocks.md`, `tei/patches/`; under `--edges`, every store `tei generate` reads.
 **Writes** —
 **Exit** always 0.
 **Note** **one rule with the generator**: each row is `generate.seam_verdict` answering "unsettled", the same function the generator writes `@part` from. The label alone may say `fresh`, which is what an unwritten seam means anyway; it may not alone say `continued`, which writes markup on two pages.
+**Note** **`--edges` is the census of what stands either side of every gap, settled or not**: the band the page before closes on (`prev_closes`) and the page after opens on (`opens_on`), the verdict and its `basis`, and `witnessed`, false where either side is a band the witnesses do not read. A prose band is its label; a `MainZone-Other` band is what the generator resolved it to — a `rulings/blocks.md` kind, `heading` by the ToC, `patch`, `unresolved`. It exists because the witnesses skip an Other band: `zones opens` reads no indent off one, and the label witness reads the first prose band *below* it, so a page opening on a quotation's continuation is judged by the paragraph after the quotation and comes out `fresh` by the label alone, settled and never listed above. Built in memory, each named page with its predecessor (`rulings.seam_edges`, off `Consulted.edges`), so it is slower than the bare list.
 ```
 --all     every page holding both gt/ocr/ and gt/zones/
+--edges   instead, every gap with the bands either side, the verdict and its basis [off]
 --root --json --toon --pager
 ```
+**Emits** under `--edges`: `ref`, `prev`, `prev_closes`, `opens_on`, `witnessed`, `verdict`, `basis`.
 
 ### tei seam REF [REF ...]
-**Does** rules whether a paragraph or quotation runs across the gap *before* this page, as a row in `rulings/seams.md` — for a gap `tei gaps` lists, or to overrule the witnesses. The generator writes `@part` on both sides from the ruling.
+**Does** rules whether an element runs across the gap *before* this page, as a row in `rulings/seams.md` — for a gap `tei gaps` lists, or to overrule the witnesses. The generator writes the seam on both sides from the ruling: `@part` on a paragraph; on a `<quote>`, `<list>` or `<table>`, none of them in `att.fragmentable`, `@next` on the half before the gap and `xml:id` on the half after it.
+**Note** **two questions, three answers.** Does the element run across, and does its unit — a quotation's paragraph, a list's item, a table's row? `--continues` is yes to both (mid-sentence, mid-entry), `--resumes` yes and no (a list going on at its next item, a quotation at a new paragraph), `--fresh` no. No witness reads a container, so `resumes` is a ruling's alone. Under `continues` the unit is parted or linked the way its container is; under `resumes` only the container is linked. The convention behind a linked container is `rulings/blocks.md`'s: the same kind on both pages, each page stating its own half.
 **Reads** `rulings/seams.md`.
 **Writes** `rulings/seams.md`, under `--commit`.
 **Exit** 0; 2 on a usage error, including a ruling with no `--note`.
 **Note** **it writes a ruling, not a page.** `@part` was once written into two signed pages by hand; every page is the generator's now, and an edit to one would not survive the next run. A ruling overrides the witnesses, so it says why; `by` is `ed`.
-**Note** **no `--all`**: `--continues`/`--fresh` is an assertion about *this* seam, and a corpus-wide "everything continues" is not a claim anyone could mean. Several refs each get their own ruling, the flag applying to each.
+**Note** **no `--all`**: `--continues`/`--resumes`/`--fresh` is an assertion about *this* seam, and a corpus-wide "everything continues" is not a claim anyone could mean. Several refs each get their own ruling, the flag applying to each.
 ```
---continues  a paragraph or quotation carries across: this page opens mid-element   } required,
---fresh      clean break: this page opens a new element                              } exclusive
+--continues  an element carries across: this page opens mid-element                  } required,
+--resumes    an element carries across and this page opens a new unit of it         } exclusive
+--fresh      clean break: this page opens a new element                              }
 --note TEXT  why — a ruling overrides the witnesses, so it says what the page shows; required
 --commit     write rulings/seams.md [off]
 --root --json --toon --pager

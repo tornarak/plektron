@@ -22,6 +22,14 @@ applies to nothing, and `harness tei blocks` lists the band again. Read by
 - **note**: what the ruling rests on — `scan:` where the page image was read,
   `text:` where the ground truth's words alone decided it.
 
+**An element across a page is the same kind on both pages, and the seam ruled
+`continues`** (the editor, 2026-12-24). Each page states its own half — the
+continuation's band is `MainZone-Other` with its own row here (or its own patch),
+never `MainZone-Continued` — and `rulings/seams.md` says they are one element.
+Nothing infers a kind from the neighbouring page. A page opening on a band ruled
+here as anything but `heading` or `title` has no label witness for its seam, so
+`harness tei gaps` lists it until the seam is ruled.
+
 | ref | first | last | kind | status | by | seen | note |
 |---|---|---|---|---|---|---|---|
 | 1-021 | mz_1-021_l1 | mz_1-021_l1 | title | proposed | model:claude-opus-5-5 | e4089b4d7d | scan: the work’s own title, large small caps over a short rule |
@@ -116,3 +124,17 @@ applies to nothing, and `harness tei blocks` lists the band again. Read by
 | 3-158 | mz_3-158_l19 | mz_3-158_l45 | quote | proposed | model:claude-opus-5-5 | a5fcceb194 | text: a quotation opening “, keyed apart from the body |
 | 3-188 | mz_3-188_l38 | mz_3-188_l44 | quote | proposed | model:claude-opus-5-5 | a524d88644 | text: a quotation opening “, keyed apart from the body |
 | 3-196 | mz_3-196_l24 | mz_3-196_l44 | quote | proposed | model:claude-opus-5-5 | c4eec411dc | text: a quotation opening “, keyed apart from the body |
+| 2-146 | mz_2-146_l3 | mz_2-146_l9 | quote | proposed | model:claude-opus-5-5 | 53486723d6 | scan: small type at the head of the page, the extract 2-145 closes on running on mid-sentence |
+| 2-195 | mz_2-195_l3 | mz_2-195_l5 | quote | proposed | model:claude-opus-5-5 | f96e5b5966 | scan: small type at the head of the page, the extract 2-194 closes on running on mid-sentence |
+| 3-032 | mz_3-032_l3 | mz_3-032_l54 | quote | proposed | model:claude-opus-5-5 | a7be1bd1a7 | scan: small type filling the page, the extract 3-031 closes on running on mid-sentence |
+| 3-055 | mz_3-055_l3 | mz_3-055_l44 | quote | proposed | model:claude-opus-5-5 | a8ecde8f66 | scan: small type at the head of the page, the tale 3-054 closes on running on mid-sentence |
+| 3-033 | mz_3-033_l3 | mz_3-033_l24 | quote | proposed | model:claude-opus-5-5 | 255588f70d | scan: small type at the head of the page, the story 3-032 sets whole running on mid-sentence |
+| 3-070 | mz_3-070_l3 | mz_3-070_l14 | quote | proposed | model:claude-opus-5-5 | 85219db201 | scan: small type at the head of the page, the tale 3-069 closes on running on mid-sentence |
+| 3-085 | mz_3-085_l3 | mz_3-085_l24 | quote | proposed | model:claude-opus-5-5 | 268c6802bb | scan: small type at the head of the page, the story 3-084 closes on running on mid-sentence |
+| 3-093 | mz_3-093_l3 | mz_3-093_l5 | quote | proposed | model:claude-opus-5-5 | 5bebfb62c6 | scan: small type at the head of the page, the story 3-092 closes on running on mid-sentence |
+| 3-110 | mz_3-110_l3 | mz_3-110_l19 | quote | proposed | model:claude-opus-5-5 | cdca724b2f | scan: small type at the head of the page, the tale 3-109 closes on running on mid-sentence |
+| 3-123 | mz_3-123_l3 | mz_3-123_l27 | quote | proposed | model:claude-opus-5-5 | 5f74028a3a | scan: small type at the head of the page, the tale 3-122 closes on running on mid-sentence |
+| 3-125 | mz_3-125_l3 | mz_3-125_l7 | quote | proposed | model:claude-opus-5-5 | 6693334da9 | scan: small type at the head of the page, the tale 3-124 closes on running on mid-sentence |
+| 3-133 | mz_3-133_l3 | mz_3-133_l9 | quote | proposed | model:claude-opus-5-5 | 9bd11f7022 | scan: small type at the head of the page, the story 3-132 closes on running on mid-sentence |
+| 3-158 | mz_3-158_l3 | mz_3-158_l17 | quote | proposed | model:claude-opus-5-5 | e3af00a692 | scan: small type at the head of the page, the tale 3-157 closes on running on mid-sentence |
+| 3-189 | mz_3-189_l3 | mz_3-189_l35 | quote | proposed | model:claude-opus-5-5 | 8f5f1f8661 | scan: small type at the head of the page, the tradition 3-188 closes on running on mid-sentence |

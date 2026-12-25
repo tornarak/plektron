@@ -155,7 +155,10 @@ def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
 
 
 SEAMS = "seams.md"
-SEAM_RULINGS = ("continues", "fresh")
+#: `continues`: an element and its unit run across; `resumes`: the element runs
+#: across and the page opens a new unit of it — a list at its next item, a
+#: quotation at a new paragraph; `fresh`: nothing runs across.
+SEAM_RULINGS = ("continues", "resumes", "fresh")
 _SEAM_HEADER = "| ref | ruling | by | note |"
 
 
@@ -1435,6 +1438,10 @@ class Consulted:
     #: `{ref: (verdict, basis)}` for every gap the generator judged, keyed by the
     #: page after it: `tei gaps`' worklist, and `rulings/seams.md`'s anchors.
     gaps: dict[str, tuple[str, str]] = field(default_factory=dict)
+    #: `{ref: (first, last)}` — what the page's first and last text-setting band
+    #: resolved to: a prose label, or for `MainZone-Other` the ruled kind,
+    #: `heading`, `patch` or `unresolved`. `tei gaps --edges`' census.
+    edges: dict[str, tuple[str, str]] = field(default_factory=dict)
     #: `{(ref, first, last): band_seen now}` — the band a patch was spliced into.
     patches: dict[tuple[str, str, str], str] = field(default_factory=dict)
     #: `{(ref, first, last): why}` — a patch whose band the generator reached and
@@ -1494,6 +1501,40 @@ def block_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     own list: a band it resolved by the ToC, or by a ruling, is not here."""
     used, _ = _consult(root, refs, tick)
     return used.asked
+
+
+#: The edge kinds a seam's witnesses read. `zones opens` measures, and
+#: `generate._zone_opens` reads the label of, the first band among these; a page
+#: opening on anything else is one neither witness looks at.
+WITNESSED = frozenset({"MainZone-P", "MainZone-Continued", "MainZone-Quote"})
+
+
+def seam_edges(root: Path, refs: list[str], tick=None) -> list[dict]:
+    """Every gap with the bands either side of it: what the page before closes on
+    and the page after opens on — a prose label, or for `MainZone-Other` what the
+    generator resolved it to — with the seam's verdict and basis, and `witnessed`
+    false where either side is a band the witnesses do not read. Settled gaps
+    included: a `fresh` by the label alone is the case this exists to show, the
+    label then being a band further down. The generator's own record
+    (`Consulted.edges`, `Consulted.gaps`)."""
+    from .generate import text_neighbour
+    prevs = {ref: text_neighbour(ref, root, -1) for ref in refs}
+    # A named page's predecessor is built too: its last band is half the gap.
+    used, _ = _consult(root, sorted(set(refs) | {p for p in prevs.values() if p}),
+                       tick)
+    rows = []
+    for ref in refs:
+        if ref not in used.gaps:
+            continue
+        prev = prevs[ref]
+        closes = used.edges.get(prev, ("", ""))[1] if prev else ""
+        opens = used.edges.get(ref, ("", ""))[0]
+        verdict, basis = used.gaps[ref]
+        rows.append({"ref": ref, "prev": prev, "prev_closes": closes or "—",
+                     "opens_on": opens or "—",
+                     "witnessed": closes in WITNESSED and opens in WITNESSED,
+                     "verdict": verdict or "unsettled", "basis": basis})
+    return rows
 
 
 def dead(root: Path, refs: list[str], tick=None) -> dict:
