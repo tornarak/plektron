@@ -85,6 +85,7 @@ from . import apparatus, citations, figrefs, keying, layout, provenance, rulings
 from .context import _running_title, tier1_terms
 from .detectors import (
     EDGE_PUNCT,
+    CLOSED as CLOSED_HYPHENS,
     _fold,
     _lexicon,
     joined_words,
@@ -1862,7 +1863,7 @@ def build(ref: str, root: Path = Path("."),
     # closing it, and a page reporting `0/0` has to be readable as "no word broke
     # here" rather than as "the rule did not run".
     for v in hyphens:
-        if v["verdict"] in ("joined", "lexicon", "ruled-closed"):
+        if v["verdict"] in CLOSED_HYPHENS:
             rep["hyphens_closed"] += 1
         elif v["verdict"] == "open":
             rep["hyphens_open"] += 1

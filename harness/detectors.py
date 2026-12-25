@@ -685,22 +685,46 @@ def _attested(idx: dict, form: str, ref: str) -> int:
     return 0 if not n or refs <= {ref} else n
 
 
-def _closes_a_word(flat: str, rel: list[int], words) -> bool:
-    """Is what each cut closed a word, within whatever compound holds it?
+#: The verdicts that close the hyphen: the generator counts by them.
+CLOSED = frozenset({"joined", "lexicon", "dictionary", "ruled-closed"})
+
+
+def _closed_parts(flat: str, rel: list[int]) -> list[str]:
+    """What each cut closed, within whatever compound holds it.
 
     `flat` has the cuts closed and `rel` says where they stood in the token. The
     compound's own hyphens stay out of the question: `rein-deer-hunts` closes to the
     word `reindeer`, and `reindeer-hunts` being in no dictionary is no objection.
     """
-    if not words:
-        return False
+    out = []
     for i, cut in enumerate(rel):
         at = cut - i                     # the offset in `flat`, earlier cuts gone
         start = flat.rfind("-", 0, at) + 1
         stop = flat.find("-", at)
-        if _fold(flat[start:stop if stop >= 0 else len(flat)]) not in words:
-            return False
-    return True
+        out.append(flat[start:stop if stop >= 0 else len(flat)])
+    return out
+
+
+def _closes_a_word(flat: str, rel: list[int], words) -> bool:
+    """Is what each cut closed a word of the English lexicon `words`?"""
+    return bool(words) and all(_fold(p) in words for p in _closed_parts(flat, rel))
+
+
+def _closes_a_russian_word(flat: str, rel: list[int]) -> bool:
+    """Is what each cut closed a word the Russian dictionary holds?
+
+    **Russian prose letters only** (`russian.is_prose`): a native form carries a
+    stress mark or a native letter and never reaches the dictionary. A part the
+    old spelling hyphenates («тотъ-же») is two known words and no joined one, so
+    the hyphen stays: `russian.lemma` is asked of the joined part alone. **A
+    capital inside the closed part is a compound's**, whatever the dictionary
+    says: «Восточно-Сибирскимъ» (1-021) is two names, and pymorphy3 knows
+    «восточносибирский» lower-cased.
+    """
+    from .russian import is_prose, lemma
+    parts = _closed_parts(flat, rel)
+    return bool(parts) and all(is_prose(p) and p[1:] == p[1:].lower() and lemma(p)[1]
+                               for p in parts)
 
 
 def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
@@ -774,10 +798,12 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
             verdict = ("joined" if joined and not hyph else
                        "kept" if hyph and not joined else
                        "lexicon" if not joined and _closes_a_word(flat, rel, words)
+                       else "dictionary" if not joined and not hyph
+                       and _closes_a_russian_word(flat, rel)
                        else "open")
         verdicts.append({"token": tok, "resolved": flat, "verdict": verdict,
                          "joined": joined, "hyphenated": hyph})
-        if verdict in ("joined", "lexicon", "ruled-closed"):
+        if verdict in CLOSED:
             pieces.append(text[pos:m.start()])
             pieces.append(flat)
             pos = m.end()

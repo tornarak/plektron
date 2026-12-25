@@ -6,16 +6,21 @@ notes folded into one, and words left broken in the middle of a sentence.
 """
 from __future__ import annotations
 
+import unicodedata
 from pathlib import Path
 
 from conftest import jesup_rules
 
 from harness import tei_html
-from harness.detectors import resolve_break_hyphens
+from harness.detectors import _fold, resolve_break_hyphens
 from harness.generate import _split_notes
 from harness.web.edition import _pooled_notes
 
 R = jesup_rules()
+
+
+def nfd(s: str) -> str:
+    return unicodedata.normalize("NFD", s)
 
 TITLES = {
     "chXXIII": {"number": "XXIII", "title": "Contact"},
@@ -99,6 +104,20 @@ def test_the_lexicon_decides_only_where_the_corpus_is_silent():
     assert closed("seal-skin", [4], witnessed)[0] == "seal-skin"
     assert closed("powder-meat", [6], {})[1][0]["verdict"] == "open"
     assert closed("rein-deer-hunts", [4], {})[0] == "reindeer-hunts"
+
+
+def test_the_russian_dictionary_closes_a_russian_word_the_corpus_is_silent_on():
+    def verdict(tok, cut, idx=None):
+        out, vs = resolve_break_hyphens(nfd(tok), [cut], "1-031", idx or {}, rules=R)
+        return out, vs[0]["verdict"]
+    assert verdict("спу-скающемся", 3) == (nfd("спускающемся"), "dictionary")
+    # The old spelling's particle: two words, no joined one.
+    assert verdict("тотъ-же", 4)[1] == "open"
+    # A capital inside the closed part is a compound of names.
+    assert verdict("Восточно-Сибирскимъ", 8)[1] == "open"
+    # The corpus outranks the dictionary.
+    seen = {_fold(nfd("при-шелъ")): (3, frozenset({"1-002"}))}
+    assert verdict("при-шелъ", 3, seen)[1] == "kept"
 
 
 def test_a_note_the_turn_cut_is_one_note_in_the_chapter():
