@@ -16,6 +16,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Large Anui | | yes | |
+| Big Anui | | yes | |
 
 ## aliases: chukchi-materials
 

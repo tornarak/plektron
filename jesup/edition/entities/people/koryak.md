@@ -22,3 +22,11 @@
 |---|---|---|---|
 | корякъ | ru | yes | |
 
+## aliases: chukchi
+
+- status: proposed
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Čauˊču | kpy | no | the Reindeer Koryak's name for themselves too |
+

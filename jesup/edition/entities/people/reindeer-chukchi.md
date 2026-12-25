@@ -16,6 +16,7 @@
 |---|---|---|---|
 | Reindeer Chukchee | | once | |
 | Reindeer people | | once | at chukchi-3-150 a reindeer-breeding people in general |
+| Čauˊču | ckt | yes | |
 
 ## aliases: chukchi-materials
 
@@ -25,6 +26,7 @@
 |---|---|---|---|
 | оленный чукча | ru | yes | |
 | оленныхъ чукочъ | ru | yes | |
+| чаучу | ckt | yes | |
 
 ## gloss
 
