@@ -22,7 +22,8 @@
 
 An Asiatic Eskimo of [[place:chaplino]] (Indian Point, Yupik Ungaziq), “the
 richest trader of Indian Point” (chukchi-1-088), and known well beyond it.
-Krupnik and Chlenov's *Yupik Transitions* name him Quwaaren, of the
+Krupnik and Chlenov's [*Yupik Transitions*](https://muse.jhu.edu/book/110968)
+(2013) name him Quwaaren, of the
 Sanighmelnguut clan to which all of Ungaziq's “strong men” belonged, and gather
 the whalers' spellings of him: Kuwar, Kuwaren, Kohar, Goharren, Quorry. To them
 he was “the richest man on the coast”, with three wooden storehouses of

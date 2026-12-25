@@ -6,11 +6,13 @@
 - attaches: toc:chXI.2
 - attaches: page:2-166
 - attaches: toc:chXIII
+- attaches: entity:person:kuvar
 
 ## links
 
 | alias | url | title | note |
 |---|---|---|---|
+| yupik-transitions | https://muse.jhu.edu/book/110968 | Igor Krupnik and Michael Chlenov, *Yupik Transitions: Change and Survival at Bering Strait, 1900–1960* | University of Alaska Press, 2013 |
 | melodiya-1974 | https://archive.org/details/chukchi-eskimo/ | Чукотская и эскимосская музыка / Chukchi and Eskimo Music | 1974; 28 tracks, 17 Eskimo and 11 Chukchi |
 | kolyma | https://www.youtube.com/playlist?list=OLAK5uy_k7wp4QTiM_JWMajaTvwjEZkDTt_49yuIo | Kolyma: chants de nature et d'animaux | Buda Musique 92566-2, "Sibérie 3"; 43 tracks, 1 h 02′ 53″ |
 | t01 | https://www.youtube.com/watch?v=j_GLEh8EYYk&list=OLAK5uy_k7wp4QTiM_JWMajaTvwjEZkDTt_49yuIo&index=1 | 1. My planes, my racing reindeers | 0′33″ |
@@ -61,7 +63,10 @@
 
 Bogoras transcribes songs and describes drumming. He had a way to record them
 (2-164 has him make "a phonographic record" of a shaman's séance on a
-graphophone), but the book can give a reader only the words. 1-350 gives "The
+graphophone), but the book can give a reader only the words. Nor was he the only
+one recording. His host at Indian Point in 1901, [[person:kuvar]], "has
+everything," his field notes say, "even a phonograph, which his daughter uses to
+record Aiwan, Chukchi, and other songs" (as [[yupik-transitions]] quotes them). 1-350 gives "The
 Song of the Fox", a dialogue between the fox and the bear sung in two voices —
 "the fox speaks in a thin treble voice; the bear" in another — and 2-166 reports
 that in imitative song "the walrus and the bear roar, the reindeer snorts". A
