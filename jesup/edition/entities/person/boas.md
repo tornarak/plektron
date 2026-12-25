@@ -15,7 +15,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Boas | | yes | |
 
 ## aliases: chukchi-materials
 
