@@ -865,6 +865,27 @@ def glossed(row: FormRow, rows: dict[str, FormRow] | None = None) -> bool:
     return bool(head and (head.gloss or head.gloss_note))
 
 
+def glossing_row(rows: dict[str, FormRow], form: str) -> FormRow | None:
+    """The row whose cells say what `form` means: its own, where they say
+    anything, else its word's — or None where neither has a gloss or a
+    gloss-note. Its own first: what the page printed for this spelling."""
+    r = rows.get(form)
+    if r is None:
+        return None
+    head = rows.get(r.word) if r.word else None
+    for c in (r, head):
+        if c is not None and (c.gloss or c.gloss_note):
+            return c
+    return None
+
+
+def gloss_line(row: FormRow) -> str:
+    """What a form means, in one line, for a reader: the book's words in curly
+    quotes, then the gloss-note. Both are `#llm`; the line is a reading."""
+    return " — ".join(p for p in (f"“{row.gloss}”" if row.gloss else "",
+                                  row.gloss_note) if p)
+
+
 def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
     """`{form: (lang, status)}` from `rulings/languages/forms.md`.
 

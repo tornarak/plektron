@@ -2252,6 +2252,42 @@ def test_an_editors_note_reaches_the_card(server):
     assert "No editor's note" not in got
 
 
+def _forms(root: Path, rows: list[str]) -> None:
+    from harness import rulings
+    d = root / rulings.LANG_DIR
+    d.mkdir(parents=True, exist_ok=True)
+    (d / rulings.LANG_FORMS).write_text(
+        "| form | lang | status | word | gloss | gloss-note | note |\n"
+        "|---|---|---|---|---|---|---|\n"
+        + "".join(unicodedata.normalize("NFD", r) + "\n" for r in rows),
+        encoding="utf-8")
+
+
+def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
+    """The gloss and gloss-note out of `forms.md`, marked as a model's reading;
+    a spelling shows its word's, and each card names the other."""
+    base, root = server
+    _gt(root, "1-042", ["south of Kuluˊči Bay lies the", "Kuluˊčɪ shore"])
+    _forms(root, ["| Kuluˊči | ckt | proposed |  | bay | a bay on the coast |  |",
+                  "| Kuluˊčɪ | ckt | proposed | Kuluˊči |  |  |  |"])
+    head = unicodedata.normalize("NFC", get(base + "/partial" + lex("Kuluˊči")))
+    assert "“bay” — a bay on the coast" in head and "a model's reading" in head
+    assert "also spelled" in head
+    spelt = unicodedata.normalize("NFC", get(base + "/partial" + lex("Kuluˊčɪ")))
+    assert "“bay”" in spelt and "another spelling of" in spelt
+
+
+def test_a_form_and_a_phrase_show_their_gloss_on_hover(tmp_path):
+    key = unicodedata.normalize("NFD", "Uweˊlen")
+    got = tei_html.render(
+        page(tmp_path, "1-021", '<pb n="1"/><p><phr resp="#llm"><foreign '
+             'xml:lang="ckt" resp="#llm">Uweˊlen</foreign> <foreign xml:lang="ckt" '
+             'resp="#llm">Uweˊlen</foreign></phr></p>'),
+        glosses={key: "“a village”", f"{key} {key}": "“twice”"})
+    assert "Chukchi-language text — “a village”" in unicodedata.normalize("NFC", got["html"])
+    assert "a phrase — “twice”" in got["html"]
+
+
 def test_the_column_does_not_wake_for_a_map_coming_back():
     """The sitting's selection repaints after a fetch, so after `load`. Reading that
     as a place arriving reopened a column the reader had put away, on every page."""

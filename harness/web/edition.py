@@ -2836,6 +2836,29 @@ def _form_at(request: Request, name: str) -> str:
     return form
 
 
+def _reading(root: Path, form: str) -> dict:
+    """What `forms.md` says the form means, for its card: the gloss and gloss-note
+    (`reading`, its word's where the form is a spelling of one, `from` naming
+    that word), the word it is a spelling of, and the word's other spellings that
+    have a card. All `#llm`: a model's reading, which the card says."""
+    from ..rulings import glossing_row
+    rows = stores.form_table(root)
+    r = rows.get(form)
+    if r is None:
+        return {"reading": None, "word": "", "spellings": []}
+    g = glossing_row(rows, form)
+    head = r.word or form
+    carded = set(stores.lexicon_addresses(root).values())
+    return {
+        "reading": ({"gloss": g.gloss, "note": g.gloss_note,
+                     "from": g.form if g.form != form else ""} if g else None),
+        "word": r.word if r.word in carded else "",
+        "spellings": sorted(f for f, x in rows.items()
+                            if f != form and f in carded
+                            and (x.word == head or f == head) and f != r.word),
+    }
+
+
 @router.get("/lexicon/{name}")
 @router.get("/partial/lexicon/{name}")
 def lexicon_card(request: Request, name: str):
@@ -2863,6 +2886,7 @@ def lexicon_card(request: Request, name: str):
         "note": (ui.gloss_html(rec["note"], stores.load(root), _base(request))
                  if rec else ""),
         "seen_by": sorted(f for f, r in store.items() if r["see"] == form),
+        **_reading(root, form),
     }
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_lexicon.html", ctx)

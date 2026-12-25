@@ -2804,6 +2804,14 @@ words carry theirs. The words' rows still hold the phrase as "a word of …" in
 their gloss-notes, from before phrases had rows; moving those onto phrase rows is
 the proofreaders'.
 
+**The reading view shows what the table says, as a model's reading.** A form's
+card sets its gloss in quotes and its gloss-note after, its own where its row
+says anything and its word's where not (`rulings.glossing_row`), labelled "a
+model's reading" at every rank, with the word it is a spelling of and the word's
+other spellings. A page's link and a phrase's span carry the same line on hover
+(`rulings.gloss_line`); the page render is keyed on `forms.md`, so an edit to the
+table re-renders rather than serving a stale gloss.
+
 **A spelling that is another spelling of a word names it, in the same table.**
 `word` is blank on a headword and names the headword on a variant (`Kukuˊlpɪn`
 → `Kukuˊlpin`, the printer's `На́рђынен` → `Ӈа́рђынен`), one step and never a

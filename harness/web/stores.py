@@ -705,6 +705,37 @@ def _not_native(root: str, _key: bytes) -> frozenset[str]:
                      if lang == NOT_FOREIGN or not any(is_tier1(c) for c in lang.split()))
 
 
+def _forms_path(root: Path) -> Path:
+    from ..rulings import LANG_FORMS, lang_dir
+    return lang_dir(Path(root)) / LANG_FORMS
+
+
+def form_table(root: Path) -> dict:
+    """`forms.md`'s rows by form, every column (`rulings.form_rows`), keyed on the
+    one file: what a card reads for what its form means."""
+    return _form_table(str(root), stamp([_forms_path(root)]))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _form_table(root: str, _key: bytes) -> dict:
+    from ..rulings import form_rows
+    return form_rows(Path(root))
+
+
+def glosses(root: Path) -> dict[str, str]:
+    """`{form: one line}` for every form the table glosses, a spelling with no
+    cells of its own by its word's (`rulings.glossing_row`): what a page's link
+    shows on hover."""
+    return _glosses(str(root), stamp([_forms_path(root)]))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _glosses(root: str, _key: bytes) -> dict[str, str]:
+    from ..rulings import gloss_line, glossing_row
+    rows = form_table(Path(root))
+    return {f: gloss_line(g) for f in rows if (g := glossing_row(rows, f))}
+
+
 class AddressCollision(ValueError):
     """Two forms share a lexicon address's hash. Never resolved by picking one."""
 
@@ -816,7 +847,8 @@ def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
     return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                            _translations(Path(root), Path(path)), Path(root),
                            _known(Path(root)), _counterparts(Path(root)),
-                           load(Path(root)))
+                           load(Path(root)),
+                           glosses(Path(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -920,7 +952,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
                  editorial.path_for(Path(root), ref_in(Path(path).stem)),
                  Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root)),
-                 *_entity_files(Path(root))])
+                 *_entity_files(Path(root)), _forms_path(Path(root))])
     page = file_digest(Path(path))
     if page is None:
         # A missing file is not cached at all — absence is the ordinary state of a
@@ -929,7 +961,8 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
         return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                                _translations(Path(root), Path(path)), Path(root),
                                _known(Path(root)), _counterparts(Path(root)),
-                               load(Path(root)))
+                               load(Path(root)),
+                               glosses(Path(root)))
     return _render(str(path), page, key, str(root), base, flags)
 
 

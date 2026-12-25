@@ -26,6 +26,27 @@
 {%- else %}language not yet identified{% endif %}</div>
 {% include "edition/_ipa.html" %}
 
+{# What the language table says the form means (`_reading`): the book's words
+   in quotes, then the note on them. A model's reading at every rank, and the
+   card says so, since nobody proofreads them one by one. #}
+{% if reading %}
+<div class='gloss reading'>{% if reading.gloss %}“{{ reading.gloss }}”{% endif %}
+{%- if reading.gloss and reading.note %} — {% endif %}{{ reading.note }}</div>
+<div class='meta'>{% if reading.gloss %}the book's words{% if reading.note %}, and a
+note on them{% endif %}{% else %}a note on what the book says{% endif %}
+{%- if reading.from %}, under <span class='tier1'>{{ reading.from }}</span>{% endif %}
+· <span class='pill proposed'>a model's reading</span></div>
+{% endif %}
+{% if word %}
+<div class='meta'>another spelling of <a class='tier1 lex' data-key='{{ word }}'
+href='{{ base }}/{{ addr.lexicon(word) }}'>{{ word }}</a></div>
+{% endif %}
+{% if spellings %}
+<div class='meta'>also spelled {% for f in spellings %}<a class='tier1 lex'
+data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
+{%- if not loop.last %}, {% endif %}{% endfor %}</div>
+{% endif %}
+
 {% if note %}
 <div class='gloss'>{{ note | safe }}</div>
 {# No "first read on": the printed-lines list below names every page the form

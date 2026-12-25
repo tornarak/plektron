@@ -635,6 +635,9 @@ class Renderer:
         #: The encyclopedia, for an inline note's `[[class:slug]]` links, set as an
         #: entry's description sets them (`edition_ui.inline_html`). None: unlinked.
         self.entity_store = None
+        #: `{form: one line}` out of `forms.md` (`rulings.gloss_line`), shown on
+        #: a form's or a phrase's hover. The caller's cache names the table.
+        self.glosses: dict[str, str] = {}
         #: Notes `_english_noted` took out of the paragraph it is setting, for
         #: `_notes_after` to set below it.
         self.held_notes: list[str] = []
@@ -895,6 +898,9 @@ class Renderer:
         # print a Russian case ending after `’` (`А́йван’а`), and a card exists for
         # the form before it, so linking the whole token sent 51 links to nothing.
         key = self.stem(unicodedata.normalize("NFD", strip_tags(body)))
+        if g := (self.glosses.get(key)
+                 or self.glosses.get(unicodedata.normalize("NFD", strip_tags(body)))):
+            why = f"{why} — {g}"
         if self.known is not None and key not in self.known:
             # **No link to a card that does not exist.** A draft page can wrap a
             # token the lexicon holds no card for — the generator's detector
@@ -956,7 +962,8 @@ class Renderer:
         Unframed at any rank, as a word's language is (`el_foreign`): the table's
         rows are not ratified one by one."""
         key = " ".join(unicodedata.normalize("NFD", "".join(el.itertext())).split())
-        return (f'<span class="phrase" data-key="{escape(key)}" title="a phrase">'
+        why = f"a phrase — {g}" if (g := self.glosses.get(key)) else "a phrase"
+        return (f'<span class="phrase" data-key="{escape(key)}" title="{escape(why)}">'
                 f'{self.inline(el)}</span>')
 
     def el_term(self, el) -> str:
@@ -1961,7 +1968,8 @@ def render(path: Path, titles: dict[str, dict] | None = None,
            translations: dict[str, str] | None = None,
            text_root: Path | None = None,
            known: set[str] | None = None,
-           counterparts=None, entity_store=None) -> dict:
+           counterparts=None, entity_store=None,
+           glosses: dict[str, str] | None = None) -> dict:
     """One committed page → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
@@ -2006,6 +2014,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r.counterparts = counterparts
     r.entity_store = entity_store
     r.known = known
+    r.glosses = glosses or {}
     if text_root is not None:
         from .marks import stem
         r.stem = lambda t: stem(t, text_root)
