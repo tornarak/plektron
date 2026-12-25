@@ -49,7 +49,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | qaˊa-raˊmkɪt | ckt | proposed |  | Reindeer tribe |  | "Both Lamut and Tungus are called qaˊa-raˊmkɪt" in the Chukchee list |
 | qor-êmtêˊ-qaˊa-raˊmkɪt | ckt | proposed |  | reindeer-carried Reindeer tribe |  | Chukchee name list for Lamut |
 | oˊrwu-qaˊa-raˊmkɪt | ckt | proposed |  | sledge Reindeer tribe |  | Chukchee name list for Tungus and Yukaghir |
-| veˊemɪlɪt | ckt | proposed |  | river people |  | Chukchee name list for the Yukaghir |
+| veˊemɪlɪt | ckt | proposed |  | river people … river-settlers |  | Chukchee name list for the Yukaghir |
 | êlh-aˊᵋttᴀm | ckt | proposed |  | white bone |  | Kolyma report: "the Chukchee wish to point out"; mispronunciation |
 | aiˊwan | ckt | proposed |  | a maritime relative |  | "in the language of the Chaun Reindeer-men, aiˊwan čɪmčeˊkin means" |
 | čɪmčeˊkin | ckt | proposed |  | relative |  | "in the language of the Chaun Reindeer-men"; 3-005 Chukchee kinship terms: “the near one” |
@@ -211,8 +211,8 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Niwleˊwkɪ | ckt | proposed |  | during [the days] growing long |  | "Niwleˊwkɪ (“during [the days] growing long”)" among the Chukchee seasons |
 | Am-g̣roˊkĭ | ckt | proposed |  | in the calving [time] |  | "Am-g̣roˊkĭ (“in the calving [time]”)" among the Chukchee seasons |
 | Tur-eleˊtvuk | ckt | proposed |  | in the new summer growing |  | "Tur-eleˊtvuk (“in the new summer growing”)" among the Chukchee seasons |
-| Kɪˊtkɪtɪk | ckt | proposed |  | in the first summer |  | "Kɪˊtkɪtɪk (“in the first summer”)" among the Chukchee seasons |
-| Aˊnok | ckt | proposed |  | in the second summer |  | "Aˊnok (“in the second summer”)" among the Chukchee seasons |
+| Kɪˊtkɪtɪk | ckt | proposed | kɪˊtkɪtɪk | in the first summer |  | "Kɪˊtkɪtɪk (“in the first summer”)" among the Chukchee seasons |
+| Aˊnok | ckt | proposed | aˊnok | in the second summer |  | "Aˊnok (“in the second summer”)" among the Chukchee seasons |
 | Eˊlek | ckt | proposed |  | in the middle summer |  | "The Maritime Chukchee use the same table of months"; "Eˊlek (“in the middle summer”)" |
 | Êh-ɪˊntok | ckt | proposed |  | with the fresh air going out |  | "The Maritime Chukchee use the same table of months"; "Êh-ɪˊntok (“with the fresh air going out”)" |
 | Ñerg̣eˊrɪk | ckt | proposed |  | with the first light frost |  | "The Maritime Chukchee use the same table of months"; "Ñerg̣eˊrɪk (“with the first light frost”)" |
@@ -248,7 +248,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Teñ-uweˊlᴇ | ckt | proposed |  | quite black |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | Čêˊčhên-yaˊqɪlhɪn | ckt | proposed |  | under-leg grayish |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | Uuˊrg̣ɪlɪn | ckt | proposed |  | black hair tipped |  | "The Chukchee distinguish the following colors of reindeer-skin" |
-| Čêvaˊro | ckt | proposed |  | gray |  | "The Chukchee distinguish the following colors of reindeer-skin" |
+| Čêvaˊro | ckt | proposed | čêvaˊro | gray |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | Êlhɪ-čêvaˊro | ckt | proposed |  | gray with white |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | yiᵋlɪ-luᵋˊ | ckt | proposed |  | moon-faced, |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | Uw-yaˊqᴀčhɪn | ckt | proposed |  | black, under-leg grayish |  | "The Chukchee distinguish the following colors of reindeer-skin" |
@@ -257,11 +257,11 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Uuᵋplɪˊlᴇ | ckt | proposed |  | black yellowish |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | Yɪˊhɪlhɪn | ckt | proposed |  | whitish |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | ɪᵋplɪˊlᴇ | ckt | proposed |  | yellowish |  | "The Chukchee distinguish the following colors of reindeer-skin" |
-| Êˊlhar | ckt | proposed |  | white fox |  | "The Chukchee distinguish the following colors of reindeer-skin" |
+| Êˊlhar | ckt | proposed | êˊlhar | white fox |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | Ilh-ɪᵋplɪˊlᴇ | ckt | proposed |  | whitish yellow |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | Ilhɪ-lileˊ | ckt | proposed |  | white-eyed |  | "The Chukchee distinguish the following colors of reindeer-skin" |
 | Elveˊek | ckt | proposed |  | one hind-leg in white stocking |  | "The Chukchee distinguish the following colors of reindeer-skin" (list continues on next page) |
-| Keliˊlɪn | ckt | proposed |  | spotted |  | "The Chukchee distinguish the following colors of reindeer-skin" (list continues on next page) |
+| Keliˊlɪn | ckt | proposed | keliˊlɪn | spotted |  | "The Chukchee distinguish the following colors of reindeer-skin" (list continues on next page) |
 | Keˊmg̣ekem | ckt | proposed |  | both hind-legs in white stockings |  | Chukchee reindeer colour list; "Keˊmg̣ekem (“both hind-legs" |
 | Rew-ᵉiˊᵋtɪn | ckt | proposed |  | ptarmigan-neck |  | Chukchee reindeer colour list; "Rew-ᵉiˊᵋtɪn (“ptarmigan-neck”" |
 | ᵉIᵋñɪt-qeˊñu | ckt | proposed |  | nose-tip white |  | Chukchee reindeer colour list; "ᵉIᵋñɪt-qeˊñu (“nose-tip white”" |
@@ -269,7 +269,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Arê-qaˊño | ckt | proposed |  | groin white mixed with brown |  | Chukchee reindeer colour list; "Arê-qaˊño (“groin white mixed with brown”" |
 | Rɪˊččit-qeˊñu | ckt | proposed |  | belt white mixed with brown |  | Chukchee reindeer colour list; "Rɪˊččit-qeˊñu (“belt white mixed with brown”" |
 | ɪᵋplɪˊlɪ-keliˊlɪn | ckt | proposed |  | yellowish gray spotted with white |  | Chukchee reindeer colour list; "ɪᵋplɪˊlɪ-keliˊlɪn (“yellowish gray spotted with" |
-| Qeˊñu | ckt | proposed |  | white mixed with brown |  | Chukchee reindeer colour list; "Qeˊñu (“white mixed with brown”" |
+| Qeˊñu | ckt | proposed | qeˊñu | white mixed with brown |  | Chukchee reindeer colour list; "Qeˊñu (“white mixed with brown”" |
 | Meiˊñɪ-qeˊñu | ckt | proposed |  | “very much qeˊñu,” i. e., more white than brown |  | Chukchee reindeer colour list; "Meiˊñɪ-qeˊñu (“very much" |
 | qeˊñu | ckt | proposed |  | white mixed with brown |  | Chukchee reindeer colour list; "“very much qeˊñu,”" |
 | Kerg̣ɪˊpɪtku-qeˊñu | ckt | proposed |  | speckled with white |  | Chukchee reindeer colour list; "Kerg̣ɪˊpɪtku-qeˊñu (“speckled with white”" |
@@ -328,27 +328,27 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | titiˊñɪ | ckt | proposed |  | needle |  | dog names, "The names of dogs among the Chukchee" |
 | pappaˊlhɪn | ckt | proposed |  |  | a dog’s name, given only to black dogs; it cannot be translated | "The names of dogs among the Chukchee": "pappaˊlhɪn, which is given only to black dogs" |
 | eliˊhɪkɪ | ckt | proposed |  |  | a dog’s name that cannot be translated | "The names of dogs among the Chukchee" |
-| Hē | mul | ratified |  | stopping-signal | a slow, drawling dog-driving call | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Hē | mul | ratified |  | stopping-signal | interjection: a slow, drawling dog-driving call | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | Taraˊx | mul | ratified | taraˊx |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| taraˊx | mul | ratified |  | To the right! | a dog-driving call (Indighirka Russians and Yakut) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Taiñm | mul | ratified |  | To the left! | a dog-driving call (Indighirka Russians and Yakut) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| taraˊx | mul | ratified |  | To the right! | interjection: a dog-driving call (Indighirka Russians and Yakut) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Taiñm | mul | ratified |  | To the left! | interjection: a dog-driving call (Indighirka Russians and Yakut) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | taiñm | mul | ratified | Taiñm |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Pošaˊ | mul | ratified |  | Go ahead! | a dog-driving call | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| S˙utaˊ | mul | ratified |  | To the right! … here | a dog-driving call, from the Russian s˙uda | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Pošaˊ | mul | ratified |  | Go ahead! | interjection: a dog-driving call | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| S˙utaˊ | mul | ratified |  | To the right! … here | interjection: a dog-driving call, from the Russian s˙uda | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | s˙utaˊ | mul | ratified | S˙utaˊ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | Poša | mul | ratified | Pošaˊ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| pod˙ | mul | ratified |  | Go, go! | a dog-driving call of Russian origin | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| pod˙ | mul | ratified |  | Go, go! | interjection: a dog-driving call of Russian origin | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | Pod˙ | mul | ratified | pod˙ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Huᵋy | mul | ratified |  | Go ahead! | a dog-driving call (Kamchadal and Koryak) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Huᵋy | mul | ratified |  | Go ahead! | interjection: a dog-driving call (Kamchadal and Koryak) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | huᵋy | mul | ratified | Huᵋy |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| □ña | mul | ratified |  | Stop! | a dog-driving call (Kamchadal and Koryak), made by drawing the set lips tightly in and quickly opening the mouth | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| □ña | mul | ratified |  | Stop! | interjection: a dog-driving call (Kamchadal and Koryak), made by drawing the set lips tightly in and quickly opening the mouth | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | Čutaˊ | mul | ratified | S˙utaˊ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | čutaˊ | mul | ratified | S˙utaˊ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Tɪ | mul | ratified |  | To the right! | a dog-driving call (Asiatic Eskimo) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Tɪ | mul | ratified |  | To the right! | interjection: a dog-driving call (Asiatic Eskimo) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | tɪ | mul | ratified | Tɪ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Añ | mul | ratified |  | Go ahead! | a dog-driving call (Asiatic Eskimo), identical with an urging call of the Point Barrow Eskimo | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Añ | mul | ratified |  | Go ahead! | interjection: a dog-driving call (Asiatic Eskimo), identical with an urging call of the Point Barrow Eskimo | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | añ | mul | ratified | Añ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Tuˊlla | mul | ratified |  | Go ahead! | a dog-driving call (Asiatic Eskimo), identical with an urging call of the Point Barrow Eskimo | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Tuˊlla | mul | ratified |  | Go ahead! | interjection: a dog-driving call (Asiatic Eskimo), identical with an urging call of the Point Barrow Eskimo | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | tuˊlla | mul | ratified | Tuˊlla |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | s˙uda | ru | proposed |  |  |  | "S˙utaˊ (from s˙uda [сюда]) signifies “here.”" |
 | mêˊmêl | ckt | proposed |  | ringed or rough seal |  | "Russian Siberian, акипка; Chukchee, mêˊmêl" |
@@ -375,7 +375,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | aig̣ɪˊs˙qa-ron | ckt | proposed |  | leeward room … master’s side … the left one | the left side of the sleeping-room, facing northwest; the side a father cedes to his married son | "leeward room" in the Chukchee tent's sleeping room, "These names call to mind the" winds and compass |
 | aiwaˊʟon | ckt | proposed |  | windward room |  | "windward room" in the Chukchee tent's sleeping room, "These names call to mind the" winds |
 | kɪˊnmen | ckt | proposed |  | rear side | the back of the sleeping-room in the Chukchee tent | "The rear side (kɪˊnmen) of the sleeping-room" in the Chukchee tent |
-| rôle | none | proposed |  |  |  | "plays the rôle of the protecting spirit": English word with French accent |
+| rôle | none | ratified |  |  |  | "plays the rôle of the protecting spirit": English word with French accent (the editor, 2026-12-25) |
 | leiˊhu-tuˊmg̣ɪn | ckt | proposed |  | travelling-companion |  | "which then plays the rôle of the protecting spirit" in the Chukchee winter house |
 | tɪˊʟɪ-ran | ckt | proposed |  |  | the entrance-room, a part of the winter dwelling of the Reindeer Chukchee | "room (tɪˊʟɪ-ran) is formed of a few" parts of the Chukchee winter house |
 | or-raˊn | ckt | proposed |  | wooden house |  | "An or-raˊn" is "a lodge made of poles" |
@@ -418,7 +418,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Kowlaˊiñɪn | ckt | proposed |  |  | a word of the song of The-One-eyed-One dance, in the line translated "The-One-eyed-One called with his throat till his other eye got out (of the socket)" | "Each song, with the accompanying dance, has the name of the animal represented" |
 | pičeˊiñei | ckt | proposed |  |  | a word of the song of The-One-eyed-One dance, in the line translated "The-One-eyed-One called with his throat till his other eye got out (of the socket)" | "The most frequently performed are the Raven and The-One-eyed-One" dances |
 | rɪpeˊt | ckt | proposed |  |  | a word of the song of The-One-eyed-One dance, in the line translated "The-One-eyed-One called with his throat till his other eye got out (of the socket)" | "The song of The-One-eyed-One is accompanied by a few words" sung by the girls |
-| Aˊnɪ | ckt | proposed |  |  | a word of the song of the dance "The Boneless One", in the line Aˊnɪ vai! aˊnɪ vai!, translated "I became boneless!" | "Its song has the following words" in the Chukchee songs and dances |
+| Aˊnɪ | ckt | proposed | aˊnɪ |  | a word of the song of the dance "The Boneless One", in the line Aˊnɪ vai! aˊnɪ vai!, translated "I became boneless!" | "Its song has the following words" in the Chukchee songs and dances |
 | aˊnɪ | ckt | proposed |  |  | a word of the song of the dance "The Boneless One", in the line Aˊnɪ vai! aˊnɪ vai!, translated "I became boneless!" | "Another is called “The Boneless One.”" among the dances of the Chukchee girls |
 | mñê-g̣aˊʟᴇ | ckt | proposed |  | ceremonial bird | the fighting sandpiper (Totanus pugnax) | "The Chukchee call this bird “ceremonial bird” (mñê-g̣aˊʟᴇ)" |
 | qeˊpel | ckt | proposed |  | “kick,” “kicked thing,” | the word used for a ball | "The word used for the ball (qeˊpel)" under "The Chukchee employ both hand-balls and foot-balls" |
@@ -452,7 +452,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | êtɪˊnvɪt | ckt | proposed |  | owners | plural of êˊtɪn; the spirit owners of forests, rivers, lakes and the like | "special “owners” (êtɪˊnvɪt, pl. of êˊtɪn)" and "called “masters of reindeer” (qaaˊkên êtɪˊnvɪt)" among the Chukchee |
 | êˊtɪn | ckt | proposed |  | master |  | "Chukchee êtɪˊnvɪlɪn, an ad- / jective from êˊtɪn (“master”)" |
 | aunraˊlɪt | ckt | proposed |  | masters | plural of aunraˊlɪn; another name for the spirit owners of forests, rivers and lakes | "who are also called / “masters” (aunraˊlɪt, pl. of aunraˊlɪn" |
-| aunraˊlɪn | ckt | proposed |  | “chief [in the] house” … “one of the chief house;” | the master of a Reindeer Chukchee camp; also the singular of aunraˊlɪt, the spirit masters | "The master of the camp, who lives in the / chief house, is called aunraˊlɪn" of the Reindeer Chukchee camp |
+| aunraˊlɪn | ckt | proposed |  | “chief [in the] house” … “one of the chief house;” … master | the master of a Reindeer Chukchee camp; also the singular of aunraˊlɪt, the spirit masters | "The master of the camp, who lives in the / chief house, is called aunraˊlɪn" of the Reindeer Chukchee camp |
 | keˊlet | ckt | proposed |  | spirits | plural of keˊlᴇ; strictly the harmful spirits, though loosely used of all kinds | "The Chukchee often call all these “masters” simply “spirits” (keˊlet)" |
 | hɪthaˊ-kal | ckt | proposed |  | lake-spirit |  | "the “lake-spirit” (hɪthaˊ-kal)" of a lake in Anadyr Bay, a Chukchee sketch; precedes only |
 | aˊnqa-kal | ckt | proposed |  | “spirit” living in the sea |  | "a “spirit” living in the sea (aˊnqa-kal)" among Chukchee sketches of spirits |
@@ -474,7 +474,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | pag̣čêˊm-vaˊɪrg̣ɪt | ckt | proposed |  | meddling beings; | a name for the evil spirits, chiefly those of mysterious nervous diseases | "The last name is given chiefly to the" |
 | g̣ɪtteˊpɪčɪt | ckt | proposed |  | the clever ones | a Chukchee name for all classes of supernatural beings | "also called by the / Chukchee" |
 | Iˊlla | kpy | ratified |  |  | a man in a Koryak tale cited from Jochelson, who brings home a stone-hammer wife | "Thus, the stone hammers in Tale No. 48"; kpy, the editor's ruling 2026-12-25: a character of Jochelson's Koryak Tale No. 48 (2-017) |
-| versâ | la | proposed |  |  |  | Latin: “vice versâ” |
+| versâ | none | ratified |  |  |  | Latin: “vice versâ”; "vice versa" is stock English, not a Latin word inside it (the editor, 2026-12-25) |
 | Kɪluˊ | kpy | proposed |  | a niece of Big-Raven |  | "Other instances given by Mr. Jochelson refer to the transformation" |
 | Etɪˊnvaḷaᵋn | kpy | proposed |  |  | the Koryak counterpart of the Chukchee êtɪˊnvɪlɪn, of the “owners” of places and animals | "Etɪˊnvaḷaᵋn corresponds to the Chukchee êtɪˊnvɪlɪn" |
 | êtɪˊnvɪlɪn | ckt | proposed |  |  | an adjective from êˊtɪn (“master”) | "corresponds to the Chukchee êtɪˊnvɪlɪn" |
@@ -573,7 +573,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ruḷteˊyet | kpy | proposed |  | celestial archer | a name of the constellation Orion in some dialects | "the dialects of the eastern Koryak substitute r for y" |
 | Ruḷteˊyelɪn | kpy | proposed |  |  | a name of the constellation Orion in some dialects | "in various dialects Ruḷteˊyet, Ruḷteˊyelɪn" |
 | Yultaˊyat | kpy | proposed |  |  | a name of the constellation Orion in some dialects | "Ruḷteˊyelɪn, Yultaˊyat" among Koryak dialect names; "The dialect of Paren substitutes t for r" |
-| Woḷvaˊkɪ-r-imtiˊlɪn | kpy | proposed |  | Crosswise-bow-carrier |  | "Yultaˊyat, or Woḷvaˊkɪ-r-imtiˊlɪn" in the Koryak dialects list |
+| Woḷvaˊkɪ-r-imtiˊlɪn | kpy | proposed | woḷvaˊkɪ-r-imtiˊlɪn | Crosswise-bow-carrier |  | "Yultaˊyat, or Woḷvaˊkɪ-r-imtiˊlɪn" in the Koryak dialects list |
 | Ulveiyinitilaᵋn | kpy | proposed |  | Crosswise-bow-carrier | Mr. Jochelson’s name for the constellation Orion | "Mr. Jochelson has Ulveiyinitilaᵋn" and the footnote on his Koryak notes |
 | Cɪcɪˊlo-xmä | kpy | proposed |  | Copper-arrow-head |  | "Aldebaran is called Cɪcɪˊlo-xmä" among the Koryak star names, "repeated in several dialects" |
 | Paˊhɪttɪn | kpy | proposed |  |  | the name of the constellation Pehiˊttin (the stars Altair and Tarared) | "Pehiˊttin is called Paˊhɪttɪn" in the Koryak dialect names |
@@ -658,7 +658,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | uvêˊkkɪrg̣ɪn | ckt | proposed |  | soul |  | "or more rarely uvêˊkkɪrg̣ɪn" for the soul, Chukchee religion |
 | uviˊk | ckt | proposed |  | body |  | "the same root, uviˊk (“body”)" of the Chukchee soul words |
 | Uvêˊ-kkɪrg̣ɪn | ckt | proposed |  | belonging to the body | a possible meaning of the word for the soul, uvêˊkkɪrg̣ɪn | "Uvêˊ-kkɪrg̣ɪn may" "mean “belonging to the body.”" |
-| Tetkeˊyuñ | ckt | proposed |  | vital force of a living being |  | "Tetkeˊyuñ means the “vital force of a living" being; Chukchee soul passage |
+| Tetkeˊyuñ | ckt | proposed | tetkeˊyuñ | vital force of a living being |  | "Tetkeˊyuñ means the “vital force of a living" being; Chukchee soul passage |
 | uviriˊtkɪlin | ckt | proposed |  | short of souls | said of a man whose nose is easily frost-bitten | "The Chukchee call a man whose" nose is easily frost-bitten "short of souls" (uviriˊtkɪlin) |
 | Rɪˊntew | ckt | proposed |  |  | a man’s name: the young shaman of the tale of “The Scabby Shaman” | hero of "The Scabby Shaman" tale in a book on the Chukchee; "the young shaman" |
 | liˊi-viˊᵋlɪt | ckt | proposed |  | genuine dead | those who died an ordinary death | "the “genuine dead” (liˊi-viˊᵋlɪt)" in Chukchee Regions of the Deceased |
@@ -703,7 +703,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ñew-eˊrmečɪn | ckt | proposed |  | mistress | the “wooden woman” image on the family charm-strings | "also called “mistress” (ñew-eˊrmečɪn)" on charm-strings |
 | ottaˊᵋ-laˊul | ckt | proposed |  | wooden man | a figure on the family charm-strings, regarded as the husband of the “wooden woman” | "“wooden man” (ottaˊᵋ-laˊul or ott- / oraˊwêʟ̣an)" on charm-strings |
 | uˊttɪ-leˊut | ckt | proposed |  | wooden head | the “wooden man” of a charm-string when it is only a head | "“wooden head” / (uˊttɪ-leˊut)" on charm-strings |
-| kama-taˊhin | ckt | proposed |  | spirit-border |  | "in imitation of the most common of the Chukchee names" |
+| kama-taˊhin | ckt | proposed | Kama-taˊhin | spirit-border |  | "in imitation of the most common of the Chukchee names" |
 | kama-ñaˊut | ckt | proposed |  | spirit-woman |  | "in imitation of the most common of the Chukchee names" |
 | ᴇnaˊattê | ckt | proposed |  | parts of the funeral clothes | plural of ᴇnaˊal; taken from grown members of the family and added to the family string of charms | "maritime mode of life predominated in ancient times with the whole Chukchee tribe" (Chukchee charm-strings); "ᴇnaˊattê (pl. of ᴇnaˊal)" |
 | ᴇnaˊal | ckt | proposed |  |  | singular of ᴇnaˊattê, parts of the funeral clothes added to the family string of charms | "ᴇnaˊattê (pl. of ᴇnaˊal) are parts of the funeral clothes" in a Chukchee charm-string passage |
@@ -753,7 +753,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ireˊlɪt | ckt | proposed |  | “racers” or “masters of the race” | the family who arrange the ceremonial of tossing on the walrus-hide | the editor's ruling: "“racers” or “masters of the race” (ireˊlɪt)", unmarked where the book marks its Eskimo forms as "(Eskimo, …)" |
 | aᵋm-ɪˊnpɪn | ckt | proposed | aᵋmɪˊnpɪn |  |  | "these Chukchee poles" resemble "the “stuck-in poles” (aᵋm-ɪˊnpɪn) of bone of whale" |
 | ot-kaˊmak | ckt kpy | ratified | ok-kaˊmak |  |  | the editor's ruling, Koryak: "Among the Maritime Koryak, the “guardians of the village”" "called “wooden spirit” (ot-kaˊmak or ok-kaˊmak), the name applied in Chuk- chee to small wooden amulets"; ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
-| ok-kaˊmak | ckt kpy | ratified |  | wooden spirit |  | "Among the Maritime Koryak" ... "(ot-kaˊmak or / ok-kaˊmak)"; the Chukchee name for amulets is the bare word; ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
+| ok-kaˊmak | ckt kpy | ratified |  | wooden spirit | among the Maritime Koryak, a large wooden pole, a guardian of the village; in Chukchee, small wooden amulets | "Among the Maritime Koryak" ... "(ot-kaˊmak or / ok-kaˊmak)"; the Chukchee name for amulets is the bare word; ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
 | eñeˊñɪlɪt | ckt | proposed |  | those with spirits |  | "Individual shamans among the Chukchee / are called" "(eñeˊñɪlɪt" |
 | eñeˊñɪtvɪlɪn | ckt | proposed |  | gathering inspiration | said of a young novice shaman | unmarked native form in the Chukchee shamanism chapter: "young man slowly “gathering inspiration” (eñeˊñɪtvɪlɪn)" |
 | Teˊlpɪñä | ckt | proposed |  |  | a woman's name: a female shaman who told the author of her experiences | "A female shaman, by name Teˊlpɪñä", unmarked, in the Chukchee shamanism chapter |
@@ -788,12 +788,12 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | kurg̣-eñeˊñɪlɪt | ckt | proposed |  | mocking shamans |  | "The / Chukchee have some idea" of "“mischievous” / (kurg̣-eñeˊñɪlɪt or kuˊñičh-eñeˊñɪlɪt" |
 | kuˊñičh-eñeˊñɪlɪt | ckt | proposed |  | mocking shamans |  | "The / Chukchee have some idea" of "“mischievous” / (kurg̣-eñeˊñɪlɪt or kuˊñičh-eñeˊñɪlɪt" |
 | Meeˊmhɪn | ckt | proposed |  |  | a character of the tale of the Scabby Shaman, who pays the shaman with a large reindeer-herd | "In the tale of the Scabby Shaman, Meeˊmhɪn pays for the services of the / shaman", Chukchee tale, unmarked |
-| Hɪk | ckt | proposed |  | interjection of wonder |  | "The Chukchee / have a special word for these exclamations" after "“Hɪk, hɪk!”" |
-| hɪk | ckt | proposed |  | interjection of wonder |  | "The Chukchee / have a special word for these exclamations" after "“Hɪk, hɪk!”" |
-| Hɪč | ckt | proposed |  | interjection of wonder |  | "The Chukchee / have a special word for these exclamations" after "“Hɪč, hɪč!”" |
-| hɪč | ckt | proposed |  | interjection of wonder |  | "The Chukchee / have a special word for these exclamations" after "“Hɪč, hɪč!”" |
-| Qaiˊvo | ckt | proposed |  | of course |  | "The Chukchee / have a special word for these exclamations" "“Qaiˊvo” (“of course”)" |
-| Emñoˊlɪk | ckt | proposed |  | certainly |  | "“Emñoˊlɪk” (“certainly”)" among the listeners' cries; "The Chukchee" word for these exclamations |
+| Hɪk | ckt | proposed | hɪk | interjection of wonder | interjection | "The Chukchee / have a special word for these exclamations" after "“Hɪk, hɪk!”" |
+| hɪk | ckt | proposed |  | interjection of wonder | interjection | "The Chukchee / have a special word for these exclamations" after "“Hɪk, hɪk!”" |
+| Hɪč | ckt | proposed | hɪč | interjection of wonder | interjection | "The Chukchee / have a special word for these exclamations" after "“Hɪč, hɪč!”" |
+| hɪč | ckt | proposed |  | interjection of wonder | interjection | "The Chukchee / have a special word for these exclamations" after "“Hɪč, hɪč!”" |
+| Qaiˊvo | ckt | proposed |  | of course | interjection | "The Chukchee / have a special word for these exclamations" "“Qaiˊvo” (“of course”)" |
+| Emñoˊlɪk | ckt | proposed |  | certainly | interjection | "“Emñoˊlɪk” (“certainly”)" among the listeners' cries; "The Chukchee" word for these exclamations |
 | oˊčɪtkɵk | ckt | proposed |  | to give answering calls | of the listeners' exclamations of approval during a shaman's performance | "The Chukchee / have a special word for these exclamations, — oˊčɪtkɵk (“to give answering / calls”)" |
 | očɪtkɵˊlɪn | ckt | proposed |  |  | the participle of oˊčɪtkɵk: the one whose answering calls a performing shaman needs | "Without an očɪtkɵˊlɪn (participle), a Chukchee shaman" |
 | Qoraˊwg̣e | ckt | proposed |  |  | a man's name: a shaman who made his "spirit" talk into the author's ear | "the shaman / Qoraˊwg̣e, previously spoken of" in the Chukchee chapter, unmarked |
@@ -819,7 +819,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Eˊčhuk | ckt | proposed |  |  | a man's name: a shaman of transformed sex met at the Anui fair | "Another shaman of transformed sex was Eˊčhuk, whom I met at the / Anui fair"; unmarked |
 | Keeˊᵋulin | ckt | proposed |  |  | a man's name: an old man of the village of Aˊčon who wore female dress | "Keeˊᵋulin, of the village of Aˊčon"; unmarked |
 | shopoˊnach | itl | proposed |  | entrance-door of the Kamchadal winter hut |  | "derived, probably, from the Kamchadal word “shopoˊnach,”" |
-| Rinsô | none | proposed |  |  | part of the name of Mamia Rinsô, a Japanese traveller of the early nineteenth century | a Japanese name, Mamia Rinsô, set in English prose |
+| Rinsô | none | ratified |  |  | part of the name of Mamia Rinsô, a Japanese traveller of the early nineteenth century | a Japanese name, Mamia Rinsô, set in English prose (the editor, 2026-12-25) |
 | liˊñliñkin | ckt | proposed |  | taken to the heart |  | "as the Chukchee say, “taken to the heart” (liˊñliñkin)" |
 | Peˊplu | ckt | proposed |  |  | a man's name: one who as a boy of fifteen fled a camp where all had died of disease | "One Peˊplu told / me that, when he was only fifteen"; unmarked |
 | Kukuˊlpɪn | ckt | proposed |  | Shaman with Warts | a shaman of Chukchee tales | "Thus Kukuˊlpɪn, in one of the tales"; "Instances of the swallowing of souls and bodies of men by shamans / frequently occur in Chukchee tales" |
@@ -854,7 +854,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | aˊᵋmhê | ckt | proposed |  | bottom of bone |  | "is called “bottom of bone” (aˊᵋmhê)"; Chukchee divination, unmarked |
 | rêˊtɪ-taaˊññɪrg̣ɪn | ckt | proposed |  | dream-echoes |  | "These two are even called “dream-echoes” (rêˊtɪ-taaˊññɪrg̣ɪn)" of the Chukchee thanksgiving ceremonial |
 | liˊñliñqin | ckt | proposed |  | clinging to the heart |  | "things “clinging to the heart” / (liˊñliñqin)"; Chukchee taboos, unmarked |
-| Vaˊɪrg̣ɪn | ckt | proposed |  | being, | addressed in an incantation | "O Vaˊɪrg̣ɪn! do not despise my demand"; Chukchee incantation; the book gives vaˊɪrg̣ɪn as Chukchee |
+| Vaˊɪrg̣ɪn | ckt | proposed | vaˊɪrg̣ɪn | being, | addressed in an incantation | "O Vaˊɪrg̣ɪn! do not despise my demand"; Chukchee incantation; the book gives vaˊɪrg̣ɪn as Chukchee |
 | Keᵋuteˊhɪn | ckt | proposed |  |  | a man's name: the teller of an incantation, on the Oˊnmɪlɪn Tundra | "Told by Keᵋuteˊhɪn (man) on the Oˊnmɪlɪn Tundra, 1901"; Chukchee narrator, unmarked |
 | Tahraˊtirg̣ɪn | ckt | proposed |  |  | a man's name: Nikon Tahraˊtirg̣ɪn, teller of an incantation in the village Chikaˊyeva | "Told by Nikon Tahraˊtirg̣ɪn (man) in the village / Chikaˊyeva, on the Middle Anadyr, 1900"; Chukchee informant, unmarked |
 | Wɪyêˊnto | ckt | proposed |  |  | a man's name: the teller of an incantation at Mariinsky Post | "Told by Wɪyêˊnto (man) at Mariinsky Post, 1900"; Chukchee informant, unmarked |
@@ -946,7 +946,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Nuteˊwg̣i | ckt | ratified |  |  | a man's name: in a tale a man of Chuvantzy stock; also one of a family's names from one stem | the editor's ruling: a man of Chuvantzy stock, his name's language unsettled — unmarked name in a list of family names "derived from the same stem: Nuteˊwg̣i"; p.166 "Nuteˊwg̣i, a man of Chuvantzy stock, went to a Chukchee strong man" leaves it unmarked; a Chukchee family name from nute- “ground” (2-245, beside Nuten˙qeˊw “strong on the ground”); a name that is a word takes the word's language, whatever its bearer's stock (the editor, 2026-12-23) |
 | Nuˊte-ñeˊut | ckt | proposed |  |  | a personal name, listed among a family's names derived from one stem | unmarked in "derived from the same stem; for instance, Notalqoˊt, Nuten˙qeˊw, Nuteˊwg̣i, / Nuteteˊhɪn, Nuˊte-ñeˊut" |
 | Notaˊtvaal | ckt | proposed |  |  | a personal name, listed among a family's names derived from one stem | unmarked in "Nuteteˊhɪn, Nuˊte-ñeˊut, Notaˊtvaal" |
-| Qlaˊul | ckt | proposed |  | man |  | "Qlaˊul (“man”)" among names, then "have no significance in the Chukchee language" for another class; unmarked |
+| Qlaˊul | ckt | proposed | qlaˊul | man |  | "Qlaˊul (“man”)" among names, then "have no significance in the Chukchee language" for another class; unmarked |
 | Čaˊkɪhêt | ckt | proposed |  | sister |  | "Čaˊkɪhêt (“sister”)"; also "Čaˊkɪhêt Sister (said by male)" in the Chukchee relationship table |
 | ᴇˊndiw | ckt | proposed |  | uncle |  | unmarked: "ᴇˊndiw (“uncle”), etc." |
 | Čeˊqum | ckt | proposed |  |  | a personal name with no meaning in Chukchee, of a kind commoner among the Maritime Chukchee | unmarked name: "such as Čeˊqum, Qaˊpleq, Qaˊtɪk, Periˊ" (only a later pair is marked Eskimo) |
@@ -981,7 +981,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | yaêlhêˊpu-waˊlɪn | ckt | proposed |  | that coming from the penis | the paternal line in the Chukchee system of relationship | unmarked: "“that coming from the penis” / (yaêlhêˊpu-waˊlɪn)" |
 | kɪyolhêˊpu-waˊlɪn | ckt | proposed |  | that coming from the matrix | the maternal line in the Chukchee system of relationship | unmarked: "“that coming from the matrix” / (kɪyolhêˊpu-waˊlɪn)" |
 | ᴇnneˊn-muˊʟɪlɪt | ckt | proposed |  | those of the same blood | the paternal relatives, after the blood used in sacrificial anointment | unmarked: "“those of the same / blood” (ᴇnneˊn-muˊʟɪlɪt)" |
-| Kɪrñeˊ-tuˊmg̣ɪn | ckt | proposed |  | “old male [buck] mate” … “older relative;” | a term for the paternal line of relationship | unmarked footnote: "Kɪrñeˊ-tuˊmg̣ɪn or kɪrñaˊ-takaˊlhɪn means also generally “older relative;”" |
+| Kɪrñeˊ-tuˊmg̣ɪn | ckt | proposed | kɪrñeˊ-tuˊmg̣ɪn | “old male [buck] mate” … “older relative;” | a term for the paternal line of relationship | unmarked footnote: "Kɪrñeˊ-tuˊmg̣ɪn or kɪrñaˊ-takaˊlhɪn means also generally “older relative;”" |
 | kɪrñaˊ-takaˊlhɪn | ckt | proposed |  | older relative … old male mate | also in the angler’s incantation spoken over a caught fish, freely “your elder companion” | unmarked footnote: "Kɪrñeˊ-tuˊmg̣ɪn or kɪrñaˊ-takaˊlhɪn means also generally “older relative;”" |
 | kɪrñeˊ-yiˊčemit-tuˊmg̣ɪn | ckt | proposed |  | older brother |  | unmarked footnote: "kɪrñeˊ-yiˊčemit-tuˊmg̣ɪn, “older / brother.”" |
 | takaˊlhɪn | ckt | proposed |  | “wife’s sister’s husband” … “brace-companion;” … “mate,” “companion” |  | "The Chukchee say that if one takaˊlhɪn sees the blood"; "takaˊlhɪn (“wife’s sister’s husband”)" |
@@ -1110,7 +1110,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | miˊñkri | ckt | proposed |  |  | a word of the sentence “What is to be done?”, rendered literally with Qailoˊqɪm as “Of course how” | "(Qailoˊqɪm, miˊñkri, ɪnpɪnaˊčhɪn)" Chukchee phrase |
 | Atkaˊ-Pañaˊnto | ckt | proposed |  | Lame Pañaˊnto |  | "his name was Atkaˊ-Pañaˊnto (“Lame / Pañaˊnto”)" Chukchee old man |
 | Yɪrˊmᴇ | ckt | proposed |  |  | a man’s name: an old Maritime Chukchee at Mariinsky Post, crippled by frozen feet | "at Mariinsky Post I saw / an old man with crutches, a certain Yɪrˊmᴇ" Chukchee man |
-| Ñeˊus˙qät | ckt | proposed |  |  | the first word of the saying “Since you are a woman, be silent”, said to a woman who answers back | "“Since you are a woman, be silent” (Ñeˊus˙qät tuˊri" Chukchee saying |
+| Ñeˊus˙qät | ckt | proposed | ñeˊus˙qät |  | the first word of the saying “Since you are a woman, be silent”, said to a woman who answers back | "“Since you are a woman, be silent” (Ñeˊus˙qät tuˊri" Chukchee saying |
 | tuˊri | ckt | proposed |  |  | a word of the saying “Since you are a woman, be silent” | "“Since you are a woman, be silent” (Ñeˊus˙qät tuˊri" Chukchee saying |
 | äquˊlike | ckt | proposed |  |  | the last word of the saying “Since you are a woman, be silent” | "(Ñeˊus˙qät tuˊri, / äquˊlike)" Chukchee saying |
 | Omrêlqoˊt | ckt | proposed |  |  | a man’s name: a rich Chukchee reindeer-owner | "The Chukchee Omrêlqoˊt / was among those present"; a Chukchee reindeer-owner |
@@ -1157,7 +1157,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ayaaˊkᴇlên | ckt | proposed |  |  | in the phrase yep ayaaˊkᴇlên (“not yet put in use”), a paraphrase for “chastity” | "yep ayaaˊkᴇlên (“not yet / put in use”)"; unmarked paraphrase for Chukchee "chastity" |
 | ɪnaˊn-tam-vaˊɪrg̣ɪn | ckt | proposed |  | Best thing (in the world) | said by the Chukchee of sexual life | "characteristic of the Chukchee, both male and female"; "Best thing (in the / world)” (ɪnaˊn-tam-vaˊɪrg̣ɪn)" |
 | Aˊñqalo | ckt | proposed |  |  | a man’s name in a Chukchee tale, which tells of the beauty of his wife | "In a tale about Aˊñqalo’s wife"; Chukchee tale name, unmarked |
-| Añqalo | ckt | ratified | Aˊñqalo |  |  | "young woman, Añqalo’s wife’s daughter"; Chukchee tale name, unmarked; a spelling of Aˊñqalo, two lines on, the stress mark dropped (the editor, 2026-12-25) |
+| Añqalo | ckt | ratified | Aˊñqalo |  |  | "young woman, Añqalo’s wife’s daughter"; Chukchee tale name, unmarked; a spelling of Aˊñqalo, two lines on, the stress mark dropped (the editor, 2026-12-25) |
 | viˊn˙vᴇ | ckt | proposed |  | clandestinely |  | "derived from the adverb / viˊn˙vᴇ (“clandestinely”)" |
 | Ataˊto | ckt | proposed |  |  | a man’s name: a Chukchee with a camp on the Dry Anui River; also a Chukchee acquaintance of the missionary Argentov | "in the camp of a Chukchee named Ataˊto" |
 | Attowaˊk | ckt | proposed |  |  | a man’s name: the eldest son of Ataˊto | "Attowaˊk, the eldest son of Ataˊto", a Chukchee |
@@ -1194,7 +1194,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | nulĭ-u’-yûk | ipk | proposed |  |  | among American Eskimo, a man’s term for his bond-fellow’s wife | Nelson on the American Eskimo: "each terms / the other one’s wife nulĭ-u’-yûk" |
 | ɪnnaˊlêk | ckt | proposed |  | friends |  | "The Chukchee call such trade- / acquaintances ɪnnaˊlêk" |
 | Imɪloˊ | ckt | proposed |  |  | in the sentence Imɪloˊ reˊmkɪn raˊlɵ g̣eneˊʟ̣in (“the entire people become a mixture”) | "The Chukchee said to me" the phrase "Imɪloˊ reˊmkɪn" |
-| raˊlɵ | ckt | proposed |  |  | in the sentence Imɪloˊ reˊmkɪn raˊlɵ g̣eneˊʟ̣in (“the entire people become a mixture”) | "The Chukchee said to me" the phrase "raˊlɵ g̣eneˊʟ̣in" |
+| raˊlɵ | ckt | proposed | Raˊlɵ |  | in the sentence Imɪloˊ reˊmkɪn raˊlɵ g̣eneˊʟ̣in (“the entire people become a mixture”) | "The Chukchee said to me" the phrase "raˊlɵ g̣eneˊʟ̣in" |
 | g̣eneˊʟ̣in | ckt | proposed |  |  | in the sentence Imɪloˊ reˊmkɪn raˊlɵ g̣eneˊʟ̣in (“the entire people become a mixture”) | "repeated by the Chukchee all over their territory"; the phrase "raˊlɵ g̣eneˊʟ̣in, “the entire people become a mixture”" |
 | Tŭmñ-aˊlvalag̣ | ckt | proposed |  | It makes no difference |  | Maritime Chukchee answer: "Tŭmñ-aˊlvalag̣” (“It makes no difference”)" |
 | Kuˊvar | ypk | proposed |  |  | a man’s name: a rich Eskimo trader from the village of Uñiˊsak at Indian Point | "a / rich Eskimo trader, Kuˊvar, from the village of Uñiˊsak"; name follows the people the book places him with |
@@ -1206,16 +1206,16 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | poiaˊačên | ckt | proposed |  | sacrificing-place behind the tent |  | "according to the Chukchee fashion, with face turned toward the sacrifi- / cing-place behind the tent² (poiaˊačên)" |
 | kɪt-poiaˊačê-g̣g̣êt | ckt | proposed |  | quite straight to the poiaˊačên | said of two houses with a common fire, placed toward the sacrificing-place behind the tent (poiaˊačên) | "the Chukchee take care that the entrance of one house"; "kɪt-poiaˊačê-g̣g̣êt" |
 | čŭmñaˊ-pêraˊlɪn | ckt | proposed |  | buck-similar |  | Chukchee camp term: "čŭmñaˊ-pêraˊlɪn (i. e., “buck-similar”)" |
-| Yeˊtti | ckt | proposed |  | You came? | a usual greeting when a man enters the sleeping-room | "are the usual greetings of the Chukchee" |
-| Tiyeˊttyäᵋq | ckt | proposed |  | I came! | the answer to the greeting on entering the sleeping-room | "are the usual greetings of the Chukchee" |
-| Meˊñin | ckt | proposed |  | Who (are you)? |  | greeting exchange in a Chukchee sleeping-room: "“Meˊñin?” — “Êloˊ, g̣ŭm!”" |
+| Yeˊtti | ckt | proposed |  | You came? | interjection: "hello"; literally "you came?" | "are the usual greetings of the Chukchee" |
+| Tiyeˊttyäᵋq | ckt | proposed |  | I came! | interjection: the answer to "hello"; literally "I came!" | "are the usual greetings of the Chukchee" |
+| Meˊñin | ckt | proposed | meˊñin | Who (are you)? |  | greeting exchange in a Chukchee sleeping-room: "“Meˊñin?” — “Êloˊ, g̣ŭm!”" |
 | Êloˊ | ckt | proposed |  | No |  | greeting exchange in a Chukchee sleeping-room: "“Meˊñin?” — “Êloˊ, g̣ŭm!”" |
 | g̣ŭm | ckt | proposed |  | (it is) I |  | greeting exchange in a Chukchee sleeping-room: "“Êloˊ, g̣ŭm!”" |
-| toroˊma | ckt | proposed |  | Your health | a greeting used with the Russians: the Russian здорово adapted to Chukchee phonetics | "the Russian greeting здорово (“Your health”), changed / according to the necessities of Chukchee phonetics" |
+| toroˊma | ckt | proposed |  | Your health | interjection: greeting, used with the Russians (the Russian здорово adapted to Chukchee phonetics) | "the Russian greeting здорово (“Your health”), changed / according to the necessities of Chukchee phonetics" |
 | Eiñeˊwg̣i | ckt | proposed |  |  | a man’s name: a camp master with whom the young herdsman of a Chukchee’s own narrative stayed | name in a Chukchee narrative, unmarked: "I went to Eiñeˊwg̣i’s" |
 | ɵtiˊlhɪn | ckt | proposed |  |  | a man’s name: an uncle of the young herdsman who tells the story | name in a Chukchee narrative, unmarked: "ɵtiˊlhɪn by name" |
 | Peˊñelqut | ckt | proposed |  |  | a man’s name: an uncle, once removed, of the young herdsman who tells the story | name in a Chukchee narrative, unmarked: "I went to Peˊñelqut’s" |
-| g̣ŭpɪˊlɪn | ckt | proposed |  | working one |  | Chukchee camp term: "g̣ŭpɪˊlɪn, which means simply “working one,”" |
+| g̣ŭpɪˊlɪn | ckt | proposed |  | working one … working-man |  | Chukchee camp term: "g̣ŭpɪˊlɪn, which means simply “working one,”" |
 | čawčuwaˊ-aᵋmɵˊlɪn | ckt | proposed |  |  | a term for a camp assistant: its first part means “Reindeer Chukchee” or “rich in reindeer,” its second “weak, dependent, subordinate,” with a tinge of blame | "A third word in usage is čawčuwaˊ-aᵋmɵˊlɪn"; "Reindeer Chukchee" |
 | äᵋmuˊlɪn | ckt | proposed |  | “weak one,” “weakling,” | a term for a male slave, used contemptuously and as an invective; also a proper name | "The word äᵋmuˊlɪn by itself, when applied to / a man" among the Reindeer Chukchee |
 | čiq | ckt | proposed |  | utmost |  | "With another preceding word, čiq, / which means “utmost,”" |
@@ -1337,13 +1337,13 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | tan˙ñɪnaˊqut | ckt | proposed |  | big taˊn˙ñɪt | in an angler’s incantation, meaning the fishes, likened to the ancient enemies of the Chukchee | "the ancient enemies of the Chukchee tribe" in the angler's incantation |
 | eˊmi | ckt | proposed |  | where (are they)? | from an angler’s incantation | "Oh, oh! taˊn˙ñɪt big where (are they)?" Chukchee incantation |
 | G̣ɪk | ckt | proposed | g̣ɪk |  |  | "G̣ɪk, g̣ɪk, g̣ɪk, kɪrña-takaˊlhɪn qäiñeˊwkun" Chukchee angler's incantation |
-| g̣ɪk | ckt | proposed |  | Oh | a cry in the angler’s incantation spoken when a fish is caught | "G̣ɪk, g̣ɪk, g̣ɪk, kɪrña-takaˊlhɪn qäiñeˊwkun" Chukchee angler's incantation |
+| g̣ɪk | ckt | proposed |  | Oh | interjection: a cry in the angler’s incantation when a fish is caught | "G̣ɪk, g̣ɪk, g̣ɪk, kɪrña-takaˊlhɪn qäiñeˊwkun" Chukchee angler's incantation |
 | kɪrña-takaˊlhɪn | ckt | proposed | kɪrñaˊ-takaˊlhɪn | old male mate | in the angler’s incantation spoken over a caught fish, freely “your elder companion” | "G̣ɪk, g̣ɪk, g̣ɪk, kɪrña-takaˊlhɪn qäiñeˊwkun" Chukchee angler's incantation |
 | qäiñeˊwkun | ckt | proposed |  | call him | from the angler’s incantation spoken over a caught fish | "G̣ɪk, g̣ɪk, g̣ɪk, kɪrña-takaˊlhɪn qäiñeˊwkun" Chukchee angler's incantation |
 | qäl-vil | ckt | proposed |  | misfortune-value |  | "Chukchee language has several expressions for weregild. One of these is / qäl-vil" |
 | Puˊurɪn | ckt | proposed |  | exchange |  | "Chukchee language has several expressions for weregild" |
 | Puurɪˊtkulɪn | ckt | proposed |  | the exchanger |  | "Chukchee language has several expressions for weregild" |
-| Kɪˊtkau | ckt | proposed |  | hard return |  | "Chukchee language has several expressions for weregild" |
+| Kɪˊtkau | ckt | proposed | kɪˊtkau | hard return |  | "Chukchee language has several expressions for weregild" |
 | Ñɪˊrkɪčvai | ckt | proposed |  | shame-pay |  | "Chukchee language has several expressions for weregild" |
 | qun-g̣ekeˊñä | ckt | proposed |  | single driving-team |  | "with a single driving-team (qun-g̣ekeˊñä)" at the Anui fair among Chukchee |
 | liˊnliñqin | ckt | proposed |  | dear to his heart |  | "dear to his / heart” (liˊnliñqin)" in Chukchee law chapter |
@@ -1393,7 +1393,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | а̂тто́оl | ckt | proposed |  |  | in па́нена а̂тто́оl, "still earlier (than that)", which storytellers often add to the name of the creation tales | "Сказочники часто прибавляютъ еще па́- / нена а̂тто́оl"; Chukchi storytellers |
 | lы́l-lѵ́мӈыlте | ckt | proposed |  | настоящія сказки |  | "по опредѣленію чукотскихъ сказочниковъ lы́l-lѵ́мӈыlте" |
 | Кэ́lє | ckt | proposed |  | злыхъ духахъ | "evil spirits" (printed in the locative); in the tales also man-eating giants, and invisible spirits that bring disease and death; a dead man may come back in this form to torment the living | "Чукчи иногда называютъ мѣсяцъ также солнцемъ / Кэ́lє" |
-| lѵ́мӈыl | ckt | proposed |  |  | 'tale': the word in tale titles, as in та́н̀ӈен lѵ́мӈыl, a Russian tale | "въ такъ называемыя сказочныя времена» lѵ́мӈыl тађне́пу" |
+| lѵ́мӈыl | ckt | proposed | Lѵ́мӈыl |  | 'tale': the word in tale titles, as in та́н̀ӈен lѵ́мӈыl, a Russian tale | "въ такъ называемыя сказочныя времена» lѵ́мӈыl тађне́пу" |
 | тађне́пу | ckt | proposed |  |  | in lѵ́мӈыl тађне́пу, "in the so-called tale times" | "въ такъ называемыя сказочныя времена» lѵ́мӈыl тађне́пу" |
 | та́н̀ӈен | ckt | proposed |  |  | the adjective from 'Tanngin', said of what is Russian, as in та́н̀ӈен wе́т̀һаw and та́н̀ӈен lѵ́мӈыl | "въ противоположность та́н̀ӈен wе́т̀һаw" |
 | а̂ӄӓlыlэ́ткін | ckt | proposed |  |  | 'of the times of strife': in а̂ӄӓlыlэ́ткін пы́ӈыl, the traditions of the wars with neighbouring tribes | "по опредѣленію чукочъ а̂ӄӓlыlэ́ткін пы́ӈыlте" |
@@ -1447,7 +1447,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | је̂̀-пкіт-тэ́ђын | ckt | proposed |  | земленебеснаго рубежа | "the earth-sky boundary"; people reach it on foot and climb from it to the upper people | "достигнувъ земленебеснаго / рубежа (је̂̀-пкіт-тэ́ђын)"; a term of the Chukchi cosmology |
 | Куніӈӓ | ckt | proposed | Ку́ніӈӓ |  |  | "въ сказкѣ о Куніӈӓ (№ 79) герой"; a name in a Chukchi tale |
 | А̂ттыђы́ткы | ckt | proposed | Аттыђы́ткы |  |  | "въ / сказкѣ объ А̂ттыђы́ткы (№ 86)"; a name in a Chukchi tale |
-| уwі́ріт | ckt | proposed |  | душу | "soul"; the soul of the boy, held bound by the Bird Woman | "верхняго народа живуть также души (уwі́ріт) съ нашей земли" |
+| уwі́ріт | ckt | proposed | Уwі́ріт | душу | "soul"; the soul of the boy, held bound by the Bird Woman | "верхняго народа живуть также души (уwі́ріт) съ нашей земли" |
 | Кітыlку́т | ckt | proposed |  |  | a man's name: a shaman rich in reindeer in tale 66, who moves his camp up into the sky | "Такова сказка о Кітыlку́т’ѣ № 66" |
 | у́нп-э́ӈэр | ckt | proposed |  | Воткнутый Колъ звѣзда |  | "Полярная Звѣзда — у́нп-э́ӈэр «Воткнутый Колъ звѣзда»" |
 | Wу́с̧ӄуус̧ | ckt | proposed |  | вечеру и тьмѣ … Тьма | "evening and darkness", "Darkness"; darker reindeer are chosen for its sacrifices, and it is one of the suitors in tale 86 | "при / жертвахъ вечеру и тьмѣ (Wу́с̧ӄуус̧) выбираются олени потемнѣе" |
@@ -1503,7 +1503,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | lэwlэ́у-эӈэ́ӈыlын | ckt | proposed |  | насмѣхающійся шаманъ | "mocking shaman"; one of two terms for an evil shaman | "буквально «на- / смѣхающійся шаманъ»", the second Chukchi term for "злыхъ шаманахъ" |
 | у́јwэl-ынпыӈэ́wӄӓј | ckt | proposed |  | старушка съ чарами |  | "у чукочъ владѣлицами / всякихъ волшебствъ, такова напр. у́јwэl-ынпыӈэ́wӄӓј «старушка съ чарами»" |
 | Кэ́рэк | ckt | proposed |  | небольшое племя, живущее на побережьи Тихаго Океана | "a small tribe living on the coast of the Pacific Ocean"; in the tales, credited with great knowledge of sorcery | "Кэ́рэк — небольшое племя, живущее на побережьи Тихаго Океана", the name as a Chukchi tale gives it; not said to be the Kereks' own word |
-| У́јwэl | ckt | proposed |  | порча, злые чары |  | "У́јwэl «порча, злые чары» представляетъ воплощеніе" |
+| У́јwэl | ckt | proposed | у́јwэl | порча, злые чары |  | "У́јwэl «порча, злые чары» представляетъ воплощеніе" |
 | у́јwэl | ckt | proposed |  | порча, злые чары | "spoiling, evil charms"; its owner's malice embodied in some harmless-looking object and sent against a chosen victim | "у́јwеlті «порчи, чары» направлены исключительно ко злу", in the commentary to the Chukchi texts |
 | Куку́lпын | ckt | proposed |  | Бородавчатый шаманъ |  | "Куку́lпын — Бородавчатый шаманъ" |
 | Нэнэ́нэ | ckt | proposed |  | Малютка |  | "Нэнэ́нэ — Ма- / лютка, типъ молодаго шамана" |
@@ -1588,7 +1588,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | тэткэ́јуӈ | ckt | proposed |  | жизненная животная сила |  | note to a Chukchi incantation: "тэткэ́јуӈ «жизненная животная сила»; это слово старинное" |
 | кэlі́lы | ckt | proposed |  | книжка |  | "У оленныхъ чукочъ"; "кэlі́lы «книжка» (третій желудокъ оленя)" |
 | а́таl-ве́н-ӄор | ckt | proposed |  | чуванская выученная важенка |  | Chukchi compound for a Chuvan-trained doe: "а́таl-ве́н-ӄор собственно «чуванская выученная важенка»" |
-| тӈа́ырђын | ckt | proposed |  | разсвѣтъ |  | note to a Chukchi incantation: "тӈа́ырђын «раз- / свѣтъ» является однимъ изъ главныхъ божествъ" |
+| тӈа́ырђын | ckt | proposed | Тӈа́ырђын | разсвѣтъ |  | note to a Chukchi incantation: "тӈа́ырђын «раз- / свѣтъ» является однимъ изъ главныхъ божествъ" |
 | је̂-чыӈа́тірђын | ckt | proposed |  | расщелина небесной тверди |  | note to a Chukchi incantation: "је̂-чыӈа́тірђын «расщелина небесной тверди»" |
 | тӈэ́с̧ӄӓн | ckt | proposed |  | верхняя часть разсвѣта |  | note to a Chukchi incantation: "тӈэ́с̧ӄӓн «верхняя часть разсвѣта»; это слово употребляется" |
 | ја́нра-је̂́н | ckt | proposed |  | нижній слой тучъ |  | note to a Chukchi incantation: "ја́нра-је̂́н «нижній слой тучъ», единственно видимый намъ" |
@@ -1596,7 +1596,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | эвічуу́ррыкӓ | ckt | proposed |  | съ невидящими ушами |  | note to a Chukchi incantation: "эвічуу́ррыкӓ собственно «съ невидящими ушами»" |
 | ђынө̀н-капо́урђын | ckt | proposed |  | средина макушки неба |  | note to a Chukchi incantation: "ђынө̀н-капо́урђын «средина макушки неба»" |
 | унп-э́ӈэр | ckt | proposed |  | Звѣзда съ воткнутымъ коломъ … Полярная Звѣзда | "the star with a stake driven into it", the Pole Star, held to be the dwelling of the creator of the world | note to a Chukchi incantation: "Звѣзда съ воткнутымъ коломъ (унп-э́ӈэр)" |
-| тенантө́мӈы | ckt | proposed |  | творца міра | "of the creator of the world", who is held to dwell in the Pole Star | note to a Chukchi incantation: "мѣстопребываніемъ творца міра (тенантө́мӈы)" |
+| тенантө́мӈы | ckt | proposed | Тенантө́мӈы | творца міра | "of the creator of the world", who is held to dwell in the Pole Star | note to a Chukchi incantation: "мѣстопребываніемъ творца міра (тенантө́мӈы)" |
 | таlа́ӄун | ckt | proposed |  | ударяющій камень |  | note to a Chukchi incantation: "таlа́ӄун «ударяющій камень», составляющій принадлежность" |
 | э́јвэј | ckt | proposed |  | толстый развилокъ дерева |  | note to a Chukchi incantation: "э́јвэј «толстый развилокъ дерева»" |
 | тэ́нтіlын | ckt | proposed |  |  | the word in an incantation on which its first part ends, before the account of the slaughter | word of the Chukchi incantation's text: "На словѣ тэ́нтіlын (стр. / 24) первая часть заговора кончается" |
@@ -1628,8 +1628,8 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | нінэнlэ́ӄӓэт | ckt | proposed |  |  | a word of tale No. 2, quoted after јо́а at the head of a note on the Maritime Chukchee going out to hunt in light skin kayaks | note to a Chukchi tale: "јо́а нінэнlэ́ӄӓэт. Приморскіе чукчи выѣзжаютъ" |
 | рыђынтэwэ́эркын | ckt | proposed |  | обратить въ бѣгство |  | note to a Chukchi tale: "рыђынтэwэ́эркын собственно «обратить въ бѣгство»" |
 | тыlв-а́керкє̆lен | ckt | proposed |  |  | a word of tale No. 2, heading a note on how the Chukchee, warmed by hard work such as paddling, strip off their upper clothing | note to a Chukchi tale: "тыlв-а́керкє̆lен. Чукчи вообще легко разогрѣваются" |
-| ја́јвач-ва́ырђын | ckt | proposed |  | сострадательное бытіе |  | "ја́јвач-ва́ырђын «сострадательное бытіе»: чукчи даютъ боже-" |
-| ӈа́рђынен | ckt | proposed |  | вселенная |  | "различныя неопредѣленныя названія, напр. ӈа́рђынен «вселенная»" |
+| ја́јвач-ва́ырђын | ckt | proposed | Ја́јвач-ва́ырђын | сострадательное бытіе |  | "ја́јвач-ва́ырђын «сострадательное бытіе»: чукчи даютъ боже-" |
+| ӈа́рђынен | ckt | proposed | Ӈа́рђынен | вселенная |  | "различныя неопредѣленныя названія, напр. ӈа́рђынен «вселенная»" |
 | кынта-ва́ырђын | ckt | proposed |  | удачливое бытіе |  | among the Chukchi names for divine power: "кынта-ва́ырђын «удачливое бытіе»" |
 | туттымі́lђыӈђі̂ | ckt | proposed |  | сдѣлалъ деревянное огниво |  | "туттымі́lђыӈђі̂ «сдѣлалъ деревянное огниво». Чукотскій" |
 | ђата́ронlен | ckt | proposed |  |  | from "ђата́ронlен ѵм, ђата́ранlен", rendered together as "made the sleeping-tent and made the tent" | note to a Chukchi tale: "ђата́ронlен ѵм, ђата́ранlен «сдѣлалъ пологъ и сдѣлалъ / шатеръ»" |
@@ -1649,10 +1649,10 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | іlу́ткуlын | ckt | proposed |  |  | a word of tale No. 3, which the note explains by іlу́ткуркын, "to beat the drum and sing the ritual chants" | note to a Chukchi tale: "іlу́ткуlын. Собственно іlу́ткуркын значитъ «стучать въ бубенъ" |
 | іlу́ткуркын | ckt | proposed |  | стучать въ бубенъ и пѣть обрядовые напѣвы; совершать обрядовое служеніе | "to beat the drum and sing ritual chants; to perform the ritual service", a duty of all Chukchee on the family drum | note to a Chukchi tale: "Собственно іlу́ткуркын значитъ «стучать въ бубенъ" |
 | єlөткө́ырђын | ckt | proposed |  |  | the drum performance of the young shaman in tale No. 3, more exactly аӈа̀ӈ-еlөткө́ырђын: a true shaman's act, unlike the family drum service | "является уже настоящимъ шаманскимъ дѣйствіемъ"; Chukchi tale, commentary |
-| ђыч | ckt | proposed |  | эхъ! |  | "ободрять шамана сочувственными откликами" |
-| ӄа́јвє | ckt | proposed |  | правда! |  | "ободрять шамана сочувственными откликами" |
-| емӈо́lык | ckt | proposed |  | точно такъ! |  | "ободрять шамана сочувственными откликами" |
-| пыlе́ўрым | ckt | proposed |  | давай Богъ! | "God grant it!"; an expression wishing good luck | "здѣсь и раньше переведено: «давай Богъ!»" |
+| ђыч | ckt | proposed |  | эхъ! | interjection: a listener's answer urging on the shaman, "eh!" | "ободрять шамана сочувственными откликами" |
+| ӄа́јвє | ckt | proposed |  | правда! | interjection: a listener's answer urging on the shaman, "true!" | "ободрять шамана сочувственными откликами" |
+| емӈо́lык | ckt | proposed |  | точно такъ! | interjection: a listener's answer urging on the shaman, "just so!" | "ободрять шамана сочувственными откликами" |
+| пыlе́ўрым | ckt | proposed |  | давай Богъ! | interjection: a wish for good luck, "God grant it!" | "здѣсь и раньше переведено: «давай Богъ!»" |
 | ђыну̀н-нутэ́кін | ckt | proposed |  | происходящій изъ срединной земли | "coming from the middle land" | "происходящій изъ срединной земли" |
 | ну́тэнут | ckt | proposed | Ну́тэнут |  |  | "называется центральная часть чукотской территоріи" |
 | і́ўlы-ђіlі́lын | ckt | proposed |  | ищущій мочу |  | "«ищущій мочу» (вокругъ стойбища)" |
@@ -1891,7 +1891,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | і́рӓlӄӓl | ckt | proposed |  | матеріалъ на одежду | "material for clothing"; here for winter clothing, made new every winter | "і́рӓlӄӓl — матеріалъ на одежду, конечно зимнюю. При чукот- / скомъ образѣ жизни" |
 | ђа́lђа-lе́ђlеӄӄај | ckt | proposed |  | птичьи яички |  | "ђа́lђа-lе́ђlеӄӄај «птичьи яички». Русскіе и чукчи въ маѣ" |
 | нутэ́рђын | ckt | proposed |  | погребъ |  | "нутэ́рђын «погребъ». Чукчи вырубаютъ топоромъ яму" |
-| ма́ђны | ckt | proposed |  | оставка |  | "ма́ђны «оставка», всякая кладь, оставленная" |
+| ма́ђны | ckt | proposed | Ма́ђны | оставка |  | "ма́ђны «оставка», всякая кладь, оставленная" |
 | ђѵмні́н | ckt | proposed | Ђѵмні́н |  | 'my', as in phrases glossed 'my wintering place' and 'my family' | "ђѵмні́н lӓ̂lэӈі́ткін «мое мѣсто зимовья»" |
 | lӓ̂lэӈі́ткін | ckt | proposed |  |  | in ђѵмні́н lӓ̂lэӈі́ткін, glossed "my wintering place" | "ђѵмні́н lӓ̂lэӈі́ткін «мое мѣсто зимовья»" |
 | ыlвэ̀-ну́тэнут | ckt | proposed |  | мѣстность, богатая дикими оленями |  | "ыlвэ̀-ну́тэнут — / «мѣстность, богатая дикими оленями»" |
@@ -1989,7 +1989,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | кы́ткаw | ckt | proposed |  | искупительная жертва | "an expiatory sacrifice" | word for a sacrifice: "виду искупительная жертва (кы́ткаw), о чемъ въ данномъ случаѣ разсказчикъ" |
 | ђе́ен-че́мђу-wа́ырђын | ckt | proposed |  | свирѣпостью | "savagery" (printed in the instrumental) | "Чукчи, слышавшіе этотъ разсказъ, тоже были удивлены, / какъ они говорили, свирѣпостью" |
 | єнд̀і́w | ckt | proposed |  |  | a word of the phrase "my uncle has come" | in the sentence glossed "«мой дядя пришелъ»" |
-| јэ́ті | ckt | proposed |  | пришелъ? | "have you come?", a question exchanged as a greeting, answered "yes, I have come!" | the greeting exchanged in many tales: "встрѣчаемыхъ въ точно такомъ же видѣ въ большомъ числѣ сказокъ" |
+| јэ́ті | ckt | proposed |  | пришелъ? | interjection: "hello"; literally "have you come?" | the greeting exchanged in many tales: "встрѣчаемыхъ въ точно такомъ же видѣ въ большомъ числѣ сказокъ" |
 | ке́ткет-ӄамы́твак | ckt | proposed |  | мало ѣлъ |  | word of the Chukchi text: "ке́ткет-ӄамы́твак «мало ѣлъ». Способность переносить голодъ" |
 | ре́ечһатја̂ | ckt | proposed |  | уничижительная форма отъ глагола і́іркын «быть» | "a contemptuous form of the verb і́іркын 'to be'", expressing the speaker's scorn | a form of a Chukchi verb: "уничижительная форма отъ глагола і́іркын / «быть»" |
 | і́іркын | ckt | proposed |  | быть |  | the verb behind a form of the Chukchi text: "уничижительная форма отъ глагола і́іркын / «быть»" |
@@ -2046,7 +2046,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Упэ́нкэ-lѵ́мӈыl | ckt | proposed |  | Сказка объ Упэнкэ | "Tale of Upenke"; the title of a Chukchi tale | title of the Chukchi text, printed over "Сказка объ Упэнкэ." |
 | ына́тыльгынъ | ckt | proposed |  | корень | "root"; one a woman goes out into the field to dig, in the tale of Upenke | in the Chukchi tale of Упэнкэ: "«Пусть я корень ына́тыльгынъ поищу, ягодъ соберу!»" |
 | каӈера́lђын | ckt | proposed |  | мелкое ракообразное животное |  | "чукчи даютъ это имя безразлично / многимъ породамъ мелкихъ crustacea" |
-| Кэ́lэ | ckt | proposed |  |  | the kele of the children’s tales, usually drawn as a stupid giant whom a man’s wits and shamanism defeat | the giant of the Chukchi tale, then "Чукчи называютъ его понта́ырынкен «любитель печени»" |
+| Кэ́lэ | ckt | proposed | Кэ́lє |  | the kele of the children’s tales, usually drawn as a stupid giant whom a man’s wits and shamanism defeat | the giant of the Chukchi tale, then "Чукчи называютъ его понта́ырынкен «любитель печени»" |
 | ына́тыlђын | ckt | proposed |  | hedysarum obscurum | a plant whose root is dug | a plant named in the Chukchi tales, "Принеси мнѣ ына́тыlђын!"; the note adds "по опредѣленію Kjellman’a" |
 | мынонто́ркын | ckt | proposed |  | печенки поѣлъ |  | a phrase of the Chukchi tale, in the note that goes on "Чукчи называютъ его понта́ырынкен «любитель печени»" |
 | о́нмычыку | ckt | proposed |  |  | part of the phrase glossed “they are inside, in the cellar” | phrase of the Chukchi text, explained by "Въ чукотскихъ жилищахъ бываютъ ямы для храненія запасовъ" |
@@ -2067,7 +2067,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | коне́та | ckt | proposed |  |  | part of a phrase of a tale remarked on for its assonance, at the line translated “still riding on the horse, the woman still pursuing” | first word of a phrase of the Chukchi text: "Фраза / эта представляетъ созвучіе" |
 | тыlэ́lын | ckt | proposed |  |  | part of a phrase of a tale remarked on for its assonance, at the line translated “still riding on the horse, the woman still pursuing” | within the quoted phrase of the Chukchi text: "эта представляетъ созвучіе, что мнѣ встрѣчалось еще два или три раза" |
 | вэlэркіlэ́lын | ckt | proposed |  |  | part of a phrase of a tale remarked on for its assonance, at the line translated “still riding on the horse, the woman still pursuing” | ends the quoted phrase of the Chukchi text: "Фраза / эта представляетъ созвучіе" |
-| тыјэ́тјӓ̂к | ckt | proposed |  | да, пришелъ! |  | the greeting answer in the tales, "отвѣтъ: ы! тыјэ́тјӓ̂к! — «да, пришелъ!»" |
+| тыјэ́тјӓ̂к | ckt | proposed | Тыјэ́тјӓ̂ӄ | да, пришелъ! |  | the greeting answer in the tales, "отвѣтъ: ы! тыјэ́тјӓ̂к! — «да, пришелъ!»" |
 | тыlэ́ӈэ | ckt | proposed |  | средство передвиженія |  | word of the Chukchi text: "«средство передвиженія», отглагольн. сущ. отъ Vb. med." |
 | кӓттымӈыто́јђуун | ckt | proposed |  | вытащи кости |  | phrase of the Chukchi text glossed "«вытащи кости». Обычный на сѣверѣ спо-" |
 | пы́ђпыђ | ckt | proposed |  | мѣшокъ изъ цѣльной шкуры тюленя |  | a sealskin bag of the text: "мѣшокъ изъ цѣльной шкуры тюленя, употребляемый также" |
@@ -2179,7 +2179,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | нінэрэ́тӄін | ckt | proposed |  | приноситъ только тальникъ |  | "нінэрэ́тӄін «приноситъ только тальникъ»" |
 | јо́мыр | ckt | proposed |  | кора тальничнаго корня | "the bark of the willow root", eaten by hares and by the Chukchee | "«кора тальничнаго корня» составляетъ пищу не только для зайцевъ" … "Чукчи до сихъ поръ употребляютъ ее" |
 | Lэ́јwѵlын | ckt | proposed |  | бродяга |  | a name the tales give an animal: "волкъ Lэ́јwѵlын «бродяга», медвѣдь Мэwэ́тчы" |
-| Мэwэ́тчы | ckt | proposed |  | живущій подъ яромъ |  | "медвѣдь Мэwэ́тчы / «живущій подъ яромъ»" |
+| Мэwэ́тчы | ckt | proposed | мэwэ́тчы | живущій подъ яромъ |  | "медвѣдь Мэwэ́тчы / «живущій подъ яромъ»" |
 | вѐl-а̂́тты-ђытка́lђӓӄај | ckt | proposed |  | гнилая собачья ножка |  | phrase from the Chukchi tale: "вѐl-а̂́тты-ђытка́lђӓӄај «гнилая собачья ножка»" |
 | раlӄа́ӈын | ckt | proposed |  | ночевище |  | "раlӄа́ӈын «ночевище», — мѣсто, гдѣ стоялъ шатеръ" |
 | Кэ́јӈу-wі́lу-э́рмэчын | ckt | proposed |  | Медвѣжье Ухо богатырь | "Bear's Ear the hero"; the title of tale No. 20 and the name of its hero | title of a tale: "Записано отъ чукчи Баде на урочищѣ Сухарномъ осенью 1897 г." |
@@ -2197,7 +2197,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | тынпе́рет | ckt | proposed |  | кусочки кишекъ … «схваченное съ роговъ» | "pieces of gut"; shortened from ры́тын-пе́рет, "snatched from the antlers": at the rite dried gut is hung on the antlers and snatched by the people | in the Chukchi account of the rite: "недавніе / кусочки кишекъ называются тынпе́рет" |
 | ты́нвај | ckt | proposed |  |  | the name given to the calf killed at the rite of the wild-reindeer killing | in the Chukchi account of the rite: "При этомъ имя / (этому) теленку — ты́нвај" |
 | мӈік | ckt | proposed |  |  | a Chukchee rite held at irregular intervals, a kind of funeral feast over the game brought home | a rite in a text taken from a Chukchi: "раскраиваютъ, какъ во время обряда мӈік"; "ӄӓӈу́р мӈі́кін «какъ во время обряда мӈік»" |
-| эw | ckt | proposed |  |  | a cry sung by all at the rite with the reindeer heads, an old chant of the ancestors | the ritual chant in the Chukchi account: "«эw, эw, эw, эw!» Старинный напѣвъ предковъ употребляютъ" |
+| эw | ckt | proposed |  |  | vocable: of the old chant of the ancestors, sung by all at the rite with the reindeer heads | the ritual chant in the Chukchi account: "«эw, эw, эw, эw!» Старинный напѣвъ предковъ употребляютъ" |
 | Ка́ўно | ckt | proposed |  |  | a man's name: a Chukchee from whom tales were taken down on the Molonda and Oloy rivers | the teller: "Записано на р. Молондѣ отъ чукчи Ка́ўно" |
 | Енатчы́ырђын | ckt | proposed |  |  | a rite; the author derives it from the verb інэтчы́ркын «исполнять обрядъ при осеньемъ убиваніи дикихъ оленей» ("to perform the rite at the autumn killing of wild reindeer") | "Енатчы́ырђын отъ Vb. М. інэтчы́ркын «исполнять обрядъ" … "Оленные чукчи относятся" |
 | інэтчы́ркын | ckt | proposed |  | исполнять обрядъ при осеньемъ убиваніи дикихъ оленей |  | "інэтчы́ркын «исполнять обрядъ / при осеньемъ убиваніи дикихъ оленей»" |
@@ -2241,8 +2241,8 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ветча́lыт | ckt | proposed |  | стоящія |  | "щины называются просто ветча́lыт «стоящія»", the women at the Chukchi rite |
 | а̂тту́уðэ̂н | ckt | proposed |  |  | in the Chukchi name of a kind of chant, glossed "the chant of the ancestors" | "напѣвъ предковъ", followed by "Чукотскіе напѣвы, обрядовые и иные"; gloss of the phrase “напѣвъ предковъ” |
 | ђрэ́п | ckt | proposed |  | напѣвъ безъ словъ |  | "напѣвъ безъ словъ, большей частью обрядоваго характера", a word of the Chukchi texts |
-| Еlөткө́урђын | ckt | proposed |  | обрядоваго шаманства | "ritual shamanism"; the men beat the drum and the women dance, with various chants | "ваго шаманства еlөткө́урђын мужчины стучатъ въ бубенъ", followed by "Чукотскіе напѣвы, обрядовые и иные" |
-| ђрэ́пыт | ckt | proposed |  | Пѣсни | "songs", the heading of a set of women's songs; the plural of the word for a chant, each shaman having his own | "Чукчи чувствительны къ красотѣ такихъ ђрэ́пыт" |
+| Еlөткө́урђын | ckt | proposed | еlөткө́урђын | обрядоваго шаманства | "ritual shamanism"; the men beat the drum and the women dance, with various chants | "ваго шаманства еlөткө́урђын мужчины стучатъ въ бубенъ", followed by "Чукотскіе напѣвы, обрядовые и иные" |
+| ђрэ́пыт | ckt | proposed | Ђрэ́пыт | Пѣсни | "songs", the heading of a set of women's songs; the plural of the word for a chant, each shaman having his own | "Чукчи чувствительны къ красотѣ такихъ ђрэ́пыт" |
 | ӄора́ыркеркын | ckt | proposed |  | сложныя дѣйствія, которыя необходимы для поимки упряжныхъ оленей | "complex actions needed to catch draught reindeer"; a verb | "сложныя дѣйствія, которыя необходимы для поимки упряжныхъ оленей", a verb explained in the notes to a Chukchi text |
 | еlђаатко́уlђын | ckt | proposed |  | загонъ изъ саней | "a pen made of sledges", built to catch draught reindeer | "частью для этого требуется построить загонъ изъ саней", notes to a Chukchi text |
 | ӈеlђы́lђын | ckt | proposed |  | тонкій и крѣпкій ремень, выкроенный изъ сырой оленьей или тюленьей шкуры | "a thin, strong thong cut from raw reindeer or seal hide" | "тонкій и крѣпкій ремень, выкроенный изъ сырой", notes to a Chukchi text |
@@ -2344,8 +2344,8 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | рыкавра́wђо | ckt | proposed |  |  | a word of the tale's phrase "one must round the rock that stands apart", said jokingly of a big stone round which the race is run | "кругомъ отдѣльно стоящей скалы / нужно обогнуть" |
 | Мӈѐ-мца́нlыӈын | ckt | proposed | Мӈѐ-мра́нlыӈын |  |  | "Комаръ съ женой справляли служеніе" opens the tale this titles, "отъ чукчанки" by its record |
 | Мӈѐ-мра́нlыӈын | ckt | proposed |  | Справляющій служеніе комаръ | "The mosquito holding a rite"; title of a tale | "Справляющій служеніе комаръ" is the tale this second title heads, taken down "отъ чукчанки" |
-| Ђэ́wэ | ckt | proposed |  |  | a cry of the rite held by the mosquito and his wife in a tale, also heard in a Raven tale | "Комаръ съ женой справляли служеніе" in a Chukchi tale; the call of the rite |
-| эђэђэ́ј | ckt | proposed |  |  | an exclamation of the rite held by the mosquito and his wife in a tale | "Комаръ съ женой справляли служеніе" in a Chukchi tale; an exclamation |
+| Ђэ́wэ | ckt | proposed |  |  | vocable: of the chant at the mosquito's rite, and of the Raven's song when he shamanizes over a kele child | "Комаръ съ женой справляли служеніе" in a Chukchi tale; the call of the rite |
+| эђэђэ́ј | ckt | proposed |  |  | vocable: of the chant at the mosquito's rite | "Комаръ съ женой справляли служеніе" in a Chukchi tale; an exclamation |
 | мӈе́ырђын | ckt | proposed | Мӈе́ырђын |  |  | "Здѣсь изображается праздникъ" and "Относительно служенія … см. № 21" in notes on Chukchi rites, "у чукочъ" |
 | пlэ́кыт | ckt | proposed |  |  | a word of the phrase "turn the boots inside out": the mosquito asks his wife to turn back the boots hung up to dry | "Когда чукча отдыхаетъ / дома" explains the phrase from the Chukchi tale |
 | ӄӓнlі́нэт | ckt | proposed |  |  | a word of the phrase "turn the boots inside out": the mosquito asks his wife to turn back the boots hung up to dry | "выверни сапоги" is said in the Chukchi tale; "Когда чукча отдыхаетъ" |
@@ -2481,7 +2481,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ва́теl | ckt | proposed |  |  | a man's name: a Chukchee informant; a creation tale was taken down from him on the Anyui River in 1896, and other texts under the name at Akonaike | "Записано отъ чукчи Ва́теl’я на р. Анюѣ въ 1896 г." |
 | Кє́lє | ckt | proposed | Кэ́lє |  |  | "Погнались / сзади Кє́lє. Воронъ летитъ и клюетъ"; the spirit in a Chukchi tale |
 | өккама́к | ckt kpy | ratified | өкка́мак |  |  | "Два өккама́к’а¹), ставъ людьми, пошли къ справляющему шаманскій"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038); "Тогда тѣ перестали, / ставъ снова өккама́к’ами." in a tale "Записано отъ чукчи Рэ́мкыlын’а"; aligned with The Chukchee (as The Chukchee rules ok-kaˊmak, Koryak); ckt kpy, the editor's ruling 2026-12-23: Koryak, and "The word kaˊmak is used also in Chukchee for the “spirit of disease”" (The Chukchee, 2-038) |
-| Эђэ́ј | ckt | proposed |  |  | an exclamation spoken in reply in the dialogue of the tales | interjection in Chukchi tales: "«Эђэ́ј! Да вѣдь не съумѣешь!» — «Посмотримъ!»" |
+| Эђэ́ј | ckt | proposed | Эђэ́й |  | an exclamation spoken in reply in the dialogue of the tales | interjection in Chukchi tales: "«Эђэ́ј! Да вѣдь не съумѣешь!» — «Посмотримъ!»" |
 | атта́w | ckt | proposed | Атта́w |  |  | "атта́w мөрђына́н — до насъ нѣтъ дѣла" |
 | мөрђына́н | ckt | proposed |  |  | the second word of атта́w мөрђына́н, footnoted «до насъ нѣтъ дѣла, не стоитъ заботиться о насъ» ("never mind us, we are not worth troubling about") | "мөрђына́н — до насъ нѣтъ дѣла, не стоитъ заботиться о насъ." |
 | та́јӈыкуlђын | ckt | proposed |  |  | the singular of the figures in a household's bundle of та́јӈыкут: in a tale one stands for each herdsman, and a lost one is replaced by making another | "было пастуховъ, столько та́јӈыкуlђын’овъ." |
@@ -2496,8 +2496,8 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | по́росъ | ru | proposed |  |  |  | "Ты́ркыlын — на русско-колымскомъ нарѣчіи «по́росъ»" |
 | Ме́lђы-та́ӈ̀нытан | ckt | proposed | Ме́lђы-та́н̀ӈытан |  |  | "Ме́lђы-та́ӈ̀нытан. См. Введеніе."; the Introduction: "получили у чукочъ названіе огнивныхъ таньговъ" |
 | Рэ́ӄу | ckt | proposed | рэ́ӄу |  |  | "«Рэ́ӄу lѵ́мӈа²)! пришелъ ты? Я очень"; exclamation in Chukchi tales |
-| Ӄо | ckt | proposed |  | не знаю |  | "«Ӄо (не знаю)! / Ты самъ виноватъ" |
-| Эwы́ | ckt | proposed |  | Междометіе сомнительнаго согласія | "an interjection of doubtful assent" | "Междометіе сомнительнаго согласія." said in a Chukchi tale |
+| Ӄо | ckt | proposed |  | не знаю … Междометіе незнанія | interjection: not knowing, "I don't know!" | "«Ӄо (не знаю)! / Ты самъ виноватъ" |
+| Эwы́ | ckt | proposed |  | Междометіе сомнительнаго согласія | interjection: doubtful assent | "Междометіе сомнительнаго согласія." said in a Chukchi tale |
 | Іw-піпы́кыlђын | ckt | proposed |  | пеструшка |  | "Іw-піпы́кыlђын — пеструшка." |
 | напа́локъ | ru | proposed |  |  |  | "Большой палецъ рукавицы (русско-колымское нарѣчіе), по чукотски / а́рыłыӈын." |
 | Ва́аl | ckt | proposed |  |  | a man's name: a Chukchee on the Omolon River who told several of the tales | "Разсказано чукчей Ва́аl на р. Омолонѣ." |
@@ -2526,14 +2526,14 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Кітыlку́тін | ckt | proposed |  |  | the man's name Kitylkut as it stands in a tale heading, "Tale about Kitylkut"; he is a shaman rich in reindeer | "О Китылькутѣ сказка."; the title of a tale "Записано отъ чукчи Ӓму́lін’а" |
 | Ӈа́ўчһын | ckt | proposed |  | работница | "woman worker": the household's servant, who brings firewood and is left behind to tend the fire | footnote on "много дровъ работница²) принесла"; in a tale "Записано отъ чукчи Ӓму́lін’а на урочищѣ Акона́йке" |
 | Ве̂́lы-lа́wты-lѵ́мӈыl | ckt | proposed |  | О мертвой головѣ сказка. | "Tale of the dead head": the heading of a Chukchi tale | "О мертвой головѣ сказка."; title of a tale in the Chukchi collection, among those "Записано отъ чукчанки Кутјэ́ўт" |
-| Ђырђо̀р-ра́мкын | ckt | proposed |  | Верхній человѣкъ | "the upper man": the heading of a Chukchi tale | "Верхній человѣкъ. / Женщина живетъ; у нея мужъ"; the tale is "Записано отъ чукчанки Кутјэ́ўт" |
+| Ђырђо̀р-ра́мкын | ckt | proposed | ђырђо̀р-ра́мкын | Верхній человѣкъ | "the upper man": the heading of a Chukchi tale | "Верхній человѣкъ. / Женщина живетъ; у нея мужъ"; the tale is "Записано отъ чукчанки Кутјэ́ўт" |
 | вађо́ | ckt | proposed | Wађо́ | вотъ! | "here you are!": an exclamation, called out as things are heaped up in the sleeping-room | "Навалятъ въ пологу ... — «вађо́!»²), онъ выноситъ"; an exclamation in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | Кука́lђон | ckt | proposed |  |  | a man's name: the orphan of tale 69, who goes to the upper world and gets a wife fished up from the earth | name heading a tale "Записано отъ чукчи Ка́ўно на р. Олоѣ" |
 | Куква́льгонъ | ckt | proposed | Кука́lђон |  |  | "сиротка Куква́льгонъ, у него только дядя"; in a tale "Записано отъ чукчи Ка́ўно" |
 | Куква́льгона | ckt | proposed | Кука́lђон |  |  | "Худо держатъ Куква́льгона, совсѣмъ не кормятъ"; in a tale "Записано отъ чукчи Ка́ўно" |
 | Ано́йпууна | ckt | proposed |  |  | a place name: a locality on the Arctic coast in the region of the Maritime Chukchee | "«Съ Ано́йпууна³)!» — «А!» говоритъ"; footnote: "Мѣстность Ледовитаго побережья въ области приморскихъ чукочъ" |
 | Нутэ́кін | ckt | proposed |  | полевой духъ |  | "Нутэ́кін кэ́lє — полевой духъ." |
-| ӄаw | ckt | proposed |  | Кра-кра-кра! | "Caw, caw, caw!": the raven's cry, the form said three times | "ӄаw, ӄаw, ӄаw! вэlэ́р-ым ӄӓтчы́е̂!"; in a tale "Записано отъ чукчи Ка́ўно" |
+| ӄаw | ckt | proposed |  | Кра-кра-кра! | onomatopoeia: a raven's caw, "Caw, caw, caw!" | "ӄаw, ӄаw, ӄаw! вэlэ́р-ым ӄӓтчы́е̂!"; in a tale "Записано отъ чукчи Ка́ўно" |
 | вэlэ́р-ым | ckt | proposed |  |  | part of the raven's warning, rendered "Better hide, they will catch up with you!" | footnoted original of the raven's "Кра-кра-кра! Лучше спрячься, догонятъ тебя¹)!" in a tale "Записано отъ чукчи Ка́ўно на р. Олоѣ" |
 | ӄӓтчы́е̂ | ckt | proposed |  |  | part of the raven's warning, rendered "Better hide, they will catch up with you!" | "вэlэ́р-ым ӄӓтчы́е̂! нарајо́-ј-ђыт!"; in a tale "Записано отъ чукчи Ка́ўно" |
 | нарајо́-ј-ђыт | ckt | proposed |  |  | part of the raven's warning, rendered "Better hide, they will catch up with you!" | "ӄӓтчы́е̂! нарајо́-ј-ђыт!"; in a tale "Записано отъ чукчи Ка́ўно" |
@@ -2552,7 +2552,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ме́тыӈо-lѵ́мӈыl | ckt | proposed |  | О Ме́тыӈо сказка. | "Tale of Metyngo": the heading of a Chukchi tale | "О Ме́тыӈо сказка. / Приморскій житель"; the tale is "Записано отъ чукчи Пађа́нто въ Анюйской крѣпости" |
 | Ӄон-реðо́та | ckt | proposed |  | вытащивъ одну руку изъ рукава внутрь | "having drawn one arm out of the sleeve to the inside": a habitual Chukchi posture, made easy by the wide sleeves | "Чукчи любятъ втягивать руки внутрь мѣховой рубахи"; again "Одна изъ при- / вычныхъ позъ чукчи" |
 | Ђы | ckt | proposed | ђы |  |  | "Ђы, увеземъ и женъ, — пусть на суднѣ сидятъ!"; a cry or interjection in Chukchi tales, e.g. "Записано отъ чукчи Пађа́нто" |
-| ђы | ckt | proposed |  |  | a cry in the tales, often said three times: a groan of pain, also uttered on waking or before a proposal | "охаетъ: «ђы, ђы, ђы! / Пришли вы?»"; a groan or cry in Chukchi tales |
+| ђы | ckt | proposed |  |  | interjection: a groan of pain; also said on waking | "охаетъ: «ђы, ђы, ђы! / Пришли вы?»"; a groan or cry in Chukchi tales |
 | ӈі́ны-ны́мнымін | ckt | proposed |  |  | part of the phrase rendered "swift-footed dweller", said of a sick wolf | footnote on the words "говорятъ, «быстроногій житель¹) (волкъ)" in a tale "Записано отъ чукчи Пађа́нто" |
 | ӄlауl | ckt | proposed |  |  | part of the phrase rendered "swift-footed dweller", said of a sick wolf | "ӈі́ны-ны́мнымін ӄlауl."; footnote in a tale "Записано отъ чукчи Пађа́нто въ Анюйской крѣпости" |
 | Пађа́нто | ckt | proposed |  |  | a man's name: a Chukchi who told tales at the Anyui fortress | teller's name: "Записано отъ чукчи Пађа́нто въ Анюйской крѣпости" |
@@ -2563,16 +2563,16 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | э́јwээј | ckt | proposed |  | милостыннымъ мясомъ | "alms meat": meat given in charity | footnote on "питаются только милостыннымъ мясомъ²)" in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | пэ́куl | ckt | proposed |  | круглый ножъ изъ котельной жести, который употребляется для свѣжеванія тюленьихъ тушъ |  | "пэ́куl — круглый ножъ изъ котельной жести" |
 | эчу́уlђын | ckt | proposed |  | Ночной сосудъ | "chamber pot" | "Всталъ Кэ́lє, взялъ эчу́уlђын³)"; in a tale "Записано отъ чукчанки Кутјэ́ўт" |
-| Э-э́ | ckt | proposed |  |  | the answering call from inside a tent when the dogs bark | "Залаяли медвѣжьи собаки. «Э-э́!» отвѣчаетъ извнутри"; in a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт" |
-| Како́ | ckt | proposed |  | Междометіе удивленія | "an interjection of surprise" | "Како́, како́, кӓкучу́тӓ на́нмы-ѵм. Аллитерація."; footnote elsewhere "Междометіе удивленія" |
+| Э-э́ | ckt | proposed |  |  | interjection: answering from inside when the dogs bark | "Залаяли медвѣжьи собаки. «Э-э́!» отвѣчаетъ извнутри"; in a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт" |
+| Како́ | ckt | proposed |  | Междометіе удивленія | interjection: surprise | "Како́, како́, кӓкучу́тӓ на́нмы-ѵм. Аллитерація."; footnote elsewhere "Междометіе удивленія" |
 | како́ | ckt | proposed | Како́ |  |  | "Како́, како́, кӓкучу́тӓ на́нмы-ѵм. Аллитерація."; the exclamation in Chukchi tales |
-| Ђэ-э | ckt | proposed |  |  | an exclamation of the Kele host in a tale, at guests coming in | "Вошли въ пологъ. «Ђэ-э!» — / «Нѣтъ, это мы!»"; in a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт" |
+| Ђэ-э | ckt | proposed |  |  | interjection: greeting guests | "Вошли въ пологъ. «Ђэ-э!» — / «Нѣтъ, это мы!»"; in a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт" |
 | тэ́ӈычһын | ckt | proposed |  | деревянная палочка для того, чтобы поправлять пламя лампы |  | "тэ́ӈычһын — деревянная палочка для того, чтобы поправлять пламя лампы" |
 | муwіріту́ӓ̂ӄ | ckt | proposed |  |  | footnoted at the words "I will eat a soul", said by a Kele to a girl | "муwіріту́ӓ̂ӄ!"; footnoted original in a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт" |
 | ђыны́к | ckt | proposed |  |  | part of the phrase rendered "I will be your companion in boredom here" | "ђыны́к ѵм емӈо̀l-тө́мђө мі́тјӓ̂к."; in a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт" |
 | емӈо̀l-тө́мђө | ckt | proposed |  |  | part of the phrase rendered "I will be your companion in boredom here" | "ѵм емӈо̀l-тө́мђө мі́тјӓ̂к."; footnote in a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт въ 1895 г." |
 | мі́тјӓ̂к | ckt | proposed |  |  | part of the phrase rendered "I will be your companion in boredom here" | "емӈо̀l-тө́мђө мі́тјӓ̂к."; footnote in a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт" |
-| Wуј | ckt | proposed |  | Междометіе отвѣтнаго отклика | "an interjection of answering response": the reply to a call | "«Нэнэ́н!» — «Wуј?»"; footnote: "Междометіе отвѣтнаго отклика" |
+| Wуј | ckt | proposed |  | Междометіе отвѣтнаго отклика | interjection: answering a call | "«Нэнэ́н!» — «Wуј?»"; footnote: "Междометіе отвѣтнаго отклика" |
 | кӓкучу́тӓ | ckt | proposed |  |  | part of an alliterating phrase footnoted to the words "killed with a talinka (knife)" | "Како́, како́, кӓкучу́тӓ на́нмы-ѵм. Аллитерація." |
 | на́нмы-ѵм | ckt | proposed |  |  | part of an alliterating phrase footnoted to the words "killed with a talinka (knife)" | "кӓкучу́тӓ на́нмы-ѵм. Аллитерація."; footnote to a tale "Записано отъ чукчанки Ӈэ́ўс̧ӄӓт" |
 | Какочо́lђын | ckt | proposed |  | разновидность голубики |  | "Аллитерація. Какочо́lђын — разновид- / ность голубики." |
@@ -2580,10 +2580,10 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ну̀тэ-lэ́јwуlын | ckt | proposed |  | полеходящая | "walking the open country" (said of her; the masculine is used of him); of a woman and a man who roam the land hunting and gathering | footnote 4 to a tale "Записано отъ чукчи Ва́аl въ 1895 г." |
 | Wу́с̧ӄы-ну́тэк | ckt | proposed |  | Темной странѣ | "(in) the Dark Land"; where a woman lives whom the hero of a tale goes to match himself against | footnote on the words "Есть въ Темной странѣ¹) женщина" of a tale "Записано отъ чукчи Ва́аl" |
 | Нана́на-ка́lа-lѵ́мӈыl | ckt | proposed |  | О малюткѣ Кэ́lє сказка | "A tale about the little child kele"; title of tale 76 | "О малюткѣ Кэ́lє сказка."; the tale is "Записано отъ чукчанки Кутјэ́ўт" |
-| Ађа́ | ckt | proposed |  |  | the cry of a nursing infant in a tale, which a kele echoes from afar | "Плачетъ, сося, младенецъ: «Ађа́! ађа́! ађа́!»"; the infant's cry in a tale "Записано отъ чукчанки Кутјэ́ўт" |
-| ађа́ | ckt | proposed |  |  | the cry of a nursing infant in a tale, which a kele echoes from afar | "младенецъ: «Ађа́! ађа́! ађа́!»"; a cry in a tale "Записано отъ чукчанки Кутјэ́ўт" |
-| ђа | ckt | proposed |  |  | the end of the kele's answering call in a tale, echoing the infant's cry | "откликается: «Ађа́, ђа!» Приблизился Кэ́lє"; in a tale "Записано отъ чукчанки Кутјэ́ўт" |
-| ђо | ckt | proposed |  |  | the shout of the kele in a tale as it comes close | "Приблизился Кэ́lє, кричитъ: «ђо! ђо!» тутъ близко"; in a tale "Записано отъ чукчанки Кутјэ́ўт" |
+| Ађа́ | ckt | proposed |  |  | onomatopoeia: an infant's cry | "Плачетъ, сося, младенецъ: «Ађа́! ађа́! ађа́!»"; the infant's cry in a tale "Записано отъ чукчанки Кутјэ́ўт" |
+| ађа́ | ckt | proposed | Ађа́ |  | the cry of a nursing infant in a tale, which a kele echoes from afar | "младенецъ: «Ађа́! ађа́! ађа́!»"; a cry in a tale "Записано отъ чукчанки Кутјэ́ўт" |
+| ђа | ckt | proposed |  |  | interjection: the end of an answering call | "откликается: «Ађа́, ђа!» Приблизился Кэ́lє"; in a tale "Записано отъ чукчанки Кутјэ́ўт" |
+| ђо | ckt | proposed |  |  | interjection: a shout | "Приблизился Кэ́lє, кричитъ: «ђо! ђо!» тутъ близко"; in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | Ја́рар-lѵ́мӈыl | ckt | proposed |  | Сказка о бубнѣ | "The tale of the drum"; title of tale 77 | "Сказка о бубнѣ."; title of a tale "Записано отъ чукчи Пађа́нто въ Анюйской крѣпости" |
 | ђѵмы́wміткін | ckt | proposed |  | какъ разъ столько, сколько мнѣ нужно |  | "ђѵмы́wміткін — какъ разъ столько, сколько мнѣ нужно" |
 | Wапыс̧ӄа̂́-lа̀ўl-lѵ́мӈыl | ckt | proposed |  | Сказка о Чесоточномъ шаманѣ | "The tale of the Itchy (Scabby) shaman"; title of tale 78 | "Сказка о Чесоточномъ шаманѣ."; a tale of the Chukchi collection, "Былъ великій шаманъ, именемъ Мээ́мђын, оленный человѣкъ" |
@@ -2603,14 +2603,14 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ђаlђа̀-ӈа́ў | ckt | proposed |  | чудовище съ птичьими крыльями, женскимъ лицомъ и грудью и желѣзно-когтистыми лапами, питающееся душами людей |  | "ђаlђа̀-ӈа́ў — чудовище съ птичьими крыльями, женскимъ лицомъ" |
 | Рэ́ккэт | ckt | proposed |  | чудовища съ медвѣжьей пастью и огромными парусообразными ушами, способными уловить малѣйшій шорохъ |  | "Рэ́ккэт — чудовища съ медвѣжьей пастью" |
 | Мээ́мђыномъ | ckt | proposed |  |  | the shaman Мээ́мђын of the tale, with a Russian case ending | "Посмотрѣлъ на кучу / гнили передъ Мээ́мђыномъ"; the shaman "именемъ Мээ́мђын, оленный человѣкъ" |
-| Ђы-ђы-ђы | ckt | proposed |  |  | a cry in a tale: of the revived boy, and of an owl and a raven kicked in the dark | "«Ђы-ђы-ђы», сказалъ парень и сѣлъ на оленьей шкурѣ"; a cry in the tale "Сказка о Чесоточномъ шаманѣ" |
+| Ђы-ђы-ђы | ckt | proposed | ђы |  | a cry in a tale: of the revived boy, and of an owl and a raven kicked in the dark | "«Ђы-ђы-ђы», сказалъ парень и сѣлъ на оленьей шкурѣ"; a cry in the tale "Сказка о Чесоточномъ шаманѣ" |
 | тэ́ђріӈӓ | ckt | proposed |  | гарпунъ | "harpoon" | "тамъ лежитъ гарпунъ (тэ́ђріӈӓ)" |
 | Ӈарђыноlо́т | ckt | proposed |  | Наружные | "Outer ones!"; the first word of the call for the chamber vessel in a tale | "Ӈарђыноlо́т! эчууlђы́н¹)!"; footnote renders it "«Наружные! урильникъ!»" |
 | эчууlђы́н | ckt | proposed |  | урильникъ | "chamber pot"; called for in a tale by one who needs to urinate | "«Ӈарђыноlо́т! эчууlђы́н¹)!» — «Wађо́!»"; footnote renders it "«Наружные! урильникъ!»" |
-| Wађо́ | ckt | proposed |  | Вотъ, возьми! | "Here, take it!", also glossed "there!"; an exclamation in the tales, called out as something is handed over or done | "мочиться. «Ӈарђыноlо́т! эчууlђы́н¹)!» — «Wађо́!»"; an exclamation in Chukchi tales |
-| Рычва́lђын | ckt | proposed |  | проѣденное личинкой овода | "eaten through by a gadfly larva"; said of the far-off opening through which light shines | footnote on "какъ проѣденное личинкой овода²)" in the tale "Сказка о Чесоточномъ шаманѣ" |
+| Wађо́ | ckt | proposed |  | Вотъ, возьми! | interjection: handing something over, "Here, take it!" | "мочиться. «Ӈарђыноlо́т! эчууlђы́н¹)!» — «Wађо́!»"; an exclamation in Chukchi tales |
+| Рычва́lђын | ckt | proposed | рычва́lђын | проѣденное личинкой овода | "eaten through by a gadfly larva"; said of the far-off opening through which light shines | footnote on "какъ проѣденное личинкой овода²)" in the tale "Сказка о Чесоточномъ шаманѣ" |
 | эчууlђо́н | ckt | proposed |  | урильникъ | "chamber pot"; the call as repeated in the tale | "эчууlђо́н!» — «Wађо́!» протянулъ ему другую лапу"; footnote renders the call "«Наружные! урильникъ!»" |
-| Эђэ́й | ckt | proposed |  |  | the reply of assent in Chukchi tales, given to a request or proposal | "«Эђэ́й, согласенъ!» Ушли въ стадо"; the reply of assent in Chukchi tales |
+| Эђэ́й | ckt | proposed |  |  | interjection: assent | "«Эђэ́й, согласенъ!» Ушли въ стадо"; the reply of assent in Chukchi tales |
 | Lэwт-у́ттуут | ckt | proposed |  | дерево съ головой |  | "Lэwт-у́ттуут — дерево съ головой, на русско-колымскомъ нарѣчіи «ко- / кора»" |
 | Мӈе́ырђын | ckt | proposed |  | особый обрядъ, справляемый надъ добычей промысла |  | "Мӈе́ырђын — особый обрядъ, справляемый надъ добычей промысла" |
 | Ко́неӈа-lѵ́мӈыl | ckt | proposed |  | О Ку́ніӈӓ сказка | "A tale about Ку́ніӈӓ"; title of tale 79 | "О Ку́ніӈӓ сказка."; the tale is "Записано отъ чукчи Пеlа́wђе въ Нижнеколымскѣ" |
@@ -2625,29 +2625,29 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ну́укан | ckt | proposed |  | поселокъ на мысу Вежнева |  | unmarked in a Chukchi tale: "Ну́укан — поселокъ на мысу Вежнева" |
 | Кэlэӈэ́wӓн | ckt | proposed |  | женѣ изъ рода Кэ́lє | "a wife of the kele race"; each of the two rival shamans has one besides his other wife | footnote to the tale's words "по женѣ изъ рода Кэ́lє" |
 | Пэрру́нэр | ckt | proposed |  | Uria Brünnichi | a little bird of the seashore, the first kele of a shaman in a tale | a spirit of the Chukchi tale: "маленькой птичкѣ Пэрру́нэр¹)" |
-| Ко́ | ckt | proposed |  |  | an exclamation in a tale; the answer the face on the wall gives when asked where the husband is | exclamation in a Chukchi tale: "(говоритъ лицо со стѣны)" after "«Ко́!»" |
-| Wуу́п | ckt | proposed |  |  | the sound a little bird makes with its beak as it swallows a man, in a tale | onomatopoeia in a Chukchi tale: "птичка сдѣлала носомъ: «Wуу́п!»" |
+| Ко́ | ckt | proposed |  |  | interjection: answering a question | exclamation in a Chukchi tale: "(говоритъ лицо со стѣны)" after "«Ко́!»" |
+| Wуу́п | ckt | proposed |  |  | onomatopoeia: swallowing | onomatopoeia in a Chukchi tale: "птичка сдѣлала носомъ: «Wуу́п!»" |
 | Пэрру́пэр | ckt | proposed |  | птичка | "little bird"; the shaman's kele that carries off his rival | a bird of the Chukchi tale: "сидитъ птичка Пэрру́пэр" |
 | Kjelmann | none | proposed |  |  | "according to Kjelmann": the authority cited for the bird name Uria Brünnichi | a European author's name with a Russian ending, in a reference: "Uria Brünnichi (по Kjelmann’у)" |
 | Kjellmann | none | proposed |  |  | the authority cited for a plant name (Oxyria digyna, 1-355) and in a note on 1-350 | a European author's name with a Russian ending, in a reference: "по опредѣленію Kjellmann’а — Oxyria digyna" (1-355) |
 | Рӓ́нут | ckt | proposed | рӓ̂́нут | что именно? | "what exactly?" | footnote giving the native words of the Chukchi tale: "1) Рӓ́нут, ӄо́, рӓ́нут?" |
-| ӄо́ | ckt | proposed |  | не знаю! | "I don't know!" | footnote to the tale's "что именно? не знаю!": "Рӓ́нут, ӄо́, рӓ́нут?" |
+| ӄо́ | ckt | proposed | Ӄо | не знаю! | "I don't know!" | footnote to the tale's "что именно? не знаю!": "Рӓ́нут, ӄо́, рӓ́нут?" |
 | рӓ́нут | ckt | proposed | рӓ̂́нут |  | in the footnoted original behind “what exactly? I don't know!”, said of the man who comes out from under the cliff | footnote giving the native words: "Рӓ́нут, ӄо́, рӓ́нут?" |
-| Эђэ-э́-й | ckt | proposed |  |  | the sigh of the uncle when he is taken out of the kettle, brought back to life | a sigh in a Chukchi tale: "«Эђэ-э́-й!» вздохнулъ дядя" |
+| Эђэ-э́-й | ckt | proposed |  |  | interjection: a sigh | a sigh in a Chukchi tale: "«Эђэ-э́-й!» вздохнулъ дядя" |
 | Lэlу́твыlы-ну́тэнут | ckt | proposed |  | земля бородатыхъ |  | "Чукчи называютъ американскихъ, / корабельщиковъ-китолововъ «бородачами»" |
 | lеlу́твыlын | ckt | proposed |  | бородачами | “bearded men”; the Chukchi name for American ship crews and whalers | "Чукчи называютъ американскихъ, / корабельщиковъ-китолововъ «бородачами» — lеlу́твыlын" |
-| Тоо́к | ckt | proposed |  |  | an exclamation in a tale at a sudden movement: a girl drops down after a bird, a shaman takes flight | onomatopoeia in a Chukchi tale: "Дѣвушка упала вслѣдъ. Тоо́к!" |
+| Тоо́к | ckt | proposed |  |  | onomatopoeia: a sudden drop | onomatopoeia in a Chukchi tale: "Дѣвушка упала вслѣдъ. Тоо́к!" |
 | Чэ́ӈэ | ckt | proposed |  |  | a man's name: a Chukchi from whom tales were recorded, on the Rossomashya river and at Anyui | a Chukchi teller: "Записано отъ чукчи Чэ́ӈэ на р. Россомашьей" |
 | Куку́lпынін | ckt | proposed |  |  | the shaman Куку́lпын's name in the form it takes in the title “Tale of the warty shaman” | title of a Chukchi text: "Куку́lпынін lѵ́мӈыl. Сказка о бородавчатомъ шаманѣ" |
-| Ђу́к | ckt | proposed |  |  | an exclamation that opens or breaks into speech in the tales | exclamation in the speech of a Chukchi tale: "Говоритъ Тяпкинскій шаманъ женѣ: «Ђу́к!" |
+| Ђу́к | ckt | proposed |  |  | interjection | exclamation in the speech of a Chukchi tale: "Говоритъ Тяпкинскій шаманъ женѣ: «Ђу́к!" |
 | Куку́льпына | ckt | proposed | Куку́lпын |  |  | a shaman of the Chukchi tale: "Куку́льпына шамана увидѣть не могъ" |
-| Ђуу́п | ckt | proposed |  |  | the sound as the shaman, turned into a small falcon, flies off | onomatopoeia in a Chukchi tale: "Ђуу́п! Улетѣлъ." |
+| Ђуу́п | ckt | proposed |  |  | onomatopoeia: flying off | onomatopoeia in a Chukchi tale: "Ђуу́п! Улетѣлъ." |
 | По́утына | ckt | proposed |  |  | a place beyond the edge of the earth, past the farthest cape, where the shaman flies; in the Russian genitive | a place in the Chukchi tale, unmarked: "у По́утына дальше крайняго мыса" |
-| ке́куръ | ru | proposed |  |  |  | a Russian word for a rock pillar in the translation, explained in Russian: "сѣлъ на ке́куръ⁴) надъ прилав- / комъ" |
+| ке́куръ | ru | proposed | Ке́куръ |  |  | a Russian word for a rock pillar in the translation, explained in Russian: "сѣлъ на ке́куръ⁴) надъ прилав- / комъ" |
 | Тэ́пӄӓн | ckt | proposed |  | Тяпка | “Tyapka”, a place on the Arctic coast, home of one of the two rival shamans | footnote naming the place in the tale: "Тэ́пӄӓн на Ледовитомъ побережьѣ" |
 | Кэ́ўмын | ckt | proposed |  |  | a cape on the American mainland opposite Nuukan, home of the warty shaman | unmarked place name of the Chukchi tale: "Кэ́ўмын на Американскомъ материкѣ" |
 | Рэ́ўlын | ckt | proposed |  | мелкій соколъ |  | native word of the Chukchi tale set against the Russian one: "мелкій соколъ, у русскихъ носить имя мышеловки" |
-| Перка́пер | ckt | proposed |  | столпообразные утесы |  | native word footnoting the Chukchi tale: "Перка́пер — столпообразные утесы" |
+| Перка́пер | ckt | proposed | перка́пер | столпообразные утесы |  | native word footnoting the Chukchi tale: "Перка́пер — столпообразные утесы" |
 | Тытэ́ӈэтвэрін | ckt | proposed |  | Чудной человѣкъ | “a strange man”; Kukulpyn's remark on the shaman who wants to see him | footnote giving the native wording of the tale's "Чудной человѣкъ¹)": "1) Тытэ́ӈэтвэрін." |
 | рэlу́ӈыӓ̂н | ckt | proposed |  |  | in the footnoted original of Kukulpyn's taunt “you wanted to see Kukulpyn! What a one you are!” | footnote giving the native words of the Chukchi tale: "Куку́lпын рэlу́ӈыӓ̂н. Мі́ӈкрі ва́lе-ђыт?" |
 | Мі́ӈкрі | ckt | proposed |  |  | in the footnoted original of the taunt “what a one you are!” | footnote to the tale's "Какой-же ты, право²)!": "Мі́ӈкрі ва́lе-ђыт?" |
@@ -2655,19 +2655,19 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Єкурђам | ckt | proposed |  |  | the last word of the footnoted original of Kukulpyn's taunt at the one who could not overcome the rock pillar | footnote giving the native words of the tale: "Мі́ӈкрі ва́lе-ђыт? ... Єкурђам." |
 | Рэўlы-кэ́lє | ckt | proposed |  | Духа-Мышеловку | “the Mousehawk Spirit” (a small falcon), the spirit a shaman travels by | footnote to the tale's "Духа-Мышеловку³)": "3) Рэўlы-кэ́lє мыја́аа̂н." |
 | мыја́аа̂н | ckt | proposed |  |  | in the footnoted original of the answer “the Mousehawk Spirit”, to which spirit will be used for the journey | footnote giving the native words of the tale: "Рэўlы-кэ́lє мыја́аа̂н." |
-| Пенака́lђын | ckt | proposed |  | красную кисть | “a red tassel”, hung on one end of a wooden fork | footnote to the tale's "красную кисть⁴)": "4) Пенака́lђын." |
-| Јэ́ті | ckt | proposed |  | Пришелъ? | “Have you come?”; the question of the greeting exchanged when a guest arrives | native greeting of the Chukchi tale: "замѣняетъ обмѣнъ привѣтствій при приходѣ гостя" |
-| Тыјэ́тјӓ̂ӄ | ckt | proposed |  | замѣняетъ обмѣнъ привѣтствій при приходѣ гостя |  | "Тыјэ́тјӓ̂ӄ — замѣняетъ обмѣнъ привѣтствій при приходѣ гостя" |
+| Пенака́lђын | ckt | proposed | пенака́lђын | красную кисть | “a red tassel”, hung on one end of a wooden fork | footnote to the tale's "красную кисть⁴)": "4) Пенака́lђын." |
+| Јэ́ті | ckt | proposed | јэ́ті | Пришелъ? | “Have you come?”; the question of the greeting exchanged when a guest arrives | native greeting of the Chukchi tale: "замѣняетъ обмѣнъ привѣтствій при приходѣ гостя" |
+| Тыјэ́тјӓ̂ӄ | ckt | proposed |  | пришелъ! | interjection: the answer to "hello"; literally "I have come!" | "Тыјэ́тјӓ̂ӄ — замѣняетъ обмѣнъ привѣтствій при приходѣ гостя" |
 | Ту́мђын | ckt | proposed |  |  | one word of the footnoted original of “So you can sleep successfully with another's devil wife?” | footnote giving the native words of the Chukchi tale: "2) Ту́мђын ым кэ́lэ-ӈэ́wӓн" |
 | кэ́lэ-ӈэ́wӓн | ckt | proposed |  |  | one word of the footnoted original of “So you can sleep successfully with another's devil wife?” | footnote giving the native words of the Chukchi tale: "Ту́мђын ым кэ́lэ-ӈэ́wӓн мэ́чєӈ̀къ" |
 | мэ́чєӈ̀къ | ckt | proposed |  |  | one word of the footnoted original of “So you can sleep successfully with another's devil wife?” | footnote giving the native words of the Chukchi tale: "кэ́lэ-ӈэ́wӓн мэ́чєӈ̀къ рэнд̀іlӄӓтэ́wӈын?" |
 | рэнд̀іlӄӓтэ́wӈын | ckt | proposed |  |  | one word of the footnoted original of “So you can sleep successfully with another's devil wife?” | footnote giving the native words of the Chukchi tale: "мэ́чєӈ̀къ рэнд̀іlӄӓтэ́wӈын?" |
-| ђууп | ckt | proposed |  |  | the sound of a shaman drawing in with his lips, by which he pulls a bowl to him or swallows people | onomatopoeia in a Chukchi tale: "потянулъ / губами: «ђууп!»" |
+| ђууп | ckt | proposed |  |  | onomatopoeia: drawing in with the lips | onomatopoeia in a Chukchi tale: "потянулъ / губами: «ђууп!»" |
 | Lэlу́твыlін | ckt | proposed |  | бородатый | “bearded”, in “the bearded chief” of the American city; the Chukchi call Americans the bearded ones | "Lэlу́твыlін э́рэм. Чукчи называютъ американцевъ бородатыми" |
 | Аӈо́чырђе-ђыт | ckt | proposed |  | Причина заботы ты | “you cause of trouble!”, said by one shaman to his companion | footnote giving the native words of the Chukchi tale: "2) Аӈо́чырђе-ђыт." |
 | Нэнэ́нэӄӓј | ckt | proposed |  | Малютка |  | title of a Chukchi text: "Нэнэ́нэӄӓј. Малютка." |
-| Ђо́ | ckt | proposed |  | Обычные окрики при пріѣздѣ гостя, если хозяева сидятъ въ пологу | “the usual calls at a guest's arrival, if the hosts are sitting in the sleeping-tent”; the guest's call, also the reply when one is called | footnote on the cries of the tale: "Обычные окрики при пріѣздѣ гостя" |
-| Еlо́ | ckt | proposed |  | Обычные окрики при пріѣздѣ гостя, если хозяева сидятъ въ пологу | “the usual calls at a guest's arrival, if the hosts are sitting in the sleeping-tent”; the call that answers the guest's | the footnoted answering cry: "Обычные окрики при пріѣздѣ гостя, если хозяева сидятъ въ пологу" |
+| Ђо́ | ckt | proposed |  | Обычные окрики при пріѣздѣ гостя, если хозяева сидятъ въ пологу | interjection: a guest's arrival call, to hosts in the sleeping-tent; also the answer when one is called | footnote on the cries of the tale: "Обычные окрики при пріѣздѣ гостя" |
+| Еlо́ | ckt | proposed |  | Обычные окрики при пріѣздѣ гостя, если хозяева сидятъ въ пологу | interjection: the hosts' call answering an arriving guest | the footnoted answering cry: "Обычные окрики при пріѣздѣ гостя, если хозяева сидятъ въ пологу" |
 | Нэ́тэн | ckt | proposed |  | Приморскіе чукотскіе поселки | “coastal Chukchi villages” | "Приморскіе чукотскіе поселки Нэ́тэн и Нэ́тэ-ӄэ́ӈычвын" |
 | Нэ́тэ-ӄэ́ӈычвын | ckt | proposed |  | Приморскіе чукотскіе поселки | “coastal Chukchi villages” | "Приморскіе чукотскіе поселки Нэ́тэн и Нэ́тэ-ӄэ́ӈычвын" |
 | Кичэ́тунъ | ckt | proposed |  | Приморскій чукотскій поселокъ | “a coastal Chukchi village” | "Поди въ Кичэ́тунъ²)", footnoted like Энурмынъ as "Приморскій чукотскій поселокъ" |
@@ -2687,14 +2687,14 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ђі́тһіlын | ckt | proposed | Ђы́тһыlын |  | in the footnoted original of the statement that Dawn and Evening Light are wife-mates | footnote giving the native words of the Chukchi tale: "1) Ђі́тһіlын є́ррі Тӈа́ырђын" |
 | Ја́ат-lа́ўт | ckt | proposed |  | Вега (звѣзда) |  | native star name footnoting the Chukchi tale: "Ја́ат-lа́ўт — Вега (звѣзда)" |
 | Јанр̌а́-ӈаw | ckt | proposed | ја́нр̌а-ӈа̀w | «особо-существующая женщина» … «дѣвушка, женщина, не имѣющая мужа» | literally “a separately existing woman”; also “a girl, a woman who has no husband” | native word of the Chukchi tale: "въ букв. пер. «особо-существующая женщина»" |
-| Ныта́јєӈӄен | ckt | proposed |  | Грѣхъ | “sin!”; Dawn's warning to his companion | footnote to the tale's "Грѣхъ⁴)! Худо!": "4) Ныта́јєӈӄен!" |
+| Ныта́јєӈӄен | ckt | proposed | ныта́јєӈӄен | Грѣхъ | “sin!”; Dawn's warning to his companion | footnote to the tale's "Грѣхъ⁴)! Худо!": "4) Ныта́јєӈӄен!" |
 | јанр̌а̀-ка́lат | ckt | proposed |  | духи, говорящіе особо | “spirits that speak separately”; a shaman's spirits, mostly called up by ventriloquism | native word left in the Chukchi tale: "вѣдь ты не имѣешь јанр̌а̀-ка́lат¹)" |
-| Јанр̌а̀-ка́lат | ckt | proposed |  | духи, говорящіе особо |  | "Јанр̌а̀-ка́lат собственно «духи, говорящіе особо»" |
-| Ӄаӄа́ | ckt | proposed |  | Выраженіе сильнаго изумленія | “an expression of great astonishment” | exclamation in a Chukchi tale, footnoted "Выраженіе сильнаго изумленія" |
+| Јанр̌а̀-ка́lат | ckt | proposed | јанр̌а̀-ка́lат | духи, говорящіе особо |  | "Јанр̌а̀-ка́lат собственно «духи, говорящіе особо»" |
+| Ӄаӄа́ | ckt | proposed |  | Выраженіе сильнаго изумленія | interjection: great astonishment | exclamation in a Chukchi tale, footnoted "Выраженіе сильнаго изумленія" |
 | упры́гаемъ | ru | proposed |  |  |  | a Russian word of the translation: "Не убѣгали такъ упры́гаемъ¹)!" |
 | опры́гали | ru | proposed |  |  |  | a Russian word of the translation: "Не опры́гали, такъ обска́чемъ!" |
 | обска́чемъ | ru | proposed |  |  |  | a Russian word of the translation: "Не опры́гали, такъ обска́чемъ!" |
-| Ӄа | ckt | proposed |  |  | the cry that opens the native text footnoted where the raven offers the orphan shamanhood in a tale | the raven's song in a Chukchi tale: "Ӄа, ӄа, ӄа́! ђыні́н ђрэ́п" |
+| Ӄа | ckt | proposed |  |  | onomatopoeia: a raven's cry | the raven's song in a Chukchi tale: "Ӄа, ӄа, ӄа́! ђыні́н ђрэ́п" |
 | ӄа | ckt | proposed | Ӄа |  |  | footnote to the tale's "Запѣлъ воронъ": "Ӄа, ӄа, ӄа́!" |
 | ӄа́ | ckt | proposed | Ӄа |  |  | the raven's call in the Chukchi tale: "2) Ӄа, ӄа, ӄа́!" |
 | ӄы̆ја́аа̂н | ckt | proposed |  |  | a word of the native text footnoted where the raven offers the orphan shamanhood in a tale | footnote giving the native words of the song: "ђыні́н ђрэ́п ӄы̆ја́аа̂н, ӄіlу́ткуі̂." |
@@ -2706,9 +2706,9 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Мѵђ-ђытка́lын | ckt | proposed |  | многоножка |  | "Мѵђ-ђытка́lын собств. «многоножка»" |
 | Ӓl-ӈэw | ckt | proposed |  | снѣгурка |  | a name given in a Chukchi tale: "Станутъ тебя звать Ӓl-ӈэw (снѣгурка)" |
 | живи́ | ru | proposed |  |  |  | a Russian word of the translation: "(снѣгурка); хорошо живи́!" |
-| Каlче́lђын | ckt | proposed |  | небольшой черный жучокъ съ бѣлой головой |  | native word set against the local Russian one: "небольшой черный жучокъ съ бѣлой головой" |
+| Каlче́lђын | ckt | proposed | каlче́lђын | небольшой черный жучокъ съ бѣлой головой |  | native word set against the local Russian one: "небольшой черный жучокъ съ бѣлой головой" |
 | Ђыто̀-каlе́lын | ckt | proposed |  | Пестробоками | "pied-sides" (printed in the instrumental plural); what one of the rivers made in a tale is speckled with | footnote to the tale's "Пестробоками²)": "2) Ђыто̀-каlе́lын." |
-| Ку́уlкууl | ckt | proposed |  | деревянный дискъ | "wooden disc"; the Sun rolls it, covered in human blood, through the sleeping-room in a tale | footnote to the tale's "деревянный дискъ³)": "3) Ку́уlкууl." |
+| Ку́уlкууl | ckt | proposed |  | деревянный дискъ … катокъ | "wooden disc", also "roller"; the Sun rolls it, covered in human blood, through the sleeping-room in a tale | footnote to the tale's "деревянный дискъ³)": "3) Ку́уlкууl." |
 | Атѵмӈеwет̀һа́wкє̆lен | ckt | proposed |  | ругательство |  | footnote to the tale's "Пустословъ⁴)": "Атѵмӈеwет̀һа́wкє̆lен — ругательство" |
 | Аттыђы́ткынте | ckt | proposed |  | Аттыђыткыновы (люди) | "the Attythytky (people)"; title of tale 86, a plural like Russian Ivanovy from the surname Ivanov | title of a Chukchi text: "Аттыђы́ткынте. Аттыђыткыновы (люди)." |
 | Аттыђыткыновы | ckt | proposed |  | люди |  | the Chukchi name with a Russian plural ending: "какъ у насъ Ивановы отъ фамиліи Ивановъ" |
@@ -2748,25 +2748,25 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | аа́чэк | ckt | proposed | аа́чек |  |  | native word in the Chukchi tale at "молодой аа́чэк¹): «Я пойду" |
 | Јэјэ́мђуна | ckt | proposed | Јэјэ́мђун |  |  | the tale's hero, "Записано отъ чукчи Ваатту́wђе на р. Омолонѣ" |
 | Ыlвыlу́-Кэ́lє | ckt | proposed | ыlвыlу̀-кэ́lє |  |  | spirit in the tale of hero and "жены Аӈӄа́lө", "Выстрѣлилъ изъ лука, попалъ въ глазъ" |
-| Ӄа́ӄа | ckt | proposed |  |  | an exclamation in a tale, greeting the guest who appears at the entrance | exclamation in the Chukchi tale's dialogue, "Выглянула изъ полога, гость у входа" |
+| Ӄа́ӄа | ckt | proposed |  |  | interjection: greeting a guest | exclamation in the Chukchi tale's dialogue, "Выглянула изъ полога, гость у входа" |
 | Катта́м | ckt | proposed |  |  | the first word of the oath Катта́м ме́ркычђіін | interjection in the speech of Chukchi tales, after "Ничего, только посмотрѣлъ, какъ я проходилъ мимо." |
 | ме́ркычђіін | ckt | proposed | меркычі́рђын |  |  | footnoted with the word before it in a tale "отъ чукчи Ваатту́wђе"; the note reads "Ругательство." |
 | Чэк-а́lва-ва́lађ | ckt | proposed |  | «весьма странно!» … «ахъ, чортъ возьми!» | literally "very strange!", equal to Russian "ah, devil take it!"; an exclamation in a tale | "равносильно нашему «ахъ, / чортъ возьми!»" says the footnote on this exclamation in a Chukchi tale |
 | Тытэ́ӈэт | ckt | proposed |  |  | a word of the exclamation Тытэ́ӈэт вэ́рін, footnoted as expressing surprise, like Russian "well, what a marvel!" | "Выраженіе удивленія, равносильно нашему" |
 | вэ́рін | ckt | proposed |  |  | a word of the exclamation Тытэ́ӈэт вэ́рін, footnoted as expressing surprise, like Russian "well, what a marvel!" | footnoted with the word before it: "Выраженіе удивленія, равносильно нашему «вотъ такъ, диво!»" |
-| Ӄаре́м | ckt | proposed |  | не дамъ! | "I won't give it!"; an exclamation expressing refusal | "Выражаетъ отказъ; равносильно русскому «не дамъ!»", in a Chukchi tale's speech |
+| Ӄаре́м | ckt | proposed |  | не дамъ! | interjection: refusal, "I won't give it!" | "Выражаетъ отказъ; равносильно русскому «не дамъ!»", in a Chukchi tale's speech |
 | тот-төмwатађне́пу | ckt | proposed |  | отъ начала перваго созданія | "from the beginning of the first creation"; the native words for "from the beginning of the ages" in a tale | "буквально «отъ начала перваго созданія»", native wording of a Chukchi tale |
 | Ђэ́ічэмэ | ckt | proposed |  |  | first word of the Chukchi title of a tale headed in Russian as "the two with the cousin" | title of a Chukchi tale, "Двое съ двоюроднымъ братомъ, одна сестра" |
 | вэ́эмін | ckt | proposed |  |  | in the footnoted Chukchi phrase вэ́эмін е́тын, given for the tale's "river master" | footnoted native words where the tale has "Тамъ есть рѣчной хозяинъ¹)" |
 | ты́нмај | ckt | proposed |  | груда оленьихъ роговъ, оставленныхъ на могилѣ |  | "груда оленьихъ роговъ, оставленныхъ на могилѣ" |
-| Тођо́ | ckt | proposed |  |  | a herding shout in a tale, followed by "drive!": at it the sticks and branches serving as herdsmen rise and drive the herd home | herding call in a tale "отъ чукчанки Кутјэ́ўт", "Опять онъ закричалъ" |
+| Тођо́ | ckt | proposed |  |  | interjection: a herding shout | herding call in a tale "отъ чукчанки Кутјэ́ўт", "Опять онъ закричалъ" |
 | А́пӄаlы-ја́јвалӄај | ckt | proposed |  | Приморскій сиротка. |  | title of a Chukchi tale, "Сиротка, мачихой только собачьимъ пометомъ питаемый" |
 | мынмара́wмык | ckt | proposed |  | давайте драться! |  | "составляетъ формулу предложенія" |
 | ӄӓlэ́lвын | ckt | proposed |  |  | in a footnoted Chukchi sentence behind the tale's "his former inner self vanished and became as if another's" | footnoted native sentence of a tale "Записано отъ чукчанки Кутјэ́ўт на р. Молондѣ" |
 | нэ́lјі | ckt | proposed |  |  | closes footnoted Chukchi wording behind the tales' "became as if another's" and "became a wanderer among people" | native wording footnoted to tales "Записано отъ чукчанки Кутјэ́ўт" |
 | тумукэ́ну | ckt | proposed |  |  | in a footnoted Chukchi sentence behind the tale's "his former inner self vanished and became as if another's" | footnoted native sentence of a tale "отъ чукчанки Кутјэ́ўт на р. Молондѣ" |
 | Ванкаре́маlын | ckt | proposed |  | Житель Ванкарема. |  | title of a Chukchi tale, "Жилъ богатый стадовладѣлецъ" |
-| мі́ӈкрі | ckt | proposed |  |  | in a footnoted Chukchi question behind "let us see how the guest will shamanize" | footnoted native question in a tale "Записано отъ чукчанки Кутјэ́ўт" |
+| мі́ӈкрі | ckt | proposed | Мі́ӈкрі |  | in a footnoted Chukchi question behind "let us see how the guest will shamanize" | footnoted native question in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | рэ́мкыlын | ckt | proposed |  |  | in a footnoted Chukchi question behind "let us see how the guest will shamanize" | footnoted native question where the tale has "Посмотримъ, какъ будетъ шама-" |
 | рэмӈі́ӓ̂ | ckt | proposed |  |  | in a footnoted Chukchi question behind "let us see how the guest will shamanize" | footnoted native question in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | јанр̌а̀-ӄоlе́ӄоl | ckt | proposed |  | голоса духовъ, вызываемыхъ чревовѣщаніемъ |  | "голоса духовъ, вызываемыхъ чревовѣщаніемъ" |
@@ -2783,7 +2783,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ваlкоl | ckt | proposed |  | Темянная кость вмѣстѣ съ рогами | "the parietal bone together with the antlers"; what flies off when an arrow splits a reindeer's skull | native word footnoted "Темянная кость вмѣстѣ съ рогами" |
 | ја́нр̌а-ђака́ӈыlыт | ckt | proposed |  | люди, ѣдущіе отдѣльно отъ кочеваго поѣзда во время |  | "люди, ѣдущіе отдѣльно отъ кочеваго поѣзда" |
 | појђыlа́аркын | ckt | proposed |  | фехтуетъ копьемъ |  | "појђыlа́аркын — фехтуетъ копьемъ" |
-| Ђо-ђо́ | ckt | proposed |  |  | the shout of the Tangi as they surround an old man from all sides | shout in a Chukchi tale: "Окружили его со всѣхъ сторонъ" |
+| Ђо-ђо́ | ckt | proposed |  |  | interjection: a shout raised on surrounding a man | shout in a Chukchi tale: "Окружили его со всѣхъ сторонъ" |
 | Lы́мыlы-lѵ́мӈыl | ckt | proposed |  | О двоеженцѣ сказка | "tale of the man with two wives"; the title of a tale | title of Chukchi tales: "О двоеженцѣ сказка" |
 | Кэмlі́lун | ckt | proposed |  | женская верхняя одежда | "women's outer garment", trimmed at the waist with long narrow leather strips and tassels | "женская верхняя одежда обшивается у пояса" |
 | Јіlэ́іl | ckt | proposed |  | евражка, полевое животное |  | "евражка, полевое животное Spermophylus Eversmanni" |
@@ -2796,7 +2796,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | А́јђынто-lѵ́мӈыl | ckt | proposed |  | Объ А́йђынто сказка | "tale about А́йђынто"; the title of a tale | title of a Chukchi tale: "Объ А́йђынто сказка" |
 | А́йђынто | ckt | proposed |  |  | a man's name: the hero of a tale, a Vankarem man whose wife and children are carried off | hero of the tale: "Ванкарэмскій житель А́йђынто каждый день ходитъ по морю" |
 | Ычвэтэ́јкын | ckt | proposed |  | внуковъ дикаго быка | "grandsons of a wild buck"; reindeer of the second generation of such mixed stock, counted better than the first | footnoted "Второе поколѣніе такого смъшаннаго потомства" |
-| Ђо | ckt | proposed |  |  | an exclamation in the dialogue of tales, as on greeting a guest | interjection in the dialogue of Chukchi tales, "Тюленя, тюленя добылъ!" |
+| Ђо | ckt | proposed | Ђо́ |  | an exclamation in the dialogue of tales, as on greeting a guest | interjection in the dialogue of Chukchi tales, "Тюленя, тюленя добылъ!" |
 | Ђууу́к | ckt | proposed | Ђу́к |  | an exclamation on hearing that a head was not cut off | exclamation in the Chukchi tale: "Зачѣмъ не отрубилъ эту голову?" |
 | Рі́lэ-кэlэ́тӓ | ckt | proposed |  |  | in the footnoted Chukchi form of address Рі́lэ-кэlэ́тӓ ӈаwе́ткајо, behind "one whose wife was taken by a winged Ke'le" | footnoted form of address at the tale speech "Крылатымъ Кэ́lє жено- / отнятый¹)"; the note calls it a word of address |
 | ӈаwе́ткајо | ckt | proposed |  |  | in the footnoted Chukchi form of address Рі́lэ-кэlэ́тӓ ӈаwе́ткајо, behind "one whose wife was taken by a winged Ke'le" | footnoted to a Chukchi tale at "Крылатымъ Кэ́lє жено- / отнятый¹)" |
@@ -2804,7 +2804,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | А́йђынтовы | ckt | proposed | А́йђынто |  |  | Russian plural of the Chukchi hero's name: "вродѣ нашихъ фамилій" |
 | А́мђынто | ckt | proposed | А́йђынто |  |  | the tale's hero as printed: "Помчался А́мђынто. Доѣхалъ до селенія" |
 | Кэўтэ́ђын | ckt | proposed |  |  | a man's name: a one-eyed Chukchee teller of tales, recorded at Pokhodsk village and Nizhne-Kolymsk | teller's name: "Записано отъ чукчи кривого" |
-| У́јwэl-ынпыӈэ́wӄӓј | ckt | proposed |  | Старушка съ порчею. |  | title of a Chukchi tale, "Былъ человѣкъ съ младшимъ братомъ" |
+| У́јwэl-ынпыӈэ́wӄӓј | ckt | proposed | у́јwэl-ынпыӈэ́wӄӓј | Старушка съ порчею. |  | title of a Chukchi tale, "Былъ человѣкъ съ младшимъ братомъ" |
 | Кӓрӓ́wђэlэн | ckt | proposed |  |  | a peninsula land by the sea opposite many islands, and what a man from it calls himself, in a tale | land in a tale "отъ чукчи кривого Кэўтэ́ђын’а": "Живетъ на полуостровѣ, на землѣ" |
 | Ӈэўмі́ріт | ckt | proposed |  | сватья | "in-law woman"; here an old woman who urges her niece to bewitch a wife | footnoted native word for the tale's "У матери есть сватья¹) старуха" |
 | Wутэ́l | ckt | proposed |  | собачье имя |  | "Wутэ́l — собачье имя" |
@@ -2816,22 +2816,22 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ӄупӄӓ́тјӓ̂т | ckt | proposed |  | изсохли |  | "также «умерли съ голода»" |
 | Ђа́тте | ckt | proposed |  | «га́тка» … чукотское тесло, употребляемое вмѣсто топора | "gatka", a Chukchee adze used instead of an axe | "чукотское тесло, употребляемое вмѣсто топора" |
 | Эу́јђын | ckt | proposed |  | стрѣла |  | "стрѣла, узкій пологій постепенно понижающійся отрогъ горной" |
-| Атта́w | ckt | proposed |  | ну его! Богъ съ нимъ! |  | "«Атта́w²)!» Немного спустя"; footnote "Атта́w — ну его! Богъ съ нимъ!"; tale "Записано отъ чукчи Айвана" |
+| Атта́w | ckt | proposed |  | ну его! Богъ съ нимъ! | interjection: dismissal, "never mind it!" | "«Атта́w²)!» Немного спустя"; footnote "Атта́w — ну его! Богъ съ нимъ!"; tale "Записано отъ чукчи Айвана" |
 | Ја́јђоl | ckt | proposed |  | Лисица | "fox"; taken from the pairing in a tale's title, translated "The fox and the dog" | title "Ја́јђоl є́ррі а̂́ттычһын. Лисица и собака." of a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | а̂́ттычһын | ckt | proposed |  | собака … Песъ | "dog"; in the titles of the tales of the fox and the dog and of the dog who goes courting | title "а̂́ттычһын. Лисица и собака." of a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | Ра́lе-ра́чвѵӈкы | ckt | proposed |  | На состязаніи скользящихъ внизъ | "At the contest of those sliding down"; the title of a tale | title "Ра́lе-ра́чвѵӈкы. На состязаніи скользящихъ внизъ." of a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | Ку́ркыль | ckt | proposed |  | воронъ | "raven"; the Raven as a character in tales | "говоритъ Ку́р- / кыль (воронъ)" in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | Я́якъ | ckt | proposed |  |  | a character in a tale who slides down a hill into a lake after the raven, at the wolf's urging, and floats | "Покатился Я́якъ, по водѣ поплылъ." in a tale "Записано отъ чукчанки Кутјэ́ўт" |
-| Э-э-э́ | ckt | proposed |  |  | an exclamation: the wolf's answer before he gives in and slides down the hill | exclamation in a Chukchi tale: "«Но вѣдь мы не утонули»... — «Э-э-э́!»"; "Записано отъ чукчанки Кутјэ́ўт" |
+| Э-э-э́ | ckt | proposed |  |  | interjection: giving in to what was said | exclamation in a Chukchi tale: "«Но вѣдь мы не утонули»... — «Э-э-э́!»"; "Записано отъ чукчанки Кутјэ́ўт" |
 | Ріӄу́ӄін-lѵ́мӈыl | ckt | proposed |  | Лисья сказка |  | title "Ріӄу́ӄін-lѵ́мӈыl. Лисья сказка." of a tale "Записано отъ чукчи Рэ́мкыlын’а" |
 | Lѵ́мӈыl-тађне́пу | ckt | proposed |  | Въ сказочныя времена | "in tale times"; footnoted to the opening of a fox tale | footnote "Lѵ́мӈыl-тађне́пу." to the Chukchi tale "Въ сказочныя времена¹) была лисица человѣкомъ" |
 | Ты́мкыlђы-lэ́ўт | ckt | proposed |  | имя, придаваемое человѣку въ сказкахъ о животныхъ |  | "имя, придаваемое человѣку въ сказкахъ о животныхъ" |
 | Ӄа́јӈы-lѵ́мӈыl | ckt | proposed |  | О медвѣдѣ сказка |  | title "Ӄа́јӈы-lѵ́мӈыl. О медвѣдѣ сказка." of a tale "Записано отъ чукчи Ӈыро́н’а" |
-| Ђыч | ckt | proposed |  | Междометіе … обычныя отвѣтныя восклицанія слушателей шамана | "interjection"; one of the usual responses called out by a shaman's listeners | exclamation in the Chukchi texts; "составляютъ обычныя отвѣтныя восклицанія / слушателей шамана" |
+| Ђыч | ckt | proposed | ђыч | Междометіе … обычныя отвѣтныя восклицанія слушателей шамана | "interjection"; one of the usual responses called out by a shaman's listeners | exclamation in the Chukchi texts; "составляютъ обычныя отвѣтныя восклицанія / слушателей шамана" |
 | Ӈыро́н | ckt | proposed | Ӈы̆ро́н |  |  | "Записано отъ чукчи Ӈыро́н’а на урочищѣ Акона́јке." |
 | Ма̀јӈ-амчечока̀-lѵ́мӈыl | ckt | proposed |  | Сказка о большомъ горностаѣ |  | title "Ма̀јӈ-амчечока̀-lѵ́мӈыl. Сказка о большомъ горностаѣ." of a tale "Записано отъ чукчи Ђа́ðє" |
 | Уэ́lэн | ckt | proposed |  |  | a village on the seashore at Bering Strait, where a giant ermine of a Chukchi tale eats the people | place in a tale "Записано отъ чукчи Ђа́ðє": "въ землѣ Уэ́lэн¹) большой горностай" |
-| А̂́ттычһын | ckt | proposed |  | Песъ | "dog"; in the tale title «Песъ сватающійся» (“the dog who goes courting”) | title "А̂́ттычһын ӈаwты́ӈыlын. Песъ сватающійся." of a Chukchi tale "Записано отъ чукчанки Парка" |
+| А̂́ттычһын | ckt | proposed | а̂́ттычһын | Песъ | "dog"; in the tale title «Песъ сватающійся» (“the dog who goes courting”) | title "А̂́ттычһын ӈаwты́ӈыlын. Песъ сватающійся." of a Chukchi tale "Записано отъ чукчанки Парка" |
 | ӈаwты́ӈыlын | ckt | proposed |  | сватающійся | "courting, going to woo a wife"; in the tale title «Песъ сватающійся» | title "ӈаwты́ӈыlын. Песъ сватающійся." of a Chukchi tale "Записано отъ чукчанки Парка" |
 | Ку́ркыlін | ckt | proposed |  | Куркыля | "Kurkyl's", of the Raven; in the tale title «Куркыля сынъ» (“Kurkyl's son”) | title "Ку́ркыlін э́кык. Куркыля сынъ." of a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | Мы́тыӈэ | ckt | proposed |  |  | a woman's name: the wife of Kurkyl (Raven) in a Chukchi tale | "сказалъ женѣ (по имени Мы́тыӈэ)" in a tale "Записано отъ чукчанки Кутјэ́ўт" |
@@ -2840,7 +2840,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | о́ставки | ru | proposed |  |  |  | Russian word in the narrative, not a native form: "изъ о́ставки достаньте и постелите" |
 | Етынва́тынвө | ckt | proposed |  |  | first word of «Етынва́тынвө тыјэ́тјӓ̂ӄ», the footnoted original of «Я пришелъ для хозяйственной жизни» (“I have come for a householder's life”), said by a suitor | footnote "Етынва́тынвө тыјэ́тјӓ̂ӄ." giving the original of the Chukchi tale's "Я пришелъ для хозяйственной жизни¹)" |
 | тыјэ́тјӓ̂ӄ | ckt | proposed | Тыјэ́тјӓ̂ӄ |  |  | footnote "Етынва́тынвө тыјэ́тјӓ̂ӄ." giving the original of the Chukchi tale's "Я пришелъ для хозяйственной жизни¹)" |
-| Ӈа́ўl | ckt | proposed |  | Дѣвка | "girl!"; a girl's call to another girl when a suitor comes in | footnote "Ӈа́ўl! Ӈэ́мкыlын!" giving the original of the Chukchi tale's "«Дѣвка! Вотъ гость³)!»" |
+| Ӈа́ўl | ckt | proposed | ӈа́ўl | Дѣвка | "girl!"; a girl's call to another girl when a suitor comes in | footnote "Ӈа́ўl! Ӈэ́мкыlын!" giving the original of the Chukchi tale's "«Дѣвка! Вотъ гость³)!»" |
 | Ӈэ́мкыlын | ckt | proposed |  | Вотъ гость | "here is a guest"; said by a girl when a suitor comes in | footnote "Ӈа́ўl! Ӈэ́мкыlын!" giving the original of the Chukchi tale's "«Дѣвка! Вотъ гость³)!»" |
 | Wыјоткыӈа́ўlы-lѵ́мӈыl | ckt | proposed |  | О пращникѣ сказка |  | title "Wыјоткыӈа́ўlы-lѵ́мӈыl. О пращникѣ сказка." of a tale "Записано отъ чукчи Ајӈан̀ва́т’а" |
 | ме́ркычірђын | ckt | proposed | меркычі́рђын |  |  | in a tale "Записано отъ чукчи Ајӈан̀ва́т’а": "Катта́м ме́ркычірђын³)!"; footnote "Ругательство." |
@@ -2854,9 +2854,9 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Каӈа́јоlђын | ckt | proposed |  | небольшая морская рыба (бычокъ) |  | "Каӈа́јоlђын — небольшая морская рыба (бычокъ)" in the Chukchi tales |
 | Пе́рка-lа̀ўl-ӈа́ђчыӈын | ckt | proposed |  | каменными людьми | "stone people" (the Russian is in the instrumental case): the men of stone on a crag beyond the sea in a Chukchi tale | footnote "Пе́рка-lа̀ўl-ӈа́ђчыӈын." to the Chukchi tale's "Есть тамъ за / моремъ скала съ каменными людьми¹)" |
 | Ђаlђа́-ӈа̀w-lѵ́мӈыl | ckt | proposed |  | О птичьей женщинѣ сказка |  | title "Ђаlђа́-ӈа̀w-lѵ́мӈыl. О птичьей женщинѣ сказка." of a tale "Записано отъ чукчи Ка́ўно" |
-| wђок | ckt | proposed |  |  | the call that steers a magic boat of a Chukchi tale to the right | call to the boat in a tale "Записано отъ чукчи Ка́ўно": "скажи судну изъ воды: ‚wђок! wђок!‘" |
-| ђок | ckt | proposed |  |  | the call that steers a magic boat of a Chukchi tale to the left | call to the boat in a tale "Записано отъ чукчи Ка́ўно": "скажешь: ‚ђок! ђок!‘ лѣвой" |
-| кээ́ | ckt | proposed |  |  | the call that brings a magic boat of a Chukchi tale in to the shore | call to the boat in a tale "Записано отъ чукчи Ка́ўно": "захочешь пристать, скажи: ‚кээ́!‘" |
+| wђок | ckt | proposed |  |  | interjection: a call steering a boat to the right | call to the boat in a tale "Записано отъ чукчи Ка́ўно": "скажи судну изъ воды: ‚wђок! wђок!‘" |
+| ђок | ckt | proposed |  |  | interjection: a call steering a boat to the left | call to the boat in a tale "Записано отъ чукчи Ка́ўно": "скажешь: ‚ђок! ђок!‘ лѣвой" |
+| кээ́ | ckt | proposed |  |  | interjection: a call bringing a boat in to the shore | call to the boat in a tale "Записано отъ чукчи Ка́ўно": "захочешь пристать, скажи: ‚кээ́!‘" |
 | Мы́с̧ӄӓмыс̧ | ckt | proposed |  | низкая ровная гряда |  | footnote to the Chukchi tales: "Мы́с̧ӄӓмыс̧, у русскихъ «ѣдома» — низкая ровная гряда" |
 | Ајӄан̀ва́т | ckt | proposed | Ајӈан̀ва́т |  |  | "Записано отъ чукчи Ајӄан̀ва́т’а въ Нижнеколымскѣ." |
 | Lэwlэ́wу | ckt | proposed |  |  | first word of the tale title «Lэwlэ́wу lы́нјо», rendered as a whole by «Обиженный» (“the wronged one”) | title "Lэwlэ́wу lы́нјо. Обиженный." of a Chukchi tale, with "Записано отъ чукчи А́йван’а" |
@@ -2873,7 +2873,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Јоӈа́і | ckt | proposed | јоӈа́і |  |  | refrain of the singing girl in a Chukchi tale: "«Јоӈа́і, јоӈа́і, јоӈа́і!» Прямо за море" |
 | јоӈа́і | ckt | proposed |  |  | the refrain a girl sings over and over, very badly, inside a walrus that is crossing the sea | refrain of the singing girl in a Chukchi tale: "«Јоӈа́і, јоӈа́і, јоӈа́і!» Прямо за море" |
 | ветчо́ўт | ckt | proposed |  | Съѣдобное растеніе | "an edible plant"; its leaves are gathered, identified after Kjellman as Oxyria digyna | plant in a Chukchi tale: "На яру нарвала листьевъ ветчо́ўт¹)"; footnote "Съѣдобное растеніе" |
-| Ођо | ckt | proposed |  |  | the exclamation of a shaman girl of a Chukchi tale on finding the people assembled | exclamation in a Chukchi tale: "«Ођо, пришелъ на- / родъ!»" |
+| Ођо | ckt | proposed |  |  | interjection: surprise | exclamation in a Chukchi tale: "«Ођо, пришелъ на- / родъ!»" |
 | Ӈа̀w-о́мӄы-lѵ́мӈыl | ckt | proposed |  | О бѣлой медвѣдицѣ сказка |  | title "Ӈа̀w-о́мӄы-lѵ́мӈыl. О бѣлой медвѣдицѣ сказка." of a tale "Записано отъ чукчи Ајӈанва́т’а" |
 | нэ́lјӓ̂т | ckt | proposed |  |  | second word of «у́јӈӓ нэ́lјӓ̂т», the footnoted original of «сошли на нѣтъ» (“came to nothing”), said of iron knives all used up | footnote "у́јӈӓ нэ́lјӓ̂т." to the Chukchi tale's "желѣзные ножи сошли на нѣтъ¹)"; the tale "Записано отъ чукчи Ајӈанва́т’а въ Нижнеколымскѣ" |
 | аа́чек | ckt | proposed |  | Молодой человѣкъ … Парень | "a young man", "lad" | footnotes to Chukchi texts: "шаманъ Арынпелау, молодой аа́чек⁴)"; "Молодой человѣкъ." |
@@ -2881,7 +2881,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Амамко̀т-lѵ́мӈыl | ckt | proposed |  | Объ Эмэмку́тѣ сказка |  | title "Амамко̀т-lѵ́мӈыl. Объ Эмэмку́тѣ сказка." of a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | Эмэмку́тѣ | ckt | proposed | Эмэмку́тъ |  |  | name with a Russian ending: "Объ Эмэмку́тѣ сказка." in a tale "Записано отъ чукчанки Кутјэ́ўт" |
 | Эмэмку́та | ckt | proposed | Эмэмку́тъ |  |  | "У Эмэмку́та много родственниковъ" in a tale "Записано отъ чукчанки Кутјэ́ўт" |
-| райа́ | ckt | proposed |  |  | the sound of a ptarmigan wife fluttering away in a Chukchi tale | sound of a bird flitting off, in a Chukchi tale: "другая вспорхнула — / райа́!" |
+| райа́ | ckt | proposed |  |  | onomatopoeia: a bird fluttering off | sound of a bird flitting off, in a Chukchi tale: "другая вспорхнула — / райа́!" |
 | Эмэмку́това | ckt | proposed | Эмэмку́тъ |  |  | name with a Russian ending, in a Chukchi tale: "«Я Эмэмку́това жена." |
 | Эмэмку́тъ | ckt | proposed |  |  | a man's name: the hero of a Chukchi tale, a shaman whose two wives are a ptarmigan and a ground squirrel | "«Эмэмку́тъ придетъ, спроситъ" in a tale "Записано отъ чукчи Ӈыро́н’а" |
 | Мӈі́кін | ckt | proposed |  | О служеніи (обрядовомъ) |  | title "Мӈі́кін. О служеніи (обрядовомъ)." of a tale "Записано отъ чукчи Ӈыро́н’а" |
@@ -2891,8 +2891,8 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | э́пlӓӄӓт | ckt | proposed |  | Орудіе, состоящее изъ связки ремешковъ съ роговыми шариками на концахъ | "an implement made of a bunch of thongs with horn balls at the ends"; thrown to catch birds, like the American bola | bird-catching weapon in a Chukchi tale: "сдѣлали э́пlӓӄӓт⁴) на этихъ птицъ" |
 | а́те | ckt | proposed |  | тятя | "daddy", in a child's cry in a tale, "Oh, daddy is laughing!" | footnote "а́те." giving the original of the Chukchi tale's "«О, тятя²) / смѣется!»" |
 | Мыпупуwпрэрэму́ӓ̂ӄ | ckt | proposed |  | Сдѣлаю саламату съ кореньями | "I will make salamata (a porridge) with roots", said by the Raven in a tale | footnote "Мыпупуwпрэрэму́ӓ̂ӄ!" giving the original of "Сдѣлаю саламату съ кореньями³)!" in a Chukchi tale |
-| Ђо-о | ckt | proposed |  |  | a cry in a tale, raised as a plucked ptarmigan flutters about the sleeping-room and the Raven, shamming death, flees | cry in a Chukchi tale: "«Ђо-о! Пээ, пээ! Кабэ́у!" |
-| Кабэ́у | ckt | proposed |  |  | an onomatopoeic cry in a tale, raised as a plucked ptarmigan flutters about the sleeping-room | cry in a Chukchi tale: "Пээ, пээ! Кабэ́у! Кабэ́у³)!"; footnote "Звукоподражаніе." |
+| Ђо-о | ckt | proposed |  |  | interjection | cry in a Chukchi tale: "«Ђо-о! Пээ, пээ! Кабэ́у!" |
+| Кабэ́у | ckt | proposed |  | Звукоподражаніе | onomatopoeia: "an imitation of a sound" | cry in a Chukchi tale: "Пээ, пээ! Кабэ́у! Кабэ́у³)!"; footnote "Звукоподражаніе." |
 | Јэ́п | ckt | proposed |  |  | a word of the Chukchi original of a tale's line "Take the live one to the husband, the dead father, the root-salamata man"; not glossed word by word | footnote giving in the original the words of the Chukchi tale "«Живую отнесите мужу, отцу покойному" |
 | јэђтэ́тэ̂н | ckt | proposed |  |  | a word of the Chukchi original of a tale's line "Take the live one to the husband, the dead father, the root-salamata man"; not glossed word by word | footnote giving in the original the words of the Chukchi tale "«Живую отнесите мужу, отцу покойному" |
 | ӄӓнlэтэ́тјыткы | ckt | proposed |  |  | a word of the Chukchi original of a tale's line "Take the live one to the husband, the dead father, the root-salamata man"; not glossed word by word | footnote giving in the original the words of the Chukchi tale "«Живую отнесите мужу, отцу покойному" |
@@ -2900,12 +2900,12 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | єłыђэ́ты | ckt | proposed |  |  | a word of the Chukchi original of a tale's line "Take the live one to the husband, the dead father, the root-salamata man"; not glossed word by word | footnote giving in the original the words of the Chukchi tale "«Живую отнесите мужу, отцу покойному" |
 | папааlе́ты | ckt | proposed |  |  | a word of the Chukchi original of a tale's line "Take the live one to the husband, the dead father, the root-salamata man"; not glossed word by word | footnote giving in the original the words of the Chukchi tale "«Живую отнесите мужу, отцу покойному" |
 | Ђі | ckt | proposed | ђі |  |  | the raven's exclamation in a Chukchi tale: "«Ђі, ђі, ђі, ђі! Ка- / жется" |
-| ђі | ckt | proposed |  |  | the Raven's exclamation on coming home with food, in a tale | the raven's exclamation in a Chukchi tale: "«Ђі, ђі, ђі, ђі! Ка- / жется" |
+| ђі | ckt | proposed |  |  | interjection | the raven's exclamation in a Chukchi tale: "«Ђі, ђі, ђі, ђі! Ка- / жется" |
 | рыма́wтыlђын | ckt | proposed |  | щавельныхъ листовъ | "sorrel leaves": the leaves of the plant, given as Polygonum polymorphum, whose root has another name | "Листья этого растенія называются рыма́wтыlђын" in the commentary to a Chukchi tale |
 | Мэ́јӈы-lіlэ́lын | ckt | proposed |  | мелкая морская рыбка |  | footnote to a Chukchi tale: "Мэ́јӈы-lіlэ́lын — мелкая морская рыбка." |
-| Ђаў | ckt | proposed |  |  | the cry of the strongest wolf on scenting a man, in a tale | wolf's cry in a Chukchi tale: "Самый сильный волкъ: «Ђаў, ђаў!" |
+| Ђаў | ckt | proposed |  |  | onomatopoeia: a wolf's cry | wolf's cry in a Chukchi tale: "Самый сильный волкъ: «Ђаў, ђаў!" |
 | ђаў | ckt | proposed | Ђаў |  |  | wolf's cry in a Chukchi tale: "Самый сильный волкъ: «Ђаў, ђаў!" |
-| ӄаӄа́ | ckt | proposed |  |  | the chief wolf's exclamation on meeting a guest, in a tale | the chief wolf's cry in a Chukchi tale: "«Ӄаӄа́, ӄаӄа́, ӄаӄа́! Гдѣ-же" |
+| ӄаӄа́ | ckt | proposed | Ӄаӄа́ |  | the chief wolf's exclamation on meeting a guest, in a tale | the chief wolf's cry in a Chukchi tale: "«Ӄаӄа́, ӄаӄа́, ӄаӄа́! Гдѣ-же" |
 | рат̀һема́wӈын | ckt | proposed |  |  | a word of the Chukchi original of a tale's protest "I did it by chance!"; not glossed word by word | footnote "Еlо́! рат̀һема́wӈын ђѵ́м!" giving the original of the Chukchi tale's "я вѣдь невзначай²)!" |
 | ђѵ́м | ckt | proposed |  |  | a word of the Chukchi original of a tale's protest "I did it by chance!"; not glossed word by word | footnote "Еlо́! рат̀һема́wӈын ђѵ́м!" giving the original of the Chukchi tale's "я вѣдь невзначай²)!" |
 | Ђэту́мђӓ | ckt | proposed |  |  | the first word of the Chukchi title of tale 120, "Two Comrades" | title "Ђэту́мђӓ ӈі́рӓӄ. Два товарища." of a Chukchi text |
@@ -2917,72 +2917,70 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ајва́нат | ckt | proposed |  | приморское племя эскимосскаго происхожденія |  | footnote to a Chukchi tale, unmarked: "Ајва́нат — приморское племя эскимосскаго происхожденія." |
 | Пічву́чін | ckt kpy | proposed |  | Хозяинъ дикихъ оленей | "the master of the wild reindeer", pictured as a tiny old man riding a reindeer; in a tale, a wrestler matched against the seal son-in-law | "Пічву́чін" in the tale; footnote: "называется также Пічву́чін"; as The Chukchee rules Pičvuˊčin, which it says "is known to the Koryak under" the same name |
 | Кэў | ckt | proposed | кэў |  |  | shaman's call in the Chukchi tale: "Старичекъ морской шаманъ запѣлъ: «Кэў," |
-| кэў | ckt | proposed |  |  | the old sea shaman's sung call at a ceremony, in a tale | the shaman's song: "кэў, кэў, кэў!» зоветъ, зоветъ, зоветъ" |
+| кэў | ckt | proposed |  |  | vocable: of an old sea shaman's song at a ceremony | the shaman's song: "кэў, кэў, кэў!» зоветъ, зоветъ, зоветъ" |
 | Кэрђынэку | ckt | proposed |  | Свѣтъ | "Light", called on to appear in a shaman's song; the ending эку is added to names to ascribe them to the tan'gy | sung by the shaman in the Chukchi tale: "«Свѣтъ [Кэрђынэку]⁴) явись!»"; the footnote says the ending marks the name as a таньгинскій spirit's: "желаютъ приписать ихъ таньгамъ" |
-| Ђык-та́м | ckt | proposed |  |  | a cry in the song of the seal son-in-law's shaman performance, in a tale | song in the Chukchi tale: "Запѣлъ дружокъ: «Ђык-та́м! э-ђэ-ђэ́!" |
-| ђык | ckt | proposed |  |  | the Raven's exclamation in a Chukchi tale | "Говоритъ воронъ: «ђык! Ну-ка, на иную" (1-364); the reading the editor's, 2026-12-25, where «Бык» was keyed |
-| э-ђэ-ђэ́ | ckt | proposed |  |  | a sung refrain in a shaman performance, in a tale | the friend's song: "э-ђэ-ђэ́! Ђык-та́м! э-ђэ-ђэ́!" |
+| Ђык-та́м | ckt | proposed |  |  | vocable: of a song in a shaman performance | song in the Chukchi tale: "Запѣлъ дружокъ: «Ђык-та́м! э-ђэ-ђэ́!" |
+| ђык | ckt | proposed |  |  | interjection | "Говоритъ воронъ: «ђык! Ну-ка, на иную" (1-364); the reading the editor's, 2026-12-25, where «Бык» was keyed |
+| э-ђэ-ђэ́ | ckt | proposed |  |  | vocable: of a song in a shaman performance | the friend's song: "э-ђэ-ђэ́! Ђык-та́м! э-ђэ-ђэ́!" |
 | Јыlму́урђын | ckt | proposed |  | Разсѣшна |  | eagle's name in the Chukchi tale: "Пришелъ орелъ по имени Јыlму́урђын" |
 | Bílli | ckt | proposed | bílli |  |  | eagle's cry in the Chukchi tale: "«Bílli, bílli, / bílli!» поетъ орелъ" |
-| bílli | ckt | proposed |  |  | the eagle's song, as a spirit in a shaman performance in a tale | the eagle's cry: "bílli!» поетъ орелъ; «будешь заглядывать въ подземный міръ" |
-| Э-ђэ-ђэ-ђэй | ckt | proposed |  |  | a sung refrain of the spirits and shamans in a tale | song in the Chukchi tale: "Горностай и орелъ поютъ по очереди" |
-| Ђэй | ckt | proposed |  |  | a cry closing the song of the ermine and the eagle in a shaman performance | in the animals' song: "Э-ђэ-ђэ-ђэй! Ђэй, ђэй!» — «Довольно!»" |
+| bílli | ckt | proposed |  |  | vocable: of the eagle's song in a shaman performance | the eagle's cry: "bílli!» поетъ орелъ; «будешь заглядывать въ подземный міръ" |
+| Э-ђэ-ђэ-ђэй | ckt | proposed |  |  | vocable: of the songs of spirits and shamans | song in the Chukchi tale: "Горностай и орелъ поютъ по очереди" |
+| Ђэй | ckt | proposed |  |  | vocable: closing the song of the ermine and the eagle | in the animals' song: "Э-ђэ-ђэ-ђэй! Ђэй, ђэй!» — «Довольно!»" |
 | ђэй | ckt | proposed | Ђэй |  |  | in the same song: "Ђэй, ђэй!» — «Довольно!» говоритъ старикъ" |
 | ы́lвін | ckt | proposed |  |  | the first word of ы́lвін е́тын, "the master of the wild reindeer" | "Хозяинъ дикихъ оленей ы́lвін е́тын называется также Пічву́чін" |
 | Којма̀-ро́ӄыр | ckt | proposed |  | медуница | "medunitsa": here a buzzing insect that flies beside a wrestler in a tale | footnote to the Chukchi tale's «медуница»: "вмѣстѣ съ нимъ летаетъ меду- / ница²)"; "2) Којма̀-ро́ӄыр" |
-| Емӈо́l-ык | ckt | proposed |  |  | one of the usual exclamations with which a shaman's listeners answer him | "Емӈо́l-ык! Ђыч! ха́јвє! — составляютъ обычныя отвѣтныя восклицанія" |
-| ха́јвє | ckt | proposed |  |  | one of the usual exclamations with which a shaman's listeners answer him | "ха́јвє! — составляютъ обычныя отвѣтныя восклицанія / слушателей шамана" |
+| Емӈо́l-ык | ckt | proposed | емӈо́lык |  | one of the usual exclamations with which a shaman's listeners answer him | "Емӈо́l-ык! Ђыч! ха́јвє! — составляютъ обычныя отвѣтныя восклицанія" |
+| ха́јвє | ckt | proposed | ӄа́јвє | обычныя отвѣтныя восклицанія слушателей шамана | interjection: an answering call to a shaman, one of "the usual responses of a shaman's listeners" | "ха́јвє! — составляютъ обычныя отвѣтныя восклицанія / слушателей шамана" |
 | Ку́ркыля | ckt | proposed |  | Ворона |  | Raven's name in the Chukchi tale: "«Приведите Ку́ркыля (Ворона)!»" |
 | Ку́ркыль-дружокъ | ckt | proposed |  |  | the Raven (Ку́ркыль) with the Russian tag дружокъ, "little friend", as he is called to shamanize in a tale | "Ку́ркыль-дружокъ кричитъ: «Кау, кау!" |
 | Ђоон-каlе | ckt | proposed | ђоон-каlе́ |  |  | Raven's song in the Chukchi tale: "Поетъ: «Ђоон-каlе, ђоон-каlе," |
 | ђоон-каlе | ckt | proposed | ђоон-каlе́ |  |  | the same song: "ђоон-каlе, ђоон-каlе́! Э-ђэ-ђэ-ђэй!" |
-| ђоон-каlе́ | ckt | proposed |  |  | the refrain of the Raven's shaman song, in a tale | refrain of Raven's song: "Поетъ: «Ђоон-каlе, ђоон-каlе, ђоон-каlе́!" |
+| ђоон-каlе́ | ckt | proposed |  |  | vocable: of the refrain of the Raven's shaman song | refrain of Raven's song: "Поетъ: «Ђоон-каlе, ђоон-каlе, ђоон-каlе́!" |
 | Ђоон-каlе́ | ckt | proposed | ђоон-каlе́ |  |  | Raven's song going west: "Ушелъ въ сторону Вечера. «Ђоон-каlе́," |
-| ђоон | ckt | proposed |  |  | the first half of the refrain ђоон-каlе́ of the Raven's song, parted at a line end | in the refrain: "ђоон / каlе́, чіў, чіў!» Усталъ отъ воскликаній" |
-| каlе́ | ckt | proposed |  |  | the second half of the refrain ђоон-каlе́ of the Raven's song, parted at a line end | in the refrain: "каlе́, чіў, чіў!» Усталъ отъ воскликаній" |
-| чіў | ckt | proposed |  |  | a cry in the Raven's shaman song, in a tale | Raven's cry: "чіў, чіў!» Усталъ отъ воскликаній" |
+| чіў | ckt | proposed |  |  | vocable: of the Raven's shaman song | Raven's cry: "чіў, чіў!» Усталъ отъ воскликаній" |
 | Ну́тэ-ӈэ́ут | ckt | proposed |  | имя, даваемое лисицѣ |  | "Ну́тэ-ӈэ́ут — имя, даваемое лисицѣ" |
 | Ына́нкен | ckt | proposed |  |  | with ым, the Chukchi original of the fox's exclamation "Well, there you are!" | footnote phrase to the fox's words in the Chukchi tale: "2) Ына́нкен ым!"; "Лисичка, Земляная женщина, пришла: «Вотъ тебѣ на²)!" |
 | Ху́јмэ-ӈэ́ўт | ckt | proposed |  | имя, даваемое мыши |  | "Ху́јмэ-ӈэ́ўт — имя, даваемое мыши" |
 | Ны́пlыӈа | ckt | proposed |  | имя, даваемое жуку |  | "Ны́пlыӈа (имя, даваемое жуку)" |
 | Аӄ-а | ckt | proposed | аӄ-а |  |  | fox's sniffing in the Chukchi tale: "Лисица при видѣ жира сопитъ: «Аӄ-а," |
-| аӄ-а | ckt | proposed |  |  | the sound of the fox snuffling at the sight of fat, in a tale | the fox's sniffing: "сопитъ: «Аӄ-а, аӄ-а, аӄ-а!»" |
-| Ђук-эн̀ | ckt | proposed |  |  | the opening cry of the polar bear's shaman song, in a tale | polar bear's song in the Chukchi tale: "Бѣлый медвѣдь поетъ: «Ђук-эн̀," |
+| аӄ-а | ckt | proposed |  |  | onomatopoeia: snuffling | the fox's sniffing: "сопитъ: «Аӄ-а, аӄ-а, аӄ-а!»" |
+| Ђук-эн̀ | ckt | proposed |  |  | vocable: the opening of the white bear's shaman song | polar bear's song in the Chukchi tale: "Бѣлый медвѣдь поетъ: «Ђук-эн̀," |
 | ђук-эн̀ | ckt | proposed | Ђук-эн̀ |  |  | the bear's song: "ђук-эн̀! Сильнѣе всѣхъ я!" |
-| мэ́ј | ckt | proposed |  |  | part of the exclamation Ка́ко мэ́ј, footnoted as “an expression of astonishment” | exclamation in Chukchi tales: "Како мэ́ј! Ђу, ђу! Силачъ я!" |
-| Ђу | ckt | proposed |  |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | the bear's cry: "Ђу, ђу! Силачъ я! Ђу!" |
+| мэ́ј | ckt | proposed |  |  | interjection: astonishment, in Ка́ко мэ́ј, "an expression of astonishment" | exclamation in Chukchi tales: "Како мэ́ј! Ђу, ђу! Силачъ я!" |
+| Ђу | ckt | proposed |  |  | vocable: of the white bear's song in a shaman performance | the bear's cry: "Ђу, ђу! Силачъ я! Ђу!" |
 | ђу | ckt | proposed | Ђу |  |  | the bear's cry: "ђу! Силачъ я! Ђу!» Дышетъ" |
 | Јаў | ckt | proposed | јаў |  |  | the bear's breathing in the Chukchi tale: "«Јаў, јаў, јаў! Снова, снова!»" |
-| јаў | ckt | proposed |  |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | the same cry: "јаў, јаў! Снова, снова!» Дышетъ у края торосовъ" |
-| Ђооо | ckt | proposed |  |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | the bear's cry: "«Ђооо, ђооо! Кооой! Еще, еще!»" |
+| јаў | ckt | proposed |  |  | vocable: of the white bear's song in a shaman performance | the same cry: "јаў, јаў! Снова, снова!» Дышетъ у края торосовъ" |
+| Ђооо | ckt | proposed |  |  | vocable: of the white bear's song in a shaman performance | the bear's cry: "«Ђооо, ђооо! Кооой! Еще, еще!»" |
 | ђооо | ckt | proposed | Ђооо |  |  | the same cry: "ђооо! Кооой! Еще, еще!»" |
-| Эвээ́ | ckt | proposed |  |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | the bear's cry: "Дышетъ у конца песчаной косы: «Эвээ́!" |
+| Эвээ́ | ckt | proposed |  |  | vocable: of the white bear's song in a shaman performance | the bear's cry: "Дышетъ у конца песчаной косы: «Эвээ́!" |
 | эвээ́ | ckt | proposed | Эвээ́ |  |  | the same cry: "эвээ́! Коонык! Коооонык! Ђооой!" |
-| Ђооой | ckt | proposed |  |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | the bear's cry: "Коооонык! Ђооой! Э-ђэ-ђэ-ђэй!" |
-| Ђэ́wјэ | ckt | proposed |  |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | the bear's cry: "Дышетъ сквозь ледяную / щель: «Ђэ́wјэ," |
+| Ђооой | ckt | proposed |  |  | vocable: of the white bear's song in a shaman performance | the bear's cry: "Коооонык! Ђооой! Э-ђэ-ђэ-ђэй!" |
+| Ђэ́wјэ | ckt | proposed |  |  | vocable: of the white bear's song in a shaman performance | the bear's cry: "Дышетъ сквозь ледяную / щель: «Ђэ́wјэ," |
 | ђэ́wјэ | ckt | proposed | Ђэ́wјэ |  |  | the same cry: "ђэ́wјэ, кон, коооны́к!" |
 | коооны́к | ckt | proposed | кооо́нык |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | the bear's cry: "кон, коооны́к! Нерпичьяго дѣтеныша черезъ силу" |
-| кооо́нык | ckt | proposed |  |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | in the bear's song: "Эвээ́ кооо́нык ђэwјэ́!... Свою бабушку" |
+| кооо́нык | ckt | proposed |  |  | vocable: of the white bear's song in a shaman performance | in the bear's song: "Эвээ́ кооо́нык ђэwјэ́!... Свою бабушку" |
 | ђэwјэ́ | ckt | proposed | Ђэ́wјэ |  | a cry in the white bear's song as it is called to see a sick woman, in a Chukchee tale | in the bear's song: "кооо́нык ђэwјэ́!... Свою бабушку" |
 | Вэ́ђ-ӈэ́ўт | ckt | proposed |  | имя, даваемое бѣлкѣ |  | "Вэ́ђ-ӈэ́ўт — имя, даваемое бѣлкѣ" |
 | Ӈаус̧ӄађо́мкын | ckt | proposed |  | толпа женщинъ, ждущихъ жениха (плеяды) |  | "Ӈаус̧ӄађо́мкын — толпа женщинъ, ждущихъ жениха" |
-| Кы́ткаw | ckt | proposed |  | искупительная плата шаману |  | "Кы́ткаw — искупительная плата шаману за опасности" |
+| Кы́ткаw | ckt | proposed | кы́ткаw | искупительная плата шаману |  | "Кы́ткаw — искупительная плата шаману за опасности" |
 | Тӓӄі-ӈэ́ўт | ckt | proposed | Тӓ́ӄі-ӈэ́ўт |  |  | footnote to the beetle-woman of the Chukchi tale: "Тӓӄі-ӈэ́ўт, см. выше № 26" |
 | Вэрын-ым-э́ун | ckt | proposed |  | А ну васъ | "oh, away with you!"; said by a host dismissing those who have failed him | footnote phrase to the Chukchi tale: "5) Вэрын-ым-э́ун!"; "«А ну васъ⁵)!» говоритъ хозяинъ" |
-| Ӄа-ӄа́ | ckt | proposed |  |  | an exclamation in tale dialogue, on greeting a visitor or finding someone in a plight | exclamation in Chukchi tales: "Говорятъ: «Ӄа-ӄа́! Гость? Пришелъ ты?»" |
-| Ӄа-ӄа-ӄа́ | ckt | proposed |  |  | an exclamation in a Chukchee tale, on hearing who the visitors are | exclamation in the Chukchi tale: "«Ӄа-ӄа-ӄа́! Завтра будемъ совершать служеніе" |
-| Ђо-ђо-ђо | ckt | proposed |  |  | a cry in an old man's shamanizing against visitors who have come for wives, in a Chukchee tale | old man's shaman song in the Chukchi tale: "Ђо-ђо-ђо! Ту́ðік, ту́ðік!" |
-| Ту́ðік | ckt | proposed |  |  | a cry in an old man's shamanizing against visitors who have come for wives, in a Chukchee tale | the same song: "Ту́ðік, ту́ðік! Ђээ́э! Ту́ðік!" |
+| Ӄа-ӄа́ | ckt | proposed | Ӄаӄа́ |  | an exclamation in tale dialogue, on greeting a visitor or finding someone in a plight | exclamation in Chukchi tales: "Говорятъ: «Ӄа-ӄа́! Гость? Пришелъ ты?»" |
+| Ӄа-ӄа-ӄа́ | ckt | proposed | Ӄаӄа́ |  | an exclamation in a Chukchee tale, on hearing who the visitors are | exclamation in the Chukchi tale: "«Ӄа-ӄа-ӄа́! Завтра будемъ совершать служеніе" |
+| Ђо-ђо-ђо | ckt | proposed |  |  | vocable: of an old man's shaman chant against men come for wives | old man's shaman song in the Chukchi tale: "Ђо-ђо-ђо! Ту́ðік, ту́ðік!" |
+| Ту́ðік | ckt | proposed |  |  | vocable: of an old man's shaman chant against men come for wives | the same song: "Ту́ðік, ту́ðік! Ђээ́э! Ту́ðік!" |
 | ту́ðік | ckt | proposed | Ту́ðік |  |  | the same song: "ту́ðік! Ђээ́э! Ту́ðік! Кіто́ў," |
-| Ђээ́э | ckt | proposed |  |  | a cry in an old man's shamanizing against visitors who have come for wives, in a Chukchee tale | the same song: "Ђээ́э! Ту́ðік! Кіто́ў, кіто́ў," |
+| Ђээ́э | ckt | proposed |  |  | vocable: of an old man's shaman chant against men come for wives | the same song: "Ђээ́э! Ту́ðік! Кіто́ў, кіто́ў," |
 | Кіто́ў | ckt | proposed | кіто́ў |  |  | the same song: "Ту́ðік! Кіто́ў, кіто́ў, кіто́ў!" |
-| кіто́ў | ckt | proposed |  |  | a cry in an old man's shamanizing against visitors who have come for wives, in a Chukchee tale | the same song: "кіто́ў, кіто́ў! Ђэээ́! Жено- / отниматели это!" |
-| Ђэээ́ | ckt | proposed |  |  | a cry in an old man's shamanizing against visitors who have come for wives, in a Chukchee tale | the same song: "Ђэээ́! Жено- / отниматели это!" |
+| кіто́ў | ckt | proposed |  |  | vocable: of an old man's shaman chant against men come for wives | the same song: "кіто́ў, кіто́ў! Ђэээ́! Жено- / отниматели это!" |
+| Ђэээ́ | ckt | proposed |  |  | vocable: of an old man's shaman chant against men come for wives | the same song: "Ђэээ́! Жено- / отниматели это!" |
 | мэј | ckt | proposed | мэ́ј |  |  | exclamation in the Chukchi tale: "«Како / мэј!» кричитъ Айванъ силачъ" |
 | Эўн-ну́тэт | ckt | proposed |  | два материка | "two continents"; where they meet, in a Chukchee tale | footnote phrase to the Chukchi tale: "1) Эўн-ну́тэт"; "Двое старшихъ братьевъ пошли туда, / гдѣ два материка¹) сходятся" |
 | ӈа́нко | ckt | proposed |  |  | part of the phrase footnoted at “just wandered in here”, said by traders of their arrival | footnote phrase to the Chukchi tale: "2) Атта́w ӈа́нко мыђэ́нмык"; "такъ-себѣ сюда / забрели²)" |
 | мыђэ́нмык | ckt | proposed |  |  | part of the phrase footnoted at “just wandered in here”, said by traders of their arrival | same footnote phrase: "Атта́w ӈа́нко мыђэ́нмык"; "такъ-себѣ сюда / забрели²)" |
-| У́lвыlу | ckt | proposed |  |  | part of the phrase footnoted at “I will stand motionless”, said by a wrestler | footnote phrase to the Chukchi tale: "1) У́lвыlу мынэ́lјӓ̂ӄ"; "Я стану недвиженъ¹)!" |
+| У́lвыlу | ckt | proposed | у́lвыlу |  | part of the phrase footnoted at “I will stand motionless”, said by a wrestler | footnote phrase to the Chukchi tale: "1) У́lвыlу мынэ́lјӓ̂ӄ"; "Я стану недвиженъ¹)!" |
 | мынэ́lјӓ̂ӄ | ckt | proposed |  |  | part of the phrase footnoted at “I will stand motionless”, said by a wrestler | same footnote phrase: "У́lвыlу мынэ́lјӓ̂ӄ"; "Я стану недвиженъ¹)!" |
 | Ане́ӄај | ckt | proposed |  |  | a Chukchee woman on the Rossomashya River from whom a tale was taken down in 1897 | the teller's name: "Записано отъ чукчанки Ане́ӄај" |
 | Та́н̀ӈен-lѵ́мӈыl | ckt | proposed |  | Русская сказка |  | title of a Chukchi text: "Та́н̀ӈен-lѵ́мӈыl. Русская сказка" |
@@ -2998,9 +2996,9 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Тамен̀ӈа́-lа̀ўl | ckt | proposed |  | мастеръ | "master craftsman"; said of the eldest of five brothers in a tale, who makes arrows | footnote to the Chukchi tale's «мастеръ»: "4) Тамен̀ӈа́-lа̀ўl"; "Самый / старшій мастеръ⁴)" |
 | Ӈа́wан̀-ва́lє | ckt | proposed |  | кроильный ножъ |  | "Ӈа́wан̀-ва́lє — кроильный ножъ, по формѣ похожій" |
 | А̂тты́с̧ӄӓн | ckt | proposed |  | оторочка по подолу |  | "А̂тты́с̧ӄӓн — оторочка по подолу" |
-| Эђэ́ј-ђэ́ј | ckt | proposed |  |  | a wife's cry in a tale as she weeps, longing for her husband | exclamation in the Chukchi tale: "Плачетъ. «Эђэ́ј-ђэ́ј! Кабы пришелъ человѣкъ" |
+| Эђэ́ј-ђэ́ј | ckt | proposed |  |  | interjection: weeping with longing | exclamation in the Chukchi tale: "Плачетъ. «Эђэ́ј-ђэ́ј! Кабы пришелъ человѣкъ" |
 | Ныпчэ́јӈэӄін | ckt | proposed |  | тоскливые звуки | "melancholy sounds"; those a wife in a tale makes in her throat, longing for her husband | footnote word to the Chukchi tale: "2) Ныпчэ́јӈэӄін"; "горломъ дѣлаетъ / тоскливые звуки¹)" |
-| Кӓкӓ̀-һу́нӓ | ckt | proposed |  | Выраженіе радостнаго изумленія | "an expression of joyful amazement" | wife's exclamation in the Chukchi tale: "Говоритъ: «Кӓкӓ̀-һу́нӓ¹)! Пришелъ нижній человѣкъ" |
+| Кӓкӓ̀-һу́нӓ | ckt | proposed |  | Выраженіе радостнаго изумленія | interjection: "an expression of joyful amazement" | wife's exclamation in the Chukchi tale: "Говоритъ: «Кӓкӓ̀-һу́нӓ¹)! Пришелъ нижній человѣкъ" |
 | Ӈа́рђынен-wе́т̀һаw | ckt | proposed |  | Слово Ӈа́рђынен’а |  | title of a Chukchi text: "Ӈа́рђынен-wе́т̀һаw. Слово Ӈа́рђынен’а" |
 | Ма́ђны | ckt | proposed |  | о́ставка, собраніе оставленныхъ на полѣ вещей, сложенныхъ въ груду | "ostavka", a collection of things left behind in the open, piled in a heap | footnote word in Chukchi tales: "Ма́ђны — о́ставка, собраніе оставленныхъ на полѣ вещей" |
 | На́рђынен-ӓ̂́ттwэт | ckt | proposed |  | Судно На́рђынен’а |  | title of a Chukchi text: "На́рђынен-ӓ̂́ттwэт. Судно На́рђынен’а" |
@@ -3019,7 +3017,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Ора́wеðа | ckt | proposed |  |  | the first word of Ора́wеðа пера́ркын, the Chukchee behind "like a real human being"; the footnote says the Chukchee call themselves simply "people" | "чукчи / называютъ себя просто людьми" |
 | пера́ркын | ckt | proposed |  |  | the second word of Ора́wеðа пера́ркын, the Chukchee behind "like a real human being" | "Въ противоположеніи съ другими племенами, чукчи / называютъ себя просто людьми" |
 | Э́урђын | ckt | proposed |  |  | a man's name: in a tale, a young onlooker who shoots Јӓку́ннін in the eye | "молодой парень, выстрѣлилъ изъ лука стрѣлой изъ китоваго уса" |
-| Э́тэl | ckt xcv | proposed |  | Чуванцы | "the Chuvantzy" | "заговорили люди Э́тэl¹), / убиваемые съ обѣихъ сторонъ (коряками и чукчами)"; as The Chukchee rules eˊtel, the Chuvantzy's self-name; the Materials' own lowercase э́тэl is ckt xcv |
+| Э́тэl | ckt xcv | proposed | э́тэl | Чуванцы | "the Chuvantzy" | "заговорили люди Э́тэl¹), / убиваемые съ обѣихъ сторонъ (коряками и чукчами)"; as The Chukchee rules eˊtel, the Chuvantzy's self-name; the Materials' own lowercase э́тэl is ckt xcv |
 | Јӓӄа̄́к | ckt | proposed |  |  | a man's name: a Chukchee from whom a tale was recorded at Akonaiko in 1897 | "Записано отъ чукчи Јӓӄа̄́к на урочищѣ" |
 | Пэ́эк | ckt | proposed |  |  | a cape in a tale of the war with the Russians | "за / мысомъ Пэ́эк поставили подъ утесомъ"; place in the Chukchi tale |
 | Нэ́тэна | ckt | proposed | Нэ́тэн |  | the Russian genitive of Нэ́тэн, a land in a tale whose inhabitants hold a boat race | "устроили гонку судовъ жители Нэ́тэна"; place name, Russian ’а ending |
@@ -3034,21 +3032,21 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | что̀ | ru | proposed |  |  |  | Russian, the pronoun set with a grave for its stress: "Думаетъ, что̀ буду дѣлать." (1-422) |
 | рі́lӄӓріl | ckt | proposed |  | моняло (мѣстн. русск. нар.), содержимое оленьяго желудка | "monyalo" (local Russian), the contents of a reindeer's stomach | "моняло (мѣстн. русск. нар.), содержимое оленьяго желудка"; the native word is the one glossed by the local Russian |
 | А́јваłан | ckt | proposed |  | Живущихъ къ востоку | "those living to the east" | "содержимое оленьяго желудка. / 2) А́јваłан."; footnote to the Chukchi tale |
-| ӄаре́м | ckt | proposed |  |  | the answer a man barring an ice-hole in a tale gives when told to get away | "Подошелъ къ проруби: «Ступай прочь!» — «Ӄаре́м, ӄаре́м!»"; cry in the Chukchi tale |
+| ӄаре́м | ckt | proposed | Ӄаре́м |  | the answer a man barring an ice-hole in a tale gives when told to get away | "Подошелъ къ проруби: «Ступай прочь!» — «Ӄаре́м, ӄаре́м!»"; cry in the Chukchi tale |
 | Чі́чһы-ва́lын | ckt | proposed |  |  | the first part of Чі́чһы-ва́lын пче́каlђын, which the footnote renders literally as "a little bird that is under the armpits", a helper who follows shoulder to shoulder | "въ буквальномъ переводѣ «птичкой, находящейся / подъ мышками»" |
 | Пlа́ккыӈо | ckt | proposed |  |  | a man's name: a Chukchee from whom a tale was recorded at the Anyui fortress in 1897 | "Записано отъ чукчи Пlа́ккыӈо въ Анюйской крѣпости" |
 | Пэт-э̂́l | ckt | proposed |  | «старый снѣгъ» … «заростель» | "old snow", called "zarostel" by the Russians on the Kolyma: hardened snow that lies all summer in hollows and ravines | "буквально «старый снѣгъ», у русскихъ на Колымѣ «заростель»"; the native term, against the Russian one |
 | ёкнуло | ru | proposed |  |  |  | "Сердце ёкнуло у сестры"; a Russian verb in the translation |
 | Чѵмӈа̀-пера́lын | ckt | proposed |  |  | with јара́ӈы "tent", a tent that stands out in size among the others, like an old bull in a herd | "шатеръ, который тамъ-же выдается вели- / чиной среди другихъ шатровъ" |
-| Јо-о́к | ckt | proposed |  |  | a call in a tale, like a loon's, by which brothers summon their sister at dawn | "Позвали: «Јо-о́к, јо-о́к!» Какъ гагара"; call in the Chukchi tale |
-| јо-о́к | ckt | proposed |  |  | a call in a tale, like a loon's, by which brothers summon their sister at dawn | "«Јо-о́к, јо-о́к!» Какъ гагара"; call in the Chukchi tale |
+| Јо-о́к | ckt | proposed |  |  | onomatopoeia: a call like a loon's, by which brothers summon their sister | "Позвали: «Јо-о́к, јо-о́к!» Какъ гагара"; call in the Chukchi tale |
+| јо-о́к | ckt | proposed | Јо-о́к |  | a call in a tale, like a loon's, by which brothers summon their sister at dawn | "«Јо-о́к, јо-о́к!» Какъ гагара"; call in the Chukchi tale |
 | Ча́wчу | ckt kpy | proposed |  |  | what a tale calls the man who draws his bow and shoots a Russian through a hollow tree | "«А что?» кричитъ Ча́wчу, / «такъ ты будешь?»"; a name that is the word Čauˊču, "reindeer man", takes that word's ruling in The Chukchee: "the Reindeer Koryak call themselves in a similar way Čauˊču" |
 | Эрмэ́чын | ckt | proposed |  |  | the one who in a tale answers a woman's wish that her husband might try a great bow; э́рмэчын is elsewhere the original of «вождя», "chief" | "говоритъ Эрмэ́чын, «развѣ онъ натянетъ, негодяй, не пустословь!»" |
-| чі́кіl | ckt | proposed |  | оленью палицу | "a reindeer club"; an arrow in a tale is as big as one | "величиною стрѣла съ оленью палицу (чі́кіl)" |
+| чі́кіl | ckt | proposed | Чі́кіl | оленью палицу | "a reindeer club"; an arrow in a tale is as big as one | "величиною стрѣла съ оленью палицу (чі́кіl)" |
 | рымајӈа́wђо | ckt | proposed |  | воспитанникъ | "foster-son" | "Та́lо, таньгинскій воспитанникъ."; word of the tale's Chukchi title line |
 | Ча́wчуwат | ckt ypk | proposed |  | Оленные чукчи | "the Reindeer Chukchee" | "Убѣгали Ча́wчуwат¹), преслѣдуемыя таньгами"; footnote "Оленные чукчи"; as The Chukchee rules Čawčuwaˊt, the "Reindeer tribe" the Asiatic Eskimo also call themselves |
 | ма́ку | ru | proposed |  | мѣховой клапанъ, который привязываютъ снизу маленькимъ ребятишкамъ | "a fur flap tied on below to small children"; the accusative of the local Russian мака | "на мѣстномъ русскомъ нарѣчіи мака"; accusative of the local Russian word |
-| Мэ́й | ckt | proposed |  |  | a word of address that opens speech in the tales, answered in the fables by Вуй | "Пошелъ, смотритъ. «Мэ́й, мальчикъ!"; address in Chukchi tales, the fables told "отъ чукчанки" |
+| Мэ́й | ckt | proposed |  |  | interjection: a call to someone, opening speech | "Пошелъ, смотритъ. «Мэ́й, мальчикъ!"; address in Chukchi tales, the fables told "отъ чукчанки" |
 | Ма́кє | ckt | proposed |  | мѣховой клапанъ, который привязываютъ снизу маленькимъ ребятишкамъ | "a fur flap tied on below to small children"; called мака in the local Russian | "на мѣстномъ русскомъ нарѣчіи мака — мѣховой клапанъ"; the headword is the native word, мака the Russian |
 | А̂каlе́ӈђырђын | ckt | proposed |  | источникъ страха | "a source of fear", literally; the Chukchee behind «Это страхъ», "This is a terror!" | "собств. источникъ страха" |
 | Wу́lђы-ӄаанма́тірђын | ckt | proposed |  | главный осенній праздникъ | "the chief autumn festival" | "главный осенній праздникъ" |
@@ -3065,7 +3063,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Аттымlу̂ | ckt | proposed | А̂́ттымlу̂ |  |  | "Аттымlу̂ или А̂́мlу — Костяное лицо"; name the hero of the Chukchi tale bears |
 | А̂́мlу | ckt | proposed | А̂́ттымlу̂ |  |  | "или А̂́мlу — Костяное лицо" |
 | Тэмээрэ́чэӄӓј | ckt | proposed |  |  | a man's name: the orphan boy, later a strong man, who is the hero of tale 137 | "Сирота ребенокъ, отца убили таньги, жилъ съ людьми" |
-| А́ны | ckt | proposed |  | Слово обращенія | "a word of address"; the orphan boy's exclamation to the last of the drivers who refuse him a ride | "«пусть у заднихъ!» — «А́ны¹)! Вѣдь нѣтъ больше никого!»"; footnote "Слово обращенія" |
+| А́ны | ckt | proposed |  | Слово обращенія | interjection: calling to someone, "a word of address" | "«пусть у заднихъ!» — «А́ны¹)! Вѣдь нѣтъ больше никого!»"; footnote "Слово обращенія" |
 | ніўӄӓэт | ckt | proposed |  |  | a word of the Chukchee sentence footnoted at “вотъ кого отправили [на тотъ свѣтъ]” (“look whom he has sent [to the other world]”), said by the tangi over their dead champion | "2) Ка́ко! ніўӄӓэт" |
 | wотӄана́јӈын | ckt | proposed |  |  | a word of the Chukchee sentence footnoted at “вотъ кого отправили [на тотъ свѣтъ]” (“look whom he has sent [to the other world]”), said by the tangi over their dead champion | "wотӄана́јӈын ѵм нэнэwкэ́wкӓ̂н" |
 | нэнэwкэ́wкӓ̂н | ckt | proposed |  |  | the last word of the Chukchee sentence footnoted at “вотъ кого отправили [на тотъ свѣтъ]” (“look whom he has sent [to the other world]”), said by the tangi over their dead champion | "ѵм нэнэwкэ́wкӓ̂н." |
@@ -3109,9 +3107,9 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | А́ӈӄаl-аа́чек | ckt | proposed |  | приморскій парень | "the coast lad", one of the two young men of tale 141 | "приморскій парень²) убиваетъ тюленей" |
 | Туwђо́т | ckt | proposed |  | обѣтные олени | "vowed reindeer": reindeer promised for slaughter, here by an old man since dead | "олени, обѣщанные для убоя старикомъ покойникомъ" |
 | Уккэ́ӈчі | ckt | proposed |  | балахонъ | "a loose smock", an overgarment | "верхней запасной одежды нѣтъ, только одинъ балахонъ⁴)" |
-| Ђэ́wы | ckt | proposed |  |  | a word of the song a wolf sings in a Chukchee tale as it goes off to find a lost herd | "Волкъ поетъ при уходѣ: «Ђэ́wы утӓ́!" |
-| утӓ́ | ckt | proposed |  |  | a word of the song a wolf sings in a Chukchee tale as it goes off to find a lost herd | "«Ђэ́wы утӓ́! Ђэ́wы утуу!" |
-| кооо́ј | ckt | proposed |  |  | a word of the song a wolf sings in a Chukchee tale as it goes off to find a lost herd | "Волкъ поетъ при уходѣ" |
+| Ђэ́wы | ckt | proposed |  |  | vocable: of the wolf's song as it goes to find a lost herd | "Волкъ поетъ при уходѣ: «Ђэ́wы утӓ́!" |
+| утӓ́ | ckt | proposed |  |  | vocable: of the wolf's song as it goes to find a lost herd | "«Ђэ́wы утӓ́! Ђэ́wы утуу!" |
+| кооо́ј | ckt | proposed |  |  | vocable: of the wolf's song as it goes to find a lost herd | "Волкъ поетъ при уходѣ" |
 | Ӈы̆ро́н | ckt | proposed |  |  | a man's name: a Chukchee teller of tales recorded at Akonaika, by origin a coast man, who became a shaman | "Записано отъ чукчи Ӈы̆ро́н’а въ 1896 г." |
 | а́нӄаlын | ckt | proposed |  | приморскій | "maritime", a man of the sea coast | "по происхожденію а́нӄаlын / т. е. приморскій" |
 | нарһынеwа́јпу | ckt | proposed |  | изъ внѣшняго міра | "from the outer world"; the source of the revelations that made a Chukchi man a shaman | "рядъ откровеній изъ внѣшняго міра / (нарһынеwа́јпу)"; Chukchi teller, unmarked |
@@ -3123,12 +3121,12 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Та́н̀ӈын | ckt | proposed |  |  | first word of the phrase Та́н̀ӈын ре́т ја́анен, footnoting "the Tangit road": the road from the Anyui fort to the Anadyr used by Russians and Chuvans | "Та́н̀ӈын ре́т ја́анен т. е. дорогу ведущую"; native phrase of a Chukchi text |
 | ре́т | ckt | proposed |  |  | middle word of the phrase Та́н̀ӈын ре́т ја́анен, footnoting "the Tangit road" from the Anyui fort to the Anadyr | "ре́т ја́анен т. е. дорогу ведущую изъ Анюйской крѣпости" |
 | ја́анен | ckt | proposed |  |  | last word of the phrase Та́н̀ӈын ре́т ја́анен, footnoting "the Tangit road" from the Anyui fort to the Anadyr | "ја́анен т. е. дорогу ведущую изъ Анюйской крѣпости" |
-| Кавра́lыт | ckt | proposed |  | бродячими торговцами | "wandering traders" (instrumental, as the sentence has it) | "4) Кавра́lыт."; footnote giving the native word of a Chukchi text |
+| Кавра́lыт | ckt | proposed | кавра́lыт | бродячими торговцами | "wandering traders" (instrumental, as the sentence has it) | "4) Кавра́lыт."; footnote giving the native word of a Chukchi text |
 | Ранкаlө́рђын | ckt | proposed |  |  | a name in a shaman woman's vision: a lame one who promised to mend her body so that her children would not die, and spoiled everything | "Сказалъ хромой / Ранкаlө́рђын"; name in a Chukchi vision |
 | Ӄачыкы́чһеча | ckt | proposed |  | мужеподобная шаманка | "a manlike woman shaman"; one who by the spirits' order takes on a man's guise | "Ӄачыкы́чһеча — мужеподобная шаманка"; unmarked, Chukchi text |
 | јырка̂́-lа́ўl-ва́ырђын | ckt | proposed |  | женоподобному шаманству мужчинъ | "the womanlike shamanism of men" (dative); the counterpart of the woman shaman who takes a man's guise | "женоподобному шаманству мужчинъ (јырка̂́-lа́ўl-ва́ырђын)" |
-| Нымту́мђын | ckt | proposed |  | стойбищѣ | "camp" (locative, "at the camp"), where the woman of the vision worked for poor neighbours | "2) Нымту́мђын."; footnote giving the native word of a Chukchi text |
-| Рі́lӄӓріl | ckt | proposed |  | «моняло» … полупереваренное содержимое оленьяго желудка | "monyalo" (the local Russian word) … the half-digested contents of a reindeer's stomach, which the woman of the vision ate | "Рі́lӄӓріl, на мѣстномъ русскомъ нарѣчіи «моняло»"; native term set against the Russian one |
+| Нымту́мђын | ckt | proposed | нымту́мђын | стойбищѣ | "camp" (locative, "at the camp"), where the woman of the vision worked for poor neighbours | "2) Нымту́мђын."; footnote giving the native word of a Chukchi text |
+| Рі́lӄӓріl | ckt | proposed | рі́lӄӓріl | «моняло» … полупереваренное содержимое оленьяго желудка | "monyalo" (the local Russian word) … the half-digested contents of a reindeer's stomach, which the woman of the vision ate | "Рі́lӄӓріl, на мѣстномъ русскомъ нарѣчіи «моняло»"; native term set against the Russian one |
 | Тэ́lпыӈэ | ckt | proposed |  |  | a woman's name: a Chukchi shaman of about fifty, well known near the Pogynden River, whose vision is told | "Тэ́lпыӈэ, чукчанка лѣтъ пятидесяти" |
 | Віlіwку́јђун | ckt | proposed |  | Торговой крѣпости | "the Trading Fort" (genitive), where the woman of the vision meant to go to the Russians | "1) Віlіwку́јђун."; footnote giving the native word of a Chukchi text |
 | Ја́ра-wу́кун | ckt | proposed |  | Каменный Шатеръ … Сопка на верховьяхъ Большой рѣки | "Stone Tent" … a hill on the upper reaches of the Great River | "Ја́ра-wу́кун — Сопка на верховьяхъ Большой рѣки"; unmarked, Chukchi text |
@@ -3143,7 +3141,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Этты́ђын | ckt | proposed |  |  | a man's name: a Chukchi teller of tales on the Omolon River | "Разсказано чукчей Этты́ђын’омъ на р. Омолонѣ." |
 | Јэ́тјі | ckt | proposed |  |  | a woman's name: a Chukchi teller of tales on the Omolon River | "Разсказано чукчанкой Јэ́тјі на р. Омолонѣ." |
 | тађа́м | ckt | proposed | Тађа́м |  |  | "Только «тађа́м¹)!» никто не говоритъ."; unmarked, Chukchi tale |
-| Тађа́м | ckt | proposed |  | ну! | "well!, come on!"; said when inviting to table, at the start of a race, at parting, etc. | "Тађа́м — ну! говорится при приглашеніи къ столу" |
+| Тађа́м | ckt | proposed |  | ну! | interjection: urging on, "well!, come on!"; said when inviting to table, at the start of a race, at parting and so on | "Тађа́м — ну! говорится при приглашеніи къ столу" |
 | Киріа́нво | ckt | proposed |  |  | a man's name: the hero of a Chukchi tale, who turns into a wild goose to bring a carried-off girl home | "Киріа́нво и Ярына́утъ. / Жилъ старикъ со старухой"; name in a Chukchi tale |
 | Ярына́утъ | ckt | proposed |  |  | a woman's name: a herder's only daughter in a Chukchi tale, carried over the sea by a Kele | "Ярына́утъ одна съ / утра до вечера"; name in a Chukchi tale |
 | Ӄарэ́м | ckt | proposed | Ӄаре́м |  |  | "Я тебѣ пестрый табунъ дамъ!» — «Ӄарэ́м!»"; the raven's answer in a Chukchi tale |

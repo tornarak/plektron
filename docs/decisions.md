@@ -1713,7 +1713,7 @@ pages") is what this adopts.
 used to answer every question a page raised, on a copy of the generated page.
 Each question turned out to have a key outside the page:
 - a form's language, the form (`rulings/languages/`);
-- a line-end hyphen, the word (`rulings/hyphens.md`);
+- a line-end hyphen, or a break with no hyphen printed, the word (`rulings/hyphens.md`);
 - a markerless note, its first line's `@ID` (`rulings/notes.md`);
 - the seam's ink witness, a measurement (`data/opens.json`);
 - an unnumbered figure, its zones (`edition/figure_numbers.json`);

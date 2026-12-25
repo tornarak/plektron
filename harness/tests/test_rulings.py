@@ -43,6 +43,16 @@ def test_a_malformed_hyphen_row_raises_rather_than_drops(tmp_path, row):
         rulings.hyphens(tmp_path)
 
 
+def test_a_join_row_is_its_own_set_and_no_line_end_hyphen(tmp_path):
+    """`join` rules a break with no hyphen printed, so its word need not carry
+    one, and it is not among the `close`/`keep` answers about a line-end hyphen."""
+    _write(tmp_path, rulings.HYPHENS,
+           ["| Ђоон-каlе́ | join | 1-370 |", "| sometimes | join | |",
+            "| sea-coast | close | |"], HYPH)
+    assert rulings.hyphen_joins(tmp_path) == {"ђоон-каlе́", "sometimes"}
+    assert rulings.hyphens(tmp_path) == {"sea-coast": True}
+
+
 def test_a_token_ruled_twice_raises_whatever_its_case(tmp_path):
     _write(tmp_path, rulings.HYPHENS,
            ["| Shooting-stars | keep | |", "| shooting-stars | close | |"], HYPH)

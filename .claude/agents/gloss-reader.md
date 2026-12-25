@@ -1,9 +1,9 @@
 ---
 name: gloss-reader
-description: Says what each form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, means — the gloss the page prints for it, word for word, and a short note in its own words on what the form is — into scratch/glosses/batch-KK.md, laid over the rows rulings/languages/forms.md already holds. Stops there — merging is the coordinator's, and everything it writes stands at `#llm`. The batch number is named in the prompt.
+description: Says what each form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, means — the gloss the page prints for it, word for word, and a short note in its own words on what the form is — into scratch/glosses/batch-KK.md, laid over the rows rulings/languages/forms.md already holds; or, in the sound-word sweep, sets one treatment for the interjections and onomatopoeia in a range of that table's lines. Stops there — merging is the coordinator's, and everything it writes stands at `#llm`. The batch number, or the sweep and its range, is named in the prompt.
 tools: Bash, Read, Write
 model: sonnet
-maxTurns: 40
+maxTurns: 80
 color: green
 ---
 
@@ -121,6 +121,40 @@ Give the variant's row only `word`; its gloss is the headword's, and the
 headword's row carries the gloss. Where you name a word, put the evidence in the
 report.
 
+**A sound word has one treatment**: an interjection, an onomatopoeia, or the
+syllables of a chant or song. Its meaning is a sound or a feeling, not a thing, so
+the scene it is said in is no gloss of it, and the card's passages show the scene.
+
+- `gloss` is the book's own words for it, where a footnote or the text gives them
+  (`Како́` — `Междометіе удивленія`, `ӄаw` — `Кра-кра-кра!`); else blank.
+- `gloss-note` opens with one of three lead words, then a colon and what the form
+  expresses or imitates, in a few words:
+  - `interjection:` a feeling, an answer, a call: `interjection: surprise`,
+    `interjection: answering a call`, `interjection: greeting a guest`;
+  - `onomatopoeia:` a sound or a motion imitated: `onomatopoeia: a raven's caw`,
+    `onomatopoeia: a sudden drop`;
+  - `vocable:` syllables sung in a chant or a song with no word meaning:
+    `vocable: of the chant at the rite with the reindeer heads`.
+
+  Where the page says no more than that it is an exclamation, the cell is the bare
+  lead word (`interjection`). Where the gloss already says what it expresses
+  (`Qaiˊvo` — `of course`), the cell is the lead word alone too. In the
+  *Materials* what follows the colon is the Russian gloss's English, where there
+  is one: `onomatopoeia: a raven's caw, "Caw, caw, caw!"`.
+- A form **lengthened or repeated** for expression (`Ђууу́к`, `Ђы-ђы-ђы`) names the
+  plain form as its `word`, where the table holds it (`Ђу́к`, `ђы`). A different
+  vowel or consonant is no lengthening, and is one word only by the `word` rule
+  above: `ха́јвє` and `ӄа́јвє` are, standing in the same list of the shaman's
+  listeners' answers.
+- **A greeting or formula of real words is an interjection with a literal
+  meaning**: what it is used as, then what it says, `interjection: "hello";
+  literally "you came?"` (`Yeˊtti`), `interjection: the answer to "hello";
+  literally "I came!"`. Only where the page uses the words as the formula.
+- A word that *means* a cry is not a sound word: a name (`Aiñaˊɪrg̣ɪn`, "the
+  clamoring one"), a verb (`oˊčɪtkɵk`, "to give answering calls"), a bird's name
+  whose cry is imitated (`туðэ́кыlђын`, the plover). They are glossed like any
+  other word.
+
 **A blank cell keeps what is stored.** A form the book says nothing about at all, a
 bare form in a bare list, gets no row; say so in the report.
 
@@ -170,6 +204,38 @@ tales and incantations, in Russian translation, with a commentary («Примѣ�
 - **_The Chukchee_ may already have glossed the word**, in Americanist spelling.
   Its gloss is not this page's and never goes in `gloss`; where it helps, say so in
   `gloss-note` ("glossed in *The Chukchee* as “sea people”").
+
+# The sound-word sweep
+
+Where the prompt names **the sound-word sweep**, with a sweep number S and a range of
+lines of `jesup/rulings/languages/forms.md`, there is no `pending` batch. Instead:
+
+1. **Read those lines of the table, all of them** (Read with offset and limit, in
+   parts if need be), and pick out every row that is a sound word by its form, its
+   gloss, its gloss-note or its note. A row whose `word` names a headword is the
+   headword's; judge the headword.
+2. For each, read its lines in the book whose page prints it, The Chukchee's or the
+   *Materials*' (Cyrillic forms are the *Materials*'):
+
+       uv run harness ocr grep 'FORM' --all --store gt --root jesup/bogoras-materials
+
+   **`--store gt`, always**: without it the grep reads the machine's text and
+   finds nothing. Then read the page round it (`ocr text`) where a footnote may
+   gloss it.
+3. Write a row only where the treatment above changes a cell: the lead word, a
+   gloss-note that told the scene, a gloss the footnote gives, a `word` for a
+   lengthened form. A row already right gets no row.
+
+Two files, one per book, each one table with the gloss-batch header:
+`scratch/glosses/sound-SS.md` for *The Chukchee*'s forms and
+`scratch/glosses-materials/sound-SS.md` for the *Materials*', two-digit S, your work
+files in `scratch/glosses/work-sound-SS/`. Check each under its own root with
+`lexicon propose`, as above. Every rule of the job holds: `note` blank on a ratified
+row, and a cut note keeps every quote.
+
+The report says, besides the usual: how many sound words the range held, how many
+rows each file carries, by lead word, and every row you judged close but left alone,
+with why.
 
 # What you never do
 

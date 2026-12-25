@@ -306,8 +306,8 @@ def _ocr_lines(ocr_path: Path, root: Path = Path("."),
             if r["zone"] not in APPARATUS_ZONES]
 
 
-def _turn_halves(ref: str, root: Path, recs: list[dict], lead: bool
-                 ) -> dict[int, set[str]]:
+def _turn_halves(ref: str, root: Path, recs: list[dict], lead: bool,
+                 joins: frozenset[str] = frozenset()) -> dict[int, set[str]]:
     """`{line index: tokens}` — the page's own tokens a page turn cuts in half.
 
     `tier1_terms`' survival test stops at the page's edge, so a word the
@@ -347,7 +347,7 @@ def _turn_halves(ref: str, root: Path, recs: list[dict], lead: bool
         # is a page's own, and `joined_words` refuses a join between two.
         borrowed = nfd(theirs[tb[-1] if step < 0 else tb[0]]) | {"zone": recs[at]["zone"]}
         pair = [borrowed, nfd(recs[at])] if step < 0 else [nfd(recs[at]), borrowed]
-        joined, _ = joined_words(pair, lead=lead)
+        joined, _ = joined_words(pair, lead=lead, joins=joins)
         kept = {m.group().strip(EDGE_PUNCT)
                 for m in TOKEN.finditer(joined[1] if step < 0 else joined[0])}
         printed = {m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(nfd(recs[at])["text"])}
@@ -450,12 +450,14 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # `close`. A token holding an unruled break cut is still never offered.
     from .detectors import _fold, joined_words
     from .layout import hyphen_leads
+    from .rulings import hyphen_joins
     from .rulings import hyphens as ruled_hyphens
     lead = hyphen_leads(root)
     ruled = ruled_hyphens(root)
+    joins = hyphen_joins(root)
     joined, breaks = joined_words(
         [r | {"text": unicodedata.normalize("NFD", r.get("text") or "")} for r in recs],
-        lead=lead)
+        lead=lead, joins=joins)
     survives = [{m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(t)}
                 for t in joined]
     led = [[] for _ in recs]
@@ -467,7 +469,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
                 continue
             held = [c - m.start() for c in cs if m.start() <= c < m.end()]
             if not held:
-                if lead:
+                if lead or joins:
                     led[i].append(m.group())
                 continue
             close = ruled.get(_fold(m.group()))
@@ -479,7 +481,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             led[i].append(tok)
     # **Nor is a half the page turn cut** (`_turn_halves`): the same survival
     # test, with the neighbour's edge line beside the page's own.
-    for i, halves in _turn_halves(ref, root, recs, lead).items():
+    for i, halves in _turn_halves(ref, root, recs, lead, joins).items():
         survives[i] -= halves
     out = []
     rules = keying.rules(root)

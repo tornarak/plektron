@@ -2786,6 +2786,14 @@ the editor reading no Russian. A form is **glossed** when either is filled.
 `note` keeps the quotes that decided the language and any context no definition
 needs. The columns are optional, the header saying whether a table has them.
 
+**A sound word's gloss-note opens with its kind**: `interjection:`,
+`onomatopoeia:` or `vocable:`, then what it expresses or imitates, never the scene
+it is said in, which the card's passages already show. The kind is a lead word in
+the cell, not a column of its own: nothing reads it yet, and a column is earned by
+a reader of it. A form lengthened for expression (`Ђууу́к`) is a spelling of the
+plain one (`Ђу́к`). A greeting of real words is an interjection with its literal
+sense after it: `interjection: "hello"; literally "you came?"`.
+
 **A spelling that is another spelling of a word names it, in the same table.**
 `word` is blank on a headword and names the headword on a variant (`Kukuˊlpɪn`
 → `Kukuˊlpin`, the printer's `На́рђынен` → `Ӈа́рђынен`), one step and never a

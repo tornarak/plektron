@@ -75,6 +75,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -1601,7 +1602,15 @@ def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
     margins = margin_numbers(recs, root, ref)
     recs = [r | {"text": margins[r["index"]][1]} if r["index"] in margins else r
             for r in recs]
-    joined, cuts = joined_words(recs, lead=hyphen_leads(root))
+    joins = rulings.hyphen_joins(root)
+    joined, cuts = joined_words(recs, lead=hyphen_leads(root), joins=joins)
+    if consulted is not None and joins:
+        # A `join` ruling applied where the joined line holds its word more
+        # often than the printed line does: 1-370 sets it whole on that line too.
+        for r, t in zip(recs, joined, strict=True):
+            had = Counter(_fold(w) for w in (r.get("text") or "").split())
+            now = Counter(_fold(w) for w in t.split())
+            consulted.hyphens.update(k for k in joins if now[k] > had[k])
     idx = (shared.midline if shared is not None else midline_forms(root))
     words = _lexicon(root, shared.store if shared is not None else store)
     verdicts: list[dict] = []

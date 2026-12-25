@@ -418,7 +418,8 @@ _ENDS_LETTER = re.compile(r"[^\W\d_][̀-ͯ˙]*$")
 _LEADS_HYPHEN = re.compile(r"-[^\W\d_]")
 
 
-def join_broken_words(recs: list[dict], lead: bool = False) -> list[str]:
+def join_broken_words(recs: list[dict], lead: bool = False,
+                      joins: frozenset[str] = frozenset()) -> list[str]:
     """The texts of `joined_words`, which is where the reasoning lives.
 
     Six callers want exactly this and nothing else — the flag arms, the handle
@@ -426,14 +427,22 @@ def join_broken_words(recs: list[dict], lead: bool = False) -> list[str]:
     and not a defect: `lexicon_miss` resolves `Chuk-chee` by testing the
     concatenation as a *reading* of the token, which is only possible while the
     token still says where it was cut. The one caller that must produce prose,
-    `generate.page_blocks`, takes the cuts as well. `lead` is `joined_words`'.
+    `generate.page_blocks`, takes the cuts as well. `lead` and `joins` are
+    `joined_words`'.
     """
-    return joined_words(recs, lead=lead)[0]
+    return joined_words(recs, lead=lead, joins=joins)[0]
 
 
-def joined_words(recs: list[dict], lead: bool = False
+def joined_words(recs: list[dict], lead: bool = False,
+                 joins: frozenset[str] = frozenset()
                  ) -> tuple[list[str], list[list[int]]]:
     """Rejoin words the compositor broke across a line end. Same length in, out.
+
+    **`joins` is the editor's `join` rulings** (`rulings.hyphen_joins`): a word
+    broken with no hyphen at all, `ђоон` / `каlе́` (1-370), which the line cannot
+    tell from two words. Where a line's last token and the next line's first make
+    a ruled word, closed or across a hyphen, they are joined as the row spells
+    it, with no cut recorded: the hyphen is the word's, as under `lead`.
 
     **`lead` is the text's `hyphen_leads`** (`layout.hyphen_leads`): its printer
     sets a compound broken at its own hyphen with the hyphen opening the next
@@ -559,7 +568,7 @@ def joined_words(recs: list[dict], lead: bool = False
     for i in range(len(out) - 2, -1, -1):
         stem = out[i].rstrip()
         broken = bool(_BREAK_HYPHEN.search(stem))
-        if not broken and not (lead and _ENDS_LETTER.search(stem)):
+        if not broken and not ((lead or joins) and _ENDS_LETTER.search(stem)):
             continue
         nxt = next((k for k in range(i + 1, len(out)) if out[k].strip()), None)
         if nxt is None:
@@ -570,11 +579,19 @@ def joined_words(recs: list[dict], lead: bool = False
             continue
         parts = out[nxt].split(None, 1)
         if not broken:
+            glue = ""
+            if not (lead and _LEADS_HYPHEN.match(parts[0])):
+                # **A ruled join**: the row's spelling says whether the word
+                # takes a hyphen at the break, and nothing else may supply one.
+                last = stem.split()[-1]
+                glue = next((g for g in ("", "-")
+                             if _fold(last + g + parts[0]) in joins), None)
+                if glue is None:
+                    continue
             # **The compound's own hyphen, set at the head of the continuation**
             # (`lead`): `тен` / `-ко́јӈын` is `тен-ко́јӈын`. Joined with no cut
             # recorded, since the hyphen is the word's and no pass may close it.
-            if not _LEADS_HYPHEN.match(parts[0]):
-                continue
+            stem += glue
             head = len(stem)
             rest = len(out[nxt]) - (len(parts[1]) if len(parts) > 1 else 0)
             cuts[i] = cuts[i] + [c + head for c in cuts[nxt] if c < len(parts[0])]
@@ -1944,6 +1961,7 @@ def native_corpus_context(root: Path = Path("."),
     *native-ness* is the reader's claim, which the editor saw as the NATIVE badge.
     *The Chukchee* carries no such ruling, so its population is unchanged.
     """
+    from . import rulings
     from .lines import page_lines
     from .marks import stemmer
 
@@ -1964,7 +1982,8 @@ def native_corpus_context(root: Path = Path("."),
         # are not reordered and `index` is not renumbered, so a token still
         # cites the line it was printed on.
         texts = [unicodedata.normalize("NFD", t)
-                 for t in join_broken_words(recs, lead=hyphen_leads(root))]
+                 for t in join_broken_words(recs, lead=hyphen_leads(root),
+                                   joins=rulings.hyphen_joins(root))]
         page_listed = listed.get(ref, {})
         for rec, line in zip(recs, texts, strict=True):
             named = page_listed.get(rec["index"], ())

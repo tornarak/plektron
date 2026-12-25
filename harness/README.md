@@ -1110,7 +1110,7 @@ pattern is dead surface that never fires.
 
 **`rulings.py`** — the editor's rulings over the generator, one markdown table per
 kind in a text's `rulings/`: `hyphens.md` (a line-end hyphen the corpus cannot
-decide, ruled by word), `notes.md` (foot-text running over from the previous
+decide, ruled by word, and `join`, a word broken with no hyphen printed), `notes.md` (foot-text running over from the previous
 page, by its first line's `@ID`) and `blocks.md` (what a `MainZone-Other` band
 is, by its first and last line `@ID`, at a rank, with who proposed it and a
 `seen` hash of what it was ruled on) and `seams.md` (whether a paragraph runs

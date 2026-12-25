@@ -837,6 +837,23 @@ def test_a_hyphen_set_at_the_continuations_head_joins_where_the_text_says_so():
     assert joined_words([rec("Чело-"), rec("-вѣкъ")])[0][0] == "Чело--вѣкъ"
 
 
+def test_a_ruled_join_mends_a_break_no_hyphen_marks():
+    """`1-370` ends a line on `ђоон` and opens the next on `каlе́,`: the refrain
+    ђоон-каlе́ with its hyphen dropped. Only the editor's `join` row joins it, as
+    the row spells it, with no cut recorded; unruled, two words stay two."""
+    lines = [rec(nfd("«Ђоон-каlе́, ђоон")), rec(nfd("каlе́, чіў, чіў!»"))]
+    joins = frozenset({nfd("ђоон-каlе́")})
+    texts, cuts = joined_words(lines, joins=joins)
+    assert texts == [nfd("«Ђоон-каlе́, ђоон-каlе́,"), nfd("чіў, чіў!»")]
+    assert cuts == [[], []]
+    assert joined_words(lines)[0] == [nfd("«Ђоон-каlе́, ђоон"), nfd("каlе́, чіў, чіў!»")]
+    # A closed word is joined closed; a pair the row does not spell is left.
+    assert joined_words([rec("some"), rec("times over")],
+                        joins=frozenset({"sometimes"}))[0] == ["sometimes", "over"]
+    assert joined_words([rec("some"), rec("thing")],
+                        joins=frozenset({"sometimes"}))[0] == ["some", "thing"]
+
+
 def test_a_token_carrying_a_cut_is_not_a_witness_to_its_own_spelling(tmp_path):
     """The one thing this index has to get right. A page that broke `Chuk-chee`
     would otherwise attest `Chuk-chee` mid-line and confirm every break in it,

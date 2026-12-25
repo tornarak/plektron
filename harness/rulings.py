@@ -19,7 +19,9 @@ Each kind is one markdown table, keyed by what it judges:
   line-end hyphen the corpus cannot decide: it sets neither spelling away from a
   line end, or both. The scan cannot decide it either, the hyphen standing at the
   line end by definition, so the ruling is about the *word*, matched without
-  regard to case, and holds wherever the word breaks.
+  regard to case, and holds wherever the word breaks. Ruling `join` is the
+  other case: a word broken at a line end with no hyphen printed, which only a
+  human can see is one word; the row spells it whole.
 - `notes.md` — `| ref | line | ruling | note |`, ruling `continues`. Foot-text
   running over from the previous page, keyed by its first line's ALTO `@ID`,
   which `gt/ocr/` never renumbers.
@@ -125,19 +127,35 @@ def _table_rows(text: str, name: str, width: int) -> list[tuple[int, list[str]]]
     return out
 
 
-def hyphens(root: Path = Path(".")) -> dict[str, bool]:
-    """`{casefolded token: close?}` from `rulings/hyphens.md`."""
+def _hyphen_table(root: Path) -> dict[str, str]:
+    """`{casefolded token: ruling}`, every row of `rulings/hyphens.md`."""
     path = Path(root) / DIR / HYPHENS
-    out: dict[str, bool] = {}
+    out: dict[str, str] = {}
     for no, (token, ruling, _note) in _rows(path, 3):
-        if "-" not in token or ruling not in HYPHEN_RULINGS:
+        if ruling not in (*HYPHEN_RULINGS, "join") or (
+                ruling != "join" and "-" not in token):
             raise Malformed(f"{path.name}:{no}: {token!r} {ruling!r} — a hyphenated "
-                            f"token and one of {', '.join(HYPHEN_RULINGS)}")
+                            f"token and one of {', '.join(HYPHEN_RULINGS)}, or a "
+                            f"word and join")
         key = token.lower()                        # as `detectors._fold` keys it
         if key in out:
             raise Malformed(f"{path.name}:{no}: {token!r} is ruled twice")
-        out[key] = ruling == "close"
+        out[key] = ruling
     return out
+
+
+def hyphens(root: Path = Path(".")) -> dict[str, bool]:
+    """`{casefolded token: close?}` from `rulings/hyphens.md`: its `close` and
+    `keep` rows, a hyphen the line end holds."""
+    return {k: r == "close" for k, r in _hyphen_table(root).items() if r != "join"}
+
+
+def hyphen_joins(root: Path = Path(".")) -> frozenset[str]:
+    """The casefolded words `rulings/hyphens.md` rules `join`: a word the print
+    breaks at a line end **with no hyphen at all**, `ђоон` / `каlе́` (1-370),
+    which nothing on the line can tell from two words. `detectors.joined_words`
+    rejoins it as the row spells it, its own hyphen and all."""
+    return frozenset(k for k, r in _hyphen_table(root).items() if r == "join")
 
 
 def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
@@ -1647,6 +1665,9 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
         if tok not in used.hyphens:
             rows.append({"kind": "hyphen", "key": tok, "cost": DEAD_COSTS["hyphen"],
                          "why": "no line-end break folds to this word"})
+    for tok in sorted(hyphen_joins(root) - used.hyphens):
+        rows.append({"kind": "hyphen", "key": tok, "cost": DEAD_COSTS["hyphen"],
+                     "why": "no line break without a hyphen splits this word"})
     for ref, line in sorted(note_runovers(root)):
         if (ref, line) not in used.notes:
             rows.append({"kind": "note", "key": f"{ref} {line}",
@@ -1740,7 +1761,7 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "cost": DEAD_COSTS["transposition"],
                          "why": used.transpositions_refused.get(
                              key, "the page does not set these two lines")})
-    counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
+    counts = {"hyphen": len(_hyphen_table(root)), "note": len(note_runovers(root)),
               "form": len(languages(root)), "override": sum(1 for k in language_overrides(root)
                                                        if k[0].rsplit("-", 2)[0] == own),
               "block": len(ruled_blocks), "seam": len(ruled_seams),

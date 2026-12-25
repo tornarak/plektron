@@ -33,6 +33,7 @@ from .layout import hyphen_leads
 from .lines import page_lines
 from .recognize import MZDIR, alto_for
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
+from .rulings import hyphen_joins
 
 
 def page_forms(path: Path, ref: str, root: Path, rules, table,
@@ -50,7 +51,8 @@ def page_forms(path: Path, ref: str, root: Path, rules, table,
     # A word broken across a line end is one form, counted once and without the
     # compositor's hyphen (`joined_words` marks where it cut), so `А́й-` and
     # `ђынто` are not two forms and the whole meets its mid-line spelling.
-    texts, cuts = joined_words(folded, lead=hyphen_leads(root))
+    texts, cuts = joined_words(folded, lead=hyphen_leads(root),
+                               joins=hyphen_joins(root))
     for text, cut in zip(texts, cuts, strict=True):
         text = "".join(c for k, c in enumerate(text) if k not in set(cut))
         for m in TOKEN.finditer(text):
