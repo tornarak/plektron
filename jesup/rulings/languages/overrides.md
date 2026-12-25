@@ -81,3 +81,4 @@ Wins over the form's row and over an entity alias's language.
 | chukchi-materials-1-226 | mz_1-226_l29 | Ы | ckt | ratified | "А что?» — «Ы²)!" a speaker's reply in a tale, an interjection by Bogoras's footnote; the editor's ruling, 2026-12-23 |
 | chukchi-materials-1-261 | mz_1-261_l22 | Рэккэ | ckt | ratified | "двое Рэккэ³). Ихъ уши" the monsters of the footnote, Рэ́ккэт; the editor's ruling, 2026-12-23 |
 | chukchi-materials-1-306 | mz_1-306_l16 | тудлик | ckt | ratified | "«тудлик! тудлик³)!»" the plover's cry, by Bogoras's footnote an imitation of the bird туðэ́кыlђын; the editor's ruling, 2026-12-23 |
+| chukchi-3-037 | mz_3-037_l20 | yep | ckt | proposed | "only a paraphrase may be used; such as, yep ayaaˊkᴇlên (“not yet put in use”)": the first word of the phrase, unmarked, so no form row may name it (English yep elsewhere); the phrase's gloss is on ayaaˊkᴇlên's row |
