@@ -99,3 +99,20 @@ def test_an_opening_quote_opens_a_sentence():
     text = nfd("говоритъ: «Напрасно!» и Колыма")
     assert opens_sentence(text, text.index(nfd("Напрасно")))
     assert not opens_sentence(text, text.index(nfd("Колыма")))
+
+
+def test_a_link_over_an_erratum_is_read_as_printed():
+    from lxml import etree
+
+    from harness.validate import _printed
+    el = etree.fromstring('<rs xmlns="http://www.tei-c.org/ns/1.0">мысу '
+                          '<choice><sic>Вежнева</sic><corr>Дежнева</corr></choice></rs>')
+    assert _printed(el) == "мысу Вежнева"
+
+
+def test_a_case_two_cards_reach_by_declension_is_contested():
+    from harness.validate import _matched_disambig
+    idx = {nfd("Якутскъ"): [claim("place:yakutsk", "ru")],
+           nfd("Якутскій"): [claim("people:yakut", "ru")]}
+    hit = _matched_disambig(nfd("Якутскомъ"), idx)
+    assert hit is not None and sorted(hit["ids"]) == ["people:yakut", "place:yakutsk"]

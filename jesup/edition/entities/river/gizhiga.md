@@ -19,12 +19,11 @@
 
 ## aliases: chukchi-materials
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
 | Гижига | ru | yes | |
-| Гижили | ru | yes | |
 
 ## gloss
 

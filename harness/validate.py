@@ -1130,7 +1130,7 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                         f"<name @{attr}> spells identity a way this corpus does "
                         f"not — @ref is the one spelling, and it holds a "
                         f"`class:slug` pointing into edition/entities/")
-        span = " ".join("".join(el.itertext()).split())
+        span = " ".join(_printed(el).split())
         ref = el.get("ref")
         if local == "rs" and not ref:
             r.errors.append(
@@ -1289,6 +1289,34 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
     return store, names, untyped, refs, ruled
 
 
+def _printed(el) -> str:
+    """An element's text as the page prints it: an erratum's `<corr>` left out,
+    its `<sic>` kept. The generator matched the print, so a link over a corrected
+    misprint is checked against the print («мысу Вежнева»), and never against
+    print and correction run together («мысу ВежневаДежнева»)."""
+    out = [el.text or ""]
+    for kid in el:
+        if isinstance(kid.tag, str) and etree.QName(kid).localname != "corr":
+            out.append(_printed(kid))
+        out.append(kid.tail or "")
+    return "".join(out)
+
+
+def _matched_disambig(span: str, idx: dict) -> dict | None:
+    """The contested hit `entities.match` makes of the whole span, as the
+    generator reads it, or None. **A contested spelling may be no row's**: a
+    Russian row reaches its every case (`russian.variants`), so «Якутскомъ» is
+    contested between the town's «Якутскъ» and the adjective «Якутскій» though
+    neither card spells it, and `entities.disambiguations`, which groups the
+    rows' own spellings, does not list it. The match is the one witness of what
+    the rule did."""
+    from .entities import match
+    text = unicodedata.normalize("NFD", span)
+    hits = [h for h in match(text, idx)
+            if h["start"] == 0 and h["end"] == len(text) and h.get("disambig")]
+    return hits[0] if hits else None
+
+
 def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
                   spent: dict[str, str], r: Report) -> int:
     """Check one `disambig:` reference; 1 if it is a rule's (`#mz`), else 0.
@@ -1305,6 +1333,14 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
     is checked.
     """
     held = dis.get(ref)
+    hit = _matched_disambig(span, idx) if held is None or " ".join(span.split()).casefold() \
+        not in {f.casefold() for f in held["forms"]} else None
+    if hit is not None and hit["disambig"] == ref:
+        # `match` sets `disambig` only where every claim is ratified, so the
+        # hit is its own witness of the claimants' status.
+        held = {"ids": hit["ids"], "forms": [" ".join(span.split())]}
+        idx = {**idx, held["forms"][0]: [{"id": i, "status": "ratified"}
+                                         for i in hit["ids"]]}
     if held is None:
         r.errors.append(
             f"<{local} ref={ref!r}> resolves to nothing — no two entities claim "

@@ -24,7 +24,7 @@ The [[people:chuvans]] historically lived here.
 
 ## aliases: chukchi-materials
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

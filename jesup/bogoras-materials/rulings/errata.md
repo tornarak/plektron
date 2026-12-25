@@ -86,6 +86,7 @@ Keyed by the page, the line's ALTO `@ID` and the printed string, which must stan
 | 1-429 | mz_1-429_l12 | дѣтсткое | дѣтское | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-433 | mz_1-433_l20 | совѣмъ | совсѣмъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-435 | mz_1-435_l35 | лишенною | лишенную | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
+| 1-447 | mz_1-447_l37 | Гижили | Гижиги | ratified | ed | a misprint the 2026-12-24 proofreading found: footnote 3, «у верховьевъ р. Омолона и Гижиги»; the editor, 2026-12-25 |
 | 1-447 | mz_1-447_l7 | лагеръ | лагерь | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-451 | mz_1-451_l26 | говорятъ | говоритъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-461 | mz_1-461_l24 | бизко | близко | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
