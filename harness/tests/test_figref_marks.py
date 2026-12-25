@@ -260,3 +260,58 @@ def test_a_reference_inside_an_entity_link_renders_flat(tmp_path):
     got = render(tmp_path, '<p><rs ref="place:markova">Markova, Fig. '
                            '<ref type="figure" n="87">87</ref></rs></p>')
     assert got["ok"] and "figref" not in got["html"]
+
+
+# ------------------------------------------- the 1900 Materials' texts and notes
+
+def test_a_note_mark_round_trips_with_its_text():
+    span = {"kind": "commentary", "number": "12", "plate": "", "text": "4"}
+    assert figrefs.mark(span) == ' type="commentary" n="12" cRef="№ 4"'
+    assert figrefs.unmark("commentary", "12", "№ 4") == span
+
+
+def test_a_note_without_its_text_does_not_read():
+    """And a text, or a figure, scoped to a text does not either."""
+    assert figrefs.unmark("commentary", "12", None) is None
+    assert figrefs.unmark("text", "4", "№ 4") is None
+    assert figrefs.unmark("figure", "3", "№ 4") is None
+
+
+def test_a_note_scoped_to_the_wrong_text_fails(tmp_path):
+    bad = errors(tmp_path, '<p>См. № <ref type="text" n="4" resp="#mz">4</ref>, '
+                           'прим. <ref type="commentary" n="12" cRef="№ 5" '
+                           'resp="#mz">12</ref>.</p>')
+    assert bad and "disagrees with the rule" in bad[0]
+
+
+def test_a_text_and_its_note_link_through_the_text_route(tmp_path):
+    """`/text/N` finds the run; the note is that run's own `#c-N`."""
+    got = render(tmp_path, '<p>См. № <ref type="text" n="4" resp="#mz">4</ref>, '
+                           'прим. <ref type="commentary" n="12" cRef="№ 4" '
+                           'resp="#mz">12</ref>.</p>')
+    assert got["ok"]
+    assert 'href="/edition/text/4">4</a>' in got["html"]
+    assert 'href="/edition/text/4#c-12">12</a>' in got["html"]
+    assert got["figrefs"] == []
+
+
+def test_an_erratum_inside_an_entity_link_sets_its_marker_flat(tmp_path):
+    """`Bogoras, Chuckchee Materials` (2-216) is one link around its correction.
+    The marker keeps the id the foot's backlink lands on, and no anchor."""
+    (tmp_path / "edition" / "entities" / "place").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "edition" / "entities" / "place" / "markova.md").write_text(
+        "# place:markova — Markova\n\n- status: ratified\n\n## aliases\n\n"
+        "| form | lang | auto | note |\n|---|---|---|---|\n"
+        "| Markova | | yes | |\n\n## gloss\n\nA fair.\n", encoding="utf-8")
+    got = render(tmp_path, '<p><rs ref="place:markova"><choice><sic>Markowa</sic>'
+                           '<corr resp="#gt">Markova</corr></choice></rs>, p. 3</p>')
+    assert got["ok"]
+    assert '<sup class="erratum-ref" id="ref-a">a</sup></a>' in got["html"]
+    assert 'class="noteref"' not in got["html"]
+
+
+def test_an_erratum_inside_a_footnote_is_scoped_to_its_leaf():
+    """A chapter holds many leaves' `ref-a`; the foot's backlink names the leaf."""
+    from harness.web.edition import _scope_notes
+    assert _scope_notes('<sup class="erratum-ref" id="ref-a">a</sup>', "2-216") == \
+        '<sup class="erratum-ref" id="ref-2-216-a">a</sup>'

@@ -205,6 +205,39 @@ _PLATE_CONT = re.compile(r",\s*Figs?\.[^;)]*;\s*(?=[IVXLC]+\b\s*,\s*Figs?\.)")
 #: roman, this index being the arabic folio `apparatus.folio_index` is keyed by.
 _FOLIO = re.compile(r"(\d+)")
 
+#: A numbered text of the book: `№ 134`, `№53`, `№№ 2, 3, 11, 13, 18—20`. The
+#: 1900 *Materials* cites its own 168 texts this way, and in the introduction
+#: with no cue at all — `Въ № 57 Тенантө́мӈы …` — so the sign is the furniture
+#: and the numeral the handle, on the plate's terms. The numbers run 1–168
+#: across all three Sections with none repeated (`edition/toc.json`), so the
+#: numeral alone names one text; one the ToC does not hold (`№8712`, a document
+#: number on 1-049) refuses at serve time, as a plate with no leaf does.
+#: *The Chukchee* prints no `№`.
+_TEXT_HEAD = re.compile(r"№№?\s*(?=\d)")
+
+#: Between two members of one text run. `и` is the *and* of `№№ 134 и 135`.
+_TEXT_SEP = re.compile(r"\s*(?:,|\bи\b|[-–—])\s*")
+
+#: **A journal's issue is not a text**: `Извѣстія …, т. X, № 3` (1-024) is
+#: volume X, number 3. The volume in front of the sign is what says so.
+_ISSUE = re.compile(r"(?:\bт\.|\bтомъ|\bвып\.|\bвыпускъ)\s*[IVXLC\d]+\s*,?\s*\Z")
+
+#: **Nor is the commentary's own heading**, `Примѣчанія къ № 1.`: it names the
+#: text the notes under it belong to, which is the run it stands in.
+_NOTES_HEAD = re.compile(r"Примѣчані[яе]\s+къ\s*\Z")
+
+#: A commentary note of one text: `№ 4, прим. 12`, `№ 1 прим. 23`. **Only after
+#: a run of one**, because the text is what scopes it — every text numbers its
+#: notes from 1, so `прим. 3` alone names 46 notes, and after `№№ 2, 3` it names
+#: two. The `стр.` that follows a text as often is not marked: in Section I it
+#: is a *line* of the text (`№ 9, стр. 12`, a text opening on folio 52) and in
+#: Sections II–III a folio (`№ 134, стр. 342`), and nothing in the string says
+#: which. Measured 2026-12-25: 36 notes cited after a text, every one after
+#: a single text; the one other, `стран. 193, прим. 2` (1-253), is scoped by a
+#: page and stays plain. 4 of the 36 find no note of that number in that
+#: text, and the link still lands on the text.
+_COMMENTARY = re.compile(r",?\s*прим\.\s*(\d+)")
+
 
 def scan(text: str) -> list[dict]:
     """Every figure, plate and page reference one string prints, in order.
@@ -285,6 +318,23 @@ def scan(text: str) -> list[dict]:
                 break
             pos = s.end()
 
+    for m in _TEXT_HEAD.finditer(text):
+        if _ISSUE.search(text, max(0, m.start() - 24), m.start()) \
+                or _NOTES_HEAD.search(text, max(0, m.start() - 24), m.start()):
+            continue
+        pos, run = m.end(), []
+        while (n := _FOLIO.match(text, pos)) is not None:
+            out.append({"start": n.start(1), "end": n.end(1), "kind": "text",
+                        "number": n.group(1), "plate": ""})
+            run.append(n)
+            pos = n.end()
+            if (s := _TEXT_SEP.match(text, pos)) is None:
+                break
+            pos = s.end()
+        if len(run) == 1 and (c := _COMMENTARY.match(text, run[0].end())):
+            out.append({"start": c.start(1), "end": c.end(1), "kind": "commentary",
+                        "number": c.group(1), "plate": "", "text": run[0].group(1)})
+
     out.sort(key=lambda s: s["start"])
     return out
 
@@ -294,6 +344,9 @@ def scan(text: str) -> list[dict]:
 #: rather than as a code — and matched strictly, because a `@cRef` this cannot
 #: parse is a mark nothing can re-derive and `validate` says so.
 _CREF = re.compile(r"^Plate ([IVXLC]+)$")
+
+#: The text a commentary note hangs off, `№ 4`, on the plate's terms.
+_TREF = re.compile(r"^№ (\d+)$")
 
 #: What a `<ref>` may be. `figure` and `plate` are the two things the printer
 #: cites by picture; `page` is the book pointing at its own leaf. A fourth value
@@ -310,7 +363,10 @@ _CREF = re.compile(r"^Plate ([IVXLC]+)$")
 #: and it refuses at serve time rather than at scan time — a roman the ToC does
 #: not hold is a question about the store, which is the answer `resolve` already
 #: gives for a plate with no leaf.
-KINDS = ("figure", "plate", "page", "chapter")
+#: `text` and `commentary` are the 1900 *Materials*' own: a numbered text, and
+#: one of its notes, scoped by `@cRef="№ N"`. Both resolve through the ToC at
+#: serve time, the chapter's way (`/text/{n}`).
+KINDS = ("figure", "plate", "page", "chapter", "text", "commentary")
 
 
 def mark(span: dict) -> str:
@@ -332,6 +388,8 @@ def mark(span: dict) -> str:
     out = f' type="{span["kind"]}" n="{span["number"]}"'
     if span["plate"]:
         out += f' cRef="Plate {span["plate"]}"'
+    if span.get("text"):
+        out += f' cRef="№ {span["text"]}"'
     return out
 
 
@@ -347,15 +405,22 @@ def unmark(kind: str | None, n: str | None, cref: str | None) -> dict | None:
     """
     if kind not in KINDS or not n:
         return None
-    plate = ""
+    plate = text = ""
     if cref is not None:
-        m = _CREF.match(cref)
-        if m is None:
+        if (m := _CREF.match(cref)) is not None:
+            plate = m.group(1)
+        elif (m := _TREF.match(cref)) is not None:
+            text = m.group(1)
+        else:
             return None
-        plate = m.group(1)
-    if kind in ("plate", "page", "chapter") and plate:
-        return None                 # none of the three is scoped to a plate
-    return {"kind": kind, "number": n, "plate": plate}
+    if plate and kind != "figure":
+        return None                 # only a figure is scoped to a plate
+    if bool(text) != (kind == "commentary"):
+        return None                 # a note always names its text, nothing else does
+    out = {"kind": kind, "number": n, "plate": plate}
+    if text:
+        out["text"] = text
+    return out
 
 
 def authority_names(authorities: Iterable[dict]) -> set[str]:

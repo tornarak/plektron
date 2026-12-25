@@ -991,3 +991,18 @@ def test_only_the_kinds_the_index_shows_small_have_a_thumbnail(tmp_path, client)
     _raster(tmp_path, "1-003")
     for ref in ("1-002", "1-003", "1-009"):
         assert client().get(f"/edition/thumb/{ref}.jpg").status_code == 404, ref
+
+
+def test_a_numbered_text_redirects_to_its_run_naming_no_fragment(tmp_path, client):
+    """`/text/4`, as `№ 4` prints it: to the run, with no fragment of its own, so
+    a commentary note's `#c-12` the reader arrived with survives. A number the
+    ToC does not hold refuses."""
+    tmp_path.joinpath("edition").mkdir(parents=True, exist_ok=True)
+    tmp_path.joinpath("edition", "toc.json").write_text(json.dumps({"entries": [
+        {"level": 1, "chapter": "I", "number": "4", "title": "Four",
+         "page_start": 10, "id": "n4"}]}), encoding="utf-8")
+    page(tmp_path, "1-003", _opens("n4"))
+    c = client()
+    r = c.get("/edition/text/4", follow_redirects=False)
+    assert r.status_code == 302 and r.headers["location"] == "/edition/chapter/i/four"
+    assert c.get("/edition/text/8712", follow_redirects=False).status_code == 404

@@ -1435,6 +1435,10 @@ def _view_h1(html: str) -> tuple[str, bool]:
 #: href="#note-1" …>` on a note's first reference, without the id on any later one.
 _NOTEREF = re.compile(r'<a class="noteref"(?: id="ref-([^"]*)")? href="#note-([^"]*)"')
 
+#: An erratum's marker set flat inside a link (`tei_html._erratum_marker`): no
+#: anchor, but the id the foot's backlink lands on, scoped the same way.
+_FLAT_REF = re.compile(r'<sup class="erratum-ref" id="ref-([^"]*)">')
+
 
 def _scope_notes(html: str, ref: str) -> str:
     """Give one leaf's footnote ids the leaf's ref, so twenty leaves can share a
@@ -1446,6 +1450,7 @@ def _scope_notes(html: str, ref: str) -> str:
     def sub(m: re.Match) -> str:
         back = f' id="ref-{ref}-{m.group(1)}"' if m.group(1) is not None else ""
         return f'<a class="noteref"{back} href="#note-{ref}-{m.group(2)}"'
+    html = _FLAT_REF.sub(lambda m: f'<sup class="erratum-ref" id="ref-{ref}-{m[1]}">', html)
     return _NOTEREF.sub(sub, html)
 
 
@@ -1497,6 +1502,10 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
                              flags=not _static(request))
             doc = dict(leaf["doc"])
             doc["html"] = _scope_notes(doc["html"], ref)
+            # A note's own body too: an erratum inside a footnote sets its marker
+            # there, and the foot's backlink names the leaf-scoped id.
+            doc["notes"] = [{**n, "html": _scope_notes(n["html"], ref)}
+                            for n in doc.get("notes") or []]
             rec.update(kind="text", rank=rank, **{**leaf, "doc": doc})
             folio = apparatus._as_folio(doc.get("folio")) or apparatus.folio_of(ref, index)
             rec["before"] = rec["after"] = rec["other_url"] = rec["other_title"] = ""
@@ -2113,6 +2122,34 @@ def toc_entry(request: Request, toc_id: str):
     root = _root(request)
     out = apparatus.locate(root, toc_id=toc_id, **_located(request))
     return _resolved(request, out) or _refusal(request, out, f"heading {toc_id}")
+
+
+@router.get("/text/{n}")
+def text_by_number(request: Request, n: str):
+    """A numbered text by the number the prose prints, `№ 134` → `/text/134`.
+
+    **The number is looked up, never built into an id**, for the chapter's
+    reason: the entry at the run level whose `number` is this one is what
+    `edition/toc.json` says, and `n134` is that store's spelling, not this
+    route's. To the text's run with **no fragment of its own**, so the one the
+    reader arrived with — a commentary note's `#c-N` — survives the redirect,
+    here and in the static build's stub. A text with no run goes through
+    `locate`, and lands on its heading.
+    """
+    root = _root(request)
+    entry = next((e for e in load_toc(root)
+                  if e.get("number") == n and e.get("id")
+                  and e.get("level") == chapters.level(root)), None)
+    if entry is None:
+        return _refusal(request, {"nearest": []}, f"№ {n}")
+    run = next((r for r in stores.runs(root)
+                if r.get("kind") == chapters.KIND and r.get("toc_id") == entry["id"]),
+               None)
+    if run is not None:
+        return RedirectResponse(_base(request) + apparatus.run_url(run),
+                                status_code=302)
+    out = apparatus.locate(root, toc_id=entry["id"], **_located(request))
+    return _resolved(request, out) or _refusal(request, out, f"№ {n}")
 
 
 def _leaf_urls(ref: str, root: Path, base: str) -> tuple[str, dict | None]:

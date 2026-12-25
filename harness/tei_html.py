@@ -812,6 +812,16 @@ class Renderer:
             # two files a folding disk would merge.
             href = f"{self.base}/{addresses.chapter_ref(handle['number'])}"
             return f'<a class="chapref" target="_blank" href="{escape(href)}">{body}</a>'
+        # A numbered text, and a note of one, the chapter's way: `/text/{n}`
+        # looks the number up in `edition/toc.json` and goes to its run. The
+        # note is the run's own anchor (`commentary`'s `c-N`), carried through
+        # a redirect that names none.
+        if handle["kind"] in ("text", "commentary"):
+            n = handle.get("text") or handle["number"]
+            href = f"{self.base}/text/{n}"
+            if handle["kind"] == "commentary":
+                href += f"#c-{handle['number']}"
+            return f'<a class="textref" href="{escape(href)}">{body}</a>'
         i = len(self.figrefs)
         self.figrefs.append(dict(handle, before=before))
         return f'<a class="figref" data-fr="{i}" tabindex="0">{body}</a>'
@@ -1112,8 +1122,7 @@ class Renderer:
                             "html": "The print sets these two lines the other way "
                                     f'round: <span class="sic">{opening(el)} …</span> '
                                     f'above <span class="sic">{opening(other)} …</span>'})
-        return (html + f'<sup class="erratum-ref"><a class="noteref" id="ref-{n}" '
-                f'href="#note-{n}" data-note="{n}" role="doc-noteref">{n}</a></sup>')
+        return html + self._erratum_marker(n)
 
     def el_listTranspose(self, el) -> str:
         """The reading order `el_seg` sets; nothing of its own on the page."""
@@ -1140,7 +1149,16 @@ class Renderer:
         cls, why = _rank_marks(corr)
         tip = f' title="{escape(why)}"' if why else ""
         return (f'<span class="corr{cls}"{tip}>{self.inline(corr)}</span>'
-                f'<sup class="erratum-ref"><a class="noteref" id="ref-{n}" '
+                + self._erratum_marker(n))
+
+    def _erratum_marker(self, n: str) -> str:
+        """An erratum's lettered marker. **Flat inside a link** — `Bogoras,
+        Chuckchee Materials` is one entity link around its correction (2-216),
+        and an anchor inside an anchor is not markup HTML has. The `<sup>` keeps
+        the id, so the foot's backlink still lands on it."""
+        if self.in_ref:
+            return f'<sup class="erratum-ref" id="ref-{n}">{n}</sup>'
+        return (f'<sup class="erratum-ref"><a class="noteref" id="ref-{n}" '
                 f'href="#note-{n}" data-note="{n}" role="doc-noteref">{n}</a></sup>')
 
     def el_note(self, el) -> str:

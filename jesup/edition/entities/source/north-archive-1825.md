@@ -15,6 +15,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | North Archive | | yes | |
+| Northly Archive | | yes | a misprint, corrected in the text |
 
 ## gloss
 

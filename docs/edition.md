@@ -2521,6 +2521,20 @@ resolves today wherever a witness places the chapter's first folio, and keeps
 resolving unchanged the day that chapter becomes a run with a page of its own —
 which is the chapter's name, `/chapter/xii/religious-ideas`.
 
+**The 1900 *Materials* cites its own texts by number**, `№ 57`, and their notes
+as `№ 4, прим. 12`: 216 and 36 marks over the generated pages, 2026-12-25. `№` is furniture and the numeral the
+handle, on the plate's terms; the numbers run 1–168 across all three Sections
+with none repeated, so a numeral names one text, and a note is scoped by the text
+before it (`cRef="№ 4"`) because every text numbers its notes from 1. `/text/{n}`
+looks the number up in `edition/toc.json` at the run level and redirects to the
+run **naming no fragment**, so the note's `#c-12`, the commentary's own anchor,
+survives the redirect, here and in the static stub. Where the cited text prints
+no note of that number the link still lands on the text: two are Section II
+retellings whose notes are footnotes, with no anchor of their own in a run
+(№ 49, № 82), and two cite a note the text does not have (`№ 5, прим. 26` on
+1-100, `№ 16, прим. 2` on 1-421). The `стр.` that often follows is not
+linked, for `figrefs._COMMENTARY`'s reason.
+
 **A chapter named by its title is deliberately not matched.** `See chapter on
 shamanism.` would resolve — `Shamanism` is a level-1 title and nothing else — but
 `See chapter on charms.` would have to choose among six entries carrying

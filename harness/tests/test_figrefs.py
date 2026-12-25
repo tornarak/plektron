@@ -655,3 +655,46 @@ def test_a_locant_stepping_aside_loses_no_citation():
                  "Plates I and II, ", "Plate 3a, ", "Fig. 3 p. Sauer, ", "pp. 12 a, ",
                  "p. 53a, "):
         assert re.fullmatch(figrefs._FURNITURE, text), text
+
+
+# --- the 1900 Materials' numbered texts and their notes -----------------------
+
+def _texts(text: str) -> list[str]:
+    """Each `№` reference as `kind:text:number`."""
+    return [f"{s['kind']}:{s.get('text', '')}:{s['number']}" for s in figrefs.scan(text)]
+
+
+def test_a_run_of_texts_is_one_link_a_numeral():
+    """`и` and the dash join a run as the comma does; a repeated `№№` opens the
+    next. 1-024's census of Group II."""
+    assert _texts("Сюда относятся №№ 2, 3, 18—20, №№ 63—120 и №№ 153— 168.") == [
+        "text::2", "text::3", "text::18", "text::20", "text::63", "text::120",
+        "text::153", "text::168"]
+
+
+def test_the_text_scopes_the_note_after_it():
+    """Every text numbers its notes from 1, so the note is nothing without it."""
+    assert _texts("ср. выше № 1 прим. 23.") == ["text::1", "commentary:1:23"]
+    assert _texts("См. выше №4, прим. 12.") == ["text::4", "commentary:4:12"]
+
+
+def test_a_note_after_two_texts_is_not_scoped():
+    """`№№ 2, 3 прим. 5` names a note of one of two texts, and the string does
+    not say which."""
+    assert _texts("№№ 2, 3 прим. 5") == ["text::2", "text::3"]
+
+
+def test_a_journal_issue_is_not_a_text():
+    """1-024's footnote: `т. X, № 3` is volume X, number 3, of the Bulletin."""
+    assert _texts("Извѣстія Императорской Академіи Наукъ, т. X, № 3, Мартъ 1899 г.") == []
+
+
+def test_the_line_or_page_after_a_text_is_not_marked():
+    """`стр.` is a line in Section I and a folio in II–III; the string cannot
+    tell them apart, so only the text links."""
+    assert _texts("(№ 134, стр. 342)") == ["text::134"]
+    assert _texts("Сравн. № 9, стр. 17.") == ["text::9"]
+
+
+def test_the_commentary_heading_is_not_a_reference():
+    assert _texts("Примѣчанія къ № 1.") == []

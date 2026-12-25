@@ -797,6 +797,11 @@ def _cites(el, form: str, ref: str, sigla: list[dict], store: dict,
     return bool(key) and citations.work_of(key, store) == ref
 
 
+#: How a worklist line spells each kind of cross-reference, as the page prints it.
+_FURNITURE = {"figure": "Fig. ", "plate": "Plate ", "page": "p. ",
+              "chapter": "Chapter ", "text": "№ ", "commentary": "прим. "}
+
+
 def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
     """Every `<ref>` mark re-derived from the page's own text, both directions.
 
@@ -900,11 +905,14 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
                     f"cross-reference here. Re-run `harness tei generate` for "
                     f'this page, or judge the span yourself and set '
                     f'resp="{PROPOSED}"')
-            elif (hit["kind"], hit["number"], hit["plate"]) != (
-                    handle["kind"], handle["number"], handle["plate"]):
+            elif (hit["kind"], hit["number"], hit["plate"], hit.get("text", "")) != (
+                    handle["kind"], handle["number"], handle["plate"],
+                    handle.get("text", "")):
                 says = f"{hit['kind']} {hit['number']}"
                 if hit["plate"]:
                     says += f", on Plate {hit['plate']}"
+                if hit.get("text"):
+                    says += f", of № {hit['text']}"
                 r.errors.append(
                     f'<ref n={el.get("n")!r} resp="{RULED}"> — the page prints '
                     f"{says} here. A rule-applied mark that disagrees with the "
@@ -913,9 +921,11 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
         # generated before a rule widened leaves a reference plain here.
         unmarked += len(want)
         for s in sorted(want.values(), key=lambda s: s["start"]):
-            printed = ("Plate " if s["kind"] == "plate" else "Fig. ") + s["number"]
+            printed = _FURNITURE.get(s["kind"], "") + s["number"]
             if s["plate"]:
                 printed += f" (Plate {s['plate']})"
+            if s.get("text"):
+                printed += f" (№ {s['text']})"
             r.worklist.append(
                 f"{printed} is printed here and carries no <ref> mark: the page was "
                 f"generated before the rule found it — `harness tei generate`")

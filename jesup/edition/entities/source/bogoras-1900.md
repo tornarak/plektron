@@ -18,6 +18,7 @@
 | Bogoras | | no | |
 | Chukchee Materials | | no | |
 | Bogoras, Chukchee Materials | | yes | |
+| Bogoras, Chuckchee Materials | | yes | a misprint, corrected in the text |
 
 ## gloss
 
