@@ -13,7 +13,7 @@
   <Layout>
     <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2781" HEIGHT="3866">
-        <TextBlock HPOS="413" VPOS="730" WIDTH="1822" HEIGHT="1397" ID="fig_1-321_001" TAGREFS="BT1">
+        <TextBlock HPOS="413" VPOS="730" WIDTH="1822" HEIGHT="1397" ID="fig_1-321_001" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="413 730 2235 730 2235 2127 413 2127"/>
           </Shape>
@@ -22,9 +22,11 @@
           <Shape>
             <Polygon POINTS="2221 937 2307 937 2307 1923 2221 1923"/>
           </Shape>
-          <TextLine ID="fig_1-321_002_l1" HPOS="2221" VPOS="937" WIDTH="86" HEIGHT="986"><String CONTENT="Fig. 2. Overcoat made of Seal-Guts. Cat. No. ??/????."/></TextLine>
+          <TextLine ID="fig_1-321_002_l1" HPOS="2221" VPOS="937" WIDTH="86" HEIGHT="986">
+            <String CONTENT="Fig. 2. Overcoat made of Seal-Guts. Cat. No. ??/????."/>
+          </TextLine>
         </TextBlock>
-        <TextBlock HPOS="408" VPOS="2156" WIDTH="1837" HEIGHT="1030" ID="fig_1-321_003" TAGREFS="BT1">
+        <TextBlock HPOS="408" VPOS="2156" WIDTH="1837" HEIGHT="1030" ID="fig_1-321_003" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="408 2156 2245 2156 2245 3186 408 3186"/>
           </Shape>
@@ -33,7 +35,9 @@
           <Shape>
             <Polygon POINTS="2231 2356 2323 2356 2323 3012 2231 3012"/>
           </Shape>
-          <TextLine ID="fig_1-321_004_l1" HPOS="2231" VPOS="2356" WIDTH="92" HEIGHT="656"><String CONTENT="Fig. 1. Chukchee Boy’s Garment."/></TextLine>
+          <TextLine ID="fig_1-321_004_l1" HPOS="2231" VPOS="2356" WIDTH="92" HEIGHT="656">
+            <String CONTENT="Fig. 1. Chukchee Boy’s Garment."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>

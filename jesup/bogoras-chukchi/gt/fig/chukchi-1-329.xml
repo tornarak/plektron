@@ -13,7 +13,7 @@
   <Layout>
     <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2781" HEIGHT="3866">
-        <TextBlock HPOS="347" VPOS="489" WIDTH="1977" HEIGHT="1402" ID="fig_1-329_001" TAGREFS="BT1">
+        <TextBlock HPOS="347" VPOS="489" WIDTH="1977" HEIGHT="1402" ID="fig_1-329_001" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="347 489 2324 489 2324 1891 347 1891"/>
           </Shape>
@@ -22,9 +22,11 @@
           <Shape>
             <Polygon POINTS="2325 711 2419 711 2419 1689 2325 1689"/>
           </Shape>
-          <TextLine ID="fig_1-329_002_l1" HPOS="2325" VPOS="711" WIDTH="94" HEIGHT="978"><String CONTENT="Fig. 2. Chukchee Old Man in Heavy Winter Attire."/></TextLine>
+          <TextLine ID="fig_1-329_002_l1" HPOS="2325" VPOS="711" WIDTH="94" HEIGHT="978">
+            <String CONTENT="Fig. 2. Chukchee Old Man in Heavy Winter Attire."/>
+          </TextLine>
         </TextBlock>
-        <TextBlock HPOS="353" VPOS="2056" WIDTH="1984" HEIGHT="1377" ID="fig_1-329_003" TAGREFS="BT1">
+        <TextBlock HPOS="353" VPOS="2056" WIDTH="1984" HEIGHT="1377" ID="fig_1-329_003" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="353 2056 2337 2056 2337 3433 353 3433"/>
           </Shape>
@@ -33,7 +35,9 @@
           <Shape>
             <Polygon POINTS="2335 2392 2437 2392 2437 3108 2335 3108"/>
           </Shape>
-          <TextLine ID="fig_1-329_004_l1" HPOS="2335" VPOS="2392" WIDTH="102" HEIGHT="716"><String CONTENT="Fig. 1. Man practising with a Stone."/></TextLine>
+          <TextLine ID="fig_1-329_004_l1" HPOS="2335" VPOS="2392" WIDTH="102" HEIGHT="716">
+            <String CONTENT="Fig. 1. Man practising with a Stone."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>

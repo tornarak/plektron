@@ -13,7 +13,7 @@
   <Layout>
     <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2781" HEIGHT="3866">
-        <TextBlock HPOS="347" VPOS="723" WIDTH="1951" HEIGHT="2450" ID="fig_1-291_001" TAGREFS="BT1">
+        <TextBlock HPOS="347" VPOS="723" WIDTH="1951" HEIGHT="2450" ID="fig_1-291_001" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="347 723 2298 723 2298 3173 347 3173"/>
           </Shape>
@@ -22,7 +22,9 @@
           <Shape>
             <Polygon POINTS="2305 1427 2417 1427 2417 2500 2305 2500"/>
           </Shape>
-          <TextLine ID="fig_1-291_002_l1" HPOS="2305" VPOS="1427" WIDTH="112" HEIGHT="1073"><String CONTENT="Embroidered Quivers. Cat. Nos. ??/????a ??/???? ??/???? ??/????a."/></TextLine>
+          <TextLine ID="fig_1-291_002_l1" HPOS="2305" VPOS="1427" WIDTH="112" HEIGHT="1073">
+            <String CONTENT="Embroidered Quivers. Cat. Nos. ??/????a ??/???? ??/???? ??/????a."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>

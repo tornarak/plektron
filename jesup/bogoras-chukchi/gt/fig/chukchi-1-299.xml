@@ -13,7 +13,7 @@
   <Layout>
     <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2781" HEIGHT="3866">
-        <TextBlock HPOS="402" VPOS="618" WIDTH="1899" HEIGHT="1295" ID="fig_1-299_001" TAGREFS="BT1">
+        <TextBlock HPOS="402" VPOS="618" WIDTH="1899" HEIGHT="1295" ID="fig_1-299_001" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="402 618 2301 618 2301 1913 402 1913"/>
           </Shape>
@@ -22,9 +22,11 @@
           <Shape>
             <Polygon POINTS="2291 695 2401 695 2401 1741 2291 1741"/>
           </Shape>
-          <TextLine ID="fig_1-299_002_l1" HPOS="2291" VPOS="695" WIDTH="110" HEIGHT="1046"><String CONTENT="Fig. 2. Winter Clothes of a Reindeer Chukchee Woman."/></TextLine>
+          <TextLine ID="fig_1-299_002_l1" HPOS="2291" VPOS="695" WIDTH="110" HEIGHT="1046">
+            <String CONTENT="Fig. 2. Winter Clothes of a Reindeer Chukchee Woman."/>
+          </TextLine>
         </TextBlock>
-        <TextBlock HPOS="413" VPOS="1983" WIDTH="1902" HEIGHT="1279" ID="fig_1-299_003" TAGREFS="BT1">
+        <TextBlock HPOS="413" VPOS="1983" WIDTH="1902" HEIGHT="1279" ID="fig_1-299_003" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="413 1983 2315 1983 2315 3262 413 3262"/>
           </Shape>
@@ -33,7 +35,9 @@
           <Shape>
             <Polygon POINTS="2317 2114 2419 2114 2419 3116 2317 3116"/>
           </Shape>
-          <TextLine ID="fig_1-299_004_l1" HPOS="2317" VPOS="2114" WIDTH="102" HEIGHT="1002"><String CONTENT="Fig. 1. Winter Clothes of a Reindeer Chukchee Man."/></TextLine>
+          <TextLine ID="fig_1-299_004_l1" HPOS="2317" VPOS="2114" WIDTH="102" HEIGHT="1002">
+            <String CONTENT="Fig. 1. Winter Clothes of a Reindeer Chukchee Man."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>

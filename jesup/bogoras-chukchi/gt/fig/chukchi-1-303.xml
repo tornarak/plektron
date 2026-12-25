@@ -13,7 +13,7 @@
   <Layout>
     <Page WIDTH="2824" HEIGHT="3897" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2824" HEIGHT="3897">
-        <TextBlock HPOS="372" VPOS="516" WIDTH="1974" HEIGHT="1378" ID="fig_1-303_001" TAGREFS="BT1">
+        <TextBlock HPOS="372" VPOS="516" WIDTH="1974" HEIGHT="1378" ID="fig_1-303_001" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="372 516 2346 516 2346 1894 372 1894"/>
           </Shape>
@@ -22,9 +22,11 @@
           <Shape>
             <Polygon POINTS="2364 726 2458 726 2458 1704 2364 1704"/>
           </Shape>
-          <TextLine ID="fig_1-303_002_l1" HPOS="2364" VPOS="726" WIDTH="94" HEIGHT="978"><String CONTENT="Fig. 2. Maritime Chukchee Girl in her Best Clothes."/></TextLine>
+          <TextLine ID="fig_1-303_002_l1" HPOS="2364" VPOS="726" WIDTH="94" HEIGHT="978">
+            <String CONTENT="Fig. 2. Maritime Chukchee Girl in her Best Clothes."/>
+          </TextLine>
         </TextBlock>
-        <TextBlock HPOS="372" VPOS="2014" WIDTH="1992" HEIGHT="1387" ID="fig_1-303_003" TAGREFS="BT1">
+        <TextBlock HPOS="372" VPOS="2014" WIDTH="1992" HEIGHT="1387" ID="fig_1-303_003" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="372 2014 2364 2014 2364 3401 372 3401"/>
           </Shape>
@@ -33,7 +35,9 @@
           <Shape>
             <Polygon POINTS="2364 2233 2474 2233 2474 3193 2364 3193"/>
           </Shape>
-          <TextLine ID="fig_1-303_004_l1" HPOS="2364" VPOS="2233" WIDTH="110" HEIGHT="960"><String CONTENT="Fig. 1. Maritime Chukchee Man in Usual Clothing."/></TextLine>
+          <TextLine ID="fig_1-303_004_l1" HPOS="2364" VPOS="2233" WIDTH="110" HEIGHT="960">
+            <String CONTENT="Fig. 1. Maritime Chukchee Man in Usual Clothing."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>

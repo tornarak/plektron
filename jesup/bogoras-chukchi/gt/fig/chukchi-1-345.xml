@@ -13,12 +13,12 @@
   <Layout>
     <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2781" HEIGHT="3866">
-        <TextBlock HPOS="1473" VPOS="571" WIDTH="1110" HEIGHT="1340" ID="fig_1-345_001" TAGREFS="BT1">
+        <TextBlock HPOS="1473" VPOS="571" WIDTH="1110" HEIGHT="1340" ID="fig_1-345_001" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="1473 571 2583 571 2583 1911 1473 1911"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="243" VPOS="573" WIDTH="1106" HEIGHT="1340" ID="fig_1-345_002" TAGREFS="BT1">
+        <TextBlock HPOS="243" VPOS="573" WIDTH="1106" HEIGHT="1340" ID="fig_1-345_002" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="243 573 1349 573 1349 1913 243 1913"/>
           </Shape>
@@ -27,20 +27,24 @@
           <Shape>
             <Polygon POINTS="1355 755 1449 755 1449 1749 1355 1749"/>
           </Shape>
-          <TextLine ID="fig_1-345_003_l1" HPOS="1355" VPOS="755" WIDTH="94" HEIGHT="994"><String CONTENT="Fig. 2. Maritime Chukchee travelling on Snowshoes."/></TextLine>
+          <TextLine ID="fig_1-345_003_l1" HPOS="1355" VPOS="755" WIDTH="94" HEIGHT="994">
+            <String CONTENT="Fig. 2. Maritime Chukchee travelling on Snowshoes."/>
+          </TextLine>
         </TextBlock>
         <TextBlock HPOS="2585" VPOS="981" WIDTH="94" HEIGHT="552" ID="fig_1-345_004" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="2585 981 2679 981 2679 1533 2585 1533"/>
           </Shape>
-          <TextLine ID="fig_1-345_004_l1" HPOS="2585" VPOS="981" WIDTH="94" HEIGHT="552"><String CONTENT="Fig. 4. Tattooing. Eskimo."/></TextLine>
+          <TextLine ID="fig_1-345_004_l1" HPOS="2585" VPOS="981" WIDTH="94" HEIGHT="552">
+            <String CONTENT="Fig. 4. Tattooing. Eskimo."/>
+          </TextLine>
         </TextBlock>
-        <TextBlock HPOS="249" VPOS="1998" WIDTH="1110" HEIGHT="1360" ID="fig_1-345_005" TAGREFS="BT1">
+        <TextBlock HPOS="249" VPOS="1998" WIDTH="1110" HEIGHT="1360" ID="fig_1-345_005" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="249 1998 1359 1998 1359 3358 249 3358"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="1483" VPOS="1998" WIDTH="1112" HEIGHT="1356" ID="fig_1-345_006" TAGREFS="BT1">
+        <TextBlock HPOS="1483" VPOS="1998" WIDTH="1112" HEIGHT="1356" ID="fig_1-345_006" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="1483 1998 2595 1998 2595 3354 1483 3354"/>
           </Shape>
@@ -49,13 +53,17 @@
           <Shape>
             <Polygon POINTS="1347 2392 1449 2392 1449 2986 1347 2986"/>
           </Shape>
-          <TextLine ID="fig_1-345_007_l1" HPOS="1347" VPOS="2392" WIDTH="102" HEIGHT="594"><String CONTENT="Fig. 1. Foot-Race in Uñiˊsak."/></TextLine>
+          <TextLine ID="fig_1-345_007_l1" HPOS="1347" VPOS="2392" WIDTH="102" HEIGHT="594">
+            <String CONTENT="Fig. 1. Foot-Race in Uñiˊsak."/>
+          </TextLine>
         </TextBlock>
         <TextBlock HPOS="2585" VPOS="2408" WIDTH="94" HEIGHT="552" ID="fig_1-345_008" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="2585 2408 2679 2408 2679 2960 2585 2960"/>
           </Shape>
-          <TextLine ID="fig_1-345_008_l1" HPOS="2585" VPOS="2408" WIDTH="94" HEIGHT="552"><String CONTENT="Fig. 3. Shaving. Eskimo."/></TextLine>
+          <TextLine ID="fig_1-345_008_l1" HPOS="2585" VPOS="2408" WIDTH="94" HEIGHT="552">
+            <String CONTENT="Fig. 3. Shaving. Eskimo."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>

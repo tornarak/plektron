@@ -13,7 +13,7 @@
   <Layout>
     <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2781" HEIGHT="3866">
-        <TextBlock HPOS="453" VPOS="399" WIDTH="1907" HEIGHT="3115" ID="fig_1-219_001" TAGREFS="BT1">
+        <TextBlock HPOS="453" VPOS="399" WIDTH="1907" HEIGHT="3115" ID="fig_1-219_001" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="453 399 2360 399 2360 3514 453 3514"/>
           </Shape>
@@ -22,7 +22,9 @@
           <Shape>
             <Polygon POINTS="2367 1543 2455 1543 2455 2456 2367 2456"/>
           </Shape>
-          <TextLine ID="fig_1-219_002_l1" HPOS="2367" VPOS="1543" WIDTH="88" HEIGHT="913"><String CONTENT="Interior of Sleeping-Room of Reindeer Chukchee."/></TextLine>
+          <TextLine ID="fig_1-219_002_l1" HPOS="2367" VPOS="1543" WIDTH="88" HEIGHT="913">
+            <String CONTENT="Interior of Sleeping-Room of Reindeer Chukchee."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>

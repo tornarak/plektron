@@ -13,12 +13,12 @@
   <Layout>
     <Page WIDTH="2781" HEIGHT="3866" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2781" HEIGHT="3866">
-        <TextBlock HPOS="1470" VPOS="511" WIDTH="912" HEIGHT="1362" ID="fig_1-129_001" TAGREFS="BT1">
+        <TextBlock HPOS="1470" VPOS="511" WIDTH="912" HEIGHT="1362" ID="fig_1-129_001" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="1470 511 2382 511 2382 1873 1470 1873"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="394" VPOS="514" WIDTH="905" HEIGHT="1358" ID="fig_1-129_002" TAGREFS="BT1">
+        <TextBlock HPOS="394" VPOS="514" WIDTH="905" HEIGHT="1358" ID="fig_1-129_002" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="394 514 1299 514 1299 1872 394 1872"/>
           </Shape>
@@ -27,20 +27,24 @@
           <Shape>
             <Polygon POINTS="1299 879 1385 879 1385 1511 1299 1511"/>
           </Shape>
-          <TextLine ID="fig_1-129_003_l1" HPOS="1299" VPOS="879" WIDTH="86" HEIGHT="632"><String CONTENT="Fig. 2. Lamut catching Reindeer."/></TextLine>
+          <TextLine ID="fig_1-129_003_l1" HPOS="1299" VPOS="879" WIDTH="86" HEIGHT="632">
+            <String CONTENT="Fig. 2. Lamut catching Reindeer."/>
+          </TextLine>
         </TextBlock>
         <TextBlock HPOS="2381" VPOS="931" WIDTH="78" HEIGHT="484" ID="fig_1-129_004" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="2381 931 2459 931 2459 1415 2381 1415"/>
           </Shape>
-          <TextLine ID="fig_1-129_004_l1" HPOS="2381" VPOS="931" WIDTH="78" HEIGHT="484"><String CONTENT="Fig. 4. Dog-Teams resting."/></TextLine>
+          <TextLine ID="fig_1-129_004_l1" HPOS="2381" VPOS="931" WIDTH="78" HEIGHT="484">
+            <String CONTENT="Fig. 4. Dog-Teams resting."/>
+          </TextLine>
         </TextBlock>
-        <TextBlock HPOS="390" VPOS="1989" WIDTH="908" HEIGHT="1365" ID="fig_1-129_005" TAGREFS="BT1">
+        <TextBlock HPOS="390" VPOS="1989" WIDTH="908" HEIGHT="1365" ID="fig_1-129_005" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="390 1989 1298 1989 1298 3354 390 3354"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="1467" VPOS="1993" WIDTH="920" HEIGHT="1363" ID="fig_1-129_006" TAGREFS="BT1">
+        <TextBlock HPOS="1467" VPOS="1993" WIDTH="920" HEIGHT="1363" ID="fig_1-129_006" TAGREFS="BT1" ROTATION="90">
           <Shape>
             <Polygon POINTS="1467 1993 2387 1993 2387 3356 1467 3356"/>
           </Shape>
@@ -49,13 +53,17 @@
           <Shape>
             <Polygon POINTS="2391 2158 2493 2158 2493 3206 2391 3206"/>
           </Shape>
-          <TextLine ID="fig_1-129_007_l1" HPOS="2391" VPOS="2158" WIDTH="102" HEIGHT="1048"><String CONTENT="Fig. 3. Feeding Dogs with Dried Fish at Mariinsky Post."/></TextLine>
+          <TextLine ID="fig_1-129_007_l1" HPOS="2391" VPOS="2158" WIDTH="102" HEIGHT="1048">
+            <String CONTENT="Fig. 3. Feeding Dogs with Dried Fish at Mariinsky Post."/>
+          </TextLine>
         </TextBlock>
         <TextBlock HPOS="1301" VPOS="2364" WIDTH="84" HEIGHT="622" ID="fig_1-129_008" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="1301 2364 1385 2364 1385 2986 1301 2986"/>
           </Shape>
-          <TextLine ID="fig_1-129_008_l1" HPOS="1301" VPOS="2364" WIDTH="84" HEIGHT="622"><String CONTENT="Fig. 1. Ceremonial Slaughtering."/></TextLine>
+          <TextLine ID="fig_1-129_008_l1" HPOS="1301" VPOS="2364" WIDTH="84" HEIGHT="622">
+            <String CONTENT="Fig. 1. Ceremonial Slaughtering."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>
