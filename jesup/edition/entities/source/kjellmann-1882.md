@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Kjellman | | no | |
 
 ## aliases: chukchi
 
@@ -14,7 +15,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kjellman | | no | |
 
 ## aliases: chukchi-materials
 

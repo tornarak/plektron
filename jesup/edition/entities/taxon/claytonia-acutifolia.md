@@ -8,6 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Claytonia acutifolia | la | yes | |
 
 ## aliases: chukchi
 
@@ -15,7 +16,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Claytonia acutifolia | la | yes | |
 
 ## gloss
 

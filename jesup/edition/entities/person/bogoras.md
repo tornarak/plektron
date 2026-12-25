@@ -8,6 +8,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Bogoras | | yes | the author; in the body it is always a citation of his own earlier work |
 
 ## aliases: chukchi
 
@@ -15,7 +16,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Bogoras | | yes | the author; in the body it is always a citation of his own earlier work |
 
 ## aliases: chukchi-materials
 
