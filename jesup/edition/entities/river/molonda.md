@@ -1,6 +1,7 @@
 # river:molonda — Molonda
 
 - status: proposed
+- within: river:omolon
 
 ## aliases
 
@@ -17,4 +18,4 @@
 
 ## gloss
 
-**Not located.** A river near the southern border of the Chukchee country, where Bogoras wrote down tales (chukchi-materials-1-031).
+The Molongda (Молонгда) of modern maps, a right tributary of the Omolon, with the Oloi and the Oloichan. Bogoras's novel *Воскресшее племя* (1935) names the Molonda among the tributaries of a Yukaghir river, beside the Oloi; the book sets it near the southern border of the Chukchee country (chukchi-materials-1-031). Not located on the map.
