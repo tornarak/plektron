@@ -340,3 +340,41 @@ def test_imageinfo_maps_answers_back_through_normalized_and_redirects():
     assert got[nfd]["row"]["artist"] == "X" and got[nfd]["row"]["width"] == 330
     assert got["Old.jpg"]["row"]["thumb"] == "u2"
     assert got["Gone.jpg"] == {"missing": True}
+
+
+# ------------------------------------------------- a picture the repo keeps
+
+def _kept(root: Path, extra: str = "", write: bool = True) -> None:
+    if write:
+        (root / "edition" / "images").mkdir(parents=True, exist_ok=True)
+        from PIL import Image
+        Image.new("L", (40, 60), 128).save(root / "edition" / "images" / "p.jpg")
+    entry(root, "person:kuvar", aliases=[("Kuvar", True)],
+          extra="- image: file:edition/images/p.jpg\n" + extra)
+
+
+def test_a_kept_file_resolves_with_its_own_credit(tmp_path):
+    """No ledger row: the entry's caption is the credit, its source the anchor."""
+    _ledger(tmp_path)
+    _kept(tmp_path, "- image-source: https://example.org/r\n"
+                    "- image-caption: Kuvar. A library, image 1.\n")
+    rec = entities.load(tmp_path)["person:kuvar"]
+    got = pictures.resolve(rec, pictures.load(tmp_path))
+    assert (got["local"], got["file"], got["page"], got["caption"]) == (
+        True, "edition/images/p.jpg", "https://example.org/r", "Kuvar. A library, image 1.")
+    assert not [e for e in entities.check(tmp_path)["errors"] if "kuvar" in e]
+
+
+@pytest.mark.parametrize("extra,write,why", [
+    ("", True, "wants `image-source:`"),
+    ("- image-source: https://example.org/r\n- image-caption: K.\n", False, "no such file"),
+], ids=["uncredited", "missing"])
+def test_a_kept_file_needs_its_credit_and_its_bytes(tmp_path, extra, write, why):
+    _ledger(tmp_path)
+    _kept(tmp_path, extra, write)
+    assert any(why in e for e in entities.check(tmp_path)["errors"])
+
+
+def test_a_kept_files_path_stays_inside_the_workspace():
+    with pytest.raises(entities.Malformed):
+        _parse("- image: file:../outside.jpg\n", "person:x")

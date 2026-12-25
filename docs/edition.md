@@ -446,7 +446,11 @@ row cannot be answered by writing a number in a file.
   title, no `File:`, never a URL — or `none`. It overrides the picture the entry
   would otherwise take from its item's Wikidata P18, and `none` refuses one.
   Only on the classes `pictures.IMAGE_CLASSES` names; `entity check` errors
-  elsewhere. "Pictures" below has the rest.
+  elsewhere. "Pictures" below has the rest. **Or `file:<path>`, a picture the
+  repository keeps** under the workspace (`edition/images/`), for one Commons
+  does not hold — an AMNH photograph, as the *Materials*' title image is. It
+  takes `image-source:`, the record's URL, and `image-caption:`, the credit the
+  card prints, both required; the card serves the file and links the source.
 - No `canonical:` field — the heading carries it, so there is one place for it.
 
 ### An alias says what language it is a name in

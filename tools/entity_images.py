@@ -207,6 +207,8 @@ def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list
     for rec in sorted(store.values(), key=lambda r: r["id"]):
         if rec["class"] not in pictures.IMAGE_CLASSES or rec["image"] == "none":
             continue
+        if pictures.is_file(rec["image"]):
+            continue                  # the repository's own file: nothing to fetch
         q = pictures.qid(rec)
         if not (q or rec["image"]):
             continue

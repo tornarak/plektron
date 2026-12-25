@@ -95,15 +95,34 @@ def file_key(title: str) -> str:
     return t[:1].upper() + t[1:]
 
 
+#: **A picture from outside Commons, kept in the repository**: `file:` and a path
+#: under the workspace, beside the entity store (`edition/images/…`). The text's
+#: own title image takes the same shape (`layout.IMAGE_SOURCES`): an AMNH
+#: photograph the editor chose, with `image-source:` saying where it came from
+#: and `image-caption:` giving its credit, both required, since the card can
+#: attribute only what the entry says.
+FILE_PREFIX = "file:"
+
+
+def is_file(image: str) -> bool:
+    return image.startswith(FILE_PREFIX)
+
+
 def image_value(raw: str) -> str:
     """An `image:` field's value, checked. Raises ValueError with the reason."""
     if raw == "none":
         return raw
+    if is_file(raw):
+        path = raw[len(FILE_PREFIX):]
+        if not path or path.startswith("/") or ".." in Path(path).parts:
+            raise ValueError(f"`image: {raw}` — `file:` and a path under the "
+                             f"workspace, never absolute, never above it")
+        return raw
     m = _IMAGE.match(raw)
     if not m:
         raise ValueError(
-            f"`image: {raw}` — `commons:<file title>` (no `File:`, not a URL) "
-            f"or `none`")
+            f"`image: {raw}` — `commons:<file title>` (no `File:`, not a URL), "
+            f"`file:<path>`, or `none`")
     return f"commons:{file_key(m.group(1))}"
 
 
@@ -144,6 +163,13 @@ def resolve(rec: dict, ledger: dict) -> dict | None:
     """
     if rec["class"] not in IMAGE_CLASSES or rec["image"] == "none":
         return None
+    if is_file(rec["image"]):
+        # The repository's own file: no ledger row, the entry's caption and
+        # source are its credit, and the card serves it (`thumb` and `full` are
+        # the route's to fill, knowing the base).
+        return {"file": rec["image"][len(FILE_PREFIX):], "source": "editor",
+                "local": True, "page": rec.get("image_source", ""),
+                "caption": rec.get("image_caption", "")}
     if rec["image"]:
         f, source = rec["image"].removeprefix("commons:"), "editor"
     else:
@@ -173,6 +199,16 @@ def audit(store: dict, ledger: dict) -> tuple[list[str], list[dict]]:
             errors.append(
                 f"{rec['path']}: `image: {rec['image']}` on a `{rec['class']}:` "
                 f"entry. Pictures are for {', '.join(IMAGE_CLASSES)}")
+        elif is_file(rec["image"]):
+            if not (rec.get("image_source") and rec.get("image_caption")):
+                errors.append(
+                    f"{rec['path']}: `image: {rec['image']}` wants `image-source:` "
+                    f"and `image-caption:` — the card attributes only what the "
+                    f"entry says")
+        elif rec.get("image_source") or rec.get("image_caption"):
+            errors.append(
+                f"{rec['path']}: `image-source:` and `image-caption:` belong to an "
+                f"`image: file:` picture; a Commons file's credit is the ledger's")
         elif rec["image"].startswith("commons:") \
                 and rec["image"][8:] not in ledger["files"]:
             rows.append({"id": rec["id"], "file": rec["image"][8:],

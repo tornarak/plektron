@@ -309,7 +309,7 @@ _TEXT_TABLE = re.compile(rf"^{ALIASES}:\s+(\S+)$")
 PARSE_FIELDS = (
     "id", "class", "slug", "canonical", "status", "alias_texts",
     "within", "part_of", "geo", "frame", "links",
-    "authority", "image", "aliases", "gloss",
+    "authority", "image", "image_source", "image_caption", "aliases", "gloss",
 )
 
 #: What `load` adds on top: where the file was found, which is not in the file,
@@ -363,7 +363,9 @@ class ParsedEntity(TypedDict):
     frame: tuple | None
     links: list
     authority: str
-    image: str           # "", "none", or "commons:<file key>" (`pictures.py`)
+    image: str           # "", "none", "commons:<file key>" or "file:<path>"
+    image_source: str    # a `file:` picture's origin, its record's URL
+    image_caption: str   # and its credit, as the card prints it
     aliases: list[AliasRow]
     gloss: str
 
@@ -386,6 +388,7 @@ _FIELD = re.compile(r"^-\s+([a-z][a-z-]*):\s*(.*?)\s*$", re.M)
 #: cleanly into nothing.
 KNOWN_FIELDS = frozenset({
     "status", "within", "part-of", "geo", "frame", "link", "authority", "image",
+    "image-source", "image-caption",
 })
 
 #: Fields this store used to have. **Tolerated and inert**, never an error: a
@@ -861,6 +864,8 @@ def parse(text: str, where: str = "") -> dict:
         "links": fields.get("link", []),
         "authority": one("authority"),
         "image": image,
+        "image_source": one("image-source"),
+        "image_caption": one("image-caption"),
         "aliases": aliases,
         "gloss": sections.get("gloss", "").strip(),
     }
@@ -2250,6 +2255,10 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     # can attribute is a defect on a card.
     ledger = pictures.load(root)
     pic_errors, pic_rows = pictures.audit(store, ledger)
+    # A `file:` picture is the repository's, under the workspace beside the store.
+    pic_errors += [f"{r['path']}: `image: {r['image']}` — no such file"
+                   for r in store.values() if pictures.is_file(r["image"])
+                   and not shared(root, r["image"][len(pictures.FILE_PREFIX):]).is_file()]
     errors += pic_errors
 
     auto = auto_forms(idx)

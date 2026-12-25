@@ -40,7 +40,16 @@
    rule's pick, which nobody here looked at; an editor's `image:` line drops it.
    A plain click opens the lightbox at `data-full`'s size; the anchor is the
    file's Commons page, for every other way of following it. #}
-{% if image %}
+{# A picture the repository keeps (`image: file:`): the entry's own caption is
+   its credit, and the anchor its record's page, as the text's title image has. #}
+{% if image and image.local %}
+<figure class='entity-img'><a class='pic' href='{{ image.page }}' target='_blank'
+   rel='noopener noreferrer'><img src='{{ image.thumb }}' alt='{{ rec.canonical }}'
+   data-full='{{ image.full }}' loading='lazy'></a>
+<figcaption>{{ image.caption }} · <a class='out' href='{{ image.page }}' target='_blank'
+   rel='noopener noreferrer'>source</a></figcaption>
+</figure>
+{% elif image %}
 <figure class='entity-img'><a class='pic' href='{{ image.page }}' target='_blank'
    rel='noopener noreferrer'><img src='{{ image.thumb }}' alt='{{ rec.canonical }}'
    data-full='{{ image.full }}'

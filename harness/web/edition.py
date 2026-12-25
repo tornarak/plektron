@@ -573,6 +573,40 @@ def chapter_cover(request: Request, name: str):
     return _cover(root, int(width), ids[0])
 
 
+#: The widths an entity's own file is served at: the card's, and the lightbox's.
+ENTITY_IMAGE_WIDTHS = (330, 1920)
+
+
+def _picture(root: Path, rec: dict, base: str = ui.BASE) -> dict | None:
+    """`pictures.resolve`, with a repository file's two URLs filled in: the card
+    serves it (`entity_image`), where a Commons picture is hotlinked."""
+    pic = pictures.resolve(rec, stores.picture_ledger(root))
+    if pic and pic.get("local"):
+        at = f"{base}/{addresses.entity(rec['id'])}/image"
+        pic = {**pic, "thumb": f"{at}-{ENTITY_IMAGE_WIDTHS[0]}.jpg",
+               "full": f"{at}-{ENTITY_IMAGE_WIDTHS[-1]}.jpg"}
+    return pic
+
+
+@router.get("/entity/{cls}/{slug}/image-{width}.jpg")
+def entity_image(request: Request, cls: str, slug: str, width: int):
+    """An entry's own picture, a file the repository keeps (`image: file:`),
+    scaled as a leaf's thumbnail is. Only an entry's declared file is reachable
+    here: the path comes from the entry, never from the request."""
+    root = _root(request)
+    rec = stores.load(root).get(f"{cls}:{slug}")
+    if width not in ENTITY_IMAGE_WIDTHS or rec is None \
+            or not pictures.is_file(rec["image"]):
+        raise HTTPException(404, f"{cls}:{slug} keeps no picture of its own at {width}")
+    path = layout.shared(root, rec["image"][len(pictures.FILE_PREFIX):])
+    try:
+        data = ui.leaf_thumb(path, width)
+    except OSError:
+        raise HTTPException(404, f"{path} — the entry names a file that is not "
+                                 "there; `entity check` says so") from None
+    return Response(data, media_type="image/jpeg")
+
+
 def _entity_preview(root: Path, rec: dict | None) -> dict | None:
     """An entity card's picture: its map, where the atlas draws it — the card the
     atlas pane opens onto — else its own picture, else none. Never the text's."""
@@ -580,7 +614,7 @@ def _entity_preview(root: Path, rec: dict | None) -> dict | None:
         return None
     if got := map_preview(root, rec["id"]):
         return got
-    pic = pictures.resolve(rec, stores.picture_ledger(root))
+    pic = _picture(root, rec, "")
     return {"src": pic["full"], "alt": rec["canonical"]} if pic else None
 
 
@@ -2412,7 +2446,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
                   ui.gloss_html(rec["gloss"], store, base, layout.stem(root))),
         "links": [_text_link_html(ln, root) if ln.startswith(f"{intertext.KIND}:")
                   else ui.link_html(ln, assets) for ln in rec["links"]],
-        "image": pictures.resolve(rec, stores.picture_ledger(root)),
+        "image": _picture(root, rec, base),
         "contested": [{"id": c, "canonical": store[c]["canonical"]} for c in contested],
         "words": words,
         "located": bool(geo.located(ident, store, root)),

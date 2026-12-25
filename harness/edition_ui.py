@@ -543,6 +543,8 @@ SHOWN_ELSEWHERE = {
     "alias_texts",  # read into the alias rows by `for_text`, for the text being served
     "links",
     "image",  # the figure under the heading, `_entity.html`
+    "image_source",  # a kept file's anchor and "source" link, under it
+    "image_caption",  # and its figcaption
     "aliases",
     "gloss",
     "dir_class",
