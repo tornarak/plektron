@@ -1,6 +1,6 @@
 # sky:ursa-major — Ursa Major
 
-- status: proposed
+- status: ratified
 
 ## aliases
 
@@ -9,7 +9,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # place:neten — Neten
 
-- status: proposed
+- status: ratified
 - within: land:chukchi-peninsula
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi-materials
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
@@ -18,7 +18,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

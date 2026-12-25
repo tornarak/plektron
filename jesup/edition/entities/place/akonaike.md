@@ -1,6 +1,6 @@
 # place:akonaike — Akonaike
 
-- status: proposed
+- status: ratified
 - within: river:kolyma
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi-materials
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
