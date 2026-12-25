@@ -1124,7 +1124,7 @@ which rulings it reached. A dead override is an error, because it does not ask
 again: it falls through to the form table's answer. `errata.md` corrects the
 source's own misprints, keyed by page, line `@ID` and printed string: the page
 keeps the print in `<sic>` beside the `<corr>` (`generate._errata_spans`), and a
-dead row is an error for the override's reason. `occurrences.md` says what one
+dead row is an error for the override's reason. `transpositions.md` says two consecutive lines are printed the wrong way round: the page keeps the print's order, each line in a `<seg>`, with a `<listTranspose>` giving the reading order (`generate._transpose_spans`), and the reading view sets them so (`tei_html.el_seg`). `occurrences.md` says what one
 occurrence of an entity's form means where no rule may (an `auto: no` alias,
 several claimants, a form inside a longer native name): an entry, linked at the
 row's rank, or `none`, left bare. Keyed as an override is, by page, line `@ID`

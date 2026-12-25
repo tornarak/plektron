@@ -660,6 +660,12 @@ class Renderer:
         self.notes: list[dict] = []
         #: The page's errata, lettered, for the foot after the book's own notes.
         self.errata: list[dict] = []
+        #: `{seg @xml:id: its partner's}` for each pair a `<listTranspose>` reorders
+        #: (`rulings/transpositions.md`), the segments by id, and the ids the print
+        #: sets first, which carry the lettered note. `render` fills them.
+        self.transposed: dict[str, str] = {}
+        self.transposed_segs: dict[str, object] = {}
+        self.printed_first: set[str] = set()
         #: Note numbers already referenced on this page, so the first
         #: reference to each can carry the id the foot links back to.
         self.noterefs: set[str] = set()
@@ -1078,6 +1084,37 @@ class Renderer:
         if rend & {"italic", "i"}:
             body = f"<i>{body}</i>"
         return body
+
+    def el_seg(self, el) -> str:
+        """A line the print sets transposed with the next (`rulings/
+        transpositions.md`), set in the reading order: each segment of a pair
+        renders its partner's content, so the two read as the `<transpose>` orders
+        them. The one the print sets first carries a lettered note, an erratum's,
+        giving the print's order. Any other segment is its content."""
+        xid = el.get(XML_ID)
+        partner = self.transposed.get(xid or "")
+        if el.get("type") != "transposed" or partner is None:
+            return self.inline(el)
+        other = self.transposed_segs[partner]
+        html = self.inline(other)
+        if xid not in self.printed_first:
+            return html
+        i = len(self.errata)
+        n = "abcdefghijklmnopqrstuvwxyz"[i] if i < 26 else f"e{i + 1}"
+
+        def opening(seg) -> str:
+            words = "".join(seg.itertext()).split()
+            return escape(" ".join(words[:3]))
+        self.errata.append({"n": n, "i": 0,
+                            "html": "The print sets these two lines the other way "
+                                    f'round: <span class="sic">{opening(el)} …</span> '
+                                    f'above <span class="sic">{opening(other)} …</span>'})
+        return (html + f'<sup class="erratum-ref"><a class="noteref" id="ref-{n}" '
+                f'href="#note-{n}" data-note="{n}" role="doc-noteref">{n}</a></sup>')
+
+    def el_listTranspose(self, el) -> str:
+        """The reading order `el_seg` sets; nothing of its own on the page."""
+        return ""
 
     def el_choice(self, el) -> str:
         """An erratum (`rulings/errata.md`): the correction in the text, at its
@@ -1962,6 +1999,15 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     if text_root is not None:
         from .marks import stem
         r.stem = lambda t: stem(t, text_root)
+    for tr in body.iter(f"{{{TEI_NS}}}transpose"):
+        order = [(ptr.get("target") or "").lstrip("#")
+                 for ptr in tr.iter(f"{{{TEI_NS}}}ptr")]
+        if len(order) == 2 and all(order):
+            read_first, printed_first = order
+            r.transposed.update({read_first: printed_first, printed_first: read_first})
+            r.printed_first.add(printed_first)
+    r.transposed_segs = {seg.get(XML_ID): seg for seg in body.iter(f"{{{TEI_NS}}}seg")
+                         if seg.get(XML_ID) in r.transposed}
     r.opens = page_opens(body)
     r.page_first = first_flow(body)
     html = r.blocks(body)

@@ -343,11 +343,26 @@ collator signed, and the verbs that served that pass (`diff`, `expand`, `pair`,
 --root --json --toon --pager
 ```
 
+### tei transpose REF
+**Does** rules, as the editor, that the print sets two consecutive lines the wrong way round: a row in `rulings/transpositions.md` keyed by the page and the two lines' ALTO `@ID`s, `--first` the line the print sets above and `--second` the one below, which the text reads first, at `ratified`. The page keeps the print's order, each line in a `<seg type="transposed">`, and a `<listTranspose>` gives the reading order at the row's rank (TEI's `<transpose>`, an ordered list of pointers); the reading view sets the two in that order, with a lettered note in the errata's sequence giving the print's.
+**Reads** `gt/ocr/`, `rulings/transpositions.md`.
+**Writes** `rulings/transpositions.md`, under `--commit`.
+**Exit** 0; 2 where the page has no such line, the second is not the line after the first, or the row is malformed.
+**Note** **the print's order is kept, and is not an erratum.** `gt/ocr/` keys the page as the compositor set it, and the page does too; what the edition adds is a statement of the order the sense needs, which a reader can check against the scan. An erratum corrects a string on one line and cannot say this: `1-349`'s two lines, «двойную кукашку…» set above «вышла. Самый сильный…», read only the other way round, where all three seams close (`замужъ / вышла`, `носитъ / двойную кукашку`, `онъ / пришелъ`).
+**Note** **two consecutive lines of one block, and no markup across either edge**: a swap of anything else is not a transposition of two lines, and a segment would cut a span that crosses its edge. The generator refuses either, and the row is dead, an error for an erratum's reason: the lines read as printed and nothing on the page asks again.
+```
+--first ID    the ALTO @ID of the line the print sets above
+--second ID   the ALTO @ID of the line the print sets below it, which the text reads first
+--note TEXT   why, for the editor [none]
+--commit      write rulings/transpositions.md; without it, report what would change
+--root --json --toon --pager
+```
+
 ### tei rulings
 **Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, an occurrence ruling no unlinked hit of its form starts on its line, or one naming an entry for a form inside a longer native name. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
-**Reads** `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/errata.md`, `rulings/occurrences.md`, `rulings/languages/`, `tei/patches/`, and every store `tei generate` reads.
+**Reads** `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/errata.md`, `rulings/transpositions.md`, `rulings/occurrences.md`, `rulings/languages/`, `tei/patches/`, and every store `tei generate` reads.
 **Writes** —
-**Exit** 1 on a dead override or erratum, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
+**Exit** 1 on a dead override, erratum or transposition, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
 **Note** **the generator is the witness of "applies".** Every generatable page is built in memory with a collector, and a ruling is live where the rule that reads it reached it. A second derivation of the same question here could agree with itself and not with the page. That is also why it takes no refs: a ruling is consulted on whichever page reaches it, and a narrower scope would read live rows as dead.
 **Note** **what a dead row costs decides whether it gates.** A dead hyphen, note or form row applies to nothing, and its question comes back on its own: `lexicon pending` lists the form again, the note comment returns. **A dead override does not ask again — it answers differently**, because lookup falls through to the form table, which is the answer the override was written to correct. That exits 1.
 ```

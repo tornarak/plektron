@@ -315,6 +315,96 @@ def set_erratum(root: Path, ref: str, line: str, printed: str, corrected: str,
             "note": note, "committed": commit}
 
 
+#: Two printed lines the compositor set the wrong way round. **Not a misread**:
+#: `gt/ocr/` keeps the lines in the order the page prints them, which is the
+#: order a reader of the paper meets them. The page keeps that order too, each
+#: line in a `<seg>`, and a `<listTranspose>` beside them says the text reads the
+#: second first; the reading view sets them so, with a lettered note giving the
+#: print's order.
+TRANSPOSITIONS = "transpositions.md"
+_TRANSPOSE_HEADER = "| ref | first | second | status | by | note |"
+
+
+@dataclass(frozen=True)
+class Transposition:
+    status: str
+    by: str
+    note: str
+
+    @property
+    def rank(self) -> str:
+        return LANG_RANK[self.status]
+
+
+def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transposition]:
+    """`{(ref, first @ID, second @ID): Transposition}` from
+    `rulings/transpositions.md`: `| ref | first | second | status | by | note |`.
+
+    **Keyed by the two lines' ALTO `@ID`s**, an erratum's way: re-cutting a band
+    moves nothing. `first` is the line the print sets above, `second` the one
+    below it, and the text reads `second` then `first`. The two must be
+    consecutive lines of one block, which the generator checks; a row whose lines
+    are not reaches nothing, and `tei rulings` says so."""
+    path = Path(root) / DIR / TRANSPOSITIONS
+    out: dict[tuple[str, str, str], Transposition] = {}
+    for no, (ref, first, second, status, by, note) in _rows(path, 6):
+        where = f"{path.name}:{no}"
+        if not (ref and first and second):
+            raise Malformed(f"{where}: ref, first and second are required")
+        try:
+            ref = norm_ref(ref)
+        except ValueError as e:
+            raise Malformed(f"{where}: {e}") from e
+        if first == second:
+            raise Malformed(f"{where}: a line is not transposed with itself")
+        if status not in LANG_STATUSES:
+            raise Malformed(f"{where}: status {status!r} — one of "
+                            f"{', '.join(LANG_STATUSES)}")
+        if not _BY.fullmatch(by):
+            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
+        if by == "ed" and status != "ratified":
+            raise Malformed(f"{where}: a transposition by `ed` is a human's act, so "
+                            "ratified")
+        key = (ref, first, second)
+        if key in out or any(k[0] == ref and {first, second} & {k[1], k[2]} for k in out):
+            raise Malformed(f"{where}: a line of {ref} is transposed twice")
+        out[key] = Transposition(status, by, note)
+    return out
+
+
+def set_transposition(root: Path, ref: str, first: str, second: str, note: str = "",
+                      by: str = "ed", commit: bool = False) -> dict:
+    """Write (or replace) the ruling that `first` and `second` on `ref` are
+    printed transposed, as the editor's (`ed`, ratified). Report-only unless
+    `commit`; the table is checked whole before it is written."""
+    ref = norm_ref(ref)
+    note = " ".join(note.split()).replace("|", "/")
+    status = "ratified" if by == "ed" else "proposed"
+    path = Path(root) / DIR / TRANSPOSITIONS
+    before = transpositions(root)
+    key = (ref, first, second)
+    rows = {**before, key: Transposition(status, by, note)}
+    if commit:
+        text = (path.read_text(encoding="utf-8") if path.exists() else
+                "# Lines the print sets the wrong way round\n\n"
+                "Keyed by the page and the two lines' ALTO `@ID`s: `first` is the line "
+                "the print sets above, `second` the one below it, and the text reads "
+                "`second` then `first`. They must be consecutive lines of one block. "
+                "`gt/ocr/` keeps the print's order; the page keeps it too, each line "
+                "in a `<seg>`, with a `<listTranspose>` giving the reading order, and "
+                "the reading view sets the lines in that order with a lettered note "
+                "giving the print's. Written by `harness tei transpose`.\n\n")
+        head = text.split(_TRANSPOSE_HEADER)[0].rstrip("\n") + "\n\n"
+        body = "\n".join(f"| {r} | {a} | {b} | {t.status} | {t.by} | {t.note} |"
+                         for (r, a, b), t in sorted(rows.items()))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"{head}{_TRANSPOSE_HEADER}\n|---|---|---|---|---|---|\n"
+                        f"{body}\n", encoding="utf-8")
+        transpositions(root)
+    return {"ref": ref, "first": first, "second": second, "status": status, "by": by,
+            "note": note, "was": key in before, "committed": commit}
+
+
 #: **What one occurrence of an entity's form means**, where no rule may say: the
 #: alias is `auto: no` (*bear*, the animal or the verb), several entries claim it,
 #: or the form stands inside a longer native name. Keyed as a language override
@@ -1461,6 +1551,12 @@ class Consulted:
     #: `{(ref, line, form): why}` — a ruling the generator reached and could not
     #: apply: an entry named on a form that is part of a longer native name.
     occurrences_refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
+    #: `{(ref, first, second)}` — the transpositions the generator set.
+    transpositions: set[tuple[str, str, str]] = field(default_factory=set)
+    #: `{(ref, first, second): why}` — a transposition whose lines the generator
+    #: reached and could not set: not consecutive in one block, or markup crosses
+    #: a line's edge.
+    transpositions_refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
 
 
 #: What a dead row costs, by kind. A dead hyphen, note or form row applies to
@@ -1475,7 +1571,7 @@ class Consulted:
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
               "override": "error", "block": "report",
               "seam": "report", "patch": "report", "erratum": "error",
-              "occurrence": "report"}
+              "occurrence": "report", "transposition": "error"}
 
 
 def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[dict]]:
@@ -1634,12 +1730,23 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "cost": DEAD_COSTS["occurrence"],
                          "why": used.occurrences_refused.get(
                              key, "no unlinked hit of this form starts on this line")})
+    ruled_transpositions = transpositions(root)
+    for key in ruled_transpositions:
+        if key not in used.transpositions:
+            # Error, for an erratum's reason: the lines read as printed, and
+            # nothing on the page says a reading order was lost.
+            ref, first, second = key
+            rows.append({"kind": "transposition", "key": f"{ref} {first} {second}",
+                         "cost": DEAD_COSTS["transposition"],
+                         "why": used.transpositions_refused.get(
+                             key, "the page does not set these two lines")})
     counts = {"hyphen": len(hyphens(root)), "note": len(note_runovers(root)),
               "form": len(languages(root)), "override": sum(1 for k in language_overrides(root)
                                                        if k[0].rsplit("-", 2)[0] == own),
               "block": len(ruled_blocks), "seam": len(ruled_seams),
               "patch": len(ruled_patches), "erratum": len(ruled_errata),
-              "occurrence": len(ruled_occurrences)}
+              "occurrence": len(ruled_occurrences),
+              "transposition": len(ruled_transpositions)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

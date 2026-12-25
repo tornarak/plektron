@@ -539,6 +539,9 @@ def _digest(ref: str, root: Path) -> str:
     page_json("seams", [seams.get(r) for r in (ref, nxt)])
     page_json("errata", sorted([*k, *vars(v).values()]
                                for k, v in rulings.errata(root).items() if k[0] == ref))
+    page_json("transpositions", sorted([*k, *vars(v).values()]
+                                       for k, v in rulings.transpositions(root).items()
+                                       if k[0] == ref))
     for r, first, _last in sorted(rulings.patches(root)):
         if r == ref:
             file(rulings.patch_dir(root) / f"{first}.xml")
@@ -1414,6 +1417,53 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                           f"</corr></choice>"))
     return spans, applied, refused
 
+def _transpose_spans(ref: str, rows: list[tuple[int, str]], offsets: list[int],
+                     by_index: dict[int, dict], page_rulings: dict, others: list
+                     ) -> tuple[list, str, set, dict]:
+    """The `<seg>` round each line of a `rulings/transpositions.md` row, and the
+    `<listTranspose>` that says the text reads the second first:
+    `(spans, metadata, applied keys, {key: why refused})`.
+
+    **The print's order stays**: the two lines are set where the page sets them,
+    and the reading order is a statement beside them, TEI's `<transpose>` (an
+    ordered list of pointers), at the row's rank. Refused where the two are not
+    consecutive lines of this block, which is the only thing a swap of two lines
+    can mean, or where a span the rule set crosses a line's edge, which a
+    segment would cut."""
+    spans, meta, applied, refused = [], [], set(), {}
+    lines = [by_index[idx].get("line_id") for idx, _ in rows]
+    for n, (key, t) in enumerate(sorted(page_rulings.items()), start=1):
+        _, first, second = key
+        if first not in lines and second not in lines:
+            continue
+        if first not in lines or second not in lines:
+            refused[key] = "the two lines are in different blocks"
+            continue
+        i, j = lines.index(first), lines.index(second)
+        if j != i + 1:
+            refused[key] = (f"{second} is not the line after {first}: a "
+                            "transposition swaps two consecutive lines")
+            continue
+        ids, edges = [], []
+        for k, which in ((i, "a"), (j, "b")):
+            s, end = offsets[k], offsets[k] + len(rows[k][1])
+            edges.append((s, end))
+            ids.append(f"transpose-{ref}-{n}{which}")
+        cross = [o for o in others for s, end in edges
+                 if o[0] < end and o[1] > s and o[0] != o[1]
+                 and not (s <= o[0] and o[1] <= end)]
+        if cross:
+            refused[key] = (f"{cross[0][2].split()[0].lstrip('<')} markup crosses a "
+                            "line's edge")
+            continue
+        applied.add(key)
+        for (s, end), xid in zip(edges, ids, strict=True):
+            spans.append((s, end, f'<seg type="transposed" xml:id="{xid}">', "</seg>"))
+        meta.append(f'<listTranspose resp="{t.rank}"><transpose>'
+                    f'<ptr target="#{ids[1]}"/><ptr target="#{ids[0]}"/>'
+                    "</transpose></listTranspose>")
+    return spans, "".join(meta), applied, refused
+
 
 #: A block that is a number and its full stop and nothing else (`17.`), or
 #: those and a note marker on the number, closed or not (`1-444`'s `145.¹)`).
@@ -1638,6 +1688,8 @@ def build(ref: str, root: Path = Path("."),
     block_rulings = rulings.blocks(root)
     patch_rulings = rulings.patches(root)
     page_errata = {k: v for k, v in rulings.errata(root).items() if k[0] == ref}
+    page_transpositions = {k: v for k, v in rulings.transpositions(root).items()
+                           if k[0] == ref}
     page_occurrences = {k: v for k, v in rulings.occurrences(root).items()
                         if k[0] == ref}
     pending: list[dict] = []          # candidates, to be commented after the block
@@ -1711,7 +1763,16 @@ def build(ref: str, root: Path = Path("."),
         if consulted is not None:
             consulted.errata |= done
             consulted.errata_refused.update(refused)
-        return _emit(full, lbs + fixes + rest, indent)
+        segs, meta, set_, unset = _transpose_spans(ref, rows, offsets, by_index,
+                                                   page_transpositions,
+                                                   lbs + fixes + rest)
+        rep["transpositions"] += len(set_)
+        if consulted is not None:
+            consulted.transpositions |= set_
+            consulted.transpositions_refused.update(unset)
+        # The `<seg>`s first: a line is the widest thing on it, so everything the
+        # rule set on the line nests inside its segment.
+        return _emit(full, segs + lbs + fixes + rest, indent) + meta
 
     body: list[str] = []
     # Every key present from the start, `figures` and `notes_anchored` included:
@@ -1726,7 +1787,7 @@ def build(ref: str, root: Path = Path("."),
            "milestones": 0, "milestones_missing": 0, "commentary": 0,
            "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
            "blocks_ruled": 0, "patches": 0, "patches_refused": 0, "errata": 0,
-           "occurrences_ruled": 0,
+           "transpositions": 0, "occurrences_ruled": 0,
            "seam_before": "", "seam_after": ""}
     # Counted off the verdicts and not off the comments below, because the two
     # answer different questions and only one of them is about this page: a
@@ -2644,6 +2705,6 @@ def skipped(ref: str, why: str = "") -> dict:
             "milestones": 0, "milestones_missing": 0, "commentary": 0,
             "hyphens_closed": 0, "hyphens_open": 0, "notes_ruled": 0, "langs_ruled": 0,
             "blocks_ruled": 0, "patches": 0, "patches_refused": 0, "errata": 0,
-           "occurrences_ruled": 0,
+           "transpositions": 0, "occurrences_ruled": 0,
             "seam_before": "", "seam_after": "",
             "written": False, "why": why}

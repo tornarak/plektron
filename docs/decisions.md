@@ -1752,6 +1752,19 @@ glyph identity the print does not carry. The refusal reaches only the forms
 the detector finds, the floor's limit. A patch is written against the print,
 so the two compose.
 
+**Two lines printed the wrong way round are ruled, not re-keyed** (2026-12-25).
+On `1-349` the compositor set «двойную кукашку; лежитъ навзничь…» above «вышла.
+Самый сильный…»; read in that order the passage is nonsense, and only the other
+order closes all three of its seams. `gt/ocr/` keys the page as the scan shows
+it, so re-ordering the ground truth would make it disagree with the artifact it
+reproduces, and an erratum corrects one string on one line and cannot say it.
+`rulings/transpositions.md` names the two lines; the page keeps the print's
+order, each in a `<seg type="transposed">`, and TEI's own `<listTranspose>`, an
+ordered list of pointers, gives the reading order at the row's rank, so the
+print and the reading both stand and `validate` re-derives the second from the
+row. The editor read the scan; the swap was found by the 2026-12-24
+proofreading.
+
 After those, the census of 2026-12-18 left 35 bands needing structure (tables,
 lists with headings inside them, verse), one folio, and the entity candidates.
 That is about 40 pages of work, not a pass over 717. Meanwhile every

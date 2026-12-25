@@ -114,6 +114,24 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="write rulings/errata.md; without it, report what would change")
 
+    p = action(g, "transpose", run_transpose, section="The edition",
+               help="rule that the print sets two consecutive lines the wrong way "
+               "round, as the editor, in rulings/transpositions.md: the page keeps "
+               "the print's order, each line in a <seg>, with a <listTranspose> "
+               "giving the reading order, and the reading view sets the lines in "
+               "that order with a lettered note giving the print's. Preview unless "
+               "--commit")
+    arg(p, "ref", metavar="PP-NNN")
+    opt(p, "--first", type=str, required=True, metavar="ID",
+        help="the ALTO @ID of the line the print sets above")
+    opt(p, "--second", type=str, required=True, metavar="ID",
+        help="the ALTO @ID of the line the print sets below it, which the text "
+             "reads first")
+    opt(p, "--note", type=str, default="", metavar="TEXT",
+        help="why, for the editor [none]")
+    opt(p, "--commit", is_flag=True,
+        help="write rulings/transpositions.md; without it, report what would change")
+
     action(g, "rulings", run_rulings, section="The edition",
            help="every ruling `tei generate` joins whose anchor no longer "
            "resolves — a hyphen no line-end break reaches, a note line that heads "
@@ -385,6 +403,34 @@ def run_erratum(a) -> int:
     try:
         row = set_erratum(a.root, ref, a.line, a.printed, a.corrected, a.note,
                           commit=a.commit)
+    except Malformed as e:
+        raise click.UsageError(str(e)) from None
+    out(a, [row])
+    return 0
+
+
+def run_transpose(a) -> int:
+    """A usage error where the row could not apply: two lines that are not the
+    page's, or not consecutive in its reading order, are refused here rather
+    than written and reported dead."""
+    from ..lines import page_lines
+    from ..refs import norm_ref
+    from ..rulings import Malformed, set_transposition
+
+    ref = norm_ref(a.ref)
+    alto = a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml"
+    if not alto.exists():
+        raise click.UsageError(f"{ref} has no gt/ocr/ page")
+    ids = [r.get("line_id") for r in page_lines(alto, a.root, ref=ref)]
+    for line in (a.first, a.second):
+        if line not in ids:
+            raise click.UsageError(f"{ref} has no line {line}")
+    if ids.index(a.second) != ids.index(a.first) + 1:
+        raise click.UsageError(f"{a.second} is not the line after {a.first}: a "
+                               "transposition swaps two consecutive lines")
+    try:
+        row = set_transposition(a.root, ref, a.first, a.second, a.note,
+                                commit=a.commit)
     except Malformed as e:
         raise click.UsageError(str(e)) from None
     out(a, [row])

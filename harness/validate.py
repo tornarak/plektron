@@ -2034,6 +2034,67 @@ def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
                             "row(s) for this page — a correction does not re-derive")
 
 
+def _rule_transpositions(root, q, ctx, r: Report, ratified: bool) -> None:
+    """Two lines the print sets the wrong way round, and the row that says so.
+
+    **Only `rulings/transpositions.md` reorders the print**, and it never moves
+    it: the lines stay where the page sets them, each in a `<seg
+    type="transposed">`, and a `<transpose>` names the two in reading order. Its
+    `<listTranspose>`'s rank re-derives from the row, counted per page. A
+    reordered segment no `<transpose>` names, or a `<transpose>` pointing past
+    its two segments, is an order nobody can trace back to a ruling."""
+    segs = {el.get(XML_ID): el for el in root.iter(q("seg"))
+            if el.get("type") == "transposed"}
+    named: dict[str, int] = {}
+    seen: dict[str, int] = {}
+    for lt in root.iter(q("listTranspose")):
+        resp = lt.get("resp")
+        ranked = resp in (PROPOSED, ADOPTED)
+        if not ranked:
+            r.errors.append(f"PROVENANCE: <listTranspose> resp={resp!r} — a reading "
+                            f"order is {PROPOSED} or {ADOPTED}, from its row's status "
+                            "in rulings/transpositions.md")
+        for tr in lt.iter(q("transpose")):
+            targets = [(ptr.get("target") or "").lstrip("#") for ptr in tr.iter(q("ptr"))]
+            if len(targets) != 2 or not all(t in segs for t in targets):
+                r.errors.append(f"TRANSPOSE: <transpose> points at {targets} — two "
+                                "<seg type=\"transposed\"> of this page")
+                continue
+            for t in targets:
+                named[t] = named.get(t, 0) + 1
+            if not ranked:
+                continue
+            seen[resp] = seen.get(resp, 0) + 1
+            if ratified and resp == PROPOSED:
+                r.worklist.append(f"unratified transposition: {targets} still at "
+                                  f"{PROPOSED}")
+    for xid in segs:
+        if named.get(xid) != 1:
+            r.errors.append(f"TRANSPOSE: <seg type=\"transposed\"> {xid!r} is named "
+                            f"by {named.get(xid, 0)} <transpose>s — one")
+    if not seen:
+        return
+    known = ctx is not None and ctx.get("root") and ctx.get("page_ref")
+    if not known:
+        if ADOPTED in seen:
+            r.errors.append(f"PROVENANCE: a <listTranspose> claims {ADOPTED}, which "
+                            "only rulings/transpositions.md can back, and this run "
+                            "has no root to read it from")
+        return
+    from .refs import norm_ref
+    from .rulings import transpositions
+    page = norm_ref(ctx["page_ref"])
+    rows: dict[str, int] = {}
+    for (ref, _a, _b), t in transpositions(Path(ctx["root"])).items():
+        if ref == page:
+            rows[t.rank] = rows.get(t.rank, 0) + 1
+    for resp, n in sorted(seen.items()):
+        if n > rows.get(resp, 0):
+            r.errors.append(f"PROVENANCE: {n} transposition(s) at {resp}, and "
+                            f"rulings/transpositions.md has {rows.get(resp, 0)} such "
+                            "row(s) for this page — a reading order does not re-derive")
+
+
 def _rule_milestones(root, q, ctx, r: Report) -> None:
     """An id must exist in the ToC — that is the hard check. Falling outside the
     supplied window is only a warning: the window is keyed to a predicted folio,
@@ -2290,6 +2351,7 @@ def validate(tei_path: Path, ctx: dict | None = None,
         block-kinds         a ruled block's rank; #gt re-derived from rulings/blocks.md
         patches             structure only where a patch set it; its rank re-derived
         errata              a <choice> is sic and corr; corr's rank re-derived
+        transpositions      a reordered <seg> pair named once; its rank re-derived
         notes             marker/note pairing, and the printed marker's shape
         figures             <figure n> against the page's own printed numbers
         tier1-facs          a cited OCR line must be one the page supplies
@@ -2378,6 +2440,9 @@ def validate(tei_path: Path, ctx: dict | None = None,
 
     # ── rule: errata ─────────────────────────────────────────────────────────
     _rule_errata(root, q, ctx, r, ratified)
+
+    # ── rule: transpositions ─────────────────────────────────────────────────
+    _rule_transpositions(root, q, ctx, r, ratified)
 
     # ── rule: notes ──────────────────────────────────────────────────────────
     _rule_notes(root, q, ctx, r)

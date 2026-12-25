@@ -49,6 +49,7 @@ from harness.validate import (
     _rule_seam_shape,
     _rule_tier1_facs,
     _rule_tier1_unglossed,
+    _rule_transpositions,
     _rule_unexpanded_handle,
 )
 
@@ -482,6 +483,33 @@ class TestErrata:
         _rule_errata(page(f"<pb n='1'/><p><corr resp='{PROPOSED}'>the</corr></p>"),
                      q, None, r, False)
         assert "outside a <choice>" in only(r)
+
+
+class TestTranspositions:
+    PAIR = ("<p><seg type='transposed' xml:id='a'>one</seg>\n"
+            "<seg type='transposed' xml:id='b'>two</seg>{meta}</p>")
+
+    def meta(self, resp=PROPOSED, targets=("b", "a")):
+        ptrs = "".join(f"<ptr target='#{t}'/>" for t in targets)
+        return f"<listTranspose resp='{resp}'><transpose>{ptrs}</transpose></listTranspose>"
+
+    def test_a_proposed_reading_order_needs_no_store(self):
+        r = Report()
+        _rule_transpositions(page("<pb n='1'/>" + self.PAIR.format(meta=self.meta())),
+                             q, None, r, False)
+        assert not r.errors
+
+    def test_a_reading_order_is_never_a_rule(self):
+        r = Report()
+        _rule_transpositions(page("<pb n='1'/>" + self.PAIR.format(
+            meta=self.meta(resp=RULED))), q, None, r, False)
+        assert "from its row's status" in only(r)
+
+    def test_a_reordered_segment_nothing_names_is_refused(self):
+        r = Report()
+        _rule_transpositions(page("<pb n='1'/>" + self.PAIR.format(meta="")),
+                             q, None, r, False)
+        assert any("named by 0" in e for e in r.errors)
 
 
 class TestPatches:
