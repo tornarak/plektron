@@ -125,3 +125,20 @@ def test_every_mark_is_licensed(report):
         "this is not mechanically fixable — the reading is wrong, or §2.6 needs "
         "the pair added by a human who checked the raster."
     )
+
+
+def test_a_texts_alias_table_is_judged_by_that_texts_licence():
+    """A shared card takes the workspace's rules, but its `## aliases: STEM`
+    holds forms that text prints: the Materials' ў (у + breve) is licensed by
+    their table and by no table The Chukchee reads."""
+    import unicodedata
+
+    from harness import keying
+    from harness.detectors import unlicensed_marks
+    from harness.normalize import _with_table_rules
+    form = unicodedata.normalize("NFD", "| Ја́нөт-lа́ўт | ckt | yes | |")
+    shared = keying.rules_for(PROJECT / "../edition/entities/sky/arcturus.md", PROJECT)
+    lines = ["## aliases", form, "## aliases: chukchi-materials", form]
+    got = [bool(unlicensed_marks(line, r))
+           for line, r in _with_table_rules(lines, shared, PROJECT)]
+    assert got == [False, True, False, False]

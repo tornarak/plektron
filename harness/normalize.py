@@ -647,6 +647,32 @@ def _filter_scoped(universe: list[Path], paths: list[Path]) -> list[Path]:
     return out
 
 
+_TEXT_TABLE_HEAD = re.compile(r"^##\s+aliases:\s+(\S+)\s*$")
+
+
+def _with_table_rules(lines: list[str], rules, root: Path):
+    """Each line with the rules it is judged by. **A text's alias table is that
+    text's**: a shared entity card is judged by the workspace's rules, as
+    `keying.rules_for` says, except under `## aliases: STEM`, whose forms are
+    the ones that text prints and are licensed by its table: the *Materials*'
+    ў is a sort of that book's notation, and no mark The Chukchee licenses."""
+    from .layout import PROJECT_JSON, stem, workspace_root
+    roots: dict[str, Path] | None = None
+    current = rules
+    for line in lines:
+        m = _TEXT_TABLE_HEAD.match(line)
+        if m:
+            if roots is None:
+                ws = workspace_root(root)
+                roots = ({stem(pj.parent): pj.parent for pj in ws.glob(f"*/{PROJECT_JSON}")}
+                         if ws is not None else {})
+            text = roots.get(m.group(1))
+            current = keying.rules(text) if text is not None else rules
+        elif line.startswith("## "):
+            current = rules
+        yield line, current
+
+
 def scan(root: Path = Path("."), paths: list[Path] | None = None,
          tick=None) -> dict:
     """Per-file conformance, without writing anything.
@@ -696,8 +722,10 @@ def scan(root: Path = Path("."), paths: list[Path] | None = None,
         # an ALTO's processing description records the fold table (`ď>ð`), which
         # names a mark on a base no licence covers and is no reading — licensing
         # the caron on р put every restored page's header in breach.
-        for lineno, line in enumerate(_mask_description(nfd, p).splitlines(), start=1):
-            for h in unlicensed_marks(line, rules):
+        for lineno, (line, line_rules) in enumerate(
+                _with_table_rules(_mask_description(nfd, p).splitlines(), rules, root),
+                start=1):
+            for h in unlicensed_marks(line, line_rules):
                 unlicensed.append({"path": rel, "line": lineno, **h})
         for h in _spacing_hits(text, commentary=p.suffix == ".json"):
             spacing.append({"path": rel, **h})
