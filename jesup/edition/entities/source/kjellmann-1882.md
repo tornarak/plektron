@@ -22,8 +22,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kjellmann | | yes | |
-| Kjelmann | | yes | |
+| Kjellmann | | no | his identification of a plant is this paper's; of a bird, a work the book does not name |
+| Kjelmann | | no | the same, misspelt |
 
 ## gloss
 
