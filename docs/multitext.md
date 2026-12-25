@@ -350,8 +350,10 @@ editions here, so each citation can land where it points (`harness/intertext.py`
 - **A page citation is linked by rule**, `#mz`, at render time: `p. N` after a
   text-linked source goes to the run and folio anchor the Materials' own locator
   gives. A folio it cannot place stays print: 72 linked and 8 not on
-  2026-12-01, the 8 all on leaves not yet keyed. `Ibid.`, a plate and the title
-  in quotes are left as print.
+  2026-12-01, the 8 all on leaves not yet keyed. The page may also stand in
+  parentheses after the title, `my “Chukchee Materials” (p. 60)` (3-036, the
+  autobiography that is No. 10) and `(p. 52)` (1-068), and is linked the same
+  way. `Ibid.` and a plate are left as print.
 
 ## Zoning by rule, off the text layer
 

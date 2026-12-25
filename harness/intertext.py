@@ -99,12 +99,15 @@ def sources(root: Path) -> dict[str, Path]:
 
 #: An entity link to a source, then its page: `, p. 350`, `, pp. 75- 76`,
 #: `,. p. 120`, `, p 33`. Only the first number is the address.
+#: **Or the page in parentheses after the title**, quoted or not: `my “Chukchee
+#: Materials” (p. 60)` (3-036), `(p. 52)` (1-068) — the one other shape the book
+#: gives a page of the Materials, two citations of the 85.
 #: The span's body may hold no other link: a lazy `.*?` would otherwise stretch
 #: past its own `</a>` to a later one and hand that one's page to this source.
 _CITE = re.compile(
     r'(<a class="rs ent[^"]*"[^>]*\bdata-ref="(?P<ref>[^"]+)"[^>]*>'
     r'(?:(?!</?a[\s>]).)*</a>)'
-    r'(?P<sep>,\.?\s*)(?P<p>pp?\.?\s*)(?P<n>\d+)', re.S)
+    r'(?P<sep>,\.?\s*|[”’]?\s*\(\s*)(?P<p>pp?\.?\s*)(?P<n>\d+)', re.S)
 
 
 def link_citations(html: str, root: Path, cited: dict[str, Path] | None = None) -> tuple[str, int, int]:

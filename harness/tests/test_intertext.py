@@ -65,3 +65,14 @@ def test_a_text_link_names_a_sibling_or_nothing(tmp_path):
     assert intertext.target("two/n4", tmp_path / "one") == (tmp_path / "two", "n4")
     assert intertext.target("two", tmp_path / "one") == (tmp_path / "two", "")
     assert intertext.target("three", tmp_path / "one") is None
+
+
+def test_a_page_in_parentheses_after_the_title_is_read(monkeypatch):
+    """3-036's `my “Chukchee Materials” (p. 60)` and 1-068's `(p. 52)`."""
+    _place(monkeypatch, {60, 52})
+    for tail, n in (("” (p. 60), he tells", "60"), (" (p. 52), a man", "52")):
+        out, linked, _ = intertext.link_citations(
+            "my “" + _rs("source:bogoras-1900", "Chukchee Materials") + tail,
+            Path("."), CITED)
+        assert linked == 1 and f"#folio-{n}" in out
+        assert f'>p. {n}</a>)' in out, "the parenthesis stays print"
