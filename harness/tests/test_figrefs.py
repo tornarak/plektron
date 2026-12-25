@@ -438,6 +438,16 @@ def test_the_deictic_page_reference():
     assert _printed("from twelve to fifteen years. See also p. 75.") == ["page::75"]
 
 
+def test_a_comma_opens_the_clause_as_a_stop_does():
+    """3-029's note 4, and the nine like it: the cue follows a comma."""
+    assert _printed("Concerning the contradictory ideas of the Chukchee, "
+                    "compare also p. 336.") == ["page::336"]
+    assert _printed("by biting them in the ear, cf. p. 84.") == ["page::84"]
+    assert not [x for x in figrefs.scan("Compare Nelson, Plate LXX, Fig. 12, p. 184.")
+                if x["kind"] == "page"], (
+        "a name between the cue and the locator is still a citation")
+
+
 def test_a_page_run_is_a_link_each():
     """The List of Illustrations' rule, unchanged: one link for `pp. 33, 161`
     would have to pick one of two."""

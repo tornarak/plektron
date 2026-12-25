@@ -120,8 +120,15 @@ _CHAP_HEAD = re.compile(r"\bChapters?\.?\s+(?=[IVXLC])")
 #: published in my “Chukchee Materials” (p. 52)` on `1-068`, which is Bogoras's
 #: other book. Both print a bare `(p. N)` and both are excluded because no cue
 #: opens them.
+#:
+#: **A comma opens the clause too**: `Concerning the contradictory ideas of the
+#: Chukchee, compare also p. 336.` (3-029), `…by biting them in the ear, cf.
+#: p. 84.` The cue still has to reach the locator with nothing between, so the
+#: citation shapes above stay out — `Compare Nelson, Plate LXX, …, p. 184` puts a
+#: name between them. Measured 2026-12-25 over the generated pages: the comma
+#: admitted 10, every one a page of this book (41 to 669), none a citation.
 _PAGE_HEAD = re.compile(
-    r"(?:^|[.;:—]|\()\s*[¹²³⁴⁵⁶⁷⁸⁹]?\s*"
+    r"(?:^|[.;:—,]|\()\s*[¹²³⁴⁵⁶⁷⁸⁹]?\s*"
     r"(?:[Ss]ee|[Cc]ompare|[Cc]f\.)\s+(?:also\s+)?"
     r"pp?\.\s*(?=\d)")
 
