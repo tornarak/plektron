@@ -15,6 +15,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Sarychev | | no | |
+| Sarytcheff | | no | the surname as the book prints it |
 
 ## gloss
 

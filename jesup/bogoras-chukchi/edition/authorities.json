@@ -147,7 +147,10 @@
     },
     {
       "key": "sarytcheff1802",
-      "cited_as": [],
+      "cited_as": [
+        {"name": "Sarytcheff", "volume": "I", "short_title": null},
+        {"name": "Sarytcheff", "volume": "II", "short_title": null}
+      ],
       "author": "Gavriil Sarychev",
       "author_printed": "named",
       "title": "Путешествіе флота капитана Сарычева по Сѣверо-Востооной части Сибири, Ледовитому Морю и Восточному Океану, впродолженіе восьми лѣтъ при Географической, Астрономической и Морской экспедиціи, ывшей подъ начальствомъ флота капитана Биллингса съ 1785 по 1793 годъ",
@@ -699,6 +702,16 @@
           "name": "Dall",
           "volume": "I",
           "short_title": null
+        },
+        {
+          "name": "Dall",
+          "volume": null,
+          "short_title": "Alaska and its Resources"
+        },
+        {
+          "name": "Dall",
+          "volume": null,
+          "short_title": "Alaska"
         }
       ],
       "author": "William Healey Dall",
@@ -3097,7 +3110,8 @@
       "key": "andriyevich1889",
       "cited_as": [
         {"name": "Andriyevich", "volume": "I", "short_title": null},
-        {"name": "Andriyevich", "volume": "II", "short_title": null}
+        {"name": "Andriyevich", "volume": "II", "short_title": null},
+        {"name": "Andrieyevich", "volume": "I", "short_title": null}
       ],
       "author": "В. К. Андріевичъ",
       "author_printed": "named",

@@ -101,7 +101,14 @@ def cited(name: str, after: str, rows: Iterable[dict]) -> str:
     `Hough, Armor` names three works and matches none of their sigla, so it comes
     back empty and the reader is asked.
     """
+    rows = list(rows)
     cand = [r for r in rows if r.get("name") == name]
+    # **A full name cites by its surname**, which is what the sigla hold: `Franz
+    # Boas, Central Eskimo, p. 582` is the siglum `Boas` with a given name in
+    # front. Only where the whole name is no siglum, so a siglum that is itself
+    # two words still answers for itself.
+    if not cand and " " in name:
+        cand = [r for r in rows if r.get("name") == name.split()[-1]]
     keys = {r["key"] for r in cand}
     if not keys:
         return ""

@@ -19,6 +19,7 @@
 | Andriyevich II | | yes | |
 | Andriyevich I | | yes | |
 | Andriyevich | | yes | |
+| Andrieyevich | | yes | the spelling chukchi-3-154 prints |
 
 ## gloss
 
