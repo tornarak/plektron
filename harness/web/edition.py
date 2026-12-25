@@ -2981,6 +2981,7 @@ def lexicon_card(request: Request, name: str):
         "note": (ui.gloss_html(rec["note"], stores.load(root), _base(request))
                  if rec else ""),
         "seen_by": sorted(f for f, r in store.items() if r["see"] == form),
+        "names": _named(root, form, _base(request)),
         **_reading(root, form),
     }
     if _partial(request):
@@ -3023,6 +3024,25 @@ def lexicon_card(request: Request, name: str):
                          "Contents." if refs else "")),
              **ctx),
     )
+
+
+def _named(root, form: str, base: str) -> list[dict]:
+    """The entries the encyclopedia says this form names, as `{id, title, url}`.
+
+    A page links `Kavraˊlɪn` to the Kavralit and its card said nothing of it: the
+    word and the thing it names were two cards with no road between them. The
+    claim is the alias table's, read by `entities.match` over the form alone, so
+    the case ladder that reaches `Kavraˊlɪn` from the row `kavraˊlɪn` on a page
+    reaches it here too. A contested form lists every claimant, the card's own
+    "one of these"; nothing is chosen among them.
+    """
+    from ..entities import alias_index, match
+    store = stores.load(root)
+    hits = [h for h in match(form, alias_index(store))
+            if h["start"] == 0 and h["end"] == len(form)]
+    ids = hits[0]["ids"] if hits else []
+    return [{"id": i, "title": (store.get(i) or {}).get("canonical") or i,
+             "url": f"{base}/{addresses.entity(i)}"} for i in ids]
 
 
 def _native_form(native: dict, form: str) -> dict | None:

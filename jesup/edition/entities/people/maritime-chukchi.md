@@ -56,6 +56,8 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Maritime Chukchee | | once | |
+| Cape Chukchee | | yes | the Russians' name for them |
+| Kavralin | | yes | the Russians' name for them, from kavraˊlɪt |
 
 ## aliases: chukchi-materials
 

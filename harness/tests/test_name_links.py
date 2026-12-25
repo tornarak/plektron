@@ -88,3 +88,16 @@ def test_i_and_j_are_one_initial(root):
     """`D. I.` and `D. J. Melikoff`, `Mr. I.` and `Mr. J. Kelly`: one man each."""
     assert linked(root, "D. J. Melikoff writes") == ["D. J. Melikoff"]
 
+
+
+def test_a_forms_card_names_the_entries_that_claim_it(root):
+    """The road from a word to the thing it names: `Kavraˊlɪn` on a page links
+    the Kavralit, and its lexicon card says so. The case ladder reaches the card's
+    capitalised form from a lower-case row, as it reaches the page's."""
+    from harness.web.edition import _named
+    entry(root, "people:kavralit", canonical="Kavraˊlɪt",
+          aliases=[("kavraˊlɪn", True, "ckt")])
+    got = _named(root, "Kavraˊlɪn", "/edition")
+    assert [(n["id"], n["url"]) for n in got] == [
+        ("people:kavralit", "/edition/entity/people/kavralit")]
+    assert _named(root, "nothing", "/edition") == []

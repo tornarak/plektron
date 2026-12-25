@@ -33,6 +33,12 @@
 {%- if reading.gloss and reading.note %} — {% endif %}{{ reading.note }}
 <span class='resp' title="a model's reading of the page, checked by no one">#llm</span></div>
 {% endif %}
+{# The entries the form names, as the encyclopedia's alias table says (`_named`):
+   the road from the word to the thing, which the page's own link already takes. #}
+{% if names %}
+<div class='meta'>names {% for n in names %}<a class='rs ent' data-ref='{{ n.id }}'
+href='{{ n.url }}'>{{ n.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</div>
+{% endif %}
 {% if word %}
 <div class='meta'>another spelling of <a class='tier1 lex' data-key='{{ word }}'
 href='{{ base }}/{{ addr.lexicon(word) }}'>{{ word }}</a></div>
