@@ -38,6 +38,7 @@ from . import keying
 from .keying import Rules
 from .layout import hyphen_leads, stem_for
 from .parallel import ptrack
+from .russian import lemma
 
 # **The tables this module reads are data, not constants**: a text's `keying.Rules`,
 # composed from its workspace's `config/keying.json` and its own (`keying.py`). The
@@ -359,6 +360,9 @@ _CLOSERS = "\"')]}\u00bb”’"
 #: rather than of a sentence head.
 _SENTENCE_END = ".!?"
 
+#: What opens a quotation: the *Materials*' «…» and „…“, and English “…“.
+_OPENERS = "\u00ab\u201e\u201c"
+
 
 def opens_sentence(text: str, at: int) -> bool:
     """Is the token at offset `at` the first word of its sentence?
@@ -374,6 +378,14 @@ def opens_sentence(text: str, at: int) -> bool:
     the caller uses this as one of two conditions and never on its own.
     """
     i = at - 1
+    while i >= 0 and text[i].isspace():
+        i -= 1
+    # **An opening quotation mark opens a sentence of its own**: direct speech
+    # starts on a capital wherever it stands in the frame (`говоритъ: «Напрасно!»`,
+    # `said, “Never”`), and read as mid-sentence, every reply in a tale's dialogue
+    # ranked as a capital no position explains.
+    if i >= 0 and text[i] in _OPENERS:
+        return True
     while i >= 0 and (text[i].isspace() or text[i] in _CLOSERS):
         i -= 1
     return i < 0 or text[i] in _SENTENCE_END
@@ -1465,6 +1477,8 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     base, full = _base_lexicon(root), _lexicon(root)
     counts: dict[str, int] = {}
     folded: dict[str, int] = {}
+    spelt: dict[str, dict[str, int]] = {}
+    dictionary: set[str] = set()
     where: dict[str, str] = {}
     initial: dict[str, int] = {}
     for ref in ptrack(all_refs(root, "gt/ocr"), tick):
@@ -1524,11 +1538,21 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
             # on one axis and a new row can be attributed to it.
             if not lexicon_miss(tok, frozenset(), admit_foreign=True, rules=rules):
                 continue
-            counts[tok] = counts.get(tok, 0) + 1
-            folded[tok.lower()] = folded.get(tok.lower(), 0) + 1
+            # **One word, not one per case.** A Russian word is counted under its
+            # lemma (`russian.lemma`), so the stoplist cuts «бѣжали», «бѣжалъ» and
+            # «бѣжать» together and a name's every case ranks as one row: counted
+            # by spelling, the cut caught each word's commonest forms and the head
+            # of the list was its rarer cases. A token that is not Russian prose,
+            # English or a native form, is its own key, as it was.
+            key, is_known, is_proper = lemma(tok)
+            if is_known and not is_proper:
+                dictionary.add(key)
+            counts[key] = counts.get(key, 0) + 1
+            folded[key.lower()] = folded.get(key.lower(), 0) + 1
+            spelt.setdefault(key, {})[tok] = spelt.setdefault(key, {}).get(tok, 0) + 1
             if opens_sentence(draft, m.start()):
-                initial[tok] = initial.get(tok, 0) + 1
-            where.setdefault(tok, ref)
+                initial[key] = initial.get(key, 0) + 1
+            where.setdefault(key, ref)
     rows = [{"token": t, "count": c, "first_seen": where[t]}
             for t, c in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
     if common is None:
@@ -1543,8 +1567,14 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     # as a full worklist on a corpus too small to have made a stoplist of.
     floor = ranked[min(common, len(ranked)) - 1][1] if ranked and common > 0 else 0
     cut = {w for w, c in ranked if c >= floor} if common > 0 else set()
-    kept = [{**r, "initial": initial.get(r["token"], 0)}
-            for r in rows if r["token"].lower() not in cut]
+    # A row is named by its commonest spelling and lists the others, so a key,
+    # which is no word the book prints, never stands where a reader reads one.
+    def spelled(r):
+        forms = sorted(spelt[r["token"]].items(), key=lambda kv: (-kv[1], kv[0]))
+        return {**r, "token": forms[0][0], "key": r["token"],
+                "spellings": " ".join(f for f, _ in forms),
+                "initial": initial.get(r["token"], 0)}
+    kept = [spelled(r) for r in rows if r["token"].lower() not in cut]
     boundary = [{"form": w, "count": c} for w, c in ranked if w in cut]
     # **Both conditions, never either alone.** A form every one of whose
     # occurrences opens a sentence *and* which the dictionary carries is a
@@ -1574,6 +1604,29 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
              if r["count"] > 1 and r["initial"] == r["count"]
              and r["token"].lower() in base}
     rest = [r for r in kept if r["token"] not in heads]
+
+    # The store accounts for a word if it accounts for any spelling of it: a card
+    # holding «Колыма» accounts for the row whose commonest spelling is «Колымы».
+    # And by key: a card holding the base form «Павлуцкій» accounts for the row
+    # whose spellings are «Павлуцкаго», «Павлуцкому», which no card spells.
+    ent_keys = {lemma(f)[0].lower() for f in ents}
+
+    # **The Russian dictionary is the floor the English one is here**: a row
+    # whose key the Russian dictionary holds as a common word, and whose every
+    # spelling is lower case, is vocabulary, «ведутъ» [they lead], «палатку» [a
+    # tent]. A capital keeps a row on the list whatever the dictionary says, for
+    # `--common`'s own reason: a name shares its spelling with a word
+    # («Сухарномъ», the place; «сухарный», of rusks). Named, not dropped.
+    def vocabulary(r):
+        # A capital at a sentence head is the printer's, so only capitals the
+        # sentence heads do not account for keep a known word on the list.
+        caps = sum(c for f, c in spelt[r["key"]].items() if f[:1].isupper())
+        return r["key"] in dictionary and caps <= r["initial"]
+
+    def accounted(r):
+        return r["key"].lower() in ent_keys or any(
+            not lexicon_miss(f, ents, admit_foreign=True, rules=rules)
+            for f in r["spellings"].split())
     # `forms` and `spellings` count two different things and are both here
     # because either alone reads as the other: the cut ranks folded forms, the
     # rows are spellings, and 8,287 forms can keep 8,937 spellings without
@@ -1592,11 +1645,9 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
             # when the store has never seen it. The floor has to be the same one
             # the rows were gathered under or the two halves are asking
             # different questions of the same list.
-            "tokens": [r for r in rest
-                       if lexicon_miss(r["token"], ents, admit_foreign=True, rules=rules)],
-            "suppressed": [r for r in rest
-                           if not lexicon_miss(r["token"], ents,
-                                               admit_foreign=True, rules=rules)],
+            "tokens": [r for r in rest if not accounted(r) and not vocabulary(r)],
+            "suppressed": [r for r in rest if accounted(r)],
+            "known": [r for r in rest if not accounted(r) and vocabulary(r)],
             "sentence_heads": [r for r in kept if r["token"] in heads]}
 
 

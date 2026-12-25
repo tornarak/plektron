@@ -43,6 +43,7 @@ after the last hyphen declines: «Нижне-Колымскъ», «Нижне-К
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from functools import lru_cache
 
@@ -135,3 +136,99 @@ def variants(form: str) -> tuple[str, ...]:
         for c in _cases(s):
             out[_nfd(c)] = None
     return tuple(out)
+
+
+
+# ------------------------------------------- the other direction: a word's lemma
+
+#: The letters a Russian prose word is made of, NFD: the plain alphabet, the
+#: pre-reform і ѣ ѳ ѵ, and the two marks й and ё decompose into. A token holding
+#: anything else, a stress accent or a native letter, is not Russian prose to
+#: this module, which is how the *Materials* spell a native name.
+_PROSE = frozenset("абвгдежзийклмнопрстуфхцчшщъыьэюяіѣѳѵ") | {"\u0306", "\u0308"}
+
+#: Every ending the declension table holds, longest first: an unknown word's key.
+_ENDINGS = tuple(sorted({_nfd(e) for t in (_HARD, _SOFT, _YOT, _A, _YA, _O, _E, _ADJ)
+                         for e in t}, key=len, reverse=True))
+
+#: pymorphy3's tags for a proper noun: a first name, surname, patronymic, place,
+#: organisation, trade name.
+_PROPER = frozenset({"Name", "Surn", "Patr", "Geox", "Orgn", "Trad"})
+
+
+def is_prose(token: str) -> bool:
+    """True when `token` is spelt in Russian prose letters alone (NFD)."""
+    return bool(token) and set(_nfd(token).lower()) <= _PROSE
+
+
+def modern(word: str) -> str:
+    """A pre-reform spelling in the 1918 orthography, lower case, NFC: what a
+    modern Russian dictionary can look up. The map is the reform's own: ѣ → е,
+    і → и, ѳ → ф, ѵ → и; the hard sign goes at a word's end; the adjective's
+    «-аго/-яго» is «-ого/-его», its plural «-ыя/-ія» «-ые/-ие»; a prefix ending in
+    з takes с before a voiceless consonant («разсказъ» → «рассказ»)."""
+    w = unicodedata.normalize("NFC", _nfd(word).lower())
+    w = w.translate(str.maketrans({"ѣ": "е", "і": "и", "ѳ": "ф", "ѵ": "и"}))
+    w = re.sub(r"ъ$", "", w)
+    w = re.sub(r"([^\W\d_]{2,})аго$", r"\1ого", w)
+    w = re.sub(r"([^\W\d_]{2,})яго$", r"\1его", w)
+    w = re.sub(r"([^\W\d_]{2,})ыя$", r"\1ые", w)
+    w = re.sub(r"([^\W\d_]{2,})ия$", r"\1ие", w)
+    return re.sub(r"^(бе|во|и|ра|ро|че)з(?=[кпстфхцчшщ])", r"\1с", w)
+
+
+@lru_cache(maxsize=1)
+def _morph():
+    import pymorphy3
+    return pymorphy3.MorphAnalyzer()
+
+
+@lru_cache(maxsize=65536)
+def lemma(token: str) -> tuple[str, bool, bool]:
+    """`(key, known, proper)` for a printed Russian word: its dictionary form, in
+    the modern spelling; whether the dictionary holds the word; whether its best
+    reading is a proper noun.
+
+    **For a count, not a link.** «бѣжали», «бѣжалъ», «бѣжать» are one key, and so
+    is a name's every case, so a frequency table counts each word once. A word the
+    dictionary does not hold still gets pymorphy3's guessed lemma, which is how a
+    native name declined in Russian («Пенелькута», «Пенелькутомъ») is one row. A
+    link still goes through `variants`, the forward rule from a reviewed base form.
+
+    **Case is kept in the key**: a capitalized spelling's key is capitalized, so a
+    place («Сухарномъ») is never counted under the adjective («сухарный») it
+    happens to share a lemma with. A token that is not Russian prose, a native
+    form or English, is its own key, unknown and not proper.
+    """
+    t = _nfd(token)
+    if "-" in t and is_prose(t.replace("-", "")):
+        joined = t.replace("-", "")
+        # **A hyphen the dictionary can explain.** Joined, a known word is a
+        # line-break hyphen left inside it («при-шелъ», «чело-вѣкъ»): the word's
+        # own lemma. Apart, known words are the particles the old spelling
+        # hyphenated where the new writes them separately («тотъ-же»,
+        # «что-нибудь»): vocabulary, under the token itself.
+        if _morph().word_is_known(modern(joined)):
+            return lemma(joined)
+        parts = [modern(x) for x in t.split("-") if x]
+        if parts and all(_morph().word_is_known(x) for x in parts):
+            return t.lower(), True, False
+    if not is_prose(t):
+        return t, False, False
+    w = modern(t)
+    p = _morph().parse(w)[0]
+    known = _morph().word_is_known(w)
+    # **An unknown word is cut, not guessed.** Its readings are the analyser's
+    # guesses, and they vary with the ending: «Пенелькута» is guessed a feminine
+    # nominative, «Пенелькутомъ» a masculine instrumental, «Пенелькутъ» the
+    # lemma «пенельчь». So it loses the longest ending of the declension table
+    # instead, which every case of a name declined in Russian agrees on.
+    if known:
+        key = p.normal_form
+    else:
+        low = t.lower()
+        cut = next((e for e in _ENDINGS if low.endswith(e) and len(low) - len(e) >= _MIN_STEM), "")
+        key = low[:len(low) - len(cut)]
+    if t[:1].isupper():
+        key = key[:1].upper() + key[1:]
+    return key, known, bool(_PROPER & set(p.tag.grammemes))

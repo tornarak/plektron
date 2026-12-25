@@ -70,3 +70,32 @@ def test_a_row_another_card_calls_native_climbs_the_ladder_alone():
     assert not entities.is_russian(idx[form])
     assert entities.match(nfd("парень и Пареня"), idx) == []
     assert [h["text"] for h in entities.match(form, idx)] == [form]
+
+
+def test_a_printed_word_is_counted_under_its_lemma_whatever_its_ending():
+    key = lambda w: russian.lemma(nfd(w))[0]
+    assert {key(w) for w in ("бѣжали", "бѣжалъ", "бѣжать")} == {"бежать"}
+    assert {key(w) for w in ("Колыма", "Колымы", "Колымѣ")} == {"Колыма"}
+    assert russian.lemma(nfd("Колымѣ"))[2]                    # a proper noun
+    # An unknown word is cut, not guessed: a native name declined in Russian.
+    assert {key(w) for w in ("Пенелькута", "Пенелькутомъ", "Пенелькутъ")} == {nfd("Пенелькут")}
+    # Case is kept in the key: the place is not the adjective.
+    assert key("Сухарномъ") != key("сухарнаго")
+
+
+def test_the_pre_reform_spelling_is_looked_up_in_the_modern_one():
+    assert russian.modern(nfd("разсказъ")) == "рассказ"
+    assert russian.modern(nfd("добраго")) == "доброго"
+    assert russian.modern(nfd("бѣлыя")) == "белые"
+
+
+def test_only_russian_prose_is_looked_up():
+    for w in ("Рэ́мкыlын", "Kjellmann", "reindeer", "ђык"):
+        assert russian.lemma(nfd(w)) == (nfd(w), False, False)
+
+
+def test_an_opening_quote_opens_a_sentence():
+    from harness.detectors import opens_sentence
+    text = nfd("говоритъ: «Напрасно!» и Колыма")
+    assert opens_sentence(text, text.index(nfd("Напрасно")))
+    assert not opens_sentence(text, text.index(nfd("Колыма")))
