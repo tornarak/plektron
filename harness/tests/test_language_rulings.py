@@ -188,6 +188,48 @@ def test_the_generator_writes_the_glyphs_at_gt_and_the_gate_rederives_them(tmp_p
     assert [e for e in _errors(tmp_path, forged) if "#gt" in e]
 
 
+# --- phrases: a row of several words -------------------------------------------
+
+PHRASE_BLOCKS = [("MainZone-P", lines_at([nfd("He keeps the Qoˊrên"),
+                                          nfd("vaˊɪrg̣ɪn, the Reindeer Being; not Qoˊrên alone.")]))]
+
+
+def _phrase_page(tmp_path: Path, status: str = "proposed") -> str:
+    _table(tmp_path, rulings.LANG_FORMS, FORMS,
+           [f"| Qoˊrên vaˊɪrg̣ɪn | ckt | {status} | |", "| Qoˊrên | ckt | proposed | |"])
+    stores(tmp_path, "1-021", PHRASE_BLOCKS)
+    doc, _ = gen.build("1-021", tmp_path)
+    return doc
+
+
+def test_a_phrase_row_is_set_round_its_words_across_a_line(tmp_path):
+    """The words keep their own spans inside; the phrase claims only that they are
+    one, at its row's rank. A word of it standing alone is not the phrase."""
+    doc = _phrase_page(tmp_path)
+    m = re.search(r'<phr resp="#llm">(.*?)</phr>', doc, re.S)
+    assert m and " ".join(re.sub(r"<[^>]+>", "", m.group(1)).split()) \
+        == nfd("Qoˊrên vaˊɪrg̣ɪn")
+    assert '<foreign xml:lang="ckt" resp="#llm">' in m.group(1)
+    assert doc.count("<phr ") == 1
+    assert rulings.phrases(tmp_path) == {nfd("Qoˊrên vaˊɪrg̣ɪn"): ("ckt", "proposed")}
+    assert not [e for e in _errors(tmp_path, doc) if "phr" in e]
+
+
+def test_a_gt_phrase_the_table_no_longer_ratifies_fails(tmp_path):
+    doc = _phrase_page(tmp_path, "ratified")
+    assert '<phr resp="#gt">' in doc and not [e for e in _errors(tmp_path, doc)
+                                              if "phr" in e]
+    _table(tmp_path, rulings.LANG_FORMS, FORMS,
+           ["| Qoˊrên vaˊɪrg̣ɪn | ckt | proposed | |"])
+    assert [e for e in _errors(tmp_path, doc) if "<phr>" in e]
+
+
+def test_a_phrase_spaced_twice_is_refused(tmp_path):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Qoˊrên  vaˊɪrg̣ɪn | ckt | proposed | |"])
+    with pytest.raises(rulings.Malformed, match="one space"):
+        rulings.languages(tmp_path)
+
+
 # --- the pass: pending, and a reader's batch merged ---------------------------
 
 

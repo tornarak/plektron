@@ -453,6 +453,18 @@ def test_a_tier1_form_becomes_a_lexicon_link(tmp_path):
     assert got["forms"] == [unicodedata.normalize("NFD", "Uweˊlen")]
 
 
+def test_a_phrase_holds_its_words_links_and_is_keyed_single_spaced(tmp_path):
+    """A `<phr>` set across a printed line keeps each word's own link inside,
+    and its key is the table's spelling, the line break folded to a space."""
+    got = render(tmp_path, '<p><phr resp="#llm"><foreign xml:lang="ckt" resp="#llm">'
+                           'Qoˊrên</foreign>\n  <foreign xml:lang="ckt" resp="#llm">'
+                           'vaˊɪrg̣ɪn</foreign></phr></p>')
+    key = unicodedata.normalize("NFD", "Qoˊrên vaˊɪrg̣ɪn")
+    assert f'<span class="phrase" data-key="{key}"' in unicodedata.normalize(
+        "NFD", got["html"])
+    assert got["html"].count('class="tier1 lex') == 2
+
+
 def test_an_unjudged_handle_links_the_same_word_to_the_same_card(tmp_path):
     """**A generated page links too.** The handle's glyphs came off adjudicated
     ground truth and are as settled as the collated page's; the only thing

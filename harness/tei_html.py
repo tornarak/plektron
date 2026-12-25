@@ -949,6 +949,16 @@ class Renderer:
             )
         return self._tier1(el, body, cls, why)
 
+    def el_phr(self, el) -> str:
+        """A phrase the language table rules as one (`rulings.phrases`): its
+        words keep their own spans inside, and `data-key` is the phrase as the
+        table spells it, single-spaced, whatever line breaks the page set in it.
+        Unframed at any rank, as a word's language is (`el_foreign`): the table's
+        rows are not ratified one by one."""
+        key = " ".join(unicodedata.normalize("NFD", "".join(el.itertext())).split())
+        return (f'<span class="phrase" data-key="{escape(key)}" title="a phrase">'
+                f'{self.inline(el)}</span>')
+
     def el_term(self, el) -> str:
         ident = el.get(XML_ID) or ""
         cls, why = _rank_marks(el)

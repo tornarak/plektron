@@ -2013,6 +2013,36 @@ def _rule_patches(root, q, ctx, r: Report, ratified: bool) -> None:
                             "re-derive")
 
 
+def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
+    """A `<phr>` is a phrase row of `forms.md`, and its rank re-derives from the
+    row: `#llm` proposed, `#gt` ratified. The text is the row's form, the page's
+    line breaks inside it folded to the row's single spaces."""
+    rows = None
+    if ctx is not None and ctx.get("root"):
+        from .rulings import phrases
+        rows = phrases(Path(ctx["root"]))
+    for el in root.iter(q("phr")):
+        text = " ".join(unicodedata.normalize("NFD", "".join(el.itertext())).split())
+        resp = el.get("resp")
+        if resp not in (PROPOSED, ADOPTED):
+            r.errors.append(f"PROVENANCE: <phr> {text!r}: resp={resp!r} — a phrase is "
+                            f"{PROPOSED} or {ADOPTED}, from its row's status in "
+                            "rulings/languages/forms.md")
+            continue
+        if ratified and resp == PROPOSED:
+            r.worklist.append(f"unratified phrase: {text!r} still at {PROPOSED}")
+        if resp != ADOPTED:
+            continue
+        if rows is None:
+            r.errors.append(f"PROVENANCE: <phr> {text!r} claims {ADOPTED}, which only "
+                            "rulings/languages/forms.md can back, and this run has no "
+                            "root to read it from")
+        elif (rows.get(text) or ("", ""))[1] != "ratified":
+            r.errors.append(f"PROVENANCE: <phr> {text!r} claims {ADOPTED}, but "
+                            "forms.md holds no ratified phrase of these words. "
+                            "Regenerate the page")
+
+
 def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
     """A correction of the source, and the row that makes it.
 
@@ -2387,6 +2417,7 @@ def validate(tei_path: Path, ctx: dict | None = None,
         block-kinds         a ruled block's rank; #gt re-derived from rulings/blocks.md
         patches             structure only where a patch set it; its rank re-derived
         errata              a <choice> is sic and corr; corr's rank re-derived
+        phrases             a <phr> is a phrase row; its rank re-derived
         transpositions      a reordered <seg> pair named once; its rank re-derived
         notes             marker/note pairing, and the printed marker's shape
         figures             <figure n> against the page's own printed numbers
@@ -2476,6 +2507,9 @@ def validate(tei_path: Path, ctx: dict | None = None,
 
     # ── rule: errata ─────────────────────────────────────────────────────────
     _rule_errata(root, q, ctx, r, ratified)
+
+    # ── rule: phrases ────────────────────────────────────────────────────────
+    _rule_phrases(root, q, ctx, r, ratified)
 
     # ── rule: transpositions ─────────────────────────────────────────────────
     _rule_transpositions(root, q, ctx, r, ratified)

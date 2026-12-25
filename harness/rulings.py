@@ -45,7 +45,8 @@ reads exactly like a question nobody answered.
 workspace's `rulings/languages/`, read through `layout.shared` like any store a
 text shares: the same form in another of the author's books is the same word.
 `forms.md` rules a form wherever it stands —
-`| form | lang | status | gloss | note |`, `gloss` optional (below) — and
+`| form | lang | status | word | gloss | gloss-note | note |`, the middle three
+optional (below); a form of several words is a phrase (`phrases`) — and
 `overrides.md` rules one occurrence,
 `| page | line | form | lang | status | note |`, the page book-qualified
 (`chukchi-1-044`) because the store is shared. `status` is `proposed` until a
@@ -750,6 +751,9 @@ def _lang_row(path: Path, no: int, form: str, lang: str, status: str) -> str:
     alone = len(codes) == 1 and (codes[0] == NOT_FOREIGN or codes[0] in LANGS)
     several = len(codes) > 1 and len(set(codes)) == len(codes) and all(
         c in LANGS and c not in (UNDETERMINED, SEVERAL) for c in codes)
+    if form != " ".join(form.split()):
+        raise Malformed(f"{path.name}:{no}: {form!r} — a phrase's words, one space "
+                        "between each")
     if not form or not (alone or several) or status not in LANG_STATUSES:
         raise Malformed(
             f"{path.name}:{no}: {form!r} {lang!r} {status!r} — a form; a langs.py "
@@ -874,6 +878,19 @@ def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
             raise Malformed(f"{path.name}:{no}: {form!r} is ruled twice")
         out[form] = (lang, status)
     return out
+
+
+def is_phrase(form: str) -> bool:
+    """A form of several words, `Qoˊrên vaˊɪrg̣ɪn`: a row about the run of them."""
+    return len(form.split()) > 1
+
+
+def phrases(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
+    """`{phrase: (lang, status)}`, the rows of `forms.md` whose form is several
+    words. No token is one, so none rules a word's language; `generate` sets the
+    phrase round the words wherever the page prints them in that order, and its
+    gloss is the phrase's, not any word's."""
+    return {f: v for f, v in languages(root).items() if is_phrase(f)}
 
 
 def language_overrides(root: Path = Path(".")) -> dict[tuple[str, str, str],

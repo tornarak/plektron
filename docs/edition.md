@@ -2794,6 +2794,16 @@ a reader of it. A form lengthened for expression (`Ђууу́к`) is a spelling 
 plain one (`Ђу́к`). A greeting of real words is an interjection with its literal
 sense after it: `interjection: "hello"; literally "you came?"`.
 
+**A phrase is a row of several words**, one space apart (`Qoˊrên vaˊɪrg̣ɪn`, "the
+Reindeer Being"), and its gloss is the phrase's, so each word keeps only what the
+page says of it. No token is a phrase, so the row rules no word's language;
+`generate` sets `<phr resp>` round the words wherever a block prints them in that
+order, across a line too, with each word's own `<foreign>` inside, and the rank
+re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the
+words carry theirs. The words' rows still hold the phrase as "a word of …" in
+their gloss-notes, from before phrases had rows; moving those onto phrase rows is
+the proofreaders'.
+
 **A spelling that is another spelling of a word names it, in the same table.**
 `word` is blank on a headword and names the headword on a variant (`Kukuˊlpɪn`
 → `Kukuˊlpin`, the printer's `На́рђынен` → `Ӈа́рђынен`), one step and never a

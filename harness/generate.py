@@ -1055,6 +1055,45 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
     return spans
 
 
+#: What may not stand either side of a phrase: a letter, a digit, a combining
+#: mark, the dot-above or a hyphen, any of which would put the match inside a
+#: longer word.
+_WORD_EDGE = r"\w\u0300-\u036f\u02d9-"
+
+
+def phrase_matcher(phrases: dict[str, tuple[str, str]]) -> re.Pattern | None:
+    """One pattern over every phrase row, longest first, so a phrase inside a
+    longer one is not matched at its head. Its words may stand on two lines."""
+    if not phrases:
+        return None
+    alts = (r"\s+".join(map(re.escape, f.split()))
+            for f in sorted(phrases, key=len, reverse=True))
+    return re.compile(f"(?<![{_WORD_EDGE}])(?:{'|'.join(alts)})(?![{_WORD_EDGE}])")
+
+
+def _phrase_spans(full: str, matcher: re.Pattern | None,
+                  phrases: dict[str, tuple[str, str]], seen: set[str] | None = None
+                  ) -> list[tuple[int, int, str, str]]:
+    """A `forms.md` phrase row, wherever the block prints its words in order:
+    `<phr resp>` round them, the words' own `<foreign>` spans nested inside, so
+    the phrase's claim and each word's are separate elements. **No `xml:lang`**:
+    the words carry their languages, and the phrase claims only that they are
+    one unit, at its row's rank. `seen` collects the rows that matched."""
+    if matcher is None:
+        return []
+    spans = []
+    for m in matcher.finditer(full):
+        form = " ".join(m.group().split())
+        lang_status = phrases.get(form)
+        if lang_status is None:
+            continue
+        if seen is not None:
+            seen.add(form)
+        spans.append((m.start(), m.end(),
+                      f'<phr resp="{rulings.LANG_RANK[lang_status[1]]}">', "</phr>"))
+    return spans
+
+
 def block_anchor(ref: str, rows: list[tuple[int, str]], by_index: dict[int, dict]
                  ) -> tuple[tuple[str, str, str], str]:
     """A band's `rulings/blocks.md` key — `(ref, first line @ID, last line @ID)` —
@@ -1693,6 +1732,8 @@ def build(ref: str, root: Path = Path("."),
     store, ents, autos = sh.store, sh.ents, sh.autos
     cited, sigla = sh.cited, sh.sigla
     lang_of = _lang_resolver(ref, root, recs, ents, consulted)
+    phrase_rows = rulings.phrases(root)
+    phrases_at = phrase_matcher(phrase_rows)
     by_index = {r["index"]: r for r in recs}
     block_rulings = rulings.blocks(root)
     patch_rulings = rulings.patches(root)
@@ -1762,7 +1803,11 @@ def build(ref: str, root: Path = Path("."),
         # The margin's line number, at the head of the line it numbers.
         lbs = [(at, at, f'<lb n="{margins[ln][0]}"/>')
                for (ln, _), at in zip(rows, offsets, strict=True) if ln in margins]
-        rest = (heads or []) + spans + links + _figref_spans(full, cited)
+        # After the links: a phrase partly overlapping a link yields to it,
+        # and one holding a link or a word holds it inside (`_emit`).
+        phr = _phrase_spans(full, phrases_at, phrase_rows,
+                            consulted.forms if consulted is not None else None)
+        rest = (heads or []) + spans + links + phr + _figref_spans(full, cited)
         # First in the list, so a correction over exactly a Tier-1 form or a
         # link contains it rather than sitting inside it (`_emit` keeps list
         # order among spans of one extent).

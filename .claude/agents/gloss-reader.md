@@ -59,7 +59,9 @@ Where the page gives the pieces apart, join them with ` … `: `iron file …
   what the form is.
 - **Only the gloss of this form.** In a list, `(“large moss”)` belongs to the form
   it follows, not the next one. A gloss of a longer phrase the form stands inside is
-  not the form's, and goes in `gloss-note` if it helps.
+  not the form's: it belongs to the phrase's own row (`Qoˊrên vaˊɪrg̣ɪn`, its words
+  one space apart), and where the table holds none, say so in the report. The
+  word's cells hold only what the page says of the word.
 - **Never your own words in `gloss`, and never a gloss from outside the book.**
   `lexicon propose` refuses a gloss whose words the book does not print. What you
   know of Chukchi from anywhere else does not enter this file.

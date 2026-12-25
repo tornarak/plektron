@@ -44,6 +44,7 @@ from harness.validate import (
     _rule_milestones,
     _rule_notes,
     _rule_patches,
+    _rule_phrases,
     _rule_provenance,
     _rule_provenance_summary,
     _rule_seam_shape,
@@ -483,6 +484,26 @@ class TestErrata:
         _rule_errata(page(f"<pb n='1'/><p><corr resp='{PROPOSED}'>the</corr></p>"),
                      q, None, r, False)
         assert "outside a <choice>" in only(r)
+
+
+class TestPhrases:
+    def test_a_proposed_phrase_needs_no_store(self):
+        r = Report()
+        _rule_phrases(page(f"<pb n='1'/><p><phr resp='{PROPOSED}'>a b</phr></p>"),
+                      q, None, r, False)
+        assert not r.errors
+
+    def test_a_phrase_is_never_a_rule(self):
+        r = Report()
+        _rule_phrases(page(f"<pb n='1'/><p><phr resp='{RULED}'>a b</phr></p>"),
+                      q, None, r, False)
+        assert "from its row's status" in only(r)
+
+    def test_an_adopted_phrase_with_no_store_to_read_fails(self):
+        r = Report()
+        _rule_phrases(page(f"<pb n='1'/><p><phr resp='{ADOPTED}'>a b</phr></p>"),
+                      q, None, r, False)
+        assert "forms.md" in only(r)
 
 
 class TestTranspositions:
