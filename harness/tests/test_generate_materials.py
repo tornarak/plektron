@@ -306,6 +306,23 @@ def test_a_text_opens_on_its_number_line_where_its_title_does_not_join(tmp_path)
     assert '<milestone unit="section" n="n4" type="number" resp="#mz"/>' in doc
 
 
+def test_a_title_joined_below_its_number_line_opens_at_the_number(tmp_path):
+    """1-187 sets `32.`, the Chukchi title, the Chukchi text and its attribution,
+    and only then «Сказка.», the ToC's title: the milestone goes up to the number,
+    so the attribution is No. 32's and not the text's before it. It keeps its
+    kind, the title having joined."""
+    toc(tmp_path, [_entry("n4", nfd("Сказка."), 19, number="4")])
+    doc, rep = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["I,4. МАТЕРІАЛЫ. 19"]),
+        ("MainZone-Other", ["4."]),
+        ("DiscardZone", [""]),
+        ("MainZone-Other", ["Сказка."]),
+        ("MainZone-P", ["Одинъ шаманъ."])))
+    assert rep["milestones"] == 1 and rep["milestones_missing"] == 0
+    assert doc.index('n="n4"') < doc.index("<p>4.</p>") < doc.index("<gap")
+    assert '<milestone unit="section" n="n4" resp="#mz"/>' in doc
+
+
 def test_a_number_placed_head_is_the_number_and_the_page_carries_the_title(tmp_path):
     """The ToC's «Разсказъ.» ("Story.") did not join the page's fuller title, so
     the head is the number as printed and the title is the page's own line; one
@@ -408,6 +425,15 @@ def test_an_attribution_in_place_does_not_travel():
     assert _place_attributions(html) == (
         '<div class="attribution in-place">Recorded from A.</div><p>Next.</p>'
         '<p>More.</p><div class="attribution">Recorded from B.</div>')
+
+
+def test_an_attribution_stops_before_the_next_texts_preview():
+    """Run 35's last leaf shares No. 36: No. 35's attribution is set before the
+    preview, not after it, where it read as No. 36's."""
+    from harness.web.edition import _place_attributions
+    html = ('<p>End of 35.</p><div class="attribution">Recorded from A.</div>'
+            '<div class="other-chapter after"><p>36.</p></div>')
+    assert _place_attributions(html) == html
 
 
 # --- well-formedness ---------------------------------------------------------------
