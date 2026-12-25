@@ -16,6 +16,7 @@
 |---|---|---|---|
 | Jochelson, The Koryak | | yes | |
 | Jochelson | | no | also the man, and three other works — see [[person:jochelson]] |
+| Vol. VI of this series | | yes | the Jesup volume it is, as the book cites it |
 
 ## gloss
 
