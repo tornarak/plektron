@@ -191,9 +191,11 @@ def test_the_generator_writes_the_glyphs_at_gt_and_the_gate_rederives_them(tmp_p
 # --- the pass: pending, and a reader's batch merged ---------------------------
 
 
-def _batch(tmp_path: Path, forms: list[str], overrides: list[str] = ()) -> Path:
+def _batch(tmp_path: Path, forms: list[str], overrides: list[str] = (),
+           head: str = FORMS) -> Path:
     p = tmp_path / "batch-01.md"
-    text = FORMS + "\n|---|---|---|---|\n" + "\n".join(nfd(r) for r in forms) + "\n"
+    cols = head.count("|") - 1
+    text = head + "\n|" + "---|" * cols + "\n" + "\n".join(nfd(r) for r in forms) + "\n"
     if overrides:
         text += "\n" + OVER + "\n|---|---|---|---|---|---|\n" + \
             "\n".join(nfd(r) for r in overrides) + "\n"
@@ -256,6 +258,214 @@ def test_a_form_already_ruled_is_refused(tmp_path, book):
     rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
     assert any("already ruled" in e for e in rep["errors"])
     assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}
+
+
+# --- the gloss column ---------------------------------------------------------
+
+GLOSSED = "| form | lang | status | gloss | note |"
+
+
+def test_the_gloss_column_is_optional_and_its_header_says_so(tmp_path):
+    """A table with a gloss column reads as one without: the language is
+    the same either way, and the gloss is the book's words beside it."""
+    _table(tmp_path, rulings.LANG_FORMS, GLOSSED,
+           [f"| Uweˊlen | ckt | proposed | in the spring | {QUOTED} |"])
+    assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}
+
+
+def test_a_forms_header_of_neither_shape_is_refused(tmp_path):
+    _table(tmp_path, rulings.LANG_FORMS, "| form | lang | status | note | gloss |",
+           [f"| Uweˊlen | ckt | proposed | {QUOTED} | in the spring |"])
+    with pytest.raises(rulings.Malformed, match="header"):
+        rulings.languages(tmp_path)
+
+
+def test_a_batch_gloss_lands_in_the_column(tmp_path, book):
+    b = _batch(tmp_path, [f"| Uweˊlen | ckt | proposed | in the spring | {QUOTED} |"],
+               head=GLOSSED)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert rep["errors"] == [] and rep["committed"]
+    text = (tmp_path / rulings.LANG_DIR / rulings.LANG_FORMS).read_text(encoding="utf-8")
+    assert nfd(f"| Uweˊlen | ckt | proposed |  | in the spring |  | {QUOTED} |") in text
+
+
+def test_a_gloss_the_book_does_not_print_is_refused(tmp_path, book):
+    """The column holds the page's words; a gloss written in the reader's own
+    is what the note is for, and the merge says so."""
+    b = _batch(tmp_path, [f"| Uweˊlen | ckt | proposed | a coastal village | {QUOTED} |"],
+               head=GLOSSED)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any("not the book's words" in e for e in rep["errors"])
+    assert not rep["committed"] and rulings.languages(tmp_path) == {}
+
+
+FULL = "| form | lang | status | gloss | gloss-note | note |"
+GLOSS_BATCH = "| form | gloss | gloss-note | note |"
+
+
+def _store(tmp_path, status="proposed", note=QUOTED + "; in a list of villages"):
+    _table(tmp_path, rulings.LANG_FORMS, FULL,
+           [f"| Uweˊlen | ckt | {status} |  |  | {note} |"])
+
+
+def _row(tmp_path):
+    return rulings.form_rows(tmp_path)[FORM]
+
+
+def test_a_gloss_batch_fills_a_ruled_row_and_leaves_its_language(tmp_path, book):
+    _store(tmp_path)
+    b = _batch(tmp_path, [f"| Uweˊlen | in the spring | a village on the coast | {QUOTED} |"],
+               head=GLOSS_BATCH)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert rep["errors"] == [] and rep["glossed"] == 1
+    r = _row(tmp_path)
+    assert (r.lang, r.status) == ("ckt", "proposed")
+    assert (r.gloss, r.gloss_note, r.note) == (
+        "in the spring", "a village on the coast", nfd(QUOTED))
+    assert rulings.glossed(r)
+
+
+def test_gloss_pieces_the_page_gives_apart_are_each_checked(tmp_path, book):
+    """`iron file … “metal whetting-stone”`: the page sets the form between
+    them, so neither piece runs into the other, and each must be printed."""
+    assert not rulings.unprinted(nfd("They came … in the spring"), BOOK)
+    assert rulings.unprinted(nfd("They came … in the autumn"), BOOK)
+    # The worklist's line marker is not the book's, in a gloss a reader is shown.
+    assert rulings.unprinted(nfd("They came / to Uweˊlen"), BOOK)
+
+
+def test_a_blank_gloss_batch_cell_keeps_the_stored_one(tmp_path, book):
+    _store(tmp_path)
+    b = _batch(tmp_path, ["| Uweˊlen |  | a village on the coast |  |"], head=GLOSS_BATCH)
+    assert rulings.merge_language_batches(tmp_path, [b], commit=True)["errors"] == []
+    r = _row(tmp_path)
+    assert r.gloss == "" and r.note == nfd(QUOTED + "; in a list of villages")
+
+
+@pytest.mark.parametrize("cells,why", [
+    ("| Keˊlet | in the spring |  |  |", "not ruled"),
+    ("| Uweˊlen |  |  |  |", "says nothing"),
+    ("| Uweˊlen | a coastal village |  |  |", "not the book's words"),
+    ("| Uweˊlen |  | a village | in a list of villages |", "drops a quote"),
+])
+def test_a_bad_gloss_row_is_refused_whole(tmp_path, book, cells, why):
+    _store(tmp_path)
+    b = _batch(tmp_path, [cells], head=GLOSS_BATCH)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any(why in e for e in rep["errors"]) and not rep["committed"]
+    assert not rulings.glossed(_row(tmp_path))
+
+
+def test_a_ratified_rows_note_is_not_rewritten(tmp_path, book):
+    """Its gloss may be filled — a gloss is `#llm` whatever the row says —
+    but the note under a human's ruling stays as the human left it."""
+    _store(tmp_path, status="ratified")
+    b = _batch(tmp_path, [f"| Uweˊlen |  | a village | {QUOTED} |"], head=GLOSS_BATCH)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any("its note is the editor's" in e for e in rep["errors"])
+    b = _batch(tmp_path, ["| Uweˊlen |  | a village |  |"], head=GLOSS_BATCH)
+    assert rulings.merge_language_batches(tmp_path, [b], commit=True)["errors"] == []
+    assert _row(tmp_path).gloss_note == "a village"
+
+
+def test_gloss_pending_lists_a_ruled_unglossed_form_until_it_is_glossed(tmp_path, book):
+    stores(tmp_path, "1-021", BLOCKS)
+    _store(tmp_path)
+    got = rulings.gloss_pending(tmp_path, ["1-021"])
+    assert [f["form"] for f in got] == [FORM] and got[0]["lang"] == "ckt"
+    assert "came to" in got[0]["occurrences"][0]["text"]
+    b = _batch(tmp_path, ["| Uweˊlen |  | a village |  |"], head=GLOSS_BATCH)
+    rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert rulings.gloss_pending(tmp_path, ["1-021"]) == []
+
+
+WORDED = "| form | lang | status | word | gloss | gloss-note | note |"
+WORD_BATCH = "| form | word | gloss | gloss-note | note |"
+VARIANT = nfd("Uweˊlɪn")
+TWO_SPELLINGS = [("MainZone-P", lines_at([nfd("They came to Uweˊlen in the spring."),
+                                          nfd("Some say Uweˊlɪn instead.")]))]
+
+
+def _two(tmp_path, variant_word="", head_gloss=""):
+    _table(tmp_path, rulings.LANG_FORMS, WORDED, [
+        f"| Uweˊlen | ckt | proposed |  | {head_gloss} |  | {QUOTED} |",
+        f"| Uweˊlɪn | ckt | proposed | {variant_word} |  |  | {QUOTED} |"])
+
+
+def test_a_variant_is_asked_about_as_its_word(tmp_path):
+    """Both spellings' lines under the headword, once, each saying which it is."""
+    stores(tmp_path, "1-021", TWO_SPELLINGS)
+    _two(tmp_path, variant_word="Uweˊlen")
+    got = rulings.gloss_pending(tmp_path, ["1-021"])
+    assert [w["form"] for w in got] == [FORM]
+    assert sorted(w for w in got[0]["spellings"]) == sorted([FORM, VARIANT])
+    assert {o["spelling"] for o in got[0]["occurrences"]} == {FORM, VARIANT}
+
+
+def test_a_variant_is_glossed_by_its_words_gloss(tmp_path):
+    stores(tmp_path, "1-021", TWO_SPELLINGS)
+    _two(tmp_path, variant_word="Uweˊlen", head_gloss="in the spring")
+    rows = rulings.form_rows(tmp_path)
+    assert rulings.glossed(rows[VARIANT], rows) and not rulings.glossed(rows[VARIANT])
+    assert rulings.gloss_pending(tmp_path, ["1-021"]) == []
+
+
+def test_a_gloss_batch_names_a_spellings_word(tmp_path, book):
+    _two(tmp_path)
+    b = _batch(tmp_path, ["| Uweˊlɪn | Uweˊlen |  |  |  |"], head=WORD_BATCH)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert rep["errors"] == [] and rulings.form_rows(tmp_path)[VARIANT].word == FORM
+
+
+@pytest.mark.parametrize("cells,why", [
+    ("| Uweˊlɪn | Uweˊlɪn |  |  |  |", "is itself"),
+    ("| Uweˊlɪn | Keˊlet |  |  |  |", "no row of"),
+])
+def test_a_word_must_be_a_headword_the_table_holds(tmp_path, book, cells, why):
+    _two(tmp_path)
+    b = _batch(tmp_path, [cells], head=WORD_BATCH)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any(why in e for e in rep["errors"]) and not rep["committed"]
+
+
+def test_words_do_not_chain(tmp_path, book):
+    """A word is its headword's row, one step away: a spelling of a spelling is
+    refused, and so is making a headword into a spelling."""
+    _two(tmp_path, variant_word="Uweˊlen")
+    b = _batch(tmp_path, ["| Uweˊlen | Uweˊlɪn |  |  |  |"], head=WORD_BATCH)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any("itself a spelling" in e or "is the word of" in e for e in rep["errors"])
+
+
+def test_gloss_pending_asks_only_about_native_forms(tmp_path):
+    """A form ruled `none` or a language outside the notation is a word the
+    detector caught, not one the book glosses."""
+    stores(tmp_path, "1-021", BLOCKS)
+    _store(tmp_path)
+    assert [f["form"] for f in rulings.gloss_pending(tmp_path, ["1-021"])] == [FORM]
+    for lang in ("none", "de"):
+        _table(tmp_path, rulings.LANG_FORMS, FULL,
+               [f"| Uweˊlen | {lang} | proposed |  |  | {QUOTED} |"])
+        assert rulings.gloss_pending(tmp_path, ["1-021"]) == []
+
+
+def test_a_compounds_hyphen_kept_at_the_line_end_is_the_books(tmp_path):
+    """`The entrance-` / `room`: the gloss `entrance-room` is what the page
+    means, and neither a spaced nor a closed join spells it."""
+    stores(tmp_path, "1-021", [("MainZone-P", lines_at(
+        [nfd("The entrance-"), nfd("room (tɪˊʟɪ-ran) is cold.")]))])
+    book = rulings._book_text(tmp_path)
+    assert not rulings.unprinted("entrance-room", book)
+    assert rulings.unprinted("entrance-hall", book)
+
+
+def test_a_gloss_has_nowhere_to_go_in_a_store_without_the_column(tmp_path, book):
+    _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Keˊlet | ckt | proposed | |"])
+    b = _batch(tmp_path, [f"| Uweˊlen | ckt | proposed | in the spring | {QUOTED} |"],
+               head=GLOSSED)
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any("lacks a column" in e for e in rep["errors"]) and not rep["committed"]
+    assert FORM not in rulings.languages(tmp_path)
 
 
 # --- several languages, and undetermined --------------------------------------

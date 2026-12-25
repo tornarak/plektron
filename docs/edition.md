@@ -2760,7 +2760,7 @@ carries it by construction (`docs/open-questions.md`, "Collation could write
 rulings rather than pages").
 
 **The rulings are the workspace's**, in `rulings/languages/`: `forms.md`
-rules a form wherever it stands (`| form | lang | status | note |`), and
+rules a form wherever it stands (`| form | lang | status | word | gloss | gloss-note | note |`), and
 `overrides.md` one occurrence of it, keyed by its book-qualified page and its
 line's ALTO `@ID`, for a form the book sets in two languages. `lang` is a
 `langs.py` code; or **several**, space-separated, for a form the book gives as a
@@ -2771,6 +2771,47 @@ nobody has looked; or `none` for a form that is not foreign at all — `Döring`
 whose diaeresis the detector rightly fires on. The form is the lexicon's own
 identity, exact and NFD. A subdirectory, so the store's per-form note files and
 the two tables never meet in one glob. `lexicon check` gates them.
+
+**What a form means sits beside its language, in two cells, and the note
+keeps the rest.** `gloss` is the page's words for the form, copied as printed:
+one piece bare (`rich in reindeer`), several with the page's own marks round each
+so they stay apart (`“people,” “folk”`), pieces the page gives apart joined by `…`.
+It holds a quote only where the quote means the form standing alone: `Keliˊlhu`
+is the name of one beast of one legend, so "large beast" is no gloss of it.
+`gloss-note` is for what `gloss` cannot carry — no gloss, or one that makes no
+sense out of its context — in the row-writer's own words, from what the page says
+round the form: whose self-name, which month, a man's name, a root. Where the gloss
+suffices it is blank, except that a Russian gloss always takes its English there,
+the editor reading no Russian. A form is **glossed** when either is filled.
+`note` keeps the quotes that decided the language and any context no definition
+needs. The columns are optional, the header saying whether a table has them.
+
+**A spelling that is another spelling of a word names it, in the same table.**
+`word` is blank on a headword and names the headword on a variant (`Kukuˊlpɪn`
+→ `Kukuˊlpin`, the printer's `На́рђынен` → `Ӈа́рђынен`), one step and never a
+chain, and the variant is glossed by its word's gloss. It is one word set two ways,
+not two words meaning the same (`Leˊutti`, `Naˊs˙kut`). It does not say which
+spelling is right: the headword is whichever the book uses most or glosses, and
+the editor's ruling that `Čeˊwɪn` / `Čeˊwin` is a real two-way spelling
+(`config/marks_exempt.json`) stands beside it. The gloss pass asks by word, both
+spellings' lines under the headword.
+
+**A word, a gloss and a gloss-note are `#llm`, whatever the row's status.** Ratifying a
+row rules its language and nothing more rises with it; nobody proofreads the
+meanings row by row, and the rank says so. `lexicon propose` refuses a gloss
+whose words `gt/ocr/` does not print. That check is a floor: the book printing
+the words does not prove they gloss this form, and the pairing stays a reading.
+
+**The gloss pass reads; nothing detects.** A gloss stands before the form or
+after it, in parentheses, quotes, an apposition or a sentence ("signifies
+literally"), or a paragraph away in a list's heading, and no pattern finds them
+all without finding much else. `lexicon pending --glosses` lists every ruled
+form not yet glossed with its contexts, a reader under
+`.claude/agents/gloss-reader.md` reads a batch
+into a gloss table (`| form | word | gloss | gloss-note | note |`), and `lexicon propose`
+lays it over the rows: a blank cell keeps the stored one, the language is never
+touched, every quote the note held stays in it, and a ratified row's note is the
+editor's.
 
 **Where no ruling stands, the entity store may answer.** An alias already says
 what language a name is in; where every claim on a form is ratified and names

@@ -111,12 +111,18 @@ def register(cli):
         help="forms per batch [50]")
     opt(p, "--batch", type=int, default=None, metavar="K",
         help="emit batch K only, 1-based; the summary counts them all [all]")
+    opt(p, "--glosses", is_flag=True,
+        help="the gloss pass's worklist instead, by word: the ruled native "
+        "forms with neither gloss nor gloss-note on their row or their word's, "
+        "a spelling's lines under its word, two lines either side, each with "
+        "its row's lang, status and note")
 
     p = action(g, "propose", run_propose,
-            help="merge language-pass batch files — the store's two tables, one "
-            "reader's each — into rulings/languages/, at `proposed`. "
-            "Refused whole on a malformed or `ratified` row, or a form already "
-            "ruled. Report by default")
+            help="merge language-pass and gloss-pass batch files — the store's "
+            "tables, one reader's each, told apart by header — into "
+            "rulings/languages/, at `proposed`. Refused whole on a malformed or "
+            "`ratified` row, a form already ruled, or a gloss the book does not "
+            "print. Report by default")
     arg(p, "batches", nargs=-1, required=True, metavar="FILE...")
     opt(p, "--commit", is_flag=True, help="write the rows; report otherwise")
     opt(p, "--audit", is_flag=True,
@@ -470,10 +476,11 @@ def run_misses(a) -> int:
 
 def run_pending(a) -> int:
     from ..paths import all_refs
-    from ..rulings import language_pending
+    from ..rulings import gloss_pending, language_pending
     refs = page_refs(a) or all_refs(a.root, "gt/ocr")
+    pending = gloss_pending if a.glosses else language_pending
     with progress("reading the pages") as tick:
-        rows = language_pending(a.root, refs, tick=tick)
+        rows = pending(a.root, refs, tick=tick)
     size = max(1, a.size)
     batches = [rows[i:i + size] for i in range(0, len(rows), size)]
     out(a, {"forms": len(rows), "occurrences": sum(r["count"] for r in rows),

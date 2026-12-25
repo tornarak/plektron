@@ -43,7 +43,8 @@ reads exactly like a question nobody answered.
 workspace's `rulings/languages/`, read through `layout.shared` like any store a
 text shares: the same form in another of the author's books is the same word.
 `forms.md` rules a form wherever it stands —
-`| form | lang | status | note |` — and `overrides.md` rules one occurrence,
+`| form | lang | status | gloss | note |`, `gloss` optional (below) — and
+`overrides.md` rules one occurrence,
 `| page | line | form | lang | status | note |`, the page book-qualified
 (`chukchi-1-044`) because the store is shared. `status` is `proposed` until a
 human ratifies it, and the rank the TEI carries follows it. No row-by-row review
@@ -68,6 +69,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import NamedTuple
 
 from .langs import LANGS
 from .layout import shared
@@ -650,6 +652,104 @@ def tei_lang(lang: str) -> str:
     return SEVERAL if len(lang.split()) > 1 else lang
 
 
+#: **What a form means, apart from what language it is.** Optional columns,
+#: the table's own header saying which it has, always in this order between
+#: `status` and `note`. `word` names the row's headword where this spelling is
+#: a variant of another the table holds — `Kukuˊlpɪn` for `Kukuˊlpin`, `Čeˊwin`
+#: for `Čeˊwɪn`, the printer's `На́рђынен` for `Ӈа́рђынен` — and the headword's
+#: own `word` is blank, so a word is one row and its spellings point at it.
+#: `gloss` is the page's words for the form, copied as printed: one piece bare
+#: (`rich in reindeer`, the page's quote marks dropped), several with the
+#: page's marks round each so they stay apart (`“people,” “folk”`).
+#: `gloss-note` is the row-writer's own words on what the form is, from what
+#: the page says round it. A form is glossed when either is filled, on its own
+#: row or its word's. **All three are `#llm` whatever the row's status**:
+#: ratifying a row rules its language, and nothing else rises with it. `note`
+#: keeps the rest — the quotes that decided the language, and context no
+#: definition needs.
+_OPTIONAL = ("word", "gloss", "gloss-note")
+_FORM_LEAD, _GLOSS_LEAD = ("form", "lang", "status"), ("form",)
+_FULL = (*_FORM_LEAD, *_OPTIONAL, "note")
+
+
+class FormRow(NamedTuple):
+    form: str
+    lang: str
+    status: str
+    word: str
+    gloss: str
+    gloss_note: str
+    note: str
+
+
+def _header(text: str) -> tuple[str, ...]:
+    head = next((ln for ln in text.splitlines() if ln.strip().startswith("|")), "")
+    return tuple(c.strip() for c in head.strip().strip("|").split("|")) if head else ()
+
+
+def _shape(cols: tuple[str, ...], lead: tuple[str, ...]) -> bool:
+    """`lead`, then any of the optional columns in their order, then `note`."""
+    mid = cols[len(lead):-1]
+    return (cols[:len(lead)] == lead and cols[-1:] == ("note",)
+            and list(mid) == [c for c in _OPTIONAL if c in mid])
+
+
+def _is_forms(cols: tuple[str, ...]) -> bool:
+    return _shape(cols, _FORM_LEAD)
+
+
+def _is_gloss(cols: tuple[str, ...]) -> bool:
+    """A gloss batch: what a form means, laid over a row the store holds —
+    no language, so no `lang` or `status`, and at least one optional column."""
+    return _shape(cols, _GLOSS_LEAD) and len(cols) > 2
+
+
+def _row_of(cols: tuple[str, ...], cells: list[str]) -> FormRow:
+    d = dict(zip(cols, cells, strict=True))
+    return FormRow(d["form"], d.get("lang", ""), d.get("status", ""), d.get("word", ""),
+                   d.get("gloss", ""), d.get("gloss-note", ""), d["note"])
+
+
+def _form_table(text: str, name: str) -> list[tuple[int, FormRow]]:
+    """A forms table's rows as `(line, FormRow)`, the optional columns blank
+    where the table has none. The width is the header's, and a header of no
+    known shape is refused."""
+    cols = _header(text)
+    if not cols:
+        return []
+    if not _is_forms(cols):
+        raise Malformed(f"{name}: header {' | '.join(cols)!r} — form, lang, status, "
+                        f"then any of {', '.join(_OPTIONAL)} in that order, then note")
+    return [(no, _row_of(cols, cells))
+            for no, cells in _table_rows(text, name, len(cols))]
+
+
+def _form_rows(path: Path) -> list[tuple[int, FormRow]]:
+    if not path.exists():
+        return []
+    return _form_table(path.read_text(encoding="utf-8"), path.name)
+
+
+def form_rows(root: Path = Path(".")) -> dict[str, FormRow]:
+    """Every row of `forms.md` by form, every column — what `languages` cuts
+    down to the language. Unchecked: `languages` is the gate."""
+    return {r.form: r for _no, r in _form_rows(lang_dir(root) / LANG_FORMS)}
+
+
+def headword(rows: dict[str, FormRow], form: str) -> str:
+    """The word a spelling belongs to: its row's `word`, or itself."""
+    r = rows.get(form)
+    return r.word if r is not None and r.word else form
+
+
+def glossed(row: FormRow, rows: dict[str, FormRow] | None = None) -> bool:
+    """Its own gloss or gloss-note, or — given the table — its word's."""
+    if row.gloss or row.gloss_note:
+        return True
+    head = rows.get(row.word) if rows and row.word else None
+    return bool(head and (head.gloss or head.gloss_note))
+
+
 def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
     """`{form: (lang, status)}` from `rulings/languages/forms.md`.
 
@@ -657,7 +757,7 @@ def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
     so `Keˊlet` and `keˊlet` are two rulings, as they are two cards."""
     path = lang_dir(root) / LANG_FORMS
     out: dict[str, tuple[str, str]] = {}
-    for no, (form, lang, status, _note) in _rows(path, 4):
+    for no, (form, lang, status, *_rest) in _form_rows(path):
         lang = _lang_row(path, no, form, lang, status)
         if form in out:
             raise Malformed(f"{path.name}:{no}: {form!r} is ruled twice")
@@ -768,15 +868,67 @@ def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     is keyed by. A form ruled, overridden at that occurrence, or given a single
     language by its ratified aliases is not pending.
     """
+    from .entities import alias_index, alias_langs, load
+
+    forms, over = languages(root), language_overrides(root)
+    aliases = alias_langs(alias_index(load(root)))
+    return _occurrences(
+        root, refs, lambda form, page, lid: not (
+            (page, lid, form) in over or form in forms or form in aliases),
+        near=1, tick=tick)
+
+
+def gloss_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
+    """The gloss pass's worklist: every form `forms.md` rules that stands on
+    `refs` and is not glossed — neither `gloss` nor `gloss-note` — with every
+    place it stands, as `language_pending` gives them, and the row's `lang` and
+    `note`, which the reader keeps the language's quotes of and may cut down.
+
+    Two lines either side rather than one: a gloss is often the sentence
+    before the form, where a language is the line it stands on. A form whose
+    every occurrence is on another text's pages is that text's to read.
+
+    **Only a native form is asked about**: one whose ruling names a Tier-1
+    language. `rôle` (`none`), `Hälfte` in a German title, `l’Académie` in a
+    French one: the book glosses none of them, and the gloss is of the
+    notation's forms, not of every word a detector caught.
+
+    **By word, not by spelling.** A row whose `word` names its headword is
+    asked about as that word: its occurrences join the headword's, each saying
+    which `spelling` it is, so the reader sees every spelling at once and
+    glosses the word once. The word is listed even where only a variant stands
+    on these pages."""
+    from .langs import is_tier1
+    every = form_rows(root)
+    rows = {f: r for f, r in every.items() if any(is_tier1(c) for c in r.lang.split())}
+
+    def wanted(form, _p, _l):
+        head = every.get(headword(every, form))
+        return form in rows and head is not None and not glossed(head)
+
+    out: dict[str, dict] = {}
+    for f in _occurrences(root, refs, wanted, near=2, tick=tick):
+        head = headword(every, f["form"])
+        r = every[head]
+        w = out.setdefault(head, {"form": head, "spellings": [], "occurrences": [],
+                                  "lang": r.lang, "status": r.status, "note": r.note})
+        w["spellings"].append(f["form"])
+        w["occurrences"] += [{**o, "spelling": f["form"]} for o in f["occurrences"]]
+    for w in out.values():
+        w["count"] = len(w["occurrences"])
+    return list(out.values())
+
+
+def _occurrences(root: Path, refs: list[str], wanted, near: int,
+                 tick=None) -> list[dict]:
+    """`{form, count, occurrences}` for every Tier-1 form on `refs` that
+    `wanted(form, page, line @ID)` keeps, `near` lines either side."""
     from .apparatus import folio_index, folio_of
     from .context import tier1_terms
-    from .entities import alias_index, alias_langs, load
     from .layout import stem_for
     from .lines import page_lines
     from .state import load_toc, toc_containing
 
-    forms, over = languages(root), language_overrides(root)
-    aliases = alias_langs(alias_index(load(root)))
     toc = load_toc(root)
     titles = {e["id"]: e["title"] for e in toc}
     fidx = folio_index(root)
@@ -797,14 +949,15 @@ def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
             form = unicodedata.normalize("NFD", t["text"])
             rec = by_idx.get(t["line"])
             lid = rec.get("line_id") if rec else None
-            if (page, lid, form) in over or form in forms or form in aliases:
+            if not wanted(form, page, lid):
                 continue
             at = order.index(t["line"]) if t["line"] in order else -1
-            near = [by_idx[order[j]].get("text") or ""
-                    for j in (at - 1, at, at + 1) if 0 <= j < len(order)] if at >= 0 else []
+            around = [by_idx[order[j]].get("text") or ""
+                      for j in range(at - near, at + near + 1)
+                      if 0 <= j < len(order)] if at >= 0 else []
             acc.setdefault(form, {"form": form, "occurrences": []})["occurrences"].append(
                 {"page": page, "line": lid, "chapter": chapter,
-                 "text": " / ".join(s for s in near if s)})
+                 "text": " / ".join(s for s in around if s)})
     out = list(acc.values())
     for f in out:
         f["count"] = len(f["occurrences"])
@@ -818,10 +971,17 @@ Which language each Tier-1 form is in, wherever it stands. `lang` is a code from
 `mul`); `und` where the book names no language for it; or `none` for a form that
 is not foreign at all. `status` is
 `proposed` until a human ratifies it; the TEI carries `#llm` for a proposal and
-`#gt` once ratified. Read by `harness/rulings.py`; gated by `lexicon check`.
+`#gt` once ratified. `word` is blank, or names the row this spelling is a
+variant of, whose own `word` is blank: the word is that row, and its gloss is
+every spelling's. `gloss` is the gloss the page prints for the form, in the
+book's own words; `gloss-note` says what the form is in the row-writer's, from
+what the page says round it. Any of the three may be blank, and all stand at
+`#llm` whatever `status` says. `note` quotes what decided the language, and
+keeps any context left over. Read by `harness/rulings.py`; gated by
+`lexicon check`.
 
-| form | lang | status | note |
-|---|---|---|---|
+| form | lang | status | word | gloss | gloss-note | note |
+|---|---|---|---|---|---|---|
 """
 _OVER_HEAD = """# Languages: one ruling per occurrence
 
@@ -840,22 +1000,24 @@ _QUOTE = re.compile(r'"([^"]+)"')
 _ELLIPSIS = re.compile(r"\s*(?:\.\.\.|…)\s*")
 
 
-def _book_text(root: Path) -> tuple[str, str]:
-    """`gt/ocr/`, every page, as one string twice: lines joined by a space, and
-    with a line-end hyphen closed — so a quote is found whichever way the reader
-    rejoined a broken word. Whitespace collapsed, NFD, casefolded: a reader who
-    starts a quote mid-sentence lowercases its first word, and that is not a
-    misquotation."""
+def _book_text(root: Path) -> tuple[str, str, str]:
+    """`gt/ocr/`, every page, as one string three times: lines joined by a
+    space; with a line-end hyphen closed; and with it kept and the space dropped
+    (`entrance-` / `room`, a compound's own hyphen at the break) — so a quote is
+    found whichever way the reader rejoined a broken word. Whitespace collapsed,
+    NFD, casefolded: a reader who starts a quote mid-sentence lowercases its
+    first word, and that is not a misquotation."""
     from .layout import stem_for
     from .lines import page_lines
     from .paths import all_refs
-    spaced, closed = [], []
+    spaced, closed, kept = [], [], []
     for ref in all_refs(root, "gt/ocr"):
         alto = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
         lines = [r.get("text") or "" for r in page_lines(alto, root, ref=ref)]
         spaced.append(" ".join(lines))
         closed.append(re.sub(r"-\s+(?=\S)", "", " ".join(lines)))
-    return _norm(" ".join(spaced)), _norm(" ".join(closed))
+        kept.append(re.sub(r"-\s+(?=\S)", "-", " ".join(lines)))
+    return tuple(_norm(" ".join(t)) for t in (spaced, closed, kept))
 
 
 #: `lexicon pending` joins a line to its neighbours with ` / `, so a reader quoting
@@ -874,7 +1036,22 @@ def quotes(note: str) -> list[str]:
     return [_norm(q) for q in _QUOTE.findall(note)]
 
 
-def unquoted(note: str, form: str, book: tuple[str, str]) -> bool:
+def unprinted(gloss: str, book: tuple[str, ...]) -> bool:
+    """True when a form row's gloss is not, word for word, in `gt/ocr/`.
+
+    A floor like `unquoted`, not a pairing: the book printing these words says
+    nothing about whether they gloss this form, which stays the row-writer's
+    reading at the row's rank. Pieces the page gives apart are joined by `…`,
+    and each must be the book's on its own. `pending`'s ` / ` line marker is
+    not the book's: a gloss carrying one is refused, where a note's quote may
+    keep it, because the gloss is what the reader is shown."""
+    if _LINE_MARK.search(gloss):
+        return True
+    pieces = [_norm(p) for p in _ELLIPSIS.split(gloss) if p.strip()]
+    return any(not any(p in b for b in book) for p in pieces)
+
+
+def unquoted(note: str, form: str, book: tuple[str, ...]) -> bool:
     """True when the note quotes nothing the book prints: no straight-quoted span
     whose every piece (between ellipses) stands in `gt/ocr/`, of three words or
     more — or two, where the span holds the form itself, `"(Eskimo, Iqaˊluwhak)"`.
@@ -889,7 +1066,7 @@ def unquoted(note: str, form: str, book: tuple[str, str]) -> bool:
         pieces = [_norm(p) for p in _ELLIPSIS.split(q) if p.strip()]
         words = sum(len(p.split()) for p in pieces)
         if (words >= 3 or (words >= 2 and any(f in p for p in pieces))) and all(
-                p in book[0] or p in book[1] for p in pieces):
+                any(p in b for b in book) for p in pieces):
             return False
     return True
 
@@ -913,30 +1090,42 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
     from .atomic import write_atomic
     book = _book_text(root)
     have_f, have_o = languages(root), language_overrides(root)
-    new_f: dict[str, tuple[str, str, str]] = {}
+    store = lang_dir(root) / LANG_FORMS
+    stored = {r.form: (no, r) for no, r in _form_rows(store)}
+    new_f: dict[str, FormRow] = {}
     new_o: dict[tuple[str, str, str], tuple[str, str, str]] = {}
+    new_g: dict[str, FormRow] = {}
     errors: list[str] = []
     for p in paths:
         p = Path(p)
         text = p.read_text(encoding="utf-8")
-        tables = [t for t in text.split("\n\n") if t.lstrip().startswith("|")]
+        tables = [t.lstrip() for t in text.split("\n\n") if t.lstrip().startswith("|")]
         for tbl in tables:
-            width = tbl.lstrip().splitlines()[0].count("|") - 1
+            cols = _header(tbl)
             try:
-                rows = _table_rows(tbl, p.name, width)
+                if _is_forms(cols):
+                    kind, rows = "form", _form_table(tbl, p.name)
+                elif cols == _OVER_COLS:
+                    kind, rows = "override", _table_rows(tbl, p.name, len(cols))
+                elif _is_gloss(cols):
+                    kind, rows = "gloss", [(no, _row_of(cols, c)) for no, c
+                                           in _table_rows(tbl, p.name, len(cols))]
+                else:
+                    raise Malformed(f"{p.name}: header {' | '.join(cols)!r} is no "
+                                    "table this store takes")
             except Malformed as e:
                 errors.append(str(e))
                 continue
             for no, cells in rows:
+                if kind == "gloss":
+                    errors += _gloss_row(p.name, cells, stored, new_g, book)
+                    continue
+                if kind == "form":
+                    form, lang, status, word, gloss, gloss_note, note = cells
+                else:
+                    (page, line, form, lang, status, note), gloss = cells, ""
                 try:
-                    if width == 4:
-                        form, lang, status, note = cells
-                        lang = _lang_row(p, no, form, lang, status)
-                    elif width == 6:
-                        page, line, form, lang, status, note = cells
-                        lang = _lang_row(p, no, form, lang, status)
-                    else:
-                        raise Malformed(f"a table of {width} columns is neither kind")
+                    lang = _lang_row(p, no, form, lang, status)
                 except Malformed as e:
                     errors.append(f"{p.name}: {e}")
                     continue
@@ -948,20 +1137,37 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                                   "book prints — put the words that decided it, three "
                                   "or more, in straight double quotes as the page "
                                   "sets them")
-                elif width == 4 and (form in have_f or form in new_f):
+                elif unprinted(gloss, book):
+                    errors.append(_UNPRINTED.format(p.name, form))
+                elif kind == "form" and (form in have_f or form in new_f):
                     errors.append(f"{p.name}: {form!r} is already ruled")
-                elif width == 4:
-                    new_f[form] = (lang, status, note)
+                elif kind == "form":
+                    new_f[form] = FormRow(form, lang, status, word, gloss, gloss_note,
+                                          note)
                 elif (page, line, form) in have_o or (page, line, form) in new_o:
                     errors.append(f"{p.name}: {(page, line, form)} is already ruled")
                 else:
                     new_o[(page, line, form)] = (lang, status, note)
-    if commit and not errors and (new_f or new_o):
+    # Rows go in the store's own shape, and a column the store lacks has
+    # nowhere to put what a batch wrote in it.
+    cols = _header(store.read_text(encoding="utf-8")) if store.exists() else _FULL
+    lacking = sorted({c for r in [*new_f.values(), *new_g.values()]
+                      for c, v in (("word", r.word), ("gloss", r.gloss),
+                                   ("gloss-note", r.gloss_note)) if v and c not in cols})
+    if lacking:
+        errors.append(f"{LANG_FORMS} lacks a column a batch row fills — add "
+                      f"{', '.join(lacking)} to its header")
+    errors += _word_errors({**{f: r for f, (_no, r) in stored.items()}, **new_f, **new_g},
+                           {*new_f, *new_g})
+    if commit and not errors and (new_f or new_o or new_g):
+        if new_g:
+            lines = store.read_text(encoding="utf-8").splitlines()
+            for form, r in new_g.items():
+                lines[stored[form][0] - 1] = _form_line(r, cols)
+            write_atomic(store, "\n".join(lines) + "\n")
         d = lang_dir(root)
         for name, head, rows in (
-                (LANG_FORMS, _FORMS_HEAD,
-                 [f"| {f} | {lang} | {s} | {n} |"
-                  for f, (lang, s, n) in new_f.items()]),
+                (LANG_FORMS, _FORMS_HEAD, [_form_line(r, cols) for r in new_f.values()]),
                 (LANG_OVERRIDES, _OVER_HEAD,
                  [f"| {pg} | {ln} | {f} | {lang} | {s} | {n} |"
                   for (pg, ln, f), (lang, s, n) in new_o.items()])):
@@ -970,8 +1176,102 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
             path = d / name
             old = path.read_text(encoding="utf-8") if path.exists() else head
             write_atomic(path, old.rstrip("\n") + "\n" + "\n".join(rows) + "\n")
-    return {"forms": len(new_f), "overrides": len(new_o), "errors": errors,
-            "committed": bool(commit and not errors and (new_f or new_o))}
+    return {"forms": len(new_f), "overrides": len(new_o), "glossed": len(new_g),
+            "errors": errors,
+            "committed": bool(commit and not errors and (new_f or new_o or new_g))}
+
+
+_OVER_COLS = ("page", "line", "form", "lang", "status", "note")
+_UNPRINTED = ("{}: {!r}: the gloss is not the book's words — copy it as the page "
+              "prints it, put your own words in gloss-note, or leave it blank")
+
+
+def _batch_lang_rows(p: Path) -> list[tuple[str, str, str]]:
+    """`(form, lang, note)` for every language row of a batch file, its forms
+    and overrides tables told apart by header, never by width; a gloss table
+    rules no language and gives none. Unchecked, and a table it cannot read is
+    skipped: this is for the nets, and the merge is the gate."""
+    out = []
+    for tbl in (t.lstrip() for t in p.read_text(encoding="utf-8").split("\n\n")):
+        cols = _header(tbl)
+        try:
+            if _is_forms(cols):
+                out += [(r.form, r.lang, r.note) for _no, r in _form_table(tbl, p.name)]
+            elif cols == _OVER_COLS:
+                out += [(c[2], c[3], c[5])
+                        for _no, c in _table_rows(tbl, p.name, len(cols))]
+        except Malformed:
+            continue
+    return out
+
+
+def _form_line(r: FormRow, cols: tuple[str, ...]) -> str:
+    cell = {"form": r.form, "lang": r.lang, "status": r.status, "word": r.word,
+            "gloss": r.gloss, "gloss-note": r.gloss_note, "note": r.note}
+    return "| " + " | ".join(cell[c] for c in cols) + " |"
+
+
+def _word_errors(rows: dict[str, FormRow], changed: set[str]) -> list[str]:
+    """A changed row's `word` names a row the table holds, not itself, and one
+    whose own `word` is blank: a word is its headword's row, one step away,
+    so no chain of variants has to be walked to find it. A row others name
+    as their word may not itself become a variant."""
+    out = []
+    for f in sorted(changed):
+        w = rows[f].word
+        if not w:
+            continue
+        if w == f:
+            out.append(f"{f!r}: its word is itself — leave `word` blank")
+        elif w not in rows:
+            out.append(f"{f!r}: its word {w!r} is no row of {LANG_FORMS}")
+        elif rows[w].word:
+            out.append(f"{f!r}: its word {w!r} is itself a spelling of "
+                       f"{rows[w].word!r} — name that")
+    for f in sorted(changed):
+        if rows[f].word and (named := [g for g, r in rows.items() if r.word == f]):
+            out.append(f"{f!r} is the word of {named[0]!r}, so it is a headword "
+                       "and cannot be a spelling of another")
+    return out
+
+
+def _gloss_row(name: str, row: FormRow, stored: dict, new_g: dict,
+               book: tuple[str, ...]) -> list[str]:
+    """One row of a gloss batch, `| form | word | gloss | gloss-note | note |`
+    (any of the middle three), laid over the stored row it names; the errors it
+    raises, none if it is taken.
+
+    **A blank cell leaves the stored one as it is**, so a reader writes only
+    what it has to say. A gloss row names a form `forms.md` already rules — the
+    language comes first. A `word` makes the row a spelling of that headword
+    (`_word_errors` holds it to one). The gloss must be the book's words. The
+    note may be cut down to what no definition needs, but every quote that
+    decided the language stays in it, and a ratified row's note is the editor's
+    and is not rewritten. Nothing here touches `lang` or `status`."""
+    form, word, gloss, gloss_note, note = (row.form, row.word, row.gloss,
+                                           row.gloss_note, row.note)
+    where = f"{name}: {form!r}"
+    if form not in stored:
+        return [f"{where} is not ruled — a gloss goes on a row forms.md holds"]
+    if form in new_g:
+        return [f"{where} is glossed twice"]
+    if not (word or gloss or gloss_note or note):
+        return [f"{where}: the row says nothing — a word, a gloss, a gloss-note or "
+                "a note"]
+    if unprinted(gloss, book):
+        return [_UNPRINTED.format(name, form)]
+    _no, old = stored[form]
+    if note and note != old.note:
+        if old.status != "proposed":
+            return [f"{where}: the row is {old.status} — its note is the editor's, "
+                    "and stays as it is; leave the cell blank"]
+        if lost := [q for q in _QUOTE.findall(old.note) if f'"{q}"' not in note]:
+            return [f"{where}: the note drops a quote that decided its language: "
+                    f'"{lost[0]}" — keep every quote, cut only what is not one']
+    new_g[form] = old._replace(word=word or old.word, gloss=gloss or old.gloss,
+                               gloss_note=gloss_note or old.gloss_note,
+                               note=note or old.note)
+    return []
 
 
 def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
@@ -984,12 +1284,9 @@ def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
     decided, leaving a bare gloss that named no language."""
     seen: dict[str, int] = {}
     for p in paths:
-        for line in Path(p).read_text(encoding="utf-8").splitlines():
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) in (4, 6) and not set(cells[0]) <= set("-") \
-                    and cells[0] not in ("form", "page"):
-                for q in set(quotes(cells[-1])):
-                    seen[q] = seen.get(q, 0) + 1
+        for _form, _lang, note in _batch_lang_rows(Path(p)):
+            for q in set(quotes(note)):
+                seen[q] = seen.get(q, 0) + 1
     return [{"quote": q, "rows": n}
             for q, n in sorted(seen.items(), key=lambda kv: -kv[1]) if n > over]
 
@@ -1082,14 +1379,7 @@ def audit(root: Path, paths: list[Path]) -> dict:
     - `shared_quotes` — a quote more than three rows carry.
     """
     sorts, peoples = key_sorts(root), _peoples()
-    rows: list[tuple[str, str, str]] = []
-    for p in paths:
-        for line in Path(p).read_text(encoding="utf-8").splitlines():
-            c = [x.strip() for x in line.strip().strip("|").split("|")]
-            if len(c) == 4 and c[0] != "form" and not set(c[0]) <= set("-"):
-                rows.append((c[0], c[1], c[3]))
-            elif len(c) == 6 and c[0] != "page" and not set(c[0]) <= set("-"):
-                rows.append((c[2], c[3], c[5]))
+    rows = [r for p in paths for r in _batch_lang_rows(Path(p))]
     nfd = lambda s: unicodedata.normalize("NFD", s)  # noqa: E731
     ruled: dict[str, set[str]] = {}
     for f, (lang, _st) in languages(root).items():

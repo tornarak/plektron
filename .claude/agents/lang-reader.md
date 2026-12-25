@@ -111,9 +111,9 @@ line does not decide it.
 
 `scratch/languages/batch-KK.md`, two-digit K. Two tables, every row `proposed`:
 
-    | form | lang | status | note |
-    |---|---|---|---|
-    | čauˊču | ckt | proposed | "the Chukchee word"; gloss: “rich in reindeer” |
+    | form | lang | status | gloss | note |
+    |---|---|---|---|---|
+    | čauˊču | ckt | proposed | rich in reindeer | "the Chukchee word" |
 
     | page | line | form | lang | status | note |
     |---|---|---|---|---|---|
@@ -130,8 +130,13 @@ line does not decide it.
   break with `pending`'s ` / ` left in. **`lexicon propose` refuses a row whose note
   quotes nothing the book prints.** A list's heading quoted on every row of its list
   is right, however many rows that is — keep it there; one phrase pasted down a file
-  is not. If the line prints a gloss straight after the form, add `gloss: “…”`
-  verbatim. Never supply a gloss the line does not print.
+  is not.
+- **`gloss` is the gloss the line prints straight after the form, copied
+  word for word**, the page's quote marks dropped: `rich in reindeer`. Where it
+  prints several, keep the page's marks round each: `“people,” “folk”`. Otherwise
+  leave it blank. Never supply a gloss the line does not print, and never put
+  your own words here: context a reader needs goes in the note. **`lexicon
+  propose` refuses a gloss whose words the book does not print.**
 - No `|` inside a cell.
 
 Then check it, and fix until it reports no errors:
