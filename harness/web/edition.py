@@ -53,7 +53,7 @@ from .. import (
 from .. import annotations as annots
 from .. import edition_ui as ui
 from .. import figures as F
-from ..detectors import resolve_break_hyphens
+from ..detectors import _fold, resolve_break_hyphens
 from ..entities import (
     DISAMBIG,
     ENTITY_CLASSES,
@@ -1570,6 +1570,32 @@ def _turn_word(open_p, first, ref: str, idx: dict, words=frozenset(), *, rules,
     return verdicts[0]["verdict"]
 
 
+_TURN_LAST = re.compile(r"(\S+)\s*$")
+
+
+def _turn_join(open_p, first, joins: frozenset[str]) -> bool:
+    """A word the turn cut with no hyphen printed, which `rulings/hyphens.md`
+    rules `join` (`rulings.hyphen_joins`): set whole as the row spells it, its
+    hyphen supplied where the row has one, and the mark after it. Only where both
+    halves are plain text, as `_turn_word`'s; True if it joined."""
+    holder = open_p[-1] if len(open_p) else open_p
+    left = (holder.tail if len(open_p) else holder.text) or ""
+    lm, rm = _TURN_LAST.search(left), _CUT_START.match(first.text or "")
+    if lm is None or rm is None:
+        return False
+    glue = next((g for g in ("", "-") if _fold(lm.group(1) + g + rm.group()) in joins),
+                None)
+    if glue is None:
+        return False
+    new = left[:lm.end(1)] + glue + rm.group()
+    if len(open_p):
+        holder.tail = new
+    else:
+        holder.text = new
+    first.text = first.text[rm.end():]
+    return True
+
+
 #: The English halves of a word the turn cut: `In-` / `deed`, and the second half
 #: opening with a hyphen of its own where the translator set one (`neigh-` / `-bour`).
 _EN_CUT_END = re.compile(r"([^\W\d_][̀-ͯ]*)-\s*$")
@@ -1646,7 +1672,7 @@ def _leads_over(a, b) -> bool:
 
 def _join_translated(into, frm, mark: str, ref: str = "", idx: dict | None = None,
                      words=frozenset(), rules=None, ruled: dict | None = None,
-                     leads: bool = False) -> None:
+                     leads: bool = False, joins: frozenset[str] = frozenset()) -> None:
     """Join translated block `frm`, the next leaf's continuation, onto `into`.
 
     The English that the turn cut is the last English paragraph of `into` and the
@@ -1672,7 +1698,8 @@ def _join_translated(into, frm, mark: str, ref: str = "", idx: dict | None = Non
     for a, b, whole in ((o_en[-1], f_en[0], english), (o_src, f_src, verdict)):
         marked = LH.fragment_fromstring(mark)
         cut = (whole or a.text_content().rstrip().endswith("-")
-               or (leads and _leads_over(a, b)))
+               or (leads and _leads_over(a, b))
+               or (a is o_src and joins and _turn_join(a, b, joins)))
         marked.tail = ("" if cut else " ") + (b.text or "")
         a.append(marked)
         for child in list(b):
@@ -1682,7 +1709,8 @@ def _join_translated(into, frm, mark: str, ref: str = "", idx: dict | None = Non
 
 
 def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset(),
-                  rules=None, ruled: dict | None = None, leads: bool = False) -> str:
+                  rules=None, ruled: dict | None = None, leads: bool = False,
+                  joins: frozenset[str] = frozenset()) -> str:
     """The chapter's text as one HTML string, with the leaf breaks closed.
 
     **A paragraph the leaf break cut is one paragraph again.** Whether the next
@@ -1744,7 +1772,7 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
             items.extend(between)
             items.extend(blocks[:lead])
             _join_translated(open_p, first, mark, leaf["ref"], idx, words, rules, ruled,
-                             leads=leads)
+                             leads=leads, joins=joins)
             items.append(open_p)
             rest = blocks[lead + 1:]
         elif continues:
@@ -1759,7 +1787,8 @@ def _chapter_body(leaves: list[dict], idx: dict | None = None, words=frozenset()
             # rather than between its halves; otherwise the turn is a space.
             cut = (idx is not None and _turn_word(open_p, first, leaf["ref"], idx, words,
                                                   rules=rules, ruled=ruled)
-                   or (leads and _leads_over(open_p, first)))
+                   or (leads and _leads_over(open_p, first))
+                   or (joins and _turn_join(open_p, first, joins)))
             marked = LH.fragment_fromstring(mark)
             marked.tail = ("" if cut else " ") + (first.text or "")
             open_p.append(marked)
@@ -1889,7 +1918,8 @@ def _chapter_page(request: Request, run: dict, root: Path):
     body, notices, supplements = _place_annotations(
         _chapter_body(leaves, stores.midline(root), stores.english(root),
                       keying.rules(root), rulings.hyphens(root),
-                      leads=layout.hyphen_leads(root)),
+                      leads=layout.hyphen_leads(root),
+                      joins=rulings.hyphen_joins(root)),
         _pooled(leaf["notices"] for leaf in text),
         _pooled(leaf["supplements"] for leaf in text),
         root, keep={run.get("toc_id")}, chapter=entry.get("chapter"))
@@ -2845,7 +2875,9 @@ def _reading(root: Path, form: str) -> dict:
     rows = stores.form_table(root)
     r = rows.get(form)
     if r is None:
-        return {"reading": None, "word": "", "spellings": []}
+        g = stores.override_glosses(root).get(form)
+        return {"reading": {"gloss": g.gloss, "note": g.gloss_note} if g else None,
+                "word": "", "spellings": []}
     g = glossing_row(rows, form)
     head = r.word or form
     carded = set(stores.lexicon_addresses(root).values())

@@ -70,6 +70,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from bisect import bisect_right
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import NamedTuple
@@ -920,14 +921,53 @@ def language_overrides(root: Path = Path(".")) -> dict[tuple[str, str, str],
     occurrence ruled apart from its form, `page` book-qualified."""
     path = lang_dir(root) / LANG_OVERRIDES
     out: dict[tuple[str, str, str], tuple[str, str]] = {}
-    for no, (page, line, form, lang, status, _note) in _rows(path, 6):
-        lang = _lang_row(path, no, form, lang, status)
-        if not page or not line:
+    for no, d in _override_rows(path):
+        lang = _lang_row(path, no, d["form"], d["lang"], d["status"])
+        if not d["page"] or not d["line"]:
             raise Malformed(f"{path.name}:{no}: an override needs its page and line")
-        key = (page, line, form)
+        key = (d["page"], d["line"], d["form"])
         if key in out:
             raise Malformed(f"{path.name}:{no}: {key} is ruled twice")
-        out[key] = (lang, status)
+        out[key] = (lang, d["status"])
+    return out
+
+
+#: An override's columns: the five that rule the occurrence, then `gloss` and
+#: `gloss-note` if the header has them, as `forms.md` has, then `note`. They are
+#: for a form no `forms.md` row may name, the plain-ASCII dog-driving calls of
+#: 1-147 (`Ho`, `Tax`), whose meaning has nowhere else to go.
+_OVER_LEAD = ("page", "line", "form", "lang", "status")
+_OVER_OPTIONAL = ("gloss", "gloss-note")
+
+
+def _override_rows(path: Path) -> list[tuple[int, dict[str, str]]]:
+    """`overrides.md`'s rows as `(line, {column: cell})`, the gloss columns blank
+    where the header has none."""
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    cols = _header(text)
+    if not cols:
+        return []
+    mid = cols[len(_OVER_LEAD):-1]
+    if (cols[:len(_OVER_LEAD)] != _OVER_LEAD or cols[-1:] != ("note",)
+            or list(mid) != [c for c in _OVER_OPTIONAL if c in mid]):
+        raise Malformed(f"{path.name}: header {' | '.join(cols)!r} — "
+                        f"{', '.join(_OVER_LEAD)}, then any of "
+                        f"{', '.join(_OVER_OPTIONAL)} in that order, then note")
+    return [(no, {"gloss": "", "gloss-note": ""} | dict(zip(cols, cells, strict=True)))
+            for no, cells in _table_rows(text, path.name, len(cols))]
+
+
+def override_glosses(root: Path = Path(".")) -> dict[str, FormRow]:
+    """`{form: FormRow}` for every form an override row glosses, the first row
+    that does: what a card and a hover read for a form `forms.md` cannot name.
+    The row carries only the form and its two gloss cells."""
+    out: dict[str, FormRow] = {}
+    for _no, d in _override_rows(lang_dir(root) / LANG_OVERRIDES):
+        if (d["gloss"] or d["gloss-note"]) and d["form"] not in out:
+            out[d["form"]] = FormRow(d["form"], d["lang"], d["status"], "",
+                                     d["gloss"], d["gloss-note"], d["note"])
     return out
 
 
@@ -1055,8 +1095,11 @@ def gloss_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
         head = every.get(headword(every, form))
         return form in rows and head is not None and not glossed(head)
 
+    from .generate import phrase_matcher
+    matcher = phrase_matcher({f: (r.lang, r.status) for f, r in rows.items()
+                              if is_phrase(f) and not glossed(r, every)})
     out: dict[str, dict] = {}
-    for f in _occurrences(root, refs, wanted, near=2, tick=tick):
+    for f in _occurrences(root, refs, wanted, near=2, tick=tick, phrases=matcher):
         head = headword(every, f["form"])
         r = every[head]
         w = out.setdefault(head, {"form": head, "spellings": [], "occurrences": [],
@@ -1069,9 +1112,11 @@ def gloss_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
 
 
 def _occurrences(root: Path, refs: list[str], wanted, near: int,
-                 tick=None) -> list[dict]:
+                 tick=None, phrases=None) -> list[dict]:
     """`{form, count, occurrences}` for every Tier-1 form on `refs` that
-    `wanted(form, page, line @ID)` keeps, `near` lines either side."""
+    `wanted(form, page, line @ID)` keeps, `near` lines either side. `phrases` is
+    a `generate.phrase_matcher`: a phrase is no handle, so its words are found
+    in order over the page's lines, and it stands on the line it opens on."""
     from .apparatus import folio_index, folio_of
     from .context import tier1_terms
     from .layout import stem_for
@@ -1092,6 +1137,17 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
         recs = page_lines(Path(root) / "gt" / "ocr" / f"{page}.xml", root, ref=ref)
         order = [r["index"] for r in recs]
         by_idx = {r["index"]: r for r in recs}
+        if phrases is not None:
+            texts = [unicodedata.normalize("NFD", by_idx[i].get("text") or "")
+                     for i in order]
+            starts, at = [], 0
+            for s in texts:
+                starts.append(at)
+                at += len(s) + 1
+            full = "\n".join(texts)
+            terms = [*terms, *({"text": " ".join(m.group().split()),
+                                "line": order[bisect_right(starts, m.start()) - 1]}
+                               for m in phrases.finditer(full))]
         open_ = toc_containing(toc, folio_of(ref, fidx))
         chapter = " › ".join(titles[i] for i in open_ if i in titles)
         for t in terms:
@@ -1315,11 +1371,15 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                 lines[stored[form][0] - 1] = _form_line(r, cols)
             write_atomic(store, "\n".join(lines) + "\n")
         d = lang_dir(root)
+        over = d / LANG_OVERRIDES
+        ocols = (_header(over.read_text(encoding="utf-8")) if over.exists() else ()
+                 ) or _OVER_COLS
         for name, head, rows in (
                 (LANG_FORMS, _FORMS_HEAD, [_form_line(r, cols) for r in new_f.values()]),
                 (LANG_OVERRIDES, _OVER_HEAD,
-                 [f"| {pg} | {ln} | {f} | {lang} | {s} | {n} |"
-                  for (pg, ln, f), (lang, s, n) in new_o.items()])):
+                 ["| " + " | ".join({"page": pg, "line": ln, "form": f, "lang": lang,
+                                     "status": s, "note": n}.get(c, "") for c in ocols)
+                  + " |" for (pg, ln, f), (lang, s, n) in new_o.items()])):
             if not rows:
                 continue
             path = d / name

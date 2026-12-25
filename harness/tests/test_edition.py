@@ -2275,6 +2275,21 @@ def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
     assert "“bay”" in spelt and "another spelling of" in spelt
 
 
+def test_a_form_only_an_override_glosses_reads_it_on_its_card(tmp_path):
+    from harness import rulings
+    from harness.web import edition, stores
+    d = tmp_path / rulings.LANG_DIR
+    d.mkdir(parents=True, exist_ok=True)
+    (d / rulings.LANG_OVERRIDES).write_text(
+        "| page | line | form | lang | status | gloss | gloss-note | note |\n"
+        "|---|---|---|---|---|---|---|---|\n"
+        "| chukchi-1-147 | l20 | Ho | mul | ratified | Go ahead! | interjection |  |\n",
+        encoding="utf-8")
+    assert edition._reading(tmp_path, "Ho")["reading"] == {"gloss": "Go ahead!",
+                                                          "note": "interjection"}
+    assert stores.glosses(tmp_path)["Ho"] == "“Go ahead!” — interjection"
+
+
 def test_a_form_and_a_phrase_show_their_gloss_on_hover(tmp_path):
     key = unicodedata.normalize("NFD", "Uweˊlen")
     got = tei_html.render(
@@ -2426,6 +2441,29 @@ def test_a_compound_whose_hyphen_opens_the_next_page_meets_without_a_space(
     got = [unicodedata.normalize("NFC", p.text_content()) for p in into]
     want = unicodedata.normalize("NFC", joined)
     assert got == [f"are called {want}, but", f"называются {want}, но"]
+
+
+@pytest.mark.parametrize("joins, joined", [
+    (frozenset(), "ђоон[2] каlе́"),
+    (frozenset({unicodedata.normalize("NFD", "ђоон-каlе́")}), "ђоон-каlе́,[2]"),
+])
+def test_a_word_ruled_join_meets_at_a_page_turn_as_the_row_spells_it(joins, joined):
+    """A break with no hyphen printed falls at the turn: only a `join` row sets
+    the halves whole, its hyphen supplied, the mark after the word."""
+    from lxml import html as LH
+
+    from harness.web import edition
+
+    into = LH.fragment_fromstring(unicodedata.normalize("NFD", (
+        '<div class="tr"><p class="en">sings, “Ho”</p>'
+        '<p class="src">поетъ: «ђоон</p></div>')))
+    frm = LH.fragment_fromstring(unicodedata.normalize("NFD", (
+        '<div class="tr"><p class="opens-continued en">on!”</p>'
+        '<p class="opens-continued src">каlе́, чіў»</p></div>')))
+    edition._join_translated(into, frm, '<span class="leaf-at">[2]</span>', joins=joins)
+    got = unicodedata.normalize("NFC", into[1].text_content())
+    want = f"поетъ: «{joined} чіў»" if joins else f"поетъ: «{joined}, чіў»"
+    assert got == unicodedata.normalize("NFC", want)
 
 
 @pytest.mark.parametrize("en, src, ruled, english, source", [

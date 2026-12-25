@@ -2802,7 +2802,13 @@ order, across a line too, with each word's own `<foreign>` inside, and the rank
 re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the
 words carry theirs. The words' rows still hold the phrase as "a word of …" in
 their gloss-notes, from before phrases had rows; moving those onto phrase rows is
-the proofreaders'.
+the proofreaders'. `lexicon pending --glosses` asks about an unglossed phrase row,
+found by its words in order over the page's lines, on the line it opens.
+
+**An override may carry `gloss` and `gloss-note` too**, for a form no `forms.md`
+row may name: the plain-ASCII dog-driving calls of 1-147 (`Ho`, `Tax`) are English
+words elsewhere, so only their occurrences are ruled, and the meaning goes on the
+occurrence. The card and the hover read it where the table has no row for the form.
 
 **The reading view shows what the table says, as a model's reading.** A form's
 card sets its gloss in quotes and its gloss-note after, its own where its row

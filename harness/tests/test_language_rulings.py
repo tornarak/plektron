@@ -273,6 +273,24 @@ def book(monkeypatch):
     monkeypatch.setattr(rulings, "_book_text", lambda root: BOOK)
 
 
+GLOSSED_OVER = "| page | line | form | lang | status | gloss | gloss-note | note |"
+
+
+def test_an_override_may_gloss_a_form_no_form_row_may_name(tmp_path, book):
+    """`Ho` is a dog-driving call on 1-147 and English everywhere else, so only
+    its occurrences are ruled, and the override carries what it means. A batch's
+    six-column override goes into the store in the store's eight."""
+    _table(tmp_path, rulings.LANG_OVERRIDES, GLOSSED_OVER,
+           ["| chukchi-1-147 | l20 | Ho | mul | ratified | Go ahead! | interjection |  |"])
+    assert rulings.language_overrides(tmp_path) == {
+        ("chukchi-1-147", "l20", "Ho"): ("mul", "ratified")}
+    g = rulings.override_glosses(tmp_path)["Ho"]
+    assert (g.gloss, g.gloss_note) == ("Go ahead!", "interjection")
+    b = _batch(tmp_path, [], [f"| chukchi-1-021 | l1_1 | Keˊlet | ckt | proposed | {QUOTED} |"])
+    assert rulings.merge_language_batches(tmp_path, [b], commit=True)["errors"] == []
+    assert len(rulings.language_overrides(tmp_path)) == 2
+
+
 def test_a_batch_merges_at_proposed(tmp_path, book):
     b = _batch(tmp_path, [f"| Uweˊlen | ckt | proposed | {QUOTED} |"],
                [f"| chukchi-1-021 | l1_1 | Keˊlet | ckt | proposed | {QUOTED} |"])
@@ -418,6 +436,24 @@ def test_gloss_pending_lists_a_ruled_unglossed_form_until_it_is_glossed(tmp_path
     assert "came to" in got[0]["occurrences"][0]["text"]
     b = _batch(tmp_path, ["| Uweˊlen |  | a village |  |"], head=GLOSS_BATCH)
     rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert rulings.gloss_pending(tmp_path, ["1-021"]) == []
+
+
+def test_gloss_pending_lists_an_unglossed_phrase_on_the_line_it_opens(tmp_path, book):
+    """A phrase is no handle, so the worklist finds its words in order, across
+    the line too, and asks for it until its own row is glossed."""
+    stores(tmp_path, "1-021", PHRASE_BLOCKS)
+    _table(tmp_path, rulings.LANG_FORMS,
+           "| form | lang | status | word | gloss | gloss-note | note |",
+           ["| Qoˊrên vaˊɪrg̣ɪn | ckt | proposed |  |  |  |  |",
+            "| Qoˊrên | ckt | proposed |  | x |  |  |"])
+    got = rulings.gloss_pending(tmp_path, ["1-021"])
+    assert [w["form"] for w in got] == [nfd("Qoˊrên vaˊɪrg̣ɪn")]
+    assert len(got[0]["occurrences"]) == 1
+    assert "He keeps the" in got[0]["occurrences"][0]["text"]
+    b = _batch(tmp_path, ["| Qoˊrên vaˊɪrg̣ɪn |  | the Reindeer Being |  |"],
+               head=GLOSS_BATCH)
+    assert rulings.merge_language_batches(tmp_path, [b], commit=True)["errors"] == []
     assert rulings.gloss_pending(tmp_path, ["1-021"]) == []
 
 

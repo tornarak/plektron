@@ -710,6 +710,23 @@ def _forms_path(root: Path) -> Path:
     return lang_dir(Path(root)) / LANG_FORMS
 
 
+def _overrides_path(root: Path) -> Path:
+    from ..rulings import LANG_OVERRIDES, lang_dir
+    return lang_dir(Path(root)) / LANG_OVERRIDES
+
+
+def override_glosses(root: Path) -> dict:
+    """The forms an `overrides.md` row glosses (`rulings.override_glosses`): the
+    dog-driving calls no `forms.md` row may name."""
+    return _override_glosses(str(root), stamp([_overrides_path(root)]))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _override_glosses(root: str, _key: bytes) -> dict:
+    from ..rulings import override_glosses as og
+    return og(Path(root))
+
+
 def form_table(root: Path) -> dict:
     """`forms.md`'s rows by form, every column (`rulings.form_rows`), keyed on the
     one file: what a card reads for what its form means."""
@@ -724,16 +741,19 @@ def _form_table(root: str, _key: bytes) -> dict:
 
 def glosses(root: Path) -> dict[str, str]:
     """`{form: one line}` for every form the table glosses, a spelling with no
-    cells of its own by its word's (`rulings.glossing_row`): what a page's link
-    shows on hover."""
-    return _glosses(str(root), stamp([_forms_path(root)]))
+    cells of its own by its word's (`rulings.glossing_row`), and every form an
+    override glosses that the table does not: what a page's link shows on hover."""
+    return _glosses(str(root), stamp([_forms_path(root), _overrides_path(root)]))
 
 
 @lru_cache(maxsize=MAXSIZE)
 def _glosses(root: str, _key: bytes) -> dict[str, str]:
     from ..rulings import gloss_line, glossing_row
     rows = form_table(Path(root))
-    return {f: gloss_line(g) for f in rows if (g := glossing_row(rows, f))}
+    out = {f: gloss_line(g) for f in rows if (g := glossing_row(rows, f))}
+    for f, r in override_glosses(Path(root)).items():
+        out.setdefault(f, gloss_line(r))
+    return out
 
 
 class AddressCollision(ValueError):
@@ -952,7 +972,8 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
                  editorial.path_for(Path(root), ref_in(Path(path).stem)),
                  Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root)),
-                 *_entity_files(Path(root)), _forms_path(Path(root))])
+                 *_entity_files(Path(root)), _forms_path(Path(root)),
+                 _overrides_path(Path(root))])
     page = file_digest(Path(path))
     if page is None:
         # A missing file is not cached at all — absence is the ordinary state of a

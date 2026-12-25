@@ -61,7 +61,6 @@ starts on.
 | net-catch | keep |  |
 | nimble-footed | keep |  |
 | non-commissioned | keep |  |
-| nose-plumage | keep |  |
 | oil-drippings | keep |  |
 | old-fashioned | keep |  |
 | paddle-blade | keep |  |
