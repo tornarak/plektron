@@ -1,6 +1,6 @@
 # source:armstrong-north-west-passage — Armstrong, Discovery of the North-West Passage
 
-- status: proposed
+- status: ratified
 - authority: armstrong
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

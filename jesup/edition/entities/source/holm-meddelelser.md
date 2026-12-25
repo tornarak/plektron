@@ -1,6 +1,6 @@
 # source:holm-meddelelser — Holm, Meddelelser om Grønland
 
-- status: proposed
+- status: ratified
 - authority: holm
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

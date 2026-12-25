@@ -1,6 +1,6 @@
 # source:wissler-1905 — Wissler, in the Annual Archæological Report
 
-- status: proposed
+- status: ratified
 - authority: wissler1905
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

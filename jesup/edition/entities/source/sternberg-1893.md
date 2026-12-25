@@ -1,6 +1,6 @@
 # source:sternberg-1893 — The Giliak of Saghalien
 
-- status: proposed
+- status: ratified
 - authority: sternberg1893
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

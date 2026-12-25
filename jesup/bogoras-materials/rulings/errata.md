@@ -81,6 +81,7 @@ Keyed by the page, the line's ALTO `@ID` and the printed string, which must stan
 | 1-411 | mz_1-411_l39 | шатрамъ | шатромъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-414 | mz_1-414_l10 | Небудь | Не будь | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-417 | mz_1-417_l10 | женщнаа | женщина | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
+| 1-421 | mz_1-421_l35 | № 16, прим. 2 | № 15, прим. 2 | ratified | ed | the only note on Lаwтыlыwа́lын is text 15's note 2 (1-149); text 16 prints one note (the editor, 2026-12-25) |
 | 1-423 | mz_1-423_l15 | упряжняетъ | упражняетъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-424 | mz_1-424_l40 | Крайный | Крайній | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-427 | mz_1-427_l30 | вдѣтый | одѣтый | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |

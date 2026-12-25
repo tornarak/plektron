@@ -1,6 +1,6 @@
 # source:calendars-1784 — Papers selected from calendars
 
-- status: proposed
+- status: ratified
 - authority: calendars1784
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

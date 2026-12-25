@@ -1,6 +1,6 @@
 # source:veniamin-1885 — Veniamin, The Live Questions of the Greek Orthodox Mission
 
-- status: proposed
+- status: ratified
 - authority: veniamin1885
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

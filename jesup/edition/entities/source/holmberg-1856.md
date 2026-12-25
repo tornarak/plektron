@@ -1,6 +1,6 @@
 # source:holmberg-1856 — Holmsberg, Über die Völker des Russischen Amerika
 
-- status: proposed
+- status: ratified
 - authority: holmberg1856
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

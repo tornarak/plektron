@@ -1,6 +1,6 @@
 # source:erman-1871 — Erman, Ethnographische Wahrnehmungen
 
-- status: proposed
+- status: ratified
 - authority: erman1871
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

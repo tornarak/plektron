@@ -1,6 +1,6 @@
 # source:schwatka-search — Schwatka’s Search
 
-- status: proposed
+- status: ratified
 - authority: schwatka
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

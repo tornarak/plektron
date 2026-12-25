@@ -1,6 +1,6 @@
 # source:kennan-1896 — Kennan, Tent-Life in Siberia
 
-- status: proposed
+- status: ratified
 - authority: kennan1896
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # source:bogoras-1899a — Bogoras, Samples of the Chukchee Materials
 
-- status: proposed
+- status: ratified
 
 ## aliases
 
@@ -9,7 +9,7 @@
 
 ## aliases: chukchi-materials
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

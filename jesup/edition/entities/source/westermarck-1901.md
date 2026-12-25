@@ -1,6 +1,6 @@
 # source:westermarck-1901 — Westermarck, The History of Human Marriage
 
-- status: proposed
+- status: ratified
 - authority: westermarck1901
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

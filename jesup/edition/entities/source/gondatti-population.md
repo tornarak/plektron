@@ -1,6 +1,6 @@
 # source:gondatti-population — Gondatti, The Population of the Anadyr District
 
-- status: proposed
+- status: ratified
 - authority: gondattipopulation
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

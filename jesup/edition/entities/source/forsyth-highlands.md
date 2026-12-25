@@ -1,6 +1,6 @@
 # source:forsyth-highlands — Forsyth, The Highlands of Central India
 
-- status: proposed
+- status: ratified
 - authority: forsyth
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

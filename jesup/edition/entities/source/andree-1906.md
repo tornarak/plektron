@@ -1,6 +1,6 @@
 # source:andree-1906 — Andree, in the Boas Anniversary Volume
 
-- status: proposed
+- status: ratified
 - authority: andree1906
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

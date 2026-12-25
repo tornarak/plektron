@@ -1,6 +1,6 @@
 # source:hall-esquimaux — Hall, Life with the Esquimaux
 
-- status: proposed
+- status: ratified
 - authority: hall
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

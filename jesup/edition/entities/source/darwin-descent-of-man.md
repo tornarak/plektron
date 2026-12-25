@@ -1,6 +1,6 @@
 # source:darwin-descent-of-man — Darwin, Descent of Man
 
-- status: proposed
+- status: ratified
 - authority: darwin
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

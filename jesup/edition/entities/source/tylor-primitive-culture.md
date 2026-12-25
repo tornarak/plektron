@@ -1,6 +1,6 @@
 # source:tylor-primitive-culture — Tylor, Primitive Culture
 
-- status: proposed
+- status: ratified
 - authority: tylor
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

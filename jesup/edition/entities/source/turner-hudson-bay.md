@@ -1,6 +1,6 @@
 # source:turner-hudson-bay — Turner, Hudson Bay Eskimo
 
-- status: proposed
+- status: ratified
 - authority: turner
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

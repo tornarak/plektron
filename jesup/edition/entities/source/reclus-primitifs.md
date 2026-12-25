@@ -1,6 +1,6 @@
 # source:reclus-primitifs — Reclus, Les Primitifs
 
-- status: proposed
+- status: ratified
 - authority: reclus
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

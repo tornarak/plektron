@@ -1,6 +1,6 @@
 # source:lang-myth-ritual — Lang, Myth, Ritual, and Religion
 
-- status: proposed
+- status: ratified
 - authority: lang
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

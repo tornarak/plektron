@@ -1,6 +1,6 @@
 # source:kumlien-contributions — Kumlien, Contributions
 
-- status: proposed
+- status: ratified
 - authority: kumlien
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

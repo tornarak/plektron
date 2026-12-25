@@ -1,6 +1,6 @@
 # source:argentov-1875 — Argentov, in the Memoirs of the Siberian Sections
 
-- status: proposed
+- status: ratified
 - authority: argentov1875
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

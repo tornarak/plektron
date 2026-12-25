@@ -1,6 +1,6 @@
 # source:hoffman-1897 — Hoffman, Graphic Art of the Eskimos
 
-- status: proposed
+- status: ratified
 - authority: hoffman1897
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

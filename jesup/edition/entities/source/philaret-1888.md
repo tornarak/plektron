@@ -1,6 +1,6 @@
 # source:philaret-1888 — Philaret Gumilevsky, History of the Russian Church
 
-- status: proposed
+- status: ratified
 - authority: philaret1888
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # source:northern-post-1814 — Northern Post
 
-- status: proposed
+- status: ratified
 - authority: northernpost1814
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # source:egede-1745 — Egede, Description of Greenland
 
-- status: proposed
+- status: ratified
 - authority: egede1745
 
 ## aliases
@@ -10,7 +10,7 @@
 
 ## aliases: chukchi
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

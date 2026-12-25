@@ -1,6 +1,6 @@
 # source:bogoras-1899b — Bogoras, Short Report on the Chukchee of the Kolyma
 
-- status: proposed
+- status: ratified
 
 ## aliases
 
@@ -9,7 +9,7 @@
 
 ## aliases: chukchi-materials
 
-- status: proposed
+- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
