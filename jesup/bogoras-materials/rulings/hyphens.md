@@ -164,3 +164,4 @@ Read by `harness/rulings.py`.
 | велико-уменъ | keep | the book sets both, много-умная and доброумными; a tie keeps the print (the editor, 2026-12-26) |
 | вѣчно-движущуюся | keep | божественно-вдохновенная; broken on 1-435 (the editor, 2026-12-26) |
 | раз-разстелите | keep | the prefix printed twice, 1-335; corrected in errata.md (the editor, 2026-12-26) |
+| ВБЛИ-ЧЕСТВА | close | broken on 1-048, a misprint for ВЕЛИЧЕСТВА; corrected in errata.md (the editor, 2026-12-26) |

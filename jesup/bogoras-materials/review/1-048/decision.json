@@ -3,15 +3,25 @@
  "proposal": "review/1-048/proposal.json",
  "saved_at": "2026-11-16T05:22:04-0500",
  "lines": {
-  "10": {
-   "text": "сообезателствомъ сродомъ ево плати̂ Хамахая принимать и почи",
+  "13": {
+   "text": "сообезателствомъ сродомъ ево плати̂",
    "edited": false,
-   "note": "that looks like a latin 'u'. i do not know what to make of this. whatever one is more plausible in context guess"
+   "note": "that looks like a latin 'u'. i do not know what to make of this. whatever one is more plausible in context guess; split at x 2890: the right column's text is corr_1-048-2027-2890"
   },
-  "17": {
-   "text": "то о̂тдавать ему безо̂тговорочно — билетъ ему заподписаниемъ",
+  "18": {
+   "text": "то о̂тдавать ему безо̂тговорочно —",
    "edited": true,
-   "note": "dot over a short rule. probably not worth encoding as something bespoke — the dot is a speck and the rule a plain dash, keyed spaced (the editor, 2026-11-17). билетъ: the print sets ъ, not ь (2×)."
+   "note": "dot over a short rule. probably not worth encoding as something bespoke — the dot is a speck and the rule a plain dash, keyed spaced (the editor, 2026-11-17). билетъ: the print sets ъ, not ь (2×).; split at x 2890: the right column's text is corr_1-048-2558-2890"
+  },
+  "28": {
+   "text": "Хамахая принимать и почи",
+   "edited": false,
+   "note": "split at x 2890 from mz_1-048_l11; the certificate is set in two columns: the left is read to its foot, then the right (the editor, 2026-12-26)"
+  },
+  "33": {
+   "text": "билетъ ему заподписаниемъ",
+   "edited": false,
+   "note": "split at x 2890 from mz_1-048_l18; the certificate is set in two columns: the left is read to its foot, then the right (the editor, 2026-12-26)"
   }
  }
 }
