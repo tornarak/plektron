@@ -2327,9 +2327,10 @@ single store can answer it.
 
 ### corpus state PP-NNN [PP-NNN ...]
 **Does** reports where each page has got to across every store at once, on one ladder: `scanned` → `zoned-mz` → `zoned-gt` → `ocr-mz` → `proposed` → `decided` → `ocr-gt` → `generated`. `stage` is the furthest rung reached; `skipped` names the rungs below it that are **not**, so a page that took a route the pipeline no longer offers stays visible instead of being summarised away. **`zoned-exempt` is a terminus off the side of the ladder**, not a rung on it.
-**Reads** the presence of paths — `scans/`, `gt/zones/` + `mz/zones/` + the split lists, `gt/ocr/` + `mz/ocr/`, `gt/fig/`, `review/PP-NNN/`, `tei/` — and, for a text that keeps translations, the page's TEI and `edition/translations/`. Otherwise never a file's contents, which is what makes it ~0.4 s over 832 pages and also why it cannot say whether a page's zoning is any *good*: that is `zones check`, and it costs a raster.
+**Reads** `project.json`'s rulings, and the presence of paths — `scans/`, `gt/zones/` + `mz/zones/` + the split lists, `gt/ocr/` + `mz/ocr/`, `gt/fig/`, `llm/`, `review/PP-NNN/`, `tei/`; what a leaf's verdict calls it, for a page not yet zoned — and, for a text that keeps translations, the page's TEI and `edition/translations/`. Otherwise never a file's contents, which is what makes it ~0.4 s over 832 pages and also why it cannot say whether a page's zoning is any *good*: that is `zones check`, and it costs a raster.
 **Writes** —
 **Exit** always 0. A census is measurement, not a gate.
+**Note** **`next` is the command the page waits on**, with `(editor)` after it where only a human's act moves the page: `leaf queue`, `leaf mark (editor)`, `leaf publish`, `ocr predict`, `zones predict`, `zones queue`, `zones publish` or `zones edit (editor)`, `ocr queue`, `ocr publish` or `ocr review (editor)`, `ocr restore`, `tei generate`; blank for a finished page. The text's `*_publish` rulings decide which of a pair it is. Read off which files exist, so it names the step and never says the step will pass. `--tally` counts them. `zones`, `ocr` and `fig` say `llm` for work published unreviewed, and the human rungs such a page goes without are not in `skipped`.
 **Note** **the English is a track off the ladder, as `zoned-exempt` is.** A text that keeps translations (the 1900 *Materials*) has a second track after `generated`: `english` is `done`, `partial`, `none` or `stale` (a unit's source changed under its English, which outranks the rest), or `unreadable` for a file that is not JSON, which `translation check` fails, with `en_missing` and `en_stale` the unit counts `translation pending` sums; blank for a text that keeps none, or a page with nothing to translate. `--tally` adds the pages in each state. It is the one column that reads contents — a unit is a digest of the text — and costs ~1.2 s over the *Materials*.
 **Note** **`--all` enumerates `scans/`, not any store.** A page no store holds is the most interesting row this verb has, and enumerating a store would hide exactly those — which is also why `absent` is a stage rather than an omission.
 **Note** **`generated` is the top rung**: a page in `tei/`. It is the only rung one command fills corpus-wide, so a count below it at `ocr-gt` is a to-do rather than a finding.
@@ -2343,6 +2344,8 @@ single store can answer it.
                 part: N each way, +N ahead, -N behind, -N+M both. Counts are
                 inclusive; a sign binds only its own side, so 5+3 is refused
                 rather than guessed at. No-op with --all
+--next STEP     only pages waiting on this step, as the `next` column names it;
+                repeatable. `(editor)` may be left off
 --stage NAME    only pages at this rung; repeatable. absent, scanned, zoned-mz,
                 zoned-gt, ocr-mz, proposed, decided, ocr-gt, generated, zoned-exempt
 --skipped       only pages that missed a rung below the one they reached

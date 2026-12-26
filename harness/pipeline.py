@@ -21,8 +21,12 @@ rung's input is the one below it**:
     generated  the rules built the page's TEI               — tei/
 
 A text under `readings_publish` may be generated from `llm/ocr/` with nobody having
-decided it; such a page reads `ocr: llm`, and its `skipped` names the rungs it missed.
-`zones: llm` is the same under `zones_publish`.
+decided it; such a page reads `ocr: llm`, and `zones` and `fig` say `llm` likewise under
+their own rulings. The human rungs that ruling stands in for are not skips.
+
+**`next` is the command the page waits on**, and `(editor)` after it where only a human's
+act moves the page. It is read off the files alone, so it names the step and never says
+the step will pass: a verdict that fails its gate still reads `leaf publish`.
 
 **And one terminus off the side of it**, `zoned-exempt`: a leaf a human ruled a
 plate, blank, cover, map or apparatus is *finished*, not pending. It holds no
@@ -60,8 +64,8 @@ from collections.abc import Callable
 from pathlib import Path
 
 from .layout import stem_for
-from .paths import decisions_path, proposal_path
-from .readings import LLM_STORE, LLM_ZONES
+from .paths import decisions_path, leaf_path, proposal_path, verdict_path
+from .readings import fig_source, text_source, zone_source
 from .refs import norm_ref
 
 # In rung order, lowest first. The order is the module's whole content: `stage`
@@ -124,10 +128,46 @@ def english(ref: str, root: Path) -> tuple[str, int, int]:
     return state, p["missing"], p["stale"]
 
 
+#: The steps that are the editor's, as `next` names them. No session takes one for them.
+EDITORS = {s: f"{s} (editor)" for s in ("leaf mark", "zones edit", "ocr review")}
+
+
+def _next(ref: str, root: Path, row: dict, has: dict) -> str:
+    """The first step this page's files do not show done; `""` where it is finished."""
+    from . import leaves
+    from .layout import figures_publish, readings_publish, zones_publish
+    if not row["scan"]:
+        return "scans extract"
+    if row["tei"]:
+        return ""
+    if row["zones"] in ("", "mz") and row["fig"] != "gt":
+        if not leaf_path(ref, root).exists():
+            return "leaf queue"
+        if leaves.unsettled(ref, root):
+            return EDITORS["leaf mark"]
+        if (figures_publish(root) and not row["fig"]
+                and (leaves.load(ref, root) or {}).get("pictures")):
+            return "leaf publish"
+    if not has["ocr-mz"] and row["ocr"] not in ("gt", "llm"):
+        return "ocr predict"
+    if row["zones"] == "":
+        return "zones predict"
+    if row["zones"] == "mz":
+        if not verdict_path(ref, root).exists():
+            return "zones queue"
+        return "zones publish" if zones_publish(root) else EDITORS["zones edit"]
+    if row["ocr"] in ("gt", "llm"):
+        return "tei generate"
+    if row["decision"]:
+        return "ocr restore"
+    if not row["proposal"]:
+        return "ocr queue"
+    return "ocr publish" if readings_publish(root) else EDITORS["ocr review"]
+
+
 def page_state(ref: str, root: Path = Path("."),
                splits: dict[str, str] | None = None) -> dict:
     """One page's row. `splits` is passed in by `survey` to read the lists once."""
-    from .figures import page_alto
     from .zones import MZDIR as ZONES_MZ
     from .zones import ZONEDIR as ZONES_GT
     from .zones import alto_for as zone_alto
@@ -141,12 +181,13 @@ def page_state(ref: str, root: Path = Path("."),
     exempt = is_exempt(ref, root, splits)
     zones = (splits[ref] if exempt else
              "gt" if zone_alto(ref, root, ZONES_GT).exists() else
-             "llm" if zone_alto(ref, root, LLM_ZONES).exists() else
+             "llm" if zone_source(ref, root)[1] == "#llm" else
              "mz" if zone_alto(ref, root, ZONES_MZ).exists() else "")
     stem = f"{stem_for(ref, root)}.xml"
     ocr_gt = (root / "gt" / "ocr" / stem).exists()
     ocr_mz = (root / "mz" / "ocr" / stem).exists()
-    ocr_llm = (root / LLM_STORE / stem).exists()
+    ocr_llm = text_source(ref, root)[1] == "#llm"
+    figs, fig_rank = fig_source(ref, root)
     row = {
         "ref": ref,
         "scan": scan,
@@ -154,11 +195,12 @@ def page_state(ref: str, root: Path = Path("."),
         # `gt` wins the report the way the view resolves it, but both are kept in
         # the ladder below: a page can hold a prediction and a human file at once,
         # and the rung is about what has *happened*, not about what is read.
-        # `llm` is a page published unreviewed (`readings`): `skipped` names the
-        # rungs it stands above.
+        # `llm` is a page published unreviewed (`readings`), under the ruling.
         "ocr": ("gt" if ocr_gt else "llm" if ocr_llm else
                 "mz" if ocr_mz else ""),
-        "fig": page_alto(ref, root).exists(),
+        # The rank of its figure boxes; `""` where no picture is recorded, which a
+        # leaf nobody has looked at also reads (`next` tells them apart).
+        "fig": fig_rank.lstrip("#") if (root / figs / stem).exists() else "",
         "proposal": proposal_path(ref, root).exists(),
         "decision": decisions_path(ref, root).exists(),
         # One TEI store: the page is the generator's join (`docs/decisions.md`,
@@ -190,7 +232,13 @@ def page_state(ref: str, root: Path = Path("."),
     }
     top = max((i for i, s in enumerate(STAGES) if reached[s]), default=-1)
     row["stage"] = STAGES[top] if top >= 0 else "absent"
-    row["skipped"] = ",".join(s for s in STAGES[:top] if not reached[s])
+    # Under a ruling the model's work stands where the human's rung would.
+    waived = ({"zoned-gt"} if zones == "llm" else set()) | (
+        {"decided", "ocr-gt"} if ocr_llm else set())
+    if STAGES[top] == "ocr-mz" and zones == "mz":
+        waived.add("zoned-gt")      # both machines run before anyone reviews a zone
+    row["skipped"] = ",".join(s for s in STAGES[:top] if not reached[s] and s not in waived)
+    row["next"] = "" if exempt else _next(ref, root, row, reached)
     # A ruled leaf leaves the ladder here. `skipped` is cleared with it: the rungs
     # above are not steps this page failed to take, they are steps that do not
     # apply to it, and a page reported as having skipped seven of them would read
@@ -225,6 +273,13 @@ def tally(rows: list[dict]) -> list[dict]:
         skipped += 1 if r["skipped"] else 0
     out = [{"stage": s, "pages": n} for s, n in counts.items()]
     out.append({"stage": "(any skipped rung)", "pages": skipped})
+    # What the unfinished pages wait on: only the steps something waits on, since the
+    # list of all of them is the module's and not the corpus's.
+    waits: dict[str, int] = {}
+    for r in rows:
+        if r["next"]:
+            waits[r["next"]] = waits.get(r["next"], 0) + 1
+    out += [{"stage": f"next: {s}", "pages": n} for s, n in sorted(waits.items())]
     # The English track, where the text keeps one: pages by state, each listed
     # whether or not any page is in it, as the rungs are.
     if any(r["english"] for r in rows):

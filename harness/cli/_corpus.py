@@ -75,6 +75,9 @@ def register(cli):
     opt(p, "--stage", "stage", multiple=True, metavar="NAME",
         help="only pages at this rung (repeatable). One of: absent, "
              + ", ".join((*STAGES, EXEMPT_STAGE)))
+    opt(p, "--next", "next_", multiple=True, metavar="STEP",
+        help="only pages waiting on this step, as the `next` column names it "
+             "(repeatable): `--next 'ocr predict'`; `(editor)` may be left off")
     opt(p, "--skipped", is_flag=True,
         help="only pages that missed a rung below the one they reached")
     opt(p, "--tally", is_flag=True,
@@ -247,6 +250,9 @@ def run_state(a) -> int:
                              "One of: absent, "
                              + ", ".join((*STAGES, EXEMPT_STAGE)))
         rows = [r for r in rows if r["stage"] in allowed]
+    if a.next_:
+        rows = [r for r in rows if r["next"].removesuffix(" (editor)")
+                in {s.removesuffix(" (editor)") for s in a.next_}]
     if a.skipped:
         rows = [r for r in rows if r["skipped"]]
     if a.tally and (a.refs or a.limit is not None):
