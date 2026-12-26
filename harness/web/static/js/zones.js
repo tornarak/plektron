@@ -762,6 +762,28 @@ function anchorAt(y) {
   });
   return best;
 }
+// Where `y` cuts zone `z`, or null where the line there already opens it.
+//
+// The line pointed at opens the lower half, and the cut falls midway between it
+// and the line before — `zones_review.apply`'s rule for a split, so a human's and
+// an agent's land alike. Lines belong to the zone holding their centre. A zone with
+// no lines (`lines` is empty on a page not yet read) is cut at the pointer itself.
+function splitAt(z, lines, y) {
+  const mid = l => (l[0] + l[1]) / 2;
+  const mine = lines.filter(l => mid(l) >= z.y0 && mid(l) <= z.y1)
+                    .sort((a, b) => mid(a) - mid(b));
+  if (!mine.length) return Math.round(y);
+  let k = 0;
+  mine.forEach((l, i) => {
+    if (Math.abs(mid(l) - y) < Math.abs(mid(mine[k]) - y)) k = i;
+  });
+  // Pieces of one printed row (a table's columns) stay on one side of the cut.
+  while (k > 0 && mid(mine[k - 1]) >= mine[k][0]) k--;
+  if (k === 0) return null;
+  const up = mid(mine[k - 1]), dn = mid(mine[k]);
+  const cut = Math.round((mine[k - 1][1] + mine[k][0]) / 2);
+  return Math.max(Math.floor(up) + 1, Math.min(Math.ceil(dn) - 1, cut));
+}
 // What an edit acts on: the zone clicked, or failing that the one under the
 // cursor. One rule, so `x`, the nudges and a retype never disagree about their
 // subject — and a selection survives the pointer wandering off the zone.
@@ -1454,6 +1476,28 @@ window.addEventListener('keydown', async e => {
       S.sel = j < i ? i - 1 : i;
       S.hover = -1; S.dirty = true; S.issues = [];
       say(b1.label === label ? 'merged' : `merged as ${label}`, 'ok');
+      break; }
+    // The zone **under the cursor**, never the selection: the pointer is what says
+    // where, and a selection elsewhere on the page has nothing to say about that.
+    case 'split_zone': {
+      if (S.figTrack) { say('the figure track has no zones to split', 'bad'); break; }
+      const i = S.inside && S.hoverY !== null ? hit(S.hoverY) : -1;
+      if (i < 0) { say('point at the line that opens the new zone', 'bad'); break; }
+      const z = S.zones[i], cut = splitAt(z, ST.lines || [], S.hoverY);
+      if (cut === null) { say('that line already opens this zone', 'bad'); break; }
+      if (cut - z.y0 < CFG.min_zone_h_px || z.y1 - cut < CFG.min_zone_h_px) {
+        say('too close to the edge of the zone to split', 'bad'); break;
+      }
+      // Body text is split because a paragraph opens there; anything else is still
+      // what it was. The new zone is left selected, so a type key corrects it.
+      const body = z.label === 'MainZone-P' || z.label === 'MainZone-Continued';
+      const low = {label: body ? 'MainZone-P' : z.label, y0: cut, y1: z.y1,
+                   column: z.column, x0: z.x0, x1: z.x1};
+      z.y1 = cut;
+      S.zones.splice(i + 1, 0, low);
+      S.sel = i + 1; S.hover = -1;
+      S.dirty = true; S.issues = [];
+      say(`split — the lower part is ${(T[low.label] || {}).name || low.label}`, 'ok');
       break; }
     case 'sel_up': stepSel(-1); break;
     case 'sel_down': stepSel(1); break;

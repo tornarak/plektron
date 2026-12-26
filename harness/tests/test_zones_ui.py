@@ -397,7 +397,7 @@ def test_the_new_editor_actions_are_bound_and_documented(tmp_path):
     acts.update({k: v for k, v in
                  ((c.get("figures") or {}).get("actions") or {}).items()
                  if not k.startswith("_")})
-    assert {"merge_down", "toggle_track", "caption_beside"} <= set(acts)
+    assert {"merge_down", "split_zone", "toggle_track", "caption_beside"} <= set(acts)
     for act, key in acts.items():
         assert f"case '{act}':" in JS, act
         assert f"<kbd>{key}</kbd>" in html, act
@@ -729,3 +729,49 @@ def test_an_explicit_empty_exemption_still_clears(tmp_path):
                      "ink_exempt": []}, tmp_path, cfg())
     assert zn.load_exempt(tmp_path) == {}
     assert not zn.load_ink_exempt(tmp_path).get("1-048")
+
+
+# ----------------------------------------------------------------- the split key
+
+
+def _split_at(zone, lines, y):
+    """`splitAt` as shipped, run by node: the function is pure, so it can be."""
+    import json
+    import re
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        pytest.skip("no node to run the client's own function")
+    fn = re.search(r"^function splitAt\(.*?^}", JS, re.S | re.M).group(0)
+    call = ",".join(json.dumps(v) for v in (zone, lines, y))
+    r = subprocess.run(["node", "-e", f"{fn}\nconsole.log(JSON.stringify(splitAt({call})))"],
+                       capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def test_a_split_cuts_above_the_line_pointed_at():
+    zone, lines = {"y0": 90, "y1": 400}, [[100, 140], [160, 200], [220, 260], [280, 320]]
+    # Anywhere on the line, or nearer it than its neighbours: one cut.
+    assert {_split_at(zone, lines, y) for y in (222, 240, 262)} == {210}
+    # The zone's own first line opens it already.
+    assert _split_at(zone, lines, 110) is None
+    # Overlapping boxes still leave each line on its own side.
+    assert _split_at(zone, [[100, 150], [130, 180]], 160) == 140
+    # Two pieces of one printed row are not parted.
+    assert _split_at(zone, [[100, 140], [160, 200], [163, 203]], 190) == 150
+    # A page with no lines is cut at the pointer.
+    assert _split_at(zone, [], 250) == 250
+
+
+def test_the_page_carries_its_lines_for_the_split_to_land_between(tmp_path):
+    scans(tmp_path, "1-048")
+    assert ui.page_state("1-048", tmp_path, cfg())["lines"] == []
+    for store, top in (("mz/ocr", 700), ("gt/ocr", 500)):
+        p = tmp_path / store / "chukchi-1-048.xml"
+        p.parent.mkdir(parents=True)
+        p.write_text(
+            '<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#"><Layout><Page>'
+            '<PrintSpace><TextBlock ID="b"><TextLine ID="l" HPOS="600" '
+            f'VPOS="{top}" WIDTH="900" HEIGHT="40"><String CONTENT="x"/></TextLine>'
+            '</TextBlock></PrintSpace></Page></Layout></alto>', encoding="utf-8")
+        assert ui.page_state("1-048", tmp_path, cfg())["lines"] == [[top, top + 40]]

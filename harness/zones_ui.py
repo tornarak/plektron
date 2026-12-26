@@ -276,6 +276,22 @@ def opening_store(ref: str, root: Path, llm_usable: bool) -> str:
     return "llm" if llm_usable else "mz"
 
 
+def _line_extents(ref: str, root: Path) -> list[list[int]]:
+    """Each text line's `[top, bottom]` down the page, for the split key to cut
+    between. `gt/ocr/` where the page has it, else `mz/ocr/`, else none.
+
+    Two stores behind one answer, and harmless here: this is where a cut snaps to
+    under a human's hand, never text and never saved."""
+    from .lines import alto_for_lines, page_lines
+    for store in ("gt/ocr", "mz/ocr"):
+        p = alto_for_lines(ref, root, store)
+        if p.exists():
+            return sorted([int(r["vpos"]), int(r["vpos"]) + int(r["height"])]
+                          for r in page_lines(p, root, ref=ref)
+                          if r.get("vpos") is not None and r.get("height") is not None)
+    return []
+
+
 def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
                itinerary: list[str] | None = None,
                store: str | None = None, pin: str | None = None) -> dict:
@@ -395,6 +411,7 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
         "content": m["content"],
         "anchor": {"measured": m["measured"], "source": m["source"], "nudge": nudge},
         "zones": zones,
+        "lines": _line_extents(ref, root),
         "keyed": keyed,
         # Which store was asked for, which one answered, and what each holds. The
         # HUD draws all three: an unmarked proposal would be indistinguishable from
@@ -632,6 +649,7 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
               "cancel": "cancel / break chain", "undo": "undo last zone",
               "delete": "delete zone under cursor",
               "merge_down": "absorb the zone below (keeps this label)",
+              "split_zone": "split the zone at the line under the cursor",
               "sel_up": "select the zone above", "sel_down": "select the zone below",
               "anchor_left": "nudge column left 4 px",
               "anchor_right": "nudge column right 4 px",
