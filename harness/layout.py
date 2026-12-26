@@ -126,7 +126,8 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
                    "stand on a model's reading, in words, or absent; got "
                    f"{stands!r}")
     for field, unit in (("readings_publish", "plain lines"),
-                        ("zones_publish", "unquestioned pages")):
+                        ("zones_publish", "unquestioned pages"),
+                        ("figures_publish", "unquestioned leaves with a picture")):
         pub = rec.get(field)
         if pub is not None and not (
                 isinstance(pub, dict) and set(pub) == {"ruling", "sample", "max_error"}
@@ -245,6 +246,12 @@ def zones_publish(root: Path) -> dict | None:
     """`readings_publish`' ruling for the page's zones: they may stand on a model's
     review of the machine's bands, at `#llm`. `zones_publish` the module says how."""
     return project(root).get("zones_publish")
+
+
+def figures_publish(root: Path) -> dict | None:
+    """The same ruling for figure boxes and caption text, a model's off the scan
+    (`leaves`). What a leaf is stays a human's under it."""
+    return project(root).get("figures_publish")
 
 
 def dpi(root: Path) -> int:

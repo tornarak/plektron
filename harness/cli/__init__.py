@@ -11,6 +11,8 @@ touches, the action names what it does to it:
     zones     the page segmentation and its segmenter — check, edit, predict,
               score, assemble, install, remap, remark-eval, delete, diff,
               paragraphs, link, blot
+    leaf      what is on each leaf, off the scan by a model — queue, claim, look,
+              verdict, reconcile, sheet, mark, publish, triage
     lexicon   frequency reports and the gloss dictionary — misses, native,
               marks, suffixes, digraphs, glosses
     find      apparatus lookups — toc, folio, authority
@@ -69,6 +71,7 @@ from . import (
     _fig,
     _find,
     _geo,
+    _leaf,
     _lexicon,
     _ocr,
     _proposal,
@@ -93,7 +96,7 @@ from ._common import (
     walk_surface,
 )
 
-GROUPS = (_tei, _ocr, _proposal, _zones, _fig, _lexicon, _entity, _annotation,
+GROUPS = (_tei, _ocr, _proposal, _leaf, _zones, _fig, _lexicon, _entity, _annotation,
           _geo, _edition, _site, _find, _corpus, _scans, _views, _train, _agents,
           _translation, _verbs)
 

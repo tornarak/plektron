@@ -43,6 +43,7 @@ from . import figures as fg
 from . import zones as zn
 from . import zones_config as zc
 from .paths import all_scans
+from .readings import LLM_FIGS
 from .refs import norm_ref, parse_ref
 
 PORT = 8732
@@ -231,9 +232,11 @@ def _fig_state(ref: str, root: Path, cfg: dict) -> dict:
     """
     gt = fg.zones(ref, root)
     proposal = ""
-    if not gt and fg.alto_for(ref, root, fg.MZFIGDIR).exists():
-        gt = fg.zones(ref, root, fg.MZFIGDIR)
-        proposal = "mz"
+    if not gt:
+        for store in (LLM_FIGS, fg.MZFIGDIR):
+            if fg.alto_for(ref, root, store).exists():
+                gt, proposal = fg.zones(ref, root, store), store.split("/")[0]
+                break
     # Each picture carries its recorded turn (`None` where nobody has said) and,
     # beside it, what its caption suggests. The two stay apart all the way to
     # the screen: the suggestion is drawn as a question on the box, and only a

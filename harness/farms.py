@@ -288,9 +288,9 @@ def rebuild(dirpath: Path, wanted: dict[str, Path], pattern: str,
 
 def _w_figs_wanted(root: Path) -> dict[str, Path]:
     """The pages that have a figure ALTO, raster only."""
-    from .figures import fig_refs
+    from .figures import page_refs
     return {f"{stem_for(ref, root)}.png": root / SCANS / f"{stem_for(ref, root)}.png"
-            for ref in fig_refs(root)}
+            for ref in page_refs(root)}
 
 
 def _w_ocr_wanted(root: Path) -> tuple[dict[str, Path], dict[str, Path]]:

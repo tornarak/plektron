@@ -366,6 +366,8 @@ def test_write_enable_is_commit_everywhere(parser_surface):
 # singular verb fails the suite rather than passing on the reviewer noticing.
 # Every other ref-taking action takes as many as you like.
 SINGLE_REF_OK = {
+    ("leaf", "look"):
+        "BOX is one rectangle of one leaf; a second ref would need its own",
     ("lexicon", "counterpart"):
         "the ref says whose record the counterparts shown are appended to, and "
         "a reader holds one page; the forms after it are the plural",
@@ -408,6 +410,8 @@ SINGLE_REF_OK = {
 # plural ref positional carries `--all` unless it is here — so an omission is a
 # decision on the record rather than something nobody got round to.
 NO_ALL_OK = {
+    ("leaf", "reconcile"):
+        "reports on the refs of one batch, as `zones reconcile` does",
     ("ocr", "crops"):
         "expensive in time and disk, and written per page by a pass working on "
         "that page; a corpus form is a great many bytes nobody asked for",

@@ -77,7 +77,8 @@ def _readable_files(root: Path) -> list[Path]:
 
 @listing
 def _fig_files(root: Path) -> list[Path]:
-    return sorted(page_files(Path(root) / "gt" / "fig", ".xml", root))
+    return sorted(p for store in ("gt/fig", "llm/fig")
+                  for p in page_files(Path(root) / store, ".xml", root))
 
 
 @listing
@@ -508,7 +509,7 @@ def figure_boxes(ref: str, root: Path) -> tuple:
     """One leaf's figures, with the numbers their captions print. Keyed on that
     leaf's own `gt/fig/` file, so a re-boxed plate moves only its own pages."""
     return _figure_boxes(str(root), ref, stamp(
-        [Path(root) / "gt" / "fig" / f"{stem_for(ref, root)}.xml"]))
+        [figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")]))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -523,7 +524,7 @@ def captions_on(ref: str, root: Path) -> tuple:
     picture; a reference wants the caption that prints its number whether or not
     the pairing kept it. Keyed on the same file, for the same reason."""
     return _captions_on(str(root), ref, stamp(
-        [Path(root) / "gt" / "fig" / f"{stem_for(ref, root)}.xml"]))
+        [figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")]))
 
 
 def loi_run(root: Path) -> dict:
@@ -1039,8 +1040,8 @@ def fig_layout(ref: str, root: Path) -> dict:
     """
     root = Path(root)
     return _fig_layout(ref, str(root), stamp([
-        root / "gt" / "fig" / f"{stem_for(ref, root)}.xml",
-        root / "gt" / "zones" / f"{stem_for(ref, root)}.xml",
+        root / store / f"{stem_for(ref, root)}.xml"
+        for store in ("gt/fig", "llm/fig", "gt/zones", "llm/zones")
     ]))
 
 

@@ -94,6 +94,9 @@
 # zones.json`, are authored (`#llm`) and tracked by the rule above this block.
 /*/review/_zones_queue.txt
 /*/review/_zones_claims/
+# The leaf pass's pair, the same.
+/*/review/_leaf_queue.txt
+/*/review/_leaf_claims/
 # The retired collation pass's pair. Kept ignored so a stray file from an old
 # batch never shows up as authored; nothing writes them now.
 /*/tei/_queue.txt

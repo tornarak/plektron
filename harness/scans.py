@@ -1362,7 +1362,7 @@ TILE_LABEL_H, TILE_GAP = 28, 10
 
 
 def leaf_sheets(refs: list[str], root: Path = Path("."), out_dir: Path | None = None,
-                tick=None) -> list[dict]:
+                tick=None, kinds: dict[str, str] | None = None) -> list[dict]:
     """Tile whole leaves, downscaled, into labelled contact sheets.
 
     **The question a whole leaf answers is what it is**: blank, a cover, a title,
@@ -1391,7 +1391,9 @@ def leaf_sheets(refs: list[str], root: Path = Path("."), out_dir: Path | None = 
         font = ImageFont.truetype(FONT_PATH, 20)
     except OSError:
         font = ImageFont.load_default()
-    kinds = _leaf_kinds(root)
+    # `leaf sheet` hands in the kinds a model proposed, marked as asking.
+    proposed = kinds is not None
+    kinds = ({r: f"{k}?" for r, k in kinds.items()} if proposed else _leaf_kinds(root))
     per = SHEET_COLS * SHEET_ROWS
     cell_w, cell_h = TILE_W + TILE_GAP, TILE_H + TILE_LABEL_H + TILE_GAP
     rows = []
@@ -1419,11 +1421,11 @@ def leaf_sheets(refs: list[str], root: Path = Path("."), out_dir: Path | None = 
                       fill=(0, 0, 0), font=font)
             if tick:
                 tick()
-        name = f"leaves-{chunk[0]}_{chunk[-1]}.png"
+        name = f"{'proposed' if proposed else 'leaves'}-{chunk[0]}_{chunk[-1]}.png"
         path = out_dir / name
         sheet.save(path, pnginfo=provenance.png_meta(_sheet_producer(
             "harness scans sheet", "whole leaves tiled for sorting",
-            {"scans": str(farms.SCANS), "kinds": "gt/zones split lists",
+            {"scans": str(farms.SCANS), "kinds": "proposed" if proposed else "gt/zones split lists",
              "n": len(chunk), "first": chunk[0], "last": chunk[-1]})))
         rows.append({"sheet": str(path), "first": chunk[0], "last": chunk[-1],
                      "leaves": len(chunk),

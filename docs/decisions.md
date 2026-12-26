@@ -1934,5 +1934,36 @@ whole. The segmenter left one on 6 of the 138, each real; the editor's zones on 
 and the label agreeing, and a model judged the label off that ink. The verdict stands,
 its basis reads `one witness`, and the page is `#llm`.
 
-**What still waits for a human.** Which leaves are plates, blanks or covers, and the
-figure boxes the rasters are blotted from.
+**What still waits for a human.** Which leaves are plates, blanks or covers (next).
+
+## Unreviewed figures publish, marked; a leaf's kind never does (2026-12-26)
+
+**The ruling.** Under a text's `figures_publish`, the figure boxes and captions a model
+read off the scan may stand, in `llm/fig/` and marked on each `<figure>`. What a leaf
+*is* may not: a leaf called blank leaves the text whole, and nothing downstream can say a
+page is missing. The editor looks over those leaves on one contact sheet, 115 of *The
+Chukchee*'s 832, and `leaf mark` records the answer.
+
+**A reader and not the figure segmenter.** The PDF states most photographs' places
+(`fig propose`: 357 of 414 pictures, 357 of its 371 boxes right), so a model is wanted for
+the rest: line drawings, captions, and a leaf the scanner stored as one image. The
+segmenter is kept for a book of flat scans (`.claude/skills/train-figures/SKILL.md`).
+
+**Measured blind against the editor's own keying**, Sonnet readers. On 40 leaves chosen
+hard, 13 of 54 pictures went unmatched, every one by the instructions' fault: 11 were
+figures in parts, asked for as one box though text ran between the parts, and 2 the
+kinship charts. Rewritten, and run on 24 leaves they were not written from: every kind
+right, 27 of 27 pictures and 23 of 23 captions, none invented, no running text boxed.
+On 26 more, with the captions transcribed: 26 kinds, 33
+of 33 pictures, 31 of 31 captions. **The words agreed and the catalogue numbers were
+invented**: where the editor keyed `(??/????)`, the scan not holding the digits, the readers
+gave digits every time and a note only sometimes. `leaves.as_keyed` turns every such digit
+into `?` whatever the reader wrote, a contract being no proof against a plausible number. The contract now asks
+for the `?`; on eight more leaves the reader gave no such digit, and 15 of 15 captions
+read as the editor keyed them.
+
+**A photograph's place in the PDF is not always a picture's.** Eight text leaves are one
+embedded image, type and all, and `zones blot` painted that image out: every raster the
+segmenter trained on and the recognizer read was blank there, found only because a reader
+rejected the box. A rect the figure boxes do not account for is now left standing
+(`lines.WHOLE_LEAF_SHARE`).

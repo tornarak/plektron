@@ -1251,6 +1251,99 @@ The band is the **per-page** spread over ground-truth pages clearing `--min-type
 
 ---
 
+## leaf
+
+What is on each leaf, before anything is read: its kind, its pictures and its captions, off the scan by `leaf-reader` agents (`harness/leaves.py`). It runs **first**, since `ocr predict` and `zones predict` read a raster with these boxes painted out. Dispatch is `.claude/skills/read-leaves/`.
+
+### leaf queue [REF ...]
+**Does** validates a batch of leaves, writes it to `review/_leaf_queue.txt`, and prints **the one prompt every reader of the batch gets**, the `claim:begin`/`claim:end` block of `.claude/skills/read-leaves/dispatch.md`.
+**Reads** `dispatch.md`, `.claude/agents/leaf-reader.md`, `scans/`, `mz/fig/`, `gt/fig/`, `review/`, the split marks.
+**Writes** `review/_leaf_queue.txt`, and clears `review/_leaf_claims/`. Prompt to stdout, everything operational to stderr.
+**Exit** 0 with a prompt; 1 when a named leaf is refused, or `--all` leaves nothing.
+**Note** refuses a leaf boxed in `gt/fig/`, one with no raster, and one already holding a verdict against the boxes `mz/fig/` holds now. Under `--all` a refused leaf is left out and listed.
+```
+--all        every leaf a human has neither boxed nor ruled blank, a cover or apparatus
+--note TEXT  a sentence appended to every page block in this batch
+--root --json --toon --pager
+```
+
+### leaf claim
+**Does** takes the next unclaimed leaf off the queue, draws `review/PP-NNN/grid.png` (the scan under a ruler every 200 px, `mz/fig/`'s boxes numbered in red) and prints its block with the boxes' digest, which the verdict must quote.
+**Reads** the queue and claims, `dispatch.md`, `scans/`, `mz/fig/`. **Writes** `review/_leaf_claims/PP-NNN`, `review/PP-NNN/grid.png`.
+**Exit** 0 with a block; 1 when the queue is out.
+```
+--root --json --toon --pager
+```
+
+### leaf look REF X0,Y0,X1,Y1
+**Does** crops a claimed leaf's grid at full size and prints the image's path: where a reader checks an edge it placed, and reads a caption.
+**Reads** `review/PP-NNN/grid.png`. **Writes** `review/PP-NNN/look.png`.
+**Exit** 1 when the box is not on the page or the leaf has no grid; 2 for a malformed box.
+```
+--root --json --toon --pager
+```
+
+### leaf verdict [REF ...]
+**Does** the gate on `review/PP-NNN/leaf.json`: it must quote the digest of the boxes `mz/fig/` holds now, name a declared kind, and give every picture as a machine box or a box on the page, and every caption its box, its pictures and its printed lines.
+**Reads** `review/PP-NNN/leaf.json`, `mz/fig/`, `scans/`, `data/pdf_images.json`. **Writes** —
+**Exit** 1 when any named verdict fails or is missing; 0 otherwise.
+**Note** **`open`** is where a second witness disagrees with a sound verdict: the PDF sets a photograph no picture touches, or `figures.paired` hangs a caption on another picture than the reader named. It fails nothing here and holds the leaf from `leaf publish`.
+```
+--all  every leaf holding a verdict and no human's boxes
+--root --json --toon --pager
+```
+
+### leaf reconcile REF [REF ...]
+**Does** what the batch came back with: each leaf `read`, `CLAIMED, no verdict`, or `unclaimed`.
+**Reads** `review/_leaf_claims/`, `review/PP-NNN/leaf.json`. **Writes** —
+**Exit** 1 naming the leaves with no verdict; 0 otherwise.
+```
+--root --json --toon --pager
+```
+
+### leaf sheet [REF ...]
+**Does** tiles every leaf a model called something other than text, and no human has answered, onto contact sheets, grouped by the kind proposed and labelled with it (`plate?`).
+**Reads** `review/PP-NNN/leaf.json`, the split marks, `config/leaf_text.txt`, `scans/`. **Writes** `review/leaves/sheets/proposed-*.png`.
+**Exit** always 0.
+```
+--all  every such leaf
+--root --json --toon --pager
+```
+
+### leaf mark [REF ...]
+**Does** records the human's answer to the sheet: each leaf becomes the kind it was called, through `zones mark`, and each under `--text` is ruled a text page after all.
+**Reads** `review/PP-NNN/leaf.json`, the split marks. **Writes** the leaf-kind lists in `gt/zones/` and `config/leaf_text.txt`, under `--commit`.
+**Exit** 1 when a named leaf has no kind waiting; 0 otherwise.
+**Note** **a human's act and nobody else's.** A leaf that is not text leaves the edition whole and nothing downstream can say so, which is why no ruling lets a model's kind stand.
+```
+--all          every leaf the sheet shows
+--text PP-NNN  a leaf on the sheet that is a text page; repeatable
+--commit       write the marks [off]
+--root --json --toon --pager
+```
+
+### leaf publish [REF ...]
+**Does** lays a leaf's boxes and caption text into `llm/fig/`, to be painted out, cropped and built on at `#llm`. A caption's box is grown 10 px a side and its text put in the editor's keying (`leaves.as_keyed`), **every digit of a catalogue number becoming `?`**; a picture beside a caption set on its side is recorded as turned. A leaf with no picture gets no file. **Held** instead: a failing or missing verdict, anything `open`, a kind no human has answered, a leaf boxed in `gt/fig/`.
+**Reads** `project.json`'s `figures_publish`, `review/PP-NNN/leaf.json`, `mz/fig/`, `gt/fig/`, `scans/`, `data/pdf_images.json`. **Writes** `llm/fig/` under `--commit`. Never `gt/fig/`.
+**Exit** 1 when the checked sample says `stop`, and nothing is written; 1 when any leaf is held; 2 for a text without the ruling; 0 otherwise. Under `--all` the rest are written; with refs named, one held leaf writes nothing.
+**Note** rebuild `w-figs-blotted` after it: every later pass reads that raster. A human's save in `zones edit` outranks the published file, and a caption they have not read keeps the model's text at `#llm`.
+```
+--all     every leaf holding a verdict and no human's boxes
+--commit  write llm/fig/ [off]
+--root --json --toon --pager
+```
+
+### leaf triage [REF ...]
+**Does** sorts each leaf of a `figures_publish` text into `held`, `kind` (waiting on the sheet), `noted` (the reader left a doubt), `native` (a caption bears inventory notation), `sample` (the random draw) or `plain`, and says what the sampled leaves saved so far show about the plain ones: `pass`, `stop` or `undecided`.
+**Reads** as `leaf publish`, and `llm/fig/`. **Writes** —
+**Exit** 1 on `stop`; 2 for a text without the ruling; 0 otherwise.
+**Note** **the sample is of leaves with a picture**: a save cannot record that a human looked and found none. A picture the reader missed is ink outside every band, which holds the page at `zones publish`.
+```
+--all   every leaf holding a verdict and no human's boxes
+--refs  the waiting refs alone, one a line, for `zones edit`; those waiting on a kind are left out
+--root --json --toon --pager
+```
+
 ## zones
 
 Two stores — `gt/zones/` (human, tracked), `mz/zones/` (machine, derived) —
@@ -1407,7 +1500,7 @@ opinion of which pages are held out.
 ```
 
 ### zones publish [REF ...]
-**Does** lays a page's bands, the review agent's verdict applied, into `llm/zones/`, for the page to be read and built on at `#llm` (`harness/zones_publish.py`). **Held** instead: a page with no verdict, a failing or stale one, a zone error, or any text outside every band; one a human keyed in `gt/zones/`; a ruled leaf.
+**Does** lays a page's bands, the review agent's verdict applied, into `llm/zones/`, for the page to be read and built on at `#llm` (`harness/zones_publish.py`). **Held** instead: a page with no verdict, a failing or stale one, a zone error, or any text outside every band; a page whose figures are not settled, for a text with a `figures_publish` ruling; one a human keyed in `gt/zones/`; a ruled leaf.
 **Reads** `project.json`'s `zones_publish`, `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/`, `gt/fig/`, `scans/`, `config/zones.json`. **Writes** `llm/zones/` under `--commit`. Never `gt/zones/`, which the segmenter trains on.
 **Exit** 1 when the checked sample says `stop`, and nothing is written; 1 when any page is held; 2 for a text without the ruling; 0 otherwise. Under `--all` a held page is listed and the rest are written; with refs named, one held page writes nothing.
 **Note** a human's save in `zones edit` outranks the published file and leaves it standing, since the pair is what `zones triage` scores. Run `zones opens --commit` on what was published: the page's seam reads it.
@@ -1496,7 +1589,7 @@ SPLIT     what the leaf is. One of: train, eval, plate, blank, cover, map, appar
 ```
 
 ### zones blot [REF ...]
-**Does** the figure-blotted training raster — `gt/fig/` zones painted **white**, the declared box and not a pixel more. Distinct from `ocr blot`, which paints in conspicuous colours for a human; this one has to look like blank paper.
+**Does** the figure-blotted training raster — the page's figure boxes (`gt/fig/`, or `llm/fig/` under `figures_publish`) painted **white**, the declared box and not a pixel more, and the PDF's own photographs with them. An embedded image the boxes do not account for is the leaf itself, type and all: it is left standing and cut to two values (`lines.WHOLE_LEAF_SHARE`). Distinct from `ocr blot`, which paints in conspicuous colours for a human; this one has to look like blank paper.
 **Reads** `scans/`, `gt/fig/`.
 **Writes** `scans/w-figs-blotted/` (derived).
 **Exit** always 0.

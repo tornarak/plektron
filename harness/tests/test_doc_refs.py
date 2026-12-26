@@ -108,6 +108,7 @@ EXPECTED_ABSENT = {
     # Unreviewed readings: empty until a text carries a `readings_publish` ruling.
     "llm/ocr",
     "llm/zones",
+    "llm/fig",
     # Derived stores, regenerable and gitignored.
     "scans/chukchi-PP-NNN.png",
     "gt/fig/chukchi-PP-NNN.xml",
@@ -158,6 +159,10 @@ EXPECTED_ABSENT = {
     "review/_queue.txt",
     # The zone review pass's pair, on the same terms: `zones queue` writes both.
     "review/_zones_queue.txt",
+    "review/_leaf_queue.txt",
+    "review/_leaf_claims",
+    # Written by `leaf mark --text`, once an editor overrules a model's kind.
+    "config/leaf_text.txt",
     "review/_zones_claims",
     # The caption pass's derived images, `paths.DERIVED` under the `captions`
     # pseudo-ref: built by `fig sheets`/`fig zoom` when the pass runs and removed

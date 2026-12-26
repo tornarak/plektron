@@ -1500,6 +1500,15 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
             r.errors.append(
                 f"PROVENANCE: <text> says resp={said!r}, and this page's zones "
                 f"stand at {zones!r}, so it should say {want!r}. Regenerate the page")
+        # And each figure, whose box or caption may be a model's on a page that is not.
+        from .figures import figure_boxes
+        want = sorted(f["resp"] for f in figure_boxes(ctx["page_ref"], Path(ctx["root"])))
+        said = sorted(f.get("resp") or GT_RANK
+                      for f in root.iter(f"{{{TEI_NS}}}figure"))
+        if len(said) == len(want) and said != want:
+            r.errors.append(
+                f"PROVENANCE: the page's figures say {said}, and their boxes and "
+                f"captions stand at {want}. Regenerate the page")
     if ctx is not None and rank == GT_RANK:
         from .context import tier1_terms
         # `keys=False`: only `text` is read here, and the `key` column costs a

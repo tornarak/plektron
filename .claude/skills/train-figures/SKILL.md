@@ -26,6 +26,15 @@ per-run directory load-bearing rather than tidy.
 
 ## Where things stand
 
+**Dormant on purpose** (the editor, 2026-12-26). Where a PDF embeds its photographs as
+images of their own, `fig propose` reads their boxes out of the file and no model is
+wanted: on *The Chukchee* it matches 357 of 414 keyed pictures, 357 of its 371 boxes
+right (some keyed boxes may have begun as proposals, so read that as an upper bound).
+This track is kept for **a book that comes as undifferentiated scans**, one flat image a
+page, where the pictures have to be found before the rest can be made bitonal, and so
+before `zones predict` or `ocr predict` has the raster it was trained on. Do not delete
+it as unused, and do not train it for a book `fig propose` can serve.
+
 **Not trained.** The store is complete and the training set is laid out — that is
 the whole of the state. `gt/fig/` holds 252 pages, 415 pictures and 395 captions;
 `remark-eval` has marked 606 train / 152 eval over 758 pages, of which 252 are

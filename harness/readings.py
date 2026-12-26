@@ -23,7 +23,7 @@ import unicodedata
 from pathlib import Path
 
 from . import keying
-from .layout import readings_publish, stem_for, zones_publish
+from .layout import figures_publish, readings_publish, stem_for, zones_publish
 from .paths import all_refs, proposal_path
 from .refs import norm_ref
 
@@ -31,6 +31,8 @@ GT_STORE = "gt/ocr"
 LLM_STORE = "llm/ocr"
 GT_ZONES = "gt/zones"
 LLM_ZONES = "llm/zones"
+GT_FIGS = "gt/fig"
+LLM_FIGS = "llm/fig"
 GT_RANK = "#gt"
 LLM_RANK = "#llm"
 #: 95%, two-sided.
@@ -80,6 +82,18 @@ def zone_refs(root: Path = Path(".")) -> list[str]:
         refs |= {r for r in all_refs(root, LLM_ZONES)
                  if zone_source(r, root)[0] == LLM_ZONES}
     return sorted(refs)
+
+
+def fig_source(ref: str, root: Path = Path(".")) -> tuple[str, str]:
+    """`(store, rank)` of the figure boxes this page is built from: `zone_source`'s rule,
+    under `figures_publish`. **A leaf in neither has no figure**, or nobody has looked;
+    `leaves.unready` tells the two apart. A plate keeps its figures, so unlike zones no
+    ruling on the leaf withdraws them."""
+    root, name = Path(root), f"{stem_for(norm_ref(ref), root)}.xml"
+    if (not (root / GT_FIGS / name).exists() and figures_publish(root)
+            and (root / LLM_FIGS / name).exists()):
+        return LLM_FIGS, LLM_RANK
+    return GT_FIGS, GT_RANK
 
 
 def draw(ref: str, index: int | str, root: Path) -> float:

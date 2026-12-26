@@ -73,7 +73,7 @@ predicted polygon fails the fixed-measure width check by construction.
 ## Modules
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _ocr
-_proposal _zones _fig _lexicon _entity _annotation _geo _edition _site _find _corpus
+_proposal _leaf _zones _fig _lexicon _entity _annotation _geo _edition _site _find _corpus
 _scans _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
@@ -727,7 +727,13 @@ of them. The loop and its judgement are `.claude/skills/train-ocr/`.
 **`readings.py`** — text published unreviewed: which store a page is built from and at
 what rank, the lines a human still owes it, and the sampled error rate that stops it.
 Every reader of a *page's* text goes through `text_source`; every *corpus* count names
-`gt/ocr/` and must go on doing so. `zone_source` is the same for the page's zones.
+`gt/ocr/` and must go on doing so. `zone_source` is the same for the page's zones, and
+`fig_source` for its figures: `figures.page_zones`, `page_alto` and `page_refs` read
+through it, and `figures.zones` never does.
+
+**`leaves.py`** — what is on each leaf, before anything is read: the leaf pass's grid,
+the gate on its verdicts, and `llm/fig/`. A model's boxes and captions may publish; its
+*kind* waits for `leaf mark`, a human's act. `dispatch.LEAVES` is its track.
 
 **`zones_publish.py`** — unreviewed zones: the machine's bands with the review agent's
 verdict applied, laid in `llm/zones/`; what holds a page back, which pages a human

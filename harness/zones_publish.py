@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from . import provenance
+from . import leaves, provenance
 from . import zones as zmod
 from . import zones_config as zc
 from . import zones_review as zr
@@ -55,6 +55,8 @@ def check(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
                 "held": ["a human keyed it in gt/zones/"]}
     rec = zr.issues(ref, root, cfg)
     held = [f"{e['rule']}: {e['detail']}" for e in rec["errors"] + rec["inherited"]]
+    if why := leaves.unready(ref, root):
+        held.append(why)
     held += [f"text outside every band: {h}" for h in rec["open"]]
     return {**rec, "held": held}
 

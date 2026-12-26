@@ -73,7 +73,7 @@ from .layout import page_files, ref_of, refuse_another_texts, shared, shared_rel
 if TYPE_CHECKING:
     from kraken.lib.vgsl import TorchVGSLModel
 from .atomic import tmp_for, write_atomic
-from .figures import read_blocks, to_rect
+from .figures import page_alto, read_blocks, to_rect
 from .ns import ALTO_NS
 from .parallel import gpu_workers, pmap, ptrack
 from .paths import scan_for  # re-exported; this module's callers name it here
@@ -1620,7 +1620,7 @@ def uncovered_ink(ref: str, zones: list[dict], root: Path = Path("."),
     """
     import numpy as np
 
-    from .figures import zones as fig_zones
+    from .figures import page_zones as fig_zones
     from .lines import COVER_PAD, ink_bands, ink_mask
 
     cfg = cfg or zc.load_config(root)
@@ -2072,7 +2072,7 @@ def blot_one(ref: str, root: Path = Path(".")) -> dict:
         return {"ref": ref, "path": "", "action": "no-raster", "painted": 0}
     out = blot_dir(root)
     out.mkdir(parents=True, exist_ok=True)
-    if not (root / "gt" / "fig" / f"{stem_for(ref, root)}.xml").exists():
+    if not page_alto(ref, root).exists():
         link = out / f"{stem_for(ref, root)}.png"
         farms.relink(link, src)
         return {"ref": ref, "path": str(link), "action": "linked", "painted": 0}
@@ -2116,8 +2116,7 @@ def blot_all(root: Path = Path("."), jobs: int | None = None, tick=None) -> dict
     """
     from .paths import all_scans
     refs = all_scans(root)
-    figs = root / "gt" / "fig"
-    has_fig = {r: (figs / f"{stem_for(r, root)}.xml").exists() for r in refs}
+    has_fig = {r: page_alto(r, root).exists() for r in refs}
     links = [r for r in refs if not has_fig[r]]
     rasters = [r for r in refs if has_fig[r]]
 
@@ -2696,7 +2695,7 @@ def _figure_rects(ref: str, root: Path = Path(".")) -> list[tuple[int, int, int,
     every key read below is set unconditionally on every record it yields. So
     the only thing the guard could ever have caught was a real fault.
     """
-    from .figures import zones as fig_zones
+    from .figures import page_zones as fig_zones
     return [(z["hpos"], z["hpos"] + z["width"],
              z["vpos"], z["vpos"] + z["height"]) for z in fig_zones(ref, root)]
 

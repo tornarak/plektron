@@ -2055,4 +2055,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
         "unreviewed": body.get("resp") == "#llm",
         # Its layout is: a model set what is a paragraph, a heading, a note.
         "unreviewed_zones": body.getparent().get("resp") == "#llm",
+        # A picture's place or its caption is.
+        "unreviewed_figures": any(f.get("resp") == "#llm"
+                                  for f in body.iter("{*}figure")),
     }

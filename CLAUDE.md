@@ -114,8 +114,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             layers built from the tracked master. Derived; ignored. **No view over
             any pair**: every read names `gt/` or `mz/`, and the `ocr/` and
             `zones/` symlink views that once blended them are gone.
-    llm/ocr/, llm/zones/  published unreviewed, under `readings_publish` and
-            `zones_publish` only (`harness/readings.py`). Never ground truth. Tracked.
+    llm/{ocr,zones,fig}/  published unreviewed, under the manifest's `*_publish`
+            rulings only (`harness/readings.py`). Never ground truth. Tracked.
     tei/    the edition's pages: `tei generate`'s join of gt/ and every ruling
             store, rebuilt on every run. **Nobody edits one**; derived, ignored.
             Plus, tracked: corpus-header.xml, gated by `harness tei header`, and
@@ -171,11 +171,9 @@ Counts deliberately absent — they go stale in a file nothing regenerates.
 verb can; `--stage`/`--refs`/`--limit` make it a worklist, and a page is ready to
 generate when it puts one at `ocr-gt`.
 
-## Page segmentation, second attempt
+## Page segmentation
 
-Seven declared types, fixed-width bands of a per-page-measured column, in its
-own store — the first attempt's `gt/seg/` is deleted, nothing having trained
-coherently on it. The design and its reasoning are
+Seven declared types, fixed-width bands of a per-page-measured column. The design and its reasoning are
 `docs/segmentation.md`; the training loop is `.claude/skills/train-zones/`;
 the code-facing internals load from `.claude/rules/zones.md` when the zones
 modules are open.
@@ -185,7 +183,7 @@ modules are open.
 `harness/` is a console script; every path resolves against the text's
 directory: `--root`, else the one the cwd is in.
 
-**Two tiers: a group, then an action** — `tei`, `ocr`, `proposal`, `zones`, `fig`,
+**Two tiers: a group, then an action** — `tei`, `ocr`, `proposal`, `leaf`, `zones`, `fig`,
 `scans`, `views`, `train`, `lexicon`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
@@ -247,6 +245,7 @@ every byte of this file on every page.
 | `.claude/skills/read-materials-page/` | dispatching and checking a batch of Materials readers |
 | `.claude/agents/translator.md` | the *Materials*' Russian→English contract, whole: units by digest, native forms verbatim, no gloss the source lacks |
 | `.claude/skills/translate-materials/` | dispatching and gating a batch of translators |
+| `.claude/agents/leaf-reader.md`, `.claude/skills/read-leaves/` | the first pass: each leaf's kind, pictures, captions; and its dispatch |
 | `.claude/agents/zones-reviewer.md` | the zone review contract, any text: edits against `mz/zones/` off the scan |
 | `.claude/skills/review-zones/` | dispatching zone reviewers and publishing their zones |
 | `config/zoning.md` | zoning conventions: the workspace's, then the text's; the review prompt carries both |
@@ -268,7 +267,7 @@ do not settle, and `tei seam` rules one in `rulings/seams.md`.
 
 # Current pipeline
 
-`zones predict` → editor → `gt/zones/`; `ocr predict` → `/rebuild-groundtruth` →
+`leaf queue` first; `zones predict` → editor → `gt/zones/`; `ocr predict` → `/rebuild-groundtruth` →
 `gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
 never stored in the ALTO) → **`tei generate` → `tei/`** (by rule: the keyed
 zone labels are the paragraph boundaries, every ruling store joined, gated by `tei

@@ -1990,7 +1990,8 @@ def _chapter_page(request: Request, run: dict, root: Path):
         _ctx(request, run=run, leaves=leaves, gaps=gaps,
              translated=sum(leaf["doc"].get("translated", 0) for leaf in text),
              unreviewed=sum(bool(leaf["doc"].get("unreviewed")
-                                  or leaf["doc"].get("unreviewed_zones"))
+                                  or leaf["doc"].get("unreviewed_zones")
+                                 or leaf["doc"].get("unreviewed_figures"))
                              for leaf in text),
              picture=picture,
              body=body, has_h1=has_h1, notices=notices, supplements=supplements,

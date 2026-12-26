@@ -127,6 +127,7 @@ def english(ref: str, root: Path) -> tuple[str, int, int]:
 def page_state(ref: str, root: Path = Path("."),
                splits: dict[str, str] | None = None) -> dict:
     """One page's row. `splits` is passed in by `survey` to read the lists once."""
+    from .figures import page_alto
     from .zones import MZDIR as ZONES_MZ
     from .zones import ZONEDIR as ZONES_GT
     from .zones import alto_for as zone_alto
@@ -157,7 +158,7 @@ def page_state(ref: str, root: Path = Path("."),
         # rungs it stands above.
         "ocr": ("gt" if ocr_gt else "llm" if ocr_llm else
                 "mz" if ocr_mz else ""),
-        "fig": (root / "gt" / "fig" / stem).exists(),
+        "fig": page_alto(ref, root).exists(),
         "proposal": proposal_path(ref, root).exists(),
         "decision": decisions_path(ref, root).exists(),
         # One TEI store: the page is the generator's join (`docs/decisions.md`,

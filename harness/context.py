@@ -178,8 +178,8 @@ def _figure_line_warnings(recs: list[dict], ref: str,
     # Read straight from the store rather than from `_figures_on_page`, which no
     # longer carries geometry or the caption zones at all — this is the internal
     # join the model's payload was never the right place for.
-    from .figures import readings_for, zone_suffix, zones
-    by_zone = {z["id"]: z for z in zones(ref, root)}
+    from .figures import page_zones, readings_for, zone_suffix
+    by_zone = {z["id"]: z for z in page_zones(ref, root)}
     try:
         texts = readings_for(ref, root)
     except (ValueError, OSError):

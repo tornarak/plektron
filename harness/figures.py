@@ -46,7 +46,16 @@ from lxml import etree
 
 from . import keying, paths, provenance, train
 from .atomic import tmp_for, write_atomic
-from .layout import page_files, ref_of, refuse_another_texts, shared, shared_rel, stem, stem_for
+from .layout import (
+    figures_publish,
+    page_files,
+    ref_of,
+    refuse_another_texts,
+    shared,
+    shared_rel,
+    stem,
+    stem_for,
+)
 from .refs import figure_number, norm_ref, parse_ref
 from .scans import PDF_IMAGES, pdf_images, pdf_images_for
 from .scans import rects_in as _scans_rects_in
@@ -428,6 +437,30 @@ def fig_refs(root: Path = Path("."), store: str = FIGDIR) -> list[str]:
 
 def alto_for(ref: str, root: Path = Path("."), store: str = FIGDIR) -> Path:
     return root / store / f"{stem_for(ref, root)}.xml"
+
+
+def page_zones(ref: str, root: Path = Path(".")) -> list[dict]:
+    """The boxes a page is **built** from (`readings.fig_source`): a human's, or a model's
+    where the text publishes those.
+
+    **A second name and not a new default**: what trains, scores, saves or gates the
+    store says `zones`, which can only be `gt/fig/`, and only what builds or rasters a
+    page says this. `page_alto` and `page_refs` are its file and its census."""
+    from .readings import fig_source
+    return zones(ref, root, fig_source(ref, root)[0])
+
+
+def page_alto(ref: str, root: Path = Path(".")) -> Path:
+    from .readings import fig_source
+    return alto_for(ref, root, fig_source(ref, root)[0])
+
+
+def page_refs(root: Path = Path(".")) -> list[str]:
+    from .readings import LLM_FIGS
+    refs = set(fig_refs(root))
+    if figures_publish(root):
+        refs |= set(fig_refs(root, LLM_FIGS))
+    return sorted(refs, key=parse_ref)
 
 
 def fig_dir(root: Path = Path("."), store: str = FIGDIR) -> Path:
@@ -1743,7 +1776,31 @@ def _page_readings(ref: str, root: Path) -> dict[str, dict]:
     normalize` gates the store, but a normal form that depends on which writer ran
     is exactly what folding here prevents.
     """
-    p = alto_for(ref, root)
+    from .readings import GT_FIGS, LLM_FIGS, LLM_RANK, fig_source
+    store = fig_source(ref, root)[0]
+    out = _caption_text(ref, root, store)
+    if store == LLM_FIGS:
+        return {k: v | {"resp": LLM_RANK} for k, v in out.items()}
+    # **A human who saved the boxes has not read the captions**, so one with no text
+    # keeps the model's, at the model's rank, rather than losing it to the save.
+    if figures_publish(root) and alto_for(ref, root, LLM_FIGS).exists():
+        said = _caption_text(ref, root, LLM_FIGS)
+        theirs = [(to_rect(b), said[s]) for b in zones(ref, root, LLM_FIGS)
+                  if (s := zone_suffix(b["id"])) in said]
+        for b in zones(ref, root, GT_FIGS):
+            suffix = zone_suffix(b["id"])
+            if b["label"] != FIGDESC or suffix in out:
+                continue
+            share, rec = max(((_iou(to_rect(b), box), rec) for box, rec in theirs),
+                             key=lambda t: t[0], default=(0.0, None))
+            if share > 0:
+                out[suffix] = rec | {"zone_suffix": suffix, "resp": LLM_RANK}
+    return out
+
+
+def _caption_text(ref: str, root: Path, store: str) -> dict[str, dict]:
+    """The captions one store's file holds for a page."""
+    p = alto_for(ref, root, store)
     if not p.exists():
         return {}
     try:
@@ -1791,7 +1848,7 @@ def readings(root: Path = Path(".")) -> dict[str, dict]:
     a second copy filed beside the text would be a note that could outlive it.
     """
     out = {}
-    for ref in fig_refs(root):
+    for ref in page_refs(root):
         for suffix, rec in _page_readings(ref, root).items():
             out[f"{ref}|{suffix}"] = rec
     return out
@@ -2115,7 +2172,7 @@ def paired(ref: str, root: Path = Path("."),
     Fig. 239 and the page itself never set Fig. 240 at all.
     """
     ref = norm_ref(ref)
-    blocks = zones(ref, root)
+    blocks = page_zones(ref, root)
     caps = [b for b in blocks if b["label"] == FIGDESC]
     try:
         texts = readings_for(ref, root, all_readings)
@@ -2131,6 +2188,8 @@ def paired(ref: str, root: Path = Path("."),
                if norm_ref(p.get("ref", "")) == ref and str(p.get("n")) in printing
                for key in p.get("keys") or []}
 
+    from .readings import GT_RANK, fig_source
+    rank = fig_source(ref, root)[1]
     claimed, figures = set(), []
     graphics = sorted((b for b in blocks if b["label"] == GRAPHIC),
                       key=lambda b: (b["vpos"], b["hpos"]))
@@ -2147,6 +2206,8 @@ def paired(ref: str, root: Path = Path("."),
             "zone_id": g["id"],
             "caption_zone": cap["id"] if cap is not None else "",
             "caption": caption_as_set(reading["text"], ref, root) if reading else "",
+            # `#llm` where the box or the words are a model's.
+            "resp": rank if rank != GT_RANK else (reading or {}).get("resp", GT_RANK),
         })
     return {
         "figures": figures,
@@ -2204,7 +2265,7 @@ def figure_boxes(ref: str, root: Path = Path("."),
     re-reads the whole caption store 691 times.
     """
     ref = norm_ref(ref)
-    boxes = {b["id"]: b for b in zones(ref, root)}
+    boxes = {b["id"]: b for b in page_zones(ref, root)}
     # A patch outranks the caption's own number here as it does in `by_number`:
     # `1-037`'s map prints "Fig. 1." after its title, the caption parses no
     # number, and without this the page itself set the figure unnumbered while
@@ -2233,6 +2294,7 @@ def figure_boxes(ref: str, root: Path = Path("."),
             "zone_ids": [m["zone_id"] for m in members],
             "caption_zone": first["caption_zone"],
             "caption": first["caption"],
+            "resp": first["resp"],
             "box": (min(p["hpos"] for p in pics),
                     min(p["vpos"] for p in pics),
                     max(p["hpos"] + p["width"] for p in pics),
@@ -2321,7 +2383,7 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
 
     cx0, cx1 = zs[0]["x0"], zs[0]["x1"]
     measure = max(1, cx1 - cx0)
-    boxes = {b["id"]: b for b in zones(ref, root)}
+    boxes = {b["id"]: b for b in page_zones(ref, root)}
     turned = turns(ref, root)
 
     def place(x0: int, x1: int) -> dict:
@@ -2411,7 +2473,7 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
     a rule already got half-right does not end up ambiguous by being corrected.
     """
     out: dict[str, list[dict]] = {}
-    for ref in fig_refs(root):
+    for ref in page_refs(root):
         for f in figure_boxes(ref, root):
             if f.get("n"):
                 out.setdefault(str(f["n"]), []).append(
@@ -2554,7 +2616,7 @@ def by_plate(plates: list[dict], root: Path = Path(".")) -> dict[str, dict]:
     """
     pages = {ref: [_match_key(f["caption"]) for f in figure_boxes(ref, root)
                    if f["caption"]]
-             for ref in fig_refs(root)}
+             for ref in page_refs(root)}
     out: dict[str, dict] = {}
     for p in plates:
         segs = [_match_key(s) for s in (p.get("segments") or [p.get("caption", "")])]
@@ -2692,7 +2754,10 @@ def reconcile(root: Path = Path("."), tick: Callable | None = None) -> dict:
     """
     from .parallel import ptrack
 
-    known = readings(root)
+    # The store's own gate: a published page is not in it (`leaves.check` is its).
+    keyed = set(fig_refs(root))
+    known = {k: v for k, v in readings(root).items()
+             if v["ref"] in keyed and "resp" not in v}
     by_ref: dict[str, dict] = {}
     for r in known.values():
         by_ref.setdefault(r["ref"], {})[r["zone_suffix"]] = r
@@ -2958,12 +3023,12 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
     if not figs:
         return []
 
-    alto = alto_for(ref, root)
+    alto = page_alto(ref, root)
     raster = raster_path(ref, root, scans)
     page = etree.parse(str(alto)).find(".//{*}Page")
     src = max((p.stat().st_mtime for p in (alto, raster) if p.exists()), default=0.0)
 
-    boxes = {b["id"]: b for b in zones(ref, root)}
+    boxes = {b["id"]: b for b in page_zones(ref, root)}
     turned = turns(ref, root)
     # Flattened to (figure, picture) pairs first, so the write loop is one level
     # deep and every part still knows the figure it belongs to.
@@ -3035,7 +3100,7 @@ def crop_all(refs: list[str] | None = None, root: Path = Path("."),
     """
     from .parallel import pmap
     dest = Path(out_dir) if out_dir is not None else root / CROPDIR
-    todo = [norm_ref(r) for r in refs] if refs else fig_refs(root)
+    todo = [norm_ref(r) for r in refs] if refs else page_refs(root)
 
     def one(ref: str) -> dict:
         try:
@@ -3080,8 +3145,8 @@ def crops_wanted(root: Path = Path(".")) -> dict[str, str]:
     how many images exist.
     """
     return {crop_name(ref, zone_suffix(b["id"]), root): ref
-            for ref in fig_refs(root)
-            for b in zones(ref, root) if b["label"] == GRAPHIC}
+            for ref in page_refs(root)
+            for b in page_zones(ref, root) if b["label"] == GRAPHIC}
 
 
 #: Vertical pad on a caption strip, as a multiple of the block's own height.

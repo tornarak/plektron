@@ -312,7 +312,7 @@ def _figures_with_geometry(ref: str, root: Path,
     none = {k for u in unnumbered(root) if norm_ref(u.get("ref", "")) == ref
             for k in u.get("keys") or []}
     return [{"n": f["n"], "caption": f["caption"], "y": f["y"],
-             "unnumbered": bool(none & set(crop_keys(f)))}
+             "unnumbered": bool(none & set(crop_keys(f))), "resp": f["resp"]}
             for f in figure_boxes(ref, root, all_readings)]
 
 
@@ -2090,6 +2090,8 @@ def build(ref: str, root: Path = Path("."),
                     'caption in gt/fig/. Number it in edition/figure_numbers.json, '
                     'or mark it unnumbered there if the book numbers it nowhere -->')
             attr = f' n="{escape(n)}"' if n else ""
+            if f["resp"] != GT_RANK:
+                attr += f' resp="{f["resp"]}"'
             if f["caption"]:
                 out.append(f'      <figure{attr}>\n'
                            f'        <figDesc>{escape(f["caption"])}</figDesc>\n'

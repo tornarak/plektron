@@ -640,7 +640,7 @@ def mark_figure_overlap(recs: list[dict], ref: str, root: Path = Path(".")) -> l
     set silently degrades the TOON table to its verbose nested form (see the module
     docstring), so absent must still be present.
     """
-    from .figures import zones as _zones
+    from .figures import page_zones as _zones
     zs = _zones(ref, root)
     figdesc = [z for z in zs if "FigDesc" in (z["label"] or "")]
     graphic = [z for z in zs if "Graphic" in (z["label"] or "") and z not in figdesc]
@@ -1391,7 +1391,7 @@ def line_gaps(ref: str, root: Path, store: str,
     # zones takes both to zero, verified per band on both axes. `gt/fig/` covers
     # 252 of 832 pages; on the rest there is nothing to mask and nothing is lost,
     # since a page with no figure ALTO has no figure.
-    from .figures import zones as _zones
+    from .figures import page_zones as _zones
     for z in _zones(ref, root):
         _cover(z["hpos"], z["vpos"], z["width"], z["height"])
 
@@ -1578,7 +1578,7 @@ def write_blot(ref: str, out_dir: Path, root: Path,
     """
     from PIL import Image, ImageDraw
 
-    from .figures import zones as _zones
+    from .figures import page_zones as _zones
     ref = norm_ref(ref)
     alto = alto_for_lines(ref, root, store)
     page = etree.parse(str(alto)).find(".//{*}Page")
@@ -1687,7 +1687,7 @@ def write_fig_blot(ref: str, out_dir: Path, root: Path = Path("."),
     from PIL import Image, ImageDraw
 
     from .figures import UNACCOUNTED_PAD, _outside, pdf_images_for
-    from .figures import zones as _zones
+    from .figures import page_zones as _zones
     ref = norm_ref(ref)
     src = root / scans / f"{stem_for(ref, root)}.png"
     zs = _zones(ref, root)
@@ -1745,7 +1745,7 @@ def write_fig_blot(ref: str, out_dir: Path, root: Path = Path("."),
 
 def _figure_alto_page(ref: str, root: Path):
     """The `Page` element of this ref's figure ALTO, or None if it has none."""
-    from .figures import alto_for as _fig_alto
+    from .figures import page_alto as _fig_alto
     p = _fig_alto(ref, root)
     if not p.exists():
         return None
@@ -1765,7 +1765,7 @@ def figure_boxes(ref: str, root: Path, size: tuple[int, int]) -> list[tuple]:
     clean x2 of its 150 dpi predecessor, so assuming 1.0 is the same class of error
     the ratio exists to avoid.
     """
-    from .figures import zones as _zones
+    from .figures import page_zones as _zones
     zs = _zones(ref, root)
     if not zs:
         return []

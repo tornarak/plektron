@@ -71,12 +71,16 @@ CLAIMS = Path("review/_claims")
 # say opposite things about what a `gaps` band means and an agent told the wrong one
 # will either read artwork as a dropped line or discount a real one as artwork.
 FIGURES_PRESENT = (
-    "gt/fig/{stem}.xml exists, so the figures are masked out of the "
+    "{figs}/{stem}.xml exists, so the figures are masked out of the "
     "detector and a band it reports is meaningful rather than artwork. **You "
     "will see them on the page image as grey blocks reading BLOTTED FIGURE / DO "
     "NOT TRANSCRIBE**, and the vertical jump between the line indices either "
-    "side of one is that figure, not a dropped line: it is already adjudicated "
-    "in the figure track and is nobody's to key. Do not spend an image on it.")
+    "side of one is that figure, not a dropped line: it is settled in the figure "
+    "track and is nobody's to key. Do not spend an image on it.")
+FIGURES_NONE_READ = (
+    "No figure is recorded for this page. A model read the leaf and nobody has "
+    "checked it, so nothing is being masked: a band it reports is most likely a "
+    "dropped line, and could be a picture the model missed. Say which you see.")
 FIGURES_ABSENT = (
     "gt/fig/{stem}.xml does NOT exist, which in this store means a human "
     "went through the page and found no figure on it — absence of the file is "
@@ -136,6 +140,7 @@ def _kind(ref: str, root: Path) -> str:
 
 def survey(ref: str, root: Path = Path(".")) -> dict:
     """What the four stores hold for this page — the check `dispatch.md` describes."""
+    from .figures import page_alto
     from .lines import alto_for_lines, page_lines, zoom_capacity
     from .readings import zone_source
     from .zones import is_exempt
@@ -154,7 +159,7 @@ def survey(ref: str, root: Path = Path(".")) -> dict:
         # file and the refusal below silently stops refusing, which sends readers
         # at plates with nothing raising. See `zones.is_exempt`.
         "exempt": is_exempt(ref, root),
-        "figures": (root / "gt/fig" / f"{stem_for(ref, root)}.xml").exists(),
+        "figures": page_alto(ref, root).exists(),
         "gt": (root / "gt/ocr" / f"{stem_for(ref, root)}.xml").exists(),
         "mz": (root / "mz/ocr" / f"{stem_for(ref, root)}.xml").exists(),
         "lines": 0,
@@ -292,7 +297,11 @@ def build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
     s = survey(ref, root)
     r = s["ref"]
     _refuse_unreadable(s, r, root)
-    figs = (FIGURES_PRESENT if s["figures"] else FIGURES_ABSENT).format(stem=stem_for(r, root))
+    from .paths import leaf_path
+    from .readings import fig_source
+    absent = FIGURES_NONE_READ if leaf_path(r, root).exists() else FIGURES_ABSENT
+    figs = (FIGURES_PRESENT if s["figures"] else absent).format(
+        stem=stem_for(r, root), figs=fig_source(r, root)[0])
     zoom = _zoom_lines(s)
     near = _nearby_lines(r, root)
     text = template(repo_root()).format(
@@ -515,6 +524,40 @@ def _proposal(ref: str, root: Path) -> Path:
     return proposal_path(ref, root)
 
 
+LEAF_DOC = Path(".claude/skills/read-leaves/dispatch.md")
+LEAF_AGENT = Path(".claude/agents/leaf-reader.md")
+
+
+def leaf_prompt(root: Path = Path(".")) -> str:
+    return (template(repo_root(), (CLAIM_BEGIN, CLAIM_END), LEAF_DOC)
+            .replace("{root}", str(Path(root).resolve())))
+
+
+def leaf_build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
+    """The page block for one leaf, its grid drawn; or `Unready` naming the remedy."""
+    from . import leaves
+    from .figures import alto_for
+    from .paths import scan_for
+    r = norm_ref(ref)
+    if alto_for(r, root).exists():
+        raise Unready(f"{r}: a human has boxed its figures in gt/fig/.")
+    if not scan_for(r, root).exists():
+        raise Unready(f"{r}: no raster in scans/. `harness scans extract` cuts them.")
+    sha = leaves.boxes_sha(r, root)
+    if (leaves.load(r, root) or {}).get("boxes_sha256") == sha:
+        raise Unready(f"{r}: review/{r}/leaf.json already holds a verdict against these "
+                      "boxes. Delete it to read the leaf again.")
+    text = template(repo_root(), doc_path=LEAF_DOC).format(
+        ref=r, root=Path(root).resolve(), boxes=len(leaves.machine_boxes(r, root)),
+        sha=sha, note=f" {note.strip()}" if note else "")
+    return {"ref": r, "page_block": text}
+
+
+def _leaf(ref: str, root: Path) -> Path:
+    from .paths import leaf_path
+    return leaf_path(ref, root)
+
+
 READING = Track("reading", DOC, AGENT, QUEUE, CLAIMS, build, _proposal,
                 done="keyed", missing="CLAIMED, no proposal")
 # `claim` writes nothing, so the verdict's presence means the agent came back.
@@ -525,7 +568,10 @@ ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
 MATERIALS_READING = Track("materials-reading", MATERIALS_DOC, MATERIALS_AGENT, QUEUE,
                           CLAIMS, materials_build, _proposal,
                           done="keyed", missing="CLAIMED, no proposal")
-TRACKS = {t.name: t for t in (READING, ZONING, MATERIALS_READING)}
+LEAVES = Track("leaves", LEAF_DOC, LEAF_AGENT, Path("review/_leaf_queue.txt"),
+               Path("review/_leaf_claims"), leaf_build, _leaf, done="read",
+               missing="CLAIMED, no verdict", prompt=leaf_prompt)
+TRACKS = {t.name: t for t in (READING, ZONING, MATERIALS_READING, LEAVES)}
 #: The reading track for each reader a text may name (`layout.READERS`).
 READING_TRACKS = {"groundtruth-reader": READING, "materials-reader": MATERIALS_READING}
 

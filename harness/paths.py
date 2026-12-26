@@ -247,6 +247,11 @@ def verdict_path(ref: str, root: Path = Path(".")) -> Path:
     return review_dir(ref, root) / "zones.json"
 
 
+def leaf_path(ref: str, root: Path = Path(".")) -> Path:
+    """The leaf pass's verdict: what the leaf is, its pictures, its captions, `#llm`."""
+    return review_dir(ref, root) / "leaf.json"
+
+
 # The caption sheets. Derived, and covered by `.gitignore`'s existing
 # `review/*/sheets/` without a rule of their own — `*` matches one segment whatever
 # that segment means, so the caption directory inherits every disposition a page
