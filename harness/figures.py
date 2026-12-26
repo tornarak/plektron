@@ -46,9 +46,11 @@ from lxml import etree
 
 from . import paths, provenance, train
 from .atomic import tmp_for, write_atomic
+from .corrections import read_rulings
 from .layout import (
     figures_publish,
     page_files,
+    px,
     ref_of,
     refuse_another_texts,
     shared,
@@ -559,15 +561,7 @@ def load_rule_exempt(root: Path = Path("."),
     written down. `validate_fig_page` reports an empty one as *unruled* so the gap
     is visible instead of inherited.
     """
-    p = fig_dir(root, store) / RULE_EXEMPT_JSON
-    if not p.exists():
-        return {}
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
-        return {}
-    if not isinstance(data, dict):
-        return {}
+    data = read_rulings(fig_dir(root, store) / RULE_EXEMPT_JSON)
     out: dict[str, dict[str, str]] = {}
     for ref, v in data.items():
         if ref.startswith("_"):
@@ -1954,7 +1948,7 @@ def _outside(rect: list[int], boxes: list[tuple[int, int, int, int]],
 
 
 def fig_ink(ref: str, root: Path = Path("."), store: str = FIGDIR,
-            pad: int = UNACCOUNTED_PAD) -> dict:
+            pad: int | None = None) -> dict:
     """Photographs the source separated out that the figure store never accounted
     for — the figure track's answer to `zones`' uncovered ink.
 
@@ -2028,6 +2022,7 @@ def fig_ink(ref: str, root: Path = Path("."), store: str = FIGDIR,
     boxes = [(b["hpos"], b["vpos"], b["hpos"] + b["width"], b["vpos"] + b["height"])
              for b in blocks if b["label"] == GRAPHIC]
     uncovered = [r for r in rects if not any(_overlaps(r, b) for b in boxes)]
+    pad = px(root, UNACCOUNTED_PAD) if pad is None else pad
     outside = [{"rect": r, "share": round(_outside(r, boxes, pad), 4)}
                for r in rects]
     exempt = load_rule_exempt(root, store).get(ref, {})

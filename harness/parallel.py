@@ -183,6 +183,12 @@ def ptrack(items: Iterable, tick: Callable | None = None):
             tick(x, i, len(items))
 
 
+def failed(ref: str, e: Exception) -> dict:
+    """A sweep's row for a page it could not do. The type is said because half of what
+    an image library raises has an empty or a one-word message."""
+    return {"ref": ref, "why": f"{type(e).__name__}: {e}"}
+
+
 def _call(fn: Callable, item):
     try:
         return fn(item)

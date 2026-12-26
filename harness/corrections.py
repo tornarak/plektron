@@ -48,7 +48,7 @@ from pathlib import Path
 from lxml import etree
 
 from .atomic import tmp_for, write_atomic
-from .layout import stem_for
+from .layout import px, stem_for
 from .ns import ALTO_NS
 from .refs import norm_ref, parse_ref
 
@@ -292,7 +292,8 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
                          f"{tuple(raster_size(ref, root))}; the ink check needs one "
                          "coordinate space")
     mask = ink_mask(scan_for(ref, root))
-    strip = mask[y:y + h, at - SPLIT_CLEAR_PX:at + SPLIT_CLEAR_PX + 1]
+    c = px(root, SPLIT_CLEAR_PX)
+    strip = mask[y:y + h, at - c:at + c + 1]
     if strip.any():
         # Say where the paper is bare, so the next aim is a measurement rather
         # than a guess: the widest runs of inkless columns across the line.
@@ -426,7 +427,7 @@ def box_line(ref: str, index: int, edges: dict[str, int | None], note: str,
                          "is the keying's, and `zones edit` is where it changes")
 
     mask = ink_mask(scan_for(ref, root))
-    c = SPLIT_CLEAR_PX
+    c = px(root, SPLIT_CLEAR_PX)
     for k in (k for k in new if new[k] != old[k]):
         v = new[k]
         if k in ("x0", "x1"):
@@ -518,6 +519,27 @@ def omit_column(ref: str, x0: int, x1: int, y0: int, y1: int, note: str,
 
 # --------------------------------------------------------------- the shared core
 
+def read_rulings(p: Path) -> dict:
+    """A ruling file's object, `{}` when it is absent; one that will not parse is refused.
+
+    **Damaged is not empty.** Every one of these files holds all its pages' rulings, and
+    its writer reads the whole, changes one page and writes the whole back: read as
+    empty, a file cut short became, at the next save, a file holding that one page.
+    Reading it as no rulings was meant as the safe direction for a detector, and it is
+    for the reader; it was never safe for the save."""
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise ValueError(f"{p} is damaged and nothing was read from it: {e}. Restore it "
+                         "(git holds the last one committed) before going on") from e
+    if not isinstance(data, dict):
+        raise ValueError(f"{p} is damaged and nothing was read from it: it holds a "
+                         f"{type(data).__name__}, not rulings by page")
+    return data
+
+
 def load_exemptions(store: Path, name: str = INK_EXEMPT_JSON
                     ) -> dict[str, list[dict]]:
     """Every ruling in one layer's file, keyed by ref. `{}` when absent.
@@ -527,17 +549,7 @@ def load_exemptions(store: Path, name: str = INK_EXEMPT_JSON
     cover, `_para_exempt.json` asks which measured indents are not paragraph
     openings. Same file shape, same corrupt-file reading, different question.
     """
-    p = Path(store) / name
-    if not p.exists():
-        return {}
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        # A corrupt file reads as no rulings, which makes every band on every
-        # ruled page report again. That is the safe direction for a detector
-        # whose failure mode is silence — over-reporting is noise, under-
-        # reporting is a dropped line nobody hears about.
-        return {}
+    data = read_rulings(Path(store) / name)
     return {k: list(v) for k, v in data.items() if not k.startswith("_")}
 
 

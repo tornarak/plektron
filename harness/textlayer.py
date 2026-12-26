@@ -41,8 +41,8 @@ from pathlib import Path
 
 from . import keying, provenance
 from .atomic import tmp_for
+from .layout import at_dpi, stem_for
 from .layout import dpi as text_dpi
-from .layout import stem_for
 from .ns import ALTO_NS
 from .recognize import ID_PREFIX, MZDIR, alto_for, block_id, mz_dir
 from .refs import norm_ref, parse_ref
@@ -58,6 +58,9 @@ LABEL = "text layer of the source PDF"
 STEP = "harness ocr import"
 
 
+#: The scans every `ALIGN_*_PX` below was measured on, the 1900 Materials'. `align`
+#: scales them from here to the text in hand.
+ALIGN_DPI = 600
 #: The box-to-ink alignment (`align`). A row's ink baseline is searched within
 #: this many px of its box: the 1900 Materials' boxes drift up to ~100 px by the
 #: foot of a page.
@@ -82,6 +85,8 @@ ALIGN_TRIM_PX = 15
 #: on its own line, in the block test: the layer's boxes are word boxes, so
 #: their ends are the ink's give or take a glyph's side bearing.
 ALIGN_EDGE_PX = 40
+#: The strip above a baseline that is read for where its line starts and ends.
+ALIGN_ABOVE_PX = 30
 #: Fewer votes than this and the page is left as the layer gave it.
 ALIGN_MIN_ROWS = 5
 
@@ -190,7 +195,7 @@ def _ink_baselines(ink, box: tuple[int, int, int, int], search: int) -> list[int
     return [lo + int(b) - 1 for b in edges[1::2]]
 
 
-def align(rows_px: list[dict], ink) -> tuple[list[dict], dict]:
+def align(rows_px: list[dict], ink, dpi: int = ALIGN_DPI) -> tuple[list[dict], dict]:
     """The rows moved vertically onto the scan's ink, and the fit that moved them.
 
     **The layer's boxes drift against the raster, and the placement does not
@@ -210,9 +215,13 @@ def align(rows_px: list[dict], ink) -> tuple[list[dict], dict]:
     indices mean what they meant. A page with too few votes is left as is.
     """
     import numpy as np
+    search, drop, loose, trim, edge, above = (
+        at_dpi(n, dpi, ALIGN_DPI) for n in (
+            ALIGN_SEARCH_PX, ALIGN_BASELINE_DROP, ALIGN_MAX_RESID_PX, ALIGN_TRIM_PX,
+            ALIGN_EDGE_PX, ALIGN_ABOVE_PX))
     widest = max((r["box"][2] - r["box"][0] for r in rows_px), default=0)
     full = [r for r in rows_px if r["box"][2] - r["box"][0] >= ALIGN_ROW_SHARE * widest]
-    near = {id(r): _ink_baselines(ink, r["box"], ALIGN_SEARCH_PX) for r in full}
+    near = {id(r): _ink_baselines(ink, r["box"], search) for r in full}
 
     def votes(predict) -> tuple:
         ys, ss = [], []
@@ -228,7 +237,7 @@ def align(rows_px: list[dict], ink) -> tuple[list[dict], dict]:
     # puts them; a robust first fit (Theil-Sen, the median of pairwise slopes)
     # is not pulled by the few that lock onto a neighbour, and the least-squares
     # refits then drop the votes far from it.
-    slope, offset = 0.0, -float(ALIGN_BASELINE_DROP)
+    slope, offset = 0.0, -float(drop)
     y, s = votes(lambda v, a=slope, b=offset: a * v + b)
     fit = {"rows": len(y), "offset": 0.0, "slope": 0.0, "resid": 0.0}
     if len(y) < ALIGN_MIN_ROWS:
@@ -241,21 +250,21 @@ def align(rows_px: list[dict], ink) -> tuple[list[dict], dict]:
     keep = np.ones_like(s, dtype=bool)
     for _ in range(2):
         y, s = votes(lambda v, a=slope, b=offset: a * v + b)
-        keep = np.abs(s - (slope * y + offset)) <= ALIGN_TRIM_PX
+        keep = np.abs(s - (slope * y + offset)) <= trim
         if keep.sum() < ALIGN_MIN_ROWS:
             return rows_px, {**fit, "applied": False, "why": "the votes disagree"}
         slope, offset = (float(v) for v in np.polyfit(y[keep], s[keep], 1))
     resid = float(np.median(np.abs(s[keep] - (slope * y[keep] + offset))))
-    fit = {"rows": int(keep.sum()), "offset": round(offset + ALIGN_BASELINE_DROP, 1),
+    fit = {"rows": int(keep.sum()), "offset": round(offset + drop, 1),
            "slope": round(slope * 1000, 2), "resid": round(resid, 1)}
 
     def drift(v: float) -> int:
         """The box's move: the fit, less the metric's own drop."""
-        return round(slope * v + offset + ALIGN_BASELINE_DROP)
+        return round(slope * v + offset + drop)
 
-    if resid > ALIGN_MAX_RESID_PX:
+    if resid > loose:
         return rows_px, {**fit, "applied": False, "why": "the fit is loose"}
-    if any(abs(drift(r["baseline"])) > ALIGN_SEARCH_PX for r in rows_px):
+    if any(abs(drift(r["baseline"])) > search for r in rows_px):
         return rows_px, {**fit, "applied": False, "why": "the drift exceeds the search"}
     # **The drift is the page's, and a block may not share it.** The layer places
     # some blocks on their own, the footnotes most often: on `1-243` the body
@@ -288,16 +297,16 @@ def align(rows_px: list[dict], ink) -> tuple[list[dict], dict]:
         for k in ks:
             r = rows_px[k]
             m = move(r["baseline"])
-            want = r["baseline"] + m - ALIGN_BASELINE_DROP
+            want = r["baseline"] + m - drop
             x0, y0, x1, y1 = r["box"]
-            near_ = _ink_baselines(ink, (x0, y0 + m, x1, y1 + m), ALIGN_TRIM_PX * 2)
-            if not any(abs(b - want) <= ALIGN_TRIM_PX for b in near_):
+            near_ = _ink_baselines(ink, (x0, y0 + m, x1, y1 + m), trim * 2)
+            if not any(abs(b - want) <= trim for b in near_):
                 continue
-            lo = max(0, x0 - 4 * ALIGN_EDGE_PX)
-            band = ink[max(0, want - 30):max(0, want), lo:x1 + 4 * ALIGN_EDGE_PX]
+            lo = max(0, x0 - 4 * edge)
+            band = ink[max(0, want - above):max(0, want), lo:x1 + 4 * edge]
             cols = lo + np.flatnonzero(band.any(axis=0)) if band.size else []
-            if len(cols) and abs(int(cols[0]) - x0) <= ALIGN_EDGE_PX \
-                    and abs(int(cols[-1]) - x1) <= ALIGN_EDGE_PX:
+            if len(cols) and abs(int(cols[0]) - x0) <= edge \
+                    and abs(int(cols[-1]) - x1) <= edge:
                 n += 1
         return n
 
@@ -312,9 +321,9 @@ def align(rows_px: list[dict], ink) -> tuple[list[dict], dict]:
         seen = set()
         for k in ks:
             r = rows_px[k]
-            for b in _ink_baselines(ink, r["box"], ALIGN_SEARCH_PX):
-                c = b - (r["baseline"] - ALIGN_BASELINE_DROP)
-                if abs(c) <= ALIGN_SEARCH_PX and round(c / 4) not in seen:
+            for b in _ink_baselines(ink, r["box"], search):
+                c = b - (r["baseline"] - drop)
+                if abs(c) <= search and round(c / 4) not in seen:
                     seen.add(round(c / 4))
                     cands.append(lambda _, c=c: int(c))
         best = max(cands, key=lambda f: on_ink(ks, f))
@@ -432,7 +441,13 @@ def import_page(ref: str, root: Path = Path("."), force: bool = False,
     if dest.exists() and not force:
         return {"ref": ref, "skipped": "already in mz/ocr (--force to re-import)"}
     pdf, index = master_pdf(ref, root)
-    with pymupdf.open(pdf) as doc:
+    try:
+        doc = pymupdf.open(pdf)
+    except RuntimeError as e:                    # the class of every one of pymupdf's
+        raise TextLayerError(f"{ref}: {pdf} cannot be opened: {e}") from e
+    with doc:
+        if index > len(doc):
+            raise TextLayerError(f"{ref}: {pdf.name} has {len(doc)} pages")
         row_px, size = page_rows(doc[index - 1], text_dpi(root), overlap)
     row_px, fit = _aligned(ref, root, row_px, size)
     rules = keying.rules(root)
@@ -466,10 +481,11 @@ def _aligned(ref: str, root: Path, row_px: list[dict],
     if (ink.shape[1], ink.shape[0]) != tuple(size):
         return row_px, (f"none: the raster is {ink.shape[1]}x{ink.shape[0]}, "
                         f"the master {size[0]}x{size[1]}")
-    out, fit = align(row_px, ink)
+    dpi = text_dpi(root)
+    out, fit = align(row_px, ink, dpi)
     said = (f"drift {fit['offset']} px at y=0, {fit['slope']} px per 1000 px, "
             f"{fit['rows']} rows, median residual {fit['resid']} px, less a "
-            f"{ALIGN_BASELINE_DROP} px baseline drop")
+            f"{at_dpi(ALIGN_BASELINE_DROP, dpi, ALIGN_DPI)} px baseline drop")
     if not fit["applied"]:
         return row_px, f"none: {fit['why']} ({said})"
     return out, said

@@ -61,7 +61,7 @@ from .detectors import (
 # character diffs), which is a different subject entirely.
 from .layout import stem_for
 from .line_order import lay_out, rekey
-from .lines import alto_for_lines, page_lines, raster_path
+from .lines import alto_for_lines, missing_print, page_lines, raster_path
 from .lookup import HANDLE
 from .parallel import ptrack
 from .paths import crops_dir, decisions_path, html_path, page_dirs, proposal_path
@@ -176,6 +176,18 @@ def tier1_glyphs(text: str, rules: keying.Rules) -> str:
     return "".join(dict.fromkeys(inventory_glyphs(text, rules)))
 
 
+def _read(p: Path) -> dict:
+    """A review file's object. One that cannot be read says which it is: a sweep reads
+    hundreds, and the parser's own message is a line and a column."""
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise ValueError(f"{p} is damaged: {e}") from e
+    if not isinstance(doc, dict) or not isinstance(doc.get("lines", {}), dict):
+        raise ValueError(f"{p} is damaged: it does not hold lines by index")
+    return doc
+
+
 def load_proposal(ref: str, root: Path = Path(".")) -> dict[int, dict]:
     """`review/<ref>/proposal.json` -> `{index: record}`.
 
@@ -197,7 +209,9 @@ def load_proposal(ref: str, root: Path = Path(".")) -> dict[int, dict]:
             "skill. It is never seeded from the recognizer: that would collapse "
             "the two witnesses the span diff compares, and CATMuS reads 0% of the "
             "transcription inventory.")
-    doc = json.loads(p.read_text(encoding="utf-8"))
+    doc = _read(p)
+    if "lines" not in doc:
+        raise ValueError(f"{p} is damaged: it holds no `lines`")
     return {int(k): v for k, v in doc["lines"].items()}
 
 
@@ -319,8 +333,7 @@ def load_decisions(ref: str, root: Path = Path(".")) -> dict[int, dict]:
     p = decisions_path(ref, root)
     if not p.exists():
         return {}
-    doc = json.loads(p.read_text(encoding="utf-8"))
-    return {int(k): v for k, v in doc.get("lines", {}).items()}
+    return {int(k): v for k, v in _read(p).get("lines", {}).items()}
 
 
 def save_decisions(ref: str, lines: dict, root: Path = Path("."),
@@ -631,9 +644,7 @@ def is_partial(ref: str, root: Path = Path(".")) -> bool:
     still a page nobody has looked at whole.
     """
     p = decisions_path(ref, root)
-    if not p.exists():
-        return False
-    return bool(json.loads(p.read_text(encoding="utf-8")).get("partial"))
+    return p.exists() and bool(_read(p).get("partial"))
 
 
 def decision_drift(ref: str, root: Path = Path(".")) -> list[dict]:
@@ -793,7 +804,7 @@ def restore(ref: str, root: Path, store: str,
     defaulting to write was the wrong default for the same reason `normalize`'s
     was.
 
-    Refuses rather than guesses, in three cases, because the whole point of this
+    Refuses rather than guesses, in these cases, because the whole point of this
     function is to put back something that was destroyed by a write nobody had to
     confirm:
 
@@ -807,6 +818,8 @@ def restore(ref: str, root: Path, store: str,
         invisible holes, which is worse than no ground truth. Under a text's
         `prose_stands` ruling a plain prose line needs none (`standing`), and
         `stood` names each line that went in on the model's reading.
+      * no human has ruled on any of the page and its scan shows print no line holds
+        (`lines.missing_print`), or there is no scan to look at.
       * a line does not have exactly one `String`. Unexpected shape, so it stops.
       * any adjudicated line carries a mark on a base its licence does not cover
         (`detectors.MARK_LICENSE`, keying spec §2.6). This one catches what a human
@@ -830,6 +843,7 @@ def restore(ref: str, root: Path, store: str,
             f"has not been reviewed whole. Go over it first: "
             f"`harness ocr review {ref}`.")
     dec = load_decisions(ref, root)
+    decided = bool(dec)
     # Prose that stands on the reading fills what the human left undecided, and
     # nothing they decided: their record is laid over it, never under.
     stands = ({i: {"text": v["text"]} for i, v in load_proposal(ref, root).items()
@@ -890,6 +904,17 @@ def restore(ref: str, root: Path, store: str,
             "A reading with no box to land in is not a reading; if it is printed "
             "matter the segmenter missed, give the band a box in `harness ocr edit` "
             "and adjudicate it there, otherwise drop the key")
+
+    # **Print no line holds**, where the page goes in on a model's reading alone. A
+    # person reviewing a page sees the line it lacks; here nobody has looked, and the
+    # machine's text and the reading lack it together, so nothing else would say so.
+    if reading or not decided:
+        if lost := missing_print(ref, root, store):
+            at = ", ".join(f"y {b['vpos']} ({b['width']}x{b['height']} px)" for b in lost[:6])
+            raise ValueError(
+                f"{ref}: print no line holds, at {at}{', …' if len(lost) > 6 else ''}. A "
+                f"line may be missing from the text: in `harness ocr edit {ref}` give it a "
+                "box, or rule what the mark is")
 
     rules = keying.rules(root)
     bad = [f"line {i}: {h['mark']} on {h['base']} (licensed on "

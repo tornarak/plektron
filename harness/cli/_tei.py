@@ -300,11 +300,16 @@ def _generatable(root: Path) -> list[str]:
 
 
 def run_generate(a) -> int:
-    """Report per ref. Never gates: a page it cannot build is `Unready` with the
-    verb that fixes it, which is a worklist line and not a failure of this run."""
+    """Report per ref. A page it cannot build is `Unready` with the verb that fixes it:
+    a row, with the rest still built, and exit 1. It exited 0, which told a run nobody
+    was reading that a page which does not exist had been generated."""
     from ..generate import stores
+    from ..readings import text_refs
 
-    refs = page_refs(a) or _generatable(a.root)
+    # Text with no zones is in the list so that it is refused by name; left out, as
+    # `_generatable` leaves it, a page went missing from a sweep and nothing said so.
+    # Zones with no text are the ordinary state of a book half read, and stay out.
+    refs = page_refs(a) or text_refs(a.root)
     # **Read once for the run, on `run_validate`'s reasoning and its measurement.**
     # `generate.Stores` carries the six stores that are the same on every page;
     # `build` was reading all six per page, and `entities.load` alone was 68% of
@@ -312,7 +317,7 @@ def run_generate(a) -> int:
     # same read inside `build` either way, so hoisting it there buys nothing and
     # costs a reader the question of why it is out here.
     shared = stores(a.root) if len(refs) > 1 else None
-    rows = []
+    rows, unready = [], 0
     with progress("generating") as tick:
         for r in ptrack(refs, tick):
             try:
@@ -320,8 +325,9 @@ def run_generate(a) -> int:
             except Unready as e:
                 from ..generate import skipped
                 rows.append(skipped(r, str(e)))
+                unready += 1
     out(a, rows)
-    return 0
+    return 1 if unready else 0
 
 
 def run_blocks(a) -> int:

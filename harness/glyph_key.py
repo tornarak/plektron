@@ -28,6 +28,8 @@ from pathlib import Path
 
 from lxml import etree
 
+from .layout import dpi
+
 KEY = "config/glyph_key.json"
 #: Where `ocr key` renders: beside the pages, as `_queue.txt` and `_claims/` are,
 #: and not ref-shaped, so `paths.page_dirs` never takes it for one.
@@ -162,7 +164,7 @@ def cell_image(c: dict, root: Path, cache: dict | None = None):
     if c["glyph"] not in _nfd(rec.get("text") or ""):
         raise GlyphKeyError(f"{where}: the ratified line does not contain the glyph "
                             f"— it reads {rec.get('text')!r}")
-    box = line_box(rec, sx, sy, img.size)
+    box = line_box(rec, sx, sy, img.size, dpi(root))
     if box is None:
         raise GlyphKeyError(f"{where}: the line has no usable geometry")
     x0, x1 = round(c["x"][0] * sx), round(c["x"][1] * sx)
@@ -312,7 +314,7 @@ def ruler(ref: str, line: int, root: Path, zoom: int, width: int):
     rec = recs.get(line)
     if rec is None:
         raise GlyphKeyError(f"{ref} l{line}: no such line in {GT_STORE}/")
-    box = line_box(rec, sx, sy, img.size)
+    box = line_box(rec, sx, sy, img.size, dpi(root))
     if box is None:
         raise GlyphKeyError(f"{ref} l{line}: the line has no usable geometry")
     crop = img.crop(box).convert("L")

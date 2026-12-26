@@ -61,6 +61,7 @@ import sys
 
 import click
 import cloup
+from lxml import etree
 
 from . import (
     _agents,
@@ -199,4 +200,9 @@ def main(argv=None):
         # message that says which of 832 pages failed.
         note = "; ".join(getattr(e, "__notes__", ()) or ())
         print(f"ERROR: {e}{f' ({note})' if note else ''}", file=sys.stderr)
+        return 2
+    except etree.XMLSyntaxError as e:
+        # A page file cut short. lxml's error is a `SyntaxError`, so it passed the
+        # clause above and arrived as a traceback; the file is all a reader needs.
+        print(f"ERROR: {e.filename or 'an XML file'} is damaged: {e.msg}", file=sys.stderr)
         return 2

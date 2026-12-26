@@ -30,7 +30,7 @@ from pathlib import Path
 from . import figures as F
 from . import provenance
 from . import zones as zmod
-from .layout import figures_publish
+from .layout import figures_publish, px
 from .paths import all_refs, all_scans, leaf_path, review_dir, scan_for
 from .readings import LLM_FIGS, draw, judge
 from .refs import norm_ref
@@ -230,11 +230,12 @@ def issues(ref: str, root: Path = Path(".")) -> dict:
 
     out["blocks"] = [dict(zip(("x0", "y0", "x1", "y1"), b, strict=True), label=F.GRAPHIC)
                      for b in pics]
+    pad = px(root, CAPTION_PAD)
     for b, (_, lines) in zip(caps, named, strict=True):
         out["blocks"].append({
             "label": F.FIGDESC, "lines": lines,
-            "x0": max(0, b[0] - CAPTION_PAD), "y0": max(0, b[1] - CAPTION_PAD),
-            "x1": min(size[0], b[2] + CAPTION_PAD), "y1": min(size[1], b[3] + CAPTION_PAD)})
+            "x0": max(0, b[0] - pad), "y0": max(0, b[1] - pad),
+            "x1": min(size[0], b[2] + pad), "y1": min(size[1], b[3] + pad)})
     out["open"] = _open(ref, root, out["blocks"], [of for of, _ in named])
     return out
 

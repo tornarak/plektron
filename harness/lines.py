@@ -30,6 +30,7 @@ Three rules here, all about not losing the join:
 """
 from __future__ import annotations
 
+import statistics
 import unicodedata
 from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict
@@ -39,7 +40,8 @@ from lxml import etree
 from . import provenance
 from .corrections import CORR_ID_PREFIX
 from .figures import RASTER_VERSION, _bbox, _scale_for
-from .layout import stem_for
+from .layout import DEFAULT_DPI, at_dpi, px, stem_for
+from .layout import dpi as text_dpi
 from .refs import norm_ref, ref_in
 
 if TYPE_CHECKING:
@@ -222,7 +224,8 @@ def zoom_capacity(widths: list[int], heights: list[int] | None = None,
                   overlap: int = ZOOM_OVERLAP,
                   client_w: int = ZOOM_CLIENT_W,
                   sheet_h: int = ZOOM_SHEET_H,
-                  footer_h: dict[int, int] | None = None) -> list[dict]:
+                  footer_h: dict[int, int] | None = None,
+                  dpi: int = DEFAULT_DPI) -> list[dict]:
     """What each step costs on *this* page, in strips and in sheets per line.
 
     `footer_h` is the height each step's sheet gives to the glyph key, which
@@ -255,7 +258,8 @@ def zoom_capacity(widths: list[int], heights: list[int] | None = None,
     # gives is a share of what was rendered rather than of the ALTO box. Counting
     # the bare box here was a second instance of the same error the strip height
     # once had, and in the same direction — overstating what a call covers.
-    measure = (int(sorted(widths)[len(widths) // 2]) + 2 * PAD_X) if widths else 0
+    measure = (int(sorted(widths)[len(widths) // 2]) + 2 * at_dpi(PAD_X, dpi)
+               if widths else 0)
     hs = sorted(heights or [])
     line_h = int(hs[len(hs) // 2]) if hs else 0
     out = []
@@ -277,7 +281,7 @@ def zoom_capacity(widths: list[int], heights: list[int] | None = None,
         # three times (13 where the composer fits 4), which is the direction that
         # costs a re-call: a reader told it can batch thirteen doubts and getting
         # four sheets back learns to distrust the table.
-        strip_h = (line_h + PAD_TOP + PAD_BOTTOM) * z
+        strip_h = (line_h + at_dpi(PAD_TOP, dpi) + at_dpi(PAD_BOTTOM, dpi)) * z
         room = max(0, sheet_h - (footer_h or {}).get(z, 0))
         per_sheet = (room // strip_h) // point if line_h and strip_h else 0
         out.append({"zoom": z, "measure_px": measure, "window_px": window,
@@ -914,7 +918,8 @@ def printspace_x(page) -> tuple[int, int] | None:
     return bb["HPOS"], bb["HPOS"] + bb["WIDTH"]
 
 
-def line_box(rec: dict, sx: float, sy: float, size: tuple[int, int]) -> tuple | None:
+def line_box(rec: dict, sx: float, sy: float, size: tuple[int, int],
+             dpi: int = DEFAULT_DPI) -> tuple | None:
     """Crop box in raster space for one `page_lines` record, padded and clamped.
 
     **A line polygon can exclude printed text that belongs to the line**, and what
@@ -940,10 +945,11 @@ def line_box(rec: dict, sx: float, sy: float, size: tuple[int, int]) -> tuple | 
         src = (rec["hpos"], rec["vpos"],
                rec["hpos"] + rec["width"], rec["vpos"] + rec["height"])
     x0, y0, x1, y1 = src
-    box = (max(0, round(x0 * sx) - PAD_X),
-           max(0, round(y0 * sy) - PAD_TOP),
-           min(size[0], round(x1 * sx) + PAD_X),
-           min(size[1], round(y1 * sy) + PAD_BOTTOM))
+    side = at_dpi(PAD_X, dpi)
+    box = (max(0, round(x0 * sx) - side),
+           max(0, round(y0 * sy) - at_dpi(PAD_TOP, dpi)),
+           min(size[0], round(x1 * sx) + side),
+           min(size[1], round(y1 * sy) + at_dpi(PAD_BOTTOM, dpi)))
     return box if box[2] > box[0] and box[3] > box[1] else None
 
 
@@ -970,7 +976,7 @@ def line_crops(ref: str, root: Path, store: str,
     annexed = annexed_bands(ref, root)
 
     for rec in page_lines(alto, root, ref=ref):
-        box = line_box(rec, sx, sy, img.size)
+        box = line_box(rec, sx, sy, img.size, text_dpi(root))
         if box is None:
             continue
         if int(rec["index"]) in annexed:
@@ -1081,14 +1087,17 @@ def _runs(mask, gap: int = 0) -> list[tuple[int, int]]:
 
 def ink_bands(ink, x0: int, x1: int, covered,
               min_h: int = MIN_BAND_H,
-              fraction: float = ROW_INK_FRACTION) -> list[dict]:
+              fraction: float = ROW_INK_FRACTION,
+              gap: int = COLUMN_GAP) -> list[dict]:
     """Contiguous bands of ink in the `x0..x1` window that `covered` does not mask.
 
     The measuring core of `line_gaps`, extracted because `zones.validate_page` asks
     the same question of a page with different boxes drawn on it — "is there ink
     here that nothing accounts for?" — and two implementations of one threshold is
     how the answers start disagreeing. `MIN_BAND_H` and `ROW_INK_FRACTION` are
-    derived at their definitions above and both callers inherit the derivation.
+    derived at their definitions above and both callers inherit the derivation. They
+    are 300-dpi sizes: a caller holding a text passes `min_h` and `gap` through
+    `layout.px`, as both do.
 
     `ink` is an `ink_mask` array. `covered` is **either** one entry per image row,
     true where something accounts for the whole of that row, **or** a full `(h, w)`
@@ -1156,7 +1165,7 @@ def ink_bands(ink, x0: int, x1: int, covered,
         if r1 - r0 < min_h:
             continue
         sub = band[r0:r1]
-        for c0, c1 in _runs(sub.any(axis=0), gap=COLUMN_GAP):
+        for c0, c1 in _runs(sub.any(axis=0), gap=gap):
             region = sub[:, c0:c1]
             threshold = max(1, int((c1 - c0) * fraction))
             rows = (region[:, ::2].sum(axis=1) * 2 >= threshold)
@@ -1364,12 +1373,13 @@ def line_gaps(ref: str, root: Path, store: str,
     # reporting nothing. `1-037`'s folio sits in the running title's rows and
     # outside its box: blotted it is conspicuous, row-masked it does not exist.
     covered = np.zeros((h, w), dtype=bool)
+    pad = px(root, COVER_PAD)
 
     def _cover(box_x, box_y, box_w, box_h):
-        top = max(0, int(box_y * sy) - COVER_PAD)
-        bot = min(h, int((box_y + box_h) * sy) + COVER_PAD)
-        left = max(0, int(box_x * sx) - COVER_PAD)
-        right = min(w, int((box_x + box_w) * sx) + COVER_PAD)
+        top = max(0, int(box_y * sy) - pad)
+        bot = min(h, int((box_y + box_h) * sy) + pad)
+        left = max(0, int(box_x * sx) - pad)
+        right = min(w, int((box_x + box_w) * sx) + pad)
         covered[top:bot, left:right] = True
 
     for r in recs:
@@ -1379,8 +1389,8 @@ def line_gaps(ref: str, root: Path, store: str,
             # No horizontal extent to trust, so fall back to the old reading of
             # this line: it accounts for its whole row band. Under-reporting a
             # band is the safe direction when the geometry is the thing missing.
-            top = max(0, int(r["vpos"] * sy) - COVER_PAD)
-            bot = min(h, int((r["vpos"] + r["height"]) * sy) + COVER_PAD)
+            top = max(0, int(r["vpos"] * sy) - pad)
+            bot = min(h, int((r["vpos"] + r["height"]) * sy) + pad)
             covered[top:bot, :] = True
             continue
         _cover(r["hpos"], r["vpos"], r["width"], r["height"])
@@ -1403,7 +1413,8 @@ def line_gaps(ref: str, root: Path, store: str,
     # attempt and it split any band straddling the column edge into two bands at
     # an arbitrary column — a boundary invented by the search rather than found on
     # the page, which is the same fault as the row mask one axis over.
-    bands = ink_bands(ink_mask(img), p0, p1, covered)
+    bands = ink_bands(ink_mask(img), p0, p1, covered,
+                      min_h=px(root, MIN_BAND_H), gap=px(root, COLUMN_GAP))
     for b in bands:
         # Where the band's own ink sits, against the measured text column. A
         # label, never a filter: `margin` is a folio, a list number or a
@@ -1466,6 +1477,45 @@ def line_gaps(ref: str, root: Path, store: str,
                        else "not_type" if excuse else "")
         b["covered_by"] = covered if covered is not None else ""
     return bands
+
+
+# What tells a band of print from dirt, for `missing_print`: at least this share of the
+# page's own median line height and this wide, or wide enough that a flat one is still a
+# line whose neighbours' boxes took its top and foot; and off the leaf's edge. Measured
+# 2026-12-26 by leaving out every sixth line of the checked pages: 99.6% of 5,005 lines
+# seen on *The Chukchee* and 98.9% of 2,624 on the *Materials*, most of what was missed
+# there a signature letter (`В.`). On the machine's own lines (`mz/ocr/`), which is what
+# is published from, it holds 22 of 717 pages, 20 of them short of print the editor
+# has since keyed (eight blank, the rest whole lines and folios), and 21 of 451: a
+# title nobody had keyed (`1-092`), seals and marks, and text whose box sits off its line.
+PRINT_HEIGHT = 0.4          # of the median line's height
+PRINT_WIDTH = 30            # px at 300 dpi
+PRINT_WIDE = 150            # px at 300 dpi, whatever the height
+PRINT_EDGE = 36             # px at 300 dpi
+
+
+def missing_print(ref: str, root: Path, store: str) -> list[dict]:
+    """The bands of `line_gaps` that look like print and that nobody has ruled on.
+
+    `line_gaps` reports every mark no line covers and leaves the reader to judge. This
+    is the judgement a run nobody is watching needs: a line missing from the machine's
+    text is missing from the reading made of it, the two agree, and no check of the text
+    can tell. A page with no line at all has every band of its print here."""
+    from PIL import Image
+
+    # A page with no scan raises here: with nothing to look at, `[]` would say that
+    # nothing is missing.
+    with Image.open(raster_path(ref, root)) as img:
+        h = img.height
+    tall = [r["height"] for r in page_lines(alto_for_lines(ref, root, store), root, ref=ref)
+            if r.get("height") and (r["text"] or "").strip()]
+    least = PRINT_HEIGHT * statistics.median(tall) if tall else 0
+    edge = px(root, PRINT_EDGE)
+    return [b for b in line_gaps(ref, root, store)
+            if not b["exempted"] and b["where"] == "column"
+            and b["vpos"] > edge and b["vpos"] + b["height"] < h - edge
+            and (b["width"] >= px(root, PRINT_WIDE)
+                 or (b["height"] >= least and b["width"] >= px(root, PRINT_WIDTH)))]
 
 
 # A band more than half inside a zone is that zone's business. Below it the ink
@@ -1709,7 +1759,7 @@ def write_fig_blot(ref: str, out_dir: Path, root: Path = Path("."),
     held = [(z["hpos"], z["vpos"], z["hpos"] + z["width"], z["vpos"] + z["height"])
             for z in zs]
     whole = [r for r in rects
-             if _outside(r, held, UNACCOUNTED_PAD) > WHOLE_LEAF_SHARE]
+             if _outside(r, held, px(root, UNACCOUNTED_PAD)) > WHOLE_LEAF_SHARE]
     rects = [r for r in rects if r not in whole]
     # The figure ALTOs record geometry in the same raster space, but the ratio is
     # taken per page and per axis anyway — no page in this corpus is a clean x2 of

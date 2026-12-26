@@ -440,7 +440,7 @@ def run_predict(a) -> int:
         why = zmod.predict_skip(ref, a.root, force=a.force, single=True)
         if why:
             out(a, {"ref": ref, "predicted": 0, "skipped": why})
-            return 0
+            return 1 if why == "no blotted raster" else 0
         net, sha = zmod.load_segmenter(model, a.root)
         fn = zmod.predict_dp if a.decode == "dp" else zmod.predict
         out(a, fn(ref, a.root, net=net, sha=sha, model_path=model,
@@ -454,10 +454,13 @@ def run_predict(a) -> int:
                                model_path=model, device=a.device,
                                decode=a.decode, force=a.force,
                                named=bool(named), tick=tick)
+    failures = rep.pop("failures")
     out(a, rep)
+    if failures:
+        out(a, failures, "failures")
     # Same contract as `assemble`'s missing_blot: a page the model was asked
     # about and could not be shown is a gap in the run, not a quiet omission.
-    return 1 if rep["skipped_no_blot"] else 0
+    return 1 if rep["skipped_no_blot"] or failures else 0
 
 
 def run_propose(a) -> int:

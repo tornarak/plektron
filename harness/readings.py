@@ -96,6 +96,27 @@ def fig_source(ref: str, root: Path = Path(".")) -> tuple[str, str]:
     return GT_FIGS, GT_RANK
 
 
+def built(ref: str, root: Path = Path(".")) -> str:
+    """How the page in `tei/` stands to its own three files: `current`; `stale`, where
+    its text, zones or figure boxes were written after it; `orphan`, where the text or
+    the zones it was built from are gone; `""` where no page is built.
+
+    Those three files only. A ruling moves pages too, any number of them, and which is
+    not knowable without building: `tei generate --all` answers that, and rewrites only
+    what moved."""
+    root, name = Path(root), f"{stem_for(norm_ref(ref), root)}.xml"
+    page = root / "tei" / name
+    if not page.exists():
+        return ""
+    text, zones = text_source(ref, root)[0], root / zone_source(ref, root)[0] / name
+    if not text.exists() or not zones.exists():
+        return "orphan"
+    figs = root / fig_source(ref, root)[0] / name
+    since = page.stat().st_mtime_ns
+    return "stale" if any(p.stat().st_mtime_ns > since
+                          for p in (text, zones, figs) if p.exists()) else "current"
+
+
 def draw(ref: str, index: int | str, root: Path) -> float:
     """This line's place in [0, 1), fixed by its name. A hash and not a random
     draw, so the sample is the same on every run and nobody can redraw it."""

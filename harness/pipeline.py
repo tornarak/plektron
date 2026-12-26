@@ -65,7 +65,7 @@ from pathlib import Path
 
 from .layout import stem_for
 from .paths import decisions_path, leaf_path, proposal_path, verdict_path
-from .readings import fig_source, text_source, zone_source
+from .readings import built, fig_source, text_source, zone_source
 from .refs import norm_ref
 
 # In rung order, lowest first. The order is the module's whole content: `stage`
@@ -138,7 +138,7 @@ def _next(ref: str, root: Path, row: dict, has: dict) -> str:
     from .layout import figures_publish, readings_publish, zones_publish
     if not row["scan"]:
         return "scans extract"
-    if row["tei"]:
+    if row["built"] == "current":
         return ""
     if row["zones"] in ("", "mz") and row["fig"] != "gt":
         if not leaf_path(ref, root).exists():
@@ -206,6 +206,10 @@ def page_state(ref: str, root: Path = Path("."),
         # One TEI store: the page is the generator's join (`docs/decisions.md`,
         # "The TEI is a join"). There were two while a reader signed pages.
         "tei": (root / "tei" / stem).exists(),
+        # Whether that page still says what its own files say (`readings.built`). A
+        # page being there was read as finished, though its text had since changed or
+        # been taken away.
+        "built": built(ref, root),
     }
     reached = {
         "scanned": scan,
@@ -226,9 +230,10 @@ def page_state(ref: str, root: Path = Path("."),
         "proposed": row["proposal"],
         "decided": row["decision"],
         "ocr-gt": ocr_gt,
-        # **The top rung.** A single command fills it for the whole corpus, which
-        # makes a page at `ocr-gt` here a to-do rather than a finding.
-        "generated": row["tei"],
+        # **The top rung**, held only while the page is `current`. A single command
+        # fills it for the whole corpus, which makes a page at `ocr-gt` here a to-do
+        # rather than a finding.
+        "generated": row["built"] == "current",
     }
     top = max((i for i, s in enumerate(STAGES) if reached[s]), default=-1)
     row["stage"] = STAGES[top] if top >= 0 else "absent"

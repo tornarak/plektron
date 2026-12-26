@@ -51,11 +51,9 @@ class TestFigureRects:
         here would pass on a `TypeError` from some later refactor, and report
         that as the guard working.
 
-        This one surfaces as lxml's own error, which `cli.main` does **not**
-        net — `XMLSyntaxError` subclasses `SyntaxError`. That is a wider issue
-        than this fix (every unguarded `etree.parse` in the package shares it)
-        and is left for the report rather than widened into here; what matters
-        for this site is that the fault leaves the function at all.
+        This one surfaces as lxml's own error, which `cli.main` prints with the
+        file's name (`test_unattended.py`); what matters for this site is that the
+        fault leaves the function at all.
         """
         from lxml import etree
 

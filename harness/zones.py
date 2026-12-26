@@ -68,7 +68,16 @@ from lxml import etree
 from . import corrections as _corr
 from . import farms, provenance, train
 from . import zones_config as zc
-from .layout import page_files, ref_of, refuse_another_texts, shared, shared_rel, stem, stem_for
+from .layout import (
+    page_files,
+    px,
+    ref_of,
+    refuse_another_texts,
+    shared,
+    shared_rel,
+    stem,
+    stem_for,
+)
 
 if TYPE_CHECKING:
     from kraken.lib.vgsl import TorchVGSLModel
@@ -699,7 +708,7 @@ def page_departure(ref: str, root: Path) -> tuple[str, int]:
     return ("identical" if shift == 0 else "geometry only", shift)
 
 
-def _independent(ref: str, root: Path, nudge_px: int = NUDGE_PX) -> bool:
+def _independent(ref: str, root: Path, nudge_px: int | None = None) -> bool:
     """Whether a human's ruling on this page went beyond straightening the edges.
 
     The criterion `--remark-eval` selects on. A page whose every boundary moved less
@@ -707,6 +716,7 @@ def _independent(ref: str, root: Path, nudge_px: int = NUDGE_PX) -> bool:
     own output, and a held-out set made of those measures how well the model agrees
     with itself.
     """
+    nudge_px = px(root, NUDGE_PX) if nudge_px is None else nudge_px
     kind, shift = page_departure(ref, root)
     return kind != "identical" and shift > nudge_px
 
@@ -740,7 +750,7 @@ DEPARTURE_KINDS = (
 
 
 def departures(refs: list[str], root: Path = Path("."),
-               nudge_px: int = NUDGE_PX,
+               nudge_px: int | None = None,
                tick: Callable | None = None) -> list[dict]:
     """Per page: how far the human ruling went beyond the prediction it started from.
 
@@ -765,6 +775,7 @@ def departures(refs: list[str], root: Path = Path("."),
     contradiction but it is a real tension, since the looser question currently
     has the tighter bar, and moving either constant moves the eval set.
     """
+    nudge_px = px(root, NUDGE_PX) if nudge_px is None else nudge_px
     splits = load_splits(root)
     out = []
     for ref in ptrack(refs, tick):
@@ -961,13 +972,7 @@ def remark_eval(root: Path = Path("."), fraction: float = 0.20,
 # ------------------------------------------------------------------ exemptions
 
 def load_exempt(root: Path = Path(".")) -> dict[str, list[str]]:
-    p = zone_dir(root) / RULE_EXEMPT_JSON
-    if not p.exists():
-        return {}
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {}
+    data = _corr.read_rulings(zone_dir(root) / RULE_EXEMPT_JSON)
     return {k: list(v) for k, v in data.items() if not k.startswith("_")}
 
 
@@ -1621,7 +1626,7 @@ def uncovered_ink(ref: str, zones: list[dict], root: Path = Path("."),
     import numpy as np
 
     from .figures import page_zones as fig_zones
-    from .lines import COVER_PAD, ink_bands, ink_mask
+    from .lines import COLUMN_GAP, COVER_PAD, MIN_BAND_H, ink_bands, ink_mask
 
     cfg = cfg or zc.load_config(root)
     ref = norm_ref(ref)
@@ -1630,14 +1635,15 @@ def uncovered_ink(ref: str, zones: list[dict], root: Path = Path("."),
     windows = windows or page_windows(ref, root, cfg, mask)
 
     covered = np.zeros(h, dtype=bool)
+    pad = px(root, COVER_PAD)
     for box in list(zones) + [{"y0": z["vpos"], "y1": z["vpos"] + z["height"]}
                               for z in fig_zones(ref, root)]:
-        covered[max(0, int(box["y0"]) - COVER_PAD):
-                min(h, int(box["y1"]) + COVER_PAD)] = True
+        covered[max(0, int(box["y0"]) - pad):min(h, int(box["y1"]) + pad)] = True
 
     x0 = min(int(win["x0"]) for win in windows)
     x1 = max(int(win["x1"]) for win in windows)
-    return _merge_bands(ink_bands(mask, x0, x1, covered))
+    return _merge_bands(ink_bands(mask, x0, x1, covered, min_h=px(root, MIN_BAND_H),
+                                  gap=px(root, COLUMN_GAP)))
 
 
 def _merge_bands(bands: list[dict]) -> list[dict]:
@@ -2615,12 +2621,12 @@ def predict_all(root: Path = Path("."), refs: list[str] | None = None,
         refs = all_scans(root)
 
     started = time.monotonic()
-    done, no_blot, exempted, already = 0, [], 0, 0
+    done, no_blot, exempted, already, failures = 0, [], 0, 0, []
     zones = 0
     # `ptrack` counts every ref including the skips, deliberately: the denominator
     # a caller wants is the work-list they named, not the subset that turned out to
     # need running, which is not knowable until each page has been asked about.
-    from .parallel import ptrack
+    from .parallel import failed, ptrack
     for ref in ptrack(refs, tick):
         why = predict_skip(ref, root, force, splits, single=named)
         if why == "ruled not a text page":
@@ -2633,16 +2639,21 @@ def predict_all(root: Path = Path("."), refs: list[str] | None = None,
             no_blot.append(ref)
             continue
         fn = predict_dp if decode == "dp" else predict
-        r = fn(ref, root, net=net, sha=sha, model_path=model_path, device=device)
+        try:
+            r = fn(ref, root, net=net, sha=sha, model_path=model_path, device=device)
+        except Exception as e:                                   # noqa: BLE001
+            failures.append(failed(ref, e))      # a row, as `recognize.predict_all`'s
+            continue
         zones += r["zones"]
         done += 1
     return {"dir": str(mz_dir(root)), "decoder": decode,
-            "predicted": done, "zones": zones,
+            "predicted": done, "failed": len(failures), "zones": zones,
             "exempt_skipped": exempted,
             "already_predicted": already,
             "skipped_no_blot": " ".join(no_blot),
             "model": str(model_path), "sha256": sha,
-            "elapsed_s": round(time.monotonic() - started, 1)}
+            "elapsed_s": round(time.monotonic() - started, 1),
+            "failures": failures}
 
 
 # ------------------------------------------------------------- paragraph edges

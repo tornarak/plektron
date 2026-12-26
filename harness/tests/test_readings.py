@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 import pytest
-from conftest import write_zones
+from conftest import write_scan, write_zone_config, write_zones
 from lxml import etree
 from test_mz_to_gt import _mz_page
 
@@ -36,6 +36,8 @@ def _rule(root: Path, sample=0.5, max_error=0.01, **kw) -> None:
 def _page(root: Path, ref: str = REF, texts=TEXT, flag: int | None = 2) -> None:
     _mz_page(root, ref, texts=tuple(f"machine {i}" for i in range(len(texts))))
     write_zones(root, ref, [("MainZone-P", 150, 250 + 60 * len(texts))])
+    write_scan(root, ref)               # blank: publishing looks for print no line holds
+    write_zone_config(root)
     lines = {str(i): {"text": t} for i, t in enumerate(texts)}
     if flag is not None:
         lines[str(flag)] |= {"note": "smudged", "class": "doubt"}

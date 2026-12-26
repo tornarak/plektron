@@ -50,6 +50,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from .layout import dpi as text_dpi
 from .layout import repo_root, stem_for
 from .lines import ZOOM
 from .marks import HandleTableError, MarksConfigError
@@ -184,7 +185,7 @@ def survey(ref: str, root: Path = Path(".")) -> dict:
         # not a rule of thumb: a reader that knows a 4x crop shows a fifth of a
         # line knows, before it starts, that a whole word wants 2x.
         out["zoom"] = zoom_capacity([r["width"] for r in recs],
-                                    [r["height"] for r in recs])
+                                    [r["height"] for r in recs], dpi=text_dpi(root))
     return out
 
 

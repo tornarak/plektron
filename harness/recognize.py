@@ -76,7 +76,7 @@ from . import zones as Z
 from .atomic import tmp_for
 from .layout import page_files, ref_of, shared, shared_rel, stem_for
 from .parallel import capture_stderr as _capture_stderr
-from .parallel import gpu_workers, worker_output
+from .parallel import failed, gpu_workers, worker_output
 from .refs import norm_ref, parse_ref
 
 # `capture_stderr`, `worker_output` and the worker-sizing rule were this module's
@@ -499,6 +499,10 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     return {"ref": ref, "path": str(dest), "lines": len(lines), "chars": chars}
 
 
+#: The one refusal of `predict_skip` that is a page not done, so the command fails on it.
+NO_BLOT = "no blot (run `harness zones blot`)"
+
+
 def predict_skip(ref: str, root: Path = Path("."), force: bool = False,
                  single: bool = False, rec_sha: str = "") -> str:
     """Why this page should not be recognized, or `""` to go ahead.
@@ -528,7 +532,7 @@ def predict_skip(ref: str, root: Path = Path("."), force: bool = False,
     if not force and imported(ref, root):
         return "imported from the PDF's text layer (`ocr import`)"
     if not (Z.blot_dir(root) / f"{stem_for(ref, root)}.png").exists():
-        return "no blot (run `harness zones blot`)"
+        return NO_BLOT
     if not force and recognized_by(ref, rec_sha, root):
         return "already recognized by this model"
     return ""
@@ -583,7 +587,7 @@ def predict_all(root: Path = Path("."), refs: list[str] | None = None,
         why = predict_skip(ref, root, force, single=named, rec_sha=rec_sha)
         (skipped.append({"ref": ref, "why": why}) if why else todo.append(ref))
 
-    done, chatter = [], {"stderr_lines": 0, "stderr_log": ""}
+    done, failures, chatter = [], [], {"stderr_lines": 0, "stderr_log": ""}
     if todo:
         n = predict_workers(jobs, len(todo))
         if n == 1:
@@ -592,16 +596,22 @@ def predict_all(root: Path = Path("."), refs: list[str] | None = None,
             rec_net, rec_sha = load_recognizer(rec_model, root, dev)
             from .parallel import ptrack
             for ref in ptrack(todo, tick):
-                done.append(predict(ref, root, seg_net, seg_sha, rec_net, rec_sha,
-                                    seg_model, rec_model, dev))
+                # One page that cannot be read is a row, not the end of the run: a
+                # sweep of hours stopped at one bad picture and said nothing of
+                # the pages it had done.
+                try:
+                    done.append(predict(ref, root, seg_net, seg_sha, rec_net, rec_sha,
+                                        seg_model, rec_model, dev))
+                except Exception as e:                           # noqa: BLE001
+                    failures.append(failed(ref, e))
         else:
-            done, chatter = _predict_pool(todo, n, root, seg_model, rec_model,
-                                          device, tick)
-    return {"predicted": len(done), "skipped": len(skipped),
+            done, failures, chatter = _predict_pool(todo, n, root, seg_model,
+                                                    rec_model, device, tick)
+    return {"predicted": len(done), "failed": len(failures), "skipped": len(skipped),
             "workers": predict_workers(jobs, len(todo)) if todo else 0,
             "lines": sum(d["lines"] for d in done),
             **chatter,
-            "pages": done, "skips": skipped}
+            "pages": done, "failures": failures, "skips": skipped}
 
 
 # The models a worker process loads once, then keeps. Module-level because a
@@ -664,8 +674,12 @@ def _worker_predict(ref: str) -> dict:
 
 
 def _predict_pool(todo, n, root, seg_model, rec_model, device,
-                  tick=None) -> list[dict]:
-    """`todo` across `n` processes, each loading the models once.
+                  tick=None) -> tuple[list[dict], list[dict], dict]:
+    """`todo` across `n` processes, each loading the models once: the pages read, the
+    pages that failed, and what the workers wrote to stderr.
+
+    A page's own error is a row; the pool dying (`BrokenExecutor`: a worker killed,
+    or the models not loading in it) is raised, since then no page was asked.
 
     **Processes, not the thread pool the raster sweeps use**, and the difference
     is measured rather than assumed. Over 8 pages: 14.16 s/page serial, 7.89 with
@@ -684,9 +698,10 @@ def _predict_pool(todo, n, root, seg_model, rec_model, device,
     """
     import multiprocessing as mp
     import tempfile
-    from concurrent.futures import ProcessPoolExecutor, as_completed
+    from concurrent.futures import BrokenExecutor, ProcessPoolExecutor, as_completed
 
     results: list = [None] * len(todo)
+    failures = []
     log_dir = Path(tempfile.mkdtemp(prefix="harness-predict-"))
     with ProcessPoolExecutor(
             max_workers=n, mp_context=mp.get_context("spawn"),
@@ -695,10 +710,17 @@ def _predict_pool(todo, n, root, seg_model, rec_model, device,
         futures = {ex.submit(_worker_predict, r): i for i, r in enumerate(todo)}
         for done, fut in enumerate(as_completed(futures), 1):
             i = futures[fut]
-            results[i] = fut.result()
+            try:
+                results[i] = fut.result()
+            except BrokenExecutor:
+                raise
+            except Exception as e:                               # noqa: BLE001
+                failures.append((i, failed(todo[i], e)))
             if tick:
                 tick(todo[i], done, len(todo))
-    return results, worker_output(log_dir)
+    return ([r for r in results if r is not None],
+            [f for _, f in sorted(failures, key=lambda f: f[0])],
+            worker_output(log_dir))
 
 
 def predict_workers(jobs: int | None, n_pages: int) -> int:

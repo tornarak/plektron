@@ -267,7 +267,13 @@ def px(root: Path, n: int) -> int:
     physical size it was tuned to — a speck reads as a band. Spelled through
     here at the use site, the constant keeps its measured value and its meaning.
     """
-    return round(n * dpi(root) / DEFAULT_DPI)
+    return at_dpi(n, dpi(root))
+
+
+def at_dpi(n: int, dpi: int, measured_at: int = DEFAULT_DPI) -> int:
+    """`px` where the resolution is in hand and the root is not. `measured_at` is the
+    scan the constant was read off, for the few that were not measured at 300."""
+    return round(n * dpi / measured_at)
 
 
 def witnesses(root: Path) -> list[dict]:

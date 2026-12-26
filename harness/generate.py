@@ -84,7 +84,7 @@ from .layout import stem_for
 from .lines import page_lines
 from .ns import TEI_NS, XML_ID
 from .patch import Refused, splice
-from .readings import GT_RANK, text_source, zone_source
+from .readings import GT_RANK, built, text_source, zone_source
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
 from .seam import PART_OF_BITS
 from .state import (
@@ -2668,6 +2668,11 @@ def generate(ref: str, root: Path = Path("."),
     out = gen_path(ref, root)
     doc, rep = build(ref, root, shared)
     if out.exists() and out.read_text(encoding="utf-8") == doc:
+        # Its text was saved again and says the same: the page has now been compared
+        # with it, so it is dated as such, or `corpus state` asks for it forever. Only
+        # then, because the site rebuilds on a page's date.
+        if built(ref, root) == "stale":
+            out.touch()
         return {**rep, "written": False, "why": "unchanged"}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")

@@ -728,7 +728,7 @@ def run_import(a) -> int:
 
     named = page_refs(a)
     refs = named or all_scans(a.root)
-    pages, skips = [], []
+    pages, skips, refused = [], [], []
     with progress("importing") as tick:
         for i, ref in enumerate(refs, 1):
             if tick:
@@ -738,20 +738,22 @@ def run_import(a) -> int:
                 continue
             try:
                 rec = import_page(ref, a.root, force=a.force)
-            except TextLayerError as e:
-                skips.append({"ref": ref, "why": str(e)})
+            except (TextLayerError, OSError) as e:
+                refused.append({"ref": ref, "why": str(e)})
                 continue
             if "skipped" in rec:
                 skips.append({"ref": ref, "why": rec["skipped"]})
             else:
                 pages.append(rec)
-    out(a, {"imported": len(pages), "skipped": len(skips),
+    out(a, {"imported": len(pages), "skipped": len(skips), "refused": len(refused),
              "lines": sum(p["lines"] for p in pages)})
     if pages:
         out(a, pages, "pages")
     if skips:
         out(a, skips, "skips")
-    return 0
+    if refused:
+        out(a, refused, "refused")
+    return 1 if refused else 0
 
 
 def run_pair(a) -> int:
@@ -1407,13 +1409,14 @@ def run_zoom(a) -> int:
     # it, and the same arithmetic now arrives in the claim block before any image is
     # rendered. Measured over eight readings it was the largest avoidable line item
     # after the fixed contract. What stays per-call is what is *about* this call.
+    from ..layout import dpi as text_dpi
     from ..lines import page_lines, zoom_capacity
     recs = page_lines(alto_for_lines(refs[0], a.root, _store_dir(a)), a.root,
                       ref=refs[0])
     caps = zoom_capacity([int(r["width"]) for r in recs if r.get("width")],
                          [int(r["height"]) for r in recs if r.get("height")],
                          overlap=a.overlap, client_w=a.client_w,
-                         sheet_h=a.sheet_h,
+                         sheet_h=a.sheet_h, dpi=text_dpi(a.root),
                          footer_h={a.zoom: footer.height if footer else 0,
                                    **({ZOOM: _key_h(a, ZOOM)}
                                       if first and a.zoom != ZOOM else {})})
@@ -1852,33 +1855,40 @@ def run_restore(a) -> int:
         from ..paths import decisions_path, page_refs_under
         # A page with no decision is still a candidate where its prose stands on
         # the reading (`prose_stands`); `restore_skip` says whether all of it does.
-        refs = [r for r in page_refs_under(a.root)
-                if decisions_path(r, a.root).exists() or standing(r, a.root)]
-    # **Every page is checked before any page is written.** `restore` with
+        def candidate(r: str) -> bool:
+            try:
+                return decisions_path(r, a.root).exists() or bool(standing(r, a.root))
+            except ValueError:
+                return True             # an unreadable proposal: refused by name below
+        refs = [r for r in page_refs_under(a.root) if candidate(r)]
+    # **Every named page is checked before any page is written.** `restore` with
     # `commit=False` runs the whole of its refusal set and touches nothing, so a
     # dry pass over the list is exactly the up-front validation a multi-ref write
     # needs: an unadjudicated line on the fourth page must not arrive with three
-    # pages of ground truth already replaced.
-    if a.commit and len(refs) > 1:
+    # pages of ground truth already replaced. A sweep is not a list anybody chose
+    # as one act, so there a refused page is reported and the rest go on, as
+    # `publish`'s does; `restore` makes every refusal before it writes.
+    if a.commit and len(refs) > 1 and not sweep:
         with progress("previewing") as tick:
             for r in ptrack(refs, tick):
-                if not (sweep and restore_skip(r, a.root, a.force)):
-                    restore(r, a.root, _store_dir(a), a.force or sweep,
-                            commit=False)
-    pairs, skipped = [], []
+                restore(r, a.root, _store_dir(a), a.force, commit=False)
+    pairs, skipped, refused = [], [], []
     with progress("restoring" if a.commit else "checking") as tick:
         for r in ptrack(refs, tick):
+            if not sweep:
+                pairs.append((r, restore(r, a.root, _store_dir(a), a.force, a.commit)))
+                continue
             # A sweep asks `restore_skip` and carries `force` on the adjudicator's
             # behalf where it says go: every page in gt/ocr/ holds text, so the
             # bare guard would refuse the whole store and a sweep that refuses
             # everything is not a sweep. A named ref keeps the guard as it was.
-            if sweep:
-                why = restore_skip(r, a.root, a.force)
-                if why:
+            try:
+                if why := restore_skip(r, a.root, a.force):
                     skipped.append({"ref": r, "why": why})
                     continue
-            pairs.append((r, restore(r, a.root, _store_dir(a),
-                                     a.force or sweep, a.commit)))
+                pairs.append((r, restore(r, a.root, _store_dir(a), True, a.commit)))
+            except (ValueError, OSError) as e:
+                refused.append({"ref": r, "why": str(e)})
     # One ref keeps the two-document shape it always had — the report, then the
     # edits — because `edits` was already emitted separately here. Several go
     # through the general split: counts in the row, each list its own ref-keyed
@@ -1893,6 +1903,9 @@ def run_restore(a) -> int:
         out_per_ref(a, pairs)
     if skipped:
         out(a, skipped, "skipped")
+    if refused:
+        out(a, refused, "refused")
+        return verdict(a, 1, f"{len(refused)} page(s) refused")
     return 0
 
 
@@ -1997,7 +2010,7 @@ def run_predict(a) -> int:
     """One page, or a resumable sweep. Imported here because both models pull in
     torch, and paying that on `harness ocr pages` would be the whole group slow
     for one action's sake."""
-    from ..recognize import predict, predict_all, predict_skip
+    from ..recognize import NO_BLOT, predict, predict_all, predict_skip
     from ..zones import load_itinerary
 
     named = page_refs(a)
@@ -2009,7 +2022,7 @@ def run_predict(a) -> int:
         why = predict_skip(ref, a.root, a.force, single=True)
         if why:
             print(f"{ref}: {why}", file=sys.stderr)
-            return 0
+            return 1 if why == NO_BLOT else 0
         out(a, predict(ref, a.root, seg_model=a.seg_model,
                        rec_model=a.rec_model, device=a.device))
         return 0
@@ -2022,9 +2035,9 @@ def run_predict(a) -> int:
     with progress("recognizing") as tick:
         rep = predict_all(a.root, refs, a.seg_model, a.rec_model, a.device,
                           a.force, named=bool(named), jobs=a.jobs, tick=tick)
-    pages, skips = rep.pop("pages"), rep.pop("skips")
+    pages, skips, failures = rep.pop("pages"), rep.pop("skips"), rep.pop("failures")
     out(a, rep)
-    # Three tables, three key sets. Emitting them as one list would collapse the
+    # Four tables, their key sets differing. Emitting them as one list would collapse the
     # whole thing to the verbose nested form (see emit.py).
     #
     # **Through `out()` rather than `emit()` directly**, which is what these three
@@ -2036,6 +2049,10 @@ def run_predict(a) -> int:
         out(a, pages, "pages")
     if skips:
         out(a, skips, "skips")
-    return 0
+    if failures:
+        out(a, failures, "failures")
+    # A page nobody could show the model is a gap in the run, as `zones predict` counts
+    # it; one already read, or ruled no text page, is not.
+    return 1 if failures or any(s["why"] == NO_BLOT for s in skips) else 0
 
 

@@ -43,7 +43,7 @@ def _mz_page(root: Path, ref: str = "1-060", texts=("machine one", "machine two"
         f'WIDTH="1700" HEIGHT="50"/></TextLine>'
         for i, t in enumerate(texts, 1))
     p.write_text(
-        f'<alto xmlns="{ALTO_NS}"><Layout><Page><PrintSpace>'
+        f'<alto xmlns="{ALTO_NS}"><Layout><Page WIDTH="2824" HEIGHT="3897"><PrintSpace>'
         f'<TextBlock ID="mz_{ref}_r1" TAGREFS="T1">{lines}</TextBlock>'
         "</PrintSpace></Page></Layout>"
         '<Tags><OtherTag ID="T1" TYPE="type" LABEL="MainZone-P"/></Tags></alto>',
