@@ -89,7 +89,7 @@ from .layout import hyphen_leads, stem_for
 from .lines import page_lines
 from .ns import TEI_NS, XML_ID
 from .patch import Refused, splice
-from .readings import GT_RANK, text_source
+from .readings import GT_RANK, text_source, zone_source
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
 from .seam import PART_OF_BITS
 from .state import (
@@ -473,7 +473,7 @@ def gen_path(ref: str, root: Path = Path(".")) -> Path:
 def _inputs(ref: str, root: Path) -> tuple[Path, Path]:
     ref = norm_ref(ref)
     return (text_source(ref, root)[0],
-            root / "gt" / "zones" / f"{stem_for(ref, root)}.xml")
+            root / zone_source(ref, root)[0] / f"{stem_for(ref, root)}.xml")
 
 
 def _opens_comment(ref: str, root: Path) -> str:
@@ -583,7 +583,7 @@ def seam_verdict(ref: str, root: Path,
     **Two witnesses, and a ruling where they do not settle it.** The measured
     first-line indent (`data/opens.json`, `zones opens`) and the keyed zone label
     are independent — ink against a human's keying — and where both say the same
-    the gap is that (`witnesses`). With no measurable indent (a page opening on a
+    the gap is that (`witnesses`; `one witness` where a model set the label). With no measurable indent (a page opening on a
     heading) the label alone may say `fresh`, which is what an unwritten seam
     means anyway (`label`); it may not alone say `continued`, which writes markup
     on two pages. Anything else is `unsettled` until `rulings/seams.md` rules it
@@ -599,7 +599,10 @@ def seam_verdict(ref: str, root: Path,
            if rec and rec.get("zones") == zones_digest(ref, root) else None)
     label = _zone_opens(ref, root)
     if ink and ink == label:
-        return ink, "witnesses"
+        # A model's label was judged off the same indent, so on unreviewed zones the
+        # two are one witness and the basis says so.
+        return ink, ("witnesses" if zone_source(ref, root)[1] == GT_RANK
+                     else "one witness")
     if ink is None and label == "fresh":
         return "fresh", "label"
     return "", "unsettled"
@@ -813,7 +816,9 @@ def _require(ref: str, root: Path) -> None:
     if not zones.exists():
         raise Unready(
             f"{ref}: no gt/zones/ — the paragraph boundaries are the human zone "
-            f"labels, and a prediction is not one. Key the page in `harness zones edit`")
+            f"labels, and a prediction is not one. Key the page in `harness zones edit`, "
+            f"or `harness zones publish` its reviewed bands where the text's "
+            f"`zones_publish` allows it")
 
 
 def _bands(ref: str, root: Path) -> list[dict]:
@@ -841,7 +846,7 @@ def _bands(ref: str, root: Path) -> list[dict]:
     What is left is the property that was wanted all along: this module is a pure
     function of the tracked stores.
     """
-    return read_zones(ref, root)
+    return read_zones(ref, root, store=zone_source(ref, root)[0])
 
 
 def _assign(recs: list[dict], bands: list[dict]) -> list[list[dict]]:
@@ -2637,6 +2642,10 @@ def build(ref: str, root: Path = Path("."),
     # **An unreviewed page says so on its body**, since its prose carries no other
     # rank: only a Tier-1 span has a `@resp` of its own. `validate` holds it to
     # the store, in both directions.
+    # The same for the zones, on `<text>`: which lines are a paragraph, a heading or a
+    # note is their claim, and it covers everything the body is divided into.
+    zone_rank = zone_source(ref, root)[1]
+    zone_resp = "" if zone_rank == GT_RANK else f' resp="{zone_rank}"'
     body_tag = "<body>" if text_rank == GT_RANK else f'<body resp="{text_rank}">'
     doc = (
         '<TEI xmlns="http://www.tei-c.org/ns/1.0">\n'
@@ -2651,7 +2660,7 @@ def build(ref: str, root: Path = Path("."),
         '  </teiHeader>\n'
         # The prose's language, from the manifest: a reader of the page, and the
         # view setting `lang`, should not have to know which book it came from.
-        f'  <text xml:lang="{escape(layout.lang(root))}">\n    {body_tag}\n'
+        f'  <text xml:lang="{escape(layout.lang(root))}"{zone_resp}>\n    {body_tag}\n'
         + "\n".join(body)
         + '\n    </body>\n  </text>\n</TEI>\n')
     # **A page that does not parse is never written.** `1-379` did, over one

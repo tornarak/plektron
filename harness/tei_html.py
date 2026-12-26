@@ -2053,4 +2053,6 @@ def render(path: Path, titles: dict[str, dict] | None = None,
         "translated": r.translated_n,
         # The page's text is a model's reading nobody has reviewed (`readings`).
         "unreviewed": body.get("resp") == "#llm",
+        # Its layout is: a model set what is a paragraph, a heading, a note.
+        "unreviewed_zones": body.getparent().get("resp") == "#llm",
     }

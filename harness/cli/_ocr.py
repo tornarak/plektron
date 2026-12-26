@@ -972,6 +972,7 @@ def run_gaps(a) -> int:
     # store and the zone is one lookup away; withholding both made the reader
     # rediscover by image what the file already knew.
     from ..lines import _band_zone
+    from ..readings import zone_source
     from ..zones import read_zones
     rows = []
     # A second bar for a second sweep of the same refs. It is not the pooled ink
@@ -980,7 +981,7 @@ def run_gaps(a) -> int:
     # run that is not happening.
     with progress("reading corrections") as tick:
         for r in ptrack(refs, tick):
-            zs = read_zones(r, a.root)
+            zs = read_zones(r, a.root, store=zone_source(r, a.root)[0])
             for c in load_lines(r, a.root):
                 box = {"hpos": c["x0"], "vpos": c["y0"],
                        "width": c["x1"] - c["x0"], "height": c["y1"] - c["y0"]}

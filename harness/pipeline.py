@@ -22,6 +22,7 @@ rung's input is the one below it**:
 
 A text under `readings_publish` may be generated from `llm/ocr/` with nobody having
 decided it; such a page reads `ocr: llm`, and its `skipped` names the rungs it missed.
+`zones: llm` is the same under `zones_publish`.
 
 **And one terminus off the side of it**, `zoned-exempt`: a leaf a human ruled a
 plate, blank, cover, map or apparatus is *finished*, not pending. It holds no
@@ -60,7 +61,7 @@ from pathlib import Path
 
 from .layout import stem_for
 from .paths import decisions_path, proposal_path
-from .readings import LLM_STORE
+from .readings import LLM_STORE, LLM_ZONES
 from .refs import norm_ref
 
 # In rung order, lowest first. The order is the module's whole content: `stage`
@@ -139,6 +140,7 @@ def page_state(ref: str, root: Path = Path("."),
     exempt = is_exempt(ref, root, splits)
     zones = (splits[ref] if exempt else
              "gt" if zone_alto(ref, root, ZONES_GT).exists() else
+             "llm" if zone_alto(ref, root, LLM_ZONES).exists() else
              "mz" if zone_alto(ref, root, ZONES_MZ).exists() else "")
     stem = f"{stem_for(ref, root)}.xml"
     ocr_gt = (root / "gt" / "ocr" / stem).exists()

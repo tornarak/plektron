@@ -125,17 +125,20 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
         _refuse(p, "`prose_stands` is the editor's ruling that this text's prose may "
                    "stand on a model's reading, in words, or absent; got "
                    f"{stands!r}")
-    pub = rec.get("readings_publish")
-    if pub is not None and not (
-            isinstance(pub, dict) and set(pub) == {"ruling", "sample", "max_error"}
-            and isinstance(pub["ruling"], str) and pub["ruling"].strip()
-            and all(isinstance(pub[k], (int, float)) and not isinstance(pub[k], bool)
-                    and 0 < pub[k] < 1 for k in ("sample", "max_error"))):
-        _refuse(p, "`readings_publish` is the editor's ruling that this text may "
-                   "publish unreviewed at #llm: {\"ruling\": in words, \"sample\": "
-                   "the share of plain lines a human checks, \"max_error\": the "
-                   "error rate that stops it}, both between 0 and 1, or absent; "
-                   f"got {pub!r}")
+    for field, unit in (("readings_publish", "plain lines"),
+                        ("zones_publish", "unquestioned pages")):
+        pub = rec.get(field)
+        if pub is not None and not (
+                isinstance(pub, dict) and set(pub) == {"ruling", "sample", "max_error"}
+                and isinstance(pub["ruling"], str) and pub["ruling"].strip()
+                and all(isinstance(pub[k], (int, float))
+                        and not isinstance(pub[k], bool)
+                        and 0 < pub[k] < 1 for k in ("sample", "max_error"))):
+            _refuse(p, f"`{field}` is the editor's ruling that this text may "
+                       "publish unreviewed at #llm: {\"ruling\": in words, "
+                       f"\"sample\": the share of {unit} a human checks, "
+                       "\"max_error\": the error rate that stops it}, both between "
+                       f"0 and 1, or absent; got {pub!r}")
     if rec.get("reader", DEFAULT_READER) not in READERS:
         _refuse(p, f"`reader` names the agent this text's reading pass dispatches, "
                    f"one of {sorted(READERS)}, or absent for {DEFAULT_READER}; "
@@ -236,6 +239,12 @@ def readings_publish(root: Path) -> dict | None:
     What it licenses is `readings`' to say. **Not `prose_stands`**, which lets plain
     prose into `gt/ocr/` itself; a text may carry either, both or neither."""
     return project(root).get("readings_publish")
+
+
+def zones_publish(root: Path) -> dict | None:
+    """`readings_publish`' ruling for the page's zones: they may stand on a model's
+    review of the machine's bands, at `#llm`. `zones_publish` the module says how."""
+    return project(root).get("zones_publish")
 
 
 def dpi(root: Path) -> int:

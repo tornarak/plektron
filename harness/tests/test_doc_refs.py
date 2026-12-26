@@ -107,6 +107,7 @@ KNOWN_SUFFIXES = frozenset(
 EXPECTED_ABSENT = {
     # Unreviewed readings: empty until a text carries a `readings_publish` ruling.
     "llm/ocr",
+    "llm/zones",
     # Derived stores, regenerable and gitignored.
     "scans/chukchi-PP-NNN.png",
     "gt/fig/chukchi-PP-NNN.xml",

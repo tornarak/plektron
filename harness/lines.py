@@ -664,15 +664,16 @@ def mark_figure_overlap(recs: list[dict], ref: str, root: Path = Path(".")) -> l
 
 
 def _zones_for(ref: str, root: Path = Path(".")) -> list[dict]:
-    """This page's declared zones, in raster coordinates, `[]` if never keyed.
+    """This page's zones (`readings.zone_source`), in raster coordinates, `[]` if none.
 
     Imported inside the function because `zones` imports `ink_bands`/`ink_mask`
     from this module. Zone geometry is raster geometry by construction — the
     editor draws on the raster and `save_zones` writes what it drew — which is the
     same assumption `page_windows` already makes about the column.
     """
+    from .readings import zone_source
     from .zones import read_zones
-    return read_zones(ref, root)
+    return read_zones(ref, root, store=zone_source(ref, root)[0])
 
 
 def _fold_corrections(out: list[dict], root: Path | None, ref: str | None,

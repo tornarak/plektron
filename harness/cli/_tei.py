@@ -295,9 +295,8 @@ def _generatable(root: Path) -> list[str]:
     at (`readings.text_refs`). The intersection, not either store alone:
     a page with zones and no ground truth is not a page this can read, and one with
     ground truth and no zones has no paragraph boundaries to honour."""
-    from ..paths import all_refs
-    from ..readings import text_refs
-    return sorted(set(text_refs(root)) & set(all_refs(root, "gt/zones")))
+    from ..readings import text_refs, zone_refs
+    return sorted(set(text_refs(root)) & set(zone_refs(root)))
 
 
 def run_generate(a) -> int:

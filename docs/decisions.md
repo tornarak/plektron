@@ -1904,4 +1904,35 @@ are proposals, say so, and rise by `ocr restore` alone.
 **`undecided` is not `pass`.** Forty clean lines are consistent with a 9% error rate.
 Publishing goes on while the sample is undecided, because the pages say what they are.
 
-**What it does not cover.** Zones: a page still needs `gt/zones/`.
+**What it does not cover.** Zones, which have a ruling of their own (next).
+
+## Unreviewed zones publish, marked (2026-12-26)
+
+**The ruling.** Under a text's `zones_publish` a page may stand on zones no human keyed:
+the machine's bands, corrected by a model against the scan, in `llm/zones/` and marked
+`resp="#llm"` on `<text>`. The editor's words were that models could discern the zones,
+and that zones must be discernible from the scan alone.
+
+**The scan route is the general one.** `zones propose` reads the rows of a PDF's text
+layer, which the *Materials* have; a score of it says nothing about a book without one.
+`zones predict` and `ocr predict` read the raster, and the review agent corrects them
+over the page image.
+
+**Measured on *The Chukchee*'s held-out pages.** The segmenter alone is wrong on 37 of
+138 (27%), by line label or paragraph. On 32 of them (16 it had wrong, 16 right), Sonnet
+readers blind to `gt/zones/` spoiled none and brought 8 into agreement. Of the 8 left, 2
+carried a note. The other 6: two were errors in `gt/zones/` itself, paragraphs opening
+beside a figure on `1-152` and `1-206`, since keyed; one was a paragraph in two
+`Continued` bands, the same text; three were conventions nobody had written down, now in
+`config/zoning.md`. No silent error was the model's, **over 28 pages**, which is
+consistent with a rate near 10%, so the sample is not optional.
+
+**Text outside every band holds the page.** A dropped line leaves a page that reads as
+whole. The segmenter left one on 6 of the 138, each real; the editor's zones on none.
+
+**A model's label is not a second witness to the indent.** A seam is settled by the ink
+and the label agreeing, and a model judged the label off that ink. The verdict stands,
+its basis reads `one witness`, and the page is `#llm`.
+
+**What still waits for a human.** Which leaves are plates, blanks or covers, and the
+figure boxes the rasters are blotted from.

@@ -23,12 +23,14 @@ import unicodedata
 from pathlib import Path
 
 from . import keying
-from .layout import readings_publish, stem_for
+from .layout import readings_publish, stem_for, zones_publish
 from .paths import all_refs, proposal_path
 from .refs import norm_ref
 
 GT_STORE = "gt/ocr"
 LLM_STORE = "llm/ocr"
+GT_ZONES = "gt/zones"
+LLM_ZONES = "llm/zones"
 GT_RANK = "#gt"
 LLM_RANK = "#llm"
 #: 95%, two-sided.
@@ -58,7 +60,29 @@ def text_refs(root: Path = Path(".")) -> list[str]:
     return sorted(refs)
 
 
-def _draw(ref: str, index: int, root: Path) -> float:
+def zone_source(ref: str, root: Path = Path(".")) -> tuple[str, str]:
+    """`(store, rank)` of the zones this page is built from: `text_source`'s rule, for
+    `gt/zones/` and `llm/zones/` under `zones_publish`. A leaf a human ruled out of the
+    text is in neither, whatever file is left behind it."""
+    root, name = Path(root), f"{stem_for(norm_ref(ref), root)}.xml"
+    if (not (root / GT_ZONES / name).exists() and zones_publish(root)
+            and (root / LLM_ZONES / name).exists()):
+        from .zones import is_exempt
+        if not is_exempt(ref, root):
+            return LLM_ZONES, LLM_RANK
+    return GT_ZONES, GT_RANK
+
+
+def zone_refs(root: Path = Path(".")) -> list[str]:
+    """Every page `zone_source` finds zones for, whichever store holds them."""
+    refs = set(all_refs(root, GT_ZONES))
+    if zones_publish(root):
+        refs |= {r for r in all_refs(root, LLM_ZONES)
+                 if zone_source(r, root)[0] == LLM_ZONES}
+    return sorted(refs)
+
+
+def draw(ref: str, index: int | str, root: Path) -> float:
     """This line's place in [0, 1), fixed by its name. A hash and not a random
     draw, so the sample is the same on every run and nobody can redraw it."""
     h = hashlib.sha256(f"{stem_for(ref, root)}:{index}".encode()).digest()
@@ -85,7 +109,7 @@ def triage(ref: str, root: Path = Path(".")) -> dict[int, str]:
         elif tier1_glyphs(text, rules):
             out[i] = "tier1"
         elif text.strip():
-            out[i] = "sample" if _draw(norm_ref(ref), i, root) < rate else "plain"
+            out[i] = "sample" if draw(norm_ref(ref), i, root) < rate else "plain"
     return out
 
 
@@ -117,14 +141,21 @@ def _wilson(k: int, n: int) -> tuple[float, float]:
     return lo, hi
 
 
-def estimate(root: Path = Path("."), refs: list[str] | None = None) -> dict:
-    """What the ruled-on sample says about the lines nobody reads.
+def judge(k: int, n: int, drawn: int, limit: float) -> dict:
+    """`k` wrong of `n` ruled on, against the ruling's `max_error`.
 
-    `stop` where even the interval's low end is over the ruling's `max_error`,
-    `pass` where its high end is within it, and `undecided` between. The third is
-    a real answer: 40 clean lines are consistent with a 9% error rate, and a
-    `pass` there would be a claim nothing supports.
-    """
+    `stop` where even the interval's low end is over it, `pass` where its high end is
+    within it, and `undecided` between. The third is a real answer: 40 clean lines are
+    consistent with a 9% error rate, and a `pass` there would be a claim nothing
+    supports."""
+    lo, hi = _wilson(k, n)
+    state = "stop" if lo > limit else "pass" if hi <= limit else "undecided"
+    return {"state": state, "drawn": drawn, "ruled": n, "wrong": k,
+            "low": round(lo, 4), "high": round(hi, 4), "max_error": limit}
+
+
+def estimate(root: Path = Path("."), refs: list[str] | None = None) -> dict:
+    """What the ruled-on sample says about the lines nobody reads (`judge`)."""
     from .review import load_decisions, load_proposal
     ruling = readings_publish(root)
     if not ruling:
@@ -144,8 +175,4 @@ def estimate(root: Path = Path("."), refs: list[str] | None = None) -> dict:
                 n += 1
                 k += (unicodedata.normalize("NFD", dec[i]["text"])
                       != unicodedata.normalize("NFD", prop[i]["text"]))
-    lo, hi = _wilson(k, n)
-    limit = ruling["max_error"]
-    state = "stop" if lo > limit else "pass" if hi <= limit else "undecided"
-    return {"state": state, "drawn": drawn, "ruled": n, "wrong": k,
-            "low": round(lo, 4), "high": round(hi, 4), "max_error": limit}
+    return judge(k, n, drawn, ruling["max_error"])

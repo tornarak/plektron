@@ -114,8 +114,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             layers built from the tracked master. Derived; ignored. **No view over
             any pair**: every read names `gt/` or `mz/`, and the `ocr/` and
             `zones/` symlink views that once blended them are gone.
-    llm/ocr/  readings published unreviewed, under `readings_publish` only
-            (`harness/readings.py`). Never cited as ground truth. Tracked.
+    llm/ocr/, llm/zones/  published unreviewed, under `readings_publish` and
+            `zones_publish` only (`harness/readings.py`). Never ground truth. Tracked.
     tei/    the edition's pages: `tei generate`'s join of gt/ and every ruling
             store, rebuilt on every run. **Nobody edits one**; derived, ignored.
             Plus, tracked: corpus-header.xml, gated by `harness tei header`, and
@@ -247,8 +247,9 @@ every byte of this file on every page.
 | `.claude/skills/read-materials-page/` | dispatching and checking a batch of Materials readers |
 | `.claude/agents/translator.md` | the *Materials*' Russian→English contract, whole: units by digest, native forms verbatim, no gloss the source lacks |
 | `.claude/skills/translate-materials/` | dispatching and gating a batch of translators |
-| `.claude/agents/zones-reviewer.md` | the 1900 *Materials* zone review contract, whole: edits against the rule's `mz/zones/`, rulings transcluded |
-| `.claude/skills/review-zones/` | dispatching zone reviewers, and the editor's zoning rulings for that book (`rulings.md`) |
+| `.claude/agents/zones-reviewer.md` | the zone review contract, any text: edits against `mz/zones/` off the scan |
+| `.claude/skills/review-zones/` | dispatching zone reviewers and publishing their zones |
+| `config/zoning.md` | zoning conventions: the workspace's, then the text's; the review prompt carries both |
 | `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Not a Bogoras corpus track; nothing it produces enters `gt/` or `tei/` |
 | `.claude/skills/read-b1937-page/` | the Bogoraz 1937 dictionary pass, dispatch and checking; its contract is the `b1937-reader` agent. Same exclusion |
 

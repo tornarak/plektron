@@ -727,7 +727,12 @@ of them. The loop and its judgement are `.claude/skills/train-ocr/`.
 **`readings.py`** — text published unreviewed: which store a page is built from and at
 what rank, the lines a human still owes it, and the sampled error rate that stops it.
 Every reader of a *page's* text goes through `text_source`; every *corpus* count names
-`gt/ocr/` and must go on doing so.
+`gt/ocr/` and must go on doing so. `zone_source` is the same for the page's zones.
+
+**`zones_publish.py`** — unreviewed zones: the machine's bands with the review agent's
+verdict applied, laid in `llm/zones/`; what holds a page back, which pages a human
+still owes it, and the sampled error rate. The zone editor, the trainer and every
+measurement of the segmenter name `gt/zones/` and must go on doing so.
 
 **`review.py`** — the largest, and it does five things: span diffing, decision
 persistence (temp-then-rename, a `.prev`, and an append-only `.jsonl` journal),
@@ -868,8 +873,9 @@ agent's edits against a page's `mz/zones/` file (`#llm`). `baseline` reads the f
 numbered, never re-derived; `apply` is pure, and every op names an original band
 or line, so no edit's meaning depends on another's; `issues` is the gate `zones
 verdict` runs, through `zones.zone_list_errors`, the same zone errors a save is
-checked by. Nothing here writes a zone file: the editor's `llm` view shows the
-edits applied, and a human save is what reaches `gt/zones/`. `dispatch.ZONING` is
+checked by, and `loose` lists the text its bands leave out. Nothing here writes a
+zone file: the editor's `llm` view shows the edits applied, a human save is what
+reaches `gt/zones/`, and `zones_publish` is what writes `llm/zones/`. `dispatch.ZONING` is
 its track.
 
 **`exempt => no zones`, and three predicates keep that honest.** Ruling a leaf a
@@ -1159,7 +1165,8 @@ writes its queue file, `claim` takes the next ref off it with `O_CREAT|O_EXCL`,
 **Three tracks, one `Track` value** (`dispatch.TRACKS`). `READING` deals pages to
 `groundtruth-reader` and `MATERIALS_READING` to `materials-reader`, each out of its
 own text's `review/` (`reading_track` follows the manifest's `reader`); `ZONING`
-deals them to `zones-reviewer` off its own queue. What varies is the paths, the
+deals them to `zones-reviewer` off its own queue, whatever the text: the conventions
+that differ come in the prompt (`zoning_conventions`). What varies is the paths, the
 per-page block and the deliverable `reconcile` looks for — so it is a frozen
 dataclass rather than a second module, because the locking is the part it would be
 worst to have two of: a bug there deals one page twice and nothing says so until

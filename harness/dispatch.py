@@ -137,11 +137,14 @@ def _kind(ref: str, root: Path) -> str:
 def survey(ref: str, root: Path = Path(".")) -> dict:
     """What the four stores hold for this page — the check `dispatch.md` describes."""
     from .lines import alto_for_lines, page_lines, zoom_capacity
+    from .readings import zone_source
     from .zones import is_exempt
     ref = norm_ref(ref)
     out = {
         "ref": ref,
-        "zones": (root / "gt/zones" / f"{stem_for(ref, root)}.xml").exists(),
+        # The zones the page will be built from (`readings.zone_source`).
+        "zones": (root / zone_source(ref, root)[0]
+                  / f"{stem_for(ref, root)}.xml").exists(),
         # A human ruled this "not a text page" — a plate, map, foldout or blank.
         # Distinct from "keyed and holds nothing", which is the distinction the
         # zone store exists to keep, and the reason a dispatch can trust it.
@@ -337,6 +340,26 @@ ZONE_CLAIMS = Path("review/_zones_claims")
 ZONE_AGENT = Path(".claude/agents/zones-reviewer.md")
 
 
+def zoning_conventions(root: Path = Path(".")) -> str:
+    """What the types' descriptions leave open for this text: the workspace's
+    `config/zoning.md`, then the text's own. In the batch's prompt rather than the
+    agent's body, so one contract serves every text and the prefix is still identical
+    across a batch."""
+    from .layout import workspace_root
+    own = Path(root) / "config" / "zoning.md"
+    ws = workspace_root(root)
+    tiers = [ws / "config" / "zoning.md"] if ws is not None else []
+    return "\n\n".join(p.read_text(encoding="utf-8").strip()
+                       for p in (*tiers, own) if p.exists()) or "None recorded."
+
+
+def zoning_prompt(root: Path = Path(".")) -> str:
+    """The one prompt every reviewer of a batch gets, for the text at `root`."""
+    return (template(repo_root(), (CLAIM_BEGIN, CLAIM_END), ZONE_DOC)
+            .replace("{root}", str(Path(root).resolve()))
+            .replace("{conventions}", zoning_conventions(root)))
+
+
 def zoning_build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
     """The page block for one zone review, or `Unready` naming the remedy."""
     from . import zones as zmod
@@ -349,12 +372,13 @@ def zoning_build(ref: str, root: Path = Path("."), note: str | None = None) -> d
     if zmod.has_zones(r, root, zmod.ZONEDIR):
         raise Unready(
             f"{r}: gt/zones/{stem_for(r, root)}.xml exists — a human has keyed this "
-            "page, and the rule's file under it is nobody's to review any more.")
+            "page, and the machine's file under it is nobody's to review any more.")
     try:
         base = zr.baseline(r, root)
     except zr.Missing as e:
         raise Unready(str(e)) from None
-    if base["flags"] is None:
+    from .zones_rule import STEP
+    if base["flags"] is None and base["producer"] == STEP:
         raise Unready(
             f"{r}: {base['file']} predates the review flags (rule version "
             f"{base['version'] or 'unrecorded'}). `harness zones propose {r} "
@@ -365,8 +389,8 @@ def zoning_build(ref: str, root: Path = Path("."), note: str | None = None) -> d
             "file. Delete it to review the page again.")
     text = template(repo_root(), doc_path=ZONE_DOC).format(
         ref=r, flags=base["flags"] or "none", bands=len(base["bands"]),
-        unbanded=len(base["unbanded"]), note=f" {note.strip()}" if note else "")
-    return {"ref": r, "flags": base["flags"], "bands": len(base["bands"]),
+        unbanded=len(base["unbanded"]), root=Path(root).resolve(), note=f" {note.strip()}" if note else "")
+    return {"ref": r, "flags": base["flags"] or "", "bands": len(base["bands"]),
             "page_block": text}
 
 
@@ -482,6 +506,8 @@ class Track:
     # which is a gratuitous break of a documented surface.
     done: str
     missing: str
+    #: The batch's prompt, where it is more than the track's template.
+    prompt: Callable[[Path], str] | None = None
 
 
 def _proposal(ref: str, root: Path) -> Path:
@@ -494,7 +520,8 @@ READING = Track("reading", DOC, AGENT, QUEUE, CLAIMS, build, _proposal,
 # `claim` writes nothing, so the verdict's presence means the agent came back.
 # Whether what it came back with is sound is `zones verdict`'s question.
 ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
-               zoning_build, _verdict, done="reviewed", missing="CLAIMED, no verdict")
+               zoning_build, _verdict, done="reviewed", missing="CLAIMED, no verdict",
+               prompt=zoning_prompt)
 MATERIALS_READING = Track("materials-reading", MATERIALS_DOC, MATERIALS_AGENT, QUEUE,
                           CLAIMS, materials_build, _proposal,
                           done="keyed", missing="CLAIMED, no proposal")
@@ -566,7 +593,8 @@ def queue_refs(refs: list[str], root: Path = Path("."),
             "without it sends agents at pages with no rules and nothing would say "
             "so until the output came back wrong.")
     return {"queued": ordered,
-            "prompt": template(repo_root(), (CLAIM_BEGIN, CLAIM_END), track.doc),
+            "prompt": (track.prompt(root) if track.prompt else
+                       template(repo_root(), (CLAIM_BEGIN, CLAIM_END), track.doc)),
             "resynced": synced["updated"]}
 
 

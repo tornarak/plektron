@@ -1,4 +1,4 @@
-# Zoning the 1900 «Матеріалы»: the editor's rulings
+# Zoning the 1900 «Матеріалы»: the editor's rulings and its rule
 
 The editor's rulings (2026-11-07) on how this book's pages are zoned, where *The
 Chukchee*'s seven types did not have to answer. The types themselves are declared
@@ -48,3 +48,45 @@ the ruling holds.
 - **Foot matter is `QuireMarksZone`**, as in *The Chukchee*: the gathering's
   signature (`16`, `1-177`) and a chapter's folio (`I`, `1-021`), a lone number
   or numeral as the page's last line.
+
+## The rule that drew the bands
+
+This text's bands come from its PDF's text layer (`harness zones propose`), not a
+segmenter. The editor checked its output on six pages and found it sound; most pages
+need no edit.
+
+What the rule does, so you do not undo it:
+
+- **The flags say where to look**, not what is wrong. `unzoned`: a line too wide
+  to be one line ended a band and is in no band, even with a margin mark taken off
+  it; it may be two printed lines the text layer fused, and belongs in the band
+  above or below, or straddles both (a note). `parallel`: a parallel block was
+  found. `continued`: a
+  `MainZone-Continued` band follows a gap, a heading or an unzoned line, with no
+  full-width rule above it. `fallback`: the column window could not be measured.
+  `uncovered`: ink no band covers that looks like a printed line, listed by its
+  y range in `zones bands`. Look at it on the composite. A line the text layer
+  has no row for cannot be named by any edit, so it is a **note** (its y range,
+  what it is, which band it belongs with); a band whose lines sit a line off
+  their ink is a note too. Never an edit.
+- **A gap of 80 px or more ends a band**, and the next one is `MainZone-Continued`
+  when its first line is flush. On a Section I page the Chukchi runs first and its
+  Russian translation after it, under a full-width rule, each continuing from the
+  page before, so two Continued bands on one page are often both right. Relabel
+  one `MainZone-P` only where its first line is indented on the scan.
+- **A heading is `MainZone-Other`**: a short line centred in the column. A wide
+  centred title line (`L. Radloff, Ueber die Sprache…`) is not caught, since its
+  insets match an indent's.
+- **The rule reads no words.** It measures rows, gaps, indents, centring,
+  gutters and printed rules, and every page comes to you whether it flagged one
+  or not. What the text says is yours to judge against the rulings: a note's
+  opener, a footnote's `N)`, a colophon, a title.
+- **Footnotes are one `MarginTextZone-Notes`**: everything under the short
+  footnote rule, which is the apparatus even when a footnote prints a document
+  (`1-048`). A footnote block with no rule found over it comes to you as body
+  bands.
+- **In the Примѣчанія every indent starts a band**, since the opener is not
+  read. Which of those bands start a note is the ruling's, below.
+- **A margin mark joined to a row** (a line number, often misread as `зо` or
+  `5.`, or a speck like `}`) is taken off the row before it is measured.
+- **A two-line parallel block is not found** (the rule needs three lines).

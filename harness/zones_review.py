@@ -22,9 +22,13 @@ zones' x, so moving the column window (the 34 px it sat left of the ink) staled
 not stricter; it is a witness to the wrong thing.
 
 **Ops apply in a fixed order and always to the original numbering**: relabel,
-then merge, then split, then absorb. Each refers to the bands and lines `zones
+then merge, then split, then absorb, then add. Each refers to the bands and lines `zones
 bands` printed, never to a band an earlier op made, so no edit's meaning depends
 on another's.
+
+**`add` alone names pixels**, because it is for what has no band to name: text the
+machine zoned nothing over. Its `y0`/`y1` are the ones `zones bands` printed beside the
+loose lines or the uncovered ink, and the bands it yields may not overlap another's.
 """
 from __future__ import annotations
 
@@ -38,11 +42,12 @@ from .lines import alto_for_lines, line_band, page_lines
 from .paths import verdict_path
 from .refs import norm_ref
 
-OPS = ("relabel", "merge", "split", "absorb")
+OPS = ("relabel", "merge", "split", "absorb", "add")
 #: Each op's fields beyond `op` and `why`. A field outside these is refused: a
 #: mistyped key would sit in the file looking like it said something.
 FIELDS = {"relabel": ("band", "label"), "merge": ("band",),
-          "split": ("line", "label"), "absorb": ("line", "into")}
+          "split": ("line", "label"), "absorb": ("line", "into"),
+          "add": ("y0", "y1", "label")}
 KEYS = ("ref", "reviewed", "bands", "edits", "notes")
 OCR_STORE = "mz/ocr"
 
@@ -76,12 +81,14 @@ def baseline(ref: str, root: Path = Path(".")) -> dict:
     ref = norm_ref(ref)
     src = zmod.alto_for(ref, root, zmod.MZDIR)
     if not src.exists():
-        raise Missing(f"{ref}: no mz/zones/ file. `harness zones propose {ref} "
-                      "--commit` writes one")
+        raise Missing(f"{ref}: no mz/zones/ file. `harness zones predict {ref}` "
+                      "writes one off the scan, or `zones propose --commit` off a "
+                      "PDF's text layer")
     ocr = alto_for_lines(ref, root, OCR_STORE)
     if not ocr.exists():
         raise Missing(f"{ref}: no {OCR_STORE}/ file, so no line can be placed in a "
-                      "band. `harness ocr import` writes the text layer")
+                      "band. `harness ocr predict` writes one off the scan, or "
+                      "`ocr import` from a PDF's text layer")
     zones = zmod.read_zones(ref, root, store=zmod.MZDIR)
     # A line with no box cannot be in a band, and no edit could name it usefully.
     lines = [r for r in page_lines(ocr, root, ref=ref)
@@ -223,7 +230,37 @@ def apply(zones: list[dict], lines: list[dict], edits: list[dict]) -> list[dict]
         if reasons:
             z["why"] = reasons
         final.append(z)
-    return final
+    for e in edits:
+        if e["op"] == "add":
+            # The page's one column, off any band: `x` is never an edit's to say.
+            x = {k: zones[0][k] for k in ("x0", "x1")} if zones else {}
+            final.append({"label": e["label"], **x, "y0": e["y0"], "y1": e["y1"],
+                          "why": [e["why"]]})
+    return sorted(final, key=lambda z: z["y0"])
+
+
+def loose(ref: str, zones: list[dict], lines: list[dict], root: Path = Path("."),
+          cfg: dict | None = None, windows: list[dict] | None = None,
+          ink=None) -> list[dict]:
+    """Printed text no band holds: lines whose centre is in none, and ink that no band,
+    figure or line accounts for. `{line, y0, y1}`, `line` None for bare ink."""
+    from .lines import ink_mask
+    from .zones_rule import missing_lines
+    cfg = cfg or zc.load_config(root)
+    ink = ink_mask(zmod.scan_for(ref, root)) if ink is None else ink
+    windows = windows or zmod.page_windows(ref, root, cfg, ink)
+    out = [{"line": int(r["index"]), "y0": int(r["vpos"]),
+            "y1": int(r["vpos"]) + int(r["height"])}
+           for r in lines if line_band(r, zones) is None and (r.get("text") or "").strip()
+           and not r.get("in_figdesc") and not r.get("in_graphic")]
+    # A text with measured mark sizes sets blots and rules aside; elsewhere every band
+    # of ink counts, and a blot costs a human one look.
+    bare = (missing_lines(ref, zones, root, cfg, windows, ink) if "text_rule" in cfg
+            else [{"y0": int(b["vpos"]), "y1": int(b["vpos"]) + int(b["height"])}
+                  for b in zmod.uncovered_ink(ref, zones, root, cfg, windows, ink)])
+    out += [{"line": None, "y0": b["y0"], "y1": b["y1"]} for b in bare
+            if not any(o["y0"] < b["y1"] and b["y0"] < o["y1"] for o in out)]
+    return sorted(out, key=lambda o: o["y0"])
 
 
 def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
@@ -269,6 +306,8 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
         err("edits", "`edits` must be a list, empty where the bands stand")
         edits = []
     relabelled, merged, split_at, absorbed = set(), set(), set(), set()
+    absorbs = {e.get("line") for e in edits
+               if isinstance(e, dict) and e.get("op") == "absorb"}
     for k, e in enumerate(edits, 1):
         at = f"edit {k}"
         if not isinstance(e, dict) or e.get("op") not in OPS:
@@ -334,6 +373,22 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
                         if (z["y1"] < _cy(r) if into == "above" else z["y0"] > _cy(r))]
                 if not side:
                     err("conflict", f"{at}: no band {into} line {ln}")
+        elif op == "add":
+            y0, y1 = e.get("y0"), e.get("y1")
+            if not all(isinstance(y, int) and not isinstance(y, bool)
+                       for y in (y0, y1)) or not 0 <= y0 < y1:
+                err("field", f"{at}: `y0` and `y1` are page rows, top above bottom; "
+                             f"got {y0!r}, {y1!r}")
+            elif not n:
+                err("conflict", f"{at}: the page has no band to take its column from")
+            else:
+                taken = sorted(int(r["index"]) for r in base["lines"]
+                               if y0 <= _cy(r) <= y1
+                               and (member[int(r["index"])] is not None
+                                    or int(r["index"]) in absorbs))
+                if taken:
+                    err("conflict", f"{at}: lines {taken} are in a band already; an "
+                                    "added band holds only loose text")
     for b in sorted(relabelled & merged):
         err("conflict", f"band {b} is both relabelled and merged; a merge takes the "
                         "label of the band above, so the relabel would be lost")
@@ -353,12 +408,12 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
     return errors
 
 
-def _geometry(ref: str, root: Path, cfg: dict) -> tuple[int, list | None, list, int]:
-    from .lines import ink_mask
+def _geometry(ref: str, root: Path, cfg: dict,
+              ink) -> tuple[int, list | None, list, int]:
     measure = zc.window_width(zc.part_spec(cfg, ref))
     over = zc.override_windows(cfg, ref)
     windows = over if over is not None else zmod.page_windows(
-        ref, root, cfg, ink_mask(zmod.scan_for(ref, root)))
+        ref, root, cfg, ink)
     _, page_h = zmod.raster_size(ref, root)
     return measure, over, windows, page_h
 
@@ -368,12 +423,14 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
 
     `inherited` are zone errors the rule's own file already carries, which an edit
     did not introduce and the verdict is not failed for; `zones` is the applied
-    result, `None` wherever an error stopped it being computed.
+    result, `None` wherever an error stopped it being computed. `open` is text the
+    applied bands still leave out, which fails nothing here and holds the page from
+    `zones publish`.
     """
     ref = norm_ref(ref)
     cfg = cfg or zc.load_config(root)
     rec = {"ref": ref, "errors": [], "inherited": [], "verdict": None, "zones": None,
-           "base": None}
+           "base": None, "open": []}
     try:
         v = load(ref, root)
     except ValueError as e:
@@ -397,7 +454,9 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
     if rec["errors"]:
         return rec
     got = apply(base["zones"], base["lines"], v.get("edits") or [])
-    geo = _geometry(ref, root, cfg)
+    from .lines import ink_mask
+    ink = ink_mask(zmod.scan_for(ref, root))
+    geo = _geometry(ref, root, cfg, ink)
     before = {(e["rule"], e["detail"]) for e in zmod.zone_list_errors(base["zones"], cfg, *geo)}
     for e in zmod.zone_list_errors(got, cfg, *geo):
         if (e["rule"], e["detail"]) in before:
@@ -405,6 +464,9 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
         else:
             rec["errors"].append({"rule": f"applied {e['rule']}", "detail": e["detail"]})
     rec["zones"] = got
+    rec["open"] = [(f"line {o['line']}" if o["line"] is not None else "ink")
+                   + f" at {o['y0']}-{o['y1']}"
+                   for o in loose(ref, got, base["lines"], root, cfg, geo[2], ink)]
     return rec
 
 

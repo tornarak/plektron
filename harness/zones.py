@@ -1434,7 +1434,8 @@ def clear_leaf(ref: str, root: Path = Path("."), split: str = "",
     out = {"ref": ref, "path": str(alto_for(ref, root)), "zones": 0,
            "split": split, "labels": "", "dropped": 0, "cleared": ""}
     gone = []
-    for store in (ZONEDIR, MZDIR):
+    # `llm/zones/` with them: bands published before a human ruled the leaf.
+    for store in (ZONEDIR, MZDIR, "llm/zones"):
         p = alto_for(ref, root, store)
         if not p.exists():
             continue
@@ -3094,7 +3095,9 @@ def opens_receipt_path(root: Path = Path(".")) -> Path:
 
 def zones_digest(ref: str, root: Path = Path(".")) -> str:
     """What a measurement of this page's openings was taken against."""
-    return hashlib.sha256(alto_for(ref, root).read_bytes()).hexdigest()[:16]
+    from .readings import zone_source
+    return hashlib.sha256(alto_for(ref, root, zone_source(ref, root)[0])
+                          .read_bytes()).hexdigest()[:16]
 
 
 def load_opens(root: Path = Path(".")) -> dict:

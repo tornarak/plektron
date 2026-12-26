@@ -21,6 +21,7 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `masterless` | none | leaves taken at their own size; the copy's, not the digitizer's |
 | `prose_stands` | nothing stands | the editor's ruling, in words, that plain prose may reach `gt/ocr/` on a model's reading |
 | `readings_publish` | every page waits for a human | the editor's ruling that the text's pages may publish on a model's reading, at `#llm`: `{ruling, sample, max_error}`, in words, the share of plain lines a human checks, and the error rate that stops it. **Not `prose_stands`**, which lets prose into `gt/ocr/`; this never does (`docs/decisions.md`, "Unreviewed text publishes, marked") |
+| `zones_publish` | every page waits for a human | the same ruling for the page's zones: they may stand on a model's correction of the machine's bands, at `#llm`. `{ruling, sample, max_error}`, the shares being of pages (`docs/decisions.md`, "Unreviewed zones publish, marked") |
 | `image` | no picture | the editor's picture for the text, on the landing page, its index and link previews. One source, with a `caption`: `fig` (`PP-NNN/key`, the figure's crop), `leaf` (`PP-NNN`, the whole raster) or `file` (a path inside the text's tree, with the `source` it came from) |
 | `hyphen_leads` | false | the printer sets a compound broken at its own hyphen with the hyphen opening the next line (`тен` / `-ко́јӈын`), so the line join takes the `-`-opened token whole and records no cut (`detectors.joined_words`), `tier1_terms` offers the compound on the line it starts on, and a hyphen at both ends is one printed twice (`Чело-` / `-вѣкъ`). The *Materials*' print, read off `1-091`'s scan: 20 compounds, each given a language row and its readers' `native` lists rejoined when it was set (2026-12-23). The Chukchee sets a cited suffix there instead (`the word` / `-ret`) |
 | `reader` | `groundtruth-reader` | the agent `ocr queue`, `ocr claim` and `ocr reconcile` dispatch for this text, one of `layout.READERS`; each has its track in `dispatch.READING_TRACKS` |
@@ -436,7 +437,7 @@ What the rows show (600 dpi), and what the rule does with it:
   Other band, were left alone.
 The editor's rulings on what each of this book's structures is zoned as — margin
 line numbers, the *Примѣчанія* notes, parallel columns, foot matter — are
-`.claude/skills/review-zones/rulings.md`, their one home, since the review agent
+the text's `config/zoning.md`, their one home, since the review pass's prompt
 carries that file whole. What the rule does to follow them:
 
 - **Foot matter**: walking up from the last line, up to two lines that are a lone
@@ -491,7 +492,7 @@ after which its agreement with them is one witness counted twice. So `zones
 queue --all` is every page, and the rule measures — rows, gaps, indents, centring,
 gutters, printed rules — and reads no words: a Примѣчанія note's opener, a
 footnote's `N)`, a colophon or a title are judged by the reviewer against
-`rulings.md`. The agent reviewed the rule's
+`config/zoning.md`. The agent reviewed the rule's
 output, so its agreement is not a second witness. Dispatch is
 `.claude/skills/review-zones/`, the contract `.claude/agents/zones-reviewer.md`.
 

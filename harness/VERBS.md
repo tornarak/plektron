@@ -1290,6 +1290,7 @@ opinion of which pages are held out.
 **Writes** `gt/zones/` on save — no `--commit`, the save click is the human act.
 **Exit** 2 if nothing supplies a start page. This is the one argument check the parser cannot express.
 **Note** **several refs *are* an itinerary**: the session opens at the first and walks the list, which is the same work-list an `.lst` supplies, spelled for the two-page case that would otherwise want a scratch file. One ref is a page to start at, not the only page reachable. `--all` walks the book.
+**Note** `split_zone` (`h`) splits the zone at the line under the cursor, midway between it and the line above; body text below the cut becomes a paragraph start, any other type keeps its label, and the new zone is left selected. A page with no lines yet is cut at the pointer. `merge_down` (`j`) undoes it.
 ```
 --all            every scan, in order
 --itinerary LST  walk this work-list; name no ref to resume at its first unkeyed page
@@ -1349,20 +1350,21 @@ opinion of which pages are held out.
 **Reads** `mz/zones/`, `mz/ocr/`, `config/zones.json`.
 **Writes** —
 **Exit** 0: a measurement. 2 for a page with no `mz/zones/` or no `mz/ocr/` file.
-**Emits** `files`, `bands` (ref, band, label, y0, y1, lines), `unbanded` (ref, index, y0, y1, text) where any, `uncovered` (ref, y0, y1, x0, x1) where any — ink no band covers that looks like a printed line, the `uncovered` flag's bands, for a text with a `text_rule` block — and `types` (label, key, name, description).
+**Emits** `files`, `bands` (ref, band, label, y0, y1, lines), `unbanded` (ref, index, y0, y1, text) where any, `uncovered` (ref, y0, y1) where any — ink no band, figure or line accounts for, blots and printed rules set aside where the text has a `text_rule` block to measure them by — and `types` (label, key, name, description).
 **Note** **read off the file, never re-derived**, so it describes exactly the file a verdict names by digest. A hand-edited file is what it prints.
 ```
 --root --json --toon --pager
 ```
 
 ### zones verdict [REF ...]
-**Does** the gate on `review/PP-NNN/zones.json`, the review agent's edits against the rule's file. The verdict must name the file, its bands' current digest (`bands_sha256`) and its band count; each op (`relabel`, `merge`, `split`, `absorb`) must name a band or line the file has, carry only its own fields and a non-empty `why`; no two ops may conflict; and the bands it yields must pass the zone errors `check` raises (`zones.zone_list_errors`).
+**Does** the gate on `review/PP-NNN/zones.json`, the review agent's edits against the machine's file. The verdict must name the file, its bands' current digest (`bands_sha256`) and its band count; each op (`relabel`, `merge`, `split`, `absorb`, `add`) must name a band or line the file has (`add`, the rows of loose text), carry only its own fields and a non-empty `why`; no two ops may conflict; and the bands it yields must pass the zone errors `check` raises (`zones.zone_list_errors`).
 **Reads** `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/`, `scans/`, `config/zones.json`.
 **Writes** —
 **Exit** 0 when every named verdict passes; 1 when any fails or is missing.
-**Emits** `pages` (ref, edits, notes, errors, labels — the applied labels in order), `errors` (ref, rule, detail) where any, `inherited` where any, and the `verdict` row.
-**Note** **ops apply in a fixed order, each to the original numbering**: relabel, merge (into the band above, taking its label), split (at a line, the upper part keeping its label, the cut midway between the line and the one before it), absorb (a line in no band, into the band above or below). Relabel and split on one band is legal; refused are two relabels of a band, a relabel of a merged band, a merge of band 1, two splits at a line or one at a band's first line, a split of a line in no band, and an absorb of a line a band holds.
-**Note** **`inherited`** are zone errors the rule's own file already carries. An edit did not introduce them, so they fail nothing; they are the rule's to fix. **A stale verdict** — the bands' digest moved — is refused before anything else, since its band numbers name bands it never read.
+**Emits** `pages` (ref, edits, notes, errors, labels — the applied labels in order), `errors` (ref, rule, detail) where any, `inherited` where any, `open` where any, and the `verdict` row.
+**Note** **ops apply in a fixed order, each to the original numbering**: relabel, merge (into the band above, taking its label), split (at a line, the upper part keeping its label, the cut midway between the line and the one before it), absorb (a line in no band, into the band above or below), add (a new band over loose lines or uncovered ink, by the `y0`/`y1` `zones bands` printed). Relabel and split on one band is legal; refused are two relabels of a band, a relabel of a merged band, a merge of band 1, two splits at a line or one at a band's first line, a split of a line in no band, and an absorb of a line a band holds.
+**Note** **`open`** is printed text the applied bands still leave out: a line in no band, or ink nothing accounts for. It fails nothing here, since a reviewer may have no answer to a blot, and it holds the page from `zones publish`.
+**Note** **`inherited`** are zone errors the machine's own file already carries. An edit did not introduce them, so they fail nothing; they are the rule's to fix. **A stale verdict** — the bands' digest moved — is refused before anything else, since its band numbers name bands it never read.
 **Note** **the digest is of the bands, not the file** (2026-11-15): each band's label, y-range and lines, and the lines no band holds, which is all an edit's meaning depends on. The whole-file digest also covered the zones' x, so correcting the column window staled 448 verdicts with every band unchanged. **`--restamp`** migrates a verdict that names the old whole-file `sha256`, and only where that is the rule file's current digest, so the verdict was checked against exactly these bands; any other is left stale. A report by default; `--commit` writes.
 ```
 --all      every page holding a review/PP-NNN/zones.json
@@ -1372,14 +1374,14 @@ opinion of which pages are held out.
 ```
 
 ### zones queue [REF ...]
-**Does** validates a batch for the zone review pass, writes it to `review/_zones_queue.txt`, and prints **the one prompt every reviewer of the batch gets**, the `claim:begin`/`claim:end` block of `.claude/skills/review-zones/dispatch.md`. It names no page: each agent takes its own with `zones claim`.
-**Reads** `dispatch.md`, `.claude/agents/zones-reviewer.md`, `mz/zones/`, `mz/ocr/`, `gt/zones/`, `review/`, the split marks.
-**Writes** `review/_zones_queue.txt`, and clears `review/_zones_claims/`. Rewrites the agent's transcluded rulings when they are stale. Prompt to stdout, everything operational to stderr.
+**Does** validates a batch for the zone review pass, writes it to `review/_zones_queue.txt`, and prints **the one prompt every reviewer of the batch gets**, the `claim:begin`/`claim:end` block of `.claude/skills/review-zones/dispatch.md` with the text's root and its conventions laid in: the workspace's `config/zoning.md`, then the text's own. It names no page: each agent takes its own with `zones claim`.
+**Reads** `dispatch.md`, `.claude/agents/zones-reviewer.md`, `config/zoning.md`, `mz/zones/`, `mz/ocr/`, `gt/zones/`, `review/`, the split marks.
+**Writes** `review/_zones_queue.txt`, and clears `review/_zones_claims/`. Prompt to stdout, everything operational to stderr.
 **Exit** 0 with a prompt; 1 when a named page is not a candidate, or `--all` leaves nothing; 2 for refs and `--all` together, or neither.
-**Note** refuses a ruled leaf, a page keyed in `gt/zones/` (a human's, so the rule's file under it is nobody's to review), a page with no rule file or one predating the flags (naming `propose --commit --force`), and a page already holding a fresh verdict. **Under `--all` a refused page is left out and listed** in `left_out`, since the selection is the tool's; a named page refuses the batch.
-**Note** **`--all` is every page with a rule file, flagged or not**: the editor's ruling (2026-11-15) is that a reviewer looks at every page and the rule is confined to measurement, so a flag is a hint in the page's block, never a selection. A 20-page sample of unflagged pages had found edits on 4.
+**Note** refuses a ruled leaf, a page keyed in `gt/zones/` (a human's, so the rule's file under it is nobody's to review), a page with no `mz/zones/` file, a rule file predating the flags (naming `propose --commit --force`; a segmenter's file has none and needs none), and a page already holding a fresh verdict. **Under `--all` a refused page is left out and listed** in `left_out`, since the selection is the tool's; a named page refuses the batch.
+**Note** **`--all` is every page with an `mz/zones/` file, flagged or not**: the editor's ruling (2026-11-15) is that a reviewer looks at every page and the rule is confined to measurement, so a flag is a hint in the page's block, never a selection. A 20-page sample of unflagged pages had found edits on 4.
 ```
---all        every page with a rule file, less those refused, which are listed
+--all        every page with an mz/zones/ file, less those refused, which are listed
 --note TEXT  a sentence appended to every page block in this batch
 --root --json --toon --pager
 ```
@@ -1401,6 +1403,29 @@ opinion of which pages are held out.
 **Exit** 0 when every named ref has a verdict; 1 naming those that do not.
 **Note** presence only: whether a verdict is sound is `zones verdict`'s question.
 ```
+--root --json --toon --pager
+```
+
+### zones publish [REF ...]
+**Does** lays a page's bands, the review agent's verdict applied, into `llm/zones/`, for the page to be read and built on at `#llm` (`harness/zones_publish.py`). **Held** instead: a page with no verdict, a failing or stale one, a zone error, or any text outside every band; one a human keyed in `gt/zones/`; a ruled leaf.
+**Reads** `project.json`'s `zones_publish`, `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/`, `gt/fig/`, `scans/`, `config/zones.json`. **Writes** `llm/zones/` under `--commit`. Never `gt/zones/`, which the segmenter trains on.
+**Exit** 1 when the checked sample says `stop`, and nothing is written; 1 when any page is held; 2 for a text without the ruling; 0 otherwise. Under `--all` a held page is listed and the rest are written; with refs named, one held page writes nothing.
+**Note** a human's save in `zones edit` outranks the published file and leaves it standing, since the pair is what `zones triage` scores. Run `zones opens --commit` on what was published: the page's seam reads it.
+```
+--all     every page with an mz/zones/ file and no human's
+--commit  write llm/zones/; report otherwise
+--root --json --toon --pager
+```
+
+### zones triage [REF ...]
+**Does** sorts each page of a `zones_publish` text no human has keyed into `held` (may not publish, and why), `noted` (the reviewer left a doubt), `sample` (the random draw) or `plain` (published unseen), and says what the sampled pages keyed so far show about the plain ones: `pass`, `stop` or `undecided`, on a 95% interval against the ruling's `max_error`.
+**Reads** `project.json`, `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/`, `llm/zones/`, `gt/zones/`, `scans/`, `config/zones.json`. **Writes** —
+**Exit** 1 on `stop`; 2 for a text without the ruling; 0 otherwise, `undecided` included.
+**Note** `harness zones edit $(harness zones triage --all --refs)` is the human's whole share. The editor opens each on the model's bands, so an error passed over counts as right and the rate is a floor.
+**Note** a page is wrong where any line's label or paragraph differs. A paragraph cut into two `Continued` bands is the paragraph it was, and counts as right.
+```
+--all   every page with an mz/zones/ file and no human's
+--refs  the waiting refs alone, one a line, to hand to `zones edit`
 --root --json --toon --pager
 ```
 
@@ -1458,10 +1483,10 @@ SPLIT     what the leaf is. One of: train, eval, plate, blank, cover, map, appar
 
 ### zones opens [REF ...]
 **Does** measures how each page's first prose line sits — `indented`, `flush to the measure`, or `no witness` where the first flow band is `MainZone-Other` — and sets it beside what the keyed label of the same band asserts (`P` indented, `Continued` flush). Reports the tallies, and a row for every disagreement and every weld (a first line over 1.5× the page's median height, which can hide an indent).
-**Reads** `gt/zones/`, `gt/fig/`, `scans/w-figs-blotted/`, `config/zones.json`.
+**Reads** the page's zones (`gt/zones/`, or `llm/zones/` under `zones_publish`), `gt/fig/`, `scans/w-figs-blotted/`, `config/zones.json`.
 **Writes** with `--commit`, `data/opens.json` — tracked: each page's value, indent, weld flag and the digest of the `gt/zones` file it was measured against, under a producer recording the method's parameters. `--all` rewrites the page table; named refs are merged into it.
 **Exit** always 0 — measurement.
-**Note** the seam's ink witness, independent of the label by construction: one reads ink, the other is a human's keying, and neither is derived from the other. A disagreement is either a keying slip or a misreading, and this cannot say which. Lines come from `zones paragraphs`' detector; a leading ink cluster at most 4 px wide and 70 px clear of the next is dropped as a speck.
+**Note** the seam's ink witness, independent of the label by construction: one reads ink, the other is a human's keying, and neither is derived from the other. On published zones a model set the label off the same indent, so the seam's basis reads `one witness`. A disagreement is either a keying slip or a misreading, and this cannot say which. Lines come from `zones paragraphs`' detector; a leading ink cluster at most 4 px wide and 70 px clear of the next is dropped as a speck.
 **Note** **why a receipt rather than a read at generation.** `tei generate` reads no raster — a clone has no `scans/` and must build the same TEI — so the measurement is taken here and written down, and the generator transcribes it. Re-key a page and the digest no longer matches: the generator then writes no witness, and `validate` asks for this to be run again.
 ```
 --all     every keyed page

@@ -2296,10 +2296,11 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
     view marks it as such rather than presenting recovered layout.
     """
     from . import zones_config as zc
+    from .readings import zone_source
     from .zones import read_zones
     ref = norm_ref(ref)
     figs = figure_boxes(ref, root)
-    zs = read_zones(ref, root)
+    zs = read_zones(ref, root, store=zone_source(ref, root)[0])
     if not zs:
         return {"ref": ref, "column": None, "source": "none", "figures": figs}
     # Read off the raw config rather than through `load_config`, which validates

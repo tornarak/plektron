@@ -211,9 +211,9 @@ def register(cli):
                help="validate a batch for the zone review pass, write it to "
                "review/_zones_queue.txt, and print the one prompt every reviewer "
                "gets. Refuses a ruled leaf, a page keyed in gt/zones/, a page with "
-               "no rule file or one predating the flags, and a page already holding "
+               "no mz/zones/ file, a rule file predating the flags, and a page already holding "
                "a fresh verdict, naming the remedy. Exit 1 on a refusal")
-    refs_arg(p, all_="every page with a rule file, less those refused, which "
+    refs_arg(p, all_="every page with an mz/zones/ file, less those refused, which "
                      "are listed")
     opt(p, "--note", type=str, default=None,
         help="a sentence appended to every page block in this batch")
@@ -228,6 +228,25 @@ def register(cli):
                "but with no verdict, or unclaimed. Exit 1 naming those that "
                "produced nothing")
     refs_arg(p)
+
+    p = action(g, "publish", run_publish, section="The review pass",
+               help="lay a page's reviewed bands into llm/zones/, for the page to be "
+               "read and built on at #llm — only under the text's `zones_publish` "
+               "ruling, never into gt/zones/, never with text outside every band, and "
+               "never once the checked sample says stop. Report by default. Exit 1 "
+               "when a page is held or the sample says stop")
+    refs_arg(p, all_="every page with an mz/zones/ file and no human's; a held page is "
+                     "listed and the rest are written")
+    opt(p, "--commit", is_flag=True, help="write llm/zones/; report otherwise")
+
+    p = action(g, "triage", run_triage, section="The review pass",
+               help="the pages a human still owes a `zones_publish` text — held, noted "
+               "by the reviewer, and the random sample of the rest — and what the "
+               "sampled pages keyed so far say about the ones nobody opens. Exit 1 on "
+               "`stop`")
+    refs_arg(p, all_="every page with an mz/zones/ file and no human's")
+    opt(p, "--refs", is_flag=True,
+        help="the waiting refs alone, one a line, to hand to `zones edit`")
 
     p = action(g, "delete", run_delete, section="The store", help="un-key a page — remove its file from gt/zones/ and "
             "every mark that referred to it (split, rule and ink exemptions). The "
@@ -487,10 +506,7 @@ def run_discard(a) -> int:
 
 
 def run_bands(a) -> int:
-    from .. import zones as zmod
     from .. import zones_review as zr
-    from .. import zones_rule
-    from ..lines import ink_mask
     from ..zones_config import load_config
 
     cfg = load_config(a.root)
@@ -500,13 +516,11 @@ def run_bands(a) -> int:
             b = zr.baseline(ref, a.root)
         except zr.Missing as e:
             raise click.UsageError(str(e)) from None
-        # Ink no band covers that looks like a line: what the review pass must
-        # be shown, since no line index can point at a line the layer lacks.
-        if "text_rule" in cfg:
-            ink = ink_mask(zmod.scan_for(b["ref"], a.root))
-            uncovered += [{"ref": b["ref"], **m} for m in zones_rule.missing_lines(
-                b["ref"], b["zones"], a.root, cfg,
-                zmod.page_windows(b["ref"], a.root, cfg, ink), ink)]
+        # Ink no band covers: what the review pass must be shown, since no line index
+        # can point at a line the machine never found.
+        uncovered += [{"ref": b["ref"], "y0": o["y0"], "y1": o["y1"]}
+                      for o in zr.loose(b["ref"], b["zones"], b["lines"], a.root, cfg)
+                      if o["line"] is None]
         heads.append({"ref": b["ref"], "file": b["file"],
                       "bands_sha256": b["bands_sha256"],
                       "bands": len(b["bands"]), "producer": b["producer"],
@@ -545,7 +559,7 @@ def run_verdict(a) -> int:
         return verdict(a, 0, f"{n} of {len(refs)} verdicts "
                              f"{'restamped' if a.commit else 'would be restamped'}")
     cfg = load_config(a.root)
-    pages, errors, inherited = [], [], []
+    pages, errors, inherited, left = [], [], [], []
     with progress("judging") as tick:
         recs = [zr.issues(ref, a.root, cfg) for ref in ptrack(refs, tick)]
     for rec in recs:
@@ -557,11 +571,14 @@ def run_verdict(a) -> int:
                       "labels": " ".join(z["label"] for z in got) if got else ""})
         errors += [{"ref": rec["ref"], **e} for e in rec["errors"]]
         inherited += [{"ref": rec["ref"], **e} for e in rec["inherited"]]
+        left += [{"ref": rec["ref"], "outside every band": o} for o in rec["open"]]
     out(a, pages, name="pages")
     if errors:
         out(a, errors, name="errors", heading=True)
     if inherited:
         out(a, inherited, name="inherited", heading=True)
+    if left:
+        out(a, left, name="open", heading=True)
     bad = sorted({e["ref"] for e in errors})
     if bad:
         return verdict(a, 1, f"{len(bad)} of {len(refs)} verdicts fail: "
@@ -570,7 +587,7 @@ def run_verdict(a) -> int:
 
 
 def _candidates(a) -> list[str]:
-    """`queue --all`: every page with a rule file. The flags no longer select:
+    """`queue --all`: every page with an `mz/zones/` file. The flags no longer select:
     the editor's ruling (2026-11-15) is that a reviewer looks at every page, so
     a flag is a hint in the page's block and an unflagged page is not exempt."""
     zmod, _ = _mod()
@@ -628,6 +645,69 @@ def run_claim(a) -> int:
     else:
         click.echo(rec["page_block"])
     return 0
+
+
+def run_publish(a) -> int:
+    from ..zones_config import load_config
+    from ..zones_publish import candidates, estimate, publish
+    from ._common import verdict
+
+    try:
+        est = estimate(a.root)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from None
+    out(a, est, "sample")
+    if est["state"] == "stop":
+        return verdict(a, 1, "the checked sample is worse than `max_error` allows: "
+                             "nothing is published until the zones are better")
+    refs, cfg = page_refs(a) or candidates(a.root), load_config(a.root)
+    rows, held, ready = [], [], []
+    with progress("checking") as tick:
+        for r in ptrack(refs, tick):
+            try:
+                rows.append(publish(r, a.root, cfg))
+                ready.append(r)
+            except (ValueError, OSError) as e:
+                held.append({"ref": r, "why": str(e)})
+    if a.commit and (not held or a.all):
+        with progress("publishing") as tick:
+            for r in ptrack(ready, tick):
+                publish(r, a.root, cfg, commit=True)
+    if rows:
+        out(a, rows, "pages")
+    if held:
+        out(a, held, "held", heading=True)
+        return verdict(a, 1, f"{len(held)} of {len(refs)} page(s) held")
+    return verdict(a, 0, f"{len(rows)} page(s) "
+                         + ("published" if a.commit else "ready; --commit writes them"))
+
+
+def run_triage(a) -> int:
+    from collections import Counter
+
+    from ..zones_publish import CLASSES, candidates, estimate, triage
+    from ._common import verdict
+
+    try:
+        est = estimate(a.root)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from None
+    with progress("judging") as tick:
+        rows = triage(page_refs(a) or candidates(a.root), a.root, tick)
+    waiting = [r for r in rows if r["class"] != "plain"]
+    if a.refs:
+        for r in waiting:
+            print(r["ref"])
+        return 1 if est["state"] == "stop" else 0
+    n = Counter(r["class"] for r in rows)
+    out(a, {"pages": len(rows), **{c: n[c] for c in CLASSES}, "waiting": len(waiting)})
+    out(a, est, "sample")
+    if waiting:
+        out(a, waiting, "waiting", heading=True)
+    if est["state"] == "stop":
+        return verdict(a, 1, "the sample's error rate is over `max_error`")
+    return verdict(a, 0, "the sample is within `max_error`" if est["state"] == "pass"
+                   else "too few sampled pages are keyed to say")
 
 
 def run_reconcile(a) -> int:
@@ -780,11 +860,12 @@ def run_paragraphs(a) -> int:
 def run_opens(a) -> int:
     zmod, load_config = _mod()
     from ..parallel import pmap
-    refs = page_refs(a) or [r for r in zmod.settled_refs(a.root)
-                            if zmod.has_zones(r, a.root)]
+    from ..readings import zone_refs, zone_source
+    refs = page_refs(a) or zone_refs(a.root)
     cfg = load_config(a.root)
     with progress("measuring openings") as tick:
-        rows = [r for r in pmap(lambda r: zmod.page_opens(r, a.root, cfg), refs,
+        rows = [r for r in pmap(lambda r: zmod.page_opens(
+                                    r, a.root, cfg, store=zone_source(r, a.root)[0]), refs,
                                 a.jobs, tick) if r is not None]
     for r in rows:
         r["agree"] = (None if r["opens"] == "no witness" or r["label_says"] is None
