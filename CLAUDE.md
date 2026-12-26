@@ -224,14 +224,15 @@ every byte of this file on every page.
 | `.claude/skills/rebuild-groundtruth/` | dispatching and adjudicating a batch of readers |
 | `.claude/skills/read-captions/` | the figure-caption re-read, whole — contact sheets, and the blindness the comparison needs |
 | `.claude/skills/train-zones/` | the zone segmenter's train→score→install loop, its measured state, and the judgement in it |
-| `.claude/skills/train-figures/` | the same for the figure segmenter — trains on raw scans, and why its negatives had to be witnessed |
+| `.claude/skills/train-figures/` | the same for the figure segmenter, dormant — trains on raw scans; its negatives |
 | `.claude/skills/train-ocr/` | the recognizer fine-tune off `gt/ocr/` — why the split unit is the page, and what the stock model is narrowly bad at |
 | `.claude/rules/zones.md` | code-facing zones/raster internals; loads itself when those modules are open |
 | `harness/VERBS.md` | the CLI surface: every action, its reads, writes, exit contract and flags. Gated by `test_cli_surface.py` |
 | `harness/README.md` | the package: module responsibilities, stores, caller invariants |
 | `concordance.md` | the evidence set behind the spec — aligned pairs, flag register, per-glyph attestation |
 | `docs/segmentation.md` | the second segmentation attempt: the design and why each piece is shaped as it is |
-| `docs/pipeline.md` | the pipeline stage by stage, and the design reasoning behind the built stages |
+| `.claude/skills/take-on-a-volume/` | a volume, scans to pages: order, what to look at, when to stop |
+| `docs/pipeline.md` | the pipeline stage by stage, with the reasoning |
 | `docs/apparatus.md` | the figure track and its editor, the List of Illustrations, Authorities Quoted and informant stores |
 | `docs/edition.md` | the entity, lexicon and annotation stores, the rule that links a form, `#mz`, and the reading view |
 | `.claude/skills/curate-entities/` | writing an entry: whether it is earned, its class, its alias modes, its gloss |
@@ -267,12 +268,11 @@ do not settle, and `tei seam` rules one in `rulings/seams.md`.
 
 # Current pipeline
 
-`leaf queue` first; `zones predict` → editor → `gt/zones/`; `ocr predict` → `/rebuild-groundtruth` →
+A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `ocr predict` → `/rebuild-groundtruth` →
 `gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
 never stored in the ALTO) → **`tei generate` → `tei/`** (by rule: the keyed
 zone labels are the paragraph boundaries, every ruling store joined, gated by `tei
-validate`) → `harness edition serve`, the reading view. Stage by stage, with the
-reasoning: `docs/pipeline.md`; what each judgement moved to, its §4.
+validate`) → `harness edition serve`, the reading view.
 
 # Rulings
 
