@@ -1,0 +1,113 @@
+"""The one text: words joined, corrected and accounted for (`docs/text.md`)."""
+from __future__ import annotations
+
+import copy
+
+import pytest
+
+from harness.tests.test_generate import lines_at, stores
+from harness.text import Book, raw_lines, unaccounted
+
+REF = "1-048"
+
+
+def _page(root, texts, label="MainZone-P"):
+    stores(root, REF, [(label, lines_at(texts))])
+    return Book(root)
+
+
+def _words(page, block=0):
+    return [w["text"] for w in page["blocks"][block]["words"]]
+
+
+def _rule(root, name, header, row):
+    d = root / "rulings"
+    d.mkdir(exist_ok=True)
+    n = header.count("|") - 1
+    (d / name).write_text(f"{header}\n{'|---' * n}|\n{row}\n", encoding="utf-8")
+
+
+def test_a_word_cut_by_the_line_is_one_word_that_knows_both_its_places(tmp_path):
+    """The book spells `reindeer` whole elsewhere, which is what closes the hyphen."""
+    stores(tmp_path, "1-047", [("MainZone-P", lines_at(["the reindeer ran home."]))])
+    page = _page(tmp_path, ["they drove the rein-", "deer away."]).page(REF)
+    assert _words(page) == ["they", "drove", "the", "reindeer", "away."]
+    w = page["blocks"][0]["words"][3]
+    assert w["join"] == "joined" and [p[2] for p in w["at"]] == ["rein-", "deer"]
+    assert unaccounted(page, raw_lines(REF, tmp_path)) == []
+
+
+def test_a_hyphen_nobody_can_settle_stays(tmp_path):
+    page = _page(tmp_path, ["they drove the zorb-", "quax away."]).page(REF)
+    assert "zorb-quax" in _words(page)
+
+
+def test_a_word_cut_by_the_page_turn_is_on_the_page_it_starts_on(tmp_path):
+    stores(tmp_path, "1-047", [("MainZone-P", lines_at(["a reindeer. They drove rein-"]))])
+    stores(tmp_path, "1-046", [("MainZone-P", lines_at(["one reindeer."]))])
+    stores(tmp_path, REF, [("MainZone-Continued", lines_at(["deer away."]))])
+    _rule(tmp_path, "seams.md", "| ref | ruling | by | note |",
+          f"| {REF} | continues | ed | mid-word |")
+    book = Book(tmp_path)
+    first, second = book.page("1-047"), book.page(REF)
+    assert _words(first)[-1] == "reindeer" and first["blocks"][0]["runs_on"]
+    assert _words(second) == ["away."] and second["turns"][0]["from"] == "1-047"
+    assert unaccounted(first, raw_lines("1-047", tmp_path), raw_lines(REF, tmp_path)) == []
+    assert unaccounted(second, raw_lines(REF, tmp_path)) == []
+
+
+ERRATA = "| ref | line | printed | corrected | status | by | note |"
+
+
+@pytest.mark.parametrize("printed, corrected, reads", [
+    ("teh", "the", ["saw", "the", "old", "man."]),
+    ("teh old", "theold", ["saw", "theold", "man."]),
+    ("old", "o ld", ["saw", "teh", "o", "ld", "man."]),
+])
+def test_the_text_reads_the_correction_and_keeps_the_print(
+        tmp_path, printed, corrected, reads):
+    book = _page(tmp_path, ["saw teh old man."])
+    line = book.lines(REF)[0]["line_id"]
+    _rule(tmp_path, "errata.md", ERRATA,
+          f"| {REF} | {line} | {printed} | {corrected} | ratified | ed | |")
+    page = Book(tmp_path).page(REF)
+    assert _words(page) == reads
+    assert [w["sic"] for w in page["blocks"][0]["words"] if "sic" in w] == [printed]
+    assert unaccounted(page, raw_lines(REF, tmp_path)) == []
+
+
+def test_a_native_form_is_never_emended(tmp_path):
+    book = _page(tmp_path, ["saw qeˊlᴇ there."])
+    line = book.lines(REF)[0]["line_id"]
+    _rule(tmp_path, "errata.md", ERRATA,
+          f"| {REF} | {line} | qeˊlᴇ | qeˊle | ratified | ed | |")
+    page = Book(tmp_path).page(REF)
+    assert "qeˊlᴇ" in _words(page) and len(page["refused"]) == 1
+
+
+def test_the_check_sees_a_lost_a_doubled_and_a_changed_word(tmp_path):
+    """Known-bad pages: a check that passes these would pass anything."""
+    good = _page(tmp_path, ["saw the old man."]).page(REF)
+    lines = raw_lines(REF, tmp_path)
+    assert unaccounted(good, lines) == []
+    for spoil in (lambda ws: ws.pop(1), lambda ws: ws.insert(1, ws[1]),
+                  lambda ws: ws.reverse(), lambda ws: ws[1].update(text="teh")):
+        bad = copy.deepcopy(good)
+        spoil(bad["blocks"][0]["words"])
+        assert unaccounted(bad, lines)
+
+
+def test_the_commands_show_the_text_and_fail_on_a_correction_not_applied(
+        tmp_path, capsys):
+    from harness.cli import main
+    line = _page(tmp_path, ["saw teh old man."]).lines(REF)[0]["line_id"]
+    root = ["--root", str(tmp_path)]
+    assert main(["text", "check", REF, *root]) == 0
+    _rule(tmp_path, "errata.md", ERRATA,
+          f"| {REF} | {line} | teh | the | ratified | ed | |")
+    for words in ([], ["--words"]):
+        assert main(["text", "show", REF, *words, *root]) == 0
+        assert "the" in capsys.readouterr().out
+    _rule(tmp_path, "errata.md", ERRATA,
+          f"| {REF} | {line} | gone | the | ratified | ed | |")
+    assert main(["text", "check", REF, *root]) == 1

@@ -1,0 +1,516 @@
+"""The one text of a book: every word once, built from the checked lines.
+
+`docs/text.md` is the design. The keyed lines (`gt/ocr/`, `gt/fig/`) say what is
+printed where; this says what the text reads, and nothing after it joins, corrects or
+rereads a line. The steps, in order: load the lines, set aside what is not the text,
+group the lines into blocks, cut the blocks into words, join the broken words, apply the
+corrections.
+
+A page is `{page, rank, blocks, furniture, turns, refused}`. A block is `{kind, label,
+runs_on, words}`; `runs_on` says it goes on in the next page's. A word is:
+
+    text    what it reads, punctuation and all: joined, and corrected
+    at      where it is printed: `[line id, offset, the characters there]`, one per piece
+    join    why a broken word reads as it does (`detectors.resolve_break_hyphens`' verdict)
+    sic     what the print has, where an erratum corrected it
+    moved   true on the words of two lines the print sets the wrong way round
+
+**A word a page turn cuts belongs to the page it starts on**, its later piece carrying
+that page's ref as a fourth member; the page it ends on says so in `turns`.
+
+**`unaccounted` does not trust any of this.** It puts the pieces back and compares them
+with the line, so a builder that loses, doubles or moves a character fails there.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections import Counter
+from functools import cached_property, lru_cache
+from pathlib import Path
+
+from . import keying, rulings
+from .detectors import (
+    _BREAK_HYPHEN,
+    _ENDS_LETTER,
+    _LEADS_HYPHEN,
+    EDGE_PUNCT,
+    _fold,
+    _lexicon,
+    bears_inventory,
+    resolve_break_hyphens,
+    tier2,
+)
+from .generate import (
+    NOTE_MARKERS,
+    NOTES_ZONE,
+    OTHER_ZONE,
+    PROSE,
+    RUNS_ON,
+    _assign,
+    _bands,
+    _split_notes,
+    margin_numbers,
+    seam_verdict,
+)
+from .layout import hyphen_leads, stem_for
+from .lines import page_lines
+from .readings import text_refs, text_source, zone_source
+from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
+
+FLOW = ("prose", "quote", "other")
+
+
+def _word(line: str, at: int, chars: str) -> dict:
+    return {"text": chars, "at": [[line, at, chars]]}
+
+
+def _tokens(line: str, text: str, at: int = 0) -> list[dict]:
+    return [_word(line, at + m.start(), m.group()) for m in re.finditer(r"\S+", text)]
+
+
+class Book:
+    """A text's stores, read once, and its pages as they are asked for."""
+
+    def __init__(self, root: Path):
+        self.root = Path(root)
+        self.lead = hyphen_leads(self.root)
+        self.joins = rulings.hyphen_joins(self.root)
+        self.ruled = rulings.hyphens(self.root)
+        self.seams = rulings.seams(self.root)
+        self.languages = rulings.languages(self.root)
+        self.runovers = rulings.note_runovers(self.root)
+        self.rules = keying.rules(self.root)
+        self.errata: dict[str, list] = {}
+        for key, e in rulings.errata(self.root).items():
+            self.errata.setdefault(key[0], []).append((key, e))
+        self.swaps: dict[str, list] = {}
+        for key, t in rulings.transpositions(self.root).items():
+            self.swaps.setdefault(key[0], []).append((key, t))
+        self.lines = lru_cache(maxsize=None)(self._lines)
+        self.cut = lru_cache(maxsize=None)(self._cut)
+        self.turn = lru_cache(maxsize=None)(self._turn)
+        self.gap = lru_cache(maxsize=None)(
+            lambda ref: seam_verdict(ref, self.root, self.seams)[0])
+
+    @cached_property
+    def refs(self) -> list[str]:
+        """The pages that have a text: lines and zones both, and no leaf ruled out."""
+        from .zones import is_exempt
+        return [r for r in text_refs(self.root)
+                if not is_exempt(r, self.root, self._splits) and self._zoned(r)]
+
+    @cached_property
+    def _splits(self) -> dict[str, str]:
+        from .zones import load_splits
+        return load_splits(self.root)
+
+    def _zoned(self, ref: str) -> bool:
+        return (self.root / zone_source(ref, self.root)[0]
+                / f"{stem_for(ref, self.root)}.xml").exists()
+
+    def next(self, ref: str) -> str | None:
+        """The page the text goes on to, past any leaf that is not text. `None` at a
+        part's end, and before a page nobody has read."""
+        from .refs import parse_ref
+        from .zones import is_exempt
+        part, i = parse_ref(ref)
+        while True:
+            i += 1
+            nxt = f"{part}-{i:03d}"
+            if not is_exempt(nxt, self.root, self._splits):
+                return nxt if nxt in self._having else None
+
+    @cached_property
+    def _having(self) -> frozenset[str]:
+        return frozenset(self.refs)
+
+    # ------------------------------------------------------- 1-4: lines to words
+
+    def _lines(self, ref: str) -> list[dict]:
+        return page_lines(text_source(ref, self.root)[0], self.root, ref=ref)
+
+    def _cut(self, ref: str) -> dict:
+        """The page's blocks with its broken words found and nothing decided: a word's
+        `cuts` are the offsets of the hyphens a line end put in it."""
+        recs = self.lines(ref)
+        margins = margin_numbers(recs, self.root, ref)
+        bands = _bands(ref, self.root)
+        blocks: list[dict] = []
+        furniture: list[dict] = []
+        notes: list[tuple[dict, str, int]] = []
+        prose: dict | None = None        # the paragraph a `Continued` band goes on with
+
+        def aside(rec: dict, kind: str, chars: str, at: int) -> None:
+            furniture.append({"kind": kind, "at": [rec["line_id"], at, chars]})
+
+        def rows(bucket: list[dict]) -> list[tuple[dict, str, int]]:
+            """The bucket's lines as `(record, text, where that text starts)`."""
+            out = []
+            for r in bucket:
+                text = r.get("text") or ""
+                if r.get("in_figdesc"):
+                    # A human's reading of the caption stands in `gt/fig/`.
+                    aside(r, "caption", text, 0)
+                    continue
+                at = 0
+                if r["index"] in margins:
+                    n, left = margins[r["index"]]
+                    # A lone number's line gives up all it has; a text line that took
+                    # its number from one beside it gives up nothing.
+                    if left != text:
+                        at = text.rindex(left) if left else 0
+                        where = text.index(n) if at or not left else text.rindex(n)
+                        aside(r, "margin number", n, where)
+                        text = left
+                if text.strip():
+                    out.append((r, text, at))
+            return out
+
+        def words(rs) -> list[list[dict]]:
+            return [_tokens(r["line_id"], t, at) for r, t, at in rs]
+
+        buckets = _assign(recs, bands)
+        for band, bucket in zip([*bands, None], buckets, strict=True):
+            label = band["label"] if band else ""
+            if label in APPARATUS_ZONES:
+                for r in bucket:
+                    if (r.get("text") or "").strip():
+                        aside(r, label, r["text"], 0)
+                continue
+            if label in DISCARD_ZONES:
+                blocks.append({"kind": "untranscribed", "label": label, "runs_on": False,
+                               "lines": len(bucket), "words": []})
+                prose = None
+                continue
+            rs = rows(bucket)
+            if not rs:
+                continue
+            if label == NOTES_ZONE:
+                notes += rs
+                continue
+            if label == "MainZone-Continued" and prose is not None:
+                prose["rows"] += words(rs)
+                continue
+            kind = {"p": "prose", "quote": "quote"}.get(
+                PROSE.get(label, ""), "other" if label == OTHER_ZONE else "outside")
+            blocks.append({"kind": kind, "label": label, "runs_on": False,
+                           "rows": words(rs)})
+            prose = blocks[-1] if kind == "prose" else None
+        blocks += self._notes(ref, notes)
+        for b in blocks:
+            if "rows" in b:
+                b["words"] = self._joined(b.pop("rows"))
+        blocks += self._captions(ref)
+        return {"blocks": blocks, "furniture": furniture}
+
+    def _notes(self, ref: str, rs: list[tuple[dict, str, int]]) -> list[dict]:
+        """The page's notes, one block each, cut where the printer's numbers cut them.
+        `continues` marks foot-text ruled to run over from the page before."""
+        if not rs:
+            return []
+        from .generate import generate_rules
+        paren = bool(generate_rules(self.root).get("note_paren"))
+        out, pos = [], {}
+        for marker, part in _split_notes([(k, t) for k, (_, t, _) in enumerate(rs)], paren):
+            rows = []
+            for k, piece in part:
+                r, text, at = rs[k]
+                i = text.index(piece, pos.get(k, 0))
+                pos[k] = i + len(piece)
+                rows.append(_tokens(r["line_id"], piece, at + i))
+            out.append({"kind": "note", "label": NOTES_ZONE, "runs_on": False,
+                        "n": str(NOTE_MARKERS.index(marker)) if marker else "",
+                        "rows": rows})
+            if not marker and (ref, rs[part[0][0]][0]["line_id"]) in self.runovers:
+                out[-1]["continues"] = True
+        return out
+
+    def _captions(self, ref: str) -> list[dict]:
+        """The captions `gt/fig/` holds, a block each. Its lines are its own."""
+        from .figures import readings_for
+        out = []
+        for suffix, rec in sorted(readings_for(ref, self.root).items()):
+            rows = [_tokens(f"fig:{suffix}:{k}", t) for k, t in enumerate(rec["lines"])]
+            out.append({"kind": "caption", "label": "GraphicZone-FigDesc", "runs_on": False,
+                        "zone": suffix, "rank": rec.get("resp", "#gt"),
+                        "words": self._joined(rows)})
+        return out
+
+    # ------------------------------------------------------------ 5: broken words
+
+    def _join(self, a: dict, b: dict) -> bool:
+        """Is `b`, the first word of the next line, the rest of `a`? If so `a` takes it."""
+        stem, rest = a["text"], b["text"]
+        if _BREAK_HYPHEN.search(stem):
+            # Under `lead` a hyphen printed at both ends is one hyphen.
+            twice = self.lead and _LEADS_HYPHEN.match(rest) is not None
+            a.setdefault("cuts", []).append(len(stem) - 1)
+            rest = rest[1:] if twice else rest
+        elif not _ENDS_LETTER.search(stem):
+            return False
+        elif self.lead and _LEADS_HYPHEN.match(rest):
+            a["join"] = "leads"
+        else:
+            glue = next((g for g in ("", "-") if _fold(stem + g + rest) in self.joins), None)
+            if glue is None:
+                return False
+            a["join"], stem = "ruled-join", stem + glue
+        a["text"] = stem + rest
+        a["at"] += b["at"]
+        return True
+
+    def _joined(self, rows: list[list[dict]]) -> list[dict]:
+        """One block's words, those a line end broke made one."""
+        out: list[dict] = []
+        for row in rows:
+            row = [dict(w, at=list(w["at"])) for w in row]
+            if out and row and self._join(out[-1], row[0]):
+                row = row[1:]
+            out += row
+        return out
+
+    def _turn(self, ref: str) -> tuple[dict, dict] | None:
+        """The word broken between `ref` and the next page, as `(its first part, its
+        rest)`, where the text runs on and a word is broken."""
+        nxt = self.next(ref)
+        if nxt is None or self.gap(nxt) not in RUNS_ON:
+            return None
+        ends = [b for b in self.cut(ref)["blocks"] if b["kind"] in FLOW and b["words"]]
+        opens = [b for b in self.cut(nxt)["blocks"] if b["kind"] in FLOW and b["words"]]
+        if not ends or not opens:
+            return None
+        a, b = ends[-1]["words"][-1], opens[0]["words"][0]
+        trial = dict(a, at=list(a["at"]), cuts=list(a.get("cuts", ())))
+        return (a, b) if self._join(trial, b) else None
+
+    @cached_property
+    def census(self) -> dict[str, tuple[int, frozenset[str]]]:
+        """`{form: (how often, up to two pages)}` over the words no line end or page turn
+        cut: how the book spells a word where nothing forced its hand. **Checked pages
+        only**, and a caption is no part of it."""
+        out: dict[str, tuple[int, frozenset[str]]] = {}
+        halves = {id(w) for r in self.refs if (t := self.turn(r)) for w in t}
+        for ref in self.refs:
+            if text_source(ref, self.root)[1] != "#gt":
+                continue
+            for b in self.cut(ref)["blocks"]:
+                if b["kind"] == "caption":
+                    continue
+                for w in b["words"]:
+                    if w.get("cuts") or id(w) in halves or not (form := _fold(w["text"])):
+                        continue
+                    n, refs = out.get(form, (0, frozenset()))
+                    out[form] = (n + 1, refs if len(refs) > 1 else refs | {ref})
+        return out
+
+    @cached_property
+    def words(self) -> set[str]:
+        return _lexicon(self.root)
+
+    def _decide(self, w: dict, ref: str) -> None:
+        cuts = w.pop("cuts", None)
+        if cuts:
+            w["text"], (v,) = resolve_break_hyphens(
+                w["text"], cuts, ref, self.census, self.words, rules=self.rules,
+                ruled=self.ruled)
+            w["join"] = v["verdict"]
+
+    # ------------------------------------------------------------- 6: corrections
+
+    def _native(self, token: str) -> bool:
+        """Does the notation's own glyph test take this word for a native form, with no
+        ruling in `forms.md` that it is not one?"""
+        form = token.strip(EDGE_PUNCT)
+        ruled = self.languages.get(form)
+        return (not tier2(form, self.rules) and bears_inventory(form, self.rules)
+                and not (ruled and ruled[0] == rulings.NOT_FOREIGN))
+
+    def _correct(self, ref: str, blocks: list[dict]) -> dict[tuple, str]:
+        """The page's errata, on the words they correct; `{row's key: why not}`. The
+        print goes to `sic`. A native form is never emended."""
+        refused = {}
+        for key, e in self.errata.get(ref, ()):
+            _, line, printed = key
+            hits = []
+            for b in blocks:
+                if b["kind"] == "caption":
+                    continue
+                ws = [w for w in b["words"] if w["at"] and w["at"][0][0] == line]
+                text, spans = "", []
+                for w in ws:
+                    text += " " if text else ""
+                    spans.append((len(text), len(text) + len(w["text"]), w))
+                    text += w["text"]
+                hits += [(b, text, spans, m.start())
+                         for m in re.finditer(re.escape(printed), text)]
+            if len(hits) != 1:
+                refused[key] = f"{printed!r} stands {len(hits)} times on the line"
+                continue
+            b, text, spans, at = hits[0]
+            over = [(s, t, w) for s, t, w in spans if s < at + len(printed) and t > at]
+            if any(self._native(w["text"]) for _, _, w in over):
+                refused[key] = f"{printed!r} touches a native form, which is never emended"
+                continue
+            lo, hi = over[0][0], over[-1][1]
+            new = (text[lo:at] + e.corrected + text[at + len(printed):hi]).split()
+            old = [w for _, _, w in over]
+            by = {"by": e.rank}
+            if len(new) == len(old):
+                for w, t in zip(old, new, strict=True):
+                    if w["text"] != t:
+                        w |= {"sic": w["text"], "text": t} | by
+                continue
+            # The correction joins or parts words: the first takes every printed piece.
+            i = next(i for i, w in enumerate(b["words"]) if w is old[0])
+            b["words"][i:i + len(old)] = [
+                {"text": new[0], "at": [p for w in old for p in w["at"]],
+                 "sic": text[lo:hi]} | by,
+                *({"text": t, "at": []} | by for t in new[1:])]
+        for key, _ in self.swaps.get(ref, ()):
+            _, first, second = key
+            for b in blocks:
+                on = [w["at"][0][0] if w["at"] else "" for w in b["words"]]
+                if first in on and second in on:
+                    i, j = on.index(first), on.index(second)
+                    k = j + on[j:].count(second)
+                    if i < j and on[i:k] == [first] * (j - i) + [second] * (k - j):
+                        ws = b["words"]
+                        ws[i:k] = [w | {"moved": True} for w in ws[j:k] + ws[i:j]]
+                        break
+            else:
+                refused[key] = "the two lines are not whole and consecutive in one block"
+        return refused
+
+    # ------------------------------------------------------------------- the page
+
+    def page(self, ref: str) -> dict:
+        """The page's text."""
+        ref = norm_ref(ref)
+        cut = self.cut(ref)
+        gone, turns = None, []
+        prev = self._before.get(ref)
+        if prev and (t := self.turn(prev)):
+            gone = t[1]
+            turns = [{"from": prev, "at": p} for p in gone["at"]]
+        mine = self.turn(ref)
+        nxt = self.next(ref)
+        blocks = []
+        for b in cut["blocks"]:
+            ws = []
+            for w in b["words"]:
+                if w is gone:
+                    continue
+                new = dict(w, at=[list(p) for p in w["at"]])
+                if "cuts" in w:
+                    new["cuts"] = list(w["cuts"])
+                if mine and w is mine[0]:
+                    self._join(new, mine[1])
+                    k = len(w["at"])
+                    new["at"][k:] = [[*p, nxt] for p in new["at"][k:]]
+                self._decide(new, ref)
+                ws.append(new)
+            blocks.append(b | {"words": ws})
+        if nxt and self.gap(nxt) in RUNS_ON:
+            flow = [b for b in blocks if b["kind"] in FLOW]
+            if flow:
+                flow[-1]["runs_on"] = True
+        if nxt and any(b.get("continues") for b in self.cut(nxt)["blocks"]):
+            notes = [b for b in blocks if b["kind"] == "note"]
+            if notes:
+                notes[-1]["runs_on"] = True
+        refused = self._correct(ref, blocks)
+        return {"page": ref, "rank": text_source(ref, self.root)[1], "blocks": blocks,
+                "furniture": cut["furniture"], "turns": turns,
+                "refused": [{"line": k[1], "what": k[2], "why": v}
+                            for k, v in refused.items()]}
+
+    @cached_property
+    def _before(self) -> dict[str, str]:
+        return {n: r for r in self.refs if (n := self.next(r))}
+
+
+def unaccounted(page: dict, lines: dict[str, str], later: dict[str, str] | None = None
+                ) -> list[str]:
+    """What the page's pieces do not account for of the lines they were cut from.
+
+    `lines` is `{line id: its characters}` read straight from the stores, never from the
+    builder; `later` is the same for the next page, for a word that ends there. Every
+    character but a space must be claimed by one piece and one only, and a word's
+    letters must be its pieces' letters."""
+    said, out = {k: [0] * len(t) for k, t in lines.items()}, []
+
+    def claim(p: list) -> None:
+        line, at, chars, *there = p
+        text = ((later or {}) if there else lines).get(line)
+        if text is None:
+            out.append(f"{line}: no such line")
+        elif text[at:at + len(chars)] != chars:
+            out.append(f"{line}: {chars!r} is not printed at {at}")
+        elif not there:
+            for i in range(at, at + len(chars)):
+                said[line][i] += 1
+
+    def letters(s: str) -> str:
+        return re.sub(r"[-\s]", "", unicodedata.normalize("NFD", s))
+
+    order = {line: i for i, line in enumerate(lines)}
+    for b in page["blocks"]:
+        last = (-1, -1)
+        for w in b["words"]:
+            for p in w["at"]:
+                claim(p)
+            if w["at"] and letters(w.get("sic", w["text"])) != letters(
+                    "".join(p[2] for p in w["at"])):
+                out.append(f"{w['at'][0][0]}: {w['text']!r} is not what its pieces spell")
+            if w["at"] and not w.get("moved"):
+                here = (order.get(w["at"][0][0], -1), w["at"][0][1])
+                if here <= last:
+                    out.append(f"{w['at'][0][0]}: {w['text']!r} is out of order")
+                last = here
+    for f in page["furniture"]:
+        claim(f["at"])
+    for t in page["turns"]:
+        claim(t["at"])
+    for line, text in lines.items():
+        for i, c in enumerate(text):
+            if not c.isspace() and said[line][i] != 1:
+                out.append(f"{line}: {c!r} at {i} is claimed {said[line][i]} times")
+                break
+    return out
+
+
+def raw_lines(ref: str, root: Path) -> dict[str, str]:
+    """`{line id: characters}` off the ALTO files themselves, in file order."""
+    from lxml import etree
+
+    from .figures import readings_for
+    path, _ = text_source(ref, root)
+    out = {}
+    for tl in etree.parse(str(path)).iter("{*}TextLine"):
+        out[tl.get("ID")] = " ".join(
+            s.get("CONTENT") or "" for s in tl.iter("{*}String"))
+    for suffix, rec in readings_for(ref, root).items():
+        out |= {f"fig:{suffix}:{k}": t for k, t in enumerate(rec["lines"])}
+    return out
+
+
+def tally(pages: list[dict]) -> Counter:
+    """How many words, pieces and verdicts the pages hold."""
+    c: Counter = Counter()
+    for p in pages:
+        for b in p["blocks"]:
+            c[f"{b['kind']} blocks"] += 1
+            c["words"] += len(b["words"])
+            for w in b["words"]:
+                if "join" in w:
+                    c[f"join {w['join']}"] += 1
+                c["corrected"] += "sic" in w
+                c["cut by a page turn"] += any(len(q) > 3 for q in w["at"])
+        for f in p["furniture"]:
+            c[f"aside {f['kind']}"] += 1
+        c["refused"] += len(p["refused"])
+    return c
+
+
+__all__ = ["Book", "raw_lines", "tally", "unaccounted"]

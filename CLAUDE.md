@@ -183,7 +183,7 @@ modules are open.
 `harness/` is a console script; every path resolves against the text's
 directory: `--root`, else the one the cwd is in.
 
-**Two tiers: a group, then an action** — `tei`, `ocr`, `proposal`, `leaf`, `zones`, `fig`,
+**Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `proposal`, `leaf`, `zones`, `fig`,
 `scans`, `views`, `train`, `lexicon`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
@@ -218,21 +218,22 @@ every byte of this file on every page.
 | document | owns |
 |---|---|
 | `CLAUDE.md` | project invariants, the store layout, and this table |
-| `keying_spec.md` | the character inventory. Binds both passes and the human keying track |
+| `keying_spec.md` | the character inventory. Binds both passes and human keying |
 | `.claude/agents/structure-patcher.md` | a band's table, list, verse or dialogue as a patch in `tei/patches/`: the contract, whole |
 | `.claude/agents/groundtruth-reader.md` | the raster→ALTO reading contract, whole — a reader's system prompt, spec transcluded |
 | `.claude/skills/rebuild-groundtruth/` | dispatching and adjudicating a batch of readers |
 | `.claude/skills/read-captions/` | the figure-caption re-read, whole — contact sheets, and the blindness the comparison needs |
-| `.claude/skills/train-zones/` | the zone segmenter's train→score→install loop, its measured state, and the judgement in it |
+| `.claude/skills/train-zones/` | the zone segmenter's train→score→install loop and its measured state |
 | `.claude/skills/train-figures/` | the same for the figure segmenter, dormant — trains on raw scans; its negatives |
 | `.claude/skills/train-ocr/` | the recognizer fine-tune off `gt/ocr/` — why the split unit is the page, and what the stock model is narrowly bad at |
 | `.claude/rules/zones.md` | code-facing zones/raster internals; loads itself when those modules are open |
 | `harness/VERBS.md` | the CLI surface: every action, its reads, writes, exit contract and flags. Gated by `test_cli_surface.py` |
-| `harness/README.md` | the package: module responsibilities, stores, caller invariants |
-| `concordance.md` | the evidence set behind the spec — aligned pairs, flag register, per-glyph attestation |
+| `harness/README.md` | the package: modules, stores, caller invariants |
+| `concordance.md` | the evidence behind the spec: aligned pairs, flags, attestation |
 | `docs/segmentation.md` | the second segmentation attempt: the design and why each piece is shaped as it is |
 | `.claude/skills/take-on-a-volume/` | a volume, scans to pages: order, what to look at, when to stop |
-| `docs/pipeline.md` | the pipeline stage by stage, with the reasoning |
+| `docs/pipeline.md` | the pipeline stage by stage |
+| `docs/text.md` | the one text of a book: steps, authority, migration |
 | `docs/apparatus.md` | the figure track and its editor, the List of Illustrations, Authorities Quoted and informant stores |
 | `docs/edition.md` | the entity, lexicon and annotation stores, the rule that links a form, `#mz`, and the reading view |
 | `.claude/skills/curate-entities/` | writing an entry: whether it is earned, its class, its alias modes, its gloss |

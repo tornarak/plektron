@@ -1,0 +1,77 @@
+"""`harness text` — the one text of a book, built from its lines (`harness/text.py`)."""
+from __future__ import annotations
+
+import sys
+
+from ..parallel import ptrack
+from ..render import progress
+from ._common import action, group, opt, out, page_refs, refs_arg
+
+
+def register(cli):
+    g = group(cli, "text", "the one text of a book, built from its lines: read it, "
+              "and check it against them", section="The passes")
+    p = action(g, "show", run_show,
+               help="the page's text as built: a row per block, words joined and "
+               "corrections applied. Writes nothing")
+    refs_arg(p, all_="every page with a text")
+    opt(p, "--words", is_flag=True,
+        help="one row per word instead: what it reads, where it is printed, the "
+        "join's verdict, and the print where an erratum corrected it")
+    p = action(g, "check", run_check,
+               help="the gate: puts each page's words back and compares them with "
+               "its lines. Exit 1 on a character unaccounted for or a correction "
+               "that could not be applied. Writes nothing")
+    refs_arg(p, all_="every page with a text")
+
+
+def _pages(a):
+    """`(the book, the refs named)`; a ref with no text is a usage error."""
+    from ..text import Book
+    refs = page_refs(a)
+    book = Book(a.root)
+    if none := [r for r in refs if r not in book.refs]:
+        print(f"no text: {', '.join(none)}. A page needs its lines and its zones",
+              file=sys.stderr)
+        raise SystemExit(2)
+    return book, refs or book.refs
+
+
+def _built(book, refs, label):
+    with progress(label) as tick:
+        for ref in ptrack(refs, tick):
+            yield ref, book.page(ref)
+
+
+def run_show(a) -> int:
+    book, refs = _pages(a)
+    rows = []
+    for ref, page in _built(book, refs, "building"):
+        for i, b in enumerate(page["blocks"]):
+            if not a.words:
+                rows.append({"ref": ref, "block": i, "kind": b["kind"],
+                             "runs_on": b["runs_on"],
+                             "text": " ".join(w["text"] for w in b["words"])})
+                continue
+            rows += [{"ref": ref, "block": i, "text": w["text"],
+                      "at": " + ".join(":".join(str(x) for x in p[:2]) for p in w["at"]),
+                      "join": w.get("join", ""), "printed": w.get("sic", "")}
+                     for w in b["words"]]
+    out(a, rows)
+    return 0
+
+
+def run_check(a) -> int:
+    from ..text import raw_lines, unaccounted
+    book, refs = _pages(a)
+    rows = []
+    for ref, page in _built(book, refs, "checking"):
+        nxt = book.next(ref)
+        found = unaccounted(page, raw_lines(ref, a.root),
+                            raw_lines(nxt, a.root) if nxt else None)
+        rows += [{"ref": ref, "problem": m} for m in found]
+        rows += [{"ref": ref, "problem": f"{q['line']}: not applied: {q['why']}"}
+                 for q in page["refused"]]
+    out(a, rows)
+    print(f"{len(refs)} pages, {len(rows)} problems", file=sys.stderr)
+    return 1 if rows else 0

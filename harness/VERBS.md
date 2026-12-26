@@ -511,6 +511,30 @@ line:
 
 ---
 
+## text
+
+The one text of a book, built from its lines (`harness/text.py`; the design is
+`docs/text.md`). Nothing here writes, and no other command reads it yet.
+
+### text show PP-NNN [PP-NNN ...]
+**Does** the page's text as built: one row per block with `kind`, `runs_on` (it goes on in the next page's) and `text`, words joined and corrections applied.
+**Reads** what `text check` reads. **Writes** —. **Exit** always 0.
+**Note** a word a page turn cuts is on the page it starts on, and not on the next.
+```
+--words   one row per word instead: what it reads, where it is printed, the join's verdict, and the print where an erratum corrected it
+--all     every page with a text
+--root --json --toon --pager
+```
+
+### text check [PP-NNN ...]
+**Does** the gate: puts each page's words back and compares them with its lines, so that every character printed is claimed once, in order. Lists every correction and transposition that could not be applied.
+**Reads** `gt/ocr/`, `gt/zones/`, `gt/fig/` (`llm/` where the text publishes it), `gt/lines/`, `rulings/`, the dictionaries, the entity names. **Writes** —. **Exit** 0 clean / 1 on a character unaccounted for or a correction refused.
+**Note** reads the whole book even for one page: how the book spells a word elsewhere decides a line-end hyphen. 10–20 s.
+```
+--all  every page with a text
+--root --json --toon --pager
+```
+
 ## ocr
 
 The ALTO stores and the correction loop. Every read names a store — `mz/ocr/`

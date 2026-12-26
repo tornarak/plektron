@@ -74,7 +74,7 @@ predicted polygon fails the fixed-measure width check by construction.
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _ocr
 _proposal _leaf _zones _fig _lexicon _entity _annotation _geo _edition _site _find _corpus
-_scans _views _train _agents _translation _verbs`, each exposing `register(cli)` and
+_scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
 running anything), and the rename trap. `_common.py` holds the declaration
@@ -618,6 +618,10 @@ that can block a write.
 lookalike census. Bare form and `--check` are the same thing; `--convert` writes.
 NFD and spacing are mechanical so they may be written unattended; every lookalike is
 report-only, because it is a human ruling.
+
+**`text.py`** — the one text of a book, built from the lines: `Book(root).page(ref)`,
+and `unaccounted`, the check that puts it back together. No reader uses it yet;
+`docs/text.md` says which move, in what order.
 
 **`lines.py`** — line identity as the addressable unit, plus the crop/sheet/zoom
 writers. Best-documented module; read it before touching geometry.
