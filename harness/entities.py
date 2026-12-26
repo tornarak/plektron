@@ -1431,7 +1431,7 @@ def _pattern(forms) -> re.Pattern | None:
     ones — would be exactly the ones that failed at a line end.
 
     **A hyphen may stand between any two characters**, because
-    `join_broken_words` keeps the compositor's line-break hyphen: `Maritime Chuk-`
+    `joined_words` keeps the compositor's line-break hyphen: `Maritime Chuk-`
     / `chee` rejoins as `Maritime Chuk-chee`, and whether that hyphen belongs to
     the word is not decidable from the ALTO, so nothing removes it. Without the
     tolerance the store cannot see 39 occurrences across the corpus at 13
@@ -1523,7 +1523,7 @@ def _explained_by_break(text: str, start: int, raw: str, form: str) -> bool:
 
     The compositor's line-break hyphen and the word's own are the same character,
     and for a long time that was taken to settle the matter. It does not, because
-    they are not in the same *place*: `join_broken_words` rejoins the two halves
+    they are not in the same *place*: `joined_words` rejoins the two halves
     and the hyphen it kept is, by construction, the last thing before the measure
     ran out. A hyphen anywhere else in the line is the word's own. The position is
     the witness, and the ALTO had it all along.

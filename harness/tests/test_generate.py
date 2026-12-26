@@ -25,7 +25,7 @@ import pytest
 from conftest import write_scan, write_zone_config
 
 from harness import generate as gen
-from harness.detectors import join_broken_words
+from harness.detectors import joined_words
 from harness.tests.test_entities import entry
 from harness.tests.test_lexicon_tokens import nfd
 from harness.zones import save_zones
@@ -1393,7 +1393,7 @@ def test_a_broken_word_does_not_continue_into_the_footnotes():
         {"text": "¹ Bogoras, Chukchee Materials, p. 345.",
          "zone": "MarginTextZone-Notes"},
     ]
-    got = join_broken_words(recs)
+    got = joined_words(recs)[0]
     assert got[0].endswith("west-"), "the stem keeps its hyphen and takes nothing"
     assert got[1].startswith("¹"), "the note keeps the marker at its head"
 
@@ -1409,9 +1409,9 @@ def test_a_broken_word_still_joins_inside_one_zone():
     line end is indistinguishable from a break."""
     same = [{"text": "at a consider-", "zone": "MainZone-P"},
             {"text": "able distance", "zone": "MainZone-P"}]
-    assert join_broken_words(same) == ["at a consider-able", "distance"]
+    assert joined_words(same)[0] == ["at a consider-able", "distance"]
     bare = [{"text": "at a consider-"}, {"text": "able distance"}]
-    assert join_broken_words(bare) == ["at a consider-able", "distance"]
+    assert joined_words(bare)[0] == ["at a consider-able", "distance"]
 
 
 def test_a_figure_locant_is_not_a_footnote_marker():

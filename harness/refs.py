@@ -30,7 +30,6 @@ which knows everything.
 from __future__ import annotations
 
 import re
-import unicodedata
 
 REF_RE = re.compile(r"^(\d+)-(\d+)$")
 
@@ -216,12 +215,6 @@ def _window_folio(expected: int | None, running: dict | None) -> tuple[int | Non
         return int(str((running or {}).get("folio")).strip()), "running_title"
     except (TypeError, ValueError):
         return None, "none"
-
-
-def _draft_text(lines: list[str]) -> str:
-    # Line-per-line, NFD like everything else. Paragraphs are the keyed zones'
-    # (`tei generate`), never this text's.
-    return unicodedata.normalize("NFD", "\n".join(lines))
 
 
 _FIG_N = re.compile(r"^\s*Figs?\.\s*(\d+)")

@@ -647,7 +647,7 @@ reports single licensed claims only.
 
 ### The compositor's hyphen is not the word's, and the position says which
 
-`join_broken_words` rejoins a word the printer broke and keeps the hyphen it
+`joined_words` rejoins a word the printer broke and keeps the hyphen it
 broke across, so `Chuk-` / `chee` arrives as `Chuk-chee` — a spelling the store
 does not have. `match` still finds the entity, through a dehyphenated lookup,
 and for a long time it refused to link one on the ground that **nothing can tell

@@ -55,7 +55,6 @@ switch. **Moved** (2026-12-26): the page (`generate.page_blocks`), the reading v
 which joins no word of its own now, the English, matched on letters, the native forms
 (`context.tier1_terms`), the lexicon's walk (`detectors.native_corpus_context`) and the
 captions (`Book.captions`), a plate's among them, whose native forms are marked, linked
-and counted like the page's own. **Still to move**: the English word lists
-(`detectors.suggest_lexicon`). The reading-order
+and counted like the page's own, and the word lists (`Book.passages`). The reading-order
 check and the second-copy comparison run on a machine's lines, before there is ground
 truth, and take the same steps over those.

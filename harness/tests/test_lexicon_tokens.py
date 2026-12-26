@@ -33,7 +33,6 @@ from harness.detectors import (
     _lexicon,
     detect_all,
     english_genitive,
-    join_broken_words,
     joined_words,
     lexicon_miss,
     native_corpus_lines,
@@ -43,6 +42,11 @@ from harness.detectors import (
 from harness.tests.test_entities import entry
 
 R = jesup_rules()
+
+
+def join_broken_words(recs, **kw):
+    """The texts of `joined_words`, without the cuts."""
+    return joined_words(recs, **kw)[0]
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 

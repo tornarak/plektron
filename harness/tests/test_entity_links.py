@@ -332,7 +332,7 @@ def _idx(root: Path):
 
 
 def test_a_break_hyphen_is_read_off_its_position(tmp_path):
-    """`join_broken_words` keeps the hyphen it rejoined across, and for a long time
+    """`joined_words` keeps the hyphen it rejoined across, and for a long time
     the generator called that undecidable — "nothing can tell that hyphen from the
     word's own". Nothing had looked at *where* it was. The compositor's hyphen is
     the last thing before the measure ran out; the word's own is anywhere else."""

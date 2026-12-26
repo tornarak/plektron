@@ -525,6 +525,17 @@ class Book:
             out[b["zone"]] = b | {"text": " ".join(w["text"] for w in b["words"])}
         return out
 
+    def passages(self, ref: str) -> list[str]:
+        """The leaf's checked words, corrected and whole, a string for each block and
+        caption: what a word list or a count reads. A plate has its captions alone."""
+        ref = norm_ref(ref)
+        checked = text_source(ref, self.root)
+        out = []
+        if checked[1] == "#gt" and checked[0].exists():
+            out = [" ".join(w["text"] for w in b["words"]) for b in self.page(ref)["blocks"]
+                   if b["kind"] != "caption" and b["words"]]
+        return out + [c["text"] for c in self.captions(ref).values() if c["rank"] == "#gt"]
+
     def body(self, ref: str) -> list[tuple[int, str]]:
         """`rows` without the running heads, folios and quire marks: `(line index,
         text)`, as printed, in the lines' order."""

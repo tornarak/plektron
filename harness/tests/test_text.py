@@ -191,3 +191,14 @@ def test_a_token_carrying_a_cut_is_not_a_witness_to_its_own_spelling(tmp_path):
     every break in it."""
     book = _page(tmp_path, ["of the Chuk-", "chee people"])
     assert book.census == {w: (1, frozenset({REF})) for w in ("of", "the", "people")}
+
+
+def test_a_word_list_reads_whole_corrected_words_captions_in_and_running_heads_out(tmp_path):
+    """`Book.passages`, on a page and on a plate, which has captions and no page."""
+    _page(tmp_path, ["the Chuk-", "chee people"])
+    _fig_alto(tmp_path, "1-049", [("mz_1-049_002", "GraphicZone-FigDesc", 100, 620, 500, 40)])
+    write_captions(tmp_path, {"1-049|002": "A Gondatti sled."})
+    book = Book(tmp_path)
+    whole, = book.passages(REF)          # closed or not is the dictionaries' to say
+    assert whole in ("the Chuk-chee people", "the Chukchee people")
+    assert book.passages("1-049") == ["A Gondatti sled."]

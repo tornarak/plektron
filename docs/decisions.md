@@ -1148,7 +1148,7 @@ Three things the rule needed that the idea did not come with.
 **The cut has to be recorded, not re-found.** `Chuk-chee` and `so-called` are the
 same string shape and a different hyphen, and the only thing that separates them
 is the offset the join knew and discarded. `joined_words` returns it now and
-`join_broken_words` is its text-only face, kept because six callers want exactly
+`join_broken_words` was its text-only face, kept because six callers wanted exactly
 that. A word broken twice carries two offsets, and they follow the text through
 both splices — which is also what lets the multi-hyphen cases resolve, `rein-` /
 `deer-breeding` closing to the `reindeer-breeding` the corpus sets 93 times rather

@@ -417,21 +417,6 @@ _ENDS_LETTER = re.compile(r"[^\W\d_][̀-ͯ˙]*$")
 _LEADS_HYPHEN = re.compile(r"-[^\W\d_]")
 
 
-def join_broken_words(recs: list[dict], lead: bool = False,
-                      joins: frozenset[str] = frozenset()) -> list[str]:
-    """The texts of `joined_words`, which is where the reasoning lives.
-
-    Six callers want exactly this and nothing else — the flag arms, the handle
-    arm, the native-corpus walk — because for them the hyphen is the evidence
-    and not a defect: `lexicon_miss` resolves `Chuk-chee` by testing the
-    concatenation as a *reading* of the token, which is only possible while the
-    token still says where it was cut. The one caller that must produce prose,
-    `generate.page_blocks`, takes the cuts as well. `lead` and `joins` are
-    `joined_words`'.
-    """
-    return joined_words(recs, lead=lead, joins=joins)[0]
-
-
 def joined_words(recs: list[dict], lead: bool = False,
                  joins: frozenset[str] = frozenset()
                  ) -> tuple[list[str], list[list[int]]]:
@@ -890,7 +875,7 @@ def lexicon_miss(tok: str, lex: set[str], admit_foreign: bool = False,
     component does.
 
     **A hyphenated token is then given its second reading**, and only a token
-    that misses under both counts. `join_broken_words` rejoins a word the
+    that misses under both counts. `joined_words` rejoins a word the
     compositor broke across a line end and keeps the hyphen, because the hyphen
     it broke on and a hyphen the word owns are the same character on the page; so
     `Chuk-chee` arrives here with two components no dictionary knows and one
@@ -1387,11 +1372,9 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     form that reaches an alias table and turns out to be ASCII enough to
     matter.
 
-    **`gt/ocr/` by name, not the `ocr/` view.** This used to walk the view, which
-    was an alias for the ground truth and nothing else; since `ocr predict` it also
-    resolves into `mz/ocr/`, and every recognizer error there is a token no
-    dictionary carries — i.e. a `lexicon_miss`. Walking the view would fill this
-    list with CATMuS's misreadings and invite them into a **committed, human-edited
+    **Checked pages only** (`text.Book.passages`). Every recognizer error is a token no
+    dictionary carries, i.e. a `lexicon_miss`, so reading a machine's store would fill
+    this list with its misreadings and invite them into a **committed, human-edited
     file** that suppresses the very detector meant to catch them. The same rule as
     `normalize`'s scope and `zones check --store mz`: a machine store is measured,
     never allowed to decide.
@@ -1463,9 +1446,8 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     `suppressed` keep their meaning, with the entity store as the only suppressor.
     """
     rules = keying.rules(root)
-    from .lines import page_lines
     from .paths import all_refs
-    from .refs import _draft_text
+    from .text import book
 
     base, full = _base_lexicon(root), _lexicon(root)
     counts: dict[str, int] = {}
@@ -1474,14 +1456,12 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     dictionary: set[str] = set()
     where: dict[str, str] = {}
     initial: dict[str, int] = {}
-    for ref in ptrack(all_refs(root, "gt/ocr"), tick):
-        ocr = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-        if not ocr.exists():
-            continue
-        # `page_lines`, which keeps the geometry the column guard needs.
-        lines = [t for t in join_broken_words(page_lines(ocr, root, ref=ref))
-                 if t.strip()]
-        draft = _draft_text(lines)
+    text = book(root)
+    refs = {*_restored_refs(root), *all_refs(root, "gt/fig")}
+    for ref in ptrack(sorted(refs), tick):
+        # **The one text's words** (`text.Book.passages`): whole, corrected, captions in,
+        # running heads out.
+        draft = "\n".join(text.passages(ref))
         if common is None:
             for f in detect_all(draft.split("\n"), root, lex=base)["tokens"]:
                 if f["type"] != "lexicon_miss":

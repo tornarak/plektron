@@ -210,7 +210,7 @@ def _split_notes(rows: list[tuple[int, str]], paren: bool = False) \
 
     **Four blocks used to arrive that way and the recognizer was not to blame.**
     `1-075`, `1-091`, `1-203` and `1-243` each end their last body line on a
-    broken word — `…the Kolyma west-` — and `join_broken_words` took the first
+    broken word — `…the Kolyma west-` — and `joined_words` took the first
     token of the next non-empty line, which was the footnote below. The body got
     `Kolyma west-¹` and the note lost the marker off its head, so this function
     was handed a markerless block and said so. Two texts corrupted by one join,
@@ -1938,7 +1938,7 @@ def build(ref: str, root: Path = Path("."),
         **Lines are joined with the line break kept**, because the break is one of
         the marks a head can be set off by — `1-096` sets `IV. — REINDEER-BREEDING.`
         alone on its line above the section head that follows it, and a space there
-        runs the two together. Not passed through `join_broken_words`, which wants
+        runs the two together. Not passed through `joined_words`, which wants
         line records rather than texts: the cost is a head the compositor broke
         across a line end, which fails to match and becomes the refusal comment
         below. That is the direction to err in — the alternative is a rule that
