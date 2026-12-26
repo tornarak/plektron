@@ -1,22 +1,10 @@
-"""Shared fixtures — chiefly: **encode each distinct test raster once.**
+"""Shared fixtures.
 
-The zones suite was 24 s of a 27 s run, and none of it was the logic. A page here
-is 2824x3897, and PIL takes ~76 ms to PNG-encode one; writing bytes that are
-already encoded takes ~0.5 ms. Every test that touched a page paid the encode
-again, for a raster byte-identical to the last one.
+Encoding a page-sized PNG is slow, so each distinct test raster is encoded once and
+its bytes are written wherever a test wants it.
 
-So the encode is memoized on its arguments and the tests write the cached bytes.
-Nothing about what is on the page changes — `_png` is a pure function of `(mode,
-size, ink)` and the file on disk is byte-for-byte what `Image.new(...).save(...)`
-produced before — which is the property that makes this a speed change and not a
-test change.
-
-**Full page dimensions are kept, deliberately.** Shrinking the raster would be a
-bigger win still and would quietly invalidate the suite: the column anchor is
-calibrated in pixels (`min_run_px`, `min_run_share`, a 1778 px measure), zone
-geometry is checked against `width_tolerance_px`, and `min_zone_h_px` is 30. A
-test page that is not the size of a real page tests thresholds against a page
-those thresholds were never written for.
+Do not shrink the page to save more time: the column anchor, `width_tolerance_px` and
+`min_zone_h_px` are thresholds in the pixels of a real page.
 """
 from __future__ import annotations
 
@@ -34,12 +22,8 @@ A4_300 = (2824, 3897)
 @cache
 def _png(mode: str, size: tuple[int, int], ink: tuple[tuple[int, int, int, int], ...]
          ) -> bytes:
-    """One encoded page. Cached for the session on exactly what it depends on.
-
-    `ink` is a tuple of filled `(x0, y0, x1, y1)` rectangles — a tuple rather than
-    a list because it is part of the cache key, and hashability is what makes the
-    memo correct rather than merely convenient.
-    """
+    """One encoded page. `ink` is filled `(x0, y0, x1, y1)` rectangles, a tuple because
+    it is part of the cache key."""
     from PIL import Image, ImageDraw
 
     im = Image.new(mode, size, 255 if mode == "L" else "white")
@@ -55,7 +39,6 @@ def _png(mode: str, size: tuple[int, int], ink: tuple[tuple[int, int, int, int],
 
 def write_png(path: Path, size: tuple[int, int] = A4_300, mode: str = "L",
               ink: tuple[tuple[int, int, int, int], ...] = ()) -> Path:
-    """Materialize a page. The write is ~0.5 ms; the encode happened once."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(_png(mode, tuple(size), tuple(ink)))
     return path
@@ -66,9 +49,8 @@ REPO = Path(__file__).resolve().parent.parent.parent
 PROJECT = REPO / "jesup" / "bogoras-chukchi"
 WORKSPACE = PROJECT.parent
 
-# **Inside the text's stores, as a person runs the harness**, so that a library
-# call left at its default `root` and a test's bare `config/zones.json` mean this
-# text and not whatever directory pytest happened to start in.
+# Inside the text's stores, as a person runs the harness, so a default `root` and a
+# bare `config/zones.json` mean this text wherever pytest was started.
 os.chdir(PROJECT)
 
 
@@ -76,25 +58,23 @@ os.chdir(PROJECT)
 def pytest_xdist_setupnodes(config, specs):
     """Start each xdist worker where the run was invoked, not in `PROJECT`.
 
-    A worker resolves its arguments against the directory it starts in. The
-    controller has already taken the `chdir` above, so `harness/tests` meant
-    `PROJECT/harness/tests` and the run collected nothing. Each worker takes the
-    `chdir` itself when it imports this file.
+    A worker resolves its arguments against the directory it starts in, and the
+    controller has already taken the `chdir` above. Each worker takes it again when it
+    imports this file.
     """
     os.chdir(config.invocation_params.dir)
 
 
-#: The Jesup workspace's keying rules, which every fixture text is keyed against:
-#: a fixture is a page of *The Chukchee* unless it says otherwise, and a text with
-#: no rules written down is refused by `keying.rules`, rightly.
+#: The Jesup workspace's keying rules, which every fixture text is keyed against;
+#: `keying.rules` refuses a text with none.
 JESUP_KEYING = Path(__file__).resolve().parents[2] / "jesup" / "config" / "keying.json"
 JESUP_KEYBOARD = JESUP_KEYING.with_name("keyboard.json")
 
 
 def write_project(root: Path, stem: str = "chukchi") -> Path:
-    """`root` as a text's stores: the manifest every store read starts from, and
-    the keying rules its gates read, the review keyboard and the lexicon key table.
-    A fixture text has no workspace, so they sit in its own `config/` as its base."""
+    """`root` as a text's stores: the manifest, the keying rules, the review keyboard
+    and the lexicon key table. A fixture text has no workspace, so they sit in its own
+    `config/`."""
     root.mkdir(parents=True, exist_ok=True)
     (root / "project.json").write_text(json.dumps({
         "stem": stem,
@@ -111,18 +91,15 @@ def write_project(root: Path, stem: str = "chukchi") -> Path:
 
 
 def chukchi_zone_config() -> dict:
-    """*The Chukchee*'s zone config as the loader sees it: its own tier composed
-    over the workspace's. Neither file alone is a whole config any more, so a
-    fixture copying the text's file would hand the loader a column with no
-    types."""
+    """*The Chukchee*'s zone config as the loader sees it: its own tier composed over
+    the workspace's. Neither file alone is a whole config."""
     from harness.zones_config import raw_config
 
     return raw_config(PROJECT)
 
 
 def write_zone_config(root: Path, cfg: dict | None = None) -> Path:
-    """`root`'s `config/zones.json`, composed whole. A fixture text has no
-    workspace, so the config sits in its own `config/` as its base."""
+    """`root`'s `config/zones.json`, composed whole."""
     (root / "config").mkdir(parents=True, exist_ok=True)
     p = root / "config" / "zones.json"
     p.write_text(json.dumps(chukchi_zone_config() if cfg is None else cfg),
@@ -144,27 +121,19 @@ CORPUS_INDEX = {"builds": 0}
 
 @pytest.fixture(scope="session", autouse=True)
 def _memoised_corpus_index():
-    """Build the real corpus's index once a session, not once per caller.
+    """Build the real corpus's index once a session: a build walks every keyed page.
 
-    A build walks every keyed page and costs ~5 s; `lookup`, `alphabet` and every
-    other live-corpus test rebuilt it per call. The corpus does not change during
-    a run, so one build is one answer.
-
-    **Only a bare call over `PROJECT` is memoised.** `tick` is ignored, being a
-    progress callback with no effect on the result. A bypass on any keyword let
-    `search`'s `tick=` miss the memo silently; `test_lookup.py` now guards that.
-    An explicit `exclude`, even `None` or `[]`, is built fresh: a leave-one-out
-    answer is a different answer, and `TestLeaveOneOut` compares
-    `exclude=None` with a bare call, which a shared memo would make one witness.
-    A tmp root always goes straight through.
+    Only a call over `PROJECT` is memoised. `tick` is a progress callback and does not
+    count against it (`test_lookup.py` checks that every caller reaches the memo). An
+    explicit `exclude`, even `None` or `[]`, is built fresh: `TestLeaveOneOut` compares
+    `exclude=None` with a bare call, and a shared memo would make them one witness.
     """
     import harness.lookup as L
     real = L.index
     memo: dict = {}
 
     def build(root, *a, **k):
-        # Counted here, at the real call, so a call that bypasses the memo is
-        # counted too. Counting inside the memo branch made the guard vacuous.
+        # Counted at the real call, so one that bypasses the memo is counted too.
         if Path(root).resolve() == PROJECT:
             CORPUS_INDEX["builds"] += 1
         return real(root, *a, **k)
@@ -185,11 +154,7 @@ def _memoised_corpus_index():
 
 @pytest.fixture(autouse=True)
 def _a_text_at_tmp_path(request):
-    """Every `tmp_path` root is a text's stores, as the harness requires of a root.
-
-    `chukchi` because that is what the page files the fixtures spell are called.
-    A test with no use for `tmp_path` asks for nothing here.
-    """
+    """Every `tmp_path` root is a text's stores, as the harness requires of a root."""
     if "tmp_path" in request.fixturenames:
         write_project(request.getfixturevalue("tmp_path"))
 
@@ -205,9 +170,8 @@ def write_zones(root: Path, ref: str, bands: list[tuple[str, int, int]],
                 x0: int = 100, x1: int = 1800) -> Path:
     """A keyed page in `gt/zones/`: one labelled block per `(label, y0, y1)` band.
 
-    Since the OCR ALTOs stopped carrying zone labels, a line's `zone` is derived
-    by containment against this store — so a fixture that wants a running title
-    or a footnote recognised as one writes the bands here, beside its ALTO.
+    A line's `zone` is derived by containment against this store, so a fixture that
+    wants a running title or a footnote writes the bands here, beside its ALTO.
     """
     p = root / "gt" / "zones" / f"chukchi-{ref}.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -228,13 +192,8 @@ def write_zones(root: Path, ref: str, bands: list[tuple[str, int, int]],
 def write_captions(root: Path, blocks: dict[str, str]) -> None:
     """Caption text into `gt/fig/`, keyed `"<ref>|<zone-suffix>"` as the store is.
 
-    The store holds the caption on the FigDesc block that carries its geometry, so
-    a fixture that wants one has to put it there. This used to write
-    a separate markdown caption file, in five copies of the same helper — which is how a
-    caption store nothing read stayed plausible for as long as it did.
-
-    A newline in `text` is a printed line break and is preserved as one: the split
-    is what `block_text` keeps, and half of what a caption fixture is testing.
+    The caption goes on the FigDesc block that carries its geometry. A newline in the
+    text is a printed line break and is kept as one.
     """
     from harness.figures import save_caption_text
 

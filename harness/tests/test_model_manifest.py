@@ -1,22 +1,8 @@
-"""The skill's account of the installed model against the model's own manifest.
+"""What `.claude/skills/train-zones/SKILL.md` says of the installed model, against the
+manifest `train install zones --commit` writes from the run itself.
 
-`.claude/skills/train-zones/SKILL.md` owns "its measured state" by `CLAUDE.md`'s
-routing table, so nothing else in the repo corrects it. It said the installed
-model trained on 211 pages, held out 60, and scored 95.2/80.1 on eval. The
-manifest says 578, 138, and 97.8/91.2 — **not one of the four matched.** A
-retrain judged against the stale figures would have looked like an improvement
-while being worse than the weights already installed, which is the decision this
-skill exists to inform.
-
-This is worth a gate where the other stale numbers in this repo are not, and the
-reason is narrow: **the model manifest is machine-written**, so there is a source
-of truth to compare against. `train install zones --commit` writes `score`, `pages`,
-`recall` and `precision` from the run itself. A doc asserting one of those is
-asserting something checkable, unlike a timing measurement or a prose count.
-
-What it holds: every percentage and page count the skill states about the
-installed model must appear in the manifest. Not the reverse — the manifest
-carries figures the prose has no reason to quote.
+A retrain judged against stale figures could look like an improvement and be worse
+than the installed weights.
 """
 from __future__ import annotations
 
@@ -32,10 +18,8 @@ WORKSPACE = PROJECT.parent
 SKILL = REPO / ".claude" / "skills" / "train-zones" / "SKILL.md"
 MANIFEST = WORKSPACE / "models" / "zones-seg" / "zones-seg.json"
 
-#: The block of the skill that talks about the installed model. Scoped, because
-#: the file also discusses hypothetical runs and worked examples, and a
-#: corpus-wide number scrape would drag those in and fail on arithmetic that was
-#: never a claim about this model.
+#: The block of the skill about the installed model; the rest of the file quotes
+#: figures of hypothetical runs and worked examples.
 SECTION = re.compile(r"The installed model trained on(.+?)\n\n\*\*", re.S)
 
 
@@ -66,8 +50,7 @@ def test_the_page_counts_match_the_manifest():
 @pytest.mark.skipif(not MANIFEST.exists(),
                     reason="no installed model in this tree")
 def test_every_percentage_stated_is_one_the_manifest_records():
-    """The direction that matters: a figure in the prose that the run never
-    produced. The manifest may hold figures the prose does not quote."""
+    """Not the reverse: the manifest may hold figures the prose does not quote."""
     real = {v[k] for v in _manifest()["score"].values()
             for k in ("recall", "precision")}
     stated = {float(x) for x in re.findall(r"(\d+\.\d+)%?", _claimed())}
@@ -81,8 +64,7 @@ def test_every_percentage_stated_is_one_the_manifest_records():
 @pytest.mark.skipif(not MANIFEST.exists(),
                     reason="no installed model in this tree")
 def test_the_scrape_actually_found_numbers():
-    """Guard on the guard: a reworded paragraph would make both assertions above
-    pass over an empty set."""
+    """A reworded paragraph could leave the percentage test an empty set to pass."""
     claimed = _claimed()
     assert re.findall(r"\d+\.\d+", claimed), "no percentages found in the section"
     assert re.findall(r"\*\*\d+\*\*", claimed), "no page counts found in the section"

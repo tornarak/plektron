@@ -1,25 +1,9 @@
 """The entity store is read once per `tei validate` run, not twice per page.
 
-`build_context` loads it for `entity_hits` and `validate` loads it again to
-resolve `@ref`, at **29ms** a read over 461 files. Profiling 20 pages through
-the real handler: **193 ms/page before, 143 after** — 50 ms/page, 33s across the
-663-page corpus, and the store was the largest remaining per-page cost once A1
-had hoisted the lexicon index.
-
-**One parameter, not four.** The item this came from left the choice open
-between four caller-supplied reads and one bundle. Measured, the question
-answers itself: `entities.load` is 29.34ms, and `alias_index` (0.32ms),
-`auto_forms` (0.09ms), `apparatus.sigla` (0.90ms), `authority_names` (0.83ms)
-and `load_toc` (0.65ms) are 2.4ms between them. Four more parameters would buy
-under 8% of what one buys, against the house rule of one meaning per name.
-
-**Why this is not the `tier1_terms` case.** That one is re-read from `gt/ocr/`
-deliberately and must never come out of `ctx`: the pass authored the TEI *from*
-`ctx`, so checking one against the other would make the two witnesses one. The
-entity store is the reference identity resolves *against*, not anything the pass
-produced, and both call sites read the same files moments apart. Hoisting shares
-an input; it does not merge a comparison — which is why the tests below check
-that the verdict is unchanged rather than merely that the read happened once.
+`build_context` uses it for `entity_hits` and `validate` to resolve `@ref`. Only the
+store is passed in: the other tables `validate` reads are cheap. The store is what
+identity resolves against, not anything the page holds, so sharing it does not merge
+two witnesses.
 """
 from __future__ import annotations
 
@@ -42,9 +26,8 @@ def repo(tmp_path: Path) -> Path:
         "|---|---|---|---|\n"
         "| Mariinsky Post | | yes | |\n",
         encoding="utf-8")
-    # `entity_hits` checks for the page's ground truth *before* it loads the
-    # store and returns `[]` if it is absent — so without this the load never
-    # happens and a spy counting zero would look like the hoist working.
+    # Without the page's ground truth `entity_hits` returns `[]` before it loads the
+    # store, and a count of zero would prove nothing.
     g = tmp_path / "gt" / "ocr"
     g.mkdir(parents=True)
     (g / "chukchi-1-151.xml").write_text(
@@ -68,15 +51,8 @@ def _page(repo: Path, body: str) -> Path:
 
 
 def _count_loads(monkeypatch) -> list[int]:
-    """Record every entity-store glob-and-parse.
-
-    **Patched at both bound names, and the second one is not optional.**
-    `validate.py:26` imports `load` at module scope, so patching
-    `harness.entities.load` alone never reaches it, while `context.entity_hits`
-    imports it inside the function body and does. Two resolution paths; a spy on
-    one reads zero and looks like a pass. The same trap ate the first version of
-    `test_tier1_index_cost.py`, from the other side.
-    """
+    """Record every entity-store load. Patched at both names: `validate` imports `load`
+    at module scope, `context.entity_hits` inside the function."""
     import harness.entities as E
     import harness.validate as V
 
@@ -104,7 +80,7 @@ class TestValidateTakesASuppliedStore:
         assert loads == []
 
     def test_it_loads_one_when_handed_none(self, repo, monkeypatch):
-        """Guard on the guard: if this is also zero the spy is not wired up."""
+        """If this is also zero, the spy is not wired up."""
         from harness.validate import validate
 
         page = _page(repo, "The party reached Mariinsky Post that winter.")
@@ -113,8 +89,7 @@ class TestValidateTakesASuppliedStore:
         assert len(loads) == 1
 
     def test_the_verdict_does_not_depend_on_where_the_store_came_from(self, repo):
-        """The property that matters. An unmarked proper noun the store claims
-        is a finding either way — the hoist moves a read, never a judgement."""
+        """An unmarked proper noun the store claims is a finding either way."""
         from harness.entities import load
         from harness.validate import validate
 
@@ -127,8 +102,7 @@ class TestValidateTakesASuppliedStore:
         assert a.metrics == b.metrics
 
     def test_a_supplied_store_is_not_remembered(self, repo):
-        """A hoist, not a cache. An entity minted after the first call is seen by
-        the next one that supplies nothing."""
+        """The store is passed in, not cached."""
         from harness.validate import validate
 
         page = _page(repo, "The party reached Mariinsky Post that winter.")

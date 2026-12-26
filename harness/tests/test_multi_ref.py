@@ -1,21 +1,11 @@
 """Naming several pages at once: the output rule, the refusals, the up-front check.
 
-The CLI took one ref per invocation almost everywhere, so a two-page batch was a
-shell loop — and for the predict verbs a scratch `.lst` file written only to be
-handed to `--itinerary`, because there the loop was also the slow way round. What
-`test_cli_surface.py` gates is that every ref positional is *plural*; what this
-file gates is that being plural means something coherent.
+`test_cli_surface.py` gates that every ref positional is plural. Here:
 
-Three properties, and they are separable:
-
-- **one ref emits exactly what it always did.** Every example in VERBS.md, in both
-  reading skills and in CLAUDE.md is a single-ref invocation, so a change in that
-  shape would falsify the documentation rather than extend it;
-- **several pool into one table with `ref` first**, key set identical across rows,
-  because TOON collapses a uniform record list and degrades on a ragged one;
-- **the refusals happen before any work.** A typo in the fifth ref must not leave
-  four pages written, and a flag naming something only one page has must not
-  silently pick a page.
+- one ref emits the single-page shape the documentation shows;
+- several pool into one table with `ref` first and one key set across rows, because TOON
+  collapses a uniform record list and degrades on a ragged one;
+- refusals come before any work.
 """
 from __future__ import annotations
 
@@ -55,8 +45,7 @@ def _proposal(root: Path, ref: str, texts=("one", "two")) -> Path:
 
 
 def _run(capsys, *argv) -> tuple[int, str, str]:
-    """Exit code, stdout, stderr — all three, because `readouterr` drains both
-    and a second call for the error text would find it already consumed."""
+    """Exit code, stdout, stderr: `readouterr` drains both streams at once."""
     code = main(list(argv))
     cap = capsys.readouterr()
     return code, cap.out, cap.err
@@ -65,11 +54,7 @@ def _run(capsys, *argv) -> tuple[int, str, str]:
 # ------------------------------------------------------------- the output rule
 
 def test_one_ref_emits_what_it_always_did(tmp_path, capsys):
-    """No `ref` column, no header, no pooling — the documented single-page shape.
-
-    This is the property that lets the whole change be additive: every example
-    written down anywhere in this repo is a single-ref invocation.
-    """
+    """No `ref` column and no pooling: the documented single-page shape."""
     _alto(tmp_path, "gt/ocr", "1-048")
     code, out, _err = _run(capsys, "ocr", "lines", "1-048", "--store", "gt",
                      "--root", str(tmp_path))
@@ -87,17 +72,12 @@ def test_several_refs_pool_with_ref_first(tmp_path, capsys):
     assert code == 0
     header = out.splitlines()[0]
     assert header.startswith("[4]{ref,"), header
-    # One key set across every row, or TOON drops to the verbose nested form and
-    # the table stops being a table.
+    # The nested form TOON falls back to on ragged rows.
     assert "- ref:" not in out
 
 
 def test_all_pools_even_when_it_matches_one_page(tmp_path, capsys):
-    """The shape follows what was asked for, not what the store happened to hold.
-
-    A sweep whose output changed schema on the day the corpus held one matching
-    page would be a trap with a long fuse.
-    """
+    """The shape follows what was asked for, not what the store happens to hold."""
     _alto(tmp_path, "gt/ocr", "1-048")
     code, out, _err = _run(capsys, "ocr", "lines", "--all", "--store", "gt",
                      "--root", str(tmp_path))
@@ -106,12 +86,7 @@ def test_all_pools_even_when_it_matches_one_page(tmp_path, capsys):
 
 
 def test_a_scalar_list_field_is_joined_into_the_cell(capsys):
-    """A list of bare strings joins with spaces rather than getting its own table.
-
-    The convention `corrections`' `pages` and `marks`' `refs` already use: a table
-    of one unnamed column is worse than a string, and a raw list in a cell would
-    degrade the row either way.
-    """
+    """A list of bare strings joins with spaces rather than getting its own table."""
     from argparse import Namespace
 
     from harness.cli._common import out_per_ref
@@ -126,11 +101,7 @@ def test_a_scalar_list_field_is_joined_into_the_cell(capsys):
 
 
 def test_a_report_with_list_fields_splits_into_tables(tmp_path, capsys):
-    """Counts in the row, each list its own ref-keyed table.
-
-    A count is not a summary standing in for the detail — the detail follows,
-    keyed by ref, so nothing is lost and the row stays scannable.
-    """
+    """Counts in the row, each list its own ref-keyed table."""
     from argparse import Namespace
 
     from harness.cli._common import out_per_ref
@@ -146,12 +117,8 @@ def test_a_report_with_list_fields_splits_into_tables(tmp_path, capsys):
 
 
 def test_a_list_field_absent_from_the_first_page_is_still_split(capsys):
-    """The field set is decided over every payload, never `pairs[0]`.
-
-    It used to be read off the first, so a field that only appeared later reached
-    `_pool` unsplit and tripped its list guard — after every page had been
-    computed, which is the worst moment for a report to fail.
-    """
+    """The field set is decided over every payload: a list field that reached `_pool`
+    unsplit would trip its guard after every page had been computed."""
     from argparse import Namespace
 
     from harness.cli._common import out_per_ref
@@ -165,13 +132,8 @@ def test_a_list_field_absent_from_the_first_page_is_still_split(capsys):
 
 
 def test_sub_tables_follow_field_order_not_set_iteration(capsys):
-    """`# field` blocks come out in the record's own order, every run.
-
-    They were collected into a `set`, and Python randomises string hashing per
-    process — so the blocks of one unchanged command reordered between runs. The
-    same hazard the train-zones skill records for `--resize`'s class map, where it permuted
-    every label in the model.
-    """
+    """Python randomises string hashing per process, so a `set` of the fields would
+    reorder the blocks between runs."""
     from argparse import Namespace
 
     from harness.cli._common import out_per_ref
@@ -185,14 +147,7 @@ def test_sub_tables_follow_field_order_not_set_iteration(capsys):
 
 
 def test_proposal_check_pools_across_refs(tmp_path, capsys):
-    """Its six detectors share one key set, so several pages make one table.
-
-    They did not: each named its own fields (`context`, `detail`, `in_text`,
-    `in_text_not_resolved`, `explained`), which made the list ragged. TOON drops a
-    ragged record list to the verbose nested form silently, and where a field held
-    a list the emitter refused outright — so naming two pages failed after all the
-    work was done. Fixed at the source; this pins that it stays fixed.
-    """
+    """Its detectors share one key set, so several pages make one table."""
     for ref, text in (("1-048", "dances.¹ The woman"), ("1-049", "Ye'rgɪn")):
         d = tmp_path / "review" / ref
         d.mkdir(parents=True)
@@ -200,11 +155,10 @@ def test_proposal_check_pools_across_refs(tmp_path, capsys):
             {"lines": {"1": {"text": text, "resolved": ""}}}), encoding="utf-8")
     code, out, _err = _run(capsys, "proposal", "check", "1-048", "1-049",
                            "--root", str(tmp_path))
-    # Both pages carry a defect, so the gate fires. Three of the four findings
-    # are defects; the bare suffix is an advisory and would not have gated alone.
+    # The bare suffix is an advisory and would not have gated alone.
     assert code == 1
-    # Four findings from four different detectors — footnote (page-level),
-    # apostrophe, bare suffix, notation-with-no-resolved — under one header.
+    # Four detectors under one header: footnote (page-level), apostrophe, bare suffix,
+    # notation with no `resolved`.
     assert out.splitlines()[0].endswith(
         "{ref,line,issue,severity,token,context,detail}:"), out
     assert "- ref:" not in out                         # never the nested form
@@ -213,12 +167,7 @@ def test_proposal_check_pools_across_refs(tmp_path, capsys):
 # --------------------------------------------------------------- the refusals
 
 def test_a_bad_ref_refuses_before_anything_is_emitted(tmp_path, capsys):
-    """Format is checked for every ref up front, so a mid-list typo costs nothing.
-
-    `ocr review` had a pre-pass of its own for exactly this reason — a refusal
-    arriving after pages of reassuring output is where it is least likely to be
-    read — and `page_refs` now gives every action the same guarantee.
-    """
+    """A refusal arriving after pages of output is the least likely to be read."""
     _alto(tmp_path, "gt/ocr", "1-048")
     code, out, _err = _run(capsys, "ocr", "lines", "1-048", "48", "--store", "gt",
                      "--root", str(tmp_path))
@@ -234,25 +183,21 @@ def test_refs_and_all_together_are_a_usage_error(tmp_path, capsys):
 
 
 def test_naming_nothing_is_a_usage_error_that_says_all(tmp_path, capsys):
-    """The sweep-by-omission this pass removed. Bare `zones check` walked 832
-    pages and nothing at the call site said so."""
     code, _out, err = _run(capsys, "ocr", "lines", "--store", "gt", "--root", str(tmp_path))
     assert code == 2
     assert "--all" in err
 
 
 def test_a_per_page_flag_refuses_a_second_ref(tmp_path, capsys):
-    """`--out` is why this exists: nothing errored before, the second page simply
-    overwrote the first's images in the named directory."""
+    """With `--out`, the second page would overwrite the first's images."""
     for ref in ("1-048", "1-049"):
         _alto(tmp_path, "gt/ocr", ref)
     code, _out, err = _run(capsys, "proposal", "codepoints", "1-048", "1-049", "22",
                            "--root", str(tmp_path))
     assert code == 2
 
-    # `ocr sheets` takes the line selection positionally now, so a second ref there
-    # is not a second page — it is a token that would otherwise be read as a line
-    # range, and `1-049` would silently mean lines 1 through 49 of `1-048`.
+    # `ocr sheets` takes a line selection positionally, so `1-049` could be read as
+    # lines 1 through 49 of `1-048`.
     code, _out, err = _run(capsys, "ocr", "sheets", "1-048", "1-049", "--store", "gt",
                    "--out", str(tmp_path / "x"), "--root", str(tmp_path))
     assert code == 2
@@ -271,7 +216,6 @@ def test_path_refuses_a_second_ref(tmp_path, capsys):
 # -------------------------------------------------------------- the exit code
 
 def test_exit_is_the_worst_across_refs(tmp_path, capsys):
-    """One dirty page fails the batch, or a batch would launder a failure."""
     _proposal(tmp_path, "1-048", texts=("clean text",))
     _proposal(tmp_path, "1-049", texts=("has an ' apostrophe",))
     clean, _o1, _e1 = _run(capsys, "proposal", "check", "1-048", "--root", str(tmp_path))
@@ -285,13 +229,9 @@ def test_exit_is_the_worst_across_refs(tmp_path, capsys):
 # ------------------------------------------------- what the sweep must not do
 
 def test_a_named_exempt_page_still_predicts(tmp_path):
-    """`predict_skip`'s `single` has to travel into the sweep.
-
-    Naming a ref means *that page* even where a human ruled it not a text page.
-    Several named refs route through `predict_all` so the models load once — and
-    without `named=` the override is lost, so the very command that named a plate
-    would drop it in silence.
-    """
+    """Naming a ref means that page, even where a human ruled it not a text page. Several
+    named refs go through `predict_all`, so the models load once, and `named=` carries
+    the override there."""
     from harness import zones as Z
 
     (tmp_path / "gt" / "zones").mkdir(parents=True)
@@ -300,9 +240,6 @@ def test_a_named_exempt_page_still_predicts(tmp_path):
     splits = Z.load_splits(tmp_path)
     assert splits.get("1-048") == "plate"
 
-    # The sweep's default holds the ruling; a named ref overrides it. Both go
-    # through one function, which is the point — a client deciding for itself
-    # would be a second copy of the rule.
     assert Z.predict_skip("1-048", tmp_path, splits=splits) == \
         "ruled not a text page"
     assert Z.predict_skip("1-048", tmp_path, splits=splits, single=True) != \
@@ -310,13 +247,9 @@ def test_a_named_exempt_page_still_predicts(tmp_path):
 
 
 def test_restore_skips_a_page_whose_ground_truth_is_newer(tmp_path):
-    """The mtime test `--all` needs, and what `--force` means beside it.
-
-    `restore` refuses a target already holding text unless `force`, which is right
-    for a named page and would refuse the entire store in a sweep. So the sweep
-    asks the sharper question — is this decision newer than the ground truth it
-    produced — and `--force` means ignore even that.
-    """
+    """A named page's `restore` refuses a target already holding text, which would refuse
+    the whole store in a sweep. So `--all` asks whether the decision is newer than the
+    ground truth it produced, and `--force` ignores even that."""
     import os
 
     from harness.review import restore_skip
@@ -338,7 +271,6 @@ def test_restore_skips_a_page_whose_ground_truth_is_newer(tmp_path):
 
 
 def test_restore_skip_is_silent_about_a_page_with_no_decision(tmp_path):
-    """Not an error — a page nobody has adjudicated is simply not in the sweep."""
     from harness.review import restore_skip
 
     assert restore_skip("1-048", tmp_path) == "no decisions"
@@ -347,8 +279,7 @@ def test_restore_skip_is_silent_about_a_page_with_no_decision(tmp_path):
 # ------------------------------------------------ the mixed positional list
 
 def test_normalize_takes_refs_and_paths_in_one_list(tmp_path, capsys):
-    """A `PP-NNN` ref or a path, and the two never collide: a ref's shape is
-    closed, so anything that will not parse as one is taken as given."""
+    """Anything that does not parse as a `PP-NNN` ref is taken as a path."""
     _alto(tmp_path, "gt/ocr", "1-048")
     (tmp_path / "config").mkdir(exist_ok=True)
     (tmp_path / "config" / "lexicon_extra.txt").write_text("plain\n", encoding="utf-8")
@@ -359,18 +290,11 @@ def test_normalize_takes_refs_and_paths_in_one_list(tmp_path, capsys):
 
 
 def test_normalize_scopes_a_named_ref_to_its_own_proposal(tmp_path, capsys):
-    """**A named ref covers `proposal.json` where `--all` does not.**
-
-    The corpus sweep excludes proposals on purpose: one for an already-restored
-    page accumulates apostrophe hits that can never be resolved, so it would be
-    permanent noise in a corpus-wide gate. Naming the page is the same explicit
-    act `--path review/PP-NNN/proposal.json` was, so the mid-pass protection for
-    a proposal being authored survives the change. Pinned in both directions,
-    since either read alone looks like an inconsistency worth tidying.
-    """
-    # The sweep is counted before and after the proposal exists, not against a
-    # literal: the fixture text holds other scoped files (its config/keying.json),
-    # and what is pinned is that the proposal adds nothing to the sweep.
+    """A named ref covers `proposal.json` where `--all` does not, on purpose: an
+    already-restored page's proposal keeps apostrophe hits that can never be resolved,
+    which would be permanent noise in a corpus-wide gate."""
+    # Counted before and after, not against a literal: the fixture text holds other
+    # scoped files.
     _, out_before, _ = _run(capsys, "corpus", "normalize", "--all", "--root", str(tmp_path))
     _proposal(tmp_path, "1-048")
     named, out_named, _en = _run(capsys, "corpus", "normalize", "1-048",

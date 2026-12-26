@@ -76,8 +76,7 @@ def test_a_recut_band_finds_no_ruling_and_asks_again(tmp_path):
 
 
 def test_a_band_whose_text_moved_still_applies_and_is_listed(tmp_path):
-    """Moved is the juncture to look again, not a verdict: a typo fixed inside a
-    quotation leaves it a quotation."""
+    """A typo fixed inside a quotation leaves it a quotation."""
     a = _asked(tmp_path)
     _rule(tmp_path, _row(a, seen="0000000000"))
     doc, _ = gen.build("1-021", tmp_path)
@@ -110,9 +109,8 @@ def test_a_band_ruled_twice_raises(tmp_path):
 
 @pytest.mark.parametrize("held", ["as-printed", "in-place"])
 def test_an_attribution_already_in_its_place_does_not_travel(held):
-    """The *Materials*' rule-held attribution travels to where its text ends; a
-    ruled one (`Told by …`, printed right after its incantation) does not, nor
-    one the rule found at its text's end already."""
+    """The *Materials*' rule-held attribution travels to where its text ends. A ruled
+    one (`Told by …`) is printed in its place already."""
     from harness.web.edition import _place_attributions
     html = (f'<div class="attribution {held}">Told by A.</div><p>(a) Text.</p>'
             '<div class="attribution">Recorded from B.</div><p>More.</p>')
@@ -122,8 +120,7 @@ def test_an_attribution_already_in_its_place_does_not_travel(held):
 
 
 def test_a_heading_links_nothing_but_still_counts_its_mention(tmp_path):
-    """The editor's ruling: no entity or lexicon link inside a heading. The TEI
-    keeps the `<rs>` and the render still lists the ref; only the anchor goes."""
+    """The editor's ruling. The TEI keeps the `<rs>`; only the anchor goes."""
     from harness.tei_html import render
     p = tmp_path / "chukchi-1-021.xml"
     p.write_text(
@@ -181,8 +178,6 @@ def test_a_gt_block_the_store_ratifies_passes_and_fails_once_withdrawn(tmp_path)
 
 
 def test_a_ratified_quote_does_not_back_an_adopted_paraphrase(tmp_path):
-    """The kinds are counted apart: a verbatim quote the store ratified is no
-    licence for a `#gt` indirect one on the same page."""
     a = _asked(tmp_path)
     _rule(tmp_path, _row(a, "quote", "ratified"))
     doc, _ = gen.build("1-021", tmp_path)
@@ -214,10 +209,9 @@ def _opening(tmp_path: Path) -> dict:
 
 @pytest.mark.parametrize("kind", ["quote", "paraphrase", "p", "attribution"])
 def test_a_page_opening_on_a_ruled_flow_band_has_no_label_witness(tmp_path, kind):
-    """`3-055`: the label of the paragraph *below* the band says nothing about the
-    gap, and read there it settled a quotation's continuation as `fresh` with
-    nothing asking. Ruled as flow, the band may be a continuation, so the gap
-    waits for `rulings/seams.md` (the editor, 2026-12-24)."""
+    """The label of the paragraph below the band says nothing about the gap. Ruled as
+    flow, the band may be a continuation, so the gap waits for `rulings/seams.md`.
+    `3-055` is such a page."""
     a = _opening(tmp_path)
     assert gen.seam_verdict("1-021", tmp_path) == ("fresh", "label")
     _rule(tmp_path, _row(a, kind))

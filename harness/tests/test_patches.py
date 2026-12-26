@@ -65,8 +65,8 @@ def test_the_generators_markup_lands_in_the_patchs_structure():
 
 
 def test_whitespace_is_the_patchs_and_a_break_may_fall_without_one():
-    """Where a line broke is the generator's business inside a cell; between
-    cells the patch's own spacing stands, and a cell may end mid-run."""
+    """Inside a cell the generator's line breaks stand; between cells, the patch's own
+    spacing."""
     out = splice(_patch("<list>\n  <item>1.   Teñ-uweˊlᴇ\n(“quite black”).</item>\n"
                         "  <item>2.</item><item>white fox (“gray”).</item>\n</list>"),
                  INNER)
@@ -97,8 +97,7 @@ def test_a_link_cut_in_two_by_a_cell_is_refused():
 
 
 def test_a_precomposed_patch_still_matches_the_decomposed_band():
-    """The patch's text is only a guard; NFD on both sides, and the page keeps
-    the generator's characters."""
+    """Compared as NFD; the page keeps the generator's characters."""
     nfc = "<list><item>1. Teñ-uweˊlᴇ (“quite black”).</item>" \
           "<item>2. white fox (“gray”).</item></list>"
     import unicodedata
@@ -192,7 +191,7 @@ def test_a_draft_is_checked_and_installed_only_when_it_passes(tmp_path):
 
 
 def _move_under(draft: Path) -> None:
-    """The band moves under its draft: the draft keeps a `seen` it no longer has."""
+    """Give the draft a `seen` that is not its band's, as if the band had moved."""
     text = draft.read_text(encoding="utf-8")
     old = text.split('seen="', 1)[1].split('"', 1)[0]
     draft.write_text(text.replace(f'seen="{old}"', 'seen="0000000000"'),
@@ -278,12 +277,9 @@ INTERLINEAR = ('<lg type="interlinear">'
 
 
 def test_an_interlinear_gloss_points_at_its_word_and_the_page_mints_the_ids(tmp_path):
-    """`3-135`'s incantations print each gloss under its word, and a gloss may run
-    to a second printed line (`grandparent` under `woman-`). The patch says which
-    is under which with `@corresp` at its own local ids; the text stays in printed
-    order, so `gt/ocr/` is untouched. The page's ids are positional, among every
-    `<seg>` on it, so the generator mints them, and `validate` checks them and
-    every pointer as it checks any other."""
+    """`3-135` prints each gloss under its word, and a gloss may run to a second line.
+    The patch pairs them with `@corresp` at its own local ids. The page's ids are
+    positional among every `<seg>` on it, so the generator mints them."""
     from harness import tei_html
     from harness.validate import validate
 
@@ -321,9 +317,8 @@ def test_text_outside_a_seg_renders_the_lines_and_loses_only_the_alignment():
 
 
 def test_a_closer_sets_the_signature_and_the_date_with_their_english(tmp_path):
-    """`1-016`: a preface's close is TEI's `<closer>`, its `<signed>` and its
-    `<dateline>` each a translation unit that keeps the digest the line had as a
-    paragraph, so the English made before the patch still matches."""
+    """`<signed>` and `<dateline>` are each a translation unit with the digest the line
+    had as a paragraph, so English made before the patch still matches. `1-016`."""
     from harness import tei_html, translation
     out = splice(_patch("<closer><signed>A. B.</signed><dateline>May 1900.</dateline>"
                         "</closer>"), "A. B.\nMay 1900.")

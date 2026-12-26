@@ -1,20 +1,8 @@
-"""One review server over several pages, and the properties that keep them apart.
+"""One review server over several pages, and what keeps them apart.
 
-`ocr review` grew a queue because the reading half of the ground-truth pass fans
-out to an agent per page while the adjudicating half stays one human — so standing
-a server up and tearing it down per page made the human wait on the tooling between
-pages.
-
-What is tested here is mostly the *separation*, not the convenience. A session over
-several refs is one server, but it is never one document: each page's fields, saves
-and decisions belong to exactly one ref, and the payload says which. The failure
-being designed against is this file's oldest one — 1-073's text arriving in 1-151's
-fields — and a shared server is a new way to reach it, since now a single process
-holds two pages' worth of state at once.
-
-The other property under test is that **adjudicated-ness lives on disk**, not in the
-serving process. `decision.json` existing is the whole definition, which is what lets
-a reload, a second tab or a re-run of the command agree with each other.
+Each page's fields, saves and decisions belong to one ref, and the payload says which:
+one page's text must never arrive in another's fields. Whether a page is adjudicated is
+read off the disk, never held in the serving process.
 """
 from __future__ import annotations
 
@@ -33,13 +21,7 @@ ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
 
 def render_queue_html(ref, store, root, **kw):
-    """The review page as a string, through the template the server uses.
-
-    The renderer used to return HTML directly; it returns a context now and the
-    markup is a template, so a test that wants the page has to go through the
-    same two steps the server does. One renderer, so the served page and the
-    `--html` file cannot drift.
-    """
+    """The review page as a string, through the template the server uses."""
     from harness.web import templates
 
     ctx = page_context(ref, root, store, **kw)
@@ -62,9 +44,7 @@ def _page(root: Path, ref: str, n: int = 2) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(
         f'<alto xmlns="{ALTO_NS}"><Layout>'
-        # WIDTH/HEIGHT are not decoration: the crop scaler takes the raster:ALTO
-        # ratio per axis off them, because 300 dpi is not a clean x2 of 150 on any
-        # page in this corpus.
+        # The crop scaler takes the raster:ALTO ratio per axis off WIDTH/HEIGHT.
         f'<Page WIDTH="2824" HEIGHT="3897">'
         f'<PrintSpace HPOS="400" VPOS="400" WIDTH="2000" HEIGHT="3000">'
         f'<TextBlock ID="mz_{ref}_r1" TAGREFS="T1">{lines}</TextBlock>'
@@ -80,15 +60,9 @@ def _page(root: Path, ref: str, n: int = 2) -> None:
 
 
 class Session:
-    """A served session, driven over a `TestClient`.
-
-    Real requests rather than calling handlers directly: the routing, the payload
-    shape and the shutdown-on-last-page are the contract, and all three live in
-    the wiring rather than in a function that could be called in isolation. What
-    is gone is the *socket* — a free port, a daemon thread and a 200-iteration
-    poll waiting for a bind, none of which tested anything. The invariants that
-    really are about a socket are `test_web_shell.py`'s.
-    """
+    """A served session, driven over a `TestClient`: real requests, because the routing,
+    the payload shape and the shutdown on the last page are what is tested. What needs a
+    socket is in `test_web_shell.py`."""
 
     def __init__(self, refs, root, issues=None):
         from starlette.testclient import TestClient
@@ -129,8 +103,7 @@ class Session:
 
 
 class HTTPError(Exception):
-    """Carries the status and the body, the two things the old `urllib` error
-    gave these tests."""
+    """Carries the status and the body."""
 
     def __init__(self, code: int, body: str):
         super().__init__(f"HTTP {code}")
@@ -142,7 +115,7 @@ class HTTPError(Exception):
 
 @pytest.fixture(autouse=True)
 def _no_browser(monkeypatch):
-    """`serve` opens a browser. A test suite must not."""
+    """`serve` opens a browser."""
     import webbrowser
     monkeypatch.setattr(webbrowser, "open", lambda *a, **k: True)
 
@@ -157,29 +130,17 @@ def two(tmp_path):
 # --- the page itself -------------------------------------------------------
 
 def test_one_page_renders_no_strip(tmp_path):
-    """A queue of one is not a queue.
-
-    The single-page render is the overwhelmingly common case and it must be
-    untouched by this feature — a nav bar over one page is furniture announcing
-    somewhere else to be when there is nowhere.
-    """
     _page(tmp_path, "2-046")
     html = render_queue_html("2-046", "mz/ocr", tmp_path)
     assert "class=q>" not in html
     assert "this session:" not in html
-    # And passing a one-entry queue is the same thing, not a different thing.
+    # A one-entry queue is the same thing.
     one = render_queue_html("2-046", "mz/ocr", tmp_path,
                             queue=[{"ref": "2-046", "done": False}])
     assert "this session:" not in one
 
 
 def test_the_strip_marks_current_and_done_distinctly(two):
-    """Three states, three renderings — current, done, waiting.
-
-    `done` is drawn differently from `waiting` because the reviewer's question at
-    the strip is "what is left", and a queue that showed both the same would
-    answer it wrong in the direction of doing work twice.
-    """
     html = render_queue_html("2-046", "mz/ocr", two, queue=[
         {"ref": "2-046", "done": False}, {"ref": "2-047", "done": True}])
     assert "<span class=cur>2-046</span>" in html
@@ -189,7 +150,6 @@ def test_the_strip_marks_current_and_done_distinctly(two):
 
 
 def test_the_done_button_says_whether_it_ends_the_session(two):
-    """"Finish this page" and "finish the session" stop being the same act."""
     more = render_queue_html("2-046", "mz/ocr", two, queue=[
         {"ref": "2-046", "done": False}, {"ref": "2-047", "done": False}])
     assert "Done → next (1 left)" in more
@@ -201,8 +161,7 @@ def test_the_done_button_says_whether_it_ends_the_session(two):
 
 
 def test_the_page_carries_its_own_ref_for_every_write(two):
-    """`REF` is embedded so saves name their page instead of relying on the
-    server holding a 'current page' the browser could contradict."""
+    """The server holds no 'current page' that the browser could contradict."""
     html = render_queue_html("2-046", "mz/ocr", two)
     assert 'REF="2-046"' in html
     js = (REPO / "harness/web/static/js/review.js").read_text(encoding="utf-8")
@@ -212,7 +171,6 @@ def test_the_page_carries_its_own_ref_for_every_write(two):
 # --- the session -----------------------------------------------------------
 
 def test_bare_root_opens_the_first_unadjudicated_page(two):
-    """`/` means "wherever this session is up to"."""
     decisions_path("2-046", two).parent.mkdir(parents=True, exist_ok=True)
     decisions_path("2-046", two).write_text(
         json.dumps({"lines": {}}), encoding="utf-8")
@@ -221,8 +179,7 @@ def test_bare_root_opens_the_first_unadjudicated_page(two):
 
 
 def test_a_ref_outside_the_session_is_not_servable(two):
-    """Not a security boundary — it is loopback — but a page nobody queued would
-    render a review whose Done button belongs to some other session."""
+    """Its Done button would belong to some other session."""
     with Session(["2-046"], two) as s:
         with pytest.raises(Exception) as e:
             s.get("/p/2-047")
@@ -230,9 +187,6 @@ def test_a_ref_outside_the_session_is_not_servable(two):
 
 
 def test_a_save_writes_the_page_it_names_and_no_other(two):
-    """The separation that matters. Two pages are live in one process; a save for
-    2-047 must not be able to land in 2-046's file, whatever order things happen
-    in — this is the session-restore incident's shape, arriving by a new route."""
     with Session(["2-046", "2-047"], two) as s:
         s.get("/p/2-047")
         s.post("/save", {"ref": "2-047",
@@ -245,23 +199,17 @@ def test_a_save_writes_the_page_it_names_and_no_other(two):
 
 
 def test_a_save_naming_no_page_is_refused_rather_than_guessed(two):
-    """There is deliberately no fallback to a 'current page'. A payload that does
-    not say which page it is about is the exact input a guess would corrupt."""
+    """There is deliberately no fallback to a 'current page'."""
     with Session(["2-046", "2-047"], two) as s:
         with pytest.raises(Exception) as e:
             s.post("/save", {"lines": {"0": {"text": "nowhere"}}})
-        # 422 rather than 500: `ref` is a required field on the declared payload
-        # now, so a save naming no page is refused by the parser before any
-        # writer sees it. Same guard — a save must never fall back to "the
-        # current page" — enforced one layer earlier.
+        # 422: `ref` is a required field of the payload, so the parser refuses it.
         assert "422" in str(e.value)
         assert not decisions_path("2-046", two).exists()
         assert not decisions_path("2-047", two).exists()
 
 
 def test_done_advances_and_only_the_last_one_stops_the_server(two):
-    """The chaining, end to end: Done on a page with work left hands back the next
-    ref and leaves the server up; Done on the last returns none and stops it."""
     with Session(["2-046", "2-047"], two) as s:
         s.post("/save", {"ref": "2-046", "lines": {"0": {"text": "a"}}})
         assert s.post("/done", {"ref": "2-046"})["next"] == "2-047"
@@ -277,12 +225,7 @@ def test_done_advances_and_only_the_last_one_stops_the_server(two):
 
 
 def test_adjudicatedness_comes_from_the_disk_not_the_process(two):
-    """A decision file written by something other than this server still counts.
-
-    That is the point of not tracking finished refs in memory: the disk is the one
-    account of what has been adjudicated that a reload, a second tab, or a
-    re-run of the command all agree with.
-    """
+    """A decision file written by something other than this server still counts."""
     with Session(["2-046", "2-047"], two) as s:
         assert "0/2 adjudicated" in s.get("/p/2-046")
         decisions_path("2-047", two).write_text(
@@ -294,12 +237,7 @@ def test_adjudicatedness_comes_from_the_disk_not_the_process(two):
 
 
 def test_the_page_links_to_its_own_full_scan(two):
-    """The crops say what a line sets; only the sheet says what is around it.
-
-    A reviewer settling a speck, a dropped line or a run-in heading needs the whole
-    page, and hunting for it by hand — in a gitignored `scans/` that is nowhere
-    near the review — was the alternative.
-    """
+    """A speck, a dropped line or a run-in heading is settled on the whole page."""
     with Session(["2-046", "2-047"], two) as s:
         html = s.get("/p/2-046")
         assert 'href="/review/scan/2-046"' in html
@@ -307,23 +245,19 @@ def test_the_page_links_to_its_own_full_scan(two):
 
 
 def test_the_scan_route_serves_the_raster_and_only_for_queued_refs(two):
-    """A route rather than a data URI, because the sheet is megabytes and the
-    review page is reloaded constantly to carry something opened occasionally."""
+    """A route rather than a data URI: the sheet is megabytes and seldom opened."""
     with Session(["2-046"], two) as s:
         r = s.client.get(s.base + "/scan/2-046")
         assert r.headers["content-type"] == "image/png"
         assert r.content[:8] == b"\x89PNG\r\n\x1a\n"
-        # Same containment rule the page route has: a ref nobody queued is not
-        # reachable, so one session cannot be used to browse the corpus.
         with pytest.raises(Exception) as e:
             s.get("/scan/2-047")
         assert "404" in str(e.value)
 
 
 def test_the_static_render_points_at_the_file_on_disk(tmp_path):
-    """`--html` is opened off the filesystem, where `/scan/…` means nothing — and
-    a browser will not follow file:// from an http origin, so the two cases cannot
-    share one href. The relative path is computed, never spelled."""
+    """`--html` is opened off the filesystem, where `/scan/…` means nothing, and a
+    browser will not follow file:// from an http origin, so the two hrefs differ."""
     _page(tmp_path, "2-046")
     html = render_queue_html("2-046", "mz/ocr", tmp_path)
     assert "/scan/2-046" not in html
@@ -331,19 +265,16 @@ def test_the_static_render_points_at_the_file_on_disk(tmp_path):
 
 
 def test_a_human_note_is_opt_in_and_absent_until_written(two):
-    """A note field on every line is 45 empty boxes competing with the 45 that
-    matter, so the affordance is a button and the field arrives when asked for."""
+    """A button per line, not an empty box competing with the entry box."""
     html = render_queue_html("2-046", "mz/ocr", two)
     assert "class=hnb" in html, "no button to open a note"
-    # Present in the markup but not shown: opening one must not cost a round trip.
+    # In the markup but hidden: opening one costs no round trip.
     assert 'data-note="0"' in html
     assert html.count("hidden></textarea>") >= 2, "note fields should start hidden"
 
 
 def test_an_empty_note_is_not_stored(two):
-    """`note` existing is the only way anyone finds the lines that were remarked
-    on, so an empty one on every line would make that search useless — the same
-    noise in the file that a textarea on every line is on screen."""
+    """A line that was remarked on is found by `note` existing."""
     with Session(["2-046"], two) as s:
         s.post("/save", {"ref": "2-046",
                          "lines": {"0": {"text": "a", "note": "   "},
@@ -354,8 +285,7 @@ def test_an_empty_note_is_not_stored(two):
 
 
 def test_a_saved_note_renders_open(two):
-    """A note nobody can see is not a record. One already written comes back
-    visible, with its button gone rather than offering to create a second."""
+    """Visible, and with its button hidden."""
     with Session(["2-046"], two) as s:
         s.post("/save", {"ref": "2-046",
                          "lines": {"1": {"text": "b", "note": "scanner smudge"}}})
@@ -365,12 +295,8 @@ def test_a_saved_note_renders_open(two):
 
 
 def test_an_emptied_note_folds_back_to_the_button(two):
-    """The control has two faces, not a door that only opens.
-
-    Asserted on the wiring rather than by driving a browser: the blur handler is
-    scoped to note fields (`data-note`), and reverting is conditional on the field
-    being blank, so a note with content is never closed out from under the typist.
-    """
+    """Asserted on the script's text: the blur handler is scoped to note fields
+    (`data-note`), and a note with content is never closed under the typist."""
     js = (REPO / "harness/web/static/js/review.js").read_text(encoding="utf-8")
     assert "t.dataset.note!==undefined" in js, "blur handler not scoped to notes"
     js = (REPO / "harness/web/static/js/review.js").read_text(encoding="utf-8")
@@ -379,12 +305,8 @@ def test_an_emptied_note_folds_back_to_the_button(two):
 
 
 def test_restore_reports_a_note_on_a_line_nobody_edited(two):
-    """The report that says what the human did must show the ruling they wrote.
-
-    `edits` is keyed on text differing from the proposal, and the commonest note
-    sits on a line whose text nobody changed — so before `notes` existed, an
-    adjudicator's ruling lived in decision.json and appeared in no report at all.
-    """
+    """`edits` lists only lines whose text differs from the proposal, and the commonest
+    note sits on a line nobody changed."""
     from harness.review import restore
     with Session(["2-046"], two) as s:
         s.post("/save", {"ref": "2-046",
@@ -399,29 +321,17 @@ def test_restore_reports_a_note_on_a_line_nobody_edited(two):
 
 
 def test_notes_are_not_posted_as_line_readings(two):
-    """The note boxes are textareas too. Every selector that means "a line's
-    reading" is scoped to [data-line] for this reason — an unscoped one would
-    collect them and post a note as if it were the text of some line."""
+    """The note boxes are textareas too, so a selector that means "a line's reading"
+    is scoped to [data-line]."""
     js = (REPO / "harness/web/static/js/review.js").read_text(encoding="utf-8")
     assert "querySelectorAll('textarea[data-line]')" in js
     assert "for(const t of document.querySelectorAll('textarea'))\n" not in js
 
 
 def test_the_edit_jump_markup_is_the_same_on_both_sides():
-    """`review._edit_jump_inner` and `review.js`'s `rebuildEditJump` emit one
-    fragment: the server renders it, the client rebuilds it after each save so
-    the list stays current without a reload.
-
-    The Python docstring says "keep the two in sync if this format changes" and
-    nothing held them — the second ungated transcription this pass found, after
-    `zones.js`'s order rules, which *claimed* a gate that did not exist. A
-    divergence here is silent by construction: both sides look right in
-    isolation and the list simply stops matching itself across a save.
-
-    Held on the two literal parts, which is what "the same markup" means here —
-    the label and the anchor shape. The empty case is a third literal and is the
-    one most likely to be reworded on one side alone.
-    """
+    """The server renders the fragment (`review._edit_jump_inner`) and the client rebuilds
+    it after each save (`review.js`'s `rebuildEditJump`). Held on its literals: the
+    label, the anchor, and the empty case."""
     js = (REPO / "harness/web/static/js/review.js").read_text(encoding="utf-8")
     from harness.review import _edit_jump_inner
 
@@ -435,8 +345,6 @@ def test_the_edit_jump_markup_is_the_same_on_both_sides():
 
 
 def test_a_repeated_ref_is_queued_once(two):
-    """`review 2-046 2-046` is a typo, and a strip that showed it twice would make
-    its own "n/2 adjudicated" count a lie."""
     with Session(["2-046", "2-046", "2-047"], two) as s:
         assert "0/2 adjudicated" in s.get("/")
 
@@ -444,25 +352,12 @@ def test_a_repeated_ref_is_queued_once(two):
 # --- failure is reported where it happened ---------------------------------
 
 def test_a_store_that_cannot_answer_refuses_before_the_socket_is_bound(two, capsys):
-    """Naming the wrong `--store` is a fact about the invocation, so it is
-    reported by the invocation.
-
-    `review` reads `--store mz` by default, and a page restored before `ocr
-    predict` existed has ground truth and no prediction. That used to bind the
-    port, print the URL and three reassuring `decisions -> …` lines, and then
-    fail on navigation — the traceback reaching only the server's stderr, which
-    when served is always a background log. `serve` resolves every ref's
-    geometry first, the same rule `page_refs` applies to ref parsing.
-    """
+    """A page may have ground truth and no prediction, and `review` reads `--store mz` by
+    default. A failure on navigation would reach only the server's log."""
     from harness.cli import main
 
     (two / "mz" / "ocr" / "chukchi-2-047.xml").unlink()
-    # Driven through the CLI, because that is where the check now lives: the
-    # server binds every registered editor's port, so "before the socket is
-    # bound" means before `serve` is reached at all. Exit 2 is the usage-error
-    # code the conventions already give an invocation that named the wrong thing.
-    # No `--serve`: it left with `ocr diff`, and serving is now what a bare
-    # invocation of this action does.
+    # Through the CLI, where the check lives: before `serve` is reached at all.
     assert main(["ocr", "review", "2-046", "2-047",
                  "--root", str(two)]) == 2
     msg = capsys.readouterr().err
@@ -471,13 +366,8 @@ def test_a_store_that_cannot_answer_refuses_before_the_socket_is_bound(two, caps
 
 
 def test_a_failed_request_renders_the_reason_instead_of_resetting(two, monkeypatch):
-    """An unhandled exception is a page, not a dropped connection.
-
-    Left to socketserver it prints a traceback to stderr and resets, so the
-    reviewer gets a browser error naming nothing while the reason sits in a log
-    they have to be told about. The server stays up: this is a report, not a
-    shutdown.
-    """
+    """An unhandled exception is a page, not a dropped connection, and the server
+    stays up."""
     import harness.lines as L
     with Session(["2-046"], two) as s:
         def boom(*a, **kw):
@@ -496,12 +386,8 @@ def test_a_failed_request_renders_the_reason_instead_of_resetting(two, monkeypat
 
 # --- the type controls -----------------------------------------------------
 #
-# A review is an hour of comparing a crop against the entry box directly under
-# it, so the face those are set in is an ergonomic parameter rather than
-# decoration: the Memoirs are a Brill, and matching the entry to the printed face
-# makes the comparison two renderings of one design instead of a translation
-# between two. What is tested is that the knobs actually reach the page and that
-# an unusable value cannot be reached through them.
+# The entry box is set in the printed face, a Brill, so that a crop and the entry
+# under it compare glyph for glyph.
 
 def test_the_default_face_is_brill_over_the_standing_fallbacks(tmp_path):
     _page(tmp_path, "2-046")
@@ -510,8 +396,7 @@ def test_the_default_face_is_brill_over_the_standing_fallbacks(tmp_path):
 
 
 def test_a_named_face_is_prepended_not_substituted(tmp_path):
-    """An uninstalled name must still leave a readable page — a font that
-    silently did not load is precisely what this view cannot afford."""
+    """An uninstalled name must still leave a readable page."""
     _page(tmp_path, "2-046")
     html = render_queue_html("2-046", "mz/ocr", tmp_path, font="Junicode")
     assert "--f:'Junicode', 'DejaVu Serif'" in html
@@ -519,7 +404,6 @@ def test_a_named_face_is_prepended_not_substituted(tmp_path):
 
 
 def test_a_face_already_in_the_stack_is_promoted_not_repeated(tmp_path):
-    """CSS ignores the duplicate; a reader of the page source does not."""
     _page(tmp_path, "2-046")
     html = render_queue_html("2-046", "mz/ocr", tmp_path, font="Charis SIL")
     stack = html.split("--f:", 1)[1].split(";", 1)[0]
@@ -528,8 +412,7 @@ def test_a_face_already_in_the_stack_is_promoted_not_repeated(tmp_path):
 
 
 def test_size_and_box_reach_the_page_as_variables(tmp_path):
-    """Variables rather than baked-in rules, because the in-page steppers move
-    the same two values live and must not need a different mechanism."""
+    """Variables, because the in-page steppers move the same two values live."""
     _page(tmp_path, "2-046")
     html = render_queue_html("2-046", "mz/ocr", tmp_path, font_size=21,
                              box_lines=3)
@@ -538,8 +421,6 @@ def test_size_and_box_reach_the_page_as_variables(tmp_path):
 
 
 def test_a_box_of_zero_lines_is_not_reachable(tmp_path):
-    """The box is a floor and autogrows past it; a floor of nothing would render
-    an entry field with no entry in it."""
     _page(tmp_path, "2-046")
     assert "--bl:1" in render_queue_html("2-046", "mz/ocr", tmp_path, box_lines=0)
 
@@ -547,34 +428,21 @@ def test_a_box_of_zero_lines_is_not_reachable(tmp_path):
 def test_the_box_floor_does_not_cap_growth(tmp_path):
     """`min-height`, never `rows`: a long line still expands to hold itself, and
     a reviewer who drags the box larger keeps it."""
-    # The rule lives in `review.css` now rather than in the page — a floor, not a
-    # size, so the box autogrows past it and a reviewer who wants room to see a
-    # wrapped line gets it without the box shrinking back on every keystroke.
     css = (REPO / "harness/web/static/css/review.css").read_text(encoding="utf-8")
     assert "min-height:calc(var(--bl) * 1.45em" in css
     assert "resize:vertical" in css
 
 
 def test_clearing_a_page_is_refused_unless_it_is_stated(two):
-    """**An empty payload replaces the page's whole adjudication with nothing**,
-    and no workflow does that — a human clears a page line by line, not in one
-    stroke. What arrives `{}` is a dropped key, a mistyped ref, or a careless
-    probe, and the same collapse in the corrections store deleted `1-097`'s only
-    record of its folio.
-
-    Worse here than there, in one respect: `.prev` is a single save deep, and the
-    append-only journal that survives anything would record the truncation
-    without recording what it took."""
+    """An empty payload would replace the page's whole adjudication with nothing, and no
+    workflow does that: `{}` is a dropped key, a mistyped ref or a careless probe."""
     with Session(["2-046", "2-047"], two) as s:
         s.get("/p/2-047")
         s.post("/save", {"ref": "2-047", "lines": {"0": {"text": "adjudicated"}}})
 
         with pytest.raises(HTTPError) as e:
             s.post("/save", {"ref": "2-047", "lines": {}})
-        # Asserted on the body, not on `str(e.value)`, which carries the status
-        # alone — and the body is JSON rather than an HTML page because the route
-        # is marked `@fetched`. That mark is what lets the refusal reach the human
-        # instead of dying as a parse error in the browser.
+        # On the body: `str(e.value)` carries the status alone.
         assert "refusing to replace 1 adjudicated line" in e.value.body
 
         got = json.loads(decisions_path("2-047", two).read_text())
@@ -582,8 +450,7 @@ def test_clearing_a_page_is_refused_unless_it_is_stated(two):
 
 
 def test_a_first_save_of_nothing_is_not_refused(two):
-    """Nothing to destroy, nothing to be sure about. The guard is about replacing
-    a record, not about the empty page that has none yet."""
+    """The guard is about replacing a record, and there is none yet."""
     with Session(["2-046", "2-047"], two) as s:
         s.get("/p/2-047")
         s.post("/save", {"ref": "2-047", "lines": {}})
@@ -592,12 +459,8 @@ def test_a_first_save_of_nothing_is_not_refused(two):
 
 # --- the issue list: the one page that merges refs ---------------------------
 #
-# Everything below is about the price of that. The single-ref page is kept apart
-# from other pages by construction; this one is not, so its separation has to be
-# enforced and therefore tested. The failure being designed against is still this
-# file's oldest — a field belonging to a page other than the one the reviewer
-# thinks they are keying — reached here by a browser refilling textareas *by
-# position*, which naming the ref in the payload cannot catch.
+# A browser may refill textareas by position, which puts one page's text in another's
+# field, and naming the ref in the payload cannot catch it. `prior` can.
 
 def _adjudicate(root: Path, ref: str, n: int = 2) -> None:
     """A decision for every line, which is what an issue list patches."""
@@ -638,8 +501,6 @@ def test_the_list_parses_and_refuses_what_it_cannot_act_on():
 
     assert parse_issues("# a heading\n\n2-046:1  bare g\n") == [
         {"ref": "2-046", "index": 1, "issue": "bare g"}]
-    # A line number with nothing said about it is a line number, and the reviewer
-    # already had those.
     with pytest.raises(ValueError, match="issue text"):
         parse_issues("2-046:1")
     # Two entries for one field would render two boxes writing to one place.
@@ -651,10 +512,8 @@ def test_every_flagged_line_shows_its_issue_and_a_neighbour_either_side(flagged)
     with Session(["2-046", "2-047"], flagged, issues=ISSUES) as s:
         html = s.get("/issues")
     assert "bare g" in html and "small-cap E" in html
-    # Both refs on one document — the whole point, and the reason for the guards.
     assert "2-046" in html and "2-047" in html
-    # The context lines are the neighbours in reading order, and read-only: no
-    # second entry box can be mistaken for the one being ruled on.
+    # The neighbours are read-only: only the flagged line has an entry box.
     assert "class=ctx" in html
     assert html.count("data-ruling") == 2
 
@@ -673,18 +532,13 @@ def test_a_flagged_line_with_no_ruling_is_refused(flagged):
         with pytest.raises(HTTPError) as e:
             s.post("/issues/save", {"edits": _edits(flagged, note="")})
         assert "no ruling on 2-046:1, 2-047:1" in e.value.body
-        # "fine" is named in the refusal, because a reviewer told only that a
-        # ruling is missing will reach for a text edit they do not owe.
+        # The refusal names "fine", so nobody makes a text edit they do not owe.
         assert "'fine'" in e.value.body
 
 
 def test_a_stale_prior_is_refused_naming_both_texts(flagged):
-    """The guard the ref-naming one cannot supply.
-
-    A browser that restores textareas by position moves `value` and leaves the
-    server-rendered attributes, so the mismatch is between the box and its own
-    prior — which is the only place the incident was ever visible.
-    """
+    """A browser that restores textareas by position moves `value` and leaves the
+    server-rendered attributes, so the box no longer matches its own prior."""
     with Session(["2-046", "2-047"], flagged, issues=ISSUES) as s:
         edits = _edits(flagged)
         edits[0]["prior"] = "what another page held"
@@ -697,9 +551,8 @@ def test_a_stale_prior_is_refused_naming_both_texts(flagged):
 
 
 def test_a_ref_with_no_decision_is_refused_rather_than_adjudicated(tmp_path):
-    """Merging edits over a proposal would write every *unlisted* line as though
-    a human had read it — `docs/decisions.md`'s "an empty list meant delete
-    everything" in a new costume."""
+    """Merging edits over a proposal would write every unlisted line as though a human
+    had read it."""
     _page(tmp_path, "2-046")
     _adjudicate(tmp_path, "2-046")
     _page(tmp_path, "2-047")          # proposal only, never adjudicated
@@ -708,8 +561,7 @@ def test_a_ref_with_no_decision_is_refused_rather_than_adjudicated(tmp_path):
         with pytest.raises(HTTPError) as e:
             s.post("/issues/save", {"edits": _edits(tmp_path, [
                 {"ref": "2-046", "index": 1, "issue": "x"}])})
-        # Refused before it gets as far as the store, because the payload does
-        # not match the list either.
+        # Refused before the store is reached: the payload does not match the list.
         assert e.value.code == 400
     assert not decisions_path("2-047", tmp_path).exists()
 
@@ -724,10 +576,8 @@ def test_a_whole_save_patches_only_the_listed_lines(flagged):
     got = json.loads(decisions_path("2-046", flagged).read_text())["lines"]
     assert got["1"]["text"] == "human 2-046 1 CORRECTED"
     assert got["1"]["note"] == "dot below the g, at 4x"
-    # The unlisted line is still there and untouched: `restore` refuses on any
-    # missing line, so a patch that dropped them would break the page.
+    # `restore` refuses a page with any line missing.
     assert got["0"]["text"] == "human 2-046 0"
-    # And the ruling on the other page landed in the other page's file.
     other = json.loads(decisions_path("2-047", flagged).read_text())["lines"]
     assert other["1"]["note"] == "fine"
     assert other["1"]["text"] == "human 2-047 1"
@@ -742,13 +592,7 @@ def nfd(s: str) -> str:
 
 
 def test_pre_reform_russian_does_not_flag_a_line_as_tier1():
-    """`3-149` L3-4 set `служилый` and `приказный`. Both carry й, which is и +
-    U+0306 under NFD and so an INVENTORY_CHARS member — the flag fired and sent
-    the reviewer hunting for a Chukchee form that was never on the line.
-
-    The flag's documented weakness is that it MISSES notation (four inventory
-    members are unmarked ASCII). Inventing notation is a different fault and a
-    worse one: a floor that a reviewer learns to distrust upward is no floor."""
+    """`3-149` L3-4. й is и + U+0306 under NFD, and U+0306 is an inventory member."""
     from harness.review import tier1_glyphs
     assert tier1_glyphs(nfd("(служилый приказный человѣкъ)"), R) == ""
 
@@ -760,16 +604,14 @@ def test_a_german_name_does_not_flag_a_line_as_tier1():
 
 
 def test_a_real_tier1_line_still_flags():
-    """The floor still has to catch what it was built for. `ä`/`ë` are §2.3
-    sorts and are not discounted with the German diaereses."""
+    """`ä`/`ë` are §2.3 sorts and are not discounted with the German diaereses."""
     from harness.review import tier1_glyphs
     assert tier1_glyphs(nfd("vaˊɪrg̣ɪt"), R) != ""
     assert tier1_glyphs(nfd("Geëk Land"), R) != ""
 
 
 def test_the_flag_and_the_frequency_tables_agree():
-    """They are the same question asked by two arms, and they disagreed: the
-    review flag counted Cyrillic that every frequency table excluded."""
+    """One question asked in two places."""
     from harness.detectors import bears_inventory
     from harness.review import tier1_glyphs
     for s in ("служилый", "Müller", "vaˊɪrg̣ɪt", "Geëk", "kŭmɪˊñɪn", "ÿ"):
@@ -783,8 +625,8 @@ def _prose_stands(root: Path, ref: str) -> None:
     pj = root / "project.json"
     pj.write_text(json.dumps({**json.loads(pj.read_text()),
                               "prose_stands": "the editor's ruling"}))
-    # A fixture text has no workspace, so its keying file is its base: give it the
-    # Materials' prose alphabet, which is what lets a Russian line stand.
+    # The Materials' prose alphabet is what lets a Russian line stand; a fixture text
+    # has no workspace to take one from.
     kj = root / "config" / "keying.json"
     mat = json.loads((REPO / "jesup" / "bogoras-materials" / "config" / "keying.json")
                      .read_text(encoding="utf-8"))
@@ -818,9 +660,7 @@ def test_a_decided_line_no_longer_stands(tmp_path):
 
 
 def test_a_line_with_no_text_neither_stands_nor_crashes_the_index(tmp_path):
-    """A reader's note on a discarded line left `{"note": ""}` (1-063 l12), and
-    `standing` reading `text` bare took the whole review index down; the check
-    now names the entry as a defect."""
+    """A reader's note on a discarded line can leave `{"note": ""}` (1-063 l12)."""
     from harness.proposal_check import check
     from harness.review import adjudicated, standing
     _prose_stands(tmp_path, "2-046")
@@ -841,8 +681,7 @@ def test_without_the_ruling_every_line_is_posted(tmp_path):
 
 
 def test_a_proposal_revised_after_its_decision_is_offered_again(two):
-    """A doubt added to an already-reviewed page must reach the reviewer: the
-    picker skipped 1-029 with its new doubt unseen while the file alone counted."""
+    """A doubt added to an already-reviewed page must reach the reviewer."""
     import os
 
     from harness.review import adjudicated, proposal_path
@@ -875,9 +714,8 @@ def test_doubt_items_lists_the_doubt_lines_and_nothing_else(tmp_path):
 
 
 def test_under_prose_stands_a_doubt_pass_writes_a_partial_decision(tmp_path):
-    """The editor's order (2026-11-21): the batch's doubts on one document first,
-    then each page whole. The first save holds the ruled lines alone and must
-    keep the page open and off `restore` until the page review posts it."""
+    """The batch's doubts are ruled on one document first, then each page whole. The first
+    save holds the ruled lines alone and keeps the page open and off `restore`."""
     from harness.review import (
         adjudicated,
         doubt_items,
@@ -891,8 +729,7 @@ def test_under_prose_stands_a_doubt_pass_writes_a_partial_decision(tmp_path):
     with Session(["2-046"], tmp_path, issues=items) as s:
         page = s.get("/issues")
         assert "partial" in page
-        # The native forms are named and judged, as on the page review: a
-        # reviewer who reads no Russian is otherwise left to find them.
+        # Native forms are named, as on the page review: the reviewer reads no Russian.
         assert ">NATIVE<" in page and "ӄора" in page and "ns-new" in page
         s.post("/issues/save", {"edits": [
             {"ref": "2-046", "index": 1, "text": "слово кора",
@@ -903,8 +740,7 @@ def test_under_prose_stands_a_doubt_pass_writes_a_partial_decision(tmp_path):
     assert "doubt pass" in restore_skip("2-046", tmp_path)
     with pytest.raises(ValueError, match="doubt pass"):
         restore("2-046", tmp_path, "mz/ocr")
-    # The page review shows the ruling as decided, note open, and its whole save
-    # is the go-over the mark was waiting for.
+    # The page review shows the ruling as decided, and its save completes the page.
     html = render_queue_html("2-046", "mz/ocr", tmp_path)
     assert "слово кора" in html and "separate curl: к" in html
     save_decisions("2-046", {"1": {"text": "слово кора",

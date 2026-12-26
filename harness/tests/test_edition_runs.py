@@ -1,15 +1,6 @@
 """Runs in the reading view: the redirect, the collapsed listing, the anchors.
 
-The property this file exists to hold is that **a run has one URL and every one
-of its leaves reaches it at its own anchor**. Six scans of List of Illustrations
-are one printed list; serving them as six pages is serving the binding rather
-than the book, and a redirect that lands on a page with no matching anchor is
-worse than no redirect at all — the reader arrives at the top of a long list with
-no sign of why.
-
-`test_every_leaf_has_an_anchor_even_with_no_entries` is the one that keeps the two
-halves honest, since the redirect and the anchor are minted in different modules
-and only `apparatus.anchor` stops them drifting.
+A run has one URL, and every one of its leaves reaches it at its own anchor.
 """
 from __future__ import annotations
 
@@ -32,16 +23,11 @@ def _fig(root: Path, ref: str, caption: str) -> None:
     _fig_alto(root, ref, [
         (f"fig_{ref}_001", "GraphicZone", 400, 600, 1800, 900),
         (f"fig_{ref}_002", "GraphicZone-FigDesc", 2250, 600, 90, 460)])
-    # No accumulation needed: a caption is written into its own leaf's ALTO, so
-    # each call touches one page and leaves the rest alone. The single-file
-    # caption store had to be re-read and re-written whole on every call, which is
-    # what this dance was.
     _readings(root, {f"{ref}|002": caption})
 
 
 def _only(root: Path, keep: str) -> Path:
-    """The same tree with every figure ALTO but one removed, so a match that was
-    ambiguous becomes unique without rebuilding the fixture."""
+    """The same tree with every figure ALTO but one removed."""
     for p in (root / "gt" / "fig").glob("chukchi-*.xml"):
         if p.stem != f"chukchi-{keep}":
             p.unlink()
@@ -56,9 +42,7 @@ def _write(root: Path, rel: str, text: str) -> Path:
 
 
 def _exempt(root: Path, *refs: str, kind: str = "apparatus") -> None:
-    """Rule these leaves. `apparatus` by default because a run's leaves must be
-    ruled exactly that — these fixtures are about runs, and any other kind is now
-    a gate failure rather than a passing declaration."""
+    """Rule these leaves, by default `apparatus`: a run's leaves must be ruled that."""
     _write(root, f"gt/zones/_{kind}.lst",
            "".join(f"chukchi-{r}.xml\n" for r in refs))
 
@@ -106,9 +90,7 @@ def book(tmp_path: Path) -> Path:
 
 
 def test_every_leaf_redirects_into_the_run(book: Path):
-    """Every leaf, the first included. One canonical URL per run beats a head
-    that renders and interior leaves that bounce — with two behaviours there is
-    no single address to link, cite or cache."""
+    """The first leaf included."""
     c = _app(book, follow=False)
     for ref in ("1-014", "1-015", "1-016"):
         r = c.get(f"/edition/page/{ref}")
@@ -135,31 +117,27 @@ def _anchors(text: str) -> list[str]:
 
 
 def test_every_leaf_has_an_anchor_even_with_no_entries(book: Path):
-    """`1-015` carries no entry in the store, and still gets a marker: the
-    redirect for it exists unconditionally, so the target must too."""
+    """`1-015` has no entry in the store, but it has a redirect."""
     t = _app(book).get("/edition/run/illustrations").text
     assert _anchors(t) == ["leaf-1-014", "leaf-1-015", "leaf-1-016"]
 
 
 def test_the_redirect_and_the_anchor_are_minted_together(book: Path):
-    """The two are built in different modules — the route in `web/edition.py`,
-    the id in a template — and only `apparatus.anchor` keeps them equal."""
+    """The route in `web/edition.py` and the id in a template both come from
+    `apparatus.anchor`."""
     c = _app(book, follow=False)
     frag = c.get("/edition/page/1-016").headers["location"].split("#")[1]
     assert frag in _anchors(_app(book).get("/edition/run/illustrations").text)
 
 
 def test_a_leaf_mark_links_to_itself(book: Path):
-    """A permalink to this point in the run, which is what a reader wants from a
-    page break."""
     t = _app(book).get("/edition/run/illustrations").text
     for ref in ("1-014", "1-015", "1-016"):
         assert f"id='leaf-{ref}' href='#leaf-{ref}'" in t
 
 
 def test_each_leaf_mark_carries_its_own_scan_and_the_bar_has_none(book: Path):
-    """A reader consulting a run is at one leaf of it. The link's href is the raster,
-    so it works with no script and a modified click opens it in a tab."""
+    """The href is the raster, so the link works with no script."""
     t = _app(book).get("/edition/run/illustrations").text
     for ref in ("1-014", "1-015", "1-016"):
         assert f"data-scan='{ref}'" in t and f"href='/edition/page/{ref}.png'" in t
@@ -167,18 +145,14 @@ def test_each_leaf_mark_carries_its_own_scan_and_the_bar_has_none(book: Path):
 
 
 def test_the_span_is_one_list_across_its_leaves(book: Path):
-    """Seven scans of Contents carry one printed list; closing and reopening a
-    `<ul>` at each leaf would break the indentation and the reader's eye at
-    boundaries that are facts about the binding."""
     t = _app(book).get("/edition/run/illustrations").text
     assert t.count("<ul class='loi'>") == 1
 
 
 def test_a_leaf_mark_shows_the_printed_folio_where_the_store_records_one(
         book: Path):
-    """The front matter is numbered in roman, which is what the leaf carries and
-    what a reader recognises — and which is not a key into the arabic folio
-    index. `source.printed_folios` is where that lives."""
+    """The front matter's roman folios are in `source.printed_folios`; they are not
+    keys into the arabic folio index."""
     doc = json.loads((book / "edition" / "loi.json").read_text())
     doc["source"]["printed_folios"] = ["xii", "xiii", "xiv"]
     _write(book, "edition/loi.json", json.dumps(doc))
@@ -187,9 +161,8 @@ def test_a_leaf_mark_shows_the_printed_folio_where_the_store_records_one(
 
 
 def test_a_mismatched_printed_folio_list_falls_back(book: Path):
-    """`printed_folios` is positional against `source.refs`. Pairing them off
-    anyway when the two disagree in length would attach a folio to the wrong
-    leaf, which is worse than showing none."""
+    """`printed_folios` is positional against `source.refs`, so a list of another
+    length would put folios on the wrong leaves."""
     doc = json.loads((book / "edition" / "loi.json").read_text())
     doc["source"]["printed_folios"] = ["xii", "xiii"]      # 2 against 3 refs
     _write(book, "edition/loi.json", json.dumps(doc))
@@ -209,8 +182,6 @@ def test_a_run_stands_in_the_listing_as_one_entry(book: Path):
 
 
 def test_prev_and_next_cross_a_run_in_one_step(book: Path):
-    """A reader walking the book meets the list once, not three times — and can
-    get back out the way they came."""
     t = _app(book).get("/edition/run/illustrations").text
     assert "/edition/page/1-013" in t and "/edition/page/1-020" in t
 
@@ -225,9 +196,7 @@ def test_the_index_names_the_run(book: Path):
 
 def test_a_resolvable_figure_number_links_and_an_ambiguous_one_does_not(
         tmp_path: Path):
-    """One number on one zone links; a number two plates both carry is printed
-    plain, because the book restarts figure numbering on every plate and picking
-    one would invent the answer the collision is reporting."""
+    """A number on one zone links; a number on two is printed plain."""
     from harness.tests.test_edition_exempt import _fig_alto, _readings
     _fig_alto(tmp_path, "1-049", [
         ("fig_1-049_001", "GraphicZone", 400, 600, 1800, 900),
@@ -235,9 +204,7 @@ def test_a_resolvable_figure_number_links_and_an_ambiguous_one_does_not(
     _fig_alto(tmp_path, "1-081", [
         ("fig_1-081_001", "GraphicZone", 400, 600, 1800, 900),
         ("fig_1-081_002", "GraphicZone-FigDesc", 2250, 600, 90, 460)])
-    # The geometry first, for all three: a caption lives on the block it captions,
-    # so the block has to exist before there is anywhere to put the text. The
-    # single-file store let these run in either order.
+    # The boxes before the readings: a caption is stored on the block it captions.
     _fig_alto(tmp_path, "1-050", [
         ("fig_1-050_001", "GraphicZone", 400, 600, 1800, 900),
         ("fig_1-050_002", "GraphicZone-FigDesc", 2250, 600, 90, 460)])
@@ -266,16 +233,9 @@ def test_a_resolvable_figure_number_links_and_an_ambiguous_one_does_not(
 
 def test_a_plates_own_numbering_does_not_collide_with_the_text_series(
         tmp_path: Path):
-    """**The regression that killed the list's first four entries.** Plate
-    figures restart at 1 on every plate, so 31 pictures in this corpus print
-    `Fig. 1`; folding them into one pool made the List of Illustrations' figures
-    1–4 look ambiguous and printed them plain, when a plate's number is only a
-    number within that plate and this list does not enumerate them at all.
-
-    So the located plate leaves come out of the pool first, exactly as
-    `figrefs.resolve` takes them out for a bare reference in prose. Here two
-    plates and one text page all carry a `Fig. 1`, and the entry links the text
-    page — the only leaf whose `1` is in the series being listed."""
+    """Figures restart at 1 on every plate, so located plate leaves leave the pool
+    first, as in `figrefs.resolve`. Two plates and a text page all carry a `Fig. 1`
+    here, and the entry links the text page."""
     for ref, cap in (("1-049", "Fig. 1. Village Uñiˊsak."),
                      ("1-051", "Fig. 1. Anui Fair."),
                      ("1-086", "Fig. 1. Bundle of Leaf-Tobacco.")):
@@ -301,15 +261,13 @@ def test_a_plates_own_numbering_does_not_collide_with_the_text_series(
     t = _app(tmp_path).get("/edition/run/illustrations").text
     assert re.search(r"href='/edition/fig/1-086/001\.png'\s+"
                      r"data-fig='1-086/001'\s+data-label='Fig\. 1'", t)
-    # …and the plates are still linked as plates, by their own join.
+    # The plates still link as plates.
     assert "data-label='Plate I'" in t and "data-label='Plate II'" in t
 
 
 def test_an_unlocated_plate_leaves_its_numbers_ambiguous(tmp_path: Path):
-    """The filter's safe direction. Which leaves are plates is `by_plate`'s
-    answer, and where it declines the leaf stays in the pool — so a number it
-    shares with a text figure goes back to printing plain rather than linking to
-    whichever of the two the fold happened to visit first."""
+    """Where `by_plate` declines, the leaf stays in the pool, and a number it shares
+    with a text figure prints plain."""
     for ref, cap in (("1-049", "Fig. 1. Village Uñiˊsak."),
                      ("1-086", "Fig. 1. Bundle of Leaf-Tobacco.")):
         _fig(tmp_path, ref, cap)
@@ -334,11 +292,8 @@ def test_an_unlocated_plate_leaves_its_numbers_ambiguous(tmp_path: Path):
 
 
 def test_every_plate_resolves_to_exactly_one_leaf():
-    """**The gate on the plate join.** A plate carries no folio and no number on
-    its own leaf; the only thing binding it to a page is a caption the printer
-    set twice, abbreviated in the list and in full under the picture. All 35
-    resolve today, and a drop is a regression in the matcher or in `gt/fig/` —
-    either way something a reader would meet as a plate that stopped linking."""
+    """A plate's leaf prints no folio and no plate number. What binds it is a caption
+    set twice, short in the list and in full under the picture."""
     import json
 
     from harness import figures as F
@@ -350,26 +305,19 @@ def test_every_plate_resolves_to_exactly_one_leaf():
 
 
 def test_a_plate_resolving_to_two_leaves_resolves_to_none(tmp_path: Path):
-    """A picture shown under the wrong plate is worse than a plate with no
-    picture, so an ambiguous match is dropped rather than picked between. An
-    earlier matcher took the best-scoring page and bound `1-227` and `1-231` to
-    each other's plates on a shared word."""
+    """A wrong picture is worse than none: taking the best-scoring page binds `1-227`
+    and `1-231` to each other's plates on a shared word."""
     from harness import figures as F
     for ref in ("1-049", "1-051"):
         _fig(tmp_path, ref, "Fig. 1. Village Uñiˊsak.")
     plate = {"kind": "plate", "number": "I", "segments": ["Village Uñiˊsak"]}
     assert F.by_plate([plate], tmp_path) == {}
-    # …and one leaf alone resolves it
     assert list(F.by_plate([plate], _only(tmp_path, "1-049"))) == ["I"]
 
 
 def test_the_plate_match_knows_nothing_about_this_book(tmp_path: Path):
-    """No `Fig. N.` strip, no title convention, nothing keyed to this volume —
-    the list's segment is a substring of the fuller caption either way. The
-    alternative considered was computing the leaf from the stated folio and its
-    parity, which is the *more* book-specific of the two: scored over the 35 it
-    gets 21 right, 8 wrong and 6 unresolved, and its wrong answers land on the
-    neighbouring plate's leaf."""
+    """The match is only that the list's segment is a substring of the caption: no
+    `Fig. N.` strip, no title convention."""
     from harness import figures as F
     _fig(tmp_path, "1-049", "Abbildung 7 — Dorf Uñiˊsak, im Winter.")
     plate = {"kind": "plate", "number": "I", "segments": ["Dorf Uñiˊsak"]}
@@ -378,8 +326,7 @@ def test_the_plate_match_knows_nothing_about_this_book(tmp_path: Path):
 
 def test_the_plate_match_folds_marks_for_comparison_only(tmp_path: Path):
     """The list sets Plate I's village `Nuˊnligren` where the under-figure
-    caption has `Nuˊnlig̣ren` — one place named twice by one printer. The fold
-    lives inside the comparison and reaches no store."""
+    caption has `Nuˊnlig̣ren`. The fold reaches no store."""
     from harness import figures as F
     _fig(tmp_path, "1-049", "Fig. 2. Village Nuˊnlig̣ren.")
     plate = {"kind": "plate", "number": "I", "segments": ["Village Nuˊnligren"]}
@@ -387,11 +334,8 @@ def test_the_plate_match_folds_marks_for_comparison_only(tmp_path: Path):
 
 
 def test_a_plate_set_in_two_boxes_links_both(tmp_path: Path):
-    """**A plate's keys are its pictures, not its figures.** Plate V is two
-    photographs under one caption, and `figure_boxes` folds them into a single
-    record keyed on the topmost — so keying the link on `key` showed the reader
-    the upper picture and silently dropped the lower. Every consumer takes
-    `ref/key` as a handle on a crop, which is a zone."""
+    """Plate V is two photographs under one caption. `figure_boxes` folds them into one
+    record keyed on the topmost, so the link takes the pictures' own keys."""
     from harness import figures as F
     from harness.tests.test_edition_exempt import _fig_alto, _readings
     _fig_alto(tmp_path, "1-123", [
@@ -416,12 +360,8 @@ def _loi(root: Path, figures: list, plates: list) -> None:
 
 def test_a_plate_referred_to_in_prose_carries_the_printed_lists_caption(
         tmp_path: Path):
-    """**The card was headed `Plate I` and said nothing else.** A plate is
-    several pictures under several captions and none of them is the plate's, so
-    the leaf cannot answer this — the printed list is where a plate's caption is
-    set, and it is the same string the list's own links hand to the card. So
-    clicking `Plate I` in a sentence and clicking it in the List of Illustrations
-    now open the one card, which is what `openFigure`'s id already implied."""
+    """A plate is several pictures under several captions, none of them the plate's own;
+    that is set in the printed list, whose links open the same card."""
     from harness.web.edition import figref_rows
     _fig(tmp_path, "1-049", "Fig. 1. Village Uñiˊsak.")
     _loi(tmp_path, [], [{"kind": "plate", "number": "I",
@@ -437,8 +377,7 @@ def test_a_plate_referred_to_in_prose_carries_the_printed_lists_caption(
 
 def test_a_figure_referred_to_in_prose_carries_the_caption_under_it(
         tmp_path: Path):
-    """A text figure's caption is the one the printer set under the picture, not
-    the abbreviation the list carries — the leaf is the store that has it."""
+    """Not the abbreviation the list carries."""
     from harness.web.edition import figref_rows
     _fig(tmp_path, "1-086", "Fig. 1. Bundle of Leaf-Tobacco.")
     _loi(tmp_path, [{"kind": "figure", "numbers": [1],
@@ -452,8 +391,7 @@ def test_a_figure_referred_to_in_prose_carries_the_caption_under_it(
 
 
 def test_another_authors_plate_carries_no_caption_either(tmp_path: Path):
-    """It is not this book's picture, so there is nothing of this book's to say
-    about it — the refusal keeps every field empty and only `why` speaks."""
+    """It is not this book's picture; only `why` is filled."""
     from harness.web.edition import figref_rows
     _fig(tmp_path, "1-049", "Fig. 1. Village Uñiˊsak.")
     _loi(tmp_path, [], [{"kind": "plate", "number": "I",
@@ -474,17 +412,13 @@ def test_another_authors_plate_carries_no_caption_either(tmp_path: Path):
 
 
 def test_a_folio_link_is_omitted_where_nothing_witnesses_it(book: Path):
-    """A dead link to the refusal page would teach a reader to stop following
-    them, so the number is printed plain instead."""
+    """The number is printed plain."""
     t = _app(book).get("/edition/run/illustrations").text
     assert "/edition/folio/17" not in t
     assert ">17<" in t or "17" in t
 
 
 def test_a_toc_entry_is_addressable_by_its_own_id(tmp_path: Path):
-    """The precursor property, on the page rather than in the locator: every
-    entry carries `toc-{id}`, so a heading has an address before chapters have
-    pages of their own — and the same address after."""
     _write(tmp_path, "edition/toc.json", json.dumps({
         "source": {"refs": ["1-007"]},
         "entries": [
@@ -505,8 +439,7 @@ def test_a_toc_entry_is_addressable_by_its_own_id(tmp_path: Path):
 
 
 def test_folio_resolves_through_the_apparatus_witness(tmp_path: Path):
-    """`authorities.json` places folio 3 on `1-023` with nothing collated —
-    the store recorded it while a human was keying the bibliography."""
+    """`authorities.json` places folio 3 on `1-023`, with no page generated."""
     _write(tmp_path, "edition/authorities.json", json.dumps({
         "source": {"refs": ["1-023"]},
         "authorities": [{"key": "steller1774", "ref": "1-023", "folio": "3",
@@ -522,11 +455,8 @@ def test_folio_resolves_through_the_apparatus_witness(tmp_path: Path):
 
 def test_a_folio_on_a_page_this_view_refuses_is_neither_linked_nor_followed(
         tmp_path: Path):
-    """Folio 20 is witnessed on `1-040`, a leaf outside every run, and the
-    Contents opens a division there. While `1-040` has no generated page it
-    404s, so the panel prints the folio plain and its route refuses rather than
-    redirecting into the 404 — a build would otherwise crawl the link and have
-    to refuse the page. Once the page is generated, both work."""
+    """Folio 20 is witnessed on `1-040`, a leaf outside every run. Until that page is
+    generated it 404s, and a build would crawl a link to it."""
     from harness.tests.test_edition import draft
     _write(tmp_path, "edition/toc.json", json.dumps({"entries": [
         {"level": 0, "title": "Introductory", "page_start": 20,
@@ -590,9 +520,8 @@ def test_an_editors_leaf_is_served_only_for_an_exempt_page(tmp_path: Path):
 
 
 def test_the_editors_leaf_never_reaches_the_pipeline(tmp_path: Path):
-    """The two resolvers must diverge on exactly the patched refs and nowhere
-    else. `zones.scan_for` is what the segmenters, the ink checks and
-    `fig crops` go through, and a sharpened leaf is manufactured evidence."""
+    """`zones.scan_for` is what the segmenters, the ink checks and `fig crops` go
+    through, and a sharpened leaf is manufactured evidence."""
     from harness import edition_ui as ui
     from harness import zones
     _exempt(tmp_path, "1-361")
@@ -603,8 +532,6 @@ def test_the_editors_leaf_never_reaches_the_pipeline(tmp_path: Path):
 
 
 def test_a_vector_leaf_wins_over_a_raster_one(tmp_path: Path):
-    """Vector first, because `1-361` may become one — a resolver that assumed a
-    raster would have to be rewritten the day it did."""
     from harness import edition_ui as ui
     _exempt(tmp_path, "1-361")
     _write(tmp_path, "edition/page-img/chukchi-1-361.png", "x")
@@ -617,9 +544,8 @@ def test_a_vector_leaf_wins_over_a_raster_one(tmp_path: Path):
 
 @pytest.fixture
 def open_list(tmp_path: Path) -> Path:
-    """Authorities Quoted over two leaves, plus one work the store records as
-    printed on a leaf the run does not cover — the case folio 9's asterism
-    admits and `3-146`'s chapter XXIII footnote bibliography actually is."""
+    """Authorities Quoted over two leaves, plus one work printed on a leaf the run does
+    not cover, as in `3-146`'s footnote bibliography."""
     _write(tmp_path, "edition/authorities.json", json.dumps({
         "source": {"refs": ["1-023", "1-024"], "count": 2,
                    "unprinted": ["priklonsky1896"]},
@@ -642,30 +568,23 @@ def open_list(tmp_path: Path) -> Path:
 
 
 def test_a_work_printed_outside_the_run_reaches_the_page(open_list: Path):
-    """The list defers to the text and the store has keyed what it defers to, so
-    the reader can follow it. Dropping the entry would leave the deferral
-    pointing at nothing this edition can reach."""
+    """The printed list defers to the text for such works."""
     body = _app(open_list).get("/edition/run/authorities").text
     assert "priklonsky1896" in body
     assert "Приклонскій" in body
 
 
 def test_the_tail_is_marked_and_not_folded_into_the_printed_list(open_list: Path):
-    """**The marker is the point.** Appended silently, the page would say that
-    the printed section contains a work it does not — exactly the conflation
-    `source.count` is kept separate from the record count to prevent."""
+    """Unmarked, the page would say the printed section contains a work it does not."""
     body = _app(open_list).get("/edition/run/authorities").text
     assert "authorities-tail" in body
     assert "not printed here" in body
-    # The tail opens after the printed list closes, never inside it.
     assert body.index("dall1870") < body.index("authorities-tail")
     assert body.index("authorities-tail") < body.index("priklonsky1896")
 
 
 def test_the_tail_does_not_join_the_runs_span(open_list: Path):
-    """`leaves` drives the scan viewer and the page's own "over N leaves" line.
-    A folio-680 entry joining it would make the run claim a leaf the printed
-    list does not contain, and the scan button would offer it as one."""
+    """`leaves` drives the scan viewer and the page's "over N leaves" line."""
     from harness.web import edition as E
     run = {"id": "authorities", "kind": "authorities",
            "refs": ["1-023", "1-024"], "source": "edition/authorities.json"}
@@ -675,9 +594,8 @@ def test_the_tail_does_not_join_the_runs_span(open_list: Path):
 
 
 def test_a_record_with_no_ref_at_all_stays_off_the_page(open_list: Path):
-    """`jochelson1905`'s case: not printed in the book's lists at all, so it has
-    no printed block to show. It exists for `find authority` to resolve a body
-    citation, and rendering it would put an empty entry on the page."""
+    """`jochelson1905` is in none of the book's lists. It exists for `find authority`
+    to resolve a body citation, and has no printed block to show."""
     doc = json.loads((open_list / "edition" / "authorities.json").read_text())
     doc["authorities"].append({"key": "jochelson1905", "ref": None,
                                "folio": None, "printed": []})
@@ -687,10 +605,8 @@ def test_a_record_with_no_ref_at_all_stays_off_the_page(open_list: Path):
 
 
 def test_the_refusal_names_what_the_reader_is_looking_at(tmp_path):
-    """`Teit's plate` under a sentence printing `Fig. 128` sends a reader looking
-    for a plate that is not there. The guard mostly caught plates until its
-    furniture was widened; it now catches runs of figures, so the reason has to
-    say which. `Ibid.` stands where a name would and takes no possessive."""
+    """The reason says figure or plate as the page does. `Ibid.` stands where a name
+    would and takes no possessive."""
     from harness.web import stores
     from harness.web.edition import figref_rows
     root = tmp_path
@@ -735,10 +651,8 @@ def _authorities(root, name="Teit", key="teit1900"):
 
 
 def test_a_refused_mark_still_says_what_the_page_prints(tmp_path):
-    """The census has to put what the page printed beside what became of it, and
-    a refused row used to carry an empty label — the page could afford that,
-    its anchor showing the numeral and the reason, and a census cannot: a blank
-    there names no reference at all."""
+    """The census shows the label beside what became of it; a blank would name no
+    reference."""
     from harness.web.edition import figref_rows
     _authorities(tmp_path)
     got = figref_rows({"figrefs": [
@@ -752,9 +666,8 @@ def test_a_refused_mark_still_says_what_the_page_prints(tmp_path):
 
 
 def test_the_census_states_are_the_four_and_nothing_else(tmp_path):
-    """One name per outcome, and the names are what a caller filters on. A fifth
-    state appearing silently would put rows in `a store declined` — the figure
-    track's worklist — that are not the figure track's to clear."""
+    """Callers filter on these names; `a store declined` is the figure track's
+    worklist."""
     from harness.web.edition import FIGREF_STATES, figref_census
     assert FIGREF_STATES == ("link", "another author's",
                              "outside the book's numbers", "a store declined")
@@ -764,8 +677,7 @@ def test_the_census_states_are_the_four_and_nothing_else(tmp_path):
 
 
 def test_the_census_skips_a_page_with_no_marks_and_one_that_is_not_there(tmp_path):
-    """`pages` counts pages that printed a reference, not pages walked — the
-    denominator a reader wants beside a mark count is where marks could be."""
+    """`pages` counts pages that printed a reference, not pages walked."""
     from harness.web.edition import figref_census
     _authorities(tmp_path)
     rep = figref_census(tmp_path, ["1-001", "1-002"])
@@ -773,9 +685,7 @@ def test_the_census_skips_a_page_with_no_marks_and_one_that_is_not_there(tmp_pat
 
 
 def test_the_census_ticks_once_per_page_walked(tmp_path):
-    """A corpus sweep is 800 pages of render-and-join and would otherwise sit
-    silent. It ticks per page *walked*, not per page that had marks, or the bar
-    would stall over a run of pages printing no reference."""
+    """Not once per page with marks, or the bar would stall where there are none."""
     from harness.web.edition import figref_census
     _authorities(tmp_path)
     seen = []
@@ -807,9 +717,7 @@ def _contents_with_front_matter(root: Path, toc_id: str = "front.introductory",
 
 
 def test_a_run_that_declares_its_entry_is_one_row_in_the_outline(tmp_path: Path):
-    """`toc_id` is the editor's word that this run *is* that Contents entry, so
-    the index shows the entry once, as the run's row, rather than the run under
-    its own title and the entry again as unlocated."""
+    """`toc_id` is the editor's word that this run is that Contents entry."""
     _contents_with_front_matter(tmp_path)
     body = _app(tmp_path).get("/edition/").text
     assert body.count("Introductory") == 1
@@ -833,8 +741,7 @@ def test_one_entry_is_one_run(tmp_path: Path):
 
 
 def test_an_authority_with_an_entry_links_as_an_entity(tmp_path: Path):
-    """A link like every other entity link: it opens the card in the sidebar and
-    previews on hover, where a bare href left the page."""
+    """`data-ref` is what opens the card in the sidebar and previews it on hover."""
     from harness.web.edition import _decorate
     e = _decorate({"key": "bogoras1904"}, "authorities", tmp_path, {},
                   {"bogoras1904": "source:bogoras1904"}, {}, base="/site")

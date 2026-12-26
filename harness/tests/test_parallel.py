@@ -1,10 +1,4 @@
-"""`pmap`: order, the serial arm, and what happens to an exception.
-
-The sweeps it serves are pure maps over pages — decode a raster, measure it, fold
-the result — so the only properties that matter are that the answers come back in
-the order they were asked for, that `jobs=1` is a real control arm rather than a
-pool of one, and that a failure still says which page it was.
-"""
+"""`pmap`: order, the serial arm, and what happens to an exception."""
 from __future__ import annotations
 
 import threading
@@ -22,11 +16,8 @@ from harness.parallel import (
 
 
 def test_results_come_back_in_input_order():
-    """Not completion order. Every caller pools into one ref-keyed table or
-    accumulates rows in scan order, so finishing order would shuffle the report by
-    which page happened to decode first."""
     def slow_for_the_first(x):
-        # The earliest item finishes last, so completion order is the reverse.
+        # The earliest item finishes last.
         threading.Event().wait(0.02 if x == 0 else 0)
         return x
     assert pmap(slow_for_the_first, range(8), jobs=4) == list(range(8))
@@ -47,13 +38,8 @@ def test_it_actually_runs_on_several_threads():
 
 
 def test_jobs_1_builds_no_pool():
-    """The control arm has to be the calling thread, not a pool of one.
-
-    The claim these changes rest on is that parallelism moves wall clock and
-    nothing else, and that is only checkable by running both sides and diffing. A
-    serial path that still went through an executor would compare the executor
-    with itself — the shape this project keeps meeting and keeps refusing.
-    """
+    """A pooled run is checked by diffing it against `--jobs 1`, so the serial arm must
+    be the calling thread, not a pool of one."""
     main = threading.get_ident()
     assert pmap(lambda _: threading.get_ident(), range(4), jobs=1) == [main] * 4
 
@@ -69,9 +55,8 @@ def test_an_empty_work_list_is_not_an_error():
 
 @pytest.mark.parametrize("jobs", [1, 4])
 def test_a_failure_names_the_item_and_keeps_its_type(jobs):
-    """The type is preserved on purpose: `cli.main` catches four concrete
-    exception types to turn them into a one-line `ERROR:` rather than a
-    traceback, so wrapping would route every in-sweep failure past that."""
+    """`cli.main` turns a few concrete types into a one-line `ERROR:`; a wrapper would
+    get past it."""
     def boom(ref):
         if ref == "1-049":
             raise FileNotFoundError("no raster")
@@ -94,10 +79,8 @@ def test_zero_jobs_is_a_usage_error():
 
 # ------------------------------------------------------ tick, and what it costs
 #
-# `pmap` moved from `pool.map` to `submit` + `as_completed` so it could report
-# completions. That swap put two previously-free properties in the hands of this
-# file: ordering (results now land by submission index rather than being yielded
-# in order) and which failure surfaces (completion order is not item order).
+# `pmap` uses `submit` + `as_completed`, to report completions, so ordering and which
+# failure surfaces are its own to keep.
 
 
 @pytest.mark.parametrize("jobs", [1, 4])
@@ -113,12 +96,7 @@ def test_tick_fires_once_per_item_with_a_running_count(jobs):
 
 
 def test_tick_is_called_on_the_calling_thread():
-    """The whole reason for `as_completed` over a counter inside `_call`.
-
-    A callback running on N workers would be display work on the critical path,
-    with a shared object touched concurrently to do it — and rich's Progress
-    would be that object.
-    """
+    """On the workers, rich's Progress would be touched concurrently."""
     here = threading.current_thread()
     threads = []
     pmap(lambda x: x, range(8), 4,
@@ -127,9 +105,6 @@ def test_tick_is_called_on_the_calling_thread():
 
 
 def test_results_stay_ordered_when_completion_order_is_reversed():
-    """`as_completed` yields by completion, so ordering is now this module's
-    problem rather than `pool.map`'s. Reversed sleeps make the last item finish
-    first, which is the case a naive append would get wrong every time."""
     import time
 
     def slow(i):
@@ -140,13 +115,8 @@ def test_results_stay_ordered_when_completion_order_is_reversed():
 
 
 def test_the_earliest_item_wins_not_the_earliest_failure():
-    """`pool.map` surfaced the exception of the earliest *item* that failed.
-    Completion order would surface the earliest to *finish*, so over 832 pages a
-    sweep could start naming a different page than it used to — a change nothing
-    else would report, in the message whose whole job is saying which page.
-
-    Item 5 fails instantly; item 1 fails slowly. The report must say 1.
-    """
+    """Item 5 fails instantly, item 1 slowly, and the report says 1: which page a sweep
+    names must not depend on which finished first."""
     import time
 
     def fn(i):
@@ -162,8 +132,6 @@ def test_the_earliest_item_wins_not_the_earliest_failure():
 
 
 def test_no_tick_is_the_same_map_it_always_was():
-    """The benched sweeps are diffed against `--jobs 1`; a bar that changed the
-    answer would invalidate every one of those numbers."""
     assert pmap(str, range(20), 4) == pmap(str, range(20), 1) == \
         [str(i) for i in range(20)]
 
@@ -172,9 +140,7 @@ def test_no_tick_is_the_same_map_it_always_was():
 
 
 def test_ptrack_ticks_after_the_body_not_before():
-    """The count is work *finished*, which is what `pmap` reports too. On `ocr
-    predict` the difference is a whole page — seventeen seconds of claiming to
-    have done something that has not started."""
+    """The count is work finished, as `pmap`'s is."""
     order = []
     for x in ptrack("ab", lambda item, done, total: order.append(("tick", item))):
         order.append(("body", x))
@@ -188,11 +154,8 @@ def test_ptrack_without_a_tick_is_just_the_items():
 
 # --- pchunks: the same contract, in processes ---------------------------------
 #
-# A separate pool because the work it serves holds the GIL: `pymupdf`'s page read
-# is C-level, CPU-bound and does not release it, so threads made `scans extract`
-# *slower* (20.6 s serial, 22.6 s on four threads) where processes took it to
-# 2.9 s on eight. These hold the same three properties `pmap`'s tests do, since a
-# pool that reorders or swallows is no safer for being made of processes.
+# Processes, because `pymupdf`'s page read holds the GIL: threads make `scans extract`
+# slower.
 
 
 def _double(chunk):
@@ -211,8 +174,6 @@ def test_pchunks_returns_chunks_in_submission_order():
 
 
 def test_pchunks_jobs_1_builds_no_pool():
-    """The control arm. It must run in *this* process, or a `--jobs 1` run is not
-    the thing the pooled run is being diffed against."""
     import os
     got = pchunks(lambda c: os.getpid(), [(1,), (2,)], jobs=1)
     assert got == [os.getpid(), os.getpid()]
@@ -220,8 +181,7 @@ def test_pchunks_jobs_1_builds_no_pool():
 
 @pytest.mark.parametrize("jobs", [1, 3])
 def test_pchunks_reports_the_earliest_failing_chunk(jobs):
-    """Item order, not completion order — `pmap`'s rule and for its reason: which
-    page a sweep names must not depend on which worker finished first."""
+    """Item order, not completion order, as in `pmap`."""
     with pytest.raises(ValueError, match="chunk with 3"):
         pchunks(_boom, [(1,), (3,), (5,)], jobs=jobs)
 

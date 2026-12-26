@@ -1,20 +1,9 @@
 """The entity record and the rectangle pair, held to their declared key sets.
 
-Companion to `test_line_record.py`, and the two records are here rather than
-there because they are the *opposite* trade and saying so is the point.
-
-**The line record is TOON-flat and must stay so**: one ragged record
-de-tabularizes the whole table for a collating model. An **entity** record holds
-three lists and is rendered as a document, never a row — so raggedness costs it
-nothing, and the constraint worth stating is a different one: that `parse` and
-`load` return genuinely different shapes, and code holding the first must not
-reach for the second's keys.
-
-The **rect pair** is a third case again. ALTO stores a box as origin-plus-extent
-because the store is the record; every geometric consumer wants corners, because
-overlap and containment are comparisons of edges. Both spellings are correct and
-`to_rect` is the conversion — which existed three times, written out identically,
-and whose underlying arithmetic appears at eighteen sites in all.
+An entity's `parse` and `load` return different shapes, and code holding the first must
+not reach for the second's keys. ALTO stores a box as origin and extent, geometry wants
+corners, and `to_rect` is the one conversion. (The line record is
+`test_line_record.py`'s.)
 """
 from __future__ import annotations
 
@@ -57,11 +46,8 @@ def test_every_loaded_record_has_the_full_key_set(store):
 
 
 def test_a_parsed_record_has_only_its_own_half(store):
-    """**The distinction the split exists for.** `parse` reads one file's text and
-    knows nothing about where that file sits; `load` adds the three facts only
-    the walk can supply. So a `parse` result has no `path`, and
-    `cli/_entity.py` binds one at two sites — today neither subscripts `path`,
-    which is luck rather than design. This is what makes it a stated rule."""
+    """`parse` reads one file's text; `load` adds what only the walk knows, `path`
+    among it."""
     rec = next(iter(store.values()))
     got = parse(Path(rec["path"]).read_text(encoding="utf-8"), where=rec["path"])
     assert tuple(got) == PARSE_FIELDS
@@ -72,7 +58,7 @@ def test_a_parsed_record_has_only_its_own_half(store):
 
 
 def test_alias_rows_keep_their_own_closed_set(store):
-    """One level down, and this one *is* emitted as a table by `entity show`."""
+    """`entity show` emits these as a table."""
     rows = [t for rec in store.values() for t in rec["aliases"]]
     assert rows, "no alias rows in the store"
     for t in rows:
@@ -80,9 +66,7 @@ def test_alias_rows_keep_their_own_closed_set(store):
 
 
 def test_an_unstated_language_is_empty_never_absent(store):
-    """`lang: ""` is a claim the store makes on purpose — most of the table is
-    the book's own English, where saying so adds nothing. Absent would be a
-    different statement, and a ragged row besides."""
+    """`lang: ""` is the book's own English, most of the table."""
     rows = [t for rec in store.values() for t in rec["aliases"]]
     assert any(t["lang"] == "" for t in rows), "no unstated languages at all?"
     assert all(isinstance(t["lang"], str) for t in rows)
@@ -108,10 +92,6 @@ def test_points_ride_along_only_when_asked():
 
 
 def test_a_block_without_points_still_converts_when_asked():
-    """`NotRequired` rather than stamped `None`: the key is genuinely optional
-    here, because these records are not emitted as a TOON table and a ragged set
-    costs nothing. Copying `LineRec`'s stamping into a place with no encoder
-    behind it would be cargo-culting a constraint."""
     b = {"id": "z1", "label": "L", "hpos": 0, "vpos": 0, "width": 1, "height": 1}
     assert to_rect(b, with_points=True)["points"] is None
 
@@ -127,13 +107,9 @@ def test_read_blocks_returns_the_declared_shape():
 
 
 def test_read_zones_goes_through_the_one_conversion():
-    """`zones.read_zones` built this dict literally and identically to two other
-    sites. It routes through `to_rect` now, so the three cannot drift — which is
-    `crop_name`'s rule: one function where several callers must agree exactly."""
     from harness import zones
 
-    # The first *keyed* page, not the first file: a plate or a blank is a real
-    # leaf with no zones at all, and picking one would test nothing.
+    # The first keyed page, not the first file: a plate or a blank has no zones.
     ref = got = None
     for p in sorted((PROJECT / "gt" / "zones").glob("chukchi-*.xml"))[:40]:
         ref = p.stem.replace("chukchi-", "")

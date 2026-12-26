@@ -1,23 +1,8 @@
-"""`ocr corrections` — what readers get wrong, aggregated across adjudicated pages.
+"""`ocr corrections`: what readers get wrong, aggregated across adjudicated pages.
 
-It lives in `review.py` and in the `ocr` group rather than under `proposal`
-because it reads **both** `proposal.json` and `decision.json`, and only that
-module owns both — `proposal_check` knows the proposal half alone.
-
-Two properties carry the design and both are pinned here.
-
-**Opcodes run over NFD text**, so a dropped combining mark ranks as an insert of
-the mark itself rather than as a replacement of its host word. That is what makes
-the ranking legible at all: 37 dropped dots-below over eight pages collapse to one
-row, where a word-level diff would have scattered them across 37 unmatchable ones.
-
-**`--since` is not a convenience.** The store spans the project's own history, and
-its leading class is 117 straight apostrophes on two pages keyed before a bare
-apostrophe became its own unconditional error — a class that cannot recur in that
-form. An unscoped run therefore reads as a live error profile when it is partly
-archaeology. A page carrying no `saved_at` is excluded *and named*, never dropped:
-dropped, it would be indistinguishable from a page with nothing to report, which
-is the blank-vs-`?` rule `_ink_cache.json` states for the zone editor's page list.
+The diff runs over NFD characters, so a dropped mark is one row whatever word it was
+dropped from. `--since` leaves out pages keyed under older rules, and names a page
+with no `saved_at` rather than dropping it.
 """
 from __future__ import annotations
 
@@ -49,12 +34,7 @@ def _row(rep, change):
 
 
 def test_a_dropped_dot_below_is_an_insert_of_the_mark(tmp_path):
-    """The whole reason the diff is character-level and NFD.
-
-    `g` -> `g̣` is an *insertion of U+0323*, not a replacement of `g̣ɪnuˊn`. Word-level
-    or NFC-level, the same defect on two different stems would be two rows and
-    neither would ever reach the top of a frequency table.
-    """
+    """One defect on two stems is one row: an insertion of U+0323."""
     _page(tmp_path, "1-001",
           {"0": "vaˊɪrgɪt", "1": "gɪnuˊn"},
           {"0": "vaˊɪrg̣ɪt", "1": "g̣ɪnuˊn"})
@@ -66,13 +46,7 @@ def test_a_dropped_dot_below_is_an_insert_of_the_mark(tmp_path):
 
 
 def test_a_whole_line_rewrite_collapses_to_a_size(tmp_path):
-    """A retype must not mint a row nothing else can ever match.
-
-    Uncapped, every rewritten line becomes its own unique `change` string and the
-    table degrades from a frequency ranking into a list of one-offs — the same
-    failure `zones check`'s adjacent-band merge exists to prevent, where 38 rows
-    for one missing region buried the finding.
-    """
+    """Spelled out, every rewritten line would be a row nothing else can match."""
     _page(tmp_path, "1-001",
           {"0": "Eččaiˊ . . . . . . . . . . ."},
           {"0": "ᴇččaiˊ"})
@@ -101,10 +75,7 @@ def test_since_excludes_an_earlier_page(tmp_path):
 
 
 def test_an_unstamped_page_under_since_is_named_not_dropped(tmp_path):
-    """Excluded silently, it would read as a page with nothing to report.
-
-    The two states must not draw in the same column — see the module docstring.
-    """
+    """Excluded silently, it would read as a page with nothing to report."""
     _page(tmp_path, "1-001", {"0": "gɪ"}, {"0": "g̣ɪ"}, saved_at=None)
     rep = corrections(tmp_path, since="2026-07-31")
     assert rep["pages_read"] == 0
@@ -112,7 +83,6 @@ def test_an_unstamped_page_under_since_is_named_not_dropped(tmp_path):
 
 
 def test_no_since_reads_an_unstamped_page_normally(tmp_path):
-    """The exclusion belongs to `--since`, not to the verb."""
     _page(tmp_path, "1-001", {"0": "gɪ"}, {"0": "g̣ɪ"}, saved_at=None)
     rep = corrections(tmp_path)
     assert rep["pages_read"] == 1
@@ -126,7 +96,6 @@ def test_refs_scopes_the_walk(tmp_path):
 
 
 def test_a_page_without_a_decision_is_not_read(tmp_path):
-    """2-030 is the live instance: adjudicated by an earlier route, no proposal."""
     d = tmp_path / "review" / "1-001"
     d.mkdir(parents=True)
     (d / "proposal.json").write_text('{"lines": {"0": {"text": "x"}}}',
@@ -135,12 +104,8 @@ def test_a_page_without_a_decision_is_not_read(tmp_path):
 
 
 def test_every_cell_is_scalar_so_the_toon_table_stays_tabular(tmp_path):
-    """`pages` is space-joined, the `suggest_native_forms` precedent.
-
-    One list-valued cell degrades the whole record list from a header plus rows
-    to the verbose nested form (`harness/emit.py`), which is the encoding this
-    project chose TOON to avoid.
-    """
+    """One list-valued cell would turn the whole table into TOON's nested form, so
+    `pages` is space-joined."""
     _page(tmp_path, "1-001", {"0": "gɪ"}, {"0": "g̣ɪ"})
     _page(tmp_path, "1-002", {"0": "gɪ"}, {"0": "g̣ɪ"})
     rep = corrections(tmp_path)
@@ -152,12 +117,7 @@ def test_every_cell_is_scalar_so_the_toon_table_stays_tabular(tmp_path):
 
 
 def test_precomposed_input_is_normalized_before_diffing(tmp_path):
-    """A proposal keyed NFC and a decision keyed NFD are not a correction.
-
-    Without the normalize this reports a spurious replacement on every page whose
-    two files happened to be written by different tools — and `set_field` writes
-    NFD while a hand-authored proposal may not.
-    """
+    """`set_field` writes NFD; a hand-authored proposal may not."""
     nfc = unicodedata.normalize("NFC", "ä")
     nfd = unicodedata.normalize("NFD", "ä")
     assert nfc != nfd

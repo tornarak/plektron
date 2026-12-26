@@ -1,20 +1,4 @@
-"""`gt/zones/` store I/O: the ALTO round trip, the split lists, the exemptions.
-
-The properties tested here are the ones a later reader will assume without
-checking. Two matter more than the rest.
-
-**Labels resolve through TAGREFS, never through the tag ID.** The ids are assigned
-per export, and hardcoding them cost a migration once — one that "quietly became a
-no-op and reported success" (`git log -- tools/strip_graphiczone_lines.py`).
-`test_labels_survive_renumbered_tag_ids` perturbs every id in a written file and
-demands the labels still come back, which is the only form of that test that would
-have failed then.
-
-**A file with no blocks is a record, not an absence.** A plate has no text column,
-so its correct segmentation is zero zones; a page nobody opened is also zero zones.
-Only the file's existence separates them, which is why `has_zones` asks about the
-file and why the UI never writes one on navigation.
-"""
+"""`gt/zones/` store I/O: the ALTO round trip, the split lists, the exemptions."""
 from __future__ import annotations
 
 import json
@@ -29,7 +13,7 @@ from harness import zones as zn
 
 def make_scan(tmp_path: Path, ref: str = "1-048",
               size: tuple[int, int] = (2824, 3897)) -> Path:
-    """A raster of the right dimensions. Page dims are read from it, not assumed."""
+    """A raster of the right dimensions; page dims are read from it."""
     return write_scan(tmp_path, ref, size)
 
 
@@ -53,8 +37,8 @@ def test_round_trip_preserves_labels_and_geometry(tmp_path):
 
 
 def test_labels_survive_renumbered_tag_ids(tmp_path):
-    """The invariant that has already failed once in this repo, tested the only
-    way that would have caught it: rewrite every tag id and re-read."""
+    """Tag ids are assigned per export, so labels resolve through TAGREFS and never
+    through a fixed id."""
     make_scan(tmp_path)
     zn.save_zones("1-048", sample(), tmp_path)
     p = zn.alto_for("1-048", tmp_path)
@@ -74,8 +58,7 @@ def test_labels_survive_renumbered_tag_ids(tmp_path):
 
 
 def test_page_dims_come_from_the_raster(tmp_path):
-    """Not from a per-part table. Part 3's pages are 2481x3508 and part 1's are
-    not, and a wrong Page box silently rescales every coordinate downstream."""
+    """A wrong Page box silently rescales every coordinate downstream."""
     make_scan(tmp_path, "3-005", (2481, 3508))
     zn.save_zones("3-005", [{"label": "MainZone-P", "x0": 310, "y0": 400,
                              "x1": 2109, "y1": 1200}], tmp_path)
@@ -94,8 +77,7 @@ def test_blocks_carry_the_provenance_prefix(tmp_path):
 
 
 def test_no_textlines_are_written(tmp_path):
-    """These are regions. A line-level witness would be a second claim about the
-    page that nothing here verified — the reason gt/fig/ carries none either."""
+    """These are regions; lines would be a second claim that nothing here verified."""
     make_scan(tmp_path)
     zn.save_zones("1-048", sample(), tmp_path)
     tree = etree.parse(str(zn.alto_for("1-048", tmp_path)))
@@ -112,7 +94,7 @@ def test_only_used_labels_are_declared(tmp_path):
 
 
 def test_zones_are_written_in_reading_order(tmp_path):
-    """Input arrives in click order, which is not top-to-bottom after an insert."""
+    """Input arrives in click order."""
     make_scan(tmp_path)
     zn.save_zones("1-048", list(reversed(sample())), tmp_path)
     got = zn.read_zones("1-048", tmp_path)
@@ -120,14 +102,8 @@ def test_zones_are_written_in_reading_order(tmp_path):
 
 
 def test_ruling_a_leaf_records_the_mark_and_no_file(tmp_path):
-    """**`exempt => no zones`**, and the mark is the whole record.
-
-    This asserted the opposite until the leaf kinds settled what an exempt page
-    is: an empty ALTO used to be how "a plate's correct segmentation is zero
-    zones" was said, and `has_zones` was how a caller asked whether a human had
-    been through. Both jobs moved to the split mark, and the file became one fact
-    stated twice with the weaker spelling surviving a `cp -r`. `keyed` is the
-    predicate for "settled" now; `has_zones` is only ever about the file."""
+    """The split mark is the whole record. `keyed` asks whether a page is settled;
+    `has_zones` only whether there is a file."""
     make_scan(tmp_path, "1-001")
     assert zn.keyed("1-001", tmp_path) is False
     zn.save_zones("1-001", [], tmp_path, split="plate")
@@ -152,7 +128,7 @@ def test_resave_keeps_the_previous_version(tmp_path):
 
 
 def test_every_save_appends_to_the_journal(tmp_path):
-    """`.prev` is one deep; two saves in a row destroy it. Nothing destroys this."""
+    """`.prev` is one deep, so two saves in a row destroy it."""
     make_scan(tmp_path)
     zn.save_zones("1-048", sample(), tmp_path, stamp="2026-07-31T10:00:00+0000")
     zn.save_zones("1-048", sample()[:2], tmp_path, stamp="2026-07-31T10:01:00+0000")
@@ -176,8 +152,7 @@ def test_missing_raster_refuses_rather_than_guessing_dimensions(tmp_path):
 # ------------------------------------------------------------------- the split
 
 def test_a_saved_page_defaults_to_train(tmp_path):
-    """Held out has to be deliberate — a default of eval would quietly shrink
-    the training set as keying proceeds."""
+    """Holding a page out has to be deliberate."""
     make_scan(tmp_path)
     zn.save_zones("1-048", sample(), tmp_path)
     assert zn.load_splits(tmp_path) == {"1-048": "train"}
@@ -196,7 +171,6 @@ def test_split_marking_never_leaves_a_ref_in_both_lists(tmp_path):
 
 
 def test_resaving_does_not_reset_an_existing_mark(tmp_path):
-    """Keying a page again must not silently pull it back into training."""
     make_scan(tmp_path)
     zn.save_zones("1-048", sample(), tmp_path)
     zn.set_split("1-048", "eval", tmp_path)
@@ -219,7 +193,6 @@ def test_lists_stay_in_page_order(tmp_path):
 
 
 def test_a_ref_in_both_lists_resolves_to_eval(tmp_path):
-    """The safe reading of a contradiction is the one that honours the exclusion."""
     zn.zone_dir(tmp_path).mkdir(parents=True)
     (zn.zone_dir(tmp_path) / zn.TRAIN_LST).write_text("chukchi-1-048.xml\n")
     (zn.zone_dir(tmp_path) / zn.EVAL_LST).write_text("chukchi-1-048.xml\n")
@@ -227,9 +200,8 @@ def test_a_ref_in_both_lists_resolves_to_eval(tmp_path):
 
 
 def test_a_leaf_kind_wins_over_every_other_list(tmp_path):
-    """Most exclusionary wins. Every one of these lists exists to keep pages out
-    of something, so a contradiction resolves to the exclusion — never to
-    training on a plate."""
+    """A contradiction resolves to the most exclusionary list, never to training on a
+    plate."""
     zn.zone_dir(tmp_path).mkdir(parents=True)
     for lst in (zn.TRAIN_LST, zn.EVAL_LST, "_plate.lst"):
         (zn.zone_dir(tmp_path) / lst).write_text("chukchi-1-049.xml\n")
@@ -237,37 +209,25 @@ def test_a_leaf_kind_wins_over_every_other_list(tmp_path):
 
 
 def test_is_exempt_answers_for_a_page_nobody_has_marked(tmp_path):
-    """Three states, and the predicate must not collapse the third into the first.
-
-    Unmarked is *not reached yet*; `train`/`eval` are text pages; a leaf kind is a
-    ruling. `is_exempt` answers False for the first two and True only for the
-    third — so an unkeyed page can never be mistaken for one a human ruled out,
-    which is the distinction the three lists exist to keep.
-    """
+    """Unmarked is not reached yet, `train`/`eval` are text pages, a leaf kind is a
+    ruling: only the last is exempt."""
     zn.zone_dir(tmp_path).mkdir(parents=True)
-    assert zn.is_exempt("1-048", tmp_path) is False      # nobody has looked
+    assert zn.is_exempt("1-048", tmp_path) is False
     (zn.zone_dir(tmp_path) / zn.TRAIN_LST).write_text("chukchi-1-048.xml\n")
     assert zn.is_exempt("1-048", tmp_path) is False
     zn.set_split("1-048", "blank", tmp_path)
     assert zn.is_exempt("1-048", tmp_path) is True
-    # The splits a caller already holds are the same answer, not a cheaper one.
     assert zn.is_exempt("1-048", tmp_path,
                         splits=zn.load_splits(tmp_path)) is True
 
 
 @pytest.mark.parametrize("kind", zn.LEAF_KINDS)
 def test_a_page_can_be_ruled_any_leaf_kind(tmp_path, kind):
-    """Looked at, ruled out, and *said what it is*. A different statement from
-    'keyed and holds nothing', and a very different one from 'not reached yet'.
-
-    Over the whole vocabulary rather than one member, because the list a kind
-    lands in is derived from its name — so a kind whose file the store could not
-    write would be silently unreachable rather than raising."""
+    """Every kind, because the list a kind lands in is derived from its name."""
     make_scan(tmp_path, "1-049")
     zn.save_zones("1-049", [], tmp_path, split=kind)
     assert zn.load_splits(tmp_path) == {"1-049": kind}
     assert zn.is_exempt("1-049", tmp_path) is True
-    # Settled, and holding nothing: the ruling is the record and the store is empty.
     assert zn.keyed("1-049", tmp_path) is True
     assert zn.has_zones("1-049", tmp_path) is False
     assert (zn.zone_dir(tmp_path) / f"_{kind}.lst").read_text() \
@@ -285,10 +245,8 @@ def test_ruling_a_leaf_removes_it_from_training(tmp_path):
 
 
 def test_re_ruling_a_leaf_leaves_no_member_behind(tmp_path):
-    """`set_split` sweeps every list, not the pair it is moving between — so a
-    leaf re-ruled from `plate` to `blank` is in exactly one. Two kinds share a
-    rank, so a leaf left in both would resolve by `SPLITS` order rather than by
-    the human's last act, and would keep resolving that way silently."""
+    """Leaf kinds share a rank, so a leaf left in two lists would resolve by `SPLITS`
+    order and not by the human's last act."""
     make_scan(tmp_path, "1-049")
     zn.save_zones("1-049", [], tmp_path, split="plate")
     zn.set_split("1-049", "blank", tmp_path)
@@ -315,7 +273,7 @@ def test_clearing_an_exemption_removes_the_ref(tmp_path):
 
 
 def test_exempt_file_about_key_is_not_a_ref(tmp_path):
-    """The file explains itself in-band; that note must not read back as a page."""
+    """The file explains itself in-band."""
     zn.set_exempt("1-048", ["title-first"], tmp_path)
     raw = json.loads((zn.zone_dir(tmp_path) / zn.RULE_EXEMPT_JSON).read_text())
     assert "_about" in raw
@@ -331,10 +289,7 @@ def test_save_can_set_split_and_exempt_together(tmp_path):
 
 
 def test_zone_refs_lists_keyed_pages_in_page_order(tmp_path):
-    """**Keyed text pages, which is what the store holds a file for.** These were
-    ruled plates and so held an empty ALTO apiece; under `exempt => no zones` a
-    ruled leaf holds nothing, so the pages have to carry real zones for this to
-    be a test of the ordering rather than of the exemption."""
+    """The pages carry real zones, since a ruled leaf holds no file."""
     for ref in ("3-005", "1-048", "1-151"):
         make_scan(tmp_path, ref, (2481, 3508) if ref.startswith("3") else (2824, 3897))
         zn.save_zones(ref, sample()[:1], tmp_path)

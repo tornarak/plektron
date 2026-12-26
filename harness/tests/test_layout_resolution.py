@@ -38,8 +38,7 @@ def test_a_named_root_with_a_manifest_is_that_text(tmp_path):
 
 def test_a_named_root_without_one_refuses_and_never_falls_back_to_the_cwd(
         tmp_path, monkeypatch):
-    """A mistyped root that ran on whatever project the shell was in would write to
-    the wrong book, so a text under the cwd must not rescue it."""
+    """A mistyped root would otherwise write to the wrong book."""
     monkeypatch.chdir(write_project(tmp_path / "here"))
     with pytest.raises(ProjectError, match="no project.json"):
         project_root(tmp_path / "typo")
@@ -85,8 +84,7 @@ def test_the_cli_exits_2_outside_a_text_and_the_repo_groups_still_answer(capsys)
 
 
 def test_verbs_reads_the_harness_reference_whatever_root_names(capsys):
-    """A reading pass types `--root jesup/bogoras-materials` on every call, and
-    `verbs show` looked for `harness/VERBS.md` under it."""
+    """A reading pass types `--root jesup/bogoras-materials` on every call."""
     text = repo_root() / "jesup" / "bogoras-materials"
     assert cli.main(["verbs", "show", "tei generate", "--root", str(text)]) == 0
     assert "### tei generate" in capsys.readouterr().out
@@ -145,10 +143,8 @@ def test_two_texts_sharing_a_stem_are_found(tmp_path):
 
 
 def test_an_alias_table_licenses_the_rule_on_its_own_text_only(tmp_path):
-    """The identity is ratified once, for the workspace; what a form means is a
-    fact about a book, so a text's table links on that text's pages alone, and the
-    next book's pages are asked about instead of linked on a judgement nobody
-    made about them. Ratifying from that book ratifies its own table."""
+    """The identity is ratified once, for the workspace; what a form means is a fact about
+    a book. Ratifying from a book ratifies its own table."""
     chukchi, koryak = _workspace_with(tmp_path, "chukchi", "koryak")
     f = tmp_path / "ws" / "edition" / "entities" / "place" / "markova.md"
     f.parent.mkdir(parents=True)
@@ -207,15 +203,13 @@ def test_a_manifest_declares_its_prose_language_from_the_table(tmp_path):
 
 
 def test_a_books_prose_is_never_in_a_tier1_language(tmp_path):
-    """A Tier-1 base would make every unmarked span a native form, which is the
-    firewall's whole question answered by a manifest default."""
+    """A Tier-1 base would make every unmarked span a native form."""
     with pytest.raises(ProjectError, match="Tier-1"):
         lang(_manifest(tmp_path, lang="ckt"))
 
 
 def test_a_manifest_naming_a_notation_is_refused_and_told_where_the_rules_are(tmp_path):
-    """The rules are the text's `config/keying.json` over its workspace's; a name
-    for them beside that would be the same fact stated twice."""
+    """The rules are the text's `config/keying.json` over its workspace's."""
     with pytest.raises(ProjectError, match="config/keying.json"):
         project(_manifest(tmp_path / "k", notation="kolyma-1900"))
 

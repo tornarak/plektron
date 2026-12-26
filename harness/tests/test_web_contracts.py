@@ -1,29 +1,12 @@
 """What the browser posts, and what the server declares it will accept.
 
-**Both halves of this contract are written by hand in two files that do not import
-each other**, and nothing checked they agreed. The editors' request models were
-written from memory when `webui.py` was split into `harness/web/`, and the zones
-save model got three fields wrong at once — `exempt` declared a bool where the
-client sends the list of exempted order rules, `anchor` where it sends `nudge`,
-`figures` where it sends `figs`.
+The client's body and the server's model are written by hand in two files that do not
+import each other. Each case below is one endpoint's real client body, copied from the
+`.js` that builds it. The model must accept it and drop none of it: Pydantic drops an
+undeclared field silently, and the save would still return 200.
 
-Only the first of those was loud. It made every save a 422, so `Enter` did nothing
-and the editor was unusable. The other two were the dangerous kind: **Pydantic
-drops undeclared fields silently**, so the save would have returned 200 while
-discarding the column nudge and the entire figure track. A save that reports
-success and writes less than it was given is precisely the fluent-nonsense shape
-this project is arranged against.
-
-So each case below is one endpoint's real client body — copied from the `.js` that
-builds it — and the assertion is in two directions: the model must **accept** it,
-and must not **drop** any of it. A field the server does not want is a field the
-client should stop sending; either way the two files have to be changed together,
-which is the property that was missing.
-
-The model checks are pure — they build a request object and look at it. The route
-checks at the foot go through the real router, and every one of them runs against
-a `tmp_path` root: `gt/zones/` is a tracked store, and somebody may have the page
-open in a browser while this suite runs.
+The route checks at the foot run against a `tmp_path` root: `gt/zones/` is a tracked
+store, and somebody may have the page open while the suite runs.
 """
 from __future__ import annotations
 
@@ -38,15 +21,14 @@ ZONE = {"label": "MainZone-P", "y0": 100, "y1": 200,
         "column": 0, "x0": 307, "x1": 2085}
 
 #: `(name, model, body the client sends, fields the consumer reads)`.
-#: The last column is what the *server-side* function pulls out of the payload, so
-#: a field can be listed there and absent from the body — `figs` is, deliberately.
+#: The last column is what the server-side function pulls out of the payload.
 CASES = [
     # static/js/zones.js `save()`, zone track only.
     ("zones /save", Z.Save,
      {"ref": "1-097", "split": "train", "exempt": ["order"], "nudge": 4,
       "ink_exempt": [{"y0": 10, "y1": 20}], "zones": [ZONE]},
      ("ref", "split", "exempt", "nudge", "ink_exempt", "zones")),
-    # …and with the figure track touched, which adds three more keys.
+    # With the figure track touched, which adds three more keys.
     ("zones /save +figs", Z.Save,
      {"ref": "1-097", "split": "train", "exempt": [], "nudge": 0,
       "ink_exempt": [], "zones": [ZONE], "fig_ids": "gt",
@@ -83,16 +65,12 @@ CASES = [
 @pytest.mark.parametrize("name,model,body,reads",
                          CASES, ids=[c[0] for c in CASES])
 def test_the_model_accepts_what_the_client_sends(name, model, body, reads):
-    """The loud half. A rejected field is a 422 and a dead editor."""
     model(**body)
 
 
 @pytest.mark.parametrize("name,model,body,reads",
                          CASES, ids=[c[0] for c in CASES])
 def test_the_model_drops_nothing_the_client_sends(name, model, body, reads):
-    """The quiet half, and the one worth having. An undeclared field does not
-    raise — it vanishes, and the save returns 200 having written less than it was
-    handed."""
     got = model(**body).model_dump()
     assert sorted(set(body) - set(got)) == []
 
@@ -100,26 +78,16 @@ def test_the_model_drops_nothing_the_client_sends(name, model, body, reads):
 @pytest.mark.parametrize("name,model,body,reads",
                          CASES, ids=[c[0] for c in CASES])
 def test_the_model_carries_what_the_server_reads(name, model, body, reads):
-    """The third direction: a field the consumer looks for and the model never
-    declares can only ever be its default. `_new` reading `aliases` off a model
-    that had no such field is how an entity would have been written with the
-    placeholder alias row and looked finished."""
+    """A field the consumer looks for and the model does not declare can only ever be
+    its default."""
     missing = [f for f in reads if f not in model.model_fields]
     assert missing == [], f"{name}: consumer reads {missing}, model declares none"
 
 
 def test_an_untouched_figure_track_sends_no_figs_key():
-    """**Presence is the signal, so the default must not be a value.**
-    `zones_ui.save_payload` asks `"figs" not in payload` to decide whether the
-    figure store is touched at all — because `zones blot` keys its training
-    rasters off `gt/fig/`'s mtimes, and rewriting 252 identical files during
-    ordinary zone keying would stale every one of them.
-
-    A `list[dict] = []` default would put the key in every dump. On a figure-less
-    page that is worse than wasteful: the store refuses an empty figure file on
-    purpose ("absence of the file is how this store records 'no figures here'"),
-    so the save would fail outright on the ordinary case.
-    """
+    """`zones_ui.save_payload` asks `"figs" not in payload` to decide whether to touch
+    the figure store, so a default must not put the key in the dump. The store refuses
+    an empty figure file, and `zones blot` keys its rasters off `gt/fig/`'s mtimes."""
     body = {"ref": "1-097", "split": "train", "exempt": [], "nudge": 0,
             "ink_exempt": [], "zones": [ZONE]}
     assert "figs" not in Z.Save(**body).model_dump(exclude_unset=True)
@@ -128,8 +96,7 @@ def test_an_untouched_figure_track_sends_no_figs_key():
 
 
 def test_the_save_route_dumps_only_what_was_set():
-    """The route's half of the pair above. `model_dump()` without
-    `exclude_unset` reinstates every default and undoes it."""
+    """`model_dump()` without `exclude_unset` puts every default back."""
     import inspect
     src = inspect.getsource(Z.save)
     assert "exclude_unset=True" in src
@@ -137,20 +104,13 @@ def test_the_save_route_dumps_only_what_was_set():
 
 # --- through the route, not past it ------------------------------------------
 #
-# The existing zones tests call `save_payload` directly, which is exactly why a
-# broken request model went unnoticed: every one of them passed while `Enter` in
-# the browser returned a 422. These go through the router, so the model is in the
-# path.
+# Other zones tests call `save_payload` directly. These go through the router, so the
+# request model is in the path.
 
 
 def _app(root):
-    """The app over a temp root, with the committed zone config copied in.
-
-    The route resolves its config from the root it serves — `_cfg(request)` — which
-    the direct-call tests sidestep by handing `save_payload` the repo's config
-    themselves. Copying the real file rather than writing a stub keeps this
-    honest: the shapes under test are the ones the editor is configured with.
-    """
+    """The app over a temp root, with the committed zone config copied in: the route
+    resolves its config from the root it serves."""
     from conftest import write_zone_config
     from starlette.testclient import TestClient
 
@@ -160,9 +120,6 @@ def _app(root):
 
 
 def test_a_zone_save_goes_through_the_route_and_writes(tmp_path):
-    """The end-to-end the editor actually performs. `nudge` is non-zero because it
-    was one of the fields the old model dropped: the save returned 200 and the
-    column offset went nowhere."""
     from test_zones_ui import scans
 
     from harness import zones as zn
@@ -178,9 +135,7 @@ def test_a_zone_save_goes_through_the_route_and_writes(tmp_path):
 
 
 def test_a_zone_save_leaves_the_figure_store_alone(tmp_path):
-    """No `figs` key, no trace in `gt/fig/`. The store is not read, not written and
-    not stamped — `zones blot` keys the segmenter's training rasters off its
-    mtimes, so an ordinary zone save that touched it would stale all 252."""
+    """No `figs` key, no trace in `gt/fig/`."""
     from test_zones_ui import scans
     scans(tmp_path, "1-048")
     r = _app(tmp_path).post("/zones/save", json={
@@ -189,31 +144,16 @@ def test_a_zone_save_leaves_the_figure_store_alone(tmp_path):
                                      "column": 0, "x0": 307, "x1": 2085}]})
     assert r.status_code == 200, r.text
     assert not (tmp_path / "gt" / "fig").exists()
-    # And the response says nothing about figures, since none were considered.
     assert "figs_saved" not in r.json()
 
 
 def test_the_write_endpoints_can_answer_in_json():
-    """**A refusal that cannot be read is a refusal that did not happen.**
-    `errors.install` returns `{"error": …}` only for endpoints marked `@fetched`,
-    and every write endpoint was unmarked — so the domain refusals these stores
-    raise ("no zoning", "boxes lie in no zone", and now the withdrawal guards)
-    came back as an HTML 500. `lines.js` parsed the body before checking the
-    status and `zones.js` parsed it on the error path, so both turned the message
-    into a JSON parse error.
+    """`errors.install` returns `{"error": …}` only for endpoints marked `@fetched`. An
+    unmarked one answers a store's refusal with an HTML 500, which the client reports as
+    a JSON parse error.
 
-    The clients `fetch` these; none of them is navigated to.
-
-    **Derived from the routers, not listed.** The list version named five
-    endpoints across three editors, and the edition editor — added last — had
-    neither of its writes marked and appeared in neither the fix nor this gate.
-    A hand-list cannot catch the editor nobody remembered, which is the only way
-    this defect has ever occurred. Three `/done` routes were unmarked too, all
-    three `fetch`ed by their clients.
-
-    Scoped to the **editors'** routers. `shell`'s `/session/{editor}` and `/stop`
-    are the process's, not an editor's, and `/session` is posted by the CLI's
-    handoff rather than by a page.
+    Read off the routers, so a new editor is covered. `shell`'s `/session/{editor}` and
+    `/stop` are the process's, not an editor's, and are left out.
     """
     from harness.web import EDITORS, errors, load_editors
     load_editors()
@@ -225,6 +165,4 @@ def test_the_write_endpoints_can_answer_in_json():
             if not getattr(route.endpoint, "__web_fetched__", False):
                 unmarked.append(f"{ed.name}{route.path}")
     assert unmarked == [], f"POST endpoints not marked @fetched: {unmarked}"
-    # The mark is read off the resolved endpoint, so it has to survive the
-    # decorator order the routes are written in.
     assert errors.fetched is not None

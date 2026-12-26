@@ -1,20 +1,7 @@
-"""The reader's contract carries two files verbatim, and this is what keeps them so.
+"""The reader's contract carries two files verbatim, and this keeps the copies true.
 
-`keying_spec.md` and the reading checklist are copied into
-`.claude/agents/groundtruth-reader.md` between markers, because a subagent's system
-prompt is the only block its siblings can share and a `Read` of the spec costs ~5k
-tokens per reader, per page, behind the turn that varies. But the spec cannot simply
-*move* there: it binds the collation pass and the human keying track too.
-
-So there are two copies, and what makes that tolerable is this file. The repo's rule
-is not "never state a fact twice" — `VERBS.md` and the CLI tree are two statements of
-one surface, held together by `test_cli_surface.py`. The rule is that two copies need
-a **gate** between them, never a comment claiming they match. A reader keying against
-a spec that drifted a month ago is exactly the failure this project is built to
-avoid: the output would look right.
-
-`harness ocr queue` re-syncs before every batch, so the drift window is one commit
-wide. This is the check that the committed file is the one readers actually get.
+`keying_spec.md` and the reading checklist are copied between markers into
+`.claude/agents/groundtruth-reader.md`; `dispatch.sync_transcludes` says why.
 """
 
 from pathlib import Path
@@ -38,35 +25,22 @@ def blocks(text: str) -> list[tuple[str, str]]:
             for m in TRANSCLUDE.finditer(text)]
 
 
-# What each dispatched agent must carry. `keying_spec.md` is in both because it
-# binds both passes — which is also why it cannot simply *move* into either file.
+# What each dispatched agent must carry.
 CARRIES = {
     AGENT: {"keying_spec.md",
             ".claude/skills/rebuild-groundtruth/checklist.md"},
-    # **The structure patcher carries nothing, and that is the finding.** The
-    # collator it replaced once carried the spec whole, 883 lines, from when the
-    # pass authored Tier-1 text. A patch's characters never reach the page — the
-    # splice keeps the generator's — so the inventory answers no question this
-    # pass is asked. The reader keeps it: it reads glyphs off the raster, which
-    # is what the spec is for.
+    # A patch's characters never reach the page, so the inventory is no use to it.
     PATCHER: set(),
-    # The zone reviewer serves every text, so it carries none's conventions: those
-    # reach it in the batch's prompt (`dispatch.zoning_conventions`), and the types'
-    # descriptions from `zones bands`.
+    # It serves every text; a text's conventions reach it in the batch's prompt
+    # (`dispatch.zoning_conventions`).
     REVIEWER: set(),
 }
 
 
 @pytest.mark.parametrize("agent", sorted(CARRIES), ids=lambda p: p.name)
 def test_each_agent_carries_the_texts_it_says_it_does(agent):
-    """Named, so removing one is a failure rather than a quiet economy.
-
-    The reader's body tells it not to open the spec because it already has it. If
-    that block went missing, the instruction would send it into a page with no
-    spec and nothing would say so. The patcher's empty set is the same rule
-    pointing the other way: it carries none, so a copy appearing there would be
-    an unasked-for 883 lines nothing in its contract reads.
-    """
+    """The reader's body tells it not to open the spec because it already has it, so a
+    missing block would leave it with none."""
     got = {src for src, _ in blocks((REPO / agent).read_text(encoding="utf-8"))}
     assert got == CARRIES[agent]
 
@@ -75,18 +49,8 @@ def test_each_agent_carries_the_texts_it_says_it_does(agent):
                          [(a, s) for a, ss in sorted(CARRIES.items()) for s in sorted(ss)],
                          ids=lambda v: getattr(v, "name", v))
 def test_every_transcluded_block_matches_its_source_byte_for_byte(agent, src):
-    """The gate itself. Edit the source and this fails until a `queue` re-syncs.
-
-    Byte-for-byte and not "substantially the same": the spec's content is
-    codepoints, and a copy that differs by a combining mark is precisely the
-    class of error the spec exists to prevent.
-
-    **Two agents now carry `keying_spec.md`**, so one edit puts two files out of
-    date and `agents sync --commit` is the way to catch both. `ocr queue` re-syncs
-    only the reading agent — a batch is dispatched from one contract, and
-    rewriting another on its way past would put an unrelated tracked file into
-    the commit.
-    """
+    """An edit to the source fails this until `ocr queue` or `agents sync --commit`
+    copies it in."""
     text = (REPO / agent).read_text(encoding="utf-8")
     body = dict(blocks(text))[src]
     assert body == (REPO / src).read_text(encoding="utf-8").strip("\n"), (
@@ -95,8 +59,7 @@ def test_every_transcluded_block_matches_its_source_byte_for_byte(agent, src):
 
 
 def test_sync_is_idempotent(tmp_path):
-    """A second run must report nothing changed, or `queue` cries wolf on every
-    batch and the message stops being read."""
+    """A second run reports nothing changed."""
     (tmp_path / "src.md").write_text("one\ntwo\n", encoding="utf-8")
     a = tmp_path / "agent.md"
     a.write_text("head\n<!-- transclude: src.md -->\n<!-- /transclude -->\ntail\n",
@@ -117,8 +80,6 @@ def test_sync_replaces_a_stale_block_rather_than_appending(tmp_path):
 
 
 def test_text_outside_the_markers_is_untouched(tmp_path):
-    """Most of the agent file is authored prose. A sync that reflowed it would
-    be rewriting the contract rather than refreshing a copy of one."""
     (tmp_path / "src.md").write_text("body\n", encoding="utf-8")
     a = tmp_path / "agent.md"
     a.write_text("BEFORE\n<!-- transclude: src.md -->\n<!-- /transclude -->\nAFTER\n",
@@ -129,8 +90,6 @@ def test_text_outside_the_markers_is_untouched(tmp_path):
 
 
 def test_a_missing_source_is_named_not_skipped(tmp_path):
-    """A block whose source is gone is a contract with a hole in it, not a stale
-    copy to leave alone — and leaving it alone is what would ship it."""
     a = tmp_path / "agent.md"
     a.write_text("<!-- transclude: gone.md -->\nstale\n<!-- /transclude -->\n",
                  encoding="utf-8")

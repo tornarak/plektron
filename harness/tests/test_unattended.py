@@ -1,11 +1,4 @@
-"""What a run nobody is watching must not pass over in silence.
-
-Each of these was found by breaking one input in a copy of the book (2026-12-26):
-a damaged ruling file read as no rulings and the next save erased the rest, one
-unreadable picture took a whole sweep's report with it, a page nothing was done to
-exited 0, a page whose text had moved still read as finished, and every pixel
-threshold meant half its size on a 600-dpi scan.
-"""
+"""What a run nobody is watching must not pass over in silence."""
 from __future__ import annotations
 
 import json
@@ -168,7 +161,7 @@ def test_a_restore_sweep_goes_past_a_damaged_decision(tmp_path, capsys):
 
 def test_a_damaged_page_file_is_an_error_that_names_it(tmp_path, capsys):
     """Every page is built against the whole book's text, so one cut-short file stops
-    the build; it did, with a parser's traceback."""
+    the build."""
     from test_generate import lines_at, stores
     stores(tmp_path, "1-021", [("MainZone-P", lines_at(["Body."]))])
     p = tmp_path / "gt/ocr/chukchi-1-021.xml"
@@ -188,7 +181,6 @@ def test_a_page_that_could_not_be_done_is_not_a_clean_exit(tmp_path, argv, monke
 
 
 def test_a_sweep_reports_text_nobody_zoned(tmp_path, capsys):
-    """It was left out of `--all`'s own list, so nothing said the page was missing."""
     from test_generate import alto, lines_at
     alto(tmp_path, "1-021", [("MainZone-P", lines_at(["Body."]))])
     assert main(["tei", "generate", "--all", "--root", str(tmp_path)]) == 1
@@ -222,8 +214,7 @@ def test_a_page_whose_text_is_gone_is_not_finished(tmp_path):
 
 
 def test_generating_an_unchanged_page_settles_that_it_is_current(tmp_path):
-    """The text file is newer and says the same: the page is not rewritten, but the
-    question whether it is behind has been answered."""
+    """The text file is newer and says the same, so the page is not rewritten."""
     from test_generate import band, lines_at, stores
 
     from harness import generate as gen
@@ -312,8 +303,7 @@ def _reading(root: Path) -> None:
 
 
 def test_a_reading_with_a_printed_line_missing_is_not_published(tmp_path, capsys):
-    """Ten lines were taken out of a page's machine text and out of its reading, which
-    agree with each other then, and every gate passed it as finished."""
+    """A line missing from the machine text and the reading alike shows only on the scan."""
     _reading(tmp_path)
     _printed(tmp_path, _line(900))
     argv = ["ocr", "publish", "--all", "--commit", "--root", str(tmp_path)]

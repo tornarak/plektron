@@ -1,18 +1,8 @@
 """`tier1_terms` builds the lexicon index only when someone reads the column.
 
-`lookup.index` walks every keyed page — `_restored_refs` parses them to find
-them, then `native_corpus_context` parses them again — and measured **1.57s** on
-the live corpus against ~3ms for everything else `tier1_terms` does. So the
-`key` column is not part of the cost of this function, it *is* the cost.
-
-Three of the four callers never read that column: `validate` takes `text`,
-`expand` takes `index` and `text`, `generate` takes `line`. Only `build_context`
-prints it, in the collator prompt. `tei validate` was therefore building the
-whole index twice a page — once in `build_context`, once inside `validate`.
-
-**Invisible in the output by construction**: the rows are byte-identical either
-way but for the column, so only a test of what gets *built* can hold it. Same
-method and the same guard-on-the-guard as `test_folio_fold.py`, one layer up.
+`lookup.index` parses every keyed page, and that is nearly the whole cost of
+`tier1_terms`. Only `build_context` reads the `key` column. The rows are otherwise
+identical either way, so these tests count what gets built.
 """
 from __future__ import annotations
 
@@ -26,14 +16,9 @@ PROJECT = Path(__file__).parent.parent.parent / "jesup" / "bogoras-chukchi"
 
 @pytest.fixture
 def page(tmp_path: Path) -> Path:
-    """Ground truth carrying two Tier-1 forms, as `test_tier1_expand` builds it.
-
-    With the real `config/marks.json` beside it, copied the way
-    `test_lookup.py` does: without one `lookup.index` raises `MarksConfigError`,
-    which `_with_keys` catches and turns into an empty column — so a tree
-    lacking it would exercise the *refusal* path and prove nothing about what
-    gets built.
-    """
+    """Ground truth carrying two Tier-1 forms, with the real `config/marks.json`:
+    without one `lookup.index` raises `MarksConfigError`, which `_with_keys` turns into
+    an empty column."""
     (tmp_path / "config").mkdir(parents=True, exist_ok=True)
     (tmp_path / "config" / "marks.json").write_text(
         (PROJECT / "config" / "marks.json").read_text(encoding="utf-8"),
@@ -50,15 +35,12 @@ def page(tmp_path: Path) -> Path:
         "</PrintSpace></Page></Layout>"
         '<Tags><OtherTag ID="T1" TYPE="type" LABEL="MainZone-P"/></Tags>'
         "</alto>", encoding="utf-8")
-    # The read view, as `views build ocr` makes it: a symlink into the store that
-    # holds the page. `tier1_terms` reads `gt/ocr/` directly and never needs it,
-    # but `build_context` resolves the page through the view.
+    # A symlink view of the store.
     view = tmp_path / "ocr"
     view.mkdir(parents=True, exist_ok=True)
     (view / p.name).symlink_to(Path("..") / "gt" / "ocr" / p.name)
-    # `build_context` walks `scans/` for the page's neighbours. Only the names
-    # are read here, so the rasters are empty — `farms.require` refuses an absent
-    # tree outright, which is the check being satisfied rather than dodged.
+    # `build_context` walks `scans/` for the page's neighbours, by name only, and
+    # `farms.require` refuses an absent tree.
     (tmp_path / "scans").mkdir(parents=True, exist_ok=True)
     for n in ("1-151", "1-152"):
         (tmp_path / "scans" / f"chukchi-{n}.png").write_bytes(b"")
@@ -72,10 +54,6 @@ def _count_index_builds(monkeypatch) -> list[int]:
     built: list[int] = []
     real = lk.index
 
-    # `**kw` rather than the signature spelled out: this spy counts *builds*, and
-    # the only thing it needs to be right about is that it forwards whatever it
-    # was given. It named `exclude` alone and broke the moment `index` grew a
-    # `tick`, which is a test failing on a parameter it has no opinion about.
     def spy(root, exclude=None, **kw):
         built.append(1)
         return real(root, exclude, **kw)
@@ -93,9 +71,7 @@ class TestTheColumnIsOptional:
         assert without, "the fixture produced no terms — this test proves nothing"
 
     def test_the_column_is_absent_rather_than_empty(self, page):
-        """`key: ""` is a claim — no key resolves back to this form — and a
-        missing field is the absence of one. A consumer that wants a key it did
-        not ask for should get a KeyError, not a false negative."""
+        """`key: ""` is a claim, that no key resolves back to this form."""
         from harness.context import tier1_terms
         rows = tier1_terms("1-151", page, keys=False)
         assert all("key" not in r for r in rows)
@@ -115,8 +91,7 @@ class TestWhatGetsBuilt:
         assert built == []
 
     def test_keys_true_builds_one(self, page, monkeypatch):
-        """The guard on the guard: if this is also zero the spy is not wired up
-        and the test above proves nothing."""
+        """If this is also zero, the spy is not wired up."""
         from harness.context import tier1_terms
         built = _count_index_builds(monkeypatch)
         tier1_terms("1-151", page)
@@ -137,9 +112,8 @@ class TestWhatGetsBuilt:
             tier1_terms("1-151", page, idx=index(page))
 
     def test_a_page_with_no_terms_builds_nothing(self, tmp_path, monkeypatch):
-        """`_with_keys` returns early on an empty list, so eager construction in
-        a caller would be a regression on exactly this page. It is why the CLI
-        builds the index only for a batch of more than one ref."""
+        """`_with_keys` returns early on an empty list, so a caller that built the index
+        up front would cost more here. The CLI does so only for more than one ref."""
         from harness.context import tier1_terms
         built = _count_index_builds(monkeypatch)
         assert tier1_terms("1-151", tmp_path) == []
@@ -147,8 +121,7 @@ class TestWhatGetsBuilt:
 
 
 class TestTheLoopHoistsIt:
-    """The done-when this item was written against: a multi-page run builds the
-    index once, not once a ref."""
+    """A multi-page run builds the index once, not once a ref."""
 
     def test_build_context_takes_a_prebuilt_index(self, page, monkeypatch):
         from harness.context import build_context
@@ -167,8 +140,7 @@ class TestTheLoopHoistsIt:
         assert len(built) == 1
 
     def test_a_two_ref_validate_builds_it_once(self, page, monkeypatch):
-        """Two refs through the real CLI handler. Before this item it was four
-        builds — `build_context` and `validate` each rebuilding it per ref."""
+        """Two refs through the real CLI handler."""
         from types import SimpleNamespace
 
         from harness.cli._tei import run_validate
@@ -198,9 +170,8 @@ class TestTheLoopHoistsIt:
 
 class TestValidateDoesNotRebuildIt:
     def test_validate_builds_no_index_for_its_adopted_set(self, page, monkeypatch):
-        """The doubling this item removed: `validate` re-reads the store on
-        purpose — reading the terms out of `ctx` would make the two witnesses
-        one — but re-reading the *store* never needed the corpus-wide index."""
+        """`validate` re-reads the terms from the store on purpose, since taking them
+        from `ctx` would make the two witnesses one, but needs no index for it."""
         from harness.validate import validate
 
         tei = page / "tei" / "chukchi-1-151.xml"

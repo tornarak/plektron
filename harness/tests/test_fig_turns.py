@@ -1,13 +1,10 @@
 """A picture printed sideways, and the quarter turn that stands it up.
 
-The record is ALTO's own `ROTATION` on the picture's block, set by a human in
-`zones edit` and nowhere else. A caption set on its side beside its picture
-*suggests* a turn, and the suggestion is never written: `1-154`'s fig. 35 is a
-sideways caption beside an upright drawing, so a rule that wrote what it
-suggested would turn a picture that was right as printed.
+The record is ALTO's own `ROTATION` on the picture's block, set by a human in `zones
+edit`. A caption on its side only suggests a turn: `1-154`'s fig. 35 is a sideways
+caption beside an upright drawing.
 
-What a turn changes is the crop — cut, then stood upright — and how wide the
-reading view draws it. The page raster is never turned.
+A turn changes the crop and how wide the reading view draws it, never the page raster.
 """
 from __future__ import annotations
 
@@ -57,8 +54,7 @@ def test_nobody_having_ruled_and_ruled_upright_are_different(root):
 
 
 def test_a_geometry_save_carries_the_turn_it_does_not_mention(root):
-    """`extend_to_rects` and every other geometry-only caller sends no `turn` key,
-    and must not erase a human's ruling by not knowing it existed."""
+    """`extend_to_rects` and every other geometry-only caller sends no `turn` key."""
     F.save_figs("1-227", [PIC | {"turn": 90}, CAP], root)
     F.save_figs("1-227", [PIC | {"x1": 1240}, CAP], root)
     assert F.turns("1-227", root) == {PIC["id"]: 90}
@@ -105,9 +101,6 @@ def test_a_caption_below_suggests_nothing(root):
 
 
 def test_a_suggestion_is_never_written(root):
-    """The firewall's shape, for a fact that is not a glyph: the caption is a
-    witness, the human who looks at the picture rules, and nothing in between
-    moves the suggestion into the store."""
     F.save_figs("1-227", [PIC, CAP], root)
     F.suggest_turns("1-227", root)
     F.turn_census(["1-227"], root)
@@ -130,8 +123,8 @@ def test_the_census_says_how_ruling_and_suggestion_stand(root):
 # --- the crop ------------------------------------------------------------------
 
 def test_a_turned_picture_is_cut_then_stood_upright(tmp_path):
-    """The bar of ink is along the box's left edge — the picture's top, on a plate
-    turned a quarter anticlockwise. Stood up, it is along the crop's top."""
+    """The bar of ink is along the box's left edge, which is the picture's top on a plate
+    turned a quarter anticlockwise."""
     from PIL import Image
     write_scan(tmp_path, "1-227", size=(2781, 3866),
                ink=((PIC["x0"], PIC["y0"], PIC["x0"] + 40, PIC["y1"]),))

@@ -1,20 +1,5 @@
-"""`harness tei generate`: the rules build the page, the reader judges it.
-
-What is being pinned here is a division of labour, not a file format. Every test
-below is one of two claims:
-
-* **the store already knew this**, so the generator must emit it and the collation
-  pass must never be asked to re-derive it — paragraph boundaries off the keyed
-  `MainZone-P`/`MainZone-Continued` labels, the folio off the running title, the
-  apparatus dropped, the footnote block found;
-* **the store cannot know this**, so the generator must emit a comment naming the
-  question and must not answer it — which zone in `MainZone-Other` is a heading,
-  where a note anchors, what language a form is in, where a figure is discussed.
-
-The second set matters more. A generator that guesses produces well-formed TEI
-carrying a judgement nobody made, which is this project's defining failure shape;
-a generator that leaves a marked hole produces a worklist.
-"""
+"""`harness tei generate`: what a store holds is emitted; what no store holds is a
+comment naming the question, never an answer."""
 from __future__ import annotations
 
 import json
@@ -32,15 +17,12 @@ from harness.zones import save_zones
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
-#: The real repo, for the one thing a `tmp_path` cannot supply: `data/tei_all.rng`
-#: is the committed schema and conformance is a claim about that file, not about a
-#: copy of it.
+#: The real repo, for the committed schema `data/tei_all.rng`.
 REPO = Path(__file__).resolve().parent.parent.parent
 PROJECT = REPO / "jesup" / "bogoras-chukchi"
 
-# A page's worth of geometry, in the real store's pixel scale — the zone track is
-# fixed-width bands of a measured column, so x is constant and only y separates
-# them. Heights are well over `min_zone_h_px` (30) so nothing is consolidated away.
+# The real store's pixel scale. Bands share one x range, and are taller than
+# `min_zone_h_px` (30) so none is consolidated away.
 X0, X1 = 307, 2085
 LINE_H = 45
 
@@ -52,12 +34,8 @@ def band(label: str, y0: int, y1: int, i: int) -> dict:
 def alto(tmp_path: Path, ref: str, blocks: list[tuple[str, list[tuple[str, int]]]]):
     """Write `gt/ocr/` for the page: blocks of `(label, [(text, vpos), ...])`.
 
-    Hand-built rather than round-tripped through a writer because `gt/ocr/` is
-    eScriptorium's shape and nothing in the harness authors it — `restore` merges
-    into an existing export. The tags block carries `LABEL` and the blocks point at
-    it through `TAGREFS`, which is the one detail that matters: that is how a zone
-    label reaches a line, and reading the tag *id* instead is the mistake this
-    fixture would hide if it used matching ids.
+    Hand-built: nothing in the harness writes this shape from nothing. The tag ids
+    differ from the labels on purpose, so reading the id for the label fails.
     """
     tags, body = [], []
     for i, (label, lines) in enumerate(blocks, start=1):
@@ -79,21 +57,8 @@ def alto(tmp_path: Path, ref: str, blocks: list[tuple[str, list[tuple[str, int]]
 
 
 def stores(tmp_path: Path, ref: str, blocks, bands=None) -> None:
-    """Both stores for one page, the blank raster `save_zones` measures, and the
-    zone config.
-
-    The raster is blank, so `paragraph_starts` finds no ink and reports nothing:
-    the bands that come back are the keyed ones exactly. That isolates what the
-    *labels* carry — the claim these tests make — from what the indent check says
-    about them, while still exercising the real code path rather than the degraded
-    one.
-
-    **The config is copied in because without it that sentence was false.**
-    `paragraph_starts` loads it, `_bands` catches what it raises, and every fixture
-    here was quietly taking the no-raster path — including the test that asserts
-    the no-raster path, which passed for the wrong reason and would have passed
-    with the raster present.
-    """
+    """Both stores for one page, the zone config, and the raster `save_zones`
+    measures: blank, so the bands that come back are the keyed ones exactly."""
     write_zone_config(tmp_path)
     write_scan(tmp_path, ref)
     alto(tmp_path, ref, blocks)
@@ -121,19 +86,7 @@ def lines_at(texts: list[str], y0: int = 200) -> list[tuple[str, int]]:
 # --------------------------------------------------------- what the store knows
 
 def test_the_keyed_labels_are_the_paragraph_boundaries(tmp_path):
-    """`MainZone-P` opens a paragraph and `MainZone-Continued` does not — a human
-    keyed that on all 832 pages, and it is the fact the collation pass used to
-    re-derive by looking at the raster.
-
-    **A continued band joins the paragraph above it rather than starting one.**
-    This test asserted three paragraphs for years while its own first sentence
-    said why there are two: `Continued` was mapped to `p` like `P` and emitted a
-    block of its own, so a paragraph running across a band boundary came out broken
-    mid-sentence. The store said so the whole time.
-
-    Fifteen paragraphs over the corpus — most `Continued` bands open their page and
-    are unaffected (`test_a_page_opening_continued_is_still_one_paragraph`).
-    """
+    """`MainZone-P` opens a paragraph; `MainZone-Continued` joins the one above."""
     blocks = [("MainZone-P", lines_at(["First para line one.",
                                        "First para line two."])),
               ("MainZone-P", lines_at(["Second para opens here."], 290)),
@@ -145,9 +98,7 @@ def test_the_keyed_labels_are_the_paragraph_boundaries(tmp_path):
 
 
 def test_a_run_of_continued_bands_is_one_paragraph(tmp_path):
-    """Three bands, one paragraph. The run is what a page with a figure in it
-    looks like: prose, picture, prose, all one paragraph, and the middle band
-    keyed `Continued` precisely to say so."""
+    """The shape of a paragraph with a figure set into it."""
     blocks = [("MainZone-P", lines_at(["It opens here"])),
               ("MainZone-Continued", lines_at(["and runs on"], 245)),
               ("MainZone-Continued", lines_at(["and ends here."], 290))]
@@ -157,10 +108,8 @@ def test_a_run_of_continued_bands_is_one_paragraph(tmp_path):
 
 
 def test_a_page_opening_continued_is_still_one_paragraph(tmp_path):
-    """A page whose first band is `Continued` continues the page before it. There
-    is nothing above it to join, so it opens a paragraph here — the alternative is
-    dropping the band, and a `<p>` that begins mid-sentence is the honest record of
-    what the page prints."""
+    """It continues the page before, so there is nothing here to join and it gets a
+    `<p>` of its own."""
     blocks = [("MainZone-Continued", lines_at(["continues from the page before."])),
               ("MainZone-P", lines_at(["A fresh one."], 245))]
     _, rep = page(tmp_path, "1-021", blocks)
@@ -168,18 +117,9 @@ def test_a_page_opening_continued_is_still_one_paragraph(tmp_path):
 
 
 def test_the_page_is_a_pure_function_of_the_tracked_stores(tmp_path):
-    """**Delete the raster and the same stores build the same file, byte for
-    byte.** The generated page is `gt/zones/` + `gt/ocr/` + the tracked apparatus
-    and nothing else, so a fresh clone — which has no `scans/`, that tree being
-    derived and gitignored — reproduces what the last run produced.
-
-    It did not hold until the first-line indent check moved out. That check reads
-    the raster, and while it lived here a page built from identical stores differed
-    by whichever specks of dirt the scan happened to carry: as structure at first,
-    since it cut keyed bands, and then as a comment. Both are content in the
-    artifact. It gates `gt/zones/` now, which is the store its findings are
-    answered in — `harness zones paragraphs`, ruled in `gt/zones/_para_exempt.json`.
-    """
+    """A fresh clone has no `scans/`, and must build the same bytes. So the
+    first-line indent check, which reads the raster, gates `gt/zones/`
+    (`harness zones paragraphs`) and not the page."""
     blocks = [("MainZone-P", lines_at(["Opens here.", "and runs on."])),
               ("MainZone-Continued", lines_at(["and finishes here."], 245))]
     stores(tmp_path, "1-021", blocks)
@@ -192,24 +132,15 @@ def test_the_page_is_a_pure_function_of_the_tracked_stores(tmp_path):
 
 
 def test_the_printed_line_breaks_survive(tmp_path):
-    """Kept because they cost nothing — TEI collapses whitespace in prose — and
-    they are what lets a reviewer read the file against the raster a line at a
-    time, which is the comparison the whole pass rests on."""
+    """So a reviewer can read the file against the raster line by line."""
     blocks = [("MainZone-P", lines_at(["one", "two", "three"]))]
     doc, _ = page(tmp_path, "1-021", blocks)
     assert "<p>one\ntwo\nthree</p>" in doc
 
 
 def test_the_apparatus_leaves_the_body_and_its_folio_becomes_the_pb(tmp_path):
-    """The running head is the printer's text, not the author's — but it carries
-    the folio, which is where page numbering enters the project. Dropped from the
-    body and promoted to `<pb n>`, never both and never neither.
-
-    The folio stands **alone on its own line**, which is the store's real shape and
-    not a convenience: `gt/ocr/` for `1-022` holds `'2'` and `'2 BOGORAS, THE
-    CHUKCHEE.'` as two lines, because a human boxed the number separately. That is
-    what lets `_FOLIO_RE` stay strict enough to refuse a recognizer's `2S` for `28`
-    rather than repair it."""
+    """The folio stands alone on its own line, as in the store: `1-022` holds `'2'`
+    and `'2 BOGORAS, THE CHUKCHEE.'`. That lets `_FOLIO_RE` be strict."""
     blocks = [("RunningTitleZone", lines_at(["12", "12 BOGORAS, THE CHUKCHEE."])),
               ("MainZone-P", lines_at(["Body text."], 290))]
     doc, rep = page(tmp_path, "1-021", blocks)
@@ -219,9 +150,7 @@ def test_the_apparatus_leaves_the_body_and_its_folio_becomes_the_pb(tmp_path):
 
 
 def test_an_unparsed_folio_is_a_hole_not_a_guess(tmp_path):
-    """`2S` for `28` must fail and stay failed. Nothing here repairs a folio, and
-    a `<pb>` with no `@n` plus a comment is the honest state — the alternative is
-    a page number nobody read, indistinguishable from one somebody did."""
+    """`2S` for `28` is refused, never repaired."""
     blocks = [("RunningTitleZone", lines_at(["2S", "2S BOGORAS, THE CHUKCHEE."])),
               ("MainZone-P", lines_at(["Body text."], 290))]
     doc, rep = page(tmp_path, "1-021", blocks)
@@ -230,10 +159,8 @@ def test_an_unparsed_folio_is_a_hole_not_a_guess(tmp_path):
 
 
 def test_a_page_with_no_folio_zone_prints_none_and_asks_nothing(tmp_path):
-    """`1-359`, the map's Explanatory Note, is set with no head and no number, and
-    the count runs past it (276 → 277). The zones and the lines are human-checked,
-    so nothing keyed where a folio stands is the record that none is printed: a
-    bare `<pb/>`, and neither the folio question nor the ToC join's."""
+    """`1-359`, the map's Explanatory Note, has no head and no number. The zones are
+    human-checked, so no folio zone is the record that no folio is printed."""
     blocks = [("MainZone-P", lines_at(["Body text with no running title."]))]
     doc, rep = page(tmp_path, "1-021", blocks)
     assert rep["folio"] is None and "<pb/>" in doc
@@ -241,18 +168,8 @@ def test_a_page_with_no_folio_zone_prints_none_and_asks_nothing(tmp_path):
 
 
 def test_a_note_is_split_at_its_marker_and_the_marker_is_marked_in_place(tmp_path):
-    """Both halves are the printer's own marks, so both are rules rather than
-    readings. The note begins where its superscript is set; a reference is where
-    the same character stands in the prose.
-
-    **Nothing moves.** The note stays at the foot and the marker stays in the
-    sentence, wrapped in a `<ref>` — the same act as marking a cross-reference,
-    carrying the same `#mz`. It used to be spliced into the prose *at* the marker
-    with the character deleted, which cost a note the ability to be referenced
-    twice and cost the body a glyph the ground-truth pass had adjudicated.
-
-    `@n` is the **digit**: the collator contract has always specified an integer,
-    and `.noteref` superscripts whatever it holds."""
+    """The note stays at the foot and its marker in the sentence, inside a `<ref>`.
+    `@n` is the plain digit; `.noteref` superscripts whatever it holds."""
     blocks = [("MainZone-P", lines_at(["Body text.¹"])),
               ("MarginTextZone-Notes",
                lines_at(["¹ See the authorities quoted."], 245))]
@@ -264,12 +181,7 @@ def test_a_note_is_split_at_its_marker_and_the_marker_is_marked_in_place(tmp_pat
 
 
 def test_the_thin_space_before_a_marker_is_left_exactly_as_printed(tmp_path):
-    """The book sets a space ahead of the raised digit (`1-100`: `[albino] ¹)`),
-    and it stays. **The rule that used to eat it is gone with the splice.** A
-    `<note>` standing *in place of* a marker had to set tight against the
-    character the marker followed, or the space it left behind was stranded and
-    `validate` errored on it; nothing stands in place of a marker now, so the
-    typesetting is simply the print, kept as printed."""
+    """`1-100` prints `[albino] ¹)`."""
     blocks = [("MainZone-P", lines_at(["the albino ¹ was taken."])),
               ("MarginTextZone-Notes", lines_at(["¹ A note."], 245))]
     doc, _ = page(tmp_path, "1-021", blocks)
@@ -278,11 +190,6 @@ def test_the_thin_space_before_a_marker_is_left_exactly_as_printed(tmp_path):
 
 
 def test_a_line_break_before_a_marker_is_not_eaten(tmp_path):
-    """The printed line breaks are kept — they are what lets a reviewer read the
-    file against the raster a line at a time — so a marker the compositor pushed
-    onto the next line must not silently join the two. Nothing consumes anything
-    around a marker now, so this holds by construction rather than by a rule
-    about which whitespace may be eaten."""
     blocks = [("MainZone-P", lines_at(["the albino", "¹ was taken."])),
               ("MarginTextZone-Notes", lines_at(["¹ A note.", "and more."], 290))]
     doc, _ = page(tmp_path, "1-021", blocks)
@@ -290,9 +197,7 @@ def test_a_line_break_before_a_marker_is_not_eaten(tmp_path):
 
 
 def test_several_notes_in_one_zone_become_several_notes(tmp_path):
-    """`MarginTextZone-Notes` is one zone for the whole apparatus, which used to
-    mean one `<note>` holding every note's text — rendered as a single marker at
-    the foot carrying three notes at once."""
+    """`MarginTextZone-Notes` is one zone for all of a page's notes."""
     blocks = [("MainZone-P", lines_at(["One¹ and two² here."])),
               ("MarginTextZone-Notes",
                lines_at(["¹ First note.", "² Second note, which",
@@ -305,15 +210,8 @@ def test_several_notes_in_one_zone_become_several_notes(tmp_path):
 
 
 def test_two_notes_the_printer_set_on_one_line_are_two_notes(tmp_path):
-    """**The cut used to run at line heads only, and lost three notes silently.**
-    Where two notes are short the compositor sets them on one line — `2-018`
-    prints `¹ Regarding deceased people … see Chapter XVII. ² See p. 42.`, and
-    `2-038` runs three that way. The second note's words stayed inside the
-    first's element, the body's `²` was left unmarked because no note was made
-    for it, and *nothing said so*: the page held notes 1 and 3 with no dangling
-    reference and no comment, so `validate` compared marks against notes with
-    both sides missing note 2 identically.
-    """
+    """`2-018` sets two short notes on one line, `2-038` three. A missed cut is
+    silent: `validate` finds the note and its reference both absent."""
     blocks = [("MainZone-P", lines_at(["One\u00b9 and two\u00b2 here."])),
               ("MarginTextZone-Notes",
                lines_at(["\u00b9 First note. \u00b2 Second note."], 245))]
@@ -324,18 +222,8 @@ def test_two_notes_the_printer_set_on_one_line_are_two_notes(tmp_path):
 
 
 def test_notes_are_emitted_in_the_printer_s_numbering_not_the_order_read(tmp_path):
-    """The number the printer set is a better witness than where the line landed.
-
-    Reading order is geometry, and geometry is what goes wrong at the foot of a
-    page: `1-191` is scanned askew and sets two notes side by side on one line,
-    `2-049` sets two consecutive notes 28 px apart. Both came out with a later
-    note first — `2-049` decided by a **2 px** difference in left edge between
-    lines that are not side by side at all.
-
-    Nothing about a note's position can beat its own number, so the numbered notes
-    are sorted by it. Here the rows arrive in the order the page was read, note 2
-    ahead of note 1, and the output is still 1 then 2.
-    """
+    """Reading order is geometry, and fails at the foot of a page: `1-191` is askew
+    with two notes on one line, `2-049` sets two notes 28 px apart."""
     blocks = [("MainZone-P", lines_at(["One¹ and two² here."])),
               ("MarginTextZone-Notes",
                lines_at(["² Second note.", "¹ First note."], 245))]
@@ -345,9 +233,7 @@ def test_notes_are_emitted_in_the_printer_s_numbering_not_the_order_read(tmp_pat
 
 
 def test_a_note_with_no_marker_keeps_its_read_position_after_the_numbered_ones(tmp_path):
-    """It has no number to sort by, and inventing one would be worse than the
-    order it was read in. `1-191`'s Nordenskiöld note is the standing case for a
-    head whose marker did not read."""
+    """`1-191` has one."""
     blocks = [("MainZone-P", lines_at(["One¹ here."])),
               ("MarginTextZone-Notes",
                lines_at(["Jackson, II, p. 17.", "¹ First note."], 245))]
@@ -356,12 +242,9 @@ def test_a_note_with_no_marker_keeps_its_read_position_after_the_numbered_ones(t
 
 
 def test_an_interior_marker_opens_a_note_only_next_in_the_printer_s_sequence(tmp_path):
-    """The second witness the head cut does not need. A superscript mid-line can
-    be a figure's locant or a numeral in the note's own prose, so an interior
-    marker cuts only when it is set off by whitespace *and* its digit is one
-    more than the note currently open. `\u00b3` after note 1 is not note 2 and
-    does not cut; `d\u00b2` has no space in front of it and never could.
-    """
+    """A superscript mid-line can be a figure's locant, so it cuts only when set off
+    by whitespace and one more than the open note: neither `\u00b3` after note 1
+    nor `d\u00b2` does."""
     blocks = [("MainZone-P", lines_at(["One\u00b9 here."])),
               ("MarginTextZone-Notes",
                lines_at(["\u00b9 See (Fig. 155, d\u00b2, e\u00b9) and \u00b3 elsewhere."], 245))]
@@ -371,9 +254,6 @@ def test_an_interior_marker_opens_a_note_only_next_in_the_printer_s_sequence(tmp
 
 
 def test_a_marker_that_reads_nowhere_in_the_prose_stays_at_the_foot(tmp_path):
-    """The refusal half. Notes in this book anchor on their own page, so a marker
-    with no match means it did not read — and the comment says that rather than
-    inventing a facing page for it to belong to."""
     blocks = [("MainZone-P", lines_at(["Body text with no marker in it."])),
               ("MarginTextZone-Notes", lines_at(["¹ An orphan."], 245))]
     doc, rep = page(tmp_path, "1-021", blocks)
@@ -384,12 +264,7 @@ def test_a_marker_that_reads_nowhere_in_the_prose_stays_at_the_foot(tmp_path):
 
 
 def test_a_marker_printed_twice_is_two_references_to_one_note(tmp_path):
-    """**This is the inversion.** Two markers reading `¹` used to be refused —
-    "which one anchors it is a reading" — because a spliced note can only be in
-    one place, so the pass had to choose and would not. It is not a choice: the
-    printer set both, and both refer to the one note at the foot. `1-147` and
-    `1-226` are the corpus's instances, and they were the last two note flags in
-    it."""
+    """As on `1-147` and `1-226`."""
     blocks = [("MainZone-P", lines_at(["First¹ and again¹ here."])),
               ("MarginTextZone-Notes", lines_at(["¹ Ambiguous."], 245))]
     doc, rep = page(tmp_path, "1-021", blocks)
@@ -401,10 +276,7 @@ def test_a_marker_printed_twice_is_two_references_to_one_note(tmp_path):
 
 
 def test_a_note_whose_marker_did_not_read_gets_no_n(tmp_path):
-    """Four blocks in the corpus open with note text and no superscript — the
-    recognizer dropped it at the head of the zone. That note is kept whole with no
-    `@n` rather than folded into the note below it, which would answer the
-    question of which note it is."""
+    """It is kept whole, not folded into the note below it."""
     blocks = [("MainZone-P", lines_at(["Body text.¹"])),
               ("MarginTextZone-Notes",
                lines_at(["Jackson, II, p. 17.", "¹ A real one."], 245))]
@@ -422,8 +294,7 @@ def _ruled_runover(tmp_path: Path, line: str) -> None:
 
 
 def test_a_note_ruled_a_runover_is_no_longer_asked_about(tmp_path):
-    """`rulings/notes.md` answers the question once, keyed by the note's first
-    line: the note keeps no `@n`, and the page stops asking."""
+    """`rulings/notes.md` is keyed by the note's first line."""
     blocks = [("MainZone-P", lines_at(["Body text.¹"])),
               ("MarginTextZone-Notes",
                lines_at(["Jackson, II, p. 17.", "¹ A real one."], 245))]
@@ -436,9 +307,6 @@ def test_a_note_ruled_a_runover_is_no_longer_asked_about(tmp_path):
 
 
 def test_a_runover_ruling_on_another_line_applies_to_nothing(tmp_path):
-    """The anchor decides whether a ruling applies. One naming a line that no
-    longer heads the markerless note answers nothing, and the question returns —
-    it cannot go stale in front of a reader."""
     blocks = [("MainZone-P", lines_at(["Body text.¹"])),
               ("MarginTextZone-Notes",
                lines_at(["Jackson, II, p. 17.", "¹ A real one."], 245))]
@@ -455,9 +323,7 @@ def test_a_quote_zone_becomes_a_quote(tmp_path):
 
 
 def test_a_caption_line_is_not_body_text(tmp_path):
-    """The project holds a *human* reading of every caption in `gt/fig/`,
-    and putting the recognizer's copy in the body too would hand the reviewer two
-    witnesses of different rank and invite reconciling them."""
+    """`gt/fig/` holds every caption, read by a human."""
     blocks = [("MainZone-P", lines_at(["Body text."]))]
     stores(tmp_path, "1-021", blocks)
     # A figure zone covering the line makes `page_lines` mark it `in_figdesc`.
@@ -476,10 +342,7 @@ def test_a_caption_line_is_not_body_text(tmp_path):
 # ----------------------------------------------------- what the store cannot know
 
 def test_mainzone_other_is_a_question_and_not_an_answer(tmp_path):
-    """`MainZone-Other` is the catch-all — headings, tables, verse, captions — and
-    its `rank: null` says the store declines to order it. So the generator declines
-    to shape it, and marks it instead. Guessing `<head>` here would be inventing a
-    structural claim from a label that explicitly carries none."""
+    """`MainZone-Other` is the catch-all: headings, tables, verse, captions."""
     blocks = [("MainZone-Other", lines_at(["THE CHUKCHEE."]))]
     doc, rep = page(tmp_path, "1-021", blocks)
     assert rep["unresolved"] == 1
@@ -488,35 +351,19 @@ def test_mainzone_other_is_a_question_and_not_an_answer(tmp_path):
 
 
 def test_a_ratified_form_arrives_in_place_with_no_language(tmp_path):
-    """The word is *there*, and the language is not.
-
-    The glyphs are adjudicated and a rule copies them, exactly as it copies every
-    other character of the line — so putting them in costs nothing in fidelity.
-    They used to be withheld, which was right when the pass authored the file from
-    a plaintext draft and a model might have retyped them; once the generator
-    wrote the file that stopped buying anything and started costing the reviewer a
-    lookup from `index="1"` to `tier1_terms[1]` before it could judge a word it
-    could not see.
-
-    The *language* is not adjudicated by anything: `tier1_terms` is a floor over
-    inventory marks with no language awareness, so it fires on a German surname
-    carrying a combining diaeresis exactly as on a Chukchee form. A generator
-    naming a language would be inferring one from the shape of a word."""
+    """The glyphs are ratified; the language is not. `tier1_terms` detects marks, so
+    it fires on a German surname with a diaeresis as on a Chukchee form."""
     blocks = [("MainZone-P", lines_at(["the form kełiˊlın here"]))]
     doc, rep = page(tmp_path, "1-021", blocks)
     assert rep["handles"] == 1
     assert '<foreign index="1">kełiˊlın</foreign>' in doc
-    # The one language on the page is the prose's, from the manifest, on
-    # `<text>`; the validator's gate reads a `<foreign>`'s own attribute, so that
-    # inherited language does not answer it.
+    # The one language is the prose's, on `<text>`. It does not satisfy the
+    # validator, which reads a `<foreign>`'s own attribute.
     assert doc.count("xml:lang") == 1 and '<text xml:lang="en">' in doc
 
 
 def test_the_handle_is_what_the_gate_refuses(tmp_path):
-    """The two halves meet here: the generator writes a lang-less `<foreign>` and
-    `validate` errors on exactly that. Without the gate the wrap would be a
-    suggestion a reviewer could scroll past; with it, every one has to be disposed
-    of — assign a language, or unwrap because it was never a foreign form."""
+    """`validate` errors on the lang-less `<foreign>` the generator writes."""
     from harness.validate import validate
     blocks = [("MainZone-P", lines_at(["the form kełiˊlın here"]))]
     doc, _ = page(tmp_path, "1-021", blocks)
@@ -540,9 +387,8 @@ def _measured(tmp_path: Path, ref: str, opens: str, digest: str | None = None) -
 
 
 def test_an_unmeasured_page_gets_no_opens_witness(tmp_path):
-    """The witness is the raster's, measured by `zones opens` — never derived
-    from the zone label, which would leave `tei seam` comparing a value with
-    itself. A page nobody measured carries none, and says which verb to run."""
+    """It is never derived from the zone label: `tei seam` would compare a value
+    with itself."""
     blocks = [("MainZone-Continued", lines_at(["...continuing from the last page."]))]
     doc, _ = page(tmp_path, "1-021", blocks)
     assert "<!-- opens:" not in doc
@@ -551,8 +397,7 @@ def test_an_unmeasured_page_gets_no_opens_witness(tmp_path):
 
 
 def test_a_measured_opening_is_transcribed_after_pb(tmp_path):
-    """From the tracked receipt, with its provenance readable in the page, and
-    first after `<pb>` where `validate` looks for it."""
+    """First after `<pb>`, where `validate` looks for it."""
     blocks = [("MainZone-Continued", lines_at(["...continuing from the last page."]))]
     stores(tmp_path, "1-021", blocks)
     _measured(tmp_path, "1-021", "flush to the measure")
@@ -562,9 +407,6 @@ def test_a_measured_opening_is_transcribed_after_pb(tmp_path):
 
 
 def test_a_measurement_of_zones_since_rekeyed_is_not_written(tmp_path):
-    """The band is the keyed one, so a re-keyed page invalidates what was
-    measured. No witness is written rather than a stale one, and the page says
-    why."""
     blocks = [("MainZone-Continued", lines_at(["...continuing from the last page."]))]
     stores(tmp_path, "1-021", blocks)
     _measured(tmp_path, "1-021", "flush to the measure", digest="0" * 16)
@@ -580,8 +422,7 @@ def test_a_page_opening_with_a_fresh_paragraph_says_so(tmp_path):
 
 
 def test_a_line_in_no_zone_is_kept_and_counted(tmp_path):
-    """A dropped line is invisible and stray junk is visible, and that asymmetry
-    decides it — the same way `ocr predict` decides it one stage earlier."""
+    """Stray junk is visible; a dropped line is not."""
     blocks = [("MainZone-P", lines_at(["Body text."]))]
     stores(tmp_path, "1-021", blocks, bands=[band("MainZone-P", 2000, 2100, 1)])
     doc, rep = gen.build("1-021", tmp_path)
@@ -590,10 +431,7 @@ def test_a_line_in_no_zone_is_kept_and_counted(tmp_path):
 
 
 def test_an_unknown_label_is_named_rather_than_silently_prose(tmp_path):
-    """The vocabulary lives in `config/zones.json` and can grow without this
-    module hearing about it. A label with no rule here is a fact about the
-    generator, so it says which label it did not know instead of quietly choosing
-    a side."""
+    """`config/zones.json` can gain a label the generator has no rule for."""
     blocks = [("MainZone-Verse", lines_at(["A line of verse."]))]
     doc, rep = page(tmp_path, "1-021", blocks)
     assert rep["unknown_labels"] == "MainZone-Verse"
@@ -601,9 +439,8 @@ def test_an_unknown_label_is_named_rather_than_silently_prose(tmp_path):
 
 
 def test_a_discarded_stream_is_a_gap_and_the_prose_below_continues(tmp_path):
-    """The 1900 *Materials*' Chukchi stream is printed and not transcribed: a
-    <gap> stands for it, and the Russian under the rule is the page's first
-    prose, so it is what continues the page before."""
+    """The 1900 *Materials*' Chukchi stream is not transcribed; the Russian under it
+    is the page's first prose."""
     blocks = [("DiscardZone", lines_at(["", ""])),
               ("MainZone-Continued", lines_at(["продолженіе перевода."], 290))]
     doc, rep = page(tmp_path, "1-021", blocks)
@@ -622,17 +459,12 @@ def test_a_page_without_ground_truth_is_refused_with_the_verb_that_fixes_it(tmp_
 
 
 def test_a_page_without_keyed_zones_is_refused_too(tmp_path):
-    """Ground truth alone is not enough: the paragraph boundaries *are* the zone
-    labels, and `mz/zones/` is a prediction rather than a human's assertion."""
     alto(tmp_path, "1-021", [("MainZone-P", lines_at(["Body."]))])
     with pytest.raises(gen.Unready, match="zones edit"):
         gen.build("1-021", tmp_path)
 
 
 def test_a_missing_raster_is_not_an_error_here(tmp_path):
-    """`scans/` is derived and not in git, so a fresh clone reaches this. It used
-    to be a degraded build that said so in the file; now it is simply a build,
-    there being nothing on this path that wants a raster."""
     stores(tmp_path, "1-021", [("MainZone-P", lines_at(["Body."]))])
     # After the stores are written, not before: `save_zones` measures the raster.
     (tmp_path / "scans" / "chukchi-1-021.png").unlink()
@@ -642,8 +474,6 @@ def test_a_missing_raster_is_not_an_error_here(tmp_path):
 
 
 def test_a_draft_is_rewritten_exactly_when_its_output_moves(tmp_path):
-    """The page is its own freshness witness: unchanged inputs write nothing, and
-    a ruling that moves its output rewrites it."""
     blocks = [("MainZone-P", lines_at(["Body to-", "day."]))]
     stores(tmp_path, "1-021", blocks)
     assert gen.generate("1-021", tmp_path)["written"] is True
@@ -660,8 +490,7 @@ def test_a_draft_is_rewritten_exactly_when_its_output_moves(tmp_path):
 
 
 def test_a_ruling_that_moves_nothing_rewrites_nothing(tmp_path):
-    """The other half: a ruling on a word the page does not print leaves its bytes
-    where they were, and the page is not rewritten."""
+    """A ruling on a word the page does not print."""
     blocks = [("MainZone-P", lines_at(["Body."]))]
     stores(tmp_path, "1-021", blocks)
     gen.generate("1-021", tmp_path)
@@ -673,9 +502,7 @@ def test_a_ruling_that_moves_nothing_rewrites_nothing(tmp_path):
 
 
 def test_a_skipped_row_carries_the_whole_key_set(tmp_path):
-    """`emit`'s tabular collapse degrades the *entire* table the moment one record's
-    keys differ from its neighbours', so a short row for a skip would cost every
-    other page in a sweep its shape."""
+    """`emit` sets a table only when every record has the same keys."""
     blocks = [("MainZone-P", lines_at(["Body."]))]
     stores(tmp_path, "1-021", blocks)
     full = gen.generate("1-021", tmp_path)
@@ -698,22 +525,14 @@ def _validated(tmp_path, ref="1-021", body=None):
 
 
 def test_a_langless_handle_is_not_also_reported_as_unexpanded(tmp_path):
-    """`tei expand` refuses a handle on an element that is not a Tier-1 span, so
-    naming it as the missing step would send a reviewer to a verb that cannot help.
-    Every generated page arrives with one handle per ratified token, so without the
-    scope the ordinary state of an untouched page is two errors per handle naming
-    two remedies, one of them inert — and a detector firing on the ordinary case
-    buries the one that is not."""
+    """One error per handle. `tei expand` refuses a span with no language, so naming
+    it as the remedy would be no help."""
     errs = _validated(tmp_path)
     assert len([e for e in errs if "carries no xml:lang" in e]) == 1
     assert not [e for e in errs if "never expanded" in e]
 
 
 def test_an_anchored_note_draws_no_complaint(tmp_path):
-    """The gate used to fire on every generated page, because every generated page
-    left its notes at the foot. Now that the generator anchors what it can, an
-    error here means the marker really did read nowhere — which is the only
-    condition under which it is worth reading."""
     errs = _validated(tmp_path)
     assert not [e for e in errs if "has not been anchored" in e]
     assert not [e for e in errs if "space before <note" in e]
@@ -721,33 +540,18 @@ def test_an_anchored_note_draws_no_complaint(tmp_path):
 
 
 def test_a_note_at_the_foot_is_not_an_error(tmp_path):
-    """**The rule that used to sit here is gone, and it said the opposite.** A
-    `<note>` that is a direct child of `<body>` drew an error reading "it has not
-    been anchored — move it inline to the character its printed marker follows".
-    That was right while the generator spliced notes into the prose. It splices
-    none now: every note is at the foot, where the printer set it, and the marker
-    stays in the sentence carrying a `<ref type="note">`.
-
-    A note whose marker is printed nowhere on the page is still an ordinary note
-    with an ordinary `@n`; what it lacks is a reference, and that is visible in
-    the text rather than as a gate."""
+    """Not even one whose marker is printed nowhere: it lacks only a reference."""
     errs = _validated(tmp_path, body=["no marker anywhere in this line."])
     assert not [e for e in errs if "has not been anchored" in e]
     assert not [e for e in errs if "space before <note" in e]
 
 
 def test_the_missing_opens_witness_is_the_error_that_remains(tmp_path):
-    """An unmeasured page carries no `opens:`, and the gate is what makes
-    somebody run `zones opens` on it."""
+    """The gate is what makes somebody run `zones opens`."""
     assert [e for e in _validated(tmp_path) if "opens:" in e]
 
 
 # --- the shapes the generator emits are conformant TEI -----------------------
-#
-# `tei validate --schema` reads `tei/`, so nothing checked the *generator's* own
-# markup against the grammar until a collator had copied a page into the store.
-# That is the wrong end: a shape the generator emits on all 832 pages is worth
-# refusing here, once, rather than on each page after review.
 
 
 def _conformance(tmp_path, blocks) -> list[str]:
@@ -759,25 +563,19 @@ def _conformance(tmp_path, blocks) -> list[str]:
 
 
 def test_an_anchored_note_is_conformant(tmp_path):
-    """`<note>` inline in a `<p>`, which is where anchoring puts it."""
     assert _conformance(tmp_path, [
         ("MainZone-P", lines_at(["Body text.¹"])),
         ("MarginTextZone-Notes", lines_at(["¹ See the authorities."], 245))]) == []
 
 
 def test_a_note_left_at_the_foot_is_conformant(tmp_path):
-    """The refusal path emits `<note>` as a child of `<body>`. `validate` calls
-    that an unanchored note and says so; the *grammar* has to permit it, or the
-    page could not be written down for a human to fix."""
+    """A note nothing in the prose refers to."""
     assert _conformance(tmp_path, [
         ("MainZone-P", lines_at(["No marker here."])),
         ("MarginTextZone-Notes", lines_at(["¹ An orphan."], 245))]) == []
 
 
 def test_a_typed_geographic_link_is_conformant(tmp_path):
-    """The tag a geographic rule link is written as, against the grammar. A
-    shape the generator puts on 1,700 links is worth refusing here rather than
-    once per page after review."""
     entry(tmp_path, "river:anadyr", canonical="Anadyr",
           aliases=[("Anadyr", True)])
     assert _conformance(tmp_path, [
@@ -785,16 +583,11 @@ def test_a_typed_geographic_link_is_conformant(tmp_path):
 
 
 def test_the_figure_shape_is_conformant_on_a_real_figure_page(tmp_path):
-    """`<figure n><figDesc>` against the committed grammar, on a page that has a
-    figure — which the fixtures above cannot build, the geometry coming from
-    `gt/fig/` rather than from the two stores they write.
+    """The geometry comes from `gt/fig/`, which the fixtures above do not write.
 
-    The `index` handles are expected and excluded: an unexpanded handle is
-    deliberately not conformant, being what `tei expand` replaces
-    (`test_the_handle_is_what_the_gate_refuses`). It stands on a lang-less
-    `<foreign index="N">`, or — where a language ruling answered — on the inner
-    `<seg index="N">` of the nested shape. Excluded **by name**, so a different
-    non-conformance still fails this.
+    An unexpanded `index` handle is not conformant by design: `tei expand` replaces
+    it. It stands on a `<foreign>`, or on the inner `<seg>` where a language ruling
+    answered. Both are excluded by name, so any other fault still fails.
     """
     from lxml import etree
 
@@ -810,23 +603,9 @@ def test_the_figure_shape_is_conformant_on_a_real_figure_page(tmp_path):
 
 
 def test_a_figure_heads_the_paragraph_it_is_adjacent_to(tmp_path):
-    """**A figure the prose ran past goes to the top of that paragraph.**
-
-    It used to come out after it. Both ends are a paragraph boundary and neither
-    is the true anchor — that is where the prose says "(Fig. 87, a)", which is a
-    reading and the collator's — so the question is only which is the better
-    draft, and the top wins twice over. A picture the text wraps around begins
-    level with the paragraph's first lines, so the top is the nearer edge to
-    where the page has it; and a reader meets the figure before the discussion of
-    it rather than after.
-
-    Over the 197 generated figures, those immediately followed by a paragraph
-    rose from 141 to 167 and those stranded at the foot of a page fell from 27 to
-    3.
-
-    Uses `1-151`, the one ordinary text-figure page in the OCR'd pilot set, so
-    the geometry is the store's rather than a fixture's.
-    """
+    """A figure inside a paragraph goes above it: a picture the text wraps round
+    begins level with the paragraph's first lines. `1-151` is an ordinary
+    text-figure page."""
     if not (PROJECT / "gt" / "fig" / "chukchi-1-151.xml").exists():
         pytest.skip("1-151 has no figure store in this checkout")
     doc, rep = gen.build("1-151", PROJECT)
@@ -834,37 +613,19 @@ def test_a_figure_heads_the_paragraph_it_is_adjacent_to(tmp_path):
 
     import re
     body = doc[doc.index("<body>"):]
-    # The block sequence, which is what placement is a statement about. Compared
-    # against the *neighbouring* block and not against the first paragraph on the
-    # page: the figure heads the paragraph it is adjacent to, which on `1-151` is
-    # well down the page.
+    # The paragraph it heads is well down the page, not the first.
     blocks = [m.group(1) for m in re.finditer(r"<(p|figure|quote|table|head)\b", body)]
     i = blocks.index("figure")
     assert blocks[i + 1:i + 2] == ["p"], (
         f"a figure heads a paragraph; got {blocks[i:i + 2]}")
-    # And a numbered figure carries no comment at all. The placement used to be
-    # captioned "move me to the first textual reference", which spent the one
-    # positional fact measured off the page to restate a reference
-    # `<ref type="figure">` already carries — and that reference is routinely on
-    # another page, where the instruction could not be followed.
+    # The placement is final, so a numbered figure carries no comment.
     assert "<!--" not in body[body.index("<figure"):body.index("</figure>")]
 
 
 def test_a_figure_inside_the_last_paragraph_still_heads_it(tmp_path):
-    """The case that broke the rule, and the reason it broke on a seventh of the
-    corpus while looking right.
-
-    Each paragraph's close flushed the figures above **the top of whatever band
-    came next**, which is the next paragraph's start — correct for every
-    paragraph that has one. The last paragraph on a page has none: it is closed
-    after the loop with that variable still holding its own first band's y0, so a
-    figure inside it failed the test, fell through to the final flush and landed
-    at the very foot of the page. Measuring against the paragraph's own bottom is
-    the same number everywhere else and the right one here.
-
-    `1-157` is the page that reported it: fig. 36 sits at y 1602 inside a band
-    running 1393–3249, the last prose on the page.
-    """
+    """The last paragraph has no next band to measure against, so the test is its own
+    bottom. On `1-157` fig. 36 sits at y 1602 in a band running 1393–3249, the last
+    prose on the page."""
     if not (PROJECT / "gt" / "fig" / "chukchi-1-157.xml").exists():
         pytest.skip("1-157 has no figure store in this checkout")
     import re
@@ -880,10 +641,8 @@ def test_a_figure_inside_the_last_paragraph_still_heads_it(tmp_path):
 
 # --- which tag a rule link takes ----------------------------------------------
 #
-# The class decides, and only for the four geographic ones: their aliases are
-# named things by construction, so a rule may say `<name type=…>` and the
-# toponym index sees the link. Everywhere else an alias can be a common noun and
-# the rule may say only `<rs>` — "this string refers to that entity".
+# The four geographic classes take `<name type=…>`, their aliases being names by
+# construction. Elsewhere an alias can be a common noun, so a rule says `<rs>`.
 
 
 def test_a_geographic_link_is_a_typed_name(tmp_path):
@@ -896,8 +655,7 @@ def test_a_geographic_link_is_a_typed_name(tmp_path):
 
 
 def test_a_hydronym_class_takes_its_own_type(tmp_path):
-    """`water:` and `river:` are the other half of the split, and the type comes
-    off `ENTITY_CLASSES` rather than off anything read from the page."""
+    """`water:` and `river:`, by `ENTITY_CLASSES`."""
     entry(tmp_path, "river:anadyr", canonical="Anadyr",
           aliases=[("Anadyr", True)])
     doc, _ = page(tmp_path, "1-021",
@@ -907,9 +665,7 @@ def test_a_hydronym_class_takes_its_own_type(tmp_path):
 
 
 def test_a_non_geographic_link_stays_an_rs(tmp_path):
-    """The scope of the promotion, from the other side. *Reindeer people* is an
-    ethnonym alias and a common noun, and a `<name>` around one would invent an
-    entity the book does not have — so a rule says `<rs>` and nothing more."""
+    """*Reindeer people* is an ethnonym alias and a common noun."""
     entry(tmp_path, "people:chukchi", canonical="Chukchee",
           aliases=[("Reindeer people", True)])
     doc, _ = page(tmp_path, "1-021",
@@ -920,21 +676,12 @@ def test_a_non_geographic_link_stays_an_rs(tmp_path):
 
 # --- a Tier-1 form that is also an entity alias -------------------------------
 #
-# The rule used to drop every alias hit touching a Tier-1 handle, on the ground
-# that a rule resolving an identity for a string whose glyphs it may not name is
-# the firewall's failure shape. That holds for reaching *inside* a handle. A store
-# that carries `Veᵋñ` as an alias for `place:anadyr` has already made the
-# judgement; enclosing the handle applies it without touching a glyph.
+# A rule may not reach inside a handle, but may enclose one: the store that lists
+# `Veᵋñ` as an alias has made the judgement, and no glyph is touched.
 
 
 def test_an_alias_coinciding_with_a_handle_is_wrapped_not_dropped(tmp_path):
-    """The reference encloses the `<foreign>`; neither element loses anything.
-
-    Each `@resp` stays a claim about its own element — the outer names the
-    entity, the inner says a ratified token sits here — so the handle still
-    carries no `xml:lang` and the collator's question is untouched. The outer is
-    a `<name>` here because the class is geographic; that it carries no glyph of
-    its own is what keeps the enclosure legal either way."""
+    """The link says nothing of the language, so the handle stays lang-less."""
     entry(tmp_path, "place:anadyr", canonical="Anadyr",
           aliases=[(nfd("Veᵋñ"), True)])
     blocks = [("MainZone-P", lines_at([nfd("they call it Veᵋñ there")]))]
@@ -946,12 +693,8 @@ def test_an_alias_coinciding_with_a_handle_is_wrapped_not_dropped(tmp_path):
 
 
 def test_an_alias_that_contains_a_handle_encloses_it(tmp_path):
-    """Containment is decidable without an opinion — *both* of the handle's ends
-    are inside the alias — which is what a partial overlap is not. It used to be
-    refused with the partial case, on the argument that only coincidence needs no
-    opinion about where the form ends; but it is the shape every double-duty
-    toponym in this book takes, a bay or a cape named in English around a
-    village's own form, and refusing it left those pages linking the village."""
+    """A bay or cape is often named in English around a village's own form; dropping
+    the longer alias would link the village."""
     entry(tmp_path, "place:anadyr", canonical="Anadyr",
           aliases=[(nfd("Veᵋñ there"), True)])
     blocks = [("MainZone-P", lines_at([nfd("they call it Veᵋñ there")]))]
@@ -961,10 +704,8 @@ def test_an_alias_that_contains_a_handle_encloses_it(tmp_path):
 
 
 def test_the_wrapped_link_still_re_derives_at_the_gate(tmp_path):
-    """`#mz` asserts nothing on its own: `validate` recomputes the owner from the
-    store on every run. The nesting must not put the link out of that loop — the
-    `<rs>`'s own text is the Tier-1 string, which is the form the alias table
-    is keyed on."""
+    """The alias table is keyed on the link's own text, here all inside the
+    `<foreign>`."""
     from harness.validate import validate
     entry(tmp_path, "place:anadyr", canonical="Anadyr",
           aliases=[(nfd("Veᵋñ"), True)])
@@ -984,9 +725,6 @@ def test_the_wrapped_link_still_re_derives_at_the_gate(tmp_path):
 
 
 def test_a_once_form_is_linked_at_its_first_occurrence_only(tmp_path):
-    """The reader's convention, and the reason the third state exists: `Chukchee`
-    is set some five thousand times and is not doubtful, so a link on every
-    instance is a page nobody can read the prose through."""
     entry(tmp_path, "people:chukchi", canonical="Chukchi",
           aliases=[("Chukchee", "once")])
     blocks = [("MainZone-P", lines_at(["The Chukchee say so.",
@@ -997,10 +735,6 @@ def test_a_once_form_is_linked_at_its_first_occurrence_only(tmp_path):
 
 
 def test_a_once_forms_later_occurrences_ask_nothing_either(tmp_path):
-    """Not linked *and* not commented. A candidate on the fourth `Chukchee` of a
-    page is exactly the interruption `once` exists to remove — 423 of them, a
-    third of the whole collation inbox, all re-asking a question the link above
-    already answered."""
     entry(tmp_path, "people:chukchi", canonical="Chukchi",
           aliases=[("Chukchee", "once")])
     blocks = [("MainZone-P", lines_at(["The Chukchee say so.",
@@ -1010,10 +744,8 @@ def test_a_once_forms_later_occurrences_ask_nothing_either(tmp_path):
 
 
 def test_the_once_count_is_the_page_and_not_the_block(tmp_path):
-    """`rendered` marks up one block at a time, so the set has to outlive the call
-    that spends it. Per block is not a convention anyone reads by — and a quote
-    after a paragraph is two calls for certain, where two `MainZone-P` bands in a
-    row are one paragraph and would prove nothing."""
+    """`rendered` marks up one block at a time; a quote after a paragraph is certain
+    to be two calls."""
     entry(tmp_path, "people:chukchi", canonical="Chukchi",
           aliases=[("Chukchee", "once")])
     blocks = [("MainZone-P", lines_at(["The Chukchee say so."])),
@@ -1025,9 +757,6 @@ def test_the_once_count_is_the_page_and_not_the_block(tmp_path):
 
 
 def test_a_second_rule_link_on_a_once_form_fails_the_gate(tmp_path):
-    """`#mz` asserts nothing on its own, so the count is re-derived rather than
-    trusted. This is the failure that is otherwise silent: two links on one form,
-    which is `once` having quietly become twice."""
     from harness.validate import validate
     entry(tmp_path, "people:chukchi", canonical="Chukchi",
           aliases=[("Chukchee", "once")])
@@ -1048,14 +777,8 @@ def test_a_second_rule_link_on_a_once_form_fails_the_gate(tmp_path):
 
 
 def test_a_partial_overlap_is_refused_and_leaves_the_question(tmp_path):
-    """The refusal that stands. Nothing may say where the form ends when the two
-    extents cross — and refusing it in silence used to take the shorter alias's
-    hit with it, since `match` is non-overlapping and the longer one had already
-    claimed the span. The page lost the link *and* the question.
-
-    Reachable because `_AFTER` forbids a following letter or combining mark but
-    not a hyphen: the alias covers the first half of a hyphenated handle and
-    stops inside it."""
+    """`_AFTER` forbids a following letter or combining mark but not a hyphen, so an
+    alias can stop inside a hyphenated handle."""
     entry(tmp_path, "water:keinu-weem", canonical="Bear River",
           aliases=[(nfd("Keiˊñu"), True)])
     blocks = [("MainZone-P",
@@ -1080,11 +803,8 @@ def _asked_lines(doc: str) -> list[str]:
 
 
 def test_an_occurrence_ruling_links_the_animal_and_leaves_the_verb_bare(tmp_path):
-    """*bear* is `auto: no` because the book uses it for the animal and for the
-    verb, and only the sentence says which. A row of `rulings/occurrences.md` per
-    occurrence answers it: an entry links at the row's rank, `none` leaves the
-    word bare, and neither asks again. `validate` re-derives the link from the
-    row, and `tei rulings` counts both rows live."""
+    """*bear* is `auto: no`. A row of `rulings/occurrences.md` links it at the row's
+    rank, or `none` leaves it bare, and neither asks again."""
     from harness import rulings
     from harness.validate import validate
     entry(tmp_path, "taxon:ursus", canonical="Ursus", aliases=[("bear", False)])
@@ -1111,10 +831,8 @@ def test_an_occurrence_ruling_links_the_animal_and_leaves_the_verb_bare(tmp_path
 
 
 def test_an_entry_ruled_on_a_form_inside_a_longer_name_is_refused(tmp_path):
-    """A straddle's question is the name's extent, which no ruling answers by
-    linking part of it: `Mäˊᵋmi` inside `Mäˊᵋmi-piˊlhɪn` is another place. `none`
-    is the only ruling it takes; an entry is refused, said so by `tei rulings`,
-    and the page still asks."""
+    """`Mäˊᵋmi` inside `Mäˊᵋmi-piˊlhɪn` is another place, so `none` is the only ruling
+    a straddle takes."""
     from harness import rulings
     entry(tmp_path, "water:keinu-weem", canonical="Bear River",
           aliases=[(nfd("Keiˊñu"), True)])
@@ -1133,9 +851,7 @@ def test_an_entry_ruled_on_a_form_inside_a_longer_name_is_refused(tmp_path):
 
 
 def test_an_unratified_owner_is_named_as_unratified_and_not_as_auto_no(tmp_path):
-    """`auto_forms` withholds a link for three reasons; the comment used to name
-    one of them whatever the reason was. A reader sent to raise an `auto:` that
-    already reads `yes` learns nothing and edits nothing."""
+    """`auto_forms` withholds a link for three reasons; the comment names the one."""
     entry(tmp_path, "place:markova", status="proposed", canonical="Markova",
           aliases=[("Markova", True)])
     blocks = [("MainZone-P", lines_at(["the fair at Markova is large"]))]
@@ -1146,16 +862,10 @@ def test_an_unratified_owner_is_named_as_unratified_and_not_as_auto_no(tmp_path)
 
 
 # ------------------------------------------------------ cross-reference marks
-#
-# The pointing at the book's own pictures used to be found in the renderer, so it
-# existed only in served HTML: no collator saw a link, `tei validate` had nothing
-# to say about one, and the failure it produces is not a dead link but a working
-# link to the wrong picture. It is marked in the page now, on entity-link terms.
 
 
 def test_a_printed_cross_reference_is_marked_in_the_page(tmp_path):
-    """The numeral alone, because `Figs. 214, 215` names two pictures and one
-    element over the run would have to pick one of them."""
+    """The numeral alone: `Figs. 214, 215` names two pictures."""
     blocks = [("MainZone-P", lines_at(["as shown in Fig. 87 above"]))]
     doc, rep = page(tmp_path, "1-021", blocks)
     assert 'Fig. <ref type="figure" n="87" resp="#mz">87</ref> above' in doc
@@ -1163,9 +873,7 @@ def test_a_printed_cross_reference_is_marked_in_the_page(tmp_path):
 
 
 def test_a_plate_scoped_number_carries_the_plate_that_scopes_it(tmp_path):
-    """**The one attribute that cannot be recovered from the numeral.** The book
-    restarts figure numbering at 1 on every plate, so `Fig. 3` scoped wrongly
-    opens a real leaf whose caption reads correctly under the wrong picture."""
+    """The book restarts figure numbering at 1 on every plate."""
     blocks = [("MainZone-P", lines_at(["(see Plate XXVII, Fig. 3)"]))]
     doc, rep = page(tmp_path, "1-021", blocks)
     assert '<ref type="plate" n="XXVII" resp="#mz">XXVII</ref>' in doc
@@ -1174,9 +882,7 @@ def test_a_plate_scoped_number_carries_the_plate_that_scopes_it(tmp_path):
 
 
 def test_another_authors_plate_is_not_marked(tmp_path):
-    """`Sauer, Plate XIV` is Sauer's and this book has a Plate XIV too. Marking it
-    would put a question to the collator that `Authorities Quoted` has already
-    answered, and the edition is bound to decline the link anyway."""
+    """`Sauer, Plate XIV` is Sauer's, and this book has a Plate XIV too."""
     (tmp_path / "edition").mkdir(exist_ok=True)
     (tmp_path / "edition" / "authorities.json").write_text(json.dumps({
         "source": {"refs": ["1-023"]},
@@ -1190,27 +896,15 @@ def test_another_authors_plate_is_not_marked(tmp_path):
     blocks = [("MainZone-P", lines_at(["compare Sauer, Plate XIV, p. 321",
                                        "and Plate XIV of this book"], 200))]
     doc, rep = page(tmp_path, "1-021", blocks)
-    # **Neither is marked, and the second one is a cost taken knowingly.**
-    # `and` became furniture because `Nelson, Plates LXXXVIII and LXXXIX` and
-    # `Teit, Fig. 127, p. 185; and Fig. 128` were linking this book's pictures
-    # under those authors' numbers — three live fabrications, found by sweeping
-    # the corpus. The guard cannot tell that sentence from this one: both are a
-    # name, citation furniture, `and`, a plate numeral. What separates them is
-    # `of this book`, which is meaning and not furniture.
-    #
-    # So it refuses both, which is the direction this guard is built to fail in:
-    # a refused reference prints plain and a reader can see it, where a wrong
-    # link reads as a right one. No sentence of this shape occurs in the corpus —
-    # the widening withdrew eight links and seven were fabrications — so the cost
-    # here is a designed case rather than a page. `docs/decisions.md`.
+    # The second goes unmarked too, knowingly: the guard cannot tell it from
+    # `Nelson, Plates LXXXVIII and LXXXIX`, and a reference left plain is safer than
+    # a wrong link. `docs/decisions.md`.
     assert rep["figrefs"] == 0
     assert 'Sauer, Plate XIV' in doc
 
 
 def test_a_sentence_break_restores_this_book_s_own_plate(tmp_path):
-    """The boundary of the case above, so the widening's reach is stated and not
-    assumed: what ends a citation is still a sentence, and a plate named after
-    one is this book's however recently an authority was cited."""
+    """A citation ends with its sentence."""
     (tmp_path / "edition").mkdir(exist_ok=True)
     (tmp_path / "edition" / "authorities.json").write_text(json.dumps({
         "source": {"refs": ["1-023"]},
@@ -1228,9 +922,7 @@ def test_a_sentence_break_restores_this_book_s_own_plate(tmp_path):
 
 
 def test_prose_naming_no_picture_is_marked_nowhere(tmp_path):
-    """The ordinary page. `figrefs` is 0 and the count is in the report on every
-    page, so a run of them reads as a census rather than as a key that appears
-    when something happened."""
+    """`figrefs` is reported even at 0."""
     blocks = [("MainZone-P", lines_at(["The paddle is short and broad."]))]
     doc, rep = page(tmp_path, "1-021", blocks)
     assert "<ref" not in doc
@@ -1239,9 +931,8 @@ def test_prose_naming_no_picture_is_marked_nowhere(tmp_path):
 
 # ------------------------------------------------------------ cited works
 #
-# `Nelson` is a man and a book, and the store says so — both entries claim the
-# form, so the alias table alone can only ask. The printed citation form answers
-# it, and `harness/citations.py` is the rule.
+# `Nelson` is a man and a book, and both entries claim the form. The printed
+# citation form decides, by the rule in `harness/citations.py`.
 
 
 def _authorities(tmp_path: Path) -> None:
@@ -1269,8 +960,7 @@ def _both_nelsons(tmp_path: Path) -> None:
 
 
 def test_a_cited_name_is_linked_to_the_work(tmp_path):
-    """A locator attached to the name is what a citation is, and it resolves an
-    ambiguity `auto_forms` is right to refuse."""
+    """A citation is a name with a locator attached."""
     _authorities(tmp_path)
     _both_nelsons(tmp_path)
     blocks = [("MainZone-P", lines_at(["Compare Nelson, pp. 27, 28."]))]
@@ -1281,9 +971,8 @@ def test_a_cited_name_is_linked_to_the_work(tmp_path):
 
 
 def test_the_same_name_without_a_locator_links_the_disambiguation(tmp_path):
-    """`Nelson. Fig. 22, b, shows a sled` is the man, and nothing mechanical says
-    so — but "one of the store's Nelsons" is true whichever it is, so the rule
-    links that and asks nobody anything."""
+    """Nothing mechanical says which Nelson; "one of the store's Nelsons" is true
+    either way."""
     _authorities(tmp_path)
     _both_nelsons(tmp_path)
     blocks = [("MainZone-P", lines_at(["as Nelson found. The sled is short."]))]
@@ -1294,9 +983,8 @@ def test_the_same_name_without_a_locator_links_the_disambiguation(tmp_path):
 
 
 def test_a_citation_the_store_cannot_resolve_gets_the_card_not_the_work(tmp_path):
-    """The entry has to *be* the work. Without `authority:` nothing joins the
-    printed siglum to an entry, and the rule declines to pick the only `source:`
-    in sight — falling back to the card, which picks nothing."""
+    """Without `authority:` nothing joins the printed name to an entry, even when
+    only one `source:` claims it."""
     _authorities(tmp_path)
     entry(tmp_path, "person:nelson", aliases=[("Nelson", False)])
     entry(tmp_path, "source:nelson-1899", aliases=[("Nelson", False)])
@@ -1307,8 +995,6 @@ def test_a_citation_the_store_cannot_resolve_gets_the_card_not_the_work(tmp_path
 
 
 def test_a_citation_does_not_spend_the_cards_one_link(tmp_path):
-    """The cited occurrence links the work; the bare one after it still gets the
-    card, since the page's one disambiguation link was never used."""
     _authorities(tmp_path)
     _both_nelsons(tmp_path)
     blocks = [("MainZone-P", lines_at(
@@ -1329,9 +1015,8 @@ def test_a_disambiguation_is_linked_once_a_page(tmp_path):
 
 
 def test_a_disambiguation_is_linked_once_a_page_per_spelling(tmp_path):
-    """1-031's `taˊn˙ñɪtan (pl. taˊn˙ñɪt)`: two spellings of one card, each a
-    name the reader meets, each linked once (the editor, 2026-12-24). A case
-    variant is the same spelling and spends the same link."""
+    """1-031's `taˊn˙ñɪtan (pl. taˊn˙ñɪt)`: two spellings of one card, each
+    linked once (the editor, 2026-12-24). A case variant is the same spelling."""
     from test_entities import _word
 
     entry(tmp_path, "people:koryak")
@@ -1347,8 +1032,7 @@ def test_a_disambiguation_is_linked_once_a_page_per_spelling(tmp_path):
 
 
 def test_a_collision_with_a_proposed_claimant_stays_a_question(tmp_path):
-    """A card resting on a claim nobody audited is the store's unread half on a
-    page — refused for several claimants exactly as for one."""
+    """Every claimant must be ratified, as for a single one."""
     entry(tmp_path, "people:mongoloids", aliases=[("Mongolian", False)])
     entry(tmp_path, "people:mongols", status="proposed",
           aliases=[("Mongolian", False)])
@@ -1359,10 +1043,7 @@ def test_a_collision_with_a_proposed_claimant_stays_a_question(tmp_path):
 
 
 def test_the_rule_chooses_among_the_stores_claims_and_never_adds_one(tmp_path):
-    """**The licence, stated as a test.** A work whose entry does not claim the
-    printed form is not linked by it: the alias table stays the gate on what a
-    string may name, and the citation form only says which of its claimants the
-    sentence means."""
+    """A work whose entry does not list the printed form is not linked by it."""
     _authorities(tmp_path)
     entry(tmp_path, "source:nelson-1899", canonical="The Eskimo",
           aliases=[("Bering Strait", False)], extra="- authority: nelson1899\n")
@@ -1372,22 +1053,9 @@ def test_the_rule_chooses_among_the_stores_claims_and_never_adds_one(tmp_path):
 
 
 def test_a_broken_word_does_not_continue_into_the_footnotes():
-    """**One join corrupting two texts, and it looked like a recognizer error.**
-
-    `1-075`, `1-091`, `1-203` and `1-243` each end their last body line on a
-    broken word, and the next non-empty line is the first footnote. The join took
-    its first token — the printed marker — so the body read `…the Kolyma west-¹`
-    and the note it was stolen from opened with no marker at its head. The
-    generator then reported "no marker at the head of this note" on exactly those
-    four pages, blaming the recognizer for a defect one function downstream.
-
-    **The zone label is not the geometric guard this function threw out.** That
-    one asked whether a box sat too far away — arithmetic over coordinates, which
-    moved 22 joins and corrupted 20 of them. This reads what a human keyed. And
-    it is measured the same way: 523 joins over `gt/ocr/`, of which **4** cross a
-    zone, all four `MainZone-P` into `MarginTextZone-Notes`, and all four are
-    this. The rule refuses those and nothing else in the corpus.
-    """
+    """`1-075`, `1-091`, `1-203` and `1-243` end their last body line on a broken
+    word, and the next line is the first footnote. A join across the two zones takes
+    the note's marker into the body."""
     recs = [
         {"text": "sailed from the mouth of the Kolyma west-", "zone": "MainZone-P"},
         {"text": "¹ Bogoras, Chukchee Materials, p. 345.",
@@ -1399,14 +1067,8 @@ def test_a_broken_word_does_not_continue_into_the_footnotes():
 
 
 def test_a_broken_word_still_joins_inside_one_zone():
-    """The guard is a zone test and not a new reluctance to join. Absence of a
-    label on either side is not a barrier either — a caller handing in records
-    with no zones must still get its joins.
-
-    The hyphen survives the join, which is this function's one judgement and not
-    an oversight here: dropping it manufactured nine words the book does not
-    contain (`reindeerowner`, `treetrunk`), because a real compound hyphen at a
-    line end is indistinguishable from a break."""
+    """Records with no zone label join too. The hyphen stays: a compound's own hyphen
+    at a line end looks the same as a break (`reindeer-owner`, `tree-trunk`)."""
     same = [{"text": "at a consider-", "zone": "MainZone-P"},
             {"text": "able distance", "zone": "MainZone-P"}]
     assert joined_words(same)[0] == ["at a consider-able", "distance"]
@@ -1415,23 +1077,10 @@ def test_a_broken_word_still_joins_inside_one_zone():
 
 
 def test_a_figure_locant_is_not_a_footnote_marker():
-    """**`1-285` set one marker per note and the pass called all three
-    ambiguous.** It prints `(Fig. 155, d², e¹)`, `(Fig. 155, d³)` and `(Fig. 155,
-    a², c²)`, so a raw count found four places reading `²` where the page has one
-    real reference, and the notes went unanchored — appended after the two that
-    did anchor, which is why the page's notes came out `4, 5, 1, 2, 3`.
-
-    `keying_spec.md` §2.10 already excludes a locant and bounds it textually: "a
-    lone letter carries the superscript and a close-paren follows". In the run
-    above that is true of `e¹` and false of `d²`, so it caught the last member
-    and missed every earlier one. The bound is structural now — whatever
-    `figrefs.LOCANTS` consumes after a figure reference, which is the same
-    pattern that decided where the reference ended, so one definition governs
-    both and a comma-separated list is no harder than a single letter.
-
-    A superscript *outside* a run is still a marker, which is what §2.10 settles
-    corpus-wide; this only says where the runs are.
-    """
+    """`1-285` prints `(Fig. 155, d², e¹)`. A locant is whatever `figrefs.LOCANTS`
+    consumes after a figure reference, so every member of the list is one and not
+    only the last; a superscript outside the run is a marker (`keying_spec.md`
+    §2.10)."""
     ref = '<ref type="figure" n="155" resp="#mz">155</ref>'
     body = [f'      <p>They are long, thin tubes¹ (Fig. {ref}, d², '
             f'e¹), inside of which the needles sit; figured by Nelson.²</p>']
@@ -1442,9 +1091,8 @@ def test_a_figure_locant_is_not_a_footnote_marker():
 
 
 def test_a_locant_run_is_bounded_by_the_reference_that_produced_it():
-    """The span is what `figrefs.LOCANTS` matches after the emitted `<ref>`, and
-    it stops where the printer stops: `Fig. 53, a, a narwhal` consumes `a` and
-    leaves the prose alone, the word after it failing the `\\b`."""
+    """In `Fig. 53, a, a narwhal` the run stops before `narwhal`, which fails the
+    `\\b`."""
     ref = '<ref type="figure" n="53" resp="#mz">53</ref>'
     spans = gen._locant_spans(f'(Fig. {ref}, a, a narwhal) and a note¹')
     assert len(spans) == 1
@@ -1454,14 +1102,10 @@ def test_a_locant_run_is_bounded_by_the_reference_that_produced_it():
 
 # --- the ToC join: which heading the printed folio says opens here -------------
 #
-# **Three printed witnesses and no judgement.** `edition/toc.json` prints which folio
-# each heading opens on, the running title prints which folio this page is, and the
-# page prints the heading's own title at the front of a block. Where all three
-# agree the generator writes the milestone; where the first two agree and the third
-# does not, it writes a question. Nothing here reads a raster, and nothing looks for
-# a heading the ToC does not put on this folio — which is what keeps the rule from
-# being a search, and is why the three titles the book prints twice (`Names`, `Anui
-# Fair`, `Taboos`) raise no ambiguity at all.
+# Three printed witnesses: the folio `edition/toc.json` gives a heading, the folio in
+# the running title, and the heading's title at the front of a block. All three make a
+# milestone; the first two alone make a question. A heading the ToC does not put on
+# this folio is never looked for.
 
 
 def toc(tmp_path: Path, entries: list[dict]) -> None:
@@ -1479,10 +1123,8 @@ def _entry(id, title, page_start, level=2, number=None) -> dict:
 def _joined(tmp_path, entries, lines, folio="11", label="MainZone-P"):
     """One page: a running title carrying `folio`, then one block of `lines`.
 
-    The running title is two lines because the store's is — `gt/ocr/` for `1-022`
-    holds `'2'` and `'2 BOGORAS, THE CHUKCHEE.'` separately — and because
-    `bands_for` lays bands down contiguously, so the body's y0 has to follow from
-    how many lines precede it rather than being picked.
+    `bands_for` lays bands down contiguously, so the body's y0 follows from the lines
+    above it.
     """
     toc(tmp_path, entries)
     head = [("RunningTitleZone",
@@ -1492,26 +1134,18 @@ def _joined(tmp_path, entries, lines, folio="11", label="MainZone-P"):
 
 
 def test_the_printed_folio_says_which_heading_to_look_for(tmp_path):
-    """The join, whole. The ToC opens `chI.1` at folio 11, the page prints folio 11,
-    and a block opens with that entry's title set off by the compositor's dash — so
-    the milestone is the rule's, stamped `#mz`, and no reader was asked to copy an
-    id out of a window."""
     doc, rep = _joined(tmp_path, [_entry("chI.1", "Names", 11)],
                        ["NAMES. — The name of the Chukchee is derived from"])
     assert rep["milestones"] == 1 and rep["milestones_missing"] == 0
     assert '<milestone unit="section" n="chI.1" resp="#mz"/>' in doc
-    # The printed head stays on the page, marked as the head and no further: the
-    # compositor set it and the milestone is a boundary beside it, not a
-    # replacement for it. `<label>` says which words are the heading; how a level
-    # sets is the stylesheet's, so nothing here carries a `@rend`.
+    # The printed head stays, beside the milestone. How it is set is the
+    # stylesheet's, so no `@rend`.
     assert "<label>NAMES.</label> — The name" in doc
     assert "rend=" not in doc
 
 
 def test_a_title_the_book_prints_twice_is_not_ambiguous_once_the_folio_scopes_it(tmp_path):
-    """`Names` is two entries in this book, and matching against the whole ToC has
-    nothing mechanical to choose between them. The folio is the scope, so the other
-    one is never a candidate — the ambiguity is not resolved, it does not arise."""
+    """The book prints `Names`, `Anui Fair` and `Taboos` twice each."""
     doc, rep = _joined(tmp_path,
                        [_entry("chI.1", "Names", 11), _entry("chXX.1", "Names", 400)],
                        ["NAMES. — The name of the Chukchee is derived from"])
@@ -1520,41 +1154,29 @@ def test_a_title_the_book_prints_twice_is_not_ambiguous_once_the_folio_scopes_it
 
 
 def test_a_head_must_be_set_off_by_the_printers_mark(tmp_path):
-    """What licenses the match is that the compositor set the string apart — as a
-    run-in head (`TITLE. — `) or a head on its own line. Without that test the entry
-    `Names` swallows the front of any sentence that happens to begin with the word,
-    which `1-359` really does print."""
+    """A run-in head (`TITLE. — `) or a head on its own line. `1-359` prints this
+    sentence."""
     doc, rep = _joined(tmp_path, [_entry("chI.1", "Names", 11)],
                        ["Names of native villages and other localities are"])
     assert rep["milestones"] == 0 and rep["milestones_missing"] == 1
-    # The refusal comment quotes the element a reader should write, so the thing
-    # to assert absent is the *rank*: no rule claimed this one.
     assert 'resp="#mz"' not in doc
 
 
 def test_a_heading_mentioned_mid_paragraph_is_not_a_heading(tmp_path):
-    """Anchored at the front of the block. A title named in running prose is a
-    mention, and a rule that matched it would put a chapter boundary inside a
-    sentence."""
     _, rep = _joined(tmp_path, [_entry("chI.1", "Names", 11)],
                      ["The chapter that follows is NAMES. — and it discusses"])
     assert rep["milestones"] == 0 and rep["milestones_missing"] == 1
 
 
 def test_the_match_is_word_sequence_equality_and_not_containment(tmp_path):
-    """`toc_search`'s set containment is right where it lives — it checks a heading
-    a model says it read, and a page carrying extra furniture is ordinary. Here the
-    rule *finds* the heading with no witness but itself, so a title that is merely a
-    subset of what the page prints is not a match."""
+    """`toc_search` allows containment because it checks a heading a model read; here
+    the match is the only witness."""
     _, rep = _joined(tmp_path, [_entry("chI.1", "Names", 11)],
                      ["NAMES AND HABITAT. — The name of the Chukchee is"])
     assert rep["milestones"] == 0 and rep["milestones_missing"] == 1
 
 
 def test_the_entrys_printed_number_may_lead_its_title(tmp_path):
-    """`I. — NAMES AND HABITAT.` opens `chI`, whose title is `Names and Habitat` and
-    whose number is `I`. The numeral is the entry's own, read off the same store, so
-    admitting it is not loosening the match."""
     doc, rep = _joined(tmp_path,
                        [_entry("chI", "Names and Habitat", 11, level=1, number="I")],
                        ["I. — NAMES AND HABITAT."], label="MainZone-Other")
@@ -1563,13 +1185,8 @@ def test_the_entrys_printed_number_may_lead_its_title(tmp_path):
 
 
 def test_a_head_carrying_a_note_marker_keeps_the_marker(tmp_path):
-    """`3-146` prints `XXIII. — CONTACT OF THE CHUKCHEE WITH THE RUSSIANS.¹`, and
-    the note is about the whole chapter. The marker sat between the period and the
-    line end, so the head was not set off and the chapter got no milestone. It is
-    not the head's either: the title is the ToC's, and the marker is the one site
-    the note anchors on — so the block keeps its words, the head marked as
-    `<label>`, and the marker stays beside it rather than going with a dropped
-    heading-only block."""
+    """`3-146`: the note is on the whole chapter. A block that is only a heading is
+    dropped; this one stays, or the note would lose the one place it anchors."""
     doc, rep = _joined(
         tmp_path,
         [_entry("chXXIII", "Contact of the Chukchee with the Russians", 11,
@@ -1582,17 +1199,9 @@ def test_a_head_carrying_a_note_marker_keeps_the_marker(tmp_path):
 
 
 def test_a_chapter_and_its_first_section_are_two_heads_in_one_block(tmp_path):
-    """`1-096` opens chapter IV and its first section in one band — `IV. —
-    REINDEER-BREEDING.` alone on a line, then `GROUPS OF REINDEER-BREEDERS. — The
-    domestication …`. A single match per block would have to drop one of them, so
-    each match consumes its head and the walk resumes after it, which keeps the
-    second anchored at the front of what is left rather than found loose in the
-    middle of the prose.
-
-    Note what sets the *first* head off: a line break and nothing else. A bare
-    period is deliberately not a mark — it would let any entry match a sentence
-    that opens with its title — so the two heads have to arrive on the two lines
-    the compositor set them on, which is why `milestones` keeps the break."""
+    """`1-096` opens chapter IV so. Each match consumes its head and the walk resumes
+    after it. Only the line break sets the first head off: a bare period is not a
+    mark, or any sentence opening with a title would match."""
     doc, rep = _joined(
         tmp_path,
         [_entry("chIV", "Reindeer-Breeding", 11, level=1, number="IV"),
@@ -1604,22 +1213,15 @@ def test_a_chapter_and_its_first_section_are_two_heads_in_one_block(tmp_path):
 
 
 def test_front_matter_never_becomes_a_milestone(tmp_path):
-    """Level 0 has no unit in the map and produces nothing — and produces no
-    question either. A front-matter entry is not a heading the rule failed to find;
-    it is not the kind of thing this join is about."""
+    """Nor a question: level 0 has no unit."""
     _, rep = _joined(tmp_path, [_entry("front.introductory", "Introductory", 11, level=0)],
                      ["INTRODUCTORY. — This volume deals with"])
     assert rep["milestones"] == 0 and rep["milestones_missing"] == 0
 
 
 def test_an_expected_heading_not_printed_is_a_named_question(tmp_path):
-    """The refusal, and the whole point of the join running in both directions. The
-    ToC says this heading opens on this folio and no block begins with its title, so
-    something is true of this page that a reader has to settle — a head broken
-    across a line end, a zone merged into the prose, a heading straddling the page
-    boundary, or a ToC folio off by one. The comment names the id, the title and the
-    stores that answer it, because a question a reader cannot act on is not a
-    question — and nobody edits a generated page, so no element to write."""
+    """The cause may be a zone merged into the prose or a ToC folio off by one, so the
+    comment names both stores."""
     doc, rep = _joined(tmp_path,
                        [_entry("chVIII", "Food", 11, level=1, number="VIII")],
                        ["of the moment by young men or boys, and the"])
@@ -1630,12 +1232,8 @@ def test_an_expected_heading_not_printed_is_a_named_question(tmp_path):
 
 
 def test_no_printed_folio_means_the_join_did_not_run(tmp_path):
-    """Two different findings, and reporting the second as the first is the
-    fluent-nonsense failure in miniature. "The ToC opens nothing here" is a claim
-    about the book; "nothing said which headings open here" is a claim about this
-    page's inputs. With no folio the rule has no scope and says so — where the
-    page keys a head that carries none; a page with no folio zone prints none,
-    opens no heading, and asks nothing (the test above)."""
+    """Which is not the same finding as "the ToC opens nothing here". Only where a
+    running title is keyed: a page with no folio zone asks nothing."""
     toc(tmp_path, [_entry("chI.1", "Names", 11)])
     doc, rep = page(tmp_path, "1-031", [
         ("RunningTitleZone", lines_at(["BOGORAS, THE CHUKCHEE."])),
@@ -1647,11 +1245,8 @@ def test_no_printed_folio_means_the_join_did_not_run(tmp_path):
 
 
 def test_the_join_takes_the_printed_folio_and_never_a_prediction(tmp_path):
-    """`expected_folio` is propagated through the seam ledger and inherits every
-    error upstream of it; the `starts_here` mark is never leaned on
-    for exactly that reason. This joins on the folio the page itself prints, so a
-    recognizer's `2S` for `28` — which `_FOLIO_RE` refuses rather than repairs —
-    leaves the join unrun instead of joining on a repair."""
+    """`expected_folio` comes through the seam ledger and inherits every error
+    upstream of it."""
     doc, rep = _joined(tmp_path, [_entry("chI.1", "Names", 28)],
                        ["NAMES. — The name of the Chukchee is derived from"],
                        folio="2S")
@@ -1660,10 +1255,6 @@ def test_the_join_takes_the_printed_folio_and_never_a_prediction(tmp_path):
 
 
 def test_a_ruled_milestone_is_re_derived_by_the_gate(tmp_path):
-    """`#mz`'s whole licence: the claim is recomputed from its store on every run
-    rather than trusted because it is written down. Move the page's `<pb n>` and the
-    milestone resting on it fails, where an attribute written once would go stale in
-    silence."""
     from harness.validate import validate
     toc(tmp_path, [_entry("chI.1", "Names", 11)])
     doc, _ = _joined(tmp_path, [_entry("chI.1", "Names", 11)],
@@ -1682,10 +1273,7 @@ def test_a_ruled_milestone_is_re_derived_by_the_gate(tmp_path):
 
 
 def test_a_human_placed_milestone_may_not_borrow_the_rules_rank(tmp_path):
-    """The other direction of the same rule. A reader who places a milestone the
-    join would not make must drop the `@resp`: `#mz` names a derivation, and a rank
-    nobody could re-derive is exactly the unmarked span the firewall exists to
-    refuse."""
+    """A milestone the join would not make must carry no `@resp`."""
     from harness.validate import validate
     toc(tmp_path, [_entry("chI.1", "Names", 11), _entry("chI.2", "Habitat", 90)])
     doc, _ = _joined(tmp_path, [_entry("chI.1", "Names", 11), _entry("chI.2", "Habitat", 90)],
@@ -1705,17 +1293,9 @@ def test_a_human_placed_milestone_may_not_borrow_the_rules_rank(tmp_path):
 
 
 def test_a_block_that_is_only_a_heading_stops_being_a_question(tmp_path):
-    """`MainZone-Other` is the catch-all — heading, table, verse, caption — and its
-    `rank: null` is the store declining to tell them apart, which is why the
-    generator normally declines too. It does not have to here: the ToC opens this
-    heading on the folio the page prints, the block prints its title and *nothing
-    else*, and "which of the four is it" has a printed answer. So the comment goes,
-    the block goes, and 14 reader decisions over the corpus go with them.
-
-    The text is not carried over beside the milestone. A page file is div-less, so
-    `<milestone>` is TEI's heading here and it holds an id rather than words —
-    displaying them is the renderer's job, off the ToC the id names. Copying the
-    title into the page would put a string two stores hold in one artifact."""
+    """The ToC answers what the `MainZone-Other` block is, so both the comment and the
+    block go. The title is not copied beside the milestone: the renderer sets it from
+    the ToC by id."""
     doc, rep = _joined(tmp_path,
                        [_entry("chXI", "Games", 11, level=1, number="XI")],
                        ["XI. — GAMES."], label="MainZone-Other")
@@ -1726,10 +1306,7 @@ def test_a_block_that_is_only_a_heading_stops_being_a_question(tmp_path):
 
 
 def test_a_block_with_more_than_its_heading_is_still_a_question(tmp_path):
-    """The other side of it, and the reason the remainder is measured rather than
-    assumed. A head at the front of a block says what the block *opens with*; it
-    says nothing about the table or the verse under it, which is exactly the
-    judgement `MainZone-Other` exists to hand over."""
+    """The head says nothing about the table or verse under it."""
     doc, rep = _joined(tmp_path, [_entry("chXI", "Games", 11, level=1, number="XI")],
                        ["XI. — GAMES.", "Ball. Rope. Buckle. Top."],
                        label="MainZone-Other")
@@ -1738,11 +1315,7 @@ def test_a_block_with_more_than_its_heading_is_still_a_question(tmp_path):
 
 
 def test_the_reading_view_titles_a_milestone_from_the_toc(tmp_path):
-    """A `<milestone n="chXI"/>` carries no words, so the reader's heading comes
-    from `edition/toc.json` — and the id is the fallback rather than the label,
-    because `chXI` on the page is visibly not a heading. A milestone whose entry has
-    gone missing should fail that way round; a plausible heading built out of a slug
-    is the failure this project is arranged against."""
+    """With no entry it shows the bare id, which is visibly not a heading."""
     from harness import tei_html
     p = tmp_path / "tei" / "chukchi-1-031.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1761,10 +1334,7 @@ def test_the_reading_view_titles_a_milestone_from_the_toc(tmp_path):
 
 
 def test_the_render_cache_names_the_toc_among_its_inputs(tmp_path):
-    """`stores.render` is memoised, and a title is now one of the things it bakes
-    in. An input that is not in the key is how a corrected heading goes on being
-    served with nothing to signal it — the standing rule this module states about
-    the figure geometry, applied to the store that just became an input."""
+    """`stores.render` is memoised, and titles are part of what it renders."""
     from harness.web import stores
     toc(tmp_path, [_entry("chXI", "Games", 11, level=1, number="XI")])
     p = tmp_path / "tei" / "chukchi-1-031.xml"
@@ -1779,10 +1349,8 @@ def test_the_render_cache_names_the_toc_among_its_inputs(tmp_path):
 
 
 def test_a_section_head_gets_no_number_because_the_book_prints_none(tmp_path):
-    """23 of the ToC's 316 entries carry a printed `number` and they are exactly the
-    chapters. Composing one for a section — `VI.2` for the second subsection of
-    chapter VI — would put a numeral this book never sets in the one place a reader
-    would cite, so the renderer numbers what the store numbers and nothing else."""
+    """Only chapters have a printed `number`; `VI.2` is a numeral the book never
+    sets."""
     from harness import tei_html
     p = tmp_path / "tei" / "chukchi-1-031.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1795,10 +1363,8 @@ def test_a_section_head_gets_no_number_because_the_book_prints_none(tmp_path):
 
 
 def test_a_run_in_head_leaves_the_milestone_an_anchor(tmp_path):
-    """The book sets its deeper heads run into the paragraph they open, so those
-    words are already on the page and the milestone must not set them a second time
-    out of the ToC. What decides is the markup and not the level: a `<label>` at the
-    front of the next block is the generator saying it found the head there."""
+    """The words are already on the page. What decides is a `<label>` at the front of
+    the next block, not the level."""
     from harness import tei_html
     p = tmp_path / "tei" / "chukchi-1-151.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1813,14 +1379,8 @@ def test_a_run_in_head_leaves_the_milestone_an_anchor(tmp_path):
 
 
 def test_a_figure_between_the_milestone_and_the_head_does_not_set_it_twice(tmp_path):
-    """`1-242` set KETTLE twice, and the rule was right — it was being asked of
-    the wrong element.
-
-    A figure is a float: Fig. 103 is placed where it fitted on the leaf, which is
-    between the section boundary and the paragraph the section opens with. Reading
-    only `getnext()` found the figure, concluded the page printed no head, and
-    emitted an `<h2>` off the ToC on top of the compositor's own run-in label.
-    """
+    """On `1-242` Fig. 103 floats between the section boundary and the paragraph that
+    carries the head."""
     from harness import tei_html
     p = tmp_path / "tei" / "chukchi-1-242.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1836,9 +1396,7 @@ def test_a_figure_between_the_milestone_and_the_head_does_not_set_it_twice(tmp_p
 
 
 def test_a_comment_between_the_milestone_and_the_head_is_stepped_over_too(tmp_path):
-    """The generator writes several comments per page, entity candidates among
-    them, and one can land right after a milestone. A comment has a callable
-    `tag`, so it is not an element and asking its name would raise."""
+    """A comment's `tag` in lxml is a callable, so asking its name would raise."""
     from harness import tei_html
     p = tmp_path / "tei" / "chukchi-1-242.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1853,10 +1411,8 @@ def test_a_comment_between_the_milestone_and_the_head_is_stepped_over_too(tmp_pa
 
 
 def test_a_section_whose_page_prints_no_head_still_gets_one_after_a_figure(tmp_path):
-    """The converse, and the reason this steps over floats rather than searching
-    for a `<label>` anywhere below: a page that genuinely prints no run-in head
-    must still take its heading from the ToC, figure or no figure. Without this
-    the fix would trade one silent omission for another."""
+    """So the renderer steps over floats and does not search for a `<label>` anywhere
+    below."""
     from harness import tei_html
     p = tmp_path / "tei" / "chukchi-1-242.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1870,9 +1426,8 @@ def test_a_section_whose_page_prints_no_head_still_gets_one_after_a_figure(tmp_p
 
 
 def test_a_label_in_a_list_is_still_a_list_term(tmp_path):
-    """`<label>` is TEI's for both a gloss list's term and a run-in head, and the
-    parent is what tells them apart. A rule keyed on the element alone would have
-    turned every gloss entry on the corpus into a heading."""
+    """TEI uses `<label>` for a gloss list's term and a run-in head; the parent tells
+    them apart."""
     from harness import tei_html
     p = tmp_path / "tei" / "chukchi-1-031.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1886,25 +1441,18 @@ def test_a_label_in_a_list_is_still_a_list_term(tmp_path):
 # ------------------------------------------- the compositor's hyphen, in the TEI
 
 def test_a_broken_word_the_corpus_accounts_for_is_set_whole(tmp_path):
-    """The hyphen a reader meets in the middle of a sentence, and the only arm
-    that may close it. `1-022` sets `Chukchee` away from a line end; `1-021`
-    broke it, and the corpus is what says which hyphen that is."""
+    """`1-022` sets `Chukchee` away from a line end, and `1-021` breaks it."""
     stores(tmp_path, "1-022", [("MainZone-P", lines_at(["Chukchee country."]))])
     stores(tmp_path, "1-021", [("MainZone-P", lines_at(["of the Chuk-",
                                                         "chee people."]))])
     doc, rep = gen.build("1-021", tmp_path)
-    # The printed line break survives inside the `<p>` — the block is set line
-    # per line and always has been. What moved is the hyphen, and the word is
-    # whole on the line it started on.
+    # The printed line break stays; the word is whole on the line it began.
     assert "Chuk-chee" not in doc and "<p>of the Chukchee\npeople.</p>" in doc
     assert (rep["hyphens_closed"], rep["hyphens_open"]) == (1, 0)
     assert "line-end hyphen" not in doc, "nothing decided needs a comment"
 
 
 def test_a_hyphen_no_page_witnesses_is_kept_and_asked_about(tmp_path):
-    """The 13% the counts cannot settle. The hyphen stays — the print is what it
-    is — and the comment says which two spellings were weighed and how often,
-    because "ambiguous" alone asks the reader to redo the measurement."""
     stores(tmp_path, "1-021", [("MainZone-P", lines_at(["a nose-",
                                                         "plumage here."]))])
     doc, rep = gen.build("1-021", tmp_path)
@@ -1914,9 +1462,7 @@ def test_a_hyphen_no_page_witnesses_is_kept_and_asked_about(tmp_path):
 
 
 def test_the_page_does_not_witness_its_own_break(tmp_path):
-    """`gt/ocr/` is both the text being set and the corpus deciding it, so the
-    two witnesses can be one file. Here they are: the only `Chukchee` on any page
-    is the one this page's own join produced, and it decides nothing."""
+    """The only `Chukchee` in the corpus is on the page being set."""
     stores(tmp_path, "1-021", [("MainZone-P", lines_at(["of the Chuk-",
                                                         "chee people,",
                                                         "Chukchee all."]))])
@@ -1925,11 +1471,9 @@ def test_the_page_does_not_witness_its_own_break(tmp_path):
 
 
 def test_an_english_possessive_stays_outside_the_tier1_span(tmp_path):
-    """`Kereˊtkun’s voice` is the Being and an English `’s`. A handle round both
-    told the page, the lexicon and the language rulings that the ending was
-    Chukchi, and 31 rows were written against possessives. The curly `’` is
-    never Tier-1 (keying spec §3), so it is cut off; the straight `'` is the
-    notation's pause mark and is not."""
+    """`Kereˊtkun’s voice` is the Being and an English `’s`. The curly `’`
+    is never Tier-1 (keying spec §3), so it is cut off; the straight `'` is the
+    notation's pause mark and stays."""
     blocks = [("MainZone-P", lines_at([nfd("Kereˊtkun’s voice, and Kereˊtkun's own")]))]
     doc, _ = page(tmp_path, "1-021", blocks)
     assert nfd("Kereˊtkun</foreign>’s voice") in doc
@@ -1937,11 +1481,10 @@ def test_an_english_possessive_stays_outside_the_tier1_span(tmp_path):
 
 
 def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
-    """`keˊlᴇ-husband` is one printed token and half English. A row of
-    `rulings/languages/compounds.md` names the English half, and the handle is
-    cut to the rest, so `-husband` reads as prose. A `none` row records a compound
-    read as wholly native (`lɪˊê-ran`, "house"), which keeps its handle whole and
-    drops off the first pass."""
+    """`keˊlᴇ-husband` is one printed token and half English; a row of
+    `rulings/languages/compounds.md` names the English half. A `none` row records a
+    compound read as wholly native (`lɪˊê-ran`, "house"), and takes it off the
+    candidate list."""
     from harness import rulings
     blocks = [("MainZone-P", lines_at([nfd("the keˊlᴇ-husband in the lɪˊê-ran")]))]
     doc, _ = page(tmp_path, "1-021", blocks)
@@ -1961,10 +1504,8 @@ def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
 
 
 def test_the_lexicons_corpus_walk_cuts_what_the_page_cuts(tmp_path):
-    """The page's spans and the lexicon's forms disagreed: `tier1_terms` cut
-    `Kereˊtkun’s` and `keˊlᴇ-husband` while the corpus walk the lexicon is built
-    from (`marks.stemmer`) did not, so the index still listed both. One cut,
-    `marks.prose_cut`, now serves both."""
+    """`tier1_terms` and the lexicon's walk (`marks.stemmer`) share one cut,
+    `marks.prose_cut`."""
     from harness import rulings
     from harness.marks import stemmer
     d = rulings.lang_dir(tmp_path)

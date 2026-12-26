@@ -1,17 +1,8 @@
 """`ocr edit` — what it refuses, and what one save leaves behind.
 
-The editor's own subject is small: draw a box, or rule a band not type. What is
-worth testing is the boundary it enforces, because that boundary is the thing the
-two-layer split rests on.
-
-**A box in no zone is refused.** Ink that no region covers is a defect in the
-*zoning*: the segmentation missed a region. Adopting it here would record a line
-inside no region while leaving the region missing — the fault papered over one
-line at a time, in the tool least able to see the whole page. So it stops, and it
-names `zones edit`, because that is where the fault actually is.
-
-The client checks the same rule before saving. That is for the human's benefit and
-is not the guard: the server refuses regardless, which is what these tests hold.
+A box in no zone is refused: ink that no region covers is a defect in the zoning, so the
+refusal names `zones edit`. The client checks the same rule, but the server's refusal is
+the guard, and is what is tested here.
 """
 from __future__ import annotations
 
@@ -27,13 +18,8 @@ from harness.lines_ui import page_state, save_payload
 
 
 def client(root, walk=None, cur="1-048"):
-    """The editor over a `TestClient`, with a session as a verb would set one.
-
-    The rendered assertions below used to call `render_html` and grep the string
-    it returned. They go through the app now because that is where the markup is
-    assembled — the template, the state blob and the mount prefix are three
-    separate things and only the response has all three.
-    """
+    """The editor over a `TestClient`, with a session as a verb would set one. Only the
+    response has the template, the state blob and the mount prefix together."""
     from starlette.testclient import TestClient
 
     from harness.web import Sessions, create_app
@@ -86,23 +72,18 @@ def root(tmp_path: Path) -> Path:
 
 
 def _save(root, lines=(), ink=(), **extra):
-    # `gt/ocr` rather than the view: the fixture has no symlink farm, and the
-    # store the editor was opened against is the one it must re-measure through.
     return save_payload({"ref": "1-048", "lines": list(lines),
                          "ink_exempt": list(ink), **extra}, root, "gt/ocr")
 
 
 def _save_bare(root, payload):
-    """A payload with only the keys named, so a test can leave one out. The
-    difference between an absent key and an empty one is the whole subject of
-    two tests below, and `_save`'s defaults would erase it."""
+    """A payload with only the keys named: `_save`'s defaults would hide the difference
+    between an absent key and an empty one."""
     return save_payload({"ref": "1-048", **payload}, root, "gt/ocr")
 
 
 def test_a_page_with_no_zoning_is_refused_outright(root):
-    """Line correction comes after zoning: this editor finds lines dropped
-    *inside* declared regions, and with no regions there is nothing to be
-    inside. A stage-order invariant, not a claim about this corpus."""
+    """This editor finds lines dropped inside declared regions, so zoning comes first."""
     with pytest.raises(ValueError) as e:
         _save(root, [IN_ZONE])
     assert "zones edit" in str(e.value)
@@ -110,7 +91,6 @@ def test_a_page_with_no_zoning_is_refused_outright(root):
 
 
 def test_a_box_in_no_zone_is_refused_and_names_the_zone_editor(root):
-    """The stink. Not a mistake to swallow — a finding about the zoning."""
     _zones(root)
     with pytest.raises(ValueError) as e:
         _save(root, [OUT_OF_ZONE])
@@ -121,8 +101,6 @@ def test_a_box_in_no_zone_is_refused_and_names_the_zone_editor(root):
 
 
 def test_nothing_is_written_when_one_box_is_refused(root):
-    """Both stores or neither. A save that landed the good boxes and dropped the
-    refused one would leave the page in a state no single view describes."""
     _zones(root)
     with pytest.raises(ValueError):
         _save(root, [IN_ZONE, OUT_OF_ZONE])
@@ -137,15 +115,13 @@ def test_a_box_inside_a_zone_saves(root):
 
 
 def test_a_ruling_needs_a_reason(root):
-    """Enforced by the store for both layers — the note is the whole record."""
     _zones(root)
     with pytest.raises(ValueError, match="no reason"):
         _save(root, [IN_ZONE], [{"y0": 1000, "y1": 1040, "note": "  "}])
 
 
 def test_a_ruling_lands_in_the_line_layer_only(root):
-    """This editor writes its own file. The zone layer is shown, never written —
-    a claim about what the zoning need not cover is not this tool's to make."""
+    """The zone layer is shown here, never written."""
     _zones(root)
     _save(root, [IN_ZONE], [{"y0": 1000, "y1": 1040, "note": "printed rule"}])
     assert corr.load_ink_exempt(root).get("1-048")
@@ -153,16 +129,13 @@ def test_a_ruling_lands_in_the_line_layer_only(root):
 
 
 def test_the_save_reports_what_is_left_not_what_was_sent(root):
-    """Re-measured after the write, so the page's tally is the store's answer
-    rather than the client's belief about it."""
+    """Re-measured from the store after the write."""
     _zones(root)
     res = _save(root, [IN_ZONE])
     assert "live_bands" in res and isinstance(res["bands"], int)
 
 
 def test_the_state_carries_both_ruling_layers(root):
-    """The editor shows the zone layer so a human can see that the neighbouring
-    check has already spoken about that strip of paper."""
     _zones(root)
     zn.set_ink_exempt("1-048", [{"y0": 1500, "y1": 1540, "note": "smudge"}], root)
     _save(root, [IN_ZONE], [{"y0": 1000, "y1": 1040, "note": "printed rule"}])
@@ -182,19 +155,9 @@ def test_a_correction_reaches_the_state_as_its_own_layer(root):
 
 
 def test_a_correction_carries_its_own_geometry_whatever_the_store_order(root):
-    """The overlay joins fragments to boxes **by id**, not by position.
-
-    It was `zip(corrected, sorted(stored, key=(y0, x0)), strict=False)` — two
-    independently-derived orderings — so any divergence stapled one correction's
-    id, geometry and text onto another's box, and a length mismatch truncated in
-    silence. The box's `text` is the only thing that confirms the right line was
-    clicked, so a crossed join corrupts exactly the field the overlay exists for.
-
-    Order is varied at the source rather than guessed at: reading order and
-    `(y0, x0)` happen to agree for most fixtures, which is why a positional join
-    survived. Reversing what the store hands back is the cheapest way to make
-    them disagree, and the result must not move.
-    """
+    """The overlay joins fragments to boxes by id, not position; a crossed join puts one
+    line's text on another's box. Reading order and `(y0, x0)` agree for most fixtures,
+    so the store's order is reversed here to make them differ."""
     _zones(root)
     _save(root, [{"x0": 300, "y0": 620, "x1": 420, "y1": 660},
                  {"x0": 500, "y0": 640, "x1": 620, "y1": 680}])
@@ -215,8 +178,6 @@ def test_a_correction_carries_its_own_geometry_whatever_the_store_order(root):
 
 
 def test_the_overlay_box_does_not_leak_its_join_key(root):
-    """`line_id` is carried only to join on and is popped; the client's box
-    shape is what it was."""
     _zones(root)
     _save(root, [IN_ZONE])
     st = page_state("1-048", root, "gt/ocr")
@@ -230,12 +191,7 @@ def test_the_page_says_when_it_has_no_zoning(root):
 
 
 def test_every_bound_action_has_a_row_and_a_handler(root):
-    """The help panel is generated from the bindings so it cannot lie about the
-    tool — but now the rows are in a template and the dispatch is in a static
-    file, so the check has to read both. That is the cost of the split, and it is
-    worth paying: a keystroke listed in the panel and bound to nothing is exactly
-    the kind of quiet wrongness a help panel should not be able to have.
-    """
+    """The help panel's rows are in a template and the dispatch in a static file."""
     import re
     from pathlib import Path as P
 
@@ -243,8 +199,7 @@ def test_every_bound_action_has_a_row_and_a_handler(root):
 
     html = client(root).get("/lines/?ref=1-048").text
     js = (P(__file__).resolve().parent.parent / "web/static/js/lines.js").read_text(encoding="utf-8")
-    # The dispatch table is an object literal, so an action is a bare key rather
-    # than a quoted string — `rule_band: () => …`.
+    # The dispatch table is an object literal: `rule_band: () => …`.
     dispatched = set(re.findall(r"^\s{2}(\w+):", js, re.M))
     for name in ACTION_NAMES:
         assert f'data-act="{name}"' in html, f"{name} has no row in the panel"
@@ -252,20 +207,15 @@ def test_every_bound_action_has_a_row_and_a_handler(root):
 
 
 def test_every_required_action_is_named_so_the_panel_draws_it():
-    """The other direction. The panel draws a row only for a named action, so a
-    bound one without a name was a key with no row: `c` (cover_band) was bound
-    and dispatched, and its row never appeared — the editor, asked to use it on
-    `1-361`, found nothing in the sidebar, and the band it settled was the first
-    one on the page rather than the one meant."""
+    """The panel draws a row only for a named action, so a bound one without a name would
+    be a key with no row."""
     from harness.lines_config import REQUIRED_ACTIONS
     from harness.lines_ui import ACTION_NAMES
     assert set(REQUIRED_ACTIONS) <= set(ACTION_NAMES)
 
 
 def test_the_script_and_styles_are_linked_not_inlined(root):
-    """The whole point of the port for this editor: it is navigated page-to-page
-    with the arrow keys, and 19 KB of JS plus three stylesheets were re-sent on
-    every one of those."""
+    """This editor is walked page to page, and inlined they would be sent every time."""
     html = client(root).get("/lines/?ref=1-048").text
     assert '<script src="/static/js/lines.js"></script>' in html
     assert "/static/css/editor.css" in html
@@ -273,17 +223,14 @@ def test_the_script_and_styles_are_linked_not_inlined(root):
 
 
 def test_the_mount_prefix_reaches_the_client(root):
-    """`lines.js` is one cached file served from one place, so it cannot hold the
-    prefix itself — a bare '/save' would post to whichever editor owned the root.
-    The server puts it in the state blob."""
+    """`lines.js` is a static file and cannot hold the prefix; a bare '/save' would post to
+    whichever editor owned the root."""
     html = client(root).get("/lines/?ref=1-048").text
     assert '"base": "/lines"' in html or '"base":"/lines"' in html
 
 
 def test_the_generated_layer_css_carries_a_validator(root):
-    """It is derived from `config/lines.json`, so it cannot be a static
-    file — but it is still an asset, and it gets an ETag keyed on the config's
-    own contents so an edit invalidates it and nothing else does."""
+    """Derived from `config/lines.json`, so the ETag is keyed on the config's contents."""
     c = client(root)
     r = c.get("/lines/layers.css")
     assert r.status_code == 200 and "ly-zone" in r.text
@@ -295,10 +242,8 @@ def test_the_generated_layer_css_carries_a_validator(root):
 # --- the walk is measured, never saved -------------------------------------
 
 def test_a_rows_counts_are_measured_not_remembered(root):
-    """The list's slow column, and the reason there is no `.lst` anywhere near
-    this editor: a work-list freezes at the moment it is written, and every page
-    worked afterwards makes it wrong with nothing to check it. This is asked when
-    it is needed, so the answer is true when it is used."""
+    """Why this editor has no `.lst`: every page worked after a saved work-list is written
+    makes it wrong."""
     from harness.lines_ui import page_row
     _zones(root)
     before = page_row("1-048", root, "gt/ocr")
@@ -311,8 +256,7 @@ def test_a_rows_counts_are_measured_not_remembered(root):
 
 
 def test_the_list_draws_unknown_rather_than_blank(root):
-    """`?` until a row is fetched. Blank would be indistinguishable from none,
-    which is the same silence this whole detector exists to break."""
+    """`?` until a row is fetched: a blank would read as none."""
     html = client(root, walk=["1-048", "1-049"]).get("/lines/list?ref=1-048").text
     assert html.count("?") >= 6      # three unknown columns per row
     assert "1-049" in html
@@ -321,17 +265,13 @@ def test_the_list_draws_unknown_rather_than_blank(root):
 
 # --- an empty payload is not an instruction ----------------------------------
 #
-# A `POST /lines/save` carrying `{"ref": "1-097", "lines": []}` deleted that
-# page's only record of its folio — a box a human drew over ink the segmenter
-# missed. Two separate collapses made it possible and both are tested here: the
-# store could not tell a withdrawal from an accident, and the route turned a key
-# the client never sent into an instruction to clear.
+# A stray `{"ref": …, "lines": []}` must not delete a page's hand-drawn boxes: the store
+# has to tell a withdrawal from an accident, and the route an absent key from an empty
+# one.
 
 
 def test_emptying_the_page_is_refused_unless_it_is_stated(root):
-    """The editor asks before it sends this; nothing else may send it by
-    accident. The refusal names what it would have destroyed, because the number
-    is the thing that makes a stray save recognisable as one."""
+    """The refusal says how much it would have destroyed."""
     _zones(root)
     _save(root, [IN_ZONE])
     with pytest.raises(ValueError) as e:
@@ -341,8 +281,6 @@ def test_emptying_the_page_is_refused_unless_it_is_stated(root):
 
 
 def test_a_stated_withdrawal_goes_through(root):
-    """The other half — otherwise the guard is indistinguishable from having
-    broken withdrawal, and the editor would have no way to empty a page."""
     _zones(root)
     _save(root, [IN_ZONE])
     res = _save(root, [], withdraw=True)
@@ -351,11 +289,8 @@ def test_a_stated_withdrawal_goes_through(root):
 
 
 def test_an_absent_ink_exempt_key_leaves_the_rulings_standing(root):
-    """**Absent is not empty.** `set_ink_exempt` pops the page's entry and
-    rewrites the file with no `.prev` and no journal, so a route that read
-    silence as "clear it" would destroy a human's band rulings with nothing to
-    fall back on. The zone save already sends `exclude_unset`; that is undone if
-    this end collapses the two back together."""
+    """`set_ink_exempt` rewrites the file with no `.prev` and no journal, so rulings
+    cleared by an absent key could not be recovered."""
     _zones(root)
     _save(root, [IN_ZONE], ink=[{"y0": 700, "y1": 740, "note": "printed rule"}])
     assert corr.load_ink_exempt(root).get("1-048")
@@ -365,9 +300,7 @@ def test_an_absent_ink_exempt_key_leaves_the_rulings_standing(root):
 
 
 def test_an_explicit_empty_ink_exempt_still_clears(root):
-    """Clearing a page's rulings is a real act and stays available — an exemption
-    can be re-asserted by making it again, which is why this layer needs the route
-    to stop manufacturing the instruction rather than a flag of its own."""
+    """No flag needed, unlike the boxes: an exemption can be made again."""
     _zones(root)
     _save(root, [IN_ZONE], ink=[{"y0": 700, "y1": 740, "note": "printed rule"}])
     _save_bare(root, {"lines": [IN_ZONE], "ink_exempt": []})

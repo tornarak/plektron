@@ -1,19 +1,10 @@
 """Conformance: is what this project writes actually TEI?
 
-`validate.py` checks the edition's own rules, and every one of them is
-expressible in conformant TEI — so a page could satisfy all of them while using
-an attribute TEI has never defined, and nothing would say so. docs/open-questions.md listed
-nine attribute usages nobody checked; the whole surface was held in place by a
-skill's prose.
+`validate.py` checks the edition's own rules, and a page can satisfy all of them while
+using an attribute TEI has never defined.
 
-**The refusals here pay libxml2's ~12 s `tei_all` compile, deliberately.** The
-plumbing below (caching, the header wrapper, the missing-schema refusal) is
-tested against a two-line stand-in grammar, because none of it is about TEI. But
-`test_the_constructs_this_project_writes_are_conformant` uses the real schema and
-must: a conformance test against a fake schema proves nothing about conformance.
-It is also the regression net that matters while the encoding is still being torn
-up and redone — it is what turns "we invented an attribute" from a discovery made
-a hundred pages later into a failure made now.
+The refusals here pay libxml2's ~12 s compile of the real `tei_all`, deliberately. The
+plumbing is tested against a tiny stand-in grammar, because none of it is about TEI.
 """
 from __future__ import annotations
 
@@ -31,8 +22,7 @@ PAGE = (f'<TEI xmlns="{N}"><teiHeader><fileDesc>'
         "<sourceDesc><p>s</p></sourceDesc>"
         "</fileDesc></teiHeader><text><body>%s</body></text></TEI>")
 
-# Every construct docs/open-questions.md names as unchecked, plus the ones the collation skill
-# tells the pass to write. If TEI stops accepting one of these, that is a finding.
+# Markup this project writes.
 CONSTRUCTS = [
     ("plain paragraph", "<p>x</p>"),
     ("pb + milestone", '<pb n="115"/><milestone unit="chapter" n="chVI"/><p>x</p>'),
@@ -64,7 +54,6 @@ def real_root() -> Path:
 
 
 def test_the_constructs_this_project_writes_are_conformant(real_root):
-    """The regression net. Each of these is markup the collation skill mandates."""
     from harness.schema import check
     bad = []
     for label, body in CONSTRUCTS:
@@ -76,12 +65,7 @@ def test_the_constructs_this_project_writes_are_conformant(real_root):
 
 
 def test_an_invented_attribute_is_rejected(real_root):
-    """The thing no project rule can see.
-
-    `provenance="uncertain"` was a real proposal for marking an unratified Tier-1
-    reading, and it is not a TEI attribute — `@cert` and `@resp` are. Inventing
-    one forecloses ever validating the corpus, which is the door this keeps open.
-    """
+    """TEI has `@cert` and `@resp` for this, and no `@provenance`."""
     from harness.schema import check
     doc = etree.ElementTree(etree.fromstring(
         (PAGE % '<p><foreign xml:lang="ckt" provenance="uncertain">x</foreign></p>'
@@ -90,10 +74,8 @@ def test_an_invented_attribute_is_rejected(real_root):
 
 
 def test_an_unexpanded_handle_is_not_conformant_either(real_root):
-    """`index=` is not a TEI attribute, which is exactly why it is a usable
-    marker for "this page never went through `harness tei expand`" — the state is
-    detectable by the grammar as well as by the project gate, and both name the
-    same missing step. Run the schema check *after* expand."""
+    """`index=` is not a TEI attribute, so the grammar too catches a handle that was never
+    expanded."""
     from harness.schema import check
     doc = etree.ElementTree(etree.fromstring(
         (PAGE % '<p><foreign xml:lang="ckt" index="7"/></p>').encode()))
@@ -101,10 +83,8 @@ def test_an_unexpanded_handle_is_not_conformant_either(real_root):
 
 
 def test_a_committed_page_validates_standalone(real_root):
-    """The open-questions record (once CLAUDE.md itself) said for a long time that a page file is a fragment and will not
-    validate standalone. That is true of `tei/corpus-header.xml`, a bare
-    `<teiHeader>`, and false of every page — which has a real `<TEI>` root and a
-    minimal but structurally complete header."""
+    """A page has a real `<TEI>` root and a complete header, unlike the bare `<teiHeader>`
+    of `tei/corpus-header.xml`."""
     from harness.schema import check
     page = real_root / "tei" / "chukchi-1-151.xml"
     if not page.exists():
@@ -114,11 +94,8 @@ def test_a_committed_page_validates_standalone(real_root):
 
 def test_the_corpus_header_is_checked_through_a_wrapper_that_does_not_mutate_it(
         real_root):
-    """`teiCorpus` requires a `TEI` child, so a bare header has no conformant
-    container and none is written to disk — inventing one would settle the
-    assembly scheme by accident. The wrapper is built in memory from a deep copy;
-    appending the caller's element directly would reparent it, silently.
-    """
+    """`teiCorpus` requires a `TEI` child, so a bare header is wrapped in memory, from a
+    deep copy: lxml reparents an element that is appended directly."""
     from harness.schema import check_header
     path = real_root / "tei" / "corpus-header.xml"
     if not path.exists():
@@ -139,9 +116,8 @@ WRONG = ['<p nonsense="1">x</p>', '<p part="Q">x</p>', "<p><sentence>x</sentence
 
 
 def test_a_conformant_page_never_costs_the_whole_grammar(real_root, monkeypatch):
-    """The whole of `tei_all` is 12 s to compile, paid by every `tei validate` of one
-    page. A document cannot use an element it does not hold, so the grammar without
-    the others answers for it."""
+    """A document cannot use an element it does not hold, so the grammar without the
+    others answers for it and spares the 12 s compile."""
     from harness import schema
     monkeypatch.setattr(schema, "load", lambda root: pytest.fail("compiled the whole"))
     for _, body in CONSTRUCTS:
@@ -181,32 +157,24 @@ def _tiny_root(tmp_path: Path) -> Path:
 
 
 def test_a_missing_schema_refuses_rather_than_passing(tmp_path, schema_at_tmp):
-    """A conformance gate that skips when its schema is absent reports a PASS
-    meaning nothing was checked — the fluent-nonsense shape, in the one place
-    whose entire job is to be a check."""
     from harness.schema import check
     with pytest.raises(FileNotFoundError, match="no TEI schema"):
         check(etree.ElementTree(etree.Element("x")), tmp_path)
 
 
 def test_the_compiled_schema_is_cached_per_root(tmp_path, schema_at_tmp):
-    """The compile is ~12 s and the check is ~0.3 ms, so a corpus sweep must pay
-    it once. Asserted by identity rather than by timing."""
+    """A corpus sweep must pay the compile once."""
     from harness import schema
     root = _tiny_root(tmp_path)
-    # **Scoped to this root.** `_cache.clear()` evicted the compiled *real*
-    # `data/tei_all.rng` along with the fixture's, and that grammar costs 18.6 s
-    # to compile against 0.0001 s cached — so the next test touching it paid the
-    # compile again. Measured at 37 s of one run, in the test asserting the cache
-    # works, whose own docstring is the sentence above.
+    # This root alone: `_cache.clear()` would evict the real grammar too, and the next
+    # test to touch it would compile it again.
     schema._cache.pop((root / schema.SCHEMA).resolve(), None)
     first = schema.load(root)
     assert schema.load(root) is first
 
 
 def test_errors_name_the_line_and_say_what_kind_of_failure_it_is(tmp_path, schema_at_tmp):
-    """Prefixed, because a conformance failure is a different statement from a
-    project-rule failure and they land in one list."""
+    """Prefixed, because project-rule failures land in the same list."""
     from harness.schema import check
     root = _tiny_root(tmp_path)
     errs = check(etree.ElementTree(etree.Element("nope")), root)
@@ -214,8 +182,7 @@ def test_errors_name_the_line_and_say_what_kind_of_failure_it_is(tmp_path, schem
 
 
 def test_the_library_gate_leaves_the_schema_off(tmp_path):
-    """`validate()` defaults `schema=False` and the CLI turns it on. Otherwise
-    every one of the suite's hundreds of calls would pay the compile."""
+    """The CLI turns it on. By default, every call in the suite would pay the compile."""
     import inspect
 
     from harness.validate import check_corpus_header, validate

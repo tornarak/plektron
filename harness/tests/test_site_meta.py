@@ -1,9 +1,8 @@
 """What a published page says about itself: its head, its outline, and the files a
 crawler reads (`web/meta.py`, `web/site.py`'s sitemaps).
 
-The failure that matters is a tag that is fluent and wrong — a citation naming a
-page number nothing recorded, a canonical address for a text that is not
-published there. So most of what is here is what must be *absent*.
+Most of what is tested must be absent: a citation naming a page number nothing recorded,
+a canonical address for a text that is not published there.
 """
 from __future__ import annotations
 
@@ -121,8 +120,6 @@ def test_the_texts_picture_previews_the_text_and_no_view_that_is_about_something
         if m is not None:
             assert tree.find(".//meta[@property='og:image:alt']").get("content") == "A plate."
     assert seen["."] == seen["page/1-021"] == f"{HOST}/{ONE}/cover-1200.jpg"
-    # An index of annotations, of forms, of entities, or the map: none of them is
-    # a picture of a winter house.
     assert all(seen[r] is None for r in ("annotations", "lexicon", "entities", "atlas"))
     assert (out / ONE / "cover-1200.jpg").is_file()
 
@@ -139,7 +136,7 @@ def test_a_chapter_previews_its_own_picture_else_the_texts(repo):
     (root / "edition").mkdir(exist_ok=True)
     (root / "edition" / edition.CHAPTER_IMAGES).write_text(json.dumps({"images": {
         "chI": {"fig": "1-021/001", "turn": 90, "caption": "Its own."}}}), encoding="utf-8")
-    # Lowercased (`addresses.cover`): a toc id's capitals are no part of an address.
+    # Lowercased by `addresses.cover`.
     assert edition.preview(root, "chI") == {"src": "/cover/chi-1200.jpg", "alt": "Its own."}
     assert edition.preview(root, "chII")["src"] == "/cover-1200.jpg"
     client = TestClient(site_app(root, "", None))

@@ -1,8 +1,6 @@
 """`site build`: every published text under one landing page, rebuilt only if stale.
 
-The direction that matters is a false skip: a stale page published with nothing to
-say so. So most of what is here is what has to count as upstream, and the guard at
-the end holds that set against what a build actually reads.
+The error to avoid is a false skip, so most of this is what has to count as upstream.
 """
 from __future__ import annotations
 
@@ -35,8 +33,7 @@ def _publish(root: Path, value: str | None = "edition") -> None:
 
 
 def _as_own(path: Path, stem: str) -> Path:
-    """The shared helpers spell one book's stem. Under any other a page is not this
-    text's at all, and the text would build empty and clean."""
+    """The shared helpers spell one book's stem; under any other, a text builds empty."""
     return path.rename(path.with_name(path.name.replace("chukchi-", f"{stem}-", 1)))
 
 
@@ -281,8 +278,7 @@ def test_a_bad_publish_value_is_refused(repo):
 
 
 def test_every_store_a_build_reads_is_upstream(repo, tmp_path, monkeypatch):
-    """**The rule's own guard.** A store outside `upstream` is the false skip this
-    verb most has to avoid, and it would pass every other test here."""
+    """A store outside `upstream` would be a false skip and pass every other test here."""
     root = (repo / "ws" / "text-one").resolve()
     entry(root, "place:markova", status="proposed", aliases=[("Markova", True)])
     seen: set[Path] = set()
@@ -299,7 +295,6 @@ def test_every_store_a_build_reads_is_upstream(repo, tmp_path, monkeypatch):
 
 
 def test_two_sites_build_in_one_process_through_the_pool(repo, tmp_path):
-    """The pool's fork path has otherwise only ever run once per process."""
     rep = build_site(repo, tmp_path / "pooled", jobs=2)
     assert _states(rep) == {ONE: "built", TWO: "built"}, rep.refused
     build_site(repo, tmp_path / "serial", jobs=1)
@@ -341,7 +336,6 @@ def test_the_marks_are_where_the_upload_rule_expects_them(repo, tmp_path):
 
 
 def test_the_site_has_a_not_found_page_at_its_root(repo, tmp_path):
-    """Where a host looks for one, styled by sheets the site itself holds."""
     out = tmp_path / "out"
     build_site(repo, out, jobs=1)
     html = (out / "404.html").read_text(encoding="utf-8")
@@ -489,8 +483,7 @@ def test_a_declared_turn_stands_a_sideways_picture_up(repo, tmp_path):
 
 
 def test_a_cover_turns_clockwise():
-    """Pillow's own `rotate` runs the other way, and a picture upside down reads as a
-    bug only to whoever looks: the book's sideways plates turn clockwise."""
+    """Pillow's own `rotate` runs the other way."""
     import tempfile
     from io import BytesIO
 

@@ -1,10 +1,4 @@
-"""Where an annotation lands on the page, and what it is allowed to emit.
-
-**Placement is asserted on the rendered output and never against a constant.**
-A test comparing template line numbers would pass while the block sat in the
-wrong half of the document; what a notice promises a reader is that it comes
-*before* the text, so the offsets of the two are what the test compares.
-"""
+"""Where an annotation lands on the rendered page, and what it is allowed to emit."""
 from __future__ import annotations
 
 import re
@@ -75,17 +69,14 @@ def test_a_proposed_annotation_attaches_to_nothing_but_keeps_its_own_page(client
     annotation(root, "notice", "n", status="proposed", title="Unsigned")
     c = make()
     assert "class='ann notice" not in c.get("/edition/page/1-021").text
-    # Reachable at its own URL, which is where a reviewer reads it before
-    # ratifying. A store whose unratified entries were unreachable would have no
-    # review step at all.
+    # Its own URL is where a reviewer reads it before ratifying.
     own = c.get("/edition/annotation/notice/n")
     assert own.status_code == 200
     assert "Unsigned" in own.text
 
 
 def test_an_annotation_card_leads_back_through_its_class(client):
-    """The trail names the class as the index heads it, so the word a reader
-    clicks is the word the page it opens is headed with."""
+    """The trail names the class as the index heads it."""
     root, make = client
     annotation(root, "notice", "n", title="A notice")
     body = make().get("/edition/annotation/notice/n").text
@@ -107,11 +98,7 @@ def test_a_link_alias_resolves_and_a_hostile_one_cannot_emit_markup(client):
 
 
 def test_a_javascript_url_never_reaches_an_href(client):
-    """`_link_rows` refuses it at the parser, so the store cannot hold one.
-
-    Asserted here as well as in `test_annotations` because this is the surface
-    where it would matter: the gate and the renderer are two different promises.
-    """
+    """`_link_rows` refuses it at the parser, so the store cannot hold one."""
     from harness import annotations as ann
 
     root = client[0]
@@ -123,14 +110,8 @@ def test_a_javascript_url_never_reaches_an_href(client):
 
 
 def test_the_unwitnessed_sentence_is_printed_only_when_a_section_is_attached(client):
-    """The guard, both ways.
-
-    A page nothing can place carries the sentence — otherwise its absence is
-    indistinguishable from there being no such notice. But only where the store
-    actually holds a `toc:` attachment: a corpus with none would grow a banner
-    on every unplaced leaf explaining why it cannot show a kind of annotation
-    nobody has written.
-    """
+    """A page with no folio may be missing a section's notice, and says so, but only
+    where the store holds a `toc:` attachment."""
     root, make = client
     page(root, "1-022", "<p>No pb element, so no folio.</p>")
 
@@ -142,7 +123,6 @@ def test_the_unwitnessed_sentence_is_printed_only_when_a_section_is_attached(cli
 
 
 def test_a_direct_page_attachment_needs_no_folio_at_all(client):
-    """The route that never refuses, asserted on a page that cannot be placed."""
     root, make = client
     page(root, "1-022", "<p>No pb element, so no folio.</p>")
     annotation(root, "notice", "n", attaches=("page:1-022",))
@@ -150,22 +130,16 @@ def test_a_direct_page_attachment_needs_no_folio_at_all(client):
 
 
 def test_a_section_notice_sits_under_the_marker_a_reader_lands_on(client):
-    """**The contents panel links to `#chI`, which `tei_html` emits inside the
-    article.** A notice rendered above the article is therefore above that
-    anchor, so following the section from the panel scrolls straight past it —
-    the block is on the page and off the screen, at exactly the moment it was
-    written to be read.
-    """
+    """The contents panel links to an anchor inside the article, so a notice above the
+    article would be scrolled past."""
     root, make = client
-    # A *section*, not the chapter: a page carrying a chapter milestone opens a
-    # chapter run and is served inside it, where notices pool at the head. The
-    # rule here is the single page's.
+    # A section, not the chapter: a page with a chapter milestone is served inside
+    # its chapter, where notices pool at the head.
     (root / "edition" / "toc.json").write_text(
         '{"entries": [{"level": 1, "chapter": "I", "title": "One", '
         '"page_start": 1, "id": "chI"}, {"level": 2, "chapter": "I", '
         '"title": "Names", "page_start": 3, "id": "chI.1"}]}', encoding="utf-8")
-    # `<milestone>` is what `tei_html.el_milestone` turns into the anchor the
-    # contents panel links to — a boundary, not a container, carrying no text.
+    # `tei_html.el_milestone` turns the milestone into that anchor.
     page(root, "1-023",
          '<pb n="3"/><milestone unit="section" n="chI.1"/><p>Body.</p>')
     annotation(root, "notice", "n", attaches=("toc:chI.1",))
@@ -179,9 +153,7 @@ def test_a_section_notice_sits_under_the_marker_a_reader_lands_on(client):
 
 
 def test_a_section_notice_stays_on_top_where_the_page_marks_no_section(client):
-    """The other half of the rule. A page *inside* a section that does not print
-    its head has no anchor to sit under, and the reader arrived at the page
-    rather than at a point inside it."""
+    """A page inside a section that does not print its head has no anchor to sit under."""
     root, make = client
     annotation(root, "notice", "n", attaches=("toc:chI",))
     html = make().get("/edition/page/1-021").text
@@ -204,9 +176,7 @@ def _sections(root):
 
 
 def test_a_section_supplement_sits_at_that_sections_foot(client):
-    """**The bottom of the section, not of the page.** Below the text is the
-    foot of everything the page shows; the supplement is about one section, and
-    the next section's head is where that section stops."""
+    """The bottom of the section, not of the page."""
     root, make = client
     _sections(root)
     annotation(root, "supplement", "s", attaches=("toc:chI.1",))
@@ -216,8 +186,6 @@ def test_a_section_supplement_sits_at_that_sections_foot(client):
 
 
 def test_a_block_goes_to_the_narrowest_section_and_appears_once(client):
-    """Keyed to the chapter and to its second section, the section is narrower;
-    keyed to both sections, the first one wins. Either way it is printed once."""
     root, make = client
     _sections(root)
     annotation(root, "notice", "n", attaches=("toc:chI", "toc:chI.2"))
@@ -233,9 +201,7 @@ def test_a_block_goes_to_the_narrowest_section_and_appears_once(client):
 
 
 def test_a_section_opened_before_the_page_ends_on_it(client):
-    """A page that begins inside a section has that section's foot and not its
-    top: the notice stays above the text, the supplement lands where the next
-    section's head stands."""
+    """A page that begins inside a section has that section's foot but not its top."""
     root, make = client
     # chI.2 opens on folio 4, so the printed Contents alone puts folio 4 in chI.2
     # and never reaches chI.1, which the page begins in.
@@ -268,9 +234,8 @@ def test_blocks_at_one_place_keep_their_order():
 
 
 def test_a_run_in_heads_link_stays_with_the_head_not_the_notice():
-    """The `#` is hung at its static position, so left in front of the anchor it
-    sat in the margin of the notice placed after it. A block head carries its link
-    inside the `<h2>` and is unaffected."""
+    """The `#` is hung at its static position, so in front of the anchor it would sit
+    in the notice's margin. A block head carries its link inside the `<h2>`."""
     from harness import edition_ui, tei_html
 
     link = tei_html._head_link("x")
@@ -292,8 +257,8 @@ def test_a_run_in_heads_link_stays_with_the_head_not_the_notice():
 
 
 def test_the_views_own_division_is_left_to_the_caller():
-    """A chapter shown whole sets its own blocks above and below the text, after
-    its footnotes; splicing one at the body's end would put it above them."""
+    """A chapter shown whole sets its supplement after its footnotes; spliced at the
+    body's end it would stand above them."""
     from harness import edition_ui as ui
 
     html = '<h2 class="milestone chapter" id="i-one">One</h2><p>a</p>'
@@ -306,8 +271,8 @@ def test_the_views_own_division_is_left_to_the_caller():
 
 
 def test_an_attached_section_links_to_its_heading_not_its_leaf(client):
-    """The "attached to" row goes where a ToC link goes: the chapter, at the
-    heading's fragment. A bare `/page/` drops the reader above the heading."""
+    """The "attached to" row goes where a ToC link goes: the chapter, at the heading's
+    fragment."""
     root, make = client
     (root / "edition" / "toc.json").write_text(TWO_SECTIONS, encoding="utf-8")
     page(root, "1-023",
@@ -319,8 +284,7 @@ def test_an_attached_section_links_to_its_heading_not_its_leaf(client):
 
 
 def test_placing_a_notice_does_not_poison_the_render_cache(client):
-    """`stores.render` is `lru_cache`d. Splicing into the record it handed back
-    would serve one page's notice on every later render of it."""
+    """`stores.render` is `lru_cache`d, so its record must not be spliced into."""
     root, make = client
     page(root, "1-023",
          '<pb n="3"/><milestone unit="chapter" n="chI"/><p>Body.</p>')
@@ -340,17 +304,8 @@ def test_an_annotation_reaches_an_entity_card(client):
 
 
 def test_the_inline_preview_does_not_reprint_the_whole_shelf(client):
-    """**A block over a page of the book is a preview, not the record.**
-
-    The `## links` table is where an annotation keeps its addresses so the prose
-    can point into them; it is not a list to reprint on every leaf the
-    annotation attaches to. `supplement:music` carries 45 rows, and rendering
-    them inline put 16 KB of links above the text on every attached page.
-
-    What the reader gets instead is the summary — whose prose links resolve from
-    that same table, so the ones the author actually named are still there — and
-    a way through to the rest.
-    """
+    """A block on a page is the summary, with the links its prose names, and a way
+    through to the rest of the `## links` table."""
     root, make = client
     rows = "".join(
         f"| a{i:02d} | https://example.test/{i} | Item {i} | |\n" for i in range(12))
@@ -373,17 +328,8 @@ def test_the_inline_preview_does_not_reprint_the_whole_shelf(client):
 
 
 def test_a_card_page_loads_the_script_that_makes_its_links_work(client):
-    """**The scripts a template loads have to follow the markup its partials
-    emit.**
-
-    `card.html` renders the same partials as `page.html` and carries the same
-    sidebar, so it shows the same `a.yt` and `a.ent` anchors — but it listed
-    every script *except* `edition.js`, which is the file that intercepts them.
-    Nothing errored: the anchors looked live, and a click on a recording left the
-    edition instead of opening the player beside the text. The failure is
-    invisible to any test that only checks the markup, which is why this one
-    checks the pair.
-    """
+    """`edition.js` intercepts `a.yt` and `a.ent`; without it the anchors look live and
+    a click leaves the edition."""
     root, make = client
     annotation(root, "supplement", "s", attaches=("entity:place:markova",),
                links="| alias | url | title | note |\n|---|---|---|---|\n"
@@ -399,11 +345,8 @@ def test_a_card_page_loads_the_script_that_makes_its_links_work(client):
 
 
 def test_every_parsed_key_is_rendered_or_declared(client):
-    """A field nobody displays is a field a human maintains for nothing.
-
-    `test_edition.py` holds the entity record to the same rule; this is its
-    mirror, and it is what stops the format growing a key the reader never sees.
-    """
+    """A field nobody displays is one a human maintains for nothing. `test_edition.py`
+    holds the entity record to the same rule."""
     from harness import annotations as ann
 
     root, make = client
@@ -426,8 +369,6 @@ def test_every_parsed_key_is_rendered_or_declared(client):
 
 
 def test_the_tellers_page_is_the_ledgers_and_only_where_a_ledger_is(client):
-    """`/informants` sets the informant ledger as an apparatus page, one
-    section per teller; a text with no ledger has no such page and no link."""
     import json
     root, make = client
     assert make().get("/edition/informants").status_code == 404

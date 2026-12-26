@@ -1,15 +1,5 @@
-"""Entity references in committed TEI, and the rank that lets a rule write one.
-
-`#mz` is the second rank admitted on the terms `#gt` was: the responsible human
-act happened one artifact upstream, and the claim is **re-derived on every
-validation run** rather than stamped once. These tests are mostly about that
-re-derivation, because a rank that quietly stopped being checked would look
-exactly like one that was.
-
-The other half is referential integrity. `@ref` was refused outright until there
-was a store to resolve it against — a pointer to nothing is worse than no
-pointer, since it reads as resolved.
-"""
+"""Entity references in the TEI: every `@ref` resolves, and every `#mz` link is
+re-derived from the store on each `validate` run."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -58,15 +48,12 @@ def test_a_ref_that_resolves_is_accepted(tmp_path):
 
 
 def test_a_ref_to_nothing_is_refused(tmp_path):
-    """The check that made lifting the old blanket refusal safe."""
     seeded(tmp_path)
     assert any("resolves to nothing" in e for e in
                gate(tmp_path, body='<p><rs ref="place:nowhere">x</rs></p>'))
 
 
 def test_a_type_that_contradicts_the_class_is_refused(tmp_path):
-    """Two witnesses to one fact — the type a reader saw on the page, the class the
-    store holds — compared rather than one overwriting the other."""
     seeded(tmp_path)
     assert any("is about the wrong entity" in e for e in
                gate(tmp_path, body='<p><name type="event" '
@@ -74,23 +61,19 @@ def test_a_type_that_contradicts_the_class_is_refused(tmp_path):
 
 
 def test_an_untyped_name_may_still_carry_a_ref(tmp_path):
-    """Untyped is a designed state — "type only what's evidenced" — and the class
-    does not fill it in: only a reader of the page can say the page marked a proper
-    noun and what kind."""
+    """The class does not fill in a missing type: only a reader of the page can."""
     seeded(tmp_path)
     assert not gate(tmp_path, body='<p><name ref="place:markova">M</name></p>')
 
 
 def test_an_rs_needs_a_ref(tmp_path):
-    """`rs` is this corpus's entity reference and nothing else, so one with no
-    referent marks nothing at all."""
     seeded(tmp_path)
     assert any("carries no @ref" in e for e in
                gate(tmp_path, body="<p><rs>Markova</rs></p>"))
 
 
 def test_an_rs_carries_no_type(tmp_path):
-    """The class is the ref's prefix, so a second copy of it can only disagree."""
+    """The class is already the ref's prefix."""
     seeded(tmp_path)
     assert any("carries no @type here" in e for e in
                gate(tmp_path, body='<p><rs type="toponym" '
@@ -98,9 +81,6 @@ def test_an_rs_carries_no_type(tmp_path):
 
 
 def test_a_ruled_name_is_admitted_at_a_geographic_class(tmp_path):
-    """What a rule link is written as for the four classes whose aliases are
-    named things by construction. The `@type` is the store's, so it also has to
-    survive the comparison against the class two lines further down."""
     seeded(tmp_path)
     assert not gate(tmp_path, body='<p><name type="toponym" '
                                    'ref="place:markova" resp="#mz">Markova'
@@ -108,11 +88,8 @@ def test_a_ruled_name_is_admitted_at_a_geographic_class(tmp_path):
 
 
 def test_a_ruled_name_is_refused_outside_the_geographic_classes(tmp_path):
-    """The whole scope of the promotion. `<name>` asserts the page marked a
-    proper noun; outside geography an alias can be a common noun — *the
-    Expedition*, *the Reindeer people* — and a rule stamping `<name>` on one
-    invents an entity the book does not have. `<rs>` is what a rule may say
-    there, and it says only that the string refers to the entity."""
+    """`<name>` asserts a proper noun; outside geography an alias can be a common
+    noun, and a rule may write only `<rs>`."""
     entry(tmp_path, "people:chukchi", status="ratified",
           aliases=[("Reindeer people", True)])
     assert any("not a geographic class" in e for e in
@@ -122,11 +99,8 @@ def test_a_ruled_name_is_refused_outside_the_geographic_classes(tmp_path):
 
 
 def test_a_human_may_still_mark_a_name_outside_geography(tmp_path):
-    """The refusal is about the *rank*, not the tag: a reader who saw a proper
-    noun on the page says so at `#llm`, in any class. Refusing that too would
-    have made the gate a rule about what the book may contain. A link at `#llm`
-    re-derives from `rulings/occurrences.md` now that nobody edits a page, so the
-    reading is a row here."""
+    """The refusal is about the rank, not the tag. An `#llm` link re-derives from
+    `rulings/occurrences.md`, so the reading is a row there."""
     entry(tmp_path, "people:chukchi", status="ratified",
           aliases=[("Reindeer people", True)])
     (tmp_path / "rulings").mkdir(exist_ok=True)
@@ -140,9 +114,6 @@ def test_a_human_may_still_mark_a_name_outside_geography(tmp_path):
 
 
 def test_a_ruled_name_re_derives_like_any_other_ruled_link(tmp_path):
-    """The promotion must not carry the link out of the re-derivation loop —
-    that loop is `#mz`'s entire licence, and a rank checked in one tag but not
-    the other would be a stale stamp with a longer name."""
     seeded(tmp_path, form="Markovo")
     assert any("no longer derives" in e for e in
                gate(tmp_path, body='<p><name type="toponym" '
@@ -151,8 +122,6 @@ def test_a_ruled_name_re_derives_like_any_other_ruled_link(tmp_path):
 
 
 def test_a_link_to_a_proposed_entry_is_a_worklist_line_not_an_error(tmp_path):
-    """Resolvable, but nobody has audited it — which is a queue, not a defect. This
-    is what makes a collator's own proposal linkable on the page that proposed it."""
     seeded(tmp_path, status="proposed")
     assert any("proposed entry" in w for w in
                worklist(tmp_path, '<p><rs ref="place:markova" '
@@ -172,8 +141,6 @@ def test_a_ruled_link_the_store_still_supports_passes(tmp_path):
 
 
 def test_a_ruled_link_fails_when_the_alias_is_removed(tmp_path):
-    """The whole licence of the rank. An attribute written once and never rechecked
-    would go stale in silence; this fails instead."""
     seeded(tmp_path, form="Markovo")
     assert any("no longer derives" in e for e in
                gate(tmp_path, body='<p><rs ref="place:markova" '
@@ -188,9 +155,7 @@ def test_a_ruled_link_fails_when_the_entry_is_no_longer_ratified(tmp_path):
 
 
 def test_a_ruled_link_fails_when_the_form_becomes_ambiguous(tmp_path):
-    """A second entity claiming the form makes it ambiguous by construction, and
-    every rule-applied link resting on it stops deriving — including the ones
-    written before the second entity existed."""
+    """Including links written before the second entity existed."""
     seeded(tmp_path)
     entry(tmp_path, "water:markova", aliases=[("Markova", True)])
     assert any("ambiguous" in e for e in
@@ -213,8 +178,7 @@ def test_a_ruled_disambiguation_the_store_supports_passes(tmp_path):
 
 def test_a_disambiguation_resolves_to_nothing_once_the_collision_is_gone(
         tmp_path):
-    """Derived, so it exists exactly while two entities claim the form: curation
-    that leaves one claimant turns every card link into a pointer to nothing."""
+    """The card is derived, and exists only while two entities claim the form."""
     seeded(tmp_path)
     assert any("resolves to nothing" in e for e in
                gate(tmp_path, body='<p><rs ref="disambig:markova" '
@@ -229,9 +193,8 @@ def test_a_ruled_disambiguation_needs_every_claimant_ratified(tmp_path):
 
 
 def test_a_word_card_link_rests_on_the_card_status(tmp_path):
-    """A card file's spellings are claimed at the card's status, which is the
-    audit of its member list: a member unratified for this text does not
-    withhold the link to the card, and a draft card does."""
+    """An unratified member does not withhold the link to a card file; an unratified
+    card does."""
     from test_entities import _word
 
     entry(tmp_path, "place:markova")
@@ -275,8 +238,6 @@ def test_a_ruled_link_fails_when_the_form_is_only_a_suggestion(tmp_path):
 
 
 def test_a_ruled_link_fails_when_its_text_no_longer_matches(tmp_path):
-    """An editor who changed the span's text without touching the attribute would
-    otherwise leave a link claiming a derivation that no longer holds."""
     seeded(tmp_path)
     assert any("no longer derives" in e for e in
                gate(tmp_path, body='<p><rs ref="place:markova" '
@@ -292,10 +253,7 @@ def test_a_ruled_link_fails_when_the_store_resolves_the_form_elsewhere(tmp_path)
 
 
 def test_an_already_linked_span_is_not_also_counted_as_unlinked():
-    """`entity occurrences` counted every link twice — once linked, once unlinked —
-    which inverts what the second column is for. An unlinked hit means work
-    outstanding, so a page where every instance was linked must not report the same
-    number as one where none was."""
+    """An unlinked hit in `entity occurrences` means work outstanding."""
     from lxml import etree
 
     from harness.entities import _unlinked_text
@@ -309,11 +267,8 @@ def test_an_already_linked_span_is_not_also_counted_as_unlinked():
 
 @pytest.mark.parametrize("ratified", [False, True])
 def test_no_tier1_span_may_claim_the_rule_applied_rank(tmp_path, ratified):
-    """A rule may say what a string refers to. It may never originate a reading of
-    a glyph, and a Tier-1 span is the one place nothing mechanical may speak at
-    all. Checked in both modes: unratified it would have fallen through to the
-    "this pass may only emit #llm" branch, but under `--ratified` it would have
-    been a mere worklist line."""
+    """A rule may say what a string refers to, never what a glyph is. Both modes,
+    because `--ratified` softens other rank errors to worklist lines."""
     seeded(tmp_path)
     p = page(tmp_path, "1-021",
              '<pb n="1"/><!-- opens: indented -->'
@@ -332,10 +287,9 @@ def _idx(root: Path):
 
 
 def test_a_break_hyphen_is_read_off_its_position(tmp_path):
-    """`joined_words` keeps the hyphen it rejoined across, and for a long time
-    the generator called that undecidable — "nothing can tell that hyphen from the
-    word's own". Nothing had looked at *where* it was. The compositor's hyphen is
-    the last thing before the measure ran out; the word's own is anywhere else."""
+    """`joined_words` puts a broken word whole on the line it began, hyphen kept. So
+    the compositor's hyphen is in a line's last word; anywhere else it is the word's
+    own."""
     from harness.entities import match
     seeded(tmp_path, form="Chukchee")
     idx = _idx(tmp_path)
@@ -350,9 +304,7 @@ def test_a_break_hyphen_is_read_off_its_position(tmp_path):
 
 
 def test_trailing_punctuation_does_not_move_the_hyphen_off_the_line_end(tmp_path):
-    """The join takes the *token*, so the rejoined word arrives with whatever the
-    next line began with — `chee,` and `chee.` are the ordinary case, and every one
-    of the corpus's 54 instances ended a line this way."""
+    """The join takes the next line's whole first token: `chee,` or `chee.`"""
     from harness.entities import match
     seeded(tmp_path, form="Chukchee")
     idx = _idx(tmp_path)
@@ -362,10 +314,8 @@ def test_trailing_punctuation_does_not_move_the_hyphen_off_the_line_end(tmp_path
 
 
 def test_a_form_the_store_hyphenates_never_reaches_the_test(tmp_path):
-    """`Sredne-` / `Kolymsk` is the genuinely undecidable case — a word carrying its
-    own hyphen that also broke there. It never arises: the join puts the word back
-    as the store spells it, so the exact form matches and `dehyphenated` is never
-    consulted."""
+    """A word that broke at its own hyphen, `Sredne-` / `Kolymsk`, is rejoined as the
+    store spells it and matches exactly."""
     from harness.entities import match
     seeded(tmp_path, form="Sredne-Kolymsk")
     hit, = match("at Sredne-Kolymsk\nand beyond", _idx(tmp_path))
@@ -373,8 +323,6 @@ def test_a_form_the_store_hyphenates_never_reaches_the_test(tmp_path):
 
 
 def test_a_break_hyphen_no_longer_withholds_the_rule_s_link(tmp_path):
-    """The whole point. A hyphen the position accounts for is not a question, so
-    the link a ratified `auto` alias earns everywhere else is written here too."""
     from harness.entities import auto_forms, match, rule_links
     seeded(tmp_path, form="Chukchee")
     idx = _idx(tmp_path)
@@ -383,9 +331,7 @@ def test_a_break_hyphen_no_longer_withholds_the_rule_s_link(tmp_path):
 
 
 def test_a_caller_that_flattens_the_page_gets_the_conservative_answer(tmp_path):
-    """The evidence is the caller's to preserve, and losing it must cost a question
-    rather than produce a wrong link. Pinned because `occurrences` did exactly this
-    and agreed with itself about it."""
+    """Losing the line breaks costs a question, not a wrong link."""
     from harness.entities import match
     seeded(tmp_path, form="Chukchee")
     hit, = match("among the Chuk-chee of the coast", _idx(tmp_path))
@@ -393,9 +339,8 @@ def test_a_caller_that_flattens_the_page_gets_the_conservative_answer(tmp_path):
 
 
 def test_occurrences_reads_the_same_page_the_generator_did(tmp_path):
-    """The placer and the re-deriver must not disagree about which hyphens are
-    questions. `occurrences` collapsed the page to one line before matching, so a
-    word the generator linked came back as an unlinked hyphenated candidate."""
+    """`occurrences` must keep the line breaks, or a word the generator links comes
+    back as a hyphenated candidate."""
     from harness.entities import load, occurrences
     seeded(tmp_path, form="Chukchee")
     p = page(tmp_path, "1-021",
@@ -406,8 +351,7 @@ def test_occurrences_reads_the_same_page_the_generator_did(tmp_path):
 
 
 def test_a_mention_keeps_the_links_in_the_prose_around_it(tmp_path):
-    """The window is the page's words. It read "The name of the is derived from"
-    while a link is still not counted again, nor a phrase made across one."""
+    """The window is the page's words, though a linked span is not counted again."""
     from harness.entities import load, occurrences
     seeded(tmp_path, form="Markova")
     page(tmp_path, "1-021",
@@ -432,10 +376,7 @@ def test_a_form_is_not_found_across_a_link(tmp_path):
 # ------------------------------------------------------------- the case ladder
 
 def test_a_row_is_reached_by_every_case_above_it(tmp_path):
-    """The point of the ladder. `sables` is what the store spells and `Sables` is
-    where a sentence happened to start, and before this the second was *present and
-    invisible* — the store's answer was a second row recording the compositor's
-    line breaks as though they were vocabulary."""
+    """`Sables` opening a sentence needs no row of its own."""
     from harness.entities import match
     seeded(tmp_path, form="sables")
     idx = _idx(tmp_path)
@@ -447,19 +388,15 @@ def test_a_row_is_reached_by_every_case_above_it(tmp_path):
 
 
 def test_the_ladder_never_descends(tmp_path):
-    """A row spelled capitalized is a proper name, and reaching a lower-case page
-    from it would edit a ratified identity by a keystroke nobody reviewed —
-    `lookup._resolve_cased`'s reason, and the same rule."""
+    """A capitalized row is a proper name: the rule of `lookup._resolve_cased`."""
     from harness.entities import match
     seeded(tmp_path, form="Chukchee")
     assert match("the chukchee of the coast", _idx(tmp_path)) == []
 
 
 def test_a_shape_the_ladder_cannot_rank_is_reached_only_as_itself(tmp_path):
-    """`Brown Bear` at 1-184 is the river Keiˊñu-weˊem and not the animal. It is
-    neither the capitalization of `brown bear` nor its uppercase, so `_case_rank`
-    returns None and the row cannot reach it — which is why `taxon:ursus-arctos`
-    can still say "never Brown Bear" and be right."""
+    """`Brown Bear` at 1-184 is the river Keiˊñu-weˊem and not the animal;
+    `_case_rank` returns None for it."""
     from harness.entities import match
     seeded(tmp_path, form="brown bear")
     idx = _idx(tmp_path)
@@ -470,12 +407,8 @@ def test_a_shape_the_ladder_cannot_rank_is_reached_only_as_itself(tmp_path):
 
 
 def test_sentence_initial_is_ambiguous_where_a_capitalized_row_exists(tmp_path):
-    """The bird `raven` and the personage `Raven` both reach the `Raven` that opens
-    a sentence, and the capital there is the compositor's — it says nothing about
-    which was meant. Letting the exact row win would adjudicate at exactly the
-    position where the evidence runs out, which is this project's failure mode
-    with the answer written in. Two claimants, no automatic link, and a reader
-    settles it."""
+    """The bird `raven` and the personage `Raven` both reach the `Raven` that opens a
+    sentence. The capital there is no evidence, so the exact row does not win."""
     from harness.entities import match
     entry(tmp_path, "taxon:corvus-corax", aliases=[("raven", True)])
     entry(tmp_path, "being:raven", aliases=[("Raven", True)])
@@ -491,8 +424,7 @@ def test_sentence_initial_is_ambiguous_where_a_capitalized_row_exists(tmp_path):
 
 
 def test_two_rows_raising_to_one_variant_leave_it_contested(tmp_path):
-    """The same rule where neither row is the page's spelling — an all-caps heading
-    over a store holding `sable` and `Sable` on different entities."""
+    """The same where neither row is the page's own spelling."""
     from harness.entities import match
     entry(tmp_path, "place:markova", aliases=[("sable", True)])
     entry(tmp_path, "taxon:sable", aliases=[("Sable", True)])
@@ -502,10 +434,8 @@ def test_two_rows_raising_to_one_variant_leave_it_contested(tmp_path):
 
 
 def test_one_entity_reaching_a_spelling_twice_is_one_claimant(tmp_path):
-    """`brown bears` and `Brown bears` were two rows of one entity, and the union
-    that makes two *entities* ambiguous must not make this one so — an entity is
-    not in doubt about itself. The row spelled at the page's case carries the
-    licence, which is why the exact form is ordered first rather than dropped."""
+    """Two rows of one entity are no ambiguity; the row at the page's own case decides
+    the mode."""
     from harness.entities import match
     entry(tmp_path, "taxon:ursus-arctos",
           aliases=[("brown bears", True), ("Brown bears", "once")])
@@ -517,11 +447,8 @@ def test_one_entity_reaching_a_spelling_twice_is_one_claimant(tmp_path):
 
 def test_a_tier1_form_is_not_raised_into_a_glyph_nobody_set(tmp_path):
     """`_raise_case` refuses a non-ASCII letter because `ɪ` U+026A uppercases to a
-    letter the keying spec does not contain, and nothing here knows what the
-    compositor set for a small-cap inside an all-caps heading. The rung it can
-    reach it takes — capitalizing touches only the leading `v` — and the rung it
-    cannot is dropped rather than approximated, so no variant of this form exists
-    that the book was never asked about."""
+    letter the keying spec does not contain. Capitalizing touches only the `v`, so
+    that rung stays."""
     from harness.lookup import case_variants
     assert case_variants("vaˊɪrgɪt") == ["vaˊɪrgɪt", "Vaˊɪrgɪt"]
     assert case_variants("markova") == ["markova", "Markova", "MARKOVA"]

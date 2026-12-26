@@ -1,16 +1,5 @@
-"""Page seams — @part written from the page after the gap, onto both sides.
-
-The fact a seam records is one bit: does an element carry across this gap. It
-lands on two elements, one per page, and only the following page holds both
-witnesses (the predecessor's tail, its own opening text, its own first-line
-indent). So that page writes both ends.
-
-The tests that matter are the ones about *order independence*. `@part` is two
-bits — begins-before, runs-past — and each seam sets exactly one of them on each
-side. Get that wrong and the second seam touching an element silently overwrites
-what the first recorded, which is invisible in a single-page view and produces a
-corpus where long elements lose one of their two ends.
-"""
+"""Page seams: what the gate allows of `@part`, the previous page's tail, the ledger's
+`boundary` column, and the `opens:` comment."""
 from __future__ import annotations
 
 import re
@@ -27,13 +16,7 @@ XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
 def page(tmp_path: Path, ref: str, body: str, opens: str | None = "indented") -> Path:
-    """A page fixture; `opens` supplies the seam witness the gate requires.
-
-    Note what it is *not*: `@part`, which these tests are about, is the verdict, and
-    `seam` writes it from both ends of the gap. This comment is the evidence the
-    collator had and the coordinator does not — the first line's indent, which lives
-    only on the raster. The two coexist on a page without restating each other.
-    """
+    """A page fixture; `opens` is the comment the gate requires after `<pb>`."""
     if opens is not None:
         body = re.sub(r"(<pb\b[^>]*/>)", rf"\1<!-- opens: {opens} -->", body, count=1)
     d = tmp_path / "tei"
@@ -59,33 +42,10 @@ def two_pages(tmp_path, first='<pb n="1"/><p>a</p><p>b</p>',
     page(tmp_path, "1-011", second)
 
 
-# ------------------------------------------------------------- the basic write
-
-
-
-
-# --------------------------------------------- order independence, the real one
-
-
-
-
-# ------------------------------------------------------------- reversing a call
-
-
-
-# ------------------------------------------------------------------- refusals
-
-
-
-
-
-
-
-# -------------------------------------------------------------- the gate agrees
+# ----------------------------------------------------------------- the gate
 
 def gate(tmp_path, ref):
     return validate(tmp_path / "tei" / f"chukchi-{ref}.xml", None)
-
 
 
 def test_the_gate_rejects_part_in_the_middle_of_a_page(tmp_path):
@@ -111,15 +71,8 @@ def test_tail_reports_the_last_element_and_its_end(tmp_path):
 
 
 def test_a_predecessor_still_being_collated_does_not_crash_its_neighbour(tmp_path):
-    """**Found by a live collator in a dispatched batch.** `1-032` could not run
-    `tei context` at all: `1-031` was mid-collation, its body still ended with the
-    generator's unanchored `<note place="bottom">`, and stripping notes out of an
-    element that *is* a note dereferenced a null parent.
-
-    A body-level note is a validate error on a finished page and the ordinary
-    state of an unfinished one, so under a batch this is the common case rather
-    than the odd one — which is exactly the condition dispatching the pass was
-    supposed to make survivable."""
+    """Its body ends with the generator's unanchored `<note place="bottom">`, and
+    stripping notes out of an element that is itself a note finds no parent."""
     page(tmp_path, "1-010",
          '<pb n="1"/><p>the prose runs on</p>'
          '<note place="bottom">Resin, p. 156.</note>')
@@ -128,10 +81,8 @@ def test_a_predecessor_still_being_collated_does_not_crash_its_neighbour(tmp_pat
 
 
 def test_the_tail_is_the_prose_and_not_the_footnote_apparatus(tmp_path):
-    """A footnote is anchored in the running text and is not part of it, so it
-    cannot be what the next page's opening continues. Answering the seam question
-    with a note would give a confident wrong answer — the note usually ends on a
-    full stop while the prose above it does not."""
+    """The next page cannot continue a footnote, which usually ends on a full stop
+    where the prose above it does not."""
     page(tmp_path, "1-010",
          '<pb n="1"/><p>the prose runs on</p>'
          '<note place="bottom">Resin, p. 156.</note>')
@@ -140,9 +91,8 @@ def test_the_tail_is_the_prose_and_not_the_footnote_apparatus(tmp_path):
 
 
 def test_the_tail_is_markup_and_keeps_the_numbering(tmp_path):
-    """The live case for why this is a subtree and not a text excerpt: whether
-    the list resuming at 15 on the next page is the same list is settled by
-    @n on the last item, which a flattened tail throws away."""
+    """Whether a list resuming at 15 on the next page is the same list is settled by
+    `@n` on the last item."""
     page(tmp_path, "1-010",
          '<pb n="1"/><list type="gloss"><item n="13">a</item>'
          '<item n="14"><term xml:lang="ckt" resp="#llm">x</term></item></list>')
@@ -178,17 +128,13 @@ def test_a_short_element_is_not_trimmed_at_all(tmp_path):
 
 
 def test_tail_is_null_when_the_predecessor_is_not_collated(tmp_path):
-    """Null, not a shape with empty fields — an absent predecessor is not an
-    observation about the seam, and `harness seam` refuses the same case."""
     page(tmp_path, "1-011", '<pb n="2"/><p>c</p>')
     assert seam.tail("1-011", tmp_path) is None
     assert seam.tail("1-001", tmp_path) is None
 
 
 def test_a_footnote_stays_in_the_markup_but_does_not_decide_the_sentence(tmp_path):
-    """The two fields answer different questions. `xml` is the page's markup and
-    the note belongs to it; `ends_sentence` is about the *running* text, and a
-    note's closing sentence must not stand in for the paragraph's."""
+    """`xml` is the page's markup; `ends_sentence` is about the running text."""
     page(tmp_path, "1-010",
          '<pb n="1"/><p>the herd moved<note n="1" place="bottom">Not in winter.'
          '</note> north</p>')
@@ -198,10 +144,8 @@ def test_a_footnote_stays_in_the_markup_but_does_not_decide_the_sentence(tmp_pat
 
 
 def test_removing_a_note_keeps_the_text_after_it(tmp_path):
-    """lxml's remove() takes the element's tail with it, and a note is anchored
-    mid-paragraph far more often than at the end — so this silently truncated the
-    paragraph at the marker, and `ends_sentence` then described the wrong
-    sentence. Caught by a test, not by reading the output."""
+    """lxml's `remove()` takes the element's tail with it, which would cut the
+    paragraph off at the marker."""
     page(tmp_path, "1-010",
          '<pb n="1"/><p>the herd moved<note n="1" place="bottom">Not in winter.'
          '</note> north and stopped.</p>')
@@ -215,17 +159,15 @@ def test_tail_sees_a_terminal_stop_through_a_closing_quote(tmp_path):
 
 
 def test_a_terminal_stop_does_not_settle_the_seam(tmp_path):
-    """The live case: 1-100 ends a numbered list at item 14 with a full stop and
-    1-101 resumes it at 15. Absence of a stop is positive evidence; presence of
-    one is only the lack of it, so the field is a hint and never a verdict."""
+    """1-100 ends a numbered list at item 14 with a full stop and 1-101 resumes it at
+    15, so `ends_sentence` is a hint, not a verdict."""
     page(tmp_path, "1-010", '<pb n="1"/><list><item n="14">last.</item></list>')
     t = seam.tail("1-011", tmp_path)
     assert t["ends_sentence"] is True and t["element"] == "list"
 
 
 def test_part_and_next_together_are_refused(tmp_path):
-    """One gap, two spellings. A fragmentable element is parted, a linkable one
-    is linked, never both — otherwise the same fact can disagree with itself."""
+    """A fragmentable element is parted, a linkable one is linked, never both."""
     page(tmp_path, "1-010",
          '<pb n="1"/><list xml:id="list-1-010-1" part="I" next="#list-1-011-1">'
          '<item>x</item></list>')
@@ -240,11 +182,8 @@ def test_prev_next_in_the_middle_of_a_page_is_refused(tmp_path):
 
 
 def test_a_neighbours_gloss_travels_with_its_term(tmp_path):
-    """`foreign_terms_nearby` read only <foreign>, so every headword in a
-    neighbouring gloss list was invisible to it — which is most of what a page
-    like 1-100 contains. Still read-only reference: the gloss says what the
-    neighbour's editor understood the form to mean, which is what makes a variant
-    spelling worth a second look, and is exactly as unlicensed to copy as the term."""
+    """`foreign_terms_nearby` reads the headwords of a gloss list, not only `<foreign>`.
+    For reference: neither term nor gloss may be copied."""
     from harness.state import foreign_terms_nearby
     scans(tmp_path, "1-010", "1-011")
     page(tmp_path, "1-010",
@@ -257,7 +196,8 @@ def test_a_neighbours_gloss_travels_with_its_term(tmp_path):
 
 
 def test_an_unglossed_foreign_span_still_appears(tmp_path):
-    """One fixed key set across the list, or TOON degrades to the nested form."""
+    """With an empty gloss: TOON falls back to its nested form when rows differ in
+    keys."""
     from harness.state import foreign_terms_nearby
     scans(tmp_path, "1-010", "1-011")
     page(tmp_path, "1-010",
@@ -280,12 +220,9 @@ def boundary(tmp_path: Path, ref: str) -> str:
     return build_ledger(tmp_path)[ref]["boundary"]
 
 
-
 def test_a_linked_list_reads_open_though_it_carries_no_part(tmp_path):
-    """The half of the derivation that is easy to omit. TEI's att.fragmentable
-    excludes <list>, so a run-on list is spelled with @next and a derivation
-    testing only @part would call this a clean break — which is precisely what
-    1-100 is not."""
+    """TEI's att.fragmentable excludes `<list>`, so a run-on list, as on 1-100, is
+    spelled with `@next`."""
     scans(tmp_path, "1-010", "1-011")
     page(tmp_path, "1-010",
          '<pb n="1"/><list next="#list-1-011-1"><item>a</item></list>')
@@ -300,9 +237,7 @@ def test_both_pages_collated_and_unmarked_reads_closed(tmp_path):
 
 
 def test_an_uncollated_successor_reads_unknown_not_closed(tmp_path):
-    """`seam` refuses unless both pages exist, so nothing could have adjudicated
-    this gap. Reporting "closed" would put a verdict nobody made in the ledger —
-    the same defect as a zone page saved empty."""
+    """`seam` refuses unless both pages exist, so nothing could have settled this gap."""
     scans(tmp_path, "1-010", "1-011")
     page(tmp_path, "1-010", '<pb n="1"/><p>a</p>')
     assert boundary(tmp_path, "1-010") == "unknown"
@@ -322,13 +257,8 @@ def test_the_last_scan_of_a_part_has_no_gap_after_it(tmp_path):
 
 # ------------------------------------------------------- the opening witness
 #
-# `@part` above is the verdict and `seam` writes it from both ends of the gap. This
-# is the evidence for it, and the evidence had nowhere to live: of the three
-# witnesses the collation rules name, the previous page's tail and this page's
-# opening text both survive into the TEI, and the first line's indent — the positive
-# one — exists only on the raster. Under a dispatched batch the collator has the
-# image and the coordinator writing @part does not, so the comment is the whole of
-# what crosses between them.
+# `@part` is the verdict; `opens:` is evidence for it, the first line's indent, which
+# otherwise exists only on the raster.
 
 def test_a_page_with_no_opening_witness_is_refused(tmp_path):
     page(tmp_path, "1-010", '<pb n="1"/><p>text</p>', opens=None)
@@ -337,35 +267,28 @@ def test_a_page_with_no_opening_witness_is_refused(tmp_path):
 
 @pytest.mark.parametrize("value", sorted(OPENS))
 def test_each_of_the_three_passes(tmp_path, value):
-    """`no witness` is in the set rather than expressed by the comment's absence: a
-    heading or a plate has no measure to judge against, and that is an answer. Left
-    to absence it would be indistinguishable from a collator that did not look."""
+    """`no witness` is one of them: a heading has no measure to judge against, and a
+    missing comment would look like nobody looked."""
     page(tmp_path, "1-010", '<pb n="1"/><p>text</p>', opens=value)
     assert not [e for e in gate(tmp_path, "1-010").errors if "opens:" in e]
 
 
 def test_a_witness_may_say_where_it_came_from(tmp_path):
-    """The generator writes `(measured off the raster: data/opens.json)` after
-    the value; the provenance is for a reader, the closed set is what is checked,
-    and the seam compares the value alone."""
+    """The generator writes the provenance after the value; only the value is checked."""
     page(tmp_path, "1-010", '<pb n="1"/><p>text</p>',
          opens="indented (measured off the raster: data/opens.json)")
     assert not [e for e in gate(tmp_path, "1-010").errors if "opens:" in e]
 
 
 def test_a_witness_off_the_set_is_refused(tmp_path):
-    """Closed because the coordinator batches `seam --continues/--fresh` off these.
-    Free text would have to be read one page at a time, which is the cost that
-    dispatching the pass exists to remove."""
     page(tmp_path, "1-010", '<pb n="1"/><p>text</p>',
          opens="slightly indented, hard to tell")
     assert any("is not one of the three" in e for e in gate(tmp_path, "1-010").errors)
 
 
 def test_the_witness_must_lead_the_comments_after_pb(tmp_path):
-    """Not "be the first node" — the folio-disagreement comment also sits right after
-    <pb>, and two comments cannot both be immediate. The order is fixed instead, so
-    the gate never fires on which one the author happened to write first."""
+    """The folio-disagreement comment also sits right after `<pb>`, so their order is
+    fixed."""
     page(tmp_path, "1-010",
          '<pb n="1"/><!-- printed folio 1 disagrees with expected 2 -->'
          '<p>text</p>', opens=None)
@@ -378,20 +301,11 @@ def test_the_witness_must_lead_the_comments_after_pb(tmp_path):
 
 
 def test_the_witness_sits_after_pb_and_not_before_it(tmp_path):
-    """A comment is not an element, so the "pb is the first element" check steps
-    straight over one placed before it and reports nothing. If this check started at
-    the first node rather than at `<pb>`, both positions would validate — a fixed
-    form quietly becoming two nobody chose between."""
+    """The "pb is the first element" check steps over a comment placed before it, so
+    this check has to start at `<pb>`."""
     page(tmp_path, "1-010",
          '<!-- opens: indented --><pb n="1"/><p>text</p>', opens=None)
     rep = gate(tmp_path, "1-010")
     assert not [e for e in rep.errors if "first element" in e], (
         "pb really is the first *element* here; that check is not the one that bites")
     assert any("no <!-- opens:" in e for e in rep.errors)
-
-
-# --- the two witnesses to how a page opens -----------------------------------
-
-
-
-

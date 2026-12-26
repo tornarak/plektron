@@ -1,10 +1,8 @@
 """The glyph key: editor-ruled crops of the face's confusable letters.
 
-What is tested is mostly the **firewall**: a cell reaches a zoom sheet only once
-it carries `ruled`, and the loader refuses a cell its ratified line does not bear
-out. Then the geometry a reader leans on — the key fits the sheet's width and
-its height comes out of the sheet's budget rather than on top of it, so the
-capacity line `ocr zoom` prints stays true.
+A cell reaches a zoom sheet only once it carries `ruled` and its ratified line bears it
+out. The key's height comes out of the sheet's budget, so the capacity `ocr zoom` prints
+stays true.
 """
 from __future__ import annotations
 
@@ -89,9 +87,8 @@ def test_the_loader_refuses_a_malformed_key(tmp_path, change, says):
     ({"glyph": "ӄ", "ref": REF, "line": 0, "x": [100, 160]}, "outside the line"),
 ])
 def test_a_cell_the_ratified_line_does_not_bear_out_is_refused(tmp_path, cell, says):
-    """The witness is the line in gt/ocr/: the letter must be on it, and the crop
-    inside it. It cannot say the crop holds *that* occurrence — the editor's look
-    at `ocr key` does."""
+    """The letter must be on the line, and the crop inside it. That the crop holds that
+    letter is the editor's to see in `ocr key`."""
     _page(tmp_path)
     _key(tmp_path, [{**cell, "ruled": "the editor"}])
     with pytest.raises(G.GlyphKeyError, match=says):
@@ -115,9 +112,8 @@ def test_a_draft_reaches_no_sheet_but_ocr_key_shows_it(tmp_path):
 
 
 def test_the_baseline_is_the_foot_of_the_dense_band_not_of_the_hook(tmp_path):
-    """Box bottom is y=660 and the hook runs to 670: the baseline is under the
-    band's last row, 650 (the fixture's rectangles are inclusive), measured off
-    the ink."""
+    """The box ends at y=660 and the hook at 670; the band's last row is 650 (the
+    fixture's rectangles are inclusive)."""
     _page(tmp_path)
     _key(tmp_path)
     c = G.load(tmp_path)["sets"][0]["cells"][0]

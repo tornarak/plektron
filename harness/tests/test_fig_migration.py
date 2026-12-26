@@ -1,19 +1,8 @@
 """Reducing `gt/fig/` to the boxes every reader was already taking.
 
-The eScriptorium export wrote a `Shape/Polygon` beside each block's bbox, and 395
-of the store's 809 polygons are skewed quads or 5-to-9-gons that disagree with
-that bbox. **Nothing has ever read them**: every consumer goes through
-`figures.read_blocks`, which takes `HPOS/VPOS/WIDTH/HEIGHT` through `_bbox`. So
-the migration writes down what was already being read, and the geometry check is
-a check of that claim rather than an aspiration — a page whose numbers move means
-the claim was wrong, and the whole run refuses.
-
-It had a second half, and the tests for it are gone with the store they covered.
-Block ids are re-minted `fig_PP-NNN_NNN`, and a separate markdown file keyed the
-395 hand-read captions by a block id's last field, so the two moved together or
-neither did. That file was retired — the ratified caption now lives on the FigDesc
-block it keys — so there is no second file to keep in step, and the id remap is
-checked here against the store alone.
+The eScriptorium export wrote a `Shape/Polygon` beside each block's bbox, and many
+disagree with it. Every consumer reads the bbox, through `figures.read_blocks`, so the
+migration may not move a number: one page that does refuses the whole run.
 """
 from __future__ import annotations
 
@@ -24,9 +13,9 @@ from conftest import write_scan
 
 from harness import figures as F
 
-# One page in the shape the export left behind: float attributes, ids that carry
-# no ordinal, a caption whose polygon slopes six pixels across its foot, and the
-# caption sorting *above* the picture so the re-mint has to reorder them.
+# One page as the export left it: float attributes, ids with no ordinal, a caption whose
+# polygon slopes six pixels across its foot, and the caption listed before the picture so
+# the re-mint has to reorder them.
 EXPORT = """<?xml version="1.0" encoding="UTF-8"?>
 <alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
   <Description><sourceImageInformation><fileName>chukchi-1-037.png</fileName>
@@ -59,8 +48,6 @@ def root(tmp_path: Path) -> Path:
 # --- the page ----------------------------------------------------------------
 
 def test_the_bbox_is_what_the_reader_already_computed(root):
-    """Float attributes and a sloped polygon in; the same numbers `read_blocks`
-    was already returning out."""
     m = F.migrate_page("1-037", root)
     assert m["before"] == m["after"]
     assert m["after"] == sorted([
@@ -78,7 +65,7 @@ def test_ids_are_reminted_in_geometric_order(root):
 
 
 def test_the_remap_covers_captions_only(root):
-    """Only FigDesc suffixes ever keyed a caption, so only they can move a key."""
+    """Only FigDesc suffixes key a caption."""
     assert F.migrate_page("1-037", root)["remap"] == {"ca04178c": "002"}
 
 
@@ -98,25 +85,15 @@ def test_a_commit_rewrites_the_store(root):
 
     blocks = F.read_blocks(F.alto_for("1-037", root), with_points=True)
     assert [b["id"] for b in blocks] == ["fig_1-037_001", "fig_1-037_002"]
-    # The polygon now agrees with the bbox, which is what `validate_fig_page`'s
-    # `not-a-rectangle` error was firing on across the whole un-migrated store.
+    # The polygon agrees with the bbox, as `validate_fig_page` requires.
     cap = next(b for b in blocks if b["label"] == F.FIGDESC)
     assert cap["points"] == "782 2541 1826 2541 1826 2639 782 2639"
 
 
 def test_the_page_reconciles_after(root):
-    """`missing` alone now, and it is not empty — which is the honest result.
-
-    `orphan` meant "a reading whose zone is gone" and cannot happen once the
-    caption lives on the block: `readings()` reads the very blocks it would be
-    compared against, so `have ⊆ ids` by construction. It is gone rather than
-    reporting an empty list forever.
-
-    What is left is `1-037|002`, the migrated FigDesc, carrying no text — because
-    this fixture supplies no caption text at all and the migration moves *keys*,
-    never text into the store. `fig restore` is what fills
-    a block, and a page that has not had it is exactly what `missing` is for.
-    """
+    """`1-037|002` is missing because the fixture has no caption text; `fig restore` is
+    what fills a block. No `orphan`: a caption lives on its own block, so none can be
+    without one."""
     F.migrate_store(root, commit=True)
     rec = F.reconcile(root)
     assert "orphan" not in rec
@@ -124,8 +101,6 @@ def test_the_page_reconciles_after(root):
 
 
 def test_geometry_drift_refuses_the_whole_run(root):
-    """A page whose numbers move falsifies the premise, so nothing is written —
-    not that page, and not the 251 that were fine."""
     before = (root / "gt/fig/chukchi-1-037.xml").read_bytes()
 
     def drifted(ref, r=root, store=F.FIGDIR):

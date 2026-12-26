@@ -1,12 +1,9 @@
 """`proposal shift` moves a run of lines' entries one box, whole.
 
-The text layer can set a block of rows a whole line off its print: one box of
-the run lies on blank paper, and one printed line has no box until the editor
-draws it in `ocr edit`, which appends it after the page's last index. Read by
-witness index, every text of the run then sits beside its own box. `1-432` and
-`1-342` were moved by hand, field by field through `proposal set`, which drops
-`as_typed` on a new text (rightly: it is a new reading) and left five notes on
-the lines their texts had left. This moves the entries themselves.
+The text layer can set a block of rows a whole line off its print: one box of the run
+lies on blank paper, and one printed line has no box until the editor draws it in `ocr
+edit`, which appends it after the page's last index. Moving the entries by hand with
+`proposal set` drops `as_typed` and leaves the notes behind.
 """
 from __future__ import annotations
 
@@ -52,7 +49,6 @@ def test_a_run_set_a_line_high_moves_down_whole(tmp_path):
         "5": {"text": "third"},
     }
     assert r["vacated"] == "1" and r["moved"] == 3
-    # The page's other keys are not the shift's.
     assert json.loads(p.read_text())["contamination"] == {"blind": True}
 
 

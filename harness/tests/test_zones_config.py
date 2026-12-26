@@ -1,15 +1,7 @@
-"""`config/zones.json` and its loader.
+"""`config/zones.json` and its loader, over synthetic configs and the shipped one.
 
-The config is the single place the zone vocabulary lives — the UI binds its keys
-from it and the validator draws its rules from it — so a malformed one is not a
-file problem, it is a session where a type is silently unreachable. Everything
-`load_config` refuses is something that would otherwise be invisible from the page:
-a duplicate key binds one keystroke to two types and the second never fires; an
-`auto_select` naming a type that no longer exists leaves the editor on no type at
-all after a commit.
-
-The shipped config is tested too, not just synthetic ones. It is data under version
-control that two modules trust, and nothing else would notice a stray comma.
+The UI binds its keys from the config and the validator draws its rules from it.
+Everything `load_config` refuses would otherwise be invisible from the page.
 """
 
 from __future__ import annotations
@@ -75,15 +67,13 @@ def write(tmp_path: Path, cfg: dict) -> Path:
 
 
 def test_shipped_config_loads():
-    """The file actually in the repo passes every check the loader makes."""
     cfg = load_config(PROJECT)
     assert len(cfg["types"]) == 7
     assert {t["key"] for t in cfg["types"]} == set("rpcqfmo")
 
 
 def test_shipped_config_covers_all_three_parts():
-    """Each part declares a measure and a fallback; the position is measured off
-    the page, so there is deliberately no per-part column position to check."""
+    """A measure and a fallback each; the column's position is measured off the page."""
     cfg = load_config(PROJECT)
     for part in ("1", "2", "3"):
         spec = cfg["columns"]["parts"][part]
@@ -97,7 +87,7 @@ def test_missing_config_is_an_error(tmp_path):
 
 
 def test_duplicate_key_refused(tmp_path):
-    """The whole point of the check: the loser of a key collision never fires."""
+    """The loser of a key collision never fires."""
     cfg = base_cfg()
     cfg["types"][1]["key"] = "r"
     with pytest.raises(ConfigError, match="bound to two types"):
@@ -140,8 +130,7 @@ def test_backwards_override_window_refused(tmp_path):
 
 
 def test_empty_override_refused(tmp_path):
-    """An override that lists no columns silently reverts to the measured one,
-    which is the opposite of what writing it down was meant to achieve."""
+    """It would silently revert to the measured column."""
     cfg = base_cfg()
     cfg["columns"]["overrides"]["1-048"] = {"columns": []}
     with pytest.raises(ConfigError, match="non-empty 'columns' list"):
@@ -177,8 +166,6 @@ def test_negative_tolerance_refused(tmp_path):
 
 
 def test_action_key_colliding_with_a_type_key_refused(tmp_path):
-    """One keystroke bound twice fires exactly one of its jobs, consistently —
-    which reads as a broken shortcut rather than as a bad config."""
     cfg = base_cfg()
     cfg["actions"] = {"undo": "p"}
     with pytest.raises(ConfigError, match="both a type and"):
@@ -193,17 +180,13 @@ def test_two_actions_on_one_key_refused(tmp_path):
 
 
 def test_a_named_key_may_carry_a_shift_prefix(tmp_path):
-    """`Shift+ArrowUp` is to `ArrowUp` what `X` is to `x` — and the two are a
-    different action here, so the modifier has to be expressible."""
     cfg = base_cfg()
     cfg["actions"] = {"sel_up": "ArrowUp", "nudge_back": "Shift+ArrowUp"}
     assert load_config(write(tmp_path, cfg))["actions"]["nudge_back"] == "Shift+ArrowUp"
 
 
 def test_shift_on_a_printable_key_refused(tmp_path):
-    """KeyboardEvent.key for that press is `A`, so the binding would be dead —
-    a shortcut that silently never fires, which is what the collision check
-    exists to keep out of this file."""
+    """KeyboardEvent.key for that press is `A`, so the binding would never fire."""
     cfg = base_cfg()
     cfg["actions"] = {"undo": "Shift+a"}
     with pytest.raises(ConfigError, match="already in the character"):
@@ -211,10 +194,8 @@ def test_shift_on_a_printable_key_refused(tmp_path):
 
 
 def test_the_shipped_auto_select_chain_keys_an_ordinary_page():
-    """Title, then the paragraph carried over from the previous page, then
-    paragraph starts for as many as the page holds. A continuation can only be
-    closed once, so it must not be sticky — the commonest page is keyed with
-    three type keys pressed in total."""
+    """Title, the paragraph carried over from the previous page, then paragraph starts.
+    A page has at most one continuation, so it must not be sticky."""
     a = load_config(PROJECT)["auto_select"]
     cur, seq = a["fresh_page"], []
     for _ in range(4):
@@ -224,32 +205,23 @@ def test_the_shipped_auto_select_chain_keys_an_ordinary_page():
 
 
 def test_running_title_is_a_one_click_type():
-    """Editor-measured: the head is a single line of fixed size and the drop to
-    the text proper is the same on every ordinary page, so its height is not in
-    question and the chain should resume where the body starts.
-
-    The *shape* is asserted, not the two numbers. They are measured off the page
-    and expected to be tuned as keying proceeds; a test that failed whenever the
-    editor adjusted one would be a test everyone learns to ignore — the same
-    reason fixtures here live in `tmp_path` rather than over the live corpus.
-    """
+    """The head is one line of fixed size with a fixed drop to the body. Only ranges are
+    asserted, since the editor tunes the two numbers."""
     t = types_by_label(load_config(PROJECT))["RunningTitleZone"]
     assert 40 <= t["default_height"] <= 200
     assert 0 <= t["gap_after"] <= 200
 
 
 def test_the_chain_stops_after_the_types_that_end_a_column():
-    """Footnotes and the signature line are the last thing in the column, and
-    `other` is a catch-all whose neighbours are unpredictable by definition.
-    Carrying a top into any of them guesses wrong more often than right, and a
-    wrong guess costs a right-click every single time."""
+    """Footnotes and the signature line come last in the column, and what follows
+    `other` is unpredictable."""
     by = types_by_label(load_config(PROJECT))
     for label in ("MarginTextZone-Notes", "QuireMarksZone", "MainZone-Other"):
         assert by[label]["chain_after"] is False, label
 
 
 def test_the_chain_continues_after_the_title_and_body_types():
-    """Absent means true — the common case needs no declaration."""
+    """Absent means true."""
     by = types_by_label(load_config(PROJECT))
     for label in (
         "RunningTitleZone",
@@ -269,8 +241,7 @@ def test_non_boolean_chain_after_refused(tmp_path):
 
 
 def test_body_types_declare_no_fixed_shape():
-    """A default height on a paragraph would be a guess about the page, and the
-    editor would place it on one click without anyone having judged it."""
+    """With a default height, one click would place a paragraph nobody had judged."""
     by = types_by_label(load_config(PROJECT))
     for label in (
         "MainZone-P",
@@ -283,7 +254,7 @@ def test_body_types_declare_no_fixed_shape():
 
 
 def test_zero_default_height_refused(tmp_path):
-    """It would place an invisible zone on one click and report nothing."""
+    """It would place an invisible zone on one click."""
     cfg = base_cfg()
     cfg["types"][0]["default_height"] = 0
     with pytest.raises(ConfigError, match="default_height"):
@@ -305,7 +276,6 @@ def test_non_integer_gap_after_refused(tmp_path):
 
 
 def test_shape_fields_are_optional(tmp_path):
-    """Most types declare neither; absence must not be an error."""
     cfg = base_cfg()
     for t in cfg["types"]:
         t.pop("default_height", None)
@@ -317,8 +287,7 @@ def test_shipped_view_settings_are_sane():
     v = load_config(PROJECT)["view"]
     assert 0 < v["column_margin"] < 0.5
     assert v["edge_band_px"] > 0
-    # The overlap has to leave a real jump behind it; an overlap at or above a
-    # screen height would page backwards or stand still.
+    # An overlap at or above a screen height would page backwards or stand still.
     assert 0 < v["edge_overlap_px"] < 400
 
 
@@ -347,14 +316,11 @@ def test_part_spec_refuses_an_unconfigured_part():
 
 
 def test_no_override_means_measure_the_page():
-    """None is the ordinary answer — almost every page is anchored off its own
-    ink, and an override is the exception written down for a named ref."""
     assert override_windows(base_cfg(), "1-048") is None
 
 
 def test_override_replaces_the_measured_column():
-    """A two-column page's body does not also occupy the one-column measure,
-    and offering both would let the wrong one be picked by a keystroke."""
+    """A two-column page is not also offered the one-column measure."""
     cfg = base_cfg()
     cfg["columns"]["overrides"]["3-005"] = {
         "columns": [{"x0": 300, "x1": 1200}, {"x0": 1300, "x1": 2200}]

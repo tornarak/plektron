@@ -1,11 +1,8 @@
 """`tei generate` on a book set the 1900 *Materials*' way.
 
-The generator was written against *The Chukchee*, and four of its rules read that
-book's conventions as if they were everyone's: where a folio is printed, what a
-note opens with, whose words a ToC title is, which characters make a word. Each is
-now the text's to declare (`config/zones.json` `generate`, `config/keying.json`,
-`toc.json`'s `source.resp`), and each test here sets one up the way the *Materials*
-does and checks *The Chukchee*'s behaviour is what it was where it does not.
+A text declares its own conventions in `config/zones.json` `generate`,
+`config/keying.json` and `toc.json`'s `source.resp`: where a folio is printed, what a
+note opens with, whose words a ToC title is.
 """
 from __future__ import annotations
 
@@ -26,8 +23,7 @@ MATERIALS = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-materials"
 
 
 def _materials_generate() -> dict:
-    """The *Materials*' own `generate` block, read from its config — so a test of
-    the commentary or the folio rule tests the patterns the book actually ships."""
+    """The *Materials*' own `generate` block, read from its config."""
     cfg = json.loads((MATERIALS / "config" / "zones.json").read_text(encoding="utf-8"))
     return cfg["generate"]
 
@@ -54,8 +50,8 @@ def _page(tmp_path, blocks, paren=True):
 
 
 def _blocks(*spec):
-    """`(label, [text, …])` pairs, laid down one under another, in NFD as the
-    corpus is (this file's literals are not: `й` is one codepoint here)."""
+    """`(label, [text, …])` pairs, laid down one under another, in NFD (this file's
+    literals are not)."""
     out, y = [], 200
     for label, texts in spec:
         out.append((label, lines_at([nfd(t) for t in texts], y)))
@@ -74,13 +70,11 @@ def test_an_edge_folio_is_read_off_the_head_line():
 
 
 def test_the_section_mark_is_never_a_folio():
-    """`I,1.` carries a comma, so it is not a bare numeral and is never repaired
-    into one; a head that carries nothing else answers nothing."""
+    """`I,1.` carries a comma, so it is not a bare numeral."""
     assert _folio_in([{"text": "Г. БОГОРАЗЪ, I,1."}], edge=True) is None
 
 
 def test_a_number_at_both_edges_answers_nothing():
-    """Which one is the folio would be a guess, so neither is."""
     assert _folio_in([{"text": "12 Г. БОГОРАЗЪ, 13"}], edge=True) is None
 
 
@@ -91,9 +85,7 @@ def test_the_edge_rule_is_the_text_s_to_turn_on():
 
 
 def test_a_signature_is_not_a_folio_where_the_text_says_so(tmp_path):
-    """`1-177` prints `16` at its foot and `121` in its head. Where the head
-    answers, the foot is never reached; where it does not, the *Materials* reads
-    no folio off the signature rather than a confident wrong one."""
+    """`1-177` prints the signature `16` at its foot and the folio `121` in its head."""
     recs = [{"zone": "QuireMarksZone", "text": "16"}]
     write_zone_config(tmp_path)
     assert _running_title(recs, "1-177", tmp_path)["folio"] == "16"
@@ -108,8 +100,7 @@ def test_a_signature_is_not_a_folio_where_the_text_says_so(tmp_path):
 # --- a roman page_start ------------------------------------------------------
 
 def test_a_roman_page_start_stays_out_of_folio_arithmetic():
-    """The Введеніе opens at `"I"`. Every page with an arabic folio raised
-    `TypeError` on it, in the view and in `tei context`, while it was listed."""
+    """The Введеніе opens at `"I"`, a string among integers."""
     entries = [{"id": "front.introduction", "level": 0, "title": "Введеніе",
                 "page_start": "I"},
                {"id": "n1", "level": 2, "title": "Заговоръ.", "page_start": 2}]
@@ -138,8 +129,8 @@ def _item1(tmp_path, resp):
 
 
 def test_a_cyrillic_title_set_over_two_bands_opens_its_item(tmp_path):
-    """Item 1's title is two short centred lines, keyed as two bands; neither
-    alone is the ToC's title and the run of both is, so the run is the heading."""
+    """Item 1's title is two short centred lines, keyed as two bands; only the run of
+    both is the ToC's title."""
     doc, rep = _item1(tmp_path, "#llm")
     assert rep["folio"] == "2"
     assert rep["milestones"] == 1 and rep["milestones_missing"] == 0
@@ -162,9 +153,8 @@ def test_a_heading_goes_when_the_editor_s_toc_stands_for_it(tmp_path):
 
 
 def test_a_stress_mark_still_separates_words_in_a_latin_title(tmp_path):
-    """`[^\\W_]` was tried and made the modifier letter `ˊ` part of a word, so the
-    page's `Pehiˊttin` stopped matching the ToC's `Pehi'ttin` and *The Chukchee*
-    lost five milestones. Cyrillic is the only widening."""
+    """The word pattern is widened to Cyrillic only: `[^\\W_]` would make the modifier
+    letter `ˊ` part of a word, and `Pehiˊttin` would miss the ToC's `Pehi'ttin`."""
     from harness.tests.test_generate import _joined
     doc, rep = _joined(tmp_path, [_entry("s", "Sacrifice to Pehi'ttin", 11)],
                        ["Sacrifice to Pehiˊttin. — I mentioned the sacrifice"])
@@ -258,7 +248,7 @@ def _margin_page(tmp_path):
 
 
 def test_a_margin_number_off_the_fives_is_taken_on_its_overhang(tmp_path):
-    """1-152 sets `12` beside a text's last lines, out in the margin like a five."""
+    """1-152 sets `12` in the margin beside a text's last lines."""
     rec, x0, measure = _margin_page(tmp_path)
     recs = [rec(0, "full line one here"), rec(1, "full line two here"),
             rec(2, "12 ваго народа спутникъ", x0 - 100, measure + 100)]
@@ -291,8 +281,8 @@ def test_a_book_without_the_text_rule_has_no_margin_numbers(tmp_path):
 
 def test_a_text_opens_on_its_number_line_where_its_title_does_not_join(tmp_path):
     """The ToC opens No. 4 on folio 19 as `Разсказъ.`; the page prints `Разсказъ
-    (буквально: правдивая вѣсть).`, which the title join rightly refuses. The
-    number line `4.` on that folio is the second printed witness."""
+    (буквально: правдивая вѣсть).`, which the title join refuses. The number line `4.`
+    places it."""
     toc(tmp_path, [_entry("n4", nfd("Разсказъ."), 19, number="4")])
     doc, rep = _page(tmp_path, _blocks(
         ("RunningTitleZone", ["I,4. МАТЕРІАЛЫ. 19"]),
@@ -307,10 +297,9 @@ def test_a_text_opens_on_its_number_line_where_its_title_does_not_join(tmp_path)
 
 
 def test_a_title_joined_below_its_number_line_opens_at_the_number(tmp_path):
-    """1-187 sets `32.`, the Chukchi title, the Chukchi text and its attribution,
-    and only then «Сказка.», the ToC's title: the milestone goes up to the number,
-    so the attribution is No. 32's and not the text's before it. It keeps its
-    kind, the title having joined."""
+    """1-187 sets `32.`, the Chukchi title, text and attribution, and only then
+    «Сказка.», the ToC's title. With the milestone at the number, the attribution is
+    No. 32's and not the text's before it."""
     toc(tmp_path, [_entry("n4", nfd("Сказка."), 19, number="4")])
     doc, rep = _page(tmp_path, _blocks(
         ("RunningTitleZone", ["I,4. МАТЕРІАЛЫ. 19"]),
@@ -324,9 +313,8 @@ def test_a_title_joined_below_its_number_line_opens_at_the_number(tmp_path):
 
 
 def test_a_number_placed_head_is_the_number_and_the_page_carries_the_title(tmp_path):
-    """The ToC's «Разсказъ.» ("Story.") did not join the page's fuller title, so
-    the head is the number as printed and the title is the page's own line; one
-    title over the text, not two. A title the ToC did join keeps its head."""
+    """Where the ToC's «Разсказъ.» ("Story.") did not join, the head is the number
+    alone, or the text would have two titles. A title that joined keeps its head."""
     from harness import tei_html
     p = tmp_path / "chukchi-1-075.xml"
     p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>'
@@ -344,8 +332,7 @@ def test_a_number_placed_head_is_the_number_and_the_page_carries_the_title(tmp_p
 
 
 def test_a_title_the_toc_supplies_in_brackets_still_heads_its_text(tmp_path):
-    """No. 100 prints no title and the ToC supplies «[Пять братьевъ]»: nothing on
-    the page repeats it, so the head carries it."""
+    """No. 100 prints no title, and the ToC supplies «[Пять братьевъ]»."""
     from harness import tei_html
     p = tmp_path / "chukchi-1-327.xml"
     p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>'
@@ -360,8 +347,7 @@ def test_a_title_the_toc_supplies_in_brackets_still_heads_its_text(tmp_path):
 
 
 def test_a_number_line_with_a_note_marker_still_opens_its_text():
-    """`1-444` prints `145.¹)`, the marker citing a note on Nos. 145 ff.: still a
-    number line, which a number among words is not."""
+    """`1-444` prints `145.¹)`."""
     assert gen._NUMBER_LINE.match("145.¹)").group(1) == "145"
     assert gen._NUMBER_LINE.match("145.¹").group(1) == "145"
     assert gen._NUMBER_LINE.match("145. Разсказъ.") is None
@@ -386,8 +372,7 @@ def test_a_number_line_is_not_used_where_the_title_joined(tmp_path):
         ("MainZone-Other", ["4."]),
         ("MainZone-Other", ["Разсказъ."]),
         ("MainZone-P", ["Одинъ шаманъ."])))
-    # The number and the title, adjacent, join as one head (`heading_run`); the
-    # number-line fallback adds no second milestone.
+    # The number and the title, adjacent, join as one head (`heading_run`).
     assert doc.count('n="n4"') == 1 and rep["milestones"] == 1
 
 
@@ -405,9 +390,8 @@ def test_an_attribution_closing_the_chukchi_is_set_after_the_translation(tmp_pat
 
 
 def test_an_attribution_after_the_translation_is_marked_where_it_is(tmp_path):
-    """Section II prints no Chukchi: its attribution already follows the text,
-    so it is an attribution all the same, set where the print sets it, and
-    marked `in-place` so the reading view does not carry it on."""
+    """Section II prints no Chukchi, so its attribution already follows the text;
+    `in-place` keeps the reading view from moving it."""
     doc, rep = _page(tmp_path, _blocks(
         ("RunningTitleZone", ["158 Г. БОГОРАЗЪ, II,49."]),
         ("MainZone-P", ["Жилъ одинъ человѣкъ."]),
@@ -419,8 +403,7 @@ def test_an_attribution_after_the_translation_is_marked_where_it_is(tmp_path):
 
 
 def test_an_attribution_stops_before_the_next_texts_preview():
-    """Run 35's last leaf shares No. 36: No. 35's attribution is set before the
-    preview, not after it, where it read as No. 36's."""
+    """After the preview, No. 35's attribution would read as No. 36's."""
     from harness.web.edition import _place_attributions
     html = ('<p>End of 35.</p><div class="attribution">Recorded from A.</div>'
             '<div class="other-chapter after"><p>36.</p></div>')
@@ -430,9 +413,8 @@ def test_an_attribution_stops_before_the_next_texts_preview():
 # --- well-formedness ---------------------------------------------------------------
 
 def test_a_quoted_double_hyphen_cannot_break_the_page(tmp_path):
-    """`1-379` breaks `Чело-` at a line end and opens the next line `-вѣкъ`: the
-    hyphen comment quoted `Чело--вѣкъ`, and `--` inside a comment made the page
-    unparseable. The quote keeps its look; the comment stays legal."""
+    """`1-379` breaks `Чело-` / `-вѣкъ`; the hyphen comment quotes the join, and `--`
+    is illegal inside an XML comment."""
     assert "--" not in gen.comment_safe("'Чело--вѣкъ' and a---b")
     assert gen.comment_safe("plain") == "plain"
     doc, _ = _page(tmp_path, _blocks(
@@ -449,17 +431,16 @@ _NOTED = [{"level": 2, "number": "4", "page_start": 19, "notes": 26},
 
 
 def test_the_contents_say_which_folios_are_commentary():
-    """After the notes' first folio and up to the next item's first, inclusive:
-    the notes' own first page continues the item's text, not a note."""
+    """After the notes' first folio, which still opens on the item's text, and up to
+    the next item's first, inclusive."""
     assert [f for f in range(24, 33) if gen._in_commentary(str(f), _NOTED)] == [
         27, 28, 29, 30]
     assert not gen._in_commentary("XII", _NOTED) and not gen._in_commentary(None, _NOTED)
 
 
 def test_a_commentary_notes_tail_is_set_as_its_note():
-    """`1-084`: the page opens continued inside item 4's commentary, so its first
-    block is note 11's tail, numbered as the opener on the page before numbers
-    it, and a block that is not plain, or a page that opens fresh, is left."""
+    """`1-084` opens continued inside item 4's commentary, so its first block is the
+    tail of note 11, whose number is on the page before."""
     body = ['      <pb n="28"/>', "      <!-- opens: flush -->",
             "      <p>-рэ́мкын, но а́јвар-ра́мӄын.</p>",
             '      <ab type="commentary"><note type="commentary" n="12" '
@@ -470,8 +451,8 @@ def test_a_commentary_notes_tail_is_set_as_its_note():
     assert got[3] == body[3]
     assert gen._commentary_tail(body, "fresh", "28", _NOTED, lambda: "11") == body
     assert gen._commentary_tail(body, "continued", "25", _NOTED, lambda: "11") == body
-    # No page before prints the note's number: the block stays what it was.
+    # No page before prints the note's number.
     assert gen._commentary_tail(body, "continued", "28", _NOTED, lambda: None) == body
-    # And the seam lands on the note's `<ab>`, `<note>` not being fragmentable.
+    # The seam lands on the note's `<ab>`, `<note>` not being fragmentable.
     marked = gen._mark_seams(got, "continued", "")
     assert marked[2].startswith('      <ab part="F" type="commentary">')

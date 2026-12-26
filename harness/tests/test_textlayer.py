@@ -1,10 +1,8 @@
 """`ocr import`: a PDF's own text layer, carried into `mz/ocr/` in master pixels.
 
-The fixtures build real PDFs — a master image at a known placement, and text set
-over it as separate fragments — because what is under test is the arithmetic
-between the layer's point space and the master's pixel space, and the grouping
-of the layer's fragments into rows. A mocked `get_text` would be the code
-agreeing with itself.
+The fixtures build real PDFs, a master image at a known placement with text fragments
+over it: what is tested is the arithmetic between points and master pixels, and the
+grouping of fragments into rows.
 """
 from __future__ import annotations
 
@@ -21,8 +19,7 @@ pymupdf = pytest.importorskip("pymupdf")
 DPI = 600
 K = 72.0 / DPI          # points per master pixel
 
-#: A font that has Cyrillic. The base-14 fonts do not, and a text layer set in
-#: one extracts as placeholders, which would test nothing about Russian.
+#: The base-14 fonts have no Cyrillic, and text set in one extracts as placeholders.
 CYRILLIC_FONT = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 if not CYRILLIC_FONT.exists():
     pytest.skip("no DejaVu Sans to set Cyrillic in", allow_module_level=True)
@@ -103,8 +100,7 @@ def test_nfc_in_nfd_out(tmp_path):
 
 
 def test_the_alto_names_the_pdf_as_its_model_by_path_and_digest(tmp_path):
-    """The glyphs are the digitizer's guesses, so the file says `model`, and the PDF
-    is the only checkpoint that model has."""
+    """The glyphs are the digitizer's guesses, and the PDF is all we have of its model."""
     pdf = _text(tmp_path, [("текст", 100, 300)])
     textlayer.import_page("1-001", tmp_path)
     (prod,) = provenance.read_producers(tmp_path / "mz/ocr/chukchi-1-001.xml")
@@ -143,9 +139,8 @@ def test_a_page_already_in_the_store_is_kept_without_force(tmp_path):
 
 # ---------------------------------------------------------------- alignment
 #
-# Synthetic ink: each printed line a dense x-height band ending at its baseline,
-# and the layer's rows placed where a drifting OCR would put them: its baseline
-# `ALIGN_BASELINE_DROP` below the ink's, plus a drift.
+# Synthetic ink: each printed line a dense band ending at its baseline, and the layer's
+# baseline `ALIGN_BASELINE_DROP` below it, plus a drift.
 
 import numpy as np  # noqa: E402
 

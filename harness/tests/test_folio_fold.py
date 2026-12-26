@@ -1,13 +1,7 @@
 """Folio prediction across the seam, over a synthetic repo in `tmp_path`.
 
-The rule this pins: `expected_folio` is **null wherever the chain breaks**, and null
-is the correct answer rather than a defect — it means read the folio off the page
-and do not guess. Everything else here follows from the fact that the printed folio
-and the scan index are not derivable from each other, so the only way the project
-knows a folio is that some transcribed page recorded one and it propagated forward.
-
-Synthetic, not corpus-facing: the real `tei/` holds one page, so the interesting
-cases (a numbered run, a gap, an unpaginated plate) do not exist there to test.
+A folio is known only where a transcribed page recorded one, and carries forward from
+there. `expected_folio` is null wherever that chain breaks: read it off the page.
 """
 import pytest
 
@@ -39,7 +33,6 @@ def transcribe(repo, ref, folio):
 
 
 def test_first_scan_of_a_part_predicts_nothing(repo):
-    """Nothing precedes it, so there is no chain to extend."""
     assert entry_state("1-001", repo)["expected_folio"] is None
 
 
@@ -53,14 +46,7 @@ def test_folio_propagates_to_the_next_scan(repo):
 
 
 def test_a_gap_breaks_the_chain_rather_than_being_counted_across(repo):
-    """The strict reading, and the right one: an untranscribed page between the
-    basis and here means no prediction at all.
-
-    Counting scans across the gap would look more helpful and would be a guess —
-    an unpaginated plate anywhere in the gap makes the arithmetic wrong, and
-    nothing in an untranscribed page says whether it carries a number. Null is
-    the honest answer: read the folio off the image.
-    """
+    """An unpaginated plate anywhere in the gap would make the count wrong."""
     transcribe(repo, "1-004", 30)
     assert entry_state("1-007", repo)["expected_folio"] is None
 
@@ -73,8 +59,7 @@ def test_a_fully_transcribed_run_predicts_all_the_way_along(repo):
 
 
 def test_an_unpaginated_page_does_not_advance_the_count(repo):
-    """`<pb/>` with no `@n` asserts the page carries no printed number — a plate,
-    a blank, a chapter opening. It is transcribed, but it is not folio 31."""
+    """`<pb/>` with no `@n` says the page prints no number: 1-005 is not folio 31."""
     transcribe(repo, "1-004", 30)
     transcribe(repo, "1-005", None)
     st = entry_state("1-006", repo)
@@ -82,7 +67,6 @@ def test_an_unpaginated_page_does_not_advance_the_count(repo):
 
 
 def test_the_basis_is_reported_not_just_the_prediction(repo):
-    """A prediction whose derivation is invisible cannot be argued with."""
     transcribe(repo, "1-004", 30)
     st = entry_state("1-005", repo)
     assert st["basis_ref"] == "1-004"
@@ -92,7 +76,7 @@ def test_the_basis_is_reported_not_just_the_prediction(repo):
 
 
 def test_a_later_folio_reanchors_the_chain(repo):
-    """Errors do not cascade: the next legible folio wins over any prediction."""
+    """The next legible folio wins over any prediction."""
     transcribe(repo, "1-002", 10)
     transcribe(repo, "1-006", 99)
     assert entry_state("1-007", repo)["expected_folio"] == 100
@@ -110,12 +94,8 @@ def test_bare_integer_still_rejected(repo):
 
 # ------------------------------------------------- what it is allowed to read
 #
-# `entry_state` used to call `build_ledger`, which walks every scan in the corpus
-# and computes a `boundary` column needing each page's *successor* — none of which
-# this function wants. That cost nothing at 3 collated pages and is quadratic at
-# 832, since `tei validate --all` and every `tei context` pay it once per page.
-# These pin the narrowing, because it is invisible in the output: the answers were
-# byte-identical before and after, so only a test of what gets *opened* can hold it.
+# `tei validate --all` calls `entry_state` once per page, so walking the whole corpus in
+# it is quadratic. The answers would be the same, so these watch which files are opened.
 
 
 def _watch(monkeypatch):
@@ -153,9 +133,6 @@ def test_it_never_reads_another_part(repo, monkeypatch):
 
 
 def test_the_backward_walk_stops_at_the_first_gap(repo, monkeypatch):
-    """A page with no TEI breaks the chain, and nothing before it is consulted for
-    the prediction — reading past the gap to find a number would predict across
-    exactly the break `None` exists to report."""
     transcribe(repo, "1-001", 41)
     transcribe(repo, "1-002", 42)
     # 1-003 deliberately absent.
@@ -163,6 +140,5 @@ def test_the_backward_walk_stops_at_the_first_gap(repo, monkeypatch):
     _watch(monkeypatch)
     st = entry_state("1-005", repo)
     assert st["expected_folio"] == 45 and st["basis_ref"] == "1-004"
-    # The fold still needs the whole prefix, but the *prediction* stopped at 1-004:
-    # nothing before the gap contributed a folio.
+    # The milestone fold still reads the whole prefix; only the prediction stops.
     assert st["prior_ref"] == "1-004"

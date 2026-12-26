@@ -1,9 +1,6 @@
 """The keying rules compose workspace → text, key by key, and a text's rulings are attested.
 
-`layout.layered` is the prototype chain; `keying.rules` is the one place the
-tables are built and checked. The fixtures build a workspace with a text inside
-it, because the cases that matter are the ones where a text and its prototype
-say different things.
+`layout.layered` is the prototype chain; `keying.rules` builds and checks the tables.
 """
 from __future__ import annotations
 
@@ -258,8 +255,7 @@ def test_normalize_reports_a_fold_and_commit_writes_it(tmp_path):
 
 
 def test_no_module_holds_a_notation_table_as_a_constant():
-    """The tables are data; a constant beside them would be a second copy that
-    one text's override cannot reach, which is the bypass this layering closes."""
+    """It would be a second copy that a text's override cannot reach."""
     names = ("INVENTORY_CHARS", "LOOKALIKES", "TIER1_TRAPS", "MARK_LICENSE",
              "ORTHOGRAPHIC_BASES", "LOOKALIKE_CHARS", "LOOKALIKE_SEQS",
              "LOOKALIKE_GREPS", "LOOKALIKE_SEQ_GREPS", "NOTATION_CHARS")
@@ -271,8 +267,8 @@ def test_no_module_holds_a_notation_table_as_a_constant():
 
 
 def test_a_fold_leaves_the_alto_provenance_that_records_it(tmp_path):
-    """`ocr import` writes the folds it applied into the ALTO `<Description>`;
-    restored to `gt/ocr/`, that record must neither report nor be rewritten."""
+    """`ocr import` writes the folds it applied into the ALTO `<Description>`, which
+    must neither report nor be rewritten."""
     from harness.normalize import convert, scan
     t = _ws(tmp_path, {"folds": {"қ": "ӄ"}, "_why": {"folds.қ": "the editor, 2026-11-07"}})
     p = t / "gt" / "ocr" / "x-1-001.xml"
@@ -312,9 +308,8 @@ def test_word_folds(tmp_path, given, expected):
 
 
 def test_a_fold_in_a_decision_is_written_not_aborted(tmp_path):
-    """The shape check after the write compared the folded text with the unfolded
-    one and reported `ABORTED: JSON shape moved` for a write that had landed
-    (1-147, 1-235, 1-248: a Latin `o` or `ê` inside a Cyrillic word)."""
+    """The shape check after the write must allow for the fold (1-147: a Latin letter
+    inside a Cyrillic word)."""
     from harness.normalize import convert
     t = _ws(tmp_path, {"script_folds": {"Cyrl": {"pairs": {"o": "о"}, "keep": "l"}},
                        "_why": {"script_folds.Cyrl.pairs.o": "x",

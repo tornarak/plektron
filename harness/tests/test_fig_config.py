@@ -1,11 +1,7 @@
 """The figure section of `config/zones.json`, and the keyboard it shares.
 
-One editor, two tracks, one set of keystrokes. The zone types, the figure types
-and the actions are three namespaces drawing on the same keyboard, and a key
-bound in two of them fires exactly one of its jobs, consistently, looking like a
-broken shortcut rather than a bad config. The loader refuses all three collisions
-for that reason, and these hold it to it — the check is worth a test precisely
-because a duplicate is invisible from the page it breaks.
+Zone types, figure types and actions draw on one keyboard. A key bound twice would
+fire only one of its jobs, so the loader refuses it.
 """
 from __future__ import annotations
 
@@ -67,8 +63,7 @@ def test_a_figure_action_colliding_with_a_zone_type_is_refused(tmp_path):
 
 
 def test_a_label_shared_with_the_zone_track_is_refused(tmp_path):
-    """The two stores would claim one label and nothing in an ALTO says which
-    store wrote it — the missing internal witness that cost `gt/seg/`."""
+    """Nothing in an ALTO says which store wrote it, so the label has to."""
     root = _write(tmp_path, lambda c: c["figures"]["types"][0].__setitem__(
         "label", c["types"][0]["label"]))
     with pytest.raises(ConfigError, match="both a zone type and a figure type"):
@@ -83,17 +78,14 @@ def test_auto_place_must_name_a_type_to_follow(tmp_path):
 
 
 def test_auto_place_carries_a_type_name_and_nothing_else(tmp_path):
-    """It had a height and a gap once, so committing a picture armed a whole
-    finished caption box. The imputed height was wrong more often than right and
-    the box arrived with no handle, so correcting it meant deleting and redrawing.
-    What it hands over now is one corner — the zone chain gives the next zone its
-    top edge and asks for the bottom; this asks for the opposite corner."""
+    """Committing a picture hands over one corner of the caption box and asks for the
+    other: an imputed height is wrong more often than right."""
     ap = zc.fig_types(zc.load_config(PROJECT))[1]["auto_place"]
     assert set(ap) == {"after"}
 
 
 def test_auto_place_following_a_type_that_is_not_a_figure_is_refused(tmp_path):
-    """A typo would arm nothing, silently, on every picture on every page."""
+    """A typo would silently arm nothing."""
     root = _write(tmp_path, lambda c: c["figures"]["types"][1][
         "auto_place"].__setitem__("after", "MainZone-P"))
     with pytest.raises(ConfigError, match="not a figure type"):
@@ -107,8 +99,7 @@ def test_a_figures_section_with_no_types_is_refused(tmp_path):
 
 
 def test_a_config_with_no_figures_section_still_loads(tmp_path):
-    """The section is this book's; a corpus with no figure track omits it and the
-    zone editor must not care."""
+    """A corpus with no figure track omits it."""
     root = _write(tmp_path, lambda c: c.pop("figures"))
     cfg = zc.load_config(root)
     assert zc.fig_types(cfg) == []

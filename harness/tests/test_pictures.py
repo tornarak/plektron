@@ -1,9 +1,7 @@
 """An entity's picture: the `image:` field, the ledger, the gate and the card.
 
-The network half — `tools/entity_images.py` asking Wikidata and Commons — is
-tested on canned answers, since what can go wrong quietly there is the
-decision over them: which claim wins, which licence passes, and what a failed
-lookup is allowed to delete.
+The network half, `tools/entity_images.py` asking Wikidata and Commons, is tested on
+canned answers.
 """
 from __future__ import annotations
 
@@ -50,9 +48,8 @@ def _parse(extra: str, ident: str = "taxon:x") -> dict:
     ("none", "none"),
 ])
 def test_image_takes_a_commons_title_or_none(raw, want):
-    """Spaces, underscores and a lowercase initial are one file to MediaWiki,
-    so they are one key here — or an override would read "awaiting fetch" for
-    a file that had been fetched under the other spelling."""
+    """Spaces, underscores and a lowercase initial are one file to MediaWiki, so they
+    are one key here."""
     assert _parse(f"- image: {raw}\n")["image"] == want
 
 
@@ -94,8 +91,7 @@ def test_an_editors_line_beats_the_rule_and_none_beats_both():
 
 
 def test_the_class_is_read_at_render():
-    """Moving an entry out of scope takes its picture with it and touches no
-    ledger row — the scope follows the entry, not the fetch."""
+    """An entry moved out of scope loses its picture with no ledger row touched."""
     led = {"p18": {"Q1": "W.jpg"}, "files": {"W.jpg": _row()}}
     assert pictures.resolve(_rec("- link: wikidata:Q1\n", "people:x"), led)
     assert pictures.resolve(_rec("- link: wikidata:Q1\n", "being:x"), led) is None
@@ -123,8 +119,7 @@ def test_check_refuses_a_p18_with_no_file_row(tmp_path):
 
 
 def test_check_refuses_a_licence_the_card_cannot_attribute(tmp_path):
-    """One witness, not two — the tool refused by the same pattern. What this
-    catches is a hand-edited row."""
+    """The tool refuses by the same pattern, so this catches a hand-edited row."""
     entry(tmp_path, "taxon:wolf", extra="- link: wikidata:Q1\n")
     _ledger(tmp_path, {"Q1": "W.jpg"}, {"W.jpg": _row(licence="GFDL")})
     assert any("GFDL" in e for e in entities.check(tmp_path)["errors"])
@@ -229,7 +224,7 @@ def test_no_picture_out_of_scope_or_unresolved(tmp_path):
 # ------------------------------------------------------------- the tool
 
 def _tool():
-    """Loaded by path, as `test_gazetteer_tool.py` loads its sibling."""
+    """Loaded by path: `tools/` is not a package."""
     pytest.importorskip("requests")
     spec = importlib.util.spec_from_file_location(
         "_entity_images_tool", ROOT / "tools" / "entity_images.py")
@@ -285,8 +280,6 @@ def test_sweep_drops_a_refused_licence_and_its_p18(tmp_path):
 
 
 def test_a_failed_lookup_keeps_the_prior_row(tmp_path):
-    """An outage must not read as "no picture" — that would delete a true row
-    on the strength of a timeout."""
     t = _tool()
     store = _store(tmp_path, ("taxon:wolf", "- link: wikidata:Q1\n"))
     prior = {"p18": {"Q1": "W.jpg"}, "files": {"W.jpg": _row()}}
@@ -311,8 +304,7 @@ def test_an_unchanged_file_keeps_its_retrieved_date(tmp_path):
 
 
 def test_imageinfo_maps_answers_back_through_normalized_and_redirects():
-    """Titles go out NFC and come back however the server folded them; the
-    API's own lists map them, not a re-spelling here."""
+    """Titles go out NFC; the API's own lists say what each came back as."""
     t = _tool()
     asked = []
 

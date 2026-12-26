@@ -1,8 +1,8 @@
 """`harness zones propose`: zones by rule off the text layer's rows.
 
 The derivation is tested on synthetic rows in the 1900 *Materials*' geometry
-(600 dpi, a 2986 px column at x0 = 600) with its own thresholds, so a number
-here means what it means on the book. The store half runs on a fixture text.
+(600 dpi, a 2986 px column at x0 = 600) with its own thresholds. The store half runs
+on a fixture text.
 """
 from __future__ import annotations
 
@@ -207,8 +207,7 @@ def test_a_heading_number_with_text_below_is_no_quire_mark():
 
 
 def test_footnotes_with_no_rule_over_them_are_the_reviewers():
-    # Set smaller and opening `1)`, but neither is measured as a footnote: only
-    # the printed rule is (2026-11-15, rules are measurement).
+    # Small type and an opening `1)` do not make a footnote; only the printed rule does.
     p = Page()
     p.para(6, indent=False)
     p.gap(100)
@@ -242,8 +241,7 @@ def test_footnotes_at_the_bodys_pitch_are_known_by_their_rule():
 
 
 def test_the_rule_alone_starts_the_footnotes():
-    # `1-049`: a document a footnote introduces, under the rule, opening with no
-    # `N)`. What a line says is not read.
+    # `1-049`: a document a footnote introduces, under the rule, with no `N)`.
     p = Page()
     p.para(6, indent=False)
     p.gap(100)
@@ -405,9 +403,8 @@ def test_numbered_proverbs_at_the_bodys_size_are_not_footnotes():
 
 
 def test_in_the_notes_every_indent_is_a_band_and_the_opener_is_not_read():
-    # A note's printed opener is the reviewer's to read against the ruling, so
-    # an indented line that opens none is a band like any other, and the same
-    # geometry under other words gives the same bands.
+    # The same geometry under other words gives the same bands; a note's printed
+    # opener is the reviewer's to read.
     def page(words: list[str]) -> Page:
         p = Page()
         p.para(2, indent=False)               # a note carried over
@@ -661,9 +658,9 @@ def test_a_printed_line_with_no_row_is_flagged_uncovered(tmp_path):
 
 
 def test_the_check_sets_aside_ink_measured_not_to_be_a_line(tmp_path):
-    # The editor's ruling (2026-11-15): on a text zoned by rule, uncovered ink
-    # that is not line-shaped is a `mark`, kept in `uncovered` with its reason and
-    # raising no warning; it is never folded into `exempted`, a human's ruling.
+    # On a text zoned by rule, uncovered ink that is not line-shaped is a `mark`: kept
+    # in `uncovered` with its reason, raising no warning, and never `exempted`, which
+    # is a human's ruling.
     root = _store(tmp_path)
     zones_rule.propose_many(["1-002"], root, commit=True)
     zs = zones.read_zones("1-002", root, store=zones.MZDIR)

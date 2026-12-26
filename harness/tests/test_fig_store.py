@@ -1,19 +1,10 @@
-"""The figure store's writes, and the one thing that makes it not the zone store.
+"""The figure store's writes.
 
-`gt/fig/` and `gt/zones/` look like the same store twice: region-only ALTO, a
-split list, a rule-exemption file, an atomic save with a `.prev` and a journal.
-They differ in exactly one place, and it is the place a copy-paste would land
-wrong — **a figure block's id keys the caption on it**. The store files 395
-hand-read captions under the last field of a block id, so `save_figs` preserves
-ids where `save_zones` re-mints them positionally.
+A figure block's id keys the caption on it, so `save_figs` preserves ids where
+`save_zones` re-mints them by position. Nothing downstream would catch a re-mint:
+`harness corpus figures` compares sets of id suffixes, and only the pairing would move.
 
-That difference cannot be caught downstream. Re-minting produces a well-formed
-file with the same block count, the same geometry and the same *set* of id
-suffixes, so `harness corpus figures` still reconciles: it compares sets, and the
-set is unchanged. Only the pairing moves, and the pairing is what a caption is.
-The live case is `1-191`, whose undeclared photograph sorts above all four of its
-existing blocks — the acceptance test for the editor track is also this
-regression's test, which is why the geometry below is that page's.
+The geometry is `1-191`'s, where a photograph sorts above every block already there.
 """
 from __future__ import annotations
 
@@ -25,8 +16,8 @@ from conftest import write_scan
 
 from harness import figures as F
 
-# `1-191` as the migration will leave it: two of its four blocks, ids minted in
-# geometric order, and the photograph at y953 that nobody has declared yet.
+# Two of `1-191`'s four blocks, ids minted in geometric order, and the photograph at
+# y953, not yet declared.
 EXISTING = [
     {"id": "fig_1-191_001", "label": F.GRAPHIC,
      "x0": 1800, "y0": 1420, "x1": 2146, "y1": 2885},
@@ -49,7 +40,6 @@ def _by_id(root: Path, ref: str = "1-191") -> dict[str, dict]:
 # --- the foreign key ---------------------------------------------------------
 
 def test_an_inserted_block_does_not_renumber_the_ones_below_it(root):
-    """The regression, whole. Insert above everything; ids below must not move."""
     F.save_figs("1-191", EXISTING, root)
     F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)
 
@@ -61,7 +51,6 @@ def test_an_inserted_block_does_not_renumber_the_ones_below_it(root):
 
 
 def test_the_caption_still_keys_to_the_same_reading(root):
-    """What the renumbering would actually cost, stated in the store's own terms."""
     F.save_figs("1-191", EXISTING, root)
     before = {F.zone_suffix(b["id"]) for b in F.read_blocks(F.alto_for("1-191", root))
               if b["label"] == F.FIGDESC}
@@ -77,16 +66,10 @@ def test_a_fresh_page_mints_from_one(root):
 
 
 def test_the_mint_floor_comes_from_disk_not_from_the_batch(root):
-    """A caller that drops an id must not thereby free the number for reuse.
-
-    The batch alone cannot answer this: `[001, {no id}]` looks like a page whose
-    highest ordinal is 1, and minting from it would hand the newcomer `002` — a
-    number a caption reading may still name. The floor is the union of what
-    arrived and what is already on disk.
-    """
+    """A caller that drops an id must not free the number, which a caption reading may
+    still name. The floor is the union of what arrived and what is on disk."""
     F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)      # photograph -> 003
-    # Re-save dropping the caption *and* the photograph's id, as a careless
-    # caller would.
+    # Re-save without the caption and without the photograph's id.
     F.save_figs("1-191", [EXISTING[0], dict(PHOTOGRAPH)], root)
     ids = set(_by_id(root))
     assert "fig_1-191_002" not in ids       # freed, and stays freed
@@ -94,8 +77,7 @@ def test_the_mint_floor_comes_from_disk_not_from_the_batch(root):
 
 
 def test_removing_the_highest_block_does_not_free_its_number(root):
-    """The same floor, exercised from the other side: this save is what removes
-    the top ordinal, so only the on-disk read still knows about it."""
+    """This save removes the top ordinal, so only the file on disk still knows it."""
     F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)      # 001 002 003
     F.save_figs("1-191", [EXISTING[0], EXISTING[1],
                           {"label": F.FIGDESC,
@@ -139,7 +121,6 @@ def test_the_page_lands_in_train_unless_told_otherwise(root):
 
 
 def test_a_split_mark_is_not_moved_by_a_later_save(root):
-    """Re-saving a held-out page must not quietly return it to training."""
     F.save_figs("1-191", EXISTING, root, split="eval")
     F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)
     assert F.load_splits(root) == {"1-191": "eval"}
@@ -148,8 +129,7 @@ def test_a_split_mark_is_not_moved_by_a_later_save(root):
 # --- the refusals ------------------------------------------------------------
 
 def test_an_empty_page_is_refused_and_names_the_way_out(root):
-    """No `exempt` escape here: absence of the file already means 'no figures',
-    so an empty ALTO would assert the opposite of what it records."""
+    """Absence of the file already means "no figures"."""
     F.save_figs("1-191", EXISTING, root)
     with pytest.raises(ValueError) as e:
         F.save_figs("1-191", [], root)
@@ -189,8 +169,8 @@ def test_deleting_what_is_not_there_says_so_rather_than_raising(root):
 
 
 def test_delete_reports_the_readings_it_orphans_rather_than_touching_them(root):
-    """Geometry withdrawal must not cascade into hand-read text. The count is the
-    warning; `harness corpus figures` is where the orphans then surface."""
+    """Withdrawing geometry must not cascade into hand-read text; the count is the
+    warning."""
     F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)
     out = F.delete_figs("1-191", root, commit=True)
     assert out["captions_orphaned"] == 1
@@ -206,9 +186,8 @@ def test_the_splits_live_under_gt_fig_not_gt_zones(root):
 
 
 def test_a_listed_ref_need_not_name_an_existing_file(root):
-    """The lists carry negatives — pages with no figures on them — and a negative
-    is exactly a ref with no ALTO. `assemble` synthesizes the empty region set;
-    the store never holds one."""
+    """The lists carry negatives, pages with no figures, which have no ALTO; `assemble`
+    makes their empty region set."""
     F.set_split("1-048", "train", root)
     assert F.load_splits(root) == {"1-048": "train"}
     assert not F.alto_for("1-048", root).exists()

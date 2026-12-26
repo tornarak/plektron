@@ -1,19 +1,5 @@
-"""`--itinerary`: walking a chosen work-list instead of scan order.
-
-The editor's arrow keys walk `all_scans` by default, which is right for keying a
-part straight through and wrong for building a training set. `gt/seg/`'s 122 pages
-were selected for heterogeneity; reaching them through 700 scans nobody means to key
-is not navigation. So a list file — or a directory, since "everything in `gt/seg/`"
-is the obvious itinerary and spans two list files.
-
-Two properties matter beyond the plumbing. **An unparseable line is an error, never
-a skip** — `lines.parse_selection` takes the same position, because a silently
-dropped entry means a page reported as covered was never visited and the report
-cannot tell you so. And **a scoped sweep reports pages still to do as rows**, rather
-than listing only the finished ones: "how much is left" is the question an itinerary
-is being asked, and a sweep that omitted them would call a half-done selection
-complete.
-"""
+"""`--itinerary`: walking a chosen work-list, a list file or a directory, instead of
+scan order."""
 
 from __future__ import annotations
 
@@ -28,8 +14,7 @@ from harness import zones_ui as ui
 
 
 def render_list_html(*a, **kw):
-    """The work-list, through the template the server uses. `render_list_html`
-    returned a string; it is `list_context` plus a template now."""
+    """The work-list, through the template the server uses."""
     from harness.web import templates
 
     return templates.get_template("zones/list.html").render(
@@ -61,7 +46,6 @@ def test_a_list_file_is_read_in_page_order(tmp_path):
 
 
 def test_a_directory_means_every_page_file_in_it(tmp_path):
-    """'Everything in gt/seg' is the obvious itinerary and spans two list files."""
     d = tmp_path / "seg"
     d.mkdir()
     for r in ("1-019", "1-005"):
@@ -94,8 +78,7 @@ def test_duplicates_collapse(tmp_path):
 
 
 def test_an_unparseable_line_is_refused_not_skipped(tmp_path):
-    """A silently dropped entry means a page reported as covered was never
-    visited, and nothing downstream can tell you so."""
+    """A dropped entry is a page reported as covered and never visited."""
     make_scan(tmp_path, "1-019")
     p = tmp_path / "work.lst"
     p.write_text("chukchi-1-019.xml\nnot-a-ref\n", encoding="utf-8")
@@ -130,8 +113,6 @@ def test_the_arrow_keys_follow_the_list_not_scan_order(tmp_path):
 
 
 def test_a_page_off_the_list_still_opens_but_has_no_neighbours(tmp_path):
-    """The honest answer, rather than silently splicing it into a work-list
-    nobody put it on."""
     for r in ("1-005", "1-006", "1-019"):
         make_scan(tmp_path, r)
     st = ui.page_state("1-006", tmp_path, cfg(), itinerary=["1-005", "1-019"])
@@ -157,8 +138,7 @@ def test_without_an_itinerary_navigation_is_scan_order(tmp_path):
 
 
 def test_a_scoped_sweep_reports_unkeyed_pages_as_rows(tmp_path):
-    """'How much is left' is what an itinerary is asked. A sweep listing only
-    finished pages would call a half-done selection complete."""
+    """A sweep listing only finished pages would call a half-done selection complete."""
     for r in ("1-005", "1-019", "1-020"):
         make_scan(tmp_path, r)
     zn.save_zones("1-019", [], tmp_path, split="plate")
@@ -168,7 +148,7 @@ def test_a_scoped_sweep_reports_unkeyed_pages_as_rows(tmp_path):
     assert summary["pages"] == 3
     assert summary["keyed"] == 1 and summary["todo"] == 2
     assert [r["ref"] for r in rows] == ["1-005", "1-019", "1-020"]
-    # Still one fixed key set — the TOON constraint holds over mixed rows.
+    # One fixed key set, which TOON needs, over mixed rows too.
     assert len({frozenset(r) for r in rows}) == 1
 
 
@@ -176,8 +156,6 @@ def test_a_scoped_sweep_reports_unkeyed_pages_as_rows(tmp_path):
 
 
 def test_the_list_shows_every_page_on_the_itinerary(tmp_path):
-    """Counts never say *which* page, and on a keying sweep that is the whole
-    question — the ref with the error, the ones still to do."""
     for r in ("1-005", "1-019", "1-020"):
         make_scan(tmp_path, r)
     zn.save_zones("1-019", [], tmp_path, split="plate")
@@ -192,11 +170,8 @@ def test_the_list_states_each_page(tmp_path):
         make_scan(tmp_path, r)
     zn.save_zones("1-019", [], tmp_path, split="plate")
     h = render_list_html(tmp_path, cfg(), ["1-005", "1-019"], "work")
-    # One now, not two: the `.s-todo` style rule moved to `worklist.css`, so the
-    # only occurrence left in the page is 1-005's own row.
+    # Once each, in the page's own row: the style rules are in `worklist.css`.
     assert h.count("s-todo") == 1
-    # One, not two: `.s-ok`'s style rule is in `worklist.css` now, so 1-019's
-    # row is its only occurrence in the page.
     assert h.count("s-ok") == 1
 
 
@@ -217,8 +192,7 @@ def test_the_list_falls_back_to_the_store_with_no_itinerary(tmp_path):
 
 
 def keyed(tmp_path, ref="1-019"):
-    """A page with a zone on it. The ink column only speaks about those: an exempt
-    page is `skip` by construction, and a page with no zones cannot be saved."""
+    """A page with a zone on it; the ink column reads `skip` for any other."""
     zn.save_zones(
         ref,
         [{"label": "MainZone-P", "x0": 500, "y0": 600, "x1": 2278, "y1": 1200}],
@@ -227,8 +201,7 @@ def keyed(tmp_path, ref="1-019"):
 
 
 def test_the_list_shows_the_recorded_ink_verdict(tmp_path):
-    """The check the list most needs is the one it cannot afford to run — so it
-    reads what keying already wrote down."""
+    """The check is too slow to run for the list, which reads what keying wrote down."""
     make_scan(tmp_path, "1-019")
     keyed(tmp_path)
     zn.record_ink(
@@ -246,8 +219,6 @@ def test_the_list_shows_the_recorded_ink_verdict(tmp_path):
 
 
 def test_an_unchecked_page_reads_as_unknown_not_clean(tmp_path):
-    """A page nothing has read the raster of is not a clean page, and the column
-    has to say which it is or it is worse than absent."""
     make_scan(tmp_path, "1-019")
     keyed(tmp_path)
     h = render_list_html(tmp_path, cfg(), ["1-019"], "work")
@@ -256,8 +227,7 @@ def test_an_unchecked_page_reads_as_unknown_not_clean(tmp_path):
 
 
 def test_a_page_still_to_do_is_never_queued_for_a_check(tmp_path):
-    """It has no zones, so there is nothing for ink to be left over from — and a
-    fresh itinerary is nearly all such pages."""
+    """It has no zones, so there is nothing for ink to be left over from."""
     make_scan(tmp_path, "1-005")
     h = render_list_html(tmp_path, cfg(), ["1-005"], "work")
     assert "data-ref='1-005' data-ink='skip'" in h

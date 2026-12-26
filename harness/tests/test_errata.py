@@ -1,11 +1,8 @@
 """Errata: the source's own misprints, corrected in `rulings/errata.md`.
 
-A row is keyed by the page, the line's ALTO `@ID` and the printed string, which
-must stand once on that line. The page keeps the print in `<sic>` — with every
-span the rule set inside it — and the correction beside it in `<corr>` at the
-row's rank; `validate` re-derives that rank, and the reading view shows the
-correction with a lettered note giving the print. A row that reaches nothing is
-an error: the misprint would read as printed, and nothing would ask again.
+A row is keyed by the page, the line's ALTO `@ID` and the printed string, which must
+stand once on that line. The page keeps the print in `<sic>` and the correction beside
+it in `<corr>` at the row's rank, which `validate` re-derives.
 """
 from __future__ import annotations
 
@@ -50,7 +47,7 @@ def test_a_misprint_keeps_its_print_beside_the_correction(tmp_path):
     doc, rep = gen.build("1-021", tmp_path)
     assert ('<choice><sic>teh lamp</sic><corr resp="#llm">the lamp</corr></choice>'
             in doc)
-    assert "and teh fire" in doc            # the other line's misprint is not ruled
+    assert "and teh fire" in doc            # not ruled
     assert rep["errata"] == 1
     assert not rulings.dead(tmp_path, ["1-021"])["dead"]
 
@@ -72,8 +69,7 @@ def test_a_string_twice_on_its_line_is_refused_and_dead(tmp_path):
 
 
 def test_a_row_whose_line_no_longer_prints_it_is_an_error(tmp_path):
-    """The override's reason: the misprint reads as printed, unmarked, and
-    nothing on the page asks about it again."""
+    """The misprint would read as printed, and nothing would ask about it again."""
     ids = _page(tmp_path)
     _rule(tmp_path, _row(ids[1]))           # line 2 prints `teh fire`, not `teh lamp`
     r = rulings.dead(tmp_path, ["1-021"])
@@ -103,8 +99,7 @@ def test_set_erratum_writes_the_editors_ratified_row(tmp_path):
 # --- a patch is written against the print --------------------------------------
 
 def test_a_patch_splices_around_a_correction():
-    """The guard counts the print, so a patch need not know an erratum exists,
-    and the `<choice>` lands whole in its cell."""
+    """The guard counts the print, so a patch need not know an erratum exists."""
     inner = ('A <choice><sic>teh lamp</sic><corr resp="#llm">the lamp</corr></choice>'
              ' B')
     assert plain(inner) == "A teh lamp B"
@@ -158,8 +153,7 @@ def test_the_reader_sees_the_correction_and_a_lettered_note(tmp_path):
 
 
 def test_an_erratum_touching_a_tier1_form_is_refused(tmp_path):
-    """The corpus header: a Tier-1 form is never corrected, normalized or
-    emended. A row reaching into one is refused, and is an error until it goes."""
+    """The corpus header: a Tier-1 form is never corrected, normalized or emended."""
     ids = _page(tmp_path, [("MainZone-P", lines_at(["the word Uweˊlen is old."]))])
     _rule(tmp_path, _row(ids[0], printed="Uweˊlen is", corrected="Uweˊlin is"))
     doc, rep = gen.build("1-021", tmp_path)
@@ -171,9 +165,8 @@ def test_an_erratum_touching_a_tier1_form_is_refused(tmp_path):
 
 
 def test_a_word_broken_across_a_line_is_ruled_on_the_line_it_starts_on(tmp_path):
-    """The generator sets «спу-» / «скающемся» (1-031) whole on the first line, so
-    the verb reads the lines as the edition sets them: the second half is the
-    first line's, and the line it was keyed on no longer holds it."""
+    """The generator sets such a word whole on its first line («спу-» / «скающемся»,
+    1-031), and the verb reads the lines as the edition sets them."""
     import json
 
     from click.testing import CliRunner

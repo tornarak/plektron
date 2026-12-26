@@ -1,11 +1,4 @@
-"""The annotation store's parser and gate.
-
-Every case here is one rule the format has, and the rules exist because the
-failure each prevents is silent: a section name nobody reads is an empty banner
-across the top of a page of the book, an alias that resolves to nothing is raw
-brackets in a reader's prose, and a `page:` ref that normalises two ways is one
-leaf annotated twice.
-"""
+"""The annotation store's parser and gate."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -58,10 +51,8 @@ def test_a_good_file_round_trips():
 
 
 def test_placement_comes_from_the_class_and_cannot_be_authored():
-    """The one thing no file may disagree with its own directory about."""
     assert ann.parse(GOOD, "t.md")["placement"] == "top"
     assert ann.ANNOTATION_CLASSES["supplement"] == "bottom"
-    # There is no field that could say otherwise.
     assert "placement" not in ann.KNOWN_FIELDS
     with pytest.raises(ann.Malformed, match="unknown field"):
         ann.parse(GOOD.replace("- status:", "- placement: bottom\n- status:"))
@@ -73,22 +64,12 @@ def test_an_unknown_field_is_refused_not_ignored():
 
 
 def test_a_hyphenated_field_key_still_matches():
-    """`entities._FIELD` was `[a-z]+` once and silently dropped `part-of:`.
-
-    Nothing in this store has a hyphen in a key yet, which is exactly when a
-    narrowed pattern would go unnoticed — so the pattern is asserted directly.
-    """
+    """No key in this store has a hyphen, so a narrowed pattern would go unnoticed."""
     assert ann._FIELD.match("- part-of: x")
 
 
 def test_a_capitalised_heading_is_accepted_and_a_wrong_word_is_not():
-    """Two halves of one rule, and they pull in opposite directions.
-
-    Names are compared lower-cased, so `## Summary` is the *same section* — the
-    shift key is not a way to lose your summary and get a blank banner across
-    the top of a page. A different word is refused outright, because that is the
-    case a permissive parser would turn into an empty section nobody notices.
-    """
+    """A permissive parser would turn a wrong word into an empty section."""
     assert ann.parse(GOOD.replace("## summary", "## Summary"))["summary"]
     with pytest.raises(ann.Malformed, match="authored sections"):
         ann.parse(GOOD.replace("## full", "## notes"))
@@ -175,7 +156,7 @@ def test_a_duplicate_alias_and_a_duplicate_url_are_each_refused():
 
 
 def test_an_alias_with_a_colon_is_refused():
-    """The colon is the whole basis for telling a link alias from an entity."""
+    """The colon is what tells an entity from a link alias."""
     with pytest.raises(ann.Malformed, match="never a colon"):
         ann.parse(_with_links("| a:b | https://x.test/ | T | |", prose="Text."))
 
@@ -206,9 +187,8 @@ def test_link_schemes_match_the_renderer():
 # --- set_status ------------------------------------------------------------
 
 def test_set_status_does_not_rewrite_prose():
-    """The ported lexicon bug: a `- status:` inside the long text was the first
-    literal match, so the writer rewrote a sentence and reported a change that
-    had not happened."""
+    """The parser accepts `- status:proposed` with no space, so the writer cannot be a
+    literal replace."""
     text = _file("""
 # notice:x — X
 
@@ -242,7 +222,7 @@ def _store(**over):
 
 
 def test_for_page_never_touches_the_filesystem():
-    """Its whole contract is that the caller holds the folio."""
+    """The caller holds the folio."""
     store = _store()
     nowhere = Path("/nonexistent-root-for-this-test")
     assert ann.for_page(store, "3-060")["top"]
@@ -338,9 +318,8 @@ See [[supplement:music]].
 
 
 def test_a_lexicon_link_needs_a_tier1_code_and_an_attested_form(tmp_path, monkeypatch):
-    """Both failures render — the first as literal markdown, the second as an
-    empty card — so the gate refuses them. The attested set is stubbed: building
-    it is a walk over `gt/ocr/`, which a tmp root does not have."""
+    """Both failures would render, one as literal markdown and one as an empty card.
+    The attested set is stubbed: a tmp root has no `gt/ocr/`."""
     monkeypatch.setattr(ann, "_attested", lambda root: frozenset({"keˊlet"}))
     _write(tmp_path, "notice", "x", _file("""
 # notice:x — X

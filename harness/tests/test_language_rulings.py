@@ -1,10 +1,9 @@
 """Language rulings: a form's language from the store, nested apart from its glyphs.
 
 `rulings/languages/` rules a form (`forms.md`) or one occurrence of it
-(`overrides.md`); an entity alias's language is the rule's fallback. The page
-carries `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>` — the
-language's rank on the outer element, the glyphs' on the inner — and `validate`
-re-derives both from their stores.
+(`overrides.md`); an entity alias's language is the fallback. In the page's
+`<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>` the outer rank is the
+language's and the inner the glyphs'; `validate` re-derives both.
 """
 from __future__ import annotations
 
@@ -54,7 +53,6 @@ def test_an_unruled_form_stays_the_question_it_was(tmp_path):
 
 
 def test_an_alias_language_is_written_by_rule(tmp_path):
-    """The alias table already says the name is Chukchi; nested, at `#mz`."""
     entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
     assert _claim(_page(tmp_path)) == ("ckt", "#mz")
 
@@ -81,9 +79,8 @@ def test_the_table_outranks_the_alias_and_an_override_outranks_both(tmp_path):
 
 
 def test_an_override_selects_a_token_with_no_notation_mark(tmp_path):
-    """The glyph test is a floor: 1-147's dog calls `Toy` and `Q!x!` carry no
-    mark, and `came` here is English everywhere else. An override is one
-    occurrence, so it may say which unmarked token is native on its line."""
+    """1-147's dog calls `Toy` and `Q!x!` carry no mark, so the glyph test misses them.
+    An override is one occurrence and may name an unmarked token on its line."""
     assert '<foreign xml:lang="mul"' not in _page(tmp_path)
     _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
            ["| chukchi-1-021 | l1_1 | came | mul | ed | |"])
@@ -92,9 +89,8 @@ def test_an_override_selects_a_token_with_no_notation_mark(tmp_path):
 
 
 def test_another_texts_override_is_not_this_texts_dead_row(tmp_path):
-    """The overrides table is the workspace's and each page is book-qualified;
-    a text's `tei rulings` judges its own rows only. The Materials' fox's cry
-    (`chukchi-materials-1-370`) read as dead from *The Chukchee* and failed it."""
+    """The overrides table is the workspace's, with book-qualified pages; a text's
+    `tei rulings` judges its own rows only."""
     _table(tmp_path, rulings.LANG_OVERRIDES, OVER,
            ["| chukchi-materials-1-370 | l1_1 | Uweˊlen | ckt | ed | |"])
     _page(tmp_path)
@@ -174,10 +170,8 @@ def test_a_gt_language_whose_ruling_was_withdrawn_fails(tmp_path):
 
 
 def test_the_generator_writes_the_glyphs_at_gt_and_the_gate_rederives_them(tmp_path):
-    """No collated copy is left for `tei expand` to stamp: the generator writes
-    the adjudicated glyphs at `#gt` itself, the language keeps its own rank, and
-    `validate` re-derives the glyphs from `gt/ocr/` — so a page whose glyphs
-    were edited after generation fails."""
+    """`validate` re-derives the glyphs from `gt/ocr/`, so a page whose glyphs were
+    edited after generation fails."""
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | llm | |"])
     doc = _page(tmp_path)
     assert (f'<foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">{FORM}</seg>'
@@ -203,8 +197,8 @@ def _phrase_page(tmp_path: Path, status: str = "llm") -> str:
 
 
 def test_a_phrase_row_is_set_round_its_words_across_a_line(tmp_path):
-    """The words keep their own spans inside; the phrase claims only that they are
-    one, at its row's rank. A word of it standing alone is not the phrase."""
+    """The words keep their own spans inside, and a word of it standing alone is not
+    the phrase."""
     doc = _phrase_page(tmp_path)
     m = re.search(r'<phr resp="#llm">(.*?)</phr>', doc, re.S)
     assert m and " ".join(re.sub(r"<[^>]+>", "", m.group(1)).split()) \
@@ -277,9 +271,8 @@ GLOSSED_OVER = "| page | line | form | lang | by | gloss | gloss-note | note |"
 
 
 def test_an_override_may_gloss_a_form_no_form_row_may_name(tmp_path, book):
-    """`Ho` is a dog-driving call on 1-147 and English everywhere else, so only
-    its occurrences are ruled, and the override carries what it means. A batch's
-    six-column override goes into the store in the store's eight."""
+    """`Ho` is a dog-driving call on 1-147 and English everywhere else, so only its
+    occurrences are ruled. A batch's six-column override joins the store's eight."""
     _table(tmp_path, rulings.LANG_OVERRIDES, GLOSSED_OVER,
            ["| chukchi-1-147 | l20 | Ho | mul | ed | Go ahead! | interjection |  |"])
     assert rulings.language_overrides(tmp_path) == {
@@ -313,8 +306,7 @@ def test_a_bad_batch_is_refused_whole(tmp_path, book, row, why):
 
 
 def test_a_store_holding_only_its_prose_takes_a_header_and_full_rows(tmp_path, book):
-    """`forms.md` and `overrides.md` with their prose head and no table: the
-    batch's rows go under a header, never as `|  |` onto the prose."""
+    """`forms.md` and `overrides.md` with a prose head and no table."""
     d = rulings.lang_dir(tmp_path)
     d.mkdir(parents=True, exist_ok=True)
     for name in (rulings.LANG_FORMS, rulings.LANG_OVERRIDES):
@@ -342,8 +334,6 @@ GLOSSED = "| form | lang | by | gloss | note |"
 
 
 def test_the_gloss_column_is_optional_and_its_header_says_so(tmp_path):
-    """A table with a gloss column reads as one without: the language is
-    the same either way, and the gloss is the book's words beside it."""
     _table(tmp_path, rulings.LANG_FORMS, GLOSSED,
            [f"| Uweˊlen | ckt | llm | in the spring | {QUOTED} |"])
     assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}
@@ -366,8 +356,7 @@ def test_a_batch_gloss_lands_in_the_column(tmp_path, book):
 
 
 def test_a_gloss_the_book_does_not_print_is_refused(tmp_path, book):
-    """The column holds the page's words; a gloss written in the reader's own
-    is what the note is for, and the merge says so."""
+    """The column holds the page's words; the reader's own go in the note."""
     b = _batch(tmp_path, [f"| Uweˊlen | ckt | llm | a coastal village | {QUOTED} |"],
                head=GLOSSED)
     rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
@@ -402,11 +391,11 @@ def test_a_gloss_batch_fills_a_ruled_row_and_leaves_its_language(tmp_path, book)
 
 
 def test_gloss_pieces_the_page_gives_apart_are_each_checked(tmp_path, book):
-    """`iron file … “metal whetting-stone”`: the page sets the form between
-    them, so neither piece runs into the other, and each must be printed."""
+    """As in `iron file … “metal whetting-stone”`, where the page sets the form
+    between the two."""
     assert not rulings.unprinted(nfd("They came … in the spring"), BOOK)
     assert rulings.unprinted(nfd("They came … in the autumn"), BOOK)
-    # The worklist's line marker is not the book's, in a gloss a reader is shown.
+    # The worklist's line marker is not the book's.
     assert rulings.unprinted(nfd("They came / to Uweˊlen"), BOOK)
 
 
@@ -433,8 +422,7 @@ def test_a_bad_gloss_row_is_refused_whole(tmp_path, book, cells, why):
 
 
 def test_a_ratified_rows_note_is_not_rewritten(tmp_path, book):
-    """Its gloss may be filled — a gloss is `#llm` whatever the row says —
-    but the note under a human's ruling stays as the human left it."""
+    """Its gloss may be filled: a gloss is `#llm` whatever the row says."""
     _store(tmp_path, status="ed")
     b = _batch(tmp_path, [f"| Uweˊlen |  | a village | {QUOTED} |"], head=GLOSS_BATCH)
     rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
@@ -456,8 +444,7 @@ def test_gloss_pending_lists_a_ruled_unglossed_form_until_it_is_glossed(tmp_path
 
 
 def test_gloss_pending_lists_an_unglossed_phrase_on_the_line_it_opens(tmp_path, book):
-    """A phrase is no handle, so the worklist finds its words in order, across
-    the line too, and asks for it until its own row is glossed."""
+    """A phrase is no handle, so its words are found in order, across the line too."""
     stores(tmp_path, "1-021", PHRASE_BLOCKS)
     _table(tmp_path, rulings.LANG_FORMS,
            "| form | lang | by | word | gloss | gloss-note | note |",
@@ -523,8 +510,7 @@ def test_a_word_must_be_a_headword_the_table_holds(tmp_path, book, cells, why):
 
 
 def test_words_do_not_chain(tmp_path, book):
-    """A word is its headword's row, one step away: a spelling of a spelling is
-    refused, and so is making a headword into a spelling."""
+    """A spelling is one step from its headword."""
     _two(tmp_path, variant_word="Uweˊlen")
     b = _batch(tmp_path, ["| Uweˊlen | Uweˊlɪn |  |  |  |"], head=WORD_BATCH)
     rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
@@ -544,8 +530,7 @@ def test_gloss_pending_asks_only_about_native_forms(tmp_path):
 
 
 def test_a_compounds_hyphen_kept_at_the_line_end_is_the_books(tmp_path):
-    """`The entrance-` / `room`: the gloss `entrance-room` is what the page
-    means, and neither a spaced nor a closed join spells it."""
+    """Neither a spaced nor a closed join spells `entrance-room`."""
     stores(tmp_path, "1-021", [("MainZone-P", lines_at(
         [nfd("The entrance-"), nfd("room (tɪˊʟɪ-ran) is cold.")]))])
     book = rulings._book_text(tmp_path)
@@ -573,15 +558,14 @@ def test_several_languages_are_mul_on_the_page(tmp_path):
 
 
 def test_undetermined_is_an_answer_on_the_page(tmp_path):
-    """`und` — read, and the book does not settle it — is not the unjudged
-    `<foreign index>`, which says nobody has looked."""
+    """`und` says the book does not settle it; `<foreign index>`, that nobody looked."""
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | und | llm | |"])
     assert _claim(_page(tmp_path)) == ("und", "#llm")
 
 
 def test_translingual_is_mul_written_in_the_row(tmp_path):
-    """A form no one language owns, as the dog-driving calls of 1-147 are (the
-    editor, 2026-12-23), is `mul` in the row itself, standing alone."""
+    """A form no one language owns, as the dog-driving calls of 1-147, is `mul` in the
+    row itself."""
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | mul | ed | |"])
     assert rulings.languages(tmp_path)[FORM] == ("mul", "ratified")
     doc = _page(tmp_path)
@@ -618,8 +602,8 @@ def test_a_note_must_quote_what_the_book_prints(note, form, ok):
 
 
 def test_shared_quotes_are_the_coordinators_not_the_merges(tmp_path, monkeypatch):
-    """Counted on request, outside the merge's report: readers who saw it there
-    took it for a fault and cut a list's heading out of the rows it decided."""
+    """Left out of the merge's report, where readers take a shared quote for a fault
+    and cut it from rows it decides."""
     monkeypatch.setattr(rulings, "_book_text", lambda root: BOOK)
     rows = [f'| F{i}ˊa | ckt | llm | "They came to Uweˊlen" |' for i in range(5)]
     b = _batch(tmp_path, rows)
@@ -636,8 +620,7 @@ def test_a_quote_across_a_line_break_keeps_pendings_marker():
 
 
 def test_a_non_tier1_language_is_a_plain_foreign(tmp_path):
-    """German or Russian has no Tier-1 glyphs to stamp: no inner `<seg>`, and no
-    `@index` that `tei expand` would never resolve."""
+    """German or Russian has no Tier-1 glyphs to rank, so no inner `<seg>`."""
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | de | llm | |"])
     doc = _page(tmp_path)
     assert f'<foreign xml:lang="de" resp="#llm">{FORM}</foreign>' in doc
@@ -666,8 +649,7 @@ def test_a_sort_matches_only_without_a_mark_after_it(form, hits):
 
 
 def test_the_census_counts_forms_by_ruled_language():
-    """A form in several languages counts on each side; `und` and `none` on
-    neither, having no language to count for."""
+    """A form in several languages counts on each side; `und` and `none` on neither."""
     forms = {nfd("Kīˊxmi"): {"ypk"}, nfd("naˊrgɪn"): {"ckt"},
              nfd("gaˊx"): {"ckt", "kpy"}, nfd("xaˊx"): {"und"}}
     assert rulings.sort_census(forms, ["x", "g"]) == {
@@ -709,8 +691,8 @@ def test_a_ruling_the_generator_reached_is_live(tmp_path):
 
 
 def test_a_dead_row_is_listed_and_only_a_dead_override_gates(tmp_path):
-    """A dead form, hyphen or note row asks again on its own; a dead override
-    falls through to the form table — the answer it was written to correct."""
+    """A dead form, hyphen or note row asks its question again; a dead override falls
+    through to the form table, the answer it was written to correct."""
     stores(tmp_path, "1-021", BLOCKS)
     _table(tmp_path, rulings.LANG_FORMS, FORMS,
            ["| Uweˊlen | ckt | llm | |", "| Qoˊla | ckt | llm | |"])

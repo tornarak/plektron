@@ -1,28 +1,11 @@
-"""`proposal marks` — the character-distribution check, and the traps in it.
+"""`proposal marks`, the character-distribution check. Four traps in it:
 
-Four things here are load-bearing and each failed silently at least once while
-being written, which is why they are pinned rather than trusted:
-
-**Bare-site subtraction.** `g̣` is `g` + U+0323, so every dotted `g` also contains
-a bare one. Counting the confusable naively counted the whole axis: `g-dot` read
-48.4% against the corpus's true 93.9%, which put it above `rare_max_pct` and
-switched off the `rare` arm for the one contrast it was written for. A wrong
-number inside a plausible range, disabling a check, with nothing to say so.
-
-**The fold's case behaviour, in both directions.** Collapsing case must suppress
-`äˊmmê`/`Äˊmmê` and must not suppress `I`/`ɪ`. It works only because U+026A has no
-case mapping, which is a property of Unicode rather than of this code, so it is
-asserted directly.
-
-**Leave-one-out.** After `restore` a page's ground truth is the adjudicated
-descendant of its own proposal, so a prior containing the page under test compares
-a proposal against its own output — the two-witnesses-that-are-one failure the
-verbatim firewall, `review`'s span diff and `train score zones`'s `unseen` row have each
-produced in turn. Exclusion is unconditional, not conditional on presence: the
-conditional form is the same rule with a step where it can be forgotten.
-
-**Types, not tokens.** `2-036`'s 10% `ɪ`-share is one word four times. Per-token
-counting turns lexical repetition into a distributional claim.
+- `g̣` is `g` + U+0323, so every dotted `g` also contains a bare one, which has to be
+  subtracted or the `rare` arm switches itself off.
+- Folding case must suppress `äˊmmê`/`Äˊmmê` and must not suppress `I`/`ɪ`.
+- The prior always leaves out the page under test: after `restore` its ground truth
+  descends from its own proposal.
+- Shares count types, not tokens, so one word repeated is not a distribution.
 """
 from __future__ import annotations
 
@@ -78,7 +61,7 @@ def _proposal(root, ref, lines, name="proposal"):
 
 
 def _gt(root, ref, lines):
-    """A ground-truth ALTO carrying one String per line — what feeds the prior."""
+    """A ground-truth ALTO, one String per line; it feeds the prior."""
     d = root / "gt" / "ocr"
     d.mkdir(parents=True, exist_ok=True)
     body = "".join(
@@ -94,7 +77,6 @@ def _gt(root, ref, lines):
 # --- the bare-site subtraction ------------------------------------------------
 
 def test_a_dotted_g_is_not_also_a_bare_g():
-    """The trap that disabled the `rare` arm. See the module docstring."""
     c = CFG["contrasts"][0]
     exp, bare = sites(nfd("vaˊɪrg̣ɪt"), c, R)
     assert len(exp) == 1
@@ -108,7 +90,7 @@ def test_a_bare_g_is_counted_bare():
 
 
 def test_disjoint_contrasts_are_unaffected_by_the_subtraction():
-    """`ɪ`/`i` share no prefix, so nothing is covered and both sides count."""
+    """`ɪ` does not contain `i`, so both sides count."""
     exp, bare = sites(nfd("miluteˊmkɪn"), CFG["contrasts"][1], R)
     assert len(exp) == 1 and len(bare) == 1
 
@@ -116,17 +98,8 @@ def test_disjoint_contrasts_are_unaffected_by_the_subtraction():
 # --- position -----------------------------------------------------------------
 
 def test_the_position_predicate_agrees_with_medial_caps():
-    """`is_medial` generalises `detectors.medial_cap_positions` to the small caps.
-
-    Over every ASCII A/E/I/L position in `gt/ocr/` the two never disagree; this
-    pins the shape on the cases that matter, so a future edit to either cannot
-    drift them apart unnoticed — and it is a real pin, not a coincidence, only
-    because both now read the hyphen rule off one definition.
-
-    `Hɪtoˊ-Lap` is the case that made the pin earn its keep: this test used to
-    assert the opposite, that an element-initial capital in a compound reads as
-    initial, and both sides agreed with each other while being wrong together.
-    """
+    """`is_medial` generalises `detectors.medial_cap_positions` to the small caps. In
+    `Hɪtoˊ-Lap` an element-initial capital in a compound is medial."""
     from harness.detectors import medial_cap_positions
 
     for tok in ("Iluˊkälin", "ᵉIᵋñɪt-qeˊñu", "Eleˊ-yiˊᵋlhɪn", "ČêˊLo-maˊᵋqɪm",
@@ -142,11 +115,7 @@ def test_an_initial_scoped_contrast_ignores_a_medial_confusable():
 
 
 def test_an_initial_scoped_contrast_counts_a_word_initial_confusable(tmp_path):
-    """`Iᵋplɪˊlɪ` — the census's two `I`->`ɪ` corrections, both word-initial.
-
-    Word-medial uppercase belongs to MEDIAL_CAPS, whose claim is sharper; this
-    arm exists for the position MEDIAL_CAPS is blind to by construction.
-    """
+    """Word-medial uppercase belongs to MEDIAL_CAPS, which cannot see this position."""
     assert len(sites(nfd("Iᵋplɪˊlɪ"), CFG["contrasts"][2], R)[1]) == 1
 
 
@@ -231,45 +200,33 @@ def test_conflict_fires_on_two_spellings_of_one_word(tmp_path):
 
 
 def test_conflict_fires_on_uppercase_against_smallcap(tmp_path):
-    """The case the fold must NOT suppress."""
     assert _conflict_folds(tmp_path, ["Iᵋplɪˊlɪ ɪᵋplɪˊlɪ"])
 
 
 def test_conflict_is_silent_on_a_capitalization_only_pair(tmp_path):
-    """4 of the store's 7 multi-spelling folds are this, and legitimately so."""
     assert _conflict_folds(tmp_path, ["äˊmmê Äˊmmê"]) == set()
 
 
 def test_conflict_sees_the_store_as_a_second_witness(tmp_path):
-    """`2-040` live: the proposal keys `vaˊɪrgɪt`, `2-033`'s gt has `vaˊɪrg̣ɪt`."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["vaˊɪrgɪt"])
     _gt(tmp_path, "1-002", ["vaˊɪrg̣ɪt"])
     hits = marks(["1-001"], tmp_path)["conflict"]
-    # One row per (fold, form, ref), so the two witnesses are two rows sharing a
-    # fold rather than one row with the forms packed into two string fields. The
-    # rows carry line numbers; the old shape named only refs, which left an
-    # adjudicator to grep the pages for a word the verb had already located.
+    # One row per (fold, form, ref).
     assert len(hits) == 2
     assert {h["source"] for h in hits} == {"batch", "store"}
     assert all(h["in_batch"] is False for h in hits)
     store = next(h for h in hits if h["source"] == "store")
     assert store["form"] == unicodedata.normalize("NFC", nfd("vaˊɪrg̣ɪt"))
     assert store["ref"] == "1-002"
-    # The prior is (ref, token) off the ALTO with no line attached, so the store
-    # side has none and invents none.
+    # The prior is (ref, token), with no line attached.
     assert store["lines"] == ""
     batch = next(h for h in hits if h["source"] == "batch")
     assert batch["ref"] == "1-001" and batch["lines"]
 
 
 def test_conflict_ignores_a_store_only_disagreement(tmp_path):
-    """The store's 3 standing `i`/`ɪ` inconsistencies are not this batch's news.
-
-    Reporting them on every run would bury the batch's own finding — the same
-    reason `zones check` merges adjacent ink bands rather than emitting 38 rows
-    for one missing region. They are a hand-repair worklist, not a verb's output.
-    """
+    """The store's own inconsistencies would bury the batch's."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["qeˊñu"])
     _gt(tmp_path, "1-002", ["neˊlyiᵋ neˊlyɪᵋ"])
@@ -279,19 +236,13 @@ def test_conflict_ignores_a_store_only_disagreement(tmp_path):
 # --- the prior ----------------------------------------------------------------
 
 def test_the_prior_excludes_the_page_under_test(tmp_path):
-    """Leave-one-out, and it must hold when the page IS in the store.
-
-    That is the live case: a revision re-reads a page whose gt is the adjudicated
-    descendant of this very proposal. Were it included, the proposal would be
-    compared against its own output and the two witnesses would be one file.
-    """
+    """A revision re-reads a page whose ground truth descends from this proposal."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["vaˊɪrgɪt"])
     _gt(tmp_path, "1-001", ["vaˊɪrgɪt"] * 20)     # the page's own gt
     _gt(tmp_path, "1-002", ["vaˊɪrg̣ɪt"] * 20)
     rows = [r for r in marks(["1-001"], tmp_path)["ratio"] if r["contrast"] == "g-dot"]
-    # 1-002 alone: every `g` dotted. Had 1-001's own gt counted, the prior would
-    # be dragged to ~50% and the page would look ordinary.
+    # 1-002 alone; counting 1-001's own would make it 50%.
     assert {r["prior_pct"] for r in rows} == {100.0}
     assert marks(["1-001"], tmp_path)["prior_pages"] == 1
 
@@ -307,11 +258,7 @@ def test_an_empty_store_leaves_every_arm_silent_rather_than_confident(tmp_path):
 # --- rare ---------------------------------------------------------------------
 
 def test_rare_groups_a_repeated_slip_into_one_weighted_row(tmp_path):
-    """A keyer repeats a mistake along the page; four hits is one finding of four.
-
-    Four rows would read as four independent signals, which is the opposite of
-    what the concentration in the corrections census actually shows.
-    """
+    """A keyer repeats a mistake along the page; four rows would read as four signals."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["vaˊɪrgɪt", "vaˊɪrgɪt", "x", "vaˊɪrgɪt vaˊɪrgɪt"])
     _gt(tmp_path, "1-002", ["vaˊɪrg̣ɪt"] * 20)
@@ -322,11 +269,8 @@ def test_rare_groups_a_repeated_slip_into_one_weighted_row(tmp_path):
 
 
 def test_rare_is_silent_when_the_confusable_is_not_corpus_rare(tmp_path):
-    """Which contrasts this arm reaches is derived from the prior, not declared.
-
-    Plain `i` sits around a third of its axis, so `smallcap-i` can never qualify
-    — and does not need to: `ratio` and `conflict` carry that contrast.
-    """
+    """Which contrasts this arm reaches comes from the prior. Plain `i` is common, so
+    `ratio` and `conflict` carry `smallcap-i`."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["miluteˊmkin"])
     _gt(tmp_path, "1-002", ["miluteˊmkɪn", "tiˊntin"] * 10)
@@ -348,12 +292,8 @@ def _ratio(rep, scope, contrast):
 
 
 def test_ratio_counts_types_not_tokens(tmp_path):
-    """`2-036`'s 10% `ɪ`-share is `Pehiˊttin` x4. Repetition is not evidence.
-
-    Stated as the property rather than as a number: repeating the one plain-`i`
-    form four times must not move the share at all. Counted per token it drops
-    from 75% to 43%, which is the whole false signal the type count removes.
-    """
+    """Repeating the one plain-`i` form four times does not move the share; per token it
+    would drop from 75% to 43%."""
     _gt(tmp_path, "1-002", ["ɪnpɪ"] * 20)
     _config(tmp_path)
     shares = []
@@ -366,11 +306,7 @@ def test_ratio_counts_types_not_tokens(tmp_path):
 
 
 def test_a_single_ref_gets_no_pooled_row(tmp_path):
-    """`ALL` over one ref would restate that ref's own row under another name.
-
-    "Batch" here means only the refs the caller passed; nothing about the scope is
-    inferred from, or scaled to, a single one.
-    """
+    """`ALL` over one ref would restate that ref's own row."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["qeˊñu"])
     assert not [r for r in marks(["1-001"], tmp_path)["ratio"]
@@ -378,11 +314,7 @@ def test_a_single_ref_gets_no_pooled_row(tmp_path):
 
 
 def test_a_single_ref_reports_its_rows_however_thin(tmp_path):
-    """A silently empty table is indistinguishable from a clean one.
-
-    With no pooled row to fall back on, dropping a thin ref's rows would leave the
-    verb saying nothing at all about the page it was pointed at.
-    """
+    """There is no pooled row to fall back on, and an empty table reads as a clean one."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["ɪˊčve"])
     _gt(tmp_path, "1-002", ["ɪnpɪ"] * 20)
@@ -392,7 +324,6 @@ def test_a_single_ref_reports_its_rows_however_thin(tmp_path):
 
 
 def test_several_refs_pool_and_drop_the_thin_ones(tmp_path):
-    """The coordinator's case: one page is a poor sample, the returned jobs are not."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["ɪˊčve"])                       # thin
     _proposal(tmp_path, "1-003", ["ɪnpɪ ɪˊlhɪn tiˊntin miluˊti Leˊutti"])
@@ -414,7 +345,6 @@ def test_min_types_is_overridable(tmp_path):
 
 
 def test_a_band_of_one_sample_is_no_band(tmp_path):
-    """A range over a single page states nothing, and must not read as a verdict."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["miluteˊmkin"])
     _gt(tmp_path, "1-002", ["ɪnpɪ", "tiˊntin"] * 10)
@@ -424,11 +354,7 @@ def test_a_band_of_one_sample_is_no_band(tmp_path):
 
 
 def test_the_band_does_not_move_with_how_many_refs_were_passed(tmp_path):
-    """It is a property of the ground truth, not of the caller's argument list.
-
-    A band that widened or narrowed with the number of refs would make the same
-    page's verdict depend on what it happened to be run alongside.
-    """
+    """A page's verdict must not depend on what it is run alongside."""
     _config(tmp_path)
     for ref in ("1-001", "1-003"):
         _proposal(tmp_path, ref, ["ɪnpɪ ɪˊlhɪn tiˊntin miluˊti Leˊutti"])
@@ -442,12 +368,8 @@ def test_the_band_does_not_move_with_how_many_refs_were_passed(tmp_path):
 
 
 def test_a_shared_lean_shows_up_in_the_pooled_row(tmp_path):
-    """The systemic case, which is the reason the pooled row exists.
-
-    Every job leaning the same way is the prompt or the keying spec, not a reader
-    — and no per-page row states it, since each page alone may sit inside the
-    per-page band while the pool does not.
-    """
+    """Every job leaning one way is the prompt or the keying spec, not a reader, and each
+    page alone may sit inside the per-page band."""
     _config(tmp_path)
     for ref in ("1-001", "1-003", "1-005"):
         _proposal(tmp_path, ref, ["tiˊntin miluˊti Leˊutti ruˊltin Pehiˊtti"])
@@ -462,12 +384,8 @@ def test_a_shared_lean_shows_up_in_the_pooled_row(tmp_path):
 # --- pages, and the ASCII-degraded reading ------------------------------------
 
 def test_a_page_with_no_tier1_tokens_reports_a_row_of_zero(tmp_path):
-    """The failure every arm is blind to: a reading degraded all the way to ASCII.
-
-    Every table would be empty and the batch would look clean, so the sample size
-    is reported per ref whether or not anything was found. `types: 0` beside a page
-    whose zones promise Tier-1 content is itself the finding.
-    """
+    """A reading degraded all the way to ASCII leaves every other table empty, so the
+    sample size is always reported."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["the wife's sister is on the same lake shore"])
     rep = marks(["1-001"], tmp_path)
@@ -477,7 +395,6 @@ def test_a_page_with_no_tier1_tokens_reports_a_row_of_zero(tmp_path):
 
 
 def test_decisions_reads_the_other_file(tmp_path):
-    """The pair of runs brackets the adjudication — `2-040`'s whole story."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["vaˊɪrgɪt"])
     _proposal(tmp_path, "1-001", ["vaˊɪrg̣ɪt"], name="decision")
@@ -487,7 +404,7 @@ def test_decisions_reads_the_other_file(tmp_path):
 
 
 def test_a_missing_source_refuses_naming_the_path(tmp_path):
-    """`2-030` live: adjudicated by an earlier route, no proposal at all."""
+    """A page may be adjudicated and have no proposal (`2-030`)."""
     _config(tmp_path)
     with pytest.raises(FileNotFoundError, match="review/1-001/proposal.json"):
         marks(["1-001"], tmp_path)
@@ -510,8 +427,7 @@ def test_a_missing_config_raises(tmp_path):
     (lambda c: c.__setitem__("rare_max_pct", -1.0), "positive float"),
 ])
 def test_a_malformed_config_raises_rather_than_defaulting(tmp_path, mutate, match):
-    """A contrast dropped for a bad field would make its arm report nothing —
-    indistinguishable from a clean batch, which is the whole failure mode here."""
+    """A contrast dropped for a bad field would look like a clean batch."""
     cfg = json.loads(json.dumps(CFG))
     mutate(cfg)
     _config(tmp_path, cfg)
@@ -520,7 +436,7 @@ def test_a_malformed_config_raises_rather_than_defaulting(tmp_path, mutate, matc
 
 
 def test_the_shipped_config_loads_and_is_nfd():
-    """The real file, not a fixture — a precomposed entry would match nothing."""
+    """A precomposed entry would match nothing."""
     from pathlib import Path
 
     cfg = load_config(Path("."))
@@ -531,7 +447,6 @@ def test_the_shipped_config_loads_and_is_nfd():
 # --- folded into `proposal check` ---------------------------------------------
 
 def test_check_gates_on_a_rare_form(tmp_path):
-    """The reader's own gate, so a slip is caught before the report is written."""
     from harness.proposal_check import check
 
     _config(tmp_path)
@@ -542,7 +457,7 @@ def test_check_gates_on_a_rare_form(tmp_path):
 
 
 def test_check_without_a_ref_skips_the_corpus_arms(tmp_path):
-    """Leave-one-out cannot be applied to a page that has not said which it is."""
+    """Without a ref there is no page to leave out of the prior."""
     from harness.proposal_check import check
 
     _config(tmp_path)
@@ -553,13 +468,8 @@ def test_check_without_a_ref_skips_the_corpus_arms(tmp_path):
 
 
 def test_check_leaves_the_suffix_witness_alone(tmp_path):
-    """Overlap is wanted, not deduplicated.
-
-    A bare `-gɪn` produces both a `suffix_mark_flags` hit and a rare-form issue on
-    the same line. They reach one defect from different directions — a measured
-    shape and a corpus share — and this project asks for a second witness wherever
-    one is cheap. Suppressing either buys a shorter report with a blind spot.
-    """
+    """A bare `-gɪn` is reported twice on purpose: `suffix_mark_flags` judges the shape,
+    the rare-form arm the corpus share, and they are two witnesses."""
     from harness.proposal_check import check
 
     _config(tmp_path)
@@ -572,11 +482,6 @@ def test_check_leaves_the_suffix_witness_alone(tmp_path):
 
 
 def test_check_reports_a_repeated_form_once_naming_the_other_lines(tmp_path):
-    """An issue record addresses a line; the finding is about a page.
-
-    One row per occurrence would report a keyer's single habit as several
-    independent faults — the same reasoning as `rare`'s grouping.
-    """
     from harness.proposal_check import check
 
     _config(tmp_path)
@@ -590,7 +495,7 @@ def test_check_reports_a_repeated_form_once_naming_the_other_lines(tmp_path):
 
 
 def test_check_survives_a_clone_with_no_marks_config(tmp_path):
-    """The checks that need no corpus must still run where the config is absent."""
+    """The checks that need no corpus still run."""
     from harness.proposal_check import check
 
     _proposal(tmp_path, "1-001", ["a'b"])
@@ -618,7 +523,6 @@ def _exempt(root, entries):
 
 
 def test_gt_conflicts_finds_a_word_the_store_spells_two_ways(tmp_path):
-    """`2-030` live: `neˊlyiᵋ` ×3 against `neˊlyɪᵋ` ×1, the corpus's only one."""
     from harness.marks import gt_conflicts
 
     _config(tmp_path)
@@ -632,8 +536,6 @@ def test_gt_conflicts_finds_a_word_the_store_spells_two_ways(tmp_path):
 
 
 def test_an_exemption_flags_the_row_and_never_hides_it(tmp_path):
-    """The file recording a judgement is where a wrong judgement would hide, so
-    a ruled row keeps its place and carries the reason that rules it."""
     from harness.marks import gt_conflicts
 
     _config(tmp_path)
@@ -648,8 +550,7 @@ def test_an_exemption_flags_the_row_and_never_hides_it(tmp_path):
 
 
 def test_an_exemption_does_not_reach_a_page_it_was_not_ruled_on(tmp_path):
-    """Scoped to fold *and* refs. A fold-wide entry would silence the same word
-    mis-keyed on a page nobody has examined, which is the finding this exists for."""
+    """A fold-wide entry would silence the word mis-keyed on a page nobody examined."""
     from harness.marks import gt_conflicts
 
     _config(tmp_path)
@@ -662,7 +563,6 @@ def test_an_exemption_does_not_reach_a_page_it_was_not_ruled_on(tmp_path):
 
 
 def test_an_exemption_whose_conflict_is_gone_reports_stale(tmp_path):
-    """A ruling that has outlived what it ruled on, on a page that *was* read."""
     from harness.marks import gt_conflicts
 
     _config(tmp_path)
@@ -675,7 +575,6 @@ def test_an_exemption_whose_conflict_is_gone_reports_stale(tmp_path):
 
 
 def test_an_exemption_without_a_reason_is_refused(tmp_path):
-    """Without one, a silenced complaint is indistinguishable from a ruling."""
     from harness.marks import MarksConfigError, gt_conflicts
 
     _config(tmp_path)
@@ -686,8 +585,7 @@ def test_an_exemption_without_a_reason_is_refused(tmp_path):
 
 
 def test_proposal_marks_never_consults_the_exemptions(tmp_path):
-    """A proposal records what a reader wrote — the conflict is the measurement,
-    not a defect, so there is nothing there to silence."""
+    """In a proposal the conflict is the measurement."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["neˊlyiᵋ", "neˊlyɪᵋ"])
     _exempt(tmp_path, [{"fold": "neˊlyiᵋ", "refs": ["1-001"], "note": "ruled"}])

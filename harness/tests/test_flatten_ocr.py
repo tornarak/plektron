@@ -1,11 +1,7 @@
 """The bare-lines rule: `recognize.flatten_page`, and `tools/flatten_ocr.py` over it.
 
-What these hold is the invariant the flatten exists to keep and the property the
-plan needed from it. The invariant: document order, line ids and text are
-untouched — `index` is identity, and a line that moved would silently re-key an
-adjudication. The property: a page fresh from `predict` and a page flattened
-after the fact are one shape, and a page already in that shape is a no-op, so the
-script can be run twice and the second run says so.
+Document order, line ids and text stay untouched: a line's `index` is its identity,
+and one that moved would silently re-key an adjudication.
 """
 from __future__ import annotations
 
@@ -30,7 +26,7 @@ REPO = Path(__file__).resolve().parent.parent.parent
 
 
 def _tool():
-    """`tools/` is scripts, not a package — loaded by path rather than imported."""
+    """Loaded by path: `tools/` is not a package."""
     spec = importlib.util.spec_from_file_location(
         "flatten_ocr", REPO / "tools" / "flatten_ocr.py")
     mod = importlib.util.module_from_spec(spec)
@@ -40,9 +36,8 @@ def _tool():
 
 def _labelled_page(root: Path, store: str, ref: str = "1-060",
                    rec_sha: str = "abc") -> Path:
-    """An `ocr predict`-shaped page as it was written before the rule: two labelled
-    blocks, the lines split between them, a line-level `default` type, and the
-    two model steps `predict` records."""
+    """An unflattened page: two labelled blocks with the lines split between them, a
+    line-level `default` type, and the two model steps `predict` records."""
     p = root / store / f"chukchi-{ref}.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
 
@@ -101,8 +96,7 @@ def test_the_flatten_keeps_ids_boxes_and_text_in_document_order(tmp_path):
 
 
 def test_the_flatten_keeps_the_tags_something_still_references(tmp_path):
-    """The line-level `default` type stays; the two block types nothing points at
-    any more go. Membership by reference, not by a list of zone labels."""
+    """The line-level `default` type stays; the two block types go."""
     p = _labelled_page(tmp_path, "mz/ocr")
     alto = etree.parse(str(p)).getroot()
     flatten_page(alto, "1-060")
@@ -118,8 +112,7 @@ def test_a_flattened_page_is_a_no_op(tmp_path):
 
 
 def test_page_lines_reads_a_labelled_page_and_its_flattened_form_alike(tmp_path):
-    """The point: `zone` is containment against `gt/zones/`, so the baked labels
-    were never read and taking them out changes nothing a consumer sees."""
+    """`zone` is containment against `gt/zones/`; the labels in the ALTO are not read."""
     p = _labelled_page(tmp_path, "mz/ocr")
     # Bands in raster space that hold line 1 and lines 2–3 respectively.
     write_zones(tmp_path, "1-060", [("RunningTitleZone", 250, 320),
@@ -138,8 +131,7 @@ def test_page_lines_reads_a_labelled_page_and_its_flattened_form_alike(tmp_path)
 
 
 def test_the_tool_appends_a_rule_step_and_leaves_the_recognizer_findable(tmp_path):
-    """A file names what produced it, and the recognizer is selected by label —
-    `read_producer`'s "last step" would now name the flatten."""
+    """By label, since `read_producer`'s last step is the flatten."""
     p = _labelled_page(tmp_path, "mz/ocr", rec_sha="abc")
     rep = _tool().flatten_file(p, commit=True)
     assert rep["changed"] and rep["written"]
@@ -159,8 +151,6 @@ def test_the_tool_writes_nothing_without_commit(tmp_path):
 
 
 def test_the_tool_refuses_when_the_digest_moves(tmp_path, monkeypatch):
-    """The gate is a real gate: a flatten that touched a line would be refused
-    rather than written."""
     tool = _tool()
     p = _labelled_page(tmp_path, "mz/ocr")
 

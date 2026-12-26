@@ -1,44 +1,13 @@
-"""A band a human ruled carries that ruling into `ocr gaps` — from *its own layer*.
+"""A band a human ruled carries that ruling into `ocr gaps`, from its own layer.
 
-Two ink checks run over these pages and they ask different questions. `zones check
---ink` asks whether ink is inside any zone; ink outside every region is a defect in
-the zoning. `ocr gaps` asks whether ink is inside any line; ink no `TextLine`
-covers is a dropped line. Each has an exemption file, and **authority runs
-downstream only**: the line layer settles any band, the zone layer settles only
-what is already outside every zone.
+`zones check --ink` finds ink inside no zone, a defect in the zoning; `ocr gaps` finds
+ink inside no line, a dropped line. Each has an exemption file, and authority runs
+downstream only: a line ruling settles any band, a zone ruling only a band outside every
+zone. The line layer has to reach everything because the checks do not see the same ink:
+`zones.uncovered_ink` masks coverage by row and `line_gaps` by box, so a band beside a
+zone is visible only here (`1-034`).
 
-**Both halves of that have been wrong, in opposite directions, and both are under
-test here.**
-
-For most of its life `lines.line_gaps` read no exemption file at all, so a reader
-on the OCR side got a ruled band bare and re-adjudicated it from the raster. Three
-pages of the `1-031`..`1-036` batch were marked during zoning and re-argued from
-scratch by readers who never saw the mark — one built an argument for leaving
-printed text unkeyed on top of it. That is the firewall's failure mode running
-backwards: rank rises by a human act, and an unmarked band invites a lesser witness
-to re-originate the call.
-
-The fix over-corrected into one file serving both checks, so a band ruled "scanner
-smudge" while zoning — a claim about what the *zoning* need not cover — also
-stopped the line check from ever reporting that strip of paper again. A folio the
-segmenter dropped inside a `RunningTitleZone` is exactly the case that must survive
-a zone-level ruling elsewhere on the page.
-
-The second fix over-corrected in turn, routing *both* directions by zone, which
-left bands neither editor could reach: the two checks do not see the same ink,
-because `zones.uncovered_ink` masks coverage by row and `line_gaps` masks by box,
-so a band beside a zone rather than below it is visible only here. `1-034` had two,
-and the rulings a human wrote for them were inert with nothing saying so. What
-settles the direction is the stage: zoning is the first pass at accounting for the
-ink and recognition is the last, so the downstream layer reaches everything and the
-upstream one does not.
-
-So three properties: *carried*, *not suppressed*, and *not borrowed from
-upstream*. Not suppressed matters most — a `gaps` that hid a band would be the one
-place a wrong call could hide, taking the next real dropped line with it.
-
-Fixtures are synthetic and live in `tmp_path`, per the suite's rule; the page's
-single uncovered band is contrived to be found by the detector.
+A ruled band is flagged and still reported, never dropped.
 """
 from __future__ import annotations
 
@@ -54,20 +23,15 @@ ALTO_NS = ZONE_NS
 
 
 def _page(tmp_path: Path, ref: str = "1-048") -> Path:
-    """A minimal ALTO with one line, plus the raster `line_gaps` measures against.
-
-    The raster carries a black bar well below the single declared line, so the
-    detector finds exactly one uncovered band to rule on.
-    """
+    """A minimal ALTO with one line, and a raster with a black bar well below it: exactly
+    one uncovered band."""
     from PIL import Image
 
     gt = tmp_path / "gt" / "ocr"
     gt.mkdir(parents=True)
     (tmp_path / "scans").mkdir()
     (tmp_path / "gt" / "fig").mkdir(parents=True)
-    # `line_gaps` bounds its search by the measured column anchor, which reads the
-    # zone config — the real one, so the fixture measures the page the way the
-    # corpus does rather than against a contrived set of pads.
+    # `line_gaps` bounds its search by the column anchor, which reads the zone config.
     (tmp_path / "config").mkdir(exist_ok=True)
     from conftest import write_zone_config
     write_zone_config(tmp_path)
@@ -104,7 +68,7 @@ def _page(tmp_path: Path, ref: str = "1-048") -> Path:
 
 def _exempt(tmp_path: Path, y0: int, y1: int, note: str = "scanner artifact",
             ref: str = "1-048", layer: str = "zones") -> None:
-    """A ruling in one layer's file. `layer` is the whole point of the argument."""
+    """A ruling in one layer's file."""
     d = tmp_path / "gt" / ("lines" if layer == "lines" else "zones")
     d.mkdir(parents=True, exist_ok=True)
     (d / "_ink_exempt.json").write_text(
@@ -114,13 +78,8 @@ def _exempt(tmp_path: Path, y0: int, y1: int, note: str = "scanner artifact",
 
 def _zoned(tmp_path: Path, y0: int, y1: int, label: str = "RunningTitleZone",
            ref: str = "1-048") -> None:
-    """Put the fixture's band inside a declared zone.
-
-    Without this the page has no zoning at all and every band reads out-of-zone,
-    which is a legitimate state — and the reason these tests have to be explicit
-    about which side of the boundary each band sits on. A file that only ever
-    tested the unzoned page would silently stop covering the line layer.
-    """
+    """Put the fixture's band inside a declared zone. Without this the page has no zoning
+    and every band reads as outside every zone."""
     d = tmp_path / "gt" / "zones"
     d.mkdir(parents=True, exist_ok=True)
     (d / f"chukchi-{ref}.xml").write_text(
@@ -152,8 +111,6 @@ def in_zone(tmp_path):
 
 
 def test_an_unexempted_band_reports_the_columns_unset(page):
-    """The fields are always present, so a caller never has to distinguish
-    "not exempted" from "this build does not know about exemptions"."""
     tmp_path, _ = page
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
     assert band["exempted"] is False
@@ -162,8 +119,6 @@ def test_an_unexempted_band_reports_the_columns_unset(page):
 
 
 def test_an_unzoned_band_is_the_zone_layers_to_settle(page):
-    """No zoning, so nothing says this ink belongs inside a region — which is the
-    zoning's question, and its ruling answers it."""
     tmp_path, _ = page
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
     assert band["zone"] == ""
@@ -176,8 +131,7 @@ def test_an_unzoned_band_is_the_zone_layers_to_settle(page):
 
 
 def test_an_exempted_band_still_reports(page):
-    """Flagged, never suppressed. A `gaps` that dropped the band would hide a
-    wrong ruling forever, and the next dropped line on the page with it."""
+    """Dropping the band would hide a wrong ruling for good."""
     tmp_path, _ = page
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
     _exempt(tmp_path, band["vpos"] - 5, band["vpos"] + band["height"] + 5)
@@ -188,8 +142,7 @@ def test_an_exempted_band_still_reports(page):
 
 
 def test_a_region_matching_nothing_leaves_the_band_alone(page):
-    """Matching is on the band's midpoint, the same rule `zones check --ink`
-    uses — an exemption recorded elsewhere on the page must not bleed onto it."""
+    """Matching is on the band's midpoint, as in `zones check --ink`."""
     tmp_path, _ = page
     _exempt(tmp_path, 0, 40)
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
@@ -200,17 +153,8 @@ def test_a_region_matching_nothing_leaves_the_band_alone(page):
 # --- the two layers, and the boundary between them -------------------------
 
 def test_a_corrected_band_goes_quiet(in_zone):
-    """The other way a band leaves the report, and the one that has to work for
-    the pass to converge: a human drew a box over it, so the ink is covered and
-    there is nothing left to find.
-
-    Caught in production and not by the unit tests, which is why it is here.
-    `line_gaps` called `page_lines(alto)` with no root, so the fold resolved
-    `gt/lines/` against `<alto>/../..` — `<root>/gt` for a `gt/ocr` page, a
-    directory that never holds one. The detector went on reporting a line as
-    missing *because it could not see the box somebody had drawn for it*, which
-    is the exact failure this whole pass exists to end.
-    """
+    """A human drew a box over it. `line_gaps` must pass the root to `page_lines`, or the
+    fold looks for `gt/lines/` in the wrong place and never sees the box."""
     from harness import corrections as corr
     tmp_path, _alto, band = in_zone
     corr.save_lines("1-048", [{"x0": band["hpos"], "y0": band["vpos"],
@@ -220,20 +164,15 @@ def test_a_corrected_band_goes_quiet(in_zone):
 
 
 def test_a_band_inside_a_zone_names_it(in_zone):
-    """Containment is what decides whose question the band is, so it is reported
-    rather than left implicit — and it is what hands a recovered folio the
-    `RunningTitleZone` that makes it a folio downstream."""
+    """The zone is also what makes a recovered folio a folio downstream."""
     tmp_path, _alto, _band = in_zone
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
     assert band["zone"] == "RunningTitleZone"
 
 
 def test_a_zone_ruling_does_not_settle_a_band_inside_a_zone(in_zone):
-    """**The fix this split exists for.** One file served both checks, so a band
-    ruled "scanner smudge" during zoning — a claim about what the zoning need not
-    cover — also stopped the line check from reporting that strip forever. A
-    dropped folio inside a `RunningTitleZone` is exactly what that hid.
-    """
+    """A zone ruling says what the zoning need not cover. Heard here, it could hide a
+    folio dropped inside a `RunningTitleZone`."""
     tmp_path, _alto, band = in_zone
     _exempt(tmp_path, band["vpos"] - 5, band["vpos"] + band["height"] + 5,
             layer="zones")
@@ -245,9 +184,7 @@ def test_a_zone_ruling_does_not_settle_a_band_inside_a_zone(in_zone):
 
 
 def test_a_line_ruling_settles_a_band_inside_a_zone(in_zone):
-    """The line layer's own file does settle it — a printed rule or a footnote
-    separator the zoning covers is not a dropped line, and that is this layer's
-    call to make."""
+    """A printed rule or a footnote separator, say."""
     tmp_path, _alto, band = in_zone
     _exempt(tmp_path, band["vpos"] - 5, band["vpos"] + band["height"] + 5,
             note="printed rule", layer="lines")
@@ -259,22 +196,8 @@ def test_a_line_ruling_settles_a_band_inside_a_zone(in_zone):
 
 
 def test_a_line_ruling_does_settle_a_band_outside_every_zone(page):
-    """**Authority runs downstream, and this is the downstream direction.**
-
-    This asserted the opposite for most of its life, on the reasoning that ink no
-    region covers is the zoning's defect and the line editor must not rule it away
-    from over here. Symmetrical, and wrong — because the two ink checks do not see
-    the same ink. `zones.uncovered_ink` masks coverage by **row**, so a band beside
-    a zone rather than below it counts as covered and never reaches `zones edit`;
-    `line_gaps` masks by **box** and reports it. `1-034` had two such bands: this
-    check saw them, that editor could not offer them, and the rulings a human wrote
-    for them sat inert with nothing saying so.
-
-    The stage argument settles which way to open it. Zoning is the first stage of
-    accounting for the page's ink; recognition is the last, and `ocr blot` over a
-    finished page should leave a blank leaf. So the line layer reaches every band.
-    The upstream direction stays shut — see the test above.
-    """
+    """`zones edit` never offers a band beside a zone, so a ruling refused here could be
+    made nowhere. Recognition is the last stage to account for the page's ink."""
     tmp_path, _ = page
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
     assert band["zone"] == "", "the fixture stopped producing an out-of-zone band"
@@ -289,9 +212,6 @@ def test_a_line_ruling_does_settle_a_band_outside_every_zone(page):
 
 
 def test_a_ruled_band_is_not_offered_as_work(page):
-    """What the ruling is *for*, now that adopting is a human act in `ocr edit`
-    rather than a verb: a settled band stops appearing among the ones left to
-    decide, while remaining visible and carrying its note."""
     tmp_path, _ = page
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
     _exempt(tmp_path, band["vpos"] - 5, band["vpos"] + band["height"] + 5,
@@ -304,16 +224,9 @@ def test_a_ruled_band_is_not_offered_as_work(page):
 
 # --- the two dispositions -------------------------------------------------
 #
-# One exemption used to carry two opposite claims. Without `covered_by` a ruling
-# says the ink is not type; with it, the ink IS type and IS keyed, in a line whose
-# box strangled it. Both silence the band, and for a long time only the false one
-# could be recorded — `1-051` carries `half of undersized folio line` filed as a
-# ruling that reads "not a line", which is the contradiction these cover.
-#
-# The asymmetry is the point: "not type" rests on the paper and nothing in the
-# harness can weigh it, while "covered by line N" names something the store can be
-# asked about. So the second disposition is the only one that can be wrong out
-# loud, and `covered_faults` is where it is.
+# Without `covered_by` a ruling says the ink is not type. With it, the ink is type and is
+# keyed, in a line whose box is too small for it. Only the second names something the
+# store can be asked about, and `covered_faults` asks.
 
 def _covered(tmp_path: Path, y0: int, y1: int, line: int,
              note: str = "half of undersized folio line",
@@ -326,17 +239,15 @@ def _covered(tmp_path: Path, y0: int, y1: int, line: int,
 
 
 def _narrow_line(tmp_path: Path) -> None:
-    """The fixture's line with a box over only its first fifth: the ink still
-    runs 50–550, as a strangled box leaves it on 1-363."""
+    """The fixture's line with a box over only its first fifth; the ink still runs
+    50–550."""
     p = tmp_path / "gt" / "ocr" / "chukchi-1-048.xml"
     p.write_text(p.read_text(encoding="utf-8").replace('WIDTH="500"', 'WIDTH="100"')
                  .replace("50 130 550 130", "50 130 150 130"), encoding="utf-8")
 
 
 def test_a_line_crop_widens_over_the_ink_ruled_covered_by_it(page):
-    """1-363: the review page showed a footnote's first three words, because its
-    crop was cut from a box ruled short of the line, and the editor could not
-    rule on the rest. A covered_by ruling now widens that line's crop."""
+    """1-363: a box ruled short of its line would show the reviewer only the first words."""
     from harness.lines import line_crops
     tmp_path, _alto = page
     _narrow_line(tmp_path)
@@ -348,8 +259,6 @@ def test_a_line_crop_widens_over_the_ink_ruled_covered_by_it(page):
 
 
 def test_a_ruling_without_covered_by_reports_as_not_type(in_zone):
-    """The original disposition, unchanged — and it must stay distinguishable,
-    or separating the two bought nothing."""
     tmp_path, _alto, band = in_zone
     _exempt(tmp_path, band["vpos"] - 5, band["vpos"] + band["height"] + 5,
             note="printed rule", layer="lines")
@@ -360,9 +269,6 @@ def test_a_ruling_without_covered_by_reports_as_not_type(in_zone):
 
 
 def test_a_covered_ruling_names_the_line_that_keys_the_ink(in_zone):
-    """The band is answered rather than dismissed: it is not a dropped line
-    because it is not a separate line, and the record says which line it is part
-    of instead of claiming the ink is not print."""
     tmp_path, _alto, band = in_zone
     _covered(tmp_path, band["vpos"] - 5, band["vpos"] + band["height"] + 5,
              line=0)
@@ -375,13 +281,6 @@ def test_a_covered_ruling_names_the_line_that_keys_the_ink(in_zone):
 
 
 def test_a_covered_ruling_naming_no_line_is_a_fault(in_zone):
-    """A band suppressed on the authority of a line that does not exist.
-
-    This is the check "not type" could never have had, and the whole argument for
-    the field: an unfalsifiable ruling and a wrong one look identical, so a
-    disposition that can be checked is worth more than one that cannot be
-    challenged.
-    """
     from harness.lines import covered_faults
 
     tmp_path, _alto, band = in_zone
@@ -394,9 +293,7 @@ def test_a_covered_ruling_naming_no_line_is_a_fault(in_zone):
 
 
 def test_a_covered_ruling_naming_an_empty_line_is_a_fault(tmp_path):
-    """The sharper of the two: the line exists, so the reference resolves, and it
-    keys nothing — so the reading really is missing and the exemption is hiding
-    exactly what it claims to account for."""
+    """The line exists and keys nothing, so the exemption hides a missing reading."""
     from harness.lines import covered_faults
 
     ref = "1-048"
@@ -418,8 +315,6 @@ def test_a_covered_ruling_naming_an_empty_line_is_a_fault(tmp_path):
 
 
 def test_a_covered_ruling_that_checks_out_is_silent(in_zone):
-    """The control. A check that never passes and a store with nothing wrong in
-    it look identical from the outside."""
     from harness.lines import covered_faults
 
     tmp_path, _alto, band = in_zone
@@ -429,8 +324,7 @@ def test_a_covered_ruling_that_checks_out_is_silent(in_zone):
 
 
 def test_a_not_type_ruling_is_never_checked_for_faults(in_zone):
-    """It has nothing to check against, and inventing a fault for it would put a
-    demand on the one disposition whose only witness is the paper."""
+    """Its only witness is the paper."""
     from harness.lines import covered_faults
 
     tmp_path, _alto, band = in_zone
@@ -440,13 +334,7 @@ def test_a_not_type_ruling_is_never_checked_for_faults(in_zone):
 
 
 def test_a_line_ruling_wins_over_a_zone_ruling_on_the_same_band(page):
-    """Both layers speak about one out-of-zone band; the downstream one is heard.
-
-    Not a tie-break for its own sake — `layer` is what tells a reader which stage
-    made the call, and a band the recognition stage has ruled must not report as
-    the zoning's, or the note shown belongs to a different question from the one
-    that settled it.
-    """
+    """`layer` and `note` must be those of the ruling that settled the band."""
     tmp_path, _ = page
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
     y0, y1 = band["vpos"] - 5, band["vpos"] + band["height"] + 5
@@ -459,13 +347,6 @@ def test_a_line_ruling_wins_over_a_zone_ruling_on_the_same_band(page):
 
 
 def test_a_zone_ruling_still_settles_an_out_of_zone_band_alone(page):
-    """The zoning's rulings keep working where they always did.
-
-    Opening the downstream direction must not close the one that was already
-    right: a band outside every zone that only the zoning has spoken about stays
-    settled by it, or every existing `scanner artifact` entry silently stops
-    counting.
-    """
     tmp_path, _ = page
     band = line_gaps("1-048", tmp_path, "gt/ocr")[0]
     _exempt(tmp_path, band["vpos"] - 5, band["vpos"] + band["height"] + 5,

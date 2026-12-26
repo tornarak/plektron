@@ -1,14 +1,6 @@
-"""`review/<ref>/` layout, and the derived-file list that three places must share.
-
-`paths.py` is the layout authority. `.gitignore` mirrors its `DERIVED` list and says
-so in a comment; so does `clean`. The three drifted once — `.gitignore` listed four
-names and `DERIVED` held three, each file claiming the other mirrored it — which is
-the sort of thing a comment cannot enforce and a test can.
-
-Why it matters beyond tidiness: everything *not* listed as derived is tracked, which
-is deliberately the reverse of the earlier rule. Under the old one a newly authored
-file needed a matching negation or it was silently untracked and losable — the exact
-failure this repo has already suffered once.
+"""`review/<ref>/` layout, and the derived-file list that `paths.DERIVED` and
+`.gitignore` must share. Everything not listed as derived is tracked, so a newly authored
+file cannot go untracked unnoticed.
 """
 
 from pathlib import Path
@@ -44,21 +36,18 @@ def gitignored_review_names():
 
 
 def test_derived_matches_gitignore():
-    """The two lists must name the same things, exactly. `.gitignore`'s own comment
-    says it mirrors `DERIVED`; this is what makes that true rather than aspirational."""
     assert set(DERIVED) == gitignored_review_names()
 
 
 def test_every_derived_dir_is_gitignored():
-    """A derived directory missing from `.gitignore` commits PNGs as noise."""
     ignored = gitignored_review_names()
     for name in DERIVED:
         assert name in ignored, f"{name!r} is in DERIVED but not ignored"
 
 
 def test_authored_files_are_not_in_derived():
-    """`proposal.json` is a reading and `decision.json` an editorial act. Losing
-    either is the failure mode; neither may ever be treated as regenerable."""
+    """`proposal.json` is a reading and `decision.json` an editorial act; neither can be
+    regenerated."""
     assert "proposal.json" not in DERIVED
     assert "decision.json" not in DERIVED
 
@@ -104,43 +93,22 @@ def test_builders_reject_a_bare_integer():
 
 
 def test_page_link_is_not_derived():
-    """`page.png` is ignored but must survive `harness clean`. Putting it in
-    DERIVED would delete the one thing in the directory that costs nothing to
-    keep and exists precisely to be there when someone opens the page."""
+    """`page.png` is ignored but must survive `ocr clean`, which deletes DERIVED."""
     assert "page.png" not in DERIVED
 
 
 def test_page_link_is_gitignored_by_a_star_shaped_rule():
-    """It has to be ignored — `scans/` is itself derived and gitignored, so a
-    tracked link would dangle in every clone. And it has to be ignored by a
-    `review/*/*`-shaped pattern, or `gitignored_review_names()` would pick it up
-    and `test_derived_matches_gitignore` would demand it join DERIVED, which is
-    the one thing it must not do."""
+    """`scans/` is not in git, so a tracked link would dangle in every clone. The pattern
+    must be `review/*/*`-shaped, or `test_derived_matches_gitignore` would demand that
+    `page.png` join DERIVED."""
     text = (REPO / "jesup/.gitignore").read_text(encoding="utf-8")
     assert RULE + "*.png" in text.split()
     assert "page.png" not in gitignored_review_names()
 
 
 def test_tei_is_a_store_and_never_a_farm():
-    """`tei/` holds pages a reader signed; `mz/tei/` holds what the rules produced.
-    Nine callers read "a file is in `tei/`" as "somebody collated this" — `_collated`,
-    the folio fold, the seam, `validate`, `dispatch`, `pipeline`, `tei diff` — and a
-    symlink is indistinguishable from a signature to every one of them.
-
-    Not hypothetical. A hand-made farm of 274 links into `mz/tei/` existed here and
-    broke two things at once, neither of them obviously about symlinks: every draft
-    counted as a collated predecessor, so `expected_folio` predicted 53 for a page
-    with nothing collated before it — the manufactured second witness `_window_folio`
-    exists precisely to refuse — and the schema gate failed on a draft still carrying
-    the `<foreign index="N">` scaffolds collation is supposed to replace.
-
-    `zones/` and `ocr/` *were* farms, on the reasoning that their two stores held
-    the same kind of thing at different ranks and a caller wanted the best one
-    without caring which. That reasoning is retired with them — a caller names a
-    rank — and it never held here: these two hold *different* things, and every
-    caller above cares. The edition UI reaches the generated store by naming it,
-    not by following a link.
-    """
+    """Callers read a file in `tei/` as the edition's page, and a link looks like one to
+    all of them."""
     store = PROJECT / "tei"
     if not store.is_dir():
         pytest.skip("no tei store in this checkout")
@@ -165,8 +133,7 @@ def test_page_link_is_relative_and_points_at_the_raster(tmp_path):
 
 
 def test_no_link_is_made_without_a_raster(tmp_path):
-    """A dangling link inside a page's directory reads as a missing scan, which
-    is worse than an absent convenience."""
+    """A dangling link would read as a missing scan."""
     from harness.paths import ensure_page_link
 
     assert ensure_page_link("1-048", tmp_path) is None
@@ -195,14 +162,7 @@ def test_clean_leaves_the_link_and_the_authored_files(tmp_path):
 
 
 def test_page_dirs_takes_only_ref_shaped_children(tmp_path):
-    """`review/` holds the dispatch queue and its claims as well as pages.
-
-    Five sweeps used to glob `review/*` and treat whatever came back as a ref.
-    Three filtered on `proposal.json`/`decision.json` and survived by accident;
-    `ocr clean` with no refs filtered on `is_dir()` alone, so the first non-page
-    child would have taken it into `norm_ref` and out through a `ValueError`
-    about bare page numbers — a true message about the wrong thing.
-    """
+    """`review/` holds the dispatch queue and its claims as well as pages."""
     from harness.paths import page_dirs, page_refs_under
 
     r = tmp_path / "review"
@@ -211,14 +171,12 @@ def test_page_dirs_takes_only_ref_shaped_children(tmp_path):
     (r / "_queue.txt").write_text("1-048\n", encoding="utf-8")
 
     assert [d.name for d in page_dirs(tmp_path)] == ["1-9", "1-048", "2-030"]
-    # Canonicalized and in (part, index) order, so `1-9` sorts before `1-048`
-    # by index rather than by string.
+    # Ordered by (part, index), not by string.
     assert page_refs_under(tmp_path) == ["1-009", "1-048", "2-030"]
 
 
 def test_page_dirs_on_a_repo_with_no_review_tree(tmp_path):
-    """Empty, not an error: `review/` is authored working state, so nothing
-    waiting is a true answer rather than an unbuilt tree (unlike a farm)."""
+    """Empty, not an error: nothing waiting is a true answer."""
     from harness.paths import page_dirs
 
     assert page_dirs(tmp_path) == []
@@ -261,19 +219,8 @@ def _figured_page(tmp_path, ref: str = "1-048"):
 
 
 def test_a_masked_figure_carries_its_placard(tmp_path):
-    """A figure is painted out of `ocr numbered` — deliberately, since a plate
-    eats the token budget of an image delivered at ~0.6x and its artwork raises
-    baselines the reader would have to be told to ignore.
-
-    Painted out and left *blank*, though, it is a void the reader has to explain
-    to itself: `2-030`'s reader met a huge vertical jump between two consecutive
-    indices, reasoned its way to "masked figure" from `gt/fig/` existing and `ocr
-    gaps` coming back empty, and wrote a memory note about it — three steps to
-    recover something this image already knew and had thrown away. An erasure
-    that does not say what it erased is indistinguishable from blank paper, which
-    on a page whose whole question is *what is missing here* is the wrong thing
-    to be indistinguishable from.
-    """
+    """`ocr numbered` paints figures out, because the artwork eats the image's token budget
+    and raises false baselines. Left blank, the gap would read as empty paper."""
     from PIL import Image
 
     from harness.lines import FIG_FILL, FIG_INK, write_numbered_page
@@ -282,17 +229,12 @@ def test_a_masked_figure_carries_its_placard(tmp_path):
     res = write_numbered_page("1-048", root / "numbered.png", root, "gt/ocr")
     img = Image.open(res["path"]).convert("L")
     hist = img.histogram()
-    # The grey is the placard's, and the lettering is drawn over it — so the box
-    # is neither blank paper nor artwork, which are the two things it must not be
-    # mistaken for.
     assert hist[FIG_FILL] > 5000, "the figure box is not filled with the placard grey"
     assert hist[FIG_INK] > 200, "the placard carries no lettering"
 
 
 def test_a_figure_too_small_for_the_placard_keeps_the_grey(tmp_path):
-    """The floor matters more than the lettering. A box too small for even the
-    smallest type still reads as *something was removed here*, which is the whole
-    job; white did not."""
+    """A box too small for the smallest type still shows that something was removed."""
     from harness.lines import FIG_TITLE_MIN
 
     assert FIG_TITLE_MIN >= 10, "a floor this low would render as noise"

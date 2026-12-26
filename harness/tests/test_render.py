@@ -1,14 +1,6 @@
-"""The render layer: three modes over one payload, and what must not differ.
+"""The render layer: three modes over one payload, and rendering never changes a value.
 
-The load-bearing assertion in this file is that **rendering is a view and never a
-transformation**. A display layer that quietly reshapes, reorders, rounds or elides
-is the project's governing failure mode wearing a friendly face — output that reads
-as the payload and is not — and unlike a bad detector it produces no error signal at
-all, because the thing it disagrees with is never printed beside it.
-
-So most of what follows compares a mode against the payload rather than against a
-golden string. Golden strings would pin the layout, which is allowed to change; the
-values are not.
+A mode is compared with the payload, not with a golden string: the layout may change.
 """
 from __future__ import annotations
 
@@ -23,10 +15,8 @@ import pytest
 from harness import render as R
 from harness.emit import emit
 
-# A payload with one of everything the renderer distinguishes: a null, both
-# booleans, an int, a float, an empty string, a value containing the TOON
-# delimiter, and a Tier-1 form whose combining mark makes len() and display width
-# disagree.
+# One of everything the renderer distinguishes, including a value holding the TOON
+# delimiter and a form whose combining mark makes len() and display width disagree.
 ROWS = [
     {"ref": "1-048", "folio": None, "keyed": True, "zones": 6,
      "share": 93.9, "note": "", "form": "g̣"},
@@ -49,12 +39,7 @@ def plain(text: str) -> str:
 
 
 def test_a_pipe_gets_toon_and_a_terminal_gets_a_table(monkeypatch):
-    """The whole dispatch, and the reason the default needs no flag.
-
-    An agent's Bash tool pipes both streams — verified against this harness — so a
-    model keeps getting TOON byte-for-byte while a human gets columns, and neither
-    has to say which it wanted.
-    """
+    """An agent's Bash tool pipes both streams, so neither reader needs a flag."""
     monkeypatch.setattr(sys.stdout, "isatty", lambda: False)
     assert R.mode(args()) == "toon"
     monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
@@ -69,8 +54,6 @@ def test_the_flags_beat_the_terminal(monkeypatch, tty):
 
 
 def test_toon_mode_is_byte_identical_to_the_old_emitter():
-    """The compatibility claim the whole pass rests on: nothing that reads this
-    tool through a pipe sees any change at all."""
     for obj in (ROWS, ROWS[0], ["1-048", "1-101"], [], {"a": [1, 2]}):
         assert R.render(obj, "toon") == emit(obj)
         assert R.render(obj, "json") == emit(obj, as_json=True)
@@ -80,11 +63,7 @@ def test_toon_mode_is_byte_identical_to_the_old_emitter():
 
 
 def test_every_value_survives_into_the_table():
-    """No cell is dropped, reordered, rounded or abbreviated.
-
-    Checked against the payload rather than a golden string, so the layout stays
-    free to change and the values do not.
-    """
+    """No cell is dropped, reordered, rounded or abbreviated."""
     text = plain(R.render(ROWS, "table"))
     lines = [ln for ln in text.split("\n") if ln.strip()]
     assert lines[0].split() == list(ROWS[0]), "header is the record's own key order"
@@ -96,13 +75,8 @@ def test_every_value_survives_into_the_table():
 
 
 def test_nothing_is_ever_truncated(monkeypatch):
-    """A `…` in a page ref or a Tier-1 form is a value that reads as a value and
-    is not. rich ellipsizes by default; the console is built at the table's own
-    natural width so it is never asked to.
-
-    80 columns is the fallback terminal size and the width the prototype failed
-    at, which is why it is tested rather than assumed.
-    """
+    """rich ellipsizes by default, so the console is built at the table's natural
+    width. 80 columns is the fallback terminal size."""
     wide = [{"ref": r["ref"], "builder": "harness views build w-figs-blotted",
              "note": "pdftoppm -r 300 over pdfs/, then tools/greyscale_scans.py "
                      "--commit, and never a re-render"} for r in ROWS]
@@ -116,13 +90,7 @@ def test_nothing_is_ever_truncated(monkeypatch):
 
 
 def test_scalars_are_spelled_the_way_toon_spells_them():
-    """`null`/`true`/`false`, never Python's `None`/`True`.
-
-    Two renderings of one payload disagreeing about the word for a value would put
-    `None` in front of a human and `null` in front of the model for the same
-    ledger cell — two files holding one fact, in the one place nobody would think
-    to check.
-    """
+    """`null`/`true`/`false`, never Python's `None`/`True`."""
     assert (R._scalar(None), R._scalar(True), R._scalar(False)) == \
         ("null", "true", "false")
     table = plain(R.render(ROWS, "table"))
@@ -132,10 +100,7 @@ def test_scalars_are_spelled_the_way_toon_spells_them():
 
 
 def test_a_combining_mark_does_not_stagger_its_column():
-    """`len("g̣")` is 2 and its display width is 1, the store being NFD
-    corpus-wide. An aligner counting characters would misalign every column of
-    Tier-1 forms — which is `lexicon marks`, `lexicon native` and `proposal
-    codepoints`, the three tables most worth reading."""
+    """`len("g̣")` is 2 and its display width is 1, the store being NFD."""
     from rich.cells import cell_len
 
     rows = [{"form": f, "n": 1} for f in ("g", "g̣", "ä", "ɪ")]
@@ -147,12 +112,7 @@ def test_a_combining_mark_does_not_stagger_its_column():
 
 
 def test_a_ragged_or_nested_payload_falls_back_to_toon():
-    """Rather than inventing a layout for it.
-
-    Same reflex as `views check`'s `verified` column, which reports how deep it
-    looked instead of implying more. A table drawn over a ragged key set would
-    have to leave a hole and say nothing about it.
-    """
+    """A table over a ragged key set would leave a hole and say nothing about it."""
     for obj in (
         [{"a": 1}, {"b": 2}],                    # ragged key sets
         [{"a": 1}, {"a": 2, "b": 3}],            # a missing field
@@ -177,12 +137,6 @@ def test_a_list_of_scalars_wraps(monkeypatch):
 
 
 def test_an_empty_payload_says_so_rather_than_drawing_a_header():
-    """Blank is indistinguishable from clean.
-
-    The rule `exempt` exists for in `gt/zones/` and the one the ink cache's `?`
-    column keeps: a bare header over no rows reads as a table that happened to be
-    empty, where this says a verb was asked and answered nothing.
-    """
     assert R.render([], "table") == "(none)"
 
 
@@ -190,13 +144,7 @@ def test_an_empty_payload_says_so_rather_than_drawing_a_header():
 
 
 def test_colour_follows_the_environment_not_the_renderer(monkeypatch):
-    """`NO_COLOR` beats `FORCE_COLOR` because it is the one that says *don't*.
-
-    A tool that can be made to shout over an explicit refusal is worse than one
-    with no colour at all. Both beat the TTY test, which is how argparse 3.14
-    behaves in this same process — this repo's environment sets `FORCE_COLOR=3`,
-    and a usage error is already coloured down a pipe because of it.
-    """
+    """`NO_COLOR` beats `FORCE_COLOR`, and both beat the TTY test, as in argparse."""
     monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
     monkeypatch.setenv("NO_COLOR", "1")
     monkeypatch.setenv("FORCE_COLOR", "3")
@@ -216,19 +164,9 @@ def test_no_ansi_escapes_reach_toon_or_json(monkeypatch):
 
 
 def test_the_literals_are_painted_and_numbers_are_not(monkeypatch):
-    """**The palette is by type, never by verdict**, which is the whole of what
-    the renderer is entitled to say: it knows a cell is a boolean and cannot know
-    whether `false` there means an unread page or a failed gate.
-
-    Numbers stay plain, and that is the half worth pinning. The grid already
-    right-justifies an all-numeric column, so painting it says the same thing
-    twice — and since numbers are most of the cells in most of these tables,
-    doing it drowned the two marks that carry information. Colour earns its place
-    by being rare.
-
-    Which escape each literal gets is deliberately not asserted: that would pin
-    rich's default theme, which is allowed to move.
-    """
+    """The palette is by type, never by verdict: the renderer cannot know whether a
+    `false` is a failed gate. Numbers stay plain, being most of the cells. Which escape
+    a literal gets is not asserted, since rich's theme may change."""
     monkeypatch.setenv("FORCE_COLOR", "3")
     styled = {R._scalar(v): ANSI.findall(R.render([{"x": v}], "table").split("\n")[1])
               for v in (None, True, False, 6, "1-048")}
@@ -239,9 +177,6 @@ def test_the_literals_are_painted_and_numbers_are_not(monkeypatch):
 
 
 def test_colour_is_a_layer_over_the_payload_and_strips_back_to_it(monkeypatch):
-    """The load-bearing property: paint is not content. Stripped, a coloured
-    table is byte-identical to the same table rendered with colour refused — so
-    nothing downstream depends on whether the terminal wanted ANSI."""
     monkeypatch.setenv("FORCE_COLOR", "3")
     monkeypatch.delenv("NO_COLOR", raising=False)
     lit = R.render(ROWS, "table")
@@ -251,10 +186,8 @@ def test_colour_is_a_layer_over_the_payload_and_strips_back_to_it(monkeypatch):
 
 
 def test_a_gate_report_is_painted_only_at_a_terminal(monkeypatch):
-    """`tei validate` prints its report unconditionally, unlike every other
-    painted path, which is reachable only in table mode. Without the mode test
-    `FORCE_COLOR` would put ANSI into a piped gate report — the one output shape
-    a script is most likely to be reading."""
+    """`tei validate` prints its report in every mode, so without the mode test
+    `FORCE_COLOR` would put ANSI into a piped one."""
     monkeypatch.setenv("FORCE_COLOR", "3")
     text = "RESULT: FAIL\nERROR: no @resp on a Tier-1 span\nMETRICS: lines=59"
     assert R.report(text, "toon") == text
@@ -264,10 +197,7 @@ def test_a_gate_report_is_painted_only_at_a_terminal(monkeypatch):
 
 
 def test_a_gate_report_is_never_cropped(monkeypatch):
-    """The regression that painting introduced and this caught: the first cut
-    printed through a rich `Console`, and a console has a width, and a width
-    crops. `METRICS:` — the line whose whole content is a count of what the gate
-    found — came back cut off at the eightieth column."""
+    """Printing through a rich `Console` would crop at its width."""
     monkeypatch.setenv("FORCE_COLOR", "3")
     monkeypatch.setattr(R, "_term_width", lambda: 40)
     text = "METRICS: " + " ".join(f"k{i}={i}" for i in range(40))
@@ -278,14 +208,8 @@ def test_a_gate_report_is_never_cropped(monkeypatch):
 
 
 def test_the_pipe_path_never_imports_rich():
-    """rich costs 38 ms against `harness.cli`'s 55 ms, on a CLI whose whole
-    `--help` is 110 ms. A 69% startup tax on every non-interactive invocation —
-    which is every invocation a model makes — to load a library that path never
-    touches.
-
-    Run in a subprocess because this suite has certainly imported rich by now;
-    the claim is about a fresh process, which is what a caller gets.
-    """
+    """rich would add well over half to the startup of every piped invocation. In a
+    subprocess, because this suite has imported rich already."""
     import subprocess
 
     src = ("import sys;"
@@ -302,44 +226,31 @@ def test_the_pipe_path_never_imports_rich():
 
 @pytest.fixture(autouse=True)
 def _no_leftover_sections():
-    """The buffer is module state, so a test that collects and never flushes
-    would leak into the next one — and the failure would land somewhere else."""
+    """The buffer is module state, so an unflushed one would leak into the next test."""
     R._SECTIONS.clear()
     yield
     R._SECTIONS.clear()
 
 
 def test_a_single_section_is_the_bare_payload():
-    """43 of the 58 captured invocations print one section, and they must not
-    grow a wrapper for the sake of the 15 that print several."""
     R.collect(None, ROWS, "check")
     assert json.loads(R.flush()) == ROWS
 
 
 def test_several_sections_become_one_keyed_document():
-    """`--json` is the flag whose entire purpose is being parseable, and it was
-    emitting several documents on one stream — `tei validate` with two refs even
-    interleaved `# 1-100` comment lines between them."""
     R.collect(None, {"ok": True}, "check")
     R.collect("pages", ROWS, "check")
     assert json.loads(R.flush()) == {"check": {"ok": True}, "pages": ROWS}
 
 
 def test_the_primary_section_takes_the_action_name():
-    """So a verb names only its *extra* tables. Requiring the main one to be
-    named as soon as a second appeared would couple two call sites that know
-    nothing about each other, and would break the moment the second became
-    conditional — which it is, in every one of these verbs."""
+    """So a verb names only its extra tables, which may be conditional."""
     R.collect(None, [1], "paragraphs")
     R.collect("boundaries", [2], "paragraphs")
     assert list(json.loads(R.flush())) == ["paragraphs", "boundaries"]
 
 
 def test_a_name_collision_refuses_rather_than_dropping_a_table():
-    """Two sections resolving to one key would put a whole table in the other's
-    slot, silently, and the consumer would see a plausible document missing half
-    its content. This is the failure the refusal exists for; it is also exactly
-    what every one of the 15 broken verbs did before it was named."""
     R.collect(None, [1], "check")
     R.collect(None, [2], "check")
     with pytest.raises(ValueError, match="distinct name"):
@@ -384,9 +295,8 @@ class _FakeTTY(io.StringIO):
         return True
 
 
-# Broader than ANSI: a redrawing bar uses cursor-up and erase-line (`[1A`, `[2K`)
-# as well as colour, and `ANSI` deliberately matches only SGR — the payload tests
-# want to see anything else that leaks into a table.
+# A redrawing bar uses cursor-up and erase-line (`[1A`, `[2K`) as well as colour.
+# `ANSI` matches only colour, so a payload test sees anything else that leaks.
 CSI = re.compile(r"\033\[[0-9;?]*[a-zA-Z]")
 
 
@@ -395,9 +305,7 @@ def _frames(buf) -> list[str]:
 
 
 def test_no_bar_when_stderr_is_not_a_terminal(monkeypatch):
-    """`tick` is None and `pmap` skips the call entirely, so a redirected run does
-    exactly what it did before the bar existed. That is what keeps the four
-    benched sweeps diffable against `--jobs 1`."""
+    """`tick` is None and `pmap` skips the call."""
     buf = io.StringIO()
     monkeypatch.setattr(sys, "stderr", buf)
     with R.progress("x") as tick:
@@ -406,9 +314,8 @@ def test_no_bar_when_stderr_is_not_a_terminal(monkeypatch):
 
 
 def test_a_short_sweep_draws_nothing(monkeypatch):
-    """The threshold is elapsed time, not item count. A bar that flashes for
-    200 ms is noise, and a count cannot tell a 4-page raster sweep from a 40-page
-    `ocr lines` — one is seconds and the other is milliseconds."""
+    """The threshold is elapsed time: an item count cannot tell a 4-page raster sweep
+    from a 40-page `ocr lines`."""
     from harness.parallel import pmap
 
     buf = _FakeTTY()
@@ -427,19 +334,16 @@ def test_a_long_sweep_draws_a_bar_and_leaves_nothing_behind(monkeypatch):
     monkeypatch.setattr(R, "PROGRESS_AFTER", 0.0)
     with R.progress("checking zones") as tick:
         pmap(lambda x: x, range(30), 4, tick)
-    # Against the whole stream rather than the last frame: rich's Live refreshes
-    # on its own clock, so which frame is last depends on thread timing.
+    # The whole stream: rich's Live refreshes on its own clock, so which frame is
+    # last depends on thread timing.
     drawn = " ".join(_frames(buf))
     assert drawn, "no bar drawn"
     assert "checking zones" in drawn and "30/30" in drawn
-    # `transient`: the payload is what should stay on the screen, not the bar, so
-    # the last thing written is an erase rather than the final count.
+    # `transient`: the last thing written is an erase.
     assert buf.getvalue().rstrip().endswith("\033[2K")
 
 
 def test_the_bar_names_the_current_item(monkeypatch):
-    """"Which page is it on" is most of what a progress line is for on a sweep
-    that takes seventeen seconds a page."""
     from harness.parallel import pmap
 
     buf = _FakeTTY()
@@ -454,14 +358,8 @@ def test_the_bar_names_the_current_item(monkeypatch):
 
 
 def test_the_mode_is_resolved_before_the_pager_can_hide_the_terminal(monkeypatch):
-    """The trap the cache exists for.
-
-    `main` replaces `sys.stdout` with the pager's pipe before the action runs.
-    Asked again after that, `isatty()` is False and every table would come back
-    as TOON — the terminal's own output format decided by the fact that we are
-    showing it to the terminal. Silent, and it would look like the table feature
-    simply not working.
-    """
+    """`main` replaces `sys.stdout` with the pager's pipe before the action runs, so a
+    mode asked for again would come back as TOON; hence the cache."""
     monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
     a = args()
     assert R.mode(a) == "table"
@@ -470,9 +368,7 @@ def test_the_mode_is_resolved_before_the_pager_can_hide_the_terminal(monkeypatch
 
 
 def test_only_table_mode_pages(monkeypatch, tmp_path):
-    """A pipe must never page even when asked, or every consumer downstream gets
-    a pager's idea of the payload — and `--json`/`--toon` are what a machine
-    reads."""
+    """A pipe never pages, even when asked."""
     sink = tmp_path / "paged"
     monkeypatch.setenv("PAGER", f"tee {sink}")
     for m, paged in (("toon", False), ("json", False), ("table", True)):
@@ -483,12 +379,6 @@ def test_only_table_mode_pages(monkeypatch, tmp_path):
 
 
 def test_the_pager_is_opt_in(monkeypatch, tmp_path):
-    """The default is off, and this is the assertion that says so.
-
-    It was on in table mode, on git's reasoning that `less -F` prints and exits
-    when the content fits. What that costs is the *ordinary* case — a table that
-    fits going through a subprocess and a pipe to arrive looking the same.
-    """
     sink = tmp_path / "paged"
     monkeypatch.setenv("PAGER", f"tee {sink}")
     with R.pager(args(_mode="table")):
@@ -497,10 +387,8 @@ def test_the_pager_is_opt_in(monkeypatch, tmp_path):
 
 
 def test_an_opted_out_action_refuses_the_flag(monkeypatch, tmp_path):
-    """`zones edit` and `ocr review` declare `pageable=False` at registration:
-    they print a URL and block on a server, so a URL inside a pager sits unread on
-    a command that never returns to release it. `--pager` there is a request
-    nobody can mean, and is refused rather than honoured."""
+    """`zones edit` and `ocr review` print a URL and block on a server, so they declare
+    `pageable=False`: in a pager the URL would sit unread."""
     sink = tmp_path / "paged"
     monkeypatch.setenv("PAGER", f"tee {sink}")
     with R.pager(args(_mode="table", pager=True, _pageable=False)):
@@ -509,8 +397,6 @@ def test_an_opted_out_action_refuses_the_flag(monkeypatch, tmp_path):
 
 
 def test_an_absent_pager_falls_back_to_printing(monkeypatch, capsys):
-    """Rather than failing the command. The payload is the point; the pager is a
-    convenience, and a machine with no `less` still has to be able to run this."""
     monkeypatch.setenv("PAGER", "definitely-not-a-real-pager-9c3f")
     with R.pager(args(_mode="table", pager=True)):
         print("payload")
@@ -519,9 +405,7 @@ def test_an_absent_pager_falls_back_to_printing(monkeypatch, capsys):
 
 def test_the_payload_reaches_the_pager_intact_and_stdout_is_restored(
         monkeypatch, tmp_path):
-    """Restoring matters beyond tidiness: `main` prints the `--json` flush and
-    the `ERROR:` handler after the context closes, and a `sys.stdout` still
-    pointing at a dead pipe would lose both."""
+    """`main` prints the `--json` flush and any `ERROR:` after the context closes."""
     sink = tmp_path / "paged"
     monkeypatch.setenv("PAGER", f"tee {sink}")
     before = sys.stdout
@@ -534,17 +418,9 @@ def test_the_payload_reaches_the_pager_intact_and_stdout_is_restored(
 
 
 def test_a_real_multi_section_verb_emits_one_document(tmp_path, capsys):
-    """End to end through `main`, because the unit tests above cannot see the
-    wiring: the buffering only helps if `out` actually defers and `main`
-    actually flushes, and either could be right alone while the pair is not.
-
-    `corpus normalize` is the cheapest multi-section verb — over an empty root it
-    still runs both passes, which is the point of it having two (`scan`
-    classifies characters, `convert` reports the files it would rewrite; folding
-    them would leave the preview agreeing with itself), and closes with its
-    `verdict`. Order is asserted, not just membership: the verdict summarises the
-    findings and a summary printed before them is not one.
-    """
+    """Through `main`, for the wiring: `out` defers and `main` flushes. `corpus
+    normalize` is the cheapest multi-section verb, printing both passes and then its
+    `verdict` even over an empty root. The order is asserted too."""
     from harness.cli import main
 
     assert main(["--root", str(tmp_path), "corpus", "normalize", "--all",

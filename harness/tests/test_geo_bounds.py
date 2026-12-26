@@ -1,9 +1,4 @@
-"""`harness geo bounds` — the measurement a `frame:` is written from.
-
-It exists because writing the two frames in the store meant a `python -c`
-around `geo.extent_of` twice, which is the tell CLAUDE.md names: a one-off
-script means a tool is missing or under-used.
-"""
+"""`harness geo bounds` — the measurement a `frame:` is written from."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -22,19 +17,16 @@ built = pytest.mark.skipif(
 
 @built
 def test_an_entity_and_a_shape_are_told_apart_by_their_prefix():
-    """Decidable only because a shape kind may never be an entity class — the
-    rule `entities.parse` enforces so a member spelt `kind:slug` cannot read as
-    an entity reference. So this needs no flag and can make no wrong guess."""
+    """`entities.parse` enforces that a shape kind is never an entity class."""
     got = geo.boxes(["land:kamchatka", "region:kamchatka"], PROJECT)
     assert [r["kind"] for r in got["rows"]] == ["entity", "shape"]
 
 
 @built
 def test_an_entitys_box_is_wider_than_its_own_shape_when_children_lie_outside():
-    """An entity's extent is its shape, else its point, else what lies beneath —
-    and children are unioned in even where it has a shape of its own, or a
-    parent could not show them. `land:kamchatka` draws `region:kamchatka` and
-    holds `river:opuka`, which the peninsula polygon does not contain."""
+    """Children are unioned in even where an entity has a shape, or a parent could not show
+    them. `land:kamchatka` draws `region:kamchatka` and holds `river:opuka`, which that
+    polygon does not contain."""
     ent = geo.boxes(["land:kamchatka"], PROJECT)["rows"][0]
     shp = geo.boxes(["region:kamchatka"], PROJECT)["rows"][0]
     assert ent["east"] > shp["east"]
@@ -42,8 +34,7 @@ def test_an_entitys_box_is_wider_than_its_own_shape_when_children_lie_outside():
 
 @built
 def test_the_union_is_the_frame_string_entity_locate_takes():
-    """Paste-ready, in the store's shifted longitudes — the same window
-    `--frame` reads — so the answer is not retyped out of four columns."""
+    """In the store's shifted longitudes, as `--frame` reads them."""
     got = geo.boxes(["river:yana", "land:wrangel-island"], PROJECT)
     u = got["union"][0]
     assert u["frame"] == f"{u['west']:g} {u['south']:g} {u['east']:g} {u['north']:g}"
@@ -64,17 +55,8 @@ def test_margin_is_degrees_on_all_four_sides():
 
 @built
 def test_an_id_with_no_extent_is_a_row_and_not_a_silence():
-    """An entity the book names and nothing locates gets a row of nulls, because
-    a tool that dropped it would make every estimate resting on it look like a
-    measurement. `land:northeast-siberia`'s east edge was exactly that — hand-set
-    to Cape Prince of Wales, which had no coordinate.
-
-    **The subject is found rather than named.** This test was pinned to that
-    cape and broke the day `tools/gazetteer.py` located it, which is the test
-    rotting rather than the property failing: the store is being filled in, and a
-    fixture that names one gap asserts about how far that work has got. It is
-    skipped if the store ever runs out of gaps, which would be the good ending.
-    """
+    """Dropped, it would make an estimate resting on it look like a measurement. The
+    subject is found rather than named, because the store is still being filled in."""
     store = entities.load(PROJECT)
     gap = next((i for i, r in sorted(store.items())
                 if r["class"] in ("place", "land", "water", "river")
@@ -84,7 +66,7 @@ def test_an_id_with_no_extent_is_a_row_and_not_a_silence():
     got = geo.boxes([gap, "river:yana"], PROJECT)
     rows = {r["id"]: r for r in got["rows"]}
     assert rows[gap]["west"] is None
-    # And it does not drag the union anywhere.
+    # It does not move the union.
     assert got["union"][0]["west"] == rows["river:yana"]["west"]
 
 

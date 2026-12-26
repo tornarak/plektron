@@ -1,24 +1,12 @@
 """A page's lines are the store's plus `gt/lines/`'s, and `page_lines` decides it.
 
-A correction nobody downstream can point at is not a correction, it is a note. So
-the merge happens in the one function every consumer already goes through — the
-reader's sheets and crops, the review server, `proposal check`, `ocr gaps`, `tei
-context` — rather than in each of them, which is the failure this module's own §1
-records for reading order.
+`index` is identity and is never reassigned: a correction takes a number after the ALTO's
+last, so a `proposal.json` or `decision.json` already keyed against the page still names
+the same lines. `y_rank` gives the correction its place on the page.
 
-Two invariants make the overlay safe rather than merely convenient.
-
-**`index` is identity and is never reassigned.** A correction takes a number after
-the ALTO's last, so every `proposal.json` and `decision.json` already keyed
-against the page still names the line it always named. `reading_order` then puts
-the correction in its true place on the page without touching any identity — which
-is exactly the split between `index` and `y_rank` that already exists.
-
-**The ref must be passed where the path cannot supply it.** `restore` compares
-`page_lines(src)` with `page_lines(tmp)` to verify its own write, and `tmp` is
-`chukchi-PP-NNN.xml.tmp`, whose stem parses as no ref. Left to the derivation, one
-side folds and the other does not, and restore reports "the write lost or gained
-lines" on every corrected page.
+The ref must be passed where the path cannot supply it. `restore` verifies its write by
+comparing `page_lines(src)` with `page_lines(tmp)`, and `chukchi-PP-NNN.xml.tmp` parses
+as no ref.
 """
 from __future__ import annotations
 
@@ -79,8 +67,7 @@ def page(tmp_path: Path):
 @pytest.fixture
 def corrected(page):
     tmp_path, alto = page
-    # Above every ALTO line on the page, so reading order must place it first
-    # while its index lands last.
+    # Above every ALTO line: first in reading order, last in index.
     corr.save_lines("1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340}],
                     tmp_path)
     return tmp_path, alto
@@ -94,8 +81,6 @@ def test_without_a_fragment_nothing_changes(page):
 
 
 def test_src_is_on_every_record_even_with_no_corrections(page):
-    """A fixed key set. A caller must never have to tell "this came from the
-    ALTO" from "this build does not know about corrections"."""
     tmp_path, alto = page
     assert all("src" in r for r in page_lines(alto, tmp_path))
 
@@ -111,9 +96,8 @@ def test_a_correction_takes_an_index_after_the_altos_last(corrected):
 
 
 def test_several_corrections_take_consecutive_indices(page):
-    """`restore` joins on `range(len(recs))`, so an index space with holes is a
-    page it refuses. Three corrections were numbered 4, 6, 8 — the ALTO's count
-    added once per append on top of the loop counter (1-215, 2026-11-29)."""
+    """`restore` joins on `range(len(recs))`, so it refuses a page whose indices have
+    holes."""
     tmp_path, alto = page
     corr.save_lines("1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340},
                               {"x0": 100, "y0": 320, "x1": 500, "y1": 360},
@@ -125,8 +109,6 @@ def test_several_corrections_take_consecutive_indices(page):
 
 
 def test_no_existing_identity_moves(corrected):
-    """The whole reason the overlay is safe: every decision keyed against this
-    page before the correction existed still names the line it named."""
     tmp_path, alto = corrected
     before = {r["line_id"]: r["index"]
               for r in page_lines(alto, tmp_path) if r["src"] == "alto"}
@@ -134,8 +116,6 @@ def test_no_existing_identity_moves(corrected):
 
 
 def test_reading_order_places_it_while_the_index_does_not(corrected):
-    """`index` is identity, `y_rank` is position — and a correction is the
-    sharpest case, since it is appended last and usually belongs first."""
     tmp_path, alto = corrected
     recs = page_lines(alto, tmp_path)
     added = next(r for r in recs if r["src"] == "corr")
@@ -145,9 +125,8 @@ def test_reading_order_places_it_while_the_index_does_not(corrected):
 
 
 def test_the_zone_comes_from_containment(corrected):
-    """The fragment stores no label — stored, it would go stale the moment the
-    page was re-zoned. This is what hands a recovered folio the
-    `RunningTitleZone` that makes it a folio to `tei context`."""
+    """The fragment stores no label, which would go stale when the page was re-zoned. A
+    recovered folio needs its `RunningTitleZone` for `tei context` to know it."""
     tmp_path, alto = corrected
     _zones(tmp_path, "1-048", 280, 360)
     added = next(r for r in page_lines(alto, tmp_path) if r["src"] == "corr")
@@ -155,8 +134,7 @@ def test_the_zone_comes_from_containment(corrected):
 
 
 def test_a_correction_stranded_by_rezoning_resolves_to_no_zone(corrected):
-    """How a stranded correction announces itself: the zones moved out from under
-    it and it now belongs to no region, which `ocr gaps` reports."""
+    """`ocr gaps` reports a line in no zone."""
     tmp_path, alto = corrected
     _zones(tmp_path, "1-048", 1200, 1400)
     added = next(r for r in page_lines(alto, tmp_path) if r["src"] == "corr")
@@ -164,9 +142,7 @@ def test_a_correction_stranded_by_rezoning_resolves_to_no_zone(corrected):
 
 
 def test_geometry_is_scaled_into_the_altos_space(page):
-    """The fragment is raster-space and the ALTO need not be. Taken per axis and
-    derived, never assumed: a silently mis-scaled box reads as a segmentation
-    error rather than a units one."""
+    """The fragment is raster-space and the ALTO need not be."""
     tmp_path, _ = page
     half = _ocr_alto(tmp_path, "1-048", 4, 600, 800)   # raster is 1200x1600
     corr.save_lines("1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340}],
@@ -177,8 +153,6 @@ def test_geometry_is_scaled_into_the_altos_space(page):
 
 
 def test_an_underivable_path_folds_nothing_but_still_stamps_src(corrected):
-    """`restore` writes to `chukchi-PP-NNN.xml.tmp`, whose stem parses as no ref.
-    Degrade quietly — but keep the key set fixed."""
     tmp_path, alto = corrected
     tmp_copy = alto.with_suffix(".xml.tmp")
     tmp_copy.write_bytes(alto.read_bytes())
@@ -189,9 +163,8 @@ def test_an_underivable_path_folds_nothing_but_still_stamps_src(corrected):
 
 
 def test_an_explicit_ref_folds_where_the_path_cannot(corrected):
-    """**The failure the parameter exists to prevent.** Without it, restore's two
-    `page_lines` calls disagree by exactly the corrections, and its own length
-    guard reports the write as having lost lines."""
+    """Without `ref`, restore's two `page_lines` calls would differ by the corrections and
+    its length guard would report lost lines."""
     tmp_path, alto = corrected
     tmp_copy = alto.with_suffix(".xml.tmp")
     tmp_copy.write_bytes(alto.read_bytes())

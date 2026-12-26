@@ -1,10 +1,9 @@
 """A Materials native form's counterpart in *The Chukchee*, by the text's table.
 
-Against the real `config/counterpart.json` and hand-made *Chukchee* forms, so the
-cases are the pilot batch's own (`docs/multitext.md`, "Counterparts in *The
-Chukchee*"). The match is a witness against a misreading: exact where a derived
-spelling is ratified there, near where only a mark, an obscure vowel, an ending
-or a compound's part separates them.
+Against the real `config/counterpart.json` and hand-made *Chukchee* forms. The rule is
+`docs/multitext.md`'s, "Counterparts in *The Chukchee*": exact where a derived spelling
+is ratified there, near where only a mark, an obscure vowel, an ending or a compound's
+part separates them.
 """
 from __future__ import annotations
 
@@ -60,8 +59,8 @@ def test_match(t, oidx, form, status, other):
 
 
 def test_the_obscure_vowel_is_never_exact(t, oidx):
-    """`е` against *ɪ* may be a vowel each book wrote its own way or an ending that
-    differs, so it is a near miss for the editor to judge, never agreement."""
+    """`е` against *ɪ* may be one vowel written two ways or a different ending, which is
+    the editor's to judge."""
     assert cp.match(nfd("та́н̀ӈен"), MATERIALS, t, oidx)["status"] == "near"
 
 
@@ -78,8 +77,7 @@ def test_a_text_without_a_table_has_no_counterparts():
 
 
 def test_what_a_reader_was_shown_is_the_verbs_record(tmp_path):
-    """The review page marks a form whose counterpart the reader saw; the record
-    is the verb's, appended, never the reader's own statement."""
+    """The verb appends the record; it is never the reader's own statement."""
     from conftest import write_project
     root = write_project(tmp_path / "t")
     cp.record_shown("1-031", root, [{"form": "кама́к", "matches": [{"form": "Kaˊmak"}]}])
@@ -89,8 +87,7 @@ def test_what_a_reader_was_shown_is_the_verbs_record(tmp_path):
 
 
 def test_an_editors_short_element_is_matched_and_glossed(t):
-    """`ӄор` and `lые` are three letters, under MIN_LETTERS, so their compounds'
-    parts were never tried; the editor glossed them (2026-11-17), and a listed
+    """`ӄор` and `lые` are under MIN_LETTERS, but the editor lists them: a listed
     element is matched marks aside, near only, and carries its gloss."""
     oidx = cp.index_forms({nfd(f): {"form": nfd(f), "refs": {"1-001"}, "lines": []}
                            for f in ["Lɪˊê-taˊn˙ñɪt", "waˊwa-qor", "pɪˊñɪl"]}, t)
@@ -100,7 +97,7 @@ def test_an_editors_short_element_is_matched_and_glossed(t):
     assert m["glosses"] == [{"element": nfd("lые"), "gloss": "true, genuine"}]
     assert nfd("waˊwa-qor") in [r["form"] for r in
                                 cp.match(nfd("ӄор-емте́"), MATERIALS, t, oidx)["matches"]]
-    # An unlisted three-letter part is still skipped: `пыӈ` reaches nothing.
+    # An unlisted three-letter part is skipped.
     assert cp.match(nfd("пыӈ-кука́"), MATERIALS, t, oidx)["status"] == "none"
 
 
@@ -138,9 +135,8 @@ def test_with_no_counterpart_the_spelling_is_imputed_and_says_where_it_chose(t, 
 
 
 def test_the_editors_link_wins_over_the_rule(t, oidx):
-    """`та́ньга` is *Taˊn˙ñɪt* (the editor, 2026-12-23), which no pair derives:
-    the rule imputes *taˊnga*. A link is set confirmed, whatever the rule says,
-    and keyed by the stem the English carries."""
+    """`та́ньга` is *Taˊn˙ñɪt*, which no pair derives: the rule imputes *taˊnga*. A link
+    is confirmed whatever the rule says, and keyed by the stem."""
     assert cp.reading(nfd("та́ньга"), MATERIALS, t, oidx)["status"] == "imputed"
     links = {nfd("та́ньга"): nfd("Taˊn˙ñɪt")}
     idx = cp.index_forms({nfd("Taˊn˙ñɪt"): {"form": nfd("Taˊn˙ñɪt"),
@@ -151,7 +147,6 @@ def test_the_editors_link_wins_over_the_rule(t, oidx):
 
 
 def test_an_imputed_spelling_that_leaves_a_glyph_unmapped_is_not_shown(t, oidx):
-    """`є̆`'s breve and `с̧` are in no pair: a spelling still holding them would
-    look like one that handled them."""
+    """`с̧` is in no pair."""
     assert cp.impute(nfd("ӈаўс̧ӄађо́мкын"), t)["complete"] is False
     assert cp.reading(nfd("ӈаўс̧ӄађо́мкын"), MATERIALS, t, oidx) is None

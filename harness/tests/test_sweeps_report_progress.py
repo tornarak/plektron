@@ -1,22 +1,10 @@
 """Every long sweep reports the page it is on, and the report survives forwarding.
 
-**Why these assertions and not an output check.** `render.progress` yields `None`
-whenever stderr is not a terminal, and under pytest it never is — so nothing
-observable reaches a captured stream and a test that read stdout or stderr would
-pass with the instrumentation ripped out. The recorder is injected as `tick`
-instead, which is what `test_parallel.py` does for the same reason.
+`render.progress` yields `None` unless stderr is a terminal, which under pytest it never
+is, so a test of the output could not fail. A recorder is injected as `tick` instead.
+The forwarding tests assert that the caller's own `tick` arrives, by identity.
 
-The defect these cover is not "a bar exists" but **a `tick` that stops partway
-down**: `train score zones` accepted no callback at all and ran `blla.segment` over 717
-pages in silence — minutes indistinguishable from a hung process — because the
-chain `install_model -> score -> predicted_zones` had nowhere to put one. So the
-forwarding tests assert **object identity**, which is the cheapest true statement
-about a value passed through three frames untouched.
-
-The other half is the denominator. A sweep that ticks only the pages it did real
-work on reports a total that shrinks as it goes, and the caller asked about all of
-them: a skipped page is a page whose answer is "nothing to do", not a page that was
-never named.
+A skipped page is ticked too: the total is the pages the caller named.
 """
 from __future__ import annotations
 
@@ -69,9 +57,7 @@ def fig_root(tmp_path: Path, monkeypatch) -> Path:
 
 
 def test_fig_predict_ticks_every_page_including_the_ones_it_skips(fig_root):
-    """`2-999` has no raster and is a row saying so — and still a page that was
-    asked about. Counting only the pages that segmented would make `--all`'s total
-    drop below the 832 the caller named, halfway through a long run."""
+    """`2-999` has no raster."""
     tick = Recorder()
     refs = ["1-021", "1-022", "2-999"]
     rows = F.predict(refs, fig_root, device="cpu", tick=tick)
@@ -82,9 +68,6 @@ def test_fig_predict_ticks_every_page_including_the_ones_it_skips(fig_root):
 
 
 def test_fig_predict_without_a_tick_is_the_old_behaviour(fig_root):
-    """`tick=None` is the default and must stay a no-op: every sweep in this repo
-    has to run identically with the reporting off, or the benches stop being
-    diffable against it."""
     assert len(F.predict(["1-021", "1-022"], fig_root, device="cpu")) == 2
 
 
@@ -92,9 +75,7 @@ def test_fig_predict_without_a_tick_is_the_old_behaviour(fig_root):
 
 def test_predicted_zones_ticks_every_ref_including_the_blotless(tmp_path,
                                                                 monkeypatch):
-    """The zone twin of the above, and the one that matters most: this is the loop
-    that was silent throughout. A page with no blot returns `[]` and is still
-    counted."""
+    """A page with no blot returns `[]` and is still counted."""
     blots = tmp_path / "scans" / "w-figs-blotted"
     blots.mkdir(parents=True)
     write_scan(tmp_path, "1-021", size=(64, 64))
@@ -104,9 +85,8 @@ def test_predicted_zones_ticks_every_ref_including_the_blotless(tmp_path,
     (tmp_path / "m.safetensors").write_bytes(b"pretend weights")
     monkeypatch.setattr(zn, "load_segmenter", lambda *a, **k: (object(), "0" * 64))
 
-    # kraken is stubbed in `sys.modules` rather than imported: `predicted_zones`
-    # does `from kraken import blla` inside the function, and this module has no
-    # business paying for torch to prove a loop counts.
+    # `predicted_zones` does `from kraken import blla` inside the function, so a stub in
+    # `sys.modules` avoids importing torch.
     class _Seg:
         regions: dict = {}
 
@@ -119,19 +99,14 @@ def test_predicted_zones_ticks_every_ref_including_the_blotless(tmp_path,
 
     tick = Recorder()
     refs = ["1-021", "1-099"]          # the second has no blot
-    # `raw` named, because this stubs `blla.segment` and nothing else: the test is
-    # about the loop's counting, so it should say which decoder it walks rather
-    # than inherit whichever one is currently the default.
+    # `raw`, because only `blla.segment` is stubbed.
     out = zn.predicted_zones(refs, tmp_path, cfg={"min_zone_h_px": 30},
                              model_path="m.safetensors", device="cpu",
                              decode="raw", tick=tick)
 
     assert out["1-099"] == []
-    # **Every ref reported, in no promised order.** A page needing no work — no
-    # blot, or a cache hit — is reported the moment it is found, and a segmented
-    # one when it finishes; under `--jobs` the second group finishes out of order
-    # by construction. What must hold is the count and the total, since those are
-    # what a reader is actually reading off the bar.
+    # Sorted, because a page needing no work is reported when found and a segmented one
+    # when it finishes.
     assert sorted(tick.items) == sorted(refs)
     tick.assert_counts_up_to(2)
 
@@ -149,10 +124,8 @@ def _one_blotted_page(tmp_path: Path, ref: str = "1-021") -> Path:
 def fake_segmenter(tmp_path, monkeypatch):
     """A counting stand-in for the segmentation call, so a cache hit is observable.
 
-    Writes a real `m.safetensors` too, because the cache key is the **file's**
-    sha256 rather than a loaded model's: the parent hashes the bytes and never
-    opens a CUDA context, which is what keeps a pool of `n` workers to `n`
-    contexts on the card instead of `n + 1`.
+    Writes a real `m.safetensors` too, because the cache key is the file's sha256: the
+    parent hashes the bytes and never opens a CUDA context of its own.
     """
     (tmp_path / "m.safetensors").write_bytes(b"pretend weights")
     calls = {"n": 0}
@@ -171,11 +144,7 @@ def fake_segmenter(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, "kraken", fake_kraken)
     monkeypatch.setitem(sys.modules, "kraken.blla", fake_blla)
     monkeypatch.setattr(zn, "load_segmenter", lambda *a, **k: (object(), "ab" * 32))
-    # **Both decoders, counted together.** These tests are about the cache and not
-    # about decoding, and stubbing only `blla.segment` quietly tied them to `raw` —
-    # which stopped being the default the moment `score`'s function default was
-    # brought into line with the CLI's `dp`. A fixture that covers one path is a
-    # test that silently changes subject when a default moves.
+    # Both decoders are counted, so the cache tests do not depend on the default one.
     def dp(*a, **k):
         calls["n"] += 1
         return []
@@ -189,11 +158,8 @@ CFG = {"min_zone_h_px": 30}
 
 def test_the_second_run_reads_the_cache_instead_of_segmenting(tmp_path,
                                                               fake_segmenter):
-    """`install_model` calls `score`, so installing a model *is* this sweep, and the
-    documented workflow runs it twice over one checkpoint in two separate processes
-    — ~11 min each, every page re-derived from identical weights over identical
-    rasters. Measured warm against the installed model: 0.96 s a page under `raw`,
-    0.58 under `dp`, and about five seconds for the whole 717 on a cache hit."""
+    """`install_model` calls `score`, so scoring a model and then installing it runs this
+    sweep twice over one checkpoint."""
     _one_blotted_page(tmp_path)
     first: dict = {}
     zn.predicted_zones(["1-021"], tmp_path, CFG, model_path="m.safetensors",
@@ -208,10 +174,8 @@ def test_the_second_run_reads_the_cache_instead_of_segmenting(tmp_path,
 
 
 def test_a_repainted_blot_is_a_miss_not_a_stale_hit(tmp_path, fake_segmenter):
-    """`_ink_cache`'s rule: an entry whose stamp no longer matches is **unknown**,
-    never stale-but-usable. The blot is what this reads, so the blot is what
-    stamps it — `corpus_digest` digests `gt/zones/` geometry and a repainted
-    raster does not move it."""
+    """The blot stamps the entry: `corpus_digest` covers `gt/zones/` geometry, which a
+    repainted raster does not move."""
     blot = _one_blotted_page(tmp_path)
     zn.predicted_zones(["1-021"], tmp_path, CFG, model_path="m.safetensors",
                        device="cpu")
@@ -226,14 +190,8 @@ def test_a_repainted_blot_is_a_miss_not_a_stale_hit(tmp_path, fake_segmenter):
 
 def test_a_different_checkpoint_cannot_read_another_ones_cache(tmp_path,
                                                                monkeypatch):
-    """The key is the weights' own sha256, which is why no flag is needed to make
-    this safe: two checkpoints cannot collide, and a stale hit is unreachable by
-    any sequence a human can type.
-
-    Two real files with different bytes, since the key is now taken off the file
-    rather than out of a loaded model — which is the point, and is also what keeps
-    the parent from holding a CUDA context it does not need.
-    """
+    """The key is the weights file's sha256, so these are two real files with different
+    bytes."""
     _one_blotted_page(tmp_path)
     (tmp_path / "a.safetensors").write_bytes(b"weights A")
     (tmp_path / "b.safetensors").write_bytes(b"weights B")
@@ -263,9 +221,8 @@ def test_a_different_checkpoint_cannot_read_another_ones_cache(tmp_path,
 
 
 def test_the_cache_hides_from_every_store_reader(tmp_path, fake_segmenter):
-    """It lives under `mz/zones/`, which is the store for what a model emitted —
-    but these are a *candidate* model's and must never be counted as the installed
-    one's. `zone_refs` globs `chukchi-*.xml`, so the directory is invisible to it."""
+    """It lives under `mz/zones/`, but its entries are a candidate model's and must never
+    count as the installed one's."""
     _one_blotted_page(tmp_path)
     zn.predicted_zones(["1-021"], tmp_path, CFG, model_path="m.safetensors",
                        device="cpu")
@@ -274,7 +231,6 @@ def test_the_cache_hides_from_every_store_reader(tmp_path, fake_segmenter):
 
 
 def test_cache_false_is_the_control_arm(tmp_path, fake_segmenter):
-    """Every cache in this repo has to be diffable against itself switched off."""
     _one_blotted_page(tmp_path)
     for _ in range(2):
         zn.predicted_zones(["1-021"], tmp_path, CFG, model_path="m.safetensors",
@@ -285,15 +241,7 @@ def test_cache_false_is_the_control_arm(tmp_path, fake_segmenter):
 
 def test_the_dp_decode_is_cached_under_its_config(tmp_path, fake_segmenter,
                                                   monkeypatch):
-    """**`dp` has to be cached too, and this is the case that nearly went missing.**
-    `train score zones`'s CLI default is `dp` while `install_model` takes `score`'s own
-    default and gets `raw` — so a raw-only cache would have left the verb a human
-    actually runs paying full price, which is how the omission was caught.
-
-    `_dp_zones` reads the config, so the config is part of the input and part of
-    the key: an edit to `config/zones.json` must miss, not hand back zones
-    decoded against numbers nobody is using any more.
-    """
+    """`_dp_zones` reads the config, so the config is part of the key."""
     calls = {"n": 0}
 
     def fake_dp(*a, **k):
@@ -315,9 +263,7 @@ def test_the_dp_decode_is_cached_under_its_config(tmp_path, fake_segmenter,
 
 def test_the_two_decoders_never_share_an_entry(tmp_path, fake_segmenter,
                                                monkeypatch):
-    """The same weights over the same page give different zones under `raw` and
-    `dp` — 61.3% precision against 90.8%, which is the reason `dp` is the default.
-    One cache entry for both would hand each verb the other's answer."""
+    """The same weights over the same page give different zones under `raw` and `dp`."""
     monkeypatch.setattr(zn, "_dp_zones", lambda *a, **k: [{"label": "dp-shaped"}])
     _one_blotted_page(tmp_path)
 
@@ -335,10 +281,8 @@ def test_the_two_decoders_never_share_an_entry(tmp_path, fake_segmenter,
 
 def test_jobs_1_is_the_serial_path_and_spawns_nothing(tmp_path, fake_segmenter,
                                                       monkeypatch):
-    """`--jobs 1` has to stay the in-process loop, verbatim. It is the control arm
-    every pooled sweep in this repo is diffed against, so a pool that quietly ran
-    with one worker would make the comparison meaningless — both sides would be
-    the pool."""
+    """`--jobs 1` is the control a pooled sweep is diffed against, so it may not be a pool
+    of one."""
     _one_blotted_page(tmp_path)
     _one_blotted_page(tmp_path, "1-022")
 
@@ -356,17 +300,13 @@ def test_jobs_1_is_the_serial_path_and_spawns_nothing(tmp_path, fake_segmenter,
 def test_a_pool_returns_pages_in_the_order_they_were_asked_for(tmp_path,
                                                                fake_segmenter,
                                                                monkeypatch):
-    """`as_completed` into a pre-sized list, `recognize._predict_pool`'s rule: the
-    report must not reshuffle by which page happened to finish first. Asserted
-    against a stand-in pool that deliberately completes backwards."""
+    """Against a stand-in pool that completes backwards."""
     for r in ("1-021", "1-022", "1-031"):
         _one_blotted_page(tmp_path, r)
     refs = ["1-021", "1-022", "1-031"]
 
     def fake_pool(todo, n, root, model_path, device, decode, cfg, tick=None,
                   done_before=0, total=0, on_done=None):
-        # Landing backwards, to prove the caller's dict is keyed by ref and does
-        # not depend on completion order.
         for k, (ref, blot) in enumerate(reversed(todo), 1):
             if on_done:
                 on_done(ref, blot, [{"label": ref}])
@@ -386,8 +326,7 @@ def test_a_pool_returns_pages_in_the_order_they_were_asked_for(tmp_path,
 
 def test_a_pooled_run_still_writes_the_cache(tmp_path, fake_segmenter,
                                              monkeypatch):
-    """The cache is the parent's, never a worker's — so it must be filled on the
-    pooled path too, or the pool would quietly disable Stage 1."""
+    """The parent writes the cache, never a worker."""
     _one_blotted_page(tmp_path)
 
     def fake_pool(todo, n, root, model_path, device, decode, cfg, tick=None,
@@ -396,8 +335,7 @@ def test_a_pooled_run_still_writes_the_cache(tmp_path, fake_segmenter,
         for ref, blot in todo:
             zones = [{"label": "MainZone-P"}]
             rows.append(zones)
-            # Per completion, which is the contract: a killed pooled run has to
-            # keep the pages it finished, as the serial path does.
+            # Per completion, which is the pool's contract.
             if on_done:
                 on_done(ref, blot, zones)
         return rows, {"stderr_lines": 0}
@@ -417,11 +355,8 @@ def test_a_pooled_run_still_writes_the_cache(tmp_path, fake_segmenter,
 def test_a_killed_pooled_run_keeps_the_pages_it_finished(tmp_path,
                                                          fake_segmenter,
                                                          monkeypatch):
-    """**Caching per completion, not per sweep.** The serial path always stored
-    each page as it finished; routing the misses through a pool and storing the
-    returned list afterwards silently took that away, so a killed run left nothing
-    — on exactly the runs long enough to be killed, which is what the cache is
-    for. Modelled by a pool that lands two pages and then dies."""
+    """Each page is stored as it finishes, not at the end of the sweep. This pool lands two
+    pages and then dies."""
     for r in ("1-021", "1-022", "1-031"):
         _one_blotted_page(tmp_path, r)
 
@@ -444,8 +379,7 @@ def test_a_killed_pooled_run_keeps_the_pages_it_finished(tmp_path,
 
 
 def test_cached_pages_never_reach_the_pool(tmp_path, fake_segmenter, monkeypatch):
-    """A hit costs a stat and a small JSON read, so shipping one to another process
-    would cost more than it saves. The pool gets the misses and nothing else."""
+    """Sending a hit to another process would cost more than reading it."""
     for r in ("1-021", "1-022"):
         _one_blotted_page(tmp_path, r)
     zn.predicted_zones(["1-021"], tmp_path, CFG, model_path="m.safetensors",
@@ -471,28 +405,12 @@ def test_cached_pages_never_reach_the_pool(tmp_path, fake_segmenter, monkeypatch
 
 
 def test_every_default_decoder_is_the_same_decoder():
-    """**The CLI's default and the function defaults must agree, and they did not.**
+    """`install_model` calls `score` without naming a decoder and writes the figure into
+    the manifest, so a default differing from `train score zones`'s would give one
+    checkpoint two figures (61.3% precision under `raw`, 90.8% under `dp`).
 
-    `train score zones --model X` decoded `dp`; `install_model`, which calls `score`
-    without naming one, got the *function* default `raw` — so installing a model
-    measured it undecoded (61.3% precision against 90.8% on identical weights) and
-    wrote that figure into the manifest, where it disagreed with what `train score zones`
-    printed for the same checkpoint with nothing to say why.
-
-    This is the hazard `DECODE_HELP` names in its own last sentence — the 30-point
-    decode being what you get by leaving an argument off — surviving one level
-    below the flag that was written to prevent it.
-
-    **The declared default moved when the three tracks folded into `train`**, and
-    it had to. One `--decode` now serves a pool, so the option must parse with
-    `default=None` — a value on the option would be one track's answer given to
-    all of them — and `_train._fill` applies `train.DECODE` afterwards. So the
-    assertion reads that constant rather than the flag: the guarantee is
-    unchanged, but the thing it must be read off is no longer the parser.
-
-    The flag is still checked for `None`, because a literal creeping back onto it
-    would take precedence over the constant and quietly restore the split this
-    test exists to prevent.
+    One `--decode` serves several tracks, so the flag parses to `None` and
+    `_train._fill` applies `train.DECODE`; a value on the flag would override it.
     """
     import inspect
 
@@ -516,8 +434,6 @@ def test_every_default_decoder_is_the_same_decoder():
 
 def test_the_manifest_records_which_decoder_scored_the_model(tmp_path,
                                                              monkeypatch):
-    """A precision figure whose method is unstated cannot be compared with
-    anything, and this one has a 30-point twin."""
     import json
 
     monkeypatch.setattr(zn, "score", lambda *a, **k: {
@@ -540,9 +456,7 @@ def test_the_manifest_records_which_decoder_scored_the_model(tmp_path,
 
 
 def test_the_store_branch_takes_no_tick_and_wants_none(tmp_path):
-    """Reading `mz/zones/` is ~0.1 s over the whole corpus. A bar there is the
-    flash `PROGRESS_AFTER` exists to suppress, so the branch is deliberately
-    uninstrumented — asserted so a later 'consistency' edit has to argue with it."""
+    """Deliberate: reading `mz/zones/` takes ~0.1 s over the whole corpus."""
     tick = Recorder()
     zn.predicted_zones(["1-021"], tmp_path, model_path=None, tick=tick)
     assert tick.calls == []
@@ -569,7 +483,6 @@ def test_score_hands_its_tick_to_the_sweep(tmp_path, monkeypatch):
 
 
 def test_install_hands_its_tick_through_score(tmp_path, monkeypatch):
-    """`install` is the verb that hurt, and it is two frames from the loop."""
     seen = {}
 
     def fake_score(root, cfg=None, model_path=None, decode="raw",
@@ -589,8 +502,7 @@ def test_install_hands_its_tick_through_score(tmp_path, monkeypatch):
 
 def test_crop_all_hands_its_tick_to_pmap(tmp_path, monkeypatch):
     seen = {}
-    # `crop_all` imports `pmap` from `.parallel` inside the function, so the module
-    # it is patched on is that one, not `figures`.
+    # Patched on `parallel`: `crop_all` imports `pmap` from there inside the function.
     from harness import parallel
 
     def fake_pmap(fn, items, jobs=None, tick=None):
@@ -606,9 +518,6 @@ def test_crop_all_hands_its_tick_to_pmap(tmp_path, monkeypatch):
 
 def test_views_build_hands_jobs_and_tick_to_the_raster_builders(tmp_path,
                                                                 monkeypatch):
-    """The gap this closes: `blot_all` accepts both and draws a bar through
-    `zones blot`, and `farms.build` dropped them — so the same work was silent
-    down the more expensive route."""
     seen = {}
     (tmp_path / "scans").mkdir()
 

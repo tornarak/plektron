@@ -1,17 +1,9 @@
 """The training corpus: figure-blotted rasters, and the segtrain symlink farm.
 
-Two properties here are the reason the code is shaped the way it is.
-
-**The blot is white and the source mode is kept.** `lines.write_blot` paints pink
-and blue because a human reads it; this one is training input, so a filled coloured
-box would be a feature that exists nowhere at inference time. And since the 580
-figure-less pages reach the trainer as symlinks to the untouched scan, converting
-the painted ones to greyscale would make colour depth correlate with "has a figure"
-— the exact confound the blot exists to remove.
-
-**Assembly refuses a page whose blot is missing.** Falling back to the plain scan
-would train part of the set on unblotted pages and produce a model that looks fine
-everywhere except the 252 pages that matter.
+The blot is white because it is training input: a coloured box, as `lines.write_blot`
+paints for a human, exists nowhere at inference time. The source mode is kept because
+figure-less pages are links to the untouched scan, and colour depth must not come to
+mean "has a figure".
 """
 from __future__ import annotations
 
@@ -57,7 +49,6 @@ def test_a_figure_page_is_painted_white(tmp_path):
 
 
 def test_the_blot_keeps_the_source_mode(tmp_path):
-    """Colour depth must not end up correlated with 'has a figure'."""
     make_scan(tmp_path, "3-006")
     make_fig_alto(tmp_path, "3-006")
     make_scan(tmp_path, "1-048")
@@ -73,7 +64,6 @@ def test_the_blot_keeps_the_page_dimensions(tmp_path):
 
 
 def test_text_outside_the_figure_survives(tmp_path):
-    """Only the declared zones go. Blotting the page would be a blank page."""
     make_scan(tmp_path, "3-006")
     make_fig_alto(tmp_path, "3-006", box=(100, 300, 50, 50))
     im = Image.open(zn.blot_one("3-006", tmp_path)["path"])
@@ -82,7 +72,6 @@ def test_text_outside_the_figure_survives(tmp_path):
 
 
 def test_a_figureless_page_is_linked_not_copied(tmp_path):
-    """580 of 832 pages; copying them duplicates ~1.5 GB for nothing."""
     make_scan(tmp_path, "1-048")
     rep = zn.blot_one("1-048", tmp_path)
     assert rep["action"] == "linked"
@@ -90,15 +79,14 @@ def test_a_figureless_page_is_linked_not_copied(tmp_path):
 
 
 def test_the_link_is_relative(tmp_path):
-    """So the tree survives the repo being moved, as review/*/page.png does."""
+    """So the tree survives the repo being moved."""
     make_scan(tmp_path, "1-048")
     link = Path(zn.blot_one("1-048", tmp_path)["path"])
     assert not Path(link.readlink()).is_absolute()
 
 
 def test_blotting_is_idempotent_and_unconditional(tmp_path):
-    """A figure ALTO corrected after the blot must not leave a stale raster, so
-    there is no mtime test to get wrong — it simply repaints."""
+    """A figure ALTO corrected after the blot must not leave a stale raster."""
     make_scan(tmp_path, "3-006")
     make_fig_alto(tmp_path, "3-006", box=(100, 300, 50, 50))
     zn.blot_one("3-006", tmp_path)
@@ -135,8 +123,7 @@ def keyed(tmp_path: Path, ref: str, split: str = "train"):
 
 
 def test_assembly_pairs_each_alto_with_its_blotted_raster(tmp_path):
-    """ketos resolves the image through the ALTO's own fileName, relative to the
-    XML — so the two have to sit in one directory under that exact name."""
+    """ketos resolves the image through the ALTO's own fileName, relative to the XML."""
     keyed(tmp_path, "1-048")
     zn.blot_all(tmp_path)
     rep = zn.assemble(tmp_path)
@@ -159,16 +146,8 @@ def test_assembly_splits_by_the_marks(tmp_path):
 
 
 def test_the_lists_name_the_work_dir_copy_not_the_store(tmp_path):
-    """kraken reads the raster from `filename.parent / fileName`, so the path in
-    the list decides which image is trained on.
-
-    Resolving it followed the symlink back to `gt/zones/` — the lists named the
-    real ALTO, kraken looked for the raster beside *that*, and the blot links this
-    whole function exists to make were never read. It failed loudly only because
-    `gt/zones/` holds no PNGs; one scan copied in there and the entire set would
-    have trained unblotted, teaching exactly the figure-shaped body zone the blot
-    prevents.
-    """
+    """kraken reads the raster from `filename.parent / fileName`, so a path resolved
+    through the symlink to `gt/zones/` would never reach the blotted one."""
     keyed(tmp_path, "1-048")
     zn.blot_all(tmp_path)
     rep = zn.assemble(tmp_path)
@@ -178,9 +157,6 @@ def test_the_lists_name_the_work_dir_copy_not_the_store(tmp_path):
 
 
 def test_the_lists_hold_no_absolute_path(tmp_path):
-    """An absolute path records the machine it was assembled on. The directory is
-    gitignored, so nothing leaks, but a `.gitignore` line is not a reason to write
-    one down."""
     keyed(tmp_path, "1-048")
     zn.blot_all(tmp_path)
     rep = zn.assemble(tmp_path)
@@ -190,9 +166,7 @@ def test_the_lists_hold_no_absolute_path(tmp_path):
 
 
 def test_assembly_leaves_exempt_pages_out_of_both_lists(tmp_path):
-    """A plate is neither an example of the layout nor a fair test of it —
-    letting one into eval would report a model wrong about a page with no right
-    answer. Counted rather than silently dropped."""
+    """A plate is neither an example of the layout nor a fair test of it."""
     keyed(tmp_path, "1-048", "train")
     keyed(tmp_path, "1-049", "plate")
     zn.blot_all(tmp_path)
@@ -221,8 +195,7 @@ def test_assembly_is_rerunnable(tmp_path):
 
 
 def test_assembly_reports_a_command_it_does_not_run(tmp_path):
-    """The ketos CLI moved across majors 3-7; the flags are verified at the
-    moment of use, never trusted from a docstring."""
+    """The ketos CLI moves between majors, so the note says to check the flags."""
     keyed(tmp_path, "1-048")
     zn.blot_all(tmp_path)
     rep = zn.assemble(tmp_path)
@@ -232,9 +205,8 @@ def test_assembly_reports_a_command_it_does_not_run(tmp_path):
 
 
 def test_the_seed_precedes_the_subcommand(tmp_path):
-    """kraken 7's `-s` is on the `ketos` group and means the seed; on `segtrain`
-    the same letter is the VGSL spec, so putting it after would silently train a
-    different network rather than fail."""
+    """kraken 7's `-s` is the seed on the `ketos` group and the VGSL spec on `segtrain`:
+    put after, it would train a different network."""
     keyed(tmp_path, "1-048")
     zn.blot_all(tmp_path)
     head, tail = zn.assemble(tmp_path)["command"].split("segtrain", 1)
@@ -242,38 +214,22 @@ def test_the_seed_precedes_the_subcommand(tmp_path):
 
 
 def test_the_command_runs_as_printed(tmp_path):
-    """Reversed on purpose. This used to assert that `-d` and `--workers` were
-    *absent*, on the grounds that they describe whoever is running rather than what
-    the corpus needs, with the note telling the reader to add them by hand.
-
-    That is a command which does not work until edited, and it was duly run once
-    with kraken's default single data-loading worker — the difference between an
-    evening and a week on this corpus. A reported command is for running. What must
-    not be baked in is a *literal*: the values are read off the machine, so the
-    template carries placeholders and the next machine gets its own answer.
-    """
+    """The device and worker count are read off the machine: kraken's default is one
+    data-loading worker, far too slow for this corpus."""
     keyed(tmp_path, "1-048")
     zn.blot_all(tmp_path)
     rep = zn.assemble(tmp_path)
     dev, wrk = zn._runtime_flags()
     assert f"-d {dev}" in rep["command"] and f"--workers {wrk}" in rep["command"]
-    # Placeholders in the template, never a machine's answer written down.
+    # Placeholders in the template, never one machine's values.
     for literal in ("cuda:0", "cpu", "--workers 1", "--workers 14"):
         assert literal not in zn.SEGTRAIN_CMD
     assert wrk >= 1 and dev in ("cpu", "cuda:0")
 
 
 def test_the_command_fine_tunes_blla_rather_than_starting_over(tmp_path):
-    """115 pages will not teach a convolutional stack from nothing, and `new`
-    is what replaces blla's `text` region and `default` baseline with these seven
-    regions.
-
-    **Not `both`**, which `--help` both lists and describes as doing exactly this:
-    kraken 7.0.3 implements only `fail`, `union` and `new`, and `both` falls into
-    an `else` whose ValueError crashes on a wrong attribute — so it fails after
-    the data has loaded, with an AttributeError naming neither the flag nor the
-    problem.
-    """
+    """`new` replaces blla's classes with these regions. Not `both`: `--help` lists it,
+    but kraken 7.0.3 implements only `fail`, `union` and `new`."""
     keyed(tmp_path, "1-048")
     zn.blot_all(tmp_path)
     cmd = zn.assemble(tmp_path)["command"]
@@ -281,8 +237,7 @@ def test_the_command_fine_tunes_blla_rather_than_starting_over(tmp_path):
 
 
 def test_assembly_reports_the_classes_the_model_will_carry(tmp_path):
-    """What the output layer gets resized to. Reading it off the report beats
-    reading it out of the checkpoint afterwards."""
+    """What the output layer gets resized to."""
     keyed(tmp_path, "1-048")
     keyed(tmp_path, "1-049", "plate")
     zn.blot_all(tmp_path)

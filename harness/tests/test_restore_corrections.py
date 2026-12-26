@@ -1,17 +1,8 @@
 """`restore` lays each `gt/lines/` correction into `gt/ocr/`, at its place.
 
-A page's lines are the ALTO's plus `gt/lines/`'s until a restore, which writes the
-page whole in the order it is read: a correction becomes a line of the file under
-its `corr_` id, and leaves the fragment (`line_order`). The review files are keyed
-to the order the page was reviewed in, so each key moves with its line.
-
-**The sharp edge is the verification, not the write.** `restore` proves its own
-write by comparing `page_lines(src)` against `page_lines(tmp)`, and `tmp` is
-`chukchi-PP-NNN.xml.tmp` — a stem that parses as no ref. Left to that derivation
-one side folds the corrections and the other does not, and the failure surfaces as
-this function reporting that its own write lost lines: a guard that exists to catch
-a real fault, firing on a page where nothing is wrong. Hence the explicit `ref` on
-both calls, and hence these tests, which would fail loudly rather than subtly.
+The page is written whole in the order it is read: a correction becomes a line of the
+file under its `corr_` id, and leaves the fragment. The review files are keyed to the
+order the page was reviewed in, so each key moves with its line.
 """
 from __future__ import annotations
 
@@ -30,11 +21,7 @@ BOX = {"x0": 900, "y0": 300, "x1": 990, "y1": 340}
 
 
 def _decisions(root: Path, ref: str, texts: dict[int, str]) -> None:
-    """Decisions, and the proposal they were adjudicated from.
-
-    `restore` reads both — its `edits` table names what the adjudicator changed,
-    which is the only record of what readers actually get wrong.
-    """
+    """Decisions, and the proposal they were adjudicated from; `restore` reads both."""
     p = root / "review" / ref
     p.mkdir(parents=True, exist_ok=True)
     (p / "decision.json").write_text(json.dumps(
@@ -76,8 +63,9 @@ def _restore(root, **kw):
 
 
 def test_a_page_with_a_correction_restores_at_all(page):
-    """The regression this file exists for. With the fold applied to one side of
-    the verification only, this raises "the write lost or gained lines"."""
+    """`restore` verifies its write against a `.xml.tmp`, whose name parses as no ref.
+    Without an explicit `ref` the corrections would be folded into one side only, and
+    this raises "the write lost or gained lines"."""
     tmp_path, _ = page
     _decisions(tmp_path, "1-048", {0: "first", 1: "second", 2: "17"})
     rep = _restore(tmp_path, commit=True)
@@ -99,8 +87,6 @@ def test_the_correction_becomes_a_line_of_the_file_where_it_is_read(page):
 
 
 def test_the_fragment_gives_the_line_up(page):
-    """One record of one line: left in the fragment as well, it would be two,
-    free to disagree."""
     tmp_path, alto = page
     _decisions(tmp_path, "1-048", {0: "first", 1: "second", 2: "17"})
     _restore(tmp_path, commit=True)
@@ -126,9 +112,6 @@ def test_the_review_keys_move_with_their_lines(page):
 
 
 def test_a_correction_without_a_decision_is_a_partial_restore(page):
-    """A corrected line with no decision is a hole in ground truth exactly as an
-    unadjudicated ALTO line is — the merged index space is what makes the existing
-    guard see it at all."""
     tmp_path, _ = page
     _decisions(tmp_path, "1-048", {0: "first", 1: "second"})
     with pytest.raises(ValueError, match="no decision"):
@@ -148,18 +131,15 @@ def test_the_preview_writes_neither_store(page):
 
 
 def test_text_already_restored_needs_force(page):
-    """Restored once, the correction's reading is in `gt/ocr/`, and a second
-    restore overwrites it only when told to."""
     tmp_path, _ = page
     _decisions(tmp_path, "1-048", {0: "", 1: "", 2: "17"})
     _restore(tmp_path, commit=True)
     with pytest.raises(ValueError, match="already holds"):
         _restore(tmp_path, commit=True)
-    _restore(tmp_path, commit=True, force=True)   # force is how you say you meant it
+    _restore(tmp_path, commit=True, force=True)
 
 
 def test_the_report_has_one_key_set_either_way(page):
-    """The rule the report already followed, extended to the new field."""
     tmp_path, _ = page
     _decisions(tmp_path, "1-048", {0: "first", 1: "second", 2: "17"})
     preview = _restore(tmp_path, commit=False)
@@ -169,8 +149,7 @@ def test_the_report_has_one_key_set_either_way(page):
 
 
 def test_a_discarded_line_is_keyed_empty_without_a_decision(page):
-    """A DiscardZone line is not transcribed: no reading is asked of it, and
-    `restore` writes it empty, the zone being the record of why."""
+    """A DiscardZone line is not transcribed; the zone is the record of why."""
     tmp_path, alto = page
     from conftest import write_zones
     write_zones(tmp_path, "1-048", [("DiscardZone", 980, 1070),
@@ -183,8 +162,7 @@ def test_a_discarded_line_is_keyed_empty_without_a_decision(page):
 
 
 def test_a_discarded_line_is_no_human_edit(page):
-    """The zone keys it empty; the edits table is the adjudicator's error profile,
-    and a line nobody read is no part of it (1-192 reported 12)."""
+    """The edits table records what the adjudicator changed, and nobody read this line."""
     tmp_path, _ = page
     from conftest import write_zones
     write_zones(tmp_path, "1-048", [("DiscardZone", 980, 1070)])

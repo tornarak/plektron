@@ -112,8 +112,7 @@ def _rewrite_zones(root, old: str, new: str) -> None:
 
 
 def test_moving_the_column_keeps_a_verdict_fresh(root):
-    # The window moved 22 px left of the ink on every Materials page: the zones'
-    # x changed and no band did, so no verdict's band numbers changed meaning.
+    # The zones' x changes and no band does, so the verdict's numbers still hold.
     _verdict(root, [])
     z = zones.read_zones(REF, root, store=zones.MZDIR)[0]
     _rewrite_zones(root, f'HPOS="{z["x0"]}"', f'HPOS="{z["x0"] - 22}"')
@@ -197,8 +196,7 @@ def test_an_absorb_extends_the_side_it_names(root):
 
 
 def test_an_absorb_inside_a_merge_stretches_no_other_band(root):
-    # The pilot's 1-100: a note's flush second line, then its run-on band merged
-    # up. The merge spans the line, so the absorb must not reach for band 2.
+    # As on 1-100. The merge spans the line, so the absorb must not reach for band 2.
     before = zones_review.baseline(REF, root)["zones"]
     _verdict(root, [{"op": "absorb", "line": 6, "into": "above", "why": "a"},
                     {"op": "merge", "band": 4, "why": "b"}])
@@ -338,9 +336,9 @@ def test_queue_all_is_every_page_flagged_or_not(root):
 
 
 def test_a_carried_pin_yields_to_gt_and_to_a_store_the_page_lacks(root):
-    # The editor's ruling (2026-11-15): a pin on a proposal never covers a keyed
-    # page, and a pin on a store the page has nothing in falls back to the highest
-    # provenance it holds. The pin travels on either way.
+    # The editor's ruling (2026-11-15): a pin on a proposal never covers a keyed page,
+    # and one on a store the page lacks falls back to the highest provenance it holds.
+    # The pin travels on either way.
     from harness.zones_config import load_config
     cfg = load_config(root)
     st = ui.page_state(REF, root, cfg, pin="llm")        # no verdict yet

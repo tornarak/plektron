@@ -1,24 +1,7 @@
-"""The correction flow, sourced from `mz/ocr/` instead of an eScriptorium lump.
+"""`restore` from `mz/ocr/`, the source for a page nobody has keyed.
 
-`restore` was built for a one-off: `gt/ocr/` held export shells with no
-`TextLine` at all, and the pass filled them in page by page. That source is gone
-— eScriptorium holds nothing and the repo is the system of record — and the
-standing source for an un-keyed page is now `mz/ocr/`, written by `ocr predict`.
-
-**Nothing in `restore` had to change for that**, which is the thing worth pinning.
-Its `restoration` mode is defined by the geometry source and the write target
-being different files, not by which store the source is, so naming `--store mz`
-is the flow. What these tests hold is that it stays true: that a page with no
-ground truth at all can be built from a prediction plus an adjudication, that the
-machine's *geometry* survives while the machine's *text* does not reach `gt/`
-except through a decision, and that the span diff's second-witness refusal is
-satisfied by `mz/ocr/`.
-
-That last one closes a gap docs/open-questions.md records as open: "`harness ocr review`'s bare
-span diff has no second witness left ... If a second witness is ever wanted again,
-it links into `ocr/` from its own store." That is exactly what `mz/ocr/` is. (That
-bare diff is `harness ocr diff` since 2026-08-21, and the `ocr/` view named there
-is gone; the quotation keeps the spelling the entry was written with.)
+A page with no ground truth is built from a prediction and an adjudication: the machine's
+geometry is adopted, its text reaches `gt/` only through a decision.
 """
 from __future__ import annotations
 
@@ -52,13 +35,9 @@ def _mz_page(root: Path, ref: str = "1-060", texts=("machine one", "machine two"
 
 
 def _proposal(root: Path, texts, ref: str = "1-060"):
-    """A reading of the raster, authored by the pass — never the machine's text.
+    """A reading of the raster, never the machine's text: the span diff compares the two.
 
-    Required before decisions can be saved, since `save_decisions` records per
-    line whether the human changed the proposal. That the proposal is a *separate*
-    reading is the point: seeding it from `mz/ocr/` would collapse the two
-    witnesses the span diff compares, and CATMuS reads 0% of the inventory, so on
-    Tier-1 forms it would be seeding from a known-blind source.
+    `save_decisions` needs one, since it records whether the human changed each line.
     """
     import json
     p = root / "review" / ref / "proposal.json"
@@ -75,15 +54,13 @@ def _proposal(root: Path, texts, ref: str = "1-060"):
 def page(tmp_path):
     _mz_page(tmp_path)
     _proposal(tmp_path, ["human one", "human two"])
-    # What a human adjudicated, deliberately *not* what the machine read.
+    # Deliberately not what the machine read.
     save_decisions("1-060", {0: {"text": "human one"}, 1: {"text": "human two"}},
                    tmp_path)
     return tmp_path
 
 
 def test_a_page_with_no_ground_truth_can_be_built_from_a_prediction(page):
-    """The whole point. `gt/ocr/chukchi-1-060.xml` does not exist beforehand; the
-    geometry comes from the prediction and the text from the adjudication."""
     rep = restore("1-060", page, "mz/ocr", commit=True)
     assert rep["mode"] == "restoration"
     target = page / "gt" / "ocr" / "chukchi-1-060.xml"
@@ -92,9 +69,7 @@ def test_a_page_with_no_ground_truth_can_be_built_from_a_prediction(page):
 
 
 def test_the_machine_text_does_not_reach_the_ground_truth(page):
-    """`mz/ocr/` supplies geometry. Text arrives **only** through `decision.json`,
-    which is what keeps a recognizer's reading from becoming ground truth by
-    proximity — CATMuS reads 0% of the transcription inventory."""
+    """Text arrives only through `decision.json`."""
     from harness.lines import page_lines
     restore("1-060", page, "mz/ocr", commit=True)
     got = [r["text"] for r in page_lines(page / "gt" / "ocr" / "chukchi-1-060.xml")]
@@ -103,30 +78,25 @@ def test_the_machine_text_does_not_reach_the_ground_truth(page):
 
 
 def test_the_machine_geometry_does_survive(page):
-    """The half that *is* adopted, and the reason to source from `mz/` at all: a
-    page nobody has segmented has no lines to write text into."""
+    """A page nobody has segmented has no other lines to write text into."""
     from harness.lines import page_lines
     restore("1-060", page, "mz/ocr", commit=True)
     src = page_lines(page / "mz" / "ocr" / "chukchi-1-060.xml")
     out = page_lines(page / "gt" / "ocr" / "chukchi-1-060.xml")
-    # `strict`: a restore that changed the line count must fail here rather
-    # than be checked over the common prefix and pass.
+    # `strict`, so a restore that changed the line count fails here.
     for a, b in zip(src, out, strict=True):
         assert (a["line_id"], a["vpos"], a["baseline"]) == \
                (b["line_id"], b["vpos"], b["baseline"])
 
 
 def test_the_preview_writes_nothing(page):
-    """`--commit` gates a writer into the ground-truth store, here as everywhere."""
     rep = restore("1-060", page, "mz/ocr")
     assert rep["commit"] is False
     assert not (page / "gt" / "ocr" / "chukchi-1-060.xml").exists()
 
 
 def test_a_partial_adjudication_is_still_refused(tmp_path):
-    """Sourcing from `mz/` changes nothing about the refusals. A prediction has a
-    line for every band it found, so a decision short of that is a hole — and
-    ground truth with invisible holes is worse than none."""
+    """A line with no decision would be an invisible hole in the ground truth."""
     _mz_page(tmp_path)
     _proposal(tmp_path, ["human one", "human two"])
     save_decisions("1-060", {0: {"text": "human one"}}, tmp_path)
@@ -135,8 +105,7 @@ def test_a_partial_adjudication_is_still_refused(tmp_path):
 
 
 def test_restoring_twice_needs_force(page):
-    """Once the page is ground truth, the second write is a *revision* of human
-    work and has to say so — the guard that survives from the rebuild."""
+    """The second write replaces human work."""
     restore("1-060", page, "mz/ocr", commit=True)
     with pytest.raises(ValueError, match="already holds"):
         restore("1-060", page, "mz/ocr", commit=True)
@@ -145,9 +114,8 @@ def test_restoring_twice_needs_force(page):
 
 
 def test_mz_satisfies_the_span_diffs_second_witness_rule(page):
-    """`review`'s bare diff refuses when its source resolves to the ground truth
-    the proposal produced. `mz/ocr/` is a different inode from `gt/ocr/`, so it is
-    an independent witness."""
+    """`ocr diff` refuses a source that resolves to the ground truth the proposal
+    produced."""
     restore("1-060", page, "mz/ocr", commit=True)
     gt = page / "gt" / "ocr" / "chukchi-1-060.xml"
     mz = page / "mz" / "ocr" / "chukchi-1-060.xml"
@@ -155,20 +123,15 @@ def test_mz_satisfies_the_span_diffs_second_witness_rule(page):
 
 
 def test_a_revision_is_named_not_discovered(page):
-    """`mode` follows the store the caller named. It used to be discovered by
-    resolving the `ocr/` view onto whichever real file it reached; with every read
-    naming its store the two acts are told apart by what was asked for."""
+    """`mode` follows the store the caller named."""
     assert restore("1-060", page, "mz/ocr", commit=True)["mode"] == "restoration"
     rep = restore("1-060", page, "gt/ocr", force=True, commit=False)
     assert rep["mode"] == "revision"
 
 
 def test_a_decision_with_no_line_is_refused(page):
-    """The converse of the partial-restore refusal, and it was unguarded: a
-    decision keyed past the page's last index reached no store and no report.
-    The reader's `proposal check` used to flag it, one key space over and at the
-    wrong party — the remedy was never the reader's — so the join refuses here,
-    where both halves of it live."""
+    """A decision keyed past the page's last index would otherwise be lost without a
+    report."""
     save_decisions("1-060", {0: {"text": "human one"}, 1: {"text": "human two"},
                              7: {"text": "text with no box"}}, page)
     with pytest.raises(ValueError, match=r"decisions \[7\] name no line"):
@@ -177,8 +140,6 @@ def test_a_decision_with_no_line_is_refused(page):
 
 
 def test_the_restore_report_has_one_key_set_either_way(page):
-    """A record list whose keys vary degrades TOON to the verbose nested form, and
-    a caller should not have to know which branch produced a report to know which
-    keys it has."""
+    """A record list whose keys vary degrades TOON to its verbose nested form."""
     assert (set(restore("1-060", page, "mz/ocr", commit=False))
             == set(restore("1-060", page, "mz/ocr", commit=True)))

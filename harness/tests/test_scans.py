@@ -1,19 +1,8 @@
 """The rasters: cutting them, reading them back, and swapping a re-cut tree in.
 
-**None of this could be tested before.** The cut was `tools/extract_scans.py`, a
-PEP 723 script outside the package, so the assertions that matter — that a master
-placed at a known offset comes back at that offset, that a photograph pastes as an
-exact block, that a page at half scale is refused rather than resampled — had no
-file to live in. Part 3 was read ~35 px short on every side for twenty months and
-nothing failed, because nothing was asking.
-
-The fixtures build real PDFs with pymupdf rather than mocking the reader: what is
-under test is the arithmetic between a PDF's coordinate space and a raster's, and a
-fake `page.rect` would be the arithmetic testing itself.
-
-One caution the fixtures encode: **assert on placement and pixels, never on `bpc`.**
-PyMuPDF re-encodes an inserted image at its own discretion, so what the manifest
-records as bit depth is a fact about the PDF writer and not about the geometry.
+The fixtures are real PDFs built with pymupdf, because what is under test is the
+arithmetic between a PDF's coordinate space and a raster's. Assert on placement and
+pixels, never on `bpc`: PyMuPDF re-encodes an inserted image as it likes.
 """
 from __future__ import annotations
 
@@ -34,9 +23,8 @@ PT = 72.0 / 300.0            # PostScript points per device pixel at 300 dpi
 def _pdf(path: Path, pages: list[dict]) -> Path:
     """Write a PDF whose pages hold images at exact 300 dpi placements.
 
-    Each page is `{"box": (w_px, h_px), "master": (w, h, x, y), "photos": [...]}`,
-    everything in **device pixels** — the units the manifest speaks — converted to
-    points here so that a test states the geometry it means.
+    Each page is `{"box": (w, h), "images": [(kind, (w, h, x, y, scale)), ...]}` in
+    device pixels, the manifest's units, converted to points here.
     """
     import pymupdf
     from PIL import Image
@@ -47,8 +35,7 @@ def _pdf(path: Path, pages: list[dict]) -> Path:
         page = doc.new_page(width=bw * PT, height=bh * PT)
         for kind, (w, h, x, y, scale) in spec["images"]:
             im = Image.new("L", (w, h), 255)
-            # A recognisable corner, so a paste can be checked for *placement* and
-            # not merely for size: a block of ink at (0, 0) of the source.
+            # A block of ink at (0, 0), so a paste's placement can be checked.
             for px in range(min(8, w)):
                 for py in range(min(8, h)):
                     im.putpixel((px, py), 0)
@@ -79,35 +66,25 @@ def _one_page(root: Path, master=(400, 600), box=(400, 600), at=(0, 0), photos=(
 # --- the arithmetic -----------------------------------------------------------
 
 def test_the_snap_rounds_a_float32_edge_to_the_integer_it_is():
-    """`1-037`'s live case, as a unit.
-
-    PyMuPDF parses PDF numbers at float32, so an edge that is exactly 435 arrives as
-    434.9999897. A bare `floor` grows the rect by a pixel and reports a placement the
-    source does not have; `1e-6` would not catch it at all.
-    """
+    """`1-037`: PyMuPDF parses PDF numbers at float32, so an edge at exactly 435 arrives
+    as 434.9999897. A tolerance of `1e-6` would not catch it."""
     assert scans._out(434.9999897, up=False) == 435
     assert scans._out(434.9999897, up=True) == 435
-    # And a *genuine* fraction still rounds outward in both directions. 0.01 pt is
-    # 0.0417 px, forty times the snap, so nothing real is inside it.
+    # A real fraction rounds outward: 0.01 pt is 0.0417 px, forty times the snap.
     assert scans._out(434.5, up=False) == 434
     assert scans._out(434.5, up=True) == 435
 
 
 def test_the_master_is_found_at_its_own_placement_not_the_page_box(tmp_path):
-    """The failure that cost part 3 ~35 px a side: measuring against the page box.
-
-    The master here is 400x600 inside a 440x640 box at (21, 15) — part 1's shape in
-    miniature — so a reading taken from the box would give the wrong size *and* the
-    wrong origin.
-    """
+    """400x600 inside a 440x640 box at (21, 15), part 1's shape in miniature: read off
+    the box, both size and origin would be wrong."""
     _one_page(tmp_path, master=(400, 600), box=(440, 640), at=(21, 15))
     manifest, records = scans.extract(tmp_path)
     assert [r["refuse"] for r in records] == [""]
     e = manifest["2-001"]
     assert (e["master"]["w"], e["master"]["h"]) == (400, 600)
     assert e["offset"] == [21, 15]
-    # The render size is the *box*, recorded and not computed: master + offset would
-    # give 421x615 and miss by the right-hand margin.
+    # The box as recorded: master + offset would miss the right-hand margin.
     assert e["render"] == [440, 640]
 
 
@@ -122,11 +99,8 @@ def test_a_bitonal_page_is_cut_at_mode_1_and_its_own_size(tmp_path):
 
 
 def test_a_photograph_pastes_nearest_at_its_integral_scale(tmp_path):
-    """Every native sample survives as an exact block, and lands where it was.
-
-    This is what makes a crop from the composite the same pixels as the embedded
-    original at a different size, rather than two different pictures.
-    """
+    """Every native sample survives as an exact block, so a crop from the composite holds
+    the embedded original's own pixels."""
     _one_page(tmp_path, master=(400, 600), box=(400, 600), at=(0, 0),
               photos=[(50, 40, 100, 200, 2.0)])
     manifest, _ = scans.extract(tmp_path, rasters=tmp_path / "cut")
@@ -146,7 +120,6 @@ def test_a_photograph_pastes_nearest_at_its_integral_scale(tmp_path):
 # --- the refusals -------------------------------------------------------------
 
 def test_a_master_not_at_scale_one_is_refused_not_resampled(tmp_path):
-    """The whole point: a page that is not what it claims is named, not rendered."""
     _corpus(tmp_path, [{"box": (400, 600),
                         "images": [("bitonal", (800, 1200, 0, 0, 0.5))]}])
     _, records = scans.extract(tmp_path)
@@ -176,14 +149,8 @@ def test_a_non_integral_paste_is_refused(tmp_path):
 
 
 def test_a_masterless_page_that_has_a_master_is_refused(tmp_path):
-    """The half of the carve-out nothing checked.
-
-    `masterless` was asserted in two files and verified in neither, and it is
-    precisely the set of pages whose two coordinate spaces differ by a *scale* — so a
-    wrong member is every coordinate on that page wrong by a factor, silently. The
-    other direction needs no test of its own: a page outside the set with no
-    scale-1.0 master is refused by the scale check above.
-    """
+    """A masterless page's two coordinate spaces differ by a scale, so a wrong member has
+    every coordinate wrong by a factor. The scale check above covers the converse."""
     manifest = json.loads((tmp_path / "project.json").read_text(encoding="utf-8"))
     (tmp_path / "project.json").write_text(
         json.dumps({**manifest, "masterless": ["2-001"]}), encoding="utf-8")
@@ -225,8 +192,7 @@ def test_an_omitted_leaf_is_counted_not_refused(tmp_path):
 
 
 def test_a_grey_leaf_taken_at_its_own_size_is_cut_and_audited_grey(tmp_path):
-    """*The Chukchee*'s own-size leaves are RGB; a library flyleaf is grey, and a
-    mode asserted by kind would refuse the second for being what it is."""
+    """*The Chukchee*'s own-size leaves are RGB, but a library flyleaf is grey."""
     _corpus(tmp_path, [{"box": (400, 600),
                         "images": [("grey", (200, 300, 0, 0, 2.0))]}])
     _say(tmp_path, masterless=["2-001"])
@@ -240,8 +206,7 @@ def test_a_grey_leaf_taken_at_its_own_size_is_cut_and_audited_grey(tmp_path):
 
 
 def test_a_tree_cut_at_another_dpi_is_refused_by_swap(tmp_path, capsys):
-    """A shift plan cannot express a factor of two; a 300-dpi tree under a 600-dpi
-    text would put every stored box at half its distance, and nothing else says so."""
+    """A shift plan cannot express a factor of two."""
     _swap_corpus(tmp_path)
     _say(tmp_path, dpi=600)
     code, doc = _run(capsys, "--root", str(tmp_path), "scans", "swap",
@@ -291,7 +256,7 @@ def test_info_reports_both_halves_and_whether_they_agree(tmp_path, capsys):
     _raster(tmp_path, "2-001", (400, 600))
     code, doc = _run(capsys, "--root", str(tmp_path), "scans", "info", "2-001")
     assert code == 0
-    # One table, so `--json` is that table bare — a list, not an object.
+    # One table, so `--json` is a list, not an object.
     row = doc[0]
     assert row["master"] == "400x600" and row["px"] == "400x600"
     assert row["offset"] == "21,15" and row["agrees"] is True
@@ -301,7 +266,6 @@ def test_info_says_so_when_the_tree_and_the_manifest_disagree(tmp_path, capsys):
     _manifest(tmp_path, {"2-001": ((400, 600), (440, 640), (21, 15), [])})
     _raster(tmp_path, "2-001", (440, 640))         # the legacy render, still there
     _, doc = _run(capsys, "--root", str(tmp_path), "scans", "info", "2-001")
-    # One table, so `--json` is that table bare — a list, not an object.
     row = doc[0]
     assert row["agrees"] is False
 
@@ -341,11 +305,8 @@ def test_census_counts_the_three_kinds(tmp_path, capsys):
 # --- provenance ---------------------------------------------------------------
 
 def test_a_cut_raster_says_what_it_was_cut_from(tmp_path):
-    """`scans/` is `#mz`, and a file copied out of the tree leaves the manifest.
-
-    The digest recorded is the **PDF's**, never the PNG's own: a file's hash of
-    itself restates the file and witnesses nothing.
-    """
+    """A file copied out of the tree leaves the manifest behind. The digest recorded is
+    the PDF's: a file's hash of itself witnesses nothing."""
     pdf = _one_page(tmp_path)
     scans.extract(tmp_path, rasters=tmp_path / "cut")
     prov = scans.read_png_provenance(tmp_path / "cut" / "chukchi-2-001.png")
@@ -359,9 +320,7 @@ def test_a_cut_raster_says_what_it_was_cut_from(tmp_path):
 
 
 def test_the_chunk_is_the_same_record_an_alto_would_carry(tmp_path):
-    """One vocabulary, three carriers. A raster is `#mz` like an `mz/` ALTO, and
-    what it holds is `provenance.encode` of the same `Producer` — so `decode` reads
-    either and there is no fourth spelling of the fact to keep in step."""
+    """`provenance.encode` of the same `Producer`, so `decode` reads either."""
     from harness import provenance
 
     _one_page(tmp_path)
@@ -375,12 +334,7 @@ def test_the_chunk_is_the_same_record_an_alto_would_carry(tmp_path):
 
 
 def test_two_runs_over_one_pdf_are_byte_identical(tmp_path):
-    """No timestamp and no absolute path in the chunk, so the tree stays diffable.
-
-    A provenance block carrying the hour it was written would make every re-cut
-    differ from the last for a reason that is about nothing, and the check that the
-    port reproduced the corpus pixel for pixel could never have been run.
-    """
+    """No timestamp and no absolute path in the chunk, so two cuts can be compared."""
     _one_page(tmp_path)
     scans.extract(tmp_path, rasters=tmp_path / "a")
     scans.extract(tmp_path, rasters=tmp_path / "b")
@@ -397,12 +351,8 @@ def test_the_manifest_digests_its_sources(tmp_path):
 
 
 def test_audit_makes_a_fuss_when_a_source_changed_underneath(tmp_path, capsys):
-    """The PDFs live outside the repository behind a symlink and can be replaced.
-
-    Every coordinate in every store is keyed to pixels cut from a particular byte
-    sequence, so a source that changed is not necessarily a disaster — it is a
-    thing that must not be found out later.
-    """
+    """The PDFs live outside the repository behind a symlink and can be replaced, and
+    every stored coordinate is keyed to pixels cut from one of them."""
     _one_page(tmp_path)
     scans.extract(tmp_path, rasters=tmp_path / "scans")
     manifest, _ = scans.extract(tmp_path)
@@ -421,11 +371,8 @@ def test_audit_makes_a_fuss_when_a_source_changed_underneath(tmp_path, capsys):
 
 def test_a_source_this_machine_cannot_see_is_reported_and_does_not_gate(
         tmp_path, capsys):
-    """Every worktree's `pdfs/` links dangle, and so does a fresh clone's.
-
-    An audit that failed there is one people learn to run with `|| true`, so the
-    absence is a row with `gates: false` — unverifiable is not the same as wrong.
-    """
+    """A worktree's `pdfs/` links dangle, and a fresh clone's. Unverifiable is not
+    wrong."""
     _one_page(tmp_path)
     manifest, _ = scans.extract(tmp_path, rasters=tmp_path / "scans")
     scans.write_manifest(manifest, tmp_path / scans.PDF_IMAGES)
@@ -438,8 +385,7 @@ def test_a_source_this_machine_cannot_see_is_reported_and_does_not_gate(
 
 
 def test_a_raster_cut_from_another_source_is_a_gating_finding(tmp_path, capsys):
-    """Two independent records of one cut: the chunk in the PNG and the manifest
-    entry. A disagreement means one of them belongs to a different run."""
+    """The chunk in the PNG and the manifest entry disagree: two different runs."""
     _one_page(tmp_path)
     manifest, _ = scans.extract(tmp_path, rasters=tmp_path / "scans")
     manifest["_sources"]["2"]["sha256"] = "0" * 64
@@ -450,7 +396,6 @@ def test_a_raster_cut_from_another_source_is_a_gating_finding(tmp_path, capsys):
 
 
 def test_a_raster_with_no_chunk_is_unwitnessed_not_wrong(tmp_path, capsys):
-    """Every raster cut before the block existed. Reported, never a defect."""
     _manifest(tmp_path, {"2-001": ((400, 600), (400, 600), (0, 0), [])})
     _raster(tmp_path, "2-001", (400, 600))
     code, doc = _run(capsys, "--root", str(tmp_path), "scans", "audit", "--all")
@@ -507,12 +452,8 @@ def _tree(root: Path, name: str, entries: dict) -> Path:
 def _swap_corpus(tmp_path: Path) -> Path:
     """A corpus in the old space, and a tree cut 10 px wider and 10 px further in.
 
-    **The re-cut page changes size as well as placement, and it has to.** A page
-    whose two spaces are the same size but a non-zero shift apart cannot be placed
-    from anything in the file — see the ambiguity test below — so a fixture that
-    moved a page without resizing it would be testing a case the code refuses.
-    Which is realistic: a master that moved inside its page box moved because the
-    crop changed.
+    The re-cut page must change size as well as placement: a shift at the same size is
+    refused (`test_a_same_size_shift_is_refused_because_no_box_can_place_it`).
     """
     _manifest(tmp_path, {"2-001": ((400, 600), (440, 640), (21, 15), []),
                          "2-002": ((400, 600), (440, 640), (0, 0), [])})
@@ -534,8 +475,7 @@ def test_swap_reports_the_shift_and_writes_nothing(tmp_path, capsys):
     code, doc = _run(capsys, "--root", str(tmp_path), "scans", "swap",
                      str(tmp_path / "cut"))
     assert code == 0
-    # The one page that moved, and it moved by the difference of two placements —
-    # not by either manifest's `offset`, which is 21 and 31.
+    # The difference of the two offsets, 21 and 31.
     assert [(s["ref"], s["shift"]) for s in doc["shifts"]] == [("2-001", "10,0")]
     assert doc["swap"]["committed"] is False
     assert (tmp_path / "cut").is_dir()          # nothing moved
@@ -550,11 +490,9 @@ def test_swap_names_every_dependent_and_leaves_authored_images_alone(tmp_path, c
                   str(tmp_path / "cut"))
     deps = {d["dependent"] for d in doc["dependents"]}
     assert "gt/zones" in deps and "scans/w-figs-blotted" in deps
-    # **The select farms are absent**, being links by filename: a filename does not
-    # move under a shift, and a filter on `kind` would have discarded them for
-    # nothing.
+    # The select farms are links by filename, which a shift does not move.
     assert "scans/plate" not in deps
-    # And `review/*/` is never named whole — it holds tracked adjudications.
+    # `review/*/` is never named whole: it holds tracked adjudications.
     assert "review/*/" not in deps
     assert "review/*/crops" in deps
     assert {t["path"] for t in doc["touched_up"]} == {"edition/page-img",
@@ -568,32 +506,28 @@ def test_swap_commits_the_whole_transaction(tmp_path, capsys):
     assert code == 0 and doc["swap"]["committed"] is True
 
     from lxml import etree
-    # The moved page's box moved by exactly the shift; its extent did not.
+    # The box moved by the shift; its extent did not.
     b = etree.parse(str(tmp_path / "gt/zones/chukchi-2-001.xml")).find(".//{*}TextBlock")
     assert (b.get("HPOS"), b.get("WIDTH")) == ("90", "50")
-    # The page that did not move is untouched.
     b2 = etree.parse(str(tmp_path / "gt/zones/chukchi-2-002.xml")).find(".//{*}TextBlock")
     assert b2.get("HPOS") == "100"
     # The tree is installed, without the manifest it travelled with.
     assert (tmp_path / "scans" / "chukchi-2-001.png").exists()
     assert not (tmp_path / "scans" / scans.TREE_MANIFEST).exists()
     assert not (tmp_path / "cut").exists()
-    # The painted farm and the derived review images are gone; the adjudication is
-    # not.
+    # The derived images are gone; the adjudication is not.
     assert not (tmp_path / "scans/w-figs-blotted").exists()
     assert not (tmp_path / "review/2-001/crops").exists()
     assert (tmp_path / "review/2-001/proposal.json").exists()
-    # The receipt says which space the stores are now in, because a zero shift
-    # leaves a page byte-identical and nothing else could tell.
+    # The receipt covers the unmoved page too: a zero shift leaves it byte-identical,
+    # and nothing else could tell which space it is in.
     receipt = json.loads((tmp_path / "data/_migrated.json").read_text())
     assert receipt["2-001"]["shift"] == [10, 0]
     assert receipt["2-002"]["shift"] == [0, 0]
-    # And the tracked manifest is the new one.
     assert scans.pdf_images(tmp_path)["2-001"]["offset"] == [31, 15]
 
 
 def test_a_tree_missing_a_ref_aborts_with_nothing_moved(tmp_path, capsys):
-    """The assertion the whole stage-verify-move design exists for."""
     _swap_corpus(tmp_path)
     (tmp_path / "cut" / "chukchi-2-002.png").unlink()
     code, doc = _run(capsys, "--root", str(tmp_path), "scans", "swap",
@@ -609,14 +543,8 @@ def test_a_tree_missing_a_ref_aborts_with_nothing_moved(tmp_path, capsys):
 
 
 def test_a_same_size_shift_is_refused_because_no_box_can_place_it(tmp_path, capsys):
-    """Part 2's hazard, arriving on a page that actually has to move.
-
-    2550x3525 before and after is why the corpus migration needed a receipt at all:
-    a page box cannot distinguish "correctly untouched" from "not yet reached". When
-    the shift is *zero* that ambiguity is harmless. When it is not, both available
-    guesses are wrong — "already" leaves every coordinate stale, "source" may shift a
-    page twice — so the run aborts and nothing moves.
-    """
+    """A page box of one size cannot tell "already moved" from "not yet reached". One
+    guess leaves every coordinate stale and the other may shift a page twice."""
     _manifest(tmp_path, {"2-001": ((400, 600), (440, 640), (21, 15), [])})
     _raster(tmp_path, "2-001", (400, 600))
     _alto(tmp_path, "gt/zones", "2-001", (400, 600))
@@ -629,8 +557,6 @@ def test_a_same_size_shift_is_refused_because_no_box_can_place_it(tmp_path, caps
 
 
 def test_a_tree_with_no_manifest_is_refused(tmp_path, capsys):
-    """A directory of PNGs with no geometry cannot be placed, and saying which
-    space it is in would be the guess this group exists to refuse."""
     _swap_corpus(tmp_path)
     (tmp_path / "cut" / scans.TREE_MANIFEST).unlink()
     code, doc = _run(capsys, "--root", str(tmp_path), "scans", "swap",
@@ -640,12 +566,8 @@ def test_a_tree_with_no_manifest_is_refused(tmp_path, capsys):
 
 
 def test_a_scaled_page_carrying_coordinates_aborts_the_swap(tmp_path):
-    """Two spaces related by a ratio: a translation is the wrong operation.
-
-    The masterless RGB leaves are the live case — one 150 ppi photograph each, where
-    the legacy render doubled them. They carry no coordinate, which is *why* the
-    corpus migration was safe; this checks the fact rather than resting on it.
-    """
+    """Two spaces related by a ratio, which a translation cannot join. The masterless RGB
+    leaves are such pages: one 150 ppi photograph each, doubled in the legacy render."""
     from harness import migrate
     old = {"1-361": {"master": {"w": 1833, "h": 1994, "rendered": True},
                      "offset": [0, 0], "render": [3665, 3988], "images": []}}
@@ -662,12 +584,8 @@ def test_a_scaled_page_carrying_coordinates_aborts_the_swap(tmp_path):
 # --- the flags ----------------------------------------------------------------
 
 def test_a_partial_manifest_is_a_usage_error(tmp_path, capsys):
-    """`--commit` and `--rasters` describe the corpus; refs describe a page.
-
-    A manifest written from three refs would look complete and hold three pages,
-    which is worse than no manifest — and a three-page tree would pass `swap`'s
-    audit against its own three-page manifest and install itself as `scans/`.
-    """
+    """A three-page tree would pass `swap`'s audit against its own three-page manifest and
+    install itself as `scans/`."""
     _one_page(tmp_path)
     code = main(["--root", str(tmp_path), "scans", "extract", "2-001", "--commit"])
     assert code == 2
@@ -694,26 +612,18 @@ def _multipage(root: Path, n: int) -> Path:
 
 
 def test_the_pool_and_the_serial_arm_agree(tmp_path):
-    """**The control arm, and it is the only thing that makes the pool sayable.**
-
-    `parallel.py`'s rule: a sweep that grew a `--jobs` has to stay diffable against
-    `--jobs 1`, because "concurrency changed wall clock and nothing else" is a claim
-    about output, not about speed. Over the real corpus the two manifests are
-    byte-identical and both equal the committed one; this holds it on a synthetic
-    so the property is checked on every run rather than on the day someone thought
-    to look.
-    """
+    """`parallel.py`'s rule: `--jobs N` gives the output of `--jobs 1`."""
     _multipage(tmp_path, 40)
     serial, recs1 = scans.extract(tmp_path, jobs=1)
     pooled, recs8 = scans.extract(tmp_path, jobs=8)
     assert serial == pooled
     assert [r["ref"] for r in recs1] == [r["ref"] for r in recs8]
-    # And in page order, not completion order — the ordering `pchunks` promises.
+    # Page order, not completion order.
     assert [r["ref"] for r in recs1] == [f"2-{i:03d}" for i in range(1, 41)]
 
 
 def test_the_cut_rasters_agree_too(tmp_path):
-    """Same again for the pixels, since the workers write them, not the parent."""
+    """The workers write the pixels, not the parent."""
     _multipage(tmp_path, 8)
     scans.extract(tmp_path, rasters=tmp_path / "a", jobs=1)
     scans.extract(tmp_path, rasters=tmp_path / "b", jobs=4)
@@ -723,14 +633,8 @@ def test_the_cut_rasters_agree_too(tmp_path):
 
 
 def test_the_bar_is_told_a_ref_and_a_page_count(tmp_path):
-    """**What the pool counts is not what a human reads.**
-
-    A chunk is a tuple holding a PDF path, sixteen page numbers and the source
-    record with its sha256, and `rich` renders the item field with `str()` — so
-    ticking with the work-item filled the terminal with one page's geometry per
-    completion, at eight workers, and counted 3 where the report said 40. The bar
-    gets a ref and a page count.
-    """
+    """Not the work-item: a chunk is a tuple of many pages, and the bar prints whatever
+    it is given with `str()`."""
     _multipage(tmp_path, 40)
     seen = []
     scans.extract(tmp_path, tick=lambda item, done, total: seen.append(
@@ -742,8 +646,7 @@ def test_the_bar_is_told_a_ref_and_a_page_count(tmp_path):
 
 @pytest.mark.parametrize("verb", ["info", "census", "audit", "space"])
 def test_the_read_sweeps_label_their_bar_with_a_ref(tmp_path, verb):
-    """The same hazard in the four threaded sweeps, whose work-items are
-    `(ref, manifest-entry)` and `(store, Path)` pairs."""
+    """Their work-items are `(ref, manifest-entry)` and `(store, Path)` pairs."""
     _manifest(tmp_path, {"2-001": ((400, 600), (400, 600), (0, 0), []),
                          "2-002": ((400, 600), (400, 600), (0, 0), [])})
     _raster(tmp_path, "2-001", (400, 600))
@@ -751,8 +654,7 @@ def test_the_read_sweeps_label_their_bar_with_a_ref(tmp_path, verb):
     _alto(tmp_path, "gt/zones", "2-001", (400, 600))
     seen = []
     tick = lambda item, done, total: seen.append(str(item))   # noqa: E731
-    # `info` takes an explicit ref list — the CLI's `_scope` resolves `--all` for
-    # it — where the other three read `None` as "every page the manifest holds".
+    # `info` takes a ref list; the other three read `None` as every page.
     scope = ["2-001", "2-002"] if verb == "info" else None
     getattr(scans, verb)(scope, tmp_path, tick=tick)
     assert seen, f"{verb} drew no ticks"
@@ -760,13 +662,8 @@ def test_the_read_sweeps_label_their_bar_with_a_ref(tmp_path, verb):
 
 
 def test_a_raster_is_opened_once_for_its_size_and_its_provenance(tmp_path):
-    """Five touches of one file where two do.
-
-    `exists()`, an open for the size, a `stat` for the bytes, then a *second* open
-    for the `tEXt` chunk. Free on a local disk and four network round trips on the
-    NFS this has to run on, so the facts come out of one open. Measured on the real
-    corpus: 3062 `openat` to 2224 over 832 pages.
-    """
+    """This has to run over NFS, where each open is a round trip. Asserted on the facts
+    alone; the opens are not counted here."""
     _one_page(tmp_path)
     scans.extract(tmp_path, rasters=tmp_path / "scans")
     facts = scans._raster_facts(tmp_path / "scans" / "chukchi-2-001.png")
@@ -775,34 +672,23 @@ def test_a_raster_is_opened_once_for_its_size_and_its_provenance(tmp_path):
 
 
 def test_the_dependents_table_counts_this_run_and_not_the_graph(tmp_path, capsys):
-    """**What a dry-run prints must be about the run, not about the dependency
-    graph.**
-
-    It listed every store as `translated` and every farm as `discarded` — a static
-    statement of what *depends on* the geometry — directly above a `stores` block
-    reading `migrated: 0`. Two answers to one question in one report, and the
-    confident-looking one was wrong: on a re-cut from the same PDFs nothing moves,
-    and the table said everything would.
-    """
+    """A dry run says what this swap would change, not what depends on the geometry."""
     _swap_corpus(tmp_path)                       # 2-001 shifts, 2-002 does not
     _, doc = _run(capsys, "--root", str(tmp_path), "scans", "swap",
                   str(tmp_path / "cut"))
     by = {d["dependent"]: d for d in doc["dependents"]}
-    # gt/zones holds two pages and exactly one of them moves.
     assert (by["gt/zones"]["files"], by["gt/zones"]["changes"]) == (2, 1)
     assert by["gt/zones"]["response"] == "translated"
-    # A store with nothing in it says nothing would happen, rather than "translated".
+    # An empty store.
     assert by["gt/ocr"]["changes"] == 0 and by["gt/ocr"]["response"] == "—"
     # The painted farm holds one raster and loses it.
     assert by["scans/w-figs-blotted"]["changes"] == 1
-    # And the headline adds up without the reader summing a table.
     assert doc["swap"]["pages_shifted"] == 1
     assert doc["swap"]["files_changing"] == 1
 
 
 def test_a_swap_that_would_do_nothing_says_so(tmp_path, capsys):
-    """The live case: a re-cut from the same PDFs. Every count is zero except the
-    rasters themselves and the derived trees that go with them."""
+    """A re-cut from the same PDFs."""
     _manifest(tmp_path, {"2-001": ((400, 600), (400, 600), (0, 0), [])})
     _raster(tmp_path, "2-001", (400, 600))
     _alto(tmp_path, "gt/zones", "2-001", (400, 600))
@@ -816,16 +702,8 @@ def test_a_swap_that_would_do_nothing_says_so(tmp_path, capsys):
 
 
 def test_the_swap_carries_the_trees_source_digests(tmp_path, capsys):
-    """**A swap must not unwitness the corpus, and one did.**
-
-    `read_manifest` strips every underscore key, because every other caller wants
-    pages and only pages — so `{"_about": ABOUT, **new}` wrote the page entries and
-    silently dropped `_sources`, the block digesting the three PDFs. The rasters
-    kept their own chunks, so `audit` went on checking a raster against a manifest
-    that could no longer say what the sources were: the finding that answers "was
-    this cut from the file it claims" lost half its evidence and reported nothing
-    about the loss. Found in the live corpus after a real swap, not here.
-    """
+    """`read_manifest` strips every underscore key, `_sources` among them, and without
+    `_sources` `audit` cannot say what a raster was cut from."""
     _swap_corpus(tmp_path)
     src = {"2": {"file": "test.pdf", "sha256": "a" * 64, "bytes": 1, "pages": 2}}
     tree_manifest = tmp_path / "cut" / scans.TREE_MANIFEST

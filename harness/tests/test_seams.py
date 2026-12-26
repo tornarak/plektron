@@ -1,11 +1,8 @@
 """Seams by rule: the generator writes `@part`, from witnesses or a ruling.
 
-A gap's verdict is the two independent witnesses' where they agree — the first
-line's measured indent and the zone label — and `rulings/seams.md`'s where they
-do not (`generate.seam_verdict`). The generator marks both sides: the first
-flow element of the page after the gap, the last of the page before it,
-stepping over a footnote or a figure at the page's foot and over a plate
-between the two pages.
+A gap's verdict is the two witnesses' where they agree (the first line's measured
+indent and the zone label) and `rulings/seams.md`'s where they do not. Both sides are
+marked, stepping over a footnote or figure at the foot and a plate between the pages.
 """
 from __future__ import annotations
 
@@ -37,8 +34,7 @@ def _two(tmp_path: Path) -> None:
 # --- the verdict -----------------------------------------------------------------
 
 def test_one_witness_saying_continued_leaves_the_gap_unsettled(tmp_path):
-    """The label alone may not write markup on two pages: no indent was
-    measured here, so the gap waits for a ruling (`tei gaps` lists it)."""
+    """No indent was measured here, and the label alone may not mark two pages."""
     _two(tmp_path)
     assert gen.seam_verdict("1-022", tmp_path) == ("", "unsettled")
 
@@ -151,8 +147,7 @@ def test_a_quotation_is_linked_and_its_paragraph_parted_only_if_it_continues():
 
 
 def test_a_resumed_paragraph_is_not_parted():
-    """A paragraph has no unit to resume: `resumed` at a `<p>` writes nothing,
-    which is what `fresh` writes there too."""
+    """A paragraph has no unit to resume, so nothing is written."""
     assert gen._mark_seams(["  <p>a</p>"], "resumed", "resumed", "1-021",
                            "1-022") == ["  <p>a</p>"]
 

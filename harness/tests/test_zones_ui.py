@@ -1,29 +1,12 @@
 """The editor's server side: what it hands the page, and what it accepts back.
 
-The browser half is not tested here — there is no harness for it in this repo, and
-`review.py`'s page has none either. What *is* tested is the contract across the
-wire, which is where the design guarantees actually live:
+For a zone the client sends a column index and `save_payload` measures the page and
+supplies x, so a zone cannot be saved at the wrong width. A zone that matched no
+column when the page was opened passes through untouched. For a figure the client's
+rectangle is taken as given, bounded only to the page.
 
-**The client cannot save a *zone* of the wrong width.** It sends a column index;
-`save_payload` re-measures the page and resolves the x-pair itself. There is no
-field in which to put a hand-sized zone, so the fixed-measure claim holds by
-construction rather than by an editor's care. The one exception is a zone that
-matched no column when the page was opened — passed through untouched, because
-rewriting geometry the tool did not understand would repair the symptom and lose
-the finding.
-
-**That guarantee is about zones and does not generalise.** The figure track,
-sharing this editor, inverts it on purpose: a picture's edges are a property of
-that picture, so the client's rectangle is taken as given and bounded only to the
-page. Read "the server supplies x" with its subject attached, or the figure path
-looks like a hole in a rule it was never inside. The two are held apart at the
-bottom of this file.
-
-**The column is measured off each page, not configured per part.** The measure is
-stable across the book (~1780 px) but its position drifts up to 236 px inside a
-single part, so a constant was ~104 px out on `1-048`. The manual nudge is the
-escape hatch for a page the anchor cannot read; like everything else about the
-editor's view, it reaches no file — nothing in `gt/zones/` records it.
+The column is measured off each page because its position drifts within a part. The
+nudge, for a page the anchor cannot read, reaches no file.
 """
 
 from __future__ import annotations
@@ -45,11 +28,7 @@ def _render(name, ctx):
 
 
 def render_html(*a, **kw):
-    """The editor page, through the template the server uses.
-
-    `render_html` returned a string; it is `page_context` plus a template now, so
-    a test that wants the page takes the same two steps the server does.
-    """
+    """The editor page, through the template the server uses."""
     return _render("zones/page.html", ui.page_context(*a, **kw))
 
 
@@ -57,8 +36,6 @@ def render_list_html(*a, **kw):
     return _render("zones/list.html", ui.list_context(*a, **kw))
 
 
-#: The behaviour, which is a cached static file rather than a blob interpolated
-#: into every page — 68 KB of it, on the editor navigated with the arrow keys.
 JS = (Path(__file__).parent.parent / "web" / "static" / "js"
       / "zones.js").read_text(encoding="utf-8")
 
@@ -77,7 +54,7 @@ def cfg():
 
 
 def make_scan(tmp_path: Path, ref: str = "1-048", size=(2824, 3897), shift=0):
-    """A page with real ink, because the column is measured off the page now."""
+    """A page with real ink, because the column is measured off the page."""
 
     d = tmp_path / "scans"
     d.mkdir(parents=True, exist_ok=True)
@@ -115,7 +92,6 @@ def test_first_and_last_scan_have_no_neighbour(tmp_path):
 
 
 def test_the_column_is_measured_and_reported(tmp_path):
-    """The editor draws against this page's own ink, not a per-part constant."""
     scans(tmp_path, "1-048")
     st = ui.page_state("1-048", tmp_path, cfg())
     assert st["columns"] == [{"x0": V0, "x1": V1}]
@@ -123,8 +99,7 @@ def test_the_column_is_measured_and_reported(tmp_path):
 
 
 def test_the_state_carries_the_vertical_crop(tmp_path):
-    """The editor frames to the inked band, not the leaf — one hover-jump saved
-    on every page. A view concern only: nothing validates against it."""
+    """The editor frames to the inked band, not the leaf; nothing validates against it."""
     scans(tmp_path, "1-048")
     st = ui.page_state("1-048", tmp_path, cfg())
     c = st["content"]
@@ -139,8 +114,6 @@ def test_a_shifted_page_gets_a_shifted_column(tmp_path):
 
 
 def test_the_nudge_shifts_the_column_and_is_reported(tmp_path):
-    """The escape hatch for a page the anchor cannot read. UI state — it rides
-    the URL across navigation and reaches no file."""
     scans(tmp_path, "1-048")
     st = ui.page_state("1-048", tmp_path, cfg(), nudge=-12)
     assert st["columns"] == [{"x0": V0 - 12, "x1": V1 - 12}]
@@ -159,8 +132,7 @@ def test_stored_zones_resolve_back_to_a_column(tmp_path):
 
 
 def test_an_off_measure_zone_is_flagged_not_snapped(tmp_path):
-    """Guessing here would repair the symptom and lose the finding — the
-    validator has already raised against this zone."""
+    """Snapping it would hide what the validator raised."""
     scans(tmp_path, "1-048")
     zn.save_zones(
         "1-048",
@@ -191,8 +163,6 @@ def test_the_server_supplies_x_the_client_only_supplies_y(tmp_path):
 
 
 def test_a_bogus_client_x_is_ignored_entirely(tmp_path):
-    """There is no field in which to put a hand-sized zone: an x sent alongside
-    a column index is simply not read."""
     scans(tmp_path, "1-048")
     ui.save_payload(
         {
@@ -239,7 +209,6 @@ def test_a_null_column_zone_passes_its_stored_x_through(tmp_path):
 
 
 def test_the_nudge_is_applied_by_the_server_not_trusted_from_a_client_x(tmp_path):
-    """A single bounded number the server can apply, not an arbitrary rectangle."""
     scans(tmp_path, "1-048")
     ui.save_payload(
         {
@@ -270,7 +239,7 @@ def test_no_ui_state_is_recorded_in_the_store(tmp_path):
 
 
 def test_inverted_clicks_are_normalized(tmp_path):
-    """Clicking bottom-then-top is the same zone; the editor should not care."""
+    """Clicking bottom-then-top is the same zone."""
     scans(tmp_path, "1-048")
     ui.save_payload(
         {
@@ -328,12 +297,8 @@ def test_save_carries_split_and_exemptions_through(tmp_path):
 
 
 def test_ruling_a_leaf_through_the_editor_clears_both_stores(tmp_path):
-    """The slip this closes: keying a page and *then* ruling it a plate saved
-    both, and nothing ever swept the prediction. 32 leaves kept a segmenter's
-    guess at a text column they do not have — 98 zones against 1 in ground truth,
-    some of them paragraphs on blank paper — and two kept a human's zones.
-
-    `cleared` is what the client redraws off, and `dropped` is what went."""
+    """A leaf that is not a text page holds zones in neither store. `cleared` is what
+    the client redraws off, and `dropped` is what went."""
     scans(tmp_path, "1-001")
     ui.save_payload({"ref": "1-001", "zones": [
         {"label": "MainZone-P", "y0": 300, "y1": 900, "column": 0}]},
@@ -348,14 +313,13 @@ def test_ruling_a_leaf_through_the_editor_clears_both_stores(tmp_path):
     assert res["dropped"] == 1 and res["zones"] == 0
     assert zn.has_zones("1-001", tmp_path) is False
     assert zn.has_zones("1-001", tmp_path, zn.MZDIR) is False
-    # The ruling survives — it is the record — and the page stays settled.
+    # The ruling is the record.
     assert zn.load_splits(tmp_path).get("1-001") == "plate"
     assert zn.keyed("1-001", tmp_path) is True
 
 
 def test_saving_no_zones_on_a_text_page_is_refused(tmp_path):
-    """The editor gets the message back and shows it, rather than writing a page
-    that reads as finished and holds nothing."""
+    """It would read as finished and hold nothing."""
     scans(tmp_path, "1-001")
     with pytest.raises(ValueError, match="no zones"):
         ui.save_payload({"ref": "1-001", "zones": []}, tmp_path, cfg())
@@ -363,9 +327,7 @@ def test_saving_no_zones_on_a_text_page_is_refused(tmp_path):
 
 
 def test_save_reports_the_counts_the_topbar_redraws_itself_from(tmp_path):
-    """The selector is server-rendered on load, so a save has to hand back what
-    changed or the pills go on reading `gt —` over a page that now has ground
-    truth — the one act the store split exists to make visible, invisible."""
+    """The selector is server-rendered on load, so a save hands back what changed."""
     scans(tmp_path, "1-048")
     res = ui.save_payload(
         {
@@ -376,20 +338,13 @@ def test_save_reports_the_counts_the_topbar_redraws_itself_from(tmp_path):
         cfg(),
     )
     assert res["zones"] == 1
-    # Derived from gt, so it moves when gt moves and cannot be left as served.
+    # Derived from gt, so it moves when gt moves.
     assert isinstance(res["paras_zones"], int)
 
 
 def test_the_new_editor_actions_are_bound_and_documented(tmp_path):
-    """A key in the config that no `case` handles is a key that does nothing, and
-    the help would still list it.
-
-    **Every configured action, not a chosen few.** This walked a hardcoded tuple
-    of three while the config grew past it, which is the shape of gate that stops
-    catching things — the figure track added two actions in a second namespace and
-    the tuple would not have noticed either. Both namespaces are swept now, since
-    they share one keyboard and one `switch`.
-    """
+    """Every configured action, zone and figure: the two share one keyboard and one
+    `switch`, and a key no `case` handles does nothing."""
     scans(tmp_path, "1-048")
     c = cfg()
     html = render_html("1-048", tmp_path, c)
@@ -408,12 +363,11 @@ def test_every_store_pill_carries_a_count_the_client_can_replace(tmp_path):
     html = render_html("1-048", tmp_path, cfg())
     for name in ui.STORES:
         assert f"id='store-{name}'" in html
-    # `split` is the train/eval/exempt mark and nothing else in this UI.
+    # `split` names only the train/eval/exempt mark in this UI.
     assert "data-store='paras'" in html and "data-store='split'" not in html
 
 
 def test_a_full_page_round_trips_through_state_and_back(tmp_path):
-    """Open, save, reopen: the geometry the editor gets back is what it sent."""
     scans(tmp_path, "1-048")
     sent = [
         {"label": "RunningTitleZone", "y0": 400, "y1": 460, "column": 0},
@@ -453,13 +407,6 @@ def test_html_does_not_inline_the_raster(tmp_path):
 
 
 # ------------------------------------------------------- the figure track
-#
-# One editor, two tracks, and the seam between them is where this can go wrong.
-# The zone half's central guarantee is that **the client cannot supply an x** —
-# tested above, three ways. The figure half inverts it deliberately: a picture's
-# edges are a property of that picture and only the person looking can say where
-# they are. So the invariant is not "the server supplies x", it is "the server
-# supplies x *for a zone*", and these hold the two apart.
 
 from harness import figures as fg  # noqa: E402
 
@@ -488,8 +435,6 @@ def test_a_page_with_no_figures_carries_an_empty_layer(tmp_path):
 
 
 def test_the_figure_layer_is_not_mixed_into_the_zone_layer(tmp_path):
-    """Two stores, two lists. Nothing derives one from the other, and a reader of
-    `zones` must never be handed a picture."""
     scans(tmp_path, "1-048")
     fg.save_figs("1-048", [_fig(G, 400, 900, 2200, 2500)], tmp_path)
     zn.save_zones("1-048", [{"label": "MainZone-P", "x0": V0, "y0": 600,
@@ -501,8 +446,7 @@ def test_the_figure_layer_is_not_mixed_into_the_zone_layer(tmp_path):
 
 
 def test_the_client_supplies_x_for_a_figure(tmp_path):
-    """The deliberate inverse of `test_the_server_supplies_x_the_client_only_
-    supplies_y`. Both are true; neither generalises to the other track."""
+    """Unlike a zone: only the person looking can say where a picture's edges are."""
     scans(tmp_path, "1-048")
     _save(tmp_path, figs=[_fig(G, 431, 902, 2203, 2501)])
     b = fg.zones("1-048", tmp_path)[0]
@@ -512,8 +456,6 @@ def test_the_client_supplies_x_for_a_figure(tmp_path):
 
 
 def test_a_figure_is_bounded_to_the_page(tmp_path):
-    """The server's only claim over a rectangle: it must describe part of a page
-    that exists. Everything inside that is the human's."""
     scans(tmp_path, "1-048")
     _save(tmp_path, figs=[_fig(G, -50, -10, 99999, 99999)])
     b = fg.zones("1-048", tmp_path)[0]
@@ -522,10 +464,8 @@ def test_a_figure_is_bounded_to_the_page(tmp_path):
 
 
 def test_no_figs_key_leaves_the_figure_store_untouched(tmp_path):
-    """**The mtime guarantee.** `zones blot` keys the zone segmenter's training
-    rasters off `gt/fig/`'s mtimes, so an ordinary zone save that rewrote all 252
-    figure files would stale every raster the model learns from. Absence of the
-    key, not an equality check, is what prevents it."""
+    """`zones blot` keys the training rasters off `gt/fig/`'s mtimes, so a zone save
+    that rewrote a figure file would stale its raster."""
     scans(tmp_path, "1-048")
     fg.save_figs("1-048", [_fig(G, 400, 900, 2200, 2500)], tmp_path)
     p = fg.alto_for("1-048", tmp_path)
@@ -542,9 +482,7 @@ def test_a_figure_save_says_the_blot_is_stale(tmp_path):
 
 
 def test_gt_ids_round_trip_and_machine_ids_do_not(tmp_path):
-    """An `mz` proposal's ids are the segmenter's and key nothing in
-    the caption store; carrying one into a save would put a string shaped like a
-    caption key into the store with no reading behind it."""
+    """An `mz` proposal's ids are the segmenter's and key nothing in the caption store."""
     scans(tmp_path, "1-048")
     fg.save_figs("1-048", [_fig(G, 400, 900, 2200, 2500)], tmp_path)
     kept = _save(tmp_path, fig_ids="gt",
@@ -559,9 +497,7 @@ def test_gt_ids_round_trip_and_machine_ids_do_not(tmp_path):
 
 
 def test_a_caption_with_no_reading_is_named_back_to_the_editor(tmp_path):
-    """The one thing a human leaves the editor to finish. Not an error — the box
-    is drawn before the text is keyed, by design — but said at once, naming the
-    block, rather than surfacing later as an orphan in `corpus figures`."""
+    """Not an error: the box is drawn before the text is keyed."""
     scans(tmp_path, "1-048")
     res = _save(tmp_path, figs=[_fig(G, 400, 900, 2200, 2500),
                                 _fig(D, 400, 2530, 2200, 2640)])
@@ -569,9 +505,7 @@ def test_a_caption_with_no_reading_is_named_back_to_the_editor(tmp_path):
 
 
 def test_emptying_the_layer_is_refused_and_routes_to_fig_delete(tmp_path):
-    """Absence of the file is how this store says 'no figures here', so an empty
-    one would assert the opposite. A human who deleted the last box has an intent
-    and the editor must name the verb for it rather than relay a stack trace."""
+    """This store says "no figures here" by having no file, not an empty one."""
     scans(tmp_path, "1-048")
     fg.save_figs("1-048", [_fig(G, 400, 900, 2200, 2500)], tmp_path)
     res = _save(tmp_path, figs=[])
@@ -580,9 +514,8 @@ def test_emptying_the_layer_is_refused_and_routes_to_fig_delete(tmp_path):
 
 
 def test_an_mz_proposal_shows_only_where_gt_is_absent(tmp_path):
-    """The store rule, and here it is not merely symmetry with the zone half: a
-    machine figure box adopted unread would be painted white by `zones blot` into
-    the rasters the *zone* segmenter trains on. A wrong one teaches."""
+    """A machine box adopted unread would be painted white by `zones blot` into the
+    rasters the zone segmenter trains on."""
     scans(tmp_path, "1-048")
     (tmp_path / "mz/fig").mkdir(parents=True)
     fg.save_figs("1-048", [_fig(G, 100, 100, 900, 900)], tmp_path)
@@ -598,26 +531,17 @@ def test_an_mz_proposal_shows_only_where_gt_is_absent(tmp_path):
 
 
 def test_the_figure_rules_are_transcribed_faithfully_into_the_js(tmp_path):
-    """The two-copies gate, `test_zones_order.py`'s shape.
-
-    `zones_config.fig_warnings` and the page's `figWarnings()` are one vocabulary
-    written twice — the server evaluates it on save, the browser on every
-    keystroke — so a rule added to the config has to reach both. A rule the JS
-    cannot see would be a banner that appears only after a save, which is the
-    surface a human is not looking at by then.
-    """
+    """`zones_config.fig_warnings` runs on save, the page's `figWarnings()` on every
+    keystroke, and the rules are written in both."""
     for rule in (cfg().get("figures") or {}).get("rules") or []:
-        # Only the rules the *editor* can evaluate live client-side: the count
-        # rule is about the boxes on screen. The geometry rules are the server's,
-        # and are reported from the save rather than predicted.
+        # The count rule is about the boxes on screen; the geometry rules are the
+        # server's, reported from the save.
         if rule["id"] == "captions-lte-figures":
             assert f"'{rule['id']}'" in JS, rule["id"]
 
 
 def test_the_inactive_track_dims_by_two_configured_amounts(tmp_path):
-    """Not one number: a keyed page carries eight or ten body zones against two
-    or three figure boxes, so the zone layer has to go much quieter under the
-    figure track than the figure layer does under the zone track."""
+    """A page has many more zones than figure boxes, so the zones dim further."""
     view = (cfg().get("figures") or {}).get("view") or {}
     assert 0 < view["dim_zones"] < view["dim_figs"] < 1
     scans(tmp_path, "1-048")
@@ -626,32 +550,21 @@ def test_the_inactive_track_dims_by_two_configured_amounts(tmp_path):
 
 
 def test_the_page_says_which_track_the_pointer_is_on(tmp_path):
-    """The toggle's visible consequence is that something *stops* — the zone
-    preview no longer follows the cursor — so without a mode readout pressing it
-    reads as the editor freezing. Four independent tells, because one that a
-    later edit removes leaves the same confusion.
-    """
+    """On the toggle the zone preview stops following the cursor, which without these
+    reads as the editor freezing."""
     scans(tmp_path, "1-048")
     html = render_html("1-048", tmp_path, cfg())
     assert "id='track'" in html                 # a pill in the topbar
     assert "figure track — drag" in JS          # narrated on the switch
     assert "trackChips" in JS                   # the inactive half dims
     assert "S.hoverX" in JS                     # a crosshair, not a single rule
-    # …and the chips declare which keyboard they belong to, or the panel cannot
-    # say which half is live.
+    # The chips say which keyboard they belong to.
     assert "data-track='zone'" in html and "data-track='fig'" in html
 
 
 def test_a_committed_figure_box_can_be_resized_and_moved(tmp_path):
-    """The one place the figure track was worse than the zone track: a box could
-    only be deleted and drawn again, where a zone has had edge handles and
-    `Shift+Arrow` since it existed.
-
-    Eight handles rather than four corners, and that is the substantive choice —
-    a caption's *height* is the commonest correction, because the box was drawn
-    round the wrong number of printed lines, and only an edge handle changes
-    height alone.
-    """
+    """Eight handles, not four corners: a caption's height is the commonest correction,
+    and only an edge handle changes height alone."""
     assert "HANDLES" in JS and "resizeTo" in JS
     assert "'nw'" in JS and "'n'" in JS and "'se'" in JS
     assert "S.figMove" in JS                    # shift-drag translates
@@ -659,24 +572,16 @@ def test_a_committed_figure_box_can_be_resized_and_moved(tmp_path):
 
 
 def test_an_armed_corner_owns_the_next_click(tmp_path):
-    """Handles and the armed corner both want the click, so one has to yield.
-
-    The corner wins: it is mid-gesture and the handle is not. Without this a
-    caption whose opposite corner fell near an existing box would refuse to
-    finish, and nothing on screen would explain why.
-    """
+    """Otherwise a caption whose opposite corner fell on an existing box's handle could
+    not be finished."""
     assert "S.figGrab = S.figPending ? null : handleAt(p);" in JS
     assert "S.figPending ? null : handleAt(pt)" in JS
 
 
 def test_the_unaccounted_ink_stays_outside_the_dimming(tmp_path):
-    """The one piece of zone-track furniture that must not fade on the figure
-    track: a band no zone accounts for is very often the undeclared picture you
-    are about to draw, which is exactly how `1-191` surfaced. Held by source
-    order, since the dimming is an SVG group and the hatching has to close it
-    first — a `</g>` moved below the bands would dim them with everything else,
-    and nothing else in this repo would notice.
-    """
+    """A band no zone accounts for is often the undeclared picture you are about to
+    draw (1-191). Held by source order: the dimming is an SVG group, and must close
+    before the hatching."""
     opened = JS.index("<g opacity=")
     closed = JS.index("parts.push('</g>')")
     hatch = JS.index('id="hatch"')
@@ -693,15 +598,9 @@ def test_the_figure_types_are_listed_with_their_keys(tmp_path):
 
 
 def test_an_absent_exemption_key_leaves_the_rulings_standing(tmp_path):
-    """**Absent is not empty**, for both exemption layers. `set_exempt` and
-    `set_ink_exempt` pop the page's entry and rewrite their JSON with no `.prev`
-    and no journal, so a route reading silence as "clear it" destroys a human's
-    rulings with nothing to fall back on.
-
-    `exclude_unset=True` on the route is the other half of this and does nothing
-    on its own: `payload.get("exempt") or []` collapsed the two back together
-    immediately afterwards, which is how the same defect survived being fixed for
-    `figs` one commit earlier."""
+    """Absent is not empty: `set_exempt` and `set_ink_exempt` keep no `.prev`, so a
+    ruling cleared by silence is lost. The route's `exclude_unset=True` is not enough
+    alone; `payload.get("exempt") or []` would merge the two again."""
     scans(tmp_path, "1-048")
     zone = {"label": "MainZone-P", "y0": 600, "y1": 900, "column": 0}
     ui.save_payload({"ref": "1-048", "zones": [zone], "exempt": ["rank-monotone"],
@@ -710,16 +609,12 @@ def test_an_absent_exemption_key_leaves_the_rulings_standing(tmp_path):
     assert zn.load_exempt(tmp_path) == {"1-048": ["rank-monotone"]}
     assert zn.load_ink_exempt(tmp_path).get("1-048")
 
-    # A save mentioning neither key: both rulings stand.
     ui.save_payload({"ref": "1-048", "zones": [zone]}, tmp_path, cfg())
     assert zn.load_exempt(tmp_path) == {"1-048": ["rank-monotone"]}
     assert zn.load_ink_exempt(tmp_path).get("1-048")
 
 
 def test_an_explicit_empty_exemption_still_clears(tmp_path):
-    """Clearing is a real act and stays available. An exemption is a ruling that
-    can be re-asserted by making it again — which is why this layer gets the route
-    guard and not the store flag `save_lines` carries."""
     scans(tmp_path, "1-048")
     zone = {"label": "MainZone-P", "y0": 600, "y1": 900, "column": 0}
     ui.save_payload({"ref": "1-048", "zones": [zone], "exempt": ["rank-monotone"],

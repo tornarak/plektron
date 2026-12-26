@@ -1,20 +1,8 @@
-"""Pages a human ruled not a text page, in the reading view.
+"""Pages a human ruled not a text page, in the reading view. They never get a `tei/`
+page, and the edition serves them all the same.
 
-`dispatch.py` refuses an exempt page for both the ground-truth and the collation
-tracks, so no amount of transcription will ever produce a `tei/` page for one.
-Left out of the edition they would take every plate, foldout and piece of front
-matter with them, silently — 115 pages of this book.
-
-**The kind is read, never inferred** — `zones.LEAF_KINDS`, written by a human in
-`zones edit` at the raster. The rule used to be thin because nothing witnessed
-anything finer: figures if the figure store had boxes here, the whole scan if it
-had none. That is a fact about a *different store*, and under it a blank verso
-and the volume's folding map were the same page — which is what the change fixed
-and what several tests here now assert the other way round.
-
-What has not changed is the boundary. Nothing derives a kind from figure boxes,
-from a neighbouring leaf, or from what the page looks like; a leaf in no kind
-list is not a leaf at all and renders as it always did.
+The kind is read (`zones.LEAF_KINDS`), never inferred from figure boxes, from a
+neighbouring leaf or from what the page looks like.
 """
 from __future__ import annotations
 
@@ -27,8 +15,7 @@ TEI_NS = "http://www.tei-c.org/ns/1.0"
 
 
 def _exempt_lst(root: Path, *refs: str, kind: str = "plate") -> None:
-    """Rule these leaves, all as one kind. `plate` by default: it is the kind that
-    shows its figure crops, which is what most of these fixtures are about."""
+    """Rule these leaves, all as one kind. A `plate` shows its figure crops."""
     p = root / "gt" / "zones" / f"_{kind}.lst"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text("".join(f"chukchi-{r}.xml\n" for r in refs), encoding="utf-8")
@@ -80,10 +67,8 @@ def _app(root, drafts: bool = False):
 # -- the two shapes -----------------------------------------------------------
 
 def test_an_exempt_page_with_figures_shows_them(tmp_path):
-    # A plate's caption is set rotated *beside* its picture and, per
-    # `figures._gap`, after it across the page — so the caption's x is greater
-    # than the picture's. Placed to the left it pairs with nothing, which is
-    # what this fixture did first.
+    # A plate's caption stands rotated to the right of its picture; to the left it
+    # pairs with nothing (`figures._gap`).
     _exempt_lst(tmp_path, "1-049")
     _fig_alto(tmp_path, "1-049", [
         ("fig_1-049_001", "GraphicZone", 400, 2400, 1800, 900),
@@ -98,9 +83,7 @@ def test_an_exempt_page_with_figures_shows_them(tmp_path):
     assert r.status_code == 200
     assert "/edition/fig/1-049/001.png" in r.text
     assert "/edition/fig/1-049/003.png" in r.text
-    # NFD both sides. `figures.readings` normalizes on read, corpus-wide, so the
-    # served caption carries n + U+0303 where this file's literal is precomposed
-    # — a needle written the natural way simply misses.
+    # The served caption is NFD, and this file's literal is precomposed.
     import re
     import unicodedata
     # The visible words: the native one is a link of its own.
@@ -111,9 +94,7 @@ def test_an_exempt_page_with_figures_shows_them(tmp_path):
 
 
 def test_a_leaf_with_no_figures_shows_the_whole_leaf(tmp_path):
-    """A plate whose boxes nobody has drawn yet, a cover, the map. The kind
-    chooses the framing; `gt/fig/` still decides whether there are crops, so a
-    kind is never allowed to manufacture content the stores do not hold."""
+    """The kind chooses the framing; `gt/fig/` decides whether there are crops."""
     _exempt_lst(tmp_path, "1-050", kind="cover")
     _readings(tmp_path, {})
     _raster(tmp_path, "1-050")
@@ -125,16 +106,7 @@ def test_a_leaf_with_no_figures_shows_the_whole_leaf(tmp_path):
 
 
 def test_a_blank_is_still_served_but_not_at_plate_size(tmp_path):
-    """**The ruling is a claim, so the paper stays reachable.** A page that showed
-    nothing would be asking the reader to take "blank" on trust, and this store's
-    whole discipline is that a claim keeps its evidence beside it — the leaf is
-    served, through the same lightbox as any other image.
-
-    What it does not get is the full measure. This is the case the old design
-    could not express at all: with the shape decided by whether `gt/fig/` had
-    boxes, a blank verso and the volume's folding map were one branch, and the
-    blank took plate width in the middle of a run of pictures somebody was paging
-    through."""
+    """"Blank" is a ruling, and the reader can look at the paper behind it."""
     _exempt_lst(tmp_path, "1-050", kind="blank")
     _readings(tmp_path, {})
     _raster(tmp_path, "1-050")
@@ -146,28 +118,14 @@ def test_a_blank_is_still_served_but_not_at_plate_size(tmp_path):
 
 
 def test_the_page_says_the_kind_the_store_holds_and_no_other(tmp_path):
-    """The mark is on the page, not only in the listing — a URL typed straight in
-    skips the listing. What it says is exactly what the store says.
-
-    This used to assert the opposite: that the page named *no* kind, because none
-    was witnessed anywhere. The words are licensed now, and the property that
-    replaces it is that they are licensed **one at a time** — a leaf ruled `cover`
-    must not also be described as a plate or a map, which is what a template
-    branching on the wrong variable would produce.
-    """
+    """On the page itself, since a typed URL skips the listing."""
     _exempt_lst(tmp_path, "1-001", kind="cover")
     _readings(tmp_path, {})
     _raster(tmp_path, "1-001")
 
     import re
     text = _app(tmp_path).get("/edition/page/1-001").text
-    # The prose only. Scoped rather than searched whole, because `target='_blank'`
-    # on the link to the scan is markup and matched the naive version of this.
-    # **Script bodies are cut first**, for the same reason one step further in:
-    # what is between `<script>` and `</script>` sits between two tags and is not
-    # prose either. The head's anti-flash block is a dozen lines of commented
-    # JavaScript, and a comment there naming `map.js` is not this page calling a
-    # cover leaf a map.
+    # The prose only: the markup has `target='_blank'`, and a script may name `map.js`.
     text = re.sub(r"(?s)<script\b.*?</script>", "", text)
     prose = " ".join(re.findall(r">([^<>]+)<", text)).lower()
     assert "cover" in prose and "title or wrapper leaf" in prose
@@ -176,21 +134,15 @@ def test_the_page_says_the_kind_the_store_holds_and_no_other(tmp_path):
 
 
 def test_a_leaf_the_store_says_nothing_about_falls_back(tmp_path):
-    """A page in no kind list is not a leaf at all, and must render as it always
-    did rather than as an empty branch. This is the state a page is in between
-    being marked in the editor and the kind being saved, and on any corpus whose
-    vocabulary predates this one."""
+    """In no kind list, it gets the ordinary answer for a page with no TEI."""
     _readings(tmp_path, {})
     _raster(tmp_path, "1-001")
-    # No `_exempt_lst` call: the page is in no list, so `page()` never reaches
-    # `_exempt_page` at all and the ordinary not-collated path answers.
     assert _app(tmp_path).get("/edition/page/1-001").status_code == 404
 
 
 # -- the reading order --------------------------------------------------------
 
 def test_prev_next_crosses_an_exempt_page(tmp_path):
-    """Or a reader walking the book falls off it at every illustration."""
     _exempt_lst(tmp_path, "1-050")
     _readings(tmp_path, {})
     _raster(tmp_path, "1-050")
@@ -205,8 +157,6 @@ def test_prev_next_crosses_an_exempt_page(tmp_path):
 
 
 def test_a_page_nobody_ruled_on_still_says_it_has_no_page_yet(tmp_path):
-    """Exemption is a judgement; not-yet-transcribed is an absence. A page that
-    is merely untranscribed must not be dressed up as a decision."""
     _exempt_lst(tmp_path)
     _readings(tmp_path, {})
     _raster(tmp_path, "2-100")
@@ -224,26 +174,22 @@ def _f(n, key):
 
 
 def test_figures_run_in_the_order_the_book_numbers_them(tmp_path):
-    """A rotated plate numbers as the turned page reads: `1-049` runs 3, 1, 2
-    down the sheet and `1-227` runs 2, 4, 1, 3. Position would show a reader
-    Fig. 3 first on a page whose own caption says Fig. 1."""
+    """A rotated plate numbers as the turned page reads: `1-049` runs 3, 1, 2 down the
+    sheet, `1-227` 2, 4, 1, 3."""
     from harness.figures import in_printed_order
     got = in_printed_order([_f("3", "a"), _f("1", "b"), _f("2", "c")])
     assert [f["n"] for f in got] == ["1", "2", "3"]
 
 
 def test_a_page_with_an_unnumbered_figure_keeps_its_geometric_order(tmp_path):
-    """`1-215`. A partial ordering would have to place the unnumbered one, and
-    there is nothing to place it with."""
+    """As on `1-215`; nothing says where the unnumbered one would go."""
     from harness.figures import in_printed_order
     figs = [_f("2", "a"), _f(None, "b"), _f("1", "c")]
     assert [f["key"] for f in in_printed_order(figs)] == ["a", "b", "c"]
 
 
 def test_non_integer_figure_numbers_fall_back_to_position(tmp_path):
-    """Another book may number IV or 12a. Position is honest; inventing a
-    collation order for arbitrary strings is a rule about one book pretending to
-    be general."""
+    """Another book may number IV or 12a."""
     from harness.figures import in_printed_order
     figs = [_f("IV", "a"), _f("II", "b")]
     assert [f["key"] for f in in_printed_order(figs)] == ["a", "b"]

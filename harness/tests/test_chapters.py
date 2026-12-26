@@ -1,10 +1,5 @@
-"""Chapter runs: spans derived from the milestones, and the page that serves one.
-
-The span is a function of two things the book prints — the ToC's order of
-chapters and the leaf each chapter's head is on — so what is held here is that it
-is computed from exactly those, refuses where they do not settle it, and that a
-chapter renders each leaf as that leaf renders alone.
-"""
+"""Chapter runs: spans derived from the ToC's order and the leaf each chapter's head
+is on, and the page that serves one."""
 from __future__ import annotations
 
 import json
@@ -36,8 +31,7 @@ def _opens(cid: str, before: str = "") -> str:
 
 
 def _at(body: str, ident: str) -> int:
-    """Where the element with this id starts, whichever quote it was written with:
-    a mark is macro output, or lxml's serialization inside a joined paragraph."""
+    """Where the element with this id starts. Macros and lxml quote it differently."""
     m = re.search(rf"""id=["']{re.escape(ident)}["']""", body)
     assert m, f"no element with id {ident!r}"
     return m.start()
@@ -53,8 +47,6 @@ def _exempt(root: Path, *refs: str, kind: str = "plate") -> None:
 
 
 def test_a_span_runs_from_one_opener_to_the_leaf_before_the_next(tmp_path):
-    """Pure arithmetic over scan indices, and a leaf with no text in between — a
-    plate — is in the chapter because the binding put it there."""
     _toc(tmp_path, "chI", "chII")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-004", '<pb n="2"/><p>More.</p>')
@@ -70,9 +62,8 @@ def test_a_span_runs_from_one_opener_to_the_leaf_before_the_next(tmp_path):
 
 
 def test_a_title_page_before_the_next_opener_is_not_this_chapters_tail(tmp_path):
-    """A plate the binding put in a chapter stays in it, but a division's title
-    page before the next opener is the next division's (`Отдѣлъ II.`, 1-213, was
-    the last leaf of text 48), and so is a blank beside it."""
+    """A plate stays in the chapter it is bound in, but a title page before the next
+    opener is the next division's (`Отдѣлъ II.`, 1-213), and so is a blank beside it."""
     _toc(tmp_path, "chI", "chII")
     page(tmp_path, "1-003", _opens("chI"))
     _exempt(tmp_path, "1-004")                       # a plate: the chapter's
@@ -86,8 +77,7 @@ def test_a_title_page_before_the_next_opener_is_not_this_chapters_tail(tmp_path)
 
 
 def test_an_untitled_heading_is_shown_bracketed_and_its_address_does_not_move():
-    """The print gives no title (`131.`): the edition's pair, in English and in the
-    book's Russian, for display. The store and the slug keep the empty title."""
+    """The bracketed title is for display; the store and the slug keep the empty one."""
     e = {"id": "n131", "number": "131", "level": 2, "chapter": "II", "title": "",
          "title_en": ""}
     assert chapters.shown(e, "ru")["title"] == "[безъ заглавія]"
@@ -100,8 +90,7 @@ def test_an_untitled_heading_is_shown_bracketed_and_its_address_does_not_move():
 
 
 def test_a_heading_links_to_the_run_it_opens_on_a_leaf_two_runs_share():
-    """Two texts of one chapter on one leaf: text 134's heading on text 133's last
-    leaf (1-395) linked into 133, the first run holding the leaf. It is 134's."""
+    """Text 134 opens on text 133's last leaf, 1-395."""
     runs = [{"id": "n133", "toc_id": "n133", "kind": "chapter", "slug": "ii/133",
              "refs": ["1-390", "1-395"]},
             {"id": "n134", "toc_id": "n134", "kind": "chapter", "slug": "ii/134",
@@ -115,9 +104,8 @@ def test_a_heading_links_to_the_run_it_opens_on_a_leaf_two_runs_share():
 
 
 def test_the_last_chapter_of_a_part_ends_at_its_last_text_leaf(tmp_path):
-    """What follows is the binding's — blanks, the back cover — and a chapter
-    claiming those claims leaves nothing places in it. And a chapter never
-    crosses a part: the next part's opener ends nothing in this one."""
+    """What follows is the binding's (blanks, the back cover), and a chapter never
+    crosses a part."""
     _toc(tmp_path, "chI", "chII")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-009", '<pb n="9"/><p>Last.</p>')
@@ -128,9 +116,6 @@ def test_the_last_chapter_of_a_part_ends_at_its_last_text_leaf(tmp_path):
 
 
 def test_a_draft_opener_counts_and_the_signed_page_wins(tmp_path):
-    """Where a chapter is, is a fact about the text and not about who has read
-    it, so a draft's milestone places it. But the signed page is the text where
-    there is one: a collator who moved the head moves the chapter."""
     _toc(tmp_path, "chI", "chII")
     draft(tmp_path, "1-003", _opens("chI"))
     draft(tmp_path, "1-005", _opens("chII"))          # the generator's guess
@@ -142,8 +127,6 @@ def test_a_draft_opener_counts_and_the_signed_page_wins(tmp_path):
 
 
 def test_a_leaf_with_text_before_the_head_is_shared(tmp_path):
-    """The previous chapter's tail on the opener's own leaf: the leaf is the last
-    of one chapter and the first of the next, and each says so."""
     _toc(tmp_path, "chI", "chII")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-004", _opens("chII", before="<p>The end of one.</p>"))
@@ -153,8 +136,7 @@ def test_a_leaf_with_text_before_the_head_is_shared(tmp_path):
 
 
 def test_the_header_and_comments_are_not_text_before_the_head(tmp_path):
-    """`preceding::` reaches the teiHeader, and the generator writes comments
-    above the first block; neither is a previous chapter's prose."""
+    """`preceding::` reaches both."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI", before="<!-- zone-opens: fresh -->"))
     (run,), _ = chapters.derive(tmp_path)
@@ -162,10 +144,8 @@ def test_the_header_and_comments_are_not_text_before_the_head(tmp_path):
 
 
 def test_a_missing_opener_derives_neither_it_nor_the_chapter_before(tmp_path):
-    """The chapter before ends where the missing one starts, so its end is
-    unknown too. Both stay served a leaf at a time — a span that guessed would
-    put one chapter's text under another's title, and look like one that had
-    not."""
+    """The chapter before ends where the missing one starts, so its end is unknown
+    too. Both are served a leaf at a time."""
     _toc(tmp_path, "chI", "chII", "chIII")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-008", _opens("chIII"))
@@ -195,8 +175,7 @@ def test_the_gate_reports_an_underived_chapter(tmp_path):
 
 
 def test_a_heading_link_lands_on_the_heading(tmp_path):
-    """The milestone is the heading, so the ToC link lands on it rather than at
-    the top of its leaf — and answers where the folio index has no witness."""
+    """Not at the top of its leaf, and with no witness in the folio index."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-004", '<pb n="2"/><p>x</p>')
@@ -216,16 +195,14 @@ def client(tmp_path):
     from harness.web import Sessions, create_app
 
     def make(drafts: bool = False):
-        # `drafts` is accepted and ignored: every page is the edition's now.
+        # `drafts` is accepted and ignored: every page is the edition's.
         return TestClient(create_app(tmp_path, Sessions(root=tmp_path),
                                      editor="edition"))
     return make
 
 
 def test_the_contents_links_a_heading_into_its_chapter(tmp_path, client):
-    """A ToC row links to the heading itself, inside the run that holds it, and
-    needs no folio witness to: neither page here prints a folio the index knows,
-    and before this the row was no link at all."""
+    """Neither page here prints a folio the index knows, and the link needs none."""
     root = tmp_path
     root.joinpath("edition").mkdir(parents=True, exist_ok=True)
     root.joinpath("edition", "toc.json").write_text(json.dumps({"entries": [
@@ -241,8 +218,7 @@ def test_the_contents_links_a_heading_into_its_chapter(tmp_path, client):
 
 
 def test_a_run_with_a_declared_picture_is_headed_by_it(tmp_path, client):
-    """`chapter_images.json`'s picture stands for a run in its link preview and
-    heads it as its hero; a run that declares none shows none."""
+    """`chapter_images.json`'s picture is the run's link preview and its hero."""
     _toc(tmp_path, "chI", "chII")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-004", _opens("chII"))
@@ -266,8 +242,7 @@ def test_a_leaf_redirects_into_its_chapter(tmp_path, client):
 
 
 def test_notes_are_scoped_to_their_leaf(tmp_path, client):
-    """Every leaf numbers its notes from 1; in one document two `note-1`s send
-    every marker to the first."""
+    """Every leaf numbers its notes from 1."""
     _toc(tmp_path, "chI")
     for ref in ("1-003", "1-004"):
         page(tmp_path, ref,
@@ -280,7 +255,7 @@ def test_notes_are_scoped_to_their_leaf(tmp_path, client):
         assert f'id="ref-{ref}-1" href="#note-{ref}-1"' in body
         assert f"id='note-{ref}-1'" in body
     assert 'href="#note-1"' not in body
-    # **Pooled in one foot after the text, grouped by leaf, numbered as printed.**
+    # Pooled in one foot after the text, grouped by leaf, numbered as printed.
     foot = body[body.index("id='foot'"):]
     assert body.index("id='foot'") > _at(body, "leaf-1-004")
     assert foot.count("class='foot-leaf'") == 2
@@ -289,8 +264,7 @@ def test_notes_are_scoped_to_their_leaf(tmp_path, client):
 
 
 def test_notices_and_supplements_are_pooled_once(tmp_path, client):
-    """A notice on two leaves of the chapter is shown once, above the text; a
-    supplement once, below it."""
+    """The notice above the text, the supplement below it."""
     from test_annotation_render import annotation
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI"))
@@ -320,8 +294,7 @@ def test_a_shared_leaf_greys_the_other_chapters_part_and_links_to_it(tmp_path, c
     assert "/edition/chapter/i/chapter-i#leaf-1-004" in two
     grey = two[two.index("<div class='other-text'>"):two.index('id="chII"')]
     assert "Tail of one." in grey
-    # And the leaf opens chapter II, so *next* from chapter I goes there rather
-    # than redirecting back into the chapter it left.
+    # The leaf opens chapter II, so *next* from chapter I goes there.
     r = c.get("/edition/page/1-004", follow_redirects=False)
     assert r.headers["location"] == "/edition/chapter/ii/chapter-ii#leaf-1-004"
 
@@ -346,8 +319,7 @@ def test_a_title_slugs_by_one_rule(title, want):
 
 
 def test_every_heading_in_the_contents_slugs_to_a_safe_address():
-    """Measured over the real ToC, since a title is amended apparatus and the next
-    one with a native form in it should fail here rather than in a copied URL."""
+    """Over the real ToC, whose titles are amended and may gain native forms."""
     import json
     from pathlib import Path
 
@@ -395,8 +367,7 @@ def test_a_title_twice_is_told_apart_by_what_holds_it(tmp_path):
 
 
 def test_twins_nothing_tells_apart_keep_their_ids_and_are_reported(tmp_path):
-    """Two `Names` in one section: no ancestor parts them, and neither may have
-    the address by being first."""
+    """Two `Names` in one section; neither gets the address by being first."""
     toc = _sectioned(tmp_path, (1, "I", "One", "chI"),
                      (2, "I", "Names", "chI.1"), (2, "I", "Names", "chI.2"))
     frags, collisions = chapters.fragments(toc)
@@ -408,9 +379,8 @@ def test_twins_nothing_tells_apart_keep_their_ids_and_are_reported(tmp_path):
 
 
 def test_a_printed_number_parts_twins_and_names_an_untitled_item():
-    """The 1900 Materials numbers its items and titles dozens of them «Сказка.»:
-    the number is what the book tells them apart by, so it leads the address. An
-    item printed with a number and no title still has one."""
+    """The 1900 Materials titles dozens of its numbered items «Сказка.», so the number
+    leads the address. An item with a number and no title still has one."""
     toc = [{"level": 1, "chapter": "I", "number": "I", "title": "Тексты", "id": "secI"},
            {"level": 2, "chapter": "I", "number": "18", "title": "Сказка.", "id": "n18"},
            {"level": 2, "chapter": "I", "number": "30", "title": "Сказка.", "id": "n30"},
@@ -422,8 +392,7 @@ def test_a_printed_number_parts_twins_and_names_an_untitled_item():
 
 
 def test_a_heading_carries_its_fragment_and_its_old_id(tmp_path, client):
-    """The old id stands just before the heading, so a `#chI.1` already out in the
-    world still lands on it."""
+    """So that a `#chI.1` already out in the world still lands."""
     _toc_with_sections(tmp_path)
     page(tmp_path, "1-003", _opens("chI") + '<milestone unit="section" n="chI.1" '
                                             'resp="#mz"/><p>Text.</p>')
@@ -435,9 +404,8 @@ def test_a_heading_carries_its_fragment_and_its_old_id(tmp_path, client):
 
 
 def test_a_chapter_by_number_forwards_to_its_name(tmp_path, client):
-    """`See Chapter XII.` links the number, since the page cannot know the name,
-    and the route forwards it. Its run id is not an address at all: nothing links
-    one, and nothing is kept for an address that changed."""
+    """`See Chapter XII.` links the number, since the page cannot know the name. A run
+    id is not an address."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI"))
     c = client()
@@ -452,8 +420,8 @@ def test_a_chapter_by_number_forwards_to_its_name(tmp_path, client):
 
 
 def test_an_underived_chapters_name_does_not_forward_to_itself(tmp_path, client):
-    """Chapter II never opens, so chapter I has no end and no run: its name is
-    not a page, and resolves as its roman does — to the leaf its head is on."""
+    """Chapter II never opens, so chapter I has no run, and its name resolves to the
+    leaf its head is on."""
     _toc(tmp_path, "chI", "chII")
     page(tmp_path, "1-003", _opens("chI"))
     c = client()
@@ -471,8 +439,8 @@ def test_a_name_the_contents_does_not_hold_is_refused(tmp_path, client, name):
 
 
 def test_shared_text_is_titled_by_the_tocs_neighbour_across_a_gap(tmp_path, client):
-    """Chapter III has no opener, so neither it nor II derives. IV's first leaf carries
-    III's tail, and the nearest derived chapter, I, must not be credited with it."""
+    """III has no opener, so neither it nor II derives. IV's first leaf carries III's
+    tail, not that of I, the nearest derived chapter."""
     _toc(tmp_path, "chI", "chII", "chIII", "chIV")
     page(tmp_path, "1-001", _opens("chI"))
     page(tmp_path, "1-003", _opens("chII"))
@@ -486,8 +454,8 @@ def test_shared_text_is_titled_by_the_tocs_neighbour_across_a_gap(tmp_path, clie
 
 
 def test_a_chapter_with_no_text_of_its_own_derives_no_run(tmp_path):
-    """Its head and the next one's stand together, so there is nothing between them
-    and the arithmetic would give a run of no leaves, which every reader indexes."""
+    """Its head and the next one's stand together. A run of no leaves would break its
+    readers, which all index into it."""
     _toc(tmp_path, "chI", "chII")
     page(tmp_path, "1-003", '<pb n="1"/><milestone unit="chapter" n="chI" resp="#mz"/>'
                             '<milestone unit="chapter" n="chII" resp="#mz"/><p>Text.</p>')
@@ -497,8 +465,8 @@ def test_a_chapter_with_no_text_of_its_own_derives_no_run(tmp_path):
 
 
 def test_sweeps_over_the_text_reach_the_inside_of_a_chapter(tmp_path, client):
-    """A chapter is one entry in the listing and many leaves of text. Search and an
-    entity's mentions are about the text, so neither may walk the listing."""
+    """Search and an entity's mentions walk the leaves, not the listing, where a
+    chapter is one entry."""
     from test_entities import entry
 
     entry(tmp_path, "place:markova", aliases=[("Markova", True)])
@@ -545,9 +513,8 @@ def _paras(body: str) -> list[str]:
 
 
 def test_a_paragraph_the_leaf_break_cut_is_one_paragraph(tmp_path, client):
-    """The next leaf's own witness says it continues — here the zone label, the
-    draft's `zone-opens: continued` — so the two halves are one `<p>`, and the
-    page mark stands inside it at the turn, as Project Gutenberg sets one."""
+    """The next leaf says it continues (`zone-opens: continued`), so the halves are one
+    `<p>` with the page mark inside it."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI") + "<p>The reindeer of the</p>")
     page(tmp_path, "1-004", '<pb n="2"/><!-- zone-opens: continued (z) -->'
@@ -556,17 +523,14 @@ def test_a_paragraph_the_leaf_break_cut_is_one_paragraph(tmp_path, client):
     paras = _paras(body)
     assert ["The", "reindeer", "of", "the", "tundra", "are", "small."] in paras
     assert ["A", "new", "one."] in paras
-    # The page mark stands inside the paragraph, exactly at the turn.
     at = _at(body, "leaf-1-004")
     assert body.rindex("of the", 0, at) > body.rindex("<p", 0, at)
     assert body.index("tundra", at) < body.index("</p>", at)
 
 
 def test_the_turn_carries_a_labelled_page_break(tmp_path, client):
-    """EPUB's page list and a screen reader both read `doc-pagebreak`: an empty
-    element of its own (the role is a separator and may hold no links), labelled
-    with the printed folio and carrying the folio anchor, inside the paragraph
-    where the page turned."""
+    """EPUB's page list and screen readers read `doc-pagebreak`. The element is empty
+    because the role is a separator and may hold no links."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI") + "<p>The reindeer of the</p>")
     page(tmp_path, "1-004", '<pb n="2"/><!-- zone-opens: continued (z) -->'
@@ -591,8 +555,7 @@ def test_a_fresh_paragraph_is_not_joined(tmp_path, client):
 
 
 def test_a_plate_between_the_halves_moves_above_the_paragraph(tmp_path, client):
-    """`tei generate`'s rule for a figure the prose runs past, one level up: the
-    plate goes to the top of the paragraph it interrupted."""
+    """`tei generate`'s rule for a figure the prose runs past."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI") + "<p>Half of a</p>")
     _exempt(tmp_path, "1-004")
@@ -604,8 +567,7 @@ def test_a_plate_between_the_halves_moves_above_the_paragraph(tmp_path, client):
 
 
 def test_a_gap_is_never_joined_across(tmp_path, client):
-    """Nothing says what an unread leaf's text did, so the paragraph before it
-    stays closed."""
+    """Nothing says what an unread leaf's text did."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI") + "<p>Half of a</p>")
     draft(tmp_path, "1-004", '<pb n="2"/><p>hidden</p>')
@@ -617,8 +579,7 @@ def test_a_gap_is_never_joined_across(tmp_path, client):
 
 
 def test_the_listing_keeps_a_chapter_whose_opener_is_unread(tmp_path, client):
-    """The head stands for the run whenever any leaf of it can be shown, or the
-    whole chapter would drop out of the listing for want of its first leaf."""
+    """The head stands for the run whenever any leaf of it can be shown."""
     _toc(tmp_path, "chI")
     draft(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-004", '<pb n="2"/><p>x</p>')
@@ -646,8 +607,7 @@ def _toc_with_sections(root: Path) -> None:
 
 
 def _li(body: str, marker: str) -> str:
-    """The outline row that contains `marker`: from its `<li class='ol-…'>` to
-    the next row's, since a chapter's row holds its sections' `<li>`s."""
+    """The outline row that contains `marker`, with the sections' `<li>`s inside it."""
     outline = body.split("<ul class='outline'>")[1].split("</div>")[0]
     items = re.split(r"(?=<li class='ol-)", outline)[1:]
     hits = [it for it in items if marker in it]
@@ -656,9 +616,6 @@ def _li(body: str, marker: str) -> str:
 
 
 def test_the_index_nests_a_chapters_sections_under_its_row(tmp_path, client):
-    """The index is the printed Contents in the binding's order: a chapter's
-    row links to its run and carries its sections, nested as the Contents
-    nests them, rather than standing as a scan number with a title beside it."""
     _toc_with_sections(tmp_path)
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-005", _opens("chII"))
@@ -668,17 +625,14 @@ def test_the_index_nests_a_chapters_sections_under_its_row(tmp_path, client):
     assert "<span class='toc-num'>I.</span>" in row
     assert "toc-d2" in row and ">Names<" in row
     assert "toc-d3" in row and "Ancient Names" in row
-    # And the sections are the chapter's, not the next chapter's.
     assert "Trade" not in row
     assert body.index("Names and Habitat") < body.index(" Trade</a>")
 
 
 
 def test_a_division_nothing_places_keeps_its_place_and_says_so(tmp_path, client):
-    """Chapter III opens nowhere, so neither it nor chapter II derives a run.
-    Chapter II is still *placed* — its milestone opens it on 1-005, and the
-    row sits on that page. Chapter III is placed by nothing: it is listed where
-    the Contents puts it, after II, marked unlocated, with no leaf claimed."""
+    """III opens nowhere, so neither it nor II derives a run. II's milestone still
+    places it; III is listed where the Contents puts it, with no leaf claimed."""
     _toc(tmp_path, "chI", "chII", "chIII")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-005", _opens("chII"))
@@ -707,8 +661,8 @@ def test_the_outline_heads_each_part(tmp_path, client):
 
 
 def _front(root: Path, *entries: tuple[str, int]) -> None:
-    """A ToC of level-0 divisions, which the folio index places: no run derives
-    from one, so each stands on a page row."""
+    """A ToC of level-0 divisions: no run derives from one, and the folio index places
+    it on a page row."""
     root.joinpath("edition").mkdir(parents=True, exist_ok=True)
     root.joinpath("edition", "toc.json").write_text(json.dumps({"entries": [
         {"level": 0, "chapter": None, "number": None, "title": title,
@@ -788,7 +742,6 @@ def test_the_bar_links_the_books_map_where_it_has_one(tmp_path, client):
 
 
 def test_the_map_opens_as_its_two_layers_where_they_are_built(tmp_path, client):
-    """Half a pair looks like the map and is not it, so the lightbox gets both."""
     from PIL import Image
     _exempt(tmp_path, "1-005", kind="map")
     master = tmp_path / "edition" / "page-img" / "chukchi-1-005.png"
@@ -891,8 +844,6 @@ def test_a_page_does_not_join_when_the_next_entry_is_unplaced(tmp_path, client):
 
 
 def test_a_row_shows_its_folio_and_the_scan_only_where_none_is_known(tmp_path, client):
-    """The scan index is the binding's; a reader locates a division by the page
-    the book prints. A leaf no witness gives a folio keeps its scan."""
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-002", "<p>no folio printed</p>")
@@ -943,9 +894,7 @@ def test_only_the_kinds_the_index_shows_small_have_a_thumbnail(tmp_path, client)
 
 
 def test_a_numbered_text_redirects_to_its_run_naming_no_fragment(tmp_path, client):
-    """`/text/4`, as `№ 4` prints it: to the run, with no fragment of its own, so
-    a commentary note's `#c-12` the reader arrived with survives. A number the
-    ToC does not hold refuses."""
+    """With no fragment of its own, the redirect keeps the `#c-12` a reader came with."""
     tmp_path.joinpath("edition").mkdir(parents=True, exist_ok=True)
     tmp_path.joinpath("edition", "toc.json").write_text(json.dumps({"entries": [
         {"level": 1, "chapter": "I", "number": "4", "title": "Four",
@@ -958,9 +907,8 @@ def test_a_numbered_text_redirects_to_its_run_naming_no_fragment(tmp_path, clien
 
 
 def test_a_shared_leaf_s_other_text_keeps_no_note_ids(tmp_path, client):
-    """Text 3's run opens on the leaf where text 2's notes end. Every text
-    numbers its notes from 1, so text 2's `c-1` there would catch `№ 3, прим. 1`
-    before text 3's own note did."""
+    """Text 3 opens on the leaf where text 2's notes end, and every text numbers its
+    notes from 1: text 2's `c-1` would catch a link to text 3's."""
     tmp_path.joinpath("edition").mkdir(parents=True, exist_ok=True)
     tmp_path.joinpath("edition", "toc.json").write_text(json.dumps({"entries": [
         {"level": 1, "chapter": "I", "number": "2", "title": "Two",

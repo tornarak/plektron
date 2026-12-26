@@ -1,10 +1,7 @@
 """The English translation layer: units keyed by their source, the gate, the render.
 
-What is pinned is the failure the design exists against. English made from text
-since corrected must stop showing (it is keyed by the source's digest, not by its
-place); a native form must reach the English exactly as printed; the rank is
-`#llm` and nothing higher; and a text that keeps no translation renders exactly as
-it did.
+English is keyed by its source's digest, so it stops showing when the source is
+corrected; a native form must reach it exactly as printed; its rank is `#llm`.
 """
 from __future__ import annotations
 
@@ -76,9 +73,8 @@ def test_a_unit_is_a_block_with_prose_in_it(tmp_path):
 
 
 def test_a_form_ruled_the_texts_own_language_is_translated_not_copied(tmp_path):
-    """`ёкнуло`'s diaeresis fires the detector, and the language store rules it
-    Russian. It is prose then: the gate does not demand it verbatim (1-396's
-    English carried "gave a jolt (ёкнуло)" because it did)."""
+    """`ёкнуло`'s diaeresis fires the detector, but the language store rules it
+    Russian, so the gate does not demand it verbatim."""
     word = nfd("ёкнуло")
     text(tmp_path, PAGE.replace(nfd("сердечную"),
                                 f'<foreign xml:lang="ru" resp="#llm">{word}</foreign>'))
@@ -113,9 +109,8 @@ def test_an_english_ending_on_a_form_is_still_the_form(tmp_path):
 
 
 def test_a_stem_the_page_does_not_print_fails_the_gate(tmp_path):
-    """The pilot cut `Роровальгин` out of the printed `Роровальгинѣ`: a form no
-    page prints, written by a model. A Cyrillic word in the English must be a
-    word of the source, or the stem a printed `’` marks off."""
+    """A Cyrillic word in the English must be a word of the source, or the stem a
+    printed `’` marks off."""
     text(tmp_path, PAGE.replace(nfd("сердечную жизнь"), nfd("Роровальгинѣ жизнь")))
     units = english(translation.units(tmp_path, "1-061"))
     units[0]["en"] = nfd("The tale of Роровальгин.")
@@ -128,8 +123,8 @@ def test_a_stem_the_page_does_not_print_fails_the_gate(tmp_path):
 
 
 def test_a_plain_russian_word_left_in_the_english_is_named_not_failed(tmp_path):
-    """Counted for the editor to read, and named, since a count alone cannot say
-    whether the word is one Bogoras discusses or one a translator left."""
+    """Only the editor can say whether Bogoras discusses the word or a translator
+    left it."""
     text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))
     units[0]["en"] = nfd("What a wonder (диво)! Your heart’s life.")
@@ -137,8 +132,7 @@ def test_a_plain_russian_word_left_in_the_english_is_named_not_failed(tmp_path):
     row = translation.check(tmp_path, "1-061")
     assert row["errors"] == [] and row["russian"] == len(row["russian_words"])
     assert {"src": units[0]["src"], "word": nfd("диво")} in row["russian_words"]
-    # The commentary's form is on the reader's native list, so it is native
-    # whatever its glyphs say: this tree has no keying tables to mark it.
+    # Native by the reader's list: this tree has no keying tables to mark it.
     assert FORM not in {w["word"] for w in row["russian_words"]}
 
 
@@ -159,7 +153,6 @@ def test_a_precomposed_file_fails_the_gate(tmp_path):
 
 
 def test_a_corrected_source_orphans_its_english(tmp_path):
-    """The design working: the English for the old words stops matching."""
     text(tmp_path)
     store(tmp_path, english(translation.units(tmp_path, "1-061")))
     text(tmp_path, PAGE.replace(nfd("сердечную"), nfd("сердечнную")))
@@ -189,8 +182,7 @@ def test_untranslated_source_is_never_hidden(tmp_path):
 
 
 def test_the_render_counts_what_it_set_in_english(tmp_path):
-    """The count is what puts the translation's notice on a view: a page or a
-    run carries it wherever it shows English, and only there."""
+    """The count decides whether a view carries the translation's notice."""
     page = text(tmp_path)
     store(tmp_path, [])
     assert tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))[
@@ -217,8 +209,7 @@ def test_the_disclaimer_names_the_models_the_store_records(tmp_path):
 
 
 def test_a_paragraphed_block_renders_as_paragraphs_behind_one_source(tmp_path):
-    """The English's own paragraphs: the first keeps the printed block's indent
-    class, the rest are ordinary paragraphs, and the source stays one block."""
+    """The first keeps the printed block's indent class; the source stays one block."""
     page = text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))
     units[0]["en"] = "What a wonder!\n\nYour heart’s life.¹"
@@ -233,9 +224,8 @@ def test_a_paragraphed_block_renders_as_paragraphs_behind_one_source(tmp_path):
 
 
 def test_a_printed_line_end_in_prose_english_sets_nothing(tmp_path):
-    """A translator copied the print's line ends into prose (1-227: "died\\nof
-    hunger"): each is a space in the view. A footnote keeps its, since a document
-    can be printed line for line (1-048)."""
+    """In prose a copied line end is a space in the view. A footnote keeps its own,
+    since a document can be printed line for line (1-048)."""
     page = text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))
     units[0]["en"] = "What a wonder, what\na wonder!\n\nYour heart’s\nlife."
@@ -248,10 +238,8 @@ def test_a_printed_line_end_in_prose_english_sets_nothing(tmp_path):
 
 
 def test_a_paragraphed_block_the_page_turn_cut_is_joined_across_it():
-    """The chapter view rejoins a paragraph the leaf break cut. With the English
-    in paragraphs of its own, the turn falls between the last English paragraph
-    of one leaf and the first of the next: those two become one, with the mark
-    inside, and the rest follow, English first and the one source after."""
+    """In the chapter view the last English paragraph of one leaf and the first of the
+    next become one, with the leaf mark inside; the one source comes after."""
     from lxml import html as LH
 
     from harness.web import edition
@@ -286,8 +274,7 @@ def test_a_paragraph_break_must_end_a_sentence(tmp_path):
 
 
 def test_only_a_block_of_prose_is_paragraphed(tmp_path):
-    """A commentary note or a footnote is set inline, and a quote's line breaks are
-    its own: a blank line in any of them is an error."""
+    """A commentary note is set inline."""
     text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))
     units[1]["en"] = f"{FORM} “life force.”\n\nSo it is."
@@ -297,8 +284,7 @@ def test_only_a_block_of_prose_is_paragraphed(tmp_path):
 
 
 def test_breaks_only_admits_whitespace_and_nothing_else(tmp_path):
-    """The gate on a pass that only paragraphs: the same words as before, every
-    unit still there, none added."""
+    """The gate on a pass that only sets paragraphs."""
     text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))
     units[0]["en"] = "What a wonder! Your heart’s life."
@@ -334,7 +320,6 @@ def test_the_english_at_a_commit_is_read_from_git(tmp_path):
 
 
 def test_the_commentary_label_is_set_from_its_numbers(tmp_path):
-    """`2 (къ строкѣ 2).` → `2 (line 2).`: the numbers, nothing read off the words."""
     page = text(tmp_path)
     html = tei_html.render(page)["html"]
     assert '<span class="c-n" lang="en">2 (line 2).</span>' in html
@@ -345,10 +330,8 @@ HEAD = nfd("Разсказъ (буквально: правдивая вѣсть)
 
 
 def test_ruling_a_band_a_heading_keeps_its_english(tmp_path):
-    """No ToC entry covers a `rulings/blocks.md` heading, so its words are the
-    unit's own. Ruled, the band keeps the digest it had as a paragraph: the
-    English made for the paragraph still matches the heading. A bare `<label>`,
-    the head the ToC joined, is still not source."""
+    """A `rulings/blocks.md` heading keeps the digest it had as a paragraph. A bare
+    `<label>`, the head the ToC joined, is not source."""
     text(tmp_path, PAGE.replace("<pb n=\"5\"/>", f"<pb n=\"5\"/><p>{HEAD}</p>"))
     store(tmp_path, english(translation.units(tmp_path, "1-061")))
     for kind in ("heading", "title"):
@@ -368,19 +351,17 @@ def test_a_ruled_heading_sets_its_english_with_the_print_behind_it(tmp_path):
     html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
     assert ('<h3 class="block-head"><span lang="en">A story (literally: truthful '
             'tidings).</span><span class="src" lang="ru">') in html
-    # Without its English it is marked untranslated and never hidden.
     store(tmp_path, [])
     html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
     assert '<h3 class="block-head"><span class="untranslated" lang="ru">' in html
-    # And a text with no store sets the print alone, as The Chukchee always has.
+    # A text with no store sets the print alone.
     html = tei_html.render(page)["html"]
     assert f'<h3 class="block-head">{HEAD}</h3>' in html
 
 
 def test_a_notes_way_back_lands_on_the_marker_the_reader_sees(tmp_path):
-    """The foot links back to `#ref-1`. On the source's marker, behind the toggle
-    and hidden, "back" went nowhere in the English view; the id is the English
-    marker's, and the source's keeps none, so there is one."""
+    """The foot links back to `#ref-1`. The id is on the English marker alone, the
+    source's being hidden behind the toggle."""
     page = text(tmp_path)
     units = translation.units(tmp_path, "1-061")
     en = [{"src": u["src"], "kind": u["kind"],
@@ -394,8 +375,8 @@ def test_a_notes_way_back_lands_on_the_marker_the_reader_sees(tmp_path):
 
 
 def test_a_table_cell_is_a_unit_of_its_own(tmp_path):
-    """`1-202`'s column heads: a Russian cell is translated, a cell that is all
-    native form is not, and a list item holding a nested list is its parts."""
+    """As `1-202`'s column heads. A cell that is all native form is no unit, and a list
+    item holding a nested list is its parts."""
     page = text(tmp_path, PAGE.replace("<pb n=\"5\"/>", (
         '<pb n="5"/><table resp="#llm" source="patches/x.xml"><row role="label">'
         f'<cell><foreign xml:lang="ckt">{FORM}</foreign>.</cell>'
@@ -414,9 +395,8 @@ def test_a_table_cell_is_a_unit_of_its_own(tmp_path):
 
 
 def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
-    """After a Chukchi form's first occurrence the English sets its spelling in the
-    other text: upright where that text prints it, `cf.` where only a near form
-    is printed, `*` where the spelling is imputed. Each is titled as rule output."""
+    """The counterpart is the form's spelling in the other text: plain where that text
+    prints it, `cf.` where it prints only a near form, `*` where it is imputed."""
     page = text(tmp_path, PAGE.replace(
         nfd("Что за диво"), nfd(f'<foreign xml:lang="ckt">{FORM}</foreign> диво')))
     units = english(translation.units(tmp_path, "1-061"))
@@ -439,9 +419,7 @@ def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
 
 
 def test_a_native_form_in_the_english_is_set_as_the_source_sets_it(tmp_path):
-    """Crimson in the Russian and plain an inch away in the English was the same
-    word marked once: the English copy is the form's own span, and a link to its
-    card where the lexicon holds one, with or without counterparts."""
+    """The form's own span, and a link to its card where the lexicon holds one."""
     page = text(tmp_path, PAGE.replace(
         nfd("Что за диво"), nfd(f'<foreign xml:lang="ckt">{FORM}</foreign> диво')))
     units = english(translation.units(tmp_path, "1-061"))
@@ -469,8 +447,6 @@ def test_a_unit_lists_the_entity_links_its_source_carries(tmp_path):
 
 
 def test_every_mention_is_marked_once_in_the_sources_order(tmp_path):
-    """The English marks where each source link lands; one it does not mark, one
-    out of order, and a marker naming nothing in the source each fail."""
     text(tmp_path, LINKED)
     units = english(translation.units(tmp_path, "1-061"))
     tan = nfd("Таньги")
@@ -494,9 +470,8 @@ def test_every_mention_is_marked_once_in_the_sources_order(tmp_path):
 
 
 def test_the_english_carries_the_sources_links_and_finds_none_of_its_own(tmp_path):
-    """A marked word takes the source span's identity and rank; a name the English
-    writes unmarked is not linked, alias or not; a Chukchi form that is also a
-    name keeps its counterpart, set after the link and never inside it."""
+    """A marked word takes the source span's identity and rank; an unmarked name is not
+    linked; a counterpart is set after the link, never inside it."""
     page = text(tmp_path, LINKED)
     units = english(translation.units(tmp_path, "1-061"))
     tan = nfd("Таньги")
@@ -547,8 +522,7 @@ def test_marks_only_admits_markers_and_nothing_else(tmp_path):
 
 
 def test_a_translation_that_is_not_json_is_a_state_of_the_census_not_a_crash(tmp_path):
-    """An interrupted write leaves the file truncated; `corpus state` reports the
-    page `unreadable` rather than dying, and `translation check` fails it."""
+    """As an interrupted write leaves it."""
     from harness import pipeline
     text(tmp_path)
     p = store(tmp_path, english(translation.units(tmp_path, "1-061")))
@@ -563,7 +537,7 @@ def test_a_settled_hyphen_leaves_the_english_up_and_a_changed_letter_does_not():
 
 def test_an_erratum_leaves_the_english_up_and_shows_the_print_beside_it(tmp_path):
     """The text reads the correction; the print is in the lettered note, whose marker
-    stands on the English, the source being behind the toggle."""
+    stands on the English."""
     p = text(tmp_path)
     store(tmp_path, english(translation.units(tmp_path, "1-061")))
     before = translation.units(tmp_path, "1-061")[0]

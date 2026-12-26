@@ -1,48 +1,13 @@
 """Every prose figure that counts a store, against the store's own reader.
 
-The pass that wrote this had just corrected the authorities numbers at **two
-sites of eighteen**, having found the other sixteen only by grepping the literal
-rather than trusting a list. Before that, `docs/edition.md` carried "466 of 738"
-alias rows where the store holds 439 of 711 — a wrong figure produced by a
-markdown scrape that counted 27 empty `| | | no | |` placeholder rows which
-`entities.load` correctly rejects, written *during* the pass that was fixing
-wrong figures. A number a human maintains by hand goes stale silently, and
-prose is where this project keeps its reasoning, so a stale number here is a
-wrong premise for the next decision.
+Each claim names one document, the regex that anchors the figure in its sentence, and
+the reader that answers it. A table and not a sweep, because a regex cannot tell a live
+count from a historical one.
 
-**Only a figure with a machine-readable source of truth is gated**, which is
-`test_model_manifest.py`'s rule and the reason it holds where a general
-number-sweep would not. Each entry below names one claim site, the regex that
-anchors it in its own sentence, and the reader that answers it. Nothing is
-scraped corpus-wide.
-
-**A live count and a historical one are indistinguishable to a regex.** The METS
-anecdote in `docs/rasters.md`, `harness/README.md` and `harness/VERBS.md` says a
-manifest "manifested 20 files against a store of 663" — a fact about a moment,
-which must *not* track the live store. That is why this is an explicit table and
-not a sweep, and it is the same blind spot `test_doc_refs.py`'s `PATH_RE` has
-from the other direction: what a pattern cannot see, a person has to declare.
-
-**Only a figure counting a CLOSED set belongs here at all**, and that rule was
-learned from the one entry that broke. `edition/entities/` grows every time somebody
-writes an entity, so gating a prose count of it meant retyping a number into
-`docs/pipeline.md` on every pass — keeping a figure correct in a place CLAUDE.md
-says no figure belongs: *"counts deliberately absent — they go stale in a file
-nothing regenerates."* A gate that maintains a defect reads as diligence. The
-sentence lost its number and made the same argument; the claim was deleted, not
-repaired. What is left counts the book's own bibliography and sigla, the rasters
-the three PDFs hold, and the pages carrying figures — sets that move only when
-the artifact is re-read, which is when a human is looking at the sentence anyway.
-
-**And a figure belongs in ONE document**, the one the CLAUDE.md precedence table
-says owns the store. This gate held the works and sigla totals at three sites
-each and was thereby maintaining the triplication rather than surfacing it —
-*"a fact stated twice is a defect"* — so `harness/README.md` and
-`harness/VERBS.md` now argue without the numbers and name `docs/apparatus.md`,
-which owns them. Six claim sites went; no argument did.
-
-**`gt/ocr` is deliberately absent.** No doc states its size as a live claim, and
-this gate does not invent one.
+A figure belongs here only if the set it counts is closed: the book's bibliography and
+sigla, the rasters, the pages with figures. For a set that grows, like the entities,
+delete the figure from the prose. And a figure stands in one document, the one that owns
+the store.
 """
 from __future__ import annotations
 
@@ -60,9 +25,8 @@ WORKSPACE = PROJECT.parent
 
 # --------------------------------------------------------------- the readers
 #
-# Each answers through the store's own parser, never a scrape of its file. That
-# rule is what the alias figure cost when it was broken: `entities.load` rejects
-# a row with no form, and a regex over the markdown does not.
+# Each answers through the store's own parser where it has one, never a scrape: a regex
+# over the markdown counts rows the parser rejects.
 
 def _glob(rel: str) -> int:
     return len(list((PROJECT / rel).glob("chukchi-*.xml")))
@@ -111,27 +75,8 @@ CLAIMS = (
           r"scans/\s+the (\d+) rasters, 300 dpi", derived=True),
     Claim("docs/apparatus.md", "fig_pages",
           r"The (\d+) pages with figures have been segmented"),
-    # **`edition/entities/` is deliberately absent, and its removal is the rule this
-    # table now states.** It was the one claim here counting a store under
-    # active growth, so it was also the only one that ever went stale — every
-    # entity written broke it, and the repair was always to retype a number
-    # into prose that CLAUDE.md says should not carry one: "counts deliberately
-    # absent — they go stale in a file nothing regenerates." The sentence it
-    # anchored argues that the encyclopedia runs ahead of collation, and
-    # "hundreds of entries against zero collated pages" argues it exactly as
-    # well while being true forever. A gate that keeps a number correct in a
-    # place the number does not belong is maintaining the defect.
-    #
-    # What stays below all counts a **closed set** — the book's own bibliography
-    # and sigla, the rasters the three PDFs hold, the pages that carry figures.
-    # Those move when the artifact is re-read, which is when a human should be
-    # looking at the sentence anyway. **The test for whether a figure belongs
-    # here is not "can a reader answer it" but "is the set it counts closed";
-    # for an open one, delete the figure rather than gate it.**
-    #
-    # The two authorities quantities that are routinely confused: `source.count`
-    # is the folios 3-9 list, the record count includes the unprinted
-    # `jochelson1905`. Both are gated, at the sentence that distinguishes them.
+    # Easily confused: `source.count` is the folios 3-9 list, and the record count
+    # includes the unprinted `jochelson1905`.
     Claim("docs/apparatus.md", "works_printed",
           r"front\.authorities-quoted`\): \*\*(\d+) works\*\*"),
     Claim("docs/apparatus.md", "works_records",
@@ -140,16 +85,6 @@ CLAIMS = (
           r"one entry per volume — (\d+) printed\n?\s*sigla"),
     Claim("docs/apparatus.md", "sigla_rows",
           r"sigla, (\d+) `cited_as` entries"),
-    # **`harness/README.md` and `harness/VERBS.md` are absent, and that is the
-    # routing table being obeyed rather than a gap.** Those two documents each
-    # restated the works and sigla totals — the same four numbers written in
-    # three places, which CLAUDE.md calls a defect outright, and which this
-    # gate was quietly maintaining instead of exposing. `docs/apparatus.md`
-    # owns the apparatus stores; both now make their argument without the
-    # figures and name the owner, so the count exists once and is checked once.
-    # Six claim sites went with them, and nothing about the sentences' meaning
-    # did: "sigla outnumber the names they share" is the same argument as
-    # "67 sigla share 42 names" for every purpose a reader of a module map has.
 )
 
 
@@ -159,10 +94,8 @@ def _text(doc: str) -> str:
 
 @pytest.mark.parametrize("c", CLAIMS, ids=lambda c: f"{c.doc}:{c.key}")
 def test_the_claim_is_still_where_the_gate_looks(c: Claim):
-    """**The guard on the guard.** A regex that stops matching is a gate that
-    silently checks nothing, which is worse than no gate — it reads as coverage.
-    If this fails, the prose was reworded: re-anchor the pattern, do not delete
-    the entry."""
+    """If this fails the prose was reworded: re-anchor the pattern, do not delete the
+    entry."""
     assert re.search(c.pattern, _text(c.doc)), (
         f"{c.doc}: nothing matches {c.pattern!r} any more. The sentence stating "
         f"{c.key!r} was reworded or removed, so this gate has stopped checking "
@@ -182,9 +115,7 @@ def test_the_figure_matches_the_store(c: Claim):
 
 
 def test_every_reader_answers():
-    """A count that raises or returns zero would make its claim vacuously
-    checkable, so the readers are exercised on their own before anything leans
-    on them. `scans` is exempt: derived, and legitimately absent."""
+    """`scans` is exempt: derived, and absent from a clone."""
     for key, fn in COUNTS.items():
         if key == "scans" and not (PROJECT / "scans").exists():
             continue
@@ -192,10 +123,8 @@ def test_every_reader_answers():
 
 
 def test_the_two_authorities_quantities_are_not_the_same_number():
-    """73 and 74 have been conflated repeatedly, in both directions, and a gate
-    that happened to pass because they were equal would be no gate at all. The
-    difference is `source.unprinted` — `jochelson1905`, cited 36 times in parts
-    2 and 3 and impossible in part 1's list."""
+    """The difference is `source.unprinted`: `jochelson1905`, cited in parts 2 and 3 and
+    too late for part 1's list."""
     doc = json.loads((PROJECT / "edition" / "authorities.json").read_text("utf-8"))
     assert COUNTS["works_records"]() == \
         COUNTS["works_printed"]() + len(doc["source"]["unprinted"])
@@ -203,7 +132,5 @@ def test_the_two_authorities_quantities_are_not_the_same_number():
 
 
 def test_sigla_rows_exceed_the_names_they_resolve():
-    """The reason the resolution table has more rows than sigla: a siglum
-    printed across several volumes is a row per volume. If these ever became
-    equal the `52 over 34` sentences would be true by coincidence."""
+    """A siglum printed across several volumes is a row per volume."""
     assert COUNTS["sigla_rows"]() > COUNTS["sigla_names"]()

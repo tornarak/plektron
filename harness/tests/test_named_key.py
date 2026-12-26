@@ -1,22 +1,8 @@
-"""A `note` that names a lexicon key the line then types by hand.
+"""A `note` that names a lexicon key while the line's form is typed by hand.
 
-The failure this arm exists for: a reader looks a form up, gets a key, writes the
-key into its `note` as corroboration for its own reading — and retypes the word by
-hand anyway. It gets the store's agreement without the store's characters, which
-is backwards in both directions at once. A handle *supplies characters*; the
-contract says in as many words that it "is never how a doubt is settled". Chapter
-XX produced eight instances on five pages: `3-088` wrote `Matches lexicon key
-{Ai'g.i_nto}` into three notes and typed all three by hand, `3-094` wrote `Cf.
-lexicon key taka'lhi_n` beside a hand-typed `takaˊlhɪn`.
-
-**The negative is the load-bearing test here**, and it is `test_a_page_that_reads_
-against_the_corpus_is_silent`. A reader whose page disagrees with a ratified form
-is doing exactly what the contract asks — key what you see, say in `note` what the
-corpus holds — and an arm that scolded it would be pressure to stop looking at the
-raster, which is the objection `_handle_issues` records against the general form of
-this check. It survives that objection only because it tests the *expansion against
-the line* rather than testing whether a key was mentioned: where the page and the
-corpus differ, the expansion is not in `text` and nothing fires.
+The check compares the key's expansion with the line, not the mention of a key: a
+reader whose page differs from the corpus is right to say so in a note, and must not
+be flagged (`test_a_page_that_reads_against_the_corpus_is_silent`).
 """
 from __future__ import annotations
 
@@ -35,21 +21,14 @@ from harness.proposal_check import (
 
 
 def nfd(s: str) -> str:
-    """**Every literal in this file goes through here.** The corpus is NFD
-    (`keying_spec.md` §1) and an editor composes `ê` to one codepoint, so a
-    literal asserted in NFC is asserted about a string the project never holds —
-    and `form in text` is exactly the comparison that fails silently on it."""
+    """Every literal here goes through this: an editor may save `ê` composed, and the
+    corpus is NFD."""
     return unicodedata.normalize("NFD", s)
 
 
 def _bucket(key: str, form: str, refs: list[str]) -> dict:
-    """One bucket in `lookup.index`'s full shape.
-
-    Complete rather than minimal, and that is load-bearing: `expand` reads only
-    `form`, so a thin stub passed every test here until the `search` fallback
-    started running on the refusal path and died on `count`. A fixture that
-    happens to satisfy the code path under test is not a fixture for the module.
-    """
+    """One bucket in `lookup.index`'s full shape: `expand` reads only `form`, but the
+    `search` fallback reads `count` too."""
     entry = {"form": nfd(form), "count": len(refs) * 2,
              "refs": refs, "lines": []}
     return {"forms": {key: entry}, "refs": refs}
@@ -85,20 +64,18 @@ class TestItFires:
         assert out[0]["token"] == "takaˊlhɪn"
 
     def test_a_brace_in_a_note_is_the_same_finding(self):
-        # `3-088`'s shape. A brace does nothing in a note, so one there is a handle
-        # the reader wrote down and then declined to use.
+        # As on `3-088`. A brace does nothing in a note.
         out = _issues("the noun takaˊlhɪn (“mate”)",
                       "Matches lexicon key {taka'lhi_n} -> takaˊlhɪn; confirmed 4x.")
         assert len(out) == 1
 
     def test_it_advises_and_never_gates(self):
-        # A handle is a saving, not a reading: the text is already correct, so a
-        # reader cannot make this go away by looking harder at the page.
+        # The text is already correct.
         out = _issues("takaˊlhɪn", "Cf. lexicon key taka'lhi_n.")
         assert [i["severity"] for i in out] == [ADVISORY]
 
     def test_a_second_key_on_a_line_that_used_a_first(self):
-        # Per-key, not per-line: a page using handles elsewhere gets no amnesty.
+        # Per key, not per line.
         out = _issues("Kɪntaˊ and takaˊlhɪn",
                       "keys {ke'let} and {taka'lhi_n}", as_typed="{ke'let}")
         assert len(out) == 1
@@ -106,10 +83,7 @@ class TestItFires:
 
 class TestItStaysQuiet:
     def test_a_page_that_reads_against_the_corpus_is_silent(self):
-        # `3-085`/`3-092`/`3-103`: the reader read its own page, found it differs
-        # from the ratified form, kept what it saw and said so. The expansion is
-        # absent from `text`, so nothing fires — the whole reason the arm compares
-        # the expansion to the line instead of noticing the mention.
+        # As on `3-085`, `3-092` and `3-103`.
         assert _issues("the noun takaˊlhin (“mate”)",
                        "Corpus holds taka'lhi_n -> takaˊlhɪn; this page sets "
                        "plain i. Keyed as read.") == []
@@ -123,8 +97,7 @@ class TestItStaysQuiet:
         assert _issues("takaˊlhɪn", "dot below g confirmed at 4x.") == []
 
     def test_a_lookup_that_returned_nothing(self):
-        # `3-087`, `3-091`, `3-098`: the commonest note mentioning the lexicon at
-        # all says the lookup found nothing. It names no key, so it cannot fire.
+        # As on `3-087`, `3-091` and `3-098`: the note names no key.
         assert _issues("gɪnaˊn", "lexicon lookup returned no match; keyed by "
                                  "hand from the raster.") == []
 
@@ -135,12 +108,8 @@ class TestItStaysQuiet:
 
 
 class TestTheTrigger:
-    """What makes a note worth building the corpus index for.
-
-    The predicate is a cost gate, so a miss here is silent: the arm never runs and
-    nothing says it didn't. That is why the mark test backs the word list up — a
-    list of the phrasings one chapter happened to use is a sample, not a rule.
-    """
+    """What makes a note worth building the corpus index for. A miss here is silent,
+    so a key's own marks trigger it as well as the word list."""
 
     @pytest.mark.parametrize("note", [
         "Cf. lexicon key taka'lhi_n.",
@@ -166,8 +135,7 @@ class TestTheTrigger:
         assert not could_name_key(note)
 
     def test_the_apostrophe_alone_is_not_a_mark(self):
-        # `don't` is a key-shaped token under `_NOTE_KEY` and must not by itself
-        # make every English note pay for an index build.
+        # Or every English note with a `don't` would build the index.
         assert _NOTE_KEY.match("don't")
         assert not _KEY_MARK.search("don't")
 
@@ -188,8 +156,7 @@ class TestTheIndexIsLazy:
         assert calls == []
 
     def test_a_note_whose_only_token_is_already_a_used_handle(self):
-        # Trips the trigger and yields a candidate, but the line used that very
-        # handle — so there is nothing to resolve and no reason to walk the corpus.
+        # The note triggers, but the line used that very handle.
         calls = []
 
         def loader():
@@ -218,13 +185,10 @@ class TestTheIndexIsLazy:
 
 class TestANoteMayNameTheQueryNotTheKey:
     """`3-142`: "lexicon lookup 'Cepa't' returned no key" beside five hand-typed
-    `Čêpaˊt` — a query that does return the key, `C^e+pa't`.
+    `Čêpaˊt`, though that query returns the key `C^e+pa't`.
 
-    `expand` needs the key itself, so the first pass is blind to a note that
-    quotes what the reader typed at the tool rather than what the tool printed
-    back. `search` reduces both sides and lands on it. Only a single usable row
-    counts: two rows mean the corpus offers a choice, and picking one would make
-    this arm the thing that settles a spelling.
+    `expand` needs the key itself; `search` also takes the query. Only a single usable
+    row counts: with two, picking one would settle a spelling.
     """
 
     def _issues(self, text, note):
@@ -239,8 +203,6 @@ class TestANoteMayNameTheQueryNotTheKey:
         assert len(out) == 1
 
     def test_it_names_what_the_note_wrote_and_the_key_both(self):
-        """Reporting only the key would have this arm misquote the proposal — the
-        very failure it exists to report."""
         out = self._issues(
             "Čêpaˊt lost a few animals",
             "lexicon lookup 'Cepa't' returned no key.")
@@ -249,24 +211,13 @@ class TestANoteMayNameTheQueryNotTheKey:
         assert "reaches the key" in out[0]["issue"]
 
     def test_a_query_whose_form_the_line_lacks_is_silent(self):
-        """The disagreement case survives the widening: the reader read its own
-        page, and the ratified form is not what the line holds."""
         assert self._issues("Cepat lost a few animals",
                             "lexicon lookup 'Cepa't' returned no key.") == []
 
 
 class TestTheCorpusIsWalkedOncePerRun:
-    """`expand` and `index` build the corpus index when not given one, and the
-    walk is 2.4s at 645 pages. Three callers used to trigger it per *line* or per
-    *page*; all three now take an index from the caller above them.
-
-    The worst was `_handle_issues`, which calls `expand` for every line carrying
-    `as_typed` — so the verb was slowest on the pages using handles properly, the
-    thing the contract asks for. `3-143`'s nine handles cost 26 seconds.
-
-    These assert the plumbing rather than a duration: a timing test would be
-    flaky, and what actually regresses is someone dropping the `idx=` argument.
-    """
+    """`expand` builds the corpus index, some seconds' work, when not given one. A
+    dropped `idx=` argument breaks nothing else, so the builds are counted."""
 
     def _count_builds(self, monkeypatch) -> list:
         """Every real call to `lookup.index`, however reached."""
@@ -282,8 +233,6 @@ class TestTheCorpusIsWalkedOncePerRun:
         return builds
 
     def test_five_lines_carrying_handles_walk_once(self, monkeypatch):
-        """The regression that mattered. Drop the `idx=` from `_handle_issues`'
-        `expand` call and this counts five walks instead of one."""
         from harness.proposal_check import _handle_issues, _lexicon_loader
 
         builds = self._count_builds(monkeypatch)

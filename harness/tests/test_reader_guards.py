@@ -1,24 +1,11 @@
-"""The reader guards decide; a test is what says they decide the same thing twice.
+"""The subagent guards: PreToolUse hooks that answer `permissionDecision: allow` on the
+calls they have checked, so they alone stand between an agent and the corpus stores.
 
-Both subagent guards (`groundtruth-reader`, `moll-reader`) are PreToolUse hooks that
-return `permissionDecision: allow` on calls they have checked, rather than exiting 0
-and deferring. That is the difference between a batch of six readers running and a
-human answering forty prompts, and it means the hooks are now the only thing standing
-between an agent and the corpus stores — a deferral would at least have asked. Nothing
-exercised them before this file: they were shell scripts, edited by hand, whose
-failure mode is silent (a `case` arm that never matches blocks nothing) and whose
-other failure mode is worse (an over-broad arm that `allow`s the store it was written
-to protect).
+Per guard: the allowed calls run without a prompt (exit 0 *and* a decision on stdout),
+the refusals fire, and they cannot be walked around with `..`, a pipe or `--all`.
 
-Three properties per guard, and they are the three ways a hook of this shape breaks:
-
-1. **The allowed calls are allowed without a prompt** — exit 0 *and* a decision on
-   stdout. Exit 0 alone is the old behaviour and is what this work removed.
-2. **The refusals fire**, each on the tree it names.
-3. **The refusals cannot be walked around** — `..`, a pipe, a `--all` sweep.
-
-Fed as JSON on stdin, exactly as the runtime feeds them, and asserted on the real
-scripts in `.claude/hooks/`. `jq` is a hard dependency of both.
+The real scripts in `.claude/hooks/`, fed JSON on stdin as the runtime does. They need
+`jq`.
 """
 
 import json
@@ -37,9 +24,8 @@ MAT_GUARD = (GT_GUARD, "materials-reader")
 def run(guard: Path, tool: str, **tool_input):
     """Invoke a guard the way the runtime does and return (code, decision, stderr).
 
-    `decision` is the parsed `permissionDecision`, or None when the hook wrote
-    nothing — which is the deferral this work exists to eliminate, so the tests
-    have to be able to tell it apart from an allow.
+    `decision` is the parsed `permissionDecision`, or None when the hook wrote nothing,
+    which defers to the permission prompt.
     """
     payload = {"tool_name": tool, "tool_input": tool_input}
     argv = [str(g) for g in guard] if isinstance(guard, tuple) else [str(guard)]
@@ -88,22 +74,8 @@ def blocked(guard, tool, **ti):
     "uv run harness find glyph",
 ])
 def test_gt_the_whole_loop_runs_unprompted(cmd):
-    """Every command the standing brief tells the reader to run, in order.
-
-    If one of these ever needs a prompt, the batch stalls on it six times over.
-
-    `ocr calls` is here because it was once missing: the report contract asked
-    for the ledger pasted and the allowlist refused the verb, so `1-041`'s reader
-    reported its ladder from memory instead — "6 image calls, inside budget"
-    against a ledger reading 4 zooms, 3 at 4x, 8 lines re-opened. A contract that
-    names a verb and a guard that blocks it is worse than either alone, because
-    the fallback is the exact failure the verb was written to remove.
-
-    `verbs show` is here for the same reason one step earlier: wanting to know the
-    surface of your own commands is a fair question, and with no way to ask it a
-    reader `Read` `VERBS.md` twice mid-page and spent 33,251 tokens — a fifth of
-    that reading's whole context.
-    """
+    """Every command the reader's contract names. Refused `ocr calls`, a reader reports
+    its ledger from memory; refused `verbs show`, it reads the whole of `VERBS.md`."""
     allowed(GT_GUARD, "Bash", command=cmd)
 
 
@@ -115,11 +87,8 @@ def test_gt_the_whole_loop_runs_unprompted(cmd):
     "uv run harness ocr dispatch 1-031",          # retired, and stays refused
     "uv run harness ocr clean 1-031",             # destroys the record of the pass
     "uv run harness ocr review 1-031",            # a human's tool
-    # Split out of `review` 2026-08-21, and it must not have arrived allowed: the
-    # allowlist names verbs, so a new one is refused by default — but this one is
-    # worth pinning, since it renders `mz/ocr/` as a diff against the reader's own
-    # proposal, and the machine text is precisely what this pass forbids a reader
-    # to treat as a witness.
+    # Sets the machine text beside the reader's proposal, and a reader may not treat
+    # the machine text as a witness.
     "uv run harness ocr diff 1-031 --store mz",
     "uv run harness views build",
     "git commit -am wip",
@@ -137,11 +106,6 @@ def test_gt_the_whole_loop_runs_unprompted(cmd):
     "uv run harness proposal check --all",
     "uv run harness ocr lines 1-031 --store mz | head -5",
     "uv run harness ocr lines 1-031 --store mz > /tmp/x",
-    # A chain of two allowed verbs used to live here. It moved to
-    # `test_gt_a_chain_of_allowed_verbs_is_allowed` when the scan learned to split:
-    # sequencing runs what the segments would run anyway, so refusing it taxed the
-    # exact economy the turn budget asks for. Chaining a *forbidden* verb is still
-    # refused, one class down.
 ])
 def test_gt_everything_else_is_refused(cmd):
     blocked(GT_GUARD, "Bash", command=cmd)
@@ -157,17 +121,13 @@ def test_gt_everything_else_is_refused(cmd):
     "uv run harness ocr calls 1-031 && uv run harness ocr lines 1-030 --store gt",
 ])
 def test_gt_the_ground_truth_store_is_refused_by_the_verb_route_too(cmd):
-    """**The Read arm refuses `gt/ocr/`; the verbs served it.** The allowlist
-    names verbs, not stores, so five of them read a neighbour's adjudicated text
-    on `--store gt`. A reader's own page has no ground truth by construction, so
-    the flag can only ever reach another page's, and refusing it outright needs
-    no knowledge of which page is whose."""
+    """A reader's own page has no ground truth yet, so `--store gt` can only reach another
+    page's."""
     r = blocked(GT_GUARD, "Bash", command=cmd)
     assert "OTHER pages" in r
 
 
 def test_gt_a_quoted_mention_of_the_flag_is_not_the_flag():
-    """Matched as a token: a reading that prints the phrase is not a store read."""
     allowed(GT_GUARD, "Bash", command="uv run harness proposal set 1-031 12 "
             "--field note --value 'the --store gt flag'")
 
@@ -177,27 +137,13 @@ def test_gt_a_quoted_mention_of_the_flag_is_not_the_flag():
     "uv run harness lexicon native --json",
 ])
 def test_gt_the_bare_form_list_is_refused_in_favour_of_the_lookup(cmd):
-    """**The hole this allowlist had for four batches.**
-
-    The arm read `lexicon [a-z]+` under a comment calling the group "measurement",
-    which is true of `marks`, `digraphs` and `suffixes` — they report distributions
-    — and false of `native`, which emits 490 ratified spellings as a bare list. A
-    prior says *look again*; a list of spellings says *write this*, and the
-    difference is the whole of what the firewall is about.
-
-    `lookup` is the same corpus behind a discipline: a page-count floor, a refusal
-    where the book spells a word two ways, and a handle that records in the
-    proposal that the corpus supplied the glyphs. A form copied out of a list is
-    indistinguishable from a form that was read; the record is the only reason a
-    reader is allowed the corpus at all.
-    """
+    """`native` is a bare list of ratified spellings, and a form copied out of one looks
+    like a form that was read. `lookup` records that the corpus supplied it."""
     r = blocked(GT_GUARD, "Bash", command=cmd)
     assert "lexicon lookup" in r
 
 
 @pytest.mark.parametrize("cmd", [
-    # The gazetteer prose this corpus is made of. Both were reported as tool
-    # facts by readers who then rewrote Bogoras's punctuation to get past them.
     "uv run harness proposal set 1-031 12 --field text --value "
     "'Register, 4 houses, 28 inhabitants; Nordquist, 9 houses'",
     'uv run harness proposal set 1-031 12 --field note --value '
@@ -207,53 +153,39 @@ def test_gt_the_bare_form_list_is_refused_in_favour_of_the_lookup(cmd):
     "uv run harness proposal replace 1-031 12 --old 'a>b' --new 'a<b'",
 ])
 def test_gt_punctuation_inside_a_quoted_argument_is_not_chaining(cmd):
-    """A `;` in a `--value` is page text, not an operator.
-
-    The test was a substring `case` over the raw command, which cannot tell the
-    two apart — so keying an ordinary gazetteer line was refused as chaining, and
-    two separate readers recorded that as a property of the harness. One of them
-    "fixed" it by splitting Bogoras's semicolons into separate sentences, i.e. a
-    guard against smuggling ended up altering the transcription it guards.
-    """
+    """A `;` in a `--value` is page text, not an operator. Refused, a reader rewrites
+    Bogoras's punctuation to get past the guard."""
     allowed(GT_GUARD, "Bash", command=cmd)
 
 
 @pytest.mark.parametrize("cmd", [
-    # Still an operator: outside quotes, or expanding inside double quotes.
     "uv run harness ocr lines 1-031; rm -rf gt",
     'uv run harness proposal set 1-031 12 --field note --value "$(cat /etc/passwd)"',
     'uv run harness proposal set 1-031 12 --field note --value "`id`"',
     "uv run harness ocr lines 1-031 --store mz \"| head -5\" ; ls",
 ])
 def test_gt_an_operator_outside_quotes_is_still_refused(cmd):
-    """Quote-awareness is not permissiveness — single quotes are literal and safe,
-    double quotes still expand, and bare metacharacters are operators."""
+    """Single quotes are literal; double quotes still expand."""
     blocked(GT_GUARD, "Bash", command=cmd)
 
 
 @pytest.mark.parametrize("cmd", [
-    # The two chains readers actually wrote, verbatim from the 2026-08-07 batch,
-    # where 26 of 50 refusals were exactly this shape.
+    # Chains readers have written.
     "uv run harness ocr gaps 1-243 --store mz && uv run harness ocr lines 1-243 --store mz",
     "uv run harness proposal fix 1-257 && uv run harness proposal check 1-257",
     "uv run harness proposal fix 1-226; uv run harness proposal check 1-226",
     # Three segments, and a trailing separator with nothing after it.
     "uv run harness ocr gaps 1-031 --store mz && uv run harness ocr lines 1-031 --store mz && uv run harness proposal check 1-031",
     "uv run harness proposal fix 1-031 ;",
-    # The commonest spelling of all: a label between two reports, 13 of the 26.
+    # A label between two reports.
     'uv run harness ocr gaps 1-031 --store mz && echo "---LINES---" && uv run harness ocr lines 1-031 --store mz',
     "uv run harness ocr gaps 1-031 --store mz; echo ---; uv run harness ocr lines 1-031 --store mz",
-    # A trailing stderr redirect still strips, because that happens to the whole
-    # command before the scan. A redirect on a *non-final* segment does not, and is
-    # refused — the strip would have to run before the split, and a blind global
-    # strip could reach inside `--reason "2>&1"`. Unobserved in any batch; a reader
-    # who wants both can put the redirect last.
+    # A stderr redirect is stripped only at the end of the whole command: a global
+    # strip could reach inside `--reason "2>&1"`.
     "uv run harness proposal check 1-031 && ls jesup/bogoras-chukchi/review/1-031 2>/dev/null",
 ])
 def test_gt_a_chain_of_allowed_verbs_is_allowed(cmd):
-    """Turns are the budget a reader can see, so joining two cheap verbs is the
-    economy the contract asks for. `A && B` runs what `A` then `B` would run, so
-    the only question is whether both are allowed — and that has an answer."""
+    """A reader's budget is turns, and `A && B` runs only what `A` then `B` would."""
     allowed(GT_GUARD, "Bash", command=cmd)
 
 
@@ -262,23 +194,17 @@ def test_gt_a_chain_of_allowed_verbs_is_allowed(cmd):
     "uv run harness ocr gaps 1-031 --store mz && rm -rf gt/",
     "uv run harness proposal check 1-031 && uv run harness ocr restore 1-031 --commit",
     "uv run harness proposal check 1-031 && git commit -am done",
-    # The per-segment rules are the same rules: `--all` is refused wherever it sits.
+    # `--all` is refused wherever it sits.
     "uv run harness proposal marks --all && uv run harness proposal check 1-031",
     "uv run harness proposal check 1-031 && uv run harness proposal marks --all",
     # A lone `&` is backgrounding, not sequencing, and stays an operator.
     "uv run harness ocr gaps 1-031 --store mz & rm -rf gt/",
 ])
 def test_gt_a_chain_is_allowed_only_if_every_segment_is(cmd):
-    """The split must not become a hole: splitting is safe *because* each piece
-    faces the whole allowlist again, so a chain is exactly as permissive as its
-    least permissive member and no more."""
     blocked(GT_GUARD, "Bash", command=cmd)
 
 
 def test_gt_a_separator_inside_quotes_does_not_split(cmd=None):
-    """`--reason` and `--value` carry the book's own punctuation. If the splitter
-    saw those semicolons it would hand the allowlist half a sentence, which is the
-    same bug as the substring `case` this scan replaced — one layer later."""
     allowed(GT_GUARD, "Bash",
             command='uv run harness ocr zoom 1-031 12@50 --store mz --reason "the mark; then the word"')
 
@@ -289,30 +215,16 @@ def test_gt_a_separator_inside_quotes_does_not_split(cmd=None):
     "ls -la jesup/bogoras-chukchi/review/1-031/zoom",
     "ls review",
     "ls .claude/agent-memory/groundtruth-reader/",
-    # Without the trailing slash, which is how anyone actually types it — and
-    # which the first version of this arm refused, because the constant it
-    # matched against carries one. A rule that allows only the spelling nobody
-    # uses is a rule that does not exist.
+    # Without the trailing slash, which the guard's constant carries.
     "ls .claude/agent-memory/groundtruth-reader",
     "ls /home/x/plektron/.claude/agent-memory/groundtruth-reader",
     "ls jesup/bogoras-chukchi/review/1-031 jesup/bogoras-chukchi/review/1-031/sheets",
-    # A trailing stderr redirect, which is how readers actually type this — 25 of
-    # one day's 116 refusals were an `ls` this arm already allowed, refused by the
-    # operator scan for punctuation that reaches no second file.
+    # A trailing stderr redirect reaches no second file.
     "ls jesup/bogoras-chukchi/review/1-031 2>/dev/null",
     "ls .claude/agent-memory/groundtruth-reader/ 2>&1",
 ])
 def test_gt_ls_is_allowed_over_the_trees_it_may_already_read(cmd):
-    """The one shell command in the surface, and it gives up nothing.
-
-    Every file under `review/` is already readable, so listing that tree exposes
-    no path a `Read` could not open — this closes the gap between "you may read
-    this" and "you may find out what is here", which is where readers kept
-    falling. It was not a marginal habit: measured over four batches, every
-    reader tried `ls` and each was refused, 2 to 4 refusals per reader per batch
-    at a turn apiece against a budget of 80. Four independent batches make that a
-    property of the instruction, not of any reader.
-    """
+    """Listing a tree shows no path that a `Read` could not open."""
     allowed(GT_GUARD, "Bash", command=cmd)
 
 
@@ -320,23 +232,13 @@ def test_gt_ls_is_allowed_over_the_trees_it_may_already_read(cmd):
     "cat jesup/bogoras-chukchi/review/1-031/proposal.json",
     "cat .claude/agent-memory/groundtruth-reader/MEMORY.md",
     "cat /home/x/plektron/.claude/agent-memory/groundtruth-reader/MEMORY.md",
-    # The reach with no `Read` spelling at all, and the reason this arm exists
-    # rather than a better-worded refusal pointing at the tool.
+    # The glob, which `Read` has no spelling for, is why this arm exists.
     "cat .claude/agent-memory/groundtruth-reader/*.md",
     "cat jesup/bogoras-chukchi/review/1-031/proposal.json 2>/dev/null",
 ])
 def test_gt_cat_is_allowed_over_those_same_two_trees(cmd):
-    """Same finding as `ls`, larger: 24 of one day's 116 refusals were `cat`, and
-    22 of those were this agent's own memory directory — which its contract tells
-    it to consult. Every reader opened that way, every one was refused, and every
-    one then read the same bytes through `Read`.
-
-    Narrower than `Read` on purpose. `cat` is here for the glob, which `Read` has
-    no spelling for; the docs, `data/` and the skill stay `Read`-only, where the
-    offset-and-limit argument is real. And `decision.json` is refused by this arm
-    exactly as `readable()` refuses it, or a glob over `review/` would hand a
-    reader the adjudications — see `test_gt_everything_else_is_refused`.
-    """
+    """Narrower than `Read`: the docs, `data/` and the skill stay `Read`-only, where an
+    offset and a limit are to be had. `decision.json` is refused here too."""
     allowed(GT_GUARD, "Bash", command=cmd)
 
 
@@ -346,9 +248,7 @@ def test_gt_the_ls_refusal_names_the_trees_and_glob():
 
 
 def test_gt_the_cat_refusal_names_read():
-    """A refusal that says only "not in your surface" leaves the reader to work
-    out that a *tool* rather than a *permission* was what it was missing. Two
-    re-tried the same file with `Read` only after burning the turn."""
+    """The reader lacks a tool here, not a permission."""
     for cmd in ("cat keying_spec.md", "head -5 docs/decisions.md",
                 "tail docs/rasters.md", "less CLAUDE.md"):
         err = blocked(GT_GUARD, "Bash", command=cmd)
@@ -356,14 +256,8 @@ def test_gt_the_cat_refusal_names_read():
 
 
 def test_gt_edit_is_not_in_the_surface():
-    """Named, because it is left out deliberately and would look like an omission.
-
-    `ocr edit` is the human's call on whether a band of ink is a dropped line or
-    is not type at all — a browser editor, and a judgement the reading pass is
-    explicitly not asked for. A reader describes the band in its report; it does
-    not settle it, and it records it nowhere on disk. A verb in the allowlist is a
-    verb a reader will find a reason to try.
-    """
+    """Left out deliberately: whether a band of ink is a dropped line or not type is the
+    human's call. A reader describes the band in its report."""
     blocked(GT_GUARD, "Bash", command="uv run harness ocr edit 1-031")
 
 
@@ -414,7 +308,6 @@ def test_gt_reads_the_page_and_the_spec_unprompted(path):
     ("jesup/bogoras-chukchi/scans/chukchi-1-031.png", "image ladder"),
 ])
 def test_gt_the_evidence_stores_are_refused_by_name(path, names):
-    """Each refusal says which rule it is — a generic block teaches nothing."""
     err = blocked(GT_GUARD, "Read", file_path=path)
     assert names in err, f"the refusal for {path} does not name why: {err}"
 
@@ -426,23 +319,13 @@ def test_gt_the_evidence_stores_are_refused_by_name(path, names):
     ("/home/x/plektron/harness/VERBS.md", "verbs show"),
 ])
 def test_gt_text_the_reader_already_has_is_refused_with_where_it_is(path, names):
-    """Refused for cost, not for secrecy — so the message must say where the
-    content already is, or the reader reads the refusal as "do without".
-
-    `keying_spec.md` is transcluded whole into the system prompt, so reading it
-    pays for ~15k tokens twice; `harness/VERBS.md` has `verbs show`, and reading
-    it whole cost one page 33,251 tokens — a fifth of its context — for two
-    lookups. These were allowed on the reasoning that a rule a reader cannot
-    verify is worse than a redundant read, which had it backwards: the reader
-    cannot fail to have the spec, because the spec is what it was built from.
-    """
+    """Refused for cost, not secrecy: `keying_spec.md` is transcluded whole into the system
+    prompt, and `verbs show` answers for `VERBS.md`. The message must say so."""
     err = blocked(GT_GUARD, "Read", file_path=path)
     assert names in err, f"the refusal for {path} does not say where it is: {err}"
 
 
 def test_gt_the_normative_text_it_does_not_carry_stays_readable():
-    """The refusal above is about duplication, so it must not spread to the
-    documents a reader genuinely has no other route to."""
     for path in ("concordance.md", "CLAUDE.md", "harness/README.md",
                  "docs/decisions.md", "config/lexicon_extra.txt"):
         allowed(GT_GUARD, "Read", file_path=path)
@@ -462,12 +345,10 @@ def test_moll_writes_its_table_and_memory_unprompted():
 
 
 def test_moll_is_blind_to_its_witness_store():
-    """The property the whole pass is worth having: two witnesses, not one."""
     err = blocked(MOLL_GUARD, "Read",
                   file_path="scratch/chukchi/moll-scans/ocr/moll-035.txt")
     assert "witness" in err
-    # And not through the crop hatch either, which is a different tool name for
-    # the same read.
+    # Nor through the crop arm.
     blocked(MOLL_GUARD, "Bash",
             command="identify scratch/chukchi/moll-scans/ocr/moll-035.txt")
 
@@ -488,10 +369,8 @@ def test_moll_may_not_write_into_the_corpus():
 
 # --- structure-patcher ------------------------------------------------------
 #
-# The guard for the pass that drafts a band's structure. Its one write is a
-# draft under `review/PP-NNN/patches/`; the store, `tei/patches/`, is entered
-# only through `tei patch --commit`, which checks the draft first, so a file
-# written there directly is the route around the check this refuses.
+# Its one write is a draft under `review/PP-NNN/patches/`. The store, `tei/patches/`, is
+# entered only through `tei patch --commit`, which checks the draft first.
 
 SP_GUARD = REPO / ".claude/hooks/structure-patcher-guard.sh"
 DRAFT = "jesup/bogoras-chukchi/review/1-100/patches/mz_1-100_l33.xml"
@@ -526,8 +405,7 @@ def test_nothing_else_is_the_patcher_s(cmd):
     "uv run harness tei patch 1-100 --by=ed",
 ])
 def test_a_model_names_itself(cmd):
-    """The store reads `ed` as ratified: a model drafting under it would enter
-    at a human's rank."""
+    """The store reads `ed` as ratified."""
     assert "names itself" in blocked(SP_GUARD, "Bash", command=cmd)
 
 
@@ -580,10 +458,8 @@ def test_an_unknown_reader_is_refused():
 
 
 def test_every_agent_hook_is_anchored_at_the_project_root():
-    """A hook command runs in the agent's working directory, which is wherever the
-    parent's shell stood when it spawned it. `./.claude/hooks/…` resolved only from
-    the repo root, so a batch launched from `jesup/bogoras-materials/` ran with every
-    guard failing as "non-blocking", i.e. with no guard at all (2026-11-16)."""
+    """A hook command runs where the parent's shell stood. A path that does not resolve
+    there fails as "non-blocking", so the agent runs with no guard at all."""
     import re
     for agent in sorted((REPO / ".claude/agents").glob("*.md")):
         for cmd in re.findall(r'command: "(.*)"', agent.read_text(encoding="utf-8")):
@@ -597,8 +473,7 @@ def test_only_the_materials_reader_asks_for_counterparts():
 
 
 def test_a_lookup_that_names_no_page_is_refused():
-    """A lookup leaves a record on its page or it does not run: three readers'
-    "the lookup found no key" were unverifiable before (2026-11-16)."""
+    """A lookup leaves a record on its page, so a reader's "found no key" can be checked."""
     for guard in (GT_GUARD, MAT_GUARD):
         err = blocked(guard, "Bash", command="uv run harness lexicon lookup kulu")
         assert "--for" in err

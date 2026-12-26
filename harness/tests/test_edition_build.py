@@ -1,10 +1,7 @@
 """`edition build`: the reading view written to disk as a static site.
 
-What has to hold is that the site *is* the served output and that it fails rather
-than shipping something a reader would find broken: a link with nothing behind
-it, a card the stack would fetch and get a 404 for, an entry nothing reaches.
-And that two builds of one tree are the same bytes, since that is what makes a
-build usable as a regression net.
+It fails on a link with nothing behind it or an entry nothing reaches, and two builds
+of one tree are the same bytes.
 """
 from __future__ import annotations
 
@@ -22,7 +19,7 @@ from test_entities import entry
 from harness import web
 from harness.web.build import build, norm_base
 
-#: The tooling's words, none of which a reader's page has a use for.
+#: The tooling's words, which no reader's page may show.
 READER_FORBIDDEN = re.compile(
     r"\b(?:mz|gt)/|[^/\w]tei/|\bharness |tei generate|edition serve|--drafts"
     r"|authorities\.json")
@@ -46,8 +43,7 @@ def test_a_tree_with_nothing_missing_builds_clean(tree, tmp_path):
     site = build(tree, tmp_path / "site", base="/bogoras")
     assert site.rows == []
     out = tmp_path / "site"
-    # The page, the card on its own page, and the bare fragment the stack and the
-    # hover preview fetch — the last reached only through a `data-ref`.
+    # The `partial/` fragment is reached only through a `data-ref`.
     for rel in ("index.html", "page/1-021/index.html", "page/1-021.png",
                 "entity/place/markova/index.html", "entity/place/index.html",
                 "partial/entity/place/markova/index.html",
@@ -76,8 +72,7 @@ def test_a_static_page_offers_no_search_and_no_ratify(tree, tmp_path):
 
 
 def test_a_static_page_speaks_to_a_reader(tree, tmp_path):
-    """The working furniture stays on `edition serve`. What a site's reader gets
-    says a page is a draft in words, and shows no question put to its editors."""
+    """The questions put to editors and the tooling's names stay on `edition serve`."""
     p = tree / "tei" / "chukchi-1-021.xml"
     p.write_text(p.read_text(encoding="utf-8").replace(
         "</p>", "<!-- entity candidate: 'Markova' --></p>", 1), encoding="utf-8")
@@ -93,16 +88,14 @@ def test_a_static_page_speaks_to_a_reader(tree, tmp_path):
 
 
 def test_no_edition_template_says_the_tooling_to_a_reader():
-    """The fixture site cannot reach every branch, so the words are also held
-    against the templates themselves, tags and comments stripped."""
+    """The fixture site cannot reach every branch."""
     tags = re.compile(r"\{#.*?#\}|\{%.*?%\}|\{\{.*?\}\}", re.S)
     for f in (Path(web.__file__).parent / "templates" / "edition").glob("*.html"):
         assert not READER_FORBIDDEN.search(tags.sub("", f.read_text(encoding="utf-8"))), f
 
 
 def test_two_builds_of_one_tree_are_the_same_bytes(tree, tmp_path):
-    """And one of them pooled: concurrency may move the wall clock and nothing
-    else, and the only way to say so is to build both and compare."""
+    """One of them pooled."""
     build(tree, tmp_path / "a", base="/x", jobs=1)
     build(tree, tmp_path / "b", base="/x", jobs=2)
     a, b = _files(tmp_path / "a"), _files(tmp_path / "b")
@@ -114,8 +107,7 @@ def test_two_builds_of_one_tree_are_the_same_bytes(tree, tmp_path):
 
 def test_a_link_with_no_file_behind_it_is_refused_and_names_who_links_it(
         tree, tmp_path):
-    """The scan is asked for by the bar's button, off `data-scan` — no href names
-    it, which is exactly the URL a crawl of hrefs alone would miss."""
+    """The scan is named only by `data-scan`, which a crawl of hrefs would miss."""
     (tree / "scans" / "chukchi-1-021.png").unlink()
     site = build(tree, tmp_path / "site")
     assert [(r["url"], r["from"]) for r in site.rows] == [
@@ -132,8 +124,7 @@ def test_an_entry_nothing_mentions_is_still_reached_through_its_index(
 
 
 def test_a_card_nothing_links_to_is_still_reached_through_its_list(tree, tmp_path):
-    """Two entries claiming a form make a card; no page here prints the form, so
-    only the encyclopedia's list of cards reaches it, and the build writes both."""
+    """Two entries claiming a form make a card; no page here prints the form."""
     entry(tree, "person:twin-a", aliases=[("Twin", False)])
     entry(tree, "person:twin-b", aliases=[("Twin", False)])
     site = build(tree, tmp_path / "site")
@@ -142,9 +133,8 @@ def test_a_card_nothing_links_to_is_still_reached_through_its_list(tree, tmp_pat
 
 
 def test_what_nothing_links_to_is_an_orphan(tree, tmp_path, monkeypatch):
-    """Seeding from the stores would publish it, and hide that nobody can find
-    it — so the crawl does not seed, and the stores are asked afterwards. The
-    annotations index went unlinked for its whole life until this asked."""
+    """The crawl is not seeded from the stores, which would hide that nobody can find
+    the page; they are asked afterwards."""
     from harness.web import build as B
 
     links = B._links
@@ -165,9 +155,8 @@ def test_a_redirect_is_a_stub_that_keeps_the_fragment(tmp_path):
 
 
 def test_a_chapter_is_written_at_its_name_and_a_reference_forwards_to_it(tree, tmp_path):
-    """The page cannot know a chapter's name, so `See Chapter I.` links the
-    number and the route forwards it; the build writes that as a stub because
-    the text links it, and writes no other address for the chapter."""
+    """The page cannot know a chapter's name, so `See Chapter I.` links the number,
+    and the build writes a stub there that forwards."""
     (tree / "edition").mkdir(exist_ok=True)
     (tree / "edition" / "toc.json").write_text(json.dumps({"entries": [
         {"level": 1, "chapter": "I", "number": "I", "title": "The Land",
@@ -180,9 +169,8 @@ def test_a_chapter_is_written_at_its_name_and_a_reference_forwards_to_it(tree, t
     out = tmp_path / "site"
     full = (out / "chapter" / "i" / "the-land" / "index.html").read_text(encoding="utf-8")
     assert "location.replace" not in full and 'id="i-the-land"' in full
-    # The reference links the number, lowercased, and that is a stub forwarding
-    # to the name. Nothing else is written for the chapter: no run id, and no
-    # number in the printed case.
+    # Nothing else is written for the chapter: no run id, and no number in the
+    # printed case.
     stub = (out / "chapter" / "i" / "index.html").read_text(encoding="utf-8")
     assert "url=/x/chapter/i/the-land" in stub
     assert not (out / "run" / "chI").exists() and not (out / "chapter" / "I").exists()
@@ -197,9 +185,8 @@ def test_the_base_is_normalised(given, want):
 @pytest.mark.parametrize("url", ["/x/lexicon/Ke%27let", "/x/lexicon/Ke'let",
                                  "/x/entity/person:x", "/x/run/chXII"])
 def test_a_file_name_outside_the_alphabet_is_refused_and_never_written(tmp_path, url):
-    """Every address is `addresses.py`'s, so one outside `[a-z0-9._/-]` is a writer
-    that went around it — and the gate is what keeps an encoded name, a colon or
-    a capital from ever needing a second spelling or folding into another."""
+    """Every address is `addresses.py`'s, so one outside `[a-z0-9._/-]` went around
+    it. An encoded name, a colon or a capital could fold into another file's."""
     from harness.web.build import Site, _Fetched, _write
     out = tmp_path / "out"
     out.mkdir()

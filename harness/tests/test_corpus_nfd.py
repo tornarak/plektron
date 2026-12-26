@@ -1,53 +1,15 @@
-"""The corpus is NFD, and every mark on a base is licensed — as a gate, not a verb.
+"""The corpus is NFD, and every mark on a base is licensed.
 
-`CLAUDE.md` says `harness corpus normalize` **is** the gate. It was not one:
-nothing ran it. It is a verb a human invokes, and the only test asserting
-`not rep["nfd_offenders"]` (`test_footnotes.py`) runs against a fixture rather
-than the tree. So conformance held exactly as often as someone remembered to
-check, and in August 2026 a single 152-entry authoring pass put **twelve files**
-out of conformance in three days — names pasted from sources arrive NFC, and
-`entities.parse` normalizes on read, so nothing downstream ever complained.
+Run over the tree, because a breach has no other symptom: names pasted from sources
+arrive NFC, and `entities.parse` normalizes on read.
 
-That last part is why a gate is the right instrument rather than a louder
-docstring. The breach was invisible to every consumer: alias matching,
-`lexicon lookup` and `marks.fold` all saw decomposed text whatever the file
-held. A rule whose violation has no symptom needs something that looks.
+Only the arms with nothing to adjudicate are gated here. Three are not, on purpose:
 
-**Only the two arms with no reading to adjudicate are gated here**, which is the
-same line `normalize --commit` itself draws — it writes these and reports the
-rest:
-
-  - `nfd_offenders` — a representation difference, never a character identity
-    one. `NFD(text)` is the answer and there is nothing to decide.
-  - `unlicensed_marks` — a mark on a base `keying_spec` §2.6 does not license.
-    Currently zero, and it is the arm that would catch an invented glyph, which
-    is the failure the firewall exists for.
-
-**Three arms are deliberately not gated**, and saying why is the point of the
-distinction:
-
-  - `lookalikes` (20 today) is a standing editorial backlog, not drift. The
-    trap is scoped — inside Tier-1 spans U+0027 and U+002D are the only
-    apostrophe and hyphen, while English prose reproduces the print *including*
-    curly quotes — so an ASCII apostrophe in a keyed page is a judgement about
-    whether that line is quoting or writing. `test_lookalike_scope.py` holds
-    the two tables apart for the same reason.
-
-    It was 516 while the quote and apostrophe arms also read
-    `edition/entities/`, and that was nearly the whole of it: an entry is the
-    editor's own voice, so "the book sets curly quotes" was never a premise
-    that held over it. Those two arms no longer read that store at all
-    (`normalize.scoped_files`); its NFD arm is untouched, which is the one the
-    breach above was actually about.
-  - `footnote_markers` (6) is a bare ASCII digit where a superscript sort was
-    meant, in three `gt/ocr` pages and their matching `review/` decisions. Each
-    needs a reading against the raster.
-  - `spacing_offenders` is auto-fixable and still not gated, on evidence: the
-    one instance in the store sat inside a quotation of 1-190, where the space
-    stood between an editor's elision and the book's own semicolon. Deciding it
-    took reading the sentence. Something that needed a human once is not
-    something to fail a build on unattended — revisit if it recurs and the
-    reading is always the same.
+  - `lookalikes`: whether an ASCII apostrophe in a keyed page is wrong depends on whether
+    it stands in a Tier-1 form or in prose;
+  - `footnote_markers`: each needs a reading against the raster;
+  - `spacing_offenders`: auto-fixable, but a space between an editor's elision and the
+    book's own semicolon (1-190) took reading the sentence to settle.
 """
 from __future__ import annotations
 
@@ -64,15 +26,12 @@ PROJECT = REPO / "jesup" / "bogoras-chukchi"
 
 @pytest.fixture(scope="module")
 def report() -> dict:
-    """One walk for both assertions — it reads ~2,000 files and costs ~4s."""
+    """One walk for every assertion: it reads the whole corpus."""
     return scan(PROJECT)
 
 
 def test_the_scan_actually_reached_the_corpus(report):
-    """**The guard on the guard.** Both assertions below are vacuously true over
-    an empty walk, and this gate lives or dies on the walk being real. A glob
-    that stopped matching would turn the whole file green and silent, which is
-    the failure it exists to prevent, one level up."""
+    """The corpus assertions below are vacuously true over an empty walk."""
     assert report["files"] > 0, "the corpus glob matched nothing"
     scoped = {os.path.relpath(p, PROJECT) for p in scoped_files(PROJECT)}
     assert any(s.startswith("../edition/entities/") for s in scoped), \
@@ -85,9 +44,8 @@ def test_the_scan_actually_reached_the_corpus(report):
 
 
 def test_a_ruling_store_is_held_to_nfd_alone(tmp_path):
-    """A ruling names the marks it rules on, so nothing but NFD may touch it: an
-    erratum quoting a straight apostrophe or a lookalike is the evidence, not a
-    defect to fold. Precomposed is reported and converted; the rest is left."""
+    """A ruling names the marks it rules on: an erratum quoting a straight apostrophe or a
+    lookalike is evidence, not a defect."""
     from harness.normalize import convert
     (tmp_path / "project.json").write_text('{"stem": "chukchi"}', encoding="utf-8")
     p = tmp_path / "rulings" / "errata.md"
@@ -103,9 +61,7 @@ def test_a_ruling_store_is_held_to_nfd_alone(tmp_path):
 
 
 def test_the_corpus_is_nfd(report):
-    """`keying_spec.md` §1, corpus-wide. **Never NFKC**: it has compatibility
-    decompositions for two inventory glyphs and destroys them — `ᵋ` U+1D4B
-    becomes plain U+025B, `˙` U+02D9 becomes space plus combining dot."""
+    """`keying_spec.md` §1. Never NFKC, which destroys two inventory glyphs."""
     bad = report["nfd_offenders"]
     assert not bad, (
         f"{len(bad)} file(s) hold precomposed characters: "
@@ -116,9 +72,7 @@ def test_the_corpus_is_nfd(report):
 
 
 def test_every_mark_is_licensed(report):
-    """`keying_spec.md` §2.6. A mark on a base the spec does not license is a
-    glyph nobody declared, which is the shape an invented reading takes — so
-    this is the arm nearest the firewall, and it is zero rather than small."""
+    """`keying_spec.md` §2.6. This is the arm that would catch an invented glyph."""
     bad = report["unlicensed_marks"]
     assert not bad, (
         f"{len(bad)} unlicensed mark/base pair(s): {bad[:8]}. Unlike NFD drift "

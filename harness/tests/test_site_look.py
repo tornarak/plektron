@@ -1,6 +1,5 @@
-"""What holds the public site's look to its decisions: the sheets stay square and
-serif, the grain stays small and single, every text colour stays legible on the
-ground it is set on, and a page's status is described as what it is."""
+"""The public site's look: the sheets stay square and serif, the grain small and single,
+and every text colour legible on the ground it is set on."""
 from __future__ import annotations
 
 import base64
@@ -16,14 +15,12 @@ EDITION = SHEETS[0].read_text("utf-8")
 #: Decoded bytes. A tile is on every page of the site, inside the sheet.
 GRAIN_LIMIT = 4096
 
-#: WCAG AAA. Not AA's 4.5, which this sheet was tuned to just clear and which read
-#: as washed out nearly everywhere: a floor gets treated as the target.
+#: WCAG AAA. A sheet that only just clears AA's 4.5 reads as washed out.
 MIN_CONTRAST = 7.0
 
 #: The hues a word is coloured in: links, marks, the entity families. Held lower,
-#: and still above AA, because the light theme's were set to 5–6:1 on purpose
-#: (252aca85): darker than that, every warm hue reaches the same brown and the
-#: families stop being told apart by colour, which is the only job they have.
+#: and still above AA: any darker, every warm hue reaches the same brown and the
+#: families cannot be told apart.
 HUE_CONTRAST = 5.0
 HUES = ("accent", "mark", "pin", "water", "flora", "abstract", "lex", "warn",
         "info", "sel")
@@ -79,7 +76,7 @@ def test_every_text_colour_is_legible_on_its_ground(theme, tokens):
 
 def test_the_two_dark_blocks_say_the_same_thing():
     """CSS cannot union a media query with an attribute selector, so the block is
-    written twice, and nothing else would hold the copies together."""
+    written twice."""
     system = _block('@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])')
     assert system == DARK
     assert DARK
@@ -97,7 +94,7 @@ def test_a_grain_is_a_small_png_declared_once(name):
 
 
 def test_a_map_trees_controls_lead_the_row_and_stay_on_what_is_selected():
-    """At the end of the row they landed wherever the name happened to stop."""
+    """At the end of the row they would land wherever the name stops."""
     row = (WEB / "static" / "js" / "geomap.js").read_text("utf-8")
     assert row.index("<a class='entry'") < row.index("<button class='hide'") < row.index("<a class='node'")
     css = (WEB / "static" / "css" / "geomap.css").read_text("utf-8")

@@ -1,15 +1,4 @@
-"""The entity store: its parser, its gate, and the bar a rule has to clear.
-
-The store is the referent of every `@ref` in the corpus and the source of the
-alias vocabulary `tei generate` applies. What is checkable about it is
-mechanical — identities resolve, classes are known, a file agrees with its
-directory — and what is not is `status`, which is a human's word and is why the
-`proposed`/`ratified` split exists at all.
-
-Most of these are about the failure directions. The passing case goes on passing
-whatever happens; a store that silently stops refusing an ambiguous form is how
-a rule starts writing links nobody sanctioned.
-"""
+"""The entity store: its parser, its gate, and what a rule may link."""
 from __future__ import annotations
 
 import unicodedata
@@ -27,13 +16,8 @@ PROJECT = REPO / "jesup" / "bogoras-chukchi"
 def entry(root: Path, ident: str, *, status: str = "ratified",
           aliases=(), canonical: str = "",
           extra: str = "", gloss: str = "a gloss") -> Path:
-    """One store file. An alias is `(form, auto)` or `(form, auto, lang)` — the
-    two-tuple stays legal because the language is optional in the store too, and
-    a helper that forced it would make every caller state a fact the schema
-    calls unstated.
-
-    `auto` is a bool for the two states that predate `once`, or the column's own
-    string where a caller means the third."""
+    """One store file. An alias is `(form, auto)` or `(form, auto, lang)`; `auto` is a
+    bool for `yes`/`no`, or the column's own string."""
     cls, slug = ident.split(":")
     rows = "\n".join(f"| {a[0]} | {a[2] if len(a) > 2 else ''} | "
                      f"{a[1] if isinstance(a[1], str) else ('yes' if a[1] else 'no')}"
@@ -51,8 +35,7 @@ def entry(root: Path, ident: str, *, status: str = "ratified",
 # ------------------------------------------------------------- the identity
 
 def test_an_identity_is_class_and_slug():
-    """`person:jochelson` and `source:jochelson` are the standing case: the man and
-    the book he wrote, named by one string on one page."""
+    """The man and the book he wrote share the slug `jochelson`."""
     assert E.split_id("person:jochelson") == ("person", "jochelson")
 
 
@@ -68,9 +51,7 @@ def test_an_unknown_class_is_refused():
 
 
 def test_every_class_maps_to_a_name_type_or_to_nothing():
-    """The mapping is what lets `validate` compare a `<name @type>` read off the page
-    against the class of the entity it points at. A class with neither a type nor a
-    declared None would fail that comparison as a KeyError."""
+    """`validate` compares a page's `<name @type>` with its entity's class by this map."""
     from harness.validate import NAME_TYPES
     for cls, typ in E.ENTITY_CLASSES.items():
         assert typ is None or typ in NAME_TYPES, cls
@@ -88,9 +69,7 @@ def test_a_record_parses(tmp_path):
 
 
 def test_the_file_is_read_as_nfd(tmp_path):
-    """The store is hand-maintained and can drift between edits. An alias held
-    precomposed would fail to match a page held decomposed — a silent miss, which
-    is the failure class this project is organised against."""
+    """An alias held precomposed would silently match no page."""
     p = entry(tmp_path, "person:doring", aliases=[("x", False)])
     p.write_text(p.read_text(encoding="utf-8").replace(
         "| x |", "| " + unicodedata.normalize("NFC", "Döring") + " |"),
@@ -105,14 +84,8 @@ def test_an_absent_store_is_empty_not_an_error(tmp_path):
 
 
 def test_there_is_no_since_field(tmp_path):
-    """It was required, as the page whose reading prompted the entry, on the
-    argument that an unauditable apparatus store is the `edition/toc.json` defect.
-    The argument held and the answer got better: the card derives *every* page
-    that mentions the entity. **A `since:` is satisfied by typing a plausible
-    ref and an empty mentions list is not**, so it was the weaker witness of the
-    two while keeping out entries the book plainly contains whose attesting page
-    is among the 558 not yet transcribed. Left in a file it is inert — no key,
-    no gate, nothing rendering it."""
+    """The card derives every page that mentions the entity; a `since:` in a file is
+    inert."""
     p = entry(tmp_path, "place:markova")
     p.write_text(p.read_text(encoding="utf-8").replace(
         "- status: ratified\n", "- status: ratified\n- since: 1-021\n"),
@@ -121,8 +94,7 @@ def test_there_is_no_since_field(tmp_path):
 
 
 def test_an_alias_needs_an_explicit_auto(tmp_path):
-    """`auto` is the author's declaration that a form is safe out of context, so
-    there is no sensible default for it — either answer is a real claim."""
+    """`auto` declares a form safe out of context, so there is no default."""
     p = entry(tmp_path, "place:markova")
     p.write_text(p.read_text(encoding="utf-8").replace(
         "|---|---|---|---|\n", "|---|---|---|---|\n| Markova | | maybe | |\n"),
@@ -134,11 +106,7 @@ def test_an_alias_needs_an_explicit_auto(tmp_path):
 # ---------------------------------------------------- the language column
 
 def test_the_old_section_name_is_refused_and_names_the_rename(tmp_path):
-    """No compatibility shim. Every file in the store spelled the section and its
-    header row identically, so accepting both would put one schema in two
-    spellings — which is the defect the column was added to remove, one level up.
-    The message has to name the rename, or the author of a file written from
-    memory gets "no aliases" and a store that silently links nothing."""
+    """Read as "no aliases", such a file would silently link nothing."""
     p = entry(tmp_path, "place:markova", aliases=[("Markova", True)])
     p.write_text(p.read_text(encoding="utf-8")
                  .replace("## aliases", "## triggers"), encoding="utf-8")
@@ -152,19 +120,14 @@ def test_a_declared_language_is_carried(tmp_path):
 
 
 def test_a_blank_language_is_unstated_and_not_an_error(tmp_path):
-    """Most of the store is blank — 128 of 141 rows are the book's own English,
-    where saying so adds nothing. Requiring the column would have made an
-    editorial pass out of a schema change."""
+    """Most rows are the book's own English and leave it blank."""
     entry(tmp_path, "place:markova", aliases=[("Markova", True)])
     assert E.load(tmp_path)["place:markova"]["aliases"][0]["lang"] == ""
     assert E.check(tmp_path)["ok"]
 
 
 def test_a_language_outside_the_vocabulary_is_an_error(tmp_path):
-    """A gap and a typo want opposite treatment. `rus` is the case that matters:
-    it is what the notes used to say, it is a real ISO code, and it is not the
-    string a page writes in `xml:lang` — so accepting it would let the store and
-    the corpus disagree about one language under two spellings."""
+    """`rus` is a real ISO code, but a page's `xml:lang` says `ru`."""
     entry(tmp_path, "people:chukchee", aliases=[("Чукча", True, "rus")])
     with pytest.raises(E.Malformed, match="unknown language 'rus'"):
         E.load(tmp_path)
@@ -187,8 +150,7 @@ def test_apparatus_mentions_are_listed_and_an_open_item_is_not(tmp_path):
 
 
 def test_untagged_aliases_are_counted_and_never_gate(tmp_path):
-    """A worklist. "Every foreign name is in the table, tagged" is a standing
-    editorial job, and a gate on it would be answered by deleting the alias."""
+    """A worklist: a gate on it would be answered by deleting the alias."""
     entry(tmp_path, "place:uelen",
           aliases=[("Uelen", True), ("Uweˊlen", True, "ckt"), ("Uˊlak", True)])
     got = E.check(tmp_path)
@@ -197,9 +159,6 @@ def test_untagged_aliases_are_counted_and_never_gate(tmp_path):
 
 
 def test_the_tier1_codes_are_the_language_tables_own(tmp_path):
-    """`validate.TIER1` and the lexicon index's names were two hand-kept copies
-    of one set, and the alias column would have made a third. Derived, so a code
-    cannot be Tier-1 in one file and not in another."""
     from harness import langs, validate
     assert validate.TIER1 is langs.TIER1
     assert set(langs.TIER1_NAMES) == set(langs.TIER1) <= langs.ALIAS_LANGS
@@ -213,9 +172,7 @@ def test_a_clean_store_checks_out(tmp_path):
 
 
 def test_the_heading_must_agree_with_the_directory(tmp_path):
-    """A file's role must not live only in its directory name — the rule the
-    ground-truth loss produced. Here the file says what it is and the gate compares,
-    so a moved file is an error rather than a silent reclassification."""
+    """A moved file is an error, not a silent reclassification."""
     p = entry(tmp_path, "place:markova")
     moved = tmp_path / "edition" / "entities" / "water" / "markova.md"
     moved.parent.mkdir(parents=True, exist_ok=True)
@@ -225,8 +182,7 @@ def test_the_heading_must_agree_with_the_directory(tmp_path):
 
 
 def test_a_file_outside_a_class_directory_is_named(tmp_path):
-    """`glob("*/*.md")` cannot see it, so without this it would sit unread and
-    unmentioned — indistinguishable from not existing."""
+    """The store's `glob("*/*.md")` cannot see it."""
     (tmp_path / "edition" / "entities").mkdir(parents=True)
     (tmp_path / "edition" / "entities" / "stray.md").write_text("# x", encoding="utf-8")
     assert any("outside a class directory" in e for e in E.check(tmp_path)["errors"])
@@ -238,16 +194,12 @@ def test_a_dangling_within_is_an_error(tmp_path):
 
 
 def test_a_dangling_wikilink_is_an_error(tmp_path):
-    """`[[class:slug]]` renders as a link, so one that resolves to nothing is a
-    link that goes nowhere — and a reader should never be the one to find it."""
     entry(tmp_path, "place:markova", gloss="near [[water:nowhere]] somewhere")
     assert any("[[water:nowhere]] resolves to nothing" in e
                for e in E.check(tmp_path)["errors"])
 
 
 def test_a_wikilink_in_an_alias_note_is_checked_too(tmp_path):
-    """The notes are where an author explains why a form is suggest-only, and the
-    explanation is almost always "it is also that other entity"."""
     entry(tmp_path, "place:markova",
           aliases=[("Markova", False)],
           extra="", gloss="x")
@@ -259,16 +211,14 @@ def test_a_wikilink_in_an_alias_note_is_checked_too(tmp_path):
 
 
 def test_a_within_cycle_is_an_error(tmp_path):
-    """A cycle would hang the geography sprint's tree walk rather than fail it,
-    which is the worse of the two outcomes."""
+    """A cycle would hang a walk up the tree."""
     entry(tmp_path, "place:a", extra="- within: place:b\n")
     entry(tmp_path, "place:b", extra="- within: place:a\n")
     assert any("cycle" in e for e in E.check(tmp_path)["errors"])
 
 
 def test_two_entities_may_share_a_form_and_that_is_reported_not_refused(tmp_path):
-    """"Eskimo" really is three peoples in this book. The store's job is to say
-    so, and the generator's is to ask rather than resolve it."""
+    """"Eskimo" is three peoples in this book."""
     entry(tmp_path, "people:eskimo", aliases=[("Eskimo", False)])
     entry(tmp_path, "people:yupik", aliases=[("Eskimo", False)])
     rep = E.check(tmp_path)
@@ -277,8 +227,7 @@ def test_two_entities_may_share_a_form_and_that_is_reported_not_refused(tmp_path
 
 
 def test_two_entities_may_not_both_claim_a_form_unconditionally(tmp_path):
-    """`auto: yes` asserts the form means this entity wherever it appears. Two such
-    claims on one form are a contradiction, and one of them is wrong."""
+    """`auto: yes` says the form means this entity wherever it appears."""
     entry(tmp_path, "people:eskimo", aliases=[("Eskimo", True)])
     entry(tmp_path, "people:yupik", aliases=[("Eskimo", True)])
     rep = E.check(tmp_path)
@@ -287,10 +236,7 @@ def test_two_entities_may_not_both_claim_a_form_unconditionally(tmp_path):
 
 
 def test_the_census_climbs_the_ladder_to_find_where_two_rows_meet(tmp_path):
-    """`raven` and `Raven` are not two forms that merely look alike: they meet at
-    the `Raven` a sentence opens with, and the store is in contradiction there. A
-    census keyed on the spellings an editor typed would call this coherent right up
-    to the page it is not."""
+    """`raven` and `Raven` meet at the `Raven` a sentence opens with."""
     entry(tmp_path, "taxon:corvus-corax", aliases=[("raven", True)])
     entry(tmp_path, "being:raven", aliases=[("Raven", True)])
     rep = E.check(tmp_path)
@@ -303,8 +249,7 @@ def test_the_census_climbs_the_ladder_to_find_where_two_rows_meet(tmp_path):
 
 
 def test_a_collision_counts_the_row_that_links_by_rule(tmp_path):
-    """One entity holds the variant through two rows, the first in the sort `auto:
-    no`. It still owns the form, whichever row the census happened to meet first."""
+    """One entity holds the variant through two rows, the first in the sort `auto: no`."""
     entry(tmp_path, "being:raven", aliases=[("RAVEN", False), ("Raven", True)])
     entry(tmp_path, "taxon:corvus-corax", aliases=[("RAVEN", True)])
     rep = E.check(tmp_path)
@@ -321,9 +266,8 @@ def test_ratifying_reads_the_head_and_leaves_the_gloss_alone(tmp_path):
 
 
 def test_a_cards_account_is_ratified_once_and_by_its_head(tmp_path):
-    """One status for the card, not one per text; a line of the account that
-    reads like the field is left alone. The CLI takes a card id beside the
-    entries' and refuses, before writing anything, one with no account."""
+    """A line of the account that reads like the field is left alone, and the CLI
+    refuses a card with no account before writing anything."""
     from types import SimpleNamespace
 
     from harness.cli._entity import run_ratify
@@ -353,18 +297,13 @@ def test_a_cards_account_is_ratified_once_and_by_its_head(tmp_path):
 
 
 def test_a_collision_is_reported_once_and_not_at_every_rung(tmp_path):
-    """`Murdoch` claimed twice is one collision. Climbing reaches `MURDOCH` with
-    the same two claimants and nothing has been learned, so the census stays quiet
-    there — 34 such re-spellings would bury the few the ladder actually makes."""
+    """`MURDOCH` has the same two claimants as `Murdoch`, so it is not a second one."""
     entry(tmp_path, "person:murdoch", aliases=[("Murdoch", False)])
     entry(tmp_path, "source:murdoch-1892", aliases=[("Murdoch", False)])
     assert [c["form"] for c in E.check(tmp_path)["collisions"]] == ["Murdoch"]
 
 
 def test_an_entity_is_not_in_collision_with_itself_across_the_ladder(tmp_path):
-    """Two rows of one entity meeting at a variant is one claimant. The union that
-    makes two *entities* ambiguous must not fire here, or every entry carrying its
-    own sentence-initial row would read as self-contradictory."""
     entry(tmp_path, "taxon:ursus-arctos",
           aliases=[("brown bears", True), ("Brown bears", True)])
     rep = E.check(tmp_path)
@@ -375,9 +314,8 @@ def test_an_entity_is_not_in_collision_with_itself_across_the_ladder(tmp_path):
 # -------------------------------------------------------------- the matcher
 
 def idx(*specs):
-    """An alias index by hand. A claim is `(id, auto, status)` or, where the
-    scope matters, `(id, "once"|"yes"|"no", status)` — the string spelling is the
-    alias column's own, so a test that means `once` says the word the store does."""
+    """An alias index by hand. A claim is `(id, auto, status)`, `auto` a bool or the
+    alias column's own `once`/`yes`/`no`."""
     def claim(i, a, s):
         scope = a if isinstance(a, str) else ("all" if a else "")
         scope = {"yes": "all", "once": "first", "no": ""}.get(scope, scope)
@@ -392,25 +330,15 @@ def test_an_alias_matches_whole_words_only():
 
 
 def test_a_combining_mark_is_a_word_character_here():
-    """`\\w` alone is not enough on NFD text: a combining mark is not a word
-    character to Python, so a plain boundary would match the first five letters of
-    a Tier-1 form whose sixth is a combining diaeresis."""
+    """To Python's `\\w` it is not, so a plain boundary would match `Do` in `Döring`."""
     i = idx(("Do", [("person:do", True, "ratified")]))
     assert E.match("a D" + unicodedata.normalize("NFD", "ö") + "ring b", i) == []
     assert len(E.match("a Do b", i)) == 1
 
 
 def test_a_footnote_marker_does_not_swallow_the_name_in_front_of_it():
-    """`Ciˊṛluk⁶` on 1-051. Python's `\\w` matches a superscript digit, so the
-    right boundary failed and `match` returned nothing — which cost the page both
-    halves at once: no link, and no candidate comment either, so nothing anywhere
-    recorded that a name had been passed over. `keying_spec.md` §2.10 makes this
-    mechanical rather than a reading: in this corpus a superscript digit is a
-    footnote marker and is never anything else.
-
-    Measured at the time: 69 lines set a word against a marker, ~20 of those
-    words being entity forms — a footnote is what an author hangs on the names
-    that needed a source, so the miss landed on exactly the wrong words."""
+    """`Ciˊṛluk⁶` on 1-051. Python's `\\w` matches a superscript digit; here it is
+    always a footnote marker (`keying_spec.md` §2.10)."""
     i = idx(("Nelson", [("person:nelson", True, "ratified")]))
     for marker in "¹²³⁴⁵⁶⁷⁸⁹⁰":
         got = E.match(f"as Nelson{marker} reports", i)
@@ -422,9 +350,6 @@ def test_a_footnote_marker_does_not_swallow_the_name_in_front_of_it():
 
 
 def test_the_longest_form_wins():
-    """Otherwise the bare "Chukchee" would take "Chukchee Peninsula" apart, and the
-    unambiguous multi-word aliases — the only ones safe to link — would be the ones
-    that never fired."""
     i = idx(("Chukchee", [("people:chukchee", False, "ratified")]),
             ("Chukchee Peninsula", [("place:cp", True, "ratified")]))
     assert [h["form"] for h in E.match("on the Chukchee Peninsula", i)] \
@@ -432,9 +357,7 @@ def test_the_longest_form_wins():
 
 
 def test_a_form_broken_across_a_printed_line_still_matches():
-    """`1-021` sets "the Jesup North / Pacific Expedition" across two lines. The
-    generated page keeps the printed breaks, so without this the longest and most
-    reliable aliases would be exactly the ones that failed at a line end."""
+    """As on 1-021; a generated page keeps the printed breaks."""
     i = idx(("Jesup North Pacific Expedition",
              [("event:jesup", True, "ratified")]))
     hits = E.match("part of the Jesup North\nPacific Expedition. The", i)
@@ -450,8 +373,7 @@ def test_matching_is_case_sensitive():
 # --------------------------------------------------- what a rule may link
 
 def test_a_form_two_entities_claim_is_never_auto_linked():
-    """Ambiguous **by construction**, whatever either file says: no author can see
-    the other's claim, so the rule reads the whole store and not the entry."""
+    """Whatever either file says: the rule reads the whole store, not the entry."""
     i = idx(("Eskimo", [("people:eskimo", True, "ratified"),
                         ("people:yupik", True, "ratified")]))
     assert E.auto_forms(i) == {}
@@ -463,8 +385,7 @@ def test_a_suggest_only_form_is_never_auto_linked():
 
 
 def test_a_proposed_entity_is_never_auto_linked():
-    """The whole safety property behind letting a collator propose entries: a
-    proposal is inert, and `ratify` is the human act that makes it reachable."""
+    """Models may propose entries because a proposal is inert until ratified."""
     i = idx(("Markova", [("place:markova", True, "proposed")]))
     assert E.auto_forms(i) == {}
 
@@ -477,25 +398,20 @@ def test_the_three_conditions_together_are_what_licenses_a_link():
 # --------------------------------------------------------- `auto: once`
 
 def test_once_parses_as_a_licence_with_a_narrower_scope(tmp_path):
-    """`auto` stays the boolean "a rule may link this at all" and the scope is a
-    second key. Eight call sites test `claim["auto"]` for truthiness; a
-    tri-valued string there would make `"no"` true in all eight silently."""
+    """`auto` stays a bool, the scope a second key: callers test `claim["auto"]` for
+    truth, and the string `"no"` is true."""
     entry(tmp_path, "people:chukchi", aliases=[("Chukchee", "once")])
     t = E.load(tmp_path)["people:chukchi"]["aliases"][0]
     assert t["auto"] is True and t["scope"] == "first"
 
 
 def test_once_licenses_a_link_exactly_as_yes_does():
-    """The two differ in how many of a page's occurrences take the link, never in
-    which entity the form resolves to — which is why the scope is `rule_links`'
-    business and not this function's."""
+    """How many of a page's occurrences take the link is `rule_links`' business."""
     i = idx(("Chukchee", [("people:chukchi", "once", "ratified")]))
     assert E.auto_forms(i) == {"Chukchee": "people:chukchi"}
 
 
 def test_the_auto_column_offers_all_three_when_it_refuses_one(tmp_path):
-    """A message naming two of three states is how an author learns the third does
-    not exist."""
     p = entry(tmp_path, "place:markova")
     p.write_text(p.read_text(encoding="utf-8").replace(
         "|---|---|---|---|\n", "|---|---|---|---|\n| Markova | | maybe | |\n"),
@@ -505,9 +421,7 @@ def test_the_auto_column_offers_all_three_when_it_refuses_one(tmp_path):
 
 
 def test_once_collides_with_a_second_claim_exactly_as_yes_does(tmp_path):
-    """`once` narrows how many links a page gets, not which entity a form means, so
-    it contests a form as fully as `yes`. A gate that let it through would license
-    a rule to link a string that is genuinely ambiguous — just less often."""
+    """`once` narrows how many links a page gets, not which entity a form means."""
     entry(tmp_path, "people:eskimo", aliases=[("Eskimo", "once")])
     entry(tmp_path, "people:yupik", aliases=[("Eskimo", "yes")])
     errs = E.check(tmp_path)["errors"]
@@ -524,11 +438,8 @@ def test_rule_links_reduces_a_once_form_to_the_pages_first_occurrence():
 
 
 def test_once_is_spent_per_form_and_not_per_entity():
-    """The name reads the other way, so this is worth pinning. The alias table is
-    keyed on forms and `once` is a property of a row: a page setting both
-    "Chukchee" and "Chukchee tribe" links each, which is right on `1-031`, where
-    Bogoras enumerates the people's names in five languages. Per entity would
-    also make a row's meaning depend on its neighbours."""
+    """`once` belongs to an alias row. 1-031 gives the people's names in five languages,
+    and each takes its link."""
     i = idx(("Chukchee", [("people:chukchi", "once", "ratified")]),
             ("Chukchee tribe", [("people:chukchi", "once", "ratified")]))
     autos, seen = E.auto_forms(i), set()
@@ -544,9 +455,7 @@ def test_rule_links_passes_a_yes_form_through_whole():
 
 
 def test_the_once_count_is_the_callers_and_spans_the_whole_page():
-    """`generate` marks up one block at a time, so the set has to outlive the call
-    that spends it — a page whose second paragraph re-linked every ethnonym would
-    be `once` per paragraph, which is not a convention anyone reads by."""
+    """`generate` marks up one block at a time, so the caller holds the set."""
     i = idx(("Chukchee", [("people:chukchi", "once", "ratified")]))
     autos, seen = E.auto_forms(i), set()
     first = E.rule_links(E.match("The Chukchee say.", i), autos, seen)
@@ -557,8 +466,6 @@ def test_the_once_count_is_the_callers_and_spans_the_whole_page():
 # --------------------------------------------------- setting a field in place
 
 def test_a_field_that_exists_is_replaced_where_it_stands():
-    """In place, because a field that moved on every edit would make every diff
-    of an entity file a reordering with a change somewhere inside it."""
     from harness.cli._entity import _set_field
 
     text = ("# place:x — X\n\n- status: ratified\n"
@@ -570,8 +477,6 @@ def test_a_field_that_exists_is_replaced_where_it_stands():
 
 
 def test_a_field_that_is_missing_is_inserted_where_the_scaffold_puts_it():
-    """`entity new`'s order, so a file a human later reads is not visibly
-    divided into what was typed and what a command set."""
     from harness.cli._entity import FIELD_ORDER, _set_field
 
     text = ("# place:x — X\n\n- status: ratified\n"
@@ -584,8 +489,7 @@ def test_a_field_that_is_missing_is_inserted_where_the_scaffold_puts_it():
 
 
 def test_a_field_is_never_written_into_the_gloss():
-    """`- foo: bar` below a `##` is prose, and the parser already draws that
-    line the same way."""
+    """`- foo: bar` below a `##` is prose."""
     from harness.cli._entity import _set_field
 
     text = ("# place:x — X\n\n- status: ratified\n- since: 1-021\n\n"
@@ -597,8 +501,7 @@ def test_a_field_is_never_written_into_the_gloss():
 
 
 def test_a_set_field_round_trips_through_the_parser(tmp_path):
-    """The guarantee `locate` rests on: it re-parses before it writes, so a bad
-    value fails as a message and not as a file."""
+    """`locate` re-parses before it writes, so a bad value never reaches the file."""
     from harness.cli._entity import _set_field, _set_lines
 
     p = entry(tmp_path, "place:x", extra="- within: place:y\n")
@@ -606,20 +509,13 @@ def test_a_set_field_round_trips_through_the_parser(tmp_path):
     assert E.geo_points(E.parse(_set_field(base, "geo", "66.0 -170.0"))) \
         == [(66.0, -170.0)]
 
-    # `_set_lines` is the repeatable sibling, and the reason it has to be one:
-    # `_set_field` replaces a single line, so on a union it would overwrite the
-    # first member and leave the rest.
+    # `_set_field` replaces a single line; a union of members needs `_set_lines`.
     got = _set_lines(base, "geo", ["watershed:anadyr", "marine:chaun-bay"])
     assert E.geo_shapes(E.parse(got)) == ["watershed:anadyr", "marine:chaun-bay"]
     assert E.geo_shapes(E.parse(_set_lines(got, "geo", ["marine:chaun-bay"]))) \
         == ["marine:chaun-bay"], "it replaces the run rather than appending"
 
-    # And the guarantee working: a member that is neither two degrees nor a
-    # `kind:slug` fails as a message, so `locate` reports it instead of writing
-    # it. **The rule this used to test is gone with the field it policed** — a
-    # record carrying a point beside a shape was refused while `geo:` and
-    # `area:` were two fields that could only disagree; with one field of
-    # members they are a union, and `extent_of` reads both.
+    # A member that is neither two degrees nor a `kind:slug`.
     with pytest.raises(E.Malformed, match="three things"):
         E.parse(_set_field(base, "geo", "somewhere near the river"))
 
@@ -627,8 +523,7 @@ def test_a_set_field_round_trips_through_the_parser(tmp_path):
 # ---------------------------------------------------------------- renaming
 
 class _Args:
-    """`run_rename`'s argument object. The CLI builds one out of click; here it
-    is spelled out, so a test names exactly the flags it is exercising."""
+    """`run_rename`'s argument object, which the CLI builds out of click."""
 
     def __init__(self, root, old, new, canonical="", commit=True):
         self.root, self.old, self.new = root, old, new
@@ -642,21 +537,10 @@ def _rename(tmp_path, old, new, **kw):
 
 
 def test_a_rename_repoints_within_and_wikilinks(tmp_path):
-    """The three ways one entry points at another, and `entity check` gates all
-    of them — so a rename that missed one would fail the gate rather than go
-    quiet.
+    """And a `geo:` member that names an entity. It is rewritten without asking its
+    kind: a point is two numbers, and a shape kind may never be an entity class.
 
-    **A `geo:` member is the third, and it was nearly the one that got away.**
-    The substitution matched `within|part-of` and had done since there were only
-    two fields to point with; a member naming an entity is a fourth reference in
-    the same shape, and a missed one dangles. It is safe to rewrite without
-    asking what kind of member it is, because neither of the other two kinds can
-    collide with an identity: a point is two numbers, and a shape kind may never
-    be an entity class.
-
-    The `within:` pair is geographical on both ends, which is now the only thing
-    `within:` may be — a village filed inside a *people* was the spelling this
-    fixture used, and the spelling the gate exists to refuse."""
+    `within:` must be geographical on both ends."""
     entry(tmp_path, "people:chukchee", aliases=[("Chukchee tribe", True)])
     entry(tmp_path, "land:chukotka-old")
     entry(tmp_path, "place:markova", extra="- within: land:chukotka-old\n",
@@ -677,10 +561,8 @@ def test_a_rename_repoints_within_and_wikilinks(tmp_path):
 
 
 def test_a_retitled_entry_keeps_the_book_spelling_as_an_alias(tmp_path):
-    """Not politeness. `detectors.entity_forms` splits canonicals into the
-    corpus's proper-noun dictionary, so a rename that only moved the heading
-    would take "Chukchee" out of the dictionary and start reporting it as a
-    transcription candidate on every page that prints it."""
+    """`detectors.entity_forms` reads the store as its proper-noun dictionary; without
+    the alias, every printed "Chukchee" would be a transcription candidate."""
     entry(tmp_path, "people:chukchee", canonical="Chukchee",
           aliases=[("Chukchee tribe", True)])
     _rename(tmp_path, "people:chukchee", "people:chukchi", canonical="Chukchi")
@@ -691,8 +573,7 @@ def test_a_retitled_entry_keeps_the_book_spelling_as_an_alias(tmp_path):
 
 
 def test_the_old_canonical_is_not_filed_twice(tmp_path):
-    """`parse` refuses a form listed twice in one file, so the naive append
-    would break the file the verb had just written."""
+    """`parse` refuses a form listed twice in one file."""
     entry(tmp_path, "people:chukchee", canonical="Chukchee",
           aliases=[("Chukchee", False)])
     _rename(tmp_path, "people:chukchee", "people:chukchi", canonical="Chukchi")
@@ -702,10 +583,8 @@ def test_the_old_canonical_is_not_filed_twice(tmp_path):
 
 
 def test_a_rename_regenerates_its_pages_and_never_rewrites_one(tmp_path):
-    """Every page in `tei/` is the generator's, so a rename rebuilds the pages
-    holding the old ref rather than editing them: an edit would only race the
-    next run. A page with no ground truth to rebuild from is left as it is and
-    reported, not raised — the rename is a judgement about the store."""
+    """A page with no ground truth to rebuild from is left as it is and reported, not
+    raised."""
     entry(tmp_path, "place:markova")
     p = tmp_path / "tei" / "chukchi-1-021.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -714,27 +593,22 @@ def test_a_rename_regenerates_its_pages_and_never_rewrites_one(tmp_path):
     assert _rename(tmp_path, "place:markova", "place:markovo") == 0
     assert not (tmp_path / "edition" / "entities" / "place" / "markova.md").exists()
     assert (tmp_path / "edition" / "entities" / "place" / "markovo.md").exists()
-    # No `gt/ocr/` here, so nothing could rebuild it, and nothing rewrote it.
+    # No `gt/ocr/` here to rebuild it from.
     assert p.read_text(encoding="utf-8") == '<TEI><rs ref="place:markova">M</rs></TEI>'
 
 
 
 def test_a_rename_may_not_cross_a_name_type(tmp_path):
-    """`place:` → `water:` is toponym to hydronym. A collated page carries
-    `<name type="toponym" ref="place:markova">`, and moving the entry would leave
-    the ref contradicting the type beside it — which is a re-reading of the page,
-    not a rename."""
+    """`place:` → `water:` is toponym to hydronym: the ref would contradict the
+    `@type` beside it on the page."""
     entry(tmp_path, "place:markova")
     with pytest.raises(ValueError, match="changes the class"):
         _rename(tmp_path, "place:markova", "water:markova")
 
 
 def test_a_rename_within_one_name_type_moves_the_class(tmp_path):
-    """The other half of the same rule, and what the four geographical classes
-    were migrated by. `place:` and `land:` are both `toponym`: a page recorded
-    that a reader saw a place-name, and whether that name denotes a point or a
-    region is a fact about the store that no page ever asserted. So the rename
-    goes through, and the page is regenerated with the new ref."""
+    """`place:` and `land:` are both `toponym`; point or region is the store's to say,
+    and no page asserts it."""
     entry(tmp_path, "place:kamchatka")
     entry(tmp_path, "place:golyghina", extra="- within: place:kamchatka\n")
     (tmp_path / "tei").mkdir()
@@ -750,10 +624,7 @@ def test_a_rename_within_one_name_type_moves_the_class(tmp_path):
 
 
 def test_a_rename_between_two_typeless_classes_is_still_refused(tmp_path):
-    """The licence is "the `@type` does not move", and four classes have no
-    `@type` at all. Reading `None == None` as "does not move" would let
-    `taxon:` → `source:` through on the strength of two absences, which is the
-    one way a mechanical rule about equality can be worse than a flat refusal."""
+    """Neither class has a `@type`, and `None == None` is not "the type does not move"."""
     entry(tmp_path, "taxon:rangifer")
     with pytest.raises(ValueError, match="changes the class"):
         _rename(tmp_path, "taxon:rangifer", "source:rangifer")
@@ -798,10 +669,6 @@ def _alias(tmp_path, ident, form, **kw):
 
 
 def test_an_alias_is_normalized_to_nfd_on_the_way_in(tmp_path):
-    """The reason this verb exists at all. A `link:` or a `within:` is a line of
-    ASCII that a text editor sets as well as a flag would; an alias is a native
-    form, and a precomposed character against an NFD store matches nothing and
-    shows nothing in the file afterwards."""
     entry(tmp_path, "place:x", aliases=[("X", False)])
     _alias(tmp_path, "place:x", "Йош")      # composed Й
     forms = [t["form"] for t in E.load(tmp_path)["place:x"]["aliases"]]
@@ -810,9 +677,6 @@ def test_an_alias_is_normalized_to_nfd_on_the_way_in(tmp_path):
 
 
 def test_an_unresolvable_handle_refuses_and_writes_nothing(tmp_path):
-    """`lookup.expand`'s rule, inherited whole: **nothing half-expands.** A row
-    with one bad handle is not written rather than written wrong, and a brace
-    that survives is its own refusal — no page keys a brace."""
     p = entry(tmp_path, "place:x", aliases=[("X", False)])
     before = p.read_text(encoding="utf-8")
     with pytest.raises(ValueError, match="brace|handle"):
@@ -821,16 +685,12 @@ def test_an_unresolvable_handle_refuses_and_writes_nothing(tmp_path):
 
 
 def test_a_duplicate_form_is_refused_before_it_breaks_the_file(tmp_path):
-    """`parse` refuses a form listed twice, so the naive append would break the
-    file the verb had just written. Caught with a message instead."""
     entry(tmp_path, "place:x", aliases=[("Markova", True)])
     with pytest.raises(ValueError, match="already lists"):
         _alias(tmp_path, "place:x", "Markova")
 
 
 def test_the_language_is_checked_and_blank_is_legal(tmp_path):
-    """An unstated language is what most of the store says and is a different
-    claim from a wrong one, so blank passes and an invented code does not."""
     entry(tmp_path, "place:x", aliases=[("X", False)])
     with pytest.raises(ValueError, match="alias vocabulary"):
         _alias(tmp_path, "place:x", "Y", lang="klingon")
@@ -840,11 +700,7 @@ def test_the_language_is_checked_and_blank_is_legal(tmp_path):
 
 
 def test_auto_has_no_default_and_the_flag_is_the_declaration(tmp_path):
-    """`auto` is the author's declaration that a form is safe out of context —
-    the store's own words — so the flag's absence is `no` and says so in the
-    file rather than leaving the cell to be guessed at. All three states write
-    the column's own word, which is what makes the file the record of the
-    declaration rather than a rendering of a flag."""
+    """Without the flag the verb writes `no` rather than leaving the cell empty."""
     entry(tmp_path, "place:x", aliases=[("X", False)])
     _alias(tmp_path, "place:x", "Loud", auto="yes")
     _alias(tmp_path, "place:x", "Sometimes", auto="once")
@@ -881,9 +737,7 @@ def _scaffold(tmp_path, ident, canonical="X"):
 
 
 def test_a_scaffold_with_no_alias_has_a_header_only_table(tmp_path):
-    """`entity new` used to write `| | | no | |` so the table had a body — a row
-    claiming nothing, which `parse` skipped and a row count did not. The first
-    real alias lands directly under the header."""
+    """And the first alias lands directly under the header."""
     p = _scaffold(tmp_path, "place:x")
     assert "|---|---|---|---|\n\n## gloss" in p.read_text(encoding="utf-8")
     assert E.load(tmp_path)["place:x"]["aliases"] == []
@@ -928,9 +782,8 @@ def _sigla(tmp_path, **kw):
 
 
 def test_a_volume_yields_both_spellings_and_the_name_joins_them(tmp_path):
-    """`Maydell I, p. 331.` and `Maydell, I, pp. 627-680.` sit in one apparatus,
-    so the comma carries no information and the store holds both. The *name* is
-    what `[Cited, MAYDELL, I, II.]` prints — a two-volume work is one work."""
+    """The book cites both `Maydell I, p. 331.` and `Maydell, I, pp. 627-680.`; the
+    name is what `[Cited, MAYDELL, I, II.]` prints."""
     _authorities(tmp_path, ("maydell1893", [("Maydell", "I", None),
                                             ("Maydell", "II", None)]))
     p = entry(tmp_path, "source:maydell-1893", canonical="Maydell 1893",
@@ -945,10 +798,8 @@ def test_a_volume_yields_both_spellings_and_the_name_joins_them(tmp_path):
 
 
 def test_an_uncontested_bare_surname_is_raised_and_never_renames(tmp_path):
-    """The book only ever quotes Nelson, so no `person:` claims the string and
-    the surname is the work's alone: the row it already holds at `auto: no`
-    is raised to `yes`. The heading is untouched — a siglum earns it by saying
-    which work, and a surname names the man as readily as the book."""
+    """No `person:` claims "Nelson", so the work's own row is raised to `yes`. The
+    heading stays: a bare surname does not say which work."""
     _authorities(tmp_path, ("nelson1899", [("Nelson", None, None)]))
     p = entry(tmp_path, "source:nelson-1899", canonical="Nelson 1899",
               aliases=[("Nelson", False)], extra="- authority: nelson1899\n")
@@ -961,9 +812,8 @@ def test_an_uncontested_bare_surname_is_raised_and_never_renames(tmp_path):
 
 
 def test_a_contested_bare_surname_stays_no(tmp_path):
-    """`Wrangell` is a man the book narrates and a book it cites, and the alias
-    table cannot tell them apart — that is `citations.py`'s job, on the
-    locator. Nothing here may raise it."""
+    """`Wrangell` is a man the book narrates and a book it cites; telling them apart is
+    `citations.py`'s job, by the locator."""
     _authorities(tmp_path, ("wrangell1840", [("Wrangell", None, None)]))
     p = entry(tmp_path, "source:wrangell-1840", canonical="Wrangell 1840",
               aliases=[("Wrangell", False)], extra="- authority: wrangell1840\n")
@@ -985,8 +835,7 @@ def test_a_noted_surname_row_is_a_ruling_and_stands(tmp_path):
 
 
 def test_a_short_title_siglum_is_one_row_and_not_two(tmp_path):
-    """The short title is set with its comma throughout the footnotes, so unlike
-    a volume it has one spelling and yields one row."""
+    """Unlike a volume, a short title is always printed with its comma."""
     _authorities(tmp_path, ("boas1888", [("Boas", None, "Central Eskimo")]))
     entry(tmp_path, "source:boas-1888", canonical="Boas 1888",
           aliases=[("Boas", False)], extra="- authority: boas1888\n")
@@ -997,9 +846,6 @@ def test_a_short_title_siglum_is_one_row_and_not_two(tmp_path):
 
 
 def test_a_form_another_entry_claims_is_written_auto_no(tmp_path):
-    """`entity check`'s rule applied before the row is written rather than left
-    for it to catch afterwards — a form two entities claim is a question for a
-    human, not a licence."""
     _authorities(tmp_path, ("dall1870", [("Dall", "I", None)]))
     entry(tmp_path, "source:dall-1870", canonical="Dall 1870",
           extra="- authority: dall1870\n")
@@ -1012,10 +858,8 @@ def test_a_form_another_entry_claims_is_written_auto_no(tmp_path):
 
 
 def test_two_entries_with_one_siglum_do_not_both_claim_it_unconditionally(tmp_path):
-    """`alias_index` is a snapshot taken before the first write, so a second
-    entry reaching the same form would be told nothing else claims it. Both
-    would come out `auto: yes`, which `entity check` refuses outright — one
-    commit too late to be cheap."""
+    """`alias_index` is a snapshot taken before the first write, so it cannot tell the
+    second entry of the first one's claim."""
     _authorities(tmp_path, ("a1", [("Krause", "I", None)]),
                  ("a2", [("Krause", "I", None)]))
     entry(tmp_path, "source:krause-1881", canonical="Krause 1881",
@@ -1043,9 +887,8 @@ def _claims(*ids, word=""):
 
 
 def test_two_spellings_on_one_address_clash_until_declared_one_word():
-    """`Aiˊwanat` and `Aiwaˊnat` (the stress set two ways) share an address: one
-    card under it is a choice nobody made, so it is a clash. Listed as one word's
-    forms on a card file, the card is the word's and the choice is the editor's."""
+    """`Aiˊwanat` and `Aiwaˊnat` (the stress set two ways) share an address. Listed on a
+    card file as forms of one word, they do not clash."""
     def nfd(s):
         return unicodedata.normalize("NFD", s)
     idx = {nfd("Aiˊwanat"): _claims("people:a", "people:b"),
@@ -1058,9 +901,7 @@ def test_two_spellings_on_one_address_clash_until_declared_one_word():
 
 
 def test_one_word_in_two_notations_is_one_card_listing_every_claimant():
-    """`taˊn˙ñɪt` and the Materials' `таньги` are one word (the editor,
-    2026-12-23): one card, its members every claimant of either form, and the
-    link a hit gets is that card's."""
+    """`taˊn˙ñɪt` and the Materials' `таньги` are one word (the editor's ruling)."""
     tannit = unicodedata.normalize("NFD", "taˊn˙ñɪt")
     idx = {tannit: _claims("people:koryak", "people:americans", word="tannit"),
            "таньги": _claims("people:koryak", "people:chuvans", word="tannit")}
@@ -1089,9 +930,8 @@ def _word(root: Path, slug: str, members: str, forms, *, status="ratified",
 
 
 def test_a_card_lends_its_forms_to_each_of_its_members(tmp_path):
-    """**The word's forms are written once, on its card** (the editor,
-    2026-12-24): each member claims each of them, so neither entry's file
-    repeats a spelling, and the derived card is the word's, in its order."""
+    """A word's forms are written once, on its card, and each member claims each of
+    them. Members keep the card's order."""
     entry(tmp_path, "people:koryak")
     entry(tmp_path, "people:chuvans")
     _word(tmp_path, "tannit", "people:koryak people:chuvans",
@@ -1110,9 +950,7 @@ def test_a_card_lends_its_forms_to_each_of_its_members(tmp_path):
 
 
 def test_a_card_claim_stands_at_the_card_status(tmp_path):
-    """The card's member list is what the editor read: a member not ratified for
-    this text still claims at the card's status, and a draft card claims at
-    `proposed` whatever its members are."""
+    """Whatever its members' own statuses: the member list is what the editor read."""
     entry(tmp_path, "people:koryak")
     entry(tmp_path, "people:americans", status="proposed")
     _word(tmp_path, "tannit", "people:koryak people:americans", [("Tannit", "ckt")])
@@ -1125,9 +963,8 @@ def test_a_card_claim_stands_at_the_card_status(tmp_path):
 
 
 def test_a_card_form_is_written_once(tmp_path):
-    """On an entry's own table it is the same claim twice; on a non-member's,
-    in another case, it is a sense the card leaves out; on two cards it is two
-    words with one spelling."""
+    """Not again on a member's own table, on a non-member's in another case, or on a
+    second card."""
     entry(tmp_path, "people:koryak", aliases=[("таньги", False, "ru")])
     entry(tmp_path, "people:chuvans")
     entry(tmp_path, "people:yukaghir", aliases=[("tannit", False)])

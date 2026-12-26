@@ -1,30 +1,12 @@
-"""Key completeness: does the stamp name every store that can change the answer?
+"""Does each cache key name every store that can change the answer? The stamp itself
+is `test_web_cache.py`'s.
 
-`test_web_cache.py` tests the layer below — that `stamp` and `by_file` notice a
-deletion, a rename, a same-length edit, a rewrite inside one clock tick. All of
-that is about a key *given* its file set. This file tests the file set itself,
-which is where the same hazard reappears one storey up: a digest that is
-flawless over the wrong three files is a cache that serves a stale answer with
-no error signal, which is the failure this project is arranged against.
+Each test takes the files a function's docstring in `web/stores.py` names and changes
+every one in turn; the answer must move each time. The memoised inner call is replaced
+by a probe whose value is a digest of those files, so only the key can hide a change.
+Where that cannot be done the real reader is used, and the test says so.
 
-**The claim under test is written down in the docstrings.** `fig_layout` says
-three files, `folio_index` says three witnesses' stores, `occurrences` says two
-stamps. Those sentences are the specification; nothing until now compared them
-with the key. So each test here reads the docstring's list and mutates every
-member of it in turn, asserting the answer moves each time.
-
-**The reader is replaced by a probe that reports its inputs' bytes.** Building a
-real `gt/fig/` ALTO, a real geo store and a real alphabet chart would test three
-readers to gate one key, and a reader that happened to ignore a file would make
-a complete key look incomplete — the wrong module failing. So the memoised inner
-call is monkeypatched to a function whose value *is* a digest of the files the
-docstring names. Then the only thing that can hide a mutation is the cache key,
-which is the thing being gated. Where a real store is cheap (`attestations`,
-which has no inner call to stand in for, and `shape`, whose reader carries a
-cache of its own) the real reader is used instead and the test says so.
-
-Uncached compositions — `in_reading_order`, `run_for`, `loi_run` — have no key
-of their own and are not gated here; they read through the functions that do.
+`in_reading_order`, `run_for` and `loi_run` have no key of their own.
 """
 from __future__ import annotations
 
@@ -44,12 +26,8 @@ TEI_NS = "http://www.tei-c.org/ns/1.0"
 
 
 def write(p: Path, text: str) -> Path:
-    """Write, holding the mtime where the file already had one.
-
-    Pinning it makes every mutation below a same-tick rewrite — the case
-    `test_web_cache.py` measured as the *usual* outcome on this filesystem — so
-    a key that fell back on a timestamp could not pass by luck.
-    """
+    """Write, holding the mtime where the file already had one, so a key resting on a
+    timestamp cannot pass by luck."""
     p.parent.mkdir(parents=True, exist_ok=True)
     before = p.stat().st_mtime_ns if p.exists() else None
     p.write_text(text, encoding="utf-8")
@@ -59,11 +37,8 @@ def write(p: Path, text: str) -> Path:
 
 
 class Probe:
-    """A stand-in reader that answers with the current bytes of `files()`.
-
-    `files` is a callable, not a list, because half these keys are globs and an
-    added file has to be inside the probe's answer as well as inside the key.
-    """
+    """A stand-in reader that answers with a digest of `files()`: a callable, because
+    many keys are globs and an added file must reach the answer too."""
 
     def __init__(self, files, wrap=lambda d: {"probe": d}) -> None:
         self.files = files
@@ -76,11 +51,7 @@ class Probe:
 
 
 def pins(read, *mutations) -> None:
-    """Each named mutation must reach `read()`.
-
-    The message carries the input's name rather than the value, because what a
-    failure here means is "the docstring names a file the key does not".
-    """
+    """Each named mutation must reach `read()`."""
     seen = read()
     for name, mutate in mutations:
         mutate()
@@ -124,8 +95,7 @@ def test_load_is_keyed_on_every_entity_file(tmp_path, monkeypatch):
 
 
 def test_check_is_keyed_on_the_same_store_as_load(tmp_path, monkeypatch):
-    """`_guarded` writes the store and re-checks it inside one request — the
-    window `cache.py` measured — so this key has to be the strict one too."""
+    """`_guarded` writes the store and re-checks it inside one request."""
     files = lambda: sorted((tmp_path / "edition" / "entities").glob("*/*.md"))  # noqa: E731
     monkeypatch.setattr("harness.entities.check", Probe(files))
     write(tmp_path / "edition" / "entities" / "place" / "markova.md", "# Markova\n")
@@ -138,8 +108,7 @@ def test_check_is_keyed_on_the_same_store_as_load(tmp_path, monkeypatch):
 
 
 def test_check_notices_the_geo_census(tmp_path, monkeypatch):
-    """An `area:` resolves against `edition/geo/index.json`, so a rebuilt atlas can
-    change what the check says."""
+    """An `area:` resolves against `edition/geo/index.json`."""
     census = tmp_path / "edition" / "geo" / "index.json"
     monkeypatch.setattr("harness.entities.check", Probe(lambda: [census]))
     write(census, "{}")
@@ -180,9 +149,6 @@ def test_readable_is_keyed_on_the_tei_store(tmp_path, monkeypatch):
 
 
 def test_exempt_is_keyed_on_every_leaf_kind_not_a_subset(tmp_path, monkeypatch):
-    """`_split_files` derives the list from `LEAF_KINDS`, and the reason it says
-    so is that a subset would go stale for exactly the kind somebody just added.
-    So every member of the vocabulary is mutated, not a representative one."""
     from harness.zones import LEAF_KINDS, zone_dir
 
     lists = [zone_dir(tmp_path) / f"_{k}.lst" for k in LEAF_KINDS]
@@ -196,7 +162,6 @@ def test_exempt_is_keyed_on_every_leaf_kind_not_a_subset(tmp_path, monkeypatch):
 
 
 def test_leaf_kinds_shares_the_split_key(tmp_path, monkeypatch):
-    """Same files decide both answers, so the map must move when the list does."""
     from harness.zones import LEAF_KINDS, zone_dir
 
     lists = [zone_dir(tmp_path) / f"_{k}.lst" for k in LEAF_KINDS]
@@ -213,8 +178,7 @@ def test_leaf_kinds_shares_the_split_key(tmp_path, monkeypatch):
 
 def test_runs_is_keyed_on_the_declaration_and_on_what_it_declares(
         tmp_path, monkeypatch):
-    """`_runs_files`' second half: the declaration names its source, so the key
-    follows the declaration rather than a fixed path."""
+    """A run names its own source file, so the key follows the declaration."""
     runs_json(tmp_path, [{"id": "loi", "kind": "loi", "source": "edition/loi.json",
                           "refs": ["1-014"]}])
     write(tmp_path / "edition" / "loi.json", json.dumps({"figures": [], "plates": []}))
@@ -245,9 +209,7 @@ def test_runs_is_keyed_on_the_declaration_and_on_what_it_declares(
 
 def test_run_store_is_keyed_on_the_file_it_names_and_no_other(
         tmp_path, monkeypatch):
-    """Both halves of the docstring: an edit to `loi.json` reaches the page, and
-    an edit to another store does not — the narrowness is the point, since every
-    run would otherwise be re-parsed whenever any of them changed."""
+    """A wider key would re-parse every run whenever any of them changed."""
     run = {"id": "loi", "kind": "loi", "source": "edition/loi.json", "refs": ["1-014"]}
     runs_json(tmp_path, [run])
     loi = write(tmp_path / "edition" / "loi.json",
@@ -281,8 +243,7 @@ def test_authority_names_is_keyed_on_the_authorities_store(tmp_path, monkeypatch
 
 
 def test_folio_index_is_keyed_on_all_three_witnesses(tmp_path, monkeypatch):
-    """"Keyed on all three witnesses' stores, so a newly collated page moves it."
-    The three are the TEI, the keyed ALTO, and the apparatus runs."""
+    """The TEI, the keyed ALTO, and the apparatus runs."""
     runs_json(tmp_path, [{"id": "loi", "kind": "loi", "source": "edition/loi.json",
                           "refs": ["1-014"]}])
     write(tmp_path / "edition" / "loi.json", json.dumps({"figures": [], "plates": []}))
@@ -309,8 +270,7 @@ def test_folio_index_is_keyed_on_all_three_witnesses(tmp_path, monkeypatch):
 
 def test_alphabet_chart_is_keyed_on_the_store_and_on_the_keyed_corpus(
         tmp_path, monkeypatch):
-    """The attestation counts move with `gt/ocr/`, so the chart is not a pure
-    function of `edition/alphabet.json` and the key cannot pretend it is."""
+    """The chart's attestation counts come from `gt/ocr/`."""
     from harness.alphabet import STORE
 
     def files():
@@ -328,8 +288,7 @@ def test_alphabet_chart_is_keyed_on_the_store_and_on_the_keyed_corpus(
 
 
 def test_by_plate_is_keyed_on_both_sides_of_the_join(tmp_path, monkeypatch):
-    """A plate number comes from the List of Illustrations and the leaf it sits
-    on comes from `gt/fig/`; either moving changes where the reader is sent."""
+    """The plate number is the List of Illustrations'; its leaf is `gt/fig/`'s."""
     run = {"id": "loi", "kind": "loi", "source": "edition/loi.json", "refs": ["1-014"]}
     runs_json(tmp_path, [run])
     loi = write(tmp_path / "edition" / "loi.json",
@@ -362,8 +321,7 @@ def test_by_number_is_keyed_on_the_figure_store(tmp_path, monkeypatch):
 
 
 def test_figure_boxes_is_keyed_on_that_leafs_own_file(tmp_path, monkeypatch):
-    """"so a re-boxed plate moves only its own pages" — both halves, since a key
-    over the whole store would be correct and would evict the book each time."""
+    """A key over the whole store would evict the book on every edit."""
     mine = tmp_path / "gt" / "fig" / "chukchi-1-030.xml"
     write(mine, "<alto/>")
     monkeypatch.setattr("harness.figures.figure_boxes",
@@ -378,17 +336,8 @@ def test_figure_boxes_is_keyed_on_that_leafs_own_file(tmp_path, monkeypatch):
 
 
 def test_fig_layout_is_keyed_on_both_files(tmp_path, monkeypatch):
-    """Geometry and zones, and the captions ride in on the first of them.
-
-    This named three files while the caption text lived in its own markdown store,
-    and the third was the one an obvious key would miss: the captions decide the
-    fold and therefore which boxes belong to which figure, so a corrected reading
-    moves the placement without touching either ALTO. That is still true — the
-    caption now lives *on* the FigDesc block, so an edit to it is an edit to
-    `gt/fig/`, and the key that would have missed it is the one it is folded
-    into. The last pin is that property: a caption edited in place moves the
-    answer.
-    """
+    """Geometry and zones. The captions, which decide which boxes belong to which
+    figure, are in the first: a caption sits on its FigDesc block."""
     files = [tmp_path / "gt" / "fig" / "chukchi-1-030.xml",
              tmp_path / "gt" / "zones" / "chukchi-1-030.xml"]
     monkeypatch.setattr("harness.figures.layout", Probe(lambda: files))
@@ -401,9 +350,8 @@ def test_fig_layout_is_keyed_on_both_files(tmp_path, monkeypatch):
 
 
 def test_fig_layout_reads_a_page_with_no_figures_as_an_empty(tmp_path, monkeypatch):
-    """"`stamp` folds a missing file in as absent, so a page with no figures is a
-    cheap and correct empty rather than a special case" — and the file arriving
-    later still moves the answer, which is what makes the absence safe to key."""
+    """`stamp` takes a missing file as absent, and its arrival still moves the
+    answer."""
     files = [tmp_path / "gt" / "fig" / "chukchi-1-030.xml",
              tmp_path / "gt" / "zones" / "chukchi-1-030.xml"]
     monkeypatch.setattr("harness.figures.layout", Probe(lambda: files))
@@ -421,8 +369,7 @@ def _geo(root: Path, shapes: list[dict]) -> Path:
 
 
 def test_shape_is_keyed_on_the_index_and_on_the_file(tmp_path, monkeypatch):
-    """"`geo.shape` resolves the identity through `index()` before reading, so a
-    change to either can change the answer and both have to be in the key.\""""
+    """`geo.shape` finds the file through `index()`."""
     _geo(tmp_path, [{"id": "anadyr", "file": "anadyr.json"}])
     f = write(tmp_path / "edition" / "geo" / "anadyr.json",
               json.dumps({"features": []}))
@@ -438,8 +385,7 @@ def test_shape_is_keyed_on_the_index_and_on_the_file(tmp_path, monkeypatch):
 
 
 def test_a_rebuilt_shape_file_reaches_the_map(tmp_path):
-    """The real reader, and it is the half that works: `_shape`'s key holds the
-    file's own bytes and `geo.shape` reads it directly."""
+    """The real reader, which has a cache of its own on the index but not the file."""
     _geo(tmp_path, [{"id": "anadyr", "file": "anadyr.json"}])
     f = tmp_path / "edition" / "geo" / "anadyr.json"
     write(f, json.dumps({"features": [{"id": 1}]}))
@@ -450,20 +396,9 @@ def test_a_rebuilt_shape_file_reaches_the_map(tmp_path):
 
 @pytest.mark.xfail(strict=True, reason="geo.index still keys on st_mtime")
 def test_an_index_repointed_at_another_file_reaches_the_map(tmp_path):
-    """`stores.shape`'s key is complete and the answer is still stale.
-
-    Re-pointing a shape at a different file moves `index.json`'s bytes, so the
-    stamp moves and `_shape` re-runs — and `geo.shape` then resolves the row
-    through `geo.index`, which is memoised on `st_mtime` (`geo.py`, "Keyed on
-    mtime so an edit during a long-lived `edition serve` is picked up without a
-    restart"). `cache.py` measured that key: 190 of 200 immediate rewrites carry
-    an identical timestamp, so the rebuild is invisible and the old file's
-    features are served under the new declaration.
-
-    The mtime is pinned here rather than raced for, so this is the measured case
-    and not a flake. Marked expected-to-fail because this file is a gate, not a
-    repair: the fix is in `geo.index`, not in the stamp above it.
-    """
+    """`stores.shape`'s key is complete and the answer still stale: `geo.shape`
+    resolves the row through `geo.index`, memoised on `st_mtime`, and a rewrite can
+    leave that unchanged (`write` pins it here). The fix belongs in `geo.index`."""
     _geo(tmp_path, [{"id": "anadyr", "file": "one.json"}])
     g = tmp_path / "edition" / "geo"
     write(g / "one.json", json.dumps({"features": [{"id": 1}]}))
@@ -475,8 +410,7 @@ def test_an_index_repointed_at_another_file_reaches_the_map(tmp_path):
 
 
 def test_shape_survives_an_identity_the_index_does_not_hold(tmp_path, monkeypatch):
-    """No row means no file in the key, which must be a stamp rather than a
-    KeyError — the index is a store and a missing id is its ordinary answer."""
+    """A missing id is an ordinary answer, not a KeyError."""
     _geo(tmp_path, [])
     monkeypatch.setattr("harness.geo.shape",
                         Probe(lambda: [tmp_path / "edition" / "geo" / "index.json"]))
@@ -488,9 +422,7 @@ def test_shape_survives_an_identity_the_index_does_not_hold(tmp_path, monkeypatc
 
 def test_occurrences_is_keyed_on_the_pages_and_on_the_alias_table(
         tmp_path, monkeypatch):
-    """Two stamps, because two stores can change the answer. The alias table is
-    the one a key over the corpus alone would miss: a name added to an entity
-    makes pages match that matched nothing, with no page having changed."""
+    """A name added to an entity makes pages match with no page changed."""
     def pages():
         return sorted((tmp_path / "tei").glob("chukchi-*.xml"))
 
@@ -500,8 +432,7 @@ def test_occurrences_is_keyed_on_the_pages_and_on_the_alias_table(
     from test_entities import entry
 
     monkeypatch.setattr("harness.entities.occurrences", Probe(files))
-    # Real records, because `_occurrences` still calls the real `entities.load`
-    # for the sweep's arguments; only the sweep itself is stood in for.
+    # Real records: `_occurrences` still calls the real `entities.load`.
     markova = entry(tmp_path, "place:markova", aliases=[("Markova", True)])
     tei(tmp_path, "1-021", "<p>Markova</p>")
 
@@ -515,8 +446,7 @@ def test_occurrences_is_keyed_on_the_pages_and_on_the_alias_table(
 
 
 def test_attestations_is_keyed_on_the_collated_store(tmp_path):
-    """The real reader, because `_attestations` is its own body — there is no
-    inner call to stand in for, which is also why nothing else can key it."""
+    """The real reader: `_attestations` has no inner call to replace."""
     import unicodedata
 
     form = unicodedata.normalize("NFD", "mêˊmêl")
@@ -535,9 +465,7 @@ def test_attestations_is_keyed_on_the_collated_store(tmp_path):
 
 
 def test_render_is_keyed_on_the_page_and_on_the_toc(tmp_path, monkeypatch):
-    """"Two files in the key, because two files decide these bytes." A
-    `<milestone>` carries an id and no words, so the heading is read out of
-    `edition/toc.json` and a corrected heading has to reach the cached HTML."""
+    """A `<milestone>` carries an id and no words; its heading is the ToC's."""
     toc = write(tmp_path / "edition" / "toc.json",
                 json.dumps([{"id": "chVII", "title": "Reindeer Breeding"}]))
     p = tei(tmp_path, "1-021", '<milestone unit="section" n="chVII"/>')
@@ -552,8 +480,7 @@ def test_render_is_keyed_on_the_page_and_on_the_toc(tmp_path, monkeypatch):
 
 
 def test_a_missing_page_is_not_cached(tmp_path, monkeypatch):
-    """Absence is the ordinary state of a derived tree here, and `tei/` is one —
-    caching the absence would outlive the `tei generate` that fixes it."""
+    """A cached absence would outlive the `tei generate` that fixes it."""
     write(tmp_path / "edition" / "toc.json", json.dumps([]))
     p = tmp_path / "tei" / "chukchi-1-021.xml"
     probe = Probe(lambda: [p])
@@ -592,16 +519,9 @@ def test_native_is_keyed_on_the_keyed_corpus(tmp_path, monkeypatch):
 
 
 def test_the_native_memo_is_the_no_exclude_index_only(tmp_path, monkeypatch):
-    """`_native` never passes `exclude`, and the memo is keyed on `(root, gt/ocr
-    stamp)` — nothing about a leave-one-out is in that key.
-
-    That is correct today because no web path excludes. It is pinned because the
-    failure a future caller would meet is silent: routing a leave-one-out through
-    `stores.native` would return the unfiltered index, so a page would be
-    corroborated by its own reading, which is the exact thing `lookup.index`'s
-    `exclude` exists to prevent. If `stores.native` ever grows an `exclude`
-    parameter, this test should fail and the key must grow with it.
-    """
+    """The key holds no `exclude`. A leave-one-out routed through it would get the
+    whole index, and a page would be corroborated by its own reading. If
+    `stores.native` gains the parameter, the key must too."""
     import inspect
 
     seen = []
@@ -619,9 +539,7 @@ def test_the_native_memo_is_the_no_exclude_index_only(tmp_path, monkeypatch):
 
 
 def test_native_notices_the_fold_table(tmp_path, monkeypatch):
-    """`lookup.index` reads `config/marks.json` for the contrasts it folds
-    on, so the fold table decides the buckets. Editing the contrasts under a
-    running `edition serve` must not go on serving the old bucketing."""
+    """`lookup.index` folds on the contrasts in `config/marks.json`."""
     from harness.marks import CONFIG
 
     def files():

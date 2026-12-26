@@ -82,8 +82,7 @@ def test_an_inflected_form_is_indexed_as_its_stem(text):
 
 
 def test_an_unmarked_native_form_is_indexed_through_the_reading(text):
-    """No glyph test can see a native form spelled in Russian letters; the
-    reading's `native` list can."""
+    """A native form in Russian letters is known only from the reading's `native` list."""
     forms, _ = _forms(text)
     assert nfd("терк-арм-ора́wеðат") in forms
     assert nfd("простая") not in forms
@@ -97,8 +96,7 @@ def test_a_key_resolves_to_the_exact_ratified_glyphs(text):
 
 
 def test_a_key_may_raise_a_cyrillic_forms_case(text):
-    """`{T…}` asks for the capital of a form attested lowercase; the injective
-    table's case pairs make the Cyrillic capital the same letter."""
+    """`{T…}` asks for the capital of a form attested lowercase."""
     from harness.lookup import expand
     t = marks.handle_table(text)
     key = marks.handle_key(nfd("терк-арм-ора́wеðат"), t)
@@ -130,8 +128,7 @@ def test_a_ratified_form_is_seen_and_a_slip_is_near(text):
 
 
 def test_proposal_check_warns_on_a_near_miss_and_a_listed_form_not_in_text(text):
-    """A second page lists a hand-keyed slip of a ratified form, and a form its
-    text does not set; both are advisories, and the ratified spelling is silent."""
+    """On a second page, where the ratified spelling itself draws no warning."""
     from harness.proposal_check import check
     rv = text / "review" / "1-023"
     rv.mkdir(parents=True)
@@ -160,8 +157,7 @@ def test_the_review_page_shows_seen_near_and_new_from_other_pages_only(text):
 
 
 def test_the_review_page_judges_a_line_broken_form_as_its_whole(text):
-    """`Му-` / `łу́wђі` (1-284 l8–9): each half alone is no ratified form, so the
-    page called both new though the word was ratified mid-line."""
+    """As `Му-` / `łу́wђі` (1-284 l8–9), where neither half alone is a ratified form."""
     from harness.review import _native_status
     prop = {"0": {"text": nfd("сказалъ Ајӈан̀-"), "native": nfd("Ајӈан̀-")},
             "1": {"text": nfd("ва́т’омъ, что"), "native": nfd("ва́т’омъ")},
@@ -174,8 +170,7 @@ def test_the_review_page_judges_a_line_broken_form_as_its_whole(text):
 
 
 def test_the_review_page_names_the_machine_reading_off_its_provenance(tmp_path):
-    """The label under each line was the literal `catmus`, false of the *Materials*,
-    whose `mz/ocr/` is the source PDF's text layer."""
+    """The *Materials*' `mz/ocr/` is the source PDF's text layer, not a recognizer's."""
     from harness.ns import ALTO_NS
     from harness.provenance import Producer, encode
     from harness.review import ocr_source
@@ -208,8 +203,7 @@ def test_the_floor_line_says_the_reading_selects(text):
 
 
 def test_a_misread_query_finds_the_ratified_form_as_near(text):
-    """The copies read Ӈ as Н and the ђ-like д as д; a reader looking up the copy's
-    spelling missed a ratified form until the near pass (1-032, 1-034)."""
+    """The copies read Ӈ as Н and the ђ-like д as д (1-032, 1-034)."""
     r = search([nfd("Ајнанват")], text)
     rows = r["matches"]
     assert [x["form"] for x in rows] == [nfd("Ајӈан̀ва́т")]
@@ -219,14 +213,13 @@ def test_a_misread_query_finds_the_ratified_form_as_near(text):
 
 
 def test_a_cyrillic_querys_latin_letters_are_not_its_reduction(text):
-    """`bare` keeps ASCII only, so `ку́ркыw` once reduced to `w` and reached every
-    form with a Latin `w` — here `терк-арм-ора́wеðат`, which shares nothing else."""
+    """`bare` keeps ASCII only, and would reduce `ку́ркыw` to `w`, which
+    `терк-арм-ора́wеðат` has."""
     assert search([nfd("ку́ркыw")], text)["matches"] == []
 
 
 def test_a_form_listed_as_its_stem_is_in_the_text(text):
-    """`э́рмэчын` listed for a line that sets `э́рмэчын’омъ` (1-044 l20): the stem
-    is what is native, so the text sets it."""
+    """`э́рмэчын`, listed for a line that sets `э́рмэчын’омъ` (1-044 l20)."""
     from harness.proposal_check import check
     rv = text / "review" / "1-024"
     rv.mkdir(parents=True)
@@ -239,8 +232,7 @@ def test_a_form_listed_as_its_stem_is_in_the_text(text):
 
 
 def test_a_form_after_the_single_low_quote_is_in_the_text(text):
-    """The nested quotation inside `«…»` opens with the single `‚` (1-383 l22),
-    which the strip once kept, so the form after it read as not set."""
+    """The nested quotation inside `«…»` opens with the single `‚` (1-383 l22)."""
     from harness.proposal_check import check
     rv = text / "review" / "1-025"
     rv.mkdir(parents=True)
@@ -253,8 +245,7 @@ def test_a_form_after_the_single_low_quote_is_in_the_text(text):
 
 
 def test_a_page_whose_every_line_stands_is_adjudicated_without_a_decision(text):
-    """It posts nothing, by design, so the file never appears; counting only the
-    file sent the next-page picker back to 1-052 forever."""
+    """Such a page posts nothing, so its decision file never appears."""
     from harness.review import adjudicated
     rv = text / "review" / "1-025"
     rv.mkdir(parents=True)
@@ -265,7 +256,7 @@ def test_a_page_whose_every_line_stands_is_adjudicated_without_a_decision(text):
 
 
 def test_a_lookup_for_a_page_is_recorded_on_it(text):
-    """What a reader asked and was told can be read back, misses included."""
+    """Misses included."""
     from harness.lookup import ASKED, record_lookup
     r = search([nfd("Ајнанват"), nfd("нетъ-такого")], text)
     p = record_lookup("1-024", text, [nfd("Ајнанват"), nfd("нетъ-такого")], r)
@@ -277,14 +268,12 @@ def test_a_lookup_for_a_page_is_recorded_on_it(text):
 
 
 def test_a_layer_that_dropped_the_tall_l_still_reaches_the_form(text):
-    """Copy A read `Кэє` for `Кэ́lє` (1-380 l4): no confusion class merges a letter
-    that is not there, so the ratified side is also compared with its tall l
-    taken out — and only that side, and only as a whole word."""
+    """Copy A read `Кэє` for `Кэ́lє` (1-380 l4), so the ratified form is also compared
+    with its tall l taken out: only that side, and only as a whole word."""
     t = marks.handle_table(text)
     assert marks.dropped_reductions(nfd("Кэ́lє"), t) == {marks.reduction(nfd("Кэє"), t)}
     assert marks.dropped_reductions(nfd("Ајӈан̀ва́т"), t) == set()   # no l to drop
-    # Some of them, not only all: copy A kept the heading's capital L and lost
-    # the final tall l, `Lýмны` for `Lѵ́мӈыl` (1-337, 2026-11-21).
+    # Some of them, not only all: copy A read `Lýмны` for `Lѵ́мӈыl` (1-337).
     got = marks.dropped_reductions(nfd("Lѵ́мӈыl"), t)
     assert marks.reduction(nfd("Lѵ́мӈы"), t) in got
     assert marks.reduction(nfd("ѵ́мӈы"), t) in got and len(got) == 3
@@ -297,15 +286,15 @@ def test_a_layer_that_dropped_the_tall_l_still_reaches_the_form(text):
     p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     rows = search([nfd("Кэє")], text)["matches"]
     assert [x["form"] for x in rows] == [nfd("Кэ́lє")] and rows[0]["near"] is True
-    # A three-letter query reaches a form only whole, never as a substring: `оwе`
-    # sits inside терк-арм-ора́wеðат's reduction and must not near-match it.
+    # `оwе` sits inside терк-арм-ора́wеðат's reduction; a query this short reaches a
+    # form only whole.
     assert not any(x["near"] for x in search([nfd("оwе")], text)["matches"])
 
 
 def test_й_and_ј_are_one_class_but_и_is_not_in_it(text):
-    """The editor (2026-11-16): й and ј are frequent allophones, both printed in one
-    name (1-193 Акона́йке, 1-429 Акона́јке). `й` is `и` + breve after NFD and
-    marks are dropped, so the class is matched on the sequence: `и` stays apart."""
+    """The editor's ruling: й and ј are frequent allophones, both printed in one name
+    (1-193 Акона́йке, 1-429 Акона́јке). `й` is `и` + breve after NFD, so the class is
+    matched on the sequence."""
     t = marks.handle_table(text)
     assert marks.reduction(nfd("Акона́йке"), t) == marks.reduction(nfd("Акона́јке"), t)
     assert marks.reduction(nfd("Аконаике"), t) != marks.reduction(nfd("Акона́јке"), t)
@@ -320,8 +309,7 @@ def test_a_reduce_class_member_is_a_letter_or_a_letter_and_one_mark(tmp_path):
 
 
 def test_a_cyrillic_compounds_ratified_element_is_found_when_the_whole_misses(text):
-    """`Куча-ӈэ́ўт` missed with `ӈэ́ўт` ratified: the element pass counted letters
-    through `bare`, which keeps ASCII only, so no Cyrillic element ever qualified."""
+    """The element pass may not count letters through `bare`, which keeps ASCII only."""
     r = search([nfd("новый-Ајӈан̀ва́т")], text)
     assert [x["form"] for x in r["matches"]] == [nfd("Ајӈан̀ва́т")]
     assert nfd("Ајӈан̀ва́т") in r["split"].split()
@@ -335,9 +323,7 @@ def test_the_layers_ш_for_w_is_a_near_spelling(text):
 
 
 def test_one_querys_hit_does_not_suppress_anothers_near_spelling(text):
-    """The cascade runs per query: batching a page's forms, as the verb asks, lost
-    every near match the moment any query hit exactly (1-386, `На́рђынен` beside
-    `Јӓку́ннін`)."""
+    """The passes run per query, since the verb asks for a page's forms in one call."""
     alone = search([nfd("Ајнанват")], text)["matches"]
     both = search([nfd("Ајнанват"), nfd("терк-арм")], text)["matches"]
     assert [x["form"] for x in alone] == [nfd("Ајӈан̀ва́т")]
@@ -347,22 +333,20 @@ def test_one_querys_hit_does_not_suppress_anothers_near_spelling(text):
 
 def test_a_word_rejoined_across_a_line_end_meets_its_mid_line_spelling(text):
     """`Ајӈан̀-` / `ва́т` reaches the reader as `Ајӈан̀-ва́т`; the corpus sets it
-    mid-line without the hyphen. Whichever pass reaches it — its elements, or
-    the query without its hyphen — the ratified form comes back."""
+    mid-line without the hyphen."""
     rows = search([nfd("Ајӈан̀-ва́т")], text)["matches"]
     assert nfd("Ајӈан̀ва́т") in [x["form"] for x in rows]
 
 
 def test_copy_as_digit_1_for_the_tall_l_is_one_class_with_it(text):
-    """1-232: copy A reads `1ѵмныl` where the scan has `lѵ́мӈыl` (2026-11-17)."""
+    """1-232: copy A reads `1ѵмныl` where the scan has `lѵ́мӈыl`."""
     t = marks.handle_table(text)
     assert marks.reduction(nfd("1ѵмныl"), t) == marks.reduction(nfd("lѵ́мӈыl"), t)
 
 
 def test_a_compound_whose_every_part_is_ratified_elsewhere_says_so(text):
-    """`Ајӈан̀ва́т` is ratified as a form and `арм` as a part of `терк-арм-ора́wеðат`,
-    so a compound of the two is *parts*, each part's ratified spelling named; a
-    part spelled within the confusion classes is named with ≠. Never *seen*."""
+    """`Ајӈан̀ва́т` is ratified as a form and `арм` as a part of `терк-арм-ора́wеðат`. A
+    part that differs within the confusion classes is named with ≠."""
     from harness.review import _native_status
     prop = {0: {"native": nfd("Ајӈан̀ва́т-арм")}, 1: {"native": nfd("Ајнанват-арм")},
             2: {"native": nfd("Ајӈан̀ва́т-кыт")}, 3: {"native": nfd("Ајӈан̀ва́тарм")}}

@@ -1,17 +1,8 @@
 """Moving every stored coordinate into the extracted master's space.
 
-The migration is a **translation**, which is the whole reason it can be checked
-this hard: extents do not move, so a width that changed means the operation was
-something other than what it claims, and the round trip is exact rather than
-approximately exact. `tools/migrate_coords.py` — the 150→300 dpi migration — could
-promise neither, because a resample really does resize things.
-
-Two hazards this file exists for. The first is the **vacuous gate**:
-`migrate_coords.content_digest` hashes `String/@CONTENT`, and `gt/zones/`,
-`gt/fig/` and `mz/zones/` have none at all, so it would pass on the majority of
-what is touched while checking nothing. The second is **part 2**, which does not
-move: its pages are 2550x3525 before and after, so no dimension check can tell
-"correctly untouched" from "not yet reached", and only the receipt can.
+The migration is a translation: extents do not move and the round trip is exact. Two
+hazards: a text digest checks nothing on a store with no text, and part 2's pages are
+2550x3525 before and after, so only the receipt says they were reached.
 """
 from __future__ import annotations
 
@@ -110,8 +101,7 @@ def test_polygons_and_baselines_move_too(tmp_path):
 
 
 def test_the_translation_is_exactly_invertible(tmp_path):
-    """A ratio is not. This is the property that lets a mistake be undone rather
-    than merely regretted."""
+    """A ratio is not, so a mistake can be undone."""
     _manifest(tmp_path, {"1-100": (MASTER, RENDER, SHIFT)})
     blocks = [("a", 500, 900, 1778, 160), ("b", 37, 21, 300, 90)]
     p = _alto(tmp_path, "gt/zones", "1-100", blocks)
@@ -124,7 +114,7 @@ def test_the_translation_is_exactly_invertible(tmp_path):
 
 
 def test_a_page_already_in_master_space_is_left_alone(tmp_path):
-    """Part 2's whole corpus. Re-running must not shift it a second time."""
+    """All of part 2."""
     _manifest(tmp_path, {"2-100": ((2550, 3525), (2550, 3525), [0, 0])})
     p = _alto(tmp_path, "gt/zones", "2-100", [("a", 390, 600, 1776, 200)],
               size=(2550, 3525))
@@ -134,8 +124,7 @@ def test_a_page_already_in_master_space_is_left_alone(tmp_path):
 
 
 def test_a_page_in_neither_space_aborts_rather_than_guessing(tmp_path):
-    """Assuming an unrecognised box must be the old one is how a store gets
-    shifted twice."""
+    """Taking an unrecognised box for the old one would shift a store twice."""
     _manifest(tmp_path, {"1-100": (MASTER, RENDER, SHIFT)})
     _alto(tmp_path, "gt/zones", "1-100", [("a", 10, 10, 50, 50)], size=(999, 999))
     rep = migrate.run(tmp_path, commit=True)
@@ -146,9 +135,8 @@ def test_a_page_in_neither_space_aborts_rather_than_guessing(tmp_path):
 # --- the gates ---------------------------------------------------------------
 
 def test_the_text_digest_is_vacuous_on_a_geometry_store(tmp_path):
-    """Not a defect — a fact that the second gate exists because of. `gt/zones/`
-    carries no `String` at all, so a text digest over it hashes the empty
-    sequence and would pass whatever happened to the boxes."""
+    """`gt/zones/` carries no `String`, so its text digest hashes nothing; hence the
+    structural one."""
     _manifest(tmp_path, {"1-100": (MASTER, RENDER, SHIFT)})
     p = _alto(tmp_path, "gt/zones", "1-100", [("a", 500, 900, 100, 100)])
     t = etree.parse(str(p))
@@ -174,9 +162,7 @@ def test_the_structural_digest_catches_a_dropped_block(tmp_path):
 
 
 def test_the_structural_digest_is_blind_to_the_page_box(tmp_path):
-    """`Page` and `PrintSpace` state the raster's size rather than describe a box
-    on it, so they are meant to change. Hashing them aborted every page in the
-    corpus as 'structure changed' — the check being wrong, not the data."""
+    """`Page` and `PrintSpace` state the raster's size, so they are meant to change."""
     _manifest(tmp_path, {"1-100": (MASTER, RENDER, SHIFT)})
     a = _alto(tmp_path, "gt/zones", "1-100", [("a", 5, 9, 100, 100)], size=RENDER)
     b = _alto(tmp_path, "gt/zones", "1-101", [("a", 5, 9, 100, 100)], size=MASTER)
@@ -185,9 +171,7 @@ def test_the_structural_digest_is_blind_to_the_page_box(tmp_path):
 
 
 def test_a_clamped_human_box_is_counted_apart_from_a_machine_one(tmp_path):
-    """A prediction pulled back to the edge is noise in a store that `zones
-    predict --force` rewrites; a human's box losing pixels is a keyed judgement
-    being altered by a migration. One number would hide the difference."""
+    """A clamped prediction is noise; a clamped human box is a keyed judgement altered."""
     _manifest(tmp_path, {"1-100": (MASTER, RENDER, SHIFT), "1-101": (MASTER, RENDER, SHIFT)})
     _alto(tmp_path, "mz/zones", "1-100", [("a", 3, 4, 100, 100)])
     rep = migrate.run(tmp_path, commit=True)
@@ -200,9 +184,8 @@ def test_a_clamped_human_box_is_counted_apart_from_a_machine_one(tmp_path):
 # --- the stores that do not look like the others ------------------------------
 
 def test_a_fragment_with_no_description_still_migrates(tmp_path):
-    """`gt/lines/` fragments carry no `Description`, so resolving the raster
-    through `sourceImageInformation/fileName` skipped every one of them — a
-    silent no-op leaving that store behind while `gt/ocr/` moved."""
+    """`gt/lines/` fragments carry no `Description`, so the raster cannot be resolved
+    through `sourceImageInformation/fileName`."""
     _manifest(tmp_path, {"1-100": (MASTER, RENDER, SHIFT)})
     p = _alto(tmp_path, "gt/lines", "1-100", [("corr_1-100-671", 500, 671, 100, 40)],
               with_description=False)
@@ -213,7 +196,7 @@ def test_a_fragment_with_no_description_still_migrates(tmp_path):
 
 def test_a_correction_id_keeps_the_y_it_was_minted_at(tmp_path):
     """The id is a key, not a measurement: `corrections.save_lines` carries text
-    forward by it. Re-minting would break that to keep an arithmetic tidy."""
+    forward by it."""
     _manifest(tmp_path, {"1-100": (MASTER, RENDER, SHIFT)})
     p = _alto(tmp_path, "gt/lines", "1-100", [("corr_1-100-671", 500, 671, 100, 40)],
               with_description=False)
@@ -297,9 +280,8 @@ def test_a_move_stopped_before_the_ledger_was_written_is_finished(tmp_path, monk
 
 
 def test_the_ink_cache_is_deleted_not_migrated(tmp_path):
-    """Its stamp is ALTO and exemption mtimes, never the raster — so on part 2,
-    whose ALTOs do not move while the raster's content changes underneath them,
-    every cached verdict would go on looking valid."""
+    """Its stamp is ALTO and exemption mtimes, never the raster, so on part 2, whose
+    ALTOs do not move, every stale verdict would look valid."""
     _manifest(tmp_path, {"2-100": ((2550, 3525), (2550, 3525), [0, 0])})
     p = tmp_path / "gt" / "zones" / "_ink_cache.json"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -312,9 +294,6 @@ def test_the_ink_cache_is_deleted_not_migrated(tmp_path):
 # --- the receipt -------------------------------------------------------------
 
 def test_an_unmoved_page_is_recorded_rather_than_omitted(tmp_path):
-    """Part 2 is 2550x3525 before and after, so no dimension check can tell
-    'correctly untouched' from 'not yet reached'. The receipt is the only thing
-    that can, which means it has to name the pages that did not move."""
     _manifest(tmp_path, {"2-100": ((2550, 3525), (2550, 3525), [0, 0]),
                          "1-100": (MASTER, RENDER, SHIFT)})
     _alto(tmp_path, "gt/zones", "2-100", [("a", 390, 600, 100, 100)],
@@ -337,10 +316,8 @@ def _masterless(root: Path, ref: str, native, render) -> None:
 
 
 def test_a_masterless_page_gets_its_page_box_and_nothing_else(tmp_path):
-    """The three RGB leaves are one 150 ppi photograph each, so their two spaces
-    differ by a **scale**. Safe only because all three are fully exempt and hold no
-    coordinate: setting the page box and shifting nothing is exactly right.
-    """
+    """The three RGB leaves are one 150 ppi photograph each, so their two spaces differ
+    by a scale. That is safe only because they hold no coordinate."""
     _masterless(tmp_path, "1-361", (1833, 1994), (3665, 3988))
     p = _alto(tmp_path, "gt/zones", "1-361", [], size=(3665, 3988))
     rep = migrate.run(tmp_path, commit=True)
@@ -350,9 +327,7 @@ def test_a_masterless_page_gets_its_page_box_and_nothing_else(tmp_path):
 
 
 def test_a_masterless_page_holding_coordinates_is_refused(tmp_path):
-    """This module only translates, and a ratio is what that page would need. The
-    emptiness is a fact about this corpus, so it is checked rather than relied on.
-    """
+    """This module only translates, and that page would need a ratio."""
     _masterless(tmp_path, "1-361", (1833, 1994), (3665, 3988))
     _alto(tmp_path, "gt/zones", "1-361", [("a", 500, 900, 100, 100)],
           size=(3665, 3988))
@@ -362,11 +337,8 @@ def test_a_masterless_page_holding_coordinates_is_refused(tmp_path):
 
 
 def test_a_page_box_is_not_a_coordinate(tmp_path):
-    """`PrintSpace/@HPOS` states where the raster starts, which is always 0 — it
-    does not describe a box on the page. Counting it made all three masterless
-    pages abort as "carries coordinates", the same distinction `structural_digest`
-    had to make one function earlier.
-    """
+    """`PrintSpace/@HPOS` states where the raster starts, always 0, so a masterless page
+    with only that carries no coordinates."""
     _masterless(tmp_path, "1-001", (1391, 1933), (2781, 3866))
     _alto(tmp_path, "gt/zones", "1-001", [], size=(2781, 3866))
     assert migrate.run(tmp_path, commit=True)["aborted"] == 0
@@ -385,8 +357,7 @@ def test_report_mode_writes_nothing_at_all(tmp_path):
 
 
 def test_an_abort_anywhere_stops_the_receipt(tmp_path):
-    """A receipt naming a partially migrated corpus is worse than none: it is the
-    one artefact that says the migration happened."""
+    """The receipt is what says the migration happened."""
     _manifest(tmp_path, {"1-100": (MASTER, RENDER, SHIFT)})
     _alto(tmp_path, "gt/zones", "1-100", [("a", 500, 900, 100, 100)])
     _alto(tmp_path, "gt/ocr", "1-101", [("b", 500, 900, 100, 100)])

@@ -1,24 +1,14 @@
 """The source PDF's own photograph placements, and the check built on them.
 
-The scans are MRC-layered: a 1-bit master per page plus separate embedded JPEGs
-for the photographs. `harness scans extract` writes those placements to
-`data/pdf_images.json`, and `figures.fig_ink` compares them against `gt/fig/`.
+The scans hold a 1-bit master per page plus embedded JPEGs for the photographs.
+`harness scans extract` writes those placements to `data/pdf_images.json`, and
+`figures.fig_ink` compares them against `gt/fig/`.
 
-**The rule is overlap, and the tests here exist mostly to keep it overlap.** It was
-written as containment first, which is the intuitive reading of "the store accounts
-for this photograph" and is wrong about this corpus: measured over its 371 rects,
-255 merely partially overlap their best-matching keyed box, 86 are contained by it
-and 17 contain it, because the rect sits proud of a hand-drawn box by 1-3 px at the
-median. Containment reports 131 findings on a store that is complete; overlap
-reports none. A test that only ever fed it concentric boxes would have agreed with
-either.
+The rule is overlap, not containment: the rect usually stands 1-3 px proud of a
+hand-drawn box, and containment reports a complete store as full of holes.
 
-The other thing held here is the **space** decision. Until the rasters are rebuilt
-`gt/fig/` holds the legacy `pdftoppm` render's coordinates, which differ from the
-master's by up to 35 px — enough to turn every correct box into a finding. So the
-space is decided from the ALTO's own declared page box, and a box in neither known
-space is `skip` with a note rather than a comparison between two coordinate systems
-presented as a fact about figures.
+A page's coordinates may be the legacy `pdftoppm` render's, up to 35 px off the
+master's. Which it is comes from the ALTO's own page box; neither known one is `skip`.
 """
 from __future__ import annotations
 
@@ -71,18 +61,13 @@ def _keyed(root: Path, ref: str, boxes: list[dict], size=RENDER) -> None:
 # --- the rule is overlap -----------------------------------------------------
 
 def test_a_rect_proud_of_its_box_is_accounted_for(tmp_path):
-    """The live shape: the photograph is slightly *larger* than what a human drew.
-
-    This is the case containment gets wrong, and it is the common one — the median
-    rect stands 1-3 px outside its box on each edge.
-    """
+    """The common case, and the one containment gets wrong."""
     _keyed(tmp_path, "1-037", [_box(G, 458, 938, 2212, 2543)])
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     assert F.fig_ink("1-037", tmp_path)["state"] == "clean"
 
 
 def test_a_rect_inside_its_box_is_accounted_for(tmp_path):
-    """The other direction, which containment happens to get right."""
     _keyed(tmp_path, "1-037", [_box(G, 400, 900, 2300, 2600)])
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     assert F.fig_ink("1-037", tmp_path)["state"] == "clean"
@@ -99,8 +84,7 @@ def test_a_photograph_no_box_touches_is_unaccounted(tmp_path):
 
 def test_one_rect_may_be_accounted_for_by_several_boxes(tmp_path):
     """A figure the book letters *a, b, c* is keyed as several pictures under one
-    caption, and the PDF separates it as one image. 14 such figures in the corpus.
-    """
+    caption, and is one image in the PDF."""
     _keyed(tmp_path, "1-237", [_box(G, 428, 2121, 1408, 3279),
                                _box(G, 1498, 2123, 2474, 3303)])
     _manifest(tmp_path, "1-237", [[411, 2097, 2454, 3282]])
@@ -110,9 +94,7 @@ def test_one_rect_may_be_accounted_for_by_several_boxes(tmp_path):
 # --- the loudest finding -----------------------------------------------------
 
 def test_photographs_on_a_page_with_no_figure_alto_are_unaccounted(tmp_path):
-    """Not `skip`. A photograph nobody keyed is the whole reason this exists, and
-    filing it under "nothing to say" would lose exactly the case it is for.
-    """
+    """Not `skip`: a photograph nobody keyed is what the check is for."""
     write_scan(tmp_path, "1-037", size=RENDER)
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     rep = F.fig_ink("1-037", tmp_path)
@@ -121,7 +103,7 @@ def test_photographs_on_a_page_with_no_figure_alto_are_unaccounted(tmp_path):
 
 
 def test_a_page_with_no_photographs_is_skip_not_clean(tmp_path):
-    """`clean` would be a claim. 16 keyed pages carry only line art."""
+    """`clean` would be a claim; some keyed pages carry only line art."""
     _keyed(tmp_path, "1-021", [_box(G, 400, 900, 2300, 2600)])
     _manifest(tmp_path, "1-021", [])
     assert F.fig_ink("1-021", tmp_path)["state"] == "skip"
@@ -130,10 +112,6 @@ def test_a_page_with_no_photographs_is_skip_not_clean(tmp_path):
 # --- which coordinate space the store is in ----------------------------------
 
 def test_a_legacy_render_page_box_is_compared_through_the_offset(tmp_path):
-    """`gt/fig/` is in render space until the rasters are rebuilt. The rect must be
-    shifted by the manifest's offset before it is compared, or all 160 part 1 pages
-    report findings that are really a 21 px translation.
-    """
     _keyed(tmp_path, "1-037", [_box(G, 456, 922, 2209, 2547)], size=RENDER)
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     rep = F.fig_ink("1-037", tmp_path)
@@ -150,12 +128,8 @@ def test_a_master_space_page_box_is_compared_as_is(tmp_path):
 
 
 def test_the_render_size_is_read_and_never_computed_from_the_offset(tmp_path):
-    """Master plus offset is 2802x3881; the render is 2824x3897. The difference is
-    the right-hand margin, and inferring it filed every part 1 page as an
-    unrecognised space — reporting `skip`, which reads as "nothing to say" about
-    176 pages that had plenty. So a page box matching the *inferred* size and not
-    the recorded one must not be mistaken for the render.
-    """
+    """Master plus offset is 2802x3881 and the render 2824x3897: the offset leaves out
+    the right-hand margin."""
     inferred = (MASTER[0] + OFFSET[0], MASTER[1] + OFFSET[1])
     assert inferred != RENDER
     _keyed(tmp_path, "1-037", [_box(G, 456, 922, 2209, 2547)], size=inferred)
@@ -181,11 +155,7 @@ def test_an_unaccounted_photograph_is_an_error_that_gates(tmp_path):
 
 
 def test_an_excused_photograph_still_reports_flagged(tmp_path):
-    """`set_rule_exempt`'s discipline: a finding that vanished when excused would
-    leave no way to notice the excuse had outlived the page it was written for. The
-    error channel has no exempted lane, so it moves to the flagged one rather than
-    disappearing.
-    """
+    """If it vanished, nobody could notice that the excuse had outlived its page."""
     _keyed(tmp_path, "1-037", [_box(G, 100, 100, 300, 300)])
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     F.set_rule_exempt("1-037", {F.UNACCOUNTED_RULE: "the plate is a foldout"},
@@ -193,14 +163,10 @@ def test_an_excused_photograph_still_reports_flagged(tmp_path):
     rep = F.validate_fig_page("1-037", tmp_path, CFG)
     assert rep["errors"] == []
     assert [w["rule"] for w in rep["exempted"]] == [F.UNACCOUNTED_RULE]
-    # The ruling travels with the finding: an excused warning shown without its
-    # reason is indistinguishable from one nobody has looked at.
     assert "ruled: the plate is a foldout" in rep["exempted"][0]["detail"]
 
 
 def test_an_exemption_with_no_reason_is_refused(tmp_path):
-    """`zones.set_ink_exempt`'s rule, which this store lacked: "a reason is
-    required and is the point of the file"."""
     _keyed(tmp_path, "1-037", [_box(G, 100, 100, 300, 300)])
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     import pytest
@@ -211,8 +177,7 @@ def test_an_exemption_with_no_reason_is_refused(tmp_path):
 
 
 def test_a_legacy_noteless_exemption_loads_and_is_reported_as_unruled(tmp_path):
-    """It still excuses — the human did rule — but the store cannot tell that from
-    a keystroke, so the gap is surfaced rather than inherited silently."""
+    """It still excuses, but a ruling with no reason could be a stray keystroke."""
     _keyed(tmp_path, "1-037", [_box(G, 100, 100, 300, 300)])
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     (tmp_path / "gt" / "fig" / "_rule_exempt.json").write_text(
@@ -224,9 +189,8 @@ def test_a_legacy_noteless_exemption_loads_and_is_reported_as_unruled(tmp_path):
 
 
 def test_a_loose_box_warns_and_does_not_gate(tmp_path):
-    """`1-287`'s shape: a clean pair whose box under-covers its photograph by 98 px
-    on one edge. Real, worth saying, and not something the store must refuse.
-    """
+    """`1-287`'s shape: a clean pair whose box falls well short of its photograph on
+    one edge."""
     _keyed(tmp_path, "1-287", [_box(G, 560, 604, 2092, 1912)])
     _manifest(tmp_path, "1-287", [[522, 563, 2169, 1899]])
     rep = F.validate_fig_page("1-287", tmp_path, CFG)
@@ -235,7 +199,7 @@ def test_a_loose_box_warns_and_does_not_gate(tmp_path):
 
 
 def test_no_manifest_at_all_says_nothing(tmp_path):
-    """A clone that has never run the extractor must not have every page light up."""
+    """As in a tree that has never run the extractor."""
     _keyed(tmp_path, "1-037", [_box(G, 458, 938, 2212, 2543)])
     assert F.pdf_images(tmp_path) == {}
     assert F.fig_ink("1-037", tmp_path)["state"] == "skip"
@@ -255,10 +219,7 @@ def test_a_box_inside_its_photograph_grows_to_cover_it(tmp_path):
 
 
 def test_a_box_larger_than_its_photograph_is_never_contracted(tmp_path):
-    """The bitonal-fringe case, and the one an intersection rule would ruin: some
-    figures carry rules and lettering outside the JPEG, living in the master. 85 of
-    this corpus's 371 boxes are already larger than their photograph.
-    """
+    """Some figures carry rules and lettering outside the JPEG, in the master."""
     _keyed(tmp_path, "1-037", [_box(G, 400, 880, 2250, 2570)], size=MASTER)
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     rep = F.extend_to_rects("1-037", tmp_path, max_growth=0.2, commit=True)
@@ -281,7 +242,7 @@ def test_a_photograph_over_several_boxes_changes_neither(tmp_path):
 
 
 def test_block_ids_survive_the_growth(tmp_path):
-    """The store keys 395 captions by the last field of a block id."""
+    """Captions are keyed by the last field of a block id."""
     _keyed(tmp_path, "1-037", [_box(G, 460, 930, 2200, 2540),
                                _box(D, 460, 2600, 2200, 2700)], size=MASTER)
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
@@ -301,9 +262,8 @@ def test_report_mode_writes_nothing_and_says_what_it_would_gain(tmp_path):
 
 
 def test_no_margin_means_no_write_even_with_commit(tmp_path):
-    """The ceiling is a judgement about how far a mechanical rule may move a
-    rectangle a person drew. Defaulting it would make that judgement silently and
-    then let it read as the operator's."""
+    """How far a rule may move a rectangle a person drew is the operator's to say, so
+    the ceiling has no default."""
     _keyed(tmp_path, "1-037", [_box(G, 460, 930, 2200, 2540)], size=MASTER)
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     rep = F.extend_to_rects("1-037", tmp_path, commit=True)
@@ -324,17 +284,9 @@ def test_a_box_growing_past_the_margin_is_refused_and_counted(tmp_path):
 
 def test_growth_that_would_move_a_caption_is_refused_and_rolled_back(tmp_path,
                                                                     monkeypatch):
-    """`_gap` pairs a picture to a caption by distance, so growing a picture
-    downward moves it toward one, and a fringe correction has no business deciding
-    which caption belongs to which picture.
-
-    **Forced, because it could not be provoked.** Growing a picture by 900 px — two
-    orders above the ≤9.63 % this verb actually applies — still left `paired`
-    unchanged, since `_gap` tolerates a caption sitting inside its picture. So the
-    guard is defence in depth rather than a live hazard, and what is testable is
-    the mechanism: when the pairing does differ, the page goes back exactly as it
-    was and says why.
-    """
+    """`_gap` pairs a picture to a caption by distance, so growth could change a pair.
+    Forced with a fake: even absurd growth does not provoke it, since `_gap` tolerates
+    a caption inside its picture."""
     _keyed(tmp_path, "1-037", [_box(G, 460, 930, 2200, 2540),
                                _box(D, 460, 2600, 2200, 2700)], size=MASTER)
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
@@ -358,15 +310,9 @@ def test_growth_that_would_move_a_caption_is_refused_and_rolled_back(tmp_path,
 
 
 def test_two_pictures_swapping_order_is_not_a_changed_assignment(tmp_path):
-    """`1-167`, `1-227` and `1-325` — three plates the guard wrongly refused.
-
-    Growing a box upward can overtake its neighbour in the top-to-bottom sort, so
-    `paired`'s rows come back in a different order while every picture keeps
-    exactly its own caption. Comparing whole rows called that a changed pairing and
-    rolled back a correct 1-2 % growth on all three pages. Direction is what `_gap`
-    actually keys on — a caption must follow its picture down or across the page —
-    so an ordinal swap is the store reporting geometry truthfully.
-    """
+    """A box growing upward can overtake its neighbour in the top-to-bottom sort, so
+    `paired`'s rows change order while every picture keeps its caption. `1-167`,
+    `1-227` and `1-325` do this."""
     _keyed(tmp_path, "1-167", [
         _box(G, 370, 590, 1376, 1898), _box(D, 1390, 700, 1470, 1800),
         _box(G, 1518, 590, 2506, 1904), _box(D, 2520, 700, 2600, 1800),
@@ -389,8 +335,7 @@ def test_extend_is_a_no_op_where_the_space_is_unknown(tmp_path):
 # --- proposals from the manifest ---------------------------------------------
 
 def test_a_proposal_carries_pictures_and_never_a_caption(tmp_path):
-    """The PDF says where a picture is and nothing about captions. Minting a
-    FigDesc here would author a claim the source does not make."""
+    """The PDF says where a picture is and nothing about captions."""
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
     assert F.propose_from_pdf(["1-037"], tmp_path)[0]["figures"] == 1
     got = F.zones("1-037", tmp_path, F.MZFIGDIR)
@@ -414,8 +359,8 @@ def test_a_proposal_will_not_clobber_the_segmenter_without_force(tmp_path):
 
 
 def test_the_human_store_still_outranks_a_proposal(tmp_path):
-    """The discipline `mz/fig/` exists for: a machine box that reached `gt/fig/`
-    would be painted white into the rasters the zone segmenter trains on."""
+    """A machine box in `gt/fig/` would be painted white into the rasters the zone
+    segmenter trains on."""
     from harness import zones_ui
     _keyed(tmp_path, "1-037", [_box(G, 460, 930, 2200, 2540)], size=MASTER)
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])
@@ -445,9 +390,7 @@ def test_the_editor_is_told_which_photograph_is_unaccounted(tmp_path):
 
 
 def test_the_editor_draws_nothing_when_the_space_is_unknown(tmp_path):
-    """It inherits `fig_ink`'s refusal to guess rather than drawing rects 21 px out
-    of place, which would look like a keying error and is not one.
-    """
+    """Rects drawn 21 px out of place would look like a keying error."""
     from harness import zones_ui
     _keyed(tmp_path, "1-037", [_box(G, 100, 100, 300, 300)], size=(1000, 1400))
     _manifest(tmp_path, "1-037", [[435, 907, 2188, 2532]])

@@ -1,13 +1,6 @@
-"""The lifecycle census — `harness corpus state`, and `page_state` in the context.
+"""The lifecycle census: `harness corpus state`, and `page_state` in the context.
 
-Each store's own verb reported its own presence honestly and was blind to the
-rest, so "which pages are ready to collate" and "which are half-way through the
-reading loop" had no command behind them. This joins them on one ladder.
-
-The tests that matter here are about `skipped`, not about `stage`. `stage` is a
-summary and a summary that can hide the anomaly it summarises is this project's
-standing failure shape — `2-030` reached `gt/ocr/` by a route the pipeline no
-longer offers, and for a long time nothing could see that.
+`stage` is the furthest rung a page reached; `skipped` names the rungs missing below.
 """
 from __future__ import annotations
 
@@ -38,9 +31,6 @@ def scanned(root: Path, ref: str = "1-151") -> None:
 # --------------------------------------------------------------- the ladder
 
 def test_a_page_nothing_holds_is_absent_not_blank(tmp_path):
-    """`absent` is a stage rather than an omission, which is why `--all`
-    enumerates `scans/` and not any store: a page no store holds is the most
-    interesting row this verb has."""
     row = page_state("1-151", tmp_path)
     assert row["stage"] == "absent"
     assert row["scan"] is False
@@ -79,9 +69,7 @@ def test_a_full_run_skips_nothing(tmp_path):
 # ------------------------------------------------- the rungs that were missed
 
 def test_a_page_that_took_a_retired_route_says_so(tmp_path):
-    """`2-030`, reduced: ground truth reached through eScriptorium before the
-    review loop existed, so it holds `gt/ocr/` with no prediction and no
-    proposal behind it. The summary alone would read `ocr-gt` and say nothing."""
+    """`2-030` was keyed in eScriptorium, with no prediction and no proposal."""
     scanned(tmp_path, "2-030")
     touch(tmp_path, "gt/zones/chukchi-2-030.xml")
     touch(tmp_path, "gt/ocr/chukchi-2-030.xml")
@@ -91,8 +79,6 @@ def test_a_page_that_took_a_retired_route_says_so(tmp_path):
 
 
 def test_only_rungs_below_the_one_reached_count_as_skipped(tmp_path):
-    """Everything above the furthest rung is *not yet done*, which is the
-    ordinary state of every page in the corpus and not a finding."""
     scanned(tmp_path)
     touch(tmp_path, "mz/zones/chukchi-1-151.xml")
     row = page_state("1-151", tmp_path)
@@ -103,32 +89,21 @@ def test_only_rungs_below_the_one_reached_count_as_skipped(tmp_path):
 # ----------------------------------------------------------- exempt, and zones
 
 def test_a_ruled_leaf_has_been_through_the_zoning(tmp_path):
-    """A leaf kind is a human ruling that this is not a text page, which satisfies
-    the rung — the rung asks whether a human has been through it, and "this is a
-    plate" is a judgement rather than the absence of one. It is also why the
-    column carries **the kind** rather than falling back to `mz` or to blank: a
-    worklist that said `exempt` 115 times could only be crossed off by opening
-    every page."""
+    """A leaf kind is a human ruling, and the column names the kind."""
     scanned(tmp_path, "1-001")
     (tmp_path / "gt" / "zones").mkdir(parents=True)
     (tmp_path / "gt" / "zones" / "_cover.lst").write_text(
         "chukchi-1-001.png\n", encoding="utf-8")
     row = page_state("1-001", tmp_path)
     assert row["zones"] == "cover"
-    # **`zoned-exempt`, not `zoned-gt`.** The leaf is finished, not waiting for
-    # OCR, and reporting it on the ladder put 115 of them in the column a reader
-    # scans for work still pending.
+    # Not `zoned-gt`: the leaf is finished, not waiting for OCR.
     assert row["stage"] == EXEMPT_STAGE
-    # And `zoned-mz` is not a rung it skipped: `zones predict` is not how a plate
-    # gets ruled a plate. Counting it put 83 plates in the report and hid the one
-    # page (`1-359`) that really did reach human zoning with no prediction.
+    # Nor did it skip `zoned-mz`: `zones predict` is not how a plate gets ruled one.
     assert row["skipped"] == ""
 
 
 def test_a_ruled_leaf_skips_nothing_though_seven_rungs_are_unreached(tmp_path):
-    """The rungs above a terminus are steps that **do not apply**, not steps the
-    page failed to take. Reported as skips, a finished plate would read as damaged
-    — and `skipped` is the column this census exists to make trustworthy."""
+    """They do not apply to it."""
     scanned(tmp_path, "1-001")
     (tmp_path / "gt" / "zones").mkdir(parents=True)
     (tmp_path / "gt" / "zones" / "_plate.lst").write_text(
@@ -138,23 +113,18 @@ def test_a_ruled_leaf_skips_nothing_though_seven_rungs_are_unreached(tmp_path):
 
 
 def test_the_terminus_is_not_a_rung_on_the_ladder(tmp_path):
-    """It is kept out of `STAGES` deliberately. `skipped` is "every rung below the
-    furthest reached that is absent", so a rung no *text* page can satisfy would
-    read as a skip on all 717 of them — the same defect one column over."""
+    """In `STAGES` it would read as skipped on every text page."""
     assert EXEMPT_STAGE not in STAGES
     scanned(tmp_path, "1-151")
     touch(tmp_path, "gt/zones/chukchi-1-151.xml")
     row = page_state("1-151", tmp_path)
-    # This page *does* skip `zoned-mz` — human zoning with no prediction behind
-    # it, the `1-359` case the column exists to surface. What it must never skip
-    # is the terminus, which is not a step a text page was ever going to take.
+    # Human zoning with no prediction behind it, as on `1-359`, is a real skip.
     assert row["skipped"] == "zoned-mz"
     assert EXEMPT_STAGE not in row["skipped"]
 
 
 def test_the_ocr_column_reports_gt_over_mz(tmp_path):
-    """Same precedence the `ocr/` view resolves by — but both rungs still count,
-    since the ladder is about what has happened and not about what is read."""
+    """Both rungs still count."""
     scanned(tmp_path)
     touch(tmp_path, "mz/ocr/chukchi-1-151.xml")
     touch(tmp_path, "gt/ocr/chukchi-1-151.xml")
@@ -166,8 +136,6 @@ def test_the_ocr_column_reports_gt_over_mz(tmp_path):
 # ----------------------------------------------------------------- the tally
 
 def test_every_rung_is_listed_even_at_zero(tmp_path):
-    """A rung nothing has reached and one everything has passed are different
-    facts, and omitting the row makes them look the same."""
     scanned(tmp_path)
     rows = tally(survey(["1-151"], tmp_path))
     assert [r["stage"] for r in rows] == \
@@ -176,8 +144,6 @@ def test_every_rung_is_listed_even_at_zero(tmp_path):
 
 
 def test_the_survey_reads_the_split_lists_once(tmp_path):
-    """`survey` exists for this: `page_state` alone would reload the three lists
-    per page, and the census walks 832 of them."""
     scanned(tmp_path, "1-001")
     scanned(tmp_path, "1-002")
     assert [r["ref"] for r in survey(["1-002", "1-001"], tmp_path)] == \
@@ -218,9 +184,7 @@ def test_the_context_refuses_a_page_with_no_ground_truth(tmp_path):
 ])
 def test_a_generated_pages_english_is_a_word_off_the_ladder(tmp_path, monkeypatch,
                                                            counts, state):
-    """A text that keeps translations has a second track after `generated`: the
-    page's units against its English. Stale outranks the rest, since a changed
-    source is work on a page that looked finished."""
+    """The page's units against its English. Stale outranks the rest."""
     from harness import translation
     monkeypatch.setattr(translation, "progress", lambda root, ref: counts)
     (tmp_path / translation.DIR).mkdir(parents=True)

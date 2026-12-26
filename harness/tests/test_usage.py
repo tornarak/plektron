@@ -1,9 +1,7 @@
-"""`harness agents usage` — the cohort arithmetic and the transcript reader.
+"""`harness agents usage`: the cohort arithmetic and the transcript reader.
 
-The verb's whole value is that it refuses to report a shared prefix nobody had,
-so that refusal is what these test hardest: a session holding several fan-outs
-must not average into one, and a lone agent must not have its opening promoted
-to a shared number.
+It must never report a shared prefix nobody had: several fan-outs do not average into
+one, and a lone agent's opening is not a shared number.
 """
 from __future__ import annotations
 
@@ -77,8 +75,7 @@ def test_requests_skips_non_usage_lines(tmp_path):
 
 
 def test_requests_survives_a_truncated_line(tmp_path):
-    """A transcript being appended to while it is read must not take the verb
-    down: a half-written final line is ordinary, not a corrupt file."""
+    """A transcript may be read while it is being appended to."""
     p = tmp_path / "a1.output"
     p.write_text(_line(0, 100) + "\n" + _line(100, 20)[:40])
     assert len(_requests(p)) == 1
@@ -104,9 +101,8 @@ def test_agent_of_an_empty_transcript_is_none(tmp_path):
 
 
 def test_a_workflow_run_directory_is_read_under_its_own_name(tmp_path):
-    """A Workflow leaves `agent-<id>.jsonl` and no `tasks/` link. Globbing only
-    `*.output` reported such a batch as no agents at all, and the id must lose
-    the prefix or every row would read `agent-ab`."""
+    """A Workflow leaves `agent-<id>.jsonl` and no `tasks/` link; the id loses the
+    prefix."""
     (tmp_path / "agent-abcdef0123.jsonl").write_text(_line(0, 35798) + "\n")
     _, agents = usage.batch(tmp_path, tmp_path)
     assert [a["agent"] for a in agents] == ["abcdef01"]
@@ -128,8 +124,7 @@ def _tool_line(read, write, tool, detail, out=5, rid="r"):
 
 
 def test_transcript_attributes_growth_to_the_previous_tool(tmp_path):
-    """The growth between two requests is the result of what the earlier one
-    asked for, so that is where the note comes from."""
+    """The growth between two requests is the result of what the earlier one asked for."""
     p = tmp_path / "abcdef01.output"
     p.write_text("\n".join([
         _tool_line(0, 35300, "Bash", {"command": "entry_bounds.py claim"}, rid="a"),
@@ -176,23 +171,16 @@ def test_a_text_read_is_not_called_a_raster(tmp_path):
 # --- the reply/result split -----------------------------------------------
 
 def _result_line(payload, rid="x") -> str:
-    """A tool result coming back, as the runtime records it.
-
-    A refusal and a non-zero exit arrive as bare strings; anything that worked
-    is a dict carrying `stdout`, which is what tells the three apart.
-    """
+    """A tool result as the runtime records it: a bare string for a refusal or a
+    non-zero exit, a dict for anything that worked."""
     return json.dumps({"type": "user", "requestId": rid,
                        "toolUseResult": payload,
                        "message": {"role": "user", "content": "result"}})
 
 
 def test_added_splits_into_the_reply_and_what_the_tool_returned(tmp_path):
-    """The measurement the whole breakdown rests on.
-
-    A request's growth is the agent's own reply plus its tool's result, and the
-    reply is recorded, so the result is a subtraction rather than a share-out.
-    Here a 900-token reply precedes a 1,000-token growth: 100 of it is the tool's.
-    """
+    """A request's growth is the agent's own reply, which is recorded, plus its tool's
+    result: a 900-token reply before a 1,000-token growth leaves the tool 100."""
     p = tmp_path / "abcdef01.output"
     p.write_text("\n".join([
         _tool_line(0, 500, "Bash", {"command": "x"}, out=900, rid="a"),
@@ -203,8 +191,7 @@ def test_added_splits_into_the_reply_and_what_the_tool_returned(tmp_path):
 
 
 def test_result_is_left_signed(tmp_path):
-    """A negative means the decomposition does not hold there, and that is the
-    one case worth seeing — clamping it to zero would hide it."""
+    """A negative says the decomposition does not hold there; clamping would hide it."""
     p = tmp_path / "abcdef01.output"
     p.write_text("\n".join([
         _tool_line(0, 500, "Bash", {"command": "x"}, out=900, rid="a"),
@@ -221,9 +208,7 @@ def test_the_first_request_is_all_opening_and_owes_no_reply(tmp_path):
 
 
 def test_a_refused_call_is_not_counted_as_a_command(tmp_path):
-    """The finding this class exists for: a guard-blocked call never ran, so
-    every token it cost bought nothing, and pooling it with the commands that
-    did run is what made a batch's waste invisible."""
+    """A guard-blocked call never ran, so its tokens are counted apart."""
     p = tmp_path / "abcdef01.output"
     p.write_text("\n".join([
         _tool_line(0, 500, "Bash", {"command": "ls review/"}, rid="a"),
@@ -234,8 +219,7 @@ def test_a_refused_call_is_not_counted_as_a_command(tmp_path):
 
 
 def test_a_gate_exiting_nonzero_is_failed_and_not_refused(tmp_path):
-    """`proposal check` reporting an advisory is a gate doing its job. It is a
-    different fact from a call the guard stopped, and the two must not pool."""
+    """`proposal check` reporting an advisory is a gate doing its job."""
     p = tmp_path / "abcdef01.output"
     p.write_text("\n".join([
         _tool_line(0, 500, "Bash", {"command": "proposal check 1-057"}, rid="a"),
@@ -256,8 +240,6 @@ def test_a_command_that_worked_is_an_ordinary_command(tmp_path):
 
 
 def test_a_fate_does_not_leak_onto_the_next_request(tmp_path):
-    """A result is filed against the call that asked for it, so the request
-    after a refusal is classified by its own tool."""
     p = tmp_path / "abcdef01.output"
     p.write_text("\n".join([
         _tool_line(0, 500, "Bash", {"command": "ls"}, rid="a"),
@@ -272,8 +254,7 @@ def test_a_fate_does_not_leak_onto_the_next_request(tmp_path):
 # --- the class breakdown ---------------------------------------------------
 
 def test_classes_sum_to_the_context_and_say_so(tmp_path):
-    """`pct` is a share of something real: every request's growth belongs to
-    exactly one class, and the `ALL` row carries the total they are taken against."""
+    """Every request's growth belongs to exactly one class; `ALL` carries the total."""
     walk = [_walked("opening", 50000), _walked("raster", 4000),
             _walked("raster", 6000), _walked("command", 400)]
     table = {r["class"]: r for r in classes(walk)}
@@ -284,9 +265,6 @@ def test_classes_sum_to_the_context_and_say_so(tmp_path):
 
 
 def test_classes_separate_a_big_class_from_a_frequent_one(tmp_path):
-    """`mean` and `max` are why the table is not just counts: a class large
-    because one call was expensive reads differently from one large because it
-    recurred, and the fix for each is a different instruction."""
     table = {r["class"]: r for r in classes(
         [_walked("raster", 7000), _walked("raster", 1000),
          _walked("command", 500), _walked("command", 500)])}
@@ -295,8 +273,7 @@ def test_classes_separate_a_big_class_from_a_frequent_one(tmp_path):
 
 
 def test_reply_is_a_column_and_never_a_class(tmp_path):
-    """It belongs to no tool — every request has one — so folding it into a
-    class would put the agent's own thinking under whatever it called next."""
+    """Every request has a reply, and it belongs to no tool."""
     table = {r["class"]: r for r in classes(
         [_walked("command", 100, reply=900), _walked("raster", 4000, reply=50)])}
     assert "reply" not in table
@@ -320,7 +297,6 @@ def test_cohorts_are_numbered_oldest_batch_first():
 
 
 def test_every_agent_row_carries_its_cohort():
-    """Which reader belongs to which fan-out, without matching openings by eye."""
     agents = [_made(opening=100), _made(opening=200)]
     assert {r["cohort"] for r in rows(agents)} == {"c1", "c2"}
 
@@ -334,8 +310,6 @@ def test_the_agents_and_cohorts_tables_agree_on_the_ids():
 
 
 def test_a_cohort_breakdown_pools_its_members_walks():
-    """The question a fan-out raises is about the batch, so the members' walks
-    are concatenated rather than reported one reader at a time."""
     agents = [_made(opening=100, walk=[_walked("raster", 4000)]),
               _made(opening=100, walk=[_walked("raster", 2000),
                                        _walked("refused", 138)])]
@@ -346,10 +320,8 @@ def test_a_cohort_breakdown_pools_its_members_walks():
 
 
 def test_credits_follow_the_published_formula():
-    """`ceil(input x rate_in + output x rate_out)`, Sonnet at 6/15 and 30/15.
-
-    Spelled out from the numerators rather than from 0.4/2.0, so the assertion
-    fails if the denominator moves and the table is left behind."""
+    """`ceil(input x rate_in + output x rate_out)`, Sonnet at 6/15 and 30/15; spelled
+    out as fractions, so a denominator that moves fails here."""
     agents = [_made(billed_in=1000, out=100)]
     row = cost(agents)[0]
     assert row["credits"] == math.ceil(1000 * 6 / 15 + 100 * 30 / 15)
@@ -357,8 +329,7 @@ def test_credits_follow_the_published_formula():
 
 
 def test_the_bill_excludes_cache_reads():
-    """The one thing about subscription billing worth encoding: reads are free.
-    Two agents identical but for a mountain of reads must cost the same."""
+    """On a subscription, cache reads are free."""
     plain = cost([_made(billed_in=1000, out=100, read=0)])[0]
     heavy = cost([_made(billed_in=1000, out=100, read=99_000_000)])[0]
     assert plain["credits"] == heavy["credits"]
@@ -367,8 +338,6 @@ def test_the_bill_excludes_cache_reads():
 
 
 def test_an_unpriced_model_is_not_costed_at_a_neighbours_rate():
-    """The rates differ by more than 2x between tiers, so a guess is not a small
-    error — and nothing downstream would ever re-open it."""
     row = cost([_made(model="quasar-9", billed_in=1000, out=100)])[0]
     assert row["credits"] is None
     assert row["per_agent"] is None
@@ -376,18 +345,14 @@ def test_an_unpriced_model_is_not_costed_at_a_neighbours_rate():
 
 
 def test_a_successor_carrying_its_family_is_still_priced():
-    """The other half of the same rule, and the reason matching is on the family
-    substring: a model this table has not been updated for but which is plainly
-    a Sonnet costs like one, rather than falling into the unpriced bucket and
-    quietly dropping a whole batch out of the total."""
+    """Matching is on the family substring, so a Sonnet the table does not name costs
+    like one."""
     row = cost([_made(model="sonnet-6-ultra-turbo", billed_in=1000, out=100)])[0]
     assert row["credits"] == 600
     assert row["note"] == ""
 
 
 def test_a_partly_priced_scope_says_what_its_total_leaves_out():
-    """A total over a scope it could only half cost is the fabricated measurement
-    this module exists to catch — so the `ALL` row names the shortfall."""
     agents = [_made(opening=100, billed_in=1000, out=100),
               _made(opening=200, model="quasar-9", billed_in=5000, out=500)]
     total = cost(agents)[-1]
@@ -398,9 +363,7 @@ def test_a_partly_priced_scope_says_what_its_total_leaves_out():
 
 
 def test_a_mixed_model_scope_still_totals():
-    """Summed from the cohort rows rather than re-costed over the pooled agents:
-    one rate cannot be applied to two models, and the earlier version answered
-    that by reporting null for a scope every row of which was priced."""
+    """Summed from the cohort rows, since no one rate fits the pooled agents."""
     agents = [_made(opening=100, model="sonnet-5", billed_in=1000, out=100),
               _made(opening=200, model="haiku-4-5-20251001", billed_in=1000, out=100)]
     total = cost(agents)[-1]
@@ -410,19 +373,15 @@ def test_a_mixed_model_scope_still_totals():
 
 
 def test_plan_columns_are_absent_until_a_plan_is_named():
-    """Money is arithmetic on a published table, not a measurement, so it does
-    not appear beside the credits unless it was asked for."""
     bare = cost([_made(billed_in=1000, out=100)])[0]
     assert "usd" not in bare and "pct_week" not in bare
     priced = cost([_made(billed_in=1000, out=100)], "max20")[0]
     assert priced["pct_week"] == round(600 / 83_333_300 * 100, 2)
-    # A week is a month at 12/52, not a quarter — the two differ by 8%.
+    # A week is 12/52 of a month, not a quarter.
     assert priced["usd"] == round(600 / 83_333_300 * 200 * 12 / 52, 2)
 
 
 def test_two_batches_do_not_pool_into_one_breakdown():
-    """The same refusal in two different fan-outs is two findings, and averaging
-    them describes a batch nobody dispatched — the failure `cohorts` exists for."""
     agents = [_made(opening=100, walk=[_walked("refused", 100)]),
               _made(opening=200, walk=[_walked("refused", 900)])]
     scopes = {r["scope"] for r in cohort_classes(agents)}
@@ -430,9 +389,7 @@ def test_two_batches_do_not_pool_into_one_breakdown():
 
 
 def test_in_cohort_selects_a_whole_batch():
-    """The timestamps differ on purpose: `c1` is defined as the *oldest* batch,
-    so a fixture whose cohorts last spoke at the same moment asserts nothing
-    about the numbering it claims to check."""
+    """The timestamps differ because `c1` is the oldest batch."""
     a, b, c = (_made(opening=100, last="2026-08-04T13:00:00Z"),
                _made(opening=100, last="2026-08-04T13:00:00Z"),
                _made(opening=200, last="2026-08-04T12:00:00Z"))
@@ -441,15 +398,9 @@ def test_in_cohort_selects_a_whole_batch():
 
 
 def test_cohort_numbering_does_not_move_when_two_batches_tie():
-    """Two cohorts sharing a last-spoke timestamp used to be ordered by a `set`,
-    whose iteration order for string tuples moves with the hash seed — so the
-    same transcripts could number the same batches either way round between runs,
-    and a `--cohort c2` copied out of one report would select the other batch.
-
-    Run repeatedly within one process this could not catch it; what it pins is
-    that the order is a function of the keys, which is the property that makes it
-    reproducible across processes.
-    """
+    """The order is a function of the keys, not of a `set`'s iteration, which moves with
+    the hash seed: a `--cohort c2` copied from one report must select the same batch
+    in the next process."""
     tie = "2026-08-04T12:00:00Z"
     agents = [_made(opening=100, last=tie), _made(opening=200, last=tie)]
     ids = cohort_ids(agents)
@@ -458,8 +409,6 @@ def test_cohort_numbering_does_not_move_when_two_batches_tie():
 
 
 def test_an_unknown_cohort_raises_and_names_the_ones_in_scope():
-    """An empty table cannot be told from a batch that ran nothing, and only one
-    of those is the caller's to fix."""
     with pytest.raises(ValueError, match=r"c1"):
         in_cohort([_made(opening=100)], "c9")
 
@@ -487,8 +436,7 @@ def test_identical_openings_form_one_cohort():
 
 
 def test_differing_openings_do_not_pool():
-    """The failure this verb exists for: per-page prompts put every reader in
-    its own cohort, and averaging them would invent a prefix none of them had."""
+    """Per-page prompts put every reader in its own cohort."""
     rows = cohorts([_made(opening=34744, opened="COLD"),
                     _made(opening=34693, opened="COLD"),
                     _made(opening=35032, opened="COLD")])
@@ -503,8 +451,7 @@ def test_a_different_model_is_a_different_cohort():
 
 
 def test_a_different_agent_type_is_a_different_cohort():
-    """Two types have different standing instructions and so were never
-    candidates to share a prefix; pooling them reports a saving nobody made."""
+    """Two types have different standing instructions, so they never share a prefix."""
     rows = cohorts([_made(), _made(atype="groundtruth-reader")])
     assert len(rows) == 2
 
@@ -541,8 +488,7 @@ def test_savings_are_the_prefix_the_warm_siblings_did_not_write():
 
 
 def test_the_asymptote_is_the_prefix_share_of_one_agents_cost():
-    """(N-1)P / (N(P+W)) tends to P/(P+W), so a batch whose prefix equals its
-    per-item work approaches halving and one with a thin prefix never does."""
+    """(N-1)P / (N(P+W)) tends to P/(P+W)."""
     rows = cohorts([_made(opening=100, ctx=200)] * 4)      # P == W
     assert rows[0]["asymptote"] == "50.0%"
     rows = cohorts([_made(opening=100, ctx=1100)] * 4)     # W is 10x P
@@ -555,18 +501,11 @@ def test_a_singleton_claims_no_asymptote():
 
 
 def test_saved_pct_is_measured_and_the_asymptote_is_never_reached():
-    """The gap between them is the cost of the batch being small: one member
-    always writes the prefix, so with three that is a third of them.
-
-    And it is an asymptote, not a ceiling — (N-1)/N is never 1, so no batch of
-    any size attains it. A perfectly-run batch still reports a shortfall, which
-    is arithmetic rather than a defect to chase.
-    """
+    """One member always writes the prefix, so a perfectly run batch still falls short."""
     row = cohorts([_made(opening=100, ctx=200, opened="COLD"),
                    _made(opening=100, ctx=200), _made(opening=100, ctx=200)])[0]
     assert row["saved_pct"] == "33.3%"     # 200 saved of 600 all-cold
-    assert row["asymptote"] == "50.0%"     # P/(P+W), approached, never reached
-    # Every sibling warm, and it still falls short of the asymptote.
+    assert row["asymptote"] == "50.0%"     # P/(P+W)
     big = cohorts([_made(opening=100, ctx=200, opened="COLD")]
                   + [_made(opening=100, ctx=200)] * 99)[0]
     assert big["saved_pct"] == "49.5%" and big["asymptote"] == "50.0%"
@@ -592,20 +531,17 @@ def test_warmth_measures_the_most_recent_agent():
 
 
 def test_warmth_of_an_unparseable_stamp_says_nothing():
-    """No row rather than a guessed one — the same rule as a singleton cohort."""
     assert warmth([_made(last="not a timestamp")]) == []
 
 
 def test_warmth_reads_the_tier_off_the_record():
-    """`TTL` is a fallback, not the answer: an hour-tier write is warm at a
-    point where the five-minute assumption would have called it expired."""
+    """`TTL` is only the fallback for a record that names no tier."""
     rows = warmth([_made(last=_ago(TTLS["5m"] + 60), ttl="1h")])
     assert rows[0]["ttl_s"] == TTLS["1h"] and rows[0]["state"] == "warm"
 
 
 def test_mixed_tiers_take_the_shortest():
-    """A prefix is warm only while every witness to it still is; the optimistic
-    reading would dispatch a batch at a cold cache."""
+    """The longer one could dispatch a batch at a cold cache."""
     rows = warmth([_made(last=_ago(30), ttl="1h"), _made(last=_ago(30), ttl="5m")])
     assert rows[0]["ttl_s"] == TTLS["5m"]
 
@@ -624,8 +560,7 @@ def _turn(chars: int, h: str, label: str = "x", after: int = 0):
 
 
 def test_preamble_names_the_turn_that_breaks_the_prefix():
-    """Turn 1 varying is fatal however identical turn 2 is — a prefix ends at
-    the first differing byte, so this is the whole diagnostic."""
+    """A prefix ends at the first differing byte, however identical turn 2 is."""
     rows = preamble([_made(pre=[_turn(2324, "aa"), _turn(41195, "zz")]),
                      _made(pre=[_turn(2401, "bb"), _turn(41195, "zz")])])
     assert rows[0]["variants"] == 2 and rows[0]["shared"] == "NO"
@@ -642,8 +577,7 @@ def test_preamble_of_one_agent_claims_nothing():
 
 
 def test_a_message_sharing_its_request_has_no_separable_size():
-    """The opening block always does — the system prompt is in it — so its
-    turns report `-` rather than a number nothing in the record supports."""
+    """The opening block always shares its request with the system prompt."""
     rows = preamble([_made(pre=[_turn(7, "aa"), _turn(41195, "zz")],
                            ctxs=[35952, 51000])])
     assert [r["tokens"] for r in rows] == ["-", "-"]
@@ -666,8 +600,7 @@ def test_a_measured_message_reports_its_spread_across_agents():
 
 
 def test_preamble_tolerates_uneven_depth():
-    """An agent resumed by SendMessage has more turns than one that was not;
-    a turn nobody else has must still report, over the agents that have it."""
+    """An agent resumed by SendMessage has more turns than one that was not."""
     rows = preamble([_made(pre=[_turn(1, "a")]), _made(pre=[_turn(1, "a"), _turn(2, "b")])])
     assert len(rows) == 2 and rows[1]["agents"] == 1
 
@@ -698,8 +631,7 @@ def test_iso_forms_pass_through():
 
 
 def test_an_unparseable_since_raises_rather_than_matching_nothing():
-    """`5m` sorts AFTER every ISO stamp, so the old code answered it with an
-    empty table at exit 0 — a wrong answer shaped like a right one."""
+    """The stamps compare as strings, and a word sorts after every ISO stamp."""
     with pytest.raises(ValueError, match="neither a duration nor a date"):
         since_stamp("yesterday")
 
@@ -720,8 +652,7 @@ def test_the_cut_carries_no_trailing_z():
 # --- session discovery ----------------------------------------------------
 
 def test_project_climbs_to_the_repository(tmp_path):
-    """Transcripts are filed by project, so a run from a subdirectory must find
-    the same session a run from the top does."""
+    """Transcripts are filed by project, whichever subdirectory the run is from."""
     (tmp_path / ".git").mkdir()
     deep = tmp_path / "scratch" / "chukchi"
     deep.mkdir(parents=True)
@@ -733,9 +664,7 @@ def test_project_outside_a_repository_is_the_root_itself(tmp_path):
 
 
 def test_slug_folds_both_separators(tmp_path):
-    """Claude Code slugs `/` and `_` alike, so a directory named with an
-    underscore becomes hyphenated and a slug built from `/` alone would
-    find nothing."""
+    """Claude Code slugs `/` and `_` alike."""
     d = tmp_path / "Projects" / "some_project"
     d.mkdir(parents=True)
     assert _slug(d).endswith("-Projects-some-project")
@@ -756,37 +685,26 @@ def _session(root, name: str, agent: str, age_s: float = 0):
 
 @pytest.fixture
 def sessions(tmp_path, monkeypatch):
-    """Discovery pointed at `tmp_path` instead of `/tmp/claude-*`.
-
-    `elsewhere` finds the project's transcript directories itself — that is the
-    point of it, since the whole question is what the default scope left out —
-    so the seam to fake is the discovery, not the filesystem.
-    """
+    """Discovery pointed at `tmp_path` instead of `/tmp/claude-*`; `elsewhere` finds
+    the transcript directories itself."""
     monkeypatch.setattr(usage, "find_tasks", lambda root, tasks=None: sorted(
         (tmp_path / "claude-1000" / "-proj").glob("*/tasks")))
     return tmp_path
 
 
 def test_a_second_live_session_is_named_rather_than_silently_excluded(sessions):
-    """The default scope is "the newest session", and two batches out at once
-    make that a coin flip that can land differently between two runs.
-
-    Both passes here fan out over pages — the Bogoras readers and the Moll ones
-    — from different sessions, so this is the ordinary case rather than an edge
-    one. Every column of a report that quietly picked the other batch would be
-    right, about a batch nobody asked after.
-    """
+    """The default scope is the newest session, which with two batches out at once can
+    differ between two runs."""
     mine = _session(sessions, "aaaaaaaa-1111", "a1", age_s=0)
     _session(sessions, "bbbbbbbb-2222", "b1", age_s=3)
     others = usage.elsewhere(sessions, [mine], None, 300)
-    # The id, and by its leading characters — which is what `--session` matches.
+    # The id's leading characters, which `--session` matches.
     assert [o["session"] for o in others] == ["bbbbbbbb"]
     assert others[0]["quiet_for_s"] <= 5
 
 
 def test_a_session_quiet_longer_than_the_ttl_is_history_not_competition(sessions):
-    """The window is the subagent cache TTL, because that is the horizon on which
-    "is another batch running" has consequences."""
+    """The window is the subagent cache TTL."""
     mine = _session(sessions, "aaaaaaaa-1111", "a1", age_s=0)
     _session(sessions, "cccccccc-3333", "c1", age_s=9000)
     assert usage.elsewhere(sessions, [mine], None, TTLS["5m"]) == []
@@ -798,16 +716,15 @@ def test_the_scoped_session_does_not_report_itself(sessions):
 
 
 def test_an_explicit_tasks_dir_claims_no_other_session(sessions):
-    """`--tasks` names a directory outright, so there was no default scope to
-    have chosen badly and nothing to warn about."""
+    """`--tasks` names a directory outright, so no default scope was chosen."""
     mine = _session(sessions, "aaaaaaaa-1111", "a1", age_s=0)
     _session(sessions, "bbbbbbbb-2222", "b1", age_s=1)
     assert usage.elsewhere(sessions, [mine], mine, 300) == []
 
 
 def test_a_session_that_gains_its_slug_midway_is_one_session(tmp_path):
-    """The batch before the slug was labelled by the bare id and the one after by
-    the slug, so `--session <id>` dropped the later batch (2026-11-21)."""
+    """`--session` takes the id or the slug, and either finds the batches on both sides
+    of the change."""
     sid = "49712105-b759-42e0-a2ae-1a688704abdf"
     for name, at, slug in (("a1", "2026-11-21T09:32:00.000Z", None),
                            ("b1", "2026-11-21T10:55:00.000Z", "noble-popping-gray")):

@@ -1,25 +1,12 @@
-"""The three lookalike tables differ **by scope, deliberately**. Pin that.
+"""The three lookalike tables differ by scope on purpose, and must not be merged.
 
-There are three tables and they are not copies of one another:
+  * `lookalikes`       triage over OCR lines: a flag, never a gate.
+  * `lookalike_chars`  corpus-wide, whole file, English prose included.
+  * `lookalike_greps`  only inside Tier-1 spans.
 
-  * `detectors.LOOKALIKES`   — speculative *triage* over OCR lines. A flag, never
-                               a gate; "worth a look".
-  * `normalize.LOOKALIKE_CHARS` — corpus-wide, whole file, English prose included.
-  * `validate.LOOKALIKE_GREPS`  — only inside Tier-1 spans (`xml:lang` in `validate.TIER1`).
-
-The curly quotes are the crux, and they are the reason this file exists. English
-prose reproduces the print, curly quotes and all (keying_spec §1, ASCII policy
-scoped to Tier-1), so a corpus-wide gate that trapped them would fire on thousands
-of legitimate characters — and a detector firing on ordinary English buries the
-real hits, which is the failure mode the whole triage design is built to avoid.
-Inside a Tier-1 span the same characters *are* traps, because there a raised
-comma-shaped mark is stress U+02CA and a curly quote is what gets typed instead.
-
-So the tables must not be merged, and this was very nearly done: an audit reported
-the difference as drift and a consolidation was one step from being carried out.
-Merging forces one of two regressions — `normalize` screaming about correct prose,
-or `validate` going blind in Tier-1. These tests are the executable form of a rule
-that previously existed only as a comment.
+English prose reproduces the print's curly quotes (keying_spec §1), so the corpus-wide
+table must leave them alone. Inside a Tier-1 span they are traps: a curly quote is what
+gets typed for stress U+02CA. A merged table would get one of the two wrong.
 """
 import unicodedata
 
@@ -34,16 +21,12 @@ def nfd(s):
     return unicodedata.normalize("NFD", s)
 
 CURLY = "‘’“”"
-# No legitimate use in English prose *or* in the notation, so every table may hold them.
-# U+2013 joined on the same footing: §2.11 says the book sets one dash and no en dash,
-# and the store holds 1041 U+2014 against 0 U+2013 over 476 pages. It traps the hyphen,
-# not the em dash — what gets typed as an en dash is a numeric range, and a range is a
-# compound joiner rather than one of §2.11's three dash settings.
+# No legitimate use in English prose or in the notation. The en dash U+2013 traps the
+# hyphen, not the em dash: it gets typed in numeric ranges, and the book sets none (§2.11).
 UNIVERSAL = "´ʼʻ‐–"
 
 
 def test_normalize_excludes_curly_quotes():
-    """Corpus-wide and whole-file, so it meets English prose, which prints them."""
     for ch in CURLY:
         assert ch not in R.lookalike_chars, (
             f"{ch!r} (U+{ord(ch):04X}) must stay out of the corpus-wide gate: the "
@@ -57,13 +40,12 @@ def test_validate_traps_the_turned_and_raised_comma_in_tier1():
 
 
 def test_forbidden_prose_excludes_curly_quotes_too():
-    """A separate, narrower set — an outright error in prose, not a worklist line."""
+    """A narrower set: an outright error in prose, not a worklist line."""
     for ch in CURLY:
         assert ch not in FORBIDDEN_PROSE
 
 
 def test_the_universally_illegitimate_marks_are_trapped_everywhere():
-    """Nothing scope-dependent here: these have no reading in either register."""
     for ch in UNIVERSAL:
         assert ch in R.lookalike_chars
         assert ch in R.lookalike_greps
@@ -71,21 +53,18 @@ def test_the_universally_illegitimate_marks_are_trapped_everywhere():
 
 
 def test_tables_are_not_the_same_object():
-    """A merge would most likely arrive as an alias. Fail loudly if it does."""
     assert R.lookalike_chars is not R.lookalike_greps
     assert set(R.lookalike_chars) != set(R.lookalike_greps)
 
 
 def test_triage_table_is_a_bare_set_of_characters():
-    """`detectors.LOOKALIKES` carries no messages by design — it produces a flag,
-    not a ruling, and a message would imply it had adjudicated something."""
+    """No messages, because it flags and does not rule."""
     assert isinstance(R.lookalikes, frozenset)
     assert all(isinstance(c, str) and len(c) == 1 for c in R.lookalikes)
 
 
 def test_dotless_i_is_a_corpus_wide_trap():
-    """U+0131 has no legitimate reading anywhere here; the only licensed dotless
-    small-cap sort is U+026A (§2.3)."""
+    """U+0131; the only licensed dotless sort is U+026A (§2.3)."""
     assert "ı" in R.lookalike_chars
     assert "ɪ" not in R.lookalike_chars
 
@@ -96,33 +75,21 @@ def test_nbsp_is_trapped_corpus_wide_only():
 
 
 def test_sequence_traps_agree_on_the_message():
-    """Two spellings of one key — `ġ` precomposed vs `g` + U+0307 — carrying the
-    same ruling. The message is the part that must not drift."""
+    """The two tables spell one key two ways: `ġ` precomposed, and `g` + U+0307."""
     assert list(R.lookalike_seqs.values()) == list(R.lookalike_seq_greps.values())
 
 
 def test_dot_above_g_is_the_trap_not_the_glyph():
-    """The inventory glyph is `g` + U+0323, dot *below*. Dot above is the lookalike,
-    and the naming used to say the opposite."""
+    """The inventory glyph is `g` + U+0323, dot below."""
     assert all("U+0323" in m for m in R.lookalike_seqs.values())
 
 
 # --- MEDIAL_CAPS: the small-cap slip, without the English --------------------
 
 def test_medial_caps_does_not_fire_on_all_caps_english():
-    """The regression this test exists for, and it was live corpus-wide.
-
-    `MEDIAL_CAPS` looks for an ASCII A/E/I/L where a small-cap ᴀ/ᴇ/ɪ/ʟ was meant
-    (keying_spec §5.4). It had widened to `(?<!^)(?<!\\s)[AEIL]` — any such
-    capital not at a token start — which catches the `ˊLo` case by dropping the
-    neighbour requirement entirely, and thereby fires on every all-caps English
-    word in the book. `BOGORAS, THE CHUKCHEE.` is the running title of ~694
-    pages; each reported two hits, forever.
-
-    That is the exact failure `detectors.py`'s own docstring forbids: a detector
-    firing on ordinary English buries the real hits, and here a hit also used to
-    suppress the lexicon check, so it masked them outright.
-    """
+    """`medial_caps` looks for an ASCII A/E/I/L where a small-cap ᴀ/ᴇ/ɪ/ʟ was meant
+    (keying_spec §5.4). Without a condition on the neighbour it would fire on every
+    running title."""
     M = R.medial_caps
     for s in ("BOGORAS, THE CHUKCHEE.", "THE SENSES.", "AFFINITY.",
               "VI. — HUNTING AND FISHING; WAR."):
@@ -130,14 +97,8 @@ def test_medial_caps_does_not_fire_on_all_caps_english():
 
 
 def test_medial_caps_still_catches_a_capital_after_a_stress_mark():
-    """Why the rule was widened in the first place — `2-034`'s `Lo`, corrected to
-    small-cap ʟ by review, sits straight after U+02CA.
-
-    The fix is not to drop the neighbour requirement but to say what a neighbour
-    is: **a Tier-1-exclusive character is word-internal and stands in for a
-    lowercase letter**, because it occurs nowhere but inside a Tier-1 form. So
-    the narrow rule reaches this case without reaching English.
-    """
+    """`2-034`'s `Lo`, for small-cap ʟ, stands straight after U+02CA. A character that
+    occurs only in Tier-1 forms counts as a lowercase neighbour."""
     M = R.medial_caps
     assert M.search("kaˊLo"), "capital after a stress mark must still fire"
     assert M.search("vaˊgLɪñɪn")
@@ -146,13 +107,8 @@ def test_medial_caps_still_catches_a_capital_after_a_stress_mark():
 
 
 def test_medial_caps_leaves_ordinary_english_alone():
-    """Word-initial A/E/I/L, and a capital after a hyphen or an opening paren:
-    all ordinary English, none of them a small-cap slip.
-
-    The hyphen case is English-only, and the bare regex is right to stay quiet
-    on it — `medial_cap_positions` is what reaches the Tier-1 compound, gated
-    on the token, and the two tests below hold the halves apart.
-    """
+    """Word-initial, or after a hyphen or an opening paren. A Tier-1 compound is
+    `medial_cap_positions`' to reach, in the tests below."""
     M = R.medial_caps
     for s in ("English Iron Later Above", "(In fact", "Reindeer-Eater",
               "Qɪˊmɪqäi"):
@@ -160,14 +116,8 @@ def test_medial_caps_leaves_ordinary_english_alone():
 
 
 def test_a_hyphen_inside_a_tier1_token_is_word_internal():
-    """`Hɪtoˊ-Lap` — the miss this rule was written for.
-
-    2-040 l5 and 2-058 l9 both carry it, and it survived a reading pass and an
-    adjudication untouched: `MEDIAL_CAPS`'s two branches want the capital
-    preceded by a letter or a Tier-1 glyph and a hyphen is neither, so the
-    element-initial `L` looked word-initial — the one position where
-    `marks`' prior (7 ASCII `L` against 0 `ʟ`) says a capital is normal.
-    """
+    """`medial_caps` wants a letter or a Tier-1 glyph before the capital, and the
+    hyphen in 2-040's `Hɪtoˊ-Lap` is neither."""
     from harness.detectors import medial_cap_positions
     assert medial_cap_positions(nfd("Hɪtoˊ-Lap"), R) == [6]
     assert medial_cap_positions(nfd("keˊlᴇ-Ap"), R) == [6]
@@ -176,11 +126,8 @@ def test_a_hyphen_inside_a_tier1_token_is_word_internal():
 
 
 def test_the_hyphen_rule_spares_english_compounds():
-    """Measured, not guessed: 14 tokens in restored ground truth set `-[AEIL]`
-    and 13 are English compounds, which the inventory-glyph gate excludes
-    whole. Ungated this rule would be the noise `detectors.py`'s docstring
-    forbids, on real pages — every one of these is printed in the book.
-    """
+    """All printed in the book. The rule applies only to a token that holds an
+    inventory glyph."""
     from harness.detectors import medial_cap_positions
     for s in ("Baffin-Land Eskimo", "Chukchee-Eskimo trade", "Large-Anui River",
               "Amur-Lande", "Young-Lamut-Reindeer", "room-Eater"):
@@ -189,22 +136,15 @@ def test_the_hyphen_rule_spares_english_compounds():
 
 def test_the_hyphen_rule_keeps_its_one_known_false_positive_visible():
     """`Êˊnnɪčhɪ-Latuˊᵋwg̣ê` (1-071) is a Tier-1 compound whose second element
-    is itself a proper name, so its capital `L` is correct and no rule
-    separates it from `-Lap`. It is accepted as a false positive rather than
-    excused by a special case; pinning it here is what stops that acceptance
-    from being quietly forgotten.
-    """
+    is a proper name, so its capital `L` is correct. No rule separates it from
+    `-Lap`, and it is accepted without a special case."""
     from harness.detectors import medial_cap_positions
     assert medial_cap_positions(nfd("Êˊnnɪčhɪ-Latuˊᵋwg̣ê"), R) != []
 
 
 def test_the_trap_map_agrees_with_the_tier1_worklist():
-    """`detectors.TIER1_TRAPS` is the machine-readable form of what
-    `validate.LOOKALIKE_GREPS` states as prose, so a fold can use it. Two copies
-    with a gate between them — this repo's idiom — rather than two copies with a
-    comment. Every single-target entry in the worklist must appear in the map with
-    the same target; U+02E2 is exempt, trapping two glyphs and so affording no
-    reconstruction."""
+    """`tier1_traps` is `lookalike_greps`' prose in a form a fold can use, so each entry
+    must have the same target. U+02E2 traps two glyphs and cannot be folded."""
     import re
     for ch, msg in R.lookalike_greps.items():
         targets = re.findall(r"traps ((?:U\+[0-9A-F]{4})(?:/U\+[0-9A-F]{4})*)", msg)
@@ -219,7 +159,7 @@ def test_the_trap_map_agrees_with_the_tier1_worklist():
 
 
 def test_the_trap_map_is_not_a_lookalike_table():
-    """It answers a different question — not "is this suspicious" but "what was
-    meant" — and holds entries the worklist does not (U+0027, U+0131)."""
+    """It says what was meant, not what is suspicious, and holds entries the triage
+    table does not, U+0027 among them."""
     assert set(R.tier1_traps) != R.lookalikes
     assert "'" in R.tier1_traps and "'" not in R.lookalikes

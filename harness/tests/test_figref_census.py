@@ -16,12 +16,8 @@ _WALKED: dict = {}
 
 
 def _figrefs_cli(*argv):
-    """The verb over the live corpus. It reads only tracked stores plus the
-    generated drafts, so it is a real invocation rather than a fixture.
-
-    A flag under test is its own invocation over the same walk: the census is asked
-    for by root and pages alone, so a flag that ever reached it would be a new key
-    and a new walk."""
+    """The verb over the live corpus. The census is walked once per root and pages; a
+    flag that reached it would be a new key and a new walk."""
     from click.testing import CliRunner
 
     from harness.cli import build_parser
@@ -43,14 +39,11 @@ def _figrefs_cli(*argv):
 
 @pytest.fixture(scope="module")
 def figrefs_all():
-    """`figrefs --all`, which every test below that reads it bare shares."""
     return _figrefs_cli("--all")
 
 
 def test_the_counts_are_over_every_mark_and_not_over_the_listing(figrefs_all):
-    """A `--refused` listing is a worklist. One reporting its own length as the
-    census would say the corpus is nothing but its defects, which is the reading
-    a reader takes from a count printed under a table."""
+    """`--refused` narrows the listing, not the census."""
     whole = figrefs_all
     refused = _figrefs_cli("--all", "--refused")
     assert whole["counts"] == refused["counts"]
@@ -65,12 +58,7 @@ def test_limit_cuts_the_listing_and_leaves_the_counts(figrefs_all):
 
 
 def test_the_census_agrees_with_what_the_reading_view_serves(figrefs_all):
-    """**The point of routing the census through `figref_rows`.** Two answers to
-    one question are free to disagree and to go on disagreeing unnoticed, which
-    is what a census exists to prevent — so this asserts they are one answer:
-    every mark the verb calls a link is a link on the served page, and every one
-    it refuses carries the same reason there.
-    """
+    """Every mark the verb refuses carries the same reason on the served page."""
     from fastapi.testclient import TestClient
 
     from harness.web import create_app

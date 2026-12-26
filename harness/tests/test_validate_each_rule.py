@@ -1,27 +1,7 @@
-"""One test per `validate` rule, exercised on its own.
+"""Each `validate` rule on its own: a defect is caught, and a clean page is silent.
 
-Before the extraction this was impossible: every rule lived inside an 800-line
-function, so the only way to reach one was to build a page that happened to
-trigger it and assert on a substring of the report. **Nineteen of the twenty
-rules were named in no test at all** — a rule could have been deleted outright
-and, unless some fixture elsewhere happened to depend on it, nothing would have
-said so. That is what these close.
-
-**Two things are asserted per rule, and the second is the one that bites.** That
-a defect is caught, and that a *clean* page is silent. A rule which fires on
-everything passes the first test and is worthless; on a corpus where most pages
-are ordinary, a check that cannot stay quiet buries the ones that cannot.
-
-**Messages are matched on a short, distinctive fragment**, never in full. Roughly
-seventy assertions across nine other files already match `validate`'s messages by
-substring, so the wording is load-bearing in a way that is easy to forget; these
-add no new hostages to a comma. Where a rule's identity *is* its wording — the
-provenance ranks — the fragment is the rank constant itself, which is a name the
-project already treats as fixed.
-
-`schema` and `metrics` are not per-rule tested here. `metrics` is an assembly of
-what the others returned and is covered by asserting each rule's return value;
-`schema` compiles `tei_all.rng` at ~17s a process and has its own file.
+Messages are matched on a short, distinctive fragment, never in full. The rules not
+tested here are listed, with where they are, in `test_every_rule_has_a_test_here`.
 """
 from __future__ import annotations
 
@@ -62,7 +42,6 @@ def q(t: str) -> str:
 
 
 def page(body: str):
-    """A parsed page. `<pb/>` first unless the test is about its absence."""
     return etree.fromstring(
         f'<TEI xmlns="{TEI_NS}"><teiHeader/><text><body>{body}</body></text>'
         "</TEI>".encode())
@@ -73,8 +52,7 @@ def body_of(root):
 
 
 def only(r: Report) -> str:
-    """The single error, asserted to be single. A rule that reports the right
-    defect twice is a rule a reader learns to skim."""
+    """The single error, asserted to be single."""
     assert len(r.errors) == 1, f"expected exactly one error, got {r.errors}"
     return r.errors[0]
 
@@ -98,11 +76,8 @@ class TestLineAndDivision:
         assert not r.errors and not r.warnings
 
 
-#: The seam witness `_opening_witness` requires immediately after `<pb>` — the
-#: one thing about a page's opening that exists only on the raster, and which a
-#: coordinator writing `@part` cannot recover from the text. `_rule_folio` runs
-#: that check too, so every fixture here carries it; omitting it would put a
-#: second, unrelated error in every assertion.
+#: The seam witness `_opening_witness` requires straight after `<pb>`. `_rule_folio`
+#: runs that check too, so without it every fixture would raise a second error.
 OPENS = "<!-- opens: indented -->"
 
 
@@ -123,18 +98,15 @@ class TestFolio:
         assert not r.errors
 
     def test_no_n_is_a_warning_not_an_error(self):
-        """`<pb/>` with no @n **asserts** the page carries no printed folio — a
-        plate, a blank, a part title. Load-bearing downstream (it tells the seam
-        ledger not to advance), so it is surfaced rather than accepted silently,
-        but it is a legitimate state and must not gate."""
+        """`<pb/>` with no @n asserts the page prints no folio (a plate, a blank, a
+        part title), which tells the seam ledger not to advance."""
         r = Report()
         _rule_folio(body_of(page(f"<pb/>{OPENS}<p>a</p>")), q, None, r)
         assert not r.errors
         assert "carries no printed folio" in r.warnings[0]
 
     def test_a_folio_disagreeing_with_the_prediction_warns(self):
-        """The prediction is only a prediction: the page's own folio wins, and
-        the disagreement is reported for a human rather than resolved."""
+        """The page's own folio wins."""
         r = Report()
         ctx = {"expected_folio": 8, "folio_basis": {"basis_ref": "1-050",
                                                     "basis_folio": 7}}
@@ -156,7 +128,6 @@ class TestSeamShape:
         assert "TEI allows I, M or F" in r.errors[0]
 
     def test_part_in_the_middle_is_refused(self):
-        """Nothing in the middle of a page spans either gap."""
         r = Report()
         _rule_seam_shape(
             page("<pb n='1'/><p>a</p><p part='M'>b</p><p>c</p>"), q, None, r)
@@ -212,9 +183,6 @@ class TestNotes:
 
 class TestForeignLang:
     def test_a_foreign_without_lang_is_refused(self):
-        """The one element where an untyped state records nothing: `<foreign>`
-        means "not the surrounding language", so without naming one it asserts a
-        negative about an unnamed positive."""
         r = Report()
         _rule_foreign_lang(page("<pb n='1'/><p><foreign>keliˊlın</foreign></p>"),
                            q, None, r)
@@ -237,10 +205,8 @@ class TestUnexpandedHandle:
         assert "never expanded" in only(r)
 
     def test_it_is_silent_where_the_element_is_not_tier1(self):
-        """`expand` refuses a handle whose element is not a Tier-1 span, so
-        naming it here would send a reviewer to a verb that cannot help. Every
-        generated page arrives with one handle per ratified token; a detector
-        firing on the ordinary case buries the one that is not."""
+        """`expand` refuses a handle there, so naming it would send a reviewer to a
+        verb that cannot help."""
         r = Report()
         _rule_unexpanded_handle(
             page('<pb n="1"/><p><name index="7">Bogoras</name></p>'), q, None, r)
@@ -265,8 +231,6 @@ class TestTier1Facs:
         assert not r.errors
 
     def test_no_context_means_no_opinion(self):
-        """Without `ctx` there is no supplied line set to check against, and a
-        rule with no evidence must be silent rather than assume the worst."""
         r = Report()
         _rule_tier1_facs(
             page('<pb n="1"/><p><foreign xml:lang="ckt" facs="#9">x</foreign></p>'),
@@ -296,10 +260,8 @@ class TestTier1Unglossed:
 
 class TestProvenance:
     def test_a_tier1_span_without_resp_is_refused(self):
-        """The more dangerous of the two failures: an unmarked span is
-        indistinguishable from a ratified one to every consumer that does not
-        check, so silence here would launder a model reading into an adopted
-        glyph identity."""
+        """A consumer that does not check would take an unmarked span for a ratified
+        one."""
         r = Report()
         _rule_provenance(
             page('<pb n="1"/><p><foreign xml:lang="ckt">x</foreign></p>'),
@@ -314,10 +276,8 @@ class TestProvenance:
         assert "is not a declared rank" in only(r)
 
     def test_the_mechanical_rank_is_refused_on_a_glyph(self):
-        """`#mz` is confined to `@ref` on `<rs>`. No rule may originate a Tier-1
-        reading, and this is refused in **both** modes — ratified, it would
-        otherwise have been a worklist line rather than the firewall breach it is.
-        """
+        """No rule may originate a Tier-1 reading. An error in both modes, never a
+        worklist line."""
         for ratified in (False, True):
             r = Report()
             _rule_provenance(
@@ -340,8 +300,6 @@ class TestProvenance:
         assert not r.errors
 
     def test_ratified_mode_turns_a_remaining_proposal_into_a_worklist_line(self):
-        """`ratified` selects branches; it never gates the rule. The one flag
-        with almost no coverage before these tests."""
         r = Report()
         _rule_provenance(
             page(f'<pb n="1"/><p><foreign xml:lang="ckt" resp="{PROPOSED}">'
@@ -350,9 +308,7 @@ class TestProvenance:
         assert "unratified:" in r.worklist[0]
 
     def test_adopted_without_ground_truth_is_refused(self):
-        """`#gt` is checked against `gt/ocr/`, never accepted. With no context
-        there is no ratified token set, so the claim cannot be true of anything.
-        """
+        """`#gt` is checked against `gt/ocr/`, never taken on trust."""
         r = Report()
         _rule_provenance(
             page(f'<pb n="1"/><p><foreign xml:lang="ckt" resp="{ADOPTED}">'
@@ -367,19 +323,13 @@ class TestProvenanceSummary:
         assert PROPOSED in r.worklist[0] and "3 Tier-1" in r.worklist[0]
 
     def test_proposals_are_not_reported_in_ratified_mode(self):
-        """There the remaining proposals are `provenance`'s worklist line, one
-        per span, and saying it twice in different words reads as two jobs."""
+        """There `provenance` already gives each span its own worklist line."""
         r = Report()
         _rule_provenance_summary(3, 0, True, r)
         assert not any(PROPOSED in w for w in r.worklist)
 
     def test_adopted_spans_are_reported_as_wanting_no_reading(self):
-        """The split exists because the summary was written when there were
-        three ranks: it called every Tier-1 span a proposal "needing a human
-        reading against the page", which after `tei expand` is false about
-        exactly the spans `#gt` describes — that reading happened one artifact
-        upstream. A worklist line naming work that must not be done is worse
-        than no line."""
+        """A `#gt` span was read against the page when `gt/ocr/` was ratified."""
         r = Report()
         _rule_provenance_summary(3, 2, False, r)
         line = next(w for w in r.worklist if ADOPTED in w)
@@ -395,16 +345,13 @@ class TestProvenanceSummary:
 
 class TestBiblExtent:
     def test_it_counts_and_stays_silent(self):
-        """A page citing nothing is the ordinary page, so presence is counted
-        rather than gated."""
         r = Report()
         assert _rule_bibl_extent(page("<pb n='1'/><p><bibl>Nelson</bibl></p>"),
                                  q, None, r) == 1
         assert not r.errors
 
     def test_naming_which_work_is_refused(self):
-        """`find authority` is read while collating and its answer is not written
-        down — the key is the annotation pass's, over finished TEI."""
+        """The key is the annotation pass's, over finished TEI."""
         r = Report()
         _rule_bibl_extent(page("<pb n='1'/><p><bibl ref='x'>N</bibl></p>"),
                           q, None, r)
@@ -597,9 +544,8 @@ class TestMilestones:
         assert any("extra attributes" in e for e in r.errors)
 
     def test_only_the_mechanical_rank_or_none_is_allowed(self):
-        """A milestone is either a rule's join against `edition/toc.json` or a
-        reading with no @resp at all — no other rank has anything to assert about
-        a structural boundary."""
+        """A milestone is a rule's join against `edition/toc.json`, or a reading with
+        no @resp."""
         r = Report()
         _rule_milestones(
             page("<pb n='1'/><milestone unit='chapter' n='x' resp='#ed'/>"),
@@ -615,9 +561,8 @@ class TestFigures:
         assert "without n=" in only(r)
 
     def test_a_number_this_page_does_not_print_is_refused(self):
-        """The page's own captions are the witness: a figure anchored on the
-        wrong page is the error worth catching, and only the book's own
-        numbering can see it."""
+        """The page's own captions are the witness that a figure is on the wrong
+        page."""
         r = Report()
         _rule_figures(page("<pb n='1'/><figure n='12'/>"), q,
                       {"figures_on_page": [{"n": "87"}]}, r)
@@ -637,18 +582,15 @@ class TestFigures:
 
 
 def test_every_rule_has_a_test_here():
-    """The gate on the file. Nineteen of the twenty rules were named in no test
-    before this existed, and a rule added later would quietly join them."""
     import re
     from pathlib import Path
 
     src = Path(__file__).resolve().parent.parent / "validate.py"
     rules = re.findall(r"# ── rule: ([a-z0-9-]+) ─", src.read_text("utf-8"))
     mine = Path(__file__).read_text("utf-8")
-    # `metrics` assembles what the others returned; `schema` compiles a 17s
-    # grammar and has `test_tei_schema.py`; `figrefs`, `entities` and
-    # `relink-missing` need a store or a file on disk and are covered against
-    # the whole `validate` in `test_entity_links.py` / `test_figref_marks.py`.
+    # `metrics` assembles what the others returned; `schema` compiles a slow grammar
+    # and has `test_tei_schema.py`; `figrefs`, `entities` and `relink-missing` need a
+    # store on disk and are in `test_entity_links.py` / `test_figref_marks.py`.
     exempt = {"metrics", "schema", "figrefs", "entities", "relink-missing",
               "lang-and-glyphs"}
     missing = [r for r in rules
