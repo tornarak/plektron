@@ -1415,15 +1415,17 @@ def form_variants(form: str, ru: bool) -> list[str]:
 
 
 def _pattern(forms) -> re.Pattern | None:
-    """One alternation over every alias form, longest first.
+    """One pattern over every alias form, the longest that fits winning.
 
-    Longest-first is what makes "Jesup North Pacific Expedition" win over the
-    "Jesup" that is inside it — Python's alternation takes the first branch that
-    matches, not the longest, so the order *is* the rule.
+    That is what makes "Jesup North Pacific Expedition" win over the "Jesup" that
+    is inside it: Python takes the first branch that matches, not the longest.
+
+    **A prefix tree, not one branch a form.** Flat, every position on a page tried
+    each of some thousands of spellings in turn, a third of `tei generate`;
+    grouped, a beginning several forms share is tried once.
 
     The forms handed here are `_matcher`'s **variant** spellings, not the store's
-    rows: one branch per case the ladder reaches. Longest-first still holds, since
-    raising a case never changes a form's length.
+    rows: one path per case the ladder reaches.
 
     Whitespace in a form matches any run of whitespace, so a title broken across
     two printed lines still matches. The generated page keeps the printed line
@@ -1440,12 +1442,28 @@ def _pattern(forms) -> re.Pattern | None:
     a hit `hyphenated` — unless the position accounts for it, which
     `_explained_by_break` is the single definition of.
     """
-    forms = sorted(forms, key=len, reverse=True)
-    if not forms:
-        return None
-    alts = [r"\s+".join("-?".join(re.escape(c) for c in w) for w in f.split())
-            for f in forms]
-    return re.compile(_BEFORE + "(?:" + "|".join(alts) + ")" + _AFTER)
+    tree: dict = {}
+    for f in sorted(forms, key=len, reverse=True):
+        at = tree
+        for i, word in enumerate(f.split()):
+            for j, c in enumerate(word):
+                gap = "-?" if j else r"\s+" if i else ""
+                at = at.setdefault(gap + re.escape(c), {})
+        at[""] = {}                                      # a form may end here
+    return re.compile(_BEFORE + _branches(tree) + _AFTER) if tree else None
+
+
+def _branches(tree: dict) -> str:
+    """The prefix tree as a pattern. A form ending where another goes on is the
+    optional rest, tried last, which is what keeps the longest first."""
+    out = ""
+    while len(tree) == 1 and "" not in tree:            # a run with no fork in it
+        (step, tree), = tree.items()
+        out += step
+    rest = "|".join(step + _branches(sub) for step, sub in tree.items() if step)
+    if not rest:
+        return out
+    return f"{out}(?:{rest})" + ("?" if "" in tree else "")
 
 
 @lru_cache(maxsize=4)

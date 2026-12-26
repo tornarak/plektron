@@ -24,12 +24,11 @@ project legitimately writes could be rejected by one. A gate that fails correct
 input teaches a reader to ignore it, which is worse than no gate — the same
 reasoning that removed the verbatim firewall and the `misordered` column.
 
-**The cost is the compile, not the check.** libxml2 takes ~17 s to compile
-`tei_all` (identically under `xmllint`, so it is the schema's size and not
-lxml), and then validates a page in ~0.3 ms. So it is cached per process and a
-corpus sweep pays it once: `tei validate --all` over 832 pages is ~17 s plus a
-quarter of a second. The CLI runs it by default and the library function does
-not — the test suite would otherwise pay it on every call.
+**The cost is the compile, not the check**, and only a refusal pays it. libxml2
+takes ~12 s to compile `tei_all` (identically under `xmllint`, so it is the
+schema's size and not lxml). A page is checked first against the grammar cut to
+the elements it holds (`cut`), which compiles in milliseconds and validates in
+~4 ms; what that refuses goes to the whole grammar, once per process.
 
 **A page file is a complete TEI document and validates standalone.** docs/open-questions.md
 said the opposite for a long time ("a page file is a fragment and will not
@@ -59,25 +58,55 @@ from .ns import TEI_NS
 # gate means the same thing on a fresh clone and after an upstream release. 1.1 MB.
 SCHEMA = Path("data") / "tei_all.rng"
 
+RNG_NS = "http://relaxng.org/ns/structure/1.0"
+
 _cache: dict[Path, etree.RelaxNG] = {}
 
 
-def load(root: Path = Path(".")) -> etree.RelaxNG:
-    """The compiled schema, once per process per root.
+def _parsed(path: Path):
+    """The schema file. Raises rather than skipping if it is absent: a conformance
+    gate that silently passes when its schema is missing is the fluent-nonsense
+    shape — a PASS that means nothing was checked."""
+    if not path.exists():
+        raise FileNotFoundError(
+            f"no TEI schema at {path} — it is committed at {SCHEMA}; "
+            "a conformance check with no schema would report a PASS that "
+            "means nothing was checked")
+    return etree.parse(str(path))
 
-    Raises rather than skipping if the file is absent: a conformance gate that
-    silently passes when its schema is missing is the fluent-nonsense shape —
-    a PASS that means nothing was checked.
-    """
+
+def load(root: Path = Path(".")) -> etree.RelaxNG:
+    """The whole schema compiled, once per process: ~12 s."""
     path = (repo_root() / SCHEMA).resolve()
     if path not in _cache:
-        if not path.exists():
-            raise FileNotFoundError(
-                f"no TEI schema at {path} — it is committed at {SCHEMA}; "
-                "a conformance check with no schema would report a PASS that "
-                "means nothing was checked")
-        _cache[path] = etree.RelaxNG(etree.parse(str(path)))
+        _cache[path] = etree.RelaxNG(_parsed(path))
     return _cache[path]
+
+
+#: Per schema file, the elements met so far and the grammar cut to them.
+_cuts: dict[Path, tuple[frozenset[str], etree.RelaxNG]] = {}
+
+
+def cut(doc, root: Path = Path(".")) -> etree.RelaxNG:
+    """The grammar without the elements `doc` does not hold, which gives `doc` the
+    whole grammar's verdict: a document could only have matched a definition by
+    holding that element, and RELAX NG has no rule that asks for one's absence.
+
+    `tei_all` declares 594 and an edition's pages use under a hundred. The cut
+    grows with what it meets, so a sweep compiles it a few times, at milliseconds."""
+    path = (repo_root() / SCHEMA).resolve()
+    names = {etree.QName(e).localname for e in doc.iter(etree.Element)}
+    had, rng = _cuts.get(path, (frozenset(), None))
+    if rng is None or not names <= had:
+        had |= names
+        tree = _parsed(path)
+        for el in list(tree.iter(f"{{{RNG_NS}}}element")):
+            # A class of names (`anyName`) carries no `@name`, and stays.
+            if el.get("name") and el.get("name") not in had:
+                el.getparent().replace(el, etree.Element(f"{{{RNG_NS}}}notAllowed"))
+        rng = etree.RelaxNG(tree)
+        _cuts[path] = had, rng
+    return rng
 
 
 def _messages(rng: etree.RelaxNG, doc) -> list[str]:
@@ -88,7 +117,10 @@ def _messages(rng: etree.RelaxNG, doc) -> list[str]:
 
 
 def check(doc, root: Path = Path(".")) -> list[str]:
-    """Conformance errors for one parsed page, empty if it is valid TEI."""
+    """Conformance errors for one parsed page, empty if it is valid TEI. What the cut
+    grammar refuses is put to the whole one, whose verdict and wording it is."""
+    if cut(doc, root).validate(doc):
+        return []
     return _messages(load(root), doc)
 
 
@@ -105,4 +137,4 @@ def check_header(header, root: Path = Path(".")) -> list[str]:
     text = etree.SubElement(wrap, f"{{{TEI_NS}}}text")
     body = etree.SubElement(text, f"{{{TEI_NS}}}body")
     etree.SubElement(body, f"{{{TEI_NS}}}p")
-    return _messages(load(root), etree.ElementTree(wrap))
+    return check(etree.ElementTree(wrap), root)

@@ -69,12 +69,14 @@ _snapshot: dict | None = None
 def frozen() -> Iterator[None]:
     """Treat the stores as unchanging until the block exits. Re-entrant: an
     inner block joins the outer snapshot rather than starting a second one."""
+    from ..text import held
     global _snapshot
     outer = _snapshot is not None
     if not outer:
         _snapshot = {}
     try:
-        yield
+        with held():
+            yield
     finally:
         if not outer:
             _snapshot = None

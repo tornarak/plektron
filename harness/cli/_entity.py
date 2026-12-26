@@ -820,11 +820,12 @@ def run_rename(a) -> int:
     # that was already linked is exactly what a rename has to reach.
     regenerated = []
     if a.commit and stale:
-        from ..generate import Unready, generate
+        from ..generate import Unready, generate, stores
 
+        shared = stores(a.root)
         for r in stale:
             try:
-                generate(r["ref"], a.root)
+                generate(r["ref"], a.root, shared)
             except Unready as e:
                 # Same refusal `refresh_pages` makes: renaming an entity is a
                 # judgement about the store, and a page whose ground truth was

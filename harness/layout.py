@@ -200,8 +200,11 @@ def _project(path: str) -> dict:
 
 
 def project(root: Path) -> dict:
-    """The manifest of the text whose stores sit at `root`."""
-    return _project(str(Path(root).resolve()))
+    """The manifest of the text whose stores sit at `root`. An absolute root is looked
+    up as spelled: this is asked per file name, and resolving it each time was a
+    sixth of `tei validate --all`. A relative one means what the cwd makes it."""
+    root = Path(root)
+    return _project(str(root if root.is_absolute() else root.resolve()))
 
 
 def stem(root: Path) -> str:

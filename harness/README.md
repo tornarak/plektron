@@ -362,9 +362,10 @@ the paragraph above it rather than opening one. **The keyed bands are the
 paragraphs, no rule adds to them, and this module opens no raster** — its output is
 a pure function of the tracked stores, so a clone reproduces it byte for byte.
 `zones.paragraph_starts` gates `gt/zones/`, that being the store its findings are
-answered in. **`Stores` is the seven page-invariant stores a sweep reads once**,
-`build` constructing its own when a caller hands none — `entities.load` alone was
-68% of a `--force` run over the corpus, at once per page. Splits the footnote
+answered in. **`Stores` is every page-invariant store, read once for a sweep**,
+`build` constructing its own when a caller hands none, and `text.Book` holds the
+rest. A store read per page changes no output, only the time, so
+`test_sweep_reads_once.py` counts the reads. Splits the footnote
 apparatus at its printed markers and anchors each note at the matching marker in
 the body — both the printer's own marks, so both rules — and emits `<figure
 n><figDesc>` where each box sits. Joins every ruling store (`rulings.py`) and lays
@@ -603,8 +604,9 @@ them while using an attribute TEI never defined. Neither subsumes the other.
 `check()` for a page, `check_header()` for the bare `<teiHeader>`, which has no
 conformant container and is wrapped in a minimal `<TEI>` in memory — never on
 disk, since inventing one would settle the assembly scheme by accident. The
-compiled grammar is cached per process because libxml2 takes ~17 s over `tei_all`
-and ~0.3 ms over a page; `validate()` and `check_corpus_header()` therefore
+page goes first to the grammar **cut** to the elements it holds, which gives the
+same verdict in milliseconds; what that refuses goes to the whole of `tei_all`,
+~12 s to compile, once per process. `validate()` and `check_corpus_header()`
 default `schema=False` and only the CLI turns it on.
 
 **`detectors.py`** — two jobs, deliberately: (a) speculative triage, `detect_all`,
@@ -1438,7 +1440,9 @@ columns and neither has to say so. Four properties bind callers:
 
 `uv run pytest -n auto --dist loadfile` for the whole suite, and `uv run pytest
 harness/tests/test_<x>.py` for the files a change touches. `loadfile` keeps a
-module on one worker, so a module-scoped fixture is built once. Either form also
+module on one worker, so a module-scoped fixture is built once — and so a slow
+module holds the run open: a walk of the live corpus gets a file of its own
+(`test_figref_census.py`). Either form also
 runs `ruff check` (`test_lint.py`). The ten slowest tests print under every run
 (`addopts` in `pyproject.toml`). A whole-corpus answer, such as `lookup.index`
 over the real text or `figrefs --all`, belongs in a session- or module-scoped

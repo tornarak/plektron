@@ -239,15 +239,16 @@ def refresh_pages(root, store: dict, ids, write: bool = True) -> list[str]:
     alternative is a corpus sweep on every click.
     """
     from .entities import occurrences
-    from .generate import Unready, generate
+    from .generate import Unready, generate, stores
     from .tei_html import readable
 
     got = occurrences(ids, readable(root), store, root)
     stale = sorted({r["ref"] for i in ids for r in got[i]["unlinked"]})
-    if write:
+    if write and stale:
+        shared = stores(root)
         for ref in stale:
             try:
-                generate(ref, root)
+                generate(ref, root, shared)
             except Unready:
                 # **Ratifying does not fail because a derived file cannot be
                 # rebuilt.** The act is a human's judgement about an entry; a

@@ -325,10 +325,9 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # corpus-wide form row may name them. An override in
     # `rulings/languages/overrides.md` is one occurrence, by page, line `@ID` and
     # form, so it says exactly which token is native here and nowhere else.
-    from .rulings import language_overrides
     page = stem_for(ref, root)
     overridden: dict[str, set[str]] = {}
-    for (pg, line_id, f) in language_overrides(root):
+    for (pg, line_id, f) in text.overrides:
         if pg == page:
             overridden.setdefault(line_id, set()).add(f)
     for index, line in text.body(ref) if keyed else ():

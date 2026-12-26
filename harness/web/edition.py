@@ -65,6 +65,7 @@ from ..refs import parse_ref
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from . import Editor, mapshots, register, stores, templates
 from . import meta as M
+from .cache import frozen
 from .errors import fetched
 from .files import send_file
 
@@ -733,6 +734,11 @@ def figref_census(root, refs: list[str], tick=None) -> dict:
     number here that could look like a defect — `a store declined` — is the
     figure track's worklist rather than an error.
     """
+    with frozen():                         # one walk: each store file is read once
+        return _figref_census(root, refs, tick)
+
+
+def _figref_census(root, refs: list[str], tick) -> dict:
     from .. import tei_html
     from ..parallel import ptrack
 

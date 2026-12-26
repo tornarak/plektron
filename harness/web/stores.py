@@ -498,7 +498,7 @@ def captions_html(ref: str, root: Path, base: str) -> dict[str, str]:
     from ..generate import captions_marked
     return {z: tei_html.caption(t, ref, Path(root), base, _known(Path(root)),
                                 glosses(Path(root)))
-            for z, t in captions_marked(ref, Path(root)).items()}
+            for z, t in captions_marked(ref, Path(root), store=load(root)).items()}
 
 
 def captions_on(ref: str, root: Path) -> tuple:

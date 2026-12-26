@@ -2010,10 +2010,11 @@ def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
     row: `#llm` proposed, `#gt` ratified. The text is the row's form, the page's
     line breaks inside it folded to the row's single spaces."""
     rows = None
-    if ctx is not None and ctx.get("root"):
+    found = list(root.iter(q("phr")))
+    if found and ctx is not None and ctx.get("root"):
         from .rulings import phrases
         rows = phrases(Path(ctx["root"]))
-    for el in root.iter(q("phr")):
+    for el in found:
         # The print, not the print and an erratum's correction run together: the
         # generator matched the row on the printed words (`_printed`).
         text = " ".join(unicodedata.normalize("NFD", _printed(el)).split())
@@ -2383,7 +2384,7 @@ def validate(tei_path: Path, ctx: dict | None = None,
 
     `schema` adds the **conformance** check — is this actually TEI — against the
     committed `data/tei_all.rng`. It is off here and on at the CLI, because
-    compiling `tei_all` costs ~17 s once per process and the test suite calls
+    a page that fails it costs ~12 s once per process and the test suite calls
     this function hundreds of times. The two checks are complementary and
     neither subsumes the other: every rule below is expressible in conformant
     TEI, so the schema is silent on all of them, and a file can satisfy all of

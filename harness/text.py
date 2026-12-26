@@ -27,7 +27,8 @@ import os
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from functools import cached_property, lru_cache
 from pathlib import Path
 
@@ -52,6 +53,7 @@ from .generate import (
     _assign,
     _bands,
     _split_notes,
+    flow_starts,
     margin_numbers,
     seam_verdict,
 )
@@ -83,6 +85,7 @@ class Book:
         self.seams = rulings.seams(self.root)
         self.attribution = generate_rules(self.root)["attribution"]
         self.languages = rulings.languages(self.root)
+        self.overrides = rulings.language_overrides(self.root)
         self.runovers = rulings.note_runovers(self.root)
         self.rules = keying.rules(self.root)
         self.errata: dict[str, list] = {}
@@ -94,8 +97,19 @@ class Book:
         self.lines = lru_cache(maxsize=None)(self._lines)
         self.cut = lru_cache(maxsize=None)(self._cut)
         self.turn = lru_cache(maxsize=None)(self._turn)
+        self.bands = lru_cache(maxsize=None)(lambda ref: _bands(ref, self.root))
         self.gap = lru_cache(maxsize=None)(
-            lambda ref: seam_verdict(ref, self.root, self.seams)[0])
+            lambda ref: seam_verdict(ref, self.root, self)[0])
+
+    @cached_property
+    def opens(self) -> dict[str, dict]:
+        """How each page's first line sits, as measured (`data/opens.json`)."""
+        from .zones import load_opens
+        return load_opens(self.root).get("pages", {})
+
+    @cached_property
+    def flow(self) -> frozenset[tuple[str, str]]:
+        return flow_starts(rulings.blocks(self.root), rulings.patches(self.root))
 
     @cached_property
     def refs(self) -> list[str]:
@@ -139,7 +153,7 @@ class Book:
         `cuts` are the offsets of the hyphens a line end put in it."""
         recs = self.lines(ref)
         margins = margin_numbers(recs, self.root, ref)
-        bands = _bands(ref, self.root)
+        bands = self.bands(ref)
         blocks: list[dict] = []
         furniture: list[dict] = []
         notes: list[tuple[dict, str, int]] = []
@@ -475,7 +489,7 @@ class Book:
         **As printed**: the page sets an erratum's two readings itself. A word stands on
         the line it starts on."""
         ref = norm_ref(ref)
-        recs, bands = self.lines(ref), _bands(ref, self.root)
+        recs, bands = self.lines(ref), self.bands(ref)
         blocks, _, verdicts = self._printed(ref)
         index = {r["line_id"]: r["index"] for r in recs}
         text: dict[int, str] = {}
@@ -566,7 +580,7 @@ _BOOKS: dict[str, tuple[int, Book]] = {}
 #: What a book's text is built from, under its root and its workspace's.
 _SOURCES = ("project.json", "gt/ocr", "gt/zones", "gt/fig", "gt/lines", "llm/ocr",
             "llm/zones", "llm/fig", "rulings", "rulings/languages", "config",
-            "edition/entities", "edition/entities/*", "data")
+            "edition/entities", "edition/entities/*", "data", "tei/patches")
 
 
 def _stamp(root: Path) -> int:
@@ -582,13 +596,33 @@ def _stamp(root: Path) -> int:
     return hash(tuple(sorted(seen)))
 
 
+#: The books `held()` vouches for while it is open, else None.
+_HELD: dict[str, Book] | None = None
+
+
+@contextmanager
+def held() -> Iterator[None]:
+    """Nothing `book` reads will change until the block exits: a sweep that writes no
+    store, which then looks for a change once a book and not once a page."""
+    global _HELD
+    before, _HELD = _HELD, {} if _HELD is None else _HELD
+    try:
+        yield
+    finally:
+        _HELD = before
+
+
 def book(root: Path = Path(".")) -> Book:
     """The root's `Book`, built once and again when a file it reads has changed."""
     root = Path(root).resolve()
+    if _HELD is not None and str(root) in _HELD:
+        return _HELD[str(root)]
     now = _stamp(root)
     had = _BOOKS.get(str(root))
     if had is None or had[0] != now:
         had = _BOOKS[str(root)] = now, Book(root)
+    if _HELD is not None:
+        _HELD[str(root)] = had[1]
     return had[1]
 
 

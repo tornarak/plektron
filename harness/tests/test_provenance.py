@@ -165,9 +165,8 @@ def test_the_tei_appinfo_validates_against_the_projects_own_schema(tmp_path):
            "<sourceDesc><p>s</p></sourceDesc></fileDesc>"
            f"<encodingDesc>{info}</encodingDesc></teiHeader>"
            "<text><body><p>x</p></body></text></TEI>")
-    from harness.schema import load
-    rng = load()  # compiled once a process, shared with every conformance test
-    assert rng.validate(etree.fromstring(doc.encode())), rng.error_log
+    from harness.schema import check
+    assert check(etree.ElementTree(etree.fromstring(doc.encode()))) == []
 
 
 def test_kraken_version_is_read_not_written_down():

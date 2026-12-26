@@ -1771,7 +1771,9 @@ def seam_edges(root: Path, refs: list[str], tick=None) -> list[dict]:
     label then being a band further down. The generator's own record
     (`Consulted.edges`, `Consulted.gaps`)."""
     from .generate import text_neighbour
-    prevs = {ref: text_neighbour(ref, root, -1) for ref in refs}
+    from .zones import load_splits
+    splits = load_splits(root)
+    prevs = {ref: text_neighbour(ref, root, -1, splits) for ref in refs}
     # A named page's predecessor is built too: its last band is half the gap.
     used, _ = _consult(root, sorted(set(refs) | {p for p in prevs.values() if p}),
                        tick)
@@ -1799,10 +1801,14 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     out reads as dead. Writes nothing.
     """
     used, unbuilt = _consult(root, refs, tick)
+    from .entities import load
     from .generate import captions_marked
     from .paths import all_refs
-    for ref in set(all_refs(root, "gt/fig")) - set(refs):
-        captions_marked(ref, root, used)      # a plate: captions and no page
+    from .text import held
+    store = load(root)
+    with held():
+        for ref in set(all_refs(root, "gt/fig")) - set(refs):
+            captions_marked(ref, root, used, store)    # a plate: captions and no page
     rows = []
     for tok in hyphens(root):
         if tok not in used.hyphens:

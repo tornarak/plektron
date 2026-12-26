@@ -53,7 +53,7 @@ def test_two_witnesses_that_agree_settle_it(tmp_path, monkeypatch):
     _two(tmp_path)
     digest = __import__("harness.zones", fromlist=["zones_digest"]).zones_digest(
         "1-022", tmp_path)
-    monkeypatch.setattr(gen, "load_opens", lambda root: {"pages": {
+    monkeypatch.setattr("harness.zones.load_opens", lambda root: {"pages": {
         "1-022": {"opens": "flush to the measure", "zones": digest}}})
     assert gen.seam_verdict("1-022", tmp_path) == ("continued", "witnesses")
 

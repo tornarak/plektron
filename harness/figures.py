@@ -2575,9 +2575,12 @@ def by_plate(plates: list[dict], root: Path = Path(".")) -> dict[str, dict]:
     in parts 2 and 3, whose facing folio no page has yet witnessed; a caption
     needs no folio index and reaches them all.
     """
-    pages = {ref: [_match_key(f["caption"]) for f in figure_boxes(ref, root)
-                   if f["caption"]]
-             for ref in page_refs(root)}
+    from .text import held
+    captions = readings(root)
+    with held():
+        pages = {ref: [_match_key(f["caption"])
+                       for f in figure_boxes(ref, root, captions) if f["caption"]]
+                 for ref in page_refs(root)}
     out: dict[str, dict] = {}
     for p in plates:
         segs = [_match_key(s) for s in (p.get("segments") or [p.get("caption", "")])]

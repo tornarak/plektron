@@ -121,15 +121,17 @@ class Stores:
     **The loop's invariants, hoisted — not a cache.** `tei validate` states the
     distinction in full and this is the same act: a cache is a property of a
     server, and these processes read the stores once and exit. What makes it
-    worth a type rather than five keyword arguments is that they are seven things
+    worth a type rather than keyword arguments is that they are many things
     with one lifetime, and a caller that hoisted four of them and forgot the
-    fifth would get a correct answer at a cost it thought it had paid.
+    fifth would get a correct answer at a cost it thought it had paid. The ruling
+    tables and the splits were forgotten so, and were 40% of a sweep;
+    `test_sweep_reads_once.py` counts the reads.
 
     Measured before it was written, because "obviously the loop reloads too
     much" is exactly the reasoning that produces a wrong optimisation: over 40
     pages of a full `tei generate`, `entities.load` was **68% of the run** — 30
     ms and 482 files, once per page, 19,280 `parse` calls in all — with
-    `figures.readings` re-reading the caption store beside it. None of the seven
+    `figures.readings` re-reading the caption store beside it. None of them
     can change during a sweep: `build` writes only `tei/`'s pages, which none of
     them reads.
 
@@ -150,21 +152,40 @@ class Stores:
     #: `figures.readings` — every ratified caption, keyed `<ref>|<zone-suffix>`.
     readings: dict
     #: `text.book` — the book's one text, which every page's words come from. A
-    #: corpus walk, so much the most expensive of the seven.
+    #: corpus walk, so much the most expensive of them.
     text: Book
+    #: `zones.load_splits` — which leaves are ruled out of the text.
+    splits: dict[str, str]
+    #: The language rows of several words (`rulings.phrases`), and their pattern.
+    #: The rest of that table, the seams and the run-overs are `text`'s.
+    phrases: dict[str, tuple[str, str]]
+    phrases_at: re.Pattern | None
+    blocks: dict[tuple[str, str, str], rulings.BlockRuling]
+    patches: dict[tuple[str, str, str], rulings.Patch]
+    errata: dict[tuple[str, str, str], rulings.Erratum]
+    transpositions: dict[tuple[str, str, str], rulings.Transposition]
+    occurrences: dict[tuple[str, str, str], rulings.Occurrence]
 
 
 def stores(root: Path = Path(".")) -> Stores:
-    """Read the seven page-invariant stores once, for a caller sweeping pages."""
+    """Read the page-invariant stores once, for a caller sweeping pages."""
     from .figures import readings
     from .text import book
+    from .zones import load_splits
 
     store = load(root)
     ents = alias_index(store)
+    text = book(root)
+    phrases = {f: v for f, v in text.languages.items() if rulings.is_phrase(f)}
     return Stores(store=store, ents=ents, autos=auto_forms(ents),
                   cited=apparatus.authority_names(root),
                   sigla=apparatus.sigla(root), readings=readings(root),
-                  text=book(root))
+                  text=text, splits=load_splits(root),
+                  phrases=phrases, phrases_at=phrase_matcher(phrases),
+                  blocks=rulings.blocks(root), patches=rulings.patches(root),
+                  errata=rulings.errata(root),
+                  transpositions=rulings.transpositions(root),
+                  occurrences=rulings.occurrences(root))
 
 #: Zone labels that become body prose, and what each becomes. A label absent from
 #: here is not prose and is handled by name below; a label absent from *both* is a
@@ -320,14 +341,16 @@ def _caption(f: dict, by_line: dict, lang_of) -> str:
 
 
 def captions_marked(ref: str, root: Path = Path("."),
-                    consulted: rulings.Consulted | None = None) -> dict[str, str]:
-    """`{zone suffix: its caption as TEI}` for a leaf with no page of its own, a plate."""
-    from .entities import alias_index, load
+                    consulted: rulings.Consulted | None = None,
+                    store: dict | None = None) -> dict[str, str]:
+    """`{zone suffix: its caption as TEI}` for a leaf with no page of its own, a plate.
+    `store` is an `entities.load` the caller already holds."""
     from .text import book
     by_line: dict = {}
     for t in tier1_terms(ref, root, keys=False):
         by_line.setdefault(t["line"], []).append(t)
-    lang_of = _lang_resolver(ref, root, [], alias_index(load(root)), consulted)
+    lang_of = _lang_resolver(
+        ref, root, [], alias_index(load(root) if store is None else store), consulted)
     return {z: _caption({"zone": f"fig:{z}", "caption": c["text"], "resp": c["rank"]},
                         by_line, lang_of)
             for z, c in book(root).captions(ref).items()}
@@ -523,7 +546,14 @@ def _opens_comment(ref: str, root: Path) -> str:
 _OPENING_KINDS = frozenset({"heading", "title"})
 
 
-def _zone_opens(ref: str, root: Path) -> str:
+def flow_starts(blocks: dict, patches: dict) -> frozenset[tuple[str, str]]:
+    """`(ref, first line)` of every Other band ruled as flow (`_zone_opens`)."""
+    return frozenset({(r, f) for (r, f, _), v in blocks.items()
+                      if v.kind not in _OPENING_KINDS}
+                     | {(r, f) for (r, f, _) in patches})
+
+
+def _zone_opens(ref: str, root: Path, text: Book | None = None) -> str:
     """`continued` or `fresh` off the keyed label of the page's first prose band
     that sets a line, or `""` where it has none. The `zone-opens:` witness, for a
     page other than the one being built.
@@ -537,10 +567,10 @@ def _zone_opens(ref: str, root: Path) -> str:
     called 3-055's quotation `fresh` and nothing asked. The band is ruled when a
     `rulings/blocks.md` row or a patch starts on its first line; a heading or a
     title, or an Other band nothing rules yet, is passed over as before."""
-    ocr, _ = _inputs(ref, root)
-    recs = page_lines(ocr, root, ref=ref)
-    bands = _bands(ref, root)
-    buckets = _assign(recs, bands)
+    from .text import book
+    text = text or book(root)
+    bands = text.bands(ref)
+    buckets = _assign(text.lines(ref), bands)
     head = True
     for b, k in zip(bands, buckets[:-1], strict=True):
         set_lines = [r for r in k if (r.get("text") or "").strip()
@@ -552,24 +582,22 @@ def _zone_opens(ref: str, root: Path) -> str:
         if head and b["label"] == OTHER_ZONE:
             # Only the band the page opens on: a quotation below a heading is
             # opened by the heading, and the label below answers as before.
-            flow_starts = (
-                {f for (r, f, _), v in rulings.blocks(root).items()
-                 if r == ref and v.kind not in _OPENING_KINDS}
-                | {f for (r, f, _) in rulings.patches(root) if r == ref})
             first = set_lines[0].get("line_id") or f"#{set_lines[0]['index']}"
-            if first in flow_starts:
+            if (ref, first) in text.flow:
                 return ""
         head = False
     return ""
 
 
-def text_neighbour(ref: str, root: Path, step: int) -> str | None:
+def text_neighbour(ref: str, root: Path, step: int,
+                   splits: dict[str, str] | None = None) -> str | None:
     """The nearest page before (`step=-1`) or after (`step=1`) `ref` in its part
     that the generator can build, stepping over leaves ruled not a text page — a
     paragraph runs past a plate. `None` where a text page without its inputs, or
     the part's edge, comes first: nothing joins across a page nobody has read."""
     from .refs import parse_ref
-    from .zones import is_exempt
+    from .zones import is_exempt, load_splits
+    splits = load_splits(root) if splits is None else splits
     part, idx = parse_ref(ref)
     while True:
         idx += step
@@ -578,7 +606,7 @@ def text_neighbour(ref: str, root: Path, step: int) -> str | None:
         nxt = f"{part}-{idx:03d}"
         # The exemption ruling first, and never `scans/`: the rasters are derived
         # and absent from a clone, and the page must build the same without them.
-        if is_exempt(nxt, root):
+        if is_exempt(nxt, root, splits):
             continue
         ocr, zones = _inputs(nxt, root)
         return nxt if ocr.exists() and zones.exists() else None
@@ -590,8 +618,7 @@ SEAM_VERDICTS = {"continues": "continued", "resumes": "resumed", "fresh": "fresh
 RUNS_ON = ("continued", "resumed")
 
 
-def seam_verdict(ref: str, root: Path,
-                 ruled: dict | None = None) -> tuple[str, str]:
+def seam_verdict(ref: str, root: Path, text: Book | None = None) -> tuple[str, str]:
     """`(verdict, basis)` for the gap *before* `ref`: does a paragraph or quotation
     run across it? `verdict` is `continued`, `resumed`, `fresh`, or `""`
     (unsettled). `resumed` — an element runs across and its unit does not, a list
@@ -607,14 +634,15 @@ def seam_verdict(ref: str, root: Path,
     (`ruled`), and `tei gaps` lists it. `seam.OPENS_MEANS` reads the indent.
     """
     from .seam import OPENS_MEANS
+    from .text import book
     from .zones import zones_digest
-    ruled = rulings.seams(root) if ruled is None else ruled
-    if ref in ruled:
-        return SEAM_VERDICTS[ruled[ref][0]], "ruled"
-    rec = load_opens(root).get("pages", {}).get(ref)
+    text = text or book(root)
+    if ref in text.seams:
+        return SEAM_VERDICTS[text.seams[ref][0]], "ruled"
+    rec = text.opens.get(ref)
     ink = (OPENS_MEANS.get(rec["opens"])
            if rec and rec.get("zones") == zones_digest(ref, root) else None)
-    label = _zone_opens(ref, root)
+    label = _zone_opens(ref, root, text)
     if ink and ink == label:
         # A model's label was judged off the same indent, so on unreviewed zones the
         # two are one witness and the basis says so.
@@ -657,7 +685,8 @@ def _in_commentary(folio: str | None, toc: list[dict]) -> bool:
 _PLAIN_P = re.compile(r"^(\s*)<p>(.*)</p>\s*$", re.S)
 
 
-def _continued_note(ref: str, root: Path, back: int = 3) -> str | None:
+def _continued_note(ref: str, root: Path, back: int = 3,
+                    splits: dict[str, str] | None = None) -> str | None:
     """The number of the commentary note running onto `ref`: the last opener the
     pages before it print, read off their `gt/ocr/` lines in reading order. It
     looks `back` text pages at most, for a note that fills a page of its own;
@@ -667,7 +696,7 @@ def _continued_note(ref: str, root: Path, back: int = 3) -> str | None:
         return None
     at = ref
     for _ in range(back):
-        at = text_neighbour(at, root, -1)
+        at = text_neighbour(at, root, -1, splits)
         if at is None:
             return None
         recs = page_lines(_inputs(at, root)[0], root, ref=at)
@@ -1059,7 +1088,8 @@ def _ruled_block(ruled: rulings.BlockRuling, inner: str) -> str:
 
 
 def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
-                   consulted: rulings.Consulted | None = None):
+                   consulted: rulings.Consulted | None = None,
+                   text: Book | None = None):
     """`(form, line index) → (lang, rank) | None`: override, then the language
     table, then an entity alias's language (`#mz`), else unjudged.
 
@@ -1069,8 +1099,9 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
     from .entities import alias_langs
     page = stem_for(ref, root)
     line_id = {r["index"]: r.get("line_id") for r in recs}
-    over = rulings.language_overrides(root)
-    forms = rulings.languages(root)
+    from .text import book
+    text = text or book(root)
+    over, forms = text.overrides, text.languages
     aliases = alias_langs(ents)
 
     def lang_of(form: str, index: int) -> tuple[str, str] | None:
@@ -1599,7 +1630,7 @@ def build(ref: str, root: Path = Path("."),
     """The page's generated TEI, and a report of what the rules could and could not do.
 
     `shared` is a `Stores` a caller sweeping pages built once; without one this
-    reads all seven itself, so a single-page call is exactly what it was.
+    reads them itself, so a single-page call is exactly what it was.
     `consulted`, where given, collects every ruling key the rules reached —
     `rulings.dead`'s witness of which rulings still apply.
     """
@@ -1627,21 +1658,16 @@ def build(ref: str, root: Path = Path("."),
 
     # The printed resolution table among them: `(name, volume, short title)` →
     # work, which is what the List of Authorities Quoted *is*, beside the names
-    # the figure guard reads out of the same store. All seven were loaded here per
-    # page until a sweep's profile put `entities.load` alone at 68% of the run.
+    # the figure guard reads out of the same store.
     store, ents, autos = sh.store, sh.ents, sh.autos
     cited, sigla = sh.cited, sh.sigla
-    lang_of = _lang_resolver(ref, root, recs, ents, consulted)
-    phrase_rows = rulings.phrases(root)
-    phrases_at = phrase_matcher(phrase_rows)
+    lang_of = _lang_resolver(ref, root, recs, ents, consulted, sh.text)
+    phrase_rows, phrases_at = sh.phrases, sh.phrases_at
     by_index = {r["index"]: r for r in recs}
-    block_rulings = rulings.blocks(root)
-    patch_rulings = rulings.patches(root)
-    page_errata = {k: v for k, v in rulings.errata(root).items() if k[0] == ref}
-    page_transpositions = {k: v for k, v in rulings.transpositions(root).items()
-                           if k[0] == ref}
-    page_occurrences = {k: v for k, v in rulings.occurrences(root).items()
-                        if k[0] == ref}
+    block_rulings, patch_rulings = sh.blocks, sh.patches
+    page_errata = {k: v for k, v in sh.errata.items() if k[0] == ref}
+    page_transpositions = {k: v for k, v in sh.transpositions.items() if k[0] == ref}
+    page_occurrences = {k: v for k, v in sh.occurrences.items() if k[0] == ref}
     pending: list[dict] = []          # candidates, to be commented after the block
     # **The hyphens the corpus could not account for, and the lines already set.**
     # A verdict is commented after the block its line sits in, which is where a
@@ -2512,7 +2538,7 @@ def build(ref: str, root: Path = Path("."),
         rep["notes_anchored"] = marked
         rep["noterefs"] = refs
         line_ids = {r["index"]: r.get("line_id") for r in recs}
-        runovers = rulings.note_runovers(root)
+        runovers = sh.text.runovers
         for n, text, head in made:
             if not n and (ref, line_ids.get(head)) in runovers:
                 # Ruled foot-text running over from the previous page
@@ -2553,18 +2579,17 @@ def build(ref: str, root: Path = Path("."),
     # agree, a ruling where they do not (`seam_verdict`), and it lands on both
     # sides of the gap: this page's first flow element if a paragraph runs in,
     # its last if one runs out to the next text page.
-    seam_rulings = rulings.seams(root)
     before = after = ""
-    if text_neighbour(ref, root, -1) is not None:
-        before, basis = seam_verdict(ref, root, seam_rulings)
+    if text_neighbour(ref, root, -1, sh.splits) is not None:
+        before, basis = seam_verdict(ref, root, sh.text)
         if consulted is not None:
             consulted.gaps[ref] = (before, basis)
     if consulted is not None:
         consulted.edges[ref] = (flow[0], flow[-1]) if flow else ("", "")
-    if (nxt := text_neighbour(ref, root, 1)) is not None:
-        after, _ = seam_verdict(nxt, root, seam_rulings)
+    if (nxt := text_neighbour(ref, root, 1, sh.splits)) is not None:
+        after, _ = seam_verdict(nxt, root, sh.text)
     body = _commentary_tail(body, before, folio, load_toc(root),
-                            lambda: _continued_note(ref, root))
+                            lambda: _continued_note(ref, root, splits=sh.splits))
     body = _mark_seams(body, before, after, ref, nxt or "")
     rep["seam_before"], rep["seam_after"] = before, after
     # Counted off the emitted markup rather than tallied as it is built: what the

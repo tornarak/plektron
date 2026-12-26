@@ -30,6 +30,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Callable
+from functools import cache
 from pathlib import Path
 
 from lxml import etree
@@ -1912,6 +1913,15 @@ def native_corpus_context(root: Path = Path("."),
     cut = stemmer(root)
     listed = native_listed(root, cut)
     text = book(root)
+
+    @cache
+    def judged(word: str) -> tuple[str, bool, bool]:
+        """`(stem, could it be native, does it say so)`: facts about the spelling, and
+        a book is a few thousand spellings repeated some hundred times."""
+        tok = cut(word)
+        may = bool(tok) and not tier2(tok, rules)
+        return tok, may, may and bears_inventory(tok, rules)
+
     # **The one walk of the text the whole native-corpus family shares**, so the
     # bar goes here and every arm above it — `native_corpus`, its `_lines` form,
     # `suggest_native_forms`, `mark_base_frequency`, `lookup.index` — reports by
@@ -1924,8 +1934,8 @@ def native_corpus_context(root: Path = Path("."),
             if cap["rank"] != "#gt":
                 continue
             for w in cap["words"]:
-                tok = cut(w["text"].strip(EDGE_PUNCT))
-                if tok and not tier2(tok, rules) and bears_inventory(tok, rules):
+                tok, _, marked = judged(w["text"].strip(EDGE_PUNCT))
+                if marked:
                     out.append({"ref": ref, "line": f"fig:{zone}",
                                 "token": tok, "text": cap["text"]})
         if ref not in restored:
@@ -1937,9 +1947,9 @@ def native_corpus_context(root: Path = Path("."),
         for index, words in text.by_line(ref):
             line = " ".join(w["text"] for w in words)
             for w in words:
-                tok = cut(w["text"].strip(EDGE_PUNCT))
-                if tok and not tier2(tok, rules) and (
-                        bears_inventory(tok, rules) or _is_listed(tok, w, lists, cut)):
+                tok, may, marked = judged(w["text"].strip(EDGE_PUNCT))
+                if marked or (may and any(lists.values())
+                              and _is_listed(tok, w, lists, cut)):
                     out.append({"ref": ref, "line": str(index),
                                 "token": tok, "text": line})
     return out

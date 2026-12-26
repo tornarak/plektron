@@ -6,7 +6,7 @@ an attribute TEI has never defined, and nothing would say so. docs/open-question
 nine attribute usages nobody checked; the whole surface was held in place by a
 skill's prose.
 
-**One test here pays libxml2's ~17 s `tei_all` compile, deliberately.** The
+**The refusals here pay libxml2's ~12 s `tei_all` compile, deliberately.** The
 plumbing below (caching, the header wrapper, the missing-schema refusal) is
 tested against a two-line stand-in grammar, because none of it is about TEI. But
 `test_the_constructs_this_project_writes_are_conformant` uses the real schema and
@@ -130,6 +130,34 @@ def test_the_corpus_header_is_checked_through_a_wrapper_that_does_not_mutate_it(
     assert tree.getroot() is header
 
 
+# --- the grammar cut to what a document uses --------------------------------
+
+#: One of each way to be wrong: an attribute, a datatype, an element TEI has never
+#: had, a real one in the wrong place, and one missing.
+WRONG = ['<p nonsense="1">x</p>', '<p part="Q">x</p>', "<p><sentence>x</sentence></p>",
+         "<p><body><p>x</p></body></p>", "<list/><table/>", "loose text"]
+
+
+def test_a_conformant_page_never_costs_the_whole_grammar(real_root, monkeypatch):
+    """The whole of `tei_all` is 12 s to compile, paid by every `tei validate` of one
+    page. A document cannot use an element it does not hold, so the grammar without
+    the others answers for it."""
+    from harness import schema
+    monkeypatch.setattr(schema, "load", lambda root: pytest.fail("compiled the whole"))
+    for _, body in CONSTRUCTS:
+        doc = etree.ElementTree(etree.fromstring((PAGE % body).encode()))
+        assert schema.check(doc, real_root) == []
+
+
+def test_what_the_cut_grammar_refuses_is_the_whole_grammars_to_say(real_root):
+    from harness import schema
+    for body in WRONG:
+        doc = etree.ElementTree(etree.fromstring((PAGE % body).encode()))
+        assert not schema.cut(doc, real_root).validate(doc), body
+        assert schema.check(doc, real_root) == \
+            schema._messages(schema.load(real_root), doc) != [], body
+
+
 # --- plumbing, against a stand-in grammar -----------------------------------
 
 TINY = """<grammar xmlns="http://relaxng.org/ns/structure/1.0"
@@ -162,7 +190,7 @@ def test_a_missing_schema_refuses_rather_than_passing(tmp_path, schema_at_tmp):
 
 
 def test_the_compiled_schema_is_cached_per_root(tmp_path, schema_at_tmp):
-    """The compile is ~17 s and the check is ~0.3 ms, so a corpus sweep must pay
+    """The compile is ~12 s and the check is ~0.3 ms, so a corpus sweep must pay
     it once. Asserted by identity rather than by timing."""
     from harness import schema
     root = _tiny_root(tmp_path)

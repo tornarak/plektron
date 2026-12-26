@@ -105,8 +105,11 @@ dev = [
 # stopped hitting once cost two minutes a run with nothing failing; the ten
 # slowest tests printed under every run are how the next one gets seen.
 # `-n` is deliberately absent: a single-file run should not start a worker per core.
+#
+# `--no-loadscope-reorder`: xdist hands out the files with the most tests first, so
+# the slow corpus walks, a few tests each, started last and the run waited on them.
 [tool.pytest.ini_options]
-addopts = "--durations=10"
+addopts = "--durations=10 --no-loadscope-reorder"
 
 # ---------------------------------------------------------------------- ruff
 #

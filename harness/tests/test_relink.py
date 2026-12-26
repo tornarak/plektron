@@ -238,7 +238,7 @@ def test_both_ways_of_ratifying_regenerate_the_same_pages(tmp_path, monkeypatch)
 
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None: called.append((root.name, ref)))
+                        lambda ref, root=None, shared=None: called.append((root.name, ref)))
 
     def fresh(root):
         entry(root, "place:markovo", status="proposed", canonical="Markovo",
@@ -316,7 +316,7 @@ def test_a_page_is_regenerated_and_not_relinked(tmp_path, monkeypatch):
 
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None: called.append(ref))
+                        lambda ref, root=None, shared=None: called.append(ref))
     assert R.refresh_pages(tmp_path, entities.load(tmp_path),
                            ["place:markovo"]) == ["1-035"]
     assert called == ["1-035"]
@@ -336,7 +336,7 @@ def test_refresh_pages_writes_nothing_when_asked_not_to(tmp_path, monkeypatch):
         "<p>Markova</p></body></text></TEI>", encoding="utf-8")
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None: called.append(ref))
+                        lambda ref, root=None, shared=None: called.append(ref))
     assert R.refresh_pages(tmp_path, entities.load(tmp_path),
                            ["place:markovo"], write=False) == ["1-035"]
     assert called == []
@@ -377,7 +377,7 @@ def test_an_auto_alias_on_a_ratified_entry_regenerates_the_pages_it_licenses(
     _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None: called.append(ref))
+                        lambda ref, root=None, shared=None: called.append(ref))
     _alias(tmp_path, "place:markovo", "Markovo", commit=True)
     assert called == ["1-021"]
 
@@ -415,7 +415,7 @@ def test_an_auto_alias_regenerates_the_drafts_that_print_it(tmp_path,
     _draft(tmp_path, "1-035", "<p>He left Markovo in June.</p>")
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None: called.append(ref))
+                        lambda ref, root=None, shared=None: called.append(ref))
     _alias(tmp_path, "place:markovo", "Markovo", commit=True)
     assert called == ["1-035"]
 
@@ -432,7 +432,7 @@ def test_a_rename_rebuilds_the_drafts_holding_the_old_ref(tmp_path,
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
     called = []
 
-    def built(ref, root=None):
+    def built(ref, root=None, shared=None):
         called.append(ref)
         return {"written": True, "why": ""}
     monkeypatch.setattr("harness.generate.generate", built)
@@ -449,7 +449,7 @@ def test_a_report_only_rename_rebuilds_nothing(tmp_path, monkeypatch):
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None: called.append(ref))
+                        lambda ref, root=None, shared=None: called.append(ref))
     _entity.run_rename(_args(tmp_path, old="place:markovo",
                              new="place:markovo-1", canonical=""))
     assert called == []
@@ -467,7 +467,7 @@ def test_a_draft_the_generator_will_not_build_does_not_fail_the_rename(
     _draft(tmp_path, "1-035",
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
 
-    def unready(ref, root=None):
+    def unready(ref, root=None, shared=None):
         raise Unready(f"{ref}: no gt/ocr/")
 
     monkeypatch.setattr("harness.generate.generate", unready)

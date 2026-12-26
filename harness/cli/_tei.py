@@ -23,6 +23,7 @@ from ..layout import stem_for
 from ..parallel import ptrack
 from ..render import mode, progress, report, rule
 from ..state import build_ledger, entry_state, ledger_rows
+from ..text import held
 from ..validate import check_corpus_header, validate
 from ._common import (
     REF_HELP,
@@ -245,12 +246,9 @@ def _schema_opt(p) -> None:
     **On by default**, because the point of a conformance check is that it is not
     the thing anyone remembers to run — an invented attribute that reaches a
     hundred pages before a sweep finds it is the cost this exists to avoid. The
-    library functions default it *off* instead, so the test suite does not pay
-    libxml2's ~17 s `tei_all` compile on every call.
-
-    `--no-schema` is the escape for a tight loop, and it is a real one: the
-    compile dominates, where validating a page afterwards is ~0.3 ms. So a corpus
-    sweep pays it once and a single page pays it whole.
+    library functions default it *off* instead, for the test suite's hundreds of
+    calls. It costs milliseconds, but for a run holding a page that fails, which
+    compiles the whole grammar once (`schema.check`).
     """
     opt(p, "--schema/--no-schema", "schema", default=True,
         help="also check the file is conformant TEI, against the "
@@ -514,7 +512,7 @@ def run_validate(a) -> int:
     # long run and the reason the bar has to earn it: it says which page is
     # under the schema right now, which the streamed reports did not.
     reps = []
-    with progress("validating") as tick:
+    with progress("validating") as tick, held():
         for r in ptrack(refs, tick):
             ctx = build_context(r, a.root, idx=idx, store=store)
             # The page's own path, built here rather than read out of `ctx`: the
@@ -566,9 +564,9 @@ def run_seam(a) -> int:
 def run_gaps(a) -> int:
     """Measurement: always exit 0. One rule with the generator: `seam_verdict`."""
     from ..generate import _zone_opens, seam_verdict, text_neighbour
-    from ..rulings import seams
     from ..seam import OPENS_MEANS
-    from ..zones import load_opens
+    from ..text import book
+    from ..zones import load_splits
 
     refs = page_refs(a) or _generatable(a.root)
     if a.edges:
@@ -576,20 +574,20 @@ def run_gaps(a) -> int:
         with progress("reading page edges") as tick:
             out(a, seam_edges(a.root, refs, tick))
         return 0
-    ruled, opens = seams(a.root), load_opens(a.root).get("pages", {})
+    text, splits = book(a.root), load_splits(a.root)
     rows = []
     with progress("judging gaps") as tick:
         for ref in ptrack(refs, tick):
-            prev = text_neighbour(ref, a.root, -1)
+            prev = text_neighbour(ref, a.root, -1, splits)
             if prev is None:
                 continue
-            verdict, basis = seam_verdict(ref, a.root, ruled)
+            verdict, basis = seam_verdict(ref, a.root, text)
             if verdict:
                 continue
-            ink = (opens.get(ref) or {}).get("opens", "")
+            ink = (text.opens.get(ref) or {}).get("opens", "")
             rows.append({"ref": ref, "prev": prev, "opens": ink or "unmeasured",
                          "means": OPENS_MEANS.get(ink, "—"),
-                         "label": _zone_opens(ref, a.root) or "none"})
+                         "label": _zone_opens(ref, a.root, text) or "none"})
     out(a, rows)
     return 0
 
