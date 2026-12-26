@@ -1,9 +1,4 @@
-{# The one page skeleton. There were six, in five files, drifting.
-
-   Blocks rather than a single `content`: an editor needs to put its stylesheet
-   links in the head and its state blob after the body, and a template that can
-   only fill a middle forces every page back to string concatenation for the
-   two ends. #}<!doctype html>
+{# The one page skeleton, for the edition and the editors. #}<!doctype html>
 <html lang="{{ lang | default('en') }}"{% block html_attrs %}{% endblock %}>
 <head>
 <meta charset="utf-8">

@@ -1,12 +1,9 @@
 """`harness annotation` — the editor's notices and supplements over the book.
 
-The store is `new` / `attach` / `check` / `list` / `show` / `ratify`, over
-`edition/annotations/`, taking the `--commit` discipline every authored store
-takes. `coverage` is the one report, and it exists because the store's hardest
-question is not whether a file parses but **which leaves an attachment actually
-reaches** — a `page:` target reaches its leaf always, a `toc:` target reaches
-only the leaves something places in that section, and the difference is
-invisible from the file. See `harness/annotations.py`.
+The store verbs work over `edition/annotations/`. `coverage` is the one report: which
+leaves an attachment actually reaches. A `page:` target always reaches its leaf, a
+`toc:` target only the leaves something places in that section, and the file does not
+show the difference. See `harness/annotations.py`.
 """
 from __future__ import annotations
 
@@ -80,12 +77,9 @@ def register(cli):
 
     p = action(g, "list", run_list, help="every annotation, with its class, "
                "status and how many things it attaches to")
-    # The param keeps click's derived name, `class`, rather than a Python-safe
-    # alias: `test_every_closed_set_matches_its_fence` keys a fence's choices off
-    # the flag's own spelling, so a param renamed to `cls` would document a set
-    # under a name the parser does not have. `a` is a `SimpleNamespace`, which
-    # holds a keyword-named attribute perfectly well — it is only the dotted
-    # *literal* that Python refuses, and `getattr` is the read.
+    # The param keeps click's derived name, `class`, not a Python-safe alias:
+    # `test_every_closed_set_matches_its_fence` keys a fence's choices off the flag's
+    # own spelling. It is read with `getattr`.
     opt(p, "--class", type=click.Choice(sorted(ann.ANNOTATION_CLASSES)),
         default=None, help="one class only")
 
@@ -123,11 +117,9 @@ def register(cli):
 def _set_attaches(text: str, values) -> str:
     """The whole run of `- attaches:` lines replaced by one line per value.
 
-    A sibling of `cli/_entity._set_lines` and not a loop over a one-line writer,
-    for that function's reason: replacing a single line would overwrite the
-    first member and leave the rest, which is a silent half-write. Scoped to the
-    text above the first `##`, so an `- attaches:` written inside the prose is
-    prose.
+    Not a loop over a one-line writer, which would overwrite the first member and
+    leave the rest (as `cli/_entity._set_lines`). Scoped to the text above the first
+    `##`, so an `- attaches:` written inside the prose is prose.
     """
     values = list(values)
     sect = _SECTION.search(text)
@@ -171,11 +163,9 @@ def run_new(a) -> int:
     attaches = "".join(f"- attaches: {t}\n" for t in targets)
     text = TEMPLATE.format(ident=ident, title=a.title, attaches=attaches)
     if targets:
-        # Parsed before it is written, as `entity new` and `lexicon new` do: a
-        # bad `--attach` fails as a message, not as a file the next `check` has
-        # to explain. Skipped where there are no targets, since the scaffold
-        # legitimately attaches to nothing until one is added and `parse`
-        # refuses that state only at `check` time.
+        # Parsed before it is written, so a bad `--attach` fails as a message. Skipped
+        # where there are no targets: a scaffold may attach to nothing until one is
+        # added, and `check` is where that is refused.
         ann.parse(text, where=str(p))
     if a.commit:
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -281,10 +271,9 @@ def run_ratify(a) -> int:
             continue
         path = rec["path"]
         text = path.read_text(encoding="utf-8")
-        # Through the store's own field writer, never a substring replace: the
-        # parser accepts `- status:proposed` with no space and reads fields only
-        # above the first `##`, so a literal search could land in the long text
-        # and report a ratification that never happened.
+        # The store's own field writer, never a substring replace: the parser accepts
+        # `- status:proposed` with no space and reads fields only above the first
+        # `##`, so a literal search could land in the long text and ratify nothing.
         new = ann.set_status(text, "ratified", where=str(path))
         if a.commit:
             path.write_text(new, encoding="utf-8")

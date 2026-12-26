@@ -1,21 +1,16 @@
 """The glyph key: the face's confusable letters, cut from ratified lines.
 
-**Why a picture and not a rule.** A reader telling `ӄ` from `ђ` from `к`, or `ł`
-from `т`, had only prose for the face — "a ҕ-like shape", "a stroke that runs
-into the hook" — and prose is matched against ink by imagination. Counted over
-the 258 restored pages of the 1900 *Materials* (2026-11-24), 97% of native forms
-carry a letter of a confusable set, and about half the editor's corrections of
-one day's batch were intact ink misread against a description. The key puts the
-face's own print of each such letter under every zoom sheet, so the question
-"which of these is it" is asked with the answers in view.
+A reader telling `ӄ` from `ђ` from `к`, or `ł` from `т`, misreads intact ink against a
+description in prose, so the key puts the face's own print of each such letter under
+every zoom sheet. In the 1900 *Materials* 97% of native forms carry a letter of a
+confusable set.
 
-**Book-internal evidence, not a corpus pattern.** Every cell is cut from a line
-of `gt/ocr/`, which a human ratified against the scan, and every cell carries
-`ruled`, the editor's approval of that crop as an example of that letter. A cell
-without `ruled` is a draft: `ocr key` shows it, marked, for the editor to judge,
-and `ocr zoom` never attaches it. The loader checks that the letter is on the
-ratified line; it cannot check that the crop holds *that* occurrence of it, and
-only the editor's look at the rendered key does.
+**Book-internal evidence, not a corpus pattern.** Every cell is cut from a line of
+`gt/ocr/`, which a human ratified against the scan, and is used only with `ruled`, the
+editor's approval of that crop as an example of that letter. A cell without `ruled` is a
+draft: `ocr key` shows it, marked, for the editor to judge, and `ocr zoom` never attaches
+it. `cell_image` checks that the letter is on the ratified line; that the crop holds
+*that* occurrence of it, only the editor's look at the rendered key can say.
 
 The file is a text's (`config/glyph_key.json`), composed whole through
 `layout.shared`, and a text without one gets no key.
@@ -64,10 +59,8 @@ def load(root: Path) -> dict | None:
     None when the text has no key. Structure only: the geometry is checked where
     it is resolved, in `cell_image`, since that needs the page.
 
-    **`default` is the sets a 2x sheet carries unasked**, and it is the editor's
-    list rather than "every set" because a whole key does not fit under a sheet:
-    each cell is a line's height at the sheet's scale, so thirty of them are three
-    rows and half the sheet. One row is the budget; the rest are a `--key` away.
+    **`default` is the sets a 2x sheet carries unasked**, the editor's list, since a whole
+    key would take half the sheet. One row is the budget; the rest are a `--key` away.
     """
     p = path(root)
     if not p.exists():
@@ -150,9 +143,8 @@ def _page(ref: str, root: Path, cache: dict):
 def cell_image(c: dict, root: Path, cache: dict | None = None):
     """One cell at 1x: `(crop, foot)`, the line's padded height `x` wide.
 
-    `foot` is the line's baseline inside the crop (`_baseline`), which is
-    what cells from different lines are aligned on, so an x-height letter sits
-    where a tall one's foot does.
+    `foot` is the line's baseline inside the crop (`_baseline`), which cells from
+    different lines are aligned on.
     """
     from .lines import line_box
     cache = {} if cache is None else cache
@@ -176,13 +168,9 @@ def cell_image(c: dict, root: Path, cache: dict | None = None):
 def _baseline(line) -> int:
     """The row under a line's x-height, measured off the whole line's ink.
 
-    The last row whose ink is at least `BASELINE_SHARE` of the densest row's:
-    the foot serifs of a line of type are the densest band there is, and the
-    hooks and descenders under them are sparse, so the drop is sharp. Measured
-    on the whole line rather than the cell, since one glyph's profile is that
-    glyph's. The ALTO cannot answer this: a text-layer box's bottom is the
-    font's, not the print's, and on two lines of one page it lands 15 px apart
-    against the same type.
+    The last row whose ink is at least `BASELINE_SHARE` of the densest row's: foot serifs
+    are the densest band of a line, and the hooks and descenders under them are sparse.
+    Never taken off the ALTO: a text-layer box's bottom is the font's, not the print's.
     """
     import numpy as np
     ink = (np.asarray(line.convert("L")) < 128).sum(axis=1)
@@ -202,13 +190,12 @@ def strip(root: Path, zoom: int, width: int, sets: list[dict], *,
           drafts: bool = False, note: str | None = None):
     """The key as one image `width` wide, cells flowing across sets in rows.
 
-    Each row is cut to the ink its cells hold, measured from the line-box foot
-    they are aligned on, so the white a line box carries above its accents and
-    below its hooks costs nothing. The first cell of a set carries its id.
+    Each row is cut to the ink its cells hold, measured from the baseline they are aligned
+    on. The first cell of a set carries its id.
 
-    `drafts` is `ocr key`'s: cells without `ruled` shown and marked. A sheet's
-    footer never carries one, which is the firewall: with `drafts` off an
-    unruled cell is dropped. None when nothing is left to draw.
+    `drafts` is `ocr key`'s: cells without `ruled` shown and marked. A sheet's footer
+    must never carry one (the firewall): with `drafts` off an unruled cell is dropped.
+    None when nothing is left to draw.
     """
     from PIL import Image, ImageDraw, ImageFont
 
@@ -228,8 +215,8 @@ def strip(root: Path, zoom: int, width: int, sets: list[dict], *,
                 continue
             im, foot = cell_image(c, root, cache)
             src = f"{c['ref']} l{c['line']}" + (f" · {c['note']}" if c["note"] else "")
-            # The draft mark rides on the tag line, so a draft is as wide as the
-            # ruled cell it would become and `ocr key` shows the real packing.
+            # The draft mark rides on the tag line, so `ocr key` shows the packing the
+            # ruled key will have.
             tag = " ".join(t for t in (f"set {s['id']}" if first else "",
                                        "" if c.get("ruled") else "DRAFT") if t)
             w = max(im.width * zoom, round(small.getlength(src)),

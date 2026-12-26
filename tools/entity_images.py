@@ -2,39 +2,28 @@
 """Fetch each entity's picture — which Commons file, and what the card owes it —
 into `edition/entity-images.json`.
 
-**The picture is Wikidata's P18 for the item the entry already names.** No
-search, no match: the identification is the human's `link: wikidata:Q…`, made
-and checked by `identify.py` or `gazetteer.py` and a person, and P18 follows
-from it mechanically. That makes the pick a rule's, `#mz` — nobody here has
-looked at it — and the card says "via Wikidata" so a reader can tell. An editor
-who has looked and disagrees writes `image: commons:<file>` in the entry, which
-this fetches the same way, or `image: none`, which it skips.
+**The picture is Wikidata's P18 for the item the entry already names**, never a search or
+a match: the identification is the human's `link: wikidata:Q…`. So the pick is a rule's,
+`#mz`, and the card says "via Wikidata". An editor who disagrees writes
+`image: commons:<file>` in the entry, which this fetches the same way, or `image: none`,
+which it skips.
 
-**Several P18 claims are resolved by rank and then by order, and the report
-says so.** A preferred claim beats a normal one and a deprecated one is never
-taken; among equals the first wins and the row reads `of N`. That is not a
-judgement about which picture is better, and it is not meant to look like one —
-`of N` is the row a human should open.
+**Several P18 claims are resolved by rank and then by order.** A preferred claim beats a
+normal one and a deprecated one is never taken; among equals the first wins and the row
+reads `of N`, which is no judgement and is the row a human should open.
 
-**The licence is checked before a row is written** (`pictures.LICENCE`): public
-domain, CC0, CC BY, CC BY-SA, copyrighted free use. A file outside that is reported and left off, and
-its P18 with it, so the card shows nothing rather than a picture it cannot
-attribute. The author comes out of Commons' `Artist` field, which is HTML, as
-plain text.
+**The licence is checked before a row is written** (`pictures.LICENCE`): public domain,
+CC0, CC BY, CC BY-SA, copyrighted free use. A file outside that is reported and left off,
+and its P18 with it, so the card shows nothing it cannot attribute.
 
-**A failed lookup keeps the row it had.** `gazetteer.py` learned this twice: an
-outage that reads as "no picture" deletes a true row on the strength of a
-timeout. So a failed chunk marks its rows `!` and carries the prior ledger
-through unchanged, and nothing is dropped that was not positively answered.
+**A failed lookup keeps the row it had**, marked `!`: nothing is dropped that was not
+positively answered.
 
-The bytes are never fetched — the card hotlinks the thumbnail — so what changes
-on Commons after this runs is served before this knows. Re-running reports it:
-`~` is a file, sha1 or licence that moved.
+The bytes are never fetched, as the card hotlinks the thumbnail, so a change on Commons is
+served before this knows. Re-running reports it: `~` is a file, sha1 or licence that moved.
 
-Wikidata and Commons are live, so this is a `tools/` script and not a harness
-verb, the split `gazetteer.py` and `identify.py` sit on. Run it in the project
-environment (`uv run python tools/entity_images.py`), whose `lxml` and
-`requests` it uses.
+Wikidata and Commons are live, so this is a `tools/` script and not a harness verb. Run it
+in the project environment: `uv run python tools/entity_images.py`.
 
     tools/entity_images.py               report: what would change, and why
     tools/entity_images.py --commit      write the ledger
@@ -59,9 +48,8 @@ from tools.gazetteer import _get, entities  # noqa: E402
 
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 
-#: The thumbnail width asked for. **One of Wikimedia's standard steps**, which
-#: its thumbnailer serves from cache; an arbitrary width is a fresh render per
-#: reader at best. The card caps the display width below this anyway.
+#: The thumbnail width asked for, in px. **Keep to one of Wikimedia's standard steps**,
+#: which its thumbnailer serves from cache. The card displays it smaller.
 WIDTH = 330
 
 _META = "LicenseShortName|LicenseUrl|Artist|AttributionRequired"
@@ -107,10 +95,9 @@ def row_of(ii: dict, today: str) -> dict:
 def imageinfo(keys: list[str], today: str, get=_get) -> dict[str, dict]:
     """Ledger key → `{"row": …}`, `{"missing": True}` or `{"failed": why}`.
 
-    Fifty titles a call, the API's limit. Titles go out NFC, which is what
-    MediaWiki stores; the answer is mapped back through the API's own
-    `normalized` and `redirects` lists rather than by re-spelling it here, so a
-    title the server folded differently from `file_key` still finds its row.
+    Fifty titles a call, the API's limit. Titles go out NFC, which is what MediaWiki
+    stores; the answer is mapped back through the API's own `normalized` and `redirects`
+    lists, so a title the server folded differently from `file_key` still finds its row.
     """
     out: dict[str, dict] = {}
     for i in range(0, len(keys), 50):
@@ -146,9 +133,7 @@ def imageinfo(keys: list[str], today: str, get=_get) -> dict[str, dict]:
 def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list[dict]]:
     """The new ledger, and one report row per entry it touches. No network.
 
-    `items` is `gazetteer.entities` over the QIDs; `info` is `imageinfo` over
-    the files. Split from the fetching so the whole decision — rank, licence,
-    what a failure keeps — is testable on canned answers.
+    `items` is `gazetteer.entities` over the QIDs; `info` is `imageinfo` over the files.
     """
     p18: dict[str, str] = {}
     chosen: dict[str, str] = {}      # the pick, before any refusal drops it
@@ -187,8 +172,8 @@ def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list
             refused[k] = f"licence {got['row']['licence']!r} refused"
         else:
             row, was = got["row"], prior["files"].get(k)
-            # `retrieved` moves only with the row, so a re-run over an unchanged
-            # Commons is an unchanged file.
+            # `retrieved` moves only with the row, so an unchanged Commons is an
+            # unchanged file.
             if was and {**was, "retrieved": ""} == {**row, "retrieved": ""}:
                 row = was
             files[k] = row
@@ -199,7 +184,7 @@ def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list
         if f not in info and f in prior["files"]:
             files[f] = prior["files"][f]
     # A P18 whose file was refused goes too: a QID pointing at no row is an
-    # `entity check` error, and the card would have nothing to show anyway.
+    # `entity check` error.
     p18 = {q: f for q, f in p18.items() if f in files}
     new = {"p18": p18, "files": files}
 

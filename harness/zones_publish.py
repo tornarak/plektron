@@ -7,10 +7,10 @@ builds a page reads them through `readings.zone_source`, at `#llm`. `gt/zones/` 
 written: it is the segmenter's training set, and a model's bands in it would teach the
 segmenter its own output.
 
-**A page with text outside every band is held, not published.** Whatever text is present
-reads as correct, so a line the zoning dropped is an omission nothing downstream can
-see. Over *The Chukchee*'s 138 held-out pages (2026-12-26) the segmenter left such a
-hole on 6, every one real; the editor's own zones leave a line out on none.
+**A page with text outside every band is held, not published**: a line the zoning dropped
+is an omission nothing downstream can see. Over *The Chukchee*'s 138 held-out pages
+(2026-12-26) the segmenter left such a hole on 6, every one real; the editor's own zones
+leave a line out on none.
 
 **The human's share is `triage`**: the held pages, the pages the reviewer left a note
 on, and a random sample of the rest. The published file stays when a human then keys

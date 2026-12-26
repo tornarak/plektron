@@ -15,20 +15,15 @@
 {% else %}
 <span class='pill'>{{ st.index }}/{{ st.total }}</span>
 {% endif %}
-{# **Which track the pointer is on, first and loudest.** Everything else in this
-   bar describes the page; this describes what a click will do, and without it
-   pressing the toggle read as the editor freezing — the zone preview stops
-   following the cursor, which is correct and looked broken. #}
+{# Which track the pointer is on, that is, what a click will do. Without it the toggle
+   reads as the editor freezing, since the zone preview stops following the cursor. #}
 <span class='pill' id='track'></span>
 <span><i id='swatch'></i><span id='cur'></span></span>
 <span class='pill' id='anchor'></span>
 <span class='pill' id='col'></span>
 <span class='pill' id='split'></span>
 <span class='pill' id='chain'></span>
-{# The store selector: which store is being looked at, what each holds, and which
-   one answered. Three facts rather than one, because the useful question at a
-   glance is "is there anything in the other store" — visible here instead of
-   discovered by switching. `/` cycles. #}
+{# The store selector: which store answered, and what each holds. `/` cycles. #}
 {% for s in stores %}
 <span class="pill store{{ ' on' if s.on }}" id='store-{{ s.name }}'
   data-store='{{ s.name }}' title="press / to cycle · {{ s.help }}{{ ' · pinned: it travels to the next page unless that page is keyed or has none; click again to unpin' if s.pinned }}">{{ s.name }}{{ ' (pinned)' if s.pinned }}
@@ -42,9 +37,8 @@ agent&#39;s edits applied, not yet ruled on — correct it and save, and it beco
 ground truth'>agent proposal · {{ st.llm_edits | length }} edit(s)
 {%- if st.llm_notes %} · {{ st.llm_notes | length }} note(s){% endif %}</span>
 {% elif st.proposal %}
-{# Only ever set when the machine store is what answered. An unlabelled proposal
-   would look exactly like a page someone had already keyed, which is the one
-   confusion the two stores exist to prevent. #}
+{# Set only when the machine store is what answered. It must be labelled: a proposal looks
+   exactly like a page someone has keyed. #}
 <span class='pill on' id='proposal' title='predicted by the segmenter, not yet
 ruled on — correct it and save, and it becomes ground truth'>machine proposal
 {%- if st.proposal_short %} · {{ st.proposal_short }} sliver(s) under the minimum
@@ -56,11 +50,9 @@ dropped: {{ st.proposal_dropped | join(', ') }}{% endif %}</span>
 <span id='target'></span>
 <button id='btnsave'>save</button><button id='btndone'>Done</button>
 </div>
-{# The message bar, at the foot rather than in the bar above: `#bar` is
-   `white-space:nowrap` and this was a span with `margin-left:auto` in it, so a
-   sentence was clipped to whatever space the counts left. Written closed-up —
-   `:empty` hides it, and `:empty` does not match an element holding so much as a
-   newline. Populated only by `say()`. #}
+{# The message bar, at the foot and not in the bar above, which would clip a sentence.
+   Written closed-up: `:empty` hides it, and does not match an element holding a newline.
+   Populated only by `say()`. #}
 <div id='msg'></div>
 
 <div id='wrap'><div id='stage'>
@@ -70,9 +62,8 @@ dropped: {{ st.proposal_dropped | join(', ') }}{% endif %}</span>
 
 <div id='panel'>
 {% if st.llm_edits or st.llm_notes or st.llm_stale or st.llm_errors %}
-{# The verdict's whole content, on every store: the reasons are what a human
-   rules on, and seeing them only in the llm view would hide a stale or failing
-   verdict behind the one view that cannot show it. #}
+{# The verdict's whole content, on every store and not only the llm view, which cannot show
+   a stale or failing verdict. #}
 <h4>review agent</h4>
 {% if st.llm_stale %}<div class='key'><span>stale: the rule's file changed after
 the review, so these edits are not applied anywhere</span></div>{% endif %}

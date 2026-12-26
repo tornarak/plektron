@@ -53,8 +53,7 @@ def register(cli):
                "and what `tei validate` checks the page against. Deterministic "
                f"and precomputed"
                f"\n\nPP-NNN: {REF_HELP}.")
-    # **Singular.** The payload is one page's whole contract, and every reader
-    # of it reads one page.
+    # Singular: the payload is one page's whole contract.
     arg(p, "ref", metavar="PP-NNN")
 
     p = action(g, "generate", run_generate, section="The edition",
@@ -164,8 +163,7 @@ def register(cli):
                "open. expected_folio is null wherever the chain of transcribed "
                "pages breaks, which means read it off the image, not that anything "
                "failed")
-    # No `--all`: `tei ledger` *is* the corpus form of this, and a second
-    # spelling of one report is how two answers to one question start to drift.
+    # No `--all`: `tei ledger` *is* the corpus form of this.
     refs_arg(p)
 
     p = action(g, "ids", run_ids, section="Structure",
@@ -196,16 +194,11 @@ def register(cli):
                "in rulings/seams.md — for a gap `tei gaps` lists. The generator "
                "writes @part on a paragraph and @next on a quotation, list or table "
                "from the ruling. Preview unless --commit")
-    # No `--all`: `--continues`/`--fresh` is an assertion about *this* seam, and a
-    # corpus-wide "everything continues" is not a claim anyone could mean.
+    # No `--all`: `--continues`/`--fresh` is an assertion about *this* seam.
     refs_arg(p, extra=" — each the page AFTER its gap, e.g. 1-100 for the "
                       "1-099/1-100 seam")
-    # **Two flags under a `require_one` constraint**, declared at the parser — see
-    # the `constraints=` above. Click's own `--continues/--fresh` pair was tried
-    # first and rejected: it makes giving *both* legal, last one wins, where
-    # argparse's required mutually-exclusive group refused. Silently preferring one
-    # of two contradictory assertions about a seam is precedence standing in for
-    # rejection, and this verb writes *two* pages on the strength of the answer.
+    # Separate flags under the constraint above, never click's own `--continues/--fresh`
+    # pair, which makes giving *both* legal, last one wins.
     opt(p, "--continues", is_flag=True,
         help="an element carries across: this page opens mid-element")
     opt(p, "--resumes", is_flag=True,
@@ -243,12 +236,9 @@ def register(cli):
 def _schema_opt(p) -> None:
     """`--schema/--no-schema`, on by default, on both TEI gates.
 
-    **On by default**, because the point of a conformance check is that it is not
-    the thing anyone remembers to run — an invented attribute that reaches a
-    hundred pages before a sweep finds it is the cost this exists to avoid. The
-    library functions default it *off* instead, for the test suite's hundreds of
-    calls. It costs milliseconds, but for a run holding a page that fails, which
-    compiles the whole grammar once (`schema.check`).
+    The library functions default it *off* instead, for the test suite's many calls. It
+    costs milliseconds, except that a page which fails compiles the whole grammar once
+    (`schema.check`).
     """
     opt(p, "--schema/--no-schema", "schema", default=True,
         help="also check the file is conformant TEI, against the "
@@ -262,14 +252,11 @@ def run_context(a) -> int:
 
 
 def _render_gate(a, rep, name: str | None = None) -> int:
-    """A Report's two faces. The default is the rendered text, because a human
-    reads it to decide whether to commit; `--json` is for anything consuming the
-    verdict as data. The exit code is the contract either way.
+    """Print a Report, as rendered text or under `--json` as data, and return its exit
+    code.
 
-    `name` is the ref, and only when several were given: under `--json` this verb
-    emits one section per page, so without it the document would be N objects on
-    one stream with `# 1-100` comment lines between them — which is what it was,
-    and what `json.load` refused."""
+    `name` is the ref, given only when there are several: under `--json` it names the
+    page's section, without which the output would not parse as one document."""
     if getattr(a, "json", False):
         out(a, {"ok": rep.ok, "errors": rep.errors, "warnings": rep.warnings,
                 "worklist": rep.worklist, "metrics": rep.metrics}, name)
@@ -281,39 +268,31 @@ def _render_gate(a, rep, name: str | None = None) -> int:
 
 
 def _in_tei(root: Path) -> list[str]:
-    """Every ref with a page in `tei/`. `corpus-header.xml` drops out of its
-    own accord — its stem is not a ref, and `_refs_under` skips what will not
-    parse. A store rather than a farm, so an empty `tei/` answers empty."""
+    """Every ref with a page in `tei/`; `corpus-header.xml` drops out, its stem being no
+    ref. A store rather than a farm, so an empty `tei/` answers empty."""
     from ..paths import all_refs
     return all_refs(root, "tei")
 
 
 def _generatable(root: Path) -> list[str]:
     """Every page holding both inputs, the text at either rank a page may be built
-    at (`readings.text_refs`). The intersection, not either store alone:
-    a page with zones and no ground truth is not a page this can read, and one with
-    ground truth and no zones has no paragraph boundaries to honour."""
+    at (`readings.text_refs`). A page with text and no zones has no paragraph
+    boundaries to honour."""
     from ..readings import text_refs, zone_refs
     return sorted(set(text_refs(root)) & set(zone_refs(root)))
 
 
 def run_generate(a) -> int:
     """Report per ref. A page it cannot build is `Unready` with the verb that fixes it:
-    a row, with the rest still built, and exit 1. It exited 0, which told a run nobody
-    was reading that a page which does not exist had been generated."""
+    a row, with the rest still built, and exit 1."""
     from ..generate import stores
     from ..readings import text_refs
 
-    # Text with no zones is in the list so that it is refused by name; left out, as
-    # `_generatable` leaves it, a page went missing from a sweep and nothing said so.
-    # Zones with no text are the ordinary state of a book half read, and stay out.
+    # Text with no zones is in the list, unlike `_generatable`'s, so that it is refused by
+    # name. Zones with no text are the ordinary state of a book half read, and stay out.
     refs = page_refs(a) or text_refs(a.root)
-    # **Read once for the run, on `run_validate`'s reasoning and its measurement.**
-    # `generate.Stores` carries the stores that are the same on every page;
-    # `build` was reading all six per page, and `entities.load` alone was 68% of
-    # a full sweep. Built for a real batch only: a single ref would pay the
-    # same read inside `build` either way, so hoisting it there buys nothing and
-    # costs a reader the question of why it is out here.
+    # The stores that are the same on every page, read once for the run. A single ref
+    # would pay the same read inside `build`.
     shared = stores(a.root) if len(refs) > 1 else None
     rows, unready = [], 0
     with progress("generating") as tick:
@@ -471,52 +450,24 @@ def run_rulings(a) -> int:
 
 
 def run_validate(a) -> int:
-    # **The one action that does not pool**, because its payload is a rendered
-    # report and prose does not tabulate. N reports, `# REF` separated — the shape
-    # `ocr review` used to have and gave up once its payload turned out to be
-    # records after all. Exit is the worst across refs.
+    # The one action that does not pool: its payload is a rendered report. Exit is the
+    # worst across refs.
     refs = page_refs(a) or _in_tei(a.root)
-    # **The lexicon index, built once for the run rather than once a page.**
-    # `lookup.index` walks every keyed page and costs 1.57s; `build_context` is
-    # the only consumer of the `key` column it feeds, and used to rebuild it per
-    # ref. Not a module cache — a cache is a property of a server, and this
-    # process reads the store once and exits — just the loop hoisting its own
-    # invariant, the way `lookup.resolve`/`search`/`expand` already accept `idx=`.
-    #
-    # Built only for a real batch. A single ref would pay the same 1.57s inside
-    # `build_context` anyway, and a page with no Tier-1 terms never builds it at
-    # all, so eager construction would be a regression on exactly that page.
-    # Through the module rather than a bound name: `_with_keys` reaches
-    # `lookup.index` by a function-local import, so a bound alias here would be
-    # a second resolution path and a test spying on one would silently miss the
-    # other. It did, while this was written the other way.
+    # The lexicon index walks every keyed page, so build it once for the run. Not for a
+    # single ref: a page with no Tier-1 terms never builds it at all. Through the module
+    # and never a bound name: `_with_keys` imports `lookup.index` locally, and a test
+    # spying on one would miss the other.
     with progress("indexing the corpus") as tick:
         idx = lookup.index(a.root, tick=tick) if len(refs) > 1 else None
-    # The entity store, on the same terms and for a sharper reason: it was read
-    # **twice per page** — once by `build_context` for `entity_hits`, once by
-    # `validate` to resolve `@ref` — at 29ms a read over 461 files.
-    #
-    # **Unconditionally, unlike the index above.** That one is skipped for a lone
-    # ref because a page with no Tier-1 terms never builds it at all, so eager
-    # construction could only lose. Nothing short-circuits the store: both
-    # readers reach it on every page, so even one ref reads it twice and building
-    # it here makes that one. The guard that belongs on `idx` would be a
-    # pessimisation here, which is the kind of symmetry worth not assuming.
+    # The entity store, even for a single ref: `build_context` and `validate` each read it
+    # on every page.
     store = load_entities(a.root)
-    # **Validated under the bar, rendered after it.** Every other instrumented
-    # sweep builds rows and emits once, so the question never arose; this one
-    # printed its payload from inside the loop, and a `rich` live display and a
-    # bare `print` to stdout share a terminal badly — the frame is redrawn over
-    # the report and the report scrolls the frame. Buffering costs the streaming
-    # that a per-page `# REF` report otherwise gives, which is a real loss on a
-    # long run and the reason the bar has to earn it: it says which page is
-    # under the schema right now, which the streamed reports did not.
+    # Validated under the bar, rendered after it: a `print` inside the loop would be
+    # redrawn over.
     reps = []
     with progress("validating") as tick, held():
         for r in ptrack(refs, tick):
             ctx = build_context(r, a.root, idx=idx, store=store)
-            # The page's own path, built here rather than read out of `ctx`: the
-            # payload carries no path to be right or wrong.
             page = a.root / "tei" / f"{stem_for(ctx['page_ref'], a.root)}.xml"
             reps.append((r if len(refs) > 1 else None,
                          validate(page, ctx, store=store, ratified=a.ratified,
@@ -547,8 +498,7 @@ def run_ids(a) -> int:
 
 
 def run_seam(a) -> int:
-    # Exactly one of `--continues`/`--resumes`/`--fresh` is the parser's business
-    # and is declared there; by here one of them is set.
+    # The parser has made sure exactly one of the three is set.
     from ..rulings import Malformed, set_seam
 
     ruling = "continues" if a.continues else "resumes" if a.resumes else "fresh"
@@ -594,10 +544,7 @@ def run_gaps(a) -> int:
 
 def run_ledger(a) -> int:
     if a.untranscribed:
-        # A work queue, not a document: bare refs pipe into xargs. Under --json
-        # the same refs come back as an array — the serializer changes, the
-        # payload does not, which is the rule everywhere else in this CLI and
-        # used to be violated here alone.
+        # A work queue, not a document: bare refs pipe into xargs.
         from ..refs import parse_ref
         led = build_ledger(a.root)
         refs = [r for r, v in led.items()

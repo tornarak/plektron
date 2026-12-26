@@ -1,14 +1,7 @@
 """`harness corpus` — the whole-corpus gates, and the census across every store.
 
-An action lands here only if its subject is the corpus as a whole rather than one
-store: `normalize` walks every store, `figures` holds `gt/fig/` against its own
-captions and against the source PDFs' photographs, `state` reports where each
-page has got to across all of them. Not a miscellaneous bin.
-
-`state` is the one that does not gate, and it belongs here for the same reason
-the other two do — no single store can answer it. Every store's own verb already
-reports its own presence honestly and is blind to the rest, which is precisely
-what left "which pages are ready to generate" with no command behind it.
+An action lands here only if no single store's own verb can answer it. Not a
+miscellaneous bin.
 """
 from __future__ import annotations
 
@@ -42,11 +35,8 @@ def register(cli):
                help="NFD conformance, §2.9 spacing, and the lookalike "
                "census across every corpus store. Reports by default and exits 1 on "
                "drift; --commit writes the fixes")
-    # **A mixed positional list: a `PP-NNN` ref, or a path.** A ref's shape is
-    # closed (`refs.parse_ref`), so the two never collide, and a required file
-    # argument spelled as a flag was the smell that prompted the whole plural
-    # pass. Naming a page scopes to that page's files across the corpus globs —
-    # its ALTO, its decision, and its proposal.
+    # A mixed positional list: a `PP-NNN` ref, or a path. A ref's shape is closed
+    # (`refs.parse_ref`), so the two never collide.
     arg(p, "target", metavar="REF|PATH", nargs=-1, required=False)
     p.help += ("\n\nREF|PATH: a page ref (PP-NNN), scoping to that page's files, "
                "or a file or directory path. Several may be given, and they may "
@@ -101,10 +91,6 @@ def register(cli):
            "matches is not coverage, which is how two absent pages once went "
            "unnoticed by cancelling against two zone-only ones")
 
-    # Across every `mz/` store at once, which is what makes it a `corpus` action
-    # and not four store-local ones: the question is whether *anything* derived
-    # is standing without a witness, and each store's own verb is blind to the
-    # other three. `state`'s reasoning exactly.
     action(g, "provenance", run_provenance, pageable=False,
            help="what made each mz/ file, per store — files, how many record "
            "their producer, and which producers are present. Measurement: this "
@@ -114,8 +100,7 @@ def register(cli):
            "indistinguishable from none to everything except a human squinting "
            "at prose")
 
-    # A `corpus` action because the rules are what every gate in the corpus reads;
-    # the layering is the point of showing them, so each row says which tier set it.
+    # Here because every gate in the corpus reads the rules.
     p = action(g, "rules", run_rules, pageable=False,
                help="the keying rules this text is held to — its workspace's "
                "config/keying.json with its own laid over key by key — one row "
@@ -126,13 +111,8 @@ def register(cli):
     opt(p, "--overrides", is_flag=True,
         help="only the entries this text sets or deletes, not those it inherits")
 
-    # Here rather than under `fig`, where it began, because it was never about
-    # figures: `build_mets` takes filenames and returns markup, and every ALTO
-    # store can be handed to eScriptorium. `fig mets` named the one caller it
-    # happened to have. The store is a **positional**, matching `views build
-    # FARM` — the group whose subject is likewise "which of these trees" — and
-    # not a `--store` flag, because a selector spelled as a flag is what that
-    # group already decided against.
+    # Any ALTO store can be exported. The store is a **positional**, as `views build
+    # FARM`'s tree is, and not a `--store` flag.
     p = action(g, "mets", run_mets, pageable=False,
                help="write a METS manifest over one ALTO store — or an ordered "
                "pair, copying each page's winning file beside it — into a "
@@ -156,26 +136,17 @@ def register(cli):
 def _targets(a) -> list[Path] | None:
     """The scope: `None` for the whole corpus, else the paths the targets name.
 
-    A token matching `PP-NNN` expands to that page's files; anything else is a
-    path. **A relative path is taken against `--root`, not the cwd**, which is a
-    change from the `--path` flag it replaces and the only coherent reading of a
-    mixed list: a ref means "this page of this corpus" and is root-relative by
-    construction, so having `1-052` and `edition/authorities.json` resolve against
-    different bases in one argument list would be a trap. The two agree wherever
-    `--root` is left at its default, which is everywhere outside the tests.
+    A token matching `PP-NNN` expands to that page's files; anything else is a path. **A
+    relative path is taken against `--root`, not the cwd**, so that it and a ref beside it
+    resolve against the same base.
 
-    **A named ref covers its own `proposal.json`**, which
-    the corpus sweep deliberately does not (`normalize.PATH_ONLY_GLOBS`): naming
-    a page is the same explicit act `--path review/PP-NNN/proposal.json` was, so
-    the mid-pass protection that exists for a proposal being authored survives,
-    and a finished page's dead apostrophe hits still stay out of the gate.
+    **A named ref covers its own `proposal.json`**, which the corpus sweep must not
+    (`normalize.PATH_ONLY_GLOBS`): a proposal may be mid-authoring.
     """
     from ..refs import norm_ref, parse_ref
 
-    # The same two rules `page_refs` holds for a ref positional, written out here
-    # because the targets are not all refs: exactly one way of saying what to work
-    # on, and never nothing. A bare `corpus normalize` used to walk the corpus,
-    # which is the sweep-by-omission this pass removed everywhere else.
+    # `page_refs`' two rules, written out because the targets are not all refs: exactly
+    # one way of saying what to work on, and never nothing.
     if a.target and a.all:
         raise ValueError("targets and --all: name one or the other, not both")
     if not a.target and not a.all:
@@ -190,13 +161,9 @@ def _targets(a) -> list[Path] | None:
         except ValueError:
             p = Path(t)
             p = p if p.is_absolute() else a.root / p
-            # A ref fans out to six candidates below and most pages hold only
-            # some of them, so absence has to be tolerated there. A path typed
-            # out is the opposite act: it names one file, and if it is not there
-            # the honest answer is a usage error, not `files: 0` under a verdict
-            # reading "clean". The scoped walk starts from the corpus globs and
-            # intersects, so a missing or out-of-scope path contributes nothing
-            # and nothing downstream can tell that from having passed.
+            # A ref's files need not all exist, but a typed path names one file. The
+            # scoped walk intersects with the corpus globs, so a missing path would
+            # contribute nothing and read as clean.
             if not p.exists():
                 raise ValueError(
                     f"{t}: no such file or directory. A named path is checked "
@@ -211,8 +178,7 @@ def _targets(a) -> list[Path] | None:
         paths += [a.root / "tei" / f"{stem_for(ref, a.root)}.xml",
                   a.root / "review" / ref / "decision.json",
                   a.root / "review" / ref / "proposal.json",
-                  # The page's English: the translator's last step is this fold,
-                  # and the pilot had to spell the path out to reach it.
+                  # The page's English: the translator's last step is this fold.
                   a.root / "edition" / "translations" / f"{stem_for(ref, a.root)}.json"]
     return paths
 
@@ -220,24 +186,15 @@ def _targets(a) -> list[Path] | None:
 def run_state(a) -> int:
     """The census. Never gates — it reports where pages are, not whether they pass.
 
-    `--all` enumerates **`scans/`** and not any store, which is the one choice
-    here worth stating: a page no store holds is the most interesting row this
-    verb has, and enumerating a store would have hidden exactly those. It is also
-    why `absent` is a stage rather than an omission.
-
-    **`--refs` and `--limit` are the worklist pair**, and both are refused with
-    `--tally` rather than quietly ignored: a tally has no refs to list, and a
-    count taken over a truncated row set is a census that is simply wrong while
-    looking exactly like one that is right. `--limit` truncating is not the
-    silent truncation this project forbids — the caller named the number, so the
-    bound is at the call site, which is where every other cost here sits.
+    `--all` enumerates **`scans/`** and not any store, so that a page no store holds is
+    still a row (`absent`). `--refs` and `--limit` are refused with `--tally`: a count
+    over a truncated row set would be a false census.
     """
     from ..paths import all_scans, with_context
     from ..pipeline import survey, tally
 
     refs = page_refs(a)
-    # `--all` is already every page, so a window over it is a no-op rather than an
-    # error: the flags answer different questions and neither contradicts the other.
+    # `--all` is already every page, so a window over it is a no-op, not an error.
     if refs and getattr(a, "context", None):
         refs = with_context(refs, a.context, a.root)
     with progress("surveying") as tick:
@@ -282,26 +239,18 @@ def run_normalize(a) -> int:
 
     with progress("scanning") as tick:
         rep = scan(a.root, paths=paths, tick=tick)
-    # The census, then what a --commit would actually rewrite. Two tables,
-    # because they are two witnesses and not one: `scan` classifies characters,
-    # `convert` applies the transform and reports the files it changes, and they
-    # are separate code paths. Folding the second into the first — or dropping it
-    # as redundant — would leave the preview agreeing with itself, which is the
-    # comparison-with-one-witness fault this project keeps meeting.
+    # The census, then what a --commit would actually rewrite. Two tables and two bars,
+    # because they are two witnesses by separate code paths: `scan` classifies characters,
+    # `convert` applies the transform. Never fold one into the other.
     out(a, rep)
-    # A second bar, deliberately, for the same reason there are two tables: one bar
-    # spanning both passes would present two witnesses as one.
     with progress("checking what would change") as tick:
         would = convert(a.root, dry_run=True, paths=paths, tick=tick)
     out(a, {"would_write": len(would["changed"]),
             "files": " ".join(c["path"] for c in would["changed"]) or None},
         "would_convert")
-    # NFD drift, an unlicensed mark, and §2.9 spacing drift all block: each is an
-    # error with no reading to adjudicate. The lookalike census does not — it is
-    # a to-key worklist needing a human ruling on what the page prints, which is
-    # firewalled, same contract as validate's WORKLIST.
-    # A ruled fold blocks too: the editor has identified the sort, so the OCR's
-    # codepoint left in a store is drift, not a reading.
+    # Each of these is an error with no reading to adjudicate, a ruled fold included: the
+    # editor has identified the sort. The lookalike census does **not** block: it is a
+    # worklist needing a human ruling on what the page prints (validate's WORKLIST).
     blocking = (rep["nfd_offenders"] or rep["unlicensed_marks"]
                 or rep["spacing_offenders"] or rep["fold_offenders"])
     if blocking:
@@ -321,18 +270,13 @@ def run_figures(a) -> int:
     with progress("reconciling") as tick:
         rep = reconcile(a.root, tick=tick)
     out(a, rep)
-    # Exit non-zero on a real reconciliation failure, so this can gate. The
-    # counts alone never decide it: 250 pages was once the expected total *and*
-    # wrong in two compensating directions at the same time.
+    # Gates on `missing`, never on the counts: a total can match while wrong in two
+    # compensating directions.
     return 1 if rep["missing"] else 0
 
 
 def run_provenance(a) -> int:
-    """The provenance census. **Always exits 0**, and that is the convention
-    rather than leniency: measurement never gates, so a store full of
-    unwitnessed files is a number to act on and not a build failure. Whatever
-    gates on it later gets to say so itself.
-    """
+    """The provenance census. **Always exits 0**: measurement never gates."""
     from ..provenance import census
     out(a, census(a.root))
     return 0
@@ -356,9 +300,8 @@ def run_rules(a) -> int:
 
 
 def run_mets(a) -> int:
-    # `write_mets` raises on an empty store, which `main` renders as the usage
-    # error it is: naming a store this clone does not hold — every `mz/` tree is
-    # derived — is a mistake about the invocation, not a corpus defect to gate on.
+    # `write_mets` raises on an empty store, a usage error and not a gate: every `mz/`
+    # tree is derived, so a clone may not hold it.
     from ..mets import parse_stores
     out(a, write_mets(parse_stores(a.store), a.out, a.root, stem=stem(a.root)))
     return 0

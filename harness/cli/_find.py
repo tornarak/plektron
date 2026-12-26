@@ -1,16 +1,9 @@
 """`harness find` — the apparatus lookups: the ToC and the bibliography.
 
-Every action here is a *search over a store a human then reads*. None resolves
-anything: `authority` returns every match ranked by which field caught it,
-because 52 sigla share 34 names and a single answer would be manufactured, and
-because folio 9's asterism makes the list explicitly open so no hit is a
-legitimate outcome. All exit 0 — an empty result is an answer.
-
-`toc` and `folio` are two actions rather than one with a mode flag. They ask
-different questions — which entries match this heading, versus what surrounds
-this folio — and merging them would need a runtime check that one of the two
-was supplied, which is the opaque flag interaction this CLI was reorganized to
-remove.
+Every action here is a *search over a store a human then reads*, and **none resolves
+anything**: `authority` returns every match ranked by which field caught it, because 52
+sigla share 34 names. The printed list is explicitly open (folio 9's asterism), so no hit
+is an answer too, and all exit 0.
 """
 from __future__ import annotations
 
@@ -110,17 +103,11 @@ def run_authority(a) -> int:
         out(a, authority_search(works, "", volume=a.volume,
                                 unlocated=a.unlocated))
         return 0
-    # **Pooled into one table**, with `query` first where there is more than one.
-    # Several tables would each be uniform and the set of them ragged, which is
-    # what degrades TOON's tabular collapse; and a reader comparing what six
-    # citations resolved to wants them beside each other anyway. With a single
-    # query the column is absent and the output is byte-identical to what it was.
+    # Pooled into one table, with `query` first where there is more than one.
     rows = []
     for raw in queries:
         # A footnote-form query carries a volume and a page locator that are not
-        # searchable text; parse_citation lifts them out. Echoed on stderr rather
-        # than folded into the payload, so stdout stays the same bare table every
-        # other action emits — but echoed at all, because a silently rewritten
+        # searchable text. Lifting them out is echoed on stderr: a silently rewritten
         # query is an unexplainable miss.
         q, vol = authority_parse(raw)
         if a.volume is None and vol is not None:
@@ -131,15 +118,11 @@ def run_authority(a) -> int:
         if len(queries) == 1:
             out(a, got)
             return 0
-        # A query that matched nothing gets a row saying so. Dropping it would
-        # make "no such work" indistinguishable from "I forgot to ask", which is
-        # the distinction a pooled table exists to keep.
+        # A query that matched nothing gets a row saying so.
         rows.extend([{"query": raw, **r} for r in got]
                     or [{"query": raw, "matched": "(no match)"}])
-    # **Every row carries every key**, filled with "" where a no-match row has
-    # nothing to say. One short row degrades TOON's tabular collapse for the
-    # whole table — the same reason `generate.skipped` is padded — and a pooled
-    # table that renders as nested blocks is worse than the six calls it replaced.
+    # Every row carries every key: one short row degrades TOON's tabular collapse for the
+    # whole table.
     keys = list(dict.fromkeys(k for r in rows for k in r))
     out(a, [{k: r.get(k, "") for k in keys} for r in rows])
     return 0

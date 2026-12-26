@@ -1,7 +1,6 @@
 const B = LIST.base;
 
-// One row at a time, and only when asked: each is a raster read. The button says
-// so rather than the page quietly spending a minute before showing anything.
+// One row at a time, and only when asked: each is a raster read.
 const note = document.querySelector('#shownum');
 document.querySelector('#go').onclick = async () => {
   const rows = [...document.querySelectorAll('tr[data-ref]')];
@@ -14,8 +13,7 @@ document.querySelector('#go').onclick = async () => {
       tr.querySelector('[data-live]').textContent = r.live;
       tr.querySelector('[data-ruled]').textContent = r.ruled;
       tr.querySelector('[data-corr]').textContent = r.corrections;
-      // The dot carries the state, as it does in the zone editor's list, so a
-      // colour means one thing across the pass rather than one thing per tool.
+      // The dot's colours mean what they do in the zone editor's list.
       tr.dataset.state = r.live ? 'live' : 'done';
       tr.querySelector('.dot').className =
         'dot ' + (r.live ? 's-warn' : 's-ok');
@@ -25,9 +23,8 @@ document.querySelector('#go').onclick = async () => {
   note.textContent = `${live} of ${rows.length} still carrying a band`;
 };
 
-// Filters hide rows, they never re-order them: the walk's order is the order the
-// editor steps through, and a list that disagreed with the arrow keys would be
-// worse than no list.
+// Filters hide rows and never re-order them: the list's order is the one the editor's
+// arrow keys step through.
 let filter = '';
 document.querySelectorAll('.chip[data-filter]').forEach(c => {
   c.onclick = () => {

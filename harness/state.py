@@ -14,29 +14,22 @@ producers, one table keyed by PP-NNN ref:
                gap's two witnesses agree, and by a `tei seam` ruling where they
                do not.
 
-               Three states. A mark says "open". Absence of a mark says nothing
-               on its own, so it resolves by whether the *next* page exists: if
-               it does, absence reads "closed"; if it does not, nothing has been
-               in a position to look ("unknown").
+               Three states. A mark says "open". Absence reads "closed" only where
+               the *next* page exists too; else "unknown" (`build_ledger`).
 
-The folio is the reason this exists. NNN is a scan index, not a folio, and the
-two are not derivable from each other (see context.py); so the only way to know
-what folio a scan carries is that someone read it off the page. Once read, it
-predicts its successor's folio, and that prediction is what makes a drifting
-folio visible instead of silent.
+NNN is a scan index, not a folio, and neither is derivable from the other (see
+context.py), so a scan's folio is known only where someone read it off the page. Once
+read, it predicts its successor's, which makes a drifting folio visible.
 
-Two neighbourhood lookups live here for the same reason, though neither is a seam
-fact: `toc_search` (ToC entries whose title matches a heading read off a page)
-and `foreign_terms_nearby` (foreign spans on the physically adjacent pages).
-Both are recomputed from `tei/` and the ToC on every call and both are
-strictly read-only reference — `foreign_terms_nearby` in particular is for
-*seeing* a term keyed two ways, never for harmonizing one to the other.
+Two lookups here are not seam facts: `toc_search` (ToC entries whose title matches a
+heading read off a page) and `foreign_terms_nearby` (foreign spans on the adjacent
+pages). Both are recomputed on every call and strictly read-only reference: a term keyed
+two ways is there to be *seen*, never harmonized.
 
-Why a window rather than a resolved set of open headings: the folio keying it is
-itself a prediction, and the fold that marks entries `open` inherits every error
-upstream of it. A neighbourhood with marks degrades honestly — a wrong mark next
-to visible neighbours is correctable by looking at the page, where a wrong
-resolved set is just an answer. Marks inform; they do not decide.
+Why a window and not a resolved set of open headings: the folio keying it is a
+prediction, and the fold that marks entries `open` inherits every error upstream. A wrong
+mark beside visible neighbours can be corrected off the page. Marks inform; they do not
+decide.
 """
 from __future__ import annotations
 
@@ -53,19 +46,16 @@ from .ns import TEI_NS
 # folio off by one or two still lands inside its true neighbourhood.
 WINDOW = 4
 
-# Scans either side of the target searched for already-transcribed foreign
-# terms. A neighbourhood in *scan* order, not folio order: it is a physical
-# proximity question (did the facing page key this word differently?), and the
-# folio may not be known for either page.
+# Scans either side of the target searched for already-transcribed foreign terms. In
+# *scan* order, since the folio may not be known for either page.
 NEARBY = 5
 
 
 def _tei_facts(tei_path: Path) -> dict | None:
-    """(folio, milestone ids) from one TEI page file.
+    """The folio, milestone ids and open-after mark of one TEI page file.
 
-    Returns None if the file doesn't exist or has no <pb> — i.e. the page has
-    not been transcribed, which is distinct from a page transcribed as
-    unpaginated.
+    None if the file is absent, does not parse, or has no <pb>: not transcribed, which is
+    distinct from transcribed as unpaginated.
     """
     if not tei_path.exists():
         return None
@@ -79,10 +69,8 @@ def _tei_facts(tei_path: Path) -> dict | None:
     n = pb.get("n")
     # The gap *after* this page, read off the page's own last top-level element.
     # Two spellings, because TEI's att.fragmentable covers <p> and <quote> but not
-    # <list>/<table>: a fragmentable element left open carries @part of I or M, a
-    # non-fragmentable one carries @next at its link. Testing only @part would
-    # report a page ending in a run-on list as a clean break — which is exactly
-    # what 1-100 is not.
+    # <list>/<table>: an element left open carries @part of I or M, or, where it is not
+    # fragmentable, @next (1-100 ends in a run-on list).
     from .seam import flow_elements, part_bearer
     # The last *flow* element: a page's footnotes stand after its last paragraph.
     # Its seam is on its last `<p>` where it is a quotation (`seam.part_bearer`).
@@ -127,8 +115,8 @@ def toc_window(toc: list[dict], folio: int | None, open_ids: list[str],
       - entries whose page_start falls within `span` folios of the target
       - entries the milestone fold believes open here (`open_ids`)
 
-    A believed-open entry far from the window still appears, because that
-    distance is exactly the discrepancy worth seeing. Marks:
+    A believed-open entry far from the window still appears: that distance is the
+    discrepancy worth seeing. Marks:
       open        the fold believes this heading is open at this page
       starts_here page_start equals the target folio exactly
       distance    page_start - folio, or None when the folio is unknown
@@ -156,11 +144,9 @@ def toc_window(toc: list[dict], folio: int | None, open_ids: list[str],
 def _arabic(v) -> int | None:
     """A ToC `page_start` as an arabic folio, or None where it is not one.
 
-    **The front matter is roman and outside the arabic index** (`edition/toc.json`
-    of the 1900 *Materials* opens its Введеніе at `"I"`), so it has no distance
-    from an arabic folio and never contains one. Answering `None` keeps it out of
-    every comparison rather than raising on `"I" - 121` — which is what every page
-    with a folio did, in the view and in `tei context`, while that entry existed.
+    Front matter is roman (the 1900 *Materials* opens its Введеніе at `"I"`), has no
+    distance from an arabic folio, and never contains one: None keeps it out of every
+    comparison.
     """
     return v if isinstance(v, int) and not isinstance(v, bool) else None
 
@@ -199,21 +185,11 @@ def build_ledger(root: Path = Path(".")) -> dict[str, dict]:
             "marked_open": bool(facts and facts["marked_open"]),
         }
 
-    # Three states, not two, and the third is the one that matters.
-    #
-    # A mark says "open". *Absence* of a mark says nothing by itself — it is
-    # equally "a human ruled this a clean break" and "nobody has looked", and
-    # collapsing those two into "closed" would put a verdict nobody made into the
-    # ledger. That is the same defect as a zone page saved with nothing on it,
-    # where an empty save erased the difference between having made a judgement
-    # and not; see docs/segmentation.md on `exempt`.
-    #
-    # What separates them here is *who could have written it*. A seam needs both
-    # pages: the generator reads one witness off each, and `harness tei seam`
-    # refuses unless the predecessor has a page too — so a gap is adjudicable only
-    # when **both** its pages exist. Until then the honest answer is "unknown".
-    # Once both exist, absence reads "closed" — and so does a gap the witnesses
-    # leave unsettled and no ruling answers, which `tei gaps` is what lists.
+    # Three states. *Absence* of a mark is equally "a clean break" and "nobody has looked",
+    # so it must not read "closed" until somebody could have looked. A seam takes a
+    # witness off each page, and `harness tei seam` refuses without both, so until both
+    # pages exist the answer is "unknown". Once they do, "closed" also covers a gap the
+    # witnesses leave unsettled and no ruling answers, which `tei gaps` lists.
     for ref, row in ledger.items():
         nxt = _next_scan(ref, ledger)
         adjudicable = row["transcribed"] and nxt and ledger[nxt]["transcribed"]
@@ -236,11 +212,8 @@ def _next_scan(ref: str, ledger: dict) -> str | None:
 def ledger_rows(root: Path = Path("."), part: int | None = None) -> list[dict]:
     """`build_ledger` flattened to uniform records, `ref` promoted to a field.
 
-    The ledger is a dict keyed by ref because that is what `entry_state` indexes
-    into. For emission it has to be a list of records with identical key sets,
-    which is the shape the tabular encoder collapses (see emit.py). Sequences of
-    strings are joined rather than nested for the same reason: a list-valued
-    cell would break the collapse.
+    The tabular encoder (see emit.py) collapses only records with identical key sets and
+    no list-valued cell, so sequences of strings are joined.
     """
     from .refs import parse_ref
 
@@ -263,14 +236,11 @@ def foreign_terms_nearby(ref: str, root: Path = Path("."),
                          span: int = NEARBY) -> list[dict]:
     """Foreign spans on the pages physically around `ref`.
 
-    Recomputed from `tei/` on every call — there is no persisted
-    carried state to go stale, which is the whole point. Scope is the same part
-    (heading and orthographic context do not cross a physical volume) and
-    `span` scans either side in `all_scans` order.
+    Recomputed from `tei/` on every call. Scope is the same part and `span` scans either
+    side in `all_scans` order.
 
-    This is an error-checking aid, not an input to composition: a term keyed two
-    ways on neighbouring pages is worth seeing. It emphatically does not license
-    harmonizing one to the other — Tier-1 content is reproduced from *this*
+    An error-checking aid: it shows a term keyed two ways on neighbouring pages and never
+    licenses harmonizing one to the other. Tier-1 content is reproduced from *this*
     page's `gt/ocr/`, and validate.py re-derives every `#gt` span from it.
     """
     from .layout import stem_for
@@ -293,10 +263,7 @@ def foreign_terms_nearby(ref: str, root: Path = Path("."),
             tree = etree.parse(str(p))
         except (etree.XMLSyntaxError, OSError):
             continue
-        # <term> as well as <foreign>. A gloss list's headwords are Tier-1 by the
-        # same rule and are worth seeing keyed two ways for the same reason;
-        # reading only <foreign> made every term on a neighbouring page invisible
-        # here, which is most of what a page like 1-100 contains.
+        # <term> as well as <foreign>: a gloss list's headwords are Tier-1 too (1-100).
         from .ids import page_glossary
         glosses = {g["term"]: (g["gloss"], g["scope"]) for g in
                    page_glossary(tree.getroot(), nref, root)["pairs"]}
@@ -304,26 +271,16 @@ def foreign_terms_nearby(ref: str, root: Path = Path("."),
                   list(tree.iter(f"{{{TEI_NS}}}term")):
             term = " ".join("".join(el.itertext()).split())
             lang = el.get("{http://www.w3.org/XML/1998/namespace}lang") or ""
-            # Dedup on the normalized form, emit the term verbatim. Two spellings
-            # that differ only by normal form render identically on screen, so
-            # keying them as distinct produces a duplicate row whose cause the
-            # reader cannot see — which defeats the point of showing a term keyed
-            # two ways. A difference that *is* visible still yields two rows.
+            # Dedup on the normalized form, emit the term verbatim: two spellings that
+            # differ only by normal form look identical on screen.
             key = (unicodedata.normalize("NFD", term), lang)
             if not term or key in seen:
                 continue
             seen.add(key)
-            # The gloss where the page linked one, plus the frame the gloss list
-            # supplies for all its entries — without which "white mixed with
-            # brown" says nothing about what is white. Still read-only reference:
-            # it says what the neighbour's editor understood the form to mean,
-            # which is exactly the context that makes a variant spelling worth a
-            # second look — and exactly as unlicensed to copy from as the term.
-            #
-            # `scope` carries no provenance flag here, deliberately: this record
-            # already drops whether the gloss is itself supplied, so marking the frame
-            # as authored while the gloss beside it says nothing would be
-            # incoherent. `harness lexicon glosses` is the export that keeps both.
+            # The gloss where the page linked one, plus the frame the gloss list supplies
+            # for all its entries ("white mixed with brown" does not say what is). As
+            # unlicensed to copy from as the term. This record drops whether either was
+            # supplied; `harness lexicon glosses` is the export that keeps it.
             gloss, scope = glosses.get(term, ("", ""))
             out.append({"term": term, "lang": lang, "gloss": gloss,
                         "scope": scope, "ref": nref})
@@ -333,24 +290,13 @@ def foreign_terms_nearby(ref: str, root: Path = Path("."),
 def entry_state(ref: str, root: Path = Path(".")) -> dict:
     """What page `ref` needs to know about everything before it.
 
-    `expected_folio` is a *prediction*, never an instruction: the last numbered
-    predecessor's folio plus the scans since it, and None wherever the chain of
-    transcribed pages breaks — an untranscribed predecessor, or the first scan
-    of a part. None means "read it off the image and don't guess", which is the
-    whole point of it being nullable.
+    `expected_folio` is a *prediction*, never an instruction: one past the last numbered
+    predecessor's folio, and None wherever the chain of transcribed pages breaks (an
+    untranscribed predecessor, or the first scan of a part). None means "read it off the
+    image and don't guess".
 
-    **This asks a narrower question than `build_ledger` answers, and used to call
-    it anyway.** The ledger walks all 832 scans and computes a `boundary` column
-    that needs each page's *successor* — none of which is wanted here. What this
-    needs is two bounded things: a backward walk that stops at the first
-    untranscribed page, and the milestone fold over this page's **own part** up to
-    this page. Neither looks past `ref`, and neither looks at another part. The
-    whole ledger per page is quadratic at 832 scans, since `tei validate --all`
-    and every `tei context` pay it per page.
-
-    `build_ledger` is untouched and remains what `tei ledger` reports — it wants
-    every row, including the boundary column, which is exactly why it is a
-    different function rather than this one generalized.
+    Never build this on `build_ledger`, which walks the whole corpus: `tei validate
+    --all` calls this per page. It looks at nothing past `ref` and at no other part.
     """
     from .layout import stem_for
     from .paths import all_scans
@@ -364,10 +310,7 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
     i = refs.index(ref)
     prior_ref = refs[i - 1] if i > 0 else None
 
-    # Memoized for this call only: the backward walk and the forward fold overlap,
-    # and a page's TEI should be parsed once either way. Nothing survives the
-    # return — a stored ledger would need invalidating, which is a different and
-    # much larger question than not parsing the same file twice in one command.
+    # Memoized for this call only, since the backward walk and the forward fold overlap.
     seen: dict[str, dict | None] = {}
 
     def facts(r: str) -> dict | None:
@@ -381,13 +324,9 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
     basis_folio = None
     if prior_ref is not None and facts(prior_ref) is not None:
         prior_folio = facts(prior_ref)["folio"]
-        # Walk back over unpaginated pages to the last numbered one. Everything
-        # skipped is transcribed-and-unpaginated by the loop's construction, and
-        # a plate carries no folio and so does not advance the printed count —
-        # hence +1 from the last numbered page, not +1 per scan. **Stop at the
-        # first untranscribed page**; past that nothing is known, and a walk that
-        # skipped the gap looking for a number would predict across exactly the
-        # break `None` exists to report.
+        # Walk back over unpaginated pages to the last numbered one. A plate does not
+        # advance the printed count, hence +1 from the last numbered page, not +1 per
+        # scan. **Stop at the first untranscribed page**: past that nothing is known.
         j = i - 1
         while j >= 0 and (f := facts(refs[j])) is not None:
             if f["folio"] is not None:
@@ -397,11 +336,9 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
                 break
             j -= 1
 
-    # The believed-open set is a fold and so genuinely wants the prefix — but only
-    # this part's, and only up to this page: `open_in` is the state *entering* the
-    # page, so its own milestones are not applied. An untranscribed page passes the
-    # state through unchanged, which is what makes a prefix over the generated
-    # pages of one part equivalent to the ledger's whole-corpus fold.
+    # The state *entering* the page, so its own milestones are not applied. An
+    # untranscribed page passes the state through unchanged, as in `build_ledger`, and
+    # the two folds must agree.
     levels = {e["id"]: e.get("level", 0) for e in load_toc(root) if e.get("id")}
     open_h: dict[int, str] = {}
     for r in refs[:i]:
@@ -418,21 +355,16 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
         "basis_folio": basis_folio,
         "expected_folio": expected,
         "believed_open": [open_h[k] for k in sorted(open_h)],
-        # No `boundary_in`. It said whether the gap before this page was open, and
-        # `context`'s `prev_tail` now carries the same fact as `part` on the actual
-        # element — read off the same file, one field instead of two. Two names for
-        # one fact is the drift shape this project avoids; the ledger's `boundary`
-        # column remains, for the gap *after* each page.
+        # Whether the gap before this page is open is `context`'s `prev_tail`, not here.
     }
 
 
 def toc_title_resp(root: Path = Path(".")) -> str | None:
     """The rank `toc.json` declares for its `title`s (`source.resp.title`), or None.
 
-    None is the editor's apparatus, which is what a ToC with no `source` block has
-    always been (*The Chukchee*'s is a bare list). The 1900 *Materials* declares
-    `#llm`: its Contents were read by a model and await ratification glyph by
-    glyph, so a title there is no substitute for the heading a human keyed.
+    None is the editor's apparatus (*The Chukchee*'s bare list). The 1900 *Materials*
+    declares `#llm`: a model read its Contents, so a title there is no substitute for the
+    heading a human keyed.
     """
     p = root / "edition/toc.json"
     if not p.exists():
@@ -444,14 +376,8 @@ def toc_title_resp(root: Path = Path(".")) -> str | None:
 
 
 def load_toc(root: Path = Path(".")) -> list[dict]:
-    """The ToC entries, from either of the file's two top-level shapes.
-
-    `toc.json` was written as a bare list, which is why it is the one apparatus
-    store with no provenance: `loi.json` and `authorities.json` both open with a
-    `source` block naming the scans they were read from, and a list has nowhere to
-    put one. So both shapes load — a bare list, and `{"source": …, "entries": […]}`
-    — and every caller keeps receiving the entries either way.
-    """
+    """The ToC entries, from either of the file's two top-level shapes: a bare list
+    (which has nowhere to put provenance), or `{"source": …, "entries": […]}`."""
     p = root / "edition/toc.json"
     if not p.exists():
         return []
@@ -459,31 +385,22 @@ def load_toc(root: Path = Path(".")) -> list[dict]:
     return doc if isinstance(doc, list) else doc.get("entries", [])
 
 
-#: A word is a run of ASCII letters and digits **or Cyrillic letters**. It was
-#: `[a-z0-9]+` alone, which matched nothing in a Cyrillic title, so the 1900
-#: *Materials*' ToC joined no heading and every item opened without a milestone.
-#: Not `[^\W_]+`, which was tried: it makes the stress mark `ˊ` (U+02CA, a
-#: modifier *letter*) part of a word, so *The Chukchee*'s `Pehiˊttin` stopped
-#: matching its ToC's `Pehi'ttin` and five milestones went (2026-12-01). Every
-#: other codepoint — the inventory's marks and modifier letters, combining
-#: accents — still separates, exactly as before.
+#: A word is a run of ASCII letters and digits **or Cyrillic letters** (the 1900
+#: *Materials*' titles). Every other codepoint separates: the inventory's marks, modifier
+#: letters, combining accents. Never `[^\W_]+`, which makes the stress mark `ˊ` (U+02CA, a
+#: modifier *letter*) part of a word, so that `Pehiˊttin` misses its ToC's `Pehi'ttin`.
 _WORD_RE = re.compile(r"[a-z0-9Ѐ-ԯ]+")
 
 
 def _norm_words(s: str) -> set[str]:
     """Word set for mechanical title matching, independent of normal form.
 
-    NFD first, because a combining mark separates words and so a precomposed
-    letter would hold together where its decomposed twin splits: "señor" is one
-    word composed but {sen, or} decomposed, and the two sets never match. Both sides of every comparison come through here, so folding
-    them to one form is enough — NFD rather than NFC because that is the corpus
-    form (keying spec section 1), never NFKC, which would rewrite the inventory.
+    NFD first (the corpus form, keying spec section 1; never NFKC, which would rewrite
+    the inventory): a combining mark separates words, so "señor" composed would not match
+    itself decomposed.
 
-    Combining marks are deliberately left in as separators rather than stripped.
-    Stripping them would make matching diacritic-insensitive, i.e. more
-    permissive, and this function exists to *check* a heading the model claims to
-    have read — a looser match manufactures confirmation, which is the wrong
-    direction to err in.
+    Never strip the combining marks instead. This *checks* a heading a model claims to
+    have read, and a looser match manufactures confirmation.
     """
     return set(_WORD_RE.findall(unicodedata.normalize("NFD", s).lower()))
 
@@ -492,17 +409,12 @@ def toc_search(toc: list[dict], query: str, folio: int | None = None,
               span: int = WINDOW) -> list[dict]:
     """ToC entries whose title mechanically matches `query`'s words.
 
-    For use on a heading the model has already read off a page — a check
-    against real book-internal apparatus, not a source of a match the model
-    invents itself: matching is pure word-set containment (case/punctuation
-    folded), nothing fuzzier. A match is any entry whose title's words are a
-    subset of the query's words, or vice versa (handles a page heading
-    carrying extra furniture, like a leading roman numeral, in either
-    direction). If `folio` is given, entries within `span` of it sort first —
-    a nearby match is more likely to be the right one — but nothing is
-    filtered out by distance; a same-title match anywhere in the book still
-    surfaces, since a heading matching two different chapters is exactly the
-    kind of thing worth seeing rather than silently resolving.
+    A check on a heading the model has already read off a page, never a source of one:
+    pure word-set containment (case and punctuation folded), nothing fuzzier. A match is
+    any entry whose title's words are a subset of the query's, or the reverse, since a
+    page heading may carry extra furniture. With `folio`, entries within `span` of it
+    sort first, but nothing is filtered out by distance: a heading matching two chapters
+    is worth seeing.
     """
     q = _norm_words(query)
     if not q:
@@ -525,43 +437,28 @@ def toc_search(toc: list[dict], query: str, folio: int | None = None,
     return out
 
 
-#: What each ToC level is called in `<milestone unit>`. Level 0 is front matter
-#: and is absent on purpose: it produces no milestone, so a lookup that misses is
-#: the refusal rather than a hole to fill in.
+#: What each ToC level is called in `<milestone unit>`. Level 0, front matter, is absent on
+#: purpose: it produces no milestone.
 MILESTONE_UNITS = {1: "chapter", 2: "section", 3: "subsection", 4: "subsubsection"}
 
-#: The printed footnote markers. Superscript digits and nothing else: a census of
-#: the generated corpus finds ¹–⁶ and no `*`, `†`, `‡` or `§` anywhere, so a rule
-#: written for symbols would be a rule for a book other than this one.
+#: The printed footnote markers. Superscript digits and nothing else: the generated corpus
+#: has no `*`, `†`, `‡` or `§`.
 NOTE_MARKERS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 #: Where a printed head stops and the prose begins. The book sets a run-in head as
-#: `TITLE. — ` and a head standing alone on its line as `TITLE.`; both are the
-#: compositor's mark, which is why matching may lean on them. The period is
-#: optional and the dash may be either length, because the recognizer reads both.
+#: `TITLE. — ` and a head standing alone on its line as `TITLE.`. The period is optional
+#: and the dash may be either length, because the recognizer reads both.
 #:
-#: **The line end is one of the marks, so the caller must not have thrown it away.**
+#: **The line end is one of the marks, so the caller must not have joined the lines.**
 #: `1-096` prints `IV. — REINDEER-BREEDING.` on its own line and `GROUPS OF
-#: REINDEER-BREEDERS. — The domestication …` on the next: the chapter head is set
-#: off by the break and by nothing else, and joining the lines with a space before
-#: looking leaves it running straight into the section head that follows.
+#: REINDEER-BREEDERS. — The domestication …` on the next, set off by the break alone.
 #:
-#: The punctuation run before the mark is a run, not a single character, because
-#: the book quotes a title it is naming: `1-213` prints `“GENUINE HOUSE.” — `, the
-#: period inside the quote, and `edition/toc.json` carries the quotation marks in the
-#: title too. Loosening it costs nothing — the teeth of this test are the dash, the
-#: line end or the end of the block, and never what precedes them.
+#: Group 1, the punctuation, belongs to the head as printed; the dash is the separator and
+#: stays out. It is a run because `1-213` prints `“GENUINE HOUSE.” — `.
 #:
-#: The punctuation is a group because it belongs to the head, not to the gap: the
-#: book sets `SEAL-HUNTING. — `, and a head marked without its period would be a
-#: heading this edition punctuates differently from the page it reproduces. The
-#: dash is the other side of it and is the separator, so it stays out.
-#:
-#: A footnote marker may follow the punctuation — `3-146` prints `XXIII. — CONTACT
-#: OF THE CHUKCHEE WITH THE RUSSIANS.¹` — and is the second group. It belongs to
-#: neither side: not the head, which is the ToC's title as printed, and not the
-#: gap, because the note anchors on it and a match that consumed it would delete
-#: the only site `_mark_notes` can find. `printed_head` stops short of it.
+#: Group 2 is a footnote marker (`3-146`'s `… WITH THE RUSSIANS.¹`). It belongs to neither
+#: head nor gap: the note anchors on it, so `printed_head` stops short of it, or
+#: `_mark_notes` would have no site to find.
 _SET_OFF = re.compile(rf"([.,;:”’\"')\]]*)([{NOTE_MARKERS}]*)"
                       r"[^\S\n]*(?:[—–][ \t\n]+|\n|$)")
 
@@ -579,11 +476,8 @@ _WORD_I = re.compile(_WORD_RE.pattern, re.IGNORECASE)
 def toc_starts(toc: list[dict], folio: int | None) -> list[dict]:
     """The ToC entries whose printed `page_start` is this folio, shallowest first.
 
-    **`folio` must be a printed folio read off the page**, not `expected_folio`:
-    the prediction is propagated through the seam ledger and inherits every error
-    upstream of it, and a heading link resting on a prediction is a link that
-    asserts more than anything printed says. An unknown folio returns nothing,
-    which is a refusal and not an empty page.
+    **`folio` must be a printed folio read off the page**, never `expected_folio`, which
+    inherits every error upstream of it. An unknown folio returns nothing.
 
     Shallowest first because a chapter's own head precedes its first section's on
     the page that carries both, and `printed_head` consumes them in order.
@@ -599,29 +493,17 @@ def toc_starts(toc: list[dict], folio: int | None) -> list[dict]:
 def toc_containing(toc: list[dict], folio: int | None) -> list[str]:
     """The ToC ids open at a printed folio, shallowest first. `[]` for None.
 
-    **This witness is the printed Contents and nothing else.** The list is
-    ordered and `page_start` is monotonic across it, so the entries containing a
-    folio are the open chain of a fold over the entries that start at or before
-    it — an entry at level L closing everything at L and deeper, exactly as
-    `_apply_milestones` folds the headings a page actually prints.
+    **This witness is the printed Contents and nothing else.** `page_start` is monotonic
+    down the list, so this folds the entries that start at or before the folio, as
+    `_apply_milestones` folds the headings a page prints.
 
-    That makes it a *different answer* to a question `entry_state`'s
-    `believed_open` already answers, and the two must not be confused: that one
-    folds the generated `<milestone>`s out of the TEI and says what the corpus
-    witnesses; this one reads the book's own table of contents and says what the
-    printed list implies. It is a navigation aid — what to open in a contents
-    panel, which chapter to mark — and asserts nothing about any page. Nothing
-    may write it to a store.
+    Not to be confused with `entry_state`'s `believed_open`, which folds the TEI's
+    `<milestone>`s and says what the corpus witnesses. This is a navigation aid (what to
+    open in a contents panel) and asserts nothing about any page. Nothing may write it to
+    a store. An unknown folio returns nothing, never a nearest chapter.
 
-    An unknown folio returns nothing rather than a nearest chapter, for
-    `toc_starts`'s reason: most of the book has no witnessed folio, and a
-    locator that guesses where it cannot know is worse than one that says
-    nothing.
-
-    Level 0 is folded as though it were level 1. Front matter produces no
-    milestone, so it is absent from `MILESTONE_UNITS` — but it is a top-level
-    division of the printed list all the same, and left at its own level the
-    Alphabet would stay open under every chapter that follows it.
+    Level 0 is folded as level 1: left at its own level, the front matter's Alphabet
+    would stay open under every chapter that follows it.
     """
     if folio is None:
         return []
@@ -641,36 +523,25 @@ def printed_head(text: str, entry: dict,
                  mark: re.Pattern = _SET_OFF) -> tuple[str, int] | None:
     """The head `text` prints for `entry` at its very front, and where it ends.
 
-    Returns `(head, end)` — the printed head, and the offset past the mark that
-    sets it off, so a caller can look for the next head in what follows; a
-    footnote marker after the head stops `end` before it, so the marker stays in
-    what follows (`_SET_OFF`). `None`
-    when this block does not open with this entry's title.
+    Returns `(head, end)`: the printed head, and the offset past the mark that sets it
+    off, or before a footnote marker there (`_SET_OFF`). `None` when this block does not
+    open with this entry's title.
 
-    **Anchored at the front, and set off by the printer's own mark.** Both halves
-    matter. Unanchored, a title would match its own mention in running prose;
-    unmarked, the entry `The Sun` would swallow the head of any sentence that
-    begins "The Sun goes down every evening". What licenses the match is that the
-    compositor set this string apart, and the test is exactly that.
+    **Anchored at the front, and set off by the printer's own mark.** Unanchored, a title
+    would match its own mention in running prose; unmarked, the entry `The Sun` would
+    match a sentence that begins "The Sun goes down every evening".
 
-    The entry's own printed `number` may lead the title (`I. — NAMES AND
-    HABITAT.` opens `chI`, whose number is `I`), so both readings are tried; the
-    numberless one second, since a page that prints the numeral is making the
-    stronger claim.
+    The entry's own printed `number` may lead the title (`I. — NAMES AND HABITAT.`), so
+    that reading is tried first.
 
-    Matching is word-sequence equality — stricter than `toc_search`'s set
-    containment, which is right here and wrong there. That function checks a
-    heading a model says it read, where a page carrying extra furniture is
-    ordinary; this one *finds* the heading with no witness but itself, so a title
-    that is merely a subset of what the page prints is not a match.
+    Matching is word-sequence equality, stricter than `toc_search`'s containment: this
+    *finds* the heading with no witness but itself.
     """
     want = _WORD_RE.findall(unicodedata.normalize("NFD", entry.get("title") or "").lower())
     if not want:
         return None
     num = _WORD_RE.findall(unicodedata.normalize("NFD", entry.get("number") or "").lower())
-    # NFD before offsets are taken, and sliced in NFD: the corpus is NFD
-    # throughout (keying spec section 1), so this is identity on real input and
-    # correctness on a caller that hands over something else.
+    # Offsets are taken and sliced in NFD, the corpus's own form.
     nfd = unicodedata.normalize("NFD", text)
     words = [(m.group().lower(), m.end()) for m in _WORD_I.finditer(nfd)]
     for lead in ([num + want] if num else []) + [want]:
@@ -690,9 +561,8 @@ def _next_head(text: str, entries: list[dict]) -> tuple[dict, tuple[str, int]] |
 
     A head set off by the printer's own mark is taken at once. One set off only
     by a period (`_RUN_ON`) is taken **only if another of `entries` follows it**,
-    and that one must in turn end in a mark or lead to one that does. So a chain
-    is anchored at the front and closed by a real mark, and the entry `Wars` does
-    not swallow a sentence that begins "Wars. They were frequent."
+    and that one must in turn end in a mark or lead to one that does, so the entry `Wars`
+    does not swallow a sentence that begins "Wars. They were frequent."
     """
     for e in entries:
         hit = printed_head(text, e)
@@ -709,23 +579,17 @@ def heads_on(text: str,
              entries: list[dict]) -> tuple[list[tuple[dict, str, int, int]], str]:
     """Walk the heads one block prints, front to back, against `entries`.
 
-    Returns the matches and **what is left of the block after them**. The
-    remainder is the caller's answer to a different question: a block with nothing
-    left is a heading and only a heading, which is the one case where the ToC can
-    resolve `MainZone-Other`'s catch-all outright instead of leaving it to a
-    reader.
+    Returns the matches and **what is left of the block after them**. A block with nothing
+    left is only a heading, the one case where the ToC resolves `MainZone-Other`'s
+    catch-all outright.
 
-    A page that opens a chapter opens its first section in the same breath —
-    `1-096` prints `IV. — REINDEER-BREEDING. GROUPS OF REINDEER-BREEDERS. — The
-    domestication …`, two heads and one paragraph — so a single match per block
-    would have to drop one of them. Each match consumes its head and the walk
-    resumes after it, which keeps every match anchored: the second head is at the
-    front of what is left, never found loose in the middle of the prose.
+    One block can print several heads (`1-096`: a chapter's and its first section's).
+    Each match consumes its head and the walk resumes after it, so every match is at the
+    front of what is left, never loose in the prose.
 
-    An entry matches at most once, and `entries` is consumed as it goes. Each
-    match is `(entry, head, start, stop)` — the offsets being into `text`, so a
-    caller can mark the printed head where it stands rather than searching for it
-    again and finding the second occurrence.
+    An entry matches at most once. Each match is `(entry, head, start, stop)`, the
+    offsets into `text` (its NFD), so a caller marks the head where it stands and never
+    searches for it again.
     """
     out, rest, left = [], unicodedata.normalize("NFD", text), list(entries)
     base = 0
@@ -738,7 +602,3 @@ def heads_on(text: str,
         left.remove(e)
         rest = rest[end:]
         base += end
-
-
-# The `boundary` fact comes off `tei/`'s `@part`, where `tei generate` writes it
-# from the two witnesses or a `rulings/seams.md` row.

@@ -187,10 +187,9 @@ def index_forms(forms: dict[str, dict], t: Table) -> dict:
     exact: dict[str, list[str]] = {}
     by_skel: dict[str, list[tuple[str, str]]] = {}
     short: dict[str, list[str]] = {}
-    # A compound's parts are matchable too: the Materials sets `та́н̀ӈен wе́т̀һаw` as
-    # two words where The Chukchee has *Taˊn˙ñɪn-wêˊthaw*. A part points at its
-    # whole form, and the row says it matched a part. A part shorter than
-    # MIN_LETTERS is indexed only when it spells one of the editor's elements.
+    # A compound's parts are matchable too, each pointing at its whole form: the Materials
+    # sets `та́н̀ӈен wе́т̀һаw` as two words where The Chukchee has *Taˊn˙ñɪn-wêˊthaw*. A
+    # part shorter than MIN_LETTERS is indexed only when it spells one of the elements.
     for f in forms:
         for piece in dict.fromkeys([f, *f.split("-")]):
             r = reduce(piece)
@@ -257,14 +256,12 @@ def match(form: str, root: Path, t: Table | None = None,
 
 
 # ---------------------------------------------------------------------------
-# What a reader of the edition is shown beside a form (the editor, 2026-12-23):
-# its counterpart where the other text prints one, and where it prints none, a
-# spelling imputed by the table and marked as such. Neither is a glyph of either
-# page, and neither is stored: both are worked out from the table and the other
-# text's ratified index, `#mz`.
+# What a reader of the edition is shown beside a form: its counterpart where the other
+# text prints one, else a spelling imputed by the table and marked as such. Neither is a
+# glyph of either page, and neither is stored: both are `#mz`.
 
-#: Cyrillic, and the combining marks: what a spelling in the other notation may
-#: not still hold once the table is applied.
+#: Cyrillic: with a combining mark, what a spelling may not still hold once the table is
+#: applied (`impute`).
 _UNMAPPED = re.compile(r"[\u0400-\u052f]")
 
 
@@ -272,13 +269,10 @@ def impute(form: str, t: Table) -> dict:
     """`{spelling, hedged, complete}`: `form` spelled in the other notation by the
     table, each sequence by its first spelling.
 
-    **Nothing here is evidence.** Bogoras never printed this spelling; it is what
-    the table makes of a form the other text does not attest. `hedged` lists the
-    sequences the table gives more than one spelling for (э is *e* or *ê*), whose
-    first was taken. `complete` is False the moment a Cyrillic letter or a mark
-    falls through the table, and then the spelling is not to be shown: one that
-    passed an unmapped glyph along would look like one that handled it
-    (`harness/ipa.py`'s rule, for the same reason)."""
+    **Nothing here is evidence**: Bogoras never printed this spelling. `hedged` lists
+    the sequences the table gives more than one spelling for (э is *e* or *ê*), whose
+    first was taken. `complete` is False where a Cyrillic letter or a mark fell through
+    the table, and then **the spelling is not to be shown**."""
     stem = _nfd(form).split("’")[0]
     low = stem.casefold()
     keys = sorted(t.pairs, key=len, reverse=True)
@@ -324,9 +318,8 @@ def reading(form: str, root: Path, t: Table, oidx: dict,
                 "pages": len(rec.get("refs") or ()), "others": [], "hedged": []}
     m = match(form, root, t, oidx)
     if m["matches"]:
-        # A name is a name there too: `Кэ́lє` is *Keˊlᴇ*, though *keˊlᴇ* is on more
-        # pages. The case of the printed initial picks among the matches, and only
-        # among them; the order within each case is still by pages.
+        # A name is a name there too: `Кэ́lє` is *Keˊlᴇ*, though *keˊlᴇ* is on more pages.
+        # The case of the initial picks first, then the page count.
         cap = _nfd(form)[:1].isupper()
         ms = m["matches"]
         top = next((x for x in ms if x["form"][:1].isupper() == cap), ms[0])
@@ -340,9 +333,9 @@ def reading(form: str, root: Path, t: Table, oidx: dict,
 
 
 # ---------------------------------------------------------------------------
-# What a reader was shown. The editor's ruling (2026-11-16): a reader may see a
-# counterpart before keying, and every form it keyed after seeing one is marked.
-# The mark is derived from what the verb wrote, never from what the reader says.
+# What a reader was shown. The editor's ruling: a reader may see a counterpart before
+# keying, and every form it keyed after seeing one is marked, from what the verb wrote,
+# never from what the reader says.
 
 SHOWN = "counterparts.jsonl"
 

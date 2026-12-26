@@ -4,16 +4,14 @@ Under a text's `readings_publish` ruling (`layout.readings_publish`) a page need
 wait for a human. `ocr publish` lays its proposal into **`llm/ocr/`**, a store of its
 own, and `tei generate` builds from there where `gt/ocr/` holds no page, at `#llm`.
 
-**A third store and not a flag on `gt/ocr/`**, because every frequency table, training
-split and attestation count names `gt/ocr/`. A reading in there would be cited as
-ground truth by all of them; one in here can be cited by none.
+**A store of its own, never a flag on `gt/ocr/`**: every frequency table, training split
+and attestation count names `gt/ocr/`, and would cite a reading in there as ground truth.
 
 **The human's share is `triage`**: every line the reader flagged, every line bearing
-Tier-1 notation, and a random sample of the rest. Measured over *The Chukchee*'s 30,139
-adjudicated lines (2026-12-26), the first two classes are 18% of lines and held 91% of
-the corrections review made. The sample is what the other 82% are judged by, and
-`estimate` is the stop: a text whose sample is worse than its ruling allows publishes
-nothing more.
+Tier-1 notation, and a random sample of the rest. Over *The Chukchee*'s adjudicated lines
+(2026-12-26) the first two classes are 18% of lines and held 91% of the corrections. The
+sample is what the other 82% are judged by, and `estimate` is the stop: a text whose
+sample is worse than its ruling allows publishes nothing more.
 """
 from __future__ import annotations
 
@@ -42,10 +40,9 @@ _Z = 1.96
 def text_source(ref: str, root: Path = Path(".")) -> tuple[Path, str]:
     """`(path, rank)` of the text this page is built from.
 
-    **The rank comes back with the path**, so this is not the blended view the
-    project deleted: no caller can hold the text without holding what it is worth.
-    `gt/ocr/` wherever it holds the page; else `llm/ocr/`, under the ruling only.
-    With neither, the `gt/` path, which does not exist and says so when opened.
+    **The rank comes back with the path**, so no caller holds the text without what it is
+    worth. `gt/ocr/` wherever it holds the page; else `llm/ocr/`, under the ruling only.
+    With neither, the `gt/` path, which does not exist.
     """
     root, name = Path(root), f"{stem_for(norm_ref(ref), root)}.xml"
     gt, llm = root / GT_STORE / name, root / LLM_STORE / name
@@ -101,9 +98,8 @@ def built(ref: str, root: Path = Path(".")) -> str:
     its text, zones or figure boxes were written after it; `orphan`, where the text or
     the zones it was built from are gone; `""` where no page is built.
 
-    Those three files only. A ruling moves pages too, any number of them, and which is
-    not knowable without building: `tei generate --all` answers that, and rewrites only
-    what moved."""
+    Those three files only. A ruling moves pages too, and which is not knowable without
+    building: `tei generate --all` answers that, and rewrites only what moved."""
     root, name = Path(root), f"{stem_for(norm_ref(ref), root)}.xml"
     page = root / "tei" / name
     if not page.exists():
@@ -128,9 +124,8 @@ def triage(ref: str, root: Path = Path(".")) -> dict[int, str]:
     """`{index: class}` for every line the page's proposal keys.
 
     `flagged` (the reader left a note, a class or a native form), `tier1` (bears
-    inventory notation), `sample` (drawn), `plain` (published unseen). The
-    detector behind `tier1` is a floor (`review.tier1_glyphs`), which is one more
-    thing the sample is there to catch.
+    inventory notation), `sample` (drawn), `plain` (published unseen). The detector
+    behind `tier1` is a floor (`review.tier1_glyphs`); the sample catches its misses.
     """
     from .review import load_proposal, tier1_glyphs
     ruling = readings_publish(root)
@@ -180,9 +175,8 @@ def judge(k: int, n: int, drawn: int, limit: float) -> dict:
     """`k` wrong of `n` ruled on, against the ruling's `max_error`.
 
     `stop` where even the interval's low end is over it, `pass` where its high end is
-    within it, and `undecided` between. The third is a real answer: 40 clean lines are
-    consistent with a 9% error rate, and a `pass` there would be a claim nothing
-    supports."""
+    within it, and `undecided` between: 40 clean lines are consistent with a 9% error
+    rate, so a clean sample is not by itself a `pass`."""
     lo, hi = _wilson(k, n)
     state = "stop" if lo > limit else "pass" if hi <= limit else "undecided"
     return {"state": state, "drawn": drawn, "ruled": n, "wrong": k,

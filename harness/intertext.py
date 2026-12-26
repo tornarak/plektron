@@ -1,26 +1,21 @@
 """Links from one text of a workspace into another.
 
-*The Chukchee* cites the 1900 *Materials* 85 times, nearly always by page —
-`Bogoras, Chukchee Materials, p. 350` — and names six of its tales. Both books
-are editions here, so a citation can land on the page it cites.
+*The Chukchee* cites the 1900 *Materials* by page (`Bogoras, Chukchee Materials, p. 350`),
+and both books are editions here, so a citation can land on the page it cites.
 
-**The editor says which text a source is.** An entity card carries
-`- link: text:NAME`, `NAME` a sibling text's folder (`bogoras-materials`), and a
-tale's card `text:NAME/TOC-ID`. Nothing infers it: a card titled like a book is
-not thereby that book's edition.
+**The editor says which text a source is**, and nothing infers it. An entity card carries
+`- link: text:NAME`, `NAME` a sibling text's folder (`bogoras-materials`), and a tale's
+card `text:NAME/TOC-ID`.
 
-**A citation is linked by rule** (`#mz`), at render time and stored nowhere:
-`p. N` (or `pp. N…`) directly after an `<rs>` whose entity has a `text:` link
-becomes a link to wherever folio N of that text is shown. The folio resolves
-through the other text's own locator (`apparatus.locate`), so it lands where
-that edition says the folio is, and a folio it cannot place gets no link —
-plain text, which is what the print gives.
+**A citation is linked by rule** (`#mz`), at render time and stored nowhere: `p. N` (or
+`pp. N…`) directly after an `<rs>` whose entity has a `text:` link becomes a link to
+wherever the other text's own locator (`apparatus.locate`) says folio N is shown. A folio
+it cannot place gets no link.
 
-**The address is resolved, not `/folio/N`.** Each text's static site is crawled
-from its own index, and a folio route nothing in that text links is never
-written; a run is. So the link names the run and its folio anchor, and the
-citing text's build counts the cited text as upstream (`site.upstream`), so a
-folio that comes to be placed later reaches the citing pages at the next build.
+**The address is resolved, never `/folio/N`**: a static site is crawled from its own index,
+so a folio route nothing in that text links is never written, while a run is. The citing
+text's build counts the cited text as upstream (`site.upstream`), so a folio placed later
+reaches the citing pages at the next build.
 """
 from __future__ import annotations
 
@@ -99,11 +94,10 @@ def sources(root: Path) -> dict[str, Path]:
 
 #: An entity link to a source, then its page: `, p. 350`, `, pp. 75- 76`,
 #: `,. p. 120`, `, p 33`. Only the first number is the address.
-#: **Or the page in parentheses after the title**, quoted or not: `my “Chukchee
-#: Materials” (p. 60)` (3-036), `(p. 52)` (1-068) — the one other shape the book
-#: gives a page of the Materials, two citations of the 85.
-#: The span's body may hold no other link: a lazy `.*?` would otherwise stretch
-#: past its own `</a>` to a later one and hand that one's page to this source.
+#: Or the page in parentheses after the title, quoted or not: `my “Chukchee Materials”
+#: (p. 60)` (3-036), `(p. 52)` (1-068).
+#: The span's body may hold no other link: a lazy `.*?` would stretch past its own `</a>`
+#: to a later one and hand that one's page to this source.
 _CITE = re.compile(
     r'(<a class="rs ent[^"]*"[^>]*\bdata-ref="(?P<ref>[^"]+)"[^>]*>'
     r'(?:(?!</?a[\s>]).)*</a>)'

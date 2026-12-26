@@ -1,14 +1,10 @@
-// The zones work-list's behaviour. `LIST` carries the mount prefix and the
-// ref to go back to — this file is a cached static asset served from one
-// place, so neither can be baked into it.
+// The zones work-list. `LIST` carries the mount prefix and the ref to go back to.
 const B = LIST.base;
 const rows = [...document.querySelectorAll('tbody tr')];
 const chips = [...document.querySelectorAll('#filters .chip[data-state], #filters .chip[data-ink], #filters .chip[data-label]')];
 const on = new Set();
 
-// Any-of, not all-of: the question a filter answers here is "which pages have a
-// block quote", not "which have every type I clicked". Selecting two widens the
-// set, which is what the chips look like they do.
+// Any-of, not all-of: selecting a second chip widens the set.
 function apply() {
   let shown = 0;
   for (const tr of rows) {
@@ -33,10 +29,9 @@ for (const c of chips) {
 }
 // ---- selection, and the segmenter over it
 //
-// Shift-click extends from the last box touched, over the rows *as filtered* — so a
-// range means what it looks like on screen rather than what the unfiltered table
-// would have given. `anchor` is the last plain click; shift without one behaves as a
-// plain click, which is what every list in every file manager does.
+// Shift-click extends from `anchor`, the last box touched; shift without one behaves as a
+// plain click. `boxes` skips rows with the `hidden` attribute, which `apply` does not set:
+// a row the filter took off the screen still counts, in a range and in `pickall`.
 const boxes = () => [...document.querySelectorAll("tbody tr:not([hidden]) td.pick input")];
 let anchor = null;
 document.querySelector('tbody').addEventListener('click', e => {
@@ -62,17 +57,13 @@ function countPicked() {
   if (segrun) segrun.textContent = n ? `segment ${n} selected` : 'segment selected';
 }
 
-// Sequential, and for the same reason as the ink pass below: this is GPU work in
-// the process serving the editor. The model is loaded once server-side and stays
-// resident, which is what makes a bulk run worth doing at all — paying the ~5 s load
-// per page is the friction this replaces.
+// Sequential: this is GPU work in the process serving the editor. The model is loaded once
+// server-side and stays resident.
 if (segrun) segrun.addEventListener('click', async () => {
   if (segrun.dataset.busy) return;
   const todo = picked();
   if (!todo.length) { segrun.textContent = 'nothing selected'; return; }
-  // Asks once, before any of it. A whole-book run is a quarter of an hour of GPU
-  // and 832 files, and the count is the only thing that distinguishes it from the
-  // three-page run this button was built for.
+  // Asks once, before a long run: a whole book is a quarter of an hour of GPU.
   const force = !!(document.getElementById('forcebox') || {}).checked;
   const over = todo.filter(b => b.closest('tr').dataset.mz === 'y').length;
   if (todo.length > 20 && !confirm(
@@ -92,18 +83,15 @@ if (segrun) segrun.addEventListener('click', async () => {
         body: JSON.stringify({ref: box.dataset.ref, force})})).json();
       if (r.error) throw new Error(r.error);
       const row = box.closest('tr');
-      // The server decides what to skip, so the reason comes back rather than being
-      // re-derived here — a client that decided for itself would be a second copy of
-      // the rule, and the CLI sweep uses the first one.
+      // The server decides what to skip, by the rule the CLI sweep uses; never here.
       if (r.skipped) {
         skipped++;
         row.title = 'skipped: ' + r.skipped;
         box.checked = false;
       } else {
       row.title = `segmenter: ${r.zones} zones`;
-      // The count is in hand, so the column it belongs in is filled now rather than
-      // left for a reload. An unkeyed row also stops being `todo` — that state is
-      // "nobody and nothing has touched this", and something just has.
+      // Update the row in place. It also stops being `todo`, which means that nobody and
+      // nothing has touched the page.
       const cell = row.querySelector('td.mz');
       if (cell) { cell.textContent = r.zones; row.dataset.mz = 'y'; }
       if (row.dataset.state === 'todo') {
@@ -125,10 +113,8 @@ if (segrun) segrun.addEventListener('click', async () => {
                      + (failed ? ` · ${failed} failed` : '');
 });
 
-// The ink pass, on demand and one page at a time. Sequential rather than parallel:
-// it is CPU-bound raster work in the same process that serves the editor, and a
-// burst of it would make the next page open slowly. Only the pages whose verdict
-// is not on hand are asked — everything else was answered when it was keyed.
+// The ink pass, on demand, over the pages whose verdict is not on hand. Sequential: it is
+// CPU-bound raster work in the process serving the editor.
 const runner = document.getElementById('inkrun');
 const prog = document.getElementById('inkprog');
 if (runner) runner.addEventListener('click', async () => {
@@ -161,8 +147,7 @@ if (runner) runner.addEventListener('click', async () => {
 
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    // Esc clears a filter first, and only leaves the list once it is unfiltered —
-    // otherwise the one keystroke both discards the filter and the page.
+    // Esc clears a filter first, and only leaves the list once it is unfiltered.
     if (on.size) { on.clear(); chips.forEach(c => c.classList.remove('on')); apply(); }
     else location = LIST.back;
   }

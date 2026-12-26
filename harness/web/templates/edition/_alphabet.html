@@ -1,10 +1,7 @@
-{# The alphabet key, as a chart rather than as fifty lines of "as in English".
-
-   Not a list, so this partial ignores `items` and renders `chart` — the store's
-   grids joined to `ipa.RULES`, `ipa.MODERN` and the corpus's own attestation
-   counts. Four witnesses, and **where they disagree all four are shown**: that
-   is the whole reason `MODERN` is a second table rather than a column of the
-   first, and the reason a sort with no IPA value keeps its row and says why. #}
+{# The alphabet key, as a chart. Not a list, so this partial ignores `items` and renders
+   `chart`: the store's grids joined to `ipa.RULES`, `ipa.MODERN` and the corpus's
+   attestation counts. **Where the witnesses disagree all are shown**, and a sort with no
+   IPA value keeps its row and says why. #}
 
 {% macro cell(s) %}
   {%- if s -%}
@@ -33,25 +30,14 @@
     {% for c in row.cells %}<td>{{ cell(c) }}</td>{% endfor %}</tr>
 {% endfor %}
 </table>
-{# The one caption a modern reader most needs, and it is the store's, not this
-   template's — it is a fact about his page, not a rendering choice. #}
 <p class='grid-note'>{{ chart.grids.consonants.note | replace('**','') }}</p>
 {% endif %}
 
 <h4>Every sort</h4>
-{# `imputed` and `modern` are two different claims and are labelled as two.
-   The first is Bogoras's own account of his notation, applied by rule; the
-   second is what a current description calls the same sound. They part
-   systematically — over length on nearly every form, over a whole
-   palatalization series, and over every voiced obstruent — and a reader who
-   cannot see which is which has been handed one answer where there are two. #}
-{# Four columns, not six. The sort and its codepoint are one identity and read
-   as one; the imputed and the modern value are one *question* asked of two
-   witnesses, and stacking them puts the disagreement where a reader meets it
-   rather than a column apart. What is not merged is the labelling: `[…]` is
-   Bogoras's own account of his notation, `/…/` a current description of the
-   language, and the brackets are the standing convention for exactly that
-   difference. #}
+{# `imputed` and `modern` are two different claims and must stay labelled as two: `[…]` is
+   Bogoras's own account of his notation, applied by rule; `/…/` is what a current
+   description calls the same sound. They part systematically, over length, a
+   palatalization series and every voiced obstruent. #}
 <table class='alpha-sorts'>
   <thead><tr>
     <th class='c'>sort</th><th class='c'>value</th>
@@ -60,9 +46,8 @@
   <tbody>
   {% for r in chart.sorts %}
   <tr id='{{ r.anchor }}'>
-    {# Each part of the codepoint on its own line: `c + U+030C + U+02D9` is a
-       base and two marks, and reading it as a sequence is the point — the
-       sorts that look alike are the ones that differ by one of these. #}
+    {# Each part of the codepoint on its own line, `c + U+030C + U+02D9`: sorts that look
+       alike differ by one of these. #}
     <td class='sort-cell'><span class='sort'>{{ r.sort }}</span>
       {% for part in r.codepoint.split(' + ') %}<span
         class='code'>{{ part }}</span>{% endfor %}</td>
@@ -101,8 +86,8 @@
 
 {% if chart.notes %}
 <h4>How the forms are said</h4>
-{# From Mythology's folio 4, below its key: rules about the language rather than
-   about the notation. Another volume's, and marked as such on every line. #}
+{# From Mythology's folio 4, below its key: rules about the language, not the notation.
+   Another volume's, and marked as such on every line. #}
 <ul class='alpha-notes'>
 {% for n in chart.notes %}<li><span class='g-key'>{{ n.key }}</span>
   {{ n.text }}</li>{% endfor %}

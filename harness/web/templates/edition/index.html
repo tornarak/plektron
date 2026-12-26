@@ -4,17 +4,12 @@
 {% import "edition/_bilingual.html" as bi %}
 {% block title %}{{ work.short }}{% endblock %}
 
-{# The book's outline, in the binding's order — `edition._outline` says how the
-   two orders are reconciled and what each row kind is. This is the printed
-   Contents with everything that is *not* in a chapter standing between the
-   chapters: the covers, the front matter, the blanks, the map, a plate bound
-   outside any run. The flat list this replaced was scan numbers with a word
-   beside each, and the book's own shape was invisible in it.
+{# The book's outline, in the binding's order: the printed Contents with everything that is
+   *not* in a chapter standing between the chapters. `edition._outline` says how the two
+   orders are reconciled and what each row kind is.
 
-   Row classes are `_toc.html`'s — `.toc-title`, `.toc-num`, `.page-no` — so
-   the three renderings of one store share their vocabulary and their link rule:
-   a section links to the heading where the text opens it, else to the folio
-   where a witness places it, and where neither does the title is not a link. #}
+   Row classes are `_toc.html`'s. A section links to the heading where the text opens it,
+   else to the folio where a witness places it, else its title is not a link. #}
 
 {# One Contents entry's own label: numeral, title, folio. #}
 {% macro label(n) -%}
@@ -27,23 +22,15 @@
     class='page-no'>{{ n.page_start }}</span>{% endif %}
 {%- endmacro %}
 
-{# Where a row is: **the folio where one is known, else the scan.** A reader
-   locates a division by the page the book prints, as the Contents does; the
-   scan index is the binding's, and is shown only where the leaf prints no folio
-   anyone has witnessed — the covers, the Contents, a plate. It stays on the
-   folio as its title. A row is located by its first leaf, as a Contents entry
-   is: a page joined to the division before it does not add a second number.
-   Floated right, after the title and the tags, so a row reads title, tags,
-   number. #}
+{# Where a row is: the folio where one is known, with the scan as its title, else the scan.
+   A row is located by its first leaf, as a Contents entry is. #}
 {% macro at(ref, url, folio=None) -%}
   <span class='ol-at'>{% if folio %}<a class='page-no' href='{{ url }}'
     title='scan {{ ref }}'>{{ folio }}</a>{% else %}<a class='ref'
     href='{{ url }}'>{{ ref }}</a>{% endif %}</span>
 {%- endmacro %}
 
-{# A division's sections, nested as the Contents nests them. All of them: this
-   is the contents page, and a contents page that folds its sections away is a
-   list of chapter titles. #}
+{# A division's sections, all of them, nested as the Contents nests them. #}
 {% macro sections(nodes) %}
 {% if nodes %}
 <ul class='sections'>
@@ -54,10 +41,8 @@
 {% endif %}
 {% endmacro %}
 
-{# A top-level division's heading row. `url` is where the row sends a reader —
-   the run, or the page the folio index opened the division on — and the
-   division's own folio link is dropped for it, since the two would be one
-   target twice. #}
+{# A top-level division's heading row. `url` is the run, or the page the folio index opened
+   the division on, and stands for the division's own folio link. #}
 {% macro division(n, url) -%}
   <a class='toc-title' href='{{ url }}'>{% if n.number
     %}<span class='toc-num'>{{ n.number }}.</span> {% endif %}{{ bi.title(n, lang) }}</a>
@@ -73,8 +58,7 @@
   else %}<h1>{{ work.title }}</h1>{% endif %}
   {% if work.author or work.date %}<p>{{ work.author }}{%
     if work.author and work.date %}, {% endif %}{{ work.date }}</p>{% endif %}
-  {# The text's one declared picture, the landing's: an editor's choice
-     (`project.json` `image`), so a text that declares none shows none. #}
+  {# The text's one declared picture (`project.json` `image`), the landing's. #}
   {% if cover %}<figure class='index-cover'><a href='{{ cover.full }}'
     data-lightbox='{{ cover.full }}' data-full='{{ cover.full }}'
     data-caption='{{ cover.caption }}'><img src='{{ cover.src }}'
@@ -121,11 +105,9 @@
     {% for n in row.nodes %}{{ sections(n.children) }}{% endfor %}
   </li>
 {% elif row.kind == 'toc' %}
-  {# Nothing places it: no run opens it and no served leaf prints its folio. It
-     keeps its place in the Contents and says so, rather than being hung on the
-     nearest leaf. #}
-  {# A division above the run level (`_run_level`) is a heading over the runs
-     that follow it, not a destination, so it is never "not located". #}
+  {# Nothing places it: no run opens it and no served leaf prints its folio. It says so, and
+     is never hung on the nearest leaf. A division above the run level (`_run_level`) is a
+     heading over the runs that follow it, so it is never "not located". #}
   <li class='ol-toc{{ ' ol-head' if row.nodes and row.nodes[0].heading_only }}'>
     {% for n in row.nodes %}{{ label(n) }}
     {% if not n.heading_only %}<span class='leaf-tag'>not located</span>{% endif %}

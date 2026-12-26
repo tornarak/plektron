@@ -3,26 +3,20 @@
 {% block title %}review {{ ref }}{% endblock %}
 
 {% block styles %}
-{# Three knobs, as CSS variables so the in-page steppers can move them without a
-   reload and the server flags only decide where they start. `--fs` is the entry
-   text; `--bl` is how many lines the box holds before it grows, which is a
-   separate want from size — Brill's small eye means a comfortable reading size
-   still leaves a one-line box looking cramped. Inline because they are the one
-   per-request part of the sheet. #}
+{# The per-request part of the sheet, as CSS variables the in-page steppers can move: the
+   server flags only decide where they start. `--fs` is the entry text's size, `--bl` how
+   many lines the box holds before it grows. #}
 <style>:root{--f:{{ type.font | safe }};--fs:{{ type.size }}px;--bl:{{ type.box_lines }}}</style>
 {% if inline %}
-{# The `--html` file is opened straight off the filesystem, where `/static/…`
-   resolves to nothing. Standalone means standalone: the sheet and the script go
-   in the file. Served, they are links and the browser caches them. #}
+{# The `--html` file is opened straight off the filesystem, where `/static/…` resolves to
+   nothing, so the sheet and the script go in the file. #}
 <style>{{ inline.css | safe }}</style>
 {% else %}<link rel="stylesheet" href="{{ static }}/css/review.css">{% endif %}
 {% endblock %}
 
 {% block body %}
 {% if queue and queue | length > 1 %}
-{# The session strip. Deliberately plain and above everything: it is the only
-   thing on the page that is not about the page, and a reviewer who loses track
-   of which ref they are keying is the failure it prevents. #}
+{# The session strip, so a reviewer cannot lose track of which ref they are keying. #}
 <div class=q><span class=qlab>this session:</span>
 {%- for q in queue %}
   {%- if q.ref == ref %}<span class=cur>{{ q.ref }}</span>
@@ -58,9 +52,6 @@ this book, so on a glyph the image is the sole witness — and a line the two ag
 on can still have both of them wrong.</div>
 {% endif %}
 
-{# **Type controls, live.** The flags decide where the page starts; these decide
-   where it ends up, because the right size for a face is a thing you find by
-   looking at it against a crop rather than by predicting it at a command line. #}
 <div class=type><b>Type:</b>
 <button class=tb data-var=fs data-by='-1'>A−</button>
 <button class=tb data-var=fs data-by='1'>A+</button>
@@ -95,24 +86,20 @@ line {{ ln.idx }} · {{ ln.line_id }}
 <span class=editflag id="ef{{ ln.idx }}"
   style="display:{{ 'inline' if ln.edited else 'none' }}"> · <b>edited</b></span></div>
 {{- cp_lines(ln) }}
-{# The crop is an `<img>` off disk, not a base64 background. `loading=lazy` so a
-   400-line page does not fetch every crop before showing anything, and the
-   dimensions are attributes so the box reserves its height before the image
-   paints — which is what the generated CSS rule used to do. #}
+{# The dimensions are attributes so the box reserves its height before the lazy image
+   paints. #}
 <img class=crop src="{{ ln.crop }}" width="{{ ln.w }}" height="{{ ln.h }}"
      loading=lazy alt="scan of line {{ ln.idx }}">
-{# The value is carried in `data-text` and assigned by script on load, not
-   written as element content. `autocomplete=off` asks the browser not to restore
-   it; the JS assignment is what guarantees it. #}
+{# The value is carried in `data-text` and assigned by script on load, never written as
+   element content: `autocomplete=off` only asks the browser not to restore an old one,
+   the assignment guarantees it. #}
 {# A line that stands carries `data-sline`, not `data-line`, and is read-only:
    `collect()` posts `[data-line]` alone, so it reaches no `decision.json` until
    overrule renames the attribute. #}
 <textarea {{ 'data-sline' if ln.stands else 'data-line' }}="{{ ln.idx }}" rows=1
   spellcheck=false autocomplete=off{% if ln.stands %} readonly{% endif %}
   data-text="{{ ln.full }}" data-proposed="{{ ln.proposed }}"></textarea>
-{# Everything under the reading is one row: the machine's account of the line on
-   the left, the human's on the right. They are read at different moments — the
-   left while keying, the right when ruling. #}
+{# The machine's account of the line on the left, the human's on the right. #}
 <div class=meta><div class=metaL>
 {% if ln.marks %}<div class=cp>{{ ln.marks }}</div>{% endif %}
 <div class=ref>{{ source }}: {{ ln.catmus or '(empty)' }}</div>
@@ -120,15 +107,11 @@ line {{ ln.idx }} · {{ ln.line_id }}
 {% if ln.typed %}<div class=astyped>as typed: {{ ln.typed_html | safe }}</div>{% endif %}
 {% for k, v in ln.extra %}<div class=note>{{ k }}: {{ v }}</div>{% endfor %}
 </div>
-{# The adjudicator's note, opt-in per line. A textarea on all 45 lines would be
-   45 empty boxes competing with the 45 that matter, so it starts as a button and
-   becomes a field only when asked for — and a line that already carries one
-   renders open, since a note nobody can see is not a record. #}
+{# The adjudicator's note: a button until asked for, but a line that already carries one must
+   render open. #}
 <div class=hn>
 <button type=button class=hnb data-line="{{ ln.idx }}"{% if ln.hnote %} hidden{% endif %}>+ note</button>
-{# The two verdicts that recur. Always visible, unlike `+ note`: their whole point
-   is being reachable in one click, and a line that already carries a note is
-   exactly where overwriting it with one is most useful. #}
+{# The two verdicts that recur, always visible: one overwrites a note already there. #}
 <div class=qns><button type=button class="hnb qn" data-note="fine">fine</button>
 <button type=button class="hnb qn" data-note="speck">speck</button></div>
 <textarea class=hnt data-note="{{ ln.idx }}" rows=1 spellcheck=false
@@ -136,8 +119,6 @@ line {{ ln.idx }} · {{ ln.line_id }}
 </div></div>
 {% endfor %}
 
-{# Fixed to the bottom of the viewport, and the save controls live in the same
-   panel: two floating widgets competing for the corner is one too many. #}
 <div id=pal><div id=pgroups>
 {% for grp in palette %}
 <div class=pgrp><div class=plabel>{{ grp.label }}</div><div class=pkeys>
@@ -153,9 +134,8 @@ line {{ ln.idx }} · {{ ln.line_id }}
 <span><button id=t1p>&uarr;</button>
 <button id=t1n>&darr; tier-1 ({{ t1 | length }})</button>
 <button id=sv>Save</button>
-{# With a queue, "finish this page" and "finish the session" stop being the same
-   act, and the button says which one it is about to do rather than leaving the
-   reviewer to infer it from how many pages they remember keying. #}
+{# With a queue, finishing this page and finishing the session are different acts, and the
+   label says which this is. #}
 <button id=dn title="{{ done_title }}">{{ done_label }}</button></span></div>
 <div class=tags>alt-p shows/hides the keyboard panel (overrides kbd on/off) ·
 ctrl-space toggles kbd · off = plain typing · alt-j / alt-k walk tier-1 lines</div>
@@ -163,10 +143,9 @@ ctrl-space toggles kbd · off = plain typing · alt-j / alt-k walk tier-1 lines<
 {% endblock %}
 
 {% block scripts %}
-{# `REF` travels in every save and every done. The server could track a "current
-   page" instead, but that is state the browser can contradict — a second tab, a
-   back button, a reload after navigating — and the failure it would produce is
-   one page's adjudicated text written into another page's decision.json. #}
+{# `REF` must travel in every save and every done. A "current page" kept by the server is
+   state a second tab or a back button can contradict, and would write one page's
+   adjudicated text into another page's decision.json. #}
 <script>const KEYS={{ kbd_keys | tojson }},
 REF={{ ref | tojson }},REF_BASE={{ base | tojson }};</script>
 {% if inline %}<script>{{ inline.js | safe }}</script>

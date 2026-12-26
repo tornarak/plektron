@@ -1,40 +1,28 @@
-{# A Tier-1 form's card.
-
-   **It waits on nobody's word.** Americanist
-   notation is phonetic, so the pronunciation follows from the form by rule
-   without anyone knowing what language it is in; the pages and the printed
-   lines come from adjudicated ground truth. So a form nobody has written a word
-   about still renders as something worth reading, and what an entry adds is the
-   one thing nothing can derive — an editor's note.
-
-   Nothing here is stored. The languages, the attesting pages and the note come
-   from three different stores and are re-read on every request, so the card
-   fails rather than goes stale. #}
-{# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. An
-   address that is no form's never reaches here: the route answers it with a 404,
-   since rendering a string as a headword with an imputed pronunciation under it
-   would be inventing a word. #}
+{# A Tier-1 form's card, which needs no entry: the pronunciation follows from the form by
+   rule, and the pages and printed lines from ground truth. An entry adds only an
+   editor's note. Nothing here is stored; the languages, the attesting pages and the note
+   are re-read from their stores on every request. #}
+{# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. An address that
+   is no form's must never reach here (the route answers 404): a string rendered as a
+   headword would be an invented word. #}
 {% set h = card_h | default('h4') %}
-{# `lang` only where one is known. An empty `lang=""` is not "no language" to a
-   screen reader or a font stack — it is a claim that the element has no language
-   at all, which is a different and wrong thing to say about a word in the language
-   nobody has judged yet. #}
+{# `lang` only where one is known: an empty `lang=""` claims the word has no language,
+   which is wrong of one nobody has judged yet. #}
 <{{ h }}{% if lang %} lang='{{ lang }}'{% endif %} class='tier1'>{{ form }}</{{ h }}>
 {% if langs %}<div class='meta'>
 {%- for l in langs %}{{ l.name }} · <code>{{ l.code }}</code>
 {%- if not loop.last %} + {% endif %}{% endfor %}</div>{% endif %}
 {% include "edition/_ipa.html" %}
 
-{# What the language table says the form means (`_reading`): the book's words
-   in quotes, then the note on them, and the rank as the small tag a property
-   carries (`.resp`): a model's at every rank, nobody proofreading them. #}
+{# What the language table says the form means (`_reading`): the book's words in quotes,
+   then the note on them. Tagged `#llm` whatever its row's rank, since nobody proofreads
+   them. #}
 {% if reading %}
 <div class='gloss reading'>{% if reading.gloss %}“{{ reading.gloss }}”{% endif %}
 {%- if reading.gloss and reading.note %} — {% endif %}{{ reading.note }}
 <span class='resp' title="a model's reading of the page, checked by no one">#llm</span></div>
 {% endif %}
-{# The entries the form names, as the encyclopedia's alias table says (`_named`):
-   the road from the word to the thing, which the page's own link already takes. #}
+{# The entries the form names, as the encyclopedia's alias table says (`_named`). #}
 {% if names %}
 <div class='meta'>names {% for n in names %}<a class='rs ent' data-ref='{{ n.id }}'
 href='{{ n.url }}'>{{ n.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</div>
@@ -50,8 +38,6 @@ data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
 {% endif %}
 
 {% if note %}
-{# No "first read on": the printed-lines list below names every page the form
-   occurs on, derived from `gt/ocr/` on every load. #}
 <div class='gloss'>{{ note | safe }}{% if rec and rec.status != 'ratified' %} <span
 class='pill {{ rec.status }}' title="the editor's note, not yet ratified">{{ rec.status }}</span>{% endif %}</div>
 {% endif %}
@@ -61,8 +47,7 @@ class='pill {{ rec.status }}' title="the editor's note, not yet ratified">{{ rec
 href='{{ base }}/{{ addr.lexicon(rec.see) }}'
 title='a pointer, not a claim that the two are one word'>{{ rec.see }}</a></div>
 {% endif %}
-{# The inverse is derived rather than written back: a hand-maintained pair of
-   pointers is two facts that will disagree. #}
+{# The inverse of `see`, derived and never written back. #}
 {% if seen_by %}
 <div class='meta'>pointed at by {% for f in seen_by %}<a class='tier1 lex'
 data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
@@ -75,9 +60,7 @@ href='{{ base }}/page/{{ r }}'>{{ r }}</a>{% if not loop.last %}, {% endif %}
 {%- endfor %}</div>
 {% endif %}
 
-{# `lexicon lookup`'s reasoning, and why the card is worth reading before
-   anybody has written about the form: `Kuluˊči` alone is a string, "south of
-   Kuluˊči Bay" is a place. #}
+{# The form in its lines: `Kuluˊči` alone is a string, "south of Kuluˊči Bay" is a place. #}
 {% if lines %}
 <div class='meta'>printed on:</div>
 <ul class='lines'>{% for l in lines %}

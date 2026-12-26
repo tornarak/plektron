@@ -1,29 +1,12 @@
-"""Mechanical detectors (charter, 'Transcription Detection').
+"""Mechanical detectors (CLAUDE.md, 'Transcription Detection').
 
 Union: inventory-glyph match ∪ word-medial [AEIL] ∪ dot-above-g ∪
 apostrophe-adjacency ∪ English-lexicon miss, plus quote/bracket balance.
-All heuristic triage — the numerator is a floor by construction; unmarked
-ASCII inventory members (c, s, j, x) are invisible here and always will be.
+All heuristic triage, and a floor: unmarked ASCII inventory members (c, s, j, x)
+are invisible here.
 
-One member of that union is not like the others. `dot_above_g` is a **trap**
-detector: the inventory glyph is g+U+0323 (dot *below*), and g+U+0307 is its
-lookalike, so a hit reports a keying error rather than a non-English token. It
-therefore does not earn the lexicon suppression the others do — see
-NON_ENGLISH_HITS.
-
-`detect_all` returns those as **two** lists, `tokens` and `balance`, because
-they are two record shapes — `{type, index, token}` and
-`{type, paragraph, detail}`. Interleaved they would be a ragged table, which
-the tabular encoder cannot collapse; see emit.py.
-
-`index` is the ALTO line identity, not a position in a list of lines — see
-`detect_all` for why the position it replaced was worse than no number.
-
-The floor is a floor, but it is not an excuse for noise above it. A detector
-that fires on ordinary English is worse than one that stays quiet, because it
-buries the real hits and — where a hit suppresses a later check — masks them
-outright. Hence the word-boundary guard on MEDIAL_CAPS, the edge-only
-punctuation stripping in `lexicon_miss`, and the whitelist.
+A detector must not fire on ordinary English: that buries the real hits and, where a
+hit suppresses a later check, masks them.
 """
 from __future__ import annotations
 
@@ -41,131 +24,49 @@ from .layout import stem_for
 from .parallel import ptrack
 from .russian import lemma
 
-# **The tables this module reads are data, not constants**: a text's `keying.Rules`,
-# composed from its workspace's `config/keying.json` and its own (`keying.py`). The
-# notes below say why each table is shaped as it is; the keys they name are
-# `rules.inventory`, `rules.lookalikes`, `rules.tier1_traps`, `rules.mark_license`
-# and `rules.orthographic_bases`.
+# **The tables this module reads are data**: a text's `keying.Rules`, composed from its
+# workspace's `config/keying.json` and its own (`keying.py`). Why each is shaped as it is:
 #
-# Marked inventory glyphs (keying spec §2), NFD bases + combiners + atomics: `inventory`.
-# U+0121 is deliberately absent, and the absence is the fix rather than an oversight.
-# It decomposes canonically to g+U+0307, and `detect_all` NFD-normalizes every line
-# *before* consulting this set, so a single-codepoint member could never match; it sat
-# here reporting coverage it did not have. DOT_ABOVE_G tests the sequence instead,
-# which is where that trap belongs anyway, since U+0121 is not an apostrophe
-# lookalike and flagging it here would duplicate the hit under a misleading name.
-# The triage set itself is `lookalikes`.
-
-# What a trap glyph *displaces*, inside a Tier-1 form. `LOOKALIKES` says a character
-# is suspicious; this says what was meant, which is what lets a check reconstruct the
-# form the reader intended and look it up in the store. That turns a wrong glyph from
-# something that hides a page into something that identifies it.
+# `inventory`: the marked glyphs (keying spec §2), NFD bases + combiners + atomics.
+# U+0121 must stay out: it decomposes to g+U+0307 and every line is NFD before the set is
+# consulted, so it could never match. DOT_ABOVE_G tests the sequence.
 #
-# **The failure this exists for.** A Tier-1 form keyed with U+2019 carries no
-# inventory member, so `bears_inventory` is false, so the page reports `tokens: 0,
-# types: 0` and every arm of `proposal marks` goes quiet \u2014 indistinguishable from a
-# page of plain English. `3-024` keyed `Ta\u2019lo` eight times that way and `3-199` keyed
-# `Ke\u2019rek` twice, two hundred pages and one documented post-mortem apart. Neither was
-# findable by any instrument; both were caught by someone reading the reader's prose.
+# `tier1_traps`: what a trap glyph *displaces* inside a Tier-1 form, so a check can
+# reconstruct the form that was meant and look it up. Without it a form keyed with U+2019
+# carries no inventory member, and its page reads as plain English to every arm of
+# `proposal marks` (`3-024`, `3-199`). `test_lookalike_scope.py` holds it to
+# `validate.LOOKALIKE_GREPS`. U+02E2 is absent because it traps U+1D4B *or* U+1D49 and a
+# reconstruction needs one target. U+0027 is in because §2.1/§3 allow no straight
+# apostrophe in a Tier-1 span; U+2013 because a numeric range is a compound joiner, not a
+# §2.11 dash; U+0131 because §2.3 licenses only ɪ.
 #
-# Held against `validate.LOOKALIKE_GREPS` by `test_lookalike_scope.py`. That table
-# states the same pairs as prose ("U+2019 traps U+02CA") and is the Tier-1-scoped
-# worklist; this one is machine-readable so a fold can use it. Two copies with a gate
-# between them, which is this repo's idiom for VERBS.md and the CLI tree alike; what
-# it forbids is two copies with a comment between them.
+# `mark_license` (other modules' `MARK_LICENSE`; keying spec §2.6): a **closed allow-list
+# per mark**. The mark may sit on these bases and nowhere else, and a base is added only
+# on attestation the editor has stamped, never on symmetry. **Not triage**: a violation is
+# a sequence the notation does not contain, so it is an error and can block a write. Only
+# marks the spec rules on have a row; never invent one by analogy from the corpus.
+#   Breve on j is refused: `1-073` prints ǰ three times, and one misread as a breve
+#   survived review.
+#   Cyrillic и is licensed for the breve because й decomposes to и + U+0306 under NFD. It
+#   is an entry rather than a "Latin bases only" test, which would skip unforeseen bases
+#   silently.
+#   U+0308 must have **no** row. The licence is a hard gate (`corpus normalize`, `tei
+#   validate`, `ocr restore`), and ö/ü/ï are ordinary in the European names the book
+#   prints. keying_spec.md at `Nordenskiöld`: "Gate: none."
 #
-# U+02E2 is deliberately absent: it traps U+1D4B *or* U+1D49, and a reconstruction
-# needs one target. A two-way trap stays a worklist line. The table is `tier1_traps`:
-# U+2019 is the one that has actually cost pages twice; U+0027 because \u00A72.1/\u00A73 allow
-# no straight apostrophe in a Tier-1 span, ever; U+2013 because a numeric range is a
-# compound joiner, not a \u00A72.11 dash; U+0131 because \u00A72.3 licenses only \u026A.
-
-# Mark\u2013base licensing (keying spec \u00A72.6), as a **closed allow-list per mark**: the
-# mark may sit on these bases and nowhere else. Closed rather than a deny-list because
-# the spec says so outright — the breve is productive as a length mark, so further
-# bases may be licensed, but "only on attestation the editor has stamped, never on
-# symmetry". A deny-list would silently admit every base nobody had thought of.
-#
-# Unlike everything else in this module this is **not triage**. A detector answers
-# "worth a look"; this answers "impossible", so it is reported as an error and not a
-# flag, and it is the one check here that can block a write. The distinction matters
-# because an unlicensed mark has no reading to adjudicate: `\u026A` + breve is not a hard
-# case between two glyphs, it is a sequence the notation does not contain.
-#
-# Only marks the spec actually rules on appear. The others (U+0302, U+0303, U+030C,
-# U+0323, U+0308, U+0304) have no licensing table yet, and inventing one by analogy
-# from the corpus is precisely what \u00A72.6's last paragraph forbids.
-#
-# `j` is why this exists as code. `1-073` prints \u01F0 three times in `Ne\u01F0-`, `\u00D1e\u02CArg\u0323e\u01F0-`
-# and `Qu\u02CAule\u01F0-`; a reading pass took the mark for a breve, and review corrected two
-# of the three and missed the third — one page, one form, three occurrences, and the
-# inconsistency survived a human pass because nothing compared them. Breve-on-j is now
-# unrepresentable rather than merely wrong.
-#
-# Cyrillic \u0438 is licensed for the breve, and it is not a \u00A72.6 widening. \u0439 is a letter
-# of the Russian alphabet whose *canonical* decomposition is \u0438 + U+0306, so NFD turns
-# every Russian word carrying one into a base+mark sequence that asserts nothing an
-# editor read off a letterform \u2014 the licensing question \u00A72.6 asks does not arise.
-# (\u0451 = \u0435 + U+0308 is the same case and needs no entry, since U+0308 has no table.)
-#
-# It is an entry in the allow-list rather than a script test in `unlicensed_marks`,
-# and that was a deliberate call against the tidier-looking alternative. "Consult the
-# table only for Latin bases" states the scope more honestly but decides it by
-# inference, and the corner cases are unbounded \u2014 marks after digits, punctuation and
-# spacing bases, Greek, mixed-script transliteration \u2014 each one a silent skip rather
-# than a loud error. An explicit set has exactly the members it has. The comment can
-# carry the nuance; the code should stay dumb.
-#
-# `edition/authorities.json` \u2014 73 bibliography entries, most printed twice, once in
-# pre-1918 Russian \u2014 is what exposed this: 72 errors, no readings.
-# The bases on which a mark is ordinary European or Russian orthography rather than
-# notation an editor read off a letterform. `proposal_check._notation_codepoints`
-# reads it to decide what a `resolved` field must account for: that field is an
-# account of a mark the reader *settled at the raster*, so asking for one about \u0439 in
-# a Russian title or \u00FC in a German one demands an invented account, indistinguishable
-# from a real one. `MARK_LICENSE` reads the breve row for the opposite purpose. One
-# source, so the two cannot drift apart about which bases those are.
-#
-# **An exclusion list, not a licensed-base list, and that is the whole point.** A
-# diaeresis on a base named nowhere here is still counted, so a novel one is a loud
-# question rather than a silent skip \u2014 the same call `MARK_LICENSE` makes below
-# against a "consult the table only for Latin bases" script test.
-#
-# Measured off `gt/ocr`, not assumed. Diaeresis: \u00E4 162, \u00C4 8, \u00EB 1 are Tier-1 (\u00A72.3,
-# and the alphabet key on `1-030` sets no other base); \u00F6 34, \u00FC 6, \u00DC 1 are
-# Nordenski\u00F6ld, M\u00FCller and L\u00FCtke, and \u00EF 2 is `Ma\u00EFn` on `1-175`, hiatus in a Russian
-# river name. The one \u00EB is `Ge\u00EBk Land` on `1-048`, beside `Ve\u1D4B\u00F1` on the same line \u2014
-# Tier-1, which is why `e` is absent here and `a` with it. The table is
-# `orthographic_bases`: the breve on \u0438/\u0418 (\u0439/\u0419), never u/i, which are sorts (\u016D \u00A72.2,
-# \u012D \u00A72.6); the diaeresis on o O u U i I, never a/e, which are sorts (\u00A72.3).
-#
-# The licence is `mark_license`, and its breve row holds the orthographic bases too
-# \u2014 `keying._check` refuses an orthographic base the mark is not licensed on.
-# U+0308 deliberately has **no** `MARK_LICENSE` row, and adding one would be a
-# defect rather than the next tidy step. `MARK_LICENSE` is a hard gate \u2014 `corpus
-# normalize` exits 1, `tei validate` raises, `ocr restore` refuses to write \u2014 and
-# the diaeresis's non-Tier-1 bases are ordinary Latin vowels that European names
-# use freely, so a row would fail on all 43 attested \u00F6/\u00FC/\u00DC/\u00EF. keying_spec.md says
-# the opposite in as many words at `Nordenski\u00F6ld`: "Gate: none." The breve can be
-# gated only because its non-Tier-1 bases are a closed foreign-script pair.
-
-
-# The licensed marks as one character class, so *finding* them is a C-level scan
-# rather than a dict lookup per character.
-#
-# This runs over every character of every scoped file on a corpus `normalize`, and
-# the table has **one** entry — so it was making 5.7 M `dict.get` calls to locate
-# occurrences of a single codepoint, and accounted for 57% of the gate's runtime.
-# Derived from the table rather than written out beside it, so adding a mark cannot
-# leave the two disagreeing: `rules.licensed_marks`.
+# `orthographic_bases`: the bases on which a mark is ordinary European or Russian spelling
+# rather than notation. `proposal_check._notation_codepoints` reads it so that `resolved`
+# need not account for й in a Russian title or ü in a German one. **An exclusion list**: a
+# mark on a base not named here still counts, so a novel one is a loud question. The breve
+# on и/И, never u/i, which are sorts (ŭ §2.2, ĭ §2.6); the diaeresis on o O u U i I, never
+# a/e, which are sorts (§2.3; `Geëk Land`, `1-048`, is Tier-1). `keying._check` refuses an
+# orthographic base the mark is not licensed on, so the breve's are in both tables.
 
 
 def unlicensed_marks(text: str, rules: Rules) -> list[dict]:
     """Every combining mark sitting on a base its licence does not cover.
 
-    Assumes NFD, so a base is simply the character before the mark. A mark in
-    initial position has no base at all and is reported the same way — it cannot be
-    licensed by anything, and it is a real corruption rather than a keying choice.
+    A mark in initial position has no base and is reported too.
     """
     text = unicodedata.normalize("NFD", text)
     out = []
@@ -186,81 +87,37 @@ def unlicensed_marks(text: str, rules: Rules) -> list[dict]:
     return out
 
 
-# keying_spec.md §2.1 and §3: U+0027 has no use inside a Tier-1 span — the p. 10
-# key's spirant and pause marks have never been seen in the corpus, and a raised
-# comma-shaped mark there is stress U+02CA. So every straight apostrophe in a
-# Tier-1 token is an error, whatever sits beside it. An earlier version passed
-# one silently after b/p/d/t/g/k (the key's spirant environment) and
-# downgraded V_V to advisory; both were licences for a mark nobody has ever
-# read, and `3-004` alone put the mistyped-for-stress error on 30+ lines.
-
-
 def apostrophe_licensing(text: str) -> list[dict]:
     """Every U+0027 in `text`, each reported as 'unlicensed' with its context.
 
-    One kind only, kept as a dict for the callers that key on it: there is no
-    position inside a Tier-1 span where the codepoint is licensed (§2.1).
+    No position inside a Tier-1 span licenses it, the p. 10 key's spirant environment
+    (after b/p/d/t/g/k) included: those marks have never been seen in the corpus, and a
+    raised comma-shaped mark there is stress U+02CA (keying_spec.md §2.1, §3).
     """
     nfd = unicodedata.normalize("NFD", text)
     return [{"kind": "unlicensed", "context": nfd[max(0, i - 10):i + 10]}
             for i, ch in enumerate(nfd) if ch == "'"]
-# There is deliberately no SMART_QUOTES detector. Curly quotes are what the book
-# prints, and under the Tier-1-scoped ASCII policy (keying spec section 1) English
-# prose reproduces them, so a flag here fires on correct text: the noise this
-# module's docstring warns about. The rule that survives is narrow, that inside a
-# Tier-1 span U+2019 traps U+0027, and it can only be enforced where the language is
-# known. Plain text carries no markup, so it lives in
-# validate.LOOKALIKE_GREPS against the TEI instead.
-# Word-*medial*: an ASCII capital A/E/I/L inside a token, where a small-cap
-# ᴀ/ᴇ/ɪ/ʟ was meant (keying spec §5.4). The first character of a token is
-# excluded, or every capitalised English word beginning A/E/I/L ("English",
-# "Iron", "Later") fires — noise, and, because a hit used to suppress the
-# lexicon check, a mask over real signal.
+
+
+# No SMART_QUOTES detector: English prose reproduces the print's curly quotes (keying
+# spec §1), so one would fire on correct text. U+2019 inside a Tier-1 span is caught
+# where the language is known, by `validate.LOOKALIKE_GREPS` over the TEI.
 #
-# **A Tier-1-exclusive character counts as word-internal and as a lowercase
-# neighbour**, and that is what the two branches below are for. `2-034`'s `Lo`,
-# in a stressed hyphenated compound and corrected to small-cap ʟ by review, sits
-# immediately after a stress mark: not a letter, so a plain `(?<=[a-z])` missed
-# it. The stress mark is not a word boundary — it is part of the word, and it
-# occurs nowhere but inside a Tier-1 form, so it stands in for a lowercase letter
-# exactly.
+# `rules.medial_caps`: an ASCII capital A/E/I/L inside a token, where a small-cap ᴀ/ᴇ/ɪ/ʟ
+# was meant (keying spec §5.4). A token's first character is excluded. A Tier-1-exclusive
+# character, the stress mark included, counts as word-internal and as a lowercase
+# neighbour (`ˊLo`, `2-034`). The neighbour must never be waived or be an uppercase ASCII
+# letter, or every all-caps English word fires, the running title first.
 #
-# **This replaces a rule that had widened to `(?<!^)(?<!\s)[AEIL]`**, which
-# caught the `ˊLo` case by dropping the neighbour requirement altogether and so
-# fired on **every all-caps English word in the corpus** — `BOGORAS, THE
-# CHUKCHEE.` is the running title of ~694 pages, and every one of them reported
-# two hits. That is precisely the failure this module's own docstring names:
-# a detector firing on ordinary English buries the real hits. An all-caps token
-# cannot fire here again, because neither branch admits an uppercase ASCII
-# neighbour on the deciding side — and no Tier-1 form in the restored corpus is
-# fully uppercase, so nothing is given up. Compiled per rule set as
-# `rules.medial_caps`, its Tier-1 class being the text's inventory.
-# **Inside a Tier-1 token a hyphen is not a word boundary**, and the branches
-# above cannot say so: both want the capital preceded by a letter or a Tier-1
-# glyph, and a hyphen is neither. `H\u026ato\u02ca-Lap` (2-040 l5, 2-058 l9) therefore
-# kept a full-height medial capital through a reading pass *and* an
-# adjudication \u2014 nothing fired. Worse, the element-initial position routed it
-# to `marks`' `smallcap-l`, whose prior reads 7 ASCII `L` against 0 `\u029f` and so
-# actively endorses the capital. A compound's second element is medial: the
-# hyphen joins morphemes of one lexical item, not two English words.
-#
-# **Gated on the token already carrying an inventory glyph**, exactly as the
-# apostrophe checks in `detect_all` are, because ungated it is the noise this
-# module exists to refuse. Measured over restored ground truth: 14 tokens
-# corpus-wide set `-[AEIL]`, and 13 are English compounds \u2014 `Baffin-Land`,
-# `Chukchee-Eskimo`, `Large-Anui`, `Amur-Lande` \u2014 which the gate excludes
-# whole. The one Tier-1 form among the 14, `\u00ca\u02cann\u026a\u010dh\u026a-Latu\u02ca\u1d4bwg\u0323\u00ea` (1-071), is a
-# false positive and is accepted as one: its second element is itself a proper
-# name, so no rule separates it from `-Lap`.
-#
-# **That acceptance is not free, and the cost is a gate rather than an
-# advisory.** `proposal_check._present_codepoints` counts these positions, so
-# an ASCII capital inside a Tier-1 token that `resolved` does not name is a
-# `resolved/text mismatch` defect \u2014 which is precisely how the real case bites
-# (2-040 l5 and 2-058 l9 both fail it now, where they passed clean at the
-# time), and equally what a reader keying `-Latu\u02ca\u1d4bwg\u0323\u00ea` will have to answer by
-# naming U+004C. One page in the corpus pays that; two got through without it.
-# `rules.hyphen_medial_caps`.
+# `rules.hyphen_medial_caps`: **inside a Tier-1 token a hyphen is not a word boundary**, so
+# a compound's second element is medial (`Hɪtoˊ-Lap`, 2-040 l5). Applied only to a token
+# that carries an inventory glyph, or it fires on `Baffin-Land`. One false positive is
+# accepted, `Êˊnnɪčhɪ-Latuˊᵋwg̣ê` (1-071), whose second element is a proper name:
+# `proposal_check._notation_codepoints` counts these positions, so its `resolved` must name
+# U+004C.
+
+#: A **trap**: the inventory glyph is g+U+0323 (dot *below*) and this is its lookalike, so
+#: a hit reports a keying error, not a non-English token (`NON_ENGLISH_HITS`).
 DOT_ABOVE_G = re.compile(r"\u0121|g\u0307")
 TOKEN = re.compile(r"[^\s]+")
 
@@ -268,12 +125,8 @@ TOKEN = re.compile(r"[^\s]+")
 def medial_cap_positions(text: str, rules: Rules) -> list[int]:
     """Offsets of every word-medial ASCII A/E/I/L in `text`, hyphen rule included.
 
-    **The one definition**, because the rule is asserted in three places that
-    must not drift: `detect_all`'s reader-facing flag, `marks.is_medial`'s
-    position routing, and `proposal_check`'s codepoint accounting.
-    `test_proposal_marks.py` pins the first two together; this is what keeps
-    the pinning honest rather than a coincidence. Tokenizes because the
-    Tier-1 gate on the hyphen branch is a property of the token, not the line.
+    `marks.is_medial`'s position routing and `proposal_check`'s codepoint accounting must
+    agree with `detect_all`'s flag; `test_proposal_marks.py` pins the first of them to it.
     """
     out: list[int] = []
     if not rules.on("word_medial_caps"):
@@ -284,80 +137,36 @@ def medial_cap_positions(text: str, rules: Rules) -> list[int]:
         if any(c in rules.inventory for c in tok):
             out += [base + h.start() for h in rules.hyphen_medial_caps.finditer(tok)]
     return sorted(set(out))
-# keying_spec.md section 5.1: base letter + combining mark pairs known,
-# corpus-wide (`harness lexicon marks`), to have a strong bare-vs-marked
-# skew inside a specific suffix family -- a bare reading there is
-# presumptively suspect before the raster is even consulted. A table rather
-# than one regex per class, so a newly measured skew is a data row to add,
-# not new code.
-#
-# Each entry: (mark codepoint, base letter, suffix continuations that base
-# must be immediately followed by). `g` + U+0323 (dot below) before
-# `-\u026a`/`-\u026an`/`-\u026at` is the only class measured strongly enough to encode so
-# far -- dropped dot-below under g is the single most repeated miss in this
-# project's keying history, and specifically recurs in this noun-forming
-# suffix family, not merely a kinship-vocabulary pattern (`va'\u026arg\u0323\u026an`,
-# "spirit", takes the same one). It covers `-g\u026a`/`-g\u026an`/`-g\u026at`, `-rg\u026an`,
-# `-\u026arg\u026an`, `-mg\u026an`, ... uniformly, since the check is on `g` itself and
-# what precedes it is not consulted. `3-005` is the page that showed a bare
-# `g` in this exact position accepted at face value more than once in one
-# session, after which this table replaced a single hardcoded regex.
+
+# (mark, base letter, suffix continuations straight after that base) where the corpus
+# (`harness lexicon marks`) sets the base marked so consistently that a bare reading is
+# presumptively suspect (keying_spec.md §5.1). `g` + U+0323 before `-ɪ`/`-ɪn`/`-ɪt`, a
+# noun-forming suffix family, is the only class measured strongly enough.
 SUFFIX_MARK_DROPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("\u0323", "g", ("\u026a", "\u026an", "\u026at")),
 )
-# Punctuation stripped from a token's *edges* before lexicon lookup. Internal
-# hyphens and apostrophes are load-bearing in English too ("sea-mammals",
-# "don't"), so they survive to the split below instead of being deleted.
+# Punctuation stripped from a token's *edges*: the one shared cut, never repeated
+# downstream. `str.strip` takes a set and stops at the first member it does not know, so
+# one missing character keeps everything behind it.
 #
-# **U+0027 is deliberately absent, and the absence is the rule rather than an
-# oversight.** Inside a Tier-1 form the straight apostrophe is a mistyped stress
-# mark (keying_spec.md §2.1, §3) — the one error `apostrophe_flags` exists to
-# catch — and it survives in `INVENTORY_CHARS` so that it is seen. Stripping it
-# off a token's edge would hide that error from every report at once, and would
-# misreport a form whose last character is the slip. Nothing is lost on the English side by
-# keeping it: `lexicon_miss` splits its core on `'` regardless, so `dogs'` and
-# `'tis` reduce to the components they always did.
+# **U+0027 must stay out.** Inside a Tier-1 form it is a mistyped stress mark
+# (keying_spec.md §2.1, §3), and stripping it off an edge would hide that error from every
+# report. `lexicon_miss` splits on `'` itself.
 #
-# The curly quotes are the other half of the same cut. The print wraps glosses,
-# quoted speech and -- on `2-045`, `3-119`, `3-135` -- native forms in them, so
-# a whitespace tokenizer hands the quote back stuck to the token. A form inside
-# a gloss quote is not a different word, so they are stripped here, in the one
-# shared cut, rather than in a second strip downstream -- which is where they
-# used to sit, applied after `suggest_native_forms` had already published the
-# quoted form.
-#
-# **The superscripts are here because a footnote marker is typography, not part of
-# the word.** `str.strip` takes a character *set* and stops at the first member it
-# does not know, so without them `Keliˊlhu.¹` kept both — the digit blocked the
-# period behind it — and entered every native frequency table as a form distinct
-# from the `Keliˊlhu` that seven other lines spell. 14 such tokens across the
-# store, each splitting a real form's count.
-#
-# **The guillemets and the low-9 quote are the Russian print's quotes**, the 1900
-# *Materials*' `«…»` and `„…“`, and the single `‚…‘` it sets for a quotation
-# inside `«…»` (1-258, 1-328, 1-383), here for the curly quotes' reason:
-# that book's machine-read native candidates carried 340 `«` and 154 `»` stuck
-# to an edge, each making its token unkeyable for `lexicon lookup`. *The Chukchee* sets none but
-# one `„` in English (`3-158`), so its native tokens are unchanged.
+# In: the curly quotes, which the print sets round native forms too (`2-045`, `3-119`);
+# the superscripts, since a footnote marker is typography (`Keliˊlhu.¹`); and the Russian
+# print's `«…»`, `„…“` and `‚…‘`.
 EDGE_PUNCT = "\"()[]{}.,;:!?—\u2013-*\u2020\u2021\u00A7\u00B6“”‘’„‚«»¹²³⁴⁵⁶⁷⁸⁹"
 
-#: An English possessive, straight or curly. `EDGE_PUNCT` cannot reach it: the
-#: token ends in `s`, so the strip stops before the apostrophe and `Orion’s`
-#: counts as a form distinct from the `Orion` five lines up. A name the book
-#: mostly sets possessively then ranks twice and reads as two candidates — the
-#: same defect the superscripts caused above, one construction over.
-#:
-#: **The curly one is the corpus's** and not a stray: `keying_spec.md` §1 scopes
-#: the ASCII apostrophe policy to Tier-1, and English prose reproduces the print.
+#: An English possessive, straight or curly, which `EDGE_PUNCT` cannot reach (`Orion’s`
+#: ends in `s`). English prose reproduces the print's curly one (`keying_spec.md` §1).
 _POSSESSIVE = re.compile(r"['\u2019]s$")
 
-#: What may stand between a full stop and the next word — a closing quote or
-#: bracket. Scanned past, so `…said so.” Nevertheless` reads as a sentence head.
+#: What may stand between a full stop and the next word: `…said so.” Nevertheless`.
 _CLOSERS = "\"')]}\u00bb”’"
 
-#: What ends a sentence. `:` and `;` are deliberately absent — English does not
-#: capitalize after either, so a capital following one is evidence of a name
-#: rather than of a sentence head.
+#: What ends a sentence. Not `:` or `;`: English does not capitalize after either, so a
+#: capital there is evidence of a name.
 _SENTENCE_END = ".!?"
 
 #: What opens a quotation: the *Materials*' «…» and „…“, and English “…“.
@@ -367,50 +176,25 @@ _OPENERS = "\u00ab\u201e\u201c"
 def opens_sentence(text: str, at: int) -> bool:
     """Is the token at offset `at` the first word of its sentence?
 
-    **A line break is not a sentence break**, which is why this walks the joined
-    text rather than testing an offset against a line. The ALTO holds one
-    printed line per record and a sentence runs across as many as the compositor
-    needed; asking "is this the first token of its line" would call every line's
-    opening word a sentence head, which is most of the page.
-
-    Start of text counts. An abbreviation does not — `Lieut. Smith` reads as a
-    sentence head here, and nothing in the string says otherwise, which is why
-    the caller uses this as one of two conditions and never on its own.
+    `text` is the joined text: a line break is not a sentence break. Start of text
+    counts. After an abbreviation (`Lieut. Smith`) this wrongly says yes, so never use it
+    as the only condition.
     """
     i = at - 1
     while i >= 0 and text[i].isspace():
         i -= 1
-    # **An opening quotation mark opens a sentence of its own**: direct speech
-    # starts on a capital wherever it stands in the frame (`говоритъ: «Напрасно!»`,
-    # `said, “Never”`), and read as mid-sentence, every reply in a tale's dialogue
-    # ranked as a capital no position explains.
+    # Direct speech starts on a capital wherever it stands (`говоритъ: «Напрасно!»`,
+    # `said, “Never”`).
     if i >= 0 and text[i] in _OPENERS:
         return True
     while i >= 0 and (text[i].isspace() or text[i] in _CLOSERS):
         i -= 1
     return i < 0 or text[i] in _SENTENCE_END
 
-# A hyphen that is the **last character of a printed line** is the compositor's
-# word break, not a hyphen in the word. The ALTO stores one line per printed
-# line, so `Chuk-` / `chee` reaches the tokenizer as two tokens and both are
-# reported as words no dictionary knows. A letter must precede it, so a rule, a
-# dash used as punctuation and a numeric range are not joined.
-#
-# A word-*internal* hyphen is never touched. It is load-bearing in Americanist
-# notation, and a broken word is joined by rule only where it bears no inventory
-# glyph (`resolve_break_hyphens`) -- the hyphenated compounds of `3-004`/`3-005` and
-# `2-045`'s quoted spirit-compound are correct as they stand.
-#
-# The combining run between the letter and the hyphen is not decoration. The
-# corpus is NFD, so a native word ending in a marked letter ends in base + mark
-# + hyphen, and Python's `\w` does not match a combining mark — without it
-# `reˊkkeñ-` / `spirits` stays broken, i.e. the rule would work on English and
-# quietly fail on exactly the forms with no dictionary to catch them.
-#
-# U+02D9 rides in that run for the same reason. It is the one inventory glyph
-# that is neither a letter nor a combining mark — a spacing modifier, so `\w`
-# refuses it — and it follows its letter as a combining mark would: `3-038`'s
-# `viˊn˙-` / `vɪtkurkɪn` stayed two forms with a hyphen between them.
+# A hyphen as the **last character of a printed line** breaks a word: `Chuk-` / `chee`. A
+# letter must precede it, so a rule, a dash and a numeric range are not joined. The run
+# after the letter is needed because the corpus is NFD and `\w` matches neither a
+# combining mark (`reˊkkeñ-`) nor U+02D9, a spacing modifier (`viˊn˙-`, `3-038`).
 _BREAK_HYPHEN = re.compile(r"[^\W\d_][̀-ͯ˙]*-$")
 #: The two sides of a hyphen the compositor moved to the continuation's head:
 #: a line ending on a letter, and a next line opening `-` then a letter.
@@ -423,123 +207,41 @@ def joined_words(recs: list[dict], lead: bool = False,
                  ) -> tuple[list[str], list[list[int]]]:
     """Rejoin words the compositor broke across a line end. Same length in, out.
 
+    A line ending in letter + hyphen takes the first token of the next non-empty line,
+    and that line loses it; every other token keeps its line. Returns the joined texts
+    and, beside each, the character offsets in it that hold **a hyphen this function put
+    there**, the compositor's cut. No later pass can recover that (`Chuk-chee` and
+    `so-called` have one shape), and `resolve_break_hyphens` spends it.
+
+    `recs` are `lines.page_lines` records, of which only `text` and `zone` are read. They
+    must be in **reading order**, which ALTO document order is not (harness/README.md).
+    The output is positional to them.
+
+    - **The hyphen is kept, never dropped**: a compound's own hyphen at a line end looks
+      the same, and inside a native form U+002D is a licensed character.
+    - **No language test**: a Tier-1 word breaks like any other, and no dictionary would
+      notice its halves.
+    - **No geometric guard on the continuation**: a figure runaround or a narrow measure
+      looks like a column. A page whose lines are out of order is fixed in `gt/zones/`,
+      not here.
+    - **The continuation must be in the same zone**, by its label: a body word's
+      continuation is never a footnote (`1-075`). The stem is then left broken, for the
+      page seam to settle.
+
     **`joins` is the editor's `join` rulings** (`rulings.hyphen_joins`): a word
-    broken with no hyphen at all, `ђоон` / `каlе́` (1-370), which the line cannot
-    tell from two words. Where a line's last token and the next line's first make
-    a ruled word, closed or across a hyphen, they are joined as the row spells
-    it, with no cut recorded: the hyphen is the word's, as under `lead`.
+    broken with no hyphen at all, `ђоон` / `каlе́` (1-370). Where a line's last token and
+    the next line's first make a ruled word, closed or across a hyphen, they are joined
+    as the row spells it, with no cut recorded: the hyphen is the word's.
 
-    **`lead` is the text's `hyphen_leads`** (`layout.hyphen_leads`): its printer
-    sets a compound broken at its own hyphen with the hyphen opening the next
-    line, `тен` / `-ко́јӈын` (the *Materials*, 22 times on 20 pages, every one a
-    native compound). Then a line ending on a letter takes a next line's
-    `-`-opened first token, hyphen and all, and no cut is recorded: the hyphen is
-    the word's, so nothing downstream may close it. Off by default, because
-    The Chukchee sets a cited suffix there (`the word` / `-ret`, `3-005`).
+    **`lead` is the text's `hyphen_leads`** (`layout.hyphen_leads`): its printer sets a
+    compound broken at its own hyphen with the hyphen opening the next line, `тен` /
+    `-ко́јӈын` (the *Materials*). A line ending on a letter then takes a next line's
+    `-`-opened first token, and no cut is recorded, so nothing downstream may close it.
+    Off by default, because The Chukchee sets a cited suffix there (`the word` / `-ret`,
+    `3-005`).
 
-    Returns the joined texts and, beside each, the character offsets in it that
-    hold **a hyphen this function put there** — the compositor's cut, which is
-    the one fact about it no later pass can recover by looking. `Chuk-chee` and
-    `so-called` are the same string shape and a different hyphen; the offset is
-    what separates them, and `resolve_break_hyphens` is what spends it.
-
-    Takes `lines.page_lines` records and returns their texts, so the caller's
-    records and this output stay positional to each other and `index` never
-    moves. `text` and `zone` are read, and nothing else.
-
-    `recs` must already be in **reading order**, the printed sequence, which is
-    what `page_lines` returns. ALTO document order is *not* it (harness/README.md, "line
-    output is in reading order, but `index` is an identity"), and joining along
-    document order would splice the foot of one column onto the head of another.
-
-    **Reading order is the whole answer, and the continuation is simply the next
-    non-empty line.** A geometric guard sat here for a while — first "a candidate
-    more than half the stem's width away in `hpos` is a different column", then a
-    vertical restatement of it — and both were mistakes of the same kind, so the
-    reasoning is worth keeping rather than the code. `gt/ocr/` is adjudicated
-    ground truth in adjudicated order: if the line after a broken word is not its
-    continuation, the *segmentation* is wrong, and no arithmetic over boxes here
-    can do anything but guess at which of two wrong answers to give. Measured
-    over both ALTO stores, the horizontal rule moved 22 joins away from the next
-    line: **2 were the case it was written for and 20 were corruptions** — a
-    figure runaround read as a column (`1-314` printed `The Chuk-their`, the
-    sentence losing `their` outright), a narrow measure beside a figure
-    (`1-116`, `1-240`, `2-088`), a caption line 147 px wide whose tolerance came
-    out at 73 and refused everything (`1-114`), and, having no vertical bound,
-    `1-222` joining `I col-` at vpos 1073 to a word at vpos 3039.
-
-    The 2 it got right are both `1-101`, whose gloss list is mis-segmented: four
-    of its lines merge the two columns into one full-measure line mid-sentence
-    and the rest do not, so that page does not read linearly however this
-    function behaves. **A page whose lines are out of order is fixed in
-    `gt/zones/`, not here.**
-
-    The join is positional and says nothing about language. A line ending in
-    letter + hyphen takes the first whitespace-delimited token of the next
-    non-empty line; that line loses it. Nothing else moves, so the record a token
-    sits on is still the record the *word* started on, and every other token
-    keeps its line — which is what lets `native_corpus_lines` go on citing
-    `index`.
-
-    Deliberately no language test, and it is worth stating why rather than
-    leaving it to look like an omission. Whether the hyphen is the compositor's
-    is a fact about the line break — the measure ran out — and that is equally
-    true of an English word and a Tier-1 one. A rule that joined only ASCII would
-    leave a native form cut in half in exactly the store that has no dictionary
-    to notice.
-
-    **The hyphen is kept, not dropped, and that is the one judgement in here.**
-    Dropping it is what a modern de-hyphenator does and it is what this was first
-    written to do; measured over `gt/ocr/` it manufactured nine words the book
-    does not contain — `reindeerowner`, `treetrunk`, `beaconlamp`,
-    `Shootingstars` — because a *real* compound hyphen falling at a line end is
-    indistinguishable from a break, and nothing in the ALTO can separate the two.
-    Deleting it is also not neutral where it matters most: U+002D is the licensed
-    Tier-1 hyphen (keying_spec.md §1), so dropping one inside a native compound
-    edits an inventory character on a guess. Keeping it leaves the printed
-    ambiguity intact and visible; the English arm resolves it with the dictionary
-    it already owns, by testing the concatenation too (`lexicon_miss`), which is a
-    reading of the token rather than an edit to it.
-
-    **What was wrong with that was the word *nothing*.** Nothing in the ALTO can
-    separate the two, and nothing had to: `gt/ocr/` sets the same word mid-line
-    on other pages, where the measure does not account for a hyphen, and that is
-    a witness — `seal-skin` 81 times and `seaskin` never, `sometimes` 316 times
-    and `some-times` never. So the ambiguity was an evidence problem asserted as
-    an ambiguity, which is this project's most-named failure and the one it is
-    least good at seeing in itself; `docs/decisions.md` has the measurement.
-    This function still keeps the hyphen, because its callers need the token to
-    say where it was cut. `resolve_break_hyphens` spends the offsets, on the one
-    arm that sets prose, and refuses a Tier-1 token before it counts anything —
-    the reason above holds there unchanged and is the reason it is refused.
-
-    **The continuation must be in the same zone, and that is not the geometric
-    guard this function threw out.** That one asked whether a box was too far
-    away, which is arithmetic over coordinates and can only guess; this reads the
-    label a human keyed. Where the two lines sit in different zones the store is
-    not silent about it — it has already said one is prose and the other is the
-    apparatus — and a body word's continuation is never a footnote.
-
-    Measured over `gt/ocr/`: **523 joins, of which 4 cross a zone, and all four
-    are `MainZone-P` into `MarginTextZone-Notes`.** There is no other cross-zone
-    join in the adjudicated corpus, so the rule refuses four things and nothing
-    else. All four were corruptions of two texts at once. `1-075` printed
-    `…mouth of the Kolyma west-` as its last body line and the join glued the
-    following footnote's marker onto it — `Kolyma west-¹` — while the note it
-    stole from opened `Bogoras, Chukchee Materials, p. 345.` with no marker left
-    at its head. `1-091`, `1-203` and `1-243` are the same, and those four pages
-    are exactly the four the generator reported as "no marker at the head of this
-    note".
-
-    The stem is left broken, which is the honest outcome: its continuation is the
-    *next page's* first body line, and what crosses a page boundary is the seam's
-    business and not this function's.
-
-    Iterates from the last line back, so a word broken twice (a stem, a
-    continuation itself ending in a hyphen) resolves in one pass — and the
-    offsets follow the text through both splices, which is why they are absolute
-    in the line rather than relative to a token. A doubly-broken word ends up one
-    token carrying two of them.
+    Runs from the last line back, so a word broken twice resolves in one pass, as one
+    token carrying two offsets.
     """
     out = [(r.get("text") or "") for r in recs]
     cuts: list[list[int]] = [[] for _ in out]
@@ -551,24 +253,19 @@ def joined_words(recs: list[dict], lead: bool = False,
         nxt = next((k for k in range(i + 1, len(out)) if out[k].strip()), None)
         if nxt is None:
             continue
-        # **A word does not continue into another zone.** Absence of a label on
-        # either side is not a barrier — a caller with no zones must still join.
+        # A caller with no zones has None on both sides and still joins.
         if recs[i].get("zone") != recs[nxt].get("zone"):
             continue
         parts = out[nxt].split(None, 1)
         if not broken:
             glue = ""
             if not (lead and _LEADS_HYPHEN.match(parts[0])):
-                # **A ruled join**: the row's spelling says whether the word
-                # takes a hyphen at the break, and nothing else may supply one.
+                # A ruled join: only the row's spelling may supply a hyphen.
                 last = stem.split()[-1]
                 glue = next((g for g in ("", "-")
                              if _fold(last + g + parts[0]) in joins), None)
                 if glue is None:
                     continue
-            # **The compound's own hyphen, set at the head of the continuation**
-            # (`lead`): `тен` / `-ко́јӈын` is `тен-ко́јӈын`. Joined with no cut
-            # recorded, since the hyphen is the word's and no pass may close it.
             stem += glue
             head = len(stem)
             rest = len(out[nxt]) - (len(parts[1]) if len(parts) > 1 else 0)
@@ -577,16 +274,12 @@ def joined_words(recs: list[dict], lead: bool = False,
             out[i] = stem + parts[0]
             out[nxt] = parts[1] if len(parts) > 1 else ""
             continue
-        # `stem` is a prefix of `out[i]`, so its hyphen's offset is its offset in
-        # the joined line too, and the continuation's own cuts shift by exactly
-        # the length that now precedes them. The rest of the donor line keeps
-        # its cuts, moved back by the head it lost.
+        # The continuation's cuts shift by the length that precedes them; the donor
+        # line's remaining cuts move back by the head it lost.
         head = len(stem)
         rest = len(out[nxt]) - (len(parts[1]) if len(parts) > 1 else 0)
-        # **Under `lead` a hyphen at both ends is one hyphen printed twice**
-        # (`1-379` «Чело-» / «-вѣкъ»): the repeat is dropped, so the cut is the
-        # break's alone and the ordinary rule may close it, where it set
-        # `Чело--вѣкъ`. The continuation's own cuts move back by the one dropped.
+        # Under `lead` a hyphen at both ends is one hyphen printed twice (`1-379`
+        # «Чело-» / «-вѣкъ»): the repeat is dropped.
         rep = 1 if lead and _LEADS_HYPHEN.match(parts[0]) else 0
         cuts[i] = (cuts[i] + [head - 1]
                    + [c + head - rep for c in cuts[nxt] if rep <= c < len(parts[0])])
@@ -615,9 +308,8 @@ CLOSED = frozenset({"joined", "lexicon", "dictionary", "ruled-closed"})
 def _closed_parts(flat: str, rel: list[int]) -> list[str]:
     """What each cut closed, within whatever compound holds it.
 
-    `flat` has the cuts closed and `rel` says where they stood in the token. The
-    compound's own hyphens stay out of the question: `rein-deer-hunts` closes to the
-    word `reindeer`, and `reindeer-hunts` being in no dictionary is no objection.
+    `flat` has the cuts closed and `rel` says where they stood in the token. Only the
+    part between the compound's own hyphens is given: `reindeer` for `rein-deer-hunts`.
     """
     out = []
     for i, cut in enumerate(rel):
@@ -636,16 +328,13 @@ def _closes_a_word(flat: str, rel: list[int], words) -> bool:
 def _closes_a_russian_word(flat: str, rel: list[int]) -> bool:
     """Is what each cut closed a word the Russian dictionary holds?
 
-    **Russian prose letters only** (`russian.is_prose`): a native form carries a
-    stress mark or a native letter and never reaches the dictionary. A part the
-    old spelling hyphenates («тотъ-же») is two known words and no joined one, so
-    the hyphen stays: `russian.lemma` is asked of the joined part alone. **A
-    capital inside the closed part is a compound's**, whatever the dictionary
-    says: «Восточно-Сибирскимъ» (1-021) is two names, and pymorphy3 knows
-    «восточносибирский» lower-cased.
+    **Russian prose letters only** (`russian.is_prose`), so a native form never reaches
+    the dictionary. `russian.lemma` is asked of the joined part alone, so what the old
+    spelling hyphenates («тотъ-же») stays. **A capital inside the closed part is a
+    compound's**, whatever the dictionary says: pymorphy3 knows «восточносибирский», and
+    «Восточно-Сибирскимъ» (1-021) is two names.
     """
     from .russian import is_prose, lemma
-    # A word carries its sentence's punctuation, `по-вѣшу.`, which is no part of it.
     parts = [p.strip(EDGE_PUNCT) for p in _closed_parts(flat, rel)]
     return bool(parts) and all(is_prose(p) and p[1:] == p[1:].lower() and lemma(p)[1]
                                for p in parts)
@@ -661,40 +350,22 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
     Returns the text to set and one verdict per cut token: `token`, `resolved`,
     `verdict`, and the two counts that decided it.
 
-    **`words`, the English lexicon, decides only where the corpus is silent.** Where
-    the book sets neither spelling away from a line end there is no witness for its
-    usage to overrule, and `com-plexion` was left in the middle of a sentence for a
-    question nobody needed to answer. The closed form must be a word, so
-    `Reindeer-Koryak` stays open. Against any corpus witness the lexicon has no
-    say, which is what `seal-skin` needs: `docs/decisions.md`.
+    In order (reasons in `docs/decisions.md`, "The hyphen the corpus could account for"):
 
-    **The rule is a comparison of witnesses, not a reading.** A joined token is
-    offered to the corpus twice — as it stands, and with the cut closed — and the
-    spelling ground truth sets mid-line, on some other page, wins. Where the
-    corpus sets one and not the other there is nothing left to judge; where it
-    sets both (`spring-time` 6, `springtime` 6) or neither, the hyphen stays and
-    the generator asks. That is 87% decided and 13% asked, against a rule that
-    asked all of it.
+    - **`ruled`, the editor's answer** (`rulings.hyphens`, `rulings/hyphens.md`):
+      `{folded token: close?}`, giving `ruled-closed` or `ruled-kept`. It reaches a
+      Tier-1 token, since the next step refuses a rule's say, not a human's. Every caller
+      must pass it, so one word is decided one way wherever it breaks.
+    - **A token bearing an inventory glyph is refused** (`tier1`): U+002D is a licensed
+      character there (keying_spec.md §1), and no frequency table may edit one.
+    - The spelling ground truth sets mid-line on another page wins, closed or hyphenated.
+      Where it sets both the hyphen stays (`open`) and the generator asks.
+    - **`words`, the English lexicon, and then the Russian dictionary decide only where
+      the corpus sets neither.** The closed form must be a word, so `Reindeer-Koryak`
+      stays open.
 
-    **A token bearing an inventory glyph is refused outright**, before any count
-    is consulted. Inside the notation U+002D is a licensed sort (keying_spec.md
-    §1) and a line-end hyphen in a form is an anomaly to reproduce and comment,
-    not to close; and closing one would edit an inventory character on the
-    strength of a frequency table, which is what the firewall exists to forbid.
-    `bears_inventory` is the test because it is the project's one definition of
-    a token carrying the notation, U+0308 and the rest of the marks included.
-
-    The `kept` verdict writes nothing — the hyphen was already there. It is
-    reported because "the corpus says this hyphen is real" and "nobody looked"
-    are different states, and a count is the difference.
-
-    **`ruled` is the editor's answer where the counts have none**
-    (`rulings.hyphens`, `rulings/hyphens.md`): `{folded token: close?}`, consulted
-    before the Tier-1 refusal and the counts, giving `ruled-closed` or
-    `ruled-kept`. The refusal is of a rule's say over the notation, not a
-    human's, so a ruled native compound is the one Tier-1 token it reaches.
-    Every caller passes it — the page, the caption and the page-turn join — so
-    one word is decided one way wherever it breaks.
+    `kept` changes nothing, and is reported to tell "the corpus says this hyphen is real"
+    from "nobody looked".
     """
     if not cuts:
         return text, []
@@ -707,12 +378,7 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
         tok = m.group()
         flat = "".join(c for i, c in enumerate(tok) if i not in set(rel))
         if ruled and (r := ruled.get(_fold(tok))) is not None:
-            # The editor's ruling, ahead of the counts: `rulings/hyphens.md`
-            # answers a word the corpus could not, so it outranks a rule that
-            # would otherwise ask. **Ahead of the Tier-1 refusal too**, which
-            # refuses a *rule*: a frequency table may not decide a hyphen inside
-            # the notation, and a human may (`Karaˊtko-vaˊɪrg̣ɪn`, 2-117, the
-            # editor 2026-12-24: vaˊɪrg̣ɪn is a word, so the hyphen is its own).
+            # Ahead of the Tier-1 refusal: `Karaˊtko-vaˊɪrg̣ɪn` (2-117) is ruled.
             verdict, joined, hyph = ("ruled-closed" if r else "ruled-kept"), 0, 0
         elif bears_inventory(tok, rules):
             verdict, joined, hyph = "tier1", 0, 0
@@ -735,15 +401,9 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
     return "".join(pieces), verdicts
 
 
-# Detectors that already establish a token is not English. For these, a
-# lexicon miss is a tautology and adds only bulk. Typographic flags
-# (word_medial_caps) say nothing about the language and must not suppress it.
-#
-# `dot_above_g` is deliberately NOT here, though it was. It is a *trap* detector:
-# the inventory glyph is g+U+0323 (dot below, an INVENTORY_CHARS member), and
-# g+U+0307 is the lookalike. So a hit means the keying is wrong, not that the token
-# is foreign — the opposite of what earns suppression. Leaving it in let a keying
-# error silence a lexicon miss, which is exactly the mask the docstring warns of.
+# Detectors that already establish a token is not English, so a lexicon miss adds only
+# bulk. Never the typographic flags (`word_medial_caps`), which say nothing about the
+# language, nor `dot_above_g`, a hit on which means the keying is wrong.
 NON_ENGLISH_HITS = {"inventory_glyph", "apostrophe_adjacency"}
 
 _WORDS: dict[tuple, set[str]] = {}
@@ -752,10 +412,8 @@ _WORDS: dict[tuple, set[str]] = {}
 def _base_lexicon(root: Path = Path(".")) -> set[str]:
     """System dictionary plus `config/lexicon_extra.txt`, without the entity store.
 
-    Named apart from `_lexicon` because `suggest_lexicon` needs both: the
-    difference between the two is exactly what the entity store suppressed, and
-    a suppression nobody can see is the thing this whole arrangement is supposed
-    not to have.
+    `suggest_lexicon` needs it apart from `_lexicon`: the difference between the two is
+    what the entity store suppressed, which it reports.
     """
     words: set[str] = set()
     for cand in (Path("/usr/share/dict/american-english"),
@@ -771,20 +429,12 @@ def _base_lexicon(root: Path = Path(".")) -> set[str]:
 def entity_forms(root: Path = Path("."), store: dict | None = None) -> set[str]:
     """Every component of every entity canonical and alias form, lowercased.
 
-    Split the way `lexicon_miss` splits, on whitespace *and* on the internal
-    hyphen and apostrophe, because that is the shape the question is asked in:
-    `Sredne-Kolymsk` reaches `_unknown_word` as two components, and an entry
-    contributing only the joined string would leave both of them missing.
+    Split as `lexicon_miss` splits: `Sredne-Kolymsk` reaches `_unknown_word` as two
+    components.
 
-    **Status is not consulted.** `auto_forms` demands `ratified` because a
-    machine link into a page is at stake; this writes nothing and only
-    removes a triage flag from a report, so the higher bar would be the reason
-    cargo-culted without the stake. What makes it safe is the other half —
-    re-derived from the store on every load, so deleting an entry starts the
-    token missing again on the same run.
-
-    A native alias (`Veᵋñ`) lands here too and is inert: `_unknown_word` reports only
-    on ASCII components, so it cannot blind `lexicon_miss` to a romanized form.
+    **Status is not consulted**, unlike `auto_forms`: this writes nothing and only
+    removes a triage flag from a report. A native alias (`Veᵋñ`) lands here too and is
+    inert, since `_unknown_word` reports only on ASCII components.
     """
     from .entities import load
 
@@ -800,12 +450,9 @@ def entity_forms(root: Path = Path("."), store: dict | None = None) -> set[str]:
 def _entities_stamp(root: Path) -> tuple:
     """Cheap identity for the entity store, for `_lexicon`'s cache key.
 
-    `config/lexicon_extra.txt` only ever changed between processes, so a cache
-    keyed on the root alone was safe. `edition/entities/` changes *inside* one:
-    `edition_ui._guarded` writes it on a browser click. Stat rather than
-    contents because this is recomputed once per page of a corpus sweep and a
-    content hash over the store would be ~100 reads each time; the write path
-    that matters here goes through `_guarded`, which rewrites whole files.
+    `edition/entities/` changes inside a running process: `edition_ui._guarded` writes it
+    on a browser click. Stat, not contents, because this runs once per page of a corpus
+    sweep.
     """
     from .entities import ent_dir
 
@@ -820,28 +467,14 @@ def _entities_stamp(root: Path) -> tuple:
 def _lexicon(root: Path = Path("."), store: dict | None = None) -> set[str]:
     """System dictionary, the project's additions, and the entity store's names.
 
-    `config/lexicon_extra.txt` holds what a general English dictionary cannot be
-    expected to carry — Latin binomials, Bogoras's recurring coinages, the
-    abbreviations his running heads repeat. Among the detectors it suppresses
-    `lexicon_miss` and nothing else: the inventory, apostrophe, dot-above-g and
-    smart-quote detectors never consult it. A whitelist able to blind a Tier-1
-    detector would be a hole in the firewall, so it is denied the opportunity
-    structurally rather than by discipline. `resolve_break_hyphens` reads it too,
-    and refuses a token bearing the notation before it does.
+    `config/lexicon_extra.txt` holds what an English dictionary cannot be expected to
+    carry: Latin binomials, Bogoras's coinages, the running heads' abbreviations. A
+    proper noun belongs in the entity store, never in both.
 
-    **The entity store is the second source, and the proper nouns moved there.**
-    They used to be listed in both places — 20 of the whitelist's terms were
-    already an entity's canonical or alias — which is one fact in two
-    hand-maintained files, each able to go stale against the other. Now a name
-    is filed once, as an entry that says which page first attested it, and this
-    reads it back out.
-
-    Stronger than either, and worth stating because it is what actually holds
-    the line: `lexicon_miss` only ever tests ASCII components of length > 3, so
-    a Tier-1 form in *either* source is inert here — it could not have been a
-    lexicon miss in the first place. That is what lets an entity carry a native
-    alias as an alias without the alias table becoming a way to blind the one
-    detector that can catch an unmarked romanized form.
+    **Among the detectors this may suppress `lexicon_miss` and nothing else**: a whitelist
+    able to blind a Tier-1 detector would be a hole in the firewall. A Tier-1 form in
+    either source is inert, since `lexicon_miss` tests only ASCII components of length
+    > 3. `resolve_break_hyphens` reads it too, after refusing a token bearing the notation.
     """
     key = (str(root.resolve()), _entities_stamp(root))
     if key not in _WORDS:
@@ -866,52 +499,18 @@ def lexicon_miss(tok: str, lex: set[str], admit_foreign: bool = False,
                  rules: Rules | None = None) -> bool:
     """Is `tok` a word no English lexicon knows?
 
-    Edge punctuation is stripped, then the core is split on internal hyphens
-    and apostrophes and each component checked separately — otherwise
-    "sea-mammals," normalises to "seamammals" and misses on a compound both
-    halves of which are ordinary English. A token counts as a miss if any
-    component does.
+    Edge punctuation is stripped and the core split on internal hyphens and apostrophes.
+    A miss needs a component no lexicon holds **and** a concatenation none holds either:
+    `joined_words` keeps the hyphen of a word broken at a line end, so `Chuk-chee`
+    arrives as two unknown components.
 
-    **A hyphenated token is then given its second reading**, and only a token
-    that misses under both counts. `joined_words` rejoins a word the
-    compositor broke across a line end and keeps the hyphen, because the hyphen
-    it broke on and a hyphen the word owns are the same character on the page; so
-    `Chuk-chee` arrives here with two components no dictionary knows and one
-    concatenation it does. Testing both is how that ambiguity is read rather than
-    decided — nothing edits the token, and a compound the book really owns
-    (`sea-mammals`) was already answered by the component pass. Only a token that
-    fails both readings is reported.
-
-    **`admit_foreign=True` is `suggest_lexicon --common`'s and nothing else's.**
-    As a *detector* this stays ASCII-only — see `_unknown_word` — but that floor
-    answers two questions at once and only one is the detector's. "An English
-    dictionary cannot judge this token" is true of `Œstrus` and is a reason to
-    decline; "this is not a word" is false of it, and the second is what the
-    entity worklist asks. The shared floor hid `Salmonidæ`, `Coregonidæ`,
-    `Œstrus`, `Œdemagena` and `chamæmorus` from every worklist this report has
-    produced — five taxa, because a Latin binomial is where this book keeps its
-    ligatures, and `Coregonidæ` is printed once, at 1-188, naming a fish family
-    nobody had read.
-
-    **The axis is not ASCII, and getting that wrong floods the report.** Dropping
-    `isascii` outright took `forms` from 9,367 to 9,860: some five hundred of
-    those are Tier-1 romanizations — `Pehiˊttin`, `Uñiˊin` — which are not
-    English word forms and are what the floor was really keeping out. So what
-    widens is *a word carrying no inventory mark*, `_unmarked_word` below.
-
-    Measured against one corpus with one call, both settings (the only valid
-    comparison — ground truth grows under you otherwise): **+80 forms, +31
-    rows, and no ASCII row moves at all.** Eight are the ligatures — `larvæ`,
-    `vitæ`, `diarrhœa`, `Grønland`, `mediæval`, `spatulæ`, `tædium`,
-    `vertebræ` — and the five taxa that prompted this are absent from the
-    delta only because `edition/entities/` now suppresses them, which is the report
-    working. The other 23 are **Russian**, and wanted: `нерпа`, `ларга`,
-    `лахтакъ` are 1-151's seal glosses, standing beside the `акипка` that
-    `taxon:phoca-ochotensis-macrodens` already carries as an alias, and
-    `Вахня`, `быкъ`, `рыба` are the fish footnotes' Russian on 1-191/1-192.
-    Cyrillic is admitted on purpose: this list feeds the entity and lexicon
-    stores, both of which hold Russian, and the one thing it must not admit is
-    the corpus's own romanizations.
+    **`admit_foreign=True` is `suggest_lexicon --common`'s and nothing else's.** The
+    detector stays ASCII-only, since an English dictionary cannot judge `Œstrus`; the
+    entity worklist asks whether it is a word, and Latin binomials are where this book
+    keeps its ligatures (`Coregonidæ`, 1-188). It admits any word carrying no inventory
+    mark (`_unmarked_word`), Russian included, because the stores it feeds hold Russian.
+    Admitting every non-ASCII word would flood it with the corpus's own romanizations
+    (`Pehiˊttin`).
     """
     core = tok.strip(EDGE_PUNCT)
     if not core:
@@ -927,24 +526,9 @@ def lexicon_miss(tok: str, lex: set[str], admit_foreign: bool = False,
 def _unmarked_word(p: str, rules: Rules) -> bool:
     """A word carrying no Tier-1 mark: `Œstrus`, `Salmonidæ`, `Grønland`, `нерпа`.
 
-    The widened shape floor, and **it is defined by what it refuses, not by a
-    script it admits** — any component carrying an `INVENTORY_CHARS` member
-    under NFD. That is every romanization in the corpus, and it is the whole of
-    the rule: Cyrillic passes, and should, because the stores this list feeds
-    hold Russian. Naming a script instead would have been a second, narrower
-    claim that the refusal already covers, and it would have had to be widened
-    again the first time the book set a Greek word.
-
-    `Nordenskiöld` is refused too, its diaeresis being an inventory glyph. That
-    is a known and accepted false positive of the inventory rule (CLAUDE.md: "an
-    inventory mark fires on ordinary German too"), and inheriting it here is
-    right rather than unfortunate: a token an inventory mark fires on is already
-    the transcription detector's to raise, and this list is for what nothing
-    else can see.
-
-    NFD because the corpus is NFD and a precomposed `ö` would otherwise carry no
-    combining character to find. `normalize` is cheap next to the dictionary
-    lookup this stands in front of.
+    Defined by what it refuses, not by a script it admits. `Nordenskiöld` is refused too,
+    its diaeresis being an inventory glyph: such a token is already the transcription
+    detector's to raise.
     """
     return not any(c in rules.inventory
                    for c in unicodedata.normalize("NFD", p))
@@ -952,16 +536,9 @@ def _unmarked_word(p: str, rules: Rules) -> bool:
 
 def _unknown_word(p: str, lex: set[str], admit_foreign: bool = False,
                   rules: Rules | None = None) -> bool:
-    """One component against the lexicon. Short and non-alphabetic components
-    are never a miss, and by default non-ASCII ones are not either — as a
-    detector this tests English and nothing else, which is also why a Tier-1
-    form in `config/lexicon_extra.txt` is inert.
-
-    That ASCII half is the only part a caller may widen, and `lexicon_miss`'s
-    docstring says who may and why. Nothing else about the shape moves: still
-    alphabetic, still longer than three characters, still split by the caller on
-    the internal hyphen and apostrophe — so the two floors differ on exactly one
-    axis and a row appearing under one and not the other is attributable to it.
+    """One component against the lexicon. A component of three characters or fewer, or not
+    alphabetic, is never a miss; nor is a non-ASCII one, unless `admit_foreign`
+    (`lexicon_miss` says who may pass it), which widens only that.
     """
     if not (len(p) > 3 and p.isalpha() and p.lower() not in lex):
         return False
@@ -973,35 +550,21 @@ def _unknown_word(p: str, lex: set[str], admit_foreign: bool = False,
 
 
 # U+2019 in the position an English possessive puts it: before a final `s`, or
-# before a hyphen inside a compound (`Raven’s-Beak`). A trailing one never
-# reaches here — `EDGE_PUNCT` cuts it at the tokenizer — so `farmers’` is
-# already outside this question.
+# before a hyphen inside a compound (`Raven’s-Beak`). `EDGE_PUNCT` has already cut a
+# trailing one (`farmers’`).
 _GENITIVE = re.compile("’s?(?=$|[-‐])")
 
 
 def english_genitive(tok: str, lex: set[str]) -> bool:
     """Is every U+2019 in this token an English possessive on a word English knows?
 
-    `apostrophe_adjacency` fires on U+2019 because the corpus keys the stress
-    mark as U+02CA and a curly apostrophe in its place is a real and invisible
-    defect. But the book also sets ordinary English possessives with a curly
-    apostrophe, correctly, and after ratified Tier-1 forms stopped being flagged
-    those became **every surviving hit on the ground-truth corpus** — 31 of 31,
-    `wife’s` through `Krause’s`. A detector whose whole output is correct English
-    buries the hits it exists for.
+    `apostrophe_adjacency` flags U+2019 as a mis-keyed stress mark (U+02CA), and this
+    clears the print's correct possessives (`docs/decisions.md`).
 
-    **Position alone will not do it**, and the counter-example is the point:
-    `keˊlet` mis-keyed as `ke’let` puts a curly apostrophe between two lowercase
-    ASCII letters, which is exactly where a possessive sits. So the shape is
-    necessary and not sufficient, and the stem must be **positively known** —
-    `p.lower() in lex`, not `not _unknown_word(p)`, which passes anything under
-    four characters and would have cleared `ke’let` and `kun’s` alike.
-
-    Fails closed: no lexicon, no suppression. What it cannot clear is a
-    possessive on a proper noun no dictionary carries (`Orion’s`), which stays
-    flagged and is the honest answer — the alternative is guessing that a
-    capitalised unknown before `’s` is English, and the corpus is full of
-    capitalised unknowns that are not.
+    **Position alone is not enough**: `keˊlet` mis-keyed as `ke’let` has the same shape.
+    The stem must be positively known, `p.lower() in lex`, never `not _unknown_word(p)`,
+    which passes anything under four characters. No lexicon, no suppression; and a
+    possessive on a name no dictionary carries (`Orion’s`) stays flagged.
     """
     if not lex or "’" not in tok:
         return False
@@ -1013,35 +576,15 @@ def english_genitive(tok: str, lex: set[str]) -> bool:
 
 
 def apostrophe_flags(text: str, rules: Rules) -> list[dict]:
-    """Every straight U+0027 in `text`, always flagged — nothing invisible.
+    """Every straight U+0027 in `text`. Always a defect, in an English token too, since
+    English prose reproduces the print's curly apostrophe (keying_spec.md §1).
 
-    An earlier version of this function only fired on a token that already
-    carried some other `INVENTORY_CHARS` member, on the theory that an
-    apostrophe alone can't tell Tier-1 from an English contraction
-    ("don't"). That reasoning smuggled in a false premise: keying_spec.md §1
-    says English prose reproduces the book's curly quotes *including the
-    apostrophe* ("cliff's end," "don't"), exactly the rule already enforced
-    for the double-quote pair (normalize.py's `_quote_hits`,
-    `STRAIGHT_QUOTE_TRAP`) — so a straight apostrophe in an English token is
-    not an ambiguous case being conservatively skipped, it is a confirmed
-    defect being silently missed. A corpus-wide check turned up zero
-    legitimate apostrophes anywhere in restored ground truth, Tier-1 *or*
-    English — every one found was either a mistyped Tier-1 stress mark or a
-    straight apostrophe on an English possessive that should have been
-    curly (`land's end`, `cliff's end` ×2, `man's`/`woman's name` — none of
-    which the scoped version could see, since none of those tokens carried
-    any other mark).
-
-    Two kinds: 'english' — no other `INVENTORY_CHARS` member in the token,
-    so nothing marks it Tier-1, and the print-reproduction rule for English
-    applies. Otherwise 'unlicensed', from `apostrophe_licensing`: inside a
-    Tier-1 token the codepoint has no licensed position at all (§2.1), so the
-    mark is a mistyped stress U+02CA.
-
-    A third, 'prose', where the text's rules switch `apostrophe_unlicensed` off:
-    its book prints the apostrophe (the 1900 *Materials* sets `’` between a native
-    stem and a Russian ending), so every straight one is a slip for that, Tier-1
-    token or not, and is said so without claiming a stress mark.
+    'english': the token carries no inventory glyph, and should have been curly.
+    'unlicensed': it carries one, and the mark is a mistyped stress U+02CA
+    (`apostrophe_licensing`).
+    'prose': the text's rules switch `apostrophe_unlicensed` off, because its book prints
+    `’` between a native stem and a Russian ending (the 1900 *Materials*). Every straight
+    one is a slip for that, and no stress mark is claimed.
     """
     out = []
     jesup = rules.on("apostrophe_unlicensed")
@@ -1061,18 +604,11 @@ def apostrophe_flags(text: str, rules: Rules) -> list[dict]:
 
 
 def _suffix_mark_drop(core: str) -> str | None:
-    """`core` (already NFD, edge-punctuation stripped) against every
-    `SUFFIX_MARK_DROPS` entry. Returns the expected marked form on a hit,
-    `None` otherwise.
+    """The marked form a `SUFFIX_MARK_DROPS` entry expects where `core` (NFD, edges
+    stripped) ends in the bare one, else `None`.
 
-    Checks each token ending in one of a table entry's suffix continuations,
-    immediately preceded by the bare base letter (not base+mark) — under
-    NFD, a genuinely marked instance has the combining mark sitting between
-    base and continuation, so the character immediately before the
-    continuation is the mark, not the base, and this naturally skips it
-    without a separate "already marked" branch. Longest continuation wins
-    per entry, so `-ɪn` is not double-reported as also matching the bare
-    `-ɪ` shape.
+    A marked instance has the combining mark straight before the continuation, so it
+    never matches.
     """
     for mark, base, continuations in SUFFIX_MARK_DROPS:
         for cont in sorted(continuations, key=len, reverse=True):
@@ -1088,11 +624,8 @@ def _suffix_mark_drop(core: str) -> str | None:
 def suffix_mark_flags(text: str, rules: Rules) -> list[dict]:
     """Every token matching a `SUFFIX_MARK_DROPS` entry, unmarked.
 
-    NFD-normalized first, so the mark and its base are adjacent codepoints
-    rather than a precomposed form. Report-only, like every detector in this
-    module — a hit names a shape keying_spec.md §5.1 calls dot-prone
-    corpus-wide, not a certain error; shape still decides, on the raster,
-    not this table.
+    Report-only: a hit names a dot-prone shape (keying_spec.md §5.1), not an error. The
+    raster decides.
     """
     nfd = unicodedata.normalize("NFD", text)
     out = []
@@ -1106,114 +639,54 @@ def suffix_mark_flags(text: str, rules: Rules) -> list[dict]:
     return out
 
 
-# Footnote markers. The book sets them as raised digits, and keying_spec's
-# working rule (`rebuild-groundtruth`'s SKILL.md, from `2-244` line 1) is the
-# actual Unicode superscript, never the plain ASCII digit. A plain digit is the
-# nastiest shape of error this project has: it is the *right number*, so it
-# reads as correct, and no lookalike grep, lexicon check or mark licence
-# touches it. Only counting finds it.
+# Footnote markers: raised digits, keyed as the Unicode superscript, never the ASCII
+# digit. An ASCII one is the right number, so no other check touches it: only counting
+# finds it.
 SUPERSCRIPT_DIGITS = {"¹": 1, "²": 2, "³": 3,
                       "⁴": 4, "⁵": 5, "⁶": 6,
                       "⁷": 7, "⁸": 8, "⁹": 9}
-# A line opening with a bare digit then a space: the shape of a footnote whose
-# marker was keyed ASCII. Measured over the 20 restored pages: 9 lines match,
-# 8 are exactly this defect and 1 is a wrapped body line that happens to begin
-# with a numeral (`1-053`, "2 houses)."). Numbered lists do NOT collide — the
-# book sets those as digit + PERIOD (27 in the same corpus, e.g. "2. Cacanlorgin"),
-# which this deliberately does not match. Report-only, like everything here.
+# A line opening with a bare digit then a space: a footnote whose marker was keyed ASCII,
+# or a wrapped body line beginning with a numeral (`1-053`, "2 houses)."). Report-only.
+# Numbered lists do not match: the book sets them as digit + period.
 ASCII_FOOTNOTE_OPENER = re.compile(r"^([1-9])\s+(?=\S)")
 # The 1900 *Materials*' note opener: a full-size digit and paren, `1) В. Г. …`,
-# against a raised reference `¹)` in the text (the editor, 2026-11-16). Two glyphs
-# on the page, so two in the keying, and only the text whose rules turn on
+# against a raised reference `¹)` in the text. Only a text whose rules turn on
 # `footnote_paren_opener` counts it as a marker.
 PAREN_FOOTNOTE_OPENER = re.compile(r"^([1-9])\)\s")
-# A figure citation's sub-part locant: `(Fig. 17, f¹)`, a raised numeral picking
-# out one labelled detail of a plate. Typographically identical to a footnote
-# marker and not one — it anchors nothing, so it is printed once and can only
-# ever read as an unpaired marker.
-#
-# The shape is taken from `gt/ocr/`, which attests four and no counter-example:
-# `Fig. 17, f¹)`, `Fig. 155, a¹)`, `Fig. 155, b, d¹)`, `Fig. 155, c¹)`. A **lone
-# letter** carries the superscript and a close-paren follows, and both conjuncts
-# are load-bearing: the same store holds `Ciˊṛluk⁶),` (a real marker, on a
-# multi-letter word) and `Nelson ¹)`, `Kiˊhi ¹)`, `[albino] ¹)` (real markers
-# before a paren, spaced off the word). Either half alone would swallow one of
-# those.
-#
-# Deliberately **not** keyed on `Fig.` appearing in the line: `155, a¹),` is a
-# citation wrapped across a line break, and the reader keying that line can see
-# the locant but not the word that governs it.
+# A figure citation's sub-part locant: `(Fig. 17, f¹)`, a raised numeral that looks like a
+# footnote marker and anchors nothing, so it would read as an unpaired one. It must be a
+# **lone letter** with the superscript **and** a close-paren after it: `Ciˊṛluk⁶),` and
+# `Nelson ¹)` are real markers. Not keyed on `Fig.`, which a line break can cut off
+# (`155, a¹),`).
 FIGURE_LOCANT = re.compile(r"(?<![^\s(])[a-z]([¹²³⁴⁵⁶⁷⁸⁹])\)")
 
 
 def footnote_report(texts: list[str], paren_opener: bool = False) -> dict:
     """Page-level footnote-marker consistency. Counting, never judgement.
 
-    A page's footnote markers are printed twice — once at the reference in the
-    body, once opening the note at the foot — and numbering restarts on every
-    page (confirmed across all 20 restored pages: each begins again at 1). So
-    two mechanical invariants hold with no reading required:
+    A marker is printed twice, at its reference and opening its note, and numbering
+    restarts on every page. So the values present should run 1..N without `gaps`, and
+    each should occur at least twice (`singletons`). A note split over a page seam breaks
+    both legitimately, so the caller asks for an explanation; it does not refuse.
 
-      * the marker values present form a continuous run 1..N, no gaps;
-      * each value occurs at least twice.
+    `ascii_openers`: a page that keyed one marker as a superscript and another as a plain
+    digit (`2-034`: reference `dances.¹`, opener `1 See Chapter XIV.`). A bare-digit line
+    counts only after a superscript earlier on the page, or a wrapped body line fires
+    (`1-053`, "2 houses)."). Never keyed on position: some pages are half footnotes.
+    **A page that keys every marker as ASCII passes clean**, as a freshly recognized one
+    does.
 
-    Both are *report-only* and both have legitimate exceptions at a page seam,
-    where a note's reference and its text can fall on different pages — hence
-    `harness proposal check`'s contract of "passes unexplained if clean,
-    otherwise wants an explanation" rather than a refusal.
-
-    `ascii_openers` catches the **half-open pairing**: a page that keyed one
-    marker as a superscript and another as a plain digit. That is why a bare-digit
-    line only counts once a superscript has already appeared earlier in reading
-    order — the superscript is what proves this page's own convention, and against
-    it a bare digit is an inconsistency rather than a guess. `2-034` is the case:
-    body reference `dances.¹`, opener `1 See Chapter XIV.`
-
-    **Without that condition the rule fires on ordinary prose.** `1-053` wraps
-    "…Nordquist, / 2 houses)." onto its own line, which is a body continuation
-    beginning with a numeral and no kind of footnote — and the page prints no
-    footnote 2 at all. A permanent known-false hit is exactly the noise that
-    buries real signal, so the condition is not a softening of the check.
-
-    Deliberately **not** keyed on position. "Openers sit at the foot of the page"
-    is false often enough to be useless here: some pages are half footnotes, and
-    the scan is not consistent enough to support that kind of geometric judgement.
-
-    Known limit, stated because it is not obvious: a page that keys *every* marker
-    as ASCII has no superscript to trip the condition, no gaps and no singletons,
-    and so passes clean. That was the state of `1-073` and `1-151` before repair —
-    and is what a freshly recognized page looks like, since CATMuS emits plain
-    digits. Catching that case needs a witness this function does not have.
-
-    A **figure sub-part locant** (`FIGURE_LOCANT`) is dropped before any of this
-    runs, and returned in `figure_locants` so the exclusion is visible. It is a
-    raised numeral that anchors nothing, so it is printed once and fails the
-    pairing invariant by construction — and a reader cannot satisfy a gate by
-    keying it right. Two batches proved that the hard way: `1-137` keyed `a¹`
-    down to a plain `a1` to get past the check and put a character in the store
-    the page does not set, which is the one outcome this whole module exists to
-    prevent. The pairing invariants stay a gate for everything else.
+    `figure_locants`: raised numerals that anchor nothing (`FIGURE_LOCANT`), dropped
+    before the counting and returned so that the exclusion is visible. Counted, they fail
+    the pairing however correctly they are keyed, and a reader keys `a¹` as `a1` to pass.
 
     `paren_opener` is for a text whose notes open with a full-size `1)` under a
     raised `¹)` reference (`PAREN_FOOTNOTE_OPENER`). Such a line counts as marker
-    1, on the same condition as `ascii_openers`: only after a superscript earlier
-    on the page, since the book also sets numbered lists as `1) …`, and a list
-    item wrapped to the head of a line is not a note.
+    1, again only after a superscript earlier on the page, since the book also sets
+    numbered lists as `1) …`.
 
-    `texts` must be in **reading order**; "earlier" is meaningless otherwise.
-
-    Returns counts and offenders; the caller decides what is an issue.
+    `texts` must be in **reading order**.
     """
-    # A figure locant is not a marker of anything countable, so it leaves before
-    # the counting rather than being forgiven after it: it must not add a count,
-    # must not fill a gap, and must not establish the page's superscript
-    # convention for `ascii_openers` below.
-    #
-    # It is *returned* rather than merely dropped. An exclusion that reports
-    # nothing is indistinguishable from a detector that never looked, and this
-    # one takes a real superscript out of the count on the strength of a
-    # neighbouring letter and a bracket — the reading that most wants a second
-    # pair of eyes is exactly the one this silences.
     printed, texts = texts, [FIGURE_LOCANT.sub("", t) for t in texts]
     locants = [{"line": i, "digit": int(SUPERSCRIPT_DIGITS[m.group(1)]),
                 "text": t[:60]}
@@ -1251,28 +724,17 @@ def detect_all(lines: list[str], root: Path = Path("."),
                lex: set[str] | None = None) -> dict[str, list[dict]]:
     """Token-level flags and paragraph-level balance flags, kept apart.
 
-    Two lists rather than one because they are two different record shapes —
-    `{type, index, token}` and `{type, paragraph, detail}`. Interleaved they
-    would be a ragged table, which the tabular encoder cannot collapse (see
-    emit.py); separated, both collapse to a header and rows.
+    Two lists because they are two record shapes, `{type, index, token}` and
+    `{type, paragraph, detail}`: interleaved, the tabular encoder could not collapse them
+    (emit.py).
 
-    **A flag carries `index` — the line's ALTO identity — and never a position.**
-    The text this fires over drops apparatus zones and figdesc lines, so on
-    `1-151` a position 6 is ALTO index 4: told "line 6", `harness ocr zoom --only
-    6` reaches a different line of the same page, silently.
+    **`index` is the line's ALTO identity, never a position**: apparatus zones and figdesc
+    lines are dropped from this text, so on `1-151` position 6 is ALTO index 4, and `ocr
+    zoom --only 6` would reach another line. `indices` is positional to `lines`; omitted,
+    or of the wrong length, it leaves `index` null.
 
-    `index` is what `ocr_lines`, `proposal.json`, `decision.json` and `ocr zoom
-    --only` all key on, so a flag is now citable in `@facs` and resolvable
-    against the raster. The position it replaced disambiguated nothing the token
-    in the record did not already say.
-
-    `indices` is positional to `lines`. Omitted — or the wrong length, which
-    would misalign every flag rather than fail — `index` is `null`, never a
-    guess. `suggest_lexicon` passes nothing, reading only `type` and `token`.
-
-    `lex` overrides the dictionary. One caller passes it — `suggest_lexicon`,
-    which detects against `_base_lexicon` so it can report what the entity store
-    took off the list. Everything else wants the real one and omits it.
+    `lex` overrides the dictionary, for `suggest_lexicon`, which detects against
+    `_base_lexicon` to report what the entity store took off the list.
     """
     if indices is not None and len(indices) != len(lines):
         indices = None
@@ -1291,20 +753,8 @@ def detect_all(lines: list[str], root: Path = Path("."),
             continue
         para.append(line)
         for m in TOKEN.finditer(line):
-            # The **one shared cut**, as `EDGE_PUNCT` says it is. This loop used
-            # to publish the raw whitespace-delimited token and strip only where
-            # a particular check needed it, so a flag came out as `"mêˊmêl),"` —
-            # the printer's punctuation glommed onto a Tier-1 form in the one
-            # field a reader is meant to act on. Two costs, and the second is
-            # the one that mattered: `harness proposal codepoints` and a raster
-            # look were being asked about characters that are not in the word,
-            # and the string did not compare equal to the *same form* in
-            # `tier1_terms`, which strips. That inequality is what kept the page
-            # context handing a reader the same evidence twice.
-            #
-            # U+0027 survives this deliberately (see `EDGE_PUNCT`): inside a
-            # form it is the mistyped-stress error the apostrophe check looks
-            # for, and stripping it would hide it from every report at once.
+            # The published token is cut, so it compares equal to the same form in
+            # `tier1_terms`.
             tok = m.group().strip(EDGE_PUNCT)
             if not tok:
                 continue
@@ -1312,10 +762,7 @@ def detect_all(lines: list[str], root: Path = Path("."),
             if any(c in rules.inventory for c in tok) or prose_outliers(tok, rules):
                 hits.append("inventory_glyph")
             seen = set(tok) & rules.lookalikes
-            # An English possessive is the one lookalike with an innocent
-            # explanation the token itself can supply, and only when U+2019 is
-            # the *only* lookalike present: another one in the same token means
-            # the form is not ordinary English whatever the apostrophe is doing.
+            # An English possessive clears U+2019 only where it is the sole lookalike.
             if seen and not (seen == {"’"} and english_genitive(tok, lex)):
                 hits.append("apostrophe_adjacency")
             # The four switches are one notation's facts (`keying.DETECTORS`); a
@@ -1332,21 +779,14 @@ def detect_all(lines: list[str], root: Path = Path("."),
                 hits.append("apostrophe_unlicensed")
             for h in hits:
                 flags.append({"type": h, "index": idx, "token": tok})
-            # Union semantics, as the module docstring says: only a detector
-            # that has already established the token is not English earns the
-            # right to suppress the lexicon check.
             if lex and not (set(hits) & NON_ENGLISH_HITS) and lexicon_miss(tok, lex):
                 flags.append({"type": "lexicon_miss", "index": idx, "token": tok})
     balance += _balance(para, para_no)
     return {"tokens": flags, "balance": balance}
 
 
-# How much of the common cut to print back. The cut itself is a thousand rows of
-# `which`, `their`, `reindeer` — noise at a terminal every run — but a stoplist
-# nobody can see is the defect `_lexicon`'s docstring names about whitelists, and
-# the part a human actually has to judge is the *boundary*: the least frequent
-# words N happened to swallow. Twenty of them says whether N was chosen well and
-# costs a screenful, so the tail is printed and the head is a count.
+# How many of the common cut's rows to print back: its least frequent words, which say
+# whether N was chosen well.
 _BOUNDARY = 20
 
 
@@ -1354,94 +794,26 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
                     tick: Callable | None = None) -> dict:
     """Frequency-ranked `lexicon_miss` tokens across every hand-keyed page.
 
-    Terms get approved in bulk from a real count, rather than one page at a time
-    as they happen to surface. Tokens already accounted for do not appear, so
-    the list shortens as it is worked through.
+    Says what is frequent, not what is English nor which store a name belongs in.
+    Detection runs against `_base_lexicon`, so a token only the entity store accounts for
+    comes back under `suppressed`: a filter here names what it takes and never drops it.
 
-    Judgement about what belongs where stays with the human: this only says what
-    is frequent, not what is English, and not which store a name belongs in.
+    **Checked pages only** (`text.Book.passages`). Every recognizer error is a
+    `lexicon_miss`, so a machine's store would invite its misreadings into the committed
+    file that suppresses this detector.
 
-    **Two lists, because there are now two sources.** Detection runs against
-    `_base_lexicon` — the dictionary and `config/lexicon_extra.txt` — and each hit
-    is then tested against the full lexicon, so a token the *entity store*
-    accounts for comes back under `suppressed` instead of vanishing. A whitelist
-    that silently absorbed names would be the same defect as a whitelist nobody
-    can audit: the moved proper nouns are still visible, and so is any Tier-1
-    form that reaches an alias table and turns out to be ASCII enough to
-    matter.
+    **`common=N`** drops the dictionary and `lexicon_extra.txt`, which hide every name
+    spelled like a word (`Wolf`, `Bering`), and reports everything the corpus prints less
+    its N commonest forms and less what the entity store holds: a worklist, not a
+    finding. `harness/VERBS.md` (`lexicon misses`) has the reasoning. Its rules:
 
-    **Checked pages only** (`text.Book.passages`). Every recognizer error is a token no
-    dictionary carries, i.e. a `lexicon_miss`, so reading a machine's store would fill
-    this list with its misreadings and invite them into a **committed, human-edited
-    file** that suppresses the very detector meant to catch them. The same rule as
-    `normalize`'s scope and `zones check --store mz`: a machine store is measured,
-    never allowed to decide.
-
-    **`common=N` swaps the dictionary out for the corpus's own N commonest
-    words**, and asks the other question. The dictionary is a *floor* here in the
-    sense CLAUDE.md means: it accounts for every token that is ordinary English,
-    which includes every proper noun English happens to spell the same way as a
-    word — `Wolf`, `Frost`, `Bering`, a headman called `Ten`. Those are exactly
-    the entity candidates this report exists to surface and exactly the ones it
-    cannot see, because a name is invisible to a detector that only asks whether
-    a dictionary carries the string. So the flag drops the dictionary and
-    `lexicon_extra.txt` entirely and reports **everything the corpus prints**,
-    less the N most frequent forms and less what the entity store already
-    accounts for. What is left is a worklist rather than a finding: most of it
-    will be ordinary English, and the human is reading for the proper nouns.
-
-    Three things about the cut, each because the alternative is a silent one:
-
-    - **N is a request and the cut lands on a frequency boundary.** Splitting a
-      tie by sort order would put one word of a pair inside the stoplist and its
-      equally frequent neighbour outside, on nothing but alphabet. So every form
-      as frequent as the Nth is cut, and `cut` reports how many that was.
-    - **Ranking is over reportable tokens only.** `the`, `of`, `and` are three
-      characters and never reach this report at all — ranking over raw tokens
-      would spend most of N on words that were already invisible, and N would
-      not mean what a caller thinks it means.
-    - **The cut folds case, the rows do not.** `The` at a sentence head and
-      `the` are one word for the purpose of a stoplist; `Frost` and `frost` are
-      two different findings, one of which may be a person.
-
-    **Two things the flag has to fold, because dropping the dictionary exposes
-    them.** Both were invisible while the dictionary did the filtering, and both
-    made one name read as two findings or as a hundred.
-
-    - **A possessive is not a form.** `EDGE_PUNCT` cannot reach the apostrophe in
-      `Orion’s` — the token ends in `s`, so the strip stops before it — and a
-      name the book mostly sets possessively then ranks twice. `_POSSESSIVE`
-      folds it, so the count and the `first_seen` are the name's own.
-    - **A capital at a sentence head is the printer's, not the author's.** This
-      was the largest single noise class in the report: `Nevertheless`,
-      `Nowadays`, `Regarding`, `Meanwhile`, `Owing`, `Judging`. Every row now
-      carries `initial`, how many of its occurrences opened a sentence, and a
-      row seen **more than once**, whose occurrences are **all** initial, and
-      whose form the dictionary carries, moves to `sentence_heads`.
-
-    **The conjunction is the whole safety of it.** Each test alone is wrong in
-    the direction that loses a name silently. On position alone, a toponym that
-    happens never to fall mid-sentence disappears. On the dictionary alone, so
-    does `Wolf`, `Frost`, `Bering` — precisely what this flag exists not to do —
-    and `base` is a word list rather than a test for ordinary English anyway:
-    it carries `allen`, `ross`, `parry`, `peters`. And without the repetition
-    floor the other two are not evidence at all: "every occurrence opens a
-    sentence" is a coin that came up heads once, and the first cut without it
-    held back `Birch`, `Goose`, `Ross`, `Peters`, `Rudolf`, `Walruses`,
-    `Ptarmigans` and `Hildebrand`, each seen exactly once.
-
-    The floor costs most of the filter's reach — 152 of 169 were singletons —
-    and is still right, because what survives it is what *ranks*, and because
-    `initial` is on every row: a reader who wants to skim the singletons can,
-    on evidence the report shows them rather than on a rule applied behind
-    their back.
-
-    **And nothing is dropped, only named.** `sentence_heads` is a list beside the
-    others, on `suppressed`'s argument: a filter nobody can see is a filter
-    nobody can correct.
-
-    The report gains a `scope` row and the boundary window; `tokens` and
-    `suppressed` keep their meaning, with the entity store as the only suppressor.
+    - The cut lands on a frequency boundary: every form as frequent as the Nth goes.
+    - Ranking is over reportable tokens only (`the` and `of` never are).
+    - The cut folds case; the rows do not, since `Frost` may be a person.
+    - A possessive is folded into its name.
+    - A row moves to `sentence_heads` only if it occurs **more than once**, **every**
+      occurrence opens a sentence, **and** the dictionary carries it. Any one of these
+      alone loses a name silently.
     """
     rules = keying.rules(root)
     from .paths import all_refs
@@ -1457,59 +829,25 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     text = book(root)
     refs = {*_restored_refs(root), *all_refs(root, "gt/fig")}
     for ref in ptrack(sorted(refs), tick):
-        # **The one text's words** (`text.Book.passages`): whole, corrected, captions in,
-        # running heads out.
+        # Whole words, corrected, captions in, running heads out.
         draft = "\n".join(text.passages(ref))
         if common is None:
             for f in detect_all(draft.split("\n"), root, lex=base)["tokens"]:
                 if f["type"] != "lexicon_miss":
                     continue
-                # No second strip: `detect_all` publishes the token already cut,
-                # so repeating `EDGE_PUNCT` here would be the "second strip
-                # downstream" that constant's own comment records as the thing
-                # to stop doing.
                 tok = f["token"]
                 counts[tok] = counts.get(tok, 0) + 1
                 where.setdefault(tok, ref)
             continue
         for m in TOKEN.finditer(draft):
-            # The one strip, here, because nothing upstream did it in this
-            # branch — `detect_all` is not in the loop and there is no already
-            # cut token to re-cut.
-            #
-            # **The possessive fold is this branch's alone and must stay here.**
-            # `detect_all`'s tokenizer is thirty lines up and looks like the
-            # place for it; it is not. U+0027 survives that strip deliberately
-            # so the apostrophe check can see it inside a form, and folding a
-            # trailing `'s` there would hide that error from every flag. The
-            # question this branch asks is about English word forms, and only
-            # here is that the question.
+            # **The possessive fold must never move into `detect_all`'s tokenizer**: a
+            # trailing `'s` cut there would hide a mis-keyed U+0027 from every flag.
             tok = _POSSESSIVE.sub("", m.group().strip(EDGE_PUNCT))
-            # The dictionary arm's shape floor, asked with an empty lexicon so
-            # that only the shape is left, and **with its ASCII half dropped**:
-            # an alphabetic component longer than three characters, split on the
-            # internal hyphen and apostrophe exactly as `lexicon_miss` splits.
-            # Reusing the function is what keeps the two arms comparable.
-            #
-            # **The ASCII half is the one thing this arm may not inherit, and
-            # inheriting it was a defect.** In the detector it says "an English
-            # dictionary cannot judge this token", which is a reason to decline;
-            # here it silently said "this is not a word". A ligature is where
-            # that bites, because a Latin binomial is where this book keeps its
-            # ligatures — the shared floor hid `Salmonidæ`, `Coregonidæ`,
-            # `Œstrus`, `Œdemagena` and `chamæmorus` from every worklist this
-            # report has ever produced, and `Coregonidæ` is printed once, at
-            # 1-188, where it names a fish family the store did not hold.
-            # Nothing else about the floor moves, so the two arms still differ
-            # on one axis and a new row can be attributed to it.
+            # An empty lexicon leaves only the shape floor, `admit_foreign` widening it.
             if not lexicon_miss(tok, frozenset(), admit_foreign=True, rules=rules):
                 continue
-            # **One word, not one per case.** A Russian word is counted under its
-            # lemma (`russian.lemma`), so the stoplist cuts «бѣжали», «бѣжалъ» and
-            # «бѣжать» together and a name's every case ranks as one row: counted
-            # by spelling, the cut caught each word's commonest forms and the head
-            # of the list was its rarer cases. A token that is not Russian prose,
-            # English or a native form, is its own key, as it was.
+            # A Russian word is counted under its lemma, so its cases rank as one row.
+            # Any other token is its own key.
             key, is_known, is_proper = lemma(tok)
             if is_known and not is_proper:
                 dictionary.add(key)
@@ -1527,14 +865,10 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
                                if not lexicon_miss(r["token"], full)]}
     ents = entity_forms(root)
     ranked = sorted(folded.items(), key=lambda kv: (-kv[1], kv[0]))
-    # `min(common, len(ranked))`, so asking for more commonest words than the
-    # corpus has forms cuts all of them and reports nothing. That is the honest
-    # answer to the question as asked; reporting everything instead would read
-    # as a full worklist on a corpus too small to have made a stoplist of.
+    # Asking for more than the corpus has forms cuts all of them and reports nothing.
     floor = ranked[min(common, len(ranked)) - 1][1] if ranked and common > 0 else 0
     cut = {w for w, c in ranked if c >= floor} if common > 0 else set()
-    # A row is named by its commonest spelling and lists the others, so a key,
-    # which is no word the book prints, never stands where a reader reads one.
+    # A row is named by its commonest spelling: a key is no word the book prints.
     def spelled(r):
         forms = sorted(spelt[r["token"]].items(), key=lambda kv: (-kv[1], kv[0]))
         return {**r, "token": forms[0][0], "key": r["token"],
@@ -1542,50 +876,21 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
                 "initial": initial.get(r["token"], 0)}
     kept = [spelled(r) for r in rows if r["token"].lower() not in cut]
     boundary = [{"form": w, "count": c} for w, c in ranked if w in cut]
-    # **Both conditions, never either alone.** A form every one of whose
-    # occurrences opens a sentence *and* which the dictionary carries is a
-    # capital the printer put there; `Yakutsk` fails the second test however it
-    # is placed, and `Frost` on any line but a sentence head fails the first.
-    # Dropping on position alone would take every name that happens never to
-    # appear mid-sentence, and on the dictionary alone is what this whole flag
-    # exists not to do.
-    #
-    # **And a third condition, which the first two need: it has to have happened
-    # twice.** "Every occurrence opens a sentence" is not evidence at one
-    # occurrence — it is a coin that came up heads once — and the first cut
-    # without this floor held back `Birch`, `Goose`, `Ross`, `Peters`,
-    # `Rudolf`, `Walruses`, `Ptarmigans` and `Hildebrand`, every one of them a
-    # real candidate seen exactly once. The floor costs most of the filter's
-    # reach: 152 of the 169 it caught were singletons and go back on the list.
-    # That is the right trade, because the ones it still catches are the ones
-    # that rank — `Nevertheless` and `Nowadays` six times each — and because
-    # `initial` is on every row, so a reader who wants to skim the singletons
-    # can, on evidence the report shows them rather than on a rule applied
-    # behind them.
-    #
-    # `base` is a word list and not a test for "ordinary English": it carries
-    # `allen`, `ross`, `parry`, `peters`. That is another reason the drop needs
-    # a signal of its own beside it.
+    # All three conditions, never fewer. `base` is a word list, not a test for ordinary
+    # English: it carries `allen`, `ross`, `peters`.
     heads = {r["token"] for r in kept
              if r["count"] > 1 and r["initial"] == r["count"]
              and r["token"].lower() in base}
     rest = [r for r in kept if r["token"] not in heads]
 
-    # The store accounts for a word if it accounts for any spelling of it: a card
-    # holding «Колыма» accounts for the row whose commonest spelling is «Колымы».
-    # And by key: a card holding the base form «Павлуцкій» accounts for the row
-    # whose spellings are «Павлуцкаго», «Павлуцкому», which no card spells.
+    # The store accounts for a word by any spelling («Колыма» for «Колымы»), or by key:
+    # «Павлуцкій» for a row whose spellings are «Павлуцкаго», «Павлуцкому».
     ent_keys = {lemma(f)[0].lower() for f in ents}
 
-    # **The Russian dictionary is the floor the English one is here**: a row
-    # whose key the Russian dictionary holds as a common word, and whose every
-    # spelling is lower case, is vocabulary, «ведутъ» [they lead], «палатку» [a
-    # tent]. A capital keeps a row on the list whatever the dictionary says, for
-    # `--common`'s own reason: a name shares its spelling with a word
-    # («Сухарномъ», the place; «сухарный», of rusks). Named, not dropped.
+    # A common word of the Russian dictionary. A capital the sentence heads do not account
+    # for keeps the row on the list: a name can be spelled like a word («Сухарномъ», the
+    # place; «сухарный», of rusks).
     def vocabulary(r):
-        # A capital at a sentence head is the printer's, so only capitals the
-        # sentence heads do not account for keep a known word on the list.
         caps = sum(c for f, c in spelt[r["key"]].items() if f[:1].isupper())
         return r["key"] in dictionary and caps <= r["initial"]
 
@@ -1593,10 +898,7 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
         return r["key"].lower() in ent_keys or any(
             not lexicon_miss(f, ents, admit_foreign=True, rules=rules)
             for f in r["spellings"].split())
-    # `forms` and `spellings` count two different things and are both here
-    # because either alone reads as the other: the cut ranks folded forms, the
-    # rows are spellings, and 8,287 forms can keep 8,937 spellings without
-    # anything being wrong. Naming one number would make that look like one.
+    # `forms` are case-folded and `spellings` are not, so there can be more spellings.
     return {"scope": [{"asked": common, "cut": len(cut), "floor": floor,
                        "forms": len(ranked), "spellings": len(rest),
                        "sentence_heads": len(heads),
@@ -1604,41 +906,26 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
                                 "commonest and less the entity store; `forms` "
                                 "folds case for the cut, `spellings` do not"}],
             "boundary": boundary[-_BOUNDARY:],
-            # `admit_foreign=True` here too, and it is not decoration: this split
-            # asks whether `edition/entities/` already accounts for a row, and under the
-            # default floor every ligature-bearing row answers *no component is
-            # a miss* and lands in `suppressed` — reading as "the store has it"
-            # when the store has never seen it. The floor has to be the same one
-            # the rows were gathered under or the two halves are asking
-            # different questions of the same list.
+            # `accounted` must use the floor the rows were gathered under
+            # (`admit_foreign=True`), or every ligature-bearing row lands in
+            # `suppressed` though the store has never seen it.
             "tokens": [r for r in rest if not accounted(r) and not vocabulary(r)],
             "suppressed": [r for r in rest if accounted(r)],
             "known": [r for r in rest if not accounted(r) and vocabulary(r)],
             "sentence_heads": [r for r in kept if r["token"] in heads]}
 
 
-# Marks that visibly attach after a base letter, for `mark_base_frequency`. Not
-# `INVENTORY_CHARS`'s combining subset reused wholesale: U+02D9 (dot above, the
-# palatalization postposed mark, §2.1) is grouped with the atomics there because
-# it does not compose under NFD, but for "what sits after this base letter" it
-# behaves exactly like a combining mark and belongs in this set too.
+# Marks that attach after a base letter, for `mark_base_frequency`: the combining ones and
+# U+02D9 (the postposed palatalization mark, §2.1), which does not compose under NFD.
 _MARKS_AFTER = {"̣", "̌", "̃", "̂", "̈", "̆",
                 "̄", "˙"}
 
 
 def _restored_refs(root: Path = Path(".")) -> list[str]:
-    """Refs whose `gt/ocr/` ALTO actually holds text — shells excluded.
+    """Refs whose `gt/ocr/` ALTO actually holds text — empty export shells excluded.
 
-    `gt/ocr/` by name, at both steps. That used to be phrased as avoiding a
-    double count — the view was an alias for this store and nothing else — and
-    since `ocr predict` it is the stronger point: the view also resolves into
-    `mz/ocr/`, and a recognizer's reading is not restored ground truth however much
-    text it holds. Every frequency table this feeds (`lexicon native`, `marks`,
-    `suffixes`, `digraphs`) is cited by `keying_spec.md` §5.1, so blending ranks
-    here would move published numbers silently.
-
-    Also the one filter that knows which of the 20 pilot refs are still empty
-    export shells (CLAUDE.md, "The ground-truth loss").
+    **Never `mz/ocr/`**: `keying_spec.md` §5.1 cites every frequency table this feeds
+    (`lexicon native`, `marks`, `suffixes`, `digraphs`).
     """
     from .paths import all_refs
 
@@ -1647,16 +934,9 @@ def _restored_refs(root: Path = Path(".")) -> list[str]:
         p = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
         if not p.exists():
             continue
-        # **A file that will not parse is not a page nobody keyed.** This was
-        # `except Exception: continue`, which dropped an unparseable ALTO out of
-        # the keyed list with no note — leaving it indistinguishable from an
-        # empty export shell, in the one function whose job is telling those
-        # apart. That is the shape of the loss this docstring cites: a file's
-        # real state made invisible by a classification with no bucket for it.
-        #
-        # `ValueError` rather than letting lxml's `XMLSyntaxError` through:
-        # that subclasses `SyntaxError`, which `cli.main` does not net, so it
-        # would reach a user as a traceback naming lxml instead of the page.
+        # A file that will not parse must be raised, never skipped as an empty shell.
+        # `ValueError`, because `cli.main` does not net lxml's `XMLSyntaxError`, a
+        # `SyntaxError`.
         try:
             tree = etree.parse(str(p))
         except (etree.XMLSyntaxError, OSError) as e:
@@ -1672,16 +952,11 @@ def _restored_refs(root: Path = Path(".")) -> list[str]:
 
 def native_corpus(root: Path = Path("."),
                   tick: Callable | None = None) -> list[tuple[str, str]]:
-    """(ref, token) for every `inventory_glyph`-flagged token in restored ground truth.
+    """(ref, token) for every native token in ground truth (`native_corpus_context`).
 
-    Ground truth only, never OCR draft — draft CATMuS output reads 0% of the
-    inventory (`docs/pipeline.md`), so it is not a
-    witness to native spelling at all, only to line geometry and English.
-    `inventory_glyph` is the exact test `detect_all` already applies, reused
-    rather than re-derived so the two stay in lockstep. A floor, not a census,
-    for the same reason stated at the top of this module: a native token
-    carrying no mark at all (a bare `c`, `s`, `j`, `x`, `h`) is invisible to
-    it by construction and never enters this corpus.
+    Never an OCR draft: the stock recognizer reads 0% of the inventory
+    (`docs/pipeline.md`). A floor, not a census: a native token carrying no mark at all
+    (a bare `c`, `s`, `j`, `x`, `h`) is not in it.
     """
     return [(ref, tok) for ref, _, tok in native_corpus_lines(root, tick)]
 
@@ -1689,31 +964,14 @@ def native_corpus(root: Path = Path("."),
 def tier2(token: str, rules: Rules) -> bool:
     """Is this token in a script its text never transcribes as Tier-1?
 
-    It was `cyrillic(token)`, a fixed test for one script, and it is now
-    `rules.tier2` — `tier2_scripts` in the text's keying rules — because the
-    exclusion is a fact about a notation, not about Cyrillic: *The Chukchee* sets
-    its Russian as Tier-2 prose, and the 1900 *Materials* prints its Chukchi in
-    the same script and deletes the entry. What follows is why the exclusion
-    exists where it applies.
+    `tier2_scripts` in the text's keying rules, because it is a fact about a notation:
+    *The Chukchee* sets its Russian as Tier-2 prose, and the 1900 *Materials* prints its
+    Chukchi in the same script and has no entry.
 
-    **Public because two arms select Tier-1 tokens and both must apply it.**
-    `native_corpus` builds the frequency tables; `context.tier1_terms` builds
-    the handles the generator wraps. They disagreed for a while, and the
-    disagreement was visible only from the reading view: `Чукотскій` on 1-031
-    got a Tier-1 handle from one and was excluded from the other, so the page
-    linked a Russian word to a lexicon that correctly held no card for it.
-
-    **`й` is `и` + U+0306, and U+0306 is an inventory member**, so pre-reform
-    Russian walked straight into the native corpus on a breve the inventory means
-    as a length mark. Five tokens over three pages — `Край`, `Ушканій`,
-    `Черкасскій`, `Черкесскій`, `Чукотскій` — and it was invisible until `1-359`,
-    a gazetteer setting a Russian column beside every native name, made the class
-    large enough to notice.
-
-    They are not a small error in the right units: Russian is Tier-2, the ASCII
-    policy does not reach it and no Cyrillic string is evidence about Bogoras's
-    notation at all. Every table `native_corpus` feeds is cited by `keying_spec.md`
-    §5.1, so this was five wrong rows inside published numbers.
+    **Every arm that selects Tier-1 tokens must apply it** (`native_corpus`,
+    `context.tier1_terms`). `й` is `и` + U+0306, an inventory member, so without it
+    `Чукотскій` (1-031) counts as native, and no Cyrillic string there is evidence about
+    Bogoras's notation.
     """
     return rules.tier2(token)
 
@@ -1724,12 +982,10 @@ def prose_outliers(token: str, rules: Rules) -> list[tuple[int, str]]:
     in the prose script, or an OCR slip into another script.
 
     Empty unless the text's rules declare a `prose_alphabet` for a script the token
-    is written in, so *The Chukchee*, which declares none, is untouched. **An
-    exclusion list, deliberately**, as `orthographic_bases` is: a glyph nobody
-    listed is counted, so a hooked or barred letter the census never met is a
-    loud question rather than a silent skip, and no letter's identity has to be
-    ruled before the forms that carry it can reach review. A mark is discounted
-    only on a base `orthographic_bases` names for it (`й` under NFD).
+    is written in; *The Chukchee* declares none. **An exclusion list**, as
+    `orthographic_bases` is: a glyph nobody listed is counted, so its forms reach review
+    before its identity is ruled. A mark is discounted only on a base
+    `orthographic_bases` names for it (`й` under NFD).
     """
     if not rules.prose_alphabet:
         return []
@@ -1755,14 +1011,11 @@ def prose_only(text: str, rules: Rules) -> bool:
     """Is every letter on this line a letter of the text's prose alphabet?
 
     The test a line passes to stand on a model's reading (`layout.prose_stands`).
-    **It admits, it does not select**: `prose_outliers` asks which tokens carry
-    notation, and a token in no declared script — Latin inside Russian, French on
-    a title page, a native form the layer read in Latin letters — escapes it. Here
-    every letter must be in the alphabet, so anything else keeps the line for the
-    editor. Marks count only on a base `orthographic_bases` names. The one
-    allowance is a token whose letters are all capital roman numerals (`II`,
-    `I,1.`), which the Russian sets in Latin capitals. False when the text declares
-    no prose alphabet, so *The Chukchee* has no prose that stands.
+    Stricter than `prose_outliers`, which a token in no declared script escapes: here
+    every letter must be in the alphabet, or the line is kept for the editor. Marks count
+    only on a base `orthographic_bases` names. The one allowance is a token whose letters
+    are all capital roman numerals (`II`, `I,1.`). False when the text declares no prose
+    alphabet, so *The Chukchee* has no prose that stands.
     """
     if not rules.prose_alphabet:
         return False
@@ -1771,11 +1024,9 @@ def prose_only(text: str, rules: Rules) -> bool:
         lets = "".join(c for c in tok if unicodedata.category(c).startswith("L"))
         if lets and _ROMAN.fullmatch(lets):
             continue
-        # A capital after a small letter is no spelling of the prose: Russian
-        # sets no capital mid-word, so it is an OCR slip (`коммиссіонеровЪ`) or a
-        # letter of the notation misread as one (`Ӏ` for the tall l). "After" is
-        # within a run of letters and their marks: a hyphen ends one, so the
-        # second half of `Сѣверо-Тихоокеанской` may open with its own capital.
+        # A capital after a small letter is an OCR slip (`коммиссіонеровЪ`) or a letter
+        # of the notation misread (`Ӏ` for the tall l). A hyphen ends the run
+        # (`Сѣверо-Тихоокеанской`).
         prev = ""
         for c in tok:
             cat = unicodedata.category(c)
@@ -1797,28 +1048,14 @@ def prose_only(text: str, rules: Rules) -> bool:
 def bears_inventory(token: str, rules: Rules) -> bool:
     """Does this token carry an inventory glyph *as notation*?
 
-    `any(c in INVENTORY_CHARS for c in tok)` is the test this replaces, and it
-    asks a character-level question about a fact that depends on the base. Two of
-    the inventory's combining marks are also the commonest diacritics in ordinary
-    European spelling — U+0306 (й under NFD) and U+0308 (ö, ü, ï) — so a bare
-    membership test reads `Nordenskiöld`, `für` and `Maïn` as Chukchi. Measured
-    over `gt/ocr`: **43 occurrences across 12 types**, every one a German or
-    Swedish name, and they were entering the frequency tables `keying_spec.md`
-    §5.1 cites. `3-146` reported 13 Tier-1 types on a page that has none.
+    Never bare `c in rules.inventory`: U+0306 (й under NFD) and U+0308 (ö, ü, ï) are
+    ordinary European spelling too, and that test reads `Nordenskiöld` and `Maïn` as
+    Chukchi. `orthographic_bases` is the discount; `ä`, `ë`, `ŭ`, `ĭ` and any mark on a
+    base it does not name still count.
 
-    `ORTHOGRAPHIC_BASES` is the discount, so this and
-    `proposal_check._notation_codepoints` cannot drift about which bases those
-    are. What still counts: `ä` and `ë` (§2.3), `ŭ` and `ĭ` (§2.2, §2.6), and any
-    mark on a base the table does not name — the table is an exclusion list so a
-    novel base stays loud.
-
-    **Both halves of `proposal marks` must apply this, and the reason is that
-    they already disagreed without it.** `native_corpus_context` builds the prior
-    from `gt/ocr` and `marks._proposal_tokens` builds the batch from
-    `proposal.json`; only the first excluded Cyrillic, so a Russian token counted
-    in the batch and not in the prior, and the comparison was between two
-    populations selected by different rules. A before/after is not a measurement
-    unless both sides were made the same way.
+    **Both halves of `proposal marks` must apply this**, the prior
+    (`native_corpus_context`) and the batch, or they compare two populations selected by
+    different rules.
     """
     return bool(inventory_glyphs(token, rules))
 
@@ -1826,30 +1063,19 @@ def bears_inventory(token: str, rules: Rules) -> bool:
 def inventory_glyphs(text: str, rules: Rules) -> list[str]:
     """Every inventory character in `text` that is there *as notation*, in order.
 
-    The primitive `bears_inventory` is the boolean of, and the one selection rule
-    every arm that asks "is this Tier-1?" must share. Four of them do:
+    **The one selection rule every arm that asks "is this Tier-1?" must share**:
     `native_corpus_context` (the prior), `marks.page_tokens` (the batch),
-    `review.tier1_glyphs` (which line the reviewer's attention is worth most on)
-    and `context.tier1_terms` (which token the generator wraps as a handle).
-    They were four separate `any(c in INVENTORY_CHARS …)` tests and they did not
-    agree: only two excluded Cyrillic, none discounted the diaeresis, so the same
-    word could be a Tier-1 handle in the reading view, a native token in one
-    frequency table and absent from another.
+    `review.tier1_glyphs` (which line wants the reviewer most) and `context.tier1_terms`
+    (which token the generator wraps as a handle).
 
-    **Not `detect_all`'s arms, deliberately.** Transcription detection is a
-    declared floor and CLAUDE.md sanctions its over-inclusiveness in as many
-    words — "a hit is never a verdict — an inventory mark fires on ordinary
-    German too". Firing there costs a reviewer one glance; asserting Tier-1 here
-    mints a handle, moves a published prior, or tells a reviewer a line carries
-    notation it does not.
+    `detect_all` does not use it: a detector may fire on ordinary German, which costs a
+    glance, while asserting Tier-1 here mints a handle or moves a published prior.
     """
     nfd = unicodedata.normalize("NFD", text)
     hits = {i: c for i, c in enumerate(nfd)
             if c in rules.inventory
             and not (i and nfd[i - 1] in rules.orthographic_bases.get(c, ""))}
-    # A book that prints its native forms in the prose script: the letters its
-    # prose alphabet lacks are notation too (`prose_outliers`). Empty for a text
-    # that declares no prose alphabet, so the order above is untouched there.
+    # Native forms printed in the prose script: the letters its alphabet lacks count too.
     if rules.prose_alphabet:
         for m in TOKEN.finditer(nfd):
             for j, c in prose_outliers(m.group(), rules):
@@ -1861,17 +1087,9 @@ def native_corpus_lines(root: Path = Path("."), tick: Callable | None = None
                         ) -> list[tuple[str, str, str]]:
     """(ref, line index, token) — `native_corpus` with the line each token sat on.
 
-    `native_corpus` is this with the middle field dropped and both are
-    `native_corpus_context` with fields dropped, rather than three walks over the
-    store: the selection rule is the thing that has to match between every arm
-    reading native forms, so it is written once.
-
-    **The index is `page_lines`', which is the one `proposal.json` and
-    `decision.json` are keyed by** and the one `harness ocr lines` prints. Not
-    document order and not a counter: a list that drops empty lines has positions
-    that are not the ALTO's, and joining through one is the documented way to
-    mis-map an adjudicated page (harness/README.md, "Three invariants from that
-    work").
+    **The index is `page_lines`'**, which `proposal.json` and `decision.json` are keyed by.
+    Never document order and never a counter (harness/README.md, "Three invariants from
+    that work").
     """
     return [(r["ref"], r["line"], r["token"])
             for r in native_corpus_context(root, tick)]
@@ -1881,10 +1099,8 @@ def native_corpus_context(root: Path = Path("."),
                           tick: Callable | None = None) -> list[dict]:
     """Every native token in ground truth, **with the line it was printed on**.
 
-    The line is what makes a form's sense readable without opening the page:
-    `Kuluˊči` alone is a string, and "south of Kuluˊči Bay" is a place. `lexicon
-    lookup` is the caller that needs it, and it is the book's one text (`text.Book`):
-    a form broken across a line or a page is whole, and cites the line it starts on.
+    Read off the book's one text (`text.Book`): a form broken across a line or a page is
+    whole, and cites the line it starts on.
 
     Fields: `ref`, `line` (the `page_lines` index, or `fig:` and a caption's zone),
     `token`, `text`.
@@ -1892,13 +1108,11 @@ def native_corpus_context(root: Path = Path("."),
     **A token is its stem** (`marks.stem`): where the text marks off a prose ending
     (the *Materials*' `Ајӈан̀ва́т’омъ`), the native form is what precedes it.
 
-    **Under `prose_stands`, a line's `native` list selects too.** The 1900 notation
-    leaves many forms unmarked (`терк-арм` is all Russian letters), so the glyph
-    test alone cannot see them; the reading pass lists every native form it read,
-    and a token that list names is kept. Its glyphs are a human's: a line listing a
-    native form never stands, so it reached `gt/ocr/` through a decision. Its
-    *native-ness* is the reader's claim, which the editor saw as the NATIVE badge.
-    *The Chukchee* carries no such ruling, so its population is unchanged.
+    **Under `prose_stands`, a line's `native` list selects too** (`native_listed`): the
+    1900 notation leaves many forms unmarked (`терк-арм` is all Russian letters). The
+    glyphs are still a human's, since a line listing a native form never stands and
+    reached `gt/ocr/` through a decision; that it is native is the reader's claim, which
+    the editor saw as the NATIVE badge.
     """
     from .marks import stemmer
     from .paths import all_refs
@@ -1912,20 +1126,15 @@ def native_corpus_context(root: Path = Path("."),
 
     @cache
     def judged(word: str) -> tuple[str, bool, bool]:
-        """`(stem, could it be native, does it say so)`: facts about the spelling, and
-        a book is a few thousand spellings repeated some hundred times."""
+        """`(stem, could it be native, does it say so)`, from the spelling alone."""
         tok = cut(word)
         may = bool(tok) and not tier2(tok, rules)
         return tok, may, may and bears_inventory(tok, rules)
 
-    # **The one walk of the text the whole native-corpus family shares**, so the
-    # bar goes here and every arm above it — `native_corpus`, its `_lines` form,
-    # `suggest_native_forms`, `mark_base_frequency`, `lookup.index` — reports by
-    # forwarding a `tick` rather than by growing a loop of its own.
+    # The one walk every native-corpus function shares: each forwards its `tick` here.
     restored = set(_restored_refs(root))
     for ref in ptrack(sorted(restored | set(all_refs(root, "gt/fig"))), tick):
-        # **Captions count like any line** (the editor, 2026-12-26), plates' included:
-        # `line` is `fig:` and the caption's zone.
+        # Captions count like any line, plates' included.
         for zone, cap in text.captions(ref).items():
             if cap["rank"] != "#gt":
                 continue
@@ -1971,10 +1180,8 @@ def native_listed(root: Path = Path("."),
     """`{ref: {line index: {stem, …}}}`: the forms each restored page's reading
     listed in `native`, stemmed. Empty for a text without `prose_stands`.
 
-    The proposal is the reader's and stays a proposal; what this contributes is a
-    *selection* over ratified text, never a spelling. A listed form the restored
-    line no longer contains (the editor corrected it) selects nothing, and
-    `native_unmatched` says so.
+    A *selection* over ratified text, never a spelling: a listed form the restored line
+    does not contain selects nothing, and `native_unmatched` says so.
     """
     from .layout import prose_stands
     if not prose_stands(root):
@@ -1997,9 +1204,8 @@ def native_listed(root: Path = Path("."),
 def native_unmatched(root: Path = Path(".")) -> list[dict]:
     """Listed native forms that no token of their restored line spells.
 
-    The editor corrected the form, or the reader listed one the text never set.
-    Either way the list selected nothing for it, which a caller has to be able to
-    say rather than let read as the form being absent from the corpus.
+    The editor corrected the form, or the reader listed one the text never set. Without
+    this it would read as absent from the corpus.
     """
     from .lines import page_lines
     from .marks import stemmer
@@ -2020,19 +1226,9 @@ def suggest_native_forms(root: Path = Path("."),
                          tick: Callable | None = None) -> list[dict]:
     """Frequency-ranked native (Tier-1) word forms across restored ground truth.
 
-    Inverted from `suggest_lexicon`: that hunts frequent tokens no English
-    lexicon knows, to whitelist as real English. This hunts frequent tokens
-    already confirmed non-English, so a reviewer keying a new page has a
-    reference set of known-good forms to check a new reading against — a
-    proposal that's a near-miss against one of these (one mark off, one base
-    letter swapped) is a candidate misspelling rather than a genuinely new
-    word. `1-073`'s j/breve slip and `2-040`'s dropped g̣ (keying_spec.md §5, "Error
-    profile so far") are exactly the class this exists to catch on a future
-    page, had the recurring word already been in this list to check against.
-
-    Ground truth only (see `native_corpus`), so this is a floor that grows as
-    more of the 20 pilot pages are restored — recompute rather than trust a
-    stale run; do not treat an 11/20 snapshot as the final word on frequency.
+    A reference set for a new reading: a near-miss of one of these (one mark off, one base
+    letter swapped) is a candidate misspelling, not a new word. A floor that grows with
+    ground truth (`native_corpus`), so recompute it.
     """
     counts: dict[str, int] = {}
     refs: dict[str, set[str]] = {}
@@ -2047,13 +1243,8 @@ def mark_base_frequency(root: Path = Path("."),
                         tick: Callable | None = None) -> list[dict]:
     """Bare-vs-marked frequency per base letter, across the native corpus.
 
-    A prior for exactly the class of error that keeps recurring — dropped
-    U+0323 under `g`, three times now (`1-074`, `1-100`, `2-040`; keying_spec.md §5,
-    "Error profile so far"): absent a clean raster read, which form is the
-    more likely one? Ground truth only, same floor caveat as `native_corpus`
-    — a working prior from what has been restored so far, not a population
-    estimate, and worth recomputing rather than trusting once more of the 20
-    pilot pages land.
+    A prior for a dropped mark, U+0323 under `g` above all (keying_spec.md §5). From
+    ground truth so far, not a population estimate.
     """
     counts: dict[str, dict[str, int]] = {}
     for _, tok in native_corpus(root, tick):
@@ -2075,20 +1266,11 @@ def mark_base_frequency(root: Path = Path("."),
     return out
 
 
-# Categories dropped by `_strip_marks`: Mn is the NFD combining series
-# (circumflex, diaeresis, tilde, caron, breve, dot-below — everything that
-# rides on a base letter), Lm/Sk are the standalone modifier marks that don't
-# combine under NFD (U+02CA stress, U+1D4B laryngeal, U+02D9 palatalization,
-# U+1D49 onglide). Small-cap letters (ᴀ ᴇ ɪ ʟ) and ɵ are category Ll — real
-# base letters, not marks — and survive; so does U+0027, kept visible because
-# inside a form it is a keying error (§2.1) and must not be folded away.
+# Categories dropped by `_strip_marks`: Mn is the NFD combining series, Lm/Sk the modifier
+# marks that do not combine (U+02CA stress, U+1D4B laryngeal, U+02D9 palatalization,
+# U+1D49 onglide). Small caps (ᴀ ᴇ ɪ ʟ) and ɵ are Ll and survive; so does U+0027, a keying
+# error inside a form (§2.1) that must stay visible.
 _MARK_CATEGORIES = {"Mn", "Lm", "Sk"}
-# `_EDGE_QUOTES` stood here — a second edge strip over `suggest_native_forms`'
-# output, covering the curly quotes `EDGE_PUNCT` did not. It is gone because the
-# tokenizer now cuts those edges itself, so this was patching a form that had
-# already been published quoted in `lexicon native`. It also stripped U+0027,
-# which inside a form is a keying error that must stay visible: a form ending
-# in one lost it from every suffix and digraph counted here.
 
 
 def _strip_marks(tok: str) -> str:
@@ -2101,18 +1283,9 @@ def suffix_frequency(root: Path = Path("."),
                      tick: Callable | None = None) -> list[dict]:
     """Weighted suffix frequency (length 2-8) over mark-stripped native forms.
 
-    Built to answer a concrete question raised reading `3-004`: `-g̣ɪn` /
-    `-rg̣ɪn` / `-ɪrg̣ɪn` are common noun-forming suffixes (not just a
-    kinship-vocabulary pattern — `va'ɪrg̣ɪn`, "spirit", takes the same one),
-    so a Tier-1 word ending plain `-gin`/`-git` should be treated as
-    presumptively wrong on the suffix's own shape, before the raster is even
-    consulted (keying_spec.md §5.1). Marks are stripped first (`_strip_marks`)
-    so a stress mark or circumflex sitting near the boundary doesn't split one
-    real suffix into several accidental variants.
-
-    Ground truth only (`suggest_native_forms`), so this is a floor that grows
-    as more of the 20 pilot pages are restored — recompute rather than trust
-    a stale run, same caveat as `suggest_native_forms` and `mark_base_frequency`.
+    The evidence for keying_spec.md §5.1's suffix families (`-g̣ɪn`, `-ɪrg̣ɪn`), in which a
+    plain `-gin` is presumptively wrong. Marks are stripped so that a stress mark near the
+    boundary does not split one suffix into several. From ground truth so far.
     """
     counts: dict[str, int] = {}
     for rec in suggest_native_forms(root, tick):
@@ -2129,17 +1302,9 @@ def digraph_frequency(root: Path = Path("."),
                       tick: Callable | None = None) -> list[dict]:
     """Weighted digraph/trigraph frequency, marks and top suffixes stripped.
 
-    Two strips before counting, both because a raw scan over untouched forms
-    answers a different question than the one asked: `_strip_marks` so a
-    diacritic or the stress mark never counts as one of the two-or-three
-    letters in an n-gram (a reader doesn't read "e" + acute-stress as a
-    digraph, and neither should this); stripping the corpus's own most
-    frequent suffixes (the top 12 from `suffix_frequency`, longest match
-    first, one strip per word) so the count reflects the *stem*, not the
-    suffix family repeating itself under a new name at every rank.
-
-    Ground truth only, same floor caveat as `suffix_frequency` — recompute
-    once more of the 20 pilot pages land rather than trusting a stale run.
+    `_strip_marks`, so that a mark is not counted as a letter; then the corpus's 12 most
+    frequent suffixes, longest match first and one per word, so that the count is of
+    stems. From ground truth so far.
     """
     forms = suggest_native_forms(root, tick)
     stripped = [(_strip_marks(rec["form"]), rec["count"])

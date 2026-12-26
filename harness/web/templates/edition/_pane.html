@@ -1,22 +1,12 @@
-{# The map pane: one map per sitting, above the stack rather than in it.
+{# The map pane: one map per sitting, above the stack rather than in it. It holds a
+   *selection*: clicking a place adds it (`geomap.js`, `map.js`).
 
-   A map was a card like any other, which meant two of them could sit in the
-   stack at once saying different things about where you are, and a third could
-   push both out of sight. There is only ever one *here*, so there is one pane
-   and it stays at the top. What it holds is a *selection*: clicking a place adds
-   it, and the tree beneath the map names what contains them all — see
-   `geomap.js` and `map.js`.
+   **Dismissal is "not this one", not a setting.** Nothing is stored: the × closes the
+   pane until the next click on a located entity. A dismissal that persisted would need a
+   control to undo it.
 
-   **Dismissal is "not this one", not a setting.** Nothing is written down: the ×
-   closes the pane for now and the next click on a located entity brings it back
-   with that entity as its subject. A dismissal that persisted would need a
-   control to undo it, and a map you cannot see and cannot ask for is worse than
-   one you have to close again.
-
-   **Always shipped empty; the page composes it.** Where the page has a subject —
-   an entity's own page — `data-sel` names it and `map.js` adds it to the
-   sitting's selection on load. `data-atlas` is where the facts are, stated by
-   the server because the server knows its own base, and is how `edition build`
+   Always shipped empty. `data-sel` names the page's subject, which `map.js` adds to the
+   selection on load. `data-atlas` is where the facts are, and is how `edition build`
    finds the file to write. #}
 <div id='map-pane' hidden data-atlas='{{ base }}/geo/atlas.json'
      {%- if map_subject %} data-sel='{{ map_subject }}'{% endif %}>

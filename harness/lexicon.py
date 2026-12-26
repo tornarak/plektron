@@ -1,43 +1,22 @@
 """The edition lexicon: what an editor has written about one Tier-1 form.
 
-**Deliberately thin, and the thinness is the design.** Everything a reader wants
-about a native word is already derivable — the pronunciation by rule from the
-notation (`ipa.impute`), the pages and printed lines it occurs on from `gt/ocr/`
-(`lookup.index`), the language `rulings/languages/` assigns and the gloss the
-book prints from the generated TEI (`ids.glossary`). None of that is copied in here. A store
-holding a second copy of a derived fact is the defect this project is organised
-against, and the copy would go stale in the direction that hides it: the entry
-would still read as an entry.
+**A file holds only what nothing can derive**: an editor's note, and an editor's links to
+other forms. The pronunciation (`ipa.impute`), the attestations (`lookup.index`), the
+language (`rulings/languages/`) and the book's own gloss (`ids.glossary`) are derived on
+every load and must never be copied in, where they would go stale unseen. **A form with
+no file is not missing**: nobody has written about it, and its card renders in full from
+the derived half.
 
-So a file holds exactly what nothing can derive — an **editor's note**, the
-extra-textual clarification the book cannot make because it was written in 1904
-and the reader is not. `edition/entities/` is the model: 42 files against thousands of
-proper nouns, because it is not a census but the places somebody had something
-to say. **A form with no file is not missing from the lexicon**; it is a form
-nobody has written about yet, and its card renders in full from the derived
-half.
+**The identity is the exact surface form, NFD, and carries no language.** The book sets
+one word two ways (`Čeˊwɪn` on 1-042, `Čeˊwin` on 1-052, ruled a real ambiguity in
+`config/marks_exempt.json`); these are two entries, and `see:` may point one at the other
+without asserting they are one word. A language in the id would leave every form
+`rulings/languages/` has not ruled unaddressable.
 
-**The identity is the exact surface form, NFD, and carries no language.** Two
-consequences, both intended. The book sets one word two ways — `Čeˊwɪn` on 1-042
-and `Čeˊwin` on 1-052, ruled a real ambiguity in `config/marks_exempt.json` — and a
-headword scheme would have to pick a side, which is precisely what that ruling
-says not to do; here they are two entries and `see:` may point one at the other
-without asserting they are one word. And a form is `ckt` only where
-`rulings/languages/` says so: an id containing a language would leave every
-unruled form unaddressable, in a store
-whose whole point is that Americanist notation is phonetic and a form is
-readable before anyone knows what language it is in.
-
-**A file is named by its form's address** (`addresses.lexicon_name`), the same
-`<stem>-<hash8>` the card is served at, so nothing is authored and nothing can
-disagree. The obvious scheme — name the file after the form's typeable key — was
-measurably unusable: over the corpus's 609 attested forms it produced 23 pairs
-differing only in case (`Aiˊwan`/`aiˊwan` key to `Ai'wan`/`ai'wan`), which a
-case-insensitive filesystem collapses to one file, and 34 keys containing a
-colon. An address is lowercase and colon-free, and the hash keeps the pair two
-files. `check` refuses a file whose name is not its heading's address. The key
-stays what it was built to be — a way to say a form out loud without retyping
-its glyphs.
+**A file is named by its form's address** (`addresses.lexicon_name`), the `<stem>-<hash8>`
+its card is served at, and `check` refuses any other name. Not by its typeable key: keys
+can differ only in case (`Aiˊwan`/`aiˊwan`), which a case-insensitive filesystem collapses
+to one file, and can contain a colon.
 """
 from __future__ import annotations
 
@@ -51,25 +30,23 @@ from .marks import handle_key, handle_table
 
 LEXDIR = "edition/lexicon"
 
-#: Same two states as the entity store, and for the same reason: `lexicon new`
-#: writes `proposed`, and only a human moves an entry on.
+#: As in the entity store: `lexicon new` writes `proposed`, and only a human moves an
+#: entry on.
 STATUSES = ("proposed", "ratified")
 
 _HDR = re.compile(r"^#\s+(\S.*?)\s*$", re.M)
 _FIELD = re.compile(r"^-\s+([a-z]+):\s*(.*?)\s*$", re.M)
 _SECTION = re.compile(r"^##\s+(.+?)\s*$", re.M)
 
-#: The one authored section. Named here rather than accepted loosely so a
-#: misspelt heading is a parse error and not a silently empty entry.
+#: The one authored section. A misspelt heading is a parse error, not an empty entry.
 NOTE = "editor's note"
 
 
 class Malformed(ValueError):
     """A file the parser will not guess at. The message names the file and why.
 
-    `ValueError` for `entities.Malformed`'s reason: `cli.main`'s net is four
-    concrete types and no project class, so a plain `Exception` is a traceback
-    wherever a local handler does not happen to exist.
+    A `ValueError` because `cli.main` catches only concrete built-in types; a plain
+    `Exception` would reach the user as a traceback.
     """
 
 
@@ -80,10 +57,8 @@ def lex_dir(root: Path = Path(".")) -> Path:
 def norm_form(form: str) -> str:
     """A form as this store keys it: NFD, inner whitespace collapsed.
 
-    NFD is folded silently rather than gated. The file is hand-maintained and can
-    drift between edits, and an entry that failed to resolve because a session
-    keyed a precomposed `ö` would be a silent miss — the failure class this
-    project is organised against, and one a fold recovers completely.
+    Folded silently, not gated: the files are hand-maintained, and a precomposed `ö` would
+    otherwise be a silent miss.
     """
     return unicodedata.normalize("NFD", " ".join(form.split()))
 
@@ -139,14 +114,13 @@ def parse(text: str, where: str = "") -> dict:
     return {
         "form": form,
         "status": status,
-        # A pointer, never a claim that the two are one word. The inverse is
-        # derived at render time, as `property_rows` does for `contains`: a
-        # hand-maintained back-link is two facts that will disagree.
+        # A pointer, never a claim that the two are one word. The inverse is derived at
+        # render time and never written.
         "see": norm_form(one("see")),
         # **The same word in another notation**, as the other text prints it: the
-        # editor's link (`lexicon link`), `#ed`, which the English sets beside
-        # the form ahead of anything the correspondence table finds
-        # (`counterpart.reading`). Unlike `see:`, a claim that the two are one word.
+        # editor's link (`lexicon link`), `#ed`, which outranks anything the
+        # correspondence table finds (`counterpart.reading`). Unlike `see:`, a claim that
+        # the two are one word.
         "counterpart": norm_form(one("counterpart")),
         "note": sections.get(NOTE, "").strip(),
     }
@@ -165,9 +139,8 @@ def set_field(text: str, key: str, value: str, where: str = "") -> str:
             s, e = m.span(2)
             return text[:s] + value + text[e:]
         if m.group(1) == "status":
-            # The value's end, not the match's: `_FIELD`'s trailing `\s*` runs
-            # on through the blank lines, so the match ends at the next heading
-            # and a field put there was glued onto `## editor's note`.
+            # The value's end, not the match's: `_FIELD`'s trailing `\s*` runs on through
+            # the blank lines to the next heading.
             status_end = m.end(2)
     if status_end is None:
         raise Malformed(f"{at}no `- status:` field above the first `##` section")
@@ -190,19 +163,11 @@ def attested_elsewhere(root: Path) -> set[str] | None:
 def set_status(text: str, status: str, where: str = "") -> str:
     """Move an entry's `status`, keyed off the line the parser actually reads.
 
-    **Not a literal substring replace, and the difference is a false success.**
-    `cli/_lexicon.run_ratify` searched the whole file for `- status: proposed`
-    with `count=1`. Two things make that wrong together: `_FIELD` accepts
-    `- status:proposed` with no space after the colon, and `parse` reads fields
-    only from `head`, the text *before* the first `## section`. So on an entry
-    spelled without the space, the first literal match was inside the editor's
-    note — the verb rewrote that prose, left the status `proposed`, and reported
-    `now: ratified, wrote: true`. A report asserting a change that did not
-    happen, with nothing to notice it.
-
-    So this reuses `_FIELD` itself rather than restating its shape, and searches
-    the same `head` region `parse` does. The two cannot disagree about what a
-    field line is, because there is only one pattern.
+    **Never a literal replace of `- status: proposed`.** `_FIELD` also accepts
+    `- status:proposed`, and `parse` reads fields only from the text before the first
+    `## section`, so a literal match could land inside the editor's note, rewrite that
+    prose and report a ratification that did not happen. Hence `_FIELD` itself, over the
+    region `parse` reads.
     """
     if status not in STATUSES:
         raise ValueError(f"status {status!r} — one of {', '.join(STATUSES)}")
@@ -250,9 +215,6 @@ def check(root: Path = Path(".")) -> dict:
                 f"{p}: form {rec['form']!r} is already the identity of "
                 f"{by_form[rec['form']]}. Two files, one entry")
         by_form[rec["form"]] = str(p)
-        # The name is the heading's address and nothing else, so it is derived
-        # and never chosen: lowercase, so no two fold together, and hashed, so
-        # `Aiˊwan` and `aiˊwan` stay two files on any disk.
         want = addresses.lexicon_name(rec["form"])
         if p.stem != want:
             errors.append(
@@ -261,9 +223,8 @@ def check(root: Path = Path(".")) -> dict:
         try:
             handle_key(rec["form"], handle_table(root))
         except ValueError as e:
-            # Reported, never fatal and never dropped. The form is real, the
-            # entry is fine and it has its address; what it has not got is a
-            # typeable key, so `lexicon lookup` cannot find it by one.
+            # Reported, never an error: the entry is fine, but with no typeable key
+            # `lexicon lookup` cannot find it by one.
             unkeyable.append({"form": rec["form"], "slug": p.stem,
                               "why": str(e)})
         store[rec["form"]] = rec
@@ -292,8 +253,8 @@ def check(root: Path = Path(".")) -> dict:
                     "ratified form of the other text. Link the form exactly as "
                     "it is printed there")
 
-    # The language rulings are the cards' languages, though they live in
-    # `rulings/languages/`; a malformed table is this gate's error like any other.
+    # `rulings/languages/` gives the cards their languages, so a malformed table is this
+    # gate's error too.
     from . import rulings
     langs: dict = {}
     over: dict = {}

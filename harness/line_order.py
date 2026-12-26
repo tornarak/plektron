@@ -1,23 +1,15 @@
 """A `gt/ocr/` page's reading order is the order of its lines in the file.
 
-For a page a human has checked, which line follows which is a fact about the page,
-like its text, and it lives where the text does. `lines.page_lines` reads a `gt/`
-page in file order and never re-sorts it; only `mz/`, the machine's segmentation,
-is ordered by geometry (`lines.reading_order`). Order is therefore changed the way
-text is: by writing the file — `restore` sets a page's order when it builds it,
-`ocr move` moves one line, `ocr split` sets a new line beside its source.
+`lines.page_lines` reads a `gt/` page in file order and never re-sorts it; only `mz/` is
+ordered by geometry (`lines.reading_order`). Order is changed by writing the file:
+`restore` sets it when it builds the page, `ocr move` moves one line, `ocr split` sets a
+new line beside its source.
 
 **A line's `index` is its place in that order**, and `index` keys every
 `review/PP-NNN/decision.json` and `proposal.json` line and every `covered_by` in
-`gt/lines/_ink_exempt.json`. So every act that moves a line moves those keys with
-it, joined by `@ID` (`rekey`), in the same act — a key left behind silently names
-another line, which is what `2-068`'s review held for seven weeks after its two
-captions left `gt/ocr/`. On a page with ground truth the `mz/` read takes the same
-numbering, by `@ID`, so a comparison against the machine reading joins the lines
-it means.
-
-This module owns the two halves every such act shares: laying a tree's lines out
-in a given order (`lay_out`), and moving the keys (`rekey`).
+`gt/lines/_ink_exempt.json`. So every act that moves a line must move those keys too,
+joined by `@ID` (`rekey`), in the same act: a key left behind silently names another
+line. On a page with ground truth the `mz/` read takes the same numbering, by `@ID`.
 """
 from __future__ import annotations
 
@@ -76,9 +68,8 @@ def lay_out(tree, recs: list[dict], texts: dict[str, str] | None = None) -> list
     """Set the tree's lines in `recs`' order, in place, and return the `@ID`s in it.
 
     A record whose line the tree lacks (a `gt/lines/` correction) becomes a line of
-    its own. A line of the tree that no record names is refused, never dropped: a
-    line out of the order would be a line out of the page. `texts` sets `CONTENT`
-    by `@ID`; a line it does not name keeps its own.
+    its own. A line of the tree that no record names is refused, never dropped. `texts`
+    sets `CONTENT` by `@ID`; a line it does not name keeps its own.
     """
     block, lines = _block(tree)
     by_id = {tl.get("ID"): tl for tl in lines}
@@ -104,8 +95,8 @@ def lay_out(tree, recs: list[dict], texts: dict[str, str] | None = None) -> list
 
 
 def write_tree(tree, path: Path) -> None:
-    """Temp-then-rename, as `restore` writes `gt/ocr/`. No `.prev`: the store is
-    tracked, git is its pre-image, and nothing ignores one there."""
+    """Temp-then-rename, as `restore` writes `gt/ocr/`. No `.prev`: git has the store's
+    pre-image, and nothing ignores one there."""
     tmp = tmp_for(path)
     tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", standalone=None)
     tmp.replace(path)
@@ -117,11 +108,10 @@ _KEY = re.compile(r'^(\s*)"(\d+)"(\s*:)', re.M)
 
 
 def _rekey_text(text: str, data: dict, move: dict[int, int | None]) -> str | None:
-    """`text` with each `lines` key renamed by `move`, and nothing else touched —
-    `proposal.json` is the reader's file, laid out by hand, and a re-serialised one
-    would be a diff of every line. A key starting a line is a key: JSON escapes a
-    newline inside a string. Verified by parsing the result; `None` when the file
-    is not laid out so (a key mid-line, a dropped key), for the caller to
+    """`text` with each `lines` key renamed by `move` and nothing else touched, since a
+    re-serialised `proposal.json` would be a diff of every line. A key starting a line is
+    a key: JSON escapes a newline inside a string. Verified by parsing the result; `None`
+    when it cannot be done so (a key mid-line, a dropped key), for the caller to
     re-serialise instead."""
     if any(v is None for v in move.values()):
         return None
@@ -150,10 +140,9 @@ def rekey(ref: str, root: Path, old: list[str | None], new: list[str],
     index) to `new` (the `@ID`s in their new order). Identity moves write nothing.
 
     A `decision.json` or `proposal.json` key whose line the page no longer holds is
-    **dropped and reported**, never kept: kept, it would name whichever line comes
-    to stand at its index. A key outside `old` altogether is refused — there is no
-    way to know what it named. A `covered_by` whose line has gone is refused too:
-    it is a human's ruling about a line, and only a human can say where it goes.
+    **dropped and reported**, never kept, since it would name another line. A key outside
+    `old` altogether is refused. So is a `covered_by` whose line has gone: it is a human's
+    ruling about a line, and only a human can say where it goes.
     """
     ref = norm_ref(ref)
     move = _moves(old, new)
@@ -221,11 +210,9 @@ def move_line(ref: str, index: int, side: str, anchor: int, note: str,
               root: Path = Path("."), commit: bool = False) -> dict:
     """Set `gt/ocr/` line `index` straight `side` ("before"/"after") line `anchor`.
 
-    **A brace is the case no geometry reads**: a value centred against a brace of
-    three alternatives sits level with the middle one, so the segmenter's order —
-    and any banding rule — puts it between them. Which line belongs where is a
-    reading of the page, so it is a human's act with a required `note`, kept on
-    the moved line in `decision.json` beside any note it had. Indices are the
+    For what no geometry reads, such as a value centred against a brace of three
+    alternatives. It is a reading of the page, so a human's act with a required `note`,
+    kept on the moved line in `decision.json` beside any note it had. Indices are the
     page's as `ocr lines --store gt` shows them, before the move. Every key moves
     with its line (`rekey`). Report by default; `commit` writes.
     """

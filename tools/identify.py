@@ -2,47 +2,24 @@
 """Propose Wikidata identities for entities of **any** class, and derive the
 Wikipedia title from the ones a human has adopted.
 
-`gazetteer.py` answers *where* a place is and can only speak about the four
-geographical classes: its whole second witness is geometry, and a person, a
-taxon or a book has none. This answers the other question — *which item is
-this* — for the classes that question is askable of, and it is the same two-verb
-split for the same reason. `propose` reports and writes nothing; a human writes
-the `link: wikidata:Q…` they believe (or hands it to `set`, which is the same
-act in bulk); the `link: wikipedia:…` beside it is *derived* from that QID's
-`enwiki` sitelink and never searched for separately. The authored fact is the
-identity; the article title follows from it mechanically, is re-derivable, and
-fails rather than goes stale.
+`gazetteer.py` answers *where* a place is, for the four geographical classes; this
+answers *which item is this* for the others. `propose` reports and writes nothing; a
+human writes the `link: wikidata:Q…` they believe, or hands it to `set`. The `link:
+wikipedia:…` beside it is *derived* from that QID's `enwiki` sitelink and never searched
+for separately.
 
-**One name match is not an identification, so every class carries a type gate.**
-A bare `?item rdfs:label "Parry"` returns a poet, a sound, a village in Ontario
-and a hundred more, and adopting the first is precisely the fluent nonsense this
-project is organised against. So the query is per class and says what the answer
-has to *be*: a `person:` must be `wdt:P31 wd:Q5`, a `taxon:` is matched on its
-scientific name `P225` rather than on a label at all, a `people:` must be an
-ethnic group, a `source:` a written work. `CLASSES` below carries the table and
-the argument for each line. The gate is what makes a *single* surviving
-candidate worth calling unique; without it "unique" would only mean "one thing
-in the world happens to be spelt this way".
+**One name match is not an identification, so every class carries a type gate**
+(`CLASSES`): a bare label match for "Parry" returns a poet, a sound and a village.
 
-**A gate is a filter and never a verdict.** Two survivors are reported as two,
-and one survivor is reported as one — neither is adopted. The classes with no
-honest gate (`being:`, `event:`) are searched ungated and say so in the row, and
-`animal:` is not searched at all: a reindeer Bogoras's host called by name is not
-in Wikidata and never will be.
+**A gate is a filter and never a verdict.** One survivor is reported as one, two as two,
+and neither is adopted. The classes with no honest gate (`being:`, `event:`) are searched
+ungated and say so; `animal:` is not searched at all.
 
-**Taxon is the one class matched on something other than a name.** `P225` is the
-scientific name, so `Gulo gulo` finds the wolverene and nothing else, and the
-match is against a *field whose only purpose is to be that binomial* rather than
-against a label a hundred items might share. It also means an obsolete binomial
-finds its own item where Wikidata holds one — `Agaricus muscarius` is a taxon
-synonym with a record of its own — and finds nothing where it does not, which is
-the honest answer rather than a silent redirect to the accepted name. The print's
-ligatures and its capitalised epithets are folded into query variants
-(`_variants`), because `Rubus chamæmorus` and `Cetraria Islandica` are this book's
-spellings and `Rubus chamaemorus` and `Cetraria islandica` are Wikidata's.
+**A taxon is matched on its scientific name, `P225`**, not on a label. An obsolete
+binomial finds its own item where Wikidata holds one (`Agaricus muscarius`), and nothing
+where it does not, never a silent redirect to the accepted name.
 
-Like `gazetteer.py` this talks to a live outside source, so it is a `tools/`
-script and not a harness verb.
+It talks to a live outside source, so it is a `tools/` script and not a harness verb.
 
     tools/identify.py propose --class taxon        every taxon at once
     tools/identify.py propose --missing            every entry with no wikidata:
@@ -61,15 +38,8 @@ from urllib.parse import unquote
 
 
 def _title(url: str) -> str:
-    """The article title out of a `schema:about` URL.
-
-    **Percent-decoded, which it was not at first.** A SPARQL article IRI is
-    URL-encoded, so Nordenskiöld's came back as `Adolf Erik Nordenski%C3%B6ld`
-    and read in the report as a title with a mojibake in it. Nothing was ever
-    written from this — `set` takes its title from the `enwiki` sitelink, which
-    is already decoded — so the defect was confined to the report, which is
-    exactly where an editor decides whether a candidate is the right one.
-    """
+    """The article title out of a `schema:about` URL, which SPARQL percent-encodes.
+    For the report only: `set` takes its title from the `enwiki` sitelink."""
     return unquote(url.rsplit("/", 1)[-1]).replace("_", " ")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -80,62 +50,37 @@ from tools.gazetteer import search as gz_search  # noqa: E402
 
 #: What each class is allowed to match, and what the answer has to be.
 #:
-#: `gate` is spliced into the query as a triple pattern the candidate must
-#: satisfy; `on` says which field the name is matched against. Every line is one
-#: judgement about what would make a match an identification rather than a
-#: coincidence of spelling, and the geographical four are deliberately absent —
-#: `gazetteer.py propose` already answers them, with geometry as a second witness
-#: this file cannot offer.
+#: `gate` is spliced into the query as a triple pattern the candidate must satisfy; `on`
+#: says which field the name is matched against. The geographical four are absent:
+#: `gazetteer.py propose` answers them, with geometry as a second witness.
 CLASSES: dict[str, dict] = {
-    # A human. The weakest gate here and the one that most needs the rest of the
-    # row read: `Q5` removes the villages and the ships and leaves every other
-    # person who ever shared the surname, which is why a `person:` row prints the
-    # description and the dates and expects to be looked at.
+    # A human. The weakest gate: it leaves everyone who ever shared the surname, so the
+    # row's description and dates must be read.
     "person": {"on": "label", "gate": "?item wdt:P31 wd:Q5 ."},
-    # An ethnic group **or a people**, which in Wikidata are two classes and not
-    # a hierarchy. Q41710 alone was the first gate and it silently dropped the
-    # Evens, the Yakuts and the Cossacks — every one of them present, none of
-    # them an instance of anything under `ethnic group` — while `0` in the report
-    # said "Wikidata has never heard of the Evens". A gate that narrow does not
-    # make the store safer, it makes an absence in the *ontology* read as an
-    # absence in the world, which is the same defect as a failed lookup printing
-    # as "no coordinate".
+    # An ethnic group **or a people**, which in Wikidata are two classes and not a
+    # hierarchy. Q41710 alone silently drops the Evens, the Yakuts and the Cossacks.
     "people": {"on": "label",
                "gate": "?item wdt:P31/wdt:P279* ?kind . "
                        "VALUES ?kind { wd:Q41710 wd:Q2472587 }"},
-    # Matched on the scientific name itself. See the module docstring: this is
-    # the one class whose match is against a field that exists to hold exactly
-    # this string.
+    # Matched on the scientific name itself (the module docstring).
     "taxon": {"on": "P225", "gate": "?item wdt:P31 wd:Q16521 ."},
-    # An organisation. The Smithsonian, the Academy of Sciences, the two
-    # museums — all of them instances of something under `Q43229`.
+    # An organisation.
     "institution": {"on": "label",
                     "gate": "?item wdt:P31/wdt:P279* wd:Q43229 ."},
-    # A written work — **matched on its title, which is not in the entity
-    # file.** A `source:` entry's canonical is the siglum the book cites it by,
-    # `Krause, I` and `Sauer 1802`, and its aliases are the other spellings of
-    # that siglum; none of them is the name of anything in the world. Asked as
-    # labels they returned what you would expect and the gate did not save it —
-    # `Kyber, I` found a post-quantum key-encapsulation scheme, `Sauer` a 2004
-    # video game — which is the whole argument for a type gate arriving at its
-    # limit: a gate can say the answer is a written work and cannot say the
-    # question was worth asking. So the term comes from `edition/authorities.json`
-    # by way of the entry's `authority:` key, and it is the *title*. An exact
-    # match on `Beschreibung von dem Lande Kamtschatka` is an identification;
-    # nothing else here was.
+    # A written work, **matched on its title, which is not in the entity file.** A
+    # `source:` entry's canonical and aliases are sigla (`Krause, I`), which name nothing
+    # in the world (`Sauer` finds a video game, past the gate). The title comes from
+    # `edition/authorities.json` by the entry's `authority:` key.
     "source": {"on": "label", "terms": "authority",
                "gate": "?item wdt:P31/wdt:P279* wd:Q47461344 ."},
-    # No honest gate. A Chukchee ke'let has no class in Wikidata to be an
-    # instance of, and the entries that do resolve resolve to articles about
-    # shamanism and the aurora. Searched ungated, reported as ungated.
+    # No honest gate: a Chukchee ke'let has no class in Wikidata to be an instance of.
+    # Searched ungated, reported as ungated.
     "being": {"on": "label", "gate": "", "ungated": True},
     "event": {"on": "label", "gate": "", "ungated": True},
 }
 
-#: Not searched at all. `animal:` is an individual reindeer's name; `lexicon`
-#: forms are not entities. Listing them here rather than letting them fall
-#: through a `KeyError` is the difference between "nothing to ask" and "asked and
-#: found nothing".
+#: Not searched at all, each with the reason the report prints: "nothing to ask" is not
+#: "asked and found nothing".
 UNSEARCHABLE = {
     "animal": "an individual animal's name — Wikidata has no such item",
     "place": "geographical — tools/gazetteer.py propose answers this class",
@@ -161,8 +106,7 @@ SELECT ?item ?name ?desc ?article ?born ?died WHERE {
 
 _MATCH = {
     "label": "?item rdfs:label|skos:altLabel ?name .",
-    # A literal, not a language-tagged string: `P225` is a monolingual-free
-    # scientific name and matching it with an `@en` tag returns nothing at all.
+    # A plain literal: matching `P225` with an `@en` tag returns nothing at all.
     "P225": "?item wdt:P225 ?name .",
 }
 
@@ -171,21 +115,17 @@ def _cyrillic(s: str) -> bool:
     return any("Ѐ" <= c <= "ӿ" for c in s)
 
 
-#: Ligature expansions the print uses and Wikidata does not. NFD leaves `æ` and
-#: `œ` alone — they are letters, not decomposable accents — so this is a fold the
-#: normalizer cannot do and must not: `Rubus chamæmorus` is what page 1-101 sets
-#: and the store reproduces the print.
+#: Ligatures the print uses and Wikidata does not. For the query only: `Rubus chamæmorus`
+#: is what page 1-101 sets, and the store reproduces the print.
 _LIG = {"æ": "ae", "Æ": "Ae", "œ": "oe", "Œ": "Oe", "ﬁ": "fi"}
 
 
 def _variants(name: str, on: str) -> list[str]:
     """Every spelling worth asking for one stored name, the store's own first.
 
-    Three folds, each of which is a difference between how this book spells a
-    thing and how Wikidata does: the ligatures above; the accents NFD split,
-    recomposed, since a query literal must be NFC to match; and — for a
-    scientific name only — the lower-cased species epithet, because the print
-    capitalises them (`Cetraria Islandica`) and the nomenclature does not.
+    Three folds: the ligatures above; NFC, which a query literal must be to match; and,
+    for a scientific name only, the lower-cased species epithet, which the print
+    capitalises (`Cetraria Islandica`).
     """
     out = [name]
     folded = "".join(_LIG.get(c, c) for c in name)
@@ -207,9 +147,7 @@ def _variants(name: str, on: str) -> list[str]:
 def _ask(names: list[str], cls: str) -> dict[str, list[dict]]:
     """`{name asked: [candidate, …]}` for one class, in one query.
 
-    One round trip per class rather than per name, for the reason
-    `gazetteer.sparql_names` carries: three hundred `wbsearchentities` calls take
-    a hard 429 and are the wrong shape of request for a sweep.
+    Never a round trip per name, which takes a hard 429 (`gazetteer.sparql_names`).
     """
     if not names:
         return {}
@@ -222,9 +160,7 @@ def _ask(names: list[str], cls: str) -> dict[str, list[dict]]:
             for n in sorted(set(names)))
     q = _Q % {"values": values, "match": _MATCH[spec["on"]],
               "gate": spec["gate"]}
-    # POSTed for the reason `gazetteer.sparql_names` is: a `VALUES` block over a
-    # whole class is exactly the query long enough to take a `414 URI Too Long`,
-    # and a form body has no such limit.
+    # POSTed: a `VALUES` block over a whole class is long enough for a `414 URI Too Long`.
     r = SESSION.post(SPARQL, data={"query": q},
                      headers={"Accept": "application/sparql-results+json"},
                      timeout=180)
@@ -264,13 +200,9 @@ SELECT ?item ?desc ?article ?born ?died WHERE {
 def _gate_qids(qids: list[str], cls: str) -> dict[str, dict]:
     """The subset of `qids` the class's gate admits, with their descriptions.
 
-    **The fallback's second half, and the half that makes it usable.**
-    `wbsearchentities` is a prefix search with a relevance ranking and no notion
-    of type: asked for `Even` it returns an evening, a footballer and a village
-    before the Siberian people. Running its results back through the same
-    `wdt:P31` the sweep used means the fallback is looser about *spelling* and
-    exactly as strict about *what the answer is*, which is the only sense in
-    which a search result may be let near this store.
+    The fallback's second half: `wbsearchentities` is a prefix search with no notion of
+    type, so its results must pass the same gate the sweep used. The fallback may be
+    looser about *spelling*, never about *what the answer is*.
     """
     if not qids:
         return {}
@@ -279,9 +211,7 @@ def _gate_qids(qids: list[str], cls: str) -> dict[str, dict]:
         return {q: {} for q in qids}
     q = _BY_QID % {"values": " ".join(f"wd:{x}" for x in sorted(set(qids))),
                    "gate": spec["gate"]}
-    # POSTed for the reason `gazetteer.sparql_names` is: a `VALUES` block over a
-    # whole class is exactly the query long enough to take a `414 URI Too Long`,
-    # and a form body has no such limit.
+    # POSTed, as in `_ask`.
     r = SESSION.post(SPARQL, data={"query": q},
                      headers={"Accept": "application/sparql-results+json"},
                      timeout=180)
@@ -299,26 +229,10 @@ def _gate_qids(qids: list[str], cls: str) -> dict[str, dict]:
     return out
 
 
-#: **The canonical is asked first and alone**, and the aliases only answer for an
-#: entry it left blank.
-#:
-#: They were peers, and that was wrong in the one way this file exists to avoid.
-#: An entry's canonical is the entity's name — `Franz Boas`, `Berthold Laufer`,
-#: `William Healey Dall`. Its aliases are *what the page prints*, which for a
-#: `person:` is very often a bare surname the book could assume its reader would
-#: place. Asked as peers the surname drowns the name: `person:boas` came back
-#: with a Danish zoologist and a Holocaust victim beside Franz Boas, and
-#: `person:laufer` with a Brazilian musician — an ambiguous row apiece, from a
-#: query whose first term had already answered it exactly. Fourteen of the
-#: twenty-one ambiguous rows in the first `person:` sweep were this and nothing
-#: else.
-#:
-#: So the two are stages, not a list. Stage one is the canonical; stage two is
-#: the aliases, asked only where stage one found nothing, and its rows are marked
-#: `[alias]` because a surname match corroborates less than a full name's does.
-#: That ordering is also why the Russian aliases still earn their place — for a
-#: `place:` whose canonical is Bogoras's transcription, `Хатырка` is the only
-#: modern name the store holds, and stage two is exactly where it gets asked.
+#: The names to ask for at one stage: 0 is the canonical alone, 1 the aliases, asked only
+#: for an entry stage 0 left blank. **Never as peers**: an alias is *what the page prints*,
+#: often a bare surname, and it would drown an exact answer (`Boas` beside `Franz Boas`).
+#: An alias's rows are marked `[alias]`, since a surname match corroborates less.
 def _terms(rec: dict, limit: int, authorities: dict | None = None,
            stage: int = 0) -> list[str]:
     spec = CLASSES.get(rec["class"], {})
@@ -340,13 +254,8 @@ def _terms(rec: dict, limit: int, authorities: dict | None = None,
 
 
 def _authorities(root: Path) -> dict:
-    """`{key: record}` out of `edition/authorities.json`.
-
-    The one store outside `edition/entities/` this file reads, and it reads it
-    for one class: a `source:` entry holds a siglum and a key, and the title the
-    key resolves to is the only string in either store that names the work
-    rather than the citation.
-    """
+    """`{key: record}` out of `edition/authorities.json`, for the titles of `source:`
+    entries (`CLASSES`)."""
     import json
     p = root / "edition" / "authorities.json"
     if not p.exists():
@@ -394,9 +303,7 @@ def run_propose(a) -> int:
         else:
             todo.append(i)
 
-    # Grouped by class because the query is per class: the gate and the matched
-    # field are both class-scoped, and one query per class is one round trip per
-    # class rather than per name.
+    # Grouped by class: the gate and the matched field are both class-scoped.
     by_class: dict[str, list[str]] = {}
     for i in todo:
         by_class.setdefault(store[i]["class"], []).append(i)
@@ -406,10 +313,7 @@ def run_propose(a) -> int:
     uniq_n = multi_n = none_n = 0
     for cls, members in sorted(by_class.items()):
         spec = CLASSES[cls]
-        # Two stages, canonical then aliases, and the second is asked only for
-        # the entries the first left blank — `_terms`' note has the argument.
-        # Two queries per class rather than one, which is the cost of not
-        # letting a surname outvote a name.
+        # Two stages, canonical then aliases (`_terms`).
         asked: dict[int, dict[str, list[str]]] = {0: {}, 1: {}}
         hits: dict[int, dict[str, list[dict]]] = {0: {}, 1: {}}
         for stage in (0, 1):
@@ -423,22 +327,15 @@ def run_propose(a) -> int:
                 hits[stage] = _ask(
                     sorted({v for vs in asked[stage].values() for v in vs}), cls)
             except Exception as e:                          # noqa: BLE001
-                # A failed query is a failure, printed as one. The whole point of
-                # `gazetteer.entities`' `failed` key is that an outage must never
-                # render as an absence, and a class-wide query is the same hazard
-                # a hundred entries wide.
+                # Printed as a failure: an outage must never render as an absence.
                 print(f"! {cls} stage {stage}: QUERY FAILED — {e}",
                       file=sys.stderr)
         gate = "ungated" if spec.get("ungated") else spec["gate"].strip()
         if not a.pairs_only:
             print(f"\n## {cls} — matched on {spec['on']}, {gate}")
-        # **The prefix search runs only where the sweep found nothing**, and
-        # only when asked for. It is a round trip per name — the reason
-        # `gazetteer.sparql_names` exists at all — so sweeping a hundred sources
-        # through it takes a hard 429; over the twenty-five entries an exact
-        # match missed it is cheap, and those twenty-five are exactly where the
-        # store spells a thing differently from Wikidata (`Even` for `Evens`,
-        # `Yakut` for `Yakuts`). A miss is still reported as a miss.
+        # The prefix search runs only where the sweep found nothing, and only when asked
+        # for: it is a round trip per name. It finds what Wikidata spells differently
+        # (`Even` for `Evens`).
         fallback: dict[str, dict[str, dict]] = {}
         if a.search:
             blank = [i for i in members
@@ -476,13 +373,8 @@ def run_propose(a) -> int:
                 uniq_n += 1
             else:
                 multi_n += 1
-            # **The single-candidate rows, spelled as `set` takes them.** The
-            # alternative was a caller pasting eighty pairs out of the report by
-            # hand or scraping them back out of it with `awk`, and a two-word
-            # binomial breaks the obvious scrape silently — one column off, a
-            # QID reading `muscarius`. A worklist a human then edits is still
-            # the human's adoption; what this refuses to be is a `--commit` on
-            # the report itself.
+            # The single-candidate rows, spelled as `set` takes them: a worklist for a
+            # human to edit and adopt, never an adoption.
             if a.pairs_only:
                 if len(found) == 1 and not have:
                     row = next(iter(found.values()))
@@ -494,10 +386,8 @@ def run_propose(a) -> int:
             for qid, row in sorted(found.items()):
                 life = (f" ({row['born']}–{row['died']})"
                         if row["born"] or row["died"] else "")
-                # A row the prefix search brought in says so: it matched a
-                # spelling the store does not hold, so the name is corroborating
-                # less than an exact hit's does and the reader of the report has
-                # to supply the rest.
+                # An alias's or a prefix search's row says so: its name corroborates less
+                # than an exact hit on the canonical.
                 via = f" [{row['via']}]" if row.get("via") else ""
                 print(f"      {qid:12} {row['desc'][:58]:58}{life}{via}")
                 if row["enwiki"]:
@@ -523,10 +413,7 @@ _PAIR = re.compile(r"^([a-z]+:[a-z0-9][a-z0-9-]*)\s*[=\t ]\s*(Q\d+)$")
 def _pairs(a) -> list[tuple[str, str]]:
     """`ID=Q…` from the command line and from `--from`, in the order given.
 
-    A file because a sweep of a hundred taxa is a hundred adoptions and a shell
-    line that long is unreviewable; the same syntax in both so a run can be
-    pasted out of the file or into it. A `#` comment and a blank line are
-    allowed, which is what lets a worklist carry the reasoning beside the pair.
+    The file takes the same syntax, plus `#` comments and blank lines.
     """
     raw = list(a.pairs)
     if a.from_file:
@@ -546,10 +433,9 @@ def _pairs(a) -> list[tuple[str, str]]:
 def run_set(a) -> int:
     """`link: wikidata:Q…` written, and `link: wikipedia:…` derived from it.
 
-    **The QID is the authored fact and the article title is not.** A title is
-    what the sitelink says today; searching for it separately would be a second
-    identification able to disagree with the first, and re-deriving it is the
-    same argument `fill` rests on for a coordinate.
+    **The QID is the authored fact and the article title is not**: searching for the title
+    separately would be a second identification able to disagree with the first. An entry
+    that already names another QID is left alone without `--replace`.
     """
     from harness.cli._entity import _set_lines
 
@@ -608,12 +494,10 @@ WP_API = "https://en.wikipedia.org/w/api.php"
 
 
 def _qids_for_titles(titles: list[str]) -> dict[str, str]:
-    """`{article title: QID}`, fifty titles a call.
+    """`{article title: QID}`, fifty titles a call, keyed by the title asked for.
 
-    `pageprops`/`wikibase_item` is the sitelink read backwards, and the API
-    normalizes and follows redirects on the way — both of which are reported, so
-    a title that resolved through a redirect is visible rather than silently
-    swapped.
+    `pageprops`/`wikibase_item` is the sitelink read backwards. The API normalizes titles
+    and follows redirects, so both maps are walked back to the title asked.
     """
     out: dict[str, str] = {}
     for i in range(0, len(titles), 50):
@@ -641,15 +525,10 @@ def _qids_for_titles(titles: list[str]) -> dict[str, str]:
 def run_fill(a) -> int:
     """`link: wikidata:Q…` derived from an authored `link: wikipedia:…`.
 
-    **The mirror of `set`, and it is a derivation rather than a search.** Ten
-    entries in this store carry an article title a human chose — `taˊɪrg̣ɪn` is
-    filed at *Addison's disease*, `iteˊyun` at *Trichinellosis*, and those are
-    editorial identifications no query would have made. The QID behind such a
-    title is not a second opinion about which item is meant; it is the same
-    identification, read off the sitelink the human already committed to. So
-    this needs no gate and no judgement, and it refuses to touch an entry that
-    has a `wikidata:` of its own — where the two disagree, the disagreement is a
-    finding for a human and not a thing to resolve by overwriting.
+    The mirror of `set`: a title a human chose (`taˊɪrg̣ɪn` at *Addison's disease*) is
+    already the identification, and its QID is read off the sitelink, so this needs no
+    gate. It never touches an entry with a `wikidata:` of its own; where the two
+    disagree, that is a finding for a human.
     """
     from harness.cli._entity import _set_lines
 

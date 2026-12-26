@@ -1,11 +1,9 @@
 """What is on each leaf, before anything is read: its kind, its pictures, its captions.
 
-**The first model pass on a scan, because the others stand on it.** `ocr predict` and
-`zones predict` read a raster with the pictures painted out, so a picture nobody boxed is
-read as type; and where the PDF holds a whole leaf as one image, the boxes are what say
-which part of it is a picture. A `leaf-reader` agent looks at the leaf
-(`review/PP-NNN/grid.png`: the scan under a ruler, `mz/fig/`'s boxes numbered) and writes
-`review/PP-NNN/leaf.json`, `#llm`. Two things come of it, at two ranks:
+**The first model pass on a scan.** `ocr predict` and `zones predict` read a raster with
+the pictures painted out, so a picture nobody boxed is read as type. A `leaf-reader` agent
+looks at the leaf (`review/PP-NNN/grid.png`: the scan under a ruler, `mz/fig/`'s boxes
+numbered) and writes `review/PP-NNN/leaf.json`, `#llm`. Two things come of it:
 
 - **Its boxes and caption text publish unreviewed** into `llm/fig/`, under the text's
   `figures_publish` ruling, and stand wherever `gt/fig/` holds no page
@@ -15,9 +13,8 @@ which part of it is a picture. A `leaf-reader` agent looks at the leaf
   the contact sheet (`leaf sheet`) and `leaf mark` records their ruling (the editor,
   2026-12-26).
 
-Measured blind against *The Chukchee*'s own keying, 24 leaves the instructions had not
-been written from (2026-12-26): every kind right, 27 of 27 pictures and 23 of 23 captions
-found, none invented.
+Measured blind against *The Chukchee*'s own keying on 24 unseen leaves (2026-12-26): every
+kind right, 27 of 27 pictures and 23 of 23 captions found, none invented.
 """
 from __future__ import annotations
 
@@ -40,8 +37,8 @@ KINDS = ("text", *zmod.LEAF_KINDS)
 CLASSES = ("held", "kind", "noted", "native", "sample", "plain")
 #: The editor's rulings that a leaf a model called something else is text.
 TEXT_RULED = Path("config/leaf_text.txt")
-#: Added round a caption box. The readers draw to the type and clip its edges: over 51
-#: captions 17 lost ink at 0, none at 8 (2026-12-26).
+#: Px added round a caption box, whose edges the readers clip: of 51 captions 17 lost ink
+#: at 0, none at 8 (2026-12-26).
 CAPTION_PAD = 10
 #: A museum's catalogue number, `(70/5637 b)`: a stacked fraction a few pixels high.
 _CATALOGUE = re.compile(r"\d{2,3}/\d{3,5}(?!\d)")
@@ -135,10 +132,9 @@ def as_keyed(line: str) -> str:
     """A model's caption line in the editor's keying.
 
     **A catalogue number's digits are never a model's to say.** The scans do not hold
-    them and the editor keys `(??/????)`; on 26 leaves the readers gave digits for every
-    one, all invented, some with no note (2026-12-26). So each digit becomes a `?`,
-    whatever the contract got the reader to write. The rest is spelling: a printed
-    fraction is one character, and a prime after a letter is the stress mark."""
+    them, the editor keys `(??/????)`, and readers invent them, so each digit becomes a
+    `?`. The rest is spelling: a printed fraction is one character, and a prime after a
+    letter is the stress mark."""
     line = unicodedata.normalize("NFD", line.strip()).replace("\u2044", "/")
     line = _CATALOGUE.sub(lambda m: re.sub(r"\d", "?", m[0]), line)
     line = _SCALE.sub(lambda m: _FRACTIONS.get(m[0], m[0]), line)

@@ -1,42 +1,24 @@
 """Structural ids for page files: `{kind}-{PP-NNN}-{ordinal}`.
 
-`term-1-100-4`, `list-1-100-1`. Three properties, each load-bearing:
+`term-1-100-4`, `list-1-100-1`:
 
-- **The kind prefix is required**, not decorative. An XML Name cannot begin with
-  a digit, so a bare `1-100-4` is illegal.
-- **The ref is embedded and zero-padded to three.** Ref-scoping makes collision
-  impossible when 832 pages assemble into one document, and the mandatory padding
-  is what lets the hyphenated form be parsed back apart unambiguously — so it is a
-  gate rule rather than a convention.
-- **All-ASCII by construction**, so corpus-wide NFD never touches an id. Worth
-  saying out loud in a project where every other string carries an encoding rule.
+- **The kind prefix is required**: an XML Name cannot begin with a digit.
+- **The ref is embedded and zero-padded to three**, so ids cannot collide when pages
+  assemble into one document, and the hyphenated form parses back apart.
+- **All-ASCII**, so corpus-wide NFD never touches an id.
 
-**The ordinal is a position, not a counter.** It is the element's 1-based index
-among *all* same-kind elements on the page in document order, whether or not that
-element carries an id. Ids are therefore sparse, and that is deliberate: under a
-counter, minting an id for the second `<term>` would renumber the seventh and move
-an id something already points at. As a position, every id is verifiable by
-counting the tree and by nothing else — a total function of the file, checkable
-against no other file.
+**The ordinal is a position, not a counter**: the element's 1-based index among *all*
+same-kind elements on the page in document order, whether or not they carry an id. Ids
+are therefore sparse. Under a counter, minting one would renumber others that something
+already points at. **It is not the printed item number**: `1-100`'s item 4 holds two
+`<term>`s, `term-1-100-4` and `term-1-100-5`.
 
-Consequence to state wherever this is documented, because a real page walks into
-it: **the ordinal is not the printed item number.** `1-100`'s item 4 holds two
-`<term>`s, so its terms are `term-1-100-4` and `term-1-100-5` and item 5's term is
-`term-1-100-6`.
+**The kind set is exactly the elements something can point at** (`KINDS`). Not `gloss`,
+which nothing references.
 
-**The kind set is exactly the elements something can point at** — `term` (by a
-`<gloss target>`), `list`, `table`, `quote`, `item` and `row` (by a seam's
-`@prev`/`@next`). Not `gloss`:
-nothing references one. Not `note`, until a note running across a page seam is
-actually attested. A kind no referrer can name is dead surface in the gate, so
-this is "no id without a referrer" applied one level up, to the kinds themselves.
-
-**Scope.** These ids are stable within a page file's current version and nothing
-outside the corpus may cite one: ordinals move when content is inserted, so any
-pointer held externally would break silently. Intra-page pointers (gloss→term) and
-seam pointers (list↔list across one gap) are safe because pointer and target move
-together, inside one file or one adjacent pair. Corpus-stable identity for an
-external index is a separate scheme and is not this one.
+**Nothing outside the corpus may cite one of these ids**: ordinals move when content is
+inserted. Pointers inside a page or across one seam are safe, since pointer and target
+move together.
 """
 from __future__ import annotations
 
@@ -52,23 +34,17 @@ from .ns import TEI_NS, XML_ID
 from .parallel import ptrack
 from .refs import norm_ref
 
-# The kind set is exactly what something can point *at*. `name` earns its place the
-# same way the others did, by acquiring a referrer: a glossed proper noun —
-# `Young-Lamut-Reindeer (Tor-waˊwaq)` on 1-101 — is a <gloss target> away from a
-# <name>, and nothing about the containment says which gloss belongs to which name
-# any more than it does for a term.
+# Each kind has a referrer. `term` and `name`: a `<gloss target>` (1-101 glosses a proper
+# noun).
 #
-# `seg` joined the same way: an interlinear gloss (`3-135`'s incantations) is a
-# `<seg corresp>` pointing at the source word it is set under, so the word is a
-# `<seg>` with an id. Its ordinal counts every `<seg>` on the page, the Tier-1
-# glyph holders inside a `<foreign>` included, which is why a structure patch
-# writes only local ids and the generator mints these (`generate._mint_ids`).
+# `seg`: an interlinear gloss (`3-135`'s incantations) is a `<seg corresp>` pointing at
+# the source word it is set under. Its ordinal counts every `<seg>` on the page, the
+# Tier-1 glyph holders inside a `<foreign>` included, so a structure patch writes only
+# local ids and the generator mints these (`generate._mint_ids`).
 #
-# `quote`, `item` and `row` joined by a seam (the editor, 2026-12-24): an element
-# running across a page is linked by `@next` from its first half to the second
-# (`generate._mark_seams`), and a `<quote>`, an `<item>` and a `<row>` are outside
-# `att.fragmentable`, so a link is their only spelling. The target is the next
-# page's first of its kind, ordinal 1 — which `validate` recomputes like any id.
+# `list`, `table`, `quote`, `item`, `row`: a seam's `@next` (`generate._mark_seams`).
+# They are outside `att.fragmentable`, so a link is their only spelling. The target is
+# the next page's first of its kind, ordinal 1.
 KINDS = ("term", "name", "list", "table", "seg", "quote", "item", "row")
 ID_RE = re.compile(rf"^({'|'.join(KINDS)})-(\d+)-(\d{{3}})-(\d+)$")
 # Attributes that name an id. `target` and `corresp` resolve inside the page;
@@ -76,10 +52,8 @@ ID_RE = re.compile(rf"^({'|'.join(KINDS)})-(\d+)-(\d{{3}})-(\d+)$")
 IN_FILE_POINTERS = ("target", "corresp")
 CROSS_FILE_POINTERS = ("prev", "next")
 
-# A run-on list could in principle chain across a whole chapter. The cap is a
-# runaway guard, not a limit anyone should hit: it also terminates a corpus whose
-# @prev pointers form a cycle, which validate cannot see because it only ever
-# checks one hop.
+# Pages a run-on list's scope is followed back over: a runaway guard, not a limit anyone
+# should hit.
 SCOPE_HOPS = 16
 
 
@@ -147,11 +121,9 @@ def referenced_ids(root_el, attrs=IN_FILE_POINTERS + CROSS_FILE_POINTERS) -> set
 def renumber(root_el, ref: str) -> dict:
     """Rewrite this page's ids to canonical form. Returns {old: new}, changed only.
 
-    Mutates the tree: every `xml:id` that is not what its position says it should
-    be, plus every in-file pointer at one. Cross-file pointers into this page are
-    *not* handled here — they live in another file, and silently leaving one
-    dangling is the failure this whole scheme is checked against, so the caller
-    (`check_page`) reports them.
+    Mutates the tree: every `xml:id` that is not what its position says, plus every
+    pointer at one in this file. Pointers into this page from another file are *not*
+    handled; the caller (`check_page`) reports them.
     """
     canonical = canonical_map(root_el, ref)
     moves = {}
@@ -176,30 +148,18 @@ def renumber(root_el, ref: str) -> dict:
 def text_of(el) -> str:
     """The element's running text, with `<note>` subtrees removed.
 
-    A footnote is anchored *inside* the text it belongs to but is not part of it,
-    so a bare `itertext()` walks into it: `1-100`'s `<gloss>` for `Ilhɪ-lileˊ`
-    came back as `“white-eyed” [albino]` followed by the whole note on albino
-    reindeer, which in a glossary reads as the definition.
-
-    Removing the element is not enough — lxml's `remove()` takes its `.tail` with
-    it, and a note is anchored mid-text far more often than at the end, so the
-    naive version silently truncates everything after the marker. Both halves of
-    this were learned once already, on `seam.tail`, which is why there is one
-    implementation and two callers.
+    A footnote can be anchored *inside* the text it belongs to (`1-100`'s `<gloss>` for
+    `Ilhɪ-lileˊ`), where a bare `itertext()` would read it as part of the definition.
+    lxml's `remove()` takes the element's `.tail` with it, so the tail is moved first, or
+    everything after the marker is silently lost.
     """
-    # with_tail=False, or the serialization carries the text *following* the
-    # element and re-parsing it fails as "extra content at the end of the
-    # document". Every <gloss> in a gloss list is followed by `).`, so this is the
-    # normal case on a real page and the absent one in a hand-written fixture.
+    # with_tail=False, or the text *following* the element is serialized too and
+    # re-parsing fails.
     copy = etree.fromstring(etree.tostring(el, with_tail=False))
     for note in list(copy.iter(f"{{{TEI_NS}}}note")):
         parent = note.getparent()
-        # `iter` yields the root as well, and the root has no parent. Reached
-        # whenever the element *is* a note, which a generated page's body can end
-        # with — an unanchored `<note place="bottom">`. `seam.tail` reads exactly
-        # that element off a predecessor, so this crashed a live sibling
-        # (`1-032`, reading half-written `1-031`). Nothing to strip from a note
-        # but itself; its own text is its text.
+        # The element *is* a note, which `iter` yields as the root: its own text is its
+        # text.
         if parent is None:
             continue
         if note.tail:
@@ -215,11 +175,8 @@ def text_of(el) -> str:
 def wholly_supplied(el) -> bool:
     """Is every word of this element editorial rather than transcribed?
 
-    No non-whitespace text anywhere outside a `<supplied>` — which means checking
-    `el.text` and every child's `.tail`, not merely that the children are all
-    `<supplied>`. `<supplied>of a reindeer</supplied>, roughly` is part editorial
-    and part something else, and reporting it as wholly supplied would misstate
-    provenance in the one field that exists to state it.
+    Checks `el.text` and every child's `.tail` as well as the children:
+    `<supplied>of a reindeer</supplied>, roughly` is only part editorial.
     """
     loose = (el.text or "") + "".join(g.tail or "" for g in el)
     return (not loose.strip() and len(el) > 0
@@ -239,28 +196,18 @@ def list_scope(el, ref: str, root: Path = Path("."),
                cache: dict | None = None) -> tuple[str, bool]:
     """The frame a glossed term inherits from the list it sits in.
 
-    A gloss list whose entries share a frame does not repeat it per entry — the
-    frame is stated once by the prose introducing the list, and `Qeˊñu` glossed
-    "white mixed with brown" means nothing without it. So the frame is written once
-    as a supplied `<head>` and resolved here, rather than duplicated into every
-    gloss.
+    A gloss list states its entries' shared frame once, as a supplied `<head>` (`Qeˊñu`,
+    "white mixed with brown", means nothing without it). It is looked for:
 
-    Two resolutions, in order:
+    - **up the ancestor lists, innermost first**, since a list nested in an `<item>`
+      normally carries no head of its own;
+    - **across the seam, via `@prev`**, since a list running onto the next page carries no
+      second head.
 
-    - **Up the ancestor lists, innermost first.** A sub-entry list nested in an
-      `<item>` normally carries no head of its own and inherits its parent's.
-    - **Across the seam, via `@prev`.** A list running onto the next page is the
-      same list and carries no second head, so the continuation resolves back
-      through the link `harness tei seam` wrote. This is the only place in the harness
-      that *traverses* those pointers rather than checking one hop of them.
+    The target page comes from the id itself and not from `prev_ref(ref)`, so a corpus
+    that has drifted resolves to nothing rather than to the wrong page.
 
-    The target page comes from the id itself (`parse_id(prev)["ref"]`) rather than
-    from `prev_ref(ref)`. The two must agree and `validate` enforces it, so reading
-    the id means a corpus that has drifted resolves to nothing instead of quietly
-    resolving to the wrong page.
-
-    Returns `("", False)` when nothing supplies a frame, which is the ordinary case
-    for a self-sufficient list.
+    Returns `("", False)` when nothing supplies a frame, the ordinary case.
     """
     from .seam import tei_path
 
@@ -309,20 +256,12 @@ def list_scope(el, ref: str, root: Path = Path("."),
 def glossed_ids(root_el) -> set[str]:
     """Every `xml:id` on this page that a `<gloss>` points at.
 
-    The one implementation of "is this term glossed", because two callers ask it
-    — this page's dictionary, and `validate`'s check that a Tier-1 span has
-    somewhere for a reader to go. Two walks of the same rule would drift in the
-    direction that hides the drift.
+    The one implementation of "is this term glossed", for this page's dictionary and for
+    `validate`.
 
-    `@target` is a space-separated URI list in TEI, and one printed span
-    routinely glosses two terms: 1-101's age list sets "from one to two years
-    old" once for the male and female forms it follows. Reading the attribute
-    whole silently dropped every such gloss, which is the same defect as pairing
-    by containment — a gap in the dictionary invisible from inside it.
-
-    A target that resolves to something other than `<term>` or `<name>` is not
-    counted. A gloss may point at a list or a note for other reasons, and only
-    those two elements are headwords.
+    `@target` is a space-separated URI list, and one printed span can gloss two terms
+    (1-101's age list): read whole, every such gloss would be silently dropped. Only a
+    target that resolves to a `<term>` or a `<name>` counts.
     """
     by_id = ids_in(root_el)
     out = set()
@@ -339,22 +278,14 @@ def page_glossary(root_el, ref: str, root: Path = Path("."),
                   cache: dict | None = None) -> dict:
     """Resolved term↔gloss pairs on one page, plus what is *not* resolved.
 
-    Pairs come from `@target` and from nothing else. Falling back to containment
-    here would be the inference this project refuses (which gloss is whose) — and worse,
-    silently, in a report someone would read as the corpus's dictionary.
-
-    So unlinked terms are counted rather than guessed at. An item whose pairing
-    nothing has written yet shows up as
-    a number instead of vanishing: the gap in the dictionary is visible in the
-    dictionary, which is the only place anyone would look for it.
+    Pairs come from `@target` and from nothing else: falling back to containment would
+    infer which gloss is whose. Unlinked terms are counted rather than guessed at.
     """
     by_id = ids_in(root_el)
     seen_terms = glossed_ids(root_el)
     linked = []
     for gl in root_el.iter(f"{{{TEI_NS}}}gloss"):
-        # Which targets count is `glossed_ids`', not restated here: the
-        # space-split, the `#`, and the rule that only a `<term>` or `<name>` is
-        # a headword all live there, and `validate` asks the same question.
+        # Which targets count is `glossed_ids`'.
         for target in (gl.get("target") or "").split():
             target = target.lstrip("#")
             if target not in seen_terms:
@@ -364,24 +295,21 @@ def page_glossary(root_el, ref: str, root: Path = Path("."),
             linked.append({
                 "term": text_of(term),
                 # Which element was glossed, so a proper name is separable from a
-                # common noun without re-parsing the TEI. That separation is the
-                # point of marking names: an index of toponyms is this filtered.
+                # common noun.
                 "kind": localname(term),
                 "lang": term.get(
                     "{http://www.w3.org/XML/1998/namespace}lang") or "",
                 "gloss": text_of(gl),
                 # What kind of gloss the *book* says it is: unmarked is the sense,
-                # `literal` the "literally, …" rendering it routinely prints beside
-                # it. Distinct from `supplied`, which is who wrote it.
+                # `literal` its "literally, …". `supplied` is who wrote it.
                 "type": gl.get("type") or "",
                 "supplied": wholly_supplied(gl),
                 "scope": scope,
                 "scope_supplied": scope_supplied,
                 "ref": norm_ref(ref),
             })
-    # Counts <term> only, deliberately. An unlinked term is a gap in the dictionary,
-    # since a gloss-list headword exists to be glossed; an unlinked <name> is the
-    # ordinary case, because most proper nouns on a page are never glossed at all.
+    # <term> only: an unlinked headword is a gap in the dictionary, while most proper
+    # nouns are never glossed at all.
     unlinked = sum(1 for t in root_el.iter(f"{{{TEI_NS}}}term")
                    if t.get(XML_ID) not in seen_terms)
     return {"pairs": linked, "unlinked_terms": unlinked}
@@ -391,9 +319,7 @@ def glossary(root: Path = Path("."), tick: Callable | None = None) -> dict:
     """Every resolved term↔gloss pair in `tei/`, corpus-wide."""
     from .layout import ref_of as _n
 
-    # One cache across the whole sweep, so a run-on list resolving its scope back
-    # through @prev reuses the page this loop has already parsed rather than
-    # reading it again per gloss.
+    # One cache across the whole sweep, for `list_scope`'s walk back through @prev.
     pairs, unlinked, pages, cache = [], 0, 0, {}
     for p in ptrack(sorted(page_files(root / "tei", ".xml", root)), tick):
         try:
@@ -410,20 +336,17 @@ def glossary(root: Path = Path("."), tick: Callable | None = None) -> dict:
         unlinked += got["unlinked_terms"]
         pages += 1
     return {"pages": pages, "pairs": pairs,
-            # Not a defect on its own — a page may simply carry no gloss list —
-            # but a rising count means terms are being written without their
-            # glosses being linked, which is invisible in any per-page view.
+            # Not a defect on its own, but a rising count means terms are being written
+            # without their glosses being linked.
             "unlinked_terms": unlinked}
 
 
 def check_page(ref: str, root: Path = Path(".")) -> dict:
     """The ids on one page that are not canonical, and the pointers into them.
 
-    A `list-1-100-1` may be the target of `1-101`'s `@prev`, so a move is
-    reported with every neighbour pointer that names the old id. Nothing is
-    written: the generator mints canonical ids (`generate._mint_ids` and its
-    emitters), and a page in `tei/` is rebuilt on every run, so a move here is a
-    generator defect to fix there.
+    A move is reported with every neighbour pointer that names the old id. Nothing is
+    written: the generator mints the ids (`generate._mint_ids` and its emitters), so a
+    move here is a defect to fix there.
     """
     from .seam import next_ref, prev_ref, tei_path
 

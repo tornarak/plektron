@@ -1,15 +1,12 @@
-// One map per entity for its link preview — the composition is
-// `static/js/geomap.js`'s and nowhere else, so the picture is that function's
-// output and not a second drawing of it.
+// One map per entity for its link preview, composed by `static/js/geomap.js` and
+// never drawn a second way.
 //
-// **The entity alone, framed on what holds it.** The viewport is the extent of
-// what it is `within`, given to `compose` as the one input that sets a frame
-// without selecting anything: a declared `frame:` on a single subject. Selecting
-// the parent instead would draw everything the parent holds, which a live pane
-// can hide and a picture cannot. An entity's own declared frame still wins, and
-// with no parent extent it keeps the frame it would get alone. The context
-// layers `compose` adds around a single subject — its siblings, the tree's root
-// outline — are left unpainted by the sheet (`mapshots._sheet`).
+// **The entity alone, framed on what holds it.** The viewport is the extent of what it
+// is `within`, passed to `compose` as a declared `frame:`, which sets a frame without
+// selecting anything. Selecting the parent instead would draw everything it holds. An
+// entity's own declared frame wins; with no parent extent it keeps the frame it would
+// get alone. The context `compose` adds around a single subject (its siblings, the
+// root's outline) is left unpainted by the sheet (`mapshots._sheet`).
 //
 // stdin:  {"atlas": <atlas.json>, "shapes": {sid: geojson}, "ids": [ident, …]}
 // stdout: {ident: svg}; an entity `compose` draws nothing for is left out.

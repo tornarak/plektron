@@ -1,7 +1,5 @@
-// Every URL here is relative to the mount prefix: the four editors share one
-// server, so a bare '/save' would post to whichever tool owned the root — and
-// this file is a cached static asset, so the prefix is the server's fact to
-// state, not the script's to assume.
+// The mount prefix, which every URL here starts with: the editors share one server, so a
+// bare '/save' would post to whichever tool owns the root.
 const B = REF_BASE;
 const st=document.getElementById('st'), sv=document.getElementById('sv');
 const kb=document.getElementById('kb');
@@ -22,42 +20,20 @@ for(const b of document.querySelectorAll('.pk')){
   b.addEventListener('click',()=>{ if(last) insert(last,b.dataset.ins) });
 }
 kb.addEventListener('click',()=>setKbd(!kbdOn));
-// Retract the glyph grid except while it's actually wanted: kbd mode is on, or
-// the reviewer pinned it open (alt-p) to browse without keeping a caret in a
-// field. Visibility is a pure function of those two toggles — SOLELY the
-// shortcuts (ctrl-space, alt-p) — and never of focus. It used to also require
-// a focused textarea, on the theory that plain typing in an ordinary English
-// line shouldn't pop the grid; in practice that made the panel jump open the
-// instant a field was focused whenever kbd mode was already on, which is the
-// opposite of "no keyboard until you asked for it", and no different from a
-// docked-vs-undocked distinction if a focus event overrides it either way. So
-// focus no longer participates at all: turn kbd mode on and the panel is
-// open, everywhere, until you turn it off. #pctl (status/save/hint) is
-// unaffected — see the CSS.
+// The glyph grid shows while kbd mode (ctrl-space) is on, unless alt-p has said otherwise.
+// Never a function of focus, which would make the panel jump open as a field is entered.
+// #pctl (status/save/hint) is unaffected: see the CSS.
 //
-// palOverride is a tri-state, not a bool ORed with kbdOn: null means "follow
-// kbdOn", true/false means alt-p has said otherwise and wins regardless of
-// kbdOn. The OR version couldn't represent "kbd mode on, panel hidden" at
-// all — kbdOn=true forced the OR to true no matter what alt-p did, which is
-// exactly the state a reviewer wants when they know the mode they're in and
-// don't need the grid on screen to use it. alt-p flips whatever is currently
-// showing, so it always does something visible, and the override sticks
-// until alt-p is pressed again — toggling kbd mode itself doesn't clear it.
-//
-// It also survives navigation, remembered per browser like the type controls
-// below: Done loads the next page as a fresh document, and a batch is a dozen
-// of them, so an override that reset on every load had to be re-pressed once
-// per page — which is the same "asked for it once" the shortcut exists to
-// honour. Stored as three values because the state is tri, not bi: absent
-// means "follow kbdOn", and that is not the same fact as an explicit false.
+// palOverride is a tri-state: null means "follow kbdOn", true/false is alt-p's word and
+// wins either way, so "kbd mode on, panel hidden" is possible. alt-p flips whatever is
+// showing; toggling kbd mode does not clear it. Remembered per browser, since Done loads
+// the next page as a fresh document; an absent key means null, not false.
 let palOverride=null;
 try{const s=localStorage.getItem('review.pal');
     if(s==='1') palOverride=true; else if(s==='0') palOverride=false;}catch(e){}
 const syncPal=()=>document.body.classList.toggle(
   'palopen', palOverride===null?kbdOn:palOverride);
-// Nothing else calls this before the first keypress, and the class is JS's
-// alone — the server renders no `palopen` — so a restored override needs
-// applying here or it would be remembered and never shown.
+// The server renders no `palopen`, so a restored override is applied here.
 syncPal();
 // The page's bottom padding follows the panel's real height (review.css --palh),
 // since a text's keyboard decides how tall the panel is.
@@ -66,22 +42,12 @@ syncPal();
    .style.setProperty('--palh',pal.offsetHeight+'px')).observe(pal);}
 document.addEventListener('focusin',e=>{
   if(e.target.tagName!=='TEXTAREA') return;
-  // **`last` is tracked here because it is this file's variable.** It used to be
-  // assigned only in review.js, the per-page editor's script — so on any page
-  // that loads review-kbd.js *without* it, `last` stayed null and both consumers
-  // below died silently: the keydown handler returns early on `!last`, and a
-  // palette click inserts into nothing. That is every keystroke and every button
-  // of the virtual keyboard, on a page where the panel still renders and still
-  // says `kbd ON`, which is the worst way for it to fail. The issues page has
-  // loaded review-issues.js since it existed and was affected the whole time; the
-  // caption page inherited it on day one. Owning it here means a third page
-  // cannot reintroduce it by shipping a different companion script.
+  // **`last` must be set in this file**, never in a companion script: a page that loads
+  // another companion would leave it null, and the whole virtual keyboard would do
+  // nothing while still saying `kbd ON`.
   last=e.target;
-  // The panel occupying 16rem when kbd mode is on can cover the very field
-  // just focused, if it was near the bottom of the page. scrollIntoView
-  // (nearest, not goT1's center) nudges just enough to clear it without
-  // recentering on an ordinary tab/click. Scroll-only now — it no longer
-  // toggles the panel itself, since that depends only on kbdOn/palOverride.
+  // The open panel can cover a field near the bottom of the page. `nearest` scrolls just
+  // enough to clear it.
   if(kbdOn) e.target.scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 addEventListener('keydown',e=>{
@@ -106,11 +72,9 @@ addEventListener('keydown',e=>{
 let dirty=false, timer=null;
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 
-// TYPE CONTROLS. The two CSS variables the entry boxes are sized from, moved
-// live and remembered per browser. The server flags set the starting values and
-// stay the reset target, so `reset` means "back to what this server was started
-// with" rather than to a constant compiled in here — otherwise a coordinator who
-// passed --font-size would find the button undoing their flag.
+// TYPE CONTROLS. The two CSS variables the entry boxes are sized from, moved live and
+// remembered per browser. `reset` goes back to what the server's flags (--font-size) set,
+// never to a constant written here.
 const TYPE={fs:{min:11,max:34,unit:'px'},bl:{min:1,max:8,unit:''}};
 const typeStart={};
 for(const k in TYPE) typeStart[k]=parseFloat(
@@ -121,9 +85,7 @@ function typeSet(k,v){
   const lab=document.getElementById('tv'+k);
   if(lab) lab.textContent=(k==='fs'?v+'px':v+(v===1?' line':' lines'));
   try{localStorage.setItem('review.'+k,v)}catch(e){}
-  // Every box was sized against the old metrics, so re-grow them all: a box left
-  // at its previous pixel height after a size change is the one thing that would
-  // make this look broken.
+  // Every box was sized against the old metrics.
   for(const t of document.querySelectorAll('textarea')) grow(t);
 }
 for(const k in TYPE){
@@ -141,20 +103,10 @@ for(const b of document.querySelectorAll('button.tb[data-var]')){
 {const r=document.getElementById('treset');
  if(r) r.addEventListener('click',()=>{for(const k in TYPE) typeSet(k,typeStart[k])});}
 
-// QUICK VERDICTS. Two rulings recur often enough across a batch to be worth a
-// click instead of a sentence — `speck` is what most stray-mark flags resolve to,
-// and `fine` is what most of the rest do.
-//
-// The textarea is found by **proximity**, not by an attribute lookup, and that is
-// what lets one handler serve both review pages: the single-ref page keys its
-// note by line index, while the issue list has to key by ref *and* line, since
-// two pages in one document can share an index. Neither keying is visible from
-// here, and neither needs to be.
-//
-// Firing `input` afterwards rather than updating any counter directly: each page
-// already listens for it, and one of them autosaves on it. A quick verdict is an
-// edit made by a button, and it should be indistinguishable from a typed one
-// everywhere downstream.
+// QUICK VERDICTS: the rulings that recur (`speck`, `fine`), as buttons. The textarea is
+// found by **proximity**, since the two review pages key their notes differently, by line
+// and by ref and line. `input` is fired so that a quick verdict is counted and autosaved
+// as a typed one is.
 for(const b of document.querySelectorAll('button.qn')){
   b.addEventListener('click',()=>{
     const box=b.closest('.hn,.rule');
@@ -162,8 +114,7 @@ for(const b of document.querySelectorAll('button.qn')){
     if(!t) return;
     t.value=b.dataset.note;
     t.hidden=false;
-    // The plain `+ note` button hands over to the field; a quick verdict does the
-    // same handover, so the control does not end up showing both faces at once.
+    // Hide the plain `+ note` button, as clicking it does.
     const plus=box.querySelector('button.hnb:not(.qn)');
     if(plus) plus.hidden=true;
     grow(t); last=t;

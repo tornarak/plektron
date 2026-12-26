@@ -1,37 +1,15 @@
 """`harness train` — the three model-training tracks under one verb.
 
-An action lands here if its subject is *training a model*: minting the held-out
-split, laying out the training set, installing a checkpoint, scoring one. What
-stays behind in `zones`, `fig` and `ocr` is everything about the **stores** —
-`predict` writes `mz/` and is inference, `propose` is a rule, `blot` paints
-rasters, `check`/`edit`/`delete` are the store's own.
+An action lands here if its subject is *training a model*; everything about the
+**stores**, `predict` included, stays in `zones`, `fig` and `ocr`.
 
-**TRACK is a positional with a per-action pool**, which is `views`' shape: `views
-check` takes `F.NAMES` and `views build` takes `F.BUILDABLE`, and the selector is
-a positional because `--only` already means "line indices" throughout `ocr` and
-the harness holds to one meaning per flag name. A one-value pool (`train remap
-zones`) is honest rather than a smell: it says the act exists and applies to one
-track, which is a different statement from the act not existing.
+**TRACK is a positional with a per-action pool.** There is no `--all`: these are the most
+expensive verbs in the harness, and three training sets are not one act.
 
-**No `--all`.** `views` needed it because relinking every farm is one coherent
-act. Assembling three unrelated training sets is not, and "everything" on the
-most expensive verbs in the harness would be a trap rather than a convenience.
-
-**A flag that does not apply to the named track is a parse-time refusal, not a
-silent no-op** (`_track_only`, modelled on `_common.one_page_only`). This is
-precisely the capability objection that killed the `zones blot`/`fig crops` fold —
-a merged verb having "no way to express" what its members carry — and the refusal
-is what answers it: the capability is still expressible, and asking for it on a
-track that has none is an error rather than a shrug.
-
-**`--model` is the flag that had to change meaning, and Phase 1 is why it could.**
-`train score zones --model` loads the checkpoint and segments in memory; `fig score
---model` accepted a path, named it in the report and **never opened it**, because
-that comparison is always `mz/fig/` against `gt/fig/`. Under one verb the flag
-means one thing — "score this checkpoint in memory" — and it refuses for `fig`,
-naming the store to read instead. With `mz/` provenance in place, `train score
-fig` reports the producer it actually read out of the store, which is the true
-answer to the question `--model` was pretending to answer.
+**A flag that does not apply to the named track is refused, never ignored**
+(`_track_only`). `--model` means "score this checkpoint in memory", so it is refused for
+`fig`, whose score always reads `mz/fig/` against `gt/fig/` and reports the producer that
+store names.
 """
 from __future__ import annotations
 
@@ -136,11 +114,8 @@ def _track_arg(p, pool):
 def _track_only(a, flags: dict[str, tuple[str, ...]]) -> None:
     """Refuse a flag the named track has no way to use.
 
-    `flags` maps the attribute to `(spelling, *tracks that accept it)`. A silent
-    no-op is the alternative and it is worse than an error: the caller typed
-    something, the tool did something else, and nothing said so — which on a verb
-    that lays out a training set means a run configured by a flag that was never
-    read. `_common.one_page_only` is the same refusal for the same reason.
+    `flags` maps the attribute to `(spelling, *tracks that accept it)`. A flag silently
+    ignored would mean a run configured by something never read.
     """
     for attr, spec in flags.items():
         spelling, tracks = spec[0], spec[1:]
@@ -154,10 +129,8 @@ def _track_only(a, flags: dict[str, tuple[str, ...]]) -> None:
 def _fill(a, **defaults):
     """Put a track's own default on the namespace where the caller named none.
 
-    A shared flag has to parse with `default=None` — three tracks' defaults
-    differ, and a value written into the parser would be one track's answer given
-    to all three. So the default is applied here, from the record, and the
-    delegate below sees exactly the namespace its own registration used to build.
+    A shared flag parses with `default=None`, since the tracks' defaults differ and
+    `_track_only` must see whether it was typed.
     """
     for k, v in defaults.items():
         if getattr(a, k, None) is None:
@@ -165,20 +138,8 @@ def _fill(a, **defaults):
     return a
 
 
-#: **The bodies are delegated, not reimplemented, and that is deliberate.**
-#: Each existing runner does real work after the call — `train score zones` splits out
-#: the confusion matrix and the per-split composition, `fig score` builds the
-#: per-class table and the `spurious_on_empty` bucket, `ocr assemble` numbers four
-#: commands. Rewriting them here would change three report shapes in the same
-#: commit that moves the verbs, and a fold that changes a number has changed
-#: behaviour: there would be no way to tell a fold bug from an intended
-#: normalization. So the group is a **surface** over the same bodies, and the
-#: reports are identical field for field.
-#:
-#: The plan this came from called for a normalized `{track, dir, train, eval,
-#: base, missing, commands}` head, as `farms.build` does for its builders. That
-#: is still worth doing and is not done here, for the reason above — it is a
-#: second change, with its own before-and-after.
+#: The runners below only dispatch: each track's body, and its report's shape, is in its
+#: own CLI module.
 
 
 def run_remark_eval(a) -> int:

@@ -8,11 +8,9 @@
 {% endblock %}
 
 {% block body %}
-{# A view over what is being walked, not a saved work-list. The obvious itinerary
-   for this editor is "the pages that still carry a band", and writing that to a
-   file would freeze it: every page worked makes the file wrong, and nothing would
-   ever check it. So the list measures when asked and says so — `?` until a row has
-   been fetched, never blank, because blank is indistinguishable from none. #}
+{# A view over what is being walked, not a saved work-list, which every page worked would
+   make wrong. It measures when asked: `?` until a row has been fetched, never blank,
+   because blank is indistinguishable from none. #}
 <div id=head>
   <h1>{{ label or 'the walk' }} — {{ walk | length }} pages
     <a class=chip href="{{ base }}/?ref={{ back }}">back to the page</a></h1>

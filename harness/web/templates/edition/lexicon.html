@@ -5,10 +5,8 @@
 {% include "edition/_sidebar.html" %}
 <div id='primary'>
 <h1 class='visually-hidden'>Lexicon</h1>
-{# A tree over the language, on the class tree's pattern and sharing `ul.tree`
-   with it. The last branch is the one that matters: a form no ruling in
-   `rulings/languages/` covers sits under *unassigned*, which a tree over only
-   the assigned forms would have hidden. #}
+{# A tree over the language. A form no ruling in `rulings/languages/` covers must still
+   show, under *unassigned*, the last branch. #}
 <ul class='tree'>
 {% for g in groups %}
 <li><code class='cls{{ " empty" if not g.rows }}'>{{ g.name }}</code>
@@ -18,10 +16,8 @@
 <li><a class='tier1 lex'{% if r.lang %} lang='{{ r.lang }}'{% endif %}
        data-key='{{ r.form }}'
        href='{{ base }}/{{ addr.lexicon(r.form) }}'>{{ r.form }}</a>
-{#- The typeable key, which `lexicon lookup` finds a form by; it is not the
-    address. A form the handle key cannot spell — Cyrillic, mostly — has none.
-    Said rather than left blank: the missing key is a real limitation of the
-    instrument, not a gap in the row. #}
+{#- The typeable key, which `lexicon lookup` finds a form by; it is not the address. A form
+    the handle key cannot spell, Cyrillic mostly, has none, and the row says so. #}
     {% if r.key %}<code class='dim'>{{ r.key }}</code>
     {%- else %}<span class='dim' title='no typeable key: this form carries a
 character outside the notation'>—</span>{% endif %}

@@ -2,51 +2,29 @@
 """Propose gazetteer identities for unlocated entities, and derive `geo:` from
 the ones a human has adopted.
 
-**Two sources, because neither has what the other has.** Wikidata is live, rich
-and uneven — it knows Khatyrka is both a village and a river, and it has never
-heard of Пусторецк. **GeoNames** is a flat file, offline, and carries the small
-Siberian features the book is actually full of: 2,636 bays, 2,764 capes and
-2,102 *abandoned* settlements inside this edition's window alone, each with a
-typed feature code and a list of alternate names in Russian. Between them they
-answer nearly the whole store; separately, each leaves a third of it dark.
+**Two sources, because neither has what the other has.** Wikidata is live, rich and
+uneven. **GeoNames** is a flat file, offline, and carries the small Siberian features the
+book is full of, *abandoned* settlements included, each with a typed feature code and
+alternate names in Russian.
 
-**Why this is two verbs and not one.** The expensive, error-prone half of
-locating a place is deciding *which* place it is; the coordinate that follows is
-arithmetic. Collapsing the two would produce exactly the failure this project is
-organised against — a coordinate that looks measured and is actually a search
-engine's first result. So `propose` reports candidates and writes nothing, a
-human writes the `link: wikidata:Q…` or `link: geonames:…` they believe, and
-`fill` derives the point from that link alone. The authored fact is the
-*identity*; the coordinate is re-derivable from it and fails rather than goes
-stale, which is the same argument `#gt` and `#mz` rest on in the TEI.
+**Two verbs, so that no coordinate is a search engine's first result.** `propose` reports
+candidates and writes nothing; a human writes the `link: wikidata:Q…` or
+`link: geonames:…` they believe; `fill` derives the point from that link alone. The
+authored fact is the *identity*.
 
-**Geometry is the second witness, and it is why `propose` is worth running at
-all.** Natural Earth's `King I.` is King Island, *Tasmania* — 144 E, 40 S — and
-a name match alone adopts it without a murmur. Every candidate coordinate here
-is tested against the shapes `edition/geo/` already holds: is it in the edition's
-window, is it inside the shape of the entity's own `within:` parent, and which
-store shapes contain it at all. A candidate that lands inside the peninsula its
-entry already claims it is on has been confirmed by something other than its
-spelling.
+**Geometry is the second witness.** A name match alone would adopt King Island,
+*Tasmania*, for `King I.`. Every candidate is tested against the shapes `edition/geo/`
+holds: is it in the edition's window, inside the shape of the entity's own `within:`
+parent, and which store shapes contain it at all.
 
-**It never gates and it never adopts.** `propose` prints; `fill` needs
-`--commit`, and will not overwrite an existing `geo:` without `--replace` — a
-point a human read off a chart outranks one a query returned, and silently
-replacing the first with the second is how provenance is lost.
-
-**`fill` over an already-located entry is an audit, not a no-op.** It looks the
-identity up anyway and reports the kilometres between the entry's point and the
-gazetteer's. Thirty-odd points in this store came off Operational Navigation
-Charts and had never been checked against anything; the chart and the gazetteer
-share no ancestor, so 0.5 km apart on Anadyr is a real corroboration and a
-hundred would be a real finding. Rows are marked `+` would write, `~` would
+**It never gates and it never adopts.** `fill` needs `--commit`, and will not overwrite
+an existing `geo:` without `--replace`: a point a human read off a chart outranks one a
+query returned. Over an already-located entry it is an audit, reporting the kilometres
+between the entry's point and the gazetteer's. Rows are marked `+` would write, `~` would
 replace, `=` compared only.
 
-These are outside sources — one live, one a download — so this is a `tools/`
-script and not a harness verb: the harness is offline and deterministic over
-what is committed, which is the same split `build_geo.py` sits on.
-`scratch/geonames/window.tsv` is built by `--build-window` from the country
-dumps, and is the same reduce-once-then-match-locally shape.
+These are outside sources, so this is a `tools/` script and not a harness verb: the
+harness is offline and deterministic over what is committed.
 
     tools/gazetteer.py --build-window              cut RU/US dumps to the window
     tools/gazetteer.py propose --unlocated         73 entries, seconds
@@ -81,19 +59,11 @@ UA = "plektron/0.1 (Bogoras, The Chukchee: annotated digital edition)"
 
 GEO_CLASSES = ("place", "land", "water", "river")
 
-#: Words in a Wikidata description that agree with an entity's class.
+#: Words in a Wikidata description that agree with an entity's class. This tells apart
+#: what no coordinate test can: `Хатырка` is a village and the river it stands on.
 #:
-#: **The four-class split is what makes this possible, and it is the second
-#: disambiguator after geometry.** Searching `Хатырка` returns the village and
-#: the river, both real, both in the window, both inside the same shapes — no
-#: coordinate test can separate them because they are in the same place. The
-#: class can: `river:vatirkan` wants the one described as a river and
-#: `place:ilpi` wants the settlement, and those are two different entries in
-#: this store precisely because Bogoras uses the name for both. Same for Karaga,
-#: Gizhiga, Anadyr, Kolyuchin — the double-duty names this edition is full of.
-#:
-#: A miss is not a rejection. Descriptions are free text written by strangers,
-#: so an unmatched candidate is ranked below a matched one and still printed.
+#: A miss is not a rejection. Descriptions are free text, so an unmatched candidate is
+#: ranked below a matched one and still printed.
 CLASS_WORDS = {
     "place": ("settlement", "village", "town", "city", "locality", "cape",
               "fort", "populated place", "human settlement", "headland"),
@@ -104,16 +74,9 @@ CLASS_WORDS = {
     "river": ("river", "stream", "tributary", "creek", "watercourse"),
 }
 
-#: **An unauthenticated sweep gets 429'd**, and a 429 would otherwise surface as
-#: an entry reading "no candidate carries a coordinate" — a throttle rendered as
-#: a finding, which is the worst way for this tool in particular to fail. So the
-#: retry is on the session and `respect_retry_after_header` lets the server set
-#: the pace rather than a constant here guessing at it. `maxlag` is Wikimedia's
-#: own convention on the other side of the same courtesy: it asks the API to
-#: refuse rather than queue when the replicas are behind.
-#: The pause is the *first* half of that and the retry is the fallback: getting
-#: throttled and recovering costs more wall clock than not getting throttled, and
-#: a sweep of this store is a few hundred calls either way.
+#: **An unauthenticated sweep gets 429'd**, and a throttle must never read as "no
+#: candidate carries a coordinate". The pause (seconds, before the next call) avoids it
+#: and the retry recovers, at the pace the server's `Retry-After` sets.
 _RETRY = Retry(total=5, backoff_factor=1.5,
                status_forcelist=(429, 500, 502, 503, 504),
                allowed_methods=("GET",), respect_retry_after_header=True)
@@ -124,20 +87,8 @@ SESSION.headers["User-Agent"] = UA
 SESSION.mount("https://", HTTPAdapter(max_retries=_RETRY))
 
 
-#: **`maxlag` was here and is gone, and the reason is worth keeping.** It is a
-#: write-side courtesy: it asks the API to refuse while the replicas are behind.
-#: At 5 it refused constantly — the lag is routinely half a minute — and the
-#: refusal reached the caller as "no coordinate", a failed lookup rendered as a
-#: fact about the world. Exactly the defect the 429 comment above describes,
-#: reintroduced a few lines below it by a politeness knob.
-#:
-#: Raising it did not help, and the error says why: the lag reported is
-#: `wdqs1013`'s, the *Query Service*, which has nothing to do with whether
-#: `wbgetentities` returns a correct record. It was guarding the wrong thing.
-#: The courtesy that does apply here is the pause and the 429 backoff, which
-#: stay. The lasting fix is one file over: a failed fetch is now recorded as
-#: `failed` and printed as LOOKUP FAILED, so no outage can ever again be read as
-#: an absence.
+#: **Never send `maxlag`.** It is a write-side courtesy, and the lag it reports is the
+#: Query Service's, routinely half a minute, so it refuses reads that would be correct.
 def _get(params: dict, api: str = API) -> dict:
     """One API call, paced. `api` is Wikidata's unless a caller names another
     MediaWiki — `entity_images.py` asks Commons, under the same courtesy."""
@@ -152,25 +103,13 @@ def _get(params: dict, api: str = API) -> dict:
 
 SPARQL = "https://query.wikidata.org/sparql"
 
-#: Every name in the sweep, asked in one query instead of one call each.
+#: Every name in the sweep, asked in one query instead of one call each: the per-name
+#: search API, asked three hundred times, takes a hard `429` with no `Retry-After`.
 #:
-#: **The per-name search API cannot do a sweep of this store.** It is right for a
-#: handful of entries and it is what `--terms` still drives; asked three hundred
-#: times it takes a hard `429` — immediate, with no `Retry-After`, so the retry
-#: falls back to its own backoff and each entry costs forty seconds. That is not
-#: a throttle to tune around, it is the wrong shape of request: three hundred
-#: round trips to ask seventy-three questions.
-#:
-#: A `VALUES` block is the right shape. One query, every name at once, matched
-#: against labels *and* aliases in any language — which is what makes the store's
-#: own Russian aliases work as identifications, `Хатырка` and `Тилечики` finding
-#: what `Vatɪˊrkan` and `Tɪˊḷḷɪran` never will. Only items with a `P625` come
-#: back, since an item with no coordinate cannot answer the question being asked.
-#:
-#: **Exact match, and that is the trade.** `wbsearchentities` does prefixes, so
-#: it finds `Тиличики` from `Тилечик`; this does not. The sweep is for coverage
-#: and the per-name path stays for the ones it misses — which are reported as
-#: misses, not as absences.
+#: Matched against labels *and* aliases, so the store's Russian aliases find what its
+#: Tier-1 forms never will. Only items with a `P625` (coordinate) come back. **Exact
+#: match**: `wbsearchentities` does prefixes and finds `Тиличики` from `Тилечик`; this
+#: does not, so a miss here is not an absence.
 _SPARQL_Q = """
 SELECT ?item ?name ?coord ?desc ?article WHERE {
   VALUES ?name { %s }
@@ -186,24 +125,15 @@ SELECT ?item ?name ?coord ?desc ?article WHERE {
 
 
 def sparql_names(names: list[str]) -> dict[str, list[dict]]:
-    """`{searched name: [candidate, …]}` for every name at once.
-
-    Rows carry the same keys `entities()` returns, so the two are
-    interchangeable downstream — the sweep uses this and a single lookup uses
-    that, and nothing after them knows which it got.
-    """
+    """`{searched name: [candidate, …]}` for every name at once, in one query, since a
+    call per name is rate-limited (`_SPARQL_Q`). Rows must keep the keys of `entities()`
+    that `run_propose` reads."""
     if not names:
         return {}
     values = " ".join(f'"{n}"@{lg}' for n, lg in
                       {(n, "ru" if any("Ѐ" <= c <= "ӿ" for c in n) else "en")
                        for n in names})
-    # **POSTed, because the whole point of this query is that it is long.** A
-    # `VALUES` block is one round trip for the entire sweep — and at 139
-    # entities, with the transcriptions percent-encoding to a dozen bytes a
-    # character, the URL passed Wikidata's limit and the sweep died on a `414
-    # URI Too Long`. Sent as a form body there is no limit to pass. The GET
-    # worked for every run that had been made until one was made over the whole
-    # store, which is the size this query exists to handle.
+    # **POSTed**: as a GET, a sweep of the whole store dies on `414 URI Too Long`.
     r = SESSION.post(SPARQL, data={"query": _SPARQL_Q % values},
                      headers={"Accept": "application/sparql-results+json"},
                      timeout=120)
@@ -238,36 +168,22 @@ def _wkt(v: str):
 
 
 # --------------------------------------------------------------- GeoNames
-#
-# A flat file, matched locally, and it answers what Wikidata cannot: the small
-# named things. Inside this edition's window its dumps hold 2,636 `BAY`, 2,764
-# `CAPE` and 2,102 `PPLQ` — *abandoned* populated places, which is the category
-# Gizhiginsk and Zashiversk belong to and which no live encyclopedia bothers to
-# carry.
 
 GEONAMES = Path(__file__).resolve().parent.parent / "scratch" / "geonames"
 WINDOW_TSV = "window.tsv"
 
-#: GeoNames feature codes, grouped by the entity class each answers.
+#: GeoNames feature codes, grouped by the entity class each answers. A controlled
+#: vocabulary, so agreement or disagreement here means more than a hit or miss of
+#: `CLASS_WORDS` in free text.
 #:
-#: **This is a typed check where Wikidata's is a textual one.** `CLASS_WORDS`
-#: greps an English description written by a stranger; this reads a code from a
-#: controlled vocabulary the source maintains. So a GeoNames candidate whose
-#: code disagrees with the entity's class is a much stronger negative than a
-#: Wikidata description that happens not to contain the right noun — and a
-#: `BAY` under a `water:` is a much stronger positive.
-#:
-#: `CAPE` and `PT` sit under `place:` on purpose: a headland is a point on the
-#: ground, which is what this edition's `place:` means, and filing them with the
-#: regions would put Cape Dezhnev in the same class as Kamchatka.
+#: `CAPE` and `PT` sit under `place:` on purpose: a headland is a point on the ground,
+#: which is what this edition's `place:` means.
 FCODES = {
     "place": {"PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLC", "PPLF",
               "PPLG", "PPLL", "PPLQ", "PPLR", "PPLS", "PPLW", "PPLX",
               "STLMT", "CAPE", "PT", "FRM", "MSTY", "MN", "RUIN"},
-    # `ADM*` is here and not under `place:` because an administrative division is
-    # an *area*, where `PPLA2` — which stays a `place:` — is the settlement that
-    # administers one. `land:chukotka` is the okrug, and without these the right
-    # answer for it read "NOT a land:".
+    # `ADM*` is here because an administrative division is an *area* (`land:chukotka`
+    # is the okrug); `PPLA2` is the settlement that administers one, a `place:`.
     "land":  {"ISL", "ISLS", "ISLET", "PEN", "MT", "MTS", "HLL", "HLLS",
               "PLN", "PLAT", "UPLD", "RGN", "AREA", "VAL", "CNYN", "RDGE",
               "RVN", "GRAZ", "FRST", "ADM1", "ADM2", "ADM3", "ADM4", "PCLI"},
@@ -277,20 +193,13 @@ FCODES = {
 }
 
 
-#: The 1918 Russian orthographic reform, as a character fold.
-#:
-#: **Bogoras prints pre-reform and every modern gazetteer is post-reform**, so
-#: `Пусторѣцкъ` and `Пусторецк` are the same village and no amount of case or
-#: accent folding brings them together. The reform is a documented, mechanical
-#: substitution — this is not a guess about spelling, it is the rule the language
-#: actually changed by. Terminal hard sign is dropped separately, since ъ is
-#: still a letter mid-word (`объ-`).
+#: The 1918 Russian orthographic reform, as a character fold: Bogoras prints
+#: `Пусторѣцкъ` and every modern gazetteer `Пусторецк`. `_fold` drops the terminal hard
+#: sign separately, since ъ is still a letter mid-word (`объ-`).
 PREREFORM = str.maketrans({"ѣ": "е", "і": "и", "ѳ": "ф", "ѵ": "и", "ѧ": "я"})
 
-#: Generic terms a gazetteer puts on one side of a name and this book's editor on
-#: the other: `Tkachen Bay` against `Bukhta Tkachen`, `Baron Korff's Bay` against
-#: `Zaliv Korfa`. Stripping them leaves the part that actually identifies, and it
-#: is the only reason the two stores meet at all on the bays.
+#: Generic terms, stripped to leave the part of a name that identifies: `Tkachen Bay`
+#: here is `Bukhta Tkachen` in the gazetteer.
 GENERICS = {
     "bay", "bays", "gulf", "sound", "strait", "lake", "river", "cape", "mount",
     "mountain", "mountains", "island", "islands", "isle", "hills", "range",
@@ -302,17 +211,9 @@ GENERICS = {
 }
 
 
-#: A generic term in the entry's *own* name, and the feature code it implies.
-#:
-#: **`place:` is a point and says nothing finer, which is right for the store and
-#: too coarse for matching.** A cape and the village beside it are both points,
-#: so the class check cannot part `Cape Nome` the headland from `Cape Nome` the
-#: settlement — both `place:`, both typed, both named exactly that, 4 km apart.
-#: But the entry calls itself a *cape*, and the gazetteer publishes a code for
-#: that, so the name the editor wrote is itself evidence. Used only to break a
-#: tie: a candidate with the implied code sorts above one without, and nothing is
-#: rejected for lacking it — plenty of features are named `Mount X` and coded
-#: something else entirely.
+#: A generic term in the entry's *own* name, and the feature code it implies: `Cape
+#: Nome` is a headland and a settlement 4 km from it, both `place:`. Used only to break a
+#: tie, never to reject: plenty of features are named `Mount X` and coded otherwise.
 IMPLIED = {
     "cape": "CAPE", "mys": "CAPE",
     "mount": "MT", "gora": "MT",
@@ -330,13 +231,8 @@ def _implied(names) -> str:
 
 
 def _fold(s: str) -> str:
-    """The match key: NFD, casefolded, de-accented, pre-reform folded.
-
-    Fixes the noise either side of a name — a hard space, the curly apostrophe
-    in `Baron Korff's Bay`, a stray accent — and the orthography of a century
-    ago, which is the difference between the store's Russian and everyone
-    else's.
-    """
+    """The match key: NFD, casefolded, pre-reform folded, accents and punctuation
+    dropped."""
     s = unicodedata.normalize("NFD", str(s)).casefold().translate(PREREFORM)
     s = "".join(c for c in s
                 if not unicodedata.combining(c) and (c.isalnum() or c == " "))
@@ -347,15 +243,8 @@ def _fold(s: str) -> str:
 def _specific(key: str) -> str:
     """What is left of a folded name once the generic terms are taken off.
 
-    `tkachen bay` and `bukhta tkachen` both reduce to `tkachen`, which is the
-    only way those two stores meet.
-
-    **Four characters, not three, and three was measured to be too few.** This
-    is a *secondary* key — the full name always indexes as well — so a short
-    remainder costs nothing but noise: `Big River` reduces to `big` and `Red
-    River` to `red`, each of which matches half of Siberia, and every hit still
-    has to be read by a human. Anything shorter than a distinguishing word is
-    not a fuzzy match, it is a wildcard.
+    Empty under four characters: `Big River` would reduce to `big` and match half of
+    Siberia. This is a *secondary* key; the full name always indexes as well.
     """
     rest = [w for w in key.split() if w not in GENERICS]
     out = " ".join(rest)
@@ -366,10 +255,8 @@ def _specific(key: str) -> str:
 def geonames_index(root: str = ".") -> dict[str, list[dict]]:
     """`{folded name: [row, …]}` over the window file, every alternate included.
 
-    **The alternate names are the whole value of this source.** The primary name
-    is a romanization — `Bukhta Tkachen`, `Zaliv Lavrentiya` — which no entry in
-    this store spells that way; the Russian the editor keyed sits in column 4
-    among a dozen others. Indexing only the primary would find almost nothing.
+    The primary name is a romanization (`Zaliv Lavrentiya`) no entry spells that way; the
+    Russian the editor keyed is among the alternates, column 4.
     """
     p = Path(root) / GEONAMES / WINDOW_TSV
     if not p.exists():
@@ -394,9 +281,8 @@ def geonames_index(root: str = ".") -> dict[str, list[dict]]:
                 if not k:
                     continue
                 keys.add(k)
-                # Indexed under the specific part too, so `Bukhta Tkachen` is
-                # reachable from `Tkachen Bay`. Both keys point at the same row,
-                # so a name that matches either way is still one candidate.
+                # Under the specific part too, so `Bukhta Tkachen` is reachable from
+                # `Tkachen Bay`.
                 if sp := _specific(k):
                     keys.add(sp)
             for k in keys:
@@ -422,13 +308,8 @@ def geonames_names(terms: list[str], root: str = ".") -> dict[str, list[dict]]:
 
 
 def build_window(root: str = ".") -> int:
-    """Cut the country dumps down to this edition's window, once.
-
-    2.65 M rows in and 155 k out, 17 MB — small enough to index on every run,
-    which is what lets the match be a dict lookup rather than a scan. The same
-    reduce-once shape `build_geo.py` has, and for the same reason: the source is
-    outside the repository and only this machine holds it.
-    """
+    """Cut the country dumps down to this edition's window, once: small enough (155 k
+    rows) to index on every run. Exit code 2 when there are no dumps."""
     d = Path(root) / GEONAMES
     dumps = sorted(d.glob("*.txt"))
     dumps = [p for p in dumps if p.name != "readme.txt"]
@@ -475,12 +356,8 @@ def search(term: str, lang: str = "en", limit: int = 6) -> list[str]:
 def entities(qids: list[str]) -> dict:
     """Label, description, coordinate, en-wiki title and P18 images for each QID.
 
-    `p18` is every image claim as `(rank, file)`, unranked by this function:
-    choosing among them is `entity_images.py`'s rule, and the choice should be
-    made where it is reported.
-
-    Batched fifty at a time, which is the API's own limit — one call per entity
-    name would be several hundred round trips for this store.
+    `p18` is every image claim as `(rank, file)`; choosing among them is
+    `entity_images.py`'s. Batched fifty at a time, the API's own limit.
     """
     out: dict[str, dict] = {}
     for i in range(0, len(qids), 50):
@@ -490,9 +367,8 @@ def entities(qids: list[str]) -> dict:
                       "props": "labels|descriptions|claims|sitelinks",
                       "languages": "en|ru", "sitefilter": "enwiki"})
         except Exception as e:                            # noqa: BLE001
-            # **A failed chunk is recorded, not skipped.** Skipping made a dead
-            # request indistinguishable from an item with no P625, and the
-            # caller printed the second. Nothing downstream could have known.
+            # **A failed chunk is recorded, not skipped**, or a dead request would read as
+            # an item with no P625.
             print(f"  ! fetch {chunk[0]}…: {e}", file=sys.stderr)
             for q in chunk:
                 out[q] = {"qid": q, "failed": str(e), "geo": None,
@@ -534,25 +410,17 @@ EARTH_KM = 6371.0
 def _own_mark(cls: str, km: float) -> str:
     """How to read a gap between the entry's `geo:` and a candidate's.
 
-    **It is a finding for a `place:` and noise for anything else.** A point
-    entity *is* its coordinate, so two sources 0.5 km apart on Anadyr corroborate
-    each other and two sources 100 km apart cannot both be the village. A
-    `land:`, `water:` or `river:` point is a nominal centre — somebody's idea of
-    the middle of a peninsula — and the first run of this check reported the
-    Chukchi Peninsula as 45.2 km out, which says nothing at all about either
-    source. Same number, opposite meaning, so the row says which.
+    **It is a finding for a `place:` and noise for anything else.** A place *is* its
+    coordinate; a `land:`, `water:` or `river:` point is a nominal centre, somebody's idea
+    of the middle of a peninsula. So the row says which.
     """
     return (f"{km} km from the entry's own point" if cls == "place"
             else f"{km} km from the entry's nominal centre (not a finding)")
 
 
 def _km(a, b) -> float:
-    """Great-circle kilometres between two `(lat, lon)` pairs.
-
-    Haversine on the raw longitudes, which needs no antimeridian handling: the
-    difference enters only as `sin(dlon/2)²`, so 179.9 against −179.9 is the
-    0.2° apart that it is and not 359.8.
-    """
+    """Great-circle kilometres between two `(lat, lon)` pairs. Haversine on the raw
+    longitudes needs no antimeridian handling: the difference enters as `sin(dlon/2)²`."""
     lat1, lon1 = math.radians(a[0]), math.radians(a[1])
     lat2, lon2 = math.radians(b[0]), math.radians(b[1])
     h = (math.sin((lat2 - lat1) / 2) ** 2
@@ -561,23 +429,13 @@ def _km(a, b) -> float:
 
 
 def _parent_shape(ident: str, store: dict):
-    """What a candidate coordinate should fall inside: `(area, frame)`.
+    """What a candidate coordinate should fall inside: `(area, frame)`, at most one set.
 
-    Walks up rather than reading `within:` once, because the immediate parent is
-    very often shapeless: a village's parent is Chukotka, which no source draws,
-    and its grandparent is Northeast Siberia, which none draws either. Stopping
-    at the first `within:` would report "no parent shape" for most of the store
-    and throw away the check.
-
-    **A `frame:` is taken where no ancestor has an `area:`, and that is not a
-    consolation prize.** The chain above most of this store is *entirely*
-    shapeless — Chukotka, Northeast Siberia and the Russian Far East are all
-    framed by their members and drawn by nobody — so the containment test was
-    blind in exactly the region the edition is about. It cost a real error:
-    `place:kamenskoye` matched a Kamenskoye in Tomsk oblast, 3,000 km away, and
-    nothing in the report objected. Northeast Siberia's frame would have refused
-    it on the longitude alone. A box is a weaker witness than a polygon and it is
-    an enormously stronger one than nothing, so the row says which it used.
+    Walks up the `within:` chain, because the immediate parent is very often shapeless
+    (nobody draws Chukotka). **A `frame:` is taken where no ancestor has a shape**, which
+    is most of the region the edition is about; without it `place:kamenskoye` matched a
+    Kamenskoye 3,000 km away in Tomsk oblast. A box is the weaker witness, so the row
+    says which was used.
     """
     seen, at = set(), store.get(ident, {}).get("within", "")
     frame = None
@@ -588,10 +446,8 @@ def _parent_shape(ident: str, store: dict):
             break
         shapes = geo.geo_shapes(rec) if "geo" in rec else []
         if shapes:
-            # The first, where an ancestor names several. This is a containment
-            # *test* and a candidate outside one half of a two-shape parent is
-            # not thereby wrong; taking one is what the check always did, and
-            # the row names which.
+            # The first, where an ancestor names several: a candidate outside it is not
+            # thereby wrong, and the row names which was tested.
             return shapes[0], None
         if frame is None and rec.get("frame"):
             frame = (at, rec["frame"])
@@ -603,42 +459,20 @@ def _tests(pt, store: dict, root: Path, ident: str, idx: dict,
            docs: dict) -> dict:
     """What the store's geometry says about one candidate coordinate.
 
-    Four answers, deliberately kept apart. `in_window` is the coarse filter
-    that would have caught King Island, Tasmania on its own. `parent` is the
-    strong one — the entity's own authored `within:` chain, confirmed or
-    contradicted by a source that has never seen it. `inside` is the open
-    question, "what does this point fall in at all", which is the useful answer
-    where the entry has no parent yet and the one that can suggest a `within:`.
+    Four answers, kept apart. `in_window` is the coarse filter. `parent` tests the
+    entity's own authored `within:` chain, with `parent_out` the distance outside it in
+    degrees (0 is inside). `inside` is every store shape the point falls in, which can
+    suggest a `within:`. `own_km` is the distance from the entry's own point, where it
+    has one: that point was read off a chart, which shares no ancestor with the
+    gazetteer, so a kilometre corroborates and a hundred says one is a different place.
 
-    **`own_km` is the sharpest of the four and applies only where the entry is
-    already located.** Thirty-odd points in this store were read off Operational
-    Navigation Charts by a human (`place:achchen` says so in its gloss), and
-    until now nothing had ever checked them against a second source. Two points
-    for the same village agreeing to within a kilometre is a real corroboration
-    — the chart and Wikidata share no ancestor — and a hundred-kilometre gap
-    says one of them is a different place, which is precisely the finding no
-    amount of re-reading the same chart could produce. It is why `propose` and
-    `fill` are worth pointing at *located* entities and not only at the gaps.
-
-    **Kilometres, not degrees**, unlike every other distance in this codebase.
-    Those measure a point against a polygon, where degrees are the polygon's own
-    units; this measures two points, and a degree of longitude at 65°N is 47 km
-    against a degree of latitude's 111. Reporting one number for both would make
-    an east-west disagreement read as less than half the error it is.
+    **`own_km` is kilometres, not degrees**: at 65°N a degree of longitude is 47 km and
+    one of latitude 111.
     """
     lat, lon = pt
     slon = geo._shifted(lon, idx)
     w, s, e, n = idx["window"]
-    # **`geo:`'s *point* members, through the accessor.** This read the field
-    # raw and treated it as one `(lat, lon)` pair, which it stopped being when
-    # `geo:` absorbed `area:` and became a list of typed members. Every entry
-    # whose location is a shape or a transcluded extent — a river with a
-    # watershed, a people with a language area — therefore handed a dict to
-    # `_km` and crashed the whole run on the first one. Nothing caught it
-    # because `propose` had only ever been pointed at *unlocated* entries,
-    # which have no members at all; the bug needed a sweep over located ones,
-    # which is exactly what asking "which of these has no wikidata link" first
-    # produced.
+    # Through the accessor: `geo:` is a list of typed members, not one `(lat, lon)`.
     pts = geo.geo_points(store.get(ident) or {"geo": []})
     own = pts[0] if pts else None
     got = {"in_window": bool(s <= lat <= n and w <= slon <= e),
@@ -660,20 +494,14 @@ def _tests(pt, store: dict, root: Path, ident: str, idx: dict,
             else:
                 got["parent_out"] = round(geo.distance_to((slon, lat), d), 3)
     elif frame:
-        # A box, in the store's shifted longitudes, so it needs no antimeridian
-        # handling of its own — `frame:` is authored in that window already.
+        # `frame:` is authored in the store's shifted longitudes already.
         who, (fw, fs, fe, fn) = frame
         got["parent"] = f"{who} (frame)"
         got["parent_out"] = 0.0 if (fs <= lat <= fn and fw <= slon <= fe) else \
             round(max(fs - lat, lat - fn, fw - slon, slon - fe), 3)
 
     for i, row in sorted(idx["shapes"].items()):
-        # **The parent is not listed again here.** It has its own mark, which
-        # says more — `in region:chukchi-peninsula` is an answer about the
-        # entry's authored `within:`, where `inside region:chukchi-peninsula` is
-        # an answer about the store at large. Printing both produced
-        # "in X; inside X" on every candidate that satisfied the strong test,
-        # i.e. exactly on the good ones.
+        # The parent has its own, stronger mark and is not listed again here.
         if i == area or row.get("kind") == "base":
             continue
         b = row.get("bounds")
@@ -692,10 +520,8 @@ def _tests(pt, store: dict, root: Path, ident: str, idx: dict,
 def _terms(rec: dict) -> list[tuple[str, str]]:
     """`(term, language)` to search on, canonical first.
 
-    Both scripts, because the Russian alias is very often the *only* modern
-    identification the store holds — `Тилечики` finds Тиличики where `Tɪˊḷḷɪran`
-    finds nothing at all. Tier-1 forms are searched too and are expected to miss;
-    they cost one call and a miss is information.
+    Both scripts, because the Russian alias is often the *only* modern identification the
+    store holds. Tier-1 forms are searched too, and are expected to miss.
     """
     out = [(rec["canonical"], "en")]
     for a in rec["aliases"]:
@@ -725,15 +551,10 @@ def run_propose(a) -> int:
         print("nothing to propose for", file=sys.stderr)
         return 2
 
-    # **Two lookups, and which ones ran is printed.** SPARQL asks every name in
-    # one query and matches labels and aliases *exactly*; the per-name API does
-    # prefixes, which is how "Kolyuchin" reaches "Kolyuchin Island" and
-    # "Тилечик" reaches "Тиличики". Neither subsumes the other. But the API
-    # costs a round trip per name and takes a hard 429 somewhere past a hundred,
-    # so it runs only for a run small enough to afford it — and the header says
-    # so, because an entry with no candidates means something different under
-    # each, and a silence that does not say which question was asked is the
-    # thing this whole tool exists to avoid.
+    # **Which lookups ran is printed**, because "no candidates" means something different
+    # under each. SPARQL matches labels and aliases exactly; the per-name API matches
+    # prefixes ("Kolyuchin" reaches "Kolyuchin Island") but takes a hard 429 somewhere
+    # past a hundred names, so it runs only on a small run.
     wanted = {i: _terms(store[i])[:a.terms] for i in idents if i in store}
     all_terms = [t for ts in wanted.values() for t, _lg in ts]
     use_api = len(idents) <= a.api_limit
@@ -797,18 +618,8 @@ def run_propose(a) -> int:
             if not a.pairs_only:
                 print("  (no candidate carries a coordinate)\n")
             continue
-        # In-window first, then agreeing with the entity's class, then nearest
-        # to the parent the entry already claims, then whatever the store
-        # contains it in. The ordering *is* the finding: eleven King Islands
-        # with the Alaskan one buried sixth is the same list as ten rejects and
-        # one survivor, and only one of the two is readable.
-        # **Typed where the source has a type, textual where it does not.**
-        # GeoNames publishes a controlled feature code, so `BAY` under a `water:`
-        # is a real agreement and `STM` under one is a real disagreement.
-        # Wikidata publishes a sentence somebody wrote, so the same test there is
-        # a grep over free text and a miss means much less. Same field in the
-        # report, two different strengths behind it, which is why the row prints
-        # the code itself and not just the verdict.
+        # `class_match` is typed for GeoNames and a grep over free text for Wikidata, where
+        # a miss means much less; the row says `(typed)` for the first.
         words = CLASS_WORDS.get(rec["class"], ())
         codes = FCODES.get(rec["class"], set())
         mine = {_fold(t) for t, _lg in wanted.get(ident, [])}
@@ -820,16 +631,11 @@ def run_propose(a) -> int:
             else:
                 blob = f"{r['desc']} {r['label']}".lower()
                 t["class_match"] = any(w in blob for w in words)
-            # **Whether the candidate's *own* name is the one searched.** A row
-            # can match on an alternate — a former name, a nearby feature's
-            # name — and those are worth showing and not worth ranking first.
-            # `Ust'-Penzhino` carries "Kamenskoye" as a former name and outranked
-            # the actual Kamenskoye, 30 km away, because every other test tied.
+            # A match on an alternate name ranks lower: `Ust'-Penzhino` carries
+            # "Kamenskoye" as a former name, 30 km from the actual Kamenskoye.
             t["label_exact"] = _fold(r["label"]) in mine
-        # Where the entry is already located, its own point outranks everything
-        # below it: two sources naming the same coordinate is a stronger answer
-        # than any description or containment test, and the nearest candidate is
-        # the one being corroborated.
+        # In-window first, then nearest the entry's own point where it has one, which is
+        # stronger evidence than any description or containment test.
         cands.sort(key=lambda rt: (not rt[1]["in_window"],
                                    rt[1]["own_km"] if rt[1]["own_km"] is not None
                                    else 0,
@@ -838,26 +644,17 @@ def run_propose(a) -> int:
                                    not rt[1]["implied"],
                                    rt[1]["parent_out"] if rt[1]["parent"] else 9e9,
                                    -len(rt[1]["inside"])))
-        # Everything in the window, or — where nothing is — the best single row,
-        # so an entry with no plausible candidate still shows what it did find
-        # rather than a silence indistinguishable from "no results".
+        # Everything in the window, or, where nothing is, the best single row, so the
+        # entry does not read as having no results.
         shown = ([rt for rt in cands if rt[1]["in_window"]] or cands[:1]
                  if not a.all_candidates else cands)
         hidden = len(cands) - len(shown)
 
-        # **A worklist, and the rule that builds it is stated rather than
-        # implied.** A candidate qualifies when the entry's own point and the
-        # gazetteer's agree to within `--near` kilometres *and* the candidate
-        # reads as the entry's class — two independent witnesses, neither of
-        # them the name that was searched. That is the strongest evidence this
-        # tool can assemble, and it is still a proposal: these lines are for a
-        # human to read, edit and hand to `identify.py set`, which is why they
-        # carry the label and the distance as a comment.
-        #
-        # The bar is *only* for entries that already have a point. An unlocated
-        # entry has no second witness by construction — that is what makes it
-        # unlocated — so it is never listed here however good its one candidate
-        # looks, and the report above stays the way to work it.
+        # **A worklist for a human to read, edit and hand to `identify.py set`.** A
+        # candidate qualifies when the entry's own point and the gazetteer's agree to
+        # within `--near` kilometres *and* it reads as the entry's class: two witnesses,
+        # neither of them the name searched. An entry with no point has no second witness
+        # and is never listed, however good its one candidate looks.
         if a.pairs_only:
             for r, t in shown:
                 if (t["own_km"] is not None and t["own_km"] <= a.near
@@ -888,10 +685,8 @@ def run_propose(a) -> int:
             print(f"  {src[:2]}/{r['qid']:<11} {lat:>9.4f} {lon:>10.4f}  "
                   f"{r['label'][:30]:30}  {r['desc'][:40]}")
             print(f"  {'':14} {'':>9} {'':>10}  {'; '.join(marks) or '—'}")
-            # **The identity line prints whether or not there is an article.** It
-            # is the one `fill` reads; a bare item with a coordinate and no
-            # Wikipedia page is an ordinary and useful result, and printing the
-            # pair only when both exist quietly hid Cape Navarin.
+            # The identity line prints whether or not there is an article: it is the one
+            # `fill` reads.
             wp = (f"link: wikipedia:{r['enwiki'].replace(' ', '_')}  "
                   if r["enwiki"] else "")
             print(f"  {'':14} {wp}link: {src}:{r['qid']}")
@@ -907,11 +702,8 @@ def run_propose(a) -> int:
 def run_fill(a) -> int:
     """`geo:` derived from an authored `link:`, and from nothing else.
 
-    **Either identity, and `wikidata:` wins a tie.** An entry may carry both; the
-    two agree on the ordinary case and where they do not, the one a human is more
-    likely to have looked at is the one to derive from. The row prints which
-    source it used, so an unexpected coordinate can be traced without opening the
-    file.
+    Where an entry carries both identities `wikidata:` wins, as the one a human is likelier
+    to have looked at; the row prints which was used.
     """
     from harness.cli._entity import _set_field
 
@@ -932,18 +724,8 @@ def run_fill(a) -> int:
                else "geonames" if "geonames" in ids else "")
         if not src:
             continue
-        # **An entry that already has a point is looked up anyway.** It used to
-        # be skipped with one line, which threw away the most valuable thing
-        # here: thirty-odd points in this store came off a chart, and comparing
-        # them against a source with no common ancestor is a second witness on
-        # work that has never had one. Whether it *writes* is still gated by
-        # `--replace`; the comparison is free and always reported.
-        #
-        # An entry with an `area:` is a different case and is compared rather
-        # than written to, without `--replace`. A shape *is* the location —
-        # `extent_of` prefers it and would never read the point — so the only
-        # thing a nominal centre could add there is a second, weaker statement of
-        # the same fact, and a `geo verify` row the day the two disagree.
+        # An entry that is already located is looked up anyway and compared; whether it
+        # is written to is `settled`'s, below.
         todo.append((ident, rec, f"{src}:{ids[src]}"))
 
     if not todo:
@@ -977,33 +759,15 @@ def run_fill(a) -> int:
         if t["parent"]:
             note.append("in " + t["parent"] if t["parent_out"] == 0
                         else f"{t['parent_out']}° from {t['parent']}")
-        # A located entry is a *comparison*, not a pending write, and the row
-        # says which it is — otherwise a clean audit line reads as a fill that
-        # `--commit` is about to make.
-        # **Anything the entry already says about where it is counts.** A
-        # `geo:` is the obvious one. An `area:` is stronger — `extent_of` prefers
-        # the shape and would never read a point beside it, so a nominal centre
-        # could only be a second, weaker statement of the same fact and a
-        # `geo verify` row the day the two disagree. And a `frame:` is a *choice*:
-        # `water:bering-strait` had a point and a human took it out in favour of
-        # a box, and writing the same point back is undoing an editorial decision
-        # by default, which is the one thing --commit must never do quietly.
-        # **A container is framed by its members and a point would replace
-        # that.** `extent_of` reads a shape, else a point, else the union of
-        # everything beneath — so writing a nominal centre onto Chukotka, which
-        # has twenty located descendants and no polygon, swapped a map of the
-        # whole region for a dot. The atlas said so immediately and two tests
-        # caught it; the rule is that anything already locatable *through its
-        # members* is as settled as one carrying its own shape.
+        # **Anything the entry already says about where it is settles it**, and it is
+        # compared, not written to, without `--replace`. A point is what this tool would
+        # write. A shape or a transcluded extent is stronger than a nominal centre
+        # (`geo.extent_of` prefers it). A `frame:` is an editor's choice of a box over a
+        # point (`water:bering-strait`). And a container is framed by its located members:
+        # a point on Chukotka would swap a map of the region for a dot.
         framed_by_kids = (not rec["geo"]
                           and any(geo.located(k, store, root)
                                   for k in kids.get(ident, [])))
-        # The member kinds are told apart because they are not equally settling.
-        # A point is the thing this tool writes, so an entry that has one is
-        # done; a shape or a transcluded extent is *stronger* than the nominal
-        # centre a gazetteer would return, and writing one beside it would be
-        # the second, weaker statement of the same fact that the old two-field
-        # rule existed to refuse.
         held_by = ("geo:" if geo.geo_points(rec)
                    else "area:" if geo.geo_shapes(rec)
                    else "members:" if geo.geo_refs(rec)

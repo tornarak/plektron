@@ -1,81 +1,34 @@
 """Is this batch's character distribution plausible — before a human opens it.
 
-`dispatch.md` has long told the coordinator to run `harness lexicon marks` and
-compare a batch against it by eye, calling it "the only check in the loop that
-needs neither a raster nor a reader's cooperation… the one that would have caught
-the most". This is that comparison computed. `lexicon marks` cannot be scoped to a
-page at all, and it groups by base letter, so it cannot express `ɪ`/`i` — which is
-not a mark on a base — at any scope.
+`harness proposal marks`, the per-page issues of `proposal check`, `lexicon conflicts`,
+and the ASCII key table a native form is addressed by.
 
-**Four arms, and they are not equally strong.** Read them in this order:
+**Four arms, not equally strong:**
 
-`rare` is deterministic and needs no statistics. Bare `g` is 2.8% of Tier-1 `g` —
-14 occurrences on 13 pages in the whole store — so a page setting four of them is
-visible by listing. Only a contrast whose confusable is *corpus-rare* can reach
-this arm, and which those are is derived from the prior at run time rather than
-declared, so it moves as the store grows.
+`rare`: deterministic. A form whose confusable the corpus almost never sets (bare `g`,
+2.8% of Tier-1 `g`). Which contrasts qualify is derived from the prior at run time.
 
-`conflict` is deterministic too, and sharper than its size suggests: over the
-store only 7 of 1488 folded forms carry more than one spelling — 25 rows on 22
-pages — and 4 of those folds are live `i`/`ɪ` inconsistencies inside adjudicated
-ground truth.
+`conflict`: deterministic. One word keyed two ways, in the batch or against the store.
 
-`ratio` points and never decides, because the marks are lexical rather than
-independent. `2-036` is the standing illustration: 6 Tier-1 records over 3 types,
-`Pehiˊttin` four of them, so any per-character ratio on that page is one word
-rather than six draws. So the arm counts **types**, and reports a rank against
-the observed per-page range rather than a p-value, which would assert an
-independence model this data refutes. (A per-character binomial flagged 19
-page-base cells over the 29 pages adjudicated by 2026-08-02 — the measurement
-that settled the design. It has not been re-run at 476 pages, and the figure is
-kept as the dated evidence it is rather than restated as if it were current.)
+`ratio`: points and never decides, because the marks are lexical, not independent draws.
+On `2-036`, 6 Tier-1 records are 3 types, `Pehiˊttin` four of them. So it counts
+**types**, and reports a rank against the observed per-page range, never a p-value.
 
-`traps` is the odd one, and the only arm that does not select Tier-1 tokens
-first. The other three judge a population; this one asks who *left* it. A form
-keyed with a glyph outside the inventory — `Ke’rek` for `Keˊrek`, `Ta’lo` for
-`Taˊlo` — carries no inventory member, so it is never selected, so the page
-reports `tokens: 0, types: 0` and all three fall silent on a reading that is
-wholly wrong. That is not a weak signal, it is the absence of one, and it is
-indistinguishable from a page of honest English prose. So `traps` runs over every
-token, folds `detectors.TIER1_TRAPS`, and asks whether the store already holds the
-result. It needs no knowledge of the notation, only of what has been ratified
-before, and it turns the wrong glyph from the thing that hides a page into the
-thing that names it. `3-024` and `3-199` are the two pages that motivated it,
-two hundred apart with a written post-mortem between them, neither findable.
+`traps`: the only arm that does not select Tier-1 tokens first. A form keyed with a glyph
+outside the inventory (`Ke’rek` for `Keˊrek`) is never selected, so the other three report
+a page of nothing, as they would for plain English. This one runs over every token, folds
+`detectors.TIER1_TRAPS`, and asks whether the store already holds the result.
 
-**Why it takes several refs.** Most pages of this book carry only a handful of
-Tier-1 terms, so one page is rarely a sample worth a verdict. Pooling the refs a
-coordinator passes — its subagents' returned proposals — gives a body of native
-text large enough to hold against the ground-truth corpus, and the contrast
-between the individual jobs and their pool is the reading: one job adrift is that
-reader on that page, where *every* job leaning the same way is systemic, and
-points at the prompt or the keying spec rather than at anyone's reading.
+**Why it takes several refs.** Most pages carry a handful of Tier-1 types (median 3), too
+few for a verdict, so the refs of a batch are pooled. One job adrift is that reader on
+that page; *every* job leaning the same way points at the prompt or the keying spec.
 
-**Everything here is measurement and exits 0.** An outlier is a page to re-read,
-never a page to correct by ratio.
+**Everything here is measurement and exits 0.** An outlier is a page to re-read, never a
+page to correct by ratio.
 
-Two properties of the prior a reader must carry:
-
-- **It is leave-one-out, unconditionally.** After `restore`, a page's ground truth
-  *is* the adjudicated descendant of its own proposal, so a prior containing the
-  page under test compares a proposal against its own output. That is the
-  two-witnesses-that-are-one failure in a fourth place, after the verbatim
-  firewall, `review`'s span diff and `train score zones`'s `unseen` row. Excluding
-  conditionally — only when the page is present — is the same thing with a step
-  where it can be forgotten.
-- **It is no longer drawn from density-selected pages, and that strengthened the
-  argument rather than weakening it.** When this was written `gt/ocr/` held 29
-  Tier-1-carrying pages chosen for density: median 13 types, range 2 to 56, 7 of
-  29 carrying fewer than 5. It now holds **476**: median **3** types, range 1 to
-  56, and **337 of 476 carry fewer than 5**. The maximum did not move — the
-  densest pages were already in — so what arrived is the ordinary body of the
-  book, which is what the earlier note predicted the rest of the corpus would
-  look like.
-
-  The consequence is that the `ratio` arm is now silent on the **majority** of
-  pages rather than a quarter of them. That is the correct output for n=3, and it
-  makes a batch rather than a page the pooling unit by necessity rather than by
-  preference.
+**The prior is leave-one-out, unconditionally.** After `restore`, a page's ground truth
+*is* the adjudicated descendant of its own proposal, so a prior holding the page under
+test would compare a proposal against its own output.
 """
 from __future__ import annotations
 
@@ -104,12 +57,8 @@ CONFIG = "config/marks.json"
 
 
 class MarksConfigError(ValueError):
-    """A malformed config, raised at load rather than met halfway through a run.
-
-    Same posture as `zones_config.ConfigError`: a contrast silently dropped for a
-    missing field would make the arm that needed it quietly report nothing, which
-    is indistinguishable from a clean batch.
-    """
+    """A malformed config, raised at load: a contrast silently dropped would report
+    nothing, as a clean batch does."""
 
 
 def config_path(root: Path = Path(".")) -> Path:
@@ -119,13 +68,9 @@ def config_path(root: Path = Path(".")) -> Path:
 def load_config(root: Path = Path(".")) -> dict:
     """Read and check `config/marks.json`.
 
-    Declares *what to compare and how hard*, and never the priors — those come
-    from `gt/ocr/` at run time so the check recalibrates as the store grows
-    instead of carrying a number that goes stale unnoticed.
-
-    `expected` is checked to be NFD because the corpus is (`keying_spec.md` §1) and
-    a precomposed entry would silently match nothing: `g̣` hand-typed as U+1E21
-    never occurs in a store that has been through `corpus normalize`.
+    It declares *what to compare and how hard*, never the priors, which come from
+    `gt/ocr/` at run time. `expected` must be NFD because the corpus is
+    (`keying_spec.md` §1): a precomposed entry would silently match nothing.
     """
     p = config_path(root)
     if not p.exists():
@@ -136,10 +81,8 @@ def load_config(root: Path = Path(".")) -> dict:
         raise MarksConfigError(f"{p}: {e}") from e
 
     contrasts = cfg.get("contrasts")
-    # **Empty only when the file says why.** A silently empty list would make every
-    # arm that needs a contrast report nothing, indistinguishable from a clean
-    # batch; a notation nobody has measured a contrast for yet (the 1900
-    # *Materials*, with no ground truth to measure on) declares that in `_none`.
+    # **Empty only when the file says why**, in `_none`: a notation nobody has measured a
+    # contrast for yet. A silently empty list would read as a clean batch.
     none = cfg.get("_none")
     if not isinstance(contrasts, list) or not (
             contrasts or (isinstance(none, str) and none.strip())):
@@ -188,16 +131,14 @@ def load_config(root: Path = Path(".")) -> dict:
 def stem(token: str, root: Path = Path(".")) -> str:
     """`token` without the prose ending its text's `stem_boundary` marks off.
 
-    The 1900 *Materials* print `’` between a native stem and its Russian case
-    ending (`Ајӈан̀ва́т’омъ`, `Ајӈан̀ва́т’а`), so one word would otherwise be as many
-    forms as it has cases. The stem is what is native, and what the lexicon keys.
+    The 1900 *Materials* print `’` between a native stem and its Russian case ending
+    (`Ајӈан̀ва́т’омъ`, `Ајӈан̀ва́т’а`). The stem is what is native, and what the lexicon
+    keys.
 
-    **Only a prose ending is cut**: everything after the boundary must be letters of
-    the text's prose alphabet, so a boundary inside a native form, or one followed
-    by notation, leaves the token whole. A text with no `stem_boundary` (*The
-    Chukchee*) gets its token back untouched, and so does a token with none. The
-    one function every reader of a native form goes through: the corpus walk, a
-    proposal's `native` list, the near-miss check and the review statuses.
+    **Only a prose ending is cut**: everything after the boundary must be letters of the
+    text's prose alphabet, or the token stays whole. Every reader of a native form must
+    go through this or `stemmer`: the corpus walk, a proposal's `native` list, the
+    near-miss check and the review statuses.
     """
     return stemmer(root)(token)
 
@@ -208,15 +149,13 @@ _CURLY_POSSESSIVE = re.compile("\u2019s$")
 
 
 def prose_cut(root: Path = Path(".")) -> Callable[[str], str]:
-    """A token without the English the print attached to it, in every text.
+    """A token without the English the print attached to it, in every text: the curly `’s`
+    of `Kereˊtkun’s`, and the half of `keˊlᴇ-husband` that a row of
+    `rulings/languages/compounds.md` names as not native.
 
-    Two shapes, and both were read as native. `Kereˊtkun’s voice` is the Being
-    and an English `’s`: the curly apostrophe is never Tier-1, so the ending goes.
-    `keˊlᴇ-husband` is one token, half English: a row of
-    `rulings/languages/compounds.md` names the non-native half, and the form is the
-    rest. **One cut for every reader of a native form**: `tier1_terms` draws the
-    page's spans with it, and `stemmer` gives it to the corpus walk the lexicon
-    is built from, which is how the two once disagreed about `Aiˊwan’s`."""
+    **One cut for every reader of a native form**: `tier1_terms` draws the page's spans
+    with it and `stemmer` gives it to the corpus walk the lexicon is built from, and the
+    two must agree."""
     from .rulings import compounds
 
     native = compounds(root)
@@ -258,22 +197,13 @@ def exempt_path(root: Path = Path(".")) -> Path:
 def load_exemptions(root: Path = Path(".")) -> list[dict]:
     """Folds a human has ruled the book's own inconsistency, scoped to pages.
 
-    A conflict is "one word, two spellings", and the book sets some words two ways
-    — `2-030`'s `neˊlyiᵋ`/`neˊlyɪᵋ` was read against the raster and both keyings
-    found faithful (139135f). Without somewhere to record that, the ruling lives in
-    a commit message and the verb re-reports it forever, which is how a standing
-    finding buries a new one.
+    The book does set some words two ways: `2-030`'s `neˊlyiᵋ`/`neˊlyɪᵋ`, both read
+    against the raster and both faithful.
 
-    **Scoped to a fold *and* the refs it was ruled on**, never a fold alone. The
-    same word mis-keyed on a page nobody has examined is exactly the finding this
-    arm exists for, and a fold-wide entry would silence it — the reasoning behind
-    `gt/zones/_ink_exempt.json` being scoped to a band rather than to a page.
-
-    **`note` is required and is the record.** Without one, "the tool complained and
-    I made it stop" is indistinguishable from a ruling, and the exemption file is
-    precisely where a wrong call would hide.
-
-    Absent file is no exemptions — the ordinary state, not an error.
+    **Scoped to a fold *and* the refs it was ruled on**, never a fold alone, which would
+    silence the same word mis-keyed on a page nobody has examined. **`note` is required**:
+    without one a ruling cannot be told from a silenced complaint. An absent file is no
+    exemptions.
     """
     p = exempt_path(root)
     if not p.exists():
@@ -309,32 +239,19 @@ def _nfd(s: str) -> str:
 
 
 def is_medial(token: str, i: int, rules: Rules) -> bool:
-    """Is position `i` word-medial — preceded by a letter or a mark?
+    """Is position `i` word-medial: preceded by a letter, a mark, or a Tier-1 token's hyphen?
 
-    **Generalises `detectors.MEDIAL_CAPS` rather than competing with it**, and
-    agrees with it exactly: over all 65 ASCII A/E/I/L positions in the store the
-    two never disagree (`test_proposal_marks.py` pins it). MEDIAL_CAPS is a regex
-    over `[AEIL]` alone; the small caps `ɪ ᴇ ᴀ ʟ` need the same predicate on the
-    other side of each contrast, and a second lookbehind class copied by hand is
-    the sort of near-duplicate this project holds apart deliberately.
+    `detectors.MEDIAL_CAPS`'s predicate for any glyph; `test_proposal_marks.py` holds the
+    two in step.
 
-    Why it matters: **position decides whether a case is contentious at all.**
-    Word-medially an ASCII cap is essentially never right — 2 in the store against
-    509 medial small caps — and MEDIAL_CAPS already says so with a sharper claim
-    than any share could. Word-initially both are ordinary: 63 ASCII caps
-    (`Alaˊyon`, `Ilhiˊnin`, `Luˊᵋren`) against 55 small caps
-    (`ɪnp-luˊwleñ-yiˊᵋlhɪn`, `ᴇnmɪtaˊhɪn`), and frequency evidence is the only
-    handle there is.
+    **Position decides whether a case is contentious at all.** Word-medially an ASCII cap
+    is almost never right (2 against 509 small caps), and MEDIAL_CAPS says so.
+    Word-initially both are ordinary (`Alaˊyon`, `ɪnp-luˊwleñ-yiˊᵋlhɪn`), and frequency is
+    the only evidence.
 
-    **A hyphen inside a Tier-1 token is word-internal**, so an element-initial
-    capital in such a compound is medial. This paragraph used to say the
-    opposite — that a hyphen is not a letter, so the element read as initial —
-    and `Hɪtoˊ-Lap` (2-040, 2-058) is what that cost: nothing flagged it, and
-    the initial reading routed it to `smallcap-l`, whose prior of 7 ASCII `L`
-    against 0 `ʟ` then endorsed the capital. The gate is the token, not the
-    character: in ordinary English a hyphen *does* join two words
-    (`Baffin-Land`), and only the inventory glyph tells the two cases apart.
-    `detectors.HYPHEN_MEDIAL_CAPS` carries the measurement.
+    **A hyphen inside a Tier-1 token is word-internal**, so the `L` of `Hɪtoˊ-Lap`
+    (2-040) is medial. In English a hyphen joins two words (`Baffin-Land`), and only an
+    inventory glyph in the token tells the two apart: see `detectors.HYPHEN_MEDIAL_CAPS`.
     """
     if i <= 0:
         return False
@@ -367,12 +284,11 @@ def _bare(s: str) -> str:
 
 
 def _in_ending(token: str, j: int, c: dict) -> bool:
-    """Is the letter just before `j` in the scope of `c`'s `ending`: followed,
-    marks aside, by one of its strings and then the word's end, and where `c`
-    has a `prefix`, in a word opening with one? A contrast with no `ending` is
-    unscoped. Marks are dropped on both sides, since `-ӄӓј` and `-ӄај` are one
-    ending to a count whose question is the letter before it (`ђ`/`ӄ`, the
-    1900 *Materials*: `-ђын` against `-ӄын`)."""
+    """Is the letter just before `j` in the scope of `c`'s `ending`: followed by one of
+    its strings and then the word's end, and where `c` has a `prefix`, in a word opening
+    with one? A contrast with no `ending` is unscoped. Marks are dropped on both sides:
+    `-ӄӓј` and `-ӄај` are one ending where the question is the letter before it (`ђ`/`ӄ`,
+    the 1900 *Materials*)."""
     endings = c.get("ending")
     if not endings:
         return True
@@ -391,17 +307,9 @@ def _in_ending(token: str, j: int, c: dict) -> bool:
 def sites(token: str, c: dict, rules: Rules) -> tuple[list[int], list[int]]:
     """(expected sites, *bare* confusable sites) for one contrast in one token.
 
-    The second list is the load-bearing one, and getting it wrong is silent. Where
-    the expected form is the confusable plus a mark — `g̣` is `g` + U+0323 — every
-    dotted `g` also contains a bare `g`, so a naive count of the confusable counts
-    the whole axis and the share collapses toward 50%: measured, `g-dot` read 48.4%
-    against the corpus's true 93.9%, which put it above `rare_max_pct` and switched
-    the `rare` arm off entirely for the one contrast it was written for. A wrong
-    number in a plausible range, disabling a check, with nothing to say so.
-
-    So a confusable site is only bare when it is not the head of an expected match.
-    Contrasts whose two sides are disjoint (`ɪ`/`i`) are unaffected by the
-    subtraction, which is why it is done here once rather than per contrast kind.
+    A confusable site is bare only when it is not the head of an expected match. `g̣` is
+    `g` + U+0323, so a naive count would find a bare `g` in every dotted one, pull the
+    share toward 50%, and silently switch the `rare` arm off for that contrast.
     """
     exp = _find(token, c["expected"], c["position"], rules, c)
     covered = set(exp) if c["expected"].startswith(c["confusable"]) else set()
@@ -413,19 +321,15 @@ def sites(token: str, c: dict, rules: Rules) -> tuple[list[int], list[int]]:
 def fold(token: str, contrasts: list[dict]) -> str:
     """Collapse every contrast axis, then casefold — the `conflict` bucket key.
 
-    Two spellings of one word land in one bucket; whether they are *a conflict* is
-    then decided by comparing the casefolded spellings inside it, which is a
-    separate question and the fiddly one:
+    Two spellings of one word land in one bucket; they are *a conflict* only if the
+    casefolded spellings inside it differ:
 
         neˊlyiᵋ / neˊlyɪᵋ    -> bucket neˊlyiᵋ; casefolds differ  -> conflict
         äˊmmê  / Äˊmmê      -> bucket äˊmmê;  casefolds equal    -> suppressed
         Iᵋplɪˊlɪ / ɪᵋplɪˊlɪ  -> bucket iᵋpliˊli; casefolds differ -> conflict
 
-    The third case is why the suppression is safe. `casefold("I") == "i"` while
-    `casefold("ɪ") == "ɪ"` — U+026A has no case mapping at all — so collapsing case
-    hides a genuine capitalization difference and never hides `I`/`ɪ`, which the
-    corrections census records twice on `1-101` (`Iᵋplɪˊlɪ`). Both are word-initial,
-    which is exactly why `MEDIAL_CAPS` was blind to them.
+    Casefolding is safe because U+026A has no case mapping: it hides a difference of
+    capitals and never `I`/`ɪ` (`Iᵋplɪˊlɪ`, 1-101).
 
     Longest `expected` first, so `g` + U+0323 is collapsed as a unit before any
     single-character axis can strand its combining mark.
@@ -454,12 +358,11 @@ _LETTER_TOKEN = re.compile(r"[A-Za-z](?:_[0-9]?)?")
 class HandleTable:
     """How a text's native forms are addressed in ASCII: `{codepoint: token}`.
 
-    `passthrough` is the characters that stand for themselves: `"ascii"` for every
-    ASCII character, which no injective table may claim, else an explicit string —
-    *The Chukchee*'s ASCII letters, hyphen and `!`, whose bases are ASCII after NFD;
-    the *Materials*' hyphen and digits, which mark their Latin letters so a Latin
-    `l` and a Cyrillic `л` never share a key. `inverse` is filled only for an
-    injective table, and is derived from `tokens`, never written by hand.
+    `passthrough` is the characters that stand for themselves: `"ascii"` for every ASCII
+    character, which no injective table may claim, else an explicit string (*The
+    Chukchee*'s ASCII letters, hyphen and `!`; the *Materials*' hyphen and digits, so a
+    Latin `l` and a Cyrillic `л` never share a key). `inverse` is filled only for an
+    injective table, derived from `tokens`.
     """
 
     tokens: dict[str, str]
@@ -488,20 +391,16 @@ def _check_injective(tokens: dict[str, str], passthrough: str, where: str,
                      own_inventory: frozenset[str]) -> dict[str, str]:
     """The checks an injective table must pass; returns the inverse.
 
-    Each entry is one token of the grammar, no two codepoints share a token, a cased
-    letter and its case pair key to the same token in the other case, and every
-    letter of the text's own inventory has a token. Together these make
-    `handle_key` one-to-one and `form_from_key` its exact inverse.
+    Each entry is one token of the grammar, no two codepoints share a token, a case pair
+    keys to one token in the two cases, and every letter of the text's own inventory has
+    a token. Together these make `handle_key` one-to-one and `form_from_key` its inverse.
 
-    **The passthrough may hold what no token can begin or end with.** An ASCII
-    letter may stand for itself only when no token is that bare letter — so
-    *The Chukchee*'s letters pass, every token of theirs carrying a `_` or being a
-    mark, and the *Materials*' cannot, `а` being `a`. A digit may stand for itself
-    only when no token ends in a bare `_`, or `ɪ` then `1` would read as `i_1`.
+    **The passthrough may hold only what no token could be confused with.** An ASCII
+    letter may stand for itself only when no token is that bare letter; a digit only when
+    no token ends in a bare `_`, or `ɪ` then `1` would read as `i_1`.
 
-    **A combining mark takes a mark token; anything else may take either.** The
-    kind is the token's, not the codepoint's category: `ˊ` U+02CA and `ᵋ` U+1D4B
-    are both modifier letters, and one is a stress mark and the other a vowel.
+    A combining mark takes a mark token; anything else may take either, since `ˊ` U+02CA
+    and `ᵋ` U+1D4B are both modifier letters, one a stress mark and one a vowel.
     """
     if passthrough == "ascii":
         raise HandleTableError(f"{where}: an injective table cannot pass every ASCII "
@@ -615,14 +514,11 @@ def _reduce_classes(spec, path: str) -> dict[str, str]:
     """The confusion classes, closed transitively: `{letter: representative}`.
 
     Each class names letters a reader or a layer has been seen to confuse, with its
-    attestation. Two classes sharing a letter are one class (`ł` is in the tall-`l`
-    class and the barred-`l` one), so the closure is computed here rather than left
-    to whoever writes the file to notice.
+    attestation. Two classes sharing a letter are one class.
 
-    A member is one codepoint after NFD, or a letter with one mark that is a letter
-    of its own (`й`, `и` + breve, beside `ј`): `reduction` drops marks, so without
-    the sequence `й` would reduce to `и`, and a class on `и` would merge a letter
-    nobody confuses with `ј`.
+    A member is one codepoint after NFD, or a letter with one mark that is a letter of
+    its own (`й`, `и` + breve, confused with `ј`): `reduction` drops marks, so otherwise
+    `й` would reduce to `и`, which nobody confuses with `ј`.
     """
     if spec is None:
         return {}
@@ -664,12 +560,10 @@ def reduction(form: str, table: HandleTable) -> str:
     """`form` as the near-miss check compares it: casefolded, every combining mark
     dropped, every letter mapped to its confusion class.
 
-    **Independent of the key's spelling.** The key's letters follow sound, and say
-    nothing about what a reader confuses; dropping the `_N` of a token would put
-    `с`, `ш` and `щ` together, which no reader confuses. So the classes are
-    declared, each with what attests it, and the accents are dropped because an
-    accent dropped is the commonest slip there is. A class member that is a letter
-    and a mark (`й`) is matched before its mark is dropped.
+    **Independent of the key's spelling**, whose letters follow sound and say nothing
+    about what a reader confuses (`с`, `ш` and `щ` share a key letter). Accents are
+    dropped because losing one is the commonest slip. A class member that is a letter and
+    a mark (`й`) is matched before its mark is dropped.
     """
     out = []
     s = unicodedata.normalize("NFD", form).casefold()
@@ -685,24 +579,19 @@ def reduction(form: str, table: HandleTable) -> str:
     return "".join(out)
 
 
-#: The most droppable letters a form may hold and still have every subset of
-#: them tried (at most 15 variants). Past it, each one alone and all at once. A
-#: guard against 2^n on a long compound, not a measured ceiling.
+#: The most droppable letters a form may hold and still have every subset of them tried
+#: (at most 15). Past it, each one alone and all at once. A guard against 2^n, not measured.
 DROPPED_SUBSETS_MAX = 4
 
 
 def dropped_reductions(form: str, table: HandleTable) -> set[str]:
-    """`reduction(form)` with `table.dropped` letters taken out first — **each
-    subset of them, not only all at once**: what a layer that dropped some of
-    them reads, reduced. Applied to the *ratified* side only, so a query is
-    compared against the form as a layer would have lost it, and a letter the
-    query does have is never removed from it. Empty for a form holding none.
+    """`reduction(form)` with `table.dropped` letters taken out first: what a layer that
+    lost some of them reads, reduced. Empty for a form holding none. For the *ratified*
+    side only: a letter the query does have is never removed from it.
 
-    Every subset because the layers drop the letter where they lose it, not
-    everywhere: copy A read `Кэє` for `Кэ́lє` (1-380), one tall l of one, but
-    `Lýмны` for `Lѵ́мӈыl`, the final tall l gone and the initial capital kept, so
-    the all-at-once variant `ѵмны` left the tale heading on seventeen unread
-    pages unseen behind a ratified one (2026-11-21)."""
+    **Each subset, not only all at once**, because a layer drops the letter in one place
+    and keeps it in another: `Lýмны` for `Lѵ́мӈыl`, the final tall l gone and the initial
+    capital kept."""
     from itertools import combinations
     nfd = unicodedata.normalize("NFD", form)
     at = [i for i, c in enumerate(nfd) if c.casefold() in table.dropped] \
@@ -720,11 +609,10 @@ def dropped_reductions(form: str, table: HandleTable) -> set[str]:
 def form_from_key(key: str, table: HandleTable) -> str:
     """The form an injective table's key spells: `handle_key`'s exact inverse.
 
-    **For validation, never for expanding a reader's handle.** `lookup.expand`
-    resolves a key only against ratified forms; decoding one here proves nothing
-    about the corpus, and a reader who could expand any key would type unratified
-    glyphs under the CORPUS badge. Refuses a token the table does not hold, a `_`
-    after no letter, and any table that is not injective.
+    **For validation, never for expanding a reader's handle**: `lookup.expand` resolves a
+    key only against ratified forms, and decoding one here would pass unratified glyphs
+    off as the corpus's. Refuses a token the table does not hold, a `_` after no letter,
+    and any table that is not injective.
     """
     if not table.injective:
         raise HandleTableError(f"{table.path}: not injective, so a key has no single "
@@ -759,41 +647,26 @@ def form_from_key(key: str, table: HandleTable) -> str:
 def handle_key(token: str, table: HandleTable) -> str:
     """The typed handle for one form: the passthrough as itself, the rest marked.
 
-    **A plain-ASCII key would teach the reader the wrong glyph.** `fold` collapses
-    exactly the axes this pass gets wrong most often — dropped U+0323 is the largest
-    single correction class in the store, and `i`/`ɪ`/`I` the largest family — so a
-    key spelled `kavralit` asserts an `i` that is not there, to a reader who will
-    key it from memory on a later page. Every non-ASCII character therefore leaves a
-    visible marker, and the key cannot be read back as a spelling.
+    **A plain-ASCII key would teach the reader the wrong glyph**: `kavralit` asserts an
+    `i` that is not there. Every non-ASCII character therefore leaves a visible marker,
+    and the key cannot be read back as a spelling.
 
         Kuluˊči            -> kulu'c^i
         Kavraˊlɪt          -> kavra'li_t
         Notaˊs˙qa-vaˊɪrg̣ɪn -> nota's*qa-va'i_rg.i_n
 
-    **This is not `fold` and must not be**: marking a collapse distinguishes it,
-    and the bucket exists to *not* distinguish — `Čeˊwɪn` and `Čeˊwin` are one word
-    there and two keys here. So the ambiguity refusal lives on the bucket, and a
-    precise key pointing into a contested one is refused all the same. Without that
-    split, a reader could name a side of a live conflict by spelling it exactly.
+    **This is not `fold` and must not be**: `Čeˊwɪn` and `Čeˊwin` are one bucket there and
+    two keys here. The ambiguity refusal lives on the bucket, so a precise key into a
+    contested one is refused all the same, and a reader cannot settle a live conflict by
+    spelling one side exactly.
 
-    U+002D passes through as itself: 147 of the 499 attested forms carry a hyphen,
-    so stripping it would merge forms the book distinguishes. U+0027 does not: it
-    has no use in Tier-1 (`keying_spec.md` §3 lists it as a trap for U+02CA), and
-    in a key `'` *is* the stress marker, so a form carrying one is unkeyable rather
-    than silently keyed as the stressed form it imitates.
+    U+002D passes through, since the book distinguishes forms by it. U+0027 does not: in a
+    key `'` *is* the stress marker, so a form carrying one (a trap, `keying_spec.md` §3) is
+    unkeyable rather than keyed as the stressed form it imitates. Case passes through too:
+    lowercasing would collide `Aiˊwan` with `aiˊwan`, and case is legible at any zoom.
 
-    **Case passes through too, and lowercasing was tried first.** It collided on 11
-    of the 499 — `Aiˊwan`/`aiˊwan`, `Kavraˊlɪt`/`kavraˊlɪt`, and nine more, every
-    one a word attested both sentence-initially and mid-sentence. Case is not a
-    glyph identity a reader has to guess at: it is legible at any zoom, unlike the
-    dot-below this key exists to stop asserting, so the reader types the case it
-    sees and the collision disappears. `fold` still casefolds, so the two remain one
-    bucket and a genuine `I`/`ɪ` disagreement — which casefolding cannot hide, U+026A
-    having no case mapping — is still caught there.
-
-    Raises on a character the table does not reach, rather than dropping it.
-    A silent pass-through is how a new inventory glyph would start producing keys
-    that read as spellings, which is the one thing this function exists to prevent.
+    Raises on a character the table does not reach: a silent pass-through would let a new
+    inventory glyph produce keys that read as spellings.
     """
     out = []
     for ch in unicodedata.normalize("NFD", token):
@@ -811,27 +684,11 @@ def handle_key(token: str, table: HandleTable) -> str:
 def trap_hits(path: Path, known: dict[str, list[str]], rules: Rules) -> list[dict]:
     """Tokens keyed with a trap glyph that become a known native form once folded.
 
-    **The arm that looks where the others cannot.** Every other check here selects
-    Tier-1 tokens and then judges them, so a form keyed with a glyph *outside* the
-    inventory is not selected at all and the page falls silent — `tokens: 0, types:
-    0`, identical to a page of plain English. That is how `3-024`'s `Ta’lo` and
-    `3-199`'s `Ke’rek` both survived: the wrong glyph was not a bad reading the
-    arms could weigh, it was an exit from their population.
+    Runs over *every* token, not the native ones: see `traps` in the module docstring.
 
-    So this one runs over *every* token, not the native ones, and asks the inverse
-    question. Fold `detectors.TIER1_TRAPS` and see whether the result is a form the
-    store already holds. `Ke’rek` folds to `Keˊrek`, attested ten times, and the
-    row writes itself — no knowledge of Chukchee required, only of what the corpus
-    has ratified before.
-
-    `known` is `{casefolded native form: [refs]}`, built once per run by the caller
-    rather than per page: the corpus walk is the expensive part and it does not
-    change between refs.
-
-    **Casefolded on both sides, deliberately.** A name is sentence-initial on one
-    page and mid-sentence on another, and `Keˊrek`/`keˊrek` are the same form for
-    this question — the point is to recognise the word, not to rule on its case.
-    Reporting the store's own spelling back keeps the caller able to see both.
+    `known` is `{casefolded native form: [refs]}`, built once per run by the caller.
+    Casefolded on both sides, since a word may open a sentence on one page and not on
+    another. `candidate` is the token's own folding, in its own case.
     """
     doc = json.loads(path.read_text(encoding="utf-8"))
     out = []
@@ -854,16 +711,13 @@ def trap_hits(path: Path, known: dict[str, list[str]], rules: Rules) -> list[dic
 def page_tokens(path: Path, rules: Rules) -> list[tuple[str, str]]:
     """(line index, NFD token) for the Tier-1 tokens in a proposal or decision.
 
-    Selection is `detectors.native_corpus`'s, verbatim — NFD, `TOKEN`,
-    `EDGE_PUNCT`, keep iff the token carries an `INVENTORY_CHARS` member — so the
-    batch side and the corpus side are the same population and a share between
-    them means something.
+    Selection must stay `detectors.native_corpus`'s, or the batch and the prior are two
+    populations and a share between them means nothing.
 
-    It inherits that function's floor with it: a native token carrying no mark at
-    all is invisible here by construction. The consequence worth stating is that
-    **a reading degraded all the way to ASCII contributes zero tokens and every arm
-    goes silent on it**, which is why `marks` reports a `pages` row per ref whether
-    or not it found anything.
+    It inherits that function's floor: a native token carrying no mark is invisible, so
+    **a reading degraded all the way to ASCII contributes zero tokens and the arms that
+    select go silent on it**. That is why `marks` reports a `pages` row per ref whether or
+    not it found anything.
     """
     doc = json.loads(path.read_text(encoding="utf-8"))
     out = []
@@ -871,11 +725,8 @@ def page_tokens(path: Path, rules: Rules) -> list[tuple[str, str]]:
         text = _nfd(rec.get("text", ""))
         for m in TOKEN.finditer(text):
             tok = m.group().strip(EDGE_PUNCT)
-            # **The same selection as the prior's, and it has to be.** This is
-            # the batch half of the comparison `native_corpus_context` supplies
-            # the other half of; the two were selected by different rules until
-            # now — only the prior excluded Cyrillic — so a Russian token was
-            # counted here and not there. See `detectors.bears_inventory`.
+            # The prior's own selection, `tier2` (Cyrillic) excluded there too: see
+            # `detectors.bears_inventory`.
             if tok and not tier2(tok, rules) and bears_inventory(tok, rules):
                 out.append((idx, tok))
     return out
@@ -891,13 +742,7 @@ def _axis_counts(tokens, contrast, rules: Rules) -> tuple[int, int]:
     return exp, conf
 
 
-#: Emitted in every report, so it is the one stale claim here that would have
-#: reached a reader. It used to say the prior was "about dense pages, not a
-#: population estimate" — a caveat telling the reader to discount it. That was
-#: true of 29 density-selected pages with a median of 13 Tier-1 types; the store
-#: now holds 476 with a median of 3, so the discount had inverted: the prior is
-#: closer to a population estimate than the note admitted, and the note was
-#: arguing against its own evidence.
+#: Emitted in every report. Its counts are written by hand: re-measure when they drift.
 PRIOR_NOTE = ("gt/ocr/ minus the refs under test — 476 pages, median 3 Tier-1 "
               "types. The earliest pages were selected for density and the "
               "densest are still in it (range 1 to 56), so it leans dense at the "
@@ -907,22 +752,13 @@ PRIOR_NOTE = ("gt/ocr/ minus the refs under test — 476 pages, median 3 Tier-1 
 def _conflicts(batch: dict, prior: dict, contrasts: list[dict]) -> list[dict]:
     """One word, two spellings — across the batch and the store together.
 
-    **Scoped to folds the batch touches**: at least one variant must come from the
-    refs under test. The store carries 4 standing `i`/`ɪ` inconsistencies of its
-    own — `keiˊñin`, `kukuˊlpin`, `taˊn˙ñitan` and an exempted `čeˊwin`, over 15
-    pages between them; re-reporting them on every batch run would bury
-    the batch's own finding, which is the same reason `zones check` merges
-    adjacent ink bands rather than reporting 38 rows for one missing region.
-    Those 3 are a hand-repair worklist for the adjudicator, not this verb's news.
+    **Scoped to folds the batch touches**: at least one variant must come from the refs
+    under test. The store's own inconsistencies are `gt_conflicts`'.
 
-    `in_batch` separates the two shapes a hit takes: `true` when the batch alone
-    carries both spellings (one reader, or two, disagreeing inside the run),
-    `false` when the second witness is the store (the batch disagrees with
-    adjudicated ground truth). One boolean apart, and different findings.
+    `in_batch` is `true` when the batch alone carries both spellings, `false` when the
+    second witness is adjudicated ground truth.
     """
-    # (fold -> form -> ref -> line indices). The lines are the point: a fold row
-    # naming only its refs told an adjudicator a word was keyed two ways and left
-    # them to grep two pages for it, on a verb whose whole output is a worklist.
+    # (fold -> form -> ref -> line indices)
     buckets: dict[str, dict[str, dict[str, list[str]]]] = {}
     for ref, toks in batch.items():
         for idx, tok in toks:
@@ -936,9 +772,7 @@ def _conflicts(batch: dict, prior: dict, contrasts: list[dict]) -> list[dict]:
     out = []
     for key, forms in sorted(buckets.items()):
         store_forms = store.get(key, {})
-        # Compared casefolded, so `äˊmmê`/`Äˊmmê` is suppressed while `I`/`ɪ`
-        # survives — U+026A has no case mapping, so the two never collide. See
-        # `fold`'s docstring for the worked cases.
+        # Compared casefolded: see `fold`'s docstring for the worked cases.
         spellings = {t.casefold() for t in forms} | {t.casefold() for t in store_forms}
         if len(spellings) < 2:
             continue
@@ -951,9 +785,7 @@ def _conflicts(batch: dict, prior: dict, contrasts: list[dict]) -> list[dict]:
                              "count": len(idxs)})
         for form, refs in sorted(store_forms.items()):
             for ref in sorted(refs):
-                # No line indices on this side, and none invented: the prior comes
-                # from `native_corpus`, which yields (ref, token) off the ALTO
-                # without carrying the line it sat on. Empty is the honest cell —
+                # `native_corpus` yields no line indices, so the cell stays empty;
                 # `harness ocr lines REF` is where that side is looked up.
                 rows.append({"form": nfc(form), "source": "store", "ref": ref,
                              "lines": "", "count": 0})
@@ -964,13 +796,8 @@ def _conflicts(batch: dict, prior: dict, contrasts: list[dict]) -> list[dict]:
 
 
 def _apply_exemptions(rows: list[dict], exemptions: list[dict]) -> list[dict]:
-    """Mark the ruled rows; never drop them.
-
-    Every exemption mechanism in this project reports what it silences — the ink
-    bands, the layout rules — because the file recording a judgement is the one
-    place a wrong judgement is invisible. So an exempt row keeps its place in the
-    table and gains the note that rules it.
-    """
+    """Mark the ruled rows with their note; never drop them, or a wrong ruling would be
+    invisible."""
     for r in rows:
         for e in exemptions:
             if _nfd(r["fold"]) == e["fold"] and r["ref"] in e["refs"]:
@@ -985,10 +812,8 @@ def _stale_exemptions(rows: list[dict], exemptions: list[dict],
                       under_test: set[str]) -> list[dict]:
     """Entries that matched nothing on a page this run actually looked at.
 
-    Scoped to `under_test`, because an entry about `2-030` is not stale merely
-    because this run was about `2-040` — it was never consulted. Only a ref that
-    *was* read and no longer carries the conflict says the ruling has outlived
-    what it ruled on.
+    Scoped to `under_test`: only a ref that *was* read and does not carry the conflict
+    says the ruling has outlived what it ruled on.
     """
     hit = {(_nfd(r["fold"]), r["ref"]) for r in rows}
     out = []
@@ -1004,28 +829,15 @@ def _rare(batch: dict, prior_tokens: list[str], contrasts: list[dict],
           rare_max: float, rules: Rules) -> list[dict]:
     """Occurrences of a form whose confusable the corpus almost never sets.
 
-    **Which contrasts this arm can reach is derived, never declared**: exactly
-    those whose confusable sits at or under `rare_max` of its axis. Bare `g` at
-    2.8% qualifies; plain `i` at ~40% never can, and need not — `ratio` and
-    `conflict` carry that one. The division moves with the store rather than with
-    a constant somebody would have to remember to revisit, and it has: `g` was
-    6.1% over 29 pages and is 2.8% over 476, still comfortably inside the arm.
+    **Which contrasts this arm can reach is derived, never declared**: those whose
+    confusable sits at or under `rare_max` percent of its axis. Bare `g` at 2.8%
+    qualifies; plain `i` at ~40% never can, and is left to `ratio` and `conflict`.
 
-    One row per `(ref, form)` carrying a count, because a keyer repeats a slip
-    along a page — 13 dropped dots on `2-040`, 14 on `3-004`, then a tail of 1-3.
-    Four bare `g` on one page is one finding of weight four, and four rows would
-    read as four independent signals.
+    One row per `(ref, form)` carrying a count, because a keyer repeats a slip along a
+    page: four rows would read as four independent signals.
 
-    `corpus_pct` is *occurrence*-level, unlike `ratio`'s type-level `prior_pct`:
-    "how often does the corpus set a bare `g`" is a different question from "how
-    many forms carry one".
-
-    **It is computed here and cited nowhere**, which corrects a claim this
-    docstring used to make. It said the share "is the figure `keying_spec.md`
-    §5.1 publishes" — §5 publishes no figure at all, by policy: it is titled
-    *Priors (measured; cite the verb, never a number)* and gives the recomputing
-    verb instead, precisely because every share in a mid-rebuild store moves. It
-    moved: 6.1% over 29 pages, 2.8% over 476.
+    `corpus_pct` is *occurrence*-level, unlike `ratio`'s type-level `prior_pct`. Never
+    quote it in `keying_spec.md` §5, which cites the verb and not a number.
     """
     out = []
     for c in contrasts:
@@ -1056,47 +868,22 @@ def _ratio_rows(c: dict, batch: dict, prior: dict, min_types: int,
                 rules: Rules) -> list[dict]:
     """Expected-form share, in **types**, against the leave-one-out prior.
 
-    Types rather than tokens because the marks are lexical, not independent: a
-    per-character binomial flagged 19 page-base cells over the 29 pages
-    adjudicated when this was measured, and `2-036` is why — 6 Tier-1 records
-    over 3 types, `Pehiˊttin` four of them, so its `ɪ`/`i` ratio is one word
-    rather than six draws. A type counts once toward each side it contains, so
-    `miluteˊmkɪn` is one type on each side of the axis rather than a coin-flip.
+    Types and ranks, for the reason in the module docstring. A type counts once toward
+    each side it contains, so `miluteˊmkɪn` is one type on each side of the axis.
 
-    `outside` is a **rank** statement against the band, never a p-value — which
-    would assert exactly the independence the data refutes. It reads `?` wherever
-    a verdict was not computed, never blank: an uncomputed verdict must not draw
-    in the same column as a computed one.
+    `outside` is a **rank** against the band, never a p-value. It reads `?` where no
+    verdict was computed; blank means inside the band.
 
-    **`ALL` is the refs the caller passed, pooled — nothing more.** Most pages of
-    this book carry only a handful of Tier-1 terms, so one page is rarely a sample
-    worth a verdict; pooling a coordinator's returned jobs gives a body of native
-    text large enough to hold against the ground-truth corpus. It is emitted only
-    when more than one ref was passed, since over a single ref it would restate
-    that ref's own row under another name.
+    **`ALL` is the refs the caller passed, pooled**, emitted only when there is more than
+    one. Read the per-ref rows against `ALL`, and `ALL` against `prior_pct`: one job
+    adrift is that reader on that page, while `ALL` parting from the prior points at the
+    prompt or the keying spec.
 
-    **Read the per-ref rows against `ALL`, and `ALL` against `prior_pct`.** They
-    answer different questions. One job adrift while the others sit on the prior
-    is that reader, on that page. *Every* job leaning the same way — so that `ALL`
-    itself parts from the prior — is systemic, and points at the prompt or the
-    keying spec rather than at anyone's reading. That second finding is the one
-    nothing else in the loop can see, and it is why the pooled row exists.
+    The band is the **per-page** spread over ground-truth pages clearing `min_types`. A
+    pooled share varies less than a page's, so `ALL` falling outside it is a strong
+    signal. `band_n` says how many pages it was drawn from, which may be few.
 
-    The band is the **per-page** spread over ground-truth pages clearing
-    `min_types`, and it is a fixed property of the store: it does not move with
-    how many refs were passed. It is the right reference for a per-ref row, and a
-    conservative one for `ALL`, since a pooled share is a weighted mean of its
-    members and so varies less than any of them — `ALL` falling outside it is a
-    strong signal rather than a marginal one. `band_n` says how many pages it was
-    drawn from, which is not always many: the `g` axis clears `min_types` on only
-    6 pages of the store.
-
-    `prior_pct` is the whole prior pooled, computed by the same type-level rule as
-    `expected_pct` so the two columns are in the same unit. (`rare`'s `corpus_pct`
-    is deliberately *occurrence*-level — "how often does the corpus set a bare g"
-    is a different question. Both are computed from the store; neither is quoted
-    from `keying_spec`, which by §5's own title publishes the verb and never the
-    number.)
+    `prior_pct` is the whole prior pooled, by the same type-level rule as `expected_pct`.
     """
     def share(tokens) -> tuple[int, int]:
         types = set(tokens)
@@ -1148,13 +935,8 @@ def marks(refs: list[str], root: Path = Path("."), decisions: bool = False,
           tick: Callable | None = None) -> dict:
     """Character-distribution check over a batch of proposals. Never gates.
 
-    `decisions=True` reads `decision.json` instead — the last state before
-    `restore` writes. The pair of runs brackets the adjudication, which on `2-040`
-    is the whole story of the page in two commands: the proposal keys `vaˊɪrgɪt`
-    against the store's `vaˊɪrg̣ɪt`, and the decision does not.
-
-    See the module docstring for the three arms and for why the prior is
-    leave-one-out and density-selected.
+    `decisions=True` reads `decision.json` instead, the last state before `restore`
+    writes. See the module docstring for the four arms and the leave-one-out prior.
     """
     cfg = load_config(root)
     contrasts = cfg["contrasts"]
@@ -1178,15 +960,8 @@ def marks(refs: list[str], root: Path = Path("."), decisions: bool = False,
                       if p.is_relative_to(root) else str(p),
                       "tokens": len(toks), "types": len({t for _, t in toks})})
 
-    # Leave-one-out, unconditionally — see the module docstring. Not `if ref in
-    # store`: a conditional exclusion is the same rule with a step where it can be
-    # forgotten, and the collapse it prevents is silent.
-    #
-    # **Read once and iterated twice.** The `prior` and the `known` table below
-    # are different tallies of the same walk, and each used to call
-    # `native_corpus` for itself — two full reads of `gt/ocr/` per run. One call
-    # is also what makes a single bar honest: two would each run to 100%, and a
-    # bar that finishes and starts again describes a run that is not happening.
+    # Leave-one-out, unconditionally: see the module docstring. The corpus is walked once,
+    # for the `prior` and for the `known` table below.
     corpus = native_corpus(root, tick)
     prior: dict[str, list[str]] = {}
     for ref, tok in corpus:
@@ -1197,11 +972,8 @@ def marks(refs: list[str], root: Path = Path("."), decisions: bool = False,
     rare = _rare(batch, prior_tokens, contrasts, rare_max, rules)
     ratio = [r for c in contrasts for r in _ratio_rows(c, batch, prior, min_types, rules)]
 
-    # **Not leave-one-out, and that is the difference.** Every other arm compares the
-    # batch against a prior the batch is held out of, because it is asking whether
-    # this reading is unusual. This one asks whether the store already holds the word,
-    # so a sibling page in the same batch is a perfectly good witness — `3-199`'s
-    # `Ke’rek` should be answerable by `3-178` keying it correctly an hour earlier.
+    # **Not leave-one-out**, unlike the other arms: this one asks whether the word is held
+    # already, so a sibling page in the same batch is a good witness.
     known: dict[str, list[str]] = {}
     for ref, tok in corpus:
         known.setdefault(_nfd(tok).casefold(), []).append(ref)
@@ -1212,12 +984,9 @@ def marks(refs: list[str], root: Path = Path("."), decisions: bool = False,
              for ref in refs
              for hit in trap_hits(_source_path(ref, root, decisions), known, rules)]
 
-    # No exemptions on this side, deliberately. A proposal is a **record of what a
-    # reader wrote**, not a store to be corrected — rewriting one is forbidden
-    # after adjudication because `edited` is computed against it, so a conflict here
-    # is the measurement rather than a defect. Silencing one would delete the very
-    # thing the file exists to hold. Exemptions belong to `lexicon conflicts`, over
-    # ground truth, where a fold really can be the book's own inconsistency.
+    # No exemptions on this side: a proposal is a **record of what a reader wrote**, so a
+    # conflict here is the measurement. Exemptions belong to `lexicon conflicts`, over
+    # ground truth, where a fold can be the book's own inconsistency.
     return {"refs": " ".join(refs),
             "source": "decisions" if decisions else "proposals",
             "prior_pages": len(prior), "prior_note": PRIOR_NOTE,
@@ -1229,25 +998,13 @@ def gt_conflicts(root: Path = Path("."),
                  tick: Callable | None = None) -> dict:
     """One word spelled two ways in **ground truth** — the corpus-wide arm.
 
-    The store side of `proposal marks`' `conflict`, and the difference between
-    them is which question the answer is evidence for. A conflict in a proposal is
-    a **reader's** disagreement, and it is *data*: `proposal.json` is a record of
-    what someone wrote, never rewritten after adjudication because `edited` is
-    computed against it, so there is nothing there to silence and no exemption
-    file. A conflict in `gt/ocr/` is a claim about the **corpus** — either a
-    keying slip to repair, or the book setting one word two ways — and only the
-    second kind can be ruled on. That is what `config/marks_exempt.json` holds.
+    A conflict in a proposal records a **reader's** disagreement; one in `gt/ocr/` is a
+    claim about the **corpus**, either a keying slip to repair or the book setting one
+    word two ways. Only the second can be ruled on, in `config/marks_exempt.json`.
 
-    `gt/ocr/` explicitly, not the `ocr/` view: this publishes a corpus-wide
-    finding, and harness/README.md's rule is that anything that gates or publishes a
-    number names the stores. Through the view every machine-read page would
-    contribute, and CATMuS reads 0% of the inventory — every one of its Tier-1
-    tokens would be a spelling nobody keyed.
-
-    Exempt rows are **kept and flagged**, never dropped, like every other
-    exemption here: the file recording a judgement is the one place a wrong
-    judgement is invisible. `stale_exemptions` is the other half — an entry whose
-    conflict no longer occurs has outlived what it ruled on.
+    Over `gt/ocr/` alone, never a machine-read page, whose spellings nobody keyed. Exempt
+    rows are **kept and flagged**, never dropped; `stale_exemptions` lists the entries
+    whose conflict does not occur.
     """
     contrasts = load_config(root)["contrasts"]
     exemptions = load_exemptions(root)
@@ -1262,8 +1019,7 @@ def gt_conflicts(root: Path = Path("."),
 
     rows = []
     for key, forms in sorted(buckets.items()):
-        # Casefolded, so `äˊmmê`/`Äˊmmê` is not a conflict while `I`/`ɪ` is —
-        # U+026A has no case mapping. See `fold`.
+        # Casefolded: see `fold`.
         if len({t.casefold() for t in forms}) < 2:
             continue
         for form, refs in sorted(forms.items()):
@@ -1278,10 +1034,8 @@ def gt_conflicts(root: Path = Path("."),
             "folds": len({r["fold"] for r in rows}),
             "exempt_rows": sum(1 for r in rows if r["exempt"]),
             "conflict": rows,
-            # Scoped to the pages actually read, not to the pages that still have
-            # a conflict: an entry is stale when the page was looked at and no
-            # longer carries it, and judging against the rows would call every
-            # working exemption stale the moment it did its job.
+            # Scoped to the pages read, not to the pages with a conflict, on which a stale
+            # entry could never be seen.
             "stale_exemptions": _stale_exemptions(rows, exemptions, read)}
 
 
@@ -1290,33 +1044,19 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
                 corpus: list[tuple[str, str]] | None = None) -> list[dict]:
     """The two deterministic arms over one file, as `proposal_check` issue records.
 
-    Only `rare` and `conflict`, and only these because they are the arms that need
-    no sample: each is a statement about a form, not about a distribution. `ratio`
-    is deliberately absent — one page is a poor sample and it is the arm that
-    cannot decide, so folding it into a per-page gate would be asserting exactly
-    what `marks` refuses to.
+    Only `rare` and `conflict`, which state something about a form and need no sample.
+    Never `ratio`: one page is a poor sample, and that arm cannot decide.
 
-    `line` carries the first line the form appears on and the detail names the
-    rest, because an issue record addresses a line while the finding is about a
-    page: a form repeated down the page is one slip, and one row per occurrence
-    would report a keyer's single habit as several independent faults.
+    One issue per form: `line` is the first line it appears on and the detail names the
+    rest. Empty when the config is absent or malformed, so `proposal check` still runs
+    the checks that do not need it.
 
-    Returns nothing rather than raising when the config is absent — a reader
-    running `proposal check` on a clone that has no `config/marks.json`
-    should get the checks that do not need it, not a traceback.
+    **`cohort` is the leave-one-out set, and must be the whole batch**: after `restore`
+    every sibling is in `gt/ocr/`, so a form two readers of one pass introduced
+    (`Yaˊyaq`, 3-129 and 3-130) would come back as this page's prior. Defaults to
+    `{ref}`, right for a single page.
 
-    **`cohort` is the leave-one-out set and the batch is its unit.** Excluding
-    only `ref` was right while a batch's pages reached the corpus one at a time
-    and wrong the moment they did not: after `restore` every sibling is in
-    `gt/ocr/`, so a form two readers of one pass introduced independently — they
-    are forbidden to see each other — comes back as this page's prior. `Yaˊyaq`
-    on `3-129` and `3-130` is the attested case. Defaults to `{ref}`, which is
-    the old behaviour and correct for a single page.
-
-    **`corpus` lets a caller walk `gt/ocr/` once for a whole run.** The walk is
-    2.4s at 645 pages and the result does not depend on `ref` — only the
-    filtering does — so a per-page walk cost an 18-page `proposal check` about a
-    minute of repeating itself.
+    `corpus` lets a caller walk `gt/ocr/` once for a whole run.
     """
     try:
         cfg = load_config(root)
@@ -1332,17 +1072,13 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
             prior.setdefault(r, []).append(_nfd(tok))
     prior_tokens = [t for toks in prior.values() for t in toks]
 
-    # Built through `proposal_check.issue`, not as literals: these two records join
-    # four others in one list, and that list is a table only while every record
-    # carries the same keys. See `ISSUE_FIELDS`.
+    # Built through `proposal_check.issue`, so every record carries the same keys
+    # (`ISSUE_FIELDS`).
     from .proposal_check import ADVISORY, issue
 
-    # Both arms here are advisories, not defects: each is a corpus *share*
-    # inviting a look, and neither is satisfiable by the reader it reaches. A rare
-    # form cannot be made common, and the second witness in a spelling conflict is
-    # another page — which the firewall forbids a reader to open, so the one actor
-    # who could settle it is the one who is not allowed to. See `proposal_check`'s
-    # DEFECT/ADVISORY note.
+    # Advisories, not defects: the reader can satisfy neither. A rare form cannot be made
+    # common, and a conflict's second witness is a page the firewall forbids it to open.
+    # See `proposal_check`'s DEFECT/ADVISORY note.
     out = []
     for hit in _rare(batch, prior_tokens, cfg["contrasts"], cfg["rare_max_pct"], rules):
         lines = hit["lines"].split()
@@ -1360,15 +1096,8 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
             token=hit["form"],
             detail=f"{hit['count']} occurrence(s) on this page{where}",
             severity=ADVISORY))
-    # One issue per *fold*, not per row: `_conflicts` emits a row per (fold, form,
-    # ref) so the table can name lines, but a word keyed two ways is one fault
-    # however many places it surfaces — the same rule that keeps `rare` to one
-    # issue per form.
-    #
-    # And no exemptions here either, for the reason `marks` states: this reads a
-    # proposal, and a proposal records what a reader wrote rather than what the
-    # corpus holds. `config/marks_exempt.json` rules on ground truth and is consulted
-    # only by `lexicon conflicts`.
+    # One issue per *fold*, though `_conflicts` emits a row per (fold, form, ref). No
+    # exemptions here either, for the reason `marks` states.
     folds: dict[str, list[dict]] = {}
     for hit in _conflicts(batch, prior, cfg["contrasts"]):
         folds.setdefault(hit["fold"], []).append(hit)

@@ -1,62 +1,41 @@
-{# The reading sidebar, whole: two panels over one scrolling column.
+{# The reading sidebar: two panels over one scrolling column, for every view that has one.
 
-   **One partial because four views hold it.** The page, a run, an exempt leaf
-   and a card page each used to write their own `<aside>`, which was survivable
-   while the column held one thing and is not now that it holds a switch, two
-   panels, a fringe and an idle rule that has to agree with the stylesheet's.
+   The map pane stays *outside* `#stack`: `edition.js` indexes `STACK.children` as cards,
+   and would pin and close a pane among them.
 
-   **entities is a name for what the column already was**, not a rebuild of it:
-   the map pane above, the card stack below, `edition.js` untouched. The pane
-   stays *outside* `#stack` for its own reason — everything in that script
-   indexes `STACK.children` as cards, and a pane among them would be pinned and
-   closed like one.
+   `edition.css` collapses the column when it is idle: no cards, the pane shut, and the
+   contents not asked for (`#toc-switch` checked, or `.side-contents` on `<html>`). The
+   fringes override both ways: `#side-off` checked hides the column whatever it holds,
+   `#side-on` holds it open however empty (or `.side-dismissed` and `.side-open`). The
+   head script sets the three classes from the sitting's memory before first paint, so
+   the column does not jump on page load.
 
-   **The column still collapses when it is idle** — no cards, the pane shut, and
-   the contents not asked for; the third condition is `#toc-switch` checked, or
-   `.side-contents` on `<html>`, which the head script sets from the sitting's
-   memory before first paint so the column does not appear and jump on every
-   page load. **The fringes override both ways**: `#side-off` checked hides
-   the column whatever it holds, `#side-on` holds it open however empty — or
-   `.side-dismissed` and `.side-open`, which the same head script sets from the
-   sitting's memory before first paint. The stylesheet's rule is the one that must
-   agree with this comment.
+   `pane` asks for the map pane.
 
-   `pane` asks for the map pane. It always ships empty and `map.js` composes
-   it; the entity route also names its subject (`map_subject`), which joins
-   the sitting's selection on load.
-
-   **`side_fixed` is a view whose column is its point** — an entry, the atlas,
-   the encyclopedia, where a click on a name is a request for the map or the card
-   and a column that could be put away or idle shut would swallow it. No fringes,
-   and `data-fixed` exempts the aside from both the idle rule and the dismissal. #}
+   `side_fixed` is a view whose column is its point (an entry, the atlas, the
+   encyclopedia): a click on a name asks for the map or the card there. No fringes, and
+   `data-fixed` exempts the aside from both the idle rule and the dismissal. #}
 {% set fixed = side_fixed | default(false) %}
-{# **The fringes show and hide the column.** This one stands at the window's edge
-   while the column is away, collapsed or hidden, and brings it back. It comes
-   *before* the aside because the layout's idle rule is `#secondary + #primary`
-   and nothing may come between those two. #}
-{# **The fringes are labels for two radios, `#side-on` and `#side-off`**, so
-   showing and hiding the column is the stylesheet's, as the TOC switch is:
-   neither checked is the column deciding for itself, and one radio group means
-   one of the two can never contradict the other. `edition.js` remembers the
-   choice for the sitting and wakes the column for the contents and the cards;
-   the boxes are `autocomplete=off` so the browser keeps no second memory. #}
+{# The show fringe, at the window's edge while the column is away. It must come *before*
+   the aside: the idle rule is `#secondary + #primary`, and nothing may stand between
+   those two.
+   The fringes are labels for two radios of one group, `#side-on` and `#side-off`, so the
+   stylesheet shows and hides the column; neither checked is the column deciding for
+   itself. `edition.js` remembers the choice for the sitting, so the boxes are
+   `autocomplete=off`: the browser must keep no second memory. #}
 {% if not fixed %}
 <input type='radio' name='side' id='side-on' class='side-state' autocomplete='off'
        aria-label='Show the sidebar'>
 <label for='side-on' id='side-show' title='Show the sidebar'></label>
 {% endif %}
 <aside id='secondary'{% if fixed %} data-fixed{% endif %}>
-  {# And this one puts the column away: a full-height strip on its inner edge,
-     beside the text. First in the source, and the column's writing direction is
-     what puts it on the inner edge and the scrollbar on the outer one, whichever
-     side the column is on — the stylesheet has the rule. #}
+  {# The hide fringe. It must be first in the source: the column's writing direction puts
+     it on the inner edge (`edition.css`). #}
   {% if not fixed %}
   <input type='radio' name='side' id='side-off' class='side-state' autocomplete='off'
          aria-label='Hide the sidebar'>
   <label for='side-off' id='side-hide' title='Hide the sidebar'></label>
   {% endif %}
-  {# **Partitioned vertically**: the panels scroll in the upper part and the
-     switch has the bottom to itself, so it never covers the last rows. #}
   <div id='side-col'>
     <div id='side-body'>
       <div id='panel-entities'>
@@ -69,16 +48,10 @@
       {% endif %}
     </div>
     {% if toc_panel %}
-    {# **The column's foot, the full width of it**: "TOC" lays the contents over
-       the cards, which stay in the stack beneath, and "cancel" takes them off
-       again. **Only while there are cards or a map**: an empty column shows the
-       contents alone, and the last card closed puts the column away. #}
-    {# **A checkbox, so the switch is the stylesheet's and needs no script.**
-       Which panel shows is `:has(#toc-switch:checked)` in `edition.css`; the
-       label is the control a reader sees, and says what pressing it will do.
-       `edition.js` only remembers the choice for the sitting, which is why the
-       box is `autocomplete=off`: a browser restoring it on reload would be a
-       second memory that could disagree with the first. #}
+    {# "TOC" lays the contents over the cards and "cancel" takes them off again; shown only
+       while there are cards or a map. A checkbox, so the switch needs no script: which
+       panel shows is `:has(#toc-switch:checked)` in `edition.css`. `autocomplete=off`
+       for the radios' reason, above. #}
     <input type='checkbox' id='toc-switch' autocomplete='off'
            aria-controls='panel-contents'>
     <label for='toc-switch' id='toc-toggle' class='btn'><span

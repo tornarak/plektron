@@ -1,15 +1,11 @@
 """`harness proposal` — the reading proposal in `review/PP-NNN/proposal.json`.
 
-`check` is the gate; the other four are field editors, and they exist so that
-inspecting or patching a proposal never needs ad-hoc Python. A hand-typed `Edit`
-against this file can silently fail to match its own NFD form — a precomposed
-`ñ` typed by hand is not the file's `n` + U+0303 — which is exactly the class of
-failure `set`/`replace` remove by normalizing on write.
+`check` is the gate and `marks` a measurement; the rest inspect or edit fields, so that
+patching a proposal never needs ad-hoc Python. `set` and `replace` normalize to NFD on
+write: a precomposed `ñ` typed by hand is not the file's `n` + U+0303.
 
-These write without `--commit`, unlike everything touching `gt/` or `tei/`.
-A proposal is a working file of a live pass, kept with a `.prev` and a journal,
-not an authored store; and the pass that runs these is mid-page with the raster
-open, which is the human act a gate would otherwise be asking for twice.
+These write without `--commit`: a proposal is a working file of a live pass, kept with a
+`.prev` and a journal, not an authored store.
 """
 from __future__ import annotations
 
@@ -61,13 +57,8 @@ FIELDS = ("text", "resolved", "note", "class", "native")
 
 
 def _which(v: str) -> str:
-    """Validate `--which` at parse time rather than inside the replacer.
-
-    The grammar is small — all/first/last/N/N:M — but it is a grammar, so
-    `choices=` cannot express it. Parsing it here means a typo is a usage error
-    with the accepted forms in the message, not a traceback after the file has
-    been opened.
-    """
+    """Validate `--which` (all/first/last/N/N:M) at parse time, so a typo is a usage
+    error before the file is opened."""
     try:
         _parse_which(v, 1)
     except (ValueError, KeyError) as e:
@@ -80,12 +71,9 @@ def _which(v: str) -> str:
 def _target(p, all_: str | None = None):
     """The ref positional and `--path`, which is the pair that needs the guard.
 
-    `--path` names *one* file, so it and a second ref are a usage error rather
-    than a silent choice of which page it meant. The three actions that act on
-    one line (`codepoints`, `set`, `replace`) take a `LINE` positional besides;
-    `set` and `replace` are singular for that reason — a line index belongs to one
-    proposal — while `codepoints` keeps the plural and splits the trailing bare
-    number off itself, a ref and an index being disjoint token shapes here.
+    `--path` names *one* file, so it and a second ref are a usage error. An action that
+    writes one line takes a single ref, since a line index belongs to one proposal;
+    `codepoints` takes several and splits a trailing bare number off itself.
     """
     if all_:
         refs_arg(p, all_=all_)
@@ -125,12 +113,8 @@ def register(cli):
                    "and write the file back"),
             all_="every review/ page with a proposal")
 
-    # **`LINE` is the trailing bare number, beside the plural refs.** It was a
-    # `--line` flag on the argument that a variadic positional cannot tell an index
-    # from another ref, which is not true here — a ref is `PP-NNN` and a bare
-    # number is refused as one corpus-wide, so the two shapes are disjoint. Omitted,
-    # it names every line, which is the more useful default anyway: a census of what
-    # a proposal actually contains.
+    # `LINE` is the trailing bare number, beside the plural refs: a ref is `PP-NNN` and a
+    # bare number is never one, so the two cannot be confused.
     p = _target(action(g, "codepoints", run_codepoints, section="Editing one field",
                        help="name every non-ASCII character in a "
                        "line's field, instead of running the resolved/text check — "
@@ -228,22 +212,12 @@ def _path(a, ref: str | None = None) -> Path:
 def _proposals(a) -> list[str]:
     """The proposals this invocation names, or every one on disk.
 
-    `--path` names one file, so it and a second ref are a usage error. `review/`
-    is authored working state rather than a farm or a store, so an empty answer
-    is a true statement — nothing has been proposed — and not an unbuilt tree.
+    An empty answer is true: nothing has been proposed.
 
-    **`captions` is a target here and is not a ref**, so it is taken out before
-    `page_refs` normalizes, which would refuse it as a bare word. The caption pass
-    holds one proposal for the whole corpus rather than one per page (see
-    `captions.py`), and a `proposal` verb's target is a proposal — so naming it
-    the way a page is named is the shape that needs no new flag and no optional
-    positional. Only this group knows the word: `norm_ref` still refuses it
-    everywhere else, so no store verb can be handed it by accident.
-
-    It is deliberately **not** in the `--all` sweep. That sweep asks "is any page's
-    reading self-consistent", and folding 395 captions into it would put a second
-    pass's findings in a report about the first, under keys the first has no space
-    for.
+    **`captions` is a target here and is not a ref** (the caption pass holds one proposal
+    for the whole corpus, `captions.py`), so it is taken out before `page_refs` normalizes.
+    Only this group knows the word; `norm_ref` refuses it everywhere else. It is **not** in
+    the `--all` sweep, whose report is about pages.
     """
     from ..paths import CAPTIONS
 
@@ -263,19 +237,14 @@ def _proposals(a) -> list[str]:
 
 
 def run_check(a) -> int:
-    # Every ref in the run is excluded from every page's prior. A batch's pages
-    # were read by agents forbidden to see each other, so two of them agreeing is
-    # one witness, not two — and after `restore` both sit in `gt/ocr/` looking
-    # like corroboration. See `proposal_check._named_key_issues`.
+    # Every ref in the run is excluded from every page's prior: two pages of one batch
+    # agreeing are one witness, not two, though after `restore` both sit in `gt/ocr/`.
+    # See `proposal_check._named_key_issues`.
     refs = list(_proposals(a))
     cohort = frozenset(refs)
-    # Built once for the run, not once per page: the cohort is the same for every
-    # ref, so the index each page would build is the same index. Lazy, so a run
-    # whose notes never name a key still pays nothing.
+    # Built once for the run, and lazily.
     lex = lexicon_loader(a.root, cohort)
-    # Same reasoning for `marks.page_issues`' prior: one walk of `gt/ocr/` for the
-    # run rather than one per page. The walk does not depend on the ref — only the
-    # leave-one-out filtering does — and it is 2.4s at 645 pages.
+    # `marks.page_issues`' prior: one walk of `gt/ocr/` for the run, not one per page.
     if len(refs) > 1:
         with progress("reading the corpus") as tick:
             corpus = native_corpus(a.root, tick)
@@ -286,22 +255,15 @@ def run_check(a) -> int:
     with progress("checking proposals") as tick:
         pairs = [(r, check_proposal(_path(a, r), r, a.root, cohort, lex, corpus,
                                     lex_all)) for r in ptrack(refs, tick)]
-    # Exit is the worst across refs: one dirty page fails the batch, which is the
-    # contract a gate has to have or a batch would launder a failure.
+    # Exit is the worst across refs: one dirty page fails the batch.
     out_per_ref(a, pairs)
-    # **Gated on defects, not on the report being non-empty.** An advisory is
-    # measurement — a corpus share saying "go look" — and measurement never gates
-    # (VERBS.md, Conventions). It gated until now, and since a rare-but-correct
-    # form cannot be made common, the gate was unsatisfiable: eight of eighteen
-    # failing proposals failed on advisories alone, and the reading brief had been
-    # rewritten to teach readers that exit 1 is sometimes fine. `--strict` restores
-    # the old behaviour for a sweep that means to chase every prompt.
+    # **Gated on defects, never on an advisory**, which is measurement (VERBS.md,
+    # Conventions): a rare but correct form cannot be made common, so the gate would be
+    # unsatisfiable. `--strict` is for a sweep that means to chase every prompt.
     gating = [m for _, ms in pairs for m in ms
               if a.strict or m.get("severity", DEFECT) == DEFECT]
-    # The severity split is exactly what the exit code cannot express: 0 with
-    # advisories printed and 0 with nothing found are the same number and not the
-    # same result, and a reader that cannot run `echo $?` was reading the empty
-    # table for the difference. Named here, once, in the verb's own words.
+    # Exit 0 with advisories and exit 0 with nothing found are different results, so the
+    # verdict says which, for a reader that cannot run `echo $?`.
     found = [m for _, ms in pairs for m in ms]
     advisories = len(found) - len([m for m in found
                                    if m.get("severity", DEFECT) == DEFECT])
@@ -327,16 +289,7 @@ def run_fix(a) -> int:
 
 
 def run_codepoints(a) -> int:
-    # A trailing bare integer is the line index, and the rest are refs. The
-    # ambiguity this was avoided for — "a variadic positional has no way to tell
-    # the index from another ref" — does not exist in this corpus: a ref is
-    # PP-NNN and a bare number is refused as one everywhere, with its own message
-    # saying the printed folio is not derivable from the scan index. The two
-    # token shapes are disjoint, so the split is mechanical.
-    #
-    # It matters because the alternative was a flag on this action and a
-    # positional on `set`/`replace`, which is one shape for three actions a
-    # reader uses in the same breath — and readers guessed the positional anyway.
+    # A trailing bare integer is the line index, and the rest are refs.
     refs = list(getattr(a, "ref", None) or ())
     a.line = refs.pop() if refs and refs[-1].isdigit() else None
     a.ref = tuple(refs)
@@ -352,17 +305,12 @@ def run_set(a) -> int:
         value = a.value if a.value is not None else sys.stdin.read().rstrip("\n")
         out(a, set_proposal_field(_path(a), a.line, a.field, value, a.root))
         return 0
-    # No LINE: stdin is a `{line: value}` object and every one of them is written
-    # in a single pass. See `set_fields` for why the batch form is load-bearing
-    # rather than a convenience.
+    # No LINE: a `{line: value}` object, written in a single pass (`set_fields`).
     if a.value is not None:
         raise ValueError("--value sets one line, so it needs a LINE; the bulk "
                          "form takes its object in --values or on stdin")
-    # `--values` is not redundant with stdin, and the reader is why: its guard
-    # refuses any unquoted operator, so `<` and `|` are both unavailable to it and
-    # stdin cannot be reached from inside a reading pass at all. This is the same
-    # pairing the single form already has — `--value` or stdin — for the same
-    # reason at a different scale.
+    # `--values` is not redundant with stdin: a page reader's guard refuses any unquoted
+    # operator, so it has neither `<` nor `|`.
     raw = a.values if a.values is not None else sys.stdin.read()
     raw = raw.strip()
     if not raw:

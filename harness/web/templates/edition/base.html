@@ -11,10 +11,8 @@
 {% endblock %}
 
 {% block head %}
-{# Before the stylesheet, so a reader-view session does not flash its apparatus
-   on every page load. The Moll reader's lesson. Inline on purpose: an external
-   script is fetched after the CSS and would flash regardless, which is the one
-   thing this exists to stop. #}
+{# Must run before the stylesheet, or a stored choice flashes its opposite on every page
+   load. Inline for the same reason: an external script is fetched after the CSS. #}
 <script>try{if(localStorage.getItem('edition-reader'))
      document.documentElement.classList.add('reader');
 if(localStorage.getItem('edition-cols-reversed'))
@@ -51,23 +49,14 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
 <link rel="stylesheet" href="{{ assets }}/css/geomap.css">
 {% endblock %}
 
-{# `<header>`, `<main>` and `<footer>` rather than three divs, and the two link
-   runs are `<nav>`. The elements are the document's own account of what its
-   parts are — a screen reader offers "navigation" and "main" as landmarks to
-   jump between, and until now every one of them was an anonymous div. #}
 {% block body %}
-{# First in the document, so a keyboard reader is not walked through the bar's
-   controls on every page before the text. Shown only when focused. #}
+{# First in the document, for a keyboard reader. Shown only when focused. #}
 <a class='skip-link' href='#primary'>Skip to text</a>
 <header id='bar'>
     <span class="site-title">
         <a href='{{ base }}/'>{{ work.short }}</a>
-        {# **Opens the sidebar's contents tab, and keeps its href.** The printed
-           Contents as a document is still a real page and still at this URL —
-           reachable from the index listing, and what this link does where the
-           script has not run or the view has no sidebar. What it stops doing is
-           sending a reader to another tab to find out which chapter they are
-           already reading. #}
+        {# Opens the sidebar's contents tab; the href, the printed Contents as a page, is
+           for where the script has not run or the view has no sidebar. #}
         {% if 'contents' in run_ids %}<a id='toc-link' target="_blank"
           href='{{ base }}/run/contents'>Contents</a>{% endif %}
         {# Over the page, except on the Key's own page, where the same ids would be
@@ -91,22 +80,10 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
       {% endif %}
       {% block btn_extra %}{% endblock %}
   </span>
-  {# Search and the page's identity, hard right. Search is on top with the
-     reading rather than below with the reference links: it is reached mid-page
-     and constantly, which is the opposite of the section links, and a
-     control you need while reading does not belong at the end of the document.
-
-     `here` is the ref and the printed folio on a page view and a count
-     elsewhere, so the header names where you are in whichever terms the view
-     has. It sits here rather than in the text because it used to be a
-     `float:right` span in the prose, where a figure floated to the head of the
-     page shouldered it out of the corner. #}
+  {# `here` is the ref and the printed folio on a page view and a count elsewhere. #}
   <span class='bar-right'>
-    {# No inline `display:inline`: the form is a flex item, so it is blockified
-       whatever it asks for, and the declaration's only real effect was to
-       outrank the stylesheet on specificity — which made a mobile rule a no-op
-       that looked like a fix. #}
-    {# Not in a static build: a host serves files, and a query is not one. #}
+    {# Not in a static build: a host serves files, and a query is not one. No inline style
+       on the form, which would outrank the stylesheet's mobile rule. #}
     {% if not static %}
     <form target="_blank" action='{{ base }}/search' role='search'>
       <label class='visually-hidden' for='bar-q'>Search the edition</label>
@@ -121,8 +98,6 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
   </span>
 </header>
 <main class='cols'>{% block main %}{% endblock %}</main>
-{# The apparatus of the site rather than of the page: the other views. None of it
-   is wanted while reading, which is the argument for the foot. #}
 <footer id='site-foot'>
   <nav class='refs' aria-label='sections'>
     <a href='{{ base }}/entities'>encyclopedia</a>

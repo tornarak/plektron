@@ -6,54 +6,31 @@
 """Split an editor's leaf into the two layers the reading view serves.
 
 `edition/page-img/chukchi-PP-NNN.png` is a **master**: one artefact a human made and
-vouches for, tracked because nothing here can rebuild it. `1-361`, part 1's
-foldout ethnographic map, was built in ChaiNNer — dejpeg, LAB, L divided by its
-own 40 px blur to isolate the linework, upscaled through `2_MangaScaleV3`,
-sharpened, colour-burnt back into the 2x-scaled original — and then hand-repaired
-where the upscaler had wrecked the legend swatches. No script in this repo
-reproduces that, which is exactly why the master is in git.
+vouches for, tracked because nothing here can rebuild it. `1-361`, part 1's foldout
+ethnographic map, was built in ChaiNNer (dejpeg, LAB, L divided by its own 40 px blur to
+isolate the linework, upscaled through `2_MangaScaleV3`, sharpened, colour-burnt back
+into the 2x-scaled original) and then hand-repaired.
 
-**Everything below the master is derived, and this is the derivation.** The
-master is 21 MB, which is not a thing to hand a browser. The split is Mixed
-Raster Content, the same decomposition DjVu and JBIG2-in-PDF make, and it works
-because the sheet's two kinds of information have opposite statistics:
+The split is Mixed Raster Content (`docs/apparatus.md`): the 21 MB master becomes a
+1.3 MB anti-aliased linework PNG and a 104 KB colour JPEG at a third scale, composited
+in the browser.
 
-    linework   high frequency, one bit deep    -> 1.3 MB anti-aliased PNG
-    colour     low frequency, needs no edges   -> 104 KB JPEG at a third scale
+**The ink leaves the colour layer by a greyscale morphological closing, never by masking
+and inpainting.** An inpainting deep enough to clear the Kolyma delta erased the Anadyr
+and Petropavlovsk enclaves. A closing removes lines and lettering by their *width* and
+never touches a region wider than the structuring element.
 
-Composited in the browser, that is ~1.4 MB against the master's 21 MB with no
-legibility cost — every village name in the two insets survives — because the
-lettering never has to survive downsampling. It only has to survive a *brightness*
-threshold, which it does trivially.
+It runs per RGB channel, never on lightness in LAB or HSL: hue and saturation hold noise
+where lightness is near zero, and lifting the lightness shows it as coloured confetti
+along every stroke.
 
-WHAT THE COLOUR LAYER IS NOT. The obvious way to get the ink out of the colour
-layer is to mask it and fill from the surroundings, and it is wrong. Diffusion
-asks "what colour is nearby", which cannot tell a town-sized Russianized-natives
-enclave from a gap between two lines: measured on this sheet, an inpainting deep
-enough to clear the Kolyma delta erased the Anadyr and Petropavlovsk enclaves
-outright and softened every complex boundary. **A greyscale morphological closing
-asks a different question** — "is this dark thing narrower than my brush" — so it
-removes lines and lettering by their *width* and never touches a region wider than
-the structuring element, whatever colour it is. The enclaves come through at full
-saturation with hard edges because they are not operated on at all.
+WHAT IT KNOWINGLY DROPS: the coloured underlines that mark town-sized ethnic enclaves,
+which are thin by construction (`docs/apparatus.md` has why that was accepted).
 
-Done per RGB channel and not on lightness in LAB or HSL. Hue and saturation are
-ill-defined where lightness is near zero, so under the ink they hold noise, and
-lifting the lightness reveals it as green and yellow confetti along every stroke.
-RGB has no such degeneracy.
+Run from the text's directory, the one that holds `edition/page-img/`:
 
-WHAT IT KNOWINGLY DROPS. The coloured underlines that mark town-sized ethnic
-enclaves do not survive the closing — they are thin by construction, which is the
-one thing the operator is defined to remove. Accepted deliberately: the groups'
-areas of settlement are discontinuous, so the value is nearly always inferable
-from context, and the master is one click away at `/edition/leaf/PP-NNN`. Recorded
-here rather than discovered later by somebody assuming the derivation was
-lossless.
-
-Run from the repo root:
-
-    uv run --script tools/build_leaf_layers.py            # every master
-    uv run --script tools/build_leaf_layers.py 1-361      # one leaf
+    uv run --script ../../tools/build_leaf_layers.py            # every master
+    uv run --script ../../tools/build_leaf_layers.py 1-361      # one leaf
 """
 
 from __future__ import annotations
@@ -70,19 +47,14 @@ Image.MAX_IMAGE_PIXELS = None
 SRC = Path("edition/page-img")
 OUT = Path("mz/page-img")
 
-#: Isolating the linework: divide the LAB lightness by its own blur. A flat area
-#: divides to 1 and every stroke falls below it, which is a local threshold that
-#: costs no threshold — it follows the paper's own shading instead of fighting it.
-#: sigma 20 reproduces the master's own second ChaiNNer pass to RMSE 0.017, and
-#: that number is a real check rather than a claim: the authored linework existed
-#: first and this was scored against it.
+#: Isolating the linework: divide the LAB lightness by its own blur, of this sigma in
+#: pixels. A flat area divides to 1 and every stroke falls below it, whatever the paper's
+#: shading. 20 reproduces the master's own authored linework to RMSE 0.017.
 LINE_BLUR = 20.0
 
-#: The anti-aliased layer's ink window and colour. `8%,70%` keeps the soft edge
-#: pixels that make dense linework readable at any zoom other than 1:1 — a hard
-#: 1-bit mask has no partial coverage to give the browser, so tight passages like
-#: the Kolyma delta clump into blobs. The tint is the master's own warm black; a
-#: pure `#000` reads as harsher than the paper ever was.
+#: The anti-aliased layer's ink window and colour. `8%,70%` keeps the soft edge pixels: a
+#: hard 1-bit mask clumps tight passages like the Kolyma delta into blobs at any zoom
+#: other than 1:1. The tint is the master's own warm black.
 LINE_BLACK, LINE_WHITE = 0.08, 0.70
 LINE_TINT = (0x2A, 0x21, 0x18)
 
@@ -92,8 +64,8 @@ LINE_TINT = (0x2A, 0x21, 0x18)
 #: the Chukchi peninsula, is still there afterwards.
 CLOSE_RADIUS = 6
 
-#: The colour layer ships at a third of the master. It is upscaled by the browser
-#: and smooth colour survives that, which is the whole reason it may be small.
+#: The colour layer ships at a third of the master; smooth colour survives the browser's
+#: upscaling.
 COLOUR_SCALE = 1 / 3
 COLOUR_QUALITY = 86
 
@@ -110,9 +82,8 @@ def linework(master: Image.Image) -> Image.Image:
     blur = lab_l.filter(ImageFilter.GaussianBlur(LINE_BLUR))
     lit = np.asarray(lab_l, dtype=np.float32)
     base = np.asarray(blur, dtype=np.float32)
-    # The denominator is the *blur*, so a stroke divides below 1 and flat paper
-    # divides to it. Guarded because a fully black neighbourhood would divide by
-    # zero, and clipped because a lighter-than-local pixel may exceed 1.
+    # Guarded because a fully black neighbourhood would divide by zero, and clipped
+    # because a lighter-than-local pixel may exceed 1.
     out = np.divide(lit, np.maximum(base, 1.0))
     return Image.fromarray((np.clip(out, 0.0, 1.0) * 255).astype(np.uint8), "L")
 
@@ -137,9 +108,8 @@ def colour_layer(master: Image.Image) -> Image.Image:
     closed = np.dstack([grey_closing(arr[..., c], footprint=disk)
                         for c in range(3)])
     out = Image.fromarray(closed, "RGB")
-    # The closing leaves a faint print of its own structuring element; a small
-    # median and a light blur take it off without touching the boundaries, which
-    # are an order of magnitude wider than either.
+    # The closing leaves a faint print of its own structuring element; a small median and
+    # a light blur take it off without touching the boundaries.
     out = out.filter(ImageFilter.MedianFilter(3)).filter(
         ImageFilter.GaussianBlur(1.0))
     w = round(master.width * COLOUR_SCALE)

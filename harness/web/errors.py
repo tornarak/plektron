@@ -1,22 +1,14 @@
 """What a failed request looks like, and why it has two shapes.
 
-**A failed request renders its own traceback.** The alternative — letting it
-reach the server — resets the connection, so the human gets a browser error
-naming nothing and the reason lives in a file they have to be told about, since
-these are always started backgrounded. This is a loopback tool with one user, so
-the traceback goes on the page.
+**A failed request renders its own traceback.** This is a loopback tool with one user,
+started in the background, so its stderr is a file nobody is looking at.
 
-**A route the page *fetches* gets `{"error": …}` instead**, because the client
-parses the body as JSON and an HTML traceback would raise inside the `fetch` —
-throwing away the very reason the page was trying to show. This split is the
-kind of thing that regresses silently: both arms return 500, so the wrong one
-still *looks* like a failure being reported, and the only symptom is a reason
-that never reaches the human.
+**A route the page *fetches* gets `{"error": …}` instead**: the client parses the body as
+JSON, and an HTML traceback would raise inside the `fetch` and lose the reason. Both arms
+return 500, so the wrong one regresses silently.
 
-The old shell compared `self.path` against a tuple of strings. Here the mark
-sits on the endpoint function, and the handler reads it off the route that
-actually matched — so a route renamed or re-pathed cannot drift away from its
-own error shape.
+The mark sits on the endpoint function, not on its path, so a renamed route keeps its
+error shape.
 """
 from __future__ import annotations
 
@@ -33,13 +25,9 @@ _MARK = "__web_fetched__"
 def fetched[F](fn: F) -> F:
     """Mark an endpoint as one the page `fetch`es rather than navigates to.
 
-    **Every write endpoint needs this, and none of them had it.** The mark decides
-    whether a failure comes back as `{"error": …}` or as an HTML page, and the
-    clients `fetch` their saves — `lines.js` calls `r.json()` before it checks
-    `r.ok`, `zones.js` parses JSON on the error path — so an unmarked write
-    endpoint turns every domain refusal into a JSON parse error in the browser.
-    The two the stores already raise, "no zoning" and "boxes lie in no zone",
-    were unreadable for exactly that reason: carefully worded, and never seen.
+    **Every write endpoint needs this**: the clients `fetch` their saves and parse the
+    error body as JSON, so an unmarked one turns every refusal a store words ("no zoning")
+    into a JSON parse error in the browser.
     """
     setattr(fn, _MARK, True)
     return fn
@@ -50,13 +38,7 @@ def is_fetched(request: Request) -> bool:
 
 
 def error_html(title: str, path: str, tb: str) -> str:
-    """The page a failed request renders, traceback included.
-
-    Someone meeting this is looking at a tool that stopped working mid-pass, and
-    the only useful thing it can say is what broke. Withholding the traceback
-    behind a tidy apology would send them to the server's stderr, which is a file
-    they have to be told about first.
-    """
+    """The page a failed request renders, traceback included."""
     return (
         f"<!doctype html><meta charset=utf-8><title>{_html.escape(title)}: error</title>"
         "<style>body{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;"
@@ -78,13 +60,11 @@ def install(app, editor: str = "harness") -> None:
 
     async def on_error(request: Request, exc: Exception):
         tb = "".join(traceback.format_exception(exc))
-        # Still printed to stderr as well as rendered: the page is for whoever is
-        # looking, the log is for whoever comes back to a server left running.
+        # To stderr as well, for whoever comes back to a server left running.
         print(f"500 {request.url.path}\n{tb}", file=sys.stderr)
         if is_fetched(request):
             return JSONResponse({"error": str(exc)}, status_code=500)
         return HTMLResponse(error_html(editor, request.url.path, tb), status_code=500)
 
-    # Registered against `Exception` rather than a status code, so it catches what
-    # an endpoint raised rather than what Starlette turned that into.
+    # Against `Exception`, not a status code, to catch what the endpoint itself raised.
     app.add_exception_handler(Exception, on_error)

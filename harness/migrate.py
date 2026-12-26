@@ -1,47 +1,28 @@
-"""Move every stored coordinate from the legacy render's space into the master's.
+"""Move every stored coordinate from one cut of the rasters into another's space.
 
-`scans/` was `pdftoppm -r 300` over the *page box*, and the page boxes the scans
-were wrapped in are arbitrary. `harness scans extract` cuts the rasters from the
-embedded master instead, which changes each page's pixel dimensions — and every
-coordinate in `gt/zones/`, `gt/ocr/`, `gt/fig/`, `gt/lines/`, `mz/zones/` and
-`mz/ocr/` has to follow.
+When `harness scans swap` replaces `scans/`, a page's master may sit elsewhere in its page
+box, and every coordinate in `STORES` has to follow. `docs/rasters.md` has the geometry.
 
-**TRANSLATE, DO NOT SCALE, AND THAT IS THE WHOLE OF IT.** Every master in the
-corpus is placed at scale 1.0 and is exactly 300 dpi; the parts differ only by
-where the master sits inside its page box. So the operation is `x - dx`, `y - dy`
-with the shift read per page from `data/pdf_images.json`, and:
+**TRANSLATE, NEVER SCALE.** Every master is placed at scale 1.0 and is exactly 300 dpi, so
+the operation is `x - dx`, `y - dy`, with one shift per page:
 
-  - **extents never move.** A width is the same width in both spaces. That is what
-    makes the structural digest below a real check rather than a formality.
-  - **it is exactly invertible**, where a ratio is not. `tools/migrate_coords.py`
-    was right to refuse a bare `2` and take a measured ratio per page per axis, but
-    that was a different migration: 150 dpi to 300 really was a resample. Applying
-    a ratio here would resample coordinates that only needed moving.
-  - **the shift is a single rounded integer per page**, not a per-coordinate
-    rounding. The true offsets are fractional — part 1's is 21.375 px — and
-    rounding each coordinate independently would spread that eighth of a pixel
-    around as drift.
+  - **extents never move**, which is what the structural digest checks.
+  - **the shift is a single rounded integer per page**, not a per-coordinate rounding: the
+    true offsets are fractional (part 1's is 21.375 px), and rounding each coordinate would
+    spread that as drift.
 
-Part 2 does not move at all: its master was always the page box, so `dx, dy` is
-`(0, 0)` for all 268 pages. **That is why a size check cannot serve as the
-idempotence guard** — 2550x3525 before and after cannot distinguish "correctly
-untouched" from "not yet reached" — and why this writes a receipt instead.
+A page may not move at all (part 2, 2550x3525 before and after), so **a size check cannot
+be the idempotence guard**: it cannot tell "correctly untouched" from "not yet reached".
+Hence the receipt.
 
-TWO INTEGRITY GATES, BECAUSE THE OBVIOUS ONE IS VACUOUS HERE.
-`migrate_coords.content_digest` hashes every `String/@CONTENT`, which is the empty
-sequence for `gt/zones/`, `gt/fig/` and `mz/zones/` — it would pass on the majority
-of files this touches while checking nothing. So the text digest is kept for the
-stores that have text, and a **structural** digest carries the rest: the block-id
-set, the `OtherTag/@LABEL` multiset, and every box's width and height. All three
-are invariant under translation by definition, so any drift in them is a defect
-rather than a difference.
+TWO INTEGRITY GATES. The text digest hashes nothing in a store without text (`gt/zones/`,
+`gt/fig/`, `mz/zones/`), so a **structural** digest covers what a translation cannot
+change: the ids, the `OtherTag/@LABEL`s, and every box's width and height.
 
-IDS ARE NEVER RE-MINTED. A block id's last field keys the caption on it, and
-a `gt/fig/` block id. And `gt/lines/` correction ids encode the y they were made at
-(`corr_PP-NNN-671`), which this deliberately leaves alone: the id is a key, not a
-measurement, and re-minting it would break the id-keyed carry-forward in
-`corrections.save_lines`. The report names those pages so the divergence is on the
-record rather than discovered later.
+IDS ARE NEVER RE-MINTED. Captions are keyed on block ids, and `corrections.save_lines`
+carries lines forward by id. A `gt/lines/` correction id encodes the y it was made at
+(`corr_PP-NNN-671`) and is left alone: it is a key, not a measurement. The report names
+those pages.
 """
 from __future__ import annotations
 
@@ -55,9 +36,7 @@ from .figures import PDF_IMAGES, pdf_images
 from .layout import page_files, ref_of
 from .refs import norm_ref, parse_ref, ref_in
 
-#: Stores holding raster-pixel coordinates. **`ocr/` and `zones/` are absent on
-#: purpose**: they are the read views, and migrating through a view writes through
-#: a view, which is the one thing the store layout forbids outright.
+#: Stores holding raster-pixel coordinates.
 STORES = ("gt/zones", "gt/ocr", "gt/fig", "gt/lines", "mz/zones", "mz/ocr")
 
 #: Band ledgers: bare `{y0, y1}` with no page box anywhere in the file, matched by
@@ -69,11 +48,8 @@ BAND_FILES = ("gt/zones/_para_exempt.json", "gt/zones/_ink_exempt.json",
 BANDS_KEY = "_bands"
 
 #: Deleted rather than migrated. Its `stamp` is the mtimes of a page's ALTO and of
-#: `_ink_exempt.json`, never the raster — so on **part 2**, whose ALTOs do not move
-#: while the raster's content changes underneath them, every cached verdict would
-#: go on looking valid. `zones.cached_ink` returns None for an unknown page and the
-#: keying refills it, so dropping the file costs nothing and keeping it costs the
-#: one thing the cache exists to prevent.
+#: `_ink_exempt.json`, never the raster, so on a page whose ALTO does not move a verdict
+#: about the old raster would go on looking valid. The editor refills it.
 DROP_FILES = ("gt/zones/_ink_cache.json",)
 
 RECEIPT = "_migrated.json"
@@ -85,25 +61,16 @@ EXTENTS = ("WIDTH", "HEIGHT")
 def _fmt(value: float, source: str) -> str:
     """Put a number back in the spelling its source used.
 
-    eScriptorium writes `Page/@WIDTH` as `"1412"` and `TextBlock/@HPOS` as
-    `"365.0"`, and a diff full of gratuitous `1412` -> `1412.0` churn would bury
-    the changes that matter. `migrate_coords.py`'s rule, kept.
+    eScriptorium writes `Page/@WIDTH` as `"1412"` and `TextBlock/@HPOS` as `"365.0"`; this
+    keeps the diff to what moved.
     """
     return f"{value:.1f}" if "." in source else str(int(round(value)))
 
 
 def render_space(manifest: dict[str, dict]) -> dict[str, dict]:
-    """The legacy pdftoppm space, expressed as a manifest.
-
-    **This is what makes the original migration a special case rather than a
-    separate code path.** A store in render space is a store whose master is the
-    page box and whose placement is the origin — so the render space *is* a
-    manifest, with `master` set to the recorded render size and `offset` at
-    `(0, 0)`, and "render -> master" is then just one manifest to another. Writing
-    it this way is not tidiness: it means the corpus's one real migration and every
-    future re-cut are checked by the same code, rather than the tested path being
-    the one that will never run again.
-    """
+    """The legacy pdftoppm space, expressed as a manifest: `master` is the recorded render
+    size and `offset` is `(0, 0)`. So "render -> master" is one manifest to another, by the
+    same code as any re-cut."""
     out = {}
     for ref, e in manifest.items():
         w, h = e.get("render") or [0, 0]
@@ -116,19 +83,14 @@ def render_space(manifest: dict[str, dict]) -> dict[str, dict]:
 def plan(old: dict[str, dict], new: dict[str, dict]) -> dict[str, dict]:
     """Per ref: the page boxes either side, the shift between them, and `scaled`.
 
-    **The shift is the difference of two placements, not either manifest's
-    `offset`.** `offset` records where a master sat inside the *legacy* render, and
-    it is spent — the stores left that space and `data/_migrated.json` says so.
-    What a store needs when the rasters are re-cut is `new placement - old
-    placement`, per page, because a coordinate is at `x` in the old master, at
-    `x + old_offset` in the shared page space both manifests describe, and at
-    `x + old_offset - new_offset` in the new one. Reading `offset` directly would
-    re-apply a shift that has already been applied once.
+    **The shift is the difference of two placements, not either manifest's `offset`**: a
+    coordinate at `x` in the old master is at `x + old_offset` in the page space both
+    manifests describe, and at `x + old_offset - new_offset` in the new one. Reading
+    `offset` directly would re-apply a shift already applied.
 
-    `scaled` marks the pages where the two spaces differ by a **ratio** rather than
-    a translation — the masterless RGB leaves, whose own ppi is whatever the
-    photograph was. A translation cannot express that, so `migrate_file` refuses
-    such a page if it carries any coordinate at all rather than moving it wrongly.
+    `scaled` marks the pages where the two spaces differ by a **ratio**: the masterless RGB
+    leaves, taken at the photograph's own ppi. `migrate_file` refuses such a page if it
+    carries any coordinate.
     """
     out = {}
     for ref, n in new.items():
@@ -136,8 +98,7 @@ def plan(old: dict[str, dict], new: dict[str, dict]) -> dict[str, dict]:
         nm = n.get("master") or {}
         to = (nm.get("w", 0), nm.get("h", 0))
         if o is None:
-            # A page the old manifest never had. Nothing of ours is in its space, so
-            # there is nothing to translate — but it is reported, not assumed away.
+            # A page the old manifest never had: nothing to translate, and marked `new`.
             out[ref] = {"from": to, "to": to, "shift": (0, 0), "scaled": False,
                         "new": True}
             continue
@@ -145,9 +106,7 @@ def plan(old: dict[str, dict], new: dict[str, dict]) -> dict[str, dict]:
         frm = (om.get("w", 0), om.get("h", 0))
         ox, oy = o.get("offset") or [0, 0]
         nx, ny = n.get("offset") or [0, 0]
-        # Two spaces are related by a scale, not a translation, when either side is a
-        # page taken at its own ppi and the sizes disagree. Both sides are checked:
-        # a page that stops being masterless is as much a ratio as one that starts.
+        # A scale when either side is a page taken at its own ppi and the sizes disagree.
         scaled = ((bool(om.get("rendered")) or bool(nm.get("rendered")))
                   and frm != to)
         out[ref] = {"from": frm, "to": to, "shift": (nx - ox, ny - oy),
@@ -173,9 +132,8 @@ def text_digest(tree) -> str:
 def structural_digest(tree) -> str:
     """SHA-256 over what a translation cannot change: ids, labels, and extents.
 
-    The gate for the geometry-only stores, where `text_digest` hashes nothing at
-    all. Sorted, so document order is free to be irrelevant; extents included,
-    because a translation that resized something has stopped being a translation.
+    The gate for the geometry-only stores, where `text_digest` hashes nothing. Sorted, so
+    it does not check document order.
     """
     ids, labels, ext = [], [], []
     for el in tree.iter("{*}OtherTag"):
@@ -183,11 +141,8 @@ def structural_digest(tree) -> str:
     for el in tree.iter():
         if el.get("ID"):
             ids.append(el.get("ID"))
-        # **`Page` and `PrintSpace` are excluded, and the exclusion is the point.**
-        # They state the raster's size rather than describe a box on it, so they
-        # are *supposed* to change — they are set from the manifest, not
-        # translated. Hashing them made every page in the corpus abort as
-        # "structure changed", which is the check being wrong rather than the data.
+        # `Page` and `PrintSpace` state the raster's size rather than describe a box on it,
+        # so they are *supposed* to change: set from the manifest, not translated.
         if etree.QName(el).localname in ("Page", "PrintSpace"):
             continue
         w, h = el.get("WIDTH"), el.get("HEIGHT")
@@ -220,13 +175,8 @@ def _shift_pairs(raw: str, dx: int, dy: int, w: int, h: int) -> tuple[str, int]:
 
 
 def _shift_box(el, dx: int, dy: int, w: int, h: int) -> int:
-    """Move an origin; leave its extent alone. Returns how many values clamped.
-
-    **The extent is not touched, and that is the invariant.** Under a translation a
-    box keeps its size, so a width that changed here would mean the operation was
-    something other than what this module claims to do — which is exactly what
-    `structural_digest` then refuses.
-    """
+    """Move an origin; never touch its extent (`structural_digest` refuses a change).
+    Returns how many values clamped."""
     clamped = 0
     for attr, d, limit in (("HPOS", dx, w), ("VPOS", dy, h)):
         raw = el.get(attr)
@@ -237,8 +187,7 @@ def _shift_box(el, dx: int, dy: int, w: int, h: int) -> int:
         except ValueError:
             continue
         moved = v - d
-        # A box drawn into the margin the master does not include has nowhere to
-        # go. Clamped and counted rather than left to fail validation later.
+        # A box drawn into a margin the master does not include is clamped and counted.
         ext = float(el.get(EXTENTS[0 if attr == "HPOS" else 1]) or 0)
         fixed = min(max(moved, 0.0), max(0.0, float(limit) - ext))
         clamped += fixed != moved
@@ -262,8 +211,7 @@ def migrate_tree(tree, dx: int, dy: int, size: tuple[int, int]) -> dict:
                 moved, n = _shift_pairs(raw, dx, dy, w, h)
                 el.set(attr, moved)
                 clamped += n
-    # The page box is *set* from the manifest, never translated: it is a statement
-    # about the new raster's size, which is a fact and not a moved coordinate.
+    # The page box is *set* from the manifest, never translated.
     for el in tree.iter():
         tag = etree.QName(el).localname
         if tag == "Page":
@@ -290,9 +238,8 @@ def page_box(tree) -> tuple[int, int]:
 def migrate_file(path: Path, step: dict, commit: bool) -> dict:
     """One ALTO, from one manifest's space into another's.
 
-    `step` is one entry of `plan`: the page box either side, the shift between them,
-    and whether the two are related by a scale. Reports rather than raises; the
-    caller decides what gates.
+    `step` is one entry of `plan`. Reports rather than raises; the caller decides what
+    gates.
     """
     ref = ref_in(path.stem)
     rec = {"ref": ref, "path": str(path), "action": "", "clamped": 0, "why": ""}
@@ -304,14 +251,9 @@ def migrate_file(path: Path, step: dict, commit: bool) -> dict:
         return rec
 
     box = page_box(tree)
-    # **Where the two spaces are the same size and the shift is not zero, the page
-    # box cannot say which of them this file is in**, and neither can anything else
-    # in the file. Refused, because both of the available guesses are wrong: calling
-    # it "already" leaves every coordinate on the page unmoved and silently stale,
-    # and calling it "source" shifts a page that may already have been shifted. This
-    # is part 2's hazard — 2550x3525 before and after — arriving on a page that
-    # actually has to move, which the render->master migration never faced because
-    # every page that moved also changed size.
+    # **Where the two spaces are the same size and the shift is not zero, nothing in the
+    # file says which it is in.** Refused: "already" could leave every coordinate stale,
+    # and "source" could shift the page twice.
     if step["from"] == step["to"] and step["shift"] != (0, 0):
         rec["action"] = "ABORTED"
         rec["why"] = (f"page box {box[0]}x{box[1]} is both the source and the "
@@ -322,25 +264,15 @@ def migrate_file(path: Path, step: dict, commit: bool) -> dict:
         rec["action"] = "already"
         return rec
     if box != step["from"]:
-        # Neither space. Refused rather than translated on the assumption that it
-        # must have been the old one — that assumption is how a store ends up
-        # shifted twice.
+        # Neither space. Refused: assuming the old one is how a store is shifted twice.
         rec["action"] = "ABORTED"
         rec["why"] = (f"page box {box[0]}x{box[1]} is neither the source "
                       f"{step['from']} nor the target {step['to']}")
         return rec
 
-    # **Where the two spaces differ by a scale, a translation is the wrong
-    # operation.** The three masterless RGB leaves are one 150 ppi photograph each,
-    # where the legacy render doubled them; moving a coordinate between those spaces
-    # would need a ratio, which this module does not do and should not start doing
-    # for three pages. All three are fully exempt and hold no coordinate at all, so
-    # setting the page box and shifting nothing is exactly right — but that is a
-    # fact about this corpus, checked here rather than relied upon.
-    # `Page` and `PrintSpace` are excluded for `structural_digest`'s reason, and
-    # this is the second time that distinction has had to be made: they *state* the
-    # raster's size rather than describe a box on it, so `PrintSpace/@HPOS` is not
-    # a coordinate and counting it made all three abort as "carries coordinates".
+    # **Where the two spaces differ by a scale, a translation is the wrong operation**, so
+    # such a page passes only if it holds no coordinate, and has its page box set. `Page`
+    # and `PrintSpace` do not count, for `structural_digest`'s reason.
     if step.get("scaled") and any(
             etree.QName(el).localname not in ("Page", "PrintSpace")
             and (el.get("HPOS") is not None or el.get("POINTS") is not None
@@ -376,8 +308,7 @@ def _alto_files(root: Path, store: str) -> list[Path]:
         return []
     out = []
     for p in sorted(page_files(d, ".xml", root)):
-        # The guard `migrate_coords.py` grew after a stray METS manifest in the
-        # figure store nearly got rewritten.
+        # A store may hold a stray METS manifest, which must not be rewritten.
         if b"alto" in p.read_bytes()[:2048].lower():
             out.append(p)
     return out
@@ -413,11 +344,8 @@ def migrate_bands(root: Path, shifts_by_ref: dict, commit: bool,
     recorded in this space and no longer that file has moved. In the receipt and not
     the ledger, because the editors' saves keep no key of a ledger's but `_about`.
 
-    Their `note` prose quotes pixel measurements — "indent 170 px against the
-    book's 107-110, on a 695 px ink run" — and those are **left exactly as
-    written** and reported instead. A width in that prose is still true; a y is
-    not, and rewriting a human's note to keep an arithmetic claim tidy would be
-    editing the record to match the code.
+    Pixel measurements quoted in a human's `note` are **left exactly as written** and
+    reported: a width there is still true, a y is not.
     """
     out = []
     recorded = read_receipt(root).get(BANDS_KEY, {})
@@ -484,11 +412,8 @@ def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
         old: dict | None = None, new: dict | None = None) -> dict:
     """Translate every store from one manifest's space into another's.
 
-    **The default pair is the historical one** — the legacy render space into the
-    committed manifest's masters — so the corpus's one real migration is this
-    function with its arguments left out. `scans swap` passes the pair explicitly:
-    the committed manifest as `old`, the cut tree's as `new`. One code path, and the
-    special case is a default rather than a branch.
+    The default pair is the legacy render space into the committed manifest's masters.
+    `scans swap` passes the committed manifest as `old` and the cut tree's as `new`.
     """
     manifest = pdf_images(root) if new is None else new
     if not manifest:
@@ -549,18 +474,12 @@ def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
         "already": sum(1 for f in files if f["action"] == "already"),
         "aborted": len(aborted),
         "clamped": sum(f["clamped"] for f in files),
-        # **Clamping in `gt/` is a different event from clamping in `mz/`.** A
-        # machine prediction pulled back to the page edge is noise in a store that
-        # `zones predict --force` rewrites; a *human's* box losing pixels is a
-        # keyed judgement being altered by a migration, and wants looking at before
-        # anything is written. On this corpus the count is 24 and 0. Reporting one
-        # number would have made those indistinguishable.
+        # Counted apart: a clamped prediction is noise, but a *human's* box losing pixels
+        # is a keyed judgement altered, and wants looking at before anything is written.
         "clamped_gt": sum(f["clamped"] for f in files
                           if f.get("store", "").startswith("gt/")),
         "bands": bands,
         "dropped": dropped,
-        # `gt/lines/` ids encode the y they were made at and are deliberately not
-        # re-minted. Named so the divergence is on the record.
         "correction_pages_with_y_in_ids": sorted(set(corr_pages),
                                                  key=parse_ref),
         "receipt": rec_path,

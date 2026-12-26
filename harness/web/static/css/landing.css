@@ -1,18 +1,14 @@
-/* The landing page above the texts. The tokens and the base type are
-   `edition.css`'s; this is only the page's own layout.
-
-   **A cream sheet on kraft board.** These pages have neither of the reading view's
-   bands, so here the board is the ground and `main` the paper on it. */
+/* The landing page above the texts: its own layout only, the tokens and base type being
+   `edition.css`'s. The board is the ground and `main` the paper on it. */
 body.landing { background:var(--board) var(--grain-board) }
 body.landing main { position:relative; max-width:38rem; margin:2.5rem auto;
                     padding:3rem 16px 4rem; display:block;
                     background:var(--bg) var(--grain) }
 @media (max-width:40rem) { body.landing main { margin:0 auto } }
 body.landing .logo { display:block; margin:0 auto 1.25rem }
-/* The name printed as a block. The block is a `::before` and not the `h1`'s own
-   background because the rough edge is a displacement filter (`site/_print.html`)
-   and on the `h1` it would displace the letters too. A browser without the filter
-   gets a square block, which is also right. */
+/* The name printed as a block. The block is a `::before` because the rough edge is a
+   displacement filter (`site/_print.html`), which on the `h1` would displace the
+   letters too. */
 body.landing h1 { position:relative; isolation:isolate; width:fit-content;
                   margin:0 auto 1.25rem; padding:.3em .6em; font-size:3rem;
                   line-height:1.1; font-weight:normal; color:var(--on-block) }

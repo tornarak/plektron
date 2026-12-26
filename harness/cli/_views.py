@@ -1,13 +1,7 @@
 """`harness views` — the derived trees git does not carry.
 
-An action lands here only if it is about a **whole derived tree** rather than about
-the pages inside one: `check` reports every farm's state, `build` rebuilds them.
-
-The group keeps the name it had when two of its members were read views over the
-paired stores — `ocr/` and `zones/`, since retired. What the members share is the
-property that decides this group's membership: derived, gitignored, and absent on
-a fresh clone. `scans/w-figs-blotted/` is painted pixels rather than links, and is
-here for that property alone.
+An action lands here only if it is about a **whole derived tree** (derived, gitignored,
+absent on a fresh clone) rather than about the pages inside one.
 """
 from __future__ import annotations
 
@@ -37,32 +31,19 @@ def register(cli):
                "action; a farm whose source tree is absent is skipped with a row "
                "rather than attempted")
     _farm_arg(p, F.BUILDABLE)
-    # The raster farms here are pooled already — `workers(None)` is `min(cores, 8)`
-    # — so this adds the **control arm** rather than the concurrency: `--jobs 1`
-    # is the serial run a pooled one has to be diffable against.
+    # The raster farms are pooled by default; `--jobs 1` is the serial run a pooled one has
+    # to be diffable against.
     add_jobs(p)
 
 
 def _farm_arg(p, pool):
     """The farm selector, identical on both actions.
 
-    A **positional**, and `--only` is why: that flag already means "line indices"
-    throughout `ocr` (`ocr zoom --only 7,20`), and the harness holds to one meaning
-    per flag name. A second `--only` selecting farms would have been the first
-    place that rule broke, in the group whose whole subject is telling two similar
-    things apart.
+    A **positional**, never `--only`, which means "line indices" throughout `ocr`: one
+    meaning per flag name.
 
-    "Everything" is `--all` and must be *said*, never implied by a bare
-    invocation, and it is required on both actions for one reason each. On `build`
-    it is cost: repainting the blot tree is 252 page composites, and nothing about
-    a bare `views build` says so. On `check` it is symmetry — a selector that meant
-    "everything" on one action and had to be spelled on the other is a difference
-    a caller has to remember, and the two actions are otherwise typed one after
-    the other.
-
-    That argument is unchanged; only its spelling is. `all` used to be a *choice*
-    of the positional, which made this the one place in the CLI where "everything"
-    was not `--all`.
+    "Everything" is `--all` and must be *said*, never implied by a bare invocation: on
+    `build` because repainting the blot tree is expensive, on `check` to match.
     """
     arg(p, "farm", nargs=-1, required=False, metavar="FARM",
         type=click.Choice(pool))
@@ -72,8 +53,7 @@ def _farm_arg(p, pool):
 
 
 def _farms(a) -> list[str]:
-    """The farms named, or every one under `--all`. The same two rules every ref
-    positional keeps: one way of saying what to work on, and never nothing."""
+    """The farms named, or every one under `--all`; both or neither is an error."""
     if a.farm and a.all:
         raise ValueError("farms and --all: name one or the other, not both")
     if not a.farm and not a.all:
@@ -86,29 +66,21 @@ def run_check(a) -> int:
     with progress("surveying farms") as tick:
         rows = [r for r in F.survey(a.root, tick) if r["farm"] in wanted]
     out(a, rows)
-    # A gate, not measurement — but **only over the farms `build` can actually
-    # fix**. `scans/` and `train/zones-seg/data/` are reported and never built here,
-    # so gating on them would fail a fresh clone for lacking rasters that
-    # `views build` has no way to produce: an exit code demanding a fix that the
-    # named command does not perform, which teaches the reader to ignore it. Their
-    # rows still print their state, and the `builder` column still says what would
-    # make them — the report keeps the information, the gate keeps its meaning.
-    #
-    # `?` is not a failure either. It says no verdict was available, which is a
-    # report about the check's reach rather than about the tree.
+    # A gate, but **only over the farms `build` can fix**: `scans/` and
+    # `train/zones-seg/data/` are reported and never built here, so gating on them would
+    # demand a fix `views build` cannot perform. `?` is not a failure either: no verdict
+    # was available.
     return 1 if any(r["state"] in ("absent", "stale")
                     for r in rows if r["farm"] in F.BUILDABLE) else 0
 
 
 def run_build(a) -> int:
-    # One bar per farm, not one across all of them: each has its own denominator
-    # and they run in registry order, so a single bar would be counting two
-    # different things under one total.
+    # One bar per farm: each has its own denominator.
     rows = []
     for n in F.select(_farms(a), buildable_only=True):
         with progress(f"building {n}") as tick:
             rows.append(F.build(n, a.root, a.jobs, tick))
     out(a, rows)
-    # Always 0. On a machine with no `scans/`, building what can be built *is* the
-    # success case; `views check` remains the verb that says what is still missing.
+    # Always 0: with no `scans/`, building what can be built *is* success, and `views check`
+    # says what is still missing.
     return 0

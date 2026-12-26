@@ -1,27 +1,21 @@
 """An entity's picture: which one, from where, and under what licence.
 
-**The bytes are Wikimedia's and stay there.** The card hotlinks a Commons
-thumbnail; what the repository holds is `edition/entity-images.json`, the
-ledger that says which file each picture is and what the reader must be told
-about it — author, licence, the file's own page. That is the part an offline
-card cannot fetch, so it is the part that is committed. It is derived but
-tracked, beside `edition/geo/`, for `geo/`'s reason: its source is outside the
-repo, and `tools/entity_images.py` is what writes it.
+**The bytes are Wikimedia's and stay there.** The card hotlinks a Commons thumbnail; the
+repository holds `edition/entity-images.json`, the ledger of which file each picture is
+and what the reader must be told about it: author, licence, the file's own page. It is
+derived but tracked, since its source is outside the repo; `tools/entity_images.py`
+writes it.
 
-**Two ranks, and the card says which.** A picture reached through the entry's
-own `link: wikidata:Q…` is Wikidata's P18 for that item — a rule applied to a
-human's identification, `#mz` and no better, since nobody here looked at the
-picture. An `image: commons:…` line in the entity file is an editor's choice and
-overrides it; `image: none` is an editor's refusal and suppresses it.
+**Two ranks, and the card says which.** A picture reached through the entry's own `link:
+wikidata:Q…` is Wikidata's P18 for that item: `#mz` and no better, since nobody here
+looked at it. An `image:` line in the entity file is an editor's choice and overrides it;
+`image: none` suppresses it.
 
-**The ledger is keyed by Wikidata and by Commons, never by entity id.** An
-identity changes under `entity rename`, and a class under a move between
-`place:` and `land:`; a QID and a file title do not. Keyed by entity, the ledger
-would be one more store `rename` had to rewrite, and the first rename that
-forgot would orphan a picture with nothing to say so.
+**The ledger is keyed by Wikidata and by Commons, never by entity id**, which `entity
+rename` changes and a QID or a file title survives.
 
-Imports only `layout`, which is above a leaf: `entities.check` and the card both
-read it, and that keeps it out of any import cycle (`atomic.py` has the argument).
+Imports only `layout`, to stay out of any import cycle: `entities.check` and the card both
+read it.
 """
 from __future__ import annotations
 
@@ -35,24 +29,18 @@ from .layout import shared
 
 LEDGER = "edition/entity-images.json"
 
-#: The classes that get a picture. **Applied at render, from the entry's current
-#: class**, so moving an entry out of scope takes its picture with it and no
-#: ledger edit is needed. `being:` is a spirit or a disease filed under an
-#: editorial reading — `iteˊyun` at *Trichinellosis* — so its item's picture
-#: would illustrate the reading, not the being; `event:`, `institution:` and
-#: `source:` have no picture that would say more than the name, and `animal:`
-#: is a reindeer with a name and no item.
+#: The classes that get a picture, applied at render from the entry's current class.
+#: Never `being:`: a spirit or a disease is filed under an editorial reading (`iteˊyun` at
+#: *Trichinellosis*), and its item's picture would illustrate the reading, not the being.
 IMAGE_CLASSES = ("taxon", "person", "people", "place", "land", "water", "river",
                  "sky")
 
 #: The licences a picture may carry, as Commons spells `LicenseShortName`.
 #: Public domain, CC0, CC BY / CC BY-SA at any version and port, and Commons'
-#: "Copyrighted free use" — any use, attribution or none. **Everything
-#: on Commons is free; this is narrower on purpose**, and the line is what the
-#: card knows how to attribute: a figcaption naming the author and linking the
-#: licence satisfies these and is not known to satisfy GFDL's
-#: full-text requirement or a bespoke "Attribution" template. A refused file is
-#: reported by the tool and simply absent from the card.
+#: "Copyrighted free use". **Narrower than Commons on purpose**: a figcaption naming the
+#: author and linking the licence satisfies these, and is not known to satisfy GFDL's
+#: full-text requirement or a bespoke "Attribution" template. The tool reports a refused
+#: file, and the card shows none.
 LICENCE = re.compile(
     r"^(?:public domain|pd(?:[- ].*)?|cc0(?: 1\.0)?|cc[- ]by(?:-sa)? \d\.\d(?: [a-z-]+)?"
     r"|copyrighted free use)$",
@@ -63,15 +51,14 @@ LICENCE = re.compile(
 FILE_FIELDS = ("page", "thumb", "width", "height", "sha1", "licence",
                "licence_url", "artist", "attribution_required", "retrieved")
 
-#: The width the lightbox asks for. **Through `Special:FilePath`, not a thumb
-#: URL**: the ledger holds the card's 330px rendition and not the original's
-#: size, and a thumb wider than its source is an error where `FilePath` serves
-#: the original instead. A standard step, for `tools/entity_images.py`'s reason.
+#: The width the lightbox asks for, in pixels. **Through `Special:FilePath`, never a thumb
+#: URL**: a thumb wider than its source is an error, where `FilePath` serves the original.
+#: A standard step, for `tools/entity_images.py`'s reason.
 LIGHTBOX = 1920
 _FILEPATH = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 
-#: `image:`'s two forms. A title, never a URL — `link:`'s rule, for its reason:
-#: the store holds the identifier and the card holds the address.
+#: `image:`'s Commons form. A title, never a URL: the store holds the identifier and the
+#: card holds the address, as for `link:`.
 _IMAGE = re.compile(r"^commons:(?!File:)([^/|#<>\[\]{}]+\.[A-Za-z0-9]+)$")
 
 
@@ -82,12 +69,9 @@ def licence_ok(name: str) -> bool:
 def file_key(title: str) -> str:
     """A Commons title as the ledger keys it: NFD, underscores, first letter up.
 
-    MediaWiki folds all three — `Canis lupus.jpg` and `canis_lupus.jpg` are one
-    file — and the API hands back spaces where an editor will usually have
-    pasted underscores from a URL. Keyed raw, the two spellings of one file
-    would be two ledger rows, and an override would read "awaiting fetch" for a
-    file that had been fetched. NFD because `edition/*.json` is inside
-    `corpus normalize`'s scope; the tool turns it back into NFC for the API.
+    MediaWiki folds all three, so `Canis lupus.jpg` and `canis_lupus.jpg` are one file and
+    must be one ledger row. NFD because `edition/*.json` is inside `corpus normalize`'s
+    scope; the tool turns it back into NFC for the API.
     """
     t = unicodedata.normalize("NFD", title.strip()).replace(" ", "_")
     if t[:5].lower() == "file:":
@@ -96,11 +80,10 @@ def file_key(title: str) -> str:
 
 
 #: **A picture from outside Commons, kept in the repository**: `file:` and a path
-#: under the workspace, beside the entity store (`edition/images/…`). The text's
-#: own title image takes the same shape (`layout.IMAGE_SOURCES`): an AMNH
-#: photograph the editor chose, with `image-source:` saying where it came from
-#: and `image-caption:` giving its credit, both required, since the card can
-#: attribute only what the entry says.
+#: under the workspace, beside the entity store (`edition/images/…`). `image-source:` says
+#: where it came from and `image-caption:` gives its credit, both required, since the card
+#: can attribute only what the entry says. The text's own title image takes the same shape
+#: (`layout.IMAGE_SOURCES`).
 FILE_PREFIX = "file:"
 
 
@@ -137,7 +120,7 @@ def qid(rec: dict) -> str:
 
 def load(root: Path = Path(".")) -> dict:
     """The ledger. **Absent is empty**: before the tool's first run there are no
-    pictures, and the card showing none is that fact, not a hidden one."""
+    pictures."""
     p = shared(root, LEDGER)
     if not p.exists():
         return {"p18": {}, "files": {}}
@@ -157,9 +140,7 @@ def dump(ledger: dict) -> str:
 def resolve(rec: dict, ledger: dict) -> dict | None:
     """The picture an entry shows, or None.
 
-    Precedence is the two ranks: an editor's `image:` line beats the rule, and
-    `none` beats both. The class is read here and nowhere earlier, which is what
-    makes the scope follow the entry.
+    An editor's `image:` line beats the rule, and `none` beats both.
     """
     if rec["class"] not in IMAGE_CLASSES or rec["image"] == "none":
         return None
@@ -184,13 +165,11 @@ def resolve(rec: dict, ledger: dict) -> dict | None:
 def audit(store: dict, ledger: dict) -> tuple[list[str], list[dict]]:
     """`entity check`'s half for pictures: (errors, rows to report).
 
-    **The licence gate here is one witness, not two.** The tool refused the same
-    licences by the same pattern before it wrote, so this re-check catches a
-    hand-edited row, or a pattern narrowed after a fetch, and nothing else.
+    **The licence gate here is one witness, not two**: the tool applied the same pattern
+    before it wrote, so this catches a hand-edited row, or a pattern narrowed since.
 
-    What no offline check can see is Commons itself: a file overwritten after
-    the fetch is served new under the old attribution until the tool re-runs
-    and reports it changed. Hotlinking cannot pin a version.
+    It cannot see Commons itself: a file overwritten after the fetch is served new under
+    the old attribution until the tool re-runs.
     """
     errors: list[str] = []
     rows: list[dict] = []

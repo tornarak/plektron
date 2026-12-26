@@ -1,11 +1,6 @@
 """Routes for the page-segmentation editor, `harness zones edit`.
 
-The geometry, the stores and the writes stay in `harness/zones_ui.py`. What moved
-here is the routing, and what moved beside this file is the markup — plus **68 KB
-of JavaScript**, which was interpolated into every page on the one editor here
-that is navigated page-to-page with the arrow keys.
-
-This was the last editor off the stdlib shell, and that module went with it.
+Routing only: the geometry, the stores and the writes are in `harness/zones_ui.py`.
 """
 from __future__ import annotations
 
@@ -27,11 +22,9 @@ BASE = "/zones"
 PORT = 8732
 router = APIRouter()
 
-# **The resident segmenter, behind a lock.** Loading it costs ~5 s, so it is kept
-# between calls — a bulk run that paid that per page is the clunkiness the
-# in-browser loop replaces. The lock is new: under the old thread-per-connection
-# handler two concurrent `/predict` posts could both find the slot empty and load
-# it twice, which is ~10 s and two copies on a GPU with one card.
+# The resident segmenter, kept between calls because loading it costs ~5 s. The lock
+# stops two concurrent `/predict` posts from both finding the slot empty and putting two
+# copies on the GPU.
 _SEGMENTER: list = [None]
 _SEG_LOCK = threading.Lock()
 
@@ -78,8 +71,8 @@ def worklist(request: Request, ref: str = "", scope: str = "stores"):
 @router.get("/ink")
 @fetched
 def ink(request: Request, ref: str = ""):
-    """One page's uncovered-ink verdict. Marked `fetched`: the list drives this
-    from JS and parses the body as JSON, so a failure has to arrive as JSON."""
+    """One page's uncovered-ink verdict. `fetched`, since the list parses the body as
+    JSON, so a failure has to arrive as JSON."""
     return ui.ink_state(_ref(ref), _root(request), _cfg(request))
 
 
@@ -92,22 +85,15 @@ def scan(request: Request, ref: str):
 class Save(BaseModel):
     """One sitting's output, named as the editor sends it.
 
-    **Every field here is a claim about what `static/js/zones.js` posts**, and the
-    version this replaced was written from memory rather than from that file: it
-    declared `exempt` a bool where the client sends the list of exempted order
-    rules (a flat 422, so `Enter` saved nothing), `anchor` where the client sends
-    `nudge`, and `figures` where it sends `figs`. Pydantic drops unknown fields
-    silently, so the last two would not have raised — a save that appeared to work
-    and quietly discarded the column nudge and the whole figure track.
+    **Every field must match what `static/js/zones.js` posts**, by name and type. Pydantic
+    drops unknown fields silently, so a misnamed one is a save that appears to work and
+    discards that part of the page.
 
-    **`figs` defaults to `None`, and that is load-bearing.** `save_payload` treats
-    the *presence* of the key as "the figure track was touched": no key means the
-    figure store is not read, not rewritten, not stamped, because `zones blot` keys
-    its rasters off `gt/fig/`'s mtimes and rewriting 252 identical files during
-    ordinary zone keying would stale every training raster. A `list[dict] = []`
-    default would put the key in every dump — and on a figure-less page the store's
-    own refusal ("an empty file would say the opposite") would then block the save
-    outright. `exclude_unset=True` at the call site is the other half.
+    **`figs` must default to `None`.** `save_payload` takes the *presence* of the key to
+    mean the figure track was touched. Without it the figure store is not rewritten, whose
+    mtimes `zones blot` keys its rasters off; and on a page with no figure the store
+    refuses an empty list, which would block the save. `exclude_unset=True` at the call
+    site is the other half.
     """
 
     ref: str
@@ -119,8 +105,8 @@ class Save(BaseModel):
     # --- the figure track, sent only when it was edited ----------------------
     figs: list[dict] | None = None
     fig_ids: str = ""
-    # `{rule_id: the ruling}` — the note is the file, per `figures.load_rule_exempt`.
-    # A bare list is the legacy shape that store still *loads*; nothing sends one.
+    # `{rule_id: the ruling}`, per `figures.load_rule_exempt`. That store also loads a
+    # bare list; nothing sends one.
     fig_exempt: dict[str, str] = {}
 
 
@@ -137,11 +123,8 @@ class Delete(BaseModel):
 @router.post("/save")
 @fetched
 def save(request: Request, body: Save):
-    # `exclude_unset`, so a field the client did not send does not arrive as a
-    # default that means something else. `save_payload` asks `"figs" not in
-    # payload` to decide whether the figure store is touched at all, and every
-    # other field it reads is a `.get` with its own fallback — so what the editor
-    # sent is exactly what it sees.
+    # `exclude_unset`, so a field the client did not send does not arrive as a default that
+    # means something else (`Save`, on `figs`).
     res = ui.save_payload(body.model_dump(exclude_unset=True),
                           _root(request), _cfg(request))
     note = f" · {len(res['errors'])} error(s)" if res["errors"] else ""
@@ -153,12 +136,11 @@ def save(request: Request, body: Save):
 @router.post("/predict")
 @fetched
 def predict(request: Request, body: Predict):
-    """One page per call, the model resident between them. The client drives the
-    loop so it can show progress, exactly as the ink runner does."""
+    """One page per call, the model resident between them; the client drives the loop so
+    it can show progress."""
     root = _root(request)
     r = _ref(body.ref)
-    # The same rule the CLI sweep uses, asked here so a bulk run through the
-    # browser and one through the terminal cannot disagree about what they left
+    # The rule the CLI sweep uses, so the two cannot disagree about what they leave
     # alone.
     why = zn.predict_skip(r, root, body.force, single=body.single)
     if why:

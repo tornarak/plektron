@@ -1,13 +1,11 @@
 """`config/lines.json`: what the line editor draws, and what every key does.
 
-`zones_config.py`'s sibling, and deliberately the same shape — the editor loads
-it, hands it to the browser verbatim as a JS literal, and draws and binds from
-it, so a colour or a keystroke changes in the config and nowhere else.
+`zones_config.py`'s sibling, of the same shape. The editor hands it to the browser verbatim
+as a JS literal and draws and binds from it, so a colour or a keystroke changes in the
+config and nowhere else.
 
-**Validated at load, never met halfway through a session.** A malformed config
-that surfaced as a dead key or an invisible layer three pages into a sitting
-would be indistinguishable from a broken editor, and the human would go looking
-in the wrong place. Everything checkable is checked here and refused by name.
+**Validated at load**: a dead key or an invisible layer met mid-session looks like a broken
+editor. Everything checkable is refused here by name.
 """
 from __future__ import annotations
 
@@ -16,16 +14,14 @@ from pathlib import Path
 
 CONFIG = "config/lines.json"
 
-# The layers the editor actually paints. Held here rather than taken from
-# whatever the file happens to list, because a renamed layer would otherwise
-# vanish from the page in silence — the drawing code asks for these by name.
+# The layers the drawing code asks for by name. Held here because a layer renamed in the
+# file would otherwise vanish from the page in silence.
 REQUIRED_LAYERS = (
     "zone", "line", "line_pick", "band", "band_next", "band_no_zone", "correction",
     "correction_selected", "drag", "ruling_line", "ruling_covered",
     "ruling_zone")
 
-# Likewise: an action the code dispatches on. A config missing one is a key that
-# does nothing, which reads as a broken editor rather than a bad config.
+# Likewise, the actions the code dispatches on.
 REQUIRED_ACTIONS = (
     "save", "delete", "rule_band", "cover_band", "withdraw_ruling", "blot",
     "list", "zoom_in", "zoom_out", "zoom_fit", "frame_band",
@@ -37,13 +33,8 @@ REQUIRED_VIEW = (
 
 
 class ConfigError(ValueError):
-    """A malformed config, raised at load rather than met halfway through.
-
-    **`ValueError`, which `zones_config.ConfigError` already was.** Two classes
-    of one name with two different bases meant whether a malformed editor config
-    was caught or surfaced as a traceback depended on which editor's config it
-    was — the sort of difference nobody discovers until the day it matters.
-    """
+    """A malformed config. A `ValueError`, as `zones_config.ConfigError` must be too, so
+    that both editors' configs are caught alike."""
 
 
 def config_path(root: Path = Path(".")) -> Path:
@@ -90,23 +81,17 @@ def load_config(root: Path = Path(".")) -> dict:
                if not k.startswith("_")}
     bound: dict[str, str] = {}
     for name, key in actions.items():
-        # **An action may be bound to nothing, and that is a real setting.**
-        # `null` or `""` clears the shortcut and leaves the action reachable by
-        # clicking its row in the panel — every row there is a control, not a
-        # legend. Refusing an empty key would make "I do not want this on the
-        # keyboard" unexpressible, and the only way to say it would be deleting
-        # the action, which is how a control disappears from the tool entirely.
+        # `null` or `""` is a real setting: it clears the shortcut and leaves the action
+        # reachable by clicking its row in the panel.
         if key is None or key == "":
             continue
         if not isinstance(key, str):
             raise ConfigError(
                 f"{p}: action {name!r} has key {key!r} — expected a "
                 "KeyboardEvent.key string, or null to bind no key at all")
-        # Shift is expressed by the character for a printable key — `R` against
-        # `r`. A named key has no case to carry it and takes a prefix instead;
-        # refused on a printable one because `Shift+r` names an event that never
-        # arrives (KeyboardEvent.key for that press is `R`), so the binding would
-        # be dead. Same rule as the zone editor's, for the same reason.
+        # A named key takes a `Shift+` prefix. A printable one carries shift in the
+        # character: KeyboardEvent.key for that press is `R`, so `Shift+r` would never
+        # fire. Same rule as the zone editor's.
         if key.startswith("Shift+"):
             bare = key[len("Shift+"):]
             if len(bare) < 2:
@@ -142,12 +127,8 @@ def load_config(root: Path = Path(".")) -> dict:
 
 
 def layer_css(cfg: dict) -> str:
-    """The overlay's stylesheet, generated from the config.
-
-    Generated rather than written beside it: two places naming a colour is how
-    one of them goes stale, and this editor's whole subject is a mark you have to
-    be able to see.
-    """
+    """The overlay's stylesheet, generated from the config, the one place a colour is
+    named."""
     out = []
     for lay in cfg["layers"]:
         sel = f'#ov .ly-{lay["name"]}'

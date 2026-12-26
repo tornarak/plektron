@@ -1,35 +1,26 @@
 /* A selection of places, composed into one map — in the page, for any host.
  *
- * **The composition lives here and nowhere else; the facts do not.** Everything
- * a map is made of that the store can answer about one entity on its own — how
- * big it is, what lies beneath it with a shape, what holds it, how well founded
- * its outline is — arrives precomputed in `atlas.json`
- * (`edition_ui.atlas_data`), each from the Python function that owns the rule.
- * What is done here is only what depends on the *selection*: which members
- * join it, the frame and the sheet, the layers, the pins, the tree and the
- * picture. It used to be the server's (`map_context`), which meant a static
- * host could show one pre-drawn place at a time and nothing else.
+ * **The composition lives here and nowhere else; the facts do not.** What the store can
+ * answer about one entity on its own (its extent, what lies beneath it, what holds it,
+ * what its outline rests on) arrives in `atlas.json` (`edition_ui.atlas_data`), each from
+ * the Python function that owns the rule. Only what depends on the *selection* is done
+ * here.
  *
- * Shapes are asked for by id through `shape(sid)`, synchronously, and a shape
- * not yet in hand reads as empty — so a caller runs `compose` once to learn
- * what it asks for, fetches that, and runs it again. One walk, with no second
- * copy of "which shapes does this map need" to fall out of step with the first.
+ * Shapes are asked for by id through `shape(sid)`, synchronously, and a shape not yet in
+ * hand reads as empty. So a caller runs `compose` once to learn what it asks for, fetches
+ * that, and runs it again; which shapes a map needs is never worked out a second way.
  *
- * Numbers are written exactly as the Python that this replaced wrote them
- * (`fixed`), so a map is the same bytes whichever side drew it.
+ * Numbers are rounded as Python rounds them (`fixed`, `pymod`, `DEG`).
  */
 
 /* --- the projection ---
  *
- * **Equidistant cylindrical, standard parallel per map.** x is longitude scaled
- * by cos of the frame's mid-latitude, y is latitude, so a lat/lon box is a
- * rectangle — the property the whole frame mechanism rests on. It replaced a
- * Lambert azimuthal projection under which the west bound of the Northeast
- * Siberia box projected twice as far out at its southern end as at its northern
- * one; `docs/decisions.md` has the trade. */
+ * **Equidistant cylindrical, standard parallel per map.** x is longitude scaled by cos of
+ * the frame's mid-latitude, y is latitude, so a lat/lon box is a rectangle, which the
+ * frames rest on. `docs/decisions.md` has the trade. */
 
-/* Layer order, back to front. `extents` last because only the highlight paints
-   it, and a highlight under the shapes it picks out would be no highlight. */
+/* Layer order, back to front. `extents` last: only the highlight paints it, and it must
+   lie over the shapes. */
 export const LAYERS = ['land', 'lakes', 'kin', 'members', 'parent', 'subject',
                        'rivers', 'extents'];
 /* Padding round the framed extent, as a fraction of the larger dimension. */
@@ -43,8 +34,8 @@ export const PIN = {r: 0.012, dx: 1.4, dy: 0.5, font: 2.2, flip: 0.72};
 /* Every viewBox is this many units on its longer side, so one decimal place is
    right at every zoom. */
 export const SPAN = 1000.0;
-/* Half a viewBox of margin before a ring is culled as off-frame: a ring whose
-   vertices all sit outside can still cross it. */
+/* Margin, in viewBoxes, before a ring is culled as off-frame: a ring whose vertices all
+   sit outside can still cross it. */
 export const CULL = 1.0;
 
 /* `x * DEG`, not `x * PI / 180`: CPython's `math.radians` multiplies by the
@@ -71,10 +62,9 @@ export function unionBox(boxes) {
           Math.max(...bs.map(b => b[2])), Math.max(...bs.map(b => b[3]))];
 }
 
-/* `f"{v:.{d}f}"`. `toFixed` agrees except on an exact tie, where Python rounds
-   half to even and `toFixed` rounds away from zero — and `x.25` is a tie that
-   real coordinates hit. The tie is found on the exact expansion of the double,
-   which `toFixed` gives to any length, never on `v * 10`, which rounds. */
+/* `f"{v:.{d}f}"`. `toFixed` agrees except on an exact tie (`x.25`), where Python rounds
+   half to even and `toFixed` away from zero. The tie is found on the exact expansion of
+   the double, which `toFixed(60)` gives, never on `v * 10`, which rounds. */
 export function fixed(v, d) {
   const exact = Math.abs(v).toFixed(60);
   const dot = exact.indexOf('.');
@@ -89,8 +79,8 @@ export function fixed(v, d) {
   return (v < 0 ? '-' : '') + s;
 }
 
-/* One decimal, trailing zeros dropped, and never `-0`, which is what a frame's
-   own left edge rounds to and which is legible nowhere. */
+/* One decimal, trailing zeros dropped, and never `-0`, which a frame's own left edge
+   rounds to. */
 export function fmt(v) {
   let s = fixed(v, 1);
   if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
@@ -153,8 +143,7 @@ export class Frame {
     const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs);
     const y0 = Math.min(...ys), y1 = Math.max(...ys);
-    /* The viewBox takes the frame's own aspect and the scale its longer side:
-       a square box padded a wide frame with empty sea above and below. */
+    /* The viewBox takes the frame's own aspect, and the scale its longer side. */
     const wp = Math.max(x1 - x0, MIN_SPAN) * (1 + 2 * PAD);
     const hp = Math.max(y1 - y0, MIN_SPAN) * (1 + 2 * PAD);
     this.scale = SPAN / Math.max(wp, hp);
@@ -171,9 +160,8 @@ export class Frame {
             this.height / 2 + (y - this.cy) * this.scale];
   }
 
-  /* One ring's points, or null if it cannot touch the frame. The cull is the
-     difference between a 130 KB map and an 8 KB one. Per axis, since the
-     viewBox is not square. */
+  /* One ring's points, or null if it cannot touch the frame. The cull keeps the map
+     small. Per axis, since the viewBox is not square. */
   ring(ring) {
     const pts = ring.map(c => this.at(c[0], c[1]));
     if (!pts.length) return null;
@@ -216,9 +204,8 @@ export class Frame {
 
   point(lon, lat) { return this.at(lon, lat); }
 
-  /* A lon/lat box as `[x, y, w, h]` in this frame's units, padded per axis as
-     the sheet is — so the sheet's own box is the whole viewBox. What lets
-     `map.js` re-frame by writing a `viewBox` and projecting nothing. */
+  /* A lon/lat box as `[x, y, w, h]` in this frame's units, padded per axis as the sheet
+     is. It lets `map.js` re-frame by writing a `viewBox` and projecting nothing. */
   rect(box) {
     const pts = edges(box).map(([lon, lat]) => this.at(lon, lat));
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
@@ -238,18 +225,16 @@ export function esc(s) {
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
 }
 
-/* `Frame.paths` output tagged with the entity it belongs to and the *shape's*
-   kind — whether a boundary is a drainage divide, open water or a speaker area
-   is a fact about where the polygon came from, and the entity class cannot
-   say it. The empty string is honest for the coastline, which no record owns. */
+/* `Frame.paths` output tagged with the entity it belongs to and the *shape's* kind: a
+   drainage divide, open water or a speaker area, which the entity class cannot say. Both
+   are empty for the coastline, which no record owns. */
 export const owned = (paths, ent = '', kind = '') => paths.map(d => [d, ent, kind]);
 
-/* One map. **Every path says whose it is**, which is what makes the map
-   answerable: nothing about a path's geometry leads back to a record. Rivers
-   arrive as `[d, order]` so the trunk can be drawn heavier. `view` is the
-   rectangle to open on in sheet units; `data-sheet` is the widest frame the
-   drawing supports. `mark` is the caller's to set — inferring a basin from the
-   shape of a ring is the guess this project refuses. */
+/* One map. **Every path says whose it is**, since nothing about its geometry leads back
+   to a record. Rivers arrive as `[d, order]` so the trunk can be drawn heavier. `view` is
+   the rectangle to open on in sheet units; `data-sheet` is the widest frame the drawing
+   supports. `mark` is the caller's to set: a basin is never inferred from a ring's
+   shape. */
 export function render(frame, layers, pins = [], mark = '', view = null) {
   const of = (ent, kind = '') => (ent ? ` data-ent='${esc(ent)}'` : '')
       + (kind ? ` data-kind='${esc(kind)}'` : '');
@@ -272,9 +257,8 @@ export function render(frame, layers, pins = [], mark = '', view = null) {
   for (const [x, y, label, ent] of pins) {
     parts.push(`<circle class='pin'${of(ent)} cx='${fmt(x)}' cy='${fmt(y)}' r='${fixed(r, 1)}'/>`);
     if (!label) continue;
-    /* Turned inward near the right edge of the *view*: a truncated place name
-       reads as a data problem. `data-x`/`data-y` let `map.js` redo this one
-       decision after a re-frame. */
+    /* Turned inward near the right edge of the *view*, so no name is cut off.
+       `data-x`/`data-y` let `map.js` redo this after a re-frame. */
     const flip = x > vx + vw * PIN.flip;
     parts.push(`<text class='pin-label' data-x='${fmt(x)}' data-y='${fmt(y)}' `
         + `x='${fmt(x + (flip ? -r * PIN.dx : r * PIN.dx))}' `
@@ -282,8 +266,7 @@ export function render(frame, layers, pins = [], mark = '', view = null) {
         + `text-anchor='${flip ? 'end' : 'start'}' `
         + `font-size='${fixed(r * PIN.font, 1)}'>${esc(label)}</text>`);
   }
-  /* Spelled as Python's `json.dumps` spelled it, so the bytes do not depend on
-     which side drew the map. */
+  /* Spaced as Python's `json.dumps` spaces it. */
   const pin = JSON.stringify(PIN).replace(/([:,])/g, '$1 ');
   return `<svg class='map${mark ? ' ' + esc(mark) : ''}' `
       + `viewBox='${fmt(vx)} ${fmt(vy)} ${fmt(vw)} ${fmt(vh)}' `
@@ -296,9 +279,8 @@ export function render(frame, layers, pins = [], mark = '', view = null) {
 const uniq = xs => [...new Set(xs)];
 const kindOf = sid => sid.split(':')[0];
 const hasDoc = d => !!d && Object.keys(d).length > 0;
-/* Python's ordering of `(bool, str, str)` tuples: False first, then by code
-   point. Plain `<` on strings is by UTF-16 unit, which is the same order for
-   everything outside the astral planes, and no name here is in them. */
+/* Orders tuples as Python does: False first, strings by code point. (`<` compares UTF-16
+   units, the same order for every name outside the astral planes.) */
 function cmp(a, b) {
   for (let i = 0; i < a.length; i++) {
     if (a[i] < b[i]) return -1;
@@ -307,13 +289,11 @@ function cmp(a, b) {
   return 0;
 }
 
-/* **A legend for the map: every record it drew, and what holds them** — from
-   the first common ancestor of the selection down through the branches that
-   reach everything drawn, plus the direct children of a chosen node whether
-   drawn or not, which is the drill-down. What is on the map is open, what is
-   merely on offer is folded; a node carrying a selection and a
-   non-geographical child are never folded. Hidden nodes stay, so a click can
-   undo the hiding. */
+/* **A legend for the map: every record it drew, and what holds them**, from the first
+   common ancestor of the selection down, plus the direct children of a chosen node
+   whether drawn or not. What is on the map is open, what is merely on offer is folded; a
+   node carrying a selection and a non-geographical child are never folded. Hidden nodes
+   stay, so a click can undo the hiding. */
 function mapTree(atlas, sel, hidden, order, onMap) {
   const E = atlas.entities, GEO = new Set(atlas.geo_classes);
   const offered = sel.flatMap(i => E[i].children).filter(k => k in E);
@@ -334,8 +314,8 @@ function mapTree(atlas, sel, hidden, order, onMap) {
     const up = E[n].parent;
     if (nodes.has(up)) (kids[up] = kids[up] || []).push(n);
   }
-  /* Non-geographical rows first — a people is an overlay on the containment
-     tree, not another rung of it — then by the name a reader sees. */
+  /* Non-geographical rows first (a people is an overlay on the containment tree, not a
+     rung of it), then by the name a reader sees. */
   const rank = id => [GEO.has(E[id].cls), E[id].canonical, id];
   const byName = ids => [...ids].sort((a, b) => cmp(rank(a), rank(b)));
   const shown = c => [GEO.has(c.cls), !c.selected, c.canonical];
@@ -355,8 +335,7 @@ function mapTree(atlas, sel, hidden, order, onMap) {
   return built.sort((a, b) => cmp(shown(a), shown(b)));
 }
 
-/* What contains every one of these, strictly and nearest first — over the
-   first one's chain, so "the first common ancestor" is one node. */
+/* What contains every one of these, strictly and nearest first. */
 function commonAncestors(atlas, ids) {
   if (!ids.length) return [];
   const E = atlas.entities;
@@ -377,22 +356,17 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
                frames: {order: [], box: {}, own: {}}};
   let known = sel.filter(i => i in E);
   if (!known.length) return out;
-  /* **A `geo:` member joins the selection, unless it was dropped.** The map of
-     a people that names its villages *is* those villages, so they are subjects:
-     pinned, named in the tree as chosen, and each can be taken off again —
-     which is why dismissal has to be said out loud, or this rule re-derives
-     over it. One level, not transitively. */
+  /* **A `geo:` member joins the selection, unless it was dropped**: the map of a people
+     that names its villages *is* those villages. Without `dropped` this rule would put
+     back a member the reader took off. One level, not transitively. */
   known = uniq([...known, ...known.flatMap(i => E[i].refs)
                                   .filter(m => m in E && !dropped.has(m))]);
-  /* A hidden node is drawn and not painted, **and it still frames**: hiding is
-     a question about paint, and a viewport that shrank to whatever stayed
-     painted would move the map under the reader for asking it. */
+  /* A hidden node is drawn and not painted, **and it still frames**, so hiding never
+     moves the map. */
   const live = known.filter(i => !hidden.has(i));
   const boxes = Object.fromEntries(known.map(i => [i, E[i].own]));
   out.drawn = known.filter(i => boxes[i]);
-  /* Everything one step from here, not everything drawn: the map is the
-     authority on what can be highlighted, not on what a reader is about to
-     open. A `geo:` member is drawn and clickable, so it is warmed too. */
+  /* The cards to prefetch: what a reader may open next, not only what is drawn. */
   const warm = new Set(known.flatMap(i => [...E[i].relatives, ...E[i].refs]));
   out.warm = [...warm].filter(w => !known.includes(w)).sort();
 
@@ -411,9 +385,8 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
     return out;
   }
 
-  /* **The frame is the box that holds what is selected, and nothing else** —
-     context is selected, not assumed. A declared `frame:` on the one selected
-     entity still wins: that field says "look at this box" about this map. */
+  /* **The frame is the box that holds what is selected, and nothing else**, unless the
+     one selected entity declares a `frame:`. */
   const cand = solo && E[solo].frame ? [solo] : [];
   let frameBox = cand.map(a => E[a].frame)[0] || null;
   if (!frameBox) frameBox = unionBox(Object.values(boxes));
@@ -428,8 +401,7 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
                                   .map(([i, b]) => [i, rectStr(frame.rect(b))])),
   };
 
-  /* **Every record the map draws, collected as it is drawn** — the tree is a
-     legend for this picture, so it is built from it and not from a second walk. */
+  /* Every record the map draws, collected as it is drawn; the tree is built from it. */
   const onMap = new Set();
   const own = (paths, ent = '', kind = '') => {
     if (ent) onMap.add(ent);
@@ -444,8 +416,7 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
     const doc = shape(id);
     if (hasDoc(doc)) layers[name] = own(frame.paths(doc));
   }
-  /* Siblings before the parent outline before the subject — and only for a
-     single subject: once several are on the map the selection is the context. */
+  /* Siblings, only for a single subject: with several, the selection is the context. */
   const up = solo ? E[solo].parent : '';
   const kin = up && E[up] ? E[up].children.filter(k => k !== solo && E[k].shapes.length) : [];
   if (kin.length) layers.kin = kin.flatMap(k => drawShapes(k));
@@ -455,19 +426,16 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
     layers.parent = drawShapes(holder);
     out.parent = {id: holder, ...E[holder]};
   }
-  /* **An inherited extent is drawn as what it is: someone else's outline,
-     dashed.** A subgroup with no shape and no village — the Reindeer Chukchi,
-     the Kavraˊlɪt — is framed on its people's extent (`_basis` says
-     `inherited`), and that people is reached by `part-of:`, which the holder
-     above never sees: it climbs `within:`. So the map framed the right box and
-     drew nothing in it, under a caption naming an extent that was not there.
-     Context and not subject, because it bounds the subgroup without being a
-     boundary anybody claimed for it. */
+  /* **An inherited extent is drawn as someone else's outline, dashed.** A subgroup with no
+     shape and no village (the Reindeer Chukchi) is framed on its people's extent
+     (`_basis` says `inherited`), reached by `part-of:`, which the holder above never
+     sees: it climbs `within:`. Context and never subject, because nobody claimed that
+     boundary for the subgroup. */
   const lent = new Set(live.map(i => E[i].basis).filter(b => b.kind === 'inherited')
                            .map(b => b.id)
                            .filter(id => id in E && id !== holder && !known.includes(id)));
   for (const id of lent) layers.parent = [...(layers.parent || []), ...drawShapes(id)];
-  /* A place drawn twice is drawn once, as the subject. */
+  /* `drawn` keeps a subject from being drawn again as a member. */
   const drawn = new Set(), subject = [];
   for (const i of known)
     for (const sid of E[i].shapes) {
@@ -485,15 +453,14 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
       members.push(...own(frame.paths(shape(sid)), ent, kindOf(sid)));
     }
   if (members.length) layers.members = members;
-  /* The subjects' own drainage, or — when not one has a shape — the holder's. */
+  /* The subjects' own drainage, or the holder's when no subject has a shape. */
   if (known.some(i => E[i].shapes.length)) {
     const rivers = known.flatMap(i => E[i].shapes.flatMap(sid => frame.rivers(shape(sid))));
     if (rivers.length) layers.rivers = rivers;
   } else if (holder && E[holder].shapes.length) {
     layers.rivers = E[holder].shapes.flatMap(sid => frame.rivers(shape(sid)));
   }
-  /* Every descendant no other layer identifies, as an extent — transparent
-     until the highlight paints it. */
+  /* Every descendant no other layer identifies, transparent until highlighted. */
   const extents = [], seen = new Set();
   for (const i of known)
     for (const [ent, box] of E[i].extents) {
@@ -515,8 +482,8 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
     }
 
   out.tree = mapTree(atlas, known, hidden, order, onMap);
-  /* `basin` off the shape's type, for every live subject — and `every` on an
-     empty list is true, so emptiness is tested first. */
+  /* `basin` where every live subject's shape is a watershed. `every` on an empty list is
+     true, so emptiness is tested first. */
   const shapes = live.flatMap(i => E[i].shapes);
   const mark = shapes.length && shapes.every(s => s.startsWith('watershed:')) ? 'basin' : '';
   out.svg = render(frame, layers, pins, mark, view);
@@ -525,21 +492,19 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
 
 /* --- the pane --- */
 
-/* What `edition/_map.html` was. Every interpolation goes through `esc`, and the
-   SVG is the one piece that is markup by design. */
+/* The pane's markup. Every string from the store goes through `esc`. */
 export function paneHtml(ctx, base, atlas) {
-  /* Each entry's address is the one the atlas records (`addresses.entity`), never
-     one built here from its id. */
+  /* Each entry's address is the one the atlas records (`addresses.entity`), never one
+     built here from its id. */
   const ref = id => {
     const e = atlas && atlas.entities[id];
     return e && e.path ? `${base}/${e.path}` : '';
   };
   let h = '';
-  /* Who to fetch, which is not the set of `data-ent`s below: those are what can
-     be highlighted. */
+  /* Whose cards to fetch, beyond the `data-ent`s below. */
   if (ctx.warm.length) h += `<span hidden class='warm' data-warm='${esc(ctx.warm.join(' '))}'></span>`;
-  /* What the map accepted, which is not what was asked for: the click falls
-     back to the card when its place is not in here. */
+  /* What the map accepted, not what was asked for: a click opens the card when its place
+     is not in here. */
   h += `<span hidden class='drawn' data-drawn='${esc(ctx.drawn.join(' '))}' `
      + `data-sel='${esc(ctx.subjects.map(s => s.id).join(' '))}'></span>`;
   if (!ctx.subjects.length) return h + `<p>No entry for <code>${esc(ctx.ident)}</code>.</p>`;
@@ -557,9 +522,8 @@ export function paneHtml(ctx, base, atlas) {
           + `${esc(ctx.parent.canonical)}</a>` : ''}</div>`;
     h += ctx.svg;
   }
-  /* **The name toggles, the `¶` reads, the `●` paints.** A fold is a
-     `<details>`, which opens with no script; `data-fold` is what `map.js`
-     reopens it by after a repaint. */
+  /* **The name toggles, the `¶` reads, the `●` paints.** `data-fold` is what `map.js`
+     reopens a fold by after a repaint. */
   const node = n => {
     const id = esc(n.id), href = esc(ref(n.id));
     let li = `<li class='${n.selected ? 'sel' : ''} ${n.hidden ? 'off' : ''}'>`
@@ -579,17 +543,16 @@ export function paneHtml(ctx, base, atlas) {
     }
     return li + '</li>';
   };
-  /* `data-frames` is the frame rule's answer — candidates in order plus each
-     subject's own box, all in sheet units — so hiding is a `viewBox` rewrite. */
+  /* `data-frames` is the frame rule's answer for `map.js`: candidates in order plus each
+     subject's own box, all in sheet units. */
   if (ctx.tree.length)
     h += `<div class='ent-tree map-tree' data-frames='${esc(JSON.stringify(ctx.frames))}'>`
        + `<ul>${ctx.tree.map(node).join('')}</ul></div>`;
   return h;
 }
 
-/* The caption says how well founded the outline is, and the last branch tests
-   its kind rather than assuming it: a caption that asserts on behalf of kinds
-   it has never heard of renders a lie with no error. */
+/* The caption says what the outline rests on (`edition_ui._basis`). Each kind is named; an
+   unknown one says nothing, never another kind's claim. */
 function basisHtml(b) {
   const more = b.more ? ` and ${b.more} more` : '';
   switch (b.kind) {

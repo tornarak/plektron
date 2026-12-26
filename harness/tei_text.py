@@ -1,8 +1,7 @@
 """A generated page's text as the page prints it.
 
-**Imports nothing from this package**, so the renderer and the gate can share
-it: `tei_html` reaches the CLI through `edition_ui`, and `validate` is imported
-by the CLI, so neither can import the other.
+**Imports nothing from this package**, so `tei_html` and `validate`, neither of which can
+import the other, can share it.
 """
 from __future__ import annotations
 

@@ -1,19 +1,14 @@
 """`harness lexicon` — the edition lexicon, its reports, and the gloss dictionary.
 
-Two halves under one group, and the split is worth naming because the group used
-to be only the first. **The reports** are frequency arms over restored ground
-truth in `gt/ocr/` — misses to file, forms to compare against, marks, affixes,
-n-grams — plus `glosses`, which reads `tei/` instead and says so in its
-help rather than letting the group heading imply one store. They are report-only
-and exit 0. `conflicts` is the only one that consults a *ruling*,
-`config/marks_exempt.json`; it is here rather than beside `proposal marks` because
-the exemptible question is about the corpus, not about a reader.
+**The reports** are frequency arms over restored ground truth in `gt/ocr/`, plus
+`glosses`, which reads `tei/`. They are report-only and exit 0. `conflicts` is the only
+one that consults a *ruling*, `config/marks_exempt.json`; it is not beside `proposal
+marks` because what may be exempted is the corpus's spelling, never a reader's.
 
-**The store** is `new` / `check` / `show` / `ratify`, over `edition/lexicon/`, and takes
-the `--commit` discipline every authored store takes. It is thin on purpose: an
-entry holds an editor's note and nothing else, because everything else a card
-shows — the pronunciation, the attesting pages, the glosses the book prints — is
-derived on every load. See `harness/lexicon.py`.
+**The store** is `new` / `check` / `show` / `ratify` / `link`, over `edition/lexicon/`.
+An entry holds what an editor wrote and nothing else: the rest of a card (the
+pronunciation, the attesting pages, the glosses the book prints) is derived on every
+load. See `harness/lexicon.py`.
 """
 from __future__ import annotations
 
@@ -147,12 +142,8 @@ def register(cli):
                "unglossed vocabulary belongs in one call — `lexicon lookup kelet "
                "vairgin kulu` is one index build answering three questions, where "
                "three calls are three builds")
-    # **The metavar carries the arity, because `-h`'s usage line is where a caller
-    # reads it.** This was `QUERY`, and the prose two lines up saying "several are
-    # an OR" did not survive the contradiction: readers on the 2-003..2-022 and
-    # 2-023.. batches looked up forms one command at a time, paying a fresh index
-    # build each, which is the plural convention this repo already applies to refs
-    # losing to a singular noun in the usage line.
+    # The metavar carries the arity: a caller reads it off `-h`'s usage line, and a bare
+    # `QUERY` had readers looking up one form a command, an index build each.
     arg(p, "queries", nargs=-1, required=True, metavar="QUERY [QUERY ...]")
     opt(p, "--min-pages", type=int, default=1,
         help="withhold the key from a word attested on fewer pages than this. "
@@ -299,8 +290,7 @@ def run_new(a) -> int:
         return 1
     extra = f"- see: {lex.norm_form(a.see)}\n" if a.see else ""
     text = LEX_TEMPLATE.format(form=form, extra=extra)
-    # Parsed before it is written, as `entity new` does: a bad `--see` fails as
-    # a message rather than as a file the next `check` has to explain.
+    # Parsed before it is written, so a bad `--see` fails as a message.
     lex.parse(text, where=str(p))
     if a.commit:
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -354,10 +344,9 @@ def run_ratify(a) -> int:
             continue
         p = Path(rec["path"])
         text = p.read_text(encoding="utf-8")
-        # Through the store's own field writer, not a substring replace: the
-        # parser accepts `- status:proposed` without the space and reads fields
-        # only above the first `## section`, so a literal search could land in
-        # the editor's note and report a ratification that never happened.
+        # The store's own field writer, never a substring replace: the parser accepts
+        # `- status:proposed` without the space and reads fields only above the first
+        # `##`, so a literal search could land in the note and ratify nothing.
         new = lex.set_status(text, "ratified", where=str(p))
         if new == text:
             raise ValueError(f"{p}: status was already `ratified` in the file "
@@ -466,8 +455,6 @@ def run_ipa(a) -> int:
 
 
 def run_misses(a) -> int:
-    # `--common`'s range is the parser's, per VERBS.md's Conventions: 0 is a
-    # legible request (cut nothing) and a negative is not a count at all.
     with progress("reading the corpus") as tick:
         rep = suggest_lexicon(a.root, common=a.common, tick=tick)
     out(a, rep)
@@ -510,14 +497,9 @@ def run_propose(a) -> int:
 
 
 def _emit(a, fn) -> int:
-    """The five frequency arms and `glosses`, each one call over a whole store.
+    """The reports registered through `add`, each one call over a whole store.
 
-    **Every `fn` here takes `tick`, and that is a condition of registering one
-    through `add`** rather than something this checks: the reports differ in what
-    they count and not in what they walk, so an arm that could not report its
-    progress would be the one silent verb in a group whose every other member is
-    the same sweep under a different tally.
-    """
+    Every `fn` must take `tick`; nothing here checks it."""
     with progress("reading the corpus") as tick:
         rep = fn(a.root, tick=tick)
     out(a, rep)

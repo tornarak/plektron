@@ -1,20 +1,15 @@
-{# The pieces of a chapter's body, as macros because `edition._chapter_body`
-   assembles the body in Python — a paragraph running across a leaf break is
-   joined there, with the page mark set inside it, which a template looping over
-   leaves cannot do. Reached as a module, `_ann_macro`'s reason: one definition of
-   what each piece looks like. #}
+{# The pieces of a chapter's body, as macros because `edition._chapter_body` assembles the
+   body in Python: a paragraph running across a leaf break is joined there, with the page
+   mark set inside it. #}
 
-{# The page mark, Project Gutenberg's: set inline exactly where the leaf turns —
-   mid-sentence, where it does — and drawn in the right margin. Every redirect
-   into the chapter lands on it, so it is emitted for every leaf, text or not.
-   The printed folio where one is known, else the scan ref; neither is derivable
-   from the other, so the title names both.
+{# The page mark, set inline exactly where the leaf turns and drawn in the right margin.
+   Every redirect into the chapter lands on it, so it must be emitted for every leaf,
+   text or not. The printed folio where one is known, else the scan ref; neither is
+   derivable from the other, so the title names both.
 
-   **The printed page break, for a machine as well as a reader**: an empty
-   `doc-pagebreak` (DPUB-ARIA) labelled with the folio, which is what an EPUB page
-   list points at and a screen reader announces. Its own element, because the
-   role is a separator and may not hold the links beside it; only where a folio
-   is known, since a page list names printed pages and a plate prints none. #}
+   The empty `doc-pagebreak` (DPUB-ARIA), labelled with the folio, is what an EPUB page
+   list points at and a screen reader announces. Its own element, because the role is a
+   separator and may not hold links; only where a folio is known. #}
 {% macro leafmark(l) -%}
 <span class='leaf-at'>{% if l.folio %}<span role='doc-pagebreak' id='{{ l.folio_anchor }}'
    aria-label='{{ l.folio }}'></span>{% endif
@@ -23,10 +18,9 @@
    target='_blank' rel='noopener' title='scan of leaf {{ l.ref }}'>🗗</a></span>
 {%- endmacro %}
 
-{# The part of a shared leaf that is the neighbouring chapter's: kept, greyed, and
-   a link there. The label is the link and not the block: the text holds links of
-   its own, and anchors do not nest. A neighbour served a leaf at a time has no page
-   to link to, so its label names it and goes nowhere. #}
+{# The part of a shared leaf that is the neighbouring chapter's: kept, greyed, and a link
+   there. The label is the link and not the block, since anchors do not nest. A neighbour
+   served a leaf at a time has no page to link to. #}
 {% macro other(html, l, where) %}
 <div class='other-chapter {{ where }}'>
   {% set label %}{{ "← from" if where == "before"
@@ -52,8 +46,7 @@
     {% if p.caption %}<figcaption>{{ p.caption|safe }}</figcaption>{% endif %}
   </figure>
   {% endfor %}
-{# A blank says nothing, and a line saying so reads as text left in the chapter. Its
-   mark in the margin still reaches the scan. #}
+{# A blank says nothing; its mark in the margin still reaches the scan. #}
 {% elif l.leaf_kind != 'blank' %}
   <p class='leaf-gap'><span class='leaf-tag'>{{ l.leaf_kind or 'not a text page' }}</span>
   <a href='{{ l.page_url }}'>leaf {{ l.ref }}</a></p>

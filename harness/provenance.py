@@ -1,40 +1,22 @@
 """What made an `mz/` file, written so a machine can read it back.
 
-**Imports nothing from this package** but `ns.py`, which is itself a leaf — so
-this cannot join an import cycle either, and `zones`, `figures`, `recognize` and
-`generate` may all take it at module scope. `refs.py`'s docstring has the
-reasoning; the constraint is checked by `test_leaf_modules.py`, which holds this
-module to importing leaves and nothing else.
+**Imports nothing from this package** but `ns.py`, itself a leaf, so any module may take it
+at module scope (`refs.py`'s docstring; checked by `test_leaf_modules.py`).
 
-**Why it exists.** Every `mz/` store already carried *something* about its
-producer, and no two carried it alike. `mz/zones/` and `mz/ocr/` wrote a
-`<Processing>` block from four hand-built places with no shared writer;
-`mz/fig/` wrote a bare `f"{model_path} sha256:{sha[:16]} device:{dev}"` from a
-fifth and a rule description from a sixth; `mz/tei/` wrote an XML comment, which
-is invisible to XPath, to `tei validate` and to every consumer. Six spellings of
-one fact is six chances for a file to be written without it, and nothing could
-count them because nothing could read them.
+The one writer and the one reader of this record. Every store carries the same fields, so
+that `census` can count them.
 
-**`kind` is the load-bearing field**, and it is why this is a record rather than
-a format. A `mz/fig/` page from `fig propose` is derived from the scanner's own
-MRC segmentation — a *rule* — and a page from `fig predict` is a model's guess.
-Both are proposals and neither outranks a human, but they are different kinds of
-witness, and the store had no way to say which it held. That gap is exactly what
-`train score fig --model M` exploited: it accepted a checkpoint, named it in the report
-and never loaded it, so the report answered a question about a model from a store
-that might hold no model's work at all. A reader that must ask which producer
-spoke is a reader that will assume.
+**`kind` is the load-bearing field.** A `mz/fig/` page from `fig propose` is a *rule*'s
+output, derived from the scanner's own MRC segmentation; one from `fig predict` is a
+*model*'s guess. Both are proposals and neither outranks a human, but they are different
+kinds of witness, and a report on a model must not be answered from a rule's files.
 
 **A machine-readable block declares itself.** `processingStepSettings` opens with
-`harness: 1`; a block without it is legacy free text and `read_producer` returns
-`None` for it rather than scraping `model:` out of prose. That is deliberate and
-it is what makes the census an instrument: before the backfill the old blocks
-must read *unwitnessed*, or the number cannot move and the backfill cannot be
-told from a no-op.
+`harness: 1`; a block without it is free text, and `read_producer` returns `None` for it
+rather than scraping `model:` out of prose. Such a file counts as *unwitnessed*.
 
-**Nothing here writes the output's own hash.** `sha256` is the *model file's*,
-which is what makes two runs comparable; a digest of the file it is sitting in
-would restate the file and witness nothing.
+**Nothing here writes the output's own hash.** `sha256` is the *model file's*, which is what
+makes two runs comparable; a digest of the file it sits in would witness nothing.
 """
 from __future__ import annotations
 
@@ -48,16 +30,12 @@ from .ns import ALTO_NS, TEI_NS
 SCHEMA = "1"
 
 #: The two kinds of witness. A `rule` derives its output from a stated input by a
-#: deterministic procedure (the PDF's own image placements, the keyed zone
-#: labels); a `model` inferred it from a raster. Neither ranks above a human, and
-#: `#mz` is what both write — but a rule is reproducible from its input and a
-#: model is reproducible only from its checkpoint, so the two are not one thing.
+#: deterministic procedure and is reproducible from that input; a `model` inferred it from
+#: a raster and is reproducible only from its checkpoint. Both write `#mz`.
 KINDS = ("model", "rule")
 
-#: What the settings string cannot contain, because it is what separates fields.
-#: Refused at serialization rather than escaped: no path or device in this corpus
-#: holds one, so an escape would be untested machinery guarding nothing, while a
-#: refusal names the day it stops being true.
+#: What separates fields in the settings string. A value holding one is refused at
+#: serialization, not escaped.
 _FORBIDDEN = ("; ", "\n", "\r")
 
 _IN = "in."
@@ -68,12 +46,9 @@ class Producer:
     """One act that produced one file. Two of these where two acts did.
 
     `step` is the invocation as a human would type it, **including any flag that
-    changes the output** — `harness zones predict --decode raw` and `--decode dp`
-    are different producers and the store has to say which spoke. That asymmetry
-    once cost a corpus-wide sweep: only the dp arm named its decoder, so a raw
-    file was silent, and a re-prediction under the default decoder replaced a
-    dp-decoded store while the ~20% fall in zone count was read as a property of
-    the rasters.
+    changes the output**, defaults included: `harness zones predict --decode raw` and
+    `--decode dp` are different producers, and a file that names no decoder hides which
+    one replaced the other.
     """
 
     step: str                       # "harness zones predict --decode dp"
@@ -86,12 +61,8 @@ class Producer:
     inputs: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        # **Inputs are strings on construction, not at serialization.** They are
-        # written as text and read back as text, so a record built with
-        # `paragraph_cuts=3` and the same record read off disk have to *be* the
-        # same record — otherwise every round-trip test compares unequal for a
-        # reason that has nothing to do with what is being tested, and the
-        # obvious repair is to weaken the comparison.
+        # Strings on construction, not at serialization, so a record built with
+        # `paragraph_cuts=3` equals the same record read off disk.
         object.__setattr__(self, "inputs",
                            {str(k): str(v) for k, v in (self.inputs or {}).items()})
         if self.kind not in KINDS:
@@ -101,10 +72,7 @@ class Producer:
                              "producer that does not name itself witnesses "
                              "nothing")
         if self.kind == "model":
-            # The refusal `zones.predict` already made for its own callers,
-            # moved to where every writer meets it. A file written with
-            # `sha256: ""` carries provenance that is present, well-formed and
-            # says nothing, which is worse than absent: it reads as recorded.
+            # `sha256: ""` would say nothing and read as recorded, worse than absent.
             if not self.model or not self.sha256:
                 raise ValueError(
                     f"{self.step}: kind='model' needs both model and sha256 — a "
@@ -118,7 +86,7 @@ class Producer:
 
     @property
     def description(self) -> str:
-        """The human sentence, and the exact string the six writers already wrote."""
+        """The human sentence."""
         return f"{self.label}, {self.step}"
 
     def settings(self) -> dict[str, str]:
@@ -164,10 +132,8 @@ def _decode(text: str) -> Producer | None:
             inputs={k[len(_IN):]: v for k, v in fields.items()
                     if k.startswith(_IN)})
     except (KeyError, ValueError):
-        # A block that opens with our marker but will not reconstruct is
-        # corrupt, not legacy. Same answer either way — unwitnessed — because
-        # the census counts what can be *read*, and a half-parsed producer
-        # reported as present is the fluent nonsense this file is against.
+        # Our marker, but corrupt: unwitnessed too, since the census counts what can be
+        # *read*.
         return None
 
 
@@ -175,16 +141,10 @@ def _decode(text: str) -> Producer | None:
 
 
 def kraken_version() -> str:
-    """The pinned recognizer/segmenter version, read rather than written down.
+    """The installed recognizer/segmenter version, never a constant.
 
-    A constant here would be a second home for a number `uv.lock` already fixes,
-    and the whole point of recording it is to be able to tell a file written
-    before an upgrade from one written after.
-
-    **From the installed distribution's metadata, not `kraken.__version__`** —
-    the package does not define that attribute, so a `getattr(..., 'unknown')`
-    reads `unknown` forever while looking like it works. That is the shape of
-    failure this whole module is against, and it turned up on the first call.
+    From the distribution's metadata, not `kraken.__version__`, which the package does not
+    define: a `getattr(..., 'unknown')` would read `unknown` forever.
     """
     from importlib.metadata import PackageNotFoundError, version
 
@@ -197,8 +157,8 @@ def kraken_version() -> str:
 def alto_processing(p: Producer, ident: str = "OCR_0"):
     """`<Processing>` for a hand-built ALTO tree. Caller appends to `<Description>`.
 
-    Matches kraken's own ALTO template field for field, so the two paths into
-    these stores produce one shape and `read_producer` needs one parser.
+    Matches kraken's own ALTO template field for field, so `read_producer` needs one
+    parser for this and `kraken_step`.
     """
     from lxml import etree
 
@@ -214,11 +174,8 @@ def alto_processing(p: Producer, ident: str = "OCR_0"):
 def kraken_step(p: Producer, ident: str | None = None):
     """The same record as a `kraken.containers.ProcessingStep`.
 
-    Two of the six writers hand their step to `kraken.serialization.serialize`
-    rather than building the element themselves. kraken's ALTO template renders
-    `settings` as `k: v` joined by `'; '` — identical to `alto_processing` — so a
-    file written either way reads back the same, which is the property that lets
-    the two paths coexist without a second parser.
+    For the writers that go through `kraken.serialization.serialize`, whose ALTO template
+    renders `settings` as `k: v` joined by `'; '`, identical to `alto_processing`.
     """
     from kraken.containers import ProcessingStep
 
@@ -233,81 +190,48 @@ def kraken_step(p: Producer, ident: str | None = None):
 def tei_appinfo(p: Producer):
     """`<appInfo>` for a TEI `<encodingDesc>`. Caller appends or serializes it.
 
-    Not an XML comment, which no XPath reaches and no schema constrains. TEI has
-    an element for exactly this and it is not optional-in-spirit: the pages are
-    the corpus, and a fact that only a text search can find is a fact the corpus
-    does not carry.
+    Never an XML comment, which no XPath reaches and no schema constrains.
     """
     from lxml import etree
 
-    # `nsmap` so this serializes with TEI as the *default* namespace rather than
-    # under a generated `ns0:` prefix. The two are equivalent to a parser and not
-    # to a person, and this element lands in a file humans read.
+    # `nsmap` so this serializes with TEI as the *default* namespace, not under a
+    # generated `ns0:` prefix.
     info = etree.Element(f"{{{TEI_NS}}}appInfo", nsmap={None: TEI_NS})
     app = etree.SubElement(info, f"{{{TEI_NS}}}application", {
         "ident": p.step.replace(" ", "-"), "version": p.version})
-    # `<label>` then `<p>`, which is TEI's own content model for `application`
-    # (`model.labelLike*, model.pLike*`) — the settings go in a paragraph rather
-    # than a `<note>`, which the schema does not admit here.
+    # `<label>` then `<p>`, TEI's content model for `application`; a `<note>` is not
+    # admitted here.
     etree.SubElement(app, f"{{{TEI_NS}}}label").text = p.description
     etree.SubElement(app, f"{{{TEI_NS}}}p").text = _encode(p)
     return info
 
 
 def encode(p: Producer) -> str:
-    """The producer as the flat `k: v; …` string both serializations carry.
-
-    Public because a **third** carrier needs it and is not XML: `scans/` is `#mz`
-    too, and every cut raster carries this string in a PNG `tEXt` chunk — a raster
-    copied out of the tree leaves its manifest behind, so the file has to say what
-    made it on its own. The ALTO and TEI writers below wrap this; `harness/scans.py`
-    writes it into a chunk and reads it back with `decode`. Exposing the encoder is
-    what keeps that from becoming a fourth spelling of the same fact, which is the
-    whole thing this module exists to prevent.
-    """
+    """The producer as the flat `k: v; …` string every carrier holds: ALTO, TEI, and a
+    raster's PNG `tEXt` chunk (`png_meta`), since a raster copied out of the tree must
+    still say what made it."""
     return _encode(p)
 
 
 def decode(text: str) -> Producer | None:
-    """One settings string back to a record, or `None` if it is not one of ours.
-
-    `encode`'s inverse, public for its reason. `None` covers both a block written
-    before this vocabulary and one written by something else — the right
-    conflation, since the census counts what can be *read*.
-    """
+    """`encode`'s inverse, or `None` if the string is not one of ours."""
     return _decode(text)
 
 
 # --------------------------------------------------------------- reading
 
 
-#: The PNG `tEXt` keyword a raster's producer is written under. Here rather than in
-#: `harness/scans.py` because the *reader* below has to know it and this module may
-#: not import that one — `scans` imports this. PNG keywords are Latin-1 and at most
-#: 79 characters, which `harness` satisfies and a URI would not.
+#: The PNG `tEXt` keyword a raster's producer is written under. PNG keywords are Latin-1
+#: and at most 79 characters.
 PNG_KEY = "harness"
 
 
 def png_meta(p: Producer):
     """The producer as a PNG `tEXt` chunk: one encoded string under one keyword.
 
-    One chunk rather than one per field, so what a raster carries is byte-for-byte
-    what an ALTO's `processingStepSettings` carries and `decode` reads either. The
-    separator rule and the refusal of a value containing it are `Producer.settings`',
-    enforced there — this adds no escaping of its own, because two escapings of one
-    format is how a round trip stops being one.
-
-    **Here rather than in `harness/scans.py`, for `PNG_KEY`'s own reason.** This
-    was that module's private helper while `scans/` was the only stamped raster
-    store, which made it the only module that *could* stamp one — and the derived
-    farms a human actually ratifies against (`w-blotted/`, `w-figs-blotted/`,
-    `fig-crops/`, the review crops and sheets) went out unstamped for want of a
-    writer they could reach. The keyword, the encoder, the writer and the reader
-    are now one module, which is the arrangement that stops a fifth spelling.
-
-    PIL is imported here rather than at module scope: this module is a leaf that
-    `zones`, `figures`, `recognize` and `generate` all take at import time, and a
-    function nobody calls should not cost them an image library.
+    One chunk rather than one per field, so `decode` reads a raster and an ALTO alike.
+    Every raster store stamps through here: `scans/`, the painted farms, the review images.
+    PIL is imported here so that importing this leaf module does not cost an image library.
     """
     from PIL.PngImagePlugin import PngInfo
 
@@ -317,17 +241,8 @@ def png_meta(p: Producer):
 
 
 def digest(path: str | Path) -> str:
-    """SHA-256 of a file, read in blocks.
-
-    Public and here because the *input* side needs it in more than one place now:
-    `scans extract` digests the PDF a raster was cut from, and every derived farm
-    below it digests the master it was painted from. Both are answering the one
-    question this module exists for — what byte sequence did this come out of —
-    and answering it with two private helpers is how the answers stop matching.
-
-    Blocks rather than one read: the masters run to a few MB and there are 832 of
-    them, and a whole-file read of each is memory spent for nothing.
-    """
+    """SHA-256 of a file, read in blocks: the PDF a raster was cut from, or the master a
+    derived farm was painted from."""
     import hashlib
 
     h = hashlib.sha256()
@@ -340,16 +255,12 @@ def digest(path: str | Path) -> str:
 def read_producers(path: str | Path) -> list[Producer]:
     """Every machine-readable producer in one file, in wire order.
 
-    A page carries more than one where more than one act made it: `ocr predict`
-    segments and then recognizes, with a different model in each, and collapsing
-    the pair would lose whichever was asked about. Legacy blocks are absent from
-    this list rather than approximated — see the module docstring.
+    A page carries more than one where more than one act made it: `ocr predict` segments
+    and then recognizes, with a different model in each. Free-text blocks are absent from
+    this list (see the module docstring), and so is everything in an unreadable file.
 
-    **Three carriers, one question.** ALTO's `processingStepSettings`, TEI's
-    `appInfo`, and a PNG `tEXt` chunk — because `scans/` is `#mz` too and a cut
-    raster says what it was cut from. Dispatching here rather than at the call
-    site is what lets `census` count a raster store without learning a second way
-    to ask; a `.png` carries exactly one producer, there being one act that cuts it.
+    Three carriers: ALTO's `processingStepSettings`, TEI's `appInfo`, and a PNG `tEXt`
+    chunk, which holds exactly one producer.
     """
     from lxml import etree
 
@@ -377,10 +288,8 @@ def read_producers(path: str | Path) -> list[Producer]:
 def read_producer(path: str | Path) -> Producer | None:
     """The **last** producer in the file, or `None`.
 
-    Last rather than first because the acts are written in the order they
-    happened, so the last one is what shaped the payload a reader is holding —
-    on an `ocr predict` page that is the recognizer, not the segmenter that fed
-    it. Ask `read_producers` where both matter.
+    Acts are written in the order they happened, so on an `ocr predict` page this is the
+    recognizer, not the segmenter. Ask `read_producers` where both matter.
     """
     got = read_producers(path)
     return got[-1] if got else None
@@ -393,44 +302,28 @@ def witnessed(path: str | Path) -> bool:
 
 # --------------------------------------------------------------- the census
 
-#: Each `#mz` store as `(row, glob)` — the name the census reports it under, and
-#: one glob **relative to the repo root** that enumerates it. Every store a model
-#: or a rule writes is here; the authored stores are not, because a human's own
-#: file is witnessed by `@resp` and by the fact that a human wrote it.
-#:
-#: The glob carries its own directories rather than the row naming one, because
-#: four of these stores are a shape and not a directory — `review/1-048/crops/`
-#: is one of 718 — and a row per ref would bury the count this exists to show.
+#: Each `#mz` store as `(row, glob)`: the name the census reports it under, and one glob
+#: relative to the root given to `census`. A glob and not a directory, because the review
+#: stores are one directory per ref. The authored stores are not here: a human's own file
+#: is witnessed by `@resp`.
 MZ_STORES = (("mz/zones", "mz/zones/*.xml"), ("mz/ocr", "mz/ocr/*.xml"),
              ("mz/fig", "mz/fig/*.xml"),
              # The edition itself: a rule's join, rebuilt on every run, so it
              # names its producer like any derived store (`generate._producer`).
              ("tei", "tei/*-[0-9]*-[0-9]*.xml"),
-             # **`scans/` is `#mz` and belongs in the count.** It is not under
-             # `mz/` because it predates that split and every path in the repo
-             # names it, but it is a rule's output like the rest: cut from the
-             # PDFs' own layers by a deterministic procedure. Leaving it out
-             # would make the census answer "everything is witnessed" about a
-             # corpus whose largest derived store says nothing. Top-level glob,
-             # so the farms underneath it are not walked twice.
+             # `scans/` is `#mz` though not under `mz/`: a rule's output, cut from the
+             # PDFs' own layers. Top-level glob, so the farms under it are not walked
+             # twice.
              ("scans", "scans/*.png"),
-             # **The painted and cut farms, which is where a ratification is
-             # actually performed.** The link farms (`w-ocr/`, `w-figs/`, the
-             # leaf kinds) are deliberately absent: a symlink resolves to its
-             # master and would count that file a second time under another
-             # name, inflating the census with copies of one witness. These four
-             # hold real files that no master's chunk describes — a composite of
-             # several stores, or a cut from one — and are the population the
-             # `#gt` stores were minted against.
+             # The painted and cut farms, real files that no master's chunk describes.
+             # Never the link farms (`w-ocr/`, `w-figs/`, the leaf kinds): a symlink
+             # resolves to its master and would count one witness twice.
              ("scans/w-blotted", "scans/w-blotted/*.png"),
              ("scans/w-blotted-edit", "scans/w-blotted-edit/*.png"),
              ("scans/w-figs-blotted", "scans/w-figs-blotted/*.png"),
              ("scans/fig-crops", "scans/fig-crops/*.png"),
-             # The review images are swept by `ocr clean` and rebuilt on demand,
-             # so these rows read 0 for most of a corpus's life. Counted anyway:
-             # a store left out because it is usually empty is a store nobody
-             # notices is unwitnessed on the day it is full, and full is exactly
-             # when a human is looking at it.
+             # The review images are swept by `ocr clean`, so these rows often read 0.
+             # Counted anyway: they are full exactly when a human is ratifying off them.
              ("review/*/crops", "review/*/crops/*.png"),
              ("review/*/sheets", "review/*/sheets/*.png"),
              ("review/*/zoom", "review/*/zoom/*.png"),
@@ -442,18 +335,11 @@ MZ_STORES = (("mz/zones", "mz/zones/*.xml"), ("mz/ocr", "mz/ocr/*.xml"),
 def census(root: str | Path = ".", stores=MZ_STORES) -> list[dict]:
     """Per store: how many files, how many say what made them, and by what.
 
-    **Measurement — this never gates**, per the harness conventions, and it is
-    the instrument the backfill is proved by rather than a tidiness report. An
-    unwitnessed file is one whose provenance cannot be *read*: a legacy free-text
-    block counts as unwitnessed, which is the whole reason the number can move.
+    **Measurement: this never gates.** An unwitnessed file is one whose provenance cannot be
+    *read*, a free-text block included.
 
-    `producers` is the distinct set seen, so a store part-written by two versions
-    of one command says so instead of averaging into a single reassuring row.
-
-    **A symlink is followed, and that is why the link farms are not in
-    `MZ_STORES`.** `scans/w-ocr/` and its siblings point at the masters, so
-    counting them would count one witness several times under several names and
-    report a corpus better witnessed than it is.
+    `producers` is the distinct set seen, so a store part-written by two versions of one
+    command says so. A symlink is followed, which is why no link farm is in `MZ_STORES`.
     """
     root = Path(root)
     rows = []

@@ -1,21 +1,15 @@
 """A Russian name in any of its cases: the de-inflector the alias matcher uses.
 
 The 1900 *Materials* write their Russian in the pre-reform spelling and decline
-every name in it. «Колыма» [the Kolyma] stands on the page as «Колымы», «Колымѣ»
-and «Колымой»; «чукча» [a Chukchee] as «чукчи», «чукчей» and «чукчами». A store
-that had to carry each of those as a row would hold a dozen near-identical rows
-per name, recording the grammar of a sentence rather than anything about the
-entity. So an alias row in `ru` holds the base form once, and `variants` names the
+every name in it: «Колыма» [the Kolyma] stands on the page as «Колымы», «Колымѣ» and
+«Колымой». An alias row in `ru` holds the base form once, and `variants` names the
 spellings it reaches.
 
 **The rule is forward, from the base form, and closed.** The base form's ending
 says its declension (`_CLASSES`, longest ending first). Its stem then takes every
 ending of that declension, singular and plural, from a fixed table of the
-pre-reform endings. Matching every token against the stems instead would take one
-guess per word on the page; this takes one per row, and the guesses are a list
-anyone can read. The table over-generates. «Колымъ» is no word, and that is harmless,
-because a spelling no page prints is never matched. What the table cannot do is
-reach a form the endings do not explain:
+pre-reform endings. The table over-generates, which is harmless, because a spelling no
+page prints is never matched. It cannot reach a form the endings do not explain:
 
 - the fleeting vowel, «чукочъ» [of the Chukchee] beside «чукча»;
 - a stem that changes, «люди» [people] beside «человѣкъ».
@@ -36,9 +30,9 @@ ending is a net for ordinary words, and no name in the store is that short.
 
 **The last word of a phrase is inflected, and every word before it too.** An
 adjective agrees with its noun («Анюйская крѣпость» [the Anyui fort], «въ Анюйской
-крѣпости»). Every combination is generated rather than the agreeing ones, which
-over-generates for the reason above. Inside a hyphenated compound only the part
-after the last hyphen declines: «Нижне-Колымскъ», «Нижне-Колымска».
+крѣпости»). Every combination is generated, not the agreeing ones alone. Inside a
+hyphenated compound only the part after the last hyphen declines: «Нижне-Колымскъ»,
+«Нижне-Колымска».
 """
 
 from __future__ import annotations
@@ -52,11 +46,9 @@ def _nfd(s: str) -> str:
     return unicodedata.normalize("NFD", s)
 
 
-# The noun endings: singular, then plural. Nominative and genitive plural are both
-# here, so a base form in either number reaches the other. `ы` and `и` both stand
-# after `а`, since which one follows depends on the stem's last letter
-# («Колымы», «чукчи») and a table that knew the rule would be a second
-# definition of the spelling to get wrong.
+# The noun endings: singular, then plural, so a base form in either number reaches the
+# other. `ы` and `и` both stand after `а`, though the stem's last letter allows only one
+# («Колымы», «чукчи»).
 _HARD = ("ъ", "а", "у", "омъ", "ѣ", "ы", "и", "овъ", "ей", "амъ", "ами", "ахъ")
 _SOFT = ("ь", "я", "ю", "емъ", "ѣ", "и", "ью", "ей", "ямъ", "ями", "яхъ")
 _YOT = ("й", "я", "ю", "емъ", "ѣ", "и", "евъ", "ямъ", "ями", "яхъ")
@@ -81,9 +73,8 @@ _CLASSES: tuple[tuple[str, tuple[str, ...]], ...] = tuple(sorted(
 _CLASSES_NFD = tuple((_nfd(e), tuple(_nfd(x) for x in ends)) for e, ends in _CLASSES)
 _MIN_STEM = 3
 _CONSONANTS = frozenset("бвгджзклмнпрстфхцчшщ")
-# A phrase whose every word declines multiplies its endings: three adjectives and
-# a noun would be tens of thousands of alternatives in one pattern. Past this the
-# last word alone declines, which is the noun a phrase's case is carried by.
+# The most spellings a phrase may multiply out to. Past this the last word alone
+# declines: the noun that carries the phrase's case.
 _MAX_PRODUCT = 2000
 
 
@@ -165,18 +156,16 @@ def modern(word: str) -> str:
     """A pre-reform spelling in the 1918 orthography, lower case, NFC: what a
     modern Russian dictionary can look up. The map is the reform's own: ѣ → е,
     і → и, ѳ → ф, ѵ → и; the hard sign goes at a word's end; the adjective's
-    «-аго/-яго» is «-ого/-его», its plural «-ыя/-ія» «-ые/-ие» where the spelling is not a known word as it stands; a prefix ending in
+    «-аго/-яго» is «-ого/-его», its plural «-ыя/-ія» «-ые/-ие» where the
+    spelling is not a known word as it stands; a prefix ending in
     з takes с before a voiceless consonant («разсказъ» → «рассказ»)."""
     w = unicodedata.normalize("NFC", _nfd(word).lower())
     w = w.translate(str.maketrans({"ѣ": "е", "і": "и", "ѳ": "ф", "ѵ": "и"}))
     w = re.sub(r"ъ$", "", w)
     w = re.sub(r"([^\W\d_]{2,})аго$", r"\1ого", w)
     w = re.sub(r"([^\W\d_]{2,})яго$", r"\1его", w)
-    # **The plural adjective's ending, and only where the word is not already
-    # one**: «Россія», «исторія», «линія» are nouns whose modern spelling keeps
-    # -ия, and rewriting them made «россие», which no dictionary holds. So the
-    # rewrite is taken only when the spelling as it stands is unknown, which is
-    # what «русския» is and «россия» is not.
+    # The plural adjective's ending («русския»), only where the word is unknown as it
+    # stands: «Россія» and «исторія» are nouns whose modern spelling keeps -ия.
     for old, new in (("ыя", "ые"), ("ия", "ие")):
         if re.search(rf"[^\W\d_]{{2,}}{old}$", w) and not _morph().word_is_known(w):
             w = w[:-len(old)] + new
@@ -197,9 +186,9 @@ def lemma(token: str) -> tuple[str, bool, bool]:
 
     **For a count, not a link.** «бѣжали», «бѣжалъ», «бѣжать» are one key, and so
     is a name's every case, so a frequency table counts each word once. A word the
-    dictionary does not hold still gets pymorphy3's guessed lemma, which is how a
-    native name declined in Russian («Пенелькута», «Пенелькутомъ») is one row. A
-    link still goes through `variants`, the forward rule from a reviewed base form.
+    dictionary does not hold is keyed by its stem, its ending cut off, so a native name
+    declined in Russian («Пенелькута», «Пенелькутомъ») is one row. A link goes through
+    `variants`, the forward rule from a reviewed base form.
 
     **Case is kept in the key**: a capitalized spelling's key is capitalized, so a
     place («Сухарномъ») is never counted under the adjective («сухарный») it
@@ -224,11 +213,9 @@ def lemma(token: str) -> tuple[str, bool, bool]:
     w = modern(t)
     p = _morph().parse(w)[0]
     known = _morph().word_is_known(w)
-    # **An unknown word is cut, not guessed.** Its readings are the analyser's
-    # guesses, and they vary with the ending: «Пенелькута» is guessed a feminine
-    # nominative, «Пенелькутомъ» a masculine instrumental, «Пенелькутъ» the
-    # lemma «пенельчь». So it loses the longest ending of the declension table
-    # instead, which every case of a name declined in Russian agrees on.
+    # **An unknown word is cut, not guessed.** The analyser's guess varies with the ending,
+    # so «Пенелькута» and «Пенелькутомъ» would part. It loses the longest ending of the
+    # declension table instead, which every case of a declined name agrees on.
     if known:
         key = p.normal_form
     else:

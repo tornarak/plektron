@@ -1,38 +1,30 @@
 """`edition build` — the reading view written to disk as a static site.
 
-**The build is the served output, not a second renderer.** It drives the same
-router `edition serve` mounts, through a `TestClient`, and writes each response
-where a static host will find it. A renderer of its own would be a second answer
-to "what does this page look like", free to drift from the first.
+**The build is the served output, never a second renderer.** It drives the router
+`edition serve` mounts, through a `TestClient`, and writes each response where a static
+host will find it.
 
-**It crawls from `/`; the stores do not seed it.** Every page a reader can reach
-is reached by following what the pages themselves link to — the hrefs, and the
-URLs the scripts build out of `data-` attributes, which this file states rule by
-rule in `_derived`. The stores are read only afterwards, to ask what was *not*
-reached: an entity, an annotation or a run that exists and that nothing links to
-is an orphan, and a site seeded from the stores would publish it and hide that
-nobody can find it. Nothing is kept for an old address: there are no in-links to
-forward, so an address that changes simply stops being written.
+**It crawls from `/`; the stores do not seed it.** It follows the hrefs, and the URLs the
+scripts build out of `data-` attributes (`_derived`). The stores are read only afterwards,
+to ask what was *not* reached: seeded from them, a site would publish an orphan and hide
+that nobody can find it. Nothing is kept for an old address.
 
 What gates — exit 1, one row each:
 
   * a URL the pages link to that answers with no page (a 404 that is not a
     refusal page, a 400, a query string a host cannot serve);
-  * **a file name outside `addresses.SAFE`**, lowercase `[a-z0-9._/-]`. An
-    address is made by `harness/addresses.py` alone, so one that is not in the
-    alphabet is a writer that went around it. Lowercase means no two names fold
-    together on any disk, and nothing needs encoding, so a link has one
-    spelling and there is nothing to reconcile;
+  * **a file name outside `addresses.SAFE`**, lowercase `[a-z0-9._/-]`: a writer that went
+    around `harness/addresses.py`, which alone makes an address. No two such names fold
+    together on any disk, and none needs encoding;
   * two URLs that would land on one file;
   * an orphan.
 
 A 3xx is written as a stub that forwards, fragment and all. A locator's refusal
-(`/folio/N` that no witness places) is an HTML page answered with 404 or 300,
-and is the ordinary answer there: it is written as the page it is.
+(`/folio/N` that no witness places) is an HTML page answered with 404 or 300, and is
+written as the page it is.
 
-Deterministic by construction — the crawl is breadth-first over sorted links, and
-nothing written carries a time — so two builds of one tree are byte-identical,
-which is what lets a later refactor be checked by rebuilding and diffing.
+**Two builds of one tree must be byte-identical**, so a refactor can be checked by
+diffing: the crawl is breadth-first over sorted links, and nothing written carries a time.
 """
 from __future__ import annotations
 
@@ -59,8 +51,7 @@ from ..annotations import ANNOTATION_CLASSES
 from ..entities import ENTITY_CLASSES
 from . import STATIC, cache, stores
 
-#: What marks a directory as a build's own to clear. Fixed text, so two builds of
-#: one tree are still the same bytes.
+#: The file that marks a directory as a build's own to clear.
 OUT_MARK = ".edition-build"
 
 
@@ -75,10 +66,9 @@ def site_app(root: Path, base: str,
              home: str | None = None) -> FastAPI:
     """The reading view alone, mounted at `base`, rendering for a static host.
 
-    Not `create_app`: that is one server for four tools, and its port middleware
-    reads the first path segment as an editor's name. A site has one tool and
-    may sit at the host's root. `home` is the landing page above this text, where
-    there is one (`web/site.py`); a site built alone has nothing above it to link.
+    Not `create_app`, whose port middleware reads the first path segment as an editor's
+    name; a site may sit at the host's root. `home` is the landing page above this text,
+    where there is one (`web/site.py`).
     """
     from . import edition
 
@@ -115,15 +105,13 @@ class Site:
 def _derived(tree, base: str) -> list[str]:
     """The URLs the scripts build out of a page, rule by rule.
 
-    Each rule is the script's own, restated: a change to one of them has to land
-    here too or the gate reports the URL the script now asks for as missing,
-    which is the direction a drift should fail in.
+    Each rule is the script's own, restated: a change to one of them has to land here too.
     """
     out = []
 
     def card(ident: str) -> str | None:
-        # `map.js` `warm` and `click`: an id mapped through the atlas's `path`,
-        # which `addresses.entity` wrote, so the same function answers here.
+        # `map.js` `warm` and `click`, through the atlas's `path`, which
+        # `addresses.entity` wrote.
         try:
             return addresses.partial(f"{base}/{addresses.entity(ident)}", base)
         except ValueError:
@@ -160,8 +148,7 @@ def _derived(tree, base: str) -> list[str]:
         if "data-scan" in a:                                    # `edition.js` `openScan`
             out.append(f"{base}/page/{a['data-scan']}.png")
         if el.tag == "meta" and a.get("property") == "og:image":   # `meta.head`
-            # Absolute, since a preview is read off somebody else's page; a picture
-            # on this host is written like anything linked, one elsewhere is not.
+            # Absolute, since a preview is read off somebody else's page.
             path = urlsplit(a.get("content", "")).path
             if path.startswith(f"{base}/"):
                 out.append(path)
@@ -187,9 +174,8 @@ def _links(text: str, base: str) -> list[str]:
 
 
 def _internal(link: str, base: str) -> str | None:
-    """The path a link names on this site, or None for one that leaves it. Taken
-    as written: an address needs no encoding, so it has one spelling, and one
-    that was encoded is refused at `_write` rather than reconciled here."""
+    """The path a link names on this site, or None for one that leaves it. Taken as
+    written: an encoded one is refused at `_write`, never reconciled here."""
     parts = urlsplit(link)
     if parts.scheme or parts.netloc or not parts.path.startswith("/"):
         return None
@@ -231,9 +217,8 @@ def _expected(root: Path, base: str) -> set[str]:
            f"{base}/annotations", f"{base}/lexicon"}
     out |= {base + apparatus.run_url(r) for r in stores.runs(root) if r.get("id")}
     out |= {f"{base}/{addresses.entity(i)}" for i in stores.load(root)}
-    # Every class page, and `entity/disambig/` among them where there are cards:
-    # their list, from which the crawl reaches every card, linked from a page or
-    # not. With no cards the encyclopedia links no list, so none is expected.
+    # Every class page, and `entity/disambig/` among them only where there are cards:
+    # with none, the encyclopedia links no list.
     from ..entities import DISAMBIG, alias_index, disambiguations
     cards = disambiguations(alias_index(stores.load(root)))
     out |= {f"{base}/{addresses.entity_class(c)}" for c in ENTITY_CLASSES
@@ -280,10 +265,8 @@ def _fetch(client: TestClient, url: str, base: str) -> _Fetched:
 def _clearable(root: Path, out: Path) -> None:
     """Refuse an `out` this build did not write, before anything is deleted.
 
-    **The mark and not a guess at what a site looks like**: `static/` and an
-    `index.html` are what any web project holds, and `gt/` holds neither and is
-    just as lost. Absent or empty is fine, and so is an earlier build, however
-    far it got, since the mark goes down first.
+    By `OUT_MARK`, never by a guess at what a site looks like. Absent or empty is fine, and
+    so is an earlier build, however far it got, since the mark goes down first.
     """
     if out.resolve() == Path(root).resolve() or out.resolve() in Path(root).resolve().parents:
         raise ValueError(f"{out} holds the text's own stores: refusing to clear it. "
@@ -309,8 +292,6 @@ def build(root: Path, out: Path, base: str = "",
     out.mkdir(parents=True)
     (out / OUT_MARK).write_text("written by `harness edition build`, which clears "
                                 "this directory\n", encoding="utf-8")
-    # A folder's README documents the folder for whoever edits it; it is not an
-    # asset, and nothing links one.
     shutil.copytree(STATIC, out / "static", ignore=shutil.ignore_patterns("README.md"))
     site = Site(out=out, base=base)
     # The static files are copied rather than crawled, so the alphabet is held
@@ -323,7 +304,6 @@ def build(root: Path, out: Path, base: str = "",
     with cache.frozen():
         n = parallel.cpu_workers(jobs, MAX_LEVEL)
         if n == 1:
-            # The control arm: no pool at all, one client, today's crawl.
             with TestClient(site_app(root, base, home)) as client:
                 seen = _crawl(lambda urls: (_fetch(client, u, base) for u in urls),
                               site, tick)
@@ -337,29 +317,21 @@ def build(root: Path, out: Path, base: str = "",
 
 # ------------------------------------------------------------------ the pool
 #
-# **Processes, because the work is the renderer's own Python**: jinja, lxml and
-# the stores' joins, none of which lets go of the GIL for long. **Byte-identical
-# by construction**: the crawl goes a breadth-first level at a time, each level's
-# URLs go out in queue order, and the parent takes the answers back in that same
-# order and does everything that touches `seen` itself. A FIFO queue finishes
-# level L before it starts L+1 anyway, so the parent follows, refuses and writes
-# in exactly the serial crawl's sequence; only who rendered each page differs.
+# **Processes, because the work is the renderer's own Python** and holds the GIL.
+# **Byte-identical to the serial crawl**: the parent sends out one breadth-first level at a
+# time in queue order, takes the answers back in that order, and alone touches `seen`,
+# refuses and writes.
 #
-# **Forked after warming, so no worker pays the warm-up.** The corpus-wide joins
-# cost ~15 s on the first request that needs them (`occurrences` 4.7 s, `native`
-# 3.8 s, …), per process. Built once in the parent and inherited
-# copy-on-write, they are paid once. Fork is only safe in a process with one
-# thread, so the parent warms through `stores` directly rather than through a
-# client — whose portal is a thread — and falls back to a cold `forkserver` pool
-# if anything else has started one.
+# **Forked after warming**, so the corpus-wide joins (~15 s a process) are built once and
+# inherited. Fork is only safe in a process with one thread, so the parent warms through
+# `stores` directly, never through a client, whose portal is a thread; if anything else
+# has started one, the pool is a cold `forkserver`.
 #
-# **The workers' client is unentered.** An entered `TestClient` keeps a portal
-# thread alive, and a pool worker joins its threads on the way out, which is a
-# shutdown that never comes; an unentered one opens a portal per request, which
-# measured as noise.
+# **The workers' client is unentered**: an entered `TestClient` keeps a portal thread
+# alive, which a pool worker would wait on forever at shutdown.
 
-#: `cpu_workers` sizes against the work, and a level's size is not known until
-#: the crawl reaches it; the cores and `MAX_WORKERS` are the real bound.
+#: Passed to `cpu_workers` as the amount of work, which is not known before the crawl:
+#: the cores and `MAX_WORKERS` are the real bound.
 MAX_LEVEL = 1 << 20
 
 _WORKER: tuple | None = None
@@ -368,9 +340,9 @@ _WORKER: tuple | None = None
 def _warm(root: Path) -> None:
     """Build the corpus-wide caches in this process, before it forks.
 
-    Only an optimisation: every one of them is keyed on contents, so one left
-    off this list is built by the first worker that needs it, and one that fails
-    here fails again, with its own traceback, on the request that needs it."""
+    Only an optimisation: one left off this list is built by the first worker that needs
+    it, and one that fails here fails again, with its own traceback, on the request that
+    needs it."""
     for fn in (stores.load, stores.annotations, stores.lexicon_store, stores.runs,
                stores.heads, stores.folio_index, stores.folio_by_ref,
                stores.heading_urls, stores.native,
@@ -465,7 +437,6 @@ def _crawl(fetch, site: Site, tick) -> set[str]:
     return seen
 
 
-#: Why a file name outside the alphabet is refused, said once.
 _UNSAFE = ("an address outside [a-z0-9._/-] — every address is written by "
            "harness/addresses.py, and this one went around it")
 

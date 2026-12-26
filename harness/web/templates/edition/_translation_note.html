@@ -1,11 +1,10 @@
-{# The translation's disclaimer, in the editor's words (2026-12-01), and its one
-   home: every page and run that sets English, and the text's index, call this.
+{# The translation's disclaimer, in the editor's words: every page and run that sets
+   English, and the text's index, call this.
 
-   `translators` is the display name of every model the store's own producer
-   records name (`translation.disclaimer_models`), never a name typed here, so it
-   cannot credit a model that did not do the work. None — a text with no
-   translation store — and an empty list — a store nothing has been written to
-   yet — both show nothing. `ref` makes "the original scan" open this leaf's. #}
+   `translators` is the display name of every model the store's own producer records name
+   (`translation.disclaimer_models`), never a name typed here. None (no translation
+   store) and an empty list (nothing written yet) both show nothing. `ref` makes "the
+   original scan" open this leaf's. #}
 {% macro disclaimer(translators, ref=None) %}
 {% if translators %}
 <p class='translation-note'>This translation was done by

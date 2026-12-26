@@ -1,10 +1,8 @@
-{# A form two or more entries claim, as a card of its own: the link a rule writes
-   where only the sentence could say which entry is meant (`entities.disambiguations`).
-   The members are derived from the alias tables on every render, so the list
-   cannot drift from the entries it names. What an editor may add is the account
-   of the word and the order of its senses (`entities.parse_card`): `lore` above
-   the list, the ranked members first. Rendered alone into the stack or wrapped
-   in `card.html`, like `_entity.html`. #}
+{# A form two or more entries claim, as a card of its own: the link a rule writes where
+   only the sentence could say which entry is meant (`entities.disambiguations`). The
+   members are derived from the alias tables on every render. An editor may add only the
+   account of the word (`lore`) and the order of its senses (`entities.parse_card`).
+   Rendered alone into the stack or wrapped in `card.html`. #}
 {% if not held %}
 <p>No two entries claim <code>{{ ident }}</code>.</p>
 {% else %}

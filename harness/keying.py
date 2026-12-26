@@ -1,30 +1,23 @@
 """The keying rules a text is held to: its workspace's, with its own laid over.
 
-`config/keying.json` holds the tables `keying_spec.md` backs — the inventory,
-the lookalike traps at their three scopes, which bases a mark is licensed on —
-as data rather than code. The workspace's file is the notation its texts share
-(`jesup/config/keying.json`: the Americanist notation of the Jesup volumes);
-a text's file names only what that text's book does differently, each change
-with its attestation. `layout.layered` composes the two key by key, so a text
-is an object over its workspace's prototype. There is no third, built-in layer:
-code holding a notation would hand it to every workspace, including one whose
-books were never printed in it.
+`config/keying.json` holds the tables `keying_spec.md` backs as data. The workspace's
+file is the notation its texts share (`jesup/config/keying.json`); a text's file names
+only what that text's book does differently. `layout.layered` composes the two key by
+key. There is no built-in layer: never put a notation in code, which would hand it to
+every workspace.
 
-**Every reader takes a `Rules`, never a module constant.** A function that judged
-one text's lines by another's rules would raise nothing; the rules are passed in
-explicitly from wherever the text's root is known, and `rules(root)` is the one
-place they are built.
+**Every reader takes a `Rules`, never a module constant.** Judging one text's lines by
+another's rules would raise nothing, so the rules are passed in from wherever the text's
+root is known, and `rules(root)` is the one place they are built.
 
 **A text's overrides are rulings, and each says what licenses it.** `_why` maps
 the dotted key path of every leaf the text sets or deletes to its attestation
 (`"mark_license.̆.у": "ў — 1-178 Кутјэ́ўт …"`), and a leaf without one is
-refused. That is §2.6's "licensed only on attestation the editor has stamped",
-made mechanical.
+refused (§2.6).
 
 **The three lookalike tables stay three** (`test_lookalike_scope.py`): `lookalikes`
 is triage over OCR lines, `lookalike_chars` the corpus-wide file gate,
-`lookalike_greps` the worklist inside Tier-1 spans. One file holding all of them
-does not merge them.
+`lookalike_greps` the worklist inside Tier-1 spans.
 """
 from __future__ import annotations
 
@@ -59,16 +52,14 @@ ROMAN = frozenset("IVXLCDM")
 #: judged alone, and so is each side of `CONTENT="`.
 WORD = re.compile(r"(?:[^\W\d_]|[̀-ͯ])+")
 
-#: The detectors a notation may switch. Each is written for one notation's facts —
-#: the Jesup small capitals, its g̣, its stress mark — so a text whose book prints
-#: none of them deletes the switch rather than living with the noise. Closed: a
-#: name the code does not know would be a switch that switches nothing.
+#: The detectors a notation may switch. Each is written for one notation's facts (the
+#: Jesup small capitals, its g̣, its stress mark), so a text whose book prints none of them
+#: deletes the switch. Closed: `_check` refuses a name the code does not know.
 DETECTORS = frozenset({"word_medial_caps", "dot_above_g", "suffix_mark_drop",
                        "apostrophe_unlicensed", "footnote_paren_opener"})
 
-#: Scripts by ISO 15924 code, as codepoint ranges. Unicode's facts, not a
-#: notation's, which is why they are code: what the rules say *about* a script is
-#: the data. `Cyrl` is the range `detectors.cyrillic` always tested.
+#: Scripts by ISO 15924 code, as codepoint ranges: Unicode's facts, not a notation's, so
+#: they are code.
 SCRIPTS = {"Cyrl": ("\u0400", "\u04ff")}
 
 
@@ -124,9 +115,8 @@ class Rules:
     def tier2(self, token: str) -> bool:
         """Is `token` in a script this text never transcribes as Tier-1?
 
-        *The Chukchee* says so of Cyrillic: its Russian is Tier-2 prose (§2.7). The
-        1900 *Materials* prints its Chukchi in Cyrillic and deletes the entry, so
-        the same test answers False there and the token is judged by its glyphs.
+        *The Chukchee* says so of Cyrillic (§2.7). The 1900 *Materials* prints its Chukchi
+        in Cyrillic and deletes the entry, so there a token is judged by its glyphs.
         """
         return any(in_script(c, s) for s in self.tier2_scripts for c in token)
 
@@ -172,8 +162,7 @@ class Rules:
 
         Such a word is what the fold declines: a Latin letter with no pair
         (`Lawtыlыwа́lын`, a `t` keyed for `т`) leaves it undecided between a
-        transclusion and a slip, so it is left whole. Whole, it must be reported,
-        because a word holding Cyrillic is a transclusion of nothing."""
+        transclusion and a slip, so it is left whole, and must be reported."""
         word = self.fold_word(word)
         for script, rule in self.script_folds.items():
             if not any(in_script(c, script) for c in word):
@@ -205,9 +194,8 @@ class Rules:
         if self.folds:
             out += [(m.start(), m.group(), self.folds[m.group()])
                     for m in _fold_pattern(tuple(self.folds)).finditer(text)]
-        # A word is judged as `fold` judges it: after the ruled sorts. Judged raw,
-        # `Кэlę` (Latin ę, which folds to є) reported a word fold to `Кэlе̨` that
-        # `fold` never makes.
+        # A word is judged as `fold` judges it: after the ruled sorts. Judged raw, `Кэlę`
+        # (Latin ę, which folds to є) would report a word fold that `fold` never makes.
         if self.script_folds or self.numeral_folds:
             sorts = (lambda w: _fold_pattern(tuple(self.folds)).sub(
                 lambda m: self.folds[m.group()], w)) if self.folds else (lambda w: w)
@@ -357,9 +345,8 @@ def _check(merged: dict, origin: dict, why: dict, where: str) -> None:
         if lic is not None and not set(bases) <= set(lic):
             raise KeyingError(f"{where}: orthographic_bases[{m!r}] names bases "
                               f"{sorted(set(bases) - set(lic))} the mark is not licensed on")
-    # A text's own rulings, each attested. Deletions are recorded in `origin` too.
-    # **Only over a prototype**: a text with no workspace layer under it is its own
-    # base, and its leaves override nothing, so there is nothing to attest.
+    # A text's own rulings, each attested. Deletions are recorded in `origin` too. A text
+    # with no workspace layer under it overrides nothing, so it has nothing to attest.
     over = any(t.startswith("workspace") for t in origin.values())
     ruled = sorted(".".join(p) for p, tier in origin.items()
                    if over and tier.startswith("text"))
@@ -434,18 +421,16 @@ def _rules(root: str, _stamp: tuple, own: bool) -> Rules:
 
 
 def _spell(k: str) -> str:
-    """A key as a report can show it: the glyph, then its codepoints, since a
-    combining mark alone is invisible and two lookalikes print the same. A name
-    (a detector, a script code) is shown as itself."""
+    """A key as a report can show it: the glyph, then its codepoints, since two
+    lookalikes print the same. A name (a detector, a script code) is shown as itself."""
     if k.isascii() and k.isidentifier():
         return k
     return f"{k} ({' '.join(f'U+{ord(c):04X}' for c in k)})"
 
 
 def table_rows(root: Path) -> list[dict]:
-    """One row per effective entry, the tier that set it, and a ruling's
-    attestation — `corpus rules`. A deletion appears as its own row, since what a
-    text removed is as much its ruling as what it added."""
+    """One row per effective entry, the tier that set it, and a ruling's attestation:
+    `corpus rules`. A deletion is a ruling too, and has its own row."""
     root = Path(root).resolve()
     rules(root)  # composes and checks: a malformed layer raises before it is shown
     merged, origin, why = layered(root, CONFIG)

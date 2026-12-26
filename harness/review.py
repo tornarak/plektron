@@ -1,39 +1,16 @@
-"""Span-level review queue: two witnesses, grouped by substitution class.
+"""The review of a reading: the span diff between two witnesses, the browser page's
+data, the decisions a human saves, and `restore`, which writes them into `gt/ocr/`.
 
-The eval rebuild needs 18 pages of ground truth back, and the arithmetic of the
-page decides the shape of the tool. On the two surviving hand-keyed pages,
-inventory glyphs are 3.3% of characters but fall in 43.8% of lines, so
-line-at-a-time review means re-reading nearly half the book to fix a thirtieth of
-it. Hence spans, not lines.
+**The tool decides nothing.** It does not rank the witnesses, mark a substitution class
+safe or suppress a difference, and never extends a decision to an instance the human did
+not accept. Grouping spans by class (`group_spans`) is presentation.
 
-The second number is why spans are then *grouped*. On `1-074`, my reading and the
-CATMuS output differ in 62 places — but those 62 collapse to 26 distinct
-substitution classes, and the top six cover 65%. A queue keyed on the instance
-asks "is this ' really ˊ?" twelve times; a queue keyed on the class asks once and
-shows you the twelve crops.
+A span is shown with a **codepoint breakdown** (`codepoints`), the only form that cannot
+silently lose a mark: a terminal that dropped U+0323 is how `1-074`'s `Am-g̣roˊkĭ` was
+mis-keyed.
 
-**Grouping is presentation. The tool decides nothing.** It does not rank the
-witnesses, does not mark a class safe, does not suppress a difference, and never
-extends a decision to an instance the human did not accept. Every span reaches
-the queue; grouping only changes how they are stacked on screen.
-
-Two display mechanisms rather than one, because a capable font does not help if
-the terminal is not:
-
-  * every span is rendered with a **codepoint breakdown** — `g̣ro` reads as
-    `g, U+0323 DOT BELOW, r, o`. Environment-independent, and the only form that
-    cannot silently lose a mark. This is not hypothetical: a missing U+0323 in a
-    terminal is exactly how `1-074`'s `Am-g̣roˊkĭ` was first mis-keyed.
-  * the browser view stacks the scan crop above the same line rendered in DejaVu
-    Serif, whose single-storey `g` leaves clean space under the bowl for a dot
-    below. Charis SIL is the closer match to Bogoras's serif letterforms and is
-    better for comparing *shapes*, but it crowds that dot against the descender,
-    and confirming a mark exists is this tool's job.
-
-CATMuS is a witness to line geometry and to English, and to nothing else. Against
-the human reading of `1-151` it produced 13 non-ASCII characters where the human had
-41, and not one was an inventory glyph. So a non-ASCII span has exactly one
-witness — the image — and is queued unconditionally.
+CATMuS is a witness to line geometry and to English, and to nothing else: it reads no
+inventory glyph. A non-ASCII span has exactly one witness, the image.
 """
 from __future__ import annotations
 
@@ -57,8 +34,7 @@ from .detectors import (
     unlicensed_marks,
 )
 
-# Aliased: this module already exposes a `corrections` verb (proposal->decision
-# character diffs), which is a different subject entirely.
+# `corrections` is aliased above: this module's own `corrections` is another subject.
 from .layout import stem_for
 from .line_order import lay_out, rekey
 from .lines import alto_for_lines, missing_print, page_lines, raster_path
@@ -80,21 +56,17 @@ def _nfd(s: str) -> str:
 def notable(text: str, rules) -> list[str]:
     """The characters of a line worth spelling out under its entry box.
 
-    *The Chukchee*'s prose is ASCII, so everything else on a line is notation and
-    all of it is shown. A text with a prose alphabet (the 1900 *Materials*' Russian)
-    would list every letter it prints that way, so there what is shown is what is
-    outside that alphabet: a letter it does not hold, and a mark not on one of its
-    `orthographic_bases` (the breve of an ordinary й is not shown; that of ў is),
-    and a Latin letter outside a Roman numeral (the tall l, w). Printed
-    punctuation and digits are not shown: «, —, № are no reading's question.
+    Everything outside ASCII, where the prose is ASCII. In a text with a prose alphabet
+    (the 1900 *Materials*' Russian), what is outside that alphabet: a letter it does not
+    hold, a mark not on one of its `orthographic_bases` (the breve of й is not shown;
+    that of ў is), and a Latin letter outside a Roman numeral (the tall l, w).
+    Punctuation and digits are not shown there.
     """
     text = unicodedata.normalize("NFD", text)
     if not rules.prose_alphabet:
         return [c for c in text if ord(c) > 127]
     from .keying import ROMAN, WORD
     letters = frozenset().union(*rules.prose_alphabet.values())
-    # A Latin letter in such a text is the notation's (the tall l, w) or a slip,
-    # either way the editor's question; a Roman numeral is neither.
     roman = {i for m in WORD.finditer(text) if set(m.group()) <= ROMAN
              for i in range(m.start(), m.end())}
     out = []
@@ -110,11 +82,7 @@ def notable(text: str, rules) -> list[str]:
 
 
 def codepoints(s: str) -> str:
-    """`g̣ro` -> `g, U+0323 DOT BELOW, r, o`.
-
-    Named marks are spelled out; printable ASCII is shown as itself, because
-    `U+0072 LATIN SMALL LETTER R` for every letter buries the one that matters.
-    """
+    """`g̣ro` -> `g, U+0323 COMBINING DOT BELOW, r, o`. Printable ASCII is itself."""
     out = []
     for ch in s:
         if ch == " ":
@@ -122,10 +90,8 @@ def codepoints(s: str) -> str:
         elif ord(ch) < 128 and ch.isprintable():
             out.append(ch)
         else:
-            # Full Unicode name, unabbreviated. Trimming the prefix would turn
-            # "COMBINING DOT BELOW" into "DOT BELOW" and lose the one word that
-            # says the mark attaches to the character before it — which is the
-            # whole distinction this function exists to make visible.
+            # The full Unicode name: "COMBINING" is the word that says the mark
+            # attaches to the character before it.
             out.append(f"U+{ord(ch):04X} {unicodedata.name(ch, 'UNNAMED')}")
     return ", ".join(out)
 
@@ -154,31 +120,21 @@ def classify(catmus: str, claude: str, rules: keying.Rules) -> str:
 def tier1_glyphs(text: str, rules: keying.Rules) -> str:
     """The distinct inventory glyphs in a line, in order of first appearance.
 
-    Used to flag a line as *probably* carrying transcribed notation, which is the
-    line the reviewer's attention is worth most on: a misread English word is
-    checkable against a dictionary and a second witness, a misread Chukchee form
-    against neither (`keying_spec.md` section 1, and `docs/pipeline.md` on CATMuS).
+    Flags a line as *probably* carrying transcribed notation.
 
     **This is a floor and must be labelled as one wherever it is shown.** Four
-    inventory members are unmarked ASCII — `c` for English *sh*, plain `s`, `j`, `x`
-    — so a line of pure Tier-1 in those letters produces no glyph here at all. An
-    unflagged line is "nothing detected", never "no notation present", and a UI that
-    lets the two read alike would turn the flag into an invitation to skip lines.
+    inventory members are unmarked ASCII (`c` for English *sh*, plain `s`, `j`, `x`), so
+    an unflagged line is "nothing detected", never "no notation present".
 
-    **A mark on an orthographic base is not one of them**, which is why this goes
-    through `detectors.inventory_glyphs` rather than testing `INVENTORY_CHARS`
-    directly. `й` is `и` + U+0306 and `ü` is `u` + U+0308, both inventory members
-    under NFD, so a line of pre-reform Russian or a German title was flagged as
-    carrying notation and sent the reviewer looking for a Chukchee form that was
-    never there — `3-149`'s `служилый` / `приказный` were reported exactly so.
-    The floor above is about what this *misses*; this is about what it invents.
+    Through `detectors.inventory_glyphs`, never a bare test of `INVENTORY_CHARS`: under
+    NFD `й` is `и` + U+0306 and `ü` is `u` + U+0308, so Russian or German would be
+    flagged (`3-149`'s `служилый`).
     """
     return "".join(dict.fromkeys(inventory_glyphs(text, rules)))
 
 
 def _read(p: Path) -> dict:
-    """A review file's object. One that cannot be read says which it is: a sweep reads
-    hundreds, and the parser's own message is a line and a column."""
+    """A review file's object, or a `ValueError` that names the damaged file."""
     try:
         doc = json.loads(p.read_text(encoding="utf-8"))
     except ValueError as e:
@@ -191,17 +147,12 @@ def _read(p: Path) -> dict:
 def load_proposal(ref: str, root: Path = Path(".")) -> dict[int, dict]:
     """`review/<ref>/proposal.json` -> `{index: record}`.
 
-    A proposal, never ground truth: no glyph identity in it is adopted. The word is
-    in the filename precisely so the distinction cannot be lost to a path, which is
-    how 18 pages of real ground truth were lost — it used to be carried by the
-    `review/proposals/` directory instead, which said the same thing.
+    A proposal, never ground truth: no glyph identity in it is adopted.
     """
     p = proposal_path(ref, root)
     if not p.exists():
-        # The ordinary state of most of the corpus, not a broken install: 812 pages
-        # have a prediction and no reading. A bare FileNotFoundError names the path
-        # and not the act, which is the wrong error for the commonest case in the
-        # pass — so say what is missing and who writes it.
+        # An ordinary state, not a broken install, so say what is missing and who
+        # writes it.
         raise ValueError(
             f"no proposal for {ref} at {p}. A proposal is *your reading of the "
             f"raster*, authored line by line — start with `harness ocr lines "
@@ -252,9 +203,8 @@ def page_spans(ref: str, root: Path, store: str) -> list[dict]:
 def group_spans(spans: list[dict]) -> list[dict]:
     """Collapse spans to substitution classes, most frequent first.
 
-    `instances` is a compact `index:at` list rather than nested records — a nested
-    list would de-tabularize the TOON table, and the caller can rejoin against
-    `page_spans` on those keys when it wants the full record.
+    `instances` is a space-joined `index:at` string, which keeps the TOON table flat and
+    rejoins against `page_spans`.
     """
     byclass: dict[tuple[str, str], list[dict]] = {}
     for sp in spans:
@@ -285,17 +235,12 @@ class KeyboardError(ValueError):
 def keyboard(root: Path) -> dict:
     """The text's review keyboard: `{"keys": {key: glyph}, "palette": [(label, [glyph])]}`.
 
-    **Data, not code**: the layout is a text's, since the notation is. The Chukchee
-    types small capitals off a Latin keyboard and the 1900 *Materials* types
-    Cyrillic off the same keys, and a constant here would hand one book's layout
-    to every other. Composed **whole**, not key by key: a text's file replaces its
-    workspace's, since half of one layout over half of another is neither.
+    The layout is a text's, since the notation is. A text's file replaces its
+    workspace's **whole**, never key by key.
 
-    Every glyph is NFD at load, so a precomposed literal in the file (`č`) types its
-    decomposition, which is the corpus's encoding; written once here rather than
-    left to the save to fix, where the screen would disagree with the file.
-    A bound glyph missing from the palette is refused: the button is the guarantee
-    that a glyph is reachable without knowing its key.
+    Every glyph is made NFD at load, so the screen agrees with what a save writes. A
+    bound glyph missing from the palette is refused: the button is what makes a glyph
+    reachable without knowing its key.
     """
     from .layout import shared
     p = shared(root, KEYBOARD)
@@ -341,54 +286,27 @@ def save_decisions(ref: str, lines: dict, root: Path = Path("."),
                    partial: bool = False) -> dict:
     """Write adjudicated lines, recording for each whether it differs from the proposal.
 
-    **An empty `lines` replaces the page's whole adjudication with nothing**, and
-    `withdraw` is how that is said. This is the same guard `corrections.save_lines`
-    carries and it belongs here more, not less: `.prev` is one save deep, and
-    while the journal below survives anything, an empty save appends a record of
-    *nothing changed* — so the journal preserves the fact of the truncation and
-    none of what it took. A payload that arrives `{}` because a key was dropped,
-    a ref was mistyped or a probe was careless is indistinguishable from a human
-    clearing every line, which nobody has ever wanted to do.
+    **An empty `lines` over an existing adjudication is refused** unless `withdraw` says
+    it is meant: a dropped key or a mistyped ref looks the same, and the journal would
+    record the truncation without what it took.
 
-    **Every line's full text is stored, not just the edited ones**, and the apparent
-    redundancy against the proposal is the point. `restore` builds ground truth from
-    this file alone and refuses on any missing line, so if an unedited line carried
-    only a flag, the content of `gt/ocr/` would depend on the proposal still being
-    byte-identical — and a proposal is a model's output, rewritten whenever a reading
-    is revised. Then correcting a proposal would silently change what the stored
-    "unedited" resolved to, which is a way to alter ground truth without touching it.
-    `edited` is the derived field here; the text is the substance.
+    **Every line's full text is stored, not just the edited ones.** Were an unedited line
+    only a flag, its content would come from the proposal, and revising that model output
+    would silently change ground truth.
 
-    `edited` is computed here rather than trusted from the client, because it is the
-    eval's primary signal — the fraction of proposed lines a human let stand — and a
-    number the thing being measured gets to report about itself is worthless.
+    `edited` is computed here against the proposal, never taken from the client: it is
+    the eval's primary signal. Text is made NFD here, since a browser submits whatever
+    form the keyboard produced (keying spec section 1).
 
-    NFD on the way in. Browsers submit whatever normal form the keyboard produced,
-    and this corpus is NFD by policy (keying spec section 1); an unnormalized save
-    would reintroduce exactly the mixed-encoding drift `harness corpus normalize` exists to
-    remove.
-
-    Written temp-then-rename so an interrupted save cannot truncate the file, and the
-    previous version is kept alongside. Cheap, and this repo has already lost 18 pages
-    of transcription once.
-
-    `.prev` is one deep and that is not enough on its own, so every save also appends
-    to an **append-only journal**, `decision.jsonl`, recording only the lines that differ
-    from the proposal. Two saves in a row destroy `.prev`; nothing destroys the
-    journal. This is not hypothetical: Firefox restores textarea values across a
-    crash-and-reopen and restores them *by position*, so reopening this page refilled
-    `1-073`'s fields with `1-151`'s text, and one keystroke autosaved all 47 lines.
-    `.prev` happened to still hold the real pass. A third save would have taken it.
+    Written temp-then-rename. `.prev` keeps one save back, and the **append-only journal**
+    `decision.jsonl` keeps the edited lines of every save.
 
     `partial` marks the file as a doubt pass's (`is_partial`), and only
-    `patch_decisions` passes it. Every other save writes the page whole, and so
-    clears it: the page-at-a-time review posting its lines is the go-over the
-    mark was waiting for.
+    `patch_decisions` passes it. Every other save writes the page whole and so clears it.
 
-    `changed` is returned so the page can show it, because that incident was invisible
-    at every layer that could have caught it — well-formed payload, real transcription,
-    plausible counts. A save reporting 38 changed lines after one keystroke is the one
-    signal that does not require knowing which page's text it is.
+    `changed` is returned for the page to show. Firefox restores textarea values *by
+    position* after a crash, which can put one page's text in another's fields (`1-151`'s
+    into `1-073`'s); many changed lines after one keystroke is the only sign of it.
     """
     ref = norm_ref(ref)
     prop = load_proposal(ref, root)
@@ -408,21 +326,16 @@ def save_decisions(ref: str, lines: dict, root: Path = Path("."),
         proposed = _nfd(prop[idx]["text"]) if idx in prop else None
         out[str(idx)] = {"text": text, "edited": proposed is not None
                          and text != proposed}
-        # The adjudicator's own note, and **stored only when it says something**.
-        # An empty `note` on every line would be the same noise in the file that a
-        # textarea on every line is on screen, and it would make "this line was
-        # remarked on" unfindable by the only means anyone has — the key existing.
-        # Distinct from the proposal's `note`, which is the reader's: these two
-        # live in different files precisely so a human ruling is never mistaken
-        # for the model's account of what it did.
+        # The adjudicator's own note, stored only when it says something: the key's
+        # existence is what marks a line as remarked on. The proposal's `note` is the
+        # reader's, and stays in its own file so the two are never confused.
         note = _nfd("" if isinstance(v, str) else (v.get("note") or "")).strip()
         if note:
             out[str(idx)]["note"] = note
     changed = sorted(int(k) for k, v in out.items()
                      if int(k) in before and before[int(k)]["text"] != v["text"])
     doc = {"ref": ref,
-           # Repo-relative regardless of `root`: the field records which reading was
-           # adjudicated, and an absolute path names a machine rather than a file.
+           # Relative regardless of `root`: an absolute path names a machine.
            "proposal": proposal_path(ref).as_posix(),
            "saved_at": stamp,
            **({"partial": True} if partial else {}),
@@ -435,29 +348,21 @@ def save_decisions(ref: str, lines: dict, root: Path = Path("."),
     tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(p)
 
-    # Appended after the write succeeds, and only the edited lines: a full snapshot per
-    # autosave would grow without bound over a session, and the edited set is what a
-    # recovery actually needs.
+    # Appended after the write succeeds, and only the edited lines: they are what a
+    # recovery needs, and a snapshot per autosave would grow without bound.
     with p.with_suffix(".jsonl").open("a", encoding="utf-8") as fh:
         fh.write(json.dumps({"saved_at": stamp, "changed": changed,
                              "edited": {k: v["text"] for k, v in out.items()
                                         if v["edited"]}},
                             ensure_ascii=False) + "\n")
-    # Counts alone are what "38 lines edited" is: a symptom without a location. Both
-    # line-index lists are returned alongside their counts so the terminal print and
-    # the page's status line can name the lines, not just tally them.
     edited_lines = sorted(int(k) for k, v in out.items() if v["edited"])
     return {"path": str(p), "lines": len(out),
             "edited": len(edited_lines), "edited_lines": edited_lines,
             "changed": len(changed), "changed_lines": changed}
 
 
-# Longer than this on either side of an opcode and the change is a rewrite rather
-# than a character slip, so it is reported by size instead of by content. Without
-# the cap a whole-line retype mints a row nothing else will ever match, and the
-# table stops being a frequency ranking and becomes a list of one-offs — the same
-# failure `zones check`'s adjacent-band merge exists to prevent, where 38 rows for
-# one missing region buried the finding.
+# Characters. At this length or more on either side a change is a rewrite, not a slip,
+# and is reported by size: its content would be a row nothing else ever matches.
 _CORRECTION_MAX_RUN = 12
 
 
@@ -471,50 +376,27 @@ def corrections(root: Path = Path("."), refs: list[str] | None = None,
                 since: str | None = None, tick: Callable | None = None) -> dict:
     """Character-level proposal->decision corrections, aggregated across pages.
 
-    What the adjudicator changed is the only record of what readers actually get
-    wrong, and until now it was computed per page (`restore`'s `edits`) and thrown
-    away with the process. It lives here rather than in `proposal_check` because
-    it reads *both* files, and only this module owns both.
+    Diffed over **NFD** text, so a dropped combining mark is one recurring row and not a
+    replacement of its host word.
 
-    Opcodes come from `difflib` over **NFD** text, so a dropped combining mark
-    ranks as an insert of the mark itself rather than as a replacement of its host
-    word. That is what makes the ranking legible at all: 37 dropped dots-below
-    across eight pages collapse to one row, where a word-level diff would scatter
-    them over 37 rows nothing could ever match.
+    An unscoped aggregate is not the live error profile: pages keyed before a rule
+    existed carry errors that rule has since made impossible (straight apostrophes,
+    `detectors.apostrophe_flags`). `since` filters on `decision.json`'s `saved_at`.
 
-    **Scopable, and that is not a convenience.** The store spans this project's
-    own history: pages keyed before a rule existed carry error classes that rule
-    has since made impossible, so a bare aggregate reads as a live error profile
-    when it is partly archaeology. The leading class is 117 straight apostrophes
-    across exactly two pages, keyed before a bare apostrophe became its own
-    unconditional error (`detectors.apostrophe_flags`); it cannot recur in that
-    form. Scoped to 2026-07-31 the only recurring class left is `i` -> `ɪ`, four
-    times on three pages. `since` filters on `decision.json`'s own `saved_at`.
-
-    **A structural undercount, stated rather than fixed.** A coordinator repair via
-    `proposal_check.set_field`/`replace_in_field` overwrites `proposal.json` in
-    place, so a reader error corrected *before* adjudication leaves no
-    proposal->decision diff at all — `2-033`'s four bare `g` went exactly that way
-    and are invisible here. This measures what reached the adjudicator, never what
-    the reader first wrote, and the earlier the loop catches a slip the less of it
-    appears. That is the intended direction of travel, not a defect to repair.
+    **An undercount by construction.** A repair to `proposal.json` before adjudication
+    leaves no diff, so this measures what reached the adjudicator, never what the reader
+    first wrote.
     """
     want = {norm_ref(r) for r in refs} if refs else None
-    # Resolved once, and it accepts `5m`/`2h`/`1d` as well as a date. Comparison
-    # below is lexicographic against `saved_at`, so a duration passed raw would
-    # sort *after* every stamp and silently exclude every page — an empty report
-    # at exit 0, which is the shape of a right answer. `since_stamp` raises on
-    # anything it cannot read rather than filtering with it.
+    # `5m`/`2h`/`1d` or a date. It must be resolved: the comparison below is
+    # lexicographic, and a raw duration would sort after every stamp and silently
+    # exclude every page.
     since = since_stamp(since, tz=None) if since is not None else None
     counts: dict[str, int] = {}
     pages: dict[str, set[str]] = {}
     stamps: dict[str, list[str]] = {}
     by_page: list[dict] = []
     skipped_unstamped: list[str] = []
-    # The work-list is every review directory, so the bar counts directories
-    # rather than the pages that turn out to hold both files — the denominator a
-    # caller can know before the sweep starts, which is the rule `predict_all`
-    # set and every other instrumented sweep here follows.
     for d in ptrack(page_dirs(root), tick):
         ref = norm_ref(d.name)
         if want is not None and ref not in want:
@@ -525,11 +407,8 @@ def corrections(root: Path = Path("."), refs: list[str] | None = None,
         doc = json.loads(dc.read_text(encoding="utf-8"))
         saved_at = doc.get("saved_at") or ""
         if since is not None:
-            # An unstamped page is *excluded and counted*, never silently dropped:
-            # dropped, it is indistinguishable from a page with nothing to report,
-            # which is the blank-vs-`?` rule `_ink_cache.json` states for the zone
-            # editor's page list — a missing verdict must not draw in the same
-            # column as a clean one.
+            # An unstamped page is excluded *and named*, or it would read as a page
+            # with nothing to report.
             if not saved_at:
                 skipped_unstamped.append(ref)
                 continue
@@ -563,10 +442,8 @@ def corrections(root: Path = Path("."), refs: list[str] | None = None,
     for key, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
         seen = sorted(stamps.get(key, []))
         changes.append({"change": key, "count": n,
-                        # Space-joined, never a nested list: TOON collapses a record
-                        # list to a header plus rows only while every cell is scalar
-                        # (`emit.py`), and one list-valued cell degrades the whole
-                        # table to the verbose form.
+                        # Space-joined: a list-valued cell breaks the TOON table
+                        # (`emit.py`).
                         "pages": " ".join(sorted(pages[key])),
                         "first_seen": seen[0] if seen else "",
                         "last_seen": seen[-1] if seen else ""})
@@ -585,10 +462,8 @@ def standing(ref: str, root: Path = Path(".")) -> dict[int, dict]:
     letter in the prose alphabet (`detectors.prose_only`). A decision on the line
     always wins, so the editor can overrule any of them in `ocr review`.
 
-    **Derived, never stored.** Which lines stood is a function of two tracked
-    files, the proposal and the keying rules, re-derived on every call, so no
-    record of it can go stale and nothing writes a model's line into
-    `decision.json`, which is a human's.
+    **Derived, never stored**: nothing may write a model's line into `decision.json`,
+    which is a human's.
     """
     from .detectors import prose_only
     from .layout import prose_stands
@@ -599,9 +474,8 @@ def standing(ref: str, root: Path = Path(".")) -> dict[int, dict]:
     for i, v in load_proposal(ref, root).items():
         if v.get("native") or v.get("class") == "doubt":
             continue
-        # A line with no `text` key is one a reader touched without keying (a note
-        # set on a discarded line, 1-063 l12): nothing of it stands, and reading
-        # the key bare took the whole review index down.
+        # A line with no `text` key is one a reader noted without keying (a discarded
+        # line, 1-063 l12): nothing of it stands.
         if "text" not in v or not prose_only(v["text"], rules):
             continue
         out[i] = {k: v[k] for k in ("text", "note", "class") if k in v}
@@ -612,19 +486,14 @@ def adjudicated(ref: str, root: Path = Path(".")) -> bool:
     """Whether the review queue is finished with this page — read off the disk.
 
     **A decision newer than its proposal**, or, under `prose_stands`, a page whose
-    every line stands (`standing`), which by design has no `decision.json`: the
-    page posts nothing and `restore` takes it on its reading. Testing the file
-    alone left such a page forever undone, and the next-page picker kept handing
-    it back (1-052, 2026-11-16).
+    every line stands (`standing`), which by design has no `decision.json`.
 
-    A proposal revised after its decision — a doubt the coordinator added to an
-    already-reviewed line — is not finished: the picker skipped 1-029 with its
-    new doubt unseen. The test is the two files' mtimes, which a checkout can
-    disturb; the cost of that is a page offered again, never a write.
+    A proposal revised after its decision (a doubt added to a reviewed line) is not
+    finished. The test is the two files' mtimes, which a checkout can disturb; the cost
+    is a page offered again, never a write.
 
-    A **partial** decision (`is_partial`) is not finished either: it holds only
-    the lines a cross-page doubt pass ruled on, and the page-at-a-time go-over is
-    still owed.
+    A **partial** decision (`is_partial`) is not finished either: the page-at-a-time
+    go-over is still owed.
     """
     dec, prop = decisions_path(ref, root), proposal_path(ref, root)
     if dec.exists():
@@ -638,10 +507,9 @@ def is_partial(ref: str, root: Path = Path(".")) -> bool:
     """Whether this page's `decision.json` holds only a doubt pass's lines.
 
     Written by `patch_decisions` when an issue list rules on a page that had no
-    decision yet, which only a `prose_stands` text allows, and cleared by the
-    page's own whole save. **Stored, not derived**, because it records which act
-    wrote the file — a page whose every queued line happened to be a doubt is
-    still a page nobody has looked at whole.
+    decision yet, which only a `prose_stands` or `readings_publish` text allows, and
+    cleared by the page's own whole save. **Stored, not derived**: a page whose every
+    queued line happened to be a doubt is still a page nobody has looked at whole.
     """
     p = decisions_path(ref, root)
     return p.exists() and bool(_read(p).get("partial"))
@@ -650,15 +518,11 @@ def is_partial(ref: str, root: Path = Path(".")) -> bool:
 def decision_drift(ref: str, root: Path = Path(".")) -> list[dict]:
     """Every decision that does not say what its `gt/ocr/` line says, `[]` if none.
 
-    **The two are one reading in two files**: `restore` writes `gt/ocr/` from
-    `decision.json`, and a revision restore writes it again from the same file. So
-    a line corrected in `gt/ocr/` and not in its decision is undone by the next
-    restore, silently — 23 were, by `cdc3af7b` and `d7aa647a`, found only when
-    the order migration joined the two files line by line (`docs/decisions.md`, "A
-    checked page's order is its file's"). The other direction is the same fault
-    seen from the review side: a decision saved and never restored, so `gt/ocr/`
-    does not hold what was adjudicated. This cannot say which file is the later
-    act, so it reports both texts and leaves the remedy to whoever knows.
+    **The two are one reading in two files**, since `restore` writes `gt/ocr/` from
+    `decision.json`: a line corrected in `gt/ocr/` alone is silently undone by the next
+    restore (`docs/decisions.md`, "A checked page's order is its file's"), and a decision
+    saved and never restored is missing from `gt/ocr/`. This cannot say which file is
+    the later act, so it reports both texts.
 
     `why` is `text` (the two differ) or `no line` (the key names no line of the
     page). A page with no `gt/ocr/` or no decision has nothing to compare. A
@@ -685,13 +549,11 @@ def decision_drift(ref: str, root: Path = Path(".")) -> list[dict]:
 
 def sync_decisions(ref: str, root: Path = Path("."), commit: bool = False,
                    stamp: str | None = None) -> list[dict]:
-    """Write `gt/ocr/`'s text into each decision that `decision_drift` finds
-    differs, keeping what the decision read in its note, so nothing a human typed
-    is lost — `ocr drift --commit`. Right only where `gt/ocr/` is the later act;
-    a decision saved and not yet restored wants `ocr restore` instead, which is
-    why this is never run for the caller. A `no line` row is reported and left:
-    what it named is not knowable from here. Through `save_decisions`, so `.prev`
-    and the journal record it. Returns the drift rows, `synced` on each."""
+    """Write `gt/ocr/`'s text into each decision that `decision_drift` finds differs,
+    keeping what the decision read in its note: `ocr drift --commit`. Right only where
+    `gt/ocr/` is the later act; a decision saved and not yet restored wants `ocr
+    restore`, so never run this for the caller. A `no line` row is reported and left.
+    Returns the drift rows, `synced` on each."""
     import time
     rows = decision_drift(ref, root)
     fix = {r["line"]: r for r in rows if r["why"] == "text"}
@@ -716,33 +578,22 @@ def sync_decisions(ref: str, root: Path = Path("."), commit: bool = False,
 def restore_skip(ref: str, root: Path = Path("."), force: bool = False) -> str:
     """Why this page should not be restored in a sweep, or `""` to go ahead.
 
-    One rule in one place, `predict_skip`'s shape and its reasoning: the callers
-    are `--all` and the multi-ref loop, and a CLI that decided for itself would
-    be a second copy of this, drifting from it the moment either changed.
+    The rule for `--all` and the multi-ref loop. `restore` refuses a target that holds
+    text unless forced, which over a whole store would refuse everything, so the sweep
+    asks instead whether the decision is newer than the ground truth it produced. If it
+    is, the adjudication is the human's latest act, and the sweep passes `force` to
+    `restore` on its behalf.
 
-    **The mtime test is what lets a sweep run at all.** `restore` refuses a target
-    already holding text unless `force`, which is right for a named page — every
-    page in `gt/ocr/` holds text now, so overwriting one is a deliberate act. Over
-    a whole store that guard would refuse everything, so the sweep asks a sharper
-    question instead: *is this decision newer than the ground truth it produced?*
-    If it is not, the page has already been restored since it was adjudicated and
-    there is nothing to write. If it is, the adjudication is the human's own
-    latest act on that page and the sweep restores it — passing `force` on its
-    behalf, which is the same intent the flag carries, established by the
-    timestamps rather than by typing it.
+    `force` here ignores that mtime test.
 
-    `force` here means the other thing `--all --force` means: ignore the mtime
-    test and restore every page that has a decision at all.
-
-    Deliberately **not** an `mtime >` on the *proposal*: a proposal is a reading,
-    not an adjudication, and re-authoring one does not license a write.
+    Never compared with the *proposal*'s mtime where there is a decision: re-authoring a
+    reading does not license a write.
     """
     dec = decisions_path(ref, root)
     if is_partial(ref, root):
         return "only the doubt pass is saved; the page review is still owed"
-    # Under `prose_stands` the proposal is a licence for the lines that stand, so
-    # a page whose every line stands needs no decision.json, and its proposal's
-    # mtime is the act the sweep compares against.
+    # Under `prose_stands` a page whose every line stands needs no decision.json, and
+    # its proposal's mtime is what the sweep compares against.
     basis = dec if dec.exists() else None
     if basis is None:
         stood = standing(ref, root)
@@ -766,72 +617,41 @@ def restore(ref: str, root: Path, store: str,
     """Write adjudicated text into `gt/ocr/chukchi-<ref>.xml`, keeping the geometry.
 
     The ALTO in `store` is the skeleton: every line has exactly one `String`
-    whose box mirrors the `TextLine`'s, so this only sets `@CONTENT`; nothing
-    structural moves.
+    whose box mirrors the `TextLine`'s, so this sets `@CONTENT` and lays the lines out
+    in reading order; no box moves.
 
-    **Two modes, and the returned `mode` field says which one ran.** They differ
-    only in whether the geometry source and the write target are the same file,
-    which is now a question of which store the caller named:
+    The returned `mode` says which act ran:
 
-      * `restoration` — `store` is `mz/ocr/`, and `gt/ocr/` is being filled in
-        from the prediction's skeleton. This is the ordinary case at the stage the
-        verb runs: a page reaches adjudication with a machine reading and no
-        ground truth, and this is the act that creates it.
-      * `revision` — `store` is `gt/ocr/`: re-adjudicating a finished page reads
-        its own geometry and writes its own text back. `--store gt` is how a
-        caller says so, and `force` is required besides.
+      * `restoration`: `store` is `mz/ocr/`, and `gt/ocr/` is filled in from the
+        prediction's skeleton.
+      * `revision`: `store` is `gt/ocr/`, and a finished page is written over itself.
+        `force` is required besides. Reading the file it writes is safe here: the tree is
+        parsed whole, the write goes to a `.tmp` sibling, and the verification re-reads
+        `src` before the replace.
 
-    Revision is *safe* rather than merely tolerated, and it is worth saying why,
-    because "reads the file it writes" is normally a bug. `etree.parse` builds the
-    whole tree in memory before anything is written; the write goes to a `.tmp`
-    sibling; and the post-write verification below re-reads `src`, which the
-    `tmp.replace(target)` has not yet touched. So the source is never observed
-    half-written. The `mode` field exists because the operation is nonetheless a
-    different act in the two cases — one reconstructs, the other edits in place —
-    and a caller that cannot tell them apart cannot report honestly on either.
+    Without `commit` every check still runs and the full report comes back, `edits`
+    included, but no store changes.
 
-    Writes `gt/ocr/` by name, and reads the store it was given by name. It used to
-    read through the `ocr/` view, under which the source could *silently* be the
-    target — the mode had to be discovered by resolving symlinks. With every read
-    naming its store, the mode is a fact the caller stated.
+    Refuses rather than guesses when:
 
-    `commit` gates the actual write, same contract as `normalize`'s `--convert`:
-    every check below still runs and the full report — including `edits`, so a
-    dry run answers "what would restore change" without needing a hand-rolled
-    diff script — comes back either way, but without `commit` nothing on disk
-    changes. Ground truth is the one thing in this repo an accidental write has
-    already destroyed once (see CLAUDE.md, "The ground-truth loss"); a bare call
-    defaulting to write was the wrong default for the same reason `normalize`'s
-    was.
-
-    Refuses rather than guesses, in these cases, because the whole point of this
-    function is to put back something that was destroyed by a write nobody had to
-    confirm:
-
-      * the target already holds text, without `force`. Since the rebuild finished
-        every page in `gt/ocr/` holds text, so this is now the guard that separates
-        a deliberate `revision` from an accidental overwrite — `force` is how a
-        caller says which it meant, and it is required for every revision.
+      * the target already holds text, without `force`.
       * the decision is a doubt pass's alone (`is_partial`): the page was never
         looked at whole, whatever its lines happen to cover.
-      * any line lacks a decision. A partial restore yields ground truth with
-        invisible holes, which is worse than no ground truth. Under a text's
-        `prose_stands` ruling a plain prose line needs none (`standing`), and
-        `stood` names each line that went in on the model's reading.
+      * any line lacks a decision: ground truth with invisible holes is worse than none.
+        Under a text's `prose_stands` ruling a plain prose line needs none (`standing`),
+        and `stood` names each line that went in on the model's reading.
+      * a decision names no line of the page, or a DiscardZone line carries text.
       * no human has ruled on any of the page and its scan shows print no line holds
         (`lines.missing_print`), or there is no scan to look at.
-      * a line does not have exactly one `String`. Unexpected shape, so it stops.
+      * a line does not have exactly one `String`.
       * any adjudicated line carries a mark on a base its licence does not cover
-        (`detectors.MARK_LICENSE`, keying spec §2.6). This one catches what a human
-        pass can miss rather than what it never saw: `1-073` prints the same ǰ three
-        times, review corrected two and left the third, and the page read as done.
-        A restore is the last point at which that is still cheap to fix.
+        (`detectors.MARK_LICENSE`, keying spec §2.6), which a human pass can miss:
+        `1-073` prints the same ǰ three times and review corrected two.
 
-    **`reading` is `ocr publish`: the same write with the human taken out of it**,
-    into `llm/ocr/` (`readings`). The proposal supplies every line, what a human
-    did rule is laid over it, and `stood` names the rest. Every mechanical refusal
-    above still holds. It touches no review file and no `gt/lines/` fragment, and
-    refuses a page `gt/ocr/` holds, which has nothing to publish.
+    **`reading` is `ocr publish`: the same write without a human**, into `llm/ocr/`
+    (`readings`). The proposal supplies every line, what a human did rule is laid over
+    it, and `stood` names the rest. The mechanical refusals above still hold. It touches
+    no review file and no `gt/lines/` fragment, and refuses a page `gt/ocr/` holds.
     """
     ref = norm_ref(ref)
     if reading and (root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml").exists():
@@ -844,8 +664,8 @@ def restore(ref: str, root: Path, store: str,
             f"`harness ocr review {ref}`.")
     dec = load_decisions(ref, root)
     decided = bool(dec)
-    # Prose that stands on the reading fills what the human left undecided, and
-    # nothing they decided: their record is laid over it, never under.
+    # Prose that stands fills only what the human left undecided: their record is laid
+    # over it, never under.
     stands = ({i: {"text": v["text"]} for i, v in load_proposal(ref, root).items()
                if "text" in v} if reading else standing(ref, root))
     stood = {i: v for i, v in stands.items() if i not in dec}
@@ -857,22 +677,14 @@ def restore(ref: str, root: Path, store: str,
     src = alto_for_lines(ref, root, store)
     tree = etree.parse(str(src))
 
-    # **The merged view is the index space, so a correction is not a hole.** A
-    # line a human drew in `ocr edit` lives in `gt/lines/` until a restore lays
-    # it into `gt/ocr/`, is appended after the ALTO's last index by `page_lines`,
-    # and is adjudicated in the browser like any other line — so it has a
-    # decision, and that decision lands in the line this writes for it.
-    # `ref` is passed explicitly here and on the verification below: `tmp` is
-    # `chukchi-PP-NNN.xml.tmp`, whose stem parses as no ref, and a fold that
-    # applied to one side and not the other would surface as this function
-    # reporting that its own write had lost lines.
+    # A line a human drew in `ocr edit` lives in `gt/lines/` until a restore lays it into
+    # `gt/ocr/`; `page_lines` folds it in after the ALTO's last index, and it needs a
+    # decision like any other. `ref` is passed explicitly here and in the verification
+    # below, since `tmp`'s stem parses as no ref and would fold no corrections.
     recs = page_lines(src, root, ref=ref)
 
-    # **A line in a DiscardZone is keyed empty, and the zone is the record of
-    # why.** The edition does not transcribe it (the 1900 *Materials*' Chukchi
-    # stream), so no reading or decision is asked for; one that carries text
-    # there is refused, since ground truth would then hold a reading nobody
-    # was meant to make.
+    # A line in a DiscardZone is keyed empty and asked for no reading: the edition does
+    # not transcribe it (the 1900 *Materials*' Chukchi stream), and the zone records why.
     discarded = {r["index"] for r in recs if r["zone"] in DISCARD_ZONES}
     keyed = sorted(i for i in discarded if i in dec and dec[i]["text"].strip())
     if keyed:
@@ -888,13 +700,8 @@ def restore(ref: str, root: Path, store: str,
         raise ValueError(f"{ref}: {len(missing)} of {len(recs)} lines have no "
                          f"decision (indices {missing[:12]}…); refusing a partial "
                          "restore — ground truth with holes is worse than none")
-    # **The converse, and it was unguarded.** A decision keyed to an index the
-    # page does not have is text with no box: the write loop below iterates the
-    # ALTO's lines and the correction join tests `id in index_of`, so such a key
-    # was dropped in silence — adjudicated text that reached no store. It used to
-    # be `proposal check`'s finding, at the reader, whose remedy it never was
-    # ("that is upstream human action and not yours to correct"). The join is
-    # here, so both halves of it refuse here.
+    # A decision on an index the page does not have would otherwise be dropped in silence:
+    # the write below goes by the page's lines.
     orphans = sorted(i for i in dec if i not in held)
     if orphans:
         raise ValueError(
@@ -905,9 +712,8 @@ def restore(ref: str, root: Path, store: str,
             "matter the segmenter missed, give the band a box in `harness ocr edit` "
             "and adjudicate it there, otherwise drop the key")
 
-    # **Print no line holds**, where the page goes in on a model's reading alone. A
-    # person reviewing a page sees the line it lacks; here nobody has looked, and the
-    # machine's text and the reading lack it together, so nothing else would say so.
+    # Where the page goes in on a model's reading alone, nobody has looked for a line the
+    # segmenter missed, and the machine's text and the reading lack it together.
     if reading or not decided:
         if lost := missing_print(ref, root, store):
             at = ", ".join(f"y {b['vpos']} ({b['width']}x{b['height']} px)" for b in lost[:6])
@@ -929,17 +735,13 @@ def restore(ref: str, root: Path, store: str,
 
     target = (root / (LLM_STORE if reading else GT_STORE)
               / f"{stem_for(ref, root)}.xml")
-    # The same file under the name it was given is `revision`; any other source is
-    # a `restoration` from a separate store. A name test suffices now that no
-    # symlink view can make two names one file.
     mode = ("reading" if reading else
             "revision" if src == target else "restoration")
     if target.exists() and not force and not reading:
         existing = sum(len(s.get("CONTENT") or "")
                        for s in etree.parse(str(target)).getroot().iter("{*}String"))
-        # The fragment counts too: a corrected line's adjudicated text lives there
-        # and nowhere else, so a guard that only looked at `gt/ocr/` would wave
-        # through the overwrite of the one reading with no second copy.
+        # The fragment counts too: a corrected line's text may live there and nowhere
+        # else.
         existing += sum(len(r["text"]) for r in _corr.load_lines(ref, root))
         if existing:
             raise ValueError(
@@ -956,18 +758,15 @@ def restore(ref: str, root: Path, store: str,
     # **The page is written in the order it is read** (`line_order`): a `gt/`
     # source is already in it, an `mz/` one is laid out in the order geometry
     # gives, which the adjudicator reviewed it in. Each correction the source
-    # folds from `gt/lines/` becomes a line of the file, the text adjudicated
-    # into it, and leaves the fragment on commit. Joined by `@ID`, never by
-    # position: a correction's id was minted once and travels with it.
-    # A reading keeps the source's own line order, so an index names one line in
-    # the proposal, the queue and the page alike; its reading order is geometry's.
+    # folds from `gt/lines/` becomes a line of the file and leaves the fragment on
+    # commit. Joined by `@ID`, never by position. A `reading` keeps the source's own line
+    # order, so an index names one line in the proposal, the queue and the page alike.
     laid = sorted(recs, key=lambda r: r["index"]) if reading else recs
     lay_out(tree, laid, {r["line_id"]: _nfd(dec[r["index"]]["text"]) for r in recs})
     order = [r["line_id"] for r in recs]
 
-    # Always written to a scratch path and verified from there — `commit` only
-    # gates the final `tmp.replace(target)` below, so dry-run and real-write share
-    # one code path rather than a preview implementation drifting from the real one.
+    # Always written to a scratch path and verified from there: `commit` gates only what
+    # follows, so a dry run and a write share one code path.
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = tmp_for(target)
     tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", standalone=None)
@@ -976,13 +775,8 @@ def restore(ref: str, root: Path, store: str,
     # text exactly what was adjudicated.
     a = page_lines(src, root, ref=ref)
     b = page_lines(tmp, root, ref=ref)
-    # **Length first, and then `strict`.** Bare `zip` stops at the shorter side, so
-    # a write that dropped a line would have been verified over the common prefix
-    # and reported clean — a check that cannot see the one failure this repo has
-    # already paid for twice, sitting inside the function whose whole job is to
-    # verify the write. Ruff's B905 found it; the count guard is what gives the
-    # failure a message, and `strict=True` is what makes the guard impossible to
-    # drift away from.
+    # Length first, and `strict` below: a bare `zip` stops at the shorter side and would
+    # pass a write that dropped a line.
     if len(a) != len(b):
         raise ValueError(
             f"{ref}: the written page has {len(b)} lines where the source has "
@@ -998,26 +792,11 @@ def restore(ref: str, root: Path, store: str,
         drift.append("order")
     wrong = [x["index"] for x, y in zip(a, b, strict=True)
              if y["text"] != _nfd(dec[x["index"]]["text"])]
-    # `edits` names what changed, not just how many lines did — "edited_by_human: 2"
-    # used to be the whole answer, and finding out *what* meant hand-rolling a
-    # proposal-vs-decision diff script each time. `load_proposal` can be missing a
-    # line decisions has (a line added after the proposal was authored, in theory),
-    # so `.get` rather than assuming symmetry.
     prop = load_proposal(ref, root)
 
-    # **Computed against the proposal, not read off the decision's `edited` flag.**
-    # The flag is the review server's own bookkeeping, written when a box changes
-    # under a human's hands; the proposal is the record the diff is *defined*
-    # against. Where the two can disagree, the derived one has to win, and they can:
-    # a decision revised through `proposal replace --path` — which is how a ruling
-    # about a whole class of lines gets applied across pages — changes `text` and
-    # leaves the flag false, so the page reported `edited_by_human: 0` while
-    # carrying three corrections. `edits` is the error profile this pass exists to
-    # produce, so a silent zero there is worse than a wrong glyph.
-    #
-    # It also fixes the other direction, which nobody had noticed: a line the
-    # adjudicator retyped identically carried the flag and appeared as an edit
-    # whose two sides were the same string.
+    # Computed against the proposal, never read off the decision's `edited` flag: a
+    # decision revised through `proposal replace --path` changes `text` and leaves the
+    # flag as it was.
     def _changed(i, v) -> bool:
         if i in discarded:
             return False         # keyed empty by the zone, not by anyone's hand
@@ -1028,14 +807,8 @@ def restore(ref: str, root: Path, store: str,
     edits = [{"line": i, "proposal": prop[i]["text"] if i in prop else "(gone from proposal)",
              "decision": v["text"]}
             for i, v in sorted(dec.items()) if _changed(i, v)]
-    # Reported separately, and **not** folded into `edits`, because a note is not
-    # an edit and the commonest note is on a line whose text nobody changed —
-    # `2-036`'s speck was ruled "ink smudge" and left empty, so it is invisible to
-    # any list keyed on `edited`. That was the whole defect: the adjudicator's
-    # ruling lived in decision.json and appeared in no report about the page.
-    # Its own table rather than a column on `edits` keeps one key set per table
-    # (a ragged list degrades to the verbose nested form — see emit.py) and keeps
-    # `edited_by_human` meaning what it has always meant.
+    # Its own table, not part of `edits`: the commonest note is on a line whose text
+    # nobody changed (`2-036`'s speck, ruled "ink smudge").
     notes = [{"line": i, "note": v["note"]}
              for i, v in sorted(dec.items()) if v.get("note")]
 
@@ -1083,83 +856,49 @@ def _esc(s: str) -> str:
 
 def _edit_jump_inner(idxs: list[int]) -> str:
     """The 'Edited lines' jump-list body, for the initial server render. `save()`'s
-    JS rebuilds the same markup client-side after each save, so the list stays
-    current without a reload.
-
-    Held to `review.js`'s `rebuildEditJump` by
+    JS (`review.js`'s `rebuildEditJump`) writes the same markup after each save; the two
+    are held in step by
     `test_review_session.test_the_edit_jump_markup_is_the_same_on_both_sides`.
-    This used to say "keep the two in sync if this format changes" and rest on
-    somebody doing so; a divergence is silent by construction, since both sides
-    look right alone and the list only stops matching itself across a save.
     """
     if not idxs:
         return "<b>Edited lines:</b> none yet"
     return "<b>Edited lines:</b> " + " ".join(f"<a href='#l{i}'>{i}</a>" for i in idxs)
 
 
-# **Brill first, because this is a Brill book.** The Memoirs are set in the house
-# face the Brill typeface was drawn from, so a reviewer scanning the crop against
-# the entry is comparing two renderings of one design rather than translating
-# between two — which is the whole ergonomic question here, the crop and the box
-# sitting one above the other. It carries the entire inventory, laryngeals and
-# dots-below included, and is free from the publisher.
+# Brill, because the Memoirs are set in the face it was drawn from, so crop and entry
+# compare as one design; it carries the entire inventory. DejaVu Serif is the first
+# fallback, and the better face where a dot is the question: its `g` leaves U+0323 room
+# under the bowl, which Brill crowds.
 #
-# DejaVu Serif stays as the fallback and keeps its old argument: its single-storey
-# `g` has a short descender, so a U+0323 under the bowl stays legible where a
-# tighter face crowds it. That is the one thing Brill is worse at, and it is worth
-# knowing when a dot is the question — which is why the face is now a knob and not
-# a constant.
-#
-# **No webfont, deliberately.** These are locally installed, and a CSS reference to
-# a remote font can silently substitute a face that lacks a glyph, which is the
-# same class of failure as a terminal showing a box: the text looks fine and is
-# not what it says.
+# Locally installed faces only, never a webfont: a remote font that does not load is
+# silently replaced by one that may lack a glyph.
 DEFAULT_FONT = "Brill"
 _FALLBACK = "'DejaVu Serif', 'Charis SIL', 'Noto Sans', sans-serif"
 
-# **24px, set by looking at it.** The entry text is what a reviewer reads for an
-# hour, against a crop of type printed at 300 dpi, and Brill runs small for its em
-# — so the size that was comfortable in a UI serif is not the size that is
-# comfortable here. This is the value the steppers arrived at in use, not a
-# default carried over from a face nobody is reading in any more.
+# Pixels, set by use: Brill runs small for its em.
 DEFAULT_FONT_SIZE = 24
 DEFAULT_BOX_LINES = 1
 
 
 def font_stack(font: str | None = None) -> str:
-    """The CSS stack: the chosen face, then the standing fallbacks.
-
-    Prepended rather than replacing, so a name that is not installed degrades to a
-    readable page instead of the browser's default serif — a font that silently
-    did not load is exactly the failure this view cannot afford.
-    """
+    """The CSS stack: the chosen face, then the standing fallbacks, so a name that is not
+    installed never falls through to the browser's default serif."""
     name = (font or DEFAULT_FONT).strip()
-    # **Confined to what a CSS family name can hold**, because the result is
-    # interpolated into a `<style>` block and marked safe there — it has to be,
-    # since the quotes a stack needs would otherwise be escaped into `&#39;` and
-    # the whole declaration silently ignored, leaving the reviewer comparing a
-    # Brill crop against the browser's default serif with nothing to say so.
-    # Sanitising here rather than escaping there is the narrower fix: a family
-    # name has no legitimate use for `<`, `;` or a newline.
+    # Confined to what a CSS family name can hold, because the result goes into a
+    # `<style>` block marked safe: escaping there would turn the quotes into `&#39;` and
+    # the browser would silently ignore the declaration.
     name = re.sub(r"[^\w \-'\"]", "", name).strip()
     if not name:
         return _FALLBACK
     quoted = name if name.startswith(("'", '"')) else f"'{name}'"
-    # A face already in the fallbacks is promoted, not repeated: CSS ignores the
-    # duplicate, but a stack naming one family twice reads as a bug to whoever
-    # next opens the page source.
+    # A face already in the fallbacks is promoted, not repeated.
     rest = [f for f in _FALLBACK.split(", ") if f.strip("'\"") != quoted.strip("'\"")]
     return ", ".join([quoted, *rest])
 
 
 def kbd_context(root: Path) -> dict:
     """The insertion palette and the key bindings, shared by every page that offers
-    them: `{"palette": [...], "kbd_keys": {key: glyph}}`, from the text's `keyboard`.
-
-    Factored when the issue list became a second such page: the two pages differ
-    in what they show *about* a line, and not at all in what a keyboard can put
-    into one, so a second copy would have been a second inventory to keep true.
-    """
+    them: `{"palette": [...], "kbd_keys": {key: glyph}}`, from the text's `keyboard`."""
     kb = keyboard(root)
     # First binding wins, so a glyph bound twice shows the key the file names first.
     binding: dict[str, str] = {}
@@ -1177,11 +916,7 @@ def kbd_context(root: Path) -> dict:
                 "tip": codepoints(g) + (" — attaches to the character before "
                                         "the caret" if combining else ""),
             })
-        # `glyphs`, not `keys`: Jinja resolves `grp.keys` to the dict *method*
-        # before it looks for the key, so the palette group would silently
-        # iterate a bound method. Same trap as `row.items` in the entity card —
-        # named around rather than worked around, because the next person adding
-        # a group would hit it too.
+        # `glyphs`, never `keys`: Jinja resolves `grp.keys` to the dict *method*.
         palette.append({"label": label, "glyphs": keys})
     return {"palette": palette, "kbd_keys": kb["keys"]}
 
@@ -1192,11 +927,9 @@ def _native_status(ref: str, prop: dict, root: Path) -> dict[int, list[dict]]:
     `new` (`lookup.standing_of`), or `parts` for a hyphened compound new whole
     whose every part is ratified elsewhere (`lookup.parts_standing`).
 
-    **Never this page's own say-so.** Once a page is restored its forms are in the
-    index, so a form ratified only here would read *seen*. It is *new* unless some
-    other page sets it, and a near miss counts only another page's spelling. The
-    index is the server's cached one (`web.stores.native`), so a page render does
-    not walk the corpus.
+    **Never this page's own say-so.** A restored page's forms are in the index, so a form
+    is *new* unless some other page sets it, and a near miss counts only another page's
+    spelling.
     """
     from .lookup import parts_standing, standing_of
     from .marks import HandleTableError, MarksConfigError
@@ -1278,10 +1011,9 @@ def _counterparts(ref: str, root: Path):
     text's form, its pages and its line, and `cp_seen` when this page's reader
     was shown that form before keying (`counterpart.shown`, the verb's own log).
 
-    **Seen is not evidence.** The editor allowed readers the counterpart before
-    keying (2026-11-16) on condition that it is recorded: a reading that agrees
-    with a counterpart its reader saw agrees by construction, so the page says so
-    instead of showing the agreement as a check that passed.
+    **Seen is not evidence.** Readers may see the counterpart before keying on condition
+    that it is recorded: a reading that agrees with a counterpart its reader saw agrees
+    by construction, and must not be shown as a check that passed.
     """
     from . import counterpart as cpm
     try:
@@ -1309,10 +1041,9 @@ def _counterparts(ref: str, root: Path):
 
 
 def ocr_source(path: Path, store: str) -> str:
-    """What the machine reading under each line is, as the page labels it — read
-    off the file's own provenance, never assumed. The label was once the literal
-    `catmus`, true of *The Chukchee*'s `ocr predict` and false of the *Materials*,
-    whose `mz/ocr/` is the source PDF's text layer (`ocr import`)."""
+    """What the machine reading under each line is, as the page labels it: read off the
+    file's own provenance, never assumed. The *Materials*' `mz/ocr/` is the source PDF's
+    text layer (`ocr import`), not CATMuS."""
     if store == "gt":
         return "gt"
     from .provenance import read_producers
@@ -1333,36 +1064,21 @@ def page_context(ref: str, root: Path,
                  box_lines: int | None = None) -> dict:
     """Everything one ref's review page needs, as data.
 
-    `queue` is the session's other pages — `[{"ref", "done"}, …]` in the order the
-    reviewer asked for them — and it only ever adds a nav strip and changes what
-    the Done button says. A one-page session passes `None` and gets neither: a
-    nav bar over a queue of one is furniture that says "there is somewhere else
-    to be" when there is not. The queue is a frame around this, never a mode
-    inside it.
+    `queue` is the session's pages, `[{"ref", "done"}, …]` in the order asked for, or
+    `None` for a one-page session. It only adds a nav strip and changes what the Done
+    button says.
 
-    Everything below the strip is about one ref, because a review *is* one page
-    at a time and pretending otherwise is how a reviewer keys 1-073's text into
-    1-151's fields (see the session-restore guard). Pages are reached by
-    navigation, never merged into one document.
+    One ref per document, never merged: a field that belongs to another page than the
+    reviewer thinks is how one page's text gets keyed into another's.
 
-    **The unit is the line, not the span.** An earlier version grouped by
-    substitution class on the grounds that glyphs are 3.3% of characters, but that
-    measures the wrong cost: the expensive act is re-orienting to a different line,
-    not reading the characters in a line you already have open. Since 44% of lines
-    need some attention, those lines get opened regardless, and once open the rest
-    of the line is nearly free. Span-grouping also scattered one line's corrections
-    across the queue, so their sum could not be seen.
+    **The unit is the line, not the span**: the expensive act is re-orienting to a
+    different line, not reading one already open.
 
-    **Every line is listed**, including the ones CATMuS agrees with: agreement
-    about ASCII is weak evidence and it has no vote on a glyph whatsoever, so
-    agreement only sets emphasis.
+    **Every line is listed**, including the ones CATMuS agrees with: agreement about
+    ASCII is weak evidence and it has no vote on a glyph, so agreement only sets emphasis.
 
-    **`crop_base` is why the crops are no longer base64.** They are files on disk
-    under `review/<ref>/crops/`, and they were inlined into a `<style>` block —
-    311 KB on 1-021, re-sent uncached on every navigation — because the old
-    handler had exactly one image route and no way to *address* one. Served, it
-    is a URL; written by `--html`, it is the relative path from the page to the
-    directory beside it, which works straight off the filesystem.
+    `crop_base` is where the page finds its crops: a URL when served, the relative path
+    to `review/<ref>/crops/` when written by `--html`.
     """
     from PIL import Image
 
@@ -1373,30 +1089,26 @@ def page_context(ref: str, root: Path,
     # empty by `restore`.
     recs = {r["index"]: r for r in write_line_crops(ref, crops, root, store)
             if r.get("zone") not in DISCARD_ZONES}
-    # Reading order, not index order. `recs` is keyed by `index` because that is the
-    # identity the client submits and `save_decisions` stores under; but iterating
-    # `sorted(recs)` would walk the *segmenter's* order, which is not reading order on
-    # 18 of the 20 restored pages — a running head lands mid-sequence, a folio last.
+    # Reading order. `index` is the identity the client submits and `save_decisions`
+    # stores under, but its order can be the segmenter's, with a running head
+    # mid-sequence and a folio last.
     order = sorted(recs, key=lambda i: recs[i]["y_rank"])
     prop = load_proposal(ref, root)
     saved = load_decisions(ref, root)
     spans = page_spans(ref, root, store)
     summ = summary(spans, len(recs))
 
-    # Computed over the text on screen — saved edits included — not over the
-    # proposal alone, so a glyph the reviewer has just typed flags its line at once.
+    # Over the text on screen, saved edits included, not the proposal alone.
     rules = keying.rules(root)
     t1 = {idx: tier1_glyphs(_nfd((saved.get(idx) or prop[idx])["text"]), rules)
           for idx in order if idx in prop}
     t1 = {k: v for k, v in t1.items() if v}
 
-    # **Under `prose_stands` the editor's queue is what does not stand**, and the
-    # rest is shown but never posted: a save writes what the page sends into
-    # `decision.json`, which is a record of human acts, so a prose line sent with
-    # it would claim a ruling nobody made. Each queued line says why it is queued —
-    # its native forms, its doubt, or letters outside the prose alphabet — and the
-    # tier-1 walk walks exactly these. A line already decided is the editor's, and
-    # shows as theirs. `standing` is `{}` for a text without the ruling.
+    # **Under `prose_stands` the editor's queue is what does not stand**, and the rest is
+    # shown but never posted: a save writes what the page sends into `decision.json`, so
+    # a prose line sent with it would claim a ruling nobody made. `t1` then says why each
+    # queued line is queued, and the tier-1 walk walks exactly these. `standing` is `{}`
+    # for a text without the ruling.
     from .layout import prose_stands
     stands_on = prose_stands(root)
     stands = standing(ref, root)
@@ -1411,9 +1123,8 @@ def page_context(ref: str, root: Path,
                        or ("decided" if idx in saved else "not plain prose"))
     native_status = _native_status(ref, prop, root) if stands_on else {}
 
-    # Default is the on-disk relative path, computed rather than spelled, so the
-    # `--html` file works opened straight off the filesystem; the server overrides
-    # it with a route, since a browser will not follow file:// from an http origin.
+    # The default is the on-disk relative path, for the `--html` file; the server passes a
+    # route, since a browser will not follow file:// from an http origin.
     if scan_href is None:
         scan_href = os.path.relpath(raster_path(ref, root),
                                     html_path(ref, root).parent)
@@ -1425,35 +1136,26 @@ def page_context(ref: str, root: Path,
     lines = []
     for idx in order:
         rec = recs[idx]
-        # A line in the ALTO with no proposal entry used to be skipped in silence,
-        # which is the same class of defect as a hole in ground truth: the queue
-        # rendered as complete while a line was unreachable. It happens for real —
-        # a line recovered in `ocr edit` has geometry before it has any reading.
-        # Render it empty and say so.
+        # A line with no proposal entry (one recovered in `ocr edit` has geometry before
+        # it has a reading) is rendered empty and says so, never skipped.
         mine = prop.get(idx) or {"text": ""}
         proposed = _nfd(mine["text"])
-        # Saved work wins on reload, so a session can be resumed. The proposal is
-        # still what `edited` is measured against, server-side.
+        # Saved work wins on reload, so a session can be resumed.
         full = _nfd(saved[idx]["text"]) if idx in saved else proposed
         agree = idx not in differing
         glyphs = t1.get(idx, "")
         stood = idx in stands and idx not in saved
-        # An unclassed note still counts as noted — the undimming is the reader's
-        # to earn by writing anything at all, and the class only decides which
-        # badge it wears.
+        # An unclassed note still counts as noted; the class only picks its badge.
         nclass = (mine.get("class") or "note") if mine.get("note") else ""
         if nclass not in NOTE_CLASSES:
             nclass = "note" if nclass else ""
-        # **Derived, never asserted.** A line whose glyphs came out of ratified
-        # ground truth rather than off this raster is a claim about provenance, and
-        # the reader making the claim is the last party who should get to decide
-        # whether it shows.
+        # A line whose glyphs came out of ratified ground truth rather than off this
+        # raster always shows it: that is not left to the reader.
         typed = mine.get("as_typed", "")
         path = Path(rec["crop"])
-        # `.size` reads the header only, so this is a stat rather than a decode.
         w, ht = Image.open(path).size
-        # Full column width. Never upscaled past 1:1 — a magnified bitonal crop
-        # invents smoothness, and the reviewer should see the raster it is.
+        # Full column width (px), never upscaled past 1:1: a magnified bitonal crop
+        # invents smoothness.
         scale = min(1.0, 1040 / w)
         lines.append({
             "idx": idx,
@@ -1466,8 +1168,7 @@ def page_context(ref: str, root: Path,
             "typed_html": HANDLE.sub(lambda m: f"<b>{_esc(m.group(0))}</b>",
                                      _esc(typed)) if typed else "",
             "has_proposal": idx in prop,
-            # Off `src` rather than off the id's spelling: a recovered line is one
-            # the merge added from `gt/lines/`, a fact the record already carries.
+            # A line the merge added from `gt/lines/`.
             "recovered": rec.get("src") == "corr",
             "agree": agree, "edited": full != proposed,
             "crop": f"{crop_base}/{path.name}",
@@ -1480,9 +1181,6 @@ def page_context(ref: str, root: Path,
             "hnote": (saved.get(idx) or {}).get("note", ""),
         })
 
-    # Is there another page waiting after this one? Only pages *other* than this
-    # one count: re-opening a page already marked done and pressing Done again
-    # must not claim there is somewhere to go when this was the last of them.
     pending = [q["ref"] for q in (queue or [])
                if q["ref"] != ref and not q["done"]]
     return {
@@ -1521,42 +1219,23 @@ def summary(spans: list[dict], n_lines: int) -> dict:
 # ---------------------------------------------------------------------------
 # Issue lists: a worklist of individual lines, across pages, on one document.
 #
-# **This is the one place the "one page at a time" rule is deliberately broken,
-# and the guards below are the price.** `page_context` says why the rule exists:
-# a field belonging to a page other than the one the reviewer thinks they are
-# keying is this pass's oldest and worst failure, and the incident behind it was
-# Firefox restoring textarea values *by position* after a crash. Naming the ref
-# in the payload — the `Save.ref` guard — does not catch that, because a
-# positional refill lands in fields whose server-rendered labels never moved.
+# The one place `page_context`'s one-page-per-document rule is broken. The ref in the
+# payload does not catch a browser refilling fields by position after a crash, since the
+# labels never moved, so this page carries two guards a single-ref page does not need:
 #
-# So a distributed page carries two guards a single-ref page does not need:
+#   * **all-or-nothing.** Every listed line must arrive carrying a note. What a flagged
+#     line owes is a verdict, not a change to its text.
+#   * **prior-text.** Each field carries the text the server sent for it, and a save whose
+#     prior no longer matches the store is refused.
 #
-#   * **all-or-nothing, and the unit is the ruling.** Every listed line must
-#     arrive carrying a note. The text is pre-filled and most lines will not need
-#     it changed — "that's fine" is the commonest outcome of looking — so a page
-#     that demanded a text edit per field would be asking for the wrong thing.
-#     What a flagged line owes is a verdict, and a flag with no verdict is the
-#     open question this mode exists to close.
-#   * **prior-text.** Each field carries the text the server sent for it, and a
-#     save whose prior no longer matches the store is refused. A positional
-#     refill changes the priors, which is exactly the signal the incident had no
-#     way to produce.
+# And it patches only: a ref with no `decision.json` is refused, because merging a few
+# lines over a proposal would ratify every *unlisted* line as accepted unread.
 #
-# And it patches only: a ref with no `decision.json` is refused, because merging
-# a few edited lines over a proposal would ratify every *unlisted* line as
-# accepted-unread. That is `docs/decisions.md`'s "an empty list meant delete
-# everything" in a new costume — the payload says a little and the write would
-# mean a lot.
-#
-# **Except under `prose_stands`, where it runs first.** There a decision holds
-# only the lines a human ruled on and never the prose, so a file of just the
-# listed lines claims nothing about the unlisted ones. It is written `partial`
-# (`is_partial`), which keeps the page open in the page-at-a-time queue and
-# keeps `restore` off it until that go-over posts it whole. That order is the
-# *Materials*' standing procedure: the doubts across a batch first, each with
-# its own question, then each page in its natural flow (the editor,
-# 2026-11-21) — a doubt indexed into the middle of a page is one the reviewer
-# has to carry in memory while reading everything else.
+# **Except under `prose_stands`, where it runs first.** There a decision holds only the
+# lines a human ruled on, so a file of just the listed lines claims nothing about the
+# rest. It is written `partial` (`is_partial`), which keeps the page in the page-at-a-time
+# queue and `restore` off it until that go-over posts it whole. The *Materials*' order is
+# the editor's: the doubts across a batch first, then each page whole.
 # ---------------------------------------------------------------------------
 
 ISSUE = re.compile(r"^(?P<ref>\d+-\d+)\s*:\s*(?P<index>\d+)\s+(?P<issue>\S.*)$")
@@ -1565,13 +1244,9 @@ ISSUE = re.compile(r"^(?P<ref>\d+-\d+)\s*:\s*(?P<index>\d+)\s+(?P<issue>\S.*)$")
 def parse_issues(text: str) -> list[dict]:
     """`PP-NNN:LINE  what is wrong with it`, one per line.
 
-    Blank lines and `#` comments are skipped, so a list can be pasted with the
-    heading a person wrote it under. The issue text is **required**: a worklist
-    entry that does not say what to look at is a line number, and the reviewer
-    already had those.
-
-    Refused on a duplicate `ref:line`, because two entries for one field would
-    render two boxes writing to the same place, and the second would silently win.
+    Blank lines and `#` comments are skipped. The issue text is **required**. A duplicate
+    `ref:line` is refused: two boxes would write to one place and the second would
+    silently win.
     """
     items: list[dict] = []
     seen: set[tuple[str, int]] = set()
@@ -1597,8 +1272,7 @@ def parse_issues(text: str) -> list[dict]:
 
 def _text_now(idx: int, prop: dict, saved: dict) -> str:
     """What the store holds for a line: the adjudicated text where there is one,
-    the proposal otherwise. The same precedence the single-ref page uses, and the
-    value the prior-text guard is taken against."""
+    the proposal otherwise. The prior-text guard is taken against this value."""
     if idx in saved:
         return _nfd(saved[idx]["text"])
     return _nfd(prop[idx]["text"]) if idx in prop else ""
@@ -1610,14 +1284,11 @@ def issues_context(items: list[dict], root: Path,
                    box_lines: int | None = None) -> dict:
     """One document: every listed line, each with a context line either side.
 
-    The context lines are read-only and are there for the questions a crop cannot
-    answer alone — whether a wrap took a hyphen, whether a quote opened on the
-    line above. They are **neighbours in reading order**, not in index order:
-    `write_line_crops` gives the segmenter's order, and on most restored pages
-    that puts a running head mid-sequence.
+    The context lines are read-only, and are **neighbours in reading order**, not in index
+    order.
 
-    A listed line the store has no record of is rendered as a refusal rather than
-    an empty box, and it is reported before the socket is bound — see the CLI.
+    A listed line the store has no record of is returned in `missing`, never rendered as
+    an empty box; the CLI reports it before the socket is bound.
     """
     from PIL import Image
 
@@ -1634,9 +1305,6 @@ def issues_context(items: list[dict], root: Path,
                                               root, store)}
             order = sorted(recs, key=lambda i: recs[i]["y_rank"])
             prop_ = load_proposal(ref, root)
-            # The page review's account of each native form (`page_context`),
-            # so a flagged line says which of its words are the question and how
-            # each stands against the ratified corpus.
             cache[ref] = (recs, order, prop_, load_decisions(ref, root),
                           _native_status(ref, prop_, root) if stands_on else {},
                           ocr_source(alto_for_lines(ref, root, store), store))
@@ -1669,10 +1337,6 @@ def issues_context(items: list[dict], root: Path,
             "crop": f"{crop_base}/{ref}/{path.name}",
             "w": round(w * scale), "h": round(ht * scale),
             "note": (prop.get(idx) or {}).get("note", ""),
-            # The badge the single-page view has shown since notes gained classes.
-            # Absent here until the caption pass needed the same head, which is
-            # the ordinary way a shared template's two callers drift: the field
-            # existed in the store and only one renderer asked for it.
             "nclass": (prop.get(idx) or {}).get("class", ""),
             "hnote": (saved.get(idx) or {}).get("note", ""),
             "marks": codepoints("".join(
@@ -1704,22 +1368,16 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
 
     `edits` is `[{"ref", "index", "text", "prior", "note"}, …]` and must be
     **complete** against the list the page was built from; the caller checks that,
-    because only the caller knows what was listed. Everything here is the store's
-    half:
+    because only the caller knows what was listed. The rules here:
 
-    * a ref with no `decision.json` is refused — this patches adjudications, it
-      does not make them — unless the text carries `prose_stands`, where the
-      listed lines become a `partial` decision and nothing else is written (the
-      section header says why that is honest there), or `readings_publish`,
-      whose unlisted lines publish as the model's and claim nobody;
-    * a line whose `prior` no longer matches the store is refused, naming both, so
-      a stale tab or a positionally-refilled form fails loudly instead of writing;
-    * the write goes through `save_decisions` with the ref's **whole** line set, so
-      `restore`'s "refuses on any missing line" stays true and `edited` is still
-      computed against the proposal rather than against what the page believed.
+    * a ref with no `decision.json` is refused, unless the text carries `prose_stands`
+      (see the section header) or `readings_publish`, whose unlisted lines publish as the
+      model's: there the listed lines alone become a `partial` decision;
+    * a line whose `prior` no longer matches the store, or with no note, is refused;
+    * the write goes through `save_decisions` with the decision's **whole** line set, or
+      `restore` would refuse the page for its missing lines.
 
-    Nothing is written until every ref has passed, so a bad entry on the second
-    page cannot leave the first already patched.
+    Nothing is written until every ref has passed.
     """
     by_ref: dict[str, list[dict]] = {}
     for e in edits:
@@ -1767,9 +1425,7 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
                     f"{ref}:{idx} arrived with no note. A flagged line owes a "
                     f"ruling — including 'looked, it is fine', which is a finding "
                     f"and not a non-answer. Nothing was written.")
-            # The adjudicator's note **replaces** rather than appends: this page
-            # exists to answer a specific flag, and a note that accreted every
-            # pass's remark would stop being the answer to the current one.
+            # The adjudicator's note replaces the old one: it answers the current flag.
             lines[str(idx)] = {"text": _nfd(e.get("text", "")), "note": note}
         planned.append((ref, lines, partial))
 
@@ -1784,9 +1440,8 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
 def doubt_items(refs: list[str], root: Path = Path(".")) -> list[dict]:
     """The issue list a doubt pass serves: every `doubt` line of the named pages.
 
-    In `parse_issues`' shape, so `issues_context` and the save guards take it as
-    they take a hand-written list. The issue is the line's native forms, since the
-    reader's note, which says what is in doubt, already heads the block.
+    In `parse_issues`' shape. The issue is the line's native forms, since the reader's
+    note, which says what is in doubt, already heads the block.
     """
     items = []
     for ref in refs:

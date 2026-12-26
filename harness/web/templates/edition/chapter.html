@@ -21,12 +21,11 @@
 {% include "edition/_sidebar.html" %}
 <div id='primary'>
 {# The chapter's own heading is the `<h1>` where the body opens with one
-   (`edition._view_h1`); where it does not, the title is still the document's. #}
+   (`edition._view_h1`). #}
 {% if not has_h1 %}<h1 class='visually-hidden'>{{ run.title_en or run.title }}</h1>{% endif %}
 {{ neighbours() }}
 
-{# Said on the page: a leaf with no text to show says so where it falls, and the
-   chapter counts them, so a reader is not left to find the gaps. #}
+{# A leaf with no text to show says so where it falls, and the chapter counts them. #}
 {% if gaps %}
 <p class='draft-note' title='each says so where it falls'>{{ gaps }} leaf/leaves with no text to show</p>
 {% endif %}
@@ -44,23 +43,18 @@
   data-caption='{{ picture.caption }}'><img src='{{ picture.src }}'
   alt='{{ picture.caption }}'></a><figcaption>{{ picture.caption }}</figcaption></figure>{% endif %}
 
-{# Pooled: every notice any leaf of the chapter carries, once. One keyed to a
-   section of the chapter is already in `body`, at that section's top or foot
-   (`edition._place_annotations`); what is left is the chapter's own, or a page's,
-   set above the text — and below it, after the footnotes, the supplements. #}
+{# The chapter's own notices and its pages', each once. One keyed to a section is already in
+   `body` (`edition._place_annotations`). #}
 {{ ann.blocks(notices) }}
 {% if not placed and store_has_toc %}{{ ann.unplaced() }}{% endif %}
 
-{# One text, the leaf breaks closed where a paragraph runs across them and the
-   page marks set inline at the turn — `edition._chapter_body`, which says why
-   the body is assembled there and not looped over here. #}
+{# One text, assembled in `edition._chapter_body`, which says why there. #}
 <article class='run run-chapter'>
 {{ body | safe }}
 </article>
 
-{# One foot, grouped by the leaf each note was printed on and numbered as
-   printed — `_pooled_notes` says why not renumbered. The group head is the page
-   a reader cites, and links back to where that leaf begins. #}
+{# One foot, grouped by the leaf each note was printed on and numbered as printed;
+   `_pooled_notes` says why not renumbered. #}
 {% if notes %}
 <section id='foot' role='doc-endnotes' aria-label='Notes'>
 {% for g in notes %}

@@ -1,14 +1,13 @@
 """`harness ocr` — the ALTO stores, the line instruments, and the correction loop.
 
 `--store gt|mz` names the store a verb reads, `mz` where it is left out
-(`DEFAULT_STORE_NAME`), a closed set as `zones check --store` is and for its
-reason: a free path is how a check ends up compared against its own input.
+(`DEFAULT_STORE_NAME`). A closed set and never a free path, which is how a check ends up
+compared against its own input.
 
 Writes name `gt/ocr/` explicitly, under `--commit`: `restore`, and the repairs to
 a restored page's lines (`split`, `move`, `box`). A line the segmenter dropped is
-given a box by a human in `edit`, into `gt/lines/` — geometry only, and folded over
-whichever store answers for the page, so it is reachable on the pages that have no
-ground truth at all.
+given a box by a human in `edit`, into `gt/lines/`: geometry only, folded over
+whichever store answers for the page.
 """
 from __future__ import annotations
 
@@ -87,16 +86,10 @@ from ._common import (
 STORE_HELP = ("which store to read: 'gt' is what a human has been through, 'mz' "
               "what the recognizer read")
 STORES = {"gt": "gt/ocr", "mz": "mz/ocr"}
-# **The group's default is `mz`, and it follows the lifecycle, not the census.**
-# Through a book's life every verb here is used while the page has *only* a
-# machine reading: the crops, sheets and zoom serve the reader, `gaps` and `edit`
-# find the ink the segmenter missed, `diff` and `review` weigh a proposal against
-# the recognizer, and `restore` needs `mz/ocr/` as its skeleton since `gt/ocr/`
-# does not exist until it writes it. `gt/ocr/` is the loop's output, and the
-# readers of the output — the generator, the detectors, the apparatus — name it.
-# `--store gt` is how a verb here is pointed at ratified text: a revision, or
-# crops off ground truth. That every page of *this* corpus is restored says
-# nothing about the default, because the next book starts at the top.
+# **The default follows the lifecycle, not the census.** These verbs are used while a page
+# has *only* a machine reading, and `gt/ocr/` is the loop's output; `restore` takes
+# `mz/ocr/` as its skeleton. `--store gt` points one at ratified text, for a revision or for
+# crops off ground truth. That a finished corpus is all in `gt/` is no reason to change it.
 DEFAULT_STORE_NAME = "mz"
 OUT_HELP =("write the images somewhere other than the page's own review/PP-NNN/ "
             "subdirectory — for a one-off comparison, not for the pass, whose "
@@ -104,10 +97,7 @@ OUT_HELP =("write the images somewhere other than the page's own review/PP-NNN/ 
 
 
 def _store(p):
-    """`--store gt|mz`, resolved to a directory through `_store_dir`.
-
-    One default for the whole group, `DEFAULT_STORE_NAME`, and no `None`.
-    """
+    """`--store gt|mz`, resolved to a directory through `_store_dir`."""
     opt(p, "--store", type=click.Choice(tuple(STORES)), default=DEFAULT_STORE_NAME,
         help=STORE_HELP + f" [default: {DEFAULT_STORE_NAME}]")
     return p
@@ -123,22 +113,12 @@ CANON_REF = re.compile(r"^\d+-\d{3}$")
 def ref_and_spec(a) -> tuple[list[str], str | None]:
     """Split `PP-NNN 11@70 13@40` into one ref and its line selection.
 
-    **The selection is the argument, not a flag on one.** It was `--only`, which
-    is the wrong shape twice: it reads as a filter over a default of "the whole
-    page", when the whole page is the thing nobody wants and the selection is the
-    entire point of the verb; and a flag invites the plural positional beside it,
-    where the same line numbers name unrelated lines on the next page. One ref,
-    then the places on it.
+    One ref only, since the same line numbers name unrelated lines on another page.
+    Tokens are joined with commas, so `11@70 13@40` and `11@70,13@40` are one request.
 
-    Tokens are joined with commas, so `11@70 13@40` and `11@70,13@40` are one
-    request spelled two ways — a shell splits on spaces and a reader should not
-    have to care which it typed.
-
-    A trailing token spelled like a canonical ref is refused rather than read as a
-    line range, because `ocr zoom 1-045 1-046` would otherwise silently render
-    lines 1 through 46 of the first page: a plausible typo with no error and a
-    wrong picture. `11-14` is untouched — no page is part 11, and a three-digit
-    tail is what a real ref has.
+    A trailing token spelled like a canonical ref is refused: read as a line range,
+    `ocr zoom 1-045 1-046` would silently render lines 1 through 46 of the first page.
+    `11-14` passes; a real ref has a three-digit tail.
     """
     given = list(getattr(a, "ref", None) or [])
     if len(given) > 1:
@@ -185,9 +165,8 @@ def register(cli):
            all_="every page the store read holds",
            extra=", and several print under a `# PP-NNN` heading each"))
 
-    # **The pattern is declared before the refs, and has to be.** `ref` is the
-    # variadic, and click hands a variadic everything it can reach — a required
-    # positional sitting after one is a parse nobody can predict.
+    # **The pattern must be declared before the refs**: `ref` is variadic, and click hands
+    # a variadic everything it can reach.
     p = add("grep", help="lines matching a regular expression, across whichever "
             "pages are named — the corpus text search `ocr lines --all | rg` was "
             "standing in for. The pattern is normalized to NFD before it "
@@ -313,11 +292,9 @@ def register(cli):
     opt(p, "--port", type=int, default=8733, help="port for the editor")
     add_jobs(p)
 
-    # **No `--all` on the image writers, and the absence is deliberate.** Crops and
-    # sheets are expensive in time and disk and are called per page by a reading
-    # pass that is working on that page; a corpus form would be a lot of bytes
-    # nobody asked for. `--out` is why they still need `one_page_only`: with a
-    # second ref and one destination, the second page silently overwrote the first.
+    # **No `--all` on the image writers, deliberately**: crops and sheets are expensive, and
+    # a reading pass wants them for the page it is on. `--out` is why they need
+    # `one_page_only`: a second ref would overwrite the first page's files.
     p = _store(refs_arg(add("crops", help="one PNG per line, into review/PP-NNN/crops/")))
     opt(p, "--out", type=click.Path(path_type=Path), default=None, help=OUT_HELP)
 
@@ -373,10 +350,8 @@ def register(cli):
              "labelled with its number and its type's editor key, as `zones "
              "bands` numbers them. --store still names the line store")
 
-    # A contact sheet shows whole lines, so it has nowhere to honour `@LO-HI`.
-    # Refused rather than ignored: a caller who asked for a quarter of a line and
-    # silently got all of it has been handed a different picture than the one their
-    # report will describe.
+    # A contact sheet shows whole lines, so `run_sheets` refuses `@LO-HI` rather than
+    # ignoring it.
     p = _store(refs_arg(add("sheets", help="compose the line crops into labelled "
               "contact sheets in review/PP-NNN/sheets/, index drawn in the "
               "margin, nothing downscaled — the reading pass's instrument; emits "
@@ -501,19 +476,8 @@ def register(cli):
                         "which answers independently of anybody's judgement")
     add_jobs(p)
 
-    # **`mz` matters most here.** The bare diff needs an *independent* witness, and
-    # `gt/ocr/` is the very file the proposal produced. The runtime refusal below
-    # catches that too.
-    # **The first action to take more than one ref**, for a reason the rest of the
-    # group has since caught up with: standing a server up per page made the
-    # reviewer wait on the tooling between pages, which got worse the moment the
-    # reading half started fanning out to an agent per page.
-    # **`diff` was `review` without `--serve`, and the two had no business sharing
-    # an action.** One returned a TOON table, one stood up a live editor, one wrote
-    # an HTML file — three different kinds of thing, told apart by flags, which is
-    # a shape nothing else in this CLI has. The group/action rule says the action
-    # names what it does to the thing: measuring a proposal against a witness and
-    # adjudicating one are not the same verb. Split 2026-08-21.
+    # The diff needs an *independent* witness, and `gt/ocr/` is the file the proposal
+    # produced; `run_diff` refuses that comparison.
     p = _store(add("diff", pageable=True,
                help="a span-level diff of each proposal against a second witness, "
                     "grouped by substitution class"))
@@ -522,9 +486,7 @@ def register(cli):
     opt(p, "--spans", is_flag=True,
                     help="every span individually, not grouped by class")
 
-    # `--serve` is gone with the split: an editor that serves is what this action
-    # *is*, and a flag asking for it was only ever distinguishing it from the diff
-    # that has now left. `zones edit` and `lines edit` never had one.
+    # Not paged: it prints a URL and blocks in `serve_forever`.
     p = _store(add("review", pageable=False,
                constraints=(exclusive("issues", "html", "doubts"),),
                help="adjudicate reading proposals in the browser, one or more "
@@ -539,10 +501,7 @@ def register(cli):
                          "embeds its crops as data URIs, so where it sits is "
                          "nobody's business but the pass's, and serving is the "
                          "usual route")
-    # **The refs come from the list, so the positional would be a second answer to
-    # the same question** — hence exclusive rather than additive. `-` is stdin,
-    # because the list is usually something a coordinator has just computed and
-    # piping it beats writing a file to read it back.
+    # The refs come from the list, so the positional is refused beside it.
     opt(p, "--issues", default=None, metavar="PATH",
                     help="serve one document of individually flagged lines instead "
                          "of a page at a time: `PP-NNN:LINE issue text` per line, "
@@ -562,13 +521,9 @@ def register(cli):
                          "is partial, which keeps the page in the queue and off "
                          "`restore` until it has been reviewed whole")
     opt(p, "--port", type=int, default=8731, help="this editor's door onto the shared server")
-    # **Type, for the two rendered modes.** A review is an hour of comparing a crop
-    # against an entry box, so the face those are set in is an ergonomic
-    # parameter and not decoration: the book is a Brill, and matching the entry to
-    # the printed face makes the comparison one design in two renderings rather
-    # than two designs. These decide where the page *starts* — the page carries
-    # live steppers for the size and the box, remembered per browser, because the
-    # right size for a face is something you find by looking at it beside a crop.
+    # Type, for the two rendered modes: an entry box set in the book's own face is easier
+    # to compare with a crop. These set where the page *starts*; it has live steppers for
+    # the size and the box, remembered per browser.
     opt(p, "--font", default=None, metavar="NAME",
         help=f"font family for the entry boxes, prepended to the standing "
              f"fallbacks so an uninstalled name still renders [{DEFAULT_FONT}]")
@@ -577,10 +532,6 @@ def register(cli):
     opt(p, "--box-lines", type=int, default=None, metavar="N",
         help=f"lines an entry box holds before it grows — a floor, not a cap "
              f"[{DEFAULT_BOX_LINES}]")
-    # **Not paged**, for `zones edit`'s reason: `--serve` prints a URL and blocks
-    # in `serve_forever`. It covers the other two modes too, and that is the right
-    # trade — one flag deciding whether an action pages is legible, where a rule
-    # that paged some invocations of a verb and not others is not.
 
     p = _store(refs_arg(add("restore", help="preview (default) or write adjudicated "
               "review decisions into gt/ocr/ as ground truth, keeping the source "
@@ -632,9 +583,7 @@ def register(cli):
     opt(p, "--min", type=int, default=1, metavar="N",
                    help="drop changes seen fewer than N times [1]")
 
-    # No `--commit`, `--all` included: it removes only derived, regenerable output,
-    # which is the same reason `crops` writes without one. The verb that deletes an
-    # authored file is `zones delete`, and that one has no `--all` at all.
+    # No `--commit`: it removes only derived, regenerable output.
     p = refs_arg(add("clean", help="remove a page's derived working files (crops, "
              "sheets, zoom, review.html) — leaving proposal.json and "
              "decision.json in place; run once a page is restored"),
@@ -661,10 +610,9 @@ def register(cli):
                         "transcription inventory — a witness to geometry and to "
                         "English, and to nothing else")
     opt(p, "--device", default="auto", help="torch device [auto]")
-    # **Processes here, where the other `--jobs` are threads**, because this is the
-    # one sweep whose cost is CPU-side vectorization inside kraken rather than a
-    # raster decode. The default is capped by free VRAM as well as by cores, since
-    # each worker holds ~1.4 GB of CUDA context.
+    # Processes here, where the other `--jobs` are threads: the cost is CPU-side
+    # vectorization inside kraken. The default is capped by free VRAM as well as by cores,
+    # since each worker holds ~1.4 GB of CUDA context.
     add_jobs(p)
 
     p = add("import", help="the source PDF's own text layer into mz/ocr/, as "
@@ -791,8 +739,8 @@ def run_assemble(a) -> int:
         rep = assemble(a.root, scratch=a.scratch, batch=a.batch, tick=tick)
     cmds = rep.pop("commands")
     out(a, rep)
-    # Printed apart from the row so the block can be copied whole. Reported and
-    # never run — see the action's help, and both sibling training tracks.
+    # Printed apart from the row so the block can be copied whole. Reported, never run: see
+    # the action's help.
     out(a, [{"step": i, "command": c} for i, c in enumerate(cmds, 1)],
         "run these yourself")
     return 1 if rep["missing_blot"] else 0
@@ -809,11 +757,8 @@ def run_pages(a) -> int:
 
 
 def _store_refs(a) -> list[str]:
-    """The pages this invocation works on: the ones named, or the store's own.
-
-    `--all` here is every page the `--store` store holds — `mz/ocr/` by the
-    group's default, which is the set the reading pass works over.
-    """
+    """The pages this invocation works on: the ones named, or under `--all` every page the
+    `--store` store holds."""
     return page_refs(a) or all_refs(a.root, _store_dir(a))
 
 
@@ -822,19 +767,14 @@ def run_lines(a) -> int:
 
     def one(r: str) -> list[dict]:
         recs = page_lines(alto_for_lines(r, a.root, _store_dir(a)), a.root, ref=r)
-        # **A line whose box a human has said is short of its ink says so here.**
-        # The ruling lives on the band and is read off `ocr gaps`; a reader keys
-        # from this table, and without the marker the one view that matters is the
-        # one that stays silent. `annexed` is the count of ruled bands naming this
-        # index, so a non-zero value means: the printed line is wider than its box,
-        # and every crop's padding already carries the rest of it.
+        # `annexed` counts the ruled bands naming this index. Non-zero means a human has
+        # ruled the printed line wider than its box; a crop's padding carries the rest.
         annexed = annexed_bands(r, a.root)
         for rec in recs:
             rec["annexed"] = len(annexed.get(int(rec["index"]), []))
         if not a.full:
-            # Drop the two long geometry strings. Dropped from every record, never
-            # some — a ragged key set collapses the table to the verbose nested
-            # form (see emit.py).
+            # Dropped from every record, never some: a ragged key set collapses the table
+            # to the verbose nested form (see emit.py).
             drop = ("baseline", "points")
             recs = [{k: v for k, v in rec.items() if k not in drop} for rec in recs]
         return recs
@@ -846,14 +786,8 @@ def run_lines(a) -> int:
 
 
 def _keyed_lines(a, ref: str) -> list[dict]:
-    """One page's non-empty lines, in reading order.
-
-    The empties are dropped here and kept by `ocr lines`, and the split is by
-    what the two are for: an empty record is a *box* with nothing keyed in it,
-    which is a fact about the segmentation and belongs in the table a corrector
-    reads. In a text dump it is a blank line carrying no information, and in a
-    search it is a line that can never match.
-    """
+    """One page's non-empty lines, in reading order. `ocr lines` keeps the empties: a box
+    with nothing keyed in it is a fact about the segmentation."""
     recs = page_lines(alto_for_lines(ref, a.root, _store_dir(a)), a.root, ref=ref)
     return [rec for rec in recs if (rec.get("text") or "").strip()]
 
@@ -868,11 +802,7 @@ def run_text(a) -> int:
     if getattr(a, "json", False):
         out(a, [{"ref": r, "lines": lines} for r, lines in pages])
         return 0
-    # Plain lines, not a table, on `tei ledger --untranscribed`'s precedent: the
-    # payload is a pipe target and structure is in the way of it. The heading is
-    # printed only for several pages, so the one-page form — which is the form
-    # anything downstream is likeliest to be reading — is the page and nothing
-    # else.
+    # Plain lines, not a table: this is a pipe target. One page prints with no heading.
     for r, lines in pages:
         if len(pages) > 1:
             print(f"# {r}")
@@ -883,10 +813,8 @@ def run_text(a) -> int:
 def run_grep(a) -> int:
     import unicodedata
 
-    # NFD, because the store is NFD corpus-wide and a pattern typed or pasted
-    # anywhere else may not be: a composed `č` would match nothing and report a
-    # clean corpus-wide negative, which is the worst answer this verb could give.
-    # Never NFKC — it destroys two inventory glyphs (see CLAUDE.md, "Encoding").
+    # NFD, as the store is: a composed `č` would match nothing and report a clean negative.
+    # Never NFKC, which destroys two inventory glyphs (CLAUDE.md, "Encoding").
     pattern = unicodedata.normalize("NFD", a.pattern)
     try:
         rx = re.compile(pattern, 0 if a.case_sensitive else re.IGNORECASE)
@@ -908,19 +836,15 @@ def run_grep(a) -> int:
                 hits += 1
                 lo = max(0, i - a.context)
                 for j in range(lo, min(len(recs), i + a.context + 1)):
-                    # Keyed by identity, so two hits whose context windows overlap
-                    # yield one row each and not one per window — and a line that
-                    # is both a hit and another hit's context stays a hit.
+                    # One row per line where context windows overlap, and a line that is
+                    # both a hit and another hit's context stays a hit.
                     key = (r, int(recs[j]["index"]))
                     if j == i or key not in rows:
                         rows[key] = {"ref": r, "index": recs[j]["index"],
                                      "zone": recs[j]["zone"], "hit": j == i,
                                      "text": recs[j]["text"]}
-    # **The scope row prints on every run, empty result or not.** A search that
-    # found nothing has two readings — the corpus does not say this, or the
-    # pages searched do not hold it — and only `pages`/`store` separate them.
-    # Unkeyed pages are not searched and cannot be: `--store gt` over the corpus
-    # is a search of the pages a human has been through, not of the book.
+    # **The scope row prints on every run, empty result or not**: only `pages`/`store` tell
+    # "the corpus does not say this" from "the pages searched do not".
     out(a, [{"pattern": a.pattern, "store": _store_dir(a), "pages": len(refs),
              "lines": read, "hits": hits}], name="scope", heading=True)
     out(a, list(rows.values()), name="matches", heading=True)
@@ -935,27 +859,13 @@ def run_gaps(a) -> int:
         done = pmap(lambda r: line_gaps(r, a.root, _store_dir(a)), refs, a.jobs,
                     tick)
     out_per_ref(a, list(zip(refs, done, strict=True)))
-    # **A page that has been worked reports differently from one nobody has
-    # opened, and without this it does not.** A corrected band stops being a band:
-    # the box covers the ink, so it drops out of the table and the page falls
-    # silent. Silence is exactly what this detector exists to break, so say how
-    # many of them were settled rather than absent.
-    #
-    # **And it says where the line is, because a count sends the reader hunting.**
-    # This reported `corrections: 1` and nothing else, which names no position, no
-    # size and no zone — so `1-039`'s reader, told only that a correction existed,
-    # spent half its zooms groping across the page for it and read the renderer's
-    # own index label as printed ink on the way. The geometry is already in the
-    # store and the zone is one lookup away; withholding both made the reader
-    # rediscover by image what the file already knew.
+    # A corrected band is covered by its box and drops out of the table, so the corrections
+    # are listed apart: otherwise a worked page looks like one nobody has opened. Each with
+    # its zone and box, since a bare count sends a reader hunting for it by zoom.
     from ..lines import _band_zone
     from ..readings import zone_source
     from ..zones import read_zones
     rows = []
-    # A second bar for a second sweep of the same refs. It is not the pooled ink
-    # measurement above and does not resume its count, so folding the two into
-    # one bar would report 200% or restart at zero — either of which describes a
-    # run that is not happening.
     with progress("reading corrections") as tick:
         for r in ptrack(refs, tick):
             zs = read_zones(r, a.root, store=zone_source(r, a.root)[0])
@@ -969,11 +879,9 @@ def run_gaps(a) -> int:
     if rows:
         out(a, {"pages_corrected": len({x["ref"] for x in rows}),
                 "corrections": len(rows), "corrected": rows}, "pages_corrected")
-    # **A `covered` ruling is the one kind this check can falsify**, so it does.
-    # It names a line index, and the store either has that line keying something
-    # or it does not — where "not type" rests on the paper alone and nothing here
-    # can weigh it. Reported, never gated: `gaps` is measurement, and
-    # `measurement never gates` (VERBS.md, Conventions).
+    # A `covered` ruling names a line index, so the store can falsify it; "not type" rests on
+    # the paper alone and cannot be checked here. Reported, never gated: `gaps` is
+    # measurement (VERBS.md, Conventions).
     from ..lines import covered_faults
     with progress("checking covered rulings") as tick:
         faults = [f for r in ptrack(refs, tick)
@@ -984,44 +892,32 @@ def run_gaps(a) -> int:
 
 
 def _review_html(ctx: dict) -> str:
-    """The standalone review page, rendered from the same template the server
-    uses. One renderer, so the `--html` file and the served page cannot drift —
-    which was the whole argument for the queue being a frame around the page
-    rather than a mode inside it."""
+    """The standalone review page, rendered from the template the server uses so the two
+    cannot drift."""
     from ..web import STATIC, templates
 
     return templates.get_template("review/page.html").render(
         **ctx, base="", static="", request=None, inline={
             "css": (STATIC / "css" / "review.css").read_text(encoding="utf-8"),
-            # Both halves, in load order. The split is a served-page concern —
-            # a standalone file has one script block, and the shared layer has
-            # to be inside it or the page loads with no keyboard at all.
+            # Both halves, in load order: without the shared one there is no keyboard.
             "js": "\n".join((STATIC / "js" / n).read_text(encoding="utf-8")
                             for n in ("review-kbd.js", "review.js")),
         })
 
 
 def _page_link(a, ref: str | None = None) -> None:
-    """The page's own raster, linked into its working directory the first time an
-    action materializes that directory. Convenience only — `ocr clean` leaves it,
-    and it is keyed to the ref rather than to `--out`, which exists precisely to
-    write somewhere that is not the page's directory.
+    """Link the page's own raster into its working directory. A convenience, which
+    `ocr clean` leaves; nothing is linked under `--out`.
 
-    `ref` is passed explicitly by the actions that take more than one: `a.ref` is a
-    list there, and linking against it would name a directory after the whole
-    session."""
+    Pass `ref` wherever `a.ref` is a list."""
     if not getattr(a, "out", None):
         ensure_page_link(ref or a.ref, a.root)
 
 
 def run_calls(a) -> int:
-    """The ledger, and the counts that make a raw crop total mean something.
-
-    Reports; never gates. What it is for is the adjudicator's first question —
-    was this page read or was it searched — and `repeats` answers it where a bare
-    count cannot: seven crops over seven lines is a careful page, seven over two
-    is a reader that could not frame what it wanted.
-    """
+    """The ledger of images each page's reading opened, and its counts. Reports, never
+    gates. `repeats` separates a careful page (seven crops over seven lines) from a search
+    (seven over two)."""
     from ..calls import calls_path
     from ..paths import page_dirs
     refs = page_refs(a) or [d.name for d in page_dirs(a.root)
@@ -1029,9 +925,7 @@ def run_calls(a) -> int:
     with progress("summarising calls") as tick:
         summaries = [call_summary(r, a.root) for r in ptrack(refs, tick)]
     out(a, summaries)
-    # The series only under named refs. A corpus sweep wants the per-page counts —
-    # which reader is an outlier — and pooling every call of every page into one
-    # table buries exactly that in a few thousand rows.
+    # The series only under named refs: over the corpus it would bury the per-page counts.
     if not page_refs(a):
         return 0
     rows = [{"ref": norm_ref(r), **c} for r in refs for c in read_calls(r, a.root)]
@@ -1057,11 +951,8 @@ def run_crops(a) -> int:
 def run_queue(a) -> int:
     """Write the batch, print the one prompt, or refuse naming the fix.
 
-    The prompt goes to stdout as plain text rather than through a table: it is
-    prose meant to be handed to an agent whole, and a renderer that wrapped or
-    truncated it would corrupt the one artifact this action exists to produce.
-    Everything operational goes to stderr, so `queue … | pbcopy` carries the
-    prompt and nothing else.
+    The prompt goes to stdout as plain text, never through a table that might wrap or
+    truncate it; everything operational goes to stderr, so a pipe carries the prompt alone.
     """
     from ..dispatch import Unready, queue_refs, reading_track
     try:
@@ -1086,12 +977,9 @@ def run_queue(a) -> int:
         "is what lets them share a cached context. Each takes its own ref off "
         "the queue. Stagger the first launch about ten seconds so it writes the "
         "context the rest read; `ocr reconcile` checks what came back.", err=True)
-    # **The readers start in this shell's directory**, and their contract's
-    # relative `--root` resolves only from the repo root. Written in the skill
-    # after 1-058–062, and missed again by a coordinator on 1-396–420, where all
-    # 25 readers lost their first call to it: a sentence the dispatcher has to
-    # remember is the wrong place for it, so the verb that precedes every
-    # dispatch says it. A warning, not a refusal: the batch is valid either way.
+    # The readers start in this shell's directory, and their contract's relative `--root`
+    # resolves only from the repo root. A warning, not a refusal: the batch is valid
+    # either way.
     from ..layout import repo_root
     if Path.cwd().resolve() != repo_root():
         click.echo(
@@ -1116,9 +1004,7 @@ def run_order(a) -> int:
 def run_claim(a) -> int:
     """One ref off the queue, rendered. Exit 1 when there is nothing left.
 
-    Exit 1 rather than an empty success: a reader that gets a blank answer at
-    exit 0 has been told nothing, and the failure it must not commit — picking a
-    page for itself — is exactly what a silence invites.
+    Never an empty success, which would invite the reader to pick a page for itself.
     """
     from ..dispatch import claim, reading_track
     rec = claim(a.root, reading_track(a.root))
@@ -1203,15 +1089,8 @@ def run_sheets(a) -> int:
 
 
 def apparatus_hits(recs, asked) -> list[int]:
-    """Which of the asked-for line indices sit in an apparatus zone, in order.
-
-    Split from the refusal so the decision is testable without a store: what
-    counts as apparatus is a question about `FOLIO_ZONES` and a page's own zone
-    labels, and neither needs a raster to answer.
-
-    A line whose index the page does not carry is **not** a hit. Asking for a
-    line that does not exist is a different error with a different message, and
-    swallowing it here would answer the wrong question.
+    """Which of the asked-for line indices sit in an apparatus zone (`FOLIO_ZONES`), in
+    order. A line the page does not carry is **not** a hit: that is a different error.
     """
     from ..refs import FOLIO_ZONES
     zoned = {int(r["index"]): r.get("zone")
@@ -1229,25 +1108,12 @@ def discard_hits(recs, asked) -> list[int]:
 
 
 def _refuse_apparatus(ref: str, spec: str | None, a) -> None:
-    """Refuse a zoom aimed at the head line, the folio, or a signature mark.
+    """Refuse a zoom aimed at the head line, the folio, a signature mark (`FOLIO_ZONES`),
+    or a line in a DiscardZone.
 
-    **The most structured text on the page has been its most expensive.** Four
-    pages across two batches spent 42,620 tokens hunting a folio at the ceiling,
-    and a fifth keyed a three-digit number off a two-digit one. Neither is a
-    perception problem: a folio is two or three ASCII digits in a zone the
-    segmenter labels, set in the same type as the running title beside it, and
-    anything a 4x crop can say about it the composite already said. Every other
-    zoom on the page is a question about a letterform; this one never is.
-
-    So it is refused rather than discouraged, which is the difference between a
-    rule and a suggestion — the standing brief has told readers not to do this
-    since the second batch, and they kept doing it. The refusal names the two
-    rungs that answer instead, because a reader stopped without an alternative
-    reaches for a worse one.
-
-    Zone-scoped, not line-scoped: `RunningTitleZone`, `QuireMarksZone` and
-    `NumberingZone` are `FOLIO_ZONES`, and which of them a given page's folio
-    landed in is exactly what a reader cannot be expected to know in advance.
+    A folio is two or three ASCII digits in plain type, and a crop says nothing about it
+    that the numbered page has not. Readers told not to zoom it kept doing so, at great
+    token cost, so it is refused; the message names what to use instead.
     """
     if not spec:
         return
@@ -1378,12 +1244,8 @@ def run_zoom(a) -> int:
                      only=spec or "all", smooth=a.smooth,
                      images=len(pairs[-1][1]))
     out_per_ref(a, pairs)
-    # **The standing guidance prints once per page, on the first zoom.** It used to
-    # print on every call, on the reasoning that the choice is made on every call —
-    # but it is 600-2,000 tokens of stderr, a reader who has read it once has read
-    # it, and the same arithmetic now arrives in the claim block before any image is
-    # rendered. Measured over eight readings it was the largest avoidable line item
-    # after the fixed contract. What stays per-call is what is *about* this call.
+    # The standing guidance prints once per page, on the first zoom, since it is
+    # 600-2,000 tokens. What prints on every call is what is *about* that call.
     from ..layout import dpi as text_dpi
     from ..lines import page_lines, zoom_capacity
     recs = page_lines(alto_for_lines(refs[0], a.root, _store_dir(a)), a.root,
@@ -1410,11 +1272,8 @@ def run_zoom(a) -> int:
             f"sheet at {a.zoom}x: batch every doubt you already have before reading "
             "any, and one line may be named twice (`1@0 1@100`) for its two ends.",
             err=True)
-    # **Asking for less than a strip is the waste this reports.** The span is
-    # widened to the window regardless, so a narrow request buys nothing and costs
-    # the aiming error that produced it: the batch behind this rule spent three
-    # crops framing one word at spans of 20%, each one of them already 40% by the
-    # time it rendered.
+    # A span narrower than a strip is widened to the window regardless, so asking for one
+    # buys nothing.
     asked = parse_spans(spec) if spec else {}
     narrow = sorted(i for i, places in asked.items()
                     for lo, hi in places
@@ -1498,32 +1357,20 @@ def run_edit(a) -> int:
     from ..web import serve as web
 
     refs = page_refs(a)
-    # **Several refs *are* the walk**, the same rule `zones edit` follows: the
-    # editor already steps through a list with the arrow keys, so a typed list
-    # needs no new machinery.
+    # Several refs *are* the walk, as in `zones edit`.
     walk = refs
     label = ""
     if getattr(a, "all", False):
-        # **The store's pages, not every scan.** This editor corrects lines the
-        # segmenter missed, which presupposes a segmentation: a page with no ALTO
-        # has no lines to be missing from and nothing to measure against, and
-        # walking to it means opening an editor with nothing in it. `--all` here
-        # is `_store_refs`' rule, the one the rest of the group follows.
+        # The store's pages, not every scan: a page with no ALTO has no lines to be
+        # missing from.
         walk = _store_refs(a)
         label = "every page the store holds"
-    # **A filter over `--all`, never a saved work-list.** The obvious itinerary
-    # here is "the pages `gaps` still leaves live", and writing that to a `.lst`
-    # would freeze it: every page worked makes the file wrong, and a stale
-    # work-list is a claim about the corpus that nothing checks. Measured at the
-    # moment it is asked instead — a raster read per page, which is the same cost
-    # the census pays and buys an answer that is true when it is used.
+    # Measured when asked, never a saved work-list: every page worked would make the file
+    # wrong, and nothing would check it.
     if getattr(a, "unsettled", False):
         from ..parallel import pmap
 
-        # A page the store cannot answer for has nothing to measure, and asking
-        # anyway is a crash rather than an empty answer — `line_gaps` parses the
-        # ALTO. Skipped here rather than guarded inside the detector: absence is a
-        # fact about this invocation's page list, not about the page.
+        # `line_gaps` parses the ALTO, so it crashes on a page the store lacks.
         def _bands(r: str) -> list[dict]:
             if not alto_for_lines(r, a.root, _store_dir(a)).exists():
                 return []
@@ -1545,10 +1392,8 @@ def run_edit(a) -> int:
         return 2
     session = {"start": start, "store": _store_dir(a), "itinerary": walk,
                "itinerary_name": label}
-    # **Try the running server before binding one.** The four editors share a
-    # process now, so a second verb started while one is up hands its work over
-    # and opens a tab rather than dying on a held port — which is what they did
-    # when each had a server to itself.
+    # Try the running server before binding one: the editors share a process, so a second
+    # verb hands its work over and opens a tab.
     joined = web.handoff("lines", session, open_at=f"/?ref={start}",
                          port=a.port, root=a.root)
     if joined:
@@ -1579,11 +1424,8 @@ def run_blot(a) -> int:
 
     dest = a.out or (a.root / "scans" / "w-blotted")
 
-    # **Named pages are always repainted; only a sweep skips.** The mtime test is
-    # cheap and honest here: this paints boxes read out of the ALTO, so an ALTO
-    # newer than the blot is exactly the change that matters. `zones blot` skips
-    # nothing, because skip policy there is undecided and waits on the dependency
-    # graph — not because a stale blot is undetectable. See `zones.blot_all` for
+    # **Named pages are always repainted; only a sweep skips**, where the blot is newer than
+    # the ALTO whose boxes it paints. `zones blot` skips nothing: see `zones.blot_all` for
     # what an mtime test there can and cannot see.
     def _stale(r: str) -> bool:
         if not (getattr(a, "all", False) and not a.force):
@@ -1595,8 +1437,6 @@ def run_blot(a) -> int:
 
     todo = [r for r in refs if _stale(r)]
     skipped = [r for r in refs if r not in set(todo)]
-    # The skip is decided first, so the pool gets only pages that will be painted
-    # — every one of them a decode, a paint and an encode.
     with progress("blotting") as tick:
         done = pmap(lambda r: write_blot(r, dest, a.root, _store_dir(a),
                                          exemptions=a.exemptions),
@@ -1609,13 +1449,8 @@ def run_blot(a) -> int:
 
 
 def _pending_review(root: Path) -> list[str]:
-    """Pages holding a proposal and no decision — the adjudication queue —
-    and pages whose decision is a doubt pass's alone (`review.is_partial`).
-
-    Not a farm and not a store: `review/` is authored working state, so an empty
-    answer here is a true statement (nothing is waiting) rather than a tree
-    nobody built.
-    """
+    """The adjudication queue: pages holding a proposal and no decision, and pages whose
+    decision is a doubt pass's alone (`review.is_partial`)."""
     from ..paths import decisions_path, page_refs_under, proposal_path
     from ..review import is_partial
     return [r for r in page_refs_under(root)
@@ -1630,8 +1465,6 @@ def run_review(a) -> int:
 
     items = None
     if getattr(a, "doubts", False):
-        # The list is computed rather than written, out of the pages' own
-        # proposals: the refs name the batch, and its doubt lines are the issues.
         refs = page_refs(a) or _pending_review(a.root)
         items = doubt_items(refs, a.root)
         if not items:
@@ -1640,12 +1473,7 @@ def run_review(a) -> int:
                   file=sys.stderr)
             return 0
     elif getattr(a, "issues", None):
-        # `page_refs` already refused refs alongside `--issues` — it is the fourth
-        # way of naming a work-list and is held apart from the other three there,
-        # so there is nothing to re-check here.
-        # `--html` is refused by the exclusive() constraint at registration; there
-        # is no standalone rendering of a worklist, since its whole value is the
-        # save that writes back to several files at once.
+        # `page_refs` refuses refs alongside `--issues`, and exclusive() refuses `--html`.
         src = (sys.stdin.read() if a.issues == "-"
                else Path(a.issues).read_text(encoding="utf-8"))
         try:
@@ -1654,13 +1482,10 @@ def run_review(a) -> int:
             print(f"ERROR: {e}", file=sys.stderr)
             return 2
     if items:
-        # **Every ref must already be adjudicated, and it is said here rather than
-        # discovered at the save.** A reviewer who has filled in fourteen fields
-        # should not be told at that point that one of the pages was never a legal
-        # target; the invocation is where a fact about the invocation belongs.
-        # Under `prose_stands` an unadjudicated page is a legal target: the save is
-        # a partial decision (`review.is_partial`).
-        # Under `readings_publish` too: the unlisted lines stay a model's.
+        # Every ref must already be adjudicated, checked here rather than at the save. Except
+        # under `prose_stands`, where the save is a partial decision
+        # (`review.is_partial`), and `readings_publish`, where the unlisted lines stay a
+        # model's.
         bad = [] if prose_stands(a.root) or readings_publish(a.root) else [
             r for r in dict.fromkeys(i["ref"] for i in items)
             if not decisions_path(r, a.root).exists()]
@@ -1675,20 +1500,11 @@ def run_review(a) -> int:
         refs = list(dict.fromkeys(i["ref"] for i in items))
     else:
         refs = page_refs(a) or _pending_review(a.root)
-    # Serving is what this action is, so it is the fall-through and `--html` is
-    # the departure from it — the reverse of the arrangement it had while a bare
-    # invocation still meant the span diff that is now `ocr diff`.
     if not a.html:
         for r in refs:
             _page_link(a, r)
-        # Every ref's geometry is resolved before the socket is bound, for the
-        # reason `page_refs` parses every ref before any work is done: a store
-        # that cannot answer for a page is a fact about the invocation, and the
-        # invocation is where it should be reported. It used to surface as a 500
-        # on navigation — the CLI printed the URL and three reassuring
-        # `decisions -> …` lines, then the browser got a traceback that only
-        # existed on the server's stderr, which in the ordinary backgrounded case
-        # is a log nobody is reading.
+        # Every ref's ALTO is looked up before the socket is bound: a missing one would
+        # otherwise surface as a 500 on navigation, its traceback in the server's log.
         queue = list(dict.fromkeys(norm_ref(r) for r in refs))
         with progress("resolving the queue") as tick:
             gone = [(r, alto_for_lines(r, a.root, _store_dir(a)))
@@ -1705,10 +1521,8 @@ def run_review(a) -> int:
         session = {"queue": queue, "store": _store_dir(a), "font": a.font,
                    "font_size": a.font_size, "box_lines": a.box_lines,
                    "issues": items or []}
-        # The issue list is a different document, so it is a different landing
-        # place. `/` stays the page-at-a-time queue for every other session.
-        # `url_for` already ends in a slash, so the suffix is joined rather than
-        # concatenated — `/review//issues` routes, and looks like a defect.
+        # The issue list is a document of its own, so it lands at `/issues`. The URL may
+        # already end in a slash.
         def _home(url: str) -> str:
             return f"{url.rstrip('/')}/issues" if items else url
 
@@ -1732,10 +1546,8 @@ def run_review(a) -> int:
                 whole = page_refs(a) or _pending_review(a.root)
                 banner += ["then the page go-over: harness ocr review "
                            + " ".join(whole)]
-            # `open_at`, not the editor's registered `home`: this session's
-            # document is the worklist, and opening the page-at-a-time queue
-            # instead lands the reviewer on the one view that does not contain
-            # what they asked for.
+            # `open_at`, not the editor's registered `home`, which is the page-at-a-time
+            # queue.
             web.serve("review", a.root,
                       Sessions(root=a.root, by_editor={"review": session}),
                       banner=banner, open_at="/issues",
@@ -1744,10 +1556,7 @@ def run_review(a) -> int:
         banner = [f"review {' '.join(queue)} -> "
                   f"{web.url_for('review', port=a.port)}   "
                   "(Done button on the page, or ctrl-c)"]
-        # Say which pages arrive already adjudicated *before* the reviewer meets
-        # a strip full of green. A resumed session is the ordinary case; a page
-        # unexpectedly carrying decisions is a question, and it should be asked
-        # here rather than discovered by the reviewer wondering what they missed.
+        # Say which pages arrive already adjudicated, before the reviewer opens one.
         banner += [f"decisions -> {decisions_path(r, a.root)}"
                    f"{'   (already present)' if decisions_path(r, a.root).exists() else ''}"
                    for r in queue]
@@ -1760,10 +1569,8 @@ def run_review(a) -> int:
             _page_link(a, r)
             dest = html_path(r, a.root)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            # `crop_base` defaults to the directory beside the file, so the
-            # standalone page references the crops as `crops/…` and works opened
-            # straight off the filesystem — where it used to carry them base64'd
-            # because there was no server to address them through.
+            # `crop_base` defaults to the directory beside the file, so the page references
+            # its crops as `crops/…` and works opened off the filesystem.
             dest.write_text(
                 _review_html(page_context(r, a.root, _store_dir(a), font=a.font,
                                           font_size=a.font_size,
@@ -1775,20 +1582,11 @@ def run_review(a) -> int:
 
 def run_diff(a) -> int:
     refs = page_refs(a) or _pending_review(a.root)
-    # The span diff measures a proposal against a *second witness*. If the
-    # store it is pointed at resolves to the ground truth the proposal itself
-    # produced, the diff compares a file with its own source and reports a clean
-    # 40/40 — the shape of verification without the substance, which is exactly
-    # the fault that killed the old verbatim firewall (docs/decisions.md, "What the
-    # firewall is not"). So refuse rather than print a reassuring table.
-    #
-    # Checked for **every** ref before any table is printed. A collapsed witness
-    # part-way down a batch would otherwise arrive after several pages of
-    # reassuring output, which is where it is least likely to be read.
-    #
-    # The collapsed pair is reported after the bar rather than from inside the
-    # loop: the bar draws on stderr and so does this, and a frame redrawn over
-    # the refusal is the one message in this action that must survive.
+    # The span diff measures a proposal against a *second witness*. Where the store
+    # resolves to the ground truth the proposal itself produced, it would compare a file
+    # with its own source and report a clean page, so refuse (docs/decisions.md, "What the
+    # firewall is not"). Checked for **every** ref before any table is printed, and reported
+    # after the bar, which would redraw over it on stderr.
     collapsed = []
     with progress("checking witnesses") as tick:
         for r in ptrack(refs, tick):
@@ -1804,10 +1602,7 @@ def run_diff(a) -> int:
               f"independent witness — `--store mz` is one, or use `harness "
               f"ocr review {r}` to adjudicate.", file=sys.stderr)
         return 1
-    # Two key sets, two tables — and pooled across refs rather than printed as N
-    # `# ref`-separated pairs, which is what this did while it was the only
-    # multi-ref action. A pooled table parses as one document; the separated form
-    # did not parse as anything.
+    # Two key sets, two tables, each pooled across refs so it parses as one document.
     sums, queues = [], []
     with progress("diffing") as tick:
         for r in ptrack(refs, tick):
@@ -1836,13 +1631,9 @@ def run_restore(a) -> int:
             except ValueError:
                 return True             # an unreadable proposal: refused by name below
         refs = [r for r in page_refs_under(a.root) if candidate(r)]
-    # **Every named page is checked before any page is written.** `restore` with
-    # `commit=False` runs the whole of its refusal set and touches nothing, so a
-    # dry pass over the list is exactly the up-front validation a multi-ref write
-    # needs: an unadjudicated line on the fourth page must not arrive with three
-    # pages of ground truth already replaced. A sweep is not a list anybody chose
-    # as one act, so there a refused page is reported and the rest go on, as
-    # `publish`'s does; `restore` makes every refusal before it writes.
+    # **Every named page is checked before any page is written**: `restore` with
+    # `commit=False` makes every refusal and touches nothing. In a sweep a refused page is
+    # reported and the rest go on, as in `publish`.
     if a.commit and len(refs) > 1 and not sweep:
         with progress("previewing") as tick:
             for r in ptrack(refs, tick):
@@ -1853,10 +1644,9 @@ def run_restore(a) -> int:
             if not sweep:
                 pairs.append((r, restore(r, a.root, _store_dir(a), a.force, a.commit)))
                 continue
-            # A sweep asks `restore_skip` and carries `force` on the adjudicator's
-            # behalf where it says go: every page in gt/ocr/ holds text, so the
-            # bare guard would refuse the whole store and a sweep that refuses
-            # everything is not a sweep. A named ref keeps the guard as it was.
+            # A sweep asks `restore_skip` and passes `force` where it says go, since the
+            # bare guard would refuse every page already in gt/ocr/. A named ref keeps
+            # the guard.
             try:
                 if why := restore_skip(r, a.root, a.force):
                     skipped.append({"ref": r, "why": why})
@@ -1864,11 +1654,8 @@ def run_restore(a) -> int:
                 pairs.append((r, restore(r, a.root, _store_dir(a), True, a.commit)))
             except (ValueError, OSError) as e:
                 refused.append({"ref": r, "why": str(e)})
-    # One ref keeps the two-document shape it always had — the report, then the
-    # edits — because `edits` was already emitted separately here. Several go
-    # through the general split: counts in the row, each list its own ref-keyed
-    # table, which for `edits` is the more useful shape anyway, being the whole
-    # batch's corrections in one place.
+    # One ref prints two documents, the report and its edits. Several go through the general
+    # split: counts in the row, each list its own ref-keyed table.
     if len(pairs) == 1 and not sweep:
         rep = pairs[0][1]
         out(a, {k: v for k, v in rep.items() if k != "edits"})
@@ -1896,17 +1683,15 @@ def _publishable(root: Path) -> list[str]:
 def run_publish(a) -> int:
     from ..readings import estimate
 
-    # The ruling is asked for first, since without it no page is a candidate; the
-    # estimate is over the whole text, whatever was named, because the stop is.
+    # The estimate is over the whole text, whatever was named, because the stop is.
     est = estimate(a.root)
     refs = page_refs(a) or _publishable(a.root)
     out(a, est, "sample")
     if est["state"] == "stop":
         return verdict(a, 1, "the checked sample is worse than `max_error` allows: "
                              "nothing is published until the readings are better")
-    # Every page before any page, as `restore` does and for its reason. A sweep
-    # reports a page it cannot lay and goes on: unattended, one bad page must not
-    # hold up a volume, and exit 1 says there was one.
+    # Every page is checked before any is written. A sweep reports a page it cannot lay and
+    # goes on; exit 1 says there was one.
     refused, ready = [], []
     with progress("checking") as tick:
         for r in ptrack(refs, tick):
@@ -1957,8 +1742,7 @@ def run_triage(a) -> int:
 
 
 def run_corrections(a) -> int:
-    # An aggregate: refs *scope* it rather than multiplying it, so there is one
-    # report whether one page was named or forty.
+    # An aggregate: one report, however many pages are named.
     refs = page_refs(a) or None
     with progress("reading decisions") as tick:
         rep = corrections(a.root, refs=refs, since=a.since, tick=tick)
@@ -1973,8 +1757,6 @@ def run_clean(a) -> int:
     if not refs:
         from ..paths import page_refs_under
         refs = page_refs_under(a.root)
-    # `removed` is a list, so this is the splitting emitter: a count per page and
-    # the names in their own ref-keyed table.
     with progress("cleaning") as tick:
         rows = [(r, clean(r, a.root)) for r in ptrack(refs, tick)]
     out_per_ref(a, rows)
@@ -1982,17 +1764,15 @@ def run_clean(a) -> int:
 
 
 def run_predict(a) -> int:
-    """One page, or a resumable sweep. Imported here because both models pull in
-    torch, and paying that on `harness ocr pages` would be the whole group slow
-    for one action's sake."""
+    """One page, or a resumable sweep. The import stays in here: it pulls in torch, which
+    would slow the whole group."""
     from ..recognize import NO_BLOT, predict, predict_all, predict_skip
     from ..zones import load_itinerary
 
     named = page_refs(a)
     if len(named) == 1:
-        # A named ref is `single`: it overrides the exempt skip, because naming
-        # the page is the request. It does not override an existing file — that
-        # is what `--force` is for, and the two excuse different things.
+        # A named ref is `single`: it overrides the exempt skip, but not an existing file,
+        # which takes `--force`.
         ref = named[0]
         why = predict_skip(ref, a.root, a.force, single=True)
         if why:
@@ -2002,24 +1782,15 @@ def run_predict(a) -> int:
                        rec_model=a.rec_model, device=a.device))
         return 0
 
-    # Several named refs go through the sweep too, and that is the point of
-    # naming them together: both models load once, which is most of the cost.
-    # `named=` carries the single-page override with them, or a page a human
-    # ruled exempt would be skipped in silence by the very command that named it.
+    # Several named refs go through the sweep, so both models load once. `named=` carries
+    # the single-page override with them.
     refs = named or (load_itinerary(a.itinerary, a.root) if a.itinerary else None)
     with progress("recognizing") as tick:
         rep = predict_all(a.root, refs, a.seg_model, a.rec_model, a.device,
                           a.force, named=bool(named), jobs=a.jobs, tick=tick)
     pages, skips, failures = rep.pop("pages"), rep.pop("skips"), rep.pop("failures")
     out(a, rep)
-    # Four tables, their key sets differing. Emitting them as one list would collapse the
-    # whole thing to the verbose nested form (see emit.py).
-    #
-    # **Through `out()` rather than `emit()` directly**, which is what these three
-    # used to do. It made no difference while `out` was a one-line wrapper and made
-    # this the one action in the CLI that a re-routed print boundary would miss —
-    # in the longest-running verb there is, where a silent divergence would take
-    # the longest to notice.
+    # Separate tables, since their key sets differ (see emit.py).
     if pages:
         out(a, pages, "pages")
     if skips:

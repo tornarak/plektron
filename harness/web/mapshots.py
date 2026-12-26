@@ -1,26 +1,17 @@
 """An entity's map as a picture, for its link preview: what the atlas pane draws
 for that entity alone, rasterized.
 
-**The composition is `static/js/geomap.js`'s and is run, not restated.** That
-module is where a map is composed and nowhere else (its own header), so
-`mapshot.mjs` calls its `compose` under Node, and the picture is that function's
-output. Painting is the stylesheets' — `edition.css`'s light tokens and
-`geomap.css` — run by headless Chromium, because they use `var()`,
-`color-mix()` and `:where()`, and a rasterizer without them would need a second
-copy of the styling to agree with the first.
+**The composition is `static/js/geomap.js`'s and is run, never restated**: `mapshot.mjs`
+calls its `compose` under Node. Painting is `edition.css`'s light tokens and `geomap.css`,
+run by headless Chromium, because they use `var()`, `color-mix()` and `:where()`.
 
-**Batched, because a map costs a browser.** Every located entity is composed in
-one Node run and painted in a few screenshots of maps stacked on one sheet,
-which is seconds where one browser per entity would be minutes. `stores.mapshots`
-caches the result on every input, and `build._warm` builds it before the
-workers fork.
+**Batched, because a map costs a browser**: every located entity is composed in one Node
+run and painted in a few screenshots of maps stacked on one sheet. `stores.mapshots`
+caches the result on every input, and `build._warm` builds it before the workers fork.
 
-**The entity alone, framed on what holds it** (`mapshot.mjs`): the viewport is
-the extent of what it is `within`, so a preview says where the place is rather
-than drawing its silhouette in an empty frame, and nothing but the coast and
-the entity is painted — a live pane's siblings and root outline are context a
-reader can switch off, and in a picture they are only clutter. The frame is
-then only grown to `W:H`.
+**The entity alone, framed on what holds it** (`mapshot.mjs`): the viewport is the extent
+of what it is `within`, so a preview says where the place is, and nothing but the coast
+and the entity is painted. The frame is then only grown to `W:H`.
 """
 from __future__ import annotations
 

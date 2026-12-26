@@ -1,13 +1,11 @@
 """Page seams: which element runs across the gap, and the page's tail before it.
 
-A gap has one fact — does a paragraph or quotation run across it — and the fact
-lands on two elements, one on each side, as `@part`. **The generator writes it**
-(`generate._mark_seams`), from `generate.seam_verdict`: the two independent
-witnesses, the first line's measured indent (`data/opens.json`) and the zone
-label, where they agree, and a ruling in `rulings/seams.md` where they do not.
-`harness tei gaps` lists the gaps neither settles; `harness tei seam` rules one.
-It was once written into signed pages by hand; no page is signed now
-(`docs/decisions.md`, "The TEI is a join").
+Whether a paragraph or quotation runs across a gap lands on two elements, one on each
+side, as `@part`. **The generator writes it** (`generate._mark_seams`), from
+`generate.seam_verdict`: two independent witnesses, the first line's measured indent
+(`data/opens.json`) and the zone label, where they agree, and a ruling in
+`rulings/seams.md` where they do not. `harness tei gaps` lists the gaps neither settles;
+`harness tei seam` rules one.
 
 `@part` is two independent bits — does this element begin before this page, does it
 end after it — and TEI spells the four combinations as nothing / I / M / F:
@@ -46,8 +44,8 @@ def _q(tag: str) -> str:
 def body_elements(root) -> list:
     """Top-level content elements of <body>, in document order.
 
-    <pb> and <milestone> are excluded: they are points in the text, not containers,
-    so nothing spans a page boundary *as* one of them. Comments and PIs likewise.
+    <pb> and <milestone> are excluded, as points in the text and not containers.
+    Comments and PIs likewise.
     """
     body = root.find(f".//{_q('body')}")
     if body is None:
@@ -108,26 +106,20 @@ def prev_ref(ref: str) -> str | None:
 def next_ref(ref: str) -> str:
     """The following scan in the same part.
 
-    No upper bound is checked here: a part's last scan has no successor *file*,
-    which every caller discovers by the path not existing. Encoding the per-part
-    maxima (362/268/202) in a second place would be one more fact to drift.
+    No upper bound is checked: a part's last scan has no successor *file*, which every
+    caller must find by the path not existing.
     """
     part, idx = parse_ref(ref)
     return f"{part}-{idx + 1:03d}"
 
 
-# Soft cap on the serialized tail. Elision drops whole leading children, so the
-# fragment stays well-formed and a single oversized trailing child may exceed it.
+# Soft cap on the serialized tail, in characters: see `_fragment`.
 TAIL_CHARS = 600
 
 
 def _running_text(el) -> str:
-    """The element's text with `<note>` subtrees removed — see `ids.text_of`.
-
-    A footnote is anchored inside the running text but is not part of it, so
-    leaving it in would put the note's last sentence at the end of the tail and
-    make `ends_sentence` describe the wrong thing entirely.
-    """
+    """The element's text with `<note>` subtrees removed (`ids.text_of`), so a footnote's
+    closing sentence cannot decide `ends_sentence`."""
     from .ids import text_of
     return text_of(el)
 
@@ -139,17 +131,12 @@ def _ser(el) -> str:
 def _fragment(el, cap: int = TAIL_CHARS) -> tuple[str, int]:
     """The element as XML, trimmed from the front, still well-formed.
 
-    Markup, not a text excerpt, because the markup carries the witnesses. A
-    flattened tail loses `<item n="14">` — which is precisely what settles whether
-    the list resuming at 15 on the next page is the same list — along with every
-    `xml:lang`/`@resp` on the Tier-1 spans in play at the seam, and any `@part`
-    already recorded on a nested element.
+    Markup, not a text excerpt, because the markup carries the witnesses: `<item n="14">`
+    settles whether a list resuming at 15 is the same list, and `xml:lang`, `@resp` and
+    nested `@part`s would be lost too.
 
-    Trimming drops whole leading children rather than slicing characters, so the
-    result is always parseable and the elision is stated rather than implied. A
-    single oversized trailing child can therefore exceed the cap; that is the
-    right trade, since a fragment cut mid-element would have to be repaired by
-    whatever read it.
+    Trimming drops whole leading children, with a comment saying how many, so a single
+    oversized trailing child may exceed the cap. Returns the XML and that count.
     """
     copy = etree.fromstring(etree.tostring(el))
     copy.tail = None
@@ -159,8 +146,7 @@ def _fragment(el, cap: int = TAIL_CHARS) -> tuple[str, int]:
         # lxml's `remove` takes the child's tail with it, which here is wanted.
         copy.remove(copy[0])
         elided += 1
-    # No children left to drop and still long: the element is one text run, so
-    # trim that from the front instead. Marked, for the same reason.
+    # No children left to drop and still long: trim the text run from the front, marked.
     if len(_ser(copy)) > cap and copy.text and len(copy.text) > cap:
         copy.text = "… " + copy.text[-cap:]
     if elided:
@@ -172,14 +158,11 @@ def _fragment(el, cap: int = TAIL_CHARS) -> tuple[str, int]:
 def tail(ref: str, root: Path = Path(".")) -> dict | None:
     """The end of the previous page, for deciding whether this page continues it.
 
-    `None` when the predecessor has no page in `tei/` (or there is none) — the honest
-    answer, and the one `set_seam` gives for the same case, rather than a record
-    with empty fields that reads like an observation.
+    `None` when the predecessor has no page in `tei/`, or there is none.
 
-    `ends_sentence` is a hint and never a verdict. A paragraph can end on a full
-    stop and still run on, and the live case says so: `1-100` closes its numbered
-    list at item 14 with a stop, and `1-101` resumes it at 15. Absence of a
-    terminal stop is positive evidence; presence of one is only the lack of it.
+    `ends_sentence` is a hint and never a verdict: `1-100` closes its numbered list at
+    item 14 with a stop, and `1-101` resumes it at 15. Absence of a terminal stop is
+    evidence of running on; presence of one is evidence of nothing.
     """
     pref = prev_ref(ref)
     if pref is None:
@@ -190,21 +173,16 @@ def tail(ref: str, root: Path = Path(".")) -> dict | None:
     els = body_elements(etree.parse(str(path)).getroot())
     if not els:
         return None
-    # **The last element of the running prose, not the last element.** A body-level
-    # `<note>` is a footnote the generator could not anchor, left at the foot with
-    # a comment saying why. Reading it as the predecessor's tail would
-    # answer the seam question with a footnote, which is apparatus and not the
-    # prose the gap runs through.
+    # **The last element of the running prose, not the last element**: a body-level
+    # `<note>` is a footnote the generator could not anchor, left at the foot.
     prose = [e for e in els if etree.QName(e).localname != "note"]
     el = (prose or els)[-1]
-    # Computed on note-stripped text: a footnote is anchored in the running text
-    # but is not part of it, so its closing sentence must not decide this.
     stripped = _running_text(el).rstrip("”’\")] ")
     xml, elided = _fragment(el)
     return {
         "ref": pref,
         "element": etree.QName(el).localname,
-        # A verdict already recorded for this gap, if `harness tei seam` has run.
+        # The verdict `generate._mark_seams` wrote, if the gap is settled.
         "part": el.get("part"),
         "ends_sentence": bool(stripped) and stripped[-1] in ".!?",
         "elided_children": elided,
@@ -212,9 +190,7 @@ def tail(ref: str, root: Path = Path(".")) -> dict | None:
     }
 
 
-#: What each `opens:` value implies about the gap, and what each `zone-opens:` value
-#: does. `no witness` maps to nothing: a page opening on a heading has no measure to
-#: judge, which is a third answer rather than a missing one. Public because
-#: `tei_html.page_opens` reads the same comment for the other purpose — how to set
-#: the leaf's first paragraph — and two copies of this vocabulary could drift.
+#: What each `opens:` value implies about the gap. `no witness` maps to nothing, on
+#: purpose: a page opening on a heading has no measure to judge. `tei_html.page_opens`
+#: reads the same vocabulary to set the leaf's first paragraph.
 OPENS_MEANS = {"indented": "fresh", "flush to the measure": "continued"}

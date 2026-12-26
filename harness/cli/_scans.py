@@ -1,17 +1,9 @@
 """`harness scans` — the rasters: what the PDFs hold, what the tree holds, the swap.
 
-Everything under here is about the *substrate* the stores are keyed to, which is
-why it is one group rather than a corner of `fig` (whose check was the manifest's
-first caller and where the reader for it therefore grew) or of `corpus` (which
-reports the pipeline's state, not the pixels'). The dividing question is what a
-verb would have to open: these open PDFs and PNGs and the geometry manifest, and
-nothing else in the CLI does.
-
-**What deliberately does not land here.** Cropping — `ocr zoom` and `fig crops`
-already cut pixels for a reader, and a third cropper would be a third set of
-padding and scaling rules to keep in step. Rebuilding the derived farms —
-`views build` owns that, and `swap` names its `builder` string rather than
-calling it. Blotting, which is `zones`'.
+A verb belongs here if it opens PDFs, PNGs and the geometry manifest. What does not
+land here: cropping (`ocr zoom` and `fig crops`; a third cropper would be a third set
+of padding and scaling rules to keep in step), rebuilding the derived farms (`views
+build`, whose command `swap` names rather than calls), and blotting (`zones`).
 """
 from __future__ import annotations
 
@@ -158,10 +150,8 @@ def register(cli):
 def run_extract(a) -> int:
     refs = page_refs(a)
     if refs and (a.commit or a.rasters):
-        # A manifest describes the corpus. Written from a handful of refs it would
-        # be a file that looks complete and holds nine pages, which is worse than
-        # no file — the same reasoning that makes `--all` a flag rather than an
-        # omission everywhere else.
+        # A manifest describes the corpus; one written from a few refs would look
+        # complete.
         raise ValueError("--commit and --rasters describe the whole corpus: "
                          "use --all, or drop them to report on the refs named")
     rasters = Path(a.rasters) if a.rasters else None
@@ -189,9 +179,8 @@ def run_extract(a) -> int:
         scans.write_manifest(manifest, a.root / scans.PDF_IMAGES)
         summary["manifest"] = scans.PDF_IMAGES
     if rasters is not None:
-        # The cut tree carries the geometry it was cut at, whether or not the
-        # tracked manifest was written. That is what makes `swap` able to say what
-        # space a directory of PNGs is in.
+        # The cut tree always carries the geometry it was cut at: `swap` reads from it
+        # what space the PNGs are in.
         scans.write_manifest(manifest, rasters / scans.TREE_MANIFEST)
 
     out(a, summary, name="extract")
@@ -215,9 +204,6 @@ def run_swap(a) -> int:
     if rep["refusals"]:
         out(a, rep["refusals"], name="refusals", heading=True)
     sw = rep["swap"]
-    # The exit line says what would happen, not merely that something might. A
-    # `--commit swaps` that swaps nothing and one that rewrites 3000 coordinates
-    # read identically, and the second is the one worth pausing over.
     would = (f"--commit would install {sw.get('rasters', 0)} rasters, "
              f"shift {sw.get('pages_shifted', 0)} pages, rewrite "
              f"{sw.get('files_changing', 0)} stored files and discard "
@@ -266,9 +252,8 @@ def run_audit(a) -> int:
     with render.progress("audit") as tick:
         findings = scans.audit(page_refs(a) or None, a.root, tick=tick, jobs=a.jobs)
     # **`gates` is a column, not a filter.** A source PDF this machine cannot see
-    # and a raster cut before the provenance chunk existed are both worth saying and
-    # neither is a disagreement — every worktree has dangling `pdfs/` links, and an
-    # audit that failed there is an audit people learn to run with `|| true`.
+    # (every worktree has dangling `pdfs/` links) and a raster with no provenance
+    # chunk are worth saying, and neither is a disagreement.
     gating = [f for f in findings if f["gates"]]
     out(a, {"checked": len(_scope(a)), "findings": len(findings),
             "gating": len(gating)}, name="audit")

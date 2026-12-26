@@ -1,21 +1,7 @@
 """`VERBS.md`, addressable by verb, so nobody has to read all of it to use one of it.
 
-**Someone wanting the full surface of their own commands is asking a reasonable
-question, and the only answer on offer was a 100 KB file.** A `groundtruth-reader`
-did exactly that mid-page: two `Read`s of `VERBS.md`, 22,517 tokens and then 10,734
-more, a fifth of that reader's entire context and more than every folio hunt on the
-page put together. It was not misbehaving — its contract tells it the CLI is
-documented there, `--help` is thin in places, and nothing offered a way to consult
-one entry.
-
-So the file gets an index. `VERBS.md` stays the single source and stays gated by
-`test_cli_surface.py`; this only slices it, on the `### group action` headings it
-already carries, so there is no second copy to drift.
-
-The Conventions block is returned with any lookup that asks for a whole group,
-because the rules that hold across every action — report by default, `--commit`
-writes, exit 0/1/2, refs are `PP-NNN` — are what a caller reading one entry is
-most likely to be missing.
+`VERBS.md` stays the single source, gated by `test_cli_surface.py`; this only slices it on
+its `### group action` headings.
 """
 from __future__ import annotations
 
@@ -26,22 +12,10 @@ from .layout import repo_root
 
 DOC = Path("harness/VERBS.md")
 
-#: `### group action`, and **both words are required**.
-#:
-#: The second was optional, which made a bare `### ocr` heading parse as an
-#: *action* named `ocr` — and `lookup` tests `q in all_` before it tries the
-#: group prefix, so that stub would answer every `lookup("ocr")` with one blurb
-#: instead of the group's twelve entries, and without the Conventions block,
-#: which is the one thing a group lookup exists to attach. `test_cli_surface`'s
-#: own `_HEADING` requires both words, so it could never have reported such a
-#: heading: the two parsers of this file would simply have disagreed in silence.
-#:
-#: The character class matches `_HEADING`'s `[\w-]` for the same reason. It was
-#: `[a-z-]`, under which `### tei validate2` truncated to `tei validate` and
-#: **silently overwrote** the real entry in `entries()`, dropping an action from
-#: the index with no error, while the surface gate read `validate2` and saw
-#: nothing wrong. No heading triggers either case today; the set-equality test
-#: in `test_verbs_and_codepoints.py` is what keeps it that way.
+#: `### group action`, and **both words are required**: a bare `### ocr` would parse as an
+#: action and answer `lookup("ocr")` in place of the group. Must match the same headings
+#: as `test_cli_surface`'s `_HEADING`, or the two disagree in silence;
+#: `test_verbs_and_codepoints.py` holds them together.
 HEAD = re.compile(r"^### (?P<name>[\w-]+ [\w-]+)", re.MULTILINE)
 
 
@@ -76,12 +50,9 @@ def conventions(root: Path | None = None) -> str:
 def lookup(query: str, root: Path | None = None) -> dict:
     """One action, or a whole group, or the list of what there is.
 
-    `""` lists every action name and nothing else — the cheapest possible answer
-    to "what can I run", and the one a caller should reach for first. `"ocr"`
-    returns that group's entries plus Conventions. `"ocr zoom"` returns one entry.
-    An unknown name is an error naming the near misses rather than an empty
-    result, since a silent nothing reads as "no such command" when the real
-    answer is usually a typo.
+    `""` lists every action name and nothing else. `"ocr"` returns that group's entries
+    plus Conventions, the rules that hold across every action. `"ocr zoom"` returns one
+    entry. An unknown name raises, naming the near misses.
     """
     all_ = entries(root)
     q = " ".join(str(query or "").split())

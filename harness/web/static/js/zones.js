@@ -1,15 +1,12 @@
-// Every URL below is relative to the mount prefix — the four editors share
-// one server, and this file is a cached static asset served from one place,
-// so the prefix is the server's fact to state rather than the script's to
-// assume.
+// The mount prefix, which every URL below starts with: the editors share one server.
 const B = ST.base;
 const T = {}, KEY = {};
 CFG.types.forEach(t => { T[t.label] = t; KEY[t.key] = t.label; });
 const ACT = {};
 for (const [name, k] of Object.entries(CFG.actions || {}))
   if (!name.startsWith('_')) ACT[k] = name;
-// The figure track's actions join the same map — one keyboard, and the config
-// loader has already refused any key bound in two of the three namespaces.
+// The figure track's actions join the same map: the config loader refuses a key bound
+// twice across the namespaces.
 for (const [name, k] of Object.entries((CFG.figures || {}).actions || {}))
   if (!name.startsWith('_')) ACT[k] = name;
 const FKEY = {};
@@ -19,23 +16,18 @@ let S = {
   zones: ST.zones.map(z => ({...z})),
   cur: null, col: 0, pending: null, hoverY: null, inside: false,
   hover: -1, sel: -1, nearEdge: null,
-  // A machine proposal opens **clean**, and that is load-bearing rather than
-  // incidental. Navigation saves whatever is dirty on the way out, so a proposal
-  // marked dirty on arrival would let the arrow keys walk an itinerary promoting
-  // predictions into ground truth unread — the one thing the two stores exist to
-  // stop. Clean means passing through a page writes nothing; promoting it takes an
-  // edit or an explicit save, which is a human act either way.
+  // A machine proposal must open **clean**. Navigation saves whatever is dirty on the way
+  // out, so a proposal dirty on arrival would let the arrow keys promote predictions into
+  // ground truth unread. Promoting one takes an edit or an explicit save.
   chain: true, dirty: false, split: ST.split, exempt: ST.exempt.slice(),
   issues: [], drag: null, nudge: ST.anchor.nudge || 0,
   ink: (ST.uncovered || []).map(b => ({...b})),
   inkEx: (ST.ink_exempt || []).map(r => ({...r})),
   // ---- the figure track, parallel to everything above --------------------
-  // `figTrack` switches what the pointer does, never what is drawn: the layer
-  // renders either way, dimmed when it is not the one being edited, because a
-  // picture you cannot see is a picture you will draw a zone over.
-  // `figsDirty` is separate from `dirty` so that a pure zone edit sends no
-  // `figs` key at all — `zones blot` reads `gt/fig/`'s mtimes, so rewriting the
-  // figure store during ordinary keying would stale every training raster.
+  // `figTrack` switches what the pointer does, never what is drawn: both layers render,
+  // the one not being edited dimmed.
+  // `figsDirty` is separate from `dirty` so that a pure zone edit sends no `figs` key: see
+  // `save`.
   figTrack: false, figs: (ST.figs || []).map(f => ({...f})),
   figCur: null, figSel: -1, figHover: -1, figDrag: null, figsDirty: false,
   figExempt: Object.assign({}, ST.fig_exempt || {}), figPending: null, capBeside: false,
@@ -51,17 +43,14 @@ const img = document.getElementById('img'), ov = document.getElementById('ov');
 const stage = document.getElementById('stage'), wrap = document.getElementById('wrap');
 const VIEW = Object.assign({column_margin: 0.10, edge_band_px: 80,
                             edge_overlap_px: 140}, CFG.view || {});
-// How far the track you are *not* editing recedes. Two numbers rather than one
-// because the two layers are not equally in the way: a keyed page carries eight
-// or ten body zones against two or three figure boxes, so the zone layer has to
-// go much quieter under the figure track than the other way round.
+// The opacity of the track you are *not* editing. A page carries many more zones than
+// figure boxes, so the zone layer has to go much quieter than the other way round.
 const FIGV = Object.assign({dim_zones: 0.14, dim_figs: 0.45},
                            (CFG.figures || {}).view || {});
 
-// ---- column geometry: measured on the server off this page's own ink, then
-// shifted by the manual nudge. Not computed here from a per-part constant — the
-// measure is stable across the book but its position drifts up to 236 px inside
-// one part, so there is no constant to compute from.
+// ---- column geometry: measured on the server off this page's own ink, then shifted by
+// the manual nudge. Never a per-part constant: the column's width is stable but its
+// position drifts up to 236 px inside one part.
 function windows() {
   return ST.columns.map(w => ({x0: w.x0 - (ST.anchor.nudge || 0) + S.nudge,
                                x1: w.x1 - (ST.anchor.nudge || 0) + S.nudge}));
@@ -76,35 +65,29 @@ function zoneX(z) {
   return w[Math.min(z.column, w.length - 1)];
 }
 
-// ---- fit: default is the whole page in the viewport, zoom steps from there
+// ---- fit: default is the text column at the viewport's width, zoom steps from there
 function applyZoom() {
-  // Fit the **text column** to the view, not the leaf. The column is what is being
-  // judged and what every click lands in; the margins carry nothing, and fitting
-  // the whole page spent most of the screen on paper. A modest margin either side
-  // keeps the column's edges visible so a bad anchor is obvious.
+  // The margin either side keeps the column's edges visible, so a bad anchor is obvious.
   const w = win();
   const colW = (w.x1 - w.x0) * (1 + 2 * VIEW.column_margin);
   const fit = (wrap.clientWidth - 20) / colW;
   const s = zoom ? fit * Math.pow(1.25, zoom) : fit;
   const px = Math.round(ST.page.w * s) + 'px';
   const hpx = Math.round((ST.content.y1 - ST.content.y0) * s) + 'px';
-  // Only re-lay-out when the size actually changed. Doing it every render would
-  // fight the editor's own horizontal scrolling on every mouse move.
+  // Only when the size changed: on every render it would fight the editor's own
+  // horizontal scrolling.
   if (stage.style.width !== px || stage.style.height !== hpx) {
     stage.style.width = px;
     stage.style.height = hpx;
-    // The image keeps its full height and is slid up behind the clip, so
-    // `img.getBoundingClientRect()` still describes the whole page — which is
-    // what `yAt` reads, and why cropping the view changes no coordinate maths.
+    // The image keeps its full height and is slid up behind the clip, so its
+    // `getBoundingClientRect()`, which `yAt` reads, still describes the whole page.
     img.style.top = Math.round(-ST.content.y0 * s) + 'px';
     requestAnimationFrame(centreColumn);
   }
   return s;
 }
 
-// Centre the column horizontally rather than the page: on a leaf whose text sits
-// well off-centre — and they do, by up to 236 px — centring the paper puts the
-// column off to one side.
+// Centre the column horizontally, not the page: the text can sit well off-centre.
 function centreColumn() {
   const r = img.getBoundingClientRect();
   if (!r.width) return;
@@ -115,14 +98,11 @@ function centreColumn() {
 
 // ---- hover the top or bottom edge to jump a screen, instantly
 //
-// A jump, not a scroll. At this zoom the leaf is about two screens tall, so the
-// movement actually wanted is "show me the other half" — and a continuous scroll
-// makes that a thing to wait for and steer, when it should be one flick of the
-// wrist. `edge_overlap_px` of the old view is kept so the join is readable and a
-// zone boundary never lands in the seam.
+// A jump, not a scroll: at this zoom the leaf is about two screens tall.
+// `edge_overlap_px` of the old view is kept so the join is readable.
 //
-// Armed once per entry into the band: after a jump the cursor is still inside it,
-// so without this it would page again on the next mouse move and run off the leaf.
+// Armed once per entry into the band: after a jump the cursor is still inside it, and
+// would page again on the next mouse move.
 let edgeArmed = true;
 function edgeScroll(clientY) {
   const r = wrap.getBoundingClientRect(), band = VIEW.edge_band_px;
@@ -139,9 +119,7 @@ function yAt(ev) {
   return Math.max(0, Math.min(ST.page.h,
     Math.round((ev.clientY - r.top) * (ST.page.h / r.height))));
 }
-// The figure track's pointer, and the reason it is a *pair* where the zone
-// track's is a scalar. There is no `xAt` above because a zone has no x to take
-// from the pointer; here the pointer is the only thing that knows.
+// The figure track's pointer. A pair, where a zone takes only a y from the pointer.
 function ptAt(ev) {
   const r = img.getBoundingClientRect();
   return {
@@ -150,10 +128,8 @@ function ptAt(ev) {
     y: yAt(ev),
   };
 }
-// A picture's turn, as its label says it. A recorded one is a fact (`↻90°`,
-// or `upright` for a ruled 0); a caption's suggestion on a box nobody has ruled
-// is a question, and is spelled as one. Nothing else in the label changes, so
-// a page with no sideways pictures looks exactly as it did.
+// A picture's turn, as its label says it. A recorded one is a fact (`↻90°`, or `upright`
+// for a ruled 0); a caption's suggestion on a box nobody has ruled gets a `?`.
 function turnLabel(f) {
   if (f.label !== 'GraphicZone') return '';
   if (f.turn === 0) return ' · upright';
@@ -162,11 +138,11 @@ function turnLabel(f) {
   return '';
 }
 
-// The arrow `render` draws towards a picture's top. A turn of N clockwise
-// stands the picture up, so its top is N anticlockwise of the page's: 90 is
-// the left edge, 180 the foot, 270 the right. Drawn twice, a dark stroke
-// under the type colour, because it sits over a photograph and one colour
-// vanishes into half of them. `dim` is the layer's opacity, as for the box.
+// The arrow `render` draws from the box's centre towards a picture's top. A turn of N
+// clockwise stands the picture up, so its top is N anticlockwise of the page's: 90 is the
+// left edge, 180 the foot, 270 the right. Solid for a ruling, `upright` included; dashed
+// and faint for a suggestion nobody has ruled. Drawn twice, a dark stroke under the type
+// colour, to show over any photograph. `dim` is the layer's opacity.
 function turnArrow(f, dim) {
   if (f.label !== 'GraphicZone') return '';
   const ruled = f.turn != null;
@@ -193,8 +169,7 @@ function turnArrow(f, dim) {
   return shaft('#111', w + 10) + tip('#111', 10) + shaft(c, w) + tip(c, 0);
 }
 
-// Topmost box under a point, searched back to front so the one drawn last — the
-// one a human sees on top — is the one that answers.
+// Topmost box under a point: the one drawn last.
 function figHit(p) {
   for (let i = S.figs.length - 1; i >= 0; i--) {
     const f = S.figs[i];
@@ -202,21 +177,12 @@ function figHit(p) {
   }
   return -1;
 }
-// Arm the next box's **first corner** off the one just committed. This is
-// `resume()` in two dimensions, and it hands over exactly as much: the zone
-// chain gives the next zone its top edge and asks the human for the bottom, so
-// this gives the next box one corner and asks for the opposite one.
+// Arm the caption's **first corner** off the picture just committed, and ask for the
+// opposite one: `resume()` in two dimensions. Never a whole rectangle, whose height would
+// be a guess, since captions run from one line to five.
 //
-// It armed a whole finished rectangle once — the picture's width, an assumed
-// height — and that was wrong twice over. The height was a guess, and captions
-// in this book run from one line to five; and a box that arrives complete has
-// no handle, so correcting it meant deleting it and drawing it again. A corner
-// imputes nothing and still saves the placement, which is the part that is
-// actually predictable.
-//
-// The caption's corner is the picture's **bottom-left** — where the reading
-// continues, the same edge `resume()` returns. `caption_beside` re-arms at the
-// top-right for the captions set vertically alongside.
+// The corner is the picture's bottom-left, or its top-right under `caption_beside`, for
+// the captions set vertically alongside.
 function armCaption(fig) {
   const cap = ((CFG.figures || {}).types || [])
     .find(t => t.auto_place && t.auto_place.after === fig.label);
@@ -233,23 +199,17 @@ function addFig(box) {
 }
 // ---- resizing a committed box
 //
-// The zone track has had edge handles and `Shift+Arrow` since it existed, and a
-// figure box could only be deleted and drawn again. Eight handles rather than
-// four corners: a caption's *height* is the commonest adjustment by a distance —
-// the box is drawn round the wrong number of printed lines — and that wants an
-// edge, not a corner.
+// Eight handles, not four corners: a caption's *height* is the commonest adjustment, and
+// that wants an edge.
 //
-// Handles are drawn only on the hovered or selected box, and grabbing one is
-// therefore always grabbing something visible. That is what lets a plain drag
-// keep meaning "draw a new box" everywhere else: the two gestures never compete
-// for the same pixels, because the handle is not there until you are on the box.
+// Handles are there only on the hovered or selected box, so a plain drag anywhere else
+// still means "draw a new box".
 const HANDLES = [['nw', 0, 0], ['n', .5, 0], ['ne', 1, 0],
                  ['w', 0, .5], ['e', 1, .5],
                  ['sw', 0, 1], ['s', .5, 1], ['se', 1, 1]];
 
 function grabPx() {
-  // In page coordinates, and scaled by the zoom so the grab area stays the same
-  // size under the hand however far in the view is.
+  // In page coordinates, scaled so the grab area keeps its size on screen at any zoom.
   const r = img.getBoundingClientRect();
   const scale = r.width ? ST.page.w / r.width : 1;
   return Math.max(12, ((CFG.figures || {}).handle_px || 14) * scale);
@@ -271,16 +231,14 @@ function handleAt(p) {
   return null;
 }
 
-// Apply a handle drag. Each letter moves the edges it names and nothing else, so
-// `n` changes the height alone — the whole reason the edge handles are here.
+// Apply a handle drag. Each letter moves the edge it names and nothing else.
 function resizeTo(f, name, p) {
   if (name.includes('n')) f.y0 = p.y;
   if (name.includes('s')) f.y1 = p.y;
   if (name.includes('w')) f.x0 = p.x;
   if (name.includes('e')) f.x1 = p.x;
-  // Dragging an edge past its opposite inverts the box. Normalising here rather
-  // than clamping lets the gesture carry on through the flip, which is what a
-  // hand actually does when it overshoots a short caption.
+  // Dragging an edge past its opposite inverts the box: normalise, not clamp, so the
+  // gesture carries on through the flip.
   if (f.x0 > f.x1) { const t = f.x0; f.x0 = f.x1; f.x1 = t; }
   if (f.y0 > f.y1) { const t = f.y0; f.y0 = f.y1; f.y1 = t; }
 }
@@ -293,10 +251,8 @@ function pendingRect() {
           x0: Math.min(p.x, S.hoverX), x1: Math.max(p.x, S.hoverX),
           y0: Math.min(p.y, S.hoverY), y1: Math.max(p.y, S.hoverY)};
 }
-// ---- the caption-count rule, transcribed from zones_config.fig_warnings.
-// Held to that function by harness/tests/test_zones_ui.py, the same way
-// test_zones_order.py holds `orderWarnings` — two copies of one vocabulary, and
-// the gate points at the copy that would otherwise drift silently.
+// ---- the caption-count rule, transcribed from zones_config.fig_warnings. Keep the two in
+// step: harness/tests/test_zones_ui.py checks only that the rule's id is here.
 function figWarnings() {
   const on = new Set(((CFG.figures || {}).rules || []).map(r => r.id));
   const out = [];
@@ -313,11 +269,9 @@ function figWarnings() {
 }
 
 // ---- the order rules, transcribed from zones_config.order_warnings.
-// Held to that function by harness/tests/test_zones_order.py, which reads this
-// file and compares the rule sets both ways; a rule added there has to be added
-// here, and the shapes are the same so the banner reads identically whether it
-// came from the browser or from the save. (That gate was named here before it
-// existed — the test file contained no reference to this one. It does now.)
+// harness/tests/test_zones_order.py reads this file and compares the rule sets both ways:
+// a rule added there has to be added here, with a record of the same shape, since the
+// banner is drawn from either.
 function orderWarnings() {
   const on = new Set((CFG.order_rules || []).map(r => r.id));
   const rank = l => (T[l] ? T[l].rank : null);
@@ -353,22 +307,15 @@ function orderWarnings() {
 function render() {
   applyZoom();
   const P = ST.page, C = ST.content, parts = [];
-  // The viewBox is the cropped band, so everything below still draws in page
-  // coordinates and nothing else in this file has to know the view is cropped.
+  // The viewBox is the cropped band, so everything below still draws in page coordinates.
   parts.push(`<svg xmlns="http://www.w3.org/2000/svg"
     viewBox="0 ${C.y0} ${P.w} ${C.y1 - C.y0}"
     preserveAspectRatio="none" width="100%" height="100%">`);
   // ---- how loud the *other* track is ------------------------------------
-  // The inactive track stays on the page and stops competing for the eye. A
-  // keyed page carries eight or ten body zones, and at full strength they bury
-  // the two or three boxes being drawn over them; hiding them outright is worse,
-  // because where the text sits is how you judge where a picture ends.
+  // Dimmed, not hidden: where the text sits is how you judge where a picture ends.
   //
-  // The ink bands are deliberately **not** dimmed with them. On the figure track
-  // an unaccounted band is the most useful mark on the page — very often it *is*
-  // the undeclared picture you are about to draw, which is exactly how `1-191`
-  // surfaced — so it is the one piece of zone-track furniture that gets louder
-  // by comparison rather than quieter.
+  // The ink bands are deliberately **not** dimmed with the zones: on the figure track an
+  // unaccounted band is often the undeclared picture you are about to draw (`1-191`).
   const zoneDim = S.figTrack ? (FIGV.dim_zones ?? 0.14) : 1;
   // the live column guide, so the measure a click will use is never a surprise
   const w = win();
@@ -386,8 +333,7 @@ function render() {
        height="${z.y1 - z.y0}" fill="${c}" fill-opacity="${on ? .30 : .17}"
        stroke="${c}" stroke-width="${bad ? 6 : (on ? 6 : 3)}"
        ${bad ? 'stroke-dasharray="12 8"' : ''}/>`);
-    // A selection outlives the pointer, so it needs a mark the pointer is not
-    // supplying: a second rule inset from the first, in the page's own ink colour.
+    // A selection outlives the pointer, so it has a mark hovering does not give.
     if (picked)
       parts.push(`<rect x="${g.x0 + 10}" y="${z.y0 + 10}"
          width="${g.x1 - g.x0 - 20}" height="${z.y1 - z.y0 - 20}" fill="none"
@@ -397,10 +343,9 @@ function render() {
     parts.push(`<text x="${g.x0 + 10}" y="${z.y0 + 42}" font-size="34"
        fill="${c}" font-family="ui-sans-serif,sans-serif">${i + 1}. ${
        t ? t.name : z.label}${bad ? ' [off-measure]' : ''}</text>`);
-    // **A band the review agent changed says so, and says why.** The `llm` view is
-    // the rule's bands with an agent's edits applied; an edited band unmarked would
-    // read as the rule's own, which is the provenance this badge keeps visible.
-    // `why` never reaches a save: the payload is built from geometry alone.
+    // **A band the review agent changed says so, and says why**: the `llm` view is the
+    // machine's bands with an agent's edits applied, and an unmarked edit would read as
+    // the machine's own. `why` never reaches a save.
     if (z.why && z.why.length) {
       const why = z.why.join(' · ').replace(/&/g, '&amp;').replace(/</g, '&lt;');
       parts.push(`<g><title>${why}</title><rect x="${g.x1 - 150}" y="${z.y0 + 8}"
@@ -408,8 +353,7 @@ function render() {
          <text x="${g.x1 - 80}" y="${z.y0 + 40}" font-size="30" text-anchor="middle"
          fill="var(--bg)" font-family="ui-sans-serif,sans-serif">llm</text></g>`);
     }
-    // Grab handles on the zone under the cursor. Shift-drag was already here and
-    // was invisible, which is the same as not being here.
+    // Grab handles for the shift-drag, on the hovered or selected zone.
     if (on) {
       const hw = 46, hh = 14;
       for (const y of [z.y0, z.y1])
@@ -419,10 +363,9 @@ function render() {
     }
   });
   parts.push('</g>');
-  // Ink the zones do not account for. Drawn under the preview so it never hides
-  // what is being placed, and hatched rather than filled so it reads as a question
-  // about the page rather than as another zone. **Outside the dimming group**: see
-  // `zoneDim` above — on the figure track this is the mark worth following.
+  // Ink the zones do not account for. Under the preview, so it never hides what is being
+  // placed, and hatched so it does not read as a zone. **Outside the dimming group**: see
+  // `zoneDim` above.
   parts.push(`<defs><pattern id="hatch" width="18" height="18"
      patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
      <rect width="18" height="18" fill="var(--warn)" fill-opacity=".12"/>
@@ -430,8 +373,8 @@ function render() {
        stroke-opacity=".5"/></pattern></defs>`);
   // A `mark` is ink the check measured not to be type (a blot, a divider, the
   // leaf's edge) and raises nothing: drawn faint, like a ruling, with its reason.
-  // A live band is drawn at least INK_MIN_H tall about its centre, since a 20 px
-  // strip at column-fit zoom is a sliver sitting on the very ink it marks.
+  // A live band is drawn at least INK_MIN_H page px tall about its centre, or it would be
+  // a sliver on the ink it marks.
   const INK_MIN_H = 60;
   S.ink.forEach(b => {
     const ex = inkExcuse(b);
@@ -450,9 +393,8 @@ function render() {
   });
 
   // ---- the figure layer ---------------------------------------------------
-  // Always drawn, dimmed when the pointer is not on this track. Free rectangles:
-  // x comes from the box, never from `win()`, which is the whole difference
-  // between this track and the one above.
+  // Always drawn, dimmed when the pointer is not on this track. Free rectangles: x comes
+  // from the box, never from `win()`.
   S.figs.forEach((f, i) => {
     const t = FT[f.label], c = t ? t.color : '#999';
     const on = S.figTrack && (i === S.figSel || i === S.figHover);
@@ -465,16 +407,9 @@ function render() {
        fill="${c}" opacity="${dim}" font-family="ui-sans-serif,sans-serif"
        >${t ? t.name : f.label}${ST.fig_proposal ? ' (proposed)' : ''}${
        turnLabel(f)}</text>`);
-    // Which edge is the picture's top: an arrow from the box's centre pointing at
-    // it, so the claim can be checked against the picture at a glance rather than
-    // worked out from a number. Solid for a ruling, `upright` included; dashed
-    // and faint for a suggestion nobody has ruled, so the two never look alike.
     const up = turnArrow(f, dim);
     if (up) parts.push(up);
-    // Grab handles, on the hovered or selected box only. Eight, not four: a
-    // caption's height is the commonest correction — the box was drawn round the
-    // wrong number of printed lines — and an edge handle is what changes height
-    // alone. Drawn last so they sit above the box and above its neighbours.
+    // Grab handles (`HANDLES`), on the hovered or selected box only.
     if (on) {
       const g = grabPx() * 0.8;
       for (const [name, fx, fy] of HANDLES) {
@@ -486,9 +421,8 @@ function render() {
       }
     }
   });
-  // The armed corner, and the box it and the cursor describe. Nothing is
-  // committed until a click; the corner is drawn whether or not the pointer is
-  // on the page, because it is the thing that stays true when the cursor wanders.
+  // The armed corner, drawn wherever the pointer is, and the box it and the cursor
+  // describe. Nothing is committed until a click.
   if (S.figPending) {
     const p = S.figPending;
     const c = FT[p.label] ? FT[p.label].color : 'var(--accent)';
@@ -497,9 +431,8 @@ function render() {
       parts.push(`<rect x="${pr.x0}" y="${pr.y0}" width="${pr.x1 - pr.x0}"
          height="${pr.y1 - pr.y0}" fill="${c}" fill-opacity=".18" stroke="${c}"
          stroke-width="4" stroke-dasharray="14 9"/>`);
-    // The corner itself. Deliberately direction-neutral — a mark implying which
-    // way the box grows would be wrong, since the opposite corner may be put
-    // anywhere. A ring so it reads against both a white margin and a halftone.
+    // The corner itself. Direction-neutral, since the opposite corner may be put anywhere;
+    // ringed, to show against both a white margin and a halftone.
     parts.push(`<circle cx="${p.x}" cy="${p.y}" r="15" fill="${c}"
        stroke="var(--bg)" stroke-width="5"/>`);
   }
@@ -519,22 +452,14 @@ function render() {
        stroke-width="3"/>`);
   }
   if (S.pending !== null) {
-    // The anchor. Drawn last so it sits on top of its own band and of any zone
-    // it overlaps, and drawn whether or not the pointer is on the page — it is
-    // the thing that is still true when the cursor has wandered off.
+    // The anchor, over its own band and any zone, and drawn wherever the pointer is.
     const c = S.cur && T[S.cur] ? T[S.cur].color : 'var(--accent)';
     parts.push(`<line x1="0" y1="${S.pending}" x2="${P.w}" y2="${S.pending}"
        stroke="${c}" stroke-width="4"/>`);
   }
-  // The cursor guide, which is the one thing that genuinely has no meaning once
-  // the pointer is off the page.
-  //
-  // **A crosshair on the figure track, a single rule on the zone track**, and the
-  // difference is the point rather than decoration: a zone takes only a y, so a
-  // vertical line there would promise a freedom the page does not have. Toggling
-  // the track used to look like the editor freezing — the zone preview correctly
-  // stops following the cursor and nothing took its place — so the pointer now
-  // says which of the two it is doing.
+  // The cursor guide, only while the pointer is on the page. **A crosshair on the figure
+  // track, a single rule on the zone track**, where a zone takes only a y; it is also what
+  // says which track is live.
   if (S.inside && S.hoverY !== null) {
     const c = S.figTrack && S.figCur && FT[S.figCur]
             ? FT[S.figCur].color : 'var(--accent)';
@@ -552,9 +477,7 @@ function render() {
 }
 
 function bar() {
-  // The track pill, and the swatch reads off whichever track is live. Before
-  // this the bar went on describing zone state while the pointer was drawing
-  // figures, so the one control that had changed was the one thing unmentioned.
+  // The track pill, and the swatch, which reads off whichever track is live.
   const tp = document.getElementById('track');
   const figT = S.figTrack ? FT[S.figCur] : null;
   tp.textContent = S.figTrack ? 'FIGURES' : 'zones';
@@ -576,9 +499,8 @@ function bar() {
   document.getElementById('col').textContent =
     w.length > 1 ? `col ${S.col + 1}/${w.length}` : '1 col';
   const sp = document.getElementById('split');
-  // The kind reads as itself and says what it means. `train`/`eval` are bookkeeping
-  // about a text page and need no gloss; a leaf kind is a ruling and gets one, so
-  // the pill never shows a bare word a reader has to remember the weight of.
+  // `train`/`eval` are bookkeeping about a text page; a leaf kind is a ruling, and is
+  // glossed.
   const leaf = (CFG.leaf_kinds || []).some(x => x.kind === S.split);
   sp.textContent = leaf ? `${S.split} — not a text page` : S.split;
   sp.className = 'pill' + (S.split === 'train' ? '' :
@@ -590,13 +512,10 @@ function bar() {
        (S.figsDirty ? ' •' : ''))
     : (S.zones.length + ' zone' + (S.zones.length === 1 ? '' : 's') +
        (S.dirty ? ' •' : ''));
-  // Say what is under the cursor and what can be done to it. These operations
-  // existed before this line did, and were undiscoverable for want of it.
+  // Say what is under the cursor and what can be done to it.
   const tgt = document.getElementById('target');
   if (S.figTrack) {
-    // The figure track has no measure and no chain, so the zone affordances
-    // below are all false here. Saying what *is* available is the whole fix: the
-    // track draws on a drag, and a drag leaves nothing on screen until it starts.
+    // The zone affordances below are all false on this track.
     const j = S.figSel >= 0 ? S.figSel : S.figHover;
     if (S.figPending)
       tgt.textContent = 'corner set at the picture’s '
@@ -628,9 +547,7 @@ function bar() {
     return;
   }
   const i = target();
-  // The boundary case first, because on a partition it is the commonest one and it
-  // now *overrides* selecting. Saying so is what keeps the override from reading as
-  // the editor ignoring the click.
+  // The boundary case first, because there a click *overrides* selecting.
   if (S.nearEdge !== null && S.pending === null) {
     tgt.textContent = `edge at ${S.nearEdge} · click starts a zone here`;
     tgt.className = 'sel';
@@ -647,9 +564,7 @@ function bar() {
                                && el.dataset.label === S.cur));
 }
 
-// The chips of the track you are not on go quiet, so the panel says which half
-// of the keyboard is live. Pressing `p` on the figure track does nothing, and a
-// chip that still looks armed is the panel promising otherwise.
+// The chips of the track you are not on go quiet: their keys are not live.
 function trackChips() {
   document.querySelectorAll('.tk').forEach(el => {
     const mine = (el.dataset.track === 'fig') === S.figTrack;
@@ -667,26 +582,20 @@ function issues() {
     document.getElementById('issues').offsetHeight + 'px');
 }
 
-/* The message bar at the foot. `textContent = ''` removes the child node rather
-   than leaving an empty one, which is what lets `#msg:empty` hide the bar —
-   assigning `' '` or leaving markup in the template would keep it on screen for
-   good. `--msgh` carries the bar's measured height to `#issues`, which is fixed
-   to the same corner: the issue strip is the standing finding and rides above
-   the passing remark rather than under it. */
+/* The message bar at the foot (`editor.css`). `textContent = ''` removes the child node,
+   which `#msg:empty` needs to hide it; `--msgh` lifts `#issues` clear of it. */
 function say(m, cls) {
   const el = document.getElementById('msg');
   el.textContent = m || '';
   el.className = m ? (cls || '') : '';
   document.body.style.setProperty('--msgh', m ? el.offsetHeight + 'px' : '0px');
 }
-// Click to dismiss. A refusal stays until it is read and let go, rather than
-// being timed out from under whoever is halfway through it.
+// Click to dismiss; a message is never timed out.
 document.getElementById('msg').addEventListener('click', () => say(''));
 
 // ---- editing
-// A type may declare its own height, for a shape the book repeats at one size —
-// the running title is a single line of fixed size, so only its top is ever in
-// question and it costs one click rather than two.
+// A type may declare its own height, for a shape the book repeats at one size, such as
+// the running title. It is then placed with one click.
 function autoH() {
   const t = T[S.cur];
   return (t && t.default_height) || 0;
@@ -695,16 +604,15 @@ function gapAfter(label) {
   const t = T[label];
   return (t && t.gap_after) || 0;
 }
-// Whether the chain carries on past this type at all. Default true; off for the
-// types that end the column (footnotes, the signature line) and for the catch-all,
-// whose neighbours are by definition unpredictable. Guessing a top that is usually
-// wrong costs a right-click every time, which is worse than not guessing.
+// Whether the chain carries on past this type at all. Default true; off for the types
+// that end the column (footnotes, the signature line) and for the catch-all, whose
+// neighbours are unpredictable.
 function chainAfter(label) {
   const t = T[label];
   return !t || t.chain_after !== false;
 }
-// Where the chain resumes after a zone of this type: its foot, plus whatever dead
-// space the page predictably leaves below it. Null when the type ends the chain.
+// Where the chain resumes after a zone of this type: its foot plus its `gap_after`. Null
+// when the type ends the chain.
 function resume(label, y1) {
   return chainAfter(label) ? y1 + gapAfter(label) : null;
 }
@@ -719,8 +627,7 @@ function place(y0, y1) {
   render();
 }
 
-// The band a click would commit right now, or null. Drawn as the preview, so what
-// a one-click type is about to place is never a guess.
+// The band a click would commit right now, or null.
 function preview() {
   const h = autoH();
   if (S.pending !== null) {
@@ -728,8 +635,7 @@ function preview() {
     if (S.hoverY === null) return null;
     return [Math.min(S.pending, S.hoverY), Math.max(S.pending, S.hoverY)];
   }
-  // With no anchor set there is nothing tentative to preserve, so a fixed-height
-  // band only tracks a pointer that is actually on the page.
+  // With no anchor set, a fixed-height band only tracks a pointer that is on the page.
   if (h && S.inside && S.hoverY !== null) return [S.hoverY, S.hoverY + h];
   return null;
 }
@@ -744,13 +650,9 @@ function nearestEdge(i, y) {
 }
 // The exact y of an existing boundary within grabbing distance, or null.
 //
-// Separate from `edgesAt` and deliberately stingier. That one collects every edge
-// on a boundary so a shift-drag moves both sides together; this one answers "is the
-// click *on* a boundary", and it has to leave a zone's middle clickable or a zone
-// becomes impossible to select. Hence the per-zone cap: the grab band is never more
-// than a third of the zone's height, so even at `min_zone_h_px` the middle third
-// still selects. Returns the boundary's own coordinate, not the click's, so a new
-// zone starts flush against the old one and the partition stays a partition.
+// Deliberately stingier than `edgesAt`: the grab band is never more than a third of the
+// zone's height, so that a zone's middle still selects it. Returns the boundary's own
+// coordinate, not the click's, so a new zone starts flush against the old one.
 function anchorAt(y) {
   const snap = 10 * pxPerScreen();
   let best = null;
@@ -764,10 +666,10 @@ function anchorAt(y) {
 }
 // Where `y` cuts zone `z`, or null where the line there already opens it.
 //
-// The line pointed at opens the lower half, and the cut falls midway between it
-// and the line before — `zones_review.apply`'s rule for a split, so a human's and
-// an agent's land alike. Lines belong to the zone holding their centre. A zone with
-// no lines (`lines` is empty on a page not yet read) is cut at the pointer itself.
+// The line pointed at opens the lower half, and the cut falls midway between it and the
+// line before: `zones_review.apply`'s rule for a split, and must stay so. Lines belong to
+// the zone holding their centre. A zone with no lines (`lines` is empty on a page not yet
+// read) is cut at the pointer itself.
 function splitAt(z, lines, y) {
   const mid = l => (l[0] + l[1]) / 2;
   const mine = lines.filter(l => mid(l) >= z.y0 && mid(l) <= z.y1)
@@ -784,17 +686,13 @@ function splitAt(z, lines, y) {
   const cut = Math.round((mine[k - 1][1] + mine[k][0]) / 2);
   return Math.max(Math.floor(up) + 1, Math.min(Math.ceil(dn) - 1, cut));
 }
-// What an edit acts on: the zone clicked, or failing that the one under the
-// cursor. One rule, so `x`, the nudges and a retype never disagree about their
-// subject — and a selection survives the pointer wandering off the zone.
+// What an edit acts on: the zone clicked, or failing that the one under the cursor.
 function target() { return S.sel >= 0 ? S.sel : S.hover; }
 
 // ---- keyboard selection
 //
-// `S.zones` is in the order the zones were drawn, which on a revised page is not
-// the order they sit in. Everything the arrows do is in **reading order**, since
-// that is the only order visible on screen; the array index is an identity, as it
-// is everywhere else in this project.
+// `S.zones` is in the order the zones were drawn, and the array index is an identity. The
+// arrows go by **reading order**, the only one visible on screen.
 function byY() {
   return S.zones.map((z, i) => i).sort((a, b) => S.zones[a].y0 - S.zones[b].y0);
 }
@@ -802,21 +700,13 @@ function below(i) {
   const o = byY(), k = o.indexOf(i);
   return k >= 0 && k < o.length - 1 ? o[k + 1] : -1;
 }
-// Clamped at both ends rather than wrapped. Wrapping would throw the view a whole
-// leaf on a keypress that looks like a step, and the stop is the tell that you are
-// at the end — the same reason the page arrows do not wrap round the corpus.
+// Clamped at both ends, not wrapped.
 function stepSel(d) {
   if (!S.zones.length) return;
   const o = byY(), cur = target();
-  // **From no selection, either arrow starts at the top.** A page arrives with
-  // nothing selected, and the direction of the first keypress is not a statement
-  // about where to begin — walking a page always begins at its head, so `ArrowUp`
-  // on arrival must not land on the footnotes. The selection is not carried across
-  // a page: `nav` is a real navigation and the state is rebuilt from the server,
-  // so this *is* the reset, applied where it is observable rather than as a flag
-  // set on load. Setting `S.sel` at load time instead would break keying — a type
-  // key retypes the selected zone, so a page would open with `p` meaning "relabel
-  // the running title" rather than "the next zone is a paragraph".
+  // **From no selection, either arrow starts at the top.** `S.sel` must not be set at load
+  // instead: a type key retypes the selected zone, so on arrival `p` would relabel the
+  // running title.
   if (cur < 0) { S.sel = o[0]; }
   else {
     const k = o.indexOf(cur);
@@ -825,20 +715,16 @@ function stepSel(d) {
   S.hover = -1;
   revealZone(S.sel);
 }
-// Page-wise, like the edge hover, and for the same reason: at this zoom the leaf is
-// about two screens, so the movement wanted is "show me the other half", and a
-// smooth scroll would be a thing to wait for. Steps until the zone is on screen —
-// bounded, since a zone taller than the viewport can never satisfy the test, and
-// then its top edge is the one to show.
+// Page-wise, like the edge hover. Steps until the zone is on screen; bounded, since a zone
+// taller than the viewport can never satisfy the test, and then its top edge is the one
+// to show.
 function revealZone(i) {
   const z = S.zones[i];
   if (!z) return;
   const step = Math.max(80, wrap.clientHeight - VIEW.edge_overlap_px);
   const pad = VIEW.edge_overlap_px / 2;
   for (let n = 0; n < 40; n++) {
-    // Re-read every pass: both rects are live, so a scroll above is already in
-    // them, and the loop is over "is it on screen yet" rather than over arithmetic
-    // predicting where it landed.
+    // Re-read every pass, since the scroll below moves them.
     const r = img.getBoundingClientRect(), w = wrap.getBoundingClientRect();
     if (!r.height) return;
     const s = r.height / ST.page.h;
@@ -854,9 +740,8 @@ function revealZone(i) {
 function esc(s) {
   return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 }
-// Matched on the band's midpoint, as the server does — the band is re-measured
-// from the raster each run and its edges move by a pixel or two, so an edge test
-// would silently stop matching.
+// Matched on the band's midpoint, as the server does: the band is re-measured from the
+// raster each run and its edges move by a pixel or two.
 function inkExcuse(b) {
   const mid = b.vpos + b.height / 2;
   return S.inkEx.find(r => r.y0 <= mid && mid <= r.y1) || null;
@@ -865,17 +750,14 @@ function inkAt(y) {
   return S.ink.find(b => y >= b.vpos - 20 && y <= b.vpos + b.height + 20) || null;
 }
 
-// Page pixels per screen pixel, so a grab tolerance stays the same size under the
-// hand at any zoom.
+// Page pixels per screen pixel.
 function pxPerScreen() {
   const r = img.getBoundingClientRect();
   return r.width ? ST.page.w / r.width : 1;
 }
 
-// Every zone edge within grabbing distance of y. A vertical partition shares its
-// boundaries — chain mode makes the next zone's top exactly the last one's bottom —
-// so dragging one boundary has to move both sides of it, or the drag opens a gap
-// or an overlap that the editor then has to repair by hand.
+// Every zone edge within grabbing distance of y. A partition shares its boundaries, so
+// dragging one has to move both sides of it, or the drag opens a gap or an overlap.
 function edgesAt(y) {
   const snap = 10 * pxPerScreen();
   const out = [];
@@ -887,15 +769,10 @@ function edgesAt(y) {
 }
 // The edges that *are* this boundary, rather than the ones near enough to grab.
 //
-// `edgesAt`'s window answers "which boundary did the pointer mean", and is
-// generous on purpose — 10 screen pixels, so tens of page pixels at working zoom.
-// The keyboard already knows which edge it holds, so reusing that window there
-// swept up the neighbour across a small gap and carried it along: nearly half the
-// boundaries in this store leave a gap of a few pixels, so a resize translated the
-// pair and the gap survived every keypress, which is not what "resize" means.
-//
-// Coincident edges still move together, and must: they are one boundary, and moving
-// only one side of it opens an overlap in a store whose partition check refuses one.
+// For the keyboard, which already knows which edge it holds. `edgesAt`'s window, 10 screen
+// pixels, would carry along a neighbour across a small gap, and nearly half the boundaries
+// in this store leave one. Coincident edges must move together: they are one boundary, and
+// the store's partition check refuses an overlap.
 function edgesSharing(y) {
   const out = [];
   S.zones.forEach((z, i) => {
@@ -923,12 +800,10 @@ ov.addEventListener('mousemove', e => {
       S.figDrag.y0 = Math.min(S.figDrag._ay, p.y);
       S.figDrag.y1 = Math.max(S.figDrag._ay, p.y);
     } else {
-      // Hover is frozen mid-gesture: losing the box under the pointer would take
-      // its handles off screen halfway through dragging one of them.
+      // Hover is frozen mid-gesture, so the box keeps its handles.
       S.figHover = figHit(p);
-      // **Never while a corner is armed.** The armed corner owns the next click,
-      // and a live handle would swallow it — the caption would refuse to finish
-      // wherever its opposite corner happened to fall near an existing box.
+      // **Never while a corner is armed**: a live handle would swallow the click that
+      // finishes the caption.
       S.figGrab = S.figPending ? null : handleAt(p);
     }
     edgeScroll(e.clientY);
@@ -938,13 +813,12 @@ ov.addEventListener('mousemove', e => {
   S.hoverY = yAt(e);
   S.inside = true;
   S.hover = hit(S.hoverY);
-  // Holds the boundary's coordinate rather than a boolean: the status line names
-  // it, and a click will anchor there exactly. It was a bool that nothing read.
+  // The boundary's coordinate, which the status line names and a click anchors on.
   S.nearEdge = S.drag ? S.nearEdge : anchorAt(S.hoverY);
   edgeScroll(e.clientY);
   if (S.drag) {
-    // Move every edge that was on this boundary, together, so the partition
-    // stays a partition. Each is clamped so a zone cannot be dragged inside out.
+    // Every edge that was on this boundary moves, each clamped so a zone cannot be
+    // dragged inside out.
     for (const g of S.drag) {
       const z = S.zones[g.i];
       if (g.edge === 'y0') z.y0 = Math.min(S.hoverY, z.y1 - 4);
@@ -954,10 +828,7 @@ ov.addEventListener('mousemove', e => {
   }
   render();
 });
-// The page range actually on screen right now, in page coordinates. Scroll
-// position decides it, so when the view is scrolled to an extreme this is the
-// extreme of the printed content — which is what makes overshooting resolve to
-// "the top of the text" rather than to some arbitrary row.
+// The page range on screen, in page coordinates, within the printed content.
 function visibleBand() {
   const r = img.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
   const sc = ST.page.h / r.height;
@@ -967,14 +838,9 @@ function visibleBand() {
 }
 
 ov.addEventListener('mouseleave', e => {
-  // Overshooting the top or bottom resolves to that edge rather than being
-  // discarded. Running a zone to the first or last line of the page is the
-  // commonest thing a partition has to do, and pixel-hunting the boundary for it
-  // is the one part of the flow that cannot be done by feel. Leaving *sideways* —
-  // for the panel — keeps the last position instead: no edge was aimed at.
-  //
-  // `hoverY` is kept either way. Blanking it read as "cancelled" when the anchor
-  // is in fact still set and the next click still commits.
+  // Overshooting the top or bottom resolves to that edge, for running a zone to the first
+  // or last line of the page. Leaving *sideways* keeps the last position. `hoverY` is never
+  // blanked, since the anchor is still set and the next click still commits.
   const r = img.getBoundingClientRect();
   const raw = (e.clientY - r.top) * (ST.page.h / r.height);
   const [vt, vb] = visibleBand();
@@ -983,10 +849,8 @@ ov.addEventListener('mouseleave', e => {
   S.inside = false; S.hover = -1; S.nearEdge = null;
   edgeStop(); render();
 });
-// Right-click cancels a half-placed zone and breaks the chain. Chaining is right
-// for the common case — a partition shares its boundaries — but a page has plenty
-// of whitespace where the next zone does not start at the last one's foot, and
-// reaching for Escape mid-click is a hand off the mouse every time.
+// Right-click cancels a half-placed zone and breaks the chain, for where the next zone
+// does not start at the last one's foot.
 ov.addEventListener('contextmenu', e => {
   e.preventDefault();
   if (S.figTrack) { S.figPending = null; S.figSel = -1; render(); return; }
@@ -995,16 +859,9 @@ ov.addEventListener('contextmenu', e => {
   render();
 });
 ov.addEventListener('mousedown', e => {
-  // On the figure track a plain drag *is* the placement gesture — the idiom is
-  // `lines_ui.py`'s, which has drawn free rectangles over this same raster for
-  // as long as the line editor has existed. Nothing here is shift-modified,
-  // because unlike a zone edge there is no second thing a drag could mean.
+  // On the figure track a plain drag draws a new box, unless it starts on a handle.
   if (S.figTrack) {
     const pt = ptAt(e);
-    // A handle takes the drag before anything else. Handles are drawn only on
-    // the hovered or selected box, so grabbing one is always grabbing something
-    // visible — which is what lets a plain drag keep meaning "draw a new box"
-    // everywhere else. The two gestures never compete for the same pixels.
     const grab = S.figPending ? null : handleAt(pt);
     if (grab) {
       e.preventDefault();
@@ -1012,8 +869,7 @@ ov.addEventListener('mousedown', e => {
       render();
       return;
     }
-    // Shift-drag moves the whole box, which is this editor's existing modifier
-    // for adjusting geometry that is already there rather than making more.
+    // Shift-drag moves the whole box.
     if (e.shiftKey) {
       const i = figTarget();
       if (i < 0) return;
@@ -1024,18 +880,16 @@ ov.addEventListener('mousedown', e => {
       render();
       return;
     }
-    // With a corner armed the gesture is click-to-finish, not drag: starting a
-    // fresh rectangle here would silently discard the hand-off. Right-click or
-    // Esc drops the corner, after which dragging works as usual.
+    // With a corner armed the gesture is click-to-finish, not drag. Right-click or Esc
+    // drops the corner.
     if (!S.figCur || S.figPending) return;
     e.preventDefault();
     const p = pt;
     S.figDrag = {_ax: p.x, _ay: p.y, x0: p.x, y0: p.y, x1: p.x, y1: p.y};
     return;
   }
-  // Shift makes a drag an edge adjustment. Plain clicks stay unambiguous — the
-  // primary flow must never have to wonder whether it was a click or a grab, and
-  // chain mode puts the cursor on an existing edge constantly.
+  // Shift makes a drag an edge adjustment. A plain one must never be, since chain mode puts
+  // the cursor on an existing edge constantly.
   if (!e.shiftKey) return;
   const g = edgesAt(yAt(e));
   if (!g.length) return;
@@ -1045,10 +899,8 @@ ov.addEventListener('mousedown', e => {
 window.addEventListener('mouseup', () => {
   edgeStop();
   if (S.figResize || S.figMove) {
-    // A resize can be dragged below the floor the same way a fresh box can, and
-    // the answer has to differ: the box already exists and was already accepted,
-    // so refusing to shrink it would leave the hand stuck. It is reported by
-    // `fig check`'s `tiny-picture` instead, which is a warning and survives.
+    // A resize below `min_size_px` is not refused, unlike a fresh box; `fig check`'s
+    // `tiny-picture` warns of it.
     const i = (S.figResize || S.figMove).i;
     const f = S.figs[i];
     f.x0 = Math.round(f.x0); f.y0 = Math.round(f.y0);
@@ -1060,9 +912,7 @@ window.addEventListener('mouseup', () => {
   if (S.figDrag) {
     const d = S.figDrag;
     S.figDrag = null;
-    // Below the floor it was a click, not a drag, and a click is how an armed
-    // caption is adopted. Committing a 3 px box instead would be the editor
-    // taking a slip of the hand as a claim about the page.
+    // Below the floor it was a click, not a drag.
     const min = ((CFG.figures || {}).min_size_px) || 24;
     if (d.x1 - d.x0 >= min && d.y1 - d.y0 >= min)
       addFig({label: S.figCur, x0: d.x0, y0: d.y0, x1: d.x1, y1: d.y1});
@@ -1074,13 +924,10 @@ window.addEventListener('mouseup', () => {
 ov.addEventListener('click', e => {
   if (S.figTrack) {
     if (e.shiftKey) return;
-    // The click that ends a resize or a move must not also select or complete —
-    // mouseup has already cleared the gesture, so `figGrab` is what remembers
-    // that the pointer was on a handle when this began.
+    // The click that ends a resize must not also select. Mouseup has already cleared the
+    // gesture; `figGrab` remembers that the pointer was on a handle.
     if (S.figGrab) { render(); return; }
-    // Mid-placement a click always finishes the box, exactly as it does on the
-    // zone track — only an idle click can mean "select", or landing on the
-    // picture you just drew would select it instead of completing its caption.
+    // Mid-placement a click always finishes the box; only an idle one selects.
     const pr = pendingRect();
     if (pr) {
       const min = ((CFG.figures || {}).min_size_px) || 24;
@@ -1098,16 +945,10 @@ ov.addEventListener('click', e => {
   }
   if (e.shiftKey) return;
   const y = yAt(e);
-  // Mid-placement, a click always finishes the zone. Only an idle click can mean
-  // "select", so the primary flow is never interrupted by landing on a zone —
-  // and with chain mode a click lands on an existing boundary constantly.
+  // Mid-placement, a click always finishes the zone; only an idle one selects.
   if (S.pending === null) {
-    // **A click on an existing boundary starts a zone there, it does not select.**
-    // `hit` is inclusive of both edges, so before this the commonest act on a
-    // partition — carry on from where the last zone stopped — landed inside the
-    // zone above and selected it, and the anchor had to be placed by eye just below
-    // the line instead. Anchoring on the boundary's own coordinate also means the
-    // new zone butts exactly against the old one rather than a pixel or two off.
+    // **A click on an existing boundary starts a zone there, it does not select.** Tested
+    // before `hit`, which includes both edges of a zone.
     const at = anchorAt(y);
     if (at !== null) {
       S.sel = -1;
@@ -1121,9 +962,8 @@ ov.addEventListener('click', e => {
   }
   const h = autoH();
   if (h) {
-    // Height is known, so the click settles the whole zone. When the chain is
-    // already holding a top, that top wins and the click is the confirmation —
-    // which is what the preview has been showing all along.
+    // Height is known, so the click settles the whole zone. A top the chain already holds
+    // wins over the click's, as the preview shows.
     const top = S.pending !== null ? S.pending : y;
     place(top, top + h);
     return;
@@ -1136,9 +976,8 @@ ov.addEventListener('click', e => {
 async function post(path, body) {
   const r = await fetch(path, {method: 'POST',
     headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
-  // Parsed defensively: a failure carries JSON only from an endpoint marked
-  // `@fetched`, and anything else — a 404 from another editor's port, say —
-  // answers in HTML, where `.json()` threw a parse error over the real message.
+  // Parsed defensively: a failure carries JSON only from an endpoint marked `@fetched`,
+  // and anything else answers in HTML, whose parse error would hide the real one.
   if (!r.ok) {
     let why = r.statusText;
     try { why = (await r.json()).error || why; } catch (e) { /* not JSON */ }
@@ -1146,11 +985,9 @@ async function post(path, body) {
   }
   return r.json();
 }
-// Writing `gt/zones/` from a view that is not `gt` is an **adoption**, not a save,
-// and it asks. Without this, `s` while looking at a machine proposal silently turned
-// the model's word into ground truth with the same keystroke that saves your own
-// work — indistinguishable acts, one of which is the thing the two stores exist to
-// keep apart. Once adopted the page has gt of its own, so it never asks again.
+// Writing `gt/zones/` from a view that is not `gt` is an **adoption**, not a save, and it
+// must ask: the same key that saves your own work would otherwise turn a machine's word
+// into ground truth.
 function confirmAdoption() {
   if (!ST.proposal && ST.shown !== 'paras') return true;
   const src = ST.proposal === 'llm' ? 'the review agent, over the machine store'
@@ -1161,16 +998,9 @@ function confirmAdoption() {
     + `human has been through. Nothing else writes there.`);
 }
 
-// Ruling a leaf clears both stores — `exempt => no zones` — so it asks first
-// whenever there is something to lose. Silent for the ordinary case, which is a
-// leaf ruled on a page nobody has keyed and nothing has predicted: a prompt that
-// fires when nothing happens is a prompt people learn to dismiss.
-//
-// This is the slip it exists to stop. Keying a page and *then* ruling it a plate
-// used to save both — the zones and the ruling — and nothing ever swept the
-// prediction, so 32 leaves kept a segmenter's guess at a text column they do not
-// have, 98 zones against 1 in ground truth, some of them paragraphs on blank
-// paper. Two pages kept a human's zones the same way.
+// Ruling a leaf clears both stores, since a leaf that is not text holds no zones
+// (`docs/decisions.md`). So it asks first, but only when there is something to lose: a
+// prompt that fires when nothing happens is one people learn to dismiss.
 function confirmLeafClear() {
   const leaf = (CFG.leaf_kinds || []).some(x => x.kind === S.split);
   if (!leaf) return true;
@@ -1190,9 +1020,7 @@ function confirmLeafClear() {
 }
 
 async function save() {
-  // Caught here rather than as a 500 from the server, because the remedy is a
-  // choice between three different statements and the page is where they are made.
-  // Reachable in one obvious way: key a page, then delete every zone on it.
+  // A text page with no zones is refused here, where the remedy is a key press.
   if (!S.zones.length && !(CFG.leaf_kinds || []).some(x => x.kind === S.split)) {
     say('no zones: press ' + (CFG.actions.leaf_kind || 'K')
         + ' to say what this leaf is, or ' + (CFG.actions.delete_page || 'X')
@@ -1207,10 +1035,9 @@ async function save() {
     zones: S.zones.map(z => ({label: z.label, y0: z.y0, y1: z.y1,
                               column: z.column, x0: z.x0, x1: z.x1})),
   };
-  // **The `figs` key goes only when the figure track was actually touched.**
-  // `zones blot` keys the segmenter's training rasters off `gt/fig/`'s mtimes,
-  // so sending an unchanged figure list on every ordinary zone save would stale
-  // all 252 blots and, through them, everything the zone model learns from.
+  // **The `figs` key goes only when the figure track was touched**: `zones blot` keys the
+  // segmenter's training rasters off `gt/fig/`'s mtimes, so rewriting an unchanged figure
+  // list would stale them.
   if (S.figsDirty) {
     body.fig_ids = ST.fig_ids;
     body.fig_exempt = S.figExempt;
@@ -1220,31 +1047,22 @@ async function save() {
   }
   const res = await post(B+'/save', body);
   if (res.fig_error) { say(res.fig_error, 'bad'); return res; }
-  // The bands are re-measured against what was just written, so what is on screen
-  // is always the finding for the zones as they now stand.
+  // The bands as re-measured against what was just written.
   S.ink = (res.uncovered || []).map(b => ({...b}));
   S.dirty = false;
   S.issues = res.errors.map(e => ({...e, kind: 'e', exempted: false}))
              .concat(res.warnings.map(w => ({...w, kind: 'w'})));
-  // What is on screen is now ground truth, and the topbar has to say so. Before
-  // this, adopting a proposal left the selector reading `gt —` and the banner still
-  // claiming a machine proposal, so the one act the store split exists to make
-  // visible was the one act with no visible outcome — and pressing `s` again
-  // re-asked to adopt something already adopted.
-  // **`keyed` means settled, not "there is a file".** A ruled leaf holds neither
-  // store and is still finished — the split mark is the record — so the Done
-  // button and the resume both have to accept it. `present` is the other half of
-  // that distinction and must go the other way: it says what each store *holds*,
-  // so a cleared page reads `null` there and not `0`, or the selector offers a gt
-  // that was just deleted.
+  // What is on screen is ground truth from here, and the topbar and `confirmAdoption` have
+  // to know it.
+  // **`keyed` means settled, not "there is a file"**: a ruled leaf holds neither store and
+  // is still finished, the split mark being the record. `present` says what each store
+  // *holds*, so a cleared page reads `null` there and not `0`, or the selector would offer
+  // a gt that was just deleted.
   ST.keyed = true;
   ST.proposal = '';
   if (res.cleared) {
-    // The canvas follows the store: there is nothing on this leaf any more.
-    // `S.issues` and `S.ink` are deliberately *not* touched — they were assigned
-    // from `res` a few lines up, and the server's verdict replacing the client's
-    // on every save is this editor's rule. Clearing them here would discard an
-    // answer that had just arrived, on the one save that deletes tracked work.
+    // The canvas follows the store. `S.issues` and `S.ink` are deliberately *not* cleared:
+    // they hold the server's answer to this very save.
     S.zones = []; S.dirty = false;
     ST.shown = '';
     if (ST.present) { ST.present.gt = null; ST.present.mz = null; }
@@ -1260,8 +1078,7 @@ async function save() {
     ST.fig_proposal = ''; ST.fig_ids = 'gt';
     if (ST.fig_present) ST.fig_present.gt = res.figs_saved;
     extra = ` · ${res.figs_saved} figure box(es)`;
-    // The one thing a human has to leave the editor to finish. Said now, naming
-    // the block, rather than left for `corpus figures` to find as an orphan.
+    // A caption's text is not keyed in this editor, so say which blocks lack one.
     if ((res.readings_missing || []).length)
       extra += ` · ${res.readings_missing.join(', ')} has no caption text yet — read it in the caption pass, then 'harness fig restore --commit'`;
     S.issues = S.issues
@@ -1278,8 +1095,7 @@ async function save() {
   return res;
 }
 
-// The selector, redrawn from `ST` after a write. Server-rendered on load; this is
-// the same rule applied to the one thing that can change without a navigation.
+// The selector, redrawn from `ST` after a write, by the rule the server renders it with.
 function renderStores() {
   const n = {
     gt: ST.present && ST.present.gt != null ? String(ST.present.gt) : '—',
@@ -1297,37 +1113,24 @@ function renderStores() {
 }
 async function nav(ref) {
   if (!ref) return;
-  // Dirty only. An unconditional save would mint an empty zone file for every
-  // page skimmed past, and an empty file is a claim: "looked at, holds nothing".
+  // Dirty only: passing through a page must write nothing.
   if (S.dirty || S.figsDirty) { try { await save(); } catch (err) {
     say('not saved: ' + err.message, 'bad'); return; } }
-  // The nudge rides along: a page needing one usually has neighbours that do too,
-  // and the next page re-measures its own anchor regardless.
-  // `${B}`, not a bare `/`. The four editors share one app and this one is mounted
-  // at `/zones`, so a bare root is the shell's front door — the arrow keys landed
-  // there and looked like dead keys.
-  // A *pinned* store travels as `pin`, which the server lets yield: a pin on a
-  // proposal never covers a keyed page, and one naming a store the next page has
-  // nothing in falls back to the highest-provenance store it holds. An unpinned
-  // store is the editor's opening choice and is re-made per page.
+  // The nudge rides along, since a page needing one usually has neighbours that do too.
+  // A *pinned* store travels as `pin`, which the server lets yield: a pin on a proposal
+  // never covers a keyed page, and one naming a store the next page has nothing in falls
+  // back to the highest-provenance store it holds. An unpinned store is chosen per page.
   location = `${B}/?ref=${ref}` + (S.nudge ? `&nudge=${S.nudge}` : '') +
     (ST.pin ? `&pin=${ST.pin}` : '') + trackParam();
 }
 
-// The track travels in the URL, as the nudge does, and for the reason a pass
-// gives: an itinerary is walked to do one job, and a reviewer ruling turns on 26
-// plates should not have to press `b` again on every one. In the URL rather than
-// `localStorage` so it belongs to this walk and this tab, and a fresh session
-// still opens on the zone track. The server does not read it.
+// The track travels in the URL, not `localStorage`, so it lasts for this walk and a fresh
+// session opens on the zone track. The server does not read it.
 function trackParam() { return S.figTrack ? '&track=fig' : ''; }
 
-// Switching store is a navigation, not a client-side toggle: the zones, the
-// proposal snapping and the presence counts are all resolved server-side, and
-// re-deriving any of them here would be a second implementation of the store rule.
-// It saves first for the same reason `nav` does — and a proposal is never dirty on
-// arrival, so cycling away from one still writes nothing.
-// **Choosing the pinned store again unpins it**: the page reloads on the editor's
-// opening choice and nothing travels.
+// Switching store is a navigation, never a client-side toggle: the store rule is the
+// server's. It saves first when dirty, as `nav` does. **Choosing the pinned store again
+// unpins it**: the page reloads on the editor's opening choice.
 async function navStore(name) {
   if (S.dirty || S.figsDirty) { try { await save(); } catch (err) {
     say('not saved: ' + err.message, 'bad'); return; } }
@@ -1340,11 +1143,9 @@ async function navStore(name) {
 window.addEventListener('keydown', async e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
-  // **The kind picker eats the next key, ahead of everything.** It is armed by
-  // `leaf_kind` and its letters collide with the zone type keys on purpose — `p`
-  // is both `plate` here and a paragraph band there — so it has to be answered
-  // before the type map is consulted, exactly as the armed caption corner wins
-  // over a resize handle on the figure track. Escape leaves the ruling alone.
+  // **The kind picker, armed by `leaf_kind`, eats the next key, ahead of everything**: its
+  // letters collide with the zone type keys on purpose (`p` is a plate here and a
+  // paragraph there). Escape leaves the ruling alone.
   if (S.pendingKind) {
     S.pendingKind = false;
     if (k === 'Escape') { say('leaf unchanged'); e.preventDefault(); return; }
@@ -1354,11 +1155,8 @@ window.addEventListener('keydown', async e => {
     say(`ruled ${hit.kind} — not a text page`, 'ok');
     render(); e.preventDefault(); return;
   }
-  // A type key retypes the **selected** zone, and only otherwise sets what the
-  // next one will be. Selecting is an explicit act — a click on an idle canvas —
-  // so this cannot surprise anyone who has not just performed it, and misreading
-  // a paragraph start for a continuation is the likeliest mistake on the page.
-  // Shift does the same to the merely hovered zone, without the click.
+  // A type key retypes the **selected** zone, and only otherwise sets what the next one
+  // will be. Shift does the same to the merely hovered zone.
   const retype = (e.shiftKey && S.hover >= 0) ? S.hover
                : (!e.shiftKey && S.sel >= 0 && KEY[k]) ? S.sel : -1;
   if (retype >= 0 && KEY[k.toLowerCase()]) {
@@ -1366,9 +1164,7 @@ window.addEventListener('keydown', async e => {
     S.dirty = true; S.issues = [];
     render(); e.preventDefault(); return;
   }
-  // On the figure track the type keys select a figure type and the zone types are
-  // out of reach — one keyboard, but the track decides which half of it is live,
-  // so `p` cannot place a paragraph band while somebody is drawing pictures.
+  // The track decides which type keys are live: on the figure track, only its own.
   if (S.figTrack && FKEY[k]) {
     if (S.figSel >= 0) { S.figs[S.figSel].label = FKEY[k]; S.figsDirty = true; }
     else { S.figCur = FKEY[k]; S.figPending = null; }
@@ -1377,9 +1173,8 @@ window.addEventListener('keydown', async e => {
   if (!S.figTrack && KEY[k]) {
     S.cur = KEY[k]; S.issues = []; render(); e.preventDefault(); return;
   }
-  // A named key carries its shift as a prefix, since it has no case to carry it in.
-  // Looked up before the bare name, so `Shift+ArrowUp` cannot fall through to
-  // whatever plain `ArrowUp` does — the two are a selection and a resize.
+  // A named key carries its shift as a prefix, looked up before the bare name: plain
+  // `ArrowUp` is a selection and `Shift+ArrowUp` a resize.
   const a = (e.shiftKey && k.length > 1 && ACT['Shift+' + k])
           || ACT[k] || ACT[k.toLowerCase()];
   if (!a) return;
@@ -1387,32 +1182,27 @@ window.addEventListener('keydown', async e => {
   switch (a) {
     case 'toggle_track': {
       S.figTrack = !S.figTrack;
-      // Each track drops whatever it had half-placed. Carrying an armed anchor
-      // across the switch would fire it on a click meant for the other track.
+      // Each track drops whatever it had half-placed, or it would fire on a click meant
+      // for the other.
       S.pending = null; S.sel = -1; S.figPending = null; S.figSel = -1;
       if (S.figTrack && !S.figCur) S.figCur = 'GraphicZone';
-      // Announced, because the visible consequence of the switch is that
-      // something *stops*: the zone preview no longer follows the cursor. Silence
-      // there reads as a freeze rather than a mode.
+      // Announced, or the zone preview ceasing to follow the cursor reads as a freeze.
       const ft = S.figTrack && FT[S.figCur];
       say(S.figTrack
           ? `figure track — drag to draw a ${ft ? ft.name : 'box'}`
           : 'zone track — click a top, then a bottom', 'ok');
       break; }
     case 'caption_beside':
-      // Moves the armed corner to the picture's top-right, for the ~19 plate
-      // captions this book sets vertically beside their picture rather than
-      // under it. Only ever re-poses the corner; it commits nothing.
+      // Toggles the armed corner between the picture's foot and its top-right, for a
+      // caption set vertically beside its picture. Commits nothing.
       S.capBeside = !S.capBeside;
       if (S.figPending && S.figPending.from) armCaption(S.figPending.from);
       break;
     case 'turn_figure': {
-      // A quarter turn clockwise on the picture under the pointer, recorded as
-      // the turn that stands it up. Starts from upright where nobody has ruled,
-      // so on a plate whose caption suggests ↻90° one press is the suggestion
-      // and a confirmation of it at once — the press is the human act, and the
-      // hint alone never reaches the store. Cycling on round to 0 is how a
-      // wrong suggestion is answered: `upright`, ruled, and the question gone.
+      // A quarter turn clockwise on the selected or hovered picture, recorded as the turn
+      // that stands it up. Starts from upright where nobody has ruled; a caption's hint
+      // alone never reaches the store. Cycling round to 0 rules it `upright`, which
+      // answers a wrong hint.
       if (!S.figTrack) break;
       const j = S.figSel >= 0 ? S.figSel : S.figHover;
       const f = j >= 0 ? S.figs[j] : null;
@@ -1443,42 +1233,32 @@ window.addEventListener('keydown', async e => {
       const i = target();
       if (i < 0) break;
       S.zones.splice(i, 1);
-      // Both cleared: every index above the removed one has shifted, so keeping
-      // either would point at a different zone than the one that was targeted.
+      // Both cleared: every index above the removed one has shifted.
       S.sel = -1; S.hover = -1; S.dirty = true; S.issues = [];
       break; }
-    // Absorb the zone below into this one. The commonest correction on a machine
-    // page by a long way — 42% of gt boundaries are same-label, so the paragraph
-    // rule and the decoder both over-split, and re-drawing the pair by hand is four
-    // clicks for a boundary that just needs to go.
-    //
-    // **The surviving label is this zone's**, always, including where the two
-    // differ. The alternative is to refuse a mixed merge, which would be the tool
-    // declining exactly the case worth having it for — `MainZone-P` swallowing the
-    // `MainZone-Continued` under it is a paragraph the decoder split in two.
+    // Absorb the zone below into this one. **The surviving label is this zone's**, where
+    // the two differ too: `MainZone-P` swallowing the `MainZone-Continued` under it is a
+    // paragraph the decoder split in two.
     case 'merge_down': {
       const i = target();
       if (i < 0) { say('nothing selected to merge', 'bad'); break; }
       const j = below(i);
       if (j < 0) { say('nothing below this zone', 'bad'); break; }
       const a1 = S.zones[i], b1 = S.zones[j];
-      // Across columns the union is not a band of anything: on a two-column page
-      // the zone below in reading order can be the head of the other column, and
-      // merging them would produce geometry that means nothing on the paper.
+      // On a two-column page the zone below can be in the other column, and the union
+      // would be a band of nothing.
       if (a1.column !== b1.column) {
         say('the zone below is in another column', 'bad'); break;
       }
       const label = a1.label;
       a1.y0 = Math.min(a1.y0, b1.y0); a1.y1 = Math.max(a1.y1, b1.y1);
       S.zones.splice(j, 1);
-      // The array shifted under the selection if the absorbed zone sat earlier in
-      // it — the drawing order and the reading order are not the same list.
+      // The array shifted under the selection if the absorbed zone was drawn earlier.
       S.sel = j < i ? i - 1 : i;
       S.hover = -1; S.dirty = true; S.issues = [];
       say(b1.label === label ? 'merged' : `merged as ${label}`, 'ok');
       break; }
-    // The zone **under the cursor**, never the selection: the pointer is what says
-    // where, and a selection elsewhere on the page has nothing to say about that.
+    // The zone **under the cursor**, never the selection: the pointer says where.
     case 'split_zone': {
       if (S.figTrack) { say('the figure track has no zones to split', 'bad'); break; }
       const i = S.inside && S.hoverY !== null ? hit(S.hoverY) : -1;
@@ -1510,9 +1290,8 @@ window.addEventListener('keydown', async e => {
         S.inkEx = S.inkEx.filter(r => r !== had);
         S.dirty = true; say('ruling withdrawn'); break;
       }
-      // The reason is required, and is the whole point of the record: this is the
-      // only check that can see a dropped zone, so every suppression of it is a
-      // claim that something on the paper is not printing.
+      // The reason is required: this is the only check that can see a dropped zone, so
+      // each suppression is a claim that something on the paper is not printing.
       const note = (window.prompt(
         'Why is this ink not type? (e.g. "scanner smudge", "gutter blob", '
         + '"offset from facing page")') || '').trim();
@@ -1526,24 +1305,15 @@ window.addEventListener('keydown', async e => {
     case 'cycle_column':
       S.col = (S.col + 1) % windows(S.side).length; break;
     case 'toggle_split': {
-      // train <-> eval, and nothing else. This used to walk on to `exempt`, back
-      // when that was one value; the kinds are a different question and get their
-      // own key. Two states here because this is the every-page act and a cycle
-      // you have to press four times to get through is not a toggle.
-      //
-      // A leaf comes back into the tracks through this key too: cycling from a
-      // kind lands on `train`, which is the only way to say "I was wrong, it is
-      // prose after all".
+      // train <-> eval; the leaf kinds have their own key. From a kind this lands on
+      // `train`, which is the only way to say that the leaf is prose after all.
       const order = CFG.text_splits;
       const i = order.indexOf(S.split);
       S.split = order[(i + 1) % order.length];
       S.dirty = true; S.issues = [];
       break; }
     case 'leaf_kind': {
-      // **A picker, not a cycle.** Ruling what a leaf is happens once per leaf and
-      // there are five answers; stepping through them would make the common case
-      // (already ruled, just looking) cost four keystrokes to get back where it
-      // started. The vocabulary comes from the server — see `zones_ui.state`.
+      // A picker, not a cycle: the next key answers it. The vocabulary is the server's.
       const kinds = CFG.leaf_kinds;
       say('what is this leaf? ' +
           kinds.map(k => `${k.key} ${k.kind}`).join('  ') +
@@ -1552,10 +1322,8 @@ window.addEventListener('keydown', async e => {
       break; }
     case 'toggle_chain': S.chain = !S.chain; break;
     case 'segment_page': {
-      // Asks, for two reasons. It is shift+s, one key from `save`, and the two do
-      // opposite things — one writes what you keyed into gt, the other replaces
-      // this page's machine prediction. And it overwrites: any existing mz for the
-      // page goes, including one you may have been comparing against.
+      // Asks, because it is one key from `save` and overwrites the page's machine
+      // prediction.
       const had = ST.present && ST.present.mz;
       if (!confirm(
         `Run the segmenter on ${ST.ref}?\n\n`
@@ -1564,37 +1332,27 @@ window.addEventListener('keydown', async e => {
         + `. gt/zones/ is untouched.`)) { say('not segmented', 'bad'); break; }
       say('segmenting…');
       let res;
-      // `single` and `force` both: the dialog above already said it replaces what
-      // is there, and asking for this one page is what excuses a page ruled exempt.
+      // `force`, since the dialog above said it replaces what is there; `single`, since
+      // asking for this one page is what excuses a page ruled exempt.
       try { res = await post(B+'/predict',
                              {ref: ST.ref, force: true, single: true}); }
       catch (err) { say('segmenter: ' + err.message, 'bad'); break; }
-      // Reload so the prediction is on screen, since the whole point was to look at
-      // it. Writes `mz/zones/`; `gt` is untouched until you adopt.
-      //
-      // Then show it: the prediction is what was just asked for, and it lives in
-      // `mz`. There used to be a view store that fell through to `mz` on an
-      // unkeyed page, and staying on it was the cheaper move there; with the view
-      // gone the store shown is the store named, so name it.
+      // Reload onto the store the prediction was written to.
       say(`segmented: ${res.zones} zones`, 'ok');
       await navStore('mz');
       return;
     }
     case 'delete_page': {
       if (!ST.keyed) { say('nothing keyed for this page', 'bad'); break; }
-      // Typed, not pressed. The other destructive key here (`x`) removes one zone
-      // and is undoable in the session; this removes the page from the tracked
-      // store along with its split and every exemption, so it asks for the ref
-      // itself rather than a click that a mis-hit could supply.
+      // This removes the page from the tracked store, with its split and every exemption,
+      // so the ref has to be typed.
       const t = prompt(
         `Un-key ${ST.ref}? This deletes it from gt/zones/ and drops its split and `
         + `exemptions. Type the ref to confirm:`);
       if (t !== ST.ref) { say('not deleted', 'bad'); break; }
       const res = await post(B+'/delete', {ref: ST.ref});
       say(`deleted ${ST.ref} (was ${res.zones} zones)`, 'ok');
-      // `ST` is the page as it was served; the file is gone now, so the flag has to
-      // follow or a second `X` would ask to delete what is not there, and `save`
-      // would think there was something to overwrite.
+      // `ST` is the page as it was served, so it has to follow the deletion.
       ST.keyed = false;
       if (ST.present) ST.present.gt = null;
       ST.paras_zones = null;
@@ -1602,9 +1360,6 @@ window.addEventListener('keydown', async e => {
       S.zones = []; S.dirty = false; S.issues = []; S.split = 'train';
       break;
     }
-    // Forward on `/`, back on `?`. One direction only meant that comparing two
-    // stores — the thing the selector exists for — cost a full lap through the
-    // third every time you wanted the previous one back.
     case 'cycle_store':
     case 'cycle_store_back': {
       // The order the server lists them in, so a store added there is reachable.
@@ -1615,20 +1370,14 @@ window.addEventListener('keydown', async e => {
       await navStore(order[(i + step) % order.length]);
       return;
     }
-    // Renamed from `exempt`. That word named two unrelated things in one keymap —
-    // this, which silences one *order rule* on one page, and the page's split,
-    // which said the leaf was not text at all. The split half is now a leaf kind,
-    // so the collision is worth closing rather than leaving one word doing both.
+    // Silences the first live rule of the current track on this page; with none live,
+    // clears the track's exemptions. Not the page's split, which says what the leaf is.
     case 'rule_exempt': {
       if (S.figTrack) {
         const g = figWarnings().find(w => !w.exempted);
         if (g) {
-          /* **The reason is asked for, and no reason means no exemption.** The
-             store keeps `{rule: ruling}` and `set_rule_exempt` refuses a blank
-             one, on `zones.set_ink_exempt`'s rule that "a reason is required and
-             is the point of the file". A bare id records that somebody silenced a
-             warning and nothing about why, which a later reader cannot tell from
-             a considered judgement. Cancelling leaves the warning standing. */
+          /* **No reason means no exemption**: the store keeps `{rule: ruling}` and
+             `set_rule_exempt` refuses a blank one. */
           const why = (window.prompt(`Ruling for ${g.rule} — why is this all
 right on this page?`) || '').trim();
           if (!why) { say('not exempted: a ruling is required', 'warn'); break; }
@@ -1651,10 +1400,8 @@ right on this page?`) || '').trim();
       const i = target();
       if (i < 0) break;
       const d = a === 'nudge_back' ? -2 : 2;
-      // A shared boundary moves whole, so the partition never opens an overlap —
-      // but only edges that genuinely coincide are shared. A neighbour across a gap
-      // stays put, which is what lets a nudge close one. With a zone selected but
-      // the cursor elsewhere, the bottom edge is the one meant.
+      // A shared boundary moves whole; a neighbour across a gap stays put, so a nudge can
+      // close one. With the cursor off the zone, its bottom edge is the one meant.
       const edge = S.hoverY === null || S.hover !== i
                  ? 'y1' : nearestEdge(i, S.hoverY);
       const at = S.zones[i][edge];
@@ -1666,8 +1413,7 @@ right on this page?`) || '').trim();
       S.dirty = true; S.issues = [];
       break; }
     case 'page_list':
-      // Save first: the list reports what is on disk, so walking to it with
-      // unsaved work would show this page as it was before the last few zones.
+      // Save first: the list reports what is on disk.
       if (S.dirty || S.figsDirty) { try { await save(); } catch (err) {
         say('not saved: ' + err.message, 'bad'); return; } }
       location = `${B}/list?ref=${ST.ref}`;
@@ -1702,9 +1448,8 @@ window.addEventListener('beforeunload', e => {
   if (S.dirty || S.figsDirty) { e.preventDefault(); e.returnValue = ''; }
 });
 
-// Auto-select on load is the same rule as after a commit, applied to whatever the
-// page already ends with: a fresh page starts on `fresh_page` (the running title),
-// and a page being revised picks up after its own last zone.
+// Auto-select on load: a fresh page starts on `fresh_page` (the running title), and a page
+// being revised picks up after its own last zone, as after a commit.
 if (!S.zones.length) {
   S.cur = CFG.auto_select.fresh_page || CFG.types[0].label;
 } else {

@@ -1,9 +1,5 @@
-/* The review queue's stylesheet.
- *
- * Was a Python list of rule strings joined into a <style> block on every page.
- * The three type knobs stay inline in the template — `--f`, `--fs` and `--bl`
- * are per-request, set from the flags and then moved by the in-page steppers
- * without a reload.
+/* The review queue's stylesheet. `--f`, `--fs` and `--bl` are per-request, so they are
+ * set inline in the template and moved by the in-page steppers.
  */
 body{font:15px var(--f);margin:0;padding:1.5rem;max-width:1100px}
 h1{font-size:1.1rem;margin:0 0 .3rem}
@@ -19,11 +15,8 @@ a.scan:hover{text-decoration:underline}
 .hn{flex:0 0 15ch;font-size:12px}
 button.hnb{font:12px var(--f);color:#888;background:none;width:100%;border:1px dashed #c4c4c4;border-radius:3px;padding:.15rem .3rem;cursor:pointer}
 button.hnb:hover{color:#333;border-color:#888}
-/* The quick verdicts wear the note button's own dress, stacked directly under
-   it: they are the same control reached a shorter way, and a differently-styled
-   pair beside it would read as a different kind of thing. `.qn` carries the
-   behaviour, `.hnb` the appearance — the plain note button's handler excludes
-   `.qn` explicitly, since both share the class. */
+/* The quick verdicts. `.qn` carries the behaviour and `.hnb` the appearance, so the plain
+   note button's handler must exclude `.qn`. */
 .qns{display:flex;gap:.25rem;margin-top:.25rem}
 .qns button.hnb{flex:1 1 0;border-style:solid;border-color:#d8d8d8}
 textarea.hnt{font:12px/1.4 var(--f);background:#fffdf0;border-color:#ded4a4;padding:.15rem .3rem}
@@ -80,12 +73,8 @@ textarea.justsaved{outline:3px solid #1a7f37;outline-offset:1px}
 .nb-corpus{background:#1565c0}
 .astyped{font:11px ui-monospace,monospace;color:#666;margin-top:.15rem}
 .astyped b{color:#1565c0;font-weight:600}
-/* An <img> now, not a div with a base64 background. The crops are files on
-   disk under `review/<ref>/crops/`; they were inlined because the old handler
-   had one image route and no way to address them. `display:block` + `margin:
-   auto` centres it, and the entry below is centred to match: a crop is as wide
-   as its line, so a short line left-aligned puts print and typed text on two
-   axes and the reviewer's eye has to travel to compare them. */
+/* Centred, and the entry below is centred to match: a crop is as wide as its line, and
+   print and typed text must share an axis to be compared. */
 .crop{border:1px solid #ddd;background-color:#fff;margin:.2rem auto;display:block;max-width:100%;height:auto}
 textarea{font:var(--fs)/1.45 var(--f);width:100%;border:1px solid #bbb;border-radius:4px;padding:.35rem .5rem;resize:vertical;overflow:hidden;min-height:calc(var(--bl) * 1.45em + .8rem);text-align:center}
 textarea:focus{outline:2px solid #47f;border-color:#47f}
@@ -110,10 +99,8 @@ textarea:focus{outline:2px solid #47f;border-color:#47f}
 body.kbdon textarea:focus{outline-color:#1a7f37;border-color:#1a7f37;background:#f2fbf4}
 #pgroups{display:none}
 body.palopen #pgroups{display:flex}
-/* A text's keyboard sets the panel's size (the Materials' is twice The Chukchee's),
-   so the page clears the panel's measured height, --palh, set by review-kbd.js;
-   the fallbacks hold before the script runs. The grid scrolls past 45vh rather
-   than covering the lines it types into. */
+/* A text's keyboard sets the panel's size, so the page clears its measured height,
+   --palh, set by review-kbd.js; the fallbacks hold before the script runs. */
 #pgroups{max-height:45vh;overflow-y:auto}
 body{padding-bottom:var(--palh,2.6rem)}
 body.palopen{padding-bottom:var(--palh,16rem)}

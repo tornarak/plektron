@@ -2,11 +2,9 @@
   color-scheme: light;
   --bg:#eee8d5; --fg:#16140f; --dim:#463b28; --rule:#8c7f5e; --card:#f6f2e5;
   --board:#c4ae80; --on-board:#16140f; --block:#16140f; --on-block:#eee8d5;
-  /* The hues are the dark theme's, darkened only as far as cream paper needs:
-     5–6:1 on --bg, the saturation kept. Darker than that every warm hue reaches
-     the same brown and the families stop being told apart by colour at all. The
-     plain text colours hold WCAG AAA, 7:1: a sheet that only just clears AA reads
-     as washed out (`test_site_look.py`). */
+  /* The hues are the dark theme's, darkened to 5–6:1 on --bg and no further: darker,
+     every warm hue reaches the same brown. Plain text colours hold WCAG AAA, 7:1
+     (`test_site_look.py`). */
   --accent:#076b28; --mark:#7f5400; --pin:#a04200; --warn:#a81e0a; --info:#006665;
   --sea:#b6c7cc; --land:#f1e9cb; --water:#0853a0;
   --sel: #a81e0a;
@@ -14,11 +12,10 @@
   --hi:#c8200a;
   --print:multiply;
   --text:Charter,Georgia,"Times New Roman",serif; --ui:var(--text);
-  /* The paper and the board: tiling PNGs of one colour under varying alpha,
-     declared here alone so that the two dark blocks below name a tile rather than
-     each holding a copy. ImageMagick 6, for each of light (seed 7, sigma .5, floor
-     60, cap 4, black), dark (11, .5, 60, 12, #7d5fb0, the purple in the ink) and
-     board (13, .55, 45, 6, black; text sits on this one too):
+  /* The paper and the board: tiling PNGs of one colour under varying alpha, declared
+     here alone; the dark blocks below name a tile. ImageMagick 6, for each of
+     light (seed 7, sigma .5, floor 60, cap 4, black), dark (11, .5, 60, 12, #7d5fb0)
+     and board (13, .55, 45, 6, black; text sits on this one too):
        convert -seed S -size 96x96 xc:gray +noise Random -colorspace Gray
          -virtual-pixel tile -blur 0xSIGMA -auto-level -level FLOOR%,95%
          -posterize 3 +level 0,CAP% mask.png
@@ -33,14 +30,9 @@
   --grain-board:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAL/UlEQVR42rVdy27rOgykUwMicBf5/8/sjgZc4G6SQmVIzlD2MVA0TWWZkvgcUbSIiAq+dPqRZnsF7fxn9hnRPVr0X41Hk/+zf2fPQmPRXUTMNbRmJ76tuT6q+7NnPUXkCP4fPUsaz4uera6/99/DtTNAw8plj4AoDb4z4kEKCNSCE/11NJ4R0YruM9C/FTRkjGNEu49rTxor0YEmi+c5c273LAZmyUCi757EBGnSp4IJsuCzNaTXEsYL/34sqAeG0Er3D8AUT6Db1aknTXS7kVxogZQrISWVSrNC2v/Q/Qh0nyWTPwhj4/Wn7/NIBq4LkyUF7bZgf1qqI2lfqeqIYf+oIEaXGZCGDuHZgh8ZsYQnZE0pvmpEGRU0qsX5ei3C+frZp7/9dRZc5e853eKe0+/tRci7zX+v7/bpnnN6zlkMeIjIz9Qfuk73jBNM6Dzmfbr/TOYgsjnbi8YzWvgtGdQ3oe86ngXSpyMxqsgxqNzVO+hj3e5OP3/afU0r/Sb4x3HjPADPPRGXI+nwHDlLxT49y3NfxOVbsEinU6/RfeqksuJ+JFFCSOrp5uNX8h+BAYkMSmUDKm9k5RrOE2INW9VXN1JlOfkKCnC8V0MbUW3lfipwwYxQDUa4qupU1kjUkCURLWuQtbEYK6jBrw14FhEoSxCSCGQzqsCFsRlMwMgwQFfvyx0Lpk7kV4ExBihTIHEUgJX0pYs0supSgXqN5hFeGynqDHbCqB+Gs7QItIQIsuwm7tXAnhwkFEFLxaMwnAhhnAfzdHpbF7gwm3AhJ2y8fhSMSRMVacVCzZNvJI2UndgIcM0CTo+4cQQYjRG2IpMCFrn0GNMBgDBbmaiLETOUBC04ktGb1XdC6M7MK2ElR8jPjE6P6HkK3rSRJr2hCop0LMJ9FPy9YrBXvC02VvAMNggX9RAMSTMORkvkWIueSYwCT4iVLpaTme9YqexOohI0aocLny4+6IgfO8Eq1yJmhhG0uVB30UJfDxQqJ0QxGy/sbtNlT8IZ4kiS/5Vh1au0bxd0KxsrrHoIWiz6G7FF8AFLXzeGyby1pQVm9a6Sqkgvcgj7XJYrGXoYWiOvqHvfx/82EPxUeE0X+9bEZ78CeDHA3ywBq7hQJGlVv6z/r1/yFxf3ewDzDtmM61c7Z+8H7wUw994lWp38996B302L6PyZxud3wfy+RrZvcAbzkvUb7UmcEu8x7CgrwoRPTdEEH6pw/bGgnixwFCqOZnKaqo38SIWh/KOonaFATBoTXg0s2siJ2oxGxBupgZVEgE4c4z0rJjeonOyoj0cjwLGJGG2qC7vZ55cC4xkElOJ1OXKVh+B8nyUY5UG6Xjr501bEAQq4Y/7um3RfmfxPI2CDzH1EaZAH0cYW8KrfHTGVGopVgutYLwXB3R0vBD3DCKZi21li35i2UsRYHxKgDWNsN/vZSGXoYqBT7WVUwZQWKolN18ns4e+cPgRvqDO2AamMjjfCAl9VX6M5jvZm+kK78Blfgb96Bn6wuFjhLDpHGWdRBp73o8X50ub87fl+DfrSl3p9tx3T356GSK3qdM8e+Ph7EA/52EeYOdkb+nglG4BJQbnKcZEE+wj1CMaA7FOG7WS6P8rug9KabcozJ1QY0R2Fp4EWkzXMiAE6Rpb5/jl5cR0mtEoCIteLmfRo1Y3AkxQEN0y2RcV5Gcd2jl+xC7USDP729TXprn3CWKps41kH/jhsxoK2MzYkAHvZA2zlP6e/1bXZnA4/Czwr080a9B/ZFpnswoxB7QkWJM5enO6z7hdWkdHplbRYgZvM9x/SSwOJIAttjKMrAaPh+XjJHnvh01dqwZrBDHPWSgkVhgKxldOSHXWihKo1EGfM17ELf7Yp0/fd87GrARmbXBtJXTc/CUXAnTkoNcveNDAMsQwSaDc9B10HkDADCyggGrYFtfhxSvJqtoAH5t7SMgpRzZK6rpza96mECAxEErZyiI9JPDMUiHXCe1sYhAZ4jIeG7QLXSxIQmXCH9FYTvirkNrUFu6xvNFw6oi/57lW08AwSqoWECVjYKruPHa82JEUYNFQ7xqTgMC24n1E3B7lQ1ZGqrhPg+2DS8+ffg5CKZcI6Opo9SFGlNkb9MJ+rfq54ZJ00FEXj3BYBuO6CiEMZj4IjRqHLEebDHoOK7rMCP5Ib5+EPbRs5cez/0JmA4UAsf9+TwJa6Pnobn0mwJhbtpXbCIjBOgygu42Irwv5qoo4CULuS4ohKKTBMhjZ4rJC0UUjdqBCErwA4q47hi8SHjrNNGgOg1NzHUTw/2hiSon1VUiAbV7Y4+6SuzYF4M5h3JGDkFny/F7SXhrFjhDMvqFPu61+ksnSM753toApaCfnZLICuf8x4GuxZsug+pEoRXdUehJJwy+8C3Fmyhbb+yQIaSQ9bCYu1UZ2KWLN3xlbNSudmA+ihktyKvCHkLdiFhWWhcf9/dtuV9QirccF5nKsV/otjO+i82JVAjwmcVkpKrgZrKNgrx/yU+478MxPdPQ7LDHyl5MLVOqcrx3N/saC5wbFgDCNVwCayGsCK2GOgd0AITFsPeSsRzZd5ozuIKAdBxOFgBgmiXSMH1d25igJHLWjN+sqMegVdHEDXI0/yA4ro1tdkOaVrrFHhj2xh7SJHo/sMGHoEe4dj20hi2QQoJbwQdkFXK6wwgCDCaKyBB6F4qPSEHslkv38GAb7NBvxqRLnKwQZ0/7iwwKMpSUaMX5lIWBL9viLKArjoWTgBnUpaWU7n9yIQh7L8qu+p+GknVECU8ZDlEaE94ZH0ewRGMnruICZnBWJgoBgFkfVM30E8wyI31EDIzhrbzE2tcjizirkIAqgmBelsawSGqFATmxWn3g0VuZZdpmChBrmgK206ujxjsK4bXD3vKNxuCEWg/dQryGU3fO9GvMwCIJgl23u+E475oGEjjMdq/v0czH0XbiPjawvBUavxQGRfjoaEdQqCfGiYjRQV1n3rVitZCWw6gVMUA6Bty6h2dnUyRohnpkyT1XNAhyI6mWsHGbygFEaGlui+0TDQzAnJbrBlRYyUli6uBjWaXNnxVqrXojATZ4t6OwL/jFxoplJwWhXm0bDU3RQPbXAQ2sazAjGtIvn34L+JsWlj8u+aL0V+K8pUy7wSb/E7GxZdD6rjgXUL9q1UQmxl4G2Ctw8RKFcVd2X8alR2oFsOU2W9BtGdF0XHI5n8QYjTk1ADDHiG2nd9cFvgYiOk4LaC3ZERRlGeJrBA92U7qDBSp8oJg06uOA5sBM6OuXQedpKjstrQKzqYzTfK8JcqkZd9i5KRnpAuSFzFMB8B3E52mu0NrJSsQVE3C3ppgKJm9slHuygoU1Iy0KIgjXI8GqvtfdmsZD2b8Nqt41mdAThIN/go4o3uwUEW46Kfx55uyYyPEkTc8faMzEA+5W89z1UQ7RlErp26dq0cpAcAqarQ+5v0PtgDdgxHGSmlg1An1Xsqv0lpjaL0DmSunRVFWc0rnMe8kPnKMSJWKjuLJMJXgYfXBvAUISRj5Y1C/yr7YTVgivAdJcefQRlUtvgudVneFT9YJS7aegVbWpn8brFBf8IRFReZ2zABXVovCAUpozFpTBGlDtjFekfWkFg0MUfgWWXVVxCTwkS0h+T1FKK9XVa32SJnVm+58AVgV+xFpyIAk/5SqRwjPErzWNAIXLAjiQME4CArL0U2wa8xFMlzVjsLv5Iaz7zWkZE2826okGKFXpbQ1cuVK1lJ4yHcafhu4aaob/ZQhoKJD1Xhnjz8jjeZst5Op8LV1UqLV8vgKKG6MqMdSog/pjrXjstqoIm7Z/4cvTV6PjIatRH5POqK6vlXE8Qcc1XniAjZ7+7ue9ezM/n7pnAB8/JesB9mpbvliHUhlI/e2qQNKOOKXkd9dXbsOvSpvNJSkIfSqaPQfQGo54iD6J/tl1F3qKxAduCkCyCmNH0R7qE/1X4maisqI5mprUjd/Ag+UV6pRVQyeVZ10Svb/USdL4aISmaq5Cf+/XcVw5wP0gdGmEonPx7B1gy4hVQgqpju6zd0duk6xV6NUEO07l8NgLo1evSGyUZtrryC6ioAR9up7ru7lEAh2QGutNVGnyxTXH0fArz+B7J8YQhS2ObtAAAAAElFTkSuQmCC);
   --grain:var(--grain-light);
 }
-/* **Three states, and the two dark blocks are the same tokens on purpose.**
-   No `data-theme` means follow the system, which is what a reader who has never
-   touched the toggle wants and the only thing that works with no JS at all.
-   `data-theme="light"` and `="dark"` are an explicit choice and must win in
-   *both* directions — the media query alone could force light on a dark system
-   but never dark on a light one, so the toggle had nothing to set.
-   CSS cannot union a media query with an attribute selector, so the block is
-   written twice; the values are identical and belong to `:root` either way. */
+/* No `data-theme` means follow the system; `light` and `dark` are the reader's choice
+   and win over it in both directions. CSS cannot union a media query with an attribute
+   selector, so the dark block is written twice and the two must stay identical. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg:#14111a; --fg:#f4eeda; --dim:#cfc09a; --rule:#5a5068; --card:#1f1a27;
   --board:#2a2234; --on-board:#f4eeda; --block:#b89f70; --on-block:#14111a;
@@ -65,30 +57,28 @@
   --grain:var(--grain-dark);
   color-scheme: dark;
 }
-/* `color-scheme` so the browser's own furniture follows — the search field, the
-   scrollbars, the focus ring. Without it a dark page carries a white input. */
+/* `color-scheme` so the browser's own search field, scrollbars and focus ring follow. */
 :root[data-theme="light"] { color-scheme: light }
 * { box-sizing:border-box }
 body { margin:0; background:var(--bg) var(--grain); color:var(--fg);
   font:18px/1.4 var(--text); }
 a { color:var(--accent) }
-/* **Small capitals on the site's own words only.** Capital against small capital
-   is a distinction in the notation (`keying_spec.md`), so this class of rule must
-   never reach an element that can hold the book's text: not `.location`, not the
-   contents panel, not a card, a search hit or a tree row. */
+/* **Small capitals on the site's own words only.** Capital against small capital is a
+   distinction in the notation (`keying_spec.md`), so they must never reach an element
+   that can hold the book's text: `.location`, the contents panel, a card, a search hit,
+   a tree row. */
 #bar .site-title a:not(:first-of-type), #site-foot .refs a, .draft-tag, .run-tag,
 .leaf-tag, .pill, .alpha-sorts .g-key, .outline .ol-part h4, .alpha-sorts th,
 .run .page-no .opp, ul.tree code.cls {
   font-variant-caps:all-small-caps; letter-spacing:.05em }
-/* The board: the two bands the cream page sits between. Green on kraft is about
-   2.5:1, so nothing here wears a hue; `--on-board` is the whole of its colour. */
+/* The board: the two bands the page sits between. Green on kraft is about 2.5:1, so
+   nothing here wears a hue, only `--on-board`. */
 #bar, #site-foot { background:var(--board) var(--grain-board); color:var(--on-board) }
 #bar a, #site-foot a, #bar .location { color:var(--on-board) }
 #bar button { font-size:1rem; color:var(--on-board);
   border-color:var(--on-board); background:var(--card) }
 #bar button:hover { background:var(--bg) }
-/* The theme button shows where it goes: a moon in light, a sun in dark. Written
-   against both dark conditions for the reason the token blocks are. */
+/* The theme button shows where it goes: a moon in light, a sun in dark. */
 #bar [data-theme-toggle] { font-size:1.35rem; font-weight:700; line-height:1.1;
   padding:.1rem .5rem }
 [data-theme-toggle] .to-light { display:none }
@@ -103,11 +93,8 @@ a { color:var(--accent) }
   align-items:center; padding:.5rem .9rem;
   border-bottom:1px solid var(--on-board); font-family:var(--ui);
   font-size:1rem; }
-/* Three zones: the site's name left, the controls centred, the page's identity
-   hard right. The centre is the only one that grows, so it stays centred in the
-   window rather than centred in whatever is left over — and the two ends are
-   given the same basis so an unusually long identity cannot drag the middle off
-   centre. */
+/* Three zones: the site's name, the controls, the page's identity. The two ends share
+   one basis, so a long identity cannot drag the middle off centre. */
 #bar .site-title, #bar .bar-right { flex:1 1 0; min-width:0 }
 #bar .site-title a:first-of-type { font-weight: bold; }
 #bar .site-title a:not(:first-of-type) { margin-left:.9em; font-size:1.1em }
@@ -122,10 +109,7 @@ a { color:var(--accent) }
     gap: 0.5em;
     justify-content: center;
 }
-/* --- the site's own apparatus, at the foot ---
-   The other views, the search field and the theme control. Off the top of the
-   window on purpose: none of it is wanted while reading, and the header is the
-   one strip that is on screen the whole time. */
+/* --- the site's other views, at the foot --- */
 #site-foot { display:flex; flex-direction:column; align-items:center; gap:.6rem;
   margin:2rem 0 0; padding:1rem .9rem 2rem;
   border-top:1px solid var(--on-board);
@@ -144,39 +128,27 @@ button:active { border-bottom-width:1px; border-top-width:2px }
 main.cols { display:flex; align-items:flex-start; flex-direction: row-reverse; }
 .cols-reversed main.cols { flex-direction: row; }
 #primary { flex:1 1 auto; padding: 0 1rem; min-width:0; max-width:44rem; margin: 1rem auto; }
-/* **Idle** is the state that used to be `:empty`, and could not stay so: the
-   column now always holds a `#stack` and a `#map-pane`, either of which may have
-   nothing in it. Idle means both — no cards and the pane shut — and it is what
-   collapses the column and re-centres the text.
-   **And a third condition, since the tab bar arrived**: a bar is furniture, and
-   furniture is not a reason to hold a column open across a book nobody has
-   clicked anything in. The contents are asked for when `#toc-switch` is
-   checked, or — before the script has set the box from the sitting's memory —
-   when the head script has put `.side-contents` on `<html>` for first paint.
-   It is written as an ancestor guard on the same rule rather than as a rule of
-   its own, because a competing `.side-contents #secondary { display:block }`
-   would lose: `:not(:has(#map-pane…))` carries an id, so the selector below is
-   two ids to that one's one, and the override would be a no-op that reads like
-   a fix — the failure this stylesheet already documents at `#bar`. */
+/* **Idle** collapses the column and re-centres the text: no cards, the map pane shut,
+   and the contents not asked for. They are asked for when `#toc-switch` is checked, or,
+   before the script has set the box, when the head script has put `.side-contents` on
+   `<html>` for first paint.
+   The conditions are guards on this one rule. A separate `.side-contents #secondary
+   { display:block }` would lose to it: `:not(:has(#map-pane…))` carries an id, so the
+   selector below counts two. */
 #primary:first-child:last-child,
 html:not(.side-contents):not(:has(#toc-switch:checked)):not(.side-open):not(:has(#side-on:checked)) #secondary:not([data-fixed]):not(:has(.card)):not(:has(#map-pane:not([hidden]))) + #primary
   { margin:1rem auto }
-/* `--bar-gap` is how much of the header is still on screen. The header scrolls
-   away and the column does not, so a fixed `top:3rem` left a strip of nothing
-   above the column for the whole of the book once you were past its first
-   screen. `edition.js` keeps it at the header's bottom edge, 3rem at the top of
-   the page and 0 below it; 3rem is the answer without the script. */
+/* `--bar-gap` is how much of the header is still on screen: the header scrolls away and
+   the column does not. `edition.js` keeps it, 3rem at the top of the page down to 0. */
 :root { --bar-gap:3rem }
 #secondary { flex: 1; padding: 0.8rem 0.5rem; position:sticky; top:var(--bar-gap);
   max-height:calc(100vh - var(--bar-gap) - 1rem); overflow-y:auto; }
 html:not(.side-contents):not(:has(#toc-switch:checked)):not(.side-open):not(:has(#side-on:checked)) #secondary:not([data-fixed]):not(:has(.card)):not(:has(#map-pane:not([hidden])))
   { display: none; }
 
-/* **Which panel shows is the stylesheet's**, off `#toc-switch`: no script
-   between a reader and the contents. The contents when they are asked for, and
-   when the column is empty — a column opened onto nothing opens onto the book's
-   outline — and the entities otherwise. The `:has(#panel-contents)` guard is a
-   view that sends no contents, whose column is the entities whatever happens. */
+/* Which panel shows needs no script: the contents when they are asked for or the column
+   is empty, the entities otherwise. The `:has(#panel-contents)` guard is for a view that
+   sends no contents. */
 #panel-contents { display:none }
 html:is(.side-contents, :has(#toc-switch:checked)) #panel-contents,
 #secondary:not(:has(.card)):not(:has(#map-pane:not([hidden]))) #panel-contents
@@ -186,32 +158,24 @@ html:is(.side-contents, :has(#toc-switch:checked)) #side-body:has(#panel-content
   { display:none }
 
 /* --- the column's edges ---
-   **The hide fringe on the inner edge, beside the text, and the scrollbar on the
-   outer one**, whichever side the column is on. A scrollbar goes where the
-   writing direction ends, and a grid starts where it begins, so the fringe —
-   first in the source — and the scrollbar always land on opposite edges: on the
-   right of the page the column runs left-to-right (fringe left, scrollbar
-   right); swapped to the left (⇄) it runs right-to-left (fringe right,
-   scrollbar left).
-   **Partitioned vertically**: the column is a fixed height and does not scroll;
-   inside it `#side-col` stacks the scrolling panels over the TOC switch, which
-   has the bottom to itself and covers nothing. The scrollbar is therefore
-   `#side-body`'s, and the direction that places it is set there; its children
-   go back to left-to-right, since their text is. */
+   The hide fringe is on the inner edge, beside the text, and the scrollbar on the outer
+   one, whichever side the column is on. The writing direction does it: a grid starts
+   where it begins, a scrollbar goes where it ends. So the column runs left-to-right on
+   the right of the page and right-to-left when swapped to the left (⇄).
+   The column is a fixed height and does not scroll: `#side-col` stacks the scrolling
+   `#side-body` over the TOC switch. The direction that places the scrollbar is set on
+   `#side-body`, and its children go back to left-to-right. */
 #secondary { direction:ltr; display:grid; grid-template-columns:auto 1fr;
   grid-template-rows:minmax(0,1fr); column-gap:.4rem; padding-inline-start:0;
   padding-bottom:0; height:calc(100dvh - var(--bar-gap)); overflow:hidden; max-width: 22rem; }
 .cols-reversed #secondary { direction:rtl }
 #side-col { display:flex; flex-direction:column; min-width:0; min-height:0;
   direction:ltr }
-/* Padded on both sides because a scroller clips: the contents' "here" bar is a
-   shadow drawn left of its row, and the page numbers would otherwise touch the
-   scrollbar. */
+/* Padded because a scroller clips, and the contents' "here" bar is a shadow drawn left
+   of its row. */
 #side-body { flex:1 1 auto; min-height:0; overflow-y:auto; padding:0 .4rem }
-/* **The column's scrollbars are there when you are.** Thin, and transparent
-   until the pointer or the focus is in the scroller: a full-weight bar down a
-   narrow column, beside its fringe, was the loudest thing on the page and said
-   nothing a reader was asking. The gutter is kept, so showing it moves nothing. */
+/* The column's scrollbars are transparent until the pointer or the focus is in the
+   scroller. The gutter is kept, so showing one moves nothing. */
 #side-body, #secondary .ent-tree { scrollbar-width:thin; scrollbar-gutter:stable;
   scrollbar-color:transparent transparent }
 #side-body:hover, #side-body:focus-within,
@@ -220,10 +184,8 @@ html:is(.side-contents, :has(#toc-switch:checked)) #side-body:has(#panel-content
 .cols-reversed #side-body { direction:rtl }
 .cols-reversed #side-body > * { direction:ltr }
 
-/* The two fringes: a full-height strip with a rule and an arrow. The hide one
-   points away from the text, the show one toward it — `›`/`‹` set by the side
-   the column is on, in `content` so the arrow is never mirrored by an rtl
-   column the way a character in the markup would be. */
+/* The two fringes: a full-height strip with a rule and an arrow, the hide one pointing
+   away from the text and the show one toward it. */
 #side-hide, #side-show { width:1.1rem; padding:0; border:0;
   background:transparent; color:var(--dim); font-size:1rem;
   cursor:pointer; direction:ltr;    /* an rtl column mirrors `content` too */
@@ -234,19 +196,16 @@ html:is(.side-contents, :has(#toc-switch:checked)) #side-body:has(#panel-content
 #side-hide { align-self:stretch; border-inline-end:1px solid var(--rule) }
 #side-hide::before { content:"›" }
 .cols-reversed #side-hide::before { content:"‹" }
-/* The show fringe is fixed to the window's edge on the column's side, and is
-   there exactly when the column is not: hidden by its fringe, or collapsed
-   because nothing is in it — the idle rule's own condition, read off the
-   sibling it stands before. */
+/* The show fringe is fixed to the window's edge on the column's side, and is there
+   exactly when the column is not: dismissed, or idle. */
 #side-show { display:none; position:fixed; top:var(--bar-gap); bottom:0; right:0;
   z-index:4; border-left:1px solid var(--rule) }
 #side-show::before { content:"‹" }
 .cols-reversed #side-show { right:auto; left:0; border-left:0;
   border-right:1px solid var(--rule) }
 .cols-reversed #side-show::before { content:"›" }
-/* Two rules, not one list: `:has()` may not nest, so the idle condition is asked
-   of `main` rather than of the aside, and a selector list with one invalid
-   member drops the whole rule — which is how this first shipped, never shown. */
+/* `:has()` may not nest, so the idle condition is asked of `main` and not of the aside.
+   Two rules, not one list: one invalid member drops a whole selector list. */
 html:is(.side-dismissed, :has(#side-off:checked)) #side-show { display:flex }
 html:not(.side-contents):not(:has(#toc-switch:checked)):not(.side-open):not(:has(#side-on:checked))
   main:not(:has(#secondary .card)):not(:has(#map-pane:not([hidden]))) #side-show
@@ -257,22 +216,16 @@ html:not(.side-contents):not(:has(#toc-switch:checked)):not(.side-open):not(:has
 html:is(.side-dismissed, :has(#side-off:checked)) #secondary:not([data-fixed]) { display:none }
 html:is(.side-dismissed, :has(#side-off:checked)) #secondary:not([data-fixed]) + #primary
   { margin:1rem auto }
-/* **The fringes are labels; the radios behind them are the state.** Out of
-   sight but in the tab order, their focus drawn on the fringe they stand
-   before — the same arrangement as the TOC switch. **Fixed, not absolute**:
-   clicking a label focuses its box, and the browser scrolls a focused control
-   into view. An absolute box with no offsets sits where it would have been in
-   flow, at the top of the page, so every click on a fringe jumped the reader
-   there; a fixed one is always in view, so focusing it moves nothing. */
+/* The fringes and the TOC toggle are labels; the boxes behind them are the state, out of
+   sight but in the tab order, their focus drawn on the label. **Fixed, not absolute**:
+   clicking a label focuses its box and the browser scrolls that into view, so an
+   absolute box would jump the reader to the top of the page. */
 .side-state, #toc-switch { position:fixed; top:0; left:0; width:1px; height:1px;
   margin:0; opacity:0; pointer-events:none }
 #side-on:focus-visible + #side-show, #side-off:focus-visible + #side-hide
   { outline:2px solid var(--accent); outline-offset:-2px; opacity:1 }
 
-/* --- the TOC switch ---
-   The full width of the column at its foot, square, below the scrolling part
-   rather than over it. Solid while the contents are up, so the "cancel" reads
-   as the state it undoes. */
+/* --- the TOC switch: solid while the contents are up --- */
 #toc-toggle { flex:none; display:block; width:100%;
   margin:0; padding:.45rem 0; text-align:center;
   font-family:var(--ui); font-size:.75rem; letter-spacing:.04em;
@@ -283,14 +236,10 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle
 #toc-toggle .when-on { display:none }
 html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-off { display:none }
 html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { display:inline }
-/* The box is the control and the label its face: out of sight but in the tab
-   order (with the fringes' radios, above, and fixed for their reason), and its
-   focus drawn on the label, which is what a reader sees. */
 #toc-switch:focus-visible + #toc-toggle { outline:2px solid var(--accent);
   outline-offset:-2px }
-/* **Only over something.** An empty column shows the contents and nothing
-   else — the panel rule above asks the same condition — so a switch to a panel
-   with nothing in it would be a control that does nothing. */
+/* No switch on an empty column, which shows the contents whatever it says: the panel
+   rule above asks the same condition. */
 #secondary:not(:has(.card)):not(:has(#map-pane:not([hidden]))) :is(#toc-toggle, #toc-switch)
   { display:none }
 /* Under the text on a narrow screen, the column is as tall as what it holds. */
@@ -300,10 +249,7 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
   #side-body { overflow:visible }
 }
 
-/* --- the map pane ---
-   One map per sitting, above the stack rather than in it: there is only ever one
-   *here*, and a map that could be pushed out of sight by the next three cards
-   was answering a question you had not stopped asking. */
+/* --- the map pane: one map per sitting, above the stack rather than in it --- */
 #map-pane{position:relative;background:var(--card);border:1px solid var(--rule);
   padding:.6rem .75rem;margin-bottom:.6rem;
   font-family:var(--ui);font-size:.85rem;line-height:1.5}
@@ -317,15 +263,8 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
   #secondary { position:static; max-height:none; margin-top:2rem;
     border-top:1px solid var(--rule); padding-top:1rem }
 }
-/* **The bar sets the page's minimum width, which is why it stretched the whole
-   page rather than merely looking cramped.** It is one flex row of eight things
-   — title, location, buttons, three links and a search field — and a flex item
-   does not shrink below its own content, `min-width` being `auto` on one. So the
-   row establishes a floor wider than a phone, the body inherits it, and every
-   column below is dragged out to match.
-   Stacked here, and `min-width:0` on the field as well: columning alone leaves
-   the input's default size holding the floor up. `.location` can be long — it
-   carries the ref and the folio — so it wraps rather than pushing. */
+/* The bar wraps on a phone. A flex item does not shrink below its content, so a one-row
+   bar would set a minimum width for the whole page. */
 @media (max-width:600px) {
   #bar { flex-wrap:wrap; gap:.4rem .75rem }
   #bar .site { flex:0 0 auto }
@@ -340,22 +279,13 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
 }
 /* --- the text --- */
 #primary p { hyphens: auto; margin:0 0 .35rem; text-align: justify; text-indent:1.4rem }
-/* The paragraph that opens the leaf is the only one whose indent is not the
-   default, and the class on it is what the page's own witnesses said — `@part`
-   from an adjudicated seam, else the measured `opens:`, else the keyed zone
-   label (`tei_html.page_opens`). Flush where the paragraph carries over, and
-   flush where nothing witnessed it: most pages say `zone-opens: continued`, so
-   an unwitnessed indent would claim a break the print mostly does not have.
-   (That measure is the first main zone's label, which
-   `docs/open-questions.md` holds apart from the stricter one it quotes a rate
-   for.) This was `p:first-of-type`, which asserted flush of *every* page — the
-   92 that do open a paragraph were set as continuations of the page before. */
+/* The class on the paragraph that opens a leaf is what the page's own witnesses said
+   (`tei_html.page_opens`). Flush where the paragraph carries over, and flush where
+   nothing witnessed it: most pages say `zone-opens: continued`, so an unwitnessed
+   indent would claim a break the print mostly does not have. */
 #primary p.opens-continued, #primary p.opens-unwitnessed { text-indent:0 }
-/* **Unless it opens with a run-in head**, which is a break by definition — a
-   section starts there, and the book indents the head with the paragraph it
-   leads. Without this the exemption above swallowed it: a run-in head is very
-   often the first thing on its page, so the heading sat flush and the ordinary
-   paragraphs under it were the indented ones. */
+/* Unless it opens with a run-in head: a section starts there, and the book indents the
+   head with the paragraph it leads. */
 #primary p:has(> .runin:first-child), .milestone + p { text-indent:1.4rem }
 /* --- blocks `rulings/blocks.md` rules, as the print sets them -------------------
    An extract — an informant's words, or another author's — is the book's small
@@ -399,30 +329,21 @@ div.lg.interlinear { display:flex; flex-wrap:wrap; column-gap:.9rem; row-gap:.6r
 .il-gloss { font-size:.8em; line-height:1.25; color:var(--dim) }
 div.lg .l { display:block; padding-inline-start:1.5rem; text-indent:-1.5rem }
 /* --- the four heading levels, as the book sets them ---------------------------
-   The TEI says only which ToC entry opens here and how deep it is; everything
-   below is this stylesheet reading `@unit`. The book's own four:
+   The TEI says only which ToC entry opens here and how deep it is (`@unit`):
 
      chapter (1)     large, numbered, centred — the numeral on its own line
      section (2)     medium, unnumbered, centred
      subsection (3)  small caps, bold, run into the head of an indented paragraph
      subsubsection   semibold italic, title case, run in the same way
 
-   The split between the first two and the last two is not this file's to make: a
-   deep head is run-in *in the print*, so the words are on the page and the
-   milestone renders as a bare anchor beside them (`.milestone.anchor`), while a
-   head the printer set on its own line was a block the ToC join consumed, so its
-   words come from `edition/toc.json`. Which happened is in the markup — see
-   `tei_html._leads_a_block` — and this file styles whichever arrived. */
+   Where the print runs the head in, its words are on the page and the milestone is a
+   bare anchor beside them (`.milestone.anchor`); where it stands on its own line, the
+   words come from `edition/toc.json`. `tei_html._leads_a_block` decides which, and this
+   file styles whichever arrived. */
 :is(h1,h2).milestone { font-weight:600; margin:1.6rem 0 .6rem; font-size:1.5em }
-/* **Centred at levels 1 and 2 only.** The book sets those on their own lines and
-   centred; it runs 3 and 4 into a paragraph, which is what the comment above
-   describes. So a deep head that arrives here as a block — because its page did
-   not run one in, and the words came from the ToC — must still sit where its
-   paragraph would start. Centring it invents a typographic level the print does
-   not have, and does it on exactly the pages with the least evidence: the ones
-   whose own head never read. */
-/* `h1` as well as `h2`: a view's first milestone is its `<h1>` (`edition._view_h1`),
-   and the document outline is no reason for it to look any different. */
+/* **Centred at levels 1 and 2 only.** A deeper head that arrives as a block must still
+   sit where its paragraph would start: the print centres none at that level.
+   `h1` as well as `h2`: a view's first milestone is its `<h1>` (`edition._view_h1`). */
 :is(h1,h2).milestone.chapter, :is(h1,h2).milestone.section { text-align:center }
 :is(h1,h2).milestone.chapter { font-size:1.35rem; letter-spacing:.08em;
   text-transform:uppercase; margin:2.6rem 0 1.2rem }
@@ -430,31 +351,25 @@ div.lg .l { display:block; padding-inline-start:1.5rem; text-indent:-1.5rem }
   letter-spacing:.16em; font-weight:500; margin-bottom:.3rem }
 :is(h1,h2).milestone.section { font-size:1.05rem; letter-spacing:.06em;
   text-transform:uppercase; margin:2rem 0 .8rem }
-/* Level 3 and 4 keep the ToC's numeral out of a run-in head, and the book prints
-   none on either — but a milestone left as a block heading by a page that did not
-   run its head in still sets in its own weight rather than the chapter's. */
+/* A level 3 or 4 head that arrived as a block. */
 :is(h1,h2).milestone.subsection { font-size:1rem; font-variant:small-caps;
   letter-spacing:.04em }
 :is(h1,h2).milestone.subsubsection { font-size:1rem; font-style:italic; font-weight:500 }
-/* The numeral, run into the title where a level ever sets it that way. Written as
-   `::after` so the punctuation is presentation: the store holds `XI` and `Games`,
-   and `. — ` is how this edition joins them. */
+/* The numeral run into the title. The store holds `XI` and `Games`; `. — ` is this
+   edition's join, so it is an `::after` and not text. */
 .milestone-n::after { content:". — " }
 :is(h1,h2).milestone.chapter .milestone-n::after { content:"" }
 /* A head set on its printed number line alone (`tei_html.milestone_heading`):
    the number and its full stop, as printed; the title follows on the page. */
 :is(h1,h2).milestone.number-only .milestone-n::after { content:"." }
-/* The anchor is the boundary with the words left on the page: no box, no space,
-   just something for a link to land on. */
+/* The anchor is a boundary whose words are on the page: no box, only a link's target. */
 span.milestone.anchor { display:inline; scroll-margin-top:4rem }
 /* The toc id an old link names, set just before the heading it now reaches by
    its readable fragment. Empty and boxless, like the anchor. */
 span.milestone.legacy { display:inline; scroll-margin-top:4rem }
-/* The heading's own address, flush with the column's left edge — inside the
-   1.4rem a paragraph indents, so it moves no text. Absolute, and in a run-in head
-   left at its *static* position: it stands between blocks, just before the
-   paragraph the head opens, so that position is already the left edge of that
-   paragraph's first line. A block head is centred, so there it is pinned. */
+/* The heading's own address, flush with the column's left edge, inside the 1.4rem a
+   paragraph indents. Before a run-in head it keeps its *static* position, which is
+   already the left edge of that paragraph's first line; on a block head it is pinned. */
 .head-link { position:absolute; color:var(--dim); text-decoration:none;
   font-weight:normal; font-style:normal; font-variant:normal;
   text-transform:none; letter-spacing:0; text-indent:0; opacity:.45;
@@ -466,24 +381,15 @@ span.milestone.legacy { display:inline; scroll-margin-top:4rem }
 .head-link:has(+ p:hover) { opacity:1; color:var(--link) }
 html.copying .head-link { display:none }
 /* --- the run-in head itself ---
-   Styled by being run-in first and by depth second, because the page decides
-   which it is: `chV.1` is a level-2 section and `1-128` prints its head run into
-   the paragraph, so a rule that gave the run-in shape only to levels 3 and 4
-   would leave that one bold and nothing else.
-
-   **`all-small-caps` and not `small-caps`, and it is an approximation.** The book
-   sets these heads with an initial capital and the rest in small capitals; the
-   recognizer cannot tell a small capital from a capital, so `gt/ocr/` holds
-   `SEAL-HUNTING.` and the initial is not recoverable from it — `edition/toc.json`
-   has the casing but substituting the store's spelling for the page's is not
-   something a stylesheet may do. `small-caps` would therefore be a no-op here,
-   there being no lowercase for it to act on, and full capitals shout in a way the
-   print does not. All-small-caps loses the initial and keeps the colour of the
-   line, which is the better of the two errors. */
+   Styled by being run-in, whatever its depth: `1-128` runs in `chV.1`, a level-2
+   section.
+   `all-small-caps` is an approximation. The book sets an initial capital and the rest
+   in small capitals; the recognizer cannot tell the two apart, so `gt/ocr/` holds
+   `SEAL-HUNTING.`, on which `small-caps` would do nothing. A stylesheet may not put
+   `edition/toc.json`'s casing in place of the page's. */
 .runin { font-weight:700; font-variant-caps:all-small-caps; letter-spacing:.03em }
-/* A minor head is the exception on both counts: the book sets it in italic title
-   case, and the recognizer reads title case, so there is nothing to approximate.
-   `tei_html._set_in_title_case` reads which it is off the case the page holds. */
+/* A minor head, which the book sets in italic title case. `tei_html._set_in_title_case`
+   reads which it is off the case the page holds. */
 .runin-title { font-style:italic; font-weight:600;
   font-variant-caps:normal; letter-spacing:0 }
 h3 { font-size:1rem; margin:1.2rem 0 .4rem }
@@ -491,11 +397,9 @@ h3 { font-size:1rem; margin:1.2rem 0 .4rem }
 h1.view-title { font-size:1rem; margin:1.2rem 0 .4rem; clear:both }
 table { border-collapse:collapse; margin:.8rem 0 }
 td,th { border:1px solid var(--rule); padding:.2rem .5rem; text-align:left }
-/* The book's own tables (`tei_html.el_table`), centred on the measure as the
-   print centres them. Their heads are set apart the way the print does it, by
-   weight and a heavier rule: the caption in small capitals above, the column
-   headings (a patch's `role="label"` rows) bold over a double rule and a faint
-   ground. Every other table on the site is the apparatus's and keeps its place. */
+/* The book's own tables (`tei_html.el_table`), centred as the print centres them, the
+   caption in small capitals and the column headings (a patch's `role="label"` rows)
+   bold over a double rule. Every other table on the site is the apparatus's. */
 table.text { margin:1.1rem auto }
 table.text caption { font-variant-caps:small-caps; font-weight:700;
   letter-spacing:.04em; text-align:center; padding-bottom:.45rem }
@@ -506,9 +410,7 @@ table.text td.indent { padding-inline-start:1.6rem }
 /* The blank corner over a column of row labels is not a heading. */
 table.text th:empty { background:none; border-top-color:transparent;
   border-left-color:transparent }
-/* In the page navigation now, not floated in the margin of the text. A float in
-   the running prose is what it could not go on being: a figure floated to the
-   head of a page tucked in beside it and shouldered it out of the corner. */
+/* In the page navigation, not floated in the text, where a figure would displace it. */
 .folio { color:var(--dim); }
 .neighbours .here { color:var(--dim); }
 .tier1 { font-style:italic }
@@ -518,70 +420,22 @@ table.text th:empty { background:none; border-top-color:transparent;
   padding:0 .1em }
 /* --- what a link points at -------------------------------------------------
  *
- * **The class is already on every link** — it is the prefix of `data-ref`, which
- * is the entity identity `class:slug` verbatim (`tei_html._referring`, and every
- * template that links a record). So nothing new is emitted; the stylesheet reads
- * what the corpus already carries.
+ * The class is the prefix of `data-ref`, the entity identity `class:slug`. Classes
+ * share five hues, a family each: on land, in water, a creature, a person, or what the
+ * map does not draw (events, works, spirits, the sky). More hues than that could not be
+ * told apart in both themes. Point against region carries no hue; the atlas says it on
+ * the node's pill.
  *
- * `--link` is the indirection that makes it one declaration per family instead
- * of one per rule: every link rule below is written in terms of it and defaults
- * it to `--accent`, and the family rules set nothing else.
+ * `--pin` is also what the map paints a settlement. `--abstract` is not `--mark`, the
+ * *apparatus* colour, in which a link would read as an editorial mark on the word.
  *
- * **Thirteen classes, five families.** Thirteen hues would be several pairs
- * nobody can tell apart, twice over for dark mode, and a fourteenth class would
- * need a colour that does not exist. A family is the coarsest grouping that
- * still answers the question a reader is asking — is this somewhere on land,
- * somewhere in the water, a creature, a person, or a record?
+ * `harness/entities.py`'s ENTITY_CLASSES is the authority and this is a copy:
+ * `test_edition.py` fails on a class with no rule here or two, and on a rule naming a
+ * class the store does not have.
  *
- * **Land and water are two families and were one.** The old rule put `place:`
- * and `water:` in a single blue, on the reading that a sentence asks "place or
- * person" and nothing finer. That reading was thin even then and the four-class
- * split makes it wrong: `land:`/`place:` and `water:`/`river:` are the pair a
- * reader of this book separates constantly — the Anadyr is a river, a bay, a
- * town and a gulf within three pages — and the atlas beside the text has drawn
- * them apart since `geomap.css` took `data-kind`. `--pin` is the terrestrial
- * one because it is already what the map paints a settlement, so a village's
- * dot and its name in the sentence beside it are the same colour rather than
- * two unrelated conventions. Its near neighbour in light mode is `--flora`
- * (animal/taxon), which is the one pair here worth watching.
- *
- * The **point/region** cut inside each family carries no hue. Five families is
- * what the palette holds, the question "land or water" is the one a reader asks
- * mid-sentence, and "point or region" is a question about a map — so the atlas
- * answers it, on the node's own pill, and the prose does not try.
- *
- * `--abstract` is its own token and not `--mark`, which is the *apparatus*
- * colour: `.flag`, `.unclear`, `.unsettled` and `.pill.proposed` are all
- * `--mark`, and an event link drawn in it would read as an editorial mark on the
- * word rather than as a link. The two are the same hue family — the todo asks
- * for yellow and yellow is what it gets — so they are held apart by lightness
- * instead, and by the fact that a flag is a bordered box and a link is an
- * underline.
- *
- * `sky:` sits with `--abstract` because that family is *what the map does not
- * draw*, which is the one thing a star, an event, a work and a spirit have in
- * common. It is the least bad of five: the terrestrial and water hues would put
- * Orion on the same footing as a cape.
- *
- * `harness/entities.py`'s ENTITY_CLASSES is the authority and this is a copy of
- * it, so `test_edition.py` walks that dict and fails on any class with no rule
- * here, or with more than one — and, since a retired class leaves a selector
- * that is dead rather than wrong, on any rule here naming a class the store no
- * longer has. `language:` was one for as long as it took to notice.
- *
- * **The default is on `:root` and the selectors carry no element**, which is
- * what makes the family rules actually win. They used to be `a[data-ref^=…]` —
- * (0,1,1) — against consumers that each declared their own `--link:var(--accent)`
- * fallback at the same (0,1,1) and further down the file, so `a.node` in the
- * atlas beat every one of them and the whole tree came out accent-coloured.
- * A default that ties with the rule overriding it is not a default. Now nothing
- * but `:root` and these five lines declares `--link` at all: `--link` inherits,
- * an element's own declaration beats an inherited one whatever its specificity,
- * and a consumer can no longer take part in the contest by accident.
- *
- * Dropping the `a` is also what lets a non-link wear the colour: the atlas puts
- * the class on a `span.pill` beside each node, and it takes the family hue from
- * the same declaration rather than from a copy of the table.
+ * **The default is on `:root`, and a consumer must not declare its own fallback for
+ * `--link`**: one of equal specificity further down the file would beat the family
+ * rules. The selectors carry no element, so a `span.pill` can wear the hue too.
  */
 :root { --link:var(--accent) }
 [data-ref^="place:"],  [data-ref^="land:"]         { --link:var(--pin) }
@@ -597,17 +451,10 @@ table.text th:empty { background:none; border-top-color:transparent;
   border-bottom:1px solid color-mix(in srgb,var(--link) 70%,transparent) }
 .ent:hover { border-bottom-color:var(--link);
   background:color-mix(in srgb,var(--link) 8%,transparent) }
-/* A figure sets as its own block, and floats only when the box it was cut from
-   left room beside it for a line of type. `[data-float]` is written into the
-   served markup by `edition/_figure.html`, off the box's own `side` — it was set
-   by the script once, which meant the picture, its placement and its wrap all
-   arrived a frame late or not at all. */
-/* **`flow-root` contains the floats**, and it is the fix rather than a tidy-up.
-   Without a block formatting context here, a floated figure taller than the
-   prose beside it hangs out of the bottom of the article and lands on whatever
-   follows — the footnotes, and the prev/next row. `clear` on those would not do
-   it: clearing moves a block below a float, and these are floats escaping their
-   own container. */
+/* A figure sets as its own block, and floats only when the box it was cut from left room
+   beside it for a line of type: `[data-float]`, from `edition/_figure.html`.
+   `flow-root` contains the floats, or a figure taller than the prose beside it hangs out
+   of the article onto the footnotes. */
 article { display:flow-root }
 .figure { margin:1rem 0; cursor:pointer }
 .figure[data-float=left]  { float:left;  margin:.3rem 1.2rem .6rem 0; clear:both }
@@ -620,54 +467,33 @@ article { display:flow-root }
    gap rather than a caption, or it reads as part of the book. */
 .figure-missing { font-size:.8rem; color:var(--dim); font-style:italic;
   border:1px dashed var(--rule); padding:.6rem; text-align:center }
-/* A paragraph after a float must not tuck under it unless it is wrapping. The
-   page's own <p> flow does the wrapping; the foot and the headings clear. */
-/* A heading must not sit in a float's gutter — it reads as a caption for the
-   picture rather than as the head of what follows. `#foot` and `.neighbours`
-   belong to the page rather than to the column of prose, and `article`'s
-   `flow-root` already keeps floats off them; these clears are the second line of
-   defence for a float that starts outside the article. */
+/* A heading must not sit in a float's gutter, where it reads as the picture's caption.
+   `#foot` and `.neighbours` clear a float that starts outside the article. */
 #foot, .neighbours, .figure + h3, h3 { clear:both }
-/* An exempt page: figures one under the other, or the whole leaf. Both are
-   images the reader is meant to look at rather than read past, so they get the
-   column's full width and a click through to the file. */
+/* An exempt page: figures one under the other, or the whole leaf, at the column's full
+   width. */
 .plates .plate { margin:0 0 2.5rem; cursor:default }
 .whole-scan img, .plates img { max-width:100%; height:auto; display:block;
   margin:0 auto; border:1px solid var(--rule) }
-/* A leaf a human ruled blank. Still served — the ruling is a claim, and a reader
-   who wants to check it against the paper can, at a click, through the same
-   lightbox as any other image. What it is not given is the full measure: a blank
-   verso rendered at plate size is a screenful of empty paper between two pictures
-   somebody was paging through, which reads as the page having failed to load. */
+/* A leaf a human ruled blank. Still served, since the ruling is a claim a reader may
+   check, but small: a full-size blank reads as a page that failed to load. */
 .whole-scan.blank-leaf img { max-width:16rem }
-/* A leaf delivered as a Mixed Raster pair: the colour layer sized normally and
-   the linework laid exactly over it. The linework is the master's full size and
-   the colour a third of it, so the browser upscales the colour — which is the
-   whole reason it may be small, smooth colour surviving what lettering would
-   not. Only the second image is in flow; the first is positioned onto it, so
-   the pair cannot drift apart at any width. */
+/* A leaf delivered as a Mixed Raster pair: linework at the master's full size over a
+   colour layer at a third of it. The linework, the second image, is in flow and sizes
+   the block; the colour is positioned onto it and **must have an explicit z-index below
+   it**, since a positioned element paints above in-flow content and would cover the
+   lines. */
 .leaf-mrc { position:relative; line-height:0 }
-/* The linework stays in flow and sizes the block — it is the master's own
-   dimensions. The colour layer is positioned onto it and **must be given an
-   explicit z-index below it**: a positioned element paints above in-flow
-   content by default, so without this the background covers the lines and the
-   map renders as a colour smear with no coastlines and no names. */
 .leaf-mrc img { position:relative; z-index:1 }
-/* `fill` and an explicit box: the linework in flow decides how big the block is,
-   and the colour layer takes exactly that box. It is a third the linework's
-   pixel size but the same aspect, so filling is exact — anything that sized it
-   from its own intrinsic width would put the two layers at different scales. */
+/* `fill`, never its own intrinsic width: the two share an aspect ratio, so the colour
+   takes exactly the linework's box. */
 .leaf-mrc img:first-child { position:absolute; inset:0; width:100%; height:100%;
   max-width:none; object-fit:fill; z-index:0; border-color:transparent }
-/* Every picture's anchor to its original. `contents`, so wrapping a picture in
-   one changes no layout: the flex column, the percentage widths and the MRC
-   pair's positioning all still see the image as their own child. */
+/* Every picture's anchor to its original. `contents`, so it changes no layout. */
 a.pic { display:contents }
-/* **A scan prints onto the paper** rather than sitting on it as a white rectangle.
-   `--print` is `multiply` in light and `normal` in dark, where multiplying would
-   black the leaf out. A Mixed Raster pair blends as one, from its container, so
-   its two layers go on composing with each other as above. The lightbox is out of
-   this on purpose: it is where a reader goes to see the leaf as it is. */
+/* A scan prints onto the paper: `--print` is `multiply` in light and `normal` in dark,
+   where multiplying would black the leaf out. A Mixed Raster pair blends as one, from
+   its container. Not the lightbox, which shows the leaf as it is. */
 .figure-plates img, .whole-scan:not(.leaf-mrc) img, .leaf-mrc,
 .outline .ol-thumb img, .crop img, .card .crop-fig img {
   mix-blend-mode:var(--print) }
@@ -676,12 +502,9 @@ a.pic img { cursor:pointer }
 #foot { margin-top:2rem; padding-top:.8rem; border-top:1px solid var(--rule);
   font-size:.85rem; color:var(--dim) }
 #foot li { margin-bottom:.3rem; padding: 5px }
-/* **The list draws no counter of its own.** Each `<li>` already opens with the
-   note's `@n` — the marker the printer actually set — and an `<ol>`'s counter
-   printed beside it gave every note its number twice ("1. ¹ Dyachkoff, p. 101.").
-   Suppressing `@n` instead would have been the wrong half to drop: the counter is
-   this list's position, `@n` is the page's own mark, and the two part company the
-   moment a marker does not read or a note's text runs on from the page before. */
+/* The list draws no counter of its own: each `<li>` opens with the note's `@n`, the
+   printer's marker, and a list position parts company with it where a marker does not
+   read or a note runs on from the page before. */
 #foot li:target { background-color:color-mix(in srgb,var(--sel) 20%,transparent) }
 #foot ol { list-style:none; padding-left:0; margin:0 }
 /* --- apparatus, hidden in reader view --- */
@@ -689,15 +512,13 @@ a.pic img { cursor:pointer }
   border:1px solid var(--mark); padding:0 .25em;
   cursor:help; margin:0 .15em; vertical-align:super }
 .flag.question { background:color-mix(in srgb,var(--mark) 15%,transparent) }
-/* Two ranks short of a person's say, held apart because they are different
-   witnesses. **By rule** (`#mz`), a checked list applied by a rule: a dashed
-   underline and nothing more, since it is most of the links on any page.
-   **Proposed** (`#llm`), a model's ruling nobody has checked — a band's
-   structure, an erratum's correction — is framed and filled, so it never reads
-   as one more rule's output. A band (`.proposed-band`, a structure patch's
-   elements or one `rulings/blocks.md` block) is framed whole and badged; a span
-   only framed. A language span is neither: `tei_html.el_foreign` titles it with
-   its language instead, since no row-by-row review of those is coming. */
+/* Two ranks short of a person's say, held apart because they are different witnesses.
+   **By rule** (`#mz`): a dashed underline, being most of the links on any page.
+   **Proposed** (`#llm`), a model's ruling nobody has checked, is framed and filled, so
+   it never reads as a rule's output. A band (`.proposed-band`, a structure patch's
+   elements or one `rulings/blocks.md` block) is framed whole and badged; a span only
+   framed. A language span is neither: `tei_html.el_foreign` titles it with its
+   language. */
 .unsettled { border-bottom:1px dashed var(--mark) }
 .proposed { background:color-mix(in srgb,var(--mark) 12%,transparent);
   outline:1px dashed var(--mark); outline-offset:1px }
@@ -709,16 +530,14 @@ a.pic img { cursor:pointer }
   text-transform:uppercase; color:var(--mark); cursor:help }
 html.reader .flag { display:none }
 html.reader .unsettled { border-bottom-style:solid }
-/* Reader view keeps the frame, as it keeps `.draft-tag`: unfinished work looks
-   unfinished to anyone reading it. The fill and the badge are what it drops. */
+/* Reader view drops the fill and the badge and keeps the frame: unchecked work must look
+   unchecked to anyone reading it. */
 html.reader .proposed { background:none }
 html.reader .proposed-band::before { display:none }
 /* --- a notice about a whole page or listing ---
-   `--sel`, the red line, and deliberately not `--mark`: an inventory flag and an
-   unsettled span are marks *within* a page, and this speaks for the whole of it.
-   It has to not read as one more of those. Reader view keeps it, unlike `.flag`
-   and `.unsettled` above: a reader who has hidden the apparatus still needs to
-   know what the page is. */
+   `--sel` and not `--mark`, which is for marks *within* a page. Reader view keeps it,
+   unlike `.flag`: a reader who has hidden the apparatus still needs to know what the
+   page is. */
 .draft-tag { font-family:var(--ui); font-size:.85rem; color:var(--sel);
   white-space:nowrap }
 .draft-note { font-family:var(--ui); font-size:.9rem; color:var(--dim);
@@ -729,10 +548,9 @@ html.reader .proposed-band::before { display:none }
 #primary p.draft-note:has(+ p.draft-note) { border-bottom:0; margin-bottom:0 }
 .draft-note code { font-size:.9em }
 /* --- a translated text: the English, and its printed source on a toggle ---
-   `.src` is the source of a block that has its English; hidden until the reader
-   asks (`html.show-source`), then set apart from the English by a rule and the
-   dimmer colour, never by size alone. A block with no English is `.untranslated`
-   and is never hidden: what the reader cannot have in English, they get as printed. */
+   `.src` is the source of a block that has its English, hidden until the reader asks
+   (`html.show-source`). A block with no English is `.untranslated` and is never
+   hidden. */
 .src { display:none }
 html.show-source .src { display:revert }
 html.show-source .tr > .src { color:var(--dim); border-inline-start:3px solid var(--rule);
@@ -744,16 +562,13 @@ html.show-source .toc-title .src::before, html.show-source .c-n.src::before { co
 /* A ruled heading is centred on a line of its own, so its print goes under it. */
 html.show-source :is(.block-head, .book-title) > .src { display:block; color:var(--dim);
   font-size:.85em; margin-top:.2rem }
-/* A Chukchi form's spelling in The Chukchee's notation, set after its first
-   occurrence on a page (`tei_html.Renderer._counterpart`). All three are rule
-   output, and the title says which: attested there (upright), uncertain (`cf.`),
-   imputed (`*`, italic) — or the editor's link, `lexicon link`, upright like an
-   attested one and titled as the editor's. Smaller than the text and in the UI face, so the
-   printed form stays the word and this reads as apparatus beside it. */
-/* The notes on a paragraph of the English, set just below it: the translator's
-   (a model's) and the editor's, told apart by voice as well as colour, an
-   editor's leading with the phrase it is about. A model's draft of an editor's
-   note is marked until the editor makes it theirs. */
+/* `.cp`, below: a Chukchi form's spelling in The Chukchee's notation, set after its
+   first occurrence on a page (`tei_html.Renderer._counterpart`). Rule output, and the
+   title says which: attested there (upright), uncertain (`cf.`), imputed (`*`, italic);
+   or the editor's `lexicon link`, upright and titled as the editor's. */
+/* The notes on a paragraph of the English, set just below it: the translator's (a
+   model's) and the editor's, which leads with the phrase it is about. A model's draft of
+   an editor's note is marked until the editor makes it theirs. */
 .inotes { font-family:var(--ui); font-size:.84em; color:var(--dim);
   border-inline-start:2px solid var(--rule); padding-inline-start:.6rem;
   margin:.3rem 0 1rem }
@@ -807,17 +622,14 @@ html.show-source .commentary .tr > .src { display:block }
   font-family:var(--ui); font-size:.85rem; line-height:1.5 }
 #primary > .card { font-size: .95rem; }
 .card.pinned { border-color:var(--pin) }
-/* `h1` on a card that is a page of its own (`card.html`), `h4` in the stack: the
-   same card, so the same look, at the level each document needs. */
+/* `h1` on a card that is a page of its own (`card.html`), `h4` in the stack. */
 .card :is(h1,h4) { margin:0 0 .3rem; font-size:.9rem; font-family:inherit }
 .card h1 { font-size:1.1rem }
 .card h5 { margin:0 0 .3rem; font-size:.9rem; font-family:inherit }
 .card .meta { color:var(--dim); font-size:.75rem; margin-bottom:.4rem }
 /* Breadcrumbs above a card's name, one line per index page that holds it
-   (`_crumbs.html`). The separators and the index words are dim ink. An entity step
-   keeps its family colour, so the trail reads with the same key as the text.
-   The last step is the card itself and takes the body ink: it is where the
-   trail ends, not somewhere else to go. */
+   (`_crumbs.html`). An entity step keeps its family colour; the last step is the card
+   itself, in the body ink. */
 .crumbs { font-size:.75rem; color:var(--dim); line-height:1.4 }
 .crumbs + :is(h1,h4) { margin-top:.25rem }
 .crumbs ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap }
@@ -828,18 +640,14 @@ html.show-source .commentary .tr > .src { display:block }
 .crumbs [aria-current] { color:var(--fg) }
 .card .tools { float:right; display:flex; gap:.25rem }
 .card .tools button { padding:.05rem .35rem; font-size:.7rem; line-height:1.4 }
-/* No `white-space:pre-wrap`. It was right when the gloss went in as raw text and
-   is wrong now that it arrives as paragraphs: the records are hard-wrapped at 79
-   columns for editing, and pre-wrap reproduced that wrapping in a panel of a
-   completely different width. */
+/* No `white-space:pre-wrap` on a card: the records are hard-wrapped for editing. */
 .card table { font-size:.75rem; margin:.4rem 0 0 }
 .crop { position:relative; overflow:hidden; width:100%;
   border:1px solid var(--rule); margin-top:.4rem;
   background:var(--card) }
 .crop img { position:absolute; max-width:none }
-/* An entity's picture. Floated so the gloss wraps it rather than waiting below
-   it; the width attribute is the thumbnail's own, capped here, and height:auto
-   keeps the ratio the attributes declare. */
+/* An entity's picture, floated so the gloss wraps it. The width attribute is the
+   thumbnail's own, capped here. */
 .entity-img { float:left; max-width:40%; margin:0 .6rem .4rem 0 }
 .entity-img img { display:block; max-width:100%; height:auto }
 .entity-img figcaption { font-size:.65rem; line-height:1.3; color:var(--dim);
@@ -852,25 +660,19 @@ html.show-source .commentary .tr > .src { display:block }
 /* Scaled by height with the width left free: the Wikidata mark is 1050x590 and
    a square box would squash it. */
 .site { height:1em; width:auto; opacity:.8; flex:none }
-/* Something that points at nothing: a wikilink to an absent entity, or an
-   authority key `edition/authorities.json` does not hold. The bare class carries
-   the span case in `_props.html`; the anchor case needs `a.ent.dangling`
-   specifically, because a family rule is `a[data-ref^=…]` and would otherwise
-   outrank a lone class and repaint a broken link as a sound one. "This goes
-   nowhere" has to beat "this is a place". */
+/* Something that points at nothing: a wikilink to an absent entity, or an authority key
+   `edition/authorities.json` does not hold. An anchor needs `a.ent.dangling`: it has to
+   beat the family rules, or a broken link is painted as a sound one. */
 .dangling { color:var(--mark); border-bottom-style:dotted }
 a.ent.dangling { --link:var(--mark) }
-/* A Tier-1 form. `--lex` is crimson, in the widest gap the families leave on
-   the wheel — between `--abstract`'s magenta and `--pin`'s orange. It was an
-   orange of its own once and read as a place in both themes. The italic and the
-   dotted rule still carry the distinction where colour cannot. */
+/* A Tier-1 form. `--lex` sits in the widest gap the families leave on the wheel, between
+   `--abstract` and `--pin`; the italic and the dotted rule carry the distinction where
+   colour cannot. */
 a.lex { --link:var(--lex); color:var(--link); text-decoration:none;
   border-bottom:1px dotted var(--link); font-style:italic }
 a.lex:hover { border-bottom-style:solid;
   background:color-mix(in srgb,var(--link) 8%,transparent) }
-/* `data-ref` here is the entity's *own* id, so "map" takes the colour of the
-   thing it maps. That is the point rather than an accident: the control sits on
-   the record's own card and reads as part of it. */
+/* A card's "map" control: the accent, whatever family its `data-ref` names. */
 a.mapref { --link:var(--accent); color:var(--link); text-decoration:none;
   border-bottom:1px dotted var(--link) }
 table.props { font-size:.75rem; margin:.4rem 0; border-collapse:collapse }
@@ -878,40 +680,29 @@ table.props th { text-align:right; color:var(--dim); font-weight:400;
   padding:.1rem .5rem .1rem 0; border:none; vertical-align:top;
   white-space:nowrap }
 table.props td { border:none; padding:.1rem 0 }
-/* The bibliography block a human keyed off the page, on a `source:` card. Set
-   apart from the parsed fields around it because `printed` is the record and
-   the two are meant to be read against each other, not taken for one thing. */
+/* The bibliography block a human keyed off the page, on a `source:` card: the record,
+   set apart from the fields parsed out of it. */
 table.props .printed { font-style:italic }
-/* A rank on a value, and it is never quiet. The whole reason the field is on
-   the card is that a link a model found and nobody opened must not render like
-   one somebody checked. */
+/* A rank on a value, never quiet: a link a model found and nobody opened must not render
+   like one somebody checked. */
 .resp { font-size:.7rem; color:var(--mark); font-family:ui-monospace,monospace }
 .dim { color:var(--dim) }
-/* Opening a `geo:` point on somebody else's map. Set quiet and after the
-   coordinate, because the number is the record and these are only ways of
-   looking at it — a reader checking whether a point lands on the right headland
-   should read the value first and leave second. */
+/* Opening a `geo:` point on somebody else's map: quiet, since the coordinate is the
+   record. */
 a.maplink { font-size:.7rem; margin-left:.4rem; color:var(--dim);
   text-decoration:none; border-bottom:1px dotted var(--rule) }
 a.maplink:hover { color:var(--accent); border-bottom-color:var(--accent) }
 :is(h1,h4).tier1 { font-style:italic; font-size:1.1rem }
 #empty { color:var(--dim); font-size:.85rem; font-family:var(--ui) }
-/* **A label recedes from what it labels, by more than hue.** Beside a name a type
-   is smaller, lighter in weight and in neutral ink, while the name is heavier and
-   in its family's full colour, so the two part at a glance. A status is the
-   exception, since it is news about the entry: it keeps a colour and takes weight. */
+/* A label recedes from the name it stands beside, by size, weight and neutral ink. A
+   status is the exception, being news about the entry. */
 .pill { display:inline-block; font-size:.9rem; font-weight:400; color:var(--dim);
   margin-left:.45rem }
 .pill.proposed { color:var(--mark); font-weight:700 }
 .pill.imputed { font-style:italic }
-/* One form read as two languages on two pages. `--mark` is the
-   apparatus colour and this is apparatus: it says the corpus disagrees with
-   itself, which is a finding and not a defect in the card. */
+/* One form read as two languages on two pages. */
 .pill.unsettled { color:var(--mark); font-weight:700 }
-/* The lines a Tier-1 form was printed on, from gt/ocr/. `lexicon lookup`'s
-   reasoning: a form alone is a string, a form in its line is a sense. Kept
-   small and unbulleted — it is evidence under a headword, not a list a reader
-   works through. */
+/* The lines a Tier-1 form was printed on, from gt/ocr/. */
 ul.lines { list-style:none; margin:.2rem 0 .4rem; padding-left:0;
   font-size:.85rem }
 ul.lines li { margin:.1rem 0 }
@@ -928,23 +719,16 @@ ul.tree li { margin:.15rem 0; border-left:1px solid var(--rule);
 ul.tree > li { border-left:none; padding-left:0 }
 /* --- a tree of records ---
  *
- * The shape both drawn trees share: the map's legend under the picture
+ * The one shape both drawn trees share: the map's legend under the picture
  * (`.map-tree`, whose controls are geomap.css's) and an entry's place in its own
- * class on its card (`.kin-tree`). **One block because they must look like one
- * thing** — they are two hierarchies and a reader is told so by what they say,
- * not by being made to learn two ways of reading a nested list.
- *
- * The node the tree is *about* is the one in full colour; the chain that holds
- * it is dimmed, so what was asked for and what merely contains it read apart at
- * a glance. */
+ * class on its card (`.kin-tree`). The node the tree is about is in full colour, the
+ * chain that holds it dimmed. */
 .ent-tree { font-size:.82rem; margin:.4rem 0 .1rem }
-/* In the sidebar a tree scrolls in a box of its own, so a long one does not
-   push the next card, or the stack under the map, out of reach. */
+/* In the sidebar a tree scrolls in a box of its own, so a long one does not push the
+   stack out of reach. */
 #secondary .ent-tree { max-height:20ch; overflow-y:auto }
 .ent-tree ul { list-style:none; margin:0; padding:0 0 0 .85rem }
 .ent-tree > ul { padding-left:0 }
-/* The rail is what makes a three-deep chain readable in a narrow pane, where
-   indentation alone is a couple of characters. */
 .ent-tree ul ul { border-left:1px solid var(--rule) }
 .ent-tree li { padding:.08rem 0; line-height:1.5 }
 .ent-tree a.node:not([data-ref]) { color:var(--dim); text-decoration:none }
@@ -953,8 +737,7 @@ ul.tree > li { border-left:none; padding-left:0 }
 /* The atlas's own tree, marked from the sitting's selection by `map.js`. */
 .atlas-tree a.node.sel { color:var(--fg); font-weight:bold }
 .ent-tree .dim { font-size:.72rem; margin-left:.25rem }
-/* The fold. A count and nothing else — "9 more" says what opening it costs,
-   where a bare ▸ makes a reader open it to find out. */
+/* The fold: a count, "9 more". */
 .ent-tree li.more > details > summary { color:var(--dim); cursor:pointer;
   font-size:.76rem; list-style:none }
 .ent-tree li.more > details > summary::-webkit-details-marker { display:none }
@@ -962,30 +745,16 @@ ul.tree > li { border-left:none; padding-left:0 }
 .ent-tree li.more > details[open] > summary::before { content:'▾ ' }
 .ent-tree li.more > details > summary:hover { color:var(--fg) }
 .ent-tree li.more > details > ul { padding-left:0; border:0 }
-/* The card's tree sits between the fields and the forms, so it needs the rule a
-   pane's tree gets from the picture above it. */
+/* `clear`, because the card's picture floats, and beside it the tree's rails would run
+   under the picture while its names are pushed clear. */
 .kin-tree { border-top:1px solid var(--rule); padding-top:.35rem;
   margin:.55rem 0 .5rem; clear:both }
-/* `clear`, because the card's picture floats: a tree beside a float keeps its
-   rule and its rails on boxes that run *under* the picture while its names are
-   pushed clear of it, and the two stop lining up. Below the picture it is one
-   tree again. */
-/* A class heading in the encyclopedia tree. Not a link — there is no page for a
-   class, and making one would be a filter pretending to be a place. A class
-   nothing is filed under is dimmed rather than dropped. */
+/* A class heading in the encyclopedia tree. A class nothing is filed under is dimmed
+   rather than dropped. */
 ul.tree code.cls { font-family:var(--ui); font-size:1.1rem; font-weight:700; color:var(--fg) }
 ul.tree code.cls.empty { color:var(--dim) }
-/* The atlas tree's node link. It carries `data-ref` like every other link to a
-   record, so it takes its family colour the same way — the tree is the one place
-   a reader sees a hundred entity names at once, and the classes are exactly what
-   is worth telling apart there.
-   **`.node`, not `a.node`, and that was the whole of why the tree was one
-   colour.** A family rule is `a[data-ref^="…"]` — an element and an attribute,
-   specificity (0,1,1). `a.node` is an element and a class, the same (0,1,1), and
-   it sits two hundred lines further down the file, so its `--link` default won
-   every tie and every node in the atlas came out in the accent whatever it was.
-   It declares no `--link` of its own: the default lives on `:root` now, for the
-   reason written out at the family table above. */
+/* A tree's node link takes its family colour off `data-ref`, so it declares no `--link`
+   of its own (the family table above says why). */
 .node { color:var(--link); text-decoration:none;
   border-bottom:1px solid transparent }
 a.node:hover { border-bottom-color:var(--link) }
@@ -994,29 +763,19 @@ a.node:hover { border-bottom-color:var(--link) }
 button.speak { padding:.1rem .4rem; line-height:1.2 }
 button.speak:disabled { opacity:.4; cursor:not-allowed }
 
-/* --- what used to be `style="…"` attributes ----------------------------------
- *
- * Every rule below replaces an inline style that was interpolated into a Python
- * f-string. They are named for what they are rather than what they do, so a
- * second page wanting the same treatment asks for it by name instead of copying
- * a declaration list.
- */
 #bar form input{font:inherit;padding:.2rem .4rem;border:1px solid var(--on-board);
                 background:var(--card);color:var(--fg);
                 /* `type=search` would otherwise take the platform's own field. */
                 appearance:none;-webkit-appearance:none}
 /* The scan/reader controls above the card stack. */
 #bar2{display:flex;gap:.4rem;margin-bottom:.6rem}
-/* Previous/next among the pages in `tei/` — what the reader can actually reach.
-   Rendered at both ends of the text; the second copy is the last thing in
-   `#primary`, and wants its rule above rather than below. */
+/* Previous/next, at both ends of the text. */
 .neighbours{display:flex;justify-content:space-between;
             font-family:var(--ui);font-size:.8rem;margin-bottom:1rem}
 #primary > .neighbours:last-child{margin:1.5rem 0 0}
 .ratify-row{margin-top:.5rem}
 /* An exempt page is a picture, not prose — see `exempt.html`. */
 #primary.leaf-width{max-width:72rem}
-/* Search results carry a line of context either side of the hit and want the room. */
 #primary.search-width{max-width:70rem}
 .wide{width:100%}
 .hits{font-size:.85rem}
@@ -1024,100 +783,61 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
 .note-small{font-family:var(--ui);font-size:.8rem}
 /* --- the hover preview ---
  *
- * The same fragment the stack would show, floated for a moment beside the link.
- * It reuses `.card` for its skin and has to undo three things `.card` gets from
- * living in `#secondary`: it takes its width from that column and has none of
- * its own, its `.tools` have nothing to float against, and its pinned/selected
- * borders mean nothing here. A fixed width rather than shrink-to-fit, so a long
- * gloss and a one-line one float the same shape and the preview does not jump
- * about as the pointer crosses a paragraph.
+ * The stack's own fragment, floated beside the link. `.card` for its skin, undoing what
+ * that takes from `#secondary`: the width, `.tools`, the pinned border. A fixed width,
+ * so it does not change shape as the pointer crosses a paragraph.
  *
- * It takes the pointer, because its own links are what a reader reaches for;
- * `edition.js` keeps it open across the gap and opens no preview from inside one.
- * It scrolls rather than clipping, for the same reason.
- *
- * Above `#lightbox`, which is `z-index:10` — a preview under an open lightbox
- * would be a card you can see the edge of and nothing else.
+ * It must take the pointer and scroll, because its own links are what a reader reaches
+ * for; `edition.js` keeps it open across the gap and opens no preview from inside one.
+ * Above `#lightbox`, which is `z-index:10`.
  */
 .card.preview{position:fixed;z-index:12;width:24rem;max-width:calc(100vw - 2rem);
   max-height:60vh;overflow-y:auto;border-color:var(--fg)}
 .card.preview .tools{display:none}
 .card.preview.pinned{border-color:var(--fg);
   border-width:1px}
-/* A figure's preview is the picture, and a picture that scrolls inside its box
-   is a picture you cannot see. So this one drops the 60vh cap and the stack
-   card's 24rem crop limit: the box takes whatever room `place` found, and the
-   crops scale into what the heading leaves of it, a plate's several sharing it.
-   Flex columns down to the image, with `min-height:0` at each step, is what lets
-   the crop shrink below its natural height; `object-fit:contain` keeps its
-   shape while it does. A picture that fits is at its natural size, since a
-   column grows no larger than its content. */
+/* A figure's preview must not scroll, so it drops the 60vh cap and the stack card's
+   24rem crop limit: the box takes the room `place` found and the crops scale into it.
+   Flex columns down to the image with `min-height:0` at each step are what lets a crop
+   shrink below its natural height. */
 .card.preview.figure{max-height:none;overflow:hidden;display:flex;flex-direction:column}
 .card.preview.figure .body{display:flex;flex-direction:column;min-height:0}
 .card.preview.figure .crop-fig{flex:1 1 auto;min-height:0;display:flex}
 .card.preview.figure .crop-fig img{max-height:none;min-height:0;width:100%}
 /* --- the footnote popup ---
  *
- * `.card` for its skin, like the preview, and the same three things undone: no
- * width from `#secondary`, no `.tools` to float, no pinned/selected border.
- * A kept note routinely holds an entity link of its own, so this is a place,
- * and `edition.js` carries the outside-click guard that costs.
- *
- * Narrower than the preview (18rem against 24) because a note is prose set at
- * the text's own size, not a card of labelled rows, and shrink-to-fit up to that
- * width because notes here run from four words to a paragraph — the preview is
- * fixed-width to stop it jumping about as the pointer crosses a line of names,
- * and this one is summoned deliberately at one marker.
- *
- * `z-index` above the preview's 11: the two can be on screen together, since a
- * note holds entity links, and the note is the one that was asked for. */
+ * `.card` for its skin, like the preview. Shrink-to-fit, since notes run from four words
+ * to a paragraph. `z-index` below the preview's 12: a note holds entity links, so the
+ * two can be on screen together. */
 .card.notepop{position:fixed;z-index:11;width:max-content;max-width:min(26rem,calc(100vw - 2rem));
   max-height:60vh;overflow-y:auto;border-color:var(--fg);
   font-size:.92rem}
 .card.notepop .tools{display:none}
 .card.notepop .body{padding:.1rem .2rem}
-/* The numeral that was the backlink in the foot. Superscript, as the marker in
-   the text is, so the popup opens with the same character the sentence carried. */
+/* The note's numeral, superscript as the marker in the text is. */
 .card.notepop .note-n{vertical-align:super;font-size:.7em;color:var(--dim);
   margin-right:.25em}
-/* **The jump, at the note's own foot under a rule.** The marker above is a
-   switch now — it opens the note and closes it — so what it stopped doing has to
-   be on offer somewhere, and the place for it is the bottom of the thing you
-   have just finished reading. Dashed, because a solid rule here would read as
-   part of the note's text; this is the popup's own furniture.
-
-   **Left, with the note's own text.** The popup is `width:max-content`, so its
-   right edge moves with the length of the longest line in the note — a row set
-   against that edge lands somewhere different for every note, and the reader has
-   to look for it each time. The left margin is the one edge every note shares. */
+/* The jump to the foot, which the marker does not make: it opens the note and closes it.
+   Dashed, because a solid rule reads as part of the note. Left, because the popup is
+   `width:max-content` and its right edge moves with every note. */
 .card.notepop .note-jump{display:block;margin-top:.5rem;padding-top:.4rem;
   border-top:1px dashed var(--rule);font-family:var(--ui);
   font-size:.72rem;text-decoration:none;color:var(--dim)}
 .card.notepop .note-jump:hover{color:var(--accent)}
-/* The marker while its note is up. Not a colour change — a `.noteref` is seven
-   pixels of superscript numeral and a recoloured one is invisible — so the
-   ground moves instead. The padding stays `.noteref`'s: a wider marker reflows
-   a justified line, which can carry the marker out from under the cursor. */
+/* The marker while its note is up: the ground changes, a recoloured numeral being too
+   small to see. The padding must stay `.noteref`'s, since a wider marker reflows a
+   justified line and can move out from under the cursor. */
 .noteref.open{background:var(--accent);color:var(--bg)}
 /* A column: the picture's box takes whatever the bar leaves, so the picture
    centres in the space it can actually be seen in and the bar never covers it. */
 #lightbox {width: 100%;height: 100%;background-color: rgba(1, 1, 1, 0.4);position: fixed;z-index: 10;top: 0;
   display:flex; flex-direction:column}
-/* Centred, which only started to matter once figures went in here. A page
-   raster fills the viewport so left-aligned and centred look the same; a figure
-   crop is often a third of the measure wide and sat against the left edge.
-   `margin:auto` as well as the flex centring is the standard overflow fix — a
-   flex-centred child that is larger than its container cannot be scrolled back
-   to its own top-left, and a figure zoomed past the viewport is exactly that. */
-/* `hidden`, where this was `auto`. Scrolling *was* the only way to see past the
-   edge of a figure larger than the viewport; now the transform is, and a
-   scrollbar moving the picture while a drag also moves it doubles every gesture
-   and fights the pan. */
+/* `hidden`, not `auto`: a drag pans a zoomed picture by its transform, and a scrollbar
+   would move it a second time. */
 #lightbox-image {max-height: 100%;max-width: 100%;overflow: hidden;padding: 2em;
   flex:1; min-height:0; container-type:size;
   display: flex;align-items: center;justify-content: center;}
-/* `contain`, never `cover`: cover crops to fill, and a lightbox that quietly
-   trims the edges off a figure is showing the reader a different picture. */
+/* `contain`, never `cover`, which would trim the edges off a figure. */
 #lightbox img {max-height: 100%;max-width: 100%;object-fit: contain;margin: auto;}
 /* The zoom transform is on the *wrapper*, so one scale carries both layers of a
    Mixed Raster leaf and they cannot drift apart. */
@@ -1127,42 +847,27 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
 #lightbox-image.panning, #lightbox-image.panning #lightbox-stack {
   cursor:grabbing }
 
-/* **The top layer is sized against `#lightbox-image` and not against its
-   parent**, and that is the whole of the fix for a pair that would not line up.
-   The wrapper shrink-wraps its content, so an image constrained to
-   `max-width:100%` *of the wrapper* is asking the parent how big it is while the
-   parent is asking the child — circular, and browsers resolve it to the image's
-   intrinsic size. Both layers then rendered at their own true widths, 3666 px of
-   linework over 1222 px of colour, and the map came apart. Bounding the top
-   layer in `cq` units breaks the cycle: the box is a size container, sized by
-   the column and not by its content, so the layer gets a real size, the wrapper
-   takes it, and the layer below fills that box exactly. The `4em` is the box's
-   padding, both sides. */
+/* **The top layer is sized against `#lightbox-image`, not its parent.** The wrapper
+   shrink-wraps its content, so `max-width:100%` of it is circular and browsers fall back
+   to each image's intrinsic size, at which the two layers do not line up. The box is a
+   size container, so `cq` units give the layer a real size, the wrapper takes it, and
+   the layer below fills it. The `4em` is the box's padding, both sides. */
 #lightbox-stack img.top { display:block; margin:0; width:auto; height:auto;
   max-width:calc(100cqw - 4em); max-height:calc(100cqh - 4em);
   object-fit:contain; position:relative; z-index:1 }
-/* `fill`, not `contain`: this box was measured from the layer above and the two
-   share an aspect ratio, so filling is exact and letterboxing could only
-   introduce the offset this is here to prevent. Same stacking rule as the page's
-   copy — a positioned element paints above in-flow content, so without the
-   explicit order the colour covers the linework. */
+/* `fill` and the explicit stacking order for `.leaf-mrc`'s reasons, above. */
 #lightbox-stack img.under { position:absolute; inset:0; width:100%; height:100%;
   max-width:none; max-height:none; object-fit:fill; z-index:0; margin:0 }
-/* The pointer belongs to the wrapper. A browser's native image-drag starts a
-   ghost-drag on `pointerdown` and eats the move events, which is what made
-   panning feel like it was fighting back. */
+/* The pointer belongs to the wrapper: a browser's native image-drag eats the move events
+   a pan needs. */
 #lightbox-stack img { -webkit-user-drag:none; user-select:none;
   pointer-events:none }
 
 /* --- runs: an apparatus list served whole --- */
-/* One list across the span's leaves, set the way the book sets it: title left,
-   page number hard right. **No dot leaders.** They are typesetting rather than
-   text — the printer's way of carrying the eye across a gap this layout does
-   not have — and reproducing them would put marks on the page that are in no
-   store. The right edge does the same work. */
-/* **Not a chapter's.** A chapter is a run too (`run-chapter`), and its text holds
-   the book's own lists: matched there, `display:flex` made every word, link and
-   form of an item a column of its own. */
+/* One list across the span's leaves, title left and page number hard right. **No dot
+   leaders**: they are typesetting, and in no store.
+   **Not a chapter's.** A chapter is a run too (`run-chapter`), and `display:flex` on the
+   book's own lists would make every word and link of an item a column. */
 .run:not(.run-chapter) ul { list-style:none; padding:0; margin:0 }
 .run:not(.run-chapter) li { display:flex; align-items:baseline; gap:.5rem;
   padding:.1rem 0 .1rem 3.2rem; position:relative }
@@ -1172,27 +877,23 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
   border-bottom:1px dotted var(--rule) }
 .run a.page-no:hover { border-bottom-color:currentColor }
 
-/* The leaf mark: where the printed page turned, out in the left margin so it
-   never interrupts the list. Grey, small, and a **self-link** — a permalink to
-   this point in the run, which is what a reader wants from a page break. Its scan
-   sits beside it, because a reader consulting a run is at one leaf of it. */
+/* The leaf mark: where the printed page turned, in the left margin so it never
+   interrupts the list. A self-link, with its leaf's scan beside it. */
 .run .leaf-at { position:absolute; left:0; width:2.6rem; text-align:right;
   font-family:var(--ui); font-size:.75rem; color:var(--dim) }
 .run .leaf-mark, .run .leaf-scan { color:inherit; text-decoration:none }
 .run .leaf-mark:hover, .run .leaf-scan:hover { color:var(--fg) }
 .run .leaf-scan { margin-left:.25em; font-size:.9em }
 .run .leaf-at .run-tag { margin-left:.2em; font-size:.95em; color:var(--sel); display: block; }
-/* **A selection runs straight through the marks**, so a passage copied across a
-   page turn comes out as the sentence, with no `[338] ed` inside it. They
-   stay links. The same for an inventory flag, which is apparatus and not text. */
+/* A selection runs straight through the marks and the flags, so a passage copied across
+   a page turn comes out as the sentence, with no `[338] ed` inside it. */
 .leaf-at, .flag { user-select:none; -webkit-user-select:none }
 /* For the instant `edition.js` reads a selection, so a mark leaves no line break. */
 html.copying .leaf-at { display:none }
 /* --- a chapter: its leaves as one text --- */
-/* The page number, Project Gutenberg's way: the mark sits inline exactly where
-   the leaf turns, often mid-sentence, and is drawn in the right margin. Absolute
-   with no `top`, so it keeps the vertical position of the line it is on — the
-   reader sees which line the page turned at without the text being broken. */
+/* The page mark sits inline exactly where the leaf turns, often mid-sentence, and is
+   drawn in the right margin. Absolute with no `top`, so it keeps the vertical position
+   of the line it is on. */
 .run-chapter { position:relative }
 /* The margin the marks hang in is the column's to reserve: with the sidebar open
    beside it, a mark past `#primary`'s own padding is drawn over the sidebar. */
@@ -1200,9 +901,7 @@ html.copying .leaf-at { display:none }
 .run-chapter .leaf-at { position:absolute; left:auto; right:-4.2rem;
   width:3.6rem; text-align:left; text-indent:0; font-style:normal;
   font-weight:normal; letter-spacing:0; font-variant:normal }
-/* On a phone that reserve was a fifth of the screen and more, for a mark a few
-   characters wide. The mark is `[732]` over `ed` at most, and that is all
-   the margin needs to hold. */
+/* On a phone the margin holds only the widest mark, `[732]` over `ed`. */
 @media (max-width:600px) {
   #primary:has(.run-chapter) { padding-right:2.9rem }
   .run-chapter .leaf-at { right:-2.6rem; width:2.3rem }
@@ -1212,8 +911,7 @@ html.copying .leaf-at { display:none }
 }
 .leaf-exempt { margin:1rem 0 }
 .leaf-gap { font-family:var(--ui); font-size:.85rem; color:var(--dim) }
-/* The pooled foot: a chapter's notes grouped under the page each was printed
-   on, numbered as printed. The page is the group's head and a link back to it. */
+/* The pooled foot: a chapter's notes grouped under the page each was printed on. */
 #foot .foot-leaf + .foot-leaf { margin-top:.5rem }
 #foot .foot-page { font-family:var(--ui); font-size:.75rem;
   color:var(--dim); text-decoration:none }
@@ -1224,40 +922,25 @@ html.copying .leaf-at { display:none }
 .other-chapter:hover .other-text { opacity:.8 }
 .other-chapter .other-label { display:block; font-family:var(--ui);
   font-size:.75rem; color:var(--dim) }
-/* A leaf the store records nothing on still gets its row, because the anchor
-   has to exist for the redirect to land on. It holds the mark and nothing. */
+/* A leaf the store records nothing on still gets its row, for its anchor. */
 .run li.leaf-only { min-height:1rem }
 
-/* The heading is a link and is drawn as if it were not: a contents page whose
-   316 rows are all coloured is a wall, and the number beside each is already
-   the visible affordance. The underline on hover is what says it is live. */
+/* The heading is a link drawn as text: the number beside it is the visible affordance. */
 .run a.plain { color:inherit; text-decoration:none }
 .run a.plain:hover { text-decoration:underline }
-/* **The numeral hangs, so the titles line up.** Set inline it pushed each title
-   over by its own width — `I.` and `XXIII.` are four characters apart — so the
-   one column a contents page is made of was ragged down its whole length. Out in
-   a gutter of its own, right-aligned against the text, every title starts at the
-   same place whether it is numbered or not. The `li` is already `position:
-   relative` for the leaf mark, and this is the next gutter in from it. */
+/* The numeral hangs in a gutter of its own, next in from the leaf mark's, so the titles
+   line up. */
 .run .toc li { padding-left:6.9rem }
 .run .toc-num { position:absolute; left:2.9rem; width:3.6rem; text-align:right;
   color:var(--dim); font-variant-numeric:tabular-nums }
-/* The depths, each a step in from the last. Relative to the title column, not to
-   the numeral's, so nesting reads as nesting and the numerals stay one rule.
-   **Qualified by `li`**, because the rule above it is: `.run .toc li` carries a
-   type selector and outranks a bare `.run .toc-l2`, which flattened all four
-   depths to the base indent — the class named the level and the cascade ignored
-   it. */
+/* The depths, each a step in from the last. Qualified by `li`, or `.run .toc li` above
+   outranks them. */
 .run .toc li.toc-l2 { padding-left:7.1rem }
 .run .toc li.toc-l3 { padding-left:8.3rem }
 .run .toc li.toc-l4 { padding-left:9.7rem }
 
-/* **Depth reads as scale, and not as the text's own dress.** Borrowing the page's
-   four levels wholesale — the caps, the small caps, the italic — put four
-   typefaces in one narrow column and made a contents page look like a ransom
-   note. What a reader needs here is only to see which rows are the big divisions,
-   and size and weight carry that on their own; the indent is already saying the
-   rest. */
+/* Depth reads as size and weight, not as the text's own caps and small caps, which would
+   put four typefaces in one column. */
 .run .toc-l0 { margin-top:.8rem; font-weight:600 }
 .run .toc-l1 { margin-top:.9rem; font-size:1.05rem; font-weight:600 }
 .run .toc-l2 { margin-top:.35rem }
@@ -1265,21 +948,12 @@ html.copying .leaf-at { display:none }
 .run .toc-l4 { font-size:.88rem; color:var(--dim); font-style: italic; }
 
 /* --- the Contents in the sidebar ---
-   The same class vocabulary over a different question. `.run .toc` sets a
-   contents *page*: a numeral gutter at 2.9rem, titles at 6.9rem, four indents
-   out to 9.7rem. None of that survives a 20rem column — so this is its own
-   scope, not an override, and the two never meet in one document except on the
-   Contents run itself, where the page keeps the gutters and the panel does not.
-   Small, flush, and quiet: what a locator needs is to be scannable at a glance
-   and to stay out of the way of the text it sits beside.
-
-   **The depth is in the nesting, not in a per-level rule.** The panel renders
-   the outline as the tree its levels describe, so one indent on `details > ul`
-   compounds four times on its own; `.run .toc` needs four hand-set gutters
-   because it renders one flat list and has to say in a class what the markup is
-   not saying. `.toc-d{n}` is the depth a row is *at*, not the indent it takes —
-   the classes are here for weight and colour, and level 0 shares depth 1 with
-   the chapters because front matter is a top-level division too. */
+   `.run .toc`'s class vocabulary in a scope of its own, since its gutters do not fit a
+   20rem column.
+   The panel's markup nests, so one indent on `details > ul` compounds, where
+   `.run .toc` is a flat list and needs one per level. `.toc-d{n}` is the depth a row is
+   at, for weight and colour; level 0, the front matter, shares depth 1 with the
+   chapters. */
 #panel-contents { font-family:var(--ui); font-size:.85rem;
   line-height:1.45 }
 #panel-contents ul { list-style:none; padding:0; margin:0 }
@@ -1289,18 +963,11 @@ html.copying .leaf-at { display:none }
 #panel-contents summary::marker { color:var(--dim); font-size:.8em }
 #panel-contents .toc-d1 > details > summary,
 #panel-contents .toc-d1.shut { font-weight:600 }
-/* Each rung indented under the triangle of the one above, and once: the markup
-   nests, so the step compounds without four rules to say so. */
 #panel-contents details > ul { padding-left:1.1rem }
-/* A row with no children is a plain `<li>` — a disclosure triangle over nothing
-   is a control that does nothing, and the deepest rung is most of the rows. It
-   takes the row shape a summary has, plus the indent the missing triangle would
-   have given it. */
+/* A row with no children is a plain `<li>`: a summary's row shape, plus the indent the
+   missing triangle would have given it. */
 #panel-contents li:not(:has(> details)) { display:flex; align-items:baseline;
   gap:.35rem; padding-left:0.6rem }
-/* **Depth reads as scale**, `.run .toc`'s rule and for its reason: borrowing the
-   printed page's caps and small caps would put four typefaces in one narrow
-   column. Here it is colour alone, the indent saying the rest. */
 #panel-contents .toc-d2 { color:var(--dim) }
 #panel-contents .toc-d3, #panel-contents .toc-d4 { color:var(--dim);
   font-size:.95em }
@@ -1312,52 +979,34 @@ html.copying .leaf-at { display:none }
 #panel-contents .here a.plain, #panel-contents .here a.page-no { color: inherit; }
 #panel-contents a.plain:hover, #panel-contents a.page-no:hover
   { text-decoration:underline }
-/* **Where you are.** The rule in the margin rather than a fill, so a marked
-   chapter reads as a mark and not as a selected row: this panel is not a list
-   you are choosing from. `--accent` is the link colour, which is what the rest
-   of the edition already uses to mean "the thing you are following".
-
-   **Several rows can carry it at once, and that is the point.** A page that
-   prints two section heads is in both of them — 1-249 sets "Animal Food" and
-   "Methods of Cooking" — and the containing chain names only the second, because
-   a chain holds one entry per level by construction.
-
-   **The rule is the division's alone.** Marks nest, so on every row they stacked a
-   fringe per level and pushed each one further in. Below the division, colour and
-   weight say it. */
+/* Where you are. **Several rows can carry it at once**: a page that prints two section
+   heads is in both (`1-249`, "Animal Food" and "Methods of Cooking"). The margin rule
+   is the division's alone, since marks nest and one per level would stack. */
 #panel-contents .here { color:var(--fg) }
 #panel-contents .toc-d1.here { box-shadow:-.3rem 0 0 -.15rem var(--accent); padding-left:0.6rem }
 #panel-contents .here > details > summary, #panel-contents .here > .toc-title
   { font-weight:600 }
-/* A mention count. Beside the title and before the folio, because it belongs to
-   the heading and not to the page the heading starts on. */
+/* A mention count, which belongs to the heading and not to the folio after it. */
 #panel-contents .hits { font-size:.85em;  background-color: var(--rule); color:var(--fg);
                         font-variant-numeric:tabular-nums; padding: 1px 3px; }
 #panel-contents .panel-note { margin:.6rem 0 0; font-size:.95em }
 
-/* The illustration numbers hang the same way, but as an indent rather than a
-   fixed gutter: `Fig. 12.` and `Figs. 214, 215, 216.` are three times apart, so a
-   column wide enough for the longest would strand the 300 that are not. The
-   caption block is flush and wraps flush; a long number pushes its own first line
-   and nothing else. */
+/* The illustration numbers hang as an indent and not in a fixed gutter: they vary from
+   `Fig. 12.` to `Figs. 214, 215, 216.`, and a long one pushes only its own first line. */
 .run .loi-title { padding-left:5.4rem; text-indent:-5.4rem }
 .run .loi-n { color:var(--dim) }
 .run .loi-plate .loi-n { font-variant:small-caps; letter-spacing:.02em }
 .run .authority { align-items:flex-start; padding-top:.5rem }
 .run .authority-body { flex:1 }
-/* Printed first and parsed under it, in that order and at that weight: the
-   printed block is the record and the parsed fields are a reading of it. */
+/* Printed first and parsed under it: the printed block is the record. */
 .run .printed { margin:0 }
 .run .parsed { margin:.1rem 0 0; font-size:.8rem; color:var(--dim) }
 .run-tag, .leaf-tag { font-family:var(--ui); font-size:.85rem; color:var(--dim) }
 
 /* --- the outline, on the index ---
-   The Contents' vocabulary (`.toc-title`, `.toc-num`, `.page-no`) over a third
-   question: what is in the book, in the binding's order. A division's row is
-   the weight `.run .toc-l1` gives a chapter; its sections nest under it and
-   indent once per rung, the panel's way, since the markup nests. The leaves
-   between chapters are pictures, since a store that only says `cover` has nothing
-   else to show: the covers small and wrapping, the map larger. */
+   What is in the book, in the binding's order, in the Contents' vocabulary
+   (`.toc-title`, `.toc-num`, `.page-no`). Sections nest and indent once per rung, as in
+   the panel. */
 .index-head { text-align:center; margin:1rem 0 1.5rem }
 .index-head h1 { margin:0; font-size:2.75rem; line-height:1.1; font-weight:normal }
 #primary .index-head p { margin:.5rem 0 0; text-indent:0; text-align:center; color:var(--dim) }
@@ -1374,8 +1023,7 @@ html.copying .leaf-at { display:none }
   color:var(--dim); border-bottom:1px solid var(--rule);
   padding-bottom:.15rem }
 .outline .ol-toc { margin-top:.9rem }
-/* A division above the run level: the heading its runs stand under, ruled off as
-   a part is, and set larger than the runs so the two do not read as one list. */
+/* A division above the run level: the heading its runs stand under. */
 .outline .ol-head { margin-top:1.8rem; border-bottom:1px solid var(--rule);
   padding-bottom:.2rem }
 .outline .ol-head > .toc-title { font-size:1.2rem }
@@ -1419,10 +1067,8 @@ html.copying .leaf-at { display:none }
 .outline .draft-tag { margin-left:.4rem }
 .outline .leaf-tag { margin-left:.4rem }
 .outline .ol-leaf > .leaf-tag:first-child { margin-left:0 }
-/* **The folio floats right, on every row that has one**, set as the Contents
-   run sets it: dim, tabular, a dotted rule under the live ones. A row is a
-   block and not a flex line so the float works the same at every depth and
-   the nested list under a section row can follow it in the flow. */
+/* The folio floats right. A row is a block and not a flex line, so the nested list under
+   a section row can follow it in the flow. */
 .outline .page-no { float:right; clear:right; margin-left:.6rem; color:var(--dim);
   font-variant-numeric:tabular-nums; white-space:nowrap; font-size:.9em;
   text-decoration:none }
@@ -1441,10 +1087,9 @@ html.copying .leaf-at { display:none }
   color:var(--dim); border-bottom:1px dotted currentColor; cursor:help }
 
 /* --- the alphabet chart --- */
-/* The grids keep the print's own geometry: fixed columns, empty cells left
-   empty. **The columns are unlabelled in the source and stay unlabelled here** —
-   naming them stop/affricate/fricative/nasal would put an analysis on the page
-   that Bogoras did not write. */
+/* The grids keep the print's own geometry, empty cells left empty. **The columns are
+   unlabelled in the source and stay unlabelled here**: naming them stop or fricative
+   would put an analysis on the page that Bogoras did not write. */
 .run-alphabet .alpha-leaf { position:relative; height:1.2rem }
 .alpha-grid { border-collapse:collapse; margin:.4rem 0 .6rem;
   table-layout:fixed }
@@ -1454,8 +1099,7 @@ html.copying .leaf-at { display:none }
 .alpha-grid td { padding:.15rem .5rem; text-align:center; min-width:2.6rem }
 .alpha-grid .sort { font-size:1.15rem; text-decoration:none; color:inherit }
 .alpha-grid .sort:hover { text-decoration:underline }
-/* The imputed value under each glyph, small: the grid is for finding a sort,
-   and the value is what you came for once you have. */
+/* The imputed value under each glyph. */
 .alpha-grid .cell-ipa { display:block; font-size:.7rem; color:var(--dim) }
 .grid-note { font-size:.85rem; color:var(--dim); margin:.2rem 0 1.2rem;
   max-width:46rem }
@@ -1466,20 +1110,15 @@ html.copying .leaf-at { display:none }
   border-bottom:1px solid var(--rule); padding:.2rem .5rem }
 .alpha-sorts td { padding:.3rem .5rem; vertical-align:top;
   border-bottom:1px solid var(--rule) }
-/* Sort over codepoint: one identity, read as one, and the codepoint one line
-   per part — `c + U+030C + U+02D9` is a base and two marks, and the sorts that
-   look alike are exactly the ones differing by one of them. */
+/* Sort over codepoint, one line per part: sorts that look alike differ by one of them. */
 .alpha-sorts .sort-cell { text-align:center; white-space:nowrap; width:7rem }
 .alpha-sorts .sort-cell .sort { font-size:1.4rem; display:block;
   line-height:1.3 }
 .alpha-sorts .code { color:var(--dim); font-size:.7rem; white-space:nowrap;
   font-family:ui-monospace,monospace; display:block; line-height:1.35 }
-/* Imputed over modern: one question, two witnesses, stacked so the
-   disagreement is where the reader meets it rather than a column away. The
-   brackets carry the difference — `[…]` is Bogoras's account of his own
-   notation, `/…/` a current description of the language.
-   **No `nowrap` on the cell**: the modern note is a sentence, and holding the
-   whole cell on one line made this the widest column on the page. */
+/* Imputed over modern: `[…]` is Bogoras's account of his own notation, `/…/` a current
+   description of the language. No `nowrap` on the cell, since the modern note is a
+   sentence. */
 .alpha-sorts .value { text-align:center; width:11rem }
 .alpha-sorts .v-imputed, .alpha-sorts .v-modern { display:block;
   white-space:nowrap; font-size:1.1rem; line-height:1.35 }
@@ -1490,18 +1129,16 @@ html.copying .leaf-at { display:none }
   color:var(--dim); width:4rem }
 .alpha-sorts th.c { text-align:center }
 .alpha-sorts .g { display:block }
-/* Which printed key a gloss comes from, on every gloss. The two accounts are
-   not one notation — p. 10 has nine sorts Mythology lacks — so an unattributed
-   gloss would be a claim about both. */
+/* Which printed key a gloss comes from, on every gloss: the two are not one notation, so
+   an unattributed gloss would be a claim about both. */
 .alpha-sorts .g-key { font-family:var(--ui); font-size:.8rem; color:var(--dim);
   margin-right:.3em }
 .alpha-sorts .g-shared, .alpha-sorts .g-note, .alpha-sorts .m-note {
   color:var(--dim); font-size:.8em }
 .alpha-sorts .g-note, .alpha-sorts .m-note { display:block }
 .alpha-sorts .ipa-val { font-size:1.05em }
-/* A hedge and an absence are different states and are drawn differently: `~ x`
-   is a second value the source offered, `—` is no value at all. Collapsing
-   them would let "unsettled" read as "settled on the first". */
+/* A hedge and an absence must look different: `~ x` is a second value the source
+   offered, `—` is no value at all. */
 .alpha-sorts .hedge { color:var(--dim); margin-left:.4em; font-size:.85em }
 .alpha-sorts .none { color:var(--dim); cursor:help }
 .alpha-notes { max-width:46rem; font-size:.9rem; padding-left:0;
@@ -1510,21 +1147,14 @@ html.copying .leaf-at { display:none }
 
 .run .loi-title { flex:1 }
 
-/* A figure inside a stack card. `contain` and a height cap so a tall plate and
-   a wide one both fit the column without the card growing past the viewport. */
+/* A figure inside a stack card. */
 .card .crop-fig { margin:.3rem 0 }
 .card .crop-fig img { width:100%; max-height:24rem; object-fit:contain;
   background:var(--card) }
-/* "Opp." on a plate's page number: the print's own word for it, and the whole
-   difference between the page a plate is on and the page it faces. */
+/* "Opp." on a plate's page number: the page it faces, not the page it is on. */
 .run .page-no .opp { font-family:var(--ui) }
-/* The lightbox's own foot: what this picture is, a way to the file itself, and
-   the arrows when there is more than one. **In the column, under the picture,
-   never over it**: laid over the backdrop it cost no height but sat on the
-   foot of every picture tall enough to reach it.
-   Two lines: what the picture is, then how to move between them. The caption is
-   the thing being read and the controls are furniture, so they do not share a
-   line and compete for the middle of it. */
+/* The lightbox's own foot: what this picture is, a way to the file, and the arrows when
+   there is more than one. In the column, under the picture, never over it. */
 #lightbox-bar { flex:none; position:relative; z-index:11;
   display:flex; flex-direction:column; gap:.35rem; align-items:center;
   padding:.5rem .9rem; font-family:var(--ui); font-size:.85rem;
@@ -1542,51 +1172,27 @@ html.copying .leaf-at { display:none }
 
 /* A cross-reference in the prose: `(Plate XXVII, Fig. 3)`, `Fig. 87`.
 
-   **Only the numeral is the link**, never the `Fig.` in front of it — the word
-   is the printer's furniture and one run can name three pictures, so `Figs.
-   214, 215, 216` is three targets and underlining the phrase would make it look
-   like one. Quiet by default: a page of prose carries a dozen of these and
-   colouring them all turns a paragraph into a link farm, so they read as text
-   until the cursor is on one.
-
-   An unresolved reference is not a link at all and is left as plain text. It
-   still carries its reason as a title, which is how a reader finds out that a
-   plate's figure has no box in `gt/fig/` rather than assuming the edition
-   simply does not link. */
+   **Only the numeral is the link**, never the `Fig.` in front of it: `Figs. 214, 215,
+   216` is three targets. An unresolved reference is not a link, and carries its reason
+   as a title. */
 a.figref { color:inherit; text-decoration:none;
   border-bottom:1px dotted var(--dim); cursor:pointer }
 a.figref:hover, a.figref:focus { color:var(--link); border-bottom-color:var(--link) }
 a.figref.unresolved { border-bottom-style:none; cursor:help; color:inherit }
 .reader a.figref.unresolved { cursor:default }
 
-/* A page or chapter cross-reference — `See p. 15.`, `See Chapter XII.` — set like
-   a figure reference, because it is the same act: the book pointing at itself,
-   over the numeral or the roman the printer set and nothing more. Two classes
-   and one rule: they are drawn identically and a reader has no use for the
-   difference, but the markup still says which kind it is rather than calling a
-   chapter a page.
-
-   Neither carries an `unresolved` state, and that is a real difference from
-   `a.figref` rather than an omission: a figure handle is a join over `gt/fig/`
-   that can come back empty, and a folio is an address that always leads
-   somewhere — to the leaf, or to the route's own page saying which folios have a
-   witness yet. */
+/* A page or chapter cross-reference, `See p. 15.`, `See Chapter XII.`, set like a figure
+   reference. No `unresolved` state: a folio always leads somewhere, to the leaf or to
+   the route's own page saying which folios have a witness. */
 a.pageref, a.chapref { color:inherit; text-decoration:none;
   border-bottom:1px dotted var(--dim); cursor:pointer }
 a.pageref:hover, a.pageref:focus,
 a.chapref:hover, a.chapref:focus { color:var(--link); border-bottom-color:var(--link) }
 
-/* The editor's own blocks. Two classes, and they are deliberately not
-   symmetrical: a notice interrupts and a supplement offers. Both are set between
-   rules, a heavy one above and a hairline below, in their own colour with the
-   heading to match, on a ground tinted with that colour. The rules alone left
-   the summary reading as one more paragraph of the book once the heading had
-   scrolled away. The tint is mixed into `--bg`, so it follows the theme and the
-   text keeps its contrast; `--card` is the fallback where `color-mix` is absent.
-
-   `.unplaced` is the refusal, not an annotation — dashed rather than solid, and
-   on the page's own ground, because what it says is that something is *missing*
-   from this page. */
+/* The editor's own blocks, on a tinted ground so that a summary never reads as one more
+   paragraph of the book. The tint is mixed into `--bg`, so it follows the theme;
+   `--card` is the fallback where `color-mix` is absent.
+   `.unplaced` is not an annotation: it says something is *missing* from this page. */
 aside.ann { margin:1.2rem 0; padding:.6rem 1rem;
             font-size:.9rem; line-height: 1.5; background:var(--card) }
 aside.ann.notice { background:color-mix(in srgb, var(--warn) 9%, var(--bg)) }
@@ -1600,12 +1206,10 @@ aside.ann.notice { border-top:3px solid var(--warn) }
 aside.ann.notice h5, aside.ann.notice h5 a { color:var(--warn) }
 aside.ann.supplement { border-top:3px solid var(--info); border-bottom:1px solid var(--info) }
 aside.ann.supplement h5, aside.ann.supplement h5 a { color:var(--info) }
-/* The class mark is decoration, so it is a `::before` and not a character in the
-   heading. The supplement's is drawn as a block: U+2139 in the text face is an
-   italic serif `i` and reads as the first letter of the title, and an upright `i`
-   reversed out of a square does not. Square and in the text face, as the site
-   is. The `/ ""` keeps both marks out of the accessible name; the first
-   declaration is the fallback for a browser that drops the second. */
+/* The class mark. The supplement's is an `i` reversed out of a square: U+2139 in the text
+   face reads as the first letter of the title. The `/ ""` keeps both marks out of the
+   accessible name; the first declaration is the fallback for a browser that drops the
+   second. */
 aside.ann h5::before { margin-right:.35em }
 aside.ann.notice h5::before { content:"⚠"; content:"⚠" / "" }
 aside.ann.supplement h5::before { content:"i"; content:"i" / "";
@@ -1622,22 +1226,17 @@ aside.ann p.more a { display:block; width:100%; text-decoration:none;
 aside.ann.unplaced { background:none; border-left:3px dashed var(--dim); padding-left:.9rem;
   color:var(--dim); font-style:italic }
 
-/* A YouTube link, and the card it opens. Marked like an outbound link because
-   that is what it is by `href` — the difference is only where it lands, and a
-   reader who middle-clicks still leaves for YouTube. */
+/* A YouTube link, and the card it opens; its `href` still leads to YouTube. */
 a.yt { color:var(--link); text-decoration:none;
   border-bottom:1px dotted var(--link); cursor:pointer }
 a.yt::after { content:' ▸'; font-size:.85em; opacity:.7 }
 a.yt:hover, a.yt:focus { border-bottom-style:solid }
-/* 16:9, held by the padding trick so the player sizes to the card's width
-   whatever the stack is set to. */
+/* 16:9 at whatever width the card has. */
 .card .embed { position:relative; width:100%; padding-bottom:56.25%;
   margin:.4rem 0 0; background:#000; overflow:hidden }
 .card .embed iframe { position:absolute; inset:0; width:100%; height:100%;
   border:0 }
-/* --- for assistive technology ---
-   Out of sight, not out of the document: a label a screen reader announces, and a
-   view's `<h1>` where the page shows its name somewhere that is not a heading. */
+/* --- for assistive technology: out of sight, not out of the document --- */
 .visually-hidden { position:absolute !important; width:1px; height:1px; margin:-1px;
   padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
 /* The first stop for a keyboard, over the bar until it is left. */

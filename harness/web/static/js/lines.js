@@ -1,10 +1,6 @@
 const S = STATE, VIEW = CFG.view;
-// Every URL below is relative to this. The four editors share one server now and
-// each is mounted under its own prefix, so a bare '/save' would post to whichever
-// tool happened to own the root — a wrong answer that looks like a working one.
-// The server puts the prefix in the state blob rather than the file hardcoding
-// it, because this file is a cached static asset and the prefix is the server's
-// fact, not the script's.
+// The mount prefix, which every URL below starts with. The editors share one server, so
+// a bare '/save' would post to whichever tool owns the root.
 const B = S.base;
 let corr = S.corr.map(c => ({...c})), exempt = S.line_exempt.map(e => ({...e}));
 // What a ruling says, in words: one of three dispositions (`corrections.py`).
@@ -12,20 +8,15 @@ let corr = S.corr.map(c => ({...c})), exempt = S.line_exempt.map(e => ({...e}));
 const says = e => e.untranscribed ? `not transcribed (x ${e.x0}–${e.x1})`
   : e.covered_by === undefined ? 'not type' : 'covered by line ' + e.covered_by;
 let sel = null, dirty = false, blot = false, drag = null;
-// The vpos of a band armed for the covered-by pick, or null. A mode, and the only
-// one this editor has — held for exactly one click and cancelled by Escape, since
-// a mode a human can forget they are in is how a drag becomes a ruling.
+// The vpos of a band armed for the covered-by pick, or null. The only mode this editor
+// has: it lasts until a line is clicked or Escape.
 let covering = null;
 
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), ov = $('#ov'), img = $('#img');
 
-// **Zoom is not a convenience here, it is the instrument.** The thing being
-// judged is a band of ink 43x36 px on a 2824x3897 leaf; fitted to the viewport
-// that arrives about 17 px wide, which is too small to tell a numeral from a
-// printed rule from a smudge — the one decision this editor exists to support.
-// Steps of 1.25 from fit, persisted, and the same keys `zones edit` uses so the
-// hand does not have to learn two tools.
+// Steps of `zoom_step` from fit, persisted. A band is some 40 px on a 2824 px leaf: at
+// fit it is too small to tell a numeral from a printed rule from a smudge.
 let zoom = parseFloat(localStorage.getItem('linesZoom') || '0') || 0;
 
 function fit() {
@@ -41,9 +32,7 @@ function fit() {
   return s;
 }
 
-// Keep whatever is selected — or the first band left to decide — in view after a
-// zoom step, rather than dumping the human at the top of a page they were
-// working the middle of.
+// Keep the selected correction, or the first unexempted band, in view after a zoom step.
 function keepInView() {
   const wrap = $('#wrap');
   const t = (sel !== null && corr[sel])
@@ -70,8 +59,7 @@ function at(e) {
 }
 
 function inZone(b) {
-  // Mirrors the server's rule so the refusal is visible before the save, never
-  // instead of it: the server refuses again regardless.
+  // Mirrors the server's rule, so its refusal is visible before the save.
   let best = 0;
   const area = Math.max(1, (b.x1 - b.x0) * (b.y1 - b.y0));
   for (const z of S.zones) {
@@ -99,9 +87,8 @@ function esc(s) {
 function draw() {
   let s = '';
   for (const z of S.zones) s += rect(z, 'zone', z.label);
-  // While a band is armed for the covered-by pick, the store's lines stop being
-  // context and become the control being operated: lit, hoverable, and carrying
-  // the index and text that are the only way to tell which one is right.
+  // While a band is armed for the covered-by pick, the store's lines are what is
+  // clicked: lit, and showing their index and text on hover.
   for (const l of S.lines)
     s += (covering === null
       ? rect(l, 'line')
@@ -117,11 +104,8 @@ function draw() {
       : band_(e.y0, e.y1, 'ruling_covered',
               'keyed in line ' + e.covered_by + ': ' + e.note));
   });
-  // **The band `r` and `c` act on is drawn as such.** Both take the first live
-  // band, not one the human points at, and nothing showed which that was: on
-  // `1-361` the editor pressed `c` meaning the band beside a line, and the
-  // ruling settled the scan-edge strip at the foot of the leaf, the only band
-  // then live. While a pick is armed it is the armed band that is marked.
+  // **The band `r` and `c` act on is drawn as such**: both take the first live band, not
+  // one the human points at. While a pick is armed, the armed band is marked instead.
   const next = covering !== null ? S.bands.find(b => b.vpos === covering)
                                  : first_undecided();
   for (const b of S.bands) {
@@ -149,50 +133,37 @@ function draw() {
   if (window.syncControls) syncControls();
 }
 
-// A ruling this session has made over that band, if any. Local, because `exempt`
-// is unsaved until the save lands — the page must show what it is about to write,
-// not what it last read.
-// **Any band, in a zone or not** — this layer is the last stage of accounting for
-// the page's ink, so nothing on the leaf is out of its reach. Matches the server's
-// rule exactly, and it has to: the page briefly disagreed with `/list` here, which
-// is how `1-034` came to read "bands left: 0, ruled: 2" beside a list saying two
-// were live.
+// The ruling over that band, if any, unsaved ones included. **Any band, in a zone or
+// not**: this layer is the last stage of accounting for the page's ink. Must match the
+// server's rule exactly, or the page and `/list` disagree.
 function ruled(b) {
   const mid = b.vpos + b.height / 2;
   return exempt.find(e => e.y0 <= mid && mid <= e.y1);
 }
 
-// A ruling this session holds that settles no band on the page — stale geometry,
-// or a band that stopped being one. Still listed, still withdrawable, and now said
-// out loud rather than counted as if it had done something.
+// A ruling that settles no band on the page: stale geometry, or a band that stopped
+// being one. Listed as such, and withdrawable.
 function dead(e) {
   return !S.bands.some(b => e.y0 <= b.vpos + b.height / 2
                          && b.vpos + b.height / 2 <= e.y1);
 }
 
-// **The rulings are listed, not only painted.** A note recorded once through a
-// prompt and never shown again is a record nobody can check: the whole argument
-// for requiring a reason is that a year from now it is the only thing separating
-// a ruled artifact from a hidden mistake. So each is on the page with its reason
-// and a way to take it back.
+// **The rulings are listed, not only painted**, each with its reason and a way to take it
+// back: a reason nobody sees cannot be checked.
 function drawRulings() {
   const el = $('#rulings');
   if (!exempt.length) {
     el.innerHTML = '<li class=none>none on this page</li>';
     return;
   }
-  // The disposition is shown, not only the note. Two rulings suppress the same
-  // band for opposite reasons — "this is not print" and "this is print, keyed in
-  // line N" — and a list that renders them identically is the ambiguity that put
-  // `half of undersized folio line` under a heading reading `not a line`.
+  // The disposition is shown, not only the note: two rulings suppress the same band for
+  // opposite reasons, "this is not print" and "this is print, keyed in line N".
   el.innerHTML = exempt.map((e, i) =>
     `<li><span class=y>y ${e.y0}–${e.y1}</span>`
     + `<button data-w="${i}" title="withdraw this ruling">×</button><br>`
     + `<b>${esc(says(e))}</b> — `
     + esc(e.note)
-    // Said out loud, because the alternative is what already happened: a ruling
-    // that settles nothing looked identical to one that does, and the page
-    // reported the band as handled while every other view called it live.
+    // A ruling that settles nothing must not look like one that does.
     + (dead(e) ? '<br><span class=bad>settles no band on this page — nothing is '
                  + 'measured where it sits, so this record is inert.</span>' : '')
     + '</li>').join('');
@@ -225,20 +196,13 @@ function ruleBand(v) {
   dirty = true; draw();
 }
 
-// **The other disposition: the ink is type, and it is already keyed.** A folio
-// whose box strangled it leaves the rest of the number as a band, and ruling that
-// "not a line" is true only by accident — it is not a *separate* line, which is a
-// different claim, and the note people actually write ("half of undersized folio
-// line") says the opposite of the disposition it was filed under. Naming the line
-// that covers it records what was meant and makes the ruling checkable: `ocr gaps`
-// reports a covered_by whose line is missing or empty as a fault.
+// **The other disposition: the ink is type, and it is already keyed**, as where a line's
+// box is too small and leaves the rest of a folio as a band. Naming the line that covers
+// it makes the ruling checkable: `ocr gaps` reports a covered_by whose line is missing
+// or empty as a fault.
 //
-// **The line is clicked, never typed.** This overlay draws no line numbers, so an
-// index typed into a prompt is a number a human has no way to read off the page —
-// they would be guessing, and a guessed index is precisely the silent wrong
-// reference the field exists to make checkable. So `c` arms the pick, every store
-// line lights up and carries its index and text on hover, and the click settles
-// it.
+// **The line is clicked, never typed**: the overlay draws no line numbers, so a typed
+// index would be a guess.
 function coverBand(v) {
   const b = S.bands.find(x => x.vpos === v);
   if (!b) return;
@@ -268,9 +232,8 @@ function coverWith(idx) {
   draw();
 }
 
-/* The message bar at the foot — see the note in `editor.css`. `textContent = ''`
-   removes the child node, which is what `#msg:empty` needs to hide it again;
-   `--msgh` lifts `#issues` clear of it. */
+/* The message bar at the foot (`editor.css`). `textContent = ''` removes the child node,
+   which `#msg:empty` needs to hide it; `--msgh` lifts `#issues` clear of it. */
 function say(m, cls) {
   const e = $('#msg');
   e.textContent = m || '';
@@ -281,9 +244,8 @@ $('#msg').addEventListener('click', () => say(''));
 
 ov.addEventListener('mousedown', e => {
   const t = e.target;
-  // The armed pick takes the click before anything else, and swallows a click on
-  // nothing rather than starting a drag: while a mode is on, the page is a
-  // question waiting for one answer.
+  // The armed pick takes the click before anything else, and a click on nothing starts
+  // no drag.
   if (covering !== null) {
     if (t.dataset.l !== undefined) coverWith(+t.dataset.l);
     else say('click a line, or Escape to cancel', 'bad');
@@ -318,11 +280,9 @@ window.addEventListener('mouseup', () => {
 async function post(path, body) {
   const r = await fetch(path, {method: 'POST',
     headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
-  // Status first, and the body parsed defensively. A failure only carries JSON
-  // if the endpoint is marked `@fetched` server-side; anything else — an
-  // unmarked route, a 404 from another editor's port — answers in HTML, and
-  // parsing that threw a parse error over the top of the real one. The store's
-  // refusals are written to be read by whoever has to act on them.
+  // Status first, and the body parsed defensively: a failure carries JSON only from an
+  // endpoint marked `@fetched` server-side, and anything else answers in HTML, whose
+  // parse error would hide the real one.
   if (!r.ok) {
     let why = r.statusText;
     try { why = (await r.json()).error || why; } catch (e) { /* not JSON */ }
@@ -332,11 +292,10 @@ async function post(path, body) {
 }
 
 async function save() {
-  // **Emptying this page is a withdrawal, and it is asked about.** The store
-  // refuses an empty save that does not say so, because an empty list is also
-  // what an absent key and a stray request look like — one of those deleted
-  // 1-097's only record of its folio. Only the case that can *prove* a human did
-  // it asks: the page arrived holding corrections and now holds none.
+  // **Emptying this page is a withdrawal, and it is asked about.** The store refuses an
+  // empty save that does not say `withdraw`, because an absent key and a stray request
+  // look the same (`docs/decisions.md`, `1-097`). Asked only where the page arrived
+  // holding corrections and holds none at the save.
   const withdraw = corr.length === 0 && S.corr.length > 0;
   if (withdraw && !confirm(
         `Delete this page's ${S.corr.length} correction(s)?\n\n`
@@ -362,20 +321,15 @@ function go(ref) {
   location.href = B + '/?ref=' + ref;
 }
 
-// **Dispatched by action name, bound in the config.** The keys live in
-// `config/lines.json` beside the colours, so rebinding one is an edit to a
-// file rather than to a source string — and the loader refuses a config that
-// binds a key twice, which would otherwise present as a broken shortcut.
-// An action bound to null or "" is deliberately off the keyboard and reachable
-// only by its row in the panel, so it must not land in this table under an empty
-// key — every keystroke would match it.
+// Dispatched by action name; the keys are `config/lines.json`'s, whose loader refuses a
+// key bound twice. An action bound to null or "" is off the keyboard and reachable only
+// by its row in the panel, so it must not land in this table.
 const ACT = Object.fromEntries(
   Object.entries(CFG.actions).filter(([k, v]) => !k.startsWith('_') && v)
         .map(([name, key]) => [key, name]));
 
-// One test for "still to decide", shared by the drawing, the count and the keys:
-// the keys used to skip only rulings, so a band under a box drawn this session
-// was hidden on the page and still the one `c` would settle.
+// One test for "still to decide", shared by the drawing, the count and the keys, so the
+// keys never act on a band the page does not show.
 function undecided(b) {
   return !b.exempted && !ruled(b)
     && !corr.some(c => c.y0 < b.vpos + b.height && b.vpos < c.y1);
@@ -397,16 +351,9 @@ const DO = {
   },
   rule_band: () => { const b = first_undecided(); if (b) ruleBand(b.vpos); },
   cover_band: () => { const b = first_undecided(); if (b) coverBand(b.vpos); },
-  // The withdrawal is the second half of the ruling, exactly as in `zones edit`:
-  // a call made once and uncorrectable is worse than no call, and a note nobody
-  // can take back is a claim the page cannot argue with.
   withdraw_ruling: () => {
     const b = S.bands.filter(x => ruled(x))[0];
-    // A dead ruling is still withdrawable, and by the same key — it is the one
-    // most likely to want withdrawing. Reachable through the panel's × either
-    // way; without this the keyboard would report "nothing to withdraw" beside a
-    // list showing two, which is the shape of inconsistency this whole fix is
-    // about.
+    // A dead ruling is withdrawable by the same key.
     const e = (b && ruled(b)) || exempt.find(dead);
     if (!e) { say('no ruling of this layer to withdraw', 'bad'); return; }
     exempt.splice(exempt.indexOf(e), 1);
@@ -421,27 +368,22 @@ const DO = {
   zoom_in: () => setZoom(zoom + 1),
   zoom_out: () => setZoom(zoom - 1),
   zoom_fit: () => setZoom(0),
-  // Straight to the work: frame the first undecided band at a zoom where its
-  // glyphs are legible, rather than making the human hunt for a 40-pixel mark
-  // and then zoom in on it by hand.
+  // Frame the first undecided band at a zoom where its glyphs are legible.
   frame_band: () => {
     if (first_undecided()) { sel = null; setZoom(Math.max(zoom, VIEW.frame_zoom)); }
   },
   prev_page: () => { if (S.prev) go(S.prev); },
   next_page: () => { if (S.next) go(S.next); },
-  // Cancel drops the pick before the selection: the mode is the more surprising
-  // state to be left in, and Escape is what a human reaches for to get out of it.
+  // Cancel drops the armed pick before the selection.
   cancel: () => {
     if (covering !== null) { covering = null; say(''); draw(); return; }
     sel = null; draw();
   },
 };
 
-// **What each action needs before it can do anything.** Only the ones that act
-// on a selection or a position have an entry; everything else is always live.
-// This drives both the dimming and the click, so a row that looks inert is inert
-// — a control that looks available and silently does nothing is worse than one
-// that says it cannot.
+// What each action needs before it can do anything; one without an entry is always live.
+// This drives the dimming, the click and the key alike, so a row that looks inert is
+// inert.
 const READY = {
   delete: () => sel !== null,
   cancel: () => sel !== null || covering !== null,
@@ -457,8 +399,7 @@ const READY = {
 };
 function ready(name) { return READY[name] ? READY[name]() : true; }
 
-// On `window` so `draw` can reach it: `draw` is defined above this block and
-// runs once before it, and a bare reference would throw on that first pass.
+// On `window` so that `draw`, defined above, can test for it.
 window.syncControls = function syncControls() {
   document.querySelectorAll('.key[data-act]').forEach(el => {
     el.classList.toggle('off', !ready(el.dataset.act));

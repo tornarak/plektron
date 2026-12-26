@@ -1,22 +1,11 @@
-{# A card on a page of its own, when something linked straight to it rather than
-   opening it into the stack. The body is the same partial the stack injects, so
-   there is one renderer and not two that could drift. #}
+{# A card on a page of its own. The body is the same partial the stack injects. #}
 {% extends "edition/base.html" %}
 {% block title %}{{ card_title }} — {{ work.short }}{% endblock %}
 
 {% block main %}
-{# An entity that has somewhere to put on a map arrives with its map, in the
-   same column the atlas uses. Reaching an entry and then having to ask for its
-   map made the geography an optional extra, and it is not: `within:` is half of
-   what an entry says about a place. `pane` is set only by the entity route, so
-   a lexicon page has no pane in its column.
-
-   **The column itself is no longer conditional on the map.** It carries the
-   contents tab now, and an entry that is not a place still has somewhere in the
-   book it is talked about — which was the one question this page could not
-   answer. Where there is neither a map nor a card nor a contents tab asked for,
-   the stylesheet's idle rule collapses it exactly as the `{% raw %}{% if map
-   %}{% endraw %}` guard used to. #}
+{# An entity that has somewhere to put on a map arrives with its map. `pane` is set only by
+   the entity route, so a lexicon page has no pane. The column is there for every card: it
+   also carries the contents tab. #}
 {% include "edition/_sidebar.html" %}
 <div id='primary'>
   <div class='card'><div class='body'>
@@ -27,7 +16,6 @@
 </div>
 {% endblock %}
 
-{# `base.html` loads `edition.js` after these. #}
 {% block page_scripts %}
 <script src="{{ assets }}/js/ratify.js"></script>
 {% endblock %}

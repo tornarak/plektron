@@ -2,11 +2,7 @@
 {% block title %}lines {{ st.ref }}{% endblock %}
 
 {% block styles %}
-{# Linked, not inlined. This editor is navigated page-to-page with the arrow keys,
-   and the stylesheets were re-sent in full on every one of those. `layers.css` is
-   generated from `config/lines.json` rather than written by hand, because
-   two places naming a colour is how one of them goes stale — and this editor's
-   whole subject is a mark you have to be able to see. #}
+{# `layers.css` is generated from `config/lines.json`, the one place a colour is named. #}
 <link rel="stylesheet" href="/static/css/editor.css">
 <link rel="stylesheet" href="/static/css/lines.css">
 <link rel="stylesheet" href="{{ base }}/layers.css">
@@ -25,19 +21,16 @@
   <span id=dirty>unsaved</span>
   <button id=save>save</button><button id=done>done</button>
 </div>
-{# At the foot, not in the bar: `#bar` is `white-space:nowrap`, so a sentence in
-   here was clipped to whatever room the tally left. Closed up because `:empty`
-   hides it and `:empty` does not match an element holding a newline. #}
+{# At the foot, not in the bar, which would clip a sentence. Written closed-up: `:empty`
+   hides it, and does not match an element holding a newline. #}
 <div id=msg></div>
 <div id=wrap><div id=stage><img id=img src="{{ base }}/page/{{ st.ref }}.png">
 <svg id=ov xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
 </div></div>
 <div id=panel>
   <h4>what to do</h4>
-  {# Every row is a control, not a legend. An action reachable only by a keystroke
-     is unreachable to anyone who has rebound it away or has not learnt it yet, and
-     this is a tool a human meets a few dozen times a book. So the row does the
-     thing, and the key is a shortcut for the row rather than the only way in. #}
+  {# Every action's row is a control, not a legend: no action may be reachable only by a
+     keystroke. #}
   <div class=key><span>adopt a band</span><kbd>click</kbd></div>
   <div class=key><span>draw a box</span><kbd>drag</kbd></div>
   {% for row in keys %}
@@ -72,8 +65,7 @@
 {% endblock %}
 
 {% block scripts %}
-{# `tojson` rather than a bare dump: it escapes the sequences that would close
-   this script element early, which the hand-rolled version did not. #}
+{# `tojson` escapes the sequences that would close this script element early. #}
 <script>const STATE = {{ st | tojson }}; const CFG = {{ cfg | tojson }};</script>
 <script src="/static/js/lines.js"></script>
 {% endblock %}

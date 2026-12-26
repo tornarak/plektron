@@ -1,38 +1,28 @@
 """A source PDF's own text layer, read into `mz/ocr/` as ALTO.
 
-**The second text arrived with its text already read.** The Google Books copies of
-the 1900 *Materials* carry an invisible OCR layer under every page image, and its
-Russian is near-clean. Running kraken over those pages would replace a reading we
-have with a worse one — kraken has no Cyrillic model at all — so this module
-carries the layer into the store `ocr predict` writes, in the shape `ocr predict`
-writes it, and the ladder goes on unchanged from `ocr-mz`.
+For a text whose PDF carries an OCR layer better than kraken's reading would be (the
+1900 *Materials*: kraken has no Cyrillic model). The file has the shape `ocr predict`
+writes.
 
-**Carried, not trusted.** The glyphs were inferred from a raster by Google's
-engine, so the file says `kind: model` and names the PDF as that model's only
-checkpoint, by path and by digest. Nothing here promotes a glyph: the page reaches
-`gt/ocr/` only through `ocr review` and `ocr restore`, which is to say through a
-human, exactly as a kraken page does.
+**Carried, not trusted.** Another engine inferred the glyphs from a raster, so the file
+says `kind: model` and names the PDF as that model's checkpoint, by path and digest.
+Nothing here promotes a glyph: the page reaches `gt/ocr/` only through `ocr review` and
+`ocr restore`, like a kraken page.
 
-**The rows are rebuilt, by rule, and the rule is recorded.** The layer's own
-"lines" are not lines: copy A over-segments a baseline into fragments (three on
-one row of printed p. 144 where copy B has one). Fragments whose vertical centres
-sit inside each other's box, and whose horizontal extents do not overlap, are one
-row; `ROW_OVERLAP` is the threshold and it is written into the provenance, so two
-imports can be compared.
+**The rows are rebuilt by rule.** The layer's own "lines" can be fragments of a baseline
+(three on one row of printed p. 144 in copy A). `rows` joins them, and its threshold is
+written into the provenance, so two imports can be compared.
 
-**Boxes are in master pixels**, the space every store on this text speaks: the
-layer's point coordinates, less the master's own placement origin on the page,
-times `dpi / 72`. The origin is read off the page, never assumed to be zero, and a
-rotated page is refused because its text space is not the master's.
+**Boxes are in master pixels**: the layer's point coordinates, less the master's own
+placement origin on the page, times `dpi / 72`. The origin is read off the page, never
+assumed to be zero, and a rotated page is refused because its text space is not the
+master's.
 
-**The boxes come from font metrics, not ink.** The layer is set in
-`GlyphLessFont`, whose boxes are the engine's word boxes stretched to a nominal
-font size. A box consistently a little tall or short is harmless — zones and the
-generator place a line by its vertical centre — but an offset one is not, which
-is why a sample is overlaid with `ocr crops` before a whole text is imported.
-And an offset is what the 1900 *Materials* turned out to have, drifting down the
-page and differing block to block, so the boxes are moved onto the scan's ink at
-import (`align`), y only, with the fit recorded.
+**The boxes come from font metrics, not ink.** A box a little tall or short is harmless,
+since zones and the generator place a line by its vertical centre; an offset one is not,
+so overlay a sample with `ocr crops` before importing a whole text. The *Materials*'
+boxes drift down the page, so `align` moves them onto the scan's ink, y only, with the
+fit recorded.
 """
 from __future__ import annotations
 
@@ -67,10 +57,9 @@ ALIGN_DPI = 600
 ALIGN_SEARCH_PX = 130
 #: Where the layer's baseline sits against the ink's when nothing has drifted:
 #: this far below it. It is the font metric's, not a drift, so it is never
-#: applied. Measured over the Materials' 451 text pages (2026-11-07): the fit at
-#: each page's first row has median -25 px, and three in four lie in -30..-15.
-#: It is also where every fit starts, so a page whose rows mostly lock onto a
-#: neighbouring line (1-289, 1-397, 125 px off) is not fitted to that lock.
+#: applied. The median over the Materials' 451 text pages; three in four lie in
+#: -30..-15. It is also where every fit starts, so a page whose rows mostly lock onto
+#: a neighbouring line (1-289, 1-397, 125 px off) is not fitted to that lock.
 ALIGN_BASELINE_DROP = 25
 #: Rows at least this share of the widest row's width vote on the fit: a full
 #: row's ink fills its box from end to end, a short one's may not.
@@ -128,11 +117,9 @@ def fragments(page) -> list[dict]:
 def rows(frags: list[dict], overlap: float = ROW_OVERLAP) -> list[dict]:
     """Fragments on one baseline as one row, rows down the page then across.
 
-    A fragment joins the first row already holding something on its line — its
-    centre within `overlap` × the smaller height of a member's — provided it
-    overlaps no member horizontally. Two fragments stacked in one column are two
-    rows however close they sit, which is what keeps a tightly set note apart from
-    the text above it.
+    A fragment joins a row when its centre lies within `overlap` × the smaller height
+    of every member's and it overlaps no member horizontally. So two fragments stacked
+    in one column are two rows however close they sit.
     """
     def cy(b):
         return (b[1] + b[3]) / 2
@@ -176,11 +163,9 @@ def to_px(row: dict, origin: tuple[float, float], dpi: int) -> dict:
 def _ink_baselines(ink, box: tuple[int, int, int, int], search: int) -> list[int]:
     """The ink baselines near this row: the bottom of each dense band of rows.
 
-    Summed across the row's own columns, a line of type is densest through its
-    x-height and drops sharply at the baseline; ascenders and descenders are thin
-    by comparison. So the bands where the profile holds half its peak or more are
-    the lines' x-height bands, one per line, and each one's last row is that
-    line's baseline on the scan.
+    A line of type is densest through its x-height and drops sharply at the baseline,
+    so the bands where the profile holds half its peak or more are the x-height bands,
+    one per line, and each one's last row is that line's baseline.
     """
     import numpy as np
     x0, y0, x1, y1 = box
@@ -198,21 +183,17 @@ def _ink_baselines(ink, box: tuple[int, int, int, int], search: int) -> list[int
 def align(rows_px: list[dict], ink, dpi: int = ALIGN_DPI) -> tuple[list[dict], dict]:
     """The rows moved vertically onto the scan's ink, and the fit that moved them.
 
-    **The layer's boxes drift against the raster, and the placement does not
-    explain it.** Over the 1900 Materials the master is placed at exactly
-    `dpi / 72` on every page, yet the boxes sit up to ~80 px off the ink by the
-    foot of a page, by an amount that differs page to page and runs both ways:
-    the digitizer's OCR placed its words with a drift of its own. A zone's edge
-    drawn from a drifted box cuts off the ink of the line it holds.
+    The digitizer's OCR placed its words with a drift of its own, up to ~80 px by the
+    foot of a Materials page, differing page to page and running both ways. A zone's
+    edge drawn from a drifted box cuts off the ink of the line it holds.
 
-    So each full row votes the distance from its layer baseline to the nearest
-    ink baseline on the scan (`_ink_baselines`), and the shift is fitted as a
-    line down the page (`offset + slope * y`). The votes are then taken again
-    against the fit's prediction rather than the layer's baseline, so a drift of
-    more than half a line's pitch still finds its own line, and refitted without
-    the votes far from it. Every box, and its baseline, moves by the fit at its
-    own baseline. Only y moves: text, x and the row order are untouched, so line
-    indices mean what they meant. A page with too few votes is left as is.
+    Each full row votes the distance from its layer baseline to the nearest ink
+    baseline (`_ink_baselines`), and the shift is fitted as a line down the page
+    (`offset + slope * y`). The votes are then taken again against the fit's
+    prediction, so a drift of more than half a line's pitch still finds its own line,
+    and refitted without the votes far from it. Only y moves: text, x and the row order
+    are untouched, so line indices keep their meaning. A page with too few votes or a
+    loose fit is left as is.
     """
     import numpy as np
     search, drop, loose, trim, edge, above = (
@@ -233,10 +214,8 @@ def align(rows_px: list[dict], ink, dpi: int = ALIGN_DPI) -> tuple[list[dict], d
                 ss.append(b - r["baseline"])
         return np.array(ys, dtype=float), np.array(ss, dtype=float)
 
-    # The first votes are the ink baselines nearest where an undrifted layer
-    # puts them; a robust first fit (Theil-Sen, the median of pairwise slopes)
-    # is not pulled by the few that lock onto a neighbour, and the least-squares
-    # refits then drop the votes far from it.
+    # A robust first fit (Theil-Sen, the median of pairwise slopes) is not pulled by
+    # the few votes that lock onto a neighbour; the least-squares refits then drop them.
     slope, offset = 0.0, -float(drop)
     y, s = votes(lambda v, a=slope, b=offset: a * v + b)
     fit = {"rows": len(y), "offset": 0.0, "slope": 0.0, "resid": 0.0}
@@ -266,12 +245,9 @@ def align(rows_px: list[dict], ink, dpi: int = ALIGN_DPI) -> tuple[list[dict], d
         return rows_px, {**fit, "applied": False, "why": "the fit is loose"}
     if any(abs(drift(r["baseline"])) > search for r in rows_px):
         return rows_px, {**fit, "applied": False, "why": "the drift exceeds the search"}
-    # **The drift is the page's, and a block may not share it.** The layer places
-    # some blocks on their own, the footnotes most often: on `1-243` the body
-    # drifts 70 px by its foot while its footnotes sit where an undrifted layer
-    # puts them, so the page's fit moved them a whole line too far. Each block of
-    # rows between two structural gaps therefore takes the page's drift or none,
-    # whichever puts more of its rows on an ink baseline.
+    # **A block may not share the page's drift**, the footnotes most often: on `1-243`
+    # the body drifts 70 px by its foot and its footnotes not at all. So each block of
+    # rows between two structural gaps takes its own move, chosen below.
     order = sorted(range(len(rows_px)), key=lambda k: rows_px[k]["baseline"])
     pitches = np.diff([rows_px[k]["baseline"] for k in order])
     # 1.25 pitches: an over-eager split costs nothing, since a block that
@@ -288,11 +264,9 @@ def align(rows_px: list[dict], ink, dpi: int = ALIGN_DPI) -> tuple[list[dict], d
 
     def on_ink(ks: list[int], move) -> int:
         """Rows that land on their own line: an ink baseline where the row's
-        baseline says, and that line's ink starting and ending where its box
-        does. The second half is what tells two lines a pitch apart: in a block
-        of footnotes set close, a whole-line move still lands every row on some
-        line's baseline, but an indented opener on a flush line's ink does not
-        start where its box does."""
+        baseline says, and that line's ink starting and ending where its box does.
+        The second half catches a move of a whole line, which still lands every row
+        on some baseline."""
         n = 0
         for k in ks:
             r = rows_px[k]
@@ -358,11 +332,10 @@ def producer(pdf: Path, pdf_page: int, copy: str, overlap: float = ROW_OVERLAP,
              align: str = "", word_folds: str = "") -> provenance.Producer:
     """The record every imported page carries. The PDF is the model's checkpoint.
 
-    `folds` are the editor's identified sorts the import wrote in place of the
-    layer's codepoints (`keying.Rules.folds`); recorded, so a reading says it
-    is not the layer verbatim. `word_folds` says the same of the word-level
-    folds (`keying.Rules.script_folds`, `numeral_folds`), which rewrite whole
-    words and so are recorded as the rule, not as a list of pairs.
+    `folds` are the editor's identified sorts written in place of the layer's
+    codepoints (`keying.Rules.folds`), recorded so a reading says it is not the layer
+    verbatim. `word_folds` says the same of the word-level folds
+    (`keying.Rules.script_folds`, `numeral_folds`), recorded as the rule, not as pairs.
     """
     import os
 
@@ -468,9 +441,8 @@ def _aligned(ref: str, root: Path, row_px: list[dict],
              size: tuple[int, int]) -> tuple[list[dict], str]:
     """`align` against the page's raster, and the fit as its provenance says it.
 
-    The raster is the master cut out of the same PDF (`scans extract`), so the two
-    share one pixel space; one of another size is not that master, and the rows
-    are left as the layer gave them rather than aligned to the wrong page.
+    A raster of another size than the PDF's master is not that master, and the rows are
+    left as the layer gave them.
     """
     from .lines import ink_mask
     from .paths import scan_for

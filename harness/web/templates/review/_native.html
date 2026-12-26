@@ -1,8 +1,6 @@
 {#- What a line's native forms are, against the ratified corpus and the other text.
-    One macro for both review documents, the page at a time and the issue list,
-    because the issue list grew without it and showed a reviewer who reads no
-    Russian a line with nothing saying which of its words were the question
-    (the editor, 2026-11-21). A copy in each template is how they drifted. -#}
+    One macro for both review documents, the page at a time and the issue list: a
+    reviewer who reads no Russian needs to be told which words are the question. -#}
 
 {% macro native_tags(ln, stands_on) -%}
 {%- if ln.typed %}<span class='nb nb-corpus'>CORPUS</span>{% endif %}

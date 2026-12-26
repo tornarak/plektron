@@ -1,16 +1,11 @@
 """`harness fig` — the figure and caption track in `gt/fig/`.
 
-A group of its own rather than actions under `zones`, because it names a
-different store with a different geometry regime: a zone is a fixed-width band
-of the measured text column and a figure is a freely-placed rectangle. The two
-tracks share one editor and one keyboard; they share no geometry, no split
-lists and no exemption files.
+Apart from `zones`: a zone is a fixed-width band of the measured text column and a figure
+a freely-placed rectangle. The two tracks share one editor and one keyboard; they share
+no geometry, no split lists and no exemption files.
 
-`harness corpus figures` stays where it is and is not aliased here. It is a
-corpus-wide reconciliation of the store against itself and against the source
-PDFs' own photographs — which is the same species as
-`corpus normalize` and belongs with it. `fig check` is the different question:
-one page's own boxes, against the rules.
+`fig check` holds one page's own boxes to the rules; `harness corpus figures` reconciles
+the whole store against itself and the source PDFs' photographs.
 """
 from __future__ import annotations
 
@@ -253,10 +248,6 @@ def run_check(a) -> int:
     named = page_refs(a)
 
     if named:
-        # `errors`, `warnings` and `exempted` are lists, so pooling puts their
-        # counts in the page's row and gives each its own ref-keyed table — the
-        # shape `zones check` uses, for the same reason: on one page the detail is
-        # the answer, and across several the counts are.
         with progress("checking figures") as tick:
             reps = [(r, F.validate_fig_page(r, a.root, cfg, store))
                     for r in ptrack(named, tick)]
@@ -275,9 +266,7 @@ def run_check(a) -> int:
             "errors": sum(len(r["errors"]) for r in rows),
             "warnings": sum(len(r["warnings"]) for r in rows),
             "exempted": sum(len(r["exempted"]) for r in rows)})
-    # Only the pages with something to say. A row per clean page would be 252
-    # lines of zeroes with three findings buried in them, which is how a report
-    # stops being read.
+    # Only the pages with something to say.
     if flagged:
         out(a, [{"ref": r["ref"], "blocks": r["blocks"],
                  "figures": r["figures"], "captions": r["captions"],
@@ -286,14 +275,10 @@ def run_check(a) -> int:
                      + [w["rule"] for w in r["warnings"]])}
                 for r in flagged], "flagged")
 
-    # `mz` measures and never gates — the machine store's faults are a fact about
-    # the model, and an exit code over them would make a bad prediction look like
-    # a broken repository.
+    # `mz` measures and never gates: its faults are a fact about the model.
     if store == F.MZFIGDIR:
         return 0
-    # The patch table is a claim about *this* store, so it is checked against it
-    # here rather than trusted: re-box a leaf and a hand-keyed number may be
-    # naming a zone that is gone. Reported only when it has something to say.
+    # Re-box a leaf and a hand-keyed figure number may name a zone that is gone.
     patches = F.check_number_patches(a.root)
     if patches:
         out(a, patches, "figure_numbers.json")
@@ -315,9 +300,7 @@ def run_crops(a) -> int:
                          out_dir=Path(a.out) if a.out else None,
                          force=a.force, jobs=a.jobs, tick=tick)
     rows = rep.pop("rows")
-    # The per-page rows only when pages were named. Over the whole store 252 rows
-    # of mostly zeroes buries the totals, which are the answer to "did the sweep
-    # run"; naming a page means the page is the question.
+    # The per-page rows only when pages were named; else they bury the totals.
     out(a, {**rep, "rows": rows} if page_refs(a) else rep)
     return 0
 
@@ -346,8 +329,7 @@ def run_review(a) -> int:
     from ..web import Sessions
     from ..web import serve as web
 
-    # **Resolved before the socket is bound**, `ocr review`'s rule: a refusal
-    # arriving after a browser has opened on an empty page is worse than no check.
+    # Resolved before the socket is bound, so a refusal comes before a browser opens.
     rep = C.witness(a.root)
     rows = [r for r in rep["rows"]
             if a.verdict == "all" or r["verdict"] == a.verdict]
@@ -385,10 +367,8 @@ def run_witness(a) -> int:
     if a.verdict != "all":
         rows = [r for r in rows if r["verdict"] == a.verdict]
     out(a, {**rep, "rows": rows})
-    # **Exit 0 whatever it finds.** Measurement never gates (VERBS.md,
-    # Conventions), and there is nothing here a caller could fix to make it pass:
-    # a disagreement is answered by a human ruling in `fig review`, not by editing
-    # either store toward the other.
+    # Exit 0 whatever it finds: a disagreement is answered by a human ruling in `fig
+    # review`, **never by editing either store toward the other**.
     return 0
 
 
@@ -412,10 +392,8 @@ def run_sheets(a) -> int:
                                      per_sheet=a.per_sheet, pad=a.pad, tick=tick)
     rotated = sum(1 for b in man["blocks"].values()
                   if b["orientation"] == "rotated")
-    # The blocks themselves are the manifest's business, not the terminal's: 395
-    # rows would bury the two numbers that answer "did it run and what is there".
-    # `rotated` prints because it is the one class a reader has to be told about
-    # in advance — a strip that came out sideways is a defect, not a caption.
+    # The blocks are in the manifest. `rotated` prints because a reader must be told of
+    # that class in advance: a strip that came out sideways is a defect.
     out(a, {"sheets": len(man["sheets"]), "captions": man["captions"],
             "rotated": rotated, "out": str(out_dir)})
     return 0
@@ -430,14 +408,8 @@ def run_assemble(a) -> int:
     res = F.assemble(a.root, scratch=a.scratch)
     cmd = res.pop("command")
     out(a, res)
-    # Printed apart from the row so it can be copied whole. It is reported and
-    # never run: training holds the GPU for hours and belongs in the user's own
-    # terminal, not inside a verb that looks like it returns.
-    #
-    # **Named**, because two unnamed sections both take the action's name and
-    # `--json` then refuses the pair: `harness fig assemble --json` exited 2 with
-    # "2 sections resolve to ['assemble']" for as long as this verb existed. Only
-    # the table path was ever exercised. `ocr assemble` spells it the same way.
+    # Reported and **never run**: training holds the GPU for hours and belongs in the
+    # user's own terminal. Named, because `--json` refuses two unnamed sections.
     out(a, {"run this yourself": cmd}, "run this yourself")
     return 0
 
@@ -455,9 +427,7 @@ def run_predict(a) -> int:
 
 def run_extend(a) -> int:
     if a.commit and a.max_growth is None:
-        # Not a default, deliberately. The ceiling is a judgement about how far a
-        # mechanical rule may move a rectangle a person drew, and a default would
-        # make that judgement on their behalf and then look like their decision.
+        # No default: how far a rule may move a rectangle a person drew is theirs to say.
         raise click.UsageError(
             "--commit needs --max-growth PCT: the largest area increase this run "
             "may apply to any one picture. Run without --commit first — it prints "

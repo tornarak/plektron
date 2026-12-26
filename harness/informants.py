@@ -1,21 +1,15 @@
 """The informant ledger — `edition/informants.json`: who told each item, where, when.
 
-A book of recorded folklore closes each item with the line saying whom it was
-taken down from («Записано отъ чукчанки Кутјэ́ўт на р. Молондѣ въ 1895 г.»).
-The ledger is those lines, one record per printed line, on the leaf it is
-printed on, with the parse beside it. `docs/apparatus.md` owns the shape and
+One record per closing line of a recorded item («Записано отъ чукчанки Кутјэ́ўт на
+р. Молондѣ въ 1895 г.»), with the parse beside it. `docs/apparatus.md` owns the shape and
 the reasoning; this module loads it and gates it.
 
-**`printed` is the record, and the gate holds the parse to it.** Every field
-that restates part of the line — the narrator's `form`, the place as printed,
-the year — must occur in `printed`, because a field that can drift from the
-line it was parsed from is a second, unchecked witness. That is also what makes
-`form` per record rather than per narrator: the same narrator is printed
-several ways, and the store keeps what each leaf prints.
+**`printed` is the record**: every field that restates part of the line (the narrator's
+`form`, the place as printed, the year) must occur in it. `form` is per record because
+one narrator is printed several ways.
 
-**The grouping is editorial and says so.** `narrator` joins records under one
-person; the heading name, the `jesup` correspondence and the entity a place
-links are judgements at the store's declared `resp`, not readings.
+**The grouping is editorial**: `narrator`, the heading name, the `jesup` correspondence
+and the entity a place links are judgements at the store's declared `resp`, not readings.
 """
 from __future__ import annotations
 
@@ -28,17 +22,15 @@ from .refs import REF_RE
 
 PATH = Path("edition/informants.json")
 
-#: The ranks a field of this store may claim. A model's work is `#llm`; a human
-#: raising it writes `#ed`. Nothing here is a rule's output, so `#mz` and `#gt`
-#: — which assert a re-derivation or a ratified transclusion — have no meaning.
+#: The ranks a field of this store may claim: a model's work is `#llm`, and a human
+#: raising it writes `#ed`. Nothing here is a rule's output, so never `#mz` or `#gt`.
 RESP = frozenset({"#llm", "#ed"})
 
 _ID_RE = re.compile(r"^[a-z][a-z0-9-]*$")
 
 
 def load(root: Path = Path(".")) -> dict | None:
-    """The store, or None where the text keeps none. A text without recorded
-    narrators — *The Chukchee* is a monograph — simply has no ledger."""
+    """The store, or None where the text keeps none (*The Chukchee*)."""
     p = Path(root) / PATH
     if not p.exists():
         return None
@@ -92,12 +84,9 @@ def _scans(root: Path) -> set[str] | None:
 def check(root: Path = Path(".")) -> dict:
     """`{"census", "errors", "warnings", "records", "narrators"}` over the store.
 
-    Errors are things the store cannot be: a record naming nobody, a field that
-    does not occur in the line it was parsed from, an item or a page the text
-    does not have, an entity that is not in the encyclopedia. Warnings are a
-    worklist: a record outside its item's printed span (a misplaced item, or a
-    heading the ToC lacks), an item that neither has a record nor is declared
-    unattributed.
+    Errors are things the store cannot be. Warnings are a worklist: a record outside its
+    item's printed span (a misplaced item, or a heading the ToC lacks), an item that
+    neither has a record nor is declared unattributed.
     """
     from .entities import load as load_entities
 
@@ -166,9 +155,8 @@ def check(root: Path = Path(".")) -> dict:
         item = r.get("item")
         if toc_ids and item not in toc_ids:
             err(at, f"item {item!r} is not a ToC entry")
-        # **Position, not text, identifies a line.** Two items can close on one
-        # leaf with identical lines, so the text alone would call a true pair a
-        # duplicate; `on_leaf` is where it stands among the leaf's informant lines.
+        # **Position, not text, identifies a line**: two items can close on one leaf with
+        # identical lines. `on_leaf` is its place among the leaf's informant lines.
         key = (ref, r.get("on_leaf"))
         if not isinstance(r.get("on_leaf"), int) or r["on_leaf"] < 1:
             err(at, "no on_leaf position")

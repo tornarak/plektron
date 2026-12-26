@@ -1,29 +1,20 @@
 """The alphabet key, as a chart: `edition/alphabet.json` joined to what this
 edition has since worked out about it.
 
-Scan 1-030 is the p. 10 key, and it is the page a reader turns to on meeting
-`taˊn˙ñɪtan`. The printed page answers badly — fifty lines of "as in English",
-in no order, with the structure of the system nowhere on it. Everything needed
-to answer well is already in the repository, in four places that have never
-been in one room:
-
-    edition/alphabet.json   the two printed keys transcribed, and Mythology's own
-                         arrangement of the sorts into grids
+    edition/alphabet.json   the two printed keys transcribed (scan 1-030 is the
+                         p. 10 key), and Mythology's own arrangement of the
+                         sorts into grids
     ipa.RULES            what each sort is worth, on Bogoras's own account,
                          with its grade and its hedge
     ipa.MODERN           what a current description calls the same sound
     lookup.index         how often the sort actually occurs in the keyed corpus
 
-**This module only joins them.** It settles nothing: where the four disagree
-the chart shows all four, which is the whole reason `MODERN` is a second table
-rather than a column of the first. A gap stays a gap — four sorts have a gloss
-and no IPA value, and they appear on the chart as sorts with no IPA value.
+**This module only joins them.** It settles nothing: where the four disagree the chart
+shows all four, and a sort with a gloss and no IPA value appears with no IPA value.
 
-**The store and `keying_spec.md` state the codepoints twice, on purpose.** The
-spec owns the inventory (CLAUDE.md's precedence table) and the store has to be
-machine-readable; rather than merge them, `check` compares them and fails on a
-divergence — the same idiom as a run's three statements of one span, and as
-`test_cli_surface` against `VERBS.md`.
+**The store and `keying_spec.md` state the codepoints twice, on purpose.** The spec owns
+the inventory and the store has to be machine-readable; `check` compares them and fails on
+a divergence.
 """
 from __future__ import annotations
 
@@ -53,18 +44,15 @@ def load(root: Path = Path(".")) -> dict:
 def _attestations(root: Path) -> dict[str, int]:
     """How many attested forms carry each sort, by longest match.
 
-    Counted over forms rather than occurrences, and over the *keyed* corpus
-    only: this is "how much of the book does this sort unlock", which is a
-    question about the sorts a reader will actually meet. A sort with no count
-    is not thereby absent from the book — only from what has been keyed.
+    Counted over forms rather than occurrences, and over the *keyed* corpus only: a sort
+    with no count is not thereby absent from the book. The key `""` holds the number of
+    forms.
     """
     from . import lookup
     from .marks import MarksConfigError
 
-    # `{}` is a real answer — a clone with nothing keyed yet — and it used to be
-    # the answer to a corpus that would not read as well, which surfaces in the
-    # chart as confident zeros against every sort. Narrowed to the config
-    # absence, which is the case worth absorbing; a broken corpus travels.
+    # Only a missing config is absorbed. A corpus that will not read must raise, or the
+    # chart would show confident zeros.
     try:
         idx = lookup.index(Path(root))
     except MarksConfigError:
@@ -99,11 +87,9 @@ def _count(forms: set[str]) -> dict[str, int]:
 def chart(root: Path = Path(".")) -> dict:
     """The whole page's data: the grids, and one record per sort.
 
-    Each record carries every witness side by side and marks where they part —
-    `ipa` is Bogoras's own account, `modern` is a current description's, and
-    `hedge` is where a source offered two values and this edition emits the
-    first. A sort the rule table has no value for comes back with `ipa: ""` and
-    `why` naming the gloss it has instead of one.
+    `ipa` is Bogoras's own account, `modern` a current description's, and `hedge` the
+    second value where a source offered two and this edition emits the first. A sort the
+    rule table has no value for comes back with `ipa: ""` and `why` saying so.
     """
     from . import ipa as I
 
@@ -119,9 +105,8 @@ def chart(root: Path = Path(".")) -> dict:
         phoneme, note = modern.get(key, ("", ""))
         rows.append({
             "sort": s["sort"],
-            # Positional and not the sort itself: a fragment holding a combining
-            # sequence is legal and unusable, and `ʟ̣` and `ʟ` would differ by an
-            # invisible character in a URL somebody has to be able to paste.
+            # Positional and not the sort itself: `ʟ̣` and `ʟ` would differ by a
+            # combining mark in a URL somebody has to be able to paste.
             "anchor": f"sort-{i}",
             "codepoint": s.get("codepoint", ""),
             "glosses": s.get("glosses", []),
@@ -132,9 +117,8 @@ def chart(root: Path = Path(".")) -> dict:
             "modern": phoneme,
             "modern_note": note,
             "forms": counts.get(key, 0),
-            # Said rather than left to be inferred from an empty `ipa`: the
-            # difference between "no value" and "value not yet worked out" is
-            # the difference this project exists to keep.
+            # Said rather than left to be inferred from an empty `ipa`, which could mean
+            # "not yet worked out".
             "why": ("" if out else
                     "a gloss and no symbol; turning one into the other is a "
                     "judgement rather than a lookup"),
@@ -151,12 +135,9 @@ def chart(root: Path = Path(".")) -> dict:
 
 
 #: The `keying_spec.md` sections whose tables are keyed by the sort itself.
-#: **§2.1 is deliberately not among them**: its rows are keyed by a description
-#: of the mark ("word stress, postposed to the stressed vowel") rather than by
-#: the glyph, so there is nothing to join on. Nor is §3, whose table looks
-#: identical and means the opposite — a forbidden lookalike beside the codepoint
-#: that should have been keyed instead. Sniffing rows for something
-#: codepoint-shaped picks that up and silently compares the wrong column.
+#: **Never §2.1**, whose rows are keyed by a description of the mark, so there is nothing
+#: to join on. **Never §3**, whose table looks identical and means the opposite: a
+#: forbidden lookalike beside the codepoint that should have been keyed.
 SPEC_SECTIONS = ("### 2.2 ", "### 2.3 ")
 
 #: The header a codepoint column carries in each: §2.2 calls it NFD because its
@@ -172,10 +153,8 @@ def _cells(line: str) -> list[str]:
 def spec_codepoints(root: Path = Path(".")) -> dict[str, str]:
     """`{sort: codepoint}` as `keying_spec.md` §2.2-2.3 tabulate them.
 
-    Parsed rather than restated, so the comparison is against the document a
-    keyer actually reads, and **header-driven** rather than shape-driven: the
-    columns are found by their names, so a table that gains a column still
-    reads and a table that means something else is not mistaken for this one.
+    Columns are found by their header names, never by the shape of a cell, so a table that
+    means something else is not mistaken for this one.
     """
     p = repo_root() / SPEC
     if not p.exists():
@@ -220,12 +199,9 @@ def _clean(s: str) -> str:
 def check(root: Path = Path(".")) -> dict:
     """The gate: the store against `ipa.RULES` and against `keying_spec.md`.
 
-    Three things fail. A sort the store marks as having an IPA value that the
-    rule table has no row for, or the reverse — the flag is the store's claim
-    about the table and a stale one is worse than none. A grid cell naming a
-    sort the store does not list, which would draw a chart with a hole in it. A
-    codepoint the spec and the store disagree on, which is the two-witness
-    check the duplication exists for.
+    What fails: a sort's `ipa` flag that disagrees with whether the rule table has a row; a
+    row whose sort the store does not list; a grid cell naming a sort the store does not
+    list; and a codepoint the spec and the store disagree on.
     """
     from . import ipa as I
 

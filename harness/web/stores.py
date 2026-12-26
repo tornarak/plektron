@@ -1,15 +1,10 @@
 """Cached reads of the stores the reading view goes through.
 
-**The cache lives here, not in the stores.** `entities.load` and
-`tei_html.render` are called by the CLI too, where a long-lived process is not
-the situation and a cache would be a surprise — `harness entity check` reads the
-store once and exits. What makes caching worth it is a *server*: the reading
-view re-read and re-parsed every entity file on every request, and `search`
-re-parsed every page in `tei/` per query. So the memoisation is a property of the
-web layer, and the modules underneath stay plain.
+**The cache lives here, not in the stores**, which the CLI also calls: only a long-lived
+server gains by it, and the modules underneath stay plain.
 
-Everything here is keyed on contents rather than on a timestamp; `cache.py` has
-the measurement that made that the only safe choice.
+Everything here is keyed on contents, never on a timestamp (`cache.py`), and a key must
+name every file that can change the answer (`test_stores_keys.py`).
 """
 from __future__ import annotations
 
@@ -115,14 +110,9 @@ def _work(root: str, _key: bytes) -> dict:
         found = el.find(path)
         return "" if found is None else found.get(name, "")
 
-    # The address the edition is published at, as its own `publicationStmt` says.
-    # Read here rather than stated in code: the header is where the edition says
-    # where it is, and a second copy would be a fact stated twice.
+    # The address the edition is published at.
     ptr = doc.find(f".//{tei}publicationStmt/{tei}ptr")
-    # **The short title, where the header gives one**, for the furniture a long
-    # title crowds: the bar, the tab. The 1900 *Materials*' printed title is
-    # eighty-odd characters of pre-reform Russian; *The Chukchee* cites the book
-    # 85 times as "Chukchee Materials", which is the short title its header gives.
+    # For the bar and the tab, which a long title crowds.
     short = doc.findtext(f".//{tei}titleStmt/{tei}title[@type='short']")
     return {"title": title or Path(root).resolve().name,
             "short": short or title or Path(root).resolve().name,
@@ -142,10 +132,9 @@ def _work(root: str, _key: bytes) -> dict:
                         "volume": attr(s, f"{tei}biblScope", "n")}
                        for s in doc.iterfind(f".//{tei}sourceDesc/{tei}biblStruct/{tei}series")
                        if s.find(f"{tei}title") is not None],
-            # Each part's date as the header records it, keyed by part number.
-            # Only a `@when`: the volume's range is not a part's date. And none a
-            # model's reading ranks `#llm`: a citation tag states it as fact, and
-            # rank rises only by a human act — in the header, which this follows.
+            # Keyed by part number. The date is only a `@when`, since the volume's range
+            # is not a part's date, and never one at `#llm`: a citation tag states it
+            # as fact.
             "parts": {b.get("n"): {"title": text(b.find(f"{tei}title")),
                                    "date": "" if attr(b, f"{tei}date", "resp") == "#llm"
                                    else attr(b, f"{tei}date", "when")}
@@ -191,8 +180,8 @@ def translators(root: Path) -> list[str] | None:
 
 
 def work(root: Path) -> dict:
-    """What the book is called, from its own header. The folder's name stands in where
-    a text has no header yet, rather than one book's title standing in for all of them."""
+    """What the book is called, from its own header; the folder's name where a text has
+    no header yet."""
     return _work(str(root), stamp([Path(root) / "tei" / "corpus-header.xml"]))
 
 
@@ -202,7 +191,7 @@ def _load(root: str, _key: bytes) -> dict:
 
 
 def load(root: Path) -> dict:
-    """The encyclopedia. Six call sites per page render, one parse per edit."""
+    """The encyclopedia."""
     return _load(str(root), stamp(_entity_files(root)))
 
 
@@ -213,7 +202,7 @@ def _annotations(root: str, _key: bytes) -> dict:
 
 
 def annotations(root: Path) -> dict:
-    """The editor's notices and supplements. Asked for on every page render."""
+    """The editor's notices and supplements."""
     return _annotations(str(root), stamp(_annotation_files(root)))
 
 
@@ -228,8 +217,7 @@ def _pictures(root: str, _key: bytes) -> dict:
 
 
 def picture_ledger(root: Path) -> dict:
-    """The picture ledger. Read on every card, and a re-run of the tool must
-    show without a restart."""
+    """The picture ledger."""
     return _pictures(str(root), stamp(_ledger_files(root)))
 
 
@@ -239,9 +227,8 @@ def _check(root: str, _key: bytes) -> dict:
 
 
 def check(root: Path) -> dict:
-    """`entity check`'s report. The encyclopedia index called this immediately
-    after `load`, so the store was walked and parsed twice per request. Keyed on
-    the ledger and the geo census too, since the check reads both."""
+    """`entity check`'s report. Keyed on the picture ledger and the geo index too, since
+    the check reads both."""
     return _check(str(root), stamp(
         _entity_files(root) + _ledger_files(root) + [_index_path(Path(root))]))
 
@@ -252,18 +239,14 @@ def _readable(root: str, _key: bytes) -> list[str]:
 
 
 def readable(root: Path) -> list[str]:
-    """every page in `tei/` (`tei_html.readable`)."""
+    """Every page in `tei/` (`tei_html.readable`)."""
     return _readable(str(root), stamp(_readable_files(root)))
 
 
 @listing
 def _split_files(root: Path) -> list[Path]:
-    """Every list a leaf ruling can be written in.
-
-    All of them, derived from the vocabulary rather than named: a cache keyed on a
-    subset would serve a stale answer for exactly the kind somebody had just added,
-    and the staleness would look like the editor's save not having worked.
-    """
+    """Every list a leaf ruling can be written in, derived from the vocabulary so that a
+    new kind cannot be missing from the key."""
     from ..zones import LEAF_KINDS, zone_dir
     return [zone_dir(Path(root)) / f"_{k}.lst" for k in LEAF_KINDS]
 
@@ -285,26 +268,19 @@ def _leaf_kinds(root: str, _key: bytes) -> dict[str, str]:
 
 
 def leaf_kinds(root: Path) -> dict[str, str]:
-    """`{ref: kind}` for every leaf a human ruled out of the tracks.
-
-    The map rather than `exempt`'s list, because the listing needs to say *which*
-    for each row and a second lookup per ref would re-read the lists 115 times.
-    Same cache key: one set of files decides both answers.
-    """
+    """`{ref: kind}` for every leaf a human ruled out of the tracks. Keyed as `exempt`."""
     return _leaf_kinds(str(root), stamp(_split_files(root)))
 
 
 @listing
 def _runs_files(root: Path) -> list[Path]:
-    """`runs.json` and every store a declared run reads. A run's page changes when
-    either does, and the second half is why this is a function rather than one
-    path: the declaration names its source, so the key follows the declaration."""
+    """`runs.json`, every store a declared run names as its source, and all that a
+    chapter's span is derived from: the ToC and every page."""
     p = Path(root) / apparatus.RUNS_JSON
     out = [p]
     for r in apparatus.load_runs(Path(root)):
         if r.get("source"):
             out.append(Path(root) / r["source"])
-    # And everything a chapter's span is derived from: the ToC and every page.
     return out + _watched(Path(root))
 
 
@@ -314,7 +290,7 @@ def _runs(root: str, _key: bytes) -> list[dict]:
 
 
 def runs(root: Path) -> list[dict]:
-    """Every run the edition serves. Read on every page render, parsed once."""
+    """Every run the edition serves."""
     return _runs(str(root), stamp(_runs_files(root)))
 
 
@@ -340,8 +316,7 @@ def _run_store(root: str, rid: str, _key: bytes) -> dict:
 
 
 def run_store(root: Path, run: dict) -> dict:
-    """A run's backing store, normalised. Keyed on the file it names, so an edit
-    to `loi.json` reaches the page and an edit to another store does not."""
+    """A run's backing store, normalised. Keyed on the file it names."""
     src = run.get("source")
     return _run_store(str(root), run.get("id") or "",
                       stamp([Path(root) / src] if src else []))
@@ -353,10 +328,7 @@ def _folio_index(root: str, _key: bytes) -> dict:
 
 
 def folio_index(root: Path) -> dict:
-    """The folio witnesses. Its third witness is one ALTO parse per keyed page —
-    measured at 0.32 s over 275 of them, which is cheap enough that this cache is
-    a courtesy rather than the thing that makes the route possible. Keyed on all
-    three witnesses' stores, so a newly generated page moves it."""
+    """The folio witnesses, keyed on all three witnesses' stores."""
     return _folio_index(str(root), stamp(
         _tei_files(root) + _gt_ocr_files(root) + _runs_files(root)))
 
@@ -377,11 +349,9 @@ def _served_folios(root: str, _key: bytes) -> dict:
 def served_folios(root: Path) -> dict:
     """`folio_index` less every witness on a leaf this view would refuse.
 
-    **A run serves every leaf it holds**, one with no page as a gap that says why, so
-    only a leaf outside every run can dead-end: its page 404s unless it is
-    generated or ruled exempt. A folio witnessed only there is a
-    link to a refusal — and, in a build, a page the crawl must refuse — so the
-    view links and resolves folios through this and never through the index.
+    A run serves every leaf it holds, one with no page as a gap that says why; a leaf
+    outside every run 404s unless it is generated or ruled exempt. So the view links and
+    resolves folios through this and **never through the index**.
     """
     return _served_folios(str(root), stamp(
         _readable_files(root) + _gt_ocr_files(root) + _runs_files(root)
@@ -406,25 +376,17 @@ def _heading_urls(root: str, _key: bytes) -> dict[str, str]:
 
 def heading_urls(root: Path) -> dict[str, str]:
     """`{toc id: path#anchor}` for every heading the text opens exactly once —
-    where `apparatus.locate` would send a ToC link, resolved ahead of time
-    because the contents panel asks it of all 316 entries on every page. A path
-    under the reading view's mount, as `locate` gives it; the caller prefixes
-    the mount, so the cache does not have to know it."""
+    where `apparatus.locate` would send a ToC link, resolved ahead of time for the
+    contents panel. A path under the reading view's mount: the caller prefixes that."""
     return _heading_urls(str(root), stamp(_runs_files(root)))
 
 
 def folio_by_ref(root: Path) -> dict[str, int]:
-    """The folio index inverted — `{ref: folio}` — built once per index.
+    """The folio index inverted — `{ref: folio}` — for a list of refs, where
+    `apparatus.folio_of` would walk the index once per row.
 
-    `apparatus.folio_of` scans the whole index for one ref, which is the right
-    shape for the one lookup a page view does and the wrong one for an entity's
-    mentions: those are a ref list that can run to hundreds, and asking each of
-    them separately is the index walked once per row.
-
-    The strongest witness wins, which is the order `folio_index` already puts
-    them in; a ref witnessed at two folios keeps the first, since a leaf has one
-    folio and the disagreement is `apparatus.locate`'s to report, not this
-    dictionary's to average.
+    A ref witnessed at two folios keeps the first, `folio_index` putting the strongest
+    witness first; the disagreement is `apparatus.locate`'s to report.
     """
     out: dict[str, int] = {}
     for folio, seen in folio_index(root).items():
@@ -511,11 +473,8 @@ def captions_on(ref: str, root: Path) -> tuple:
 
 
 def loi_run(root: Path) -> dict:
-    """The List of Illustrations run, which is what locates the plates.
-
-    Found by `kind` rather than by id, because the id is one book's word for it
-    and the kind is the vocabulary every book shares — `apparatus.KINDS`.
-    """
+    """The List of Illustrations run, which is what locates the plates. Found by `kind`
+    (`apparatus.KINDS`), since the id is one book's own word."""
     return next((r for r in apparatus.load_runs(root) if r.get("kind") == "loi"), {})
 
 
@@ -525,12 +484,8 @@ def _authority_names(root: str, _key: bytes) -> frozenset:
 
 
 def authority_names(root: Path) -> frozenset:
-    """The names Bogoras cites other people's work under.
-
-    A cross-reference is only this book's if no authority stands in front of it,
-    and `Authorities Quoted` is the store of exactly those names. Keyed on the
-    store it comes from, so adding a work reaches the pages that cite it.
-    """
+    """The names Bogoras cites other people's work under, from `Authorities Quoted`. A
+    cross-reference is only this book's if no authority stands in front of it."""
     run = next((r for r in apparatus.load_runs(root)
                 if r.get("kind") == "authorities"), {})
     src = run.get("source")
@@ -552,16 +507,9 @@ def printed_numbers(root: Path) -> tuple[frozenset, frozenset]:
     """`(plates, figures)` — every picture number the book's own printed List of
     Illustrations carries.
 
-    **The book saying what it contains**, which is what lets `outside_the_book`
-    refuse a reference on its number alone. Here that is plates I–XXXV and
-    figures 1–302, each complete with no gap. Keyed on `loi.json`, so amending
-    the list reaches the pages that cite into it.
-
-    **Not `by_number` and not `by_plate`.** Those are joins over `gt/fig/` and
-    answer "has anyone boxed this picture yet", which is a fact about the keying
-    and moves as the work proceeds. This answers "does the book print such a
-    picture at all", which is a fact about the book. Taking the range off the
-    boxes would have made every unkeyed figure foreign.
+    It lets `outside_the_book` refuse a reference on its number alone. **Not `by_number`
+    and not `by_plate`**: those say whether anyone has boxed the picture yet, and taking
+    the range off the boxes would make every unkeyed figure foreign.
     """
     run = loi_run(root)
     src = run.get("source")
@@ -585,27 +533,17 @@ def in_reading_order(root: Path) -> list[str]:
     **Not a list of pages**: a run is one entry here, however many leaves it holds.
     A sweep over the text wants `text_leaves`.
 
-    **Prev/next has to cross a plate**, or a reader walking the book falls off it
-    at every illustration and has no way back on. So the exempt pages are threaded
-    into the same list rather than given a listing of their own, and the ordering
-    is the scan index, which is the order the binding puts them in.
+    The exempt pages are in it, so that prev/next can cross a plate.
 
-    **A run stands in the list as its first ref and its other leaves are dropped.**
-    Six scans of List of Illustrations are one document, and threading all six
-    would make a reader press *next* six times to cross a list they have already
-    read whole — every one of those leaves redirecting back to the page they are
-    already on. The type stays `list[str]` and so does the `refs.index(ref)`
-    arithmetic every caller does on it; what changes is that one member of the
-    list can now stand for several scans, and `run_for` is how a caller asks.
+    **A run stands in the list as its first ref and its other leaves are dropped**: they
+    redirect to the page the run is on. `run_for` says whether a member stands for several
+    scans.
     """
     refs = set(tei_html._sorted_refs([*text_leaves(root), *exempt(root)]))
     every = runs(root)
-    # A run's head stands for it whenever *any* of its leaves can be shown: a
-    # chapter whose opening leaf has no page yet is still a chapter with pages
-    # in it, and dropping its interior while its head was absent would
-    # take the whole chapter out of the listing. And a head is never interior,
-    # because a leaf two chapters share is the second one's head and the first
-    # one's last leaf at once.
+    # A run's head stands for it whenever *any* of its leaves can be shown, or a chapter
+    # whose opening leaf has no page yet would leave the listing. A head is never
+    # interior: a leaf two chapters share is one's last leaf and the other's head.
     heads = {norm_ref(run["refs"][0]) for run in every if run.get("refs")
              and any(norm_ref(r) in refs for r in run["refs"])}
     interior = {norm_ref(r) for run in every
@@ -629,23 +567,18 @@ def _native(root: str, _key: bytes) -> dict:
     try:
         return lookup.index(Path(root))
     except MarksConfigError:
-        # A root with no `config/marks.json` has no fold table, so it has
-        # no buckets — the same answer `entities.load` gives for a missing
-        # store, and for the same reason: absence is emptiness, not a 500 on a
-        # page that would otherwise render.
+        # A root with no `config/marks.json` has no fold table and so no buckets, which
+        # must not be a 500 on a page that would otherwise render.
         return {"buckets": {}, "by_key": {}, "unkeyable": {}}
 
 
 def native(root: Path) -> dict:
     """Every Tier-1 form attested in `gt/ocr/`, bucketed and keyed.
 
-    **This is the lexicon's population**: the forms with the pages and printed
-    lines they occur on, out of a store a human has already been through. A
-    whole-corpus parse, so it is read once per change to `gt/ocr/` rather than
-    once per card. Keyed
-    on the fold table too, since the buckets are drawn by it, and on the key
-    table (`config/handle.json`, the text's or its workspace's), since the keys
-    are spelled by it.
+    The forms the lexicon counts, with the pages and printed lines they occur on, out of
+    a store a human has been through. A whole-corpus parse. Keyed on the fold table, which
+    draws the buckets, and the key table (`config/handle.json`, the text's or its
+    workspace's), which spells the keys.
     """
     return _native(str(root), _native_key(root))
 
@@ -664,11 +597,10 @@ def _native_key(root: Path) -> bytes:
 
 def not_native(root: Path) -> frozenset[str]:
     """The forms a language ruling says are not native: ruled `none`, or only
-    languages outside Tier-1 (`bâton`, `Hälfte`, `s˙uda`). A glyph selected them
-    from `gt/ocr/`, which is a floor and no verdict; the page already sets them
-    as prose or as German or Russian, and the lexicon, which is the native
-    forms', holds no card for them. A page that sets one as Tier-1 all the same
-    (an override) brings it back, through `attestations`."""
+    languages outside Tier-1 (`bâton`, `Hälfte`, `s˙uda`). A glyph selected them from
+    `gt/ocr/`, which is no verdict, and the lexicon holds no card for them. A page that
+    sets one as Tier-1 all the same (an override) brings it back, through
+    `attestations`."""
     return _not_native(str(root), _native_key(root))
 
 
@@ -767,21 +699,11 @@ def _occurrences(root: str, _key: bytes, _ekey: bytes) -> dict:
 
 
 def occurrences(root: Path) -> dict:
-    """Every entity's mentions across the readable corpus, in one sweep.
+    """Every entity's mentions across the readable corpus, in one sweep for the whole
+    store: a sweep per entity would make any listing quadratic.
 
-    **One sweep for the whole store, not one per entity.** A card asks about a
-    single entity, and answering it by parsing every page would make the index
-    quadratic the moment anything listed more than one — the trap `_attestations`
-    below documents, arrived at the same way.
-
-    Widest corpus here and **narrowed per request** at the route, because the
-    reading view serves only the pages that exist, and a mentions row pointing
-    at a page it would 404 is worse than no row. Keying
-    the cache on the mode instead would double it to answer a question a filter
-    answers.
-
-    Two stamps, because two stores can change the answer: the pages, and the
-    alias table the sweep matches with.
+    The route narrows it per request to pages the view serves. Keyed on the pages and on
+    the alias table the sweep matches with.
     """
     return _occurrences(str(root), stamp(_readable_files(root)),
                         stamp(_entity_files(root)))
@@ -789,14 +711,8 @@ def occurrences(root: Path) -> dict:
 
 @lru_cache(maxsize=MAXSIZE)
 def _attestations(root: str, _key: bytes) -> dict:
-    """`{form: [(ref, lang), …]}` over every page in `tei/`, in one sweep.
-
-    Per-form it was one parse of every page *per form asked about*,
-    which is fine for a card and quadratic for an index: 730 pages against 609
-    forms is ~445,000 parses for one page view. Nearly free while `tei/` held
-    one page — and that is exactly the kind of cost nothing would announce as it
-    stopped being free, which is why the sweep was written before it mattered.
-    """
+    """`{form: [(ref, lang), …]}` over every page in `tei/`, in one sweep: a sweep per
+    form would make an index quadratic."""
     from lxml import etree
 
     from ..langs import is_tier1
@@ -827,15 +743,12 @@ def attestations(root: Path) -> dict:
     return _attestations(str(root), stamp(_tei_files(root)))
 
 
-#: The expensive one, and the reason the ratio in `cache.py` was measured:
-#: `search` renders every page in `tei/` for every query.
+#: The expensive one: `search` renders every page in `tei/` for every query. `render`
+#: builds the key.
 #:
-#: **Keyed on the TEI file's bytes and nothing else, which is why the figure
-#: geometry is deliberately not in what it returns.** `tei_html` emits a
-#: `<figure>` carrying only what the page says; the pictures are joined in at the
-#: route, off `fig_layout` below, whose key names the three stores that can
-#: change the answer. Putting a box in the rendered HTML would let a corrected
-#: `gt/fig/` serve stale placement out of this cache with nothing to signal it.
+#: **The figure geometry must not be in what it returns**, since the key names no figure
+#: store: a corrected `gt/fig/` would serve stale placement. `tei_html` emits a `<figure>`
+#: with only what the page says, and the route joins the pictures in off `fig_layout`.
 @lru_cache(maxsize=MAXSIZE)
 def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
             flags: bool) -> dict:
@@ -870,11 +783,10 @@ def _counterparts(root: Path):
 
 @lru_cache(maxsize=4)
 def _counterparts_once(root: str, _table: int, _links: bytes):
-    """**The other text's index once per process**, as `_known_once` and for its
-    reason: keying every render on *The Chukchee*'s `gt/ocr/` cost 0.06 s a page
-    (2026-12-23). The price: a running server sets a counterpart from that text as
-    it stood at start, until a restart. The table itself is in the page's key, and
-    a site build is a fresh process, so it is exact."""
+    """**The other text's index once per process**, as `_known_once` and for its reason:
+    keying every render on *The Chukchee*'s `gt/ocr/` cost 0.06 s a page. So a running
+    server sets a counterpart from that text as it stood at start; a site build is a fresh
+    process and exact. The table itself is in the page's key."""
     from .. import addresses, counterpart, layout
     from .. import lexicon as lex
     r = Path(root)
@@ -901,12 +813,10 @@ def _known(root: Path) -> frozenset[str]:
 @lru_cache(maxsize=MAXSIZE)
 def _known_once(root: str) -> frozenset[str]:
     """The forms the lexicon has a card for, which a page may link — **once per
-    process, and deliberately not in the page's key.** Keyed on what
-    `lexicon_addresses` is keyed on, it cost 0.08 s a render outside a request
-    snapshot and took the reading-view census tests from ~10 s to ~2 min
-    (2026-12-01). The price of the memo: a running server links a form that
-    gains a card only after a restart, and until then shows it unlinked, never
-    as a dead link. A site build is a fresh process, so it is exact."""
+    process, and deliberately not in the page's key**, where `lexicon_addresses`' key
+    would cost 0.08 s a render. So a running server links a form that gains a card only
+    after a restart, and until then shows it unlinked. A site build is a fresh process,
+    so it is exact."""
     return frozenset(lexicon_addresses(Path(root)).values())
 
 
@@ -920,25 +830,13 @@ def _translations(root: Path, path: Path) -> dict[str, str] | None:
 
 def render(path: Path, root: Path = Path("."), base: str = BASE,
            flags: bool = True) -> dict:
-    """One page's HTML, memoised on the page **and the ToC**.
+    """One page's HTML, memoised on the page and on every other file that decides its
+    bytes: the ToC (a `<milestone>` carries an id, and its words come from
+    `edition/toc.json`), the page's translation and editor's notes, the counterpart
+    table, the lexicon notes, the entities, `forms.md` and `overrides.md`. `base` is in
+    the key too, since every link names the mount.
 
-    **Two files in the key, because two files decide these bytes.** A
-    `<milestone>` carries an id and no words — TEI's answer to a heading in a
-    div-less text, with the words left to whoever displays it — so the renderer
-    reads the title out of `edition/toc.json`. That makes the ToC an input to the
-    HTML, and an input that is not in the key is exactly how a corrected heading
-    goes on being served with nothing to signal it.
-
-    **This is not a licence to fold in the figure geometry**, which is still
-    joined at the route and deliberately absent from what `tei_html` returns. The
-    difference is not that the key may hold only one file; it is that the geometry
-    join is per-figure over three stores and produces *placement*, where a page
-    that placed a picture from a stale cache would look right and be wrong.
-
-    `base` is in the key too: every link in the body names the mount. So is the
-    page's translation file (`translation.path_for`), a third file deciding these
-    bytes where a text keeps one: an English unit added or removed changes the
-    page as surely as an edited heading.
+    **Never the figure geometry**, which the route joins (see `_render`).
     """
     from .. import counterpart, editorial, translation
     from ..refs import ref_in
@@ -951,9 +849,8 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
                  _overrides_path(Path(root))])
     page = file_digest(Path(path))
     if page is None:
-        # A missing file is not cached at all — absence is the ordinary state of a
-        # derived tree here, and caching it would outlive the build that fixes it.
-        # `cache.by_file`'s rule, kept because this is no longer using it.
+        # A missing file is never cached: the answer would outlive the build that makes
+        # the page.
         return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                                _translations(Path(root), Path(path)), Path(root),
                                _known(Path(root)), _counterparts(Path(root)),
@@ -985,10 +882,7 @@ def toc_titles(root: Path) -> dict[str, dict]:
     displayed as, and the id it carries (`chapters.fragments`). `title_en` is the
     ToC's English where it carries one (the 1900 *Materials*, at `#llm`), else "".
 
-    The number is carried because the book prints one on every chapter head and
-    on nothing else, and a heading that dropped it would be citing a chapter the
-    reader cannot find. It is never composed: 23 of the store's entries have one
-    and the other 293 print none.
+    The number is the one the book prints, on chapter heads only; it is never composed.
     """
     return _toc_titles(str(root), stamp([Path(root) / "edition" / "toc.json"]))
 
@@ -1012,14 +906,9 @@ def _fig_layout(ref: str, root: str, _key: bytes) -> dict:
 def fig_layout(ref: str, root: Path) -> dict:
     """One page's figures and where they sat in the measure.
 
-    Two files can change this answer and both are in the key: the figure store —
-    geometry *and* caption, the captions deciding the fold and therefore which
-    boxes belong to which figure — and the zones the column is read from. It was
-    three while the caption text lived in a file of its own; that file is gone and
-    the third entry with it, which is the one kind of key change that is safe to
-    make: an input folded into one already named. `stamp` folds a missing file in
-    as absent, so a page with no figures is a cheap and correct empty rather than
-    a special case.
+    Keyed on the page's figure file, whose captions decide which boxes belong to which
+    figure, and its zone file, which the column is read from, each in `gt/` and `llm/`.
+    `stamp` folds a missing file in as absent.
     """
     root = Path(root)
     return _fig_layout(ref, str(root), stamp([
@@ -1075,13 +964,8 @@ def _shape(ident: str, root: str, _key: bytes) -> dict:
 
 
 def shape(ident: str, root: Path) -> dict:
-    """One GeoJSON shape. A single map asks for six or more of these out of
-    a 1.2 MB store, each one re-read and re-decoded.
-
-    Keyed on the index plus that one file: `geo.shape` resolves the identity
-    through `index()` before reading, so a change to either can change the
-    answer and both have to be in the key.
-    """
+    """One GeoJSON shape. Keyed on the index and that one file: `geo.shape` resolves the
+    identity through `index()` before reading."""
     root = Path(root)
     row = geo.index(root)["shapes"].get(ident) or {}
     files = [geo.geodir(root) / row["file"]] if row.get("file") else []

@@ -1,20 +1,16 @@
-{# One entity's card. Rendered alone into the stack (`/partial/entity/…`) or wrapped in
-   a page of its own — the same fragment either way, which is why it is a
-   partial rather than two renderers that could drift. #}
+{# One entity's card, rendered alone into the stack (`/partial/entity/…`) or wrapped in a
+   page of its own. #}
 {% import "edition/_annotations.html" as ann %}
 {% import "edition/_crumbs.html" as crumbs %}
 {% if not rec %}
 <p>No entry for <code>{{ ident }}</code>.</p>
 {% else %}
-{# Breadcrumbs only on a page of its own: in the stack the card sits beside the
-   text it was opened from, and a trail there is clutter, not orientation. #}
+{# Breadcrumbs only on a page of its own: in the stack the card sits beside the text it was
+   opened from. #}
 {% if card_h == 'h1' %}{{ crumbs.trails(trails) }}{% endif %}
 {# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. #}
 {% set h = card_h | default('h4') %}
 <{{ h }}>{{ rec.canonical }}{% if rec.status != 'ratified' %}<span class='pill {{ rec.status }}'>{{ rec.status }}</span>{% endif %}</{{ h }}>
-{# No "first read on" line: it was `since:`, an authored field, and the mentions
-   block below derives every page instead — which cannot be satisfied by typing
-   a plausible ref, as that field could. #}
 {% if located or not static %}
 <div class='meta'>{% if not static %}<code>{{ ident }}</code>{% endif %}
   {%- if located %}{% if not static %} · {% endif %}<a class='mapref' data-ref='{{ ident }}'
@@ -26,22 +22,19 @@
    href='{{ base }}/{{ addr.entity(c.id) }}'>{{ c.canonical }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
-{# The cards of the words this entry is one sense of, read off the card files,
-   which name their members: the entry's file names none. #}
+{# The cards of the words this entry is one sense of, read off the card files. #}
 {% if words %}
 <div class='meta'>one sense of
 {% for w in words %}<a class='ent' data-ref='{{ w.id }}'
    href='{{ base }}/{{ addr.entity(w.id) }}'>{{ w.title }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
-{# The picture, hotlinked from Commons — the one thing on a card the edition
-   does not serve itself (`pictures.py`). The caption is the licence's due and
-   is not optional: author, licence, the file's page. "via Wikidata" marks the
-   rule's pick, which nobody here looked at; an editor's `image:` line drops it.
-   A plain click opens the lightbox at `data-full`'s size; the anchor is the
-   file's Commons page, for every other way of following it. #}
-{# A picture the repository keeps (`image: file:`): the entry's own caption is
-   its credit, and the anchor its record's page, as the text's title image has. #}
+{# The picture, hotlinked from Commons (`pictures.py`). The caption is the licence's due
+   and is not optional: author, licence, the file's page. "via Wikidata" marks the rule's
+   pick, which nobody here looked at. A plain click opens the lightbox at `data-full`'s
+   size. #}
+{# A picture the repository keeps (`image: file:`): the entry's own caption is its credit,
+   and the anchor its record's page. #}
 {% if image and image.local %}
 <figure class='entity-img'><a class='pic' href='{{ image.page }}' target='_blank'
    rel='noopener noreferrer'><img src='{{ image.thumb }}' alt='{{ rec.canonical }}'
@@ -64,49 +57,38 @@
 </figure>
 {% endif %}
 {{ ann.blocks(notices) }}
-{# `gloss` is empty for an entry nobody has written one for (`(unwritten)` in the
-   file), and an empty block prints nothing rather than saying so. #}
+{# `gloss` is empty for an entry nobody has written one for (`(unwritten)` in the file). #}
 {% if gloss %}<div class='gloss'>{{ gloss | safe }}</div>{% endif %}
 {% include "edition/_props.html" %}
-{# The class hierarchy, under the fields that name its edge. The `part-of:` row
-   above says who the parent is; this says what that parent sits in and what else
-   is under this entry, which is the question a bare parent row raises and cannot
-   answer. Absent where there is neither, rather than drawn as one node. #}
+{# The class hierarchy: what the `part-of:` parent above sits in, and what is under this
+   entry. Absent where there is neither. #}
 {% include "edition/_kin.html" %}
 {% for ln in links %}{{ ln | safe }}{% endfor %}
 {% if rec.aliases %}
 <table><tr><th>form</th><th></th>{% if not static %}<th></th>{% endif %}<th></th></tr>
 {% for t in rec.aliases %}
-{# A Tier-1 alias is a lexicon headword too, and the card is where that link
-   lives: in the page text the entity reference is the anchor, because an
-   anchor inside an anchor is not markup HTML has. #}
+{# A Tier-1 alias is a lexicon headword too. The card is where that link lives: in the page
+   text the entity reference is the anchor, and anchors do not nest. #}
 <tr><td>{% if t.lex %}<a class='tier1 lex' data-key='{{ t.lex }}'
         href='{{ base }}/{{ addr.lexicon(t.lex) }}'>{{ t.form }}</a>
     {%- else %}{{ t.form }}{% endif %}</td>
-    {# The language, where the author stated one. Blank is unstated and prints
-       as nothing rather than as "unknown": most of these are the book's own
-       English, and a column of "unknown" would read as a defect per row. #}
+    {# The language, where the author stated one. Blank is unstated, most of these being
+       the book's own English. #}
     <td class='meta'>{{ t.lang_name }}</td>
-    {# Three states, and the middle one is not a shade of the other two: `once`
-       links the first occurrence on a page and leaves the rest bare, which is
-       what a name set thousands of times wants. Spelt out rather than folded
-       into `auto`, since a reader looking at the text wants to know why one
-       "Chukchee" is a link and the next is not. A working column: `edition serve`
-       only. #}
+    {# Three states: `first` links the first occurrence on a page and leaves the rest bare,
+       and is spelt out so a reader can see why one "Chukchee" is a link and the next is
+       not. A working column: `edition serve` only. #}
     {% if not static %}<td>{{ {'all': 'auto', 'first': 'once a page'}.get(t.scope, 'suggest') }}</td>{% endif %}
-    {# The notes carry `[[…]]` too — they are where an author explains *why* a
-       form is suggest-only, and the explanation is almost always "it is also
-       that other entity", which wants to be clickable. #}
-    {# A form lent by a card is the card's to explain, so the row points there. #}
+    {# A form lent by a card is the card's to explain, so the row points there. The notes
+       carry `[[…]]` links too. #}
     <td>{% if t.word %}<a class='ent' data-ref='disambig:{{ t.word }}'
         href='{{ base }}/{{ addr.entity("disambig:" ~ t.word) }}'>the word's card</a>
         {%- else %}{{ t.note_html | safe }}{% endif %}</td></tr>
 {% endfor %}
 </table>
 {% endif %}
-{# Where the entry actually occurs, and the store's whole witness now that
-   `since:` is gone. `linked` rows already carry an @ref; the rest are alias hits
-   nobody has resolved, which is the work outstanding. #}
+{# Where the entry occurs, derived and never authored. `linked` counts already carry an
+   @ref; `unlinked` are alias hits nobody has resolved. #}
 {% if mentions.rows %}
 {# One line: the newline a wrap would put here lands in the rendered text. #}
 <div class='meta' title='{{ mentions.total }} time(s), on {{ mentions.pages }} of the {{ mentions.swept }} page(s) available'>on {{ mentions.pages }} page(s):</div>
@@ -124,8 +106,7 @@
 <div class='meta'>and {{ mentions.pages - (mentions.rows | length) }} more page(s)</div>
 {% endif %}
 {% else %}
-{# A bare zero cannot be told from "never mentioned", and today it means one of
-   two other things entirely. #}
+{# The title says how many pages were looked at: this is not "never mentioned". #}
 <p class='meta' title='on none of the {{ mentions.swept }} page(s) available'>not mentioned</p>
 {% endif %}
 {{ ann.blocks(supplements) }}

@@ -1,15 +1,9 @@
 """`harness geo` — the shape store, and the geometry against what a human wrote.
 
-Two actions, and **neither writes and neither gates**. The store is compiled by
-`tools/build_geo.py` from sources outside the repository, and the one *gate* on
-it — that an entity's `area:` names a shape that exists — belongs to
-`entity check`, which is where every other "this identity resolves" claim
-already lives.
-
-What is here instead is measurement, and the split is the project's usual one:
-resolution is a fact about names and gates; containment is a fact about
-geometry and reports. `verify` cannot say which of two authored facts is wrong
-when they disagree, so it names the pair and stops.
+**No action here writes and none gates.** The store is compiled by `tools/build_geo.py`
+from sources outside the repository, and its one gate, that an entity's `area:` names a
+shape that exists, is `entity check`'s. When two authored facts disagree, `verify` cannot
+say which is wrong, so it names the pair and stops.
 """
 from __future__ import annotations
 
@@ -106,9 +100,8 @@ def run_verify(a) -> int:
     with progress("verifying shapes") as tick:
         r = verify(a.root, tick=tick)
     out(a, r["scope"], name="scope")
-    # First, because it is the only section that needs no shape: it speaks about
-    # every `within:` in the store, where containment can only speak about the
-    # dozen pairs both of whose members somebody drew.
+    # First, because it needs no shape and so covers every `within:` in the store;
+    # containment covers only pairs with both members drawn.
     out(a, r["nesting"], name="nesting", heading=True)
     out(a, r["meridian"], name="meridian", heading=True)
     out(a, r["containment"], name="containment", heading=True)

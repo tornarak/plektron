@@ -1,7 +1,5 @@
-{# A view's account of itself, for a search engine, a link preview and a
-   reference manager. Every value is `web/meta.py`'s, which reads it from the
-   corpus header and the stores; this only prints it. An absent field prints no
-   tag, rather than an empty one that claims there is nothing there. #}
+{# A view's account of itself, for a search engine, a link preview and a reference
+   manager. Every value is `web/meta.py`'s. An absent field prints no tag. #}
 {% if meta.description %}<meta name="description" content="{{ meta.description }}">
 {% endif %}{% if meta.canonical %}<link rel="canonical" href="{{ meta.canonical }}">
 {% endif %}{% for rel, href in meta.links %}<link rel="{{ rel }}" href="{{ href }}">

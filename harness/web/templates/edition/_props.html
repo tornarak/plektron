@@ -1,20 +1,11 @@
-{# Every remaining field of the record, as rows.
+{# Every remaining field of the record, as rows. **An entity file has no invisible
+   fields**: a wrong value that never reaches the page is never noticed. That holds under
+   `edition serve`, where the fields are maintained; a static site leaves out the
+   identifiers and the working notes.
 
-   The rule this exists to keep is that **an entity file has no invisible
-   fields**. A store a human hand-maintains whose values never reach the page is
-   one where a wrong value is never noticed — the same failure as an unratified
-   span rendered like a ratified one, one store over. That holds where the fields
-   are maintained, under `edition serve`; a static site leaves out the identifiers
-   and the working notes a reader has no use for.
-
-   Rows arrive typed (`row.kind`) rather than as pre-built markup, so the
-   escaping stays the template's and a new field cannot smuggle raw HTML in
-   through a value.
-
-   The `contains` row's key is `entries` and not `items`: Jinja resolves
-   `row.items` to the dict *method* before it looks for the key, so the
-   multi-value row silently iterated a bound method. Renamed rather than written
-   as `row['items']`, because the next person to add a row would hit it again. #}
+   Rows arrive typed (`row.kind`) and never as markup, so the escaping stays the
+   template's. A row's list is keyed `entries` and never `items`: Jinja resolves
+   `row.items` to the dict *method*. #}
 {% if props %}
 <table class='props'>
 {% for row in props if not (static and row.working) %}
@@ -36,24 +27,20 @@
   {%- if row.title %}{{ row.title }}
   {%- else %}<span class='dangling'>no such work in the bibliography</span>{% endif %}
 {%- elif row.kind == 'printed' -%}
-  {# `printed` is the record — the block a human keyed off the page, set apart
-     from the parsed fields so the two can be read against each other. #}
+  {# `printed` is the record: the block a human keyed off the page. #}
   <span class='printed' lang='{{ row.lang }}'>{{ row.value }}</span>
   {%- if row.block == 'translation' %} <span class='dim'>(the book's own
   English rendering)</span>{% endif %}
 {%- elif row.kind == 'sourced' -%}
-  {# A value that carries a rank. It is shown, never dropped: a link a model
-     found and nobody opened is a proposal, and a card that printed it bare
-     would be the unmarked-span failure in a second store. #}
+  {# A value that carries a rank, which must be shown: a link a model found and nobody
+     opened is a proposal. #}
   <a href='{{ row.value }}' rel='noreferrer'>{{ row.value }}</a>
   {%- if row.resp %} <span class='resp'>{% if not static %}{{ row.resp }}{%
     elif row.resp != '#ed' %}unchecked{% endif %}</span>{% endif %}
 {%- elif row.kind == 'plain' -%}
   {{ row.value }}
 {%- else -%}
-  {# A kind with no branch used to render as an empty cell, which is the
-     invisible field this file exists to prevent, one level up: the row would
-     be *there*, correctly built, and say nothing. #}
+  {# A kind with no branch must say so, not render as an empty cell. #}
   <span class='dangling'>no template branch for row kind
   '{{ row.kind }}'</span>
 {%- endif -%}

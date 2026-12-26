@@ -1,43 +1,20 @@
 {# The printed Contents as a locator, in the sidebar's column.
 
-   **Not `_toc.html` narrowed.** That partial is the Contents *as a document* —
-   316 rows set the way the book sets them, leaf marks in the margin, the folio
-   hard right. This is a different question asked of the same store: where am I,
-   and what is around me. So every top-level division is shown, and what stands
-   open is the division you are in, unrolled whole — whole because a chapter
-   opened to the one row that matched shows you the row you already had and hides
-   its neighbours, which is the opposite of a locator. An entry or a form asks a
-   third question, where it is talked about, and `_toc_panel` sends only those rows.
+   Every top-level division is shown, and the one you are in stands open, whole. An entry
+   or a form asks where it is talked about, and `_toc_panel` sends only those rows.
 
-   **Only what stands open is rendered.** A shut division's sections used to be
-   served too, folded away, on every page: 316 rows, ~77 KB of an ~80 KB entity
-   page. Nothing can be done with them but open the fold and click through, and
-   clicking through is a new page with a panel of its own, open there. So a shut
-   division is a plain row linking to it, and a page carries its open path —
-   26 rows on a leaf nothing places, ~30–60 on a chapter.
+   **Only what stands open is rendered**: all 316 rows were ~77 KB of an ~80 KB entity
+   page. A shut division is a plain row linking to a page whose own panel is open there.
 
-   The leaf marks are gone: where the printed Contents happened to turn a page is
-   a fact about the binding of the front matter, and it has nothing to say about
-   where you are in chapter XII.
+   **No ids**: on the Contents run this panel renders beside `_toc.html`, whose rows
+   carry the `toc-{id}` anchors. `data-toc` names the entry, which is how `edition.js`
+   finds the row for the heading being read.
 
-   **`<details>` and not a script**, for the map tree's reason: disclosure is what
-   the element is, and folding an open division back up needs nothing more.
-   `edition.js` scrolls the mark into view and follows the reading in a chapter.
-
-   **No ids.** `_toc.html` gives every row its `toc-{id}` anchor, and on the
-   Contents run this panel renders beside it — a second copy of those ids on one
-   page, which is the one thing an id may not be. Nothing links into this panel;
-   the mark is found by its class. `data-toc` names the entry, which is how
-   `edition.js` finds the row for the heading being read.
-
-   Row classes are `_toc.html`'s — `.toc-title`, `.toc-num`, `.page-no` — so the
-   two renderings of one store share their vocabulary and their link rule: live
-   only where a witness places the folio, and where it does not, the title is not
-   a link either. #}
+   Row classes and link rule are `_toc.html`'s: live only where a witness places the
+   folio. #}
 {% import "edition/_bilingual.html" as bi %}
 
-{# The row's own contents, which are the same whether or not it has children.
-   `hits` sits between the title and the folio because it belongs to the heading
+{# The row's own contents. `hits` sits before the folio because it belongs to the heading
    and not to the page the heading starts on. #}
 {% macro label(n) %}
   {% if n.folio_url %}<a class='toc-title plain' href='{{ n.folio_url }}'>{%
@@ -51,11 +28,9 @@
     class='page-no'>{{ n.page_start }}</span>{% endif %}
 {% endmacro %}
 
-{# Recursive, because the outline is. An open row with children is a
-   `<details open>`, and every other row is a plain `<li>`: a childless
-   disclosure triangle is a control that does nothing, and a shut one would fold
-   rows this page does not carry. `.shut` is a division whose sections are not
-   carried, so it keeps a division's weight without a triangle. #}
+{# An open row with children is a `<details open>`, every other row a plain `<li>`. `.shut`
+   is a division whose sections this page does not carry, so it keeps a division's weight
+   without a triangle. #}
 {% macro rows(nodes) %}
 <ul>
 {% for n in nodes %}
@@ -74,12 +49,9 @@
 {% endmacro %}
 
 {{ rows(toc_panel.tree) }}
-{# Said out loud, because an unmarked panel and a panel that could not place this
-   page look identical: 452 of the book's 732 folios have no witness, and a
-   locator that quietly showed nothing would read as "this page is in no
-   chapter". Nothing is interpolated — `toc_containing` refuses an unknown folio
-   rather than naming the nearest heading. The sentence is `_toc_panel`'s,
-   because only the route knows what was being placed. #}
+{# Said out loud, because a panel that could not place this page would read as "this page is
+   in no chapter". `toc_containing` refuses an unknown folio and never names the nearest
+   heading. The sentence is the route's (`_toc_panel`). #}
 {% if toc_panel.note %}
 <p class='meta panel-note'>{{ toc_panel.note }}</p>
 {% endif %}

@@ -1,29 +1,25 @@
 """Zones by rule off a text layer: `harness zones propose`.
 
-The 1900 «Матеріалы» is set formulaically enough that its zones can be derived
-from the rows its PDF's own OCR layer carries (`ocr import`, `mz/ocr/`), so no
-segmenter is trained on it and none is keyed from scratch (docs/multitext.md,
-"Zoning by rule"). This is that rule. Its output is `#mz` with `kind: rule`, and
-it reaches `gt/zones/` only when the editor saves the page in `zones edit`.
+The 1900 «Матеріалы»'s zones, derived from the rows of its PDF's own OCR layer (`ocr
+import`, `mz/ocr/`; docs/multitext.md, "Zoning by rule"). The output is `#mz` with
+`kind: rule`, and reaches `gt/zones/` only when the editor saves the page in `zones
+edit`.
 
-**Two column measures, kept apart.** The *row column* is measured off the rows'
-own left edges and is the reference for everything that is a fact about the rows:
-a margin number, the indent, centring, a row too wide to be one line, the gutter
-search. The *zone x* is `zones.page_windows`, the ink-anchored window `zones
-check` holds every zone to, so the check judges this output by its own standard.
-The rows sit on the ink, so the two differ by the window's own `ink_pad_left`;
-the report gives it as `offset` and nothing gates on it.
+**Two column measures, kept apart.** The *row column* is measured off the rows' own
+left edges and is the reference for every fact about the rows: a margin number, the
+indent, centring, a row too wide to be one line, the gutter search. The *zone x* is
+`zones.page_windows`, the ink-anchored window `zones check` holds every zone to. The two
+differ by the window's `ink_pad_left`; the report gives it as `offset` and nothing gates
+on it.
 
-**A line, not a row, is the unit.** The layer sometimes leaves two rows on one
-printed line: the running head's `В.` set in another size, a line number, a row
-broken in two. Rows whose vertical centres fall within half the smaller height of
-each other are one line. Two full lines whose font-metric boxes overlap (a quote
-mark or an accent makes a box ~150 px tall against ~100) are not merged, and
-where two bands' lines overlap the boundary goes at the midpoint.
+**A line, not a row, is the unit.** The layer can leave two rows on one printed line: the
+running head's `В.` in another size, a line number, a row broken in two. Rows whose
+vertical centres fall within half the smaller height of each other are one line. Two full
+lines whose font-metric boxes merely overlap are not merged; where two bands' lines
+overlap the boundary goes at the midpoint.
 
-**What the rule will not do** is split a row it cannot read as one line, or
-invent a zone for ink no row accounts for. The first is reported as `unzoned`; the
-second is `zones check`'s uncovered-ink finding.
+**The rule never** splits a row it cannot read as one line (reported as `unzoned`) or
+invents a zone for ink no row accounts for (`zones check`'s uncovered-ink finding).
 
 `derive` is pure, rows and a mask in, bands out, so its tests need no store.
 """
@@ -73,11 +69,9 @@ DISCARD = DISCARD_ZONE
 
 _ALNUM = re.compile(r"[^\W_]")
 _LONE_NUMBER = re.compile(r"^\s*\d+\s*$")
-# A margin mark: a token of at most three characters joined to a row that
-# overhangs the column on that side. The overhang is the witness, since no word of
-# the text reaches past the column; the token is whatever the layer made of the
-# mark. Mostly a line number, often misread (`зо` for 30, `5.`, `-70`), and
-# otherwise a speck or a bracket the layer joined to the row (`/`, `}`, `L`, `T`).
+# A margin mark: a token of at most three characters joined to a row that overhangs the
+# column on that side. The overhang is the witness, since no word of the text reaches past
+# the column. Mostly a line number, often misread (`зо` for 30, `-70`), else a speck.
 _LEAD_MARK = re.compile(r"^\s*(\S{1,3})\s+\S")
 _TRAIL_MARK = re.compile(r"\S\s+(\S{1,3})\s*$")
 _DIGIT = re.compile(r"\d")
@@ -185,11 +179,9 @@ def _rule(ink, y0: int, y1: int, lo: int, hi: int, bridge: int,
     `(length, start x)`, breaks of at most `bridge` px closed and at least `fill`
     of it inked. `(0, 0)` if none.
 
-    The bridge is for a rule the scan broke, which the measurement found on
-    several footnote rules. It closes the white between letters too, so a long
-    word in close bold type bridges into a run as long as a footnote rule
-    (`1-179`); the fill is what parts them. A rule is solid but for its breaks,
-    and a row of type is white between its letters.
+    The bridge is for a rule the scan broke. It closes the white between letters too, so
+    a long word in close bold type bridges into a run as long as a footnote rule
+    (`1-179`); the fill parts them.
 
     `band` takes that many pixel rows together, inked where any is: a skewed rule
     is solid over a few rows and in pieces on every one (`1-058`).
@@ -235,17 +227,14 @@ def chukchi_bands(bands: list[dict], stream_ys: list[int],
     """The bands of a Section I page's Chukchi stream, which is not transcribed
     (the editor, 2026-11-16), as indices into `bands` (sorted by top).
 
-    **Walked up from the stream rule, by label and position alone.** Everything
-    above the rule is not Chukchi: a page that finishes one text's Russian notes
-    and opens the next sets the notes above it too (`1-100`). So, from the
-    rule upward: one Other band directly on it is passed over, since the
-    «Записано…» line sits there (`1-060`), and no more than one, since a parallel
-    block on the rule is Other too and above it lie its heading and the previous
-    text's Russian notes (`1-172`, `1-178`); then the run of body bands is
-    the stream, ending at the next band that is not one (the text's title, its
-    number, the running head). A stream broken by a heading of its own ends early,
-    which leaves Chukchi kept rather than Russian discarded; the reviewer finishes it.
-    Each rule is walked from, and no walk crosses the rule above it.
+    **Walked up from each stream rule, by label and position alone**, since not
+    everything above the rule is Chukchi: the previous text's Russian notes can stand
+    there too (`1-100`). One Other band directly on the rule is passed over, the
+    «Записано…» line (`1-060`), and no more than one: a parallel block on the rule is
+    Other too, and above it lie its heading and those notes (`1-172`, `1-178`). Then the
+    run of body bands is the stream, ending at the next band that is not one. A stream
+    broken by a heading of its own ends early, which leaves Chukchi kept rather than
+    Russian discarded; the reviewer finishes it. No walk crosses the rule above it.
 
     `native_parallel` names the parallel-column blocks known to be Chukchi in
     both columns (women's and men's pronunciation, Radloff's spelling beside
@@ -278,8 +267,8 @@ def derive(recs: list[dict], x0: int, measure: int, ink, cfg: dict) -> Derived:
 
     `x0` is the row column's left edge (`row_column`), `measure` the book's
     column width, `ink` the page's boolean mask in the rows' pixel space, `cfg`
-    the loaded zone config. Each line is
-    claimed once, in the order below; a later step sees only what is left.
+    the loaded zone config. Each line is claimed once, in the order below; a later step
+    sees only what is left.
     """
     t = cfg["text_rule"]
     tol = float(cfg["width_tolerance_px"])
@@ -287,8 +276,7 @@ def derive(recs: list[dict], x0: int, measure: int, ink, cfg: dict) -> Derived:
     centre = x0 + measure / 2
     out = Derived()
 
-    # Specks first: a row with no letter or digit is a mark the layer read as text
-    # (`/`, `.`, `-`), and left in it would cut every gap it sits in.
+    # Specks first: a row with no letter or digit would cut every gap it sits in.
     rows = []
     for ln in _rows(recs):
         if not _ALNUM.search(ln.text):
@@ -329,10 +317,8 @@ def derive(recs: list[dict], x0: int, measure: int, ink, cfg: dict) -> Derived:
         else:
             break
 
-    # Small marks with a letter in them: a stray `A`, a superscript call `1` on a
-    # row of its own, a glyph from another script. After the foot, whose
-    # signatures are as short; left in, one cuts a gap or becomes a band inside
-    # its neighbour's extent.
+    # Small marks with a letter in them: a stray `A`, a superscript call `1` on a row of
+    # its own. After the foot, whose signatures are as short.
     small = t["speck_max_px"]
     kept: list[Line] = []
     for ln in lines:
@@ -343,11 +329,9 @@ def derive(recs: list[dict], x0: int, measure: int, ink, cfg: dict) -> Derived:
             kept.append(ln)
     lines = kept
 
-    # The printed rule between each two lines, if any: the longest horizontal ink
-    # run from the upper line's centre to the lower's, breaks bridged. Centre to
-    # centre, because the layer's boxes drift against the ink and can close the
-    # white a rule sits in (`1-387`: 10 px between the boxes either side of the
-    # footnote rule), and half a line of type never makes a run this long.
+    # The printed rule between each two lines, if any. Searched centre to centre, because
+    # the layer's boxes drift against the ink and can close the white a rule sits in
+    # (`1-387`); half a line of type never makes a run this long.
     bridge, fill = int(t["rule_bridge_px"]), float(t["rule_fill_min"])
     between = [_rule(ink, int(a.cy), int(b.cy), x0 - pad, x1 + pad, bridge, fill)
                for a, b in zip(lines, lines[1:], strict=False)]
@@ -374,10 +358,9 @@ def derive(recs: list[dict], x0: int, measure: int, ink, cfg: dict) -> Derived:
     def footrule(k: int) -> bool:
         return footshape(rules[k])
 
-    # Footnotes: the segment under a footnote rule, and all after it. The rule is
-    # the measurement and the only one: what the first line says is not asked
-    # (the layer misreads `1)`, and a document a note introduces opens with none,
-    # `1-049`), and a footnote block with no rule over it is the reviewer's.
+    # Footnotes: the segment under a footnote rule, and all after it. What the first line
+    # says is never asked (the layer misreads `1)`, and a document a note introduces opens
+    # with none, `1-049`); a footnote block with no rule over it is the reviewer's.
     notes: list[Line] = []
     ruled = next((k for k in range(1, len(segs)) if footrule(k)), None)
     if ruled is not None:
@@ -432,9 +415,8 @@ def derive(recs: list[dict], x0: int, measure: int, ink, cfg: dict) -> Derived:
                 and abs((a + b) / 2 - centre) <= t["centre_tol"]:
             kinds[k] = "heading"
 
-    # A band starts at an indent and nowhere else in a run. What the text says is
-    # not read: a Примѣчанія note's printed opener, a colophon, a title are the
-    # reviewer's to judge against the rulings (2026-11-15, rules are measurement).
+    # A band starts at an indent and nowhere else in a run. What the text says is never
+    # read: a note's printed opener, a colophon, a title are the reviewer's to judge.
     flagged: set[str] = set()
     body_seen = False
 
@@ -469,8 +451,6 @@ def derive(recs: list[dict], x0: int, measure: int, ink, cfg: dict) -> Derived:
             flush()
             out.bands.append(_band(OTHER, [ln]))
             continue
-        # Fresh: nothing is open, because a gap, a heading, a parallel block or an
-        # unzoned line has just closed it.
         fresh = opens or not cur
         if indented(ln):
             flush()
@@ -519,9 +499,8 @@ def derive(recs: list[dict], x0: int, measure: int, ink, cfg: dict) -> Derived:
         if a["y1"] > b["y0"]:
             mid = (a["y1"] + b["y0"]) // 2
             a["y1"], b["y0"] = mid, mid
-    # A band under the store's minimum height grows to it, into the white either
-    # side and never past a neighbour: a signature set small (`II`, 54 px on
-    # `1-029`) is a zone the gate would otherwise refuse for its type size.
+    # A band under the store's minimum height grows to it, never past a neighbour: the
+    # gate would refuse a signature set small (`II`, 54 px on `1-029`).
     min_h = int(cfg.get("min_zone_h_px", 0))
     for i, b in enumerate(out.bands):
         need = min_h - (b["y1"] - b["y0"])
@@ -540,12 +519,9 @@ def missing_lines(ref: str, zones: list[dict], root: Path, cfg: dict,
                   windows: list[dict], ink) -> list[dict]:
     """Ink in the column no zone covers that looks like a printed line.
 
-    `zones.uncovered_ink` reports every such band, and most are not lines: the
-    leaf's own edge at the foot of the raster, a printed rule between two zones,
-    a margin mark. A line the text layer has no row for is what the rule cannot
-    zone and the review pass must be shown (`1-092`'s title, `1-226`'s source
-    note). So: a band at least `missing_min_h` tall, touching neither end of the
-    raster, and holding no run a printed rule makes.
+    A line the text layer has no row for is what the rule cannot zone and the review pass
+    must be shown (`1-092`'s title, `1-226`'s source note). These are
+    `zones.uncovered_ink`'s bands less the ones `mark_reason` accounts for.
     """
     out = []
     for b in zmod.uncovered_ink(ref, zones, root, cfg, windows, ink):
@@ -560,12 +536,10 @@ def missing_lines(ref: str, zones: list[dict], root: Path, cfg: dict,
 def mark_reason(b: dict, ink, cfg: dict) -> str:
     """Why a band of uncovered ink is not a printed line, or `""` if it may be one.
 
-    A measurement, the same three `missing_lines` makes: shorter than a line
-    (`missing_min_h`), touching the raster's top or bottom (`missing_edge_px`,
-    the leaf's edge), or holding a printed rule. `zones check` sets such a band
-    aside as a `mark` rather than raising it (the editor, 2026-11-15): over the
-    Materials' 169 keyed pages with uncovered ink, 188 of 189 bands were blots,
-    dividers or scan edges, and the one left was a smudge.
+    Shorter than a line (`missing_min_h`), touching the raster's top or bottom
+    (`missing_edge_px`, the leaf's edge), or holding a printed rule. `zones check` sets
+    such a band aside as a `mark` rather than raising it (the editor, 2026-11-15): on the
+    Materials' keyed pages every one was a blot, a divider, a scan edge or a smudge.
     """
     t = cfg["text_rule"]
     h = ink.shape[0]
@@ -682,11 +656,9 @@ def discard(ref: str, root: Path = Path("."), cfg: dict | None = None,
             parallel: bool = False) -> dict:
     """Relabel a saved `gt/zones/` page's Chukchi body bands as DiscardZone.
 
-    The same measurement `derive` applies to `mz/zones/` (`chukchi_bands`), brought
-    to a page the editor saved before the type existed. Every other band is left
-    as saved. Under
-    `commit` the page goes through `save_zones`, so it gets `.prev` and a journal
-    line like any save.
+    The same measurement `derive` applies to `mz/zones/` (`chukchi_bands`). Every other
+    band is left as saved. Under `commit` the page goes through `save_zones`, so it gets
+    `.prev` and a journal line like any save.
     """
     from .lines import ink_mask, page_lines
 

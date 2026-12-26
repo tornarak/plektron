@@ -1,17 +1,13 @@
 """The editor's notes in a translated text: inline, in the English, where they apply.
 
-**Not annotations, and not a translator's note.** An annotation links a page to
-something outside it, a source, a film, the state of a question (`annotations`).
-A translator's note is the model's, inside its English (`translation.TR_NOTE`),
-and goes wherever the English goes. An editor's note is the editor's reading of
-the story: that the Chukchi year turns in autumn, what `Ai'wan` names. It must
-outlive every revision of the English, so it lives here, in a store of its own,
+**Not annotations** (`annotations`), which link a page to something outside it, **and not a
+translator's note** (`translation.TR_NOTE`), which is the model's, inside its English. An
+editor's note must outlive every revision of the English, so it has a store of its own
 and is laid into the English only when the page is drawn (`lay`).
 
-**Placed by a phrase of the English, and reported when the English loses it.**
-A row names its unit (`src`, the digest the translation files it under) and the
-English it follows (`after`). Revise the English so the phrase is gone and the
-note is not dropped: it sets at the unit's end, and `check` lists it as
+**Placed by a phrase of the English.** A row names its unit (`src`, the digest the
+translation files it under) and the English it follows (`after`). If a revision loses the
+phrase the note is never dropped: it sets at the unit's end, and `check` lists it as
 `unplaced`, for the editor to re-anchor.
 
 **Ranked as the rulings are.** `status` `ratified` is the editor's own (`by` `ed`)
@@ -82,9 +78,9 @@ def lay(en: str, notes: list[Note]) -> str:
     """`en` with each note set after its phrase, or at the end where the phrase is
     gone. Laid in file order, each after the first occurrence of its phrase.
 
-    **The place decides the paragraph, not the spot**: the view sets a note after
-    the paragraph it falls in (the editor, 2026-12-24: inline was too
-    distracting), so the marker carries its phrase, `‹…›`, for the view to quote."""
+    **The place decides the paragraph, not the spot**: the view sets a note after the
+    paragraph it falls in, so the marker carries its phrase, `‹…›`, for the view to
+    quote."""
     from .translation import end_of
     for n in notes:
         end = end_of(en, n.after) if n.after else -1
@@ -99,9 +95,9 @@ def lay(en: str, notes: list[Note]) -> str:
 
 
 def check(root: Path, ref: str, english: dict[str, str]) -> dict:
-    """The page's notes against its English: `unplaced` where a phrase is no longer
-    there, `orphaned` where the unit itself is gone. Both report, never gate: the
-    note is the editor's and stays until the editor moves it."""
+    """The page's notes against its English: `unplaced` where the phrase is gone,
+    `orphaned` where the unit itself is. Both report, never gate: the note stays until the
+    editor moves it."""
     from .translation import end_of
     notes = load(root, ref)
     unplaced = [{"src": n.src, "after": n.after} for n in notes

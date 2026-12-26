@@ -1,22 +1,15 @@
 """What a reading-view page says about itself in its `<head>`: a description, its
 canonical address, a link preview, citation tags and schema.org JSON-LD.
 
-**Everything is read, nothing is stated here.** The book's title, author, imprint,
-series, part dates, the licences and the address the edition is published at all
-come from the corpus teiHeader, through `stores.work`; the picture is the text's
-one declared `image`. A text whose header lacks a field emits no tag for it,
-rather than one built from a default — a citation tag that names the wrong year
-is fluent nonsense in exactly the place a reader trusts most.
+**Everything about the book is read from the corpus teiHeader**, through `stores.work`: a
+field the header lacks emits no tag, never one built from a default.
 
-**A page number is cited only where a page recorded its folio**, and a chapter's
-first and last page only where its own first and last text leaves did. The folio
-propagates through the seam ledger and nothing infers it (CLAUDE.md, page refs),
-so a span with a missing end says nothing about that end.
+**A page number is cited only where a page recorded its folio**, and a chapter's first
+and last page only where its own first and last text leaves did. Nothing infers a folio
+(CLAUDE.md, page refs).
 
-**Absolute addresses only for a published text.** The canonical URL is the
-header's `<ptr>` and the text's `site_base`, which is right on the host and on a
-workstation alike — but only a text whose manifest says `publish` is at that
-address, so an unpublished one carries none.
+**Absolute addresses only for a published text**: the header's `<ptr>` and the text's
+`site_base`, and only where the manifest says `publish`.
 """
 from __future__ import annotations
 
@@ -31,8 +24,8 @@ from ..entities import GEO_CLASSES, UNWRITTEN
 
 #: Roughly what a search result shows. Cut at a word, not mid-word.
 DESC_LEN = 160
-#: The site's own name, for `og:site_name`, as the header's `<authority>` gives it
-#: being one text's and not the site's.
+#: The site's own name, for `og:site_name`. A constant because a header's `<authority>`
+#: is one text's.
 SITE_NAME = "Plectrum Press"
 
 #: Entity class → schema.org type. Only where the class says what the thing is;
@@ -92,8 +85,8 @@ def _book(work: dict) -> dict:
     if work.get("publishers"):
         book["publisher"] = [{"@type": "Organization", "name": p} for p in work["publishers"]]
     if work.get("date"):
-        # The volume's range, verbatim: schema.org has no range for `datePublished`,
-        # and one year of the three would be a claim the title page does not make.
+        # The volume's range, verbatim: `datePublished` takes no range, and one year of
+        # it would be a claim the title page does not make.
         book["dateCreated"] = work["date"]
     if work.get("series"):
         book["isPartOf"] = [{"@type": "PublicationVolume", "volumeNumber": s["volume"],
@@ -120,9 +113,8 @@ def head(root: Path, work: dict, path: str, base: str, *, title: str,
     asks for citation tags: `{title, refs, folios}`, the view's own title and its
     text leaves' refs and recorded folios, in order. `entity` is a store record.
     `links` is `rel → href` for `<link>`s: prev, next, up. `image` is the view's
-    picture, `{src, alt}` with `src` under the text's base or absolute, and none
-    by default: **a view names its own picture or has none**, since the text's
-    on every view said every page was about one winter house.
+    picture, `{src, alt}` with `src` under the text's base or absolute: **a view names
+    its own picture or has none**, never the text's.
     """
     origin = work.get("origin") if layout.publish(root) else ""
     rel = path[len(base):] if base and path.startswith(base) else path
@@ -236,8 +228,7 @@ def _plain(md: str) -> str:
     return re.sub(r"[*_`]", "", md)
 
 
-#: What an entry is, by its class, as the first line of its description: the one
-#: thing every entry can say, written or not.
+#: What an entry is, by its class, as the first line of its description.
 KINDS = {"person": "Person", "people": "People", "place": "Place",
          "land": "Land region", "water": "Body of water", "river": "River",
          "animal": "Animal", "being": "Being", "event": "Event",

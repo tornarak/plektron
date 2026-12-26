@@ -86,10 +86,8 @@ def build_parser() -> click.Group:
     """The whole two-tier command tree. Separate from `main` so the surface test
     can walk it without running anything.
 
-    **`invoke_without_command` plus an explicit refusal**, rather than click's
-    `no_args_is_help`. That prints help and exits 0, where argparse exits 2 for a
-    missing required subcommand — and a bare `harness` that looks successful is a
-    script's silent no-op. `UsageError` restores the 2.
+    **`invoke_without_command` plus an explicit refusal**, not click's `no_args_is_help`,
+    which exits 0: a bare `harness` must exit 2.
     """
     @click.pass_context
     def root(ctx, **_):
@@ -101,16 +99,13 @@ def build_parser() -> click.Group:
                       params=globals_params(),
                       constraints=[exclusive("json", "toon")],
                       invoke_without_command=True, no_args_is_help=False)
-    # **The three sections are the ones this repo's own docs already draw.** A
-    # heading invented here would teach a reader a distinction the code does not
-    # make, which is worse than an alphabetical list.
+    # The three sections are the ones this repo's own docs draw.
     for title in ("The passes", "Apparatus and reports", "Whole-corpus"):
         cli.add_section(cloup.Section(title))
     for mod in GROUPS:
         mod.register(cli)
-    # Constraints name parameters that only exist once every `opt`/`arg` has run,
-    # so they are bound here rather than at construction. One walk, so an action
-    # cannot be declared without them.
+    # Constraints name parameters that only exist once every `opt`/`arg` has run, so they
+    # are bound here rather than at construction.
     for cmd in _actions(cli).values():
         seal(cmd)
     return _with_tui(cli)
@@ -119,12 +114,8 @@ def build_parser() -> click.Group:
 def _with_tui(cli: click.Group) -> click.Group:
     """`harness tui`, if `trogon` happens to be installed.
 
-    A form-filling terminal UI over the whole command tree, built by introspecting
-    it — verified to walk this one, options, arguments and choices included. It is
-    **not** a declared dependency: it pulls `textual`, which is a lot of weight for
-    a convenience, and it has not had a release since 2024-10. Guarded rather than
-    required, so `uv run --with trogon harness tui` is the whole cost of trying it
-    and nothing changes for anyone who does not.
+    A form-filling terminal UI over the whole command tree. **Not** a declared dependency,
+    since it pulls in `textual`: `uv run --with trogon harness tui` tries it.
     """
     try:
         from trogon import tui
@@ -137,24 +128,18 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     cli = build_parser()
 
-    # The rename trap runs before parsing, so a retired spelling gets told where
-    # its command went rather than `No such command` or `no such option`. It is
-    # handed the tree's own surface — action names *and* each action's real flags —
-    # because both are needed to tell an old form from a new one: `--ink` is a
-    # retired `zones` flag and a live `zones check` flag, while `--from` is retired
-    # under a live `ocr lines`. Skipped when the user is asking for help, which is
-    # the one case where the listing itself answers.
+    # The rename trap runs before parsing, so a retired spelling gets told where its command
+    # went. It needs the tree's own action names *and* flags to tell an old form from a new
+    # one: `--ink` is a retired `zones` flag and a live `zones check` flag.
     if not any(t in ("-h", "--help") for t in argv):
         new = check_renamed(argv, walk_surface(cli))
         if new:
             return die_renamed(new)
 
     try:
-        # `standalone_mode=False` so a command's return value reaches us as the
-        # exit code and click does not call `sys.exit` out from under the caller —
-        # `main` is a function the tests drive directly, not only a console script.
-        # The pager and the `--json` flush live in the per-action callback rather
-        # than here, since that is where the parsed namespace exists.
+        # `standalone_mode=False` so a command's return value reaches us as the exit code
+        # and click does not call `sys.exit`: the tests call `main` directly. The pager and
+        # the `--json` flush live in the per-action callback.
         return cli.main(argv, prog_name="harness", standalone_mode=False) or 0
     except click.ClickException as e:
         e.show()
@@ -166,22 +151,16 @@ def main(argv=None):
         print("Aborted.", file=sys.stderr)
         return 1
     except (ValueError, FileNotFoundError, KeyError, OSError) as e:
-        # `OSError` covers the parsers, which raise it rather than
-        # `FileNotFoundError` for a missing file — `etree.parse` on an absent ALTO
-        # is the common one. It reached the user as a twenty-line traceback while
-        # every action named one page; naming several makes a mid-list absence
-        # ordinary, and a traceback there says nothing a message could not.
+        # `OSError` covers the parsers: `etree.parse` raises it, not `FileNotFoundError`,
+        # for a missing file.
         #
-        # Notes are printed because that is where the *page* is. `parallel.pmap`
-        # attaches the item it was working on rather than re-raising a new
-        # exception, so that these four `except` clauses still catch what they were
-        # written for; dropping the note here would throw away the half of the
-        # message that says which of 832 pages failed.
+        # Notes are printed because that is where the *page* is: `parallel.pmap` attaches
+        # the item it was working on.
         note = "; ".join(getattr(e, "__notes__", ()) or ())
         print(f"ERROR: {e}{f' ({note})' if note else ''}", file=sys.stderr)
         return 2
     except etree.XMLSyntaxError as e:
-        # A page file cut short. lxml's error is a `SyntaxError`, so it passed the
-        # clause above and arrived as a traceback; the file is all a reader needs.
+        # A page file cut short. lxml's error is a `SyntaxError`, which the clause above
+        # does not catch.
         print(f"ERROR: {e.filename or 'an XML file'} is damaged: {e.msg}", file=sys.stderr)
         return 2

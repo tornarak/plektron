@@ -23,13 +23,11 @@ HOST = "127.0.0.1"
 def bind(port: int) -> socket.socket:
     """One listening socket on loopback.
 
-    **Loopback only, and it is the shell's job rather than any editor's** —
-    these serve unpublished editorial work and have no business being reachable.
-    Put here so a fifth editor cannot forget it.
+    **Loopback only**: these serve unpublished editorial work.
 
-    `SO_REUSEADDR` so a restart inside the TIME_WAIT window is not refused;
-    deliberately *not* `SO_REUSEPORT`, which would let two servers silently share
-    a port and answer alternate requests from different stores.
+    `SO_REUSEADDR` so a restart inside the TIME_WAIT window is not refused; *never*
+    `SO_REUSEPORT`, which would let two servers silently share a port and answer
+    alternate requests from different stores.
     """
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -40,12 +38,8 @@ def bind(port: int) -> socket.socket:
 
 
 def url_for(editor: str, path: str = "", port: int | None = None) -> str:
-    """`port` overrides the registered default.
-
-    It has to be overridable, and the reason is a bug this shape already had: a
-    `--port` on the command line changed which socket was bound but not the URL
-    printed and opened, so the banner named a port nothing was listening on.
-    """
+    """An editor's address. `port` overrides the registered default, and must be passed
+    wherever `--port` moved the bind."""
     ed = load_editors()[editor]
     return f"http://{HOST}:{port or ed.port}/{ed.name}{path or ed.home}"
 
@@ -54,22 +48,17 @@ def handoff(editor: str, session: dict, open_at: str = "",
             port: int | None = None, root: Path | None = None) -> str | None:
     """Give a running server this invocation's work; return the URL, or None.
 
-    Returns None when nothing is listening, which is the caller's signal to start
-    the process itself. Anything else — a connection that opens but does not
-    answer, an answer that is not ours — returns None too and lets the bind
-    fail with a real error, because a port held by something unknown is not a
-    server we should be handing sessions to.
+    None is the caller's signal to start the process itself. A port held by something
+    that does not answer as ours returns None too, and the bind then fails with a real
+    error.
 
-    **A server for another text exits 2 here**, naming both roots. Returning
-    None would fall through to a bind that fails on the held port with a message
-    about ports, when what is wrong is which text the running server is for.
+    **A server for another text exits 2 here**, naming both roots, since a failed bind
+    would only complain about the port.
     """
     ed = load_editors().get(editor)
     if ed is None:
         return None
-    # The port actually asked for, not the registered default — a `--port` that
-    # moved the bind but not the probe would look for the running server in the
-    # wrong place and always conclude there wasn't one.
+    # The port actually asked for, not the registered default.
     at = port or ed.port
     body = json.dumps({"session": session, "open_at": open_at,
                        "root": str(Path(root).resolve()) if root else ""}
@@ -103,20 +92,14 @@ def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
           open_at: str = "", ports: dict[str, int] | None = None) -> None:
     """Bind every registered editor's port and serve them all from one process.
 
-    **`banner` is printed line-buffered**, and that is not cosmetic: these are
-    long-running and almost always backgrounded with stdout redirected to a
-    file, where Python block-buffers — so the URL, the one line the caller is
-    waiting for, sat in a buffer until the process exited. A server that has not
-    printed its address is indistinguishable from one that failed to start, and
-    these never exit on their own.
+    **`banner` is printed line-buffered**: these are usually backgrounded with stdout
+    redirected to a file, where Python block-buffers, and the URL would sit in the buffer
+    until the process exits.
     """
     sessions = sessions or Sessions(root=Path(root))
     app = create_app(root, sessions, editor=editor)
 
-    # The registered editors' ports, which is all four now that every editor is
-    # here. Derived from the registry rather than written as a literal, so a port
-    # we do not serve is never grabbed — the property that let the four move over
-    # one at a time.
+    # From the registry, so a port we do not serve is never grabbed.
     want = {name: (ports or {}).get(name, ed.port)
             for name, ed in load_editors().items()}
     socks = []

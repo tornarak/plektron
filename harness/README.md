@@ -496,7 +496,7 @@ link ordinary German.
 **`ipa.py`** — a keyed Bogoras form to imputed IPA, by rule. Reads no scan and
 proposes no glyph, so the firewall is not what it answers to; what it answers to is
 fluent nonsense, which is why a character with no row makes the whole form
-`partial` and is *named* rather than skipped. Five sorts have a gloss in the p. 10
+`partial` and is *named* rather than skipped. Four sorts have a gloss in the p. 10
 key and no IPA value, and turning a gloss into a symbol is a judgement.
 
 **`speech.py`** — that IPA to a WAV, by shelling out to `espeak-ng`. Lifted from the

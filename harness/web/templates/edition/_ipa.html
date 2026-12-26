@@ -1,16 +1,9 @@
-{# The imputed IPA, its speaker, and what is wrong with it.
+{# The imputed IPA and its speaker. **Everything in this block must be labelled, and
+   nothing in it is evidence**: the IPA is a rule table applied to a keyed form
+   (`ipa.py`), and the audio is espeak-ng reading those phonemes with no Chukchi voice.
 
-   **Everything in this block is labelled and nothing in it is evidence.** The
-   IPA is a rule table applied to a keyed form (`ipa.py`) and the audio is
-   espeak-ng reading those phonemes with no Chukchi voice behind it, so the row
-   is two guesses deep and says so where a reader will see it rather than in a
-   page nobody opens.
-
-   A partial imputation is withheld, and the characters that fell through are
-   named, which says what is true: the table does not reach one of the form's
-   letters. It does not say the form is unpronounceable. Shown, a partial one
-   carried those characters between the slashes, and a Cyrillic form became a
-   Russian spelling labelled as IPA. #}
+   A partial imputation is withheld and the characters the table does not reach are named:
+   shown, it would carry them between the slashes, a Cyrillic spelling labelled as IPA. #}
 {% if ipa %}
 {% if ipa.value %}
 <div class='ipa'>

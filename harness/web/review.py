@@ -1,14 +1,8 @@
 """Routes for the adjudication queue, `harness ocr review`.
 
-The judgement stays in `harness/review.py`: what a span is, what a decision
-means, and the guard that a save names the page it belongs to. What moved here
-is the routing, and what moved to `templates/review/page.html` is the markup.
-
-**The crops are a route now.** They are files on disk under
-`review/<ref>/crops/`, one PNG per line, and they were base64'd into a `<style>`
-block — 311 KB on 1-021, re-sent uncached on every navigation — because the old
-handler had exactly one image route and no way to address one. That is the whole
-reason the inlining existed, and it goes away with the constraint.
+The judgement is `harness/review.py`'s: what a span is, what a decision means, and the
+guard that a save names the page it belongs to. The markup is
+`templates/review/page.html`.
 """
 from __future__ import annotations
 
@@ -39,9 +33,8 @@ def _root(request: Request) -> Path:
 
 
 def _store(request: Request) -> str:
-    """The store this session was opened on. `run_review` always sets it; a
-    session without one is a server bug, and reading `""` in its place would
-    build a path into the repo root and blame the page."""
+    """The store this session was opened on, which `run_review` always sets. Never
+    defaulted: `""` would build a path into the repo root and blame the page."""
     store = _session(request).get("store")
     if not store:
         raise HTTPException(500, "no store in this session — a review session is "
@@ -56,23 +49,17 @@ def _queue(request: Request) -> list[str]:
 def _state(request: Request) -> list[dict]:
     """**Adjudicated-ness is read off the disk, never held in memory.**
 
-    A page is done when its `decision.json` exists, which is a fact
-    `save_decisions` establishes and a reload, a second tab, a back button or a
-    restart cannot contradict. The alternative — a set of finished refs in this
-    process — is state the browser can disagree with, and the disagreement would
-    express itself as the server writing one page's adjudicated text into
-    another page's file.
+    A page is done when its `decision.json` exists. A set of finished refs in this
+    process is state a reload, a second tab or a back button can contradict, and the
+    result would be one page's adjudicated text written into another's file.
     """
     root = _root(request)
     return [{"ref": r, "done": rv.adjudicated(r, root)} for r in _queue(request)]
 
 
 def _in_queue(request: Request, ref: str) -> str:
-    """Only refs this session was asked for.
-
-    Not a security boundary — it is loopback — but a URL naming a page nobody
-    queued would render a review whose Done button belongs to another session.
-    """
+    """The normalized ref, or 404 for one this session was not asked for, whose Done
+    button would belong to another session."""
     try:
         r = norm_ref(ref)
     except ValueError:
@@ -97,10 +84,8 @@ def _render(request: Request, ref: str):
 
 @router.get("/")
 def index(request: Request):
-    """Bare `/` is "wherever this session is up to": the first page still wanting
-    a decision, falling back to the first page when every one already has them —
-    a session opened over finished work must still show something rather than
-    404."""
+    """The first page still wanting a decision, else the first page, so a session
+    opened over finished work still shows something."""
     state = _state(request)
     if not state:
         raise HTTPException(404, "no review session — start one with "
@@ -148,13 +133,8 @@ def scan(request: Request, ref: str):
 
 @router.get("/crop/{ref}/{name}")
 def crop(request: Request, ref: str, name: str):
-    """One line's crop, off disk.
-
-    Matched against the directory's own listing rather than sanitized, in the
-    shape the other editors use: nothing here depends on having thought of every
-    escape. `FileResponse` sets the validators, so the second visit to a page is
-    free where the base64 version re-sent every crop every time.
-    """
+    """One line's crop, off disk. The name is matched against the directory's own
+    listing, not sanitized, so nothing depends on having thought of every escape."""
     r = _in_queue(request, ref)
     d = crops_dir(r, _root(request))
     p = d / name
@@ -166,19 +146,14 @@ def crop(request: Request, ref: str, name: str):
 class Save(BaseModel):
     """The page says which ref it is, and the server writes where it is told.
 
-    `ref` is required rather than defaulted to "the current page": a current page
-    is state the browser can contradict — a second tab, a back button, a reload
-    after navigating — and the failure it would produce is one page's adjudicated
-    text written into another's `decision.json`. That is the session-restore
-    incident, and this field is the guard against it.
+    `ref` is required, never defaulted to "the current page", for `_state`'s reason:
+    a stale tab would write its text into another page's `decision.json`.
     """
 
     ref: str
     lines: dict = Field(default_factory=dict)
-    #: "I mean to clear this page's adjudication." Never sent by the page — no
-    #: workflow clears a decision file — so it exists to make the store's refusal
-    #: overridable by a caller that means it, and to keep an empty payload from
-    #: meaning it by accident.
+    #: "I mean to clear this page's adjudication." Never sent by the page: it lets a
+    #: caller that means it override the store's refusal of an empty payload.
     withdraw: bool = False
 
 
@@ -207,7 +182,7 @@ class Edit(BaseModel):
     text: str
     #: The text the server sent for this field. See `review.patch_decisions`.
     prior: str = ""
-    #: The ruling. Required on every listed line — that is what the flag asked for.
+    #: The ruling. Required on every listed line.
     note: str = ""
 
 
@@ -220,16 +195,10 @@ class PatchBody(BaseModel):
 def issues_save(request: Request, body: PatchBody):
     """All-or-nothing, then the store's own guards.
 
-    Completeness is checked *here* because only the session knows what was
-    listed; a payload short of the list is a half-filled form, and on a page whose
-    fields belong to different files that is the one thing worth refusing outright.
+    Completeness is checked *here* because only the session knows what was listed.
     """
-    # **The caption page posts here too, and that is the honest fix rather than a
-    # second endpoint.** `review-issues.js` is a cached static asset that hardcodes
-    # this path; both documents it serves are "every flagged field across many
-    # pages, saved whole or not at all", and only the store underneath differs. So
-    # the route dispatches on what the session is reviewing instead of the page
-    # shipping a second copy of the same script to reach a second URL.
+    # The caption page posts here too: `review-issues.js` serves both documents and
+    # hardcodes this path, so the route dispatches on what the session is reviewing.
     if not _issues(request) and _session(request).get("verdict"):
         return _captions_save(request, body)
     listed = {(i["ref"], i["index"]) for i in _issues(request)}
@@ -272,14 +241,11 @@ def issues_save(request: Request, body: PatchBody):
 @router.post("/done")
 @fetched
 def done(request: Request, body: Done):
-    """The page has finished with *one* ref. Whether that ends the session
-    depends on what is left, and the answer comes from the disk rather than from
-    the page — `save` has already written this page's decisions, so it is done by
-    definition of the file.
+    """The page has finished with *one* ref; the server stops if none is left, by the
+    disk's account.
 
-    The next page is the first still wanting a decision in the caller's order,
-    never `cur` itself — so a page reached out of order from the strip hands back
-    to the front of what is left instead of skipping everything before it.
+    The next page is the first still wanting a decision in the caller's order, never
+    `cur` itself, so a page reached out of order skips nothing before it.
     """
     queue = _queue(request)
     try:
@@ -291,22 +257,17 @@ def done(request: Request, body: Done):
     if nxt:
         print(f"{cur} adjudicated -> next {nxt}")
         return {"next": nxt}
-    # Last one. Stop, so nobody has to hunt the process afterwards: a server left
-    # bound to a page that has since been restored is how a later save lands on
-    # stale text.
+    # Last one. Stop: a server left bound to a page since restored is how a later save
+    # lands on stale text.
     server = request.app.state.server
     if server is not None:
         server.should_exit = True
     return {"next": None}
 
 
-#: The caption pass rides this editor rather than getting one of its own, and the
-#: reason is that its document is the *same* document. `/issues` is already "every
-#: flagged field across many pages, in one page, guarded" — which is exactly what
-#: adjudicating caption disagreements is, and a caption's key is a ref and a
-#: zero-padded integer, so it lands in the key space the template, the JS and the
-#: save protocol already speak. What differs is the block builder and the store, so
-#: those are what these three routes supply and nothing else is rebuilt.
+#: The caption pass rides `/issues`' template, script and save protocol: a caption's
+#: key is a ref and a zero-padded integer, which is the key space those speak. Only the
+#: block builder and the store are its own.
 @router.get("/captions")
 def captions_page(request: Request):
     from .. import captions as C
@@ -325,12 +286,7 @@ def captions_page(request: Request):
 
 @router.get("/capcrop/{key}.png")
 def capcrop(request: Request, key: str):
-    """One caption's strip, cut on demand.
-
-    Not written to disk first, unlike the line pass's crops: there are at most a
-    few dozen disagreements in a session and the cut is milliseconds, so a derived
-    tree here would be a directory to invalidate for no gain.
-    """
+    """One caption's strip, cut on demand and never written to disk."""
     import io
 
     from ..figures import caption_strips
@@ -349,10 +305,9 @@ def capcrop(request: Request, key: str):
 def _captions_save(request: Request, body: PatchBody):
     """The issue page's contract, against the caption store.
 
-    Completeness is checked against what the page was *built* from rather than a
-    session list, because this document's membership is computed — it is every
-    caption the two readings disagree on — and recomputing it is what makes the
-    check honest when a ruling has since removed a row from it.
+    Completeness is checked against the membership recomputed here (every caption the
+    two readings disagree on), not a session list, since a ruling may have removed a
+    row since the page was built.
     """
     from .. import captions as C
 

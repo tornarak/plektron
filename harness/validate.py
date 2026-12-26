@@ -1,15 +1,15 @@
 """The gate on a generated page: every checkable promise the generator and the
 stores it joins make, checked on the page itself.
 
-Exit contract: ERRORS block (fix the store or the rule, and regenerate); WARNINGS accompany
-(human review queue); WORKLIST is the Tier-1 lookalike census plus the page's
-provenance state — by design not a failure (keying spec §4, two-scope dashboards).
+ERRORS block (fix the store or the rule, and regenerate); WARNINGS are for human review;
+WORKLIST is the Tier-1 lookalike census plus the page's provenance state, by design not a
+failure (keying spec §4).
 
-The firewall here is a **provenance** check and not a text-agreement one. Every
-Tier-1 span declares its rank in `@resp`, a model's ruling only ever renders
-`#llm`, and `--ratified` switches the expectation for a page a human has been
-through. What this file deliberately does *not* do is compare Tier-1 text against
-an upstream file (`docs/decisions.md`, "What the firewall is not").
+The firewall here is a **provenance** check and not a text-agreement one. Every Tier-1
+span declares its rank in `@resp`, a model's ruling only ever renders `#llm`, and
+`--ratified` switches the expectation for a page a human has been through. No rule here
+may demand that Tier-1 text agree with an upstream file (`docs/decisions.md`, "What the
+firewall is not").
 """
 from __future__ import annotations
 
@@ -45,15 +45,13 @@ from .state import load_toc, toc_starts
 from .tei_text import printed as _printed
 
 XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
-# TIER1 — the closed set the firewall covers — is `langs.TIER1`, re-exported here
-# because this module is where every caller has always looked for it.
-# `.claude/agents/lang-reader.md` says when each is written.
-# Provenance ranks, strictly ordered, declared as respStmt/@xml:id once in the corpus
-# teiHeader and never in a page file — a page is a fragment and defers. `harness tei header`
-# (check_corpus_header below) is what holds this dict and that file together; without
-# it the two could drift and every page would go on passing. Rank answers *who read this*,
-# which is a different question from whether the image decided — that one is
-# <unclear>. A confident reading is still only proposed; certainty is not authority.
+# TIER1, the closed set the firewall covers, is `langs.TIER1`, re-exported here for its
+# callers. `.claude/agents/lang-reader.md` says when each code is written.
+#
+# Provenance ranks, declared as respStmt/@xml:id once in the corpus teiHeader and never in
+# a page file. `check_corpus_header` holds this dict and that file together. Rank answers
+# *who read this*, not whether the image decided it, which is <unclear>: a confident
+# reading is still only proposed.
 RESP_RANKS = {
     "#ed": "a human's own act — keyed, confirmed against the page, or promoted",
     "#gt": "machine-read, human-ratified — transcluded from adjudicated ground truth",
@@ -62,243 +60,130 @@ RESP_RANKS = {
 }
 PROPOSED = "#llm"
 RATIFIED = "#ed"
-# The adopted rank, and the one that needed an argument rather than a slot.
+# The adopted rank. `tei generate` copied the span's glyphs whole out of `gt/ocr/`, where
+# a human adjudicated every mark at the raster. No model chose those characters, so `#llm`
+# would be false; no human read this TEI, so `#ed` would be too.
 #
-# A `#gt` span's glyphs were read by no model: `tei generate` copies them whole
-# out of `gt/ocr/`, where a human adjudicated every mark at the raster. So `#llm`
-# is *false* about it — no model chose those characters — and `#ed` is false too,
-# since no human read this TEI. The human act the firewall requires did happen;
-# it happened one artifact upstream, and the
-# honest record of that is its own rank rather than a promotion.
-#
-# **It is not taken on trust.** Every `#gt` span is checked against
-# `context.tier1_terms` for the page — membership in the ratified token set, so
-# the match is whole-token by construction and a dropped final mark cannot pass
-# the way it would past a substring test (`Qeˊñ` is a substring of `Qeˊñu`). That
-# also makes the claim *maintained* rather than stamped: correct the ground truth
-# later and a span that used to match stops matching and says so, where an
-# attribute written once would go stale in silence.
+# **Never taken on trust.** Every `#gt` span is checked for membership in the page's
+# `context.tier1_terms`. Whole tokens, never substrings, or a dropped final mark would pass
+# (`Qeˊñ` is a substring of `Qeˊñu`). Correct the ground truth and the span fails rather
+# than going stale.
 ADOPTED = "#gt"
-# The fifth rank, admitted on exactly the terms `#gt` was and refused anything
-# more.
+# The rule-applied rank: for a link, a human declared in `edition/entities/` that this form
+# means this entity, and a rule applied that here. As with `#gt`, the responsible act
+# happened one artifact upstream.
 #
-# It says: a human wrote an alias row into `edition/entities/` declaring that this form,
-# in this book, means this entity, and ratified the entry; a rule then applied
-# that declaration here. No model chose it, so `#llm` is false; no human read
-# this page, so `#ed` is false. As with `#gt` the responsible act happened one
-# artifact upstream, and this records where.
+# **Never taken on trust either.** Every `#mz` link is re-derived on every run from the
+# store as it stands: the entity exists and is ratified, the alias is there, still licenses
+# a rule, is claimed by no one else, and matches the element's text.
 #
-# **It is not taken on trust either**, and that is the whole of its licence.
-# Every `#mz` link is re-derived on every validation run from the store as it
-# stands now — the entity still exists, it is still ratified, the alias is
-# still there, still says `auto: yes`, is still claimed by no one else, and the
-# element's own text still matches it. Weaken the entry, delete the alias, or
-# let a second entity claim the form, and every link resting on it fails. An
-# attribute written once and never rechecked would go stale in silence, which is
-# the failure this whole arrangement exists to make impossible.
-#
-# **What it may say is bounded by what a store can be asked.** A rule may say
-# what a string refers to (`<rs @ref>`), what a printed cross-reference scans as
-# (`<ref>`), and which ToC heading the book opens on the folio this page prints
-# (`<milestone>`); it may never say what kind of name the page marked, what
-# language a form is in, or what its glyphs are — see the `<name @type>` comment
-# below, and the Tier-1 branch that refuses `#mz` outright. The third was
-# admitted on the same terms as the first two and against the same test: the ToC
-# is book-internal apparatus, which CLAUDE.md's firewall exempts because it *is*
-# evidence, and the join is re-derived on every run from the printed folio.
+# **What it may say is bounded by what a store can be asked.** A rule may say what a string
+# refers to (`<rs @ref>`), what a printed cross-reference scans as (`<ref>`), which ToC
+# heading opens on the folio this page prints (`<milestone>`), and the language every
+# ratified claim on a form gives it (`_lang_claim_rank`). It may never say what a form's
+# glyphs are, and may write a `<name>` only for a class that guarantees one
+# (`_rule_entities`).
 RULED = "#mz"
-# Why a <supplied> stands where it does. Closed, and extended only here — a required
-# attribute with a free value guarantees a string rather than a distinction.
+# Why a <supplied> stands where it does. Closed, and extended only here.
 #   context   the frame the surrounding prose supplies and the entries do not repeat
 #             (a gloss list's shared "of a reindeer", written once as its <head>)
 #   ellipsis  a word the sentence itself omits and the reader restores from it
 SUPPLIED_REASONS = {"context", "ellipsis"}
-# What kind of gloss the *book* prints. Unmarked is the ordinary sense gloss; the
-# other two are cued in the print itself, so this is evidence and not judgement.
+# What kind of gloss the *book* prints. Unmarked is the ordinary sense gloss; the other
+# two are cued in the print itself, so this is evidence and not judgement.
 #
-#   literal  the rendering Bogoras introduces with the word "literally". A term
-#            routinely carries this *and* a sense gloss — 1-039 sets `Pnauˊkulɪt
-#            (“file-mongers,” from pnauˊkun, “file” [literally, “whetting-stone”])`.
-#   etymon   the form a word derives from, cued with "from", together with whatever
-#            translation the print runs into it. One element for both, because the
-#            printed instances are too varied to split the form from its gloss
-#            without imposing a structure the page does not have.
+#   literal  the rendering Bogoras introduces with the word "literally". A term may carry
+#            this *and* a sense gloss: 1-039 sets `Pnauˊkulɪt (“file-mongers,” from
+#            pnauˊkun, “file” [literally, “whetting-stone”])`.
+#   etymon   the form a word derives from, cued with "from", with whatever translation the
+#            print runs into it: the instances are too varied to split the two.
 #
-# Provenance is deliberately *not* here. A gloss nobody printed is `<supplied>`
-# inside the gloss — the TEI idiom, and the same mechanism a list's supplied scope
-# uses — so `@type` carries one axis and `<supplied>` the other.
+# Never provenance: a gloss nobody printed is `<supplied>` inside the gloss.
 GLOSS_TYPES = {"literal", "etymon"}
 # What a <name> may be, where the page says. Closed, extended only here and only on
-# attestation — "type only what's evidenced" means most names carry none of these,
-# and an untyped <name> is the designed outcome rather than an unfinished one.
+# attestation. Type only what is evidenced: an untyped <name> is a designed outcome.
 #
-# **Scoped to Tier-1 names, plus persons at every tier**, and the asymmetry is the
-# point rather than a limitation. A Chukchee form glossed "a village" or "personal
-# name" is a fact only a reader of the page can record, and it is unrecoverable later
-# without re-reading; an English ethnonym or a Latin binomial is a string match
-# anything can find over finished TEI, so asking a per-page pass to mark every
-# "Chukchee" and "Phoca" buys automatable coverage at the price of thousands of hand
-# judgements and the errors in them. Hence no `taxon`: the binomials are Latin in
-# English prose and out of scope, and a type nothing can carry is dead surface here.
+# **Scoped to Tier-1 names, plus `anthroponym` and `event` at every tier.** That a
+# Chukchee form names a village is a fact only a reader of the page can record; an English
+# ethnonym or a Latin binomial is a string match over finished TEI, not worth thousands of
+# hand judgements. Hence no `taxon`. Persons and events are not string-matchable:
+# `Steller` bare in a footnote is a man, a work or a jay, and that "Jesup North Pacific
+# Expedition" is one name, not a man's inside a title, is a judgement of extent.
 #
-# Persons are where that argument fails, so `anthroponym` is not scoped by tier.
-# `Steller` bare in a footnote is a man, a work, or a jay, and the string carries
-# none of the three; the commonest personal names in the book are its sources, which
-# it cites by surname alone. Automatable coverage does not exist for that case, so
-# there is nothing to buy it back from.
+# One element with @type rather than <persName>/<placeName>/<geogName>, so that "a name,
+# and I do not know which kind" is expressible, and typing it later only adds an attribute.
+#   zoonym    an individual animal's name. A herding people names its reindeer (1-101).
+#   mythonym  a mythological or supernatural being. Broader than `theonym`: the book names
+#             beings that are not gods.
+#   event     a named historical event or undertaking. "The Cossack wars" is one; "the wars
+#             with the Cossacks" is prose about the same thing.
 #
-# `event` is unscoped for the same reason and is the second exception, not a
-# loosening of the rule. Its attested cases are English — "the Jesup North Pacific
-# Expedition", "the Cossack wars" — so a Tier-1 scope would exclude every one of
-# them. It is not string-matchable either: the span's extent is the judgement. A
-# reader has to decide that "Jesup North Pacific Expedition" is one name and that
-# the bare "Jesup" a page later is the same event rather than the man it was named
-# after, and no match over finished TEI recovers that. It also removes a live
-# mistyping: `1-021` marked `Sibiryakoff` and `Jesup` inside expedition titles as
-# `anthroponym`, correctly under the old table and wrongly about the page, because
-# a person was the only thing there was to call them.
+# Two rules this table cannot enforce:
 #
-# One element with @type rather than TEI's <persName>/<placeName>/<geogName>,
-# because the untyped state has to be expressible in the *same* element: typing a
-# name later is then adding an attribute, not changing an element and moving the
-# span in every diff. The specific elements also cannot say "this is a name and I do
-# not know which kind", which is the state that has to stay findable.
-#   zoonym    an individual animal's name. A herding people names its reindeer, so
-#             this is common rather than exotic — 1-101 is a whole paragraph about
-#             the practice.
-#   mythonym  a mythological or supernatural being. Broader than `theonym`, which
-#             is the narrower class of gods, because the book names beings that are
-#             not gods at all.
-#   event     a named historical event or undertaking — an expedition, a war, a
-#             treaty. Named, not merely described: "the Cossack wars" is one and
-#             "the wars with the Cossacks" is prose about the same thing.
+# **A generic noun is not a name.** `keˊlᴇ` (plural `keˊlet`) and `reˊkkeñ` are *kinds* of
+# evil spirit and belong in `<term>`, however capitalized and otherworldly. A wrong
+# `@type` is a mislabel, but a `<name>` around a common noun invents a whole entity that is
+# not there.
 #
-# Two rules this table cannot enforce and the pass has to hold to:
-#
-# **A generic noun is not a name.** `keˊlᴇ` (plural `keˊlet`) and `reˊkkeñ` are
-# *kinds* of evil spirit, so they are common nouns and belong in `<term>`. Being
-# Tier-1, capitalized and otherworldly makes a form none of a proper noun. Get this
-# one right first: a wrong `@type` is a mislabel, but a `<name>` around a common
-# noun invents a whole entity that is not there.
-#
-# **A type comes from the page, never from the form.** Forms that look alike differ
-# entirely in class — among `loi.json`'s otherworldly-looking group, one is a god,
-# one a village, one a person, the rest common nouns — and nothing in the shape of a
-# word says which. `tier1_spans` flags keying risk and carries no class information,
-# so it cannot be mined for this; inferring class from shape is the firewall's
-# failure mode one category over from glyphs.
+# **A type comes from the page, never from the form.** Forms that look alike differ in
+# class, and nothing in the shape of a word says which. `tier1_spans` flags keying risk and
+# carries no class information.
 NAME_TYPES = {"anthroponym", "ethnonym", "toponym", "hydronym",
               "zoonym", "mythonym", "event"}
-# Identity used to be refused outright, because there was nothing to resolve it
-# against and a pointer to nothing is worse than no pointer: it reads as resolved.
-# `edition/entities/` is that referent now, so `@ref` is legal and *gated* — it must be a
-# `class:slug` naming a record on disk, and the check runs on every page on every
-# run rather than once when the link was written.
-#
-# `@key` and `@nymRef` stay refused, and not as leftovers. One spelling for one
-# fact: three attributes meaning "which entity" would make "is this name linked"
-# a question with three places to look, and a referential-integrity check that
-# missed one would be worse than none. `@key` in particular is TEI's *unresolved*
-# identifier — a bare string with no scheme — which is exactly what the class
-# prefix exists to replace.
+# `@ref` is the one spelling of identity: a `class:slug` naming a record in
+# `edition/entities/`, checked on every run. `@key` and `@nymRef` stay refused, or "is this
+# name linked" would have three places to look. `@key` is besides TEI's *unresolved*
+# identifier, a bare string with no scheme.
 NAME_IDENTITY_ATTRS = ("key", "nymRef")
-# The same deferral on <bibl>, which marks a citation's extent and nothing more. The
-# attributes differ because TEI spells bibliographic identity differently — @corresp
-# and @sameAs point a citation at the work it names — but the rule is one rule: this
-# pass records that a work is being cited, never *which* work. `edition/authorities.json`
-# keys belong to the annotation pass, which resolves them with the whole corpus in
-# view rather than one page at a time. The printed list is open ("For other
-# authorities see references in the text"), so a body citation outside it is expected
-# and a per-page pass resolving what it can would leave a store part-keyed by
-# accident of which pages ran first.
+# A <bibl> marks a citation's extent and never *which* work it names. Resolving that needs
+# the whole corpus in view: the printed list is open ("For other authorities see references
+# in the text"), so a citation outside `edition/authorities.json` is expected.
 BIBL_IDENTITY_ATTRS = ("corresp", "ref", "key", "sameAs")
-# What a <measure> may be. Required, unlike a <name>'s type, and the asymmetry is
-# deliberate: an untyped name is a real state — the page marked a proper noun and did
-# not say what kind — whereas the only reason to mark a measure at all is which regime
-# of value it belongs to. A span that counts things merely being counted is not this
-# element's business — 1-090's 2,837 reindeer in Alaskan herds, 1-088's four hundred
-# fire-arms in a population of four hundred and forty — and a rule that caught those
-# would fire on most numbers in the book.
+# What a <measure> may be. Required, unlike a <name>'s type: which regime of value it
+# belongs to is the only reason to mark one. Things merely being counted are not measures
+# (1-090's 2,837 reindeer in Alaskan herds).
 #
-# The test is what the counted thing is *doing*, not whether a price is named. The
-# 1837 Anui tally ("580 red foxes, 80 gray foxes, 13 black foxes, 268 white foxes")
-# is `barter`, not an inventory: that fair reckoned in peltries — 1-079, "the value of
-# other peltries was expressed in red-fox units" — and 1-078 calls the tally a value
-# outright, "these figures must be at least doubled to reach the real trade value".
-# It is "its traffic amounted to two hundred thousand rubles yearly" in the unit the
-# fair used.
+# The test is what the counted thing is *doing*, not whether a price is named. The 1837
+# Anui tally ("580 red foxes, 80 gray foxes, …") is `barter`, not an inventory: the fair
+# reckoned in peltries (1-079, "the value of other peltries was expressed in red-fox
+# units"), and 1-078 calls the tally a trade value.
 #
-# The three come from the chapter itself rather than from a standard vocabulary, and
-# `currency` is not the superset because 1-093 refuses to let it be:
+# The three are the chapter's own, and `currency` is not the superset: 1-093, "The Chukchee
+# trade is carried on exclusively in barter. Money is quite unknown."
 #
-#   "The Chukchee trade is carried on exclusively in barter. Money is quite unknown.
-#    The Reindeer people have not even a word for it ... The unit of value in Russian
-#    trade remains a bundle of tobacco 'not tampered with' ... In recent years
-#    brick-tea has also come into use as a standard of value."
-#
-#   currency  money proper — rubles, kopeks, dollars, cents. Foreign to the trade
-#             being described, which is the point: it is the traders' unit.
-#   barter    a commodity doing money's job — a bundle of tobacco, a piece of
-#             brick-tea, a slab of whalebone, a pair of boots, 1-079's whole red-fox
-#             system ("The value of other peltries was expressed in red-fox units").
-#   weight    the pud, the Russian pound, the sack. As recondite as the barter units
-#             and glossed in the same breath — "one pud (thirty-six pounds
-#             Avoirdupois)", "One Russian pound (nine-tenths of a pound Avoirdupois)"
-#             — and the denominator of half the prices in the chapter.
+#   currency  money proper: rubles, kopeks, dollars, cents. The traders' unit.
+#   barter    a commodity doing money's job: a bundle of tobacco, a piece of brick-tea, a
+#             slab of whalebone, a red fox.
+#   weight    the pud, the Russian pound, the sack: the denominator of many of the
+#             chapter's prices.
 MEASURE_TYPES = {"currency", "barter", "weight"}
-# The normalizing attributes, refused for the reason @ref is refused on <name>: they
-# mint a controlled vocabulary, and a per-page pass minting one produces as many
-# vocabularies as there are pages. `unit="pud"` also asserts a regularization the page
-# did not make, and `quantity` cannot hold what the chapter actually prints — "$2.50
-# to $3.50", "10 to 15 fawn-skins", "6¼ pounds", "20-30 slabs". A range is where a
-# per-page pass would start inventing conventions, so the field it would invent them
-# in is not available.
+# The normalizing attributes, refused: a per-page pass minting units produces as many
+# vocabularies as there are pages. `unit="pud"` asserts a regularization the page did not
+# make, and `quantity` cannot hold what it prints ("$2.50 to $3.50", "20-30 slabs").
 MEASURE_IDENTITY_ATTRS = ("unit", "quantity", "commodity")
 # How the page opens, as `zones opens` measured it on the raster and `tei generate`
-# transcribed it from `data/opens.json`. Closed, and required.
+# transcribed it from `data/opens.json`. Closed, and required on every page.
 #
-# **This is a witness, not a verdict.** `@part` is the verdict and `harness tei seam`
-# is the only thing that writes one, from the page that holds both ends of the gap —
-# so the two are not one fact in two places. What they are is a fact and the evidence
-# for it, and the evidence had nowhere to live: of the three witnesses to a seam,
-# two survive into the TEI (the previous page's tail, this page's opening
-# text) and the third does not. **The first line's indent is the positive witness —
-# a paragraph opening indented is a new one, running flush to the measure continues
-# one — and it exists only on the image.** A coordinator reading finished TEI cannot
-# recover it, and re-deriving it means reopening rasters, so it is measured once and
-# written down.
-#
-# Measured rather than read by eye, because the measurement agrees with the keyed
-# labels everywhere both speak (`docs/decisions.md`).
-#
-# One comment on every page, which is a cost worth naming. It earns it because ~70%
-# of text pages open mid-paragraph, so the question is live nearly everywhere —
-# unlike `@facs`, which is reserved for spans that earned it precisely because a
-# marker on everything stops meaning anything.
+# **This is a witness, not a verdict.** `@part` is the verdict. A paragraph opening
+# indented is a new one, one running flush to the measure continues another, and that
+# indent exists only on the image, so a reader of finished TEI cannot recover it. Measured
+# and not read by eye: `docs/decisions.md`, "The seam's ink witness is measured, not read".
 OPENS_PREFIX = "opens:"
 OPENS = {
     # A new paragraph begins here; the gap behind is a clean break.
     "indented",
-    # An element carries across the gap — the ordinary case, at ~70%.
+    # An element carries across the gap: the ordinary case, at ~70%.
     "flush to the measure",
-    # A heading, a plate, a page whose first line is not prose: there is no measure
-    # to judge against. A real answer, not a refusal to look, which is why it is in
-    # the set rather than expressed by the comment's absence.
+    # A heading, a plate, a page whose first line is not prose: there is no measure to
+    # judge against. A real answer, so it is said and not left to the comment's absence.
     "no witness",
 }
-# The four curly quotes are deliberately absent. Under the Tier-1-scoped ASCII policy
-# (keying spec section 1) English prose reproduces the print, curly quotes included, so
-# forbidding them here would reject correct text. What remains is the set with no
-# legitimate use in English at all, each an error wherever it appears.
+# No legitimate use in English at all, so an error wherever it appears. The four curly
+# quotes must stay out: English prose reproduces the print (keying spec §1).
 FORBIDDEN_PROSE = set("\u00B4\u02BC\u02BB\u2010\u2013")
-# keying spec §3 — reported over Tier-1 spans as worklist: the text's
-# `rules.lookalike_greps`.
-# Traps that are a *sequence* rather than a codepoint, and so cannot live in the dict
-# above, which is consulted one character at a time. U+0121 used to sit there and was
-# unreachable: `own_text` is NFD-normalized before the check, which decomposes U+0121
-# to exactly this pair, so the single-codepoint key could never match. The canonical
-# glyph is g+U+0323, dot *below*; dot above is the lookalike.
-# The table is `rules.lookalike_seq_greps`.
+# The Tier-1 traps (keying spec §3) are the text's: `rules.lookalike_greps` by codepoint,
+# `rules.lookalike_seq_greps` by sequence. U+0121 can only be the second, g+U+0307, since
+# the text is NFD-normalized first; the canonical glyph is g+U+0323, dot *below*.
 NOTE_CONT_COMMENT = "footnote continuation, no marker on this page"
 
 
@@ -321,9 +206,7 @@ class Report:
             out.append(f"WORKLIST ({len(self.worklist)} items — Tier-1 lookalike "
                        "census and provenance state, not defects):")
             out += [f"  {i}" for i in self.worklist]
-        # key=value, not a Python repr: the gate's output is read by a human at
-        # a terminal and grepped by whatever comes after it, and a
-        # single-quoted dict serves neither.
+        # key=value, not a Python repr: this is read at a terminal and grepped.
         out.append("METRICS: " + " ".join(f"{k}={v}" for k, v in self.metrics.items()))
         return "\n".join(out)
 
@@ -332,19 +215,12 @@ CORPUS_HEADER = Path("tei") / "corpus-header.xml"
 
 
 def check_corpus_header(root: Path, schema: bool = False) -> Report:
-    """Gate the corpus teiHeader — the one place the provenance ranks are declared.
+    """Gate the corpus teiHeader, the one place the provenance ranks are declared.
 
-    `RESP_RANKS` above is the closed set every page is validated against, and the
-    header is what a `@resp` pointer actually resolves to once a page fragment is
-    assembled. Two files, one fact, and nothing until now held them together: the
-    ranks could be renamed in either place and every page would go on passing,
-    because per-page validation deliberately does not check that `@resp` resolves
-    locally (a page file is a fragment and defers by design).
-
-    So this checks the *correspondence*, not the header's prose: exactly the ranks
-    Python knows about, declared as `respStmt/@xml:id`, no more and no fewer. A
-    rank declared here and absent from `RESP_RANKS` is the worse direction — it is
-    a rank the corpus advertises and the gate would reject on sight.
+    The header is what a `@resp` resolves to once a page is assembled, and `RESP_RANKS` is
+    what every page is validated against. Per-page validation does not check that `@resp`
+    resolves, so this holds the two together: exactly the ranks Python knows about,
+    declared as `respStmt/@xml:id`. The entity classes and their `<prefixDef>`s likewise.
     """
     r = Report()
     path = root / CORPUS_HEADER
@@ -357,11 +233,8 @@ def check_corpus_header(root: Path, schema: bool = False) -> Report:
     try:
         doc = etree.parse(str(path))
     except etree.XMLSyntaxError as e:
-        # lxml enforces xml:id uniqueness during parsing, so a duplicated rank
-        # never reaches the checks below — it arrives here instead. Worth naming
-        # separately: a repeated xml:id is not a malformed document, it is two
-        # ranks answering to one @resp, which is the specific failure this gate
-        # exists to catch.
+        # lxml enforces xml:id uniqueness during parsing, so a duplicated rank (two ranks
+        # answering to one @resp) arrives here and never reaches the checks below.
         if "already defined" in str(e):
             r.errors.append(
                 f"{CORPUS_HEADER} declares the same xml:id twice — @resp would be "
@@ -382,8 +255,6 @@ def check_corpus_header(root: Path, schema: bool = False) -> Report:
         r.errors.append(
             "a <respStmt> carries no xml:id — a rank nothing can point at")
         declared = [d for d in declared if d is not None]
-    # No duplicate check here: lxml refuses a repeated xml:id at parse time, so it
-    # is handled above and a check at this point would be dead code reading as live.
 
     want = {k.lstrip("#") for k in RESP_RANKS}
     have = set(declared)
@@ -396,11 +267,8 @@ def check_corpus_header(root: Path, schema: bool = False) -> Report:
             f"<respStmt xml:id=\"{extra}\"> declares a rank RESP_RANKS does not "
             f"know — validate would reject resp='#{extra}' on every page that used it")
 
-    # The same correspondence, one store over. An @ref is `class:slug`, and the
-    # class is a TEI private URI prefix that has to be declared here or the
-    # reference resolves to nothing once a page is assembled. Both directions
-    # again, and the extra one is the worse: a prefixDef the code does not know
-    # advertises a class `entity check` would refuse to create.
+    # An @ref is `class:slug`, and the class is a TEI private URI prefix that has to be
+    # declared here or the reference resolves to nothing once a page is assembled.
     prefixes = {p.get("ident") for p in root_el.iter(q("prefixDef"))}
     prefixes.discard(None)
     for missing in sorted(set(ENTITY_CLASSES) - prefixes):
@@ -412,27 +280,16 @@ def check_corpus_header(root: Path, schema: bool = False) -> Report:
             f"<prefixDef ident=\"{extra}\"> declares a class ENTITY_CLASSES does "
             f"not know — nothing can author an entity under it")
 
-    # **And where each prefix resolves *to*, which the `ident` check above does
-    # not see.** `@replacementPattern` is the only statement anywhere of how a
-    # `class:slug` becomes a file, so it is the one thing in this header that
-    # every `@ref` in the corpus passes through — and it is a *path*, which means
-    # it goes stale the moment the store moves. It did: the store went from
-    # `entities/` to `edition/entities/` and this header was rewritten by hand,
-    # because nothing here was looking. A pattern naming a directory that does not
-    # exist resolves every reference in the corpus to nothing while `tei header`
-    # reports PASS, which is the failure this file exists to refuse.
-    #
-    # Derived from `entities.ENTDIR` rather than written out, so the store's own
-    # location is stated once and the header is checked against it — the idiom
-    # `test_cli_surface` uses on `VERBS.md` and `RESP_RANKS` uses just above.
+    # And where each prefix resolves *to*. `@replacementPattern` turns every `class:slug`
+    # into a file and is a *path*, so it goes stale if the store moves. Checked against
+    # `entities.ENTDIR`, where the store's location is stated once.
     for p in root_el.iter(q("prefixDef")):
         ident = p.get("ident")
         if ident not in ENTITY_CLASSES:
             continue                      # already reported as an unknown class
         want_pat = f"{ENTDIR}/{ident}/$1.md"
         got = p.get("replacementPattern")
-        # Read project first, then workspace: the pattern is relative to whichever
-        # holds the store, and a store in neither resolves every reference to nothing.
+        # The pattern is relative to whichever of text and workspace holds the store.
         if ent_dir(root).is_dir() and not ent_dir(root).parent.joinpath(
                 got.split("/")[1] if got and "/" in got else "").is_dir():
             r.errors.append(f"<prefixDef ident=\"{ident}\"> names {got!r}, which "
@@ -449,12 +306,9 @@ def check_corpus_header(root: Path, schema: bool = False) -> Report:
                 f"no <{name}> — page fragments defer to it by name "
                 "(\"see corpus teiHeader\") and would resolve to nothing")
 
-    # Neither branch is an error. The licence is an editorial decision, and a header
-    # that says it is undecided is doing its job; what would be wrong is a plausible
-    # licence nobody chose. But a *settled* status with no <licence> under it is the
-    # worse of the two states and the only one that reads as finished — it asserts
-    # the terms exist while naming none, which is the same shape as an empty zone
-    # page: indistinguishable from done, to anything that does not look inside.
+    # The licence is an editorial decision, so saying it is undecided is no error. A
+    # *settled* status with no <licence> under it is: it reads as finished and names no
+    # terms.
     avail = root_el.find(f".//{q('availability')}")
     if avail is not None:
         status = avail.get("status")
@@ -470,9 +324,8 @@ def check_corpus_header(root: Path, schema: bool = False) -> Report:
 
     if schema:
         from .schema import check_header
-        # The header is a bare <teiHeader> and has no conformant container of its
-        # own, so `check_header` wraps it in memory. Nothing is written: inventing
-        # a container on disk would settle the assembly scheme by accident.
+        # `check_header` wraps the bare <teiHeader> in memory. Never write that container
+        # to disk: it would settle the assembly scheme by accident.
         r.errors += check_header(root_el, root)
 
     r.metrics = {"ranks": len(have), "path": str(CORPUS_HEADER)}
@@ -480,15 +333,12 @@ def check_corpus_header(root: Path, schema: bool = False) -> Report:
 
 
 def _check_ids(r: Report, root, ctx: dict | None) -> None:
-    """The id scheme, checked rather than prohibited.
+    """The id scheme, and the pointers and authored text that go with it.
 
-    The blanket ban that stood here ("this pass mints no ids") was a real concern
-    about *arbitrary* ids generalised into a prohibition on all of them, and it
-    blocked three unrelated things at once. What replaces it is a shape check: an
-    id is a pure function of the element's kind, the page's ref and the element's
-    position among same-kind elements, so the gate can recompute what every id
-    *must* be and compare. A checkable rule beats a prohibition, because it does
-    not depend on the pass behaving.
+    An id is a pure function of the element's kind, the page's ref and the element's
+    position among same-kind elements, so what every id *must* be is recomputed and
+    compared. An id needs a referrer, on this page or a neighbour. Also checks a `<gloss>`'s
+    kind and that `<supplied>` says who wrote it and why.
     """
     from . import ids as idmod
     from .seam import next_ref, prev_ref, tei_path
@@ -509,9 +359,8 @@ def _check_ids(r: Report, root, ctx: dict | None) -> None:
                 f"{{kind}}-{{PP-NNN}}-{{ordinal}}, kinds {list(idmod.KINDS)}")
             continue
         if ref and parsed["ref"] != ref:
-            # The one that matters most now that `prev_tail` hands over the
-            # previous page's markup with its ids in it: a copy-paste would
-            # otherwise import a foreign id silently.
+            # `prev_tail` hands over the previous page's markup with its ids in it, so a
+            # foreign id can be copied in.
             r.errors.append(
                 f'xml:id="{ident}" embeds ref {parsed["ref"]}, but this is {ref} '
                 "— an id names the page it lives on")
@@ -533,23 +382,9 @@ def _check_ids(r: Report, root, ctx: dict | None) -> None:
                 f'@{p["attr"]}="#{p["id"]}" on '
                 f'<{etree.QName(p["el"]).localname}> resolves to nothing in this page')
 
-    # A supplied gloss is not on the page. It is drawn from this page's prose or
-    # from book-internal apparatus, so it is authored English rather than
-    # transcribed English, and the two must not be indistinguishable in the file.
-    #
-    # Both states are marked by a *present* attribute, so neither can be reached by
-    # omission: `type="supplied"` requires `@resp`, and a gloss without `@type` is
-    # transcription and must not carry one. Note `@resp` means something different
-    # here than on a Tier-1 span — "a model authored this English sentence", not "a
-    # model read this glyph off the scan". The firewall's subject is glyph identity
-    # and does not reach English; what carries over is the rank's actual question,
-    # how far this has been checked.
-    # `@type` on <gloss> says what *kind* of gloss the book prints, and provenance
-    # is no longer on it: a gloss nobody printed is `<supplied>` inside the gloss,
-    # which is the TEI idiom and the same mechanism a list's supplied scope uses. So
-    # one attribute carries one axis, and the <supplied> rule below already forces
-    # @resp and @reason, which is what the old `type="supplied"` pairing existed to
-    # guarantee.
+    # `@type` on <gloss> says what *kind* of gloss the book prints, never its provenance: a
+    # gloss nobody printed is `<supplied>` inside the gloss, which the rule below makes
+    # carry @resp and @reason.
     for gl in root.iter(f"{{{TEI_NS}}}gloss"):
         kind, resp = gl.get("type"), gl.get("resp")
         if kind is not None and kind not in GLOSS_TYPES:
@@ -563,16 +398,9 @@ def _check_ids(r: Report, root, ctx: dict | None) -> None:
                 "transcription and carries no rank; wrap authored text in "
                 "<supplied> instead, which states who wrote it and why")
 
-    # `<supplied>` is editorial text standing in the reading text, so the same
-    # question applies to it as to a supplied gloss and to a Tier-1 span: unmarked,
-    # it is indistinguishable from transcription.
-    #
-    # Two differences from the Tier-1 rule, both deliberate. The `#llm`-only
-    # restriction does NOT extend here — that exists because this pass may not
-    # promote a *glyph identity*, and supplied English contains none, so a human
-    # writing one and marking it `#ed` is legitimate. And `@reason` is required from
-    # a closed set: a required attribute with a free value guarantees a string
-    # rather than a distinction, and drifts on the first typo.
+    # `<supplied>` is editorial text standing in the reading text: unmarked, it is
+    # indistinguishable from transcription. Any declared rank is allowed, `#ed` included,
+    # since the `#llm`-only rule guards glyph identities and supplied English holds none.
     for sup in root.iter(f"{{{TEI_NS}}}supplied"):
         span = " ".join("".join(sup.itertext()).split())[:40]
         resp, why = sup.get("resp"), sup.get("reason")
@@ -601,10 +429,7 @@ def _check_ids(r: Report, root, ctx: dict | None) -> None:
         if parsed is None:
             r.errors.append(f'@{p["attr"]}="#{p["id"]}" is not a scheme id')
             continue
-        # `prev_ref` is None on the first scan of a part, which has no predecessor
-        # at all. Without this the next branch compares a ref against None, takes
-        # the mismatch path, and reports "must name None" — a true statement about
-        # the variable and nonsense about the book. Found by `ty`.
+        # `prev_ref` is None on the first scan of a part.
         if expect is None:
             r.errors.append(
                 f'@{p["attr"]}="#{p["id"]}" cannot resolve — {ref} is the first '
@@ -617,8 +442,7 @@ def _check_ids(r: Report, root, ctx: dict | None) -> None:
             continue
         npath = tei_path(expect, croot)
         if not Path(npath).exists():
-            # Honest null, same shape as `prev_tail`: the neighbour has not
-            # been generated, so the pointer is unresolvable rather than wrong.
+            # The neighbour has not been generated: unresolvable, not wrong.
             r.warnings.append(
                 f'@{p["attr"]}="#{p["id"]}" cannot be resolved — {expect} has not '
                 "been generated")
@@ -633,9 +457,7 @@ def _referenced_by_neighbour(ident, ref, croot, tei_path, prev_ref, next_ref,
                              idmod) -> bool:
     """Is this id named by `@prev`/`@next` on either adjacent page?
 
-    Read both, never just one. A list spanning three pages leaves the middle
-    element referenced from both sides, and checking a single neighbour would
-    report a live id as unreferenced.
+    Read both, never just one, or a live id is reported as unreferenced.
     """
     if not ref:
         return False
@@ -663,15 +485,11 @@ def _lang_of(el, default="en") -> str:
 def _opening_witness(body, q, r) -> None:
     """The `opens:` comment: present, leading, and one of the three.
 
-    **Checked as the first comment after `<pb>`, not as the first node.** The
-    generator can put another comment after `<pb>` (no folio parsed), and two
-    comments cannot both be immediate. So the order is fixed, `opens:` leads, and
-    the comments after it are not this check's business.
+    It must be the node right after `<pb>`; the generator may put another comment after it
+    (no folio parsed).
     """
-    # **After `<pb>`, and the walk starts there rather than at the first node.** A
-    # comment is not an element, so the "pb is the first element" check above steps
-    # straight over one sitting before it — leaving two positions that both validate,
-    # which is how a fixed form becomes two fixed forms nobody chose between.
+    # The walk starts at `<pb>`: a comment before it would otherwise pass, since "pb is the
+    # first element" does not see comments.
     nodes = list(body)
     after = []
     for i, node in enumerate(nodes):
@@ -691,9 +509,7 @@ def _opening_witness(body, q, r) -> None:
             f"@part cannot recover it from the text. One of: "
             f"{', '.join(sorted(OPENS))}")
         return
-    # The value, then optionally a parenthetical saying where it came from — the
-    # generator's `(measured off the raster: data/opens.json)`. The provenance is
-    # readable in the page; the closed set is what is checked.
+    # The value, then optionally the generator's parenthetical saying where it came from.
     value = lead[len(OPENS_PREFIX):].split("(")[0].strip()
     if value not in OPENS:
         r.errors.append(
@@ -704,29 +520,22 @@ def _opening_witness(body, q, r) -> None:
             "dispatching the pass was meant to stop.")
 
 
-#: What a cross-reference is re-derived *within*. The generator marks one block
-#: of prose at a time, so the check has to cut the page the same way or it would
-#: read a paragraph's last word into the next one's first. A nested block is left
-#: to its own turn — an anchored `<note>` inside a `<p>` is scanned as a note,
-#: exactly as `_place_notes` scanned it — which is what keeps a footnote's text
-#: out of the middle of the paragraph it hangs in.
+#: What a cross-reference is re-derived *within*. The generator marks one block of prose at
+#: a time, so the check must cut the page the same way. A nested block is left to its own
+#: turn.
 FIGREF_BLOCKS = ("p", "quote", "note", "head", "item", "label", "cell",
                  "trailer", "l")
 
-#: A block whose text is **not** scanned, and which still stops the walk. A
-#: caption reading `Fig. 101. Reindeer-Harness` is the picture's own name and not
-#: a pointer at it — the generator marks none and the renderer linked none — so a
-#: `<figDesc>` is cut out of its figure's text rather than left to be read as a
-#: reference nobody marked.
+#: A block whose text is **not** scanned, and which still stops the walk: a caption reading
+#: `Fig. 101. Reindeer-Harness` is the picture's own name and not a pointer at it.
 FIGREF_OPAQUE = ("figDesc",)
 
 
 def _figref_flat(el) -> tuple[str, list[tuple[int, int, object]]]:
     """One block's own text, and where each `<ref>` in it starts and ends.
 
-    The same string the generator scanned: the text of this block and of the
-    inline elements inside it, with the printed line breaks kept, and without the
-    text of any nested block.
+    It must be the string the generator scanned: this block's text and its inline
+    elements', the printed line breaks and note markers kept, without any nested block's.
     """
     out: list[str] = []
     marks: list[tuple[int, int, object]] = []
@@ -736,17 +545,6 @@ def _figref_flat(el) -> tuple[str, list[tuple[int, int, object]]]:
         nonlocal at
         if not top and etree.QName(node).localname in (
                 FIGREF_BLOCKS + FIGREF_OPAQUE):
-            # **The marker used to have to be put back here, and does not now.**
-            # The generator once spliced a `<note>` into the prose *at* its
-            # marker and deleted the character, so this had to re-insert it —
-            # one character out, one character back — or it read a different
-            # string than the rule read. That was not cosmetic: `1-143` sets
-            # "illustrated by Nelson.¹ Fig. 22, b", and without the superscript
-            # the authority guard sees `Nelson.` immediately in front of a
-            # reference to this book's own figure and refuses a mark the rule
-            # correctly wrote. Notes are not spliced any more — the marker stays
-            # in the text where the printer set it, wrapped in a `<ref>` — so the
-            # string is the print's without anything being restored to it.
             return
         start = at
         if node.text:
@@ -768,10 +566,8 @@ def _figref_flat(el) -> tuple[str, list[tuple[int, int, object]]]:
 def _text_after(el, limit: int = 80) -> str:
     """The prose that follows an element, across whatever markup comes next.
 
-    The citation rule reads what stands after a name, and the locator is
-    routinely on the far side of an element boundary — `Nelson, Plate LXXVI,
-    Fig. 1` puts a figure reference between the name and its page. So this is
-    the element's tail plus its following siblings' text, not `@tail` alone.
+    The element's tail plus its following siblings' text: a citation's locator is often on
+    the far side of an element boundary (`Nelson, Plate LXXVI, Fig. 1`).
     """
     out = [el.tail or ""]
     for sib in el.itersiblings():
@@ -787,11 +583,9 @@ def _cites(el, form: str, ref: str, sigla: list[dict], store: dict,
            idx: dict) -> bool:
     """Does the page cite this name here, as the work this link names?
 
-    Three tables and all three must agree: the entity store claims the form for
-    this entry, `Authorities Quoted` resolves the printed siglum to one work, and
-    that work's `source:` entry is this one. It is the same call the generator
-    made, over the same text, which is what makes the mark re-derivable rather
-    than merely re-readable.
+    All three must agree: the entity store claims the form for this entry, `Authorities
+    Quoted` resolves the printed siglum to one work, and that work's `source:` entry is
+    this one. The same call the generator made, over the same text.
     """
     if not any(c["id"] == ref for c in idx.get(form, [])):
         return False
@@ -807,30 +601,21 @@ _FURNITURE = {"figure": "Fig. ", "plate": "Plate ", "page": "p. ",
 def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
     """Every `<ref>` mark re-derived from the page's own text, both directions.
 
-    **This is `#mz`'s licence, applied to the second thing that carries it.** A
-    figure cross-reference is a rule reading printed text — the numerals after
-    `Fig.`, the plate that scopes them, and the `Authorities Quoted` store's
-    answer to whose plate it is. So it is re-derived here on every run exactly as
-    an entity link is: edit the text under a mark, or add the citing author to
-    the store, and the mark fails rather than going quietly stale.
+    A `#mz` cross-reference is a rule reading printed text (the numerals after `Fig.`, the
+    plate that scopes them, whether an authority in front says the plate is somebody
+    else's), so it is re-derived on every run as an entity link is. What it guards against
+    is a *working* link to the wrong picture: the book restarts figure numbering at 1 on
+    every plate.
 
-    The failure it exists to catch is not a broken link. It is a *working* link
-    to the wrong picture — the book restarts figure numbering at 1 on every
-    plate, so a number scoped to the wrong plate opens a real leaf with a caption
-    that reads correctly under it.
-
-    Returns `(marked, unmarked)`. **A printed reference with no mark is a
-    worklist line and not an error**, on entity-link terms: the page is out of
-    date with the rule, not wrong. The count says how many.
+    Returns `(marked, unmarked)`. **A printed reference with no mark is a worklist line and
+    not an error**: the page is out of date with the rule, not wrong.
     """
     cited = apparatus.authority_names(
         Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
     marked = unmarked = 0
-    # **The elements, not their `id()`s.** An lxml element is a proxy made on
-    # demand. Once `marks` is rebound the proxy is freed, and the node's next
-    # proxy may or may not land at the same address. An id set therefore passed
-    # or failed on heap state: a spurious error, or a ref outside every block
-    # wrongly cleared. Holding the proxy keeps it the node's one proxy.
+    # **The elements, never their `id()`s.** An lxml element is a proxy made on demand: once
+    # freed, its address may be reused, so an id set would pass or fail on heap state.
+    # Holding the proxy keeps it the node's one proxy.
     seen = set()
     for block in root.iter():
         if not isinstance(block.tag, str):
@@ -841,16 +626,10 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
         seen.update(el for _, _, el in marks)
         want = {(s["start"], s["end"]): s for s in figrefs.scan(flat)
                 if not figrefs.foreign_citation(flat[:s["start"]], cited)}
-        # **A footnote reference is re-derived here too, by its own rule.** It is
-        # a `<ref>` and carries `#mz`, so it may not pass unexamined — but it is
-        # not a cross-reference and `figrefs.unmark` rightly refuses it: what a
-        # figure number resolves to is a join over `gt/fig/`, and what `¹`
-        # resolves to is note 1 on this page. Two things are checked, and both
-        # read the text this block already holds. The mark must wrap exactly the
-        # marker `@n` names — `keying_spec.md` §2.10 fixes that character
-        # corpus-wide — and it must not fall inside a figure's locant run, which
-        # is the same exclusion the generator applies and computed from the same
-        # two objects rather than from a second copy of the rule.
+        # **A footnote reference is re-derived here too, by its own rule**: it is a `#mz`
+        # `<ref>`, but no cross-reference, so `figrefs.unmark` refuses it. The mark must
+        # wrap exactly the marker `@n` names (`keying_spec.md` §2.10), and must not fall
+        # inside a figure's locant run, computed as the generator computes it.
         locants = []
         for sp in figrefs.scan(flat):
             tail = figrefs.LOCANTS.match(flat, sp["end"])
@@ -889,17 +668,11 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
             if resp is not None and resp not in RESP_RANKS:
                 r.errors.append(f"<ref n={el.get('n')!r}> carries resp={resp!r}, "
                                 f"which is not a declared rank")
-            # Taken off the expected set whatever the rank, because the other
-            # direction asks whether a printed reference is *marked* and a
-            # `#llm` mark answers that as well as a rule's. Only the
-            # re-derivation below is `#mz`'s: a reading is not re-derivable,
-            # which is the whole difference between the two ranks.
+            # Taken off the expected set whatever the rank: a `#llm` mark marks a printed
+            # reference as well as a rule's does. Only `#mz` is re-derivable.
             hit = want.pop((start, end), None)
             if resp != RULED:
                 continue
-            # The whole licence of #mz, re-derived: the page still prints this
-            # reference, at this extent, scoped to this plate, and no authority
-            # in front of it says the plate is somebody else's.
             if hit is None:
                 r.errors.append(
                     f'<ref n={el.get("n")!r} resp="{RULED}"> {span[:24]!r} no '
@@ -919,8 +692,7 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
                     f'<ref n={el.get("n")!r} resp="{RULED}"> — the page prints '
                     f"{says} here. A rule-applied mark that disagrees with the "
                     f"rule is the stale stamp {RULED} exists to prevent")
-        # The other direction: what the page prints and no mark covers. A page
-        # generated before a rule widened leaves a reference plain here.
+        # The other direction: what the page prints and no mark covers.
         unmarked += len(want)
         for s in sorted(want.values(), key=lambda s: s["start"]):
             printed = _FURNITURE.get(s["kind"], "") + s["number"]
@@ -932,11 +704,8 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
                 f"{printed} is printed here and carries no <ref> mark: the page was "
                 f"generated before the rule found it — `harness tei generate`")
 
-    # **A mark the check never reached is the state this whole arrangement
-    # exists to refuse.** An unchecked `#mz` is indistinguishable from a checked
-    # one to anything that does not check, so a `<ref>` outside every scanned
-    # block — inside a `<figDesc>`, or loose in the body — is an error rather
-    # than a silent pass.
+    # An unchecked `#mz` looks like a checked one, so a `<ref>` outside every scanned block
+    # (inside a `<figDesc>`, or loose in the body) is an error, not a silent pass.
     for el in root.iter(f"{{{TEI_NS}}}ref"):
         if el in seen:
             continue
@@ -951,17 +720,12 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
 
 # ---------------------------------------------------------------- the rules
 #
-# One function per `── rule: name ──` banner in `validate`, extracted from a
-# body that had grown to 800 lines. **Argument order is `(root, q, ctx, r)`**,
-# inputs before the report they append to, and a rule takes only what it reads —
-# the three older helpers here (`_check_ids`, `_opening_witness`, `_figrefs`)
-# each chose a different order, which is the naming drift a later pass is for.
+# One function per `── rule: name ──` banner in `validate`. **Argument order is `(root, q,
+# ctx, r)`**, inputs before the report they append to; the helpers above (`_check_ids`,
+# `_opening_witness`, `_figrefs`) differ.
 #
-# A rule that produces a counter **returns it** rather than setting a local, on
-# `_figrefs`' precedent: `r.metrics` is assigned wholesale at the end from
-# values gathered the length of the function, so a rule that kept its own count
-# would be invisible to it. That is why these first ten — the ones that produce
-# nothing — came out first and alone.
+# A rule that produces a counter **returns it**: `r.metrics` is assigned whole at the end
+# of `validate`, so a count a rule kept to itself would vanish.
 
 
 #: A roman folio, as the front matter prints it (keying spec §2.12).
@@ -972,10 +736,8 @@ def _rule_line_and_division(root, q, ctx, r: Report) -> None:
     """Neither element belongs in a page file. ALTO holds the line record, and a
     page is div-less because a chapter spans a hundred of them —
     `docs/edition.md` carries the reasoning."""
-    # **A bare `<lb/>` is a line record, which ALTO holds; `<lb n>` is not.**
-    # The 1900 *Materials* numbers its texts' lines in the margin, and
-    # `generate.margin_numbers` sets the printed number where its line begins:
-    # the print's own apparatus, as a folio is, and nowhere in the ALTO.
+    # `<lb n>` is not a line record but the print's own apparatus: the 1900 *Materials*
+    # numbers its texts' lines in the margin (`generate.margin_numbers`).
     for lb in root.iter(q("lb")):
         if not (lb.get("n") or "").isdigit():
             r.errors.append("<lb/> present — ALTO holds the line record; only the "
@@ -986,7 +748,12 @@ def _rule_line_and_division(root, q, ctx, r: Report) -> None:
 
 
 def _rule_notes(root, q, ctx, r: Report) -> None:
-    """Marker and note: at the foot, numbered, or explained by a continuation."""
+    """Marker and note: at the foot, numbered, or explained by a continuation.
+
+    A note's place is the foot. The marker stays in the prose where the printer set it,
+    wrapped in a `<ref type="note">`, and one printed twice is two references (`1-147`,
+    `1-226`); a space the print sets before it is kept (`1-100`).
+    """
     comments_text = " ".join(c.text or "" for c in root.iter(etree.Comment))
     for note in root.iter(q("note")):
         # A footnote is at the foot. The *Materials*' commentary («Примѣчанія»)
@@ -994,9 +761,7 @@ def _rule_notes(root, q, ctx, r: Report) -> None:
         want = "end" if note.get("type") == "commentary" else "bottom"
         if note.get("place") != want:
             r.errors.append(f"a <note> lacks place='{want}'")
-        # Silent on an unanchored note: the anchoring error already tells the
-        # reviewer to set `@n` from the printed marker, and a second line naming the
-        # same missing attribute in different words reads as a second thing to do.
+        # Silent on a note that is a direct child of <body>.
         if (note.get("n") is None and NOTE_CONT_COMMENT not in comments_text
                 and etree.QName(note.getparent()).localname != "body"):
             r.errors.append("<note> without n= but no continuation comment present")
@@ -1009,13 +774,9 @@ def _rule_unexpanded_handle(root, q, ctx, r: Report) -> None:
     """An `index=` on an element carrying a Tier-1 `xml:lang`: a shape `tei
     generate` does not write, since a ruled form's glyphs sit in a
     `<seg resp="#gt">` and only an unruled `<foreign>` keeps a handle.
-    Detectable rather than merely suspected: `@index` is not a TEI attribute.
 
-    **Silent where the element carries no Tier-1 `xml:lang`.** That is the
-    unruled handle every generated page holds one of per unruled token, and
-    `foreign-lang` already says what has to happen; firing here too would be two
-    errors per handle naming two remedies. A detector firing on the ordinary
-    case buries the one that is not.
+    Silent where the element carries no Tier-1 `xml:lang`: that is the ordinary unruled
+    handle, which `foreign-lang` already reports.
     """
     for el in root.iter():
         if (isinstance(el.tag, str) and el.get("index") is not None
@@ -1027,26 +788,13 @@ def _rule_unexpanded_handle(root, q, ctx, r: Report) -> None:
 
 
 def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
-    """**A <foreign> with no @xml:lang says nothing at all**, and is the one element
-    where that is true by definition: TEI's <foreign> means "not the surrounding
-    language", so without naming the language it asserts a negative about an
-    unnamed positive. Every other element here has a real untyped state — an
-    untyped <name> records "the page marked a proper noun and did not say what
-    kind", which is a finding — but there is no fact a lang-less <foreign> can be
-    recording.
+    """A `<foreign>` with no `@xml:lang` is an unruled form, and an error.
 
-    It is a gate rather than a worklist because no page reaches it by accident:
-    `harness tei generate` writes exactly this shape, one per unruled
-    `tier1_terms` hit, precisely so `rulings/languages/` has to answer each. Two
-    answers — a language, and the generator sets the form's glyphs at `#gt`; or
-    `none`, and it unwraps, because the detector is a floor over inventory marks
-    and cannot tell a Chukchee form from a German surname carrying the same
-    combining diaeresis. `Döring` on `1-022` is the standing case: U+0308 is an
-    inventory mark, `NON_ENGLISH_HITS` fires correctly, and the word is ordinary
-    German in English prose that was never foreign to mark.
-
-    `none` is the commoner answer on front matter and the rarer one in the body,
-    and nothing here leans either way — that is the judgement being asked for.
+    `harness tei generate` writes one per unruled `tier1_terms` hit precisely so
+    `rulings/languages/` has to answer each: a language, and the generator sets the form's
+    glyphs at `#gt`; or `none`, and it unwraps. `none` is a real answer, because the
+    detector fires on inventory marks and cannot tell a Chukchee form from a German
+    surname (`Döring` on `1-022`).
     """
     for el in root.iter(q("foreign")):
         if el.get(XML_LANG):
@@ -1061,24 +809,15 @@ def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
 
 
 def _rule_entities(root, q, ctx, r: Report, store=None):
-    """Proper nouns, and the entity references over them. The pass marks
-    *category* from the page; identity resolves here, against `edition/entities/`.
+    """Proper nouns, and the entity references over them. The page marks *category*;
+    identity resolves here, against `edition/entities/`.
 
-    **Resolves the store and returns it**, because `relink-missing` needs the
-    same one — the second of the three couplings, and returning it is what makes
-    that visible at the call site rather than buried in a shared local.
-
-    Returns `(store, names, untyped, refs, ruled)`.
+    Returns `(store, names, untyped, refs, ruled)`: the store too, because
+    `relink-missing` needs the same one.
     """
-    # Proper nouns, and the entity references over them. The page marks
-    # *category*; identity resolves against `edition/entities/`.
-    #
-    # **A supplied `store` is not the `tier1_terms` case.** That one is re-read
-    # from `gt/ocr/` on purpose and never comes out of `ctx`. The entity store is
-    # the reference this resolves identity against, not anything the page holds,
-    # and `load(root)` here and in `build_context` read the same files moments
-    # apart. Hoisting that read out of a corpus loop shares an input; it does not
-    # merge a comparison. Every verdict below is still computed from this page.
+    # The caller may supply `store`, unlike `tier1_terms`, which must be re-read from
+    # `gt/ocr/`: the store is the reference identity resolves against, nothing the page
+    # holds, so sharing the read merges no two witnesses.
     store = load(Path(ctx["root"]) if ctx and ctx.get("root") else Path(".")) \
         if store is None else store
     idx = alias_index(store)
@@ -1099,13 +838,8 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
         page = norm_ref(ctx["page_ref"])
         occurrence_rows = {(f, o.entity, o.rank) for (rf, _, f), o in occurrences(
             Path(ctx.get("root") or ".")).items() if rf == page}
-    # **The `once` forms this page has already spent its rule-link on.** Filled
-    # in document order, `root.iter` yielding it. This checks the *count* and not
-    # the position — that the link sits on the page's first occurrence rather
-    # than its third is `tei diff` against the freshly generated baseline, which
-    # is where a placement disagreement belongs and where a reader can see it.
-    # What is checked here is the failure that is silent otherwise: two `#mz`
-    # links on one form, which is `once` having quietly become twice.
+    # The `once` forms this page has already spent its rule-link on. This checks the *count*
+    # (two `#mz` links on one form), not that the link sits on the first occurrence.
     spent: dict[str, str] = {}
     for el in root.iter(q("name"), q("rs")):
         local = etree.QName(el).localname
@@ -1151,11 +885,9 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                 f"entry has not been written (`harness entity new {ref}`) or the "
                 f"reference is wrong")
             continue
-        # A type from the page and a class from the store are two witnesses to
-        # one fact, so they are compared rather than one overwriting the other.
-        # An *untyped* <name ref> is fine: untyped is a designed state, and the
-        # class does not fill it in — only a reader of the page can say the page
-        # marked a proper noun of some kind.
+        # A type from the page and a class from the store are two witnesses to one fact, so
+        # they are compared. An *untyped* <name ref> is fine, and the class must not fill
+        # it in: only a reader of the page can say what kind of name it marked.
         if local == "name" and kind is not None:
             want = ENTITY_CLASSES[rec["class"]]
             if want != kind:
@@ -1165,16 +897,10 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                     f"{rec['class']!r}, whose name-type is {says}. One of the "
                     f"two is about the wrong entity")
         # **A rule may mark a proper noun only where the class guarantees one.**
-        # `#mz` on a `<name>` asserts two things — that this string names that
-        # entity, and that the page marked a proper noun of some category. The
-        # first is the alias table's and holds for every class; the second holds
-        # for the four geographic classes, whose aliases are named things by
-        # construction, and fails for the rest: `people:` carries *the Reindeer
-        # people*, `event:` carries *the Expedition*, and a `<name>` around a
-        # common noun invents an entity that is not in the book. Those stay
-        # `<rs>`, which asserts reference and nothing else. A human may still
-        # write `<name resp="#llm">` anywhere the page shows a proper noun; what
-        # is refused is a *rule* doing it on the store's word alone.
+        # A `<name>` asserts that the page marked a proper noun. The geographic classes'
+        # aliases are named things by construction; elsewhere an alias can be a common noun
+        # (`people:` carries *the Reindeer people*, `event:` *the Expedition*), so a rule's
+        # link stays `<rs>`, which asserts reference and nothing else.
         if local == "name" and el.get("resp") == RULED \
                 and rec["class"] not in GEO_CLASSES:
             r.errors.append(
@@ -1199,10 +925,9 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
             r.errors.append(f"<{local} ref={ref!r}> carries resp={resp!r}, which "
                             f"is not a declared rank")
         elif resp in (PROPOSED, ADOPTED) and occurrence_rows is not None:
-            # **A link at a ruling's rank asserts `rulings/occurrences.md`**, and
-            # is re-derived from it as a patch is from its file: some row on this
-            # page rules this form to this entry at this rank. Nothing else
-            # writes one.
+            # **A link at a ruling's rank asserts `rulings/occurrences.md`** and is
+            # re-derived from it: some row on this page must rule this form to this entry
+            # at this rank.
             if (occurrence_form(span), ref, resp) not in occurrence_rows:
                 r.errors.append(
                     f"<{local} ref={ref!r} resp=\"{resp}\"> {span!r} does not "
@@ -1211,43 +936,27 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                     f"tei generate`")
         elif resp == RULED:
             ruled += 1
-            # **The whole licence of #mz, re-derived here on every run.** The
-            # claim is not "a rule wrote this once" but "the store says this
-            # right now": the entry is ratified, the alias is still there and
-            # still uncontested, and the text still matches it. Weaken any of
-            # those in `edition/entities/` and the link fails rather than going quietly
-            # stale — the same maintenance property #gt has, and the only reason
-            # a machine-applied rank is admissible at all.
+            # Re-derived from the store as it stands: see `RULED`.
             form = " ".join(span.split())
             if form not in idx:
-                # **The page's case, back to the store's spelling, by the
-                # generator's own rule.** `entities.match` reaches a row by its
-                # case and every case above (`lookup.case_variants`): `CHUKCHEE`
-                # in a heading, `Small-pox` opening a sentence. An exact lookup
-                # here refused every link the ladder had placed. Only a single
-                # hit spanning the whole text resolves; the ladder never
-                # descends, so nothing is accepted the generator would not link.
+                # **The page's case, back to the store's spelling, by the generator's own
+                # rule.** `entities.match` reaches a row by its case and every case above
+                # (`lookup.case_variants`): `CHUKCHEE` in a heading, `Small-pox` opening a
+                # sentence. Only a single hit spanning the whole text resolves.
                 whole = [h for h in match(form, idx)
                          if h["start"] == 0 and h["end"] == len(form)]
                 if len(whole) == 1:
                     form = whole[0]["form"]
             owner = autos.get(form)
             if owner is not None and idx[form][0]["scope"] == "first":
-                # The second `#mz` link on a `once` form derives from nothing:
-                # the rule spent this page's link higher up. Recorded before the
-                # `owner is None` cascade so the message below can name where.
+                # A second `#mz` link on a `once` form derives from nothing.
                 if form in spent:
                     owner = None
                 else:
                     spent[form] = owner
             if owner is None and _cites(el, form, ref, sigla, store, idx):
-                # **The printed citation form is the other way a rule may resolve
-                # a name**, and it is re-derived exactly as the alias table is:
-                # the page still prints a locator after this name, the sigla
-                # still say which work, and the entry still says it is that work.
-                # Edit any of the three and the link fails. It is checked here
-                # rather than accepted on the attribute's word for `#mz`'s only
-                # reason for existing.
+                # The printed citation form is the other way a rule may resolve a name,
+                # and is re-derived just the same.
                 owner = ref
             if owner is None:
                 claims = idx.get(form, [])
@@ -1289,8 +998,7 @@ def _matched_disambig(span: str, idx: dict) -> dict | None:
     Russian row reaches its every case (`russian.variants`), so «Якутскомъ» is
     contested between the town's «Якутскъ» and the adjective «Якутскій» though
     neither card spells it, and `entities.disambiguations`, which groups the
-    rows' own spellings, does not list it. The match is the one witness of what
-    the rule did."""
+    rows' own spellings, does not list it."""
     from .entities import match
     text = unicodedata.normalize("NFD", span)
     hits = [h for h in match(text, idx)
@@ -1303,9 +1011,8 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
     """Check one `disambig:` reference; 1 if it is a rule's (`#mz`), else 0.
 
     **It resolves against the claims, not a file**, since a disambiguation is
-    derived (`entities.disambiguations`): `disambig:eskimo` exists exactly while
-    two entities claim *Eskimo*, and stops existing the moment curation leaves
-    one. A reference to it then resolves to nothing, which is the failure wanted.
+    derived (`entities.disambiguations`): `disambig:eskimo` exists exactly while two
+    entities claim *Eskimo*, and a reference to it must fail once only one does.
 
     **A rule's link is re-derived on the same terms as any other `#mz` link**:
     the span is still one of the contested spellings, every claimant is still
@@ -1445,44 +1152,26 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
 
 
 def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
-    """THE check, re-anchored: provenance rank, not agreement with an upstream file.
+    """THE check: provenance rank, not agreement with an upstream file.
 
-    Every Tier-1 element declares who read it, and this pass may only ever claim
-    the proposed rank. `#ed` is a human's to write. Both the missing case and the
-    over-claim are errors, and the missing case is the more dangerous of the two —
-    an unmarked span is indistinguishable from a ratified one to every consumer
-    that does not check, so silence here would launder a model reading into an
-    adopted glyph identity.
+    Every Tier-1 element declares who read it. A generated page may claim only `#llm`, or
+    a `#gt` that re-derives; `#ed` is a human's act. A missing rank is as much an error as
+    an over-claim: an unmarked span is indistinguishable from a ratified one to anything
+    that does not check.
 
-    **Deliberately no check that `@resp` resolves to a `<respStmt>` in this
-    file.** The ranks are declared once in the corpus teiHeader; a page file is a
-    fragment that already defers title, publication and source the same way, so a
-    pointer that dangles when the page is read alone is the normal state and not
-    a defect. `RESP_RANKS` is the closed set, and membership in it is the real
-    check.
-
-    **No verbatim-substring test against an upstream file.** The firewall is a
-    rule about **hierarchies of provenance**: a glyph identity may not be
-    *originated* by a model reading a scan, and a lower-authority witness may
-    not be promoted to a higher one. It says nothing about whether some
-    particular upstream file agrees (`docs/decisions.md`, "What the firewall is
-    not").
-
-    **`ratified` selects branches here, and never gates the rule.** It is one of
-    only two rules it reaches into at all (`provenance-summary` is the other), so
-    it is a parameter rather than a dispatch key.
+    **Never a verbatim-substring test against an upstream file** (`docs/decisions.md`,
+    "What the firewall is not"). And no check that `@resp` resolves to a `<respStmt>` in
+    this file: the ranks are declared once, in the corpus teiHeader, and a page is a
+    fragment that defers to it.
     """
-    # The page's ratified tokens, read once, from the store and not the context
-    # payload. The generator set the `#gt` glyphs from this same `tier1_terms`,
-    # so on a fresh page this is one witness; what it catches is a page older
-    # than the `gt/ocr/` under it.
+    # The page's ratified tokens, read from the store and not the context payload. The
+    # generator set the `#gt` glyphs from this same `tier1_terms`, so on a fresh page this
+    # is one witness; what it catches is a page older than the `gt/ocr/` under it.
     adopted: set[str] = set()
     rank = GT_RANK
     if ctx is not None:
-        # **An unreviewed page says so on its body, and only such a page does.**
-        # Its prose carries no rank of its own, so without the mark it reads as
-        # text a human checked; with a stale one, a restored page undersells
-        # itself. Either is a page older than its store.
+        # **An unreviewed page says so on its body, and only such a page does**: its prose
+        # carries no rank of its own, so unmarked it reads as text a human checked.
         rank = text_source(ctx["page_ref"], Path(ctx["root"]))[1]
         body = root.find(f".//{{{TEI_NS}}}body")
         said = body.get("resp") if body is not None else None
@@ -1511,10 +1200,8 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
                 f"captions stand at {want}. Regenerate the page")
     if ctx is not None and rank == GT_RANK:
         from .context import tier1_terms
-        # `keys=False`: only `text` is read here, and the `key` column costs a
-        # walk of every keyed page (1.57s) to build. This ran once per page on
-        # top of the one `build_context` already pays, so a corpus-wide
-        # `tei validate` was rebuilding the lexicon index twice a page.
+        # `keys=False`: only `text` is read, and the `key` column costs a walk of every
+        # keyed page.
         adopted = {t["text"] for t in tier1_terms(ctx["page_ref"],
                                                   Path(ctx["root"]), keys=False)}
     for el in root.iter():
@@ -1539,25 +1226,16 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
                 f"PROVENANCE: <{name}> resp={resp!r} is not a declared rank "
                 f"({', '.join(sorted(RESP_RANKS))})")
         elif resp == RULED:
-            # Refused here rather than left to fall through, and in *both* modes.
-            # Unratified, the "this pass may only emit #llm" branch below would
-            # have caught it; ratified, it would have been a worklist line — a
-            # rank asserting a machine read a Tier-1 glyph, reported as work
-            # pending rather than as the firewall breach it is. The rank is
-            # confined to entity reference — `<rs>`, or the geographic `<name>`
-            # a rule link is emitted as — and a Tier-1 span is the one place
-            # nothing mechanical may speak at all. A rule link *enclosing* a
-            # handle is untouched by this: the element carrying `#mz` holds no
-            # glyphs of its own, and the `<foreign>` inside keeps its own rank.
+            # Refused in *both* modes: left to fall through, a ratified page would report
+            # this firewall breach as pending work. A rule link *enclosing* a handle is
+            # untouched: it holds no glyphs, and the element inside keeps its own rank.
             r.errors.append(
                 f"PROVENANCE: <{name}> {span!r} claims resp={RULED!r}, which says "
                 f"a rule applied it. No rule may originate a Tier-1 reading — "
                 f"{RULED} is confined to @ref on an entity reference, and never "
                 f"carries a glyph")
         elif resp == ADOPTED:
-            # Checked, not accepted. `adopted` holds the page's ratified token set;
-            # empty means the page has no ground truth at all, so the claim cannot
-            # be true of anything on it.
+            # Checked, not accepted (`ADOPTED`).
             text = unicodedata.normalize("NFD", "".join(el.itertext())).strip()
             if text not in adopted:
                 r.errors.append(
@@ -1583,24 +1261,15 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
 def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
     """Declared language codes, and codepoint hygiene **by scope**.
 
-    The scoping is the whole of it, and the two arms are deliberately not one.
-    Inside a Tier-1 span the lookalike greps fire, because there U+0027 and
-    U+002D are the only apostrophe and hyphen (`keying_spec.md` §1) and anything
-    resembling them is a notation question a human answers. Outside one, English
-    prose reproduces the print *including* curly quotes, so the same character is
-    correct — which is why `LOOKALIKE_GREPS` and the prose table are held apart
-    by `test_lookalike_scope.py` rather than merged.
+    Inside a Tier-1 span the lookalike greps fire, as worklist: a character resembling a
+    notation mark is a question a human answers. Outside one, English prose reproduces the
+    print *including* curly quotes, so the same character is correct. **The two tables
+    must not be merged** (`test_lookalike_scope.py`).
 
-    A **mark licence** violation is not scoped, and that asymmetry is the point:
-    an impossible mark/base sequence is wrong in a Latin binomial and in Russian
-    prose for the same reason it is wrong in a Chukchee form, so it is an error
-    rather than a worklist line — there is no reading for a human to choose
-    between.
+    A **mark licence** violation is not scoped, and is an error: an impossible mark/base
+    sequence is wrong in any language, with no reading for a human to choose between.
 
-    **Returns `(tier1_spans, tier1_adopted)`, and this is the rule that counts
-    them** — not `provenance`, which is adjacent and whose name suggests it. The
-    enumeration commit credited the wrong neighbour;
-    `test_validate_rules.py` now checks the attribution against the code.
+    **Returns `(tier1_spans, tier1_adopted)`**: this rule counts them, not `provenance`.
     """
     tier1_spans = 0
     tier1_adopted = 0
@@ -1629,11 +1298,7 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
                     r.worklist.append(
                         f"[{lang}] <{etree.QName(el).localname}> "
                         f"{msg} in {own_text.strip()[:40]!r}")
-        # Not scoped to Tier-1, unlike the greps above. A licensing violation is an
-        # impossible sequence rather than a notation question, so it is wrong in a
-        # Latin binomial and in Russian prose for the same reason it is wrong in a
-        # Chukchee form — and an ERROR, not a worklist line, since there is no reading
-        # for a human to choose between.
+        # Not scoped to Tier-1, unlike the greps above.
         for h in unlicensed_marks(own_text, rules):
             r.errors.append(
                 f"MARK LICENCE: {h['mark']} on {h['base']} — licensed only on "
@@ -1645,42 +1310,29 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
                     f"non-ASCII quote/apostrophe {[f'U+{ord(c):04X}' for c in bad]} "
                     f"in {lang!r} prose: {own_text.strip()[:60]!r}")
         v = el.get(XML_LANG)
-        # The language is the base; a script subtag (`ckt-Cyrl`) is not what is
-        # being questioned, so it is measured without one.
+        # Measured without a script subtag (`ckt-Cyrl`).
         if v and not is_tier1(v) and len(base(v)) not in (2, 3):
             r.warnings.append(f"suspicious xml:lang '{v}'")
     return tier1_spans, tier1_adopted
 
 
 def _rule_tier1_unglossed(root, q, ctx, r: Report) -> int:
-    """A Tier-1 span a reader can do nothing with. Neither glossed nor identified
-    is a warning and not an error, because the book genuinely leaves forms
-    bare and no model may write a gloss the page does not carry — the remedy
-    is to link the printed gloss, mark the name, or say why neither applies.
+    """A Tier-1 span neither glossed nor identified, so a reader can do nothing with it.
 
-    **Glossed is decided by `xml:id` membership, and a span with no id is
-    unglossed exactly rather than approximately.** `ids.py` and this file both
-    state the scheme's rule as "no id without a referrer": an id exists *iff*
-    something points at it. So absence of an id is absence of an incoming
-    gloss, by construction and not by luck — which is why there is no
-    containment fallback here, the inference `ids.page_glossary`
-    refuses in writing.
+    A warning and not an error: the book genuinely leaves forms bare, and no model may
+    write a gloss the page does not carry.
 
-    **Identified is a `<name>` carrying an approved `@type`, or an `@ref`.**
-    A bare `<name>` is not enough here, and `entities`' `names_untyped` count
-    does not license one: that argument is about the page's names at large,
-    most of which are English prose and typed only where the page evidences a
-    category. A Tier-1 span is a handful per page and the question asked of it
-    is different — a native word a reader cannot place is exactly the thing
-    this edition exists to resolve, and "it is a name of some kind" places it
-    nowhere. `@ref` counts because a rule-applied link is an `<rs>`, which
-    carries no `@type` at all: the class is the ref's own prefix.
+    **Glossed is decided by `xml:id` membership.** An id exists only where something points
+    at it, so a span with no id has no incoming gloss, and must not be guessed one by
+    containment (`ids.page_glossary`).
 
-    **A re-mention does not fire.** `1-101` glosses `qeˊñu` in one item and
-    uses it inside another item's gloss; demanding a second gloss there asks
-    for the same fact twice. Compared case-sensitively — folding here would
-    import `marks.fold`'s judgement that two settings are one word, which is
-    not this gate's to make.
+    **Identified is a `<name>` carrying an approved `@type`, or an `@ref`.** A bare
+    `<name>` is not enough here: "a name of some kind" places a native word nowhere. `@ref`
+    counts because a rule's link is an `<rs>`, which carries no `@type`.
+
+    **A re-mention does not fire**: `1-101` glosses `qeˊñu` in one item and uses it inside
+    another's gloss. Compared case-sensitively, since that two settings are one word is not
+    this gate's judgement to make.
 
     Returns the count of unglossed spans.
     """
@@ -1724,23 +1376,12 @@ def _rule_tier1_unglossed(root, q, ctx, r: Report) -> int:
 
 def _rule_provenance_summary(tier1_spans: int, tier1_adopted: int,
                              ratified: bool, r: Report) -> None:
-    """One summary line for the page's provenance state, so a PASS never reads as
-    "these forms are settled". Saying so once is cheaper than a human inferring
-    it from a rank they'd have to go look up.
+    """The page's provenance state in a line, so a PASS never reads as "these forms are
+    settled".
 
-    **Split by rank, because it was written when there were three.** It counted
-    every Tier-1 span and called them all proposals "each needing a human reading
-    against the page" — which is false about exactly the spans
-    `#gt` exists to describe: nobody will read those against this page, the
-    reading happened one artifact upstream, and demanding it again is asking for
-    the retyping the transclusion removed. A worklist line naming work that must
-    not be done is worse than no line, and it is this project's own failure shape
-    — a summary that stays fluent while the thing it summarises moves under it.
-
-    **The first coupling, and it takes its counters as arguments** rather than
-    reaching for them: `lang-and-glyphs` sets them, not `provenance`, and the
-    enumeration commit credited the wrong neighbour. Passing them in is what
-    makes the dependency impossible to misread from here.
+    Split by rank: a proposal needs a human reading against the page, and a `#gt` span must
+    not be listed as needing one, that reading having happened upstream. The counters are
+    `lang-and-glyphs`'.
     """
     proposed = tier1_spans - tier1_adopted
     if proposed and not ratified:
@@ -1757,18 +1398,11 @@ def _rule_provenance_summary(tier1_spans: int, tier1_adopted: int,
 
 
 def _rule_relink_missing(tei_path, store, r: Report) -> None:
-    """**The other direction of the same check.** `entities` re-derives the `#mz`
-    links this page *has*; nothing looked for the ones it lacks. An entry
-    ratified after the page was generated leaves its form in plain text here —
-    and from the outside that is indistinguishable from a page whose text never
-    printed the form at all. A worklist line, not an error: the page is not
-    wrong, it is out of date with a store that moved under it, and `harness
-    entity ratify` is what brings it up.
+    """The rule links this page lacks, where `entities` re-derives those it *has*.
 
-    **One of the three couplings**, and the reason this signature is not
-    `(root, q, ctx, r)`: it reuses the `store` the `entities` rule loaded, and it
-    reads the file's *text* rather than the parsed tree, so it takes `tei_path`.
-    Both are the honest dependencies rather than a uniform shape imposed on them.
+    A worklist line, not an error: the page is not wrong, it is out of date with a store
+    that moved under it. Reads the file's *text* rather than the parsed tree, and takes the
+    `store` the `entities` rule loaded.
     """
     from .relink import missing
 
@@ -1784,16 +1418,13 @@ def _rule_relink_missing(tei_path, store, r: Report) -> None:
 
 
 def _rule_measures(root, q, ctx, r: Report) -> tuple[int, int]:
-    """Value, and the relations between the ways of stating it. `<measureGrp>` is TEI's
-    "dimensional specifications which relate to the same object", which is read here
-    as *these measures bear on one priced thing* and deliberately not as *these are
-    equal*. The looser reading is the one the chapter needs: 1-094 prices a bundle
-    of tobacco seven ways in one sentence — 30 kopeks in southern Russia, 60 in
-    Yakutsk, 1.80 rubles in Sredne-Kolymsk, 2.40 or 3 black fawn-skins at the Anui
-    fair — and those seven are pointedly *not* equal to each other. Under "equal"
-    the subject would have to sit in seven groups at once, which no tree expresses;
-    under "one object" it is one group, and the ellipsis the print leaves ("in
-    Yakutsk, 60 kopeks") is resolved by the reader who has the paragraph open.
+    """Value, and the relations between the ways of stating it.
+
+    `<measureGrp>` is read as *these measures bear on one priced thing*, never as *these
+    are equal*: 1-094 prices a bundle of tobacco seven ways in one sentence (30 kopeks in
+    southern Russia, 60 in Yakutsk, 3 black fawn-skins at the Anui fair), pointedly not
+    equal to each other. As "equal" the subject would have to sit in seven groups at once,
+    which no tree expresses.
 
     Returns `(measures, groups)`.
     """
@@ -1830,13 +1461,7 @@ def _rule_measures(root, q, ctx, r: Report) -> tuple[int, int]:
 
 
 def _rule_bibl_extent(root, q, ctx, r: Report) -> int:
-    """A citation's extent, and nothing about which work it names. Counted rather
-    than gated for presence: a page citing nothing is the ordinary page.
-
-    **Returns its count**, like every rule here that feeds `metrics`. `r.metrics`
-    is assigned wholesale from values gathered the length of `validate`, so a
-    rule holding its own counter would simply vanish from the report.
-    """
+    """A citation's extent, and nothing about which work it names. Returns the count."""
     bibls = 0
     for el in root.iter(q("bibl")):
         bibls += 1
@@ -2157,19 +1782,12 @@ def _rule_transpositions(root, q, ctx, r: Report, ratified: bool) -> None:
 
 
 def _rule_milestones(root, q, ctx, r: Report) -> None:
-    """An id must exist in the ToC — that is the hard check. Falling outside the
-    supplied window is only a warning: the window is keyed to a predicted folio,
-    so a milestone outside it may mean the prediction is wrong rather than the
-    milestone. Marks inform; they do not decide.
+    """An id must exist in the ToC. Falling outside the supplied window is only a warning:
+    the window is keyed to a predicted folio, and the prediction may be what is wrong.
 
-    **A `#mz` milestone is re-derived here, on the page's own printed folio.**
-    `resp="#mz"` on one says a rule joined `edition/toc.json` to this page, and
-    `#mz`'s whole licence is that the claim is recomputed from its store every
-    run rather than trusted because it is written down. What is re-derived is
-    the durable half — the ToC opens this id at the folio this page prints —
-    and not the generator's text match, deliberately: a structure patch may set
-    the block the head sits in, and a check that failed when one did would
-    refuse a correct page.
+    **A `#mz` milestone is re-derived here**: `edition/toc.json` must open this id at the
+    folio this page prints. The generator's text match is not re-run, because a structure
+    patch may set the block the head sits in, and the page would still be correct.
     """
     window_ids, all_toc_ids = set(), set()
     starts_here: set[str] = set()
@@ -2208,9 +1826,7 @@ def _rule_milestones(root, q, ctx, r: Report) -> None:
                 "claims a join no rule would make")
         if all_toc_ids and ms.get("n") not in all_toc_ids:
             r.errors.append(f"<milestone n='{ms.get('n')}'> matches no ToC id")
-        # Only meaningful when the window is keyed to a folio at all; with no
-        # prediction the window is just the believed-open set, and "outside it"
-        # carries no information worth interrupting for.
+        # Only where a folio was predicted: otherwise "outside the window" says little.
         elif window_ids and ctx.get("expected_folio") is not None \
                 and ms.get("n") not in window_ids:
             r.warnings.append(
@@ -2222,20 +1838,11 @@ def _rule_milestones(root, q, ctx, r: Report) -> None:
 def _rule_seam_shape(root, q, ctx, r: Report) -> None:
     """Forbidden structure at a page seam.
 
-    @part used to be banned outright, on the grounds that continuation was a
-    later pass's job. The ban was too wide: a gap's two ends are one fact, and
-    the page *after* the gap is the only place both witnesses exist — it holds
-    the previous page's tail, its own opening text and its own first-line
-    indent. So `harness tei seam` writes @part on both sides, and the TEI is the
-    record rather than a materialization of some sidecar.
-
-    What is checked here is therefore the *shape*: a legal I/M/F value, on a
-    direct child of <body>, and only on the first or last of them. An element
-    in the middle of a page cannot span either gap, so @part there is always
-    wrong. @prev/@next are the same fact for a container outside
-    `att.fragmentable` — a `<quote>`, `<list>` or `<table>`, and an `<item>` or
-    `<row>` inside one — and stand at the same edges; that the pointer resolves
-    into the neighbour and its target's id is canonical is `_check_ids`'.
+    Only the *shape* is checked: `@part` holds a legal I/M/F and stands only at the first
+    or last element of the page's flow, since nothing in the middle can span either gap.
+    @prev/@next are the same fact for a container outside `att.fragmentable` (a `<quote>`,
+    `<list>` or `<table>`, and an `<item>` or `<row>` inside one) and stand at the same
+    edges; that the pointer resolves is `_check_ids`'.
     """
     from .seam import flow_elements, part_bearer, unit_bearer
     # The edges of the *flow*: a page's notes and figures stand after its last
@@ -2243,9 +1850,7 @@ def _rule_seam_shape(root, q, ctx, r: Report) -> None:
     # `<quote>`, its first or last `<p>`, `@part` being undefined on `<quote>`;
     # inside a `<list>` or `<table>`, its first or last item or row, linked.
     spanning = flow_elements(root)
-    # **The elements themselves, never `id()`**: lxml frees a proxy nothing holds,
-    # so the id of a bearer found here and dropped is reused by the next element
-    # the walk below touches (`ids.py` has the same trap).
+    # **The elements themselves, never `id()`** (`_figrefs`, on lxml's proxies).
     edge = spanning[:1] + spanning[-1:]
     if spanning:
         edge += [b for b in (part_bearer(spanning[0], "first"),
@@ -2282,13 +1887,9 @@ def _rule_seam_shape(root, q, ctx, r: Report) -> None:
 
 
 def _rule_folio(body, q, ctx, r: Report) -> None:
-    """pb: first element. @n is the folio the model read off the image; absent
-    @n asserts the page carries no printed folio (plate, blank, part title).
-    That assertion is load-bearing downstream — it tells the seam ledger not
-    to advance the printed count — so it is surfaced, not accepted silently.
-
-    Takes `body` rather than `root`: it is the only rule about the *order* of
-    `<body>`'s children, so the element it needs is the one it asks for.
+    """`<pb>` is the first element, and @n the printed folio. An absent @n asserts that the
+    page prints none (plate, blank, part title), which tells the seam ledger not to
+    advance the printed count, so it is surfaced as a warning.
     """
     kids = [c for c in body if isinstance(c.tag, str)]
     if not kids or kids[0].tag != q("pb"):
@@ -2317,11 +1918,9 @@ def _rule_figures(root, q, ctx, r: Report) -> None:
     """`<figure n>` against the numbers this page's own captions print."""
     if ctx is None:
         return
-    # The page's own captions are the witness, not a set of ids the context
-    # handed over: a figure anchored on the wrong page is the error worth
-    # catching, and only the book's own numbering can see it. **Not a second
-    # witness to the generator**, though: `figures_on_page` and its `<figure n>`
-    # both come from `figures.figure_boxes`.
+    # The page's own captions are the witness, since only the book's numbering can show a
+    # figure anchored on the wrong page. **Not a second witness to the generator**:
+    # `figures_on_page` and its `<figure n>` both come from `figures.figure_boxes`.
     printed = {f["n"] for f in ctx.get("figures_on_page", []) if f["n"]}
     # Artwork `edition/figure_numbers.json` rules numbered nowhere (`3-006`'s
     # kinship chart): an answer, not a parse that failed, so it stands bare.
@@ -2352,9 +1951,8 @@ def _rule_figures(root, q, ctx, r: Report) -> None:
 
 
 def _rule_tier1_facs(root, q, ctx, r: Report) -> None:
-    """Tier-1 @facs (optional): if a span cites an OCR line, the line must be
-    real. Mirrors `figures`' `@facs` check — a dangling citation is strictly
-    worse than none, so it errors rather than warns."""
+    """Tier-1 @facs (optional): if a span cites an OCR line, the line must be real. An
+    error, since a dangling citation is worse than none."""
     if ctx is None:
         return
     line_ids = {str(ln["index"]) for ln in ctx.get("ocr_lines", [])}
@@ -2377,39 +1975,26 @@ def validate(tei_path: Path, ctx: dict | None = None,
              store: dict | None = None) -> Report:
     """Gate one page's TEI. `ratified` switches which provenance rank is expected.
 
-    `store` is an `entities.load` a caller already holds — 29ms of glob-and-parse
-    over 461 files, which a corpus run otherwise pays twice a page, once here and
-    once in `build_context`. The comment at the read says why sharing it is not
-    the collapse of two witnesses into one that `tier1_terms` guards against.
+    `store` is an `entities.load` a caller already holds, so a corpus run does not parse
+    the store twice a page (`_rule_entities` says why sharing it is sound).
 
-    `schema` adds the **conformance** check — is this actually TEI — against the
-    committed `data/tei_all.rng`. It is off here and on at the CLI, because
-    a page that fails it costs ~12 s once per process and the test suite calls
-    this function hundreds of times. The two checks are complementary and
-    neither subsumes the other: every rule below is expressible in conformant
-    TEI, so the schema is silent on all of them, and a file can satisfy all of
-    them while using an attribute TEI never defined. See `schema.py`.
+    `schema` adds the **conformance** check against the committed `data/tei_all.rng`
+    (`schema.py`). Off here and on at the CLI, because a page that fails it costs ~12 s
+    once per process and the tests call this function hundreds of times. Neither check
+    subsumes the other.
 
-    Default is the generated page's check, where a Tier-1 span may only claim
-    `#llm`, or a `#gt` re-derived from `gt/ocr/`, and anything higher is the
-    promotion the firewall forbids. With `ratified` the page has been through a
-    human, so `#ed` is what is expected and a remaining `#llm` becomes a worklist
-    line rather than passing unremarked.
-
-    Two modes rather than one permissive rule, because a single rule accepting both
-    ranks would make the distinction unfalsifiable — which is the failure the old
-    substring test had. Neither mode is silent about the other's state.
+    By default a Tier-1 span may claim only `#llm`, or a `#gt` re-derived from `gt/ocr/`;
+    anything higher is the promotion the firewall forbids. With `ratified` the page has
+    been through a human, so `#ed` is expected and a remaining `#llm` is a worklist line.
+    Keep the two modes: one rule accepting both ranks could not tell them apart.
 
     **The rules, in the order they run.** Each is marked in the body with a
     `── rule: name ──` banner, and `test_validate_rules.py` holds this list and
-    those banners to each other, so neither can drift. Until this existed the
-    count was unknown: a review put it at 22 by counting comment blocks, several
-    of which are notes *inside* a rule, and one of which described two rules that
-    had been deleted while the code beneath it checked something else entirely.
+    those banners to each other.
 
         folio               <pb> first, @n against the predicted folio
         seam-shape          @part/@prev/@next legal and only at the edges
-        line-and-division   no <lb>, no <div> — ALTO holds lines, pages are div-less
+        line-and-division   no bare <lb>, no <div>: ALTO holds lines, pages are div-less
         milestones          heading ids exist in the ToC; #mz ones re-derived
         block-kinds         a ruled block's rank; #gt re-derived from rulings/blocks.md
         patches             structure only where a patch set it; its rank re-derived
@@ -2430,20 +2015,13 @@ def validate(tei_path: Path, ctx: dict | None = None,
         figrefs             cross-references marked, and printed ones that are not
         bibl-extent         a citation's extent, never which work it names
         measures            value, and the relations between ways of stating it
-        metrics             fifteen counters, assigned wholesale
-        schema              conformance, and **last** — see the comment there
+        metrics             the counters, assigned whole
+        schema              conformance, and **last**: see the comment there
 
-    **Three couplings**, which are what make this a function rather than a list:
-    `provenance-summary` consumes the `tier1_spans`/`tier1_adopted` counters that
-    **`lang-and-glyphs`** sets, `relink-missing` reuses the store `entities`
-    loaded, and `metrics` gathers counters from the whole length of the body.
-    Anything that extracts these into functions has to answer all three; the
-    banners mark where.
-
-    That first coupling is worth reading twice, because the enumeration commit
-    got it wrong: the counting sits in `lang-and-glyphs`, whose name does not
-    suggest it, while `provenance` — which does — counts nothing. They are
-    adjacent, which is exactly how the misreading happened.
+    **Three couplings** fix the order: `provenance-summary` consumes the
+    `tier1_spans`/`tier1_adopted` counters that **`lang-and-glyphs`** sets (not
+    `provenance`), `relink-missing` reuses the store `entities` loaded, and `metrics`
+    gathers counters from the whole length of the body.
     """
     r = Report()
     try:
@@ -2463,32 +2041,6 @@ def validate(tei_path: Path, ctx: dict | None = None,
 
     # ── rule: seam-shape ─────────────────────────────────────────────────────
     _rule_seam_shape(root, q, ctx, r)
-    # **Two rules were removed from this spot and their reasoning stayed**, which
-    # left a 29-line comment about `<note>` placement sitting immediately above a
-    # check about `<lb>` and `<div>`. Nothing tied them together but adjacency,
-    # and the heading ("No whitespace immediately before a <note>") described no
-    # code at all. Recorded here because a mechanical read of this function —
-    # which is what extracting these rules into functions amounts to — would have
-    # carried that comment onto the check below and named it for notes.
-    #
-    # What went, and why, kept because both are live encoding decisions:
-    #
-    #   **A note at the foot is where a note goes.** The error here used to say a
-    #   `<note>` that is a direct child of `<body>` "has not been anchored" and
-    #   should move inline to the character its printed marker follows. That was
-    #   right while the generator spliced notes into the prose; it splices none
-    #   now. The marker stays where the printer set it and carries a
-    #   `<ref type="note">`, the note stays at the foot, and a marker printed
-    #   twice is simply two references — which is what `1-147` and `1-226` do,
-    #   and what the old shape had to call ambiguous because a spliced note can
-    #   only be in one place.
-    #
-    #   **The whitespace rule went the same way and for the same reason.** It
-    #   read "space before <note …> — the marker sets tight against the character
-    #   it anchors to", which was a rule about an element standing *in place of*
-    #   a marker. Nothing stands in place of one now: the thin space the book
-    #   sets ahead of a raised digit (`1-100`: `[albino] ¹)`) is the print, kept
-    #   as printed, with no element beside it to set tight against.
 
     # ── rule: line-and-division ──────────────────────────────────────────────
     _rule_line_and_division(root, q, ctx, r)
@@ -2534,11 +2086,6 @@ def validate(tei_path: Path, ctx: dict | None = None,
     tier1_spans, tier1_adopted = _rule_lang_and_glyphs(root, q, ctx, r)
 
     # ── rule: provenance-summary ─────────────────────────────────────────────
-    # Consumes `tier1_spans` / `tier1_adopted`, which **`lang-and-glyphs` sets**,
-    # not `provenance` — the two rules sit next to each other and the counting
-    # happens in the one whose name does not suggest it. One of the three
-    # couplings that make this function more than a sequence.
-    #
     _rule_provenance_summary(tier1_spans, tier1_adopted, ratified, r)
 
     # ── rule: tier1-unglossed ────────────────────────────────────────────────
@@ -2548,14 +2095,9 @@ def validate(tei_path: Path, ctx: dict | None = None,
     store, names, untyped, refs, ruled = _rule_entities(root, q, ctx, r, store)
 
     # ── rule: relink-missing ─────────────────────────────────────────────────
-    # Takes the `store` the `entities` rule loaded: the second coupling.
     _rule_relink_missing(tei_path, store, r)
 
     # ── rule: figrefs ────────────────────────────────────────────────────────
-    # Its own rule, and the enumeration missed that: it was already a helper
-    # before this pass, so it had no banner and fell inside `relink-missing`'s by
-    # position. It checks a different thing (cross-references marked, and printed
-    # ones carrying no mark) and feeds two of its own counters.
     figrefs_marked, figrefs_missing = _figrefs(root, r, ctx)
 
     # ── rule: bibl-extent ────────────────────────────────────────────────────
@@ -2565,37 +2107,22 @@ def validate(tei_path: Path, ctx: dict | None = None,
     measures, groups = _rule_measures(root, q, ctx, r)
 
     # ── rule: metrics ────────────────────────────────────────────────────────
-    # **The third coupling, and the one that constrains the extraction most.**
-    # Fifteen keys gathered from locals set the length of this function, and
-    # *assigned* wholesale rather than updated — so it must run after every rule
-    # that produces a counter, and each extracted rule has to hand its counters
-    # back rather than keep them.
+    # *Assigned*, not updated, so it must run after every rule that produces a counter.
     r.metrics = {
         "tier1_spans": tier1_spans,
-        # A subset of the above, not a fourth column of the same thing: how much
-        # of this page's Tier-1 carries glyphs nobody keyed here.
+        # A subset of the above: how much of it carries glyphs copied from `gt/ocr/`.
         "tier1_adopted": tier1_adopted,
         "unclear": len(root.findall(f".//{q('unclear')}")),
         "comments": sum(1 for _ in root.iter(etree.Comment)),
         "notes": sum(1 for _ in root.iter(q("note"))),
-        # Reported, never put on the worklist. Under "type only what's evidenced"
-        # an untyped name is the designed outcome on most pages, so a worklist line
-        # would be permanently non-empty — the noise that buries real signal, and
-        # exactly what the footnote-marker rule's prior-superscript condition exists
-        # to avoid. Unlike the Tier-1 census above, this count trends nowhere.
+        # Never on the worklist: an untyped name is the designed outcome (`NAME_TYPES`), so
+        # the line would be permanent noise.
         "names": names,
         "names_untyped": untyped,
-        # Tier-1 spans with nowhere for a reader to go. A count beside the
-        # warnings, so the corpus-wide trend is visible whatever any one page's
-        # warnings do — and so a page whose forms the book genuinely leaves bare
-        # reads as a number rather than as a page full of defects.
         "tier1_unglossed": tier1_unglossed,
-        # Entity references, and how many of them a rule wrote rather than a
-        # reader. The second is not a quality measure and must not be read as one:
-        # it counts links that still *derive*, not links the sentence supports,
-        # and a page carries its rule-applied links unexamined. It is here
-        # because a page where the two numbers are equal has had no entity
-        # judged by anybody.
+        # Entity references, and how many of them a rule wrote. The second is not a quality
+        # measure: it does not say the sentence supports the link. Where the two are equal
+        # nobody has judged any entity on the page.
         "entity_refs": refs,
         "ruled_links": ruled,
         # Cross-references marked, and printed ones carrying no mark. The second
@@ -2608,14 +2135,9 @@ def validate(tei_path: Path, ctx: dict | None = None,
         "worklist": len(r.worklist),
     }
     # ── rule: schema ─────────────────────────────────────────────────────────
-    # **Must stay last**, for the reason below. The only whole-rule gate in the
-    # function: `ratified` gates branches inside `provenance` and
-    # `provenance-summary`, never a rule entire.
+    # **Must stay last**: met among the edition's own rules, "not conformant TEI" would be
+    # taken for one of them.
     if schema:
         from .schema import check
-        # Last, and appended rather than interleaved: a conformance failure is a
-        # different kind of statement from a project-rule failure, and a reader
-        # meeting "not conformant TEI" among the edition's own rules would take it
-        # for one of them.
         r.errors += check(tree, Path(ctx["root"]) if ctx else Path("."))
     return r

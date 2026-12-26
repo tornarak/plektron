@@ -1,32 +1,24 @@
 """The edition's English translation of a text whose prose is not English.
 
-**A translation is apparatus, at `#llm`, and never more.** It is authored English
-— a model's, orchestrated by an editor who reads neither the source language nor
-the native forms inside it — so nothing can ratify it against the source, and
-nothing here pretends to (`docs/multitext.md`, "The English translation"). It lives
-in `edition/translations/<stem>-PP-NNN.json`, tracked, because it is expensive and
-not deterministic; `translation check` gates it.
+**A translation is apparatus, at `#llm`, and never more**: a model's English, which
+nobody here can ratify against the source (`docs/multitext.md`, "The English
+translation"). It lives in `edition/translations/<stem>-PP-NNN.json`, tracked, because
+it is expensive and not deterministic; `translation check` gates it.
 
-**A unit is keyed by its source text, not by its place.** Each translatable block
-of a page's TEI — a `<p>`, a `<note>` — is identified by the digest of its
-letters as printed (`key`), and the renderer looks its English up by the same
-digest. A corrected line changes the digest, so the English made from the old
-text simply stops matching: the block shows its source, marked untranslated, and
-`translation pending` lists it again. A translation can fail; it cannot go stale
-in front of a reader.
+**A unit is keyed by its source text, not by its place**: by the digest of its letters
+as printed (`key`). A corrected line changes the digest, so the old English stops
+matching, the block shows its source marked untranslated, and `translation pending`
+lists it again. A translation cannot go stale in front of a reader.
 
-**Native forms pass through untouched.** The one mechanical check that reaches
-into the English: every native form in a unit's source must stand verbatim in its
-translation. Respelling one would carry a model's spelling of a Tier-1 form into
-the served edition (CLAUDE.md, Firewall). A gloss the source does not give is the
-contract's to forbid (`.claude/agents/translator.md`); no rule can see one.
+**Native forms pass through untouched.** Every native form in a unit's source must stand
+verbatim in its translation; respelling one would carry a model's spelling of a Tier-1
+form into the served edition (CLAUDE.md, Firewall). A gloss the source does not give is
+the contract's to forbid (`.claude/agents/translator.md`); no rule can see one.
 
-**The English may be paragraphed where the print is not.** Bogoras sets a whole
-tale as one block, so a unit of prose (`kind` `p`) may carry blank lines (`PARA`)
-where the English breaks it, each after the end of a sentence. The source is
-untouched, so the digest is too. A pass that only paragraphs English already
-made is checked against the store as it stood before (`check(before=…)`): the
-words must be the same, and only the whitespace may differ.
+**The English may be paragraphed where the print is not**: a unit of prose (`kind` `p`)
+may carry blank lines (`PARA`), each after the end of a sentence. A pass that only
+paragraphs is checked against the store as it stood before (`check(before=…)`), and only
+the whitespace may differ.
 """
 from __future__ import annotations
 
@@ -49,9 +41,8 @@ DIR = "edition/translations"
 #: its own, and a `<label>` is rendered by rule (a commentary note's `21 (стр.
 #: 81).`, a heading the ToC's `title_en` covers).
 _NOT_SOURCE = {"note", "label"}
-#: **Except a band `rulings/blocks.md` rules a heading or a title**: no ToC
-#: entry covers it, so its words are the unit's own, and the band keeps the
-#: digest it had as a plain paragraph — ruling it does not orphan its English.
+#: **Except a band `rulings/blocks.md` rules a heading or a title**: no ToC entry covers
+#: it, and it keeps the digest it had as a paragraph, so ruling it orphans no English.
 _RULED_HEADS = {"heading", "title"}
 
 
@@ -63,9 +54,8 @@ def _is_source(el) -> bool:
 
 #: A word, for finding native forms. Quotation marks and punctuation stand
 #: outside one; `’` does not, being this book's stem boundary (`marks.stem`).
-#: Raised note markers stand outside a word too: `өккама́к’а¹)` is the form and
-#: its note reference, and kept together the stem rule could not see the ending
-#: (1-221, 2026-12-01).
+#: Raised note markers stand outside a word too (1-221's `өккама́к’а¹)`), or the stem rule
+#: could not see the ending.
 _TOKEN = re.compile(r"[^\s«»„“”‘\"()\[\],.;:!?—–…⁰¹²³⁴⁵⁶⁷⁸⁹]+")
 _CYRILLIC = re.compile(r"[Ѐ-ԯ]")
 
@@ -73,8 +63,7 @@ _CYRILLIC = re.compile(r"[Ѐ-ԯ]")
 PARA = "\n\n"
 
 #: **A translator's note, inline where it applies**: `⟦Tr. …⟧` in a unit's
-#: English, after the word or phrase it is about (the editor, 2026-12-23:
-#: locality over the foot, which is the scan's arrangement and not this one's).
+#: English, after the word or phrase it is about (the editor, 2026-12-23).
 #: Its words are the model's, as the English is. An editor's note is `⟦Ed. …⟧`
 #: or, proposed, `⟦Ed? …⟧`, and is never in a translation file: `editorial`
 #: lays it into the English for the view, from a store of its own.
@@ -86,9 +75,8 @@ def _mark_errors(src: str, wanted: list[str], body: str, tnotes: list[str]) -> l
     """What is wrong with one unit's entity markers against its source's mentions.
 
     **Every mention placed once, in the source's order, and nothing else marked.**
-    A mention the English has no marker for fails too (the editor, 2026-12-24):
-    the English is then behind its source's links, which an agent makes good in
-    place, and an alias added since the English was made is how that happens."""
+    A mention the English has no marker for fails too (the editor, 2026-12-24), as when
+    an alias was added since the English was made; an agent makes it good in place."""
     errs = []
     if any(MARK.search(n) for n in tnotes):
         errs.append(f"unit {src}: an entity marker inside a translator's note — a "
@@ -140,11 +128,10 @@ def split_notes(en: str) -> tuple[str, list[str]]:
 
 #: **An entity link carried from the source into the English**:
 #: `{{таньгинскій|the Taˊn˙ñɪn lad}}`, the printed Russian words of one of the
-#: unit's mentions (`mentions`), then the English words that render it (the
-#: editor, 2026-12-24: a link the source matched passes through; the English is
-#: never matched against the alias store a second time). Keyed by the printed
-#: words, not a number, so a mention added or gone elsewhere on the page moves no
-#: other marker. The translator places it; the identity is always the source's.
+#: unit's mentions (`mentions`), then the English words that render it (the editor,
+#: 2026-12-24). Keyed by the printed words, not a number, so a mention added or gone
+#: elsewhere moves no other marker. The translator places it; the identity is always the
+#: source's, and the English is never matched against the alias store.
 MARK = re.compile(r"\{\{([^{}|]+)\|([^{}]+)\}\}")
 
 
@@ -155,9 +142,8 @@ def unmark(en: str) -> str:
 
 def end_of(en: str, phrase: str) -> int:
     """Where in the marked English the first occurrence of `phrase` ends, the
-    phrase read as the reader reads it (`unmark`); -1 where it is not there.
-    **Never inside a marker**: a phrase ending within one ends after it, so what
-    is set there cannot split a link."""
+    phrase read as the reader reads it (`unmark`); -1 where it is not there. **Never
+    inside a marker**: a phrase ending within one ends after it."""
     at: list[int] = []                  # each unmarked character's index in `en`
     pos = 0
     for m in MARK.finditer(en):
@@ -362,10 +348,9 @@ def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
         text = source_text(el)
         if not text:
             continue
-        # **A form the language store rules the text's own prose language is
-        # prose**, and is translated like the words around it. A detector hit
-        # (`ёкнуло`'s diaeresis) is a candidate, the ruling is the answer, and the
-        # gate demanding it verbatim made the English carry "(ёкнуло)" (1-396).
+        # A form the language store rules the text's own prose language is prose, and is
+        # translated like the words around it: a detector hit (`ёкнуло`'s diaeresis,
+        # 1-396) is only a candidate, and the ruling is the answer.
         ruled = {unicodedata.normalize("NFD", "".join(f.itertext())).strip()
                  for f in el.iter(f"{{{TEI_NS}}}foreign")
                  if (f.get(XML_LANG) or "").split("-")[0] == prose}
@@ -382,9 +367,8 @@ def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
 
 def progress(root: Path, ref: str) -> dict[str, int]:
     """`{units, translated, missing, stale}` for one page, counted as `check`
-    counts them and without its gate: `corpus state`'s English column. A unit is
-    missing where the file holds no English for its source, stale where the file
-    holds English for a source the page no longer sets."""
+    counts them and without its gate: `corpus state`'s English column. Stale is English
+    held for a source the page does not set."""
     want = units(root, ref)
     have = {u["src"]: u["en"] for u in load(root, ref).get("units") or []
             if isinstance(u, dict) and u.get("src") and isinstance(u.get("en"), str)}
@@ -410,7 +394,7 @@ def load(root: Path, ref: str) -> dict:
 
 def lookup(root: Path, ref: str) -> dict[str, str] | None:
     """`{src digest: English}` for the renderer, or None where the text keeps no
-    translations at all (so *The Chukchee*'s pages render exactly as before)."""
+    translations at all."""
     if not (root / DIR).is_dir():
         return None
     doc = load(root, ref)
@@ -585,9 +569,8 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
                         "not print — a note quotes the Russian, it does not supply it")
                 elif not _CYRILLIC.search(word) and bears_inventory(word, rules) \
                         and word not in page_printed:
-                    # **A form in the notation is the book's or nothing.** A note
-                    # may cite how *The Chukchee* prints a word; it may not write
-                    # one, which is the firewall's line for a model's glyphs.
+                    # The firewall: a note may cite how *The Chukchee* prints a word,
+                    # and may never write one itself.
                     if other is None:
                         other = _other_forms(root)
                     if word not in other:
@@ -602,11 +585,10 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
                 row["errors"].append(
                     f"unit {src}: the native form {s!r} is not in the English "
                     "verbatim — copy it exactly as the source prints it")
-        # **The other direction: nothing in Cyrillic the page does not print.** A
-        # word of the source in the English is a copy; anything else in that
-        # script is a form a model wrote — `Роровальгин` cut out of the printed
-        # `Роровальгинѣ` (the pilot, 2026-12-01). A token passes as a printed word,
-        # or as the stem a printed `’` marks off (`marks.stem`), and in no other way.
+        # **The other direction: nothing in Cyrillic the page does not print**, such as
+        # `Роровальгин` cut out of the printed `Роровальгинѣ`. A token passes as a
+        # printed word, or as the stem a printed `’` marks off (`marks.stem`), and in no
+        # other way.
         printed = set(_TOKEN.findall(unicodedata.normalize("NFD", u["text"])))
         printed |= {stem(t, root) for t in printed}
         # A native form the reader listed is native, marked by the notation or
@@ -616,10 +598,9 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
         for tok in _TOKEN.findall(en):
             # An English possessive, either apostrophe, is not part of the word.
             word = re.split("[’']", tok)[0]
-            # **Counted, never failed: a word in plain Russian spelling** left in
-            # the English (`Айванъ`), which the contract romanizes or translates
-            # (the editor, 2026-12-23). Not an error, because a word Bogoras
-            # discusses as a word (`зимушка`) rightly stays as printed.
+            # **Counted, never failed: a word in plain Russian spelling** left in the
+            # English (`Айванъ`), which the contract romanizes or translates. A word
+            # Bogoras discusses as a word (`зимушка`) rightly stays as printed.
             if (_CYRILLIC.search(word) and not bears_inventory(word, rules)
                     and word not in listed):
                 row["russian"] += 1
@@ -640,9 +621,8 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
         row["errors"].append(str(e))
         ed = {"unplaced": [], "orphaned": []}
     row["ed_unplaced"], row["ed_orphaned"] = ed["unplaced"], ed["orphaned"]
-    # **A note's links are explicit, so each is checked**, as `entity check` holds
-    # a description's: a `[[class:slug]]` the store does not hold renders as a
-    # dangling link, and a reader should never be the one to find it.
+    # A note's explicit `[[class:slug]]` links are checked, as `entity check` holds a
+    # description's.
     from .entities import WIKILINK
     linked = [(src, t) for src, en in have.items() for n in split_notes(en)[1]
               for t in WIKILINK.findall(n)]
@@ -659,9 +639,7 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
                 row["errors"].append(f"unit {src}: a note's [[{t}]] resolves to "
                                      "nothing in the entity store")
     if before is not None:
-        # **Words compared, whitespace not.** `split()` with no argument folds
-        # every run of whitespace, so a blank line, a space and a printed line
-        # break are all one separator, and any other difference is a change.
+        # Words compared, whitespace not: `split()` folds every run of it.
         for src, en in have.items():
             if src not in before:
                 row["errors"].append(f"unit {src}: not in the English at {rev} — "

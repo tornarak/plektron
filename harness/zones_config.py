@@ -1,24 +1,13 @@
-"""`config/zones.json`: the seven zone types and the columns they are drawn in.
+"""`config/zones.json`: the zone types and the columns they are drawn in.
 
-One file, two consumers, and that is the whole reason it is a file rather than a
-table of module constants. `zones.py` validates against it; the browser UI receives
-it verbatim as a JS literal and draws, binds keys and raises order warnings from the
-same numbers. A type added here appears in the UI with its key and colour and in the
-validator's rules without either being edited, which is what the brief asked for:
-the domain-knowledge assumptions are configurable and exemptible, not hardcoded.
+Two consumers: `zones.py` validates against it, and the browser UI receives it verbatim
+as a JS literal and draws, binds keys and raises order warnings from it. A type added
+there reaches both without either being edited.
 
-**Every rule in it is a warning.** `order_rules` carries a `severity` field and the
-only value it takes is `"warn"` — the shipped config has no rule that can refuse a
-save. That is deliberate and it is the house position: a page whose layout breaks
-the expected order is the interesting page, and a tool that refuses it teaches its
-operator to key a lie. Refusal is reserved for the mechanical impossibilities in
-`zones.validate_page` (a zone of negative height, a label nobody declared).
-
-**Side is not persisted anywhere.** `parity_hint` below is what the UI starts a
-fresh session on, and nothing more: the editor flips it with `v`, it alternates
-across next/prev, and it never reaches the ALTO. Only part 1's parity mapping is
-anchored to a printed folio at all (see the file's own `_provenance`), so treating
-it as a fact rather than a starting guess would be inventing evidence.
+**Every rule in it is a warning**, never a refusal: a page whose layout breaks the
+expected order is the interesting page, and a tool that refuses it teaches its operator
+to key a lie. Refusal is for the mechanical impossibilities in `zones.validate_page` (a
+zone of negative height, a label nobody declared).
 """
 from __future__ import annotations
 
@@ -30,9 +19,8 @@ from .refs import norm_ref, parse_ref
 
 CONFIG = "config/zones.json"
 
-#: The thresholds `zones_rule` reads, all of them, so a block missing one is
-#: refused at load rather than met as a KeyError halfway through a sweep. Only a
-#: text whose zones are derived off its text layer carries the block at all; its
+#: Every threshold `zones_rule` reads; a `text_rule` block missing one is refused at
+#: load. Only a text whose zones are derived off its text layer carries the block; its
 #: absence is how `zones propose` knows a text was never calibrated for it.
 TEXT_RULE_KEYS = ("head_max_y", "foot_max_w", "number_pad", "gap_min_px",
                   "indent_px", "indent_tol", "heading_max_w", "centre_tol",
@@ -43,10 +31,8 @@ TEXT_RULE_KEYS = ("head_max_y", "foot_max_w", "number_pad", "gap_min_px",
                   "speck_max_chars", "speck_max_px", "missing_min_h", "missing_edge_px")
 
 
-#: The per-text rules `tei generate` reads off a book's own conventions, and the
-#: shape each takes. Absent, a text gets *The Chukchee*'s behaviour, which is what
-#: every key's default is: that book needed none of this, so its manifest names
-#: none of it.
+#: The per-text rules `tei generate` reads off a book's own conventions. The defaults
+#: are *The Chukchee*'s behaviour.
 #:
 #: `folio.running_title`: `alone` takes a folio only from a head line that is
 #:   nothing but a number; `edge` also takes one standing first or last on the line
@@ -67,12 +53,7 @@ FOLIO_MODES = ("alone", "edge")
 
 
 class ConfigError(ValueError):
-    """A malformed config, raised at load rather than met halfway through a session.
-
-    Everything `load_config` checks is something that would otherwise surface as a
-    UI that silently drops a type, or a keystroke that quietly does two things.
-    Both are worse than a refusal to start.
-    """
+    """A malformed config, raised at load rather than met halfway through a session."""
 
 
 def config_path(root: Path = Path(".")) -> Path:
@@ -82,13 +63,10 @@ def config_path(root: Path = Path(".")) -> Path:
 def raw_config(root: Path = Path(".")) -> dict:
     """The config composed **key by key over the workspace's**, unvalidated.
 
-    Two tiers, as `config/keying.json` has (`layout.layered`). What every text in
-    a workspace shares (the types, their keys, the actions, the order rules, the
-    figure track) sits in the workspace's `config/zones.json`. What one book's
-    scans measure (its column, its pixel tolerances, the paragraph split
-    calibrated on its pages) sits in the text's. A second text adds its own
-    geometry without restating a vocabulary it shares. Raises `ConfigError` when
-    neither tier holds one.
+    Two tiers (`layout.layered`): the vocabulary every text shares (types, keys,
+    actions, order rules, the figure track) sits in the workspace's file, and what one
+    book's scans measure (its column, tolerances, paragraph split) in the text's.
+    Raises `ConfigError` when neither tier holds one.
     """
     from .layout import LayerError, layered, workspace_root
 
@@ -101,10 +79,8 @@ def raw_config(root: Path = Path(".")) -> dict:
         merged, _, _ = layered(root, CONFIG)
     except LayerError as e:
         raise ConfigError(str(e)) from e
-    # **A text adds a type without restating the vocabulary.** `layered` replaces a
-    # list whole, so a text's `types` would be a second copy of the workspace's
-    # seven, drifting from it on the next edit. `extra_types` is appended instead,
-    # and `load_config` holds the union to the same uniqueness checks.
+    # A text adds a type through `extra_types`, never `types`: `layered` replaces a list
+    # whole, so that would be a second copy of the workspace's.
     extra = merged.pop("extra_types", None)
     if extra is not None:
         if not isinstance(extra, list):
@@ -116,12 +92,10 @@ def raw_config(root: Path = Path(".")) -> dict:
 def load_config(root: Path = Path(".")) -> dict:
     """Read and check `config/zones.json`.
 
-    Checks the properties the rest of the package then assumes: labels and keys
-    unique, `auto_select` naming types that exist, every part carrying both sides
-    with at least one ordered window, tolerances positive. Unique keys in
-    particular cannot be left to chance — a duplicate would bind one keystroke to
-    two types and the loser would simply never be reachable, which is invisible
-    from the page.
+    Raises `ConfigError` unless what the rest of the package assumes holds: labels and
+    keys unique across zone types, figure types and actions, `auto_select` naming types
+    that exist, every part carrying a positive measure and fallback, tolerances not
+    negative.
     """
     p = config_path(root)
     cfg = raw_config(root)
@@ -140,9 +114,8 @@ def load_config(root: Path = Path(".")) -> dict:
             raise ConfigError(
                 f"{p}: key {t['key']!r} is bound to two types — one of them would "
                 "be unreachable from the keyboard and nothing would say so")
-        # Navigation and column cycling live on non-letter keys precisely so that
-        # this space stays free for types; a multi-character key would collide with
-        # the UI's single-keystroke model.
+        # The UI is single-keystroke; a named key (navigation, column cycling) is an
+        # action's.
         if len(t["key"]) != 1:
             raise ConfigError(f"{p}: type key {t['key']!r} must be one character")
         seen_label.add(t["label"])
@@ -165,10 +138,7 @@ def load_config(root: Path = Path(".")) -> dict:
                 f"{p}: chain_after of {t['label']!r} must be true or false — a "
                 "number here would read as a gap and silently do nothing")
 
-    # The figure track's types share that same keyboard — one editor, one set of
-    # keystrokes, two tracks — so they join the collision check rather than getting
-    # their own. A key bound to `MainZone-P` and to `GraphicZone` would place a band
-    # or a rectangle depending on a mode the typist is not thinking about.
+    # The figure track's types share that keyboard, so they join the collision check.
     figs = cfg.get("figures") or {}
     fig_types_ = figs.get("types") or []
     if figs and not fig_types_:
@@ -191,12 +161,9 @@ def load_config(root: Path = Path(".")) -> dict:
                 "be unreachable from the keyboard and nothing would say so")
         seen_label.add(t["label"])
         seen_key.add(t["key"])
-        # `auto_place` carries a type name and nothing else. It had a height and a
-        # gap once, so that committing a picture armed a whole finished caption
-        # box; the imputed height was wrong more often than right and could not be
-        # adjusted without deleting the box and drawing it again. What it hands
-        # over now is one corner — the zone chain gives the next zone its top edge
-        # and asks for the bottom, and this asks for the opposite corner.
+        # `auto_place` carries a type name and nothing else: it hands over one corner of
+        # the next box and asks for the opposite one. Never an imputed height, which is
+        # wrong more often than right.
         ap = t.get("auto_place")
         if ap is not None:
             if not ap.get("after"):
@@ -208,8 +175,6 @@ def load_config(root: Path = Path(".")) -> dict:
                     f"{ap['after']!r}, which is not a figure type")
 
     # Actions share the keyboard with types, so they share the collision check.
-    # A key bound to both "paragraph start" and "undo" would fire exactly one of
-    # them, consistently, and look like a broken shortcut rather than a bad config.
     actions = {k: v for k, v in (cfg.get("actions") or {}).items()
                if not k.startswith("_")}
     actions.update({k: v for k, v in (figs.get("actions") or {}).items()
@@ -218,11 +183,9 @@ def load_config(root: Path = Path(".")) -> dict:
     for name, key in actions.items():
         if not isinstance(key, str) or not key:
             raise ConfigError(f"{p}: action {name!r} has no key")
-        # Shift is expressed by the character for a printable key — `X` against `x`,
-        # which is how `delete_page` and `save` already sit next to each other. A
-        # named key has no case to carry it, so it takes a prefix instead. Refused on
-        # a printable one because `Shift+a` names an event that never arrives:
-        # KeyboardEvent.key for that press is `A`, and the binding would be dead.
+        # A printable key carries its shift in the character, `X` against `x`; only a
+        # named key takes the prefix. `Shift+a` would be a dead binding:
+        # KeyboardEvent.key for that press is `A`.
         if key.startswith("Shift+"):
             bare = key[len("Shift+"):]
             if len(bare) < 2:
@@ -352,10 +315,8 @@ def _check_generate(block, p: Path) -> None:
 def generate_rules(root: Path = Path(".")) -> dict:
     """The text's `generate` block, checked, over `GENERATE_DEFAULTS` key by key.
 
-    Read from the raw composition rather than `load_config`, because the folio is
-    wanted wherever a page says what page it is (`context._running_title`, the
-    view's folio index) and those readers have no reason to pay for, or fail on,
-    the editor's whole vocabulary check. The block itself is still checked.
+    Read from the raw composition rather than `load_config`, so that what only wants a
+    folio (`context._running_title`) does not fail on the editor's vocabulary check.
     """
     try:
         cfg = raw_config(root)
@@ -387,10 +348,8 @@ def rank_of(cfg: dict, label: str) -> int | None:
 def train_merges(cfg: dict) -> dict[str, str]:
     """`{label: label it is folded into}` for training, empty if none declared.
 
-    **Training only.** The editor offers every declared type, `gt/zones/` stores
-    what was keyed, and every check reads the keyed label — a distinction a human
-    drew is evidence, and it is not destroyed because a model finds it hard. This
-    only ever narrows what `harness train assemble zones` asks the segmenter to learn.
+    **Training only**: it narrows what `harness train assemble zones` asks the segmenter
+    to learn. `gt/zones/` and every check keep the keyed label.
     """
     raw = cfg.get("train_merges") or {}
     return {k: v["into"] for k, v in raw.items()
@@ -408,12 +367,10 @@ def part_spec(cfg: dict, ref: str) -> dict:
 def window_width(spec: dict) -> int:
     """How wide a zone's column window is: the part's `window`, else its `measure`.
 
-    Two quantities that *The Chukchee* never had to tell apart, since its measure
-    was taken off line boxes, which carry their own air. The 1900 *Materials*'
-    measure was taken off the text layer's rows, which sit on the ink with none
-    (median 1 px left, -2 px right, over 450 pages), so the type's width and the
-    window's are different numbers there. `zones_rule` measures rows against
-    `measure`; everything that places or checks a zone uses this.
+    They differ where the measure was taken off a text layer's rows, which sit on the
+    ink (the 1900 *Materials*), and not where it was taken off line boxes, which carry
+    their own air. `zones_rule` measures rows against `measure`; **everything that
+    places or checks a zone uses this**.
     """
     return int(spec.get("window", spec["measure"]))
 
@@ -421,9 +378,8 @@ def window_width(spec: dict) -> int:
 def override_windows(cfg: dict, ref: str) -> list[dict] | None:
     """Hand-set columns for one page, or None to measure it.
 
-    An override **replaces** the measured column rather than adding to it: a
-    two-column page's body does not also occupy the one-column measure, and
-    offering both would let the wrong one be picked by a keystroke.
+    An override **replaces** the measured column, never adds to it: a two-column page
+    does not also occupy the one-column measure.
     """
     spec = ((cfg.get("columns") or {}).get("overrides") or {}).get(norm_ref(ref))
     if not isinstance(spec, dict) or not spec.get("columns"):
@@ -435,18 +391,10 @@ def order_warnings(cfg: dict, zones: list[dict],
                    exempt: tuple[str, ...] | list[str] = ()) -> list[dict]:
     """Evaluate the declarative order rules over one page's zones.
 
-    Pure: takes the config and a list of `{label, y0}` and returns records, so both
-    the validator and the UI's client-side check can be held to it by a test rather
-    than by two implementations agreeing today.
-
-    An exempted rule still returns its warnings, flagged `exempted`. Suppressing
-    them outright would make an exemption indistinguishable from a clean page, and
-    the exemption file is exactly where a wrong call would go to hide.
-
-    Rules whose id is not implemented here are ignored rather than errored: the
-    config is meant to be edited, and a typo in a rule id that silently disabled
-    validation would be worse than one that does nothing. `zones.validate_page`
-    reports unknown rule ids separately so the typo is still visible.
+    Pure, over a list of `{label, y0}`, so that a test can hold the UI's client-side
+    check to it. An exempted rule still returns its warnings, flagged `exempted`: an
+    exemption must not look like a clean page. A rule id not implemented here is
+    ignored; `zones.validate_page` reports it.
     """
     exempted = set(exempt or ())
     ranks = {t["label"]: t.get("rank") for t in cfg["types"]}
@@ -485,10 +433,8 @@ def order_warnings(cfg: dict, zones: list[dict],
                 warn("max-per-page",
                      f"{t['label']} occurs {n} times, max_per_page is {cap}")
 
-    # An undeclared label is not handled here. It is an *error*, not a warning
-    # about arrangement, and `zones.validate_page` raises it as one — a zone whose
-    # type nobody declared has no rank, so every rule above simply skipped it, and
-    # a page of nothing but undeclared labels would otherwise come back clean.
+    # An undeclared label has no rank, so every rule above skipped it;
+    # `zones.validate_page` reports it as an error.
     return out
 
 
@@ -500,34 +446,17 @@ def fig_warnings(cfg: dict, blocks: list[dict],
                  exempt: tuple[str, ...] | list[str] = ()) -> list[dict]:
     """Evaluate the figure track's declarative rules over one page's boxes.
 
-    Same contract as `order_warnings` — pure, exempted rules still report, unknown
-    rule ids ignored — and a separate function rather than another arm of it,
-    because the two ask different kinds of question. An order rule is about a
-    vertical *sequence*; these are about *counts* and about a picture's relation to
-    its caption. Folding them together would mean one evaluator sorting boxes it
-    has no reason to sort.
+    Same contract as `order_warnings`: pure, exempted rules still report, unknown rule
+    ids ignored.
 
-    **None of these is an error, and two of them were, briefly.** `picture-overlap`
-    and `tiny-picture` were first written as mechanical faults, on the zone track's
-    model — and that was importing a rule from a geometry regime that does not
-    apply here. A zone store *partitions* the page: zones form a chain, so two
-    overlapping ones are impossible rather than unusual, and the check can refuse.
-    Figures are freely placed. Two pictures on a plate may abut, an inset may sit
-    inside the frame it insets, and a 14x38 px box is *suspicious*, not
-    unrepresentable. Run over the migrated store the two produced three findings —
-    `1-189`, `1-334`, `2-085` — every one of them a real thing to look at and not
-    one of them a thing the store must refuse to hold. A gate that a human cannot
-    honestly clear is a gate that gets widened until it says nothing.
+    **None of these may be an error.** Zones partition the page, so two overlapping ones
+    are impossible; figures are freely placed. Two pictures on a plate may abut, an
+    inset may sit inside its frame, and a tiny box is suspicious, not unrepresentable
+    (`docs/apparatus.md`).
 
-    `captions-lte-figures` is **a fact about this book, not about printing**, which
-    is why it is configured rather than compiled in. Bogoras's compositor never
-    sets more captions than pictures on a page: 414 graphics against 395 captions
-    across 252 pages, and the caption-heavy pages that once existed were all
-    segmentation faults — clipped body-text slivers, an unlabelled graphic, and on
-    `2-094` the cheek line-work of fig. 260 read as a line of type. Those boxes were
-    deleted, so the class is now empty and a new member means a new fault.
-    `docs/apparatus.md` holds that record. A book that sets two captions to one
-    composite plate would turn this rule off and lose nothing else.
+    `captions-lte-figures` is **a fact about this book, not about printing**, so it is
+    configured, not compiled in: in Bogoras a page with more captions than pictures has
+    always been a segmentation fault.
     """
     exempted = set(exempt or ())
     figs = (cfg.get("figures") or {})

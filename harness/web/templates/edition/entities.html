@@ -7,20 +7,11 @@
 <h1 class='visually-hidden'>Encyclopedia</h1>
 {% if problems and not static %}
 <div class='card'><h4>the store does not check out</h4>
-{# Escaped like everything else. These strings carry file paths and file
-   content, and they were interpolated raw — an apostrophe in a gloss was enough
-   to break the page that was supposed to be reporting the problem. #}
+{# Never marked safe: these strings carry file paths and file content. #}
 <ul>{% for e in problems %}<li>{{ e }}</li>{% endfor %}</ul></div>
 {% endif %}
-{# A tree over the class, then over `within:` inside it. It is a list and not the
-   table it replaced because the class is the first thing worth knowing about an
-   entry and a column of it says so far more weakly than a heading does — and
-   because the link colours now group by the same families, so the shape on the
-   page and the colour on the link tell one story.
-
-   Its own macro rather than `atlas.html`'s, which is shaped for a shape: that one
-   carries `absent` rows and frames to the located subtree, and neither means
-   anything here. The two share `ul.tree` and the recursion, not the node. #}
+{# A tree over the class, then over `entities.kin_parent` inside it: `part-of:` leads, not
+   the atlas's edge. #}
 {% macro node(n) %}
 <li><a class='ent' data-ref='{{ n.rec.id }}'
        href='{{ base }}/{{ addr.entity(n.rec.id) }}'>{{ n.rec.canonical }}</a>
@@ -34,10 +25,8 @@
 {% if not disambig_only %}
 <ul class='tree'>
 {% for g in groups %}
-{# A class heading is an anchor here and a link to the class's own page, which
-   is this tree for that class alone: `entity/person/` is what a reader trims a
-   card's address to, so it has to be somewhere. On that page the link would
-   only point at itself. #}
+{# A class heading is an anchor here and a link to the class's own page, this tree for that
+   class alone: `entity/person/` is what a reader trims a card's address to. #}
 <li id='{{ g.cls }}'>{% if one_class %}<code class='cls'>{{ g.cls }}</code>
     {%- else %}<a class='cls-link' href='{{ base }}/{{ addr.entity_class(g.cls) }}'><code
     class='cls{{ " empty" if not g.count }}'>{{ g.cls }}</code></a>{% endif %}
@@ -50,10 +39,9 @@
 </ul>
 {% endif %}
 {% if disambigs is defined and (disambigs or disambig_only) and (disambig_only or not one_class) %}
-{# The cards a contested name links to. Derived from the claims, so there is no
-   tree: a row a card, its forms, its members in reading order (the ranked
-   first, where its account ranks them), and whether it has an account yet — the
-   rows with none are the editor's worklist. #}
+{# The cards a contested name links to, derived from the claims: a row a card, its forms,
+   its members (the ranked first), and whether it has an account yet. The rows with none
+   are the editor's worklist. #}
 <ul class='tree disambigs' id='disambig'>
 <li>{% if disambig_only %}<code class='cls'>disambig</code>{% else %}<a class='cls-link'
     href='{{ base }}/{{ addr.entity_class("disambig") }}'><code class='cls'>disambig</code></a>{% endif %}
@@ -73,8 +61,7 @@
 </div>
 {% endblock %}
 
-{# `ratify.js` is the editor's, so it stays its own file. It has the stack's entity
-   cards to act on here. #}
+{# For the stack's entity cards. #}
 {% block page_scripts %}
 <script src="{{ assets }}/js/ratify.js"></script>
 {% endblock %}

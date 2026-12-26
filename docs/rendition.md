@@ -42,7 +42,7 @@ checked with PyMuPDF:
   or more letters are wider than 1.45× their line's median, and the running head
   of `1-022`, set spaced, comes out plain.
 - `ocr import` keeps only each span's text and origin
-  (`harness/textlayer.py:108–119`), so it would drop font data anyway.
+  (`harness/textlayer.py`), so it would drop font data anyway.
 
 **A sample read off the scans.** Ten pages a book, read by a model and not
 ratified. *The Chukchee*'s were every 72nd of its 717 non-exempt pages, from
@@ -102,7 +102,7 @@ Three layers, each holding one fact once.
   run's edge is an explicit `<SP/>`. An empty `String` is never written, since
   kraken reads one as a space.
 - **The harness takes kraken's join.** `lines._line_text`
-  (`harness/lines.py:350`) joins Strings with a space and ignores `<SP>`, so the
+  joins Strings with a space and ignores `<SP>`, so the
   harness and training would read a split line two ways. Changing it is a no-op
   today: every line is one String, and no store holds an `<SP>`.
 

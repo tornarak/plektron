@@ -1,44 +1,20 @@
 """Store reads memoised on the file's own contents.
 
-**The key is what makes this safe, and it is the whole design.** These are
-editorial tools: the stores are edited underneath a running server, by the very
-person looking at the page. A cache that could return a stale entry would show a
-reading view confidently displaying an entity the file no longer contains —
-plausible, current-looking, and wrong, with nothing anywhere to signal it. That
-is the failure this project is arranged against, and a cache is an unusually
-good way to introduce it.
+**The key is a digest of the bytes, never an mtime.** The stores are edited underneath a
+running server, and a stale entry would look current with nothing to signal it. An
+`st_mtime_ns` key does not prevent that: the kernel stamps inodes from a clock of about
+1 ms, and on this repo's ext4 190 of 200 immediate rewrites kept an identical
+`st_mtime_ns`. A write and a re-read inside one request, which `_guarded` does, falls
+inside that window.
 
-**Why not mtime.** `geo.py` keys its one index on `st_mtime`, and the obvious
-generalisation was `st_mtime_ns` — finer, therefore safe. It is not. Measured on
-this repo's filesystem (ext4), **190 of 200 immediate rewrites produced an
-identical `st_mtime_ns`**: the kernel stamps inodes from a coarse clock with
-about 1 ms of granularity, and the nanosecond field carries that granularity
-faithfully rather than fixing it. A write and a re-read inside one request —
-which `_guarded` does, writing the entity store and immediately re-checking it —
-falls inside that window essentially always. So an mtime key does not narrow the
-staleness window here, it merely makes it hard to reproduce, which is worse.
+A digest costs a read and a hash per call, which is affordable because parsing a TEI page
+costs about 22× that.
 
-**So the key is a digest of the bytes.** That has no window at all: the same
-contents give the same answer, and any difference is a different key, whatever
-the clock did. It costs a read and a hash per call, and the measurement that
-makes it affordable is that **parsing a TEI page costs about 22× reading and
-hashing it** — parsing is what is being saved, and it is the expensive half by
-more than an order of magnitude. A cache that has to be reasoned about before it
-can be trusted is not worth the speed; this one can be checked in a sentence.
+Nothing here caches a write path, and nothing caches across processes.
 
-Nothing here caches a write path, and nothing caches across processes. A cache
-that outlived the server would be a second store, and this project has opinions
-about stores that can disagree.
-
-**A build is the exception, and it is scoped to exactly the build.** The digest
-buys a server whose stores are edited under it; a static build is one snapshot by
-contract — an edit landing mid-crawl yields a site half of one state and half of
-the other whatever the cache does — so there the per-request re-read is pure
-cost. Measured, it was most of the build: ~80% of a full page re-read and hashed
-~5,000 files, and most of the rest re-globbed and re-sorted the same directories.
-`frozen()` holds the snapshot: inside it each file is digested once, each stamp
-folded once, and each `@listing` globbed once. Outside it nothing changes, and on
-exit it forgets everything, so the next build — or the next test — reads afresh.
+**A static build is the exception.** It is one snapshot by contract, and re-reading per
+request was most of its cost. Inside `frozen()` each file is digested once, each stamp
+folded once, and each `@listing` globbed once; on exit everything is forgotten.
 """
 from __future__ import annotations
 
@@ -50,14 +26,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-# Big enough that a corpus sweep does not evict its own working set — `search`
-# renders every page in `tei/` — and small enough to stay a cache rather than a
-# leak. 730 pages is the whole book.
+# Entries per reader. Above a whole book's ~730 pages, so a corpus sweep (`search`) does
+# not evict its own working set.
 MAXSIZE = 1024
 
-# Not for integrity, only for identity: blake2b is fast and the inputs are this
-# repo's own files. Digest truncated because a collision would need two of our
-# own store files to collide in 128 bits.
+# Digest size in bytes. For identity, not integrity: the inputs are this repo's own files.
 _DIGEST = 16
 
 
@@ -119,13 +92,11 @@ def file_digest(path: Path) -> bytes | None:
 def stamp(paths: Iterable[Path]) -> bytes:
     """One digest over a file set — the key for a *directory* read.
 
-    Folds each file's path and contents in, so a rename, an edit, a deletion and
-    an added file are all a different stamp. The paths must arrive in a stable
-    order (sort them) or the same directory hashes differently per call.
+    Folds in each file's path and contents, so a rename, an edit, a deletion and an added
+    file all change it. The paths must arrive in a stable order (sort them), or the same
+    directory hashes differently per call.
 
-    A file that vanishes between the glob and the read is folded in as absent
-    rather than raising: a half-written store is a state these tools pass
-    through constantly, and the next call will see whatever it settles into.
+    A file that vanishes between the glob and the read is folded in as absent, not raised.
     """
     paths = tuple(str(p) for p in paths)
 
@@ -141,12 +112,10 @@ def stamp(paths: Iterable[Path]) -> bytes:
 class by_file:  # noqa: N801 — used as a decorator, so it reads as one
     """Memoise a one-file reader on that file's contents.
 
-    A missing file is not cached at all — absence is the ordinary state of a
-    derived tree here (`scans/` is gitignored, so a fresh clone has none of it),
-    and caching it would outlive the build that fixes it.
+    A missing file is not cached: absence is ordinary for a derived tree, and a cached
+    absence would outlive the build that fixes it.
 
-    A class rather than a closure with attributes bolted on, so `cache_clear`
-    and `cache_info` are declared members a type checker can see.
+    A class, so a type checker can see `cache_clear` and `cache_info`.
     """
 
     def __init__(self, fn: Callable[[Path], Any]) -> None:

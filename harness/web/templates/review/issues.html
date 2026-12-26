@@ -5,32 +5,23 @@
 {% block styles %}
 <style>:root{--f:{{ font | safe }};--fs:{{ font_size }}px;--bl:{{ box_lines }}}</style>
 <link rel="stylesheet" href="{{ static }}/css/review.css">
-{# The distributed page's own rules. Everything else it borrows from the single-ref
-   sheet, because a reviewer moving between the two should not have to re-learn
-   what a crop or an entry box looks like. #}
+{# The issue list's own rules; everything else is the single-ref page's sheet. #}
 <style>
 .iss{border-top:2px solid #999;margin:2.2em 0 0;padding-top:1.1em}
 .iss:first-of-type{border-top:none}
 .isshead{font:600 13px/1.5 system-ui,sans-serif;margin-bottom:.5em}
 .isshead .r{background:#222;color:#fff;padding:1px 6px;border-radius:3px}
 .isshead .why{color:#a33;margin-left:.6em}
-{# Regular weight against the head's 600: it is the reader's prose, not a label,
-   and a whole sentence bolded reads as a warning rather than as an account. #}
+{# Regular weight against the head's 600: the reader's prose, not a label. #}
 .isshead .rnote{font-weight:400;color:#555;margin:.35em 0 0;max-width:78ch}
 .ctx{font-family:var(--f);font-size:calc(var(--fs) * .8);color:#777;
      padding:.15em .4em;border-left:3px solid #ddd;white-space:pre-wrap}
 .ctx .n{font:11px/1 system-ui,sans-serif;color:#aaa;margin-right:.7em}
 .ctx.none{font-style:italic;color:#bbb}
-{# The quick verdicts are the shared `.qns`/`.hnb` control from review.css — the
-   issue list does not restyle them, so the two pages offer one control with one
-   appearance rather than two that merely agree today. #}
+{# The quick verdicts are review.css's `.qns`/`.hnb`: not to be restyled here. #}
 .rule{margin-top:.5em;max-width:26ch}
 .rule textarea.hnt{width:100%;margin-top:.35em}
-{# Unruled is marked, not washed. A tint over the whole block competed with the
-   crop — the one thing on the page that has to read as ink on paper — and a
-   background is the wrong instrument anyway: what the reviewer scans for is
-   "which of these still wants me", which an edge answers without touching the
-   field it is about. #}
+{# Unruled is marked by an edge, not a tint, which would compete with the crop. #}
 .iss.unruled{box-shadow:inset 3px 0 0 #c9a227;padding-left:.9em}
 .iss.unruled .isshead .r{background:#8a6d10}
 </style>
@@ -78,13 +69,8 @@ that page's ALTO has no such line. Nothing on this page will write to them.</div
 
 {% for b in blocks %}
 <div class=iss id="i{{ loop.index }}">
-{# The reader's account sits in the head, beside the flag, because it is what the
-   adjudicator reads *before* looking at the crop — it says which question the
-   crop is being consulted about. It used to sit under the entry box beside the
-   codepoint list, where it was read after the ruling had already been formed, if
-   at all. The class is a badge rather than a word: `review.css` has coloured the
-   closed set since the line pass gained note classes, and a colour is read at a
-   glance where `[doubt]` is read as prose. #}
+{# The reader's account sits in the head because the adjudicator must read it *before* the
+   crop: it says which question the crop is being consulted about. #}
 <div class=isshead><span class=r>{{ b.ref }}</span> line {{ b.idx }}
 <span class=why>⚑ {{ b.issue }}</span>
 {% if b.note or b.nclass %}<div class=rnote>
@@ -98,9 +84,8 @@ that page's ALTO has no such line. Nothing on this page will write to them.</div
 
 <img class=crop src="{{ b.crop }}" width="{{ b.w }}" height="{{ b.h }}"
      loading=lazy alt="scan of {{ b.ref }} line {{ b.idx }}">
-{# `data-prior` is the guard, and it is deliberately *not* the field's value: a
-   browser restoring textareas by position moves `value` and leaves this, which is
-   what makes the mismatch detectable at all. #}
+{# `data-prior` is the guard, and must not be the field's value: a browser restoring
+   textareas by position moves `value` and leaves this, so the mismatch shows. #}
 <textarea data-ref="{{ b.ref }}" data-line="{{ b.idx }}" rows=1 spellcheck=false
   autocomplete=off data-text="{{ b.text }}" data-prior="{{ b.prior }}"></textarea>
 
@@ -110,10 +95,8 @@ that page's ALTO has no such line. Nothing on this page will write to them.</div
 {% if b.typed %}<div class=astyped>as typed: {{ b.typed_html | safe }}</div>{% endif %}
 {% for k, v in b.extra or [] %}<div class=note>{{ k }}: {{ v }}</div>{% endfor %}
 </div>
-{# The ruling, and it is required. Most flagged lines will not need their text
-   touched — "looked, it is fine" is the commonest outcome — so the field that
-   must be filled is this one, and the two buttons are the two verdicts that
-   recur often enough to be worth a click instead of a sentence. #}
+{# The ruling, which is required even where the text is not touched. The two buttons are the
+   verdicts that recur. #}
 <div class=rule>
 <div class=qns><button type=button class="hnb qn" data-note="fine">fine</button>
 <button type=button class="hnb qn" data-note="speck">speck</button></div>

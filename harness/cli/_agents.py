@@ -1,18 +1,12 @@
 """`harness agents` — what a dispatched batch paid, read off the transcripts.
 
-The group names what it touches, and this one does not touch a corpus store: it
-reads Claude Code's own task transcripts. It is here rather than in `tools/`
-because the two dispatch loops in this repo (`ocr queue`/`claim`, and the moll
-pass's `entry_bounds.py queue`/`claim`) both fan out over pages, and both are
-worth measuring the same way — a script with no reference entry and no surface test is
-how the last set of undocumented flags accumulated.
+It touches no corpus store: it reads Claude Code's own task transcripts, whichever dispatch
+loop made them.
 
-`usage` answers the question a coordinator can act on — did the siblings share a
-prefix, and did the ones after the first read it. `transcript` is what to open
-when the answer is no, or when a total looks wrong: it walks one agent request by
-request and shows what each one added. `sync` is the odd one out and touches the
-contract rather than a measurement: it refills the reader's transcluded blocks
-from their sources.
+`usage` says whether the siblings shared a prefix and the ones after the first read it.
+`transcript` is what to open when the answer is no, or when a total looks wrong: it walks
+one agent request by request and shows what each one added. `sync` measures nothing: it
+refills the reader's transcluded blocks from their sources.
 """
 from __future__ import annotations
 
@@ -127,8 +121,7 @@ def register(cli):
 
 def run_sync(a) -> int:
     out(a, [{"agent": r["agent"],
-             # A missing agent file is not zero stale blocks — it is no contract at
-             # all, and a row reading `0 —` would say the opposite of what is true.
+             # A missing agent file is no contract at all, not zero stale blocks.
              "stale": "ABSENT" if not r["exists"] else len(r["updated"]),
              "sources": ", ".join(r["updated"]) or "—",
              "commit": bool(a.commit)}
@@ -140,10 +133,7 @@ def run_transcript(a) -> int:
     from pathlib import Path
     tasks = Path(a.tasks) if a.tasks else None
     if a.cohort:
-        # **The walk is the one already taken, not a second one.** `batch` has
-        # decomposed every request to group the agents at all, so re-reading the
-        # transcripts here would be two paths to one number with two chances to
-        # disagree — and the whole grouping this flag names lives on that side.
+        # The walk `batch` already took to group the agents, never a second reading.
         _, agents = batch(a.root, tasks, session=a.session, all_=a.all)
         walk = [r for m in in_cohort(agents, a.cohort) for r in m["walk"]]
     else:
@@ -158,11 +148,8 @@ def run_usage(a) -> int:
     from pathlib import Path
     dirs, agents = batch(a.root, Path(a.tasks) if a.tasks else None,
                          session=a.session, since=a.since, all_=a.all)
-    # **Name the sessions, do not count the directories.** `sessions` used to be
-    # `len(dirs)`, which is how many were *searched* — under `--session` that is
-    # every session the project has, while the report covers one. A scope row
-    # that cannot be read back to "which batch is this" is the one thing this
-    # section is for.
+    # The sessions the agents came from, never `len(dirs)`, which is how many were
+    # *searched*.
     named = sorted({x["session"] for x in agents})
     out(a, [{"project": project(a.root).name,
              "session": ", ".join(named) or "—",

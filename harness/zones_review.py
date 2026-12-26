@@ -9,26 +9,22 @@ Nothing here writes a zone file.
 
 **Edits name band numbers and line indices.** A band is numbered 1… in
 `zones.read_zones` order; a line is its `page_lines` index; a line belongs to the
-band holding its vertical centre (`lines.line_band`, the rule every reader of a
-zone label already uses). So an edit means one thing on every reread, and the
-verdict names the **bands' digest** (`bands_digest`), so it goes stale visibly
-when the bands it numbers change rather than applying to bands it never saw.
+band holding its vertical centre (`lines.line_band`). The verdict names the **bands'
+digest** (`bands_digest`), so it goes stale visibly when the bands it numbers change.
 
 **The digest is of the bands, not the file** (the editor, 2026-11-15). An edit's
 meaning depends on each band's label, its y-range and the lines it holds, and on
-the lines no band holds — nothing else. The whole file's digest also covered the
-zones' x, so moving the column window (the 34 px it sat left of the ink) staled
-448 verdicts whose every band was unchanged. A witness to more than its claim is
-not stricter; it is a witness to the wrong thing.
+the lines no band holds. The file's digest also covers the zones' x, so moving the
+column window would stale every verdict with its bands unchanged.
 
 **Ops apply in a fixed order and always to the original numbering**: relabel,
 then merge, then split, then absorb, then add. Each refers to the bands and lines `zones
 bands` printed, never to a band an earlier op made, so no edit's meaning depends
 on another's.
 
-**`add` alone names pixels**, because it is for what has no band to name: text the
-machine zoned nothing over. Its `y0`/`y1` are the ones `zones bands` printed beside the
-loose lines or the uncovered ink, and the bands it yields may not overlap another's.
+**`add` alone names pixels**, being for text the machine zoned nothing over. Its `y0`/`y1`
+are the ones `zones bands` printed beside the loose lines or the uncovered ink, and the
+bands it yields may not overlap another's.
 """
 from __future__ import annotations
 
@@ -43,8 +39,7 @@ from .paths import verdict_path
 from .refs import norm_ref
 
 OPS = ("relabel", "merge", "split", "absorb", "add")
-#: Each op's fields beyond `op` and `why`. A field outside these is refused: a
-#: mistyped key would sit in the file looking like it said something.
+#: Each op's fields beyond `op` and `why`. A field outside these is refused.
 FIELDS = {"relabel": ("band", "label"), "merge": ("band",),
           "split": ("line", "label"), "absorb": ("line", "into"),
           "add": ("y0", "y1", "label")}
@@ -75,8 +70,7 @@ def baseline(ref: str, root: Path = Path(".")) -> dict:
     """One page's `mz/zones/` file as the agent edits it, read and never re-derived.
 
     `bands` are numbered from 1 with their line indices; `unbanded` are the lines
-    whose centre no band holds. `zones` and `lines` are the raw inputs `apply`
-    takes, kept so a caller does not read either file twice.
+    whose centre no band holds. `zones` and `lines` are the raw inputs `apply` takes.
     """
     ref = norm_ref(ref)
     src = zmod.alto_for(ref, root, zmod.MZDIR)
@@ -90,7 +84,7 @@ def baseline(ref: str, root: Path = Path(".")) -> dict:
                       "band. `harness ocr predict` writes one off the scan, or "
                       "`ocr import` from a PDF's text layer")
     zones = zmod.read_zones(ref, root, store=zmod.MZDIR)
-    # A line with no box cannot be in a band, and no edit could name it usefully.
+    # A line with no box cannot be in a band.
     lines = [r for r in page_lines(ocr, root, ref=ref)
              if r.get("vpos") is not None and r.get("height") is not None]
     members: dict[int, list[int]] = {i: [] for i in range(len(zones))}
@@ -124,17 +118,14 @@ def baseline(ref: str, root: Path = Path(".")) -> dict:
 
 
 def types_table(cfg: dict) -> list[dict]:
-    """The declared types as the agent judges against them: one home, the config."""
+    """The declared types as the agent judges against them, from the config."""
     return [{"label": t["label"], "key": t.get("key", ""), "name": t.get("name", ""),
              "description": t.get("description", "")} for t in cfg["types"]]
 
 
 def load(ref: str, root: Path = Path(".")) -> dict | None:
-    """The page's verdict file parsed, or None where there is none.
-
-    Raises `ValueError` on a file that is not JSON: unreadable is a finding, and
-    `issues` reports it rather than treating the page as unreviewed.
-    """
+    """The page's verdict file parsed, or None where there is none. Raises `ValueError` on
+    a file that is not JSON, which is a finding and not an unreviewed page."""
     p = verdict_path(norm_ref(ref), root)
     if not p.exists():
         return None
@@ -473,9 +464,8 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
 def applied(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
     """What the editor's `llm` view shows: the applied bands, or why there are none.
 
-    `stale` is reported apart from the other errors because the editor draws it
-    apart: a verdict against a file since rewritten is a known state with one
-    remedy (review the page again), not a malformed file.
+    `stale` is reported apart because the editor draws it apart: its one remedy is to
+    review the page again.
     """
     rec = issues(ref, root, cfg)
     v = rec["verdict"] or {}
@@ -501,9 +491,8 @@ def fresh(ref: str, root: Path = Path(".")) -> bool:
 def restamp(ref: str, root: Path = Path("."), commit: bool = False) -> str:
     """Migrate one verdict to the bands digest, where it is fresh by the old one.
 
-    Mechanical, and only on its witness: a verdict naming the rule file's current
-    whole-file sha256 was checked against exactly these bands, so it is given their
-    digest. Anything else is left as it is. Returns what happened.
+    Only a verdict naming the rule file's current whole-file sha256 was checked against
+    exactly these bands. Anything else is left as it is. Returns what happened.
     """
     ref = norm_ref(ref)
     try:

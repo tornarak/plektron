@@ -1,22 +1,14 @@
 {% extends "edition/base.html" %}
-{# The query reached `<title>` unescaped before this. It is the one value on the
-   page that comes straight off the URL. #}
+{# Never mark `q` safe: it comes straight off the URL. #}
 {% block title %}{{ q }} — search{% endblock %}
 
 {% block main %}
-{# Two tables rather than one ranked list: a hit in the text and a hit in the
-   encyclopedia answer different questions, and merging them would need a
-   relevance score this has no basis for inventing. #}
-{# `id` and `class`, not one id of "primary search-width" — same fault as the
-   encyclopedia index had, with the same consequence: `#primary` never matched
-   here either. #}
+{# Two lists and not one ranked: merging hits in the text with hits in the encyclopedia
+   would need a relevance score this has no basis for inventing. #}
 <div id='primary' class='search-width'>
 <h1 class='visually-hidden'>Search: {{ q }}</h1>
 {% if ents %}
 <h3>Encyclopedia</h3>
-{# `class='ent' data-ref` and not a bare anchor. This is the one page a reader
-   reaches holding a list of entities, and it was the only one where they carried
-   neither their family's colour nor a preview on hover. #}
 <ul>{% for r in ents %}
 <li><a class='ent' data-ref='{{ r.id }}'
        href='{{ base }}/{{ addr.entity(r.id) }}'>{{ r.canonical }}</a>

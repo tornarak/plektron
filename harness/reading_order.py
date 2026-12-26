@@ -1,24 +1,21 @@
 """`harness ocr order`: the unread pages in the order that front-loads the lexicon.
 
-A native form ratified on one page is a ✓ *seen* on every later page that prints
-it, and a key the next reader can type. So the order pages are read in decides
-how soon the repeats are cheap. Most forms are printed once (82% of the 1900
-*Materials*' 1,338, 2026-11-16), and no order changes what a page holding only
-those costs; what an order can move is the repeats, and reading by the book
-reaches them slowly (4% of them pre-seen after 20 pages, against 68% greedy).
+A native form ratified on one page is a ✓ *seen* on every later page that prints it, so
+the reading order decides how soon the repeats are cheap. Most forms are printed once
+(82% of the 1900 *Materials*' 1,338, 2026-11-16) and no order helps those; of the
+repeats, 4% are pre-seen after 20 pages read by the book, against 68% greedy.
 
-**A greedy order, re-derived from the stores on every call.** Each step takes the
-page whose forms not yet seen recur most on the other unread pages. "Seen"
-starts as every form on a page already in `gt/ocr/`, so the order answers for
-the corpus as it stands after the last restore, and a batch is the next N rows.
+**A greedy order, re-derived from the stores on every call.** Each step takes the page
+whose forms not yet seen recur most on the other unread pages. "Seen" starts as every
+form on a page already in `gt/ocr/`, and a batch is the next N rows.
 
 **The forms are the text layer's, and the merge is the lookup's.** Copy A's
 tokens (`mz/ocr/`), outside the apparatus and any `DiscardZone`, that the
 witness would call native, each reduced by the near-miss reduction
 (`marks.reduction`, `config/handle.json` `reduce`) so the copies' misreadings of
-one word count as one. That merges too eagerly as well as too little — an
-inflected form is its own token, and two words a confusion class folds together
-are one — so the numbers are an order's evidence, never a census of the lexicon.
+one word count as one. That merges too little (an inflected form is its own token) and
+too eagerly (two words a confusion class folds together are one), so the numbers are an
+order's evidence, never a census of the lexicon.
 """
 from __future__ import annotations
 

@@ -9,28 +9,22 @@ build.** Fresh means all of: a `.edition-built` stamp, which only a build with n
 refused row leaves; a stamp recording this run's base; and no upstream
 path as new as the folder's `.edition-build` mark.
 
-**The mark is the reference time because it goes down before anything is read**,
-so an edit landing mid-crawl counts as newer, and because the filesystem stamped it,
-so no second clock is compared. A tie rebuilds: `cache.py` measured these mtimes as
-coarse.
+**The mark is the reference time** because it goes down before anything is read, so an
+edit landing mid-crawl counts as newer, and because the filesystem stamped it, so no
+second clock is compared. A tie rebuilds, since these mtimes are coarse.
 
-**Upstream is everything but what is shown to be unread.** The two errors are not
-the same size: a false rebuild costs a minute, and a false skip publishes a stale
-page that nothing marks. So it is the whole text, its workspace and the code that
-renders, less a short list.
+**Upstream is everything but what is shown to be unread**: the whole text, its workspace
+and the code that renders, less a short list. A false rebuild costs a minute; a false
+skip publishes a stale page that nothing marks. Directories count as well as files, since
+a deleted entity changes only its parent directory's mtime.
 
-**`web/static/` is on that list, because a stylesheet's edit changes no page.** Its
-files are served as they are and no render reads them, so a fresh text just takes
-a new copy of them each run, as the landing page does. The exception is a file
-that has gone: a page may still link it, and only a crawl would say so, so that
-rebuilds.
+`web/static/` is on that list: no render reads it, and a fresh text takes a new copy each
+run. The exception is a static file that has gone, which rebuilds, since a page may still
+link it and only a crawl would say so.
 
-**Directories count as well as files.** A deleted entity changes no file that is
-left, only its parent directory's mtime.
-
-What this cannot see: a file put back with an old mtime (`cp -p`, `rsync -t`; `git
-checkout` stamps the present, so it is seen), a site directory copied without its
-mtimes, and `espeak-ng` on the host. `--force` is the answer to all three.
+What this cannot see: a file put back with an old mtime (`cp -p`, `rsync -t`), a site
+directory copied without its mtimes, and `espeak-ng` on the host. `--force` is the answer
+to all three.
 """
 from __future__ import annotations
 
@@ -48,24 +42,23 @@ from .. import layout, tei_html
 from . import STATIC, mapshots, meta, stores, templates
 from .build import OUT_MARK, build
 
-#: What marks a directory as a site's own. A site's root is never cleared, but a
-#: withdrawal deletes under it, so it has to be one this verb wrote.
+#: What marks a directory as a site's own. A withdrawal deletes under it, so it has to be
+#: one this verb wrote.
 SITE_MARK = ".edition-site"
 #: A clean build's receipt, in the text's folder beside `OUT_MARK`.
 STAMP = ".edition-built"
 #: The authored prose above the generated list, relative to the repo.
 LANDING_PROSE = Path("site") / "landing.html"
-#: What a host leaves out of an upload, in gitignore syntax: the verb's own marks,
-#: and the note on the third-party logos, which is for this repo's reader.
+#: What a host leaves out of an upload, in gitignore syntax: the verb's own marks, and the
+#: note on the third-party logos.
 ASSETS_IGNORE = ".edition-*\nREADME.md\n"
 #: A text's own folders that a render never opens.
 _UNREAD = frozenset({"train", "pdfs"})
 
 
 def _walk(top: Path, skip: frozenset[str] = frozenset()) -> Iterator[Path]:
-    """`top`, and every path below it. Symlinks are themselves and never followed:
-    a farm's link is a fact about the farm, and what it points at is walked as
-    itself wherever it lives. A top that is not there yields nothing."""
+    """`top`, and every path below it. Symlinks are never followed: what one points at is
+    walked where it lives. A top that is not there yields nothing."""
     if not top.exists():
         return
     yield top
@@ -84,9 +77,8 @@ def upstream(root: Path) -> Iterator[Path]:
     if ws is not None:
         siblings = {p.parent.name for p in ws.glob(f"*/{layout.PROJECT_JSON}")}
         yield from _walk(ws, frozenset({"models"}) | siblings)
-        # **A sibling this text's pages link into is read too** (`intertext`):
-        # where it places a cited folio is its stores' answer, so a page keyed
-        # there changes a link here.
+        # **A sibling this text's pages link into is read too** (`intertext`): a page
+        # keyed there changes where a cited folio's link goes here.
         from .. import intertext
         for t in sorted(set(intertext.sources(root).values()) - {root}):
             yield from _walk(t.resolve(), _UNREAD)
@@ -168,8 +160,8 @@ def _refuse_out(repo: Path, out: Path, roots: list[Path]) -> None:
 
 
 def _withdraw(out: Path, keep: set[Path], rep: SiteReport) -> None:
-    """Take down a built text that is no longer published. A folder with no build's
-    mark is not this verb's to touch, whatever it is called."""
+    """Take down a built text that nothing publishes. A folder with no build's mark is
+    never touched."""
     for mark in sorted(out.glob(f"*/*/{OUT_MARK}")):
         d = mark.parent
         if d.resolve() in keep:
@@ -207,10 +199,9 @@ def _indexable(page: Path) -> bool:
 def sitemap_urls(dest: Path, origin: str, base: str) -> list[str]:
     """Every page a text's folder holds that a reader would land on, absolute.
 
-    **From what is on disk, not from the crawl's own record.** A text left fresh
-    by `site build` is not crawled again, and its sitemap must still be whole;
-    the folder is the one record that is right for both. Fragments (`/partial/`)
-    are documents a script fetches into a page, not pages."""
+    **From what is on disk, not from the crawl's own record**: a text left fresh is not
+    crawled again, and its sitemap must still be whole. Fragments (`/partial/`) are
+    fetched into a page by script and are not pages."""
     out = []
     for page in sorted(dest.rglob("index.html")):
         rel = page.parent.relative_to(dest).as_posix()
@@ -249,8 +240,7 @@ def _sitemaps(out: Path, published: list[Path]) -> None:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"{body}</sitemapindex>\n", encoding="utf-8")
-    # One host per robots.txt: an index naming two would be a site this verb did
-    # not build, and saying so is better than a file that half-answers.
+    # One host per robots.txt.
     if len(origins) != 1:
         raise ValueError(f"the published texts' headers name {len(origins)} hosts "
                          f"({', '.join(sorted(origins))}); one site has one")
@@ -261,18 +251,17 @@ def _sitemaps(out: Path, published: list[Path]) -> None:
 
 
 def _landing(repo: Path, out: Path, published: list[Path]) -> None:
-    """Rewritten every run: it is cheap, it holds no time, and the counts on it
-    change without any text needing a rebuild.
+    """The landing page, its assets and the sitemaps. Rewritten every run, since the
+    counts on it change without any text needing a rebuild.
 
-    A text's picture is the one its own build wrote, at `<base>/cover-640.jpg`
-    (`edition.cover`), which its index shows too: one image, served once."""
+    A text's picture is the one its own build wrote (`edition.cover`)."""
     from .edition import COVER_WIDTHS, cover_url
 
     prose = Path(repo) / LANDING_PROSE
     if not prose.is_file():
         raise ValueError(f"{prose}: the landing page's prose is not there")
-    # Where the landing kept its own copies before the texts served theirs. The
-    # site root is never cleared, so a folder left here would go on being uploaded.
+    # Nothing writes this folder, but the site root is never cleared, so one left by an
+    # older build would go on being uploaded.
     shutil.rmtree(out / "static" / "covers", ignore_errors=True)
     groups: dict[Path, dict] = {}
     for root in published:
@@ -337,7 +326,7 @@ def build_site(repo: Path, out: Path, force: bool = False, jobs: int | None = No
     if not published:
         raise ValueError(f"no text under {repo} declares `publish` in its "
                          f"{layout.PROJECT_JSON}: nothing to build")
-    # Before any text builds: a minute's crawl should not end in this.
+    # Before any text builds, since a crawl takes a minute.
     from .edition import cover_source
 
     for root in published:

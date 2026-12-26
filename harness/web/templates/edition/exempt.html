@@ -6,12 +6,8 @@
     <button data-toggle-class='reader' data-toggle-store='edition-reader' title='Reader View'>📕</button>
 {% endblock %}
 
-{# The same neighbours macro as `page.html`, and it has to be: a reader walking
-   the book crosses plates, and prev/next threading through them is the whole
-   reason the exempt pages are in one listing with the prose. #}
-{# Same row as `page.html`'s, with no folio branch: an exempt page has no TEI and
-   so no `<pb>` to have recorded one, and these are exactly the pages — plates,
-   front matter, blanks — that print no folio in the first place. #}
+{# `page.html`'s row, with no folio branch: an exempt page has no TEI and so no `<pb>` to
+   have recorded one. #}
 {% macro neighbours() %}
 <nav class='neighbours' aria-label='page'>
   <span>{% if prev %}<a class='page-prev'
@@ -24,20 +20,14 @@
 
 {% block main %}
 {% include "edition/_sidebar.html" %}
-{# Wider than the reading measure, `entities.html`'s pattern. 44rem is a measure
-   for *prose*, and every one of these 115 pages is something to look at rather
-   than read — a plate, a foldout map, a photograph. Setting a text measure on a
-   page with no text in it shrinks the one thing the page is for. #}
+{# Wider than the reading measure: a page to look at rather than read. #}
 <div id='primary' class='leaf-width'>
 <h1 class='visually-hidden'>{{ work.title }}, scan {{ ref }}{% if kind %}: {{ kind }}{% endif %}</h1>
 {{ neighbours() }}
 
-{# Marked on the page and not only in the listing, for `page.html`'s draft-note
-   reason: a URL typed straight in skips whatever would otherwise carry the
-   warning. What it says is exactly what the store says and no more — the kind a
-   human ruled, and the sentence `LEAF_NOTES` gives that kind. A leaf whose kind
-   this build does not know still says "not a text page", which is what every one
-   of these pages said before the kinds existed. #}
+{# Marked on the page and not only in the listing, which a URL typed straight in skips. It
+   says exactly what the store says: the kind a human ruled, and the sentence
+   `LEAF_NOTES` gives that kind. #}
 <p class='draft-note'><span class='draft-tag' title='scan {{ ref }} is not a page of text'>{{ kind or 'not a text page' }}</span>
 {%- if kind_note %} — {{ kind_note }}{% endif %}</p>
 
@@ -45,9 +35,8 @@
 <article class='plates'>
 {% for p in plates %}
   <figure class='figure plate'>
-    {# An anchor to the file round every picture, as everywhere in the edition:
-       `edition.js` takes a plain click on `a.pic` to the lightbox, and the href
-       is what a middle-click, a modified click or no script at all gets. #}
+    {# An anchor to the file round every picture, as everywhere in the edition: `edition.js`
+       takes a plain click on `a.pic` to the lightbox. #}
     <div class='figure-plates'>
     {% for src in p.crops %}
       <a class='pic' href='{{ src }}' target='_blank' rel='noopener'><img src='{{ src }}' loading='lazy'
@@ -59,32 +48,21 @@
 {% endfor %}
 </article>
 {% else %}
-{# No figure boxes, so the leaf itself is the answer — the map, the title leaf,
-   the plate whose boxes nobody has drawn yet. The kind decides how much room it
-   gets, not whether it is shown: a leaf a human ruled `blank` is still served,
-   because the ruling is a claim worth being able to check against the paper. What
-   changes is that a blank no longer takes the full measure as though there were
-   something on it to read. #}
-{# An editor's own version of the leaf wins here and only here. It is a made
-   artefact, not evidence — `edition/fig-img/`'s rule one level up — so it is labelled
-   as one and the raw scan keeps its own address beside it. Nothing in the
-   pipeline resolves through this; `zones.scan_for` never consults it. #}
-{# Three addresses, and the reader gets all of them. What is shown is a *delivery
-   format* built by rule; the master is the artefact somebody vouched for; the
-   scan is the evidence neither was allowed to change. Offering only the first
-   would leave the page's own provenance unreachable from the page. #}
+{# No figure boxes, so the leaf itself is shown, whatever its kind: a `blank` ruling is a
+   claim a reader may check against the paper. #}
+{# An editor's own version of the leaf wins here and only here: `zones.scan_for` must never
+   consult it. It is a made artefact, not evidence, so it is labelled as one and all
+   three addresses are given: the layers shown, built by rule; the master somebody
+   vouched for; the unchanged scan. #}
 {% if editor_leaf %}
 <p class='draft-note'><span class='draft-tag' title='worked on by hand{% if leaf_layers %}, shown as two layers built from the full-resolution master{% endif %}; the raw scan is unchanged'>editor's version</span>
 {%- if leaf_layers %} · <a href='{{ leaf_url }}' target='_blank' rel='noopener'>master</a>{% endif %}
 · <a href='{{ base }}/page/{{ ref }}.png' target='_blank' rel='noopener'>raw scan</a></p>
 {% endif %}
-{# A master is 21 MB, which is not a thing to hand a browser, so where the split
-   exists the page loads the two layers and stacks them — linework over colour,
-   Mixed Raster Content, `tools/build_leaf_layers.py`. It is the same artefact:
-   the label above is unchanged and `/leaf/{ref}.{ext}` still serves the master
-   whole.
-   Both halves or neither, which `edition_ui.leaf_layers` decides — half a pair
-   renders without erroring and still looks like the map. #}
+{# A master is 21 MB, so where the split exists the page stacks its two layers, linework
+   over colour (`tools/build_leaf_layers.py`). Both halves or neither
+   (`edition_ui.leaf_layers`): half a pair renders without erroring and still looks like
+   the map. #}
 {% if leaf_layers %}
 {# One anchor for the pair, to the master: neither layer is the artefact. #}
 <article class='whole-scan leaf-mrc'><a class='pic' href='{{ leaf_url }}'
@@ -93,11 +71,7 @@
   <img src='{{ leaf_layers.lines }}' alt='leaf {{ ref }}'></a>
 </article>
 {% else %}
-{# `blank-leaf` is a width, and nothing else — same element, same address, same
-   lightbox. A blank verso at the full measure is a screenful of paper that says
-   nothing, and it sat between two plates a reader was paging through. Small
-   enough to recognise as an empty leaf at a glance, large enough to see that it
-   really is empty. #}
+{# `blank-leaf` is a width, and nothing else. #}
 {% set src = leaf_url if editor_leaf else base ~ "/page/" ~ ref ~ ".png" %}
 <article class='whole-scan{{ " blank-leaf" if kind == "blank" else "" }}'>
   <a class='pic' href='{{ src }}' target='_blank' rel='noopener'><img

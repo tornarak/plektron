@@ -1,18 +1,12 @@
 """Routes for the reading view, `harness edition serve`.
 
-The judgement stays in `harness/edition_ui.py`: what a gloss's little markup
-means, what an imputed pronunciation is allowed to claim, which fields of a
-record must reach the page, and the two guarded writes. What moved here is the
-routing and the shape of each response, and what moved to the templates beside
-this file is every piece of markup that used to be an f-string.
+The judgement is `harness/edition_ui.py`'s: what a gloss's little markup means, what an
+imputed pronunciation is allowed to claim, which fields of a record must reach the page,
+and the two guarded writes. Here are the routing and the shape of each response; the
+markup is the templates'.
 
-**The escaping is the reason this was worth doing.** Jinja autoescapes, so a
-value reaches the page as text unless something says otherwise — where before it
-was escaped if whoever wrote that line remembered. `entity_card` escaped
-`canonical`; `entity_index` interpolated the same field raw two functions later.
-What is marked `| safe` is a renderer's output that escapes its own inputs —
-`tei_html`'s page HTML and the gloss markup built by `edition_ui.gloss_html`
-among them. The map is no longer one: `geomap.js` composes it in the page.
+Jinja autoescapes. Mark `| safe` only a renderer's output that escapes its own inputs,
+such as `tei_html`'s page HTML and `edition_ui.gloss_html`'s markup.
 """
 
 from __future__ import annotations
@@ -45,9 +39,7 @@ from .. import (
     tei_html,
 )
 
-# `annots`, not `annotations`: `from __future__ import annotations` above already
-# binds that name at module scope, and the shadowing would be silent until
-# something called a method on the feature object.
+# `annots`, since `from __future__ import annotations` already binds that name.
 from .. import annotations as annots
 from .. import edition_ui as ui
 from .. import figures as F
@@ -88,23 +80,18 @@ def _assets(request: Request) -> str:
 
 
 def _static(request: Request) -> bool:
-    """Whether this app is rendering a static build. A page then leaves out what
-    only a live server answers — search, and the editor's writes — rather than
-    offering a control that would 404 on the host."""
+    """Whether this app is rendering a static build. A page then leaves out what only a
+    live server answers: search, and the editor's writes."""
     return bool(getattr(request.app.state, "static", False))
 
 
 def _partial(request: Request) -> bool:
     """Whether the card was asked for bare, as the stack and a preview want it.
 
-    **A path, not a query.** `/partial/entity/…` is a document of its own, and a
-    static host serves a file by its path and ignores the query — so a fragment
-    told apart only by `?partial=1` could not be written beside its page at all.
-    A prefix rather than a suffix because every card's own segment is `:path`
-    and would swallow a trailing `/partial`. Read off the route that matched, so
-    one handler serves both spellings and the two cannot drift. FastAPI puts
-    the router's own route there, unprefixed; the mount is stripped in case a
-    version hands over the included copy instead.
+    **A path, not a query**: a static host serves a file by its path and ignores the
+    query. A prefix, not a suffix: every card's own segment is `:path` and would swallow
+    a trailing `/partial`. FastAPI puts the router's own route, unprefixed, in the scope;
+    the mount is stripped in case a version hands over the included copy instead.
     """
     path = request.scope["route"].path
     return path.removeprefix(_base(request)).startswith("/partial/")
@@ -144,16 +131,14 @@ def _lightbox(ref: str, kind: str, root: Path, base: str) -> dict:
 def _ctx(request: Request, **kw) -> dict:
     """The keys `edition/base.html` needs on every page.
 
-    `state` carries the mount prefix because the scripts are cached static files
-    served from one place and cannot hold it themselves. A route's own `state`
-    is merged over it, so no route has to restate the prefixes.
+    `state` carries the mount prefixes to the scripts, which are cached static files. A
+    route's own `state` is merged over it.
     """
     base, assets = _base(request), _assets(request)
     root = _root(request)
     work = stores.work(root)
-    # `meta` is a route's say about its own head, `meta.head`'s keywords; a route
-    # that says nothing is described as the work. Prev/next/up come from the
-    # neighbours the page row already shows, so the two cannot disagree.
+    # `meta` is a route's say about its own head, `meta.head`'s keywords; a route that
+    # says nothing is described as the work.
     m = dict(kw.pop("meta", None) or {})
     m.setdefault("title", work["title"])
     nav = {"up": f"{base}/"}
@@ -164,8 +149,7 @@ def _ctx(request: Request, **kw) -> dict:
     out = {"base": base, "assets": assets, "here": "", "static": _static(request),
            "lang": layout.lang(root),
            "meta": M.head(root, work, request.url.path, base, **m),
-           # The header links two runs by id; a tree that declares neither
-           # should not carry two dead links on every page.
+           # The header links two runs by id, where the tree declares them.
            "run_ids": {r.get("id") for r in stores.runs(_root(request))},
            # The book's own map, for the bar: the first leaf a human ruled one.
            "map_leaf": next((_lightbox(r, "map", _root(request), base)
@@ -190,13 +174,11 @@ def _ctx(request: Request, **kw) -> dict:
 def _run_level(tree: list[dict], root: Path) -> list[dict]:
     """The outline's divisions at the level a text's runs are cut at.
 
-    *The Chukchee*'s runs are its chapters, the ToC's top level, and the tree is
-    returned as it is. The 1900 *Materials* runs its numbered texts, one level
-    down: there a Section is a heading over its texts and no destination, and
-    listed as a division it carried every text again beneath it, after each had
-    its own row (the editor, 2026-12-01). So a division above the run level
-    stands as a heading alone (`heading_only`), and its sections follow it as
-    divisions of their own, each placed or listed unlocated by the same rule.
+    *The Chukchee*'s runs are its chapters, the ToC's top level, and the tree is returned
+    as it is. The 1900 *Materials* runs its numbered texts, one level down, and a Section
+    there is a heading and no destination (the editor, 2026-12-01). So a division above
+    the run level stands as a heading alone (`heading_only`), and its sections follow it
+    as divisions of their own.
     """
     depth = chapters.level(root)
     if depth <= chapters.LEVEL:
@@ -219,10 +201,8 @@ def _outline(request: Request) -> list[dict]:
     """The listing as the book's own outline: the printed Contents, in the
     binding's order, with every leaf outside a chapter standing between them.
 
-    **Two orders, one list.** The scan order is the binding's and is what
-    prev/next walk; the Contents' order is the book's and is what a reader
-    recognises. They agree wherever a division can be *placed* — and a division
-    is placed only by a witness:
+    The scan order (the binding's, which prev/next walk) and the Contents' order agree
+    wherever a division can be *placed*, and a division is placed only by a witness:
 
         a run that declares it     `toc_id` on a chapter run is the milestone that
                                    opens it; on a declared run it is the editor's
@@ -232,10 +212,9 @@ def _outline(request: Request) -> list[dict]:
         the folio index            where neither, the leaf that prints the entry's
                                    `page_start`, and only if this view serves it
 
-    A division nothing places is **listed where the Contents puts it** — just
-    before the next division that is placed — and marked as unlocated, so the
-    outline stays whole without the list claiming a leaf for it. The nearest
-    chapter would be a guess that looks exactly like knowledge.
+    A division nothing places is **listed where the Contents puts it**, just before the
+    next division that is placed, and marked as unlocated. Never give it the nearest
+    chapter's leaf: that is a guess that looks like knowledge.
 
     One row per listing entry, each saying what it is:
 
@@ -248,9 +227,8 @@ def _outline(request: Request) -> list[dict]:
         page    pages served alone, with any division the folio index opens here
         toc     a division nothing places
 
-    **A blank with no division has no row.** It is still in the listing, so
-    prev/next walk it and the build reaches it; a reader looking for where to go
-    has no use for it.
+    **A blank with no division has no row.** It is still in the listing, so prev/next
+    walk it and the build reaches it.
 
     **A page with no division of its own joins the division before it**, by
     `chapters.py`'s arithmetic and under its rule: the leaf must be the next one
@@ -258,9 +236,8 @@ def _outline(request: Request) -> list[dict]:
     because an unplaced one might open on this very leaf and nothing is derived
     past a gap.
 
-    A chapter says how much of its text can be shown, as a count, where a leaf
-    of it has no generated page yet (no ground truth): a cover or the Contents
-    is not text, so it is never counted.
+    A chapter counts how much of its text can be shown, where a leaf of it has no
+    generated page yet. A leaf that is not text is never counted.
     """
     root, base = _root(request), _base(request)
     refs = _listing(request)
@@ -289,11 +266,9 @@ def _outline(request: Request) -> list[dict]:
         if run is not None:
             at[node["id"]] = ui.norm_ref(run["refs"][0])
             continue
-        # A heading the text opens exactly once is placed on that leaf even
-        # where no run derives from it — the milestone is the same witness a
-        # chapter run rests on, and `heading_urls` already links the row there.
-        # Then the folio index, strongest witness first as it orders them. The
-        # first witness this listing carries wins, and none means unplaced.
+        # A heading the text opens exactly once is placed on that leaf, then the folio
+        # index, strongest witness first as it orders them. The first witness this
+        # listing carries wins, and none means unplaced.
         occ = opened.get(node["id"]) or []
         leaves = ([occ[0]["ref"]] if len(occ) == 1 else []) + [
             w["ref"] for w in served.get(apparatus._as_folio(node.get("page_start"))) or []]
@@ -316,19 +291,13 @@ def _outline(request: Request) -> list[dict]:
                 if ui.norm_ref(r) not in exempt]
         return _transcribed(text) if run.get("kind") == chapters.KIND and text else ""
 
-    # **A division the listing dropped is still in the Contents.** A chapter
-    # with no generated page has no leaf to stand for it and
-    # `in_reading_order` leaves it out, rightly — prev/next should not walk a
-    # reader into twenty leaves of nothing. The outline is a different question:
-    # the book has that chapter, and its row says how much of it is here, which
-    # for that chapter is none. Its run still renders, every leaf a gap that
-    # says why, so the row has somewhere to send a reader.
+    # `at` as well: `in_reading_order` leaves out a chapter with no generated page, and the
+    # outline still lists it. Its run renders, every leaf a gap that says why.
     walk = tei_html._sorted_refs([*refs, *at.values()])
     rows: list[dict] = []
     part = None
     k = 0           # the next top-level division not yet emitted, in ToC order
-    # A part heading divides volumes; a text bound in one (the 1900 *Materials*)
-    # has nothing to divide, and "Part 1" over the whole book says nothing.
+    # A text bound in one volume (the 1900 *Materials*) gets no part heading.
     several = len({parse_ref(r)[0] for r in walk}) > 1
     for ref in walk:
         p = parse_ref(ref)[0]
@@ -337,9 +306,8 @@ def _outline(request: Request) -> list[dict]:
             part = p
         here = placed_at.get(ref, [])
         if here:
-            # The unplaced divisions the Contents puts before the last one that
-            # lands here go out first, so the outline keeps the book's order —
-            # including one between two divisions that share this leaf.
+            # The unplaced divisions the Contents puts before the last one that lands
+            # here go out first, including one between two that share this leaf.
             last = tree.index(here[-1])
             while k <= last:
                 node = tree[k]
@@ -349,10 +317,8 @@ def _outline(request: Request) -> list[dict]:
         run = heads_of.get(ref)
         own = [n for n in here if n.get("id") in by_toc]
         if run is not None and len(own) > 1:
-            # **Several texts open on one leaf** (`157—161`, the fables on 1-458):
-            # each has a run of its own, so each is a row of its own and links to
-            # its own run. Set as one row they read as one line, run together,
-            # and every title linked to whichever run the leaf mapped to.
+            # **Several texts open on one leaf** (`157—161`, the fables on 1-458): each is
+            # a row of its own and links to its own run.
             rest = [n for n in here if n not in own]
             for i, n in enumerate(own):
                 r = by_toc[n["id"]]
@@ -371,13 +337,10 @@ def _outline(request: Request) -> list[dict]:
             thumb = f"{base}/thumb/{ref}.jpg" if kind in ui.THUMBS else ""
             shown = _lightbox(ref, kind, root, base) if thumb else None
             if kind == "cover" and not here:
-                # **A division's title page comes after its heading.** A Section
-                # of the 1900 *Materials* is a heading over its texts, emitted
-                # just before the first one's row — after the title leaf before
-                # it, which was then listed under the previous Section's last text
-                # (`Отдѣлъ II.`, 1-213). So the headings due at the next text leaf
-                # go out first. Front matter claims none: the book's title leaves
-                # are the book's, not its Introduction's.
+                # **A division's title page comes after its heading** (`Отдѣлъ II.`,
+                # 1-213), so the headings due at the next text leaf go out before the
+                # cover. Front matter claims none: the book's title leaves are the
+                # book's, not its Introduction's.
                 nxt = next((r for r in walk[walk.index(ref) + 1:]
                             if kinds.get(r) not in ("cover", "blank")), None)
                 due = placed_at.get(nxt or "", [])
@@ -455,9 +418,8 @@ def raster(request: Request, ref: str):
 
 @router.get("/thumb/{ref}.jpg")
 def thumb(request: Request, ref: str):
-    """A cover or the map, small, for the index: the editor's leaf where there is
-    one, else the scan, as the leaf's own page chooses. An SVG master has no raster
-    to shrink, so its scan stands in."""
+    """A cover or the map, small, for the index: the editor's leaf where there is one,
+    else the scan. An SVG master has no raster to shrink, so its scan stands in."""
     if not ui.REF_OK.match(ref):
         raise HTTPException(404, f"{ref!r} is not a PP-NNN ref")
     root = _root(request)
@@ -477,13 +439,12 @@ def thumb(request: Request, ref: str):
 
 #: The text's declared image (`layout.image`), at the widths a page asks for: the
 #: landing's card and the index head at twice what the sheet displays, and the
-#: width a link preview (Open Graph) prefers. One picture, declared once.
+#: width a link preview (Open Graph) prefers.
 COVER_WIDTHS = (640, 1200)
 
 
-#: A chapter's own picture, keyed by ToC id, in the shape of `layout.image`: an
-#: editor's choice per chapter, so declared, and a chapter without one takes the
-#: text's.
+#: A chapter's own picture, the editor's choice, keyed by ToC id, in the shape of
+#: `layout.image`. A chapter without one takes the text's.
 CHAPTER_IMAGES = "chapter_images.json"
 
 
@@ -493,9 +454,8 @@ def chapter_images(root: Path) -> dict[str, dict]:
 
 
 def _declared(root: Path, toc_id: str = "") -> dict | None:
-    """The text's image, or with `toc_id` that chapter's own — and only its own:
-    the fallback to the text's is the caller's (`preview`), so a URL for a
-    chapter's picture never serves a different one."""
+    """The text's image, or with `toc_id` that chapter's own and only its own, so a URL
+    for a chapter's picture never serves a different one. Falling back is `preview`'s."""
     return chapter_images(root).get(toc_id) if toc_id else layout.image(root)
 
 
@@ -645,16 +605,8 @@ def entity_map(request: Request, cls: str, slug: str):
 def figure_crop(request: Request, ref: str, key: str):
     """One cut-out picture. Named by the zone's own id suffix, as the store is.
 
-    A separate tree from `/page/{ref}.png` because these are different artefacts
-    for different jobs: this is the picture inline in the prose and the thing an
-    epub will embed, where the page raster behind the scan card shows a figure
-    where it sits. `missing=` names the verb rather than the path, as the raster
-    route does — a derived tree that has not been built is a command away, and
-    saying which command is the whole difference between a 404 and a fix.
-
-    **Resolved through `figures.crop_source`, so a human's touched-up version in
-    `edition/fig-img/` wins over the machine crop** — one resolver, shared with every
-    other consumer, rather than a second opinion about which file is current.
+    **Resolved through `figures.crop_source`, as every consumer must**, so a human's
+    touched-up version in `edition/fig-img/` wins over the machine crop.
     """
     if not ui.REF_OK.match(ref) or not key.isalnum():
         raise HTTPException(404, f"{ref!r}/{key!r} is not a figure crop")
@@ -669,20 +621,13 @@ def figure_crop(request: Request, ref: str, key: str):
 def _figures(ref: str, root, doc: dict, base: str = ui.BASE) -> list[dict]:
     """Which pictures hang on which `<figure>`, one row per figure the page has.
 
-    **This is the join the renderer refuses to do**, and it is here because here
-    is where both keys are in hand — the page, which `stores.render` is cached on,
-    and the three figure stores, which `stores.fig_layout` is cached on. A `<figure>` in the HTML says only what the page says; the boxes arrive
-    beside it and are re-derived whenever their stores move.
+    **The renderer never does this join**: `stores.render` is cached on the page alone,
+    and the three figure stores move independently of it (`stores.fig_layout`). So a
+    `<figure>` in the HTML says only what the page says.
 
-    A row carries the built crops out of `scans/fig-crops/` plus the float side
-    and width the box implies, and `_hang_pictures` renders it into the page.
-    Several crops per figure is the ordinary case, not an edge one — the store
-    spells `1-276`'s fig. 140 in two boxes, and they stack under its one caption.
-
-    **A figure opens in the lightbox, not in the stack**, so nothing here builds
-    a `crop_style` for one. The stack is for what a reader has to fetch and then
-    read beside the text; a picture is already on the page and the only thing
-    wanted from it is size.
+    A row carries the built crops out of `scans/fig-crops/` plus the float side and width
+    the box implies, and `_hang_pictures` renders it into the page. Several crops per
+    figure is ordinary: `1-276`'s fig. 140 is two boxes under one caption.
     """
     lay = stores.fig_layout(ref, root)
     rows = F.resolve_figures(doc.get("figures") or [], lay["figures"])
@@ -692,10 +637,8 @@ def _figures(ref: str, root, doc: dict, base: str = ui.BASE) -> list[dict]:
         if f is None:
             figs.append({"i": r["i"], "n": r["n"], "why": r["why"], "crops": []})
             continue
-        # **One width per crop, taken from that crop's own box.** `side` is the
-        # figure's — it floats as one block — but the pictures inside it keep their
-        # own sizes. Handing the group's `width_frac` to every crop is what drew
-        # `2-085`'s 304 px part at 1202 px; see `figures.layout`.
+        # **One width per crop, taken from that crop's own box**, never the group's
+        # `width_frac` (`2-085`); `side` is the figure's. See `figures.layout`.
         parts = {p["zone_id"]: p for p in f.get("parts") or []}
         figs.append({
             "i": r["i"], "n": r["n"], "why": "",
@@ -717,22 +660,12 @@ FIGREF_STATES = ("link", "another author's", "outside the book's numbers",
 def figref_census(root, refs: list[str], tick=None) -> dict:
     """Every cross-reference on the named pages, and what became of it.
 
-    **It goes through `figref_rows`, which is the point.** The join it censuses
-    is the one the reading view serves, over three stores and two guards, and a
-    census that re-implemented it would be a second answer to the same question —
-    free to disagree with the page and to go on disagreeing unnoticed, which is
-    what a census is supposed to prevent. So this walks pages and shapes rows;
-    every judgement in it is the view's own.
+    Every judgement is `figref_rows`', the join the reading view serves; never
+    re-implement it here, or the census could disagree with the page
+    (`docs/decisions.md`).
 
-    It was written after a hand sweep found seven references linking to this
-    book's pictures under Nelson's, Hough's and Teit's numbers. That sweep was
-    five throwaway scripts, none of which agreed on what to count, and the defect
-    had been servable for as long as the marks existed because nothing counted
-    them at all. `docs/decisions.md`.
-
-    Reports; never gates. A refused reference is the guard working, and the one
-    number here that could look like a defect — `a store declined` — is the
-    figure track's worklist rather than an error.
+    Reports; never gates. A refused reference is the guard working, and `a store
+    declined` is the figure track's worklist.
     """
     with frozen():                         # one walk: each store file is read once
         return _figref_census(root, refs, tick)
@@ -742,18 +675,12 @@ def _figref_census(root, refs: list[str], tick) -> dict:
     from .. import tei_html
     from ..parallel import ptrack
 
-    # Serial rather than pooled, and ticked all the same: the work per page is a
-    # cached render plus a join, so a pool would buy little, and a corpus sweep
-    # is 800 pages of it and would otherwise sit silent.
     rows, pages = [], 0
     for ref in ptrack(refs, tick):
         path, rank = tei_html.page_source(ref, root)
         if path is None:
             continue
         doc = stores.render(path, root)
-        # `figref_rows` is positional to the page's handles and empty where it
-        # prints none, so it is the whole of what this needs — the handles are
-        # not read here at all, which is what keeps the two from drifting apart.
         here = figref_rows(doc, root)
         if not here:
             continue
@@ -781,8 +708,8 @@ def _figref_census(root, refs: list[str], tick) -> dict:
 
 
 def figref_rows(doc: dict, root, base: str = ui.BASE) -> list[dict]:
-    """Where each cross-reference in the prose points — the join the renderer
-    refuses to do, for `_figure_state`'s reason and in its manner.
+    """Where each cross-reference in the prose points, joined here and not in the
+    renderer for `_figures`' reason.
 
     One row per handle, positional to `doc["figrefs"]`, carrying what the anchor
     is built from: `pairs` (`ref/key`, the id a card is built from), `url` (a real
@@ -790,18 +717,14 @@ def figref_rows(doc: dict, root, base: str = ui.BASE) -> list[dict]:
     the label the card is titled with, the `caption` it reads under, and `why`
     where nothing resolved.
 
-    **An unresolved reference is left as text, and says so on hover.** 58 of the
-    corpus's 659 refuse — a plate whose figure `gt/fig/` has not boxed, a bare
-    `Fig. 1` no text page carries — and each names the store that declined. The
-    alternative is linking to the nearest candidate, which on a page of
-    near-identical harnesses and lamps is invisible when wrong.
+    **An unresolved reference is left as text, and says so on hover**, naming the store
+    that declined. Never link to the nearest candidate: on a page of near-identical
+    harnesses that is invisible when wrong.
 
-    **Another author's plate is not a link at all.** Bogoras cites Nelson,
-    Schrenck, Murdoch and Sauer by plate number in his footnotes, in the same
-    words he uses for his own, and `Sauer, Plate XIV` collides with this book's
-    Plate XIV outright. `tei generate` refuses to *mark* one, so a page reaches
-    here carrying none; the guard keeps that from resting on the generator alone,
-    since pointing one at this book's leaf is the failure it exists to prevent.
+    **Another author's plate is not a link at all.** Bogoras cites Nelson, Schrenck,
+    Murdoch and Sauer by plate number in the words he uses for his own, and `Sauer,
+    Plate XIV` collides with this book's. `tei generate` refuses to *mark* one; this is
+    the second guard.
     """
     handles = doc.get("figrefs") or []
     if not handles:
@@ -810,46 +733,32 @@ def figref_rows(doc: dict, root, base: str = ui.BASE) -> list[dict]:
     loi = stores.loi_run(root)
     by_plate = stores.by_plate(root, loi)
     by_number = stores.by_number(root)
-    # **A plate's caption is the printed list's, and a figure's is the one under
-    # the picture.** `resolve` reads the second off `gt/fig/` and leaves the first
-    # empty on purpose: a plate is several pictures under several captions and
-    # none of them is the plate's own, which only the List of Illustrations sets.
-    # So the same caption reaches the card whichever end a reader clicked from —
-    # the list, or the sentence that sent them to it — and a card pinned from one
-    # is the card pinned from the other, `openFigure`'s id being the pictures.
+    # **A plate's caption is the printed list's, and a figure's is the one under the
+    # picture.** `resolve` reads the second off `gt/fig/` and leaves the first empty: a
+    # plate is several pictures under several captions, none of them the plate's own.
     plate_captions = {str(e.get("number")): e.get("caption") or ""
                       for e in stores.run_store(root, loi)["entries"]
                       if e.get("kind") == "plate"} if loi else {}
     plates, figs = stores.printed_numbers(root)
     out = []
     for h in handles:
-        # **Computed before the guards, so every row carries it.** A refused row
-        # used to have an empty label, which the page could afford — its anchor
-        # shows the printed numeral and its reason, not a label — and a census
-        # cannot: `figrefs` has to be able to print what the page prints beside
-        # what became of it, and a blank there would name no reference at all.
+        # Computed before the guards, so a refused row carries it too: the census prints
+        # it.
         label = (f"Plate {h['number']}" if h["kind"] == "plate" else
                  f"Plate {h['plate']}, Fig. {h['number']}" if h["plate"] else
                  f"Fig. {h['number']}")
         who = figrefs.foreign_citation(h.get("before") or "", names)
         if who:
-            # **The reason names what the reader is looking at.** This said
-            # "plate" whatever the reference was, which was tolerable while the
-            # guard mostly caught plates and is not now that it catches a run of
-            # figures — `Teit's plate` under a sentence printing `Fig. 128` sends
-            # the reader looking for a plate that is not there. `Ibid.` stands
-            # where a name would and cannot take a possessive.
+            # `Ibid.` stands where a name would and cannot take a possessive.
             what = "plate" if h["kind"] == "plate" else "figure"
             out.append({"pairs": [], "url": "", "label": label, "caption": "",
                         "why": ("the work last cited, not this book's"
                                 if who == "Ibid." else
                                 f"{who}'s {what}, not this book's")})
             continue
-        # **The second witness, and it is asked even where the first said
-        # nothing.** `foreign_citation` reads the prose in front of the numeral
-        # and can only refuse what its furniture has been taught; this asks
-        # whether the book prints such a picture at all, which no sentence can
-        # confuse. Both must pass before a reference is treated as this book's.
+        # **The second witness**: whether the book prints such a picture at all, where
+        # `foreign_citation` reads the prose before the numeral. Both must pass before a
+        # reference is treated as this book's.
         off = figrefs.outside_the_book(h, plates, figs)
         if off:
             out.append({"pairs": [], "url": "", "label": label, "caption": "",
@@ -871,11 +780,9 @@ def figref_rows(doc: dict, root, base: str = ui.BASE) -> list[dict]:
     return out
 
 
-#: What each leaf kind tells the reader they are looking at. One sentence, and it
-#: says only what the ruling says — the store holds "a human ruled this a blank",
-#: never a measurement of the paper, so the wording is about the ruling and not
-#: about the leaf. A kind with no entry falls back to the bare "not a text page",
-#: which is what every one of these pages said before there were kinds.
+#: What each leaf kind tells the reader they are looking at: only what the ruling says,
+#: never a measurement of the paper. A kind with no entry falls back to the bare "not a
+#: text page".
 LEAF_NOTES = {
     "plate": "a plate — a leaf given over to pictures, printed outside the "
              "text's own pagination.",
@@ -906,18 +813,10 @@ def _plates(ref: str, root, base: str = ui.BASE) -> list[dict]:
 def _exempt_page(request: Request, ref: str, root):
     """A page a human ruled not a text page, shown as what it actually is.
 
-    **The kind is read, never inferred** — `zones.LEAF_KINDS`, written by a human
-    in `zones edit` at the raster. This picked between two shapes on whether the
-    figure store had boxes here, which was the only fact available and is a fact
-    about a *different store*: under it a blank verso and the volume's folding map
-    were one case, because neither had boxes, and the page could say no more than
-    "a human ruled scan 1-361 out of the transcription tracks".
-
-    What the kind may decide is presentation. It does not decide the *pictures*:
-    `gt/fig/` still says which crops exist and `in_printed_order` still sorts them,
-    so a plate with no boxes drawn yet shows its leaf rather than an empty frame.
-    The kind chooses how the leaf is framed and what the page tells the reader it
-    is looking at; it never manufactures content the stores do not hold.
+    **The kind is read, never inferred** (`zones.LEAF_KINDS`, written by a human in
+    `zones edit`), least of all from whether the figure store has boxes here. It decides
+    how the leaf is framed and not which *pictures* it has: `gt/fig/` says that, so a
+    plate with no boxes drawn yet shows its leaf.
     """
     kind = tei_html.leaf_kind(ref, root)
     plates = _plates(ref, root, _base(request))
@@ -925,8 +824,7 @@ def _exempt_page(request: Request, ref: str, root):
 
     refs = _listing(request)
     i = refs.index(ref) if ref in refs else -1
-    # No folio: an exempt page has no TEI and so no `<pb>` that recorded one, and
-    # these are the pages that print none anyway.
+    # No folio: an exempt page has no TEI and so no `<pb>` that recorded one.
     here = ref
     return templates.TemplateResponse(
         request,
@@ -940,9 +838,8 @@ def _exempt_page(request: Request, ref: str, root):
                   "description": LEAF_NOTES.get(kind, "")},
             plates=plates,
             here=here,
-            # An exempt leaf has no `<pb>` and prints no folio of its own, so the
-            # panel is asked what the index says about the leaf and nothing else.
-            # Usually that is nothing, and the Contents renders unmarked.
+            # The index usually says nothing about the leaf, and the Contents renders
+            # unmarked.
             toc_panel=_toc_panel(root, [stores.folio_by_ref(root).get(ref)],
                                  base=_base(request)),
             editor_leaf=ui.leaf_source(ref, root)[1] == "ed",
@@ -970,24 +867,19 @@ def _run_leaves(run: dict, root: Path, base: str = ui.BASE) -> list[dict]:
     Each record carries its anchors, its folio if anything witnesses one, and its
     entries decorated for display.
 
-    **Every leaf gets a record, including one the store says nothing about.** The
-    anchor is what a redirect lands on, and a leaf with no anchor is a redirect
-    into an empty fragment — the reader arrives at the top of a long list with no
-    sign of why.
+    **Every leaf gets a record, including one the store says nothing about**: its anchor
+    is what a redirect lands on.
     """
     index = stores.folio_index(root)
     served = stores.served_folios(root)
     kind = run.get("kind")
-    # One pass over the encyclopedia for the whole run rather than one per entry.
-    # The link is the record's own `authority` field and never a match on the
-    # printed name: 52 sigla over 34 names, so a name match would be a guess.
+    # The link is the record's own `authority` field and never a match on the printed
+    # name: 52 sigla over 34 names, so a name match would be a guess.
     by_authority = {rec["authority"]: ident
                     for ident, rec in (stores.load(root) or {}).items()
                     if rec.get("authority")}
     store = stores.run_store(root, run)
-    # Where each plate actually is. Derived — a plate carries no number on its
-    # own leaf — so it is computed once for the run and handed down, never
-    # recomputed per entry in a template.
+    # Where each plate actually is. Derived: a plate carries no number on its own leaf.
     by_plate = (stores.by_plate(root, run) if kind == "loi" else {})
     headings = stores.heading_urls(root) if kind == "toc" else {}
     entries_by_ref: dict[str, list] = {}
@@ -995,15 +887,10 @@ def _run_leaves(run: dict, root: Path, base: str = ui.BASE) -> list[dict]:
         if e.get("ref"):
             entries_by_ref.setdefault(ui.norm_ref(e["ref"]), []).append(e)
 
-    # **The printed folio for display comes from the store, the indexable one
-    # from the index, and they are not the same field.** The front matter is
-    # numbered in roman — the Contents runs v-xi, the List of Illustrations
-    # xii-xvii — which is what the leaf carries and what a reader recognises,
-    # and which is *not* a key into a folio index the ToC's own `page_start`
-    # values are arabic. `source.printed_folios` is positional against
-    # `source.refs`, so it is read by position and only where the two agree in
-    # length; a mismatch means the store has been edited on one side and the
-    # right answer is to fall back rather than to pair them off anyway.
+    # **The printed folio for display comes from the store, the indexable one from the
+    # index, and they are not the same field.** The front matter is numbered in roman,
+    # which is never a key into the arabic folio index. `source.printed_folios` is
+    # positional against `source.refs`, so it is read only where the two agree in length.
     printed = store["source"].get("printed_folios") or []
     src_refs = store["source"].get("refs") or []
     by_ref = (dict(zip([ui.norm_ref(r) for r in src_refs], printed, strict=True))
@@ -1025,19 +912,11 @@ def _run_leaves(run: dict, root: Path, base: str = ui.BASE) -> list[dict]:
                         for e in entries_by_ref.get(ref, [])],
         }
 
-    # **The tail is what the printed list's own closing note points at.** An open
-    # list defers — folio 9 ends Authorities Quoted with "For other authorities
-    # see references in the text" — and the store may hold a work printed
-    # somewhere the run does not cover. Those entries have a `ref`, so they are
-    # not the `jochelson1905` case (no printed block at all, `ref: null`, and
-    # nothing to render); they are printed, just not on a leaf of this list.
-    #
-    # They are kept OUT of `leaves` deliberately. `leaves` is the run's span —
-    # it drives the scan viewer and the page's own "over N leaves (A–B)" line —
-    # and folding a folio-680 entry into it would make the run claim a leaf the
-    # printed list does not contain. The template renders the tail under its own
-    # heading for the same reason: appended silently, the page would assert that
-    # folios 3–9 hold 77 works, undoing the distinction `source.count` keeps.
+    # **The tail: entries printed on a leaf outside the run.** Folio 9 ends Authorities
+    # Quoted with "For other authorities see references in the text", and the store holds
+    # such works. (`ref: null`, `jochelson1905`, is no printed block at all and is not
+    # rendered.) Kept OUT of `leaves`, which is the run's span, and rendered under a
+    # heading of its own, or the page would claim the printed list contains them.
     tail = [_leaf(ref) for ref in sorted(entries_by_ref) if ref not in refs]
     return [_leaf(ref) for ref in refs], tail
 
@@ -1045,13 +924,9 @@ def _run_leaves(run: dict, root: Path, base: str = ui.BASE) -> list[dict]:
 def _run_items(leaves: list[dict]) -> list[dict]:
     """The run's leaves flattened into one stream of list items.
 
-    **The printed list is one list and is rendered as one**, rather than as one
-    list per scan: a `<ul>` closed and reopened at every leaf boundary breaks the
-    numbering, the indentation and the reader's eye at seven arbitrary places
-    that are facts about the binding rather than about the list. So a leaf break
-    becomes a *mark inside* the flow — `first` on the item it opens, and its own
-    item where the leaf carries no entry at all, since the anchor must exist
-    either way for the redirect to land on.
+    **The printed list is rendered as one list**, never one per scan. A leaf break is a
+    *mark inside* the flow: `leaf` on the item it opens, and an item of its own where the
+    leaf carries no entry, since a redirect needs the anchor either way.
     """
     items = []
     for leaf in leaves:
@@ -1064,8 +939,7 @@ def _run_items(leaves: list[dict]) -> list[dict]:
 
 
 def _folio_url(folio, index: dict, base: str = ui.BASE) -> str:
-    """A link to a folio, but only where something witnesses it. A dead link to
-    the refusal page would train a reader to stop following them."""
+    """A link to a folio where something witnesses it, else `""`."""
     f = apparatus._as_folio(folio)
     return f"{base}/folio/{f}" if f is not None and f in index else ""
 
@@ -1075,18 +949,13 @@ def _decorate(entry: dict, kind: str, root: Path, index: dict,
               headings: dict | None = None, base: str = ui.BASE) -> dict:
     """One apparatus entry, plus the links the other stores can supply for it.
 
-    Every link here is a store answering a question the printed list poses, and
-    each is omitted rather than guessed where the store cannot answer.
-    `headings` is `stores.heading_urls`, fetched once by a caller decorating a
-    whole list: its key reads every page, and a list is 316 entries.
+    A link is omitted, never guessed, where the store cannot answer. `headings` is
+    `stores.heading_urls`, fetched once by a caller decorating a whole list, since its
+    cache key reads every page.
     """
     e = dict(entry)
-    # **A plate's number is not its folio and must not be drawn as one.** The
-    # printed list heads that column "Opp. page": a plate is an inserted leaf
-    # carrying no folio of its own, and the number is the page it faces. This
-    # flattened `opposite_folio` into `folio`, so a plate's row showed a bare
-    # number in the same column as a figure's own folio and linked it to the
-    # facing page as though the plate were on it.
+    # **A plate's number is not its folio and must not be drawn as one**: the plate
+    # carries none, and the printed list's "Opp. page" is the page it faces.
     e["opposite"] = bool(e.get("opposite_folio") and not e.get("folio"))
     if e["opposite"]:
         e["folio"] = e["opposite_folio"]
@@ -1099,53 +968,30 @@ def _decorate(entry: dict, kind: str, root: Path, index: dict,
         e = chapters.shown(e, layout.lang(root))
         e["anchor"] = apparatus.anchor("toc", e["id"]) if e.get("id") else ""
         e["folio_url"] = _folio_url(e.get("page_start"), index, base)
-        # **The heading's own anchor, appended to the folio link.** `tei_html`
-        # gives every `<milestone>` its fragment (`stores.fragments`) as its
-        # `@id`, so the row needs only its entry — it already knows which folio
-        # opens it. A fragment survives the `/folio/{n}` redirect, the target
-        # carrying none of its own.
-        #
-        # Level 0 is skipped because it is skipped everywhere: front matter never
-        # produces a milestone, so there would be no such anchor to land on, and a
-        # link that cannot resolve is worse than a link to the top of the page.
-        # A heading whose page is not generated yet degrades the same way — to
-        # the head of the page, which is where the folio link went anyway.
+        # The heading's own anchor (`stores.fragments`), appended to the folio link.
+        # Level 0 is skipped: front matter never produces a milestone.
         if e["folio_url"] and e.get("id") and (e.get("level") or 0) in MILESTONE_UNITS:
             e["folio_url"] += f"#{stores.fragments(root).get(e['id']) or e['id']}"
-        # **The heading itself, where the text opens it**, ahead of the folio.
-        # The folio index places about a third of the book, so a chapter whose
-        # opening folio nothing witnesses had no link at all — and a witnessed
-        # one went through `/folio/{n}`, whose own `#folio-N` replaced this
-        # fragment on the redirect. The milestone is the heading, so the link
-        # lands on it inside whatever run holds it.
+        # **The heading itself, where the text opens it**, ahead of the folio, which may
+        # have no witness and whose redirect sets a fragment of its own.
         if headings is None:
             headings = stores.heading_urls(root)
         heading = headings.get(e.get("id") or "")
         e["folio_url"] = base + heading if heading else e["folio_url"]
     elif kind == "loi":
-        # **One link per printed number, not per entry.** Two entries name
-        # several figures at once ("Figs. 214, 215, 216"), and each numeral is a
-        # different picture; a single link for the entry would have to pick one.
+        # **One link per printed number, not per entry**: an entry can name several
+        # figures ("Figs. 214, 215, 216").
         #
-        # A number resolving to exactly one zone links; anything else prints
-        # plain — **and the plate leaves come out of the pool first**, exactly as
-        # `figrefs.resolve` takes them out for a reference in prose. Plate figures
-        # restart at 1 on every plate, so 31 pictures print `Fig. 1`; none of them
-        # is a text figure, and none of them is listed here, because this list
-        # enumerates the text series and the plates as wholes. The plate scopes
-        # its own numbers, so leaving them in the pool made 1-4 collide with a
-        # series they are not in and the first four entries dead.
+        # A number resolving to exactly one zone links; anything else prints plain. **The
+        # plate leaves come out of the pool first**, as in `figrefs.resolve`: figures
+        # restart at 1 on every plate, and this list enumerates the text series. A plate
+        # `by_plate` fails to locate stays in the pool and its numbers print plain, which
+        # is the safe direction. Numbers no rule reaches are hand-keyed in
+        # `edition/figure_numbers.json`, which `by_number` applies.
         #
-        # Which leaves are plates is `by_plate`'s answer and not a guess; a plate
-        # that fails to locate stays in the pool and its numbers go back to
-        # printing plain, which is the safe direction. Measured: all 302 of the
-        # LoI's numbers now resolve — the three the rules cannot reach are
-        # hand-keyed in `edition/figure_numbers.json`, which `by_number` applies.
-        # `pair` is comma-joined because **a figure is not a box**: 16 of them
-        # are drawn in two, lettered a and b under one caption, and naming only
-        # `key` drew the first and dropped the rest. `figures.crop_keys` is the
-        # rule, and `openFigure` splits on the comma exactly as it does for a
-        # plate's several pictures.
+        # `pair` is comma-joined because **a figure is not a box**: some are drawn in
+        # two, lettered a and b under one caption (`figures.crop_keys`). `openFigure`
+        # splits on the comma.
         idx = stores.by_number(root)
         on_plates = {h["ref"] for h in by_plate.values() if h.get("ref")}
         e["nums"] = [
@@ -1156,17 +1002,12 @@ def _decorate(entry: dict, kind: str, root: Path, index: dict,
              "url": (f"{base}/fig/{hits[0]['ref']}/{hits[0]['keys'][0]}.png"
                      if len(hits) == 1 else "")}
             for n in (e.get("numbers") or [])]
-        # `pair` is `ref/key`, which is what a stack card's id is built from so
-        # that a pinned figure survives a reload without the id carrying a
-        # label. Only the numbers that resolved: a picture under a caption is a
-        # stronger claim than a link, and the wrong one is the kind of confident
-        # wrongness a bare number at least admits to.
+        # Only the numbers that resolved: a wrong picture under a caption is worse than
+        # a bare number.
         e["pairs"] = [n["pair"] for n in e["nums"] if n["pair"]]
         e["thumbs"] = [n["url"] for n in e["nums"] if n["url"]]
-        # A plate has no figure number to resolve through, so it comes the other
-        # way: `by_plate` matched its printed caption to a keyed one and named
-        # the leaf. Same payload as a figure's, so the template links both the
-        # same way and the card is built the same way.
+        # A plate has no figure number to resolve through: `by_plate` matched its printed
+        # caption to a keyed one and named the leaf. Same payload as a figure's.
         if e.get("kind") == "plate":
             hit = by_plate.get(str(e.get("number"))) or {}
             e["pairs"] = [f"{hit['ref']}/{k}" for k in hit.get("keys", ())]
@@ -1184,14 +1025,9 @@ def _toc_tree(toc: list[dict], root: Path, index: dict,
               base: str = ui.BASE) -> list[dict]:
     """The printed list as the tree its levels describe, all five deep.
 
-    Level 0 nests as level 1: front matter emits no milestone and so is absent
-    from `MILESTONE_UNITS`, but it is a top-level division of the printed list all
-    the same, and at its own depth it would swallow every chapter after it.
-
-    Rows come through `_decorate` like every other apparatus row, so the link rule
-    is written once: to the heading where the text opens it, else to the folio
-    where the folio index places `page_start`, and where neither does, the title
-    is not a link either.
+    Level 0 (front matter) nests as level 1: at its own depth it would swallow every
+    chapter after it. The link rule is `_decorate`'s: to the heading where the text opens
+    it, else to the folio where the index places `page_start`, else none.
     """
     roots: list[dict] = []
     stack: list[tuple[int, dict]] = []
@@ -1209,17 +1045,10 @@ def _toc_tree(toc: list[dict], root: Path, index: dict,
 def _mark_tree(nodes: list[dict], here: set[str], tally: dict[str, int]) -> bool:
     """Mark the tree in place; answer whether anything under `nodes` is marked.
 
-    Two things are decided here, and they are not the same thing:
-
-      * `here` and `hits` are the *marks* — the entries this view is at, and the
-        counts an entity's mentions put on them.
-      * `open` is what a `<details>` does about them, which is: open along the way
-        to every mark, and closed everywhere else. The whole outline is served —
-        collapsed, so it is a locator and not a wall — and what stands open is the
-        path to where you are.
-
-    Unrolling the *whole* division you are in is `_toc_panel`'s, one level up,
-    because only the caller knows which node is that division.
+    `here` and `hits` are the *marks*: the entries this view is at, and the counts an
+    entity's mentions put on them. `open` is what a `<details>` does about them: open
+    along the way to every mark, closed everywhere else. Unrolling the *whole* division
+    you are in is `_toc_panel`'s.
     """
     any_marked = False
     for n in nodes:
@@ -1248,10 +1077,7 @@ def _path_to(nodes: list[dict], ident: str) -> list[str]:
 
 
 def _unroll(nodes: list[dict]) -> None:
-    """Open every `<details>` under here. What "the division you are in" means:
-    its sections, their subsections, and the siblings of the one you are at — a
-    chapter opened to the single row that matched shows you the row you already
-    had and hides the rest of the chapter, which is the opposite of a locator."""
+    """Open every `<details>` under here, the siblings of the entry you are at included."""
     for n in nodes:
         n["open"] = True
         _unroll(n["children"])
@@ -1263,31 +1089,22 @@ def _toc_panel(root: Path, folios: list,
                total: int = 0, unit: str = "") -> dict:
     """The printed Contents as a locator: the whole outline, and what is marked.
 
-    `folios` are the printed folios this view *is* — one for a page, several for
-    a run. They arrive as whatever store the caller read them from, which for a
-    page is the raw `<pb n>`, so `_as_folio` is what says which of them are
-    arabic folios this index can speak about; the front matter's romans drop out
-    here rather than at every call site. `hits` is `{folio: mentions}` for an
-    entity's page, and each count is added to every entry containing that folio,
-    so a division's number is the sum of everything beneath it without anything
-    having to roll it up.
+    `folios` are the printed folios this view *is*, raw as the caller read them; those
+    that are no arabic folio (the front matter's romans) drop out here. `hits` is
+    `{folio: mentions}` for an entity's page, and each count is added to every entry
+    containing that folio, so a division's number is the sum of everything beneath it.
 
-    **Two kinds of mark, because a folio can be two places at once.** The
-    containing chain is where the page *is*; the entries whose `page_start` is
-    this folio are the heads the page actually *prints*, and a page can print
-    several — 1-249 sets both "Animal Food" and "Methods of Cooking". The chain
-    keeps one entry per level by construction, so it names the last of them and
-    the reader is told they are in one section of two. Both sets are marked.
+    **Two kinds of mark.** The containing chain is where the page *is*; the entries whose
+    `page_start` is this folio are the heads the page *prints*, and it can print several
+    (1-249 sets both "Animal Food" and "Methods of Cooking") where the chain keeps one
+    per level.
 
-    **Marks nothing where nothing witnesses the folio.** `toc_containing` refuses
-    an unknown folio, and most of the book has one; a panel that guessed the
-    nearest chapter would be indistinguishable, on screen, from one that knew.
+    **Marks nothing where nothing witnesses the folio.** Never guess the nearest chapter:
+    on screen it would look like knowledge.
 
-    **`division` is a view that *is* one entry** — a chapter — and then that
-    entry and what holds it are the whole mark. Its folios span every section in
-    it, so marking by folio lit every subheading at once, which says "you are in
-    all of these" about a page you are reading one part of. Where in it you are
-    is the scroll's question, and `edition.js` answers it off the headings.
+    **`division` is a view that *is* one entry**, a chapter, and then that entry and what
+    holds it are the whole mark, since its folios span every section in it. Where in it
+    you are, `edition.js` answers off the scroll.
 
     **`total` is everything `hits` was tallied from, in `unit`s**, counted before
     anything dropped out, so the panel can say how much it could not place.
@@ -1310,24 +1127,17 @@ def _toc_panel(root: Path, folios: list,
             tally[tid] = tally.get(tid, 0) + n
 
     _mark_tree(tree, here, tally)
-    # **Where an entry is talked about, it is only those rows.** The question is not
-    # "where am I", so a row with no count answers nothing, and a passing name's panel
-    # was twenty-five chapter titles around the one that holds it. The printed order
-    # and the folios stay, and so does the path down to each count. With no count at
-    # all there is nothing to thin, and the outline stands as the locator it is.
+    # Where an entry is talked about, only the rows with a count and the path to each.
     if tally:
         tree = _sparse(tree)
-    # **The division you are in is unrolled whole.** Only where the page has a
-    # position, and not for an entity's mentions: those are spread over twenty
-    # chapters, and unrolling all of them would serve the outline open, which is
-    # the wall this panel is folded to avoid.
+    # The division you are in is unrolled whole. Not for an entity's mentions, which are
+    # spread over twenty chapters.
     for node in tree:
         if node["open"] and here:
             _unroll(node["children"])
-    # **Above the run level every division stands open**, mentions aside. A
-    # *Materials* Section is a heading over its numbered texts with no leaf of its
-    # own, so shut it was a row that went nowhere, and outside a text the panel
-    # was four dead lines (the editor, 2026-12-01). Its 168 rows are the locator.
+    # Above the run level every division stands open, mentions aside: a *Materials* Section
+    # has no leaf of its own, so shut it is a row that goes nowhere (the editor,
+    # 2026-12-01).
     if not tally and chapters.level(root) > chapters.LEVEL:
         for node in tree:
             if node["children"]:
@@ -1335,19 +1145,15 @@ def _toc_panel(root: Path, folios: list,
                 _unroll(node["children"])
 
     marked = bool(here or tally)
-    # **The empty answer is said out loud, and the caller says it.** A panel
-    # nobody asked to place anything reports nothing rather than failing to
-    # answer a question that was not put — and what was asked differs by view:
-    # a leaf has a position, an entry has mentions, a form has attestations, and
-    # one sentence covering all three would name none of them. `absent` is the
-    # caller's, for the `hits` case; the leaf's is the same wherever it is asked.
+    # The empty answer is said out loud, in the caller's words (`absent`) for `hits`. A
+    # panel asked to place nothing says nothing.
     note = ""
     if not marked and hits is not None:
         note = absent
     elif not marked and folios:
         note = "Nothing places this leaf in the printed Contents."
-    # **What a thinned panel left out, said.** A row gone reads as "not in this
-    # chapter", so a mention that could not be placed has to be counted somewhere.
+    # A row gone from a thinned panel reads as "not in this chapter", so a mention that
+    # could not be placed is counted here.
     elif tally and total > placed:
         left = total - placed
         note = (f"{left} {unit}{'' if left == 1 else 's'} of {total} not placed in "
@@ -1358,11 +1164,8 @@ def _toc_panel(root: Path, folios: list,
 def _by_folio(counts: dict[str, int], root: Path) -> dict[int, int]:
     """Page refs tallied onto the folios the index places them at.
 
-    A ref the index cannot place drops out, which is the rule the marks follow
-    everywhere else: the panel speaks about witnessed folios and refuses the
-    rest. `stores.folio_by_ref` inverts the index once, because
-    `apparatus.folio_of` walks the whole of it per ref and these lists run to
-    hundreds.
+    A ref the index cannot place drops out. Through `stores.folio_by_ref`, since
+    `apparatus.folio_of` walks the whole index per ref.
     """
     folios = stores.folio_by_ref(root)
     out: dict[int, int] = {}
@@ -1375,31 +1178,22 @@ def _by_folio(counts: dict[str, int], root: Path) -> dict[int, int]:
 
 @router.get("/run/{run_id}")
 def run_page(request: Request, run_id: str):
-    """One printed list, served whole.
-
-    Six scans of List of Illustrations are one document, and paging through them
-    a leaf at a time is reading the binding rather than the book. Every leaf keeps
-    its anchor and its own raster link, so the physical page is never lost — what
-    goes is the pretence that it is six documents.
-    """
+    """One printed list, served whole. Every leaf keeps its anchor and its own raster
+    link."""
     root = _root(request)
     run = next((r for r in stores.runs(root) if r.get("id") == run_id), None)
     if run is None:
         raise HTTPException(404, f"no run {run_id!r} in edition/runs.json "
                                  "or among the chapters the text opens")
     if run.get("kind") == chapters.KIND:
-        # **A chapter's address is its name** (`apparatus.run_url`), and this
-        # was its address before it had one. Nothing links here and nothing is
-        # kept for an old address, so it is not a second spelling of the page.
+        # A chapter's address is its name (`apparatus.run_url`), and it has only one.
         raise HTTPException(404, f"{run_id!r} is a chapter, at "
                                  f"{apparatus.run_url(run)}")
     head = ui.norm_ref((run.get("refs") or [""])[0])
     prev, next_ = _neighbours(request, head)
     leaves, tail = _run_leaves(run, root, _base(request))
-    # The alphabet run is the one whose page is not a list. Its store holds
-    # grids as well as entries, and the chart joins them to `ipa.RULES`,
-    # `ipa.MODERN` and the corpus's own attestation counts — four witnesses
-    # that have never been in one room. `stores.alphabet` caches the join.
+    # The alphabet run is the one whose page is not a list: its chart joins the store's
+    # grids to `ipa.RULES`, `ipa.MODERN` and the corpus's own attestation counts.
     return templates.TemplateResponse(
         request,
         "edition/run.html",
@@ -1411,8 +1205,7 @@ def run_page(request: Request, run_id: str):
                    "description": f"The printed {run['title'].lower()} of "
                                   f"{stores.work(root)['title']}, over "
                                   f"{len(run.get('refs') or [])} leaves, as one document."},
-             # Every leaf of the run, since a run is one document over several
-             # leaves and the reader is at all of them at once.
+             # Every leaf of the run: the reader is at all of them at once.
              toc_panel=_toc_panel(root, [leaf["folio"] for leaf in leaves],
                                   base=_base(request)),
              state={"ref": head},
@@ -1428,10 +1221,9 @@ def _view_h1(html: str) -> tuple[str, bool]:
     """`html` with its first milestone heading made the view's `<h1>`, and whether
     there was one.
 
-    **The view decides, not the page renderer.** A chapter is several page files
-    rendered one at a time and joined, so `el_milestone` cannot know whether its
-    heading is the first the reader's document holds; the joined body can. The
-    stylesheet styles `.milestone` at either level alike, so nothing moves."""
+    The view decides, not the page renderer: a chapter joins several page files, so
+    `el_milestone` cannot know whether its heading is the first. The stylesheet styles
+    `.milestone` at either level alike."""
     out, n = _MILESTONE_H2.subn(r"<h1\1>\2</h1>", html, count=1)
     return out, bool(n)
 
@@ -1442,10 +1234,8 @@ _NOTEREF = re.compile(r'<a class="noteref"(?: id="ref-([^"]*)")? href="#note-([^
 
 #: A commentary note's id in the part of a shared leaf that belongs to the run
 #: before or after. **Dropped, so `#c-12` means this text's note 12**: the 1900
-#: *Materials* numbers each text's notes from 1, and a run of text 3 that opens on
-#: the leaf where text 2's notes end held text 2's `c-12` first, so a reference
-#: to "№ 3, прим. 12" landed on the other text's note. The neighbour's own run
-#: carries the id.
+#: *Materials* numbers each text's notes from 1, and a shared leaf holds the
+#: neighbour's too. The neighbour's own run carries the id.
 _NEIGHBOURS_NOTE = re.compile(r' id="c-\d+"')
 
 #: An erratum's marker set flat inside a link (`tei_html._erratum_marker`): no
@@ -1454,12 +1244,8 @@ _FLAT_REF = re.compile(r'<sup class="erratum-ref" id="ref-([^"]*)">')
 
 
 def _scope_notes(html: str, ref: str) -> str:
-    """Give one leaf's footnote ids the leaf's ref, so twenty leaves can share a
-    document. Every page numbers its notes from 1, and a chapter page holding two
-    `note-1`s sends every marker to the first. Rewritten on the markup the
-    renderer emitted rather than by teaching `tei_html` about chapters: the page
-    is the TEI's unit, and the chapter is this route's. `chapter.html` writes the
-    foot's ids to match."""
+    """Give one leaf's footnote ids the leaf's ref, since every page numbers its notes
+    from 1 and a chapter holds many. `chapter.html` writes the foot's ids to match."""
     def sub(m: re.Match) -> str:
         back = f' id="ref-{ref}-{m.group(1)}"' if m.group(1) is not None else ""
         return f'<a class="noteref"{back} href="#note-{ref}-{m.group(2)}"'
@@ -1484,20 +1270,17 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
         text     the leaf's TEI, rendered as `/page/{ref}` renders it
         exempt   a leaf a human ruled not text — a plate, a blank — with its
                  pictures, since the binding put it here
-        gap      a leaf the edition holds no readable text for in this sitting.
-                 Said in place, with the scan a click away: a chapter that
-                 refused to render over one missing leaf would hide a hundred
-                 good ones, and one that closed the gap silently would read as
+        gap      a leaf the edition holds no readable text for. Said in place, with
+                 the scan a click away, never closed silently: it would read as
                  continuous text that is not.
 
-    On a leaf the chapter shares with a neighbour, `other` is the part that
-    belongs to the neighbour, kept to be greyed and linked rather than cut: the
-    reader sees where the page they are on came from or goes to.
+    On a leaf the chapter shares with a neighbour, `before` or `after` is the part that
+    belongs to the neighbour, kept to be greyed and linked, not cut.
     """
     base = _base(request)
     refs = [ui.norm_ref(r) for r in run["refs"]]
-    # The ToC's neighbours and not the next run along: a chapter left underived is
-    # still what stands next to this one, and its text is not this chapter's.
+    # The ToC's neighbours and not the next run along: a chapter left underived still
+    # stands next to this one.
     served = {r["id"] for r in stores.runs(root) if r.get("kind") == chapters.KIND}
     before, after = chapters.neighbours(root, run["id"])
     prev_ch = before if run.get("head_shared") else None
@@ -1564,10 +1347,8 @@ _FLOAT_TAGS = {"figure", "aside"}
 
 
 def _is_float(el) -> bool:
-    # A `<gap>` (`p.gap`) floats too: a parallel text sets its untranscribed
-    # stream above the translation on every leaf, and in a run that stream is
-    # what stands between the two halves of the translation's paragraph — so the
-    # gaps gather above it and the translation reads through (the 1900 *Materials*).
+    # A `<gap>` (`p.gap`) floats too: the 1900 *Materials* sets its untranscribed stream
+    # above the translation on every leaf, between the halves of a paragraph.
     cls = (el.get("class") or "").split()
     return (el.tag in _FLOAT_TAGS
             or (el.tag == "span" and "flag" in cls)
@@ -1575,8 +1356,8 @@ def _is_float(el) -> bool:
 
 
 def _blocks(html: str) -> list:
-    """A rendered leaf's top-level elements. Its leading whitespace goes; a page
-    never opens on bare text, `tei_html` wrapping everything it emits."""
+    """A rendered leaf's top-level elements. No bare text is lost: `tei_html` wraps
+    everything it emits."""
     root = LH.fragment_fromstring(html or "<div></div>", create_parent="div")
     return list(root)
 
@@ -1617,11 +1398,9 @@ def _halves(el) -> list | None:
 def _join_translated(into, frm, mark: str) -> None:
     """Join translated block `frm`, the next leaf's continuation, onto `into`.
 
-    The English that the turn cut is the last English paragraph of `into` and the
-    first of `frm`, and they become one, with the leaf's mark where the page
-    turned. The source joins the same way, half to half. Whatever English
-    paragraphs `frm` carries after its first follow inside `into`, before the
-    source, so the block keeps English first and the source behind it.
+    The last English paragraph of `into` and the first of `frm` become one, with the
+    leaf's mark where the page turned, and the source joins the same way. `frm`'s further
+    English paragraphs follow inside `into`, before the source.
 
     **No word is joined here**: one the turn cut is whole on the page it starts on,
     in the page and in the English (`docs/text.md`)."""
@@ -1639,21 +1418,16 @@ def _join_translated(into, frm, mark: str) -> None:
 def _chapter_body(leaves: list[dict]) -> str:
     """The chapter's text as one HTML string, with the leaf breaks closed.
 
-    **A paragraph the leaf break cut is one paragraph again.** Whether the next
-    leaf continues it is what that leaf already says — `tei_html.page_opens`,
-    off `@part` where the seam is written, else the measured `opens:`, else
-    the keyed zone label — and is carried as `opens-continued` on its first
-    paragraph. That is the whole test; nothing here judges a sentence end.
+    **A paragraph the leaf break cut is one paragraph again.** Whether the next leaf
+    continues it is what that leaf already says (`tei_html.page_opens`), carried as
+    `opens-continued` on its first paragraph. That is the whole test; nothing here judges
+    a sentence end.
 
-    **Where the two halves are joined, the page mark goes inside the paragraph**,
-    exactly where the leaf turned, and the stylesheet draws it in the margin:
-    Project Gutenberg's convention, and the reason the body is built here rather
-    than looped over in the template.
+    The page mark goes inside the joined paragraph, exactly where the leaf turned.
 
-    **What stood between the halves moves to the top of the joined paragraph** —
-    a figure, a flag, a plate on a leaf of its own. That is `tei generate`'s rule
-    for a figure the prose runs past, for its reasons, applied one level up. A
-    gap leaf never joins: nothing says what its text would have done.
+    **What stood between the halves moves above the joined paragraph** (a figure, a flag,
+    a plate on a leaf of its own), as `tei generate` does with a figure the prose runs
+    past. A gap leaf never joins: nothing says what its text would have done.
     """
     m = _chapter_macro()
     items: list = []          # lxml elements, or strings for macro output
@@ -1689,9 +1463,6 @@ def _chapter_body(leaves: list[dict]) -> str:
                      and ("commentary" in (first.get("class") or "").split())
                      == ("commentary" in (open_p.get("class") or "").split()))
         if continues and first.tag != "p":
-            # **A translated paragraph is joined half to half**: the English to
-            # the English and the source to the source, each with the leaf's
-            # mark where the page turned (`_join_translated`).
             at = items.index(open_p)
             between = items[at + 1:]
             del items[at:]
@@ -1735,13 +1506,10 @@ def _chapter_body(leaves: list[dict]) -> str:
 def _place_attributions(html: str) -> str:
     """Each attribution set where its text ends, across the leaves of a run.
 
-    `tei generate` sets a parallel text's «Записано отъ …» after the translation
-    on the leaf it is printed on, which is all one leaf can do. Where the
-    translation runs on to the next leaf, the run is the first place that holds
-    its end, so here it moves on: to just before the next heading — the
-    commentary's, the next text's milestone, or the preview of the next text the
-    run's last leaf shares — or to the run's end. Nothing
-    else moves, and a body holding no attribution is returned untouched.
+    `tei generate` sets a parallel text's «Записано отъ …» after the translation on the
+    leaf it is printed on. Where the translation runs on to the next leaf, it moves here
+    to just before the next heading (the commentary's, the next text's milestone, or the
+    preview of the next text the run's last leaf shares), or to the run's end.
     """
     if 'class="attribution"' not in html:
         return html
@@ -1750,8 +1518,7 @@ def _place_attributions(html: str) -> str:
     out, pending = [], []
 
     def heading(el) -> bool:
-        # The next text's preview too (`other-chapter after`): its milestone is
-        # inside it, and an attribution carried past it read as that text's.
+        # The next text's preview too (`other-chapter after`): its milestone is inside it.
         cls = (el.get("class") or "").split()
         return ("notes-head" in cls or "milestone" in cls
                 or {"other-chapter", "after"} <= set(cls))
@@ -1775,9 +1542,8 @@ def _place_attributions(html: str) -> str:
 def _pooled(per_leaf) -> list[dict]:
     """One list of annotation blocks out of many leaves', each block once.
 
-    A notice attached to a ToC section attaches to every leaf in it, so twenty
-    leaves of one section hand over the same block twenty times; the chapter
-    shows it once, where the first leaf carrying it put it in the order."""
+    A notice attached to a ToC section comes with every leaf in it; the chapter shows it
+    once, where the first leaf carrying it put it in the order."""
     seen, out = set(), []
     for blocks in per_leaf:
         for b in blocks:
@@ -1790,13 +1556,10 @@ def _pooled(per_leaf) -> list[dict]:
 def _pooled_notes(leaves: list[dict]) -> list[dict]:
     """The chapter's footnotes, one group per leaf that has any, in binding order.
 
-    **Grouped and not renumbered.** The marker in the text is the printed
-    superscript itself — inventory the ground-truth pass adjudicated — and the
-    book numbers its notes from 1 on every page. A running number would either
-    rewrite that glyph or have the text say ¹ while the list says 14. So the
-    group carries the page the reader cites, the printed folio where one is
-    known and the scan ref where not, and the note keeps the number it was
-    printed with; the leaf-scoped ids (`_scope_notes`) keep two note 1s apart.
+    **Grouped and never renumbered.** The marker in the text is the printed superscript
+    itself, and the book numbers its notes from 1 on every page. So the group carries the
+    page, the note keeps its printed number, and the leaf-scoped ids (`_scope_notes`)
+    keep two note 1s apart.
 
     **A note the page turn cut is one note again**, as `_chapter_body` does for a
     paragraph. A note with no number is the rest of the last note on the leaf
@@ -1823,11 +1586,8 @@ def _chapter_page(request: Request, run: dict, root: Path):
     neighbours treat it as the leaf it opens on, as they do every run."""
     leaves = _chapter_leaves(request, run, root)
     head = leaves[0]["ref"]
-    # **A run's declared picture heads it** (`chapter_images.json`): the one that
-    # stands for it in a link preview, shown as its hero too (the editor,
-    # 2026-12-01). For the 1900 *Materials*, which prints none, it is an AMNH
-    # photograph set with the tale it fits; for *The Chukchee*, a figure the
-    # chapter also prints where the binding put it.
+    # A run's declared picture (`chapter_images.json`), its link preview's, heads it too
+    # (the editor, 2026-12-01).
     tid = run.get("toc_id") or ""
     own = chapter_images(root).get(tid) if tid else None
     picture = ({"src": cover_url(root, _base(request), COVER_WIDTHS[0], tid),
@@ -1859,8 +1619,7 @@ def _chapter_page(request: Request, run: dict, root: Path):
              meta={"title": title, "kind": "article",
                    "image": preview(root, run.get("toc_id") or ""),
                    "description": M.first_paragraph(body),
-                   # The text leaves', in binding order: a plate between them
-                   # prints no folio and is no end of the chapter's span.
+                   # The text leaves': a plate prints no folio to end the span on.
                    "cite": {"title": run["title"], "refs": [t["ref"] for t in text],
                             "folios": [t.get("folio") for t in text]}},
              notes=_pooled_notes(text),
@@ -1875,10 +1634,9 @@ def _chapter_page(request: Request, run: dict, root: Path):
 
 
 def _located(request: Request) -> dict:
-    """The cached runs and heading index `apparatus.locate` would otherwise derive
-    per call — and a refusal places every row of its `nearest` list. The folio
-    index is the served one, so a folio resolves, and a refusal suggests, only
-    where this view will show something."""
+    """The cached stores `apparatus.locate` would otherwise derive per call. The folio
+    index is the served one, so a folio resolves, and a refusal suggests, only where this
+    view will show something."""
     root = _root(request)
     return {"index": stores.served_folios(root),
             "among": stores.runs(root), "heads": stores.heads(root),
@@ -1886,8 +1644,7 @@ def _located(request: Request) -> dict:
 
 
 def _resolved(request: Request, out: dict) -> RedirectResponse | None:
-    """The locator's place as a redirect. Its `url` is a path under the mount,
-    which is this app's to supply."""
+    """The locator's place as a redirect, or None. Its `url` is a path under the mount."""
     url = out.get("url")
     if not url:
         return None
@@ -1899,16 +1656,13 @@ def _resolved(request: Request, out: dict) -> RedirectResponse | None:
 def _refusal(request: Request, out: dict, asked: str):
     """What a locator that could not resolve says, as a page.
 
-    **This is the ordinary answer, not an error**, and it has to read like one:
-    280 of the book's 732 folios have a witness today, so a reader following a
-    ToC link will land here more often than not. It names what is nearby and
-    never interpolates — a redirect is a resolution, and a guessed one would be
-    indistinguishable from a witnessed one at the URL.
+    **An ordinary answer, not an error**: many folios have no witness. It names what is
+    nearby and never interpolates, since a guessed redirect would look like a witnessed
+    one.
     """
     return templates.TemplateResponse(
         request, "edition/folio.html",
         _ctx(request, asked=asked, here=asked,
-             # A refusal is the ordinary answer, but not a page to be found by.
              meta={"title": f"{asked} — {stores.work(_root(request))['title']}",
                    "noindex": True},
              nearest=out.get("nearest") or [],
@@ -1937,35 +1691,24 @@ def chapter(request: Request, roman: str, title: str):
     """A chapter: served at `/chapter/xii/religious-ideas`, and found by its
     roman under any other spelling.
 
-    **The roman is what is read**, matched against the ToC's `chapter` without
-    regard to case. It is the segment that does not move: the title is
-    `toc.json`'s, which is amended, so a link made before a title was corrected
-    still names its chapter.
+    **The roman is what is read**, matched against the ToC's `chapter` without regard to
+    case: the title is `toc.json`'s, which is amended, so an older link still names its
+    chapter.
 
-      * The path is the chapter's `chapters.slug` and the text settles its span:
-        the chapter, rendered.
-      * Any other spelling — the number alone, a roman in capitals, a title from
-        before an amendment — goes through `locate`, as the bare roman always
-        did. It answers with the canonical path, or with the leaf the head
-        stands on for a chapter whose span is underived, or refuses.
+      * The path is a served chapter's `chapters.slug`: the chapter, rendered.
+      * Any other spelling goes through `locate`, which answers with the canonical path,
+        or with the leaf the head stands on for a chapter whose span is underived, or
+        refuses.
 
     **This cannot loop.** A path reaches `locate` only when it is not a served
     chapter's slug, and `locate` names a slug only for a served chapter.
 
-    **The id is looked up, never built.** `chXII` is `edition/toc.json`'s own
-    spelling and concatenating `ch` with the roman would be this route asserting
-    the store's key scheme from outside it; the entry whose `chapter` is this
-    roman *and* whose level is the chapter level is what the store says. A roman
-    the ToC does not hold refuses here rather than at scan time, which is the
-    answer `figrefs.resolve` already gives for a plate with no leaf: the
-    reference is a fact about the printed page, and where it points is a fact
-    about a store that can be incomplete.
+    **The id is looked up, never built**: `chXII` is `edition/toc.json`'s own spelling.
     """
     root = _root(request)
-    # **A served run's own slug is served first.** A text whose runs are a deeper
-    # ToC level (`chapters.level`: the 1900 *Materials*' numbered texts) shares
-    # one roman across many runs, so the roman alone cannot find the entry; the
-    # slug the run itself carries can, and it is the address every link uses.
+    # **A served run's own slug is served first.** A text whose runs are a deeper ToC
+    # level (`chapters.level`: the 1900 *Materials*' numbered texts) shares one roman
+    # across many runs, so the roman alone cannot find the entry.
     if title:
         run = next((r for r in stores.runs(root) if r.get("kind") == chapters.KIND
                     and r.get("slug") == f"{roman}/{title}"), None)
@@ -1987,13 +1730,7 @@ def chapter(request: Request, roman: str, title: str):
 
 @router.get("/toc/{toc_id}")
 def toc_entry(request: Request, toc_id: str):
-    """A heading, by its `edition/toc.json` id, through its opening folio.
-
-    The precursor property, and the reason the locator was built before the
-    renderers: this resolves *today* wherever a witness places the chapter's
-    first folio, and it will keep resolving unchanged the day that chapter
-    becomes a run with a page of its own.
-    """
+    """A heading, by its `edition/toc.json` id, wherever `locate` places it."""
     root = _root(request)
     out = apparatus.locate(root, toc_id=toc_id, **_located(request))
     return _resolved(request, out) or _refusal(request, out, f"heading {toc_id}")
@@ -2003,13 +1740,10 @@ def toc_entry(request: Request, toc_id: str):
 def text_by_number(request: Request, n: str):
     """A numbered text by the number the prose prints, `№ 134` → `/text/134`.
 
-    **The number is looked up, never built into an id**, for the chapter's
-    reason: the entry at the run level whose `number` is this one is what
-    `edition/toc.json` says, and `n134` is that store's spelling, not this
-    route's. To the text's run with **no fragment of its own**, so the one the
-    reader arrived with — a commentary note's `#c-N` — survives the redirect,
-    here and in the static build's stub. A text with no run goes through
-    `locate`, and lands on its heading.
+    **The number is looked up, never built into an id**, as in `chapter`. The redirect to
+    the text's run carries **no fragment of its own**, so the one the reader arrived with
+    (a commentary note's `#c-N`) survives it, here and in the static build's stub. A text
+    with no run goes through `locate`, and lands on its heading.
     """
     root = _root(request)
     entry = next((e for e in load_toc(root)
@@ -2031,10 +1765,9 @@ def _leaf_urls(ref: str, root: Path, base: str) -> tuple[str, dict | None]:
     """The editor's leaf and its two layers, each addressed with its file's own
     extension — or `("", None)` where there is none.
 
-    **The extension is part of the address**, for `/partial/`'s reason: a static
-    host types a file by its name, so an image served at an extensionless path
-    could not be written to disk and served as one. It also keeps the master and
-    the directory holding its layers apart, `leaf/1-361.png` beside `leaf/1-361/`.
+    **The extension is part of the address**: a static host types a file by its name. It
+    also keeps the master and the directory of its layers apart, `leaf/1-361.png` beside
+    `leaf/1-361/`.
     """
     path, _rank = ui.leaf_source(ref, root)
     if path is None:
@@ -2049,11 +1782,9 @@ def _leaf_urls(ref: str, root: Path, base: str) -> tuple[str, dict | None]:
 def leaf(request: Request, name: str):
     """An editor's own version of a whole leaf, where one exists.
 
-    A route of its own rather than an override on `/page/{ref}.png`, so the raw
-    scan stays reachable at its own address: this is a made artefact and the
-    scan is the evidence, and a reader must be able to get at both. The address
-    carries the master's own extension (`_leaf_urls`); any other refuses and
-    names the right one.
+    Never an override on `/page/{ref}.png`: this is a made artefact and the scan is the
+    evidence, and a reader must be able to get at both. The address carries the master's
+    own extension (`_leaf_urls`); any other refuses and names the right one.
     """
     ref, _, ext = name.partition(".")
     if not ui.REF_OK.match(ref):
@@ -2072,13 +1803,9 @@ def leaf(request: Request, name: str):
 
 @router.get("/leaf/{ref}/{name}")
 def leaf_layer(request: Request, ref: str, name: str):
-    """One half of an editor's leaf, split for delivery.
-
-    The master is 21 MB and the pair is under two, so this is what the page
-    actually loads; `/leaf/{ref}.{ext}` above stays the authored file's own
-    address, reachable and unchanged. Both are the same artefact and the split
-    is `tools/build_leaf_layers.py`'s. Addressed with the layer file's own
-    extension, as the master is.
+    """One half of an editor's leaf, split for delivery by `tools/build_leaf_layers.py`:
+    what the page loads, being a tenth of the master's size. Addressed with the layer
+    file's own extension.
     """
     layer, _, ext = name.partition(".")
     if not ui.REF_OK.match(ref):
@@ -2105,9 +1832,7 @@ def page(request: Request, ref: str):
     root = _root(request)
     if not ui.REF_OK.match(ref):
         raise HTTPException(404, f"{ref!r} is not a PP-NNN ref")
-    # A leaf inside a run is served by its run, at its own anchor — every leaf,
-    # the first included, so a run has one canonical URL rather than a head that
-    # renders and interior leaves that bounce.
+    # Every leaf of a run, the first included, is served by its run, at its own anchor.
     run = stores.run_for(root, ref)
     if run is not None:
         return RedirectResponse(
@@ -2120,8 +1845,7 @@ def page(request: Request, ref: str):
         raise HTTPException(
             404,
             f"{ref} has no page in the edition yet."
-            # For whoever is running the server, never in a static build: a
-            # reader is not told the tooling.
+            # Never in a static build: a reader is not told the tooling.
             + ("" if _static(request) else
                f" `harness tei generate {ref}` builds it, once it has ground "
                "truth and zones."))
@@ -2133,10 +1857,8 @@ def page(request: Request, ref: str):
         doc["html"], has_h1 = _view_h1(doc["html"])
     refs = _listing(request)
     i = refs.index(ref) if ref in refs else -1
-    # `PP-NNN (folio)`, both systems at once, because neither is derivable from
-    # the other (CLAUDE.md, Page refs). No folio prints none rather than a dash:
-    # plates and front matter genuinely print none, and this is not the place to
-    # make that look like missing data.
+    # `PP-NNN (folio)`: neither is derivable from the other. No folio prints none, not a
+    # dash, which would look like missing data.
     here = ref + (f" ({doc['folio']})" if doc.get("folio") else "")
     state = {"ref": ref}
     return templates.TemplateResponse(
@@ -2171,18 +1893,16 @@ def page(request: Request, ref: str):
 
 def _leaf_doc(path: Path, ref: str, root: Path, place: bool = True,
               base: str = ui.BASE, flags: bool = True) -> dict:
-    """One text leaf, rendered and joined: what `/page/{ref}` shows, and what a
-    chapter shows for each of its text leaves — one function, so the two cannot
-    drift into showing one page two ways.
+    """One text leaf, rendered and joined: what `/page/{ref}` shows, and what a chapter
+    shows for each of its text leaves.
 
     Returns `{doc, notices, supplements, placed, store_has_toc}`. `place=False`
     leaves every block in `notices` and `supplements` rather than splicing a
     section's into it: a chapter pools them and places them in its own body.
     """
     doc = stores.render(path, root, base, flags=flags)
-    # **A page cited in another text of the workspace links there** (`intertext`):
-    # after the memoised render, since where that text places a folio is its
-    # stores' to say and none of this page's.
+    # A page cited in another text of the workspace links there (`intertext`). After the
+    # memoised render: where that text places a folio is its own stores' to say.
     if cited := intertext.sources(root):
         def cite(html: str) -> str:
             return intertext.link_citations(html, root, cited)[0]
@@ -2191,25 +1911,16 @@ def _leaf_doc(path: Path, ref: str, root: Path, place: bool = True,
     doc = _hang_pictures(doc, _figures(ref, root, doc, base),
                          figref_rows(doc, root, base))
     # **The folio is resolved here and handed down**, never looked up inside
-    # `annotations.for_page`. Placing a leaf in a section runs `ref → folio →
-    # toc ids` and the middle step can refuse; if the chain lived in the
-    # resolver, an empty list would mean both "nothing attaches here" and "we
-    # cannot say whether anything does". Only this frame holds the folio, so
-    # only this frame can tell the template which happened.
-    # `doc["folio"]` is the raw `<pb n>`, so it is a string and may be a roman
-    # numeral from the front matter. `_as_folio` is what says which of those are
-    # arabic folios this index can speak about — the same coercion `_toc_panel`
-    # makes, and the same refusal: a roman folio is not unplaced by accident, it
-    # is a leaf the arabic index has nothing to say about.
+    # `annotations.for_page`, whose empty list would then mean both "nothing attaches
+    # here" and "we cannot say"; `placed` below tells the template which.
+    # `doc["folio"]` is the raw `<pb n>`, so it may be a roman numeral, which `_as_folio`
+    # refuses.
     folio = apparatus._as_folio(doc.get("folio"))
     ann_store = stores.annotations(root)
-    # **Two witnesses to what a leaf holds, and the page is the better one.**
-    # The headings it marks are sections it holds outright, folio or none. The
-    # printed Contents says what is open where the page *begins* — the fold over
-    # every entry but those, since a heading the page marks opens below its top.
-    # The fold over all of them answered only for the folio's last heading: a
-    # section opening and closing on the leaf, or the one the leaf begins in,
-    # reached no annotation at all.
+    # **Two witnesses to what a leaf holds.** The headings it marks are sections it holds
+    # outright, folio or none. The printed Contents says what is open where the page
+    # *begins*: the fold over every entry but those, since a heading the page marks opens
+    # below its top.
     toc = load_toc(root)
     marked = set(ui.section_marks(doc["html"], stores.fragments(root),
                                   {e["id"]: 1 for e in toc if e.get("id")}))
@@ -2231,8 +1942,7 @@ def _leaf_doc(path: Path, ref: str, root: Path, place: bool = True,
 # -------------------------------------------------------------- the entities
 
 
-#: How many pages a card's mention list names. A card is for sizing an entry up,
-#: not for reading the corpus through; `entity occurrences` is the whole list.
+#: How many pages a card's mention list names; `entity occurrences` is the whole list.
 MENTIONS = 8
 
 #: How many hits in the text a search lists.
@@ -2242,22 +1952,13 @@ SEARCH_HITS = 200
 def _mentions(ident: str, refs: list[str], root: Path) -> dict:
     """One entity's mentions, out of the cached whole-store sweep, **by page**.
 
-    **One row per page and not per occurrence.** "Where does this appear" is a
-    page question, and the per-occurrence list answered it badly: `place:markovo`
-    is linked four times on 1-045 alone, so the first eight rows were four pages
-    with the same word in them and the reader learned nothing a count would not
-    have told them in a quarter of the space.
+    **Filtered to `refs`, the page list the view is serving**, so a row never names a
+    page that 404s.
 
-    **Filtered to `refs`, which is the page list the view is serving**, so a row
-    never names a page that 404s; the sweep is over everything and the
-    narrowing happens here.
-
-    The snippet prefers an *unlinked* hit, which carries the prose either side —
-    a linked one's text is the form itself, and a row saying "Markova: Markova"
-    is a row that has said nothing. `swept` is on the card because a bare zero
-    cannot be told from "never mentioned", and today it usually means one of two
-    other things: the page was never generated, or the alias was added after
-    the last `tei generate`.
+    The snippet prefers an *unlinked* hit, which carries the prose either side; a linked
+    one's text is the form itself. `swept` is on the card because a bare zero cannot be
+    told from "never mentioned": the page may not be generated, or the alias may be newer
+    than the last `tei generate`.
     """
     got = stores.occurrences(root).get(ident) or {"linked": [], "unlinked": []}
     keep = set(refs)
@@ -2275,11 +1976,8 @@ def _mentions(ident: str, refs: list[str], root: Path) -> dict:
             elif kind == "linked" and not row["text"]:
                 row["text"] = r["text"]
     rows = sorted(pages.values(), key=lambda r: r["ref"])
-    # **`by_ref` is every page, and `rows` is the eight the card shows.** The
-    # contents panel marks chapters, and a chapter is not reached by the first
-    # eight pages of an entity that appears on forty — truncating before the fold
-    # would leave whole chapters unmarked and look, on screen, exactly like an
-    # entity that is not mentioned in them.
+    # **`by_ref` is every page, and never truncated as `rows` is**: the contents panel
+    # marks chapters off it, and an unmarked one reads as "not mentioned here".
     return {"rows": rows[:MENTIONS], "pages": len(rows),
             "by_ref": {r["ref"]: r["linked"] + r["unlinked"] for r in rows},
             "total": sum(r["linked"] + r["unlinked"] for r in rows),
@@ -2287,9 +1985,9 @@ def _mentions(ident: str, refs: list[str], root: Path) -> dict:
 
 
 def _text_link_html(row: str, root: Path) -> str:
-    """A `text:` row on a card (`intertext`): the cited text in its own edition —
-    its index, or the run of the entry named — or, where this workspace cannot
-    place it, the row as written, which is the store's own word for it."""
+    """A `text:` row on a card (`intertext`): the cited text in its own edition (its
+    index, or the run of the entry named), or the row as written where this workspace
+    cannot place it."""
     val = row.partition(":")[2]
     href = intertext.url(val, root)
     hit = intertext.target(val, root)
@@ -2322,15 +2020,10 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
             if c["id"] != ident
         }
     )
-    # **A Tier-1 alias links to its lexicon card.** In the page text the entity
-    # link wins, since an anchor inside an anchor is not markup — so the card is
-    # where the form's own entry has to be reachable, and this row is the place:
-    # it is the one spot that says "this entity is called that, in Chukchi".
-    #
-    # **Only where the lexicon holds the form.** A Tier-1 alias the corpus never
-    # attests — `Vanker`, which carries no inventory glyph, or `kavraˊlɪn` where
-    # the page sets `Kavraˊlɪn` — has no card, and a link to nothing reads as a
-    # card that exists. The row still says the language; it just links nowhere.
+    # **A Tier-1 alias links to its lexicon card**: in the page text the entity link wins,
+    # so this row is where the form's own entry is reachable. **Only where the lexicon
+    # holds the form**: an alias the corpus never attests (`Vanker`; `kavraˊlɪn` where
+    # the page sets `Kavraˊlɪn`) has no card.
     held = stores.lexicon_addresses(root)
 
     def lex(t: dict) -> str:
@@ -2345,8 +2038,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
          "lex": lex(t)}
         for t in rec["aliases"]
     ]
-    # **The way back to a word's card**, derived from the card files: the card
-    # names its members, so the entry's own file never has to name the card.
+    # The way back to a word's card, derived from the members the card files name.
     words = [{"id": i, "title": c["title"] or c["forms"][0]["form"]}
              for i, c in sorted(stores.cards(root).items())
              if ident in c["members"]]
@@ -2363,14 +2055,11 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         "words": words,
         "located": bool(geo.located(ident, store, root)),
         "props": ui.property_rows(rec, store, root),
-        # Where the entry sits in its own class. Not the atlas's tree — a located
-        # entry has that in the map pane beside it, and the two hierarchies are
-        # kept apart on purpose (`entities.kin_parent`).
+        # Where the entry sits in its own class, never the atlas's tree
+        # (`entities.kin_parent`).
         "kin_nodes": ui.kin_tree(ident, store),
         "trails": ui.entity_trails(ident, store, root, base),
         "mentions": _mentions(ident, refs, root),
-        # No folio is in play here, so there is no refusal to state: an entity
-        # attachment names the entry outright.
         **_ann_ctx(annots.for_entity(stores.annotations(root), ident), store, base),
     }
 
@@ -2383,14 +2072,11 @@ def _ann_ctx(anns: dict, store: dict, base: str = ui.BASE) -> dict:
 @router.get("/entity/{cls}/{slug}")
 @router.get("/partial/entity/{cls}/{slug}")
 def entity(request: Request, cls: str, slug: str):
-    """The entry, and — on a page of its own — its map beside it. Addressed as
+    """The entry, and, on a page of its own, its map beside it. Addressed as
     `addresses.entity` writes it: the identity's colon is a directory.
 
-    **The `/partial/` fragment deliberately carries no map.** It is what the
-    stack injects and what a hover preview floats, and both of those are read *while*
-    the pane is showing the geography already; a second copy of it inside the
-    card would answer a question nothing was asking and cost a map render per
-    hover. The pane is the one place a map is.
+    **The `/partial/` fragment never carries a map**: the stack and a hover preview are
+    read beside the pane, which is showing one.
     """
     root = _root(request)
     ident = _ident(f"{cls}:{slug}")
@@ -2403,14 +2089,9 @@ def entity(request: Request, cls: str, slug: str):
     rec = ctx.get("rec")
     if ctx.get("located"):
         ctx["map_subject"] = ident
-    # Where the entry is mentioned, said in the book's own divisions rather than
-    # as a page list: a reader sizing an entry up wants to know it is a chapter's
-    # subject and a passing name in two others, and forty refs sorted by scan
-    # number do not say that.
-    #
-    # `None` and not an empty dict where the store holds no such entry: the panel
-    # reports a failure to place what it was *asked* to place, and an id nothing
-    # answers to was never asked about. That page has its own refusal to make.
+    # Where the entry is mentioned, in the book's own divisions. `None` and not an empty
+    # dict where the store holds no such entry: the panel reports a failure to place what
+    # it was *asked* to place, and that page makes its own refusal.
     by_folio = (None if rec is None
                 else _by_folio(ctx["mentions"]["by_ref"], root))
     return templates.TemplateResponse(
@@ -2431,11 +2112,8 @@ def entity(request: Request, cls: str, slug: str):
                 root, [], by_folio, base=_base(request),
                 total=sum(ctx["mentions"]["by_ref"].values()) if rec else 0,
                 unit="mention",
-                # Only where there were pages to place, on `_mentions`' own
-                # reasoning: a bare zero cannot be told from "never mentioned",
-                # and an entry the corpus does not mention has not failed to be
-                # placed in the Contents. The card's mention rows say that
-                # already, with `swept` beside them.
+                # Only where there were pages to place: an entry the corpus does not
+                # mention has not failed to be placed.
                 absent=("No mention of this entry is placed in the printed "
                         "Contents."
                         if rec is not None and ctx["mentions"]["by_ref"]
@@ -2446,20 +2124,14 @@ def entity(request: Request, cls: str, slug: str):
 
 
 def _disambig_card(request: Request, ident: str, root: Path):
-    """A contested form's card: the entries claiming it, each with its gloss's
-    opening paragraph — enough to choose by, which is all this card is for.
-
-    **No mentions, no map, no Contents tab.** Each member's own card has those,
-    one click on, and are where they mean something: a page list of every
-    *Anadyr* would be the river's, the district's and the bay's run together.
+    """A contested form's card: the entries claiming it, each with its gloss's opening
+    paragraph. Never mentions, a map or a Contents tab, which are each member's own.
     """
     base = _base(request)
     store = stores.load(root)
     held = disambiguations(alias_index(store)).get(ident)
-    # **The editor's account of the word, and the senses in its order** where a
-    # card file gives them (`entities.parse_card`): the primary sense first, not
-    # whatever the alphabet puts there — "Americans" first for *taˊn˙ñɪt*, which
-    # named the Koryak and the rest by extension, read as the word's meaning.
+    # The editor's account of the word, and the senses in its order, primary first, where
+    # a card file gives them (`entities.parse_card`).
     card = stores.cards(root).get(ident)
     lore = ("" if not card or card["gloss"] == UNWRITTEN else
             ui.gloss_html(card["gloss"], store, base, layout.stem(root)))
@@ -2488,21 +2160,17 @@ def _disambig_card(request: Request, ident: str, root: Path):
 def _place_annotations(html: str, notices: list[dict], supplements: list[dict],
                        root: Path, opened=(), keep=(), chapter: str | None = None
                        ) -> tuple[str, list[dict], list[dict]]:
-    """Each section's notice at the top of the narrowest section of it this view
-    shows, and its supplement at that section's foot — `ui.place_annotations`,
-    over this text's ToC.
+    """Each section's notice at the top of the narrowest section of it this view shows,
+    and its supplement at that section's foot (`ui.place_annotations`).
 
-    A page-attached block, and a section one whose section has no top or foot
-    here, are handed back for the template to set above and below the text: the
-    reader arrived at the page rather than at a point inside it.
+    A page-attached block, and a section one whose section has no top or foot here, are
+    handed back for the template to set above and below the text.
 
-    `chapter` limits the boundaries to one chapter's entries. A chapter shows its
-    neighbours' shared leaves in part, and a section of the next chapter is not
-    a place in this one.
+    `chapter` limits the boundaries to one chapter's entries, since a chapter shows its
+    neighbours' shared leaves in part.
 
-    Returns new HTML and never writes into `doc`: `stores.render` is
-    `lru_cache`d, so splicing into the record it handed out would serve one
-    page's notices on every later render of it.
+    Returns new HTML; never write into the record `stores.render` handed out, which is
+    cached.
     """
     if not notices and not supplements:
         return html, notices, supplements
@@ -2519,23 +2187,16 @@ def _place_annotations(html: str, notices: list[dict], supplements: list[dict],
 def _hang_pictures(doc: dict, figs: list[dict], refs: list[dict]) -> dict:
     """Put the figure join into the served HTML: the pictures, and the links.
 
-    **The join stays out of `stores.render`'s cache and reaches the reader
-    anyway.** `tei_html` emits a `<figure>` carrying only what the page says and
-    an inert `<a class="figref">`, for the cache reason `el_figure` sets out; this
-    runs per request, off `_figures` and `figref_rows`, whose own keys name the
-    stores that can move a box. What changes is where the markup is assembled:
-    it used to be `edition.js`, off a `STATE.figs`/`STATE.figrefs` payload, so a
-    reader with no script got an adjudicated caption over a blank space and a
-    cross-reference that was a dotted underline and nothing else.
+    **The join stays out of `stores.render`'s cache**, for the reason `el_figure` sets
+    out, and runs per request, off `_figures` and `figref_rows`. It is markup and not a
+    script's work, so a reader with no script gets the pictures too.
 
-    A figure the join has no row for is left as the renderer wrote it, which is
-    `edition.js`'s old `if (!el) continue` read from the other end: the records
-    are positional to the renderer's handles, and a mismatch means one of the two
-    is stale, never that some other figure's picture will do.
+    A figure the join has no row for is left as the renderer wrote it: the records are
+    positional to the renderer's handles, and a mismatch means one of the two is stale,
+    never that some other figure's picture will do.
 
-    Returns a **copy** of `doc`. `stores.render` is `lru_cache`d, and writing the
-    spliced HTML back into the record it handed out is exactly how the stale
-    placement this whole arrangement exists to prevent would get cached after all.
+    Returns a **copy** of `doc`: written back into the cached record, the placement would
+    go stale there.
     """
     m = _fig_macro()
     by_i = {f["i"]: f for f in figs}
@@ -2546,14 +2207,9 @@ def _hang_pictures(doc: dict, figs: list[dict], refs: list[dict]) -> dict:
         return ui.link_figrefs(
             html, lambda i, body: str(m.ref(refs[i], body)) if i < len(refs) else "")
 
-    # **The notes are the page's other stream of rendered HTML, and they carry
-    # references.** `el_note` holds a footnote's words aside for the template to
-    # set at the foot, so a `(Plate XXXVI, Fig. 2)` inside one never appears in
-    # `doc["html"]` — `1-132` prints two and neither is in the body. The script
-    # this replaced queried the whole document and so reached them without ever
-    # having to know that; a splice over one string does not, and 36 references
-    # corpus-wide were left inert until this ran over both. The handle index runs
-    # across body and notes together, which is what lets one `refs` serve both.
+    # **The notes carry references too**, and are not in `doc["html"]`: `el_note` holds
+    # them aside for the template (`1-132` prints two). The handle index runs across body
+    # and notes together, so one `refs` serves both.
     out = {**doc, "html": splice(doc["html"]),
            "notes": [{**n, "html": splice(n["html"])} for n in doc["notes"]]}
     return doc if out["html"] == doc["html"] and out["notes"] == doc["notes"] else out
@@ -2565,12 +2221,8 @@ def _fig_macro():
 
 
 def _ann_macro():
-    """The block macro, reached as a module so one renderer serves both places.
-
-    The template is the only definition of what an annotation looks like; a
-    second copy built as a Python string here would drift from it the first time
-    either changed.
-    """
+    """The block macro, reached as a module, so the template stays the only definition
+    of what an annotation looks like."""
     return templates.env.get_template("edition/_annotations.html").module
 
 
@@ -2584,12 +2236,9 @@ _PEOPLE_EN = {"чукча": "Chukchee", "чукчанка": "Chukchee woman"}
 
 @router.get("/informants")
 def informants_page(request: Request):
-    """Who told each text: the informant ledger (`edition/informants.json`) as
-    a page of the apparatus, one section per teller. The tellers are the
-    ledger's and not the encyclopedia's: what the book records of them is a
-    line closing a text, and the ledger is that line's store.
-
-    A text with no ledger, a monograph, has no such page.
+    """Who told each text: the informant ledger (`edition/informants.json`), one section
+    per teller. The tellers are the ledger's and not the encyclopedia's. 404 for a text
+    with no ledger.
     """
     root = _root(request)
     doc = informants_store.load(root)
@@ -2673,10 +2322,8 @@ def _attached_rows(rec: dict, root: Path, located: dict,
                    base: str = ui.BASE) -> list[dict]:
     """What this annotation is attached to, each as a link where one resolves.
 
-    A `toc:` target is the one that can refuse: `apparatus.locate` answers from
-    the folio index, and a section whose opening folio nothing witnesses has no
-    leaf to send a reader to. **Said as a sentence rather than rendered as dead
-    text** — the same ruling the contents panel makes.
+    A `toc:` target is the one that can refuse, where nothing places the section; `why`
+    then says so.
     """
     store = stores.load(root)
     toc = {e["id"]: e for e in load_toc(root)}
@@ -2697,9 +2344,8 @@ def _attached_rows(rec: dict, root: Path, located: dict,
                 where = apparatus.locate(root, toc_id=t["value"], **located)
             except Exception:
                 where = None
-            # **The heading's own address**, `/chapter/viii/food#intoxicants`, as
-            # `_resolved` redirects a ToC link to — never the bare leaf it opens
-            # on, which drops the reader at the top of a page above the heading.
+            # The heading's own address (`/chapter/viii/food#intoxicants`), never the bare
+            # leaf it opens on.
             where = where or {}
             url = where.get("url")
             rows.append({
@@ -2717,10 +2363,8 @@ def _attached_rows(rec: dict, root: Path, located: dict,
 def annotation_card(request: Request, cls: str, slug: str):
     """One annotation's own page, at `addresses.annotation`'s address.
 
-    **Served whatever its status**, unlike the blocks it puts on a page. A
-    `proposed` annotation attaches to nothing, and this is where a reviewer reads
-    it before ratifying — a store whose unratified entries were unreachable would
-    have no review step at all.
+    **Served whatever its status**, unlike the blocks it puts on a page: a `proposed`
+    annotation attaches to nothing, and this is where a reviewer reads it.
     """
     root = _root(request)
     ident = f"{cls}:{slug}"
@@ -2730,8 +2374,8 @@ def annotation_card(request: Request, cls: str, slug: str):
         raise HTTPException(400, str(e)) from None
     rec = stores.annotations(root).get(ident)
     if rec is not None:
-        # The raw parse record has no `video`; `annotation_blocks` is what adds
-        # it, and this page does not go through that. Same call, one place.
+        # The raw parse record has no `embed`; `annotation_blocks` adds it, and this page
+        # does not go through that.
         rec = rec | {"links": [r | {"embed": ui.youtube_embed(r["url"])}
                                for r in rec["links"]]}
     store = stores.load(root)
@@ -2761,22 +2405,13 @@ def annotation_card(request: Request, cls: str, slug: str):
 def lexicon_index(request: Request):
     """Every attested Tier-1 form, grouped by the language its pages set.
 
-    **Grouped by language, unassigned included.** A form's language is a row in
-    `rulings/languages/`, which `tei generate` joins into every page; a form no
-    row rules sits in the last branch. Showing it that way makes the index
-    double as the language worklist, where a tree over only the assigned forms
-    would hide its size.
-
-    Every one of the Tier-1 codes appears whether or not it holds anything, for
-    the reason the class tree shows its empty classes: a vocabulary that lists
-    only its populated half quietly misrepresents its own size.
+    A form's language is a row in `rulings/languages/`, which `tei generate` joins into
+    every page; a form no row rules sits in the last branch, which is the language
+    worklist. Every Tier-1 code appears whether or not it holds anything.
     """
     root = _root(request)
     forms = _forms(root)
     groups = [{"lang": lang,
-               # The empty branch is labelled rather than left blank: it is the
-               # language worklist and by far the largest, and a heading with
-               # no text would read as a rendering fault.
                "name": langs.TIER1_NAMES.get(lang) or "unassigned",
                "rows": [r for r in forms if r["lang"] == lang]}
               for lang in [*langs.TIER1_NAMES, ""]]
@@ -2796,12 +2431,10 @@ def lexicon_index(request: Request):
 def _forms(root: Path) -> list[dict]:
     """The lexicon's population: every form `gt/ocr/` attests, in one list.
 
-    Assembled from three stores and owned by none of them — the forms and their
-    counts from adjudicated ground truth, the language and attesting pages from
-    `tei/` where a `rulings/languages/` row rules one, the note from
-    `edition/lexicon/` where an editor has written one. A form with no entry is
-    not missing from this list; it is a form nobody has written about, which is
-    most of them.
+    The forms and their counts come from adjudicated ground truth, the language and
+    attesting pages from `tei/` where a `rulings/languages/` row rules one, the note from
+    `edition/lexicon/` where an editor has written one. Most forms have no entry, and are
+    listed all the same.
     """
     attested = stores.attestations(root)
     store = stores.lexicon_store(root)
@@ -2817,18 +2450,14 @@ def _forms(root: Path) -> list[dict]:
             "form": form,
             "key": f["key"] or "",
             "count": f["count"],
-            # Blank rather than a guess where no row rules the form, and the
-            # *first* of several rather than a silent pick
-            # where the pages set one string as two languages — the row says
-            # `langs` too, so the grouping never hides the disagreement.
+            # Blank, never a pick, where no row rules the form or the pages set one string
+            # as two languages; `langs` shows the disagreement.
             "lang": langs[0] if len(langs) == 1 else "",
             "langs": langs,
             "note": bool(rec and rec["note"]),
             "status": rec["status"] if rec else "",
         })
-    # By the key where there is one, by the form where there is not — and the
-    # keyless sort last within their letter rather than first, so a group of
-    # them cannot look like the head of the list.
+    # By the key where there is one, else by the form; at a tie the keyless sort last.
     out.sort(key=lambda r: ((r["key"] or r["form"]).lower(), not r["key"],
                             r["form"]))
     return out
@@ -2837,9 +2466,8 @@ def _forms(root: Path) -> list[dict]:
 def _attested_forms(native: dict) -> list[dict]:
     """Every Tier-1 form `gt/ocr/` attests, addressable or not (`lookup.attested`).
 
-    A form with no key is reachable by its exact spelling and by nothing else.
-    That is a real limitation of the address, not of the entry, and the index
-    says so in the row rather than leaving the column blank.
+    `lexicon lookup` reaches a form with no key only by its exact spelling, and the index
+    says so in the row.
     """
     return lookup.attested(native)
 
@@ -2860,12 +2488,9 @@ def alphabet_fragment(request: Request):
 def _form_at(request: Request, name: str) -> str:
     """The form a lexicon address names, or a 404.
 
-    **Found by the hash, then the whole name checked.** `addresses.lexicon_hash`
-    reads the hash off the end, the index (`stores.lexicon_addresses`) maps it to
-    a form, and the address must then be exactly that form's
-    `addresses.lexicon_name` — so a wrong stem is a 404 rather than a second
-    spelling of one card. Nothing else is an address: not the form, not its handle
-    key, not `lang:form`. The key is a typing handle (`lexicon lookup`).
+    **Found by the hash, then the whole name checked**, so a wrong stem is a 404 and not a
+    second spelling of one card. Nothing else is an address: not the form, not its handle
+    key (a typing aid for `lexicon lookup`), not `lang:form`.
     """
     h = addresses.lexicon_hash(name)
     try:
@@ -2911,9 +2536,7 @@ def lexicon_card(request: Request, name: str):
 
     rec = store.get(form)
     attested = stores.attestations(root).get(form, [])
-    # Named `assigned`, not `langs`: this function imports the `langs` module,
-    # and a local of that name shadows it three lines later — the same shadow
-    # that once hid the `lexicon` module from this file.
+    # Named `assigned`, not `langs`, which is the module used below.
     assigned = sorted({la for _r, la in attested})
     ctx: dict = {
         "form": form,
@@ -2932,22 +2555,9 @@ def lexicon_card(request: Request, name: str):
     }
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_lexicon.html", ctx)
-    # **Where the form shows up, by division** — the same mark an entity's
-    # mentions make, and it needs no more warrant here than there: the lexicon's
-    # identity *is* the form, so no alias table stands between the word and the
-    # pages. There is nothing to be wrong about, and the numbers move only when a
-    # page they were read off is corrected.
-    #
-    # **Out of `gt/ocr/`, and `tei/` only in addition.** `tei/` is generated from
-    # `gt/ocr/`, so the keyed corpus is the witness, each form carrying the refs
-    # a human keyed it on. The union rather than a choice, because both answer
-    # the same question.
-    #
-    # **A count of pages, not of occurrences.** `f["count"]` is per corpus and
-    # `refs` is the set of leaves, so a folio contributes 1 and a division's
-    # number is how many attested pages lie under it. That is what these stores
-    # know: which pages carry the form. `f["count"]` would say how often, over a
-    # corpus, which is not a fact about any division.
+    # Where the form shows up, by division: the pages `gt/ocr/` keys it on, with those
+    # `tei/` tags. **A count of pages, not of occurrences**: `f["count"]` is per corpus,
+    # which is not a fact about any division.
     rec = _native_form(native, form)
     refs = set(ctx["pages"]) | set(rec["refs"] if rec else ())
     by_folio = _by_folio(dict.fromkeys(refs, 1), root)
@@ -2962,10 +2572,7 @@ def lexicon_card(request: Request, name: str):
              toc_panel=_toc_panel(
                  root, [], by_folio, base=_base(request),
                  total=len(refs), unit="page",
-                 # Only where there were pages to place. A form the corpus does
-                 # not attest has not failed to be placed in the Contents — it is
-                 # simply not there, which the card's own rows already say, and
-                 # blaming the Contents for it would name the wrong cause.
+                 # Only where there were pages to place, as on an entity's card.
                  absent=("No attestation of this form is placed in the printed "
                          "Contents." if refs else "")),
              **ctx),
@@ -2975,12 +2582,9 @@ def lexicon_card(request: Request, name: str):
 def _named(root, form: str, base: str) -> list[dict]:
     """The entries the encyclopedia says this form names, as `{id, title, url}`.
 
-    A page links `Kavraˊlɪn` to the Kavralit and its card said nothing of it: the
-    word and the thing it names were two cards with no road between them. The
-    claim is the alias table's, read by `entities.match` over the form alone, so
-    the case ladder that reaches `Kavraˊlɪn` from the row `kavraˊlɪn` on a page
-    reaches it here too. A contested form lists every claimant, the card's own
-    "one of these"; nothing is chosen among them.
+    The claim is the alias table's, read by `entities.match` over the form alone, so the
+    case ladder that reaches `Kavraˊlɪn` from the row `kavraˊlɪn` on a page reaches it
+    here too. A contested form lists every claimant; nothing is chosen among them.
     """
     from ..entities import alias_index, match
     store = stores.load(root)
@@ -2999,12 +2603,7 @@ def _native_form(native: dict, form: str) -> dict | None:
 
 
 def _printed_lines(native: dict, form: str) -> list[dict]:
-    """The lines `gt/ocr/` printed this form on, at most a handful.
-
-    `lexicon lookup`'s reasoning, and the reason a card is worth reading before
-    anybody has written a word about the form: `Kuluˊči` alone is a string,
-    "south of Kuluˊči Bay" is a place.
-    """
+    """The lines `gt/ocr/` printed this form on, at most eight."""
     rec = _native_form(native, form)
     return rec["lines"][:8] if rec else []
 
@@ -3012,10 +2611,7 @@ def _printed_lines(native: dict, form: str) -> list[dict]:
 def _ipa_ctx(form: str) -> dict | None:
     """The imputed pronunciation as data, so the template can escape it.
 
-    `speakable` is decided here because it depends on whether espeak-ng has
-    phonemes for the string, which is a question about the host rather than
-    about the form.
-    """
+    `speakable` is whether espeak-ng has phonemes for the string."""
     r = ipa.impute(form)
     # A partial imputation has no `ipa` (`ipa.Imputed`), but still has
     # something to say: which characters no rule reaches.
@@ -3025,9 +2621,8 @@ def _ipa_ctx(form: str) -> dict | None:
     return {
         "value": r.ipa,
         "speakable": bool(phonemes),
-        # Under the form's own card (`addresses.speech`), never a URL built from
-        # the IPA: speech is only ever offered here, and a sound named by its
-        # phonemes was a file name of combining marks.
+        # Under the form's own card (`addresses.speech`), never a URL built from the
+        # IPA, which would be a file name of combining marks.
         "audio": addresses.speech(form),
         "complete": r.complete,
         "unresolved": list(r.unresolved),
@@ -3078,17 +2673,11 @@ def atlas(request: Request):
         return {
             "id": ident,
             "canonical": rec["canonical"],
-            # **The class on every node, not only on the root it hangs under.**
-            # The tree nests across classes — a river inside a land region, a
-            # village inside a river's basin — so the heading says what the root
-            # is and nothing said what any of the hundred names below it were.
-            # Read against `mark`, which is a different question: `cls` is what
-            # the thing *is*, `mark` is how the atlas knows where it is.
+            # What the thing *is*, on every node, since the tree nests across classes (a
+            # river inside a land region).
             "cls": rec["class"],
-            # Four, since `geo:` absorbed `area:`: a node whose only members are
-            # other entities is located by transclusion, and reading it as
-            # "framed" would say the atlas computed a box from what lies beneath
-            # when in fact somebody wrote down where to look.
+            # How the atlas knows where it is. `transcluded`: somebody wrote down other
+            # entities as its extent. `framed`: a box computed from what lies beneath.
             "mark": ("shape" if geo.geo_shapes(rec)
                      else "point" if geo.geo_points(rec)
                      else "transcluded" if geo.geo_refs(rec)
@@ -3098,20 +2687,9 @@ def atlas(request: Request):
             ],
         }
 
-    # **Grouped by class, because two different relations were sharing one
-    # level.** `place` and `water` nest — a tributary inside its trunk, a
-    # village inside its basin — and that containment forest is what the atlas
-    # was built to walk. A people nests in neither: it has an extent and no
-    # parent, so once every ethnicity carried its sprachraum they all landed
-    # flat at the top, beside the one `place` root and above the rivers. Worse,
-    # a `language:` class then held a second entry per people drawing the very
-    # same polygon, which reads as a duplicate when the two sit adjacent with
-    # nothing saying why. That class is retired; the flattening it made obvious
-    # was never its fault and is still here.
-    #
-    # So the class is the heading and the containment tree lives under it. The
-    # encyclopedia index does the same thing for the same reason; what differs
-    # is that this one is still scoped to located subtrees.
+    # The class is the heading and the containment tree lives under it: `place` and
+    # `water` nest, while a people has an extent and no parent, and would stand flat
+    # beside the `place` root. Scoped to located subtrees, unlike the encyclopedia index.
     groups = [{"cls": cls,
                "tree": [node(r) for r in roots if store[r]["class"] == cls]}
               for cls in ENTITY_CLASSES]
@@ -3142,48 +2720,31 @@ def entity_index(request: Request):
 
 @router.get("/entity/{cls}")
 def entity_class_index(request: Request, cls: str):
-    """One class of the encyclopedia: the same tree, that class alone. It is what
-    a reader trims `entity/person/bogoras` to, so it is a page and not a 404."""
+    """One class of the encyclopedia: what a reader trims `entity/person/bogoras` to.
+    `entity/disambig/` is the list of cards."""
     if cls not in ENTITY_CLASSES:
         raise HTTPException(404, f"no entity class {cls!r}")
-    # `entity/disambig/` is the list of cards: no class files under it, but it is
-    # what a reader trims a card's address to, as for any class.
     return _encyclopedia(request, cls)
 
 
 def _encyclopedia(request: Request, only: str | None = None):
     """The encyclopedia, grouped by class and then by containment.
 
-    **`within:` is containment in general, not the geography's.** This page used
-    to stop at two levels on the ground that nothing made a people a child of a
-    people — which was already false when it was written: `people:maritime-chukchi`
-    and `people:reindeer-chukchi` sit under `people:chukchi`, and the fact was
-    visible only on the atlas, which will not draw a people. So a class's entries
-    nest under their parent where the parent is in the same class.
+    An entry nests under its parent **where the parent is in the same class**.
+    `water:anadyr` is inside `place:chukotka`, and following that edge would file half the
+    rivers under *place*; such an entry sits at its own class's top level, and its card
+    names the parent.
 
-    **Same class only, and that is the honest cut.** `water:anadyr` is inside
-    `place:chukotka`, so following the field across classes would file half the
-    rivers under *place* and leave the *water* branch a list of orphans. A child
-    whose parent is elsewhere sits at its own class's top level and its card
-    names the parent, which is where a cross-class chain is legible.
-
-    **Classes in `ENTITY_CLASSES` order, and every class whether or not it holds
-    anything.** The order is authored (person, people, place, water, … ) and says
-    something alphabetical order would not; and four of the eleven are empty
-    today, so a list of only the populated ones would quietly show half the
-    vocabulary. That is the silence the atlas's `absent` rows exist to break.
-
-    Proposed-first is preserved from the flat listing, now within each level:
-    nothing links an unaudited entry by rule, so it is what wants reading first.
+    Classes stand in `ENTITY_CLASSES`' authored order, every class whether or not it
+    holds anything. Proposed first within each level: no rule links an unaudited entry,
+    so it is what wants reading first.
     """
     root = _root(request)
     store = stores.load(root)
     rep = stores.check(root)
-    # **`kin_parent`, not the atlas's edge**: this page asks what a thing
-    # belongs to, so `part-of:` leads. `people:naukans` is `within: place:naukan`
-    # and `part-of: people:yupik`; under the atlas's edge it hangs from a
-    # village, which is correct on a map and leaves `people:yupik` showing no
-    # subgroups at all on a page about peoples.
+    # **`kin_parent`, not the atlas's edge**: this page asks what a thing belongs to, so
+    # `part-of:` leads. `people:naukans` is `within: place:naukan` and `part-of:
+    # people:yupik`, and belongs under the second here.
     kids = entities.kin_children(store)
 
     def rank(ident: str) -> tuple:
@@ -3199,16 +2760,12 @@ def _encyclopedia(request: Request, only: str | None = None):
         if cls == DISAMBIG:
             continue   # derived from the others' claims; no entry to list
         here = [r["id"] for r in store.values() if r["class"] == cls]
-        # A parent in another class does not nest, so it is a top-level row of
-        # its own class rather than one this page silently drops.
         tops = [i for i in here if not entities.kin_parent(store[i], store)]
         groups.append({"cls": cls, "count": len(here),
                        "nodes": [node(i, cls) for i in sorted(tops, key=rank)]})
-    # **The disambiguations, listed.** Derived from the claims, so they have no
-    # entry and no class tree; but a card can carry the editor's account of its
-    # word (`entities.parse_card`), and one nobody could browse was one nobody
-    # could see wanted an account. A row a card: its title, its forms, its
-    # members in reading order, and whether it has an account yet.
+    # The disambiguations, derived from the claims, a row a card: its title, its forms,
+    # its members in reading order, and whether it has the editor's account of its word
+    # yet (`entities.parse_card`).
     disambigs = []
     if only in (None, DISAMBIG):
         authored = stores.cards(root)
@@ -3271,9 +2828,7 @@ def search(request: Request, q: str = ""):
             ]
             if any(q.lower() in h.lower() for h in hay):
                 ents.append(rec)
-        # Whatever this sitting can read, it can find: a page reachable at its own
-        # URL and invisible to search is a worse lie than an unread page in the
-        # results, and each hit carries its rank.
+        # Whatever this sitting can read, it can find; each hit carries its rank.
         for ref in _leaves(request):
             if len(hits) > SEARCH_HITS:
                 break
@@ -3283,9 +2838,7 @@ def search(request: Request, q: str = ""):
             doc = stores.render(path, root)
             if not doc["ok"]:
                 continue
-            # Tags stripped from already-escaped HTML, so what comes out carries
-            # `&amp;` where the page had `&`. It is unescaped once here rather
-            # than re-emitted as markup, which is what the old version did.
+            # The HTML is already escaped, so `strip_markup` also unescapes it, once.
             text = ui.strip_markup(doc["html"])
             for m in re.finditer(re.escape(q), text, re.I):
                 a, b = max(0, m.start() - 60), m.end() + 60
@@ -3298,8 +2851,7 @@ def search(request: Request, q: str = ""):
                         "after": text[m.end() : b],
                     }
                 )
-    # One past the cap is how a cut list is told from one that happens to fill it,
-    # and the header says so: a list that stops silently reads as all there is.
+    # One past the cap is how a cut list is told from one that happens to fill it.
     cut = "the first " if len(hits) > SEARCH_HITS else ""
     hits = hits[:SEARCH_HITS]
     return templates.TemplateResponse(
@@ -3318,12 +2870,8 @@ def search(request: Request, q: str = ""):
 
 @router.get("/lexicon/{name}/speech.wav")
 def lexicon_speech(request: Request, name: str):
-    """A form's imputed pronunciation, spoken, at `addresses.speech(form)`. The
-    form is found as its card's is (`_form_at`), so a sound exists only for a
-    form the lexicon holds, and its IPA is the one the card shows.
-
-    `.wav` on the address for `_leaf_urls`' reason: it is what lets a static
-    build write the sound to disk and a host serve it as one."""
+    """A form's imputed pronunciation, spoken, at `addresses.speech(form)`, only for a
+    form the lexicon holds (`_form_at`). `.wav` on the address for `_leaf_urls`' reason."""
     r = ipa.impute(_form_at(request, name))
     if not r.ipa:
         raise HTTPException(404, f"no pronunciation is imputed for {name!r}")
@@ -3339,10 +2887,8 @@ class Ratify(BaseModel):
 
 
 class NewEntity(BaseModel):
-    """The fields `edition_ui._new` reads. `aliases` was absent once and that is
-    not cosmetic: Pydantic drops what it does not declare, so an entry created
-    without it went in carrying the placeholder alias row — a record that exists,
-    looks complete and asserts nothing."""
+    """Every field `edition_ui._new` reads must be declared: Pydantic drops what is not,
+    silently."""
 
     id: str = ""
     canonical: str = ""
@@ -3354,11 +2900,8 @@ class NewEntity(BaseModel):
 @router.post("/ratify")
 @fetched
 def ratify(request: Request, body: Ratify):
-    """`fetched`, like every other editor's writes. `_ratify` *returns*
-    `{"error": …}` for a domain refusal, which worked unmarked; what did not is
-    anything that **raises** inside it — a `relink` failure, an `OSError`, a
-    `Malformed` from the reload — which came back as an HTML traceback that
-    `ratify.js` then tried to parse."""
+    """`_ratify` *returns* `{"error": …}` for a domain refusal; `fetched` is for what
+    **raises** inside it, which `ratify.js` could not parse as an HTML traceback."""
     return ui._ratify(body.id, _root(request))
 
 
@@ -3370,9 +2913,8 @@ def new_entity(request: Request, body: NewEntity):
 
 @router.get("/static/{name}")
 def site_mark(request: Request, name: str):
-    """The site marks the old `/static/` route served. Kept as a redirect rather
-    than dropped: `edition/entities/` records and any bookmark still name the old path,
-    and a 404 here would show as a missing icon nobody would trace."""
+    """A redirect for the site marks, which `edition/entities/` records and bookmarks may
+    name at this path."""
     return RedirectResponse(f"{_assets(request)}/site/{name}", status_code=308)
 
 

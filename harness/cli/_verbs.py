@@ -1,12 +1,7 @@
 """`harness verbs` — `VERBS.md` addressed by verb instead of read whole.
 
-One action, deliberately. This is a lookup into a file that already exists and is
-already gated; anything more would be a second interface to the same text.
-
-The measurement behind it: a reader mid-page wanted to know the surface of its own
-commands, `Read` the reference twice, and spent 33,251 tokens doing it — a fifth of
-that page's whole context, more than every folio hunt on it combined. `verbs zoom`
-is under a thousand.
+One action, deliberately: a lookup into a file that is already gated. It exists because an
+agent that reads the whole reference spends a fifth of its context on it.
 """
 from __future__ import annotations
 
@@ -31,14 +26,10 @@ def register(cli):
 
 def run_show(a) -> int:
     q = " ".join(a.query or ())
-    # **The reference is the harness's, not the text's**, so it is read from the
-    # checkout this code runs from, whatever `--root` names. Passing `a.root`
-    # made `--root jesup/bogoras-materials` — the form every reading pass types —
-    # look for `harness/VERBS.md` inside the text and report it missing.
+    # Never pass `a.root`: the reference is the harness's, not the text's, and is read from
+    # the checkout this code runs from.
     rec = lookup(q)
-    # The prose goes to stdout as prose. `out()` would wrap it in a table, which
-    # is the one shape a reference entry must not arrive in — it is written to be
-    # read, and the tables in it are part of the text.
+    # Prose goes to stdout as prose; `out()` would wrap it in a table.
     if rec["text"]:
         print(rec["text"])
     else:

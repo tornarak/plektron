@@ -1,34 +1,24 @@
 """Rule-applied entity links a page lacks: found (`missing`), and repaired by
 regenerating it (`refresh_pages`).
 
-**The gap this closes.** `tei generate` links every auto form the store held
-*at the moment it ran*. Ratify an entity afterwards and every page built before
-keeps plain text where a rule would now put a link — silently, because
-`validate` re-derives the `#mz` links a page *has* and has nothing to say about
-the ones it lacks. `missing` reports them; `refresh_pages` rebuilds the pages.
+`tei generate` links every auto form the store held *when it ran*, so an entity ratified
+afterwards leaves plain text on every page built before. `validate` re-derives the `#mz`
+links a page *has*; `missing` reports the ones it lacks.
 
-`relink` itself, below, is the text-level matcher `missing` runs; a page is
-regenerated, never rewritten in place, so its rewritten text is read by the
-tests alone.
+`relink` is the text-level matcher `missing` runs. A page is regenerated, never rewritten
+in place, so only the tests read its rewritten text. It works on the source text, not a
+parse tree, so the result differs from the input by exactly the links.
 
-**It rewrites the source text, not a parse tree**, so the result differs from
-the input by exactly the links. Round-tripping through a parser would
-re-indent, re-quote and re-order attributes across the whole file.
+**What it will not touch**:
 
-**What it will not touch**, each reported rather than skipped in silence:
-
-- text already inside an `<rs>` — it is linked, and `validate` re-derives it;
-- text inside a `<name>`, `<foreign>` or `<term>` is never *pierced* — a Tier-1
-  handle is enclosed by a reference, and enclosure edits the element's markup
-  rather than its text. It is now offered, where the element's **whole content**
-  is the form: `<rs><name>Kuluˊči</name></rs>`, which is what `tei generate`
-  writes. A hit that is only part of the content is reported and refused,
-  because picking where such a span ends is `_entity_spans`' judgement and not
-  this module's;
-- a segment carrying an XML entity, because matching would have to run on
-  unescaped text and the offsets would no longer be the source's;
-- a match that would cross an element boundary, which is the same refusal
-  `_entity_spans` makes and for the same reason: nothing may pick the extent.
+- text already inside a reference: it is linked, and `validate` re-derives it;
+- text inside a `<name>`, `<foreign>` or `<term>` is never *pierced*. Where the element's
+  **whole content** is the form it is enclosed, `<rs><name>Kuluˊči</name></rs>`, as
+  `tei generate` writes it; a hit on part of the content is reported and refused,
+  because picking where such a span ends is `_entity_spans`' judgement;
+- a segment carrying an XML entity is reported, since matching would run on unescaped
+  text and the offsets would not be the source's;
+- a match that would cross an element boundary: nothing may pick the extent.
 """
 from __future__ import annotations
 
@@ -36,9 +26,8 @@ import re
 
 from .entities import alias_index, auto_forms, link_tags, match
 
-#: A tag, a comment, or a run of text. Comments first, because one may hold a
-#: `>` — the generator writes prose in them — and a naive `<[^>]*>` would end the
-#: comment at that character and read the rest of it as page text.
+#: A tag, a comment, or a run of text. Comments first: one may hold a `>`, and
+#: `<[^>]*>` would end it there and read the rest as page text.
 _SEG = re.compile(r"<!--.*?-->|<[^>]*>|[^<]+", re.S)
 
 #: Inside any of these, a form is not linked here. `rs` is already a reference;
@@ -48,11 +37,9 @@ _OPAQUE = ("rs", "name", "foreign", "term")
 
 _TAG = re.compile(r"<\s*(/?)\s*([A-Za-z][\w:.-]*)([^>]*?)(/?)\s*>", re.S)
 
-#: An existing reference and what it encloses, for the `once` count below.
-#: **Both tags a rule link is written as**, or the count is blind to exactly the
-#: geographic links this module now emits: a page whose first `Markova` is a
-#: `<name ref>` would read as unlinked, and `once` would spend a second link on
-#: the same page — the failure the count exists to prevent, one tag over.
+#: An existing reference and what it encloses, for the `once` count below. **Both tags a
+#: rule link is written as**: without `<name ref>`, a geographic form already linked
+#: would be linked a second time.
 _LINKED = re.compile(r"<rs\b[^>]*>(.*?)</rs>|<name\b[^>]*\bref=[^>]*>(.*?)</name>",
                      re.S)
 _REF_ATTR = re.compile(r"\bref\s*=")
@@ -72,20 +59,15 @@ _INNER_TAGS = re.compile(r"<[^>]*>")
 def relink(text: str, store: dict) -> tuple[str, list[dict], list[dict]]:
     """`(new_text, applied, skipped)` — the page with every missing rule link in it.
 
-    `applied` and `skipped` are rows, not counts: a caller reporting "3 links"
-    has told the reader nothing they can check.
+    `applied` and `skipped` are rows, not counts.
     """
     idx = alias_index(store)
     autos = auto_forms(idx)
     if not autos:
         return text, [], []
 
-    # **`once` is counted over the links the page already has, not over the text
-    # this pass can see.** Everything else here works on unlinked text, because
-    # linked text is by definition done; counting a `once` form that way would
-    # find the second occurrence with the first one hidden inside an `<rs>`,
-    # read it as the first, and link it — turning "once per page" into twice on
-    # exactly the pages this module exists to fix.
+    # **`once` is counted over the links the page already has.** The rest of this function
+    # sees only unlinked text, where a second occurrence would read as the first.
     once = {" ".join(_INNER_TAGS.sub("", m.group(1) or m.group(2)).split())
             for m in _LINKED.finditer(text)}
 
@@ -107,21 +89,10 @@ def relink(text: str, store: dict) -> tuple[str, list[dict], list[dict]]:
     def close(frame) -> None:
         """An opaque element has ended: enclose it, or say why not.
 
-        **This is the half that was missing, and it was missing silently.**
-        A Tier-1 handle is enclosed by a reference and never pierced by one —
-        `<rs><name>Kuluˊči</name></rs>`, which is what `tei generate` writes —
-        and the enclosure is an edit to the element's *markup*, not to its text.
-        This function rewrites text, so it had nothing to say and said nothing:
-        the segment was appended and skipped without a row, in a module whose
-        docstring promises every refusal is reported, and `missing` never
-        listed a ratified entity whose only form on a page was Tier-1.
-
-        Enclosure is offered only where the element's **whole content** is the
-        form. That is narrower than `generate._entity_spans`, which can also take
-        a hit spanning the handle and the words after it — "Kuluˊči Bay" — and
-        the difference is deliberate: that hit crosses element boundaries, which
-        is the one edit this module refuses on principle, since nothing here may
-        pick where a span ends. A partial hit is reported instead.
+        Only where the element's **whole content** is the form; a partial hit is
+        reported. Narrower than `generate._entity_spans`, which can also take a hit
+        spanning the handle and the words after it ("Kuluˊči Bay"): that crosses element
+        boundaries, and nothing here may pick where a span ends.
         """
         inner = "".join(frame["text"])
         if frame["ref"] or frame["child"] or not inner.strip():
@@ -185,8 +156,7 @@ def relink(text: str, store: dict) -> tuple[str, list[dict], list[dict]]:
             out.append(seg)
             continue
         if stack:
-            # Inside an opaque element: the text is kept for `close` to judge as
-            # a whole, and never rewritten in place.
+            # Kept for `close` to judge as a whole, never rewritten in place.
             stack[-1]["text"].append(seg)
             out.append(seg)
             continue
@@ -214,12 +184,7 @@ def relink(text: str, store: dict) -> tuple[str, list[dict], list[dict]]:
 
 
 def missing(text: str, store: dict) -> list[dict]:
-    """Every auto form sitting unlinked in this page — the worklist, no rewriting.
-
-    `validate` re-derives the links a page *has*; without this, the ones it
-    lacks are invisible, and an entry ratified after the page was generated looks
-    from the outside exactly like one whose form the page never printed.
-    """
+    """Every auto form sitting unlinked in this page: the worklist, no rewriting."""
     _new, applied, skipped = relink(text, store)
     return applied + skipped
 
@@ -227,16 +192,12 @@ def missing(text: str, store: dict) -> list[dict]:
 def refresh_pages(root, store: dict, ids, write: bool = True) -> list[str]:
     """Regenerate the pages holding an unlinked mention of `ids`.
 
-    **Regenerated, never relinked in place.** Every page in `tei/` is the
-    generator's (`docs/decisions.md`, "The TEI is a join"), so an edit to one is
-    overwritten by the next run. And a page carries the generator's own
-    questions beside its text — `<!-- entity candidate: 'Wrangell’s Land' — …,
-    whose entry is still `proposed` -->` — which applying the link alone would
-    leave standing beside a fresh `<rs>`. `tei generate` rebuilds both from the
-    same store in one pass, so it is what runs here.
+    **Regenerated, never relinked in place.** Every page in `tei/` is the generator's
+    (`docs/decisions.md`, "The TEI is a join"), so an edit to one is overwritten by the
+    next run; and the link alone would leave the generator's own question comment
+    (`<!-- entity candidate: … -->`) standing beside it.
 
-    Scoped to the pages that actually mention the entity, because the
-    alternative is a corpus sweep on every click.
+    Returns every page found stale, including any that could not be rebuilt.
     """
     from .entities import occurrences
     from .generate import Unready, generate, stores
@@ -250,12 +211,7 @@ def refresh_pages(root, store: dict, ids, write: bool = True) -> list[str]:
             try:
                 generate(ref, root, shared)
             except Unready:
-                # **Ratifying does not fail because a derived file cannot be
-                # rebuilt.** The act is a human's judgement about an entry; a
-                # page whose ground truth was withdrawn is a fact about another
-                # store entirely, and letting it raise would turn a click on an
-                # entity card into a 500 naming a page the reader never touched.
-                # The ref stays in the returned list, which is what says the
-                # page is still out of date.
+                # Ratifying an entry does not fail because a derived page cannot be
+                # rebuilt. The ref stays in the returned list.
                 pass
     return stale

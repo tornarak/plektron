@@ -1,34 +1,17 @@
 """The reading view — the generated TEI, the encyclopedia, and the scan, in a browser.
 
-**The first surface in this project aimed at a reader**, and the second thing it
-is for is auditing, which is why both live in one page behind a toggle rather
-than in two renderers that could drift.
+The layout is two columns: the text, and beside it a **map pane** over a **stack** of
+cards. Clicking an entity link or the scan button pushes a card; a pinned card stays
+above the rest. The map pane holds a *selection*: clicking a place adds it.
 
-The layout is two columns: the text, and beside it a **map pane** over a **stack**
-of cards. A click on an entity link or the scan button pushes a card to the top
-of the stack; the stack keeps what you have opened, in the order you opened it,
-and a pinned card stays above the rest. It is what makes an annotated edition
-readable at all: what you consulted stays consulted, and a footnote never costs
-you your place. A map is not a card — there is only ever one *here*, so it is the
-pane; what it holds is a *selection*, and clicking a place adds it, with the tree
-beneath naming what contains them all.
+**It writes to `edition/entities/`, and the click is the human act**, the same one as
+`harness entity ratify --commit`. Every write runs `entity check` on the result and is
+undone if the store would not check out.
 
-**It writes to `edition/entities/`, and the click is the human act.** That is the
-`zones edit` precedent, not a new licence: a loopback server, a tracked store, and
-git as the witness. Ratifying an entry here is the same act as
-`harness entity ratify --commit`, done where the evidence is — the entry beside
-its attestations and the pages it was read from. Every write runs `entity check`
-on the result first and refuses one that would leave the store incoherent.
-
-Every page in `tei/`, the generator's join of the stores; what is unsettled
-inside a page is marked span by span, on `@resp`.
-
-**This module no longer renders a page.** The routes and every piece of markup
-are `harness/web/edition.py` and the templates beside it. What stays is what a
-different front end would still need: the little markup a gloss may use, what an
-imputed pronunciation is allowed to claim, which fields of a record must reach a
-reader, and the two guarded writes — each of which is a rule about the edition
-rather than about HTTP.
+The routes and page markup are `harness/web/edition.py` and the templates beside it.
+Here is what any front end would need: the markup a gloss may use, which fields of a
+record must reach a reader, the trees and trails, where annotations go, and the two
+guarded writes.
 """
 
 from __future__ import annotations
@@ -59,20 +42,16 @@ from .entities import (
 )
 from .layout import bare_own_citations, stem_for
 
-# `scan_for` is re-exported: this module's callers name it here, and the
-# definition moved to `paths` because there were two byte-identical copies.
+# `scan_for` is re-exported: this module's callers name it here.
 from .paths import scan_for  # noqa: F401
 from .refs import norm_ref
 
 PORT = 8734
 REF_OK = re.compile(r"^\d+-\d+$")
 
-#: Where the reading view is mounted by default, and the only place that says so.
-#: The four tools share one server, so a bare `/entity/…` in a link would resolve
-#: against whichever of them owned the root. **A default, not the mount**:
-#: `edition build` mounts the router under its own prefix (`web.build.site_app`). Every function that writes a link takes it as a
-#: plain string defaulting to this — never a request, because that would put a
-#: web concern inside a text transform.
+#: Where the reading view is mounted by default. **A default, not the mount**: `edition
+#: build` mounts the router under its own prefix (`web.build.site_app`). Every function
+#: that writes a link takes the base as a plain string defaulting to this, never a request.
 BASE = "/edition"
 
 #: Where the static files are served from, the second prefix a page needs. Not
@@ -83,21 +62,10 @@ ASSETS = "/static"
 
 
 #: Where an editor's own version of a whole leaf lives, and the extensions it may
-#: take, **vector first**. `1-361`, part 1's foldout map, is the leaf this exists
-#: for and it may end up an SVG; a resolver that assumed a raster would have to be
-#: rewritten the day it did.
+#: take, **vector first**. `1-361`, part 1's foldout map, is the leaf it exists for.
 #:
-#: **Under `edition/`, not `gt/`, and the move is the definition being applied.**
-#: `gt/` is the artifact reproduced or annotated under human-checked judgement; a
-#: leaf an editor reworked is an improvement on what the leaf shows, which is the
-#: one thing that rank may not be. It sat in `gt/` on the reading that `gt/` means
-#: "what a human has been through" — true of it, and not what the rank says.
-#: The safety property is untouched: still tracked, still never rewritten by a
-#: rule, which was always an argument about the *store* and not about the rank.
-#:
-#: The store it now sits in is named for the **layer**, not that rank: a retouched
-#: leaf is something a reader is served, and `#ed` stays in `@resp` where a rank
-#: belongs. See `docs/edition.md`.
+#: **Under `edition/`, not `gt/`**: a reworked leaf improves on what the page shows,
+#: which `gt/` may never do. Tracked, and never written by a rule. See `docs/edition.md`.
 PAGE_IMG = "edition/page-img"
 LEAF_MEDIA = {".svg": "image/svg+xml", ".png": "image/png",
               ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
@@ -105,26 +73,15 @@ LEAF_EXTS = tuple(LEAF_MEDIA)
 
 
 def leaf_source(ref: str, root: Path) -> tuple[Path | None, str]:
-    """An editor's version of this leaf, or nothing. `(path, rank)`.
+    """An editor's version of this leaf, or nothing: `(path, rank)`. The rank travels
+    with the path, as in `figures.crop_source`.
 
-    `figures.crop_source`'s doctrine one level up — *"an enhanced figure is a new
-    artefact somebody made and vouches for"* — for a whole leaf rather than a
-    crop, and `tei_html.page_source`'s rule that the rank travels with the answer
-    so no caller can hold the path without knowing whose it is.
+    **Reading view only.** The segmenters, the ink checks and `fig crops` resolve through
+    `scan_for`, which never consults this: a retouched leaf is manufactured evidence and
+    must not reach anything that measures ink.
 
-    **Two boundaries, and both are the point.**
-
-    It is *reading view only*: `zones.scan_for` is what the segmenters, the ink
-    checks and `fig crops` resolve through, and it never consults this. An
-    upscaled or sharpened leaf is manufactured evidence and must not reach
-    anything that measures ink.
-
-    It is *exempt only* — any leaf kind, not `map` alone. A file for a page the
-    pipeline still owns is ignored here and reported by `edition runs`, rather
-    than being honoured quietly the day somebody adds a branch. Narrowing it to
-    the kind that happens to use it today (`1-361`, the folding map) would refuse
-    a hand-worked plate for no reason the doctrine gives: what licenses an
-    editor's leaf is that the page is out of the tracks, not which sort it is.
+    **Exempt leaves only**, of any kind. A file for a page the pipeline still owns is
+    ignored here and reported by `edition runs`.
     """
     from .zones import is_exempt
 
@@ -138,27 +95,17 @@ def leaf_source(ref: str, root: Path) -> tuple[Path | None, str]:
     return None, "scan"
 
 
-#: Where `tools/build_leaf_layers.py` writes what it derives from a master, and
-#: what the two layers are called. Derived and gitignored, `tei/`'s pages' disposition:
-#: a rule's output over a tracked store, rebuilt in one command.
+#: Where `tools/build_leaf_layers.py` writes what it derives from a master, and what the
+#: two layers are called. Derived and gitignored.
 PAGE_IMG_LAYERS = "mz/page-img"
 LEAF_LAYERS = {"colour": ".colour.jpg", "lines": ".lines.png"}
 
 
 def leaf_layers(ref: str, root: Path) -> dict[str, Path] | None:
-    """The master split for delivery — `{"colour": …, "lines": …}` or nothing.
+    """The editor's leaf split for delivery, `{"colour": …, "lines": …}`, or nothing.
 
-    A master is one artefact and this is the same artefact in two files, so the
-    rank does not travel here the way `leaf_source`'s does: these are *derived
-    from* the vouched-for leaf, and a caller that has them already knows an
-    editor's leaf exists. `leaf_source` remains the authored file's own address.
-
-    **Both or neither.** Half a Mixed Raster pair is not a degraded rendering of
-    the leaf, it is a different picture — the colour layer alone is a blurred
-    smear with no coastlines or names, and the linework alone is a bare outline
-    with every ethnic area gone. Either would render without erroring and look
-    like the map, which is the failure mode this project is built against, so a
-    missing half falls back to the master rather than showing the survivor.
+    **Both or neither**: either half alone would render without error and pass for the
+    map, with its names or its ethnic areas missing. The caller falls back to the master.
     """
     ref = norm_ref(ref)
     if leaf_source(ref, root)[0] is None:
@@ -190,12 +137,9 @@ def _thumb(path: str, _mtime_ns: int, width: int, turn: int = 0) -> bytes:
 
 
 def leaf_thumb(path: Path, width: int, turn: int = 0) -> bytes:
-    """A leaf downscaled for the index, and nothing else done to it but the quarter
-    turns `turn` asks for, clockwise, since a plate may print a picture sideways.
-    **Reading view only**, as `leaf_source` is: it links to the leaf and is never read
-    as evidence. Made on request, because the eight the index asks for are worth no
-    store, and keyed on the mtime so a replaced file is seen. A master decodes slowly
-    enough to be worth holding on to."""
+    """A leaf downscaled for the index and rotated `turn` degrees clockwise, since a plate
+    may print a picture sideways. **Reading view only**, never read as evidence. Cached
+    on the mtime, so a replaced file is seen."""
     return _thumb(str(path), Path(path).stat().st_mtime_ns, width, turn)
 
 
@@ -204,38 +148,23 @@ def leaf_thumb(path: Path, width: int, turn: int = 0) -> bytes:
 
 # ------------------------------------------------------------- the entities
 
-#: How a `link:` row renders. The prefix is the whole vocabulary — an entity
-#: record says `wikipedia:Chukchi_people`, not a URL, so the store holds the
-#: *identifier* and this holds the address. A site that moves its paths then
-#: costs one line here rather than an edit to every record.
+#: How a `link:` row renders: `(address, label, icon)`. A record holds the *identifier*
+#: (`wikipedia:Chukchi_people`), never a URL; the address is here.
 LINK_KINDS = {
     "wikipedia": ("https://en.wikipedia.org/wiki/{}", "Wikipedia", "wikipedia"),
     "wikipedia-ru": ("https://ru.wikipedia.org/wiki/{}", "Wikipedia (Russian)", "wikipedia"),
     "wikidata": ("https://www.wikidata.org/wiki/{}", "Wikidata", "wikidata"),
-    # The gazetteer that carries the small Siberian features Wikidata does not —
-    # abandoned settlements, unnamed bays — and the identity a `geo:` derived by
-    # `tools/gazetteer.py` was derived *from*. Without a row here that provenance
-    # would be a number in a file nothing resolves.
+    # The provenance of a `geo:` that `tools/gazetteer.py` derived.
     "geonames": ("https://www.geonames.org/{}", "GeoNames", ""),
     "dplace": ("https://d-place.org/parameters/{}", "D-PLACE", ""),
     "url": ("{}", "", ""),
 }
 
-#: Where a `geo:` point can be opened on somebody else's map. Same shape and same
-#: argument as `LINK_KINDS`: the record holds the coordinate, this holds the
-#: address, and a service that changes its query format costs one line here.
+#: Where a `geo:` point can be opened on somebody else's map. OpenStreetMap leads because
+#: the editor checked the coordinates on it; `mlat`/`mlon` drops a marker there.
 #:
-#: **OpenStreetMap leads because it is the witness the store was built against** —
-#: the place records say so in their own glosses ("cross-referenced against
-#: Operational Navigation Charts and OpenStreetMap"), so the link a reader follows
-#: to check a coordinate is the map the editor checked it on. The `mlat`/`mlon`
-#: pair drops a marker at the point rather than merely centring there, which is
-#: the difference between "this spot" and "somewhere in this view".
-#:
-#: **The zoom is deliberately low.** These are coordinates for vanished
-#: settlements and unnamed bays, derived from a 1900s gazetteer against charts;
-#: opening at street level would dress a ±1 km reading as a doorstep. z10 shows
-#: the coast and the river mouth a reader needs to judge it by.
+#: **The zoom is deliberately low.** These points are good to about ±1 km, and street
+#: level would claim more; z10 shows the coast and river mouth to judge one by.
 MAP_SERVICES = (
     ("OpenStreetMap",
      "https://www.openstreetmap.org/?mlat={lat:.4f}&mlon={lon:.4f}"
@@ -246,13 +175,8 @@ MAP_SERVICES = (
 
 
 def map_links(lat: float, lon: float) -> list[dict]:
-    """`MAP_SERVICES` resolved against one coordinate, as `{name, url}` rows.
-
-    Built here rather than in the template so the template keeps doing the one
-    thing it is good at — escaping — and a service added above cannot arrive as
-    markup. The `&` in a query string is escaped by Jinja on the way out, which is
-    correct in an `href` and is why these are handed over as plain strings.
-    """
+    """`MAP_SERVICES` resolved against one coordinate, as `{name, url}` rows. Plain
+    strings: the template escapes them."""
     return [{"name": name, "url": url.format(lat=lat, lon=lon)}
             for name, url in MAP_SERVICES]
 
@@ -260,30 +184,18 @@ def map_links(lat: float, lon: float) -> list[dict]:
 _STRONG = re.compile(r"\*\*([^*\n]+)\*\*")
 _EM = re.compile(r"\*([^*\n]+)\*")
 _CODE = re.compile(r"`([^`\n]+)`")
-#: `[text](url)`, on already-escaped input — so the URL arrives with `&` as
-#: `&amp;` and `"` as `&quot;`, and the character class can simply refuse the
-#: rest. No parentheses inside the target: a Wikipedia disambiguator such as
-#: `Anadyr_(river)` is exactly the case that would break, and it belongs in a
-#: `link:` row where the store holds the identifier rather than the address.
+#: `[text](url)`, on already-escaped input, so the URL arrives with `&` as `&amp;`. No
+#: parentheses inside the target: `Anadyr_(river)` belongs in a `link:` row.
 _LINK = re.compile(r"\[([^\]\n]+)\]\(([^\s()<>]+)\)")
-#: A gloss may link out to `http` and `https` and to nothing else. **The
-#: allowlist is the point of escaping first**: `javascript:` in an `href` is the
-#: injection that surviving `escape()` would otherwise walk straight past, since
-#: escaping fixes the *text* of an attribute and says nothing about its scheme.
+#: A gloss may link out to `http` and `https` and to nothing else: escaping does not stop
+#: a `javascript:` href.
 LINK_SCHEMES = ("http://", "https://")
 #: A markdown bullet: `- ` or `* ` at the start of a line.
 _BULLET = re.compile(r"^[-*]\s+(.*)$")
-#: A subheading, `###` or deeper. Never `#` or `##`: both authored stores slice
-#: their files on `##`, so anything that shallow is a section boundary and
-#: cannot reach a renderer. Admitted on `gloss_html`'s standing argument — the
-#: records already use them, an annotation's `## full` being long enough to want
-#: them — and it widens nothing that matters for safety: the tag is fixed and
-#: its content still goes through `inline_html`, which escapes first.
+#: A subheading, `###` or deeper. Never `#` or `##`: both authored stores slice their
+#: files on `##`, so one that shallow is a section boundary and never reaches here.
 _HEADING = re.compile(r"^(#{3,6})\s+(.*)$")
-#: A block quotation, `> ` at the start of a line. Admitted on the same
-#: argument: an annotation quoting a source at length was written with it before
-#: it rendered, and the reader got a paragraph opening on a literal `&gt;`. Safe
-#: for the same reason as the heading — a fixed tag around `inline_html`.
+#: A block quotation, `> ` at the start of a line.
 _QUOTE = re.compile(r"^>\s?(.*)$")
 
 
@@ -303,28 +215,16 @@ _YT_LIST = re.compile(r"[?&]list=([A-Za-z0-9_-]{12,64})(?:[&#]|$)")
 def youtube_embed(url: str) -> str | None:
     """The `embed/` path a YouTube URL should be played at, or `None`.
 
-    **Built from ids this function matched, never from the URL as given.** A
-    `## links` row is authored text, and letting any part of it through to an
-    iframe `src` would make the store a way to frame arbitrary pages inside the
-    edition. Only two capture groups survive, both of a fixed alphabet that
-    cannot carry a quote, a slash or a space, so the result needs no re-escaping.
-
-    Three shapes, and an album link is the middle one:
+    **Built from ids this function matched, never from the URL as given**, or an authored
+    link could frame any page inside the edition. Both ids are of an alphabet that needs
+    no escaping. Three shapes:
 
         j_GLEh8EYYk                     a video
-        j_GLEh8EYYk?list=OLAK5uy_…      a video, in its playlist
+        j_GLEh8EYYk?list=OLAK5uy_…      a video, in its playlist: an album's track
         videoseries?list=OLAK5uy_…      a playlist with no video named
-
-    The middle shape is what the per-track links of an album are, and keeping the
-    `list` is the whole point: a reader who opens track 27 gets the record it
-    belongs to, and can play on rather than coming back for track 28.
     """
-    # **`&amp;` first.** `_link_html` runs on already-escaped text — its own
-    # docstring says so — so a watch URL reaches here with every `&` as `&amp;`,
-    # and a `[?&]list=` pattern quietly matched nothing. The failure was silent
-    # and partial in the worst way: the video still embedded, so the card worked,
-    # and only the playlist was gone. Every per-track link on an album lost the
-    # album.
+    # `_link_html` passes already-escaped text, where `[?&]list=` would match nothing and
+    # the playlist would be lost without an error.
     url = url.strip().replace("&amp;", "&")
     if not _YT_HOST.match(url):
         return None
@@ -340,10 +240,9 @@ def youtube_embed(url: str) -> str | None:
 
 
 def _lang_link(label: str, code: str, base: str = BASE) -> str:
-    """`[form](#lang-ckt)` → the lexicon link `tei_html` writes for a Tier-1
-    span, so authored prose and the book's own text open one card the same way.
-    Empty for a code that is not Tier-1: the lexicon holds nothing else, and the
-    caller then prints the markdown as written, where it can be seen and fixed."""
+    """`[form](#lang-ckt)` → the lexicon link `tei_html` writes for a Tier-1 span. Empty
+    for a code that is not Tier-1, which the lexicon does not hold; the caller then
+    prints the markdown as written, where it can be seen and fixed."""
     from html import unescape
 
     from . import langs
@@ -356,19 +255,11 @@ def _lang_link(label: str, code: str, base: str = BASE) -> str:
 
 
 def _link_html(m: re.Match, base: str = BASE) -> str:
-    """`[text](url)` → an anchor, or the literal text where the scheme is not ours.
+    """`[text](url)` → an anchor, or the literal text where the scheme is not allowed:
+    never dropped, so the author sees it.
 
-    Rendered as the source wrote it rather than dropped, because a gloss that
-    silently loses an author's link is worse than one that shows its brackets:
-    the second is visible and gets fixed.
-
-    **A YouTube link opens in the stack instead of leaving the edition.** It is
-    the one outbound address this view can hold in place — a card with the player
-    in it, titled with the link's own text — and a recording a supplement is
-    *about* is exactly what a reader should not have to leave the page to hear.
-    The `href` stays the real watch URL, so no-JS, middle-click and "open in new
-    tab" all still work; the card is the enhancement and not the mechanism, which
-    is `a.fig`'s arrangement.
+    A YouTube link opens in the stack as a player card. Its `href` stays the real watch
+    URL, so it works without script and in a new tab.
     """
     label, href = m.group(1), m.group(2)
     if href.startswith("#lang-"):
@@ -385,14 +276,12 @@ def _link_html(m: re.Match, base: str = BASE) -> str:
 def inline_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
     """One line of authored text: escaped, then the small markup a gloss may use.
 
-    `[[…]]`, `[text](url)`, `**strong**`, `*em*` and `` `code` ``. No paragraph
-    wrapping and no lists — this is for a table cell or a caption, where
-    `gloss_html`'s block elements would be wrong.
+    `[[…]]`, `[text](url)`, `**strong**`, `*em*` and `` `code` ``. No block elements: this
+    is for a table cell or a caption.
 
-    **Escaped first, then a closed set of rules**, which is the whole safety
-    argument: a store value cannot smuggle markup in, and each rule adds exactly
-    the element it names. `**strong**` is tried before `*em*` or the em rule
-    would eat the first asterisk of each pair.
+    **Escaped first, then a closed set of rules**, so a store value cannot smuggle markup
+    in. `**strong**` before `*em*`, or the em rule would eat the first asterisk of each
+    pair.
     """
     out = escape(bare_own_citations(text, own) if own else text)
     out = WIKILINK.sub(lambda m: _entity_link(m.group(1), store, base), out)
@@ -412,33 +301,19 @@ def _entity_link(ident: str, store: dict, base: str = BASE) -> str:
 
 
 def gloss_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
-    """An entity's gloss as HTML: escaped first, then the little markup it may use.
+    """An entity's gloss as HTML: paragraphs, `- ` bullets, `> ` quotations and `###`
+    headings, each around `inline_html`, which escapes first.
 
-    **`[[class:slug]]` is how one entry names another.** Bare `person:jochelson`
-    in running prose was unmarked and unclickable, and worse, indistinguishable
-    from prose that merely mentions the shape — the brackets say "this is a
-    reference" the way they do in every wiki, and `entity check` can then refuse
-    one that resolves to nothing.
-
-    Escaped before anything else, so a gloss is text and never markup. The rest
-    is a closed set of rules — `*em*`, `**strong**`, `` `code` ``, `[text](url)`
-    and `- ` bullets — recognised **because the records already use them**, which
-    is the whole argument for each one. `edition/entities/people/eskimo.md` was written
-    with a list and an external link before either rendered, so the card showed
-    a paragraph of literal `- ` lines and a bare `[…](…)`: an author writing
-    markdown in a markdown file is not a mistake to be trained out.
-
-    No markdown library. Escape-first plus a closed set is what keeps a store
-    value from reaching the page as markup, and a general parser would trade
-    that for a much larger surface nobody here needs.
+    `[[class:slug]]` is how one entry names another; `entity check` refuses one that
+    resolves to nothing. No markdown library: escaping plus a closed set of rules is what
+    keeps a store value from reaching the page as markup.
     """
     out = []
     for para in re.split(r"\n\s*\n", text.strip()):
         if not para.strip():
             continue
-        # A block is a list when its *first* line is a bullet. Deciding per line
-        # would let a paragraph that happens to wrap onto a dash open a `<ul>`
-        # around one sentence.
+        # A block is a list when its *first* line is a bullet, since a paragraph may
+        # happen to wrap onto a dash.
         lines = para.split("\n")
         if _BULLET.match(lines[0].strip()):
             items = []
@@ -447,15 +322,13 @@ def gloss_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
                 if m:
                     items.append(m.group(1))
                 elif items:
-                    # A continuation line belongs to the item above it, which is
-                    # how markdown reads a wrapped bullet.
+                    # A continuation line belongs to the item above it.
                     items[-1] += " " + line.strip()
             out.append("<ul>" + "".join(
                 f"<li>{inline_html(i, store, base, own)}</li>" for i in items) + "</ul>")
         elif _QUOTE.match(lines[0].strip()):
-            # Decided on the first line, as a list is. A line without the `>`
-            # continues the quotation, which is markdown's lazy reading of a
-            # wrapped quote; a bare `>` separates paragraphs inside it.
+            # Decided on the first line, as a list is. A line without the `>` continues
+            # the quotation; a bare `>` separates paragraphs inside it.
             paras, cur = [], []
             for line in lines:
                 q = _QUOTE.match(line.strip())
@@ -472,39 +345,24 @@ def gloss_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
                 f"<p>{inline_html(' '.join(p), store, base, own)}</p>"
                 for p in paras) + "</blockquote>")
         elif m := _HEADING.match(lines[0].strip()):
-            # `###` and deeper. `#` and `##` cannot reach here — both stores
-            # slice their files on `##`, so a heading that shallow is a section
-            # boundary and never body text. Two levels are enough for a `## full`
-            # that wants subheadings, and they start at `h5` because the card
-            # itself has already spent `h4` on the title.
+            # From `h5`, because the card's title is an `h4`.
             tag = "h5" if len(m.group(1)) == 3 else "h6"
             body = " ".join(x.strip() for x in lines[1:] if x.strip())
             out.append(f"<{tag}>{inline_html(m.group(2), store, base, own)}</{tag}>")
             if body:
                 out.append(f"<p>{inline_html(body, store, base, own)}</p>")
         else:
-            # **Joined into one logical line before the inline rules run**, which
-            # is markdown's own reading of a hard-wrapped paragraph — and the
-            # same thing the bullet branch above already does for a wrapped item.
-            #
-            # Not cosmetic. `_STRONG`, `_EM`, `_CODE` and `_LINK` all exclude
-            # `\n` from their character classes, so a span that happened to wrap
-            # simply did not match, and the asterisks were served to the reader
-            # as literal text. Silent, and invisible to whoever wrote the file,
-            # because it depends on nothing but where the line broke: measured
-            # over the store when this was found, **36 spans across 29 entity
-            # files** were failing this way.
+            # **Joined into one line before the inline rules run**: their patterns exclude
+            # `\n`, so a span that wrapped would not match and its asterisks would be
+            # served as text.
             out.append(f"<p>{inline_html(' '.join(
                 x.strip() for x in lines if x.strip()), store, base, own)}</p>")
     return "".join(out)
 
 
 def link_html(row: str, assets: str = ASSETS) -> str:
-    """One `link:` row as an outbound link, with its site's mark where there is one.
-
-    `target=_blank`: these leave the edition, and a reader who followed one out of
-    a page they were reading would have to find their place again.
-    """
+    """One `link:` row as an outbound link in a new tab, with its site's mark where there
+    is one. A row of unknown kind is printed as text."""
     kind, _, rest = row.partition(":")
     fmt, label, icon = LINK_KINDS.get(kind, ("", "", ""))
     if not fmt:
@@ -522,18 +380,9 @@ def link_html(row: str, assets: str = ASSETS) -> str:
     )
 
 
-# The Tier-1 languages by the name a reader wants are `langs.TIER1_NAMES`, and
-# every language the edition can name is `langs.LANGS`. They were stated here
-# and again in `validate.TIER1`, which is the duplication that module exists to
-# remove — the alias column would have made it three.
-
-
-#: Fields the card renders somewhere other than the properties block, and the
-#: two that are the identity itself. Named rather than left implicit, because
-#: `test_edition.py` asserts that every key `entities.parse` produces is either
-#: here or rendered by `property_rows` — **a field nobody displays is a field a
-#: human maintains for nothing**, and the store gained `within:`, `geo:` and
-#: `area:` before anything showed them.
+#: Fields the card renders somewhere other than the properties block, and the identity
+#: itself. `test_edition.py` asserts that every key `entities.parse` produces is here or in
+#: `PROPERTY_FIELDS`, so **no field of the store goes undisplayed**.
 SHOWN_ELSEWHERE = {
     "id",
     "class",
@@ -553,35 +402,22 @@ SHOWN_ELSEWHERE = {
 }
 
 
-#: The fields `property_rows` renders. Together with `SHOWN_ELSEWHERE` this must
-#: cover every key `entities.parse` returns, and `test_edition.py` says so.
+#: The fields `property_rows` renders.
 PROPERTY_FIELDS = ("within", "part_of", "area", "geo", "frame", "authority")
 
 
 def property_rows(rec: dict, store: dict, root: Path) -> list[dict]:
-    """Every remaining field of the record, as typed rows.
+    """Every remaining field of the record, as typed rows, with the inverses `contains`
+    and `location of`.
 
-    The rule this exists to keep is that **an entity file has no invisible
-    fields**. A store a human hand-maintains whose values never reach the page
-    is one where a wrong value is never noticed — which is the same failure as
-    an unratified span rendered like a ratified one, one store over.
-
-    `contains` is the one row that is not a field. It is the inverse of
-    `within:` and it is here because the tree is the whole point of the
-    geography, and a parent that could not list its own members would send a
-    reader to the atlas to find out what it holds.
-
-    **Rows carry a `kind`, not markup.** They used to be built here as HTML
-    strings, which meant every value's escaping was this function's to remember
-    — and a field added later would inherit whatever the line beside it happened
-    to do. The template renders each kind and escapes everything, so a new field
-    cannot smuggle raw markup in through a store value.
+    **An entity file has no invisible fields**: a wrong value nobody is shown is never
+    noticed. **Rows carry a `kind`, not markup**; the template renders each kind and
+    escapes everything.
     """
     rows: list[dict] = []
 
-    # Two rows, never merged: `within:` is where the thing is and `part-of:` is
-    # what it belongs to. A card showing one row for both would reintroduce, at
-    # the reader's end, exactly the ambiguity the two fields were split to end.
+    # Two rows, never merged: `within:` is where the thing is and `part-of:` is what it
+    # belongs to.
     for field, label in (("within", "within"), ("part_of", "part of")):
         if rec[field]:
             parent = store.get(rec[field])
@@ -604,11 +440,7 @@ def property_rows(rec: dict, store: dict, root: Path) -> list[dict]:
             }
         )
 
-    # **One row per `geo:` member, in the order the file writes them.** The field
-    # is a union and the card is the place a wrong value gets noticed, so a
-    # record naming two polygons must show two rows: collapsing them to "area"
-    # with a composite id printed once was legible only to somebody who already
-    # knew the spelling.
+    # `geo:` is a union: one row per shape, in the order the file writes them.
     for sid in geo.geo_shapes(rec):
         s = geo.index(root)["shapes"].get(sid, {})
         km2 = s.get("area_km2")
@@ -618,9 +450,7 @@ def property_rows(rec: dict, store: dict, root: Path) -> list[dict]:
                 s.get("name", ""),
                 f"{int(km2):,} km²" if km2 else "",
                 s.get("source", ""),
-                # The delineator's own admission, carried to the page. A basin
-                # outline a reader is about to trust is one whose publisher may
-                # have said it was coarse.
+                # The publisher's own admission, carried to the reader.
                 "coarse delineation" if s.get("precision") == "low" else "",
             )
             if x
@@ -636,21 +466,11 @@ def property_rows(rec: dict, store: dict, root: Path) -> list[dict]:
                 "label": "point",
                 "lat": f"{lat:.4f}",
                 "lon": f"{lon:.4f}",
-                # A coordinate a reader cannot open is a coordinate nobody checks,
-                # and these are the store's most checkable field: a point derived
-                # from a 1900s gazetteer either lands on the right headland or it
-                # does not. The card is where a wrong value gets noticed, which is
-                # the whole argument for `_props.html`, and until now the noticing
-                # meant copying twelve digits into another tab.
                 "maps": map_links(lat, lon),
             }
         )
 
-    # An entity member is a location too, and it is the one kind a reader cannot
-    # check by looking at a number — so it names where this record is, and links
-    # there. **One row, as `contains` is one row**: a people naming thirty-seven
-    # villages read as thirty-seven rows of "extent of", which said how the map
-    # is drawn rather than what the record claims.
+    # A `geo:` member may be an entity: a people names its villages. One row for all.
     refs = geo.geo_refs(rec)
     if refs:
         rows.append(
@@ -664,9 +484,7 @@ def property_rows(rec: dict, store: dict, root: Path) -> list[dict]:
             }
         )
 
-    # **And its inverse, as `contains` is `within:`'s.** A `geo:` member is
-    # written on one side only, so the village a people names could not say who
-    # is located there — the card the question is asked on.
+    # And its inverse, for the village's own card.
     located_here = sorted(
         r["id"] for r in store.values() if rec["id"] in geo.geo_refs(r)
     )
@@ -687,9 +505,8 @@ def property_rows(rec: dict, store: dict, root: Path) -> list[dict]:
             {
                 "kind": "plain",
                 "label": "frame",
-                # Said in words as well as numbers, because four bare degrees are
-                # the one field on this card a reader cannot check by looking:
-                # the map above is *drawn* to them, so it can never disagree.
+                # Said in words too: the map is *drawn* to these numbers, so looking at
+                # it cannot check them.
                 "value": f"{w:g}–{e:g}°E, {s:g}–{n:g}°N — the map's view, "
                          f"not a boundary",
             }
@@ -701,49 +518,30 @@ def property_rows(rec: dict, store: dict, root: Path) -> list[dict]:
     return rows
 
 
-#: Every plain field of an `authorities.json` record, in reading order, and the
-#: label the card gives it. The rest are handled by name: `key` and `cited_as`
-#: and `printed` have shapes of their own, `doi` and `url` carry a rank, and
-#: `author_printed` / `year_printed` qualify the field above them rather than
-#: standing alone. `test_edition.py` holds all of that against the live store,
-#: so a field added to the bibliography cannot arrive invisible on the one page
-#: that transcludes it.
+#: Every plain field of an `authorities.json` record, in reading order, and the label the
+#: card gives it. `_authority_rows` handles the rest by name; `test_edition.py` checks the
+#: live store, so a new field cannot arrive undisplayed.
 AUTHORITY_FIELDS = (
     ("author", "author"), ("title", "title"), ("title_en", "title (English)"),
     ("container", "in"), ("in", "in"), ("place", "place"), ("year", "year"),
     ("lang", "language"), ("ref", "listed on"), ("note", "note"),
 )
 
-#: The two fields whose value is `{url, provenance}` — a reading with a rank on
-#: it, which is shown and never flattened away.
+#: The two fields whose value is `{url, provenance}`. The rank is always shown.
 AUTHORITY_SOURCED = (("doi", "DOI"), ("url", "copy"))
 
 
 def _authority_rows(key: str, root: Path) -> list[dict]:
-    """The bibliography record this entry *is*, whole, as rows.
-
-    **A transcluded store is still a store, and the no-invisible-fields rule
-    reaches it.** The card used to print the key and the title and stop, which
-    left `cited_as` — the field that says how the book *names* the work, and so
-    the only one a reader holding a footnote can match against — nowhere in the
-    encyclopedia at all. The rest were no better off; they were merely less
-    missed.
-
-    **`printed` is the record**, which is `find authority`'s rule and this
-    follows it: the block a human copied off the page comes first and the parsed
-    fields ride beneath, so the two can be read against each other rather than
-    one standing in for the other. A work the printer set twice — the Russian
-    entry and Bogoras's own English rendering — shows both, because the page did.
-    """
+    """The bibliography record this entry *is*, whole, as rows: the no-invisible-fields
+    rule reaches a transcluded store too. The parsed fields come first and the `printed`
+    blocks last, every one of them, as a work may be set twice (Russian, and Bogoras's
+    English)."""
     from . import authorities
     from .apparatus import _authorities
 
-    # Through the text's runs (`apparatus._authorities`), not `authorities.load`:
-    # an authority is a workspace-shared entity, and a text that prints no
-    # Authorities Quoted (the 1900 *Materials*) has no bibliography to resolve
-    # it against. Its card then carries the key and no record, rather than the
-    # whole build refusing. A text that *does* keep one still raises on a key it
-    # lacks: there an unknown key is a broken store, not an absent one.
+    # Not `authorities.load`: a text that prints no Authorities Quoted (the 1900
+    # *Materials*) has no bibliography, and its card carries the key alone. A text that
+    # does keep one still raises on a key it lacks.
     works = _authorities(root)
     got = authorities.record(works, key) if works else None
     rows = [{"kind": "authority", "label": "authority", "id": key,
@@ -751,9 +549,7 @@ def _authority_rows(key: str, root: Path) -> list[dict]:
     if not got:
         return rows
     if got.get("cited_as"):
-        # **The siglum is the field a reader arrives holding.** `Maydell, I` is
-        # what the footnote printed; everything else on this card is what the
-        # bibliography says about it, and is no use until this line matches.
+        # First, because it is what a footnote prints (`Maydell, I`).
         rows.append({"kind": "plain", "label": "cited as",
                      "value": " · ".join(
                          authorities.siglum_forms(got["cited_as"])
@@ -763,27 +559,22 @@ def _authority_rows(key: str, root: Path) -> list[dict]:
         if not v:
             continue
         if field == "author" and got.get("author_printed") == "rule":
-            # Not a fact the page states: the list runs several works under one
-            # author's name and prints it once, so the attribution here is the
-            # store's inference from the layout and says so.
+            # The list prints the name once over several works, so this attribution is
+            # inferred from the layout and says so.
             v = f"{v} — carried down from the entry above, not printed again"
         if field == "year" and got.get("year_printed"):
-            # **Printed wins, and here it is a range the parsed int flattens.**
-            # `1834, 1835, 1836` became `1834`, which is right for sorting and
-            # wrong as a statement about the book.
+            # Printed wins: `year` is for sorting, and flattens `1834, 1835, 1836`.
             v = f"{got['year_printed']} — as printed"
         if field == "ref" and got.get("folio"):
             v = f"{v} (folio {got['folio']})"
-        # A record's `note` is the bibliography's working notebook, adjudication
-        # and all: `edition serve` shows it and a static site does not.
+        # `note` is the bibliography's working notebook: `edition serve` shows it and a
+        # static site does not.
         rows.append({"kind": "plain", "label": label, "value": str(v),
                      "working": field == "note"})
     for field, label in AUTHORITY_SOURCED:
         v = got.get(field)
         if not v:
             continue
-        # The rank rides with the reading, here as everywhere: a scan a model
-        # found is a proposal until somebody opens it.
         rows.append({"kind": "sourced", "label": label,
                      "value": v.get("url", ""),
                      "resp": v.get("provenance", "")})
@@ -795,40 +586,24 @@ def _authority_rows(key: str, root: Path) -> list[dict]:
 
 
 def strip_markup(html: str) -> str:
-    """Rendered page HTML back to plain text, for the search index.
-
-    Unescapes after stripping the tags, which the version this replaces did not:
-    the input is already-escaped HTML, so what came out carried `&amp;` where
-    the page had `&` — and it was then interpolated back into a result row as
-    markup, so the entity was re-emitted rather than shown.
-    """
+    """Rendered page HTML back to plain text, unescaped, for the search index."""
     from html import unescape
 
     return unescape(re.sub("<[^>]+>", "", html))
 
 
 def _basis(ent_id: str, store: dict, root: Path) -> dict:
-    """How well founded this subject's outline is — a shape, a point, or a box.
+    """What this subject's outline rests on, for the map's caption to say.
 
-    Five kinds, and they are not equally well founded: a shape a source drew, a
-    point a human keyed, another entity's extent this one transcludes, a
-    parent's extent inherited, and a box computed from what lies beneath. Only
-    the first two are claims about a boundary, and the caption says which it is
-    looking at rather than leaving a reader to assume the strongest.
-
-    **`transcluded` is why the template's catch-all had to stop asserting.** It
-    read "framed by what lies beneath it — no source draws a boundary for this",
-    which was true of the one case that reached it and is false of a people that
-    names its villages: something is drawn, it is just drawn somewhere else. A
-    new kind rendering as the wrong sentence with no error is the failure this
-    edition is arranged against, so the else-branch says only what it knows.
+    Five kinds, not equally well founded: a shape a source drew, a point a human keyed,
+    another entity's extent this one transcludes, a parent's extent inherited, and a box
+    computed from what lies beneath. A new kind needs its own sentence in the caption;
+    the catch-all there may claim nothing about it.
     """
     rec = store[ent_id]
     shapes = geo.geo_shapes(rec)
     if shapes:
-        # The first, where a record names several. The caption is a basis and
-        # not a census — `property_rows` lists every member — and a caption that
-        # grew a list would say least about the case it exists for.
+        # The first, where a record names several; `property_rows` lists them all.
         row = geo.index(root)["shapes"].get(shapes[0], {})
         km2 = row.get("area_km2")
         return {
@@ -849,11 +624,8 @@ def _basis(ent_id: str, store: dict, root: Path) -> dict:
                 "name": store[refs[0]]["canonical"] if refs[0] in store else refs[0],
                 "more": len(refs) - 1}
     if rec["class"] == "people" and not geo.children(store).get(ent_id):
-        # A people with no sprachraum of its own is shown at its parent's, and
-        # the card has to say so: a subgroup lives inside its ethnicity's area
-        # by what the word means, which bounds it truthfully and draws no
-        # boundary anybody has claimed. `extent_of` carries the argument, and
-        # the same order — where it is, then what it belongs to.
+        # A people with no language area of its own is shown at its parent's, which bounds
+        # it without claiming a boundary. The order is `geo.extent_of`'s.
         up = tree_parent(rec)
         if up:
             return {"kind": "inherited", "id": up,
@@ -862,20 +634,16 @@ def _basis(ent_id: str, store: dict, root: Path) -> dict:
 
 
 def atlas_data(root: Path, store: dict | None = None) -> dict:
-    """**Every fact a map is composed from, per entity, and nothing composed.**
+    """Every fact a map is composed from, per entity, and nothing composed.
 
-    The browser composes a map out of a selection (`static/js/geomap.js`), and
-    a static host has nobody to ask, so the store has to travel. What travels
-    is what the store's own rules answer — how big a thing is, what lies
-    beneath it with a shape, what holds it — each computed here, by the one
-    function that owns the rule, once per entity. What does not travel is any
-    of those rules: the walks differ in ways that matter (`ancestors` climbs
-    `within:` alone, `children` inverts `tree_parent`), and a second copy in
-    JavaScript would be a second place for them to drift apart.
+    The browser composes the map from a selection (`static/js/geomap.js`). The store's
+    rules are applied here and only their answers travel: the walks differ (`ancestors`
+    climbs `within:` alone, `children` inverts `tree_parent`), so none may be repeated in
+    JavaScript.
 
-    `own` is what a container sizes itself on: real geometry first, a declared
-    `frame:` only when there is none, for the reason `member_extents` gives.
-    `points` are `(lon, lat)` with the longitude already in the store's window.
+    `own` is what a container sizes itself on: real geometry first, a declared `frame:`
+    only when there is none (`geo.member_extents`). `points` are `(lon, lat)` with the
+    longitude already in the store's window.
     """
     from .entities import ancestors
 
@@ -915,12 +683,11 @@ def atlas_data(root: Path, store: dict | None = None) -> dict:
             "extents": [[e, list(b)] for e, b in geo.member_extents(i, store, root)],
             "basis": _basis(i, store, root),
             "absent": note(rec),
-            # The card's address, under the base, so the map's links and
-            # warming never assemble one from the id (`addresses`).
+            # The card's address, under the base: the browser never assembles one from
+            # the id (`addresses`).
             "path": addresses.entity(i),
         }
-    # The coastline and the lakes, where the store has them: no record names
-    # them, so nothing else here would say whether they are there to ask for.
+    # The coastline and the lakes, where the store has them: no record names them.
     base = [s for s in ("base:land", "base:lakes") if s in idx["shapes"]]
     # Every shape's address, so `map.js` fetches what the index records rather
     # than a URL it built from the shape's id.
@@ -930,33 +697,19 @@ def atlas_data(root: Path, store: dict | None = None) -> dict:
             "files": files}
 
 
-#: How many children a card lists before they go behind a fold. The map's fold is
-#: sized against the thirty-four villages of the Chukchee Peninsula; this one is
-#: sized against a genus, where a dozen species is a list a reader reads and forty
-#: is a wall between the entry and everything under it.
+#: How many children a card lists before they go behind a fold.
 KIN_FOLD = 12
 
 
 def kin_tree(ident: str, store: dict) -> list[dict]:
-    """**The entry's place in its own class**: what holds it, and what it holds.
+    """The entry's place in its own class: what holds it, and what it holds.
 
-    The card's counterpart to the map's tree (`geomap.js`), and the same picture drawn over the
-    other hierarchy — `kin_parent`, so `part-of:` leads. The two are deliberately
-    not one tree (`entities.kin_parent`), and a card is exactly where that shows:
-    a located entry already carries the atlas's answer in the map pane beside it,
-    while a genus, a source or a person has no geography at all and had, until
-    now, no way to say what it belongs to except a single `part-of:` row that
-    named the parent and neither the grandparent nor one sibling.
+    Over `kin_parent`, where `part-of:` leads; the map's tree (`geomap.js`) is over
+    geography, and the two are deliberately not one (`entities.kin_parent`).
 
-    **A spine, not a subtree.** Every ancestor up to the top of the class, each
-    holding only the child on the path, then the entry, then its direct children
-    and no deeper. The map tree earns its breadth by being a legend for a picture;
-    here there is no picture, and a card that opened onto the whole of *animalia*
-    would bury the entry it is about. What a child holds is said as a count, which
-    is the offer: click it and its own card draws that branch.
-
-    The nodes are the same shape the map's macro renders, minus what only a map
-    means — nothing here is hidden, drawn, or framed on.
+    **A spine, not a subtree**: every ancestor, each holding only the child on the path,
+    then the entry, then its direct children and no deeper. What a child holds is given
+    as a count. Empty for an entry with neither parent nor children.
     """
     if ident not in store:
         return []
@@ -964,8 +717,7 @@ def kin_tree(ident: str, store: dict) -> list[dict]:
     descendants: dict[str, int] = {}
 
     def below(i: str, seen: frozenset) -> int:
-        # Cycle-safe by the same discipline as `entities.relatives`: `check`
-        # gates acyclicity, but this runs inside a page render.
+        # Cycle-safe although `check` gates acyclicity: this runs in a page render.
         if i in seen:
             return 0
         if i not in descendants:
@@ -974,9 +726,7 @@ def kin_tree(ident: str, store: dict) -> list[dict]:
         return descendants[i]
 
     def rank(i: str) -> tuple:
-        # Proposed first, as everywhere in the encyclopedia: nothing links an
-        # unaudited entry by rule, so it is what wants reading. Then by the name
-        # a reader sees, not by id.
+        # Proposed first, as everywhere in the encyclopedia: it is what wants reading.
         rec = store[i]
         return (rec["status"] != "proposed", rec["canonical"], i)
 
@@ -1001,17 +751,12 @@ def kin_tree(ident: str, store: dict) -> list[dict]:
         seen.add(up)
         out = node(up, False, [out])
         up = kin_parent(store[up], store)
-    # Nothing to draw for an entry that neither belongs to anything nor holds
-    # anything: a one-node tree is the card's own heading, said again in smaller
-    # type. The template asks for the list and gets an empty one.
     return [out] if (out is not mine or kids) else []
 
 
 def _spine(ident: str, store: dict, parent) -> list[str] | None:
-    """`ident` and every node above it under `parent`, **top first**. `None`
-    where the walk leaves the store or meets itself. A chain that reaches an id
-    nobody holds hangs from nothing on either index page, so the trail would
-    lead somewhere neither page goes."""
+    """`ident` and every node above it under `parent`, **top first**. `None` where the
+    walk leaves the store or meets itself: neither index page would show it."""
     chain = [ident]
     up = parent(store[ident])
     while up:
@@ -1024,24 +769,19 @@ def _spine(ident: str, store: dict, parent) -> list[str] | None:
 
 def entity_trails(ident: str, store: dict, root: Path,
                   base: str = BASE) -> list[dict]:
-    """**The card's breadcrumbs: one per index page that holds the entry.**
+    """The card's breadcrumbs: one per index page that holds the entry.
 
-    Two and not one, for `kin_parent`'s reason: the encyclopedia files a thing
-    by what it *belongs to* and the atlas by where it *is*, so `people:naukans`
-    is Yupik in one and Naukan in the other. A single trail would have to pick
-    one, and it would be the wrong one on half of the cards.
+    The encyclopedia files a thing by what it *belongs to* and the atlas by where it *is*:
+    `people:naukans` is Yupik in one and Naukan in the other.
 
-    **Each trail is its page's own rule, read from the entry upward.** The
-    encyclopedia (`edition._encyclopedia`) heads a class and nests under
-    `kin_parent`; the atlas (`edition.atlas`) heads the class of a root with no
-    `tree_parent`, nests under `geo.children`, and keeps a node only where
-    `geo.located` holds — so the atlas trail exists only where every rung of it
-    is located, which is exactly when that page draws the entry at all. A trail
-    to a node the atlas does not show would be a path to nowhere.
+    **Each trail must follow its page's own rule.** The encyclopedia
+    (`edition._encyclopedia`) heads a class and nests under `kin_parent`; the atlas
+    (`edition.atlas`) heads the class of a root with no `tree_parent`, nests under
+    `geo.children`, and keeps a node only where `geo.located` holds, so the atlas trail
+    exists only where every rung is located.
 
-    A step is `{label, href, ref}`: `ref` set makes it an entity link, which
-    takes its family colour and opens in the stack like any other; the last
-    step is the entry itself, with no `href`.
+    A step is `{label, href, ref}`: `ref` set makes it an entity link; the last step is
+    the entry itself, with no `href`.
     """
     rec = store.get(ident)
     if rec is None:
@@ -1072,9 +812,8 @@ def entity_trails(ident: str, store: dict, root: Path,
 
 
 def annotation_trail(rec: dict, title: str, base: str = BASE) -> list[dict]:
-    """An annotation's one breadcrumb: the index, its class, itself. `title` is
-    the class's heading as the index prints it, so the trail and the page it
-    leads back to name the class the same way."""
+    """An annotation's one breadcrumb: the index, its class, itself. `title` is the
+    class's heading as the index prints it."""
     cls = rec["class"]
     return [{"name": "Annotations", "steps": [
         {"label": "Annotations", "href": f"{base}/annotations", "ref": ""},
@@ -1084,19 +823,11 @@ def annotation_trail(rec: dict, title: str, base: str = BASE) -> list[dict]:
 
 
 def _guarded(root: Path, write, report=None) -> dict:
-    """Run a write, then refuse it if the store no longer checks out.
+    """Run a write, then undo and refuse it if the store fails `entity check`: every
+    `@ref` in the corpus resolves against it. `write` returns its own undo.
 
-    `report` is a thunk read *after* the write survives the gate, so a caller can
-    say what the act did. `{"ok": True}` alone was indistinguishable from "it
-    worked and changed nothing", which is the answer to a different question:
-    ratifying an entity whose form no page has yet printed is a success, and a
-    reader watching for links needs to be told that rather than left to infer it.
-
-    The browser is a human acting, not a pass proposing, so it does not need
-    `--commit` — the click is the act, and git is the witness. What it does need
-    is to be unable to leave the store in a state `entity check` rejects, because
-    every `@ref` in the corpus resolves against it and a broken store breaks
-    pages nobody is looking at.
+    `report` is called only after the write survives the gate, and says what the act did
+    (ratifying a form no page prints is a success that links nothing).
     """
     undo = write()
     rep = check(root)
@@ -1110,8 +841,8 @@ def _guarded(root: Path, write, report=None) -> dict:
 
 
 def _ratify_card(ident: str, root: Path) -> dict:
-    """A card's account, `proposed` → `ratified`. No page to bring up to date: an
-    account links nothing, so `pages` is empty and `said` tells the button so."""
+    """A card's account, `proposed` → `ratified`. An account links nothing, so `pages` is
+    empty and `said` tells the button so."""
     card = cards(root).get(ident)
     if card is None:
         return {"error": f"{ident} has no account written, so nothing to ratify"}
@@ -1156,11 +887,8 @@ def _ratify(ent_id: str, root: Path) -> dict:
         return back
 
     def report() -> dict:
-        # **The same second half as `harness entity ratify`**, because there are
-        # two ways to ratify and only one of them bringing the pages up to date
-        # would leave the browser and the terminal putting the corpus in
-        # different states. `relink.refresh_pages` is the one implementation,
-        # and it runs after the gate, so a store that fails it touches no page.
+        # The same second half as `harness entity ratify`, so both leave the corpus in one
+        # state. It runs after the gate: a store that fails touches no page.
         from .relink import refresh_pages
 
         return {"pages": refresh_pages(root, load(root), [ent_id])}
@@ -1199,19 +927,9 @@ def annotation_blocks(recs: list[dict], store: dict,
                       base: str = BASE) -> list[dict]:
     """Annotation records → what a template prints.
 
-    **The link aliases are expanded before `gloss_html` sees the text**, which is
-    why this file needs no new markup rule. `inline_html` resolves
-    `entities.WIKILINK` through `_entity_link`, and that function's whole safety
-    argument is that its rule set is closed — it knows one store and renders
-    everything else as escaped text. Rewriting `[[melodiya-1974]]` into an
-    ordinary `[title](url)` first means the result goes through the `_LINK` rule
-    and the `LINK_SCHEMES` allowlist that were already here. No new path, and no
-    fourth thing marked safe: the two fields below are `gloss_html` output, which
-    is the same guarantee the gloss already carries.
-
-    `gloss_html` rather than `inline_html` because a summary may be a bullet
-    list — the music supplement is two albums and is literally that — and that
-    function already renders `- ` blocks, for the reason its docstring gives.
+    **The link aliases are expanded before `gloss_html` sees the text**, so
+    `[[melodiya-1974]]` arrives as an ordinary `[title](url)` and passes the same
+    `LINK_SCHEMES` allowlist as any other link.
     """
     from . import annotations as ann
 
@@ -1227,13 +945,10 @@ def annotation_blocks(recs: list[dict], store: dict,
             "url": f"{base}/{addresses.annotation(rec['id'])}",
             "summary_html": gloss_html(
                 ann.expand_links(rec["summary"], rows), store, base),
-            # `video` where the row's URL names one, so the shelf opens a player
-            # in the stack on the same terms the prose links do.
+            # `embed` is None unless the row's URL is a YouTube one.
             "links": [r | {"embed": youtube_embed(r["url"])} for r in rows],
             "has_full": bool(rec.get("full", "").strip()),
-            # The section ids this annotation is keyed to, so the route can put
-            # it in the narrowest one the page shows rather than around the
-            # whole text. See `place_annotations`.
+            # The section ids this annotation is keyed to, for `place_annotations`.
             "toc": [t["value"] for t in rec.get("attaches", ())
                     if t["kind"] == "toc"],
         }
@@ -1261,11 +976,10 @@ def section_marks(html: str, frags: dict[str, str],
                   levels: dict[str, int]) -> dict[str, dict]:
     """`{toc id: {start, close, level}}` for every section boundary `html` marks.
 
-    `start` is where the boundary's markup begins — the legacy span, the
-    `head-link` or the anchor itself, whichever comes first, so nothing put in
-    front of a boundary lands between its pieces. `close` is the end of the
-    element carrying the heading's fragment, which is where the section's own
-    text begins. An id no ToC entry owns is not a boundary.
+    `start` is where the boundary's markup begins: the legacy span, the `head-link` or
+    the anchor, whichever comes first. `close` is the end of the element carrying the
+    heading's fragment, where the section's own text begins. An id no ToC entry owns is
+    not a boundary.
     """
     owner = {f: tid for tid, f in frags.items()} | {tid: tid for tid in levels}
     marks: dict[str, dict] = {}
@@ -1293,27 +1007,20 @@ def place_annotations(html: str, notices: list[dict], supplements: list[dict],
     """Put each block in the **narrowest** section of this view it is keyed to:
     a notice at that section's top, a supplement at its foot.
 
-    Returns `(html, notices left, supplements left)`; what is left is the
-    caller's to set above and below the whole text, as before. `render` turns a
-    list of blocks into markup — the template's macro, so there is one
-    definition of a block.
+    Returns `(html, notices left, supplements left)`; the caller sets what is left above
+    and below the whole text. `render` turns a list of blocks into markup.
 
-    **Narrowest is the deepest ToC level among the sections the view shows**: a
-    section whose boundary `marks` holds, or one in `opened` — the view begins
-    inside it, before any boundary. Two at one depth go to the first in the text.
-    Each block is placed **once**, so an annotation keyed to a chapter and to a
-    section of it, or to two sections on one page, is never printed twice.
+    **Narrowest is the deepest ToC level among the sections the view shows**: one whose
+    boundary `marks` holds, or one in `opened`, which began before the view. Two at one
+    depth go to the first in the text. Each block is placed **once**, however many
+    sections it is keyed to.
 
-    **A section opened before the view has no top here**, so its notice stays
-    above the text, where the reader arrives. Its foot can be here: the first
-    boundary at its level or above. `keep` is the view's own division — a
-    chapter shown whole — whose top and foot *are* the text's, and which the
-    caller already sets there, after the chapter's footnotes.
+    An `opened` section has no top here, so its notice stays above the text. Its foot can
+    be here: the first boundary at its level or above. `keep` is the view's own division
+    (a chapter shown whole), which the caller sets itself.
 
-    **Why a section's notice cannot sit above the whole text.** The contents
-    panel links to the heading's fragment, which `tei_html` emits inside
-    `<article>`, so a reader following it lands below anything rendered above
-    and the notice scrolls off at exactly the moment it was written for.
+    A section's notice cannot sit above the whole text: the contents panel links to the
+    heading, so the reader would land below it and never see it.
     """
     inserts: list[tuple[int, int, int, dict]] = []   # (at, kind, seq, block)
     carry: dict[int, tuple[int, int]] = {}   # at -> the head-link span to move past it
@@ -1339,12 +1046,11 @@ def place_annotations(html: str, notices: list[dict], supplements: list[dict],
                     left[side].append(b)
                     continue
                 at = mark["close"]
-                # **A run-in head's `#` follows the notice down.** The boundary
-                # there is an empty anchor span, and the head itself is the label
-                # opening the next paragraph, so `close` falls between the link
-                # and the words it is the address of. Left in place, the link —
-                # absolute, at its static position — hung in the margin of the
-                # notice. The anchor stays above, where a contents link lands.
+                # **A run-in head's `#` follows the notice down.** The boundary there is an
+                # empty anchor span and the head opens the next paragraph, so `close`
+                # falls between the link and its words; left in place, the link would
+                # hang beside the notice. The anchor stays above, where a contents link
+                # lands.
                 link = _HEAD_LINK.search(html, mark["start"], at)
                 if link and html.endswith("</span>", 0, at):
                     carry[at] = link.span()
@@ -1353,8 +1059,7 @@ def place_annotations(html: str, notices: list[dict], supplements: list[dict],
             inserts.append((at, kind, seq, b))
     if not inserts:
         return html, left["top"], left["bottom"]
-    # Grouped by position and set in list order: inserting one at a time at one
-    # cut would reverse every block after the first.
+    # Grouped by position: inserting one at a time at one cut would reverse the blocks.
     out, prev = [], 0
     inserts.sort(key=lambda i: (i[0], -i[1], i[2]))
     for at in dict.fromkeys(i[0] for i in inserts):
@@ -1369,49 +1074,31 @@ def place_annotations(html: str, notices: list[dict], supplements: list[dict],
     return "".join(out), left["top"], left["bottom"]
 
 
-#: The two handles `tei_html` leaves in the page for the figure join to find, as
-#: it writes them — `el_figure` and `el_figref` build these strings literally, so
-#: the patterns are exact rather than tolerant. A tolerant one would go on
-#: matching after the renderer changed shape and splice into markup it no longer
-#: understands; an exact one stops matching, and `test_figure_render.py` fails.
+#: The two handles `tei_html.el_figure` and `el_figref` leave in the page for the figure
+#: join. Exact rather than tolerant: if the renderer changes shape the pattern stops
+#: matching and `test_figure_render.py` fails, instead of splicing into other markup.
 _FIGURE_OPEN = re.compile(r'<figure class="figure" data-figure="([^"]*)" data-i="(\d+)">')
 _FIGREF = re.compile(r'<a class="figref" data-fr="(\d+)" tabindex="0">(.*?)</a>',
                      re.S)
 
 
 def hang_figures(html: str, head) -> str:
-    """Replace each bare `<figure>` opening tag with `head(i, n)`.
+    """Replace each bare `<figure>` opening tag with `head(i, n)`: the document-order index
+    and the printed number, both off the tag. A falsy return leaves the tag alone.
 
-    **The join is served, not scripted.** The pictures used to be hung by
-    `edition.js` off a `STATE.figs` payload, which made them the one part of the
-    edition a reader with no script never saw — the caption read, out of an
-    adjudicated store, under a blank space. The reason for the client's half was
-    only ever the cache: `stores.render` is keyed on the TEI bytes and geometry
-    baked into that HTML would outlive a correction to `gt/fig/`. Splicing here,
-    per request, keeps that key honest and still puts the picture in the served
-    bytes.
-
-    `head` is handed the document-order index and the printed number **off the
-    tag**, not out of the caller's records, so the two handles reach the page
-    exactly as the renderer set them. Returning falsy leaves the tag alone, which
-    is what a figure the join has nothing to say about wants.
+    Spliced per request and never baked into `stores.render`'s HTML: that is cached on the
+    TEI bytes, and would outlive a correction to `gt/fig/`. Served rather than scripted,
+    so a reader without script sees the pictures.
     """
     return _FIGURE_OPEN.sub(
         lambda m: head(int(m.group(2)), m.group(1)) or m.group(0), html)
 
 
 def link_figrefs(html: str, ref) -> str:
-    """Replace each inert `<a class="figref">` with `ref(i, body)`.
-
-    `hang_figures`'s argument, for the same markup written by the same renderer:
-    a reference to a picture is a join over `gt/fig/` and the List of
-    Illustrations, and a reader with no script got a dotted underline that did
-    nothing at all. `body` is the renderer's own inline HTML for the words the
-    reference is set over and is passed through untouched — the numeral the
-    printer set, with whatever markup the page put on it.
-
-    Non-greedy to the first `</a>`, which is right because a figure reference
-    holds a number and never another anchor.
+    """Replace each inert `<a class="figref">` with `ref(i, body)`, per request for
+    `hang_figures`'s reason. `body` is the renderer's inline HTML for the words the
+    reference is set over, passed through untouched. It never holds another anchor, so
+    matching to the first `</a>` is right.
     """
     return _FIGREF.sub(
         lambda m: ref(int(m.group(1)), m.group(2)) or m.group(0), html)

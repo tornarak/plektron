@@ -1,30 +1,20 @@
 """Chapter runs: the spans `apparatus.runs()` serves a chapter as, derived.
 
-A declared run names its leaves in `edition/runs.json` because nothing else can:
-the printed Contents is six leaves because a human ruled them apparatus. A
-chapter's leaves are already said, twice over, by the book — the ToC orders the
-chapters, and each chapter's `<milestone unit="chapter">` says on which leaf it
-opens — so declaring them as well would be a third statement of one fact, and the
-first to go stale.
+A declared run names its leaves in `edition/runs.json` because nothing else can. A
+chapter's are never declared: the ToC orders the chapters, and each chapter's
+`<milestone unit="chapter">` says on which leaf it opens.
 
-**The milestone is the witness, not the folio index.** It is already re-derived
-on every `tei generate` from two printed facts (the ToC's `page_start` and the
-folio the page prints), and the generator refuses rather than guesses where the
-head is not found. The folio index answers for 280 folios of 732; the milestones
-answer for all 23 chapters. A span is then pure arithmetic over scan indices:
-from a chapter's opening leaf to the leaf before the next one opens, and a leaf
-between them that holds no text — a plate, a blank — is in the chapter because
-the binding put it there, with nothing inferred about what it is.
+**The milestone is the witness, not the folio index**, which is known for well under
+half the folios. `tei generate` derives it from two printed facts (the ToC's
+`page_start` and the folio the page prints) and refuses where the head is not found. A
+span is then arithmetic over scan indices, from a chapter's opening leaf to the leaf
+before the next one opens; a plate or blank between them is in the chapter because the
+binding put it there.
 
-**Read from the page the edition renders** (`tei_html.page_source`). Where a
-chapter *is* is a fact about the text; whether a reader may see a leaf of it is
-the view's question, and the first is not answered from the second.
-
-**Nothing is derived past a gap.** A chapter whose opener is missing, or found
-twice, gets no run — and neither does the chapter before it, whose end is the
-missing one's start. The pages stay served one at a time, which is what they were
-before chapters existed; a span that guessed its end would put one chapter's text
-under another's title, and look exactly like one that had not.
+**Nothing is derived past a gap.** A chapter whose opener is missing, or found twice,
+gets no run, and neither does the chapter before it, whose end is the missing one's
+start. Their pages are served one at a time. A guessed end would put one chapter's text
+under another's title.
 """
 from __future__ import annotations
 
@@ -47,9 +37,8 @@ KIND = "chapter"
 LEVEL = 1
 
 _MS = f"{{{TEI_NS}}}milestone"
-#: Text before a milestone *on its own leaf*, in the body. The teiHeader is on the
-#: `preceding::` axis too and has to be cut off, and a comment's text is not a
-#: text node, so the generator's own notes never count.
+#: Text before a milestone *on its own leaf*, in the body: the teiHeader is on the
+#: `preceding::` axis too. A comment's text is not a text node and never counts.
 _BEFORE = etree.XPath("preceding::text()[normalize-space()][ancestor::t:body]",
                       namespaces={"t": TEI_NS})
 
@@ -69,9 +58,8 @@ def milestones(root: Path = Path("."), sources: dict[str, Path] | None = None
                ) -> dict[str, list[dict]]:
     """`{toc id: [{"ref", "shared"}, …]}` for every milestone in the text.
 
-    A list, because the gate's question is whether there is exactly one. `shared`
-    says the leaf carries text *before* the milestone — the previous division's
-    tail — which is what makes a leaf belong to two chapters.
+    A list, because the gate's question is whether there is exactly one. `shared` says
+    the leaf carries text *before* the milestone, and so belongs to two chapters.
     """
     root = Path(root)
     out: dict[str, list[dict]] = {}
@@ -89,10 +77,8 @@ def milestones(root: Path = Path("."), sources: dict[str, Path] | None = None
 
 def level(root: Path) -> int:
     """The ToC level a text reads as runs: `edition/runs.json` `chapter_level`,
-    else `LEVEL`. *The Chukchee*'s chapters are its level 1. The 1900
-    *Materials*' level 1 is three Sections of up to 230 pages, and the unit a
-    reader reads whole is the numbered text, its level 2 — so that book
-    declares it."""
+    else `LEVEL`. The 1900 *Materials* declares 2: the unit a reader reads whole is the
+    numbered text, and its level 1 is Sections of up to 230 pages."""
     import json
     p = Path(root) / "edition" / "runs.json"
     if p.exists():
@@ -117,10 +103,9 @@ UNTITLED = {"ru": "[безъ заглавія]"}
 
 def shown(e: dict, lang: str = "en") -> dict:
     """`e` with the titles a reader is shown: the print's, or for an entry the
-    print gives no title (`131.`, the Section III retellings), the edition's
-    bracketed pair. **For display only.** The store keeps the empty title, and so
-    must everything spelled from it: a run's address and a heading's fragment
-    (`slug`, `fragments`) take the entry as it is, so no link moves."""
+    print gives no title (`131.`, the Section III retellings), the edition's bracketed
+    pair. **For display only.** A run's address and a heading's fragment (`slug`,
+    `fragments`) take the entry as the store has it, so no link moves."""
     if (e.get("title") or "").strip() or (e.get("title_en") or "").strip():
         return e
     if lang == "en":
@@ -144,9 +129,8 @@ def _titles(e: dict, lang: str) -> tuple[str, str]:
 
 # ------------------------------------------------------------ readable addresses
 
-#: Deleted outright rather than turned into a separator: the two apostrophes, as
-#: `addresses.ascii_letters` deletes the marks. `Ke'let` is one word, and
-#: `Taˊn˙ñɪn` too.
+#: Deleted outright rather than turned into a separator, as `addresses.ascii_letters`
+#: deletes the marks: `Ke'let` is one word.
 _DROP_CHARS = frozenset({"'", "’"})
 #: A word of an address: ASCII letters and digits only. Whatever `ascii_letters`
 #: could not read separates words rather than surviving into the path.
@@ -158,14 +142,12 @@ def slugify(text: str) -> str:
 
     The notation read in ASCII (`addresses.ascii_letters`, the table a lexicon
     stem uses), lowercase, apostrophes deleted, and every run of what is not an
-    ASCII letter or digit one `-`. So a slug is always in `addresses.SAFE`: a
-    fragment ends up in a URL someone copies and in an epub's ids, and `ɪ` there
-    percent-encodes.
+    ASCII letter or digit one `-`. So a slug is always in `addresses.SAFE`, for URLs and
+    epub ids.
 
-    **An address, not a reading.** It asserts no glyph, and a Tier-1 form with its
-    marks stripped is not a form, so a slug is never displayed as text. It is one
-    rule for every readable address, the chapter's path and a heading's fragment
-    alike, so the two cannot drift apart.
+    **An address, not a reading.** A Tier-1 form with its marks stripped is not a form,
+    so a slug is never displayed as text. One rule for every readable address, the
+    chapter's path and a heading's fragment alike.
     """
     s = addresses.ascii_letters(text).lower()
     s = "".join(c for c in s if c not in _DROP_CHARS)
@@ -173,9 +155,8 @@ def slugify(text: str) -> str:
 
 
 def _parts(entry: dict) -> tuple[str, ...]:
-    # **Below a chapter, the entry's own printed number leads the title**: the
-    # 1900 *Materials* titles nos. 4 and 5 both «Разсказъ.», and two runs at one
-    # address is one run unreachable. The chapter keeps its number in the roman.
+    # Below a chapter, the entry's own printed number leads the title: the 1900
+    # *Materials* titles nos. 4 and 5 both «Разсказъ.». A chapter's is in the roman.
     title = entry.get("title") or ""
     if (entry.get("level") or 0) > 1 and entry.get("number"):
         title = f"{entry['number']} {title}"
@@ -187,10 +168,9 @@ def slug(entry: dict) -> str:
     """A chapter's path under `/chapter/`, `xii/religious-ideas`: its roman, then
     its title.
 
-    **The roman is a segment of its own**, so `/chapter/xii` is the chapter by
-    number, and the half that does not move: `toc.json` is amended apparatus, so
-    the title can change under a link, and the route resolves on the roman and
-    sends any other spelling to this one.
+    **The roman is a segment of its own**, the half that does not move: `toc.json` is
+    amended apparatus, so a title can change under a link, and the route resolves on the
+    roman and sends any other spelling to this one.
     """
     return "/".join(_parts(entry))
 
@@ -230,26 +210,19 @@ def fragments(toc: list[dict]) -> tuple[dict[str, str], list[dict]]:
     """`({toc id: fragment}, collisions)` — the id each heading carries in the HTML.
 
     A chapter's fragment is its `heading`, and anything else's is its title's. **Unique
-    across the whole ToC**, because a chapter page renders its neighbour's tail and
-    `/page/` renders whatever heads a leaf holds, so any two of them can share a
-    document.
+    across the whole ToC**, because a chapter page renders its neighbour's tail, so any
+    two of them can share a document.
 
-    **A collision is resolved by structure, never by order.** Every entry of a
-    colliding group climbs one ancestor together, prefixing that ancestor's own
-    title slug — and a chapter's carries its roman, so twins in two chapters always
-    part. The rounds repeat over the whole map, so a qualified fragment that lands
-    on another entry's is a collision too. What still collides once it has no
-    ancestor left keeps its toc id, which no slug can equal, and is reported: two
-    headings given one address by a tie-break would look exactly like one that
-    had a single home.
+    **A collision is resolved by structure, never by order.** Every entry of a colliding
+    group climbs one ancestor together, prefixing that ancestor's own title slug (a
+    chapter's carries its roman). The rounds repeat over the whole map, so a qualified
+    fragment that lands on another entry's is a collision too. What still collides with
+    no ancestor left keeps its toc id, which no slug can equal, and is reported.
     """
     entries = [e for e in toc if e.get("id")]
     parents = _parents(entries)
-    # **A printed number is part of the address**, as a chapter's roman is: the
-    # 1900 Materials prints 168 numbered items, dozens of them titled only
-    # «Сказка.», and the number is the one thing the book itself tells them
-    # apart by. One item prints no title at all (no. 168). The Chukchee numbers
-    # only its chapters, which take `heading` above, so none of its addresses move.
+    # A printed number is part of the address, as a chapter's roman is: dozens of the 1900
+    # Materials' items are titled only «Сказка.», and no. 168 prints no title at all.
     base = {e["id"]: (heading(e) if e.get("level") == LEVEL
                       else "-".join(p for p in (str(e.get("number") or "").lower(),
                                                 slugify(e.get("title") or "")) if p))
@@ -288,9 +261,8 @@ def neighbours(root: Path, cid: str) -> tuple[dict | None, dict | None]:
     """The chapters the ToC sets either side of this one, each `{id, title, url,
     heading}`, the last its heading's fragment.
 
-    **The ToC's and not the next run's**, and a neighbour may have no run: the list
-    of derived chapters closes over a gap, so its neighbour would be a chapter
-    further off, and its title would go on text that is not its own.
+    **The ToC's and not the next run's**, and a neighbour may have no run: the list of
+    derived chapters closes over a gap, so its neighbour could be a chapter further off.
     """
     from .layout import lang
     prose = lang(Path(root))
@@ -300,8 +272,7 @@ def neighbours(root: Path, cid: str) -> tuple[dict | None, dict | None]:
              for e in _in_toc(Path(root))]
     at = next((i for i, e in enumerate(order) if e["id"] == cid), None)
     if at is None:
-        # A declared run (`declared`: front matter) stands outside the ToC's
-        # chapters, so the ToC names no neighbour for it.
+        # A declared run (`declared`) stands outside the ToC's chapters.
         return None, None
     return (order[at - 1] if at > 0 else None,
             order[at + 1] if at + 1 < len(order) else None)
@@ -318,8 +289,7 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
         head_shared   its first leaf opens with the previous chapter's tail
         tail_shared   its last leaf goes on into the next chapter
 
-    `problems` is one row per chapter left underived, and why. It is the gate's
-    to report; the view serves those pages one at a time.
+    `problems` is one row per chapter left underived, and why.
     """
     from .layout import lang
     from .zones import load_splits
@@ -329,9 +299,8 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
     chapters = _in_toc(root)
     sources = _sources(root)
     found = milestones(root, sources)
-    # The last leaf of each part that holds any text. The last chapter of a part
-    # ends there: what follows it is the binding's (blanks, the back cover), and a
-    # chapter claiming those would be claiming leaves nothing places in it.
+    # The last leaf of each part that holds any text. The part's last chapter ends there:
+    # what follows is the binding's (blanks, the back cover).
     last: dict[int, int] = {}
     for ref in sources:
         part, idx = parse_ref(ref)
@@ -373,10 +342,9 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
             if npart == part:
                 tail_shared = succ["shared"]
                 end = nidx if tail_shared else nidx - 1
-                # **A title page before the next opener is the next division's**,
-                # not this chapter's tail: `Отдѣлъ II.` (1-213) was the last leaf of
-                # text 48. Covers and blanks at the end come off the span; the
-                # index lists them with the division they open.
+                # A title page before the next opener is the next division's, not this
+                # chapter's tail (1-213, `Отдѣлъ II.`), so covers and blanks at the end
+                # come off the span; the index lists them with the division they open.
                 while (not tail_shared and end > start
                        and splits.get(f"{part}-{end:03d}") in ("cover", "blank")):
                     end -= 1
@@ -408,10 +376,9 @@ def declared(root: Path) -> list[dict]:
 
     **For the text no milestone can open**: front matter sits at ToC level 0,
     which produces no milestone by design, and Salemann's foreword in the 1900
-    *Materials* is in no ToC at all. So its leaves are named, as an apparatus run
-    names its own, and it serves as a chapter does: one document, leaf breaks
-    marked, a paragraph the turn cut joined. `title` is what the page prints
-    (empty where it prints none), `title_en` the English the run is listed by.
+    *Materials* is in no ToC at all. So its leaves are named, and it serves as a chapter
+    does. `title` is what the page prints (empty where it prints none), `title_en` the
+    English the run is listed by.
     """
     import json
     p = Path(root) / "edition" / "runs.json"

@@ -1,16 +1,10 @@
 {% extends "edition/base.html" %}
 {% block title %}{{ asked }} — {{ work.short }}{% endblock %}
 
-{# The locator's two miss shapes, and both are answers rather than errors.
-
-   `nearest` is the common one: only pages that have been read record what page
-   they are, so most of the book's 732 folios have no witness yet. Nothing here
-   interpolates a ref from the neighbours — a redirect is a resolution, and the
-   whole reason this page exists is to refuse to make one up.
-
-   `candidates` is the rarer and more interesting one: two pages claiming one
-   folio at the same rank. That is a finding, not a tie to break, so both are
-   shown and neither is followed. #}
+{# The locator's two misses. `nearest`: no page records this folio, and a ref must never be
+   interpolated from the neighbours. `candidates`: two pages claim one folio at the same
+   rank, which is a finding and not a tie to break, so both are shown and neither is
+   followed. #}
 {% block main %}
 <div id='primary'>
 <h1 class='view-title'>{{ asked }}</h1>

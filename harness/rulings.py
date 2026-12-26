@@ -1,67 +1,49 @@
 """The editor's rulings over the generator — each question a page raises that no
 rule can decide, answered once, in a text's `rulings/`.
 
-**`rulings/` is not `config/`.** `config/` tunes a pass; a ruling is a judgement
-about the book, keyed by what it judges, at the rank of whoever made it, and the
-generator joins it into every page. Not `gt/` either, which holds the artifact
-reproduced and human-checked: a ruling may be a model's proposal.
-
-**A ruling is about the thing it judges, not about a page**, and that is what
-lets it outlive regeneration: a ruling here is read on every run, so a
-regenerated page carries it by construction (`docs/decisions.md`, "The TEI is a
-join, and collation is not a pass").
+Not `config/`, which tunes a pass, nor `gt/`, which is human-checked: a ruling is a
+judgement about the book, at the rank of whoever made it, and may be a model's. The
+generator reads every one on each run, so a regenerated page carries it
+(`docs/decisions.md`, "The TEI is a join, and collation is not a pass").
 
 Each kind is one markdown table, keyed by what it judges:
 
-- `hyphens.md` — `| token | ruling | note |`, ruling `close` or `keep`. A
-  line-end hyphen the corpus cannot decide: it sets neither spelling away from a
-  line end, or both. The scan cannot decide it either, the hyphen standing at the
-  line end by definition, so the ruling is about the *word*, matched without
-  regard to case, and holds wherever the word breaks. Ruling `join` is the
-  other case: a word broken at a line end with no hyphen printed, which only a
-  human can see is one word; the row spells it whole.
-- `notes.md` — `| ref | line | ruling | note |`, ruling `continues`. Foot-text
-  running over from the previous page, keyed by its first line's ALTO `@ID`,
-  which `gt/ocr/` never renumbers.
-- `blocks.md` — `| ref | first | last | kind | status | by | seen | note |`, kind
-  `p`, `quote`, `paraphrase`, `title`, `heading` or `attribution`. What a
-  `MainZone-Other` band is, keyed by its first and last line `@ID`. **It
-  carries a rank, as the language tables do**: `status` says proposed or
-  ratified and the page writes `#llm` or `#gt`, `by` names who proposed it, and
-  `seen` hashes what the band held when it was ruled, so a band edited since is
-  listed for a second look (`band_seen`).
+- `hyphens.md` — `| token | ruling | note |`, ruling `close` or `keep`: a line-end
+  hyphen neither the corpus nor the scan can decide. The ruling is about the *word*,
+  case ignored, and holds wherever it breaks. `join` is a word broken at a line end
+  with no hyphen printed; the row spells it whole.
+- `notes.md` — `| ref | line | ruling | note |`, ruling `continues`: foot-text running
+  over from the previous page, keyed by its first line's ALTO `@ID`, which `gt/ocr/`
+  never renumbers.
+- `blocks.md` — `| ref | first | last | kind | status | by | seen | note |`: what a
+  `MainZone-Other` band is (`BLOCK_KINDS`), keyed by its first and last line `@ID`.
+  `status` is its rank, `#llm` or `#gt` on the page; `by` says who proposed it; `seen`
+  hashes what the band held when it was ruled (`band_seen`).
 
-**An anchor that no longer resolves applies to nothing**, and the question it
-answered comes back: a note ruling whose line no longer heads a markerless note
-is simply not consulted, so the page asks again. A ruling cannot go stale in
-front of a reader; it can only stop applying.
+**An anchor that does not resolve applies to nothing**, and the question it answered
+comes back on the page (`DEAD_COSTS` has the exceptions).
 
-Malformed tables raise rather than skip a row, because a ruling silently dropped
-reads exactly like a question nobody answered.
+Malformed tables raise rather than skip a row: a ruling silently dropped reads like a
+question nobody answered.
 
-**Languages are the one kind that is not the text's**, and so live in the
-workspace's `rulings/languages/`, read through `layout.shared` like any store a
-text shares: the same form in another of the author's books is the same word.
+**Languages are the workspace's, not the text's** (`rulings/languages/`, through
+`layout.shared`): the same form in another of the author's books is the same word.
 `forms.md` rules a form wherever it stands —
-`| form | lang | by | word | gloss | gloss-note | note |`, the middle three
-optional (below); a form of several words is a phrase (`phrases`) — and
-`overrides.md` rules one occurrence,
-`| page | line | form | lang | by | note |`, the page book-qualified
-(`chukchi-1-044`) because the store is shared. `by` is whose ruling it is,
-`llm` or `ed`, and the rank the TEI carries follows it. No row-by-row review is
-coming: a model's row stands at `#llm`, and the editor rules only the forms a
-reader finds wrong (`docs/decisions.md`, "A model's language ruling stands").
-`lang` is one of:
+`| form | lang | by | word | gloss | gloss-note | note |`, the middle three optional
+(`_OPTIONAL`); a form of several words is a phrase (`phrases`). `overrides.md` rules one
+occurrence, `| page | line | form | lang | by | note |`, the page book-qualified
+(`chukchi-1-044`) because the store is shared. The rank the TEI carries follows `by`,
+`llm` or `ed`. A model's row stands at `#llm` with no review coming (`docs/decisions.md`,
+"A model's language ruling stands"). `lang` is one of:
 
 - a `langs.py` code — the form is a word of that language;
-- **several codes, space-separated** (`ckt kpy`) — the book gives it as a word of
-  each, as it does `taˊn˙ñɪtan`, which "both tribes call each other". TEI's
-  `xml:lang` holds one tag, so the page says `mul` and this store says which;
-- **`und`** — the contexts were read and the book does not settle it. Not the same
-  as no row, which means nobody has looked;
-- **`mul`** — translingual: used across the region's languages and owned by none,
-  as the dog-driving calls are (the editor, 2026-12-23). The page says `mul` for
-  this and for several codes alike;
+- **several codes, space-separated** (`ckt kpy`) — the book gives it as a word of each,
+  as it does `taˊn˙ñɪtan`. `xml:lang` holds one tag, so the page says `mul` and this
+  store says which;
+- **`und`** — the contexts were read and the book does not settle it. No row at all
+  means nobody has looked;
+- **`mul`** — translingual: used across the region's languages and owned by none, as the
+  dog-driving calls are. The page says `mul` here too;
 - **`none`** — not a foreign form at all (`Döring`), set as plain text.
 """
 from __future__ import annotations
@@ -90,16 +72,12 @@ LANG_FORMS = "forms.md"
 LANG_OVERRIDES = "overrides.md"
 #: The ruling that a detected form is not foreign: the generator sets it as text.
 NOT_FOREIGN = "none"
-#: BCP-47's undetermined and multiple-languages codes. `und` is written in a
-#: ruling; `mul` never is — it is what the page says for a ruling of several codes.
+#: BCP-47's undetermined and multiple-languages codes. `mul` in a ruling is a
+#: translingual form; on the page it also stands for a ruling of several codes.
 UNDETERMINED, SEVERAL = "und", "mul"
 LANG_STATUSES = ("proposed", "ratified")
-#: **Who ruled a language row, as its table spells it** — the `by` column:
-#: `llm`, a model's reading, standing at `#llm` with no review coming to raise
-#: it; `ed`, the editor's own ruling. The tables say *whose* because that is the
-#: whole of what the column records now (`docs/decisions.md`, "A model's language
-#: ruling stands"); a status of `proposed` read as a queue nobody would work.
-#: Read into the rank's two words, which every consumer of these stores reads.
+#: Who ruled a language row, as its `by` column spells it, to the rank's word that
+#: every consumer of these stores reads: `llm` a model, `ed` the editor.
 LANG_BY = {"llm": "proposed", "ed": "ratified"}
 BY_OF = {v: k for k, v in LANG_BY.items()}
 
@@ -108,9 +86,8 @@ def _by(cell: str) -> str:
     """A `by` cell as the rank's word; anything else stays unreadable, so the
     row is refused rather than read as `proposed`."""
     return LANG_BY.get(cell, f"by {cell!r}")
-#: The rank a ruled language carries in the TEI. A proposal is a model's work
-#: awaiting ratification; a ratified ruling is transcluded from this store and
-#: re-derived from it by `validate` on every run.
+#: The rank a ruling carries in the TEI. `validate` re-derives a `#gt` from this store
+#: on every run.
 LANG_RANK = {"proposed": "#llm", "ratified": "#gt"}
 
 
@@ -165,17 +142,16 @@ def hyphens(root: Path = Path(".")) -> dict[str, bool]:
 
 
 def hyphen_joins(root: Path = Path(".")) -> frozenset[str]:
-    """The casefolded words `rulings/hyphens.md` rules `join`: a word the print
-    breaks at a line end **with no hyphen at all**, `ђоон` / `каlе́` (1-370),
-    which nothing on the line can tell from two words. `detectors.joined_words`
-    rejoins it as the row spells it, its own hyphen and all."""
+    """The casefolded words `rulings/hyphens.md` rules `join`: broken at a line end
+    **with no hyphen at all**, `ђоон` / `каlе́` (1-370). `detectors.joined_words`
+    rejoins each as the row spells it, its own hyphen and all."""
     return frozenset(k for k, r in _hyphen_table(root).items() if r == "join")
 
 
 def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
     """`{(ref, line @ID)}` for every note ruled foot-text running over from the
-    previous page, from `rulings/notes.md`. Both halves are matched, so a ruling
-    reaches only the page it names, whatever shape that page's ids have."""
+    previous page, from `rulings/notes.md`. Match both halves: an `@ID` alone names
+    no page."""
     path = Path(root) / DIR / NOTES
     out: set[tuple[str, str]] = set()
     for no, (ref, line, ruling, _note) in _rows(path, 4):
@@ -251,11 +227,9 @@ def set_seam(root: Path, ref: str, ruling: str, note: str, by: str = "ed",
             "by": by, "note": note, "committed": commit}
 
 
-#: The source's own errors, corrected. **Not a misread**: what the recognizer
-#: got wrong is a `gt/ocr/` correction, and `gt/` keeps what the page prints. A
-#: misprint stays printed in `<sic>`, and the correction stands beside it in
-#: `<corr>` at the row's rank, so the edition never silently says what Bogoras
-#: did not.
+#: The source's own errors, corrected. **Not a misread**, which is a `gt/ocr/`
+#: correction; `gt/` keeps what the page prints. The misprint stays in `<sic>`, the
+#: correction beside it in `<corr>` at the row's rank.
 ERRATA = "errata.md"
 _ERRATA_HEADER = "| ref | line | printed | corrected | status | by | note |"
 
@@ -276,11 +250,10 @@ def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
     """`{(ref, line @ID, printed): Erratum}` from `rulings/errata.md` —
     `| ref | line | printed | corrected | status | by | note |`.
 
-    **Keyed by the line and the printed string**, as a language override is, so
-    re-cutting a band moves nothing and correcting the line in `gt/ocr/` until it
-    no longer prints the string leaves the row reaching nothing, which `tei
-    rulings` reports. The printed string must stand once on its line: twice, and
-    the row could mean either."""
+    Keyed by the line and the printed string, so re-cutting a band moves nothing, and
+    a line corrected in `gt/ocr/` until it does not print the string leaves the row
+    dead, which `tei rulings` reports. The printed string must stand once on its line:
+    twice, and the row could mean either."""
     path = Path(root) / DIR / ERRATA
     return _errata_table(path.read_text(encoding="utf-8") if path.exists() else "",
                          path.name)
@@ -355,11 +328,9 @@ def set_erratum(root: Path, ref: str, line: str, printed: str, corrected: str,
 
 
 #: Two printed lines the compositor set the wrong way round. **Not a misread**:
-#: `gt/ocr/` keeps the lines in the order the page prints them, which is the
-#: order a reader of the paper meets them. The page keeps that order too, each
-#: line in a `<seg>`, and a `<listTranspose>` beside them says the text reads the
-#: second first; the reading view sets them so, with a lettered note giving the
-#: print's order.
+#: `gt/ocr/` and the page both keep the print's order, each line in a `<seg>`, and a
+#: `<listTranspose>` says the text reads the second first; the reading view sets them
+#: so, with a lettered note giving the print's order.
 TRANSPOSITIONS = "transpositions.md"
 _TRANSPOSE_HEADER = "| ref | first | second | status | by | note |"
 
@@ -379,11 +350,10 @@ def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transpo
     """`{(ref, first @ID, second @ID): Transposition}` from
     `rulings/transpositions.md`: `| ref | first | second | status | by | note |`.
 
-    **Keyed by the two lines' ALTO `@ID`s**, an erratum's way: re-cutting a band
-    moves nothing. `first` is the line the print sets above, `second` the one
-    below it, and the text reads `second` then `first`. The two must be
-    consecutive lines of one block, which the generator checks; a row whose lines
-    are not reaches nothing, and `tei rulings` says so."""
+    `first` is the line the print sets above, `second` the one below it, and the text
+    reads `second` then `first`. They must be consecutive lines of one block, which
+    the generator checks; a row whose lines are not is dead, and `tei rulings` says
+    so."""
     path = Path(root) / DIR / TRANSPOSITIONS
     return _transpositions_table(
         path.read_text(encoding="utf-8") if path.exists() else "", path.name)
@@ -391,8 +361,8 @@ def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transpo
 
 def _transpositions_table(text: str, name: str
                           ) -> dict[tuple[str, str, str], Transposition]:
-    """`transpositions`' rows, parsed out of the table's text, for `errata`'s
-    reason: a writer checks the table it is about to write."""
+    """`transpositions`' rows, parsed out of the table's text, so a writer can check a
+    table before anything is on disk."""
     out: dict[tuple[str, str, str], Transposition] = {}
     for no, (ref, first, second, status, by, note) in _table_rows(text, name, 6):
         where = f"{name}:{no}"
@@ -454,12 +424,10 @@ def set_transposition(root: Path, ref: str, first: str, second: str, note: str =
 
 #: **What one occurrence of an entity's form means**, where no rule may say: the
 #: alias is `auto: no` (*bear*, the animal or the verb), several entries claim it,
-#: or the form stands inside a longer native name. Keyed as a language override
-#: is, by the page, the line's `@ID` and the form as the page sets it, so a
-#: re-cut band moves nothing and a corrected line that no longer sets the form
-#: leaves the row reaching nothing, which `tei rulings` reports. `entity` is the
-#: entry it means (`class:slug`), or `none`: not a mention of anything the store
-#: holds (the verb *to bear*, *Mäˊᵋmi* inside *Mäˊᵋmi-piˊlhɪn*).
+#: or the form stands inside a longer native name. Keyed by the page, the line's
+#: `@ID` and the form as the page sets it. `entity` is the entry it means
+#: (`class:slug`), or `none`: not a mention of anything the store holds (the verb
+#: *to bear*, *Mäˊᵋmi* inside *Mäˊᵋmi-piˊlhɪn*).
 OCCURRENCES = "occurrences.md"
 _OCCURRENCES_HEADER = "| ref | line | form | entity | status | by | note |"
 _ENTITY_ID = re.compile(r"[a-z]+:[a-z0-9][a-z0-9-]*")
@@ -515,17 +483,14 @@ def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence
 
 
 BLOCKS = "blocks.md"
-#: What a `MainZone-Other` band may be ruled. The store's catch-all declines to
-#: tell a heading from a table from verse; these are the shapes a rule can then
-#: write without reading the page. `attribution` is the informant line a text is
-#: told by (`Told by Qoˊtêrg̣ɪn (man) …`), the shape the 1900 *Materials*' rule
-#: already writes. `paraphrase` is another author's matter in Bogoras's words,
-#: set in the extracts' small type and cited by a note (`2-054`, Jochelson) — a
-#: `<quote type="indirect">`, so it is never read as the source's own words.
-#: `title` is the work's own title where its text begins (`1-021`'s `THE
-#: CHUKCHEE.`), which outranks every heading in it and is none of the ToC's.
-#: A table, a gloss list and verse are not here: building rows, entries or lines
-#: is a reading of the scan, and is a structure patch (`PATCHES` below).
+#: What a `MainZone-Other` band may be ruled: the shapes a rule can write without
+#: reading the page. `attribution` is the informant line a text is told by (`Told by
+#: Qoˊtêrg̣ɪn (man) …`). `paraphrase` is another author's matter in Bogoras's words, set
+#: in the extracts' small type and cited by a note (`2-054`, Jochelson) — a
+#: `<quote type="indirect">`, so it is never read as the source's own words. `title`
+#: is the work's own title where its text begins (`1-021`'s `THE CHUKCHEE.`), which
+#: outranks every heading in it and is none of the ToC's. A table, a gloss list or
+#: verse is a reading of the scan, so a structure patch (`PATCHES` below).
 BLOCK_KINDS = ("p", "quote", "paraphrase", "title", "heading", "attribution")
 #: Who proposed a block ruling. `ed` is the editor's own act; a model names
 #: itself, so a rewritten contract can find what it ruled under the old one.
@@ -548,10 +513,9 @@ class BlockRuling:
 def band_seen(lines: list[tuple[str, str]]) -> str:
     """A band's identity as ruled: its lines' `@ID`s and text, in order.
 
-    **A juncture, not an anchor.** The anchor is the first and last `@ID` and
-    decides whether a ruling applies; this decides whether someone looks again.
-    A typo fixed inside a quotation leaves it a quotation, so a ruling whose band
-    has moved still applies, and `tei rulings` lists it as moved."""
+    Not the anchor, which is the first and last `@ID` and decides whether a ruling
+    applies. This decides whether someone looks again: a ruling whose band has moved
+    still applies, and `tei rulings` lists it as moved."""
     import hashlib
     h = hashlib.sha256()
     for line_id, text in lines:
@@ -563,11 +527,10 @@ def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
     """`{(ref, first line @ID, last line @ID): BlockRuling}` from
     `rulings/blocks.md` — `| ref | first | last | kind | status | by | seen | note |`.
 
-    **Keyed by the band's two end lines**, which `gt/ocr/` never renumbers and
-    `gt/zones/` cannot move without moving them: re-cut the band and the ruling
-    applies to nothing, and the band asks again (the editor's ruling on keying
-    a zone-kind ruling, 2026-12-18). A zone's own id is re-minted on every save
-    and is no anchor. `ed` is a human's act and so is never `proposed`.
+    Keyed by the band's two end lines, which `gt/ocr/` never renumbers: re-cut the band
+    and the ruling applies to nothing, and the band asks again. A zone's own id is
+    re-minted on every save and is no anchor. `ed` is a human's act and so is never
+    `proposed`.
     """
     path = Path(root) / DIR / BLOCKS
     out: dict[tuple[str, str, str], BlockRuling] = {}
@@ -596,34 +559,28 @@ def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
 
 
 #: Structure patches: a `MainZone-Other` band's table, list, verse or dialogue,
-#: one TEI file each, named by the band's first line `@ID`. **In `tei/`, not
-#: here**: a patch is TEI and sits beside the corpus header, the other authored
-#: TEI the generator draws on; tracked, where the pages beside it are not.
+#: one TEI file each, named by the band's first line `@ID`. Tracked, unlike the pages
+#: beside them in `tei/`.
 PATCHES = "tei/patches"
 TEI_NS = "http://www.tei-c.org/ns/1.0"
-#: What a patch may set at its top. At least one must be structure: a band that
-#: is a paragraph, a quotation or a heading is a `blocks.md` row, which needs
-#: no reading of the scan.
-#: `closer` is what a preface closes with, its `signed` name and its
-#: `dateline` (`1-016`): TEI's shape for them, which must end the page's body.
+#: What a patch may set at its top. At least one must be structure: a band that is only
+#: a paragraph, a quotation or a heading is a `blocks.md` row. `closer` is what a preface
+#: closes with, its `signed` name and `dateline` (`1-016`); it must end the page's body.
 PATCH_STRUCTURE = ("table", "list", "lg", "sp", "closer")
 PATCH_TOP = (*PATCH_STRUCTURE, "p", "quote")
-#: Every element a patch may hold. **None of the generator's own** — no
-#: `<foreign>`, `<rs>`, `<ref>`, `<note>`, `<lb>`: links, forms and note markers
-#: are the stores' and the rule's, and the generator writes them into the
-#: patch's cells. A patch says where the text breaks, never what it says.
+#: Every element a patch may hold. **None of the generator's own** (`<foreign>`, `<rs>`,
+#: `<ref>`, `<note>`, `<lb>`), which it writes into the patch's cells itself. A patch
+#: says where the text breaks, never what it says.
 PATCH_ELEMENTS = frozenset((*PATCH_TOP, "row", "cell", "head", "item", "label",
                             "l", "speaker", "trailer", "seg", "signed",
                             "dateline"))
 #: `xml:id`, in Clark notation, as lxml keys it.
 PATCH_XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
-#: Attributes a patch may write. No `@resp` or `@source`: the rank and the
-#: provenance are the generator's to write, from the patch's own `status` and
-#: file. No `@xml:lang`: a language is `rulings/languages/`'. **An id and a pointer
-#: at it, on a `<seg>` only**: an interlinear gloss is a `<seg corresp="#w4">`
-#: set under the source word `<seg xml:id="w4">`, which says what lines up with
-#: what and nothing about the words. The id is the patch's own. The generator
-#: makes it the page's (`ids`' scheme) once the page is built.
+#: Attributes a patch may write. No `@resp` or `@source`, which the generator writes from
+#: the patch's `status` and file; no `@xml:lang`, which is `rulings/languages/`'. An id
+#: and a pointer at it stand on a `<seg>` only: an interlinear gloss is a
+#: `<seg corresp="#w4">` under the source word `<seg xml:id="w4">`. The id is local to
+#: the patch; the generator makes it the page's (`ids`' scheme).
 PATCH_ATTRS = frozenset(("n", "type", "rend", "role", "rows", "cols",
                          PATCH_XML_ID, "corresp"))
 _SEG_ONLY = (PATCH_XML_ID, "corresp")
@@ -660,10 +617,9 @@ def patches(root: Path = Path(".")) -> dict[tuple[str, str, str], Patch]:
 
     Each file is one `<patch>` in the TEI namespace, carrying the band's anchor
     and the rank as attributes — `ref first last seen status by`, and an
-    optional `note` — and holding the TEI the band is. **Anchored as a block
-    ruling is**, by the band's end lines, so a re-cut band finds no patch and
-    asks again. Whether the patch's text is the band's is not checked here, it
-    is checked where the band is: `patch.splice`, on every run."""
+    optional `note` — and holding the TEI the band is. Anchored as a block ruling is,
+    by the band's end lines. Whether the patch's text is the band's is not checked
+    here but in `patch.splice`, on every run."""
     d = patch_dir(root)
     out: dict[tuple[str, str, str], Patch] = {}
     if not d.is_dir():
@@ -738,9 +694,8 @@ def load_patch(path: Path, where: str) -> tuple[tuple[str, str, str], Patch]:
 
 
 def _check_pointers(els, where: str) -> None:
-    """A patch's ids and pointers close over the patch: every id a plain local
-    name, used once; every `@corresp` naming one of them; every id named. An
-    id nothing points at is dead surface, as `ids` holds it on a page."""
+    """Raise unless a patch's ids and pointers close over the patch: every id a plain
+    local name, used once and pointed at; every `@corresp` naming one of them."""
     ids: set[str] = set()
     named: set[str] = set()
     for el in (e for k in els for e in k.iter() if isinstance(e.tag, str)):
@@ -771,10 +726,8 @@ def lang_dir(root: Path = Path(".")) -> Path:
 def _lang_row(path: Path, no: int, form: str, lang: str, status: str) -> str:
     """Check one row; return its `lang` with the codes single-spaced.
 
-    One code, or several — each a language, none repeated, and none of the
-    answers that are not languages (`und`, `none`, `mul`). `und`, `none` and `mul`
-    stand alone: `mul` written in a row is *translingual*, a form no one language
-    owns (the dog-driving calls, 1-147); several codes are a word of each."""
+    One code, or several, each a language and none repeated. `und`, `none` and `mul`
+    stand alone; `mul` in a row is *translingual* (the dog-driving calls, 1-147)."""
     codes = lang.split()
     alone = len(codes) == 1 and (codes[0] == NOT_FOREIGN or codes[0] in LANGS)
     several = len(codes) > 1 and len(set(codes)) == len(codes) and all(
@@ -795,21 +748,16 @@ def tei_lang(lang: str) -> str:
     return SEVERAL if len(lang.split()) > 1 else lang
 
 
-#: **What a form means, apart from what language it is.** Optional columns,
-#: the table's own header saying which it has, always in this order between
-#: `status` and `note`. `word` names the row's headword where this spelling is
-#: a variant of another the table holds — `Kukuˊlpɪn` for `Kukuˊlpin`, `Čeˊwin`
-#: for `Čeˊwɪn`, the printer's `На́рђынен` for `Ӈа́рђынен` — and the headword's
-#: own `word` is blank, so a word is one row and its spellings point at it.
-#: `gloss` is the page's words for the form, copied as printed: one piece bare
-#: (`rich in reindeer`, the page's quote marks dropped), several with the
-#: page's marks round each so they stay apart (`“people,” “folk”`).
-#: `gloss-note` is the row-writer's own words on what the form is, from what
-#: the page says round it. A form is glossed when either is filled, on its own
-#: row or its word's. **All three are `#llm` whatever the row's status**:
-#: ratifying a row rules its language, and nothing else rises with it. `note`
-#: keeps the rest — the quotes that decided the language, and context no
-#: definition needs.
+#: **What a form means, apart from what language it is.** Optional columns, always in
+#: this order between `by` and `note`; the table's header says which it has. `word`
+#: names the headword this spelling is a variant of (`Kukuˊlpɪn` for `Kukuˊlpin`); the
+#: headword's own `word` is blank. `gloss` is the page's words for the form, copied as
+#: printed: one piece bare (`rich in reindeer`, the page's quote marks dropped), several
+#: with the page's marks round each (`“people,” “folk”`). `gloss-note` is the
+#: row-writer's own words on what the form is. A form is glossed when either is filled,
+#: on its own row or its word's. **All three are `#llm` whatever the row's status**:
+#: ratifying a row rules its language, and nothing else rises with it. `note` keeps the
+#: quotes that decided the language, and context no definition needs.
 _OPTIONAL = ("word", "gloss", "gloss-note")
 _FORM_LEAD, _GLOSS_LEAD = ("form", "lang", "by"), ("form",)
 _FULL = (*_FORM_LEAD, *_OPTIONAL, "note")
@@ -895,9 +843,8 @@ def glossed(row: FormRow, rows: dict[str, FormRow] | None = None) -> bool:
 
 
 def glossing_row(rows: dict[str, FormRow], form: str) -> FormRow | None:
-    """The row whose cells say what `form` means: its own, where they say
-    anything, else its word's — or None where neither has a gloss or a
-    gloss-note. Its own first: what the page printed for this spelling."""
+    """The row whose cells say what `form` means: its own, what the page printed for
+    this spelling, else its word's; None where neither has a gloss or a gloss-note."""
     r = rows.get(form)
     if r is None:
         return None
@@ -999,15 +946,12 @@ def override_glosses(root: Path = Path(".")) -> dict[str, FormRow]:
     return out
 
 
-#: **A compound the print sets half in English**, `keˊlᴇ-husband`,
-#: `Dog-kavraˊlɪt`. The token is whole on the line, so a handle round it said the
-#: English half was Chukchi too. A row names the non-native part, a prefix or a
-#: suffix joined by a hyphen. The rest is the form: `tier1_terms` cuts the
-#: handle to it, so the language, the lexicon and the page all see `keˊlᴇ`.
-#: Which half is English is a reading: `lɪˊê-ran`'s `ran` and `Ot-ᴇnmɪtaˊhɪn`'s
-#: `Ot` are dictionary words and Chukchi (`compound_candidates` is the first pass),
-#: and a row whose non-native part is `none` records the reading, so the first
-#: pass does not ask about it again.
+#: **A compound the print sets half in English**, `keˊlᴇ-husband`, `Dog-kavraˊlɪt`. A
+#: row names the non-native part, a prefix or a suffix joined by a hyphen; `tier1_terms`
+#: cuts the handle to the rest, so the language, the lexicon and the page all see
+#: `keˊlᴇ`. Which half is English is a reading, never a lexicon hit: `lɪˊê-ran`'s `ran`
+#: and `Ot-ᴇnmɪtaˊhɪn`'s `Ot` are English words and here Chukchi. A row whose non-native
+#: part is `none` records that, so `compound_candidates` does not ask again.
 LANG_COMPOUNDS = "compounds.md"
 
 
@@ -1022,9 +966,7 @@ def compounds(root: Path = Path(".")) -> dict[str, str]:
         if by not in LANG_BY:
             raise Malformed(f"{where}: by {by!r} — one of {', '.join(LANG_BY)}")
         if other == NOT_FOREIGN:
-            # Read, and wholly native: `lɪˊê-ran`. The row is what keeps the
-            # first pass from asking again; the handle is the token as printed.
-            native = form
+            native = form                  # read, and wholly native: `lɪˊê-ran`
         elif form.startswith(f"{other}-"):
             native = form[len(other) + 1:]
         elif form.endswith(f"-{other}"):
@@ -1075,14 +1017,10 @@ def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     stands: `{form, count, occurrences: [{page, line, chapter, text}]}`, in the
     order the forms first occur.
 
-    **By form, because the question is the form's.** Three quarters of the
-    untagged forms are set once, so asking per form costs nothing there, and
-    where a form recurs the reader sees all its contexts at once rather than
-    one per page visit — which is also how a form set in two languages shows
-    itself. `text` is the line with its neighbours, from `gt/ocr/`, so the
-    sentence around the form is readable; `line` is the ALTO `@ID` an override
-    is keyed by. A form ruled, overridden at that occurrence, or given a single
-    language by its ratified aliases is not pending.
+    By form, so the reader sees every context at once, which is also how a form set in
+    two languages shows itself. `text` is the line with its neighbours; `line` is the
+    ALTO `@ID` an override is keyed by. A form ruled, overridden at that occurrence, or
+    given a single language by its ratified aliases is not pending.
     """
     from .entities import alias_index, alias_langs, load
 
@@ -1098,22 +1036,15 @@ def gloss_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     """The gloss pass's worklist: every form `forms.md` rules that stands on
     `refs` and is not glossed — neither `gloss` nor `gloss-note` — with every
     place it stands, as `language_pending` gives them, and the row's `lang` and
-    `note`, which the reader keeps the language's quotes of and may cut down.
+    `note`. Two lines either side rather than one: a gloss is often the sentence
+    before the form.
 
-    Two lines either side rather than one: a gloss is often the sentence
-    before the form, where a language is the line it stands on. A form whose
-    every occurrence is on another text's pages is that text's to read.
+    **Only a form whose ruling names a Tier-1 language is asked about**: the book
+    glosses no `rôle` (`none`), nor `Hälfte` in a German title.
 
-    **Only a native form is asked about**: one whose ruling names a Tier-1
-    language. `rôle` (`none`), `Hälfte` in a German title, `l’Académie` in a
-    French one: the book glosses none of them, and the gloss is of the
-    notation's forms, not of every word a detector caught.
-
-    **By word, not by spelling.** A row whose `word` names its headword is
-    asked about as that word: its occurrences join the headword's, each saying
-    which `spelling` it is, so the reader sees every spelling at once and
-    glosses the word once. The word is listed even where only a variant stands
-    on these pages."""
+    **By word, not by spelling.** A variant's occurrences join its headword's, each
+    saying which `spelling` it is, so the word is glossed once. The word is listed even
+    where only a variant stands on these pages."""
     from .langs import is_tier1
     every = form_rows(root)
     rows = {f: r for f, r in every.items() if any(is_tier1(c) for c in r.lang.split())}
@@ -1239,10 +1170,9 @@ _ELLIPSIS = re.compile(r"\s*(?:\.\.\.|…)\s*")
 def _book_text(root: Path) -> tuple[str, str, str]:
     """`gt/ocr/`, every page, as one string three times: lines joined by a
     space; with a line-end hyphen closed; and with it kept and the space dropped
-    (`entrance-` / `room`, a compound's own hyphen at the break) — so a quote is
-    found whichever way the reader rejoined a broken word. Whitespace collapsed,
-    NFD, casefolded: a reader who starts a quote mid-sentence lowercases its
-    first word, and that is not a misquotation."""
+    (`entrance-` / `room`) — so a quote is found whichever way the reader rejoined a
+    broken word. Normalized by `_norm`, casefolding included: a quote begun
+    mid-sentence with its first word's case changed is not a misquotation."""
     from .layout import stem_for
     from .lines import page_lines
     from .paths import all_refs
@@ -1258,8 +1188,7 @@ def _book_text(root: Path) -> tuple[str, str, str]:
 
 #: `lexicon pending` joins a line to its neighbours with ` / `, so a reader quoting
 #: across a line break copies the marker. It is not the book's; read it as the
-#: space the book text joins lines with. Fragments cut to dodge it were what the
-#: gate taught before this: `"Its" "Russian name, мака (maˊka)"`.
+#: space the book text joins lines with.
 _LINE_MARK = re.compile(r"\s+/\s+")
 
 
@@ -1275,12 +1204,10 @@ def quotes(note: str) -> list[str]:
 def unprinted(gloss: str, book: tuple[str, ...]) -> bool:
     """True when a form row's gloss is not, word for word, in `gt/ocr/`.
 
-    A floor like `unquoted`, not a pairing: the book printing these words says
-    nothing about whether they gloss this form, which stays the row-writer's
-    reading at the row's rank. Pieces the page gives apart are joined by `…`,
-    and each must be the book's on its own. `pending`'s ` / ` line marker is
-    not the book's: a gloss carrying one is refused, where a note's quote may
-    keep it, because the gloss is what the reader is shown."""
+    A floor like `unquoted`: the book printing these words says nothing about whether
+    they gloss this form. Pieces the page gives apart are joined by `…`, and each must
+    be the book's on its own. A gloss carrying `pending`'s ` / ` line marker is
+    refused, where a note's quote may keep it: the gloss is shown to a reader."""
     if _LINE_MARK.search(gloss):
         return True
     pieces = [_norm(p) for p in _ELLIPSIS.split(gloss) if p.strip()]
@@ -1292,11 +1219,9 @@ def unquoted(note: str, form: str, book: tuple[str, ...]) -> bool:
     whose every piece (between ellipses) stands in `gt/ocr/`, of three words or
     more — or two, where the span holds the form itself, `"(Eskimo, Iqaˊluwhak)"`.
 
-    **It raises a floor and proves nothing.** A note that must quote a sentence
-    cannot be written without one in hand, which is what the first wave lacked:
-    five readers of seven wrote every row by script, `ckt` and one stock note for
-    fifty forms. But a common phrase pasted into every row would pass, so the
-    merge also counts how many rows share each quote, for the coordinator."""
+    A floor that proves nothing: it stops rows written by script with one stock note,
+    but a common phrase pasted into every row passes, which is what `shared_quotes`
+    counts for the coordinator."""
     f = _norm(form)
     for q in _QUOTE.findall(note):
         pieces = [_norm(p) for p in _ELLIPSIS.split(q) if p.strip()]
@@ -1310,18 +1235,12 @@ def unquoted(note: str, form: str, book: tuple[str, ...]) -> bool:
 def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) -> dict:
     """A reader's batch files into the store, at `proposed` and nothing higher.
 
-    A batch is the two tables of the store's own shape, one reader's, in its own
-    file — so readers working in parallel never write one file, and what a reader
-    proposed can be read whole before it is merged. **Refused whole, not row by
-    row**: a malformed row, a `ratified` row (a reader cannot ratify), a form
-    the store or another batch already rules, or **a note that quotes nothing the
-    book prints** (`unquoted`), and nothing is written.
-
-    The last was measured, not supposed. In the first wave five readers of seven
-    wrote every row by script — `ckt` and one stock note for fifty forms — and
-    then reported rulings the file did not hold: `yaraˊwučɪn` `kpy`, `rôle`
-    `none`, `ūˊlaq` `ypk`, all `ckt` on disk. A note that must quote the sentence
-    that decided its row cannot be written without that sentence in hand.
+    A batch is one reader's file, holding tables of the store's own shape or a gloss
+    table (`_gloss_row`). **Refused whole, not row by row**, and nothing written, on: a
+    malformed row; a row by `ed` (a reader cannot ratify); a form the store or another
+    batch already rules; a note that quotes nothing the book prints (`unquoted`), since
+    readers have otherwise written fifty rows by script; a gloss that is not the book's
+    words (`unprinted`).
     """
     from .atomic import write_atomic
     book = _book_text(root)
@@ -1385,10 +1304,8 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                     errors.append(f"{p.name}: {(page, line, form)} is already ruled")
                 else:
                     new_o[(page, line, form)] = (lang, status, note)
-    # Rows go in the store's own shape, and a column the store lacks has
-    # nowhere to put what a batch wrote in it.
-    # A store with no table yet (its prose head alone) takes the full shape, as a
-    # missing one does: an empty header would write every row as `|  |`.
+    # Rows go in the store's own shape. A store with no table yet (its prose head
+    # alone) takes the full shape: an empty header would write every row as `|  |`.
     cols = (_header(store.read_text(encoding="utf-8")) if store.exists() else ()) or _FULL
     lacking = sorted({c for r in [*new_f.values(), *new_g.values()]
                       for c, v in (("word", r.word), ("gloss", r.gloss),
@@ -1437,9 +1354,8 @@ _UNPRINTED = ("{}: {!r}: the gloss is not the book's words — copy it as the pa
 
 def _batch_lang_rows(p: Path) -> list[tuple[str, str, str]]:
     """`(form, lang, note)` for every language row of a batch file, its forms
-    and overrides tables told apart by header, never by width; a gloss table
-    rules no language and gives none. Unchecked, and a table it cannot read is
-    skipped: this is for the nets, and the merge is the gate."""
+    and overrides tables told apart by header, never by width. Unchecked, and a table
+    it cannot read is skipped: this is for the nets, and the merge is the gate."""
     out = []
     for tbl in (t.lstrip() for t in p.read_text(encoding="utf-8").split("\n\n")):
         cols = _header(tbl)
@@ -1462,9 +1378,8 @@ def _form_line(r: FormRow, cols: tuple[str, ...]) -> str:
 
 
 def _word_errors(rows: dict[str, FormRow], changed: set[str]) -> list[str]:
-    """A changed row's `word` names a row the table holds, not itself, and one
-    whose own `word` is blank: a word is its headword's row, one step away,
-    so no chain of variants has to be walked to find it. A row others name
+    """Errors where a changed row's `word` is not another row of the table whose own
+    `word` is blank: a headword is one step away, never a chain. So a row others name
     as their word may not itself become a variant."""
     out = []
     for f in sorted(changed):
@@ -1491,13 +1406,10 @@ def _gloss_row(name: str, row: FormRow, stored: dict, new_g: dict,
     (any of the middle three), laid over the stored row it names; the errors it
     raises, none if it is taken.
 
-    **A blank cell leaves the stored one as it is**, so a reader writes only
-    what it has to say. A gloss row names a form `forms.md` already rules — the
-    language comes first. A `word` makes the row a spelling of that headword
-    (`_word_errors` holds it to one). The gloss must be the book's words. The
-    note may be cut down to what no definition needs, but every quote that
-    decided the language stays in it, and a ratified row's note is the editor's
-    and is not rewritten. Nothing here touches `lang` or `status`."""
+    **A blank cell leaves the stored one as it is.** The form must already be ruled in
+    `forms.md`, and the gloss must be the book's words. The note may be cut down, but
+    every quote in it stays, and a ratified row's note is the editor's and is not
+    rewritten. Nothing here touches `lang` or `status`."""
     form, word, gloss, gloss_note, note = (row.form, row.word, row.gloss,
                                            row.gloss_note, row.note)
     where = f"{name}: {form!r}"
@@ -1529,9 +1441,8 @@ def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
 
     A quote many rows share is either a list's heading, which is right, or a
     stock phrase pasted down a file, the failure `unquoted` cannot see. **The
-    coordinator's to read, never the reader's**: it sat in `lexicon propose`'s
-    report, and readers took it for a fault and cut the heading out of the rows it
-    decided, leaving a bare gloss that named no language."""
+    coordinator's to read, never the reader's**: a reader shown it takes it for a fault
+    and cuts the heading out of the rows it decided."""
     seen: dict[str, int] = {}
     for p in paths:
         for _form, _lang, note in _batch_lang_rows(Path(p)):
@@ -1544,9 +1455,8 @@ def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
 # --- the coordinator's nets ----------------------------------------------------
 #
 # A reader may never decide from a form's spelling, or from a people merely named
-# near it. These look at both anyway — after the reader, as a second witness, to
-# put a `ckt` ruling in front of a human where either disagrees. A flag is a
-# question; nothing here changes a row.
+# near it. These look at both, after the reader, to put a `ckt` ruling in front of a
+# human where either disagrees. A flag is a question; nothing here changes a row.
 
 
 #: A sort carried by at most this many forms ruled Chukchee is rare in Chukchee.
@@ -1558,10 +1468,8 @@ def key_sorts(root: Path = Path(".")) -> list[str]:
     series (`b'`, `p'` …) is left out: no instance is confirmed corpus-wide, and a
     bare `'` is an English apostrophe as often as a sort.
 
-    **Not the *Mythology* key's absences**, which were tried first: that key
-    glosses no plain `g`, and plain `g` is 15 of the corpus's 549 g's (`lexicon
-    marks`) and attested in Chukchee — uncommon, not absent. What a key glosses
-    is not what a language uses; a census of the rulings is (`sort_census`)."""
+    Never read a sort a key leaves out as absent from the language: the *Mythology* key
+    glosses no plain `g`, which is attested in Chukchee. `sort_census` counts use."""
     import json
     p = Path(root) / "edition" / "alphabet.json"
     data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -1608,8 +1516,8 @@ def _peoples() -> re.Pattern:
         if code in ("ckt", "und", "mul"):
             continue
         words |= {w for w in re.findall(r"[A-Z][a-z]+", name)
-                  # `Even` is the modern name in "Lamut (Even)", and an English
-                  # word opening a sentence; the book says Lamut.
+                  # `Even`, from "Lamut (Even)", is also an English word opening a
+                  # sentence; the book says Lamut.
                   if w not in ("Southern", "Chukchi", "Chukchee", "Even")}
     return re.compile(r"\b(" + "|".join(sorted(words)) + r")\w*")
 
@@ -1618,11 +1526,10 @@ def audit(root: Path, paths: list[Path]) -> dict:
     """The coordinator's nets over batch files, for a human to read:
 
     - `rare_sorts` — a `ckt` ruling on a form holding a sort that at most
-      `RARE_IN_CKT` forms ruled Chukchee carry, and other languages carry more —
-      from a census of every ruling, store and batches together (`sort_census`).
-      The census is the readers' own rulings, so it can single out an outlier and
-      cannot prove a pattern; it is how a dropped mark (`naˊrgɪn` for `naˊrg̣ɪn`)
-      shows itself, as a frequency did in the ground-truth pass;
+      `RARE_IN_CKT` forms ruled Chukchee carry, and other languages carry more, by
+      `sort_census` over store and batches together. The census is the readers' own
+      rulings, so it can single out an outlier (a dropped mark, `naˊrgɪn` for
+      `naˊrg̣ɪn`) and cannot prove a pattern;
     - `beside_another_people` — a `ckt` ruling where a context line names another
       people or language (often right: Bogoras gives the neighbour's form beside
       the Chukchee one);
@@ -1667,10 +1574,8 @@ def audit(root: Path, paths: list[Path]) -> dict:
 @dataclass
 class Consulted:
     """The ruling keys a generator run consulted — the collector `generate.build`
-    fills when handed one. **The generator is the only witness of "applies"**: a
-    ruling is live where the rule that reads it reached it, and any second
-    derivation of the same question here could agree with itself and not with the
-    page."""
+    fills when handed one. **The generator is the only witness of "applies"**: never
+    derive it a second time here, where it could disagree with the page."""
 
     hyphens: set[str] = field(default_factory=set)
     notes: set[tuple[str, str]] = field(default_factory=set)
@@ -1716,15 +1621,10 @@ class Consulted:
     transpositions_refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
 
 
-#: What a dead row costs, by kind. A dead hyphen, note or form row applies to
-#: nothing and its question comes back on its own, so it is a report. **A dead
-#: override does not ask again — it answers differently**: lookup falls through to
-#: the form table, which is the answer the override was written to correct, so it
-#: is an error. A dead block ruling's band is unresolved again and says so on the
-#: page, so it reports, and so does a dead or refused patch. A dead erratum is an
-#: error for the override's reason: the misprint reads as printed, and nothing
-#: asks about it again. A dead occurrence ruling reports: its question comes
-#: back on the page as a candidate.
+#: What a dead row costs, by kind. `report` where its question comes back on its own.
+#: `error` where nothing asks again: a dead override falls through to the form table,
+#: the answer it was written to correct, and a dead erratum or transposition leaves the
+#: text reading as printed, unmarked.
 DEAD_COSTS = {"hyphen": "report", "note": "report", "form": "report",
               "override": "error", "block": "report",
               "seam": "report", "patch": "report", "erratum": "error",
@@ -1766,10 +1666,9 @@ def seam_edges(root: Path, refs: list[str], tick=None) -> list[dict]:
     """Every gap with the bands either side of it: what the page before closes on
     and the page after opens on — a prose label, or for `MainZone-Other` what the
     generator resolved it to — with the seam's verdict and basis, and `witnessed`
-    false where either side is a band the witnesses do not read. Settled gaps
-    included: a `fresh` by the label alone is the case this exists to show, the
-    label then being a band further down. The generator's own record
-    (`Consulted.edges`, `Consulted.gaps`)."""
+    false where either side is a band the witnesses do not read. Settled gaps are
+    included: this exists to show a `fresh` by the label alone, where the label is that
+    of a band further down."""
     from .generate import text_neighbour
     from .zones import load_splits
     splits = load_splits(root)
@@ -1795,10 +1694,9 @@ def seam_edges(root: Path, refs: list[str], tick=None) -> list[dict]:
 def dead(root: Path, refs: list[str], tick=None) -> dict:
     """Every ruling the generator joins whose anchor no longer resolves.
 
-    Builds each page in memory with a `Consulted` collector — the generator's own
-    reading of which rulings applied — and lists every row it never reached.
-    `refs` should be every generatable page: a ruling consulted only on a page left
-    out reads as dead. Writes nothing.
+    Builds each page in memory and lists every row the generator never reached. `refs`
+    should be every generatable page: a ruling consulted only on a page left out reads
+    as dead. Writes nothing.
     """
     used, unbuilt = _consult(root, refs, tick)
     from .entities import load
@@ -1826,10 +1724,9 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
         if form not in used.forms:
             rows.append({"kind": "form", "key": form, "cost": DEAD_COSTS["form"],
                          "why": "no Tier-1 handle in the corpus is this form"})
-    # **An override belongs to the text its page names.** The store is the
-    # workspace's, shared by every text, and each page is book-qualified
-    # (`chukchi-materials-1-370`): a text's run reaches only its own, so it
-    # judges only its own, or every other text's rows would read as dead.
+    # The store is shared by every text and each page is book-qualified
+    # (`chukchi-materials-1-370`): judge only this text's overrides, or every other
+    # text's would read as dead.
     from .layout import stem as text_stem
     own = text_stem(root)
     for key in language_overrides(root):
@@ -1857,9 +1754,8 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "why": "no MainZone-Other band left unresolved runs from "
                                 "this line to that one; the band asks again"})
         elif used.blocks[key] != b.seen:
-            # **Moved is not dead.** The anchor still holds, so the generator
-            # still applies the ruling; the band's text is not what it was ruled
-            # on, which is the juncture for someone to look again.
+            # Moved is not dead: the generator still applies the ruling, but the
+            # band's text is not what it was ruled on (`band_seen`).
             moved.append({"kind": "block", "key": f"{ref} {first}…{last}",
                           "ruled": b.kind, "status": b.status,
                           "seen": f"{b.seen} -> {used.blocks[key]}"})
@@ -1868,8 +1764,8 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
         ref, first, last = key
         label = f"{ref} {first}…{last}"
         if key in used.refused:
-            # **Refused is dead, not moved.** The anchor holds but the splice
-            # would change what the page says, so the band is unresolved again.
+            # Refused is dead, not moved: the anchor holds but the splice would
+            # change what the page says, so the band is unresolved again.
             rows.append({"kind": "patch", "key": label, "cost": DEAD_COSTS["patch"],
                          "why": used.refused[key]})
         elif key not in used.patches:
@@ -1886,8 +1782,6 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     for key in ruled_errata:
         ref, line, printed = key
         if key not in used.errata:
-            # **A dead erratum does not ask again**: the misprint reads as
-            # printed, unmarked, and nothing on the page says a correction was lost.
             rows.append({"kind": "erratum", "key": f"{ref} {line} {printed}",
                          "cost": DEAD_COSTS["erratum"],
                          "why": used.errata_refused.get(
@@ -1903,8 +1797,6 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     ruled_transpositions = transpositions(root)
     for key in ruled_transpositions:
         if key not in used.transpositions:
-            # Error, for an erratum's reason: the lines read as printed, and
-            # nothing on the page says a reading order was lost.
             ref, first, second = key
             rows.append({"kind": "transposition", "key": f"{ref} {first} {second}",
                          "cost": DEAD_COSTS["transposition"],

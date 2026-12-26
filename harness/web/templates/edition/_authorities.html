@@ -1,14 +1,11 @@
-{# Authorities Quoted, as one list across its seven leaves.
+{# Authorities Quoted, as one list across its leaves.
 
-   **Printed is the record**, which is `find authority`'s own rule: the block the
-   store copied off the page is what a reader sees, and the parsed fields ride
-   along beneath it rather than replacing it. A work whose entry the printer set
-   twice prints twice here, because it did on the page.
+   **Printed is the record**: the block copied off the page is what a reader sees, and
+   the parsed fields go beneath it and never replace it. A work whose entry the printer
+   set twice prints twice.
 
-   The siglum links where an `entities/source/` record names this work's key —
-   the entity store's `authority` field, and nothing inferred from the name.
-   A `<ul>` rather than a `<dl>`: the leaf marks have to sit in the flow with the
-   entries, and a `<dt>`/`<dd>` pair has nowhere to put one. #}
+   The siglum links only where an `entities/source/` record names this work's key in its
+   `authority` field; nothing is inferred from the name. #}
 {% macro authority_items(stream) %}
 {% for it in stream %}
   {% set e = it.entry %}
@@ -24,15 +21,9 @@
         if e.year %} · {{ e.year }}{% endif %}{%
         if e.lang %} · {{ e.lang }}{% endif %}</p>
     </div>
-    {# **No `page-no` here, unlike `_loi.html`, and the difference is in the
-       data.** An LoI entry's folio is where the *figure* appears — Sledge on
-       folio 17, printed on leaf 1-014 — so it is a second fact worth its own
-       column. An authority's folio is where the *entry* is printed, which is
-       its leaf's folio and nothing else: across all 78 records it is a pure
-       function of `ref`, every 1-023 entry folio 3 and every 1-024 folio 4,
-       without one exception. Printing it per entry restated the leaf mark on
-       the left 73 times over. The leaf mark keeps it, once per leaf, where it
-       is also the anchor. #}
+    {# No `page-no` here, unlike `_loi.html`: an authority's folio is where the *entry*
+       is printed, which the leaf mark already says, where an LoI entry's is where the
+       figure appears. #}
     {% endif %}
   </li>
 {% endfor %}
@@ -42,17 +33,10 @@
 {{ authority_items(items) }}
 </ul>
 
-{# **The tail is the list's own deferral, made followable.** Folio 9 closes with
-   an asterism and "For other authorities see references in the text", so a work
-   cited in the body with no entry above is expected rather than missing. Where
-   the store has since keyed one off the page it *is* printed on, it belongs
-   here — reachable from the list that points at it, but never inside it.
-
-   The heading is not decoration. Run silently on to the end of the `<ul>` and
-   the page would say that folios 3–9 hold 77 works, which is exactly the
-   distinction `source.count` is kept at 73 to preserve. Same markup as the list
-   above, through one macro, so the two cannot drift into rendering an entry
-   differently depending on which half it landed in. #}
+{# The tail: folio 9 closes with "For other authorities see references in the text", and
+   these are works the store has keyed off the page they *are* printed on. Never inside
+   the list above, or the page would say that folios 3–9 hold them; `source.count` keeps
+   the same distinction. #}
 {% if tail_items %}
 <div class='authorities-tail'>
   <p class='draft-note'><span class='draft-tag' title='the section above closes with the book&#39;s own provision, &quot;For other authorities see references in the text.&quot; These are set elsewhere in the book, at the folio in the margin'>not printed here</span></p>

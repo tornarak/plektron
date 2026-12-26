@@ -4,19 +4,16 @@
 *Materials* carries a text layer made by the same engine as copy A's, so where the
 two agree they may be agreeing on one engine's habit: their agreement lets a line
 of Russian prose stand, and never settles a native form (`docs/multitext.md`).
-Where they differ, the difference is the cheapest pointer to the place a reader
-must look at the scan.
+Where they differ, a reader must look at the scan.
 
-**Pages are paired by their text, never by index.** Copy B is cropped differently
-and scanned two of its pages twice, so a fixed offset would silently pair a page
-with its neighbour. `pair` scores every copy-B page in a window against each
-copy-A page and accepts the best only when it is clear of the runner-up by
-`MARGIN`; a page that matches two equally is *named*, and the editor settles it in
-the witness's `map` in `project.json`. Nothing here picks between two candidates.
+**Pages are paired by their text, never by index**: copy B scanned two of its pages twice,
+so a fixed offset would silently pair a page with its neighbour. `pair` accepts the best
+match only when it is clear of the runner-up by `MARGIN`. Nothing here picks between two
+candidates: the page is *named*, and the editor settles it in the witness's `map` in
+`project.json`.
 
-**Lines are aligned by their text, never by index.** The two layers' rows differ in
-number (33 against 32 on printed p. 144), so `align` is a monotone alignment over
-line similarity, and a line the other copy has no match for is said to have none.
+**Lines are aligned by their text, never by index**, since the two layers' rows differ in
+number, and a line the other copy has no match for is said to have none.
 """
 from __future__ import annotations
 
@@ -33,8 +30,8 @@ from .refs import DISCARD_ZONES, norm_ref, parse_ref
 #: well (`SequenceMatcher.ratio`)…
 PAGE_MIN = 0.5
 #: …and the runner-up is at least this far behind. Measured: a true pair scores
-#: 0.57–0.93, a neighbour ≤ 0.16, and the doubly scanned pp. 2–3 score 0.71 and
-#: 0.77 for one page — the case this margin exists to refuse.
+#: 0.57–0.93, a neighbour ≤ 0.16, and the doubly scanned pp. 2–3 0.71 and 0.77 for one
+#: page, which this must refuse.
 MARGIN = 0.15
 #: How far either side of the running offset to look, in pages.
 WINDOW = 6
@@ -227,9 +224,8 @@ def align(a: list[str], b: list[str], floor: float = LINE_MIN
 
 
 def _squash(s: str) -> str:
-    """A line with its spacing taken out — the layers disagree on space before
-    punctuation far more often than on a letter, and a reader keys the print's
-    spacing either way (§2.9)."""
+    """A line with its spacing taken out: the layers often disagree on space before
+    punctuation, and a reader keys the print's spacing either way (§2.9)."""
     return "".join(s.split())
 
 
@@ -268,13 +264,11 @@ def compare(ref: str, root: Path, wid: str) -> dict:
                     seen.append(tok)
         return seen
 
-    # A line in a DiscardZone is not transcribed, so it is no line of the
-    # proposal: its index is absent here and `restore` keys it empty. It is
-    # dropped after the alignment, not before, so the other copy's reading of it
-    # pairs with it and goes too, rather than surfacing in `b_only`.
-    # A word broken across a line end is a candidate whole, on the line it
-    # starts on, beside its halves: a reader looking up `А́й-` and `ђынто` finds
-    # neither (1-322 l11–12). `joined_words` is the corpus's own rejoiner.
+    # A line in a DiscardZone is not transcribed, so its index is absent here. It is dropped
+    # after the alignment, not before, so the other copy's reading of it goes too rather
+    # than surfacing in `b_only`.
+    # A word broken across a line end is a candidate whole, on the line it starts on,
+    # beside its halves, which a lookup finds neither of (1-322 l11–12).
     from .detectors import joined_words
     joined, _ = joined_words([{"text": t, "zone": r["zone"]} for t, r in zip(a, recs,
                                                                               strict=True)])

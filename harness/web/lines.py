@@ -1,13 +1,10 @@
 """Routes for the line-correction editor, `harness ocr edit`.
 
-The judgement, the geometry and the writes are still `harness/lines_ui.py`'s —
-`page_state`, `page_row`, `save_payload`. What moved here is the part that was
-never about lines: which URL means what, and what a response looks like.
+Which URL means what, and what a response looks like. The judgement, the geometry and the
+writes are `harness/lines_ui.py`'s: `page_state`, `page_row`, `save_payload`.
 
-Mounted at `/lines`, so every URL below is relative to that. The client is told
-the prefix through the state blob rather than the script hardcoding it, because
-`lines.js` is a cached static file served from one place and the mount point is
-the server's fact.
+Mounted at `/lines`, so every URL below is relative to that. The client is told the
+prefix through the state blob; `lines.js` must not hardcode it.
 """
 from __future__ import annotations
 
@@ -31,10 +28,8 @@ router = APIRouter()
 
 
 def _ref(raw: str) -> str:
-    """A ref, or a 404. Matched against its own form rather than sanitized, so
-    nothing here depends on having thought of every escape — the same guard the
-    old handler used, and the reason `/page/{ref}.png` cannot walk out of
-    `scans/`."""
+    """A ref, or a 404. Matched against its own form, never sanitized, which is why
+    `/page/{ref}.png` cannot walk out of `scans/`."""
     try:
         return norm_ref(raw)
     except ValueError:
@@ -50,9 +45,8 @@ def _root(request: Request) -> Path:
 
 
 def _store(request: Request) -> str:
-    """The store this session was opened on. `run_edit` always sets it; a session
-    without one is a server bug, and reading `""` in its place would build a path
-    into the repo root and blame the page."""
+    """The store this session was opened on. `run_edit` always sets it, so one without is
+    a 500, never `""`, which would build a path into the repo root."""
     store = _session(request).get("store")
     if not store:
         raise HTTPException(500, "no store in this session — a lines session is "
@@ -63,20 +57,15 @@ def _store(request: Request) -> str:
 class Save(BaseModel):
     """One sitting's output: boxes drawn, and bands ruled not-type.
 
-    Declared rather than dug out of a dict, so a payload missing `ref` is a 422
-    naming the field instead of a `ValueError` three frames into the store
-    writer. `lines` and `ink_exempt` stay open-shaped — their members are
-    geometry the store validates, and restating that here would be a second
-    place the shape lives.
+    The members of `lines` and `ink_exempt` stay open-shaped: the store validates them.
     """
 
     ref: str
     lines: list[dict] = Field(default_factory=list)
     ink_exempt: list[dict] = Field(default_factory=list)
-    #: "I mean to delete this page's corrections", sent only after the editor has
-    #: asked. An empty `lines` alone is refused by the store, because that is what
-    #: an absent key and a stray payload also look like — one of them destroyed
-    #: `1-097`'s only record of its folio.
+    #: "I mean to delete this page's corrections", sent only after the editor has asked.
+    #: The store refuses an empty `lines` alone, which an absent key and a stray payload
+    #: also look like.
     withdraw: bool = False
 
 
@@ -107,20 +96,13 @@ def page(request: Request, ref: str = ""):
     })
 
 
-# What each bound action is called on the page. Held beside the dispatch rather
-# than in the config: the config says which key, this says what to call it, and a
-# human rebinding a key should not have to restate its name in English.
+# What each bound action is called on the page; the config says only which key.
 ACTION_NAMES = ui.ACTION_NAMES
 
 
 def key_rows(cfg: dict) -> list[dict]:
-    """The panel's rows, as data.
-
-    Generated from the bindings, because written out by hand it was a second
-    place the keys lived, free to disagree with what the editor actually binds —
-    a help panel that lies about the tool is worse than none. Data rather than
-    markup so the template owns the markup and this owns the pairing.
-    """
+    """The help panel's rows, generated from the bindings so that the panel cannot
+    disagree with what the editor binds."""
     keys = {k: v for k, v in cfg["actions"].items() if not k.startswith("_")}
     shown = {"ArrowLeft": "←", "ArrowRight": "→"}
     return [{"name": name, "label": label,
@@ -142,9 +124,8 @@ def worklist(request: Request, ref: str = ""):
 @router.get("/row")
 @fetched
 def row(request: Request, ref: str = ""):
-    """One page's counts. Marked `fetched`: the list drives this from JS and
-    parses the body as JSON, so a failure has to arrive as JSON too — an HTML
-    traceback would raise inside the `fetch` and throw away the reason."""
+    """One page's counts. `fetched`, because the list parses the body as JSON, so a
+    failure has to arrive as JSON too."""
     return ui.page_row(_ref(ref), _root(request), _store(request))
 
 
@@ -152,10 +133,7 @@ def row(request: Request, ref: str = ""):
 def layers_css(request: Request):
     """The layer colours, generated from `config/lines.json`.
 
-    A route rather than a static file because it is derived from a config the
-    human edits, and a route rather than an inline `<style>` because it is still
-    an asset — it gets a validator like any other, keyed on the config's own
-    contents so an edit invalidates it and nothing else does.
+    Its `ETag` is the digest of the generated CSS, so editing a colour invalidates it.
     """
     root = _root(request)
     cfg = lines_config.load_config(root)
@@ -170,13 +148,8 @@ def layers_css(request: Request):
 
 @router.get("/page/{ref}.png")
 def scan(request: Request, ref: str):
-    """The raster, straight off disk.
-
-    `FileResponse` rather than reading it into memory: it streams, and it sets
-    the validators that make the second navigation to a page free. `scans/` is
-    derived and gitignored, so absence is the ordinary state of a fresh clone
-    rather than a broken link — say which.
-    """
+    """The raster, straight off disk. Its absence is the ordinary state of a fresh clone,
+    and the 404 says so."""
     return send_file(request, zn.scan_for(_ref(ref), _root(request)),
                      missing="scans/ is derived and not in git")
 
@@ -185,9 +158,8 @@ def scan(request: Request, ref: str):
 def blot(request: Request, ref: str):
     """The blotted view, rendered on demand with both ruling layers painted.
 
-    This is the "what is left unsettled" view, which is exactly what the corpus
-    sweep's blot must *not* be — hence its own cache directory rather than
-    sharing `scans/w-blotted/`.
+    The "what is left unsettled" view, which the corpus sweep's blot must *not* be, so it
+    has its own cache directory and never shares `scans/w-blotted/`.
     """
     root = _root(request)
     res = write_blot(_ref(ref), root / "scans" / ui.BLOT_CACHE,
@@ -198,9 +170,8 @@ def blot(request: Request, ref: str):
 @router.post("/save")
 @fetched
 def save(request: Request, body: Save):
-    # `exclude_unset`, so a key the client did not send does not arrive as a
-    # default the store reads as an instruction — `save_payload` asks
-    # `"ink_exempt" in payload` for exactly that reason.
+    # `exclude_unset`, so a key the client did not send does not arrive as a default the
+    # store reads as an instruction (`save_payload` asks `"ink_exempt" in payload`).
     res = ui.save_payload(body.model_dump(exclude_unset=True), _root(request),
                           _store(request))
     print(f"saved {res['path']}: {res['lines']} correction(s), "

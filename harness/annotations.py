@@ -1,38 +1,17 @@
 """The editor's own voice over the book: notices and supplements.
 
-Everything else `edition/` serves is either the book or a handle on the book —
-the generated text, an entity's card, a form's card, the atlas. This store is the
-one place the editor speaks *as the editor*, and the two classes exist because
-the two things an editor needs to say want opposite placement:
-
     notice      necessary retrospective context, or a correction. Renders
-                **above** what it attaches to, before the reader meets it.
-    supplement  further material, mostly on the web. Renders **below**, after
-                the reader is done with the text.
+                **above** what it attaches to.
+    supplement  further material, mostly on the web. Renders **below**.
 
-**The class is the placement.** `ANNOTATION_CLASSES` states it once, here, so no
-file and no template can disagree about where a notice goes, and an author
-cannot put one in the wrong place by typing a field. It is the same ruling
-`AUTO_VALUES` makes for the entity store's alias modes: a closed vocabulary whose
-consequence is derived rather than restated.
+**The class is the placement** (`ANNOTATION_CLASSES`): no field states it.
 
-**Attachment is declared on the annotation and never on the target.** One file
-carries the whole join, so adding a notice touches no page, no entity and no
-`toc.json` entry; and the authored order of `attaches:` survives to become the
-"attached to" list a reader sees. The alternative — a `notices:` field on every
-page that wanted one — would put the same fact in fifteen files and give the
-gate fifteen places to find it stale.
+**Attachment is declared on the annotation and never on the target.** The authored order
+of `attaches:` is the "attached to" list a reader sees.
 
-**`status:` gates attachment, not the annotation's own page.** A `proposed`
-annotation has a URL, renders there with its status pill, and attaches to
-nothing. The asymmetry is the point: an entity card is reached by a click, but a
-notice is the editor's voice inserted at the top of the artifact, *unasked*, and
-rendering an unratified one there would be the edition asserting something no
-human signed. A reviewer still has to read it before ratifying, which is exactly
-what the standalone page is for.
-
-The section-attachment problem — a notice on `chII.1` reaching that section's
-pages — is not solved here on purpose. See `for_page`.
+**`status:` gates attachment, not the annotation's own page.** A `proposed` annotation
+has a URL, where a reviewer reads it, and attaches to nothing: a notice is put in front
+of a reader unasked, so an unratified one must never be.
 """
 from __future__ import annotations
 
@@ -46,63 +25,42 @@ from .refs import norm_ref
 ANNDIR = "edition/annotations"
 
 #: The classes, each mapped to where it renders relative to what it attaches to.
-#: Stated once so that placement is derived from the identity and never authored
-#: — a `- placement: top` field could contradict the directory a file sits in,
-#: and nothing could say which of the two was meant.
 ANNOTATION_CLASSES = {"notice": "top", "supplement": "bottom"}
 
-#: Same two states as the entity and lexicon stores, and for the same reason:
 #: `annotation new` writes `proposed`, and only a human moves an entry on.
 STATUSES = ("proposed", "ratified")
 
-#: What an `attaches:` value may name. Namespaced rather than three separate
-#: fields, because `check`, `coverage` and every resolver want one ordered list
-#: of targets — three fields would be merged back into that list at parse time,
-#: which is three spellings of one structure, and would lose the authored order
-#: the "attached to" list prints in.
+#: What an `attaches:` value may name. One namespaced field, not three, so that the
+#: targets keep their authored order.
 ATTACH_KINDS = ("page", "toc", "entity")
 
-#: The authored sections, closed. `## full` and deliberately **not** `## page`:
-#: "page" already means a leaf of the book everywhere in this repository —
-#: `PP-NNN`, `/edition/page/`, `page.html`, `paths.all_refs` — and a section
-#: named after the corpus's central noun is a trap for every later reader of
-#: this module.
+#: The authored sections, closed. `## full` and never `## page`: a page is a leaf of the
+#: book everywhere here.
 SUMMARY, FULL, LINKS = "summary", "full", "links"
 SECTIONS = (SUMMARY, FULL, LINKS)
 
-#: Every key `parse` reads, refused rather than ignored when it is not one of
-#: these — `entities.KNOWN_FIELDS`' rule, adopted for its reason: a typo'd
-#: `- attachs:` that parsed cleanly into nothing would produce an annotation
-#: attached to less than its author wrote, and every gate would pass.
-#:
-#: **There is deliberately no `link:` field.** The entity store's `link:` holds
-#: an *identifier* that `edition_ui.LINK_KINDS` turns into an address; the
-#: `## links` table below holds URLs. Two ways to record a link in one file
-#: would be one too many, and the table is the one that can be checked.
+#: Every key `parse` reads. Any other is refused, or a typo'd `- attachs:` would attach
+#: to less than its author wrote and pass every gate. There is no `link:` field: URLs go
+#: in the `## links` table, which is checked.
 KNOWN_FIELDS = frozenset({"status", "attaches"})
 
 LINK_FIELDS = ("alias", "url", "title", "note")
 
-#: What `edition_ui._LINK` will accept once `expand_links` has built a markdown
-#: link out of a row. Held here rather than imported so this module stays free
-#: of the web layer, and asserted against the real thing by a test.
+#: What `edition_ui._LINK` will accept. Held here so this module stays free of the web
+#: layer; a test asserts it against the real thing.
 LINK_SCHEMES = ("http://", "https://")
 
-# The three regexes below are the shape `harness/entities.py` :313-343 settled
-# on, copied rather than imported: they are private there, and the two stores
-# have to stay free to diverge. `_FIELD` keeps the `[a-z][a-z-]*` key pattern
-# and not `[a-z]+` — the hyphen is what `part-of:` needed, and a narrower
-# pattern silently discarded that field for as long as it was wrong.
+# `harness/entities.py` has private patterns of the same shape, and the two stores may
+# diverge. `_FIELD`'s key must admit a hyphen: a narrower pattern silently discards a
+# hyphenated field.
 _HDR = re.compile(r"^#\s+([a-z]+):([a-z0-9][a-z0-9-]*)\s+—\s+(.+?)\s*$", re.M)
 _FIELD = re.compile(r"^-\s+([a-z][a-z-]*):\s*(.*?)\s*$", re.M)
 _SECTION = re.compile(r"^##\s+(\S+)\s*$", re.M)
 _ROW = re.compile(r"^\|(.*)\|\s*$", re.M)
 
-#: A links-table alias, and **the colon is what makes the two bracket forms
-#: decidable**. `entities.WIKILINK` requires a `class:slug` with a colon in it,
-#: so `[[people:mongoloids]]` is an entity reference and `[[melodiya-1974]]` is
-#: a row of this file's own links table, and no rule has to guess which was
-#: meant. An alias may therefore never contain a colon.
+#: A links-table alias. **It may never contain a colon**, which is what tells
+#: `[[people:mongoloids]]`, an entity (`entities.WIKILINK`), from `[[melodiya-1974]]`, a
+#: row of this file's links table.
 _ALIAS = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 LINKREF = re.compile(r"\[\[([a-z0-9][a-z0-9-]*)\]\]")
 
@@ -115,9 +73,8 @@ _TOCID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*$")
 class Malformed(ValueError):
     """A file the parser will not guess at. The message names the file and why.
 
-    `ValueError` for `entities.Malformed`'s reason: `cli.main`'s net is four
-    concrete types and no project class, so a plain `Exception` reaches the user
-    as a traceback from every consumer that has no local handler.
+    A `ValueError`, because `cli.main` nets that and no project class: a plain
+    `Exception` would reach the user as a traceback.
     """
 
 
@@ -128,8 +85,7 @@ def ann_dir(root: Path = Path(".")) -> Path:
 def split_id(ann_id: str) -> tuple[str, str]:
     """`"notice:physical-anthropology"` → `("notice", "physical-anthropology")`.
 
-    Every caller that takes an identity from outside goes through here, so the
-    error message for a malformed one is the same wherever it is wrong.
+    Every identity taken from outside goes through here.
     """
     cls, sep, slug = ann_id.partition(":")
     if not sep or not cls or not slug:
@@ -157,21 +113,12 @@ def _cells(line: str) -> list[str]:
 def parse_attach(raw: str, at: str = "") -> dict:
     """One `- attaches:` line → a typed target. Raises `Malformed` on anything else.
 
-    Three forms, told apart by the namespace they name and by nothing else:
-
         - attaches: page:3-060                a leaf of the book
         - attaches: toc:chII.1                a section of the printed Contents
         - attaches: entity:people:mongoloids  an entry in the encyclopedia
 
-    The entity form carries a second colon, which is harmless: the split is on
-    the *first* one, so `entity:people:mongoloids` yields the kind `entity` and
-    the value `people:mongoloids`, which is exactly the identity the entity
-    store uses.
-
-    **Shape only. Nothing here touches the filesystem** — `entities.parse` draws
-    the same line, and it is what lets a record be parsed, tested and reasoned
-    about without a repository around it. Whether the target *exists* is
-    `check`'s question.
+    The split is on the *first* colon. **Shape only, and never the filesystem**: whether
+    the target *exists* is `check`'s question.
     """
     kind, sep, value = raw.strip().partition(":")
     if not sep or not value:
@@ -186,9 +133,8 @@ def parse_attach(raw: str, at: str = "") -> dict:
             f"{', '.join(ATTACH_KINDS)}")
 
     if kind == "page":
-        # Normalised, so `page:1-55` and `page:1-055` cannot mint two
-        # attachments to one leaf; and `norm_ref` refuses a bare integer, which
-        # is the corpus-wide rule that a page number names no page.
+        # So `page:1-55` and `page:1-055` are one attachment, and a bare integer is
+        # refused.
         try:
             value = norm_ref(value)
         except ValueError as exc:
@@ -210,13 +156,9 @@ def parse_attach(raw: str, at: str = "") -> dict:
 def _link_rows(text: str, at: str = "") -> list[dict]:
     """The `## links` table → rows. Raises `Malformed` on a row that cannot render.
 
-    The validation here is not fussiness: `expand_links` builds a markdown
-    `[title](url)` out of every row, and `edition_ui._LINK` is
-    `\\[([^\\]\\n]+)\\]\\(([^\\s()<>]+)\\)`. So a `]` in a title or a space in a
-    URL does not produce a broken link — it produces a link that silently fails
-    to render *as a link*, leaving raw brackets in the reader's prose. The table
-    is checkable and prose links are not, and this is the whole of what that
-    buys.
+    `expand_links` builds a markdown `[title](url)` out of every row, and
+    `edition_ui._LINK` is `\\[([^\\]\\n]+)\\]\\(([^\\s()<>]+)\\)`: a `]` in a title or a
+    space in a URL would leave raw brackets in the reader's prose.
     """
     rows: list[dict] = []
     aliases: set[str] = set()
@@ -275,9 +217,7 @@ def _link_rows(text: str, at: str = "") -> list[dict]:
 def parse(text: str, where: str = "") -> dict:
     """One annotation file's text → its record. Raises `Malformed` on anything unclear.
 
-    NFD on read, as the entity and lexicon stores are: the file is
-    hand-maintained, it can drift between edits, and a title's normal form must
-    not depend on which session keyed it.
+    NFD on read, since the file is hand-maintained.
     """
     text = unicodedata.normalize("NFD", text)
     at = f"{where}: " if where else ""
@@ -293,9 +233,7 @@ def parse(text: str, where: str = "") -> dict:
             f"{', '.join(sorted(ANNOTATION_CLASSES))}")
 
     # Fields are the lines above the first `##`; a `- attaches:` written inside
-    # the prose is prose. `entities.parse` draws the line the same way, and
-    # `lexicon.set_status` exists because a writer that did not draw it rewrote
-    # a sentence and reported a change that had not happened.
+    # the prose is prose. `set_status` must draw the line the same way.
     first = _SECTION.search(text)
     head = text[:first.start()] if first else text
     fields: dict[str, list[str]] = {}
@@ -330,13 +268,8 @@ def parse(text: str, where: str = "") -> dict:
         seen.add(target["raw"])
         attaches.append(target)
 
-    # **An unknown section is refused, and this store is stricter than the
-    # entity store on purpose.** There, an unrecognised heading is inert prose.
-    # Here a `## Summary` typo would yield an *empty summary*, and an empty
-    # summary renders as a blank editorial banner across the top of a page of
-    # the book. `lexicon.parse` refuses a stray heading for the same shape of
-    # reason. Compared lower-cased and stripped, so the refusal is about the
-    # name and not about the shift key.
+    # **An unknown section is refused**, unlike in the entity store: a mistyped
+    # `## summary` would render as a blank banner across a page of the book.
     sections: dict[str, str] = {}
     marks = list(_SECTION.finditer(text))
     for i, s in enumerate(marks):
@@ -373,8 +306,6 @@ def parse(text: str, where: str = "") -> dict:
         "slug": slug,
         "title": title,
         "status": status,
-        # Derived from the class, never read from a field. There is no spelling
-        # for an annotation that disagrees with its own directory.
         "placement": ANNOTATION_CLASSES[cls],
         "attaches": attaches,
         "summary": summary,
@@ -389,30 +320,19 @@ def parse(text: str, where: str = "") -> dict:
 def expand_links(text: str, links: list[dict]) -> str:
     """`[[alias]]` → `[title](url)`, before any markup rule sees the text.
 
-    **This is why `edition_ui` needs no change at all.** `inline_html` resolves
-    `entities.WIKILINK` through `_entity_link`, and that function's whole safety
-    argument is that its rule set is closed — it knows one store and renders
-    everything else as escaped text. Teaching it a second store would widen the
-    set that argument rests on. Rewriting the alias into an ordinary markdown
-    link *first* means the result goes through the `_LINK` rule and the
-    `LINK_SCHEMES` allowlist that were already there, with no new markup path
-    and no new `| safe`.
+    Done here rather than in `edition_ui.inline_html`, whose safety rests on a closed rule
+    set that knows one store: an ordinary markdown link goes through its `_LINK` rule and
+    scheme allowlist.
 
-    Runs before escaping, which is safe because every part it substitutes is
-    validated: `_link_rows` has already refused a non-http URL, a URL holding
-    a paren or a space, and a `]` in a title. The title itself is authored text
-    and is escaped downstream like any other prose.
-
-    An entity reference is untouched: `LINKREF` has no colon in its character
-    class, and `entities.WIKILINK` requires one.
+    Runs before escaping, which is safe because `_link_rows` has validated every row; the
+    title is escaped downstream like any other prose. An entity reference, which has a
+    colon, is untouched.
     """
     by_alias = {r["alias"]: r for r in links}
 
     def sub(m: re.Match) -> str:
         row = by_alias.get(m.group(1))
-        # An unresolved alias is left exactly as written rather than dropped:
-        # `parse` refuses one, so reaching this means a caller assembled a
-        # record by hand, and visible brackets are a better report than silence.
+        # An unresolved alias, which `parse` refuses, is left as written, never dropped.
         return f"[{row['title']}]({row['url']})" if row else m.group(0)
 
     return LINKREF.sub(sub, text)
@@ -421,12 +341,9 @@ def expand_links(text: str, links: list[dict]) -> str:
 def set_status(text: str, status: str, where: str = "") -> str:
     """Move an annotation's `status`, keyed off the line the parser reads.
 
-    **Not a literal substring replace**, for the false success `lexicon.py`
-    records in full: `_FIELD` accepts `- status:proposed` with no space, and
-    fields are read only from the head, so on a file spelled that way the first
-    literal match in the whole text can sit inside `## full` — rewriting that
-    prose, leaving the status alone, and reporting a ratification that did not
-    happen.
+    **Never a literal substring replace**: `_FIELD` accepts `- status:proposed` with no
+    space, so the first literal match can sit in `## full`, and a ratification would be
+    reported that did not happen.
     """
     if status not in STATUSES:
         raise ValueError(f"status {status!r} — one of {', '.join(STATUSES)}")
@@ -442,11 +359,7 @@ def set_status(text: str, status: str, where: str = "") -> str:
 
 
 def load(root: Path = Path(".")) -> dict[str, dict]:
-    """Every annotation, keyed by identity.
-
-    An absent store is `{}` and never an error: this store is young, a clone may
-    not have one yet, and the reading view asks for it on every page.
-    """
+    """Every annotation, keyed by identity. An absent store is `{}`, never an error."""
     out: dict[str, dict] = {}
     base = ann_dir(root)
     if not base.is_dir():
@@ -461,9 +374,8 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
 def renderable(store: dict[str, dict]) -> dict[str, dict]:
     """The subset that may attach to anything: the ratified ones.
 
-    One place, so no route and no template re-derives the rule. `proposed`
-    records are still served at their own URL — see the module docstring for why
-    the two questions are not the same question.
+    No route and no template may re-derive the rule. `proposed` records are still served
+    at their own URL (module docstring).
     """
     return {k: v for k, v in store.items() if v["status"] == "ratified"}
 
@@ -471,9 +383,8 @@ def renderable(store: dict[str, dict]) -> dict[str, dict]:
 def has_toc_attachments(store: dict[str, dict]) -> bool:
     """Does any ratified annotation attach to a ToC section?
 
-    The reading view asks before printing its unwitnessed-folio sentence. Without
-    this guard, 452 leaves would each grow a banner explaining why they cannot
-    show a kind of annotation nobody has written.
+    The reading view asks before printing its unwitnessed-folio sentence, which would
+    otherwise explain the absence of something nobody has written.
     """
     return any(t["kind"] == "toc"
                for rec in renderable(store).values() for t in rec["attaches"])
@@ -482,10 +393,7 @@ def has_toc_attachments(store: dict[str, dict]) -> bool:
 def _placed(recs: list[dict]) -> dict[str, list[dict]]:
     """Records → `{"top": [...], "bottom": [...]}`, each sorted `(class, slug)`.
 
-    The sort is mechanical and stable. Ranking two notices by editorial
-    importance is not something a sort can do, and a heuristic that pretended to
-    would be a judgement nothing authored. If it ever matters, the answer is an
-    authored rank field.
+    Never ranked by importance: that would need an authored field.
     """
     out: dict[str, list[dict]] = {"top": [], "bottom": []}
     for rec in sorted(recs, key=lambda r: (r["class"], r["slug"])):
@@ -509,25 +417,12 @@ def for_page(store: dict[str, dict], ref: str,
              toc_ids: list[str] | None = None) -> dict[str, list[dict]]:
     """What attaches to this leaf: named directly, or through a section of it.
 
-    **`toc_ids` is passed in and never computed here, and this function never
-    touches the filesystem.** It is the one design decision in this module worth
-    arguing for.
+    **`toc_ids` is passed in and never computed here.** Placing a leaf in a section runs
+    `ref → folio → toc ids`, and many folios have no witness. Computed here, an empty
+    result would mean both *no annotation attaches* and *we cannot say*; only the caller,
+    who holds the folio, can tell a reader which.
 
-    Placing a leaf in a section runs `ref → folio → toc ids`, and 452 of the
-    book's 732 folios have no witness, so the middle step usually refuses. If
-    that chain lived here, the refusal would be buried inside a function whose
-    return type is a list — and an empty list would mean two different things at
-    once: *no annotation attaches here*, and *we cannot say whether one does*.
-    That is the exact shape `docs/edition.md` names for the contents panel, where
-    the ruling is that the refusal is a sentence and not a silence. Only the
-    caller holds the folio, so only the caller can say which happened.
-
-    It also keeps `apparatus.folio_of` — a scan of the whole index per ref — off
-    the per-page path; `stores.folio_by_ref` inverts that index once for exactly
-    this reason.
-
-    Passing no `toc_ids` therefore means *this leaf is placed in no section*,
-    never *look them up for me*.
+    No `toc_ids` means *this leaf is placed in no section*, never *look them up for me*.
     """
     ref = norm_ref(ref)
     ids = set(toc_ids or ())
@@ -544,21 +439,15 @@ def for_page(store: dict[str, dict], ref: str,
 def check(root: Path = Path("."), tick=None) -> dict:
     """The store gate: every file parses, and every target it names resolves.
 
-    **What is deliberately not checked here: that a `page:` ref names a leaf the
-    book actually has.** There is no leaf universe a clone can read — `scans/` is
-    derived and ignored, and the per-part maxima are a fact `seam.next_ref`
-    declines to encode a second time, on the ground that a number in two places
-    is a number that will drift. So the shape is gated (`norm_ref` refuses a bare
-    integer, and `1-55` and `1-055` normalise to one attachment) and *existence*
-    is `reach`'s answer, where the folio index is being read anyway.
+    **Not checked: that a `page:` ref names a leaf the book has.** A clone holds no list
+    of leaves (`scans/` is derived and ignored), so only the ref's shape is gated, and
+    `reach` reports existence.
     """
     errors: list[str] = []
     store: dict[str, dict] = {}
     base = ann_dir(root)
 
-    # A file directly under the store root is invisible to `glob("*/*.md")` —
-    # it would be silently unread rather than wrong, which is the failure this
-    # project is organised against. `entities.check` names the same case.
+    # A file directly under the store root is invisible to `glob("*/*.md")`.
     for stray in sorted(base.glob("*.md")) if base.is_dir() else []:
         errors.append(
             f"{stray}: a file directly under {ANNDIR}/ — an annotation lives in "
@@ -615,10 +504,8 @@ def check(root: Path = Path("."), tick=None) -> dict:
         prose = f"{rec['summary']}\n{rec['full']}"
         for target in entities.WIKILINK.findall(prose):
             cls = target.split(":", 1)[0]
-            # An annotation reference *looks* like an entity reference and would
-            # be rendered as a dangling one by `edition_ui._entity_link`, which
-            # knows a single store — silently, and in the reader's prose. Named
-            # with its alternative rather than left to the generic message.
+            # `edition_ui._entity_link` would silently render an annotation reference
+            # as a dangling entity.
             if cls in ANNOTATION_CLASSES:
                 errors.append(
                     f"{where}: `[[{target}]]` — one annotation cannot reference "
@@ -629,9 +516,8 @@ def check(root: Path = Path("."), tick=None) -> dict:
                 errors.append(f"{where}: `[[{target}]]` resolves to nothing")
 
         # `[form](#lang-ckt)` is a link into the lexicon, which holds only the
-        # Tier-1 languages and only what `gt/ocr/` attests. Either failure renders
-        # — the first as literal markdown, the second as a card with nothing on
-        # it — so both are refused here, before a reader finds them.
+        # Tier-1 languages and only what `gt/ocr/` attests. Unrefused, either failure
+        # renders: as literal markdown, or as an empty card.
         for form, code in langs.LANG_LINK.findall(prose):
             if not langs.is_tier1(code):
                 errors.append(
@@ -679,32 +565,16 @@ def reach(store: dict[str, dict], root: Path = Path("."),
           universe: str = "mz/ocr") -> dict:
     """Per annotation, which leaves it actually reaches, and by what route.
 
-    Three numbers, and the third is the one that has to be read carefully.
+    `pages` are the leaves an annotation names directly, `via_section` those a `toc:`
+    attachment reaches (`ref → folio → toc ids`, so only where something witnesses the
+    folio), and `unknown` the `page:` attachments naming a leaf `universe` does not have.
 
-    `pages` are the leaves an annotation names directly. That route needs no
-    folio and never refuses.
+    `unwitnessed` is **a bound, not a miss**: a leaf with no witnessed folio cannot be
+    shown to fall inside the attached section *or* outside it. It is `0` for an
+    annotation with no `toc:` attachment.
 
-    `via_section` are the leaves a `toc:` attachment reaches, which takes
-    `ref → folio → toc ids` and therefore only works where something witnesses
-    the folio.
-
-    `unwitnessed` is **a bound, not a miss.** Without a witnessed folio a leaf
-    cannot be shown to fall inside the attached section *or* outside it, so the
-    set a section attachment misses is not computable at all — only its size is.
-    A column read as "pages this annotation misses" would be a confident guess
-    wearing a count, which is the failure mode this repository is built against.
-    It is `0` for an annotation carrying no `toc:` attachment, because the
-    question does not arise there; the asymmetry is deliberate.
-
-    `universe` names the denominator rather than leaving it implicit — every
-    count here is against one store's refs, and a number whose denominator is
-    unstated describes nothing. `mz/ocr` by default: what the recognizer has
-    read is what the reading view can show at all.
-
-    This is also where a `page:` attachment naming a leaf the store does not
-    have is reported (`unknown`). `check` cannot ask: it holds no leaf universe,
-    and encoding the per-part maxima a second time is what `seam.next_ref`
-    refuses to do.
+    `universe` is the store whose refs every count is against. `mz/ocr` by default: what
+    the recognizer has read is what the reading view can show at all.
     """
     from . import paths
     from .apparatus import folio_index

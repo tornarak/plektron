@@ -1,15 +1,8 @@
 """Serving a file off disk so the second request for it is free.
 
-**`FileResponse` does not do conditional responses.** It sets `ETag` and
-`Last-Modified`, which looks like enough and is not: the check against
-`If-None-Match` lives in `StaticFiles` and nowhere else, so a bare `FileResponse`
-sends the whole body every time however good its validators look. Every image
-route in this package is a `FileResponse` — the page rasters, the blots, the
-review crops — and each of them was quietly re-sending megabytes on a reload.
-
-That is the same shape as the bug it was introduced to fix, one layer down: the
-review page stopped inlining its crops as base64, and would have gone on
-re-transferring them anyway, with a header saying it need not.
+**`FileResponse` does not do conditional responses.** It sets `ETag` and `Last-Modified`,
+but the check against `If-None-Match` lives in `StaticFiles` and nowhere else, so a bare
+`FileResponse` re-sends the whole body on every reload. Serve files with `send_file`.
 """
 from __future__ import annotations
 
@@ -18,15 +11,15 @@ from pathlib import Path
 from fastapi import HTTPException, Request
 from fastapi.responses import FileResponse, Response
 
-# Echoed back on a 304 because a validator the client is not re-told is a
-# validator it may drop; `cache-control` is included so a reload keeps
-# revalidating rather than trusting a freshness lifetime nobody set.
+# Echoed back on a 304: a client may drop a validator it is not re-told, and without
+# `cache-control` it may trust a freshness lifetime nobody set.
 _KEEP = ("etag", "last-modified", "cache-control")
 
 
 def send_file(request: Request, path: Path, media_type: str = "image/png",
               missing: str = "") -> Response:
-    """One file, with a real conditional check in front of it."""
+    """One file, or a bodiless 304 where the client's `If-None-Match` names it. A missing
+    file is a 404 saying `missing`."""
     p = Path(path)
     try:
         stat = p.stat()

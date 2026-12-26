@@ -13,8 +13,7 @@ the canonicity of whatever `ocr/` happened to hold, and so was **unsatisfiable**
 real recognizer output (CATMuS emits 0% of the inventory, so every correct TEI failed)
 and a **tautology** over a model's own reading, comparing a file against its own source
 and rendering the result as a verified PASS. Removed from `validate.py` and from
-the collation skill; the comment at the old check's site (`validate.py`, above
-`RESP_RANKS`) records why, and `context.py` still carries what fed it.
+the collation skill.
 
 ## The ground-truth loss
 

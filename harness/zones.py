@@ -1,40 +1,21 @@
 """`gt/zones/`: the seven-type page segmentation, its store and its checks.
 
-A zone here is a **fixed-width band of the text column** — two clicks give its top
-and bottom, and its left and right edges come from `config/zones.json`, never
-from the pointer. That is not a shortcut, it is the modelling claim: the book sets
-one measure, ~1794 px across all three parts (see the config's `_provenance`), so a
-page's zones form a vertical partition of a column whose width was decided by the
-printer. Letting the editor drag an x-edge would offer a freedom the page does not
-have, and every hand-drawn width would then be a small lie the trainer learns.
+A zone here is a **fixed-width band of the text column**: two clicks give its top and
+bottom, and its left and right edges come from `config/zones.json` and the page's
+measured column, never from the pointer. The book sets one measure, ~1794 px across all
+three parts (see the config's `_provenance`), so a page's zones are a vertical partition
+of one column, and a hand-drawn width would be an error the trainer learns.
 
-**The claim is about zones, and `gt/fig/` is where it stops.** A figure is a freely
-placed rectangle whose edges only the person looking at the picture can supply, and
-it lives in its own store for exactly that reason — `harness/figures.py`. The two
-tracks share one editor and one keyboard and no geometry; when reading the rule
-above, keep its subject attached, or the figure half reads as an exemption from
-something it was never inside.
+This holds for zones only. A figure is a freely placed rectangle and lives in its own
+store, `gt/fig/` (`harness/figures.py`); the two tracks share an editor and no geometry.
 
-**Why a second store rather than more of `gt/seg/`.** That directory held 122
-pages under the full SegmOnto vocabulary, drawn as free polygons around ink. Both
-the label set and the geometry regime differed from this one, and nothing in an
-ALTO says which scheme produced it — the same absence of an internal witness that
-lost 18 pages of transcription when a file's role lived only in the directory
-holding it. So the role lives in the directory again. `gt/seg/` has since been
-deleted, no model having been trainable on it; the reasoning is kept because it
-is why this store's geometry regime is what it is, not because the old one
-survives to be confused with it.
-Every block written here also carries an **`mz_` id prefix**, so provenance travels
-with the data and a file merged out of context is still identifiable.
+Every band saved here carries an **`mz_` id prefix** (`ID_PREFIX`), since nothing else in
+an ALTO says which scheme drew it.
 
-**Side (verso/recto) is not stored.** The UI holds it, flips it with `v`, and
-alternates it across page navigation; it reaches this module only as the input that
-resolves a column window into an x-pair, and is gone by the time anything is
-written. Consequently validation never asks which side a page was keyed as — only
-whether each zone's x-extent is one this page's config offers at all, which is a
-question with a mechanical answer.
+**Side (verso/recto) is not stored**, so validation never asks which side a page was
+keyed as, only whether each zone's x-extent is one the page's column offers.
 
-Three files sit beside the pages, all tracked:
+Beside the pages, all tracked:
 
     gt/zones/_train.lst        the training split, one filename per line
     gt/zones/_eval.lst         the held-out split; one filename per line
@@ -92,23 +73,16 @@ ZONEDIR = "gt/zones"
 # Aliased from `farms.py`, which is the one declaration of every derived path.
 SCANS = farms.SCANS
 
-# The machine store. `mz/zones/` holds what the trained segmenter emitted, raw: free
-# polygons at whatever x kraken drew, kraken's own ids. Derived and gitignored,
-# regenerable from `models/` and `scans/w-figs-blotted/`. There is no view over the
-# pair: every reader names one of the two, and the editor's store selector is how a
-# human looks at either.
+# The machine store: what the trained segmenter emitted, raw, with free polygons and
+# kraken's own ids. Derived and gitignored, regenerable from `models/` and
+# `scans/w-figs-blotted/`. There is no view over the pair: every reader names one.
 MZDIR = "mz/zones"
 
-# Provenance travelling with the data, as with `corrections.CORR_ID_PREFIX`. A block whose
-# id starts with this was drawn in this tool against a configured column; one whose
-# id does not came from somewhere else and its width means something different.
+# Marks a block drawn in this tool against a configured column. A block without it came
+# from elsewhere and its width means something different.
 #
-# **Machine output carries no such prefix**, and the near-collision is worth naming
-# because the store is `mz/zones/` while this prefix is `mz_`: the two mean different
-# things. This marks a band a human drew against a configured column, wherever it
-# ends up; a predicted block keeps the id kraken gave it. That difference is the
-# internal witness — the thing whose absence, when a file's role lived only in the
-# directory holding it, cost this project 18 pages of transcription.
+# **Despite the name it has nothing to do with `mz/zones/`**: a machine's block has
+# kraken's own id, or a `dp_` or `rule_` one, and never this.
 ID_PREFIX = "mz_"
 
 XSI_NS = "http://www.w3.org/2001/XMLSchema-instance"
@@ -118,82 +92,52 @@ SCHEMA_LOCATION = (f"{ALTO_NS} "
 TRAIN_LST = "_train.lst"
 EVAL_LST = "_eval.lst"
 
-#: **What a leaf is, where it is not a text page.** A human has looked at it and
-#: ruled it out of the transcription tracks — which is a different statement from
-#: "keyed and holds nothing" and a very different one from "not reached yet".
+#: **What a leaf is, where it is not a text page.** A human has looked at it and ruled it
+#: out of the transcription tracks, and out of train and eval alike: with no text column
+#: it is neither an example of the layout nor a test of it. That is not "keyed and holds
+#: nothing", nor "not reached yet".
 #:
-#: This was one value, `exempt`, and it was a *training* flag: kept out of train
-#: and eval alike, because a plate has no text column and is therefore neither an
-#: example of the layout nor a fair test of it. It stayed one value while five
-#: different things accumulated behind it. By the time the ruling reached a reader,
-#: the edition was sorting these pages with four discriminators borrowed from other
-#: stores — figure boxes for a plate, `edition/runs.json` for the apparatus,
-#: `edition/page-img/` for a hand-worked leaf — and the one kind with no other store,
-#: a **blank**, was indistinguishable from the one whose store was merely
-#: unpopulated: the volume's folding map rendered exactly like an empty verso.
+#: Only a human's act writes one. No rule may derive one from figure boxes or from a
+#: neighbouring page, and no model may settle one.
 #:
-#: So the kind *is* the split. Nothing infers it — a model may not propose one and
-#: no rule derives one from figure boxes or from a neighbouring page. It is written
-#: by a human in `zones edit`, at the moment they are looking at the raster and have
-#: already decided, which is the only moment the judgement is cheap and the only
-#: authority that may make it.
-#:
-#: Closed, and an unknown value is a refusal rather than a page that quietly trains.
+#: Closed: an unknown value is refused.
 LEAF_KINDS = ("plate", "blank", "cover", "map", "apparatus")
 
-#: The splits a *text* page can be in — the training bookkeeping, which is the whole
-#: of what this axis ever meant before the kinds were separated out of it.
+#: The splits a *text* page can be in.
 TEXT_SPLITS = ("train", "eval")
 
-#: Two text-page splits and the leaf kinds, in one namespace because they answer one
-#: question — *what is this leaf, and what is it therefore in or out of?* A page is
-#: `train` or `eval` when it is prose, and one of `LEAF_KINDS` when it is not.
+#: One namespace: a page is `train` or `eval` when it is prose, and one of `LEAF_KINDS`
+#: when it is not.
 SPLITS = (*TEXT_SPLITS, *LEAF_KINDS)
 
-# The editor offers each kind under its own initial. Asserted rather than assumed:
-# two kinds sharing a letter would make one of them unreachable from the keyboard,
-# and the symptom is a key that silently does the wrong thing.
+# Two kinds sharing an initial would leave one unreachable from the editor's keyboard.
 assert len({k[0] for k in LEAF_KINDS}) == len(LEAF_KINDS), \
     "leaf kinds must have distinct initials; the editor keys off them"
 
-# Deliberately not `_exempt.json`. That name sat one character from `_exempt.lst`
-# while meaning something else entirely — which order rules a human has accepted on
-# a page, not whether the page is a text page at all. Two files whose names differ
-# by an extension and whose contents answer different questions is exactly the kind
-# of near-collision this repo has already paid for once.
+# Which order rules a human has accepted on a page; not whether it is a text page.
 RULE_EXEMPT_JSON = "_rule_exempt.json"
 
-# Per-region exemptions from the ink check alone, each carrying a human reason.
-# Separate from the rule exemptions because the thing being excused is different in
-# kind: not "this page arranges itself unusually" but "this particular mark is not
-# type". Scoped to a band rather than to the page, because exempting a whole page's
-# ink check would hide the next genuinely dropped zone on it — and the whole value
-# of the check is that a dropped zone is invisible to everything else.
+# Per-region exemptions from the ink check alone, each carrying a human reason: "this
+# mark is not type". Scoped to a band, never the page, or the next dropped zone on the
+# page would be hidden, and no other check can see one.
 INK_EXEMPT_JSON = "_ink_exempt.json"
-#: Rulings on the first-line indent check — measured indents a human has judged
-#: not to be paragraph openings. Its own file and not `_ink_exempt.json`'s,
-#: because the two answer different questions about the same page and a shared
-#: ledger would make "ruled" mean two things.
+#: Measured indents a human has judged not to be paragraph openings. Not in
+#: `_ink_exempt.json`, where "ruled" would then mean two things.
 PARA_EXEMPT_JSON = "_para_exempt.json"
 INK_CACHE_JSON = "_ink_cache.json"      # derived; ignored, like the journal
 JOURNAL = "_journal.jsonl"
 
-# What a page saved with no explicit mark becomes. Held out has to be a deliberate
-# act: a default of "eval" would quietly shrink the training set, and a split that
-# drifts with keying order is not a held-out set at all.
+# What a page saved with no explicit mark becomes. Holding a page out has to be a
+# deliberate act, or the held-out set drifts with keying order.
 DEFAULT_SPLIT = "train"
 
 
 def zone_dir(root: Path = Path("."), store: str = ZONEDIR) -> Path:
     """The directory a zone file lives in — `gt/zones/` unless told otherwise.
 
-    The default is the whole design of this parameter. Every sidecar reader below
-    calls `zone_dir(root)` bare and therefore keeps resolving to the human store
-    without a line of change: a split, a rule exemption and an ink ruling are
-    statements about a *page*, not about a store's files, and there is no such thing
-    as the machine store's opinion of which pages are held out. Anything that does
-    pass a store is reading page geometry, which is the one thing the two stores
-    both have.
+    Sidecar readers call it bare: a split, a rule exemption and an ink ruling are
+    statements about a *page* and live only beside the human store. Pass a store only
+    to read page geometry.
     """
     return root / store
 
@@ -205,11 +149,7 @@ def alto_for(ref: str, root: Path = Path("."), store: str = ZONEDIR) -> Path:
 
 
 def raster_size(ref: str, root: Path = Path(".")) -> tuple[int, int]:
-    """The page's pixel dimensions, read from the raster itself.
-
-    `Image.open` does not decode; only the header is touched, which matters when a
-    session steps through pages one keystroke at a time.
-    """
+    """The page's pixel dimensions, read from the raster's header without decoding it."""
     from PIL import Image
     p = scan_for(ref, root)
     if not p.exists():
@@ -221,20 +161,11 @@ def raster_size(ref: str, root: Path = Path(".")) -> tuple[int, int]:
 def load_itinerary(path: str | Path, root: Path = Path(".")) -> list[str]:
     """A work-list of refs, from an `.lst` file or a directory of page files.
 
-    The editor's prev/next walk `all_scans` by default, which is right for keying a
-    part straight through and wrong for everything else. A training set wants a
-    *chosen* sequence — a split is picked for heterogeneity, and stepping to its
-    pages through 700 scans nobody means to key is not navigation.
+    A list file has `chukchi-1-019.xml` per line (bare refs and paths also read); a
+    directory means every page file in it.
 
-    Accepts either a list file (`chukchi-1-019.xml` per line, bare refs and paths
-    also read) or a directory, which is taken to mean every page file in it. The
-    second is there because "everything in `gt/zones/`" is the obvious
-    itinerary and spans two list files, and making that a shell incantation would be
-    the kind of friction this tool exists to remove.
-
-    **An unparseable line is an error, never a skip.** `lines.parse_selection` takes
-    the same position for the same reason: a silently dropped entry means a page
-    reported as covered was never visited, and the report cannot tell you so.
+    **An unparseable line is an error, never a skip**, as in `lines.parse_selection`: a
+    dropped entry would be a page reported as covered and never visited.
     """
     p = Path(path)
     if not p.exists():
@@ -270,21 +201,16 @@ def load_itinerary(path: str | Path, root: Path = Path(".")) -> list[str]:
 def zone_refs(root: Path = Path("."), store: str = ZONEDIR) -> list[str]:
     """Every ref with a zone file in this store, in (part, scan index) order.
 
-    Deduped by **real path**, not by name, in the `seen`-set form
-    `normalize.scoped_files` uses. The `--store` flag offers only the two real
-    stores, so this is not fixing a live miscount; it is here because the README's
-    dedupe-by-real-path rule is unconditional, and the failure it prevents is a
-    silent undercount, invisible in any report that would otherwise look complete.
+    Deduped by **real path**, not by name, which is the README's unconditional rule.
+    A census of files only: it omits every ruled leaf (see `settled_refs`).
     """
     out = []
     seen: set[Path] = set()
     for p in page_files(zone_dir(root, store), ".xml", root):
         try:
-            # `exists()` follows the link, so a dangling entry is skipped: a link
-            # with no target is not a page, and counting one would put a ref in the
-            # report whose file cannot be read. `resolve()` is non-strict and would
-            # happily hand back the missing path, so this test is doing the work the
-            # OSError guard looks like it is doing — that one is for symlink loops.
+            # `exists()` follows the link, so a dangling entry is skipped; `resolve()`
+            # is non-strict and would return the missing path. The OSError guard is for
+            # symlink loops.
             if not p.exists():
                 continue
             real = p.resolve()
@@ -304,14 +230,10 @@ def read_zones(ref: str, root: Path = Path("."),
                with_points: bool = False, store: str = ZONEDIR) -> list[dict]:
     """This page's zones in reading order — `{label, x0, y0, x1, y1, id}`.
 
-    Sorted by top edge, because these are a vertical partition and document order
-    is not guaranteed to be one: a zone inserted between two others is appended by
-    the writer, exactly as `lines.page_lines` appends a recovered line after the
-    ALTO's last index rather than renumbering around it.
+    Sorted by top edge, since document order is not guaranteed to be reading order.
 
-    Empty for a page never keyed. That is not the same as a page keyed and found to
-    hold nothing — the latter has a file with no blocks in it, and `has_zones`
-    below is what tells them apart.
+    Empty for a page never keyed and equally for a file with no blocks in it;
+    `has_zones` tells them apart.
     """
     out = []
     for b in read_blocks(alto_for(ref, root, store), with_points=with_points):
@@ -322,17 +244,10 @@ def read_zones(ref: str, root: Path = Path("."),
 def has_zones(ref: str, root: Path = Path("."), store: str = ZONEDIR) -> bool:
     """Whether this store holds a zone file for this page — zones in it or not.
 
-    A file question and nothing more. **It used to be the answer to "has a human
-    been through this page" as well, and it is not any more**: that reading rested
-    on an empty file being the record of a leaf a human had ruled out of the text
-    tracks, which was true before the leaf kinds existed and stopped being true
-    when they arrived. `keyed` is the predicate for that question now, and this one
-    should be asked only where the file itself is the subject — an overwrite guard,
-    a store census, "is there a prediction" against `MZDIR`.
-
-    Under the leaf kinds an exempt leaf holds **no zone file at all**: the split
-    mark is the record that somebody looked, and an empty ALTO beside it was one
-    fact stated twice, with the weaker of the two spellings surviving a `cp -r`.
+    Ask it only where the file itself is the subject: an overwrite guard, a store
+    census, "is there a prediction" against `MZDIR`. **It is never the answer to "has a
+    human been through this page"**: a ruled leaf holds no zone file at all, its split
+    mark being the record. That question is `keyed`.
     """
     return alto_for(ref, root, store).exists()
 
@@ -341,22 +256,14 @@ def settled_refs(root: Path = Path("."), store: str = ZONEDIR,
                  splits: dict[str, str] | None = None) -> list[str]:
     """Every page a human has been through: keyed zones, or a ruled leaf.
 
-    `zone_refs` is the store census and answers a file question. This is the
-    *worklist* question, and the two stopped being the same answer when a ruled
-    leaf stopped holding a file — a sweep or a page list built on `zone_refs`
-    alone drops all 115 ruled leaves, so the editor could no longer navigate back
-    to a plate it had just ruled and `zones check --all` stopped reporting them at
-    all. Both are pages somebody settled, and a census of settled work that omits
-    them is wrong in the direction that looks like less work remaining.
+    Use this for a sweep or a page list; `zone_refs` is the file census and drops every
+    ruled leaf, which holds no file. A machine store has no leaf rulings, so there the
+    two agree.
 
-    Only for the human store: a machine store has no leaf rulings in it, so the
-    union degenerates and `zone_refs` is the whole answer.
+    `splits` is a `load_splits` the caller already holds; loading re-reads every list.
     """
     refs = set(zone_refs(root, store))
     if store == ZONEDIR:
-        # `splits` for `validate_page`'s reason: seven `.lst` files re-read and
-        # every name re-parsed through `norm_ref`. A caller that already holds the
-        # map hands it down rather than making a second one.
         splits = load_splits(root) if splits is None else splits
         refs |= {r for r, v in splits.items() if v in LEAF_KINDS}
     return sorted(refs, key=parse_ref)
@@ -366,17 +273,12 @@ def keyed(ref: str, root: Path = Path("."),
           splits: dict[str, str] | None = None) -> bool:
     """Has a human been through this page — by keying zones, or by ruling the leaf.
 
-    **The two ways a page gets settled, and they are not interchangeable.** Keying
-    zones says "this is a text page and here is its column"; ruling a leaf kind
-    says "this is not a text page at all". Both are a human's act and both take the
-    page off the worklist, so every caller that means "is there anything left to do
-    here" has to accept either — the editor's `keyed` flag, its progress count, and
-    the itinerary's resume most of all, since a page that reads unsettled forever
-    is one the resume returns to forever.
+    Either takes the page off the worklist, so every caller that means "is there anything
+    left to do here" asks this: the editor's `keyed` flag, its progress count, the
+    itinerary's resume.
 
-    **Never satisfied by a machine.** `has_zones(store=MZDIR)` is a different
-    question and answering this one with it would let a `zones predict` sweep mark
-    the whole corpus done and leave the next session with nowhere to resume.
+    **Never satisfied by a machine**: `has_zones(store=MZDIR)` here would let one
+    `zones predict` sweep mark the whole corpus done.
     """
     return has_zones(ref, root) or is_exempt(ref, root, splits)
 
@@ -386,11 +288,9 @@ def keyed(ref: str, root: Path = Path("."),
 def _content_rows(mask, width: int, cfg: dict) -> tuple[int, int] | None:
     """First and last row of real ink on the page, or None if there is none.
 
-    A run of `CONTENT_MIN_RUN` consecutive inked rows is required at each end, so a
-    speck of scanner dirt in the margin cannot stretch the band across half a page
-    of blank paper. The per-row threshold is a share of the page *width* rather
-    than of the densest row: taking it from the maximum would let one black
-    photograph raise the bar above every line of type on the same page.
+    `CONTENT_MIN_RUN` consecutive inked rows are required at each end, so a speck of dirt
+    cannot stretch the band. The per-row threshold is a share of the page *width*, not of
+    the densest row, which one black photograph would raise above every line of type.
     """
     import numpy as np
     row = mask.sum(axis=1)
@@ -407,29 +307,20 @@ def _content_rows(mask, width: int, cfg: dict) -> tuple[int, int] | None:
     return int(hits[0]), int(hits[-1] + run - 1)
 
 
-# Fewer consecutive inked rows than this at the top or bottom of a page is dirt,
-# not type: the shortest confirmed line of print in this corpus is `3-005`'s
-# centred `AFFINITY.` at 23 px of ink, so 4 is far below anything real.
+# Fewer consecutive inked rows than this at the top or bottom of a page is dirt. The
+# shortest confirmed line of type is `3-005`'s centred `AFFINITY.`, 23 px of ink.
 CONTENT_MIN_RUN = 4
 
 
 def _column_runs(col, n_rows: int, a: dict) -> list[tuple[int, int]]:
     """Contiguous runs of inked columns in the profile, small gaps bridged.
 
-    **Runs, not outermost columns, and that is the whole robustness of the anchor.**
-    Density cannot tell a text column from a mark in the margin: `1-033` carries a
-    long stroke in its left margin whose densest column holds 774 inked rows —
-    *more than any column of type on the same page* — and thresholding on density
-    duly took it for the edge of the measure and put the column 52 px too far left.
+    **Runs, not outermost columns**, because density cannot tell a text column from a
+    mark in the margin: the stroke in `1-033`'s left margin is denser than any column of
+    type on the page. Width can: the text block is one wide run, and a margin mark a
+    narrow one with white paper beside it.
 
-    Width can tell them apart, decisively. Summed down the page nearly every column
-    inside the measure carries something, so the text block is one wide run;
-    a margin mark is a narrow run with white paper between it and the block. Over
-    all 20 ground-truth pages this yields exactly one run, 1741-1765 px wide. On
-    `1-033` it yields two: a 10 px smudge and the real 1746 px block.
-
-    `max_run_gap_px` bridges the white space that does occur inside a measure
-    without bridging the margin, which is far wider than any of it.
+    `max_run_gap_px` bridges the white space inside a measure but not the margin.
     """
     import numpy as np
     inked = col > max(3, n_rows * a["ink_row_share"])
@@ -452,45 +343,24 @@ def measure_frame(ref: str, root: Path = Path("."),
                   cfg: dict | None = None, mask=None) -> dict:
     """Where this page's text column sits, and how far down the leaf it runs.
 
-    Both measurements come off one raster read, because the editor needs both on
-    every page load and the read is the expensive part.
+    Both come off one raster read, which is the expensive part.
 
-    The **vertical** half exists to save the editor a screen. At column-fit zoom a
-    full leaf is around three screens tall, and the top and bottom of it are blank
-    paper — margin the printer left, plus whatever the scanner caught around the
-    page. Framing to the ink instead takes an ordinary page to two screens, which
-    is one hover-jump saved on every page of 832.
+    `content` is a page-coordinate band with `view.content_pad_px` of air either side,
+    clamped to the leaf. It is for the editor's **view** only: nothing validates against
+    it.
 
-    Returns `content` as a page-coordinate band with `view.content_pad_px` of air
-    either side, clamped to the leaf. It is a **view** concern only: nothing
-    validates against it and no zone is constrained by it, since a zone drawn
-    outside the ink is already an error the ink check would find.
+    The measure's width is a property of the book and barely moves (1774-1797 px across
+    20 line-precise pages). Where it *sits* is scan registration and moves by hundreds of
+    pixels within a part, and up to 170 px between pages of the same parity, so neither a
+    per-part constant nor verso/recto can place it: it is anchored per page off the ink.
 
-    **The finding this whole function exists for.** The measure is a property of the
-    book and barely moves: 1774-1797 px across the 20 line-precise pages in
-    `gt/ocr/`, all three parts. Where it *sits* moves a great deal — the left edge
-    runs 399..760 px within part 1, 342..462 within part 2 and 310..546 within part
-    3, and up to 170 px between two pages of the same scan-index parity. That is
-    scan registration, not typography.
+    Method: column-wise ink over the middle band of the page (running head and footer
+    excluded, a centred head being narrower than the measure), the runs of inked columns,
+    then the left edge corrected by the calibrated pad, which is the systematic gap
+    between an ink edge and a line box's edge.
 
-    So the first design here was wrong and measurably so: a per-part constant put
-    `1-048`'s column at 618..2410 where the page sets 722..2498, ~104 px out, and
-    verso/recto could not rescue it because parity explains only part of the drift.
-    Anchoring per page off the raster's own ink removes the whole problem, and takes
-    the verso/recto distinction with it — there is nothing left for it to do.
-
-    Method: column-wise ink over the middle band of the page (running head and
-    footer excluded, since a centred head is narrower than the measure and would
-    drag the left edge right), threshold at a fraction of the densest column, then
-    take the outermost inked columns and correct by the calibrated pads. Those pads
-    are the systematic gap between an ink edge and a line box's edge: +17 left and
-    -11 right, measured against all 20 ground-truth pages, where the corrected
-    result lands within ~20 px every time.
-
-    Refuses rather than guesses when there is too little ink — `1-330`'s widest run
-    is 80 px against a 1778 px measure — and falls back to the part's `fallback_x0`,
-    reporting `measured: false` so the editor can say so rather than quietly draw a
-    guide in the wrong place.
+    With too little ink to measure (`1-330`) it falls back to the part's `fallback_x0`
+    and reports `measured: false`, so the editor can say so.
     """
     from .lines import ink_mask
     cfg = cfg or zc.load_config(root)
@@ -500,15 +370,9 @@ def measure_frame(ref: str, root: Path = Path("."),
     measure = zc.window_width(spec)
     pad = int(cfg["view"]["content_pad_px"])
 
-    # `mask` lets a caller that has already decoded the page hand it over. The
-    # decode is the cost of this whole check — see `lines.ink_mask`.
-    #
-    # **Named `mask` and not `ink`**, which is what it was: `ink` also names a
-    # *boolean* on `validate_page` and `validate_corpus` in this module, with
-    # opposite defaults, and `validate_page` even reads `bool(ink and zones)` —
-    # correct for the flag and a `ValueError: truth value of an array is
-    # ambiguous` for the array. Not `ink_mask` either: that is the function
-    # called on the next line, and a parameter of that name would shadow it.
+    # `mask` is a page the caller has already decoded, the decode being the cost here.
+    # Not to be named `ink`, which is a boolean on `validate_page`, nor `ink_mask`,
+    # which would shadow the function.
     mask = ink_mask(mask if mask is not None else scan_for(ref, root))
     h, w = mask.shape
 
@@ -524,21 +388,17 @@ def measure_frame(ref: str, root: Path = Path("."),
     band = mask[int(h * a["band_top"]):int(h * a["band_bottom"]), :]
     col = band.sum(axis=0)
     runs = _column_runs(col, band.shape[0], a)
-    # Specks out by absolute width, then take the SPAN of what survives — not the
-    # widest single run. A sparse page fragments: `1-022` yields nine runs whose
-    # widest is 863 px against a 1778 px measure, and demanding one run as wide as
-    # the measure sent it to the fallback with the column 245 px out. Its span,
-    # 766..2502, is the measure.
+    # Specks out by absolute width, then the SPAN of what survives, not the widest
+    # single run: a sparse page fragments (`1-022` yields nine runs, none half the
+    # measure wide, whose span is the measure).
     keep = [r for r in runs if r[1] - r[0] >= a["min_run_px"]]
     wide = keep if keep and (keep[-1][1] - keep[0][0]) >= measure * a["min_run_share"] \
         else []
 
     if wide:
         x0 = int(wide[0][0]) - int(a["ink_pad_left"])
-        # The width is the invariant, so it is taken from the config and the
-        # measurement is used only to place it. Letting a page's own ink set the
-        # width too would make every short last line and every wide running head a
-        # vote on the measure.
+        # The width is the invariant, so it comes from the config; the page's ink only
+        # places it.
         x0 = max(0, min(x0, w - measure))
         return {"ref": ref, "columns": [{"x0": x0, "x1": x0 + measure}],
                 "measured": True, "source": "ink", "content": content,
@@ -565,14 +425,8 @@ def page_windows(ref: str, root: Path = Path("."),
 # ---------------------------------------------------------------- split marking
 
 def _lst_path(root: Path, split: str) -> Path:
-    """The list a split's members are named in. Derived, not mapped.
-
-    Three values were mapped by hand here. Seven would be a table to keep in step
-    with `SPLITS`, and the failure of one going missing is silent — `load_splits`
-    iterates `SPLITS`, so an unlisted kind reads as "nobody is in it" rather than
-    raising. Deriving the name means a kind added to the vocabulary has its list
-    by construction.
-    """
+    """The list a split's members are named in. Derived from the name, so a kind added to
+    `SPLITS` has its list by construction."""
     if split not in SPLITS:
         raise KeyError(f"{split!r} is not one of {', '.join(SPLITS)}")
     return zone_dir(root) / f"_{split}.lst"
@@ -589,17 +443,11 @@ def load_splits(root: Path = Path(".")) -> dict[str, str]:
     """`{ref: split}` over the lists — a text-page split, or what the leaf is.
 
     A ref in more than one file resolves to the **most exclusionary** of them: any
-    leaf kind over `eval` over `train`. Every one of these lists exists to keep
-    pages out of something, so the safe reading of a contradiction is the one that
-    honours the exclusion rather than the one that trains on a plate.
-    `validate_corpus` reports the duplicate separately rather than leaving the
-    resolution silent.
+    leaf kind over `eval` over `train`, so a contradiction never trains on a plate.
+    `validate_corpus` reports the duplicate.
 
-    **The leaf kinds do not rank against each other**, and a page in two of them is
-    a contradiction no ordering can honestly resolve — a leaf is not more blank than
-    it is a plate. They share one rank, so the winner is whichever `SPLITS` names
-    first; `validate_corpus` is what reports it, and this does not pretend to
-    adjudicate.
+    **The leaf kinds do not rank against each other.** Of two on one page, whichever
+    `SPLITS` names first is returned, which is no adjudication.
     """
     rank = {"train": 0, "eval": 1, **dict.fromkeys(LEAF_KINDS, 2)}
     out: dict[str, str] = {}
@@ -618,18 +466,11 @@ def is_exempt(ref: str, root: Path = Path("."),
               splits: dict[str, str] | None = None) -> bool:
     """Has a human ruled this leaf out of the transcription tracks?
 
-    **The one predicate, so that no caller spells the test itself.** Roughly thirty
-    sites across nine modules used to compare the split against the string
-    `"exempt"`, and two of them — both dispatch surveys — did not read the split
-    at all but tested for a filename inside `_exempt.lst`.
-    That second form **fails open**: the day the list is renamed or its shape
-    changes, the test returns `False` and the pass starts dispatching agents at
-    plates, silently and with no error to notice. A refusal that quietly stops
-    refusing is the failure mode this project is organised against, so the
-    question gets one implementation and every caller asks it.
+    **Every caller asks this; none spells the test itself.** A caller that looked for a
+    filename in a list would fail open: rename the list and the test silently returns
+    `False`, and a pass starts dispatching agents at plates.
 
-    `splits` is for a caller that has already loaded them and is asking about a
-    corpus of pages; it is the same answer, not a cheaper approximation.
+    `splits` is a `load_splits` the caller already holds.
     """
     marked = (splits if splits is not None else load_splits(root)).get(
         norm_ref(ref))
@@ -639,11 +480,8 @@ def is_exempt(ref: str, root: Path = Path("."),
 def set_split(ref: str, split: str, root: Path = Path(".")) -> dict:
     """Put this page in exactly one of the lists.
 
-    Removes from **every** list before adding, so a page toggled back and forth
-    cannot end up in two — the state that makes an eval set meaningless while both
-    files still look plausible. It sweeps all of `SPLITS` rather than the pair it
-    is moving between, which is what keeps that true as the vocabulary grows: a
-    page re-ruled from `plate` to `blank` leaves no member behind.
+    Removes from **every** list in `SPLITS` before adding, so a page can never be in two,
+    which would make the eval set meaningless while both files look plausible.
     """
     if split not in SPLITS:
         raise ValueError(f"split must be one of {', '.join(SPLITS)}, not {split!r}")
@@ -676,25 +514,16 @@ def page_departure(ref: str, root: Path) -> tuple[str, int]:
         zone count differs  a human added, removed or split a zone
         no prediction       nothing to have copied
 
-    **The distinction this exists to draw is structural against cosmetic**, and it
-    was not drawn at first: the original test asked only whether the two files
-    differed, which a 5 px nudge satisfies exactly as a redrawn page does. Over the
-    eval set that mislabelled 98 tidy-ups as independent judgements and reported the
-    set 0% contaminated when about half of it is the model's own segmentation with
-    the edges pulled straight. A threshold that any real edit clears is not a
-    threshold; `NUDGE_PX` is where a boundary correction starts.
+    That the two files differ says nothing by itself: a 5 px nudge is still the model's
+    own segmentation. `NUDGE_PX` is where a boundary correction starts.
 
-    A store fact, deliberately. Git knows which pages predate the adoption pass and
-    would answer more sharply, but that answer expires the moment a file is touched,
-    and there is no such history at all for the next volume.
+    Answered from the stores and not from git, whose answer expires when a file is
+    touched and does not exist for a new volume.
     """
     if not has_zones(ref, root, MZDIR):
         return ("no prediction", 10**9)
-    # Keyword, not positional: `read_zones`'s third parameter is `with_points`, and
-    # passing the store there reads *gt both times* and reports every page identical
-    # — a comparison whose two witnesses are one witness, in the function written to
-    # find exactly that. It failed loudly only because `--diff` had already counted
-    # 241 differing pages and this said 1.
+    # `store` by keyword: `read_zones`'s third positional is `with_points`, and a store
+    # passed there reads *gt both times* and reports every page identical.
     def key(store):
         return [(z["label"], z["y0"], z["y1"])
                 for z in read_zones(ref, root, store=store)]
@@ -711,40 +540,26 @@ def page_departure(ref: str, root: Path) -> tuple[str, int]:
 def _independent(ref: str, root: Path, nudge_px: int | None = None) -> bool:
     """Whether a human's ruling on this page went beyond straightening the edges.
 
-    The criterion `--remark-eval` selects on. A page whose every boundary moved less
-    than `nudge_px` is **not** counted: as evidence about a model it is that model's
-    own output, and a held-out set made of those measures how well the model agrees
-    with itself.
+    What `remark_eval` selects on. A page whose every boundary moved `nudge_px` or less is
+    **not** independent: it is the model's own output, and a held-out set of those
+    measures how well the model agrees with itself.
     """
     nudge_px = px(root, NUDGE_PX) if nudge_px is None else nudge_px
     kind, shift = page_departure(ref, root)
     return kind != "identical" and shift > nudge_px
 
 
-# The kinds `page_departure` returns, weakest claim about the human first, and
-# the field name each takes in a composition row. Ordered, because the order *is*
-# the strength scale — a report that listed them alphabetically would put
-# `a label differs` above `zone count differs` and say nothing.
+# The kinds `page_departure` returns and the field each takes in a composition row. The
+# order is the strength scale, weakest claim about the human first.
 DEPARTURE_KINDS = (
     ("identical", "identical"),
     ("geometry only", "geometry_only"),
     ("a label differs", "label_differs"),
     ("zone count differs", "zone_count_differs"),
     ("no prediction", "no_prediction"),
-    # Off the scale rather than at the end of it. A plate has no correct
-    # segmentation — `score` excludes them for that reason — so it has nothing to
-    # have departed *from*, and its empty file against an absent prediction would
-    # otherwise read as `no prediction`, the table's strongest claim. That put 83
-    # plates in the report and hid `1-359`, the one page that genuinely reached
-    # human zoning with nothing predicted, which is the same burial `corpus
-    # state`'s `zoned-mz` rung had to be fixed for. Kept as a row and not dropped:
-    # a silent exclusion is how a shrinking denominator reads as a result.
-    #
-    # **One row, not one per leaf kind.** This table measures departure from a
-    # prediction, and a plate, a blank and a map have equally nothing to depart
-    # from — splitting the row would be five ways of saying "off the scale" in a
-    # report that is not about what the leaf is. The kind is in `gt/zones/`; the
-    # question here is only whether the page is on the scale at all.
+    # Off the scale, not at its end: a leaf has no correct segmentation to have departed
+    # from, and would otherwise read as `no prediction`, the strongest claim here. Kept
+    # as a row, so the denominator does not shrink silently.
     ("not a text page", "not_a_text_page"),
 )
 
@@ -754,26 +569,14 @@ def departures(refs: list[str], root: Path = Path("."),
                tick: Callable | None = None) -> list[dict]:
     """Per page: how far the human ruling went beyond the prediction it started from.
 
-    **The criterion existed and the audit did not.** `_independent` has been the
-    rule `--remark-eval` selects on since the eval set was drawn, and nothing ever
-    reported it afterwards — so "this held-out page is the model's own output with
-    the edges pulled straight" was knowable at selection time and invisible at
-    every reading of a score since. A qualifier that outlives its number by exactly
-    one command is the same shape as a provenance rank nothing re-checks.
+    `shift_px` is null where `page_departure` returned its sentinel, there being no
+    per-edge correspondence to measure.
 
-    `shift` is null where it means nothing: a page whose zone *count* differs has
-    no per-edge correspondence to measure, and `page_departure` returns a sentinel
-    there rather than a distance. Publishing the sentinel would put 10⁹ in a column
-    of pixel values.
-
-    **Two thresholds meet in `zones diff`'s output and they are not the same
-    number**, which is worth knowing before reading the two sections together.
-    `zone_diff`'s `edge` fires above `min_zone_h_px` (30) and asks *is this a
-    different segmentation of the page*; `NUDGE_PX` (20) asks *did the human's
-    ruling go beyond straightening edges*. So a page can report zero differences
-    and still count independent — `1-052` does, at 22 px. That is not a
-    contradiction but it is a real tension, since the looser question currently
-    has the tighter bar, and moving either constant moves the eval set.
+    **`zones diff` prints two thresholds that are not the same number.** `zone_diff`'s
+    `edge` fires above `min_zone_h_px` (30) and asks whether this is a different
+    segmentation; `NUDGE_PX` (20) asks whether the human went beyond straightening
+    edges. So a page can report no differences and still count independent (`1-052`, at
+    22 px). Moving `NUDGE_PX` moves what `remark_eval` selects.
     """
     nudge_px = px(root, NUDGE_PX) if nudge_px is None else nudge_px
     splits = load_splits(root)
@@ -785,16 +588,11 @@ def departures(refs: list[str], root: Path = Path("."),
             else page_departure(ref, root)
         out.append({
             "ref": ref,
-            # The kind the human ruled, where they ruled one — so the row still
-            # says *which* sort of leaf it is even though `kind` above collapses
-            # them all to one point off the scale.
             "split": split,
             "kind": kind,
             "shift_px": shift if kind in ("identical", "geometry only") else None,
-            # A leaf nobody could segment is off the scale, so it is not
-            # independent evidence either — the sentinel shift would otherwise
-            # carry it past the threshold and count 83 plates as the strongest
-            # witnesses in the set.
+            # A leaf is not independent evidence, though its sentinel shift would carry
+            # it past the threshold.
             "independent": (kind not in ("identical", "not a text page")
                             and shift > nudge_px),
         })
@@ -803,12 +601,8 @@ def departures(refs: list[str], root: Path = Path("."),
 
 def departure_composition(rows: list[dict],
                           nudge_px: int = NUDGE_PX) -> list[dict]:
-    """`departures` rolled up per split — what a split is actually *made of*.
-
-    This is the row that belongs beside a recall figure. A held-out set half of
-    which is the model's own segmentation measures how well the model agrees with
-    itself, and the number alone cannot say so.
-    """
+    """`departures` rolled up per split: what a split is *made of*, to be read beside any
+    recall figure over it (see `_independent`)."""
     by_split: dict[str, list[dict]] = {}
     for r in rows:
         by_split.setdefault(r["split"] or "(unsplit)", []).append(r)
@@ -824,12 +618,8 @@ def departure_composition(rows: list[dict],
 
 
 def _spread(items: list, k: int) -> list:
-    """`k` items spread evenly through the sequence, not the first `k`.
-
-    Held-out pages taken off the front of a list are a contiguous run of the book,
-    and a contiguous run is one chapter, one layout, one typesetter's habits. Even
-    spacing is the cheapest way to make the sample look like the volume.
-    """
+    """`k` items spread evenly through the sequence. The first `k` would be a contiguous
+    run of the book: one chapter, one layout."""
     if k <= 0 or not items:
         return []
     if k >= len(items):
@@ -840,17 +630,9 @@ def _spread(items: list, k: int) -> list:
 def set_splits(mapping: dict[str, str], root: Path = Path(".")) -> dict:
     """Assign many pages at once, rewriting each list exactly once.
 
-    `set_split` rewrites all three files per call, so a corpus-wide reassignment
-    through it is quadratic and — worse — leaves the lists in a valid-looking
-    intermediate state after every page. Pages not named keep whatever they had.
-
-    **No caller today, and kept deliberately.** A review pass flagged it as dead
-    surface, which by reference count it is; what that count cannot see is that
-    it is `record_ink_many`'s twin for these files, and the argument for that one
-    is in `README.md`. Deleting it does not remove the quadratic rewrite, it
-    removes the thing that already solved it — so the next corpus-wide
-    reassignment gets written as the loop this exists to avoid, and the batched
-    form has to be rediscovered along with the reason.
+    Use this and not a loop over `set_split`, which rewrites every list per call and
+    leaves a valid-looking intermediate state after each page. Pages not named keep
+    whatever they had.
     """
     for split in mapping.values():
         if split not in SPLITS:
@@ -871,15 +653,13 @@ def mark(refs: list[str], split: str, root: Path = Path("."),
          commit: bool = False) -> list[dict]:
     """Put each named page in `split`: a text-page split or a leaf kind.
 
-    The editor's ruling, for a caller that has looked at many leaves at once (a
-    contact sheet) and would otherwise rule them one keystroke at a time. A leaf
-    kind goes through `clear_leaf`, so it is the editor's act exactly: both zone
-    files dropped with `.prev`, the journal written. A text split goes through
-    `set_splits`, every list rewritten once.
+    The editor's ruling, for a caller that has looked at many leaves at once (a contact
+    sheet). A leaf kind goes through `clear_leaf`, so it is the editor's act exactly: the
+    zone files dropped with `.prev`, the journal written. A text split goes through
+    `set_splits`.
 
-    **`was` is in every row**, so a preview says which marks the act would move.
-    Nothing here refuses a move: the refs are named one by one, which is the
-    deliberate act `remark_eval`'s additivity protects.
+    Nothing here refuses a move, since each ref is named; `was` in every row lets a
+    preview show which marks would change.
     """
     if split not in SPLITS:
         raise ValueError(f"split must be one of {', '.join(SPLITS)}, not {split!r}")
@@ -902,24 +682,15 @@ def remark_eval(root: Path = Path("."), fraction: float = 0.20,
                 commit: bool = False, tick: Callable | None = None) -> dict:
     """Move a fraction of `train` into `eval`, per part, independent pages first.
 
-    **Additive: nothing already in `eval` or `exempt` is touched.** A page a human
-    put in the held-out set is a judgement, and re-deriving the whole split would
-    silently overwrite every one of them — the same reason `--assemble` stopped
-    being allowed to rewrite the frozen lists.
+    **Additive: nothing already in `eval` or ruled a leaf is touched**, each of those
+    marks being a human's judgement.
 
-    Three properties, in the order they matter:
-
-    - **Stratified by part**, proportionally to each part's own `train` count. An
-      eval set drawn globally lands where the pages are, and by page count this
-      corpus is three volumes that were keyed in very different ways; a model
-      measured on one of them says nothing about reuse on the others.
-    - **Independent pages first** (`_independent`), so a held-out page is as far as
-      the store can tell not the model's own output handed back to it. Where a part
-      has too few, the rest are filled from the remainder rather than the quota
-      being quietly shortened — and the report says how many of each went in, since
-      that ratio is what the resulting eval figure has to be read against.
-    - **Spread, not taken off the front** (`_spread`), within each of those two
-      groups.
+    - **Stratified by part**, proportionally to each part's own `train` count: the parts
+      were keyed in very different ways, and a score on one says nothing about another.
+    - **Independent pages first** (`_independent`). Where a part has too few, the quota is
+      filled from the rest, and the report says how many of each went in, which the
+      resulting eval figure has to be read against.
+    - **Spread** (`_spread`) within each of those two groups.
 
     Reports without writing unless `commit`.
     """
@@ -931,16 +702,13 @@ def remark_eval(root: Path = Path("."), fraction: float = 0.20,
     for ref in train:
         by_part.setdefault(ref.split("-")[0], []).append(ref)
 
-    # Largest-remainder, so the per-part quotas sum to the target exactly rather
-    # than drifting a page or two under it through independent rounding.
+    # Largest-remainder, so the per-part quotas sum to the target exactly.
     exact = {p: target * len(rs) / len(train) for p, rs in by_part.items()}
     quota = {p: int(v) for p, v in exact.items()}
     for p in sorted(exact, key=lambda p: -(exact[p] - quota[p]))[:target - sum(quota.values())]:
         quota[p] += 1
 
-    # `_independent` reads both stores per ref and is the whole cost here, so it
-    # runs once over the train list — under the bar — rather than per part inside
-    # the loop below. Same set, and the only place a count of the work exists.
+    # `_independent` reads both stores per ref and is the whole cost here.
     independent = {r for r in ptrack(train, tick) if _independent(r, root)}
 
     picked, rows = [], []
@@ -979,9 +747,8 @@ def load_exempt(root: Path = Path(".")) -> dict[str, list[str]]:
 def set_exempt(ref: str, rules: list[str], root: Path = Path(".")) -> dict:
     """Record which order rules a human has ruled on for this page.
 
-    Tracked, and a sidecar rather than an attribute in the ALTO: an eScriptorium
-    round trip drops anything the schema does not know, so an exemption living
-    there would evaporate on the first re-import with nothing to show for it.
+    A tracked sidecar, not an attribute in the ALTO, because an eScriptorium round trip
+    silently drops anything the schema does not know.
     """
     ref = norm_ref(ref)
     data = load_exempt(root)
@@ -1002,20 +769,18 @@ def set_exempt(ref: str, rules: list[str], root: Path = Path(".")) -> dict:
 def load_ink_exempt(root: Path = Path(".")) -> dict[str, list[dict]]:
     """Zone-level rulings: ink the zoning legitimately does not cover.
 
-    The line layer's equivalent is `corrections.load_ink_exempt`, over its own
-    file. The store mechanism is shared; the question each answers is not.
+    The line layer's are `corrections.load_ink_exempt`, over its own file and answering
+    its own question.
     """
     return _corr.load_exemptions(zone_dir(root))
 
 
 def ink_stamp(ref: str, root: Path = Path(".")) -> list[int]:
-    """What a cached ink verdict is only valid for: this page's zones, and the
-    exemption ledger — the two files that can change the answer. The ledger is
-    written without touching the ALTO, so its mtime has to be in here too.
+    """The mtimes a cached ink verdict is valid for: this page's zones and the exemption
+    ledger, the two files that can change the answer.
 
-    `mtime_ns`, not `mtime`: an integer compares exactly through JSON, and two
-    saves a few milliseconds apart have to be distinguishable or the second one
-    inherits the first one's verdict.
+    `mtime_ns`, not `mtime`: an integer compares exactly through JSON, and two saves a few
+    milliseconds apart have to be distinguishable.
     """
     out = []
     for p in (alto_for(ref, root), zone_dir(root) / INK_EXEMPT_JSON):
@@ -1041,17 +806,12 @@ def cached_ink(ref: str, root: Path = Path("."),
                cache: dict | None = None) -> dict | None:
     """This page's stored verdict, or None if it was never asked or has gone stale.
 
-    None rather than the stale record, and that is the whole discipline of the
-    thing: a verdict about a page as it was two saves ago, rendered in the same
-    column as a live one, is exactly the fluent nonsense this project is organised
-    against. Unknown is a state the list can draw; wrong is not.
+    Never the stale record: it would be drawn in the same column as a live one, and
+    unknown is a state the page list can show.
 
-    `cache` is a `load_ink_cache` a caller already holds. Without it this parses
-    the whole cache file to read one entry, which the zones list did once per row
-    over 832 rows. **The staleness check is unaffected and deliberately so**: the
-    stamp is compared per ref against the files' live mtimes either way, so a
-    hoisted cache still yields `None` for a page saved since it was read. What is
-    hoisted is the read, never the verdict.
+    `cache` is a `load_ink_cache` the caller already holds, for asking about many pages.
+    The stamp is compared against the files' live mtimes either way, so a page saved
+    since the cache was read still yields None.
     """
     ref = norm_ref(ref)
     hit = (load_ink_cache(root) if cache is None else cache).get(ref)
@@ -1063,14 +823,11 @@ def cached_ink(ref: str, root: Path = Path("."),
 def _ink_verdict(ref: str, report: dict, root: Path) -> dict:
     """One `validate_page(ink=True)` result reduced to its cache record.
 
-    Four states, and the one that must survive the reduction is `ruled` against
-    `clean`: a page whose bands were all excused has to stay distinguishable from
-    one where nothing was ever found, since that difference is the record that
-    `_ink_exempt.json` exists to keep.
+    Four states: `ink`, `ruled`, `clean`, `skip`. `ruled` must stay apart from `clean`:
+    every band excused by a human is not the same as none found.
     """
     if not report.get("ink_checked"):
-        # Not keyed, or ruled not a text page. Uncovered ink is a statement about
-        # nothing here, and caching "clean" would be a claim.
+        # Not keyed, or ruled not a text page. "clean" would be a claim.
         rec: dict[str, object] = {
             "state": "skip", "bands": 0, "ruled": 0, "marks": 0, "stale": 0,
             "note": ""}
@@ -1099,11 +856,8 @@ def _ink_verdict(ref: str, report: dict, root: Path) -> dict:
 def _write_ink_cache(data: dict[str, dict], root: Path) -> None:
     """The whole cache, sorted by ref, written through a temp and renamed.
 
-    **The temp carries the pid**, because the rename is atomic and the write into
-    the temp is not: two processes sharing one `_ink_cache.json.tmp` interleave
-    their bytes and then one of them renames the result into place. The editor
-    saves a page while a sweep is running often enough for that to be a real
-    sequence rather than a theoretical one.
+    The temp comes from `tmp_for`, one per process: the editor saves while a sweep runs,
+    and two writers sharing one temp would interleave their bytes.
     """
     p = zone_dir(root) / INK_CACHE_JSON
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1123,16 +877,9 @@ def _write_ink_cache(data: dict[str, dict], root: Path) -> None:
 def record_ink(ref: str, report: dict, root: Path = Path(".")) -> dict:
     """Reduce one `validate_page(ink=True)` result to a verdict, and store it.
 
-    The ink pass is ~0.20 s of raster work against ~1 ms for every other check, so
-    a list of 122 pages cannot run it on render. But the editor **already runs it**
-    on every page it opens and every page it saves, and the corpus sweep runs it
-    under `--ink`; the answer is being computed and thrown away. So it is written
-    here instead, and the list is a reader of what keying already produced rather
-    than a job that recomputes it.
-
-    **One page at a time is the editor's shape, not the sweep's** — a save is one
-    verdict and there is nothing to batch. A sweep uses `record_ink_many`, and the
-    reason is in that docstring.
+    The ink pass reads the raster, too slow for the page list to run on render, so the
+    list reads what opening and saving a page already computed. This is for the editor's
+    single pages; a sweep uses `record_ink_many`.
     """
     ref = norm_ref(ref)
     rec = _ink_verdict(ref, report, root)
@@ -1143,21 +890,10 @@ def record_ink(ref: str, report: dict, root: Path = Path(".")) -> dict:
 
 
 def record_ink_many(items, root: Path = Path(".")) -> list[dict]:
-    """Verdicts for many pages, read once and written once.
+    """Verdicts for many pages, `items` being `[(ref, report)]`: read once, written once.
 
-    `record_ink` is a read-modify-write of the **whole** file: it loads every
-    entry, replaces one, and re-serializes all of them. Called per page from a
-    sweep that is what 832 pages of it costs — the corpus sweep was re-reading and
-    re-writing a 130 KB JSON once for every page it checked, which is quadratic in
-    the size of the store for no reason anyone chose.
-
-    It is also the shape that cannot survive being parallelised: the loop would
-    have N workers each loading the file, adding their own entry and writing the
-    lot back, so every verdict but the last would be dropped. Reading once here and
-    writing once after the loop removes both, and the resulting file is identical —
-    entries are sorted by `parse_ref` on the way out either way.
-
-    `items` is `[(ref, report)]`, i.e. what a sweep already has in hand.
+    `record_ink` rewrites the **whole** file, so calling it per page is quadratic, and
+    calling it from several workers drops every verdict but the last.
     """
     data = load_ink_cache(root)
     out = []
@@ -1185,16 +921,12 @@ def set_ink_exempt(ref: str, regions: list[dict],
     """Record bands of ink on this page that a human has ruled the zoning need
     not cover.
 
-    **A reason is required and is the point of the file** — see
-    `corrections.clean_regions`, which enforces it for both layers. Scoped to a
-    band, never to the page: the next dropped zone on the same leaf must still
+    **A reason is required**, which `corrections.clean_regions` enforces for both layers.
+    Scoped to a band, never to the page: the next dropped zone on the leaf must still
     report.
 
-    **This settles the zone-level question only.** It used to settle the
-    line-level one too, by being the single file both checks read: a band ruled
-    "scanner smudge" while zoning also stopped `ocr gaps` from ever reporting
-    that strip again, though the two are different claims about it. The line
-    layer is `corrections.set_ink_exempt`.
+    **This settles the zone-level question only.** Whether a line was dropped in the band
+    is a different claim, ruled in `corrections.set_ink_exempt`'s own file.
     """
     ref = norm_ref(ref)
     clean = _corr.clean_regions(ref, regions)
@@ -1207,8 +939,7 @@ def set_ink_exempt(ref: str, regions: list[dict],
     return {"ref": ref, "ink_exempt": data.get(ref, [])}
 
 
-# The matcher is shared with the line layer rather than re-derived, so the two
-# readers of these files cannot disagree about which band a region covers.
+# Shared with the line layer, so the two cannot disagree about which band a region covers.
 _ink_excuse = _corr.ink_excuse
 
 
@@ -1217,10 +948,8 @@ _ink_excuse = _corr.ink_excuse
 def _id_ordinal(block_id: str) -> int:
     """The trailing integer of a block id, or 0 where there is none.
 
-    Only `build_alto`'s minter uses this, and only to avoid reusing an ordinal a
-    caller supplied. An eScriptorium id (`eSc_textblock_ca04178c`) has no numeric
-    tail and reads 0, which is right: it constrains nothing, and a page mixing the
-    two schemes gets fresh ordinals from 1 that cannot collide with hex.
+    For `build_alto`'s minter, which must not reuse an ordinal a caller supplied. An
+    eScriptorium id (`eSc_textblock_ca04178c`) reads 0 and constrains nothing.
     """
     tail = (block_id or "").rsplit("_", 1)[-1]
     return int(tail) if tail.isdigit() else 0
@@ -1231,21 +960,15 @@ def build_alto(ref: str, zones: list[dict], size: tuple[int, int],
                root: Path = Path(".")) -> etree._ElementTree:
     """One page's zones as an eScriptorium-shaped ALTO 4.2 tree.
 
-    Written in the export dialect rather than a minimal valid one so the file can
-    go straight into `ketos segtrain` and, if the GUI is ever wanted again, back
-    into eScriptorium without a converter in between — the import/export loop being
-    the friction this tool exists to remove.
+    In the export dialect, so the file goes straight into `ketos segtrain` or back into
+    eScriptorium without a converter.
 
-    **No `TextLine` anywhere.** These are regions; a line-level witness would be a
-    second claim about the page that nothing here verified, which is why `gt/fig/`
-    carries none either.
+    **No `TextLine` anywhere**, as in `gt/fig/`: a line would be a second claim about the
+    page that nothing here verified.
 
-    `PrintSpace` is the whole page, matching every other store in the repo — it
-    carries no information, which is why nothing reads it any more: the crop
-    padding that once needed it is a constant now. Page dimensions are the
-    raster's own, so coordinates are in raster
-    space and the ALTO→raster scale is 1.0 *for files written here*; readers still
-    go through `figures._scale_for`, since a file may not have been.
+    `PrintSpace` is the whole page and carries no information. Coordinates are in raster
+    space, so the ALTO→raster scale is 1.0 *for files written here*; readers still go
+    through `figures._scale_for`, since a file may not have been.
     """
     w, h = size
     nsmap = {None: ALTO_NS, "xsi": XSI_NS}
@@ -1258,10 +981,8 @@ def build_alto(ref: str, zones: list[dict], size: tuple[int, int],
     etree.SubElement(src, f"{{{ALTO_NS}}}fileName").text = f"{stem_for(ref, root)}.png"
 
     ordered = sorted(zones, key=lambda z: (z["y0"], z["x0"]))
-    # Only the labels this page actually uses are declared. Exports carry the whole
-    # vocabulary and that is how `gt/seg/` ended up with a dangling TAGREFS and 21
-    # declared types where 15 were used; a tag list that is exactly the page's
-    # contents cannot drift from them.
+    # Only the labels this page uses are declared, so the tag list cannot drift from the
+    # page's contents.
     tags = etree.SubElement(alto, f"{{{ALTO_NS}}}Tags")
     tag_id: dict[str, str] = {}
     for z in ordered:
@@ -1283,14 +1004,11 @@ def build_alto(ref: str, zones: list[dict], size: tuple[int, int],
     # A block that arrives carrying an `id` keeps it; only the rest are minted, and
     # they are minted *past* the highest ordinal present rather than by position.
     #
-    # The zone store never supplies one, and does not need to: nothing anywhere
-    # points at a zone id, so re-minting the whole page on every save is free. The
-    # figure store is the opposite case — a block id keys the caption text on it
-    # by the last field of their block id (`figures.zone_suffix`) — so a figure drawn
-    # above an existing one would, under positional minting, silently renumber every
-    # block below it and re-point every caption on the page at the wrong picture.
-    # That failure writes a well-formed file and breaks no check that runs at save
-    # time; `harness corpus figures` would see the same counts reconcile.
+    # The zone store never supplies one, nothing pointing at a zone id. The figure store
+    # must: caption text is keyed by the last field of the block id
+    # (`figures.zone_suffix`), so minting by position would let a figure drawn above
+    # another re-point every caption below it at the wrong picture, and no check would
+    # see it.
     nxt = max((_id_ordinal(z["id"]) for z in ordered if z.get("id")), default=0) + 1
     for z in ordered:
         x0, y0 = int(round(z["x0"])), int(round(z["y0"]))
@@ -1315,39 +1033,18 @@ def save_zones(ref: str, zones: list[dict], root: Path = Path("."),
                stamp: str | None = None) -> dict:
     """Write one page's zones, atomically, and record the save.
 
-    Same durability shape as `review.save_decisions`, for the same reason it has
-    one: copy to `.prev`, write `.tmp`, `replace()`, then append to an append-only
-    journal. Two saves in a row destroy `.prev`; nothing destroys the journal. This
-    repo has lost hand-keyed work to a write it could not roll back once, and the
-    cost of not repeating that is three lines.
+    Durable as `review.save_decisions` is: copy to `.prev`, write `.tmp`, `replace()`, then
+    append to the journal. Two saves in a row destroy `.prev`; nothing destroys the
+    journal.
 
-    `zones` carry resolved coordinates — the caller has already turned a side and a
-    column index into an x-pair. Nothing below knows what a side is.
+    `zones` carry resolved coordinates; nothing here knows what a side is.
 
-    **An empty text page is refused**, and this is the distinction the splits exist
-    to draw. A text page with no zones and a page nobody has reached would be
-    byte-identical in this store — `zone_refs` finds both, the sweep counts both as
-    keyed, the list draws both as done — so an empty save does not record a
-    judgement, it erases the difference between having made one and not. "Nothing
-    here" is not a statement. Mechanical, like every other refusal here: it needs
-    no reading of the page, and no layout rule can be configured to allow it.
+    **An empty text page is refused.** The sweep and the page list would count it as
+    keyed while it recorded no judgement. No layout rule can be configured to allow it.
 
-    **A leaf kind is the statement, and it writes no file at all** — it hands off
-    to `clear_leaf`, which removes this page's `gt/zones/` ALTO *and* its
-    `mz/zones/` prediction and leaves the mark as the whole record. `exempt => no
-    zones`: a leaf has no text column, so there is nothing for a zone to be. An
-    empty ALTO beside the mark was the older spelling, from before the kinds
-    existed, and it was one fact stated twice with the weaker half surviving a
-    `cp -r`.
-
-    The machine file was worse than redundant. A segmenter asked about a leaf with
-    no text column does not decline — it finds the column anyway, so the 32
-    predictions that outlived a ruling held 98 zones against 1 in ground truth,
-    several of them paragraphs on blank paper.
-
-    This is therefore also the repair path for a page keyed *before* it was ruled.
-    The editor's slip was that keying zones and then ruling the leaf saved both,
-    and nothing ever swept the prediction; the ruling is what clears them now.
+    **A leaf kind writes no file at all**: it hands off to `clear_leaf`, which removes the
+    page's zone files and leaves the mark as the whole record. That is also the repair for
+    a page keyed *before* it was ruled.
     """
     ref = norm_ref(ref)
     effective = split or load_splits(root).get(ref) or DEFAULT_SPLIT
@@ -1401,41 +1098,26 @@ def save_zones(ref: str, zones: list[dict], root: Path = Path("."),
 def clear_leaf(ref: str, root: Path = Path("."), split: str = "",
                exempt: list[str] | None = None,
                stamp: str | None = None) -> dict:
-    """Rule a leaf out of the text tracks: keep the mark, drop both zone files.
+    """Rule a leaf out of the text tracks: keep the mark, drop its zone files.
 
-    **`exempt => no zones`.** A plate, a blank, a cover, a map, an apparatus leaf
-    has no text column, so there is nothing for a zone to be — and the leaf kind in
-    the split lists is the whole record that a human looked. Most plates *do* carry
-    a running title, and it is deliberately ignored: the folio propagates through
-    the seam ledger (`harness/state.py`), so zoning the head of a plate records
-    nothing the corpus reads and leaves a text-page label on a leaf that is not one.
+    **`exempt => no zones`.** A leaf has no text column, so there is nothing for a zone to
+    be, and the leaf kind in the split lists is the whole record. A plate's running title
+    is deliberately not zoned: the folio propagates through the seam ledger
+    (`harness/state.py`).
 
-    Not `delete_zones`, which is the different act: that withdraws the page from the
-    store entirely, mark and all, for a ref keyed in error. This *keeps* the ruling —
-    that is the judgement being recorded — and removes only what the ruling makes
-    false.
+    Not `delete_zones`, which withdraws the page from the store, mark and all.
 
-    **`mz/zones/` goes too, and this is the half nothing did before.** A segmenter
-    asked about a leaf with no text column does not decline; it finds the column
-    anyway. The 32 predictions that outlived a ruling carried 98 zones —
-    57 `MainZone-P`, 27 `MainZone-Other`, 9 `RunningTitleZone` — against 1 in
-    ground truth, several of them paragraphs on blank paper. Nothing read them,
-    because `gt/` outranks `mz/` in the view; that is a fact about today's
-    consumers rather than a property of the store.
+    The `mz/zones/` prediction goes too: a segmenter asked about a leaf does not decline,
+    it finds a column anyway, paragraphs on blank paper included.
 
-    `.prev` on both, and the journal, for `save_zones`' durability reason: this
-    deletes tracked work, and the window before a commit exists is exactly when
-    this repo lost pages once.
+    `.prev` for each file and a journal row, since this deletes tracked work.
     """
     ref = norm_ref(ref)
     stamp = stamp or time.strftime("%Y-%m-%dT%H:%M:%S%z")
     split = split or load_splits(root).get(ref) or ""
-    # **`save_zones`' key set, so a caller need not know which of the two ran.**
-    # `zones` is what the page holds *now*, which is zero; `dropped` is what was
-    # taken away. Reporting the removed count as `zones` would put a live-looking
-    # number on a file that no longer exists — the editor writes it straight into
-    # its store selector, so the page would read `gt — 1` with no gt at all.
-    # `cleared` is the flag the client keys its redraw off.
+    # `save_zones`' key set, so a caller need not know which of the two ran. `zones` is
+    # what the page holds *now*, zero, which the editor writes into its store selector;
+    # `dropped` is what was taken away. The client keys its redraw off `cleared`.
     out = {"ref": ref, "path": str(alto_for(ref, root)), "zones": 0,
            "split": split, "labels": "", "dropped": 0, "cleared": ""}
     gone = []
@@ -1468,21 +1150,11 @@ def delete_zones(ref: str, root: Path = Path("."), commit: bool = False,
                  stamp: str | None = None) -> dict:
     """Un-key a page: remove its file and every mark that referred to it.
 
-    **The one operation the store had no way to express.** `save_zones` refuses zero
-    zones unless the page is exempt, so a page keyed in error — the wrong ref, or one
-    that should never have been opened — could be corrected but not withdrawn. That
-    left "keyed and holds nothing" as the only way to say "this should not be here",
-    and that string already means something else entirely.
+    For a page keyed in error, which `save_zones` cannot express, as it refuses an empty
+    text page. The marks go too, or `_train.lst` would name a file that does not exist.
 
-    Removes the marks too, or the page would keep a split and its exemptions while
-    having no zones — a ref in `_train.lst` naming a file that does not exist is the
-    kind of dangling claim `harness corpus figures` exists to catch elsewhere.
-
-    Same durability shape as a save, because this is the more dangerous direction:
-    `.prev` keeps the file one deep, the journal records the act, and `--commit` is
-    required. `gt/` is tracked, so git is the real backstop — but the journal is what
-    survives the window before a commit exists, which is exactly when this repo lost
-    18 pages once.
+    `.prev` keeps the file one deep, the journal records the act, and `commit` is
+    required.
     """
     ref = norm_ref(ref)
     p = alto_for(ref, root)
@@ -1504,8 +1176,7 @@ def delete_zones(ref: str, root: Path = Path("."), commit: bool = False,
 
     p.with_suffix(".xml.prev").write_bytes(p.read_bytes())
     p.unlink()
-    # Out of all three lists: `set_split` removes from every one before adding, so
-    # there is no "unset" — the removal is done by rewriting them without this ref.
+    # Out of every list. `set_split` has no "unset", so they are rewritten without the ref.
     for which in SPLITS:
         q = _lst_path(root, which)
         entries = [e for e in _read_lst(q) if e != f"{stem_for(ref, root)}.xml"]
@@ -1529,12 +1200,9 @@ def delete_zones(ref: str, root: Path = Path("."), commit: bool = False,
 def _is_rectangle(points: str, x0: int, y0: int, x1: int, y1: int) -> bool:
     """Whether a `POINTS` string is the axis-aligned rectangle its bbox claims.
 
-    Everything this tool writes is one by construction, so the check exists for
-    what it does *not* write: a file hand-edited, or round-tripped through
-    eScriptorium where a zone can be dragged into any shape at all. A polygon that
-    is not a rectangle means the width is no longer the column's width, and the
-    fixed-measure claim this whole store rests on has quietly stopped holding for
-    that page.
+    Everything this tool writes is one; the check is for a file hand-edited or
+    round-tripped through eScriptorium, where a zone can be dragged into any shape and the
+    fixed-measure claim stops holding.
     """
     try:
         vals = [float(v) for v in points.split()]
@@ -1549,11 +1217,8 @@ def _is_rectangle(points: str, x0: int, y0: int, x1: int, y1: int) -> bool:
 def _overlap(a: dict, b: dict) -> int:
     """Overlapping area's shorter side, or 0 if the two do not overlap at all.
 
-    **Both axes, never just the vertical.** Two-column pages put a left-column zone
-    and a right-column zone at the same height on purpose, and a y-only test would
-    report every row of `3-005`'s gazetteer as a collision. `lines.mark_figure_overlap`
-    learned the same lesson from the other direction — a y-only test there misread
-    14 body lines of `1-151` as caption.
+    **Both axes, never just the vertical**: a two-column page puts two zones at the same
+    height on purpose (`3-005`'s gazetteer).
     """
     dx = min(a["x1"], b["x1"]) - max(a["x0"], b["x0"])
     dy = min(a["y1"], b["y1"]) - max(a["y0"], b["y0"])
@@ -1563,12 +1228,9 @@ def _overlap(a: dict, b: dict) -> int:
 def _width_error(z: dict, measure: int, tol: float) -> str | None:
     """Whether this zone is the book's measure wide. The cheap half of the check.
 
-    Split from the position check deliberately. The **width** is the invariant and
-    is knowable from the config alone, so the corpus sweep can test it over every
-    page for nothing; the **position** varies per page by up to 236 px within a
-    part and can only be had by reading the raster, so it waits for `--ink`. A
-    hand-sized zone — the thing the fixed-measure design exists to exclude — is
-    caught by the cheap half.
+    The **width** is knowable from the config alone, so every sweep tests it; the
+    **position** varies per page and needs the raster, so `_position_error` waits for
+    `--ink`.
     """
     w = z["x1"] - z["x0"]
     off = abs(w - measure)
@@ -1580,10 +1242,6 @@ def _width_error(z: dict, measure: int, tol: float) -> str | None:
 
 def _position_error(z: dict, windows: list[dict], tol: float) -> str | None:
     """Whether this zone sits on the page's own measured column."""
-    # Emptiness is checked once, up front, rather than carried as a `None` through
-    # two variables that are only ever set together. The old form was correct and
-    # `ty` still flagged it, because nothing in the code said the two move as a
-    # pair — and a reader has no better way of knowing it than the checker did.
     if not windows:
         return "no column could be measured or configured for this page"
     offs = [max(abs(z["x0"] - w["x0"]), abs(z["x1"] - w["x1"])) for w in windows]
@@ -1600,28 +1258,16 @@ def uncovered_ink(ref: str, zones: list[dict], root: Path = Path("."),
                   windows: list[dict] | None = None, mask=None) -> list[dict]:
     """Bands of ink inside the text column that no zone and no figure accounts for.
 
-    The partition check, and the only one that consults the page rather than the
-    file. Measured exactly as `lines.line_gaps` measures a dropped line — same
-    `ink_bands`, same thresholds — because it is the same question asked of
-    different boxes: the segmenter that dropped whole printed lines from `1-053`
-    and `1-048` will drop whole zones here, and nothing in the ALTO can disagree
-    with a page that simply has less on it than the paper does.
+    The only check that consults the page and not just the file: nothing in an ALTO can
+    show that the segmenter dropped a zone. Measured as `lines.line_gaps` measures a
+    dropped line, with the same `ink_bands`, the same thresholds and the same measured
+    window. Keep the window the same in both, or a band one side reports never reaches
+    the editor that could rule on it.
 
-    Figure zones are masked, or every illustrated page reports its own artwork —
-    `3-006` gave 12 bands that way and `2-030` two, all graphics.
+    Figure zones are masked, or every illustrated page reports its own artwork.
 
-    **Bounded by the configured column**, so ink in the margins is out of scope by
-    construction: a running head that overhangs the measure, a folio set outside
-    it, the scanner's dark gutter. It carries the limitation that goes with that —
-    this finds dropped *body* material, not everything on the leaf.
-
-    `line_gaps` bounds itself by the same measured window. This docstring claimed
-    that before it was true: it took the extent of the page's own line boxes, which
-    differed here in both directions on 38 of 62 page/store pairs, and the
-    consequence was not cosmetic — a band only the line side could see never
-    reached the zone editor, so no human could rule it and `_ink_exempt.json` had
-    no way to record one. Two detectors, one window, or a ruling made in one place
-    does not bind the other.
+    **Bounded by the page's column**, so it finds dropped *body* material only, not a
+    folio or a head set outside the measure.
     """
     import numpy as np
 
@@ -1649,19 +1295,12 @@ def uncovered_ink(ref: str, zones: list[dict], root: Path = Path("."),
 def _merge_bands(bands: list[dict]) -> list[dict]:
     """Collapse runs of ink separated by less than a line's height into one finding.
 
-    `ink_bands` measures *lines*, which is right for `lines.line_gaps` — a dropped
-    line is the unit of that repair. Here the unit is a **zone**, and one missing
-    zone is a whole paragraph's worth of lines: an under-segmented `1-048` reported
-    38 separate bands, one per line of body text, for a single missing region. That
-    is a count, not a finding, and 38 lines of correct output is exactly how a real
-    signal gets buried.
+    `ink_bands` measures *lines*; here the unit is a **zone**, and one missing paragraph
+    would report once per line.
 
-    The threshold is the median band height rather than a constant, so it scales
-    with the type on the page and needs no tuning per part: inter-line gaps in this
-    book run ~10 px against ~32 px of ink, while a genuinely separate uncovered
-    region is separated by a covered zone, which is unboundedly larger. A lone
-    dropped heading between two covered zones stays its own finding, which is the
-    case that must not be merged away.
+    The threshold is the median band height, so it scales with the type: inter-line gaps
+    run ~10 px against ~32 px of ink. A lone dropped heading between two covered zones
+    stays its own finding.
     """
     if not bands:
         return []
@@ -1687,9 +1326,8 @@ def zone_list_errors(zones: list[dict], cfg: dict, measure: int,
                      page_h: int | None) -> list[dict]:
     """The errors a list of zones can carry whatever store it came from.
 
-    `validate_page` reads a store's file and calls this; `zones_review` calls it on
-    a list no store holds — the rule's bands with an agent's edits applied — so the
-    gate on a verdict and the gate on a save are one rule rather than two copies.
+    Called by `validate_page` on a store's file and by `zones_review` on a list no store
+    holds, the rule's bands with an agent's edits applied, so both gates are one rule.
     `over` is the page's override windows, which waive the width check; `windows`
     the measured or overridden columns, `None` to skip the position check; `page_h`
     the raster's height, `None` to skip the off-page check.
@@ -1749,53 +1387,29 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
                   splits: dict[str, str] | None = None) -> dict:
     """Check one page's zones. Errors are mechanical; warnings are judgement.
 
-    The split is the governing distinction in this repo and it is worth stating in
-    one line: an **error** is something that cannot be true of a page keyed in this
-    tool — a label nobody declared, a zone thinner than a mis-click, two zones on
-    top of each other, a width no configured column offers. A **warning** is a page
-    that does not look like most pages, which is a description and never a verdict.
-    Only errors set the exit code.
+    An **error** cannot be true of a page keyed in this tool: an undeclared label, a zone
+    thinner than a mis-click, two zones overlapping, a width that is not the measure. A
+    **warning** says the page does not look like most pages, and is never a verdict; every
+    ordering assumption is one, configurable in `config/zones.json` and exemptible per
+    page. Only errors set the exit code.
 
-    Every ordering assumption is therefore a warning, per the brief: they are
-    configurable in `config/zones.json`, exemptible per page, and a page that
-    breaks them is the interesting page rather than the rejected one.
+    `ink` reads the raster, the slow part. The corpus sweep leaves it off by default and
+    says so in its report; the editor turns it on.
 
-    `ink` is the raster read — ~0.20 s, against ~1 ms for everything else — so the
-    corpus sweep leaves it off by default and says so in its report. The UI turns it
-    on, since a save is already a round trip and a dropped zone is exactly what an
-    editor cannot see by looking at their own work.
+    `store` chooses whose geometry is checked. Over `gt/zones/` the findings are defects;
+    over `mz/zones/` they measure a model, whose raw polygons fail the width check by
+    construction. The report is the same either way, and the caller decides whether to
+    gate on it.
 
-    `store` chooses whose geometry is checked, and **what the report means changes
-    with it while the report itself does not**. Over `gt/zones/` these are defects
-    in work a human signed; over `mz/zones/` they are measurements of a model, since
-    nothing there is ratified and a raw polygon fails the fixed-measure width check
-    by construction. That difference belongs to the caller — `cli` gates on one and
-    not the other — because a check that softened its own findings depending on who
-    produced them would be unable to tell you the model is wrong.
+    The sidecars are read from `gt/` whichever store is checked: a ruling is a human's
+    statement about the paper. An ink exemption here settles only that the zoning need not
+    cover that ink, never that no line was dropped in it; `harness/corrections.py` holds
+    the line layer.
 
-    The sidecars are read from `gt/` whichever store is checked, and that is right:
-    a ruling is a human's, and which store is being *measured* does not change what
-    a human said about the paper.
-
-    **What a ruling settles is narrower than it once claimed, though.** This said
-    an ink exemption rules that some mark on the page is not type, "which is true
-    no matter whose zones are being measured against it" — and the file was read by
-    both this check and `ocr gaps`, so it was true no matter which *question* was
-    being asked either. The two are not the same question. Here it means the zoning
-    need not cover that ink; over there it would mean no line was dropped in it, a
-    claim nobody made while zoning. A folio the segmenter dropped inside a
-    `RunningTitleZone` is exactly what the conflation hid. This function reads the
-    zone layer, `gt/zones/_ink_exempt.json`, and settles only its own question;
-    `harness/corrections.py` holds the line layer and the argument in full.
+    `splits` is a `load_splits` the caller already holds. A sweep should pass it, the load
+    being a large pure-Python cost per page.
     """
     cfg = cfg or zc.load_config(root)
-    # **Threaded in like `cfg`, and for a sharper reason.** This was read twice per
-    # page from inside the two branches below, and each read re-parses all three
-    # `.lst` files and `norm_ref`s every entry in them — 832 refs, so 75k
-    # `parse_ref` calls and as many `Path.stem`s over a 60-page sample, a fifth of
-    # `validate_corpus`'s non-decode time. It is also pure Python, so under `--jobs`
-    # it was the GIL-bound share holding the sweep's speedup below what the same
-    # pool gives `zones blot`.
     splits = load_splits(root) if splits is None else splits
     ref = norm_ref(ref)
     zones = read_zones(ref, root, with_points=True, store=store)
@@ -1805,9 +1419,8 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
     def err(rule: str, detail: str):
         errors.append({"rule": rule, "detail": detail})
 
-    # `save_zones` refuses to write this, but a page can already be in the state —
-    # it predates the refusal, or arrived by hand — and it is the one defect that
-    # makes a page *look finished*. Everything downstream counts it as keyed.
+    # `save_zones` refuses to write this, but a page can arrive in the state by hand, and
+    # everything downstream counts it as keyed.
     if has_zones(ref, root, store) and not zones \
             and not is_exempt(ref, root, splits):
         err("empty-page",
@@ -1815,24 +1428,13 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
             "page nobody has reached, while counting as done. Say what the leaf is "
             f"({', '.join(LEAF_KINDS)}) if it is not a text page; key it if it is; "
             "or delete it (`--delete --commit`) if it does not belong in the store."
-            # The remedy is the human store's. A file here with nothing in it means
-            # the model found nothing on a page a human has not ruled a leaf, which
-            # is a finding about the model and has no "say what it is" answer.
+            # That remedy is the human store's. In a machine store it is a finding about
+            # the model.
             if store == ZONEDIR else
             "the model returned no region for a page still ruled a text page")
 
-    # **`exempt => no zones`, and the file is what is checked.** A ruled leaf has
-    # no text column, so there is nothing for a zone to be and nothing for the
-    # store to hold; the split mark is the whole record. The editor clears both
-    # stores on a ruling now, so this catches the page that predates that — or one
-    # ruled by hand in a `.lst` — and it is an error rather than a warning because
-    # it is mechanical and has one remedy.
-    #
-    # The `mz/` arm is the one with teeth. A segmenter asked about a leaf does not
-    # decline, it finds a column anyway: the 32 predictions that outlived a ruling
-    # carried 98 zones against 1 in ground truth, several of them paragraphs on a
-    # blank leaf. Nothing read them because `gt/` outranks `mz/` in the view, which
-    # is a fact about today's consumers and not a property of the store.
+    # **`exempt => no zones`** (`clear_leaf`), and the *file* is what is checked, in either
+    # store. This catches a leaf ruled by hand in a `.lst`, or predicted after its ruling.
     if has_zones(ref, root, store) and is_exempt(ref, root, splits):
         err("exempt-holds-zones",
             f"ruled {splits.get(ref)} — not a text page — while {store}/ still "
@@ -1843,12 +1445,9 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
 
     measure = zc.window_width(zc.part_spec(cfg, ref))
     over = zc.override_windows(cfg, ref)
-    # The measured column needs the raster, so it is only consulted when the ink
-    # pass is running anyway. An override is free and always applies.
-    #
-    # **One decode for both.** The anchor and the ink bands are two measurements
-    # over the same mask, and reading the PNG twice was most of what this check
-    # cost — 0.16 s of inflate against ~0.02 s of measuring.
+    # The measured column needs the raster, so it is only consulted when the ink pass is
+    # running anyway; an override is free and always applies. One decode serves both the
+    # anchor and the ink bands, being most of the cost.
     page_ink = None
     if ink and zones:
         from .lines import ink_mask
@@ -1867,17 +1466,10 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
         err("no-raster", f"no scan for {ref}; geometry cannot be checked")
 
     split = splits.get(ref)
-    # A page marked with a leaf kind is a plate, a map, a cover or a blank — a human
-    # has ruled it not a text page. The layout warnings all describe how a *text* page
-    # is normally arranged, so on this one they describe nothing and would be
-    # permanent known-false noise, which is what buries real signal. The mechanical
-    # errors above still stand: whatever zones the page does carry must still be
-    # the right shape, or the mark is hiding a mistake rather than a plate.
+    # The layout warnings describe how a *text* page is arranged, so a ruled leaf raises
+    # none; the mechanical errors above still stand. `keyed` is True though it holds no
+    # file: the ruling settles it.
     if split in LEAF_KINDS:
-        # **Settled, though it holds no file.** `exempt => no zones`, so the
-        # ruling is the record and the file test would report every plate in
-        # the corpus as unkeyed — on the very row a human reads to decide
-        # whether a page still needs work.
         return {"ref": ref, "keyed": True, "zones": len(zones),
                 "split": split, "ink_checked": False,
                 "errors": errors, "warnings": [], "uncovered": []}
@@ -1885,9 +1477,8 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
     exempt = load_exempt(root).get(ref, [])
     warnings = zc.order_warnings(cfg, zones, exempt)
 
-    # A typo in a rule id disables that rule silently — `order_warnings` ignores
-    # what it does not implement, deliberately, so that one bad id cannot take the
-    # rest down. This is where the typo becomes visible again.
+    # `order_warnings` ignores a rule id it does not implement, so a typo disables that
+    # rule silently; this makes it visible.
     implemented = {"title-first", "rank-monotone", "max-per-page"}
     for r in cfg.get("order_rules") or []:
         if r.get("id") not in implemented:
@@ -1930,12 +1521,9 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
                           f"(x {b['hpos']}..{b['hpos'] + b['width']}) that no zone "
                           "and no figure accounts for"
                           + (f" — ruled not type: {excuse['note']}" if excuse else ""),
-                # The band still reports when excused, exactly as an exempted order
-                # rule does. A suppression that vanished would make this file the
-                # one place a wrong call could hide.
+                # An excused band still reports, as an exempted order rule does, or a
+                # wrong exemption could not be seen.
                 "exempted": bool(excuse) or "uncovered-ink" in exempt})
-        # A region that no longer matches anything is worth saying: the page was
-        # re-keyed, or the band moved, and the note is now describing nothing.
         for r in regions:
             if not any(_ink_excuse(b, [r]) for b in bands):
                 warnings.append({
@@ -1953,21 +1541,14 @@ def validate_corpus(root: Path = Path("."), cfg: dict | None = None,
                     ink: bool = False, refs: list[str] | None = None,
                     store: str = ZONEDIR, jobs: int | None = None,
                     tick=None) -> tuple[dict, list[dict]]:
-    """Every keyed page, one flat record each, plus a summary.
+    """A summary, and one flat record per settled page.
 
-    Two returns rather than one nested object because TOON collapses a uniform
-    record list to a header and rows and degrades to the verbose form the moment
-    the keys go ragged — so the summary and the table are emitted separately, as
-    `cli` already does for `lines`.
+    Uniform keys and joined strings, because TOON collapses a record list to a header and
+    rows only when the keys match. A page's findings in full are `harness zones check
+    PP-NNN`'s.
 
-    List-valued fields are joined into strings here for the same reason. The counts
-    are what a sweep is for; `harness zones check PP-NNN` is where a page's own findings
-    are read in full.
-
-    `refs` scopes it to a work-list. A page on the list that has not been keyed is
-    **reported as a row with no zones**, not omitted: "still to do" is the answer an
-    itinerary is being asked for, and a sweep that silently listed only finished
-    pages would report a half-done selection as complete.
+    `refs` scopes it to a work-list, on which an unkeyed page is **a row with no zones**,
+    never omitted, or a half-done selection would read as complete.
     """
     cfg = cfg or zc.load_config(root)
     rows, n_err, n_warn = [], 0, 0
@@ -1977,24 +1558,12 @@ def validate_corpus(root: Path = Path("."), cfg: dict | None = None,
         for name in _read_lst(_lst_path(root, s)):
             seen[name] = seen.get(name, 0) + 1
     dup = sorted(n for n, c in seen.items() if c > 1)
-    # A sweep that read 832 rasters and kept nothing would make the page list ask
-    # for the same work again — so the verdicts are kept, but **collected here and
-    # written once** after the loop rather than per page. `record_ink` rewrites the
-    # entire cache on every call, so calling it 832 times made the sweep quadratic
-    # in the size of the store; `record_ink_many` says the rest.
+    # The ink verdicts are kept for the editor's page list, collected here and written once
+    # (`record_ink_many`). **Only for the human store**: the cache is keyed by ref alone,
+    # so a machine sweep's verdict would stand in for one about ground truth.
     #
-    # **Only for the human store.** The cache is keyed by ref alone and stamped
-    # with the page ALTO's mtime, and it feeds the editor's page list, which lists
-    # ground truth. Letting a machine sweep write here would put two verdicts about
-    # one page under one key with nothing to tell them apart — a verdict about work
-    # nobody has done, drawn in the same column as one about work someone has. A
-    # machine page's ink is measured fresh when asked for, and recorded nowhere.
-    # **The page is measured in the pool; everything is folded out of it.** Under
-    # `--ink` this is a raster decode per page and nothing else, which is what the
-    # concurrency is for; the counters, the label census and the cache write stay
-    # in one thread and in ref order, so the report is identical whatever `jobs`
-    # says. `read_zones` is asked here rather than in the fold for the same reason
-    # — it opens the same file `validate_page` just read.
+    # Pages are measured in the pool; the counters, the census and the cache write stay in
+    # one thread and in ref order, so the report is identical whatever `jobs` says.
     splits = load_splits(root)
 
     def _measure(ref: str):
@@ -2003,9 +1572,7 @@ def validate_corpus(root: Path = Path("."), cfg: dict | None = None,
                 read_zones(ref, root, store=store))
 
     verdicts: list[tuple[str, dict]] = []
-    # `settled_refs`, not `zone_refs`: a ruled leaf holds no file and is still a
-    # page somebody has been through, so a sweep built on the store census
-    # alone would drop every plate and report less work as more done.
+    # `settled_refs`, not `zone_refs`, which drops every ruled leaf.
     todo = list(refs if refs is not None else settled_refs(root, store))
     for ref, r, zs in pmap(_measure, todo, jobs, tick):
         if ink and store == ZONEDIR:
@@ -2023,29 +1590,20 @@ def validate_corpus(root: Path = Path("."), cfg: dict | None = None,
         })
     if verdicts:
         record_ink_many(verdicts, root)
-    # Counted off the reported rows rather than off the split files, so a scoped
-    # sweep reports its own scope. Over the whole store the two agree.
+    # Counted off the rows, not the split files, so a scoped sweep reports its own scope.
     summary = {"pages": len(rows),
                "keyed": sum(1 for r in rows if r["split"]),
                "todo": sum(1 for r in rows if not r["split"]),
                "train": sum(1 for r in rows if r["split"] == "train"),
                "eval": sum(1 for r in rows if r["split"] == "eval"),
-               # **`exempt` is kept as the total, and each kind counted beside
-               # it.** The total is what the training reader wants — how many
-               # pages are out of both lists — and dropping it would silently
-               # change the meaning of a number that has been read for a year.
-               # The per-kind counts are the new fact and are added, not
-               # substituted; a reader comparing runs across this change sees
-               # `exempt` unmoved.
+               # `exempt` is the total over the leaf kinds, each counted beside it.
                "exempt": sum(1 for r in rows if r["split"] in LEAF_KINDS),
                **{k: sum(1 for r in rows if r["split"] == k) for k in LEAF_KINDS},
                "zones": sum(r["zones"] for r in rows),
                "errors": n_err, "warnings": n_warn,
                "ink_checked": ink,
-               # The class distribution, because it is read before every training
-               # run — a class with no instances cannot be in a class map, and one
-               # that has stopped growing while the rest doubled is the argument for
-               # folding it. It had been counted by hand twice, which is the tell.
+               # The class distribution, read before every training run: a class with no
+               # instances cannot be in a class map.
                "labels": " ".join(f"{k}:{v}" for k, v in
                                   sorted(labels.items(), key=lambda kv: -kv[1])),
                "in_both_lists": " ".join(dup)}
@@ -2064,12 +1622,8 @@ def blot_dir(root: Path = Path(".")) -> Path:
 def blot_one(ref: str, root: Path = Path(".")) -> dict:
     """This page's training raster: figures painted white, or a link if it has none.
 
-    **A page with no figure ALTO is linked, not copied.** 580 of the 832 pages have
-    no figure at all, and copying them would duplicate roughly 1.5 GB of identical
-    pixels for nothing. The whole directory is gitignored and rebuildable in one
-    command, so a link that dangles in a fresh clone is the disposition already
-    chosen for `scans/w-figs/` and for `review/*/page.png` — and it dangles loudly,
-    which is the right failure for a derived tree.
+    A page with no figure ALTO is linked, not copied; the link dangles in a fresh clone,
+    as every derived tree's does.
     """
     from .lines import write_fig_blot
     ref = norm_ref(ref)
@@ -2090,35 +1644,18 @@ def blot_one(ref: str, root: Path = Path(".")) -> dict:
 def blot_all(root: Path = Path("."), jobs: int | None = None, tick=None) -> dict:
     """Rebuild the whole blotted corpus.
 
-    **Unconditional because it is cheap, not because freshness is unknowable** —
-    and this docstring said the second thing for a long time, wrongly, with
-    `farms.py` and CLAUDE.md repeating it. The claim was that a figure ALTO
-    corrected after the blot leaves a raster still showing the figure and an mtime
-    test would pass it. It would not: a corrected ALTO is *newer* than the blot, so
-    a test against both inputs — `scans/` and `gt/fig/` — catches exactly that.
-    (Against the scan alone it would be blind, the scan never changing; that is an
-    argument for naming the right inputs.)
+    **Unconditional because it is cheap, not because freshness is unknowable.** An mtime
+    test against both inputs, `scans/` and `gt/fig/`, would catch a figure ALTO corrected
+    after the blot; against the scan alone it would be blind. What no mtime test can see
+    is a **deleted** figure ALTO, whose page should go back to being a link: absence has
+    no timestamp, which is why `views check` verifies this farm by membership.
 
-    What no mtime test can see is a **deleted** figure ALTO. A page whose zones
-    were withdrawn should go back to being a link, and the stale painted PNG is
-    still newer than the scan — absence has no timestamp. That is a membership
-    question rather than a content one, and it is why `views check` verifies this
-    farm by membership.
+    **Skip policy here is undecided**: it waits on a dependency graph in which every
+    derived artifact names its inputs. Until then everything is repainted, named refs
+    included.
 
-    So repainting everything is not a ruling that an incremental path is a bad
-    idea. **Skip policy here is undecided**, and deliberately so: it belongs with
-    the dependency graph — every derived artifact naming its inputs, so any verb
-    can skip correctly — which is a sprint of its own and has not run. Until it
-    does, unconditional is the honest default rather than a design. Named refs
-    repaint unconditionally too, for the same reason.
-
-    **The work is partitioned before it is spread, because it is two jobs sharing a
-    verb.** 580 of the 832 pages have no figure and are a `relink` — a syscall,
-    microseconds, and pure filesystem churn that a thread pool would only add
-    contention to. The other 252 decode a PNG, paint it and encode it again, which
-    is the part worth spreading. So the links run first and in one thread, and only
-    the rasters are handed to `pmap`. Which page is which is `blot_one`'s own answer
-    (`gt/fig/` present or not), asked once here rather than reimplemented.
+    Links run first and in one thread, being too cheap for a pool; only the pages to
+    paint go to `pmap`.
     """
     from .paths import all_scans
     refs = all_scans(root)
@@ -2138,9 +1675,8 @@ def blot_all(root: Path = Path("."), jobs: int | None = None, tick=None) -> dict
 
 # ------------------------------------------------------------- the predictor
 
-# Models this project trains live together, tracked, one directory apart from the
-# downloaded weights in `models/` — which are large, third-party and gitignored.
-# A model here is an artifact with a manifest beside it; see `install_model`.
+# Models this project trains are tracked, each with a manifest beside it (`install_model`),
+# apart from the downloaded, gitignored weights in `models/`.
 MODELDIR = train.ZONES.modeldir
 DEFAULT_MODEL = train.ZONES.default_model
 
@@ -2152,15 +1688,9 @@ def mz_dir(root: Path = Path(".")) -> Path:
 def manifest_path(model_path: str | Path, root: Path = Path(".")) -> Path:
     """`<model>.json` — the handful of facts about a model that are *not* lists.
 
-    Deliberately small. The split lives in `<model>.train.lst`/`.eval.lst`, verbatim
-    copies in the format `--assemble` already writes, because re-encoding a list of
-    filenames as JSON buys nothing and creates a second copy to drift. The class set
-    is not here either: it is in the weights, and `load_segmenter` reads it.
-
-    What is left is genuinely not a list — a corpus digest, the score at install
-    time, what it was fine-tuned from, the merges in force. Everything is **relative
-    to the repo root**: this file is tracked, and a record of one machine's
-    filesystem is no record at all.
+    A corpus digest, the score at install time, what it was fine-tuned from, the merges in
+    force. The split is in `<model>.train.lst`/`.eval.lst`, and the class set is in the
+    weights. Every path is **relative to the repo root**, since this file is tracked.
     """
     p = Path(model_path)
     if not p.is_absolute():
@@ -2181,11 +1711,8 @@ def load_manifest(model_path: str | Path, root: Path = Path(".")) -> dict | None
 def corpus_digest(root: Path = Path("."), store: str = ZONEDIR) -> str:
     """A digest of the keyed store, so a manifest can notice the ground truth moved.
 
-    Ref, zone count and geometry — not file bytes, which change on every save
-    whether or not the zones did. Its job is to let `score` say "this model trained
-    on a corpus that has since changed" rather than silently compare against a moved
-    reference, which is the same claim `_ink_cache`'s mtime stamp makes about a
-    page's ink and for the same reason.
+    Refs, labels and vertical extents, not file bytes, which can change on a save when the
+    zones did not. It lets `score` say that a model trained on a corpus since changed.
     """
     import hashlib
     h = hashlib.sha256()
@@ -2209,24 +1736,16 @@ def load_segmenter(model_path: str | Path = DEFAULT_MODEL,
                    root: Path = Path(".")) -> tuple[TorchVGSLModel, str]:
     """The trained region model, plus the sha256 that will travel in every file.
 
-    Loaded through `kraken.models.loaders.load_models`, and that choice is not
-    cosmetic. `TorchVGSLModel.load_model` — which every 4.x-era example and kraken's
-    own `blla` default still call — is **CoreML-only**: handed a safetensors file it
-    fails inside protobuf with `Wire format was corrupt`, which reads as a damaged
-    model rather than as the wrong reader. Its deprecation warning names
-    `kraken.registry.load_model` as the replacement, and **that does not exist in
-    7.0.3** — `kraken.registry` exports four constants and no loader. So neither the
-    documented path nor the advertised one works, which is the concrete case for
-    this repo's standing rule: verify against the installed source.
+    Loaded through `kraken.models.loaders.load_models`, the only path that works in
+    7.0.3. `TorchVGSLModel.load_model` is **CoreML-only** and fails a safetensors file
+    inside protobuf with `Wire format was corrupt`, which reads as a damaged model; its
+    deprecation warning names `kraken.registry.load_model`, which **does not exist in
+    7.0.3**.
 
     **`hyper_params` is set here because `ketos segtrain` does not write it and
-    `blla.segment` reads it unguarded** (`kraken/blla.py:94` indexes
-    `user_metadata['hyper_params']` before testing for `padding` inside it). Every
-    model this project trains therefore raises `KeyError: 'hyper_params'` on its
-    first inference — checked against `models/plates-seg-best.safetensors` too, which
-    is missing the key identically. Setting it empty restores the documented default
-    the guarded branch would have given, `padding = (0, 0)`; it invents no
-    hyperparameter and changes nothing the model learned.
+    `blla.segment` reads it unguarded** (`kraken/blla.py:94`), so every model this project
+    trains would raise `KeyError: 'hyper_params'` on its first inference. Empty restores
+    kraken's default, `padding = (0, 0)`.
     """
     from kraken.models.loaders import load_models
     p = Path(model_path)
@@ -2240,22 +1759,14 @@ def load_segmenter(model_path: str | Path = DEFAULT_MODEL,
     models = load_models(p)
     if not models:
         raise ValueError(f"{p} holds no model")
-    # **`cast`, because kraken's own annotations disagree with each other.**
-    # `load_models` is declared to return `BaseModel`, while `blla.segment`
-    # demands `TorchVGSLModel`; at runtime it is the latter, which is why
-    # `.user_metadata` below resolves at all. Naming the real type here is what
-    # lets the three `segment(...)` call sites type-check, and confines the
-    # library's imprecision to one line instead of spreading `object` through
-    # every caller.
+    # `cast`: `load_models` is declared to return `BaseModel` while `blla.segment` demands
+    # `TorchVGSLModel`, which is what it is at runtime.
     net = cast("TorchVGSLModel", models[0])
     net.user_metadata.setdefault("hyper_params", {})
     return net, _model_sha256(p)
 
 
-# Provenance for a band decoded by the segmental DP rather than vectorised from the
-# heatmap blob-wise. A different prefix from `mz_` for the reason that one exists:
-# the geometry means something different, and a file merged out of context has to
-# say so itself.
+# Marks a band decoded by the segmental DP, as `ID_PREFIX` marks one a human drew.
 DP_ID_PREFIX = "dp_"
 
 
@@ -2266,36 +1777,24 @@ def _segmental_decode(rows, min_len: int, gap_min: int = 1):
     comes back is `[(start, end, class_index_or_None)]` covering `0..n_rows`, `None`
     meaning whitespace.
 
-    **Why a DP rather than thresholding each class and vectorising the blobs**, which
-    is what `blla.vec_regions` does: a page of this corpus is a *vertical partition*,
-    and blob-wise decoding does not know that. Measured over the keyed corpus, a page
-    is a chain of at most 13 bands, 545 boundaries abut exactly, 482 leave a small
-    gap, and **2 overlap in the whole corpus**. So the structure is a linear chain,
-    exact search over it is cheap, and the constraints can be *built in* rather than
-    hoped for:
+    A page of this corpus is a *vertical partition*, a short chain of bands (2 overlaps in
+    the whole keyed corpus), which `blla.vec_regions`'s thresholded blobs do not know. So
+    the constraints are built in:
 
     - one label per row, so overlapping bands are unrepresentable;
-    - a minimum duration, so a sliver cannot be emitted — where the current pipeline
-      produces them at a median height of 24 px against a 30 px floor and has them
-      filtered out afterwards, losing nothing but having wasted the region;
-    - adjacent runs of one label are one band, which is most of the fragmentation.
+    - a minimum duration, so a sliver cannot be emitted;
+    - adjacent runs of one label are one band.
 
-    **What is deliberately *not* built in: the order rules.** `rank-monotone`,
-    `title-first` and `max-per-page` are warnings in `validate_page` and must stay
-    violable, because the book breaks its own conventions and a page that breaks them
-    is the interesting page rather than the rejected one. A decoder that could not
-    emit such a page would make the warning unfalsifiable and would silently
-    normalise exactly what the check exists to surface. The line drawn here is the
-    project's own: **the decoder may enforce what `validate_page` calls an error and
-    must not enforce what it calls a warning.**
+    **The order rules are *not* built in.** The book breaks its own conventions, and a
+    decoder that could not emit such a page would silently normalise what `validate_page`
+    warns about. **The decoder may enforce what `validate_page` calls an error and must
+    not enforce what it calls a warning.**
 
-    Cost is the negative log likelihood of "exactly one class active on this row" —
-    `-log p_c - Σ log(1 - p_c')` — so two classes both confident on one row is
-    penalised rather than silently producing the overlap it used to.
+    Cost is the negative log likelihood of "exactly one class active on this row",
+    `-log p_c - Σ log(1 - p_c')`, so two classes both confident on one row is penalised.
 
-    Runs in `O(n_rows · n_classes)` via prefix sums and a running minimum, not the
-    `O(n²)` the segment formulation suggests: the best predecessor of row `j` is a
-    minimum over a *prefix*, so it is carried forward instead of rescanned.
+    `O(n_rows · n_classes)`: the best predecessor of row `j` is a minimum over a *prefix*,
+    carried forward with prefix sums.
     """
     import numpy as np
     p = np.clip(np.asarray(rows, dtype=np.float64), 1e-6, 1 - 1e-6)
@@ -2336,8 +1835,7 @@ def _segmental_decode(rows, min_len: int, gap_min: int = 1):
         out.append((i, j, None if s == k else s))
         j = i
     out.reverse()
-    # Adjacent runs of one label are one band — the fragmentation fix, and the
-    # reason the DP needs no rule against splitting a paragraph in two.
+    # Adjacent runs of one label are one band, so the DP needs no rule against splitting.
     merged = []
     for seg in out:
         if merged and merged[-1][2] == seg[2] and merged[-1][1] == seg[0]:
@@ -2349,12 +1847,8 @@ def _segmental_decode(rows, min_len: int, gap_min: int = 1):
 
 def _dp_zones(ref: str, root: Path, cfg: dict, net, page,
               device: str = "cuda:0") -> list[dict]:
-    """This page's bands, decoded from the heatmap. The shared half of `predict_dp`.
-
-    Extracted so that scoring a model and writing a prediction run the *same* decode
-    rather than two copies of it — a measurement of a decoder that is not the decoder
-    is a measurement of nothing.
-    """
+    """This page's bands, decoded from the heatmap. Both scoring and `predict_dp` run
+    this, so what is measured is what is written."""
     import numpy as np
     from kraken.blla import compute_segmentation_map
     rets = compute_segmentation_map(page, None, net, device)
@@ -2365,9 +1859,8 @@ def _dp_zones(ref: str, root: Path, cfg: dict, net, page,
 
     windows = page_windows(ref, root, cfg)
     if len(windows) > 1:
-        # A two-column page is two chains, not one. Collapsing x across both columns
-        # and the gutter would produce a single confident partition of something
-        # that is not one — refuse rather than answer the wrong question.
+        # A two-column page is two chains; collapsing x across both would give one
+        # confident, wrong partition.
         raise ValueError(
             f"{ref} resolves to {len(windows)} columns; the segmental decode models "
             "a page as one vertical chain and would average across the gutter")
@@ -2388,19 +1881,13 @@ def predict_dp(ref: str, root: Path = Path("."), net=None, sha: str = "",
     """Predict one page by decoding the heatmap as a chain of bands.
 
     Same network, same weights, same blotted input as `predict`; only the decode
-    differs. Rather than thresholding each class map and vectorising the blobs, the
-    heatmap is reduced to per-row class scores across the page's own measured text
-    column and handed to `_segmental_decode`, which returns a partition.
+    differs. The heatmap is reduced to per-row class scores across the page's measured
+    text column and handed to `_segmental_decode`, which returns a partition. So the x is
+    the **page's column**, and the output has no overlaps and nothing under the minimum
+    height.
 
-    Two things follow that the blob decode cannot give. The x is the **configured
-    column**, because the band is a band — which is the same resolution the editor
-    applies to a proposal, done once here instead of on the way past. And the output
-    is already what `validate_page` calls legal: no overlaps, nothing under the
-    minimum height, one band per run of a label.
-
-    Written into `mz/zones/` like any other prediction, with `decoder` in the
-    provenance and a `dp_` id prefix, so which decode produced a file is readable
-    from the file rather than from what was running at the time.
+    Written into `mz/zones/` with `decoder` in the provenance and a `dp_` id prefix, so
+    the file says which decode produced it.
     """
     from PIL import Image
 
@@ -2426,12 +1913,9 @@ def predict_dp(ref: str, root: Path = Path("."), net=None, sha: str = "",
         page = src.convert("RGB")
     size = page.size
     zones = _dp_zones(ref, root, cfg, net, page, device)
-    # **The paragraph split is part of the decode, not an afterthought.** Two
-    # abutting `MainZone-P` rectangles rasterize to one training target, so the
-    # segmenter cannot emit the boundary between them — and 42% of the boundaries in
-    # `gt/zones/` are exactly that. A prediction without this step under-segments the
-    # page by that proportion no matter how good the model is, which is why it runs
-    # here rather than being left for a human to notice.
+    # The paragraph split is part of the decode: two abutting `MainZone-P` rectangles
+    # rasterize to one training target, so no model can emit the boundary between them,
+    # and 42% of the boundaries in `gt/zones/` are of that kind.
     from .lines import ink_mask
     ink = ink_mask(page)
     before = len(zones)
@@ -2447,8 +1931,7 @@ def predict_dp(ref: str, root: Path = Path("."), net=None, sha: str = "",
                 "paragraph_cuts": split_added,
                 "raster": f"{BLOTDIR}/{stem_for(ref, root)}.png"})
     tree = build_alto(ref, zones, size, id_prefix=DP_ID_PREFIX, root=root)
-    # The provenance kraken would have written for us on the blob path; here the
-    # writer is ours, so the step is spliced in by hand rather than dropped.
+    # On the blob path kraken writes this; here the writer is ours.
     desc = tree.getroot().find(f"{{{ALTO_NS}}}Description")
     desc.append(provenance.alto_processing(producer))
 
@@ -2466,33 +1949,17 @@ def predict(ref: str, root: Path = Path("."), net=None, sha: str = "",
             model_path: str | Path = DEFAULT_MODEL, device: str = "auto") -> dict:
     """Run the segmenter over one page and write raw ALTO into `mz/zones/`.
 
-    Three properties, each of which is a rule this repo already keeps elsewhere.
+    **The input is the blotted raster, and a page with no blot is refused**: the model was
+    trained with figures painted white, and `assemble` refuses the same substitution.
 
-    **The input is the blotted raster, and a page with no blot is refused.** That is
-    what the model was trained on — figures painted white so a paragraph wrapping an
-    illustration cannot shape what it learned about zone geometry — so predicting off
-    the plain scan asks a different question of it, and asks it on exactly the 252
-    pages where the difference exists. `assemble` refuses the same substitution for
-    the same reason.
+    **What is written is what the model emitted**: free polygons, kraken's own ids and
+    ALTO dialect. Snapping to a configured band happens in the editor, on the way into
+    `gt/zones/`.
 
-    **What is written is what the model emitted.** Free polygons at whatever x
-    kraken drew, kraken's own ids, kraken's own ALTO dialect. Snapping to a
-    configured band is a human act and happens in the editor, on the way into
-    `gt/zones/`. A store that quietly normalised its contents would no longer be
-    able to tell you what the model did.
-
-    **Provenance travels in the file.** The `Processing` block names this harness,
-    the model's path and its sha256, so a prediction is identifiable from its own
-    bytes — the property whose absence, when a file's role lived only in the
-    directory holding it, cost this project 18 pages of transcription. `imagename`
-    is set to the bare `chukchi-PP-NNN.png` the gt store writes, rather than the
-    `scans/w-figs-blotted/...` path kraken would otherwise record, so the two stores
-    name a page's raster the same way.
+    **Provenance travels in the file**: the `Processing` block names this harness, the
+    model's path and its sha256.
     """
-    # **The refusal comes before the imports**, because `from kraken import blla`
-    # pulls in torch and costs ~1.9 s, and a page with no blot never needs either.
-    # Cheap-check-then-load rather than load-then-check is worth stating as a habit:
-    # the check is what the caller most often hits.
+    # The refusal comes before the imports, which pull in torch (~1.9 s).
     ref = norm_ref(ref)
     blot = blot_dir(root) / f"{stem_for(ref, root)}.png"
     if not blot.exists():
@@ -2507,10 +1974,8 @@ def predict(ref: str, root: Path = Path("."), net=None, sha: str = "",
     if net is None:
         net, sha = load_segmenter(model_path, root)
     elif not sha:
-        # A caller reusing a loaded model has to carry its hash along with it.
-        # Without this the file is written with `sha256: ""` — provenance that is
-        # present, well-formed and says nothing, which is worse than absent because
-        # it reads as recorded. Same reason `set_ink_exempt` refuses a missing note.
+        # A caller reusing a loaded model carries its hash along, or the file would say
+        # `sha256: ""`, which reads as recorded.
         raise ValueError(
             "predict(net=...) needs the model's sha256 too — a prediction whose "
             "provenance field is empty cannot be told from one that was checked")
@@ -2519,22 +1984,15 @@ def predict(ref: str, root: Path = Path("."), net=None, sha: str = "",
         device = "cuda:0" if torch.cuda.is_available() else "cpu"
 
     with Image.open(blot) as src:
-        # `convert` is a copy, so it outlives the `with`; `src` is what holds the
-        # file handle and what the block is here to close.
+        # `convert` is a copy, so it outlives the `with`.
         page = src.convert("RGB")
     size = page.size
     seg = blla.segment(page, model=net, device=device)
-    # The gt store's own name for the raster (`build_alto`), not the blotted path
-    # kraken defaults to: the two stores describe one page and should say so alike.
+    # The gt store's own name for the raster (`build_alto`), not the blotted path kraken
+    # would record.
     seg.imagename = f"{stem_for(ref, root)}.png"
-    # **Names its decoder, as the dp path already did.** Only one of the two said
-    # which it was, so a `raw` file was silent and a silent file is
-    # indistinguishable from a dp one to anything that does not already know.
-    # That asymmetry cost a corpus-wide sweep: a re-prediction taken with the
-    # default decoder replaced a dp-decoded store, and the ~20% fall in zone
-    # count that followed was read as a property of the rasters it had just been
-    # run against. Both arms name themselves now, and `Producer.step` is where
-    # the rule that they must lives.
+    # Both decoders name themselves in `step`, or a store re-predicted with the other one
+    # reads as a change in the pages. The rule is `Producer.step`'s.
     producer = provenance.Producer(
         step="harness zones predict --decode raw",
         label="region segmentation",
@@ -2562,25 +2020,15 @@ def predict_skip(ref: str, root: Path = Path("."), force: bool = False,
                  splits: dict | None = None, single: bool = False) -> str:
     """Why this page should not be predicted, or `""` to go ahead.
 
-    One rule, in one place, because there are two callers — the CLI sweep and the
-    editor's bulk button — and a client that decided for itself would be a second
-    copy of it, drifting from this one the moment either changed.
+    The one copy of the rule, for the CLI sweep and the editor's bulk button both.
 
-    **`exempt` is refused outright, `force` or not.** A human has ruled the page not
-    a text page — a plate, a map, a foldout, a blank — so a prediction there
-    manufactures zones for a page with no right answer and then sits in the store
-    looking like any other reading. `assemble` keeps them out of training and eval on
-    the same grounds. `single` is the override, and it is a separate flag from
-    `force` because the two excuse different things — one says "I mean this page
-    even though it is a plate", the other "replace what is there". Naming a ref on
-    the command line, or pressing the key on the page itself, is `single`.
+    **A ruled leaf is refused, `force` or not**: a prediction there manufactures zones for
+    a page with no right answer. `single` is the override, "I mean this page even though
+    it is a plate", given by naming a ref on the command line or pressing the key on the
+    page itself; `force` means "replace what is there".
 
-    **An existing prediction is kept unless `force`.** The reason is not politeness
-    about GPU time: an mz file records the sha256 of the model that wrote it, which
-    is the only thing in the store saying *which* model spoke. Re-predicting
-    everything after a retrain, unasked, would replace that record page by page and
-    leave nothing able to tell you the store had ever held two models' output. Skip
-    by default and the sha stays true to the file it is on.
+    **An existing prediction is kept unless `force`**, since its recorded sha256 is the
+    only thing in the store saying *which* model spoke.
     """
     if not single and is_exempt(ref, root, splits):
         return "ruled not a text page"
@@ -2597,21 +2045,11 @@ def predict_all(root: Path = Path("."), refs: list[str] | None = None,
                 force: bool = False, named: bool = False, tick=None) -> dict:
     """Predict over a work-list, or over every page that has a blotted raster.
 
-    What is skipped and why is `predict_skip`'s; this loops and reports. A sweep is
-    therefore **resumable by construction** — run it again and it picks up the pages
-    that have nothing, which over 832 pages of GPU work is the difference between an
-    interruption costing minutes and costing the run.
+    What is skipped and why is `predict_skip`'s, so an interrupted sweep resumes when run
+    again. The model is loaded once for the whole run.
 
-    The model is loaded once for the whole run, which is most of why this exists as
-    a sweep rather than a shell loop over the single-page form — and why several
-    refs typed on the command line come here rather than looping the single-page
-    form.
-
-    **`named` is `predict_skip`'s `single`, and it has to travel.** A ref a human
-    typed means that page even where it is ruled exempt; without this, the moment
-    a two-page invocation started routing through the sweep, a named plate would
-    have been dropped in silence by the very command that named it. Off by default
-    because a corpus sweep is exactly where the exempt ruling should hold.
+    `named` is `predict_skip`'s `single`: a ref a human typed means that page even where
+    it is a ruled leaf. A corpus sweep must leave it off.
     """
     import time
     net, sha = load_segmenter(model_path, root)
@@ -2623,9 +2061,7 @@ def predict_all(root: Path = Path("."), refs: list[str] | None = None,
     started = time.monotonic()
     done, no_blot, exempted, already, failures = 0, [], 0, 0, []
     zones = 0
-    # `ptrack` counts every ref including the skips, deliberately: the denominator
-    # a caller wants is the work-list they named, not the subset that turned out to
-    # need running, which is not knowable until each page has been asked about.
+    # `ptrack` counts every ref, skips included: the denominator is the work-list named.
     from .parallel import failed, ptrack
     for ref in ptrack(refs, tick):
         why = predict_skip(ref, root, force, splits, single=named)
@@ -2661,14 +2097,9 @@ def predict_all(root: Path = Path("."), refs: list[str] | None = None,
 def _para_ink(ref: str, root: Path = Path(".")):
     """The raster this check reads: **figure-blotted**, falling back to the scan.
 
-    A figure is a solid block of ink spanning hundreds of rows, and a row counts as
-    inked if any pixel in it is dark — so on a page where text wraps around an
-    illustration the figure welds every line it touches into one run, and a merged
-    run reports the leftmost ink of all of them, which is never an indent. That is
-    not a limit of the indent rule; it is reading the wrong raster.
-
-    `scans/w-figs-blotted/` is also what the segmenter is trained and predicted on, so
-    reading it here makes the check and the decoder see the same page.
+    A row counts as inked if any pixel in it is dark, so beside wrapped text a figure
+    would weld every line it touches into one run, whose leftmost ink is never an indent.
+    The segmenter reads the same raster.
     """
     from .lines import ink_mask
     blot = blot_dir(root) / f"{stem_for(ref, root)}.png"
@@ -2678,33 +2109,15 @@ def _para_ink(ref: str, root: Path = Path(".")):
 def _figure_rects(ref: str, root: Path = Path(".")) -> list[tuple[int, int, int, int]]:
     """`(x0, x1, y0, y1)` for every figure zone on the page, from `gt/fig/`.
 
-    Both axes, because the x is what makes a wrapped line readable. Text set beside
-    an illustration is a real column with a real left margin — it is *not*
-    unjudgeable, which is what an earlier version of this claimed on no evidence.
-    On `1-143` the figure sits right and 453 px of text wraps left, indented exactly
-    as any other line.
+    Both axes, because text wrapped beside an illustration is a real column with its own
+    margin (`1-143`) and can be judged; only the figure's own strip cannot. Blotting
+    paints the declared box white, but **the declared box is not the whole
+    illustration**: a rule or plate edge routinely survives just outside it and reads as
+    a 400 px indent.
 
-    What is unreadable is the strip the figure occupies. Blotting paints the
-    declared box white and **the declared box is not the whole illustration** — a
-    rule or a plate edge routinely survives just outside it, and such a leftover
-    spans the figure's width, so its leftmost ink is the figure's left edge and it
-    reads as a 400 px indent. That is where the 523 false positives came from, not
-    from the wrapped text.
-
-    **`[]` here means "no figures on this page" and must not also mean "the
-    figure store would not parse".** This was wrapped in `except Exception:
-    return []`, which reinstated exactly the condition the paragraph above
-    describes — silently, on any page whose `gt/fig/` file was unparseable or
-    held a legacy record shape, since a `KeyError` from the comprehension was
-    caught alongside `XMLSyntaxError`. The three callers see a list either way
-    and cannot tell the two apart; the 523 false positives came back with no
-    error signal at all.
-
-    Nothing is caught now, and nothing needs to be: `figures.read_blocks`
-    already returns `[]` for a **missing** file — which is how that store
-    records "no figures", and is the ordinary case on 580 of 832 pages — and
-    every key read below is set unconditionally on every record it yields. So
-    the only thing the guard could ever have caught was a real fault.
+    **`[]` means "no figures on this page", so nothing is caught here**: an unparseable
+    `gt/fig/` file must raise, or that leftover ink comes back as false indents with no
+    error. A *missing* file is already `[]` from `figures.read_blocks`.
     """
     from .figures import page_zones as fig_zones
     return [(z["hpos"], z["hpos"] + z["width"],
@@ -2717,27 +2130,17 @@ def _ink_lines(mask, y0: int, y1: int, x0: int, x1: int,
                ) -> list[list]:
     """Lines of type inside a band: `[y0, y1, left, right, strip]`, reading order.
 
-    Row-runs of ink, bounded to the text column, with two floors. `min_h` drops a
-    run too short to be a line; `min_w` drops one too *narrow* — a run 4 to 21 px
-    wide is a speck in the margin, and five of the first twenty spurious paragraph
-    breaks found were exactly that.
+    Row-runs of ink, bounded to the text column, with two floors: `min_h` drops a run too
+    short to be a line, `min_w` one too *narrow* (a speck in the margin).
 
-    **A row counts as inked if any pixel in it is dark, and a floor was measured
-    instead.** One dark pixel in the interline gap therefore welds the lines above
-    and below into a single run, which reports the leftmost ink of both, so an
-    indented opening reads as flush — 113 suspected welds corpus-wide and a
-    `line_h_max` of 586 px against a 49 px median. Requiring a row to carry a
-    minimum of ink breaks those welds and finds the boundaries under them (recall
-    96.8% → 97.7% at 16 px, welds 113 → 9), but it is also a *line-length* filter:
-    a paragraph's short last line carries little ink per row and vanishes whole. It
-    cost 25 false positives → 785, and is not in the code. The knowledge is in
-    `.claude/skills/train-zones/`, with the rest of the sweep.
+    **A row counts as inked if any pixel in it is dark**, so one dark pixel in the
+    interline gap welds two lines into one run, which reports the leftmost ink of both and
+    reads an indented opening as flush. Do not add a minimum of ink per row to break the
+    welds: it also drops a paragraph's short last line, and took false positives from 25 to
+    785 (`.claude/skills/train-zones/`).
 
-    `left`/`right` are offsets from `x0`, **not yet indents**: they become indents
-    only after `_page_margins` subtracts the margin the page's own body establishes.
-    Doing that here, per band, was a measured regression — a zone whose head is
-    flush sets its own minimum, so the head reported an indent of 0 against itself,
-    and 61 boundaries went missing that way.
+    `left`/`right` are offsets from `x0`, **not yet indents**: `_page_margins` supplies the
+    margin to subtract, which must be the page's and not this band's.
     """
     import numpy as np
     sub = mask[y0:y1, x0:x1]
@@ -2755,12 +2158,9 @@ def _ink_lines(mask, y0: int, y1: int, x0: int, x1: int,
     out = []
     for a, b in runs:
         ay, by = y0 + a, y0 + b
-        # Where a run shares rows with a figure, measure only the strip of column
-        # *outside* it — the side the text actually wraps on, whichever is wider.
-        # Two things fall out. The figure's own leftover ink is no longer looked at,
-        # so a surviving rule stops reading as a huge indent. And the wrapped text
-        # is measured against its own margin, which is the strip's edge rather than
-        # the column's, so a line beside a figure is judged like any other.
+        # Where a run shares rows with a figure, measure only the wider strip of column
+        # *outside* it: the figure's leftover ink is not looked at, and the wrapped text
+        # is measured against its own strip's margin.
         lo, hi = 0, x1 - x0
         over = [f for f in (figs or []) if ay < f[3] and by > f[2]]
         if over:
@@ -2773,28 +2173,12 @@ def _ink_lines(mask, y0: int, y1: int, x0: int, x1: int,
                 lo, hi = max(fr, x0) - x0, x1 - x0
         if hi - lo < min_w:
             continue           # nothing left to read: genuinely unjudgeable
-        # **The run's bounds are the union of its rows', and three statistics over
-        # the rows were measured instead — mean 8375 false positives, median 4532,
-        # bucketed mode 259, against 25 for the union.** The appeal is obvious: a
-        # fleck of dirt in the gutter spans five rows of a fifty-row band and under
-        # a union it takes the line's left edge outright, which is how `1-160` lost
-        # its margin and its one real boundary at once.
-        #
-        # What defeats it is that the rows disagree *bimodally* rather than noisily.
-        # Of a 50 px band roughly 22 rows are x-height and begin at the true left;
-        # ~14 are ascender rows carrying ink only from the first *tall* letter, and
-        # ~12 descender rows only from the first descender, both often hundreds of
-        # px in. So a mean lands between the modes and a median lands in whichever
-        # holds half — and which one that is moves with the letters each line
-        # happens to open with, which is variance far larger than the 40 px being
-        # looked for. The mode is the right statistic for that shape and measured
-        # much the best of the three, with the best recall of anything tried
-        # (99.5%, 9 missed boundaries against 55) — but still ten times the union's
-        # false positives, on 174 pages against 23.
-        #
-        # The union is kept because **a line's left edge is an extremum by nature**,
-        # the leftmost reach of one glyph occupying part of the band's rows, and
-        # what dilutes the fleck is the percentile in `_page_margins` instead.
+        # **The run's bounds are the union of its rows', not a statistic over them**, though
+        # a fleck in the gutter then takes the line's left edge. Ascender and descender
+        # rows carry ink only from the first such letter, often hundreds of px in, so the
+        # rows disagree far more than the 40 px being looked for. Measured false positives:
+        # mean 8375, median 4532, bucketed mode 259, union 25. `_page_margins`' percentile
+        # is what dilutes the fleck.
         cols = np.where(sub[a:b, lo:hi].any(axis=0))[0]
         if len(cols) and cols[-1] - cols[0] >= min_w:
             out.append([ay, by, lo + int(cols[0]), lo + int(cols[-1]), (lo, hi)])
@@ -2805,52 +2189,22 @@ def _ink_lines(mask, y0: int, y1: int, x0: int, x1: int,
 def _page_margins(lines: list[list], min_w: int, pct: int = 25) -> dict[int, int]:
     """The left margin each column of the **page** sets — `{strip_lo: margin}`.
 
-    **A low percentile of the strip's left edges, not their minimum**, and the
-    difference is a speck of dirt. `1-160` sets its prose beside a figure and
-    scatters flecks down the gutter between them, 4-10 px each, a dozen over 35
-    lines. `min_line_w_px` cannot see one — the run it shares rows with is a whole
-    line wide — so as the minimum the leftmost fleck became the page's margin, every
-    clean line then measured a 40-47 px indent against a 40 px floor, and
-    `tei generate` cut 20 paragraphs into a page the keying gives 3. Corpus-wide
-    that failure was 96 of the 118 false positives, on five pages.
+    **A low percentile (`pct`) of the strip's left edges, not their minimum**, which one
+    speck of dirt would set: on `1-160` a fleck in the gutter made every clean line read as
+    indented. The line carrying the fleck then measures a *negative* indent, a miss and
+    not a false break.
 
-    The minimum is the one statistic a lone outlier owns outright, which is what
-    makes it wrong for a quantity every line on the page attests. `margin_pct`
-    spends a fixed share of the strip on dirt and asks the rest to agree; the
-    line carrying the fleck still measures against the result as a *negative*
-    indent, which is a miss rather than a break — the failure that remains is the
-    one that costs least.
+    **The population is every line in the strip.** A rolling window down the page
+    measured no better, and restricting it to full-width lines worse: a paragraph's last
+    line is short and flush left, one of the best witnesses to a margin.
 
-    **The population is every line in the strip, and two attempts to refine it both
-    measured worse.** A *rolling* window tracking the margin down the page bought
-    nothing at 21 lines and lost recall at 11: this book's pages do not drift within
-    a page, whatever they do between pages. Restricting the statistic to lines
-    justified to the measure — on the reasoning that a short line cannot attest a
-    margin — lost 18 more boundaries at the median and changed nothing at the
-    quarter. The reasoning was simply wrong: a paragraph's *last* line is short and
-    flush left, so it is one of the best witnesses there is, and dropping every
-    short line left a population richer in indented openings. A left margin is
-    attested by where a line begins, and nothing about where it ends bears on that.
+    **Indents are measured against the page's margin**, not the figure's box, whose gutter
+    would read as an indent on every wrapped line (`1-146`), and not the zone's own lines,
+    where a paragraph's opening would measure 0 against itself (recall 95.3% to 88.4%).
 
-    **Indent is measured against the margin the page's body establishes**, not the
-    column edge, not the figure's bbox, and — this is the part that had to be
-    learned twice — not the zone's own lines.
-
-    Against the figure's box it read the gutter as an indent on every wrapped line:
-    `1-146` gave 41,42,42,42,41,41,41 on eight consecutive lines, then 52,53,53,53,
-    53,52,51 on seven more. A constant offset across a run of lines is a margin; a
-    paragraph indent happens on one line.
-
-    Against the *zone's* own lines it was worse in the other direction: a zone whose
-    head is flush left is its own minimum, so the head measured 0 against itself and
-    61 asserted boundaries vanished, taking recall from 95.3% to 88.4%. Pooling
-    across the page fixes that — a flush head is still compared with where the page
-    actually sets its text.
-
-    Strips within `min_w` of each other are one column: a figure and its caption are
-    separate zones with separate widths (`1-146`: GraphicZone ends at 1140, FigDesc
-    at 1164), and keying on the exact edge splits one wrapped column into groups of
-    two or three lines, which is too few to carry a margin.
+    Strips within `min_w` of each other are one column: a figure and its caption are zones
+    of slightly different widths (`1-146`), and splitting on the exact edge leaves groups
+    too small to carry a margin.
     """
     edges = sorted({ln[4][0] for ln in lines})
     cluster: dict[int, int] = {}
@@ -2874,14 +2228,9 @@ def _page_lines(zones: list[dict], mask, figs, min_h: int, min_w: int,
                 ) -> dict[int, list[tuple[int, int, int, int]]]:
     """Every zone's lines, with indents normalised against the whole page.
 
-    Two passes: detect raw across all zones, establish the page's margins, then
-    subtract. One pass per zone cannot do this — the margin is a property of the
-    page's typography, not of whichever band happens to be under inspection.
-
-    `margin_pct` is threaded rather than defaulted at every call site because the
-    audit reports the same numbers the decoder acts on: a caller that measured
-    against one margin and reported against another would be describing a page
-    nobody generated.
+    The margin is the page's, so every zone's lines are found before any is measured.
+    Callers pass the config's `margin_pct`, so the audit reports the numbers the decoder
+    acts on.
     """
     raw = {i: _ink_lines(mask, z["y0"], z["y1"], z["x0"], z["x1"],
                          min_h, min_w, figs)
@@ -2896,17 +2245,8 @@ def _page_lines(zones: list[dict], mask, figs, min_h: int, min_w: int,
 def load_para_exempt(root: Path = Path(".")) -> dict[str, list[dict]]:
     """Rulings: measured indents a human has judged not to be paragraph openings.
 
-    **This check's findings are questions about `gt/zones/`, so they are settled in
-    `gt/zones/`.** Every one of them is answered by editing the zone store or by
-    ruling that there is nothing to answer, and a ruling nobody records is one the
-    next person walks again. `_ink_exempt.json` is the pattern and the shape is the
-    same: keyed by ref, scoped to a band of the page rather than to the page, and
-    the note is required, because "the tool complained and I made it stop" is not a
-    record of anything.
-
-    **A ruled start still reports, flagged.** `1-334`'s 1262 px and `1-196`'s
-    311 px are not paragraph openings, but they are telling us something about text
-    set beside a figure, and a ledger that hid them would lose it.
+    Shaped as `_ink_exempt.json`: keyed by ref, scoped to a band of the page, the note
+    required. **A ruled start still reports, flagged.**
     """
     return _corr.load_exemptions(zone_dir(root), PARA_EXEMPT_JSON)
 
@@ -2917,30 +2257,21 @@ def paragraph_starts(ref: str, root: Path = Path("."), cfg: dict | None = None,
                      exempt: dict[str, list[dict]] | None = None) -> list[dict]:
     """Lines that open a paragraph *inside* a body zone — places it should be two.
 
-    The one implementation, and it has two consumers on purpose. As a **check** it
-    finds keying slips, where several paragraphs were saved as one zone; run over
-    the corpus it found 20 such lines, 18 of which were exactly that and were fixed.
-    As a **decoder step** it splits a predicted band, which the segmenter cannot do
-    at all — two abutting `MainZone-P` rectangles rasterize to one continuous target,
-    so the boundary is gone before the network sees it.
+    Two consumers. As a **check** it finds keying slips, several paragraphs saved as one
+    zone. As a **decoder step** it splits a predicted band, which the segmenter cannot do
+    (`split_at_paragraphs`).
 
-    **What it is not is a producer of structure.** `tei generate` used to cut a
-    keyed band on this, which put a measurement over a human's assertion in a file
-    that recorded no difference between them, and one speck of dirt in `1-160`'s
-    gutter was worth 20 paragraphs the keying never had. The TEI is downstream of
-    `gt/zones/` and `gt/ocr/` and of nothing else; this reads the raster, so it
-    gates the zone store instead and stops there.
+    **It is never a producer of structure**: `tei generate` must not cut a keyed band on
+    it, which would put a measurement over a human's assertion with nothing in the file
+    to show it.
 
     A zone's own first line is never reported: that boundary already exists. Only
     labels listed in the config's `paragraph_split.labels` are examined, since an
     indent means something else inside a footnote or a running title.
 
-    `index` is **1-based, within the zone** — the ordinal a human counts down the
-    band — with `zone` likewise 1-based in reading order. `y` rides along for
-    anything that needs to point at the raster. A start inside a band of
-    `_para_exempt.json` carries `exempt` and the ruling's `note`; it is still
-    returned, since a caller that wants the finding hidden can drop it and one that
-    wants it counted cannot invent it.
+    `index` is the line's ordinal **within the zone, 1-based**, and `zone` is 1-based in
+    reading order. A start inside a band of `_para_exempt.json` is still returned, carrying
+    `exempt` and the ruling's `note`.
     """
     cfg = cfg or zc.load_config(root)
     spec = cfg.get("paragraph_split") or {}
@@ -2970,17 +2301,9 @@ def paragraph_starts(ref: str, root: Path = Path("."), cfg: dict | None = None,
         for li, (ly0, _ly1, left, right) in enumerate(rows, start=1):
             if li == 1:
                 continue                     # the zone's own head, already a boundary
-            # **And so is a line still at the zone's head.** The exemption above
-            # counts lines, and a sub-line of ink defeats it: on `1-075` the band
-            # opens on 6 px of descender from the paragraph above — ink the keyer's
-            # boundary sits a few pixels too high to exclude — which takes the
-            # exemption as line 1, leaving the paragraph's real opening line to
-            # report as internal at the book's own 107-110 px indent. It was 19 of
-            # 29 findings over the corpus, and the tell is that a page does not
-            # open two paragraphs sixteen pixels apart. `min_zone_h_px` is the
-            # tolerance, the one the audit matches boundaries with and for the same
-            # reason: a cut lands on the opening line's ink, an editor clicks in
-            # the whitespace above it.
+            # So is a line still at the zone's head: on `1-075` the band opens on 6 px of
+            # descender from the paragraph above, which counts as line 1.
+            # `min_zone_h_px` is the tolerance, as in the audit's boundary matching.
             if ly0 - z["y0"] <= min_zone_h:
                 continue
             if left >= indent:
@@ -3003,11 +2326,10 @@ LABEL_OPENS = {"MainZone-P": "indented", "MainZone-Continued": "flush to the mea
                "MainZone-Quote": "indented"}
 
 
-#: A leading ink cluster this narrow, standing this far clear of the next, is
-#: dirt and not type. Measured on the four pages it misread (`1-226`, `1-309`,
-#: `2-128`, `2-160`): specks 1-3 px wide, 73-120 px left of the text, where a
-#: justified line's widest word space runs to ~60 px and the narrowest letter
-#: stem is wider than 4.
+#: In px: a leading ink cluster this narrow, standing this far clear of the next, is dirt
+#: and not type. Measured on `1-226`, `1-309`, `2-128`, `2-160`: specks 1-3 px wide,
+#: 73-120 px left of the text, where the widest word space runs to ~60 px and the
+#: narrowest letter stem is wider than 4.
 SPECK_MAX_W, SPECK_MIN_GAP = 4, 70
 
 
@@ -3032,24 +2354,20 @@ def page_opens(ref: str, root: Path = Path("."), cfg: dict | None = None,
                store: str = ZONEDIR) -> dict | None:
     """How the page's first prose line sits, measured off the raster.
 
-    The seam's positive witness — a paragraph opening indented is a new one, one
-    running flush to the measure carries over — in validate's own three values:
-    `indented`, `flush to the measure`, `no witness`. **Independent of the zone
-    label by construction**: this reads ink, the label is a human's keying, and
-    `label_says` is reported beside it so the two can be compared, never derived
-    one from the other.
+    The seam's positive witness: a paragraph opening indented is a new one, one running
+    flush carries over. `opens` is one of `indented`, `flush to the measure`, `no
+    witness`. **It reads ink and is independent of the zone label**; `label_says` is
+    reported beside it for comparison, and neither may be derived from the other.
 
-    The band is the first flow band in reading order. `MainZone-Other` there is a
-    heading, a table or verse, and the answer is `no witness`, which is what a
-    reader would write for a page whose first line is not prose.
+    The band is the first flow band in reading order. `MainZone-Other` there is a heading,
+    a table or verse, and the answer is `no witness`.
 
     The line is the band's first *real* row. `_ink_lines`' floors pass a sliver of
     descender from the paragraph above (`1-075`, 6 px), so a leading row under half
-    the page's median line height is skipped. A first row over 1.5× the median is
-    a weld — one dark pixel joining two lines, which reports the leftmost ink of
-    both and so reads an indent as flush — and is returned with `welded` set
-    rather than trusted. A quotation is set narrower than the measure, so its
-    first line is judged against the band's own lines instead of the page margin.
+    the page's median line height is skipped. A first row over 1.5× the median is a weld
+    of two lines (`_ink_lines`), which can read an indent as flush, and is returned with
+    `welded` set. A quotation is set narrower than the measure, so its first line is
+    judged against the band's own lines instead of the page margin.
 
     Returns None for a page with no zones or no raster.
     """
@@ -3117,17 +2435,13 @@ def load_opens(root: Path = Path(".")) -> dict:
 
 
 def write_opens(rows: list[dict], root: Path, cfg: dict, replace: bool) -> Path:
-    """Record each page's measured opening, with the `gt/zones` digest it was
-    measured against, into `data/opens.json`.
+    """Record each page's measured opening, with a digest of the zones it was measured
+    against, into `data/opens.json`.
 
-    **Why a tracked receipt and not a read at generation.** The generator is a
-    pure function of tracked files and reads no raster — a fresh clone has no
-    `scans/` and must still build the same TEI — so the measurement is taken here,
-    once, and what it saw is written down. **What it saw includes the zones it
-    measured against**: the band is the keyed one, so a re-keyed page invalidates
-    the measurement, and the generator then writes no witness rather than a
-    stale one. The method's parameters ride along, so two receipts can be told
-    apart by how they were made and not only by what they say.
+    A tracked receipt, because the generator reads no raster: a fresh clone has no
+    `scans/` and must build the same TEI. A re-keyed page fails the digest, and the
+    generator then writes no witness, never a stale one. The method's parameters are
+    recorded too.
 
     `replace` rewrites the page table (an `--all` run); otherwise the named pages
     are merged into the receipt that exists.
@@ -3156,9 +2470,9 @@ def split_at_paragraphs(zones: list[dict], ref: str, root: Path = Path("."),
                         cfg: dict | None = None, mask=None) -> list[dict]:
     """Cut each body zone at the paragraph openings inside it.
 
-    The decoder half of `paragraph_starts`. Splits are made at the *top of the
-    opening line*, so the new zone begins where its first line begins — matching how
-    the editor draws one, and how `gt/zones/` records the 561 abutting pairs.
+    The decoder half of `paragraph_starts`. Two abutting `MainZone-P` rectangles rasterize
+    to one training target, so no segmenter can emit the boundary itself. Splits are made
+    at the *top of the opening line*, as the editor draws them.
     """
     cfg = cfg or zc.load_config(root)
     spec = cfg.get("paragraph_split") or {}
@@ -3181,21 +2495,9 @@ def split_at_paragraphs(zones: list[dict], ref: str, root: Path = Path("."),
         edges = [z["y0"], *cuts, z["y1"]]
         segs = [[a, b, z["label"]] for a, b in pairwise(edges) if b > a]
         for a, b, _lab in _consolidate(segs, min_h, direction):
-            # **`paragraph_open` is the piece's own witness.** Every piece of a
-            # split zone inherits that zone's label (`_consolidate`, same-label
-            # rule), so the label records what the *zone* was and cannot say which
-            # pieces begin a paragraph. This can, and `tei generate` reads it when
-            # deciding where a `<p>` starts.
-            #
-            # As `paragraph_split.labels` stands — `MainZone-P` alone — it tells
-            # that caller nothing the label does not, since the only bands cut are
-            # ones whose label already opens a paragraph. It is set regardless, so
-            # that adding a label to that list cannot quietly make the generator
-            # run two measured paragraphs together.
-            #
-            # `a > z["y0"]` rather than an enumerate index because `_consolidate`
-            # may fold a sliver away: what makes a piece an opening is that it
-            # begins at a *measured cut*, which is exactly this test.
+            # Every piece inherits the zone's label, so `paragraph_open` is what says
+            # which pieces begin at a *measured cut*. Tested on `a`, not on an index,
+            # because `_consolidate` may fold a sliver away.
             out.append({**z, "y0": a, "y1": b, "paragraph_open": a > z["y0"]})
     return out
 
@@ -3204,24 +2506,16 @@ def _consolidate(segs: list[list], min_h: int,
                  direction: str = "down") -> list[list]:
     """Fold fragments under `min_h` into a neighbour **of the same label**.
 
-    A cut is made at the top of the opening *line*, so whatever sat above it is left
-    behind as its own band — usually the whitespace between two paragraphs, sometimes
-    a speck the line detector took for a line. Those are not zones by the store's own
-    rule (`min_zone_h_px`), they are invisible at any zoom, and every one of them
-    would be a `min-height` error the moment it was saved.
+    A cut is made at the top of the opening *line*, so what sat above it, usually
+    whitespace or a speck, is left as its own band and would be a `min-height` error when
+    saved.
 
-    **Same label, always.** Splitting one zone produces pieces that all share its
-    label, so within `split_at_paragraphs` the rule costs nothing — which is exactly
-    why it is written down rather than left to hold by accident. Applied to a
-    decoder's output, where adjacent bands genuinely differ, merging a sliver into
-    whatever happens to sit beside it would silently retype a strip of the page.
+    **Same label, always**: merging a sliver into a neighbour of another label would
+    silently retype a strip of the page.
 
-    `direction` decides which way a fragment goes when both neighbours match — `down`
-    into the paragraph below, which is right when the fragment is leading whitespace.
-    Where only one side matches, that side is used regardless of preference. Where
-    **neither** matches the fragment is left standing, and that is the honest
-    outcome: `validate_page` will call it a `min-height` error, which is a finding
-    about the decode rather than something to paper over.
+    `direction` decides where a fragment goes when both neighbours match: `down` is into
+    the paragraph below. Where one side matches, that side is used; where **neither**
+    does, the fragment is left standing for `validate_page` to report.
 
     Iterates to a fixed point, since folding one fragment can leave another short.
     """
@@ -3249,11 +2543,8 @@ def _consolidate(segs: list[list], min_h: int,
 def _line_health(heights: list[int]) -> dict:
     """Whether line detection is separating lines or merging them.
 
-    A line of type here is ~45 px. Runs at roughly double that are two lines a
-    single dark pixel joined — a descender, a speck, bleed-through — and a merged
-    run reports the leftmost ink of both, so an indented opening reads as flush.
-    That is the one way this detector can be wrong without anything looking wrong,
-    which is why it is measured rather than assumed.
+    A line of type here is ~45 px; runs near double that are two lines welded by one dark
+    pixel (`_ink_lines`), the one way the detector is wrong without looking wrong.
     """
     if not heights:
         return {"line_h_median": 0, "lines_merged_suspected": 0}
@@ -3268,12 +2559,8 @@ def _line_health(heights: list[int]) -> dict:
 
 def page_zones_table(ref: str, root: Path = Path("."),
                      store: str = ZONEDIR) -> list[dict]:
-    """One page's zones, flat and 1-based — what the page *is*, not what is wrong.
-
-    `validate_page` reports findings; until now nothing printed the zones
-    themselves, so reading a page's layout meant opening the editor or writing a
-    loop. `zone` matches the editor's own numbering and the audit's `zone` column.
-    """
+    """One page's zones, flat. `zone` is 1-based and matches the editor's own numbering and
+    the audit's `zone` column."""
     return [{"zone": i, "label": z["label"],
              "y0": z["y0"], "y1": z["y1"], "h": z["y1"] - z["y0"],
              "x0": z["x0"], "x1": z["x1"]}
@@ -3284,9 +2571,7 @@ def zone_diff(ref: str, root: Path = Path("."),
               cfg: dict | None = None) -> list[dict]:
     """What differs between `gt/zones/` and `mz/zones/` for one page.
 
-    Paired by greatest vertical overlap, as `score` pairs zones for the same reason:
-    these are a vertical partition, so overlap is the honest correspondence. Four
-    kinds, and they want different things done about them —
+    Paired by greatest vertical overlap, as in `score`. Four kinds:
 
     - `only_in_gt`  a zone the machine store has nothing over: a missed region
     - `only_in_mz`  a zone with no counterpart keyed: an invented one
@@ -3294,9 +2579,8 @@ def zone_diff(ref: str, root: Path = Path("."),
     - `edge`        paired and named alike, but a boundary moved by more than
                     `min_zone_h_px` — the same region, cut in a different place
 
-    `edge` is deliberately tolerant: a cut lands on the opening line's ink while an
-    editor clicks in the whitespace above it, so a few px of disagreement is the two
-    conventions meeting rather than a difference worth reporting.
+    `edge` is tolerant because a cut lands on the opening line's ink while an editor
+    clicks in the whitespace above it.
     """
     cfg = cfg or zc.load_config(root)
     tol = int(cfg.get("min_zone_h_px", 30))
@@ -3343,12 +2627,8 @@ def page_zone_lines(ref: str, root: Path = Path("."), cfg: dict | None = None,
 
     `zone`/`line` are 1-based; `indent` is measured against the margin the page's
     body establishes, so a paragraph opening stands out against a body line's 2-10.
-    `h` is the giveaway for the two ways line detection fails: ~6 px is a speck that
-    passed the floor, ~100 px is two lines a descender welded together.
-
-    Exists because it was written by hand three times while diagnosing this, which
-    is the tell that a verb was missing. Every consumer of a raster in this module
-    reads the same thing; this is the one that shows it.
+    `h` shows the two ways line detection fails: ~6 px is a speck that passed the floor,
+    ~100 px is two lines welded together.
     """
     cfg = cfg or zc.load_config(root)
     spec = cfg.get("paragraph_split") or {}
@@ -3373,12 +2653,9 @@ def page_zone_lines(ref: str, root: Path = Path("."), cfg: dict | None = None,
 def _same_label_runs(zones: list[dict]) -> list[list[dict]]:
     """Consecutive same-label zones that abut, grouped.
 
-    This is the page **as a segmenter can give it**. Two adjacent `MainZone-P`
-    rectangles rasterize to one continuous target, so no model trained on this store
-    can produce the boundary between them — it has to be recovered from the ink
-    afterwards. Merging the run back is therefore not a convenience, it is the
-    honest input to the test: reproducing a boundary the input already contains
-    would measure nothing.
+    This is the page **as a segmenter can give it** (`split_at_paragraphs`), and so the
+    input to `paragraph_audit`: recovering a boundary the input already contains would
+    measure nothing.
     """
     runs: list[list[dict]] = []
     for z in zones:
@@ -3396,33 +2673,20 @@ def paragraph_audit(root: Path = Path("."), cfg: dict | None = None,
                     tick=None) -> tuple[dict, list[dict]]:
     """How well the indent rule finds paragraph boundaries, and where it does not.
 
-    Both directions in one pass, because quoting either alone has already caused
-    confusion here — a recall measured on a convenient sample was reported beside a
-    fire-count from the whole corpus as though they were one number. They are not,
-    and they have different denominators:
+    Both directions in one pass, with different denominators, never to be quoted as one
+    number:
 
-    - **`false_negative`** — `gt/zones/` asserts a boundary the rule does not produce.
-      Measured against a *positive assertion* by an editor, so this one is
-      trustworthy.
-    - **`false_positive`** — the rule produces a boundary gt does not have. Still a
-      worklist rather than a precision figure, because **gt cannot arbitrate**: it is
-      the thing the rule corrects, and of the first twenty found, 15 were keying
-      slips and were fixed.
+    - **`false_negative`**: `gt/zones/` asserts a boundary the rule does not produce.
+      Trustworthy, an editor having asserted it.
+    - **`false_positive`**: the rule produces a boundary gt does not have. A worklist and
+      not a precision figure, because **gt cannot arbitrate**: most of the first found
+      were keying slips.
 
-    **What is compared is the page the rule would produce, not where it fires.**
-    Earlier this counted firings, which overstated the damage badly: consolidation
-    folds a cut whose upper fragment is whitespace straight back, so 34 of 47 flagged
-    pages came out identical to the keying and were still being counted against the
-    rule. A firing that changes nothing is not an error in any sense worth reporting.
+    **What is compared is the page the rule would produce, not where it fires**, since
+    consolidation folds many cuts straight back.
 
-    Each same-label run is merged before the rule sees it, because **that is the page
-    a segmenter can give**: two abutting `MainZone-P` rectangles rasterize to one
-    target, so the boundary between them is not in any model's output and has to be
-    recovered from the ink. Handing the rule a page that already contains the answer
-    would measure nothing.
-
-    Boundaries match within `min_zone_h_px`, since a cut lands on the opening line's
-    ink while an editor clicks in the whitespace above it.
+    Each same-label run is merged before the rule sees it (`_same_label_runs`). Boundaries
+    match within `min_zone_h_px`, as in `zone_diff`.
 
     Report only, exit 0. Reads a raster per page.
     """
@@ -3436,17 +2700,9 @@ def paragraph_audit(root: Path = Path("."), cfg: dict | None = None,
 
     rows: list[dict] = []
     pages = asserted = recovered = internal = fired = 0
-    # Every detected line's height. A "line" here is a run of rows with ink in them,
-    # bounded by a *completely blank* row — so nothing accumulates, but one dark
-    # pixel merges two lines into one run, and a merged run reports the leftmost ink
-    # of both. That would read an indented paragraph opening as flush. If merging is
-    # happening, it shows up as a population at roughly twice the median height.
-    line_heights: list[int] = []
-    # **One page's measurement, returning its own tallies rather than adding to
-    # anyone's.** This is the body of the old loop unchanged; what moved is that it
-    # no longer touches the enclosing counters, so it can run in the pool while the
-    # fold below stays single-threaded and in ref order. The page costs a raster
-    # decode, which is the whole reason for the pool.
+    line_heights: list[int] = []                 # for `_line_health`
+    # Runs in the pool, so it returns its own tallies and must not touch the enclosing
+    # counters; the fold below is single-threaded and in ref order.
     def _one(ref: str) -> dict | None:
         if is_exempt(ref, root, splits):
             return None
@@ -3490,12 +2746,9 @@ def paragraph_audit(root: Path = Path("."), cfg: dict | None = None,
                     used.add(hit)
                     acc["recovered"] += 1
                 else:
-                    # The **detected line** at that boundary, not the fired ones.
-                    # Consulting only `starts` conflated "no line there" with "a
-                    # line, just under threshold", since a start below `indent_px`
-                    # never enters that dict — and every one of the 29 misses
-                    # therefore reported -1, which read as a line-detection failure.
-                    # `1-056` is the counter-example: indent 36 against a 40 floor.
+                    # The **detected line** at that boundary, not the fired `starts`,
+                    # which cannot tell "no line there" from "a line just under the
+                    # threshold" (`1-056`: indent 36 against a 40 floor).
                     ln = next((c for c in mlines if abs(c[0] - w) <= tol), None)
                     acc["rows"].append(
                         {"kind": "false_negative", "ref": ref, "zone": first,
@@ -3516,17 +2769,10 @@ def paragraph_audit(root: Path = Path("."), cfg: dict | None = None,
                      "indent": d.get("indent", -1),
                      "width": d.get("width", -1),
                      "h": d.get("h", -1),
-                     # A ruled start is still a row. It is out of the headline
-                     # count because a human answered it, and in the table because
-                     # the answer was "not a paragraph", not "nothing here".
                      "exempt": bool(d.get("exempt")),
                      "note": d.get("note", "")})
-            # **A ruled start never reaches `got`** — the decoder skips it, which
-            # is what the ruling is for — so it is put back here rather than
-            # disappearing. Out of the headline count because a human answered it;
-            # in the table because the answer was "not a paragraph", and the ones
-            # ruled so far are saying something about text set beside a figure
-            # that a hidden row could not.
+            # A ruled start never reaches `got`, the decoder skipping it, so it is added
+            # here: still in the table, and out of the headline count.
             for s in starts:
                 if not s["exempt"] or any(abs(s["y"] - w) <= tol for w in want):
                     continue
@@ -3556,18 +2802,10 @@ def paragraph_audit(root: Path = Path("."), cfg: dict | None = None,
              "recovered": recovered,
              "recall_pct": round(100 * recovered / asserted, 1) if asserted else 0.0,
              "false_negatives": len(fn),
-             # Three ways to miss, and they have different remedies: no line was
-             # detected there at all (welded or dropped), a line was seen but sits
-             # near the margin, or it is just under the threshold.
-             #
-             # **`h`, not the sign of `indent`, says whether a line was found.**
-             # Both are set to -1 when none was, and while the margin was the
-             # strip's minimum no real line could measure negative, so the two
-             # were the same test. Under a percentile a line can sit left of the
-             # margin — `1-160`'s fleck line reads -36 — and reading that as "no
-             # line detected" would send someone to the line detector for a page
-             # whose lines are fine. A height cannot be negative and is the
-             # witness the record already holds.
+             # Three ways to miss, with different remedies: no line detected there
+             # (welded or dropped), a line near the margin, a line just under the
+             # threshold. **`h`, not the sign of `indent`, says whether a line was
+             # found**: a real line can sit left of the margin (`1-160` reads -36).
              "fn_no_line_detected": sum(1 for r in fn if r["h"] < 0),
              "fn_flush_left": sum(1 for r in fn if r["h"] >= 0 and r["indent"] < 10),
              "fn_slight_indent": sum(1 for r in fn if r["h"] >= 0 and r["indent"] >= 10),
@@ -3605,16 +2843,11 @@ def model_splits(model_path: str | Path,
                  root: Path = Path(".")) -> dict[str, str] | None:
     """The split **this model** trained on, from the lists copied beside it.
 
-    Verbatim copies of the `train.lst`/`eval.lst` the run consumed — same format,
-    same `_read_lst`, no translation. A JSON re-encoding would be a second
-    representation of one fact, and two files holding one fact is what `harness
-    header` exists to catch.
+    Verbatim copies of the `train.lst`/`eval.lst` the run consumed. They travel with the
+    model because the work directory's lists are the *next* run's input, rewritten by
+    every `assemble`: scoring by those silently judges one model by another's split.
 
-    Why beside the model at all: `train/zones-seg/*.lst` is the *next* run's input
-    and is rewritten by every `--assemble`, so reading it to interpret an existing
-    model meant scoring model A against model B's split whenever anything had been
-    prepared in between — silently, with a confident train/eval breakdown that was
-    simply wrong. A model carrying its own split cannot be mis-attributed.
+    None where the model carries no lists.
     """
     refuse_another_texts(manifest_path(model_path, root), root, "score")
     out: dict[str, str] = {}
@@ -3633,10 +2866,9 @@ def model_splits(model_path: str | Path,
 def _frozen_splits(root: Path = Path(".")) -> dict[str, str] | None:
     """The split the training run actually consumed, from `train/zones-seg/data/*.lst`.
 
-    **Not `load_splits`.** The live lists move — a page keyed after the run defaults
-    into `train` — so asking them which pages the model trained on gives an answer
-    that is wrong in exactly the direction that flatters the model. Returns None when
-    the frozen lists are missing, and the caller refuses rather than substituting.
+    **Not `load_splits`**: the live lists move, a page keyed after the run defaulting into
+    `train`. None when the frozen lists are missing, and the caller must then refuse, not
+    substitute.
     """
     work = root / DATADIR
     out: dict[str, str] = {}
@@ -3656,11 +2888,9 @@ def _y_overlap(a: dict, b: dict) -> int:
     return max(0, min(a["y1"], b["y1"]) - max(a["y0"], b["y0"]))
 
 
-# kraken raises this once per process, and it is a property of the pinned model
-# rather than of any page: `models/blla.mlmodel` predates its new polygon
-# extractor. It lives here, beside `load_segmenter`, because both pooled sweeps
-# filter it in their workers and `recognize` may import from this module while the
-# reverse is not allowed. `recognize` re-exports the name it has always used.
+# kraken raises this once per process, about the pinned model and not any page:
+# `models/blla.mlmodel` predates its new polygon extractor. Defined here because
+# `recognize`, which also filters it, may import this module and not the reverse.
 POLYGON_WARNING = "Enforcing use of the new polygon extractor"
 
 PRED_CACHE = "_pred_cache"
@@ -3669,12 +2899,8 @@ PRED_CACHE = "_pred_cache"
 def pred_cache_key(model_sha: str, decode: str, cfg: dict | None = None) -> str:
     """The cache key: the weights, the decoder, and whatever else the decoder reads.
 
-    **`raw` reads nothing but the net**, so the sha and the decoder name it
-    completely. **`dp` reads `cfg`** — `_dp_zones` decodes the page against the
-    zone config's own numbers — so the config is part of the input and has to be
-    part of the key. A key that does not name every input is a stale hit waiting
-    to happen, and this one would have been reachable by an ordinary edit to
-    `config/zones.json`.
+    The key must name every input. `raw` reads nothing but the net; `dp` decodes against
+    the zone config's numbers, so an edit to `config/zones.json` must change its key.
     """
     if decode != "dp":
         return f"{model_sha[:16]}-{decode}"
@@ -3686,14 +2912,11 @@ def pred_cache_key(model_sha: str, decode: str, cfg: dict | None = None) -> str:
 def pred_cache_dir(key: str, root: Path = Path(".")) -> Path:
     """Where a checkpoint's in-memory predictions are kept between processes.
 
-    **Under `mz/zones/`, because that is the store for what a model emitted** and
-    this is exactly that — the difference being that these are a *candidate*
-    model's and so must not be mistaken for the installed one's. Hence a
-    subdirectory keyed by the checkpoint's own sha256 rather than loose files:
-    `zone_refs` globs `chukchi-*.xml`, so nothing that reads the store can see it.
+    Under `mz/zones/`, the store for what a model emitted, but in a subdirectory keyed by
+    the checkpoint's sha256: a *candidate* model's output must not be mistaken for the
+    installed one's, and nothing that reads the store looks in there.
 
-    Not `train/zones-seg/`, the other obvious home: that track's base holds
-    `data/` and `model/` and nothing else, which two tests assert.
+    Not under `train/zones-seg/`, whose base may hold only `data/` and `model/` (tested).
     """
     return zone_dir(root, MZDIR) / PRED_CACHE / key
 
@@ -3701,13 +2924,8 @@ def pred_cache_dir(key: str, root: Path = Path(".")) -> Path:
 def _cached_pred(path: Path, blot: Path) -> list | None:
     """This page's zones from the cache, or None if nothing usable is there.
 
-    **A stale entry is unknown, never stale-but-usable** — `_ink_cache`'s rule, and
-    for its reason: a verdict about the page as it was two saves ago, presented
-    beside a live one, is the fluent nonsense this project is organised against.
-
-    Stamped with the *blot's* mtime and size, since the blot is what
-    `predicted_zones` actually reads. `corpus_digest` would be the wrong witness:
-    it digests `gt/zones/` geometry and a repainted raster does not move it.
+    A stale entry is unknown, never usable, as in `cached_ink`. Stamped with the *blot's*
+    mtime and size, the blot being what `predicted_zones` reads.
     """
     try:
         rec = json.loads(path.read_text(encoding="utf-8"))
@@ -3744,10 +2962,8 @@ def _seg_worker_init(root: Path, model_path, device: str, decode: str,
                      cfg: dict, log_dir=None) -> None:
     """Load this worker's segmenter once, with its stderr already closed off.
 
-    **The capture comes before the load**, `recognize._worker_init`'s rule and for
-    its reason: kraken and torch both talk while a model comes up, and a warning
-    raised during the load is as much a write to the shared fd as one raised on
-    page 400.
+    **The capture comes before the load**, as in `recognize._worker_init`: kraken and
+    torch both write warnings while a model comes up.
     """
     import os
     import warnings
@@ -3756,11 +2972,8 @@ def _seg_worker_init(root: Path, model_path, device: str, decode: str,
 
     if log_dir is not None:
         capture_stderr(log_dir)
-    # By message, never by category: the pinned `blla.mlmodel` predates kraken's
-    # new polygon extractor and says so once per process, which is a property of
-    # the model and not of any page. Filtering it keeps the capture file empty in
-    # the ordinary case, and an empty file is what makes a non-empty one worth
-    # reading.
+    # By message, never by category, so the capture file is empty in the ordinary case and
+    # a non-empty one is worth reading.
     warnings.filterwarnings("ignore", message=POLYGON_WARNING)
 
     os.chdir(root)
@@ -3779,27 +2992,15 @@ def _segment_pool(todo, n, root, model_path, device, decode, cfg, tick=None,
                   done_before=0, total=0, on_done=None):
     """`todo` across `n` processes, each loading the segmenter once.
 
-    `recognize._predict_pool`'s shape, and the same measurement underneath it:
-    this sweep is a brief forward pass and then single-core Python, so threads
-    return only the GIL-free share. Measured on `train score zones --model --decode raw`
-    with `/usr/bin/time -v`: **123% of one CPU** across a 90 s run on a 16-core
-    machine, with GPU utilization indistinguishable from the desktop's own idle.
-    One core saturated, fifteen idle, the card asleep — which is `ocr predict`'s
-    profile exactly, and why `--jobs` means processes on both.
+    Processes and not threads, as in `recognize._predict_pool`: the sweep is a brief
+    forward pass and then single-core Python (`.claude/rules/zones.md`). **`spawn`, not
+    fork**: a forked child inherits a CUDA context it cannot use.
 
-    **`spawn`, not fork**: a forked child inherits a CUDA context it cannot use.
+    Results come back in `todo` order. `tick` continues the caller's count, which already
+    includes the cache hits.
 
-    Results come back in `todo` order — `as_completed` into a pre-sized list —
-    so the report never reshuffles by which page happened to finish first. The
-    `tick` continues the caller's count rather than restarting it, because the
-    cache hits it already reported are part of the same total.
-
-    **`on_done` fires per completion, not at the end**, and that is not a detail:
-    the serial path caches each page as it finishes, so an interrupted sweep keeps
-    what it did. Returning the whole list and letting the caller store it
-    afterwards quietly took that away — a killed pooled run left nothing behind at
-    all, which is the property the cache exists for on exactly the runs long
-    enough to be killed.
+    **`on_done` fires per completion, not at the end**, so a killed run keeps the pages it
+    finished.
     """
     import multiprocessing as mp
     import tempfile
@@ -3834,62 +3035,26 @@ def predicted_zones(refs: list[str], root: Path = Path("."),
                     jobs: int | None = None) -> dict[str, list]:
     """`{ref: [zone]}` — the predictions to score, from a store or from a model.
 
-    One place, because there were three. `score`, `_recall_precision` and
-    `_permutation_test` each used to read `mz/zones/` for themselves, which is three
-    reads of the same file per page and three places to change; and every time a
-    model needed checking *before* being installed, the same predict-and-compare
-    was written out again by hand. It was written three times. This is the verb.
+    With `model_path`, pages are segmented **without writing to the store**, so a model can
+    be measured before it is trusted and an editing session is not disturbed. Without it,
+    `mz/zones/` is read. Timings are in `.claude/rules/zones.md`.
 
-    With `model_path`, pages are segmented **in memory and nothing is written** —
-    which is the point: a model can be measured before it is trusted, without
-    overwriting the store or disturbing an editing session. Without it, the existing
-    `mz/zones/` is read, which is what a bare `--score` means.
+    The model branch is cached, keyed on the checkpoint's sha256 (`pred_cache_key`),
+    because installing runs this sweep twice over one checkpoint: the preview, then
+    `--commit`. `cache=False` is for tests and has no flag: the key is content-addressed,
+    so no command reaches a stale hit. `stats`, when given, is filled with the hits
+    (`cached`), the `workers`, and any worker stderr.
 
-    **The model branch reports**, because it used to be the quietest expensive
-    thing here: minutes over every keyed page with nothing on the terminal to
-    distinguish it from a hung process. Measured on this machine against the
-    installed model, warm, 717 pages — **0.96 s a page under `raw` (~11 min), 0.58 s
-    under `dp` (~7 min)**. *Not* the ~14 s/page in `.claude/rules/zones.md`: that
-    number is `ocr predict`'s, where `blla.segment` also traces baselines, and this
-    model is region-only — `gt/zones/` carries no `TextLine`, so there is no
-    baseline head and the expensive part never runs. The figure was carried over
-    here once and put "~2.8 h" in this file's own docs for a sweep that takes
-    eleven minutes.
-
-    The store branch does not report — 717 `read_zones` is ~0.1 s, and a bar there
-    is the flash `PROGRESS_AFTER` exists to suppress.
-
-    **And it is cached, keyed on the checkpoint's own sha256.** `install_model`
-    calls `score`, so installing a model *is* this sweep — and the documented
-    workflow runs it twice over one checkpoint (`install` to preview, then `install
-    --commit`), in two separate processes, each re-deriving byte-identical
-    predictions from identical weights over identical rasters. ~11 min becomes ~22,
-    and a repeat run drops to about five seconds. The figure track never had the
-    problem because it predicts to `mz/fig/` and scores the store afterwards; this
-    is the zone track keeping its in-memory scoring — which is what lets a
-    checkpoint be measured without clobbering `mz/zones/` under an editing
-    session — while stopping it from paying for itself a second time.
-
-    `cache=False` is the control arm, and there is deliberately **no flag for it**:
-    the key is content-addressed on the weights, so no sequence anybody can type
-    reaches a stale hit. `stats`, when given, is filled with `{"cached": n}` so the
-    caller can report the reuse rather than leave it invisible.
-
-    **`jobs` runs the misses across processes** — the profile is single-core CPU
-    with the card idle, so this is `ocr predict`'s trade and not a new one.
-    `--jobs 1` keeps the in-process loop below, unchanged, as the control arm: the
-    two must produce identical reports and there is a test that says so.
+    `jobs` runs the misses across processes; 1 keeps the in-process loop. The two must
+    produce identical reports, which is tested.
     """
     if model_path is None:
         return {r: read_zones(r, root, store=MZDIR) for r in refs}
 
     cfg = cfg or zc.load_config(root)
-    # **The sha off the file, not out of a loaded model.** `load_segmenter` returns
-    # `_model_sha256(p)` anyway, so hashing 5 MB here buys the cache key without a
-    # CUDA context — and the parent holding one was not free: with `--jobs 4` its
-    # context plus four workers' is five on an 8 GB card, which does not fit, and
-    # the run sat at 3% CPU making no progress at all. The model is loaded below
-    # only on the path that actually segments in this process.
+    # **The sha off the file, not out of a loaded model.** This process must hold no CUDA
+    # context when a pool runs: one more than the workers' does not fit on an 8 GB card,
+    # and the run stalls. The model is loaded only where this process segments.
     src = Path(model_path)
     if not src.is_absolute():
         src = shared(root, src)
@@ -3900,10 +3065,7 @@ def predicted_zones(refs: list[str], root: Path = Path("."),
         import torch
         device = "cuda:0" if torch.cuda.is_available() else "cpu"
 
-    # Both decoders, each under its own key — see `pred_cache_key`. They cannot
-    # share: `train score zones` defaults to `dp` while `install_model` takes `score`'s
-    # own default and gets `raw`, so the two verbs produce genuinely different
-    # zones from the same weights and a shared entry would hand one the other's.
+    # Each decoder has its own key: they give different zones from the same weights.
     cdir = (pred_cache_dir(pred_cache_key(sha, decode, cfg), root)
             if (cache and sha) else None)
     hits = 0
@@ -3923,22 +3085,13 @@ def predicted_zones(refs: list[str], root: Path = Path("."),
             return
         st = blot.stat()
         cdir.mkdir(parents=True, exist_ok=True)
-        # Written per page rather than as one file at the end, so an interrupted
-        # sweep keeps the pages it finished — most of the value, on the run that is
-        # actually likely to be killed.
+        # Written per page, so an interrupted sweep keeps the pages it finished.
         (cdir / f"{stem_for(ref, root)}.json").write_text(
             json.dumps({"mtime_ns": st.st_mtime_ns, "size": st.st_size,
                         "zones": out[ref]}), encoding="utf-8")
 
-    # **The cache is read and written in the parent, never in a worker.** Both
-    # halves of that are deliberate: a hit costs a stat and a small JSON read, so
-    # shipping one to another process would cost more than it saves; and keeping
-    # every write on this side means the pool's workers stay a pure function from
-    # page to zones, with nothing to say about where the answer is kept.
-    #
-    # A page with no blot still counts. The denominator is the work-list the caller
-    # named — `predict_all`'s rule — and a bar whose total shrinks as it goes is a
-    # bar that cannot be read.
+    # The cache is read and written in the parent, never in a worker. A page with no blot
+    # still counts toward the bar, whose total is the work-list named.
     for ref in refs:
         blot = blot_dir(root) / f"{stem_for(ref, root)}.png"
         if not blot.exists():
@@ -3955,9 +3108,7 @@ def predicted_zones(refs: list[str], root: Path = Path("."),
 
     n = gpu_workers(jobs, len(todo)) if todo else 1
     if n > 1:
-        # The workers load their own segmenters and this process loads none, which
-        # is the whole reason the sha is taken off the file above: `n` contexts on
-        # the card, never `n + 1`.
+        # The workers load their own segmenters and this process none.
         def _landed(ref, blot, zones):
             out[ref] = zones
             _store(ref, blot)
@@ -3969,8 +3120,7 @@ def predicted_zones(refs: list[str], root: Path = Path("."),
         if stats is not None and worker.get("stderr_lines"):
             stats.update(worker)
     elif todo:
-        # Loaded here and nowhere else, so a fully cached run — the ordinary case
-        # once a checkpoint has been scored once — never touches the GPU at all.
+        # Loaded only here, so a fully cached run never touches the GPU.
         net, _ = load_segmenter(model_path, root)
         for ref, blot in todo:
             out[ref] = _segment_page(blot, net, device, decode, ref, root, cfg)
@@ -3986,33 +3136,23 @@ def predicted_zones(refs: list[str], root: Path = Path("."),
 def score(root: Path = Path("."), cfg: dict | None = None,
           model_path: str | Path | None = None, decode: str = "dp",
           device: str = "auto", tick=None, jobs: int | None = None) -> dict:
-    """Compare `mz/zones/` against `gt/zones/` on every page that has both.
+    """Compare predictions, `model_path`'s or `mz/zones/`, against `gt/zones/`.
 
-    Zones here are a vertical partition, so a prediction is matched to the ground
-    truth it **overlaps most in y** — the honest pairing for bands, and the one that
-    separates "found the right region and named it wrong" from "missed the region",
-    which is the distinction the aggregate accuracy destroys.
+    Zones are a vertical partition, so a prediction is matched to the ground truth it
+    **overlaps most in y**, which separates a region misnamed from a region missed.
 
-    Two refusals, both about not manufacturing a number:
+    - The split is the one the run consumed: the lists beside the model, else the
+      **frozen** ones in `train/zones-seg/data/`. With neither, this refuses and does not
+      use the live lists, which move as pages are keyed.
+    - The result is **per split and never blended**: the model trained on the `train`
+      pages, so agreement there is the editor's own judgement read back.
 
-    - the split comes from the **frozen** `train/zones-seg/*.lst` the run consumed, and
-      if those are gone this refuses rather than falling back to the live lists,
-      which move as pages are keyed;
-    - the result is reported **per split and never blended**. The model trained on
-      the `train` pages, so agreement there is the editor's own judgement read back —
-      the same hazard as `review`'s span diff comparing a proposal against the ground
-      truth it produced, and it gets the same refusal rather than an average.
-
-    `confusion` is the payload when something is systematically wrong: a model that
-    finds the regions and misnames them consistently is a mapping fault, and looks
-    nothing like a model that is merely weak.
+    `confusion` shows a model that finds the regions and misnames them consistently, which
+    is a mapping fault and not a weak model.
     """
-    # **The model's own split first.** A manifest cannot be mis-attributed; the
-    # working directory's lists can, since `--assemble` rewrites them whenever the
-    # next run is prepared. Falling back to them is still allowed — a checkpoint has
-    # no manifest until it is installed, and scoring one is the whole point of
-    # `--install` — but the report says which was used so the reader knows whether
-    # the breakdown belongs to this model or to whatever was last laid out.
+    # The model's own split first. The work directory's lists are rewritten by every
+    # `assemble`; a checkpoint not yet installed has no others, so the report says which
+    # were used.
     frozen = model_splits(model_path, root) if model_path else None
     split_src = "manifest"
     if frozen is None:
@@ -4031,19 +3171,10 @@ def score(root: Path = Path("."), cfg: dict | None = None,
 
     gt_refs = set(zone_refs(root, ZONEDIR))
     mz_refs = set(zone_refs(root, MZDIR))
-    # **An exempt page is not scored.** A human has ruled it not a text page, so it
-    # has no correct segmentation and the model cannot be right or wrong about it —
-    # every region it draws there counts as spurious and nothing can offset them.
-    # `assemble` keeps these out of training and eval for the same reason: a plate
-    # is neither an example of the layout nor a fair test of it.
-    #
-    # This was not hypothetical. Seven plates keyed exempt mid-session put 240
-    # predictions against zero ground truth into the `unseen` row and took its
-    # precision from 79% to 53%, which reads as the model degrading on new pages
-    # when what changed was the denominator.
+    # **A ruled leaf is not scored.** It has no correct segmentation, so every region drawn
+    # there would count as spurious and pull the precision down.
     splits_now = load_splits(root)
-    # With a model given there is no store to intersect with: every keyed page is a
-    # page it can be asked about, which is the point of measuring before installing.
+    # A model can be asked about every keyed page; a store only about the pages it holds.
     candidates = gt_refs if model_path is not None else (gt_refs & mz_refs)
     skipped_exempt = sorted(r for r in candidates
                             if is_exempt(r, root, splits_now))
@@ -4070,12 +3201,9 @@ def score(root: Path = Path("."), cfg: dict | None = None,
             confusion[(t["label"], got)] = confusion.get((t["label"], got), 0) + 1
             buckets[bucket].append(t["label"] == got)
 
-    # Two rows per split: what the model emitted, and what survives the store's own
-    # minimum height. The second is not a kinder scoring — `min_zone_h_px` is the
-    # rule that a zone shorter than a mis-click cannot be a zone, `validate_page`
-    # already errors on one, and over half the raw output falls under it. Reporting
-    # only the filtered figure would flatter the model; reporting only the raw one
-    # would describe output nobody would ever be shown.
+    # Two rows per split: what the model emitted, and what survives the store's own minimum
+    # height. The filtered figure alone would flatter the model; the raw one alone would
+    # describe output nobody is shown.
     min_h = int(cfg["min_zone_h_px"])
     rows = []
     for k in buckets:
@@ -4091,19 +3219,11 @@ def score(root: Path = Path("."), cfg: dict | None = None,
     conf = [{"truth": t, "predicted": p or "(unmatched)", "n": n}
             for (t, p), n in sorted(confusion.items(), key=lambda kv: -kv[1])]
     return {"pages_compared": len(both),
-            # How many of those pages came out of the checkpoint's prediction cache
-            # instead of the segmenter. Reported because a cache nobody can see is a
-            # cache nobody can trust — and because it is the difference between an
-            # eleven-minute run and a five-second one, which the reader should be
-            # told before they wonder which of the two just happened.
             "predictions_cached": pred_stats.get("cached", 0),
-            # The exact set scored, so the independence report beside it is over
-            # those pages and not over a re-derived list that could differ. Popped
-            # by the CLI before the report is printed — a 700-ref string is not a
-            # row anyone reads.
+            # The exact set scored, for the independence report printed beside this. The
+            # CLI pops it before printing.
             "scored_refs": both,
-            # Counted and named, never a silent drop: a scored set that shrank
-            # without saying so would look like pages that were never predicted.
+            # Named, so a smaller scored set does not look like pages never predicted.
             "exempt_skipped": " ".join(skipped_exempt),
             "note": ("matched by greatest y-overlap; never blended across splits — "
                      "the model trained on the `trained-on` rows, so agreement "
@@ -4113,9 +3233,6 @@ def score(root: Path = Path("."), cfg: dict | None = None,
             "model": str(model_path) if model_path else "mz/zones/",
             "decoder": decode if model_path else "(as stored)",
             "split_from": split_src,
-            # A verdict about a corpus that has since moved is the same class of
-            # thing as a stale ink verdict drawn in a live column: it reads as
-            # current and is not. Reported, never silently corrected.
             "corpus_moved_since_training": moved,
             "splits": rows, "confusion": conf,
             "permutation": _permutation_test(both, frozen, root, preds)}
@@ -4123,28 +3240,16 @@ def score(root: Path = Path("."), cfg: dict | None = None,
 
 def _recall_precision(refs: list[str], root: Path = Path("."),
                       floor: int = 0, preds: dict | None = None) -> dict:
-    """Both directions, because `label_agreement` only looks one way.
+    """Agreement in both directions, over predictions at least `floor` px tall.
 
-    That figure walks the **human's** zones and asks whether the best-overlapping
-    prediction is named right. A model that emitted every correct band and fifty
-    spurious slivers beside them would score identically — the extra output is
-    invisible to it, and the first model did exactly that, putting 13 regions on a
-    page the editor gave 6. So:
+    - `recall`: human zones with a correctly-labelled prediction over them;
+    - `precision`: predicted zones whose best human match agrees, which is what falls when
+      the model over-segments;
+    - `missed` / `spurious`: zones on either side that nothing overlaps, as counts;
+    - `edge_px`: the median of |Δtop| and |Δbottom| over correctly-labelled pairs.
 
-    - `recall` — human zones with a correctly-labelled prediction over them;
-    - `precision` — predicted zones whose best human match agrees. This is what
-      falls when the model over-segments, and it is the number to read next to a
-      flattering recall;
-    - `missed` / `spurious` — the two failures in counts rather than percentages,
-      since on a 6-zone page a percentage hides how few things are being divided;
-    - `edge_px` — the median of |Δtop| and |Δbottom| over correctly-labelled pairs.
-      Median, not mean: one region spanning half the page would otherwise dominate
-      a statistic meant to describe ordinary agreement.
-
-    Nothing here is thresholded into a pass. A zone is "matched" if any prediction
-    overlaps it at all, which is generous by design — being generous about matching
-    and strict about the label is what keeps this measuring *naming* rather than
-    silently measuring geometry twice.
+    A zone is "matched" if anything overlaps it at all: generous about matching and strict
+    about the label, so recall and precision measure *naming*, and `edge_px` geometry.
     """
     gt_n = pred_n = hit = pred_hit = 0
     missed = spurious = 0
@@ -4189,21 +3294,14 @@ def _permutation_test(refs: list[str], frozen: dict[str, str],
                       root: Path = Path("."), preds: dict | None = None) -> dict:
     """Is the disagreement a **consistent relabelling** or a weak model?
 
-    The two look nothing alike and the answer decides what to do next: a permutation
-    means the geometry was learned and only the name attached to each output channel
-    is wrong — recoverable without retraining — where diffuse error means the model
-    itself is no good.
+    A permutation means the geometry was learned and only the names on the output channels
+    are wrong, which `remap_model` repairs; diffuse error means the model is no good.
 
-    Derived on the **training** pages and tested on the **held-out** ones, which is
-    the only thing that makes it evidence rather than a curve fitted to noise. A
-    permutation read off a set and then scored on the same set would agree with
-    itself by construction; agreeing on pages it was not derived from is a claim
-    about the model. `holds_out` is that number and it is the one to read.
+    Derived on the **training** pages and tested on the **held-out** ones, or it would
+    agree with itself by construction. `holds_out` is the number to read.
 
-    Reports `bijective` separately, because a mapping that sends two truth labels to
-    one predicted label is not a relabelling at all — it is two classes the model
-    cannot tell apart, and calling that a permutation would be the fluent-nonsense
-    move this whole apparatus exists to prevent.
+    `bijective` is separate: a map sending two truth labels to one predicted label is no
+    relabelling but two classes the model cannot tell apart.
     """
     votes: dict[str, dict[str, int]] = {}
     held: list[tuple[str, str]] = []
@@ -4235,10 +3333,8 @@ def _permutation_test(refs: list[str], frozen: dict[str, str],
     return {
         "derived_on": "trained-on pages only",
         "bijective": bijective,
-        # The identity is a bijection that holds out perfectly on a *correct* model,
-        # so `bijective` alone cannot mean "the labels are shuffled". This is the
-        # field that separates the two, and without it the fixed model reports its
-        # own correctness as the fault it just had.
+        # On a *correct* model the map is the identity, which is bijective and holds out
+        # too, so `bijective` alone cannot mean "the labels are shuffled".
         "is_identity": all(t == p for t, p in perm.items()),
         "holds_out": (round(100 * agree / len(held), 1) if held else 0.0),
         "held_out_zones": len(held),
@@ -4252,21 +3348,11 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
                   jobs: int | None = None, decode: str = "dp") -> dict:
     """Score a checkpoint, refuse it if its class map is permuted, and install it.
 
-    Installing is a verb rather than a `cp` because everything that makes a
-    checkpoint trustworthy is a *precondition of it being installed*, and every one
-    of those checks was previously something to remember:
-
-    1. score it in memory against `gt/zones/`, writing nothing;
-    2. **refuse a permuted class map.** `--resize` renumbers the output layer and
-       Python randomises string hashing per process, so a run can silently emit a
-       model whose stored names do not match what its channels learned. The first
-       one did: 0.2% agreement on its own training data. `--remap-model` repairs it,
-       but a permuted model must never reach `models/` unnoticed;
-    3. write the manifest, which is what makes the model self-describing;
-    4. only then copy.
-
-    Paths in the manifest are **relative to the repo root**, never absolute — it is
-    committed, and a record of one machine's filesystem is no record at all.
+    1. score it in memory against `gt/zones/`;
+    2. **refuse a permuted class map** (`remap_model`), which must never reach `models/`
+       unnoticed;
+    3. under `commit`, copy the weights and the split lists and write the manifest
+       (`manifest_path`).
     """
     import shutil
     cfg = cfg or zc.load_config(root)
@@ -4276,17 +3362,9 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
     if not src.exists():
         raise FileNotFoundError(f"no checkpoint at {checkpoint}")
 
-    # The score is a precondition of installing, not a cheaper preview: the
-    # permutation refusal below is derived from it and the manifest embeds it. So a
-    # preview run pays the full sweep too, and `tick` is what says so on screen.
-    #
-    # **`dp`, and named here rather than left to a default.** It scored `raw` for
-    # as long as `score`'s *function* default was `raw` while the CLI's was `dp` —
-    # so the numbers this verb printed, and wrote into the manifest, were the
-    # model's undecoded ones (61.3% precision against 90.8% on identical weights)
-    # and did not match what `harness train score zones` showed for the same checkpoint.
-    # Nothing was wrong about the model; the manifest simply answered a different
-    # question from the one anybody was asking, and said nothing about which.
+    # A preview pays for the full sweep too: the refusal below and the manifest both need
+    # the score. `decode` is passed and not left to a default, so the manifest's numbers
+    # are the ones `harness train score zones` shows.
     rep = score(root, cfg, model_path=checkpoint, device=device, tick=tick,
                 jobs=jobs, decode=decode)
     perm = rep["permutation"]
@@ -4327,11 +3405,8 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
         "text": stem(root),
         "corpus_digest": corpus_digest(root),
         "kraken": _kraken_version(),
-        # **Which decoder the score below was taken with**, because the two differ
-        # by ~30 points of precision and a figure that does not say which it is
-        # cannot be compared with anything. The manifest is the model's own record;
-        # a number in it whose method is unstated is the fluent nonsense this
-        # project is organised against.
+        # Which decoder the score below was taken with: the two differ by ~30 points of
+        # precision on the same weights.
         "decode": decode,
         "score": kept,
     }
@@ -4371,32 +3446,21 @@ def remap_model(root: Path = Path("."), model_path: str | Path = DEFAULT_MODEL,
                 commit: bool = False, cfg: dict | None = None) -> dict:
     """Put the learned names back on the model's output channels.
 
-    `ketos segtrain` under `--resize new` stored a `class_mapping` that does not
-    match what the network's channels actually learned: the corpus scored **0.2% on
-    its own training data**, which is far below the ~14% that guessing among seven
-    classes would give, and no amount of undertraining does that. What it is instead
-    is a **permutation** — the geometry was learned and the names are shuffled — and
-    `score` measures it: a 1-1 map derived on the training pages predicted 93.9% of
-    held-out zones it was never fitted to.
+    Both `ketos segtrain --resize` branches assign new class indices by iterating a **set
+    difference** (`kraken/train/blla.py:531` and `:574`), and Python randomises string
+    hashing per process, so a run can store a `class_mapping` that does not match what the
+    channels learned. The symptom is agreement far below chance on the training data (0.2%
+    where guessing among seven classes gives ~14%), and `score`'s `permutation` measures
+    it. The repair is a rename and not a retrain, which could come out permuted again.
 
-    So the repair is a rename, not a retrain, and it is preferred over one for a
-    reason worth writing down: both `--resize` branches assign new class indices by
-    iterating a **set difference** (`kraken/train/blla.py:531` and `:574`), and
-    Python randomises string hashing per process, so the order varies run to run.
-    Retraining is therefore a lottery — it might come out clean, differently
-    permuted, or the same — where this is deterministic and checkable.
+    **The direction**: `score`'s map reads truth → what the model calls it. A region truly
+    of class `T` surfaces on the channel named `perm[T]`, so the corrected mapping is
+    `new[T] = old[perm[T]]`.
 
-    **The direction is the part to get right.** `score`'s map reads truth → what the
-    model calls it. A region truly of class `T` therefore surfaces on the channel
-    currently named `perm[T]`, so that channel *means* `T`, and the corrected mapping
-    is `new[T] = old[perm[T]]`.
-
-    Refuses unless the permutation is bijective, holds out above `MIN_HOLDOUT`, and
-    covers every class the model declares. A map that sent two truth labels to one
-    predicted label would not be a relabelling at all — it would be two classes the
-    model cannot separate — and renaming on that basis would bury a real defect
-    inside a file nobody can audit. `--commit` is required to write, and the original
-    is kept beside it as `.bak`, as kraken's own `contrib/set_seg_options.py` does.
+    Refuses unless the permutation is bijective, holds out at `MIN_HOLDOUT` or above, and
+    covers every class the model declares: renaming two classes the model cannot separate
+    would bury a real defect. `commit` is required to write, and the original is kept
+    beside it as `.bak`.
     """
     from kraken.models.loaders import load_models
     from kraken.models.writers import write_safetensors
@@ -4405,10 +3469,7 @@ def remap_model(root: Path = Path("."), model_path: str | Path = DEFAULT_MODEL,
     perm_rep = rep["permutation"]
     perm = dict(p.split("->") for p in perm_rep["map"].split() if "->" in p)
 
-    # The evidence is checked **before the model is opened**, so that thin evidence
-    # refuses for the reason it is thin rather than for whatever the filesystem
-    # happens to say first. A refusal that names the wrong cause is a refusal
-    # somebody will work around.
+    # Checked **before the model is opened**, so thin evidence is the reason given.
     problems = []
     if perm_rep["is_identity"]:
         problems.append("the map is the identity — the model's labels already agree "
@@ -4466,21 +3527,13 @@ def remap_model(root: Path = Path("."), model_path: str | Path = DEFAULT_MODEL,
 
 # --------------------------------------------------------- segtrain assembly
 
-# Pure scratch. Nothing reads it once training has finished — the split a model
-# trained on travels in that model's own manifest, not in a file here — so
-# `--assemble` may clobber it freely and there is no "back up the lists first" step
-# to remember. It used to be both the training input *and* the only record of what a
-# past run consumed, which meant preparing a new run destroyed the ability to
-# interpret the model you already had.
+# Pure scratch, which `assemble` may clobber: an installed model carries its own split
+# beside it (`model_splits`).
 #
-# The three paths come from `train.ZONES`, which is where the track record lives.
-# The track's two halves, and the base holds neither: `data/` is what `assemble`
-# lays out and what `ketos` reads — a raster link and an ALTO per page, plus the two
-# `.lst` files naming them; `model/` is where the run writes its per-epoch
-# checkpoints. They were one directory, and a thousand page links sat beside the
-# lists and the run outputs with nothing but a suffix to tell them apart. Separated
-# so a glob over the training set cannot pick up a checkpoint and clearing one half
-# does not touch the other.
+# Two halves, and nothing in the base: `data/` is what `assemble` lays out and `ketos`
+# reads, a raster link and an ALTO per page and the two `.lst` files; `model/` is where the
+# run writes its per-epoch checkpoints. Apart, so a glob over the training set cannot pick
+# up a checkpoint.
 WORKDIR = train.ZONES.workdir
 DATADIR = train.ZONES.datadir
 RUNDIR = train.ZONES.rundir
@@ -4490,20 +3543,13 @@ def _write_merged(src: Path, dest: Path, merges: dict[str, str]) -> bool:
     """Copy a zone ALTO into the training set with `train_merges` applied — **if the
     fold touches this page at all.**
 
-    Rewrites `OtherTag/@LABEL` only — the geometry, the ids and the `TAGREFS` are
-    untouched, so what the segmenter sees is this page exactly as keyed but with two
-    classes answering to one name. Two tags that collide after folding are left as
-    two tags carrying the same label, which is what kraken's own merged-class support
-    expects (`BaselineSet.merged_classes`: several strings, one index).
+    Rewrites `OtherTag/@LABEL` only. Two tags that collide after folding are left as two
+    tags carrying the same label, which kraken's merged-class support expects
+    (`BaselineSet.merged_classes`).
 
-    Returns whether anything was folded — which is also **whether anything was
-    written**, and the caller links the page instead when nothing was. A declared
-    fold is a statement about the corpus, not about any given page: with
-    `MainZone-Quote->MainZone-Other` declared and no page in the store carrying a
-    `MainZone-Quote`, this wrote 717 copies to change nothing. A copy that is
-    byte-identical to the store is not a safer copy — it is a second file that can
-    silently fall behind the first, which is the thing the whole work dir is
-    arranged to avoid.
+    Returns whether anything was folded, which is also **whether anything was written**.
+    The caller links the page when nothing was: an identical copy could silently fall
+    behind the store.
     """
     tree = etree.parse(str(src))
     hit = False
@@ -4522,85 +3568,55 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     """Lay out `train/zones-seg/` for `ketos segtrain`, and report the invocation.
 
     ketos resolves a page's image through the ALTO's own
-    `sourceImageInformation/fileName`, relative to the XML — so the zone file and
-    its **blotted** raster have to sit in one directory under the name the ALTO
-    already carries. Both are symlinked — except the ALTO of a page `train_merges`
-    actually folds, which is a copy because it has to differ from the store.
+    `sourceImageInformation/fileName`, relative to the XML, so the zone file and its
+    **blotted** raster sit in one directory under the name the ALTO carries. Both are
+    symlinked, except the ALTO of a page `train_merges` folds, which is a copy.
 
-    **Refuses a page whose blot is missing** rather than falling back to the plain
-    scan. Silently training half the set on unblotted pages would teach exactly the
-    figure-shaped body zone the blot exists to prevent, and the resulting model
-    would look fine everywhere except the 252 pages that matter.
+    **A page whose blot is missing is left out and reported**, never trained off the plain
+    scan: that would teach the figure-shaped body zone the blot exists to prevent.
 
-    The `ketos segtrain` command line is *reported, not run*, and the reported form
-    is **verified against `ketos --help` in this environment** (kraken 7.0.3) rather
-    than remembered. Four things about it are not what a 4.x-era tutorial or an
-    earlier draft of this function would give you:
+    The `ketos segtrain` command is *reported, not run*. Its form is verified against
+    kraken 7.0.3, where:
 
-    - **`-s` means two different things at the two levels** — the seed on the group,
-      the VGSL spec on `segtrain`. `ketos segtrain -s 42` would be read as a network
-      architecture. The seed is worth setting: without it the run is not repeatable,
-      and `-r/--deterministic` seeds 42 by itself if none is given.
-    - **`-d/--device` and `--workers` are group-level too**, and go before the
-      subcommand. Both are read off this machine (`_runtime_flags`).
-    - **`--suppress-regions` / `--suppress-baselines` are gone.** Region-only is not
-      a flag any more; it follows from the data, and `gt/zones/` carries no
-      `TextLine` at all, so there is nothing for a baseline head to learn.
-    - **`-i models/blla.mlmodel --resize new`** rather than training from scratch.
-      blla is the stock layout model and `new` sets the output layer to exactly the
-      training data's classes — dropping blla's single `text` region class and its
-      `default` baseline for these seven regions, keeping the features underneath.
-      115 pages is not enough to learn a convolutional stack from nothing, and
-      `models/plates-seg-best.safetensors` is the same size as blla, so the one
-      segmentation model this project has already trained was made the same way.
-    - **`--resize`'s own `--help` lists two values the code rejects.** It advertises
-      `add|union|both|new|fail`; `kraken/train/blla.py` implements `fail`, `union`
-      and `new`, and anything else falls into an `else` whose `ValueError` crashes
-      on a wrong attribute — so `--resize both` fails with an unreadable
-      `AttributeError: 'BLLASegmentationModel' object has no attribute 'resize'`
-      after the data has loaded. `both` is also exactly what the help *describes*
-      as fitting the layer to the training classes, which is what `new` does. This
-      is the concrete case for the rule above the whole file: verify against the
-      source, not the help, and never against a tutorial.
+    - **`-s` means two things**: the seed on the group, the VGSL spec on `segtrain`.
+      Without the seed the run is not repeatable.
+    - **`-d/--device` and `--workers` are group-level too**, and go before the subcommand.
+    - There is no region-only flag; it follows from the data, `gt/zones/` carrying no
+      `TextLine`.
+    - It fine-tunes with `-i`, there being too few pages to learn a convolutional stack
+      from nothing; `--resize new` sets the output layer to exactly the training data's
+      classes (`_base_and_resize`).
+    - **`--resize`'s `--help` lists values the code rejects.** `kraken/train/blla.py`
+      implements only `fail`, `union` and `new`; `both` and `add` die with an unreadable
+      `AttributeError` after the data has loaded.
 
-    Output goes to `train/zones-seg/model/`, not `models/`: segtrain writes a checkpoint
-    per epoch, and this repo keeps only the trained model, in `models/`, by hand. The
-    training set it reads is `train/zones-seg/data/`, and the two never share a
-    directory — a run's checkpoints and its input are cleared on different occasions.
+    The run writes to `train/zones-seg/model/`, never `models/`, which `install_model`
+    fills.
     """
     import os
     splits = load_splits(root)
-    # A corpus with no config declares no folds. Tolerated rather than fatal because
-    # assembly is otherwise entirely a question about `gt/zones/` and the blots —
-    # and it is not silent: `merged` in the report is what was folded, so an empty
-    # value is a statement rather than an absence.
+    # A corpus with no config declares no folds; `merged` in the report says so.
     try:
         merges = zc.train_merges(zc.load_config(root))
     except (FileNotFoundError, ValueError):
         merges = {}
     work = root / DATADIR
     work.mkdir(parents=True, exist_ok=True)
-    # The run directory, made here rather than left to `ketos -o`: kraken creates the
-    # output directory it is given but not its parents, and the reported command is
-    # meant to run as printed.
+    # Made here because kraken creates the output directory it is given but not its
+    # parents, and the reported command has to run as printed.
     (root / RUNDIR).mkdir(parents=True, exist_ok=True)
     counts = {"train": 0, "eval": 0}
     missing: list[str] = []
     listed: dict[str, list[str]] = {"train": [], "eval": []}
     merged_pages = 0
 
-    # **Counted from the marks, not from the store.** A plate is neither an example
-    # of the layout nor a fair test of it, so it goes into neither list — and the
-    # count has to survive, because "a set that shrank without saying so would look
-    # like pages that were never keyed" is the whole reason it is reported. Under
-    # `exempt => no zones` a ruled leaf holds no file at all, so counting the
-    # skips inside the loop below silently reported nought held out where 115 were.
+    # Counted from the marks, not in the loop below: a ruled leaf holds no zone file, so
+    # the loop never meets it.
     exempted = sum(1 for v in splits.values() if v in LEAF_KINDS)
     for ref in ptrack(zone_refs(root), tick):
         split = splits.get(ref, DEFAULT_SPLIT)
-        # Still guarded, for the page that drifted into holding both a ruling and a
-        # file — `zones check` errors on it as `exempt-holds-zones`, and until it is
-        # repaired it must not reach a training list.
+        # A page holding both a ruling and a file (`zones check`'s `exempt-holds-zones`)
+        # must not reach a training list.
         if split in LEAF_KINDS:
             continue
         alto = alto_for(ref, root)
@@ -4608,14 +3624,8 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         if not blot.exists():
             missing.append(ref)
             continue
-        # The raster is always a link — it is identical to what is in the store.
-        # The ALTO is a copy **only on a page the fold actually changes**, since
-        # that page has to differ from `gt/zones/` in exactly one respect and the
-        # store must not learn of it; writing through a symlink there would edit the
-        # ground truth, which is the failure this repo has already paid for once.
-        # Every other page is a link, whether or not a fold is declared: a declared
-        # fold that no page carries produced 717 copies of files identical to the
-        # store, and an identical copy is not a safer one.
+        # The ALTO is a copy **only on a page the fold changes**. Unlinked first: writing
+        # through a symlink would edit the ground truth.
         for target, name in ((alto, f"{stem_for(ref, root)}.xml"),
                              (blot, f"{stem_for(ref, root)}.png")):
             link = work / name
@@ -4625,21 +3635,10 @@ def assemble(root: Path = Path("."), scratch: bool = False,
                 merged_pages += 1
             else:
                 link.symlink_to(os.path.relpath(target.resolve(), work.resolve()))
-        # The work-dir path, **unresolved and relative to the root** — and both
-        # halves of that are load-bearing.
-        #
-        # `.resolve()` here followed the symlink straight back to `gt/zones/`, so
-        # the lists named the real ALTO, kraken looked for the raster beside *it*,
-        # and the blot links this function exists to make were never read. It failed
-        # loudly ("All 115 samples in dataset invalid") only because `gt/zones/`
-        # holds no PNGs; had a scan ever been copied in there, the whole set would
-        # have trained unblotted and looked fine.
-        #
-        # Relative because an absolute path records this machine. The lists sit in a
-        # gitignored directory so nothing was committed, but the reported command
-        # already assumes the repo root as cwd, and a path that only works on one
-        # filesystem is not something to leave lying around on the strength of a
-        # `.gitignore` line.
+        # The work-dir path, **unresolved and relative to the root**. `.resolve()` would
+        # follow the symlink back to `gt/zones/`, and kraken would look for the raster
+        # beside the real ALTO and never read the blot. Relative, because these lists are
+        # copied beside the installed model and the command assumes the root as cwd.
         listed[split].append(f"{DATADIR}/{stem_for(ref, root)}.xml")
         counts[split] += 1
 
@@ -4653,15 +3652,9 @@ def assemble(root: Path = Path("."), scratch: bool = False,
                       for z in read_zones(ref, root)})
     _dev, _wrk = _runtime_flags()
     if scratch:
-        # No `-i`, so `ketos segtrain` builds the network from its default VGSL spec
-        # with random weights. Verified against `ketos segtrain --help` for kraken
-        # 7.0.3: `-i/--load` is optional and `-s/--spec` carries the default.
-        #
-        # This is the one configuration in which the permutation cannot arise even
-        # in principle. `--resize` is what renumbers an existing output layer, and
-        # there is no existing output layer — the class map is built once, from this
-        # data, by the run that uses it. `--score` afterwards is still the rule, but
-        # here it is confirmation rather than the only line of defence.
+        # No `-i`, so `ketos segtrain` builds the network from its default VGSL spec with
+        # random weights. No output layer is resized, so the class map cannot come out
+        # permuted.
         base, resize, why = "", "", (
             "from scratch: no base model, kraken's default segmentation spec, "
             "random init. Nothing is renumbered because nothing is being reused")
@@ -4692,24 +3685,15 @@ def assemble(root: Path = Path("."), scratch: bool = False,
 
 
 def _base_and_resize(root: Path, classes: list[str]) -> tuple[str, str, str]:
-    """What to fine-tune from, and whether `--resize` is needed at all.
+    """What to fine-tune from, whether `--resize` is needed at all, and why.
 
-    **Omitting `--resize` when the class sets already match is the single change
-    that removes the permutation lottery.** Both branches assign new class indices
-    by iterating a `set` difference, and Python randomises string hashing per
-    process, so any run that renumbers may emit a model whose stored names do not
-    match what its channels learned. A run that renumbers *nothing* cannot.
-
-    Prefers this project's own installed model over stock blla, since after the
-    first run there is always something better to start from — and reads its class
-    set from its manifest rather than opening the weights.
+    **`--resize` is omitted when the class sets already match**: any run that renumbers
+    classes may emit a permuted model (`remap_model`), and one that renumbers nothing
+    cannot. This project's installed model is preferred over stock blla.
     """
     installed = shared(root, DEFAULT_MODEL)
     if installed.exists():
-        # Read from the weights, not from a manifest field. The class map is
-        # already in the model; recording it beside would be a second copy of one
-        # fact, and this one can silently disagree with what the network does — as
-        # it did for the whole of run 1.
+        # The class set is read from the weights; the manifest holds no copy of it.
         try:
             net, _ = load_segmenter(DEFAULT_MODEL, root)
             have = set(net.user_metadata["class_mapping"]["regions"])
@@ -4732,10 +3716,8 @@ def _base_and_resize(root: Path, classes: list[str]) -> tuple[str, str, str]:
 
 
 
-# The invocation `--assemble` reports. A template rather than a string built at the
-# call site, so the one place it is written down is the one place it is read — and
-# so a `harness` change and a flag change are the same edit. Paths are relative to
-# the repo root, which is the cwd the command assumes.
+# The invocation `assemble` reports. Paths are relative to the root it was given, which is
+# the cwd the command assumes.
 SEGTRAIN_CMD = (
     "uv run ketos -s 42 -d {device} --workers {workers} segtrain"
     " -f alto{load}"
@@ -4744,23 +3726,13 @@ SEGTRAIN_CMD = (
 )
 
 
-# Cached because `torch.cuda.is_available()` initializes CUDA and costs ~1 s, and
-# the answer cannot change inside one process: a GPU does not appear mid-run. The
-# suite called this once per `assemble` test and paid for it every time.
+# Cached because `torch.cuda.is_available()` initializes CUDA and costs ~1 s.
 @lru_cache(maxsize=1)
 def _runtime_flags() -> tuple[str, int]:
     """The device and worker count for the reported command, read off this machine.
 
-    These used to be omitted on the grounds that the command should carry nothing
-    machine-specific — and the note told the reader to add them by hand. That is a
-    command which does not work until edited, and it duly got run with kraken's
-    default **single** data-loading worker, which on this corpus is the difference
-    between an evening and a week. A reported command is for running; if it needs a
-    machine's details then it needs them derived, not deferred to whoever reads it.
-
-    Derived rather than pinned for the same reason the column measure is: the two
-    facts live in the machine, and a number written down here is wrong on the next
-    one. Falls back to CPU only when torch says there is no GPU.
+    So the command runs as printed: kraken's default is a **single** data-loading worker,
+    the difference between an evening and a week here. CPU only when torch finds no GPU.
     """
     device = "cpu"
     try:
@@ -4769,6 +3741,5 @@ def _runtime_flags() -> tuple[str, int]:
             device = "cuda:0"
     except Exception:
         pass
-    # Leave the main process and one core to spare; kraken's loader saturates the
-    # rest. `cpu_count` can return None on exotic platforms.
+    # The main process and one core to spare. `cpu_count` can return None.
     return device, max(1, (os.cpu_count() or 4) - 2)

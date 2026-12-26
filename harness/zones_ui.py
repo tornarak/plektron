@@ -1,39 +1,21 @@
-"""The segmentation editor: one local page, two clicks a zone.
+"""The segmentation editor's state and writes: one local page, two clicks a zone.
 
-`review.py`, served, is the template — stdlib `ThreadingHTTPServer` on loopback, the
-page built as a Python string, no static files, a Done button that stops the server
-so nobody manages the process by hand. What differs is why it exists. The review
-queue replaced a text editor; this replaces eScriptorium, whose import/export loop
-is the friction the whole store layout was designed around.
+**A zone's left and right edges are the page's measured column; the pointer supplies only
+a top and a bottom.** So the editor cannot express a zone of the wrong width, and the
+fixed measure the training set rests on holds by construction. Chain mode makes the
+bottom of one zone the top of the next.
 
-**The interaction is the specification.** A zone's left and right edges come from
-`config/zones.json`; the pointer supplies only a top and a bottom. So the
-editor cannot express a zone of the wrong width, and the fixed-measure claim the
-training set rests on is true by construction rather than by care. Chain mode then
-makes the bottom of one zone the top of the next, which is what a vertical
-partition *is* — so an ordinary page of prose costs one type key and one click per
-zone, and the ten-second page is arithmetic rather than aspiration.
+A session is a sweep: the arrow keys walk `all_scans` or an itinerary, and the ref in the
+URL is only where it started.
 
-**The session is the server, not the page.** `ocr review` binds one ref because
-a review is one page's worth of work; keying segmentation is a sweep, so the arrow
-keys walk `all_scans` and the ref in the URL is only where the sweep started.
-
-Three decisions worth naming because their opposites are the obvious choice:
-
-- **Navigation saves only if something changed.** An unconditional autosave would
-  mint an empty zone file for every page merely skimmed past, and an empty file is
-  a *claim* here — "looked at, holds nothing", which is what a plate legitimately
-  is. Only an explicit save may make one.
-- **The column is measured per page, not configured per part.** The measure is
-  stable across the book (~1780 px) but its position drifts up to 236 px inside a
-  single part, so a constant was ~104 px out on `1-048`. That measurement took the
-  verso/recto distinction with it — parity explained only part of the drift — and
-  what is left is a manual ±4 px nudge, which is UI state and reaches no file.
-- **Order rules warn in the browser and again on the server.** The client copy is
-  what makes a violation visible at the keystroke rather than at the save; the
-  server's `zones.validate_page` is the one that counts, and its result replaces
-  the client's on every save. `harness/tests/test_zones_order.py` is what holds the two
-  transcriptions together.
+- **Navigation saves only if something changed.** An empty zone file is a *claim*
+  ("looked at, holds nothing"), so only an explicit save may make one.
+- **The column is measured per page, not configured per part.** The measure is stable
+  across the book (~1780 px) but its position drifts up to 236 px inside a single part.
+  The manual ±4 px nudge is UI state and reaches no file.
+- **Order rules warn in the browser and again on the server.** The server's
+  `zones.validate_page` is the one that counts, and its result replaces the client's on
+  every save. `harness/tests/test_zones_order.py` holds the two transcriptions together.
 """
 from __future__ import annotations
 
@@ -52,11 +34,9 @@ PORT = 8732
 def _resolve_column(z: dict, windows: list[dict], tol: float) -> int | None:
     """Which of the page's columns a stored zone sits in, if any.
 
-    Needed only so that a reopened page's zones follow a column nudge instead of
-    staying where they were. A zone matching nothing keeps its stored x and is
-    reported `column: null` — the editor leaves it alone rather than snapping it
-    somewhere plausible, and `validate_page` has already raised against it.
-    Guessing here would repair the symptom and lose the finding.
+    So that a reopened page's zones follow a column nudge. A zone matching nothing keeps
+    its stored x and is reported `column: null`, never snapped somewhere plausible:
+    `validate_page` raises against it, and guessing here would lose the finding.
     """
     if not windows:
         return None
@@ -68,13 +48,9 @@ def _resolve_column(z: dict, windows: list[dict], tol: float) -> int | None:
 def _snap_column(z: dict, windows: list[dict]) -> int:
     """Which configured column a *predicted* region is offering itself as.
 
-    Deliberately not `_resolve_column`. That one asks whether a stored zone still
-    matches a column within tolerance and answers `null` when it does not, because a
-    stored zone whose x means nothing is a finding and snapping it would repair the
-    symptom. A prediction is the opposite case: kraken's x is not a claim about the
-    column at all — the model was never shown that the measure is fixed — so there is
-    no finding to lose, and every region has to land in some column for a human to
-    see and rule on it. Widest horizontal overlap, falling back to the first column.
+    The widest horizontal overlap, else the first column. Not `_resolve_column`: a
+    prediction's x is no claim about the column, so there is no finding to lose, and
+    every region has to land in some column for a human to rule on it.
     """
     best, best_ov = 0, -1
     for i, w in enumerate(windows):
@@ -84,25 +60,12 @@ def _snap_column(z: dict, windows: list[dict]) -> int:
     return best
 
 
-# `paras` is not a store. It is `gt/zones/` with the paragraph rule applied,
-# computed on open and written nowhere — which is what it always should have been.
-# Persisting it into `mz/` made that store mean three things at once (raw kraken, DP
-# decode, and this), so `--diff` over the corpus reported 507 invented regions that
-# were nothing of the kind. A proposal derived from ground truth is not machine
-# output, and giving it a slot in the machine store made the store's name a lie.
-#
-# It was called `split` until the name was read back cold and meant nothing: the
-# topbar already carries a `split` pill two places to its left, and that one is the
-# train/eval/exempt mark. Two unrelated things under one word in one strip of UI.
+# `paras` is not a store: it is `gt/zones/` with the paragraph rule applied, computed on
+# open. Never write it into `mz/`: a proposal derived from ground truth is not machine
+# output, and `--diff` would report its regions as the model's inventions.
 STORES = ("gt", "mz", "llm", "paras")
 
-# What the selector is offering, in the pill's tooltip. The store names are short
-# enough to be cryptic, and one of the three is not a directory.
-#
-# There was a fourth, `zones`: the read view, resolving to the human file wherever
-# there was one and the machine's otherwise. The view is gone from the repo and so
-# is the option — a human looking at a page names which store they are looking at,
-# and `present` says what the other holds before they switch.
+# The selector's tooltips.
 STORE_HELP = {
     "gt": "gt/zones/ — what a human has been through. A save always lands here",
     "mz": "mz/zones/ — what the segmenter or the rule emitted, shown as an unsaved "
@@ -118,13 +81,8 @@ STORE_DIR = {"gt": zn.ZONEDIR, "mz": zn.MZDIR}
 
 
 def effective_store(ref: str, root: Path, store: str) -> str:
-    """Which real store answers for this page under the selected name.
-
-    Returns `"gt"`, `"mz"`, or `""` when the selection has nothing for the page —
-    and that third case is a state worth drawing rather than an error. Asking for
-    `mz` on a page nobody has predicted is a fair question with the answer "nothing
-    here", and it is exactly the question a reviewer walking an itinerary is asking.
-    """
+    """The selected name, or `""` when that selection has nothing for this page, which
+    is a state to draw and not an error."""
     if store == "paras":
         return "paras" if zn.has_zones(ref, root, zn.ZONEDIR) else ""
     if store == "llm":
@@ -140,29 +98,16 @@ def _machine_proposal(ref: str, root: Path, windows: list[dict],
                       min_h: int = 0) -> tuple[list[dict], list[str], int]:
     """`mz/zones/`'s regions as unsaved bands, plus the labels that were dropped.
 
-    What comes back is a *proposal*: y from each predicted polygon's bounding box,
-    x from the page's configured column, which is exactly the geometry two clicks
-    would have produced. The editor shows it, the human corrects it, and the save
-    goes to `gt/zones/` through the same `save_zones` every other page uses.
-    Nothing here writes, and nothing here can reach a human's file.
+    A *proposal*: y from each predicted polygon's bounding box, x from the page's
+    column. Nothing here writes; the human's save goes to `gt/zones/`.
 
-    A label the config does not declare is **dropped and returned**, not mapped to
-    something plausible: `validate_page` calls an undeclared label an error, so
-    quietly renaming one would hide a model trained against a different class map
-    behind a page that looks ordinary.
+    A label the config does not declare is **dropped and returned**, never mapped to
+    something plausible, which would hide a model trained against a different class map.
 
-    Regions shorter than `min_zone_h_px` are dropped too, and counted. This is the
-    store's own rule that a zone thinner than a mis-click is not a zone — the same
-    one `validate_page` errors on — and the model leans on it hard: **over half its
-    raw output falls under it**, median predicted height 24 px against a 30 px floor,
-    with a lower quartile of 7. Measured over the held-out pages, dropping them costs
-    **nothing** in recall (93.9% either way, no zone goes missing) and removes
-    **every** spurious region, 26 to 0. Keeping them would hand the editor 2.5 bands
-    to delete for every one worth looking at, on a page where each is already an
-    error the gate would raise.
-
-    The slivers stay in `mz/zones/` regardless: that store holds what the model
-    emitted, and this is the proposal built from it.
+    Regions shorter than `min_zone_h_px`, which `validate_page` errors on, are dropped
+    and counted. Over half the model's raw output falls under it; on the held-out pages
+    dropping them cost no recall and removed every spurious region. They stay in
+    `mz/zones/`, which holds what the model emitted.
     """
     out, dropped, short = [], [], 0
     for z in zn.read_zones(ref, root, store=zn.MZDIR):
@@ -180,12 +125,8 @@ def _machine_proposal(ref: str, root: Path, windows: list[dict],
 
 
 def _uncovered(ref: str, root: Path, cfg: dict) -> list[dict]:
-    """The page's uncovered-ink bands, recording the verdict on the way past.
-
-    The raster read is happening anyway — every page the editor opens pays for it.
-    Throwing the answer away and making the page list ask for it again is the only
-    reason that list would ever be slow, so it is written down instead.
-    """
+    """The page's uncovered-ink bands, recording the verdict so that the page list
+    (`list_context`) need not read the raster again."""
     r = zn.validate_page(ref, root, cfg, ink=True)
     zn.record_ink(ref, r, root)
     return r["uncovered"]
@@ -194,11 +135,9 @@ def _uncovered(ref: str, root: Path, cfg: dict) -> list[dict]:
 def _fig_photos(ref: str, root: Path) -> list[dict]:
     """The source's photograph rects for this page, in the editor's coordinates.
 
-    Each carries `covered`, so the track can draw an unaccounted photograph
-    differently from an accounted one without re-deriving the rule the gate uses.
-    An empty list means either no photographs or a page whose stored coordinates
-    are in neither known space — `fig_ink` refuses to guess between them, and the
-    editor inherits that refusal rather than drawing rects in the wrong place.
+    Each carries `covered`, the gate's own verdict. An empty list means either no
+    photographs or a page whose stored coordinates are in neither known space, which
+    `fig_ink` refuses to guess between.
     """
     ink = fg.fig_ink(ref, root)
     if not ink["space"]:
@@ -214,21 +153,14 @@ def _fig_photos(ref: str, root: Path) -> list[dict]:
 def _fig_state(ref: str, root: Path, cfg: dict) -> dict:
     """The figure track's half of one page's state.
 
-    `gt/fig/` wins wherever it exists; `mz/fig/` shows only where it does not, and
-    then as a **proposal** — the same rule the zone half keeps, for the same reason,
-    and the reason is not symmetry. A machine figure box that reached `gt/fig/`
-    unexamined would be painted white by `zones blot` into the rasters the *zone*
-    segmenter trains on, so a wrong one does not merely sit there being wrong: it
-    teaches. That is why there is no read view over the pair, and why promoting a
-    proposal is an explicit act here as well.
+    `gt/fig/` wins wherever it exists; `llm/fig/`, then `mz/fig/`, shows only where it
+    does not, and as a **proposal**. A machine box must never reach `gt/fig/` unexamined:
+    `zones blot` would paint it white into the rasters the *zone* segmenter trains on.
 
     Rectangles pass through untouched in both directions. No snap, no column.
 
-    `fig_photos` is the source PDF's own image placements — a witness neither a
-    person nor a model produced — so the track can draw a photograph the keying has
-    not accounted for, the way the zone editor draws a band of uncovered ink. Sent
-    for every page, not only faulty ones: seeing the rects agree with the boxes is
-    what makes the one that does not legible at a glance.
+    `fig_photos` is the source PDF's own image placements, sent for every page, so the
+    track can draw a photograph the keying has not accounted for.
     """
     gt = fg.zones(ref, root)
     proposal = ""
@@ -237,10 +169,9 @@ def _fig_state(ref: str, root: Path, cfg: dict) -> dict:
             if fg.alto_for(ref, root, store).exists():
                 gt, proposal = fg.zones(ref, root, store), store.split("/")[0]
                 break
-    # Each picture carries its recorded turn (`None` where nobody has said) and,
-    # beside it, what its caption suggests. The two stay apart all the way to
-    # the screen: the suggestion is drawn as a question on the box, and only a
-    # keystroke moves it into `turn`, which is the only field a save sends.
+    # Each picture carries its recorded turn (`None` where nobody has said) and, apart
+    # from it, what its caption suggests. Only a keystroke moves the suggestion into
+    # `turn`, the only field a save sends.
     turned = {} if proposal else fg.turns(ref, root)
     hint = {} if proposal else fg.suggest_turns(ref, root)
     figs = [fg.to_rect(b) | {"turn": turned.get(b["id"]),
@@ -250,9 +181,8 @@ def _fig_state(ref: str, root: Path, cfg: dict) -> dict:
     return {
         "figs": figs,
         "fig_proposal": proposal,
-        # An `mz` proposal's ids are the machine's and mean nothing to
-        # the caption store, so they are dropped rather than carried into a save
-        # where they would look like keys. `save_figs` mints real ones.
+        # A proposal's ids are the machine's and mean nothing to the caption store, so a
+        # save drops them and `save_figs` mints real ones.
         "fig_ids": "" if proposal else "gt",
         "fig_exempt": exempt,
         "fig_warnings": zc.fig_warnings(cfg, gt, exempt),
@@ -283,8 +213,8 @@ def _line_extents(ref: str, root: Path) -> list[list[int]]:
     """Each text line's `[top, bottom]` down the page, for the split key to cut
     between. `gt/ocr/` where the page has it, else `mz/ocr/`, else none.
 
-    Two stores behind one answer, and harmless here: this is where a cut snaps to
-    under a human's hand, never text and never saved."""
+    Blending two stores is harmless only here: a cut snaps to these under a human's
+    hand, and they are never text and never saved."""
     from .lines import alto_for_lines, page_lines
     for store in ("gt/ocr", "mz/ocr"):
         p = alto_for_lines(ref, root, store)
@@ -300,44 +230,26 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
                store: str | None = None, pin: str | None = None) -> dict:
     """Everything the editor needs for one page, resolved server-side.
 
-    The columns come from `zones.measure_frame` — read off this page's own ink
-    rather than from a per-part constant, because the measure is stable across the
-    book while its position drifts up to 236 px inside a single part. `nudge`
-    carries a manual correction across navigation for the rare page the anchor
-    cannot read; it is UI state and reaches no file.
+    `nudge` carries a manual column correction across navigation, for the rare page
+    whose anchor cannot be read; it is UI state and reaches no file.
 
-    `store` is **which store is being looked at, and it is orthogonal to the
-    itinerary**: the itinerary chooses the pages, this chooses whose reading of them
-    you see. `gt`/`mz` pin one store, including onto a page that has nothing in it,
-    because "the model produced nothing here" and "nobody has keyed this" are both
-    answers rather than errors.
-
-    **`None` is the editor's opening choice, and it is made in the open**: `gt`
-    where the page is keyed, `mz` otherwise — the modal use of this editor is
-    keying an unkeyed page off its prediction, and a page that opened blank on
-    every arrow key would cost a keypress a page. The payload reports the real
-    store chosen as `store` and `pinned: False`; there is no third name for it.
-    The retired `zones/` view made this same choice for every reader in the repo,
-    silently, through a symlink; here it is one surface's opening state, drawn in
-    the HUD beside what the other store holds.
+    `store` is **a choice made on this page and is shown as asked**, including on a page
+    that has nothing in it. `None` with no pin is `opening_store`'s choice, reported
+    under the real store's name with `pinned: False`.
 
     **`pin` is a store carried from the page before, and it yields** (the editor,
-    2026-11-15). `store` is a choice made on this page and is shown as asked. A
-    carried pin on a proposal store (`mz`, `llm`) never covers a keyed page, which
-    opens on `gt`; and a pin naming a store this page has nothing in falls back to
-    `opening_store`. Either way the pin keeps travelling, so the next unkeyed page
-    shows it again. A pinned `llm` used to ride onto keyed pages and hide the work
-    done behind the proposal it had already replaced.
+    2026-11-15). A carried pin on a proposal store (`mz`, `llm`) never covers a keyed
+    page, which opens on `gt`; a pin naming a store this page has nothing in falls back
+    to `opening_store`. Either way the pin keeps travelling, so the next unkeyed page
+    shows it again.
 
-    Whatever is selected, **a save writes `gt/zones/`**. Showing `mz` shows it as a
-    *proposal* — snapped to the configured column, opening clean — so the only route
-    from a prediction to ground truth is a human editing or explicitly saving it.
+    Whatever is selected, **a save writes `gt/zones/`**, and a proposal opens clean, so
+    the only route from a prediction to ground truth is a human editing or explicitly
+    saving it.
     """
     ref = norm_ref(ref)
-    # The itinerary replaces scan order as the sequence the arrow keys walk. A page
-    # reached by URL that is not on the list still opens and still saves — it simply
-    # has no neighbours, which is the honest answer rather than silently splicing it
-    # into a work-list nobody put it on.
+    # The itinerary replaces scan order as the sequence the arrow keys walk. A page off
+    # the list, reached by URL, still opens and saves but has no neighbours.
     scans = itinerary or all_scans(root)
     try:
         i = scans.index(ref)
@@ -351,8 +263,7 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
     # The store that travels on: one chosen here, else the one carried in.
     carried = store if store is not None else pin
     pinned = carried is not None
-    # The review agent's verdict, where the page has one. Read once: the view, the
-    # opening choice and the HUD all answer from it.
+    # The review agent's verdict, where the page has one.
     from . import zones_review as zr
     llm = zr.applied(ref, root, cfg) if zr.verdict_path(ref, root).exists() else None
     llm_usable = bool(llm and llm["zones"] is not None)
@@ -366,14 +277,9 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
         store = opening_store(ref, root, llm_usable)
     if store not in STORES:
         raise ValueError(f"store must be one of {', '.join(STORES)}, not {store!r}")
-    # A ruled leaf is settled without holding a zone file, so this is `keyed`
-    # rather than the file test — otherwise the editor draws every plate as
-    # unkeyed and its Done button never comes on.
-    #
-    # **Loaded once and handed down.** `keyed` asks `is_exempt`, which reads
-    # seven `.lst` files when it is not given them, and the `done` count below
-    # asks it per page of the whole work-list — the same per-page re-read of
-    # the split lists `validate_page` was already profiled for.
+    # `keyed` and not the file test: a ruled leaf is settled without holding a zone file.
+    # The splits are loaded once and handed down, since `keyed` reads every `.lst` file
+    # when not given them and the `done` count below asks it per page.
     _splits = zn.load_splits(root)
     keyed = zn.keyed(ref, root, _splits)
     shown = effective_store(ref, root, store)
@@ -409,54 +315,38 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
         "ref": ref,
         "page": {"w": w, "h": h},
         "columns": windows,
-        # The vertical crop. A view concern only — nothing validates against it,
-        # and a zone drawn outside the ink is already an error the ink check finds.
+        # The vertical crop. A view concern only: nothing validates against it.
         "content": m["content"],
         "anchor": {"measured": m["measured"], "source": m["source"], "nudge": nudge},
         "zones": zones,
         "lines": _line_extents(ref, root),
         "keyed": keyed,
-        # Which store was asked for, which one answered, and what each holds. The
-        # HUD draws all three: an unmarked proposal would be indistinguishable from
-        # work someone had already done, which is the confusion the two stores exist
-        # to prevent, arriving through the one surface that reads from both. And the
-        # presence counts are what make the selector navigable — you can see there is
-        # something in `mz` before switching to it, rather than switching to find out.
+        # Which store was asked for, which one answered, and what each holds. The HUD
+        # draws all three: an unmarked proposal would look like work already done.
         "store": store,
         "shown": shown,
-        # Whether the caller named the store or the editor chose it. The client
-        # carries a *pinned* store across navigation and lets an unpinned one be
-        # re-chosen per page, so a session that opened on a prediction does not
-        # arrive at the next, keyed, page showing its prediction instead.
+        # Whether the caller named the store or the editor chose it. The client carries
+        # only a *pinned* store across navigation.
         "pinned": pinned,
         # The store that travels to the next page, which a yielding pin keeps
         # even where this page showed another: `""` where nothing is pinned.
         "pin": carried or "",
-        # **`has_zones`, not `keyed`, and the difference is the whole point of
-        # there being two.** This column says what each store *holds*, so `None`
-        # has to mean "no file" — and a ruled leaf is settled while holding
-        # nothing. Gated on `keyed` it drew `gt — 0` for a plate whose ALTO had
-        # just been deleted, which is the old empty-file convention coming back as
-        # a live-looking number in the one place a human reads to decide which
-        # store to open. The `mz` line beside it always asked the file question.
+        # **`has_zones`, not `keyed`**: this says what each store *holds*, so `None`
+        # means "no file", and a ruled leaf is settled while holding nothing.
         "present": {
             "gt": (len(zn.read_zones(ref, root))
                    if zn.has_zones(ref, root) else None),
             "mz": (len(zn.read_zones(ref, root, store=zn.MZDIR))
                    if zn.has_zones(ref, root, zn.MZDIR) else None),
         },
-        # How many zones the paragraph rule would make of this page — so the pill
-        # says whether it would change anything before you switch to it. Derived
-        # from `gt`, so it asks the file question for `present`'s reason: a ruled
-        # leaf has no ALTO for the rule to run over, and `0` there would read as
-        # "the rule found nothing" rather than "there is nothing to run it on".
+        # How many zones the paragraph rule would make of this page. `—` where `gt` has
+        # no file: `0` would say the rule ran and found nothing.
         "paras_zones": (len(zn.split_at_paragraphs(
             zn.read_zones(ref, root), ref, root, cfg))
             if zn.has_zones(ref, root) else "—"),
         "proposal": shown if shown in ("mz", "llm") else "",
-        # The review pass's half: the agent's ops with their reasons and its notes,
-        # whichever store is shown, so a human sees there is a verdict before
-        # switching to it. `llm_count` is `None` where no verdict applies.
+        # The review agent's ops with their reasons and its notes, whichever store is
+        # shown. `llm_count` is `None` where no verdict applies.
         "llm_count": (len(llm["zones"]) if llm and llm["zones"] is not None
                       else None),
         "llm_edits": llm["edits"] if llm else [],
@@ -468,44 +358,29 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
         "proposal_short": short,
         "split": _splits.get(ref, zn.DEFAULT_SPLIT),
         "exempt": zn.load_exempt(root).get(ref, []),
-        # Ink no zone accounts for, shown as the page is keyed rather than only
-        # after a save. Skipped on a page with no zones, where every mark on the
-        # leaf is uncovered and the answer would be noise. Recorded on the way past,
-        # so the page list is a reader of work already done rather than a job.
+        # Ink no zone accounts for. Skipped on a page with no zones, where every mark
+        # on the leaf is uncovered.
         "uncovered": _uncovered(ref, root, cfg) if zones else [],
         "ink_exempt": zn.load_ink_exempt(root).get(ref, []),
-        # --- the figure track, parallel and not inside the above ---------------
-        #
-        # It rides the same page state because it is the same page and the same
-        # human looking at it, but every field is its own: `figs` never mixes into
-        # `zones`, and neither list is derivable from the other. Note there is no
-        # column resolution here and no `_snap_column` — a picture's x is what
-        # somebody saw, and this is the exact inverse of the guarantee the zone
-        # half rests on.
+        # The figure track: every field is its own, and `figs` never mixes into `zones`.
         **_fig_state(ref, root, cfg),
         "prev": scans[i - 1] if i > 0 else None,
         "next": scans[i + 1] if 0 <= i < len(scans) - 1 else None,
         "index": i + 1, "total": len(scans),
         "on_list": i >= 0,
-        # How much of the work-list is behind you. The count is what a sweep is
-        # for, and it is not derivable from the position when the list is not
-        # being walked in order.
+        # How much of the work-list is settled, whatever order it was walked in.
         "done": sum(1 for r in scans if zn.keyed(r, root, _splits)),
     }
 
 
 def save_payload(payload: dict, root: Path, cfg: dict) -> dict:
-    """Turn the editor's y-pairs into stored zones, resolving x from the config.
+    """Turn the editor's y-pairs into stored zones, resolving x from the page's column.
 
-    **The client never supplies an x for a zone it drew.** It sends a column index;
-    the geometry is re-measured here from the page itself. That is the whole
-    guarantee — an editor cannot save a hand-sized zone because there is no field in
-    which to put one. The exception is a zone whose stored x matched no column when
-    the page was opened (`column: null`), which is passed through untouched so that
-    reopening a page cannot silently rewrite geometry it did not understand.
-
-    The nudge is applied here rather than trusted from the client's x for the same
-    reason: it is a single number the server can bound, not an arbitrary rectangle.
+    **The client never supplies an x for a zone it drew.** It sends a column index and
+    the nudge, and the geometry is re-measured here, so a hand-sized zone cannot be
+    saved. The exception is a zone whose stored x matched no column when the page was
+    opened (`column: null`), passed through untouched so that reopening a page cannot
+    silently rewrite geometry it did not understand.
     """
     ref = norm_ref(payload["ref"])
     nudge = int(payload.get("nudge") or 0)
@@ -521,13 +396,9 @@ def save_payload(payload: dict, root: Path, cfg: dict) -> dict:
             x0, x1 = int(w["x0"]), int(w["x1"])
         out.append({"label": z["label"], "x0": x0, "y0": y0, "x1": x1, "y1": y1})
 
-    # **`in`, not `or []`, for both exemption layers.** `save_zones` passes
-    # `exempt` through to `set_exempt` whenever it is not None, and `set_exempt`
-    # and `set_ink_exempt` both pop the page's entry and rewrite their JSON with
-    # no `.prev` and no journal. `.get(...) or []` made "the client never
-    # mentioned this" identical to "the client cleared it", which is the one
-    # reading a route must never manufacture — and it is what defeats the
-    # `exclude_unset=True` the route already sends.
+    # **`in`, not `.get(...) or []`, for both exemption layers**: an absent key must not
+    # read as "cleared". `set_exempt` and `set_ink_exempt` pop the page's entry and
+    # rewrite their JSON with no `.prev` and no journal.
     exempt = (payload["exempt"] or []) if "exempt" in payload else None
     res = zn.save_zones(ref, out, root, split=payload.get("split"),
                         exempt=exempt)
@@ -538,12 +409,7 @@ def save_payload(payload: dict, root: Path, cfg: dict) -> dict:
     res["errors"] = check["errors"]
     res["warnings"] = check["warnings"]
     res["uncovered"] = check["uncovered"]
-    # So the topbar can redraw the store selector against what is now on disk rather
-    # than leave the counts as they were when the page was served. The `paras` count
-    # is derived from `gt`, so a save moves it too, and a stale proposal count sitting
-    # beside a fresh one is the kind of thing this project reads as a live number.
-    # `"—"` where a ruling has just cleared the store, matching `page_state`: the
-    # rule has nothing to run over, and `0` would say it ran and found nothing.
+    # Derived from `gt`, so a save moves it. Must match `page_state`'s, `—` included.
     res["paras_zones"] = (len(zn.split_at_paragraphs(
         zn.read_zones(ref, root), ref, root, cfg))
         if zn.has_zones(ref, root) else "—")
@@ -554,18 +420,13 @@ def save_payload(payload: dict, root: Path, cfg: dict) -> dict:
 def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
     """The figure half of a save, and it is **opt-in by the payload's shape**.
 
-    No `figs` key means the figure store is not touched — not read, not rewritten,
-    not stamped. That is not an optimisation. `zones blot` keys its rasters off
-    `gt/fig/`'s mtimes, so rewriting 252 identical files during ordinary zone
-    keying would stale the entire blot tree and, through it, everything the zone
-    segmenter trains on. A pure zone edit must leave no trace here.
+    No `figs` key means the figure store is not touched, not even to rewrite the same
+    file: `zones blot` paints the rasters the zone segmenter trains on from `gt/fig/`, and
+    a new mtime there would make its blot look stale.
 
-    **The client's rectangles are taken as given**, bounded to the page and
-    otherwise unaltered — the deliberate inverse of the zone half above, where the
-    server supplies x precisely so a hand-sized zone cannot be saved. The claim
-    differs: a zone's width is a property of the book, so a drawn one is a small
-    lie; a picture's edges are a property of that picture, and only the person
-    looking at it can say where they are.
+    **The client's rectangles are taken as given**, bounded to the page and otherwise
+    unaltered, unlike a zone's: a zone's width is a property of the book, a picture's
+    edges are what the person looking at it says they are.
     """
     if "figs" not in payload:
         return {}
@@ -577,16 +438,13 @@ def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
         b = {"label": f["label"],
              "x0": max(0, x0), "y0": max(0, y0),
              "x1": min(w, x1), "y1": min(h, y1)}
-        # An id survives only when it came from `gt/fig/`. A machine proposal's
-        # ids are the segmenter's and key nothing, so carrying them into a save
-        # would put a string shaped like a caption key into the store
-        # with no reading behind it.
+        # An id survives only when it came from `gt/fig/`. A machine proposal's key
+        # nothing, and saved would look like caption keys with no reading behind them.
         if f.get("id") and payload.get("fig_ids") == "gt":
             b["id"] = f["id"]
-        # Sent whole, `None` included: the editor holds every box's turn, so a
-        # box it sends without one is a box nobody has ruled, not one whose
-        # ruling should be carried over from disk. A caption's is dropped
-        # rather than refused, since the client has no turn to give it.
+        # Sent whole, `None` included: the editor holds every box's turn, so `None` is a
+        # box nobody has ruled, not one whose ruling should be carried over from disk.
+        # A caption has no turn.
         if f["label"] == fg.GRAPHIC and "turn" in f:
             b["turn"] = f["turn"]
         blocks.append(b)
@@ -596,8 +454,6 @@ def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
     # with no backup, like the two above.
     rules = (payload["fig_exempt"] or {}) if "fig_exempt" in payload else None
     if not blocks:
-        # The store's refusal is right and the editor must not merely relay it:
-        # a human who deleted the last box has an intent, and `fig delete` is it.
         return {"fig_error": (
             "no figure boxes left on this page. Absence of the file is how this "
             "store records 'no figures here', so an empty one would say the "
@@ -609,19 +465,16 @@ def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
         "figs_saved": res["blocks"],
         "fig_errors": check["errors"],
         "fig_warnings": check["warnings"],
-        # A caption box with no reading behind it is not an error — the geometry
-        # is drawn before the text is keyed, in that order, by design. But it is
-        # the one thing a human leaves the editor to do, so the page says which
-        # block is waiting rather than letting `corpus figures` find it later.
+        # Caption boxes with no reading behind them. Not an error: the geometry is drawn
+        # before the text is keyed.
         "readings_missing": [
             f"{ref}|{fg.zone_suffix(b['id'])}"
             for b in fg.zones(ref, root)
             if b["label"] == fg.FIGDESC
             and fg.zone_suffix(b["id"]) not in {
                 r["zone_suffix"] for r in fg.readings_for(ref, root).values()}],
-        # `zones blot` paints this page's raster from these boxes, so the blot is
-        # now stale and the zone segmenter's input with it. Said here because
-        # `blot_all` is unconditional and nothing else will mention it.
+        # `zones blot` paints this page's raster from these boxes, so the zone
+        # segmenter's input is stale. Nothing else will say so.
         "blot_stale": True,
     }
 
@@ -638,8 +491,7 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
     """Everything the editor page needs, as data.
 
     The markup is `harness/web/templates/zones/page.html` and the behaviour is
-    `static/js/zones.js` — 68 KB that used to be interpolated into every page, on
-    the one editor here that is navigated page-to-page with the arrow keys.
+    `static/js/zones.js`.
     """
     st = page_state(ref, root, cfg, nudge, itinerary, store, pin)
     st["itinerary"] = itinerary_name
@@ -671,10 +523,9 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
               "toggle_track": "switch to the figure track (and back)",
               "caption_beside": "put the armed caption beside, not below",
               "turn_figure": "turn the picture a quarter clockwise, to stand it upright"}
-    # One keyboard, so the figure track's actions are listed with the rest rather
-    # than in their own panel. `load_config` has already refused any key bound in
-    # two of the three namespaces, and `test_zones_ui.py` requires every action
-    # here to have both a `case` in the JS and a `<kbd>` below.
+    # One keyboard, so the figure track's actions are listed with the rest. `load_config`
+    # refuses any key bound in two of the three namespaces, and `test_zones_ui.py`
+    # requires every action here to have a `case` in the JS and a `<kbd>` in the page.
     acts.update({k: v for k, v in
                  ((cfg.get("figures") or {}).get("actions") or {}).items()
                  if not k.startswith("_")})
@@ -682,8 +533,6 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
     types = [{
         "label": t["label"], "key": t["key"],
         "name": t.get("name", t["label"]), "color": t.get("color", "#999"),
-        # A one-click type is worth flagging in the list: its height is not being
-        # judged, so its behaviour under the pointer differs from every other type.
         "oneclick": (f"fixed {t['default_height']} px, one click"
                      + (f", chain resumes {t['gap_after']} px below"
                         if t.get("gap_after") else "")
@@ -717,11 +566,8 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
             "stores": stores, "itinerary_name": itinerary_name,
             "actions": [{"label": pretty.get(k, k), "key": v}
                         for k, v in acts.items()],
-            # **The vocabulary travels; the client does not hold a copy.** The
-            # split cycle was a literal array in `zones.js`, which meant the set of
-            # values lived in two places and only one of them was validated. A kind
-            # added to `zones.LEAF_KINDS` and not to that array would be unreachable
-            # from the editor and would look like the key not working.
+            # **The vocabulary travels; the client never holds a copy**, or a kind
+            # added to `zones.LEAF_KINDS` would be unreachable from the editor.
             "text_splits": list(zn.TEXT_SPLITS),
             "leaf_kinds": [{"kind": k, "key": k[0]} for k in zn.LEAF_KINDS],
             "base": base}
@@ -730,12 +576,9 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
 def ink_state(ref: str, root: Path, cfg: dict, recheck: bool = False) -> dict:
     """One page's uncovered-ink verdict, from the cache or by reading the raster.
 
-    The cache is the point. This is the one check that opens the page image — ~0.27
-    s against ~1 ms for everything else — but the editor already runs it on every
-    page it opens and every page it saves, so by the time a list of keyed pages is
-    worth looking at, the answers exist. The list reads them; only a page nobody has
-    been through since it changed costs anything, and that one is asked for
-    explicitly.
+    This is the one check that opens the page image (~0.27 s against ~1 ms for the
+    rest). The editor records it for every page it opens or saves, so only a page
+    changed since then costs a read.
     """
     if not recheck:
         hit = zn.cached_ink(ref, root)
@@ -745,9 +588,8 @@ def ink_state(ref: str, root: Path, cfg: dict, recheck: bool = False) -> dict:
 
 
 def _ink_cell(ink: dict) -> str:
-    """The verdict in one cell. `?` is not a failure — it is a page whose zones
-    changed since anything last read its raster, which is exactly what the check
-    button is for."""
+    """The verdict in one cell. `?` is not a failure: the page's zones changed since
+    anything last read its raster, and the check button reads it."""
     s = ink["state"]
     if s == "ink":
         n = ink.get("bands", 0)
@@ -765,54 +607,31 @@ def list_context(root: Path, cfg: dict, itinerary: list[str] | None = None,
                  scope: str = "stores", base: str = "/zones") -> dict:
     """Every page in the work-list with its status, as one table.
 
-    The counts alone never say *which* page, and a keying sweep is exactly the case
-    where that is the question — the ref with an error, the four still to do. So the
-    same information `harness zones check` prints goes on a page the editor can reach in
-    one keystroke and leave in one click.
+    Never reads a raster (`ink=False`), which would take most of a minute: the ink
+    column is **read from the cache**, and a page whose verdict is not on hand reads `?`
+    until the check button is pressed. Never draw a stale verdict as a live one: this is
+    the only check that can see a zone nobody drew.
 
-    Rendered without the raster (`ink=False`), because this is a list of 122 pages
-    and the ink pass is ~0.20 s each — most of a minute before anything appeared. The
-    ink column is therefore **read from the cache** every keyed page has already
-    filled in by being opened. That check is the only one that can see a zone that
-    was never drawn, so a list silent about it would be silent about exactly the
-    fault the partition exists to catch — but a page whose verdict is not on hand
-    reads `?`, and going and getting it is a button. Unknown is a state worth
-    drawing; a stale verdict rendered as a live one is not.
-
-    `scope="all"` widens the universe from "pages either store holds" to **every
-    scan in the corpus**, which is what a whole-book segmentation run needs: the
-    pages worth predicting are precisely the ones neither store has ever heard of,
-    so the default view cannot show one. It costs a `validate_page` per row, but
-    without the raster — over the 832 pages that is a stat and a parse each for the
-    few that have files, and nothing at all for the rest.
+    `scope="all"` widens the universe from "pages either store holds" to **every scan in
+    the corpus**, which a whole-book segmentation run needs.
     """
     by_label = zc.types_by_label(cfg)
-    # **Read once for the whole list**, and before the scope branch because the
-    # unscoped universe needs it too: `settled_refs` reads the leaf rulings, and a
-    # second `load_splits` there is seven `.lst` files re-read and every name
-    # re-parsed through `norm_ref`. `validate_page` takes it below for the same
-    # reason — over 832 rows that hoist was 9.9 s of a 5 s response.
+    # Read once for the whole list and handed to everything below: per row it would
+    # re-read every `.lst` file (`test_zones_list_hoisting.py`).
     _splits = zn.load_splits(root)
-    # Unscoped, the universe is **both stores**, not just the keyed one. A page with
-    # a prediction and no ground truth is the only kind of work this list exists to
-    # queue, and enumerating `gt/zones/` alone would mean the `proposed` state could
-    # never appear on the default view — a column that cannot display its own value.
-    # An itinerary still overrides it outright: a work-list is a work-list.
+    # An itinerary overrides the scope. Unscoped, the universe is **both stores**: a page
+    # with a prediction and no ground truth is the work this list exists to queue.
     if itinerary is not None:
         refs = itinerary
     elif scope == "all":
         refs = all_scans(root)
     else:
-        # `settled_refs` on the human side, so a leaf a human has just ruled is
-        # still on the list. It holds no file under `exempt => no zones`, and a
-        # list built on the store census alone would drop every plate — leaving
-        # no way back to the page from the one screen that navigates the store.
+        # `settled_refs` on the human side: a ruled leaf holds no zone file, and must
+        # still be on the list.
         refs = sorted(set(zn.settled_refs(root, splits=_splits))
                       | set(zn.zone_refs(root, zn.MZDIR)), key=parse_ref)
-    # `cached_ink` is the other one read once rather than per row: it parses the
-    # whole cache file to look up one entry, 2.0 s of that same response. Neither
-    # changes per ref inside one render, and the ink staleness check still runs
-    # per ref against live mtimes.
+    # The ink cache is read once too; its staleness check still runs per ref against live
+    # mtimes.
     splits = _splits
     ink_cache = zn.load_ink_cache(root)
     rows = []
@@ -824,10 +643,8 @@ def list_context(root: Path, cfg: dict, itinerary: list[str] | None = None,
         n_err += len(r["errors"])
         n_warn += len(r["warnings"])
         if not keyed:
-            # Two kinds of "to do", and the difference is the whole review queue:
-            # a page with a prediction waiting to be ruled on, and a page nobody and
-            # nothing has touched. One file-existence test, ~1 ms, same as every
-            # other column here bar the ink verdict.
+            # Two kinds of "to do": a page with a prediction waiting to be ruled on, and
+            # a page nobody and nothing has touched.
             state = "proposed" if zn.has_zones(ref, root, zn.MZDIR) else "todo"
         elif r["errors"]:
             state = "err"
@@ -838,17 +655,12 @@ def list_context(root: Path, cfg: dict, itinerary: list[str] | None = None,
         detail = "; ".join(sorted({e["rule"] for e in r["errors"]})) \
             or "; ".join(sorted({w["rule"] for w in r["warnings"]})) or ""
         labels = [z["label"] for z in zn.read_zones(ref, root)]
-        # An unkeyed page and one ruled not-a-text-page are settled without asking:
-        # neither can have ink left over, so neither is ever queued for a check.
+        # An unkeyed page and one ruled not-a-text-page are never queued for an ink check.
         if state in ("todo", "proposed") or r["split"] in zn.LEAF_KINDS:
             ink = {"state": "skip"}
         else:
             ink = zn.cached_ink(ref, root, ink_cache) or {"state": "unknown"}
-        # Both stores, per page, as counts. The `proposed` state only ever names a
-        # page with *no* ground truth, so until this column existed a prediction
-        # sitting beside keyed work was invisible in the list — and "is there
-        # anything to compare against" is the question that sends you to a page.
-        # One parse each, in a loop that already parses gt and validates it.
+        # Counted for a keyed page too: `proposed` names only pages with *no* ground truth.
         n_mz = (len(zn.read_zones(ref, root, store=zn.MZDIR))
                 if zn.has_zones(ref, root, zn.MZDIR) else None)
         rows.append((ref, state, r["split"] or "", r["zones"], n_mz,
@@ -880,9 +692,8 @@ def list_context(root: Path, cfg: dict, itinerary: list[str] | None = None,
             "ink_state": ink["state"], "ink_note": ink.get("note", ""),
             "ink_cell": _ink_cell(ink), "has_mz": n_mz is not None,
             "label_set": " ".join(sorted(set(labels))),
-            # A keyed page holding nothing prints `0`, not blank: that is a plate
-            # a human ruled on, and blank is what a page nobody has reached
-            # looks like.
+            # A settled page holding nothing prints `0` (a plate a human ruled on); blank
+            # is a page nobody has reached.
             "gt_cell": "" if state in ("todo", "proposed") else str(nz),
             "mz_cell": "" if n_mz is None else str(n_mz),
             "strip": [{"color": by_label.get(lab, {}).get("color", "#999"),

@@ -1,24 +1,11 @@
 """METS manifests over an ALTO store, for eScriptorium import.
 
-**Imports nothing from this package**, like `ns.py` and `atomic.py` and for the
-same reason: a manifest is a function of a list of filenames and nothing else,
-so nothing here needs a store module, and a leaf cannot join an import cycle.
+The verb is `corpus mets STORE --out DIR`. **Imports nothing from this package**, like
+`ns.py` and `atomic.py`, so it can join no import cycle.
 
-It lived in `figures.py` while `gt/fig/` was the only store that exported one,
-which made the *builder* look like part of the figure track when only its one
-caller was. `build_mets` never read a figure: it takes names and returns
-markup. Every ALTO store can be handed to eScriptorium, so the verb is
-`corpus mets STORE --out DIR` and the code sits where its generality already
-was.
-
-**Never written into the store it describes.** A manifest committed beside the
-thing it manifests is a second copy of that thing's shape with nothing keeping
-the two honest, and both stores that ever held one proved it: `gt/fig/METS.xml`
-described a store rewritten under it, and `gt/ocr/METS.xml` — tracked from the
-baseline commit, and missed when the `gt/fig` one was removed — manifested 20
-files against a store of 663. A METS is `#mz`: mechanical output, re-derived
-from its store on every run so that it fails rather than goes stale. `--out` is
-required so it cannot land back in a store by omission.
+**Never written into the store it describes**, where it would go stale unseen
+(`docs/rasters.md`). A METS is `#mz`, re-derived from its store on every run; `--out` is
+required so it cannot land in a store by omission.
 """
 from __future__ import annotations
 
@@ -27,20 +14,11 @@ from pathlib import Path
 METS_NS = "http://www.loc.gov/METS/"
 XLINK_NS = "http://www.w3.org/1999/xlink"
 
-# Every directory that holds page ALTOs, as `corpus mets` will accept them.
+# Every directory that holds page ALTOs, as `corpus mets` will accept them. Declared, so a
+# typo is a usage error naming the alternatives and not an empty export. A store listed
+# here may be absent from a clone (every `mz/` tree is derived).
 #
-# Declared rather than discovered because a typo should be a usage error naming
-# the alternatives rather than an empty export. A store absent from a given clone
-# — every `mz/` tree is derived and gitignored — is not an error here: the verb
-# reports what it found, and finding nothing is the usage error, not being
-# unlisted.
-#
-# **The combined export is a parameter, not a directory.** `ocr/` and `zones/`
-# used to be here as read views — symlink farms resolving each page to the human
-# file where there was one — and were the ones you would hand to eScriptorium.
-# They are gone; the same export is spelled as an ordered pair, `gt/ocr,mz/ocr`,
-# first store winning per page, and `write_mets` copies the winning referents
-# beside the manifest since no one directory holds them. See `parse_stores`.
+# A combined export is an ordered pair, `gt/ocr,mz/ocr`: see `parse_stores`.
 ALTO_STORES = (
     "gt/ocr", "gt/fig", "gt/zones", "gt/lines",
     "mz/ocr", "mz/fig", "mz/zones",
@@ -50,9 +28,8 @@ ALTO_STORES = (
 def parse_stores(spec: str) -> tuple[str, ...]:
     """`gt/ocr` or `gt/ocr,mz/ocr` as a tuple of stores, first winning.
 
-    Every member must be an `ALTO_STORES` name and the pair must not repeat one —
-    a store named twice is a typo, not a request. A `ValueError` is the usage
-    error `main` renders.
+    `ValueError`, which `main` renders as a usage error, for a name not in `ALTO_STORES` or
+    a store named twice.
     """
     stores = tuple(s.strip() for s in spec.split(","))
     bad = [s for s in stores if s not in ALTO_STORES]
@@ -68,11 +45,9 @@ def parse_stores(spec: str) -> tuple[str, ...]:
 def build_mets(names: list[str]) -> str:
     """A METS manifest over a list of ALTO filenames, for eScriptorium import.
 
-    The shape mirrors what eScriptorium itself exports: one
-    `fileGrp USE="export"` listing the ALTOs, and a physical `structMap` with a
-    `div TYPE="page"` each, in filename order — which for `chukchi-PP-NNN` is page
-    order. No image fileGrp: on import the pages match images already in the
-    document, exactly as on the round-trip of an export.
+    The shape eScriptorium itself exports: one `fileGrp USE="export"` listing the ALTOs,
+    and a physical `structMap` with a `div TYPE="page"` each, in the order given. No image
+    fileGrp: on import the pages match images already in the document.
     """
     from xml.sax.saxutils import quoteattr
 
@@ -103,24 +78,17 @@ def write_mets(store: str | tuple[str, ...], out_dir: str | Path,
     """Write `METS.xml` for an ALTO store, or an ordered pair of them, into a
     directory the caller names.
 
-    `store` is a path under `root` — one of `ALTO_STORES` when it arrives from
-    the CLI, though nothing here requires that, so a caller with a store this
-    module has not heard of is not blocked by a list it cannot edit.
+    `store` is a path under `root`, not checked against `ALTO_STORES`, which is the CLI's
+    list.
 
-    **One store: manifest only.** The manifest names the ALTOs and nothing else,
-    so a caller zips the store's files and this manifest together at the zip
-    root. It is always `METS.xml`, which is the name eScriptorium looks for — so
-    **two exports want two directories**, and writing both into one silently
-    keeps the second.
+    **One store: manifest only.** The caller zips the store's files and this manifest
+    together at the zip root. It is always `METS.xml`, the name eScriptorium looks for, so
+    **two exports want two directories**: the second silently overwrites the first.
 
-    **A pair: the referents are copied too.** `("gt/ocr", "mz/ocr")` is every page
-    either holds, the first store winning where both do — the export the retired
-    `ocr/` view used to serve. No directory holds that set, so each page's
-    winning file is copied beside the manifest and the caller zips the directory.
-    The report says how many came from each store; a rank split that lived only
-    in the reader's memory is the kind this repo does not keep. Refuses an out
-    dir already holding page ALTOs, since a second run's leftovers would be
-    manifested as this one's.
+    **A pair: the files are copied too.** `("gt/ocr", "mz/ocr")` is every page either
+    holds, the first store winning where both do, and the caller zips the directory. The
+    report says how many came from each store. Refuses an out dir already holding page
+    ALTOs, which would look like part of this export.
     """
     stores = (store,) if isinstance(store, str) else tuple(store)
     chosen: dict[str, Path] = {}

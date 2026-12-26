@@ -1,44 +1,28 @@
 """Human line corrections, and the line half of the ink question.
 
-Two ink checks run over these pages and they ask **different questions**:
+Two ink checks run over these pages and ask **different questions**:
 
-- `zones check --ink` asks *is this ink inside any zone?* Ink outside every
-  region is a defect in the zoning — a column the segmenter missed, a marginal
-  note nobody boxed.
-- `ocr gaps` asks *is this ink inside any line?* Ink no `TextLine` covers is a
-  dropped line — the fault that is invisible to every text-level check, because
-  the text that is there is correct and so nothing disagrees with anything.
+- `zones check --ink`: is this ink inside any zone? Ink outside every zone is a defect
+  in the zoning.
+- `ocr gaps`: is this ink inside any line? Ink no `TextLine` covers is a dropped line,
+  invisible to every text-level check because the text that is there is correct.
 
-They were sharing one exemption file, and that made a ruling about one question
-silently answer the other. A band marked "scanner smudge" during zoning — a
-statement about what the *zoning* need not cover — also stopped the line check
-from ever reporting that strip of paper again. The two are now one file each,
-written by their own editor, and **overlaid rather than merged**, with each editor
-showing the other layer so a human can see that the neighbouring check has already
-spoken.
+**So each has its own exemption file, never merged**: in one file, a band marked "scanner
+smudge" during zoning would also stop the line check from ever reporting that strip. Each
+editor shows the other's layer.
 
-**Authority runs downstream only.** Zoning is the first stage of accounting for
-the ink and recognition is the last — the standard `ocr blot` sets is a finished
-page rendering blank — so a line-layer ruling settles any band, in a zone or not,
-while a zone-layer ruling settles only what is already outside every zone. The
-upstream direction is the one that did the damage above and stays shut.
+**Authority runs downstream only.** A line-layer ruling settles any band, in a zone or
+not; a zone-layer ruling settles only what is outside every zone. A line ruling is not
+confined to zones because the two checks do not see the same ink: `zones.uncovered_ink`
+masks coverage by row and `lines.line_gaps` by box, so a band *beside* a zone (`1-034`)
+is reported only by the second, and `ocr edit` is the only place to rule on it.
 
-Routing *both* directions by zone was the opposite error, and it left bands no
-editor could reach: the two checks do not see the same ink. `zones.uncovered_ink`
-masks coverage by row, `lines.line_gaps` masks by box, so a band sitting *beside*
-a zone rather than below it is covered to the first and reported by the second —
-`1-034`'s two, which `ocr edit` then refused as out-of-zone while `zones edit`
-never offered them at all. Two rulings were written for them and were inert.
+But `ocr edit` refuses a *correction* (a drawn line) outside every zone, naming
+`zones edit`: a line inside no region would mean a region is missing.
 
-What survives of the boundary is the part that was always right: `ocr edit` still
-refuses to record a *correction* — a drawn line — outside every zone, naming
-`zones edit`. Ruling ink accounted-for and asserting a line exists inside no
-region are different acts, and only the second would leave a region missing.
-
-**The mechanism is shared, the meaning is not.** A ruling is band-scoped and
-carries a required reason in both layers, so that core lives here and `zones.py`
-calls it for its own directory. What differs is only which question the file
-answers, which is what the `_about` blurb in each file says.
+The mechanism both layers share lives here, and `zones.py` calls it for its own
+directory: a ruling is scoped to a band and carries a required reason. Which question a
+file answers is what its `_about` says.
 """
 from __future__ import annotations
 
@@ -55,9 +39,9 @@ from .refs import norm_ref, parse_ref
 INK_EXEMPT_JSON = "_ink_exempt.json"
 
 
-# Provenance travelling with the data, as `zones.ID_PREFIX` does. A line whose id
-# starts with this was drawn by a human in `ocr edit` over ink the segmenter left
-# unboxed; nothing else in any store carries it.
+# Provenance travelling with the data, as `zones.ID_PREFIX` does. A line whose id starts
+# with this was made by a human: drawn in `ocr edit` over ink the segmenter left unboxed,
+# or split off by `split_line`.
 CORR_ID_PREFIX = "corr_"
 
 LINE_EXEMPT_ABOUT = (
@@ -89,11 +73,8 @@ def lines_path(ref: str, root: Path = Path(".")) -> Path:
 def load_lines(ref: str, root: Path = Path(".")) -> list[dict]:
     """This page's corrections, in raster coordinates. `[]` when there are none.
 
-    No file means no human has drawn a line on this page — the same
-    file-existence-is-the-record rule `gt/zones/` follows. There is deliberately
-    no way to express "looked and found nothing" here: unlike a zoning, which
-    partitions the whole page and can legitimately be empty, a correction store
-    with no corrections in it says exactly what its absence says.
+    No file means no human has drawn a line on this page. There is deliberately no way to
+    record "looked and found nothing".
     """
     p = lines_path(ref, root)
     if not p.exists():
@@ -114,18 +95,12 @@ def load_lines(ref: str, root: Path = Path(".")) -> list[dict]:
 
 
 def build_fragment(ref: str, boxes: list[dict], size: tuple[int, int]):
-    """The store's ALTO, in the dialect `page_lines` already parses.
+    """The store's ALTO, in the dialect `page_lines` parses: a file of its own at raster
+    scale, folded over whichever store answers for the page, so a page with no ground
+    truth can be corrected too.
 
-    Lifted from the late `lines.adopt_gaps`, which built exactly this shape
-    in-place inside `gt/ocr/`. What changes is only where it lands: a file of its
-    own, at raster scale, folded over whichever store answers for the page — so a
-    correction is reachable on the ~690 pages that have no ground truth, which is
-    the whole reason that verb could not do this job.
-
-    **The `String` is empty by construction**, and the legitimacy of this writer
-    rests on it exactly as it rested on `adopt_gaps`: the editor draws a box, and
-    nothing here originates a reading. Text arrives later, from `restore`, out of
-    an adjudicated decision.
+    **Nothing here originates a reading.** The editor draws a box and its `String` is
+    empty; text arrives from `restore`, out of an adjudicated decision.
     """
     w, h = size
     nsmap = {None: ALTO_NS}
@@ -158,39 +133,20 @@ def build_fragment(ref: str, boxes: list[dict], size: tuple[int, int]):
 
 def save_lines(ref: str, boxes: list[dict], root: Path = Path("."),
                withdraw: bool = False) -> dict:
-    """Write this page's corrections. No **store** parameter, on purpose.
+    """Write this page's corrections, keeping one `.prev` beside the file.
 
-    `save_zones`' property: there is no argument in which to name somewhere else,
-    so nothing can write a human's geometry into a machine store by passing the
-    wrong string. Durability is that function's too — `.prev` beside the file,
-    write to `.tmp`, `replace`.
+    No **store** parameter, on purpose, as in `save_zones`: nothing can write a human's
+    geometry into a machine store by passing the wrong string.
 
-    **An empty save deletes the file, and `withdraw` is how that is said.** The
-    deletion is the right behaviour and stays: here the file's *existence* is the
-    whole record, so a file holding no corrections would claim a human drew
-    something when in fact they withdrew everything. Withdrawing the last
-    correction is a real act. What changed is that it must now be *stated*.
+    **An empty save deletes the file, and only with `withdraw`; without it, it raises.**
+    The file's *existence* is the record, so a file holding no corrections would be false.
+    But an empty list is also what an absent key, a malformed payload or a probe looks
+    like here, so withdrawing must be stated. This is the last place that can tell the
+    two apart, and some callers have no browser dialog in front of them.
 
-    An empty list is not a statement. It is what an absent key, a malformed
-    payload, a mistyped ref or a probe all look like by the time they reach here
-    — and one of those deleted `1-097`'s only record of the folio "71", a box a
-    human drew over ink the segmenter missed, through `POST /lines/save` carrying
-    `{"lines": []}`. The `.prev` beside the file is one save deep and was the only
-    reason it came back.
-
-    So the flag, and not a confirmation elsewhere: this is the last place that can
-    tell the two apart, and it has callers — the CLI, `restore`, whatever comes
-    next — that no browser dialog protects. `figures.save_figs` refuses an empty
-    page outright and names `harness fig delete`; that store can, because it has a
-    withdrawal verb. This one has none, the editor *is* the way a correction is
-    withdrawn, so the intent travels with the call instead.
-
-    **Text already in the store is carried forward by id**, never taken from the
-    caller for a line that already exists. The editor is geometry-only and has no
-    business round-tripping an adjudicated reading through a browser; but a human
-    who nudges a box after `restore` has written its text must not thereby lose
-    it. The id is minted from the position where the line was first drawn and
-    then travels with it, so moving a box keeps its text.
+    **Text in the store is carried forward by id** where the caller sends none: the editor
+    is geometry-only, and nudging a box must not lose the text `restore` wrote. The id is
+    minted where the line was first drawn and travels with it.
     """
     from .zones import raster_size
     ref = norm_ref(ref)
@@ -239,25 +195,18 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
                commit: bool = False) -> dict:
     """Part one `gt/ocr/` line that the segmenter ran across a gutter into two.
 
-    `1-100`'s colour list is two columns, and the segmenter boxed four of its rows
-    as single lines from the left margin to the right — "1. Teñ-uweˊlᴇ … 9.
-    Čêˊčhên-yaˊqɪlhɪn …" in one string — so no reading order can set the lists
-    apart. This divides it: **the left part keeps the line's identity** (`index`,
-    `@ID`), its box cut at x `at` and its text cut before `before`; **the right
-    part becomes a line of its own** in `gt/ocr/`, under a `corr_` id, set
-    straight after the left — where `ocr move` takes it if the page reads the
-    right column after the left one.
+    `1-100`'s colour list is the case: two columns, four rows boxed across both. **The
+    left part keeps the line's identity** (`index`, `@ID`), its box cut at x `at` and its
+    text cut before `before`; **the right part becomes a line of its own**, under a
+    `corr_` id, straight after the left, from where `ocr move` can take it.
 
-    **Nothing is retyped**: the text is divided at a substring that must occur once
-    in the line and not at its start, so no glyph is read afresh. **The cut must
-    fall on bare paper** — no ink in the strip `SPLIT_CLEAR_PX` either side of `at`
-    across the line's height, on the scan — or it would part a letter.
+    **Nothing is retyped**: the text is divided at a substring that must occur once in
+    the line and not at its start. **The cut must fall on bare paper**: no ink in the
+    strip `SPLIT_CLEAR_PX` either side of `at` across the line's height, on the scan.
 
-    The adjudicated record moves with it: `review/<ref>/decision.json`'s text for
-    the line becomes the left part and the new line's the right, each with a note
-    saying so, so a revision `ocr restore` (which reads `gt/ocr/`'s geometry and
-    the decision's text) cannot put the merged line back; every key after the
-    line moves down one (`line_order.rekey`). Report by default; `commit` writes.
+    `review/<ref>/decision.json` is split with it, each half noted, or a revision `ocr
+    restore` would put the merged line back; every key after the line moves down one
+    (`line_order.rekey`). Report by default; `commit` writes.
     """
     import unicodedata
 
@@ -295,8 +244,7 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
     c = px(root, SPLIT_CLEAR_PX)
     strip = mask[y:y + h, at - c:at + c + 1]
     if strip.any():
-        # Say where the paper is bare, so the next aim is a measurement rather
-        # than a guess: the widest runs of inkless columns across the line.
+        # Say where the paper is bare: the widest runs of inkless columns.
         cols = mask[y:y + h, x:x + w].any(axis=0)
         runs, start = [], None
         for i, inked in enumerate([*cols, True]):
@@ -348,8 +296,7 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
         line = lines_.get(str(index))
         if line is not None:
             line["text"] = left
-            # What was already said of the line stays, the split after it. The
-            # other half is named by its id: an index moves with the next edit.
+            # The other half is named by its id: an index moves with the next edit.
             cut = f"split at x {at}: the right column's text is {cid}"
             line["note"] = "; ".join(n for n in (line.get("note"), cut) if n)
             lines_[str(index + 1)] = {
@@ -365,22 +312,17 @@ def box_line(ref: str, index: int, edges: dict[str, int | None], note: str,
              root: Path = Path("."), commit: bool = False) -> dict:
     """Move edges of one `gt/ocr/` line's box: `x0 x1 y0 y1`, each given or kept.
 
-    `1-172`'s `25.` was boxed 50 px above its digits, and the box is what every
-    crop and every ink check is cut from. A line's identity is its `@ID` and its
-    place in the file, neither of which this touches, so a box that misses its
-    ink is corrected rather than recorded around. Two things a new box could
-    break, and both are refused:
+    For a box that misses its ink (`1-172`'s `25.`, 50 px above its digits). A line's
+    identity is its `@ID` and its place in the file, neither of which this touches. Two
+    things are refused:
 
-    - **the line's zone**: a line belongs to the band holding its vertical centre
-      (`lines._line_zone`), so an edge that moves the centre into another band
-      would re-assign the line by geometry alone;
-    - **a letter**: every moved edge must fall on bare paper, the strip
-      `SPLIT_CLEAR_PX` either side of it across the box, on the scan, or the new
-      box would cut a glyph in two (`split_line`'s rule).
+    - **changing the line's zone**: a line belongs to the band holding its vertical
+      centre (`lines._line_zone`), so an edge may not move the centre into another band;
+    - **cutting a letter**: every moved edge must fall on bare paper, `split_line`'s rule.
 
-    Box, baseline, polygon and the line's one `String` move together. The note
-    goes on the line's row in `decision.json` where it has one, as `ocr move`'s
-    does. Report by default; `commit` writes.
+    Box, baseline, polygon and the line's one `String` move together. The note goes on
+    the line's row in `decision.json` where it has one. Report by default; `commit`
+    writes.
     """
     from .lines import _line_zone, _zones_for, ink_mask
     from .paths import scan_for
@@ -477,17 +419,13 @@ def omit_column(ref: str, x0: int, x1: int, y0: int, y1: int, note: str,
     """Rule a column of type deliberately not transcribed: `untranscribed`, the
     third disposition of `gt/lines/_ink_exempt.json`.
 
-    `1-203`'s oath is set in two columns, the Chukchi beside its Russian, and the
-    edition keys only the Russian (the editor, 2026-12-23). A zone is a full-width
-    band and cannot hold one column, so a `DiscardZone` cannot say it; this says
-    it of the column, and `tei generate` sets a `<gap>` where it stands.
+    `1-203`'s oath sets the Chukchi beside its Russian, and the edition keys only the
+    Russian. A zone is a full-width band, so a `DiscardZone` cannot say this of one
+    column; `tei generate` sets a `<gap>` where it stands.
 
-    **Refused where a keyed line stands in the column**: a line with text whose
-    box lies wholly inside it says the column was transcribed, and the two
-    records would contradict each other. An empty line there stands, as a
-    `DiscardZone`'s lines are written empty; so does one whose box runs on across
-    the gutter into the keyed column — `1-204`'s margin numbers, `<lb n>` of the
-    rows both columns share, keep their lines' boxes in the margin.
+    **Refused where a line with text lies wholly inside the column**, which would say it
+    was transcribed. An empty line there may stand, and so may one whose box runs across
+    the gutter into the keyed column (`1-204`'s margin numbers).
     """
     ref = norm_ref(ref)
     region = clean_regions(ref, [{"x0": x0, "x1": x1, "y0": y0, "y1": y1,
@@ -522,11 +460,9 @@ def omit_column(ref: str, x0: int, x1: int, y0: int, y1: int, note: str,
 def read_rulings(p: Path) -> dict:
     """A ruling file's object, `{}` when it is absent; one that will not parse is refused.
 
-    **Damaged is not empty.** Every one of these files holds all its pages' rulings, and
-    its writer reads the whole, changes one page and writes the whole back: read as
-    empty, a file cut short became, at the next save, a file holding that one page.
-    Reading it as no rulings was meant as the safe direction for a detector, and it is
-    for the reader; it was never safe for the save."""
+    **Damaged is not empty**: a writer reads the whole file, changes one page and writes
+    the whole back, so a damaged file read as empty would lose every other page's rulings
+    at the next save."""
     if not p.exists():
         return {}
     try:
@@ -544,10 +480,8 @@ def load_exemptions(store: Path, name: str = INK_EXEMPT_JSON
                     ) -> dict[str, list[dict]]:
     """Every ruling in one layer's file, keyed by ref. `{}` when absent.
 
-    `name` because the *shape* of a ruling ledger is shared and the question each
-    one answers is not — the ink layers ask what the zoning legitimately fails to
-    cover, `_para_exempt.json` asks which measured indents are not paragraph
-    openings. Same file shape, same corrupt-file reading, different question.
+    `name` picks the ledger: `_para_exempt.json`, say, holds measured indents that are not
+    paragraph openings.
     """
     data = read_rulings(Path(store) / name)
     return {k: list(v) for k, v in data.items() if not k.startswith("_")}
@@ -556,24 +490,14 @@ def load_exemptions(store: Path, name: str = INK_EXEMPT_JSON
 def clean_regions(ref: str, regions: list[dict] | None) -> list[dict]:
     """Validate and normalise one page's rulings.
 
-    **A reason is required and is the point of the file.** Every suppression is a
-    claim that something on the paper is not what the check took it for, and
-    "the tool complained and I made it stop" is not a record of anything. A year
-    from now the note is the only thing that distinguishes a ruled artifact from
-    a hidden mistake.
+    **A reason is required**: the note is all that tells a ruled artifact from a hidden
+    mistake.
 
-    **Two dispositions, and `covered_by` is what tells them apart.** Without it a
-    ruling says *not type* — a smudge, a gutter blob, offset from the facing page.
-    With it the ruling says *type, and already keyed*: this ink is the part of
-    line N that N's box strangled, so the band is not a dropped line because it is
-    not a separate line at all. Both stop `gaps` reporting a finding; only one of
-    them is true of a clipped folio, and the file used to have to say the false
-    one. `1-051` carries the note "half of undersized folio line" under a
-    disposition that reads "not type", which is the contradiction this field
-    exists to end.
-
-    `covered_by` is the record for a box a human leaves as it is; one that plainly
-    misses its ink can be corrected instead (`box_line`, `ocr box`).
+    **Three dispositions.** Bare, a ruling says *not type*: a smudge, a gutter blob,
+    offset from the facing page. `covered_by: N` says *type, and already keyed*: ink of
+    line N that N's box cut off, for a box a human leaves as it is (one that plainly
+    misses its ink can be corrected with `ocr box`). `untranscribed` says *type, and
+    deliberately not keyed*, and needs `x0`/`x1`.
     """
     clean = []
     for r in regions or []:
@@ -592,9 +516,7 @@ def clean_regions(ref: str, regions: list[dict] | None) -> list[dict]:
                                  "x0/x1 — a column is both its edges")
             out["x0"], out["x1"] = sorted((int(r["x0"]), int(r["x1"])))
         if r.get("untranscribed"):
-            # The third disposition: type, and deliberately not keyed. Scoped to
-            # its column, since the lines beside it are keyed and a dropped one
-            # among them must still report.
+            # Scoped to its column, since a line dropped beside it must still report.
             if r.get("covered_by") not in (None, ""):
                 raise ValueError(f"ink exemption for {ref} at y={y0} is both "
                                  "covered and untranscribed — keyed, or not")
@@ -618,15 +540,9 @@ def write_exemptions(store: Path, data: dict[str, list[dict]],
                      about: str) -> Path:
     """One layer's file, refs in page order, carrying what it is for.
 
-    **Through `atomic.write_atomic`**, because this file holds *every* page's
-    rulings and both callers read the whole thing, change one key and write it
-    all back. A `POST /zones/save` and a CLI sweep are an ordinary pair here, and
-    a torn write leaves the file unparseable for all 832 pages at once — where
-    each ruling carries a required reason a human typed. `_ink_exempt.json` has
-    no `.prev` and no journal, so there is nothing to recover it from.
-
-    The rename does not make the read-modify-write safe; the last writer still
-    wins. It makes the file always whole, which is the half that is cheap.
+    **Through `atomic.write_atomic`**: the file holds *every* page's rulings and has no
+    `.prev`, so a torn write would lose them all. It is always whole, but the
+    read-modify-write is not safe: of two writers the last wins.
     """
     p = Path(store) / INK_EXEMPT_JSON
     doc: dict = {"_about": about}
@@ -638,18 +554,15 @@ def write_exemptions(store: Path, data: dict[str, list[dict]],
 def ink_excuse(band: dict, regions: list[dict]) -> dict | None:
     """The recorded region covering this band, if any.
 
-    Matched on the band's **midpoint**, not on its edges: the band is re-measured
-    from the raster on every run and its exact extent moves by a pixel or two with
-    any change to a neighbouring zone, so an edge test would silently stop matching.
-    The midpoint is stable, and regions are stored tight enough that it cannot
-    wander into a neighbouring finding.
+    Matched on the band's **midpoint**, not its edges: the band is re-measured on every
+    run and its extent moves by a pixel or two with any change to a neighbouring zone, so
+    an edge test would silently stop matching.
     """
     mid = band["vpos"] + band["height"] / 2
     for r in regions:
         if not r["y0"] <= mid <= r["y1"]:
             continue
-        # A region scoped to a column answers only the ink in it: the lines beside
-        # it are keyed, and a band dropped among them is still a finding.
+        # A region scoped to a column answers only for the ink in it.
         if "x0" in r and not r["x0"] <= band["hpos"] + band["width"] / 2 <= r["x1"]:
             continue
         return r
@@ -657,8 +570,7 @@ def ink_excuse(band: dict, regions: list[dict]) -> dict | None:
 
 
 def untranscribed(ref: str, root: Path = Path(".")) -> list[dict]:
-    """This page's rulings that a column of type is deliberately not keyed —
-    what `tei generate` sets as a `<gap>` where the column stands."""
+    """This page's `untranscribed` rulings, which `tei generate` sets as `<gap>`s."""
     return [r for r in load_ink_exempt(root).get(norm_ref(ref), [])
             if r.get("untranscribed")]
 
@@ -666,17 +578,17 @@ def untranscribed(ref: str, root: Path = Path(".")) -> list[dict]:
 # --------------------------------------------------------------- the line layer
 
 def load_ink_exempt(root: Path = Path(".")) -> dict[str, list[dict]]:
-    """Line-level rulings: bands inside a zone that are not dropped lines."""
+    """Line-level rulings: bands that are not dropped lines."""
     return load_exemptions(lines_dir(root))
 
 
 def set_ink_exempt(ref: str, regions: list[dict],
                    root: Path = Path(".")) -> dict:
-    """Record bands inside a zone that a human has ruled are not a line.
+    """Replace this page's line-level rulings; none withdraws them.
 
-    Scoped to a band, never to the page: the next dropped line on the same leaf
-    must still report. The zone layer's equivalent is `zones.set_ink_exempt`, and
-    the two files are never merged — see this module's docstring for why.
+    Scoped to bands, never to the page: the next dropped line on the same leaf must still
+    report. The zone layer's equivalent is `zones.set_ink_exempt`, and the two files are
+    never merged: see this module's docstring for why.
     """
     ref = norm_ref(ref)
     clean = clean_regions(ref, regions)

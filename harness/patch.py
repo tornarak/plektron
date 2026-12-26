@@ -1,24 +1,19 @@
 """Splice a structure patch into the band the generator built.
 
-A patch (`rulings.patches`, `tei/patches/`) says where a `MainZone-Other`
-band's text breaks into rows and cells, items, lines or speeches. The words, and
-everything the generator marks up in them — Tier-1 forms, entity links, figure
-references, a run-in head — stay the generator's. So the splice runs the other
-way from an edit: the patch's structure is kept, and **every character of text
-in it is replaced by the generator's own**, cut at the patch's boundaries.
+A patch (`rulings.patches`, `tei/patches/`) says where a `MainZone-Other` band's text
+breaks into rows and cells, items, lines or speeches. Its structure is kept, and **every
+character of text in it is replaced by the generator's own**, markup included, cut at the
+patch's boundaries.
 
-Two refusals, and nothing guessed past either:
+Two refusals:
 
-- **The text must be the band's.** The patch's characters, whitespace aside,
-  must be the generator's for the band, in order. A patch cannot correct,
-  supply, drop or reorder a word: a word is `gt/ocr/`'s, an order is the column
-  ruling's. Whitespace is free because it is where a patch breaks.
-- **Nothing the generator marked may cross a boundary.** A link or a form split
-  between two cells would be two half-elements, and choosing which half keeps
-  it is a reading.
+- **The text must be the band's.** The patch's characters, whitespace aside, must be the
+  generator's, in order. A patch cannot correct, supply, drop or reorder a word: a word
+  is `gt/ocr/`'s, an order is the column ruling's.
+- **Nothing the generator marked may cross a boundary**: choosing which cell keeps a
+  split link or form is a reading.
 
-Note markers are not in play here: `generate._mark_notes` wraps them after the
-band is built, in whatever cell they fall.
+Note markers are wrapped later, by `generate._mark_notes`, in whatever cell they fall.
 """
 from __future__ import annotations
 
@@ -109,8 +104,7 @@ def splice(patch: Patch, inner: str, indent: str = "      ") -> str:
     file (`@source`). Raises `Refused`."""
     gen = etree.fromstring(f'<p xmlns="{TEI_NS}">{inner}</p>')
     elements = [copy.deepcopy(e) for e in patch.elements]
-    # Both sides counted in one form. The corpus is NFD already, so the band's
-    # characters are what the generator wrote; the patch's are only a guard.
+    # Both sides counted in one form; the band's text is NFD already.
     for el in (e for top in [gen, *elements] for e in top.iter()):
         el.text = _nfd(el.text) if el.text else el.text
         el.tail = _nfd(el.tail) if el.tail else el.tail
@@ -199,10 +193,9 @@ def splice(patch: Patch, inner: str, indent: str = "      ") -> str:
             for i, el in enumerate(els, 1):
                 parent.insert(at + i, el)
 
-    # **A patch's ids are its own; the page's are the generator's.** Two patches
-    # on one page may both say `w1`, so each id is prefixed here with the patch's
-    # name, which no other patch on the page has, and `generate._mint_ids` turns
-    # it into the page's positional id once the page is whole.
+    # Two patches on one page may both say `w1`, so each id is prefixed with the patch's
+    # name; `generate._mint_ids` turns it into the page's positional id once the page is
+    # whole.
     stem = Path(patch.source).stem
     for el in (e for top in elements for e in top.iter() if isinstance(e.tag, str)):
         if (ident := el.get(XML_ID)) is not None:
@@ -272,10 +265,8 @@ def _stale(path: Path, key: tuple[str, str, str], seen: str) -> tuple[str, bool]
     """Why a draft no longer answers its band, and whether it is still a bare
     skeleton. `("", …)` when it was drafted against the band as it stands.
 
-    **A band moves under its draft** when `gt/ocr/` is corrected or a reading-order
-    ruling lands, and the draft keeps the `seen` and the anchor it was written
-    against. Left alone, a skeleton is redrafted against nothing new and an edited
-    draft is checked against text it never saw, and neither says so."""
+    A band moves under its draft when `gt/ocr/` is corrected or a reading-order ruling
+    lands; the draft keeps the `seen` and the anchor it was written against."""
     try:
         el = etree.parse(str(path)).getroot()
     except etree.XMLSyntaxError:

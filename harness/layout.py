@@ -1,31 +1,24 @@
 """Which text a store belongs to, and what its page files are called.
 
-**One text, one stem, in kebab-case**: `chukchi`, `chukchi-mythology`, `koryak`,
-`yukaghir`. A page's files are `<stem>-PP-NNN.*` in every store, and the stem is
-declared once, in the `project.json` at the top of the text's stores. Nothing
-derives it from the folder and nothing guesses it: a store with no manifest
-refuses, because a default stem would be one book's name wearing the clothes of a
-fact about every book.
+**One text, one stem, in kebab-case**: `chukchi`, `chukchi-mythology`. A page's files are
+`<stem>-PP-NNN.*` in every store, and the stem is declared once, in the `project.json` at
+the top of the text's stores. Nothing derives it from the folder and there is no default:
+a store with no manifest refuses.
 
-**Imports nothing from this package but `refs.py` and `langs.py`, leaves**, so it
-cannot join a cycle. `refs.py` holds the readings that need nothing but their
-argument; a stem needs the manifest, so everything that has to spell a file name
-comes here.
+**Imports nothing from this package but the leaves `refs.py` and `langs.py`**, so it
+cannot join a cycle. Everything that has to spell a file name comes here.
 
-**What else a manifest declares, and why each is declared rather than found.**
-`lang` is the language the book's prose is in, which nothing on a page states
-and every reader of a page needs (`<html lang>`, the lexicon a detector asks).
-There is no `notation`: the keying rules a text is held to are its workspace's
-`config/keying.json` with the text's own overrides laid over it (`layered`,
-`keying.py`), so the rules *are* the notation and a name for them would be the
-same fact stated twice. `dpi` is the resolution the source PDFs place their masters at, which `scans`
-refuses a page against and every raster-pixel threshold is scaled by.
-`witnesses` are second copies of the book, never cut into `scans/`, read only
-as a second reading. `omit` names the leaves the *digitizer* added — a QR code,
-a usage notice — which are no part of the book or the copy, so they are never
-cut and the extract counts them instead of refusing them on every run. A
-library's own cover or flyleaf is the copy's, and is `masterless` instead. Each has a default that is what *The Chukchee* has always
-meant, so a manifest that says nothing about them means what it meant before.
+What else a manifest may declare, each with a default that fits *The Chukchee*:
+
+- `lang`: the language the book's prose is in, which nothing on a page states.
+- `dpi`: the resolution the source PDFs place their masters at, which `scans` refuses a
+  page against and every raster-pixel threshold is scaled by.
+- `witnesses`: second copies of the book, never cut into `scans/`, read only as a second
+  reading.
+- `omit`: leaves the *digitizer* added (a QR code, a usage notice), never cut. A library's
+  own cover or flyleaf is the copy's, and is `masterless` instead.
+
+The keying rules are not named here: they are `config/keying.json`, `layered`.
 """
 from __future__ import annotations
 
@@ -47,9 +40,8 @@ STEM_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*$")
 #: What a manifest may say about going public: `edition` publishes the text's
 #: `tei/`, and absent keeps it off the site.
 PUBLISH = frozenset({"edition", None})
-#: The agents a text's reading pass may dispatch, by their file under
-#: `.claude/agents/`: The Chukchee's raster reader, and the 1900 Materials' pass over
-#: two text-layer copies. Closed, because `dispatch` holds one track for each.
+#: The agents a text's reading pass may dispatch, by their file under `.claude/agents/`.
+#: Closed, because `dispatch` holds one track for each.
 READERS = frozenset({"groundtruth-reader", "materials-reader"})
 DEFAULT_READER = "groundtruth-reader"
 #: A figure by its leaf and the zone's suffix, as `/fig/{ref}/{key}.png` names one.
@@ -63,8 +55,7 @@ IMAGE_SOURCES = {
     "file": lambda v: bool(v) and not v.startswith("/") and ".." not in Path(v).parts,
 }
 
-#: What a manifest that says nothing about these means: what *The Chukchee* has
-#: always been, so the first text's manifest needs no edit to keep its meaning.
+#: What a manifest that says nothing about these means.
 DEFAULT_LANG = "en"
 DEFAULT_DPI = 300
 
@@ -80,12 +71,8 @@ def _refuse(p: Path, msg: str) -> None:
 
 
 def _check_texts_fields(p: Path, rec: dict) -> None:
-    """The fields a second text added: each optional, each checked when present.
-
-    Checked here rather than at the reader because a manifest is read once and
-    trusted everywhere after; a bad `dpi` found by `scans` would be found after
-    the manifest had already been believed by everything that ran before it.
-    """
+    """The optional fields, each checked when present: here, because a manifest is read
+    once and trusted everywhere after."""
     lang = rec.get("lang", DEFAULT_LANG)
     if not is_known(lang):
         _refuse(p, f"`lang` {lang!r} is not in langs.LANGS — add it there, with "
@@ -176,10 +163,9 @@ def _project(path: str) -> dict:
                            f"{sorted(k for k in PUBLISH if k)}, or absent; "
                            f"got {rec['publish']!r}")
     image = rec.get("image")
-    # Exactly one source: a figure's crop; a whole leaf, for a text with no
-    # pictures in it; or a picture from outside the book, kept in the text's tree
-    # (`file`, relative, with the `source` it was taken from) — the 1900
-    # *Materials*, whose image is an AMNH photograph (the editor, 2026-12-01).
+    # Exactly one source: a figure's crop; a whole leaf, for a text with no pictures; or a
+    # picture from outside the book, kept in the text's tree (`file`, relative, with the
+    # `source` it was taken from).
     sources = [k for k in IMAGE_SOURCES if isinstance(image, dict) and k in image]
     if image is not None and not (
             isinstance(image, dict) and isinstance(image.get("caption"), str)
@@ -201,8 +187,8 @@ def _project(path: str) -> dict:
 
 def project(root: Path) -> dict:
     """The manifest of the text whose stores sit at `root`. An absolute root is looked
-    up as spelled: this is asked per file name, and resolving it each time was a
-    sixth of `tei validate --all`. A relative one means what the cwd makes it."""
+    up as spelled, since this is asked per file name and resolving is slow. A relative one
+    means what the cwd makes it."""
     root = Path(root)
     return _project(str(root if root.is_absolute() else root.resolve()))
 
@@ -219,9 +205,8 @@ def lang(root: Path) -> str:
 
 def hyphen_leads(root: Path) -> bool:
     """Does this book's compositor set a compound's hyphen at the head of the line
-    it continues on, and not at the end of the one it breaks (`тен` / `-ко́јӈын`,
-    the *Materials* `1-091`)? A fact about the print, so the text declares it:
-    The Chukchee prints a suffix there (`the word` / `-ret`, `3-005`)."""
+    it continues on (`тен` / `-ко́јӈын`, the *Materials* `1-091`)? Declared, because in
+    *The Chukchee* a hyphen there opens a suffix (`the word` / `-ret`, `3-005`)."""
     return project(root).get("hyphen_leads", False)
 
 
@@ -238,16 +223,16 @@ def prose_stands(root: Path) -> str | None:
 
 
 def readings_publish(root: Path) -> dict | None:
-    """The editor's ruling that this text's pages may publish on a model's reading,
-    at `#llm` and never as ground truth — `{ruling, sample, max_error}` — or None.
-    What it licenses is `readings`' to say. **Not `prose_stands`**, which lets plain
-    prose into `gt/ocr/` itself; a text may carry either, both or neither."""
+    """The editor's ruling that this text's pages may publish on a model's reading, at
+    `#llm` and never as ground truth: `{ruling, sample, max_error}`, or None. What it
+    licenses is in `readings`. **Not `prose_stands`**, which lets plain prose into
+    `gt/ocr/` itself."""
     return project(root).get("readings_publish")
 
 
 def zones_publish(root: Path) -> dict | None:
     """`readings_publish`' ruling for the page's zones: they may stand on a model's
-    review of the machine's bands, at `#llm`. `zones_publish` the module says how."""
+    review of the machine's bands, at `#llm`. See the module `zones_publish`."""
     return project(root).get("zones_publish")
 
 
@@ -265,10 +250,9 @@ def dpi(root: Path) -> int:
 def px(root: Path, n: int) -> int:
     """A raster-pixel threshold calibrated at 300 dpi, at this text's resolution.
 
-    Every such constant was measured on *The Chukchee*'s 300-dpi masters and says
-    nothing in its name about it, so at 600 dpi each would silently be half the
-    physical size it was tuned to — a speck reads as a band. Spelled through
-    here at the use site, the constant keeps its measured value and its meaning.
+    Every such constant was measured on *The Chukchee*'s 300-dpi masters and must be
+    spelled through here at the use site, or at 600 dpi it is silently half the physical
+    size it was tuned to.
     """
     return at_dpi(n, dpi(root))
 
@@ -280,7 +264,7 @@ def at_dpi(n: int, dpi: int, measured_at: int = DEFAULT_DPI) -> int:
 
 
 def witnesses(root: Path) -> list[dict]:
-    """This text's second copies, `[{id, pdf, label}]`, in manifest order."""
+    """This text's second copies, `[{id, pdf, label, map?}]`, in manifest order."""
     return list(project(root).get("witnesses", ()))
 
 
@@ -301,9 +285,8 @@ def stem_for(ref: str, root: Path) -> str:
 def ref_of(name: str, root: Path) -> str:
     """The page ref a file stem names, in this text. `chukchi-1-048` -> `1-048`.
 
-    **Another text's stem is refused, not stripped**: `koryak-1-048` is not this
-    book's 1-048, however much it looks like it. A bare ref names no book to
-    disagree with, so it reads as this text's.
+    **Another text's stem is refused, not stripped**: `koryak-1-048` is not this book's
+    1-048. A bare ref reads as this text's.
     """
     name = str(name).strip()
     if REF_RE.match(name):
@@ -318,10 +301,9 @@ def ref_of(name: str, root: Path) -> str:
 def page_files(directory: Path, suffix: str, root: Path) -> list[Path]:
     """The page files under `directory`, in (part, scan index) order.
 
-    The whole name must be `<stem>-<ref><suffix>`, which a glob cannot say: a
-    figure's crop `chukchi-1-048-a.png` and another text's `chukchi-mythology-1-048.png`
-    both match `chukchi-*.png`. A directory that is not there holds no pages, as
-    it does for a glob.
+    The whole name must be `<stem>-<ref><suffix>`, which a glob cannot say: a figure's
+    crop `chukchi-1-048-a.png` and another text's `chukchi-mythology-1-048.png` both
+    match `chukchi-*.png`. A directory that is not there holds no pages.
     """
     own = f"{stem(root)}-"
     found = []
@@ -340,11 +322,10 @@ def repo_root() -> Path:
 def project_root(given: Path | None) -> Path:
     """The text's stores an invocation means.
 
-    A directory named with `--root` is that text's or it is an error, **never a
-    fallback to the cwd**: a mistyped root that quietly ran on whatever project the
-    shell was in would write to the wrong book. Named nothing, the nearest ancestor
-    of the cwd holding a manifest answers, spelled relative to the cwd, so what a
-    run records stays free of this machine's paths.
+    A directory named with `--root` is that text's or it is an error, **never a fallback
+    to the cwd**: a mistyped root would write to the wrong book. Named nothing, the
+    nearest of the cwd and its ancestors holding a manifest answers, spelled relative to
+    the cwd so that what a run records is free of this machine's paths.
     """
     if given is not None:
         if not (Path(given) / PROJECT_JSON).is_file():
@@ -372,11 +353,10 @@ def workspace_root(root: Path = Path(".")) -> Path | None:
 def shared(root: Path, rel: str | Path) -> Path:
     """Where a store a text shares with its workspace is, for reading and writing.
 
-    **The same relative path in both tiers**, so a text composes over its workspace
-    as an object over its prototype: `rel` under the text if it is there, else under
-    the workspace. A text with no workspace has only itself. Writing through this
-    lands in the workspace unless the text already holds the store, which is why a
-    text cannot start shadowing a whole store by adding one entry to it.
+    `rel` under the text if it is there, else under the workspace; a text with no
+    workspace has only itself. Writing through this lands in the workspace unless the text
+    already holds the store, so a text cannot start shadowing a whole store by adding one
+    entry to it.
     """
     own = Path(root) / rel
     if own.exists():
@@ -385,9 +365,8 @@ def shared(root: Path, rel: str | Path) -> Path:
     return own if ws is None else ws / rel
 
 
-#: The value that, in a text's layer, deletes a key the workspace's layer holds.
-#: An object rather than JSON `null` so the deletion carries its reason like any
-#: other override does: `{"_delete": "ө is a letter of this book's notation"}`.
+#: Deletes, in a text's layer, a key the workspace's layer holds. An object rather than
+#: `null` so it carries its reason: `{"_delete": "ө is a letter of this book's notation"}`.
 DELETE = "_delete"
 
 
@@ -430,23 +409,18 @@ def _mark(v, path: tuple, origin: dict, tier: str) -> None:
 def layered(root: Path, rel: str | Path, own: bool = True) -> tuple[dict, dict, dict]:
     """A store composed **key by key** over its workspace: `(merged, origin, why)`.
 
-    `shared` composes a store whole — the text's file, else the workspace's. This
-    composes its *contents*, as an object over its prototype: the text's layer
-    names only what it changes, and every key it does not name is the
-    workspace's. Objects merge recursively; a leaf the text names replaces the
-    workspace's whole, so licensing one more base restates the list it belongs to
-    rather than appending to it unseen; `{"_delete": why}` removes an inherited
-    key. Keys beginning `_` are a layer's own metadata and are never inherited.
+    `shared` picks a whole file; this composes the contents, and the text's layer names
+    only what it changes. Objects merge recursively; a leaf the text names replaces the
+    workspace's whole, so a list is restated and never appended to; `{"_delete": why}`
+    removes an inherited key. Keys beginning `_` are a layer's own metadata and are never
+    inherited.
 
-    `origin` maps each leaf's key path to the tier that set it, which is what lets
-    a report say *why* a text holds a rule its workspace does not. `why` is the
-    text layer's `_why` map — `{"dotted.key.path": attestation}` — returned for
-    the caller to hold to completeness, since only the caller knows which of its
-    leaves are rulings.
+    `origin` maps each leaf's key path to the tier that set it. `why` is the text layer's
+    `_why` map, `{"dotted.key.path": attestation}`, returned for the caller to check for
+    completeness, since only it knows which leaves are rulings.
 
-    `own=False` leaves the text's layer out: what the workspace alone says, which
-    is what a store the workspace shares — `edition/entities/` — is held to, since
-    a file every text reads cannot be judged by whichever text happened to ask.
+    `own=False` leaves the text's layer out. A store the workspace shares
+    (`edition/entities/`) is held to that, never to whichever text happened to ask.
     """
     ws = workspace_root(root)
     layers = []
@@ -477,13 +451,11 @@ def shared_rel(root: Path, rel: str | Path) -> str:
 
 
 def refuse_another_texts(manifest: Path, root: Path, verb: str = "install over") -> None:
-    """A workspace's model belongs to the text it was fitted to, which the others read.
+    """Refuse to install over, or score, a workspace model fitted to another text.
 
-    Reusing one needs nothing. **Installing over it, or scoring it, from another text
-    is refused**: the first would destroy the only record of what it was trained on,
-    and the second holds it to an eval list naming pages this text does not have, so
-    it would answer with a number about nothing. The way out is for this text to hold
-    its own `models/<track>/`, which `layout.shared` then finds first.
+    Installing would destroy the only record of what it was trained on; scoring would use
+    an eval list naming pages this text does not have. Reading one is always allowed. The
+    way out is this text's own `models/<track>/`, which `shared` then finds first.
     """
     if not manifest.exists():
         return
@@ -522,7 +494,7 @@ def citation_errors(text: str, root: Path) -> list[str]:
 
 def bare_own_citations(text: str, own: str) -> str:
     """The served text's citations as its reader knows them: `chukchi-1-044` -> `1-044`.
-    Another book's keep their stem, because to this reader they are the other book's."""
+    Another book's keep their stem."""
     return CITED_REF_RE.sub(lambda m: m[2] if m[1] == own else m[0], text)
 
 
@@ -532,15 +504,15 @@ def texts(repo: Path) -> list[Path]:
 
 
 def publish(root: Path) -> str | None:
-    """What the manifest says about putting this text on the public site. A text
-    that says nothing stays off it, so going public is always a declared act."""
+    """What the manifest says about putting this text on the public site. A text that
+    says nothing stays off it."""
     return project(root).get("publish")
 
 
 def image(root: Path) -> dict | None:
-    """The picture that stands for this text on the landing page, `{fig, caption}` and
-    `turn`, clockwise, for one the plate prints sideways: an editor's choice, so it is
-    declared, and nothing infers one."""
+    """The picture that stands for this text on the landing page: one of `IMAGE_SOURCES`,
+    a `caption`, and a clockwise `turn` for one the plate prints sideways. An editor's
+    choice, never inferred."""
     return project(root).get("image")
 
 

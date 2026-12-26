@@ -1,30 +1,23 @@
 """`harness zones` — the seven-type page segmentation, and the segmenter over it.
 
-Two stores, and the split between them is the point:
-
     gt/zones/     what a human has been through. Tracked.
-    mz/zones/     what the model emitted. Derived, ignored.
+    mz/zones/     what the model or the rule emitted. Derived, ignored.
 
-`--store` picks which of the two an action reads. It is a closed set of two and
-deliberately not a free directory path: that is how a check ends up compared
-against its own input. There used to be a read view over the pair, the human file
-winning; it was never offered here, since checking through it would have blended
-ratified and unratified pages under one exit code, and it is gone from the repo.
+`--store` picks which of the two an action reads: a closed set, never a free directory
+path, which is how a check ends up compared against its own input, and never the two
+blended under one exit code.
 
-**gt gates, mz measures.** `check --store mz` runs the same checks and always
-exits 0 — nothing there is ratified, and a raw predicted polygon fails the
-fixed-measure width check by construction, so gating it would be permanent
-known-false noise and would let a machine store block a build.
+**gt gates, mz measures.** `check --store mz` runs the same checks and always exits 0:
+nothing there is ratified, and a raw predicted polygon fails the fixed-measure width
+check by construction.
 
-Writes name `gt/zones/` through `save_zones`, which takes no store argument at
-all: there is no parameter in which a caller could name somewhere else. The only
-route from `mz/` to `gt/` is a human in the editor.
+The only route from `mz/` to `gt/` is a human in the editor: `save_zones` takes no store
+argument.
 
-**The review pass** sits between the two. An agent reads the rule's `mz/zones/`
-file and writes `review/PP-NNN/zones.json`, edits against it (`#llm`); the editor
-shows them applied, and a save still writes `gt/zones/`. `bands` is what the agent
-reads, `verdict` the gate on what it wrote, and `queue`/`claim`/`reconcile` the
-dispatch, the reading pass's machinery over a third track.
+**The review pass** sits between the two. An agent reads the `mz/zones/` file and writes
+`review/PP-NNN/zones.json`, edits against it (`#llm`); the editor shows them applied, and
+a save still writes `gt/zones/`. `bands` is what the agent reads, `verdict` the gate on
+what it wrote, and `queue`/`claim`/`reconcile` the dispatch.
 """
 from __future__ import annotations
 
@@ -253,10 +246,8 @@ def register(cli):
             "one thing the store could not express: `save_zones` refuses an empty "
             "save, so a page keyed in error could be corrected but not withdrawn. "
             "Keeps `.prev` and records the act in the journal")
-    # **No `--all`, and this is the one place the absence is a safety property
-    # rather than a cost.** "Un-key the whole ground-truth store" must not be one
-    # flag away from a command someone types. `ocr clean` has `--all` precisely
-    # because it deletes only derived output; this deletes authored work.
+    # **No `--all`, for safety**: this deletes authored work, and un-keying the whole
+    # ground-truth store must not be one flag away.
     refs_arg(p)
     opt(p, "--commit", is_flag=True,
                    help="actually remove; preview otherwise")
@@ -269,8 +260,7 @@ def register(cli):
             "as the editor does")
     from ..zones import SPLITS
     arg(p, "split", type=click.Choice(SPLITS), metavar="SPLIT")
-    # No `--all`, for `delete`'s reason: ruling the whole book one kind is not a
-    # thing anyone means, and it would clear every keyed page in the store.
+    # No `--all`, for `delete`'s reason: it would clear every keyed page in the store.
     refs_arg(p)
     opt(p, "--commit", is_flag=True,
                    help="actually write the marks; preview otherwise")
@@ -310,10 +300,8 @@ def register(cli):
             "Distinct from `ocr blot`, which paints lines and figures in "
             "conspicuous colours for a human to read; this one has to look like "
             "blank paper. The declared box is painted and not a pixel more")
-    # **No mtime skip under `--all`, because skip policy here is undecided** — it
-    # waits on the dependency graph, which is its own sprint. Not because a stale
-    # blot is undetectable: `zones.blot_all` records what an mtime test can and
-    # cannot see, and a corrected figure ALTO is one of the things it can.
+    # **No mtime skip under `--all`**: skip policy waits on the dependency graph. What an
+    # mtime test can and cannot see is in `zones.blot_all`.
     refs_arg(p, all_="all 832 scans")
     add_jobs(p)
 
@@ -335,17 +323,11 @@ def run_check(a) -> int:
     cfg = load_config(a.root)
     refs = page_refs(a)
     if refs:
-        # `--lines` is the page's own zone-by-zone breakdown, so it names one page
-        # in the same way `ocr zoom --only` does.
         one_page_only(a, {"lines": "--lines"}, refs)
-        # **Named pages always ink-check, however many.** The flag is a sweep
-        # economy — ~0.20 s a page against ~1 ms — and naming two pages must not
-        # quietly buy a weaker check than naming one, since this is the only check
-        # that can see a *missing* zone.
+        # **Named pages always ink-check, however many**: it is the only check that can
+        # see a *missing* zone. `--ink` is for sweeps, where it costs ~0.20 s a page.
         reps = [(r, zmod.validate_page(r, a.root, cfg, ink=True, store=store))
                 for r in refs]
-        # `errors`, `warnings` and `uncovered` are lists, so pooling puts their
-        # counts in the row and each gets its own ref-keyed table.
         out_per_ref(a, reps)
         rows = [(r, zmod.page_zone_lines(r, a.root, cfg, store=store) if a.lines
                  else zmod.page_zones_table(r, a.root, store=store))
@@ -367,25 +349,16 @@ def run_check(a) -> int:
 def run_edit(a) -> int:
     zmod, _ = _mod()
     refs = page_refs(a)
-    # **Several refs *are* an itinerary.** The editor already walks a list with
-    # the arrow keys, so a typed list needs no new machinery — it is the same
-    # work-list an `.lst` supplies, spelled for the two-page case that would
-    # otherwise want a scratch file. `--all` walks the book.
+    # Refs *are* an itinerary, the same work-list an `.lst` supplies.
     itin = refs or _itin(a, zmod)
     if getattr(a, "all", False):
         from ..paths import all_scans
         itin = all_scans(a.root)
     start = itin[0] if refs else None
     if not start and itin:
-        # Resume: the first page on the list nobody has keyed. Falls back to the
-        # head of the list once it is finished, so the session still opens.
-        # `keyed` is a store read per page, and `--all` makes the itinerary the
-        # whole book — so resuming is a sweep before the socket is bound, with
-        # nothing on screen to say the session is still coming up.
-        #
-        # **`keyed`, not `has_zones`**: a leaf ruled `plate` holds no zone file
-        # at all, so the file test would call every exempt leaf unsettled and
-        # send the resume back to the same plate every session.
+        # Resume: the first page on the list nobody has keyed, or its head once all are.
+        # **`keyed`, not `has_zones`**: a leaf ruled `plate` holds no zone file, and the
+        # file test would send every session back to the same plate.
         with progress("finding where to resume") as tick:
             splits = zmod.load_splits(a.root)
             start = next((r for r in ptrack(itin, tick)
@@ -431,11 +404,9 @@ def run_predict(a) -> int:
     model = a.model or zmod.DEFAULT_MODEL
     named = page_refs(a)
     if len(named) == 1:
-        # One named page still overrides the exempt skip — naming it is the
-        # request — but it no longer bypasses the skip entirely. It used to, so a
-        # named ref silently overwrote an existing prediction along with the
-        # model sha that file records, which is the one witness in the store to
-        # which model spoke. `--force` is how a re-prediction says it meant it.
+        # Naming a page overrides the exempt skip, but not the skip of a page already
+        # predicted: its file's model sha is the only witness to which model spoke, so
+        # overwriting it takes `--force`.
         ref = named[0]
         why = zmod.predict_skip(ref, a.root, force=a.force, single=True)
         if why:
@@ -446,9 +417,8 @@ def run_predict(a) -> int:
         out(a, fn(ref, a.root, net=net, sha=sha, model_path=model,
                   device=a.device))
         return 0
-    # Several named refs go through the sweep — the model loads once — carrying
-    # `named` so the single-page override travels with them. Without it a page a
-    # human ruled exempt would be skipped in silence by the command that named it.
+    # Several named refs go through the sweep, so the model loads once; `named` carries the
+    # same override of the exempt skip.
     with progress("segmenting") as tick:
         rep = zmod.predict_all(a.root, refs=named or _itin(a, zmod),
                                model_path=model, device=a.device,
@@ -458,8 +428,7 @@ def run_predict(a) -> int:
     out(a, rep)
     if failures:
         out(a, failures, "failures")
-    # Same contract as `assemble`'s missing_blot: a page the model was asked
-    # about and could not be shown is a gap in the run, not a quiet omission.
+    # A page the model could not be shown is a gap in the run, as `assemble`'s missing_blot.
     return 1 if rep["skipped_no_blot"] or failures else 0
 
 
@@ -590,9 +559,9 @@ def run_verdict(a) -> int:
 
 
 def _candidates(a) -> list[str]:
-    """`queue --all`: every page with an `mz/zones/` file. The flags no longer select:
-    the editor's ruling (2026-11-15) is that a reviewer looks at every page, so
-    a flag is a hint in the page's block and an unflagged page is not exempt."""
+    """`queue --all`: every page with an `mz/zones/` file. The editor's ruling
+    (2026-11-15) is that a reviewer looks at every page, so a flag is a hint in the page's
+    block and never selects."""
     zmod, _ = _mod()
     return sorted(zmod.zone_refs(a.root, zmod.MZDIR), key=zmod.parse_ref)
 
@@ -727,10 +696,8 @@ def run_reconcile(a) -> int:
 
 def run_score(a) -> int:
     zmod, _ = _mod()
-    # `"scoring"`, not `"segmenting"`: `predict` owns that word above, and with a
-    # `--model` these two do the same work for opposite reasons. The bar closes
-    # before anything is printed — a table written into a live transient bar is
-    # what strands the frame.
+    # The bar must close before anything is printed: a table written into a live transient
+    # bar strands the frame.
     with progress("scoring") as tick:
         rep = zmod.score(a.root, model_path=a.model, decode=a.decode,
                          device=a.device, tick=tick, jobs=a.jobs)
@@ -738,17 +705,13 @@ def run_score(a) -> int:
     scored = rep.pop("scored_refs")
     out(a, rep)
     out(a, conf)
-    # **What each split is made of, beside what the model scored on it.** A recall
-    # figure over a held-out set half of which is the model's own segmentation with
-    # the edges pulled straight measures how well the model agrees with itself, and
-    # the number cannot say so. `_independent` has been the rule `remark-eval`
-    # selects on since the set was drawn; this is the first thing to report it, so
-    # the qualifier travels with the figure instead of expiring at selection time.
+    # **What each split is made of, beside what the model scored on it.** Over held-out
+    # pages keyed from the model's own segmentation, recall measures how well the model
+    # agrees with itself, and the number cannot say so.
     with progress("measuring departure") as tick:
         dep = zmod.departures(scored, a.root, tick=tick)
     out(a, zmod.departure_composition(dep), "independence")
-    # A consistent relabelling is a different fault from a weak model and has a
-    # different remedy, so it does not get to hide in a table.
+    # A consistent relabelling has a different remedy from a weak model.
     p = rep["permutation"]
     if p["bijective"] and not p["is_identity"] and p["holds_out"] >= 90:
         print(f"\nRELABELLING, not a weak model: a 1-1 map derived on the "
@@ -769,8 +732,6 @@ def run_assemble(a) -> int:
 
 def run_install(a) -> int:
     zmod, load_config = _mod()
-    # Split out of the `out(...)` call it used to sit inside, so the bar is closed
-    # before the report is printed.
     with progress("scoring") as tick:
         rep = zmod.install_model(a.checkpoint, a.root, name=a.name,
                                  cfg=load_config(a.root), commit=a.commit,
@@ -816,8 +777,7 @@ def run_diff(a) -> int:
     from collections import Counter
     zmod, load_config = _mod()
     cfg = load_config(a.root)
-    # An aggregate: refs scope it and do not multiply it — the summary is over
-    # whatever was named, and the rows already carry `ref`.
+    # An aggregate: refs scope it and do not multiply it.
     scope = page_refs(a) or sorted(
         set(zmod.zone_refs(a.root)) & set(zmod.zone_refs(a.root, zmod.MZDIR)),
         key=zmod.parse_ref)
@@ -830,17 +790,12 @@ def run_diff(a) -> int:
                                 sorted(Counter(r["kind"] for r in rows).items()))})
     if rows:
         out(a, rows, "differences")
-    # Per-page departure, which is a different question from the zone-level rows
-    # above: not *what* differs but **how far the human went beyond the model** —
-    # the scale `_independent` reads and, until now, the only thing in this
-    # package computed by a private function and reported by nothing.
+    # Per-page departure: not *what* differs but **how far the human went beyond the
+    # model**, the scale `_independent` reads.
     #
-    # **Its scope is the keyed store, not the intersection the rows above use.**
-    # `no prediction` is the strongest independence claim in the table, and a
-    # report that only visits pages which *have* a prediction can never emit it —
-    # a column reporting coverage it does not have, which is the trap `LOOKALIKES`
-    # already paid for once with U+0121. So the counts differ between the two
-    # sections by exactly the pages nothing predicted, and that is the point.
+    # **Its scope is the keyed store, not the intersection the rows above use**, or `no
+    # prediction`, the strongest independence claim in the table, could never appear. The
+    # two sections' page counts rightly differ by the pages nothing predicted.
     with progress("measuring departure") as tick:
         dep = zmod.departures(page_refs(a) or zmod.zone_refs(a.root), a.root,
                               tick=tick)
@@ -891,7 +846,6 @@ def run_opens(a) -> int:
 def run_blot(a) -> int:
     zmod, _ = _mod()
     refs = page_refs(a)
-    # No mtime skip under `--all`, deliberately — see the registration.
     if refs:
         from ..parallel import pmap
         with progress("blotting") as tick:

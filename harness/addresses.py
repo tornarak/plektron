@@ -1,33 +1,25 @@
 """Every address the edition writes for a thing whose identity is not already one.
 
 **An identity is not an address.** `person:bogoras` is what the stores, `@ref`,
-`[[…]]` and `attaches:` hold, and it does not change. What changes is the path a
-reader, a static host and an epub see: `entity/person/bogoras`. The colon is legal
-in a URL and fatal almost everywhere else an address ends up — NTFS reserves it,
-EPUB 3.3 OCF forbids it in a file name, and a relative `href="person:x"` is read
-as the URI scheme `person` (RFC 3986 §4.2). A native form is worse: `Kuluˊči` is
-a file name of combining marks and modifier letters that percent-encodes to twice
-its length, and the 23 handle keys that differ only in case cannot share a disk
+`[[…]]` and `attaches:` hold; `entity/person/bogoras` is the path a reader, a static host
+and an epub see. NTFS reserves the colon, EPUB 3.3 OCF forbids it in a file name, and a
+relative `href="person:x"` is read as the URI scheme `person` (RFC 3986 §4.2). A native
+form (`Kuluˊči`) is worse, and handle keys that differ only in case cannot share a disk
 that folds case.
 
 **So every address here is in `SAFE`, lowercase ASCII, and this module is the one
 place that makes one.** Python and the templates call it; the scripts and the
-crawler read the result off the page and never assemble one from an id. Four
-spellings of one URL — raw, `encodeURI`, `encodeURIComponent`, `quote` — were what
-that cost before, reconciled after the fact.
+crawler read the result off the page and never assemble one from an id.
 
 **A lexicon address is the form's hash, with a stem to read.** `lexicon(form)` is
 `<stem>-<hash8>`: the first eight hex digits of SHA-256 over the NFD form, and a
-legible reduction of it in front. The hash finds the form; the stem only has to
-be the one this function computes. Both are functions of the form alone, which is
-the property that matters: `stores.render` caches a page on its TEI bytes, and an
-address computed from the form inside them can never go stale, where one computed
-from `config/handle.json` — the handle key, or a stem drawn from it — would.
+legible reduction of it in front. The hash finds the form. Both must stay functions of the
+form alone, never of `config/handle.json`: `stores.render` caches a page on its TEI bytes,
+and an address drawn from anything else could go stale.
 
-**The stem table is frozen.** `_STEM_LETTERS` maps the five letters of the
-notation with no decomposition; everything else that is not ASCII is dropped.
-Changing it renames every address it touches, so it is a table and not a rule
-derived from the keying config, which can change for reasons of its own.
+**The stem table is frozen.** `_STEM_LETTERS` maps the five letters of the notation with no
+decomposition, and Russian; everything else that is not ASCII is dropped. Changing it
+renames every address it touches, so it is never derived from the keying config.
 
 Imports nothing from this package: it is a leaf (`test_leaf_modules`), so any
 module may ask it for an address without joining an import cycle.
@@ -57,7 +49,7 @@ _CYRILLIC = {
 }
 #: The notation's letters that NFD leaves whole and that are not ASCII. Measured
 #: over every attested form: these five, plus modifier letters and marks the stem
-#: drops, and the Russian above in either case. Frozen — see the module docstring.
+#: drops, and the Russian above in either case. Frozen: see the module docstring.
 _STEM_LETTERS = str.maketrans(
     {"ɪ": "i", "ᴇ": "e", "ʟ": "l", "ᴀ": "a", "ɵ": "o"}
     | _CYRILLIC | {k.upper(): v.capitalize() for k, v in _CYRILLIC.items()})
@@ -109,7 +101,7 @@ def annotation_fragment(ident: str) -> str:
 
 def shape(row: dict) -> str:
     """A shape's address is its file in `edition/geo/`, which the index already
-    records (`watershed/anadyr.json`). Nothing to derive, so nothing to drift."""
+    records (`watershed/anadyr.json`)."""
     return f"geo/shape/{row['file']}"
 
 
@@ -120,8 +112,7 @@ def map_preview(ident: str) -> str:
 
 def cover(toc_id: str, width: int) -> str:
     """A chapter's link-preview picture: `cover/chxii-1200.jpg`. Toc ids keep the
-    roman's capitals (`chXII`), which a folding disk would merge with nothing but
-    which this alphabet has no room for; the route folds them back."""
+    roman's capitals (`chXII`), which `SAFE` does not admit; the route folds them back."""
     return f"cover/{toc_id.lower()}-{width}.jpg"
 
 
@@ -169,8 +160,8 @@ def lexicon(form: str) -> str:
 
 
 def speech(form: str) -> str:
-    """The form's imputed pronunciation, under its own card: speech is only ever
-    offered there, so it needs no address space of its own."""
+    """The form's imputed pronunciation, under its own card, the one place it is
+    offered."""
     return f"{lexicon(form)}/speech.wav"
 
 

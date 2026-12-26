@@ -1,8 +1,7 @@
 """`harness edition` — the reading view over the edition's TEI and the encyclopedia.
 
-Its own group rather than an action under `tei` or `entity`, because it is over
-neither one: the page, the entities it links, and the raster it was read from are
-three stores, and the whole point of the view is that they are in one place.
+Its own group because it spans stores: the page, the entities it links, and the raster it
+was read from.
 """
 from __future__ import annotations
 
@@ -29,10 +28,7 @@ def register(cli):
               "the reading view: the edition's TEI in two columns with a stack of "
               "entity, note and scan cards beside it, plus the encyclopedia and "
               "its audit queue",
-              # "Whole-corpus" and not "The passes": this is not a pass over
-              # pages but a view over everything at once — the index, the search
-              # and the encyclopedia all span the corpus, and a page is reached
-              # through them rather than the other way round.
+              # Not "The passes": a view over everything at once, not a pass over pages.
               section="Whole-corpus")
 
     p = action(g, "serve", run_serve, pageable=False,
@@ -162,9 +158,7 @@ def run_figrefs(a) -> int:
         shown = shown[:a.limit]
     if shown:
         out(a, shown, name="figrefs")
-    # **The counts are over every mark, not over what was listed.** A `--refused`
-    # listing is a worklist and a worklist that reported its own length as the
-    # census would say the corpus is nothing but its defects.
+    # The counts are over every mark, never over what `--refused` or `--limit` listed.
     out(a, rep["counts"], name="counts", heading=True)
     print(f"{len(rows)} mark(s) on {rep['pages']} page(s)"
           + (f", {len(shown)} shown" if len(shown) != len(rows) else ""),
@@ -192,9 +186,8 @@ def run_runs(a) -> int:
 
     rep = apparatus.check(a.root)
     out(a, rep["runs"], name="runs")
-    # The census first, because it is the frame the rest is read in: a run is a
-    # span of `apparatus` leaves, and how many leaves of each kind exist is what
-    # says whether the runs cover what they should. Measurement, never a gate.
+    # How many leaves of each kind exist says whether the runs cover what they should.
+    # Measurement, never a gate.
     out(a, rep["leaf_kinds"], name="leaf_kinds", heading=True)
     if rep["leaves"]:
         out(a, rep["leaves"], name="leaves", heading=True)
@@ -204,9 +197,8 @@ def run_runs(a) -> int:
         out(a, rep["warnings"], name="warnings", heading=True)
     if rep["errors"]:
         out(a, rep["errors"], name="errors", heading=True)
-    # The folio count is the one number that says how much of the book the
-    # locator can reach at all, and it belongs with the runs rather than in a
-    # separate verb: every folio link a run renders goes through it.
+    # The folio count says how much of the book the locator, which every folio link a run
+    # renders goes through, can reach.
     leaves = sum(r["leaves"] for r in rep["leaf_kinds"])
     print(f"{len(rep['runs'])} run(s), {leaves} leaf/leaves ruled, "
           f"{rep['folios']} folio(s) witnessed, "
@@ -235,8 +227,7 @@ def run_serve(a) -> int:
     counts = f"  {len(tei_html.readable(a.root))} page(s)"
     banner = [f"edition: {web.url_for('edition', port=a.port)}",
               f"{counts}, {len(load(a.root))} entities",
-              # Probed once at startup, so a host without espeak-ng says so here
-              # rather than the first time someone presses a speaker.
+              # Probed once at startup, so a host without espeak-ng says so here.
               f"  speech: {speech.probe()}",
               "  ctrl-c to stop"]
     web.serve("edition", a.root, Sessions(root=a.root), banner=banner,

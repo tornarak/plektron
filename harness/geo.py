@@ -4,47 +4,21 @@ Compiled by `tools/build_geo.py` from sources that live outside the repository
 and **tracked** for that reason; `edition/geo/SOURCES.md` is the provenance record
 and carries the one licence condition (Asher 2007 is CC BY 4.0).
 
-Nothing here writes, and nothing here imports a geometry library: the store is
-plain GeoJSON with its longitudes already normalized into one continuous
-window, so what is left is arithmetic. The heavy work — clipping, welding a
-shape its publisher cut at the antimeridian, simplification — happened once, at
-build time, where a library was available.
+Nothing here writes, and nothing here imports a geometry library: the store is plain
+GeoJSON, clipped, simplified and welded at the antimeridian at build time, with its
+longitudes in one continuous window.
 
-**A SHAPE KIND IS NOT AN ENTITY CLASS**, and this is now load-bearing rather
-than merely tidy. `langarea:chuk1273`, never `people:chuk1273` — the two
-vocabularies are held disjoint so that a reader looking at an entity file cannot
-mistake one for the other. (The example used to be `language:`, which was an
-entity class until the class was retired for saying nothing `people:` did not;
-that it is now a *legal* shape kind is the invariant working, not failing —
-nothing is disjoint from a set it has left.) That disjointness is what lets one
-field hold both: a `geo:` member
-is a point if it is two numbers, a shape if its kind is not an entity class, and
-an entity if it is. No flag, and no wrong guess available. `geo bounds` has told
-them apart this way since it was written; `entities._geo_member` is the same
-rule one store lower down.
+**A shape kind is never an entity class.** `langarea:chuk1273`, never `people:chuk1273`.
+That is what lets one field hold both: a `geo:` member is a point if it is two numbers, a
+shape if its kind is not an entity class, and an entity if it is (`entities._geo_member`).
 
-**`area:` was a second location field and is retired.** It named a shape while
-`geo:` held a point, and a record was forbidden to carry both — a rule against
-two fields contradicting each other, which is a rule two fields should not have
-needed. `geo:` repeats now and the field is the union of its members, so an
-entity drawn as two polygons names two, and the whole comma-joined composite
-apparatus that let a single-valued field hold a union is gone with it.
-`index()["shapes"]` is a plain dict of exactly what the build wrote, and every
-member is looked up in it directly.
+**A union of shapes gets a row of its own in `listing`**, after the store's rows and never
+among them: two polygons being one speaker area is a human's assertion in
+`edition/entities/`, not a shape `edition/geo/` holds. Two entities may name the same
+pair, so the row names every claimant.
 
-**A union still gets a row of its own in `listing`**, after the store's rows and
-never among them: two polygons being one speaker area is a human's assertion
-about `edition/entities/`, not a shape `edition/geo/` holds. It is synthesized for display
-and claims nothing. Two entities may name the same pair — a people and the
-subgroup inside it are the standing case — so the label names every claimant
-rather than picking one.
-
-THE CHECKS HERE REPORT AND DO NOT GATE. `verify` compares an authored `within:`
-against containment: a basin delineated from a tributary's outlet is contained
-in its trunk's by construction, so it is a real check — but a disagreement says
-*one of two authored facts is wrong* and the geometry cannot say which, so the
-row names the pair rather than a culprit. Where either end names several shapes
-it emits a row per pair; the best pair would launder the disagreement.
+**The checks here report and do not gate.** A disagreement between an authored `within:`
+and the geometry says *one of two authored facts is wrong* and cannot say which.
 """
 from __future__ import annotations
 
@@ -60,23 +34,16 @@ from .parallel import ptrack
 GEODIR = "edition/geo"
 
 #: Longitudes in the store live in [LON_BASE, LON_BASE+360); anything above 180
-#: is west of the antimeridian. Written by the build into `index.json`, read
-#: from there rather than restated — this is the fallback for a store built
-#: before the field existed.
+#: is west of the antimeridian. The build writes it into `index.json`; this is the
+#: fallback for a store without the field.
 LON_BASE = 60.0
 
-#: How far outside its own shape a `geo:` point may sit before anything says so,
-#: in degrees. **Nothing measures this any more** — `entities.parse` refuses a
-#: record carrying both a point and a shape, so the case cannot arise. Kept
-#: because it is the one number that records what the tolerance *was for*: a
-#: river's point is its mouth and the mouth is *on* the watershed boundary, so
-#: this was never slack, it was the width of the thing being measured against.
+#: How far outside its own shape a `geo:` point may sit, in degrees: a river's point is
+#: its mouth, which is *on* the watershed boundary. Nothing reads this.
 POINT_SLACK = 0.05
 
 
-#: How an `area:` names more than one shape. A comma, because the field is
-#: authored by hand in a markdown list item and a comma is what a human writes
-#: there. Whitespace around it is insignificant.
+#: Joins the shape ids of a union into one key (`composite_claims`).
 AREA_SEP = ","
 
 
@@ -84,31 +51,12 @@ def geodir(root: Path = Path(".")) -> Path:
     return shared(root, GEODIR)
 
 
-# **The composite is gone, and it was a way of spelling.** `area:` held one
-# value, so an entity drawn as two shapes had to name them in one string —
-# comma-joined, sorted into a canonical order so the same union could not exist
-# under two spellings, resolved back into members by `split_area` at every call
-# site, and synthesized into an index row that did not exist in the store. All
-# of that machinery served one purpose: letting a single-valued field hold two
-# things. `geo:` repeats, so it holds them, and each member is an ordinary
-# shape id that `index()["shapes"]` either has or has not.
-#
-# What is kept is the *reporting*: `composite_claims` still names an entity that
-# draws several shapes, because "these two polygons are one speaker area" is
-# still a human's assertion and still worth a row of its own.
-
-
 def _composite_row(members: list[str], rows: list[dict]) -> dict:
-    """One synthesized index row for a union of `members`.
+    """One synthesized row for a union of `members`: the keys a real index row has, plus
+    `members`.
 
-    It carries the keys a real row does — the reading view reads `name`,
-    `area_km2`, `source` and `precision` off it without knowing the difference —
-    plus `members`, so anything printing it can say what it is made of.
-
-    **`precision` takes the worst member's.** A union is no better delineated
-    than its coarsest part, and rounding it up would let `verify` read a coarse
-    pair as an exact one, which is the one direction that turns a limitation the
-    source declared into a disagreement it did not.
+    **`precision` takes the worst member's**: a union is no better delineated than its
+    coarsest part.
     """
     bs = [r.get("bounds") for r in rows if r.get("bounds")]
     kinds = sorted({r.get("kind", "") for r in rows})
@@ -140,15 +88,11 @@ def _index_cached(path: str, mtime: float) -> dict:
 def index(root: Path = Path(".")) -> dict:
     """The census. Absence is an empty index, not an exception.
 
-    A repository whose `edition/geo/` has not been built yet must still run every
-    other verb, so this is the `readings`/`load` pattern: `{}` rather than a
-    raise, and the caller decides whether emptiness matters. `entity check`
-    decides it does, for an `area:` that names something.
+    A repository whose `edition/geo/` has not been built must still run every other verb;
+    the caller decides whether emptiness matters. `entity check` decides it does, for a
+    `geo:` that names a shape.
 
-    Keyed on mtime so an edit during a long-lived `edition serve` is picked up
-    without a restart — the store is small and the parse is cheap, but a server
-    that had to be restarted to see a rebuilt shape would teach people to
-    rebuild less.
+    Cached on mtime, so a running `edition serve` picks up a rebuilt store.
     """
     p = geodir(root) / "index.json"
     try:
@@ -158,14 +102,7 @@ def index(root: Path = Path(".")) -> dict:
 
 
 def shape(ident: str, root: Path = Path(".")) -> dict:
-    """One shape's FeatureCollection, or `{}`.
-
-    **One id, one row, one file.** It used to accept a composite as well and
-    concatenate its members' features, because `area:` could name several shapes
-    in one string and every caller passed that string through whole. A caller
-    that wants several now asks for several — `geo_shapes(rec)` is the list —
-    and each call is this, which is a dictionary lookup and a file read.
-    """
+    """One shape's FeatureCollection, or `{}`. One id, never a union's joined key."""
     row = index(root)["shapes"].get(ident)
     if not row:
         return {}
@@ -178,12 +115,8 @@ def shape(ident: str, root: Path = Path(".")) -> dict:
 # ------------------------------------------------------------ geometry
 
 def rings(doc: dict, layer: str | None = None):
-    """Every closed ring in a collection, as lists of (lon, lat).
-
-    Polygon and MultiPolygon flattened together: for containment and extent
-    nothing downstream cares which it was, and a caller that treated only one
-    of the two would work on the Anadyr and fail on the Aleutians.
-    """
+    """Every closed ring in a collection, as lists of (lon, lat), Polygon and
+    MultiPolygon flattened together."""
     for f in doc.get("features", []):
         if layer and f["properties"].get("layer") != layer:
             continue
@@ -200,14 +133,7 @@ def rings(doc: dict, layer: str | None = None):
 
 
 def polygons(doc: dict, layer: str | None = None):
-    """The same rings, **grouped by polygon** — outer ring first, then its holes.
-
-    This is the grouping GeoJSON actually declares, and `in_shape` needs it:
-    parity counted across every ring in a collection makes two *overlapping*
-    polygons cancel, so a point inside both reads as outside. A single source's
-    MultiPolygon does not overlap itself, which is why the flat count survived
-    this long, but nothing enforced that and nothing announced it.
-    """
+    """The same rings, **grouped by polygon**: outer ring first, then its holes."""
     for f in doc.get("features", []):
         if layer and f["properties"].get("layer") != layer:
             continue
@@ -251,9 +177,8 @@ def bounds(doc: dict):
 
 
 def in_ring(pt, ring) -> bool:
-    """Ray casting. The store's longitudes are already continuous, so a ring
-    spanning the antimeridian is an ordinary ring here and needs no special
-    case — which is the whole return on doing the shift at build time."""
+    """Ray casting. The store's longitudes are continuous, so a ring spanning the
+    antimeridian needs no special case."""
     x, y = pt
     inside = False
     n = len(ring)
@@ -270,19 +195,9 @@ def in_ring(pt, ring) -> bool:
 def in_shape(pt, doc: dict) -> bool:
     """Point inside any one of a collection's polygons, holes honoured by parity.
 
-    Parity **within a polygon** rather than an outer/hole distinction: GeoJSON
-    winding order is advisory and the sources here do not follow it
-    consistently, so counting crossings is the reading that does not depend on
-    a convention nobody enforced.
-
-    **But the count is per polygon and the polygons are OR'd.** Parity across
-    the whole collection is the same arithmetic only while no two polygons
-    overlap: where they do, a point inside both crosses an even number of rings
-    and reads as outside — a hole punched exactly where two shapes agree, which
-    is the last place anyone would look for one. Nothing in the store overlaps
-    itself today, so this was latent rather than visible; it is a correctness
-    fix to the primitive `contains` and `verify` are built on, not a
-    consequence of anything above it.
+    Parity rather than winding order, which the sources do not follow consistently. The
+    count is **per polygon and the polygons are OR'd**: counted across the whole
+    collection, a point inside two overlapping polygons would read as outside.
     """
     return any(sum(1 for r in poly if in_ring(pt, r)) % 2 == 1
                for poly in polygons(doc))
@@ -291,10 +206,8 @@ def in_shape(pt, doc: dict) -> bool:
 def distance_to(pt, doc: dict) -> float:
     """Degrees from a point to the nearest vertex of a shape. 0 inside it.
 
-    A vertex distance and not a true point-to-segment distance, and that is
-    enough for what it is for: saying whether a river's `geo:` point sits *on*
-    its basin's boundary or somewhere else entirely. Named as approximate here
-    so nobody later reads a number off it as a measurement.
+    Approximate, never to be read as a measurement: enough to say whether a river's
+    `geo:` point sits *on* its basin's boundary or somewhere else entirely.
     """
     if in_shape(pt, doc):
         return 0.0
@@ -302,9 +215,7 @@ def distance_to(pt, doc: dict) -> float:
     best = math.inf
     for ring in rings(doc):
         for rx, ry in ring:
-            # Longitude degrees narrow with latitude; without the cosine a
-            # point 1 degree east at 70N reads as further away than one 1
-            # degree south, which is backwards.
+            # Longitude degrees narrow with latitude.
             d = math.hypot((rx - x) * math.cos(math.radians(y)), ry - y)
             best = min(best, d)
     return best
@@ -313,11 +224,8 @@ def distance_to(pt, doc: dict) -> float:
 def contains(outer: dict, inner: dict, sample: int = 200) -> float:
     """Fraction of `inner`'s vertices lying inside `outer`.
 
-    Sampled rather than exhaustive: the Lena's outline is 6,000 points and the
-    answer is the same. A fraction rather than a boolean because that is what
-    the disagreement looks like — a tributary basin 98% inside its trunk is a
-    delineation that rounded a ridge differently, and one 4% inside is a
-    `within:` row naming the wrong river.
+    Sampled, not exhaustive. A fraction, since a tributary basin 98% inside its trunk is
+    a ridge rounded differently, and one 4% inside is a `within:` naming the wrong river.
     """
     pts = [p for ring in rings(inner) for p in ring]
     if not pts:
@@ -330,29 +238,19 @@ def contains(outer: dict, inner: dict, sample: int = 200) -> float:
 # ------------------------------------------------- an entity's own extent
 
 #: Half-height of the box a lone `geo:` point is given, in degrees of latitude.
-#: A point has no extent, and a frame computed from one is a division by zero
-#: dressed up as infinite zoom. Half a degree is roughly a day's travel here,
-#: which is about the scale at which a village is worth looking at.
+#: Roughly a day's travel here.
 POINT_BOX = 0.5
 
-#: How far north `point_box` will still trust `1/cos`. Beyond it the widening
-#: runs away, and the store's northernmost record is Wrangel at about 71°.
+#: Latitude `point_box` clamps to, beyond which `1/cos` runs away. The store's
+#: northernmost record is Wrangel, at about 71°.
 POINT_BOX_MAX_LAT = 80.0
 
 
 def point_box(lat: float, lon: float) -> tuple[float, float, float, float]:
-    """A box around a keyed point that is **square on the ground, not in degrees**.
+    """A box around a keyed point that is **square on the ground, not in degrees**:
+    `(west, south, east, north)`, the longitude widened by `1/cos(lat)`.
 
-    A degree of longitude is `cos(lat)` of a degree of latitude, and this book is
-    at 66°N, where that is 0.41. So ±0.5° in both coordinates is a box 110 km
-    tall and 45 km wide, and every village framed on its own extent came out a
-    tall thin sliver with the settlement lost in the middle of it. Widening the
-    longitude by `1/cos` makes the two sides the same distance on the ground,
-    which is what "half a degree around the village" was always meant to say.
-
-    It is a better *extent* as well as a better frame, which is why it is here
-    rather than in the framing: an ancestor unions this box in, and the old one
-    under-reported how far a coastal village reached along its coast.
+    Here and not in the framing, because an ancestor unions this box in too.
     """
     span = POINT_BOX / max(math.cos(math.radians(
         min(abs(lat), POINT_BOX_MAX_LAT))), 1e-6)
@@ -360,14 +258,8 @@ def point_box(lat: float, lon: float) -> tuple[float, float, float, float]:
 
 
 def children(store: dict) -> dict[str, list[str]]:
-    """`within:` inverted. **`entities.children`**, re-exported.
-
-    It lived here while the tree was the atlas's alone, and it reads no
-    geometry — it walks a field of the entity record and nothing else. Two of
-    the store's chains are already `people` inside `people`, so a caller
-    wanting the tree over a non-geographic class had to import the geography to
-    get it. Imported lazily because `entities` imports this module at the top.
-    """
+    """The tree inverted. **`entities.children`**, re-exported. Imported lazily, here and
+    below, because `entities` imports this module at the top."""
     from .entities import children as _children
     return _children(store)
 
@@ -397,11 +289,8 @@ def relatives(ent_id: str, store: dict) -> list[str]:
 
 
 def common_ancestors(idents, store: dict) -> list[str]:
-    """What contains all of these, nearest first. **`entities.common_ancestors`**.
-
-    Re-exported for the same reason `children` is: it reads `within:` and no
-    geometry, so it belongs beside the field, and the map is its heaviest caller.
-    """
+    """What contains all of these, nearest first. **`entities.common_ancestors`**,
+    re-exported."""
     from .entities import common_ancestors as _common
     return _common(idents, store)
 
@@ -410,17 +299,11 @@ def member_extents(ent_id: str, store: dict,
                    root: Path = Path(".")) -> list[tuple[str, tuple]]:
     """Descendants no other layer of a map can identify, with their extents.
 
-    **The complement of what gets drawn.** A descendant with a shape is a
-    member; one with a point is a pin; and a descendant with neither is skipped
-    entirely by `member_shapes`, which descends *through* it to whatever lies
-    below. Chukotka is the standing case — it appears nowhere on the Russian Far
-    East's map, and its name lights up nothing, while every basin under it does.
-
-    An extent is all there is to offer for such a node, and it is legal to offer
-    where a *boundary* would not be: it is computed from what lies beneath, it is
-    a rectangle, and nothing mistakes a rectangle for a coastline. What makes it
-    tolerable on the page is that the caller draws it invisible — see
-    `compose` in `web/static/js/geomap.js`.
+    **The complement of what gets drawn.** A descendant with a shape is a member, one with
+    a point is a pin, and one with neither (Chukotka, on the Russian Far East's map) is
+    descended *through* by `member_shapes`. An extent is legal to offer for it where a
+    *boundary* would not be, and the caller draws it invisible: `compose` in
+    `web/static/js/geomap.js`.
     """
     kids = children(store)
     out, seen = [], {ent_id}
@@ -434,15 +317,9 @@ def member_extents(ent_id: str, store: dict,
             if rec is None:
                 continue
             if not rec["geo"]:
-                # **A declared `frame:` is the extent here, though `extent_of`
-                # ignores it.** That function answers "how big is this thing",
-                # which a parent must not size itself on — a viewport carries
-                # padding somebody chose for another map. This layer asks a
-                # different question: what box can stand in for a node that has
-                # nothing else to draw. `land:parapolsky-dol` has a frame, no
-                # shape, no point and no children, so it appeared on no map at
-                # all — not its parent's, and not its own, which reported
-                # "nothing to draw" about an entity whose extent the store knew.
+                # A declared `frame:` stands in here, though `extent_of` ignores it
+                # (`located` says why): `land:parapolsky-dol` has a frame, no shape, no
+                # point and no children, and would otherwise be on no map.
                 box = extent_of(k, store, root) or rec["frame"]
                 if box:
                     out.append((k, box))
@@ -455,21 +332,11 @@ def member_extents(ent_id: str, store: dict,
 def member_shapes(ent_id: str, store: dict, _seen=None) -> list[tuple[str, str]]:
     """The nearest descendants that have a shape, as `(entity, shape)`.
 
-    One level down is right where the children are shapes — the Kolyma showing
-    its tributaries. It is wrong at the top of the tree, where the children are
-    *structure*: the Russian Far East's children are Chukotka and Kamchatka,
-    neither of which any source draws, so a one-level rule left the map showing
-    only the basins that happened to hang off the root directly. Descending
-    until a shape turns up is what makes a structural node draw the country
-    under it rather than an arbitrary half of it.
+    Descends until a shape turns up, never one level only: the Russian Far East's children
+    are Chukotka and Kamchatka, which no source draws.
 
-    **Pairs, and the entity is the half that is not obvious.** It used to return
-    shape ids alone, which is all a renderer needs to draw them — but a reader
-    hovering a child's name wants that child lit up on the map, and the descent
-    above is exactly what makes the drawn member *not* reliably a direct child.
-    Two entities may also share one shape — a people and a subgroup inside it
-    may both name the one Asher polygon — so the shape cannot identify the
-    member even in principle.
+    Pairs, because a hovered name must light its member on the map, a drawn member need
+    not be a direct child, and two entities may share one shape. One pair per shape.
     """
     seen = _seen or set()
     if ent_id in seen:
@@ -480,11 +347,6 @@ def member_shapes(ent_id: str, store: dict, _seen=None) -> list[tuple[str, str]]
         rec = store.get(kid)
         if rec is None:
             continue
-        # **One pair per shape**, where this used to append the whole `area:`
-        # field as a single id and lean on `geo.shape` to resolve a composite
-        # back into members. A record may name several shapes, and a caller that
-        # draws them draws each; the composite was only ever a way of spelling
-        # that in a field that held one value.
         shapes = geo_shapes(rec)
         if shapes:
             out += [(kid, sid) for sid in shapes]
@@ -497,24 +359,17 @@ def extent_of(ent_id: str, store: dict, root: Path = Path("."),
               _seen=None) -> tuple | None:
     """What to frame a map of this entity on, in store longitudes.
 
-    Four sources, unioned: its `geo:` shapes, its `geo:` points, the extents of
-    the entities its `geo:` names, and **the union of what lies beneath it**.
-    The last is what makes the tree navigable at all —
-    no source holds a polygon for Chukotka or the Russian Far East, and none
-    should: they are tree structure, not shapes. A frame is a viewport and not
-    a claim, which is why computing one is legal where inferring a *boundary*
-    for Chukotka would not be. The view says so in as many words.
+    Four sources, unioned, never first-one-wins: its `geo:` shapes, its `geo:` points, the
+    extents of the entities its `geo:` names, and **what lies beneath it**, whatever the
+    entity has of its own, since a parent's map must show its children. A `people:` with
+    none of these falls back to its parent's extent.
 
-    Cycle-guarded even though `entity check` gates acyclicity, because this
-    runs inside a page render where a hang is worse than a wrong answer.
+    An extent is a viewport and not a claim: computing one for Chukotka is legal where
+    inferring a *boundary* would not be.
 
-    **`seen` is a path guard and not a visited set**, which is what lets it
-    cover two edge kinds at once without a second mechanism: it is threaded down
-    each branch functionally (`seen | {ent_id}`), so `geo:` members and tree
-    children share one discipline and a cycle mixing the two — `A geo: B`,
-    `B within: A` — terminates on the same rule `within:` alone always did. A
-    diamond is *not* pruned, and should not be: two peoples naming one village
-    both take its box, and a box unioned twice is the same box.
+    Cycle-guarded although `entity check` gates acyclicity, because this runs inside a
+    page render. **`seen` is a path guard and not a visited set**: it covers `geo:` edges
+    and tree edges together, and a diamond is not pruned.
     """
     rec = store.get(ent_id)
     if rec is None:
@@ -524,65 +379,24 @@ def extent_of(ent_id: str, store: dict, root: Path = Path("."),
         return None
     seen = seen | {ent_id}
 
-    # **Four sources, unioned, never a first-one-wins chain.** Three of them are
-    # the record's own `geo:` read three ways — its shapes, its points, and the
-    # entities it names — and the fourth is the tree beneath it. The chain used
-    # to be `area:` *else* `geo:`, which was only ever expressible because the
-    # two were separate fields and a record was forbidden to carry both; one
-    # field of members has nothing to prefer.
     boxes = [bounds(shape(sid, root)) for sid in geo_shapes(rec)]
     boxes += [point_box(lat, _shifted(lon, index(root)))
               for lat, lon in geo_points(rec)]
-    # **A named entity's extent is transcluded, and that is a different relation
-    # from containment.** `people:naukans` is not *inside* Naukan — it is the
-    # people of three villages, and its extent is theirs. Saying that with
-    # `within:` bought the right box by asserting an ethnicity was a place.
+    # A named entity's extent is transcluded, which is not containment: `people:naukans`
+    # is not *inside* Naukan, it is the people of three villages.
     boxes += [extent_of(m, store, root, seen) for m in geo_refs(rec)]
-    # **Always union the children in, even when the entity has an extent of its
-    # own.** Stopping at the first source found meant a parent with a `geo:`
-    # point framed on that point alone, and Uelen — inside the Chukchee
-    # Peninsula by the store's own `within:` — fell outside its parent's map.
-    # A parent that cannot show its own children is the one thing the tree is
-    # for.
     boxes += [extent_of(k, store, root, seen)
               for k in children(store).get(ent_id, [])]
 
     boxes = [b for b in boxes if b]
-    # **A people with nothing of its own falls back to its parent's extent.**
-    # Scoped to `people:` and to nothing else, because it is the one class where
-    # the fallback is not a guess: a subgroup of an ethnicity lives inside that
-    # ethnicity's area by what the word means, so the parent's box is a true
-    # bound on the child even where no source has drawn the child at all. The
-    # Reindeer and Maritime Chukchi, the Kavraˊlɪt and the Chuvans are otherwise
-    # invisible in an atlas that is largely about them.
+    # The parent's extent, for `people:` and for nothing else: a subgroup lives inside its
+    # ethnicity's area by what the word means, so the parent's box is a true bound (never
+    # a boundary). `place:pitlekai` inheriting Chukotka's would report it located when
+    # `unlocated` should be asking somebody to place it. `tree_parent` takes `within:`
+    # before `part-of:`: where it *is*, before what it belongs to.
     #
-    # **A bound, not a boundary**, which is the same distinction `frame:` makes:
-    # the map shows where to look, and the card says the extent is the parent's.
-    # `geo verify` goes on listing them, because a real shape would still be
-    # better and two of the four might one day get one.
-    #
-    # The cycle guard makes this terminate: the parent unions its children back
-    # in, this child is already in `seen`, and so contributes nothing.
-    #
-    # **`within:` first, then `part-of:`** — where it *is*, before what it
-    # belongs to — and having both is what stopped this being a choice between
-    # two wrong answers. The Naukans are a Yupik people who lived in one
-    # village: under the single old field, `within: people:yupik` inherited the
-    # whole Central-plus-Pacific Yupik language area for one settlement, and
-    # `within: place:naukan` bought the extent by dropping the fact that they
-    # are Yupik. Now the village supplies the box and `part-of:` keeps the
-    # ethnicity, and neither reader has to be wrong. The Reindeer and Maritime
-    # Chukchi, the Kavraˊlɪt and the Chuvans have no village to name and fall
-    # through to the second, which is the case this fallback was written for
-    # and remains true for: a subgroup lives inside its ethnicity's area by
-    # what the word means.
-    # Scoped to `people:` and to nothing else, as it always was: `place:pitlekai`
-    # has a `within:` and no coordinate, and inheriting Chukotka's box would
-    # report it located when the worklist should be asking somebody to place it.
-    # An ethnic subgroup is the one case where the parent's box is a true bound
-    # rather than a guess.
+    # Terminates because the parent unions its children back in and this one is in `seen`.
     if not boxes and rec["class"] == "people":
-        # Lazy: `entities` imports this module at the top, as `children` below.
         from .entities import tree_parent
 
         up = tree_parent(rec)
@@ -597,17 +411,9 @@ def extent_of(ent_id: str, store: dict, root: Path = Path("."),
 def located(ent_id: str, store: dict, root: Path = Path(".")) -> bool:
     """Whether this entity has anywhere to put on a map, itself or below it.
 
-    **A declared `frame:` counts, and `extent_of` still ignores it.** Those are
-    two different questions and the split is deliberate. `extent_of` answers
-    "how big is this thing", which is what a *parent* sizes itself on, and a
-    frame is a viewport — usually wider than its subject — so unioning one into
-    an ancestor's box would inflate it with padding somebody chose for a
-    different map. But "can the atlas draw this" is answered yes by a frame
-    alone: the frame *is* the viewBox.
-
-    Without this, `land:russian-far-east` and `water:bering-strait` counted as
-    unlocated and as framed-by-their-members, and neither is true of either —
-    their frames were authored precisely because the derived box was wrong.
+    **A declared `frame:` counts here, and `extent_of` must ignore it.** A *parent* sizes
+    itself on `extent_of`, and a frame is a viewport, usually wider than its subject, so
+    unioning one in would inflate the ancestor with padding chosen for another map.
     """
     rec = store.get(ent_id)
     if rec is not None and rec["frame"]:
@@ -635,11 +441,7 @@ def listing(root: Path = Path(".")) -> dict:
             "source": s.get("source", ""),
         })
     absent = [absent_row(k, v) for k, v in sorted(idx["absent"].items())]
-    # The unions some entity has authored, listed after the store's own rows and
-    # never among them: a union is a fact about `edition/entities/` and the census above
-    # is a fact about `edition/geo/`. **Synthesized here rather than looked up**,
-    # since a composite stopped being a resolvable id the day `geo:` began
-    # holding its members apart — and the row was only ever built for display.
+    # The unions some entity has authored: see the module docstring.
     comp = []
     for spec, ids in sorted(composite_claims(store).items()):
         rows_for = [idx["shapes"].get(m) for m in spec.split(AREA_SEP)]
@@ -661,14 +463,8 @@ def listing(root: Path = Path(".")) -> dict:
 
 
 def absent_row(what: str, why) -> dict:
-    """One `absent` entry, flattened. Tolerates the old string form.
-
-    The block began as "a Tier-1 code Asher draws no polygon for" and now also
-    holds a feature **no gazetteer in hand carries at all**, which is a
-    different absence and would be a misreading of the first if it arrived
-    wearing its shape. So a row says what was `sought` and in which `source` it
-    was looked for. A plain string is read as the `why` of the original kind,
-    so a store built before the widening still lists.
+    """One `absent` entry, flattened: what was `sought`, in which `source`, and `why` it
+    is not there. A plain string is the `why` of a Tier-1 code Asher draws no polygon for.
     """
     if isinstance(why, dict):
         return {"what": what, "sought": why.get("sought", ""),
@@ -680,15 +476,8 @@ def member_claims(store: dict) -> dict[str, list[str]]:
     """`{shape id: [entity ids]}` — every shape member of every `geo:`.
 
     **A claim is one hop.** An entity that reaches a shape only through another
-    entity's `geo:` does not claim it: `people:naukans` names `place:naukan`,
-    and counting that as a claim on whatever the village claims would make
-    `unclaimed` go quiet about shapes nobody has actually pointed at.
-
-    It used to have to split a composite back into members to say this at all,
-    which is where the argument in its old docstring came from — that an entity
-    claiming a union must count against each of its parts, or the members read
-    as unclaimed *and* the union read as a shape `edition/geo/` does not hold. The
-    field holds them apart now, so the rule needs no recovery step.
+    entity's `geo:` does not claim it, or `unclaimed` would go quiet about shapes nobody
+    has pointed at.
     """
     claims: dict[str, list[str]] = {}
     for rec in sorted(store.values(), key=lambda r: r["id"]):
@@ -700,12 +489,8 @@ def member_claims(store: dict) -> dict[str, list[str]]:
 def composite_claims(store: dict) -> dict[str, list[str]]:
     """`{shapes joined: [entity ids]}` for every `geo:` naming more than one.
 
-    **Sorted, which is all that is left of the canonical spelling.** It used to
-    be the composite's *identity* — an id that had to be resolvable, so two
-    orderings of one union could not exist and report the same member as claimed
-    and unclaimed at once. Nothing resolves it now; it is a grouping key for a
-    report, and sorting it is what keeps two entities that named the same pair
-    in either order on one row.
+    A grouping key for a report, not an id anything resolves; sorted, so two entities that
+    name the same pair in either order share a row.
     """
     out: dict[str, list[str]] = {}
     for rec in sorted(store.values(), key=lambda r: r["id"]):
@@ -716,27 +501,11 @@ def composite_claims(store: dict) -> dict[str, list[str]]:
     return out
 
 
-#: What a `within:` parent of each geographical class can hold, and why not.
-#: Keyed by the *parent*'s class; the value is the set of child classes that are
-#: a finding under it, with the reading.
+#: What a `within:` parent of each class cannot hold: `{parent class: (child classes that
+#: are a finding, the reading)}`. Reports and never gates.
 #:
-#: **This is the check the four-class split was for.** While `place:` held a
-#: village and a peninsula alike, "X is inside Y" said nothing a rule could
-#: test: every parent might be a region. Now a class states the shape of the
-#: thing, and two impossibilities fall straight out of it — a *point* holds
-#: nothing at all, and a *body of open water* holds no ground.
-#:
-#: **`land:` is deliberately not a finding under `water:`.** It was, on the
-#: reading that a body of open water holds no ground, and the first run said so
-#: about the Diomedes and St. Lawrence Island — which are islands, which is what
-#: land inside water *is*, and which have nowhere else to go: `within:` is the
-#: only relation the store has, and an island 60 km offshore belongs to no land
-#: region. Two true rows in three is how a report stops being read. What is left
-#: is what cannot be true at any scale: a settlement adrift in open water, and a
-#: drainage basin — dry ground by definition, whatever it drains into — inside
-#: the bay it empties to.
-#:
-#: Reports and never gates, like everything else `verify` returns.
+#: **`land:` is never a finding under `water:`**: the Diomedes and St. Lawrence Island are
+#: islands, and belong to no land region.
 NESTING = {
     "place": (("place", "land", "water", "river"),
               "a point contains nothing"),
@@ -746,15 +515,8 @@ NESTING = {
 
 
 def nesting(store: dict) -> list[dict]:
-    """Every `within:` whose two classes cannot both be true. No geometry.
-
-    Deliberately separate from `verify`'s containment rows, which compare two
-    *shapes* and can only ever speak about the pairs where both were drawn. This
-    speaks about every pair in the store, including the ones nothing locates,
-    which is most of them — and it is the half a shape could never supply, since
-    a point and a region look identical to a polygon test the moment one of them
-    is missing.
-    """
+    """Every `within:` whose two classes cannot both be true. No geometry, so it speaks
+    about the pairs `verify`'s containment cannot, where a shape is missing."""
     out = []
     for rec in sorted(store.values(), key=lambda r: r["id"]):
         parent = store.get(rec["within"]) if rec["within"] else None
@@ -767,38 +529,22 @@ def nesting(store: dict) -> list[dict]:
     return out
 
 
-#: How far from 180 an outer ring's edge may sit and still count as *on* the cut.
-#: Wider than `build_geo.MERIDIAN_SNAP` on purpose: that one decides whether to
-#: move a vertex, and this one only decides whether to say something.
+#: How far from 180 an outer ring's edge may sit and still count as *on* the cut, in
+#: degrees. Wider than `build_geo.MERIDIAN_SNAP`, which decides whether to move a vertex.
 MERIDIAN_EPS = 0.05
 
 
 def meridian(root: Path = Path(".")) -> list[dict]:
     """Shapes drawn as more than one piece cut at the antimeridian.
 
-    **The seam nothing could see.** A publisher cutting a shape at 180 leaves two
-    halves, and `build_geo.prepare` welds them — when they meet. Natural Earth's
-    10m Wrangel Island left its halves 0.011° apart and its Bering Sea flush but
-    unmerged, so the store held two rings where the world has one thing, and
-    `geomap.js` draws one stroked path per ring: a line down the middle of
-    every such shape, on every map that drew it. No gate said anything. It was
-    found by a reader looking at the atlas, which is the one way a rendering
-    defect gets found when nothing measures it.
+    `build_geo.prepare` welds the halves only where they meet (Natural Earth's 10m Wrangel
+    Island has them 0.011° apart), and `geomap.js` strokes every ring, so an unwelded
+    shape shows a line down its middle.
 
-    A ring that *crosses* 180 is welded and is the healthy case. What this counts
-    is an outer ring whose boundary **ends at** the meridian without crossing it,
-    and a shape with more than one of those is a shape cut into pieces.
-
-    **One is not reported and that is deliberate.** `langarea:chuk1273` stops
-    dead at 180 because that is where Asher drew it, with nothing on the far side
-    to weld to — the build already says so as a note, and repeating it here would
-    be a permanent row about a source's honest limit.
-
-    **Composites are not walked either.** `people:chukchi` draws Asher's polygon
-    beside `base:chukotka-east-of-meridian`, two shapes abutting at 180 by
-    design, and the seam between them is the visible trace of an editorial
-    decision recorded in `SOURCES.md`. A row would fire every run about something
-    nobody intends to change, which is how a report stops being read.
+    Counts the outer rings that **end at** the meridian without crossing it. Exactly one
+    is not reported: `langarea:chuk1273` stops at 180 because Asher drew it so. Nor is a
+    seam between two shapes one entity claims: `people:chukchi`'s is an editorial decision
+    recorded in `SOURCES.md`.
     """
     idx = index(root)
     out = []
@@ -823,27 +569,13 @@ def meridian(root: Path = Path(".")) -> list[dict]:
 def verify(root: Path = Path("."), tick: Callable | None = None) -> dict:
     """The geometry against what a human authored. Reports; never gates.
 
-    Findings, and the wording of each is load-bearing:
-
-    - **nesting**, where the two classes of a `within:` pair contradict each
-      other — a child under a `place:`, which is a point, or dry ground under a
-      `water:`, which is open water. `NESTING` carries the argument.
-    - **containment**, where a child and its `within:` parent both have a
-      shape. Named as a *pair*: the geometry says the two authored facts
-      disagree and cannot say which of them is wrong.
-    - **a shape two entities claim**, which is legal — a people and a subgroup
-      inside it may both point at the one Asher polygon, and forcing a choice
-      would be this edition deciding something the source does not.
-    - **a shape nothing claims**, and its inverse, **an entity nothing locates**.
-
-    The last pair is the store's two-sided worklist. `unclaimed` has always
-    answered "what has the atlas got that nobody has pointed an entity at";
-    `unlocated` answers the question a human providing coordinates actually has
-    — which entities inside a subtree the atlas *can* draw carry neither `geo:`
-    nor `area:`, so they ride on their parent's frame and put nothing on it.
-    Scoped to located subtrees deliberately: every person and source in the
-    store is unlocated and always will be, and a worklist that listed them
-    would list nothing worth doing among a great deal that is not.
+    - **nesting**: the two classes of a `within:` pair contradict each other (`NESTING`).
+    - **meridian**: a shape left in pieces at 180 (`meridian`).
+    - **containment**: a child and its `within:` parent both have a shape. Named as a
+      *pair*: the geometry cannot say which of the two authored facts is wrong.
+    - **shared**: a shape two entities claim, which is legal. A people and a subgroup
+      inside it may both point at the one Asher polygon.
+    - **unclaimed**, a shape nothing claims, and its inverse, **unlocated** (`unlocated`).
     """
     from .entities import load
 
@@ -862,11 +594,8 @@ def verify(root: Path = Path("."), tick: Callable | None = None) -> dict:
         parent = store.get(rec["within"]) if rec["within"] else None
         if not parent:
             continue
-        # **One row per (child shape, parent shape) pair**, where a composite
-        # used to be measured whole. Taking the best pair, or the union, would
-        # launder exactly the disagreement this report exists to show: a basin
-        # 90% inside one half of a two-shape parent and 0% inside the other is
-        # two facts, and only one of them is reassuring.
+        # One row per (child shape, parent shape) pair: the best pair, or the union,
+        # would hide a disagreement.
         for child_id in geo_shapes(rec):
             for parent_id in geo_shapes(parent):
                 frac = contains(doc_for(parent_id), doc_for(child_id))
@@ -910,68 +639,41 @@ def verify(root: Path = Path("."), tick: Callable | None = None) -> dict:
 
 
 def unlocated(store: dict, root: Path = Path(".")) -> list[dict]:
-    """Entities inside a locatable subtree that carry no `geo:`, `area:` or `frame:`.
+    """Entities inside a locatable subtree that nothing locates: an editor's worklist for
+    supplying coordinates, which `entity locate` answers.
 
-    The inverse of `unclaimed`, and the half of the atlas's worklist that faces
-    a human rather than the store: these are the rows an editor is looking for
-    when they sit down to supply coordinates. `entity locate` is what answers one.
+    **Scoped by the tree, not by class.** An entity counts if its tree parent is something
+    the atlas can draw or anything beneath it is (`located`, the test `/atlas` picks its
+    roots by); otherwise every person and source would be listed forever.
 
-    **Scoped by the tree, not by class.** An entity counts if it is `within:`
-    something the atlas can draw or has anything drawable beneath it — the same
-    `located` test `/atlas` uses to pick its roots. Without that scope every
-    person and source in the store is unlocated forever, and a worklist mostly
-    made of rows nobody will ever act on is one nobody reads.
-
-    `wants` says which of the two would settle it: a thing with children that
-    are drawn needs no shape of its own, and asking for one would be asking a
-    human to invent a boundary for Chukotka.
-
-    **A `frame:` settles a row as surely as a shape does.** It is an authored
-    statement of where the map should look, and it is written in exactly the
-    cases where the derived box was wrong — `land:russian-far-east` and
-    `water:bering-strait` are not framed by their members in any useful sense,
-    which is why somebody framed them by hand. Listing them as wanting a
-    coordinate asks for work that has already been done.
+    `wants` says what would settle it: a thing whose children are drawn needs no shape of
+    its own, and must not be asked for one.
     """
     from .entities import tree_parent
 
     kids = children(store)
     rows = []
     for rec in sorted(store.values(), key=lambda r: r["id"]):
-        # **A shape, a point or a frame settles the row; a pointer does not.**
-        # An entity whose `geo:` holds only other entities has said where to look
-        # without anybody yet having said where *they* are, so the row survives
-        # until `extent_of` can actually resolve it. Reading "has a `geo:`" as
-        # settled would have taken `people:siberian-yupik` off the worklist by
-        # naming six villages, three of which might be unplaced.
+        # **A shape, a point or a frame settles the row; a pointer does not.** An entity
+        # whose `geo:` holds only other entities stays until `extent_of` resolves them.
         if geo_shapes(rec) or geo_points(rec) or rec["frame"]:
             continue
         if geo_refs(rec) and extent_of(rec["id"], store, root) is not None:
             continue
-        # `tree_parent`, not `rec["within"]`: the four ethnic subgroups hang
-        # from `part-of:` and have no `within:` at all, and reading the raw
-        # field dropped every one of them out of this worklist — off the tree
-        # the scope is measured against, and so silently invisible. That is the
-        # blind spot this function's own docstring warns about, reached by a
-        # field split rather than by a missing `within:`.
+        # `tree_parent`, never `rec["within"]`: an ethnic subgroup hangs from `part-of:`
+        # and would silently drop out.
         up = tree_parent(rec)
         parent = store.get(up) if up else None
         under = bool(parent) and located(parent["id"], store, root)
-        # `located`, not `member_shapes`: a child's `geo:` point frames its
-        # parent exactly as a child's polygon does, and `extent_of` has said so
-        # since the day a parent stopped framing on its own point alone. Asking
-        # `member_shapes` here would have told the Russian Far East it wanted a
-        # boundary of its own because its descendants were pins rather than
-        # shapes — the one thing this atlas refuses to invent.
+        # `located`, not `member_shapes`: a child's `geo:` point frames its parent as a
+        # polygon does.
         beneath = located(rec["id"], store, root)
         if not under and not beneath:
             continue
         rows.append({
             "id": rec["id"],
             "canonical": rec["canonical"],
-            # The tree edge, whichever field carried it — a row reading blank
-            # while the entity plainly hangs somewhere would send a reader to
-            # the wrong file.
+            # The tree edge, whichever field carried it.
             "within": up,
             "wants": ("its members located, then transcluded"
                       if geo_refs(rec)
@@ -984,39 +686,24 @@ def unlocated(store: dict, root: Path = Path(".")) -> list[dict]:
     return rows
 
 
-#: Where a pair of high-precision delineations must land to read as contained.
-#: A shared divide is a shared *line*, so a child's vertices sit on it and land
-#: either side by rounding; a couple of percent is that, not a disagreement.
+#: The fraction at which a pair reads as contained. Vertices on a shared divide land
+#: either side of it by rounding, which is a couple of percent.
 EXACT = 0.98
-#: The floor below which even two coarse delineations are saying different
-#: things. The five true river relations in the store measure 0.70-0.87 with a
-#: coarse member; a `within:` row naming the wrong river measures far lower,
-#: because the two basins then barely overlap at all.
+#: The floor for a pair with a coarse member. The five true river relations with one
+#: measure 0.70-0.87; a `within:` naming the wrong river measures far lower.
 COARSE_FLOOR = 0.6
 
 
 def _reading(frac: float, coarse: bool, marine_parent: bool = False) -> str:
     """What a containment fraction is allowed to be read as.
 
-    **The service declares its own precision and this respects it.** Above
-    50,000 km² the delineator reverts to a coarse DEM and says so; a coarse
-    parent's boundary wanders by tens of kilometres, and a tributary basin
-    measured against it lands at 0.70-0.87 while being perfectly real. Reading
-    that as "disagrees" would make the check a machine for rejecting true rows —
-    the second witness declaring the first wrong on the strength of a limitation
-    it announced in advance.
+    Above 50,000 km² the delineator reverts to a coarse DEM and says so, and its boundary
+    wanders by tens of kilometres, so a pair with a coarse member is held to
+    `COARSE_FLOOR`; the caller's row names that member.
 
-    So the bar moves with the evidence, and the row names the coarse member so
-    the number is never read as better than what produced it.
-
-    **A `marine:` parent is not a container at all**, and that is the same
-    argument again. Natural Earth's marine polygons *tile* the ocean: Karaginskiy
-    Gulf abuts the Bering Sea rather than sitting inside it, and it measured 0.068
-    against it — worse than against the Kamchatka peninsula it is not part of.
-    They are also drawn around land, so an island in a gulf reads 0.625 while
-    being exactly where it says it is. Both authored facts are true and this
-    geometry cannot witness either, so the row says so instead of saying
-    "disagrees" about a source that never claimed to nest.
+    **A `marine:` parent is not a container at all.** Natural Earth's marine polygons
+    *tile* the ocean (Karaginskiy Gulf measures 0.068 against the Bering Sea it belongs
+    to) and are drawn around land, so this geometry cannot witness either fact.
     """
     if marine_parent:
         return "not measurable — marine shapes tile rather than nest"
@@ -1036,23 +723,12 @@ def _shifted(lon: float, idx: dict) -> float:
 def boxes(idents, root: Path = Path("."), margin: float = 0.0) -> dict:
     """A box per id and their union — what a human writing a `frame:` needs.
 
-    **Entity ids and shape ids in one list**, told apart by their prefix. That
-    is only decidable because the two vocabularies are held disjoint — a shape
-    kind may never be an entity class, the rule `entities.parse` enforces so
-    that a member spelt `kind:slug` cannot quietly read as an entity reference — so
-    this needs no flag and can make no wrong guess.
+    Entity ids and shape ids in one list, told apart by their prefix (see the module
+    docstring). An entity's box is `extent_of`, a shape's is the polygon's own. Longitudes
+    are in the store's shifted window, which `frame:` and `--frame` also take.
 
-    An entity's box is `extent_of`: its shape, else its point, else the union of
-    everything beneath it. A shape's is the polygon's own. Longitudes are the
-    store's shifted window, which is what `frame:` and `--frame` also take, so
-    the printed `frame` field is paste-ready.
-
-    **`margin` is content, not breathing room.** `geomap.js`'s `Frame` already pads a
-    map by `PAD` on every side; a margin here says *show this much more of the
-    world*, which is a different question and the one a person asking for a
-    frame is usually asking. Degrees, applied to all four sides — deliberately
-    not a percentage, because a percentage of a box 60° wide and 20° tall is
-    two different distances and the caller would have to know which.
+    `margin` is degrees on all four sides, *show this much more of the world*, on top of
+    the padding `geomap.js`'s `Frame` already adds.
     """
     from .entities import ENTITY_CLASSES, load
 
@@ -1088,8 +764,7 @@ def boxes(idents, root: Path = Path("."), margin: float = 0.0) -> dict:
             "east": round(e, 4), "north": round(n, 4),
             "span_lon": round(e - w, 4), "span_lat": round(n - s, 4),
             "margin": margin,
-            # The exact string `entity locate --frame` takes, so the answer is
-            # pasted rather than retyped from four columns.
+            # The exact string `entity locate --frame` takes.
             "frame": f"{w:g} {s:g} {e:g} {n:g}",
         }],
     }

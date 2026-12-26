@@ -1,34 +1,19 @@
 """The figure-caption track: `gt/fig/` for the geometry **and** the text.
 
-**One store.** The 252 figure ALTOs carry `GraphicZone` blocks (the images) and
-`GraphicZone-FigDesc` blocks (where a caption sits) — 414 and 395 of them — and
-each FigDesc block carries the adjudicated caption as one `String` per printed
-line inside one `TextLine`. `readings()` reads them back; `save_caption_text`
-writes them, out of `review/captions/decision.json` over `proposal.json`.
+**One store.** The figure ALTOs carry `GraphicZone` blocks (the images) and
+`GraphicZone-FigDesc` blocks (where a caption sits), and each FigDesc block carries the
+adjudicated caption as one `String` per printed line inside one `TextLine`. `readings()`
+reads them back; `save_caption_text` writes them, out of `review/captions/decision.json`
+over `proposal.json`. Never keep a second copy of the text: two drift, and nothing
+reports it.
 
-**It was two stores, and that is worth remembering rather than deleting.** The
-text lived in a markdown file of its own, keyed `<ref>|<zone-id suffix>`, because the
-exported line segmentation had dropped whole printed lines and a line-level
-witness in the ALTO would have silently disagreed with the readings. The blind
-re-read pass settled that, `fig restore` moved the ratified text into the block
-that carries the caption's own geometry — and the markdown was left in place,
-still being read by every consumer. The two then drifted: **58 of 395 captions
-disagreed**, the store holding the adjudication and the edition serving the
-markdown, with nothing anywhere reporting it. The file is gone and the key is now
-the block id, which is the same key filed where the thing it names lives.
+`block_text` gives a caption as a list of printed lines, never joined here, because only
+some of the hyphens at a line's end are the book's.
 
-So `String/@CONTENT` out of `gt/fig/` is the caption, and `block_text` is how to
-read it — a list of printed lines, never joined here, because 31 of the 196
-multi-line captions break on a hyphen and only some of those hyphens are the
-book's.
+What the reader said about a caption lives in `review/captions/`, not in this store.
 
-A caption's reasoning is **not** in this store. What the reader said about a
-caption lives in `review/captions/proposal.json` and `decision.json`, which is
-also where the two readings of it can still be compared.
-
-Zone types are read from `OtherTag/@LABEL`, never from the tag ID. The IDs are
-per-export (`BT55`/`BT56` in one export, `BT68`/`BT69` in the next) and code
-that hardcodes them fails silently rather than loudly.
+Zone types are read from `OtherTag/@LABEL`, never from the tag ID, which changes from
+one export to the next.
 """
 from __future__ import annotations
 
@@ -65,41 +50,22 @@ from .scans import rects_in as _scans_rects_in
 GRAPHIC = "GraphicZone"
 FIGDESC = "GraphicZone-FigDesc"
 
-# Under `gt/` because the figure track is human-reviewed throughout: all 395 captions
-# were read by hand off the 300 dpi scans, and the zone geometry was corrected by hand
-# until `reconcile()` came back empty in both directions. It sits beside `gt/ocr/` and
-# `gt/seg/` for the same reason they do — `gt/` is what a human has been through, and a
-# store's rank should be readable from where it lives rather than from a doc that says
-# so. It was a bare top-level `fig/` while that was still an open question.
+# The human's store: every box and caption in it was corrected or read by hand.
 FIGDIR = "gt/fig"
 
-# What the segmenter emitted, raw, on the `mz/zones/` model: derived, ignored, and
-# never a substitute for the human file. There is deliberately **no read view** over
-# the pair the way `zones/` covers `gt/zones` and `mz/zones`. Every consumer of
-# figure geometry — `zones.blot_one`, `lines.figure_boxes`,
-# `context._figures_on_page`, `dispatch.survey` — names `gt/fig` directly, and the
-# one thing a view would buy is the one thing that must not happen: `zones blot`
-# painting `scans/w-figs-blotted/` from *machine* figure claims and the zone
-# segmenter then training on them. A proposal reaches a human through the editor,
-# which asks, or not at all.
+# What the segmenter or `fig propose` emitted, raw: derived, ignored, and never a
+# substitute for the human file. Never read the pair as one: `zones blot` would paint
+# `scans/w-figs-blotted/` from machine claims and the zone segmenter would train on them.
+# A proposal reaches a human through the editor or not at all.
 MZFIGDIR = "mz/fig"
 
-#: The version the **derived rasters** stamp into their provenance — the blots,
-#: the crops, the numbered page and the contact sheets, in this module and in
-#: `lines.py`. One constant for all of them because they are one act at four
-#: sizes: cover or cut what is accounted for, and hand the rest to a human to
-#: ratify against. Bump it when what any of them draws changes; a file written
-#: before the change is then detectable, and a constant nobody moves is the same
-#: as no constant at all.
-#:
-#: Here rather than in `lines.py` because `lines` imports this module and not the
-#: reverse, and both write these files.
+#: The version every **derived raster** stamps into its provenance (blots, crops, the
+#: numbered page, contact sheets; here and in `lines.py`, which imports this module).
+#: Bump it when what any of them draws changes, so that older files are detectable.
 RASTER_VERSION = 1
 
-#: The version `fig propose` stamps into an `mz/fig/` page's provenance. Bump it
-#: when the rule that turns a manifest entry into a block changes — the point of
-#: recording it is that a page written before the change is *detectable*, and a
-#: constant nobody moves is the same as no constant at all.
+#: The version `fig propose` stamps into an `mz/fig/` page's provenance. Bump it when the
+#: rule that turns a manifest entry into a block changes.
 PROPOSE_VERSION = 1
 
 
@@ -117,25 +83,19 @@ OUTSIDE_RULE = "picture-outside-boxes"
 #: Share of a rect's area outside the keyed boxes above which `OUTSIDE_RULE` fires.
 OUTSIDE_SHARE = 0.05
 
-#: Slack when measuring how much of a photo's rect lies outside the keyed boxes.
-#: The rect sits proud of a human's box by 1-3 px at the median and 11-18 at p95,
-#: so this is set above that: the measure is meant to find a *region* nobody keyed,
-#: not to relitigate where an edge was drawn.
+#: Slack, in px, when measuring how much of a photo's rect lies outside the keyed boxes.
+#: Set above the 11-18 px (p95) by which a rect overruns a human's box, so the measure
+#: finds a *region* nobody keyed and not where an edge was drawn.
 UNACCOUNTED_PAD = 20
 
 
 def zone_suffix(block_id: str) -> str:
-    """The part of a block id the caption on it is filed under.
+    """The part of a block id the caption on it is filed under: its last field, which
+    reads both eScriptorium's `eSc_textblock_ca04178c` and this project's
+    `fig_1-037_002`.
 
-    Two id schemes exist and this reads both: eScriptorium's
-    `eSc_textblock_ca04178c` and this project's `fig_1-037_002`. Taking the last
-    underscore-delimited field rather than a fixed slice is what lets the two
-    coexist while the store migrates, and it is why the migration could land the
-    helper first and the files second.
-
-    The suffix is a **foreign key**, which is the whole reason `save_figs` will not
-    re-mint ids positionally the way `zones.save_zones` does: there, nothing points
-    at a zone id; here, 395 reading blocks do.
+    The suffix is a **foreign key**, so `save_figs` must not re-mint ids by position the
+    way `zones.save_zones` does, where nothing points at a zone id.
     """
     return (block_id or "").rsplit("_", 1)[-1]
 
@@ -143,15 +103,11 @@ def zone_suffix(block_id: str) -> str:
 def crop_keys(fig: dict) -> list[str]:
     """Every crop one figure is spelt in, as `ref/key`'s key half.
 
-    **A figure is not a box.** 16 of this store's figures are drawn in two — the
-    print letters them *a* and *b* under a single caption, and `1-123`'s Plate V
-    sets two pictures with one caption and no number at all. `key` is the first
-    of those boxes and is the figure's identity, which is right for keying a
-    reading and wrong for showing the thing: a card built from `key` alone drew
-    Plate V as one picture and silently dropped the other.
+    **A figure is not a box**: some are set in several under one caption (`1-123`'s
+    Plate V). `key` is the first box and the figure's identity; showing a figure from
+    `key` alone drops the others.
 
-    Falls back to `key` where a record carries no `zone_ids`, so a hand-built
-    fixture or an older shape still resolves to something rather than to nothing.
+    Falls back to `key` where a record carries no `zone_ids`.
     """
     return [zone_suffix(z) for z in fig.get("zone_ids") or []] or (
         [fig["key"]] if fig.get("key") else [])
@@ -170,11 +126,9 @@ def _block_label(blk, labels: dict[str, str]) -> str:
 
 
 def _bbox(el) -> dict | None:
-    """HPOS/VPOS/WIDTH/HEIGHT as ints.
+    """HPOS/VPOS/WIDTH/HEIGHT as ints, or None if any is absent or unreadable.
 
-    Parsed as float first: eScriptorium writes these as `"365.0"`, which is not
-    `str.isdigit()`. Assuming otherwise is how `context._figures_on_page` came
-    to hand the model an empty bbox for all 250 pages.
+    Parsed as float first: eScriptorium writes these as `"365.0"`.
     """
     vals = {}
     for k in ("HPOS", "VPOS", "WIDTH", "HEIGHT"):
@@ -188,20 +142,8 @@ def _bbox(el) -> dict | None:
     return vals
 
 
-# The two rectangle shapes this project carries, and the conversion between them.
-#
-# **They are two spellings of one thing and both are load-bearing.** ALTO stores
-# a box as origin-plus-extent (`HPOS/VPOS/WIDTH/HEIGHT`), which is what
-# `read_blocks` returns unchanged because the store is the record. Every
-# *geometric* consumer wants corners, because overlap and containment are
-# comparisons of edges — so `zones.read_zones` converts, and so does
-# `zones_ui`, and so does this module in four places.
-#
-# `to_rect` is that conversion, once. It was written out inline at three sites
-# and the arithmetic appears at **eighteen** in all; collapsing the three that
-# build a rect record is what this does, and the other fifteen are expressions
-# in the middle of larger comparisons that want the guard question answered
-# first (see `LineRec`'s note on `int | None` geometry).
+# The two rectangle shapes: origin and extent, as ALTO stores a box and `read_blocks`
+# returns it, and corners, which overlap and containment compare. `to_rect` converts.
 BLOCK_FIELDS = ("id", "label", "hpos", "vpos", "width", "height")
 RECT_FIELDS = ("id", "label", "x0", "y0", "x1", "y1")
 
@@ -209,12 +151,7 @@ RECT_FIELDS = ("id", "label", "x0", "y0", "x1", "y1")
 class Block(TypedDict):
     """A block as ALTO stores it: origin and extent.
 
-    `with_points=True` adds `points`, which is why this is `total=False`-adjacent
-    in spirit — the key is genuinely optional and declared `NotRequired` rather
-    than stamped `None`, unlike `LineRec`'s figure keys. The difference is the
-    consumer: these records are not emitted as a TOON table, so a ragged key set
-    costs nothing here and pretending otherwise would be cargo-culting the line
-    record's constraint into a place that does not have it.
+    `points` is present only under `read_blocks`' `with_points`.
     """
     id: str
     label: str
@@ -237,12 +174,7 @@ class Rect(TypedDict):
 
 
 def to_rect(b, with_points: bool = False) -> dict:
-    """One `Block` as a `Rect`. The conversion, in one place.
-
-    Three sites built this dict literally and identically — `zones.read_zones`,
-    `zones_ui`, and `save_figs` here — which is the shape `crop_name`'s rule
-    names: one function where several callers must agree exactly.
-    """
+    """One `Block` as a `Rect`."""
     rec = {"id": b["id"], "label": b["label"],
            "x0": b["hpos"], "y0": b["vpos"],
            "x1": b["hpos"] + b["width"], "y1": b["vpos"] + b["height"]}
@@ -254,33 +186,21 @@ def to_rect(b, with_points: bool = False) -> dict:
 def read_blocks(path: Path, with_points: bool = False) -> list[dict]:
     """Every `TextBlock` in any ALTO here: `{id, label, hpos, vpos, width, height}`.
 
-    **The one reader of this encoding**, and it is store-agnostic on purpose —
-    `zones()` below binds it to `gt/fig/`, `zones.py` binds it to `gt/zones/`, and
-    neither walks the tree itself. Four callers now depend on the two properties
-    below, and four independent walks is precisely the drift that produced three
-    near-identical lookalike tables.
+    **The one reader of this encoding**, for any store: `zones()` below binds it to
+    `gt/fig/` and `zones.py` to `gt/zones/`. Neither walks the tree itself.
 
     Zone type comes from `OtherTag/@LABEL` via `TAGREFS`, **never from the tag ID**:
-    eScriptorium assigns those per export (`BT55`/`BT56` in one, `BT68`/`BT69` in
-    the next), so code that hardcodes them fails silently rather than loudly.
-    It cost a migration once, which "quietly became a no-op that reported
-    success" — `git log -- tools/strip_graphiczone_lines.py` for the script that
-    did it and the docstring that recorded why.
+    eScriptorium assigns those per export (`BT55`/`BT56` in one, `BT68`/`BT69` in the
+    next), so code that hardcodes them fails silently.
 
-    A missing file returns `[]` rather than raising: absence is the ordinary case
-    for both stores it serves — 580 of the 832 pages have no figure ALTO, and the
-    zone store starts empty.
+    A missing file returns `[]`: absence is the ordinary case for both stores.
 
-    Flat scalars, not a nested `bbox`: a nested value de-tabularizes the whole TOON
-    table, which is exactly why the page context currently emits in the verbose
-    form (see `lines.py`'s module docstring).
+    Flat scalars, not a nested `bbox`, which would break the page context's TOON table
+    (see `lines.py`'s module docstring).
 
-    `with_points` adds the block's raw `Shape/Polygon@POINTS` string, and is off by
-    default so that every existing caller's record shape is untouched — the field
-    would otherwise surface as noise in `harness tei context`'s figure list. The one
-    caller that wants it is `zones.validate_page`, which has to know whether a block
-    is really the rectangle its bbox implies; asking here keeps this the only walk
-    of the encoding rather than buying that one check a second one.
+    `with_points` adds the block's raw `Shape/Polygon@POINTS` string, for the validators
+    that check a block really is the rectangle its bbox implies. Off by default, or it
+    would surface in `harness tei context`'s figure list.
     """
     if not Path(path).exists():
         return []
@@ -303,48 +223,31 @@ def read_blocks(path: Path, with_points: bool = False) -> list[dict]:
 
 def zones(ref: str, root: Path = Path("."), store: str = FIGDIR,
           with_points: bool = False) -> list[dict]:
-    """Every declared zone on one page of the **figure** track.
+    """Every declared zone on one page of the **figure** track (`read_blocks`).
 
-    Its callers need exactly this — `context._figure_line_warnings` (a line
-    meeting a figure's edge), `lines.line_gaps` (to mask figures out of the
-    dropped-line detector), `lines`' caption-line marking, and `zones`. The walk itself is
-    `read_blocks`; what this adds is the binding to `gt/fig/`, which is the part a
-    caller must not have to know.
-
-    `store` defaults to the human file, so a caller that does not ask cannot be
-    handed a machine proposal. `with_points` forwards to `read_blocks` for
-    `validate_fig_page`, which has to know whether a block really is the rectangle
-    its bbox implies — the same question `zones.validate_page` asks of its own store.
+    `store` defaults to the human file, so a caller that does not ask cannot be handed a
+    machine proposal.
     """
     return read_blocks(alto_for(ref, root, store), with_points=with_points)
 
 
-#: The quarter turns, clockwise, that stand a picture upright. Nothing in a printed
-#: book is set at any other angle: every sideways thing here is a plate the binder
-#: turned, square to the page.
+#: The quarter turns, clockwise, that stand a picture upright.
 TURNS = (0, 90, 180, 270)
 
 
 def turns(ref: str, root: Path = Path("."), store: str = FIGDIR) -> dict[str, int]:
     """`{block id: turn}` for every box on a page that records one.
 
-    **The record is ALTO's own `ROTATION`**: "the rotation of e.g. text or
-    illustration within the block", in degrees counterclockwise. A picture printed
-    turned a quarter anticlockwise — its foot to the right, its caption beside it
-    reading bottom-to-top — is `ROTATION="90"`, and a quarter turn *clockwise* is
-    what stands it up. So the attribute and the turn the reader needs are one
-    number, and no second spelling of the fact exists to drift from it.
+    **The record is ALTO's own `ROTATION`**, in degrees counterclockwise: a picture
+    printed turned a quarter anticlockwise (its foot to the right, its caption beside it
+    reading bottom-to-top) is `ROTATION="90"`. The clockwise turn that stands it up is
+    the same number.
 
-    **Absent and `0` are different statements.** Absent is "nobody has said";
-    `0` is a human saying the picture is upright as printed. Both crop the same,
-    and only the first is a question still open, which is what `fig turns` and the
-    editor's suggestion need to tell apart.
+    **Absent and `0` are different statements.** Absent is "nobody has said"; `0` is a
+    human saying the picture is upright as printed. Both crop the same.
 
-    Not part of `read_blocks`' record, whose flat shape every consumer of figure
-    geometry and the page context's tables share. A value outside `TURNS` comes
-    back as read and `validate_fig_page` errors on it; nothing here rounds it to
-    the nearest quarter, because that would be deciding what an unreadable
-    record meant.
+    A value outside `TURNS` comes back as read (-1 if it is no number), never rounded to
+    a quarter, and `validate_fig_page` errors on it.
     """
     p = alto_for(ref, root, store)
     if not p.exists():
@@ -364,22 +267,15 @@ def turns(ref: str, root: Path = Path("."), store: str = FIGDIR) -> dict[str, in
 def suggest_turns(ref: str, root: Path = Path(".")) -> dict[str, dict]:
     """`{picture id: {"turn", "why"}}`: the turn a picture's caption implies.
 
-    **A proposal for the editor's eye and never a record.** Nothing writes it:
-    `zones edit` shows it on the box, `fig turns` lists it, and a turn exists only
-    once a human sets one. The caption is one witness, read off geometry a human
-    keyed, and the picture itself is the evidence that decides: a plate whose
-    picture is upright beside a sideways caption is possible, and only somebody
-    looking at it can say.
+    **A proposal for the editor's eye and never a record.** Nothing writes it: a turn
+    exists only once a human sets one, since a picture can stand upright beside a
+    sideways caption.
 
-    The rule is `paired`'s, read for what it already implies. A caption box taller
-    than it is wide is type set on its side, and `_gap` pairs one only to the
-    picture's right — where an upright caption's place below the picture lands once
-    the sheet is turned a quarter anticlockwise. So a picture paired to a sideways
-    caption has its foot to the right, and a quarter turn clockwise stands it up.
-    **One direction only, because the pairing has only one.** A sideways caption
-    on the left pairs with nothing, so it suggests nothing; a page printed the
-    other way round is a turn the editor sets by eye, and a rule that guessed it
-    would be guessing.
+    A caption box taller than it is wide is type set on its side, and `_gap` pairs one
+    only to the picture's right, which is where "below" lands on a sheet turned a quarter
+    anticlockwise. So the picture's foot is to the right and a quarter turn clockwise
+    stands it up. A sideways caption on the left pairs with nothing and suggests nothing;
+    the editor sets that turn by eye.
     """
     boxes = {b["id"]: b for b in zones(ref, root)}
     out = {}
@@ -397,12 +293,10 @@ def turn_census(refs: list[str] | None = None, root: Path = Path("."),
 
     `state` per picture: `open` — suggested, nobody has ruled; `ruled` — a human
     recorded a turn and nothing suggested one; `agrees` / `differs` — both, and
-    whether they match. **`differs` is not a fault**: the suggestion reads the
-    caption and the human read the picture, and the human outranks it. It is listed
-    because a ruling against a witness is worth a second look, not a correction.
+    whether they match. **`differs` is not a fault**: the human read the picture and
+    outranks the suggestion; it is listed for a second look.
 
-    `open` is also returned as a list of refs, which is a work-list `zones edit`
-    takes as it stands: several refs are an itinerary.
+    `open_refs` is a work-list `zones edit` takes as it stands.
     """
     from .parallel import ptrack
     todo = [norm_ref(r) for r in refs] if refs else fig_refs(root)
@@ -471,19 +365,14 @@ def fig_dir(root: Path = Path("."), store: str = FIGDIR) -> Path:
 
 # --- the store's own sidecars ----------------------------------------------
 #
-# All four live in `gt/fig/` and none is shared with `gt/zones/`. The two stores
-# answer different questions about the same page, and an exemption filed against
-# one of them says nothing about the other: this repo has already paid once for a
-# single exemption file serving two domains, where a band ruled "not type" for the
-# line checker also silenced the zone checker and a dropped folio went unseen.
-# Two files that look redundant until the day they are not.
+# All four live in `gt/fig/` and none may be shared with `gt/zones/`: an exemption filed
+# against one store says nothing about the other, and one file for both would silence a
+# check nobody ruled on.
 TRAIN_LST = "_train.lst"
 EVAL_LST = "_eval.lst"
 
-# Two splits, not the zone store's three. `exempt` there means "a human ruled this
-# not a text page" — plates, maps, blanks — and that is a statement about the text
-# column, which the figure track does not care about. Plates are where figures
-# *live*: exempting them here would hold out exactly the pages worth training on.
+# Two splits: the zone store's rulings that a leaf is not a text page (plates, maps,
+# blanks) have no counterpart here, since plates are where figures *live*.
 FIG_SPLITS = ("train", "eval")
 
 RULE_EXEMPT_JSON = "_rule_exempt.json"
@@ -505,12 +394,10 @@ def _read_lst(p: Path) -> list[str]:
 def load_splits(root: Path = Path("."), store: str = FIGDIR) -> dict[str, str]:
     """`{ref: "train"|"eval"}` over the two lists, `eval` winning a contradiction.
 
-    **A listed ref need not name an existing file.** The lists carry the negatives
-    too — pages a human went through in the zone track and found no figure on —
-    and a negative is precisely a ref with no `gt/fig/` ALTO. `assemble` is what
-    synthesizes the empty region set at training time; the store never holds one,
-    because an empty figure ALTO on disk would tell `dispatch.survey` the page has
-    figures and tell `zones blot` to repaint a raster for nothing.
+    **A listed ref need not name an existing file.** The lists carry the negatives too,
+    and a negative is a ref with no `gt/fig/` ALTO. `assemble` synthesizes its empty
+    region set; the store never holds one, because every reader takes an existing file as
+    "this page has figures".
     """
     rank = {"train": 0, "eval": 1}
     out: dict[str, str] = {}
@@ -550,16 +437,11 @@ def load_rule_exempt(root: Path = Path("."),
                      store: str = FIGDIR) -> dict[str, dict[str, str]]:
     """`{ref: {rule_id: the ruling}}` — which warnings a page has been ruled on.
 
-    **The note is the file**, not decoration on it. `zones.set_ink_exempt` says so
-    outright for the ink ledgers — "a reason is required and is the point of the
-    file" — and this store spent longer than it should have holding bare rule ids,
-    which records that somebody silenced a warning and nothing about why. A reader
-    then cannot tell a considered ruling from a keystroke.
+    The note is the point of the file: without it a considered ruling cannot be told from
+    a keystroke.
 
-    A legacy `[rule, ...]` list still loads, mapping to empty notes rather than
-    being dropped: the exemptions are real even where their reasons were never
-    written down. `validate_fig_page` reports an empty one as *unruled* so the gap
-    is visible instead of inherited.
+    A legacy `[rule, ...]` list still loads, mapping to empty notes, and
+    `validate_fig_page` reports an empty note as *unruled*.
     """
     data = read_rulings(fig_dir(root, store) / RULE_EXEMPT_JSON)
     out: dict[str, dict[str, str]] = {}
@@ -586,11 +468,10 @@ def set_rule_exempt(ref: str, rules, root: Path = Path("."),
                     store: str = FIGDIR, require_note: bool = True) -> dict:
     """Record which warnings a human has accepted on this page, and why.
 
-    `rules` is `{rule_id: note}`. A list is accepted for the legacy shape and, with
-    `require_note`, refused — because that is exactly the call that loses the
-    reason. An exempted rule **still reports**, flagged: a warning that vanishes
-    when excused leaves no way to notice that the excuse has outlived the page it
-    was written for.
+    `rules` is `{rule_id: note}`, and replaces the page's entry; empty removes it. A bare
+    list has no reasons, so `require_note` refuses it unless it is empty. An exempted
+    rule **still reports**, flagged, so that an excuse which has outlived its page can be
+    noticed.
     """
     ref = norm_ref(ref)
     if not isinstance(rules, dict):
@@ -617,16 +498,12 @@ def set_rule_exempt(ref: str, rules, root: Path = Path("."),
 
 # ---------------------------------------------------------- the segmenter
 #
-# The zone track's quartet, mirrored, with one difference that decides everything
-# else: **this model trains on the raw `scans/`**, where zones-seg trains on
-# `scans/w-figs-blotted/`. It has to — the blot paints figures white, and a figure
-# segmenter cannot learn from pages where its target has been erased. That is also
-# why the two are separate models rather than one with four classes: they read
-# different rasters.
+# The zone track's quartet, mirrored, except that **this model trains on the raw
+# `scans/`**: `scans/w-figs-blotted/`, which zones-seg trains on, paints figures white.
+# That is why the two are separate models.
 #
-# All from `train.FIG`, which is where the track record lives. `zones`' split of
-# the track, verbatim: `data/` is the laid-out training set and its two `.lst`
-# files, `model/` holds a run's checkpoints, and the base holds neither.
+# `data/` is the laid-out training set and its two `.lst` files, `model/` holds a run's
+# checkpoints, and the base holds neither.
 WORKDIR = train.FIG.workdir
 DATADIR = train.FIG.datadir
 RUNDIR = train.FIG.rundir
@@ -639,27 +516,20 @@ def negative_refs(root: Path = Path(".")) -> dict[str, list[str]]:
     """Pages witnessed to have no figures, and the ones nothing can say about.
 
     A negative is **a keyed, non-exempt page whose ink check is clean, with no ink
-    exemptions and no `gt/fig/` file**. Each clause is load-bearing:
+    exemptions and no `gt/fig/` file**:
 
-    - *keyed and non-exempt*: an exempt page has no zones, so the ink check never
-      ran over it. Exempt pages are plates — exactly where figures live — so
-      treating them as negatives would train the model that plates are empty.
-      (Exemption disqualifies a page from being a *negative* only; an exempt plate
-      that carries a `gt/fig/` file is an ordinary positive and trains.)
-    - *ink check clean*: this is the witness. Every band of ink on the page is
-      accounted for by text zones alone, so there is nothing left for a figure to
-      be. `1-191` is the proof it works — that check, and not exemption status, is
-      what exposed its undeclared photograph.
-    - *no ink exemptions*: a band ruled `not_type` makes the check read clean while
-      hiding exactly the ink a figure would be. Such a page is **unknown**, not
-      negative.
+    - *keyed and non-exempt*: an exempt page has no zones, so the ink check never ran
+      over it, and exempt pages are plates, where figures live. (An exempt plate with a
+      `gt/fig/` file is an ordinary positive.)
+    - *ink check clean*: the witness. Text zones account for every band of ink, so
+      nothing is left for a figure to be.
+    - *no ink exemptions*: a band ruled `not_type` reads clean while hiding exactly the
+      ink a figure would be. Such a page is **unknown**, not negative.
 
-    Returns `{"negative": [...], "unknown": [...]}`, and the second list is the
-    point. The verdicts come from `gt/zones/_ink_cache.json`, which is derived and
-    gitignored, and a stale or absent entry reads *unknown* rather than clean — on
-    a cold cache that is every page in the corpus. A caller that quietly trained on
-    whatever negatives it happened to find would look exactly like a caller with a
-    small corpus, so the count of unknowns is returned to be reported.
+    Returns `{"negative": [...], "unknown": [...]}`. The verdicts come from the derived
+    `gt/zones/_ink_cache.json`, and a stale or absent entry is *unknown*: on a cold cache
+    that is every page, so a caller must report the unknowns or its split would look like
+    a small corpus's.
     """
     from . import zones as zn
 
@@ -668,11 +538,8 @@ def negative_refs(root: Path = Path(".")) -> dict[str, list[str]]:
     for ref in zn.zone_refs(root):
         if zn.is_exempt(ref, root, splits) or alto_for(ref, root).exists():
             continue
-        # `cached_ink` returns None for a stale or absent verdict rather than the
-        # stale record — the distinction this store needs, already drawn there.
-        # And the cache's own four states already separate `clean` from `ruled`,
-        # so the no-exemptions clause is read off the verdict rather than
-        # re-derived from `_ink_exempt.json` beside it.
+        # None for a stale or absent verdict. A page with ink exemptions is `ruled`, not
+        # `clean`, which is the no-exemptions clause.
         hit = zn.cached_ink(ref, root)
         (negative if hit and hit.get("state") == "clean" else unknown).append(ref)
     return {"negative": negative, "unknown": unknown}
@@ -683,20 +550,12 @@ def remark_eval(root: Path = Path("."), fraction: float = 0.20,
     """Mint or extend the figure track's train/eval split.
 
     The universe is the positives (every page with a `gt/fig/` ALTO, exempt ones
-    included — a plate carrying figures is the best training page there is) plus
-    the witnessed negatives from `negative_refs`.
+    included) plus the witnessed negatives from `negative_refs`, whose `unknown` pages
+    are neither trained on nor scored, and are reported.
 
-    **Additive: a mark a human made is never moved.** Held out has to stay held
-    out, or the eval set drifts with whatever was keyed most recently and stops
-    being a held-out set at all.
+    **Additive: an existing mark is never moved**, or the held-out set would drift.
 
-    Stratified per part and spread rather than taken from the front, so the eval
-    set is not the first fifth of part 1 — `zones._spread` is the same picker the
-    zone track uses, for the same reason.
-
-    Reports `unknown` prominently. Those pages are neither trained on nor scored,
-    and on a cold `_ink_cache.json` that is every page in the corpus; a run that
-    quietly produced a small split would look exactly like a small corpus.
+    Stratified per part and spread by `zones._spread`, not taken from the front.
     """
     from .zones import _spread
 
@@ -745,17 +604,12 @@ def assemble(root: Path = Path("."), scratch: bool = False) -> dict:
     `sourceImageInformation/fileName`, relative to the XML, so each page's file and
     its raster sit together under the name the ALTO already carries.
 
-    **The raster is the raw `scans/` page, never the blot.** `train assemble zones` links
-    `scans/w-figs-blotted/` because the zone segmenter must not learn figure-shaped
-    body zones; here the blot paints the target white, so training on it would be
-    asking the model to find something that has been erased.
+    **The raster is the raw `scans/` page, never the blot**, which paints this model's
+    target white.
 
-    **A negative page's ALTO is synthesized here and stored nowhere.** `gt/fig/`
-    never holds an empty file — absence is how it records "no figures", and every
-    reader takes an existing file as "this page has figures". Verified against
-    kraken 7.0.3: an empty region ALTO parses to a `baselines` container with no
-    regions and `BaselineSet.add` accepts it as a page with none, which is what
-    teaches the model that most pages are empty.
+    **A negative page's ALTO is synthesized here and stored nowhere**: `gt/fig/` records
+    "no figures" by having no file. kraken 7.0.3 accepts an ALTO with no regions as a
+    page with none.
     """
     from .zones import SEGTRAIN_CMD, _runtime_flags, build_alto, raster_size
 
@@ -792,9 +646,8 @@ def assemble(root: Path = Path("."), scratch: bool = False) -> dict:
                 str(xml), xml_declaration=True, encoding="UTF-8",
                 standalone=None, pretty_print=True)
             synthesized += 1
-        # Relative and unresolved. Resolving follows the symlink back to `gt/fig/`
-        # and silently trains on the store instead of the work dir — the lesson
-        # `zones.assemble` records, and it applies verbatim.
+        # Relative and unresolved: resolving follows the symlink back to `gt/fig/` and
+        # silently trains on the store instead of the work dir.
         lists[split].append(f"{DATADIR}/{name}.xml")
 
     for split, names in lists.items():
@@ -806,16 +659,14 @@ def assemble(root: Path = Path("."), scratch: bool = False) -> dict:
     if scratch:
         load, base = "", "scratch (asked for)"
     elif shared(root, DEFAULT_MODEL).exists():
-        # Fine-tuning this project's own figure model: the class map is already
-        # right, so no `--resize`, which is what permutes an output layer.
+        # The project's own figure model already has the right class map, so no
+        # `--resize`, which permutes an output layer.
         load, base = f" -i {shared_rel(root, DEFAULT_MODEL)}", DEFAULT_MODEL
     elif shared(root, "models/blla.mlmodel").exists():
         load, base = (f" -i {shared_rel(root, 'models/blla.mlmodel')} --resize new",
                       "models/blla.mlmodel")
     else:
-        # Says so rather than quietly emitting a from-scratch command. Fine-tuning
-        # and training from random init are different experiments, and the one
-        # that arrives by a missing file is the one nobody chose.
+        # A from-scratch run nobody asked for has to be announced.
         load, base = "", "scratch (no base model found)"
         base_note = ("no models/blla.mlmodel and no installed figure model, so "
                      "the reported command trains from random init — pass "
@@ -842,21 +693,17 @@ def predict(refs: list[str], root: Path = Path("."),
             force: bool = False, tick=None) -> list[dict]:
     """Run the figure segmenter over pages and write raw ALTO into `mz/fig/`.
 
-    Input is the **raw scan**, matching what the model was trained on and unlike
-    `zones predict`, which reads the blot. **No exempt skip**: plates are exempt in
-    the zone track and are exactly where figures live.
+    Input is the **raw scan**, which the model was trained on, not the blot `zones
+    predict` reads. **No exempt skip**: plates are exempt in the zone track and are
+    where figures live.
 
-    `--force` to overwrite, because an `mz/` file's `ProcessingStep` is the store's
-    only witness to which model wrote it, and quietly replacing one loses that.
+    A page already written is skipped without `force`: its `ProcessingStep` is the only
+    witness to what wrote it.
     """
     from .zones import load_segmenter
 
     model_path = model_path or DEFAULT_MODEL
-    # `load_segmenter` takes `(model_path, root)` and returns `(net, sha256)`.
-    # Handing it the device put that string in the `root` slot — so the model
-    # resolved under `auto/` and the sha came back as the device, which reached
-    # `blla.segment` and the ProcessingStep below. `zones.predict_dp` resolves
-    # `auto` for the same reason; nothing here ever did.
+    # kraken takes a real device, never `auto`.
     if device == "auto":
         import torch
         device = "cuda:0" if torch.cuda.is_available() else "cpu"
@@ -864,9 +711,7 @@ def predict(refs: list[str], root: Path = Path("."),
 
     net, sha = None, ""
     out = []
-    # Every ref counts, the skips included: `--all` is 832 pages at ~15 s each and
-    # the total a reader needs is the one they asked for, not the one left after
-    # the run has quietly discounted itself.
+    # Every ref counts towards the bar, the skips included.
     for ref in ptrack(refs, tick):
         ref = norm_ref(ref)
         dest = alto_for(ref, root, MZFIGDIR)
@@ -901,26 +746,13 @@ def _predict_one(ref, root, net, dev, model_path, sha, dest) -> dict:
               for g in group if label in (GRAPHIC, FIGDESC)]
     dest.parent.mkdir(parents=True, exist_ok=True)
     tree = build_alto(ref, blocks, page.size, id_prefix="mzfig_", root=root)
-    # The witness to which model wrote this. Without it an `mz/` file is a claim
-    # with no provenance, and the store's whole value is that it is separable from
-    # anybody's judgement.
-    #
-    # **`kind="model"` is the half that was missing**, not the model path. This
-    # wrote a bare `f"{model_path} sha256:… device:…"` into the description and
-    # nothing else, so a `predict` page and a `propose` page — a segmenter's guess
-    # and the scanner's own MRC segmentation — were two free-text strings that no
-    # reader could tell apart without matching prose. `train score fig --model M` is the
-    # bug that grew in that gap.
+    # `kind="model"` is what tells this page from `propose_from_pdf`'s `rule`.
     desc = tree.getroot().find("{*}Description")
     desc.append(provenance.alto_processing(provenance.Producer(
         step="harness fig predict", label="figure segmentation",
         kind="model", version=provenance.kraken_version(),
         model=str(model_path), sha256=sha, device=dev,
-        # **The raw scan, and naming it is not decoration.** The zone segmenter
-        # reads `scans/w-figs-blotted/`, where this model's target is painted
-        # white; the two models read two rasters and neither can be folded into
-        # the other. A file that records which one it was read off is a file that
-        # can be told from one produced by the other track.
+        # The raw scan; the zone segmenter's input is the blot.
         inputs={"raster": f"scans/{stem_for(ref, root)}.png"})))
     tmp = tmp_for(dest)
     tree.write(str(tmp), xml_declaration=True, encoding="UTF-8",
@@ -936,35 +768,19 @@ def propose_from_pdf(refs: list[str], root: Path = Path("."),
                      tick: Callable | None = None) -> list[dict]:
     """Write `mz/fig/` proposals from the source PDF's own image placements.
 
-    `predict` writes the same store from the figure segmenter. This writes it from
-    the scanner's MRC segmentation — the decision, taken when the book was
-    digitised, about which pixels were photograph and which were type. It is not a
-    better model; it is a **different kind of witness**, and the store is where a
-    claim nobody has examined belongs either way.
+    `predict` writes the same store from the figure segmenter; this writes it from the
+    scanner's MRC segmentation, which parted photograph from type when the book was
+    digitised. The two are different kinds of witness, and the file's processing step is
+    the only record of which one spoke, so an existing page is skipped without `force`.
 
-    **`GraphicZone` only.** The PDF layer says where a *picture* is and says nothing
-    whatever about captions, so minting a `GraphicZone-FigDesc` here would be
-    authoring a claim the source does not make — the one thing a proposal must not
-    do, since what reaches `gt/fig/` is painted into the rasters the zone segmenter
-    trains on.
+    **`GraphicZone` only.** The PDF layer says nothing about captions, so a
+    `GraphicZone-FigDesc` here would be a claim the source does not make.
 
-    Refuses to overwrite a page `predict` wrote unless `force`, and says so. The two
-    are not interchangeable and an `mz/` file's processing step is the only record
-    of which one spoke.
+    `zones_ui._fig_state` shows `mz/fig/` only where `gt/fig/` has no file, so on a keyed
+    book these stay invisible.
 
-    On **this** book it proposes nothing anyone needs: all 371 photographs sit on
-    pages `gt/fig/` already covers, and `zones_ui._fig_state` shows `mz/fig/` only
-    where `gt/fig/` is absent, so every proposal here is correctly invisible. It
-    earns its keep on the next book, where it is the first pass rather than a
-    second opinion — and here as the input to `fig extend`.
-
-    **Writes master-space coordinates**, which is the manifest's space and the one
-    the rasters are moving to, and declares it in the `Page` box as every store
-    here does. Until `scans/` is rebuilt that is *not* the space `gt/fig/` is in,
-    so a proposal written today and read today would sit up to 35 px out. Nothing
-    reads one today — no page in this book has an `mz/fig/` file without a `gt/fig/`
-    file to outrank it — but that is a fact about this corpus rather than a
-    guarantee, so run this after the migration and not before.
+    **Writes master-space coordinates**, the manifest's, and declares them in the `Page`
+    box. `gt/fig/` shares that space only where `scans/` is cut from the master.
     """
     from .parallel import ptrack
     from .zones import build_alto
@@ -990,9 +806,7 @@ def propose_from_pdf(refs: list[str], root: Path = Path("."),
         dest.parent.mkdir(parents=True, exist_ok=True)
         tree = build_alto(ref, blocks, (m["w"], m["h"]), id_prefix="mzfig_", root=root)
         desc = tree.getroot().find("{*}Description")
-        # Names the manifest and not a model, so a reader can tell a scanner's
-        # segmentation from a segmenter's guess without opening either — and now
-        # says so in `kind` rather than only in prose a reader has to recognize.
+        # A rule over the manifest, not a model's guess.
         desc.append(provenance.alto_processing(provenance.Producer(
             step="harness fig propose", label="embedded-image placement",
             kind="rule", version=f"harness {PROPOSE_VERSION}",
@@ -1009,11 +823,8 @@ def propose_from_pdf(refs: list[str], root: Path = Path("."),
 def _assignment(ref: str, root: Path) -> tuple:
     """Which caption belongs to which picture, and nothing else about the page.
 
-    `paired`'s rows also carry an `index` — a top-to-bottom ordinal — and that is
-    presentation, not a claim about the book: a picture whose box grew upward
-    genuinely does start higher, and re-sorting is the store telling the truth.
-    Comparing whole rows made `1-167` refuse a correct 12 px growth because two
-    boats swapped ordinals while keeping their own captions.
+    Not `paired`'s `index`, a top-to-bottom ordinal that rightly moves when a box grows
+    upward past its neighbour (`1-167`) and says nothing about whose caption is whose.
     """
     p = paired(ref, root)
     return (tuple(sorted((f["zone_id"], f["caption_zone"]) for f in p["figures"])),
@@ -1025,50 +836,23 @@ def extend_to_rects(ref: str, root: Path = Path("."),
                     commit: bool = False) -> dict:
     """Grow keyed pictures to cover the photograph the source separated out.
 
-    **Union only, never intersection.** The rect is the photograph's exact extent,
-    so a box that stops inside it leaves an antialiased rim the blot then paints
-    around — the fringe this whole change exists to remove. But a box *larger* than
-    its rect is left exactly as it is: some figures carry bitonal fringe outside the
-    photograph — rules, lettering, a plate border, all living in the master rather
-    than the JPEG — and contracting onto the rect would uncover them.
+    **Union only, never intersection.** A box that stops inside the photograph leaves an
+    antialiased rim the blot then paints around. A box *larger* than its rect is left as
+    it is: rules, lettering or a plate border may lie outside the photograph, and
+    contracting would uncover them.
 
-    **Only a clean 1:1 pair is ever touched, and that is the scope of the verb
-    rather than a stage of it.** The rect must overlap exactly one picture and that
-    picture must be overlapped by exactly one rect. 14 figures in this corpus are
-    one photograph spanning several keyed boxes — a figure the book letters
-    *a, b, c* under one caption — and there is no correct mechanical answer for
-    them: unioning each part with the whole rect makes them duplicates and destroys
-    the structure `figure_boxes` folds on, while apportioning the rect between the
-    parts would be inventing boundaries the source does not draw. They are reported
-    as out of scope and stay that way; a human with the editor is the remedy.
+    **Only a clean 1:1 pair is ever touched.** One photograph can span several keyed
+    boxes, a figure the book letters *a, b, c* under one caption; unioning each part with
+    the whole rect would make them duplicates, and dividing the rect would invent
+    boundaries. Those are reported as out of scope, for a human with the editor.
 
-    **`max_growth` is required to write, and is the caller's number.** It is the
-    largest area increase, as a fraction, this run may apply to any one box; a box
-    that would grow more is refused, counted and named. Nothing is assumed: the
-    report says what each box would gain so the ceiling can be chosen from the
-    evidence rather than from a default nobody chose. `None` means report only.
+    **`max_growth` is required to write, and is the caller's number**: the largest area
+    increase, as a fraction, this run may apply to any one box. A box that would grow
+    more is refused and counted; `growth` reports what each would gain. `None` means
+    report only. (On Bogoras: p50 +0.59 %, p90 +1.74 %, max +9.81 %.)
 
-    Measured over this store, and the three numbers sum to the 371 photographs:
-    **272 grow, 85 are already large enough, 14 are out of scope.** Over the 272
-    that move, area growth is **p50 +0.59 %, p90 +1.74 %, max +9.81 %** — a fringe
-    correction, not a re-keying. (Taken over all 357 in-scope pairs the medians read
-    lower, because 85 of them gain nothing; the distribution that matters is the one
-    over boxes that actually change, and that is what the verb prints.) The 85 are
-    the union-only rule earning itself: every one is a box a human drew *outside*
-    the photograph, which contracting would have spoiled.
-
-    **The caption assignment must not move**, and *only* the assignment. `_gap`
-    pairs a picture to a caption by distance with a perpendicular-overlap
-    requirement, so growing a picture moves it toward one; the growth is far below
-    any plausible gap, but that is a prediction and the diff is a fact.
-
-    What the diff compares is `{picture: caption}` and the unpaired list — **not
-    `paired`'s `index`**, which is a top-to-bottom ordinal and moves for reasons
-    that are not faults. `1-167` is the case that taught this: Plate XI's four
-    boats, where box 002 grew *upward* by 12 px and overtook 001 in the sort, so
-    every picture kept its own caption and the whole page was refused anyway. A
-    box that now starts higher genuinely does start higher; ordering is a fact
-    about geometry, and this verb is allowed to change geometry.
+    **The caption assignment must not move** (`_assignment`): `_gap` pairs by distance,
+    so growing a picture moves it toward a caption. A page where it does is put back.
     """
     ref = norm_ref(ref)
     rep: dict = {"ref": ref, "grew": 0, "unchanged": 0, "out_of_scope": 0,
@@ -1119,10 +903,6 @@ def extend_to_rects(ref: str, root: Path = Path("."),
         grown[bid] = union
 
     rep["grew"] = len(grown)
-    # `max_growth` is what separates a report from a write, so a caller that has not
-    # named one gets the measurement and nothing else. Not a default: the number is
-    # a judgement about how far a mechanical rule may move a human's rectangle, and
-    # this file is not the place that judgement is made.
     if not grown or not commit or max_growth is None:
         return rep
 
@@ -1137,9 +917,7 @@ def extend_to_rects(ref: str, root: Path = Path("."),
     save_figs(ref, out_blocks, root)
     after = _assignment(ref, root)
     if after != before:
-        # Put it back. A pairing change means a caption now belongs to a different
-        # picture, which is a claim about the book that a fringe correction has no
-        # business making.
+        # Put it back: whose caption is whose is a claim about the book.
         save_figs(ref, [{"id": b["id"], "label": b["label"], "x0": b["hpos"],
                          "y0": b["vpos"], "x1": b["hpos"] + b["width"],
                          "y1": b["vpos"] + b["height"]} for b in blocks], root)
@@ -1181,21 +959,19 @@ def score(root: Path = Path("."), model_path: str | Path | None = None,
           min_iou: float = 0.5) -> dict:
     """Compare `mz/fig/` against `gt/fig/`, per split and per class, never blended.
 
-    **Matched by area overlap**, not by y — the zone track pairs on y because zones
-    are bands, and pairing figures that way would call two side-by-side pictures one
-    match. Boxes at `min_iou` or better, greedily best-first.
+    **Matched by area overlap**, not by y as zones are, which would call two side-by-side
+    pictures one match. Each true box in turn takes its best unused prediction at
+    `min_iou` or better.
 
-    **Pictures and captions are scored separately.** They differ by an order of
-    magnitude in size, so a single figure recall would be carried by whichever class
-    is commoner and would hide a model that finds every picture and no caption.
+    **Pictures and captions are scored separately**, or a model that finds every picture
+    and no caption would hide in one figure.
 
-    **Negatives are their own bucket.** A page witnessed to have no figures is a
-    third of the eval set, and a box predicted on one is a false positive with
-    nowhere else to be counted — folding those into the picture precision would let
-    a model that hallucinates on empty pages hide behind the pages that have some.
+    **Negatives are their own bucket**: `spurious_on_empty` counts boxes predicted on a
+    page witnessed to have none, which the per-class precision leaves out.
 
-    Per split and never averaged, for `zones.score`'s reason: agreement on the
-    trained-on pages is the editor's own judgement read back.
+    Never averaged over splits: agreement on trained-on pages is the editor's own
+    judgement read back. `model_path` is only named in the report; what is scored is
+    whatever `mz/fig/` holds.
     """
     splits = load_splits(root, FIGDIR)
     rows: dict[str, dict] = {}
@@ -1251,14 +1027,12 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
                   device: str = "auto") -> dict:
     """Score a checkpoint, refuse a swapped class map, then install it.
 
-    `zones.install_model`'s shape and its reasoning: everything that makes a
-    checkpoint trustworthy is a precondition of installing it, so the checks run
-    before anything is copied and the manifest is written before the weights.
+    `zones.install_model`'s shape: the checks run before anything is copied, and the
+    manifest is written before the weights.
 
-    With two classes the permutation test degenerates to a swap test, which is
-    still worth running — `--resize new` renumbers the output layer, and a model
-    that has learned "caption" on the channel it calls "picture" scores plausibly
-    on counts while being wrong about every box.
+    The swap test is there because `--resize new` renumbers the output layer, and a model
+    whose two channels are exchanged scores plausibly on counts while being wrong about
+    every box.
     """
     import shutil
 
@@ -1316,18 +1090,16 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
 
 
 def _swap_check(sc: dict) -> bool:
-    """Would calling every picture a caption and vice versa score better?
+    """Do the two classes look swapped: plenty predicted on `train`, nothing matched?
 
-    The two-class degenerate of `zones`' permutation refusal. Read off `train`,
-    where the model has seen the answer: a correct model agrees with itself there,
-    and a swapped one disagrees with itself everywhere.
+    Read off `train`, where the model has seen the answer. The two-class case of `zones`'
+    permutation refusal.
     """
     t = sc["splits"].get("train") or {}
     g, d = t.get(GRAPHIC) or {}, t.get(FIGDESC) or {}
     if not g.get("truth") or not d.get("truth"):
         return False
     straight = (g.get("matched", 0) + d.get("matched", 0))
-    # A swapped model matches almost nothing straight while predicting plenty.
     return straight == 0 and (g.get("predicted", 0) + d.get("predicted", 0)) > 0
 
 
@@ -1337,17 +1109,11 @@ def migrate_page(ref: str, root: Path = Path("."),
                  store: str = FIGDIR) -> dict:
     """One page reduced to bounding boxes with `fig_` ids. Computes, writes nothing.
 
-    Returns `{ref, blocks, remap, before, after}` — `blocks` ready for `build_alto`,
+    Returns `{ref, blocks, remap, before, after, size}`: `blocks` ready for `build_alto`,
     `remap` the old-to-new suffix map for the page's **FigDesc** blocks alone, since
-    those are the ones a caption is keyed by, and `before`/`after` the geometry
-    as a sorted tuple so the caller can assert they match.
-
-    **The reduction changes no reader's answer, by construction.** Every consumer of
-    this store already goes through `read_blocks`, which takes `HPOS/VPOS/WIDTH/
-    HEIGHT` through `_bbox` and never looks at the polygon unless asked. 395 of the
-    store's 809 polygons are skewed quads or 5-to-9-gons that disagree with their
-    own bbox, and nothing has ever read them. So this writes down what was already
-    being read, and `after == before` is a check of that claim rather than a hope.
+    those are the ones a caption is keyed by, and `before`/`after` the sorted geometry,
+    which the caller asserts equal. Every reader takes the bbox and not the polygon, so
+    the reduction must change no reader's answer.
     """
     from .zones import raster_size
 
@@ -1376,18 +1142,8 @@ def migrate_page(ref: str, root: Path = Path("."),
 def migrate_store(root: Path = Path("."), commit: bool = False) -> dict:
     """Reduce every page of `gt/fig/` to boxes and re-mint its ids.
 
-    Report by default; `--commit` writes the 252 ALTOs. Refuses on any page whose
-    geometry would change, which is a condition the caller could not otherwise see
-    until `corpus figures` failed, by which point the store is already rewritten.
-
-    **This migration had a second half and no longer does.** The caption text sat
-    in a markdown file keyed by the very ids this re-mints, so the two were written
-    together — a store whose ids moved and a text file still keyed to the old ones
-    reconciles to nothing at all — and a mismatch between headers rewritten and
-    blocks remapped was a refusal. That file was phased out when `fig restore`
-    moved the ratified text onto the block carrying the caption's own geometry, so
-    there is no second file to keep in step and no cross-check left to make. What
-    remains is the geometry half, which is what the record is for.
+    Report by default; `--commit` writes. Refuses the whole run if any page's geometry
+    would change.
     """
     from .zones import build_alto
 
@@ -1421,22 +1177,15 @@ def validate_fig_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
                       store: str = FIGDIR) -> dict:
     """Check one page of the figure store: mechanical errors, configured warnings.
 
-    The division is `zones.validate_page`'s and means the same thing here. An
-    **error** is a fault no reading of the page could excuse; a **warning** is a
-    domain expectation about *this book*, configurable, exemptable, and never
-    gating.
+    An **error** is a fault no reading of the page could excuse; a **warning** is a
+    domain expectation about *this book*, configurable, exemptable, and never gating
+    (`zones.validate_page`'s division).
 
-    Only four things qualify as errors, and the list is short on purpose. A label
-    this store does not declare is one, because nothing could read it. A polygon
-    that is not the rectangle its own bbox claims is one, because every reader here
-    takes the bbox and the polygon would be a claim nobody consumes. A box off the
-    raster is one, because it describes a region of a page that does not exist. A
-    `ROTATION` that is not a quarter turn, or that sits on a caption, is one,
-    because the crop cannot draw it and `turns` will not guess what it meant.
-
-    Everything else — a picture overlapping a picture, a box too small to be a
-    picture, more captions than pictures — is a warning, and `zones_config.
-    fig_warnings` holds the reasoning for why the first two moved there.
+    The errors: a label this store does not declare; a box off the raster; a polygon that
+    is not the rectangle its bbox claims, since every reader takes the bbox; a `ROTATION`
+    that is not a quarter turn or sits on a caption; an exemption from a rule the config
+    does not declare; and an unexcused photograph no picture touches (`fig_ink`).
+    Everything else is a warning (`zones_config.fig_warnings`).
     """
     from . import zones_config as zc
     from .zones import _is_rectangle, raster_size
@@ -1487,19 +1236,15 @@ def validate_fig_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
         if r not in known:
             err("unknown-exemption",
                 f"{ref} exempts {r!r}, which is not a rule this config declares")
-    # An exemption carrying no reason is reported, not honoured silently. It still
-    # suppresses the gate — the human did rule — but a store that cannot tell a
-    # considered ruling from a keystroke is the thing `_rule_exempt.json`'s note
-    # exists to prevent, so the gap is surfaced rather than inherited.
+    # An exemption carrying no reason still excuses, since the human did rule, but is
+    # itself reported.
     unruled = sorted(r for r, note in exempt.items() if not str(note).strip())
     for r in unruled:
         warnings.append({"rule": "unruled-exemption", "exempted": False,
                          "detail": f"{ref} exempts {r!r} with no reason recorded"})
 
-    # The two manifest rules. **Evaluated here and not in `zc.fig_warnings`**, which
-    # is pure over the page's own blocks — this one has to read
-    # `data/pdf_images.json`, and putting I/O behind that signature would make a
-    # declarative evaluator lie about what it depends on.
+    # The two manifest rules. Here and not in `zc.fig_warnings`, which is pure over the
+    # page's own blocks, because they read `data/pdf_images.json`.
     ink = fig_ink(ref, root, store) if UNACCOUNTED_RULE in known else None
     if ink and ink["state"] in ("unaccounted", "ruled"):
         detail = (
@@ -1510,11 +1255,8 @@ def validate_fig_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
         if ink["state"] == "unaccounted":
             err(UNACCOUNTED_RULE, detail)
         else:
-            # Excused, and therefore **still reported** — as a flagged warning,
-            # since the error channel has no exempted lane. Dropping it here
-            # because a page once ruled on it is the failure `set_rule_exempt`'s
-            # docstring names: a warning that vanishes when excused leaves no way
-            # to notice the excuse has outlived the page it was written for.
+            # Excused, and **still reported** (`set_rule_exempt`), as a flagged warning,
+            # since the error channel has no exempted lane.
             warnings.append({"rule": UNACCOUNTED_RULE,
                              "detail": _ruled(detail, exempt, UNACCOUNTED_RULE),
                              "exempted": True})
@@ -1544,26 +1286,22 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
               stamp: str | None = None, drop_text: bool = False) -> dict:
     """Write one page's figure and caption boxes, atomically, and record the save.
 
-    `blocks` are `{label, x0, y0, x1, y1}` and **optionally `id`**. The durability
+    `blocks` are `{label, x0, y0, x1, y1}` and optionally `id` and `turn`. The durability
     shape is `save_zones`': copy to `.prev`, write `.tmp`, `replace()`, append to an
     append-only journal.
 
-    **An id that arrives is kept, and that is the whole reason this is not
-    `save_zones` with a different directory.** A block id's last field is the key
-    its caption text is filed under, so re-minting by position — as
-    the zone store does, harmlessly, because nothing points at a zone id — would
-    re-point every caption below an inserted figure at the wrong picture. It would
-    do so silently: the file stays well-formed, the counts still reconcile, and
-    `harness corpus figures` comes back clean because it compares *sets* of
-    suffixes, which are unchanged. `1-191` is the live case — its undeclared
-    photograph sorts above all four existing blocks.
+    **An id that arrives is kept, never re-minted by position** as the zone store does. A
+    block id's last field is the key its caption text is filed under, so re-minting would
+    silently hand every caption below an inserted figure to the wrong picture, and
+    `harness corpus figures`, which compares *sets* of suffixes, would come back clean.
 
-    **An empty page is refused**, and unlike the zone store there is no `exempt`
-    escape: the figure store's absence of a file is already the statement "no
-    figures here", read that way by `dispatch.survey`, `zones.blot_one` and
-    `lines.line_gaps` alike. Writing an empty ALTO would claim the opposite of what
-    it means. Withdrawal is `delete_figs`, and the message says so, because a human
-    deleting a page's last box in the editor arrives here with no other way out.
+    **An empty page is refused**: the store says "no figures here" by having no file, and
+    every reader takes an empty ALTO as the opposite. Withdrawal is `delete_figs`, which
+    the message names because a human deleting a page's last box in the editor arrives
+    here.
+
+    Raises too on a label outside the figure track, on a turn that is not a quarter or is
+    on a caption, and, without `drop_text`, on losing a block that holds caption text.
     """
     from .zones import build_alto, raster_size
 
@@ -1591,22 +1329,10 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
 
     p = alto_for(ref, root)
 
-    # Mint the missing ids here rather than leaving them to `build_alto`, because
-    # the high-water mark this store needs is not visible from one batch. Two ways
-    # a freed ordinal could otherwise come back: the caller dropped an id it was
-    # handed, or this very save removes the highest-numbered block. Both would let
-    # the next mint land on a number a reading still names, and a stale caption
-    # re-attaching to a new picture is the exact silent mispairing this store is
-    # built to make impossible.
-    #
-    # It is a floor, not a guarantee across time: a block deleted in one save and
-    # another added in the next can still collide. That window is *gated* rather
-    # than closed — deleting a caption block orphans its reading, `harness corpus
-    # figures` exits 1 on an orphan, and the store cannot reach the collision
-    # without a human passing through that failure and deciding what the reading
-    # was for. A persistent counter would close it and would put the store's
-    # identity in a file nothing else reads; the reconciliation is the better
-    # witness because it is the one already being run.
+    # Mint the missing ids here and not in `build_alto`, counting up from the highest on
+    # disk as well as in this batch: a number freed by this very save must not be reused,
+    # or whatever is keyed by it would attach to a new picture. Across saves this is no
+    # guarantee: a block deleted in one and another added in the next can share a number.
     from .zones import _id_ordinal
     on_disk = [b["id"] for b in read_blocks(p)] if p.exists() else []
     nxt = max((_id_ordinal(i) for i in
@@ -1617,18 +1343,9 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
             b["id"] = f"fig_{ref}_{nxt:03d}"
             nxt += 1
 
-    # **The caption text is read off the old file and carried across the rebuild.**
-    # `build_alto` mints a whole ALTO from geometry, which is right for boxes and
-    # fatal for text: once `fig restore` has run, every FigDesc carries a caption a
-    # human ratified, and a geometry save from the browser editor would delete all
-    # of them — writing a well-formed file, breaking no check at save time, and
-    # looking exactly like an ordinary save. That is the quietest destructive path
-    # in this store, so it is closed here rather than gated downstream.
-    #
-    # Carried **by block id**, never by position: the id is the key the text is
-    # filed under, and `save_figs` preserves ids for precisely this class of reason.
-    # A block whose id is gone from this save is a block the caller withdrew, so its
-    # text goes with it — that is `delete_figs`' outcome arriving one verb over.
+    # **The caption text is read off the old file and carried across the rebuild**, by
+    # block id and never by position. `build_alto` mints a whole ALTO from geometry, so
+    # without this a geometry save would silently delete every ratified caption.
     held = {}
     if p.exists():
         old = etree.parse(str(p))
@@ -1647,10 +1364,8 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
             f"not something a geometry save should do silently. Pass "
             f"`drop_text=True` if that is really meant.")
 
-    # **A turn is carried the same way, for the same reason.** A box arriving
-    # without a `turn` key keeps the one on disk — `extend_to_rects` and every
-    # other geometry-only caller would otherwise erase a human's ruling by not
-    # knowing it existed. A box arriving with `turn: None` is a caller saying
+    # **A turn is carried the same way.** A box without a `turn` key keeps the one on disk,
+    # so that a geometry-only caller cannot erase a human's ruling; `turn: None` says
     # "nobody has ruled", which is how the editor takes one back.
     on_disk_turns = turns(ref, root) if p.exists() else {}
     turn_of = {b["id"]: (b["turn"] if "turn" in b else on_disk_turns.get(b["id"]))
@@ -1700,16 +1415,12 @@ def delete_figs(ref: str, root: Path = Path("."), commit: bool = False,
                 stamp: str | None = None) -> dict:
     """Withdraw a page from the figure store: its file, its split mark, its rules.
 
-    The counterpart to `save_figs`' refusal of an empty page, and the only way to
-    say "this page has no figures after all". Same durability as a save, because
-    this is the more dangerous direction, and `--commit` is required.
+    The only way to say "this page has no figures after all", since `save_figs` refuses an
+    empty page. Writes only with `commit`, and keeps a `.prev` and a journal line as a
+    save does.
 
-    **A deleted page's captions go with it**, the text living on the blocks
-    being deleted. That is why `save_figs` refuses a *geometry* save that would
-    drop a block still holding ratified text: withdrawing a picture is this verb,
-    deliberate and `--commit`-gated, where a silent cascade out of an ordinary
-    save would be the worse outcome. The report names them and a
-    human decides.
+    **A deleted page's captions go with it**, the text living on the blocks; the report
+    counts them as `captions_orphaned`.
     """
     ref = norm_ref(ref)
     p = alto_for(ref, root)
@@ -1746,11 +1457,9 @@ def delete_figs(ref: str, root: Path = Path("."), commit: bool = False,
     return out
 
 
-# Adjudication keywords that may open a reading's `@note`. The first two are
-# terminal — the page was re-examined and the question is closed. The rest mark
-# work outstanding. Kept here so a consumer can filter on them without
-# re-deriving the vocabulary from prose. Order is longest-first so that a prefix
-# match cannot shadow a longer keyword.
+# Adjudication keywords that may open a reading's `@note`. `TERMINAL_KEYWORDS` close the
+# question; the rest mark work outstanding. Longest first, so that a prefix match cannot
+# shadow a longer keyword.
 NOTE_KEYWORDS = (
     "CONFLICT WITH THE LIST OF ILLUSTRATIONS",
     "KEYING REQUIRED",
@@ -1763,12 +1472,8 @@ TERMINAL_KEYWORDS = ("VERBATIM", "MISPRINT")
 
 
 def _page_readings(ref: str, root: Path) -> dict[str, dict]:
-    """One page's captions, off its own `gt/fig/` ALTO. `{}` for a page with none.
-
-    NFD on read, keying spec §1's form and the rule the old markdown store kept before
-    it. `save_caption_text` writes what the adjudication holds and `corpus
-    normalize` gates the store, but a normal form that depends on which writer ran
-    is exactly what folding here prevents.
+    """One page's captions, off the file `readings.fig_source` names. `{}` for a page with
+    none. A model's carry `resp`.
     """
     from .readings import GT_FIGS, LLM_FIGS, LLM_RANK, fig_source
     store = fig_source(ref, root)[0]
@@ -1793,16 +1498,15 @@ def _page_readings(ref: str, root: Path) -> dict[str, dict]:
 
 
 def _caption_text(ref: str, root: Path, store: str) -> dict[str, dict]:
-    """The captions one store's file holds for a page."""
+    """The captions one store's file holds for a page, folded to NFD (keying spec §1) so
+    the form does not depend on which writer ran."""
     p = alto_for(ref, root, store)
     if not p.exists():
         return {}
     try:
         tree = etree.parse(str(p))
     except (OSError, etree.XMLSyntaxError):
-        # Absence and unreadability are both `{}` — `read_blocks`' disposition,
-        # and for its reason: callers ask "what has been read here" and "nothing"
-        # is a legitimate answer for a store still being written.
+        # An unreadable file is `{}` like an absent one: nothing has been read here.
         return {}
     labels = _labels(tree)
     out = {}
@@ -1819,27 +1523,12 @@ def _caption_text(ref: str, root: Path, store: str) -> dict[str, dict]:
 
 
 def readings(root: Path = Path(".")) -> dict[str, dict]:
-    """Every caption in `gt/fig/`, as `{"<ref>|<zone-suffix>": record}`.
+    """Every caption a page is built from, as `{"<ref>|<zone-suffix>": record}`.
 
-    **The store holds the caption, and this is how it is read back.** It used to
-    parse a separate markdown file, which was the caption store before the adjudicated
-    text moved into the ALTO under the block that carries the caption's own
-    geometry. Both files existed for a while and **58 of the 395 captions had
-    drifted apart** — `½` against `1/2`, catalogue numbers that gained a suffix
-    letter on a re-read, `6cm.` against `6 cm.` — with the store holding the
-    adjudication and the edition serving the markdown. One caption store, keyed by
-    the block id, is what closes that.
+    `lines` keeps the printed line breaks (`block_text` says why); `text` joins them with
+    a space and leaves the hyphens at a line's end as they stand.
 
-    `lines` preserves the printed line breaks and so the printed hyphenation:
-    **31 of the 196 multi-line captions break on a hyphen and they are not the
-    same kind of hyphen** — `Leaf-Tobacco` is the book's compound and `attach-ing`
-    is a wrap artifact. Joining is a rendering decision downstream, never here.
-    `block_text` keeps the division for that reason and this preserves it.
-
-    A caption's `@note` is **not** here any more. The adjudication that produced
-    the text records its own reasoning in `review/captions/proposal.json` and
-    `review/captions/decision.json`, which is where a reader of a note should go;
-    a second copy filed beside the text would be a note that could outlive it.
+    A caption's note is in `review/captions/`, not here.
     """
     out = {}
     for ref in page_refs(root):
@@ -1852,11 +1541,8 @@ def readings_for(ref: str, root: Path = Path("."),
                  all_readings: dict | None = None) -> dict[str, dict]:
     """The captions on one page, keyed by bare zone-id suffix.
 
-    `all_readings` is a `readings(root)` a caller already holds — `reconcile` and
-    `tei generate` sweep the store once and hand it down. Without it this now
-    reads **one page's ALTO** rather than the whole caption store, which reverses
-    the old cost: the whole markdown store had to be parsed to answer about one
-    page, and a page's own file answers directly.
+    `all_readings` is a `readings(root)` a corpus sweep already holds. Without it this
+    reads the one page's file.
     """
     ref = norm_ref(ref)
     if all_readings is None:
@@ -1864,23 +1550,13 @@ def readings_for(ref: str, root: Path = Path("."),
     return {r["zone_suffix"]: r for r in all_readings.values() if r["ref"] == ref}
 
 
-# **The manifest lives in `scans.py`, and these are its names here.** It is a fact
-# about the rasters rather than about figures — `migrate`, `zones_ui` and the new
-# `scans` group all read it — and it sat in this module only because the figure
-# check was its first caller. Aliased rather than swept: one definition, one import
-# line, and every existing `figures.pdf_images` / `figures._rects_in` call site
-# keeps working, which is the whole of what a re-export is for.
+# The manifest lives in `scans.py`, being a fact about the rasters; aliased here for this
+# module's callers, like the imported `pdf_images`.
 _rects_in = _scans_rects_in
 
 
 def _ruled(detail: str, exempt: dict, rule: str) -> str:
-    """A finding's text with the ruling that excused it, where there is one.
-
-    The note travels **with the finding**, not in a file the reader has to go and
-    open, which is what makes "still reports, flagged" worth anything: an excused
-    warning that shows without its reason is indistinguishable from one nobody has
-    looked at.
-    """
+    """A finding's text with the ruling that excused it, where there is one."""
     note = str((exempt or {}).get(rule, "")).strip()
     return f"{detail} — ruled: {note}" if note else detail
 
@@ -1888,9 +1564,8 @@ def _ruled(detail: str, exempt: dict, rule: str) -> str:
 def _page_box(path: Path) -> tuple[int, int]:
     """An ALTO's declared page size, or `(0, 0)`.
 
-    **The file's own statement of which coordinate space it is in.** Every store
-    here records it, and reading it rather than assuming is what lets one check run
-    against both the legacy render's coordinates and the master's.
+    **The file's own statement of which coordinate space it is in**: read it, never
+    assume one.
     """
     if not path.exists():
         return (0, 0)
@@ -1910,25 +1585,13 @@ def _outside(rect: list[int], boxes: list[tuple[int, int, int, int]],
              pad: int, step: int = 4) -> float:
     """Fraction of `rect` lying outside every box in `boxes`, padded by `pad`.
 
-    Sampled on a grid rather than computed exactly: the boxes overlap freely, so an
-    exact answer wants a union of rectangles, and this number is **reported and
-    never gated on** — a measure that only has to be right to a percent should not
-    carry a geometry library's worth of ways to be wrong.
+    Sampled on a grid of `step` px, since the boxes overlap freely and the number is
+    **reported and never gated on**.
 
-    **The same grid, marked by slice rather than walked point by point.** This was
-    a nested `range` over the rect testing every sample against every box, and at
-    300 dpi a photograph rect is ~187,000 samples: `corpus figures` spent **33 of
-    its 34 seconds here**, over 76.7 million evaluations of the membership test.
-    Since the sample coordinates are sorted, the indices a box covers are two
-    `searchsorted` calls per axis, and marking them is one slice assignment — so
-    the work is proportional to the number of boxes rather than to the area.
-
-    `searchsorted` reproduces the old bounds exactly: `left` on the low edge gives
-    the first sample `>= g0`, `right` on the high edge the first `> g1`, which is
-    the closed interval `g0 <= v <= g1` the loop tested.
-    `test_fig_ink_geometry.py` holds the two implementations against each other on
-    randomised inputs, because "same answer, faster" is the whole claim and it is
-    not visible in any output.
+    Each box marks the samples it covers as one slice, never point by point: a photograph
+    is ~187,000 samples. `searchsorted` with `left` on the low edge and `right` on the
+    high one is the closed interval `g0 <= v <= g1`; `test_fig_ink_geometry.py` holds it
+    against the plain loop.
     """
     x0, y0, x1, y1 = rect
     xs = np.arange(x0, max(x0 + 1, x1), step)
@@ -1952,42 +1615,25 @@ def fig_ink(ref: str, root: Path = Path("."), store: str = FIGDIR,
     """Photographs the source separated out that the figure store never accounted
     for — the figure track's answer to `zones`' uncovered ink.
 
-    **Accounted for means overlapped, not contained**, and that is a measurement
-    rather than a preference. Over the 371 rects in this corpus, 255 merely
-    partially overlap their best-matching keyed box, 86 are contained by it and 17
-    contain it; the rect sits a little proud of what a human drew, by 1-3 px at the
-    median. A containment rule reports 131 findings on a store that is in fact
-    complete. Overlap reports 0, which is the truth.
+    **Accounted for means overlapped, not contained**: a rect sits 1-3 px (median) proud
+    of what a human drew, and a containment rule reports 131 findings on a store that is
+    complete.
 
-    **Computed live, with no cache.** `zones.cached_ink` exists because uncovered
-    ink is the one check that reads the raster; this one reads a small tracked JSON
-    already in memory, so a cache would buy nothing and could go stale, which is the
-    only thing it could do.
-
-    Four states, `zones._ink_verdict`'s so the two read alike:
+    Four states, as `zones._ink_verdict`'s:
 
         skip          no photos on this page, or a page box in neither space
         clean         every rect overlapped by a keyed picture
         ruled         the uncovered ones are all exempted
         unaccounted   a rect no keyed picture touches
 
-    A page carrying photos with **no figure ALTO at all is `unaccounted`, not
-    `skip`** — a photograph nobody keyed is the loudest thing this can find, and
-    filing it under "nothing to say" would lose exactly the case it exists for.
+    A page carrying photos with **no figure ALTO at all is `unaccounted`, not `skip`**.
 
-    `outside` rides alongside: the share of each rect's area beyond every keyed box.
-    **Reported, never gated**, because a rect legitimately spans several part-boxes
-    of one lettered figure and the gutter between them belongs to no box. Today 14
-    pages exceed 5 %; 13 of those are such figures.
-
-    The fourteenth is why this reports at all. `1-287`'s rect runs to x=2190 across
-    a rotated caption sitting at 2098..2206 — **the scanner put the caption's pixels
-    in the photo layer**, so on that page the rect is not the picture's extent and
-    growing the box onto it would pull the caption inside the picture. A large
-    `outside` share therefore means one of two things: a lettered figure, or a rect
-    that cannot be trusted as a boundary. Neither is a fault in the keying, which is
-    why this never gates — and the thing to watch is whether the list is still these
-    pages, not whether it is empty.
+    `outside` rides alongside: the rects whose share of area beyond every keyed box
+    exceeds `OUTSIDE_SHARE`. **Reported, never gated**, because neither cause is a fault
+    in the keying: a rect spans the part-boxes of one lettered figure and the gutter
+    between them, or the scanner put type in the photo layer. On `1-287` it put a rotated
+    caption there, so the rect is no boundary and growing the box onto it would pull the
+    caption into the picture.
     """
     ref = norm_ref(ref)
     entry = pdf_images_for(ref, root)
@@ -1998,9 +1644,7 @@ def fig_ink(ref: str, root: Path = Path("."), store: str = FIGDIR,
     path = alto_for(ref, root, store)
     blocks = read_blocks(path)
     if not path.exists():
-        # No keying at all, and the page has photographs. Every rect is unaccounted
-        # for; the page box cannot be read, so the rects are reported in the space
-        # the manifest states.
+        # No page box to read, so the rects are reported in the manifest's space.
         rects = [list(im["rect"]) for im in entry["images"]]
         return {"ref": ref, "state": "unaccounted", "space": "master",
                 "rects": len(rects), "uncovered": rects, "ruled": 0,
@@ -2047,19 +1691,16 @@ def _gap(g: dict, c: dict) -> float | None:
                 <= max(c["hpos"], g["hpos"])):
             return None
         return c["vpos"] - (g["vpos"] + g["height"])
-    # The same rule rotated: a landscape caption is set *after* its picture down
-    # the page, a rotated one *after* it across the page. Without the second
-    # half, `1-273`'s top-right plate ties at 30 px between the caption on its own
-    # right and the one belonging to the picture on its left, and document order
-    # breaks the tie the wrong way.
+    # The same rule rotated: a landscape caption is set *after* its picture down the page,
+    # a rotated one *after* it across the page. Without that, `1-273`'s top-right plate
+    # ties at 30 px between its own caption and its left neighbour's.
     if c["hpos"] < g["hpos"] or (
             min(c["vpos"] + c["height"], g["vpos"] + g["height"])
             <= max(c["vpos"], g["vpos"])):
         return None
-    # Signed separation, so a caption whose box just overlaps its picture's right
-    # edge (4 px on `1-227`) scores slightly *better* than one merely near it,
-    # rather than being ranked by a distance between origins — which put a plate's
-    # caption 1040 px away from the picture it sits on top of.
+    # Signed separation, never a distance between origins: a caption whose box just
+    # overlaps its picture's right edge (4 px on `1-227`) scores slightly *better* than one
+    # merely near it.
     return max(c["hpos"] - (g["hpos"] + g["width"]),
                g["hpos"] - (c["hpos"] + c["width"]))
 
@@ -2068,67 +1709,40 @@ def paired(ref: str, root: Path = Path("."),
            all_readings: dict | None = None) -> dict:
     """One record per figure — the picture, its caption — in reading order.
 
-    `all_readings` is passed straight to `readings_for`. It matters most to
-    `reconcile`, which already holds a `readings(root)` and then called this once
-    per figure page — 252 further whole-store sweeps, each
-    to keep one page's rows.
+    `all_readings` is passed to `readings_for`.
 
-    **The pairing is done here, once, and recorded.** `GraphicZone`↔FigDesc
-    pairing is not in the data, and every consumer that re-derives it derives it
-    differently.
+    **The pairing is done here, once.** It is not in the data; never re-derive it.
 
-    **A figure is a `GraphicZone`.** The FigDesc is its caption, not a second
-    figure, so it is a field here rather than a row — which is also why `text: ""`
-    stops being the normal case: a picture zone can never carry a reading (they
-    are keyed by FigDesc suffix), so an empty caption now
-    means `3-006`, artwork the book captions nowhere.
+    **A figure is a `GraphicZone`**, and the FigDesc is its caption, so a field here. An
+    empty caption means artwork the book captions nowhere (`3-006`), or a caption nobody
+    has read.
 
-    **The rule branches on the caption's own shape, and the book is why.** A text
-    figure sets its caption *below* the picture, landscape — `1-151`'s is 610×96.
-    A **plate sets it rotated, beside** the picture, reading bottom-to-top:
-    `1-049`'s three are 86×457, 92×506, 82×636. A below-only rule leaves every
-    plate caption unclaimed, which is exactly what it did — 19 of them over 14
-    pages, all plates. So a landscape caption is looked for below its picture and
-    a portrait one beside it, each requiring overlap on the other axis. The
-    discriminator is `width >= height`, a property of the box rather than a
-    threshold anyone has to calibrate, and it needs no prior classification of
-    the page: a mixed page pairs correctly zone by zone.
+    **The rule branches on the caption's own shape.** A text figure sets its caption
+    *below* the picture, landscape (`1-151`'s is 610×96); a **plate sets it rotated,
+    beside** the picture, reading bottom-to-top (`1-049`'s are 86×457, 92×506, 82×636).
+    `width >= height` tells them apart zone by zone, so a mixed page pairs correctly.
 
-    Overlap on the perpendicular axis is **required, not preferred**. It is what
-    keeps a two-column plate from pairing across the gutter, and on `2-085` it is
-    what stops the store's 14×38 speck of a `GraphicZone` from claiming fig. 253's
-    caption — the speck stays a captionless figure, which is a defect showing
-    rather than a defect absorbed.
+    Overlap on the perpendicular axis is **required, not preferred**, or a two-column
+    plate would pair across the gutter.
 
-    Pairing is **one-way**: several pictures may share one caption, which is what
-    the book does on 17 pages (`1-276`'s fig. 138 *a, b, c*, `2-085`'s fig. 253
-    *a, b*), and no caption is ever split between pictures.
+    Pairing is **one-way**: several pictures may share one caption (`1-276`'s fig. 138
+    *a, b, c*), and no caption is ever split between pictures.
 
-    **Order is a plain top-to-bottom, left-to-right sort of the picture boxes**,
-    and deliberately not the ALTO's document order, which eScriptorium and the
-    old figure network assigned arbitrarily. Nor is it `lines.reading_order`:
-    that bands rows on half the median *line* height, which is the right
-    tolerance for type and meaningless for artwork.
+    Order is a top-to-bottom, left-to-right sort of the picture boxes, not the ALTO's
+    document order, which is arbitrary, nor `lines.reading_order`, whose tolerance is a
+    line's height.
 
-    **`index` is a handle, not a claim about the book's own order**, because the
-    book does not always number geometrically: a rotated plate numbers as the
-    *turned* page reads (`1-227` is 2,4,1,3 upright), and `1-260` numbers its
-    tall right-hand figure 123 between two in the left column. That costs
-    nothing, since a consumer matches on the caption's printed number and uses
-    the index only to name a zone — see the removed `misordered` check at the
-    foot of `reconcile` for what happened when this was treated as a rule.
+    **`index` is a handle, not a claim about the book's own order.** A rotated plate
+    numbers as the *turned* page reads (`1-227` is 2,4,1,3 upright), and `1-260` numbers
+    its tall right-hand figure between two in the left column. So never check the pairing
+    by expecting the printed numbers to ascend: such pages all fail and none is mispaired.
 
-    `unpaired_captions` is a FigDesc no picture claimed. It should always be
-    empty — docs/apparatus.md records that all five caption-heavy pages were segmentation
-    faults and were deleted — so a non-empty list is a new fault, which is
-    exactly the signal it was supposed to be once noise stopped sharing the
-    bucket. `reconcile` reports it; nothing here refuses.
+    `unpaired_captions` is a FigDesc no picture claimed. It should always be empty, and
+    `reconcile` reports it; nothing here refuses.
 
-    **`edition/figure_numbers.json` outranks the geometry here too.** A patch names
-    which picture a printed number belongs to, and the caption printing that number
-    is then that picture's. `2-068` is the case: `by_number` honoured its patch, so
-    a reference to Fig. 240 resolved, while this kept pairing both pictures to
-    Fig. 239 and the page itself never set Fig. 240 at all.
+    **`edition/figure_numbers.json` outranks the geometry.** A patch names which picture a
+    printed number belongs to, and the caption printing that number is then that
+    picture's (`2-068`).
     """
     ref = norm_ref(ref)
     blocks = page_zones(ref, root)
@@ -2180,11 +1794,9 @@ def figure_boxes(ref: str, root: Path = Path("."),
                  all_readings: dict | None = None) -> list[dict]:
     """One record per **printed** figure on a page, top first.
 
-    `paired` returns one row per `GraphicZone`; the book does not. 16 figures in
-    this corpus are set in several boxes — `1-276`'s fig. 138 *a, b, c*,
-    `2-085`'s fig. 253 *a, b* — and the lettering that tells them apart lives
-    inside the one caption. So this folds `paired`'s rows on the caption and each
-    record is a thing the book numbers:
+    `paired` returns one row per `GraphicZone`, but a figure can be set in several boxes
+    (`1-276`'s fig. 138 *a, b, c*) lettered inside the one caption. This folds its rows on
+    the caption, so that each record is a thing the book numbers:
 
         {"key": "001",                    # the topmost picture zone's suffix
          "n": "87" | None,                # a patch's, else refs.figure_number(caption)
@@ -2194,43 +1806,24 @@ def figure_boxes(ref: str, root: Path = Path("."),
          "box": (x0, y0, x1, y1),         # union of the pictures; caption excluded
          "y": 938}                        # None box only if every zone id is dangling
 
-    **`box` excludes the caption and `y` does not, and the difference is the
-    point.** `box` is what gets cropped, and a crop wants the picture: the
-    caption is already carried as text, and on the ~19 plates whose caption is
-    set rotated beside the picture, including it would widen the crop by the
-    height of a line of type turned on its side. `y` is where the *figure* sits
-    for placement purposes, which is the top of whichever of its parts comes
-    first — the definition `generate._figures_with_geometry` has always used, and
-    it is preserved exactly so that folding that function onto this one cannot
-    move a single figure in `tei/`. Measured: the two agree on all 398 figures
-    today, a caption never being set above its picture. The byte-identical
-    regeneration is what witnesses it if that ever stops being true.
+    **`box` excludes the caption and `y` does not.** `box` bounds the pictures. `y` is
+    where the *figure* sits for placement, the top of whichever of its first member's
+    picture and caption comes first; `tei generate` places by it.
 
-    **Captionless artwork is never folded.** `3-006` and `3-007` carry a picture
-    the book captions nowhere, and an empty caption is not evidence that two such
-    pictures are one figure, so each keys on its own zone id instead. That is the
-    same reasoning as `paired`'s `text: ""` note, one level up.
+    **Captionless artwork is never folded**: an empty caption is not evidence that two
+    pictures are one figure, so each keys on its own zone id.
 
-    `key` is the topmost picture's zone suffix, which is what names the crop.
-    Deliberately not the figure number — plate figures restart at 1 on every
-    plate and collide with the text-figure series, 10 figures print no number at
-    all, and a number is a *reading* of the caption where a zone id is the
-    store's own foreign key, the one `save_figs` preserves where `zones.save_zones`
-    re-mints. Deliberately not a page-local ordinal either: `docs/apparatus.md`
-    records that shape failing twice, the zone count not being the figure count
-    in either direction.
+    `key` is the topmost picture's zone suffix, the foreign key `save_figs` preserves.
+    Never the figure number: plate figures restart at 1 on every plate, some figures
+    print none, and a number is a *reading* of the caption. Nor a page-local ordinal: see
+    `docs/apparatus.md`.
 
-    `all_readings` is a `readings(root)` a caller already holds, handed down to
-    `paired` — the same `idx=` idiom `readings_for` documents, extended one rung
-    because `generate` is the sweep that needed it: without it a 691-page run
-    re-reads the whole caption store 691 times.
+    `all_readings` is handed down to `paired`.
     """
     ref = norm_ref(ref)
     boxes = {b["id"]: b for b in page_zones(ref, root)}
-    # A patch outranks the caption's own number here as it does in `by_number`:
-    # `1-037`'s map prints "Fig. 1." after its title, the caption parses no
-    # number, and without this the page itself set the figure unnumbered while
-    # every reference to Fig. 1 resolved.
+    # A patch outranks the caption's own number here as it does in `by_number`: `1-037`'s
+    # map prints "Fig. 1." after its title, where no number parses.
     patch_n = {k: str(p["n"]) for p in number_patches(root)
                if norm_ref(p.get("ref", "")) == ref for k in p.get("keys") or []}
     groups: dict[str, list[dict]] = {}
@@ -2243,8 +1836,7 @@ def figure_boxes(ref: str, root: Path = Path("."),
     for members in groups.values():
         pics = [boxes[m["zone_id"]] for m in members if m["zone_id"] in boxes]
         first = members[0]
-        # `y` exactly as the generator has always computed it: over the first
-        # member's own picture and caption zones, not over the union.
+        # Over the first member's own picture and caption zones, not over the union.
         tops = [boxes[z]["vpos"] for z in (first["zone_id"], first["caption_zone"])
                 if z in boxes]
         rec = {
@@ -2266,30 +1858,20 @@ def figure_boxes(ref: str, root: Path = Path("."),
     return sorted(out, key=lambda f: f["y"])
 
 
-#: Fallback for `figures.float_min_residual` when the book's config omits it.
-#: **A knob, not a discovery** — the real one lives in `config/zones.json`,
-#: because it is a fact about how a particular book sets its pictures and this
-#: pipeline is meant for more than one. A default here only keeps a config that
-#: predates the key working.
+#: Fallback for `figures.float_min_residual` when the book's `config/zones.json` omits it:
+#: the share of the measure that must stay free beside a figure for it to float.
 FLOAT_MIN_RESIDUAL = 0.33
 
 
 def layout(ref: str, root: Path = Path(".")) -> dict:
     """The page's figures with their placement relative to the text column.
 
-    **The column is read, not measured, and that is what makes this cheap.**
-    `zones.measure_frame` derives a column from the page's ink, which costs a
-    raster decode and can fall back; but every zone a human keys is drawn against
-    the configured column, so the answer is already in `gt/zones/`. Measured over
-    all **719 keyed pages: every page's zones share exactly one `(x0, x1)`**, and
-    its width is exactly the part's configured measure. So one zone is the whole
-    answer, no pixels are opened, and the reading view can call this per request.
+    **The column is read, not measured**: every zone on a keyed page is drawn against the
+    configured column and shares its `(x0, x1)`, so the first zone answers and the reading
+    view can call this per request without opening pixels.
 
-    `source` is `"zones"` or `"none"`, decided by whether the page has zones at
-    all — **never by whether it is a plate.** 113 of the 115 exempt pages have
-    none, which is right (a plate has no prose to wrap), but `1-245` and `1-316`
-    do, and a rule keyed on plate-hood would get those two wrong in a way nothing
-    would notice.
+    `source` is `"zones"` or `"none"`, decided by whether the page has zones at all,
+    **never by whether it is a plate**.
 
     Per figure, on top of `figure_boxes`:
 
@@ -2300,23 +1882,17 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
         parts       one entry per keyed picture, each with its own left_frac,
                     width_frac and overflows
 
-    **`side` is the group's and the sizes are the parts'.** A figure is one block in
-    the flow and floats as one, but its pictures keep their own widths: the store
-    spells a lettered figure as several boxes under one caption, `write_crops` cuts
-    one image per box, and sizing every one of them by the union stretches the
-    narrow ones. Measured here: 24 of the 32 parts across 16 multi-part groups, the
-    worst `2-085`'s fig. 253 at x3.95. The union survives for ordering and for
-    `side`, and is not a size.
+    **`side` is the group's and the sizes are the parts'.** A figure floats as one block,
+    but `write_crops` cuts one image per box, and sizing each by the union would stretch
+    the narrow ones (`2-085`'s fig. 253 by x3.95).
 
-    `side` is `full` when the residual gutter is under `FLOAT_MIN_RESIDUAL` of
-    the measure — what is left could not hold a line of type — and otherwise the
-    side with the smaller gutter, ties left.
+    `side` is `full` when the residual gutter is under the book's `float_min_residual` of
+    the measure, too narrow for a line of type, and otherwise the side with the smaller
+    gutter, ties left.
 
-    **What this reproduces is where the box sat, which is not the same as knowing
-    the print wrapped text around it.** Zones are always the full measure, so the
-    store cannot witness a wrap; a figure that sat in the left half of the
-    measure is evidence for floating it left and no more than that. The reading
-    view marks it as such rather than presenting recovered layout.
+    **This reproduces where the box sat, not that the print wrapped text around it.**
+    Zones are always the full measure, so the store cannot witness a wrap, and the reading
+    view must not present one as recovered.
     """
     from . import zones_config as zc
     from .readings import zone_source
@@ -2326,13 +1902,9 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
     zs = read_zones(ref, root, store=zone_source(ref, root)[0])
     if not zs:
         return {"ref": ref, "column": None, "source": "none", "figures": figs}
-    # Read off the raw config rather than through `load_config`, which validates
-    # the whole document and raises `ConfigError` — a `ValueError` subclass — for
-    # defects that have nothing to do with this number. Going through it would
-    # mean an unrelated typo in `types` silently reverted the threshold to the
-    # module default, which is precisely the quiet decision this project refuses.
-    # A presentation default is not worth refusing to render a page over, so a
-    # missing key falls back; a *malformed* one does not, and says so.
+    # Off the raw config: `load_config` raises `ConfigError`, a `ValueError`, for unrelated
+    # defects, which would silently revert this to the default. A missing key falls back;
+    # a *malformed* one raises.
     residual = FLOAT_MIN_RESIDUAL
     try:
         raw = zc.raw_config(root)
@@ -2367,26 +1939,14 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
         lo, hi = max(x0, cx0), min(x1, cx1)
         width = max(0, hi - lo)
         gl, gr = lo - cx0, cx1 - hi
-        # `side` is the **group's**, from the union, and stays that way: a figure is
-        # one block in the flow and floats as one, whatever its parts do inside it.
         side = ("full" if (measure - width) / measure < residual
                 else "left" if gl <= gr else "right")
-        # `parts` is each keyed picture's own share of the measure. **The size comes
-        # from the part and never from the union**, which is `write_crops`' rule one
-        # layer up: a bounding box over boxes a human drew separately "is a region
-        # no human drew", and `1-276`'s fig. 140 has its two boxes stacked at
-        # different widths. `write_crops` cuts per picture, so a renderer sizing
-        # every crop by the group's union scales the narrow ones up to it —
-        # measured over this store, 24 of the 32 parts in 16 multi-part groups,
-        # worst `2-085` fig. 253 at x3.95, a 304 px woodcut drawn 1202 px wide.
         parts = [{"zone_id": z, **place(boxes[z]["hpos"],
                                         boxes[z]["hpos"] + boxes[z]["width"])}
                  for z in f["zone_ids"] if z in boxes]
         # **A turned picture is as wide on screen as its box is tall**, because
-        # `write_crops` stood it up. Sized by its box's width it would be drawn at
-        # the height of a sideways plate squeezed into the width of one. Where it
-        # sits stays the box's, and so does `left_frac`: the turn changes the
-        # picture, not where the page put it.
+        # `write_crops` stood it up. `left_frac` stays the box's: the turn does not change
+        # where the page put it.
         sideways = {z for z in f["zone_ids"]
                     if z in boxes and turned.get(z) in (90, 270)}
         for pt in parts:
@@ -2407,31 +1967,20 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
 def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
     """`{printed number: [{"ref", "key"}, …]}` over the whole figure store.
 
-    The List of Illustrations names a figure by its printed number and says
-    nothing about where it is; `figure_boxes` knows where every figure is and
-    what number its caption carries. This is the join, and it is what lets the
-    LoI's entries link to the pictures they describe.
+    What lets the List of Illustrations, which names a figure only by its printed number,
+    link to the picture.
 
-    **A list per number, never one entry.** Plate figures restart at 1 on every
-    plate and so collide with the text-figure series outright, which is the same
-    reason `figure_boxes` keys on a zone suffix rather than a number. A caller
-    that wants a link takes the single-element case and prints plain text
-    otherwise — resolving a two-element list to one would be inventing the
-    answer the collision is telling it nobody has.
+    **A list per number, never one entry.** Plate figures restart at 1 on every plate and
+    collide with the text-figure series. A caller links the single-element case and prints
+    plain text otherwise; never pick one of two.
 
-    Numbers are the caption's own, as `refs.figure_number` read them, and are
-    kept as strings for that reason: `figure_boxes` does not parse them into
-    integers and neither does this.
+    Numbers are strings, as `refs.figure_number` read them off the caption.
 
-    **Then `edition/figure_numbers.json` overrides, because a printer who set a page
-    his own way is not a rule to be widened.** Three figures in this corpus have
-    no derivable number — the map on `1-037`, whose number is set after the title,
-    and `2-068`'s 239 and 240, two pictures above two stacked captions that the
-    pairing would read as one two-box figure. Bending either derivation to admit
-    them would mis-fire on every leaf that is ordinary; a human names them instead,
-    and `paired` honours the patch for the same reason this does. A patch
-    **replaces** its number's derived entries rather than joining them, so a number
-    a rule already got half-right does not end up ambiguous by being corrected.
+    **Then `edition/figure_numbers.json` overrides**, for a page the printer set his own
+    way: `1-037`'s number after the title, `2-068`'s two pictures above two stacked
+    captions. Widening a derivation to admit those would misfire on ordinary leaves. A
+    patch **replaces** its number's derived entries, or a corrected number would be
+    ambiguous.
     """
     out: dict[str, list[dict]] = {}
     for ref in page_refs(root):
@@ -2448,10 +1997,8 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
 def number_patches(root: Path = Path(".")) -> list[dict]:
     """`edition/figure_numbers.json`'s entries, or none if the file is absent.
 
-    An editor's table, not a derivation: each entry says which zones on which
-    leaf a printed figure number names, and `why` records what the rule saw
-    instead. Absent is empty rather than an error — a corpus whose printers
-    behaved needs no patches, and this reads as a store like any other.
+    An editor's table, not a derivation: each entry says which zones on which leaf a
+    printed figure number names, and `why` records what the rule saw instead.
     """
     return _number_table(root).get("figures") or []
 
@@ -2460,10 +2007,8 @@ def unnumbered(root: Path = Path(".")) -> list[dict]:
     """`edition/figure_numbers.json`'s `unnumbered` list: artwork the book numbers
     nowhere, each entry naming its leaf and zones and saying `why`.
 
-    The table's other half. A patch says *which* number a picture is; this says
-    the picture has none, which is an answer and not a parse that failed — so
-    the generator stops asking about it. `3-006`'s and `3-007`'s kinship charts
-    are the case: set in type, titled inside the box, numbered nowhere.
+    That is an answer and not a parse that failed, so the generator stops asking about it
+    (`3-006`'s kinship charts).
     """
     return _number_table(root).get("unnumbered") or []
 
@@ -2478,11 +2023,8 @@ def _number_table(root: Path) -> dict:
 def check_number_patches(root: Path = Path(".")) -> list[dict]:
     """What is wrong with the patch table, as a list of rows; empty is clean.
 
-    **A patch asserts a fact about `gt/fig/` and so must fail rather than go
-    stale.** Its whole licence is that a human looked at the leaf; re-box that
-    leaf and the zone it names may be gone, at which point the entry is a claim
-    about a page that no longer exists. So the zones are checked against the
-    store on every run, the same reason `#gt` and `#mz` are re-derived.
+    **A patch must fail rather than go stale**: re-boxing its leaf may remove the zone it
+    names, so the zones are checked against the store on every run.
     """
     bad = []
     for p in number_patches(root):
@@ -2521,18 +2063,12 @@ def _match_key(s: str) -> str:
     """A caption reduced for matching a printed list's abbreviated version of it
     against the keyed one under the picture.
 
-    **Combining marks come off, and that is a matching device rather than a
-    claim about a glyph**: the List of Illustrations sets Plate I's village as
-    `Nuˊnligren` where the under-figure caption has `Nuˊnlig̣ren`, one place
-    named twice by one printer. The fold lives inside one comparison and reaches
-    no store.
+    **Combining marks come off as a matching device, not a claim about a glyph**: the List
+    of Illustrations sets Plate I's village as `Nuˊnligren` where the caption has
+    `Nuˊnlig̣ren`. The fold lives inside one comparison and must reach no store.
 
-    **Nothing here knows what book this is.** An earlier version stripped a
-    leading `Fig. N.` from the caption, which is this book's convention and
-    another book's mistake; it turned out to be unnecessary, since the list's
-    segment is a substring of the fuller caption either way. Removing it costs
-    nothing — still 35 of 35 — and takes the last book-specific token out of the
-    match.
+    Nothing here is one book's convention: a leading `Fig. N.` need not be stripped, since
+    the list's segment is a substring of the caption either way.
     """
     s = unicodedata.normalize("NFD", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
@@ -2543,37 +2079,21 @@ def by_plate(plates: list[dict], root: Path = Path(".")) -> dict[str, dict]:
     """`{plate number: {"ref", "keys"}}` — where each plate actually is, `keys`
     being every picture zone on that leaf, in printed order.
 
-    **The one thing that locates a plate, and it has to be derived.** A plate is
-    an inserted leaf carrying no folio and no number of its own on the page; the
-    printed list gives it a roman numeral and an "Opp. page", and the figure
-    store gives every picture on every leaf. Nothing joins them but the caption
-    the printer set twice — abbreviated in the list, in full under the picture.
+    A plate's leaf carries no folio and no number. What joins it to the printed list is
+    the caption the printer set twice, abbreviated in the list and in full under the
+    picture.
 
-    `plates` is passed in rather than read, so this module keeps its back to the
-    apparatus stores: `resolve_figures` takes both sides the same way and for
-    the same reason.
+    `plates` is passed in, so this module reads no apparatus store.
 
-    **Every segment must be found, and exactly one leaf must qualify.** A plate
-    naming three villages must find all three on one page. Anything looser
-    matched `1-227` and `1-231` to each other's plates on a shared word, and
-    anything that resolves to two leaves resolves to none — the caller links
-    what is here and prints the rest plain, since a picture shown under the
-    wrong plate is worse than a plate with no picture.
+    **Every segment must be found, and exactly one leaf must qualify.** Anything looser
+    matches `1-227` and `1-231` to each other's plates on a shared word. A plate that fits
+    two leaves is left out: a picture under the wrong plate is worse than none.
 
-    Order inside a leaf is `in_printed_order`'s: a rotated plate numbers as the
-    turned page reads, and `1-049` runs 3, 1, 2 down the paper.
+    Order inside a leaf is `in_printed_order`'s.
 
-    **Why not compute the leaf from the stated folio instead**, which looks like
-    less machinery: because it is both less general and less right. The printed
-    list's numbers do follow a parity rule here — an odd "Opp. page" is the leaf
-    the plate faces, an even one the leaf before it — but that rule is an
-    empirical property of *this* volume, where this match knows nothing about any
-    book. Scored against this function over the 35: parity gets **21 right, 8
-    wrong and 6 unresolved**. The 8 are the dangerous kind — it puts Plate VI on
-    `1-123`, which is Plate V's leaf, and Plate VII on `1-129`, which is Plate
-    VI's — a confident answer under the wrong caption. The 6 include every plate
-    in parts 2 and 3, whose facing folio no page has yet witnessed; a caption
-    needs no folio index and reaches them all.
+    **Never compute the leaf from the list's "Opp. page" instead.** Its parity rule is a
+    property of this volume, and against this match over the 35 plates it gets 21 right,
+    8 wrong and 6 unresolved: Plate VI lands on `1-123`, which is Plate V's leaf.
     """
     from .text import held
     captions = readings(root)
@@ -2594,13 +2114,8 @@ def by_plate(plates: list[dict], root: Path = Path(".")) -> dict[str, dict]:
         ref = hits[0]
         out[str(p.get("number"))] = {
             "ref": ref,
-            # **Every picture on the leaf, not every figure.** `key` names the
-            # topmost box of a folded record, so keying on it showed one part of
-            # a multi-box plate and silently dropped the rest — Plate V is two
-            # boxes under one caption and linked as one. The consumers all take
-            # `ref/key` as a handle on a *crop*, which is a zone, so the leaf's
-            # zone suffixes are what it owes them; the folding stays where it
-            # belongs, in ordering the figures and in what a caption covers.
+            # **Every picture on the leaf, not every figure**: consumers take `ref/key`
+            # as a handle on a *crop*, and Plate V is two under one caption.
             "keys": [k for f in in_printed_order(figure_boxes(ref, root))
                      for k in crop_keys(f)],
         }
@@ -2610,30 +2125,19 @@ def by_plate(plates: list[dict], root: Path = Path(".")) -> dict[str, dict]:
 def in_printed_order(figs: list[dict]) -> list[dict]:
     """The page's figures in the order the book numbers them, where it can be.
 
-    `figure_boxes` sorts by position, which is right for placing a figure in
-    prose and wrong for showing a page's figures in succession: **a rotated
-    plate numbers as the turned page reads.** `1-049` runs 3, 1, 2 down the
-    sheet and `1-227` runs 2, 4, 1, 3 — 20 of the 115 exempt pages present their
-    figures in an order the book does not use, so position would show a reader
-    Fig. 3 first on a page whose own caption says Fig. 1.
+    `figure_boxes` sorts by position, which is wrong for showing a page's figures in
+    succession: **a rotated plate numbers as the turned page reads**, and `1-049` runs 3,
+    1, 2 down the sheet.
 
-    **Only when every figure on the page prints a number**, because a partial
-    ordering would have to decide where the unnumbered one goes, and there is
-    nothing to decide it with. `1-215` is the live instance and keeps its
-    geometric order. Same discipline as everywhere else here: the rule takes what
-    is mechanical and declines the rest rather than inventing a tiebreak.
-
-    Not a reading, and not a claim about the sheet: the printed numbers are the
-    book's own sequence, read off captions a human keyed.
+    **Only when every figure on the page prints a number**: nothing says where an
+    unnumbered one goes (`1-215`), and the page then keeps its order by position.
     """
     if not all(f.get("n") for f in figs):
         return list(figs)
     try:
         return sorted(figs, key=lambda f: int(f["n"]))
     except (TypeError, ValueError):
-        # A book whose figure numbers are not integers ("12a", "IV"). Position is
-        # the honest fallback; guessing a collation order for arbitrary strings
-        # would be a rule about one book's numbering pretending to be general.
+        # Numbers that are not integers ("12a", "IV"): position, never a guessed collation.
         return list(figs)
 
 
@@ -2643,27 +2147,17 @@ def resolve_figures(handles: list[dict], figs: list[dict]) -> list[dict]:
     `handles` is `tei_html`'s `[{n, i}]` in document order; `figs` is `layout`'s
     list. Returns one row per handle, `figure` being the matched record or None.
 
-    **`@n` first, because a printed number is the book's own handle**, and it is
-    matched only when it identifies exactly one figure on the page. Over Bogoras
-    no page has two figures sharing a number; a book where one does gets an
-    unresolved row naming the collision rather than the first of the pair.
+    **`@n` first**, matched only when it identifies exactly one figure on the page; two
+    figures sharing a number give an unresolved row naming the collision.
 
-    **The unnumbered fall back to document order, and only while there is one of
-    them on the page.** The generator emits a numberless caption as a bare
-    `<figure/>` with no attribute at all, so order is the only handle left. With
-    one such figure the question does not arise. With two this refuses instead
-    of pairing them off in the order they happen to appear.
+    **An unnumbered figure is matched only while the page has one of them.** The generator
+    emits it as a bare `<figure/>`, so document order is the only handle, and with two
+    this refuses.
 
-    **Anything unresolved shows as a marked gap.** Never "the next unused crop":
-    a wrong picture under a right caption is precisely the fluent nonsense this
-    project is built against, and it is invisible — the caption reads correctly
-    and the image is simply of something else. An unresolved figure is a question
-    on the page, and a question is what a human answers. That is the division
-    throughout: the rule takes what is mechanical and hands over what is not.
+    **Anything unresolved shows as a marked gap, never "the next unused crop"**: a wrong
+    picture under a right caption is invisible.
 
-    One function because the reading view and `corpus figures`' gate both need
-    this answer, and two implementations of it could disagree about a page while
-    each looked right on its own.
+    The reading view and `corpus figures`' gate must both use this one function.
     """
     by_n: dict[str, list[dict]] = {}
     for f in figs:
@@ -2671,16 +2165,12 @@ def resolve_figures(handles: list[dict], figs: list[dict]) -> list[dict]:
             by_n.setdefault(f["n"], []).append(f)
     unnumbered = [f for f in figs if not f["n"]]
 
-    # More than one numberless figure on a page: document order is not trusted
-    # as a handle. Refuse the lot.
     ambiguous = len([h for h in handles if not h["n"]]) > 1 or len(unnumbered) > 1
 
     out, used = [], 0
     for h in handles:
         if h["n"]:
             hit = by_n.get(h["n"]) or []
-            # Two figures sharing a printed number on one page is a store defect,
-            # not something to break a tie in. Report it unresolved and say why.
             match = hit[0] if len(hit) == 1 else None
             why = "" if match else ("no figure with this number" if not hit
                                     else f"{len(hit)} figures share n={h['n']}")
@@ -2701,20 +2191,10 @@ def resolve_figures(handles: list[dict], figs: list[dict]) -> list[dict]:
 def reconcile(root: Path = Path("."), tick: Callable | None = None) -> dict:
     """Check `gt/fig/` against itself and against the source PDF's photographs.
 
-    Empty `missing` is the invariant: a FigDesc block carrying no caption text is
-    a caption nobody has read, and `fig restore` is what fills it.
-
-    **There is no `orphan` any more, and its removal is the point of the
-    retirement.** It meant "a reading whose zone is gone" and it was the other
-    half of a cross-check between two stores — a markdown file held the text,
-    this store held the geometry, and either could name a block the other did not.
-    The text now lives on the block, so a caption cannot outlive the thing it
-    captions and the list could only ever be empty. A check that cannot fail is a
-    clean bill of health nobody issued, so it is gone rather than reassuring.
-
-    What that cross-check was really guarding is now guarded by construction, and
-    by `save_figs`, which refuses a geometry save that would drop a block holding
-    ratified text.
+    Empty `missing` is the invariant: a FigDesc block carrying no caption text is a
+    caption nobody has read, and `fig restore` is what fills it. The converse, a caption
+    whose zone is gone, cannot arise: the text lives on the block, and `save_figs` refuses
+    a save that would drop one holding text.
     """
     from .parallel import ptrack
 
@@ -2745,14 +2225,9 @@ def reconcile(root: Path = Path("."), tick: Callable | None = None) -> dict:
     seen_refs = {r["ref"] for r in known.values()}
     keyed_refs = set(fig_refs(root))
 
-    # The third store, and the only one of the three no person and no model wrote:
-    # the source PDFs' own image placements. `unaccounted` is the gate — a
-    # photograph the book contains and this store does not mention. `unkeyed` is a
-    # page carrying photographs with no figure ALTO at all, which is the same fault
-    # one level up and is listed separately so the fix is obvious. `line_art` is
-    # the reverse direction and **never gates**: a keyed picture the PDF did not
-    # separate out is line work the scanner left in the bitonal master, which is
-    # ordinary.
+    # The source PDFs' own image placements, which no person and no model wrote.
+    # `unaccounted` is the gate: a photograph this store does not mention. `unkeyed` is
+    # the same fault on a page with no figure ALTO at all.
     manifest = pdf_images(root)
     unaccounted, unkeyed, loose = [], [], []
     rects_total = 0
@@ -2769,10 +2244,9 @@ def reconcile(root: Path = Path("."), tick: Callable | None = None) -> dict:
             unaccounted += [f"{ref}|{r[0]},{r[1]}" for r in ink["uncovered"]]
         loose += [f"{ref}|{o['share']:.2f}" for o in ink["outside"]]
 
-    # The reverse direction, counted and not listed: a keyed picture no photo rect
-    # overlaps is line work the scanner left in the bitonal master. Ordinary, so it
-    # is a number rather than a worklist. (`read_blocks` directly, because `zones`
-    # the module function is shadowed here by `zones` the counter.)
+    # The reverse direction, counted and **never gated**: a keyed picture no photo rect
+    # overlaps is line work the scanner left in the bitonal master, which is ordinary.
+    # (`read_blocks` directly, because the counter `zones` shadows the function.)
     line_art = 0
     for ref in sorted(keyed_refs):
         entry = manifest.get(ref) or {}
@@ -2799,54 +2273,17 @@ def reconcile(root: Path = Path("."), tick: Callable | None = None) -> dict:
         "line_art_pictures": line_art,
         "loose_boxes": loose,
         "missing": missing,
-        # A caption no picture claimed. Reported rather than gated: `missing` is a
-        # fact about the store's own contents, where this is a *geometric* reading
-        # of it and `paired`'s rule is the only witness against it. It should
-        # always be empty — see `paired`.
+        # A caption no picture claimed. Reported rather than gated: `paired`'s geometric
+        # rule is the only witness against it.
         "unpaired_captions": unpaired,
     }
-# A `misordered` column was built here and removed, and the reasoning is worth
-# keeping because it looks like a free second witness and is not. It checked
-# `paired`'s geometric order against the figure numbers the captions themselves
-# print, expecting them to come out ascending. Over the corpus it reported 19
-# pages, and **not one was a pairing error** — every pairing on the five worked
-# through by hand (`1-227`, `1-049`, `1-117`, `1-260`, `2-181`) is right. What it
-# had found was two properties of the book:
-#
-#   * a **rotated plate numbers in rotated reading order**. `1-227` reads
-#     `2,4,1,3` upright and `1,2,3,4` once the page is turned to read its own
-#     bottom-to-top captions;
-#   * the book does not always number geometrically at all. `1-260` numbers the
-#     tall right-hand figure 123, between two figures in the left column.
-#
-# So the check cannot separate a pairing error from a page set that way, and its
-# whole output was permanent known-false rows in a report whose value is that
-# `missing` and `orphan` are empty. Signal buried by noise, in the one place the
-# noise could not be reduced.
-
-
-# `graphic_zones`, `snapshot` and `caption_crops` lived here and were removed: no
-# caller anywhere in the package, the tools, or the skills, and `caption_crops` was
-# referenced only inside a comment in `lines.py`. They were written against a figure
-# build that does not exist yet; when it does, it will want its own crop geometry
-# rather than these, and git has them either way. `caption_blocks` went with them —
-# `snapshot` and `caption_crops` were its only callers.
-#
-# `fig_refs` and `alto_for` look like they belong to the same dead cluster and do
-# not: `reconcile()` above calls both, and `reconcile` is reachable as
-# `harness corpus figures`.
 
 
 # ---------------------------------------------------------------------------
 # Caption crops
 #
-# Crops are taken from the FigDesc **zone box**. There is nothing else left to
-# crop from — the per-line boxes are gone with the TextLines — but the zone box
-# was the right unit anyway: the line segmentation used to drop whole printed
-# lines (on `1-146` it lost "Boot of Curried Reindeer-Skin." out of the middle of
-# fig. 27's caption), and a zone crop keeps a dropped line visible where a line
-# crop would reproduce the loss. This is the path back to the page when a reading
-# is in doubt.
+# Crops are taken from the FigDesc **zone box**, never from a line segmentation, which
+# drops whole printed lines (`1-146`, fig. 27) and would hide the loss.
 
 SHEET_W = 1800    # composite sheet width
 GUTTER = 14       # vertical space between strips
@@ -2858,9 +2295,8 @@ FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 def _scale_for(alto_page, image_size) -> tuple[float, float]:
     """Ratio between the ALTO's coordinate space and the raster's.
 
-    Returns (1.0, 1.0) once the two agree. Deriving this rather than assuming
-    it means crops are correct whether or not the coordinate rescale has run,
-    and it never hardcodes 2 — no page is exactly double (see docs/rasters.md).
+    (1.0, 1.0) where the two agree. Always derived, never a hardcoded 2: no page is
+    exactly double (see docs/rasters.md).
     """
     aw = float(alto_page.get("WIDTH"))
     ah = float(alto_page.get("HEIGHT"))
@@ -2869,36 +2305,16 @@ def _scale_for(alto_page, image_size) -> tuple[float, float]:
 
 CROPDIR = "scans/fig-crops"
 
-#: Where a human's version of a picture goes, and the whole reason it is a
-#: *separate, tracked* directory rather than an edit in place.
+#: Where a human's version of a picture goes. A *separate, tracked* directory: a
+#: touched-up figure left in `scans/fig-crops/`, which is derived and ignored, would be
+#: destroyed by the next `fig crops --force`.
 #:
-#: `scans/fig-crops/` is derived: `fig crops --force` rewrites every file in it
-#: and it is gitignored, so a touched-up figure left there would be destroyed by
-#: the next rebuild with no copy anywhere. That is this repository's one
-#: catastrophic failure re-enacted — 17 of 20 hand-keyed pages were once
-#: replaced by export shells because a file's role lived only in the name of the
-#: directory holding it. The rule that came out of it holds here unchanged:
-#: **a store's name is its role, and nothing writes through a view.**
+#: Under `edition/`, not `gt/`: `gt/` is the artifact reproduced, and an enhanced figure
+#: is an improvement on what the page shows.
 #:
-#: **Under `edition/`, not `gt/`.** This lived in `gt/` on the argument that
-#: "`gt/` is what a human has been through", which is true of a retouched crop and
-#: is not what the rank means: `gt/` is the artifact reproduced or annotated, and
-#: an enhanced figure is an improvement on what the page shows — the one direction
-#: that rank excludes. The tracked-and-never-rebuilt property that made this a
-#: store in the first place is an argument about the store, not the rank, and
-#: survives the move unchanged.
-#:
-#: Named `fig-img/` and deliberately not `figs/`, which sat one character from
-#: the `gt/fig/` geometry store — the same near-miss `_exempt.lst` /
-#: `_exempt.json` was renamed to avoid. Out from under `gt/` the collision is gone
-#: and the name is kept anyway: it still says what the files are, and renaming a
-#: store twice in one move is how a path in a doc goes stale.
-#:
-#: Enhancement is **manual by design**. Nothing in this module sharpens,
-#: denoises, upscales or otherwise improves a picture: a crop is the pixels the
-#: raster has inside a box a human drew. An enhanced figure is a new artefact
-#: somebody made and vouches for, so it arrives as a file in a tracked store,
-#: not as a filter in a pipeline.
+#: Enhancement is **manual by design**. Nothing in this module may sharpen, denoise or
+#: upscale: a crop is the pixels the raster has inside a box a human drew. An enhanced
+#: figure is a new artefact somebody made and vouches for.
 FIG_IMG = "edition/fig-img"
 
 
@@ -2906,9 +2322,8 @@ def crop_source(ref: str, key: str, root: Path = Path(".")) -> tuple[Path, str]:
     """Where one figure's picture comes from, and whose it is.
 
     Returns `(path, rank)` — `"ed"` for a human's file in `edition/fig-img/`, `"mz"`
-    for the machine crop. The human file wins, exactly as `ocr/` resolves over
-    `gt/ocr/` and `mz/ocr/`, and for the same reason: a reader wants the best
-    available version and every consumer must resolve it the same way.
+    for the machine crop. The human file wins, and every consumer must resolve a picture
+    through this.
 
     The path is returned whether or not it exists; the caller reports a missing
     machine crop as a build that has not run.
@@ -2923,10 +2338,8 @@ def crop_source(ref: str, key: str, root: Path = Path(".")) -> tuple[Path, str]:
 def crop_name(ref: str, key: str, root: Path) -> str:
     """The filename one figure's crop takes. `1-151`, `001` -> `chukchi-1-151-001.png`.
 
-    One function because three callers need to agree exactly — the writer, the
-    farm's membership computation, and the route that serves them — and a name
-    re-derived per caller is the drift this module's `read_blocks` docstring
-    already records the cost of.
+    One function because the writer, the farm's membership computation and the route that
+    serves them must agree exactly.
     """
     return f"{stem_for(ref, root)}-{key}.png"
 
@@ -2935,45 +2348,19 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
                 scans: str = "scans", force: bool = False) -> list[dict]:
     """Crop every printed figure on one page out of its raster. Returns the records.
 
-    **Pad 0 — the declared box and not a pixel more.** This is the blot's rule,
-    and `docs/pipeline.md` records why it is the blot's rule: the pad was
-    "rejected precisely because body text sits hard against an inset figure on
-    `1-283`". A pad would pull prose into the crop on every page shaped like that
-    one. Note this is the opposite choice from `lines.line_box`, which pads
-    (`PAD_X = 56`) on purpose — a line crop exists for a human to read *in
-    context*, and a figure crop exists to be the figure.
+    **Pad 0, the declared box and not a pixel more**: body text sits hard against an
+    inset figure on `1-283` (`docs/pipeline.md`).
 
-    **One crop per declared `GraphicZone`, never a union of several.** A union was
-    tried first, on the reasoning that the book calls `1-276`'s fig. 140 one
-    figure and letters its parts inside a single caption — and the area cost
-    looked negligible, the worst union being 1.75× its parts. Looking at the
-    output is what refuted it: fig. 140's two boxes are stacked at different
-    widths, so their bounding rectangle spans the text column beside the upper
-    one and the crop came out with six lines of body prose in it. **1.75× of
-    *area* was 1.75× of *page*, and the page there is text.** A bounding box over
-    boxes a human drew separately is a region no human drew, which is the whole
-    of why this store holds rectangles rather than one box per figure.
+    **One crop per declared `GraphicZone`, never a union of several.** The two boxes of
+    `1-276`'s fig. 140 are stacked at different widths, and their bounding rectangle
+    takes in six lines of body prose. Holding the parts together is presentation:
+    `figure_boxes` groups them and the reader stacks their crops under one caption.
 
-    So the mechanical act stays mechanical — a declared box becomes an image —
-    and holding the parts of fig. 140 together is presentation: `figure_boxes`
-    groups them under their one caption and the reader stacks that group's crops
-    beneath a single `<figcaption>`. Nothing is lost and nothing is invented.
+    **A crop newer than both its inputs is left alone** unless `force`: a re-save gives it
+    a new mtime and `ETag`, and nothing served would ever cache.
 
-    **A crop newer than both its inputs is left alone**, `lines.write_line_crops`'
-    rule verbatim and for its reason: served as files, an unconditional re-save
-    gives every crop a new mtime and a new `ETag` on every build, so nothing ever
-    caches. The name encodes the geometry via the zone id, so a crop whose name
-    still matches and whose file postdates the ALTO and the raster is the crop
-    those two produce. `force` overrides it.
-
-    **A picture a human recorded a turn for is cut, then stood upright** (`turns`).
-    The crop is the picture, and a plate the binder set sideways is a picture
-    whose top is a quarter turn away; a reader on a screen cannot turn the
-    volume. The turn is the store's, so a save that changes it rewrites the ALTO
-    and the freshness rule above re-cuts the crop. A turn of 0 draws exactly what
-    the crop drew before turns existed, which is why `RASTER_VERSION` does not
-    move and the turn is recorded in the crop's own inputs instead. The page
-    raster is never turned: a leaf shown as a leaf is shown as printed.
+    **A picture a human recorded a turn for is cut, then stood upright** (`turns`), and
+    the turn is recorded in the crop's own inputs. The page raster is never turned.
     """
     from PIL import Image
 
@@ -2994,26 +2381,19 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
 
     boxes = {b["id"]: b for b in page_zones(ref, root)}
     turned = turns(ref, root)
-    # Flattened to (figure, picture) pairs first, so the write loop is one level
-    # deep and every part still knows the figure it belongs to.
     parts = [(f, boxes[z]) for f in figs for z in f["zone_ids"] if z in boxes]
 
     out_dir.mkdir(parents=True, exist_ok=True)
     img = None
-    # Lazily, beside the decode and for its reason: a page whose every crop is
-    # already fresh writes nothing and should read nothing either.
+    # `img` and `sha` are read lazily: a page whose crops are all fresh reads nothing.
     sha: str | None = None
     sx = sy = 1.0
     recs = []
     for f, z in parts:
         key = zone_suffix(z["id"])
         path = out_dir / crop_name(ref, key, root)
-        # `n` and `group` travel with every part, so a consumer can stack the
-        # three crops of fig. 138 under its one caption without re-deriving the
-        # grouping `figure_boxes` already did. `human` says a person's version of
-        # this picture exists in `edition/fig-img/` and is what readers will see —
-        # reported on every run, because a rebuild that silently shadowed one
-        # would make the manual work look lost.
+        # `group` lets a consumer stack a figure's crops without re-deriving the grouping.
+        # `human`: a person's version exists in `edition/fig-img/` and is what readers see.
         turn = turned.get(z["id"]) or 0
         rec = {"ref": ref, "key": key, "n": f["n"], "group": f["key"],
                "name": path.name, "turn": turn,
@@ -3021,8 +2401,6 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
         if not force and path.exists() and path.stat().st_mtime >= src:
             recs.append(rec | {"written": False, "why": "fresh"})
             continue
-        # Opened once, and only if something actually needs writing — the decode
-        # is the whole cost of this pass (see .claude/rules/zones.md).
         if img is None:
             img = Image.open(raster)
             sx, sy = _scale_for(page, img.size)
@@ -3031,16 +2409,14 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
         box = (max(0, round(x0 * sx)), max(0, round(y0 * sy)),
                min(img.size[0], round(x1 * sx)), min(img.size[1], round(y1 * sy)))
         if box[2] <= box[0] or box[3] <= box[1]:
-            # A box entirely off the raster. `fig check` already errors on this;
-            # here it is a row rather than a crash, so one bad page cannot stop a
-            # corpus sweep.
+            # A box entirely off the raster, which `fig check` errors on: a row here, so
+            # one bad page cannot stop a corpus sweep.
             recs.append(rec | {"written": False, "why": "off-raster"})
             continue
         if sha is None:
             sha = provenance.digest(raster)
         cut = img.crop(box)
-        # A turn `fig check` errors on is cut as it sits rather than crashing a
-        # corpus sweep, the off-raster box's treatment above.
+        # A turn `fig check` errors on is cut as it sits.
         if turn in upright:
             cut = cut.transpose(upright[turn])
         cut.save(path, pnginfo=provenance.png_meta(provenance.Producer(
@@ -3058,9 +2434,7 @@ def crop_all(refs: list[str] | None = None, root: Path = Path("."),
              force: bool = False, jobs: int | None = None, tick=None) -> dict:
     """Crop the named pages, or every page the figure store holds.
 
-    Threaded on `parallel.pmap` for `zones blot`'s reason: the PNG decode is the
-    whole cost and it releases the GIL, so threads get most of the win without an
-    interpreter per worker. `--jobs 1` builds no pool and is the control arm.
+    Threaded on `parallel.pmap`: the PNG decode is the whole cost and releases the GIL.
     """
     from .parallel import pmap
     dest = Path(out_dir) if out_dir is not None else root / CROPDIR
@@ -3098,15 +2472,11 @@ def crop_all(refs: list[str] | None = None, root: Path = Path("."),
 def crops_wanted(root: Path = Path(".")) -> dict[str, str]:
     """`{crop filename: the ref it comes from}` over the whole figure store.
 
-    The farm's membership, computed from `gt/fig/` rather than from what happens
-    to be on disk — which is what lets `views check` say `stale` when a keyed box
-    gained or lost a crop, instead of only noticing an empty directory.
+    The farm's membership, computed from the store and not from the crops on disk, so that
+    `views check` can say `stale`.
 
-    **One entry per `GraphicZone`, which is what `write_crops` writes.** These two
-    have to enumerate the same set or the farm reports drift against itself
-    forever, so this reads the zones directly rather than going through
-    `figure_boxes`' grouping — the grouping is about captions and has no say in
-    how many images exist.
+    **One entry per `GraphicZone`, and it must enumerate exactly what `write_crops`
+    writes**, or the farm reports drift against itself forever.
     """
     return {crop_name(ref, zone_suffix(b["id"]), root): ref
             for ref in page_refs(root)
@@ -3115,15 +2485,9 @@ def crops_wanted(root: Path = Path(".")) -> dict[str, str]:
 
 #: Vertical pad on a caption strip, as a multiple of the block's own height.
 #:
-#: **The opposite choice from `write_crops`' pad 0, and for the opposite reason.**
-#: A picture crop wants the picture, so a pad there pulls body prose in. A caption
-#: crop exists for somebody to *read the type*, and the commonest defect in this
-#: store is a box drawn around the wrong number of printed lines — the very failure
-#: that stripped the `TextLine`s in the first place. A strip cut at the declared
-#: edge cannot show a line the box excluded, so the reader would reproduce the
-#: segmentation's mistake with no way to see it. The pad is what makes a dropped
-#: line visible, and the rule drawn at the declared edge is what keeps it honest
-#: about which pixels the store actually claims.
+#: Unlike `write_crops`' pad 0: the commonest defect here is a box drawn around the wrong
+#: number of printed lines, and a strip cut at the declared edge could not show the reader
+#: a line the box left out.
 CAP_PAD = 0.6
 
 
@@ -3131,21 +2495,12 @@ def caption_strips(ref: str, root: Path = Path("."), scans: str = "scans",
                    pad: float = CAP_PAD):
     """One padded, upright image per `GraphicZone-FigDesc` on a page.
 
-    Yields `(key, image, record)` in reading order, `key` being `<ref>|<suffix>` —
-    the key the store files each caption under, so a reading taken off these strips
-    joins it block for block when `fig witness` compares them.
+    Yields `(key, image, record)` from the top down, `key` being `<ref>|<suffix>`, the key
+    the store files each caption under.
 
-    **Portrait strips are rotated, and the discriminator is `paired`'s own.** A
-    plate sets its caption rotated beside the picture, reading bottom-to-top —
-    `1-049`'s three are 86×457, 92×506, 82×636 against a text figure's 610×96 — so
-    `width >= height` is what tells the two apart, exactly as `_gap` uses it to
-    decide whether to look below a picture or beside it. Deriving it from the box
-    rather than from a prior classification of the page means a mixed page comes
-    out right zone by zone, and it needs no threshold anyone has to calibrate.
-
-    The rotation is presentation and **nothing about it reaches `gt/fig/`**: the
-    record carries `orientation` so the reading can be keyed back, and the store
-    keeps saying what it said.
+    **A portrait strip is turned upright**, told by `width >= height` as in `paired`. The
+    rotation is presentation and nothing about it reaches `gt/fig/`; the record carries
+    `orientation`.
     """
     from PIL import Image
 
@@ -3166,9 +2521,7 @@ def caption_strips(ref: str, root: Path = Path("."), scans: str = "scans",
     for b in caps:
         x0, y0 = b["hpos"], b["vpos"]
         x1, y1 = x0 + b["width"], y0 + b["height"]
-        # Padded on the reading axis only. A rotated caption reads along y in page
-        # space, so its "next line" is sideways — padding the wrong axis there would
-        # widen the strip into the picture and show nothing a reader needs.
+        # Padded only on the axis its lines stack along, which for a rotated caption is x.
         upright = b["width"] >= b["height"]
         grow = int(round((b["height"] if upright else b["width"]) * pad))
         if upright:
@@ -3181,10 +2534,8 @@ def caption_strips(ref: str, root: Path = Path("."), scans: str = "scans",
             continue
         strip = img.crop(box)
 
-        # The declared edge, drawn on the padded strip: everything between the two
-        # rules is what the store claims, everything outside is what it left out.
-        # Without this the pad would silently enlarge the box in the reader's mind,
-        # which is the same defect as no pad at all wearing the other hat.
+        # The declared edge, drawn on the padded strip: between the two rules is what the
+        # store claims, outside them is what it left out.
         from PIL import ImageDraw
         strip = strip.convert("L")
         d = ImageDraw.Draw(strip)
@@ -3194,12 +2545,9 @@ def caption_strips(ref: str, root: Path = Path("."), scans: str = "scans",
         else:
             for edge in (int(x0 * sx) - box[0], int(x1 * sx) - box[0]):
                 d.line([(edge, 0), (edge, strip.height)], fill=190, width=1)
-            # Bottom-to-top type turned upright to read left-to-right. **ROTATE_270,
-            # not ROTATE_90**: PIL rotates counter-clockwise, and this type already
-            # reads bottom-to-top, so a second counter-clockwise turn stands it on
-            # its head. Verified against `1-049`'s three plate captions rather than
-            # reasoned about — the first attempt was upside down and looked, at a
-            # glance, merely rotated.
+            # Bottom-to-top type turned to read left-to-right. **ROTATE_270, not
+            # ROTATE_90**: PIL rotates counter-clockwise, and 90 would stand it on its head
+            # (checked on `1-049`).
             strip = strip.transpose(Image.Transpose.ROTATE_270)
 
         key = f"{ref}|{zone_suffix(b['id'])}"
@@ -3215,20 +2563,11 @@ def write_caption_sheets(out_dir: Path, root: Path = Path("."),
                          tick: Callable | None = None) -> dict:
     """Tile every caption in the corpus onto contact sheets. Returns the manifest.
 
-    **The sheet is the unit of work for this pass, and the census is why.** 151 of
-    the 250 captioned pages hold exactly one caption; the median caption is 66
-    characters over one or two printed lines. Dealing that out a page at a time —
-    a directory, a queue entry and an agent apiece — would be scaffolding standing
-    in for a store. Twelve strips to a sheet puts the whole corpus in ~33 images.
+    The sheet is the unit of work for this pass, not the page: most captioned pages hold
+    one caption of a line or two.
 
-    `compose_sheets` already does the tiling, draws each strip's label in the left
-    margin and rules between strips, so a reading keys back to its zone without
-    relying on order. Its own docstring notes captions are the case where
-    downscaling costs nothing: the reading is of ordinary words, not of whether a
-    dot sits under a `g`.
-
-    The manifest is what the reader and the review page both read back — key to
-    sheet, orientation, and the pad each strip carries.
+    The manifest is what the reader and the review page both read back: key to sheet,
+    orientation, and the pad each strip carries.
     """
     from .parallel import ptrack
 
@@ -3266,19 +2605,11 @@ def write_caption_zoom(key: str, out_dir: Path, root: Path = Path("."),
                        client_w: int = 1450) -> list[dict]:
     """One caption block, magnified and sliced into strips that fill the client.
 
-    The reading pass reached for `convert` with hand-typed pixel bounds, which is
-    the failure `lines.write_line_zoom` was built to end one store over: bounds
-    nobody can check, naming the wrong region the moment a coordinate is
-    fat-fingered. Here the region is `caption_strips`' own, so a zoom is the *same*
-    block enlarged rather than a second guess at where it is.
+    The region is `caption_strips`' own, never hand-typed pixel bounds, and has pad 0: a
+    zoom answers a question about a glyph inside the box.
 
-    **Pad 0, unlike the contact sheet.** The sheet pads to show a printed line the
-    box may have missed; a zoom answers a question about a glyph inside the box, and
-    padding it would spend magnification on the neighbours.
-
-    2x by default and 4x the ceiling, the project's rule: at 4x a strip returns
-    about a fifth of a caption, so a whole one costs several images, and there is no
-    rung above because filtering manufactures evidence rather than revealing it.
+    2x by default and `lines.ZOOM_MAX` the ceiling; past it magnification adds no
+    evidence. Raises `ValueError` beyond that, or on a key that names no block.
     """
     from PIL import Image
 
@@ -3321,14 +2652,12 @@ def write_caption_zoom(key: str, out_dir: Path, root: Path = Path("."),
 def _add_text_line(blk, lines: list[str]):
     """One `TextLine` on a FigDesc block, carrying the block's own bbox verbatim.
 
-    The bbox is copied rather than re-derived, so a store whose coordinates are
-    floats keeps floats and the `TextLine` can never claim a region the block does
-    not. The `String`s take no geometry: 27,595 of 27,595 in `gt/ocr/` carry none,
-    so that is the corpus's practice rather than a liberty taken here.
+    The bbox is copied rather than re-derived, so floats stay floats and the `TextLine`
+    can never claim a region the block does not. The `String`s take no geometry, as none
+    in `gt/ocr/` does.
 
-    Shared by `save_caption_text` and `save_figs` — the writer and the rebuild —
-    because two spellings of this shape is how the rebuild would come to emit a
-    `TextLine` the reader does not recognise.
+    `save_caption_text` and `save_figs` must both write this one shape, which
+    `block_text` reads.
     """
     from .zones import ALTO_NS
 
@@ -3344,14 +2673,10 @@ def _add_text_line(blk, lines: list[str]):
 def block_text(blk) -> list[str]:
     """The printed lines a FigDesc `TextBlock` carries, or `[]`.
 
-    One `String` per printed line inside one `TextLine`. Reading it back is a
-    list, never a joined string, for the reason the store keeps the division at
-    all: **31 of the 196 multi-line captions carry a hyphen at the break and they
-    are not the same kind of hyphen.** `Leaf-Tobacco`, `Netting-Shuttles`,
-    `Ice-Scoop` are compounds the book hyphenates and a join must keep tight;
-    `Walrus-Hunt-ing` and `attach-ing` are wrap artifacts and a join must drop the
-    hyphen. Nothing mechanical separates them, so the break is the evidence that
-    the question exists, and a reader that flattens it has thrown that away.
+    One `String` per printed line inside one `TextLine`. A list, never joined: a hyphen at
+    a break may be the book's compound (`Leaf-Tobacco`), which a join must keep, or a wrap
+    (`attach-ing`), which it must drop. Nothing mechanical separates them, so the break
+    is the evidence that the question exists.
     """
     return [s.get("CONTENT") or ""
             for tl in blk.iter("{*}TextLine")
@@ -3362,30 +2687,18 @@ def save_caption_text(ref: str, root: Path = Path("."), texts: dict | None = Non
                       stamp: str | None = None) -> dict:
     """Write caption text into one page's `gt/fig/` ALTO, keeping the geometry.
 
-    **Parses the tree and edits it; never rebuilds it.** `save_figs` goes through
-    `zones.build_alto`, which mints a whole file from `{label, box, id}` — right
-    for geometry and fatal here, because a rebuild is exactly how the ids that key
-    this text would move. Nothing structural is touched: the `TextLine` is
-    inserted under the block it belongs to, after the `Shape`, and every
-    coordinate in the file is the one that was already there.
+    **Parses the tree and edits it; never rebuilds it**, so no id that keys this text can
+    move and every coordinate stays. The `TextLine` goes under its block, after the
+    `Shape`.
 
-    `texts` maps a zone suffix to its list of printed lines. A block the caller
-    does not name is left exactly as it is, so this is an overlay rather than a
-    replacement — a page can be restored twice without the second run needing to
-    re-supply the first's.
+    `texts` maps a zone suffix to its list of printed lines. A block it does not name is
+    left as it is; a suffix that names no FigDesc raises before anything is written, as
+    does a page with no figure ALTO.
 
-    The `TextLine` takes the **block's own bbox** and the `String`s take no
-    geometry at all. That is not a liberty: 27,595 of 27,595 `String` elements in
-    `gt/ocr/` carry no `HPOS`, so a geometry-less `String` is this corpus's
-    universal practice. What is new is *several* of them under one `TextLine` —
-    the maximum anywhere else is one — and it is new because a caption's printed
-    lines are a property of its box rather than of separate boxes: the segmenter
-    that would have given each its own baseline is the one that dropped whole
-    lines, which is why they were stripped in the first place.
+    Several `String`s under one `TextLine` occur only here (`_add_text_line`): no
+    segmenter gave a caption's lines boxes of their own.
 
-    Durability is the store's own: copy to `.prev`, write `.tmp`, `replace()`, and
-    append to `gt/fig/_journal.jsonl`. A write here that no journal records would
-    be the one write nothing can reconstruct.
+    Durability is `save_figs`': `.prev`, `.tmp`, `replace()`, and the journal.
     """
 
     ref = norm_ref(ref)
@@ -3410,12 +2723,8 @@ def save_caption_text(ref: str, root: Path = Path("."), texts: dict | None = Non
         for old in blk.findall("{*}TextLine"):
             blk.remove(old)
         tl = _add_text_line(blk, lines)
-        # Indented as the block's existing children are, so the first geometry save
-        # after this does not reformat all 250 files as diff noise on top of
-        # whatever box it actually moved. Both values are read off the file rather
-        # than assumed: `blk.text` is the whitespace that indents `Shape`, and the
-        # last child's tail is the whitespace that closes the block. The new
-        # `TextLine` takes the first and inherits the second.
+        # Indented as the block's existing children are, so that the next geometry save is
+        # not a whitespace diff: `blk.text` indents `Shape`, whose tail closes the block.
         prev = blk.find("{*}Shape")
         if prev is not None and blk.text and not blk.text.strip():
             tl.tail, prev.tail = prev.tail, blk.text
@@ -3432,11 +2741,8 @@ def save_caption_text(ref: str, root: Path = Path("."), texts: dict | None = Non
     stamp = stamp or time.strftime("%Y-%m-%dT%H:%M:%S%z")
     p.with_suffix(".xml.prev").write_bytes(p.read_bytes())
     tmp = tmp_for(p)
-    # `lxml` ends the document at `</alto>` with no newline; `save_figs`' writer
-    # ends with one, because `pretty_print` adds it. Two conventions in one store
-    # means whichever verb touched a page last shows up as a whitespace diff on
-    # the next one, so this settles on the one that already covers most of the
-    # store and is the ordinary shape of a text file.
+    # `lxml` ends the document without a newline; `save_figs`' `pretty_print` adds one, and
+    # the two writers must not make whitespace diffs of each other's files.
     tree.write(str(tmp), encoding="UTF-8", xml_declaration=True)
     with tmp.open("ab") as fh:
         fh.write(b"\n")
@@ -3460,13 +2766,9 @@ def caption_manifest(root: Path = Path(".")) -> dict:
 def _chunk_sheets(items, per_sheet: int, max_h: int | None):
     """Split (label, image) pairs into sheet-sized runs, in order.
 
-    `per_sheet` alone cannot express what a magnified sheet needs. Every viewer
-    downscales an image to fit *both* its dimensions, so a sheet taller than the
-    display resamples the whole thing down and cancels the magnification it was
-    built to deliver — a strip enlarged 3× and then fitted into a 2000 px box has
-    been enlarged by rather less. So the packing constraint is total height, and a
-    count cap only bounds it when every strip is the same height, which line crops
-    are not.
+    `max_h` bounds the total height, because a viewer downscales a sheet taller than its
+    display and so cancels the magnification. `per_sheet` cannot do that: strips differ in
+    height. A single strip over `max_h` still gets a sheet.
     """
     run, used = [], GUTTER
     for label, im in items:
@@ -3484,13 +2786,9 @@ def _chunk_sheets(items, per_sheet: int, max_h: int | None):
 def _sheet_producer(step: str, label: str, inputs: dict) -> provenance.Producer:
     """A contact sheet's producer, for the callers that build one.
 
-    **No `source_sha256`, and its absence is the honest report rather than an
-    omission.** A caption sheet tiles strips cut from *many* rasters — the whole
-    keyed corpus, on a full run — so there is no one master to digest, and a field
-    naming one of them would be a witness to the wrong file. What identifies the
-    picture is the store the strips were cut by and the labels on it, both of
-    which are here. The single-raster cutters use `lines._raster_producer`, which
-    does carry the digest because it has one to carry.
+    **No `source_sha256`**: a caption sheet tiles strips cut from many rasters, so there is
+    no one master to digest. The single-raster cutters use `lines._raster_producer`, which
+    carries one.
     """
     return provenance.Producer(step=step, label=label, kind="rule",
                                version=str(RASTER_VERSION), inputs=inputs)
@@ -3502,40 +2800,27 @@ def compose_sheets(items, out_dir: Path, per_sheet: int = 10, prefix: str = "she
                    footer=None):
     """Tile (label, image) pairs into indexed composite sheets.
 
-    Each strip gets its index drawn in the left margin and a rule beneath it, so
-    a reading can be keyed back to a zone without relying on order alone. Strips
-    wider than the sheet are scaled down; nothing is scaled up, since upsampling
-    print costs legibility for no gain.
+    Each strip gets its label (as far as the first `:`) in the left margin and a rule
+    beneath it, so a reading keys back to a zone without relying on order. Strips wider
+    than the sheet are scaled down; nothing is scaled up.
 
-    `sheet_w` is a parameter and not the constant because the caller may know that
-    no strip should be scaled at all. Downscaling is cheap for a caption, where the
-    reading is of ordinary words; it is not cheap for a body line, where the whole
-    question is whether a dot sits under a `g` — see `lines.write_line_sheets`,
-    which sizes the sheet to the widest crop for exactly that reason.
+    `sheet_w` lets a caller rule scaling out: it costs little on a caption's ordinary
+    words, but on a body line the question is whether a dot sits under a `g`, so
+    `lines.write_line_sheets` sizes the sheet to the widest crop.
 
     `max_h` caps a sheet's height as well as its strip count; see `_chunk_sheets`.
 
-    `footer`, an image as wide as the sheet, is pasted under the strips of every
-    sheet and paid for out of `max_h`, so a sheet never grows past the budget the
-    caller set: `ocr zoom` hangs the glyph key there (`glyph_key.footer`).
+    `footer`, an image as wide as the sheet, is pasted under the strips of every sheet and
+    paid for out of `max_h`: `ocr zoom` hangs the glyph key there (`glyph_key.footer`).
 
-    **`producer` is the caller's, because only the caller knows what was cut.**
-    This function tiles labelled pictures and has no idea whether they are caption
-    crops, body lines or magnified strips, nor which raster or store they came off
-    — so a record invented here would name the tiler and omit everything a reader
-    needs. Each sheet takes the caller's record with its own `n` and its first and
-    last label folded in, which is what joins a sheet back to the lines on it: the
-    returned index says the same thing and is thrown away with the process.
+    **`producer` is the caller's, because only the caller knows what was cut.** Each sheet
+    takes that record with its own `n` and its first and last label, which join a sheet
+    back to the lines on it.
 
-    `name_for(labels) -> str` names each sheet after **what is on it** instead of its
-    position in this call. Sequential numbering is only safe when a directory has one
-    writer: `<prefix>-001.png` means "the first sheet of whatever was last asked
-    for", so two `--only` selections over one page overwrite each other and each
-    call's returned index goes on naming files that now hold the other's pictures.
-    Content-derived names make an overlapping call *reuse* a file rather than fight
-    over it, which is also what makes re-running a selection idempotent. Duplicates
-    within a single call — a line whose strips straddle two sheets — take a `-b`,
-    `-c` suffix in chunk order, since the packing is deterministic.
+    `name_for(labels) -> str` names each sheet after **what is on it**. Sequential
+    `<prefix>-001.png` is only safe when a directory has one writer: two `--only`
+    selections over one page would overwrite each other. Duplicates within a call, a line
+    whose strips straddle two sheets, take a `-b`, `-c` suffix in chunk order.
     """
     from PIL import Image, ImageDraw, ImageFont
     out_dir.mkdir(parents=True, exist_ok=True)
