@@ -136,3 +136,7 @@ count. A ruling on a word holds for it with an ending the print attached
 | ᴇnnaˊn-hɪˊthɪlɪñkɪ | keep | broken on 3-006; ᴇnnaˊn-yɪˊnlɪt, 2-075; ᴇnnaˊn-yɪˊnlaᵋt, 3-004 (the editor, 2026-12-26) |
 | Aˊtal-Taˊn˙ñɪn | keep | broken on 3-125; Aˊtal-taˊn˙ñɪtan, 1-039 (the editor, 2026-12-26) |
 | Tŭmg̣-aˊlvalag̣ | keep | broken on 3-129; Tŭmñ-aˊlvalag̣, 3-076 (the editor, 2026-12-26) |
+| nose-tip | keep | printed so inside a line on the same page, 1-101 (the editor, 2026-12-26) |
+| Ice-Scoop | keep | ice-scoop; broken in a caption, 1-191 (the editor, 2026-12-26) |
+| Foot-Racer | keep | foot-racers; broken in a caption, 1-340 (the editor, 2026-12-26) |
+| Ground-Spirit | keep | ground-spirits; broken in a caption, 2-019 (the editor, 2026-12-26) |

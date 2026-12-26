@@ -59,6 +59,7 @@ Keyed by the page, the line's ALTO `@ID` and the printed string, which must stan
 | 1-315 | mz_1-315_l34 | изъ | ихъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-318 | mz_1-318_l36 | накопецъ | наконецъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-324 | mz_1-324_l32 | на охотѣ | охотѣ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25; «на» printed at the end of one line and again at the head of the next |
+| 1-335 | mz_1-335_l20 | раз-разстелите | разстелите | ratified | ed | the prefix printed at the line end and again on the next line (the editor, 2026-12-26) |
 | 1-340 | mz_1-340_l31 | разрѣзанные тѣло | разрѣзанное | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-342 | mz_1-342_l16 | папрасно | напрасно | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-342 | mz_1-342_l32 | Осталсь | Остался | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
@@ -66,6 +67,7 @@ Keyed by the page, the line's ALTO `@ID` and the printed string, which must stan
 | 1-365 | mz_1-365_l32 | сталя | стали | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-368 | mz_1-368_l11 | овѣ | обѣ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-370 | mz_1-370_l6 | безнаказно | безнаказанно | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
+| 1-382 | mz_1-382_l32 | принезъ | принесъ | ratified | ed | a misprint: the book prints принесъ 57 times (the editor, 2026-12-26) |
 | 1-386 | mz_1-386_l9 | разбѣжалси | разбѣжался | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-390 | mz_1-390_l10 | никилѣ | чикилѣ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-390 | mz_1-390_l13 | бѣдняжкатъ | бѣдняжкамъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |

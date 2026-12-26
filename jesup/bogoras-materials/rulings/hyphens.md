@@ -76,3 +76,91 @@ Read by `harness/rulings.py`.
 | мыђмы́ђ-lыӈын | close | broken on 1-364; мыјмы́ђlыӈын, 1-063 (the editor, 2026-12-26) |
 | Јыр-кытоwа́łа̂н | close | broken on 1-421; Јыркытоwа́ðа̂н, 1-044 (the editor, 2026-12-26) |
 | Vega-Expeditionens | keep | broken on 1-062; a title of two capitalised words (the editor, 2026-12-26) |
+| Сиби-ряковымъ | close | a surname, broken on 1-015 and 1-021 (the editor, 2026-12-26) |
+| Зале-мана | close | Залеманъ, 1-023 (the editor, 2026-12-26) |
+| полубасно-словные | close | полубаснословныя, 1-050 (the editor, 2026-12-26) |
+| новопріобрѣ-теннымъ | close | one word, broken inside its second part on 1-032 (the editor, 2026-12-26) |
+| двумуже-ства | close | one word, broken on 1-034 (the editor, 2026-12-26) |
+| тюлен-чиками | close | тюленчикъ, 11 times (the editor, 2026-12-26) |
+| похищаю-щаго | close | похищающимъ is printed whole; broken on 1-042 (the editor, 2026-12-26) |
+| право-подобны | close | женоподобный, мужеподобной; broken on 1-050 (the editor, 2026-12-26) |
+| чуван-скіе | close | чуванскихъ; broken on 1-061 (the editor, 2026-12-26) |
+| услы-шанія | close | one word, broken on 1-070 (the editor, 2026-12-26) |
+| по-грузившагося | close | one word, broken on 1-070 (the editor, 2026-12-26) |
+| разроз-няется | close | разрознится, разрознились; broken on 1-071 (the editor, 2026-12-26) |
+| От-кликающая | close | one word, broken on 1-071 (the editor, 2026-12-26) |
+| Крово-помазаніе | close | кровопомазаніе, twice (the editor, 2026-12-26) |
+| при-лагат | close | an abbreviation of прилагательное, broken on 1-090 (the editor, 2026-12-26) |
+| за-чаунскихъ | close | one word, broken on 1-091 (the editor, 2026-12-26) |
+| Эй-невія | close | Эйневіи, 1-118 (the editor, 2026-12-26) |
+| Ранавкур-гынъ | close | Ranaˊwkurg̣ɪn, The Chukchee, 2-245; Утильгынъ, Эыльгынъ (the editor, 2026-12-26) |
+| Пенель-кутовъ | close | Пенелькутовъ, twice (the editor, 2026-12-26) |
+| Героль-гыномъ | close | names join -гынъ: Утильгынъ, Эыльгынъ, Ваалиргынъ (the editor, 2026-12-26) |
+| сель-дятки | close | сельдятка; broken on 1-122 (the editor, 2026-12-26) |
+| двѣнадцати-перстую | close | two other breaks fall inside the word, двѣнад-цатиперстную, 1-142, 1-147 (the editor, 2026-12-26) |
+| двѣнад-цатиперстную | close | one word, broken on 1-142 and 1-147 (the editor, 2026-12-26) |
+| китово-усовой | close | китовоусовымъ; broken on 1-168 (the editor, 2026-12-26) |
+| китово-усовый | close | китовоусовымъ; broken on 1-226 (the editor, 2026-12-26) |
+| гру-диться | close | one word, broken on 1-182 (the editor, 2026-12-26) |
+| обез-силѣетъ | close | обезсилѣвъ, обезсилѣлъ; broken on 1-198 (the editor, 2026-12-26) |
+| НИ-КОЛАЕВИЧУ | close | a patronymic, broken on 1-203 (the editor, 2026-12-26) |
+| чернолысо-вые | close | чернолысовый, twice (the editor, 2026-12-26) |
+| ша-маненья | close | шаманенье; broken on 1-242 (the editor, 2026-12-26) |
+| склочи-лась | close | one word, broken on 1-253 (the editor, 2026-12-26) |
+| обезсили-ваются | close | обезсиливаюсь, обезсиливается; broken on 1-272 (the editor, 2026-12-26) |
+| Инэ-тлинецъ | close | Инэтлинскаго; broken on 1-275 (the editor, 2026-12-26) |
+| Нэтэкэнгыч-вынъ | close | Нэтэкэнгычвынъ is printed whole; broken on 1-280 (the editor, 2026-12-26) |
+| Нэтэкэнгыч-вына | close | Нэтэкэнгычвынъ is printed whole; broken on 1-280 (the editor, 2026-12-26) |
+| Свис-нулъ | close | one word, broken on 1-287 (the editor, 2026-12-26) |
+| жено-отнятый | close | жено- is always joined: женоподобный, женоотнимателей (the editor, 2026-12-26) |
+| пусто-словная | close | пустословный; broken on 1-332 (the editor, 2026-12-26) |
+| пусто-словный | close | пустословный; broken on 1-339 (the editor, 2026-12-26) |
+| по-уменьшу | close | one word, broken on 1-334 (the editor, 2026-12-26) |
+| камеш-нику | close | one word, broken on 1-335 (the editor, 2026-12-26) |
+| шу-ревья | close | шуревья, шуревьямъ; broken on 1-338 (the editor, 2026-12-26) |
+| кишеч-ками | close | one word, broken on 1-338 (the editor, 2026-12-26) |
+| вариль-щицы | close | one word, like топильщица; broken on 1-343 (the editor, 2026-12-26) |
+| Россо-махѣ | close | россомаха; broken on 1-343 (the editor, 2026-12-26) |
+| корене-саламат-чику | close | the break is inside саламатчику, 1-363; the first hyphen is the word's (the editor, 2026-12-26) |
+| много-оленному | close | многооленный; broken on 1-370 (the editor, 2026-12-26) |
+| Жено-отниматели | close | женоотнимателей, twice (the editor, 2026-12-26) |
+| при-незъ | close | one word, a misprint of принесъ (errata.md); broken on 1-382 (the editor, 2026-12-26) |
+| чи-килѣ | close | чикиль, twice (the editor, 2026-12-26) |
+| катя-щагося | close | one word, broken on 1-401 (the editor, 2026-12-26) |
+| полу-стоячемъ | close | полу- is never hyphenated (the editor, 2026-12-26) |
+| раз-бивательницы | close | one word, broken on 1-413 (the editor, 2026-12-26) |
+| Неви-дѣнные | close | one word, broken on 1-416 (the editor, 2026-12-26) |
+| добро-умныя | close | доброумными; broken on 1-437 (the editor, 2026-12-26) |
+| нар-тишку | close | one word, broken on 1-451 (the editor, 2026-12-26) |
+| дрово-возка | close | дрововозки; broken on 1-451 (the editor, 2026-12-26) |
+| кавра-линамъ | close | кавралины; broken on 1-466 (the editor, 2026-12-26) |
+| Ко-тэна | close | Ко́тэнъ, 1-472 (the editor, 2026-12-26) |
+| Восточно-Сибирскимъ | keep | восточно-сибирскій (the editor, 2026-12-26) |
+| Историко-Филологическому | keep | историко-филологическое (the editor, 2026-12-26) |
+| русско-юкагирскомъ | keep | русско-юкагирскими (the editor, 2026-12-26) |
+| духо-вдохновенные | keep | духо-вдохновленныхъ, 1-073 (the editor, 2026-12-26) |
+| Преподаваемо-небыло | keep | a document of 1791, set letter for letter, 1-049 (the editor, 2026-12-26) |
+| люди-половинки | keep | люди-невидимки (the editor, 2026-12-26) |
+| Маньо-дружокъ | keep | Куркыль-дружокъ (the editor, 2026-12-26) |
+| Что-же | keep | что-же, 58 times (the editor, 2026-12-26) |
+| колымско-русское | keep | чукотско-русскій, русско-колымское (the editor, 2026-12-26) |
+| Аре-нуквать | keep | names set Аре- with a hyphen: А̂ра̀-вере́тірђын, 1-108; Arê-qaˊño, The Chukchee, 1-101 (the editor, 2026-12-26) |
+| европейско-американскими | keep | сѣверно-американскаго (the editor, 2026-12-26) |
+| желѣзно-пластинчатыхъ | keep | желѣзно-когтистыми (the editor, 2026-12-26) |
+| солнечно-владычной | keep | the same, on the same page, 1-204 (the editor, 2026-12-26) |
+| сѣро-пятнистое | keep | пестро-пятнистаго, сиво-пятнистое (the editor, 2026-12-26) |
+| кому-нибудь | keep | что-нибудь, кто-нибудь (the editor, 2026-12-26) |
+| ново-сшитое | keep | ново-надѣтой; only set words are joined, новорожденный (the editor, 2026-12-26) |
+| желѣзно-рогій | keep | желѣзно-когтистыми, худо-рогаго (the editor, 2026-12-26) |
+| гости-старики | keep | two nouns, like ребенка-борца; broken on 1-302 (the editor, 2026-12-26) |
+| пастушекъ-мальчикъ | keep | two nouns, like ребенка-борца; broken on 1-319 (the editor, 2026-12-26) |
+| пестро-сивые | keep | пестро-сивая, пестро-сивыхъ (the editor, 2026-12-26) |
+| все-таки | keep | 35 times against всетаки 5 (the editor, 2026-12-26) |
+| пестро-гнѣдое | keep | пестро-сивая, пестро-пѣгій (the editor, 2026-12-26) |
+| Худо-силенъ | keep | the book sets both, худо-звучащій and худогнѣвный; a tie keeps the print (the editor, 2026-12-26) |
+| пестро-желѣзнымъ | keep | пестро-сивая, пестро-пѣгій (the editor, 2026-12-26) |
+| хозяйка-дѣвушка | keep | сирота-дѣвушка (the editor, 2026-12-26) |
+| ребенка-мальчика | keep | ребенка-борца (the editor, 2026-12-26) |
+| велико-уменъ | keep | the book sets both, много-умная and доброумными; a tie keeps the print (the editor, 2026-12-26) |
+| вѣчно-движущуюся | keep | божественно-вдохновенная; broken on 1-435 (the editor, 2026-12-26) |
+| раз-разстелите | keep | the prefix printed twice, 1-335; corrected in errata.md (the editor, 2026-12-26) |
