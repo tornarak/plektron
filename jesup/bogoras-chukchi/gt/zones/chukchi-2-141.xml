@@ -15,39 +15,44 @@
   <Layout>
     <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-        <TextBlock HPOS="401" VPOS="744" WIDTH="1776" HEIGHT="86" ID="mz_2-141_001" TAGREFS="BT1">
+        <TextBlock HPOS="397" VPOS="744" WIDTH="1776" HEIGHT="86" ID="mz_2-141_001" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="401 744 2177 744 2177 830 401 830"/>
+            <Polygon POINTS="397 744 2173 744 2173 830 397 830"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="401" VPOS="877" WIDTH="1776" HEIGHT="959" ID="mz_2-141_002" TAGREFS="BT2">
+        <TextBlock HPOS="397" VPOS="877" WIDTH="1776" HEIGHT="959" ID="mz_2-141_002" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="401 877 2177 877 2177 1836 401 1836"/>
+            <Polygon POINTS="397 877 2173 877 2173 1836 397 1836"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="401" VPOS="1836" WIDTH="1776" HEIGHT="541" ID="mz_2-141_003" TAGREFS="BT2">
+        <TextBlock HPOS="397" VPOS="1836" WIDTH="1776" HEIGHT="541" ID="mz_2-141_003" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="401 1836 2177 1836 2177 2377 401 2377"/>
+            <Polygon POINTS="397 1836 2173 1836 2173 2377 397 2377"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="401" VPOS="2377" WIDTH="1776" HEIGHT="419" ID="mz_2-141_004" TAGREFS="BT2">
+        <TextBlock HPOS="397" VPOS="2377" WIDTH="1776" HEIGHT="419" ID="mz_2-141_004" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="401 2377 2177 2377 2177 2796 401 2796"/>
+            <Polygon POINTS="397 2377 2173 2377 2173 2796 397 2796"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="401" VPOS="2796" WIDTH="1776" HEIGHT="236" ID="mz_2-141_005" TAGREFS="BT2">
+        <TextBlock HPOS="397" VPOS="2796" WIDTH="1776" HEIGHT="236" ID="mz_2-141_005" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="401 2796 2177 2796 2177 3032 401 3032"/>
+            <Polygon POINTS="397 2796 2173 2796 2173 3032 397 3032"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="401" VPOS="3047" WIDTH="1776" HEIGHT="63" ID="mz_2-141_006" TAGREFS="BT3">
+        <TextBlock HPOS="397" VPOS="3047" WIDTH="1776" HEIGHT="59" ID="mz_2-141_006" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="401 3047 2177 3047 2177 3110 401 3110"/>
+            <Polygon POINTS="397 3047 2173 3047 2173 3106 397 3106"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="401" VPOS="3110" WIDTH="1776" HEIGHT="110" ID="mz_2-141_007" TAGREFS="BT4">
+        <TextBlock HPOS="397" VPOS="3106" WIDTH="1776" HEIGHT="55" ID="mz_2-141_007" TAGREFS="BT4">
           <Shape>
-            <Polygon POINTS="401 3110 2177 3110 2177 3220 401 3220"/>
+            <Polygon POINTS="397 3106 2173 3106 2173 3161 397 3161"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="397" VPOS="3161" WIDTH="1776" HEIGHT="59" ID="mz_2-141_008" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="397 3161 2173 3161 2173 3220 397 3220"/>
           </Shape>
         </TextBlock>
       </PrintSpace>

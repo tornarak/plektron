@@ -24,7 +24,7 @@
     {"label": "QuireMarksZone", "key": "m", "color": "#3f8f5f", "rank": 30, "max_per_page": 2,
      "chain_after": false,
      "name": "publisher mark",
-     "description": "Matter printed at the very foot of the page by the printer rather than the author, below the footnotes — hence rank 30. Two kinds occur and a page can carry both, which is why max_per_page is 2: the centred signature indicator on a gathering's first page (\"9-JESUP NORTH PACIFIC EXPED., VOL. VII.\") and the running volume count. They are one type because they are one act of the printer and share a position; splitting them would add a class the segmenter would have to tell apart on interior text alone."},
+     "description": "A mark printed alone at the very foot of the page, below the footnotes — hence rank 30. Two kinds occur, and a page carrying both has **two zones, one per mark** (the editor, 2026-12-26), which is why max_per_page is 2: the page number, centred in square brackets on a page with no running head (\"[193]\"), and the printer's sheet signature at the left (\"25—JESUP NORTH PACIFIC EXPED., VOL. VII.\"). They share one type because they share a position; a type each would be a class the segmenter had to tell apart on interior text alone."},
     {"label": "MainZone-Other", "key": "o", "color": "#777777", "rank": null, "max_per_page": null,
      "chain_after": false,
      "name": "other",
