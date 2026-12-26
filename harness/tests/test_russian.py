@@ -116,3 +116,13 @@ def test_a_case_two_cards_reach_by_declension_is_contested():
            nfd("Якутскій"): [claim("people:yakut", "ru")]}
     hit = _matched_disambig(nfd("Якутскомъ"), idx)
     assert hit is not None and sorted(hit["ids"]) == ["people:yakut", "place:yakutsk"]
+
+
+def test_a_noun_in_ія_keeps_its_ending_and_an_adjective_loses_it():
+    """«Россія» is «Россия», never «россие»: the plural adjective's -ія → -ие is
+    taken only where the spelling is not already a word."""
+    from harness.russian import lemma, modern
+    assert modern("Россія") == "россия" and modern("исторія") == "история"
+    assert modern("русскія") == "русские" and modern("новыя") == "новые"
+    assert lemma("Россія") == lemma("Россіи") == ("Россия", True, True)
+    assert lemma("исто-рія")[0] == "история"

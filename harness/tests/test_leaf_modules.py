@@ -33,7 +33,7 @@ HARNESS = Path(__file__).resolve().parent.parent
 #: refuses an entry that does not actually make the claim, so the list and the
 #: prose cannot drift apart in either direction.
 LEAVES = ("refs.py", "ns.py", "atomic.py", "mets.py", "train.py", "langs.py",
-          "addresses.py")
+          "addresses.py", "tei_text.py")
 
 #: Modules that import **only leaves**, and so cannot join a cycle either — a
 #: leaf's guarantee holds one level up for free, because a leaf has no edges to

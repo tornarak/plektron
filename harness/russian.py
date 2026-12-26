@@ -165,15 +165,21 @@ def modern(word: str) -> str:
     """A pre-reform spelling in the 1918 orthography, lower case, NFC: what a
     modern Russian dictionary can look up. The map is the reform's own: ѣ → е,
     і → и, ѳ → ф, ѵ → и; the hard sign goes at a word's end; the adjective's
-    «-аго/-яго» is «-ого/-его», its plural «-ыя/-ія» «-ые/-ие»; a prefix ending in
+    «-аго/-яго» is «-ого/-его», its plural «-ыя/-ія» «-ые/-ие» where the spelling is not a known word as it stands; a prefix ending in
     з takes с before a voiceless consonant («разсказъ» → «рассказ»)."""
     w = unicodedata.normalize("NFC", _nfd(word).lower())
     w = w.translate(str.maketrans({"ѣ": "е", "і": "и", "ѳ": "ф", "ѵ": "и"}))
     w = re.sub(r"ъ$", "", w)
     w = re.sub(r"([^\W\d_]{2,})аго$", r"\1ого", w)
     w = re.sub(r"([^\W\d_]{2,})яго$", r"\1его", w)
-    w = re.sub(r"([^\W\d_]{2,})ыя$", r"\1ые", w)
-    w = re.sub(r"([^\W\d_]{2,})ия$", r"\1ие", w)
+    # **The plural adjective's ending, and only where the word is not already
+    # one**: «Россія», «исторія», «линія» are nouns whose modern spelling keeps
+    # -ия, and rewriting them made «россие», which no dictionary holds. So the
+    # rewrite is taken only when the spelling as it stands is unknown, which is
+    # what «русския» is and «россия» is not.
+    for old, new in (("ыя", "ые"), ("ия", "ие")):
+        if re.search(rf"[^\W\d_]{{2,}}{old}$", w) and not _morph().word_is_known(w):
+            w = w[:-len(old)] + new
     return re.sub(r"^(бе|во|и|ра|ро|че)з(?=[кпстфхцчшщ])", r"\1с", w)
 
 

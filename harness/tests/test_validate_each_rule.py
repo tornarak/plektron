@@ -505,6 +505,21 @@ class TestPhrases:
                       q, None, r, False)
         assert "forms.md" in only(r)
 
+    def test_a_ratified_phrase_holding_an_erratum_reads_as_printed(self, tmp_path):
+        """The row matched the print, so the phrase is read without the erratum's
+        correction: «vice versá» and not «vice versáversâ»."""
+        store = tmp_path / "rulings" / "languages"
+        store.mkdir(parents=True)
+        (store / "forms.md").write_text(
+            "| form | lang | by | note |\n|---|---|---|---|\n| vice versá | none | ed | |\n",
+            encoding="utf-8")
+        r = Report()
+        _rule_phrases(page(f"<pb n='1'/><p><phr resp='{ADOPTED}'>vice <choice>"
+                           f"<sic>versá</sic><corr resp='{ADOPTED}'>versâ</corr>"
+                           f"</choice></phr></p>"),
+                      q, {"root": str(tmp_path)}, r, False)
+        assert not r.errors, r.errors
+
 
 class TestTranspositions:
     PAIR = ("<p><seg type='transposed' xml:id='a'>one</seg>\n"

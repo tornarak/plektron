@@ -282,9 +282,16 @@ def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
     rulings` reports. The printed string must stand once on its line: twice, and
     the row could mean either."""
     path = Path(root) / DIR / ERRATA
+    return _errata_table(path.read_text(encoding="utf-8") if path.exists() else "",
+                         path.name)
+
+
+def _errata_table(text: str, name: str) -> dict[tuple[str, str, str], Erratum]:
+    """`errata`'s rows, parsed out of the table's text rather than its file, so a
+    writer can check a table before anything is on disk."""
     out: dict[tuple[str, str, str], Erratum] = {}
-    for no, (ref, line, printed, corrected, status, by, note) in _rows(path, 7):
-        where = f"{path.name}:{no}"
+    for no, (ref, line, printed, corrected, status, by, note) in _table_rows(text, name, 7):
+        where = f"{name}:{no}"
         if not (ref and line and printed and corrected):
             raise Malformed(f"{where}: ref, line, printed and corrected are required")
         try:
@@ -325,23 +332,23 @@ def set_erratum(root: Path, ref: str, line: str, printed: str, corrected: str,
     key = (ref, line, printed)
     was = before.get(key)
     rows = {**before, key: Erratum(corrected, status, by, note)}
+    text = (path.read_text(encoding="utf-8") if path.exists() else
+            "# The source's own errors, corrected\n\n"
+            "Keyed by the page, the line's ALTO `@ID` and the printed string, "
+            "which must stand once on that line. The page keeps the print in "
+            "`<sic>` and sets the correction beside it in `<corr>` at the row's "
+            "rank; the reading view shows the correction with a lettered note "
+            "giving the printed reading. A recognizer's misread is not an "
+            "erratum: it is a `gt/ocr/` correction. Written by `harness tei "
+            "erratum`.\n\n")
+    head = text.split(_ERRATA_HEADER)[0].rstrip("\n") + "\n\n"
+    body = "\n".join(f"| {r} | {ln} | {p} | {e.corrected} | {e.status} | {e.by} "
+                     f"| {e.note} |" for (r, ln, p), e in sorted(rows.items()))
+    new = f"{head}{_ERRATA_HEADER}\n|---|---|---|---|---|---|---|\n{body}\n"
+    _errata_table(new, path.name)          # raises before anything is written
     if commit:
-        text = (path.read_text(encoding="utf-8") if path.exists() else
-                "# The source's own errors, corrected\n\n"
-                "Keyed by the page, the line's ALTO `@ID` and the printed string, "
-                "which must stand once on that line. The page keeps the print in "
-                "`<sic>` and sets the correction beside it in `<corr>` at the row's "
-                "rank; the reading view shows the correction with a lettered note "
-                "giving the printed reading. A recognizer's misread is not an "
-                "erratum: it is a `gt/ocr/` correction. Written by `harness tei "
-                "erratum`.\n\n")
-        head = text.split(_ERRATA_HEADER)[0].rstrip("\n") + "\n\n"
-        body = "\n".join(f"| {r} | {ln} | {p} | {e.corrected} | {e.status} | {e.by} "
-                         f"| {e.note} |" for (r, ln, p), e in sorted(rows.items()))
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(f"{head}{_ERRATA_HEADER}\n|---|---|---|---|---|---|---|\n"
-                        f"{body}\n", encoding="utf-8")
-        errata(root)
+        path.write_text(new, encoding="utf-8")
     return {"ref": ref, "line": line, "printed": printed, "corrected": corrected,
             "was": was.corrected if was else "", "status": status, "by": by,
             "note": note, "committed": commit}
@@ -378,9 +385,17 @@ def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transpo
     consecutive lines of one block, which the generator checks; a row whose lines
     are not reaches nothing, and `tei rulings` says so."""
     path = Path(root) / DIR / TRANSPOSITIONS
+    return _transpositions_table(
+        path.read_text(encoding="utf-8") if path.exists() else "", path.name)
+
+
+def _transpositions_table(text: str, name: str
+                          ) -> dict[tuple[str, str, str], Transposition]:
+    """`transpositions`' rows, parsed out of the table's text, for `errata`'s
+    reason: a writer checks the table it is about to write."""
     out: dict[tuple[str, str, str], Transposition] = {}
-    for no, (ref, first, second, status, by, note) in _rows(path, 6):
-        where = f"{path.name}:{no}"
+    for no, (ref, first, second, status, by, note) in _table_rows(text, name, 6):
+        where = f"{name}:{no}"
         if not (ref and first and second):
             raise Malformed(f"{where}: ref, first and second are required")
         try:
@@ -416,23 +431,23 @@ def set_transposition(root: Path, ref: str, first: str, second: str, note: str =
     before = transpositions(root)
     key = (ref, first, second)
     rows = {**before, key: Transposition(status, by, note)}
+    text = (path.read_text(encoding="utf-8") if path.exists() else
+            "# Lines the print sets the wrong way round\n\n"
+            "Keyed by the page and the two lines' ALTO `@ID`s: `first` is the line "
+            "the print sets above, `second` the one below it, and the text reads "
+            "`second` then `first`. They must be consecutive lines of one block. "
+            "`gt/ocr/` keeps the print's order; the page keeps it too, each line "
+            "in a `<seg>`, with a `<listTranspose>` giving the reading order, and "
+            "the reading view sets the lines in that order with a lettered note "
+            "giving the print's. Written by `harness tei transpose`.\n\n")
+    head = text.split(_TRANSPOSE_HEADER)[0].rstrip("\n") + "\n\n"
+    body = "\n".join(f"| {r} | {a} | {b} | {t.status} | {t.by} | {t.note} |"
+                     for (r, a, b), t in sorted(rows.items()))
+    new = f"{head}{_TRANSPOSE_HEADER}\n|---|---|---|---|---|---|\n{body}\n"
+    _transpositions_table(new, path.name)  # raises before anything is written
     if commit:
-        text = (path.read_text(encoding="utf-8") if path.exists() else
-                "# Lines the print sets the wrong way round\n\n"
-                "Keyed by the page and the two lines' ALTO `@ID`s: `first` is the line "
-                "the print sets above, `second` the one below it, and the text reads "
-                "`second` then `first`. They must be consecutive lines of one block. "
-                "`gt/ocr/` keeps the print's order; the page keeps it too, each line "
-                "in a `<seg>`, with a `<listTranspose>` giving the reading order, and "
-                "the reading view sets the lines in that order with a lettered note "
-                "giving the print's. Written by `harness tei transpose`.\n\n")
-        head = text.split(_TRANSPOSE_HEADER)[0].rstrip("\n") + "\n\n"
-        body = "\n".join(f"| {r} | {a} | {b} | {t.status} | {t.by} | {t.note} |"
-                         for (r, a, b), t in sorted(rows.items()))
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(f"{head}{_TRANSPOSE_HEADER}\n|---|---|---|---|---|---|\n"
-                        f"{body}\n", encoding="utf-8")
-        transpositions(root)
+        path.write_text(new, encoding="utf-8")
     return {"ref": ref, "first": first, "second": second, "status": status, "by": by,
             "note": note, "was": key in before, "committed": commit}
 
@@ -847,7 +862,7 @@ def _form_table(text: str, name: str) -> list[tuple[int, FormRow]]:
     if not cols:
         return []
     if not _is_forms(cols):
-        raise Malformed(f"{name}: header {' | '.join(cols)!r} — form, lang, status, "
+        raise Malformed(f"{name}: header {' | '.join(cols)!r} — form, lang, by, "
                         f"then any of {', '.join(_OPTIONAL)} in that order, then note")
     return [(no, _row_of(cols, cells))
             for no, cells in _table_rows(text, name, len(cols))]
@@ -1368,7 +1383,9 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                     new_o[(page, line, form)] = (lang, status, note)
     # Rows go in the store's own shape, and a column the store lacks has
     # nowhere to put what a batch wrote in it.
-    cols = _header(store.read_text(encoding="utf-8")) if store.exists() else _FULL
+    # A store with no table yet (its prose head alone) takes the full shape, as a
+    # missing one does: an empty header would write every row as `|  |`.
+    cols = (_header(store.read_text(encoding="utf-8")) if store.exists() else ()) or _FULL
     lacking = sorted({c for r in [*new_f.values(), *new_g.values()]
                       for c, v in (("word", r.word), ("gloss", r.gloss),
                                    ("gloss-note", r.gloss_note)) if v and c not in cols})
@@ -1387,9 +1404,10 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
         over = d / LANG_OVERRIDES
         ocols = (_header(over.read_text(encoding="utf-8")) if over.exists() else ()
                  ) or _OVER_COLS
-        for name, head, rows in (
-                (LANG_FORMS, _FORMS_HEAD, [_form_line(r, cols) for r in new_f.values()]),
-                (LANG_OVERRIDES, _OVER_HEAD,
+        for name, head, shape, rows in (
+                (LANG_FORMS, _FORMS_HEAD, cols,
+                 [_form_line(r, cols) for r in new_f.values()]),
+                (LANG_OVERRIDES, _OVER_HEAD, ocols,
                  ["| " + " | ".join({"page": pg, "line": ln, "form": f, "lang": lang,
                                      "by": BY_OF.get(s, s), "note": n}.get(c, "")
                                     for c in ocols)
@@ -1398,6 +1416,10 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
                 continue
             path = d / name
             old = path.read_text(encoding="utf-8") if path.exists() else head
+            if not _header(old):
+                # The prose head and no table under it: the rows need a header.
+                old = (old.rstrip("\n") + "\n\n| " + " | ".join(shape) + " |\n|"
+                       + "---|" * len(shape))
             write_atomic(path, old.rstrip("\n") + "\n" + "\n".join(rows) + "\n")
     return {"forms": len(new_f), "overrides": len(new_o), "glossed": len(new_g),
             "errors": errors,

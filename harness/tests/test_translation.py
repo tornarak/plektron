@@ -544,3 +544,13 @@ def test_marks_only_admits_markers_and_nothing_else(tmp_path):
     store(tmp_path, units)
     assert any("differs" in e for e in translation.check(
         tmp_path, "1-061", before=before, rev="X")["errors"])
+
+
+def test_a_translation_that_is_not_json_is_a_state_of_the_census_not_a_crash(tmp_path):
+    """An interrupted write leaves the file truncated; `corpus state` reports the
+    page `unreadable` rather than dying, and `translation check` fails it."""
+    from harness import pipeline
+    text(tmp_path)
+    p = store(tmp_path, english(translation.units(tmp_path, "1-061")))
+    p.write_text(p.read_text(encoding="utf-8")[:40], encoding="utf-8")
+    assert pipeline.english("1-061", tmp_path) == ("unreadable", 0, 0)

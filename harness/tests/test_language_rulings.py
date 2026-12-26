@@ -312,6 +312,22 @@ def test_a_bad_batch_is_refused_whole(tmp_path, book, row, why):
     assert rulings.languages(tmp_path) == {}
 
 
+def test_a_store_holding_only_its_prose_takes_a_header_and_full_rows(tmp_path, book):
+    """`forms.md` and `overrides.md` with their prose head and no table: the
+    batch's rows go under a header, never as `|  |` onto the prose."""
+    d = rulings.lang_dir(tmp_path)
+    d.mkdir(parents=True, exist_ok=True)
+    for name in (rulings.LANG_FORMS, rulings.LANG_OVERRIDES):
+        (d / name).write_text("# Languages\n\nProse, and no table yet.\n", encoding="utf-8")
+    b = _batch(tmp_path, [f"| Uweˊlen | ckt | llm | {QUOTED} |"],
+               [f"| chukchi-1-021 | l1_1 | Keˊlet | ckt | llm | {QUOTED} |"])
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert rep["errors"] == [] and rep["committed"]
+    assert rulings.languages(tmp_path) == {FORM: ("ckt", "proposed")}
+    assert len(rulings.language_overrides(tmp_path)) == 1
+    assert "Prose, and no table yet." in (d / rulings.LANG_FORMS).read_text(encoding="utf-8")
+
+
 def test_a_form_already_ruled_is_refused(tmp_path, book):
     _table(tmp_path, rulings.LANG_FORMS, FORMS, ["| Uweˊlen | ckt | llm | |"])
     b = _batch(tmp_path, [f"| Uweˊlen | kpy | llm | {QUOTED} |"])

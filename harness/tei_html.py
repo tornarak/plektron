@@ -42,6 +42,7 @@ from .ns import TEI_NS, XML_ID, XML_LANG
 from .refs import norm_ref, ref_in
 from .seam import OPENS_MEANS, part_bearer
 from .state import NOTE_MARKERS
+from .tei_text import printed
 from .validate import TIER1
 
 #: A raised note marker → the note's number, for the English, whose markers are
@@ -957,7 +958,7 @@ class Renderer:
         table spells it, single-spaced, whatever line breaks the page set in it.
         Unframed at any rank, as a word's language is (`el_foreign`): the table's
         rows are not ratified one by one."""
-        key = " ".join(unicodedata.normalize("NFD", "".join(el.itertext())).split())
+        key = " ".join(unicodedata.normalize("NFD", printed(el)).split())
         why = f"a phrase — {g}" if (g := self.glosses.get(key)) else "a phrase"
         return (f'<span class="phrase" data-key="{escape(key)}" title="{escape(why)}">'
                 f'{self.inline(el)}</span>')

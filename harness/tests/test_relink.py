@@ -492,3 +492,27 @@ def test_an_alias_row_has_no_double_space_in_any_cell(tmp_path):
     assert "| Markova | ckt | yes | |" in text
     assert "| Markovskoye | | no | |" in text
     assert "| Markovo | ru | no | 1-021 |" in text
+
+
+def test_a_report_only_ratify_lists_the_pages_a_text_tables_forms_reach(tmp_path, capsys):
+    """Most entries keep their forms in a text's own table (`## aliases: STEM`),
+    still `proposed` when the preview runs. The pages are found by every alias
+    form, licensed or not (`entities.occurrences` reads `alias_index`), so the
+    preview names the page the commit then rebuilds all the same."""
+    from types import SimpleNamespace
+
+    from harness.cli import _entity
+    from harness.layout import stem
+
+    root = write_project(tmp_path)
+    p = entry(root, "place:markovo", status="proposed", canonical="Markovo")
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "\n## gloss", f"\n## aliases: {stem(root)}\n\n- status: proposed\n\n"
+                      "| form | lang | auto | note |\n|---|---|---|---|\n"
+                      "| Markova | | yes | |\n\n## gloss"), encoding="utf-8")
+    _page(root, "1-021", "<p>He left Markova in June.</p>")
+    _entity.run_ratify(SimpleNamespace(
+        root=root, idents=["place:markovo"], all=False, commit=False,
+        json=False, toon=False, pager=False))
+    shown = capsys.readouterr().out
+    assert "pages out of date" in shown and "1-021" in shown

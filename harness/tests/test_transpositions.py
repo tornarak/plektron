@@ -115,3 +115,22 @@ def test_the_reader_reads_the_lines_in_order_with_a_lettered_note(tmp_path):
     assert html.index("married. The chief") < html.index("a double fur shirt")
     (note,) = got["notes"]
     assert note["n"] == "a" and "the other way round" in note["html"]
+
+
+def test_a_pair_that_overlaps_one_ruled_is_refused_before_anything_is_written(tmp_path):
+    """The table is checked as it would be written, and a preview checks it too:
+    a pair sharing a line with a ruled one leaves the file as it was."""
+    rulings.set_transposition(tmp_path, "1-021", "l2", "l3", commit=True)
+    path = tmp_path / rulings.DIR / rulings.TRANSPOSITIONS
+    before = path.read_text(encoding="utf-8")
+    for commit in (False, True):
+        with pytest.raises(rulings.Malformed, match="transposed twice"):
+            rulings.set_transposition(tmp_path, "1-021", "l3", "l4", commit=commit)
+    assert path.read_text(encoding="utf-8") == before
+    assert list(rulings.transpositions(tmp_path)) == [("1-021", "l2", "l3")]
+
+
+def test_an_erratum_the_table_would_refuse_is_not_written(tmp_path):
+    with pytest.raises(rulings.Malformed, match="the printed text"):
+        rulings.set_erratum(tmp_path, "1-021", "l2", "teh", "teh", commit=True)
+    assert not (tmp_path / rulings.DIR / rulings.ERRATA).exists()

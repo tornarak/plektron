@@ -51,6 +51,7 @@ translation file, because a unit is a digest of text and no path can say it.
 """
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from pathlib import Path
 
@@ -92,8 +93,10 @@ EXEMPT_STAGE = "zoned-exempt"
 #: **The English, off the side of the ladder as `zoned-exempt` is**: a text that
 #: keeps translations (the 1900 *Materials*) has a second track after
 #: `generated`, and a page's place on it is a word. `""` where the text keeps
-#: none, or the page holds nothing to translate.
-ENGLISH = ("none", "partial", "stale", "done")
+#: none, or the page holds nothing to translate. `unreadable` is a translation
+#: file that is not JSON — an interrupted write — which `translation check`
+#: reports as an error; here it is a state, since measurement never fails.
+ENGLISH = ("none", "partial", "stale", "done", "unreadable")
 
 
 def english(ref: str, root: Path) -> tuple[str, int, int]:
@@ -105,7 +108,10 @@ def english(ref: str, root: Path) -> tuple[str, int, int]:
     from . import translation
     if not translation.has_store(root):
         return "", 0, 0
-    p = translation.progress(root, ref)
+    try:
+        p = translation.progress(root, ref)
+    except json.JSONDecodeError:
+        return "unreadable", 0, 0
     if not p["units"] and not p["stale"]:
         return "", 0, 0
     state = ("stale" if p["stale"] else "done" if not p["missing"]

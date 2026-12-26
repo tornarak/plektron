@@ -1,4 +1,4 @@
-# place:kicetun — Kičeˊtun
+# place:kicetun — Kičeˊtun
 
 - status: proposed
 

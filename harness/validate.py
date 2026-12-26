@@ -41,6 +41,7 @@ from .langs import TIER1 as TIER1  # re-exported: see the comment below
 from .langs import base, is_tier1
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .state import load_toc, toc_starts
+from .tei_text import printed as _printed
 
 XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
 # TIER1 — the closed set the firewall covers — is `langs.TIER1`, re-exported here
@@ -1281,19 +1282,6 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
     return store, names, untyped, refs, ruled
 
 
-def _printed(el) -> str:
-    """An element's text as the page prints it: an erratum's `<corr>` left out,
-    its `<sic>` kept. The generator matched the print, so a link over a corrected
-    misprint is checked against the print («мысу Вежнева»), and never against
-    print and correction run together («мысу ВежневаДежнева»)."""
-    out = [el.text or ""]
-    for kid in el:
-        if isinstance(kid.tag, str) and etree.QName(kid).localname != "corr":
-            out.append(_printed(kid))
-        out.append(kid.tail or "")
-    return "".join(out)
-
-
 def _matched_disambig(span: str, idx: dict) -> dict | None:
     """The contested hit `entities.match` makes of the whole span, as the
     generator reads it, or None. **A contested spelling may be no row's**: a
@@ -1993,7 +1981,9 @@ def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
         from .rulings import phrases
         rows = phrases(Path(ctx["root"]))
     for el in root.iter(q("phr")):
-        text = " ".join(unicodedata.normalize("NFD", "".join(el.itertext())).split())
+        # The print, not the print and an erratum's correction run together: the
+        # generator matched the row on the printed words (`_printed`).
+        text = " ".join(unicodedata.normalize("NFD", _printed(el)).split())
         resp = el.get("resp")
         if resp not in (PROPOSED, ADOPTED):
             r.errors.append(f"PROVENANCE: <phr> {text!r}: resp={resp!r} — a phrase is "
