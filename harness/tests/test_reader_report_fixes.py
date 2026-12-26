@@ -111,6 +111,8 @@ def test_the_russian_dictionary_closes_a_russian_word_the_corpus_is_silent_on():
         out, vs = resolve_break_hyphens(nfd(tok), [cut], "1-031", idx or {}, rules=R)
         return out, vs[0]["verdict"]
     assert verdict("спу-скающемся", 3) == (nfd("спускающемся"), "dictionary")
+    # The sentence's punctuation is no part of the word.
+    assert verdict("«спу-скающемся,", 4) == (nfd("«спускающемся,"), "dictionary")
     # The old spelling's particle: two words, no joined one.
     assert verdict("тотъ-же", 4)[1] == "open"
     # A capital inside the closed part is a compound of names.

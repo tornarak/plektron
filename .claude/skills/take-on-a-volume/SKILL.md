@@ -55,6 +55,12 @@ instruction, and dear to fix on 700 pages.
 | the page | `tei generate`, `tei validate` | by rule, from every store |
 | forms, entities, tables | the language pass, `/curate-entities`, `tei patch` | they judge what the text says |
 
+**Line-end hyphens, once the text is keyed.** `text hyphens --all` lists the words no rule
+settled, each half looked up in every book. Propose a row for each: `close` where the books
+join the half on, `keep` where they hyphenate it, and **a tie keeps the print**. A half that
+is no word at all may be a misread letter, or a speck taken for a hyphen: look at the scan
+before ruling. The editor gets the list with its evidence, glossed, not a bare guess.
+
 Depart from it where the book gives a reason, and write the reason down.
 
 ## After every stage, look

@@ -622,6 +622,9 @@ report-only, because it is a human ruling.
 and `unaccounted`, the check that puts it back together. The page is built from it;
 `docs/text.md` says what still joins for itself.
 
+**`hyphens.py`** — the evidence for a line-end hyphen nobody has ruled: how the
+workspace's books print the word's two halves elsewhere (`text hyphens`).
+
 **`lines.py`** — line identity as the addressable unit, plus the crop/sheet/zoom
 writers. Best-documented module; read it before touching geometry.
 

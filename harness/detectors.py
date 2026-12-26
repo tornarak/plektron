@@ -651,7 +651,8 @@ def _closes_a_russian_word(flat: str, rel: list[int]) -> bool:
     «восточносибирский» lower-cased.
     """
     from .russian import is_prose, lemma
-    parts = _closed_parts(flat, rel)
+    # A word carries its sentence's punctuation, `по-вѣшу.`, which is no part of it.
+    parts = [p.strip(EDGE_PUNCT) for p in _closed_parts(flat, rel)]
     return bool(parts) and all(is_prose(p) and p[1:] == p[1:].lower() and lemma(p)[1]
                                for p in parts)
 

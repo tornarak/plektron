@@ -535,6 +535,15 @@ The one text of a book, built from its lines (`harness/text.py`; the design is
 --root --json --toon --pager
 ```
 
+### text hyphens [PP-NNN ...]
+**Does** the words a line end broke whose hyphen nothing has settled, each with how the workspace's books print its two halves elsewhere: the evidence for a row in `rulings/hyphens.md`. `whole` is the word itself, joined or hyphenated; `first_*` the words its first half opens, `last_*` those its second half ends; `other_book` the word in the other text's notation, where `config/counterpart.json` maps one; `native` a word in the book's notation, whose hyphen no rule may close.
+**Reads** what `text check` reads, for every text of the workspace. **Writes** —. **Exit** always 0.
+**Note** only words no line end cut are counted, so no break is evidence for another, and a half under three letters is not looked for. **It decides nothing**: a set word (`новорожденный`) is weaker evidence than a free formation (`ново-надѣтой`), and where the books set both the hyphen stays as printed (the editor, 2026-12-26).
+```
+--all  every page with a text
+--root --json --toon --pager
+```
+
 ## ocr
 
 The ALTO stores and the correction loop. Every read names a store — `mz/ocr/`

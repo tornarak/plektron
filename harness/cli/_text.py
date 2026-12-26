@@ -23,6 +23,11 @@ def register(cli):
                "its lines. Exit 1 on a character unaccounted for or a correction "
                "that could not be applied. Writes nothing")
     refs_arg(p, all_="every page with a text")
+    p = action(g, "hyphens", run_hyphens,
+               help="the words a line end broke whose hyphen nothing has settled, each "
+               "with how the project's books print its two halves elsewhere: the "
+               "evidence for a row in rulings/hyphens.md. Writes nothing")
+    refs_arg(p, all_="every page with a text")
 
 
 def _pages(a):
@@ -75,3 +80,13 @@ def run_check(a) -> int:
     out(a, rows)
     print(f"{len(refs)} pages, {len(rows)} problems", file=sys.stderr)
     return 1 if rows else 0
+
+
+def run_hyphens(a) -> int:
+    from ..hyphens import unsettled
+    _, refs = _pages(a)
+    with progress("reading the books") as tick:
+        rows = unsettled(a.root, refs, tick)
+    out(a, rows)
+    print(f"{len(rows)} breaks unsettled", file=sys.stderr)
+    return 0
