@@ -249,7 +249,7 @@ def _spacing_hits(text: str, commentary: bool = False) -> list[dict]:
 # predicted page contributes 978 `spacing` hits, and they are not even text: they
 # are the whitespace kraken sets inside `<SP>` attributes. Naming the real store
 # keeps every gt page in scope, since the view never held anything else.
-SCOPE_GLOBS = ("gt/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
+SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
                # The entity store is hand-authored and holds two kinds of text
                # at once: gloss prose, which is English, and alias forms, which
                # may be Tier-1 and where a straight apostrophe is the licensed

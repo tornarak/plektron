@@ -2051,4 +2051,6 @@ def render(path: Path, titles: dict[str, dict] | None = None,
         # Blocks set with their English: what puts the translation's notice
         # on a view, which carries it exactly where it shows a translation.
         "translated": r.translated_n,
+        # The page's text is a model's reading nobody has reviewed (`readings`).
+        "unreviewed": body.get("resp") == "#llm",
     }

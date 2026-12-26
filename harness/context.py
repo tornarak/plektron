@@ -25,6 +25,7 @@ from . import keying
 from .detectors import detect_all, join_broken_words
 from .layout import stem_for
 from .paths import scan_for
+from .readings import text_source
 from .refs import (
     _FOLIO_RE,
     APPARATUS_ZONES,
@@ -266,8 +267,7 @@ def _turn_halves(ref: str, root: Path, recs: list[dict], lead: bool,
         nb = text_neighbour(ref, root, step) if mine else None
         if nb is None or seam_verdict(ref if step < 0 else nb, root)[0] not in RUNS_ON:
             continue
-        theirs = page_lines(root / "gt" / "ocr" / f"{stem_for(nb, root)}.xml",
-                            root, ref=nb)
+        theirs = page_lines(text_source(nb, root)[0], root, ref=nb)
         if not (tb := body(theirs)):
             continue
         at = mine[0] if step < 0 else mine[-1]
@@ -300,7 +300,9 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     built from a prediction would be a list of garbled forms offered to be copied
     verbatim — the failure this exists to prevent, inverted. A page with no
     ground truth gets no list at all, which is a true statement about the page
-    rather than an empty one.
+    rather than an empty one. **The one exception is a page published on its
+    reading** (`readings.text_source`): its forms are a reader's off the raster,
+    not CATMuS's, and the generator stamps them `#llm` and never `#gt`.
 
     **What counts as Tier-1 here is `NON_ENGLISH_HITS`** — an inventory glyph or
     a straight apostrophe — and not `INVENTORY_CHARS` alone, which omits U+0027
@@ -342,7 +344,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     from .detectors import EDGE_PUNCT, TOKEN, bears_inventory, tier2
     from .lines import page_lines
 
-    path = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+    path, _ = text_source(ref, root)
     if not path.exists():
         return []
     recs = page_lines(path, root, ref=ref)
@@ -577,7 +579,7 @@ def entity_hits(ref: str, root: Path = Path("."),
     from .entities import alias_index, auto_forms, link_owner, load, match
     from .generate import page_blocks
 
-    path = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+    path, _ = text_source(ref, root)
     if not path.exists():
         return []
     store = load(root) if store is None else store
@@ -647,9 +649,9 @@ def build_context(ref: str, root: Path = Path("."),
     from .seam import tail as seam_tail
     ref = norm_ref(ref)
     stem = stem_for(ref, root)
-    # **`gt/ocr/` by name**, as `tei generate` reads it: the page is built only
-    # from adjudicated text, so its contract is too.
-    ocr = root / "gt" / "ocr" / f"{stem}.xml"
+    # The text `tei generate` reads (`readings.text_source`): ground truth, or the
+    # published reading where the text's ruling allows one.
+    ocr, _ = text_source(ref, root)
     if not ocr.exists():
         raise FileNotFoundError(f"no {ocr} — {ref} has no ground truth yet; "
                                 "the page is built only from gt/ocr/")

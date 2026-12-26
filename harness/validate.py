@@ -40,6 +40,7 @@ from .generate import NOTE_MARKERS
 from .langs import TIER1 as TIER1  # re-exported: see the comment below
 from .langs import base, is_tier1
 from .ns import TEI_NS, XML_ID, XML_LANG
+from .readings import GT_RANK, text_source
 from .state import load_toc, toc_starts
 from .tei_text import printed as _printed
 
@@ -1476,7 +1477,21 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
     # so on a fresh page this is one witness; what it catches is a page older
     # than the `gt/ocr/` under it.
     adopted: set[str] = set()
+    rank = GT_RANK
     if ctx is not None:
+        # **An unreviewed page says so on its body, and only such a page does.**
+        # Its prose carries no rank of its own, so without the mark it reads as
+        # text a human checked; with a stale one, a restored page undersells
+        # itself. Either is a page older than its store.
+        rank = text_source(ctx["page_ref"], Path(ctx["root"]))[1]
+        body = root.find(f".//{{{TEI_NS}}}body")
+        said = body.get("resp") if body is not None else None
+        want = None if rank == GT_RANK else rank
+        if body is not None and said != want:
+            r.errors.append(
+                f"PROVENANCE: <body> says resp={said!r}, and this page's text "
+                f"stands at {rank!r}, so it should say {want!r}. Regenerate the page")
+    if ctx is not None and rank == GT_RANK:
         from .context import tier1_terms
         # `keys=False`: only `text` is read here, and the `key` column costs a
         # walk of every keyed page (1.57s) to build. This ran once per page on

@@ -724,6 +724,11 @@ compared across that boundary would have been taken over different sets. Nothing
 in this module trains anything; `assemble` reports the invocations and runs none
 of them. The loop and its judgement are `.claude/skills/train-ocr/`.
 
+**`readings.py`** — text published unreviewed: which store a page is built from and at
+what rank, the lines a human still owes it, and the sampled error rate that stops it.
+Every reader of a *page's* text goes through `text_source`; every *corpus* count names
+`gt/ocr/` and must go on doing so.
+
 **`review.py`** — the largest, and it does five things: span diffing, decision
 persistence (temp-then-rename, a `.prev`, and an append-only `.jsonl` journal),
 `restore`, `corrections`, and the review page's own state (`page_context`; the

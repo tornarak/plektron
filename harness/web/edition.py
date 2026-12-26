@@ -1989,6 +1989,7 @@ def _chapter_page(request: Request, run: dict, root: Path):
         "edition/chapter.html",
         _ctx(request, run=run, leaves=leaves, gaps=gaps,
              translated=sum(leaf["doc"].get("translated", 0) for leaf in text),
+             unreviewed=sum(leaf["doc"].get("unreviewed", False) for leaf in text),
              picture=picture,
              body=body, has_h1=has_h1, notices=notices, supplements=supplements,
              meta={"title": title, "kind": "article",

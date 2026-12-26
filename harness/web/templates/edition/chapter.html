@@ -30,6 +30,10 @@
 {% if gaps %}
 <p class='draft-note' title='each says so where it falls'>{{ gaps }} leaf/leaves with no text to show</p>
 {% endif %}
+{% if unreviewed %}
+<p class='draft-note'><span class='draft-tag'>unreviewed</span>
+{{ unreviewed }} page(s) here were read by a model and have not been checked by a person</p>
+{% endif %}
 {# Wherever the run sets any English (`translated`, counted by the renderer);
    the scan it points to is the run's first leaf. #}
 {% if translated %}{{ tr.disclaimer(translators, run.refs | first) }}{% endif %}

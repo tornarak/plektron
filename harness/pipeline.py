@@ -20,6 +20,9 @@ rung's input is the one below it**:
     ocr-gt     `restore` wrote the adjudicated text         — gt/ocr/
     generated  the rules built the page's TEI               — tei/
 
+A text under `readings_publish` may be generated from `llm/ocr/` with nobody having
+decided it; such a page reads `ocr: llm`, and its `skipped` names the rungs it missed.
+
 **And one terminus off the side of it**, `zoned-exempt`: a leaf a human ruled a
 plate, blank, cover, map or apparatus is *finished*, not pending. It holds no
 zone file — `exempt => no zones`, the ruling is the record — and it will never
@@ -57,6 +60,7 @@ from pathlib import Path
 
 from .layout import stem_for
 from .paths import decisions_path, proposal_path
+from .readings import LLM_STORE
 from .refs import norm_ref
 
 # In rung order, lowest first. The order is the module's whole content: `stage`
@@ -139,6 +143,7 @@ def page_state(ref: str, root: Path = Path("."),
     stem = f"{stem_for(ref, root)}.xml"
     ocr_gt = (root / "gt" / "ocr" / stem).exists()
     ocr_mz = (root / "mz" / "ocr" / stem).exists()
+    ocr_llm = (root / LLM_STORE / stem).exists()
     row = {
         "ref": ref,
         "scan": scan,
@@ -146,7 +151,10 @@ def page_state(ref: str, root: Path = Path("."),
         # `gt` wins the report the way the view resolves it, but both are kept in
         # the ladder below: a page can hold a prediction and a human file at once,
         # and the rung is about what has *happened*, not about what is read.
-        "ocr": "gt" if ocr_gt else "mz" if ocr_mz else "",
+        # `llm` is a page published unreviewed (`readings`): `skipped` names the
+        # rungs it stands above.
+        "ocr": ("gt" if ocr_gt else "llm" if ocr_llm else
+                "mz" if ocr_mz else ""),
         "fig": (root / "gt" / "fig" / stem).exists(),
         "proposal": proposal_path(ref, root).exists(),
         "decision": decisions_path(ref, root).exists(),

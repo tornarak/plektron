@@ -56,6 +56,9 @@
 {% if not doc.ok %}
 <p>This page will not render: {{ doc.why }}</p>
 {% else %}
+{% if doc.unreviewed %}<p class='draft-note'><span class='draft-tag'>unreviewed</span>
+This page was read by a model and has not been checked by a person.
+<a href='#' data-scan='{{ ref }}'>Compare the scan</a>.</p>{% endif %}
 {% if doc.translated %}{{ tr.disclaimer(translators, ref) }}{% endif %}
 {{ neighbours() }}
 {# Notices sit here, below the navigation: a notice is content about the *text*,

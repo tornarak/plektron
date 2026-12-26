@@ -1876,3 +1876,32 @@ The tables then said so (the editor, 2026-12-25): their `status` column, whose
 `proposed` read as a queue nobody would work, became `by`, `llm` or `ed` — whose
 ruling the row is, which is all the column still records. The rank follows it
 as before.
+
+## Unreviewed text publishes, marked
+
+The editor's ruling, 2026-12-26: for a new volume, a model's reading may be published
+at `#llm`, never as ground truth, with the human seeing the flagged lines, the Tier-1
+lines and a random sample of the rest. A bad sample stops the volume. It ends "every
+page is human-checked" for a text that carries the ruling, and for no other.
+
+**Why.** `tei generate` read `gt/ocr/` alone, so a human was a gate in front of every
+later stage. Over *The Chukchee*'s 30,139 adjudicated lines, 24,705 were plain and
+unflagged; review changed 34 of them, and 54 more were corrected afterwards, so on those
+lines it missed more than it caught. The 5,434 flagged or Tier-1 lines held 333 of its
+367 corrections. The *Materials* had run the other way already, under `prose_stands`:
+of 13,142 lines nobody reviewed, 245 (1.9%) were corrected later. Both error counts are
+floors, being what was found.
+
+**A third store, `llm/ocr/`.** The frequency tables, the training splits and the
+attestation counts all name `gt/ocr/`, so a reading in there would be cited as ground
+truth by each of them. The generator takes text and rank together
+(`readings.text_source`), which is what keeps this from being the view that was deleted.
+
+**The mark is on `<body>`**, since a page's prose carries no rank of its own, and `tei
+validate` holds it to the store both ways. The Tier-1 firewall is unchanged: the glyphs
+are proposals, say so, and rise by `ocr restore` alone.
+
+**`undecided` is not `pass`.** Forty clean lines are consistent with a 9% error rate.
+Publishing goes on while the sample is undecided, because the pages say what they are.
+
+**What it does not cover.** Zones: a page still needs `gt/zones/`.

@@ -66,6 +66,7 @@ from .lookup import HANDLE
 from .parallel import ptrack
 from .paths import crops_dir, decisions_path, html_path, page_dirs, proposal_path
 from .proposal_check import NOTE_CLASSES
+from .readings import GT_STORE, LLM_STORE
 from .refs import DISCARD_ZONES, norm_ref
 from .usage import since_stamp
 
@@ -749,7 +750,8 @@ def restore_skip(ref: str, root: Path = Path("."), force: bool = False) -> str:
 
 
 def restore(ref: str, root: Path, store: str,
-            force: bool = False, commit: bool = False) -> dict:
+            force: bool = False, commit: bool = False,
+            reading: bool = False) -> dict:
     """Write adjudicated text into `gt/ocr/chukchi-<ref>.xml`, keeping the geometry.
 
     The ALTO in `store` is the skeleton: every line has exactly one `String`
@@ -811,9 +813,18 @@ def restore(ref: str, root: Path, store: str,
         pass can miss rather than what it never saw: `1-073` prints the same ǰ three
         times, review corrected two and left the third, and the page read as done.
         A restore is the last point at which that is still cheap to fix.
+
+    **`reading` is `ocr publish`: the same write with the human taken out of it**,
+    into `llm/ocr/` (`readings`). The proposal supplies every line, what a human
+    did rule is laid over it, and `stood` names the rest. Every mechanical refusal
+    above still holds. It touches no review file and no `gt/lines/` fragment, and
+    refuses a page `gt/ocr/` holds, which has nothing to publish.
     """
     ref = norm_ref(ref)
-    if is_partial(ref, root):
+    if reading and (root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml").exists():
+        raise ValueError(f"{ref}: gt/ocr/ holds this page, so it is built from "
+                         "ground truth and has no reading to publish")
+    if not reading and is_partial(ref, root):
         raise ValueError(
             f"{ref}: decision.json holds only the doubt pass's lines — the page "
             f"has not been reviewed whole. Go over it first: "
@@ -821,7 +832,9 @@ def restore(ref: str, root: Path, store: str,
     dec = load_decisions(ref, root)
     # Prose that stands on the reading fills what the human left undecided, and
     # nothing they decided: their record is laid over it, never under.
-    stood = {i: v for i, v in standing(ref, root).items() if i not in dec}
+    stands = ({i: {"text": v["text"]} for i, v in load_proposal(ref, root).items()
+               if "text" in v} if reading else standing(ref, root))
+    stood = {i: v for i, v in stands.items() if i not in dec}
     dec = {**stood, **dec}
     if not dec:
         raise ValueError(f"no decisions for {ref}: adjudicate it first "
@@ -889,12 +902,14 @@ def restore(ref: str, root: Path, store: str,
             "(keying spec 2.6), not readings to weigh, so re-key them in "
             f"harness ocr review {ref}:\n  " + "\n  ".join(bad))
 
-    target = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+    target = (root / (LLM_STORE if reading else GT_STORE)
+              / f"{stem_for(ref, root)}.xml")
     # The same file under the name it was given is `revision`; any other source is
     # a `restoration` from a separate store. A name test suffices now that no
     # symlink view can make two names one file.
-    mode = "revision" if src == target else "restoration"
-    if target.exists() and not force:
+    mode = ("reading" if reading else
+            "revision" if src == target else "restoration")
+    if target.exists() and not force and not reading:
         existing = sum(len(s.get("CONTENT") or "")
                        for s in etree.parse(str(target)).getroot().iter("{*}String"))
         # The fragment counts too: a corrected line's adjudicated text lives there
@@ -919,8 +934,11 @@ def restore(ref: str, root: Path, store: str,
     # folds from `gt/lines/` becomes a line of the file, the text adjudicated
     # into it, and leaves the fragment on commit. Joined by `@ID`, never by
     # position: a correction's id was minted once and travels with it.
-    order = lay_out(tree, recs, {r["line_id"]: _nfd(dec[r["index"]]["text"])
-                                 for r in recs})
+    # A reading keeps the source's own line order, so an index names one line in
+    # the proposal, the queue and the page alike; its reading order is geometry's.
+    laid = sorted(recs, key=lambda r: r["index"]) if reading else recs
+    lay_out(tree, laid, {r["line_id"]: _nfd(dec[r["index"]]["text"]) for r in recs})
+    order = [r["line_id"] for r in recs]
 
     # Always written to a scratch path and verified from there — `commit` only
     # gates the final `tmp.replace(target)` below, so dry-run and real-write share
@@ -1018,6 +1036,10 @@ def restore(ref: str, root: Path, store: str,
                          f"(geometry or order at {drift[:6]}, text at {wrong[:6]}); "
                          "nothing was committed")
     tmp.replace(target)
+    if reading:
+        return report
+    # Ground truth supersedes the published reading, whose text the proposal keeps.
+    (root / LLM_STORE / target.name).unlink(missing_ok=True)
     keys = rekey(ref, root, old, order, commit=True)
     report["rekeyed"] = keys["decision"] + keys["proposal"] + keys["covered_by"]
     # The fragment last: its lines are the file's now. Any it holds that this
@@ -1663,7 +1685,8 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
     * a ref with no `decision.json` is refused — this patches adjudications, it
       does not make them — unless the text carries `prose_stands`, where the
       listed lines become a `partial` decision and nothing else is written (the
-      section header says why that is honest there and nowhere else);
+      section header says why that is honest there), or `readings_publish`,
+      whose unlisted lines publish as the model's and claim nobody;
     * a line whose `prior` no longer matches the store is refused, naming both, so
       a stale tab or a positionally-refilled form fails loudly instead of writing;
     * the write goes through `save_decisions` with the ref's **whole** line set, so
@@ -1677,8 +1700,8 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
     for e in edits:
         by_ref.setdefault(norm_ref(e["ref"]), []).append(e)
 
-    from .layout import prose_stands
-    first_pass_ok = bool(prose_stands(root))
+    from .layout import prose_stands, readings_publish
+    first_pass_ok = bool(prose_stands(root) or readings_publish(root))
 
     planned = []
     for ref, group in by_ref.items():

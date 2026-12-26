@@ -1148,6 +1148,7 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
     from .context import tier1_terms
     from .layout import stem_for
     from .lines import page_lines
+    from .readings import text_source
     from .state import load_toc, toc_containing
 
     toc = load_toc(root)
@@ -1161,7 +1162,7 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
         if not terms:
             continue
         page = stem_for(ref, root)
-        recs = page_lines(Path(root) / "gt" / "ocr" / f"{page}.xml", root, ref=ref)
+        recs = page_lines(text_source(ref, root)[0], root, ref=ref)
         order = [r["index"] for r in recs]
         by_idx = {r["index"]: r for r in recs}
         if phrases is not None:

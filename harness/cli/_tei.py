@@ -291,11 +291,13 @@ def _in_tei(root: Path) -> list[str]:
 
 
 def _generatable(root: Path) -> list[str]:
-    """Every page holding both inputs. The intersection, not either store alone:
+    """Every page holding both inputs, the text at either rank a page may be built
+    at (`readings.text_refs`). The intersection, not either store alone:
     a page with zones and no ground truth is not a page this can read, and one with
     ground truth and no zones has no paragraph boundaries to honour."""
     from ..paths import all_refs
-    return sorted(set(all_refs(root, "gt/ocr")) & set(all_refs(root, "gt/zones")))
+    from ..readings import text_refs
+    return sorted(set(text_refs(root)) & set(all_refs(root, "gt/zones")))
 
 
 def run_generate(a) -> int:

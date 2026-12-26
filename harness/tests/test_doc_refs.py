@@ -105,6 +105,8 @@ KNOWN_SUFFIXES = frozenset(
 # different states — the same distinction `boundary` and the zone `exempt` mark
 # draw, and for the same reason.
 EXPECTED_ABSENT = {
+    # Unreviewed readings: empty until a text carries a `readings_publish` ruling.
+    "llm/ocr",
     # Derived stores, regenerable and gitignored.
     "scans/chukchi-PP-NNN.png",
     "gt/fig/chukchi-PP-NNN.xml",

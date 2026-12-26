@@ -970,6 +970,30 @@ Two tables describe what the human did, and they are separate because a note is 
 --root --json --toon --pager
 ```
 
+### ocr publish [REF ...]
+**Does** lays a page's reading into `llm/ocr/` unreviewed, for `tei generate` to build at `#llm` (`harness/readings.py`). `restore`'s write and its mechanical refusals with the human taken out: the proposal supplies every line, and any decision made is laid over it.
+**Reads** `project.json`'s `readings_publish`, `review/PP-NNN/proposal.json`, `review/PP-NNN/decision.json`, the `--store` store, `gt/lines/`. **Writes** `llm/ocr/` under `--commit`. Never `gt/ocr/`, and no review file.
+**Exit** 1 when the checked sample says `stop`, and nothing is written; 1 when any page is refused; 2 for a text without the ruling; 0 otherwise. Under `--all` a refused page is listed and the rest are written; with refs named, one refusal writes nothing.
+**Note** a page `gt/ocr/` holds is refused: it is built from ground truth. `ocr restore` removes a page's published reading when it writes the ground truth.
+```
+--all                 every page holding a proposal and no gt/ocr/ page
+--store {gt,mz}       which store supplies the line geometry [mz]
+--commit              write llm/ocr/; report otherwise
+--root --json --toon --pager
+```
+
+### ocr triage [REF ...]
+**Does** sorts each proposal line of a `readings_publish` text into `flagged` (a note, a class or a native form), `tier1` (inventory notation), `sample` (the random draw) or `plain` (published unseen), and says what the sample ruled on so far shows about the plain lines: `pass`, `stop` or `undecided`, on a 95% interval against the ruling's `max_error`.
+**Reads** `project.json`, the proposals and decisions, `config/keying.json`. **Writes** —
+**Exit** 1 on `stop`; 2 for a text without the ruling; 0 otherwise, `undecided` included.
+**Note** `harness ocr triage --all --issues | harness ocr review --issues -` is the human's whole share of such a text. A ruled line leaves the list; the save is partial, so `ocr restore` still refuses the page until it is reviewed whole.
+**Note** the draw is a hash of the text, page and line, so it is the same on every run, and raising `sample` keeps every line a smaller one drew.
+```
+--all     every page holding a proposal and no gt/ocr/ page
+--issues  print the list alone, to pipe into `ocr review --issues -`
+--root --json --toon --pager
+```
+
 ### ocr corrections [REF ...]
 **Does** aggregates the character-level `proposal.json` → `decision.json` corrections across every adjudicated page — what readers actually get wrong, ranked.
 **Reads** every `review/*/` holding both files.

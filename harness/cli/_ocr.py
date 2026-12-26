@@ -624,6 +624,23 @@ def register(cli):
                    help="actually write gt/ocr/ — bare form only previews the "
                         "report (edits, geometry_drift, text_mismatch)")
 
+    p = _store(refs_arg(add("publish", help="lay a page's reading into llm/ocr/ "
+              "unreviewed, for `tei generate` to build at #llm — only under the "
+              "text's `readings_publish` ruling, never into gt/ocr/, and never "
+              "once the checked sample says stop. Report by default"),
+              all_="every page holding a proposal and no gt/ocr/ page"))
+    opt(p, "--commit", is_flag=True, help="write llm/ocr/; report otherwise")
+
+    p = refs_arg(add("triage", help="the lines a human still owes a "
+                 "`readings_publish` text — flagged, Tier-1, and the random "
+                 "sample of the rest — as the list `ocr review --issues` serves, "
+                 "and what the sample ruled on so far says about the lines nobody "
+                 "reads. Exits 1 on `stop`"),
+                 all_="every page holding a proposal and no gt/ocr/ page")
+    opt(p, "--issues", is_flag=True,
+        help="print the list alone, `PP-NNN:LINE why` a line, to pipe into "
+             "`ocr review --issues -`")
+
     p = add("corrections", help="what readers actually get wrong: the "
             "character-level proposal->decision corrections, aggregated across "
             "every adjudicated page. The pass's own error profile, which nothing "
@@ -1628,7 +1645,7 @@ def _pending_review(root: Path) -> list[str]:
 
 
 def run_review(a) -> int:
-    from ..layout import prose_stands
+    from ..layout import prose_stands, readings_publish
     from ..web import Sessions
     from ..web import serve as web
 
@@ -1664,7 +1681,8 @@ def run_review(a) -> int:
         # target; the invocation is where a fact about the invocation belongs.
         # Under `prose_stands` an unadjudicated page is a legal target: the save is
         # a partial decision (`review.is_partial`).
-        bad = [] if prose_stands(a.root) else [
+        # Under `readings_publish` too: the unlisted lines stay a model's.
+        bad = [] if prose_stands(a.root) or readings_publish(a.root) else [
             r for r in dict.fromkeys(i["ref"] for i in items)
             if not decisions_path(r, a.root).exists()]
         if bad:
@@ -1875,6 +1893,78 @@ def run_restore(a) -> int:
     if skipped:
         out(a, skipped, "skipped")
     return 0
+
+
+def _publishable(root: Path) -> list[str]:
+    """Pages with a reading and no ground truth: what `readings_publish` is about."""
+    from ..paths import page_refs_under, proposal_path
+    from ..readings import GT_STORE
+    held = set(all_refs(root, GT_STORE))
+    return [r for r in page_refs_under(root)
+            if r not in held and proposal_path(r, root).exists()]
+
+
+def run_publish(a) -> int:
+    from ..readings import estimate
+
+    # The ruling is asked for first, since without it no page is a candidate; the
+    # estimate is over the whole text, whatever was named, because the stop is.
+    est = estimate(a.root)
+    refs = page_refs(a) or _publishable(a.root)
+    out(a, est, "sample")
+    if est["state"] == "stop":
+        return verdict(a, 1, "the checked sample is worse than `max_error` allows: "
+                             "nothing is published until the readings are better")
+    # Every page before any page, as `restore` does and for its reason. A sweep
+    # reports a page it cannot lay and goes on: unattended, one bad page must not
+    # hold up a volume, and exit 1 says there was one.
+    refused, ready = [], []
+    with progress("checking") as tick:
+        for r in ptrack(refs, tick):
+            try:
+                rep = restore(r, a.root, _store_dir(a), reading=True)
+                bad = rep["geometry_drift"] or rep["text_mismatch"]
+                if bad:
+                    raise ValueError(f"{r}: does not read back as laid at {bad[:6]}")
+                ready.append((r, rep))
+            except (ValueError, OSError) as e:
+                refused.append({"ref": r, "why": str(e)})
+    if a.commit and (not refused or a.all):
+        with progress("publishing") as tick:
+            for r, _ in ptrack(ready, tick):
+                restore(r, a.root, _store_dir(a), commit=True, reading=True)
+    if ready:
+        out(a, [{"ref": r, "lines": rep["lines"], "unreviewed": len(rep["stood"]),
+                 "ruled": rep["lines"] - len(rep["stood"])} for r, rep in ready],
+            "pages")
+    if refused:
+        out(a, refused, "refused")
+        return verdict(a, 1, f"{len(refused)} page(s) refused")
+    return verdict(a, 0, f"{len(ready)} page(s) " +
+                   ("published" if a.commit else "ready; --commit writes them"))
+
+
+def run_triage(a) -> int:
+    from collections import Counter
+
+    from ..readings import estimate, queue, triage
+    est = estimate(a.root)
+    refs = page_refs(a) or _publishable(a.root)
+    with progress("reading the proposals") as tick:
+        items = [i for r in ptrack(refs, tick) for i in queue([r], a.root)]
+    if a.issues:
+        for i in items:
+            print(f"{i['ref']}:{i['index']}  {i['issue']}")
+        return 1 if est["state"] == "stop" else 0
+    classes = Counter(c for r in refs for c in triage(r, a.root).values())
+    out(a, {"pages": len(refs), "lines": sum(classes.values()),
+            **{c: classes[c] for c in ("flagged", "tier1", "sample", "plain")},
+            "waiting": len(items)})
+    out(a, est, "sample")
+    if est["state"] == "stop":
+        return verdict(a, 1, "the sample's error rate is over `max_error`")
+    return verdict(a, 0, "the sample is within `max_error`" if est["state"] == "pass"
+                   else "too few sampled lines are ruled on to say")
 
 
 def run_corrections(a) -> int:

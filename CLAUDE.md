@@ -5,9 +5,7 @@ Memoirs of the AMNH XI / Jesup North Pacific Expedition VII, Parts 1–3
 
 Proof-of-concept for an open ethnographic-atlas effort: web and epub editions of
 public-domain ethnographies with annotated entities, indices for toponyms, species
-and transcribed forms, and linkage to D-PLACE. Bogoras first because the text is
-public domain, in English (no translation layer in the PoC), and dense with
-idiosyncratic phonetic transcription, obsolete binomials and vanished toponyms.
+and transcribed forms, and linkage to D-PLACE.
 
 # Governing principle
 
@@ -116,6 +114,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             layers built from the tracked master. Derived; ignored. **No view over
             any pair**: every read names `gt/` or `mz/`, and the `ocr/` and
             `zones/` symlink views that once blended them are gone.
+    llm/ocr/  readings published unreviewed, under `readings_publish` only
+            (`harness/readings.py`). Never cited as ground truth. Tracked.
     tei/    the edition's pages: `tei generate`'s join of gt/ and every ruling
             store, rebuilt on every run. **Nobody edits one**; derived, ignored.
             Plus, tracked: corpus-header.xml, gated by `harness tei header`, and

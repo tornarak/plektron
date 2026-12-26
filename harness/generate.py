@@ -89,6 +89,7 @@ from .layout import hyphen_leads, stem_for
 from .lines import page_lines
 from .ns import TEI_NS, XML_ID
 from .patch import Refused, splice
+from .readings import GT_RANK, text_source
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
 from .seam import PART_OF_BITS
 from .state import (
@@ -471,7 +472,7 @@ def gen_path(ref: str, root: Path = Path(".")) -> Path:
 
 def _inputs(ref: str, root: Path) -> tuple[Path, Path]:
     ref = norm_ref(ref)
-    return (root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml",
+    return (text_source(ref, root)[0],
             root / "gt" / "zones" / f"{stem_for(ref, root)}.xml")
 
 
@@ -807,7 +808,8 @@ def _require(ref: str, root: Path) -> None:
     if not ocr.exists():
         raise Unready(
             f"{ref}: no gt/ocr/ — generation reads adjudicated text only. "
-            f"Restore the page first (/rebuild-groundtruth)")
+            f"Restore the page first (/rebuild-groundtruth), or `harness ocr "
+            f"publish` its reading where the text's `readings_publish` allows it")
     if not zones.exists():
         raise Unready(
             f"{ref}: no gt/zones/ — the paragraph boundaries are the human zone "
@@ -884,7 +886,8 @@ def _assign(recs: list[dict], bands: list[dict]) -> list[list[dict]]:
 
 
 def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
-                 offsets: list[int], lang_of=None) -> list[tuple[int, int, str, str]]:
+                 offsets: list[int], lang_of=None,
+                 rank: str = GT_RANK) -> list[tuple[int, int, str, str]]:
     """Ratified Tier-1 tokens, as spans over the block's joined text.
 
     The wrap is `<foreign index="N">Uweˊlen</foreign>` — **the ratified text in
@@ -923,6 +926,9 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
     question no store has answered yet. That is the shape `<rs resp="#mz">`
     already has over a `<foreign>`, and for the same reason. A form ruled not
     foreign (`none`) gets no wrap at all.
+
+    `rank` is the glyphs', from the store the page's text came out of
+    (`readings.text_source`): `#llm` on a page nobody has reviewed.
     """
     spans = []
     for (index, text), base in zip(rows, offsets, strict=True):
@@ -954,7 +960,7 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                 # one), and `validate` re-derives the claim from `gt/ocr/` on
                 # every run.
                 tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">'
-                        '<seg resp="#gt">', "</seg></foreign>")
+                        f'<seg resp="{rank}">', "</seg></foreign>")
             spans.append((base + i, base + i + len(t["text"]), *tags))
     return spans
 
@@ -1641,7 +1647,7 @@ def build(ref: str, root: Path = Path("."),
     """
     ref = norm_ref(ref)
     _require(ref, root)
-    ocr, _ = _inputs(ref, root)
+    ocr, text_rank = text_source(ref, root)
 
     # Hoisted above `page_blocks` rather than beside its five siblings below,
     # because the join now reads one of them: the seventh store decides which of
@@ -1714,7 +1720,7 @@ def build(ref: str, root: Path = Path("."),
             offsets.append(at)
             at += len(t) + 1                  # +1 for the joining newline
         full = "\n".join(texts)
-        spans = _tier1_spans(rows, by_line, offsets, lang_of)
+        spans = _tier1_spans(rows, by_line, offsets, lang_of, text_rank)
 
         def ruled(h: dict):
             # The line the hit starts on, by the block's own offsets — the alias's
@@ -2628,6 +2634,10 @@ def build(ref: str, root: Path = Path("."),
     appinfo = etree.tostring(
         provenance.tei_appinfo(_producer(ref, root)), encoding="unicode",
     ).replace(f' xmlns="{TEI_NS}"', "")
+    # **An unreviewed page says so on its body**, since its prose carries no other
+    # rank: only a Tier-1 span has a `@resp` of its own. `validate` holds it to
+    # the store, in both directions.
+    body_tag = "<body>" if text_rank == GT_RANK else f'<body resp="{text_rank}">'
     doc = (
         '<TEI xmlns="http://www.tei-c.org/ns/1.0">\n'
         '  <teiHeader>\n    <fileDesc>\n      <titleStmt>\n'
@@ -2641,7 +2651,7 @@ def build(ref: str, root: Path = Path("."),
         '  </teiHeader>\n'
         # The prose's language, from the manifest: a reader of the page, and the
         # view setting `lang`, should not have to know which book it came from.
-        f'  <text xml:lang="{escape(layout.lang(root))}">\n    <body>\n'
+        f'  <text xml:lang="{escape(layout.lang(root))}">\n    {body_tag}\n'
         + "\n".join(body)
         + '\n    </body>\n  </text>\n</TEI>\n')
     # **A page that does not parse is never written.** `1-379` did, over one
