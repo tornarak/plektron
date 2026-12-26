@@ -74,8 +74,20 @@ def test_a_committed_split_keeps_the_left_identity_and_adds_the_right(tmp_path):
     assert right["hpos"] == 1380 and load_lines(REF, tmp_path) == []
     dec = json.loads((tmp_path / "review" / REF / "decision.json").read_text())
     assert dec["lines"]["1"]["text"].endswith("black”).")
-    assert "split at x 1380" in dec["lines"]["1"]["note"]
+    note = dec["lines"]["1"]["note"]
+    assert note.endswith("split at x 1380: the right column's text is corr_1-100-2511-1380")
     assert dec["lines"]["2"]["text"] == right["text"]
+
+
+def test_a_split_keeps_the_note_the_line_already_had(tmp_path):
+    _page(tmp_path)
+    p = tmp_path / "review" / REF / "decision.json"
+    data = json.loads(p.read_text())
+    data["lines"]["1"]["note"] = "the editor's own remark"
+    p.write_text(json.dumps(data))
+    split_line(REF, 1, 1380, "9. Č", tmp_path, commit=True)
+    note = json.loads(p.read_text())["lines"]["1"]["note"]
+    assert note.startswith("the editor's own remark; split at x 1380")
 
 
 def test_nothing_is_retyped(tmp_path):

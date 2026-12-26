@@ -689,6 +689,14 @@ def test_a_journal_issue_is_not_a_text():
     assert _texts("Извѣстія Императорской Академіи Наукъ, т. X, № 3, Мартъ 1899 г.") == []
 
 
+def test_a_sign_with_its_line_to_itself_numbers_what_it_stands_beside():
+    """1-048's certificate has its own number in the margin; a citation the
+    line end divides still has words on the sign's line."""
+    assert _texts("Билетъ.\n№\n37\n.\nОбъявителю") == []
+    assert _texts("№\n37") == []
+    assert _texts("см. въ №\n37") != []
+
+
 def test_the_line_or_page_after_a_text_is_not_marked():
     """`стр.` is a line in Section I and a folio in II–III; the string cannot
     tell them apart, so only the text links."""

@@ -347,10 +347,13 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
         line = lines_.get(str(index))
         if line is not None:
             line["text"] = left
-            line["note"] = f"split at x {at}: the right column's text is line {index + 1}"
+            # What was already said of the line stays, the split after it. The
+            # other half is named by its id: an index moves with the next edit.
+            cut = f"split at x {at}: the right column's text is {cid}"
+            line["note"] = "; ".join(n for n in (line.get("note"), cut) if n)
             lines_[str(index + 1)] = {
                 "text": right, "edited": False,
-                "note": f"split at x {at} from line {index} ({tl.get('ID')})"}
+                "note": f"split at x {at} from {tl.get('ID')}"}
             data["lines"] = {k: lines_[k] for k in sorted(lines_, key=int)}
             # The review server's own format, to the byte: indent 1, no final newline.
             write_atomic(dec, json.dumps(data, ensure_ascii=False, indent=1))

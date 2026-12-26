@@ -232,6 +232,11 @@ _TEXT_NUM = re.compile(r"(\d{1,3})(?!\d)")
 #: text the notes under it belong to, which is the run it stands in.
 _NOTES_HEAD = re.compile(r"Примѣчані[яе]\s+къ\s*\Z")
 
+#: **Nor is a sign with its line to itself**: `№` / `37` beside the certificate on
+#: 1-048 is that document's own number, set sideways in the margin. A citation
+#: stands in a sentence, so words share its line.
+_ALONE = re.compile(r"(?:\A|\n)[^\S\n]*№№?[^\S\n]*\n")
+
 #: A commentary note of one text: `№ 4, прим. 12`, `№ 1 прим. 23`. **Only after
 #: a run of one**, because the text is what scopes it — every text numbers its
 #: notes from 1, so `прим. 3` alone names 46 notes, and after `№№ 2, 3` it names
@@ -324,8 +329,10 @@ def scan(text: str) -> list[dict]:
                 break
             pos = s.end()
 
+    alone = {text.index("№", m.start()) for m in _ALONE.finditer(text)}
     for m in _TEXT_HEAD.finditer(text):
-        if _ISSUE.search(text, max(0, m.start() - 24), m.start()) \
+        if m.start() in alone \
+                or _ISSUE.search(text, max(0, m.start() - 24), m.start()) \
                 or _NOTES_HEAD.search(text, max(0, m.start() - 24), m.start()):
             continue
         pos, run = m.end(), []
