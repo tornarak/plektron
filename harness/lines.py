@@ -1623,6 +1623,14 @@ def write_blot(ref: str, out_dir: Path, root: Path,
             "zones_blotted": n_zones, "exempt_blotted": n_exempt}
 
 
+#: The share of an embedded image outside every figure box, over which it is the leaf
+#: itself and not a picture on it.
+WHOLE_LEAF_SHARE = 0.25
+#: Where such a leaf's greys are cut to two values. At 128 the hairlines break; at 180 the
+#: type has the weight of the masters', and the paper is 227 or lighter on all eight.
+INK_SPLIT = 180
+
+
 def write_fig_blot(ref: str, out_dir: Path, root: Path = Path("."),
                    scans: str = "scans") -> dict:
     """The page with its figures painted out in white — the segmenter's training input.
@@ -1678,7 +1686,7 @@ def write_fig_blot(ref: str, out_dir: Path, root: Path = Path("."),
     """
     from PIL import Image, ImageDraw
 
-    from .figures import pdf_images_for
+    from .figures import UNACCOUNTED_PAD, _outside, pdf_images_for
     from .figures import zones as _zones
     ref = norm_ref(ref)
     src = root / scans / f"{stem_for(ref, root)}.png"
@@ -1693,6 +1701,16 @@ def write_fig_blot(ref: str, out_dir: Path, root: Path = Path("."),
         m = entry.get("master") or {}
         if img.size == (m.get("w"), m.get("h")):
             rects = [im["rect"] for im in entry["images"]]
+    # **A rect the boxes do not account for is not a picture's extent.** Eight text
+    # leaves of *The Chukchee* are one embedded image, type and all, and painting
+    # that rect erased the page: `1-191` kept 15 of 186,820 dark pixels, so nothing
+    # read or trained on it but a blank (found 2026-12-26). The share outside is
+    # 0.42 or more on those eight and 0.17 or less on every other rect.
+    held = [(z["hpos"], z["vpos"], z["hpos"] + z["width"], z["vpos"] + z["height"])
+            for z in zs]
+    whole = [r for r in rects
+             if _outside(r, held, UNACCOUNTED_PAD) > WHOLE_LEAF_SHARE]
+    rects = [r for r in rects if r not in whole]
     # The figure ALTOs record geometry in the same raster space, but the ratio is
     # taken per page and per axis anyway — no page in this corpus is a clean x2 of
     # its 150 dpi predecessor, and assuming 1.0 is the same class of error.
@@ -1707,6 +1725,10 @@ def write_fig_blot(ref: str, out_dir: Path, root: Path = Path("."),
                          (z["vpos"] + z["height"]) * sy], fill=white)
         for r in rects:
             d.rectangle([r[0], r[1], r[2], r[3]], fill=white)
+        # What is left of such a leaf is grey type on grey paper, where every other
+        # raster in the tree is two values.
+        if whole and img.mode == "L":
+            img = img.point(lambda v: 255 if v >= INK_SPLIT else 0)
         # Only the master's two values are left, so this is lossless — and it is
         # what makes the tree uniform in depth rather than merely uniform in mode.
         if img.mode == "L" and len(img.getcolors(maxcolors=4) or [0] * 5) <= 2:
