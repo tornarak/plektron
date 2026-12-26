@@ -197,7 +197,7 @@ def test_the_land_east_of_the_meridian_is_land_and_claims_nothing_else():
     """`base:`, from Natural Earth, by a declared clip — it says nothing about
     who speaks what. The claim lives in the entity file that composes it."""
     row = geo.index(PROJECT)["shapes"]["base:chukotka-east-of-meridian"]
-    assert row["kind"] == "base" and row["source"] == "naturalearth-50m"
+    assert row["kind"] == "base" and row["source"].startswith("naturalearth-")
     w, s, e, n = row["bounds"]
     assert w >= 180.0                      # nothing west of the meridian
     assert e < 194.0                       # and nothing as far east as Alaska

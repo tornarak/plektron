@@ -18,7 +18,7 @@ conditions.
 |---|---|---|
 | `langarea/*.json` | Glottography `asher2007world`, "Traditional speaker areas derived from Asher & Moseley 2007" | **CC BY 4.0 — attribution required** |
 | `watershed/*.json` | Global Watersheds (mghydro.com), over MERIT-Hydro and HydroSHEDS | **CC BY-NC 4.0 or ODbL 1.0 — see below, and it is a live question** |
-| `base/*.json` | Natural Earth 1:50m `land` and `lakes` | public domain |
+| `base/*.json` | Natural Earth 1:50m `land` and `lakes`, with 1:10m grafted in over the book's own coast | public domain |
 | `region/*.json` `marine/*.json` | Natural Earth 1:10m `geography_regions_polys` and `geography_marine_polys` | public domain |
 | `region/ipekut.json` `region/kihini.json` | **the editor**, traced in QGIS | this edition's |
 
@@ -129,14 +129,32 @@ files would be a claim this project has no basis for.
 
 ### Natural Earth
 
-    Natural Earth, 1:50m physical vectors — `ne_50m_land`, `ne_50m_lakes`
+    Natural Earth, 1:50m and 1:10m physical vectors — `ne_50m_land`,
+    `ne_50m_lakes`, `ne_10m_land`, `ne_10m_lakes`
     https://www.naturalearthdata.com/  ·  public domain, no attribution required
     Fetched as GeoJSON from https://github.com/nvkelso/natural-earth-vector
 
 Kept in `scratch/naturalearth/`, which is gitignored; the URLs above are what
-re-fetching needs. 1:50m rather than 1:10m is the ruling: at the widths this
-edition draws a map, the finer set costs several times the bytes for detail no
-reader can see, and the coastline here is context rather than subject.
+re-fetching needs. 1:50m is the context everywhere: at the widths this edition
+draws a map, the finer set costs several times the bytes for detail no reader
+can see.
+
+**Except over the book's own coast, where the finer set is grafted in**
+(`GRAFT` in `tools/build_geo.py`, the editor's box: the Kurils to Wrangel
+Island, Russkoye Ustye to St Lawrence Island, simplified at 0.03°). There the
+coast is the subject: 1:50m never draws Cape Chaplino at all, which sits
+15.6 km out to sea even unsimplified, and it left 33 of the 94 located places
+more than 3 km off land. The graft leaves 6 (2026-12-26): Point Barrow, Port
+Clarence and Cape Prince of Wales in Alaska, which the box keeps at 1:50m;
+Vankarem and Anadyr, on a spit and an estuary 3–4 km from the drawn shore; and
+Mɪˊs˙qᴀn, 24 km out even at 1:10m, whose coordinate is the question. The base
+is still one shape per layer, so every card's picture carries the whole
+mainland ring: about 15 KB of it, where 1:50m alone carried 8.
+
+**Where a coast crosses the box's edge, its resolution changes**, and the two
+sets do not quite meet: on the Indigirka delta, at the western edge, a 1.4 by
+7 km scrap of the finer shore is left beside the coarser one. Nothing smooths
+it over.
 
 #### The 1:10m gazetteer, and why the ruling above does not apply to it
 
@@ -192,7 +210,7 @@ a facial bone — against Natural Earth's `Q1002`.
 
 #### `base:chukotka-east-of-meridian` — sourced land, cut by a declared rule
 
-Natural Earth 1:50m land again, and **nothing else is in it**. It exists so that
+Natural Earth land again — 1:10m, the cut lying wholly inside the graft box — and **nothing else is in it**. It exists so that
 a human can join the land east of 180° to Asher's clipped Chukchi area without
 anything redrawing that area, and it is emitted under `base:` because that is
 what it is: coastline, not a speaker area.

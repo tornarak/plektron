@@ -38,27 +38,27 @@
    "id": "base:chukotka-east-of-meridian",
    "kind": "base",
    "name": "Chukotka east of the antimeridian",
-   "source": "naturalearth-50m",
+   "source": "naturalearth-10m, inside the graft box",
    "rule": "the land component intersecting langarea:chuk1273, clipped to longitudes east of 180. Natural Earth land only — it says nothing about who speaks what",
    "file": "base/chukotka-east-of-meridian.json",
-   "points": 168,
+   "points": 358,
    "bounds": [
     180.0,
-    64.28,
-    190.271,
-    68.983
+    64.241,
+    190.359,
+    68.982
    ]
   },
   {
    "id": "base:lakes",
    "kind": "base",
    "name": "lakes",
-   "source": "naturalearth-50m",
+   "source": "naturalearth-50m, 10m in the graft box",
    "file": "base/lakes.json",
-   "points": 417,
+   "points": 495,
    "bounds": [
     79.116,
-    41.825,
+    41.85,
     213.527,
     75.16
    ]
@@ -67,9 +67,9 @@
    "id": "base:land",
    "kind": "base",
    "name": "land",
-   "source": "naturalearth-50m",
+   "source": "naturalearth-50m, 10m in the graft box",
    "file": "base/land.json",
-   "points": 1535,
+   "points": 2812,
    "bounds": [
     79.116,
     39.71,
@@ -507,14 +507,14 @@
    "ne_name": "Wrangel I.",
    "featurecla": "Island",
    "wikidata": "Q106594",
-   "source": "naturalearth-50m",
+   "source": "naturalearth land",
    "file": "region/wrangel-island.json",
-   "points": 18,
+   "points": 34,
    "bounds": [
-    178.628,
-    70.822,
-    182.502,
-    71.596
+    178.622,
+    70.805,
+    182.557,
+    71.6
    ]
   },
   {

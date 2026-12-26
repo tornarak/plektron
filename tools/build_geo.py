@@ -211,7 +211,18 @@ REGION_MAX = (60.0, 35.0, 240.0, 80.0)   # west, south, east(shifted), north
 # tracing is also digitized at the zoom the digitizer worked at, so there is no
 # publisher's vertex spacing to defer to.
 TOLERANCE = {"watershed": 0.01, "rivers": 0.01, "langarea": 0.02, "base": 0.08,
-             "traced": 0.002}
+             "graft": 0.03, "traced": 0.002}
+
+#: **The book's own coast, grafted in at 1:10m**: south to the Kurils, north to
+#: Wrangel Island, west to Russkoye Ustye, east to St Lawrence Island — the
+#: editor's box, in this build's normalized longitudes (`LON_BASE`). Inside it
+#: the base is Natural Earth 1:10m simplified at `TOLERANCE["graft"]`; outside,
+#: the 1:50m context it always was. 1:50m never draws Cape Chaplino at all — it
+#: sits 15.6 km out to sea unsimplified — and left 33 of the 94 located places
+#: more than 3 km off land; the graft leaves 6, three of them in Alaska, which
+#: the box keeps at 1:50m. Measured 2026-12-26. A coast crossing the box's edge
+#: changes resolution there, and nothing pretends otherwise.
+GRAFT = (149.0, 43.5, 191.5, 72.0)
 
 #: Coordinate precision in the compiled file. 3 decimals is ~100 m, an order of
 #: magnitude finer than the simplification above, so it costs nothing the
@@ -237,8 +248,8 @@ PRECISION = 3
 #: than the damage.
 MERIDIAN_SNAP = 0.02
 
-#: Gazetteer shapes taken from the 50m *land* layer instead of the 10m one that
-#: names them, each with the box that selects it.
+#: Gazetteer shapes taken from the *land* layer instead of the 10m regions one
+#: that names them, each with the box that selects it.
 #:
 #: **One entry, and it is a repair of a source and not a preference between
 #: two.** Natural Earth's 10m regions layer draws Wrangel Island cut at the
@@ -247,15 +258,17 @@ MERIDIAN_SNAP = 0.02
 #: to 70.99. There is no shared boundary for any union to dissolve — snapping
 #: the halves onto the meridian does not help, and snapping them to each other
 #: produces invalid rings — so the island stays two polygons and the renderer
-#: strokes the cut edge as a seam down its middle. The 50m coastline draws the
-#: same island whole. Same island, two layers, and only one of them usable.
+#: strokes the cut edge as a seam down its middle. The land layer draws the
+#: same island whole — the 1:10m land, since the island is inside `GRAFT`. Same
+#: island, two layers, and only one of them usable.
 #:
-#: The cost is resolution: 50m against 10m for one island, at a scale where it
-#: is drawn a few hundred pixels wide. The alternative is a line through it.
 #: The box is generous and the rule takes every land component inside it, so a
 #: re-render that moved the coastline slightly cannot silently select nothing.
+#: **Its east edge is the one place it is not generous**: Herald Island stands
+#: at 184.3, 1.8° past Wrangel's eastern end, and the 1:10m land draws it where
+#: the 1:50m did not, so a box reaching 185 took it in as part of Wrangel.
 LAND_INSTEAD = {
-    "region:wrangel-island": (177.0, 70.0, 185.0, 72.5),
+    "region:wrangel-island": (177.0, 70.0, 183.5, 72.5),
 }
 
 #: The Asher 2007 polygons this edition draws, by glottocode — the id the
@@ -565,25 +578,31 @@ def read_base(window, notes):
     error along a coast that is the entire subject.
     """
     out, raw_land = {}, None
-    for layer, fname in (("land", "ne_50m_land.geojson"),
-                         ("lakes", "ne_50m_lakes.geojson")):
-        path = NATURALEARTH / fname
-        if not path.exists():
-            notes.append(f"base:{layer}: {path} is missing — see SOURCES.md "
-                         f"for where it comes from")
+    cut = box(*GRAFT)
+    for layer in ("land", "lakes"):
+        coarse, fine = (NATURALEARTH / f"ne_{scale}_{layer}.geojson"
+                        for scale in ("50m", "10m"))
+        missing = [p for p in (coarse, fine) if not p.exists()]
+        if missing:
+            notes.append(f"base:{layer}: {', '.join(map(str, missing))} missing — "
+                         f"see SOURCES.md for where they come from")
             continue
-        doc = json.loads(path.read_text())
-        g = prepare(unary_union([shape(f["geometry"]) for f in doc["features"]]),
-                    window)
-        if g is None:
+        g50, g10 = (prepare(unary_union([shape(f["geometry"]) for f in
+                                         json.loads(p.read_text())["features"]]),
+                            window) for p in (coarse, fine))
+        if g50 is None:
             continue
-        if layer == "land":
-            raw_land = g
         ident = f"base:{layer}"
+        inside = g10.intersection(cut) if g10 is not None else None
+        outside = g50.difference(cut)
+        if layer == "land":
+            raw_land = unary_union([outside] + ([inside] if inside else []))
+        parts = [reduce(outside, TOLERANCE["base"], ident, notes)]
+        if inside is not None and not inside.is_empty:
+            parts.append(reduce(inside, TOLERANCE["graft"], ident, notes))
         out[ident] = {"id": ident, "kind": "base", "name": layer,
-                      "source": "naturalearth-50m",
-                      "_shape": reduce(g, TOLERANCE["base"], ident, notes),
-                      "_lines": []}
+                      "source": "naturalearth-50m, 10m in the graft box",
+                      "_shape": unary_union(parts), "_lines": []}
     return out, raw_land
 
 
@@ -636,7 +655,7 @@ def east_of_meridian(land, seed, window, notes):
     return {
         "id": EAST_OF_MERIDIAN, "kind": "base",
         "name": "Chukotka east of the antimeridian",
-        "source": "naturalearth-50m",
+        "source": "naturalearth-10m, inside the graft box",
         "rule": f"the land component intersecting {EAST_SEED}, clipped to "
                 f"longitudes east of 180. Natural Earth land only — it says "
                 f"nothing about who speaks what",
@@ -824,7 +843,7 @@ def extent(geo):
 
 
 def take_from_land(shapes, raw_land, notes) -> None:
-    """Re-cut the `LAND_INSTEAD` shapes out of the 50m coastline, in place.
+    """Re-cut the `LAND_INSTEAD` shapes out of the land layer, in place.
 
     `raw_land` is the *unsimplified* prepared land — the same geometry
     `east_of_meridian` clips from, and for the same reason: simplifying the
@@ -850,10 +869,10 @@ def take_from_land(shapes, raw_land, notes) -> None:
         before = len(getattr(rec["_shape"], "geoms", [rec["_shape"]]))
         rec["_shape"] = reduce(cut, TOLERANCE["langarea"], ident, notes)
         after = len(getattr(rec["_shape"], "geoms", [rec["_shape"]]))
-        rec["source"] = "naturalearth-50m"
-        notes.append(f"{ident}: taken from the 50m coastline instead of the 10m "
-                     f"gazetteer — {before} ring(s) to {after}, the 10m cut "
-                     f"leaving the island pinched at the antimeridian")
+        rec["source"] = "naturalearth land"
+        notes.append(f"{ident}: taken from the land layer instead of the 10m "
+                     f"gazetteer — {before} ring(s) to {after}, the gazetteer's "
+                     f"cut leaving the island pinched at the antimeridian")
 
 
 def main(argv=None) -> int:
