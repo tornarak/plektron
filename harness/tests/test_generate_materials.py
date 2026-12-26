@@ -418,15 +418,6 @@ def test_an_attribution_after_the_translation_is_marked_where_it_is(tmp_path):
     assert 'rend="attribution">' not in body
 
 
-def test_an_attribution_in_place_does_not_travel():
-    from harness.web.edition import _place_attributions
-    html = ('<div class="attribution in-place">Recorded from A.</div><p>Next.</p>'
-            '<div class="attribution">Recorded from B.</div><p>More.</p>')
-    assert _place_attributions(html) == (
-        '<div class="attribution in-place">Recorded from A.</div><p>Next.</p>'
-        '<p>More.</p><div class="attribution">Recorded from B.</div>')
-
-
 def test_an_attribution_stops_before_the_next_texts_preview():
     """Run 35's last leaf shares No. 36: No. 35's attribution is set before the
     preview, not after it, where it read as No. 36's."""

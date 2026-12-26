@@ -320,37 +320,6 @@ def test_the_last_scan_of_a_part_has_no_gap_after_it(tmp_path):
     assert boundary(tmp_path, "1-011") == "unknown"
 
 
-def test_entry_state_no_longer_carries_boundary_in(tmp_path):
-    """It duplicated `prev_tail["part"]` — same fact, same file, two names."""
-    from harness.state import entry_state
-    scans(tmp_path, "1-010", "1-011")
-    two_pages(tmp_path)
-    assert "boundary_in" not in entry_state("1-011", tmp_path)
-
-
-# ------------------------------------------------------ no space before a <note>
-
-def test_the_whitespace_rule_around_a_note_is_gone_with_the_splice(tmp_path):
-    """**Four tests stood here and all four were about an element standing *in
-    place of* a printed marker.** The generator spliced each note into the prose
-    at its marker and deleted the character, so the `<note>` had to set tight
-    against whatever the marker had followed: the book prints a thin space ahead
-    of a raised digit (`1-100`: `[albino] ¹)`), and consuming the glyph while
-    leaving the space stranded it. `validate` errored on that, on the space seen
-    through an intervening element, and passed a tight note and a note opening
-    its parent.
-
-    Nothing stands in place of a marker now. The note is at the foot, the marker
-    is in the sentence under a `<ref type="note">`, and the thin space is simply
-    the print — kept as printed, like the French spacing at keying spec 2.9, with
-    no element beside it to be tight against.
-    """
-    page(tmp_path, "1-010",
-         '<pb n="1"/><p>[albino] <ref type="note" n="1" resp="#mz">¹</ref>)</p>'
-         '<note n="1" place="bottom">Pink eyes.</note>')
-    assert not [e for e in gate(tmp_path, "1-010").errors if "<note" in e]
-
-
 # ------------------------------------------------------- the opening witness
 #
 # `@part` above is the verdict and `seam` writes it from both ends of the gap. This

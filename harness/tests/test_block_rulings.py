@@ -108,14 +108,16 @@ def test_a_band_ruled_twice_raises(tmp_path):
         rulings.blocks(tmp_path)
 
 
-def test_a_ruled_attribution_stays_where_the_print_sets_it():
+@pytest.mark.parametrize("held", ["as-printed", "in-place"])
+def test_an_attribution_already_in_its_place_does_not_travel(held):
     """The *Materials*' rule-held attribution travels to where its text ends; a
-    ruled one (`Told by …`, printed right after its incantation) does not."""
+    ruled one (`Told by …`, printed right after its incantation) does not, nor
+    one the rule found at its text's end already."""
     from harness.web.edition import _place_attributions
-    html = ('<div class="attribution as-printed">Told by A.</div><p>(a) Text.</p>'
+    html = (f'<div class="attribution {held}">Told by A.</div><p>(a) Text.</p>'
             '<div class="attribution">Recorded from B.</div><p>More.</p>')
     assert _place_attributions(html) == (
-        '<div class="attribution as-printed">Told by A.</div><p>(a) Text.</p>'
+        f'<div class="attribution {held}">Told by A.</div><p>(a) Text.</p>'
         '<p>More.</p><div class="attribution">Recorded from B.</div>')
 
 

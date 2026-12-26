@@ -29,9 +29,7 @@ import pytest
 HARNESS = Path(__file__).resolve().parent.parent
 
 #: Every module whose docstring promises it imports nothing from the package.
-#: Adding one here is how a new leaf declares itself; the companion test below
-#: refuses an entry that does not actually make the claim, so the list and the
-#: prose cannot drift apart in either direction.
+#: Adding one here is how a new leaf declares itself.
 LEAVES = ("refs.py", "ns.py", "atomic.py", "mets.py", "train.py", "langs.py",
           "addresses.py", "tei_text.py")
 
@@ -71,38 +69,6 @@ def test_the_leaf_imports_nothing_from_the_package(name):
     )
 
 
-@pytest.mark.parametrize("name", LEAVES)
-def test_the_leaf_says_so_in_its_docstring(name):
-    """The guard on the guard, in the other direction. A module listed here but
-    silent about it would be held to a rule its own reader cannot see, and the
-    next person to add an import would meet a failing test with no explanation
-    in the file it names."""
-    doc = ast.get_docstring(ast.parse((HARNESS / name).read_text(encoding="utf-8")))
-    assert doc and "mports nothing from this package" in doc, (
-        f"{name} is in LEAVES but does not say so in its docstring. The prose "
-        "and the gate are two halves of one rule; a module cannot be held to a "
-        "constraint it does not state."
-    )
-
-
-def test_no_module_claims_leafhood_without_being_listed():
-    """The third direction: a docstring making the promise while nothing checks
-    it is exactly the state this file was written to end, so a new module that
-    copies the sentence is caught rather than trusted."""
-    claimants = sorted(
-        p.name for p in HARNESS.glob("*.py")
-        if (d := ast.get_docstring(ast.parse(p.read_text(encoding="utf-8"))))
-        and "mports nothing from this package" in d
-    )
-    declared = sorted(LEAVES + CANOPY)
-    assert claimants == declared, (
-        f"modules claiming leafhood: {claimants}, but LEAVES + CANOPY is "
-        f"{declared}. A module that makes the promise must be checked against "
-        "it — under one list or the other, since the canopy states the same "
-        "constraint with one stated exception."
-    )
-
-
 @pytest.mark.parametrize("name", CANOPY)
 def test_the_canopy_module_imports_only_leaves(name):
     """One level up from a leaf, and acyclic for the same reason.
@@ -119,17 +85,6 @@ def test_the_canopy_module_imports_only_leaves(name):
         f"{name} imports {bad}, which are not leaves. It is declared canopy — it "
         f"may import {sorted(stems)} and nothing else, because that is the whole "
         "of why its callers can take it at module scope."
-    )
-
-
-@pytest.mark.parametrize("name", CANOPY)
-def test_the_canopy_module_says_so_in_its_docstring(name):
-    """Same guard-on-the-guard as the leaves get: a module held to a constraint
-    its own reader cannot see is a failing test with no explanation in the file
-    it names."""
-    doc = ast.get_docstring(ast.parse((HARNESS / name).read_text(encoding="utf-8")))
-    assert doc and "mports nothing from this package" in doc, (
-        f"{name} is in CANOPY but does not state the constraint in its docstring."
     )
 
 

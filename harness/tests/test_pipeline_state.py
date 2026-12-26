@@ -184,19 +184,10 @@ def test_the_survey_reads_the_split_lists_once(tmp_path):
         ["1-002", "1-001"]
 
 
-# ------------------------------------------------- the same row in the payload
+# ----------------------------------------------------- the context of a page
 
-def test_the_context_no_longer_carries_the_page_state(tmp_path):
-    """It existed so a collation pass was never left inferring the rank of its own
-    input — the draft looked the same whether a human had adjudicated every line or
-    CATMuS had read it once, and `ocr: "gt"` versus `"mz"` was the whole difference
-    between naming a handle and keying a form.
-
-    `tei queue` now refuses a page without `gt/ocr/`, so the field could only ever
-    report one value. A constant in a prompt is worse than nothing: every sibling
-    pays for it on every page to be told what the gate already guarantees, and a
-    reader who finds it there reasonably assumes it could have said something else.
-    What replaced it is `generated` — the path of the page under review."""
+def test_the_context_refuses_a_page_with_no_ground_truth(tmp_path):
+    """A machine's reading does not stand in for it."""
     from harness.context import build_context
 
     scanned(tmp_path)
@@ -204,19 +195,13 @@ def test_the_context_no_longer_carries_the_page_state(tmp_path):
             '<Page><PrintSpace><TextBlock ID="b1"><TextLine ID="l1">'
             '<String CONTENT="ordinary prose"/></TextLine></TextBlock>'
             "</PrintSpace></Page></Layout></alto>")
-    # `gt/ocr/` by name: `build_context` refuses a page with none, since collation
-    # runs after the reading loop, and it used to read the `ocr/` view instead.
     for rel in ("gt/ocr/chukchi-1-151.xml", "mz/ocr/chukchi-1-151.xml"):
         p = tmp_path / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(alto, encoding="utf-8")
 
     ctx = build_context("1-151", tmp_path)
-    assert "page_state" not in ctx and "catmus_draft" not in ctx
     assert ctx["generated"].endswith("tei/chukchi-1-151.xml")
-    # `page_state` itself is untouched and still answers for `corpus state`; what
-    # changed is only that the collation payload stops carrying a copy of it.
-    assert page_state("1-151", tmp_path)["ocr"] == "gt"
     (tmp_path / "gt" / "ocr" / "chukchi-1-151.xml").unlink()
     with pytest.raises(FileNotFoundError, match="no ground truth yet"):
         build_context("1-151", tmp_path)

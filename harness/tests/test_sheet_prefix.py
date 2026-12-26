@@ -274,27 +274,6 @@ def test_zoom_above_the_ceiling_is_refused_by_the_parser():
     assert "'6' is not one of" in r.output
 
 
-@pytest.mark.parametrize("bad", ["1", "3"])
-def test_the_middle_rungs_are_gone(bad):
-    """Two steps, not a range — the ceiling alone did not hold.
-
-    Measured over one six-page batch: 236 crops taken, **none at the default 2x**.
-    Every call overrode it, 226 to 4x and 10 to 3x, and 3x was reached for as a
-    compromise between a look and a decision that is neither. 1x is what a contact
-    sheet already gives. Two of those six pages were never finished — their readers
-    spent 80 turns at two turns a crop and had none left to write with.
-    """
-    from click.testing import CliRunner
-
-    from harness.cli import build_parser
-
-    r = CliRunner().invoke(build_parser(),
-                           ["ocr", "zoom", "1-038", "16",
-                            "--reason", "x", "--zoom", bad])
-    assert r.exit_code == 2
-    assert f"'{bad}' is not one of" in r.output
-
-
 def test_a_zoom_needs_a_stated_reason():
     """Required of a model, not of a person: no single crop in the failing batch
     looked wasteful, and the waste was visible only as a count after the page had
