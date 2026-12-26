@@ -23,6 +23,7 @@ with the line, so a builder that loses, doubles or moves a character fails there
 """
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
 from collections import Counter
@@ -57,6 +58,7 @@ from .layout import hyphen_leads, stem_for
 from .lines import page_lines
 from .readings import text_refs, text_source, zone_source
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
+from .zones_config import generate_rules
 
 FLOW = ("prose", "quote", "other")
 
@@ -78,6 +80,7 @@ class Book:
         self.joins = rulings.hyphen_joins(self.root)
         self.ruled = rulings.hyphens(self.root)
         self.seams = rulings.seams(self.root)
+        self.attribution = generate_rules(self.root)["attribution"]
         self.languages = rulings.languages(self.root)
         self.runovers = rulings.note_runovers(self.root)
         self.rules = keying.rules(self.root)
@@ -209,8 +212,7 @@ class Book:
         `continues` marks foot-text ruled to run over from the page before."""
         if not rs:
             return []
-        from .generate import generate_rules
-        paren = bool(generate_rules(self.root).get("note_paren"))
+        paren = self.rules.on("footnote_paren_opener")
         out, pos = [], {}
         for marker, part in _split_notes([(k, t) for k, (_, t, _) in enumerate(rs)], paren):
             rows = []
@@ -270,17 +272,34 @@ class Book:
             out += row
         return out
 
+    def _flow(self, blocks: list[dict]) -> list[dict]:
+        """The blocks the text runs on through at a page turn. Not a tale's attribution
+        under the untranscribed stream (`Записано отъ …`): it belongs to the tale's end,
+        and the page sets it there (`generate.build`'s `held`)."""
+        out, before = [], None
+        for b in blocks:
+            if b["kind"] in FLOW and b["words"] and not (
+                    self.attribution and before == "untranscribed" and b["kind"] == "other"
+                    and re.match(self.attribution, " ".join(w["text"] for w in b["words"]))):
+                out.append(b)
+            before = b["kind"]
+        return out
+
     def _turn(self, ref: str) -> tuple[dict, dict] | None:
         """The word broken between `ref` and the next page, as `(its first part, its
         rest)`, where the text runs on and a word is broken."""
         nxt = self.next(ref)
-        if nxt is None or self.gap(nxt) not in RUNS_ON:
+        if nxt is None or self.gap(nxt) == "fresh":
             return None
-        ends = [b for b in self.cut(ref)["blocks"] if b["kind"] in FLOW and b["words"]]
-        opens = [b for b in self.cut(nxt)["blocks"] if b["kind"] in FLOW and b["words"]]
+        ends, opens = self._flow(self.cut(ref)["blocks"]), self._flow(self.cut(nxt)["blocks"])
         if not ends or not opens:
             return None
         a, b = ends[-1]["words"][-1], opens[0]["words"][0]
+        # Where no measurement settles the gap, the print and the editor do: a hyphen at
+        # the foot, and a block labelled as going on.
+        if self.gap(nxt) not in RUNS_ON and not (
+                _BREAK_HYPHEN.search(a["text"]) and opens[0]["label"] == "MainZone-Continued"):
+            return None
         trial = dict(a, at=list(a["at"]), cuts=list(a.get("cuts", ())))
         return (a, b) if self._join(trial, b) else None
 
@@ -308,13 +327,16 @@ class Book:
     def words(self) -> set[str]:
         return _lexicon(self.root)
 
-    def _decide(self, w: dict, ref: str) -> None:
+    def _decide(self, w: dict, ref: str) -> dict | None:
+        """Settle the hyphens a line end or page turn put in the word: the verdict."""
         cuts = w.pop("cuts", None)
-        if cuts:
-            w["text"], (v,) = resolve_break_hyphens(
-                w["text"], cuts, ref, self.census, self.words, rules=self.rules,
-                ruled=self.ruled)
-            w["join"] = v["verdict"]
+        if not cuts:
+            return None
+        w["text"], (v,) = resolve_break_hyphens(
+            w["text"], cuts, ref, self.census, self.words, rules=self.rules,
+            ruled=self.ruled)
+        w["join"] = v["verdict"]
+        return v
 
     # ------------------------------------------------------------- 6: corrections
 
@@ -384,9 +406,8 @@ class Book:
 
     # ------------------------------------------------------------------- the page
 
-    def page(self, ref: str) -> dict:
-        """The page's text."""
-        ref = norm_ref(ref)
+    def _printed(self, ref: str) -> tuple[list[dict], list[dict], list[dict]]:
+        """`(blocks, turns, verdicts)`: the page's words joined and not yet corrected."""
         cut = self.cut(ref)
         gone, turns = None, []
         prev = self._before.get(ref)
@@ -395,7 +416,7 @@ class Book:
             turns = [{"from": prev, "at": p} for p in gone["at"]]
         mine = self.turn(ref)
         nxt = self.next(ref)
-        blocks = []
+        blocks, verdicts = [], []
         for b in cut["blocks"]:
             ws = []
             for w in b["words"]:
@@ -408,26 +429,109 @@ class Book:
                     self._join(new, mine[1])
                     k = len(w["at"])
                     new["at"][k:] = [[*p, nxt] for p in new["at"][k:]]
-                self._decide(new, ref)
+                if v := self._decide(new, ref):
+                    verdicts.append(v | {"at": new["at"][0][0]})
                 ws.append(new)
             blocks.append(b | {"words": ws})
-        if nxt and self.gap(nxt) in RUNS_ON:
-            flow = [b for b in blocks if b["kind"] in FLOW]
+        if nxt and (mine or self.gap(nxt) in RUNS_ON):
+            flow = self._flow(blocks)
             if flow:
                 flow[-1]["runs_on"] = True
         if nxt and any(b.get("continues") for b in self.cut(nxt)["blocks"]):
             notes = [b for b in blocks if b["kind"] == "note"]
             if notes:
                 notes[-1]["runs_on"] = True
+        return blocks, turns, verdicts
+
+    def page(self, ref: str) -> dict:
+        """The page's text."""
+        ref = norm_ref(ref)
+        blocks, turns, _ = self._printed(ref)
         refused = self._correct(ref, blocks)
         return {"page": ref, "rank": text_source(ref, self.root)[1], "blocks": blocks,
-                "furniture": cut["furniture"], "turns": turns,
+                "furniture": self.cut(ref)["furniture"], "turns": turns,
                 "refused": [{"line": k[1], "what": k[2], "why": v}
                             for k, v in refused.items()]}
+
+    def rows(self, ref: str) -> tuple[list[tuple[dict | None, list[tuple[int, str]]]],
+                                      list[dict]]:
+        """The page as `generate.page_blocks` gives it: `(band, [(line index, text)])`
+        per band, then the lines in no zone, and the hyphen verdicts by `line`.
+
+        **As printed**: the page sets an erratum's two readings itself. A word stands on
+        the line it starts on."""
+        ref = norm_ref(ref)
+        recs, bands = self.lines(ref), _bands(ref, self.root)
+        blocks, _, verdicts = self._printed(ref)
+        index = {r["line_id"]: r["index"] for r in recs}
+        text: dict[int, str] = {}
+        ends: dict[int, int] = {}
+        for b in blocks:
+            if b["kind"] == "caption":
+                continue
+            for w in b["words"]:
+                line, at, chars = w["at"][0][:3]
+                i = index[line]
+                gap = " " if i in text and at > ends[i] else ""
+                text[i] = text.get(i, "") + gap + w["text"]
+                ends[i] = at + len(chars)
+        for r in recs:
+            if r["zone"] in APPARATUS_ZONES and (r.get("text") or "").strip():
+                text.setdefault(r["index"], r["text"])
+        out = []
+        for band, bucket in zip([*bands, None], _assign(recs, bands), strict=True):
+            empties = band is not None and band["label"] in DISCARD_ZONES
+            out.append((band, [(r["index"], text.get(r["index"], "")) for r in bucket
+                               if not r.get("in_figdesc")
+                               and (r["index"] in text or empties)]))
+        return out, [{k: x for k, x in v.items() if k != "at"} | {"line": index[v["at"]]}
+                     for v in verdicts if v["at"] in index]
+
+    def reached(self, ref: str) -> set[str]:
+        """The `hyphens.md` rows that decided a word of this page, as the table keys
+        them. A row reaches the page its word starts on."""
+        out = set()
+        for b in self.cut(ref)["blocks"]:
+            for w in b["words"]:
+                if w.get("join") == "ruled-join":
+                    out |= {k for k in self.joins if k in _fold(w["text"])}
+        _, _, verdicts = self._printed(ref)
+        return out | {_fold(v["token"]) for v in verdicts
+                      if v["verdict"].startswith("ruled-")}
 
     @cached_property
     def _before(self) -> dict[str, str]:
         return {n: r for r in self.refs if (n := self.next(r))}
+
+
+_BOOKS: dict[str, tuple[int, Book]] = {}
+#: What a book's text is built from, under its root and its workspace's.
+_SOURCES = ("project.json", "gt/ocr", "gt/zones", "gt/fig", "gt/lines", "llm/ocr",
+            "llm/zones", "llm/fig", "rulings", "rulings/languages", "config",
+            "edition/entities", "edition/entities/*", "data")
+
+
+def _stamp(root: Path) -> int:
+    """The state of every file a text is built from: names, sizes and times."""
+    from .layout import workspace_root
+    seen = []
+    for base in {root, workspace_root(root) or root}:
+        for pattern in _SOURCES:
+            for at in base.glob(pattern):
+                files = [at] if at.is_file() else os.scandir(at)
+                seen += [(str(f.name), st.st_size, st.st_mtime_ns, str(at))
+                         for f in files if (st := f.stat())]
+    return hash(tuple(sorted(seen)))
+
+
+def book(root: Path = Path(".")) -> Book:
+    """The root's `Book`, built once and again when a file it reads has changed."""
+    root = Path(root).resolve()
+    now = _stamp(root)
+    had = _BOOKS.get(str(root))
+    if had is None or had[0] != now:
+        had = _BOOKS[str(root)] = now, Book(root)
+    return had[1]
 
 
 def unaccounted(page: dict, lines: dict[str, str], later: dict[str, str] | None = None
@@ -513,4 +617,4 @@ def tally(pages: list[dict]) -> Counter:
     return c
 
 
-__all__ = ["Book", "raw_lines", "tally", "unaccounted"]
+__all__ = ["Book", "book", "raw_lines", "tally", "unaccounted"]

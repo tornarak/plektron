@@ -257,18 +257,18 @@ def test_a_paragraphed_block_the_page_turn_cut_is_joined_across_it():
     from harness.web import edition
 
     into = LH.fragment_fromstring(
-        '<div class="tr"><p class="en">One.</p><p class="en">Then she said: “How-</p>'
-        '<p class="src">… «Од-</p></div>')
+        '<div class="tr"><p class="en">One.</p><p class="en">Then she said: “However,</p>'
+        '<p class="src">… «Однако</p></div>')
     frm = LH.fragment_fromstring(
-        '<div class="tr"><p class="opens-continued en">ever, they have gone.”</p>'
-        '<p class="en">Next day.</p><p class="opens-continued src">нако ушли.»</p></div>')
+        '<div class="tr"><p class="opens-continued en">they have gone.”</p>'
+        '<p class="en">Next day.</p><p class="opens-continued src">ушли.»</p></div>')
     assert edition._halves(frm)[0].get("class") == "opens-continued en"
     edition._join_translated(into, frm, '<span class="leaf-at">[2]</span>')
     ps = [(p.get("class"), p.text_content()) for p in into]
     assert ps == [("en", "One."),
-                  ("en", "Then she said: “How-[2]ever, they have gone.”"),
+                  ("en", "Then she said: “However,[2] they have gone.”"),
                   ("en", "Next day."),
-                  ("src", "… «Од-[2]нако ушли.»")]
+                  ("src", "… «Однако[2] ушли.»")]
 
 
 def test_a_paragraph_break_must_end_a_sentence(tmp_path):
@@ -554,3 +554,36 @@ def test_a_translation_that_is_not_json_is_a_state_of_the_census_not_a_crash(tmp
     p = store(tmp_path, english(translation.units(tmp_path, "1-061")))
     p.write_text(p.read_text(encoding="utf-8")[:40], encoding="utf-8")
     assert pipeline.english("1-061", tmp_path) == ("unreadable", 0, 0)
+
+
+def test_a_settled_hyphen_leaves_the_english_up_and_a_changed_letter_does_not():
+    assert translation.digest("слово подроб-ному") == translation.digest("слово подробному")
+    assert translation.digest("слово подробному") != translation.digest("слово подробнаму")
+
+
+def test_an_erratum_leaves_the_english_up_and_shows_the_print_beside_it(tmp_path):
+    """The text reads the correction; the print is in the lettered note, whose marker
+    stands on the English, the source being behind the toggle."""
+    p = text(tmp_path)
+    store(tmp_path, english(translation.units(tmp_path, "1-061")))
+    before = translation.units(tmp_path, "1-061")[0]
+    text(tmp_path, PAGE.replace("диво!", '<choice><sic>диво</sic><corr resp="#ed">чудо'
+                                "</corr></choice>!"))
+    unit = translation.units(tmp_path, "1-061")[0]
+    assert unit["src"] == before["src"]
+    assert "чудо!" in unit["text"] and "дивочудо" not in unit["text"]
+    doc = tei_html.render(p, translations=translation.lookup(tmp_path, "1-061"))
+    en = re.search(r'<p class="[^"]*\ben\b[^"]*" lang="en">.*?</p>', doc["html"]).group()
+    assert 'href="#note-a"' in en and doc["html"].count('id="ref-a"') == 1
+
+
+def test_a_form_ruled_not_native_need_not_reach_the_english(tmp_path):
+    from harness.rulings import LANG_FORMS, lang_dir
+    text(tmp_path)
+    assert translation.units(tmp_path, "1-061")[1]["native"] == [FORM]
+    d = lang_dir(tmp_path)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / LANG_FORMS).write_text(
+        "| form | lang | by | word | gloss | gloss-note | note |\n|---|---|---|---|---|---|---|\n"
+        f"| {FORM} | none | ed |  |  |  | Russian |\n", encoding="utf-8")
+    assert translation.units(tmp_path, "1-061")[1]["native"] == []

@@ -583,14 +583,16 @@ filled from the store's own `producer` records, never typed
 
 **A unit is a block, keyed by its source text.** Each `<p>` and `<note>` of a
 page's TEI with a letter left once its native forms are taken out is one unit,
-filed under the digest of its source text (`translation.source_text`: the block
-without nested notes, labels and comments, whitespace collapsed, NFD). The view
-finds the English by the same digest. A corrected `gt/ocr/` line, once the page
-is regenerated, changes the digest, and the English made from the old words
-stops matching. The block then shows its Russian, marked untranslated, and
-`translation pending` lists it again. **A translation can fail, but it cannot go
-stale in front of a reader.** The cost: a generator change that moves text
-re-translates the blocks it touches.
+filed under the digest of its letters **as printed** (`translation.key`: the block
+without nested notes, labels and comments, NFD, spaces and hyphens left out). The
+view finds the English by the same digest. A corrected `gt/ocr/` line, once the page
+is regenerated, changes it, and the English made from the old words stops matching:
+the block shows its Russian, marked untranslated, and `translation pending` lists it
+again. **A translation can fail, but it cannot go stale in front of a reader.** Two
+changes leave it up, because neither changes what the page prints: settling a
+line-end hyphen, and an erratum. The text reads the correction; the reader of the
+English is shown the misprint too, in the same lettered note, its marker at the end of
+the paragraph (the editor, 2026-12-26).
 
 **Native forms are the one thing the gate reads in the English.** Every form in
 a unit's source (an inventory glyph as notation, or the page reader's `native`

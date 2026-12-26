@@ -208,6 +208,26 @@ def _visible_backrefs(english: str, source: str) -> tuple[str, str]:
     return english, source
 
 
+_ERRATUM_REF = re.compile(r'<sup class="erratum-ref"(?: id="ref-([^"]+)")?>'
+                          r'(?:<a class="noteref" id="ref-([^"]+)"[^>]*>)?[^<]*(?:</a>)?</sup>')
+
+
+def _errata_beside(source: str) -> tuple[str, str]:
+    """`(the markers of the errata in this block's source, the source without their
+    ids)`. The English reads the correction already; its reader is shown what the print
+    has too, at the end of the paragraph, since no rule says which English word it is."""
+    marks = []
+
+    def bare(m: re.Match) -> str:
+        n = m.group(1) or m.group(2)
+        marks.append(f'<sup class="erratum-ref"><a class="noteref" id="ref-{n}" '
+                     f'href="#note-{n}" data-note="{n}" role="doc-noteref">{n}</a></sup>')
+        return m.group().replace(f' id="ref-{n}"', "")
+
+    source = _ERRATUM_REF.sub(bare, source)
+    return "".join(marks), source
+
+
 def _number_line(block) -> bool:
     """Is `block` a number and its full stop, and at most a note marker on it
     (`17.`, `145.¹)`)? `generate._NUMBER_LINE`'s test, read off the page."""
@@ -1334,10 +1354,10 @@ class Renderer:
         html = self.head_inline(label)
         if self.translations is None:
             return html
-        from .translation import digest, source_text
+        from .translation import key, source_text
 
         src = source_text(el)
-        en = self.translations.get(digest(src)) if src else None
+        en = self.translations.get(key(el)) if src else None
         if not en:
             return (f'<span class="untranslated"{_lang_attr(_text_lang(el))}>{html}</span>'
                     if src and _prose_outside_foreign(el) else html)
@@ -1345,7 +1365,8 @@ class Renderer:
         forms = self._chukchi_forms(el)
         self._take_mentions(el)
         english, html = _visible_backrefs(self._english_noted(en, forms), html)
-        english += self._notes_after(False)
+        errata, html = _errata_beside(html)
+        english += errata + self._notes_after(False)
         return (f'<span lang="en">{english}</span>'
                 f'<span class="src"{_lang_attr(_text_lang(el))}>{html}</span>')
 
@@ -1359,8 +1380,8 @@ class Renderer:
 
         `self.translations` is None for a text with no translation store, and then
         this is the identity: *The Chukchee* renders exactly as it did. Otherwise
-        the block's English is found by the digest of its source text
-        (`translation.source_text`), so English made from text since corrected no
+        the block's English is found by the digest of its letters as printed
+        (`translation.key`), so English made from text since corrected no
         longer matches and the source shows instead, marked untranslated. The
         source of a translated block is `.src`, behind the reader's toggle; the
         source of an untranslated one is never hidden.
@@ -1373,10 +1394,10 @@ class Renderer:
         if self.translations is None:
             return wrap("p", "", "", html) if block else html
         from . import translation
-        from .translation import digest, source_text
+        from .translation import key, source_text
 
         src = source_text(el)
-        en = self.translations.get(digest(src)) if src else None
+        en = self.translations.get(key(el)) if src else None
         lang = _lang_attr(_text_lang(el))
         if not en:
             if not src or not _prose_outside_foreign(el):
@@ -1399,10 +1420,13 @@ class Renderer:
             paras = [re.sub(r"[ \t]*\n[ \t]*", " ", p) for p in paras]
         forms = self._chukchi_forms(el)
         self._take_mentions(el)
-        english = (wrap(tag, "en", ' lang="en"', self._english_noted(paras[0], forms))
-                   + self._notes_after(block)) + "".join(
-            f'<p class="en" lang="en">{self._english_noted(p, forms)}</p>'
-            f'{self._notes_after(block)}' for p in paras[1:])
+        errata, html = _errata_beside(html)
+        last = len(paras) - 1
+        english = "".join(
+            (wrap(tag, "en", ' lang="en"', words) if i == 0 else
+             f'<p class="en" lang="en">{words}</p>') + self._notes_after(block)
+            for i, p in enumerate(paras)
+            for words in [self._english_noted(p, forms) + (errata if i == last else "")])
         english, html = _visible_backrefs(english, html)
         return (f'<{outer} class="tr">' + english
                 + wrap(tag, "src", lang, html) + f"</{outer}>")

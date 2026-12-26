@@ -27,9 +27,9 @@ def register(cli):
 
 def _pages(a):
     """`(the book, the refs named)`; a ref with no text is a usage error."""
-    from ..text import Book
+    from ..text import book as text_of
     refs = page_refs(a)
-    book = Book(a.root)
+    book = text_of(a.root)
     if none := [r for r in refs if r not in book.refs]:
         print(f"no text: {', '.join(none)}. A page needs its lines and its zones",
               file=sys.stderr)

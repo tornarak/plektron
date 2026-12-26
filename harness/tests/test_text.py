@@ -111,3 +111,23 @@ def test_the_commands_show_the_text_and_fail_on_a_correction_not_applied(
     _rule(tmp_path, "errata.md", ERRATA,
           f"| {REF} | {line} | gone | the | ratified | ed | |")
     assert main(["text", "check", REF, *root]) == 1
+
+
+@pytest.mark.parametrize("label, whole", [("MainZone-Continued", True),
+                                          ("MainZone-P", False)])
+def test_an_unsettled_turn_joins_a_hyphen_into_a_block_labelled_continued(
+        tmp_path, label, whole):
+    """No indent measured, no ruling: the hyphen and the editor's label decide (1-152)."""
+    stores(tmp_path, "1-046", [("MainZone-P", lines_at(["one reindeer."]))])
+    stores(tmp_path, "1-047", [("MainZone-P", lines_at(["They drove rein-"]))])
+    stores(tmp_path, REF, [(label, lines_at(["deer away."]))])
+    assert (_words(Book(tmp_path).page("1-047"))[-1] == "reindeer") is whole
+
+
+def test_a_changed_line_rebuilds_the_book(tmp_path):
+    from harness.text import book
+    _page(tmp_path, ["one two."])
+    assert _words(book(tmp_path).page(REF)) == ["one", "two."]
+    assert book(tmp_path) is book(tmp_path)
+    stores(tmp_path, REF, [("MainZone-P", lines_at(["one two three."]))])
+    assert _words(book(tmp_path).page(REF)) == ["one", "two", "three."]

@@ -347,7 +347,7 @@ def build(root: Path, out: Path, base: str = "",
 #
 # **Forked after warming, so no worker pays the warm-up.** The corpus-wide joins
 # cost ~15 s on the first request that needs them (`occurrences` 4.7 s, `native`
-# 3.8 s, `midline` 3.6 s, …), per process. Built once in the parent and inherited
+# 3.8 s, …), per process. Built once in the parent and inherited
 # copy-on-write, they are paid once. Fork is only safe in a process with one
 # thread, so the parent warms through `stores` directly rather than through a
 # client — whose portal is a thread — and falls back to a cold `forkserver` pool
@@ -373,7 +373,7 @@ def _warm(root: Path) -> None:
     here fails again, with its own traceback, on the request that needs it."""
     for fn in (stores.load, stores.annotations, stores.lexicon_store, stores.runs,
                stores.heads, stores.folio_index, stores.folio_by_ref,
-               stores.heading_urls, stores.midline, stores.native,
+               stores.heading_urls, stores.native,
                stores.occurrences, stores.atlas, stores.mapshots,
                stores.readable, stores.exempt, stores.leaf_kinds):
         try:

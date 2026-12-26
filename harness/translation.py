@@ -9,8 +9,8 @@ not deterministic; `translation check` gates it.
 
 **A unit is keyed by its source text, not by its place.** Each translatable block
 of a page's TEI — a `<p>`, a `<note>` — is identified by the digest of its
-`source_text`, and the renderer looks its English up by the same digest. A
-correction to the Russian changes the digest, so the English made from the old
+letters as printed (`key`), and the renderer looks its English up by the same
+digest. A corrected line changes the digest, so the English made from the old
 text simply stops matching: the block shows its source, marked untranslated, and
 `translation pending` lists it again. A translation can fail; it cannot go stale
 in front of a reader.
@@ -34,6 +34,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 from lxml import etree
@@ -201,33 +202,48 @@ def _local(el) -> str:
     return etree.QName(el).localname if isinstance(el.tag, str) else ""
 
 
-def _walk(el, top: bool = True):
-    """The text of `el`, leaving out what is not source (`_is_source`) and every comment,
+def _walk(el, top: bool = True, erratum: str = "corr"):
+    """The text of `el`, an erratum read as its correction (`erratum="sic"`: as the
+    print), leaving out what is not source (`_is_source`) and every comment,
     tails kept. Comments are skipped by hand: `itertext` would read the
     generator's questions to the reviewer as part of the prose."""
     if el.text and (top or _is_source(el)):
         yield el.text
+    other = "sic" if erratum == "corr" else "corr"
     for kid in el:
+        if _local(kid) == other and _local(el) == "choice":
+            continue
         if isinstance(kid.tag, str) and _is_source(kid):
-            yield from _walk(kid, top=False)
+            yield from _walk(kid, False, erratum)
         if kid.tail:
             yield kid.tail
 
 
 def source_text(el) -> str:
-    """The block's own prose, whitespace collapsed, NFD. What a unit is keyed by."""
+    """The block's own prose as it reads, whitespace collapsed, NFD."""
     return unicodedata.normalize("NFD", " ".join("".join(_walk(el)).split()))
 
 
-def source_lines(el) -> str:
+def source_lines(el, erratum: str = "corr") -> str:
     """The same text with the printed line breaks kept, for the translator."""
-    text = "".join(_walk(el))
+    text = "".join(_walk(el, erratum=erratum))
     return unicodedata.normalize(
         "NFD", "\n".join(" ".join(ln.split()) for ln in text.split("\n") if ln.strip()))
 
 
 def digest(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+    """The digest of a text's **letters**: spaces and hyphens left out, so settling a
+    line-end hyphen does not take the English down. Any other change does."""
+    return hashlib.sha256(re.sub(r"[-\s]", "", unicodedata.normalize("NFD", text))
+                          .encode("utf-8")).hexdigest()[:16]
+
+
+def key(el) -> str:
+    """What a block's English is filed under: the digest of the text **as printed**, so
+    an erratum corrects the source and leaves the English up (the editor,
+    2026-12-26). `""` for a block with no text."""
+    text = "".join(_walk(el, erratum="sic")).strip()
+    return digest(text) if text else ""
 
 
 def _kind(el) -> str:
@@ -307,6 +323,21 @@ def _has_prose(text: str, native: list[str]) -> bool:
     return any(c.isalpha() for c in rest)
 
 
+def _not_native(root: Path) -> frozenset[str]:
+    """The forms `rulings/languages/forms.md` rules `none`: not native, whatever their
+    glyphs (`бо̀льшимъ`, an accent on a Russian word)."""
+    from .rulings import LANG_FORMS, lang_dir
+    path = lang_dir(root) / LANG_FORMS
+    st = path.stat() if path.exists() else None
+    return _ruled_none(Path(root).resolve(), st and (st.st_mtime_ns, st.st_size))
+
+
+@lru_cache(maxsize=8)
+def _ruled_none(root: Path, _stamp) -> frozenset[str]:
+    from .rulings import NOT_FOREIGN, languages
+    return frozenset(f for f, (lang, _) in languages(root).items() if lang == NOT_FOREIGN)
+
+
 def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
     """`[{src, kind, text, native}]` — the page's units, in order.
 
@@ -338,11 +369,13 @@ def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
         ruled = {unicodedata.normalize("NFD", "".join(f.itertext())).strip()
                  for f in el.iter(f"{{{TEI_NS}}}foreign")
                  if (f.get(XML_LANG) or "").split("-")[0] == prose}
-        native = [n for n in native_forms(text, rules, listed) if n not in ruled]
+        native = [n for n in native_forms(text, rules, listed)
+                  if n not in ruled and n not in _not_native(root)]
         if not _has_prose(text, native):
             continue
-        out.append({"src": digest(text), "kind": _kind(el),
-                    "text": source_lines(el), "native": native,
+        out.append({"src": key(el), "kind": _kind(el),
+                    "text": source_lines(el), "printed": source_lines(el, "sic"),
+                    "native": native,
                     "mentions": [m["printed"] for m in mentions(el)]})
     return out
 
@@ -512,9 +545,10 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
         if not prod.get(k):
             row["errors"].append(f"producer.{k} is missing: provenance that cannot "
                                  "be read back counts as none")
-    # Every word the page prints, for what a translator's note may quote.
+    # Every word the page prints, for what a translator's note may quote: a misprint
+    # an erratum corrects among them.
     page_printed = {t for u in want for t in _TOKEN.findall(
-        unicodedata.normalize("NFD", u["text"]))}
+        unicodedata.normalize("NFD", u["text"] + "\n" + u["printed"]))}
     page_printed |= {stem(t, root) for t in page_printed}
     other = None                         # The Chukchee's forms, read once if needed
     have = {}

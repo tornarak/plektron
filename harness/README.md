@@ -470,8 +470,8 @@ gates the store.
 
 **`translation.py`** — a non-English text's English, `edition/translations/`, at
 `#llm` and never more. A unit is a `<p>` or `<note>` of the page's TEI keyed by the
-digest of its source text, so a correction to the source unmatches the English
-rather than leaving it stale in front of a reader. Every native form in a unit's
+letters of its source as printed, so a corrected line unmatches the English rather
+than leaving it stale in front of a reader; a settled hyphen or an erratum does not. Every native form in a unit's
 source must stand verbatim in its English. `translation check` gates it;
 `docs/multitext.md` owns the design.
 
@@ -620,8 +620,8 @@ NFD and spacing are mechanical so they may be written unattended; every lookalik
 report-only, because it is a human ruling.
 
 **`text.py`** — the one text of a book, built from the lines: `Book(root).page(ref)`,
-and `unaccounted`, the check that puts it back together. No reader uses it yet;
-`docs/text.md` says which move, in what order.
+and `unaccounted`, the check that puts it back together. The page is built from it;
+`docs/text.md` says what still joins for itself.
 
 **`lines.py`** — line identity as the addressable unit, plus the crop/sheet/zoom
 writers. Best-documented module; read it before touching geometry.

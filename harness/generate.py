@@ -64,10 +64,10 @@ from __future__ import annotations
 import bisect
 import re
 import unicodedata
-from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 from xml.sax.saxutils import escape
 
 from . import apparatus, citations, figrefs, keying, layout, provenance, rulings
@@ -77,15 +77,10 @@ from .detectors import (
 )
 from .detectors import (
     EDGE_PUNCT,
-    _fold,
-    _lexicon,
-    joined_words,
-    midline_forms,
-    resolve_break_hyphens,
 )
 from .entities import alias_index, auto_forms, load
 from .langs import is_tier1
-from .layout import hyphen_leads, stem_for
+from .layout import stem_for
 from .lines import page_lines
 from .ns import TEI_NS, XML_ID
 from .patch import Refused, splice
@@ -103,6 +98,9 @@ from .state import (
 )
 from .zones import load_opens, read_zones
 from .zones_config import generate_rules
+
+if TYPE_CHECKING:
+    from .text import Book
 
 #: Bumped when the emitted shape changes in a way that makes an older file a
 #: different artifact rather than an older copy of the same one. It rides in the
@@ -151,24 +149,22 @@ class Stores:
     sigla: list[dict]
     #: `figures.readings` — every ratified caption, keyed `<ref>|<zone-suffix>`.
     readings: dict
-    #: `detectors.midline_forms` — the spelling ground truth sets away from a
-    #: line end, which is what decides a compositor's hyphen. A corpus walk, so
-    #: much the most expensive of the seven; `midline_forms` memoises on the root
-    #: as well, so a caller that forgot this still pays it only once.
-    midline: dict
+    #: `text.book` — the book's one text, which every page's words come from. A
+    #: corpus walk, so much the most expensive of the seven.
+    text: Book
 
 
 def stores(root: Path = Path(".")) -> Stores:
     """Read the seven page-invariant stores once, for a caller sweeping pages."""
-    from .detectors import midline_forms
     from .figures import readings
+    from .text import book
 
     store = load(root)
     ents = alias_index(store)
     return Stores(store=store, ents=ents, autos=auto_forms(ents),
                   cited=apparatus.authority_names(root),
                   sigla=apparatus.sigla(root), readings=readings(root),
-                  midline=midline_forms(root))
+                  text=book(root))
 
 #: Zone labels that become body prose, and what each becomes. A label absent from
 #: here is not prose and is handled by name below; a label absent from *both* is a
@@ -1552,92 +1548,27 @@ def margin_numbers(recs: list[dict], root: Path, ref: str) -> dict[int, tuple[st
 
 
 def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
-                store: dict | None = None,
                 consulted: rulings.Consulted | None = None
                 ) -> tuple[list[tuple[dict | None, list[tuple[int, str]]]],
                            list[dict]]:
     """The page's text in the blocks the rules read it as, and its hyphen verdicts.
 
-    One entry per band, in order, each `(band, [(line index, joined text), …])`;
-    the last entry's band is None and holds the lines inside no zone. Captions
-    and empty lines are dropped, and each line's text is the *joined* one, so a
-    word broken across two lines is whole on the first of them.
+    One entry per band, in order, each `(band, [(line index, text), …])`; the last
+    entry's band is None and holds the lines inside no zone. **The words are the
+    book's one text** (`text.Book.rows`, `docs/text.md`): a word broken across two
+    lines, or across the page turn, is whole on the line it starts on, and nothing
+    here joins one. Each verdict carries `line`; `build` asks about the open ones.
 
-    **This is the only arm that closes the compositor's hyphen**, and it is the
-    only one that should: it is the arm that produces prose. The flag arms and
-    the handle arm read `join_broken_words` and keep the cut, because for them it
-    is the evidence — `lexicon_miss` answers `Chuk-chee` by *testing* the
-    concatenation rather than writing it. Here the text is what a reader meets,
-    and `Chuk-chee` in the middle of a sentence is a defect of the setting that
-    the corpus itself can account for. `detectors.resolve_break_hyphens` has the
-    rule; the verdicts come back so `build` can ask about the 13% it cannot
-    settle, and each carries `line`.
-
-    **A block is the unit an alias is matched over**, which is why this is one
-    function and not two. The generator marks up a block at a time, so an alias
-    straddling a printed line break inside one — "the Jesup North / Pacific
-    Expedition" on `1-021` — is found and linked; `tei context` reports the same
-    hits as `entity_hits`, and if it derived its own text differently the table
-    and the file would disagree about which questions are still open. They would
-    disagree quietly, and in the direction that makes the file look finished.
+    **A block is the unit an alias is matched over**, so an alias straddling a
+    printed line break is found and linked, and `tei context` reports the same hits
+    off the same text.
     """
-    ocr, _ = _inputs(ref, root)
-    recs = page_lines(ocr, root, ref=ref)
-    # Out of the text before the join, or `по-` at one line end takes the next
-    # line's margin `5` as the rest of its word (`1-058`).
-    margins = margin_numbers(recs, root, ref)
-    recs = [r | {"text": margins[r["index"]][1]} if r["index"] in margins else r
-            for r in recs]
-    joins = rulings.hyphen_joins(root)
-    joined, cuts = joined_words(recs, lead=hyphen_leads(root), joins=joins)
-    if consulted is not None and joins:
-        # A `join` ruling applied where the joined line holds its word more
-        # often than the printed line does: 1-370 sets it whole on that line too.
-        for r, t in zip(recs, joined, strict=True):
-            had = Counter(_fold(w) for w in (r.get("text") or "").split())
-            now = Counter(_fold(w) for w in t.split())
-            consulted.hyphens.update(k for k in joins if now[k] > had[k])
-    idx = (shared.midline if shared is not None else midline_forms(root))
-    words = _lexicon(root, shared.store if shared is not None else store)
-    verdicts: list[dict] = []
-    text_of = {}
-    rules = keying.rules(root)
-    ruled = rulings.hyphens(root)
-    for r, t, c in zip(recs, joined, cuts, strict=True):
-        t, vs = resolve_break_hyphens(t, c, ref, idx, words, rules=rules, ruled=ruled)
-        text_of[r["index"]] = t
-        verdicts.extend(v | {"line": r["index"]} for v in vs)
-        if consulted is not None:
-            # Before the caption filter below: a ruling a caption line reached
-            # applied, though this page's prose does not set that line.
-            consulted.hyphens.update(_fold(v["token"]) for v in vs
-                                     if v["verdict"].startswith("ruled-"))
-    bands = _bands(ref, root)
-    buckets = _assign(recs, bands)
-
-    def rows_of(bucket: list[dict], empties: bool = False) -> list[tuple[int, str]]:
-        out = []
-        for r in bucket:
-            if r.get("in_figdesc"):
-                continue          # the project holds a human reading in gt/fig/
-            text = text_of.get(r["index"], r.get("text") or "")
-            if not text.strip() and not empties:
-                continue
-            out.append((r["index"], text))
-        return out
-
-    # A DiscardZone's lines are empty by design and are what its <gap> counts.
-    out: list[tuple[dict | None, list[tuple[int, str]]]] = [
-        (b, rows_of(k, b["label"] in DISCARD_ZONES))
-        for b, k in zip(bands, buckets[:-1], strict=True)]
-    out.append((None, rows_of(buckets[-1])))
-    # **A verdict about a line this page does not set is not a question.** The
-    # caption lines go out with `in_figdesc` — the project holds a human reading
-    # of those in `gt/fig/` and the figure track asks its own hyphen question
-    # there (`read-captions` has the 31 of them) — so a comment here would send a
-    # reader to look for a word the file does not contain.
-    kept = {ln for _, rows in out for ln, _ in rows}
-    return out, [v for v in verdicts if v["line"] in kept]
+    from .text import book
+    text = shared.text if shared is not None else book(root)
+    rows, verdicts = text.rows(ref)
+    if consulted is not None:
+        consulted.hyphens |= text.reached(ref)
+    return rows, verdicts
 
 
 def build(ref: str, root: Path = Path("."),

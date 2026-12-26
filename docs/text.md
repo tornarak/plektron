@@ -27,7 +27,7 @@ the line or in a ruling.
 | step | authority, in order | if none can |
 |---|---|---|
 | set aside | the zone's label; for a margin number, its offset into the margin | it stays in the text |
-| group | the keyed zones; at a page turn a seam ruling, else label and indent agreeing | not joined, and asked |
+| group | the keyed zones; at a page turn a seam ruling, else label and indent agreeing, else a hyphen at the foot and a block labelled `Continued` | not joined, and asked |
 | join | a ruling; never by rule inside native notation; the book's own whole words; a dictionary | the hyphen stays, and asked |
 | correct | an erratum. Never a native form, unless `forms.md` rules the word `none` | the print stands, and `text check` fails |
 
@@ -50,10 +50,10 @@ builder but the file format.
 
 ## Moving over
 
-Nothing reads the text yet. Each step deletes the join it replaces, and each difference
-is explained before the switch: the page (`generate.page_blocks`), the native forms
-(`context.tier1_terms`), the lexicon and the census (`detectors`), the reading view's
-page-turn joins (`web/edition`), then the English, whose units are to be keyed by the
-words and not by how a hyphen was settled. The reading-order check and the second-copy
-comparison run on a machine's lines, before there is ground truth, and take the same
-steps over those.
+Each step deletes the join it replaces, and each difference is explained before the
+switch. **Moved** (2026-12-26): the page (`generate.page_blocks`), the reading view,
+which joins no word of its own now, and the English, matched on letters. **Still to
+move**: the native forms (`context.tier1_terms`), the lexicon and the spelling census
+(`detectors`), and the captions (`figures.caption_as_set`). The reading-order
+check and the second-copy comparison run on a machine's lines, before there is ground
+truth, and take the same steps over those.

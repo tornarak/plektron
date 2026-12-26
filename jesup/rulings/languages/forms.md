@@ -3164,6 +3164,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Кветчо́уну | ckt | llm | Кветчо́унъ |  |  | "Кветчо́уну выговаривать: «Зачѣмъ ты у всѣхъ жителей отнялъ ѣду" |
 | Кіа́łын | ckt | llm |  |  | a man's name: a Chukchi teller of a tale on the Kamennaya River | "Разсказано чукчей Кіа́łын на р. Каменной." |
 | Nекрасовъ | none | ed |  |  |  | a Latin N set for the Cyrillic Н: the surname Некрасовъ, which rulings/errata.md corrects (the editor, 2026-12-23) |
+| бо̀льшимъ | none | ed |  |  |  | Russian, "greater", its accent printed to tell it from «больши́мъ»; 1-263 (the editor, 2026-12-26) |
 | терк-арм-ора́wеðат | ckt | ed |  | людей солнечнаго владыки | "people of the solar lord"; Ајӈан̀ва́т's designation for the Chukchee people | "солнечнаго владыки», терк-арм … -ора́wеðат, онъ" (1-022), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
 | еlђ-а́ӈӄа-ӈаw-јыто́от | ckt | ed |  | дѣтьми бѣломорской женщины | "children of the white-sea woman"; what the Chukchee call themselves in their traditions | "бѣломорской женщины еlђ … -а́ӈӄа-ӈаw-јыто́от; соотвѣтственно" (1-026), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |
 | ӄор-емте́-ӄа́а-ра́мкын | ckt | ed |  | несомый оленемъ оленный человѣкъ | "reindeer man carried by a reindeer"; the Chukchee name for the Lamut (Tungus) | "частности ламутъ ӄор-емте́ … -ӄа́а-ра́мкын «несомый" (1-030), the compound set across a line with its hyphen opening the next; its pieces are ruled ckt |

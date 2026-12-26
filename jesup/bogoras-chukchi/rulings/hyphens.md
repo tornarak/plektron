@@ -111,3 +111,7 @@ starts on.
 | winter-time | keep | the book hyphenates it 14 to 1 |
 | Čeˊñetɪm | join | 3-028 l16–17 sets «Čeˊñet» / «ɪm» with no hyphen at the break: the word is closed (the editor, 2026-12-25) |
 | Peˊqul-ñeiˊ | keep | 2-026 breaks it at «Peˊqul-» / «ñeiˊ»; 1-047 sets Peˊqul-ñei with the hyphen mid-line, so it is the word's (the editor, 2026-12-25) |
+| birth-water | keep | broken by the turn 1-250 / 1-251 (the editor, 2026-12-26) |
+| down-[stream | keep | broken by the turn 2-047 / 2-048; 2-047 sets it with the hyphen mid-line (the editor, 2026-12-26) |
+| shoulder-blade | keep | broken by the turn 2-218 / 2-219 (the editor, 2026-12-26) |
+| freedom-loving | keep | broken by the turn 3-177 / 3-178 (the editor, 2026-12-26) |
