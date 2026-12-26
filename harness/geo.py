@@ -615,56 +615,6 @@ def located(ent_id: str, store: dict, root: Path = Path(".")) -> bool:
     return extent_of(ent_id, store, root) is not None
 
 
-def pins_under(ent_id: str, store: dict, root: Path = Path("."),
-               depth: int = 2) -> list[tuple[float, float, str, str]]:
-    """`geo:` points at and below an entity, as (lon, lat, label, entity).
-
-    Bounded by depth rather than by count: a map of the Russian Far East that
-    plotted every village in the store would be a field of dots, and the two
-    levels below the subject are the ones whose position the subject explains.
-
-    The entity rides along for the same reason it does on a member shape: an
-    entity whose only geography is a point is highlighted by lighting its pin,
-    and the label is a canonical name, which is not an identity.
-
-    **"Below" is the containment tree, and a `geo:` member is not below.** It is
-    what the record *is* — `people:maritime-chukchi` does not contain its
-    villages, it is the people of them — so following one here was tried and
-    taken out. `geomap.js`'s `compose` expands a member into the selection
-    instead, which makes it a subject in its own right: it gets its own pin from
-    its own turn through this walk, it is named in the tree as chosen, and a
-    reader can take it off again. Followed from *here* it could not be taken off,
-    because this walk sees a selection and not a dismissal, and put the pin back
-    on every render.
-
-    The `seen` guard stays. It is no longer load-bearing — `entity check` gates
-    the containment chain acyclic — but it costs one set and this runs inside a
-    page render, where the wrong shape of loop is a hang rather than a wrong
-    picture.
-    """
-    idx = index(root)
-    kids = children(store)
-    out, seen = [], set()
-
-    def walk(ident: str, d: int):
-        if ident in seen:
-            return
-        seen.add(ident)
-        rec = store.get(ident)
-        if rec is None:
-            return
-        for lat, lon in geo_points(rec):
-            out.append((_shifted(lon, idx), lat, rec["canonical"], ident))
-        if d > 0:
-            for k in kids.get(ident, []):
-                walk(k, d - 1)
-
-    walk(ent_id, depth)
-    return out
-
-
-# ------------------------------------------------------------ the reports
-
 def listing(root: Path = Path(".")) -> dict:
     """The census, with the entity that claims each shape."""
     from .entities import load

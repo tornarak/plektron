@@ -1933,7 +1933,7 @@ viewport authored for one subject, and the subject is now always what was
 chosen.
 
 **A pin is drawn for a place that was chosen, and for no other.** The same rule
-again. `pins_under` plotted two levels down, so selecting the Chukchee Peninsula
+again. Plotting two levels down, selecting the Chukchee Peninsula
 put thirty-four village dots and thirty-four labels over the outline and named
 all thirty-four in the tree — none of them asked for. Member *shapes* are still
 drawn, because a region with nothing inside it is an empty outline and the nine

@@ -78,7 +78,7 @@ produces a table that looks exactly like a clean one.
    ```json
    {"blind": true,
     "lines": {
-      "1-151|002": {"text": "Fig. 30, a (60/3887 b), b (60/3889). Iron\nHarpoon-Heads. Length, 7 cm., 10.5 cm."},
+      "1-151|002": {"text": "Fig. 30, a (??/???? b), b (??/????). Iron\nHarpoon-Heads. Length, 7 cm., 10.5 cm."},
       "1-049|004": {"text": "Fig. 1. Village Uñiˊsak.",
                     "resolved": "U+0303 combining tilde on n; U+02CA stress",
                     "note": "…", "class": "doubt"}
@@ -137,12 +137,9 @@ The book is not uniform: `1-037` prints its figure number *below* the title
 rather than before it, plate figures restart at `Fig. 1.` on every plate, and ten
 figures print no number at all. None of those is an error to be tidied.
 
-**R2. Catalogue numbers: read them if you can see them.** The old store recorded
-every AMNH number as `(??/????)` on the grounds that the denominators were
-illegible at this resolution. **On these sheets they frequently are legible** —
-`1-164`'s fig. 42 reads `60/3800` and `60/3801` plainly. Read what you can see.
-Use `(??/????)` only where the digits genuinely are not resolvable, and note it.
-Do not carry the old file's limitation into a reading meant to test it.
+**R2. Catalogue numbers are not read.** Key `(??/????)` for every AMNH number,
+whatever the digits look like, keeping any letter printed after it
+(`keying_spec.md` §2.8).
 
 **R2a. Zoom only for a Tier-1 glyph, and only with `harness fig zoom`.**
 

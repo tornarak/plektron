@@ -71,8 +71,8 @@ gate; `--commit` writes the fixes.
 destroys them: `ᵋ` U+1D4B → plain U+025B, `˙` U+02D9 → space + combining dot.
 Any `normalize()` call must name its form.
 
-**The ASCII policy is scoped to Tier-1** (`keying_spec.md` §1). Inside the eight
-Tier-1 codes, U+002D is the only hyphen and U+0027 a trap for stress (§3); English prose
+**The ASCII policy is scoped to Tier-1** (`keying_spec.md` §1). Inside a
+Tier-1 code U+002D is the only hyphen and U+0027 a trap for stress (§3); English prose
 reproduces the print, **curly quotes included**. The lookalike tables differ by
 scope and **must not be merged** — `test_lookalike_scope.py` holds them apart.
 
@@ -173,7 +173,7 @@ generate when it puts one at `ocr-gt`.
 
 ## Page segmentation
 
-Seven declared types, fixed-width bands of a per-page-measured column. The design and its reasoning are
+Declared types, fixed-width bands of a per-page-measured column. The design and its reasoning are
 `docs/segmentation.md`; the training loop is `.claude/skills/train-zones/`;
 the code-facing internals load from `.claude/rules/zones.md` when the zones
 modules are open.
@@ -269,8 +269,8 @@ do not settle, and `tei seam` rules one in `rulings/seams.md`.
 
 # Current pipeline
 
-A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `ocr predict` → `/rebuild-groundtruth` →
-`gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
+A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `ocr predict` → `mz/ocr/`;
+both → `/rebuild-groundtruth` → `gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
 never stored in the ALTO) → **`tei generate` → `tei/`** (by rule: the keyed
 zone labels are the paragraph boundaries, every ruling store joined, gated by `tei
 validate`) → `harness edition serve`, the reading view.
