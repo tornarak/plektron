@@ -3188,3 +3188,51 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | kavraˊlɪt | ckt | llm |  | those going around | a class of Chukchee traders who travel all their lives with reindeer between East Cape, Indian Point and the fairs | "from the Chukchee word kavraˊlɪt (“those going around”). The Chukchee give this name to a peculiar class of traders" (1-032) |
 | Kavraˊlɪt | ckt | llm | kavraˊlɪt |  |  | the name as a people's, opening a sentence or set as a name |
 | Kavraˊlɪn | ckt | llm | kavraˊlɪt |  | the singular: one of the kavraˊlɪt | "and becomes a Kavraˊlɪn" (1-092); "Kavraˊlɪn traders" (3-106) |
+| Tɪˊnmɪ-qoˊya-yo-yêˊᵋḷhɪn | kpy | llm |  | false reindeer-birth month | the third month of the Koryak calendar | "The third month of the Koryak calendar is called" (1-033) |
+| Lhê-qoˊya-yo-yêˊᵋḷhɪn | kpy | llm |  | genuine reindeer-birth month | the fourth month of the Koryak calendar | named beside the third month of the Koryak calendar (1-033) |
+| Ñɪreˊ-čeiˊvun | ckt | llm |  | Knee-Walker | a derisive name given to a man once accused of crawling on all-fours to steal | "One was called “Knee-Walker”", of Chukchee the author knew (1-071) |
+| Tor-waˊwaq | ckt | llm |  | Young-Lamut-Reindeer | a name given to a Chukchee reindeer | "Some breeders give real names to a few reindeer of their herds" (1-101); waˊwaq is ruled ckt |
+| nuˊte-eˊčen | ckt | llm |  | earth-fat | a white clay occasionally eaten | "a kind of white clay, which is called nuˊte-eˊčen" (1-256), of the Reindeer Chukchee first; the Lamut and Koryak eat it too |
+| uˊttɪ-miˊlhɪmil | ckt | llm |  | wooden fire-tools | the fire-drill | "Among the Maritime Chukchee the fire-drill" (1-295) |
+| pɪˊtqa-lêlantoˊê | ckt | llm |  |  | the last word of the song of The-One-eyed-One dance, in the line translated "The-One-eyed-One called with his throat till his other eye got out (of the socket)" | the song's other words are ruled ckt (1-350) |
+| ni-ruˊltᴀ-qin | ckt | llm |  | crooked | the adjective Orion's name Rulteˊnnin is derived from | "derived from the same root as the adjective" (2-033); Rulteˊnnin is ruled ckt |
+| ñênvêˊ-tɪčñɪn | kpy | llm |  |  | a Koryak name for keˊlet, spirits, of all kinds | "In Koryak, keˊlet of all kinds are called" (2-038) |
+| Aru-veˊyem | kpy | llm |  | Muddy River | a name of the Milky Way | in the Koryak star-names paragraph, beside Yaᵋ-veˊyem (2-039) |
+| Wolvaˊᵋ-laˊul | ckt | llm |  | motionless man | a man's name for his “house-spirit” | "Another man, of the Kolyma country" (2-045); Wuˊlve-ñeˊut, the wife, is ruled ckt |
+| G̣ɪrg̣oˊr-raˊmkin | ckt | llm |  | Upper People | the inhabitants of the upper world | set beside Tñaˊɪrg̣ɪ-raˊmkɪn, ruled ckt; Chukchee cosmogony (2-057) |
+| kaˊmak-luˊᵋu | kpy | llm |  | spirit faces | small carved amulets | "applied by the Koryak to small carved amulets. They call such amulets" (2-067) |
+| ott-oraˊwêʟ̣an | ckt | llm |  | wooden man | a figure on the family charm-strings; the same as ottaˊᵋ-laˊul | "(ottaˊᵋ-laˊul or ott-oraˊwêʟ̣an)" (2-082) |
+| ᴇnnaˊn-hɪˊthɪlɪñkɪ | ckt | llm |  |  | in the old proverb translated "Man of the wife’s sister is on the same lake shore a fall-companion" | the proverb's other words are ruled ckt (3-006) |
+| Mɪnñewtuˊm-gämɪk | ckt | llm |  | Let us be companions in wives | what one man says to another to conclude a group-marriage | "One man simply says to another" (3-071), of the Chukchee |
+| pĭčêˊ-kalhɪn | ckt | llm |  |  | the second word of the phrase “(in-the)-armpit-being-little-bird,” meaning an assistant, in a war tale | Chukchee tale (3-113); čêˊčhɪ-vaˊlɪn is ruled ckt |
+| Aˊtal-Taˊn˙ñɪn | ckt | llm |  | Chuvantzy | a people named as an origin in the incantations of Chukchee reindeer-breeders | "mentioned his Taˊn˙ñɪn and Aˊtal-Taˊn˙ñɪn (Chuvantzy) origin" (3-125) |
+| Tŭmg̣-aˊlvalag̣ | ckt | llm |  |  | the first word of the sentence translated "All the same, he would be killed by a stranger" | "The Chukchee would add" (3-129) |
+| Кыітэ́ђын | ckt | llm |  |  | a storyteller's name | "у настоящихъ сказочниковъ (Кыітэ́ђын, Кутјэ́ўт)" (1-024); Кутјэ́ўт is a Chukchee's name, ruled ckt |
+| па́-нена | ckt | llm |  |  | in па́-нена а̂тто́оl, "still earlier (than that)", which storytellers often add to the name of the creation tales | "Сказочники часто прибавляютъ еще" (1-024); а̂тто́оl is ruled ckt |
+| мэwэ́тчын | ckt | llm |  | сказочное имя медвѣдя | "the bear's name in tales" | "сказочное имя медвѣдя (мэwэ́тчын)" (1-038), among the shaman's spirits |
+| Ӄӓрэ́w-ђэlын | ckt | llm |  |  | the tribe an old woman of tale No. 99 comes from | "старушка изъ племени" (1-039), of a Chukchi tale |
+| аӈа̀ӈ-еlөткө́ырђын | ckt | llm |  |  | the young shaman's drum performance in tale No. 3, a true shaman's act; the exacter name for єlөткө́ырђын | "Его єlөткө́ырђын, точнѣе" (1-073) |
+| а̂lа̂ра̂нто́урђын | ckt | llm |  |  | the visit made a few days after a marriage, the "going-out of boredom" | "имѣетъ мѣсто черезъ нѣсколько дней послѣ совершенія брака" (1-074) |
+| э́јђыс̧ӄӓ-рэ́мкын | ckt | llm |  |  | the Chukchi who live west of the Kolyma: э́јђыс̧ӄӓн is "the direction against the wind" | "чукчи, живущіе къ западу отъ р. Колымы, называются" (1-083) |
+| пу́урыткуркын | ckt | llm |  | «мѣняться» … «давать выкупъ за преступленіе, мстить за кровь» | "to trade"; also "to give ransom for a crime, to avenge blood" | commentary on the Chukchi word (1-085) |
+| wа́ырђын | ckt | llm |  |  | in ӈэw-ту́мђу wа́ырђын, the union of "companions by wife" in group marriage | "союзъ ӈэw-ту́мђу wа́ырђын" (1-086); ӈэw-ту́мђу is ruled ckt |
+| вы́јоlын | ckt | llm |  | слуга, работникъ при чужомъ стадѣ и жилищѣ | "a servant, a worker at another's herd and dwelling": given as meaning the same as ӓ̂му́lын | "вы́јоlын такого же значенія" (1-086), among the Chukchi words for a slave |
+| еначһеӄа́анмыкє̆lен | ckt | llm |  |  | the second word of э́łэ еначһеӄа́анмыкє̆lен, "they hardly kill reindeer for him" | "«ему почти не убиваютъ оленей»" (1-089); э́łэ is ruled ckt |
+| ы́нпы-ӄаа́јӈын | ckt | llm |  |  | the last part of the Chukchee proverb "to a lazy neighbour, an old reindeer" | "Чукотская пословица говоритъ" (1-090) |
+| тэ́-ӄӓркын | ckt | llm |  | платить дань, кланяться, дѣлать крестное знаменіе | "to pay tribute, to bow, to make the sign of the cross" | commentary on the Chukchi word (1-091) |
+| кэlэ́тӓ | ckt | llm |  | злой духъ | "an evil spirit", understood as the one who "kills badly" | "подразумѣвается кэlэ́тӓ «злой духъ». У чукочъ для заразы нѣтъ точнаго опредѣленія" (1-098) |
+| ты-мы́нвө | ckt | llm |  |  | the first word of ты-мы́нвө lы́нјот, "doomed to be killed" | "со всѣми «обреченными убіенію»" (1-099); lы́нјот is ruled ckt |
+| рырвенр̌ыјо́-чѵмӈа̀чһын | ckt | llm |  | женскій, ведомый сзади быкъ | "a woman's bull, led behind" | commentary on the Chukchi reindeer train (1-113) |
+| мынђын̀кы-тоlо́ӈомык | ckt | llm |  | жирный кусокъ мы ѣсть станемъ | "we shall eat a fat piece" | "Для чукчи это высшая возможная" (1-125) |
+| піпы́кыlђын | ckt | llm |  | обыкновенной мышью | "the ordinary mouse" | "смѣшалъ кукэ́ðӓн съ обыкновенной мышью піпы́кыlђын" (1-211), putting Russian into Chukchi |
+| Lы́е-пче́каlђын | ckt | llm |  | зимушка | the local Russian name of a small bird | пче́каlђын, the small bird, is ruled ckt (1-216) |
+| Кэ́умынъ | ckt | llm | Кэ́ўмын |  | the cape's name in the Russian of the tale | "на мысу Кэ́умынъ" (1-276) |
+| Эну́рмынъ | ckt | llm |  | Приморскій чукотскій поселокъ | "a maritime Chukchi settlement" | the footnote's own words (1-281) |
+| ва̂ђ-пчека́lђын | ckt | llm |  | Травяная птица | "grass bird": any small bird | "мелкую пташку ва̂ђ-пчека́lђын", and the footnote «Травяная птица» (1-304) |
+| мыђмы́ђlыӈын | ckt | llm |  |  | the root of the plant given as Polygonum polymorphum, whose leaves are рыма́wтыlђын | "а корень — мыђмы́ђlыӈын" (1-364); рыма́wтыlђын is ruled ckt |
+| Пічву́чінъ | ckt kpy | llm | Пічву́чін |  | the name in Russian spelling | "малютка Пічву́чінъ неподвиженъ" (1-369) |
+| Э-ђэ-ђэ-ђэ-ђэ́й | ckt | llm |  |  | vocable: of the friend's song in a shaman contest | the song's other cries are ruled ckt (1-369) |
+| Јыркытоwа́łа̂н | ckt | llm |  | Имѣющій мягкій задъ | "he who has a soft behind", a strong man in the tale | the footnote's own words (1-421) |
+| Lо́lђы́lын | ckt | llm | Lо́lђыlын |  | the giant's name, two stresses printed | the giant of tale No. 62 (1-427) |
+| ме́ркичкин | ckt | llm | Ме́ркичкин |  | the swear word, asked back by the people | "«Какъ ме́ркичкин?» говорятъ люди" (1-448) |
+| Киріа́нво-о-о | ckt | llm | Киріа́нво |  | the name drawn out, as the wild goose sings it or Ярына́утъ answers | "«Киріа́нво-о-о!»" (1-456) |

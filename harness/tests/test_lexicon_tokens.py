@@ -26,7 +26,6 @@ from __future__ import annotations
 import unicodedata
 from pathlib import Path
 
-import pytest
 from conftest import jesup_rules
 
 from harness.detectors import (
@@ -422,8 +421,8 @@ def test_the_two_tier1_selections_agree_on_russian():
 
 def test_a_compound_whose_hyphen_opens_the_next_line_gets_one_handle(tmp_path):
     """Under `hyphen_leads` (`1-091`'s `тен` / `-ко́јӈын`) the compound is offered
-    whole on the line it starts on, and neither piece is; a compound broken at a
-    line-end hyphen is still offered by neither half nor whole."""
+    whole on the line it starts on, and neither piece is; so is a compound broken at
+    a line-end hyphen nobody has ruled, as it is printed."""
     import json
 
     from harness.context import tier1_terms
@@ -438,34 +437,8 @@ def test_a_compound_whose_hyphen_opens_the_next_line_gets_one_handle(tmp_path):
         ("waˊwaq) and raˊmkɪn", 400, 1774),
     ])
     got = [(t["line"], t["text"]) for t in tier1_terms("1-091", tmp_path, keys=False)]
-    assert got == [(0, nfd("qaˊa-raˊmkɪn")), (2, nfd("raˊmkɪn"))]
-
-
-@pytest.mark.parametrize("verdict,cut", [("continued", True), ("fresh", False)])
-def test_a_half_the_page_turn_cut_is_not_offered(tmp_path, monkeypatch, verdict, cut):
-    """`1-083` «э́јђыс̧ӄӓ» / `1-084` «-рэ́мкын»: each half is a whole token on its
-    own page, and the line-level join never saw the other. Across a seam that
-    runs on, neither is offered; across a fresh one the pages are not joined."""
-    from harness import generate
-    from harness.context import tier1_terms
-    _gt_page(tmp_path, "1-083", [("called by them yêˊlᴇ the qaˊa", 400, 1774)])
-    _gt_page(tmp_path, "1-084", [("-raˊmkɪn and the rest", 400, 1774)])
-    monkeypatch.setattr(generate, "text_neighbour",
-                        lambda ref, root, step: {("1-083", 1): "1-084",
-                                                 ("1-084", -1): "1-083"}.get((ref, step)))
-    monkeypatch.setattr(generate, "seam_verdict", lambda ref, root: (verdict, "ruled"))
-    import json
-
-    from harness.layout import _project
-    p = tmp_path / "project.json"
-    doc = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"stem": "chukchi"}
-    p.write_text(json.dumps(doc | {"hyphen_leads": True}), encoding="utf-8")
-    _project.cache_clear()
-    before = [t["text"] for t in tier1_terms("1-083", tmp_path, keys=False)]
-    after = [t["text"] for t in tier1_terms("1-084", tmp_path, keys=False)]
-    assert nfd("yêˊlᴇ") in before
-    assert (nfd("qaˊa") in before) != cut
-    assert (nfd("-raˊmkɪn") in after or nfd("raˊmkɪn") in after) != cut
+    assert got == [(0, nfd("qaˊa-raˊmkɪn")), (1, nfd("Tor-waˊwaq")),
+                   (2, nfd("raˊmkɪn"))]
 
 
 def test_a_russian_word_gets_no_tier1_handle(tmp_path):
@@ -962,7 +935,7 @@ def test_the_editor_rules_a_tier1_hyphen_where_no_count_may(tmp_path):
 
 def test_a_ruled_tier1_break_is_offered_as_the_generator_sets_it(tmp_path, monkeypatch):
     """Whole under `keep`, closed under `close`, on the line it starts on; an
-    unruled break is offered by neither half nor whole."""
+    unruled break stands as printed, and no half is offered (the editor, 2026-12-26)."""
     from harness import rulings
     from harness.context import tier1_terms
     monkeypatch.setattr(rulings, "hyphens", lambda root: {
@@ -974,7 +947,8 @@ def test_a_ruled_tier1_break_is_offered_as_the_generator_sets_it(tmp_path, monke
         ("waˊwaq here", 400, 1774),
     ])
     got = [(t["line"], t["text"]) for t in tier1_terms("2-117", tmp_path, keys=False)]
-    assert got == [(0, nfd("Karaˊtko-vaˊɪrg̣ɪn")), (1, nfd("êwg̣anvaˊtɪrg̣ɪn"))]
+    assert got == [(0, nfd("Karaˊtko-vaˊɪrg̣ɪn")), (1, nfd("êwg̣anvaˊtɪrg̣ɪn")),
+                   (2, nfd("Tor-waˊwaq"))]
 
 
 def test_a_suffix_keeps_the_hyphen_that_says_it_is_one(tmp_path):

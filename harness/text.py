@@ -27,6 +27,7 @@ import os
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Callable
 from functools import cached_property, lru_cache
 from pathlib import Path
 
@@ -332,11 +333,24 @@ class Book:
         cuts = w.pop("cuts", None)
         if not cuts:
             return None
+        row = self._row(w["text"])
+        ruled = {_fold(w["text"]): self.ruled[row]} if row else None
         w["text"], (v,) = resolve_break_hyphens(
             w["text"], cuts, ref, self.census, self.words, rules=self.rules,
-            ruled=self.ruled)
+            ruled=ruled)
         w["join"] = v["verdict"]
         return v
+
+    def _row(self, token: str) -> str | None:
+        """The `hyphens.md` row for a broken word: its own, else its stem's, so a ruling
+        on `Kereˊt-kun` holds for `Kereˊt-kun’s`."""
+        return next((k for k in (_fold(token), _fold(self.stem(token.strip(EDGE_PUNCT))))
+                     if k in self.ruled), None)
+
+    @cached_property
+    def stem(self) -> Callable[[str], str]:
+        from .marks import stemmer
+        return stemmer(self.root)
 
     # ------------------------------------------------------------- 6: corrections
 
@@ -496,8 +510,29 @@ class Book:
                 if w.get("join") == "ruled-join":
                     out |= {k for k in self.joins if k in _fold(w["text"])}
         _, _, verdicts = self._printed(ref)
-        return out | {_fold(v["token"]) for v in verdicts
+        return out | {self._row(v["token"]) for v in verdicts
                       if v["verdict"].startswith("ruled-")}
+
+    def body(self, ref: str) -> list[tuple[int, str]]:
+        """`rows` without the running heads, folios and quire marks: `(line index,
+        text)`, as printed, in the lines' order."""
+        return sorted((i, t) for band, rows in self.rows(ref)[0]
+                      if (band["label"] if band else "") not in APPARATUS_ZONES
+                      for i, t in rows if t.strip())
+
+    def by_line(self, ref: str) -> list[tuple[int, list[dict]]]:
+        """`(line index, the words that start on it)`, corrected, in reading order.
+        Captions are not on a line of the page and are left out."""
+        index = {r["line_id"]: r["index"] for r in self.lines(norm_ref(ref))}
+        out: dict[int, list[dict]] = {}
+        i = 0
+        for b in self.page(ref)["blocks"]:
+            if b["kind"] == "caption":
+                continue
+            for w in b["words"]:
+                i = index[w["at"][0][0]] if w["at"] else i
+                out.setdefault(i, []).append(w)
+        return [(i, out[i]) for i in index.values() if i in out]
 
     @cached_property
     def _before(self) -> dict[str, str]:

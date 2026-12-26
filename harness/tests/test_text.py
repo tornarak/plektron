@@ -5,7 +5,10 @@ import copy
 
 import pytest
 
+from harness.context import tier1_terms
+from harness.detectors import _is_listed
 from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_lexicon_tokens import nfd
 from harness.text import Book, raw_lines, unaccounted
 
 REF = "1-048"
@@ -131,3 +134,34 @@ def test_a_changed_line_rebuilds_the_book(tmp_path):
     assert book(tmp_path) is book(tmp_path)
     stores(tmp_path, REF, [("MainZone-P", lines_at(["one two three."]))])
     assert _words(book(tmp_path).page(REF)) == ["one", "two", "three."]
+
+
+HYPHENS = "| token | ruling | note |"
+
+
+@pytest.mark.parametrize("row, whole", [
+    (None, "Kereˊt-kun"), ("| Kereˊt-kun | close | |", "Kereˊtkun")])
+def test_a_native_word_a_page_turn_cuts_is_one_form_on_the_page_it_starts_on(
+        tmp_path, row, whole):
+    """No half is offered on either page. A ruling on the word holds for it with an
+    English ending, and without one the hyphen stands as printed."""
+    stores(tmp_path, "1-046", [("MainZone-P", lines_at(["one reindeer."]))])
+    stores(tmp_path, "1-047", [("MainZone-P", lines_at([nfd("known as Kereˊt-")]))])
+    stores(tmp_path, REF, [("MainZone-Continued", lines_at([nfd("kun’s helper. Taˊaq")]))])
+    _rule(tmp_path, "seams.md", "| ref | ruling | by | note |",
+          f"| {REF} | continues | ed | mid-word |")
+    if row:
+        _rule(tmp_path, "hyphens.md", HYPHENS, nfd(row))
+    forms = {r: [t["text"] for t in tier1_terms(r, tmp_path, keys=False)]
+             for r in ("1-047", REF)}
+    assert forms == {"1-047": [nfd(whole)], REF: [nfd("Taˊaq")]}
+    assert Book(tmp_path).reached("1-047") == ({nfd("kereˊt-kun")} if row else set())
+
+
+@pytest.mark.parametrize("first, second, found", [
+    ({"Ай"}, {"гынто"}, True), ({"Айгынто"}, set(), True), ({"Ай"}, set(), False)])
+def test_a_reader_lists_a_broken_word_whole_or_by_its_halves(first, second, found):
+    """1-116: the plain-lettered `Айгынто`, listed as `Ай` and `гынто`."""
+    word = {"at": [["l1", 60, "Ай-"], ["l2", 3, "гынто,"]]}
+    lists = {None: {"l1": first, "l2": second}}
+    assert _is_listed("Айгынто", word, lists, lambda t: t) is found

@@ -36,7 +36,7 @@ from lxml import etree
 
 from . import keying
 from .keying import Rules
-from .layout import hyphen_leads, stem_for
+from .layout import stem_for
 from .parallel import ptrack
 from .russian import lemma
 
@@ -1960,9 +1960,8 @@ def native_corpus_context(root: Path = Path("."),
 
     The line is what makes a form's sense readable without opening the page:
     `Kuluˊči` alone is a string, and "south of Kuluˊči Bay" is a place. `lexicon
-    lookup` is the caller that needs it, and it needs the *joined* text — the same
-    string the token was matched in — so a form broken across a column foot cites
-    a line that actually contains it.
+    lookup` is the caller that needs it, and it is the book's one text (`text.Book`):
+    a form broken across a line or a page is whole, and cites the line it starts on.
 
     Fields: `ref`, `line` (the `page_lines` index), `token`, `text`.
 
@@ -1977,39 +1976,47 @@ def native_corpus_context(root: Path = Path("."),
     *native-ness* is the reader's claim, which the editor saw as the NATIVE badge.
     *The Chukchee* carries no such ruling, so its population is unchanged.
     """
-    from . import rulings
-    from .lines import page_lines
     from .marks import stemmer
+    from .text import book
 
     out = []
     rules = keying.rules(root)
     cut = stemmer(root)
     listed = native_listed(root, cut)
-    # **The one walk of `gt/ocr/` the whole native-corpus family shares**, so the
+    text = book(root)
+    # **The one walk of the text the whole native-corpus family shares**, so the
     # bar goes here and every arm above it — `native_corpus`, its `_lines` form,
     # `suggest_native_forms`, `mark_base_frequency`, `lookup.index` — reports by
     # forwarding a `tick` rather than by growing a loop of its own.
     for ref in ptrack(_restored_refs(root), tick):
-        p = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-        recs = page_lines(p, root, ref=ref)
-        # Reading order is what `page_lines` returns, which is what the join
-        # requires: a word broken at the foot of the left column continues at
-        # the head of the right one, not at the next ALTO sibling. The records
-        # are not reordered and `index` is not renumbered, so a token still
-        # cites the line it was printed on.
-        texts = [unicodedata.normalize("NFD", t)
-                 for t in join_broken_words(recs, lead=hyphen_leads(root),
-                                   joins=rulings.hyphen_joins(root))]
-        page_listed = listed.get(ref, {})
-        for rec, line in zip(recs, texts, strict=True):
-            named = page_listed.get(rec["index"], ())
-            for m in TOKEN.finditer(line):
-                tok = cut(m.group().strip(EDGE_PUNCT))
+        there = text.next(ref)
+        lists = {None: _listed_by_id(text, ref, listed)}
+        if there:
+            lists[there] = _listed_by_id(text, there, listed)
+        for index, words in text.by_line(ref):
+            line = " ".join(w["text"] for w in words)
+            for w in words:
+                tok = cut(w["text"].strip(EDGE_PUNCT))
                 if tok and not tier2(tok, rules) and (
-                        bears_inventory(tok, rules) or tok in named):
-                    out.append({"ref": ref, "line": str(rec["index"]),
+                        bears_inventory(tok, rules) or _is_listed(tok, w, lists, cut)):
+                    out.append({"ref": ref, "line": str(index),
                                 "token": tok, "text": line})
     return out
+
+
+def _listed_by_id(text, ref: str, listed: dict) -> dict[str, set]:
+    """`native_listed`'s forms for one page, by line `@ID`."""
+    ids = {r["index"]: r["line_id"] for r in text.lines(ref)}
+    return {ids[i]: forms for i, forms in listed.get(ref, {}).items() if i in ids}
+
+
+def _is_listed(tok: str, word: dict, lists: dict, cut: Callable[[str], str]) -> bool:
+    """Did the reader list this word as native: whole, on a line it stands on, or as
+    its two halves, each on its own line (`Ай-` / `гынто`, 1-116)?"""
+    at = [(lists.get(p[3] if len(p) > 3 else None, {}).get(p[0], ()), p[2])
+          for p in word["at"]]
+    return any(tok in forms for forms, _ in at) or (
+        len(at) > 1 and all(cut(chars.strip(EDGE_PUNCT)) in forms for forms, chars in at))
 
 
 def native_listed(root: Path = Path("."),

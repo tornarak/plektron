@@ -52,8 +52,9 @@ builder but the file format.
 
 Each step deletes the join it replaces, and each difference is explained before the
 switch. **Moved** (2026-12-26): the page (`generate.page_blocks`), the reading view,
-which joins no word of its own now, and the English, matched on letters. **Still to
-move**: the native forms (`context.tier1_terms`), the lexicon and the spelling census
-(`detectors`), and the captions (`figures.caption_as_set`). The reading-order
+which joins no word of its own now, the English, matched on letters, the native forms
+(`context.tier1_terms`) and the lexicon's walk (`detectors.native_corpus_context`).
+**Still to move**: the English word lists and spelling counts (`detectors.suggest_lexicon`,
+`midline_forms`) and the captions (`figures.caption_as_set`). The reading-order
 check and the second-copy comparison run on a machine's lines, before there is ground
 truth, and take the same steps over those.

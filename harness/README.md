@@ -352,9 +352,8 @@ exclusion.
 `tier1_terms` is the other selection of Tier-1 tokens, and it calls
 `detectors.tier2` for the same reason `native_corpus` does: `й` is `и` + U+0306 and
 U+0306 is an inventory member, so an arm that skipped the test would hand
-`Чукотскій` a handle the other excluded, invisibly from both sides. It also refuses
-a token that does not survive `join_broken_words` whole — a handle is copied and
-stamped `#gt`, and the rejoined form is a string no line holds.
+`Чукотскій` a handle the other excluded, invisibly from both sides. Both read
+the one text (`text.Book`), so a form a line end or page turn broke is whole in each.
 
 **`generate.py`** — the edition's TEI page, by rule, into `tei/`. Reads
 `gt/zones/` for the paragraph boundaries (`MainZone-P` opens one,

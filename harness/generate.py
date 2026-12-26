@@ -876,7 +876,7 @@ def _assign(recs: list[dict], bands: list[dict]) -> list[list[dict]]:
     """
     buckets: list[list[dict]] = [[] for _ in bands] + [[]]
     for r in recs:
-        mid = r["vpos"] + r.get("height", 0) // 2
+        mid = (r["vpos"] or 0) + (r.get("height") or 0) // 2
         for i, b in enumerate(bands):
             if b["y0"] <= mid < b["y1"]:
                 buckets[i].append(r)
@@ -1600,7 +1600,7 @@ def build(ref: str, root: Path = Path("."),
     by_line: dict[int, list[dict]] = {}
     # `keys=False`: the generator buckets by `line` and writes `index`; the
     # `key` column is `tei context`'s and costs a corpus walk to build.
-    for t in tier1_terms(ref, root, keys=False):
+    for t in tier1_terms(ref, root, keys=False, text=sh.text):
         by_line.setdefault(t["line"], []).append(t)
 
     # The printed resolution table among them: `(name, volume, short title)` →

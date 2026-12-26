@@ -687,7 +687,7 @@ the page really sets it, or the lines are out of reading order and the join neve
 saw the break, which is a defect in `gt/zones/`. The comment says both.
 
 This is scoped to entity forms in English prose and does not reach Tier-1 (see
-"A form broken across a printed line has no handle, and so no link"): there the
+"A form broken across a printed line is one handle"): there the
 hyphens are the notation's own throughout, position separates nothing, and the
 firewall forbids a rule to originate the reading regardless.
 
@@ -2189,26 +2189,16 @@ handles: the page offered a link into a lexicon that correctly held nothing for
 it. `tier2` is public and both arms call it — one rule, two callers, the
 shape `entities.match` is held to for the same reason.
 
-### A form broken across a printed line has no handle, and so no link
+### A form broken across a printed line is one handle
 
 `1-033` sets `(Lhê-qoˊya-` at the end of one line and `yo-yêˊᵋḷhɪn).` at the
-start of the next. The form is in the lexicon, citing that page, and the page
-does not mark it. Both are correct and the asymmetry is deliberate.
-
-`tier1_terms` offers a token only if it survives `join_broken_words` **as a whole
-token**, and does not offer the rejoined form in its place. A handle's glyphs are
-stamped `#gt` against `gt/ocr/`, and `Lhê-qoˊya-yo-yêˊᵋḷhɪn` is a string no line
-holds — whether that last hyphen is the word's or the compositor's is an
-ambiguity the store preserved rather than decided, and a rule picking one would
-write a form nobody read. The lexicon's population comes from
-`native_corpus_context`, which reads the *joined* text, so the word is there with
-its page.
-
-It is "not yet", not "never": a row of `rulings/hyphens.md` is the human answer
-to that ambiguity, and once the break is ruled the form is offered as the
-generator sets it — whole under `keep`, closed under `close` — across the break,
-`_emit` keeping printed line breaks *inside* an element for exactly this. It
-then links like anything else.
+start of the next. The page and the lexicon both take their words from the one text
+(`docs/text.md`), so the form is one handle on the line it starts on, and no half of
+it is offered anywhere. **Its hyphen is `rulings/hyphens.md`'s to settle**: closed
+under `close`, whole under `keep`, and as printed where nobody has ruled. Marking the
+word native says nothing about the hyphen, which stays recorded as unsettled (the
+word's `join` is `tier1`). Until 2026-12-26 an unruled break got no handle at all, and
+94 native words stood unmarked on their pages.
 
 ### The static build is the served output, written down
 

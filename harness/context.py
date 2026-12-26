@@ -18,11 +18,11 @@ recorded one.
 """
 from __future__ import annotations
 
-import unicodedata
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from . import keying
-from .detectors import detect_all, join_broken_words
+from .detectors import detect_all
 from .layout import stem_for
 from .paths import scan_for
 from .readings import text_source
@@ -36,6 +36,9 @@ from .refs import (
     norm_ref,
 )
 from .state import entry_state, foreign_terms_nearby, load_toc, toc_window
+
+if TYPE_CHECKING:
+    from .text import Book
 
 
 def _running_title(recs: list[dict], ref: str, root: Path) -> dict | None:
@@ -235,57 +238,9 @@ def _ocr_lines(ocr_path: Path, root: Path = Path("."),
             if r["zone"] not in APPARATUS_ZONES]
 
 
-def _turn_halves(ref: str, root: Path, recs: list[dict], lead: bool,
-                 joins: frozenset[str] = frozenset()) -> dict[int, set[str]]:
-    """`{line index: tokens}` — the page's own tokens a page turn cuts in half.
-
-    `tier1_terms`' survival test stops at the page's edge, so a word the
-    compositor broke across a page (`1-083` «э́јђыс̧ӄӓ» / `1-084` «-рэ́мкын», the
-    *Materials*' `hyphen_leads`) left each page a whole token that is half the
-    word, and five such halves had language rows of their own. The same join
-    `joined_words` makes across a line, made across the page: the page's first
-    and last body lines each beside the neighbour's edge line, and a token that
-    does not survive it is cut. **Only where the seam runs on** (`seam_verdict`
-    in `generate.RUNS_ON`): a page turn the witnesses or a ruling call `fresh`
-    joins nothing, as a line into another zone does not. Nothing is offered in a
-    half's place — the whole word is on neither page's lines."""
-    from .detectors import EDGE_PUNCT, TOKEN, joined_words
-    from .generate import NOTES_ZONE, RUNS_ON, seam_verdict, text_neighbour
-    from .lines import page_lines
-
-    def nfd(r: dict) -> dict:
-        return r | {"text": unicodedata.normalize("NFD", r.get("text") or "")}
-
-    def body(rs: list[dict]) -> list[int]:
-        return [k for k, r in enumerate(rs)
-                if r["zone"] not in APPARATUS_ZONES and r["zone"] != NOTES_ZONE
-                and (r.get("text") or "").strip()]
-
-    mine = body(recs)
-    out: dict[int, set[str]] = {}
-    for step in (-1, 1):
-        nb = text_neighbour(ref, root, step) if mine else None
-        if nb is None or seam_verdict(ref if step < 0 else nb, root)[0] not in RUNS_ON:
-            continue
-        theirs = page_lines(text_source(nb, root)[0], root, ref=nb)
-        if not (tb := body(theirs)):
-            continue
-        at = mine[0] if step < 0 else mine[-1]
-        # The borrowed line takes the zone of the line it abuts: a band's label
-        # is a page's own, and `joined_words` refuses a join between two.
-        borrowed = nfd(theirs[tb[-1] if step < 0 else tb[0]]) | {"zone": recs[at]["zone"]}
-        pair = [borrowed, nfd(recs[at])] if step < 0 else [nfd(recs[at]), borrowed]
-        joined, _ = joined_words(pair, lead=lead, joins=joins)
-        kept = {m.group().strip(EDGE_PUNCT)
-                for m in TOKEN.finditer(joined[1] if step < 0 else joined[0])}
-        printed = {m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(nfd(recs[at])["text"])}
-        if cut := printed - kept:
-            out.setdefault(at, set()).update(cut)
-    return out
-
-
 def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
-                idx: dict | None = None, printed: bool = False) -> list[dict]:
+                idx: dict | None = None, printed: bool = False,
+                text: Book | None = None) -> list[dict]:
     """Tier-1 tokens a human has already keyed on this page, with a local handle.
 
     **Copying is a fresh error surface bolted onto a solved problem.** Where
@@ -342,74 +297,18 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     changes nothing about the answer.
     """
     from .detectors import EDGE_PUNCT, TOKEN, bears_inventory, tier2
-    from .lines import page_lines
+    from .text import book
 
     path, _ = text_source(ref, root)
     if not path.exists():
         return []
-    recs = page_lines(path, root, ref=ref)
-    # **A half of a broken word is not a form, and must not be offered as one.**
-    # `1-101` prints `Torwaˊwaq` as `(Tor-` / `waˊwaq)`, so this list held
-    # `waˊwaq` — a whole token on its line, ratified, and *half the word*. Offered,
-    # it is a truncated form stamped `#gt`, and every guard passes: it really is a
-    # token in this page's ground truth.
-    # Same boundary the whole-token check protects at one end (`Qeˊñ` ⊂ `Qeˊñu`),
-    # broken at the other by the compositor's measure.
-    #
-    # The test is survival of the join: a token is offered only if it is still a
-    # whole token after `join_broken_words`. The rejoined form itself is *not*
-    # offered in its place — `Tor-waˊwaq` is a string no line holds, and whether
-    # that hyphen is the word's or the printer's is exactly the ambiguity
-    # `5be1853` preserved rather than decided. So a broken form gets no handle and
-    # arrives instead as a `detector_flags` row on the joined text, which is the
-    # correct answer: read the page. (`1-101`'s editor did, and left a comment.)
-    #
-    # **A compound whose hyphen opens the next line is the exception, and is
-    # offered whole** (`layout.hyphen_leads`, the *Materials*' `тен` /
-    # `-ко́јӈын`): its hyphen is the word's, so there is no ambiguity to keep, and
-    # neither piece survives the join to be offered by halves. It goes on the
-    # line it starts on, where the generator's own join sets it.
-    #
-    # **So is a compound whose break the editor has ruled** (`rulings/hyphens.md`,
-    # which `resolve_break_hyphens` reads ahead of its Tier-1 refusal): the ruling
-    # is the human answer to the ambiguity above, so there is none left to keep.
-    # It is offered as the generator sets it — whole under `keep`, closed under
-    # `close`. A token holding an unruled break cut is still never offered.
-    from .detectors import _fold, joined_words
-    from .layout import hyphen_leads
-    from .rulings import hyphen_joins
-    from .rulings import hyphens as ruled_hyphens
-    lead = hyphen_leads(root)
-    ruled = ruled_hyphens(root)
-    joins = hyphen_joins(root)
-    joined, breaks = joined_words(
-        [r | {"text": unicodedata.normalize("NFD", r.get("text") or "")} for r in recs],
-        lead=lead, joins=joins)
-    survives = [{m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(t)}
-                for t in joined]
-    led = [[] for _ in recs]
-    for i, (t, cs) in enumerate(zip(joined, breaks, strict=True)):
-        own = {m.group().strip(EDGE_PUNCT) for m in TOKEN.finditer(
-            unicodedata.normalize("NFD", recs[i].get("text") or ""))}
-        for m in TOKEN.finditer(t):
-            if m.group().strip(EDGE_PUNCT) in own:
-                continue
-            held = [c - m.start() for c in cs if m.start() <= c < m.end()]
-            if not held:
-                if lead or joins:
-                    led[i].append(m.group())
-                continue
-            close = ruled.get(_fold(m.group()))
-            if close is None:
-                continue
-            tok = (m.group() if not close else
-                   "".join(c for k, c in enumerate(m.group()) if k not in held))
-            survives[i].add(tok.strip(EDGE_PUNCT))
-            led[i].append(tok)
-    # **Nor is a half the page turn cut** (`_turn_halves`): the same survival
-    # test, with the neighbour's edge line beside the page's own.
-    for i, halves in _turn_halves(ref, root, recs, lead, joins).items():
-        survives[i] -= halves
+    # **The words are the text's own** (`text.Book.rows`), so a form a line end or a
+    # page turn broke is one form, on the line it starts on, and no half of one is
+    # offered. Its hyphen is whatever `rulings/hyphens.md` says; where nobody has
+    # ruled, it stands as printed, and the word's `join` says `tier1`: marking a
+    # word as native settles nothing about its hyphen (the editor, 2026-12-26).
+    text = text or book(root)
+    ids = {r["index"]: r["line_id"] for r in text.lines(ref)}
     out = []
     rules = keying.rules(root)
     # **What the print attached to a form is cut off**: English (`marks.prose_cut`,
@@ -434,12 +333,8 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     for (pg, line_id, f) in language_overrides(root):
         if pg == page:
             overridden.setdefault(line_id, set()).add(f)
-    for rec, whole, extra in zip(recs, survives, led, strict=True):
-        if rec["zone"] in APPARATUS_ZONES:
-            continue
-        text = unicodedata.normalize("NFD", rec.get("text") or "")
-        # The line's own tokens, then the compound it ends on, in reading order.
-        for printed_tok in [m.group() for m in TOKEN.finditer(text)] + extra:
+    for index, line in text.body(ref):
+        for printed_tok in TOKEN.findall(line):
             tok = printed_tok.strip(EDGE_PUNCT)
             # `tier2` is `native_corpus`'s exclusion, shared rather than
             # restated. Pre-1918 Russian sets `й`, which is и + U+0306 under
@@ -463,13 +358,12 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             # An override is one named occurrence and outranks both tests: the
             # glyph floor, and `tier2`, which takes «Гу-гук» (a fox's cry in a
             # Chukchi tale, 1-370) for Russian because its letters are.
-            named = tok in overridden.get(rec.get("line_id"), ())
-            if (tok and tok in whole
+            named = tok in overridden.get(ids[index], ())
+            if (tok
                     and (named or (not tier2(tok, rules)
                                    and (bears_inventory(tok, rules)
                                         or ("'" in tok
                                             and rules.on("apostrophe_unlicensed")))))):
-                # After the whole-token test, which is about the printed token.
                 tok = cut(tok)
                 # **A suffix keeps the hyphen that says it is one**: `-teg̣ɪn`,
                 # `-ñeˊut` in 2-245's account of names. A break's hyphen ends a
@@ -478,11 +372,11 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
                 # language row and its lexicon card. **Except at the head of a line
                 # in a text that sets the break's hyphen there** (`hyphen_leads`,
                 # the Materials' `-рэ́мкын`): that hyphen is the break's.
-                at_head = text.lstrip().startswith(printed_tok)
+                at_head = line.lstrip().startswith(printed_tok)
                 if (printed_tok.lstrip(EDGE_PUNCT.replace("-", "")).startswith("-" + tok)
-                        and not (lead and at_head)):
+                        and not (text.lead and at_head)):
                     tok = "-" + tok
-                out.append({"index": len(out) + 1, "line": rec["index"],
+                out.append({"index": len(out) + 1, "line": index,
                             "text": tok})
     return _with_keys(out, root, idx) if keys else out
 
@@ -682,25 +576,13 @@ def build_context(ref: str, root: Path = Path("."),
     #
     # A line no zone contains is *kept*: only a labelled apparatus band is the
     # printer's.
-    kept = [r for r in recs
-            if r["text"].strip() and not r["in_figdesc"]
-            and r["zone"] not in APPARATUS_ZONES]
-    # **The flags read the joined text.** `join_broken_words` rejoins a word the
-    # compositor broke across a printed line, or `Chuk`/`chee`, `Penin`/`sula`,
-    # `direc`/`tions` are reported as words no dictionary knows — about a quarter
-    # of the residual flags on a ground-truth page, measured before the join. A
-    # flag still names its ALTO line by `index`, never by a position in the joined
-    # list.
     #
-    # Emptied lines are dropped **with their index**, exactly as `suggest_lexicon`
-    # drops them: a line whose only token moved up now has no text of its own, and
-    # the token is cited at the line it starts on. Dropping the pair also keeps
-    # `_balance` seeing one paragraph per page — an empty line is a paragraph break
-    # there, so leaving the holes in would split a page at every rejoined word and
-    # invent unbalanced-paren complaints across the seams.
-    joined = [(t, str(r["index"]))
-              for t, r in zip(join_broken_words(kept), kept, strict=True)
-              if t.strip()]
+    # **The flags read the one text** (`text.Book.body`), its broken words whole, or
+    # `Chuk`/`chee` and `direc`/`tions` are reported as words no dictionary knows. A
+    # flag names the line its word starts on; a line left with no text of its own is
+    # not there, so `_balance` sees one paragraph per page.
+    from .text import book
+    joined = [(t, str(i)) for i, t in book(root).body(ref)]
     detected = detect_all([t for t, _ in joined], root,
                           indices=[i for _, i in joined])
     figures = _figures_on_page(ref, root)

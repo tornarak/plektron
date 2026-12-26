@@ -7,8 +7,8 @@ regard to case, and holds wherever the word breaks — on a page, in a caption, 
 a page turn. Read by `harness/rulings.py`, before the corpus counts and before
 the refusal of any token carrying the Tier-1 notation: that refusal keeps a
 count from deciding a hyphen inside a native form, and a row here is not a
-count. A ruled native compound is offered whole as a form, on the line it
-starts on.
+count. A ruling on a word holds for it with an ending the print attached
+(`Kereˊt-kun` for `Kereˊt-kun’s`).
 
 | token | ruling | note |
 |---|---|---|
@@ -115,3 +115,24 @@ starts on.
 | down-[stream | keep | broken by the turn 2-047 / 2-048; 2-047 sets it with the hyphen mid-line (the editor, 2026-12-26) |
 | shoulder-blade | keep | broken by the turn 2-218 / 2-219 (the editor, 2026-12-26) |
 | freedom-loving | keep | broken by the turn 3-177 / 3-178 (the editor, 2026-12-26) |
+| notaˊs˙qa-vaˊ-ɪrg̣ɪn | close | broken on 2-031; printed whole on 2-031, 2-104 (the editor, 2026-12-26) |
+| Kereˊt-kun | close | broken on 2-045; printed whole on 1-317, 2-015, 2-042, 2-043 and 15 more (the editor, 2026-12-26) |
+| ok-kaˊ-mak | close | broken on 2-067; printed whole on 2-067, 2-140 (the editor, 2026-12-26) |
+| wuiˊ-wun | close | broken on 3-116; printed whole on 3-116 (the editor, 2026-12-26) |
+| Qailoˊ-qɪm | close | broken on 3-130; printed whole on 3-011 (the editor, 2026-12-26) |
+| Tɪˊnmɪ-qoˊya-yo-yêˊᵋḷhɪn | keep | broken on 1-033; Lhê-qoˊya-yo-…, the next month in the same sentence, prints this hyphen inside the line (the editor, 2026-12-26) |
+| Lhê-qoˊya-yo-yêˊᵋḷhɪn | keep | broken on 1-033; Tɪˊnmɪ-qoˊya-yo-… prints this hyphen inside the line; other months too (Om-yêˊᵋlhɪn, 1-073) (the editor, 2026-12-26) |
+| Tor-waˊwaq | keep | broken on 1-101; weaker: waˊwaq is a word by itself, 1-099, and has the compound waˊwa-qor (the editor, 2026-12-26) |
+| nuˊte-eˊčen | keep | broken on 1-256; Nuˊte-ñeˊut, 2-245; Nuteˊ-pɪˊnmɪn, 1-052 (the editor, 2026-12-26) |
+| uˊttɪ-miˊlhɪmil | keep | broken on 1-295; uˊttɪ-ñew and uˊttɪ-leˊut, 2-082; keˊwe-miˊlhɪmil, 1-297 (the editor, 2026-12-26) |
+| Äᵋlqeˊp-eˊñer | keep | broken on 2-033; three other stars on the same page: Iluˊk-eˊñer, Iluˊkälin-eˊñer, Unp-eˊñer (the editor, 2026-12-26) |
+| ni-ruˊltᴀ-qin | keep | broken on 2-033; its second hyphen is printed inside the line; the adjective nɪ-nqeˊw-qin, 2-245, is taken apart the same way (the editor, 2026-12-26) |
+| Aru-veˊyem | keep | broken on 2-039; Yaᵋ-veˊyem, the next river in the same sentence (the editor, 2026-12-26) |
+| Kêrg̣-añaˊʟɪñɪn | keep | broken on 2-040; weaker: keˊrg̣ɪ-pčeˊkɪt, 1-320, has a hyphen after a similar first part (the editor, 2026-12-26) |
+| Wolvaˊᵋ-laˊul | keep | broken on 2-045; ottaˊᵋ-laˊul, 2-082; melhaˊᵋ-laˊul, 2-078; and others (the editor, 2026-12-26) |
+| G̣ɪrg̣oˊr-raˊmkin | keep | broken on 2-057; Tñaˊɪrg̣ɪ-raˊmkɪn, in the same sentence; g̣ɪʟ̣oˊta-raˊmkɪn, 1-055 (the editor, 2026-12-26) |
+| kaˊmak-luˊᵋu | keep | broken on 2-067; weaker: kaˊmak is a word by itself; Ok-kaˊmak has a hyphen, 2-067 (the editor, 2026-12-26) |
+| ott-oraˊwêʟ̣an | keep | broken on 2-082; weaker: ottaˊᵋ-laˊul, in the same sentence, has a hyphen after a similar first part (the editor, 2026-12-26) |
+| ᴇnnaˊn-hɪˊthɪlɪñkɪ | keep | broken on 3-006; ᴇnnaˊn-yɪˊnlɪt, 2-075; ᴇnnaˊn-yɪˊnlaᵋt, 3-004 (the editor, 2026-12-26) |
+| Aˊtal-Taˊn˙ñɪn | keep | broken on 3-125; Aˊtal-taˊn˙ñɪtan, 1-039 (the editor, 2026-12-26) |
+| Tŭmg̣-aˊlvalag̣ | keep | broken on 3-129; Tŭmñ-aˊlvalag̣, 3-076 (the editor, 2026-12-26) |

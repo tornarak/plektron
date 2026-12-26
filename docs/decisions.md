@@ -244,7 +244,9 @@ the join as a whole token. **The rejoined form is not offered in its place** —
 the printer's is the ambiguity the join preserves rather than decides. So a
 broken form gets no handle and arrives as a flag on the joined text, which is
 the correct answer: read the page. Eight forms across the store are in this
-state.
+state. **Reversed 2026-12-26**: the text now holds each broken word whole, so the
+form is offered as printed and its hyphen left to `rulings/hyphens.md`; the hazard was
+the half, and no half is offered (`docs/text.md`).
 
 ## Licence and bibliographic witnesses
 
