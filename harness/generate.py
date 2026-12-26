@@ -304,12 +304,33 @@ def _figures_with_geometry(ref: str, root: Path,
     which reads `_figures_on_page`, and the `<figure n>` written here are one
     witness, not two.
     """
-    from .figures import crop_keys, figure_boxes, unnumbered
+    from .figures import crop_keys, figure_boxes, unnumbered, zone_suffix
     none = {k for u in unnumbered(root) if norm_ref(u.get("ref", "")) == ref
             for k in u.get("keys") or []}
     return [{"n": f["n"], "caption": f["caption"], "y": f["y"],
+             "zone": f"fig:{zone_suffix(f['caption_zone'])}" if f["caption_zone"] else "",
              "unnumbered": bool(none & set(crop_keys(f))), "resp": f["resp"]}
             for f in figure_boxes(ref, root, all_readings)]
+
+
+def _caption(f: dict, by_line: dict, lang_of) -> str:
+    """One caption's text with its native forms marked, as the prose marks them."""
+    return _emit(f["caption"], _tier1_spans([(f["zone"], f["caption"])], by_line, [0],
+                                            lang_of, f["resp"]), "")
+
+
+def captions_marked(ref: str, root: Path = Path("."),
+                    consulted: rulings.Consulted | None = None) -> dict[str, str]:
+    """`{zone suffix: its caption as TEI}` for a leaf with no page of its own, a plate."""
+    from .entities import alias_index, load
+    from .text import book
+    by_line: dict = {}
+    for t in tier1_terms(ref, root, keys=False):
+        by_line.setdefault(t["line"], []).append(t)
+    lang_of = _lang_resolver(ref, root, [], alias_index(load(root)), consulted)
+    return {z: _caption({"zone": f"fig:{z}", "caption": c["text"], "resp": c["rank"]},
+                        by_line, lang_of)
+            for z, c in book(root).captions(ref).items()}
 
 
 def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
@@ -1054,7 +1075,8 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
 
     def lang_of(form: str, index: int) -> tuple[str, str] | None:
         form = unicodedata.normalize("NFD", form)
-        key = (page, line_id.get(index), form)
+        # A caption is its own line id (`fig:` and its zone).
+        key = (page, index if isinstance(index, str) else line_id.get(index), form)
         hit = over.get(key) or forms.get(form)
         if consulted is not None:
             if key in over:
@@ -2025,7 +2047,7 @@ def build(ref: str, root: Path = Path("."),
                 attr += f' resp="{f["resp"]}"'
             if f["caption"]:
                 out.append(f'      <figure{attr}>\n'
-                           f'        <figDesc>{escape(f["caption"])}</figDesc>\n'
+                           f'        <figDesc>{_caption(f, by_line, lang_of)}</figDesc>\n'
                            f'      </figure>')
             else:
                 # `3-006` and `3-007`: artwork the book captions nowhere. An empty

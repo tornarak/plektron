@@ -299,16 +299,14 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     from .detectors import EDGE_PUNCT, TOKEN, bears_inventory, tier2
     from .text import book
 
-    path, _ = text_source(ref, root)
-    if not path.exists():
-        return []
     # **The words are the text's own** (`text.Book.rows`), so a form a line end or a
     # page turn broke is one form, on the line it starts on, and no half of one is
     # offered. Its hyphen is whatever `rulings/hyphens.md` says; where nobody has
     # ruled, it stands as printed, and the word's `join` says `tier1`: marking a
     # word as native settles nothing about its hyphen (the editor, 2026-12-26).
     text = text or book(root)
-    ids = {r["index"]: r["line_id"] for r in text.lines(ref)}
+    keyed = text_source(ref, root)[0].exists()       # a plate has captions and no page
+    ids = {r["index"]: r["line_id"] for r in text.lines(ref)} if keyed else {}
     out = []
     rules = keying.rules(root)
     # **What the print attached to a form is cut off**: English (`marks.prose_cut`,
@@ -333,7 +331,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     for (pg, line_id, f) in language_overrides(root):
         if pg == page:
             overridden.setdefault(line_id, set()).add(f)
-    for index, line in text.body(ref):
+    for index, line in text.body(ref) if keyed else ():
         for printed_tok in TOKEN.findall(line):
             tok = printed_tok.strip(EDGE_PUNCT)
             # `tier2` is `native_corpus`'s exclusion, shared rather than
@@ -378,6 +376,13 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
                     tok = "-" + tok
                 out.append({"index": len(out) + 1, "line": index,
                             "text": tok})
+    # **A caption's forms follow the page's**, `line` naming the caption (`fig:` and its
+    # zone) where a page's own names a line. The glyphs are `gt/fig/`'s.
+    for zone, cap in text.captions(ref).items():
+        for w in cap["words"]:
+            tok = w["text"].strip(EDGE_PUNCT)
+            if tok and not tier2(tok, rules) and bears_inventory(tok, rules):
+                out.append({"index": len(out) + 1, "line": f"fig:{zone}", "text": cut(tok)})
     return _with_keys(out, root, idx) if keys else out
 
 
@@ -554,13 +559,9 @@ def build_context(ref: str, root: Path = Path("."),
     # **`kept` is the body text `detector_flags` fires over**: a flag on a running
     # head or a caption is a flag on text that will never be in the body.
     #
-    # The filtering stays here rather than in `lines.page_lines`, which
-    # `detectors.suggest_lexicon` and the corpus frequency tables also read.
-    # Excluding caption lines there would silently move published numbers:
-    # `2-030`'s caption alone carries 10 of the corpus's 109 U+0323 marks — 9.2% of
-    # them, from 2.0% of its characters — and keying_spec section 5.1 cites those
-    # tables for the "~90% of g's carry the dot" prior. Same reader, two
-    # consumers, and only one of them wants the exclusion.
+    # The filtering stays here rather than in `lines.page_lines`, which other passes
+    # read whole. A caption's native forms are `tier1_terms`' and count in the corpus
+    # tables; its flags are nobody's, since `gt/fig/` holds it read.
     from .lines import page_lines
     recs = page_lines(ocr, root)
     # A caption has a *human* reading of its own in `gt/fig/`, and arrives as

@@ -475,9 +475,11 @@ def run_misses(a) -> int:
 
 
 def run_pending(a) -> int:
+    from ..paths import all_refs
     from ..readings import text_refs
     from ..rulings import gloss_pending, language_pending
-    refs = page_refs(a) or text_refs(a.root)
+    # A plate has captions and no page of text.
+    refs = page_refs(a) or sorted({*text_refs(a.root), *all_refs(a.root, "gt/fig")})
     pending = gloss_pending if a.glosses else language_pending
     with progress("reading the pages") as tick:
         rows = pending(a.root, refs, tick=tick)

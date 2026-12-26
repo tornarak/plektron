@@ -44,7 +44,7 @@ from typing import NotRequired, TypedDict
 import numpy as np
 from lxml import etree
 
-from . import keying, paths, provenance, train
+from . import paths, provenance, train
 from .atomic import tmp_for, write_atomic
 from .layout import (
     figures_publish,
@@ -2069,42 +2069,6 @@ def _gap(g: dict, c: dict) -> float | None:
                g["hpos"] - (c["hpos"] + c["width"]))
 
 
-#: A word a caption's line end broke: the reading keeps the break as hyphen + space.
-_CAPTION_BREAK = re.compile(r"(?<=\w)-\s+(?=\w)")
-#: The lexicon per root, for the process, as `detectors.midline_forms` keeps its index.
-_CAPTION_WORDS: dict[str, set[str]] = {}
-
-
-def caption_as_set(text: str, ref: str, root: Path = Path(".")) -> str:
-    """A caption reading with the words its line ends broke made whole.
-
-    The reading keeps `re- presenting` and `Wood- Carvings`, and the store should:
-    it reproduces the lines. This is what a reader meets, and it takes the same rule
-    as a line end in the prose (`detectors.resolve_break_hyphens`), so `representing`
-    closes and `Wood-Carvings` keeps a hyphen with the space gone.
-    """
-    if not _CAPTION_BREAK.search(text):
-        return text
-    from .detectors import _lexicon, midline_forms, resolve_break_hyphens
-
-    pieces, cuts, pos, length = [], [], 0, 0
-    for m in _CAPTION_BREAK.finditer(text):
-        pieces.append(text[pos:m.start()])
-        length += m.start() - pos
-        cuts.append(length)
-        pieces.append("-")
-        length += 1
-        pos = m.end()
-    pieces.append(text[pos:])
-    key = str(Path(root).resolve())
-    if key not in _CAPTION_WORDS:
-        _CAPTION_WORDS[key] = _lexicon(root)
-    from .rulings import hyphens
-    return resolve_break_hyphens("".join(pieces), cuts, ref, midline_forms(root),
-                                 _CAPTION_WORDS[key], rules=keying.rules(root),
-                                 ruled=hyphens(root))[0]
-
-
 def paired(ref: str, root: Path = Path("."),
            all_readings: dict | None = None) -> dict:
     """One record per figure — the picture, its caption — in reading order.
@@ -2190,6 +2154,8 @@ def paired(ref: str, root: Path = Path("."),
 
     from .readings import GT_RANK, fig_source
     rank = fig_source(ref, root)[1]
+    from .text import book
+    captions = book(root).captions(ref) if texts else {}
     claimed, figures = set(), []
     graphics = sorted((b for b in blocks if b["label"] == GRAPHIC),
                       key=lambda b: (b["vpos"], b["hpos"]))
@@ -2205,7 +2171,7 @@ def paired(ref: str, root: Path = Path("."),
             "index": i,
             "zone_id": g["id"],
             "caption_zone": cap["id"] if cap is not None else "",
-            "caption": caption_as_set(reading["text"], ref, root) if reading else "",
+            "caption": captions[suffix]["text"] if reading else "",
             # `#llm` where the box or the words are a model's.
             "resp": rank if rank != GT_RANK else (reading or {}).get("resp", GT_RANK),
         })

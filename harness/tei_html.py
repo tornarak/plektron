@@ -1992,6 +1992,16 @@ class Renderer:
         return "\n".join(x for x in out if x)
 
 
+def caption(tei: str, ref: str, root: Path, base: str = BASE,
+            known: set[str] | None = None, glosses: dict[str, str] | None = None) -> str:
+    """A plate's caption (`generate.captions_marked`) to HTML, as a page's own is."""
+    from .marks import stem
+    r = Renderer(ref, base=base)
+    r.known, r.glosses, r.in_figdesc = known, glosses or {}, True
+    r.stem = lambda t: stem(t, root)
+    return r.inline(etree.fromstring(f'<figDesc xmlns="{TEI_NS}">{tei}</figDesc>'))
+
+
 def render(path: Path, titles: dict[str, dict] | None = None,
            base: str = BASE, flags: bool = True,
            translations: dict[str, str] | None = None,

@@ -54,7 +54,7 @@
        alt='{% if p.n %}Figure {{ p.n }}{% else %}Figure{% endif %}'></a>
     {% endfor %}
     </div>
-    {% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}
+    {% if p.caption %}<figcaption>{{ p.caption|safe }}</figcaption>{% endif %}
   </figure>
 {% endfor %}
 </article>

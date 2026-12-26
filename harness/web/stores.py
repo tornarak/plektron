@@ -489,8 +489,16 @@ def figure_boxes(ref: str, root: Path) -> tuple:
 
 @lru_cache(maxsize=MAXSIZE)
 def _captions_on(root: str, ref: str, _key: bytes) -> tuple:
-    return tuple(figures.caption_as_set(r["text"], ref, Path(root))
-                 for r in figures.readings_for(ref, Path(root)).values())
+    from ..text import book
+    return tuple(c["text"] for c in book(Path(root)).captions(ref).values())
+
+
+def captions_html(ref: str, root: Path, base: str) -> dict[str, str]:
+    """`{zone suffix: its caption}` on a leaf with no page, its native forms linked."""
+    from ..generate import captions_marked
+    return {z: tei_html.caption(t, ref, Path(root), base, _known(Path(root)),
+                                glosses(Path(root)))
+            for z, t in captions_marked(ref, Path(root)).items()}
 
 
 def captions_on(ref: str, root: Path) -> tuple:

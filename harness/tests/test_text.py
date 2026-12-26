@@ -4,9 +4,11 @@ from __future__ import annotations
 import copy
 
 import pytest
+from conftest import write_captions
 
 from harness.context import tier1_terms
 from harness.detectors import _is_listed
+from harness.tests.test_figure_pairing import _fig_alto
 from harness.tests.test_generate import lines_at, stores
 from harness.tests.test_lexicon_tokens import nfd
 from harness.text import Book, raw_lines, unaccounted
@@ -165,3 +167,27 @@ def test_a_reader_lists_a_broken_word_whole_or_by_its_halves(first, second, foun
     word = {"at": [["l1", 60, "Ай-"], ["l2", 3, "гынто,"]]}
     lists = {None: {"l1": first, "l2": second}}
     assert _is_listed("Айгынто", word, lists, lambda t: t) is found
+
+
+def test_a_captions_native_word_is_marked_counted_and_broken_words_are_whole(tmp_path):
+    """A plate has a caption and no page: its words count, and it is marked too."""
+    from harness.detectors import native_corpus_context
+    from harness.generate import captions_marked
+    _fig_alto(tmp_path, "1-049", [("mz_1-049_001", "GraphicZone", 100, 100, 500, 500),
+                                  ("mz_1-049_002", "GraphicZone-FigDesc", 100, 620, 500, 40)])
+    write_captions(tmp_path, {
+        "1-049|002": nfd("Fig. 1. Village Uñiˊsak, repre-\nsenting it.")})
+    cap, = Book(tmp_path).captions("1-049").values()
+    assert cap["text"] == nfd("Fig. 1. Village Uñiˊsak, representing it.")
+    assert [(r["ref"], r["token"], r["line"][:4]) for r in native_corpus_context(tmp_path)
+            ] == [("1-049", nfd("Uñiˊsak"), "fig:")]
+    marked, = captions_marked("1-049", tmp_path).values()
+    assert marked == nfd('Fig. 1. Village <foreign index="1">Uñiˊsak</foreign>, '
+                         "representing it.")
+
+
+def test_a_token_carrying_a_cut_is_not_a_witness_to_its_own_spelling(tmp_path):
+    """A page that broke `Chuk-chee` would otherwise attest `Chuk-chee` and confirm
+    every break in it."""
+    book = _page(tmp_path, ["of the Chuk-", "chee people"])
+    assert book.census == {w: (1, frozenset({REF})) for w in ("of", "the", "people")}

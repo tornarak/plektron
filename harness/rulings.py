@@ -1150,6 +1150,7 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
     from .lines import page_lines
     from .readings import text_source
     from .state import load_toc, toc_containing
+    from .text import book
 
     toc = load_toc(root)
     titles = {e["id"]: e["title"] for e in toc}
@@ -1162,7 +1163,8 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
         if not terms:
             continue
         page = stem_for(ref, root)
-        recs = page_lines(text_source(ref, root)[0], root, ref=ref)
+        path = text_source(ref, root)[0]
+        recs = page_lines(path, root, ref=ref) if path.exists() else []  # a plate
         order = [r["index"] for r in recs]
         by_idx = {r["index"]: r for r in recs}
         if phrases is not None:
@@ -1181,7 +1183,7 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
         for t in terms:
             form = unicodedata.normalize("NFD", t["text"])
             rec = by_idx.get(t["line"])
-            lid = rec.get("line_id") if rec else None
+            lid = rec.get("line_id") if rec else t["line"]
             if not wanted(form, page, lid):
                 continue
             at = order.index(t["line"]) if t["line"] in order else -1
@@ -1190,7 +1192,8 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
                       if 0 <= j < len(order)] if at >= 0 else []
             acc.setdefault(form, {"form": form, "occurrences": []})["occurrences"].append(
                 {"page": page, "line": lid, "chapter": chapter,
-                 "text": " / ".join(s for s in around if s)})
+                 "text": " / ".join(s for s in around if s) if rec else
+                         book(root).captions(ref)[lid.removeprefix("fig:")]["text"]})
     out = list(acc.values())
     for f in out:
         f["count"] = len(f["occurrences"])
@@ -1796,6 +1799,10 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     out reads as dead. Writes nothing.
     """
     used, unbuilt = _consult(root, refs, tick)
+    from .generate import captions_marked
+    from .paths import all_refs
+    for ref in set(all_refs(root, "gt/fig")) - set(refs):
+        captions_marked(ref, root, used)      # a plate: captions and no page
     rows = []
     for tok in hyphens(root):
         if tok not in used.hyphens:

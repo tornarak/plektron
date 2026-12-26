@@ -36,7 +36,6 @@ from harness.detectors import (
     join_broken_words,
     joined_words,
     lexicon_miss,
-    midline_forms,
     native_corpus_lines,
     resolve_break_hyphens,
     suggest_lexicon,
@@ -825,17 +824,6 @@ def test_a_ruled_join_mends_a_break_no_hyphen_marks():
                         joins=frozenset({"sometimes"}))[0] == ["sometimes", "over"]
     assert joined_words([rec("some"), rec("thing")],
                         joins=frozenset({"sometimes"}))[0] == ["some", "thing"]
-
-
-def test_a_token_carrying_a_cut_is_not_a_witness_to_its_own_spelling(tmp_path):
-    """The one thing this index has to get right. A page that broke `Chuk-chee`
-    would otherwise attest `Chuk-chee` mid-line and confirm every break in it,
-    which is the same-file hazard in the shape it takes here."""
-    _gt_page(tmp_path, "1-001", [("of the Chuk-", 400, 1774),
-                                 ("chee people", 400, 1774)])
-    assert midline_forms(tmp_path) == {"of": (1, frozenset({"1-001"})),
-                                       "the": (1, frozenset({"1-001"})),
-                                       "people": (1, frozenset({"1-001"}))}
 
 
 def test_the_corpus_closes_a_hyphen_it_accounts_for(tmp_path):

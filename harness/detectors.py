@@ -618,64 +618,9 @@ def joined_words(recs: list[dict], lead: bool = False,
     return out, [sorted(c) for c in cuts]
 
 
-#: `midline_forms`, memoised on the root. Keyed on the root alone and not
-#: stamped the way `_lexicon` stamps `edition/entities/`, because the difference is real:
-#: `edition/entities/` changes *inside* a process — `edition_ui._guarded` writes it on a
-#: browser click — and `gt/ocr/` does not. `ocr restore` and `ocr edit` are
-#: separate invocations, and the one long-lived process that reads this,
-#: `edition serve`, writes `tei/` and the entity store and never the ALTO.
-_MIDLINE: dict[str, dict[str, tuple[int, frozenset[str]]]] = {}
-
-
 def _fold(tok: str) -> str:
     """A token as the attestation index keys it: NFD, edge-stripped, lowercased."""
     return unicodedata.normalize("NFD", tok).strip(EDGE_PUNCT).lower()
-
-
-def midline_forms(root: Path = Path("."), tick: Callable | None = None
-                  ) -> dict[str, tuple[int, frozenset[str]]]:
-    """Every form ground truth sets **away from a line end**, and where.
-
-    `form → (occurrences, up to two of the refs setting it)`. The value of a
-    mid-line token is that the compositor's measure does not account for its
-    spelling: a hyphen there is the word's own, and its absence is the word's
-    own too. That makes this corpus the second witness the line-end case has
-    never had — one that knows `seal-skin` (81 mid-line) from `sometimes` (630),
-    which no dictionary of modern English can do for a book of 1904.
-
-    **A token carrying a cut of its own is not a witness and is excluded**, which
-    is the whole of the care this needs. Otherwise a page that broke `Chuk-chee`
-    would attest `Chuk-chee`, and the index would confirm every break in it.
-
-    **`gt/ocr/` only.** Not a rank argument — English prose spelling is not what
-    the firewall governs — but a measurement: adding `mz/ocr/`'s 717 pages moved
-    not one verdict of 1350, because the recognizer's pages are the keyed pages.
-    A witness that changes nothing is not worth the rank question it raises.
-
-    Only two refs are kept per form. The one question asked of them is whether a
-    form is attested on some page *other* than the one being resolved — the
-    same-file hazard, in the shape it takes here — and two answers that.
-    """
-    from .lines import page_lines
-
-    key = str(root.resolve())
-    if key in _MIDLINE:
-        return _MIDLINE[key]
-    idx: dict[str, tuple[int, frozenset[str]]] = {}
-    for ref in ptrack(_restored_refs(root), tick):
-        p = root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-        texts, cuts = joined_words(page_lines(p, root, ref=ref))
-        for text, cut in zip(texts, cuts, strict=True):
-            for m in re.finditer(r"\S+", text):
-                if any(m.start() <= c < m.end() for c in cut):
-                    continue
-                form = _fold(m.group())
-                if not form:
-                    continue
-                n, refs = idx.get(form, (0, frozenset()))
-                idx[form] = (n + 1, refs if len(refs) > 1 else refs | {ref})
-    _MIDLINE[key] = idx
-    return idx
 
 
 def _attested(idx: dict, form: str, ref: str) -> int:
@@ -732,7 +677,7 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
                           ) -> tuple[str, list[dict]]:
     """Drop the compositor's hyphens the corpus itself can account for.
 
-    `text` and `cuts` are one `joined_words` line; `idx` is `midline_forms`.
+    `text` and `cuts` are one `joined_words` line; `idx` is `text.Book.census`.
     Returns the text to set and one verdict per cut token: `token`, `resolved`,
     `verdict`, and the two counts that decided it.
 
@@ -1963,7 +1908,8 @@ def native_corpus_context(root: Path = Path("."),
     lookup` is the caller that needs it, and it is the book's one text (`text.Book`):
     a form broken across a line or a page is whole, and cites the line it starts on.
 
-    Fields: `ref`, `line` (the `page_lines` index), `token`, `text`.
+    Fields: `ref`, `line` (the `page_lines` index, or `fig:` and a caption's zone),
+    `token`, `text`.
 
     **A token is its stem** (`marks.stem`): where the text marks off a prose ending
     (the *Materials*' `Ајӈан̀ва́т’омъ`), the native form is what precedes it.
@@ -1977,6 +1923,7 @@ def native_corpus_context(root: Path = Path("."),
     *The Chukchee* carries no such ruling, so its population is unchanged.
     """
     from .marks import stemmer
+    from .paths import all_refs
     from .text import book
 
     out = []
@@ -1988,7 +1935,20 @@ def native_corpus_context(root: Path = Path("."),
     # bar goes here and every arm above it — `native_corpus`, its `_lines` form,
     # `suggest_native_forms`, `mark_base_frequency`, `lookup.index` — reports by
     # forwarding a `tick` rather than by growing a loop of its own.
-    for ref in ptrack(_restored_refs(root), tick):
+    restored = set(_restored_refs(root))
+    for ref in ptrack(sorted(restored | set(all_refs(root, "gt/fig"))), tick):
+        # **Captions count like any line** (the editor, 2026-12-26), plates' included:
+        # `line` is `fig:` and the caption's zone.
+        for zone, cap in text.captions(ref).items():
+            if cap["rank"] != "#gt":
+                continue
+            for w in cap["words"]:
+                tok = cut(w["text"].strip(EDGE_PUNCT))
+                if tok and not tier2(tok, rules) and bears_inventory(tok, rules):
+                    out.append({"ref": ref, "line": f"fig:{zone}",
+                                "token": tok, "text": cap["text"]})
+        if ref not in restored:
+            continue
         there = text.next(ref)
         lists = {None: _listed_by_id(text, ref, listed)}
         if there:

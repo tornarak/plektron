@@ -513,6 +513,18 @@ class Book:
         return out | {self._row(v["token"]) for v in verdicts
                       if v["verdict"].startswith("ruled-")}
 
+    def captions(self, ref: str) -> dict[str, dict]:
+        """`{zone suffix: its caption block}`, broken words settled, and `text` the
+        words in a row. For any leaf `gt/fig/` holds one on, a plate among them, which
+        has no page of the text."""
+        ref = norm_ref(ref)
+        out = {}
+        for b in self._captions(ref):
+            for w in b["words"]:
+                self._decide(w, ref)
+            out[b["zone"]] = b | {"text": " ".join(w["text"] for w in b["words"])}
+        return out
+
     def body(self, ref: str) -> list[tuple[int, str]]:
         """`rows` without the running heads, folios and quire marks: `(line index,
         text)`, as printed, in the lines' order."""

@@ -3236,3 +3236,41 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | Lо́lђы́lын | ckt | llm | Lо́lђыlын |  | the giant's name, two stresses printed | the giant of tale No. 62 (1-427) |
 | ме́ркичкин | ckt | llm | Ме́ркичкин |  | the swear word, asked back by the people | "«Какъ ме́ркичкин?» говорятъ люди" (1-448) |
 | Киріа́нво-о-о | ckt | llm | Киріа́нво |  | the name drawn out, as the wild goose sings it or Ярына́утъ answers | "«Киріа́нво-о-о!»" (1-456) |
+| Kaˊka | ckt | llm |  |  | the name of a Chukchee man shown in armor | "Chukchee (Kaˊka) in Armor", the caption of a plate (1-155) |
+| Valkaˊʟ̣ᴇn | ckt | llm |  |  | a village with Chukchee winter houses | "Chukchee Winter House in the Village Valkaˊʟ̣ᴇn", the caption of a plate (1-227) |
+| Reˊkkeñ | ckt | llm | reˊkkeñ |  |  | "Chukchee Sketch representing a Reˊkkeñ", the caption of fig. 207 (2-023) |
+| tiˊrkɪ-reˊiᵋ | ckt | llm |  | sun has come in | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| têrk-amêčaˊtyêᵋ | ckt | llm |  | sun has gone out of sight | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| aᵋčoˊpta | ckt | llm |  | it is still day | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| em-g̣iˊthilɪ-neˊlyi | ckt | llm |  | twilight has come | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| g̣itg̣iluweˊtyiᵋ | ckt | llm |  | twilight has become narrow | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| g̣êˊthêlu-waiñeˊeᵋ | ckt | llm |  | twilight has been extinguished | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| aiˊvêčha | ckt | llm |  | in the evening | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| tun-nɪkiruˊiᵋ | ckt | llm |  | night recently came | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| em-g̣ɪnuˊn-nɪkiˊtä | ckt | llm |  |  | the first word of the phrases “midnight has come” and “midnight has passed by” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| neˊlyiᵋ | ckt | llm |  |  | the last word of “midnight has come”, “mid-day has come” and “to the mid-day it has gradually approached” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| halaˊêᵋ | ckt | llm |  |  | the last word of “midnight has passed by” and “mid-day has passed by” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| eimeˊwkwiᵋ | ckt | llm |  | [dawn] has approached | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| ɪˊprɪñg̣êᵋ | ckt | llm |  | [light] has burst forth | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| tñeˊiᵋ | ckt | llm |  | it has dawned | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| tñaˊɪrg̣ɪn | ckt | llm | Tñaˊɪrg̣ɪn |  | the word in small letters, “morning-dawn” as a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| totɪntoˊêᵋ | ckt | llm |  | darkness has gone | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| tañ-ɪrg̣ɪroˊêᵋ | ckt | llm |  | it has well dawned | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| tirk-iiniˊɪᵋ | ckt | llm |  | sun has risen | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| têˊrkɪ-g̣ɪrg̣olaˊtyêᵋ | ckt | llm |  | sun has ascended | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| tiˊrkɪ-keulkeˊtyiᵋ | ckt | llm |  | sun has climbed [towards the top] | a time of day | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| am-gɪnoˊt-aᵋloˊwtɪ | ckt | llm |  |  | the first word of the phrase “to the mid-day it has gradually approached” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| tɪleˊhtɪ | ckt | llm |  |  | the middle word of the phrase “to the mid-day it has gradually approached” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| am-gɪnoˊt-aᵋloˊ | ckt | llm |  |  | the first word of the phrases “mid-day has come” and “mid-day has passed by” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| t-arkɪčhaweˊtɪ | ckt | llm |  |  | the first word of the phrase “sun descending has come” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| neˊlyɪᵋ | ckt | llm | neˊlyiᵋ |  | the same word with ɪ, in the phrase “sun descending has come” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| t-arkɪčhaˊwkwê | ckt | llm |  |  | one of two names together glossed “sun has descended” or “sun has become low” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| tirk-iwtɪtviˊiᵋ | ckt | llm |  |  | one of two names together glossed “sun has descended” or “sun has become low” | the caption of fig. 213, the Chukchee names for the times of day by the sun (2-030) |
+| g̣ɪnuˊn-iˊhɪn | ckt | llm |  | from the open wind | a wind of the Kolyma country | the caption of fig. 227, the winds of the Kolyma country (2-047); añqaiˊhɪt beside it is ruled ckt |
+| eˊmnuñ-iˊhɪn | ckt | llm |  | from the land-wind | a wind of the Kolyma country, the same as eñeˊneñe | the caption of fig. 227, the winds of the Kolyma country (2-047); añqaiˊhɪt beside it is ruled ckt |
+| amnoˊñ-qêraˊlhɪn | ckt | llm |  | coming from the land qêraˊlhɪn | a wind of the Kolyma country | the caption of fig. 227, the winds of the Kolyma country (2-047); añqaiˊhɪt beside it is ruled ckt |
+| qiˊtɪ-nɪkeˊen | ckt | llm |  | cold nɪkeˊen | a wind of the Chukchee Peninsula | the caption of fig. 228, the winds of the Chukchee Peninsula (2-048) |
+| nɪkeˊen | ckt | llm |  |  | a wind of the Chukchee Peninsula, whose cold kind is qiˊtɪ-nɪkeˊen | the caption of fig. 228, the winds of the Chukchee Peninsula (2-048) |
+| g̣inoˊnhŭpu | ckt | llm |  |  | the first word of the phrase “from the open sea-wind” | the caption of fig. 228, the winds of the Chukchee Peninsula (2-048) |
+| anqaiˊhɪn | ckt | llm |  |  | the second word of the phrase “from the open sea-wind” | the caption of fig. 228, the winds of the Chukchee Peninsula (2-048) |
+| yahnaˊihɪn | ckt | llm |  | counter-wind | a wind of the mouth of the Anadyr River | the caption of fig. 229, the winds of the mouth of the Anadyr River (2-049), in the chapter on Chukchee winds |

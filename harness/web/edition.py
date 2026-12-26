@@ -887,9 +887,11 @@ def _plates(ref: str, root, base: str = ui.BASE) -> list[dict]:
     """The pictures `gt/fig/` boxes on an exempt leaf, in printed order."""
     figs = [f for f in stores.fig_layout(ref, root)["figures"]
             if f["box"] is not None]
+    marked = stores.captions_html(ref, root, base) if figs else {}
     return [{
         "n": f["n"],
-        "caption": f["caption"],
+        "caption": marked.get(F.zone_suffix(f["caption_zone"]), "")
+                   if f["caption_zone"] else "",
         "crops": [f"{base}/fig/{ref}/{F.zone_suffix(z)}.png"
                   for z in f["zone_ids"]],
     } for f in F.in_printed_order(figs)]

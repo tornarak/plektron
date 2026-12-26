@@ -101,9 +101,12 @@ def test_an_exempt_page_with_figures_shows_them(tmp_path):
     # NFD both sides. `figures.readings` normalizes on read, corpus-wide, so the
     # served caption carries n + U+0303 where this file's literal is precomposed
     # — a needle written the natural way simply misses.
+    import re
     import unicodedata
-    assert unicodedata.normalize("NFD", "Village Uñiˊsak") in \
-        unicodedata.normalize("NFD", r.text), "the caption comes with the picture"
+    # The visible words: the native one is a link of its own.
+    shown = unicodedata.normalize("NFD", re.sub(r"<[^>]+>", "", r.text))
+    assert unicodedata.normalize("NFD", "Village Uñiˊsak") in shown, \
+        "the caption comes with the picture"
     assert "whole-scan" not in r.text
 
 

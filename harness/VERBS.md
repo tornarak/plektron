@@ -1666,12 +1666,12 @@ entry.
 ```
 
 ### lexicon pending [REF ...]
-**Does** the language pass's worklist: every Tier-1 form on the named pages that no ruling in `rulings/languages/`, no override at that occurrence and no ratified single-language alias covers, each with every line it stands on — the line and its neighbours, the page, the line's ALTO `@ID` and the chapter — in the order the forms first occur, cut into batches of `--size`.
-**Reads** `gt/ocr/`, `rulings/languages/`, the entity store, `edition/toc.json`. **Writes** — **Exit** 0.
+**Does** the language pass's worklist: every Tier-1 form on the named pages, their captions and a plate's included, that no ruling in `rulings/languages/`, no override at that occurrence and no ratified single-language alias covers, each with every line it stands on — the line and its neighbours, the page, the line's ALTO `@ID` and the chapter — in the order the forms first occur, cut into batches of `--size`.
+**Reads** `gt/ocr/`, `gt/fig/`, `rulings/languages/`, the entity store, `edition/toc.json`. **Writes** — **Exit** 0.
 **Note** **by form, because the question is the form's.** Three quarters of the untagged forms are set once, and where a form recurs the reader sees every context at once — which is also how a form set in two languages shows itself, and why each occurrence carries the line an override would be keyed by.
 **Note** **`--glosses` is the gloss pass's worklist, by word**: the native forms `forms.md` rules (a Tier-1 language; not `none`, German, Russian) that stand on the named pages and are not glossed — neither `gloss` nor `gloss-note`, on the row or on its `word`'s — two lines either side because a gloss is often the sentence before the form, each with its row's `lang`, `status` and `note`. A spelling whose `word` names a headword is listed under that word, its occurrences joined to the headword's with the `spelling` each is, so a word is read once. A ruled form on none of this text's pages is another text's to read. A phrase row (several words) is listed too, found by its words in order over the page's lines and placed on the line it opens, since no handle is ever a phrase.
 ```
---all      every page gt/ocr/ holds
+--all      every page gt/ocr/ holds, and every leaf with a caption
 --size N   forms per batch [50]
 --batch K  emit batch K only, 1-based; the summary counts them all [all]
 --glosses  the gloss pass's worklist instead of the language pass's
