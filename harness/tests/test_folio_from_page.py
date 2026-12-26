@@ -154,16 +154,23 @@ def test_both_witnesses_absent_is_a_state_the_payload_names():
     assert _window_folio(None, None) == (None, "none"), "no running title at all"
 
 
-def test_the_prediction_is_never_filled_from_the_page_itself():
-    """`1-075` opens the trade chapter with nothing collated before it. Its own folio in
-    `expected_folio` would leave `<pb>` checked against itself; the window still
+def test_the_prediction_is_never_filled_from_the_page_itself(tmp_path):
+    """`1-075` opens the trade chapter; here no page before it is built. Its own folio
+    in `expected_folio` would leave `<pb>` checked against itself; the window still
     centres on it."""
     from pathlib import Path
 
     from harness.context import build_context
-    repo = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchi"
-    if not (repo / "ocr" / "chukchi-1-075.xml").exists():
-        pytest.skip("1-075 has no OCR in this checkout")
+    text = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi"
+    if not (text / "scans").exists():
+        pytest.skip("no scans in this checkout")
+    space = tmp_path / "jesup"
+    repo = space / text.name
+    repo.mkdir(parents=True)
+    for src, into in ((text.parent, space), (text, repo)):
+        for p in src.iterdir():
+            if p.name not in (text.name, "tei"):
+                (into / p.name).symlink_to(p)
     ctx = build_context("1-075", repo)
     assert ctx["expected_folio"] is None, "the prediction stays absent"
     assert ctx["toc_window_folio"] == {"folio": 53, "witness": "running_title"}

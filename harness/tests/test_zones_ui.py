@@ -530,14 +530,11 @@ def test_an_mz_proposal_shows_only_where_gt_is_absent(tmp_path):
     assert st["fig_proposal"] == "mz" and st["fig_ids"] == ""
 
 
-def test_the_figure_rules_are_transcribed_faithfully_into_the_js(tmp_path):
+def test_the_figure_count_rule_is_in_the_js_too():
     """`zones_config.fig_warnings` runs on save, the page's `figWarnings()` on every
-    keystroke, and the rules are written in both."""
-    for rule in (cfg().get("figures") or {}).get("rules") or []:
-        # The count rule is about the boxes on screen; the geometry rules are the
-        # server's, reported from the save.
-        if rule["id"] == "captions-lte-figures":
-            assert f"'{rule['id']}'" in JS, rule["id"]
+    keystroke. The geometry rules are the server's alone, reported from the save."""
+    assert "captions-lte-figures" in [r["id"] for r in cfg()["figures"]["rules"]]
+    assert "'captions-lte-figures'" in JS
 
 
 def test_the_inactive_track_dims_by_two_configured_amounts(tmp_path):

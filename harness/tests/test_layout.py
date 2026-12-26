@@ -187,8 +187,9 @@ def test_page_dirs_on_a_repo_with_no_review_tree(tmp_path):
 FIG_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
 
-def _figured_page(tmp_path, ref: str = "1-048"):
-    """A page with one line and one declared figure, big enough for the placard."""
+def _figured_page(tmp_path, ref: str = "1-048", w: int = 900, h: int = 700):
+    """A page with one line and one declared figure, by default big enough for the
+    placard."""
     from PIL import Image
 
     (tmp_path / "scans").mkdir(parents=True, exist_ok=True)
@@ -211,8 +212,8 @@ def _figured_page(tmp_path, ref: str = "1-048"):
         f'<?xml version="1.0" encoding="UTF-8"?><alto xmlns="{FIG_NS}"><Layout>'
         '<Page WIDTH="1200" HEIGHT="1600"><PrintSpace HPOS="0" VPOS="0" '
         'WIDTH="1200" HEIGHT="1600">'
-        '<TextBlock ID="g1" TAGREFS="GT1" HPOS="150" VPOS="400" WIDTH="900" '
-        'HEIGHT="700"/></PrintSpace></Page></Layout>'
+        f'<TextBlock ID="g1" TAGREFS="GT1" HPOS="150" VPOS="400" WIDTH="{w}" '
+        f'HEIGHT="{h}"/></PrintSpace></Page></Layout>'
         '<Tags><OtherTag ID="GT1" TYPE="type" LABEL="GraphicZone"/></Tags>'
         "</alto>", encoding="utf-8")
     return tmp_path
@@ -235,6 +236,15 @@ def test_a_masked_figure_carries_its_placard(tmp_path):
 
 def test_a_figure_too_small_for_the_placard_keeps_the_grey(tmp_path):
     """A box too small for the smallest type still shows that something was removed."""
-    from harness.lines import FIG_TITLE_MIN
+    from PIL import Image
 
-    assert FIG_TITLE_MIN >= 10, "a floor this low would render as noise"
+    from harness.lines import FIG_FILL, write_numbered_page
+
+    root = _figured_page(tmp_path, w=80, h=60)
+    res = write_numbered_page("1-048", root / "numbered.png", root, "gt/ocr")
+    page = Image.open(res["path"]).convert("L")
+    img = page.crop((0, 300, page.width, page.height))     # below the numbered line
+    box = img.point(lambda v: 255 if v == FIG_FILL else 0).getbbox()
+    assert box is not None, "nothing shows where the figure was"
+    assert img.crop(box).getextrema() == (FIG_FILL, FIG_FILL), "lettering in the box"
+    assert box[2] - box[0] >= 80 and box[3] - box[1] >= 60

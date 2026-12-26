@@ -11,7 +11,10 @@ No test here loads a model.
 
 from __future__ import annotations
 
+import ast
 import warnings
+from importlib.util import find_spec
+from pathlib import Path
 
 import pytest
 
@@ -118,8 +121,9 @@ def test_worker_output_survives_a_directory_that_never_existed(tmp_path):
 
 
 def test_the_message_is_the_one_kraken_actually_raises():
-    """The text is copied from a real run; a filter that matches nothing fails
+    """Read off the installed kraken's source: a filter that matches nothing fails
     silently."""
-    observed = ("Enforcing use of the new polygon extractor for models trained "
-                "with old version. Accuracy may be affected.")
-    assert observed.startswith(POLYGON_WARNING)
+    src = Path(find_spec("kraken").origin).parent / "lib" / "vgsl" / "rpred.py"
+    strings = [n.value for n in ast.walk(ast.parse(src.read_text(encoding="utf-8")))
+               if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    assert any(s.startswith(POLYGON_WARNING) for s in strings)

@@ -11,6 +11,7 @@ import pytest
 from conftest import write_scan
 
 from harness import farms as F
+from harness.cli import main
 from harness.paths import all_refs
 
 REPO = Path(__file__).resolve().parent.parent.parent
@@ -42,7 +43,7 @@ def test_relinking_replaces_rather_than_raising(tmp_path):
     assert (view / "page.xml").readlink() == Path("../store/b.xml")
 
 
-def test_resolve_false_keeps_a_link_to_a_link(tmp_path):
+def test_a_link_to_a_link_points_at_the_file_itself(tmp_path):
     """Both links open the same bytes, so only `readlink` can tell them apart."""
     (tmp_path / "store").mkdir()
     real = tmp_path / "store" / "page.xml"
@@ -50,11 +51,6 @@ def test_resolve_false_keeps_a_link_to_a_link(tmp_path):
     (tmp_path / "view").mkdir()
     F.relink(tmp_path / "view" / "page.xml", real)
     (tmp_path / "farm").mkdir()
-
-    F.relink(tmp_path / "farm" / "page.xml", tmp_path / "view" / "page.xml",
-             resolve=False)
-    assert (tmp_path / "farm" / "page.xml").readlink() == Path("../view/page.xml")
-    assert (tmp_path / "farm" / "page.xml").read_text() == "x"
 
     F.relink(tmp_path / "farm" / "page.xml", tmp_path / "view" / "page.xml")
     assert (tmp_path / "farm" / "page.xml").readlink() == Path("../store/page.xml")
@@ -155,7 +151,6 @@ def test_the_raster_farm_never_claims_its_content_was_checked(tmp_path):
     the blot leaves a raster still showing the figure."""
     row = {f.name: f for f in F.FARMS}["w-figs-blotted"]
     assert row.verified == "membership"
-    assert row.verified != "membership+content"
 
 
 def test_a_page_promoted_to_gt_makes_the_selection_stale_then_ok(tmp_path):
@@ -256,9 +251,9 @@ def test_check_gates_only_over_the_farms_it_was_asked_about(tmp_path):
     (tmp_path / "gt" / "fig" / "chukchi-1-048.xml").write_text("<x/>")
     write_scan(tmp_path, "1-048")
     F.build("w-figs", tmp_path)                     # w-figs is now ok; nothing else exists
-    rows = {r["farm"]: r for r in F.survey(tmp_path)}
-    assert rows["w-figs"]["state"] == "ok"
-    assert rows["w-ocr"]["state"] == "absent"       # would gate, if asked about
+    root = ["--root", str(tmp_path)]
+    assert main(["views", "check", "w-figs", *root]) == 0
+    assert main(["views", "check", "w-figs", "w-ocr", *root]) == 1
 
 
 # ------------------------------------------------------- the leaf-kind farms

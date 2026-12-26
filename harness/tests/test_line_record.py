@@ -94,11 +94,11 @@ class TestAbsentGeometryLicensesNoInference:
         assert len(out) == 3, "a line was dropped rather than ordered"
         assert all("y_rank" in r for r in out)
 
-    def test_the_positionless_line_is_not_silently_reordered(self):
-        """With no evidence that it starts a new band, it does not close the open one."""
+    def test_the_positionless_line_goes_last(self):
+        """It cannot be placed, and a guessed position would look like a known one."""
         from harness.lines import reading_order
         out = reading_order(self._recs())
-        assert {r["index"] for r in out} == {0, 1, 2}
+        assert [r["index"] for r in out] == [0, 2, 1]
 
 
 def test_the_geometry_is_typed_as_optional():

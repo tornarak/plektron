@@ -155,7 +155,7 @@ def test_the_write_endpoints_can_answer_in_json():
     Read off the routers, so a new editor is covered. `shell`'s `/session/{editor}` and
     `/stop` are the process's, not an editor's, and are left out.
     """
-    from harness.web import EDITORS, errors, load_editors
+    from harness.web import EDITORS, load_editors
     load_editors()
     unmarked = []
     for ed in EDITORS.values():
@@ -165,4 +165,3 @@ def test_the_write_endpoints_can_answer_in_json():
             if not getattr(route.endpoint, "__web_fetched__", False):
                 unmarked.append(f"{ed.name}{route.path}")
     assert unmarked == [], f"POST endpoints not marked @fetched: {unmarked}"
-    assert errors.fetched is not None

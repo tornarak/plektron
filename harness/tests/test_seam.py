@@ -31,11 +31,6 @@ def page(tmp_path: Path, ref: str, body: str, opens: str | None = "indented") ->
     return p
 
 
-def part_of(tmp_path: Path, ref: str, which: int) -> str | None:
-    tree = etree.parse(str(tmp_path / "tei" / f"chukchi-{ref}.xml"))
-    return seam.body_elements(tree.getroot())[which].get("part")
-
-
 def two_pages(tmp_path, first='<pb n="1"/><p>a</p><p>b</p>',
               second='<pb n="2"/><p>c</p><p>d</p>'):
     page(tmp_path, "1-010", first)

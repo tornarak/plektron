@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 import pytest
-from conftest import write_scan, write_zones
+from conftest import write_scan
 from test_marginal_ink import _page as ink_page
 from test_mz_to_gt import _mz_page, _proposal
 from test_pipeline_state import touch
@@ -177,7 +177,7 @@ def test_a_damaged_page_file_is_an_error_that_names_it(tmp_path, capsys):
     ["zones", "predict", "1-999"], ["ocr", "import", "1-999"]])
 def test_a_page_that_could_not_be_done_is_not_a_clean_exit(tmp_path, argv, monkeypatch):
     monkeypatch.setattr(recognize, "recognizer_sha", lambda *a, **k: "sha")
-    assert main([*argv, "--root", str(tmp_path)]) in (1, 2)
+    assert main([*argv, "--root", str(tmp_path)]) == 1
 
 
 def test_a_sweep_reports_text_nobody_zoned(tmp_path, capsys):
@@ -215,10 +215,9 @@ def test_a_page_whose_text_is_gone_is_not_finished(tmp_path):
 
 def test_generating_an_unchanged_page_settles_that_it_is_current(tmp_path):
     """The text file is newer and says the same, so the page is not rewritten."""
-    from test_generate import band, lines_at, stores
+    from test_generate import lines_at, stores
 
     from harness import generate as gen
-    assert band
     stores(tmp_path, "1-021", [("MainZone-P", lines_at(["Body."]))])
     gen.generate("1-021", tmp_path)
     page = gen.gen_path("1-021", tmp_path)
@@ -274,7 +273,6 @@ def test_the_text_layer_fit_is_the_same_at_half_the_resolution():
 
 
 def test_zones_text_outside_every_band_scales_too(tmp_path):
-    assert write_zones
     root = ink_page(tmp_path, mark=(60, 500, 400, 430))
     zones = [{"y0": 90, "y1": 150}]
     assert len(zn.uncovered_ink(REF, zones, root)) == 1

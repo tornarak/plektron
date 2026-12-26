@@ -258,7 +258,7 @@ def test_a_rows_counts_are_measured_not_remembered(root):
 def test_the_list_draws_unknown_rather_than_blank(root):
     """`?` until a row is fetched: a blank would read as none."""
     html = client(root, walk=["1-048", "1-049"]).get("/lines/list?ref=1-048").text
-    assert html.count("?") >= 6      # three unknown columns per row
+    assert html.count(">?</td>") == 6      # three unknown columns per row
     assert "1-049" in html
     assert "measure" in html         # and it says the cost is on request
 

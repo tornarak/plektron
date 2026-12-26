@@ -309,16 +309,17 @@ def test_zoom_needs_a_caption_key_not_a_ref(tmp_path):
 
 def test_zoom_takes_no_pad_where_the_sheet_takes_one(tmp_path):
     """A zoom asks about a glyph inside the box."""
+    from PIL import Image
+
     from harness.figures import caption_strips, write_caption_zoom
 
     _fig_alto(tmp_path, "1-049", [("fig_1-049_006", "GraphicZone-FigDesc",
                                    400, 1000, 600, 100)])
     _raster(tmp_path, "1-049")
-    (_, unpadded, _), = caption_strips("1-049", tmp_path, pad=0.0)
-    rows = write_caption_zoom("1-049|006", tmp_path / "z", tmp_path, zoom=1)
-    # One strip at 1x, so the sheet carries the block's own 100px height.
-    assert unpadded.height == 100
-    assert len(rows) == 1
+    (_, padded, _), = caption_strips("1-049", tmp_path)
+    row, = write_caption_zoom("1-049|006", tmp_path / "z", tmp_path, zoom=1)
+    # The block is 100 px high; the zoom sheet adds a label, and no more.
+    assert 100 <= Image.open(row["sheet"]).height < padded.height
 
 
 # --------------------------------------------------------- the fold, and restore

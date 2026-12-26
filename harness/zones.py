@@ -4541,10 +4541,8 @@ def assemble(root: Path = Path("."), scratch: bool = False,
       the VGSL spec on `segtrain`. `ketos segtrain -s 42` would be read as a network
       architecture. The seed is worth setting: without it the run is not repeatable,
       and `-r/--deterministic` seeds 42 by itself if none is given.
-    - **Anything about a particular machine is left off deliberately.** `-d/--device`
-      and `--workers` are also group-level options and also go before the subcommand,
-      but they describe whoever is running rather than what this corpus needs, so
-      they are the operator's to add. The defaults (`auto`, one worker) run anywhere.
+    - **`-d/--device` and `--workers` are group-level too**, and go before the
+      subcommand. Both are read off this machine (`_runtime_flags`).
     - **`--suppress-regions` / `--suppress-baselines` are gone.** Region-only is not
       a flag any more; it follows from the data, and `gt/zones/` carries no
       `TextLine` at all, so there is nothing for a baseline head to learn.

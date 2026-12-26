@@ -990,12 +990,6 @@ def test_load_segmenter_names_the_default_when_it_is_absent(tmp_path):
 # ------------------------------------------------------------ the eval re-mark
 
 
-def _mk(root, ref, store, labels=("MainZone-P",), y=600):
-    make_scan(root, ref)
-    write_page(root, ref, store)
-    return ref
-
-
 def test_remark_eval_never_touches_a_human_marked_page(tmp_path):
     """A page a human put in `eval` or marked a plate is a judgement."""
     for r in ("1-001", "1-002", "1-003", "1-004"):

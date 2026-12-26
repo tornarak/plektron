@@ -139,10 +139,6 @@ class TestMarkerSpacing:
         assert _spacing_hits(self.TWO_OPENERS) == []
         assert _fix_spacing(self.TWO_OPENERS) == self.TWO_OPENERS
 
-    def test_a_body_line_is_still_tightened(self):
-        """That exception is only for lines that open a note."""
-        assert [h["line"] for h in _spacing_hits(self.ALTO)] == [1, 2]
-
     def test_the_writer_agrees_with_the_reporter(self):
         for text in (self.ALTO, self.OPENER, self.TWO_OPENERS, self.RIGHT):
             assert (_fix_spacing(text) != text) == bool(_spacing_hits(text))

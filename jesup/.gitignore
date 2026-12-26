@@ -211,7 +211,8 @@
 # neither is a record of anybody's judgement, which is the property that decides
 # this. A prediction a human has been through stops living here: it is corrected in
 # the editor and saved into the tracked `gt/`, so what is worth keeping is kept by
-# being promoted.
+# being promoted. Anchored at `mz/`: a bare `zones/` would also match the tracked
+# `gt/zones/`, and a newly keyed page would silently never be added.
 /*/mz/zones/
 /*/mz/ocr/
 # `mz/fig/` too, and note there is deliberately **no `fig/` view** over it and

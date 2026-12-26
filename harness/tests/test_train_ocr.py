@@ -212,11 +212,13 @@ def test_the_split_is_passed_explicitly_which_is_what_disables_partition(root):
 def test_resize_uses_only_a_value_kraken_implements(root):
     """`kraken/train/vgsl.py` implements `fail`, `union` and `new`; the `add` and
     `both` its help advertises raise."""
+    base = R.shared(root, R.DEFAULT_REC_MODEL)      # without one it trains from scratch
+    base.parent.mkdir(parents=True, exist_ok=True)
+    base.write_bytes(b"")
     cmds = _cmds(root)
     for value in ("--resize add", "--resize both"):
         assert value not in cmds
-    if "--resize" in cmds:
-        assert "--resize union" in cmds
+    assert "--resize union" in cmds
 
 
 def test_the_baseline_is_reported_beside_the_finetune(root):

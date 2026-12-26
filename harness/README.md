@@ -207,12 +207,9 @@ labels, because these encode judgements a one-word gloss cannot carry.
 `relink`/`rebuild` are the linking every builder shares. `survey` is what `views
 check` prints.
 
-Two things a caller must know. **`relink(resolve=False)` is a bug class with a
-name**: resolving a target that is itself a symlink follows it to the far end, which
-is what once sent `train assemble zones`'s .lst paths back into `gt/zones/` so the blot
-links were never read. `scans/w-ocr/` needs the unresolved form for the same reason,
-and a test for it must assert on `readlink` — resolved, the link opens the same bytes
-and any content-based check passes.
+Two things a caller must know. **`relink` follows a target that is itself a symlink**
+and links the real file; a test of where a link points must assert on `readlink`, since
+either link opens the same bytes.
 
 And **`require` is the scope of the absence rule, not a general guard.** It raises
 only for a registered farm path. A store that holds nothing is a record that is
@@ -1448,6 +1445,8 @@ harness/tests/js`** for the one piece of logic that runs in the browser — the 
 composed from a selection (`harness/web/static/js/geomap.js`). Separate runners on
 purpose: pytest says whether the atlas data is right, bun whether a map is
 composed from it correctly, and neither suite pays for the other's runtime.
+A figure in prose is gated by `test_store_census.py` only where the set it counts is
+closed, like the rasters; for a set that grows, delete the figure.
 Fixtures live in `tmp_path`, not the live corpus — a test asserting
 over `gt/ocr/` or `data/` fails the day the corpus legitimately changes, which trains
 everyone to ignore it. The exceptions are explicit and are facts about the printed

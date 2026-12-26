@@ -154,5 +154,6 @@ def test_nothing_derived_may_be_written_into_a_file(tmp_path):
 
 
 def test_the_committed_store_checks_out():
-    """The store may be empty."""
-    assert lex.check(Path(__file__).resolve().parent.parent.parent)["ok"]
+    rep = lex.check(Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi")
+    assert rep["entries"], "read an empty store"
+    assert rep["ok"], rep["errors"]

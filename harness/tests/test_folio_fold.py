@@ -132,13 +132,11 @@ def test_it_never_reads_another_part(repo, monkeypatch):
     assert not [r for r in opened if r.startswith("2-")]
 
 
-def test_the_backward_walk_stops_at_the_first_gap(repo, monkeypatch):
+def test_the_backward_walk_stops_at_the_first_gap(repo):
     transcribe(repo, "1-001", 41)
     transcribe(repo, "1-002", 42)
-    # 1-003 deliberately absent.
-    transcribe(repo, "1-004", 44)
-    _watch(monkeypatch)
+    # 1-003 deliberately absent, and 1-004 has no number to count from.
+    transcribe(repo, "1-004", None)
     st = entry_state("1-005", repo)
-    assert st["expected_folio"] == 45 and st["basis_ref"] == "1-004"
-    # The milestone fold still reads the whole prefix; only the prediction stops.
     assert st["prior_ref"] == "1-004"
+    assert st["expected_folio"] is None and st["basis_ref"] is None

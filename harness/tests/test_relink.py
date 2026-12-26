@@ -44,7 +44,7 @@ def test_a_comment_is_not_page_text(tmp_path):
     got, applied, _ = relink.relink(
         f"{HEAD}<p>x</p><!-- 3 > 2, and Markova is here -->{FOOT}", s)
     assert applied == []
-    assert "<rs" not in got
+    assert "ref=" not in got
 
 
 def test_an_already_linked_form_is_left_alone(tmp_path):
@@ -241,7 +241,7 @@ def test_the_endpoint_names_the_pages_it_regenerated(tmp_path):
     got = edition_ui._ratify("place:markovo", tmp_path)
     assert got["ok"] and got["pages"] == ["1-035"]
     # The page has no `gt/ocr/` to rebuild from, which does not fail the ratifying.
-    assert "<rs" not in p.read_text(encoding="utf-8")
+    assert "ref=" not in p.read_text(encoding="utf-8")
 
 
 def test_a_page_is_regenerated_and_not_relinked(tmp_path, monkeypatch):

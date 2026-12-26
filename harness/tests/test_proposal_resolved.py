@@ -67,7 +67,9 @@ def test_fix_does_not_pair_a_spelled_out_ascii_against_a_real_dangling_mark(
         tmp_path, field):
     """`fix()` swaps when exactly one item dangles on each side, so a documented hyphen
     counted as dangling would be paired with a genuine dangling mark."""
-    lines = {"26": {"text": TIER1, "resolved": RESOLVED}}
+    # The dot below on `x` is the genuine one: `resolved` does not name it.
+    lines = {"26": {"text": f"{TIER1}, x\u0323", "resolved": RESOLVED}}
+    assert len(issues(tmp_path, lines)) == 1
     p = write(tmp_path, lines)
     before = json.loads(p.read_text(encoding="utf-8"))["lines"]["26"][field]
     fix(p)
@@ -100,11 +102,11 @@ def test_fix_does_not_graft_a_precomposed_letter_onto_its_own_base(tmp_path):
     assert "ê" in after and "eê" not in after
 
 
-def test_fix_writes_nfd_even_when_resolved_names_a_precomposed_target(tmp_path):
-    text = unicodedata.normalize("NFD", "å" + "bc")   # a + ring above
+def test_fix_writes_nfd_even_when_the_text_was_precomposed(tmp_path):
+    text = unicodedata.normalize("NFC", "n\u0303") + "ex\u0323"
     p = write(tmp_path, {"7": {"text": text,
-                               "resolved": "U+00EA LATIN SMALL LETTER E WITH "
-                                           "CIRCUMFLEX, b, c"}})
+                               "resolved": "n+U+0303 COMBINING TILDE, e, "
+                                           "x+U+0325 COMBINING RING BELOW"}})
     fix(p)
     after = json.loads(p.read_text(encoding="utf-8"))["lines"]["7"]["text"]
-    assert after == unicodedata.normalize("NFD", after)
+    assert after == "n\u0303ex\u0325"

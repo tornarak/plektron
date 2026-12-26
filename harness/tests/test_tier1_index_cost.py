@@ -35,10 +35,6 @@ def page(tmp_path: Path) -> Path:
         "</PrintSpace></Page></Layout>"
         '<Tags><OtherTag ID="T1" TYPE="type" LABEL="MainZone-P"/></Tags>'
         "</alto>", encoding="utf-8")
-    # A symlink view of the store.
-    view = tmp_path / "ocr"
-    view.mkdir(parents=True, exist_ok=True)
-    (view / p.name).symlink_to(Path("..") / "gt" / "ocr" / p.name)
     # `build_context` walks `scans/` for the page's neighbours, by name only, and
     # `farms.require` refuses an absent tree.
     (tmp_path / "scans").mkdir(parents=True, exist_ok=True)
@@ -150,9 +146,6 @@ class TestTheLoopHoistsIt:
             name = f"chukchi-{ref}.xml"
             (page / "gt" / "ocr" / name).write_text(
                 src.read_text(encoding="utf-8"), encoding="utf-8")
-            link = page / "ocr" / name
-            if not link.exists():
-                link.symlink_to(Path("..") / "gt" / "ocr" / name)
             tei = page / "tei" / f"chukchi-{ref}.xml"
             tei.parent.mkdir(parents=True, exist_ok=True)
             tei.write_text(

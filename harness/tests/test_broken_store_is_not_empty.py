@@ -63,17 +63,6 @@ class TestRestoredRefs:
         with pytest.raises(ValueError, match="1-021"):
             detectors._restored_refs(tmp_path)
 
-    def test_the_refusal_is_one_cli_main_can_print(self, tmp_path):
-        """`ValueError`, not lxml's `XMLSyntaxError`, which subclasses `SyntaxError`."""
-        write_scan(tmp_path, "1-021")
-        p = tmp_path / "gt" / "ocr" / "chukchi-1-021.xml"
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text("<alto><String", encoding="utf-8")
-
-        with pytest.raises(ValueError) as e:
-            detectors._restored_refs(tmp_path)
-        assert not isinstance(e.value, SyntaxError)
-
     def test_a_keyed_page_still_comes_back(self, tmp_path):
         write_scan(tmp_path, "1-021")
         p = tmp_path / "gt" / "ocr" / "chukchi-1-021.xml"

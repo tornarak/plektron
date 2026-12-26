@@ -143,11 +143,15 @@ def test_every_rung_is_listed_even_at_zero(tmp_path):
     assert {r["stage"]: r["pages"] for r in rows}["scanned"] == 1
 
 
-def test_the_survey_reads_the_split_lists_once(tmp_path):
+def test_the_survey_reads_the_split_lists_once(tmp_path, monkeypatch):
+    from harness import zones
     scanned(tmp_path, "1-001")
     scanned(tmp_path, "1-002")
+    reads, real = [], zones.load_splits
+    monkeypatch.setattr(zones, "load_splits", lambda *a: reads.append(1) or real(*a))
     assert [r["ref"] for r in survey(["1-002", "1-001"], tmp_path)] == \
         ["1-002", "1-001"]
+    assert len(reads) == 1
 
 
 # ----------------------------------------------------- the context of a page

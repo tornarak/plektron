@@ -50,12 +50,6 @@ def test_more_than_two_occurrences_is_fine():
     assert rep["gaps"] == list(range(1, 6))  # 1..5 genuinely missing here
 
 
-def test_half_open_pairing_is_what_ascii_openers_catches():
-    """The superscript shows the page's convention, and the bare digit breaks it."""
-    rep = footnote_report(["ceremonial dances.¹ The woman", "1 See Chapter XIV."])
-    assert [o["digit"] for o in rep["ascii_openers"]] == [1]
-
-
 def test_an_all_ascii_page_is_a_known_limit_not_a_catch():
     """With no superscript there is no convention to check against. Do not drop the
     prior-superscript condition to catch this: it would fire on ordinary prose

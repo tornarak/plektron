@@ -54,7 +54,7 @@ def _scan(root: Path, ref: str) -> None:
     Image.new("L", (2824, 3897), 255).save(p)
 
 
-def _app(root: Path, drafts: bool = False, follow: bool = True):
+def _app(root: Path, follow: bool = True):
     from starlette.testclient import TestClient
 
     from harness.web import Sessions, create_app
@@ -415,7 +415,7 @@ def test_a_folio_link_is_omitted_where_nothing_witnesses_it(book: Path):
     """The number is printed plain."""
     t = _app(book).get("/edition/run/illustrations").text
     assert "/edition/folio/17" not in t
-    assert ">17<" in t or "17" in t
+    assert re.search(r"\b17\b", re.sub(r"<(script|style).*?</\1>|<[^>]+>", " ", t, flags=re.S))
 
 
 def test_a_toc_entry_is_addressable_by_its_own_id(tmp_path: Path):

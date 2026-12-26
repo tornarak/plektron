@@ -27,7 +27,6 @@ def lex(form: str) -> str:
 TEI_NS = "http://www.tei-c.org/ns/1.0"
 CSS = Path(__file__).resolve().parent.parent / "web" / "static" / "css" / "edition.css"
 JS = Path(__file__).resolve().parent.parent / "web" / "static" / "js"
-JS = Path(__file__).resolve().parent.parent / "web" / "static" / "js"
 
 
 def _section(title: str) -> str:
@@ -478,6 +477,7 @@ def test_no_gloss_in_the_store_shows_a_literal_asterisk_pair(tmp_path):
     from harness import entities as ents
 
     store = ents.load(Path("."))
+    assert store, "read an empty store"
     bad = [k for k, r in store.items()
            if "**" in r["gloss"] and "**" in edition_ui.gloss_html(r["gloss"], store)]
     assert not bad, f"literal ** left in {bad}"
@@ -1520,8 +1520,7 @@ def test_search_finds_the_text_and_the_encyclopedia(server):
     assert "in the text" in got and "in the encyclopedia" in got
 
 
-def test_a_lexicon_card_says_that_nothing_stands_behind_it(server):
-    """A form with no editor's note still has a card."""
+def test_a_form_with_no_editors_note_still_has_a_card(server):
     base, root = server
     got = get(base + "/partial" + attest(root, "Uweˊlen"))
     assert "Chukchi" in got

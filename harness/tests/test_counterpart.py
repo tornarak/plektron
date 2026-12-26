@@ -106,7 +106,7 @@ def test_an_element_carries_its_gloss_and_why(tmp_path):
     (tmp_path / "config/counterpart.json").write_text(
         '{"text": "x", "pairs": {"а": "a"}, "_why": {"а": "w"},'
         ' "elements": {"ӄор": {"gloss": "reindeer"}}}', encoding="utf-8")
-    with pytest.raises(cp.CounterpartError):
+    with pytest.raises(cp.CounterpartError, match="carries a `gloss` and a `why`"):
         cp.table(tmp_path)
 
 

@@ -594,5 +594,5 @@ def test_every_rule_has_a_test_here():
     exempt = {"metrics", "schema", "figrefs", "entities", "relink-missing",
               "lang-and-glyphs"}
     missing = [r for r in rules
-               if r not in exempt and f"_rule_{r.replace('-', '_')}" not in mine]
+               if r not in exempt and f"_rule_{r.replace('-', '_')}(" not in mine]
     assert not missing, f"rules with no direct test: {missing}"

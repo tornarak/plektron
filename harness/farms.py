@@ -229,39 +229,18 @@ def require(root: Path, dirpath: str | Path) -> Path:
 
 # --------------------------------------------------------------- the mechanics
 
-def relink(link: Path, target: Path, *, resolve: bool = True) -> None:
+def relink(link: Path, target: Path) -> None:
     """Point `link` at `target` with a **relative** symlink, replacing what is there.
 
-    The idiom this replaces was copied out five times. Relative because an absolute
-    link records this machine and breaks on a clone or a move.
-
-    **`resolve=False` is not a convenience, it is a bug class with a name.** With
-    `resolve=True` the target is resolved first, so a target that is *itself a
-    symlink* is followed to whatever it points at. `zones.assemble` was bitten by
-    exactly this: resolving sent its .lst paths straight back into `gt/zones/`,
-    kraken looked for rasters beside the real ALTOs, and the blot links the function
-    exists to create were never read — it failed loudly only because `gt/zones/`
-    holds no PNGs. A link into a farm of links wants this too, so that the outer
-    farm follows the inner rather than silently pointing past it.
+    Relative because an absolute link records this machine and breaks on a clone or a
+    move. A target that is itself a symlink is followed: the link names the real file.
     """
     if link.is_symlink() or link.exists():
         link.unlink()
-    dest = target.resolve() if resolve else _absolute(target)
-    link.symlink_to(os.path.relpath(dest, link.parent.resolve()))
+    link.symlink_to(os.path.relpath(target.resolve(), link.parent.resolve()))
 
 
-def _absolute(p: Path) -> Path:
-    """Absolute, without following a final symlink — `resolve()` minus the resolving.
-
-    `Path.absolute()` does not normalise `..`, and `resolve()` is the thing being
-    avoided, so the parent is resolved (it is a real directory) and the name is put
-    back on unresolved.
-    """
-    return p.parent.resolve() / p.name
-
-
-def rebuild(dirpath: Path, wanted: dict[str, Path], pattern: str,
-            *, resolve: bool = True) -> dict:
+def rebuild(dirpath: Path, wanted: dict[str, Path], pattern: str) -> dict:
     """Make `dirpath` hold exactly `wanted`: one relative symlink per entry.
 
     Prunes first, then links. Pruning is what makes this a rebuild rather than a
@@ -280,7 +259,7 @@ def rebuild(dirpath: Path, wanted: dict[str, Path], pattern: str,
             p.unlink()
             removed += 1
     for name, target in wanted.items():
-        relink(dirpath / name, target, resolve=resolve)
+        relink(dirpath / name, target)
     return {"dir": str(dirpath), "linked": len(wanted), "removed": removed}
 
 
@@ -303,9 +282,7 @@ def _w_ocr_wanted(root: Path) -> tuple[dict[str, Path], dict[str, Path]]:
     entered *gt* that morning. After a corpus `ocr predict` sweep every page has
     OCR, so "pages with OCR" would be all 832, which is no selection. "The raster
     beside the pages a human has been through" stays meaningful however much the
-    machine reads. The ALTO link used to point at the `ocr/` view, which the
-    hand-made farm had pointed at `gt/ocr/` directly; with the view gone it does
-    again, and there is nothing left for `resolve=False` to preserve.
+    machine reads.
 
     Two sweeps rather than one because the farm holds two kinds of file and a single
     prune pattern would have each kind deleting the other's entries.

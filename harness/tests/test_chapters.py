@@ -194,8 +194,7 @@ def client(tmp_path):
 
     from harness.web import Sessions, create_app
 
-    def make(drafts: bool = False):
-        # `drafts` is accepted and ignored: every page is the edition's.
+    def make():
         return TestClient(create_app(tmp_path, Sessions(root=tmp_path),
                                      editor="edition"))
     return make

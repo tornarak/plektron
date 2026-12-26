@@ -201,11 +201,11 @@ S.
 
 ## full
 
-A line that reads `- status:proposed` in prose.
+A line that reads `- status: proposed` in prose.
 """)
     out = ann.set_status(text, "ratified")
     assert ann.parse(out)["status"] == "ratified"
-    assert "A line that reads `- status:proposed` in prose." in out
+    assert "A line that reads `- status: proposed` in prose." in out
 
 
 def test_set_status_as_the_heads_last_field_keeps_the_next_heading():
@@ -221,13 +221,17 @@ def _store(**over):
     return {rec["id"]: rec}
 
 
-def test_for_page_never_touches_the_filesystem():
+def test_for_page_never_touches_the_filesystem(monkeypatch):
     """The caller holds the folio."""
     store = _store()
-    nowhere = Path("/nonexistent-root-for-this-test")
-    assert ann.for_page(store, "3-060")["top"]
-    assert not ann.for_page(store, "1-001")["top"]
-    assert nowhere.exists() is False
+
+    def refuse(*a, **k):
+        raise AssertionError("for_page went to disk")
+    with monkeypatch.context() as m:
+        for name in ("open", "stat", "exists", "read_text", "glob"):
+            m.setattr(Path, name, refuse)
+        hit, miss = ann.for_page(store, "3-060"), ann.for_page(store, "1-001")
+    assert hit["top"] and not miss["top"]
 
 
 def test_for_page_reaches_a_direct_target_with_no_toc_ids_at_all():

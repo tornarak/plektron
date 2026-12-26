@@ -145,10 +145,8 @@ def test_a_captionless_picture_is_its_own_figure(tmp_path):
     assert [f["caption"] for f in got] == ["", ""]
 
 
-def test_the_group_y_keeps_the_generators_old_definition(tmp_path):
-    """`y` is over the first member's picture and caption, `box` over pictures only.
-    They part only where a caption stands above its picture, which the book never
-    prints; here it is below, and they agree."""
+def test_a_figures_y_is_the_top_of_its_picture(tmp_path):
+    """The caption counts too, but only one below its picture is ever paired."""
     from harness.figures import figure_boxes
     _fig_alto(tmp_path, "1-999", [
         ("fig_1-999_001", "GraphicZone", 700, 2000, 600, 400),

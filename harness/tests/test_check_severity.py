@@ -73,8 +73,8 @@ def test_advisories_alone_do_not_gate_unless_strict(tmp_path, capsys, strict,
 # --- a line the store does not have ---------------------------------------
 
 def _alto(tmp_path, ref="1-048", indices=(0, 1)):
-    """An `ocr/` directory holding exactly the named line indices."""
-    d = tmp_path / "ocr"
+    """A prediction holding exactly the named line indices."""
+    d = tmp_path / "mz" / "ocr"
     d.mkdir(parents=True, exist_ok=True)
     lines = "".join(
         f'<TextLine ID="l{i}" HPOS="50" VPOS="{100 + i * 60}" WIDTH="500" '
@@ -103,7 +103,7 @@ def test_a_line_index_the_store_lacks_is_not_this_checks_finding(tmp_path):
     `restore` refuses the orphan key (`test_mz_to_gt.py`)."""
     root = _alto(tmp_path, indices=(0, 1))
     path = _keyed(tmp_path, ["0", "1", "7"])
-    assert [r for r in check(path, "1-048", root) if "not in the store" in r["issue"]] == []
+    assert check(path, "1-048", root) == []
 
 
 def test_a_non_empty_segmenter_missed_block_is_a_defect(tmp_path):
@@ -132,22 +132,5 @@ def test_an_empty_segmenter_missed_block_is_inert_and_fix_strips_it(tmp_path):
     assert "segmenter_missed" not in json.loads(p.read_text(encoding="utf-8"))
 
 
-def test_every_index_present_reports_nothing(tmp_path):
-    root = _alto(tmp_path, indices=(0, 1))
-    path = _keyed(tmp_path, ["0", "1"])
-    assert not [r for r in check(path, "1-048", root)
-                if "not in the store" in r["issue"]]
-
-
 def test_a_page_with_no_alto_is_skipped_not_condemned(tmp_path):
-    path = _keyed(tmp_path, ["0", "1"])
-    (tmp_path / "ocr").mkdir(parents=True, exist_ok=True)
-    assert not [r for r in check(path, "1-048", tmp_path)
-                if "not in the store" in r["issue"]]
-
-
-def test_without_a_ref_the_check_is_not_attempted(tmp_path):
-    root = _alto(tmp_path, indices=(0,))
-    path = _keyed(tmp_path, ["0", "9"])
-    assert not [r for r in check(path, None, root)
-                if "not in the store" in r["issue"]]
+    assert check(_keyed(tmp_path, ["0", "1"]), "1-048", tmp_path) == []

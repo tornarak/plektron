@@ -103,16 +103,18 @@ class TestValidateTakesASuppliedStore:
 
     def test_a_supplied_store_is_not_remembered(self, repo):
         """The store is passed in, not cached."""
+        from harness.entities import load
         from harness.validate import validate
 
         page = _page(repo, "The party reached Mariinsky Post that winter.")
         ctx = {"page_ref": "1-151", "root": str(repo)}
-        first = validate(page, ctx).metrics["entity_refs"]
-        (repo / "edition" / "entities" / "place" / "anadyr.md").write_text(
-            "# place:anadyr — Anadyr\n\n- status: ratified\n\n## aliases\n\n"
-            "| form | lang | auto | note |\n|---|---|---|---|\n"
-            "| Anadyr | | yes | |\n", encoding="utf-8")
-        assert validate(page, ctx).metrics["entity_refs"] == first
+
+        def named(rep):
+            return [x for x in [*rep.errors, *rep.warnings, *rep.worklist]
+                    if "mariinsky-post" in str(x)]
+        assert named(validate(page, ctx, store=load(repo)))
+        (repo / "edition" / "entities" / "place" / "mariinsky-post.md").unlink()
+        assert not named(validate(page, ctx))
 
 
 class TestBuildContextTakesOneToo:

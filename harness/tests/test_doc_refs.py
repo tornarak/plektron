@@ -42,6 +42,22 @@ DOCS = [
     ".claude/agents/structure-patcher.md",
     ".claude/agents/groundtruth-reader.md",
     ".claude/rules/zones.md",
+    "docs/text.md",
+    "docs/multitext.md",
+    "docs/rendition.md",
+    "jesup/config/zoning.md",
+    ".claude/agents/leaf-reader.md",
+    ".claude/agents/materials-reader.md",
+    ".claude/agents/translator.md",
+    ".claude/agents/zones-reviewer.md",
+    ".claude/skills/curate-entities/SKILL.md",
+    ".claude/skills/read-b1937-page/SKILL.md",
+    ".claude/skills/read-captions/SKILL.md",
+    ".claude/skills/read-leaves/SKILL.md",
+    ".claude/skills/read-materials-page/SKILL.md",
+    ".claude/skills/review-zones/SKILL.md",
+    ".claude/skills/take-on-a-volume/SKILL.md",
+    ".claude/skills/translate-materials/SKILL.md",
 ]
 
 # A repo-relative path inside backticks. It must contain a directory separator: a bare
@@ -89,8 +105,6 @@ EXPECTED_ABSENT = {
     "models/text-rec",
     # Not there yet: remove with the first touched-up picture.
     "edition/fig-img",
-    # Remove with the first note.
-    "edition/lexicon",
     # Written by `ocr queue`, `zones queue` and `leaf queue`; there only while a batch
     # is out.
     "review/_queue.txt",
@@ -104,9 +118,6 @@ EXPECTED_ABSENT = {
     # passes.
     "review/captions/sheets",
     "review/captions/zoom",
-    # Remove once the rebuild has restored them.
-    "gt/ocr/chukchi-2-034.xml",
-    "gt/ocr/chukchi-3-119.xml",
     # Removed on purpose: a committed METS manifest is a second copy of its store's
     # shape, and goes stale. `corpus mets STORE --out DIR` builds one on demand.
     "gt/fig/METS.xml",
@@ -120,8 +131,13 @@ EXPECTED_ABSENT = {
     # Replaced by `harness scans extract` and `harness scans swap`.
     "tools/extract_scans.py",
     "tools/migrate_to_master.py",
-    # Delete this entry once `harness/provenance.py` exists.
-    "harness/provenance.py",
+    # A placeholder.
+    "edition/entities/disambig/SLUG.md",
+    # The 1937 dictionary's own files, named relative to `scratch/chukchi/`, which git
+    # does not carry.
+    "b1937-md/_order_exempt.md",
+    "b1937-md/en/b1937-NNN.en.md",
+    "b1937-md/translation-conventions.md",
     # Derived raster farms: `ocr blot`'s output and the line editor's copy.
     "scans/w-blotted",
     "scans/w-blotted-edit",

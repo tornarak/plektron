@@ -534,16 +534,13 @@ def test_a_langless_handle_is_not_also_reported_as_unexpanded(tmp_path):
 
 def test_an_anchored_note_draws_no_complaint(tmp_path):
     errs = _validated(tmp_path)
-    assert not [e for e in errs if "has not been anchored" in e]
-    assert not [e for e in errs if "space before <note" in e]
-    assert not [e for e in errs if "without n=" in e]
+    assert not [e for e in errs if "note" in e]
 
 
 def test_a_note_at_the_foot_is_not_an_error(tmp_path):
     """Not even one whose marker is printed nowhere: it lacks only a reference."""
     errs = _validated(tmp_path, body=["no marker anywhere in this line."])
-    assert not [e for e in errs if "has not been anchored" in e]
-    assert not [e for e in errs if "space before <note" in e]
+    assert not [e for e in errs if "note" in e]
 
 
 def test_the_missing_opens_witness_is_the_error_that_remains(tmp_path):
@@ -717,8 +714,7 @@ def test_the_wrapped_link_still_re_derives_at_the_gate(tmp_path):
     errs = validate(out, {"page_ref": "1-021", "root": str(tmp_path),
                           "figures_on_page": [], "ocr_lines": [],
                           "toc_window": []}).errors
-    assert not any("no longer derives" in e or "resolves the form" in e
-                   for e in errs)
+    assert not any("no longer derives" in e or "ref=" in e for e in errs)
 
 
 # --- `auto: once` -------------------------------------------------------------

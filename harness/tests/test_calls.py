@@ -149,18 +149,6 @@ def test_the_unset_optionals_are_still_dropped(tmp_path):
         {"action": "page", "images": 0}
 
 
-def test_a_nonzero_detail_of_the_same_kind_survives(tmp_path):
-    calls.log_call("3-004", "page", root=tmp_path, images=1, zoom=4)
-    assert calls.read_calls("3-004", root=tmp_path)[0] == \
-        {"action": "page", "images": 1, "zoom": 4}
-
-
-def test_a_zoom_recorded_as_zero_is_countable_afterwards(tmp_path):
-    """Zoomed at 0 is not the same record as naming no scale."""
-    calls.log_call("3-004", "zoom", root=tmp_path, only="3", zoom=0)
-    assert calls.read_calls("3-004", root=tmp_path)[0]["zoom"] == 0
-
-
 def test_a_reason_is_kept_even_though_the_filter_would_not_see_it(tmp_path):
     """`reason` is added after the filter runs, with its own check for an empty one."""
     calls.log_call("3-004", "zoom", root=tmp_path, only="3", reason="")

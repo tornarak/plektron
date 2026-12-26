@@ -51,11 +51,9 @@ def test_a_defect_gates_and_the_verdict_says_it_is_the_readers_to_fix(tmp_path,
     assert "1 gating issue" in v["means"] and "again" in v["means"]
 
 
-def test_clean_and_advisory_only_share_an_exit_code_and_not_a_verdict(tmp_path,
-                                                                      capsys):
-    """The clean half; the advisory half is the next test."""
-    clean_code, clean = run(tmp_path, capsys, CLEAN)
-    assert clean_code == 0 and "clean" in clean["means"]
+def test_a_clean_page_exits_zero_and_says_clean(tmp_path, capsys):
+    code, v = run(tmp_path, capsys, CLEAN)
+    assert code == 0 and "clean" in v["means"]
 
 
 def test_an_advisory_alone_exits_zero_and_says_why(tmp_path, capsys):
@@ -82,10 +80,7 @@ def test_the_verdict_is_the_last_section_whatever_it_says(tmp_path, capsys,
     assert list(json.loads(capsys.readouterr().out))[-1] == "verdict"
 
 
-def test_normalize_distinguishes_nothing_to_do_from_work_it_would_do(tmp_path,
-                                                                     capsys):
-    """It too exits 0 in two cases: an empty scan, and findings that do not block but
-    that `--commit` would rewrite. This is the first."""
+def test_normalize_says_clean_when_there_is_nothing_to_do(tmp_path, capsys):
     from harness.cli import main
 
     assert main(["--root", str(tmp_path), "corpus", "normalize", "--all",

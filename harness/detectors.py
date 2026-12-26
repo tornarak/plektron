@@ -481,13 +481,6 @@ def joined_words(recs: list[dict], lead: bool = False,
     keeps its line — which is what lets `native_corpus_lines` go on citing
     `index`.
 
-    The join is positional and says nothing about language. A line ending in
-    letter + hyphen takes the first whitespace-delimited token of the next
-    non-empty line; that line loses it. Nothing else moves, so the record a token
-    sits on is still the record the *word* started on, and every other token
-    keeps its line — which is what lets `native_corpus_lines` go on citing
-    `index`.
-
     Deliberately no language test, and it is worth stating why rather than
     leaving it to look like an omission. Whether the hyphen is the compositor's
     is a fact about the line break — the measure ran out — and that is equally
@@ -789,6 +782,9 @@ def entity_forms(root: Path = Path("."), store: dict | None = None) -> set[str]:
     cargo-culted without the stake. What makes it safe is the other half —
     re-derived from the store on every load, so deleting an entry starts the
     token missing again on the same run.
+
+    A native alias (`Veᵋñ`) lands here too and is inert: `_unknown_word` reports only
+    on ASCII components, so it cannot blind `lexicon_miss` to a romanized form.
     """
     from .entities import load
 

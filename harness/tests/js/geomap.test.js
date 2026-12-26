@@ -133,10 +133,10 @@ describe('composition', () => {
     expect(vb(c)[2]).toBeGreaterThan(Number(c.frames.own['land:framed'].split(' ')[2]));
   });
 
-  test('hiding a subject tightens the frame, and it is still drawn', () => {
+  test('hiding a subject leaves the frame where it was, and it is still drawn', () => {
     const both = compose(ATLAS, shape, ['river:big', 'place:v']);
     const hid = compose(ATLAS, shape, ['river:big', 'place:v'], new Set(['river:big']));
-    expect(vb(hid)[2]).toBeLessThan(vb(both)[2]);
+    expect(vb(hid)).toEqual(vb(both));
     expect(ents(hid).has('river:big')).toBe(true);
     expect(flat(hid.tree).find(n => n.id === 'river:big').hidden).toBe(true);
   });

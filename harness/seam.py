@@ -156,6 +156,7 @@ def _fragment(el, cap: int = TAIL_CHARS) -> tuple[str, int]:
     elided = 0
     while len(copy) and len(_ser(copy)) > cap:
         copy.text = None
+        # lxml's `remove` takes the child's tail with it, which here is wanted.
         copy.remove(copy[0])
         elided += 1
     # No children left to drop and still long: the element is one text run, so

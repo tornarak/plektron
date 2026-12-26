@@ -57,7 +57,7 @@ def _raster(root: Path, ref: str) -> None:
     Image.new("L", (2824, 3897), 255).save(p)
 
 
-def _app(root, drafts: bool = False):
+def _app(root):
     from starlette.testclient import TestClient
 
     from harness.web import Sessions, create_app

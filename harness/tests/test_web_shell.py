@@ -72,13 +72,13 @@ def test_a_fetched_failure_answers_json(client):
     assert r.json() == {"error": BANG}
 
 
-def test_the_mark_travels_with_the_endpoint_not_the_path(client):
+def test_the_mark_travels_with_the_endpoint_not_the_path(editor, tmp_path):
     """So re-pathing a route does not change its error shape."""
-    from harness.web.shell import router as shell_router
-
-    assert getattr(shell_router.routes[0].endpoint, "__web_fetched__", False) is False
-    r = client.get("/probe/row")
-    assert r.json()["error"] == BANG
+    row = next(r.endpoint for r in editor.router.routes if r.path == "/row")
+    editor.router.add_api_route("/moved", row)
+    c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="probe"),
+                   raise_server_exceptions=False)
+    assert c.get("/probe/moved").json() == {"error": BANG}
 
 
 def test_nothing_unrouted_answers(client):

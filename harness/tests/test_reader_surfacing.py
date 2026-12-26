@@ -128,7 +128,7 @@ def test_the_badge_names_the_class(tmp_path):
 
 def test_an_unclassed_note_still_lifts_the_dimming(tmp_path):
     html = _rendered(tmp_path, {"0": {"text": "a", "note": "ink speck"}})
-    assert "noted" in html.split("id='l0'")[0].rsplit("<div class='", 1)[1]
+    assert "noted" in html.split('id="l0"')[0].rsplit('<div class="', 1)[1]
     assert "nb-note" in html
 
 
@@ -143,11 +143,6 @@ def test_an_unknown_class_renders_neutral_rather_than_vanishing(tmp_path):
 def _check_with(root: Path, lines: dict, draft: dict | None = None) -> list[dict]:
     """Rendered fixture, checked with a `ref` so the draft arms run at all."""
     _rendered(root, lines, draft=draft)
-    view = root / "ocr"
-    view.mkdir(exist_ok=True)
-    link = view / "chukchi-1-048.xml"
-    if not link.exists():
-        link.symlink_to(root / "mz" / "ocr" / "chukchi-1-048.xml")
     return check(root / "review" / "1-048" / "proposal.json", "1-048", root)
 
 

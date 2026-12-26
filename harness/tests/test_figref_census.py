@@ -65,6 +65,7 @@ def test_the_census_agrees_with_what_the_reading_view_serves(figrefs_all):
     from harness.web.cache import frozen
     rows = figrefs_all["figrefs"]
     refs = sorted({r["ref"] for r in rows if r["state"] != "link"})
+    assert refs, "no refused mark to compare"
     c = TestClient(create_app(Path(".")))
     with frozen():                        # nothing writes a store under a test
         for ref in refs:

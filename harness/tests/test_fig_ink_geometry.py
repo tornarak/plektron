@@ -78,9 +78,8 @@ class TestTheEdgesTheBoundsMadeEasyToGetWrong:
             reference(rect, [(0, 0, 50, 50)], 0)
 
 
-class TestItIsActuallyFasterOnCorpusScaleGeometry:
-    def test_a_realistic_rect_does_not_walk_its_area(self):
-        """The two agree at corpus scale. Speed is not asserted."""
+class TestCorpusScaleGeometry:
+    def test_the_two_agree_on_a_rect_the_size_of_a_page(self):
         rect = [0, 0, 2400, 3200]
         boxes = [(100, 100, 900, 1200), (1200, 1500, 2300, 3100)]
         got = _outside(rect, boxes, 8)

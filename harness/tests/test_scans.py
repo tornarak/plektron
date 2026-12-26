@@ -106,7 +106,7 @@ def test_a_photograph_pastes_nearest_at_its_integral_scale(tmp_path):
     manifest, _ = scans.extract(tmp_path, rasters=tmp_path / "cut")
     im0 = manifest["2-001"]["images"][0]
     assert im0["rect"] == [100, 200, 200, 280]
-    assert im0["w"], im0["h"] == (50, 40)
+    assert (im0["w"], im0["h"]) == (50, 40)
 
     from PIL import Image
     with Image.open(tmp_path / "cut" / "chukchi-2-001.png") as im:
@@ -661,12 +661,15 @@ def test_the_read_sweeps_label_their_bar_with_a_ref(tmp_path, verb):
     assert all(re.fullmatch(r"\d+-\d{3}", s) for s in seen), seen
 
 
-def test_a_raster_is_opened_once_for_its_size_and_its_provenance(tmp_path):
-    """This has to run over NFS, where each open is a round trip. Asserted on the facts
-    alone; the opens are not counted here."""
+def test_a_raster_is_opened_once_for_its_size_and_its_provenance(tmp_path, monkeypatch):
+    """This has to run over NFS, where each open is a round trip."""
+    from PIL import Image
     _one_page(tmp_path)
     scans.extract(tmp_path, rasters=tmp_path / "scans")
+    opened, real = [], Image.open
+    monkeypatch.setattr(Image, "open", lambda p, *a, **k: opened.append(p) or real(p, *a, **k))
     facts = scans._raster_facts(tmp_path / "scans" / "chukchi-2-001.png")
+    assert len(opened) == 1
     assert facts["px"] == "400x600"
     assert facts["prov"] is not None and facts["prov"].kind == "rule"
 

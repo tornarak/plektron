@@ -4,7 +4,9 @@
   --board:#c4ae80; --on-board:#16140f; --block:#16140f; --on-block:#eee8d5;
   /* The hues are the dark theme's, darkened only as far as cream paper needs:
      5–6:1 on --bg, the saturation kept. Darker than that every warm hue reaches
-     the same brown and the families stop being told apart by colour at all. */
+     the same brown and the families stop being told apart by colour at all. The
+     plain text colours hold WCAG AAA, 7:1: a sheet that only just clears AA reads
+     as washed out (`test_site_look.py`). */
   --accent:#076b28; --mark:#7f5400; --pin:#a04200; --warn:#a81e0a; --info:#006665;
   --sea:#b6c7cc; --land:#f1e9cb; --water:#0853a0;
   --sel: #a81e0a;

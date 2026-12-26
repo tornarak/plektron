@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from harness.cli import main
 from harness.review import restore, save_decisions
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
@@ -113,13 +114,14 @@ def test_restoring_twice_needs_force(page):
     assert rep["mode"] == "restoration", "source is still mz/, so still not a revision"
 
 
-def test_mz_satisfies_the_span_diffs_second_witness_rule(page):
+def test_mz_satisfies_the_span_diffs_second_witness_rule(page, capsys):
     """`ocr diff` refuses a source that resolves to the ground truth the proposal
     produced."""
     restore("1-060", page, "mz/ocr", commit=True)
-    gt = page / "gt" / "ocr" / "chukchi-1-060.xml"
-    mz = page / "mz" / "ocr" / "chukchi-1-060.xml"
-    assert mz.resolve() != gt.resolve(), "the diff would compare a file with itself"
+    diff = ["ocr", "diff", "1-060", "--root", str(page), "--store"]
+    assert main([*diff, "gt"]) == 1
+    assert "independent witness" in capsys.readouterr().err
+    assert main([*diff, "mz"]) == 0
 
 
 def test_a_revision_is_named_not_discovered(page):

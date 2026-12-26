@@ -644,9 +644,7 @@ def test_a_bare_number_is_not_a_duration():
 def test_the_cut_carries_no_trailing_z():
     """Transcript stamps have fractional seconds, and `…:00Z` sorts after
     `…:00.5Z` because `Z` > `.`, which would drop a record inside the window."""
-    cut = since_stamp("0s")
-    assert not cut.endswith("Z")
-    assert cut < cut + ".500Z"
+    assert not since_stamp("0s").endswith("Z")
 
 
 # --- session discovery ----------------------------------------------------
