@@ -22,7 +22,7 @@ Keyed by the page, the line's ALTO `@ID` and the printed string, which must stan
 | 1-046 | mz_1-046_l9 | ва себѣ | на себѣ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-049 | mz_1-049_l42 | Nекрасовъ | Некрасовъ | ratified | ed | a Latin N set for the Cyrillic Н, the surname Некрасовъ (the editor, 2026-12-23) |
 | 1-054 | mz_1-054_l40 | дѣйсвіи | дѣйствіи | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
-| 1-061 | mz_1-061_l20 | дикимъ. быком | дикимъ быкомъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
+| 1-061 | mz_1-061_l20 | дикимъ. быком | дикимъ быком | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-074 | mz_1-074_l8 | сосѣдняго. | сосѣдняго | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-084 | mz_1-084_l27 | иричина | причина | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |
 | 1-085 | mz_1-085_l4 | оленнимъ | оленнымъ | ratified | ed | a misprint the 2026-12-24 proofreading found and a blind second reading confirmed on the scan; the editor, 2026-12-25 |

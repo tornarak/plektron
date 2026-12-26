@@ -75,3 +75,4 @@ Read by `harness/rulings.py`.
 | Кэ́у-мынъ | close | broken on 1-276; Кэ́ўмын, on the same page (the editor, 2026-12-26) |
 | мыђмы́ђ-lыӈын | close | broken on 1-364; мыјмы́ђlыӈын, 1-063 (the editor, 2026-12-26) |
 | Јыр-кытоwа́łа̂н | close | broken on 1-421; Јыркытоwа́ðа̂н, 1-044 (the editor, 2026-12-26) |
+| Vega-Expeditionens | keep | broken on 1-062; a title of two capitalised words (the editor, 2026-12-26) |
