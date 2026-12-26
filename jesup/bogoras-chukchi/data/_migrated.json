@@ -8319,5 +8319,19 @@
    2550,
    3525
   ]
+ },
+ "_bands": {
+  "gt/zones/_para_exempt.json": {
+   "space": "4c340dea11840f15734fc63dcbe1903705f549022fbda22c2363875475ec9adf",
+   "from": ""
+  },
+  "gt/zones/_ink_exempt.json": {
+   "space": "4c340dea11840f15734fc63dcbe1903705f549022fbda22c2363875475ec9adf",
+   "from": ""
+  },
+  "gt/lines/_ink_exempt.json": {
+   "space": "4c340dea11840f15734fc63dcbe1903705f549022fbda22c2363875475ec9adf",
+   "from": ""
+  }
  }
 }

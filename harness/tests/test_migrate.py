@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 from lxml import etree
 
 from harness import migrate
@@ -233,6 +234,66 @@ def test_a_band_ledger_moves_in_y_and_its_prose_is_left_alone(tmp_path):
     assert (got["y0"], got["y1"]) == (2865, 2915)
     assert got["note"] == note
     assert any(note[:20] in n for b in rep["bands"] for n in b["notes_with_px"])
+
+
+def _bands(root: Path, y0: int = 2880) -> Path:
+    p = root / "gt" / "zones" / "_para_exempt.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"1-116": [{"y0": y0, "y1": y0 + 50, "note": "n"}]}),
+                 encoding="utf-8")
+    return p
+
+
+def _y0(p: Path) -> int:
+    return json.loads(p.read_text(encoding="utf-8"))["1-116"][0]["y0"]
+
+
+def test_the_same_move_run_again_leaves_a_band_ledger_alone(tmp_path):
+    """A swap stopped after the stores moved and before its manifest was written is
+    run again whole. A band has no page box to say it has already moved."""
+    _manifest(tmp_path, {"1-116": (MASTER, RENDER, SHIFT)})
+    p = _bands(tmp_path)
+    for _ in range(3):
+        rep = migrate.run(tmp_path, commit=True)
+    assert _y0(p) == 2865
+    assert {b["action"] for b in rep["bands"]} == {"already"}
+
+
+def test_a_ruling_edited_since_the_move_is_not_moved_again(tmp_path):
+    _manifest(tmp_path, {"1-116": (MASTER, RENDER, SHIFT)})
+    p = _bands(tmp_path)
+    migrate.run(tmp_path, commit=True)
+    _bands(tmp_path, y0=1000)
+    migrate.run(tmp_path, commit=True)
+    assert _y0(p) == 1000
+
+
+def test_a_move_to_another_placement_still_moves_a_band_ledger(tmp_path):
+    _manifest(tmp_path, {"1-116": (MASTER, RENDER, SHIFT)})
+    p = _bands(tmp_path)
+    migrate.run(tmp_path, commit=True)
+    _manifest(tmp_path, {"1-116": (MASTER, RENDER, [21, 20])})
+    migrate.run(tmp_path, commit=True)
+    assert _y0(p) == 2845
+
+
+def test_a_move_stopped_before_the_ledger_was_written_is_finished(tmp_path, monkeypatch):
+    _manifest(tmp_path, {"1-116": (MASTER, RENDER, SHIFT)})
+    p = _bands(tmp_path)
+    real = Path.replace
+
+    def stop(self, target):
+        if Path(target).name == p.name:
+            raise OSError("disk full")
+        return real(self, target)
+
+    with monkeypatch.context() as m:
+        m.setattr(Path, "replace", stop)
+        with pytest.raises(OSError):
+            migrate.run(tmp_path, commit=True)
+    assert _y0(p) == 2880
+    migrate.run(tmp_path, commit=True)
+    assert _y0(p) == 2865
 
 
 def test_the_ink_cache_is_deleted_not_migrated(tmp_path):

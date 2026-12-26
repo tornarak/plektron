@@ -65,6 +65,9 @@ STORES = ("gt/zones", "gt/ocr", "gt/fig", "gt/lines", "mz/zones", "mz/ocr")
 BAND_FILES = ("gt/zones/_para_exempt.json", "gt/zones/_ink_exempt.json",
               "gt/lines/_ink_exempt.json")
 
+#: The receipt's record of them.
+BANDS_KEY = "_bands"
+
 #: Deleted rather than migrated. Its `stamp` is the mtimes of a page's ALTO and of
 #: `_ink_exempt.json`, never the raster — so on **part 2**, whose ALTOs do not move
 #: while the raster's content changes underneath them, every cached verdict would
@@ -380,8 +383,35 @@ def _alto_files(root: Path, store: str) -> list[Path]:
     return out
 
 
-def migrate_bands(root: Path, shifts_by_ref: dict, commit: bool) -> list[dict]:
+def _space(manifest: dict) -> str:
+    """A digest of where `manifest` puts every page: its size and its offset."""
+    rows = [[ref, m["master"]["w"], m["master"]["h"], list(m["offset"])]
+            for ref, m in sorted(manifest.items()) if not ref.startswith("_")]
+    return hashlib.sha256(json.dumps(rows).encode()).hexdigest()
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _write_receipt(root: Path, doc: dict) -> Path:
+    p = receipt_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    tmp.replace(p)
+    return p
+
+
+def migrate_bands(root: Path, shifts_by_ref: dict, commit: bool,
+                  space: str) -> list[dict]:
     """The `{y0, y1}` ledgers, which record no page box and so cannot self-check.
+
+    **The receipt says it for them** (`_bands`), or a swap stopped partway and run
+    again would move them twice: before a ledger is replaced, the `space` it is moving
+    to is written down with the digest of the file it is moving `from`. A ledger
+    recorded in this space and no longer that file has moved. In the receipt and not
+    the ledger, because the editors' saves keep no key of a ledger's but `_about`.
 
     Their `note` prose quotes pixel measurements — "indent 170 px against the
     book's 107-110, on a 695 px ink run" — and those are **left exactly as
@@ -390,9 +420,16 @@ def migrate_bands(root: Path, shifts_by_ref: dict, commit: bool) -> list[dict]:
     editing the record to match the code.
     """
     out = []
+    recorded = read_receipt(root).get(BANDS_KEY, {})
     for rel in BAND_FILES:
         p = root / rel
         if not p.exists():
+            continue
+        was = recorded.get(rel, {})
+        if was.get("space") == space and was.get("from") != _sha(p):
+            out.append({"path": rel, "action": "already", "bands": 0,
+                        "why": "the receipt has it in this space",
+                        "notes_with_px": []})
             continue
         try:
             data = json.loads(p.read_text(encoding="utf-8"))
@@ -418,6 +455,9 @@ def migrate_bands(root: Path, shifts_by_ref: dict, commit: bool) -> list[dict]:
         out.append({"path": rel, "action": "migrated" if moved else "already",
                     "bands": moved, "why": "", "notes_with_px": notes})
         if commit and moved:
+            doc = read_receipt(root)
+            doc.setdefault(BANDS_KEY, {})[rel] = {"space": space, "from": _sha(p)}
+            _write_receipt(root, doc)
             tmp = p.with_suffix(p.suffix + ".tmp")
             tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n",
                            encoding="utf-8")
@@ -476,7 +516,7 @@ def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
                 corr_pages.append(ref)
 
     sh = {ref: s["shift"] for ref, s in steps.items()}
-    bands = migrate_bands(root, sh, commit)
+    bands = migrate_bands(root, sh, commit, _space(manifest))
 
     dropped = []
     for rel in DROP_FILES:
@@ -501,10 +541,7 @@ def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
             if f["action"] in ("migrated", "already"):
                 doc[f["ref"]] = {"shift": list(steps[f["ref"]]["shift"]),
                                  "size": list(steps[f["ref"]]["to"])}
-        p = receipt_path(root)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-        rec_path = str(p)
+        rec_path = str(_write_receipt(root, doc))
 
     return {
         "files": files,
