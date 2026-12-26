@@ -63,7 +63,7 @@ def register(cli):
                "labels, the folio off the running title, every ruling joined, and "
                "every judgement no store answers yet left as a comment naming "
                "itself. Written where the page built differs from the file on disk")
-    refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
+    refs_arg(p, all_="every page with a text, published unreviewed or keyed")
 
     p = action(g, "blocks", run_blocks, section="The edition",
                help="the MainZone-Other bands no ruling answers — each with the "
@@ -309,7 +309,7 @@ def run_generate(a) -> int:
     # Zones with no text are the ordinary state of a book half read, and stay out.
     refs = page_refs(a) or text_refs(a.root)
     # **Read once for the run, on `run_validate`'s reasoning and its measurement.**
-    # `generate.Stores` carries the six stores that are the same on every page;
+    # `generate.Stores` carries the stores that are the same on every page;
     # `build` was reading all six per page, and `entities.load` alone was 68% of
     # a full sweep. Built for a real batch only: a single ref would pay the
     # same read inside `build` either way, so hoisting it there buys nothing and

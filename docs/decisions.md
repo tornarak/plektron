@@ -1707,9 +1707,7 @@ reports a disagreement rather than resolving it.
 Settled 2026-12-18. **No page of the TEI is authored.** Every judgement a page
 needs lives once, in a store keyed by what it judges. The generator joins the
 stores on every run, and its output is the edition. `tei/` as a store of
-hand-edited pages, and collation as a pass that writes them, are retired. The
-proposal in `docs/open-questions.md` ("Collation could write rulings rather than
-pages") is what this adopts.
+hand-edited pages, and collation as a pass that writes them, are retired.
 
 **How it was reached: by subtraction, one judgement at a time.** The collator
 used to answer every question a page raised, on a copy of the generated page.

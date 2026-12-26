@@ -59,7 +59,8 @@ reason: vectorising made it free to drop, but dropping it would move a threshold
 calibrated against the sampled count.
 
 **That remaining 0.16 s was the format, not the check, and the format has been
-changed** — `scans/` is greyscale now (see Source rasters), so the decode is ~0.03 s
+changed** — `scans/` is bitonal but for the pages with a photograph
+(`docs/rasters.md`), so the decode is ~0.03 s
 and a page validates in ~0.05 s. This entry stood for a long time saying the change
 was "recorded here rather than done"; it is done, and the numbers below are what it
 was worth.
@@ -114,12 +115,12 @@ worth keeping because it inverts the obvious fix.** A page is ~17 s:
 zone track.** The 15 s is baseline vectorization — the profile below says so — and
 `gt/zones/` carries no `TextLine`, so the zone model is region-only and never runs
 that code at all. Measured warm against the installed model over 717 pages,
-`zones score --model` is **0.96 s a page under `raw` and 0.58 under `dp`**, i.e.
+`train score zones --model` is **0.96 s a page under `raw` and 0.58 under `dp`**, i.e.
 7–11 minutes rather than hours. The figure *was* carried over, and put "~2.8 h"
 into `VERBS.md` for an eleven-minute sweep.
 
 **The profile, though, is the same one, and it was measured here rather than
-assumed.** `/usr/bin/time -v` over a 90 s run of `zones score --model --decode raw`:
+assumed.** `/usr/bin/time -v` over a 90 s run of `train score zones --model --decode raw`:
 user 102.6 s, sys 8.6 s, **123% of one CPU** on a 16-core machine, with GPU
 utilization indistinguishable from the desktop's own 8–14% idle. One core
 saturated, fifteen idle, the card asleep — `ocr predict`'s shape exactly, and the
@@ -146,8 +147,8 @@ utilization is: a brief forward pass, then a quarter of a minute of CPU. So
 `batch_size` buys almost nothing — 17.4 s/page at 1 against 16.8 at 32.
 
 **The GPU was never the constraint, so this sweep wants cores.** `ocr predict`
-takes `--jobs`, and it is the one place in the harness where that means
-**processes** rather than threads. Measured over 8 pages: 14.16 s/page serial,
+takes `--jobs`, and there it means **processes** rather than threads, as it does in
+`scans extract` and the scoring pass above. Measured over 8 pages: 14.16 s/page serial,
 7.89 with 4 threads, 5.14 with 4 processes — threads plateau at 4 and 8 is no
 better, which is what a ~55% GIL-free workload does, the cost being scipy and
 shapely with a lot of Python between them rather than one long C call. Through

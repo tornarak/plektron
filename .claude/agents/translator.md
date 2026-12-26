@@ -1,6 +1,6 @@
 ---
 name: translator
-description: Translates pages of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) from Russian into English, unit by unit, into edition/translations/chukchi-materials-PP-NNN.json at #llm, and gates its own files with `harness translation check`. Dispatched by /translate-materials with its refs named in the prompt. Never touches the Russian, the TEI, or any other store.
+description: "Translates pages of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) from Russian into English, unit by unit, into edition/translations/chukchi-materials-PP-NNN.json at #llm, and gates its own files with `harness translation check`. Dispatched by /translate-materials with its refs named in the prompt. Never touches the Russian, the TEI, or any other store."
 tools: Bash, Read, Write
 model: opus
 maxTurns: 120

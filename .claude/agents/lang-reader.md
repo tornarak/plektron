@@ -1,6 +1,6 @@
 ---
 name: lang-reader
-description: Proposes the language of each Tier-1 form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, from the form's every context, into scratch/languages/batch-KK.md, every row `by: llm`. Stops there — merging into rulings/languages/ is the coordinator's, and a merged row stands at `llm`, `#llm` in the page (no row-by-row ratification). The batch number is named in the prompt.
+description: "Proposes the language of each Tier-1 form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, from the form's every context, into scratch/languages/batch-KK.md, every row `by: llm`. Stops there — merging into rulings/languages/ is the coordinator's, and a merged row stands at `llm`, `#llm` in the page (no row-by-row ratification). The batch number is named in the prompt."
 tools: Bash, Read, Write
 model: sonnet
 maxTurns: 40

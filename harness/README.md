@@ -2,8 +2,8 @@
 
 The console script (`harness`, `[project.scripts]`). Every path resolves against
 one text's stores: `--root`, else the nearest directory above the cwd holding a
-`project.json`. Neither is an error only for `verbs` and `agents`, which read the
-repo. `uv run python -m
+`project.json`. Neither is an error only for `verbs`, `agents` and `site`, which
+read the repo. `uv run python -m
 harness <group> <action>` is the same thing.
 
 This file covers **structure**: what each module owns, which stores it touches, and
@@ -19,16 +19,20 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | path | what | written by |
 |---|---|---|
 | `scans/` | 832 rasters at 300 dpi, bitonal where the page has no photograph, each carrying a PNG `tEXt` chunk naming the PDF it was cut from. **Derived** from `pdfs/`, not in git | `scans extract --all --rasters DIR`, then `scans swap DIR` |
-| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `ocr restore --commit` |
+| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `ocr restore --commit`, and a restored page's repairs: `ocr split`, `ocr move`, `ocr box` |
 | `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all. **Staging, for a page with ground truth**: `restore` lays each correction into `gt/ocr/` as a line and takes it out of here | `ocr edit` (geometry), `ocr restore --commit` (into `gt/ocr/`) |
 | `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `restore` copies this skeleton into it. Derived, ignored | `ocr predict` |
-| `gt/fig/` | figure ALTOs, geometry only, **no `TextLine` at all** | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) |
-| `gt/zones/` | the **current** segmentation: seven types, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
-| `mz/zones/` | what the trained segmenter emitted: raw kraken ALTO, free polygons, kraken's ids. Derived, ignored | `zones predict` |
-| `tei/` | the edition's pages, by rule from `gt/zones/` + `gt/ocr/` + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
+| `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) for the boxes, `fig restore --commit` for the text |
+| `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
+| `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
+| `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `fig predict` |
+| `llm/ocr/` `llm/zones/` `llm/fig/` | published unreviewed, under the manifest's `*_publish` rulings only, and never ground truth (`readings.py`). Tracked | `ocr publish`, `zones publish`, `leaf publish` |
+| `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
 | `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked; `languages/` is the workspace's | `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, and by hand |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
+| `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
+| `edition/translations/` `edition/editorial/` | a non-English text's English at `#llm`, and the editor's notes in it | the translator agent, `translation note --commit` |
 | `edition/` | the book's apparatus, amended and so no part of `gt/`: `edition/toc.json` `edition/loi.json` `edition/authorities.json` `edition/alphabet.json` `edition/runs.json` `edition/figure_numbers.json` `edition/chapter_images.json`, and for a text of recorded folklore `edition/informants.json` | by hand |
 | `config/` | what a pass is tuned by — `config/zones.json` `config/lines.json` (the workspace's, `layout.shared`) `config/marks.json`, validated at load — and the editor's rulings over one, `config/marks_exempt.json` `config/lexicon_extra.txt`, which are `#ed` rank and no part of the edition | by hand |
 | `data/` | nothing authored: `data/pdf_images.json`, `data/_migrated.json` and `data/opens.json` are machine receipts, `data/tei_all.rng` the vendored TEI schema | `scans extract --commit`, `zones opens --commit`, and not by hand |
@@ -51,7 +55,8 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 the human file with the machine's would put a blend of ranks in front of the one
 layer whose subject is rank. The OCR library's `store` parameters have no default,
 the `ocr` CLI group defaults to `mz` (every verb there runs while the page has only
-a machine reading), and the readers of the loop's output name `gt/ocr/`. `restore`
+a machine reading), a corpus count names `gt/ocr/`, and a reader of one page's text
+asks `readings.text_source`, which answers with the rank beside the path. `restore`
 writes `gt/ocr/` by name. The one surface that chooses a store for a human — the
 zones editor, opening on `gt` where a page is keyed and `mz` otherwise — reports
 the store it chose and that it was not pinned.
@@ -67,8 +72,7 @@ already has on the OCR side.
 
 `zones check --store` is `gt` or `mz`, never a free directory path, because a free
 path is how a check ends up compared against its own input by typo. Over `gt/` errors gate; over `mz/` the identical
-report is measurement and always exits 0, because nothing there is ratified and a raw
-predicted polygon fails the fixed-measure width check by construction.
+report is measurement and always exits 0, because nothing there is ratified.
 
 ## Modules
 
@@ -78,7 +82,7 @@ _scans _text _views _train _agents _translation _verbs`, each exposing `register
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
 running anything), and the rename trap. `_common.py` holds the declaration
-helpers, the `out` printer, the two walkers, the three rename tables, and the
+helpers, the `out` printer, the two walkers, the rename tables, and the
 multi-ref machinery.
 
 **The tree is built programmatically, not by decorator** — `group`/`action`/
@@ -115,10 +119,10 @@ afterwards, through `opt`/`arg`. So specs are stored on the command and bound by
 `seal()`, which `build_parser` walks the whole tree to call; no call site can
 forget it.
 
-**Sections** group the actions in `--help` — `zones` splits into "The store" and
-"The segmenter", `ocr` into reading / correction loop / recognition. They are only
+**Sections** group the actions in `--help` — `zones` splits into "The store",
+"The review pass" and "The segmenter". They are only
 where a group's own module docstring already draws the line: a heading invented
-here would teach a reader a distinction the code does not make, and four groups
+here would teach a reader a distinction the code does not make, and most groups
 have too few actions to want one. The four globals likewise sit in their own
 `OptionGroup` so they stop crowding out the flags an action is actually about.
 
@@ -243,8 +247,8 @@ verbs were benched and left serial (pure-Python scanning gets *slower*; 0.12 ms 
 lxml per page is under the dispatch cost) and the trap that cProfile's per-call
 overhead overstates call-heavy code by 6×.
 
-**`ocr predict` is the exception and uses processes, not this.** Its cost is not a
-decode but baseline vectorization on one core, which is only partly GIL-free — so
+**`ocr predict`, `scans extract` and the zone scoring pass use processes, not
+this.** Recognition's cost is not a decode but baseline vectorization on one core, which is only partly GIL-free — so
 threads plateau where processes do not. The measurements are `recognize.py`'s
 entry below, once.
 
@@ -344,10 +348,9 @@ it could disagree with the validator that checks it.
 Also `_running_title`, the page's own folio, read from the three zones a number can
 print in — `FOLIO_ZONES`, in order of confidence — and the second witness to
 `state.py`'s prediction. `APPARATUS_ZONES` is the same three, kept out of the body
-`generate.py` writes and out of the text `detector_flags` reads; the exclusion lives
-in `build_context` and **not** in `lines.page_lines`, which also feeds the lexicon
-frequency tables that `keying_spec.md` §5.1 cites. Same reader, two consumers, one
-exclusion.
+and out of the text `detector_flags` reads; the exclusion is `text.py`'s and
+`build_context`'s, and **not** `lines.page_lines`', which reports every line a store
+holds.
 
 `tier1_terms` is the other selection of Tier-1 tokens, and it calls
 `detectors.tier2` for the same reason `native_corpus` does: `й` is `и` + U+0306 and
@@ -357,7 +360,8 @@ the one text (`text.Book`), so a form a line end or page turn broke is whole in 
 
 **`generate.py`** — the edition's TEI page, by rule, into `tei/`. Reads
 `gt/zones/` for the paragraph boundaries (`MainZone-P` opens one,
-`MainZone-Continued` does not) and `gt/ocr/` for the text. A `Continued` band joins
+`MainZone-Continued` does not) and `gt/ocr/` for the text, each from `llm/` where
+the text publishes it unreviewed. A `Continued` band joins
 the paragraph above it rather than opening one. **The keyed bands are the
 paragraphs, no rule adds to them, and this module opens no raster** — its output is
 a pure function of the tracked stores, so a clone reproduces it byte for byte.
@@ -371,8 +375,8 @@ the body — both the printer's own marks, so both rules — and emits `<figure
 n><figDesc>` where each box sits. Joins every ruling store (`rulings.py`) and lays
 the text of each band a structure patch covers into the patch's elements
 (`patch.py`). Where neither a rule
-nor a ruling answers — an unruled `MainZone-Other` band, a note whose marker reads
-nowhere or twice, an unmeasured opening, an entity candidate — it emits a comment
+nor a ruling answers — an unruled `MainZone-Other` band, a note with no marker at
+its head, an unmeasured opening, an entity candidate — it emits a comment
 naming the question, which a ruling answers. The provenance stamp is
 `<appInfo><application>` (`provenance.tei_appinfo`), an element rather than a
 comment so that XPath, the schema and `tei validate` can see it.
@@ -456,9 +460,9 @@ all derived on every load and a copy of one would go stale while still reading a
 an entry. The identity is the **exact surface form**, NFD, carrying no language —
 a form only becomes `ckt` when a `rulings/languages/` row says so, and an id
 holding one would leave every unruled form unaddressable. A file is named by its form's address
-(`addresses.lexicon_name`), not by the form's `handle_key`: over the corpus's 609
-forms that key yields 23 pairs differing only in case and 34 containing a colon,
-two keys apiece and one file apiece on a case-insensitive filesystem. The address
+(`addresses.lexicon_name`), not by the form's `handle_key`: that key yields pairs
+differing only in case, one file apiece on a case-insensitive filesystem, and keys
+containing a colon. The address
 is lowercase and hashed, so `new` derives the name and `check` refuses any other.
 
 **`annotations.py`** — the editor's own voice, `edition/annotations/`: a `notice`
@@ -616,7 +620,7 @@ triage — it answers "impossible", is reported as an error, and is the one chec
 that can block a write.
 
 **`normalize.py`** — corpus normal form: NFD (never NFKC), §2.9 spacing, and the
-lookalike census. Bare form and `--check` are the same thing; `--convert` writes.
+lookalike census. The bare form reports; `--commit` writes.
 NFD and spacing are mechanical so they may be written unattended; every lookalike is
 report-only, because it is a human ruling.
 
@@ -852,7 +856,7 @@ computed rather than trusted, NFD on the way in, an empty save refused. `fig
 witness`, `fig review` and `fig restore` drive it; `.claude/skills/read-captions/`
 owns the pass.
 
-**`zones_config.py`** — loads and checks `config/zones.json`: the seven types
+**`zones_config.py`** — loads and checks `config/zones.json`: the zone types
 with their keys and colours, the per-part text measure and anchor calibration, the
 declarative order rules. `order_warnings` is pure and is transcribed into the
 editor's JS, with `harness/tests/test_zones_order.py` holding the two together. Every rule
@@ -925,14 +929,11 @@ writes once, and a test pins the resulting file byte-identical to the per-page
 loop's. The temp file carries the pid, because `replace()` is atomic and the write
 into the temp is not — an editor saving while a sweep runs is an ordinary sequence.
 
-Two things `mz/zones/` deliberately does not do. It is **not normalised** — free
-polygons at whatever x kraken drew, kraken's own ids, kraken's own dialect — because
-a store that tidied its contents could no longer tell you what the model did;
-snapping to a configured band is a human act and happens in the editor. And its
-blocks carry **no `mz_` prefix** despite the store's name, which is the near-collision
-worth knowing about: `mz_` marks a band a human drew against a configured column, so
-a predicted block keeping kraken's id is precisely what makes the two distinguishable
-from the bytes alone.
+**A block's id prefix says who drew it.** `mz_` marks a band a human drew against a
+configured column, **despite the machine store's name**; `dp_` is the segmenter's,
+decoded to a chain of configured-width bands, and `rule_` a text layer's. `--decode
+raw` keeps kraken's own free polygons and ids, for measuring the model apart from the
+decoder.
 
 `score` and `remap_model` exist because the first trained model scored **0.2% label
 agreement on its own training data** — below the ~14% that guessing among seven
@@ -941,17 +942,11 @@ classes gives, which is the signature of a wrong mapping rather than a weak mode
 `score` establishes which of the two it is by deriving a 1-1 map on the training
 pages and testing it on the held-out ones (93.9%, so: relabelling); `remap_model`
 renames the output channels, refusing unless the map is bijective, holds out, and
-covers every declared class. **Run `--score` after every training run** — nothing
+covers every declared class. **Run `train score zones` after every training run** — nothing
 else can see this fault, because the ALTO is well-formed and the boxes are right.
 
-`load_segmenter` exists mostly to hold two findings about kraken 7.0.3 that cost time
-to establish: `TorchVGSLModel.load_model` is CoreML-only and fails inside protobuf on
-a safetensors file (`Wire format was corrupt`, which reads as a damaged model rather
-than the wrong reader), its deprecation notice names a `kraken.registry.load_model`
-that **does not exist in this version**, and `ketos segtrain` does not write the
-`hyper_params` key that `blla.segment` then reads unguarded — so every model this
-project trains raises `KeyError: 'hyper_params'` on its first inference. See the
-docstring; re-verify after any kraken upgrade.
+`load_segmenter` exists mostly to work round three faults in kraken 7.0.3's own
+loading, which `.claude/rules/zones.md` lists; re-verify after any kraken upgrade.
 
 Three exemption sidecars, and they answer different questions. `_rule_exempt.json`
 says a page arranges itself unusually and the order rules may stop saying so.
@@ -1097,9 +1092,10 @@ would be manufactured, and no hit at all is legitimate because the list is
 explicitly open. The counts are `docs/apparatus.md`'s, which owns this store.
 
 **`marks.py`** — is a reading's character distribution plausible, before a human
-opens it. Three arms of unequal strength: `rare` (a form whose character the corpus
-almost never sets), `conflict` (one word spelled two ways against the store), and
-`ratio`, which points and never decides. Two properties bind callers. The prior is
+opens it. Four arms of unequal strength: `rare` (a form whose character the corpus
+almost never sets), `conflict` (one word spelled two ways against the store),
+`ratio`, which points and never decides, and `traps` (a native form keyed with a
+character outside the inventory, which the other three cannot see). Two properties bind callers. The prior is
 **leave-one-out unconditionally** — after `restore` a page's gt *is* the adjudicated
 descendant of its own proposal, so including it is the two-witnesses-that-are-one
 collapse — and it is drawn from **density-selected** pages, which every report states
@@ -1176,10 +1172,11 @@ writes its queue file, `claim` takes the next ref off it with `O_CREAT|O_EXCL`,
 `reconcile` says what came back. Two templates, both living in a track's
 `dispatch.md` rather than here, and the module only substitutes and refuses.
 
-**Three tracks, one `Track` value** (`dispatch.TRACKS`). `READING` deals pages to
+**Four tracks, one `Track` value** (`dispatch.TRACKS`). `READING` deals pages to
 `groundtruth-reader` and `MATERIALS_READING` to `materials-reader`, each out of its
-own text's `review/` (`reading_track` follows the manifest's `reader`); `ZONING`
-deals them to `zones-reviewer` off its own queue, whatever the text: the conventions
+own text's `review/` (`reading_track` follows the manifest's `reader`); `LEAVES`
+deals leaves to `leaf-reader` and `ZONING` pages to `zones-reviewer`, each off its own
+queue, whatever the text: the conventions
 that differ come in the prompt (`zoning_conventions`). What varies is the paths, the
 per-page block and the deliverable `reconcile` looks for — so it is a frozen
 dataclass rather than a second module, because the locking is the part it would be
@@ -1253,19 +1250,18 @@ route legitimately omits is not a skip, and getting that wrong costs the column
 its value — `zoned-mz` first counted against every exempt page, 83 plates
 drowning the one page that really had no prediction behind it. A ruled leaf
 stops off the ladder at `zoned-exempt`, finished rather than pending. The ladder
-reads **path presence only**, never a file's contents, which is what makes it ~0.4 s
-over 832 pages and also what it cannot answer — whether a page's zoning is any
-*good* is `zones check`'s question and costs a raster. Its top rung is
-`generated`, a page in `tei/`; a page with ground truth and none is a to-do, and
-the ladder names which step is missing. The one column that reads contents is
-`english`, a translated text's second track after `generated`: a unit is a digest
-of its text, which no path can say.
+reads **path presence**, which is what it cannot see past — whether a page's zoning is
+any *good* is `zones check`'s question and costs a raster. Its top rung is
+`generated`, a page in `tei/` that is current (`readings.built`); a page with ground
+truth and none is a to-do, and `next` names the step the page waits on. The column
+that reads contents is `english`, a translated text's second track after
+`generated`: a unit is a digest of its text, which no path can say.
 
 **`proposal_check.py`** — a proposal's `resolved` field against its `text`, plus the
 field-editing verbs; `check` also runs `marks`' two deterministic arms when given a
 ref. **Every issue is one record shape** — `ISSUE_FIELDS`, built only through
 `issue()`, and `marks.page_issues` imports that constructor rather than writing
-literals. Six detectors feed one list, and a ragged list of records is not a table:
+literals. Several detectors feed one list, and a ragged list of records is not a table:
 they used to name their own fields (`context`, `in_text`, `in_text_not_resolved`,
 `explained`), which silently degraded the whole report to TOON's nested form. No
 field holds a list; codepoint sets and the footnote arm's note are rendered into
@@ -1421,10 +1417,10 @@ columns and neither has to say so. Four properties bind callers:
   (`git log -- tools/strip_graphiczone_lines.py`). `figures._labels` /
   `_block_label` are the only implementation; `read_blocks` is their main caller
   and `lines.py` imports them directly.
-- **An empty zone file is a claim, not an absence.** A plate has no text column, so
-  zero zones is its correct segmentation; a page nobody opened is also zero zones.
-  Only the file's existence separates them (`zones.has_zones`), which is why the
-  editor never writes one on navigation and only an explicit save can make one.
+- **There is no empty zone file.** A plate has no text column, and its leaf kind in
+  the split lists is the record that somebody looked; a text page saved with no zones
+  is refused. Ask `zones.settled_refs` who has been through a page, never
+  `has_zones` alone.
 - **Overlap tests need both axes.** Two-column pages put zones side by side at the
   same height on purpose. A y-only test reports every row of `3-005` as a
   collision, which is the mirror of the bug that made `lines` read 14 body lines of

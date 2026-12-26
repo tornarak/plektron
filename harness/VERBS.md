@@ -18,10 +18,11 @@ scan index within that part — and rejects a bare integer, because the printed
 folio is not derivable from the scan index.
 
 **Refs are plural.** `REF [REF ...]` everywhere, so a batch is one invocation
-rather than a shell loop. Three actions are singular and say why in their entry:
-`tei context` (the payload is one page's whole contract), `proposal set` and
-`proposal replace` (their flags name one entry of one proposal). A flag that names
-something only one page has — `ocr zoom --only`, `--out`, `zones check --lines`,
+rather than a shell loop. The actions that take one ref do so because the rest of
+the command names something on that page: `tei context` (the payload is one page's
+whole contract), `proposal set`, `replace` and `shift`, `tei erratum` and
+`transpose`, `ocr split`, `move`, `box` and `omit`, `leaf look`, `translation note`.
+A flag that names something only one page has — `--out`, `zones check --lines`,
 `proposal --path` — refuses a second ref rather than picking one.
 
 **One ref emits what it always did; several pool.** The records gain `ref` as
@@ -40,24 +41,24 @@ written.
 corpus-wide form, the flag says so and its help names *what it enumerates* —
 "every page" is four different sets here. Naming nothing is a usage error.
 `--all`, refs and `--itinerary` are three ways of naming a work-list and exactly
-one may be used. Six actions are plural but deliberately have no `--all`, each
-saying why: `ocr crops`, `ocr sheets`, `ocr zoom`, `zones delete`, `tei state`,
-`tei seam`. **`--all` does not clobber prior work without `--force`** — `ocr
+one may be used. Some plural actions deliberately have no `--all`;
+`test_cli_surface.py`'s `NO_ALL_OK` lists them, each with why. **`--all` does not clobber prior work without `--force`** — `ocr
 predict` and `zones predict` skip what a store already holds, `ocr restore`
 skips a page whose ground truth is newer than its decision, `ocr blot` a page
 whose blot is newer than its ALTO. `zones blot` repaints unconditionally: skip
 policy there waits on the dependency graph, which is a sprint of its own.
 
 **Report by default; `--commit` writes.** It is the only write-enable, and it
-gates exactly the authored stores: `gt/`, `tei/`, `models/`, and the split and
-exemption sidecars. Derived output writes on invocation — crops, sheets, zoom,
-blots, `mz/` predictions, the `zones/` view, `review.html`, the assemble scratch
-— because there the write *is* the action and the same command rebuilds it.
-`proposal.json` is a working file of a live pass, kept with a `.prev` and a
-journal, and its editors write directly. The two interactive editors (`zones
-edit`, `ocr review`) save without `--commit` too: the save click in the
-browser is the human act the flag exists to demand, and a flag typed before the
-page was ever seen would attest nothing.
+gates every tracked store: `gt/` with its split and exemption sidecars, `llm/`,
+`edition/`, `rulings/`, `tei/patches/`, `data/`, `models/`, the readers' transcluded
+blocks — and `zones propose`, whose `mz/zones/` is a rule's. Derived output writes on
+invocation — the pages in `tei/`, crops, sheets, zoom, blots, `mz/` predictions,
+`review.html`, the assemble scratch — because there the write *is* the action and the
+same command rebuilds it. `proposal.json` is a working file of a live pass, kept with
+a `.prev` and a journal, and its editors write directly. The browser editors (`zones
+edit`, `ocr edit`, `ocr review`, `fig review`, `edition serve`) save without
+`--commit` too: the save click is the human act the flag exists to demand, and a flag
+typed before the page was ever seen would attest nothing.
 
 **Every derived raster says what made it, in the file.** The blots, the line and
 figure crops, the numbered page and every contact sheet carry their producer in a
@@ -65,16 +66,16 @@ PNG `tEXt` chunk — the same settings string an ALTO's `processingStepSettings`
 carries, written by `provenance.png_meta` and read back by `provenance.read_producers`,
 so `corpus provenance` counts a raster store exactly as it counts `tei/`. The
 record names the master it was cut from **and its digest**, and the store it was
-painted from: `ocr blot` paints from `gt/lines/` *or the view*, and a composite
+painted from: `ocr blot` paints from `gt/lines/` *or `mz/ocr/`*, and a composite
 of `#gt` and `#mz` lines that does not say which is a picture a human is asked to
 ratify against with no way to tell what it asserts. Not repeated per verb below.
 Link farms carry nothing of their own and need nothing — a symlink resolves to a
 master that is already stamped.
 
 **Exit codes.** `0` clean · `1` a documented gate failed · `2` usage error or a
-caught exception. Measurement never gates: `zones check --store mz`, `zones
-score`, `zones diff`, `zones paragraphs`, and everything under `find` and
-`lexicon` always exit 0.
+caught exception. Measurement never gates: `zones check --store mz`, `train
+score`, `zones diff`, `zones paragraphs`, everything under `find`, and every
+`lexicon` action that only reports always exit 0.
 
 **A closed set is written `{a,b,c}`, and the gate reads it.** One spelling, on
 flags and positionals alike, because `test_cli_surface` holds every
@@ -189,9 +190,10 @@ went through a subprocess and a pipe to arrive looking the same, and one that di
 not took the terminal from someone who had not asked. `-S` chops rather than
 wraps, which is what makes a wide table readable at all — columns stay aligned
 and you scroll sideways — and `-R` carries the colour through. Table mode only,
-so a pipe is unaffected. **`zones edit` and `ocr review` refuse it**: they print
-a URL and block on a server, and a URL inside a pager on a command that does not
-return is a URL nobody reads.
+so a pipe is unaffected. **The browser editors ignore it**: they print a URL and
+block on a server, and a URL inside a pager on a command that does not return is a
+URL nobody reads. So do the `train` actions and a few others marked
+`pageable=False` in `harness/cli/`.
 
 **`--json` swaps the serializer, not the payload** — except on `tei validate`
 and `tei header`, where it swaps a rendered human report for the structured
@@ -221,6 +223,14 @@ flags are contradictory the command **refuses** rather than preferring one —
 precedence standing in for rejection is what the one-tier CLI was retired for.
 A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
+
+**The four browser tools share one server.** `ocr review`, `zones edit`, `ocr
+edit` and `edition serve` are one process on four ports, 8731–8734, so `--port`
+names an editor's door onto it. A second invocation for the same text joins the
+running server, prints `(joined the running server)` and opens a tab; for another
+text it exits 2 naming both roots. **A leftover process holds every port, not just
+its own**, and the refusal says which editor is holding it. `harness/README.md` has
+how it is built.
 
 **Shell completion.** The parser is click (with `cloup`), so completion comes off
 the tree itself — every group, action, flag and closed choice set. Add to your
@@ -256,11 +266,11 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 
 ### tei generate [REF ...]
 **Does** builds the edition's TEI page into `tei/`, by rule — the join of the stores, which no one edits afterwards (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). Paragraph boundaries from the keyed `MainZone-P`/`MainZone-Continued` labels and from nothing else; `<pb n>` from the running title's folio; each ToC heading the printed folio opens here, and whose title a block prints at its front, marked `<milestone unit n resp="#mz">`; apparatus zones and caption lines dropped; a `DiscardZone` (printed, not transcribed) as `<gap reason="not transcribed" unit="line" quantity="N"/>`, closing the paragraph; `MarginTextZone-Notes` split at its printed markers, each note emitted at the foot with its `@n` and each printed marker in the prose wrapped in `<ref type="note" n resp="#mz">`; figures emitted as `<figure n><figDesc>` where their boxes sit; `MainZone-Quote` → `<quote>`; every ratified `tier1_terms` hit wrapped in place — where `rulings/languages/` or an alias rules its language, as `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>`, the language at its ruling's rank and the adjudicated glyphs at `#gt`, which `validate` re-derives from `gt/ocr/`; where nothing rules it, as `<foreign index="N">…</foreign>`, the language absent; every printed cross-reference marked as `<ref type n cRef resp="#mz">` over the numeral alone.
-**Reads** `gt/ocr/` (its lines in the order they are read), `gt/zones/`, `gt/lines/`, `gt/fig/` (geometry and captions both), `edition/toc.json`, `edition/authorities.json`, `edition/figure_numbers.json`, `data/opens.json` (the measured opening), the editor's rulings in `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/errata.md` and `rulings/occurrences.md` (`harness/rulings.py`), `tei/patches/`, the keying rules, the entity and lexicon stores and the language rulings in `rulings/languages/` — every one of them tracked, and no raster.
+**Reads** `gt/ocr/` (its lines in the order they are read), `gt/zones/`, `gt/lines/`, `gt/fig/` (geometry and captions both) — or `llm/`'s copy of the text, zones or figures where the text's manifest publishes them unreviewed — `edition/toc.json`, `edition/authorities.json`, `edition/figure_numbers.json`, `data/opens.json` (the measured opening), the editor's rulings in `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/errata.md`, `rulings/transpositions.md` and `rulings/occurrences.md` (`harness/rulings.py`), `tei/patches/`, the keying rules, the entity and lexicon stores and the language rulings in `rulings/languages/` — every one of them tracked, and no raster.
 **Writes** `tei/chukchi-PP-NNN.xml` — derived, gitignored — wherever the page built differs from the file on disk; `written: false, why: unchanged` where it does not.
 **Exit** 1 when any page could not be built, reported `written: false` with the verb that fixes it, the rest still built; 0 otherwise. `--all` is every page with text, so one whose zones are missing is refused by name; zones with no text yet are not asked for.
 **Note** **no `--commit`.** The conventions reserve it for the authored stores, and this writes a derived one: same inputs, same bytes. Nothing guards a page against regeneration, since nothing in it is anybody's work but the stores'.
-**Note** **a sweep reads the seven page-invariant stores once, not once a page.** `generate.Stores` carries them — the entity store and its two derived alias tables, the authority names, the printed sigla, the caption store, and the book's one text — and `build` constructs its own only when given none, so a single-page call is unchanged. It read all six per page until a profile of a full sweep put `entities.load` alone at **68% of the run**: 30 ms over 482 files, 691 times, 19,280 `parse` calls. Hoisting them took the corpus sweep from **50.1 s to 8.1 s**, output byte-identical over all 691 pages. Same act `tei validate` performs for `lookup.index` and the entity store, and for the same stated reason — the loop hoisting its own invariant, never a cache.
+**Note** **a sweep reads the stores that are the same on every page once, not once a page.** `generate.Stores` carries them, and `build` constructs its own only when given none, so a single-page call is unchanged. Read per page, `entities.load` alone was 68% of a full sweep. `tei validate` does the same for `lookup.index` and the entity store: the loop hoisting its own invariant, never a cache.
 **Note** **it authors nothing the stores already hold, and guesses nothing they do not.** Every judgement it cannot make leaves a comment naming itself — `unresolved zone (MainZone-Other)` for the catch-all that holds headings, tables, verse and captions alike; a note whose marker reads nowhere in the prose or reads in two places. A comment is answered by a row in the store that judges it, never by editing the page.
 **Note** **a heading is linked by joining the ToC to the folio the page prints, and the folio only chooses which title to look for.** `edition/toc.json` prints which folio opens each heading, the running title prints which folio this is, and where a block then begins with that heading's own title — word-sequence equality, anchored at the front of the block, set off by the compositor's own mark (`TITLE. — `, or the line end) — three printed witnesses agree and the milestone is a rule's. 126 of the 128 headings the ToC opens on a generated page link this way, with **no ambiguous case at all**: scoping to the folio is what removes the three titles the book prints twice (`Names`, `Anui Fair`, `Taboos`), which matching against the whole ToC has nothing mechanical to choose between. Not the ToC window's `starts_here`, which is keyed to a *predicted* folio; this is the printed one, and even so the heading on the page is the whole of the evidence a heading is there. A page whose folio zones hold text and no arabic folio says `ToC join did not run`, which is a finding about this page's inputs and not about the book. A page with no folio zone at all prints none (`1-359`, the map's Explanatory Note). It gets a bare `<pb/>`, opens no heading and asks nothing: the zones and lines are human-checked, so the absence is their record.
 **Note** **a head may run into the next one on a bare period, and only then.** `2-129` prints `CEREMONIALS OF ASIATIC ESKIMO. Ceremonial of Kaˊcak. — Among`, a section head and its first subsection's in one breath. A period ends every sentence in the book, so it sets a head off only where another ToC entry for that folio follows at once, and the chain must close on a real mark (`state._next_head`); `Wars. They were frequent.` stays a sentence.
@@ -278,16 +288,16 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 **Note** **the 1900 *Materials*' references to its own texts are marked too**: `type="text"` over the numeral of `№ 57` (and each of `№№ 2, 3, 18—20`), and `type="commentary"` over the `12` of `№ 4, прим. 12`, scoped `cRef="№ 4"` as a plate scopes a figure, since every text numbers its notes from 1. A `№` after a volume (`т. X, № 3`, `Tome III, №10`) is a journal issue and is not marked, nor a number past three digits (`№8712`, a document's); neither is the `стр.` after a text, a line in Section I and a folio in II–III. Both resolve through `/text/{n}` (`docs/edition.md`).
 **Note** **a figure is placed by its box, and the placement stands.** The box puts the figure on the right part of the right page; where the prose says "(Fig. 87, a)" is a `<ref type="figure">` the generator marks and the reading view resolves, so the two facts are recorded apart.
 **Note** **a cited name is linked to the work, on the printed citation form.** `Nelson` is a man and a book and the entity store says so, which is why `auto_forms` withholds a link to either. A page locator attached to a name is what a citation is, so `Nelson, pp. 27, 28` resolves to `source:nelson-1899`, and `Nelson. Fig. 22, b, shows a sled` links to `disambig:nelson` — the card listing both, which a form several entries claim gets on the first occurrence of each spelling on a page (`docs/edition.md`, "A contested form links to its disambiguation"). A cited occurrence does not spend that link. Two human-keyed tables must agree — `Authorities Quoted`'s printed sigla, and the `authority:` on a `source:` entry — and the work has to be an entity that already claims the form, so the rule chooses among the store's claims and never adds one. 123 citations resolve, 181 mentions stay prose, 5 refuse because the page prints a discriminator the store does not match. `harness/citations.py`, re-derived by `validate`.
-**Note** **the compositor's hyphen is closed where the corpus itself accounts for it**, and `hyphens_closed`/`hyphens_open` are the count. The join has always rejoined a broken word and always kept the hyphen it broke across, so `Chuk-chee`, `con-sidered` and `some-times` were set in the middle of sentences a reader was meant to read; the reason given was that a real compound hyphen falling at a line end is indistinguishable from a break, and nothing in the ALTO separates the two. Nothing in the ALTO had to. `gt/ocr/` sets the same words **away from a line end**, where the measure does not account for a hyphen, and that is a second witness: `sometimes` 316 times against `some-times` never, `seal-skin` 81 times against `sealskin` never. Each joined token is offered to that index twice, as it stands and with the cut closed, and the spelling ground truth sets **on some other page** wins. Over 717 pages: **958 closed, 219 confirmed as the book's own hyphen, 173 asked about** — 87% decided, against a rule that asked all of it. The two undecided shapes say which they are and name their counts, because "ambiguous" alone asks the reader to redo the measurement. **A token bearing an inventory glyph is refused before any count is read**: there U+002D is a licensed sort and closing one edits an inventory character, which no frequency table may license. A modern dictionary was the other candidate witness and is measurably worse — it deletes the hyphen from `new-born`, `seal-skin`, `ear-rings` and 18 more against 0 witnesses, and misses 99 proper names it has never heard of. So it decides only where the corpus sets **neither** spelling: there the hyphen closes if the closed form is a word, which leaves 106 asked about. **A word in Russian prose letters has the Russian dictionary for that floor** (`russian.lemma`, verdict `dictionary`), where the English one closes nothing: over the 1900 *Materials* 361 closed and 298 asked about (2026-12-25). A native form never reaches it, a particle the old spelling hyphenates («тотъ-же», "that same") is no joined word, and a capital inside the closed part is a compound of names («Восточно-Сибирскій», "East Siberian"). `detectors.resolve_break_hyphens`; `docs/decisions.md` has the measurement.
-**Note** **a name the compositor broke across a line is linked like any other.** The join keeps the hyphen it broke across, so `Chuk-` / `chee` arrives spelled as the store does not spell it — but a compositor's hyphen is the last thing before the measure ran out and the word's own is anywhere else, and the position is in the ALTO. Refusing the link on the ground that "nothing can tell that hyphen from the word's own" put 54 candidates over the corpus in front of readers and **not one sat anywhere but a line end**; the rule now writes 31 links and asks 4 questions, all 4 about forms that were ambiguous for their own reasons. A hyphen the store lacks sitting *mid-line* is still a candidate, and its comment names the two things it can be. `entities._explained_by_break`, one definition for six call sites; `docs/edition.md` has the reasoning.
+**Note** **the compositor's hyphen is closed where the corpus itself accounts for it**, and `hyphens_closed`/`hyphens_open` are the count. The text settles each word cut by a line end by how the book sets it elsewhere, then by a dictionary; what neither settles is asked about, and `rulings/hyphens.md` answers it (`text hyphens` lists them). A form in native notation is never closed by rule. `docs/text.md` has the steps, `docs/decisions.md` the measurement.
+**Note** **a name the compositor broke across a line is linked like any other.** A hyphen the store lacks sitting *mid-line* is still a candidate, and its comment names the two things it can be. `docs/edition.md` has the reasoning.
 **Note** **a cross-reference is marked here rather than found at serve time**, and it is the same act as an entity link: a rule reads printed text, applies a store a human keyed, and stamps `#mz` on what it wrote, which `validate` re-derives on every run. Scanned out of the served HTML, nothing would check it — and the failure it can produce is a *working* link to the wrong picture, the book restarting its figure numbering at 1 on every plate. What the mark holds is the scan (`@type`, `@n`, and the scoping `@cRef`) and never the resolution: which picture a number names is a join over `gt/fig/`, which moves. Another author's plate is not marked at all, on `edition/authorities.json`'s own names — `Sauer, Plate XIV` collides with this book's Plate XIV outright.
 
 **Note** **a page cross-reference is scanned on the deictic, not on the locator**, and it is the one kind that has to prove itself before the guard rather than after. 268 page locators are printed across the generated corpus and only about a quarter are this book's — the rest close a citation, and `p. 24` carries nothing for the authority guard to read: scanned permissively, 155 of the 268 survived it, and every survivor would have opened a real leaf of this book under prose that reads correctly there. So the *construction* is matched — a cue (`See`, `Compare`, `cf.`) opening its own clause and reaching the locator with nothing between — and anything richer prints plain, including page references that are this book's (`See Fig. 110, p. 190`, `Compare the Oˊnmɪlɪn Group, p. 26`). 71 marked, `type="page"` and no `@cRef`, resolving through `apparatus.folio_index` at serve time as every other folio link does. `harness/figrefs.py`'s `_PAGE_HEAD` has the measurement and the two near-misses that shaped the rule.
 **Note** **the `opens:` witness is transcribed, never derived from the label.** `zones opens --commit` measures the first prose line's indent off the raster into `data/opens.json` with the `gt/zones` digest it measured against, and this writes it after `<pb>` as `<!-- opens: VALUE (measured off the raster: data/opens.json) -->`. Deriving it from the zone label would leave `tei seam` comparing a value with itself; the label goes in as `<!-- zone-opens: … -->`, the *other* witness. A page never measured, or re-keyed since, gets no `opens:` and a comment saying so, and `validate` refuses it — a stale measurement would stand beside the label as a second opinion it no longer is.
 **Note** **a lang-less `<foreign>` is deliberate and is a `validate` error.** `tier1_terms` is a floor over inventory marks with no language awareness — it fires on a German surname carrying a combining diaeresis exactly as on a Chukchee form — so naming a language would be inferring one from the shape of a word. The wrap says only "a ratified token sits here", and the gate turns each into a question with two answers: rule the form's language in `rulings/languages/` and the generator writes the adjudicated glyphs at `#gt`, or rule it `none` because it was never a foreign form.
-**Note** **the page is a pure function of the tracked stores, and reads no raster.** `zones.paragraph_starts` reads first-line indents off the scan and used to split a keyed band it read as holding two paragraphs — a measurement adding structure on top of a human's assertion, in a file that recorded no difference between them; on `1-160` a speck of dirt in the gutter took the page's margin, every line then measured as indented, and 20 paragraphs appeared the keying never had. Reporting them as comments instead of cutting failed the same test one level up: every finding that check makes is answered by editing `gt/zones/`, so a ruling had nowhere to live and returned on every run, and the generated page depended on a derived, untracked tree — a fresh clone built *different TEI* from identical stores. The check is `zones paragraphs` now. What is left here depends on `gt/zones/`, `gt/ocr/`, `gt/fig/` and the entity stores, all tracked, so the same inputs give the same bytes.
+**Note** **the page is a pure function of the tracked stores, and reads no raster.** `zones.paragraph_starts` reads first-line indents off the scan and used to split a keyed band it read as holding two paragraphs — a measurement adding structure on top of a human's assertion, in a file that recorded no difference between them; on `1-160` a speck of dirt in the gutter took the page's margin, every line then measured as indented, and 20 paragraphs appeared the keying never had. Reporting them as comments instead of cutting failed the same test one level up: every finding that check makes is answered by editing `gt/zones/`, so a ruling had nowhere to live and returned on every run, and the generated page depended on a derived, untracked tree — a fresh clone built *different TEI* from identical stores. The check is `zones paragraphs` now. What is left here depends on the tracked stores **Reads** lists and nothing else, so the same inputs give the same bytes.
 ```
---all     every page holding both gt/ocr/ and gt/zones/
+--all     every page with text, one whose zones are missing refused by name
 --root --json --toon --pager
 ```
 
@@ -371,7 +381,7 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 
 ### tei context REF
 **Does** the whole per-page contract — everything about the page that is *not* in the page itself, which is `tei/` — and what `tei validate` checks the page against.
-**Reads** `tei/`, `gt/ocr/`, `gt/zones/`, `gt/fig/`, `data/*.json`. **`gt/ocr/` by name**, never `mz/ocr/`: a machine reading would arrive with nothing in the payload saying so.
+**Reads** `tei/`, `gt/ocr/`, `gt/zones/`, `gt/fig/`, `data/*.json`. **`gt/ocr/`**, or `llm/ocr/` where the text publishes its unreviewed reading, and never `mz/ocr/`: a machine reading would arrive with nothing in the payload saying so.
 **Writes** —
 **Exit** always 0.
 **Note** **`generated` is the page's path in `tei/`, and no copy of its text rides beside it**: a second copy of the text beside the file built from it is the two-witnesses-that-are-one hazard (`docs/decisions.md`, "Collation moved behind ground truth").
@@ -381,7 +391,7 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 **Note** **`toc_window_folio` names which witness centred the window**, `{folio, witness}` over `expected_folio` / `running_title` / `none`. `toc_window` filters ToC entries by distance from the folio. `expected_folio` centres it, a prediction from the preceding page in `tei/`; where that is null, as it is wherever the chain breaks, the page's own running title does — the page saying what page it is. **`expected_folio` is deliberately not filled from it**: that is the prediction, and writing this page's folio into it would manufacture the second witness and leave `<pb>` checked against itself. `witness` is what separates an empty window meaning "nothing near this folio" from one meaning "no folio to be near".
 **Note** `figures_on_page` is `{n, caption}` — one record per **printed figure**, `n` being the number the caption itself prints, which `validate` holds a page's `<figure n>` against. One per figure and not per box, because **the zone count is not the figure count in either direction** — `1-207` sets fig. 87 *a, b, c* in two boxes with `a` and `b` sharing one, and several boxes routinely tile one irregularly-shaped figure. `n` is null where the caption prints no number and where a figure has no caption at all (`3-006`, `3-007`); neither is an error and neither is referenced from the text.
 **Note** `tier1_terms` is `{index, line, text}` — the Tier-1 tokens on this page a human has already keyed, from `gt/ocr/` and never from `mz/`, each wrapped in place by `tei generate`. What counts as Tier-1 here is `detectors.NON_ENGLISH_HITS` (an inventory glyph or a straight apostrophe), not the inventory alone, which omits U+0027 — the spirant and pause mark, one keystroke from the U+2019 in `lookalikes`. The list is a **floor**: an unmarked ASCII inventory member (`c`, `s`, `j`, `x`) is undetectable and gets no handle, which costs little for a structural reason — what makes a token undetectable is having no marks, and what makes it dangerous to retype is having marks. One token per handle.
-**Note** `ocr_lines` is `{index, text}`, and **`index` is what `@facs` cites**. It carried the ALTO `@ID` as `line_id`, a currency no harness verb accepts: `ocr zoom --only` has always taken the index, so acting on a citation meant translating it by hand first. Neither form resolves as a TEI URI today — there is no `<facsimile>` in the corpus — so nothing conformant was given up.
+**Note** `ocr_lines` is `{index, text}`, and **`index` is what `@facs` cites**. It carried the ALTO `@ID` as `line_id`, a currency no harness verb accepts: `ocr zoom` has always taken the index, so acting on a citation meant translating it by hand first. Neither form resolves as a TEI URI today — there is no `<facsimile>` in the corpus — so nothing conformant was given up.
 **Note** the three zones that can carry a folio (`context.APPARATUS_ZONES`) leave `ocr_lines`, and `tei generate` drops them from the body — they arrive as `running_title` and as `<pb n>` instead, so the information is restructured rather than discarded. Out of `ocr_lines` for a sharper reason than the body's: that list is the set of `@facs` pointer targets, and a running head, a folio or a signature line is never in the TEI body, so citing one would be a mistake by construction. A **caption** line leaves the body only, since it stays citable. The same filter still scopes `detector_flags`, which is what keeps a hit on a running head out of a payload whose body will never contain one.
 **Note** **singular.** The payload is one page's whole contract, and every reader of it reads one page.
 ```
@@ -476,32 +486,6 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 **Writes** —
 **Exit** 1 on FAIL.
 **Note** `--json` swaps the rendered report for the structured verdict.
-
-**The four browser tools share one server.** `edition serve`, `zones edit`,
-`ocr edit` and `ocr review` are one FastAPI app in one process listening
-on four ports — 8731 review, 8732 zones, 8733 lines, 8734 edition — so `--port`
-names *this editor's door onto it* rather than a server of its own. **Each door
-admits one editor**: a request for another editor's prefix is refused with a 404
-naming the port that owns it, so a stale tab or a mistyped path cannot write
-through a tool nobody opened. Three consequences worth knowing at the command
-line:
-
-  * **A second invocation joins the running server** rather than failing on a
-    held port. It hands over its session — the itinerary, the queue, the walk —
-    prints `(joined the running server)` and opens a tab. Which is what the four
-    separate processes used to give for free, and what one process binding all
-    four ports would otherwise have taken away. **Only for the same text**: a
-    session carries its `--root`, and a server for another text refuses it, so
-    the invocation exits 2 naming both roots instead of serving one text's store
-    under the other's refs.
-  * **A leftover process holds every port, not just its own.** A `zones edit`
-    nobody stopped will refuse an `edition serve`, and says which port and which
-    editor is holding it. Exit 2, the usage-error code.
-  * **The handoff still crosses ports, and only it does.** A second invocation
-    posts its session to the *target* editor's port, so `/session/{editor}` is
-    exempt from the isolation above, along with `/stop` and `/static` — those
-    three belong to the process rather than to a page. Everything else is scoped
-    to the door it arrived at.
 **Note** `--schema` checks conformance too, as on `tei validate` and on by default. The header is a bare `<teiHeader>` and `teiCorpus` requires a `TEI` child, so there is no conformant container for it — it is wrapped in a minimal `<TEI>` **in memory** to be checkable, never on disk, since inventing a container there would settle the assembly scheme by accident. This found the first defect on its first run: `version="stock"` on `<application>`, where `teidata.versionNumber` is a pattern that does not match it, in a file read by hand more than once.
 ```
 --schema     also check the header is conformant TEI, wrapped in memory [on]
@@ -529,7 +513,7 @@ The one text of a book, built from its lines (`harness/text.py`; the design is
 ### text check [PP-NNN ...]
 **Does** the gate: puts each page's words back and compares them with its lines, so that every character printed is claimed once, in order. Lists every correction and transposition that could not be applied.
 **Reads** `gt/ocr/`, `gt/zones/`, `gt/fig/` (`llm/` where the text publishes it), `gt/lines/`, `rulings/`, the dictionaries, the entity names. **Writes** —. **Exit** 0 clean / 1 on a character unaccounted for or a correction refused.
-**Note** reads the whole book even for one page: how the book spells a word elsewhere decides a line-end hyphen. 10–20 s.
+**Note** reads the whole book even for one page: how the book spells a word elsewhere decides a line-end hyphen. Seconds, not milliseconds.
 ```
 --all  every page with a text
 --root --json --toon --pager
@@ -551,8 +535,9 @@ unless `--store gt` says otherwise, since every verb here is used while the page
 has only a machine reading — **plus the `gt/lines/` overlay**: a page's lines are
 the store's plus the boxes a human drew over ink the segmenter left unboxed. A
 line's `zone` is derived by containment against `gt/zones/` on every read; the
-ALTO carries no label. `restore` is the only action that writes `gt/ocr/`, under
-`--commit`; `edit` writes the overlay, and geometry only.
+ALTO carries no label. `restore` writes a page into `gt/ocr/`, and `split`, `move`
+and `box` amend one already there, all under `--commit`; `edit` writes the overlay,
+and geometry only.
 
 There was a read view, `ocr/`, resolving per page to the human file where there
 was one, and omitting `--store` read through it. It is gone: a reader that took
@@ -627,7 +612,7 @@ PATTERN          a Python regular expression, normalized to NFD before it compil
 **Writes** —
 **Exit** always 0.
 **Note** `--all` is the corpus dropped-line sweep, at a raster read per page, over the `--store` store — `mz/ocr/` by default, which is where the lines are while the loop runs. This verb neither gates nor publishes a rate; `ocr publish` gates on the bands that look like print.
-**Note** each band reports the `zone` containing it, or empty for none, resolved by overlap against `gt/zones/`. A page with no zoning yields no containment and every band reads out-of-zone — the honest degradation, not a gate; it is `ocr edit` that requires zoning, not this.
+**Note** each band reports the `zone` containing it, or empty for none, resolved by overlap against `gt/zones/` (or `llm/zones/`, where the text publishes them). A page with no zoning yields no containment and every band reads out-of-zone — the honest degradation, not a gate; it is `ocr edit` that requires zoning, not this.
 **Note** **authority runs downstream only, and `layer` names whichever ruled.** Zoning is the first stage of accounting for the page's ink and recognition is the last — `ocr blot` over a finished page should leave a blank leaf — so `gt/lines/_ink_exempt.json` settles any band, in a zone or not, while `gt/zones/_ink_exempt.json` settles only what is already outside every zone. The upstream direction stays shut: one file used to serve both, so a band ruled "scanner smudge" while zoning — a claim about what the *zoning* need not cover — also stopped this check from ever reporting that strip again, and a folio dropped inside a `RunningTitleZone` is what that hid. Routing *both* directions by zone was the opposite error and left bands no editor could reach, since the two checks do not see the same ink: `zones.uncovered_ink` masks coverage by row, this masks by box, so a band beside a zone rather than below it is visible only here. `1-034`'s two were ruled in `ocr edit` and sat inert with nothing saying so.
 **Note** **Flagged, never suppressed** — an exempted band still reports, carrying `exempted`, its `note` and its `layer`, because dropping it would make this the one place a wrong call could hide. Earlier this verb read no ruling at all, and an OCR-side reader re-adjudicated from the raster a band a human had already settled.
 **Note** a **corrected** band is the one thing that does drop out, since the box now covers the ink — so a `pages_corrected` table reports each correction with its zone, position, size and whether anything is keyed in it. Without it a page that has been worked and a page nobody has opened both report nothing, and silence is what this detector exists to break. **The row carries geometry because a count sends the reader hunting**: it reported `corrections: 1` and nothing more, so `1-039`'s reader knew a box existed but not where, and spent half its zooms crossing the page for a line the store could have named — reading the renderer's own index label as printed ink on the way. `keyed: ""` is a box waiting to be read; the zone usually says what it is, and a narrow correction in `RunningTitleZone` is a folio.
@@ -732,7 +717,7 @@ PATTERN          a Python regular expression, normalized to NFD before it compil
 **Writes** `review/PP-NNN/crops/` (derived), or `--out`.
 **Exit** always 0; exit 2 for `--out` with more than one ref, since one destination cannot hold two pages' images without the second overwriting the first.
 **Note** **a line with a `covered_by` ruling is cropped wide**: across the print space, over the ruled span as well as its box, since the ruling says the box does not hold all the line's ink. `ocr review` cuts its crops the same way. Cut from the box alone, `1-363`'s footnote 1 showed the editor three of its nine words. A crop is recut when `gt/lines/_ink_exempt.json` is newer than it.
-**Note** **no `--all`, deliberately.** Crops are expensive in time and disk and are written per page by a pass that is working on that page; a corpus form would be a great many bytes nobody asked for. `zones delete` and `ocr sheets` carry the same declared absence, and `test_cli_surface.py` holds all six by name.
+**Note** **no `--all`, deliberately.** Crops are expensive in time and disk and are written per page by a pass that is working on that page; a corpus form would be a great many bytes nobody asked for. `zones delete` and `ocr sheets` carry the same declared absence, and `test_cli_surface.py` holds each by name.
 ```
 --store {gt,mz}  which store to read [mz]
 --out PATH  write elsewhere; also suppresses the page.png link [review/PP-NNN/crops]
@@ -802,7 +787,7 @@ Every page is checked before any is queued, and its block is rendered and thrown
 **Reads** the `--store` store, `scans/`.
 **Writes** `review/PP-NNN/numbered.png` (derived), or `--out`.
 **Exit** always 0; exit 2 for `--out` with more than one ref.
-**Note** no `--all`, for `crops`' reason. The label is the **index**, the identity `sheets`, `zoom --only`, `proposal.json` and `restore` all join on — so the numbers are legitimately not consecutive down the page, and that is the tell `harness/README.md`'s caller invariants describe rather than a fault here. A page composite is delivered to a reader at about 0.64× whatever is sent, whatever its size, which is why `--font` is large and why this rung cannot answer a question about one mark: escalate to `sheets --only`, then `zoom --only`.
+**Note** no `--all`, for `crops`' reason. The label is the **index**, the identity `sheets`, `zoom`, `proposal.json` and `restore` all join on — so the numbers are legitimately not consecutive down the page, and that is the tell `harness/README.md`'s caller invariants describe rather than a fault here. A page composite is delivered to a reader at about 0.64× whatever is sent, whatever its size, which is why `--font` is large and why this rung cannot answer a question about one mark: escalate to `sheets` on the doubted lines, then `zoom`.
 ```
 --store {gt,mz}  which store to read [mz]
 --gutter N    px added left of the page for the labels [160]
@@ -860,7 +845,7 @@ Every page is checked before any is queued, and its block is rendered and thrown
 
 **A span is widened, never obeyed literally, and that is deliberate.** A strip is a fixed `window` of source pixels and the sheet is padded to `--client-w` regardless, so a span narrower than one strip renders inside white space you have already paid for. It is therefore expanded symmetrically to fill the window — sliding rather than shrinking at a line edge — and then both edges snap outward to the nearest blank pixel column, bounded, so **no glyph is ever cut**. The rendered span, not the requested one, is what the label and filename record: two requests that widen onto the same region are one picture and must share one file.
 
-This exists because clipping does not cost a bad image, it costs a *re-call*. `2-134` took ten zoom invocations, most of them the same doubt re-aimed after the previous span cut the word in half. Widening absorbs a few points of aiming error for free; it cannot absorb twenty, and a doubt that needs *locating* rather than resolving belongs at `ocr sheets --only`.
+This exists because clipping does not cost a bad image, it costs a *re-call*. `2-134` took ten zoom invocations, most of them the same doubt re-aimed after the previous span cut the word in half. Widening absorbs a few points of aiming error for free; it cannot absorb twenty, and a doubt that needs *locating* rather than resolving belongs at `ocr sheets`.
 
 **`@P` names one point and is the form to reach for; `@LO-HI` names a range.** A range asks for two numbers about a word whose extent the caller cannot see yet, and the second number is the one that goes wrong: a span too narrow is widened to the window anyway, and a span off-centre misses and costs a re-call. `1-041`'s reader spent three crops framing one word — `23@45-65`, then `23@70-90`, then `23@60-75` — where `23@60` is one. A point asks only where the word *is*, which is the part a reader can actually see from a composite, and the window is a fixed width of source pixels regardless. A range narrower than one crop is reported back as such, with the figure it was widened to.
 
@@ -868,7 +853,7 @@ This exists because clipping does not cost a bad image, it costs a *re-call*. `2
 
 **`@LO-HI` names a percentage of the line's width, and it is where the saving at this rung is.** A doubt is about a mark, not a line, and a mark is a few percent of a full measure — `3-063`'s footnote openers sat in the first characters of their lines, so `42-43` rendered four strips apiece of which three bore on nothing, where `42-43@0-25` renders one each. Percentages, not pixels: the caller is reading a report, not measuring a raster, and a pixel span would demand a measurement nobody has taken. **One line may be named at several places and renders one crop each** — `1@0 1@100` is a line's two ends, one call. That was refused for a while on the ground that unioning two spans returns the whole-line hull, which is true of a union and was the wrong conclusion: two places are two pictures, nothing is merged, and three readers in one batch each typed exactly this and were told to pick one and come back. A whole-line request absorbs the places on that line, since it already contains them. `ocr sheets` refuses a span outright — it shows whole lines and has nowhere to honour one.
 
-Each sheet is named for the lines it holds and the settings that drew them — `zoom2-26-27.png` is lines 26–27 at `--zoom 2`, `s` marks `--smooth`, and a line whose strips straddle two sheets takes a `-b` suffix. **Two selections over one page therefore cannot overwrite each other**, and an overlapping selection reuses the sheet it already agrees with. They could: sheets were numbered `-001` upward per call, so a second `--only` replaced the first's images while the first's returned index went on naming them — three parallel calls yielded one call's pictures and three reports of them. Finer overrides (`--window`, `--overlap`, `--client-w`, `--height`) are *not* in the name and do reuse it.
+Each sheet is named for the lines it holds and the settings that drew them — `zoom2-26-27.png` is lines 26–27 at `--zoom 2`, `s` marks `--smooth`, and a line whose strips straddle two sheets takes a `-b` suffix. **Two selections over one page therefore cannot overwrite each other**, and an overlapping selection reuses the sheet it already agrees with. They could: sheets were numbered `-001` upward per call, so a second selection replaced the first's images while the first's returned index went on naming them — three parallel calls yielded one call's pictures and three reports of them. Finer overrides (`--window`, `--overlap`, `--client-w`, `--height`) are *not* in the name and do reuse it.
 
 **A text with a glyph key gets it under every sheet** (`ocr key`), at the sheet's own scale and inside `--height`, which is why the capacity line counts it. At 2× that is the key's `default` sets, one row; at 4× nothing unless `--key` names a set, since each set is then a row to itself. The key is what made the 4× warning's "not a comparison" too broad: the rule is against comparing one unsettled glyph with another, and a ratified print of the letter is not one.
 ```
@@ -930,7 +915,7 @@ Each sheet is named for the lines it holds and the settings that drew them — `
 --spans   every span individually, not grouped by class
 --all     every page with a proposal and no decision
 --store {gt,mz}  which store to read [mz — the diff needs an independent
-                 witness, and the view is not one once the page has ground truth]
+                 witness, and gt is the proposal's own once it is restored]
 --root --json --toon --pager
 ```
 
@@ -947,13 +932,13 @@ Each line carries a **`+ note` button** and, once asked for, a note field: the a
 
 **The three flags decide where a page starts; the page itself carries live steppers.** Size and box height move without a reload and persist per browser, because the right size for a face is something you find by looking at it beside a crop rather than by predicting it at a command line — and Brill runs small for its em, which is why a face change alone was not enough. `reset` returns to the values the server was started with, not to a constant, so it never quietly undoes a flag. `--box-lines` is a floor: the box still autogrows past it.
 
-**`--issues` is the one mode that merges pages into one document, and it is a patch tool.** It takes a worklist — `PP-NNN:LINE issue text` per line, from a path or from stdin for `-`, `#` comments skipped — and serves every listed line on one page, each with its issue, its crop, and a read-only context line either side in reading order. It is the fourth way of naming a work-list and is refused alongside refs, `--all` or `--itinerary`. Three things hold it to the invariant it crosses. **It saves whole or not at all**: a payload short of the list is refused, so a half-filled form cannot leave some lines patched and the rest silently as they were. **Every listed line needs a ruling** — a note, not a text edit; the reading arrives pre-filled and most flagged lines will not need it changed, so what a flag actually owes is a verdict, and *that's fine* is a finding rather than a non-answer (two quick buttons fill the commonest two, and the text stays editable afterwards). **Each field carries the prior text the server sent it**, and a save whose prior no longer matches the store is refused naming both — which is what catches the incident the one-page-at-a-time rule exists for, a browser restoring textareas *by position* after a crash, where naming the ref in the payload does not, since a positional refill lands in fields whose server-rendered labels never moved. It **patches only**: a ref with no `decision.json` is refused at the command line rather than at the save, because merging a few edited lines over a proposal would write every *unlisted* line as though a human had read it — outside a `prose_stands` text, where `--doubts` (below) says why the list may come first. The write still goes through the ordinary decision path with the ref's whole line set, so `restore`'s "refuses on any missing line" stays true and `edited` is still computed against the proposal.
+**`--issues` is the one mode that merges pages into one document, and it is a patch tool.** It takes a worklist — `PP-NNN:LINE issue text` per line, from a path or from stdin for `-`, `#` comments skipped — and serves every listed line on one page, each with its issue, its crop, and a read-only context line either side in reading order. It is a third way of naming a work-list and is refused alongside refs or `--all`. Three things hold it to the invariant it crosses. **It saves whole or not at all**: a payload short of the list is refused, so a half-filled form cannot leave some lines patched and the rest silently as they were. **Every listed line needs a ruling** — a note, not a text edit; the reading arrives pre-filled and most flagged lines will not need it changed, so what a flag actually owes is a verdict, and *that's fine* is a finding rather than a non-answer (two quick buttons fill the commonest two, and the text stays editable afterwards). **Each field carries the prior text the server sent it**, and a save whose prior no longer matches the store is refused naming both — which is what catches the incident the one-page-at-a-time rule exists for, a browser restoring textareas *by position* after a crash, where naming the ref in the payload does not, since a positional refill lands in fields whose server-rendered labels never moved. It **patches only**: a ref with no `decision.json` is refused at the command line rather than at the save, because merging a few edited lines over a proposal would write every *unlisted* line as though a human had read it — outside a `prose_stands` text, where `--doubts` (below) says why the list may come first. The write still goes through the ordinary decision path with the ref's whole line set, so `restore`'s "refuses on any missing line" stays true and `edited` is still computed against the proposal.
 
 **Under a text's `prose_stands` the page's queue is what does not stand** (`restore`'s rule, below): each line listing a native form, carrying a `doubt`, or holding a letter outside the prose alphabet, badged with which, and alt-j / alt-k walk those. Prose that stands is shown dimmed without its crop and **is posted with nothing**, since `decision.json` records human acts alone. `overrule` makes a standing line one to decide, saved as the editor's from then on, and a decided line renders as decided. A page where every line stands has nothing to save, and restore takes it on its reading.
 
 **The keyboard is the text's**, `config/keyboard.json` (the text's, else its workspace's, whole): `keys` binds what a key types in kbd mode (ctrl-space), `palette` the panel's buttons, each showing its key. The workspace's is *The Chukchee*'s Latin notation; the 1900 *Materials* holds a phonetic Cyrillic one with the pre-1918 letters and its notation's. A text with neither file refuses to render rather than borrowing a layout, and a bound glyph no button shows is refused.
 
-**`--doubts` is the issue list a batch's readers already wrote**, and under `prose_stands` it runs *before* the page review rather than after it. Its issues are every `doubt`-class line of the named pages (`review.doubt_items`), each headed by the reader's note, so a doubt is ruled with its own question in front of it instead of being carried in memory through a page read in its natural flow (the editor, 2026-11-21). The patch-only refusal is lifted there and nowhere else: a decision under `prose_stands` holds only lines a human ruled on, so a file of the listed lines claims nothing about the rest. It is written **`partial`** (`review.is_partial`), which `adjudicated` reads as not finished, `--all` re-queues, and `restore` refuses, until the page review posts the page whole and the mark goes with that save. The doubt pass's rulings show in the page review as decided, notes open.
+**`--doubts` is the issue list a batch's readers already wrote**, and under `prose_stands` it runs *before* the page review rather than after it. Its issues are every `doubt`-class line of the named pages (`review.doubt_items`), each headed by the reader's note, so a doubt is ruled with its own question in front of it instead of being carried in memory through a page read in its natural flow (the editor, 2026-11-21). The patch-only refusal is lifted there, and where the text publishes its unreviewed reading (`readings_publish`): a decision under `prose_stands` holds only lines a human ruled on, so a file of the listed lines claims nothing about the rest. It is written **`partial`** (`review.is_partial`), which `adjudicated` reads as not finished, `--all` re-queues, and `restore` refuses, until the page review posts the page whole and the mark goes with that save. The doubt pass's rulings show in the page review as decided, notes open.
 
 The header links to the **full page scan**, new tab — the crops say what a line sets and cannot say what is around it, which is what settling a speck or a dropped line needs. Served from `/scan/<ref>`, scoped to the session's refs like `/p/`; `--html` writes a relative path to `scans/` instead, since a browser will not follow `file://` from an http origin.
 ```
@@ -970,7 +955,7 @@ The header links to the **full page scan**, new tab — the crops say what a lin
 --font-size PX  entry text size [24]
 --box-lines N   lines a box holds before it grows — a floor, not a cap [1]
 --store {gt,mz}  which store to read [mz — the bare diff needs an independent
-                 witness, and the view is not one once the page has ground truth]
+                 witness, and gt is the proposal's own once it is restored]
 --root --json --toon --pager
 ```
 
@@ -981,7 +966,7 @@ The header links to the **full page scan**, new tab — the crops say what a lin
 **Note** **a partial decision is refused** (`review.is_partial`, written by `ocr review --doubts`): it holds a doubt pass's lines, and the page has not been reviewed whole. `--all` skips it with that reason.
 **Note** **a line in a `DiscardZone` is written empty and needs no decision**: the edition does not transcribe it, and the zone is the record of why. A decision giving one text is refused (exit 2), since either the zone or the text is wrong.
 **Note** **under `prose_stands` in `project.json`, plain prose needs no decision.** That field is the editor's ruling, in words, that the text's prose may reach ground truth on a model's reading; only the 1900 *Materials* carries it. A proposal line stands when it lists no `native` form, carries no `doubt` note, and has only letters of the text's `prose_alphabet` (capital roman numerals excepted). Every other line still needs a decision, and a decision always overrides a standing line. `stood` lists the lines that went in on the reading. It is derived from the proposal and the rules on every run and stored nowhere, so `decision.json` stays a record of human acts alone. Under `--all`, a page with no decision is restored once every one of its lines stands, and its proposal's mtime is the one the skip test compares.
-**Note** **each line's text goes to the store that line came from.** A page's lines are the ALTO's plus `gt/lines/`'s, so this — still the only writer of ground-truth *text* — has two files to write: the ALTO's own lines by position, a correction by its `corr_` id, since the fragment is ordered by geometry and a box may have been nudged since. `gt/ocr/` never gains the corrected line; a second copy would be two records of one line, free to disagree. A correction with no decision is a partial restore exactly as an unadjudicated ALTO line is.
+**Note** **each line's text goes to the store that line came from.** A page's lines are the ALTO's plus `gt/lines/`'s: the ALTO's own are matched by position, a correction by its `corr_` id, since the fragment is ordered by geometry and a box may have been nudged since. The correction moves into `gt/ocr/` and out of `gt/lines/` in one write, since two records of one line would be free to disagree. A correction with no decision is a partial restore exactly as an unadjudicated ALTO line is.
 **Exit** 0 when it runs — `geometry_drift` and `text_mismatch` are reported, not gated. It **refuses** in these cases, none of them a judgement to weigh (exit 2 for named pages; under `--all` the page is listed under `refused`, the rest are written, and the exit is 1): print no line holds, on a page with no human decision at all (`ocr publish`'s note); no decisions at all; **any line without one**; **any decision without a line** — a key past the page's last index is text with no box, which the write loop and the correction join used to drop in silence, and which `proposal check` used to flag at the reader, whose remedy it never was; a line without exactly one `String`; an unlicensed mark in the adjudicated text (§2.6).
 
 **A revision is a whole-page act, and the second refusal is why.** `decision.json` must cover every line, so there is no path that edits one word of a finished page: revising `gt/ocr/` means a `proposal.json` for the whole page, adjudicated, then `restore --force`. That is deliberate — a partial write is ground truth with invisible holes — but it means a page carrying ground truth and **no proposal** cannot enter the loop at all. `2-030` was in that state, adjudicated by the eScriptorium route before this pass existed, until it was read through in 2026-08; every page in `gt/ocr/` has a proposal now. The constraint stands whether or not anything is currently caught by it.
@@ -1053,7 +1038,7 @@ Opcodes come from difflib over **NFD** text, so a dropped combining mark ranks a
 ### ocr clean [REF ...]
 **Does** removes a page's derived working files, leaving `proposal.json` and `decision.json` and the `page.png` link.
 **Reads** `review/PP-NNN/`.
-**Writes** deletes `crops/`, `sheets/`, `zoom/`, `review.html`.
+**Writes** deletes `crops/`, `sheets/`, `zoom/`, `numbered.png`, `review.html`.
 **Exit** always 0.
 **Note** no `--commit`, `--all` included: it removes only derived, regenerable output, which is the same reason `crops` writes without one. The verb that deletes an *authored* file is `zones delete`, and that one has no `--all` at all.
 ```
@@ -1076,14 +1061,14 @@ Opcodes come from difflib over **NFD** text, so a dropped combining mark ranks a
 **Note** the sweep runs **4 workers by default**, not `MAX_WORKERS`: `min(process_cpu_count(), 4)`, then capped by free VRAM at ~1.6 GB a worker. A `--jobs` you type wins outright, including one that will not fit. Measured over 8 pages: 14.16 s/page serial, 5.14 with four processes.
 **Note** **several named refs go through the sweep, not a loop over the single-page form** — both models load once, which is most of the cost (~25 s standalone against ~17 s each in one process), and that is the whole reason to name them together. The single-page override travels with them: a named ref means *that page* even where a human ruled it exempt, so a named plate is refused loudly rather than dropped in silence by the command that named it. `--all` is the other case and there the exempt ruling holds.
 ```
---all            every page with zones
+--all            every scan not ruled a leaf that is no text page
 --force          re-run over pages already in mz/ocr/ [off] — the file records both
                  models' sha256, the store's only witness to what produced it
---itinerary LST  recognize over a work-list [every page with zones]
+--itinerary LST  recognize over a work-list instead of refs or --all
 --seg-model PATH baseline segmentation model [models/blla.mlmodel]
 --rec-model PATH recognition model [models/catmus-print-fondue-large.mlmodel]
 --device DEV     torch device [auto]
---jobs N         worker **processes**; 1 keeps the single-process path [cores, capped by free VRAM]
+--jobs N         worker **processes**; 1 keeps the single-process path [4 at most, capped by cores and free VRAM]
 --root --json --toon --pager
 ```
 
@@ -1104,7 +1089,7 @@ Opcodes come from difflib over **NFD** text, so a dropped combining mark ranks a
 ### ocr pair [REF ...]
 **Does** pairs each master page with its page in a witness copy by the two text layers' words (`witness.PAGE_MIN`, `MARGIN`, `WINDOW`), never by index: copy B of the 1900 *Materials* is cropped differently and scanned two pages twice. A page whose best two candidates lie within `MARGIN` is **named under `ambiguous`, never chosen**, and is settled by the editor in the witness's `map` in `project.json` (`{"1-058": 60}`); a ruled page is taken as given and scored for the record. A page with too few words to pair on is `empty`.
 **Reads** `pdfs/` (the master), the witness's PDF, `project.json`'s `witnesses`.
-**Writes** `data/witness-b.json` under `--commit`, with the method and the witness PDF's sha256; `--commit` wants `--all`, since the receipt is the whole pairing.
+**Writes** `data/witness-b.json` (named for the witness's own id) under `--commit`, with the method and the witness PDF's sha256; `--commit` wants `--all`, since the receipt is the whole pairing.
 **Exit** 0 — measurement; an ambiguous or unmatched page is reported, not a failure. 2 for an undeclared witness or a ruling past the PDF's end.
 ```
 --witness ID   the witness's id in project.json (required)
@@ -1387,8 +1372,9 @@ how a human looks at either.
 `save_zones` takes no store argument at all, so writes cannot name anywhere but
 `gt/zones/`. The only route from `mz/` to `gt/` is a human in the editor.
 
-The sidecars are `gt/`-only and take no store: the three split lists,
-`_rule_exempt.json`, `_ink_exempt.json`, `_ink_cache.json`. They record
+The sidecars are `gt/`-only and take no store: the split lists (train, eval, and one
+per kind of leaf), `_rule_exempt.json`, `_ink_exempt.json`, `_para_exempt.json`,
+`_ink_cache.json`. They record
 judgements about *pages*, and there is no such thing as the machine store's
 opinion of which pages are held out.
 
@@ -1659,7 +1645,7 @@ entry.
 **Does** scaffolds an entry at `status: proposed`, named by the form's address (`addresses.lexicon_name`): the same `<stem>-<hash8>` its card is served at.
 **Reads** `edition/lexicon/`. **Writes** `edition/lexicon/<stem>-<hash8>.md`, with `--commit`.
 **Exit** 0, or 1 if the file exists.
-**Note** the name is **not** the key, and nobody chooses it. Over the corpus's 609 attested forms `handle_key` yields 23 pairs differing only in case (`Aiˊwan`/`aiˊwan` → `Ai'wan`/`ai'wan`), two keys that a case-insensitive filesystem collapses to one file, and 34 keys containing `:`. An address is lowercase and colon-free, and its hash keeps such a pair two files on any disk.
+**Note** the name is **not** the key, and nobody chooses it. `handle_key` yields pairs differing only in case (`Aiˊwan`/`aiˊwan` → `Ai'wan`/`ai'wan`), which a case-insensitive filesystem collapses to one file, and keys containing `:`. An address is lowercase and colon-free, and its hash keeps such a pair two files on any disk.
 **Note** `--see` is a pointer and never a claim that two forms are one word. The book sets `Čeˊwɪn` and `Čeˊwin`, and `config/marks_exempt.json` rules that ambiguity real; nothing in this store overrides that ruling.
 ```
 --see FORM       another form in the store this one points at
@@ -1670,7 +1656,7 @@ entry.
 ### lexicon check
 **Does** the store gate: every file parses, every identity is unique, every file is named by its heading's address, every `see:` resolves, and every `counterpart:` names a ratified form of the other text (`lexicon link`).
 **Reads** `edition/lexicon/`. **Writes** — **Exit** 1 on any defect.
-**Note** a form `handle_key` cannot spell is **reported, never fatal**. Three of the corpus's 609 carry a character outside the inventory (`Kereˊt-kun’s`, `□ña`). The entry is fine and has its address; what it has not got is a typeable key, so `lexicon lookup` cannot reach it by one.
+**Note** a form `handle_key` cannot spell is **reported, never fatal**. A few carry a character outside the inventory (`Kereˊt-kun’s`, `□ña`). The entry is fine and has its address; what it has not got is a typeable key, so `lexicon lookup` cannot reach it by one.
 ```
 --root --json --toon --pager
 ```
@@ -1683,7 +1669,7 @@ entry.
 ```
 --all      every page gt/ocr/ holds, and every leaf with a caption
 --size N   forms per batch [50]
---batch K  emit batch K only, 1-based; the summary counts them all [all]
+--batch K  emit batch K's forms, 1-based [none — the summary alone, which counts them all]
 --glosses  the gloss pass's worklist instead of the language pass's
 --root --json --toon --pager
 ```
@@ -1701,7 +1687,7 @@ entry.
 
 ### lexicon show FORM...
 **Does** whole records, the editor's note included.
-**Reads** `edition/lexicon/`. **Writes** — **Exit** 0, or 1 if a named form is not in the store.
+**Reads** `edition/lexicon/`. **Writes** — **Exit** 0, or 2 if a named form is not in the store.
 ```
 --root --json --toon --pager
 ```
@@ -1804,7 +1790,7 @@ FORM...        a keyed form, NFD or not; several are several rows
 **Note** rows are graded. `myth` is Bogoras's own account of his notation in the front matter to *Chukchee Mythology* (1910); `key` is the printed key at Part 1 p. 10, which supplies the unmarked ASCII sorts that account does not reach (`c` is English *sh*, `j` is French *jour*, `x` is *Bach*) and the seventh member of the palatalization series. A row whose source gives two values (`g̣` is ɣ ~ ɡ) emits the first and names itself in `hedged` rather than the choice being made by which value looked better.
 **Note** **five sorts have no row on purpose** — `š`, `ë`, `ṛ`, `ḷ` and plain `g`. Each has a *gloss* in the p. 10 key and no IPA value, and turning "like *a* in *make*" into a symbol is a judgement rather than a lookup. They fall through, are named in `unresolved`, and `--partial` is the worklist. Likewise U+0027, which is both the spirant and the pause mark and which `keying_spec.md` says outright not to propose: it is refused rather than read in one direction for the sake of a complete-looking answer.
 **Note** stress is dropped. U+02CA follows the stressed vowel where IPA's `ˈ` precedes the stressed *syllable*, so placing it needs syllabification and any rule for that is a guess. It still does work on the way out: `au` is one diphthong and `aˊu` is two vowels, because longest match sees the mark between them.
-**Note** 580 of the corpus's 609 native forms resolve completely. Of the 29 that do not, 6 are the bare `g` above, 6 are European names inside a Tier-1 span (`Nordenskiöld`, `Lütke`), 15 carry `ṛ`/`ḷ`/`š`, and 2 carry a curly apostrophe — which the Tier-1 ASCII policy forbids and which is a ground-truth defect rather than a gap here.
+**Note** nearly every native form resolves completely (1,520 of 1,559 on 2026-12-26). What does not is the bare `g` above, a European name inside a Tier-1 span (`Nordenskiöld`, `Lütke`), a form carrying `ṛ`/`ḷ`/`š`, or one carrying a curly apostrophe — which the Tier-1 ASCII policy forbids and which is a ground-truth defect rather than a gap here.
 
 ### lexicon marks
 **Does** bare-vs-marked frequency per base letter — is a bare `g` or a dotted `g̣` the likelier reading, prior to the raster.
@@ -1876,11 +1862,11 @@ class lives twice — as the directory and as the first half of the heading — 
 `check` compares them, because a file whose role lives only in its directory
 name is the shape that cost this project 18 pages.
 
-Human-authored and tracked, so `--commit` gates the two actions that write.
+Human-authored and tracked, so `--commit` gates every action that writes.
 
 ### entity alias ID FORM
 **Does** add one alias row to an entry that exists. The form may be given as a **lexicon handle in braces** — `{Kulu'c^i}` — which is expanded to the ratified form the corpus prints; a literal form is normalized to NFD and otherwise trusted. Parses the file before writing, so a bad `--lang` or a duplicate form fails as a message.
-**Reads** `edition/entities/`, `tei/` when the new form is rule-linkable, and the lexicon index only when the form is braced. **Writes** the entry, and under `--commit` every page holding the form unlinked, regenerated. **Exit** 0, or 1 on a refusal.
+**Reads** `edition/entities/`, `tei/` when the new form is rule-linkable, and the lexicon index only when the form is braced. **Writes** the entry, and under `--commit` every page holding the form unlinked, regenerated. **Exit** 0, or 2 on a refusal.
 ```
 --lang CODE  the language the form is a name in, from `harness/langs.py`. Omitted means unstated, which most of the store says and which is a different claim from a wrong code
 --auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]. On a ratified entry `yes` and `once` license a link, so the corpus pass runs
@@ -1902,7 +1888,7 @@ Human-authored and tracked, so `--commit` gates the two actions that write.
 ### entity new ID
 **Does** scaffold an entry at `status: proposed`. Nothing mints one ratified — a form a rule may link has to have been read by a human first, and `entity ratify` is that act. Parses the result before writing, so a bad `--within` fails as a message rather than as a file.
 **Reads** — **Writes** `edition/entities/<class>/<slug>.md` under `--commit`. **Exit** 0, or 1 if the entry already exists.
-**Note** **there is no `--since`.** Both stores carried one — the page whose reading prompted the entry — required on the argument that an apparatus store which cannot be traced back to a page is unauditable. That argument was right and its answer got better: the card derives *every* page the entry is attested on, from the corpus, on every load. **A `since:` is satisfied by typing a plausible ref and a derived attestation list is not**, so the field was the weaker witness while keeping out entries the book plainly contains whose attesting page is among the 558 not yet transcribed. `entity occurrences --all` is where an unwitnessed entry shows now, as a row reading 0 and 0.
+**Note** **there is no `--since`.** Both stores carried one — the page whose reading prompted the entry — required on the argument that an apparatus store which cannot be traced back to a page is unauditable. That argument was right and its answer got better: the card derives *every* page the entry is attested on, from the corpus, on every load. **A `since:` is satisfied by typing a plausible ref and a derived attestation list is not**, so the field was the weaker witness while keeping out entries the book plainly contains whose attesting page is not transcribed yet. `entity occurrences --all` is where an unwitnessed entry shows now, as a row reading 0 and 0.
 ```
 --canonical NAME  the display name, written into the heading. Not an alias unless you also pass it as one. Required
 --alias FORM  a form that means this entity, added at `auto: no`. Repeatable. Raising one to `auto: once` or `auto: yes` is a separate act, in the file or the browser, because it licenses a link nobody will be asked about. A native form is the NFD surface spelling, never a lexicon handle key — the key is an address, not a spelling
@@ -1944,22 +1930,22 @@ Human-authored and tracked, so `--commit` gates the two actions that write.
 ```
 
 ### entity list
-**Does** every entry — id, status, canonical name, alias and auto-alias counts, and the page that prompted it. Proposed first: the list is read as a worklist more often than as a census.
+**Does** every entry — id, status, canonical name, alias and auto-alias counts. Proposed first: the list is read as a worklist more often than as a census.
 **Reads** `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --root --json --toon --pager
 ```
 
 ### entity show ID...
-**Does** whole records, aliases and gloss included.
+**Does** whole records, aliases included; the gloss is left to the file.
 **Reads** `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --root --json --toon --pager
 ```
 
 ### entity rename OLD NEW
-**Does** move an entity to a new identity: the file, its heading, every `within:` and `[[wikilink]]` in the store that names it, and every `@ref` in a **`tei/` page**. With `--canonical`, files the old display name as an alias — `detectors.entity_forms` splits canonicals into the corpus's proper-noun dictionary, so retitling without it would drop the book's own spelling out of the dictionary and start reporting it as a transcription candidate. Skipped where the entry already lists the form, since `parse` refuses a form listed twice.
-**Reads** `edition/entities/`, `tei/`, and `gt/ocr/` + `gt/zones/` for the pages it rebuilds. **Writes** the moved file, every re-pointed entry, and every page holding the old ref, regenerated, under `--commit`. **Exit** 0, or 1 on a usage error.
+**Does** move an entity to a new identity: the file, its heading, every `within:`, `part-of:`, `geo:` and `[[wikilink]]` in the store that names it, every `attaches:` and `[[wikilink]]` in `edition/annotations/`, and every `@ref` in a **`tei/` page**. With `--canonical`, files the old display name as an alias — `detectors.entity_forms` splits canonicals into the corpus's proper-noun dictionary, so retitling without it would drop the book's own spelling out of the dictionary and start reporting it as a transcription candidate. Skipped where the entry already lists the form, since `parse` refuses a form listed twice.
+**Reads** `edition/entities/`, `tei/`, and `gt/ocr/` + `gt/zones/` for the pages it rebuilds. **Writes** the moved file, every re-pointed entry and annotation, and every page holding the old ref, regenerated, under `--commit`. **Exit** 0, or 2 on a refusal.
 ```
 --canonical NAME  the new display name; the old one is filed as an alias
 --commit  write it; without this every edit is reported and none is made
@@ -2020,8 +2006,8 @@ CC BY 4.0, so its citation is in the corpus `teiHeader` as well.
 
 **A shape id is `kind:slug` and a kind is never an entity class.** `langarea:`,
 not any live entity class: an entity file carries `within: place:chukotka` two lines from
-`area: langarea:chuk1273`, and a reader who cannot tell the two apart by looking
-is one keystroke from an `area:` that resolves as an entity reference.
+`geo: langarea:chuk1273`, and a reader who cannot tell the two apart by looking
+is one keystroke from a `geo:` that borrows an entity's extent by mistake.
 `entities.parse` refuses a kind that collides.
 
 ### geo bounds ID...
@@ -2043,7 +2029,7 @@ is one keystroke from an `area:` that resolves as an entity reference.
 --root --json --toon --pager
 ```
 **Emits** `scope` (`shapes`, `claimed`, the longitude `window`, `absent`, `composites`), `shapes`, `composites`, and `absent`.
-**Note** **a composite `area:` counts as a claim on each of its members.** A union is a fact about `edition/entities/` and this census is a fact about `edition/geo/`, so the unions are listed after the store's own rows and never among them — nothing mints a shape by naming one.
+**Note** **a composite (several `geo:` shapes on one entry) counts as a claim on each of its members.** A union is a fact about `edition/entities/` and this census is a fact about `edition/geo/`, so the unions are listed after the store's own rows and never among them — nothing mints a shape by naming one.
 **Note** **the `absent` block holds two kinds of absence and says which.** It began as "a Tier-1 code Asher 2007 draws no polygon for"; it now also holds a feature no gazetteer in hand carries at all — Bering Strait, which is in neither Natural Earth layer at 10m. A row therefore carries `sought` and `source`, what was looked for and where, so the second is not read as the first.
 **Note** longitudes are normalized into `[60, 420)`, so anything above 180 is west of the antimeridian and Chukotka runs continuously rather than tearing from +179 to −179. It is what lets every planar operation downstream treat a meridian-spanning shape as an ordinary one.
 
@@ -2053,15 +2039,13 @@ is one keystroke from an `area:` that resolves as an entity reference.
 ```
 --root --json --toon --pager
 ```
-**Emits** `nesting`, `meridian`, `containment` (one row per child/parent pair that both carry an `area:`), `shared`, `unclaimed`, `unlocated`.
+**Emits** `scope`, `nesting`, `meridian`, `containment` (one row per child/parent pair that both carry a shape), `shared`, `unclaimed`, `unlocated`.
 **Note** `meridian` **is the one finding here that is about the drawing rather than the world.** A publisher cutting a shape at 180 leaves two halves and `build_geo.prepare` welds them — when they meet. Natural Earth's 10m Wrangel Island left its halves 0.011° apart and its Bering Sea flush but unmerged, so the store held two rings where the world has one thing, and `geomap.js` draws one stroked path per ring: a line down the middle of the shape, on every map that drew it. Nothing measured it; a reader found it by looking at the atlas. A ring that *crosses* 180 is welded and is the healthy case; a shape with more than one outer ring **ending at** the meridian is cut into pieces. One such ring is not reported — `langarea:chuk1273` stops where Asher drew it, with nothing to weld to — and composites are not walked, since `people:chukchi` abuts two shapes at 180 by a decision `SOURCES.md` records.
-**Note** there was a `points` section — a `geo:` measured against its own `area:` — and it is gone because the case it reported is now refused: `entity check` will not accept a record carrying both. A shape is the location, `extent_of` never reads a point beside one, and a field nothing reads can only drift. It was tolerated for the river's sake, a basin plus its mouth; but that is two things, and if the mouth is worth naming it is worth an entry.
 **Note** `nesting` **needs no geometry**, which is why it comes first: it speaks about every `within:` in the store, where `containment` can only speak about the pairs both of whose members somebody drew. A row is a `within:` whose two classes cannot both be true — a child under a `place:`, which is a point and contains nothing, or a settlement or drainage basin under a `water:`, which is open water. `land:` under `water:` is **not** a row: an island in a strait is exactly that and has nowhere else to be filed. `geo.NESTING` carries the table and the argument.
-**Note** `unlocated` **is `unclaimed` from the other side** — entities inside a subtree the atlas can draw that carry no `geo:`, `area:` **or `frame:`**. A frame settles a row as surely as a shape does: it is an authored statement of where the map should look, written in exactly the cases where the derived box was wrong, so listing it asks for work already done. `unclaimed` says what the store has that nobody points an entity at; this says what the tree names that nothing puts on a map, which is the worklist a human supplying coordinates actually has. `entity locate` answers a row of it. Scoped by the tree rather than by class, because every person and source in the store is unlocated and always will be, and a worklist mostly made of rows nobody will act on is one nobody reads. `wants` distinguishes an entity that needs a coordinate from one already framed by its members — asking for a boundary for Chukotka is exactly what the atlas refuses to do.
-**Note** it is **scoped to located subtrees and so has a blind spot**: a geographical entity with no `within:` and nothing located beneath it is on no subtree the atlas can draw, so it appears here not at all. There are 32 of those against 41 rows, and they are invisible to the atlas for the same reason. `tools/gazetteer.py propose --unlocated` takes the wider set — every `place:`/`land:`/`water:`/`river:` entry with no `geo:`, `area:` or `frame:` — which is what a human filling the store in actually wants.
+**Note** `unlocated` **is `unclaimed` from the other side** — entities inside a subtree the atlas can draw that carry no `geo:` **or `frame:`**. A frame settles a row as surely as a shape does: it is an authored statement of where the map should look, written in exactly the cases where the derived box was wrong, so listing it asks for work already done. `unclaimed` says what the store has that nobody points an entity at; this says what the tree names that nothing puts on a map, which is the worklist a human supplying coordinates actually has. `entity locate` answers a row of it. Scoped by the tree rather than by class, because every person and source in the store is unlocated and always will be, and a worklist mostly made of rows nobody will act on is one nobody reads. `wants` distinguishes an entity that needs a coordinate from one already framed by its members — asking for a boundary for Chukotka is exactly what the atlas refuses to do.
+**Note** it is **scoped to located subtrees and so has a blind spot**: a geographical entity with no `within:` and nothing located beneath it is on no subtree the atlas can draw, so it appears here not at all, and is invisible to the atlas for the same reason. `tools/gazetteer.py propose --unlocated` takes the wider set — every `place:`/`land:`/`water:`/`river:` entry with no `geo:` or `frame:` — which is what a human filling the store in actually wants.
 **Note** **containment names the pair, never a culprit.** A basin delineated from a tributary's outlet is contained in its trunk's by construction, so this is a real second witness on the river chain — but a disagreement says one of two authored facts is wrong and the geometry cannot say which.
-**Note** **the reading respects the source's own declaration of precision.** The delineator reverts to a coarse DEM above 50,000 km² and says so in the file; a coarse parent's boundary wanders by tens of kilometres, and a true tributary measured against one lands at 0.70–0.87 rather than 1.00. Every containment pair in the store today has such a member. Measured on the real shapes: relations the book and the map both support land at 0.68–0.82, and a river paired with a basin it has nothing to do with lands at 0.00–0.11 — so the floor sits in the gap, and `coarse` names the member that put it there.
-**Note** a `geo:` point outside its own shape is reported **with the distance and is not a defect by itself**: a river's natural point is its mouth, which sits *on* the boundary the basin was delineated from. `water:anadyr` is 0.59° out, at the estuary.
+**Note** **the reading respects the source's own declaration of precision.** The delineator reverts to a coarse DEM above 50,000 km² and says so in the file; a coarse parent's boundary wanders by tens of kilometres, and a true tributary measured against one lands at 0.70–0.87 rather than 1.00. Measured on the real shapes: relations the book and the map both support land at 0.68–0.82, and a river paired with a basin it has nothing to do with lands at 0.00–0.11 — so the floor sits in the gap, and `coarse` names the member that put it there.
 **Note** a shape two entities claim is legal and reported — a people and a subgroup inside it may both point at one Asher polygon, and forcing a choice would be this edition deciding something the source does not. Nothing in the store shares one today: every case was a `language:` entry duplicating its people's claim, and that class is retired.
 
 ---
@@ -2117,7 +2101,7 @@ Human-authored and tracked, so `--commit` gates the three actions that write.
 
 ### annotation attach ID TARGET
 **Does** add one target to an annotation that exists, or drop one with `--remove`. Re-parses the file before writing.
-**Reads** `edition/annotations/`. **Writes** the named file under `--commit`. **Exit** 0, or 1 if the annotation does not exist, or if `--remove` names a target that is not attached.
+**Reads** `edition/annotations/`. **Writes** the named file under `--commit`. **Exit** 0, or 2 if the annotation does not exist, or if `--remove` names a target that is not attached.
 ```
 --remove  drop the target instead of adding it
 --commit  write it; without this the change is reported and not made
@@ -2186,7 +2170,7 @@ place.
 ### edition serve
 **Does** open the reading view on 127.0.0.1 — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. Ratifying an entry in the browser writes `edition/entities/` without `--commit`, as the other editors write their stores — the click is the human act, the store is tracked, git is the witness — and every write is rolled back if `entity check` would fail on the result. Blocks until the page or ctrl-c stops it.
 **Reads** `tei/`, `edition/entities/`, `edition/geo/`, `scans/`. **Writes** `edition/entities/` on an explicit click. **Exit** 0.
-**Note** the atlas is **scoped to located subtrees** — a root is an entity with no `within:` that has somewhere to put on a map, itself or below it — otherwise every person and source in the store is an atlas root. A node with no `area:` and no `geo:` is framed by the union of what lies beneath it, and the map says so: no source draws a boundary for Chukotka, and a frame is a viewport rather than a claim.
+**Note** the atlas is **scoped to located subtrees** — a root is an entity with no `within:` that has somewhere to put on a map, itself or below it — otherwise every person and source in the store is an atlas root. A node with no `geo:` is framed by the union of what lies beneath it, and the map says so: no source draws a boundary for Chukotka, and a frame is a viewport rather than a claim.
 ```
 --port N  this editor's door onto the shared server [8734]
 --no-open  do not open a browser; print the URL and wait. For a headless run, and for the tests
@@ -2355,9 +2339,9 @@ resolves anything, and no hit is a legitimate outcome.
 ## corpus
 
 Whole-corpus gates, and the census across every store. An action lands here only
-if its subject is the corpus as a whole rather than one store. `state` is the one
-that does not gate, and it belongs for the same reason the other two do: no
-single store can answer it.
+if its subject is the corpus as a whole rather than one store. `state`,
+`provenance`, `rules` and `mets` report and do not gate; they belong for the same
+reason the gates do: no single store can answer them.
 
 ### corpus state PP-NNN [PP-NNN ...]
 **Does** reports where each page has got to across every store at once, on one ladder: `scanned` → `zoned-mz` → `zoned-gt` → `ocr-mz` → `proposed` → `decided` → `ocr-gt` → `generated`. `stage` is the furthest rung reached; `skipped` names the rungs below it that are **not**, so a page that took a route the pipeline no longer offers stays visible instead of being summarised away. **`zoned-exempt` is a terminus off the side of the ladder**, not a rung on it.
@@ -2368,7 +2352,7 @@ single store can answer it.
 **Note** **the English is a track off the ladder, as `zoned-exempt` is.** A text that keeps translations (the 1900 *Materials*) has a second track after `generated`: `english` is `done`, `partial`, `none` or `stale` (a unit's source changed under its English, which outranks the rest), or `unreadable` for a file that is not JSON, which `translation check` fails, with `en_missing` and `en_stale` the unit counts `translation pending` sums; blank for a text that keeps none, or a page with nothing to translate. `--tally` adds the pages in each state. It is the one column that reads contents — a unit is a digest of the text — and costs ~1.2 s over the *Materials*.
 **Note** **`--all` enumerates `scans/`, not any store.** A page no store holds is the most interesting row this verb has, and enumerating a store would hide exactly those — which is also why `absent` is a stage rather than an omission.
 **Note** **`generated` is the top rung**: a page in `tei/` that is `current`. `built` says how the page stands to its own files: `current`; `stale`, its text, zones or figure boxes written since; `orphan`, its text or zones gone. The last two drop to the rung their files reach, and `next` names the step. A changed ruling is not seen here, since it moves pages this cannot name without building them: `tei generate --all` rewrites whatever moved. It is the only rung one command fills corpus-wide, so a count below it at `ocr-gt` is a to-do rather than a finding.
-**Note** **`skipped` is the point of the ladder.** `2-030` reached `gt/ocr/` by the eScriptorium route before the review loop existed; 18 pages carry `gt/ocr/` with no prediction behind them, the eScriptorium-shell cohort; `1-359` carries human zones with no `mz/zones/`. Each is a provenance fact no single store's verb could see. **A rung a route legitimately omits is not a skip**: `zoned-mz` first counted against every exempt page, which put 83 plates in the report and left `1-359` indistinguishable among them — 84 rows saying nothing where 1 says something.
+**Note** **`skipped` is the point of the ladder**: a page keyed with no prediction behind it, or zoned by hand with no machine zones, is a provenance fact no single store's verb could see. **A rung a route legitimately omits is not a skip**: `zoned-mz` first counted against every exempt page, which put 83 plates in the report and hid the one row that said something.
 **Note** **`zoned-exempt` is where a ruled leaf stops, and it is deliberately not a rung.** A plate, blank, cover, map or apparatus leaf is *finished* the moment somebody rules it: it holds no zone file — `exempt => no zones`, the mark is the record — and there is no text on it to recognize, propose or generate, so it will never climb another step. It was reported as `zoned-gt` until this stage existed, which put 115 leaves in the column a reader scans for work still pending. It is kept out of `STAGES` because that tuple is the ladder and `skipped` is "every rung below the furthest that is absent" — a rung no text page can satisfy would read as a skip on all 717 of them, the same defect one column over. `skipped` is cleared on an exempt page for the same reason: the rungs above are steps that do not apply, not steps it failed to take.
 **Note** **`--refs` and `--limit` are the worklist pair** — a bare ref list in scan order, capped, which is what a dispatch loop wants and what saved every caller from re-deriving it. Both are **refused with `--tally`** (exit 2) rather than quietly ignored: a tally lists no refs, and a count taken over a truncated row set is a census that is simply wrong while looking exactly like one that is right. `--limit` is not the silent truncation this project forbids — the caller named the number, so the bound sits at the call site, where every other cost here sits. `corpus state --all --stage ocr-gt --refs --limit 2` is "the first two pages ready to generate".
 **Note** **`--context` windows over `scans/`, not over arithmetic.** `PP-NNN` says nothing about how long its part is, so a window is applied to the observed index list rather than computed — which clamps it at each part's end for free, steps over a gap in the sequence instead of counting it as a page, and never crosses a part boundary. `1-362` and `2-001` are neighbours in the binding and nowhere else, and a context spanning them would assert a continuity the scan index does not carry.
@@ -2400,7 +2384,7 @@ single store can answer it.
 **Writes** corpus files in place under `--commit` — raw source, never a parsed tree, so element and attribute order cannot move.
 **Exit** 1 on NFD drift, an unlicensed mark, spacing drift, or an unwritten fold (`fold_offenders`: a codepoint the text's `folds` ruling rewrites, located by line and token; `--commit` writes the sort, everywhere but `config/`). The lookalike census does **not** gate: it is a worklist needing a human ruling on what the page prints. `--commit` always exits 0. Exit 2 for nothing named, for targets together with `--all`, or for a **named path that does not exist**. **Also printed, as a closing `verdict` section** — see `proposal check`; a clean scan and one whose findings do not block but which `--commit` would still rewrite are both exit 0 and are not the same result.
 **Note** **the scope is a mixed positional list**, a `PP-NNN` ref or a path, and the two never collide because a ref's shape is closed. `harness corpus normalize 1-052 edition/authorities.json` scopes to both. It was `--path`, repeatable — a required file argument spelled as a flag, which is the smell the whole plural pass came out of.
-**Note** **a path is checked for existence; a ref is not.** A ref fans out to five candidate files and most pages hold only some of them, so absence there is ordinary. A path typed out names one file, and the scoped walk starts from the corpus globs and *intersects* — so a mistyped or out-of-scope path contributes nothing and reports `files: 0` under a verdict reading "clean", which is indistinguishable from having passed. The pass depends on this: `/rebuild-groundtruth` normalizes `review/PP-NNN/decision.json` before restoring, and a clean verdict over a file nobody read is the one result that gate must never give.
+**Note** **a path is checked for existence; a ref is not.** A ref fans out to six candidate files and most pages hold only some of them, so absence there is ordinary. A path typed out names one file, and the scoped walk starts from the corpus globs and *intersects* — so a mistyped or out-of-scope path contributes nothing and reports `files: 0` under a verdict reading "clean", which is indistinguishable from having passed. The pass depends on this: `/rebuild-groundtruth` normalizes `review/PP-NNN/decision.json` before restoring, and a clean verdict over a file nobody read is the one result that gate must never give.
 **Note** **a named ref covers its own `proposal.json` where `--all` does not.** The corpus sweep excludes proposals on purpose (`normalize.PATH_ONLY_GLOBS`): a proposal for an already-restored page accumulates apostrophe hits that can never be resolved, so it would be permanent noise in a corpus-wide gate. Naming the page is the same explicit act `--path review/PP-NNN/proposal.json` was, so the mid-pass protection survives the change.
 ```
 --all        every file the corpus globs reach
@@ -2413,7 +2397,7 @@ single store can answer it.
 **Does** checks `gt/fig/` against itself — a FigDesc block carrying no caption text is `missing` — and against the source PDFs' own photograph placements in both directions.
 **Reads** `gt/fig/`, `data/pdf_images.json`. **Not `edition/loi.json`**, which this line claimed for as long as the entry existed: `figures.reconcile` has never opened it, and the per-entry List of Illustrations check `docs/apparatus.md` describes is a hand check living in no code. Building it waits on chapter assembly — an LoI entry places a figure by *folio*, which is a question about the assembled book — and `docs/open-questions.md` carries the reasoning and the measured state.
 **Writes** —
-**Exit** 1 if `missing` or `orphan` is non-empty. The counts alone never decide it: 250 pages was once the expected total *and* wrong in two compensating directions at once.
+**Exit** 1 if `missing` is non-empty. The counts alone never decide it: 250 pages was once the expected total *and* wrong in two compensating directions at once.
 **Note** **the PDF section is a third store, and the only one no person and no model wrote.** `unaccounted` names a photograph the scanner separated out that no keyed picture overlaps; `unkeyed_photo_pages` is the same fault one level up, a page carrying photographs with no figure ALTO at all. Both are 0 today over 371 photographs, which is the completeness of the figure keying stated against evidence rather than against a count. `line_art_pictures` is the reverse direction — 21 keyed pictures the PDF never separated out, because the scanner left them in the bitonal master — and **never gates**: line work in the type layer is ordinary. `loose_boxes` reports rects lying well outside their boxes and never gates either; see `fig check`'s `picture-outside-boxes`.
 ```
 --root --json --toon --pager
@@ -2470,10 +2454,10 @@ a lie the trainer learns, while a picture's x is exactly what a human saw. The
 two tracks share one editor and one keyboard (`harness zones edit`); they share
 no geometry, no split lists and no exemption files.
 
-**There is no view over `gt/fig/` and `mz/fig/`**, deliberately, where `zones/`
-covers the zone stores. Every consumer of figure geometry names `gt/fig` directly
-— `zones blot`, `ocr gaps`, `tei context`, the reader dispatch survey — and the
-one thing a view would buy is the one thing that must not happen: `zones blot`
+**There is no view over `gt/fig/` and `mz/fig/`**, deliberately. A consumer of
+figure geometry reads `gt/fig/`, or `llm/fig/` where the text publishes it
+unreviewed, and never `mz/fig/`; the one thing a view would buy is the one thing
+that must not happen: `zones blot`
 painting `scans/w-figs-blotted/` from *machine* figure claims, and the zone
 segmenter then training on them. A proposal reaches a human through the editor,
 which asks, or not at all.
@@ -2676,11 +2660,30 @@ PP-NNN...     which pages; several may be given
 **Note** `--force` is required to overwrite, because that file's processing step is the store's only witness to which model wrote it.
 **Note** there is **no `fig/` view** over `gt/fig/` and `mz/fig/`. A prediction reaches a human through the editor, which shows it as a proposal and asks, or not at all — see the group note above.
 
+---
+
+## views
+
+The derived trees git does not carry: the scan farms (`scans/w-figs/`,
+`scans/w-ocr/`), the segmenter's blotted rasters (`scans/w-figs-blotted/`), the
+figure crops, and one farm per leaf kind (`scans/plate/`, `scans/blank/`,
+`scans/cover/`, `scans/map/`, `scans/apparatus/`) holding the leaves ruled that
+kind. A fresh clone has none of them. The group keeps its name from when two of
+its members were read views over the paired stores — `ocr/` and `zones/`, the
+human file winning — which were retired once every reader named a store.
+
+The leaf farms are **registered from `zones.LEAF_KINDS` rather than listed**, so a
+kind added to the vocabulary gets its farm by construction — an unregistered one
+would read as a stray directory rather than a rebuildable tree. Their membership
+is the split list, never the directory's contents, which is what lets a leaf
+re-ruled `plate` → `blank` report `stale` on the farm it left instead of sitting
+in both.
+
 ### views check [FARM ...]
 **Does** one row per **named** derived tree: whether it exists, whether its membership still matches whatever decides it, and **how deep that comparison went**.
 **Reads** the named farms' directories, plus the stores that decide each one's membership. Tests directories itself rather than going through a guarded enumerator — the verb that reports absence has to be callable in its presence.
 **Writes** —
-**Exit** 1 if any *named* farm is `absent` or `stale`; 0 otherwise. A gate rather than measurement: each is a real defect in this working copy with a one-command fix. Scoping the selection scopes the gate — asking about `w-figs` and getting exit 1 for a blot tree nobody mentioned would make the code unreadable. Exit 2 for nothing named, or for farms together with `--all`.
+**Exit** 1 if any *named* farm `views build` can rebuild is `absent` or `stale`; 0 otherwise, so a missing `scans` or `train` is a row and not a failure. A gate rather than measurement: each is a real defect in this working copy with a one-command fix. Scoping the selection scopes the gate — asking about `w-figs` and getting exit 1 for a blot tree nobody mentioned would make the code unreadable. Exit 2 for nothing named, or for farms together with `--all`.
 ```
 FARM...       which trees, space-separated: w-figs-blotted, w-figs, w-ocr,
               fig-crops, scans, train, plate, blank, cover, map, apparatus
@@ -2708,8 +2711,9 @@ FARM...       which trees, space-separated: w-figs-blotted, w-figs, w-ocr,
 **Note** **the raster farms were always pooled here; what `--jobs` adds is the control arm.** `blot_all` and `crop_all` take a worker count and this verb passed none, which `parallel.workers` reads as "as many as the machine has" — so the sweep ran wide and there was no way to ask for the serial run a pooled one has to be diffable against. It draws a bar per farm now, too: one per farm rather than one across all of them, since each has its own denominator.
 **Note** **`--all` must be said, and this verb is why.** Rebuilding `scans/w-figs-blotted/` repaints 252 page composites and is by a wide margin the most expensive thing in the harness — a cost entirely invisible at the call site, since nothing about `harness views build` suggests a corpus-wide raster pass. The caller who wanted one small farm rebuilt was the one paying it. **Name the farm**; `views build --all` is for a deliberate corpus-level sweep, the way `corpus normalize --all` is against naming the page.
 **Note** **a farm whose builder must *read* an absent tree is skipped with a row**, never attempted and never silently dropped. The distinction is between what a builder opens and what its links merely point at: the blot builder reads pixels out of `scans/`, so with no `scans/` it cannot run; `w-figs` and `w-ocr` need only their tracked membership sources and build fine, leaving raster links that dangle — this repo's stated disposition for a link into an ignored tree. Hence exit 0 on a clone: building what can be built is the success case, and `views check` is what says what is still missing.
-**Note** `scans/` and `train/zones-seg/data/` are reported by `check` and built by neither. `scans/` is `pdftoppm` over `pdfs/`, whose entries are symlinks pointing outside the repo, so on a clone the rasters cannot be regenerated at all; `train/` is scratch that `train assemble zones` clobbers by design.
+**Note** `scans/` and `train/zones-seg/data/` are reported by `check` and built by neither. `scans/` is cut by `scans extract` from `pdfs/`, whose entries are symlinks pointing outside the repo, so on a clone the rasters cannot be regenerated at all; `train/` is scratch that `train assemble zones` clobbers by design.
 
+---
 
 ## train
 
@@ -2778,7 +2782,7 @@ TRACK         which model. One of: zones, fig, ocr
 ```
 
 ### train assemble TRACK
-**Does** lays out a track's `train/bogoras-*/data/` from its split marks and **reports** the `ketos` invocation. Runs nothing.
+**Does** lays out a track's `train/zones-seg/data/`, `train/fig-seg/data/` or `train/text-rec/data/` from its split marks and **reports** the `ketos` invocation. Runs nothing.
 **Reads** *zones* — `gt/zones/`, `scans/w-figs-blotted/`, the split lists.
 **Reads** *fig* — `gt/fig/`, its split lists, `scans/`.
 **Reads** *ocr* — `gt/ocr/`, the split lists, `scans/w-figs-blotted/`, `gt/lines/`.
@@ -2802,14 +2806,13 @@ TRACK         which model. One of: zones, fig, ocr
 TRACK      which model. One of: zones, fig, ocr
 --scratch  train from random init: no -i, kraken's default spec — the one configuration
            in which the class-map permutation cannot arise [off]
-           installed recognizer [off]
 --batch N  *ocr only* — lines per forward pass in the reported command [8] — the first
            thing to lower if the run runs out of VRAM
 --root --json --toon --pager
 ```
 
 ### train install TRACK CHECKPOINT
-**Does** scores a checkpoint, **refuses a permuted class map**, then installs it into `models/bogoras-*/` with a manifest and the split it consumed.
+**Does** scores a checkpoint, **refuses a permuted class map**, then installs it into `models/zones-seg/` or `models/fig-seg/` with a manifest and the split it consumed.
 **Reads** *zones* — the checkpoint, `gt/zones/`, the split lists.
 **Reads** *fig* — the checkpoint, both stores, `train/fig-seg/data/*.lst`.
 **Writes** *zones* — `models/zones-seg/` under `--commit`.
@@ -2830,6 +2833,43 @@ CHECKPOINT   the .safetensors a run wrote — `best_<score>.safetensors` in the
 --jobs N     worker **processes** for the scoring pass; 1 keeps the
              single-process path [cores, capped by free VRAM]
 --commit     copy the checkpoint and its split into models/; preview otherwise
+--root --json --toon --pager
+```
+
+### train score TRACK
+**Does** compares a track's `mz/` store against its ground truth, per split and never blended.
+**Reads** *zones* — `gt/zones/`, `mz/zones/` or `--model`, the frozen split lists.
+**Reads** *fig* — both stores and the split lists.
+**Writes** —
+**Exit** *zones* — always 0 — measurement. Exit 2 if the frozen split lists are gone: without them the training pages cannot be told from the rest, and a comparison whose witnesses may be one witness must refuse.
+**Exit** *fig* — always 0. Measurement never gates.
+**Note** *zones* — **read the `independence` row before the recall figure above it.** A held-out set half of which is the model's own segmentation with the edges pulled straight measures how well the model agrees with itself, and the number cannot say so. `_independent` has been the rule `remark-eval` selects on since the set was drawn and nothing reported it afterwards; as of 2026-08-04 the frozen eval set is **64 independent of 138** (77 `geometry only`, 4 `identical`), i.e. the quota was filled past the independent pool. `no_prediction` reads 0 without `--model`, since the scored set is then the intersection of the two stores; with `--model` every keyed page is a candidate and the column is live.
+**Note** *zones* — **`--model` is minutes, and a bare run is seconds.** Reading `mz/zones/` is ~0.1 s over the corpus; segmenting a checkpoint in memory is **~7 min under `dp`, ~11 min under `raw`** (measured warm against the installed model over 717 pages: 0.58 and 0.96 s a page), because that is what measuring a model *before* it is trusted costs. It draws a bar, and it ran silently until 2026-08-22, which is indistinguishable from a hung process. **Do not carry `ocr predict`'s ~14 s/page over to this verb** — that sweep traces baselines and this model is region-only, and the mistake was made here first, putting "~2.8 h" in this file for an eleven-minute run.
+**Note** *zones* — **`--jobs` here means processes, and the pool is worth it because the sweep is CPU-bound with the card idle.** Measured with `/usr/bin/time -v`: 123% of one CPU over a 90 s run on a 16-core machine, GPU utilization indistinguishable from the desktop's own idle. Four workers do 206 pages where one does 73 in the same 100 s — **2.8×**, the same figure `ocr predict` measured for four processes. Each worker holds ~1.4 GB on the card, and the parent holds none: the cache key is the checkpoint's file hash, so nothing here loads a model unless it is going to segment with it.
+**Note** *zones* — the predictions are **cached under `mz/zones/_pred_cache/`**, keyed on the checkpoint's sha256, the decoder, and (for `dp`) the config digest — so a re-run, or the `install` that follows, replays in about five seconds instead of segmenting again. `predictions_cached` in the report says how many pages came back that way. A stale entry is a miss, never a stale hit: each is stamped with its blot's mtime and size.
+**Note** *fig* — **matched by area overlap, not by y.** `train score zones` pairs on vertical overlap because zones are bands; pairing figures that way would call two side-by-side pictures one match.
+**Note** *fig* — **pictures and captions are scored apart.** They differ by an order of magnitude in area, so one blended figure recall would be carried by whichever class is commoner and would hide a model that finds every picture and no caption.
+**Note** *fig* — **pages witnessed to have no figures are their own bucket.** Two thirds of the corpus is negatives, and a box predicted on one is a false positive with nowhere else to be counted; folding those into the picture precision would let a model that hallucinates on empty pages hide behind the pages that have some.
+**Note** *fig* — per split and **never blended**, for `train score zones`'s reason: agreement on the trained-on pages is the editor's own judgement read back.
+```
+TRACK              which model. One of: zones, fig
+--model PATH       *zones only* — segment this checkpoint in memory instead of reading mz/zones/ [read mz/]
+--decode {raw,dp}  *zones only* — [dp]
+--device DEV       torch device [auto]
+--jobs N           *zones only* — worker **processes** for the segmentation; 1 keeps the single-process path [cores, capped by free VRAM]
+--min-iou F        *fig only* — area overlap at which a predicted box counts as found [0.5]
+--root --json --toon --pager
+```
+
+### train remap TRACK
+**Does** puts the learned names back on the model's output channels, when `score` shows a consistent relabelling rather than a weak model. Derives the map on the training pages and refuses unless it is 1-1 and holds out.
+**Reads** *zones* — the model, `gt/zones/`.
+**Writes** *zones* — the model's class map under `--commit`, keeping the original as `.bak`.
+**Exit** *zones* — always 0.
+```
+TRACK         which model. One of: zones
+--model PATH  *zones only* — [models/zones-seg/zones-seg.safetensors]
+--commit      rewrite the class map [off — previews]
 --root --json --toon --pager
 ```
 
@@ -2882,7 +2922,7 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Note** **it never writes `scans/`.** `swap` does. A raster is cheap and a bad one costs a re-run, but a raster in `scans/` whose geometry differs from the space the stores are keyed to is the defect this group exists to make impossible.
 **Note** the refusals, each of which was a way of producing something plausible: two full-page images, a master not at scale 1.0, a photo rect outside its master, a non-integral paste, a decode whose size disagrees with the placement, and **a page named in `MASTERLESS` that turns out to carry a master**. That last is new. The set of three RGB leaves was asserted in two files and checked in neither, and it is exactly the set of pages whose two coordinate spaces differ by a *scale* — so a wrong member is every coordinate on that page wrong by a factor.
 **Note** the `render` field is a **historical** number: the size poppler produced, recorded so that a store's old coordinates can still be recognised. It is not master + offset — that arithmetic misses by the right-hand margin — and it is read, never computed.
-**Note** **serial, and there is no `--jobs`.** The per-page cost is a PNG encode, which is the GIL-releasing work `parallel.pmap` is for, but a `pymupdf.Document` is not safe across threads and a per-PDF pool is three workers for three files of very different lengths.
+**Note** **`--jobs` is processes, not threads**: a `pymupdf.Document` is not safe across threads.
 
 ### scans swap DIR
 **Does** install a cut tree, and move everything keyed to its geometry with it: the six coordinate stores translated, the band ledgers y-shifted, the ink cache dropped, the painted farms and the review working set discarded. Reports by default; the report is the per-page shift between the two manifests, what each store would do, and what would be discarded.
@@ -2911,7 +2951,7 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Emits** `info`, and `photos` where the pages named carry any.
 **Note** **this is the verb instead of `identify` or a PIL one-liner.** Neither can see the manifest, and the manifest is where a photograph's own resolution, the placement and the source digest live. The two halves are in one table on purpose: `agrees` is a fact neither source can state alone.
 **Note** the photographs are their own table because a list-valued field degrades the whole outer table to the verbose form — `emit.py`'s rule.
-**Note** `cut_from`/`cut_sha` are empty for a raster cut before the provenance chunk existed, which today is all of them.
+**Note** `cut_from`/`cut_sha` are empty for a raster cut before the provenance chunk existed.
 
 ### scans census [PP-NNN...]
 **Does** the counts: bitonal, composite and rendered-at-own-size pages, photographs carried, master sizes and placements by population, and the bytes on disk.
@@ -2926,7 +2966,7 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Note** **sorted by the class, not by its population.** Ordering by count interleaved the three parts and scattered the one-offs; sorted by key, each exception falls immediately after the class it is an exception to. The first page of a class breaks ties, so the order is total and two runs cannot differ.
 **Note** **a class of five pages or fewer is named rather than counted.** A row reading `1 page` sends the reader away to find out which, and the singletons are the whole reason to look — the two covers, `1-303`, the foldout, `2-255`'s four photographs. `scans.NAME_AT_MOST` is the threshold.
 **Note** **the counts are written down nowhere else, deliberately.** `CLAUDE.md` refuses to state them because a number in a file nothing regenerates goes stale; this is the command that answers instead. Today: 832 pages, 593 bitonal, 236 composite carrying 371 photographs, 3 rendered at their own size, 186 MB.
-**Note** the `offsets` table is the shape of the whole problem in three rows — 358 pages at (21, 15), 272 at (0, 0), 202 at (−35, −9). One scan, three arbitrary paper sizes.
+**Note** the offsets are the shape of the whole problem — 358 pages at (21, 15), 272 at (0, 0), 202 at (−35, −9). One scan, three arbitrary paper sizes.
 
 ### scans audit [PP-NNN...]
 **Does** the manifest against the tree on disk, and the manifest against its own sources: a page in one and not the other, a size that disagrees, a **mode** that does, a raster with no manifest entry, a source PDF whose digest has changed, and a raster whose embedded provenance names a different source than the manifest records.
@@ -2967,74 +3007,6 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Note** **for what a leaf is, never for what it says.** Blank, cover, title, contents and prose differ in shape and are told apart at a glance; nothing on a sheet is legible at type size, and `ocr sheets`/`ocr zoom` are the rungs for type. Sorting a new text's front matter cost one image per leaf before this; twenty-four leaves are one image now.
 **Note** **the label is the ruling, so one sheet does two jobs**: sorting leaves nobody has ruled, and auditing ones somebody has. A tile is what a reader reports against, and its label says what the store already claims.
 **Note** **6×4 at 300×430** comes to ~1870×1890 px, inside the size `ocr sheets` measured as the largest image delivered unresampled. A sheet is named for its first and last ref, so two selections cannot overwrite each other. A raster missing from `scans/` is a tile saying so, never a gap, which would shift every later leaf one tile along.
-
----
-
-## views
-
-The derived trees git does not carry: the scan farms (`scans/w-figs/`,
-`scans/w-ocr/`), the segmenter's blotted rasters (`scans/w-figs-blotted/`), the
-figure crops, and one farm per leaf kind (`scans/plate/`, `scans/blank/`,
-`scans/cover/`, `scans/map/`, `scans/apparatus/`) holding the leaves ruled that
-kind. A fresh clone has none of them. The group keeps its name from when two of
-its members were read views over the paired stores — `ocr/` and `zones/`, the
-human file winning — which were retired once every reader named a store.
-
-The leaf farms are **registered from `zones.LEAF_KINDS` rather than listed**, so a
-kind added to the vocabulary gets its farm by construction — an unregistered one
-would read as a stray directory rather than a rebuildable tree. Their membership
-is the split list, never the directory's contents, which is what lets a leaf
-re-ruled `plate` → `blank` report `stale` on the farm it left instead of sitting
-in both.
-
-```
-TRACK         which model. One of: zones, fig
-CHECKPOINT    the .safetensors a run wrote, named best_<score>.safetensors
---name NAME   installed model name [the track's own]
---device DEV  torch device [auto]
---commit      copy the checkpoint and its split [off — previews]
---jobs N      *zones only* — worker **processes** for the segmentation; 1 keeps the single-process path [cores, capped by free VRAM]
-              run's own directory, named with the checkpoint's own accuracy
-              (`train install zones`'s entry has why that matters)
---root --json --toon --pager
-```
-
-### train score TRACK
-**Does** compares a track's `mz/` store against its ground truth, per split and never blended.
-**Reads** *zones* — `gt/zones/`, `mz/zones/` or `--model`, the frozen split lists.
-**Reads** *fig* — both stores and the split lists.
-**Writes** —
-**Exit** *zones* — always 0 — measurement. Exit 2 if the frozen split lists are gone: without them the training pages cannot be told from the rest, and a comparison whose witnesses may be one witness must refuse.
-**Exit** *fig* — always 0. Measurement never gates.
-**Note** *zones* — **read the `independence` row before the recall figure above it.** A held-out set half of which is the model's own segmentation with the edges pulled straight measures how well the model agrees with itself, and the number cannot say so. `_independent` has been the rule `remark-eval` selects on since the set was drawn and nothing reported it afterwards; as of 2026-08-04 the frozen eval set is **64 independent of 138** (77 `geometry only`, 4 `identical`), i.e. the quota was filled past the independent pool. `no_prediction` reads 0 without `--model`, since the scored set is then the intersection of the two stores; with `--model` every keyed page is a candidate and the column is live.
-**Note** *zones* — **`--model` is minutes, and a bare run is seconds.** Reading `mz/zones/` is ~0.1 s over the corpus; segmenting a checkpoint in memory is **~7 min under `dp`, ~11 min under `raw`** (measured warm against the installed model over 717 pages: 0.58 and 0.96 s a page), because that is what measuring a model *before* it is trusted costs. It draws a bar, and it ran silently until 2026-08-22, which is indistinguishable from a hung process. **Do not carry `ocr predict`'s ~14 s/page over to this verb** — that sweep traces baselines and this model is region-only, and the mistake was made here first, putting "~2.8 h" in this file for an eleven-minute run.
-**Note** *zones* — **`--jobs` here means processes, and the pool is worth it because the sweep is CPU-bound with the card idle.** Measured with `/usr/bin/time -v`: 123% of one CPU over a 90 s run on a 16-core machine, GPU utilization indistinguishable from the desktop's own idle. Four workers do 206 pages where one does 73 in the same 100 s — **2.8×**, the same figure `ocr predict` measured for four processes. Each worker holds ~1.4 GB on the card, and the parent holds none: the cache key is the checkpoint's file hash, so nothing here loads a model unless it is going to segment with it.
-**Note** *zones* — the predictions are **cached under `mz/zones/_pred_cache/`**, keyed on the checkpoint's sha256, the decoder, and (for `dp`) the config digest — so a re-run, or the `install` that follows, replays in about five seconds instead of segmenting again. `predictions_cached` in the report says how many pages came back that way. A stale entry is a miss, never a stale hit: each is stamped with its blot's mtime and size.
-**Note** *fig* — **matched by area overlap, not by y.** `train score zones` pairs on vertical overlap because zones are bands; pairing figures that way would call two side-by-side pictures one match.
-**Note** *fig* — **pictures and captions are scored apart.** They differ by an order of magnitude in area, so one blended figure recall would be carried by whichever class is commoner and would hide a model that finds every picture and no caption.
-**Note** *fig* — **pages witnessed to have no figures are their own bucket.** Two thirds of the corpus is negatives, and a box predicted on one is a false positive with nowhere else to be counted; folding those into the picture precision would let a model that hallucinates on empty pages hide behind the pages that have some.
-**Note** *fig* — per split and **never blended**, for `train score zones`'s reason: agreement on the trained-on pages is the editor's own judgement read back.
-```
-TRACK              which model. One of: zones, fig
---model PATH       *zones only* — segment this checkpoint in memory instead of reading mz/zones/ [read mz/]
---decode {raw,dp}  *zones only* — [dp]
---device DEV       torch device [auto]
---jobs N           *zones only* — worker **processes** for the segmentation; 1 keeps the single-process path [cores, capped by free VRAM]
---min-iou F        *fig only* — area overlap at which a predicted box counts as found [0.5]
---root --json --toon --pager
-```
-
-### train remap TRACK
-**Does** puts the learned names back on the model's output channels, when `score` shows a consistent relabelling rather than a weak model. Derives the map on the training pages and refuses unless it is 1-1 and holds out.
-**Reads** *zones* — the model, `gt/zones/`.
-**Writes** *zones* — the model's class map under `--commit`, keeping the original as `.bak`.
-**Exit** *zones* — always 0.
-```
-TRACK         which model. One of: zones
---model PATH  *zones only* — [models/zones-seg/zones-seg.safetensors]
---commit      rewrite the class map [off — previews]
---root --json --toon --pager
-```
 
 ---
 
@@ -3086,14 +3058,14 @@ transcripts, and writes one tracked file under `.claude/`. Nothing here gates.
 **Note** the session is discovered from `--root`, whose path Claude Code slugs into the transcript directory name; the newest session *that has transcripts* wins, since a session that dispatched nothing has a `tasks/` directory too and picking it would report the empty batch as the batch.
 
 ### agents sync
-**Does** refills the groundtruth-reader's transcluded blocks from the files they name, so the copy in its system prompt agrees with the source. Bare form reports which blocks have drifted and writes nothing.
+**Does** refills the transcluded blocks of every dispatched reader from the files they name, so the copy in its system prompt agrees with the source. Only the groundtruth-reader has any today. Bare form reports which blocks have drifted and writes nothing.
 **Reads** `.claude/agents/groundtruth-reader.md` and each `<!-- transclude: SRC -->` it names. **Writes** `.claude/agents/groundtruth-reader.md`, under `--commit`. **Exit** always 0; 2 if a transcluded source does not exist.
 ```
 --commit     actually rewrite the agent file — bare form only reports which
              sources its blocks have drifted from
 --root --json --toon --pager
 ```
-**Emits** one `transclusions` row: the agent file, the count of `stale` blocks, the `sources` they came from, and whether this run wrote.
+**Emits** one `transclusions` row per dispatched reader: the agent file, the count of `stale` blocks, the `sources` they came from, and whether this run wrote.
 **Note** **the reader's contract has to be in its system prompt, and `keying_spec.md` has to stay one file.** The spec binds the human keying track too, so it cannot move into an agent definition; but a `Read` of it costs ~15k tokens per reader per page, behind the turn that varies, where nothing can share it. So it is copied in mechanically and `test_transclusion.py` fails when the checked-in copy and its source disagree — two copies with a gate between them, which is what this repo already does for `VERBS.md` and the click tree. What it forbids is two copies with a *comment* between them.
 **Note** **`ocr queue` syncs too, and this verb exists because that is the wrong moment.** A spec edit made between batches leaves the agent file stale until the next dispatch, so the gate fails on a commit that has nothing to do with dispatching and the fix is a command whose other effect is to deal out a queue. `queue` keeps its write regardless: a batch dispatched from a stale contract is exactly the failure the gate exists to prevent, and there is nobody to ask at that point.
 

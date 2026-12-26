@@ -19,9 +19,9 @@ scratch/
 # Virtual environments
 .venv
 
-# Derived rasters. `scans/` is exactly `pdftoppm -r <dpi>` over `pdfs/` —
-# verified pixel-identical — so it is regenerable, not source. Keeping it out
-# matters: it is 212 MB at 150 dpi and grows with every re-render, and git
+# Derived rasters. `harness scans extract` cuts `scans/` from `pdfs/`, byte for
+# byte the same each time, so it is regenerable, not source. Keeping it out
+# matters: it is large and grows with every re-cut, and git
 # would keep each generation forever.
 scans/
 

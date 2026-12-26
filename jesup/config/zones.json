@@ -121,7 +121,7 @@
       {
         "id": "tiny-picture",
         "severity": "warn",
-        "description": "A GraphicZone smaller than min_size_px on either side. A warning and not an error, because nothing forbids a small picture — it is just that at this size the likelier explanation is dirt the segmenter boxed. One live instance: 2-085's 14x38 px block, which the eScriptorium pass left behind and nobody has ruled on."
+        "description": "A GraphicZone smaller than min_size_px on either side. A warning and not an error, because nothing forbids a small picture — it is just that at this size the likelier explanation is dirt the segmenter boxed."
       },
       {
         "id": "picture-overlap",

@@ -312,10 +312,9 @@ paying 423 questions for it.
 
     # event:jesup-expedition — Jesup North Pacific Expedition
 
-    - status: ratified chukchi
+    - status: ratified
     - link: wikidata:Q1683389
     - geo: 66.05 -169.6
-    - within: land:chukotka
     - authority: jochelson1900
 
     ## aliases
@@ -345,7 +344,7 @@ corpus, on every load.
 **A `since:` is satisfied by typing a plausible ref; a derived attestation list
 is not.** So the field was the weaker of the two witnesses, and the cost of
 keeping it was real — it kept out entries the book plainly contains whose
-attesting page happens to be among the 558 not yet transcribed, which is how the
+attesting page happens not to be transcribed yet, which is how the
 sprachraum and unclaimed-watershed seeding stalled. `entity occurrences --all`
 is where an unwitnessed entry shows up now, as a row reading 0 and 0, and that
 row cannot be answered by writing a number in a file.
@@ -420,7 +419,7 @@ row cannot be answered by writing a number in a file.
   the Amur and stopped at 72.9°N, short of the Arctic the book is about, and
   which this edition simply declares as Baikal eastward; `water:bering-strait`;
   and `land:chukotka`, whose derived box *was* right and is frozen so it stays
-  so. A parent's frame is what its children frame on. `docs/decisions.md` has
+  so. It reaches no child's map ("Context is selected"). `docs/decisions.md` has
   why no frame worked at all until the projection changed with it.
 
   **A frame counts as a location and `extent_of` still ignores it**, which is
@@ -647,9 +646,9 @@ reports single licensed claims only.
 
 ### The compositor's hyphen is not the word's, and the position says which
 
-`joined_words` rejoins a word the printer broke and keeps the hyphen it
-broke across, so `Chuk-` / `chee` arrives as `Chuk-chee` — a spelling the store
-does not have. `match` still finds the entity, through a dehyphenated lookup,
+The book's text (`docs/text.md`) rejoins a word the printer broke, and keeps the
+hyphen where nothing settles it, so a page can hold `Chuk-chee` — a spelling the
+store does not have. `match` still finds the entity, through a dehyphenated lookup,
 and for a long time it refused to link one on the ground that **nothing can tell
 that hyphen from the word's own**.
 
@@ -1266,8 +1265,9 @@ it. It is now the printed Contents in the binding's order, under a heading per
 part: a chapter's row links to its run and carries its sections nested as the
 Contents nests them, and every leaf outside a chapter stands between the chapters:
 the front matter as rows, the covers as a wrapping row of small pictures, the map
-as a larger one. `edition._outline` builds it. Scan numbers float right, as folios
-do, with a row's tags before them.
+as a larger one. `edition._outline` builds it. A row's printed folio floats right,
+the scan number as its tooltip, and the scan number itself where no folio is known;
+its tags come before.
 
 **A blank has no row, and nothing else changes for it.** It stays in the listing,
 so prev/next walk it and the build reaches it. A blank with a division placed on it
@@ -1521,8 +1521,7 @@ title moves its fragment, and old links still land, on the toc id.
 `harness/chapters.py` derives one run per chapter, and **the witness is the
 milestone, not the folio index**. The milestone is already re-derived on every
 `tei generate` from the ToC's `page_start` and the folio the page prints, and it
-answers for all 23 chapters where the folio index answers for about a third of the
-book. A span is then arithmetic over scan indices: from the leaf a chapter's
+answers for all 23 chapters whatever the folio index has reached. A span is then arithmetic over scan indices: from the leaf a chapter's
 milestone stands on to the leaf before the next one's, so a plate or blank between
 them is in the chapter because the binding put it there. The last chapter of a part
 ends at the part's last text leaf, and no chapter crosses a part.
@@ -1573,18 +1572,17 @@ the index is re-derived on every call and never persisted — which is what make
 the two lower ranks admissible at all: they assert nothing on their own authority
 and fail rather than go stale.
 
-| rank | witness | what it is | today |
-|---|---|---|---|
-| 1 | `tei` | the generated `<pb n>` | taken from `context._running_title`, so one witness with rank 3, not two |
-| 2 | `apparatus` | a store's own `ref`/`folio` pair | 7 leaves, from `authorities.json` |
-| 3 | `running-title` | `context._running_title` over `gt/ocr/` | 273 pages |
+| rank | witness | what it is |
+|---|---|---|
+| 1 | `tei` | the generated `<pb n>`, taken from `context._running_title`: one witness with rank 3, not two |
+| 2 | `apparatus` | a store's own `ref`/`folio` pair, from `authorities.json` |
+| 3 | `running-title` | `context._running_title` over `gt/ocr/` |
 
 **Rank resolves; it does not silence.** The redirect follows the strongest
 witness; two refs claiming one folio *at the same rank* is a refusal showing both,
 not a tie to break; a weaker witness contradicting a stronger one is reported by
 `edition runs` rather than dropped, since that is usually a misread running title
-and is worth seeing. Measured over this corpus: **280 of 732 folios witnessed, 0
-disagreements, 0 same-rank collisions**, built in 0.32 s.
+and is worth seeing. `edition runs` counts what is witnessed.
 
 **Which witness a store supplies had to be declared and could not be guessed, and
 this is the correction worth keeping.** All three apparatus stores carry a `folio`
@@ -1598,8 +1596,8 @@ rank above the running titles that had it right, and every folio in the book
 resolved to the List of Illustrations. `KINDS[…]["folio_of_leaf"]` is that
 distinction and a test holds it.
 
-**280 of 732 means the refusal is the ordinary answer**, so `/edition/folio/{n}`
-renders a page naming the nearest recorded folios either side and reads as an
+**A folio with no witness is refused**: most are witnessed once a book is read
+through, few while it is being read. `/edition/folio/{n}` then renders a page naming the nearest recorded folios either side and reads as an
 answer rather than an error. Nothing interpolates: a redirect is a resolution, and
 a guessed one would be indistinguishable from a witnessed one at the URL.
 
@@ -1608,8 +1606,8 @@ a guessed one would be indistinguishable from a witnessed one at the URL.
 Every link on a run page is a store already in the tree answering a question the
 printed list poses, and each is **omitted rather than guessed** where it cannot.
 
-- The ToC's `page_start` and the LoI's folio go through the folio index. 121 of
-  the Contents' 316 entries link today; the rest print plain.
+- The ToC's `page_start` and the LoI's folio go through the folio index; an entry
+  whose folio has no witness prints plain.
 - **A plate's number is not its folio**, and the printed list says so: it heads
   that column *"Opp. page"*. A plate is an inserted leaf carrying no folio of
   its own, so the number is the page it faces, and the page prints `opp. 29`
@@ -1644,8 +1642,8 @@ printed list poses, and each is **omitted rather than guessed** where it cannot.
   oddities and not rules waiting to be widened. This is emphatically **not** the LoI reconciliation
   `docs/open-questions.md` defers — it links, and it gates nothing.
 - An authority's siglum goes to `edition/entities/source/…` through the entity record's
-  own `authority` field, never a match on the printed name: 52 sigla over 34
-  names would make that a guess. All 74 resolve.
+  own `authority` field, never a match on the printed name: several sigla share a
+  name, which would make that a guess.
 
 **Printed is the record**, `find authority`'s own rule: the Authorities run shows
 the block the store copied off the page, and the parsed fields ride beneath it
@@ -1688,12 +1686,8 @@ reason the doctrine gives.
 `/edition/page/{ref}.png` keeps serving the real scan; the made artefact has its
 own route and the page says which it is showing.
 
-The store is **gitignored for now**, with the reason in `.gitignore`: the artefact
-for `1-361` is undecided, a vectorization is being attempted, and committing a
-22 MB raster about to be superseded would put the wrong thing in git permanently.
-Drop a file in and the route serves it. Tracking is a separate act, and when it is
-taken this ignore comes out — a vouched-for artefact a clone does not get is not
-vouched for.
+The store is tracked: a vouched-for artefact a clone does not get is not vouched
+for. Drop a file in and the route serves it.
 
 **Served by the shared web layer**, with the three editors: one FastAPI app in
 one process listening on four ports, mounted at `/edition`. Its routes are
@@ -1719,27 +1713,25 @@ not mtime, because these stores are edited underneath the running server and a
 timestamp key is not fine-grained enough to notice; the measurements are in that
 module.
 
-**Two columns, and the second one has two tabs.** The text, and beside it a
+**Two columns, and the second holds one of two things.** The text, and beside it a
 sidebar holding **entities** — the map pane over the card stack described below —
-and **contents**, the printed table of contents as a locator. One partial,
+or **contents**, the printed table of contents as a locator, laid over the cards by
+the switch at the column's foot. One partial,
 `harness/web/templates/edition/_sidebar.html`, because four views carry that
 column and an idle rule that has to agree with the stylesheet's is not a thing to
 write four times.
 
-### The contents tab answers *where am I*
+### The contents panel answers *where am I*
 
 The printed Contents was a full-page run and nothing else, reached by a link that
 opened another tab. So a reader who wanted to know which chapter they were in left
-the book to find out, and came back to a page that had never said. The tab puts
-the same store in the column — **the whole outline, all five levels and all 316
-rows, served collapsed** as the tree its levels describe.
+the book to find out, and came back to a page that had never said. The panel puts
+the same store in the column: **every top-level division, and the one you are in
+open**. A shut division is a plain row linking to it, its sections not served
+(`_toc_panel.html`).
 
-Collapsed, because 316 rows in a 20rem column is a thing you have to read rather
-than a thing that tells you where you are. Whole, because a locator has to show
-what is *around* you: a panel holding only the divisions it could place would
-answer a different question on every page, and depth is what the sidebar's rows
-have instead of `.run .toc`'s four hand-set gutters — the markup nests, so one
-indent compounds.
+Every division, because a locator has to show what is *around* you: a panel holding
+only the divisions it could place would answer a different question on every page.
 
 **The division you are in is unrolled whole**, not merely opened along the path
 down to the row that matched. A chapter opened to that one row shows you the row
@@ -1751,7 +1743,7 @@ serve the outline open.
 
 **What is marked, and by which witness.** `state.toc_containing` folds
 `edition/toc.json` over its own ordering: the list is ordered, `page_start` is
-monotonic across all 316 entries, so the divisions containing a folio are the
+monotonic across all of them, so the divisions containing a folio are the
 open chain of the entries that start at or before it, an entry at level L closing
 everything at L and deeper. Level 0 is folded as level 1 — front matter emits no
 milestone and so is absent from `MILESTONE_UNITS`, but it is a top-level division
@@ -1773,10 +1765,9 @@ firewall's own reason — book-internal apparatus is evidence and it binds — a
 is a navigation aid: it asserts nothing about any page and nothing writes it to a
 store.
 
-**An unwitnessed folio marks nothing, and says so.** 452 of the book's 732 folios
-have no witness, so the panel refuses more often than it answers, and an unmarked
-panel is indistinguishable on screen from one that could not place the page —
-which is why the refusal is a sentence and not a silence. Nothing interpolates a
+**An unwitnessed folio marks nothing, and says so.** An unmarked panel is
+indistinguishable on screen from one that could not place the page, so the refusal
+is a sentence and not a silence. Nothing interpolates a
 nearest chapter.
 
 **On an entity's page the same panel says where the entry is talked about**, by
@@ -1802,8 +1793,8 @@ warrant than the entity's: the lexicon's identity *is* the form, so no alias tab
 stands between the word and the pages. There is nothing to be wrong about, and the
 number moves only when a page it was read off is corrected.
 
-**Out of `gt/ocr/`, and `tei/` in addition.** The keyed corpus is the witness —
-1562 forms, each carrying the refs a human keyed it on — and the two are unioned
+**Out of the book's text, and `tei/` in addition.** The keyed corpus is the witness,
+each form carrying the refs a human keyed it on, and the two are unioned
 rather than chosen between, so a page either attests the form on is a page the
 form is on. `keˊlet` lands in nine
 chapters, 24 of its 73 pages in *Religious Ideas* and 21 in *Shamanism*.
@@ -1891,8 +1882,10 @@ an edge, pointing at nothing.
 
 ### The map is a selection, and the tree is its legend
 
-**A click on a place toggles it on the map.** Wherever the name is: in the
-running text, in the tree, or on the shape itself. Clicking used to open a card
+**A click on a place puts it on the map**, wherever the name is: in the running
+text, in the tree, or on the shape itself. A second click takes it off in the tree
+and on the shape; in the running text it opens the entry, the reader there not
+being at work on the map. Clicking used to open a card
 as well, which meant every name in the running text cost an entry whether or not
 a reader wanted to read one; the map is the cheap answer to "where is this" and
 the entry is the expensive answer to "what is this". Reading the entry is the `¶`
@@ -1954,7 +1947,7 @@ from the layer construction itself rather than from a second walk of the store,
 because the two would agree today and diverge on the first change to either. A
 shape on the map with no name under it is a shape a reader cannot ask about. Its
 links light shapes exactly as the running text's do, and clicking one toggles
-that place exactly as the running text's does.
+that place.
 
 **And it lists what a chosen node offers, which is not the same set.** Since a
 pin is drawn only for a chosen place, selecting the Chukchee Peninsula gives its
@@ -2000,8 +1993,7 @@ nothing about a path recovers it: a drawn member is the nearest descendant
 *with* a shape, found by descending through those without, so it is not reliably
 the child whose name you are on; and two entities may share one polygon outright
 — a people and a subgroup inside it may both name one Asher shape — so the
-shape could not name the member even in principle. `geo.member_shapes` and
-`geo.pins_under` return the entity beside the thing to draw for this reason, and
+shape could not name the member even in principle. `geo.member_shapes` returns the entity beside the shape for this reason, and
 `geomap.js`'s `owned` is what attaches it. The coastline claims nothing, which is
 correct: no record owns it.
 
@@ -2026,19 +2018,11 @@ right box and drew nothing inside it, under a caption naming an extent that was
 not there. The people's shapes are drawn in the context layer, not as the
 subject: they bound the subgroup without being a boundary anyone claimed for it.
 
-**A framed place is drawn to itself.** A map frames on its parent's extent —
-that is what makes a shape mean something, the Small Anui saying where it is
-only with the Kolyma around it. But a node that *is* its extent has nothing to
-gain from it, and Chukotka and the Russian Far East came out pixel for pixel
-identical: the RFE has no parent, so both fell back to the RFE's own box. So the
-parent frames a shape or a point, and a framed node frames itself — at the cost,
-still open, of no longer showing where it sits.
-
 **What gets prefetched is wider than what is drawn**, and the fragment says so
 rather than the drawing implying it. Being on the map is a strong condition: the
 Omolon has a shape of its own and is still on no layer of the RFE's, because the
-descent stopped at the Kolyma above it, and Markova is a point three levels down
-past `pins_under`'s depth. Both are a click away. So `geo.relatives` — every
+descent stopped at the Kolyma above it, and Markova is a point, drawn only when
+chosen. Both are a click away. So `geo.relatives` — every
 ancestor and descendant at any depth — rides in the pane (`.warm`), and it warms
 that union with its own `data-ent`s when it loads, each id mapped to its card
 through the `path` `atlas.json` records for it. That is the whole of "an entry
@@ -2094,9 +2078,9 @@ which have only one neighbour, left a gap that put the last link on the page out
 of reach. The up/down walk now indexes the list by position and the neighbours
 have left it, which is what makes two copies of the block free.
 
-**A link's colour says what class it points at**, in five families over the
-eleven — geographic, natural, human, abstract, and the lexicon's own orange.
-Eleven hues would be several pairs nobody could tell apart, twice over for dark
+**A link's colour says what class it points at**, in five families — geographic,
+natural, human, abstract, and the lexicon's own orange — and a `disambig:` has its
+own. A hue a class would be several pairs nobody could tell apart, twice over for dark
 mode. Nothing new is emitted for it: the class is the prefix of `data-ref`, which
 is the identity verbatim, so `edition.css` reads what the corpus already carries.
 That makes the stylesheet a *third* copy of `ENTITY_CLASSES` — the corpus
@@ -2170,7 +2154,7 @@ Attestation is whole-element equality, not a substring search: `Qeˊñ` inside
 
 ### Linking the handles found a disagreement about what Tier-1 is
 
-Two arms select Tier-1 tokens out of `gt/ocr/`: `detectors.native_corpus`, which
+Two arms select Tier-1 tokens out of the book's text: `detectors.native_corpus`, which
 builds every frequency table, and `context.tier1_terms`, which builds the handles
 the generator wraps. They disagreed about Russian.
 
@@ -2691,8 +2675,8 @@ The interesting thing about the lexicon store is how little it holds.
 **Americanist notation is phonetic.** A form's sound follows from the notation by
 rule, without anyone knowing what language it is in — which is why `ipa.impute`
 takes a form and no language, and why the lexicon stands on ground truth alone.
-`gt/ocr/` holds **609 adjudicated Tier-1 forms** with the pages and printed lines
-they occur on.
+The book's text holds every adjudicated Tier-1 form with the pages and printed
+lines it occurs on, captions included.
 
 **So the identity is the exact surface form, NFD, and carries no language.** Two
 things follow, both wanted. A form only becomes `ckt` when a ruling says so, so
@@ -2810,7 +2794,7 @@ the editor's ruling that `Čeˊwɪn` / `Čeˊwin` is a real two-way spelling
 (`config/marks_exempt.json`) stands beside it. The gloss pass asks by word, both
 spellings' lines under the headword.
 
-**A word, a gloss and a gloss-note are `#llm`, whatever the row's status.** Ratifying a
+**A word, a gloss and a gloss-note are `#llm`, whoever the row is `by`.** An `ed`
 row rules its language and nothing more rises with it; nobody proofreads the
 meanings row by row, and the rank says so. `lexicon propose` refuses a gloss
 whose words `gt/ocr/` does not print. That check is a floor: the book printing
@@ -2842,16 +2826,16 @@ The outer `@resp` is the language's rank and the element holds no text of its
 own; the inner `<seg>` holds the glyphs, `#gt` against `gt/ocr/`. One `@resp`
 speaking for both would carry the glyphs' `#gt` onto the language, and a model's
 language would read as ratified. It is the shape
-`<rs resp="#mz">` already has over a `<foreign>`. A proposed ruling is `#llm`, a
-ratified one `#gt`, an alias's `#mz`; `validate` re-derives the last two from
+`<rs resp="#mz">` already has over a `<foreign>`. A ruling `by` a model is `#llm`, one
+by the editor `#gt`, an alias's `#mz`; `validate` re-derives the last two from
 their stores on every run, so a ruling withdrawn or an alias un-ratified fails
 the page rather than standing.
 
 **The proposals come by form, from a reader that sees every context.**
 `lexicon pending` lists every form nothing rules yet with each line it stands on;
 the `lang-reader` agent (`.claude/agents/lang-reader.md`) takes one batch and
-writes its proposals to a file of its own; `lexicon propose` merges a batch at
-`proposed`, refused whole on any defect. The evidence is the book's — the
+writes its proposals to a file of its own; `lexicon propose` merges a batch
+`by: llm`, refused whole on any defect. The evidence is the book's — the
 sentence that names the language, the people the passage is about — and never a
 form's shape: deciding from spelling is the firewall's failure one category over
 from glyphs. A form the reader cannot decide stays unjudged.
@@ -2876,21 +2860,20 @@ stem, which is why its table is code and not the keying config. The key stays
 what it is good for: a typeable handle that `lexicon lookup` finds a form by, shown
 beside each row of the index.
 
-**Collisions are measured, not assumed.** Over the attested population, 99 stems
-are shared by two or three forms (`keˊlet`, `Keˊlet`, `KEˊLET`) and no two forms
+**Collisions are measured, not assumed.** Over the attested population a stem may
+be shared by several forms (`keˊlet`, `Keˊlet`, `KEˊLET`) and no two forms
 share a hash; `test_addresses` counts both. Eight digits keep a collision anywhere
 in the population near 0.03%, which is the bar because the lookup is by hash
 alone. If one ever appears, the index refuses to load
 (`stores.lexicon_addresses`) and the build refuses the page: one card never opens
-for another's address. The population is every form `gt/ocr/` attests, every form
+for another's address. The population is every form the book's text attests, every form
 a page in `tei/` sets, and every form the note store holds, so every form the
 reading view links has a card.
 
 **The key is unusable as a filename**, and that is not a contradiction: URLs
-are case-sensitive and filesystems are not reliably. Over the 609 forms the key
-yields **23 pairs differing only in case** — `Aiˊwan` and `aiˊwan` both reduce to
-`ai'wan` — which a case-insensitive filesystem collapses to one file, and **34
-keys containing `:`**, the portability trap `entities.py` says the
+are case-sensitive and filesystems are not reliably. The key yields **pairs
+differing only in case** — `Ai'wan` and `ai'wan` — which a case-insensitive
+filesystem collapses to one file, and **keys containing `:`**, the portability trap `entities.py` says the
 class-as-directory layout exists to avoid. Worse, the obvious check cannot see
 it: "the heading's form re-keys to the filename" passes on *both* of a colliding
 pair while only one file can exist. That was the reason file names were once
@@ -2902,7 +2885,7 @@ heading's address.
 
 ### The index is grouped by language, unruled forms included
 
-`/lexicon` is a tree over the eight Tier-1 codes plus an **unassigned** branch,
+`/lexicon` is a tree over the Tier-1 codes (`langs.TIER1`) plus an **unassigned** branch,
 every code shown whether or not it holds anything — the class tree's reasoning,
 that a vocabulary listing only its populated half misrepresents its own size.
 *Unassigned* holds the forms no page sets with a language, which a tree over only
@@ -3008,12 +2991,9 @@ stressed *syllable*, and placing it needs syllabification. It still earns its
 keep on the way out — `au` is one diphthong and `aˊu` is two vowels, because
 longest match sees the mark standing between them.
 
-**587 of the corpus's 610 native forms resolve completely** (`lexicon ipa --all`),
-where before the audit it was 580 — the six that plain `g` was failing came back
-with its row. The 23 that do not are a worklist, not noise: 19 want a row for a
-sort that has only a gloss (9 `ṛ`/`ḷ`, 8 `ë`, 2 `š`), 2 carry a curly apostrophe
-the Tier-1 ASCII policy forbids — a ground-truth defect the imputation happened
-to surface — and 2 are a stray `z` and a `□` placeholder.
+**Nearly every native form resolves completely** (`lexicon ipa --all` counts them;
+1,520 of 1,559 on 2026-12-26). Those that do not are a worklist, not noise: most
+want a row for a sort that has only a gloss.
 
 Two losses on the way to the speaker are worth naming, since neither is a gap in
 the rule table: the connector hyphen and the short `ĭ` have no `speech.TABLE`
@@ -3080,8 +3060,8 @@ committed. `shapely` is a build-time dependency declared inline (PEP 723);
 ### Locating an entity: `tools/gazetteer.py`
 
 `edition/geo/` answers "what shape is this drawn as". It does not answer "where is
-this village", and for most of the store nothing does: 73 geographical entries
-carry no `geo:` and no `frame:`. The gazetteer cannot help — Natural
+this village", and an entry with no `geo:` and no `frame:` is one nothing has
+answered for. The gazetteer cannot help — Natural
 Earth's 10m layers hold eight features in this window and every one is already
 claimed — so the remaining work is identification, and identification off a name
 is exactly where a confident guess is cheapest to make. Natural Earth's
@@ -3269,8 +3249,9 @@ Eurasia into a card showing a 2,800 km² basin.
 ### Pictures: `tools/entity_images.py`
 
 A card for a `taxon:`, `person:`, `people:`, `place:`, `land:`, `water:` or
-`river:` entry shows a picture, **hotlinked from Wikimedia Commons**. The
-repository holds no image bytes. It holds `edition/entity-images.json`, the
+`river:` entry shows a picture, **hotlinked from Wikimedia Commons** unless the
+entry names a file of the edition's own. Of Commons' pictures the repository holds
+no bytes. It holds `edition/entity-images.json`, the
 ledger of what the offline card cannot fetch: which file, its thumbnail
 address and size, its sha1, and what the reader is owed — author, licence and
 the file's page. Derived but tracked, beside `edition/geo/`, for `geo/`'s
@@ -3283,7 +3264,8 @@ identification is whatever a human already made. A preferred claim beats a
 normal one, a deprecated one is never taken, and among equals the first wins
 and the report says `of N`. Nobody has looked at the result, so it is `#mz`,
 and the figcaption reads "via Wikidata". An editor who has looked writes
-`image: commons:…` (an editor's pick, captioned without the mark) or
+`image: commons:…` (an editor's pick, captioned without the mark),
+`image: file:…` (a picture kept in `edition/images/` and served from there) or
 `image: none`.
 
 **The ledger is keyed by QID and by file title, never by entity.** `entity
@@ -3437,7 +3419,7 @@ every consumer treats a row as a thing a source drew.
 ### The witness inside the river chain
 
 A basin delineated from a tributary's outlet is contained in its trunk's *by
-construction*, so `within:` on a `water:` entity can be checked against the
+construction*, so `within:` on a `river:` entity can be checked against the
 geometry — the Wolverine inside the Small Anui inside the Kolyma. It is a real
 second witness, and it is the reason the river hierarchy was worth authoring in
 the store rather than inferring from the shapes.
@@ -3465,12 +3447,8 @@ its tributaries.
 its own shape and reported with a distance, not as a defect: a river's natural
 point is its **mouth**, which sits on the very boundary the basin was delineated
 from, and `river:anadyr` was 0.59° out at the estuary. That tolerance was the
-width of the thing being measured rather than slack — and the whole arrangement
-was an accommodation for a record saying two things about one location. A
-basin plus a mouth is two *things*, and if the mouth is worth naming it is worth
-an entry; `place:anadyr` is that entry. So `entity check` now refuses a record
-carrying both, the check has nothing left to measure, and the section is gone
-rather than left as a row that can never fire.
+width of the thing being measured rather than slack. `geo:` is a union of members
+now, so a point beside a shape is one more member and no second answer to check.
 
 A shape two entities claim is legal — a people and a subgroup inside it may
 both point at one Asher polygon, and forcing a choice would be this edition
@@ -3478,51 +3456,34 @@ deciding something the source does not. Nothing in the store shares one today:
 every case was a `language:` entry duplicating its people's claim, and that
 class is retired.
 
-### The map: server-rendered SVG, no tiles, ever
+### The map: one SVG, no tiles, ever
 
-The server is loopback and the edition is meant to be self-contained, so there is
-no map library and no tile fetch. (The one outside fetch anywhere in the reading
-view is an entity card's picture, for the reason "Pictures" gives; the map has
-no such reason.) One `<svg>`, shapes as `<path>`, every
-coordinate projected on the server. It suits the material: the polygons *are* the
-content and there is no imagery to want.
+The edition is meant to be self-contained, so there is no map library and no tile
+fetch. (The one outside fetch in the reading view is an entity card's picture,
+for the reason "Pictures" gives.) One `<svg>`, shapes as `<path>`, projected and
+composed in the page by `geomap.js`. It suits the material: the polygons *are*
+the content and there is no imagery to want.
 
-**Lambert azimuthal equal-area, centred per map on its own subject.** Not taste.
-It goes through `sin`/`cos` of longitude, which are periodic, so 185° and −175°
-project to the same point and no window convention can leak into the picture —
-the antimeridian is closed for good rather than merely handled. Equal-area makes
-the one comparison a reader actually makes, this basin against that one inside
-the same frame, mean what it looks like. Per-map because the store spans 137° of
-longitude and a single centre would visibly shear the Amur; nothing compares two
-separately-framed maps, so there is nothing to lose.
+**Equidistant cylindrical, standard parallel per map**, so a latitude/longitude
+box is a rectangle and a declared frame is what gets drawn. `docs/decisions.md`
+has what it replaced and what it costs.
 
 **A drainage divide is not drawn in the colour of the rivers inside it.** The
-subject's outline goes dark red when its `geo:` names a watershed, which is why
-`render` takes a `mark` it does not compute: it sees paths and cannot tell a
-basin from a coastline, and inferring one from the shape of a ring is the kind of
-guess this project is arranged against. The predicate is the *shape's* type —
-a shape member is typed, and `watershed:anadyr` says where the polygon came
-from. Every
-watershed in the store happens to sit on a `water:` entity today, so the entity's
-class would answer the same; it is a different question, and only this one says
-why the boundary must not be blue. The members are left in the accent: they are
-the nearest descendants that have a shape, chosen without reference to what drew
-them.
+subject's outline goes dark red when its `geo:` names a watershed. The predicate
+is the *shape's* type, `watershed:anadyr` saying where the polygon came from, and
+not the entity's class: only the type says why the boundary must not be blue. The
+members are left in the accent: they are the nearest descendants that have a
+shape, chosen without reference to what drew them.
 
-Every map's `viewBox` is the same 1000-unit square and the element carries no
-width or height — `tei_html.crop_style`'s discipline, and normalizing the frame
-is also what lets one decimal place be enough at every zoom. Emitting projected
-radians at fixed precision gives a continental frame more resolution than any
-screen and a small basin about two hundred visibly-faceted steps across.
-
-A frame is measured **along** its box's edges rather than at its four corners: at
-70°N the top edge bows well past them, and a frame taken from the corners clips
-the shape it was computed for.
+A `viewBox` takes its frame's aspect, the longer side 1000 units, and the element
+carries no width or height. Normalizing the frame is what lets one decimal place
+be enough at every zoom.
 
 ### The tree
 
-`/atlas` is the `within:` forest, each node's map beside it, **scoped to located
-subtrees** — a root is an entity with no `within:` that has somewhere to put on a
+`/atlas` is the forest of `entities.tree_parent` — `within:`, or for a people with
+none, `part-of:` — each node's map beside it, **scoped to located
+subtrees**: a root is an entity with no such parent that has somewhere to put on a
 map, itself or below it. Without that scope every person and source in the store
 is an atlas root, and the atlas becomes a second encyclopedia index with a map
 stapled to it — the same names, grouped by nothing, beside a panel that has
@@ -3530,9 +3491,10 @@ nothing to draw for most of them. The two views answer different questions: the
 index is the whole store by class, this is the located part by containment.
 
 **It is grouped by class, because two relations were sharing one level.**
-`place` and `water` nest — a tributary inside its trunk, a village inside its
-basin — and that containment forest is what the atlas was built to walk. A
-people nests in neither: it has an extent and no parent. So once every
+The geographical classes nest — a tributary inside its trunk, a village inside its
+basin — and that containment forest is what the atlas was built to walk. A people
+hangs from none of them: it has an extent, and at most a larger people above it. So
+once every
 ethnicity carried its sprachraum, the peoples landed flat at the top beside the
 one `place` root — and, while a `language:` class still held a second entry per
 people, **in pairs drawing the same polygon**, which read as a duplicate when
@@ -3540,10 +3502,10 @@ the two sat adjacent with nothing saying why. That class is retired; the
 flattening was never its fault and is still here. The class heading is what says
 these are overlays rather than another rung of the tree.
 
-The encyclopedia index nests too, now that `within:` is not read as the
-geography's. Inside a class an entry sits under its parent — the Maritime and
+The encyclopedia index nests too, by `entities.kin_parent`: `part-of:` first, then
+`within:`. Inside a class an entry sits under its parent — the Maritime and
 Reindeer Chukchi under the Chukchi — and **only where the parent is in the same
-class**. Following the field across classes would put `river:anadyr` under
+class**. Following it across classes would put `river:anadyr` under
 `land:chukotka` and leave the *river* branch a list of orphans; such a child
 stays at the top of its own class, and its card is where the cross-class chain
 is legible. So the index nests within a class and the atlas nests across them,
@@ -3604,10 +3566,5 @@ and is **not built**; it is deferred with the rest of the land-painting work.
 
 ### What is still open
 
-Eleven shapes are unclaimed (`geo verify`), most of them basins the book names
-in passing — the Oloi is the interesting one, measuring 80% inside the Kolyma and
-68% inside the Omolon, which is exactly the case the two-witness rule forbids
-settling from the geometry alone. The watershed delineation **service is not
-named** in the files it returned and is the one provenance row weaker than its
-content. And `place:paren`, from the original sketch, is unauthored: the book
-names it, and no coordinate for it is in hand that is not a guess.
+The watershed delineation **service is not named** in the files it returned and is
+the one provenance row weaker than its content.

@@ -38,7 +38,7 @@ def _figrefs_cli(*argv):
         mp.setattr(edition, "figref_census", once)
         r = CliRunner().invoke(build_parser(), ["edition", "figrefs", *argv, "--json"])
     assert r.exit_code == 0, r.output
-    return json.loads(r.output[r.output.index("{"):])
+    return json.loads(r.stdout[r.stdout.index("{"):])
 
 
 @pytest.fixture(scope="module")

@@ -91,8 +91,8 @@ is why none of it is in the agent body.
    page before writing any, so an unadjudicated line on the second cannot arrive
    with the first already replaced.
 
-   `--force` is required: every page in `gt/ocr/` already holds text, and the flag
-   is how a re-read says it means to replace it.
+   `--force` is for a re-read only: a page already in `gt/ocr/` is refused without
+   it, and a page restored for the first time does not need it.
 
    **Read `edits` as the page's error profile, not only as a save-check.** It is the
    full proposal-vs-decision diff, so it names which class from `keying_spec.md` §5

@@ -44,10 +44,8 @@ substring over `pdfs/*.pdf`, and copy B's filename contains copy A's.
 resolution, because a shift plan cannot express a factor of two. Rasters are
 kept at 600 dpi rather than decimated: a 2:1 resample of a bitonal master is a
 render, and `scans/` is cut, never rendered. `layout.px(root, n)` scales a
-300-dpi-calibrated pixel threshold to the text. **No caller uses it yet**: the
-thresholds in `lines.py` and `zones.py` still assume 300 dpi. The 1900 text's
-zones are not meant to wait on that move ("Zoning by rule", below), but any
-raster-reading check run on it does.
+300-dpi-calibrated pixel threshold to the text, and a raster-reading check goes
+through it.
 
 ## The text layer
 
@@ -217,8 +215,8 @@ keeps such a form for the editor.
 
 **Built:** the table (`config/counterpart.json`), the match
 (`harness/counterpart.py`), the reader's verb (`lexicon counterpart`, logged per
-page), and the flag and context in `ocr review`. **Not built:** the confirmed
-link in the lexicon, which waits on its relation (below).
+page), the flag and context in `ocr review`, and the confirmed link in the lexicon
+(`lexicon link`, the entry's `counterpart:`).
 
 The 1900 *Materials* and *The Chukchee* are one author's transcriptions, set from
 the same field notes, so a native word in one is very often in the other:
@@ -581,8 +579,9 @@ Please consult the original scan if anything looks off!" The model's name is
 filled from the store's own `producer` records, never typed
 (`translation.disclaimer_models`).
 
-**A unit is a block, keyed by its source text.** Each `<p>` and `<note>` of a
-page's TEI with a letter left once its native forms are taken out is one unit,
+**A unit is a block, keyed by its source text.** Each `<p>`, `<note>` and smaller
+piece a patch sets (a cell, a list item, a line of verse, a signature) of a page's
+TEI with a letter left once its native forms are taken out is one unit,
 filed under the digest of its letters **as printed** (`translation.key`: the block
 without nested notes, labels and comments, NFD, spaces and hyphens left out). The
 view finds the English by the same digest. A corrected `gt/ocr/` line, once the page
@@ -711,8 +710,8 @@ and grave are notation; all four detectors are off.
 
 **`folds`** maps what an OCR emits for a sort to what the editor identified it
 as. Each side is a letter, or a letter and its marks, in NFD, so `ď` (d + U+030C)
-folds to one `ð`. The 1900 text has six, each with its capital: `қ`→`ӄ`, `ң`→`ӈ`,
-`ә`→`э`, the palochka `ӏ`→`l`, `ď`→`ð` and Latin `ä`→Cyrillic `ӓ`. Each fold is
+folds to one `ð`. The 1900 text's, each with its capital: `қ`→`ӄ`, `ң`→`ӈ`,
+`ә`→`э`, the palochka `ӏ`→`l`, `ď`→`ð`, `ę`→`є` and Latin `ä`→Cyrillic `ӓ`. Each fold is
 an identity, so only the editor's ruling may add one. It takes the longest key
 first, and it never chains or lands on a lookalike trap. It is applied wherever text enters
 a store: `ocr import` (and its producer records the folds), `ocr witness` for

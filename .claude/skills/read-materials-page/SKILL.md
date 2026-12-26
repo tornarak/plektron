@@ -5,8 +5,8 @@ description: Read pages of Bogoras's 1900 «Матеріалы» (jesup/bogoras-
 
 # Read pages of the 1900 *Materials*
 
-The stores are under `jesup/bogoras-materials/`; run every command from there or
-with `--root jesup/bogoras-materials`.
+The stores are under `jesup/bogoras-materials/`; run every command from the repo
+root with `--root jesup/bogoras-materials`, which is where the readers inherit it.
 
 **The reading contract is `.claude/agents/materials-reader.md`, whole**: the pass,
 the keying conventions and the editor's rulings. It is not repeated here. To do

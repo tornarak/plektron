@@ -21,16 +21,15 @@ reading standing in for an unread glyph.
   deliberately. **Waits on a second attestation** — another page naming a shellfish,
   or a Chukchee form for one — which would say what the word is doing and give the
   rank something to hold.
-- **One curly apostrophe sits inside a Tier-1 span, and nothing exempts it.** The
-  book quotes an Iñupiaq form from another author, in that author's notation, and
-  the form carries an ordinary U+2019: `3-070` L37, `kin-ĭ-g’un`. `ipk` is a
-  Tier-1 code, so the span falls under §3's Tier-1 greps, which since 2026-08-21
+- **Two curly apostrophes sit inside Tier-1 spans, and nothing exempts them.** The
+  book quotes Iñupiaq forms from another author, in that author's notation, and
+  they carry an ordinary U+2019: `3-070`, `kin-ĭ-g’un` and `nulĭ-u’-yûk`. `ipk` is a
+  Tier-1 code, so each span falls under §3's Tier-1 greps, which since 2026-08-21
   name U+2019 as a trap for stress. The reading is right and the gate is right;
   what is missing is a way to say "this form is in a cited system, not Bogoras's"
   that the grep can see — a notation attribute on the span, or an allow-list keyed
   by ref and line. Waits on a decision about the mechanism.
-- **The List of Illustrations has no reader, and the cross-check waits on chapter
-  assembly.** `docs/apparatus.md` describes a per-entry reconciliation — every LoI
+- **The List of Illustrations is not checked against the pages.** `docs/apparatus.md` describes a per-entry reconciliation — every LoI
   text-figure located on a page, no caption numbering outside the LoI, all 35
   plates placed — and it is a hand check living in no code: `figures.reconcile`
   opens `gt/fig/` only. Building it was scoped and deferred rather than attempted,
@@ -87,24 +86,19 @@ reading standing in for an unread glyph.
   been consulted for neither: `"Authorities quoted": p. 3-9` against
   `edition/authorities.json`'s folios 3–9, and `35 pl.` against `edition/loi.json`'s plates
   I–XXXV. Cheap second witnesses, and both agree.
-- **The ratified build does not exist.** The `--ratified` mode of `validate` reports an
-  unratified span as a worklist line, which is the right shape for a page in progress
-  but is not a gate: nothing yet *refuses* to publish a `#llm` span. Until it does,
-  provenance is recorded and inspectable but not enforced downstream.
+- **No build refuses a `#llm` span, and it is no longer clear one should.** `validate
+  --ratified` lists unratified spans as a worklist and gates nothing. Since then a
+  text may publish unreviewed readings, marked, and a model's language rows stand at
+  `#llm` (`docs/decisions.md`). Waits on whether a fully ratified edition is still
+  wanted as a separate build.
 - **A note running across a page seam has no markup.** `rulings/notes.md` rules
   foot-text with no marker to be a note continued from the previous page, and the
   generator then stops asking; but the page sets it as a note of its own, joined
-  to nothing. `<note>` is nested rather than a top-level body element, so the
-  seam's `@part`/`@next` machinery does not reach it. Waits on a decision about
-  the encoding.
-- **A word cut by a page turn has no markup either.** The chapter view joins
-  pages, so `consider-|able` across a leaf break is something a reader meets.
-  TEI's encoding is `<pb break="no"/>` on the second page, and it is a seam fact,
-  so the generator should write it. Until then the reading view decides each word
-  at render time by the line-end rule (`resolve_break_hyphens`). That is a
-  frequency count, re-derived on every render, and a recorded `@break` would
-  outrank it. Waits on a seam ruling that can say it: `rulings/seams.md` gaining a
-  column, and `tei seam` the flag.
+  to nothing. The text knows the two are one note; the TEI does not say so. Waits
+  on a decision about the encoding.
+- **A word cut by a page turn is whole in the text and unmarked in the TEI.** The
+  text joins it on the page it starts on (`docs/text.md`), so a reader never meets
+  the break; no page carries `<pb break="no"/>` to say one was there.
 - **Only a block ruling or a patch records what it was judged against.** Each
   records `seen`, a hash of its band's line ids and text, and `tei rulings` lists
   one whose band has moved since; the other kinds record nothing, so a ruling
@@ -134,16 +128,6 @@ reading standing in for an unread glyph.
   mechanism and the hand-corrected `class_mapping` on the installed model are all
   `.claude/skills/train-zones/SKILL.md`'s — they are training-loop state, and two
   copies of a number is how one goes stale.
-- **Whether a `gt/lines/` correction can ever be Tier-1, and what that would take.**
-  `tier1_terms`, whose glyphs the generator stamps `#gt`, and `tei validate`'s
-  re-derivation of that claim both read `gt/ocr/` by name, so a native form keyed
-  into a corrected line would be invisible to them. Deferred rather than solved
-  because the census says the class is numerals: ~35 unsegmented folios, ~9
-  printed rules, a handful of unknowns, and not one Tier-1 span among them.
-  Extending it is real design — the stamp and the re-derivation both assume one
-  store — and doing it now would be building a mechanism against no attested
-  case. It leaves this list when a Tier-1 correction actually exists, and the
-  entry will say which page made it.
 - **Who marks value and who draws a citation's boundary.** Nothing writes
   `<measure>`, `<measureGrp>` or `<bibl>`: no store rules one and no generator
   comment asks for one. Neither needs the raster — a `<bibl>` boundary is drawn by

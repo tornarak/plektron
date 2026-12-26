@@ -352,6 +352,30 @@ def test_flush_empties_the_buffer():
     assert R.flush() is None
 
 
+@pytest.mark.parametrize("action", ["figrefs", "informants", "runs", "rules"])
+def test_a_summary_line_stays_out_of_the_document(action, monkeypatch, capsys):
+    """An action's closing count goes to stderr, or `--json` does not parse."""
+    from harness import apparatus, informants, keying
+    from harness.cli import _corpus, _edition
+    from harness.web import edition, stores
+
+    monkeypatch.setattr(stores, "text_leaves", lambda root: ["1-001"])
+    monkeypatch.setattr(edition, "figref_census", lambda root, refs, tick=None: {
+        "rows": [], "counts": {"link": 0}, "pages": 1})
+    monkeypatch.setattr(informants, "check", lambda root: {
+        "census": [], "warnings": [], "errors": [], "records": 0, "narrators": 0})
+    monkeypatch.setattr(apparatus, "check", lambda root: {
+        "runs": [], "leaf_kinds": [], "leaves": [], "editor_leaves": [],
+        "warnings": [], "errors": [], "folios": 0})
+    monkeypatch.setattr(keying, "table_rows", lambda root: [])
+    run = {"figrefs": _edition.run_figrefs, "informants": _edition.run_informants,
+           "runs": _edition.run_runs, "rules": _corpus.run_rules}[action]
+    run(SimpleNamespace(root=".", json=True, refs=[], all=True, refused=False,
+                        limit=0, overrides=False, action=action))
+    assert capsys.readouterr().out == ""
+    json.loads(R.flush())
+
+
 # ------------------------------------------------------------------- progress
 
 

@@ -36,10 +36,9 @@ before `zones predict` or `ocr predict` has the raster it was trained on. Do not
 it as unused, and do not train it for a book `fig propose` can serve.
 
 **Not trained.** The store is complete and the training set is laid out — that is
-the whole of the state. `gt/fig/` holds 252 pages, 415 pictures and 395 captions;
-`remark-eval` has marked 606 train / 152 eval over 758 pages, of which 252 are
-positives and 506 are witnessed negatives. `fig check --all` is clean at 0 errors
-and 3 warnings.
+the whole of the state. `remark-eval` has marked 606 train / 152 eval over 758
+pages, of which 252 are positives and 506 are witnessed negatives. `fig check --all`
+counts the pictures and captions and reports no error.
 
 When the first run happens, record its numbers in `docs/apparatus.md` — that file
 owns this track's record, and this one owns the loop.

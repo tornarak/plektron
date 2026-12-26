@@ -25,7 +25,7 @@ is what answers it: the capability is still expressible, and asking for it on a
 track that has none is an error rather than a shrug.
 
 **`--model` is the flag that had to change meaning, and Phase 1 is why it could.**
-`zones score --model` loads the checkpoint and segments in memory; `fig score
+`train score zones --model` loads the checkpoint and segments in memory; `fig score
 --model` accepted a path, named it in the report and **never opened it**, because
 that comparison is always `mz/fig/` against `gt/fig/`. Under one verb the flag
 means one thing — "score this checkpoint in memory" — and it refuses for `fig`,
@@ -166,7 +166,7 @@ def _fill(a, **defaults):
 
 
 #: **The bodies are delegated, not reimplemented, and that is deliberate.**
-#: Each existing runner does real work after the call — `zones score` splits out
+#: Each existing runner does real work after the call — `train score zones` splits out
 #: the confusion matrix and the per-split composition, `fig score` builds the
 #: per-class table and the `spurious_on_empty` bucket, `ocr assemble` numbers four
 #: commands. Rewriting them here would change three report shapes in the same

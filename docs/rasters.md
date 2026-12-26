@@ -70,7 +70,10 @@ can tell "correctly untouched" from "not yet reached".
 `tools/` is where work against something outside the repository lives — the
 harness is offline and deterministic over what is committed — and where a
 **one-shot migration** of a store lives: run once, then marked spent in its own
-docstring. None of it is part of a loop.
+docstring. None of it is part of a loop. Live: `build_geo.py`, `gazetteer.py`,
+`entity_images.py` and `build_leaf_layers.py`. Spent and kept as records: every
+`migrate_*`, `flatten_ocr.py`, `order_ocr.py`, `qualify_refs.py`,
+`ratify_per_text.py`, `rekey_handles.py` and `toc_provenance.py`.
 
 **`flatten_ocr.py`** took the zone labels out of every OCR ALTO. `ocr predict`
 used to bake the keyed zones in as labelled blocks and `restore` copied that
@@ -93,8 +96,7 @@ and `harness/tests/test_scans.py` holds the arithmetic. `pymupdf` is a declared
 dependency; what keeps a PDF out of the passes is that no pass calls the one verb
 that opens one. The group is `harness/VERBS.md`'s.
 
-`build_leaf_layers.py` is the live one now, and the only script here whose
-input is *tracked*: it splits an editor's leaf in `edition/page-img/` into the two
+`build_leaf_layers.py` is a live one, and its input is *tracked*: it splits an editor's leaf in `edition/page-img/` into the two
 layers the reading view serves, into the derived `mz/page-img/`. Same PEP 723
 isolation and the same reason. It runs over every master by default and takes
 refs to scope it, so a leaf is a file drop plus one command rather than a

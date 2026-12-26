@@ -3,30 +3,12 @@
 **Two tiers: a group, then an action.** The group names what the command
 touches, the action names what it does to it:
 
-    tei       the TEI store — context, validate, ids, pair, seam, state,
-              ledger, header
-    ocr       the ALTO stores and the correction loop — pages, lines, gaps,
-              edit, crops, sheets, zoom, blot, review, restore, clean
-    proposal  review/PP-NNN/proposal.json — check, fix, codepoints, set, replace
-    zones     the page segmentation and its segmenter — check, edit, predict,
-              score, assemble, install, remap, remark-eval, delete, diff,
-              paragraphs, link, blot
-    leaf      what is on each leaf, off the scan by a model — queue, claim, look,
-              verdict, reconcile, sheet, mark, publish, triage
-    lexicon   frequency reports and the gloss dictionary — misses, native,
-              marks, suffixes, digraphs, glosses
-    find      apparatus lookups — toc, folio, authority
-    corpus    whole-corpus gates — normalize, figures
-    views     the derived trees git does not carry — check, build
-    agents    a dispatched batch's cache telemetry — usage
+    harness ocr predict 1-048
 
-It was one tier for most of this project's life, and grew to 21 verbs whose
-flags formed subcommands nobody had named: `zones` alone carried 21 of them,
-selected by if-chain precedence, so a wrong combination was silently ignored
-rather than rejected. The full reference — what each action reads, what it
-writes, and what its exit code means — is `harness/VERBS.md`, and a test holds
-that file and this parser together, because two files holding one fact with
-nothing between them is how the old surface drifted unnoticed.
+`harness --help` lists the groups and `harness <group> --help` a group's actions.
+The full reference — what each action reads, what it writes, and what its exit
+code means — is `harness/VERBS.md`, and a test holds that file and this parser
+together.
 
 Pages are addressed by **PP-NNN** ref — part, and scan index within that part —
 never by a bare page number. The printed folio is not derivable from the scan
@@ -35,17 +17,14 @@ index (see context.py), so a bare integer would silently name the wrong page.
 Four conventions hold across every group:
 
   - **Report by default; `--commit` writes.** It is the only write-enable, and
-    it gates exactly the authored stores (`gt/`, `tei/`, `models/`, the split
-    and exemption sidecars). Derived output — crops, sheets, zoom, blots, `mz/`
-    predictions, the `zones/` view — writes on invocation, because there the
-    write *is* the action and the same command rebuilds it.
+    it gates exactly the authored stores. Derived output — crops, sheets, zoom,
+    blots, `mz/` predictions, the pages of `tei/` — writes on invocation, because
+    there the write *is* the action and the same command rebuilds it.
   - **Exit 0 clean, 1 a documented gate failed, 2 usage error.** Measurement
-    never gates: `zones check --store mz`, `zones score`, `zones diff`,
-    `zones paragraphs`, and everything under `find` and `lexicon` always exit 0.
+    never gates.
   - **One meaning per flag name.** `--store gt|mz` names one of a group's two
-    real stores — a closed set, never a free path, and never the read view,
-    which is what omitting it selects; `--force` overwrites existing output;
-    `--out` redirects a write.
+    real stores — a closed set, never a free path; `--force` overwrites existing
+    output; `--out` redirects a write.
   - **`--json` swaps the serializer, not the payload** — except on `tei
     validate` and `tei header`, where it swaps a rendered human report for the
     structured verdict. The exit code is the contract either way.

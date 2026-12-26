@@ -350,7 +350,8 @@ def run_rules(a) -> int:
         rows = [r for r in rows if r["tier"] != "workspace"]
     out(a, rows, name="rules")
     print(f"{len(rows)} entr{'y' if len(rows) == 1 else 'ies'}, "
-          f"{sum(r['tier'] != 'workspace' for r in rows)} set by this text")
+          f"{sum(r['tier'] != 'workspace' for r in rows)} set by this text",
+          file=sys.stderr)
     return 0
 
 

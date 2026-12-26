@@ -20,7 +20,7 @@ change no store.
 
     uv run harness lexicon pending --all --glosses --size 50 --batch K --json --root jesup/bogoras-chukchi
 
-Each entry is a **word**: its headword `form`, the row's `lang`, `by` and
+Each entry is a **word**: its headword `form`, the row's `lang`, `status` and
 `note`, its `spellings` (every form the table already counts as this word), and
 `occurrences`: `page`, `line`, `chapter`, `spelling`, and `text`, the line with two
 either side, ` / ` between them. Gloss the word once, on its headword.
@@ -98,7 +98,7 @@ down to the rest, now that `gloss` and `gloss-note` say what the form means:
   language, and `lexicon propose` refuses a note that drops one;
 - cut what your two cells now say, and nothing else;
 - leave the cell **blank to keep the note as it is**, which is always allowed, and
-  **always blank where the row's `by` is `ed`**: that note is the
+  **always blank where the row's `status` is `ratified`**: that note is the
   editor's.
 
 **`word` says that this form is another spelling of a word the table holds**,

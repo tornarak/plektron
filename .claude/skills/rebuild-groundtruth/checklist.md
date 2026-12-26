@@ -15,7 +15,8 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
       index covers went into the report, never onto a neighbour and never into a
       field of its own
 - [ ] Whole page image read once for orientation (heads, folio, footnotes, figures)
-- [ ] All contact sheets read in full before any zoom
+- [ ] Contact sheets rendered only for the lines that image left in doubt, and read
+      in full before any zoom
 
 ## Settled — apply and cite, do not go to the raster
 
@@ -43,8 +44,8 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] Every bare `a` considered for `ä` — §5.3, R2
 - [ ] Every `ɪ`/`i`/`r` read by what the letter has, not against another — R2
 - [ ] Every word-initial capital-shape ruled by position, never by height — §5.4, R3
-- [ ] Every multisyllabic Tier-1 word carries exactly one stress mark; any that
-      does not is flagged, not accepted — §5.5, R4
+- [ ] Every multisyllabic Tier-1 word carries exactly one stress mark, a hyphenated
+      compound one per element; any that does not is flagged, not accepted — §5.5, R4
 - [ ] Lettered cross-references read as the series, not as the draft — R6
 - [ ] A form the book glosses as another language keyed without the priors and
       noted — R8
@@ -74,4 +75,5 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] …and its precondition: every native term or proper name the page uses
       **without introducing it** was searched, in one call
 - [ ] `contamination` block present; `blind: true` unless something nameable
-- [ ] Every line index present, `text` non-empty on all of them
+- [ ] Every line index present, `text` empty only where the box holds nothing to key
+      (a lone leader dot, a stray mark) — §2.14, §2.16

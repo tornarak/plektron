@@ -46,16 +46,9 @@ permuted class map**, and copies the split beside the weights. Preview first;
 
 ## Where things stand
 
-**The store is complete** — 832 pages keyed, 717 of them text pages carrying 4598
-zones, and 115 ruled leaves rather than text at all (44 `plate`, 42 `blank`,
-21 `apparatus`, 7 `cover`, 1 `map`). Splits **580 train / 137 eval**. Every one of
-those numbers is `zones check --all`'s summary, which now counts the kinds beside
-the `exempt` total; read it there rather than from this paragraph, which has gone
-stale twice. Class distribution is in
-`zones check --all`'s `labels` summary; read it there rather than from any table,
-which goes stale. (`--all` is the corpus form of every sweeping verb now — the
-bare invocation that used to sweep is a usage error, so that a 832-page walk is
-never something you did by leaving an argument off.)
+**The store is complete**: every page is keyed or ruled a leaf that is not text.
+`zones check --all`'s summary counts the pages, the zones, the kinds of leaf, the
+split and the classes; read them there.
 
 The installed model trained on **578** pages and held out **138**. Its manifest
 (`models/zones-seg/zones-seg.json`) records, on eval:
@@ -112,15 +105,10 @@ run's, while `mz/zones/` still holds the *installed* model's predictions. Nothin
 refuses this; the report names its source in `split_from` and that is the whole
 mechanism.
 
-It is not hypothetical — it is the current state of this repo. With the retrain
-assembled, a bare score reports:
-
-    trained-on   577 pages   98.9 recall / 97.0 precision
-    eval         138 pages   97.5 recall / 92.4 precision
-
-against an installed model that trained on 211 pages and held out 60. Roughly 366
-of those "trained-on" pages it never saw, and the "eval" row contains pages it did
-train on. The numbers are real measurements of nothing anyone asked about.
+It has happened. With a retrain laid out over 577 pages and the installed model
+trained on 211, a bare score called 577 pages "trained-on", some 366 of which that
+model had never seen, and its "eval" row held pages it had trained on. The numbers
+were real measurements of nothing anyone asked about.
 
 **So: `train score zones --model models/zones-seg/zones-seg.safetensors` whenever you
 want a figure about the installed model.** A manifest cannot be mis-attributed; a
@@ -262,7 +250,7 @@ renumbered nothing.
 ## The paragraph rule, and how it was got wrong
 
 `docs/segmentation.md` states the structural fact: adjacent same-label zones are
-42% of all boundaries and no model can produce them, so the ink has to. The rule is "a
+nearly half of all boundaries and no model can produce them, so the ink has to. The rule is "a
 paragraph's first line is indented", `indent_px: 40`. What follows is the
 debugging, because every one of these was wrong first and each looked plausible.
 
@@ -349,9 +337,7 @@ finding is answered *here*: a real one by splitting the band in `zones edit`, wh
 fixes the generated page and the segmenter's training data in one act, and the rest
 by a ruling in `gt/zones/_para_exempt.json`. A ruled start still reports,
 `kind: ruled` with its note, and is counted by `ruled` rather than
-`false_positives`. Six are ruled so far, at 87-1262 px of indent on 279-1085 px ink
-runs against a ~1740 px measure — none of them a paragraph, all of them worth
-seeing.
+`false_positives`.
 
 **A line still at the zone's head is not a start inside it.** The first-line
 exemption counts lines, and a sub-line of ink defeats it: on `1-075` the band opens
@@ -361,14 +347,13 @@ own 107-110 px indent. That was **19 of 29 findings** over the corpus, and the t
 is that a page does not open two paragraphs sixteen pixels apart. A start within
 `min_zone_h_px` of its zone's top is now skipped.
 
-Over the complete store — 717 text pages, 1702 asserted boundaries — the rule
-recovers **96.8%**, with 55 false negatives, 16 false positives on 14 pages, and 6
-ruled.
+Over the complete store the rule recovers about 96% of the keyed boundaries (96.4%
+of 1,707 on 2026-12-26; `zones paragraphs --all` counts them).
 The false negatives come pre-triaged and the three kinds want different fixes:
-**37 flush left** (the book set no indent — nothing to find, and a line sitting
-*left* of the margin is in here too), **13 slight indent** (under threshold, and
-moving the threshold is what the flat curve says not to do), **5 no line detected
-at all**. `false_positive` remains a **worklist, not a rate**:
+**flush left** (the book set no indent — nothing to find, and a line sitting
+*left* of the margin is in here too), the commonest; **slight indent** (under
+threshold, and moving the threshold is what the flat curve says not to do); and **no
+line detected at all**, the rarest. `false_positive` remains a **worklist, not a rate**:
 gt cannot arbitrate a rule that corrects it, and of the first twenty found, fifteen
 were keying slips and were fixed.
 
@@ -389,8 +374,7 @@ a 49 px median (p90 52):
 - **~6-11 px** — a speck or a rule that passed `min_line_h_px`. Also caught by
   `min_line_w_px`, since five early false hits were 4-21 px wide.
 - **~100 px and up** — two or three lines a descender welded. Corpus-wide this is
-  113 suspects out of 28,807 lines, worst case 586 px; before blotting it was 173
-  on a fraction of the pages.
+  about 1 line in 230 (`lines_merged_suspected`), the worst near 600 px.
 
 A miss reported with **`h: -1`** means no line was detected there at all, which is a
 different failure from "seen, under threshold" and wants a different fix. Read `h`

@@ -1,8 +1,8 @@
 # The one text of a book
 
 `harness/text.py`. The editor's decision of 2026-12-26: one canonical text, built from
-the ground truth, which every later step reads. **Nothing after it joins, corrects or
-rereads a line.** The keyed lines stay as they are: `gt/ocr/` says what is printed
+the ground truth, which every later step reads. **Nothing after it joins or rereads a
+line.** The page alone sets a correction beside its print. The keyed lines stay as they are: `gt/ocr/` says what is printed
 where, the text says what it reads. It is built, never edited; a wrong word is fixed in
 the line or in a ruling.
 
@@ -45,8 +45,9 @@ the line or in a ruling.
 ## The check
 
 `text check` puts the pieces back and compares them with the lines read straight from
-the stores: every printed character claimed once, in order. It shares nothing with the
-builder but the file format.
+the stores: every printed character claimed once, in order. It shares with the builder
+the file readers and which store answers for the page, and none of the steps above, so
+it cannot see a page read from the wrong store.
 
 ## Moving over
 

@@ -6,12 +6,19 @@ the stages that are built. A text whose PDFs carry their own OCR layer enters at
 `ocr-mz` by `harness ocr import` instead; that, and everything else a second
 text added, is `docs/multitext.md`'s.
 
+What each leaf is, and where its pictures and captions are, comes first
+(`/read-leaves`), because the raster everything after reads has the pictures painted
+out. Zones and lines are then two independent readings of that raster, and neither
+waits for the other; a reader of the text waits for both. The order for a new book,
+with where to stop and look, is `/take-on-a-volume`'s.
+
 ## Pages
 
 1. **Zoning** — this project's own segmenter (`harness zones predict` →
-   `mz/zones/`), corrected in the editor into `gt/zones/`. **These regions carry
-   semantic value**, which is the difference from the old pipeline: seven
-   declared types, a vertical partition of a measured column. The LADaS regions
+   `mz/zones/`), corrected in the editor into `gt/zones/`, or by review agents into
+   `llm/zones/` where the text's `zones_publish` allows it (`/review-zones`). **These
+   regions carry semantic value**, which is the difference from the old pipeline: a
+   small set of declared types, a vertical partition of a measured column. The LADaS regions
    they replaced had none and existed only to impose a reading order.
 2. **Lines + recognition, one pass** — `harness ocr predict` → `mz/ocr/`. `blla`
    finds baselines off `scans/w-figs-blotted/`, the same raster `zones predict`
@@ -53,9 +60,8 @@ text added, is `docs/multitext.md`'s.
    `tei context`'s `ocr_lines`, and for the reading proposal — so it is stated
    here once. **Which side a thing is on is decided by what it writes, not by what it
    looks like**: the proposal → `decision.json` → `restore` chain *writes*
-   `gt/ocr/`, so it is a store path and keys the apparatus like everything else.
-   The 20 restored pages carry **49 apparatus lines and all 49 are keyed**; a
-   proposal that omitted them could not restore anyway, since `restore` refuses a
+   `gt/ocr/`, so it is a store path and keys the apparatus like everything else. A
+   proposal that omitted it could not restore anyway, since `restore` refuses a
    partial rather than admit ground truth with invisible holes.
 
    So `refs.APPARATUS_ZONES` — running title, quire marks, and the old
@@ -100,12 +106,11 @@ text added, is `docs/multitext.md`'s.
    is the one writer behind every `mz/` store's block, and `corpus provenance`
    is the census over them.
 
-   **A line `blla` finds outside every zone is kept, not dropped**, assigned to no
-   region and counted as `lines_outside_zones`. Artwork produces these and they are
-   visible junk; a dropped line is invisible, and that asymmetry is the whole
-   reason for the rule. A high count on an ordinary text page means the artwork was
-   mis-zoned or a zone is missing — the same finding `zones check --ink` reaches
-   from the other side.
+   **A line `blla` finds outside every zone is kept, not dropped**, its `zone` empty.
+   Artwork produces these and they are visible junk; a dropped line is invisible, and
+   that asymmetry is the whole reason for the rule. Many on an ordinary text page
+   means the artwork was mis-zoned or a zone is missing — the same finding `zones
+   check --ink` reaches from the other side.
 
 3. **Generation** — `harness tei generate` → `tei/`, by rule and no model.
    Paragraph boundaries come from the keyed `MainZone-P`/`MainZone-Continued`
@@ -123,7 +128,8 @@ text added, is `docs/multitext.md`'s.
    where their boxes sit; every ratified `tier1_terms` hit wrapped in `<foreign>`
    under its ruled language, or left a handle (`@index`) where none is ruled; and
    every store of stage 4 joined. The
-   generator builds a page only where `gt/ocr/` holds it.
+   generator builds a page only where `gt/ocr/` holds it, or `llm/ocr/` where the text
+   publishes its readings unreviewed.
 
    **No adjudicated fact is derived twice.** Reading where paragraphs begin off the
    raster, on pages whose `gt/zones/` records exactly that, keyed by a human, is a
@@ -136,23 +142,20 @@ text added, is `docs/multitext.md`'s.
    mid-sentence. The store had said so all along, which is this stage's whole
    premise, applied to itself.
 
-   **It is a small fix and worth sizing honestly**: 15 paragraphs over the 274
-   generated pages. 213 of the corpus's 228 `Continued` bands are the *first* body
-   band on their page — the ordinary case of a paragraph running over from the page
-   before — and those still open a `<p>` here, because there is nothing above them
-   on this page to join. Rejoining across the page boundary is the seam's problem,
-   not this stage's.
+   Most `Continued` bands are the *first* body band on their page — a paragraph
+   running over from the page before — and those still open a `<p>` here, because
+   there is nothing above them on this page to join. Rejoining across the page
+   boundary is the seam's (`@part`).
 
    **What the printer marked is a rule; what a reader must decide is not**, and
    the footnotes are where that line moved. Splitting the apparatus at its
    superscripts and anchoring each note at the same character in the body are both
    character identity — the compositor set both marks and the recognizer read
    both — so the generator does them, and the reading view gets one clickable
-   marker instead of a single `<note>` carrying three notes' text. What it still
-   refuses is the case where the evidence is short: a marker that reads nowhere in
-   the prose, or reads in two places, leaves the note at the foot saying which of
-   the two happened. Notes in this book anchor on their own page, so an unmatched
-   marker means the marker did not read.
+   marker instead of a single `<note>` carrying three notes' text. A marker printed
+   twice is two references to one note. A note whose head carries no marker is the one
+   it asks about: the recognizer dropped the marker, or the text runs over from the
+   page before (`rulings/notes.md`).
 
    **Figures are placed by geometry, and the placement is final.** The box's
    position is real evidence and puts the figure on the right part of the right
@@ -284,8 +287,8 @@ text added, is `docs/multitext.md`'s.
    the page, `mz/ocr/` otherwise, and every reader names which. Bare lines in one
    unlabelled block; the zone a line sits in is `gt/zones/`'s to say and
    `page_lines`' to derive. There is no view over the pair: a reader handed one
-   could not see the rank of what it held. `tei generate` reads `gt/ocr/` by name,
-   never `mz/ocr/`, and the structure patcher's guard hook refuses it the raw
+   could not see the rank of what it held. `tei generate` reads `gt/ocr/`, or
+   `llm/ocr/` under the text's `readings_publish`, never `mz/ocr/`, and the structure patcher's guard hook refuses it the raw
    ALTO: the text a patch is checked against is the generator's.
 5. **TEI** - `tei/chukchi-PP-NNN.xml`. The edition's page: `tei generate`'s join of
    `gt/` and every ruling store, rebuilt on every run, derived and gitignored, and

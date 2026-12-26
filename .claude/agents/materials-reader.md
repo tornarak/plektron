@@ -312,8 +312,8 @@ the only class that asks the editor for a ruling; say what the readings are, nev
 which "should" be right), **`semantic`** (a gloss), **`print`** (the compositor set
 it wrong; keyed as set), **`draft`** (both copies set wrong what the page sets
 right, where the editor would not see why from the line alone), **`layout`**,
-**`artifact`**. Never set a class without its note: `proposal set` cannot clear
-one.
+**`artifact`**. Never set a class without its note; `proposal set` with an empty
+value clears either.
 
 ## The proposal file
 

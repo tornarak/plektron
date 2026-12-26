@@ -1,28 +1,14 @@
 """`harness ocr` — the ALTO stores, the line instruments, and the correction loop.
 
-Reads resolve through `ocr/`, the read view over both OCR stores, which is this
-group's unnamed default — it resolves per page to the human file where there is
-one and the machine file otherwise, i.e. "whatever is current". `--store gt|mz`
-names a real store instead, a closed set exactly as `zones check --store` is and
-for its reason: a free path is how a check ends up compared against its own
-input. **The view is not a value in that set.** It is not a store, and letting it
-be named as one is the category error the three-store layout exists to prevent.
+`--store gt|mz` names the store a verb reads, `mz` where it is left out
+(`DEFAULT_STORE_NAME`), a closed set as `zones check --store` is and for its
+reason: a free path is how a check ends up compared against its own input.
 
-`review` is the only action with a store default (`mz`), because it is the only
-one where the view is actively wrong: its bare diff needs an independent witness,
-and the view resolves to the ground truth the proposal produced as soon as the
-page has any.
-
-Writes name `gt/ocr/` explicitly and `restore` is the only one, under `--commit`.
-A line the segmenter dropped is given a box by a human in `edit`, into `gt/lines/`
-— geometry only, and folded over whichever store answers for the page, so it is
-reachable on the pages that have no ground truth at all.
-
-The old `lines` verb carried six modes on one parser — a table, a gap detector,
-a geometry writer, and three image writers — selected by if-chain precedence, so
-`--gaps` silently voided `--crops` and `--margins` did nothing under either.
-They are six actions now, and a flag that does not apply is a parse error rather
-than a no-op.
+Writes name `gt/ocr/` explicitly, under `--commit`: `restore`, and the repairs to
+a restored page's lines (`split`, `move`, `box`). A line the segmenter dropped is
+given a box by a human in `edit`, into `gt/lines/` — geometry only, and folded over
+whichever store answers for the page, so it is reachable on the pages that have no
+ground truth at all.
 """
 from __future__ import annotations
 
@@ -98,12 +84,6 @@ from ._common import (
     verdict,
 )
 
-# **A closed set of the two real stores, and the view is not a value in it** —
-# `zones check --store` exactly, and for its reason: a free path is how a check ends
-# up compared against its own input, and naming the view as if it were a store is
-# the category error the three-store layout exists to prevent. Omitting the flag
-# reads through the view, which resolves per page to gt-if-it-exists-else-mz; that
-# is "whatever is current for this page", not a store, and it stays unnamed.
 STORE_HELP = ("which store to read: 'gt' is what a human has been through, 'mz' "
               "what the recognizer read")
 STORES = {"gt": "gt/ocr", "mz": "mz/ocr"}
@@ -126,9 +106,7 @@ OUT_HELP =("write the images somewhere other than the page's own review/PP-NNN/ 
 def _store(p):
     """`--store gt|mz`, resolved to a directory through `_store_dir`.
 
-    One default for the whole group, `DEFAULT_STORE_NAME`, and no `None`: there
-    used to be a third value the flag could not spell — omitted, the verb read
-    the `ocr/` view — and it is gone with the view.
+    One default for the whole group, `DEFAULT_STORE_NAME`, and no `None`.
     """
     opt(p, "--store", type=click.Choice(tuple(STORES)), default=DEFAULT_STORE_NAME,
         help=STORE_HELP + f" [default: {DEFAULT_STORE_NAME}]")
@@ -523,12 +501,9 @@ def register(cli):
                         "which answers independently of anybody's judgement")
     add_jobs(p)
 
-    # **The one action with a store default, and `mz` is it.** The bare diff needs
-    # an *independent* witness; the view stops being one the moment the page has
-    # ground truth, because it then resolves to the very file the proposal
-    # produced. The runtime refusal below still catches that, but a default nobody
-    # has to think about beats an error after the fact — and `mz/ocr/` is a
-    # different inode by construction.
+    # **`mz` matters most here.** The bare diff needs an *independent* witness, and
+    # `gt/ocr/` is the very file the proposal produced. The runtime refusal below
+    # catches that too.
     # **The first action to take more than one ref**, for a reason the rest of the
     # group has since caught up with: standing a server up per page made the
     # reviewer wait on the tooling between pages, which got worse the moment the
@@ -665,11 +640,11 @@ def register(cli):
              "decision.json in place; run once a page is restored"),
              all_="every review/ page")
 
-    p = add("predict", help="zones to text in one pass — baseline segmentation "
-            "and recognition over scans/, structured by the zones/ view, written "
-            "to mz/ocr/ and linked into ocr/. Never gt/ocr/. --all sweeps every "
-            "page with zones and resumes where it stopped")
-    refs_arg(p, all_="every page with zones",
+    p = add("predict", help="raster to text in one pass — baseline segmentation "
+            "and recognition over scans/w-figs-blotted/, written to mz/ocr/ as "
+            "bare lines. Reads no zones. Never gt/ocr/. --all sweeps every text "
+            "page and resumes where it stopped")
+    refs_arg(p, all_="every page not ruled a leaf",
              extra=", and several go through one process — both models load once, "
                    "which is most of the cost")
     opt(p, "--force", is_flag=True,

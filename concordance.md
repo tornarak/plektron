@@ -132,15 +132,15 @@ consistent with CCKD *kejŋən*.
   vowel concordance to the per-language classifier. Test via the harvest;
   no judgement.
 
-(Keying-side flags — F4, F10, F11, the Ģ candidate — live in the spec.)
+(F4 lives in the spec. F10, F11 and the Ģ candidate were dropped from it when it was
+consolidated; their text is in its git history.)
 
 **Closed, one line each (histories in git):** F1 — h ~ /ɣ/ real in native
 words, h loses classifier value; F5 — form 5's superscript is the laryngeal,
 position excludes the onglide; F6 — small caps = schwa-hood, corroborated by
 key doctrine; F7 — stem alternation filed as harmony specimen (§4); F8 —
 k ~ /q/ real variation, k loses classifier value; F12 — the s-palatalization
-sort is the dot, the scan's apostrophe shape a print/scan artefact (→ spec
-F11); F13 — the laryngeal is genuine, the error was misattaching its gloss to
+sort is the dot, the scan's apostrophe shape a print/scan artefact; F13 — the laryngeal is genuine, the error was misattaching its gloss to
 the ᵉi row; the string "ᵋiᵋ" stays retired.
 
 **R-register note:** R3, R5, R8 are the only rule numbers that survive the

@@ -165,7 +165,8 @@ Russian. Mechanically, a proposal line carrying `⟦` does not stand.
 
 ## Migration
 
-Every site that reads or writes a line's text, from the code audit:
+Every site that reads or writes a line's text, from the code audit (line numbers as
+they stood then; the function names are what to look for):
 
 | site | today | change |
 |---|---|---|

@@ -754,7 +754,7 @@ def run_score(a) -> int:
         print(f"\nRELABELLING, not a weak model: a 1-1 map derived on the "
               f"training pages predicts {p['holds_out']}% of the held-out zones. "
               f"The geometry was learned; the names on the output channels are "
-              f"wrong. `harness zones remap --commit` renames them.",
+              f"wrong. `harness train remap zones --commit` renames them.",
               file=sys.stderr)
     return 0
 

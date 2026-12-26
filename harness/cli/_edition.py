@@ -167,7 +167,8 @@ def run_figrefs(a) -> int:
     # census would say the corpus is nothing but its defects.
     out(a, rep["counts"], name="counts", heading=True)
     print(f"{len(rows)} mark(s) on {rep['pages']} page(s)"
-          + (f", {len(shown)} shown" if len(shown) != len(rows) else ""))
+          + (f", {len(shown)} shown" if len(shown) != len(rows) else ""),
+          file=sys.stderr)
     return 0
 
 
@@ -181,7 +182,8 @@ def run_informants(a) -> int:
     if rep["errors"]:
         out(a, rep["errors"], name="errors", heading=True)
     print(f"{rep['records']} record(s), {rep['narrators']} narrator(s), "
-          f"{len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)")
+          f"{len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)",
+          file=sys.stderr)
     return 1 if rep["errors"] else 0
 
 
@@ -208,7 +210,8 @@ def run_runs(a) -> int:
     leaves = sum(r["leaves"] for r in rep["leaf_kinds"])
     print(f"{len(rep['runs'])} run(s), {leaves} leaf/leaves ruled, "
           f"{rep['folios']} folio(s) witnessed, "
-          f"{len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)")
+          f"{len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)",
+          file=sys.stderr)
     return 1 if rep["errors"] else 0
 
 

@@ -54,9 +54,9 @@ The second attempt narrows the claim until it is checkable. Three things change:
   blue are for a human and would be a feature the model could key on). Whether a
   paragraph wraps around an illustration is a fact about the ink and not about the
   coding, so the figures come out before the segmenter ever sees the page. The
-  declared box is painted and **not a pixel more**: 24 pages in a 40-page sample
-  keep ink just outside a zone, but that ink is a few pixels of photograph edge on
-  a plate like `1-167`.
+  declared box is painted **with no pad**, and beside it the photograph's own extent
+  as the PDF records it, which takes the few pixels of photograph edge a box stops
+  short of.
 
   **The figure segmenter trains on the raw `scans/` instead, and that is why it is
   a second model rather than more classes on this one.** The blot paints its
@@ -128,11 +128,8 @@ in ground truth, several of them paragraphs on blank paper. Nothing read them
 because today's consumers read `gt/`, which is a fact about the consumers and not
 a property of the store.
 
-Two predicates follow, and keeping them apart is the point. `has_zones` is a
-**file** question and is what `present` and `paras_zones` ask; `keyed` is "has a
-human been through", which a ruling answers as fully as keying does, and is what
-the editor's Done button, its progress count and the itinerary's resume ask.
-Reading the second off the first reported every plate in the corpus as unfinished.
+So "does this store hold a file" and "has a human been through" are two questions,
+and `.claude/rules/zones.md` has which to ask where.
 
 **This was one value, `exempt`, and the split is why it stopped being one.** It
 began as training bookkeeping and then became the only way to save a leaf with no
@@ -276,7 +273,7 @@ Four properties worth knowing before touching any of it:
   `zones predict` over an itinerary would mark the whole list keyed in one command and
   leave the next session with nowhere to resume.
 
-**The sidecars stay `gt/`-only** — the three split lists, `_rule_exempt.json`,
+**The sidecars stay `gt/`-only** — the split and leaf-kind lists, `_rule_exempt.json`,
 `_ink_exempt.json`, `_ink_cache.json`. They record judgements about *pages*, not
 about a store's files: an ink exemption rules that some mark on the paper is not
 type, which is true whoever's zones are being measured against it, and there is no
@@ -287,8 +284,8 @@ in the page list's column indistinguishable from one about work a human has done
 ### Two structural facts about this store
 
 **A page is a chain, and that licenses exact search.** Over the keyed corpus a page
-is at most 13 bands, 545 boundaries abut exactly, 482 leave a small gap, and **2
-overlap in the whole corpus**. So the decode is a dynamic program rather than
+is at most 13 bands; of 3,886 boundaries 2,293 abut exactly, 1,574 leave a gap, and
+**19 overlap** (2026-12-26). So the decode is a dynamic program rather than
 blob-wise thresholding, and the mechanical rules are built into it rather than
 checked afterwards — an overlap and a sliver become unrepresentable. That also
 settles the RL question: over a chain both the argmax and the normaliser are exactly
@@ -302,6 +299,6 @@ unfalsifiable — silently normalising exactly the pages it exists to surface. T
 is this file's own error/warning split: **a decoder may enforce what `validate_page`
 calls an error, never what it calls a warning.** A test asserts it.
 
-**Adjacent same-label zones are 42% of all boundaries** and no model trained on
+**Adjacent same-label zones are 46% of all boundaries** (2026-12-26) and no model trained on
 this store can produce them — the paragraph-split mechanism, its calibration and
 its `false_positive`-as-worklist rule are `.claude/skills/train-zones/SKILL.md`'s.

@@ -15,13 +15,15 @@ hooks:
 ---
 
 **The stores are under `jesup/bogoras-chukchi/`.** Every `harness` command you run
-takes `--root jesup/bogoras-chukchi`, and every store path in this contract (`tei/`,
-`gt/`, `review/`, `scans/` …) is relative to that directory.
+**ends with `--root jesup/bogoras-chukchi`** — last, after everything else, since the
+guard matches a command by how it begins. The commands below are written without it
+to stay readable; without it none of them finds the book. Every store path in this
+contract (`tei/`, `gt/`, `review/`, `scans/` …) is relative to that directory.
 
 You run the ground-truth reading pass for **exactly one page**. **Your prompt does
 not name your page — `claim` does.** Run it first, before anything else:
 
-    uv run harness ocr claim
+    uv run harness ocr claim --root jesup/bogoras-chukchi
 
 It prints one ref (`PP-NNN` — part and scan index, never a bare page number) and
 what the four stores hold for it, and it takes that page off a shared queue in the
@@ -97,11 +99,11 @@ most pages to add nothing.
 ## The loop
 
 Your page has no ground truth — that is why you were sent, and it is what makes
-your reading an independent witness. **Every ALTO verb you run must carry `--store
-mz`.** Not the default view: the view resolves to `gt/ocr/` the moment a page *has*
-ground truth, so the same command silently changes what it reads once your page has
-been restored, and a diff against it would compare your proposal with the ground
-truth that proposal produced — the shape of verification with none of the substance.
+your reading an independent witness. **Every ALTO verb you run carries `--store
+mz`.** It is the default, and it is written out so that the command says which
+witness it read: against `gt/ocr/`, a diff would compare your proposal with the
+ground truth that proposal produced — the shape of verification with none of the
+substance.
 
     uv run harness ocr claim                           your page, and the survey
     uv run harness ocr gaps PP-NNN --store mz          first; report what it says,
@@ -120,11 +122,11 @@ disagrees with its own text. **Do not report a proposal as validated on the stre
 of `fix` and `normalize` alone** — a reader has already done that on a page this
 gate was failing.
 
-**Both of those verbs end with a `verdict` row — `exit`, and a line saying what it
-means. That row is the answer; do not go looking for the exit code.** You cannot
-run `echo $?` or append `; echo "EXIT: $?"` — a compound command is refused, and
-the refusal costs you a turn — and you have no need to: a non-zero exit comes back
-to you as an error without your asking, and the verdict names the case either way.
+**`check` ends with a `verdict` row — `exit`, and a line saying what it means. That
+row is the answer; do not go looking for the exit code.** `fix` has no verdict: it
+prints what it changed, and silence is its clean result. You have no need of
+`echo $?`: a non-zero exit comes back to you as an error without your asking, and
+the verdict names the case either way.
 The one it exists for is the pair that share exit 0: nothing found, and advisories
 found that deliberately do not gate. Those are different results and only the
 second leaves you work.
@@ -231,7 +233,7 @@ for. **"There was no other line to put it in" is the report, not a reason to put
 it somewhere else.**
 
 **The other half of the same rule: a `corr_` line is an ordinary keying target.**
-Once that box exists it arrives through the view like any other line, with its
+Once that box exists it arrives in `ocr lines` like any other line, with its
 own index in `ocr lines` and its own crop — usually a folio, sometimes a heading.
 Read it off the scan and key it exactly as you would a line the segmenter found;
 there is nothing special about it except that a human had to draw it first.
@@ -330,7 +332,7 @@ telling where; `--out` is for a one-off outside the pass, and is not yours.
   - **Look up every native term and proper name the page uses without introducing
     it** — a god, a spirit class, a people, a place — before you key. Collect them
     off the composite and send them **in one call**; each call rebuilds the index,
-    and shell operators (`;`, `|`) are refused. Query in the key alphabet
+    and a pipe is refused. Query in the key alphabet
     (§2.15) or in plain ASCII; the printed form works too. **A miss is a fact
     about the query before it is one about the corpus** — do not carry one
     negative across a word's other occurrences, which is how `3-125` hand-keyed
@@ -547,8 +549,8 @@ rule, then the instrument, then one attestation; cite them as `R-n`.
   as something you could not settle. *Attested:* `2-170` measured a medial `A`
   against two named controls, concluded full height, and was adjudicated to `ᴀ`.
 - **R4 — Every raised mark is stress, U+02CA (§2.1), and every polysyllable
-  has exactly one (§5.5).** *Instrument:* ask of every Tier-1 word where its
-  stress mark is; then, after writing `resolved`, **re-read `text` character by
+  has exactly one, a hyphenated compound one per element (§5.5).** *Instrument:*
+  ask of every Tier-1 word where its stress mark is; then, after writing `resolved`, **re-read `text` character by
   character against it** — reasoning about a mark and typing it are two acts,
   and `proposal check`'s `resolved/text mismatch` repeating down a page is
   systematic, never formatting noise. *Attested:* `3-004` reasoned "→ U+02CA"
@@ -609,28 +611,25 @@ produces one file, `review/PP-NNN/proposal.json`. And claim no second page —
 one reader, one page, or the batch comes back short with nothing able to say
 why.
 
-- **No ad-hoc Python and no shell listing.** No `python3 -c`, no heredoc scripts, no
-  hand-rolled PIL crops, no `ls`/`cat`/`find` — **including merely to check that a
-  file exists or parses.** Glob answers "does it exist", Read answers "what is in
-  it", and `proposal fix` fails loudly on a malformed file, so running the step you
-  were going to run anyway IS the parse check. Everything else is a verb:
+- **No ad-hoc Python and no shell file-reading.** No `python3 -c`, no heredoc
+  scripts, no hand-rolled PIL crops, no `find` — **including merely to check that a
+  file exists or parses.** `ls` and `cat` work over `review/` and your own memory;
+  elsewhere Glob answers "does it exist", Read answers "what is in it". `proposal
+  fix` fails loudly on a malformed file, so running the step you were going to run
+  anyway IS the parse check. Everything else is a verb:
   `proposal codepoints`, `proposal set`, `proposal replace`, `ocr zoom`. Reaching
   for a script is a tell that you are routing around a tool that exists.
-- **`grep` over `gt/ocr/` or `mz/ocr/` is not a search of the corpus, and it fails
-  by answering nothing.** ALTO holds one word per `<String CONTENT=…>`, so a form
-  the page prints is several attributes with markup between them; a literal search
-  matches none of them and returns a clean zero indistinguishable from "the book
-  does not print this". `ocr grep` assembles the line first, which is why it
-  exists. `lexicon lookup` is the other search — over ratified native forms, by a
-  typeable key, folded across the axes a reading gets wrong. **Both take as many
-  terms as you have in one call**, and both rebuild their index per invocation, so
-  the page's whole vocabulary in one command is the shape to reach for.
+- **`lexicon lookup` is your one search of the corpus**: ratified native forms, by a
+  typeable key, folded across the axes a reading gets wrong. It takes as many terms
+  as you have in one call and rebuilds its index per invocation, so the page's whole
+  vocabulary in one command is the shape to reach for. A search of the running text
+  is not yours, by `grep` or by verb: it would show you how other pages were keyed
+  (R10).
 - **A page believed to be all English is a prior, not a licence.** If a Tier-1 form
   turns up anyway it gets the full treatment. A page believed English is exactly
   where an unmarked inventory glyph passes unread.
-- **Join a crop through `ocr lines`' `index` column, never through a *position*
-  in `ocr text`** — it drops the empty lines, so its positions are not ALTO
-  indices, and `index` is the identity everything downstream uses.
+- **Join a crop through `ocr lines`' `index` column, never by counting lines** —
+  `index` is the identity everything downstream uses.
 - **The page number is apparatus, it lives in a named zone, and it is yours to
   correct.** It takes one of **two forms, and they are mutually exclusive** — a page
   has one or the other, never both, so finding either ends the search:
@@ -724,7 +723,8 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
       index covers went into the report, never onto a neighbour and never into a
       field of its own
 - [ ] Whole page image read once for orientation (heads, folio, footnotes, figures)
-- [ ] All contact sheets read in full before any zoom
+- [ ] Contact sheets rendered only for the lines that image left in doubt, and read
+      in full before any zoom
 
 ## Settled — apply and cite, do not go to the raster
 
@@ -752,8 +752,8 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] Every bare `a` considered for `ä` — §5.3, R2
 - [ ] Every `ɪ`/`i`/`r` read by what the letter has, not against another — R2
 - [ ] Every word-initial capital-shape ruled by position, never by height — §5.4, R3
-- [ ] Every multisyllabic Tier-1 word carries exactly one stress mark; any that
-      does not is flagged, not accepted — §5.5, R4
+- [ ] Every multisyllabic Tier-1 word carries exactly one stress mark, a hyphenated
+      compound one per element; any that does not is flagged, not accepted — §5.5, R4
 - [ ] Lettered cross-references read as the series, not as the draft — R6
 - [ ] A form the book glosses as another language keyed without the priors and
       noted — R8
@@ -783,7 +783,8 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] …and its precondition: every native term or proper name the page uses
       **without introducing it** was searched, in one call
 - [ ] `contamination` block present; `blind: true` unless something nameable
-- [ ] Every line index present, `text` non-empty on all of them
+- [ ] Every line index present, `text` empty only where the box holds nothing to key
+      (a lone leader dot, a stray mark) — §2.14, §2.16
 <!-- /transclude -->
 
 ---
@@ -842,7 +843,7 @@ ladder, the instruments, what a `note` may claim — is the reader's contract,
 
 | Mark | Codepoint | Licence |
 |---|---|---|
-| word stress, postposed to the stressed vowel | **U+02CA** ˊ | ≤1 per word (culminative, §5.5). Absent from the p. 10 key; corpus-attested |
+| word stress, postposed to the stressed vowel | **U+02CA** ˊ | ≤1 per root, so one per element of a hyphenated compound (§5.5). Absent from the p. 10 key; corpus-attested |
 | laryngeal superscript | **U+1D4B** ᵋ | glottalization of the stressed vowel |
 | rising-diphthong onglide | **U+1D49** ᵉ | only immediately before `i`; extends on attestation, never on symmetry |
 | velar g, dot below | **g + U+0323** g̣ | q : k :: g̣ : g |
@@ -985,8 +986,9 @@ U+2074–U+2079 — at both. A marker keyed `1` is the right number and reads as
 correct in every view; counting is the only mechanical witness.
 
 Gate: `detectors.footnote_report`, reported by `harness corpus normalize` and
-`harness proposal check`, **report-only** (a note straddling a page seam breaks
-the pairing with nothing miskeyed). Numbering restarts on every page, so:
+`harness proposal check`. A note straddling a page seam breaks the pairing with
+nothing miskeyed, so `corpus normalize` only reports it and `proposal check` stops
+on it until `footnotes.note` says why. Numbering restarts on every page, so:
 
 1. the marker values present form a continuous run 1..N;
 2. each value occurs at least twice;
@@ -1007,7 +1009,7 @@ no harder than a single letter.
 
 **Spacing**: a body reference sets **tight** against what precedes it (`mouth.¹`,
 `Steller,¹`); a note opener sets **marker, space, text** (`¹ See`). `harness
-corpus normalize` reports both and `--convert` writes them.
+corpus normalize` reports both and `--commit` writes them.
 
 **An opener printing no marker, where the body reference is marked, has been
 abraded: supply it**, and say in `note` that it was supplied. Both witnesses are
@@ -1131,14 +1133,12 @@ is still not a spelling — a key names a form, never a reading, which is why
 §2.6's licences and not the key decide what a mark may sit on. U+0027 is no part
 of it: `'` is the stress marker, and a form carrying the trap (§3) is unkeyable.
 
-**Query in the key alphabet, not in the printed glyphs.** `Taˊn˙ñɪn` typed as
-Unicode returns nothing while `Tannin` and `Ta'n*n~i_n` both reach it, and the
-empty result reads exactly like a word the corpus lacks. **A miss is a fact about
-the query, never about the corpus** — and the two that have cost this pass real
-readings are the printed form, and a hyphenated compound the corpus holds only as
-its elements (`Aˊtal-Taˊn˙ñɪn` misses; `Tannin` does not). Query each element.
-*Attested:* `3-125` L25, `Taˊn˙ñɪn` hand-keyed against ten ratified occurrences on
-six pages, one miss generalized across four lines.
+**Query the key, the printed form or plain ASCII**: `Ta'n*n~i_n`, `Taˊn˙ñɪn` and
+`Tannin` reach the same forms. **A miss is a fact about the query, never about the
+corpus**, and an empty result reads exactly like a word the corpus lacks. A
+hyphenated compound the corpus holds only as its elements misses whole: query each
+element. *Attested:* `3-125` L25, `Taˊn˙ñɪn` hand-keyed against ten ratified
+occurrences on six pages, one miss generalized across four lines.
 
 ### 2.16 Leaders — never keyed (SETTLED, editor ruling)
 
@@ -1242,9 +1242,7 @@ changes what a turn costs. Before your first image:
   reader 7,376 tokens for an image that settled nothing.
 - **Ask the tool, don't read the manual.** `harness verbs show ocr zoom` is one
   entry; `Read`ing the reference cost one page a fifth of its context, and is now
-  refused for that reason — as is `keying_spec.md`, which is already above. `ls`
-  works over `review/` and your own memory; `cat` does not work anywhere, and
-  `Read` is what it was reaching for.
+  refused for that reason — as is `keying_spec.md`, which is already above.
 - **Aim at points, not ranges.** `23@60`, `42@0`, `12@100` — one number each,
   widened and snapped to whitespace for you. A range is two guesses about a word
   you cannot measure, and re-aiming one three times around a single word is the

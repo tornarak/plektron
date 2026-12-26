@@ -45,14 +45,14 @@ leaves (two plates and their blank versos) sitting in the middle of an otherwise
 unbroken run. Widening the window is
 free; a `queue` refusal after the fact is not.
 
-- **`gt/zones/`** — is it a text page at all, and does it have the zones `predict`
-  needs. No zones, no dispatch.
+- **`gt/zones/`** — is it a text page at all, and does it have the zones a reader
+  finds the folio, the notes and the running title by. No zones, no dispatch.
 - **`gt/ocr/`** — **a page already in the ground-truth store is not a restoration
   candidate and must be dropped from the batch or dispatched knowingly.** A named
   range will contain one sooner or later: `2-031`–`2-035` contained `2-034`, one of
   the 20 pilot pages, fully keyed. Sending a reader at it puts it on the *revision*
-  branch (`--store gt`, `--force` at restore), and worse, every ALTO verb it runs
-  then hands it the keyed human text — so its proposal is no longer an independent
+  branch (`--store gt`, `--force` at restore), and there its ALTO verbs hand it the
+  keyed human text — so its proposal is no longer an independent
   reading and the two witnesses the span diff exists to compare have collapsed into
   one. Substitute the next page with zones and no gt, and say in the report that you
   did and why.
@@ -178,8 +178,8 @@ assertion inside it could never catch the case it exists for.
   claim takes a page off the queue that this reader will not read, and the batch
   comes back short with nothing able to say why.
 - **State which branch of the loop applies.** "This page has no ground truth, so it
-  is the restoration branch, `--store mz` on every ALTO verb, no `--force`." Left to
-  infer, an agent reaches for the default view, and the view is the wrong witness.
+  is the restoration branch, `--store mz` on every ALTO verb, no `--force`." `mz` is
+  the default; written out, the call log says which witness the reader read.
 - **Name the deliverable and where it stops.** "Your deliverable is
   `review/PP-NNN/proposal.json`, normalized and clean. STOP THERE." Then bar the
   rest by name: no `ocr review`, no `restore`, no `gt/ocr/` write, no
@@ -223,7 +223,7 @@ assertion inside it could never catch the case it exists for.
 Worth keeping because the prompt did not prevent it and probably cannot. `2-047`'s
 reader met a raised dot in an unlicensed position, flagged it loudly and correctly —
 and then keyed it **U+00B7**, calling it the "closest visual match". U+00B7 is
-listed in `keying_spec.md` §2.7 as a lookalike **trap** for U+02D9: a character with
+listed in `keying_spec.md` §3 as a lookalike **trap** for U+02D9: a character with
 no legitimate reading anywhere in the corpus, zero-attested across `gt/ocr/`.
 
 So the instruction to prefer "unresolved" was followed in the `note` and abandoned
@@ -555,11 +555,10 @@ that would have caught the error.
 
 ## What to ask for back
 
-The page's character (kind of page, running title, folio, footnotes, figures), the
-`ocr gaps` verdict *and what the agent concluded from it*, lines keyed, which lines
-carry Tier-1 notation, every doubt flagged with its reason, and what the adjudicator
-should look at first. Concise and concrete — the report is what you relay to the
-human before handing them the URL.
+What the contract's "What to report back" lists, and no more: the kind of page, every
+doubt with its reason and what the adjudicator should look at first, the checklist
+items it could not tick, and friction. Counts and the image ladder are the tools' to
+record. The report is what you relay to the human before handing them the URL.
 
 ## The two templates
 

@@ -78,7 +78,7 @@ produces a table that looks exactly like a clean one.
    ```json
    {"blind": true,
     "lines": {
-      "1-151|002": {"text": "Fig. 30, a (60/3887 b), b (60/3889).  Iron\nHarpoon-Heads.  Length, 7 cm., 10.5 cm."},
+      "1-151|002": {"text": "Fig. 30, a (60/3887 b), b (60/3889). Iron\nHarpoon-Heads. Length, 7 cm., 10.5 cm."},
       "1-049|004": {"text": "Fig. 1. Village Uñiˊsak.",
                     "resolved": "U+0303 combining tilde on n; U+02CA stress",
                     "note": "…", "class": "doubt"}

@@ -99,9 +99,8 @@ chips dim, and the pointer draws a **crosshair** rather than a single rule. That
 last is not decoration: a zone takes only a y, so a vertical guide on the zone
 track would advertise a freedom the page does not have.
 
-A save sends the figure list **only when that layer was touched** — `zones blot`
-keys the zone segmenter's training rasters off `gt/fig/` mtimes, so rewriting the
-store during ordinary zone keying would stale everything that model learns from.
+A save sends the figure list **only when that layer was touched**, so ordinary zone
+keying never rewrites the figure store.
 
 **`1-191` is what the track was built for.** Its photograph (y≈953–1379) sat as
 unaccounted ink in both `zones check --ink` and `ocr gaps` with no tool able to
@@ -130,7 +129,7 @@ not one a thing the store must refuse to hold. A gate a human cannot honestly
 clear is a gate that gets widened until it says nothing.
 
 **`2-085`'s speck has since been keyed out**, so `tiny-picture` now has no live
-instance and `fig check --all` reports the two overlaps alone. That is the
+instance. That is the
 argument above finishing rather than being overturned: the warning was looked at,
 the box turned out to be dirt the segmenter had boxed, and it was withdrawn by a
 human. Had it been an error the page would have been ungateable until someone
@@ -254,8 +253,8 @@ that now starts higher genuinely does start higher.
 
 ## The segmenter, and why its negatives had to be witnessed
 
-`harness fig` carries the zone track's quartet — `remark-eval`, `assemble`,
-`predict`, `score`, `install` — so a future book can be annotated by hand for a
+The figure track has the zone track's loop — `fig predict`, and `harness train
+remark-eval`, `assemble`, `score` and `install` on *fig* — so a future book can be annotated by hand for a
 while and finished by a model. It is a **second model rather than four classes on
 `zones-seg`** because the two read different rasters: zones-seg trains on
 `scans/w-figs-blotted/` so it cannot learn figure-shaped body zones, and the blot
@@ -265,29 +264,9 @@ A segmenter that only ever sees pages with figures learns that every page has on
 and two thirds of this corpus has none — but "no figures here" is recorded
 nowhere. Absence of the file *is* the record, and every reader takes an existing
 file as "this page has figures", so an empty ALTO would assert the opposite of
-what it means. Negatives are therefore derived, and they need a witness:
-
-> **A negative is a keyed *text* page whose ink verdict is `clean`, with no
-> `gt/fig/` file.** The ink check is the witness — every band of ink accounted for
-> by text zones alone, leaving nothing for a figure to be.
-
-Two clauses are load-bearing and both have live instances. **Ruled leaves are
-excluded** because the ink check never ran over them and because they are plates,
-exactly where figures live: 44 of the 252 positives are ruled leaves, and counting
-the rest as empty would teach the model that plates are blank. (The ruling
-disqualifies a page from being a *negative* only; a plate carrying figures
-is an ordinary positive and trains.) The test is `zones.is_exempt`, so the whole
-leaf vocabulary counts — a `map` or a `cover` witnesses emptiness no better than
-a plate does. And a page whose ink was **excused** reads
-`ruled`, not `clean`, and is *unknown* rather than negative — an exemption makes
-the check read clean while hiding exactly the ink a figure would be. The three
-live cases are `1-033`, `1-035` and `1-036`, all "scanner artifact".
-
-Measured: **252 positives, 506 negatives, 3 unknown.** The unknown count is always
-reported, because the verdicts come from the derived, gitignored
-`gt/zones/_ink_cache.json` where a stale entry reads unknown — on a cold cache
-that is every page, and a run that quietly trained on whatever it found would look
-exactly like a run on a small corpus.
+what it means. Negatives are therefore derived, and they need a witness: the ink
+check. The rule, what it leaves out and why the *unknown* count is read first are
+`.claude/skills/train-figures/SKILL.md`'s.
 
 The empty-page question was checked against kraken 7.0.3 rather than assumed: an
 empty-region ALTO parses to a `baselines` container with no regions, and
@@ -606,7 +585,7 @@ the discriminator is `width >= height` rather than a prior classification of the
 page. Geometry alone leaves **one caption unpaired** over the whole store, and it
 is a real ambiguity, which the patch table settles: `2-068` stacks figs. 239 and 240 below two side-by-side pictures, both
 spanning the full measure, so only caption reading order could decide and that is
-an inference. `harness corpus figures` reports it.
+an inference. `harness corpus figures` reports any caption the table does not settle.
 
 Two earlier shapes failed the same way and both are worth remembering. Raw zone
 ids in the payload made the model do the pairing, and `1-151`'s TEI shows the
@@ -622,14 +601,12 @@ could.
 
 **The generated TEI now carries the figures themselves**, `<figure n><figDesc>`
 with the caption off its FigDesc block in `gt/fig/`, one per printed figure on the same
-dedupe as `_figures_on_page` — 197 of them over 131 pages. They are positioned
+dedupe as `_figures_on_page`. They are positioned
 where their boxes physically sit, and that placement is final. It used to carry a
 comment saying move me to the first textual reference; that spent the one
 positional fact measured off the page to restate something `<ref type="figure">`
 now records, and the prose first naming a figure is routinely on another page, so
-the instruction could not be followed where it was stated most confidently. Two
-figures carry a comment now, both asking whether the caption store missed a
-printed number. A figure whose box falls inside a paragraph is emitted at
+the instruction could not be followed where it was stated most confidently. A figure whose box falls inside a paragraph is emitted at
 the **head** of that paragraph rather than splitting it, since splitting would
 undo what `MainZone-Continued` records.
 
@@ -638,10 +615,9 @@ neither is the anchor, so the only question is which makes the better page, and
 the top wins twice: a picture the text wraps around begins level with the
 paragraph's first lines, so the head is the nearer edge to where the page has
 it, and a reader meets the figure before the prose discussing it rather than
-after. Over the 197 generated figures, those immediately followed by a paragraph
-rose from **141 to 167** and those stranded at the foot of a page, with nothing
-below them to belong to, fell from **27 to 3**. The three that remain sit
-genuinely below the last paragraph on their page (`1-187`, `1-210`, `1-278`).
+after. Over the 197 figures generated when it changed, those stranded at the foot of
+a page, with nothing below them to belong to, fell from **27 to 3**, and those three
+sit genuinely below the last paragraph on their page.
 
 **A figure inside the *last* paragraph was the case that broke it**, and it is
 worth recording because the rule looked right and was wrong on a seventh of the
@@ -817,8 +793,8 @@ and adjudicated in `note`: `sarytcheff1802`'s *Сѣверо-Востооной* 
 `kjellmann1882`'s *hushallväxter*, `nordquist1882c`'s *kännedomen on*.
 
 **`doi` and `url` are filled where a copy was located, and carry provenance.** Both
-hold `{url, provenance}` rather than a bare string, `#llm` on every one of them,
-because a model proposed every match — the same rank the corpus uses for a model's
+hold `{url, provenance}` rather than a bare string, `#llm` where a model proposed the
+match, which is all but the few a human has opened — the same rank the corpus uses for a model's
 reading of a scan, and for the same reason: a plausible-but-wrong DOI is fluent
 nonsense with no error signal. Ratifying one means a human opening the link.
 

@@ -297,7 +297,7 @@ _TEXT_TABLE = re.compile(rf"^{ALIASES}:\s+(\S+)$")
 
 # The entity record's closed key set, in two halves, on `lines.LINE_FIELDS`' and
 # `proposal_check.ISSUE_FIELDS`' arrangement: a tuple naming the keys, and a
-# **runtime** test that a record's keys equal it (`test_entity_record.py`).
+# **runtime** test that a record's keys equal it (`test_record_shapes.py`).
 #
 # **The split is the point, and it is a real distinction rather than tidiness.**
 # `parse` reads one file's text and knows nothing about where that file sits;

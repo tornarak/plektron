@@ -42,7 +42,7 @@ ladder, the instruments, what a `note` may claim — is the reader's contract,
 
 | Mark | Codepoint | Licence |
 |---|---|---|
-| word stress, postposed to the stressed vowel | **U+02CA** ˊ | ≤1 per word (culminative, §5.5). Absent from the p. 10 key; corpus-attested |
+| word stress, postposed to the stressed vowel | **U+02CA** ˊ | ≤1 per root, so one per element of a hyphenated compound (§5.5). Absent from the p. 10 key; corpus-attested |
 | laryngeal superscript | **U+1D4B** ᵋ | glottalization of the stressed vowel |
 | rising-diphthong onglide | **U+1D49** ᵉ | only immediately before `i`; extends on attestation, never on symmetry |
 | velar g, dot below | **g + U+0323** g̣ | q : k :: g̣ : g |
@@ -185,8 +185,9 @@ U+2074–U+2079 — at both. A marker keyed `1` is the right number and reads as
 correct in every view; counting is the only mechanical witness.
 
 Gate: `detectors.footnote_report`, reported by `harness corpus normalize` and
-`harness proposal check`, **report-only** (a note straddling a page seam breaks
-the pairing with nothing miskeyed). Numbering restarts on every page, so:
+`harness proposal check`. A note straddling a page seam breaks the pairing with
+nothing miskeyed, so `corpus normalize` only reports it and `proposal check` stops
+on it until `footnotes.note` says why. Numbering restarts on every page, so:
 
 1. the marker values present form a continuous run 1..N;
 2. each value occurs at least twice;
@@ -207,7 +208,7 @@ no harder than a single letter.
 
 **Spacing**: a body reference sets **tight** against what precedes it (`mouth.¹`,
 `Steller,¹`); a note opener sets **marker, space, text** (`¹ See`). `harness
-corpus normalize` reports both and `--convert` writes them.
+corpus normalize` reports both and `--commit` writes them.
 
 **An opener printing no marker, where the body reference is marked, has been
 abraded: supply it**, and say in `note` that it was supplied. Both witnesses are
@@ -331,14 +332,12 @@ is still not a spelling — a key names a form, never a reading, which is why
 §2.6's licences and not the key decide what a mark may sit on. U+0027 is no part
 of it: `'` is the stress marker, and a form carrying the trap (§3) is unkeyable.
 
-**Query in the key alphabet, not in the printed glyphs.** `Taˊn˙ñɪn` typed as
-Unicode returns nothing while `Tannin` and `Ta'n*n~i_n` both reach it, and the
-empty result reads exactly like a word the corpus lacks. **A miss is a fact about
-the query, never about the corpus** — and the two that have cost this pass real
-readings are the printed form, and a hyphenated compound the corpus holds only as
-its elements (`Aˊtal-Taˊn˙ñɪn` misses; `Tannin` does not). Query each element.
-*Attested:* `3-125` L25, `Taˊn˙ñɪn` hand-keyed against ten ratified occurrences on
-six pages, one miss generalized across four lines.
+**Query the key, the printed form or plain ASCII**: `Ta'n*n~i_n`, `Taˊn˙ñɪn` and
+`Tannin` reach the same forms. **A miss is a fact about the query, never about the
+corpus**, and an empty result reads exactly like a word the corpus lacks. A
+hyphenated compound the corpus holds only as its elements misses whole: query each
+element. *Attested:* `3-125` L25, `Taˊn˙ñɪn` hand-keyed against ten ratified
+occurrences on six pages, one miss generalized across four lines.
 
 ### 2.16 Leaders — never keyed (SETTLED, editor ruling)
 

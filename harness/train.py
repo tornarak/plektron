@@ -55,8 +55,8 @@ class Track:
     """
 
     name: str            # the CLI token
-    workdir: str         # train/bogoras-*
-    modeldir: str        # models/bogoras-*
+    workdir: str         # train/zones-seg …
+    modeldir: str        # models/zones-seg …
     model_name: str      # zones-seg | fig-seg | text-rec
     default_model: str   # modeldir/model_name.{safetensors,mlmodel}
     split_store: str     # gt/zones | gt/fig | gt/ocr
@@ -138,7 +138,7 @@ REMAPPABLE = ("zones",)
 #: CLI helper.
 #:
 #: `DECODE` in particular is load-bearing and has been wrong once:
-#: `zones score --model X` decoded `dp` while `install_model`, calling `score`
+#: `train score zones --model X` decoded `dp` while `install_model`, calling `score`
 #: without naming one, took the *function* default `raw` — so installing a model
 #: measured it undecoded (61.3% precision against 90.8% on identical weights) and
 #: wrote that figure into the manifest, where it silently disagreed with what

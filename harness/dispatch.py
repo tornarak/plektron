@@ -253,8 +253,9 @@ def _refuse_unreadable(s: dict, r: str, root: Path,
     text whose `mz/ocr/` is not a prediction."""
     if not s["zones"]:
         raise Unready(
-            f"{r}: no gt/zones/{stem_for(r, root)}.xml — not a keyed text page, so there "
-            "is nothing for `ocr predict` to have segmented. No zones, no dispatch.")
+            f"{r}: no gt/zones/{stem_for(r, root)}.xml — not a keyed text page, so a "
+            "reader could not tell its folio, notes and running title from the body. "
+            "No zones, no dispatch.")
     if s["exempt"]:
         raise Unready(
             f"{r}: ruled `{_kind(r, root)}` in gt/zones/ — a human looked at this "
@@ -264,10 +265,9 @@ def _refuse_unreadable(s: dict, r: str, root: Path,
     if s["gt"]:
         raise Unready(
             f"{r}: gt/ocr/{stem_for(r, root)}.xml already exists, so this is a *revision*, "
-            "not a restoration. A reader sent at it reads the keyed human text "
-            "through every ALTO verb, and its proposal stops being an independent "
-            "witness. Substitute a page with zones and no gt, and say in the "
-            "report that you did and why.")
+            "not a restoration. A revision is read against the keyed human text, "
+            "so its proposal stops being an independent witness. Substitute a page "
+            "with zones and no gt, and say in the report that you did and why.")
     if not s["mz"]:
         raise Unready(
             f"{r}: nothing in mz/ocr/ — an agent sent at it has no line indices to "
