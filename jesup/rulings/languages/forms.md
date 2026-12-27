@@ -1807,6 +1807,7 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | ата́рђө | ckt | llm |  | поднимать шумъ |  | "Чукчи вообще охотно прибѣгаютъ къ краснорѣчію" |
 | нэ́lыркын | ckt | llm |  |  | the verb in the phrase "to raise a noise" | "поднимать шумъ». Первый корень не- / яснаго происхожденія" |
 | ӓ̂ӄӓ̀-ђі́wіӈіт | ckt | llm |  | худой годъ |  | "у русскихъ колымчанъ «оспенный / годъ». Это названіе придаютъ" |
+| Ӓ̂ӄӓ̀-ђі́wіӈіт | ckt | llm | ӓ̂ӄӓ̀-ђі́wіӈіт |  |  | the title of tale 6 (1-092), the word with its capital |
 | нымтађнынӄа́ткен | ckt | llm |  |  | a word the author explains only by reference to his note on нымтэ́ђын "limit of the settlements" | "см. № 4, прим. 26"; "появленіе оспы на тундрѣ къ западу отъ Колымы" |
 | э́јһыс̧ӄӓ-рэ́мкын | ckt | llm | э́јђыс̧ӄӓ-рэ́мкын |  |  | "жители стойбищъ у р. Индигирки": here, the people of the camps on the Indigirka River; the editor's ruling: a variant spelling, the scan printing һ at Materials 1-098 and ђ at 1-083 |
 | нӓ̂ӄӓӈы́ттаӄін | ckt | llm |  | худо убиваетъ |  | "У чукочъ для заразы нѣтъ точнаго опредѣленія" |
