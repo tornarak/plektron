@@ -1177,7 +1177,11 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     should be every generatable page: a ruling consulted only on a page left out reads
     as dead. Writes nothing.
     """
-    used, unbuilt = _consult(root, refs, tick)
+    return unreached(root, refs, *_consult(root, refs, tick))
+
+
+def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict]) -> dict:
+    """`dead`, from a build of `refs` that has already been made."""
     from .entities import load
     from .generate import captions_marked
     from .paths import all_refs

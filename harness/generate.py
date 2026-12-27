@@ -2123,7 +2123,7 @@ def _mint_ids(doc: str, tree, ref: str) -> str:
 
 
 def generate(ref: str, root: Path = Path("."),
-             shared: Stores | None = None) -> dict:
+             shared: Stores | None = None, consulted=None) -> dict:
     """Build one page, and write it where the bytes moved. Reports `written`.
 
     Not gated on `--commit`, since the store is derived. Always rebuilt in memory and
@@ -2132,7 +2132,7 @@ def generate(ref: str, root: Path = Path("."),
     """
     ref = norm_ref(ref)
     out = gen_path(ref, root)
-    doc, rep = build(ref, root, shared)
+    doc, rep = build(ref, root, shared, consulted=consulted)
     if out.exists() and out.read_text(encoding="utf-8") == doc:
         # Its text was saved again and says the same: the page has now been compared
         # with it, so it is dated as such, or `corpus state` asks for it forever. Only

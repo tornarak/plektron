@@ -436,6 +436,26 @@ def test_a_ruling_the_generator_reached_is_live(tmp_path):
     assert r["summary"]["language_here"] == "1/1 live"
 
 
+def test_a_full_build_lists_the_dead_rulings_and_a_partial_one_does_not(tmp_path, capsys):
+    """Every page was just built, so the build knows. One page is no evidence about a word
+    on another, nor is a run with a page it could not build. The exit stays the build's."""
+    from harness.cli import main
+    stores(tmp_path, "1-021", BLOCKS)
+    ruled(tmp_path, "language", "Uweˊlen | ckt", "Qoˊla | ckt")
+    ruled(tmp_path, "language_here", "mz_1-021_l1_9 | Uweˊlen | ypk", by="ed")
+    root = ["--root", str(tmp_path)]
+    assert main(["tei", "generate", "--all", *root]) == 0
+    said = nfd(capsys.readouterr().out)
+    assert "# dead" in said and nfd("Qoˊla") in said and "mz_1-021_l1_9" in said
+    assert main(["tei", "generate", "1-021", *root]) == 0
+    assert "# dead" not in capsys.readouterr().out
+    stores(tmp_path, "1-022", BLOCKS)
+    next((tmp_path / "gt" / "zones").glob("*1-022.xml")).unlink()
+    assert main(["tei", "generate", "--all", *root]) == 1
+    got = capsys.readouterr()
+    assert "# dead" not in got.out and "rulings not checked" in got.err
+
+
 def test_a_dead_row_is_listed_and_only_a_dead_place_gates(tmp_path):
     """A dead form, hyphen or note row asks its question again; one on a place falls
     through to the form's row, the answer it was written to correct."""

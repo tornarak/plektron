@@ -9,6 +9,7 @@ elements inside it (`ids`), and what crosses a page boundary (`seam`, `state`,
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import click
@@ -285,13 +286,18 @@ def _generatable(root: Path) -> list[str]:
 
 def run_generate(a) -> int:
     """Report per ref. A page it cannot build is `Unready` with the verb that fixes it:
-    a row, with the rest still built, and exit 1."""
+    a row, with the rest still built, and exit 1.
+
+    A full build also lists the rulings no page reached (`tei rulings`, which gates)."""
     from ..generate import stores
     from ..readings import text_refs
+    from ..rulings import Consulted, unreached
 
     # Text with no zones is in the list, unlike `_generatable`'s, so that it is refused by
     # name. Zones with no text are the ordinary state of a book half read, and stay out.
-    refs = page_refs(a) or text_refs(a.root)
+    named = page_refs(a)
+    refs = named or text_refs(a.root)
+    used = None if named else Consulted()
     # The stores that are the same on every page, read once for the run. A single ref
     # would pay the same read inside `build`.
     shared = stores(a.root) if len(refs) > 1 else None
@@ -299,13 +305,30 @@ def run_generate(a) -> int:
     with progress("generating") as tick:
         for r in ptrack(refs, tick):
             try:
-                rows.append(generate(r, a.root, shared=shared))
+                rows.append(generate(r, a.root, shared=shared, consulted=used))
             except Unready as e:
                 from ..generate import skipped
                 rows.append(skipped(r, str(e)))
                 unready += 1
     out(a, rows)
+    if used is not None and unready:
+        # What only an unbuilt page reaches would read as dead.
+        print(f"rulings not checked: {unready} page(s) could not be built", file=sys.stderr)
+    elif used is not None:
+        _dead_and_moved(a, unreached(a.root, refs, used, []))
     return 1 if unready else 0
+
+
+def _dead_and_moved(a, r: dict) -> None:
+    """The rulings no page reached, and those whose text has changed since."""
+    if r["dead"]:
+        # A row names its anchor in `key`; the form in it, where it has one, comes last.
+        from ..names import key_of
+        forms = {"language": 1, "language_here": 2, "entity_link": 3}
+        out(a, [{**d, "names": key_of(d["key"].split(" ", forms[d["kind"]] - 1)[-1], a.root)
+                 if d["kind"] in forms else ""} for d in r["dead"]], "dead", heading=True)
+    if r["moved"]:
+        out(a, r["moved"], "moved", heading=True)
 
 
 def run_blocks(a) -> int:
@@ -431,14 +454,7 @@ def run_rulings(a) -> int:
         out(a, [{"error": str(e)}], "errors", heading=True)
         return verdict(a, 1, "a ruling table does not parse")
     out(a, r["summary"])
-    if r["dead"]:
-        # A row names its anchor in `key`; the form in it, where it has one, comes last.
-        from ..names import key_of
-        forms = {"language": 1, "language_here": 2, "entity_link": 3}
-        out(a, [{**d, "names": key_of(d["key"].split(" ", forms[d["kind"]] - 1)[-1], a.root)
-                 if d["kind"] in forms else ""} for d in r["dead"]], "dead", heading=True)
-    if r["moved"]:
-        out(a, r["moved"], "moved", heading=True)
+    _dead_and_moved(a, r)
     if r["unbuilt"]:
         out(a, r["unbuilt"], "unbuilt", heading=True)
     return verdict(a, 0 if r["ok"] else 1,
