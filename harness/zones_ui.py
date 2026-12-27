@@ -164,7 +164,7 @@ def _fig_state(ref: str, root: Path, cfg: dict) -> dict:
     """
     gt = fg.zones(ref, root)
     proposal = ""
-    if not gt:
+    if not gt and ref not in fg.none_refs(root):
         for store in (LLM_FIGS, fg.MZFIGDIR):
             if fg.alto_for(ref, root, store).exists():
                 gt, proposal = fg.zones(ref, root, store), store.split("/")[0]

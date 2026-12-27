@@ -423,11 +423,11 @@ def answer_kind(refs: list[str], kind: str, root: Path = Path("."),
 
 def answer(ref: str, item: str, root: Path = Path("."), box: list[int] | None = None,
            lines: list[str] | None = None, turn: int | None = None, gone: bool = False,
-           commit: bool = False) -> dict:
+           commit: bool = False, redo: bool = True) -> dict:
     """Make one picture or caption the editor's, the rest of the leaf left as it was. With
     nothing changed, it is right as it stands. `item` is its number (`items`),
     `+picture` or `+caption` for one nobody boxed, or `notes`: the reader's notes are dealt
-    with."""
+    with. `redo` false leaves the leaf to be taken again by the caller's last answer."""
     ref, saved = norm_ref(ref), F.saved(ref, root)
     rec = {"errors": [], "blocks": []} if saved else issues(ref, root)
     if rec["errors"]:
@@ -457,7 +457,7 @@ def answer(ref: str, item: str, root: Path = Path("."), box: list[int] | None = 
     if lines is not None:
         if not caption:
             raise ValueError(f"{item} is a picture: only a caption has text")
-        lines = [_typed(s, root) for s in lines]
+        lines = [typed(s, root) for s in lines]
     if turn is not None and (caption or turn not in F.TURNS):
         raise ValueError(f"a turn is one of {', '.join(map(str, F.TURNS))}, and a picture's")
     new = {"id": old["id"], "label": old["label"], "over": over, "gone": gone,
@@ -479,7 +479,7 @@ def answer(ref: str, item: str, root: Path = Path("."), box: list[int] | None = 
         return row
     kept = [a for a in said["blocks"] if a["id"] != new["id"]]
     _keep(ref, root, said | {"blocks": [*kept, new]})
-    if F.accepted(ref, root):
+    if redo and F.accepted(ref, root):
         row["read off the old picture"] = accept(ref, root, commit=True)["read off the old picture"]
     return row
 
@@ -489,19 +489,28 @@ def _free(ref: str, root: Path, have: list[dict], said: dict) -> int:
                default=0) + 1
 
 
-def _typed(line: str, root: Path) -> str:
-    """A caption line as the editor types it: `{key}` and `{?key}` made their forms."""
+def typed(line: str, root: Path) -> str:
+    """A caption line as the editor types it: `{key}` and `{?key}` made their forms, and a
+    mark no letter of the notation carries refused."""
+    from . import keying
+    from .detectors import unlicensed_marks
     from .lookup import expand
     line, refused = expand(line, root) if "{" in line or "}" in line else (line, [])
     if refused:
         raise ValueError("; ".join(refused))
-    return unicodedata.normalize("NFD", line.strip())
+    line = unicodedata.normalize("NFD", line.strip())
+    if bad := unlicensed_marks(line, keying.rules(root)):
+        raise ValueError("unlicensed mark: " + "; ".join(
+            f"{h['mark']} on {h['base']} in {h['context']!r}" for h in bad))
+    return line
 
 
 def save(ref: str, blocks: list[dict], root: Path = Path(".")) -> str:
     """The editor's word on the whole of a leaf's pictures and captions, none among them:
     into `gt/fig/`, its painted page and crops redone. Returns `accept`'s last column."""
     ref = norm_ref(ref)
+    blocks = [b | ({"lines": [typed(s, root) for s in b["lines"]]} if b.get("lines") else {})
+              for b in blocks]
     was = drawn(ref, root)
     if blocks:
         F.save_figs(ref, [b | {"id": f"fig_{ref}_{b['id']}"} if b.get("id") else b
@@ -548,6 +557,7 @@ def accept(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
         raise ValueError(f"{ref}: {'; '.join(rec['errors'])}")
     kind, why = agents_say(ref, root)
     own = zmod.own_splits(root).get(ref) or ("text" if ref in zmod.text_ruled(root) else "")
+    own = "text" if own in zmod.TEXT_SPLITS else own
     blocks = items(ref, root, rec)
     row = {"ref": ref, "kind": own or kind, "by": "editor" if own else "agents",
            "why": "" if own else why,
@@ -631,12 +641,14 @@ def native(ref: str, root: Path = Path("."), rec: dict | None = None) -> list[st
 
 
 def asked(ref: str, root: Path = Path(".")) -> list[dict]:
-    """The leaf's open questions: `{ref, ask, item, said, other}`. An item the editor has
+    """The leaf's open questions: `{ref, ask, item, said, other, box}`, `box` being where
+    the thing nobody or only one reader boxed is. An item the editor has
     answered is asked of no more, nor anything of a leaf they have saved but its turns."""
     ref, out = norm_ref(ref), []
 
-    def ask(kind: str, item: str, said: str, other: str = "") -> None:
-        out.append({"ref": ref, "ask": kind, "item": item, "said": said, "other": other})
+    def ask(kind: str, item: str, said: str, other: str = "", box=()) -> None:
+        out.append({"ref": ref, "ask": kind, "item": item, "said": said, "other": other,
+                    "box": [round(n) for n in box]})
     if F.saved(ref, root):
         ruled = F.turns(ref, root)
         for zid, hint in F.suggest_turns(ref, root).items():
@@ -656,8 +668,8 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
     shut = [a["over"] for a in said["blocks"] if a["over"]] + [a["box"] for a in said["blocks"]]
     for rect in first["photographs"]:
         if not any(F._overlaps(rect, tuple(s)) for s in shut):
-            ask("photograph", "+picture", ",".join(map(str, rect)),
-                "the PDF sets one here, and no picture touches it")
+            ask("photograph", "+picture", "the PDF sets one here, and no picture touches it",
+                box=rect)
     for box, why in first["hung"]:
         got = next((i for i, b in mine.items() if xy(b) == box), "")
         if got:
@@ -676,7 +688,7 @@ def apart(ask, mine: dict, theirs: list[dict], shut: list) -> None:
     for i, b in mine.items():
         hit = next((t for t in left if t["label"] == b["label"] and same_box(xy(t), xy(b))), None)
         if hit is None:
-            ask("read twice", i, ",".join(map(str, xy(b))), "a second reader has nothing here")
+            ask("read twice", i, "a box here", "nothing here")
             continue
         left.remove(hit)
         if b["label"] == F.FIGDESC and words(b["lines"]) != words(hit["lines"]):
@@ -685,7 +697,7 @@ def apart(ask, mine: dict, theirs: list[dict], shut: list) -> None:
         if not any(same_box(xy(t), s) for s in shut):
             ask("read twice", "+caption" if t["label"] == F.FIGDESC else "+picture",
                 "the first reader has nothing here",
-                " ".join([",".join(map(str, xy(t))), " / ".join(t.get("lines") or [])]).strip())
+                " / ".join(t.get("lines") or []), box=xy(t))
 
 
 def words(lines: list[str]) -> str:

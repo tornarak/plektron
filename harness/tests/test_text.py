@@ -231,3 +231,24 @@ def test_a_corrected_misprint_is_the_books_words_too(tmp_path):
     assert not unprinted("village on Cape Dezhnev", book)
     assert not unprinted("village on Cape Vezhnev", book)
     assert unprinted("village on Cape Bezhnev", book)
+
+
+def test_a_file_being_written_is_not_one_the_text_is_built_from(tmp_path, monkeypatch):
+    """`write_atomic` stages through a `.tmp`, which another thread may rename between the
+    listing of the store and the look at the file."""
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from harness import text
+
+    store = tmp_path / "gt" / "zones"
+    store.mkdir(parents=True)
+    (store / "_plate.lst").write_text("chukchi-1-049.xml\n")
+    before, scan = text._files(tmp_path), text.os.scandir
+
+    def gone():
+        raise FileNotFoundError
+    monkeypatch.setattr(text.os, "scandir", lambda at: [
+        *scan(at), *([SimpleNamespace(name="_plate.lst.7.tmp", stat=gone)]
+                     if Path(at) == store else [])])
+    assert text._files(tmp_path) == before

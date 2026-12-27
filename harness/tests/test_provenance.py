@@ -200,7 +200,7 @@ def test_the_census_covers_the_painted_farms_and_the_review_images(tmp_path):
     """What a human looks at when ratifying, listed even when empty."""
     rows = {r["store"] for r in P.census(tmp_path)}
     assert {"scans/w-blotted", "scans/w-figs-blotted", "scans/fig-crops",
-            "review/*/crops", "review/captions/sheets"} <= rows
+            "review/*/crops"} <= rows
 
 
 def test_a_farm_row_counts_across_every_ref_rather_than_one_row_each(tmp_path):

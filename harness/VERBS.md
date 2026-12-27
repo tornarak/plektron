@@ -73,7 +73,7 @@ invocation — the pages in `tei/`, crops, sheets, zoom, blots, `mz/` prediction
 `review.html`, the assemble scratch — because there the write *is* the action and the
 same command rebuilds it. `proposal.json` is a working file of a live pass, kept with
 a `.prev` and a journal, and its editors write directly. The browser editors (`zones
-edit`, `reading edit`, `reading doubts --browser`, `fig review`, `edition serve`) save without
+edit`, `reading edit`, `leaf edit`, `reading doubts --browser`, `edition serve`) save without
 `--commit` too: the save click is the human act the flag exists to demand, and a flag
 typed before the page was ever seen would attest nothing.
 
@@ -157,7 +157,8 @@ size", and `test_cli_surface.test_every_corpus_wide_action_reports_progress`
 holds it against the parser, so a new `--all` action cannot arrive silent.
 Several verbs without `--all` report too — `ocr crops`, `reading sheets`, `reading zoom`,
 `reading numbered`, `train score zones`, `train install zones` — which is never a defect; the
-rule is a floor. The exceptions are `agents usage` and `agents transcript`, whose
+rule is a floor. The exceptions are `leaf edit`, which opens the sheet at once and reads
+no leaf before it, and `agents usage` and `agents transcript`, whose
 `--all` enumerates this project's sessions in `/tmp`, reaped between runs: a bar
 whose appearance depends on when the machine last cleared its temp directory is
 not a property of the verb.
@@ -239,8 +240,8 @@ precedence standing in for rejection is what the one-tier CLI was retired for.
 A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
 
-**The browser tools share one server.** `reading doubts --browser`, `reading edit`, `zones edit` and
-`edition serve` are one process on three ports, 8731, 8732 and 8734, so `--port`
+**The browser tools share one server.** `reading doubts --browser`, `reading edit`, `zones edit`,
+`leaf edit` and `edition serve` are one process on four ports, 8731 to 8734, so `--port`
 names an editor's door onto it. A second invocation for the same text joins the
 running server, prints `(joined the running server)` and opens a tab; for another
 text it exits 2 naming both roots. **A leftover process holds every port, not just
@@ -1413,6 +1414,20 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 --root --json --toon --pager
 ```
 
+### leaf edit [REF ...]
+**Does** every leaf by hand, in the browser, with no agent needed before it. The book opens as a contact sheet: pick leaves (click, shift-click for a run) and one key says what they are. A leaf opens on its reader's boxes and captions, or on the pictures its PDF sets where nobody has read it; draw and move boxes, turn a picture, type what a caption says, a printed line to a line.
+**Reads** `scans/`, `gt/fig/`, `llm/fig/`, `review/PP-NNN/`, `data/pdf_images.json`, `config/zones.json`.
+**Writes** on save, with no `--commit`: a kind as `leaf answer --kind` does; a changed box or caption as `leaf answer --item` does, the rest of the leaf staying the reader's. **This leaf is done** makes the whole leaf the editor's: `gt/fig/`, or `gt/fig/_none.lst` where it has no picture, and its kind. A reason typed at a finding goes to `gt/fig/_rule_exempt.json`.
+**Exit** 1 when the book has no scans; otherwise 0, on ctrl-c.
+**Note** one ref opens that leaf and the whole book is walked from it; several are the book for this session.
+**Note** a leaf nobody has read is taken by *done* alone: one box would otherwise stand on a leaf nobody had looked over.
+**Note** a leaf that changed after its page was opened refuses the save. A leaf already read with other pictures painted out is named, for `ocr predict --force`.
+```
+--all            every leaf of the book, which is also what no ref means
+--port N         this editor's door onto the shared server [8733]
+--root --json --toon --pager
+```
+
 ### leaf predict [PP-NNN ...]
 **Does** runs the figure segmenter and writes raw ALTO into `mz/fig/`.
 **Reads** `scans/`, the model.
@@ -2565,62 +2580,6 @@ STORE         gt/ocr, gt/fig, gt/zones, gt/lines, mz/ocr, mz/fig, mz/zones — o
 **Note** **Was `fig mets`, and was never about figures.** `build_mets` takes filenames and returns markup; the `fig` group named the one caller it happened to have, while every ALTO store can be handed to eScriptorium. The store is a positional for `views build FARM`'s reason — a selector spelled as a flag is what that group already decided against. The old spelling errors with the new one.
 **Note** **the combined export is a parameter, not a directory.** `ocr` and `zones` used to be accepted here as read views — symlink farms resolving each page to the human file where there was one — and were what you would hand to eScriptorium. They are gone; the same export is the pair form, and since no directory holds that set, `write_mets` copies each page's winning file beside the manifest and reports how many came from each store. A single store is a manifest only, as before. A pair refuses an out dir already holding page ALTOs, since a second run's leftovers would be manifested as this one's.
 **Note** **`--out` is required so this cannot land back inside a store by omission**, and the file is always `METS.xml`, so two stores want two directories. Both stores that ever held a committed manifest proved why: `gt/fig/METS.xml` described a store rewritten under it, and `gt/ocr/METS.xml` — tracked from the baseline commit, missed when the `gt/fig` one was removed — manifested 20 files against a store of 663. A manifest is `#mz`, re-derived on every run so it fails rather than goes stale.
-
----
-
-## fig
-
-The figure and caption track in `gt/fig/`: one `GraphicZone` per picture and one
-`GraphicZone-FigDesc` per caption, **freely-placed rectangles** rather than the
-zone track's fixed-width bands of the measured column. The caption *text* is not
-here — it is adjudicated onto its own FigDesc block, keyed by the last field of a
-block id, and `harness leaf check --all` is what reconciles the store.
-
-Its own group rather than actions under `zones`, because the geometry regime
-differs: a zone's x comes from the page's column and a hand-drawn width would be
-a lie the trainer learns, while a picture's x is exactly what a human saw. The
-two tracks share one editor and one keyboard (`harness zones edit`); they share
-no geometry, no split lists and no exemption files.
-
-**There is no view over `gt/fig/` and `mz/fig/`**, deliberately. A consumer of
-figure geometry reads `gt/fig/`, or `llm/fig/` where a leaf was
-accepted unreviewed, and never `mz/fig/`; the one thing a view would buy is the one thing
-that must not happen: `views build`
-painting `scans/w-figs-blotted/` from *machine* figure claims, and the zone
-segmenter then training on them. A proposal reaches a human through the editor,
-which asks, or not at all.
-
-### fig restore [PP-NNN ...]
-**Does** writes the adjudicated caption text into `gt/fig/` — one `<String>` per printed line, inside one `<TextLine>` carrying the FigDesc block's own bbox. **This is the migration.**
-**Reads** `review/captions/` (the ruling where there is one, the reading otherwise) and `gt/fig/`.
-**Writes** `gt/fig/*.xml`, each with a `.prev` beside it and a line in `_journal.jsonl`, with `--commit`.
-**Exit** 0, or raises on the refusals below. The report is the same with or without `--commit`, so a dry run answers "what would this change".
-**Note** **the store is populated by restoring rulings, never by transcribing an earlier reading** — which is the whole point of having read the captions twice. What lands is what a human ratified against the scan, so the text can carry `#gt`: machine-shaped output a human confirmed, transcluded from its store and re-derived on every run. A caption in a markdown file could not claim that rank.
-**Note** **the geometry is parsed and edited, never rebuilt.** `save_figs` goes through `zones.build_alto`, which mints a whole file from `{label, box, id}` — right for boxes and fatal here, since a rebuild is how the ids this text is keyed by would move. Every coordinate in the file afterwards is the one that was already there.
-**Note** **one `String` per printed line, and the break is load-bearing.** 31 of the 196 multi-line captions carry a hyphen at the break and they are not the same hyphen: `Leaf-Tobacco`, `Netting-Shuttles`, `Ice-Scoop` are compounds a join must keep tight, while `Walrus-Hunt-ing` and `attach-ing` are wrap artifacts whose hyphen a join must drop. Nothing mechanical separates them, so the division is the evidence that the question exists. A line's own *indentation* is not: that is the compositor's, and `save_decisions` folds it away.
-**Note** **geometry-less `String` is this corpus's universal practice** — 27,595 of 27,595 in `gt/ocr/` carry no `HPOS`. Several under one `TextLine` is the new part, and it is new because a caption's printed lines are a property of its one box: the segmenter that would have given each its own baseline is the one that dropped whole lines, which is why they were stripped in the first place.
-**Note** **four refusals.** A block with neither a ruling nor a reading stops the page — a partial restore leaves holes `leaf check` cannot see, since it can find an absent block but never an absent caption nobody expected. A target already holding text needs `--force`. An unlicensed mark (the text's `mark_license`, §2.6) refuses, catching what a human pass can miss rather than what it never saw. And `--commit` gates the write.
-```
-PP-NNN...     which pages; several may be given
---all         every page the figure store holds
---force       overwrite captions already in the store
---commit      actually write
---root --json --toon --pager
-```
-
-### fig review
-**Does** serves every caption the two readings disagree on as one document — each with its own strip, the store's current caption beside the box, and the fresh reading in it — and saves the rulings into `review/captions/`.
-**Reads** `review/captions/`, `gt/fig/`, `scans/`.
-**Writes** the adjudication into `review/captions/` — `decision.json`, one `.prev` and an append-only journal — on save.
-**Exit** 0. A run with nothing to adjudicate says so and serves nothing rather than opening a browser on an empty page — resolved **before the socket is bound**.
-**Note** **this is `reading doubts --browser` with a different block builder and a different store, and that is the whole design.** The issues page is already "every flagged field across many pages, in one guarded document", which is exactly what adjudicating caption disagreements is. A caption's key is a ref and a **zero-padded integer**, so it lands in the `(ref, index)` key space the template, `review-issues.js` and the save protocol already speak — no second template, no second palette, no second keyboard, no second save protocol. `review.review_context`'s block shape is reproduced key for key by `captions.review_context`, and `test_captions.py` holds the two together.
-**Note** **the box opens on the reading that has *not* been ratified.** The store already holds the ratified one, so putting the fresh reading in the field makes letting it stand an act rather than an omission — and the old reading sits beside it read-only, where the line pass puts the previous line. A caption has no previous line; it has a second witness.
-**Note** **every field needs a ruling, including "fine".** The page saves whole or not at all and refuses a blank note, `reading doubts --browser`'s guards and for their reason: on a document whose fields belong to different keys, a half-filled form is the one thing worth refusing outright. The prior-text check is carried from the first commit rather than after the first incident, every document here being cross-page by construction.
-```
---verdict {differ,lines_differ,all}  which disagreements to carry [differ]
---port N      serve on this port instead of the editor's registered one
---root
-```
 
 ---
 

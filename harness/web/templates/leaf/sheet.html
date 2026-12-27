@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}leaves{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="/static/css/editor.css">
+<link rel="stylesheet" href="/static/css/leaf.css">
+{% endblock %}
+{% block body %}
+<div id='bar'>
+<b>Leaves</b>
+<span id='show'>{% for f, name in [('all', 'all'), ('open', 'not done'), ('out', 'not text'),
+  ('agents', "out on agents' word"), ('asked', 'with questions')] %}
+<button data-show='{{ f }}'>{{ name }} <span class='n'></span></button>{% endfor %}</span>
+<span id='picked'>click a leaf, then say what it is</span>
+{% for k in kinds %}<button class='kind' data-kind='{{ k.kind }}'>{{ k.kind }}<kbd>{{ k.key }}</kbd></button>{% endfor %}
+<button id='btndone'>Close</button>
+</div>
+<div id='msg'></div>
+<div id='leaves'>
+{% for r in rows %}
+<figure class='leaf' id='{{ r.ref }}' tabindex='0' data-ref='{{ r.ref }}'>
+<img loading='lazy' src='{{ base }}/thumb/{{ r.ref }}.png' alt='leaf {{ r.ref }}'>
+<figcaption><a href='{{ base }}/page/{{ r.ref }}'>{{ r.ref }}</a> <span class='what'></span></figcaption>
+</figure>
+{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>const ROWS={{ rows | tojson }}, B={{ base | tojson }}, KINDS={{ kinds | tojson }};</script>
+<script src="/static/js/leaf-sheet.js"></script>
+{% endblock %}

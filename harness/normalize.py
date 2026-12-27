@@ -164,10 +164,7 @@ SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
                # The editor's answers. `save_decisions`
                # normalizes on write, so this is a regression check.
                "review/*/decision.json",
-               # The caption pass's pair (`captions.py`). **The proposal too, unlike a
-               # line proposal**: `fig review` compares it byte for byte with the caption
-               # in `gt/fig/`, and nothing else folds it (`reading set --fix` only swaps one
-               # mark against `resolved`).
+               # *The Chukchee*'s caption rulings and the reading they were made on, kept.
                "review/captions/proposal.json",
                "review/captions/decision.json")
 # Not the rulings: `rulings_db.write` puts each row in NFD, and a ruling names the very marks

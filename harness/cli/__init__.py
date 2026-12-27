@@ -48,7 +48,6 @@ from . import (
     _corpus,
     _edition,
     _entity,
-    _fig,
     _find,
     _geo,
     _leaf,
@@ -78,7 +77,7 @@ from ._common import (
     walk_surface,
 )
 
-GROUPS = (_tei, _text, _ocr, _reading, _leaf, _zones, _fig, _lexicon, _ruling, _entity,
+GROUPS = (_tei, _text, _ocr, _reading, _leaf, _zones, _lexicon, _ruling, _entity,
           _annotation, _geo, _edition, _site, _find, _corpus, _scans, _views, _train, _agents,
           _translation, _verbs)
 

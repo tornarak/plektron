@@ -71,7 +71,7 @@ def load_editors() -> dict[str, Editor]:
 
     Imported here rather than at module scope because each editor module imports this one.
     """
-    from . import edition, review, zones  # noqa: F401 — registration
+    from . import edition, leaf, review, zones  # noqa: F401 — registration
 
     return EDITORS
 

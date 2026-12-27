@@ -36,8 +36,9 @@ def render_list_html(*a, **kw):
     return _render("zones/list.html", ui.list_context(*a, **kw))
 
 
-JS = (Path(__file__).parent.parent / "web" / "static" / "js"
-      / "zones.js").read_text(encoding="utf-8")
+#: The zone editor's scripts: the picture track is `boxes.js`, which `leaf edit` shares.
+JS = "".join((Path(__file__).parent.parent / "web" / "static" / "js" / f"{n}.js")
+             .read_text(encoding="utf-8") for n in ("boxes", "zones"))
 
 REPO = Path(__file__).resolve().parent.parent.parent
 PROJECT = REPO / "jesup" / "bogoras-chukchi"

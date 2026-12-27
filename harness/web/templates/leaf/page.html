@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}leaf {{ st.ref }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="/static/css/editor.css">
+<link rel="stylesheet" href="/static/css/leaf.css">
+{% endblock %}
+{% block body %}
+<div id='bar'>
+<a href='{{ st.base }}/#{{ st.ref }}' id='all'>all leaves</a>
+<b>{{ st.ref }}</b>
+<span class='pill'>{{ st.index }}/{{ st.total }} · {{ st.left }} not done</span>
+<span class='pill' id='whose'></span>
+<span id='target'></span>
+<button id='btnsave' title='what you changed becomes yours, the rest stays as it was'>save changes<kbd>s</kbd></button>
+<button id='btnwhole' title='all of this leaf becomes yours'>this leaf is done<kbd>Enter</kbd></button>
+</div>
+<div id='msg'></div>
+<div id='wrap'><div id='stage'>
+<img id='img' src="{{ st.base }}/scan/{{ st.ref }}.png" alt="leaf {{ st.ref }}">
+<div id='ov'></div>
+</div></div>
+<div id='panel'>
+<h4>this leaf is</h4>
+<div id='kinds'>{% for k in kinds %}<button class='kind' data-kind='{{ k.kind }}'>{{ k.kind }}<kbd>{{ k.key }}</kbd></button>{% endfor %}</div>
+<div id='wrong'></div>
+<div id='asked'></div>
+<h4>pictures and captions</h4>
+<div id='items'></div>
+<h4>drawing</h4>
+{% for t in types %}
+<div class='tk' data-label="{{ t.label }}"><i style="background:{{ t.color }}"></i>
+<span>{{ t.name }}</span><kbd>{{ t.key }}</kbd></div>
+{% endfor %}
+<div class='key'><span>draw a box</span><kbd>drag</kbd></div>
+<div class='key'><span>its caption's other corner</span><kbd>click</kbd></div>
+<div class='key'><span>caption beside, not below</span><kbd>{{ cfg.figures.actions.caption_beside }}</kbd></div>
+<div class='key'><span>resize</span><kbd>drag a handle</kbd></div>
+<div class='key'><span>move</span><kbd>shift-drag</kbd></div>
+<div class='key'><span>turn a picture</span><kbd>{{ cfg.figures.actions.turn_figure }}</kbd></div>
+<div class='key'><span>delete a box</span><kbd>{{ cfg.actions.delete }}</kbd></div>
+<div class='key'><span>zoom</span><kbd>+ −</kbd></div>
+<div class='key'><span>leaf before, after</span><kbd>← →</kbd></div>
+<div class='key'><span>all leaves</span><kbd>l</kbd></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>const CFG={{ cfg | tojson }}, ST={{ st | tojson }};</script>
+<script src="/static/js/boxes.js"></script>
+<script src="/static/js/leaf.js"></script>
+{% endblock %}

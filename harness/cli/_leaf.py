@@ -5,6 +5,8 @@ first: `ocr predict` and `zones predict` read a raster with these boxes painted 
 """
 from __future__ import annotations
 
+import sys
+
 import click
 
 from .. import leaves
@@ -78,6 +80,16 @@ def register(cli):
                "often a reader is wrong. --commit lays out a copy of the book without the "
                "first answers and prints the readers' prompt; again, it brings them home")
     opt(p, "--commit", is_flag=True, help="lay the copy out, or bring it home")
+
+    p = action(g, "edit", run_edit, section="The editor's", pageable=False,
+               help="every leaf by hand, in the browser: the whole book as a contact sheet, "
+               "where a leaf is called a plate or a blank with one key, and each leaf "
+               "opened to draw its pictures and captions and type what they say. What you "
+               "change is yours, and a leaf marked done is yours whole, no picture among "
+               "the things it can say")
+    refs_arg(p, all_="every leaf of the book")
+    opt(p, "--port", type=int, default=None, metavar="N",
+        help="serve on this port instead of the editor's registered one")
 
     p = action(g, "doubts", run_doubts, section="The editor's",
                help="what is still asked about these leaves: two readers who differ, a "
@@ -342,6 +354,28 @@ def run_twice(a) -> int:
     click.echo(prompt)
     click.echo(f"\n{len(todo)} leaves laid out in {copy}. Send the prompt above, unedited, to "
                f"{-(-len(todo) // 8)} readers, and run this again when they are done.", err=True)
+    return 0
+
+
+def run_edit(a) -> int:
+    from ..paths import all_scans
+    from ..web import Sessions
+    from ..web import serve as web
+    refs = page_refs(a) or all_scans(a.root)
+    if not refs:
+        print("no leaf has a scan here: harness scans extract", file=sys.stderr)
+        return 1
+    home = f"/page/{refs[0]}" if len(refs) == 1 else "/"
+    session = {"queue": refs if len(refs) > 1 else all_scans(a.root)}
+    if joined := web.handoff("leaf", session, open_at=home, port=a.port, root=a.root):
+        import webbrowser
+        print(f"leaf edit -> {joined}   (joined the running server)")
+        webbrowser.open(joined)
+        return 0
+    web.serve("leaf", a.root, Sessions(root=a.root, by_editor={"leaf": session}),
+              banner=[f"leaf edit, {len(session['queue'])} leaves -> "
+                      f"{web.url_for('leaf', home, port=a.port)}   (ctrl-c when done)"],
+              open_at=home, ports={"leaf": a.port} if a.port else None)
     return 0
 
 

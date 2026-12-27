@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 from conftest import write_scan
+from lxml import etree
 
 from harness import figures as F
 
@@ -58,6 +59,27 @@ def test_the_caption_still_keys_to_the_same_reading(root):
     after = {F.zone_suffix(b["id"]) for b in F.read_blocks(F.alto_for("1-191", root))
              if b["label"] == F.FIGDESC}
     assert before == after == {"002"}
+
+
+def test_moving_a_box_keeps_its_captions_words(root):
+    """A save writes the whole file anew from its boxes, so moving one could empty every
+    caption on the page, and no check would fail."""
+    F.save_figs("1-191", EXISTING, root)
+    F.save_caption_text("1-191", root, {"002": ["Bundle of Leaf-", "Tobacco."]})
+    F.save_figs("1-191", [EXISTING[0], EXISTING[1] | {"y1": 1757}], root)
+    tree = etree.parse(str(F.alto_for("1-191", root)))
+    caption, = (b for b in tree.iterfind(".//{*}TextBlock") if b.get("ID") == "fig_1-191_002")
+    assert F.block_text(caption) == ["Bundle of Leaf-", "Tobacco."]
+    assert float(caption.get("HEIGHT")) == 77
+
+
+def test_dropping_a_box_that_holds_a_captions_words_has_to_be_said(root):
+    F.save_figs("1-191", EXISTING, root)
+    F.save_caption_text("1-191", root, {"002": ["Bundle of Leaf-Tobacco."]})
+    with pytest.raises(ValueError, match="ratified caption text"):
+        F.save_figs("1-191", EXISTING[:1], root)
+    F.save_figs("1-191", EXISTING[:1], root, drop_text=True)
+    assert list(_by_id(root)) == ["fig_1-191_001"]
 
 
 def test_a_fresh_page_mints_from_one(root):

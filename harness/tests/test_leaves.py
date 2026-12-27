@@ -424,3 +424,10 @@ def test_the_commands_take_a_leaf_in_and_the_editors_word_on_it(root, capsys):
     assert F.none_refs(root) == {REF}
     assert _cli(root, capsys, "answer", REF, "--kind", "map", "--item", "001")[0] == 2
     assert _cli(root, capsys, "answer", REF, "--kind", "map", "--gone")[0] == 2
+
+
+def test_a_page_already_keyed_is_text_and_not_its_training_list(root):
+    zones.save_zones(REF, [{"label": "MainZone-P", "y0": 150, "y1": 450, "x0": 100,
+                            "x1": 600}], root, split="eval")
+    _verdict(root)
+    assert L.accept(REF, root)["kind"] == "text"

@@ -610,7 +610,8 @@ _SOURCES = ("project.json", "gt/ocr", "gt/zones", "gt/fig", "gt/lines", "llm/ocr
 
 
 def _files(root: Path) -> str:
-    """The names, sizes and times of the files a text is built from."""
+    """The names, sizes and times of the files a text is built from. Not a `.tmp`, which is
+    a file another request is writing and may be renamed before it is looked at."""
     from .layout import workspace_root
     seen = []
     for base in {root, workspace_root(root) or root}:
@@ -618,7 +619,7 @@ def _files(root: Path) -> str:
             for at in base.glob(pattern):
                 files = [at] if at.is_file() else os.scandir(at)
                 seen += [(str(f.name), st.st_size, st.st_mtime_ns, str(at))
-                         for f in files if (st := f.stat())]
+                         for f in files if not f.name.endswith(".tmp") and (st := f.stat())]
     return _digest(sorted(seen))
 
 

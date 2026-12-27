@@ -13,6 +13,7 @@ from __future__ import annotations
 import pytest
 
 from harness.web import edition as E
+from harness.web import leaf as LF
 from harness.web import review as R
 from harness.web import zones as Z
 
@@ -42,6 +43,16 @@ CASES = [
     ("zones /predict (list)", Z.Predict,
      {"ref": "1-097", "force": False}, ("ref", "force")),
     ("zones /delete", Z.Delete, {"ref": "1-097"}, ("ref",)),
+    # static/js/leaf.js `save()`, and leaf-sheet.js.
+    ("leaf /save", LF.Save,
+     {"ref": "1-097", "mark": "ab", "kind": "text", "whole": True, "sure": False,
+      "figs": [{"id": "", "label": "GraphicZone-FigDesc", "x0": 1, "y0": 2, "x1": 3,
+                "y1": 4, "lines": ["Fig. 1."], "turn": None}],
+      "right": ["001"], "dismissed": [{"picture": True, "box": [1, 2, 3, 4]}],
+      "notes": True, "fig_exempt": {"captions-lte-figures": "why"}},
+     ("mark", "kind", "whole", "figs", "right", "dismissed", "notes", "fig_exempt")),
+    ("leaf /kind", LF.Kinds, {"refs": ["1-097"], "kind": "plate", "sure": True},
+     ("refs", "kind", "sure")),
     # static/js/review-issues.js `collect()`.
     ("review /issues/save", R.PatchBody,
      {"edits": [{"ref": "1-080", "index": 1, "text": "a", "prior": "a", "note": "fine"}]},

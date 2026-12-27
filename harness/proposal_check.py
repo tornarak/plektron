@@ -1016,22 +1016,16 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     }
     data = json.loads(path.read_text(encoding="utf-8"))
     out = []
-    # **Which arms run is decided by the target, not by a flag.** A caption proposal has no
-    # page, no line indices and no footnotes, so only the arms about the *text* apply.
-    captions = caption_keyed(data)
     # A word the reader looked at and kept is not asked about again on this page.
     kept = _kept(data.get("lines", {}))
-    if captions:
-        out += _orphan_caption_issues(data, root)
-    else:
-        out += _segmenter_missed_issues(data)
-        out += _footnote_issues(data, rules.on("footnote_paren_opener"))
-        if ref is not None:
-            from .marks import page_issues
+    out += _segmenter_missed_issues(data)
+    out += _footnote_issues(data, rules.on("footnote_paren_opener"))
+    if ref is not None:
+        from .marks import page_issues
 
-            out += _running_head_issues(data, ref, root)
-            out += [i for i in page_issues(path, ref, root, cohort, corpus)
-                    if _bare(i["token"]) not in kept]
+        out += _running_head_issues(data, ref, root)
+        out += [i for i in page_issues(path, ref, root, cohort, corpus)
+                if _bare(i["token"]) not in kept]
     # Leave-one-out or nothing: see `_named_key_issues`. `cohort` is every ref in this
     # run, so a form two siblings introduced cannot come back as either one's prior. A
     # caller checking several refs should build the loader once and pass it; the walk is
@@ -1050,10 +1044,10 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     out += judgement_issues(data.get("lines", {}), root, _read_order(ref, root))
     # A page being read has to answer; one already confirmed is only told.
     from .line_order import gt_alto
-    reading = ref is not None and not captions and not gt_alto(ref, root).exists()
+    reading = ref is not None and not gt_alto(ref, root).exists()
     out += _new_form_issues(new_forms(data.get("lines", {}), root, lex), odd,
                             DEFECT if reading else ADVISORY)
-    if ref is not None and not captions:
+    if ref is not None:
         out += _added_end_issues(added_ends(data.get("lines", {}), ref, root),
                                  DEFECT if reading else ADVISORY)
     if reading:
@@ -1237,61 +1231,13 @@ def gt_commas(ref: str, root: Path) -> list[dict]:
     return out
 
 
-def caption_keyed(data: dict) -> bool:
-    """Whether this proposal is the caption pass's rather than a page's.
-
-    **Read off the keys, not off a flag**: a page proposal is keyed by the ALTO's line
-    indices and a caption proposal by `<ref>|<zone-suffix>`.
-    """
-    lines = data.get("lines")
-    return bool(isinstance(lines, dict) and lines
-                and all("|" in k for k in lines))
-
-
 def key_order(kv):
-    """Sort key for a proposal's `(key, record)` items, whichever space the keys are in.
+    """Sort key for a readings file's `(key, record)` items, whichever space the keys are in.
 
-    Line indices sort numerically; caption keys (ref, then zone suffix, both zero-padded)
-    lexically. Use this and never a plain `int(kv[0])`, which raises on a caption key.
+    Line indices sort numerically; the keys of *The Chukchee*'s caption rulings
+    (`review/captions/`: ref, then zone suffix, both zero-padded) lexically.
     """
     return (0, int(kv[0]), "") if kv[0].isdigit() else (1, 0, kv[0])
-
-
-def _orphan_caption_issues(data: dict, root: Path) -> list[dict]:
-    """Caption keys naming no `GraphicZone-FigDesc` in `gt/fig/`.
-
-    A reading whose block does not exist has nowhere to land, and `fig restore` would
-    silently drop it. The join is on the block id's last field, which is why
-    `figures.save_figs` preserves ids.
-
-    A page with no figure ALTO is reported, not skipped: the caption store is one flat file
-    over the whole corpus, so a key naming an absent page is a typo.
-    """
-    lines = data.get("lines")
-    if not isinstance(lines, dict) or not lines:
-        return []
-    from .figures import FIGDESC, zone_suffix, zones
-    have: dict[str, set[str]] = {}
-    out = []
-    for k in sorted(lines, key=lambda s: s):
-        ref, _, suffix = k.partition("|")
-        if ref not in have:
-            try:
-                have[ref] = {zone_suffix(b["id"]) for b in zones(ref, root)
-                             if b["label"] == FIGDESC}
-            except ValueError:
-                have[ref] = set()
-        if suffix in have[ref]:
-            continue
-        out.append(issue(
-            k, "names no GraphicZone-FigDesc in gt/fig/ — a caption is keyed by "
-               "its block's id suffix and `fig restore` joins on it, so this text "
-               "has no block to land in. Either the key is mistyped or the box "
-               "was withdrawn; check `harness leaf check` for the page, and do not "
-               "invent a block for it.",
-            context=(lines[k] or {}).get("text", "")[:60],
-            detail=f"{ref} holds {len(have[ref])} caption block(s)"))
-    return out
 
 
 #: A running head's numbered reference keyed with a space after its comma (`II, 134`

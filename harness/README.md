@@ -22,7 +22,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `reading restore --commit`, and a restored page's repairs: `reading split`, `reading move`, `reading box` |
 | `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all. **Staging, for a page with ground truth**: `restore` lays each correction into `gt/ocr/` as a line and takes it out of here | `reading add` (geometry), `reading restore --commit` (into `gt/ocr/`) |
 | `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `accept` copies this skeleton. Derived, ignored | `ocr predict` |
-| `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) for the boxes, `fig restore --commit` for the text |
+| `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `leaf edit` (`leaves_ui.save` → `leaves.save` → `figures.save_figs`), and `zones edit`'s figure track for the boxes |
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
 | `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `leaf predict` |
@@ -77,7 +77,7 @@ report is measurement and always exits 0, because nothing there is ratified.
 ## Modules
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _ocr
-_reading _leaf _zones _fig _lexicon _ruling _entity _annotation _geo _edition _site _find _corpus
+_reading _leaf _zones _lexicon _ruling _entity _annotation _geo _edition _site _find _corpus
 _scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
@@ -267,7 +267,7 @@ agreement lets a Russian line stand and never settles a native form.
 **`keying.py`** — the keying rules a text is held to: `config/keying.json` at
 the workspace with the text's own laid over key by key (`layout.layered`), built
 once per text as a `Rules` and passed to every reader — `detectors`,
-`normalize`, `validate`, `marks`, `proposal_check`, `review`, `captions` —
+`normalize`, `validate`, `marks`, `proposal_check`, `review` —
 rather than read from a module constant. Three tables are rules rather than
 glyphs: `detectors` (which of the Jesup-only checks run), `tier2_scripts` and
 `prose_alphabet` (what a token's script says about whether it is Tier-1).
@@ -757,6 +757,11 @@ captions stand at once; its *kind* takes a second witness (`agents_say`). `asked
 left to ask, `answer` one thing the editor's, `save` the whole leaf. `dispatch.LEAVES` is its
 track.
 
+**`leaves_ui.py`** — `leaf edit`: what the page is shown of a leaf (`state`) and what a save
+makes of it. Only what differs from the state it was opened on is the editor's, unless the
+leaf is marked done. Its routes are `harness/web/leaf.py`; the boxes are `harness/web/static/js/boxes.js`, which
+`zones edit` loads too.
+
 **`leaves_twice.py`** — the leaves a second reader sees (`leaf twice`), in `twice`'s manner:
 which they are, the copy they are read in, and what the random ones say of the rest.
 
@@ -857,12 +862,6 @@ Two caller invariants are this module's alone, and both are silent when broken:
   `dispatch.survey` all read an existing file as the opposite. `save_figs` refuses
   and names `leaf answer --no-pictures`, which lists the leaf in `gt/fig/_none.lst`; the empty region sets a segmenter needs are synthesized
   in `assemble` and land only in `train/`.
-
-**`captions.py`** — the editor's captions: one flat reading and one flat
-adjudication for the whole corpus under `review/captions/`, keyed
-`<ref>|<zone-suffix>` as `gt/fig/` files its blocks. It keeps
-`review.save_decisions`' guarantees whole: every key's full text stored, `edited`
-computed rather than trusted, NFD on the way in, an empty save refused. `fig review` and `fig restore` drive it.
 
 **`zones_config.py`** — loads and checks `config/zones.json`: the zone types
 with their keys and colours, the per-part text measure and anchor calibration, the

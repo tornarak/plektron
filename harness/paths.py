@@ -115,19 +115,7 @@ def scan_for(ref: str, root: Path = Path(".")) -> Path:
 DERIVED = ("crops", "sheets", "zoom", "blind", "redrawn", "review.html", "numbered.png")
 
 
-#: The one *working* directory under `review/` that is not a page (`LEAVES`, below,
-#: holds derived images only). The caption pass has one proposal and one adjudication for
-#: the whole corpus (`captions.py`), so `harness reading check captions` takes the word
-#: where a page's takes a ref.
-#:
-#: **It is not a ref**: only `review_dir` knows the word, `norm_ref` refuses it and
-#: `page_dirs` leaves it out.
-CAPTIONS = "captions"
-
-
 def review_dir(ref: str, root: Path = Path(".")) -> Path:
-    if ref == CAPTIONS:
-        return root / "review" / CAPTIONS
     return root / "review" / norm_ref(ref)
 
 

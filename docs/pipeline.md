@@ -352,8 +352,8 @@ nothing — but it is where the edition is now read.
 ## Final Product
 
 1. **Original Scan Page** - `scans/chukchi-PP-NNN.png`
-2. **Figures, geometry and caption together** - `gt/fig/chukchi-PP-NNN.xml`. ALTO containing only `GraphicZone` and `GraphicZone-FigDesc` blocks, as **bounding boxes**, each FigDesc carrying its adjudicated caption as one `String` per printed line. Geometry is written in the zone editor's figure track (`b`); the text by `harness fig restore`, out of `review/captions/decision.json` over `proposal.json`. Checked by `harness leaf check`; **absence of the file is how the store records "no figures on this page"**, so it never holds an empty one. `docs/apparatus.md` is the track's record.
-3. **The caption's reasoning** - `review/captions/proposal.json` (`#llm`, the blind re-read) and `decision.json` (`#ed`). What the reader *said about* a caption stays here; only the ratified text reaches the store. The caption text used to live in a markdown file of its own, keyed by the same block-id suffix; the two then drifted 58 captions apart with nothing reporting it, and that file is gone.
+2. **Figures, geometry and caption together** - `gt/fig/chukchi-PP-NNN.xml`. ALTO containing only `GraphicZone` and `GraphicZone-FigDesc` blocks, as **bounding boxes**, each FigDesc carrying its caption as one `String` per printed line. Written by `harness leaf edit`, boxes and text both; `zones edit`'s figure track (`b`) moves the same boxes. Checked by `harness leaf check`. It never holds an empty file: a leaf the editor says has no picture is listed in `gt/fig/_none.lst`. `docs/apparatus.md` is the track's record.
+3. **What was said of *The Chukchee*'s captions** - `review/captions/`: the second reading its captions were ruled on, and the rulings. Kept as the record; the text is `gt/fig/`'s, which has been corrected since.
 4. **OCR transcript** - `gt/ocr/chukchi-PP-NNN.xml` where a human has been through
    the page, `mz/ocr/` otherwise, and every reader names which. Bare lines in one
    unlabelled block; the zone a line sits in is `gt/zones/`'s to say and

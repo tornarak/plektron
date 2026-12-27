@@ -326,9 +326,7 @@ MZ_STORES = (("mz/zones", "mz/zones/*.xml"), ("mz/ocr", "mz/ocr/*.xml"),
              ("review/*/crops", "review/*/crops/*.png"),
              ("review/*/sheets", "review/*/sheets/*.png"),
              ("review/*/zoom", "review/*/zoom/*.png"),
-             ("review/captions/zoom", "review/captions/zoom/*.png"),
-             ("review/*/numbered.png", "review/*/numbered.png"),
-             ("review/captions/sheets", "review/captions/sheets/*.png"))
+             ("review/*/numbered.png", "review/*/numbered.png"))
 
 
 def census(root: str | Path = ".", stores=MZ_STORES) -> list[dict]:

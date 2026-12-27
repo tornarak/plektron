@@ -2,15 +2,14 @@
 
 **One store.** The figure ALTOs carry `GraphicZone` blocks (the images) and
 `GraphicZone-FigDesc` blocks (where a caption sits), and each FigDesc block carries the
-adjudicated caption as one `String` per printed line inside one `TextLine`. `readings()`
-reads them back; `save_caption_text` writes them, out of `review/captions/decision.json`
-over `proposal.json`. Never keep a second copy of the text: two drift, and nothing
+caption's words as one `String` per printed line inside one `TextLine`. `readings()`
+reads them back; `save_figs` writes them. Never keep a second copy of the text: two drift, and nothing
 reports it.
 
 `block_text` gives a caption as a list of printed lines, never joined here, because only
 some of the hyphens at a line's end are the book's.
 
-What the reader said about a caption lives in `review/captions/`, not in this store.
+What the readers of *The Chukchee* said about its captions is kept in `review/captions/`.
 
 Zone types are read from `OtherTag/@LABEL`, never from the tag ID, which changes from
 one export to the next.
@@ -2034,7 +2033,7 @@ def reconcile(root: Path = Path("."), tick: Callable | None = None) -> dict:
     """Check `gt/fig/` against itself and against the source PDF's photographs.
 
     Empty `missing` is the invariant: a FigDesc block carrying no caption text is a
-    caption nobody has read, and `fig restore` is what fills it. The converse, a caption
+    caption nobody has read, and `leaf edit` is where it is typed. The converse, a caption
     whose zone is gone, cannot arise: the text lives on the block, and `save_figs` refuses
     a save that would drop one holding text.
     """
@@ -2325,80 +2324,6 @@ def crops_wanted(root: Path = Path(".")) -> dict[str, str]:
     return {crop_name(ref, zone_suffix(b["id"]), root): ref
             for ref in page_refs(root)
             for b in page_zones(ref, root) if b["label"] == GRAPHIC}
-
-
-#: Vertical pad on a caption strip, as a multiple of the block's own height.
-#:
-#: Unlike `write_crops`' pad 0: the commonest defect here is a box drawn around the wrong
-#: number of printed lines, and a strip cut at the declared edge could not show the reader
-#: a line the box left out.
-CAP_PAD = 0.6
-
-
-def caption_strips(ref: str, root: Path = Path("."), scans: str = "scans",
-                   pad: float = CAP_PAD):
-    """One padded, upright image per `GraphicZone-FigDesc` on a page.
-
-    Yields `(key, image, record)` from the top down, `key` being `<ref>|<suffix>`, the key
-    the store files each caption under.
-
-    **A portrait strip is turned upright**, told by `width >= height` as in `paired`. The
-    rotation is presentation and nothing about it reaches `gt/fig/`; the record carries
-    `orientation`.
-    """
-    from PIL import Image
-
-    from .lines import raster_path
-    ref = norm_ref(ref)
-    caps = [b for b in zones(ref, root) if b["label"] == FIGDESC]
-    if not caps:
-        return
-    caps.sort(key=lambda b: (b["vpos"], b["hpos"]))
-
-    alto, raster = alto_for(ref, root), raster_path(ref, root, scans)
-    if not raster.exists():
-        return
-    page = etree.parse(str(alto)).find(".//{*}Page")
-    img = Image.open(raster)
-    sx, sy = _scale_for(page, img.size)
-
-    for b in caps:
-        x0, y0 = b["hpos"], b["vpos"]
-        x1, y1 = x0 + b["width"], y0 + b["height"]
-        # Padded only on the axis its lines stack along, which for a rotated caption is x.
-        upright = b["width"] >= b["height"]
-        grow = int(round((b["height"] if upright else b["width"]) * pad))
-        if upright:
-            cy0, cy1, cx0, cx1 = y0 - grow, y1 + grow, x0, x1
-        else:
-            cy0, cy1, cx0, cx1 = y0, y1, x0 - grow, x1 + grow
-        box = (max(0, int(cx0 * sx)), max(0, int(cy0 * sy)),
-               min(img.width, int(cx1 * sx)), min(img.height, int(cy1 * sy)))
-        if box[2] <= box[0] or box[3] <= box[1]:
-            continue
-        strip = img.crop(box)
-
-        # The declared edge, drawn on the padded strip: between the two rules is what the
-        # store claims, outside them is what it left out.
-        from PIL import ImageDraw
-        strip = strip.convert("L")
-        d = ImageDraw.Draw(strip)
-        if upright:
-            for edge in (int(y0 * sy) - box[1], int(y1 * sy) - box[1]):
-                d.line([(0, edge), (strip.width, edge)], fill=190, width=1)
-        else:
-            for edge in (int(x0 * sx) - box[0], int(x1 * sx) - box[0]):
-                d.line([(edge, 0), (edge, strip.height)], fill=190, width=1)
-            # Bottom-to-top type turned to read left-to-right. **ROTATE_270, not
-            # ROTATE_90**: PIL rotates counter-clockwise, and 90 would stand it on its head
-            # (checked on `1-049`).
-            strip = strip.transpose(Image.Transpose.ROTATE_270)
-
-        key = f"{ref}|{zone_suffix(b['id'])}"
-        yield key, strip, {"key": key, "ref": ref,
-                           "suffix": zone_suffix(b["id"]),
-                           "orientation": "upright" if upright else "rotated",
-                           "pad": grow, "box": [x0, y0, x1, y1]}
 
 
 def _add_text_line(blk, lines: list[str]):

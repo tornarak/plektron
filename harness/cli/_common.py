@@ -582,6 +582,8 @@ RENAMED_ACTIONS = {
     ("fig", "propose"): "leaf queue  (it gives each leaf its PDF's pictures itself)",
     ("fig", "predict"): "leaf predict",
     ("fig", "crops"): "views build fig-crops",
+    ("fig", "restore"): "leaf edit",
+    ("fig", "review"): "leaf edit",
     ("fig", "turns"): "leaf doubts",
     ("fig", "delete"): "leaf answer PP-NNN --no-pictures",
     ("leaf", "verdict"): "leaf check",

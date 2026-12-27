@@ -1329,24 +1329,11 @@ def _proposals(a) -> list[str]:
     """The proposals this invocation names, or every one on disk.
 
     An empty answer is true: nothing has been proposed.
-
-    **`captions` is a target here and is not a ref** (the caption pass holds one proposal
-    for the whole corpus, `captions.py`), so it is taken out before `page_refs` normalizes.
-    Only this group knows the word; `norm_ref` refuses it everywhere else. It is **not** in
-    the `--all` sweep, whose report is about pages.
     """
-    from ..paths import CAPTIONS
-
-    named = getattr(a, "ref", None)
-    named = [named] if isinstance(named, str) else list(named or [])
-    caption_target = [r for r in named if r == CAPTIONS]
-    if caption_target:
-        a.ref = tuple(r for r in named if r != CAPTIONS)
-
-    refs = page_refs(a) if (a.ref or not caption_target) else []
-    one_page_only(a, {"path": "--path"}, caption_target + refs)
-    if caption_target or refs:
-        return caption_target + refs
+    refs = page_refs(a)
+    one_page_only(a, {"path": "--path"}, refs)
+    if refs:
+        return refs
     from ..paths import page_refs_under
     return [r for r in page_refs_under(a.root)
             if proposal_path(r, a.root).exists()]

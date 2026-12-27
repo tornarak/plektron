@@ -1,7 +1,7 @@
 """`harness train` — the three model-training tracks under one verb.
 
 An action lands here if its subject is *training a model*; everything about the
-**stores**, `predict` included, stays in `zones`, `fig` and `ocr`.
+**stores**, `predict` included, stays in `leaf`, `zones` and `ocr`.
 
 **TRACK is a positional with a per-action pool.** There is no `--all`: these are the most
 expensive verbs in the harness, and three training sets are not one act.
@@ -15,8 +15,9 @@ from __future__ import annotations
 
 import click
 
+from .. import figures as F
 from .. import train as T
-from ._common import action, arg, group, opt
+from ._common import action, arg, group, opt, out
 from ._common import add_jobs as _add_jobs
 from ._zones import DECODE_HELP, DEVICE_HELP, MODEL_HELP
 
@@ -139,7 +140,7 @@ def _fill(a, **defaults):
 
 
 #: The runners below only dispatch: each track's body, and its report's shape, is in its
-#: own CLI module.
+#: own CLI module, but for the figure track's, which are at the foot of this one.
 
 
 def run_remark_eval(a) -> int:
@@ -147,7 +148,7 @@ def run_remark_eval(a) -> int:
     if a.track == "zones":
         from ._zones import run_remark_eval as delegate
     elif a.track == "fig":
-        from ._fig import run_remark as delegate
+        delegate = _fig_remark
     else:
         from ._ocr import run_remark_eval as delegate
     return delegate(a)
@@ -159,7 +160,7 @@ def run_assemble(a) -> int:
     if a.track == "zones":
         from ._zones import run_assemble as delegate
     elif a.track == "fig":
-        from ._fig import run_assemble as delegate
+        delegate = _fig_assemble
     else:
         from ._ocr import run_assemble as delegate
     return delegate(a)
@@ -171,7 +172,7 @@ def run_install(a) -> int:
     if a.track == "zones":
         from ._zones import run_install as delegate
     else:
-        from ._fig import run_install as delegate
+        delegate = _fig_install
     return delegate(a)
 
 
@@ -184,10 +185,50 @@ def run_score(a) -> int:
     if a.track == "zones":
         from ._zones import run_score as delegate
     else:
-        from ._fig import run_score as delegate
+        delegate = _fig_score
     return delegate(a)
 
 
 def run_remap(a) -> int:
     from ._zones import run_remap as delegate
     return delegate(a)
+
+
+# --- the figure track, which has no command group of its own ---
+
+def _fig_remark(a) -> int:
+    out(a, F.remark_eval(a.root, fraction=a.fraction, commit=a.commit))
+    return 0
+
+
+def _fig_assemble(a) -> int:
+    res = F.assemble(a.root, scratch=a.scratch)
+    cmd = res.pop("command")
+    out(a, res)
+    # Reported and **never run**: training holds the GPU for hours and belongs in the
+    # user's own terminal. Named, because `--json` refuses two unnamed sections.
+    out(a, {"run this yourself": cmd}, "run this yourself")
+    return 0
+
+
+def _fig_score(a) -> int:
+    res = F.score(a.root, model_path=a.model, min_iou=a.min_iou)
+    out(a, {"model": res["model"], "min_iou": res["min_iou"]})
+    rows = []
+    for split, acc in res["splits"].items():
+        for label in (F.GRAPHIC, F.FIGDESC):
+            c = acc[label]
+            rows.append({"split": split, "class": label, "truth": c["truth"],
+                         "predicted": c["predicted"], "matched": c["matched"],
+                         "recall": c["recall"], "precision": c["precision"]})
+    out(a, rows, "classes")
+    out(a, [{"split": s, "pages": v["pages"], "empty_pages": v["empty_pages"],
+             "spurious_on_empty": v["spurious_on_empty"]}
+            for s, v in res["splits"].items()], "negatives")
+    return 0
+
+
+def _fig_install(a) -> int:
+    out(a, F.install_model(a.checkpoint, a.root, name=a.name,
+                           commit=a.commit, device=a.device))
+    return 0

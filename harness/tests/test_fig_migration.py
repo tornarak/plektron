@@ -91,8 +91,7 @@ def test_a_commit_rewrites_the_store(root):
 
 
 def test_the_page_reconciles_after(root):
-    """`1-037|002` is missing because the fixture has no caption text; `fig restore` is
-    what fills a block. No `orphan`: a caption lives on its own block, so none can be
+    """`1-037|002` is missing because the fixture has no caption text. No `orphan`: a caption lives on its own block, so none can be
     without one."""
     F.migrate_store(root, commit=True)
     rec = F.reconcile(root)

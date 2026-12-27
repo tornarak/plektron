@@ -137,6 +137,7 @@ ask your agent about the relevant config files.
 
 | `harness` verb       | stages                              | what it is                                 | port |
 |----------------------|-------------------------------------|--------------------------------------------|------|
+| `leaf edit`          | `scanned`                           | what each leaf is, its pictures, captions  | 8733 |
 | `zones edit`         | `scanned`, `zoned-mz` -> `zoned-gt` | segmentation editor                        | 8732 |
 | `reading doubts --browser` | `proposed`                    | the lines two readers saw differently      | 8731 |
 | `reading edit`       | any, from `ocr-mz` -> `ocr-gt`      | a page read or corrected by hand           | 8731 |
