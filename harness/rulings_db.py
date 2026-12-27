@@ -24,6 +24,7 @@ from __future__ import annotations
 import fcntl
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -319,11 +320,15 @@ _MINE = threading.RLock()
 _HOLDING: set[Path] = set()
 
 
+#: Dolt otherwise reports its use to its makers, from a process it leaves behind.
+_ENV = {**os.environ, "DOLT_DISABLE_EVENT_FLUSH": "true"}
+
+
 def _answers(d: Path, text: str) -> list[list[dict]]:
     """The rows of each statement of `text`. One that fails leaves nothing written."""
     try:
         got = subprocess.run(["dolt", "sql", "-r", "json"], cwd=d, input=text, text=True,
-                             encoding="utf-8", capture_output=True, check=False)
+                             encoding="utf-8", capture_output=True, check=False, env=_ENV)
     except FileNotFoundError:
         raise DbError(f"the rulings are in a Dolt database, {d}, and `dolt` is not "
                       "installed") from None
@@ -361,7 +366,7 @@ def create(root: Path) -> bool:
         d.mkdir(parents=True, exist_ok=True)
         got = subprocess.run(["dolt", "init", "--name", "harness", "--email",
                               "harness@example.invalid"], cwd=d, capture_output=True,
-                             text=True, check=False)
+                             text=True, check=False, env=_ENV)
         if got.returncode != 0:
             raise DbError(got.stderr.strip() or got.stdout.strip())
     with _alone(root):
