@@ -23,8 +23,9 @@ out from the text, without the scan.**
     text     -> rulings   the questions still open
     rulings  -> text      hyphens, joins, misprints
 
-A page's rulings land when its reading is accepted, never before: a form can change in
-review. Rounds stay concurrent, and nothing waits on another round.
+A page's rulings land when its reading is accepted, never before: a form can change until
+then. Two do not land: a misprint in a native word waits for the editor's answer, and an
+`as_printed` that only keeps a mark at a line's end answers the check and makes no row. Rounds stay concurrent, and nothing waits on another round.
 
 ## Who answers what
 
@@ -100,9 +101,9 @@ This counts only the mistakes that were caught. So:
 - **Lookups cover every page read, confirmed or not**, and say which: "seen 4 times, none
   confirmed". Otherwise a book nobody reads page by page teaches its readers nothing.
 - **A form a letter or a mark away from a known one is shown beside it**, both strips cut
-  from the print at one scale, by `ocr check`.
-- **If the reader keeps its form, a second agent looks blind**: the strip alone, with no word
-  that anything is in dispute. Where the two agree the form stands, as an `as_printed` row
+  from the print at one scale, by `reading check`.
+- **If the reader keeps its form, or doubts it, a second agent looks blind** (`reading
+  blind`): the strip alone, with no word that anything is in dispute. Where the two agree the form stands, as an `as_printed` row
   read over by the second. Where they differ it goes to the editor.
 - **Nothing is changed to match a known form.** In 239 of the 406 the right form was new to
   the book as well, so the check asks and never answers.
@@ -115,16 +116,22 @@ The editor answers the questions brought to them and does not go through pages.
 - The lines in doubt go to the editor with the reader's question and the candidates.
 - An answer is recorded on its line, and that line alone becomes `#ed`. **The rank is each
   line's**, not the page's.
-- Doubts cover only what a reader noticed. A second agent reads a random sample of pages
-  blind; the editor sees the lines where the two differ, and the rate says how far the rest
-  can be trusted.
+- A page is refused while a question of `reading check`'s is open.
+- Doubts cover only what a reader noticed. A second reader reads a share of the pages, told
+  nothing of the first (`reading twice`); the editor sees the lines where the two differ, and
+  the rate says how far the rest can be trusted. A mistake both make is not seen, so the rate
+  is a floor. The share is all a book sets (`read_twice`, 5% unless it says), a hash of the
+  page's name draws the pages, and nothing waits for the second reading.
+- An accepted page is never checked text: it stays in `llm/ocr/`, out of training and out of
+  the confirmed counts, but for the lines the editor answered. So a new book's recognizer has
+  nothing of its own to train on. If one needs it, which pages to check whole is decided then.
 
 ## Commands
 
 The groups follow the steps of the process. `ruling` stands beside them, since every step
 writes there. What each other group keeps is decided step by step, after this.
 
-Reading, 39 commands to 27:
+Reading, 39 commands to 29:
 
 | for | commands |
 |---|---|
@@ -132,12 +139,12 @@ Reading, 39 commands to 27:
 | looking | `context`, `numbered`, `zoom`, `sheets`, `key`, `calls` |
 | looking up | `lookup`, `counts` (native words, marks, suffixes, digraphs) |
 | writing | `set` (takes in `replace`, `fix`), `shift`, `codepoints` |
-| checking | `check` (takes in the proposal's marks, drift, conflicts), `witness` (takes in `diff`) |
+| checking | `check` (takes in the proposal's marks, drift, conflicts), `witness` (takes in `diff`), `blind` (new) |
 | repairing lines | `gaps`, `split`, `move`, `box`, `omit`, `add` (new: a missed line) |
-| accepting | `doubts` (for `triage`, `review`), `answer` (new), `accept` (for `publish`, `restore`), `corrections` |
+| accepting | `doubts` (for `triage`, `review`), `answer` (new), `accept` (for `publish`, `restore`), `twice` (new), `corrections` |
 
 - `doubts` lists the questions and can show each line's strip in the browser.
-- The browser line editor goes once `add` exists.
+- The browser line editor goes, since `add` exists.
 - `clean` goes: `accept` deletes the images a reader opened, and `calls` draws them again
   from the log. For that the log also records the rectangle, the letter samples and the
   line store, and is tracked. An older entry is drawn from today's line boxes and says so.
@@ -146,7 +153,8 @@ Reading, 39 commands to 27:
 ## The test before it is used
 
 About ten finished pages, unlike each other, are read again blind under the new
-instructions, and compared with the ground truth and the rulings:
+instructions, and compared with the ground truth and the rulings. The same model reads them
+under the old instructions too, since the first readings do not say which model made them:
 
 - letter accuracy, against the first reading of the same pages;
 - lines where the text holds a correction in place of the print. This is the failure to

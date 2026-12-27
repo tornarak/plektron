@@ -6,7 +6,7 @@ in the skills. Under the table is the design reasoning behind the stages that ar
 text whose PDFs carry their own OCR layer enters at stage 3's result by `harness ocr import`
 instead; that, and everything else a second text added, is `docs/multitext.md`'s.
 
-Each stage reads what the stages above it made; 6 and 7 are the one loop. "Look again"
+Each stage reads what the stages above it made; 5, 6 and 7 are the one loop. "Look again"
 says what a change to that stage's result puts in doubt.
 
 | stage | needs | makes | takes for granted | the editor | look again |
@@ -15,13 +15,14 @@ says what a change to that stage's result puts in doubt.
 | 2. Leaves | rasters | each leaf's kind; boxes for pictures and captions; caption text; the raster with pictures painted out | pictures are rectangles; a caption is below or beside its picture | what each leaf is; whether boxes may stand unreviewed | 3 to 5 on that page |
 | 3. Lines | painted rasters | line boxes with fixed ids; a rough reading | lines run straight across; the recognizer knows no notation | nothing | **every decision on that page**: they are keyed by line |
 | 4. Zones | painted rasters, lines | labelled bands | seven labels are enough; the page looks like *The Chukchee*'s, the only book the model has seen | corrects them, or lets them stand unreviewed | paragraphs, notes, block decisions |
-| 5. Reading | 2 to 4, the scan, a second witness if there is one | the ground truth, line by line | the notation is written down, every letter with a key | reviews lines, or lets them stand unreviewed; any new letter | every decision that saw the line |
+| 5. Reading | 2 to 4, the scan, a second witness if there is one | each line as printed, and beside it what only the page can tell: a misprint, a spelling that is meant, what the page says of a word | the notation is written down, every letter with a key | answers the lines two readers left in doubt; any new letter | every decision that saw the line |
 | 6. The text | 5, and every decision in 7 that bears on how it reads | one text a book, and its keys | notes are at the foot under raised marks; the page number is in the running title | hyphens nothing settles; misprints | 7 to 9 where a word changed |
 | 7. Decisions | 6, the scan | rows: languages, meanings, entities, bands, page joins | native forms can be told by their notation; the languages are on our list | ratifies, or leaves proposed | 6 for its page and the pages beside it; for a word decided everywhere, each page that has it |
 | 8. The page | 6 and 7 | the TEI, by rule | nothing new: it only joins | nothing | 9 |
 | 9. English | 8, if the book is not in English | the translation, block by block | the block is the unit | reads it, or leaves it marked as a model's | the reading view |
 
-**6 and 7 go round.** A page join, a hyphen, a misprint, a run-over note, a band or a
+**5, 6 and 7 go round.** The words of an accepted page are what the next reader looks up,
+and what is settled about a word is shown to them. A page join, a hyphen, a misprint, a run-over note, a band or a
 language can change how the text reads, and the text is what the next decision is made on.
 The text is built by rule, so going round costs a rebuild and no reading.
 
@@ -148,11 +149,27 @@ they replaced had none and existed only to impose a reading order.
 
 `/rebuild-groundtruth`, or the text's own reader; the contract is the reading agent's.
 
+1. A reader types each line as printed (`reading set`), mistakes included, and notes beside it
+   what only the page can tell. `reading check` asks about a new form a letter or a mark away
+   from a known one.
+2. A second agent, told nothing, reads the words the first kept or doubts
+   (`reading blind`).
+3. `reading accept` puts the page in the text at `#llm`, its judgements in the rulings.
+4. `reading twice` has a share of the pages read again from nothing, for the error rate.
+5. `reading doubts` is what is left for the editor; `reading answer` records what they say, and
+   that line alone becomes `#ed`.
+
+Nobody goes through a page. The reasoning is
+`docs/superpowers/specs/2026-12-27-reading-and-rulings-design.md`.
+
 ### 6. The text
 
 `docs/text.md`.
 
 ### 7. Decisions
+
+What a page's reader settles lands with the page. What the text alone settles is two agents'
+work off automatic lists, the layout agent's and the word agent's (`/rule-pages`).
 
 **Rulings and structure patches** — what no rule decides, answered once in a
 store keyed by what it judges and joined by `tei generate` on every run
