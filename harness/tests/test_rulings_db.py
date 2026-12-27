@@ -416,7 +416,9 @@ def test_only_ed_or_a_named_model_may_be_the_maker(book):
 
 
 def test_the_files_hold_every_row_and_load_back(book, capsys):
-    assert add(book, SPIRITS, UWELEN, MEANS) == 0
+    # Its place is looked for in the text, which is built with the rulings.
+    here = "| line | form | note |\n| mz_1-021_l1_1 | Uwe'len | as he has it |"
+    assert add(book, SPIRITS, UWELEN, MEANS, here) == 0
     assert run(book, "files") == 0                         # each write writes its files
     text = (book / "rulings" / "language.md").read_text(encoding="utf-8")
     assert nfd("| Uweˊlen | ckt | model:a | mz |") in text

@@ -1312,7 +1312,7 @@ def _put_out(d: Path, root: Path, book: str, tables: list[str]) -> None:
     _put(d, root, [at[t, book] for t in tables])
 
 
-def _put(d: Path, root: Path, paths: list[Path]) -> None:
+def _put(d: Path, root: Path, paths: list[Path]) -> Copy:
     c, sql = _take(d), []
     for path in paths:
         table, book = _files(root)[path]
@@ -1326,6 +1326,7 @@ def _put(d: Path, root: Path, paths: list[Path]) -> None:
         _sql(d, _commit(sql, "files written", "harness"))
     c.token, c.digests = _token(d) or b"", {}
     _COPIES[d] = c                              # a run sees its own writes, pinned or not
+    return c
 
 
 def write_files(root: Path, force: bool = False, commit: bool = True) -> list[str]:
@@ -1374,13 +1375,15 @@ def load(root: Path, commit: bool = True, new: bool = False,
                 here = f"delete from `{table}` where book = {_q(book)}"
                 sql += [f"{here} and word is not null;"] if table == "dictionary" else []
                 sql += [f"{here};", *_insert(table, rows)]
-                at = _books(root)[book]
-                if stray is not None:
-                    stray += [f"{table} {_name(at, table, r)}: {why}" for r in rows
-                              if (why := misplaced(at, table, r))]
             done.append(path)
         if commit and done and not errors:
             _sql(d, _commit(sql, f"load {', '.join(_rel(root, p) for p in done)}"[:200],
                             "harness"))
-            _put(d, root, done)
+            c = _put(d, root, done)
+            # Only now: a place is found in the text, and the text is built with the rulings.
+            for table, book in (_files(root)[p] for p in done if stray is not None):
+                if book:
+                    at = _books(root)[book]
+                    stray += [f"{table} {_name(at, table, r)}: {why}" for r in c.of(table, book)
+                              if (why := misplaced(at, table, r))]
     return [_rel(root, p) for p in done], errors
