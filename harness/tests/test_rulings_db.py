@@ -603,6 +603,17 @@ def test_an_odd_spelling_is_ruled_where_it_stands(book):
     assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == ["as_printed"]
 
 
+def test_a_spelling_is_ruled_for_the_whole_book_where_the_book_prints_it(book):
+    stores(book, "1-020", [("MainZone-P", lines_at(["in the centre", "of it"]))])
+    table = "| line | form | note |\n|  | {} | British |"
+    assert add(book, table.format("colour")) == 1
+    assert add(book, table.format("cent")) == 1, "part of a word is not the word"
+    assert add(book, table.format("centre")) == 0
+    assert one(book, "as_printed")["line"] == ""
+    assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == []
+    stores(book, "1-020", [("MainZone-P", lines_at(["in the middle", "of it"]))])
+    assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == ["as_printed"]
+
 def test_a_figure_number_needs_a_box_that_is_there(book, monkeypatch):
     from harness import figures
     monkeypatch.setattr(figures, "figure_boxes", lambda *_: [{"keys": ["001"]}])

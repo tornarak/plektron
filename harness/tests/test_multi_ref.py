@@ -282,9 +282,9 @@ def test_normalize_takes_refs_and_paths_in_one_list(tmp_path, capsys):
     """Anything that does not parse as a `PP-NNN` ref is taken as a path."""
     _alto(tmp_path, "gt/ocr", "1-048")
     (tmp_path / "config").mkdir(exist_ok=True)
-    (tmp_path / "config" / "lexicon_extra.txt").write_text("plain\n", encoding="utf-8")
+    (tmp_path / "config" / "plain.json").write_text("{}\n", encoding="utf-8")
     code, out, _err = _run(capsys, "corpus", "normalize", "1-048",
-                     "config/lexicon_extra.txt", "--root", str(tmp_path))
+                     "config/plain.json", "--root", str(tmp_path))
     assert code == 0
     assert "files: 2" in out
 

@@ -18,9 +18,8 @@ membership test. It is **not** the set of files carrying `#ed`.
 
 The two look identical until they diverge, and they diverge in one direction
 only: an editor's ruling that never reaches a reader. `rulings/as_printed`
-rules a keying ambiguity real, `config/lexicon_extra.txt` accounts for a coinage no
-dictionary carries — both are a human's own act, both are `#ed`, and neither is
-anything a reader is shown. Neither sits here.
+rules a keying ambiguity real and accounts for a coinage no dictionary carries: a human's
+own act, `#ed`, and nothing a reader is shown. It does not sit here.
 
 So the rank stays in `@resp`, where a rank belongs and where `validate`
 re-derives it, and the folder is named for what the folder is for. Everything
@@ -1086,7 +1085,7 @@ as coverage. `entity occurrences` prints the rest.
 
 ### The store is also the corpus's proper-noun dictionary
 
-`config/lexicon_extra.txt` used to hold the book's proper nouns — authors,
+A word list under `config/` used to hold the book's proper nouns — authors,
 ethnicities, toponyms — so that `lexicon_miss` reported transcription candidates
 rather than vocabulary. **Twenty of its lines were already an entity's canonical
 or an alias**: one fact in two hand-maintained files, each able to go stale

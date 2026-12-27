@@ -67,15 +67,6 @@ class TestTheRefusal:
 
 class TestTheRefusalDoesNotOverreach:
 
-    def test_a_plain_text_file_still_converts(self, root):
-        p = _write(root, "config/lexicon_extra.txt", PRECOMPOSED + "\n")
-
-        out = convert(root)
-
-        assert out["failed"] == []
-        assert len(out["changed"]) == 1
-        assert p.read_text(encoding="utf-8") == "café\n"
-
     def test_an_entity_markdown_file_still_converts(self, root):
         p = _write(root, "edition/entities/place/x.md", f"# x\n\n{PRECOMPOSED}\n")
 

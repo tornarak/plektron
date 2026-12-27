@@ -105,7 +105,7 @@ def _skip_line(line: str, commentary: bool) -> bool:
 
 def _fix_spacing(text: str, commentary: bool = False) -> str:
     """Fix §2.9 and §2.10 spacing, line by line, so that a `#`-comment line can be left
-    alone: `lexicon_extra.txt`'s hold a usage example aligned with spaces."""
+    alone: a comment may align with spaces."""
     out = []
     for line in text.split("\n"):
         if _skip_line(line, commentary):
@@ -159,7 +159,7 @@ SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
                # A model's English, whose Cyrillic arrives precomposed; `translation
                # check` refuses it until folded.
                "edition/translations/*.json",
-               "config/*.json", "config/lexicon_extra.txt",
+               "config/*.json",
                "data/*.json",
                # The adjudicated record that `restore` writes to gt/ocr/. `save_decisions`
                # normalizes on write, so this is a regression check.
@@ -251,6 +251,17 @@ def _lookalikes(text: str, rules: Rules) -> list[dict]:
                              "token": _token_at(line, pos)})
                 start = pos + len(probe)
     return hits
+
+
+def _unruled(text: str, p: Path, root: Path) -> str:
+    """`text` with each spelling ruled the print's own there (`rulings.meant`) blanked out,
+    so that no question about its marks is asked. Only a form that is not ASCII can raise one."""
+    from .refs import ref_of_line
+    from .rulings import meant
+    for form in meant(root, ref_of_line(p.stem) or ref_of_line(p.parent.name)):
+        if not form.isascii():
+            text = re.sub(rf"(?<!\w){re.escape(form)}(?!\w)", lambda m: " " * len(m[0]), text)
+    return text
 
 
 STRAIGHT_QUOTE_TRAP = "U+0022 traps curly “ ” — the book sets curly quotes throughout"
@@ -480,7 +491,8 @@ def scan(root: Path = Path("."), paths: list[Path] | None = None,
         rules = keying.rules_for(p, root)
         if _folds_apply(p, root):
             folds += _fold_hits(_mask_description(nfd, p), rel, rules)
-        for h in _lookalikes(nfd, rules):
+        asked = _unruled(nfd, p, root)
+        for h in _lookalikes(asked, rules):
             worklist.append({"path": rel, **h})
         worklist += _quote_hits(p, root)
         worklist += _apostrophe_hits(p, root, rules)
@@ -488,7 +500,7 @@ def scan(root: Path = Path("."), paths: list[Path] | None = None,
         # the fold table (`ď>ð`), which names a mark on a base no licence covers and is no
         # reading.
         for lineno, (line, line_rules) in enumerate(
-                _with_table_rules(_mask_description(nfd, p).splitlines(), rules, root),
+                _with_table_rules(_mask_description(asked, p).splitlines(), rules, root),
                 start=1):
             for h in unlicensed_marks(line, line_rules):
                 unlicensed.append({"path": rel, "line": lineno, **h})

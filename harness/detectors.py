@@ -411,11 +411,7 @@ _WORDS: dict[tuple, set[str]] = {}
 
 
 def _base_lexicon(root: Path = Path(".")) -> set[str]:
-    """System dictionary plus `config/lexicon_extra.txt`, without the entity store.
-
-    `suggest_lexicon` needs it apart from `_lexicon`: the difference between the two is
-    what the entity store suppressed, which it reports.
-    """
+    """The system dictionary alone: English, and nothing anyone has ruled on."""
     words: set[str] = set()
     for cand in (Path("/usr/share/dict/american-english"),
                  Path("/usr/share/dict/words"),
@@ -424,7 +420,14 @@ def _base_lexicon(root: Path = Path(".")) -> set[str]:
             words = {w.strip().lower()
                      for w in cand.read_text(encoding="utf-8").splitlines()}
             break
-    return words | load_extra_lexicon(root)
+    return words
+
+
+def _ruled_english(root: Path) -> set[str]:
+    """The words ruled to be the book's own everywhere (`rulings/as_printed`), as
+    `lexicon_miss` takes a word apart."""
+    from .rulings import meant
+    return _components(meant(root))
 
 
 def entity_forms(root: Path = Path("."), store: dict | None = None) -> set[str]:
@@ -481,34 +484,21 @@ def _entities_stamp(root: Path) -> tuple:
 
 
 def _lexicon(root: Path = Path("."), store: dict | None = None) -> set[str]:
-    """System dictionary, the project's additions, and the entity store's names.
+    """System dictionary, the words ruled the book's own, and the entity store's names.
 
-    `config/lexicon_extra.txt` holds what an English dictionary cannot be expected to
-    carry: Latin binomials, Bogoras's coinages, the running heads' abbreviations. A
-    proper noun belongs in the entity store, never in both.
+    `rulings/as_printed`, for the whole book, holds what an English dictionary cannot be
+    expected to carry: Latin binomials, British spellings, Bogoras's coinages. A proper
+    noun belongs in the entity store, never in both.
 
-    **Among the detectors this may suppress `lexicon_miss` and nothing else**: a whitelist
-    able to blind a Tier-1 detector would be a hole in the firewall. A Tier-1 form in
-    either source is inert, since `lexicon_miss` tests only ASCII components of length
-    > 3. `resolve_break_hyphens` reads it too, after refusing a token bearing the notation.
+    **An entity's name may suppress `lexicon_miss` and nothing else**: no one read it over
+    as a spelling. A Tier-1 form here is inert, since `lexicon_miss` tests only ASCII
+    components of length > 3.
     """
-    key = (str(root.resolve()), _entities_stamp(root))
+    ruled = _ruled_english(root)
+    key = (str(root.resolve()), _entities_stamp(root), frozenset(ruled))
     if key not in _WORDS:
-        _WORDS[key] = _base_lexicon(root) | entity_forms(root, store)
+        _WORDS[key] = _base_lexicon(root) | ruled | entity_forms(root, store)
     return _WORDS[key]
-
-
-def load_extra_lexicon(root: Path = Path(".")) -> set[str]:
-    """`config/lexicon_extra.txt` — one term per line, `#` comments, blanks ok."""
-    p = root / "config" / "lexicon_extra.txt"
-    if not p.exists():
-        return set()
-    out = set()
-    for line in p.read_text(encoding="utf-8").splitlines():
-        term = line.split("#", 1)[0].strip().lower()
-        if term:
-            out.add(term)
-    return out
 
 
 def lexicon_miss(tok: str, lex: set[str], admit_foreign: bool = False,
@@ -749,16 +739,19 @@ def detect_all(lines: list[str], root: Path = Path("."),
     zoom --only 6` would reach another line. `indices` is positional to `lines`; omitted,
     or of the wrong length, it leaves `index` null.
 
-    `lex` overrides the dictionary, for `suggest_lexicon`, which detects against
-    `_base_lexicon` to report what the entity store took off the list.
+    `lex` overrides the dictionary, for `suggest_lexicon`, which detects without the entity
+    store's names to report what they took off the list.
+
+    A form ruled the print's own for the whole book (`rulings.meant`) is not flagged at all.
     """
+    from .rulings import meant
     if indices is not None and len(indices) != len(lines):
         indices = None
     flags: list[dict] = []
     balance: list[dict] = []
     if lex is None:
         lex = _lexicon(root)
-    rules = keying.rules(root)
+    rules, odd = keying.rules(root), meant(root)
     para, para_no = [], 1
     for i, line in enumerate(lines, start=1):
         idx = indices[i - 1] if indices else None
@@ -772,7 +765,7 @@ def detect_all(lines: list[str], root: Path = Path("."),
             # The published token is cut, so it compares equal to the same form in
             # `tier1_terms`.
             tok = m.group().strip(EDGE_PUNCT)
-            if not tok:
+            if not tok or tok in odd:
                 continue
             hits = []  # union semantics: a token may carry several types
             if any(c in rules.inventory for c in tok) or prose_outliers(tok, rules):
@@ -818,7 +811,7 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     `lexicon_miss`, so a machine's store would invite its misreadings into the committed
     file that suppresses this detector.
 
-    **`common=N`** drops the dictionary and `lexicon_extra.txt`, which hide every name
+    **`common=N`** drops the dictionary and the words ruled the book's own, which hide every name
     spelled like a word (`Wolf`, `Bering`), and reports everything the corpus prints less
     its N commonest forms and less what the entity store holds: a worklist, not a
     finding. `harness/VERBS.md` (`lexicon misses`) has the reasoning. Its rules:
@@ -835,7 +828,7 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     from .paths import all_refs
     from .text import book
 
-    base, full = _base_lexicon(root), _lexicon(root)
+    base, full = _base_lexicon(root) | _ruled_english(root), _lexicon(root)
     counts: dict[str, int] = {}
     folded: dict[str, int] = {}
     spelt: dict[str, dict[str, int]] = {}

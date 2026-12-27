@@ -191,11 +191,9 @@ def test_native_forms_are_joined_dequoted_and_keep_their_line(tmp_path):
 
 
 def test_broken_english_words_leave_the_miss_list(tmp_path):
-    """`config/lexicon_extra.txt` supplies the lexicon, so the assertion does not
+    """Words ruled the book's own supply the lexicon, so the assertion does not
     depend on the machine's dictionary."""
-    (tmp_path / "config").mkdir(exist_ok=True)
-    (tmp_path / "config" / "lexicon_extra.txt").write_text(
-        "Chukchee\nreindeer\nherds\n", encoding="utf-8")
+    _extra(tmp_path, "Chukchee", "reindeer", "herds")
     _gt_page(tmp_path, "1-002", [
         ("the Chuk-", 400, 1774),
         ("chee reindeer-herds", 400, 1774),
@@ -271,9 +269,9 @@ def test_without_a_lexicon_nothing_is_suppressed():
 
 
 def _extra(root: Path, *terms: str) -> None:
-    (root / "config").mkdir(parents=True, exist_ok=True)
-    (root / "config" / "lexicon_extra.txt").write_text(
-        "\n".join(terms) + "\n", encoding="utf-8")
+    """Words ruled the book's own, whole book (`rulings/as_printed`)."""
+    from harness.tests.test_generate import ruled
+    ruled(root, "as_printed", *(f" | {t}" for t in terms), note="known")
 
 
 def test_an_alias_form_is_not_a_miss(tmp_path):
@@ -446,7 +444,7 @@ def test_ranking_ignores_what_the_shape_floor_already_hides(tmp_path):
 
 
 def test_the_entity_store_is_the_only_suppressor_under_the_common_arm(tmp_path):
-    """`lexicon_extra.txt` accounts for nothing here."""
+    """A word ruled the book's own accounts for nothing here."""
     _extra(tmp_path, "Ulakhpen")
     entry(tmp_path, "person:gondatti", canonical="Nikolai Gondatti",
           aliases=[("Gondatti", False)])

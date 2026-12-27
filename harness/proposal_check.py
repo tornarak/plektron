@@ -23,6 +23,7 @@ from . import keying
 from .atomic import tmp_for
 from .codepoints import spot_check
 from .detectors import (
+    EDGE_PUNCT,
     apostrophe_flags,
     footnote_report,
     medial_cap_positions,
@@ -213,7 +214,7 @@ def _new_word_issues(idx: str, rec: dict, text: str, root: Path, lex) -> list[di
     A text whose key table declares confusion classes has its typed words checked through
     its `native` list (`_native_issues`); only what `{?key}` spells is asked here.
     """
-    from .detectors import EDGE_PUNCT, TOKEN, bears_inventory, tier2
+    from .detectors import TOKEN, bears_inventory, tier2
     from .lookup import SPELLED, _resolve_cased, close_to, spell
     from .marks import HandleTableError, MarksConfigError, handle_table
     if lex is None:
@@ -294,7 +295,7 @@ def _native_issues(idx, rec: dict, text: str, root: Path, lex) -> list[dict]:
     forms = unicodedata.normalize("NFD", rec.get("native") or "").split()
     if not forms:
         return []
-    from .detectors import EDGE_PUNCT, TOKEN
+    from .detectors import TOKEN
     from .lookup import standing_of
     from .marks import HandleTableError, MarksConfigError, stemmer
     cut = stemmer(root)
@@ -924,6 +925,8 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     if lex_all is None:
         lex_all = _lexicon_loader(root, ())
     from .judgements import issues as judgement_issues
+    from .rulings import meant
+    odd = meant(root, ref or "")
     out += judgement_issues(data.get("lines", {}), root)
     for idx, rec in sorted(data.get("lines", {}).items(), key=key_order):
         # A line with no `text` key is not a blank line, which is keyed `""`: some other
@@ -957,14 +960,18 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
         out += _named_key_issues(idx, rec, text, root, lex)
         out += _native_issues(idx, rec, text, root, lex or lex_all)
         for hit in _new_word_issues(idx, rec, text, root, lex):
-            if hit["token"] not in close:       # once a page, not once a line
+            if hit["token"] not in close | odd:       # once a page, not once a line
                 close.add(hit["token"])
                 out.append(hit)
         for hit in apostrophe_flags(text, rules):
+            if hit["token"].strip(EDGE_PUNCT) in odd:
+                continue
             out.append(issue(idx, apostrophe_issues[hit["kind"]],
                              token=hit["token"],
                              context=hit.get("context", hit["token"])))
         for hit in suffix_mark_flags(text, rules):
+            if hit["token"].strip(EDGE_PUNCT) in odd:
+                continue
             out.append(issue(idx, f"bare suffix, expected "
                              f"{hit['expected']!r} (§5.1: strong corpus-wide "
                              "bare-vs-marked skew for this shape) — check for a "

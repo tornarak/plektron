@@ -147,8 +147,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             entity-images.json  the picture ledger, derived but tracked for
               geo/'s reason; tools/entity_images.py writes it.
     config/ what a pass is tuned by, validated at load — zones.json
-            marks.json — and lexicon_extra.txt, the
-            words the English check takes on the editor's say. keying.json
+            marks.json. keying.json
             is the notation's tables: the workspace's, with a text's attested
             overrides laid over key by key (`docs/multitext.md`).
     rulings/ judgements about the book, keyed by what each judges, saying who
@@ -288,8 +287,8 @@ match ∪ word-medial `[AEIL]` ∪ dot-above-g ∪ apostrophe-adjacency ∪ **En
 miss**. A **floor**: unmarked ASCII inventory members (`c` = English *sh*, plain `s`,
 `j`, `x`) are undetectable by construction, and a hit is never a verdict — an
 inventory mark fires on ordinary German too. A floor is not licence for noise above
-it: the entity store's names and `config/lexicon_extra.txt`'s coinages both
-**suppress no detector but `lexicon_miss`**.
+it: the entity store's names **suppress no detector but `lexicon_miss`**. Only a spelling
+ruled deliberate and read over by a second (`rulings/as_printed`) silences the rest.
 
 **Density, measured** on the two densest pages: inventory glyphs are **3.3% of
 characters** but fall in **43.8% of lines** — the expensive act is re-orienting to a

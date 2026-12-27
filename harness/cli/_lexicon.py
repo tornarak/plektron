@@ -38,10 +38,8 @@ def register(cli):
     p = action(g, "misses", run_misses,
                help="frequency-ranked lexicon_miss tokens across every "
                "OCR'd page, for bulk approval — a proper noun into edition/entities/, "
-               "anything else into config/lexicon_extra.txt. Both suppress "
-               "lexicon_miss and nothing else, and a Tier-1 form in either is "
-               "inert by construction, since the detector only ever tests ASCII "
-               "components. `suppressed` names what the entity store already "
+               "any other word the book means into `as_printed`, its line left "
+               "blank (`ruling add`). `suppressed` names what the entity store already "
                "accounts for, so the second source is never a silent one. "
                "`--common` asks the other question: the dictionary accounts for "
                "every proper noun English happens to spell as a word — `Wolf`, "

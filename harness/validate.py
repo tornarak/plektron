@@ -1294,10 +1294,12 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
     tier1_adopted = 0
     rules = keying.rules(Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
     odd: Counter[str] = Counter()           # spellings ruled to be the print's own
+    everywhere: frozenset[str] = frozenset()        # and those so in the whole book
     if ctx and ctx.get("root") and ctx.get("page_ref"):
         from .refs import norm_ref, ref_of_line
-        from .rulings import as_printed
+        from .rulings import as_printed, meant
         page = norm_ref(ctx["page_ref"])
+        everywhere = meant(Path(ctx["root"]))
         odd.update(form for line, form in as_printed(Path(ctx["root"]))
                    if ref_of_line(line) == page)
     for el in root.iter():
@@ -1316,6 +1318,7 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
                     "resp") == ADOPTED else 0
             as_ruled = odd[own_text.strip()] > 0
             odd[own_text.strip()] -= as_ruled
+            as_ruled |= own_text.strip() in everywhere
             for ch_ in own_text if not as_ruled else "":
                 if ch_ in rules.lookalike_greps:
                     r.worklist.append(

@@ -308,7 +308,7 @@ def test_gt_no_other_write_target(path):
     "docs/decisions.md",
     ".claude/skills/rebuild-groundtruth/checklist.md",
     ".claude/agent-memory/groundtruth-reader/folio-can-sit-on-own-thin-alto-line.md",
-    "config/lexicon_extra.txt",
+    "config/marks.json",
 ])
 def test_gt_reads_the_page_and_the_spec_unprompted(path):
     allowed(GT_GUARD, "Read", file_path=path)
@@ -340,7 +340,7 @@ def test_gt_text_the_reader_already_has_is_refused_with_where_it_is(path, names)
 
 def test_gt_the_normative_text_it_does_not_carry_stays_readable():
     for path in ("concordance.md", "CLAUDE.md", "harness/README.md",
-                 "docs/decisions.md", "config/lexicon_extra.txt"):
+                 "docs/decisions.md", "config/marks.json"):
         allowed(GT_GUARD, "Read", file_path=path)
 
 

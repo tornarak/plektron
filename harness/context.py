@@ -5,7 +5,6 @@ Everything here is deterministic. A reader consumes this; it never re-derives it
 Repo layout assumed:  scans/chukchi-PP-NNN.png   gt/fig/chukchi-PP-NNN.xml
                       gt/ocr/chukchi-PP-NNN.xml  tei/chukchi-PP-NNN.xml
                       edition/toc.json              gt/fig/ (captions)
-                      config/lexicon_extra.txt
 
 A page is identified by its **PP-NNN** ref and by nothing else (CLAUDE.md, "Source
 rasters"). NNN is a scan index, *not* a printed folio, and neither is derivable from the
@@ -374,6 +373,7 @@ def build_context(ref: str, root: Path = Path("."),
     # Broken words are whole there, or `direc`/`tions` would be reported as words no
     # dictionary knows. A flag names the line its word starts on; a line left with no text
     # of its own is not there, so `_balance` sees one paragraph per page.
+    from .rulings import as_printed
     from .text import book
     joined = [(t, str(i)) for i, t in book(root).body(ref)]
     detected = detect_all([t for t, _ in joined], root,
@@ -386,8 +386,11 @@ def build_context(ref: str, root: Path = Path("."),
     # page-local token handle.
     terms = tier1_terms(ref, root)
     ratified = {(str(t["line"]), t["text"]) for t in terms}
+    ids = {str(r["index"]): r.get("line_id") for r in recs}
+    odd = as_printed(root)
     detected["tokens"] = [f for f in detected["tokens"]
-                          if (f["index"], f["token"]) not in ratified]
+                          if (f["index"], f["token"]) not in ratified
+                          and (ids.get(f["index"]), f["token"]) not in odd]
 
     running = _running_title(recs, ref, root)
     window_folio, window_witness = _window_folio(state["expected_folio"], running)

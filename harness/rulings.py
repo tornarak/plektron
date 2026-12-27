@@ -295,14 +295,31 @@ def seen_now(root: Path, table: str, row: dict) -> str:
 
 
 def as_printed(root: Path = Path(".")) -> dict[tuple[str, str], str]:
-    """`{(line @ID, form): note}`: spellings ruled to be what the book prints there."""
-    return {(r["line"], r["form"]): r["note"] for r in stored(root, "as_printed")}
+    """`{(line @ID, form): note}`: spellings ruled to be what the book prints there, a blank
+    line meaning the whole book. **Only what someone other than its writer has read over**:
+    else a reader who misread a letter could switch off the check that would catch it."""
+    return {(r["line"], r["form"]): r["note"] for r in stored(root, "as_printed")
+            if r["review"] == "ed" or r["review"] not in (UNREAD, r["by"])}
+
+
+def meant(root: Path, ref: str = "") -> frozenset[str]:
+    """The spellings no check asks about: those ruled for the whole book and, given a page,
+    those ruled on a line of it."""
+    return frozenset(form for line, form in as_printed(root)
+                     if not line or ref and ref_of_line(line) == ref)
 
 
 def stands(root: Path, line: str, form: str) -> bool:
-    """Does the line, or the caption, still hold the form?"""
+    """Does the line, or the caption, still hold the form? With no line: does the book
+    print it anywhere, as a word or a part a hyphen marks off?"""
     from .text import book
     b, ref = book(root), ref_of_line(line)
+    if not line:
+        from .paths import all_refs
+        word = re.compile(rf"(?<!\w){re.escape(form)}(?!\w)", re.I if form.isascii() else 0)
+        return any(word.search(unicodedata.normalize("NFD", p))
+                   for r in sorted({*b.refs, *all_refs(root, "gt/fig")})
+                   for p in b.passages(r))
     if line.startswith("fig:"):
         cap = b.captions(ref).get(line.rpartition("/")[2])
         words = cap["words"] if cap else []
@@ -495,7 +512,7 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
     if r["by"] == "ed" and r["review"] != "ed":
         raise no("a ruling by `ed` is a human's act, so reviewed by `ed`")
     for c in ("line", "first", "second", "last"):
-        if c in r and not ref_of_line(r[c]):
+        if c in r and not ref_of_line(r[c]) and (r[c] or table != "as_printed"):
             raise no(f"line {r[c]!r} does not say its page")
     if "lang" in r:
         r["lang"] = _lang_row(where, r["form"], r["lang"])
@@ -1340,9 +1357,10 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
                          "cost": DEAD_COSTS["line_swap"],
                          "why": used.transpositions_refused.get(
                              key, "the page does not set these two lines")})
-    odd = as_printed(root)
-    rows += [{"kind": "as_printed", "key": f"{line} {form}", "cost": DEAD_COSTS["as_printed"],
-              "why": "the line does not print this form"}
+    odd = [(r["line"], r["form"]) for r in stored(root, "as_printed")]
+    rows += [{"kind": "as_printed", "key": f"{line} {form}".strip(),
+              "cost": DEAD_COSTS["as_printed"],
+              "why": f"the {'line' if line else 'book'} does not print this form"}
              for line, form in odd if not stands(root, line, form)]
     from .figures import check_number_patches
     rows += [{"kind": "figure_number", "key": f"{b['ref']} {b['box']}",

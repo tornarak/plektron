@@ -753,20 +753,28 @@ def _in_order(lines: list[str]) -> list[str]:
 
 
 def _ruled_as_printed(rows: list[dict], root: Path) -> list[dict]:
-    """Mark each row whose every place is ruled what the book prints, with the ruling's
-    note; never drop one, or a wrong ruling would be invisible."""
+    """Mark each row whose every place is ruled what the book prints, or whose form is ruled
+    so for the whole book, with the ruling's note; never drop one, or a wrong ruling would
+    be invisible."""
     from .rulings import as_printed
     odd: dict[tuple[str, str], dict[str, str]] = {}
+    whole: dict[str, str] = {}
     for (line, form), note in as_printed(root).items():
-        odd.setdefault((ref_of_line(line), form), {})[line] = note
+        if line:
+            odd.setdefault((ref_of_line(line), form), {})[line] = note
+        else:
+            whole[form] = note
     ids: dict[str, dict[str, str]] = {}
     for r in rows:
+        if (note := whole.get(_nfd(r["form"]))) is not None:
+            r["exempt"], r["note"] = True, note
+            continue
         ruled = odd.get((r["ref"], _nfd(r["form"])), {})
         if ruled and r["ref"] not in ids and r["lines"][:1].isdigit():
             from .text import book
             ids[r["ref"]] = {str(x["index"]): x["line_id"] for x in book(root).lines(r["ref"])}
         at = [f"fig:{r['ref']}/{i[4:]}" if i.startswith("fig:") else ids[r["ref"]][i]
-              for i in r["lines"].split(",")] if ruled else []
+              for i in re.split("[ ,]", r["lines"])] if ruled else []
         r["exempt"] = bool(ruled) and all(i in ruled for i in at)
         r["note"] = ruled[at[0]] if r["exempt"] else ""
     return rows
@@ -1021,7 +1029,10 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
     # common, and a conflict's second witness is a page the firewall forbids it to open.
     # See `proposal_check`'s DEFECT/ADVISORY note.
     out = []
-    for hit in _rare(batch, prior_tokens, cfg["contrasts"], cfg["rare_max_pct"], rules):
+    for hit in _ruled_as_printed(_rare(batch, prior_tokens, cfg["contrasts"],
+                                       cfg["rare_max_pct"], rules), root):
+        if hit["exempt"]:
+            continue
         lines = hit["lines"].split()
         where = f" (and lines {' '.join(lines[1:])})" if len(lines) > 1 else ""
         where_in = f" before -{hit['ending']}" if hit["ending"] else ""
@@ -1037,14 +1048,16 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
             token=hit["form"],
             detail=f"{hit['count']} occurrence(s) on this page{where}",
             severity=ADVISORY))
-    # One issue per *fold*, though `_conflicts` emits a row per (fold, form, ref). No
-    # exemptions here either, for the reason `marks` states.
+    # One issue per *fold*, though `_conflicts` emits a row per (fold, form, ref). Asked
+    # while this page has a spelling in it that nobody has ruled the print's own.
     folds: dict[str, list[dict]] = {}
     for hit in _conflicts(batch, prior, cfg["contrasts"]):
         folds.setdefault(hit["fold"], []).append(hit)
     for rows in folds.values():
         here = [r for r in rows if r["source"] == "batch" and r["ref"] == ref]
         other = [r for r in rows if r not in here]
+        if all(r["exempt"] for r in _ruled_as_printed(here, root)):
+            continue
         lines = sorted({i for r in here for i in r["lines"].split(",") if i}, key=int)
         against = " ".join(sorted({r["form"] for r in other})) or "(this page only)"
         out.append(issue(

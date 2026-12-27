@@ -179,7 +179,8 @@ construction. The judgements and their keys (formats in `harness/rulings.py`):
 - a misprint, and two lines set the wrong way round: `rulings/misprint` and
   `rulings/line_swap` (`tei erratum`, `tei transpose`), the editor's;
 - a figure its caption does not number: its box, `rulings/figure_number`;
-- a spelling that looks like a slip and is not: line and form, `rulings/as_printed`;
+- a spelling that looks like a slip and is not: line and form, or the form alone for the
+  whole book, `rulings/as_printed`;
 - how the book prints a reference to itself or to another's work: the kind and which part
   of it, `rulings/reference_pattern`, a regular expression a row.
 
@@ -231,8 +232,7 @@ linked at the row's rank, or `none`.
 **The store is the unit of work, not the page.** `harness lexicon misses
 --common` ranks the tokens no English lexicon accounts for across every OCR'd
 page — a candidate list drawn from ground truth alone, and the reason the
-entity store and `config/lexicon_extra.txt` suppress `lexicon_miss` and nothing
-else. `entity new` scaffolds at `proposed`, `entity occurrences` finds the rest
+entity store suppresses `lexicon_miss` and nothing else. `entity new` scaffolds at `proposed`, `entity occurrences` finds the rest
 of a form once one instance is understood, `entity alias` and `entity locate`
 fill the record, and `entity check` gates the lot. `#mz` links are re-derived
 from `edition/entities/` on every `tei generate`, so an alias written today

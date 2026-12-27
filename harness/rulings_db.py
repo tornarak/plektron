@@ -172,9 +172,11 @@ fingerprint of it as ruled."""),
 # Odd spellings the book does print
 
 `form` stands on `line` just so, however much it looks like a slip: a word the book spells
-two ways, or one quoted in another author's notation. `reading check --text` marks it and
-`tei validate` no longer asks about its lookalikes, on that line alone. `note` says how it
-is known."""),
+two ways, one quoted in another author's notation, or a word no dictionary has. With `line`
+blank it is so in the whole book. No check asks about the form there: not the dictionary's,
+nor any about its letters, marks or other spellings. It silences questions and nothing else,
+and only once someone other than its writer has read the row over. `note` says how it is
+known."""),
     "figure_number": Table(("page", "box"), ("number",), """\
 # Figure numbers a caption cannot give
 
@@ -785,7 +787,7 @@ def name_forms(root: Path, table: str, r: dict) -> None:
             raise ValueError("; ".join(e.refused))
         return e.text
     page = ref_of_line(r["line"]) if "line" in r else ""
-    if "line" in r and not page:
+    if "line" in r and not page and (r["line"] or table != "as_printed"):
         raise ValueError(f"line {r['line']!r} does not say its page")
     if "form" in r:
         r["form"] = (on_line(root, page, r["line"], r["form"]) if page
@@ -837,7 +839,7 @@ def misplaced(root: Path, table: str, r: dict) -> str:
     """Why a row's place is not one it could apply to, or `""`: refused here, where it is
     written, and not found dead later."""
     at = [r[c] for c in ("line", "first", "second", "last") if c in r]
-    for line in at:
+    for line in filter(None, at):
         ref = ref_of_line(line)
         if not ref:
             return f"line {line!r} does not say its page"
@@ -847,7 +849,7 @@ def misplaced(root: Path, table: str, r: dict) -> str:
                 x.get("line_id") for x in _page(root, ref)}:
             return f"{ref} has no line {line}"
     if table == "as_printed" and not stands(root, r["line"], r["form"]):
-        return f"{r['line']} does not print {r['form']}"
+        return f"{r['line'] or 'the book'} does not print {r['form']}"
     if table == "figure_number":
         from .figures import crop_keys, figure_boxes
         if r["box"] not in {k for f in figure_boxes(r["page"], root) for k in crop_keys(f)}:

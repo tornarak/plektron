@@ -54,7 +54,7 @@ class TestSpacing:
         assert _fix_spacing(given) == given
 
     def test_comment_lines_are_skipped(self):
-        """`lexicon_extra.txt` indents its own `#` lines."""
+        """A comment may indent."""
         src = "#   usage:  harness lexicon\nreal  text"
         assert _fix_spacing(src) == "#   usage:  harness lexicon\nreal text"
 
@@ -95,7 +95,7 @@ class TestSpacing:
         assert "outer layer" in out
 
     def test_commentary_scoping_is_off_by_default(self):
-        """Entity prose and `lexicon_extra.txt` have no such fields."""
+        """Entity prose has no such fields."""
         assert [h["line"] for h in _spacing_hits(self.COMMENTARY)] == [2, 3, 4]
 
 
