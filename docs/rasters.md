@@ -12,7 +12,7 @@ stays out of git. The cut is ~20 s over the whole corpus on eight cores, and 133
 on one: `--jobs` there means **processes**, because the page read is C-level and
 holds the GIL — four *threads* made it slower than serial. Every page carries a PNG `tEXt` chunk naming the PDF it was cut
 from and that file's sha256, and the manifest's `_sources` block digests the PDFs
-themselves — `harness scans audit` re-reads them and says so if one has changed.
+themselves — `harness scans check` re-reads them and says so if one has changed.
 The PDFs are MRC-layered: a **1-bit JBIG2 master** for each page's type, plus
 separate embedded JPEGs for the photographs. The rasters are cut from those layers
 rather than rendered from the page.

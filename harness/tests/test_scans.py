@@ -311,7 +311,7 @@ def test_audit_gates_on_a_size_and_on_a_mode(tmp_path, capsys):
                          "2-002": ((400, 600), (400, 600), (0, 0), [])})
     _raster(tmp_path, "2-001", (440, 640))                  # wrong size
     _raster(tmp_path, "2-002", (400, 600), mode="L")        # wrong mode
-    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "audit", "--all")
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "check", "--all")
     assert code == 1
     found = {(f["ref"], f["finding"]) for f in doc["findings"] if f["gates"]}
     assert found == {("2-001", "size"), ("2-002", "mode")}
@@ -320,8 +320,8 @@ def test_audit_gates_on_a_size_and_on_a_mode(tmp_path, capsys):
 def test_audit_is_clean_when_the_tree_is_what_the_manifest_says(tmp_path, capsys):
     _manifest(tmp_path, {"2-001": ((400, 600), (400, 600), (0, 0), [])})
     _raster(tmp_path, "2-001", (400, 600))
-    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "audit", "--all")
-    assert code == 0 and doc["audit"]["gating"] == 0
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "check", "--all")
+    assert code == 0 and doc["check"]["gating"] == 0
 
 
 def test_census_counts_the_three_kinds(tmp_path, capsys):
@@ -398,7 +398,7 @@ def test_audit_makes_a_fuss_when_a_source_changed_underneath(tmp_path, capsys):
                         "images": [("bitonal", (400, 600, 0, 0, 1.0))]},
                        {"box": (400, 600),
                         "images": [("bitonal", (400, 600, 0, 0, 1.0))]}])
-    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "audit", "--all")
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "check", "--all")
     assert code == 1
     changed = [f for f in doc["findings"] if f["finding"] == "source-changed"]
     assert changed and changed[0]["gates"] is True
@@ -413,7 +413,7 @@ def test_a_source_this_machine_cannot_see_is_reported_and_does_not_gate(
     scans.write_manifest(manifest, tmp_path / scans.PDF_IMAGES)
     for p in (tmp_path / "pdfs").glob("*.pdf"):
         p.unlink()
-    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "audit", "--all")
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "check", "--all")
     assert code == 0
     absent = [f for f in doc["findings"] if f["finding"] == "source-absent"]
     assert absent and absent[0]["gates"] is False
@@ -425,7 +425,7 @@ def test_a_raster_cut_from_another_source_is_a_gating_finding(tmp_path, capsys):
     manifest, _ = scans.extract(tmp_path, rasters=tmp_path / "scans")
     manifest["_sources"]["2"]["sha256"] = "0" * 64
     scans.write_manifest(manifest, tmp_path / scans.PDF_IMAGES)
-    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "audit", "--all")
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "check", "--all")
     assert code == 1
     assert any(f["finding"] == "source-mismatch" for f in doc["findings"])
 
@@ -433,7 +433,7 @@ def test_a_raster_cut_from_another_source_is_a_gating_finding(tmp_path, capsys):
 def test_a_raster_with_no_chunk_is_unwitnessed_not_wrong(tmp_path, capsys):
     _manifest(tmp_path, {"2-001": ((400, 600), (400, 600), (0, 0), [])})
     _raster(tmp_path, "2-001", (400, 600))
-    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "audit", "--all")
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "check", "--all")
     assert code == 0
     unwit = [f for f in doc["findings"] if f["finding"] == "unwitnessed"]
     assert unwit and unwit[0]["gates"] is False
@@ -453,19 +453,23 @@ def _alto(root: Path, store: str, ref: str, size) -> Path:
     return p
 
 
-def test_space_gates_on_a_page_left_in_the_legacy_render(tmp_path, capsys):
+def test_check_gates_on_a_page_left_in_the_legacy_render(tmp_path, capsys):
     _manifest(tmp_path, {"2-001": ((400, 600), (440, 640), (21, 15), [])})
+    _raster(tmp_path, "2-001", (400, 600))
     _alto(tmp_path, "gt/zones", "2-001", (440, 640))
-    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "space", "--all")
-    assert code == 1
-    assert doc["not_master"][0]["space"] == "render"
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "check", "--all")
+    assert code == 1 and doc["check"]["gating"] == 1
+    got, = [f for f in doc["findings"] if f["gates"]]
+    assert (got["ref"], got["finding"]) == ("2-001", "space")
+    assert "gt/zones" in got["detail"] and "render" in got["detail"]
 
 
-def test_space_passes_when_every_page_is_in_master_space(tmp_path, capsys):
+def test_check_passes_when_every_page_is_in_master_space(tmp_path, capsys):
     _manifest(tmp_path, {"2-001": ((400, 600), (440, 640), (21, 15), [])})
+    _raster(tmp_path, "2-001", (400, 600))
     _alto(tmp_path, "gt/zones", "2-001", (400, 600))
-    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "space", "--all")
-    assert code == 0 and doc["space"]["master"] == 1
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "check", "--all")
+    assert code == 0 and doc["check"]["boxes"] == 1
 
 
 # --- the swap -----------------------------------------------------------------

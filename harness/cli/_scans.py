@@ -107,28 +107,17 @@ def register(cli):
     refs_arg(p, all_="every page the manifest holds")
     add_jobs(p)
 
-    p = action(g, "audit", run_audit, section="What the rasters are",
+    p = action(g, "check", run_check, section="What the rasters are",
                help="the manifest against the tree on disk: a page in one and "
                "not the other, a size that disagrees, a **mode** that does — a "
-               "bitonal page that came back 8-bit means something resampled it, "
-               "which is the whole failure the tree was re-cut to undo — and a "
-               "raster with no manifest entry. Findings only; a page that is "
-               "present and right says nothing. Exit 1 on any finding")
-    refs_arg(p, all_="every page the manifest holds")
-    add_jobs(p)
-
-    p = action(g, "space", run_space, section="What the rasters are",
-               help="which coordinate space each store's pages declare, read "
-               "from each file's own page box: `master`, the legacy `render`, "
-               "or neither. **This one gates, where measurement usually does "
-               "not** — the migration into master space is complete and has a "
-               "receipt, so a page still declaring the old box will silently "
-               "mis-place every coordinate on it, and reporting that at exit 0 "
-               "would file a fault as a fact. Walks the six coordinate stores; "
-               "the `ocr/` and `zones/` views are absent on purpose, a view "
-               "being two stores' answer under one name. Exit 1 on any page "
-               "not in master space")
-    refs_arg(p, all_="every page of every coordinate store")
+               "bitonal page that came back 8-bit means something resampled it "
+               "— a source PDF that changed underneath, and a raster cut from "
+               "another. And the page box of every file in the six coordinate "
+               "stores against its master: one still in the legacy render's "
+               "space misplaces every coordinate on it. Findings only; a page "
+               "that is present and right says nothing. Exit 1 on any finding "
+               "that gates")
+    refs_arg(p, all_="every page the manifest holds, and of every coordinate store")
     add_jobs(p)
 
     p = action(g, "sheet", run_sheet, section="What the rasters are",
@@ -248,32 +237,18 @@ def run_census(a) -> int:
     return 0
 
 
-def run_audit(a) -> int:
-    with render.progress("audit") as tick:
-        findings = scans.audit(page_refs(a) or None, a.root, tick=tick, jobs=a.jobs)
+def run_check(a) -> int:
+    with render.progress("check") as tick:
+        findings, boxes = scans.check(page_refs(a) or None, a.root, tick, jobs=a.jobs)
     # **`gates` is a column, not a filter.** A source PDF this machine cannot see
     # (every worktree has dangling `pdfs/` links) and a raster with no provenance
     # chunk are worth saying, and neither is a disagreement.
     gating = [f for f in findings if f["gates"]]
-    out(a, {"checked": len(_scope(a)), "findings": len(findings),
-            "gating": len(gating)}, name="audit")
+    out(a, {"checked": len(_scope(a)), "boxes": boxes, "findings": len(findings),
+            "gating": len(gating)}, name="check")
     if findings:
         out(a, findings, name="findings", heading=True)
     return verdict(a, 1 if gating else 0,
-                   "the tree and the manifest disagree" if gating
-                   else "every page present, sized and moded as recorded")
-
-
-def run_space(a) -> int:
-    with render.progress("space") as tick:
-        rows = scans.space(page_refs(a) or None, a.root, tick, jobs=a.jobs)
-    wrong = [r for r in rows if r["space"] != "master"]
-    by_space: dict[str, int] = {}
-    for r in rows:
-        by_space[r["space"]] = by_space.get(r["space"], 0) + 1
-    out(a, {"files": len(rows), **by_space}, name="space")
-    if wrong:
-        out(a, wrong, name="not_master", heading=True)
-    return verdict(a, 1 if wrong else 0,
-                   "a store page is not in master space" if wrong
-                   else "every store page in master space")
+                   "the tree, the manifest and the stores disagree" if gating
+                   else "every page present, sized and moded as recorded, and every "
+                        "store page in its master's space")

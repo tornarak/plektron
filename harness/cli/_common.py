@@ -577,6 +577,8 @@ RENAMED_VALUES = {
 # (`ocr link`, `zones link`) is not listed: click's "No such command" is the whole truth.
 RENAMED_ACTIONS = {
     ("fig", "mets"): "corpus mets gt/fig",
+    ("scans", "audit"): "scans check",
+    ("scans", "space"): "scans check",
     ("zones", "remark-eval"): "train remark-eval zones",
     ("zones", "assemble"): "train assemble zones",
     ("zones", "install"): "train install zones",

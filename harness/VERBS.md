@@ -166,7 +166,7 @@ not a property of the verb.
 **Where `--jobs` appears the sweep is pooled, and it means two different things.**
 Threads on the raster sweeps — `zones check`, `zones paragraphs`, `zones opens`, `zones blot`,
 `reading gaps`, `ocr blot`, `fig crops`, `views build`, `scans info`, `scans census`,
-`scans audit`, `scans space` — where the per-page cost is a PNG decode and the
+`scans check` — where the per-page cost is a PNG decode and the
 inflate releases the GIL. **Processes** on the model sweeps — `ocr predict`,
 `train score`, `train install` — and on `scans extract`, `edition build` and
 `site build`, where the work is single-core CPU-bound inside scipy, shapely, mupdf
@@ -3056,32 +3056,20 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Note** **the counts are written down nowhere else, deliberately.** `CLAUDE.md` refuses to state them because a number in a file nothing regenerates goes stale; this is the command that answers instead. Today: 832 pages, 593 bitonal, 236 composite carrying 371 photographs, 3 rendered at their own size, 186 MB.
 **Note** the offsets are the shape of the whole problem — 358 pages at (21, 15), 272 at (0, 0), 202 at (−35, −9). One scan, three arbitrary paper sizes.
 
-### scans audit [PP-NNN...]
-**Does** the manifest against the tree on disk, and the manifest against its own sources: a page in one and not the other, a size that disagrees, a **mode** that does, a raster with no manifest entry, a source PDF whose digest has changed, and a raster whose embedded provenance names a different source than the manifest records.
-**Reads** `data/pdf_images.json`, `scans/`, `pdfs/`. **Writes** — **Exit** 0 clean · 1 a gating finding.
+### scans check [PP-NNN...]
+**Does** the manifest against the tree on disk, the manifest against its own sources, and every coordinate store against the manifest: a page in one and not the other, a size that disagrees, a **mode** that does, a raster with no manifest entry, a source PDF whose digest has changed, a raster whose embedded provenance names a different source than the manifest records, and a store page whose own page box is not its master's.
+**Reads** `data/pdf_images.json`, `scans/`, `pdfs/`, the six coordinate stores. **Writes** — **Exit** 0 clean · 1 a gating finding.
 ```
---all  every page the manifest holds
+--all  every page the manifest holds, and of every coordinate store
 --jobs N      worker threads; 1 runs serially and builds no pool [cores, capped]
 --root --json --toon --pager
 ```
-**Emits** `audit` (`checked`, `findings`, `gating`) and `findings`.
+**Emits** `check` (`checked`, `boxes`: the store pages looked at, `findings`, `gating`) and `findings`.
 **Note** **`gates` is a column, not a filter, and the split is the point.** A size or mode mismatch is a disagreement and gates. A source PDF this machine cannot see is *unverifiable*, not wrong — every worktree's `pdfs/` links dangle, as does a fresh clone's — and a raster cut before the provenance chunk existed is unwitnessed rather than defective. An audit that failed on those is one people learn to run with `|| true`.
 **Note** **mode is checked against what the source is**, not against a list of modes seen: a bitonal page that came back 8-bit means something resampled it, which is the whole failure the tree was re-cut to undo.
 **Note** `unwitnessed` is **one row with a count**, not one per page. A tree cut before the chunk existed is entirely unwitnessed, and 832 identical rows would bury every finding that is about a page — but the count is stated, because a silence there would read as "every raster is witnessed".
-**Note** `swap` runs this same function over the tree it is about to install, against the manifest that tree carries. One check, two callers: a finding that read differently depending on who asked would be two checks.
-
-### scans space [PP-NNN...]
-**Does** which coordinate space each store's pages declare, read from each file's own page box against the manifest: `master`, the legacy `render`, or neither.
-**Reads** the six coordinate stores, `data/pdf_images.json`. **Writes** — **Exit** 0 clean · 1 a page is not in master space.
-```
---all  every page of every coordinate store
---jobs N      worker threads; 1 runs serially and builds no pool [cores, capped]
---root --json --toon --pager
-```
-**Emits** `space` (`files`, then a count per space) and `not_master`.
-**Note** **this gates, where measurement usually does not.** The migration into master space is complete and has a receipt, so a page still declaring the old box will silently mis-place every coordinate on it. Reporting that at exit 0 would file a fault as a fact.
-**Note** it walks `migrate.STORES` — the six real stores.
-**Note** three answers and no fourth. `master` when the box is the master's own size, `render` when it is the recorded legacy size, and neither otherwise — a guess here would be a comparison between two coordinate systems presented as a fact.
+**Note** `swap` runs the first half of this over the tree it is about to install, against the manifest that tree carries. One check, two callers: a finding that read differently depending on who asked would be two checks.
+**Note** **a page box is in the master's space, the legacy render's, or neither**, by its size against the manifest, and all but the first gate: such a page silently misplaces every coordinate on it. It walks `migrate.STORES`, the six real stores.
 
 ### scans sheet [PP-NNN...]
 **Does** whole leaves, downscaled and tiled 6×4 onto contact sheets, each tile labelled with its ref and the leaf kind `gt/zones/` rules it, if any.

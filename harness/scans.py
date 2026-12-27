@@ -145,7 +145,7 @@ ABOUT = (
     "`images` are the embedded photographs with `rect` in MASTER pixels, rounded "
     "outward. `rendered: true` marks the three masterless RGB pages, which are "
     "rasterised at 300 dpi as before and do not move. `_sources` digests the PDFs "
-    "these pages were cut from, and `harness scans audit` re-reads them: a source "
+    "these pages were cut from, and `harness scans check` re-reads them: a source "
     "that changed underneath this file is a finding, not a silence."
 )
 
@@ -768,7 +768,7 @@ def audit(refs: list[str] | None = None, root: Path = Path("."),
           tick=None, jobs: int | None = None) -> list[dict]:
     """The manifest against a tree of rasters, findings only.
 
-    `scans audit` runs it over `scans/` and the committed manifest; `swap` runs it
+    `check` runs it over `scans/` and the committed manifest; `swap` runs it
     over the cut tree and the manifest that tree carries, before it moves anything.
     """
     tree = tree if tree is not None else root / farms.SCANS
@@ -859,11 +859,7 @@ def audit(refs: list[str] | None = None, root: Path = Path("."),
 
 def space(refs: list[str] | None = None, root: Path = Path("."),
           tick=None, jobs: int | None = None) -> list[dict]:
-    """Which coordinate space every store page declares, by its own page box.
-
-    **This gates**, where measurement usually does not: a page declaring any box but the
-    master's silently misplaces every coordinate on it.
-    """
+    """Which coordinate space every store page declares, by its own page box."""
     from lxml import etree
 
     from .migrate import STORES, page_box
@@ -891,6 +887,22 @@ def space(refs: list[str] | None = None, root: Path = Path("."),
 
     return parallel.pmap(one, todo, jobs,
                          _labelled(tick, lambda it: ref_of(it[1].stem, root)))
+
+
+def check(refs: list[str] | None = None, root: Path = Path("."), tick=None,
+          jobs: int | None = None) -> tuple[list[dict], int]:
+    """`(findings, how many store pages were looked at)`: `audit` over `scans/`, and every
+    store page whose box is not its master's. **That gates**: every coordinate on such a
+    page is silently out of place."""
+    found = audit(refs, root, tick=tick, jobs=jobs)
+    rows = space(refs, root, tick, jobs)
+    return found + [{"ref": r["ref"], "finding": "space", "gates": True,
+                     "detail": f"{r['store']}: {r['box'] or r['detail']} is "
+                               + {"render": "the legacy render's space",
+                                  "neither": "no space the manifest knows",
+                                  "no-entry": "of a page the manifest does not hold",
+                                  "unparseable": "why it does not parse"}[r["space"]]}
+                    for r in rows if r["space"] != "master"], len(rows)
 
 
 # --- the swap -----------------------------------------------------------------

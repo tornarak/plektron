@@ -1032,7 +1032,7 @@ mechanical may rewrite an authored image. They are reported as work a human owes
 
 **And `scans/` now says what made it.** Each PNG carries a `tEXt` chunk in
 `provenance.py`'s vocabulary naming the PDF it was cut from and that file's sha256, and
-the manifest digests the three sources; `scans audit` re-reads them. The sources live
+the manifest digests the three sources; `scans check` re-reads them. The sources live
 outside the repository behind a symlink and can be replaced with nothing noticing,
 which is the same class of thing as the wrong render: not a disaster, but a fact that
 must not be discovered afterwards. The chunk carries no timestamp and no absolute path,
