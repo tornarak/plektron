@@ -4,10 +4,10 @@
 #
 # Four rules, each one this pass needs:
 #
-#   1. THE BASH SURFACE IS AN ALLOWLIST: tei patch, tei blocks, reading numbered,
+#   1. THE BASH SURFACE IS AN ALLOWLIST: ruling patch, ruling open, reading numbered,
 #      zoom and lines, verbs show. One plain command, no --all.
 #   2. ONE WRITE TARGET: a draft under review/PP-NNN/patches/. The store,
-#      tei/patches/, is entered only through `tei patch --commit`, which checks
+#      tei/patches/, is entered only through `ruling patch --commit`, which checks
 #      the draft first; a file written there directly would skip the check.
 #   3. A MODEL NAMES ITSELF. `--by ed` would draft at a human's rank, and the
 #      store reads `ed` as ratified.
@@ -20,7 +20,7 @@
 # every call of a batch.
 #
 # What this hook CANNOT check: which page is this agent's, or that a draft's
-# structure is what the scan sets. `tei patch` checks the text; the editor, the
+# structure is what the scan sets. `ruling patch` checks the text; the editor, the
 # reading.
 
 INPUT=$(cat)
@@ -48,7 +48,7 @@ case "$TOOL" in
       *..*) ;;
       */review/[0-9]-[0-9][0-9][0-9]/patches/*.xml) allow "structure patcher writing a draft" ;;
     esac
-    echo "Blocked: you write drafts, review/PP-NNN/patches/<first>.xml, and nothing else. A draft enters tei/patches/ through 'uv run harness tei patch PP-NNN --commit', which checks it first. A word the scan sets differently, or an order the lines get wrong, is a finding for your report: gt/ is a human's." >&2
+    echo "Blocked: you write drafts, review/PP-NNN/patches/<first>.xml, and nothing else. A draft enters tei/patches/ through 'uv run harness ruling patch PP-NNN --commit', which checks it first. A word the scan sets differently, or an order the lines get wrong, is a finding for your report: gt/ is a human's." >&2
     exit 2 ;;
 esac
 
@@ -81,7 +81,7 @@ if [ -n "$BAD" ]; then
   exit 2
 fi
 
-if printf '%s' "$COMMAND" | grep -qE '^uv run harness (tei (patch|blocks)|ocr lines|reading (numbered|zoom)|verbs show)( |$)'; then
+if printf '%s' "$COMMAND" | grep -qE '^uv run harness (ruling (patch|open)|ocr lines|reading (numbered|zoom)|verbs show)( |$)'; then
   case "$COMMAND" in
     *--all*)
       echo "Blocked: no --all form of anything; you set the pages your prompt names, one at a time." >&2
@@ -90,11 +90,11 @@ if printf '%s' "$COMMAND" | grep -qE '^uv run harness (tei (patch|blocks)|ocr li
       echo "Blocked: a model names itself, --by model:NAME. 'ed' is a human's act, and the store reads it as ratified." >&2
       exit 2 ;;
     *--commit*)
-      printf '%s' "$COMMAND" | grep -qE '^uv run harness tei patch ' \
-        || { echo "Blocked: --commit is yours only on 'tei patch', which installs a draft after checking it." >&2; exit 2; } ;;
+      printf '%s' "$COMMAND" | grep -qE '^uv run harness ruling patch ' \
+        || { echo "Blocked: --commit is yours only on 'ruling patch', which installs a draft after checking it." >&2; exit 2; } ;;
   esac
   allow "structure patcher running a verb from its closed surface"
 fi
 
-echo "Blocked: your Bash surface is exactly: uv run harness {tei patch|blocks, ocr lines, reading numbered|zoom, verbs show}, one plain command, no --all. Everything else (generate, seam, rulings, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
+echo "Blocked: your Bash surface is exactly: uv run harness {ruling patch|open, ocr lines, reading numbered|zoom, verbs show}, one plain command, no --all. Everything else (generate, seam, rulings, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
 exit 2

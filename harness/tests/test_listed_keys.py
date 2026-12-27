@@ -42,15 +42,14 @@ def root(tmp_path):
 
 @pytest.mark.parametrize("argv, column", [
     (("reading", "counts", "native"), "form"),
-    (("lexicon", "pending", REF, "--batch", "1"), "form"),
+    (("ruling", "open", REF, "--kind", "word"), "form"),
     (("reading", "context", REF), "text"),
-    (("tei", "compounds", REF), "form"),
+    (("ruling", "open", REF, "--kind", "compound"), "form"),
     (("text", "show", REF, "--words"), "text"),
     (("entity", "show", "place:uelen"), "form")])
 def test_each_listed_form_has_its_key(root, capsys, argv, column):
-    if argv[:2] == ("tei", "compounds"):
-        main(["tei", "generate", REF, "--root", str(root)])
-    rows = [r for r in _rows(_json(capsys, root, *argv), column) if "key" in r]
+    rows = [{**r, "key": r.get("key", r.get("row"))}
+            for r in _rows(_json(capsys, root, *argv), column) if "key" in r or "row" in r]
     named = [r for r in rows if r["key"]]
     assert named
     for r in named:
@@ -64,9 +63,9 @@ def test_a_word_spelled_two_ways_has_a_key_for_each_in_a_pages_terms(root, capsy
 
 
 def test_a_line_copied_from_the_worklist_comes_back_as_printed(root, capsys):
-    doc = _json(capsys, root, "lexicon", "pending", REF, "--batch", "1")
-    text = next(r["occurrences"][0]["text"] for r in _rows(doc, "occurrences")
-                if isinstance(r["occurrences"], list))
+    from harness import questions as Q
+    text = Q.full("word", Q.ask(root, [REF], ("word",))["word"], root)[0][
+        "occurrences"][0]["text"]
     assert "{Uwe'len}" in text
     assert expand(text, root).text == nfd(" / ".join(LINES))
 
@@ -101,6 +100,6 @@ def test_a_word_a_line_end_broke_is_listed_as_its_row_names_it(tmp_path, capsys)
     """A row of `rulings/hyphen` names the word with its native letters by key."""
     (tmp_path / "config/marks.json").write_text((CHUKCHEE / "config/marks.json").read_text())
     small(tmp_path, nfd("They came to the reindeer keˊlet-"), nfd("vaˊɪrg̣ɪn in the spring."))
-    row, = _rows(_json(capsys, tmp_path, "text", "hyphens", REF), "write_as")
+    row, = _rows(_json(capsys, tmp_path, "ruling", "open", REF, "--kind", "hyphen"), "write_as")
     assert row["write_as"].startswith("{") and expand(row["write_as"], tmp_path).refused == []
     assert expand(row["write_as"], tmp_path).text == row["word"]

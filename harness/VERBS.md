@@ -20,7 +20,7 @@ folio is not derivable from the scan index.
 **Refs are plural.** `REF [REF ...]` everywhere, so a batch is one invocation
 rather than a shell loop. The actions that take one ref do so because the rest of
 the command names something on that page: `reading context` (the payload is one page's
-whole contract), `reading set` and `shift`, `tei erratum` and
+whole contract), `reading set` and `shift`, `ruling answer misprint` and
 `transpose`, `reading split`, `move`, `box`, `add` and `omit`, `leaf look`, `translation note`.
 A flag that names something only one page has — `--out`, `zones check --lines`,
 `reading set --path` — refuses a second ref rather than picking one.
@@ -235,7 +235,7 @@ check` and `tei validate` legitimately return 1 with a full payload.
 **Argument validation is the parser's.** Constrained values carry a closed
 choice set or a validator; a conditionally-required flag is required. Where two
 flags are contradictory the command **refuses** rather than preferring one —
-`--json` with `--toon`, `tei seam --continues` with `--fresh` — because
+`--json` with `--toon`, `reading answer --text` with `--dismiss` — because
 precedence standing in for rejection is what the one-tier CLI was retired for.
 A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
@@ -276,27 +276,27 @@ and the seam state.
 `gt/zones/`, `gt/ocr/` and every ruling store, rebuilt on every run and ignored by
 git (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). A
 judgement a page needs lives once, in a store keyed by what it judges; `tei
-blocks` and `tei rulings` are the worklist and the check over those stores.
+blocks` and `ruling check` are the worklist and the check over those stores.
 Structure no kind name carries — a table, verse — is a patch in `tei/patches/`
-(`tei patch`).
+(`ruling patch`).
 
 ### tei generate [REF ...]
 **Does** builds the edition's TEI page into `tei/`, by rule — the join of the stores, which no one edits afterwards (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). Paragraph boundaries from the keyed `MainZone-P`/`MainZone-Continued` labels and from nothing else; `<pb n>` from the running title's folio; each ToC heading the printed folio opens here, and whose title a block prints at its front, marked `<milestone unit n resp="#mz">`; apparatus zones and caption lines dropped; a `DiscardZone` (printed, not transcribed) as `<gap reason="not transcribed" unit="line" quantity="N"/>`, closing the paragraph; `MarginTextZone-Notes` split at its printed markers, each note emitted at the foot with its `@n` and each printed marker in the prose wrapped in `<ref type="note" n resp="#mz">`; figures emitted as `<figure n><figDesc>` where their boxes sit; `MainZone-Quote` → `<quote>`; every ratified `tier1_terms` hit wrapped in place — where `rulings/language`, `rulings/language_here` or an alias rules its language, as `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>`, the language at its ruling's rank and the adjudicated glyphs at `#gt`, which `validate` re-derives from `gt/ocr/`; where nothing rules it, as `<foreign index="N">…</foreign>`, the language absent; every printed cross-reference marked as `<ref type n cRef resp="#mz">` over the numeral alone.
 **Reads** `gt/ocr/` (its lines in the order they are read), `gt/zones/`, `gt/lines/`, `gt/fig/` (geometry and captions both) — or `llm/`'s copy of the text, zones or figures where the text's manifest publishes them unreviewed — `edition/toc.json`, `edition/authorities.json`, `rulings/figure_number`, `data/opens.json` (the measured opening), the editor's rulings in `rulings/hyphen`, `rulings/note_runover`, `rulings/band`, `rulings/page_join`, `rulings/misprint`, `rulings/line_swap` and `rulings/entity_link` (`harness/rulings.py`), `tei/patches/`, the keying rules, the entity and lexicon stores and the languages (`rulings/language`, `rulings/language_here`, `rulings/compound`), how the book prints a reference (`rulings/reference_pattern`) — none of them derived, and no raster.
 **Writes** `tei/chukchi-PP-NNN.xml` — derived, gitignored — wherever the page built differs from the file on disk; `written: false, why: unchanged` where it does not.
 **Exit** 1 when any page could not be built, reported `written: false` with the verb that fixes it, the rest still built; 0 otherwise. `--all` is every page with text, so one whose zones are missing is refused by name; zones with no text yet are not asked for.
-**Note** **a full build ends with the rulings it never reached**, under `dead` and `moved` as `tei rulings` lists them: every page was just built, so it adds about a second. They leave the exit code alone, which is the build's; `tei rulings` is the gate. Not listed for named pages, nor where a page could not be built, since what only that page reaches would read as dead.
+**Note** **a full build ends with the rulings it never reached**, under `dead` and `moved` as `ruling check` lists them: every page was just built, so it adds about a second. They leave the exit code alone, which is the build's; `ruling check` is the gate. Not listed for named pages, nor where a page could not be built, since what only that page reaches would read as dead.
 **Note** **no `--commit`.** The conventions reserve it for the authored stores, and this writes a derived one: same inputs, same bytes. Nothing guards a page against regeneration, since nothing in it is anybody's work but the stores'.
 **Note** **a sweep reads the stores that are the same on every page once, not once a page.** `generate.Stores` carries them, and `build` constructs its own only when given none, so a single-page call is unchanged. Read per page, `entities.load` alone was 68% of a full sweep. `tei validate` does the same for `lookup.index` and the entity store: the loop hoisting its own invariant, never a cache.
 **Note** **it authors nothing the stores already hold, and guesses nothing they do not.** Every judgement it cannot make leaves a comment naming itself — `unresolved zone (MainZone-Other)` for the catch-all that holds headings, tables, verse and captions alike; a note whose marker reads nowhere in the prose or reads in two places. A comment is answered by a row in the store that judges it, never by editing the page.
 **Note** **a heading is linked by joining the ToC to the folio the page prints, and the folio only chooses which title to look for.** `edition/toc.json` prints which folio opens each heading, the running title prints which folio this is, and where a block then begins with that heading's own title — word-sequence equality, anchored at the front of the block, set off by the compositor's own mark (`TITLE. — `, or the line end) — three printed witnesses agree and the milestone is a rule's. 126 of the 128 headings the ToC opens on a generated page link this way, with **no ambiguous case at all**: scoping to the folio is what removes the three titles the book prints twice (`Names`, `Anui Fair`, `Taboos`), which matching against the whole ToC has nothing mechanical to choose between. Not the ToC window's `starts_here`, which is keyed to a *predicted* folio; this is the printed one, and even so the heading on the page is the whole of the evidence a heading is there. A page whose folio zones hold text and no arabic folio says `ToC join did not run`, which is a finding about this page's inputs and not about the book. A page with no folio zone at all prints none (`1-359`, the map's Explanatory Note). It gets a bare `<pb/>`, opens no heading and asks nothing: the zones and lines are human-checked, so the absence is their record.
 **Note** **a head may run into the next one on a bare period, and only then.** `2-129` prints `CEREMONIALS OF ASIATIC ESKIMO. Ceremonial of Kaˊcak. — Among`, a section head and its first subsection's in one breath. A period ends every sentence in the book, so it sets a head off only where another ToC entry for that folio follows at once, and the chain must close on a real mark (`state._next_head`); `Wars. They were frequent.` stays a sentence.
 **Note** **a block that is nothing but a heading stops being a reader's question.** `MainZone-Other`'s `rank: null` says the store cannot tell a heading from a table from verse from a caption, so the generator normally declines too — but where the join consumes the *whole* block, that question has a printed answer and the comment and the block both go. 14 blocks over the corpus. The printed text is not carried across beside the milestone: a page file is div-less, so `<milestone>` is TEI's heading here and it holds an id, not words — `edition/toc.json` holds the title and the reading view resolves it, which is why `stores.render`'s cache names the ToC among its inputs. The words are still in `gt/ocr/`, where the page's own words live.
-**Note** **a band the ToC leaves unresolved can be answered in `rulings/band`**, keyed by its first and last line `@ID` (`tei blocks` lists them). `quote` writes `<quote resp><p>…</p></quote>`, the shape `MainZone-Quote` writes; `paraphrase` the same with `type="indirect"`, for another author's matter in Bogoras's words, cited by a note; `attribution` writes `<p rend="attribution" resp>`, which the reading view leaves where the print sets it; `title` writes `<p><label type="title" resp>`, the work's own title where its text begins; `p` writes `<p resp>`; `heading` writes `<p><label type="heading" resp>`, the commentary heading's shape, since a div-less page has no mid-body `<head>`. In a translated text a ruled heading or title is still a translation unit: the band keeps the digest it had as a paragraph, and the reading view sets its English with the print behind the toggle. `@resp` is the ruling's rank: `#llm` proposed, `#gt` ratified, which `tei validate` re-derives from the store. A table, a gloss list and verse have no kind: their rows, entries and lines are a reading of the scan, and a structure patch's (`tei patch`).
+**Note** **a band the ToC leaves unresolved can be answered in `rulings/band`**, keyed by its first and last line `@ID` (`ruling open --kind band` lists them). `quote` writes `<quote resp><p>…</p></quote>`, the shape `MainZone-Quote` writes; `paraphrase` the same with `type="indirect"`, for another author's matter in Bogoras's words, cited by a note; `attribution` writes `<p rend="attribution" resp>`, which the reading view leaves where the print sets it; `title` writes `<p><label type="title" resp>`, the work's own title where its text begins; `p` writes `<p resp>`; `heading` writes `<p><label type="heading" resp>`, the commentary heading's shape, since a div-less page has no mid-body `<head>`. In a translated text a ruled heading or title is still a translation unit: the band keeps the digest it had as a paragraph, and the reading view sets its English with the print behind the toggle. `@resp` is the ruling's rank: `#llm` proposed, `#gt` ratified, which `tei validate` re-derives from the store. A table, a gloss list and verse have no kind: their rows, entries and lines are a reading of the scan, and a structure patch's (`ruling patch`).
 **Note** **a head the printer ran into its paragraph is marked `<label>` where it stands, and carries no `@rend`.** The book sets its two deeper levels run-in (`SEAL-HUNTING. — The Maritime Chukchee …`), so those words *are* on the page and the milestone beside them renders as a bare anchor rather than setting the heading twice. The label says which words are the head — the boundary the join already found — and nothing about how they look: this reads no raster, so naming small caps or italics would be asserting the print off the ToC's level. How each of the four levels sets is `edition.css`'s, keyed on the milestone's `@unit`, and which of the two shapes arrived is in the markup rather than in the level, so a chapter head the compositor happened to run in still comes out right.
 **Note** **an expected heading that is not printed is a named question, and it names its cause.** `expected milestone for chVIII (Food) not found on this page` says the ToC opens it at the folio this page prints and no block begins with its title. Where the head *is* in `gt/ocr/` on a line no band covers, the comment says that instead and sends the reader to `harness zones edit` — 2 of the corpus's 2 refusals are that, and both are findings about `gt/zones/` rather than about the page.
 **Note** **a `Continued` band joins the paragraph above it.** Both labels used to map to `p` with a block per band, so a paragraph running across a band boundary came out broken mid-sentence — 15 of them over the 274 generated pages. The other 213 `Continued` bands are page-initial and still open a `<p>`, there being nothing above them on their own page to join. A figure whose box falls inside a paragraph is emitted *after* it for the same reason the merge exists.
-**Note** **the seam is written by rule, on both pages.** `generate.seam_verdict` judges each gap: the first line's measured indent (`data/opens.json`) and the zone label, where they agree; the label alone where it says `fresh`; `rulings/page_join` where they do not settle it. A `continued` gap sets `@part` — `F` on this page's first flow element, `I` on the previous text page's last, `M` where one element does both — stepping over a footnote or figure at the foot and over a leaf ruled not a text page between the two. A gap nothing settles writes nothing and is on `tei gaps`.
+**Note** **the seam is written by rule, on both pages.** `generate.seam_verdict` judges each gap: the first line's measured indent (`data/opens.json`) and the zone label, where they agree; the label alone where it says `fresh`; `rulings/page_join` where they do not settle it. A `continued` gap sets `@part` — `F` on this page's first flow element, `I` on the previous text page's last, `M` where one element does both — stepping over a footnote or figure at the foot and over a leaf ruled not a text page between the two. A gap nothing settles writes nothing and is on `ruling open --kind page_join`.
 **Note** **the footnote rules are the printer's marks, so the generator applies them.** A note begins where its superscript is set and anchors where the same character stands in the body: character identity, not inference. `@n` is the digit (`¹` → `n="1"`), the glyph and any thin space before it are consumed since the element stands in for the marker, and 241 of the corpus's 250 notes place this way. The 9 that do not are the refusals — a marker that reads nowhere, or in more than one place — and each says which.
 
 **Note** **a note begins at its marker, and a line head is not the only place the printer sets one.** Where two notes are short the compositor runs them onto one line, and cutting at line heads only lost three of them — `2-018`, `2-038`, `2-056`. Nothing said so, which is what made it worth fixing over the other note faults: the second note's words stayed inside the first's element, the body's `²` was left plain because no note existed for it, and `validate` compared marks against notes with both sides missing the same note. A page that had lost a footnote read exactly like a page that never printed one. An interior marker carries a second witness the head cut does not need — whitespace on both sides *and* a digit exactly one more than the note currently open — because a mid-line superscript can be a figure's locant. It cuts on 3 pages and nowhere else.
@@ -305,94 +305,16 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 **Note** **the 1900 *Materials*' references to its own texts are marked too**: `type="text"` over the numeral of `№ 57` (and each of `№№ 2, 3, 18—20`), and `type="commentary"` over the `12` of `№ 4, прим. 12`, scoped `cRef="№ 4"` as a plate scopes a figure, since every text numbers its notes from 1. A `№` after a volume (`т. X, № 3`, `Tome III, №10`) is a journal issue and is not marked, nor a number past three digits (`№8712`, a document's); neither is the `стр.` after a text, a line in Section I and a folio in II–III. Both resolve through `/text/{n}` (`docs/edition.md`).
 **Note** **a figure is placed by its box, and the placement stands.** The box puts the figure on the right part of the right page; where the prose says "(Fig. 87, a)" is a `<ref type="figure">` the generator marks and the reading view resolves, so the two facts are recorded apart.
 **Note** **a cited name is linked to the work, on the printed citation form.** `Nelson` is a man and a book and the entity store says so, which is why `auto_forms` withholds a link to either. A page locator attached to a name is what a citation is, so `Nelson, pp. 27, 28` resolves to `source:nelson-1899`, and `Nelson. Fig. 22, b, shows a sled` links to `disambig:nelson` — the card listing both, which a form several entries claim gets on the first occurrence of each spelling on a page (`docs/edition.md`, "A contested form links to its disambiguation"). A cited occurrence does not spend that link. Two human-keyed tables must agree — `Authorities Quoted`'s printed sigla, and the `authority:` on a `source:` entry — and the work has to be an entity that already claims the form, so the rule chooses among the store's claims and never adds one. 123 citations resolve, 181 mentions stay prose, 5 refuse because the page prints a discriminator the store does not match. `harness/citations.py`, re-derived by `validate`.
-**Note** **the compositor's hyphen is closed where the corpus itself accounts for it**, and `hyphens_closed`/`hyphens_open` are the count. The text settles each word cut by a line end by how the book sets it elsewhere, then by a dictionary; what neither settles is asked about, and `rulings/hyphen` answers it (`text hyphens` lists them). A form in native notation is never closed by rule. `docs/text.md` has the steps, `docs/decisions.md` the measurement.
+**Note** **the compositor's hyphen is closed where the corpus itself accounts for it**, and `hyphens_closed`/`hyphens_open` are the count. The text settles each word cut by a line end by how the book sets it elsewhere, then by a dictionary; what neither settles is asked about, and `rulings/hyphen` answers it (`ruling open --kind hyphen` lists them). A form in native notation is never closed by rule. `docs/text.md` has the steps, `docs/decisions.md` the measurement.
 **Note** **a name the compositor broke across a line is linked like any other.** A hyphen the store lacks sitting *mid-line* is still a candidate, and its comment names the two things it can be. `docs/edition.md` has the reasoning.
 **Note** **a cross-reference is marked here rather than found at serve time**, and it is the same act as an entity link: a rule reads printed text, applies a store a human keyed, and stamps `#mz` on what it wrote, which `validate` re-derives on every run. Scanned out of the served HTML, nothing would check it — and the failure it can produce is a *working* link to the wrong picture, the book restarting its figure numbering at 1 on every plate. What the mark holds is the scan (`@type`, `@n`, and the scoping `@cRef`) and never the resolution: which picture a number names is a join over `gt/fig/`, which moves. Another author's plate is not marked at all, on `edition/authorities.json`'s own names — `Sauer, Plate XIV` collides with this book's Plate XIV outright.
 
 **Note** **a page cross-reference is scanned on the deictic, not on the locator**, and it is the one kind that has to prove itself before the guard rather than after. 268 page locators are printed across the generated corpus and only about a quarter are this book's — the rest close a citation, and `p. 24` carries nothing for the authority guard to read: scanned permissively, 155 of the 268 survived it, and every survivor would have opened a real leaf of this book under prose that reads correctly there. So the *construction* is matched — a cue (`See`, `Compare`, `cf.`) opening its own clause and reaching the locator with nothing between — and anything richer prints plain, including page references that are this book's (`See Fig. 110, p. 190`, `Compare the Oˊnmɪlɪn Group, p. 26`). 71 marked, `type="page"` and no `@cRef`, resolving through `apparatus.folio_index` at serve time as every other folio link does. The cue is the book's own, the `page` rows of `rulings/reference_pattern`; `docs/edition.md` has the measurement and the two near-misses that shaped it.
-**Note** **the `opens:` witness is transcribed, never derived from the label.** `zones opens --commit` measures the first prose line's indent off the raster into `data/opens.json` with the `gt/zones` digest it measured against, and this writes it after `<pb>` as `<!-- opens: VALUE (measured off the raster: data/opens.json) -->`. Deriving it from the zone label would leave `tei seam` comparing a value with itself; the label goes in as `<!-- zone-opens: … -->`, the *other* witness. A page never measured, or re-keyed since, gets no `opens:` and a comment saying so, and `validate` refuses it — a stale measurement would stand beside the label as a second opinion it no longer is.
+**Note** **the `opens:` witness is transcribed, never derived from the label.** `zones opens --commit` measures the first prose line's indent off the raster into `data/opens.json` with the `gt/zones` digest it measured against, and this writes it after `<pb>` as `<!-- opens: VALUE (measured off the raster: data/opens.json) -->`. Deriving it from the zone label would leave `ruling answer page_join` comparing a value with itself; the label goes in as `<!-- zone-opens: … -->`, the *other* witness. A page never measured, or re-keyed since, gets no `opens:` and a comment saying so, and `validate` refuses it — a stale measurement would stand beside the label as a second opinion it no longer is.
 **Note** **a lang-less `<foreign>` is deliberate and is a `validate` error.** `tier1_terms` is a floor over inventory marks with no language awareness — it fires on a German surname carrying a combining diaeresis exactly as on a Chukchee form — so naming a language would be inferring one from the shape of a word. The wrap says only "a ratified token sits here", and the gate turns each into a question with two answers: rule the form's language (`ruling add`) and the generator writes the adjudicated glyphs at `#gt`, or rule it `none` because it was never a foreign form.
 **Note** **the page is a pure function of the tracked stores, and reads no raster.** `zones.paragraph_starts` reads first-line indents off the scan and used to split a keyed band it read as holding two paragraphs — a measurement adding structure on top of a human's assertion, in a file that recorded no difference between them; on `1-160` a speck of dirt in the gutter took the page's margin, every line then measured as indented, and 20 paragraphs appeared the keying never had. Reporting them as comments instead of cutting failed the same test one level up: every finding that check makes is answered by editing `gt/zones/`, so a ruling had nowhere to live and returned on every run, and the generated page depended on a derived, untracked tree — a fresh clone built *different TEI* from identical stores. The check is `zones paragraphs` now. What is left here depends on the tracked stores **Reads** lists and nothing else, so the same inputs give the same bytes.
 ```
 --all     every page with text, one whose zones are missing refused by name
---root --json --toon --pager
-```
-
-### tei blocks [REF ...]
-**Does** two lists, the layout agent's. `bands`: the `MainZone-Other` bands no ruling answers, each with its `ref`, the `first` and `last` line `@ID`, the `seen` hash, how many lines it sets, whether a ToC milestone stands at its front, its text with ` / ` at each line end, and `small`, whether its lines stand as close as an extract's small type: under 0.88 of the step between the lines of body type on the nearest pages, blank for a single line. These are what a `band` row is written against (`ruling add`). `notes with no marker`: each foot-text with no number or star at its head, by its first `line`, which a `note_runover` row names where the note runs on from the page before.
-**Reads** every store `tei generate` reads.
-**Writes** —
-**Exit** always 0.
-**Note** **the generator's own list.** Each page is built in memory and every band left unresolved is recorded at the point the `unresolved zone` comment would be written, through the same `generate.block_anchor` the ruling is looked up by. A second derivation could disagree about which lines a band sets. A band the ToC resolved, or a ruling answers, is not here.
-**Note** **the anchor is the band's two end lines**, which `gt/ocr/` never renumbers: re-cut the band in `zones edit` and the ruling applies to nothing, and the band is back on this list. `seen` hashes the band's line `@ID`s and their own text, before the hyphen join, which reads other pages. It is a juncture and not an anchor: a ruling whose band's `seen` has moved still applies, and `tei rulings` lists it under `moved`.
-```
---all     every page holding both gt/ocr/ and gt/zones/
---root --json --toon --pager
-```
-
-### tei compounds [REF ...]
-**Does** lists the first pass over compounds the print sets half in English (`keˊlᴇ-husband`, `Dog-kavraˊlɪt`): every hyphenated Tier-1 form with a part the English lexicon holds, which `rulings/compound` does not rule yet, with how often it stands, the English-looking part and the pages. A row there names the non-native part, a hyphen-joined prefix or suffix, and `tier1_terms` cuts the handle to the rest, so the page, the language rulings and the lexicon all see the native form. A row whose non-native part is `none` records a compound read as wholly native.
-**Reads** `gt/ocr/`, `rulings/compound`, the English lexicon.
-**Writes** —
-**Exit** always 0.
-**Note** **a flag, not a verdict.** Chukchi has `ran` ("house"), `not` ("land"), `Ot`, `kama`: of the first 39 flagged, 12 were half English. Which part is English is a reading of the sentence, and the row is the reading's record.
-```
---all     every generated page
---root --json --toon --pager
-```
-
-### tei patch [REF ...]
-**Does** lists every `MainZone-Other` band a structure patch could set — each one no block ruling answers — with its anchor (`ref`, `first`, `last`, `seen`), its patch in `tei/patches/` if any and what the generator did with it (`state`: `spliced`, `refused: …`, `none`), and its draft in `review/PP-NNN/patches/` if any, checked as the store would check it (`check`: `ok`, `malformed: …`, `refused: …`, `stale: …` where the band has moved under the draft since it was written). `--by` writes a skeleton draft for each band holding neither a spliced patch nor a draft: the band's anchor at the rank `--by` implies, and its text as the generator builds it in one `<p>` — which the store refuses, so a skeleton nobody edited cannot be installed; for a refused patch, a copy of its file to revise. `--commit` installs each draft whose check is `ok` and removes it from `review/`.
-**Reads** `tei/patches/`, `review/PP-NNN/patches/`, and every store `tei generate` reads.
-**Writes** drafts in `review/PP-NNN/patches/` (ignored), with `--by` — a bare skeleton the band has moved under is drafted again, an edited draft is left and reported `stale`; `tei/patches/<first>.xml`, with `--commit`.
-**Exit** 1 when a draft's check fails, or a patch in `tei/patches/` does not load; 0 otherwise.
-**Note** **a patch says where the band's text breaks, never what it says.** `patch.splice` lays the generator's own marked-up text — Tier-1 forms, entity links, figure references, a run-in head — into the patch's elements and keeps none of the patch's characters. It refuses where the patch's text, whitespace aside, is not the band's in order (a word is `gt/ocr/`'s to correct, and so is an order: `reading move`), and where something the generator marked would be cut in two by a cell. Note markers are wrapped afterwards, in whatever cell they fall.
-**Note** **what a patch may hold**: at its top `table`, `list`, `lg`, `sp` or `closer`, with `p` or `quote` beside them and at least one of the five, since a band that is only paragraphs is a `rulings/band` row; inside, `row cell head item label l speaker trailer signed dateline p quote seg`, with only `@n @type @rend @role @rows @cols`, and `@xml:id @corresp` on a `seg` alone. Those two are an interlinear text's alignment (`<lg type="interlinear">`, `3-135`): a gloss `<seg corresp="#w4">` points at the source word `<seg xml:id="w4">` it is printed under. The ids are the patch's own, plain names each used once and each pointed at. The splice prefixes them with the patch's file, and the generator mints the page's positional `seg-PP-NNN-k` on the finished page (`ids`), pointers with them. The text stays in printed order. No `@resp` or `@source`: the generator writes each top-level element at the patch's rank (`#llm` proposed, `#gt` ratified) naming its file, and `tei validate` re-derives both. A model's draft enters at `proposed`; a human ratifies by changing the word in the file.
-```
---by WHO  write a skeleton draft for each band holding neither a spliced patch nor a draft, as `ed` or `model:NAME` — a refused patch's file is copied for revision [none]
---commit  install each draft that passes into tei/patches/ and remove it from review/; a model's at proposed only
---all     every page holding both gt/ocr/ and gt/zones/
---root --json --toon --pager
-```
-
-### tei erratum REF
-**Does** corrects one of the source's own misprints, as the editor: a row in `rulings/misprint` keyed by the page, the line's ALTO `@ID` (`--line`) and the printed string (`--printed`), at `ratified`. The generator keeps the print in `<sic>`, with every span the rule set inside it, refuses a row touching a Tier-1 form unless it is the editor’s and corrects that one word whole, and sets the correction beside it in `<corr resp>` at the row's rank; the reading view shows the correction with a lettered note at the foot giving the print. Without `--line`, lists the page's lines that print the string, with their `@ID`, index, how many times each prints it and its text — the row's anchor, found. **A line is read as the edition sets it**, the text the generator matches the row against: a word broken across a line end is whole on the line it starts on, so `1-031`'s «спу-» / «скающемся» is ruled on the first line as «спускающемся».
-**Reads** `gt/ocr/`, the rulings database, and every store `tei generate` reads to set a page's lines.
-**Writes** the rulings database, table `misprint`, under `--commit`.
-**Exit** 0; 2 where the line does not print the string exactly once, or the row is malformed.
-**Note** **a misprint is not a misread, and not a damaged sort either.** What the recognizer got wrong is a `gt/ocr/` correction, and so is a letter the type wore down: `1-046`'s "reguiarly" was an abraded l whose damage reads as a dot, and `gt/` keys the letter the sort is. `gt/` keeps what the page prints; this corrects what Bogoras's compositor got wrong, and never deletes it. A row whose line no longer prints its string reaches nothing, and `tei rulings` reports it as an error, for the override's reason: the misprint would read as printed and nothing would ask about it again. A model's correction is a row at `proposed`, written into the table; this verb writes the editor's.
-```
---printed TEXT    the string as the page prints it; it must stand once on the line
---line ID         the line's ALTO @ID; omitted, the lines printing the string are listed [none]
---corrected TEXT  what it should read; required with --line
---note TEXT       why, for the editor; the reader sees the print, not this [none]
---commit          write rulings/misprint; without it, report what would change
---root --json --toon --pager
-```
-
-### tei transpose REF
-**Does** rules, as the editor, that the print sets two consecutive lines the wrong way round: a row in `rulings/line_swap` keyed by the page and the two lines' ALTO `@ID`s, `--first` the line the print sets above and `--second` the one below, which the text reads first, at `ratified`. The page keeps the print's order, each line in a `<seg type="transposed">`, and a `<listTranspose>` gives the reading order at the row's rank (TEI's `<transpose>`, an ordered list of pointers); the reading view sets the two in that order, with a lettered note in the errata's sequence giving the print's.
-**Reads** `gt/ocr/`, the rulings database.
-**Writes** the rulings database, table `line_swap`, under `--commit`.
-**Exit** 0; 2 where the page has no such line, the second is not the line after the first, or the row is malformed.
-**Note** **the print's order is kept, and is not an erratum.** `gt/ocr/` keys the page as the compositor set it, and the page does too; what the edition adds is a statement of the order the sense needs, which a reader can check against the scan. An erratum corrects a string on one line and cannot say this: `1-349`'s two lines, «двойную кукашку…» set above «вышла. Самый сильный…», read only the other way round, where all three seams close (`замужъ / вышла`, `носитъ / двойную кукашку`, `онъ / пришелъ`).
-**Note** **two consecutive lines of one block, and no markup across either edge**: a swap of anything else is not a transposition of two lines, and a segment would cut a span that crosses its edge. The generator refuses either, and the row is dead, an error for an erratum's reason: the lines read as printed and nothing on the page asks again.
-```
---first ID    the ALTO @ID of the line the print sets above
---second ID   the ALTO @ID of the line the print sets below it, which the text reads first
---note TEXT   why, for the editor [none]
---commit      write rulings/line_swap; without it, report what would change
---root --json --toon --pager
-```
-
-### tei rulings
-**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, a spelling ruled as printed its line no longer prints, a figure number whose box is gone, an occurrence ruling no unlinked hit of its form starts on its line, or one naming an entry for a form inside a longer native name. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
-**Reads** `rulings/hyphen`, `rulings/note_runover`, `rulings/band`, `rulings/page_join`, `rulings/misprint`, `rulings/line_swap`, `rulings/entity_link`, `rulings/language`, `rulings/language_here`, `rulings/reference_pattern`, `rulings/as_printed`, `rulings/figure_number`, `tei/patches/`, and every store `tei generate` reads.
-**Writes** —
-**Exit** 1 on a dead override, erratum, transposition or figure number, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
-**Note** **the generator is the witness of "applies".** Every generatable page is built in memory with a collector, and a ruling is live where the rule that reads it reached it. A second derivation of the same question here could agree with itself and not with the page. That is also why it takes no refs: a ruling is consulted on whichever page reaches it, and a narrower scope would read live rows as dead.
-**Note** **what a dead row costs decides whether it gates.** A dead hyphen, note or form row applies to nothing, and its question comes back on its own: `lexicon pending` lists the form again, the note comment returns. **A dead override does not ask again — it answers differently**, because lookup falls through to the form table, which is the answer the override was written to correct. That exits 1.
-```
 --root --json --toon --pager
 ```
 
@@ -433,37 +355,6 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 **Exit** always 0.
 ```
 --all     every page in tei/
---root --json --toon --pager
-```
-
-### tei gaps [REF ...]
-**Does** lists the gaps between text pages that no verdict settles: per gap, the page after it (`ref`), its predecessor (`prev`, stepping over leaves ruled not a text page), the measured first-line indent (`opens`, and what it `means`), and the zone label (`label`). A gap is settled where the two witnesses agree, where the label alone says `fresh`, or where `rulings/page_join` rules it; these are the rest. **A page opening on a `MainZone-Other` band ruled as flow** — a `rulings/band` kind other than `heading`/`title`, or a patch — has no label witness, since it may continue an element of the same kind on the page before (`rulings/band`'s convention), so its gap is always here until ruled.
-**Reads** `gt/ocr/`, `gt/zones/` and its split lists, `data/opens.json`, `rulings/page_join`, `rulings/band`, `tei/patches/`; under `--edges`, every store `tei generate` reads.
-**Writes** —
-**Exit** always 0.
-**Note** **one rule with the generator**: each row is `generate.seam_verdict` answering "unsettled", the same function the generator writes `@part` from. The label alone may say `fresh`, which is what an unwritten seam means anyway; it may not alone say `continued`, which writes markup on two pages.
-**Note** **`--edges` is the census of what stands either side of every gap, settled or not**: the band the page before closes on (`prev_closes`) and the page after opens on (`opens_on`), the verdict and its `basis`, and `witnessed`, false where either side is a band the witnesses do not read. A prose band is its label; a `MainZone-Other` band is what the generator resolved it to — a `rulings/band` kind, `heading` by the ToC, `patch`, `unresolved`. It exists because the witnesses skip an Other band: `zones opens` reads no indent off one, and the label witness reads the first prose band *below* it, so a page opening on a quotation's continuation is judged by the paragraph after the quotation and comes out `fresh` by the label alone, settled and never listed above. Built in memory, each named page with its predecessor (`rulings.seam_edges`, off `Consulted.edges`), so it is slower than the bare list.
-```
---all     every page holding both gt/ocr/ and gt/zones/
---edges   instead, every gap with the bands either side, the verdict and its basis [off]
---root --json --toon --pager
-```
-**Emits** under `--edges`: `ref`, `prev`, `prev_closes`, `opens_on`, `witnessed`, `verdict`, `basis`.
-
-### tei seam REF [REF ...]
-**Does** rules whether an element runs across the gap *before* this page, as a row in `rulings/page_join` — for a gap `tei gaps` lists, or to overrule the witnesses. The generator writes the seam on both sides from the ruling: `@part` on a paragraph; on a `<quote>`, `<list>` or `<table>`, none of them in `att.fragmentable`, `@next` on the half before the gap and `xml:id` on the half after it.
-**Note** **two questions, three answers.** Does the element run across, and does its unit — a quotation's paragraph, a list's item, a table's row? `--continues` is yes to both (mid-sentence, mid-entry), `--resumes` yes and no (a list going on at its next item, a quotation at a new paragraph), `--fresh` no. No witness reads a container, so `resumes` is a ruling's alone. Under `continues` the unit is parted or linked the way its container is; under `resumes` only the container is linked. The convention behind a linked container is `rulings/band`'s: the same kind on both pages, each page stating its own half.
-**Reads** the text either side of the gap, the rulings database.
-**Writes** the rulings database, table `page_join`, under `--commit`.
-**Exit** 0; 2 on a usage error, including a ruling with no `--note`.
-**Note** **it writes a ruling, not a page.** Every page is the generator's, and an edit to one would not survive the next run. A ruling overrides the witnesses, so it says why; `by` is `ed`.
-**Note** **no `--all`**: `--continues`/`--resumes`/`--fresh` is an assertion about *this* seam, and a corpus-wide "everything continues" is not a claim anyone could mean. Several refs each get their own ruling, the flag applying to each.
-```
---continues  an element carries across: this page opens mid-element                  } required,
---resumes    an element carries across and this page opens a new unit of it         } exclusive
---fresh      clean break: this page opens a new element                              }
---note TEXT  why — a ruling overrides the witnesses, so it says what the page shows; required
---commit     write rulings/page_join [off]
 --root --json --toon --pager
 ```
 
@@ -527,15 +418,6 @@ PATTERN                a Python regular expression
 **Does** the gate: puts each page's words back and compares them with its lines, so that every character printed is claimed once, in order. Lists every correction and transposition that could not be applied.
 **Reads** `gt/ocr/`, `gt/zones/`, `gt/fig/` (`llm/` where the text publishes it), `gt/lines/`, `rulings/`, the dictionaries, the entity names. **Writes** —. **Exit** 0 clean / 1 on a character unaccounted for or a correction refused.
 **Note** reads the whole book even for one page: how the book spells a word elsewhere decides a line-end hyphen. Seconds, not milliseconds.
-```
---all  every page with a text
---root --json --toon --pager
-```
-
-### text hyphens [PP-NNN ...]
-**Does** the words a line end broke whose hyphen nothing has settled, each with how the workspace's books print its two halves elsewhere: the evidence for a row in `rulings/hyphen`. `whole` is the word itself, joined or hyphenated; `first_*` the words its first half opens, `last_*` those its second half ends; `other_book` the word in the other text's notation, where `config/counterpart.json` maps one; `native` a word in the book's notation, whose hyphen no rule may close. `write_as` is the word as a row names it, its native letters by key.
-**Reads** what `text check` reads, for every text of the workspace. **Writes** —. **Exit** always 0.
-**Note** only words no line end cut are counted, so no break is evidence for another, and a half under three letters is not looked for. **It decides nothing**: a set word (`новорожденный`) is weaker evidence than a free formation (`ново-надѣтой`), and where the books set both the hyphen stays as printed (the editor, 2026-12-26).
 ```
 --all  every page with a text
 --root --json --toon --pager
@@ -1054,7 +936,7 @@ It then lists one word spelled two ways across ground truth — the corpus-wide,
 
 **Where the book itself sets a word two ways, each spelling takes an `as_printed` row** (`ruling add`), and a reason with it. A row is about one line, unless its line is blank, which rules the spelling for the whole book: leave the line in for a word that could be mis-keyed where nobody has looked, which is what this arm is for. A row counts once someone other than its writer has read it over.
 
-A row ruled on every line it stands on, or for the whole book, is **kept and flagged** (`exempt: true`, carrying its `note`), never dropped. A ruling whose line no longer prints its form is `tei rulings`' to list. A caption is a line too, `fig:002`, ruled on as `fig:2-030/002`.
+A row ruled on every line it stands on, or for the whole book, is **kept and flagged** (`exempt: true`, carrying its `note`), never dropped. A ruling whose line no longer prints its form is `ruling check`' to list. A caption is a line too, `fig:002`, ruled on as `fig:2-030/002`.
 
 **`reading check --pool` consults none of this, deliberately.** A conflict in a proposal is a *reader's* disagreement, and `proposal.json` is a record of what someone wrote — never rewritten after adjudication, because `edited` is computed against it. There is nothing there to silence: the conflict is the measurement. Only a conflict in ground truth is a claim about the corpus, and only that can be ruled on.
 
@@ -1725,18 +1607,6 @@ entry.
 --root --json --toon --pager
 ```
 
-### lexicon pending [REF ...]
-**Does** the word agent's worklist, by word: every Tier-1 word on the named pages, their captions and a plate's included, of which something is left to say. Its language: no `language` row, no `language_here` row on that line and no ratified single-language alias has it (`lang` blank). Its meaning: it is native and the dictionary says nothing of it, on its row or its `word`'s. Or a page's reader noted it as saying something the rows lack (`said`, on that line: a language, a meaning, a breakdown). Each comes with what is held of it, and every line it stands on: two lines either side, the page, the line's ALTO `@ID` and the chapter. In the order the words first occur, cut into batches of `--size`. Under `--batch`, each word also has `alike`: the dictionary words spelt most like it, marks and case dropped.
-**Reads** the book's text, unreviewed pages too, `gt/fig/`, `review/PP-NNN/proposal.json`, the entity store, `edition/toc.json`, and the rulings database: a round's rows count at once. **Writes** — **Exit** 0.
-**Note** **by word, because the question is the word's.** Three quarters of the untagged forms are set once, and where a form recurs its reader sees every context at once, which is also how a form set in two languages shows itself, and why each occurrence carries the line a `language_here` row would be keyed by. A spelling is listed under its word, its occurrences joined to the word's with the `spelling` each is. A phrase row (several words) is found by its words in order over the page's lines and placed on the line it opens, since no handle is ever a phrase. A name the entity store gives a language is not asked about: its entry says what it is.
-**Note** **what a reader noted counts as held once its words are**: a language by its code, a meaning or a breakdown by its words standing somewhere in the row's gloss or description. A word listed for that alone may need nothing.
-```
---all      every page with a text, and every leaf with a caption
---size N   words per batch [20]
---batch K  emit batch K's words, 1-based [none — the summary alone, which counts them all]
---root --json --toon --pager
-```
-
 ### lexicon show FORM...
 **Does** whole records, the editor's note included.
 **Reads** `edition/lexicon/`. **Writes** — **Exit** 0, or 2 if a named form is not in the store.
@@ -1826,7 +1696,8 @@ The rulings database, one for the workspace, in its `rulings/` (`harness/rulings
 every judgement about a book that `tei generate` joins, the book in every key, and the
 rounds of agents. Its tables: `language`, `dictionary`, `language_here`, `compound`,
 `entity_link`, `misprint`, `line_swap`, `band`, `hyphen`, `page_join`, `note_runover`,
-`as_printed`, `figure_number`, `editorial_note`, `reference_pattern`; what each says is `ruling about`. This reference writes a table as `rulings/language`.
+`as_printed`, `figure_number`, `editorial_note`, `reference_pattern`, and `doubt`, which is
+a question for the editor and no ruling; what each says is `ruling about`. This reference writes a table as `rulings/language`.
 **Everything reads the database**, in one query a run: a build keeps the rulings it started
 with, whoever writes meanwhile. Where there is no database everything that needs one stops.
 
@@ -1846,6 +1717,140 @@ of those named above. A ROW is what it judges, `/` between the parts, a form by 
 **One caller at a time.** Every action queues on a lock, so any number of agents may write at
 once and each waits its turn. From a second checkout of the repository, all write to the
 first one's database.
+
+### ruling open [REF ...]
+**Does** counts what the text of these pages leaves open for a ruling, a row a kind: how many questions, on how many pages, the first of them, and what is asked. Then how many rows are `doubted` (`ruling doubts`) and how many are `unread` (`ruling review`). With `--kind`, the questions themselves, each by the `row` its answer goes by.
+
+| kind | the question | its answer goes in |
+|---|---|---|
+| `band` | what a `MainZone-Other` band no ruling answers is: its first and last line, its text, `seen`, and `small`, whether its lines stand as close as an extract's small type (under 0.88 of the body's step on the nearest pages; blank for one line) | `band`, or a structure patch |
+| `page_join` | whether something runs across the turn before this page, where the measured indent of its first line (`opens`) and the zone label do not settle it | `page_join` |
+| `note_runover` | whether foot-text with no marker runs on from the page before | `note_runover` |
+| `compound` | which part of a hyphened native word that is also an English word is not native | `compound` |
+| `word` | what language a native word is in, what the book says it means, or, where a page's reader noted more than its rows hold, a second look (`wants`) | `language`, `dictionary` |
+| `hyphen` | whether the hyphen a line end left belongs to its word: with how the workspace's books print the word and its two halves away from a line end | `hyphen` |
+| `spelling` | whether a word no dictionary and no store has is what the book prints. No agent is sent these | `as_printed` |
+
+**Reads** every store `tei generate` reads, the book's text and captions, `review/PP-NNN/proposal.json`, and for `hyphen` every text of the workspace. **Writes** —. **Exit** 0.
+**Note** **each list is asked again on every run**, of the generator or of the detector whose question it is, so an answered question is gone from it and nothing keeps a second record. A band the ToC or a ruling resolved is not here; a turn is `generate.seam_verdict` answering "unsettled". **By word, because the question is the word's**: a spelling is asked about under its word, and a word whose dictionary row says, in its `note` alone, that the book says nothing of it is not asked about again unless a page's reader noted something.
+**Note** **a flag is not a verdict.** Chukchee has `ran` ("house"), `not` ("land"), `Ot`, `kama`: of the first 39 compounds listed 12 were half English. For a hyphen, a set word (`новорожденный`) is weaker evidence than a free formation (`ново-надѣтой`), and where the books set both the hyphen stays as printed (the editor, 2026-12-26).
+```
+--kind {band,page_join,note_runover,compound,word,hyphen,spelling}  list the questions of this kind, each by the name its answer goes by [counts]
+--all  every page with a text, and every leaf with a caption
+--root --json --toon --pager
+```
+
+### ruling queue ROUND [REF ...]
+**Does** cuts the open questions of these pages into batches for a new round of agents, and prints on stderr the prompt to send to each, one text for every agent of a kind. A `layout` batch is a run of about 20 pages, never parted at a turn that is asked about; a `word` batch is at most 20 words with every line each stands on, the hyphens shared out among them; both are kept short enough to be printed whole.
+**Reads** what `ruling open` reads. **Writes** with `--commit`: `review/_rounds/ROUND/`, ignored, and the round in the database. **Exit** 0; 1 where the round is queued already.
+**Note** **the batches are kept as they were cut**, so an agent may start at any time and has the questions it was meant to have. A question that another round has waiting or out is left to it, and counted on stderr. Any number of rounds may run at once.
+```
+--what TEXT  what the round is sent to do (required)
+--by WHO     whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
+--all        every page with a text, and every leaf with a caption
+--commit     open the round and queue it; report otherwise
+--root --json --toon --pager
+```
+
+### ruling claim ROUND {layout|word}
+**Does** takes the round's next batch, for the agent that runs it, and prints it whole: the file its rows are written in, the command that puts them in the database, and its questions, by kind. Every native form is named by its key.
+**Reads** and **Writes** `review/_rounds/ROUND/`. **Exit** 0; 1 where every batch is taken.
+```
+AGENT  layout, word
+--root --json --toon --pager
+```
+
+### ruling reconcile [ROUND]
+**Does** says what came back of a round: each batch `waiting`, `out` with an agent or `back`, how many questions it was given, how many are `open` still, and which are `left`. Then whether the round is finished: every batch back and every row read over. Without ROUND, every round, with how many of its rows stand, how many are unread and what went wrong in it.
+**Reads** the database, `review/_rounds/`, what `ruling open` reads. **Writes** with `--commit`, the faults or the release. **Exit** 0 where the round is finished; 1 where it is not. Bare, 0.
+**Note** a batch is back once `ruling add --round ROUND --commit` has taken in the file `ruling claim` named for it.
+```
+--faults TEXT  say what kept going wrong in the round
+--release      offer again each batch that was taken and has not come back, once its agent is known to be gone
+--commit       write the faults, or release; report otherwise
+--root --json --toon --pager
+```
+
+### ruling review [ROUND]
+**Does** a coordinator's reading of what a round wrote, row by row. Without `--answers`, hands over the next rows nobody has read, each with what it says and `at`, the places in the book it rests on: where its quote stands, and up to three places the form does. The doubtful come first, `look` saying why: a language left undetermined, a form tied to another as its spelling, a `ckt` ruling on a form with a letter rare among forms ruled Chukchee or beside another people's name, a quote more than three rows share. Questions, not verdicts.
+With `--answers`, takes in the coordinator's file, all of it or none:
+- `table | row | says`: `right`, or `drop` to take the row out;
+- a row that should say something else, in a table of its own kind (`ruling add` has the headers): it replaces the one there, and is read;
+- `about | named | answer | note`, a doubt: the row is left for the editor, and is read.
+
+**Reads** the database, the book's text. **Writes** the database, with `--commit`. **Exit** 0; 1 where an answer is refused, and then none is taken in; 2 for `--by ed`, whose yes is `ruling answer`.
+**Note** **a row nobody names stays unread**: nothing marks a round, or a table, at once. Nothing waits for it either, since an unread row is on the page meanwhile at `#llm`, and reading it over raises no rank. Nobody is handed, or may pass, a row they wrote; a coordinator on the model the agents ran on gives its name a suffix (`model:NAME/reads`). Never run by a dispatched agent.
+```
+--by WHO        who is reading, `model:NAME`. Nobody is handed a row they wrote (required)
+--answers FILE  what they say of the rows [none]
+--share K/N     this coordinator's part of the rows, where N read a round between them [1/1]
+--size N        how many rows to hand over [40]
+--commit        write the answers; report otherwise
+--root --json --toon --pager
+```
+
+### ruling twice
+**Does** has a random share of the words ruled again, by an agent that sees nothing of the first ruling, and says how many errors get past the coordinator. Drawn: `read_twice` in `project.json`, as a share of the words a model ruled and a coordinator has read; fixed by the word, so nobody can draw again. Reports how many are drawn, ruled `twice`, how many `differ`, how many of those the editor has yet to settle (`open`), and how often the first ruling was `wrong`.
+**Reads** the database, `data/rulings_twice.json`. **Writes** with `--commit`: once every batch is back, both rulings of each word in `data/rulings_twice.json` and a doubt for each difference; else, where none is out, a copy of the book under `scratch/` whose database lacks the drawn words, a round over them in it, and the prompt on stderr. **Exit** 0.
+**Note** two rulings differ in language, in the word they tie it to, or where neither gloss holds the other; how each describes a word is no difference. An error both make is not seen, so the rate is a floor.
+```
+--by WHO  what the second agents run on, `model:NAME`; wanted to lay a round out
+--commit  bring in the second rulings once every batch is back; where none is out, lay out a copy and print the prompt to send. Report otherwise
+--root --json --toon --pager
+```
+
+### ruling doubts
+**Does** lists what the agents and the coordinator leave for the editor, a row once: what `stands`, who made it and who has read it, what each of them would say and why (`said`), and the places it rests on. A row with nothing under `stands` has no ruling yet.
+**Reads** the database, the book's text. **Writes** —. **Exit** 0.
+```
+--root --json --toon --pager
+```
+
+### ruling answer TABLE ROW...
+**Does** the editor's answer, in any table. Bare, the rows are right as they stand, and `by` goes on saying who proposed each; with `--set` they say that, are the editor's, and are made where there was none. Whatever was doubted of a row goes with the answer. **The editor's word, never a dispatched agent's.** Examples:
+
+    ruling answer language "ke'let" --set lang=ckt
+    ruling answer page_join 1-100 --set ruling=continues --note "opens mid-sentence"
+    ruling answer misprint 1-101/teh --set corrected=the
+    ruling answer line_swap mz_1-349_l3/mz_1-349_l4
+
+**Reads** the database, the book's text. **Writes** the database, with `--commit`. **Exit** 0; 1 where any row is refused, and then none is written.
+**Note** **a misprint is what the compositor got wrong.** The page keeps the print in `<sic>` and sets the correction in `<corr>`. What a recognizer misread is a correction to `gt/ocr/`, and so is a letter the type wore down: `1-046`'s "reguiarly" is an abraded l. `printed` must stand once on its line, read as the edition sets it: a word broken over a line end is whole on the line it starts on. Named by its page, it is found where one line prints it, and otherwise the lines that do are listed.
+**Note** **a page turn has three answers**, for two questions: does the element run across, and does its unit, a quotation's paragraph, a list's item, a table's row? `continues` is yes to both, `resumes` yes and no, `fresh` no. It overrides what the page's own signs say, so it wants a note.
+**Note** **two swapped lines are two consecutive lines of one block**, `first` the one the print sets above. The page keeps the print's order and states the reading order beside it (`<listTranspose>`).
+```
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern, doubt
+--set COLUMN=VALUE  what a column should say; may be given several times. `ruling about TABLE` lists them [as it stands]
+--note TEXT         kept with the row [as it stands]
+--dismiss           take away what is doubted of it, and rule nothing
+--commit            write it; report otherwise
+--root --json --toon --pager
+```
+
+### ruling patch [REF ...]
+**Does** lists every `MainZone-Other` band a structure patch could set — each one no block ruling answers — with its anchor (`ref`, `first`, `last`, `seen`), its patch in `tei/patches/` if any and what the generator did with it (`state`: `spliced`, `refused: …`, `none`), and its draft in `review/PP-NNN/patches/` if any, checked as the store would check it (`check`: `ok`, `malformed: …`, `refused: …`, `stale: …` where the band has moved under the draft since it was written). `--by` writes a skeleton draft for each band holding neither a spliced patch nor a draft: the band's anchor at the rank `--by` implies, and its text as the generator builds it in one `<p>` — which the store refuses, so a skeleton nobody edited cannot be installed; for a refused patch, a copy of its file to revise. `--commit` installs each draft whose check is `ok` and removes it from `review/`.
+**Reads** `tei/patches/`, `review/PP-NNN/patches/`, and every store `tei generate` reads.
+**Writes** drafts in `review/PP-NNN/patches/` (ignored), with `--by` — a bare skeleton the band has moved under is drafted again, an edited draft is left and reported `stale`; `tei/patches/<first>.xml`, with `--commit`.
+**Exit** 1 when a draft's check fails, or a patch in `tei/patches/` does not load; 0 otherwise.
+**Note** **a patch says where the band's text breaks, never what it says.** `patch.splice` lays the generator's own marked-up text — Tier-1 forms, entity links, figure references, a run-in head — into the patch's elements and keeps none of the patch's characters. It refuses where the patch's text, whitespace aside, is not the band's in order (a word is `gt/ocr/`'s to correct, and so is an order: `reading move`), and where something the generator marked would be cut in two by a cell. Note markers are wrapped afterwards, in whatever cell they fall.
+**Note** **what a patch may hold**: at its top `table`, `list`, `lg`, `sp` or `closer`, with `p` or `quote` beside them and at least one of the five, since a band that is only paragraphs is a `rulings/band` row; inside, `row cell head item label l speaker trailer signed dateline p quote seg`, with only `@n @type @rend @role @rows @cols`, and `@xml:id @corresp` on a `seg` alone. Those two are an interlinear text's alignment (`<lg type="interlinear">`, `3-135`): a gloss `<seg corresp="#w4">` points at the source word `<seg xml:id="w4">` it is printed under. The ids are the patch's own, plain names each used once and each pointed at. The splice prefixes them with the patch's file, and the generator mints the page's positional `seg-PP-NNN-k` on the finished page (`ids`), pointers with them. The text stays in printed order. No `@resp` or `@source`: the generator writes each top-level element at the patch's rank (`#llm` proposed, `#gt` ratified) naming its file, and `tei validate` re-derives both. A model's draft enters at `proposed`; a human ratifies by changing the word in the file.
+```
+--by WHO  write a skeleton draft for each band holding neither a spliced patch nor a draft, as `ed` or `model:NAME` — a refused patch's file is copied for revision [none]
+--commit  install each draft that passes into tei/patches/ and remove it from review/; a model's at proposed only
+--all     every page holding both gt/ocr/ and gt/zones/
+--root --json --toon --pager
+```
+
+### ruling check
+**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, a spelling ruled as printed its line no longer prints, a figure number whose box is gone, an occurrence ruling no unlinked hit of its form starts on its line, or one naming an entry for a form inside a longer native name. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
+**Reads** `rulings/hyphen`, `rulings/note_runover`, `rulings/band`, `rulings/page_join`, `rulings/misprint`, `rulings/line_swap`, `rulings/entity_link`, `rulings/language`, `rulings/language_here`, `rulings/reference_pattern`, `rulings/as_printed`, `rulings/figure_number`, `tei/patches/`, and every store `tei generate` reads.
+**Writes** —
+**Exit** 1 on a dead override, erratum, transposition or figure number, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
+**Note** **the generator is the witness of "applies".** Every generatable page is built in memory with a collector, and a ruling is live where the rule that reads it reached it. A second derivation of the same question here could agree with itself and not with the page. That is also why it takes no refs: a ruling is consulted on whichever page reaches it, and a narrower scope would read live rows as dead.
+**Note** **what a dead row costs decides whether it gates.** A dead hyphen, note or form row applies to nothing, and its question comes back on its own: `ruling open` lists the form again, the note comment returns. **A dead override does not ask again — it answers differently**, because lookup falls through to the form table, which is the answer the override was written to correct. That exits 1.
+```
+--root --json --toon --pager
+```
 
 ### ruling create
 **Does** fetches the database from the git remote `origin`: all a clone runs. Where the repository has no remote it makes one with no rows. One that is there is brought up to date: the tables it lacks, an older one's columns.
@@ -1876,17 +1881,17 @@ first one's database.
 **Does** says what a table's rows judge and what each column holds; every table without one named.
 **Reads** nothing. **Writes** —. **Exit** 0.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern, doubt
 --root --json --toon --pager
 ```
 
 ### ruling add FILE...
-**Does** puts a batch in, whole or not at all, `proposed` unless `--by ed`. A FILE is markdown tables, each known by its header: `form | lang | note`; `form | word | gloss | description | note`; `line | form | lang | note`; `form | part | note`; `line | form | entity | note`; `line | printed | corrected | note`; `first | second | note` (two swapped lines); `first | last | kind | seen | note` (a band, as `tei blocks` lists it); `word | ruling | note`, `close`, `keep` or `join`; `page | ruling | note`, `continues`, `resumes` or `fresh`; `line | note` (a note running over); `line | form | note` (a spelling as printed); `page | box | number | note` (a picture's figure, or `none`); `page | src | after | says | note` (an editor's note); `kind | name | pattern | note` (how the book prints a reference: a regular expression, a `|` inside it written `\|`, a kind's rows all in one batch). A form is its key and prose takes `{key}` (Conventions). `lang` needs a note quoting the book in straight double quotes; `gloss` is the book's own words; a meaning needs its form's language ruled, here, in the batch or by a ratified alias, and a `word` that has a row and is no spelling itself. A row whose place could not take it is refused: a line the page has not, a misprint its line does not print once, two lines that do not follow each other, an entity with no entry.
+**Does** puts a batch in, whole or not at all, `proposed` unless `--by ed`. A FILE is markdown tables, each known by its header: `form | lang | note`; `form | word | gloss | description | note`; `line | form | lang | note`; `form | part | note`; `line | form | entity | note`; `line | printed | corrected | note`; `first | second | note` (two swapped lines); `first | last | kind | seen | note` (a band, as `ruling open --kind band` lists it); `word | ruling | note`, `close`, `keep` or `join`; `page | ruling | note`, `continues`, `resumes` or `fresh`; `line | note` (a note running over); `line | form | note` (a spelling as printed); `page | box | number | note` (a picture's figure, or `none`); `page | src | after | says | note` (an editor's note); `kind | name | pattern | note` (how the book prints a reference: a regular expression, a `|` inside it written `\|`, a kind's rows all in one batch); `about | named | answer | note` (a doubt, for the editor). A form is its key and prose takes `{key}` (Conventions). `lang` needs a note quoting the book in straight double quotes; `gloss` is the book's own words; a meaning needs its form's language ruled, here, in the batch or by a ratified alias, and a `word` that has a row and is no spelling itself. A row whose place could not take it is refused: a line the page has not, a misprint its line does not print once, two lines that do not follow each other, an entity with no entry.
 **Reads** the files, the book's text. **Writes** the database, with `--commit`: one commit under the maker's name. **Exit** 0; 1 where any row is refused, and then none is written.
-**Note** the same answer as a row already there is counted `same` and is no error; a description in other words is the same answer, and the first stays. A dictionary row that says nothing yet, there because spellings name it, is filled. A different one is refused with the row that is there. **A page join, a swap and a runover keep a fingerprint of the lines they were ruled on**, `seen`, taken as the row is written; `tei rulings` lists one whose text has changed since, and the same row through `ruling change` says it was looked at again. `elsewhere` lists what another book rules for the same letters: to be looked at, never applied.
+**Note** the same answer as a row already there is counted `same` and is no error; a description in other words is the same answer, and the first stays. A dictionary row that says nothing yet, there because spellings name it, is filled. A different one is refused with the row that is there. **A page join, a swap and a runover keep a fingerprint of the lines they were ruled on**, `seen`, taken as the row is written; `ruling check` lists one whose text has changed since, and the same row through `ruling change` says it was looked at again. `elsewhere` lists what another book rules for the same letters: to be looked at, never applied.
 ```
 --by WHO    whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
---round ID  the round this batch belongs to, which `ruling round` opened [none]
+--round ID  the round this batch belongs to, which `ruling queue` opened [none]
 --commit    write the rows; report otherwise
 --root --json --toon --pager
 ```
@@ -1896,7 +1901,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Reads** and **Writes** as `ruling add`. **Exit** 0; 1 where any row is refused or not there, and then none is written.
 ```
 --by WHO    whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
---round ID  the round this batch belongs to, which `ruling round` opened [none]
+--round ID  the round this batch belongs to, which `ruling queue` opened [none]
 --commit    write the rows; report otherwise
 --root --json --toon --pager
 ```
@@ -1905,29 +1910,9 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** takes rows out, so that their questions are asked again; the log keeps them. A ratified row goes only `--by ed`, and a word only with the spellings that name it.
 **Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where any row is refused or not there, and then none is taken out.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern, doubt
 --by WHO  whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
 --commit  take them out; report otherwise
---root --json --toon --pager
-```
-
-### ruling review [TABLE] [ROW...]
-**Does** says that a coordinator has read rows over: those named, or with `--round` every one the round put in or changed. Put right what is wrong first (`ruling change`), since a change sets a row back. A ratified row stays the editor's and is counted `ratified_already`. Never run by a dispatched agent.
-**Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where a row is not there, and then none is marked; 2 for `--by ed`, whose yes is `ruling ratify`.
-```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern
---round ID  this book's rows of the round, of TABLE alone where it is named [none]
---by WHO    who read them, `model:NAME` (required)
---commit    mark them read; report otherwise
---root --json --toon --pager
-```
-
-### ruling ratify TABLE ROW...
-**Does** the editor's yes to rows as they stand; `by` goes on saying who proposed each. Run on the editor's word, never by a dispatched agent.
-**Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where a row is not there, and then none is ratified.
-```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern
---commit  ratify them; report otherwise
 --root --json --toon --pager
 ```
 
@@ -1935,7 +1920,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** this book's rows of one table, `row` being the name the other actions take.
 **Reads** the database. **Writes** nothing. **Exit** 0.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern, doubt
 --review {mz,model,ed}  only the rows nobody has read over, a coordinator has, or the editor has ratified [all]
 --round ID              only the rows this round put in or changed [all]
 --root --json --toon --pager
@@ -1952,19 +1937,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** everything one row has said, oldest first: when, what was done, the answer, who made it, and the commit's message.
 **Reads** the database's history, which is this machine's alone. **Writes** nothing. **Exit** 0; 2 where there is and was no such row.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern
---root --json --toon --pager
-```
-
-### ruling round [ID]
-**Does** lists the rounds, one a dispatch of agents, each with how many of its rows stand and how many nobody has read over (`ruling review --round`); with an ID, opens it (`--what`) or says what went wrong in it (`--faults`). Any number may be open at once.
-**Reads** the database. **Writes** it, with `--commit`. **Exit** 0.
-**Note** **`--audit` is the coordinator's nets**, each a second witness that looks where a reader may not, and none of them a ruling: `rare_sorts`, a `ckt` ruling on a form holding a sort of the p. 10 key that at most two forms ruled Chukchee carry and other languages carry more — a census of the readers' own rulings, so it singles out an outlier and proves no pattern; `beside_another_people`, a `ckt` ruling where a context names another people or language from `langs.py` (often right, the neighbour's form being given beside the Chukchee); and `shared_quotes`, a quote more than three rows carry — a list's heading, or a phrase pasted down a file. Measurement; it never changes the exit code. **A reader is not shown it**: shown the shared quotes, readers took them for a fault and cut list headings out of the rows they decided.
-```
---what TEXT       what the round was sent to do
---faults TEXT     what kept going wrong
---audit         the coordinator's nets over the languages the round put in
---commit          write the round; report otherwise
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern, doubt
 --root --json --toon --pager
 ```
 
@@ -2438,7 +2411,7 @@ design is `docs/multitext.md`, "The English translation".
 ### translation note PP-NNN
 **Does** adds an editor's note to one unit's English, inline after a phrase of it: an `editorial_note` row in the rulings database, `ratified` as `ed` and `proposed` as a model; one a place, and a second is refused (`ruling change` replaces it). The view sets it below the paragraph its phrase is in, quoting the phrase, as **Ed.**, or, a model's draft, marked as awaiting the editor; the translation file is never touched, so no revision of the English drops it. A translator's note is set below its paragraph the same way (the editor, 2026-12-24: inline was too distracting).
 **Reads** `edition/translations/`, the rulings database. **Writes** the database, table `editorial_note`, with `--commit`. **Exit** 0; 2 where the unit has no English, the phrase is not in it, or `--by` is neither `ed` nor `model:NAME`.
-**Note** **`ed` writes `ratified`, a model `proposed`**, as the rulings' tables do; ratifying is `ruling ratify`. Not an annotation: those link a page to something outside it, a source or the state of a question. This is the editor's reading of the story, set where it applies.
+**Note** **`ed` writes `ratified`, a model `proposed`**, as the rulings' tables do; ratifying is `ruling answer`. Not an annotation: those link a page to something outside it, a source or the state of a question. This is the editor's reading of the story, set where it applies.
 ```
 --unit SRC   the unit's digest, as `translation units` gives it
 --after TEXT the English the note follows; it must be in the unit's English now [the unit's end]

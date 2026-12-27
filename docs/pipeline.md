@@ -184,21 +184,21 @@ upstream change; a ruling keyed by what it judges outlives regeneration by
 construction. The judgements and their keys (formats in `harness/rulings.py`):
 - a form's language: the form, `rulings/language`, with `rulings/language_here` for
   one line that sets it otherwise and `rulings/compound` for a compound half in English
-  (`tei compounds`); `lexicon pending` lists the words no row answers. What each
+  (`ruling open --kind compound`); `ruling open --kind word` lists the words no row answers. What each
   means is `rulings/dictionary`. All of these, and all below but the patches, are the
   rulings database's (`harness ruling`);
 - a line-end hyphen the corpus cannot decide, or a break with no hyphen
   printed: the word, `rulings/hyphen`;
 - foot-text with no marker: its first line's `@ID`, `rulings/note_runover`;
 - a gap between pages the two witnesses do not settle: the page after it,
-  `rulings/page_join` (`tei gaps`, `tei seam`); the ink witness is measured by
+  `rulings/page_join` (`ruling open --kind page_join`, `ruling answer page_join`); the ink witness is measured by
   `zones opens` into `data/opens.json`;
 - what a `MainZone-Other` band is: its first and last line `@ID`,
-  `rulings/band` (`tei blocks`);
+  `rulings/band` (`ruling open --kind band`);
 - an entity hit no alias may link: page, line `@ID` and form,
   `rulings/entity_link` (below);
 - a misprint, and two lines set the wrong way round: `rulings/misprint` and
-  `rulings/line_swap` (`tei erratum`, `tei transpose`), the editor's;
+  `rulings/line_swap` (`ruling answer misprint`, `ruling answer line_swap`), the editor's;
 - a figure its caption does not number: its box, `rulings/figure_number`;
 - a spelling that looks like a slip and is not: line and form, or the form alone for the
   whole book, `rulings/as_printed`;
@@ -216,13 +216,13 @@ segmenter's training target.
 
 **An anchor decides whether a ruling applies; `seen` decides when someone
 looks.** A row whose anchor no longer resolves applies to nothing, and its
-question returns to the page. `tei rulings` lists such rows, and fails on the
+question returns to the page. `ruling check` lists such rows, and fails on the
 kinds that would answer differently rather than ask again. A block ruling or a
 patch also records `seen`, a hash of its band, and is listed when the band has
 moved since.
 
 **Rank is the row's.** A model's row enters at `proposed`, names its producer
-in `by`, and renders `#llm`; a human ratifies (`ruling ratify`), and the
+in `by`, and renders `#llm`; a human ratifies (`ruling answer`), and the
 page renders `#gt`, which `tei validate` re-derives from the store. The
 language rows are the word agent's, which writes them with `ruling add`, and
 stand at `#llm` with no row-by-row review (`docs/decisions.md`, "A model's
@@ -232,7 +232,7 @@ language ruling stands").
 inside it, verse or a dialogue is one TEI file per band in `tei/patches/`: a
 model reads the band's shape off the scan, and the generator lays its own
 marked-up text into it, refusing a patch whose text is not the band's — so a
-patch adds structure and cannot change a word (`tei patch`; the contract is
+patch adds structure and cannot change a word (`ruling patch`; the contract is
 `.claude/agents/structure-patcher.md`). A table is a reading, not a rule (the
 editor's ruling, 2026-12-18): `1-147`'s dog-call table has cells running over
 three lines and segmenter lines merging up to four cells, which a model

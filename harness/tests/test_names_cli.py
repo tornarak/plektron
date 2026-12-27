@@ -92,33 +92,33 @@ def test_an_erratum_is_named_by_key(root, capsys):
     from harness.text import book
     a, b = [r["line_id"] for r in book(root).lines(REF)]
     assert run(root, "ruling", "create", "--commit") == 0
-    assert run(root, "tei", "erratum", REF, "--printed", "reinder", "--line", b,
-               "--corrected", "reindeer", "--note", "as {Uwe'len} has", "--commit") == 0
-    assert run(root, "tei", "erratum", REF, "--printed", "{ke'let}", "--line", a,
-               "--corrected", "{ke'li_t}", "--commit") == 0
+    fix = lambda line, printed, to, *more: run(
+        root, "ruling", "answer", "misprint", f"{line}/{printed}", "--set", f"corrected={to}",
+        *more)
+    assert fix(b, "reinder", "reindeer", "--note", "as {Uwe'len} has", "--commit") == 0
+    assert fix(REF, "{ke'let}", "{ke'li_t}", "--commit") == 0
     rows = rulings.errata(root)
     assert rows[(REF, a, nfd("keˊlet"))].corrected == nfd("keˊlɪt")
     # ruled again, the misprint is still named, as the print has it
-    assert run(root, "tei", "erratum", REF, "--printed", "{ke'let}", "--line", a,
-               "--corrected", "{=keˊlêt}") == 0
+    assert fix(a, "{ke'let}", "{=keˊlêt}") == 0
     capsys.readouterr()
-    assert run(root, "tei", "erratum", REF, "--printed", "keˊlɪt", "--line", a,
-               "--corrected", "x") == 2
-    assert "{ke'li_t}" in capsys.readouterr().err
+    assert fix(a, "keˊlɪt", "x") == 1
+    assert "{ke'li_t}" in capsys.readouterr().out
+    assert fix(a, "{ke'let}", "Uweˊlen") == 1
 
 
 @needs_dolt
-def test_a_seams_and_a_transpositions_note_take_names(root):
+def test_a_page_turns_and_a_swaps_note_take_names(root):
+    from harness import rulings_db
     from harness.text import book
     a, b = [r["line_id"] for r in book(root).lines(REF)]
     assert run(root, "ruling", "create", "--commit") == 0
-    assert run(root, "tei", "transpose", REF, "--first", a, "--second", b,
-               "--note", "of {Uwe'len}", "--commit") == 0
-    from harness import rulings_db
+    swap = ("ruling", "answer", "line_swap", f"{a}/{b}", "--note")
+    assert run(root, *swap, "of {Uwe'len}", "--commit") == 0
     assert rulings_db.read(root, "line_swap")[0]["note"] == nfd("of Uweˊlen")
-    assert run(root, "tei", "transpose", REF, "--first", a, "--second", b,
-               "--note", "of Uweˊlen") == 2
-    assert run(root, "tei", "seam", REF, "--fresh", "--note", "Uweˊlen") == 2
+    assert run(root, *swap, "of keˊlet") == 1
+    assert run(root, "ruling", "answer", "page_join", REF, "--set", "ruling=fresh",
+               "--note", "Uweˊlen") == 1
 
 
 def test_an_annotations_title_takes_a_name(root):

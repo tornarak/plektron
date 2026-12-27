@@ -54,7 +54,7 @@ def _ink(s: str) -> int:
 
 def plain(inner: str) -> str:
     """The text a patch is written against: the band as the generator built it,
-    markup stripped. `tei patch` puts it in a draft."""
+    markup stripped. `ruling patch` puts it in a draft."""
     return _text(etree.fromstring(f'<p xmlns="{TEI_NS}">{inner}</p>'))
 
 
@@ -213,7 +213,7 @@ def splice(patch: Patch, inner: str, indent: str = "      ") -> str:
     return "\n".join(out)
 
 
-# ------------------------------------------------------------- drafts, `tei patch`
+# ------------------------------------------------------------- drafts, `ruling patch`
 
 #: Where a patch is drafted before it enters `tei/patches/`: beside the page's
 #: other review files, ignored. Named as the store names it, so the one loader
@@ -236,7 +236,7 @@ def skeleton(ref: str, first: str, last: str, seen: str, inner: str, by: str) ->
         f"<!-- The structure of band {first}…{last} on {ref}. Replace the <p> with "
         f"what the scan sets — {', '.join(PATCH_STRUCTURE)}, with p or quote beside them — "
         "keeping every character of the text in order; whitespace is yours. Then "
-        f"`harness tei patch {ref}` checks it, and with its commit flag installs "
+        f"`harness ruling patch {ref}` checks it, and with its commit flag installs "
         "it. -->\n"
         f'<patch xmlns="{TEI_NS}" ref={quoteattr(ref)} first={quoteattr(first)} '
         f"last={quoteattr(last)} seen={quoteattr(seen)} status={quoteattr(status)} "

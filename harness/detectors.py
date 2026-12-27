@@ -800,7 +800,7 @@ _BOUNDARY = 20
 
 
 def suggest_lexicon(root: Path = Path("."), common: int | None = None,
-                    tick: Callable | None = None) -> dict:
+                    tick: Callable | None = None, refs: list[str] | None = None) -> dict:
     """Frequency-ranked `lexicon_miss` tokens across every hand-keyed page.
 
     Says what is frequent, not what is English nor which store a name belongs in.
@@ -836,8 +836,8 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     where: dict[str, str] = {}
     initial: dict[str, int] = {}
     text = book(root)
-    refs = {*_restored_refs(root), *all_refs(root, "gt/fig")}
-    for ref in ptrack(sorted(refs), tick):
+    checked = {*_restored_refs(root), *all_refs(root, "gt/fig")}
+    for ref in ptrack(sorted(checked if refs is None else checked & set(refs)), tick):
         # Whole words, corrected, captions in, running heads out.
         draft = "\n".join(text.passages(ref))
         if common is None:

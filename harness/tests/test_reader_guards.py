@@ -387,20 +387,20 @@ def test_moll_may_not_write_into_the_corpus():
 # --- structure-patcher ------------------------------------------------------
 #
 # Its one write is a draft under `review/PP-NNN/patches/`. The store, `tei/patches/`, is
-# entered only through `tei patch --commit`, which checks the draft first.
+# entered only through `ruling patch --commit`, which checks the draft first.
 
 SP_GUARD = REPO / ".claude/hooks/structure-patcher-guard.sh"
 DRAFT = "jesup/bogoras-chukchi/review/1-100/patches/mz_1-100_l33.xml"
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness tei patch 1-100 --root jesup/bogoras-chukchi --by model:x",
-    "uv run harness tei patch 1-100 --root jesup/bogoras-chukchi",
-    "uv run harness tei patch 1-100 --root jesup/bogoras-chukchi --commit",
-    "uv run harness tei blocks 1-100",
+    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchi --by model:x",
+    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchi",
+    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchi --commit",
+    "uv run harness ruling open 1-100 --kind band",
     "uv run harness reading numbered 1-100 --store gt",
     "uv run harness reading zoom 1-100 31 32 --store gt --reason 'cell edges'",
-    "uv run harness verbs show tei patch",
+    "uv run harness verbs show ruling patch",
 ])
 def test_the_patcher_s_surface_runs_without_a_prompt(cmd):
     allowed(SP_GUARD, "Bash", command=cmd)
@@ -408,18 +408,18 @@ def test_the_patcher_s_surface_runs_without_a_prompt(cmd):
 
 @pytest.mark.parametrize("cmd", [
     "uv run harness tei generate 1-100",
-    "uv run harness tei seam 1-100 --continues --commit",
-    "uv run harness tei patch --all",
+    "uv run harness ruling answer page_join 1-100 --commit",
+    "uv run harness ruling patch --all",
     "uv run harness reading zoom 1-100 3 --commit",
-    "uv run harness tei patch 1-100 && rm -rf tei",
+    "uv run harness ruling patch 1-100 && rm -rf tei",
 ])
 def test_nothing_else_is_the_patcher_s(cmd):
     blocked(SP_GUARD, "Bash", command=cmd)
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness tei patch 1-100 --by ed",
-    "uv run harness tei patch 1-100 --by=ed",
+    "uv run harness ruling patch 1-100 --by ed",
+    "uv run harness ruling patch 1-100 --by=ed",
 ])
 def test_a_model_names_itself(cmd):
     """The store reads `ed` as ratified."""
@@ -563,18 +563,16 @@ ROOT = "--root jesup/bogoras-chukchi"
 
 
 @pytest.mark.parametrize("who, cmd", [
-    (LAYOUT, f"uv run harness tei blocks 3-031 3-032 {ROOT}"),
-    (LAYOUT, f"uv run harness tei gaps 3-031 3-032 {ROOT}"),
-    (LAYOUT, f"uv run harness tei compounds 3-031 {ROOT}"),
+    (LAYOUT, f"uv run harness ruling claim r1 layout {ROOT}"),
     (LAYOUT, f"uv run harness reading zoom 3-109 49 --store gt --reason 'small; type?' {ROOT}"),
-    (WORD, f"uv run harness lexicon pending 1-038 --size 50 --batch 1 --json {ROOT}"),
-    (WORD, f"uv run harness text hyphens 1-038 {ROOT}"),
+    (WORD, f"uv run harness ruling claim r1 word {ROOT}"),
     (WORD, f"uv run harness reading lookup \"{{ke'let}}\" --context 2 {ROOT}"),
     (WORD, f"uv run harness entity list {ROOT}"),
     (WORD, f"uv run harness ruling query \"select form from language where form = '{{k}}'\" {ROOT}"),
     (WORD, f"uv run harness ruling change scratch/rulings/r1-01-change.md --by model:x {ROOT}"),
     *((w, c) for w in (LAYOUT, WORD) for c in (
         f"uv run harness text show 1-038 1-039 {ROOT}",
+        f"uv run harness text grep \"\\{{ke'let\\}}\" {ROOT}",
         f"uv run harness ruling add scratch/rulings/r1-01.md --by model:x --round r1 {ROOT}",
         f"uv run harness ruling add scratch/rulings/r1-01.md --by model:x --round r1 --commit {ROOT}")),
 ])
@@ -585,7 +583,7 @@ def test_each_rulings_agent_s_surface_runs_without_a_prompt(who, cmd):
 @pytest.mark.parametrize("cmd", [
     f"uv run harness ruling withdraw language ke'let --commit {ROOT}",
     f"uv run harness ruling review --round r1 --by model:x --commit {ROOT}",
-    f"uv run harness ruling ratify language ke'let --commit {ROOT}",
+    f"uv run harness ruling answer language ke'let --commit {ROOT}",
     f"uv run harness ruling change scratch/rulings/r1.md --by model:x --commit {ROOT}",
     f"uv run harness ruling push --commit {ROOT}",
     f"uv run harness tei generate 1-038 {ROOT}",
@@ -597,10 +595,9 @@ def test_a_rulings_agent_only_adds(cmd):
         blocked(who, "Bash", command=cmd)
 
 
-def test_each_rulings_agent_keeps_to_its_own_lists():
-    blocked(WORD, "Bash", command=f"uv run harness tei blocks 3-031 {ROOT}")
+def test_each_rulings_agent_keeps_to_its_own_reading():
     blocked(WORD, "Bash", command=f"uv run harness reading zoom 3-109 49 {ROOT}")
-    blocked(LAYOUT, "Bash", command=f"uv run harness lexicon pending 1-038 {ROOT}")
+    blocked(LAYOUT, "Bash", command=f"uv run harness reading lookup \"{{ke'let}}\" {ROOT}")
     blocked((RULINGS_GUARD,), "Bash", command=f"uv run harness text show 1-038 {ROOT}")
 
 

@@ -11,7 +11,7 @@ producers, one table keyed by PP-NNN ref:
   boundary     whether an element runs across the gap *after* this page, read
                off `tei/`: the last top-level body element carries `@part` of I
                or M, or carries `@next`. Written by `tei generate` where the
-               gap's two witnesses agree, and by a `tei seam` ruling where they
+               gap's two witnesses agree, and by a `ruling answer page_join` ruling where they
                do not.
 
                Three states. A mark says "open". Absence reads "closed" only where
@@ -187,9 +187,9 @@ def build_ledger(root: Path = Path(".")) -> dict[str, dict]:
 
     # Three states. *Absence* of a mark is equally "a clean break" and "nobody has looked",
     # so it must not read "closed" until somebody could have looked. A seam takes a
-    # witness off each page, and `harness tei seam` refuses without both, so until both
+    # witness off each page, and `harness ruling answer page_join` refuses without both, so until both
     # pages exist the answer is "unknown". Once they do, "closed" also covers a gap the
-    # witnesses leave unsettled and no ruling answers, which `tei gaps` lists.
+    # witnesses leave unsettled and no ruling answers, which `ruling open --kind page_join` lists.
     for ref, row in ledger.items():
         nxt = _next_scan(ref, ledger)
         adjudicable = row["transcribed"] and nxt and ledger[nxt]["transcribed"]

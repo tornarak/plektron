@@ -551,9 +551,8 @@ def claim_one(root: Path = Path("."),
               track: Track = READING) -> tuple[str, str] | None:
     """Take the next unclaimed ref off the queue, atomically, or None.
 
-    **`O_CREAT|O_EXCL` is the whole mechanism**: the file system decides which of several
-    simultaneous readers created the marker. An `if not exists: write` would leave a
-    window between the check and the take.
+    `take` is the whole mechanism: an `if not exists: write` would leave a window between
+    the check and the take.
 
     The queue file is never rewritten; a claim is a marker beside it. Returns
     `(ref, note)`, the note being whatever the batch was queued with.
@@ -567,15 +566,23 @@ def claim_one(root: Path = Path("."),
             continue
         ref, _, note = line.partition("\t")
         ref = ref.strip()
-        try:
-            fd = os.open(c / ref, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
-        except FileExistsError:
-            continue
-        # Stamped for diagnosis only: nothing reads it to decide anything.
-        os.write(fd, f"{datetime.now().astimezone().isoformat()}\n".encode())
-        os.close(fd)
-        return ref, note.strip()
+        if take(c / ref):
+            return ref, note.strip()
     return None
+
+
+def take(marker: Path) -> bool:
+    """Create the marker that says a thing is taken; False where somebody else has.
+
+    `O_CREAT|O_EXCL`: the file system decides which of several at once made it."""
+    try:
+        fd = os.open(marker, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    except FileExistsError:
+        return False
+    # Stamped for diagnosis only: nothing reads it to decide anything.
+    os.write(fd, f"{datetime.now().astimezone().isoformat()}\n".encode())
+    os.close(fd)
+    return True
 
 
 def _project_line(root: Path) -> str:

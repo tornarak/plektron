@@ -669,7 +669,7 @@ def _stamps(root: Path) -> tuple[str, str]:
     """The state of all a text is built from: its files, the rulings and the entity store's
     plain names; and apart from them the rulings in `_LATE`."""
     from . import rulings_db
-    of = {t: rulings_db.digest(root, t) for t in rulings_db.TABLES}
+    of = {t: rulings_db.digest(root, t) for t in rulings_db.TABLES if t != rulings_db.DOUBT}
     late = [of.pop(t) for t in _LATE]
     return (_digest((_files(root), list(of.values()),
                      _names_digest(frozenset(written_names(root))))), _digest(late))

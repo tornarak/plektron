@@ -2,7 +2,7 @@
 # PreToolUse guard for the two agents that write rulings off the text: `layout` and `word`,
 # named by the first argument. Frontmatter hook, so nothing here constrains any other session.
 #
-#   1. THE BASH SURFACE IS AN ALLOWLIST, each agent's own lists and what reads the text.
+#   1. THE BASH SURFACE IS AN ALLOWLIST, its own batch and what reads the text.
 #      One plain command.
 #   2. ONE WRITE TARGET: the batch files, scratch/rulings/*.md. The database is entered
 #      only through `ruling add`, which checks the batch and takes it whole or not at all.
@@ -26,10 +26,10 @@ allow() {
 
 
 case "$WHO" in
-  layout) VERBS='(tei (blocks|gaps|compounds)|text show|reading zoom|ruling (add|about|list)|verbs show)'
-          SAID='tei blocks|gaps|compounds, text show, reading zoom, ruling add|about|list, verbs show' ;;
-  word)   VERBS='(lexicon pending|text (show|hyphens)|reading lookup|entity (list|show)|ruling (add|change|query|about|list)|verbs show)'
-          SAID='lexicon pending, text show|hyphens, reading lookup, entity list|show, ruling add|change|query|about|list, verbs show' ;;
+  layout) VERBS='(text (show|grep)|reading zoom|ruling (claim|add|about|list)|verbs show)'
+          SAID='text show|grep, reading zoom, ruling claim|add|about|list, verbs show' ;;
+  word)   VERBS='(text (show|grep)|reading lookup|entity (list|show)|ruling (claim|add|change|query|about|list)|verbs show)'
+          SAID='text show|grep, reading lookup, entity list|show, ruling claim|add|change|query|about|list, verbs show' ;;
   *) echo "Blocked: this guard is called as 'rulings-agent-guard.sh layout' or '… word'." >&2; exit 2 ;;
 esac
 
@@ -96,5 +96,5 @@ if printf '%s' "$COMMAND" | grep -qE "^uv run harness $VERBS( |\$)"; then
   allow "rulings agent running a verb from its closed surface"
 fi
 
-echo "Blocked: your Bash surface is exactly: uv run harness {$SAID}, one plain command. Everything else (withdraw, review, ratify, generate, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
+echo "Blocked: your Bash surface is exactly: uv run harness {$SAID}, one plain command. Everything else (withdraw, review, answer, generate, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
 exit 2

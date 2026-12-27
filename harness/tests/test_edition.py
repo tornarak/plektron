@@ -110,7 +110,7 @@ def test_the_measured_indent_outranks_the_zone_label(tmp_path):
 
 
 def test_an_adjudicated_seam_outranks_both(tmp_path):
-    """`@part` is the seam; `tei seam`, not the renderer, reports a disagreement."""
+    """`@part` is the seam; `ruling answer page_join`, not the renderer, reports a disagreement."""
     got = render(tmp_path, "<!-- opens: indented -->"
                            '<p part="F">of the herd, and the women</p>')
     assert '<p class="opens-continued">' in got["html"]

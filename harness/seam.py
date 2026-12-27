@@ -4,8 +4,8 @@ Whether a paragraph or quotation runs across a gap lands on two elements, one on
 side, as `@part`. **The generator writes it** (`generate._mark_seams`), from
 `generate.seam_verdict`: two independent witnesses, the first line's measured indent
 (`data/opens.json`) and the zone label, where they agree, and a ruling in
-`rulings/page_join` where they do not. `harness tei gaps` lists the gaps neither settles;
-`harness tei seam` rules one.
+`rulings/page_join` where they do not. `harness ruling open --kind page_join` lists the gaps neither settles;
+`harness ruling answer page_join` rules one.
 
 `@part` is two independent bits — does this element begin before this page, does it
 end after it — and TEI spells the four combinations as nothing / I / M / F:

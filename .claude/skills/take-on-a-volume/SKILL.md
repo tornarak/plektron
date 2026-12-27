@@ -56,9 +56,9 @@ numbers are its.
 | 4 | zones | `/review-zones` | zone labels are the page's paragraphs |
 | 5 | the text | `/rebuild-groundtruth`, or the text's own reader | a line's zone tells the reader what it is |
 | 8 | the page | `tei generate`, `tei validate` | by rule, from every store |
-| 7 | words, bands, page turns; entities; tables | `/rule-pages`, `/curate-entities`, `tei patch` | they judge what the text says |
+| 7 | words, bands, page turns; entities; tables | `/rule-pages`, `/curate-entities`, `ruling patch` | they judge what the text says |
 
-**Line-end hyphens, once the text is keyed.** `text hyphens --all` lists the words no rule
+**Line-end hyphens, once the text is keyed.** `ruling open --all --kind hyphen` lists the words no rule
 settled, each half looked up in every book, and the word agent rules them: `close` where the books
 join the half on, `keep` where they hyphenate it, and **a tie keeps the print**. A half that
 is no word at all may be a misread letter, or a speck taken for a hyphen: look at the scan

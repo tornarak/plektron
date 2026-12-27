@@ -1,6 +1,6 @@
 ---
 name: rule-pages
-description: Settle what a book's pages leave open once their text is in — what each native word is and means, which line-end hyphens belong, what an unlabelled band is, what runs across a page turn. Dispatches layout-agent and word-agent over a run of pages, reads their rows over, and brings the editor what is left. Use after pages are accepted, when `lexicon pending` or `tei blocks` lists anything, or on /rule-pages.
+description: Settle what a book's pages leave open once their text is in — what each native word is and means, which line-end hyphens belong, what an unlabelled band is, what runs across a page turn. Dispatches layout-agent and word-agent over a run of pages, reads every row they write, and brings the editor what is left. Use after pages are accepted, when `ruling open` lists anything, or on /rule-pages.
 ---
 
 # Rule what the pages leave open
@@ -8,53 +8,70 @@ description: Settle what a book's pages leave open once their text is in — wha
 **The contracts are `.claude/agents/layout-agent.md` and `.claude/agents/word-agent.md`,
 whole.** Neither is repeated here. What a page's reader could judge with the scan open
 (misprints, kept spellings, a word's language on one line) went in with the page, at
-`reading accept`; these two take what is asked of the text.
+`reading accept`; these two take what is asked of the text. The editor can answer any of it by
+hand instead, before or after (`ruling edit`), and their answer stands.
 
-## What there is to do
+    uv run harness ruling open --all --root ROOT
 
-For the pages just accepted, or `--all`:
-
-    uv run harness tei blocks PP-NNN … --root ROOT
-    uv run harness tei gaps PP-NNN … --root ROOT
-    uv run harness tei compounds PP-NNN … --root ROOT
-    uv run harness lexicon pending PP-NNN … --root ROOT      # the count, and how many batches
-    uv run harness text hyphens PP-NNN … --root ROOT
+counts what there is to do, for the whole book or for the pages just accepted.
 
 ## Dispatch
 
-One round, both kinds at once: neither reads the other's rows. A round is one book's, and its
-name says which: the agents' files are named after it.
+    uv run harness ruling queue ROUND PP-NNN … --what "…" --by model:NAME --root ROOT
 
-    uv run harness ruling round ROUND --what "…" --root ROOT
+shows how the questions would be dealt; with `--commit` it keeps the batches and prints the
+prompt for each kind of agent. Send as many agents as there are batches, each the prompt
+unedited. `--by` names the model they run on. A round is one book's; any number may run at
+once, and a question one has out is left to it. If the agent type is not available, the
+session is older than its file: ask the editor to restart it.
 
-- **`layout-agent`: a run of about 20 consecutive pages each**, cut where a chapter or a
-  tale ends, so that no band or turn is split between two agents.
-- **`word-agent`: one batch of `lexicon pending` each**, every agent given the same list of
-  pages and its own batch number. The batches are cut from the list as it stands when each
-  agent asks, so send them all in one message. The breaks `text hyphens` lists go to the first.
+    uv run harness ruling reconcile ROUND --root ROOT
 
-Each prompt names the book's root, the pages, the agent's number, the round, and the model id
-the agent runs on. Nothing else: the agent file is its system prompt. If the type is not
-available, the session is older than the file: ask the editor to restart it.
+says which batches are back. One whose agent is gone is offered again with `--release`.
 
-## Read their rows over
+## Read every row over
 
-    uv run harness ruling round ROUND --audit --root ROOT
-    uv run harness ruling list TABLE --round ROUND --root ROOT
+Every row an agent writes is read by a coordinator, one by one: you, or several sharing the
+round (`--share 2/3`). Nobody reads a row they wrote.
 
-Look at every `und`, every row on one place, each `word` that ties two spellings, and a
-sample of the rest against the page (`text show`). Put right what is wrong (`ruling change`),
-write each `ROUND-word-KK-change.md` you agree with, then mark the round read
-(`ruling review --round ROUND`), all `--by model:NAME`, yours. Your reading is no
-ratification: the rows stay `#llm` until the editor says yes.
+    uv run harness ruling review ROUND --by model:NAME --root ROOT
 
-Then generate the pages and validate them, and run the lists again.
+hands you the next 40 with the places each rests on, the doubtful first. Read each against
+those places, and the page where they do not decide it (`text show`, `text grep`). Then say,
+in `scratch/rulings/ROUND-review-NN.md`:
 
-## What goes where from the reports
+    | table | row | says |
+    |---|---|---|
+    | language | Uwe'len | right |
+    | doubt | language/Kuva'r/ypk | drop |
 
-- **A band that wants a table, list, verse or dialogue**: `structure-patcher`.
-- **A zone wrongly labelled or cut**: `/review-zones`, or the editor in `zones edit`.
-- **A word that looks misread, a note whose marker was lost**: look at the scan. Bring it to
-  the editor with what the scan shows; a finished line is not yours to change.
-- **What two agents answered differently, and a word at `ed` that a page says more of**: the
-  editor's.
+and a table of its own kind for each row that should say something else, with what it should
+say; or one of `about | named | answer | note` where it is the editor's to decide. An agent's
+doubt is `right` where the editor is needed and `drop` where you have settled it. Then
+
+    uv run harness ruling review ROUND --by model:NAME --answers FILE --commit --root ROOT
+
+takes them in and the next 40 are yours. An agent's `ROUND-word-KK-change.md` that you agree
+with goes in the same way, as a FILE of its own. **A row you did not read is not to be
+named.** Your reading is no ratification: the rows stay `#llm` until the editor answers.
+
+Nothing waits for you: the rows are on the pages meanwhile. The round is finished when
+`ruling reconcile ROUND` says so. Say what kept going wrong with `--faults`. Then generate the
+pages and validate them.
+
+## Read twice
+
+    uv run harness ruling twice --by model:NAME --commit --root ROOT
+
+has a random share of the words ruled again by an agent that sees nothing of the first
+ruling. Run it when a round is finished, send its prompt, and run it again when they are done.
+It says how many errors get past you, and stops nothing.
+
+## What is left
+
+- **`ruling doubts` is the editor's list.** Bring it to them, or they open `ruling edit`.
+- **A doubt that wants a table, list, verse or dialogue**: `structure-patcher` first, then
+  drop the doubt.
+- **From the reports, a zone wrongly labelled or cut**: `/review-zones`, or the editor in
+  `zones edit`. **A word that looks misread, a note whose marker was lost**: look at the scan,
+  and bring the editor what it shows; a finished line is not yours to change.

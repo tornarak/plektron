@@ -28,8 +28,8 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `leaf predict` |
 | `llm/ocr/` `llm/zones/` `llm/fig/` | unreviewed, and never ground truth (`readings.py`): text and figures once their reading is accepted, zones under the manifest's `zones_publish` ruling. `llm/zones/`'s lists are the leaves out of the text on agents' word alone. Tracked | `reading accept`, `zones publish`, `leaf accept` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
-| `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
-| `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, `translation note --commit` |
+| `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `ruling patch --commit` |
+| `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `translation note --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
 | `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
 | `edition/translations/` | a non-English text's English at `#llm` | the translator agent |
@@ -107,9 +107,8 @@ rather than plain click. Click has no mutually-exclusive group at all, which for
 a few hours meant hand-rolled checks in `_namespace` and in `run_seam` — the
 convention's own anti-pattern ("argument validation is the parser's, not an
 if-chain's") with better manners. `exclusive(...)` and `require_exactly_one(...)`
-put it back at the declaration: `--json`/`--toon` on **every** action, `tei seam
---continues`/`--resumes`/`--fresh` (exactly one), `reading answer
---text`/`--misprint`/`--meant`/`--dismiss`, and two in `agents`. The plain-click conversion had
+put it back at the declaration: `--json`/`--toon` on **every** action, `reading
+answer --text`/`--misprint`/`--meant`/`--dismiss`, and two in `agents`. The plain-click conversion had
 silently dropped one such group, which is the reason to be glad of the gate.
 
 Two mechanical notes. Click's own paired-flag form (`--continues` with `--fresh` as its off switch) was tried
@@ -632,7 +631,7 @@ and `unaccounted`, the check that puts it back together. The page is built from 
 `mz/text.json`, `mz/native.json`), kept on disk until the text or the code changes.
 
 **`hyphens.py`** — the evidence for a line-end hyphen nobody has ruled: how the
-workspace's books print the word's two halves elsewhere (`text hyphens`).
+workspace's books print the word's two halves elsewhere (`ruling open --kind hyphen`).
 
 **`lines.py`** — line identity as the addressable unit, plus the crop/sheet/zoom
 writers. Best-documented module; read it before touching geometry.
@@ -1221,10 +1220,10 @@ Where there is none it raises: a page without its rulings is not a page. The who
 kept until it changes, so ask as often as you like; inside `rulings_db.pinned` it is kept
 regardless. Key a cache of anything derived from a table on `rulings_db.digest`. A row is checked by itself (`check_row`) and beside
 the others (`clash`), by the same two whether it is read or written. A model's row enters at
-`proposed` and renders `#llm`; the editor's yes is `ruling ratify`. Each is answered once
+`proposed` and renders `#llm`; the editor's yes is `ruling answer`. Each is answered once
 and read on every run, so regeneration carries it. A ruling whose
 anchor no longer resolves applies to nothing and the question returns; a malformed
-table raises rather than drop a row. `dead` (`tei rulings`) lists those rows, by
+table raises rather than drop a row. `dead` (`ruling check`) lists those rows, by
 building every page with a `Consulted` collector, so the generator itself says
 which rulings it reached. A dead override is an error, because it does not ask
 again: it falls through to the form table's answer. `rulings/misprint` corrects the
@@ -1241,7 +1240,7 @@ a `MainZone-Other` band's table, list, verse or dialogue, one TEI file per band,
 anchored like a block ruling. `splice` lays the generator's own marked-up band
 into the patch's elements and keeps none of the patch's characters, refusing
 (`Refused`) a patch whose text, whitespace aside, is not the band's in order, or
-that would cut something the generator marked in two. `report` is `tei patch`:
+that would cut something the generator marked in two. `report` is `ruling patch`:
 drafts in `review/PP-NNN/patches/`, checked as the store checks them, installed
 with `--commit`.
 

@@ -129,7 +129,7 @@ def require_any(*names: str) -> BoundConstraintSpec:
 
 
 def require_exactly_one(*names: str) -> BoundConstraintSpec:
-    """Exactly one of `names`, neither zero nor two (`tei seam`'s verdict flags)."""
+    """Exactly one of `names`, neither zero nor two (`reading answer`'s)."""
     return BoundConstraintSpec(require_one, list(names))
 
 
@@ -517,7 +517,7 @@ RENAMED_VERBS = {
     "validate": "tei validate REF",
     "state": "tei state REF",
     "ids": "tei ids REF",
-    "seam": "tei seam REF --continues|--fresh",
+    "seam": "ruling answer page_join REF --set ruling=fresh",
     "header": "tei header",
     "ledger": "tei ledger",
     "pages": "ocr pages",
@@ -563,12 +563,11 @@ RENAMED_FLAGS = {
     ("lexicon", "--marks"): "reading counts marks",
     ("lexicon", "--suffixes"): "reading counts suffixes",
     ("lexicon", "--digraphs"): "reading counts digraphs",
-    ("lexicon", "--glosses"): "lexicon pending",
+    ("lexicon", "--glosses"): "ruling open --kind word",
     ("corpus", "--path"): "corpus normalize REF|PATH [REF|PATH ...]  (or --all)",
     # `check_renamed` skips a flag the named action really has, so this fires only on the
     # `tei` actions without `--all`, and the message must read sensibly for each.
-    ("tei", "--all"): "tei ledger  (the corpus form of `state`; `seam` has "
-                      "none by design)",
+    ("tei", "--all"): "tei ledger  (the corpus form of `state`)",
     # Covers `entity new` as well as `entity locate`.
     ("entity", "--area"): "entity locate ID --geo KIND:SLUG  (--geo takes a "
                           "point, a shape or another entity, and repeats)",
@@ -653,6 +652,19 @@ RENAMED_ACTIONS = {
     ("lexicon", "digraphs"): "reading counts digraphs",
     ("agents", "sync"): "reading sync",
     ("tei", "context"): "reading context",
+    # The commands over the rulings, one group since 2026-12-27.
+    ("tei", "blocks"): "ruling open --kind band",
+    ("tei", "gaps"): "ruling open --kind page_join",
+    ("tei", "compounds"): "ruling open --kind compound",
+    ("text", "hyphens"): "ruling open --kind hyphen",
+    ("lexicon", "pending"): "ruling open --kind word  (a batch for an agent: `ruling queue`)",
+    ("tei", "erratum"): "ruling answer misprint PP-NNN/PRINTED --set corrected=TEXT",
+    ("tei", "transpose"): "ruling answer line_swap FIRST/SECOND",
+    ("tei", "seam"): "ruling answer page_join PP-NNN --set ruling=continues|resumes|fresh",
+    ("tei", "patch"): "ruling patch",
+    ("tei", "rulings"): "ruling check",
+    ("ruling", "ratify"): "ruling answer TABLE ROW ...",
+    ("ruling", "round"): "ruling queue ROUND ...  (how one stands: `ruling reconcile`)",
     ("proposal", "check"): "reading check",
     ("proposal", "marks"): "reading check --pool",
     ("proposal", "fix"): "reading set --fix",

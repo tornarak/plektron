@@ -259,13 +259,13 @@ per page off a queue, contract in the agent body. **No pass writes a page**
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"): every
 judgement a page needs lives once in a store keyed by what it judges, and the
 generator joins them. What no kind name carries — a table, verse — is a
-structure patch (`tei patch`), its text the generator's own.
+structure patch (`ruling patch`), its text the generator's own.
 
 What crosses a page boundary is folded by `harness tei ledger` out of `tei/`. A page
 carries `<!-- opens: … -->`, the first line's indent as `zones opens` measured it
 off the raster, beside the keyed label's `zone-opens:`. Where the two agree the
-generator writes the seam (`@part`) on both pages; `tei gaps` lists the gaps they
-do not settle, and `tei seam` rules one in `rulings/page_join`.
+generator writes the seam (`@part`) on both pages; `ruling open --kind page_join` lists the gaps they
+do not settle, and `ruling answer page_join` rules one in `rulings/page_join`.
 
 # Current pipeline
 
@@ -280,7 +280,7 @@ validate`) → `harness edition serve`, the reading view.
 **A model never authors structure a store already holds.** It proposes what no
 rule can decide — what language a form is, what a `MainZone-Other` band is — as a
 row in that judgement's store, at `proposed`; a human ratifies,
-and `tei rulings` says which rows no longer reach anything. The stores are
+and `ruling check` says which rows no longer reach anything. The stores are
 `harness/rulings.py`'s.
 
 **Transcription Detection** (speculative, mechanical, no judgement): inventory-glyph

@@ -2783,7 +2783,7 @@ order, across a line too, with each word's own `<foreign>` inside, and the rank
 re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the
 words carry theirs. The words' rows still hold the phrase as "a word of …" in
 their descriptions, from before phrases had rows; moving those onto phrase rows is
-the proofreaders'. `lexicon pending` asks about an unglossed phrase row,
+the proofreaders'. `ruling open --kind word` asks about an unglossed phrase row,
 found by its words in order over the page's lines, on the line it opens.
 
 **The reading view shows what the dictionary says, as a model's reading.** A form's
@@ -2835,23 +2835,24 @@ their stores on every run, so a ruling withdrawn or an alias un-ratified fails
 the page rather than standing.
 
 **The proposals come by form, from a reader that sees every context.**
-`lexicon pending` lists every word something is left to say of, with each line it stands on
+`ruling open --kind word` lists every word something is left to say of, with each line it stands on
 and the dictionary words spelt like it; the word agent (`.claude/agents/word-agent.md`)
 takes one batch and puts its rows in with `ruling add`, whole or not at all. The evidence
 is the book's — the sentence that names the language, the people the passage is about —
 and never a form's shape: deciding from spelling is the firewall's failure one category
 over from glyphs. A form the reader cannot decide stays unjudged.
 
-**A round is one dispatch of readers.** The coordinator opens it (`ruling round ID --what`),
-sends every reader at once, each with its batch number, the round and the model it is, and
-when they are done reads their rows (`ruling list --round ID`) beside `ruling round ID
---audit`, puts right what is wrong with `ruling change`, marks the rows it read
-(`ruling review`, singly or `--round ID`) and says what kept going wrong (`--faults`).
-**Every round is read over**, by a stronger model than its readers where there is one, on the
-editor's behalf; rounds on separate matters run side by side, and only a meaning waits, for
-its form's language to have been read. The rank on the page is not raised by it: that is the
-editor's (`ruling ratify`). A round to try the readers out runs on a clone, which has a
-database of its own.
+**A round is one dispatch of agents.** `ruling queue` cuts the open questions of some pages
+into batches once, and keeps them, so its agents may start at any time; each takes one with
+`ruling claim` and answers it whole, a row or a doubt for the editor to every question. **A
+coordinator then reads every row**, one by one, handed them with the passages they rest on
+(`ruling review`), the doubtful first; nobody reads their own, and no command marks more than
+the rows named to it. Rounds on separate matters run side by side, and nothing waits for the
+reading: an unread row is on the page meanwhile, at `#llm`, and being read does not raise it.
+That is the editor's (`ruling answer`, `ruling doubts`). Rows marked before 2026-12-27 may
+have been marked a round at a time, the coordinator having read a sample.
+`ruling twice` has a share of the words ruled again blind, which is how many errors the
+reading lets past.
 
 ### The address, and why it is not the key
 
@@ -2902,7 +2903,7 @@ heading's address.
 every code shown whether or not it holds anything — the class tree's reasoning,
 that a vocabulary listing only its populated half misrepresents its own size.
 *Unassigned* holds the forms no page sets with a language, which a tree over only
-the assigned forms would hide; `lexicon pending` is their worklist.
+the assigned forms would hide; `ruling open --kind word` is their worklist.
 
 A form two pages set in two different languages is listed under neither, and
 carries a pill saying so. The corpus disagreeing with itself is a

@@ -29,7 +29,7 @@ payload.
 **The seam witness is transcribed, never derived.** `<!-- opens: … -->` is the first
 line's indent as `zones opens` measured it off the raster into `data/opens.json`;
 `<!-- zone-opens: … -->` is the other witness, off the keyed label. Seeding one from the
-other would leave `tei seam` comparing a value with itself.
+other would leave `seam_verdict` comparing a value with itself.
 """
 from __future__ import annotations
 
@@ -485,7 +485,8 @@ def seam_verdict(ref: str, root: Path, text: Book | None = None) -> tuple[str, s
     a heading) the label alone may say `fresh`, which is what an unwritten seam means
     anyway (`label`); it may not alone say `continued`, which writes markup on two
     pages. Anything else is `unsettled` until `rulings/page_join` rules it
-    (`ruled`), and `tei gaps` lists it. `seam.OPENS_MEANS` reads the indent.
+    (`ruled`), and `ruling open --kind page_join` lists it. `seam.OPENS_MEANS` reads the
+    indent.
     """
     from .seam import OPENS_MEANS
     from .text import book
@@ -1782,11 +1783,6 @@ def build(ref: str, root: Path = Path("."),
     #: The last body band's label, apparatus aside: an attribution moves only when
     #: it closes the untranscribed stream.
     last_label: str | None = None
-    #: What each band that set text resolved to, in reading order: its label for a prose
-    #: band, and for `MainZone-Other` the ruled kind, `heading` by the ToC, `patch`, or
-    #: `unresolved`. The page's two ends are `tei gaps --edges`' census: a seam on an
-    #: Other band is one neither witness can see.
-    flow: list[str] = []
 
     def flush_held() -> None:
         """Close the paragraph, then set any held attribution after it."""
@@ -1828,7 +1824,6 @@ def build(ref: str, root: Path = Path("."),
             flush_held()
             body.append(f'      <gap reason="not transcribed" unit="line" '
                         f'quantity="{len(rows)}"/>')
-            flow.append(label)
             continue
         if (label == OTHER_ZONE and attribution and rows
                 and re.match(attribution, rows[0][1])):
@@ -1845,7 +1840,6 @@ def build(ref: str, root: Path = Path("."),
                 # `in-place` keeps it there.
                 flush_held()
                 body.append(f'      <p rend="attribution in-place">{rendered(rows)}</p>')
-            flow.append("attribution")
             flush_candidates()
             continue
         if not rows:
@@ -1854,7 +1848,6 @@ def build(ref: str, root: Path = Path("."),
             notes += rows
             continue
         if label in PROSE:
-            flow.append(label)
             tag = PROSE[label]
             if tag == "quote":
                 close_paragraph()
@@ -1875,7 +1868,6 @@ def build(ref: str, root: Path = Path("."),
             # The commentary's own heading (`Примѣчанія къ № 1.`), by the book's printed
             # pattern. A `<label>` in a `<p>` for `_ruled_block`'s reason.
             body.append(f'      <p><label type="notes">{rendered(rows)}</label></p>')
-            flow.append("notes-heading")
             body.extend(_commentary_check(rows, folio, load_toc(root)))
             flush_candidates()
             continue
@@ -1888,7 +1880,6 @@ def build(ref: str, root: Path = Path("."),
                 # `edition/toc.json`, where `@n` points, and the renderer sets it. The
                 # printed line stays in `gt/ocr/`.
                 body.extend(marks)
-                flow.append("heading")
                 continue
             if marks and not rest.strip(NOTE_MARKERS + " \t\n"):
                 # **A heading carrying a footnote marker keeps its words** (`3-146`:
@@ -1896,7 +1887,6 @@ def build(ref: str, root: Path = Path("."),
                 # can anchor the note on. So does any heading block under `keep_heads`.
                 body.extend(marks)
                 body.append(f'      <p>{rendered(rows, heads=heads)}</p>')
-                flow.append("heading")
                 continue
             key, seen = block_anchor(ref, rows, by_index)
             ruled = block_rulings.get(key)
@@ -1906,7 +1896,6 @@ def build(ref: str, root: Path = Path("."),
                 if consulted is not None:
                     consulted.blocks[key] = seen
                 rep["blocks_ruled"] += 1
-                flow.append(ruled.kind)
                 body.extend(marks)
                 # A heading ruling is itself the `<label>`, so a ToC run-in head
                 # at its front is not wrapped a second time inside it.
@@ -1940,13 +1929,11 @@ def build(ref: str, root: Path = Path("."),
                     if consulted is not None:
                         consulted.patches[key] = seen
                     rep["patches"] += 1
-                    flow.append("patch")
                     body.extend(marks)
                     body.append(spliced)
                     flush_candidates()
                     continue
             rep["unresolved"] += 1
-            flow.append("unresolved")
             if consulted is not None:
                 consulted.asked.append({
                     "ref": ref, "first": key[1], "last": key[2], "seen": seen,
@@ -1955,19 +1942,18 @@ def build(ref: str, root: Path = Path("."),
             body.append('      <!-- unresolved zone (MainZone-Other): a heading, a '
                         'table, verse, or a caption — the store does not '
                         'distinguish them. A paragraph, quotation or heading is '
-                        'a rulings/band row (`harness tei blocks`); a table, '
-                        'list, verse or dialogue a structure patch (`harness tei '
+                        'a rulings/band row (`harness ruling open`); a table, '
+                        'list, verse or dialogue a structure patch (`harness ruling '
                         'patch`). A milestone above it means the ToC recognized a '
                         'head at its front, and not that the whole block is one -->')
             if refusal:
                 body.append(f'      <!-- patch refused, {comment_safe(refusal)} '
-                            f'(tei/patches/{key[1]}.xml): `harness tei patch '
+                            f'(tei/patches/{key[1]}.xml): `harness ruling patch '
                             f'{ref}` with its by flag drafts it again to revise -->')
             body.extend(marks)
             body.append(f'      <p>{inner}</p>')
         else:
             unknown.add(label)
-            flow.append(label)
             body.append(f'      <!-- unknown zone label {label!r}: the generator '
                         f'has no rule for it, so its lines are here as prose. '
                         f'Relabel the band in `harness zones edit`, or give the '
@@ -2089,8 +2075,6 @@ def build(ref: str, root: Path = Path("."),
         before, basis = seam_verdict(ref, root, sh.text)
         if consulted is not None:
             consulted.gaps[ref] = (before, basis)
-    if consulted is not None:
-        consulted.edges[ref] = (flow[0], flow[-1]) if flow else ("", "")
     if (nxt := text_neighbour(ref, root, 1, sh.splits)) is not None:
         after, _ = seam_verdict(nxt, root, sh.text)
     body = _commentary_tail(body, before, folio, load_toc(root),

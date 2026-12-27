@@ -126,6 +126,10 @@ EXPECTED_ABSENT = {
     "review/_zones_queue.txt",
     "review/_leaf_queue.txt",
     "review/_leaf_claims",
+    "review/_rounds",
+    "scratch/rulings/ROUND-review-NN.md",
+    # Written by `ruling twice` once a first word has been ruled twice.
+    "data/rulings_twice.json",
     # Written the first time an editor says of a leaf that it is text, or has no picture.
     "gt/zones/_text.lst",
     "gt/fig/_none.lst",

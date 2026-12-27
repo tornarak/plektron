@@ -45,9 +45,11 @@ from .rulings import DIR, UNREAD, Malformed, check_row, clash, seen_now, stands
 #: Who may make a row; one from before the database may be `unrecorded` (`rulings.MADE_BY`).
 MAKER = re.compile(r"ed|model:[^\s:|]+")
 #: The tables that keep a fingerprint of the text judged, taken when a row is written, so
-#: that `tei rulings` lists one whose text has changed since. A `band` keeps its own, which
-#: whoever ruled it was shown (`tei blocks`).
+#: that `ruling check` lists one whose text has changed since. A `band` keeps its own, which
+#: whoever ruled it was shown (`ruling open --kind band`).
 FINGERPRINTED = ("page_join", "line_swap", "note_runover")
+#: The one table that is a question and no ruling: nothing is built from it.
+DOUBT = "doubt"
 #: The key columns that say where a row stands, not what.
 _PLACES = ("line", "first", "second", "last", "page", "box", "src")
 
@@ -118,16 +120,16 @@ note giving the print's. `seen` is a fingerprint of the two lines as ruled."""),
 
 The zone store's catch-all holds headings, tables, verse and quotations alike and declines
 to tell them apart. A row here tells one band apart, by the `@ID` of its first and last
-line: re-cut the band in `zones edit` and the row applies to nothing, and `harness tei
-blocks` lists the band again.
+line: re-cut the band in `zones edit` and the row applies to nothing, and `harness ruling
+open --kind band` lists the band again.
 
 - **kind**: `quote` (`<quote>`), `paraphrase` (`<quote type="indirect">`, another author's
   matter in Bogoras's words, cited by a note), `p`, `title` (`<label type="title">`, the
   work's own title where its text begins), `heading` (`<label type="heading">`, outside the
   ToC), `attribution` (`<p rend="attribution">`, the line a text was told by). A table, a
-  gloss list and verse have no kind: each is a structure patch (`tei patch`).
-- **seen**: the band's lines as ruled (`tei blocks` prints it). Where the band has moved
-  since, the row still applies and `tei rulings` lists it under `moved`.
+  gloss list and verse have no kind: each is a structure patch (`ruling patch`).
+- **seen**: the band's lines as ruled (`ruling open --kind band` prints it). Where the band has moved
+  since, the row still applies and `ruling check` lists it under `moved`.
 - **note**: what the ruling rests on — `scan:` where the page image was read, `text:` where
   the ground truth's words alone decided it.
 
@@ -136,7 +138,7 @@ blocks` lists the band again.
 `MainZone-Other` with its own row here (or its own patch), never `MainZone-Continued`, and
 `page_join` says they are one element. Nothing infers a kind from the neighbouring page.
 A page opening on a band ruled here as anything but `heading` or `title` has no label
-witness for its turn, so `harness tei gaps` lists it until the turn is ruled."""),
+witness for its turn, so `harness ruling open --kind page_join` lists it until the turn is ruled."""),
     "hyphen": Table(("word",), ("ruling",), """\
 # Words a line end breaks
 
@@ -158,7 +160,7 @@ unit of it — a list at its next item, a table at its next row, a quotation at 
 paragraph; `fresh`: nothing runs across. The generator writes `@part` on a paragraph and
 links a quotation, list or table by `@next`. A turn the measured first-line indent
 (`data/opens.json`) and the zone label agree on needs no row, and neither does one the label
-alone calls `fresh`; `harness tei gaps` lists the rest. A `MainZone-Other` element runs
+alone calls `fresh`; `harness ruling open --kind page_join` lists the rest. A `MainZone-Other` element runs
 across a turn only by this table: the same kind on both pages (`band`) and the turn ruled
 `continues` here. `note` says what the page shows, since a ruling overrides the witnesses;
 `seen` is a fingerprint of the line either side of the turn as ruled."""),
@@ -201,6 +203,15 @@ lists them (`NAMES`). `pattern` is a regular expression, matched as Python's `re
 has all its rows or none, so a new kind goes in as one batch. In a batch's table a `|` inside
 a pattern is written `\\|`. After a change, `tei generate --all` puts it on the pages. What a
 pattern finds is marked `#mz`, whoever made the row."""),
+    DOUBT: Table(("about", "named", "answer"), (), """\
+# What is left for the editor
+
+An answer somebody would give, or would not, and could not settle: two agents' different
+answers, a word the pages leave undetermined, a ruling of the editor's that a later page says
+more about, a block that wants a structure patch. `about` is the table the ruling is in or
+would go in, `named` the row, as `ruling list` names it, and `answer` what whoever wrote this
+would say, blank where they would say nothing. `note` says why, for the editor. It moves
+nothing on a page, and goes when the editor rules the row (`ruling answer`) or dismisses it."""),
 }
 _SHARED = ("by", "review", "note")
 _ROUND = ("id", "what", "faults")
@@ -520,6 +531,8 @@ class Copy:
     token: bytes
     rows: dict[tuple[str, str], list[dict]]              # by table and book, in order
     rounds: list[dict]
+    #: The tables this database was made before.
+    lacks: frozenset[str] = frozenset()
     digests: dict[tuple[str, str], bytes] = field(default_factory=dict)
 
     def of(self, table: str, book: str) -> list[dict]:
@@ -547,21 +560,32 @@ def token(root: Path) -> bytes | None:
 def _take(d: Path) -> Copy:
     """The whole database as it stands. The caller holds it (`_alone`)."""
     token = _token(d) or b""
-    asked = [f"select {', '.join(f'`{c}`' for c in ('book', *columns(t)))} from `{t}`;"
-             for t in TABLES]
+    def ask(tables: list[str]) -> list[list[dict]]:
+        return _answers(d, "\n".join(
+            [*(f"select {', '.join(f'`{c}`' for c in ('book', *columns(t)))} from `{t}`;"
+               for t in tables), "select * from `round` order by id;"]))
+    asked = list(TABLES)
     try:
-        got = _answers(d, "\n".join([*asked, "select * from `round` order by id;"]))
+        try:
+            got = ask(asked)
+        except DbError:
+            # One made before there were doubts has none, and gets the table with its first.
+            if DOUBT in {n for r in _sql(d, "show tables;") for n in r.values()}:
+                raise
+            asked.remove(DOUBT)
+            got = ask(asked)
     except DbError as e:
         raise DbError(f"{e}: `harness ruling create --commit` brings an older database up to "
                       "date") from None
     rows: dict[tuple[str, str], list[dict]] = {}
-    for table, part in zip(TABLES, got, strict=False):
+    for table, part in zip(asked, got, strict=False):
         cols = ("book", *columns(table))
         for r in part:
             rows.setdefault((table, r["book"]), []).append({c: r.get(c) or "" for c in cols})
     for (table, _), part in rows.items():
         part.sort(key=lambda r, t=table: _order(t, r))
-    return Copy(token, rows, [{c: r.get(c, "") for c in _ROUND} for r in got[-1]])
+    return Copy(token, rows, [{c: r.get(c, "") for c in _ROUND} for r in got[-1]],
+                frozenset(TABLES) - {*asked})
 
 
 def _fresh(d: Path) -> Copy:
@@ -727,15 +751,29 @@ def _tables(text: str) -> Iterator[tuple[tuple[str, ...], list[list[str]]]]:
             run = []
 
 
-def parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[str]]:
+#: The header of a coordinator's answers: which row, and `right` or `drop` (`read_over`).
+VERDICTS = ("table", "row", "says")
+
+
+def verdicts(paths: list[Path]) -> list[dict]:
+    """The answers a coordinator's file gives of rows as they stand."""
+    return [dict(zip(VERDICTS, cells, strict=False)) for p in paths
+            for cols, body in _tables(Path(p).read_text(encoding="utf-8"))
+            if cols == VERDICTS for cells in body]
+
+
+def parse(root: Path, paths: list[Path],
+          reading: bool = False) -> tuple[dict[str, list[dict]], list[str]]:
     """Agents' batch files as rows by table, every key made the form it names, and why each
-    row that could not be is refused. A row holds only the columns its table had."""
+    row that could not be is refused. A row holds only the columns its table had. A
+    coordinator's file, `reading`, has its `verdicts` beside them."""
     from .text import held
     with held():
-        return _parse(root, paths)
+        return _parse(root, paths, reading)
 
 
-def _parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[str]]:
+def _parse(root: Path, paths: list[Path],
+           reading: bool = False) -> tuple[dict[str, list[dict]], list[str]]:
     from .names import expand
     from .rulings import _book_text, unprinted, unquoted
     book = _book_text(root)
@@ -743,6 +781,8 @@ def _parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[s
     errors: list[str] = []
     for p in map(Path, paths):
         for cols, body in _tables(p.read_text(encoding="utf-8")):
+            if reading and cols == VERDICTS:
+                continue
             try:
                 table = _which(cols)
             except Malformed as e:
@@ -899,8 +939,10 @@ def _bad_words(rows: dict[tuple, dict], touched: set[tuple],
         head = rows.get((r["word"],))
         if ruled is not None and r["form"] not in ruled:
             out[k] = "no language is ruled for it in this book: rule that first"
-        elif not (r["word"] or r["gloss"] or r["description"] or r["form"] in named):
-            out[k] = "the row says nothing: give a word, a gloss or a description"
+        elif not (r["word"] or r["gloss"] or r["description"] or r["note"]
+                  or r["form"] in named):
+            out[k] = ("the row says nothing: give a word, a gloss or a description, or, where "
+                      "the book says nothing of the word, a note of what it does say")
         elif r["word"] == r["form"]:
             out[k] = "its word is itself: leave word blank"
         elif r["word"] and head is None:
@@ -927,26 +969,28 @@ def _unrepeated(given: list[dict], stored: dict[tuple, dict]) -> list[dict]:
 
 
 def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
-          change: bool = False, commit: bool = True, put: bool = False) -> dict:
+          change: bool = False, commit: bool = True, put: bool = False,
+          read: bool = False) -> dict:
     """Put a batch in, whole or not at all.
 
     A row for a spot nobody has ruled goes in. The same answer again is no news. A
     different one is refused, unless this is a `change`, which must find a row there and
     may touch a ratified one only as `ed`. `put` is either, as the row is there or not.
-    What `ed` writes is reviewed by `ed`; any other write is one nobody has read over."""
+    What `ed` writes is reviewed by `ed`; any other write is one nobody has read over, but
+    a coordinator's as it reads (`read_over`), which is `read`."""
     if not MAKER.fullmatch(by):
         raise DbError(f"--by {by!r}: `ed`, or `model:NAME`")
     # A row is found by its key: one spelled in another form of Unicode would match nothing.
     rows = {t: [{c: v if v is None else unicodedata.normalize("NFD", v) for c, v in r.items()}
                 for r in rs] for t, rs in rows.items()}
-    book, review_ = layout.stem(root), "ed" if by == "ed" else UNREAD
+    book, review_ = layout.stem(root), by if read or by == "ed" else UNREAD
     rep: dict = {"new": 0, "changed": 0, "same": 0, "errors": [], "elsewhere": [],
                  "committed": False}
     errors, sql = rep["errors"], []
     with _alone(root) as d:
         c = _fresh(d)
         if round_ and round_ not in {r["id"] for r in c.rounds}:
-            raise DbError(f"no round {round_!r}: `harness ruling round {round_} --what …` "
+            raise DbError(f"no round {round_!r}: `harness ruling queue {round_} …` "
                           "opens it")
         after: dict[str, dict[tuple, dict]] = {}
         asked = [t for t in TABLES if t in rows]
@@ -987,7 +1031,7 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                     rep["same"] += 1
                     continue
                 empty = t == "dictionary" and was and was["review"] != "ed" and not any(
-                    was[c] for c in TABLES[t].answer)      # there for its spellings' sake
+                    was[c] for c in (*TABLES[t].answer, "note"))  # there for its spellings
                 if was and not replaces and not empty:
                     said = "; ".join(f"{c} {was[c]!r}" for c in answer)
                     errors.append(f"{what}: already ruled {said} by {was['by']}, review "
@@ -1017,12 +1061,17 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                        for r in rows["entity_link"] if r["entity"] not in ("none", *known)]
         errors += [f"{t}: {why}" for t in asked
                    if touched[t] and (why := clash(t, list(after[t].values())))]
+        if by == "ed":
+            sql += _settled(c, root, {(t, row_name(root, t, after[t][k]))
+                                      for t in asked for k in touched[t]})
         for t in asked:
             new = [after[t][k] for k, there in touched[t].items() if not there]
             old = [after[t][k] for k, there in touched[t].items() if there]
             rep["new"] += len(new)
             rep["changed"] += len(old)
             sql += _insert(t, new) + [_update(t, r) for r in old]
+        if commit and sql and not errors and c.lacks & {*asked}:
+            _sql(d, _schema())
         if new_forms := [k[0] for k, there in touched.get("language", {}).items() if not there]:
             rep["elsewhere"] = _sql(d, "select form, book, lang, review from language where "
                                        f"book <> {_q(book)} and form in "
@@ -1083,6 +1132,19 @@ def row_name(root: Path, table: str, r: dict) -> str:
     return "/".join(out)
 
 
+def of_name(root: Path, table: str, name: str) -> dict:
+    """An empty row for a name nothing is ruled under, its key as the book has it. ValueError
+    where the name is no such row's, saying why."""
+    cells = name.strip().split("/", len(TABLES[table].key) - 1)
+    if len(cells) != len(TABLES[table].key):
+        raise ValueError(f"{name!r} names no word or place of this book "
+                         f"({' / '.join(TABLES[table].key)})")
+    r = {**dict.fromkeys(columns(table), ""), **dict(zip(TABLES[table].key, cells,
+                                                         strict=True))}
+    name_forms(root, table, r)
+    return r
+
+
 def withdraw_row(root: Path, table: str, r: dict, by: str) -> None:
     """Take out the one row in hand (`withdraw`), or say why it stays."""
     if errors := withdraw(root, table, [row_name(root, table, r)], by)["errors"]:
@@ -1141,50 +1203,88 @@ def _named(c: Copy, root: Path, table: str, names: list[str]) -> tuple[list[dict
     return rows, errors
 
 
+def _settled(c: Copy, root: Path, ruled: set[tuple[str, str]]) -> list[str]:
+    """What takes out every doubt about rows the editor has now ruled."""
+    return [f"delete from `{DOUBT}` where {_where(DOUBT, r)};"
+            for r in c.of(DOUBT, layout.stem(root))
+            if (r["about"], _unbraced(r["named"])) in ruled]
+
+
 def ratify(root: Path, table: str, names: list[str], commit: bool = True) -> dict:
     """The editor's yes to rows as they stand; who proposed each stays."""
     with _alone(root) as d:
         c = _fresh(d)
         rows, errors = _named(c, root, table, names)
+        doubts = _settled(c, root, {(table, row_name(root, table, r)) for r in rows})
         rows = [{**r, "review": "ed"} for r in rows if r["review"] != "ed"]
-        done = bool(commit and rows and not errors)
+        done = bool(commit and (rows or doubts) and not errors)
         if done:
-            _sql(d, _commit([_update(table, r) for r in rows],
+            _sql(d, _commit([*doubts, *(_update(table, r) for r in rows)],
                             f"ratify {layout.stem(root)} {table} {len(rows)}", "ed"))
             _reread(d)
     return {"ratified": len(rows), "errors": errors, "committed": done}
 
 
-def review(root: Path, by: str, table: str = "", names: list[str] | None = None,
-           round_: str = "", commit: bool = True) -> dict:
-    """Say that `by`, a coordinator, has read rows over: those named, or all a round put in
-    or changed. One the editor has ratified stays theirs."""
-    if by == "ed":
-        raise DbError("--by ed: the editor's yes is `ruling ratify`")
-    if not MAKER.fullmatch(by):
-        raise DbError(f"--by {by!r}: `model:NAME`")
-    book = layout.stem(root)
+def review(root: Path, by: str, table: str, names: list[str], commit: bool = True) -> dict:
+    """Mark the rows named as read over by `by`, a coordinator (`read_over`). One the editor
+    has ratified stays theirs."""
     with _alone(root) as d:
-        c = _fresh(d)
-        errors: list[str] = []
-        if round_:
-            if round_ not in {r["id"] for r in c.rounds}:
-                raise DbError(f"no round {round_!r}")
-            keys = _by_round(d).get(round_, set())
-            rows = [(t, r) for t in ([table] if table else TABLES)
-                    for r in c.of(t, book) if (t, book, key(t, r)) in keys]
-        else:
-            named_, errors = _named(c, root, table, names or [])
-            rows = [(table, r) for r in named_]
-        kept = sum(r["review"] == "ed" for _, r in rows)
-        rows = [(t, {**r, "review": by}) for t, r in rows if r["review"] not in ("ed", by)]
+        rows, errors = _named(_fresh(d), root, table, names)
+        rows = [{**r, "review": by} for r in rows if r["review"] not in ("ed", by)]
         done = bool(commit and rows and not errors)
         if done:
-            _sql(d, _commit([_update(t, r) for t, r in rows],
-                            f"review {book} {round_ or table} {len(rows)}", by))
+            _sql(d, _commit([_update(table, r) for r in rows],
+                            f"review {layout.stem(root)} {table} {len(rows)}", by))
             _reread(d)
-    return {"reviewed": len(rows), "ratified_already": kept, "errors": errors,
-            "committed": done}
+    return {"reviewed": len(rows), "errors": errors, "committed": done}
+
+
+def read_over(root: Path, by: str, rows: dict[str, list[dict]], says: list[dict],
+              round_: str = "", commit: bool = True) -> dict:
+    """What a coordinator says of rows it has read, all of it or none: each named `right` or
+    `drop` (taken out), and each in `rows` changed to that, or put in where there was none.
+    A row nobody names stays unread. A `doubt` in `rows` leaves its row for the editor."""
+    if by == "ed" or not MAKER.fullmatch(by):
+        raise DbError(f"--by {by!r}: `model:NAME`, whoever read them. The editor's is "
+                      "`ruling answer`")
+    errors: list[str] = []
+    by_table: dict[str, dict[str, list[str]]] = {"right": {}, "drop": {}}
+    for v in says:
+        if v.get("says") not in by_table or v["table"] not in TABLES:
+            errors.append(f"{v['table']} {v.get('row', '')}: says {v.get('says', '')!r} of a "
+                          "row of a table, `right` or `drop`; a change is a row in a table "
+                          "of its own")
+        else:
+            by_table[v["says"]].setdefault(v["table"], []).append(v["row"])
+    with _alone(root) as d:
+        c, book = _fresh(d), layout.stem(root)
+        for t, names in by_table["right"].items():
+            for r in _named(c, root, t, names)[0]:
+                if r["by"] == by and r["review"] == UNREAD:
+                    errors.append(f"{t} {row_name(root, t, r)}: {by} wrote it, so somebody "
+                                  "else reads it")
+        # A doubt's row was read to doubt it.
+        for x in rows.get(DOUBT, ()):
+            if any(r["review"] == UNREAD and r["by"] != by and row_name(root, x["about"], r)
+                   == _unbraced(x["named"]) for r in c.of(x["about"], book)):
+                by_table["right"].setdefault(x["about"], []).append(x["named"])
+        done = {"right": 0, "changed": 0, "dropped": 0}
+        for now in (False, True):               # every part tried before any is written
+            if now and (errors or not commit):
+                break
+            if rows:
+                got = write(root, rows, by, round_, commit=now, put=True, read=True)
+                errors += got["errors"]
+                done["changed"] = got["new"] + got["changed"] + got["same"]
+            for t, names in by_table["right"].items():
+                got = review(root, by, t, names, commit=now)
+                errors += got["errors"]
+                done["right"] += 0 if now else got["reviewed"]
+            for t, names in by_table["drop"].items():
+                got = withdraw(root, t, names, by, commit=now)
+                errors += got["errors"]
+                done["dropped"] += 0 if now else got["withdrawn"]
+    return {**done, "errors": errors, "committed": bool(commit and not errors)}
 
 
 def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = True) -> dict:
@@ -1219,14 +1319,20 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
 def copy_without(root: Path, other: Path, refs: set[str]) -> None:
     """Copy the database to where the text at `other`, a copy of this one, looks for its
     own, without any row about a place on these pages."""
-    book = layout.stem(root)
+    copy_less(root, other, [(t, r) for t in TABLES for r in stored(root, t)
+                            if any(ref_of_line(r[k]) in refs for k in TABLES[t].key)])
+
+
+def copy_less(root: Path, other: Path, gone: list[tuple[str, dict]]) -> None:
+    """Copy the database to where the text at `other`, a copy of this one, looks for its
+    own, without these rows, each with its table."""
     with _alone(root) as d:
-        c = _fresh(d)
-        gone = [f"delete from `{t}` where {_where(t, r)};" for t in TABLES for r in c.of(t, book)
-                if any(ref_of_line(r[k]) in refs for k in TABLES[t].key)]
         shutil.copytree(d, home(other), ignore=shutil.ignore_patterns("harness.lock"))
     if gone:
-        _sql(home(other), _commit(gone, "leave out the pages to be read again", "harness"))
+        gone = sorted(gone, key=lambda x: not x[1].get("word"))   # a spelling before its word
+        _sql(home(other), _commit([f"delete from `{t}` where {_where(t, r)};"
+                                   for t, r in gone], "leave out what is asked again",
+                                  "harness"))
 
 
 def log(root: Path, table: str, name: str) -> list[dict]:
@@ -1291,23 +1397,28 @@ def set_round(root: Path, id_: str, by: str = "harness", commit: bool = True,
     return {**row, "committed": bool(done)}
 
 
-def in_round(root: Path, table: str, id_: str) -> list[dict]:
-    """This book's rows that a round put in or changed, as they stand now."""
+def in_round(root: Path, id_: str) -> dict[str, list[dict]]:
+    """This book's rows that a round put in or changed, by table, as they stand now."""
     book = layout.stem(root)
     with _alone(root) as d:
+        c = _fresh(d)
+        if id_ not in {r["id"] for r in c.rounds}:
+            raise DbError(f"no round {id_!r}")
         keys = _by_round(d).get(id_, set())
-        return [r for r in _fresh(d).of(table, book) if (table, book, key(table, r)) in keys]
+        return {t: got for t in TABLES
+                if (got := [r for r in c.of(t, book) if (t, book, key(t, r)) in keys])}
 
 
 def _by_round(d: Path) -> dict[str, set[tuple[str, str, tuple[str, ...]]]]:
     """`{round: the (table, book, key) of every row it put in or changed}`, off the message
     each batch was committed with."""
+    has = {t: x for t, x in TABLES.items() if t not in _fresh(d).lacks}
     got = _answers(d, "\n".join(
         f"select distinct l.message, d.to_book, {', '.join(f'd.`to_{c}`' for c in x.key)} from "
         f"`dolt_diff_{t}` d join dolt_log l on l.commit_hash = d.to_commit "
-        "where l.message like 'round %' and d.to_book is not null;" for t, x in TABLES.items()))
+        "where l.message like 'round %' and d.to_book is not null;" for t, x in has.items()))
     out: dict[str, set] = {}
-    for (t, x), rows in zip(TABLES.items(), got, strict=True):
+    for (t, x), rows in zip(has.items(), got, strict=True):
         for r in rows:
             out.setdefault(r["message"][6:].split(":")[0], set()).add(
                 (t, r["to_book"], key(t, {c: r[f"to_{c}"] for c in x.key})))

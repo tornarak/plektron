@@ -188,7 +188,7 @@ def test_a_word_list_reads_whole_corrected_words_captions_in_and_running_heads_o
 @pytest.mark.parametrize("sweep", ["words_pending", "compound_candidates", "dead",
                                    "generate"])
 def test_a_sweep_looks_for_a_change_once_and_not_once_a_page(tmp_path, monkeypatch, sweep):
-    """Looking takes longer than reading the page: it was half of `lexicon pending --all`."""
+    """Looking takes longer than reading the page: it was half of listing every open word."""
     from harness import rulings, text
     from harness.cli import main
     refs = [f"1-02{n}" for n in range(1, 6)]

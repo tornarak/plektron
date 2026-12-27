@@ -421,7 +421,7 @@ def build_context(ref: str, root: Path = Path("."),
         "toc_window_folio": {"folio": window_folio, "witness": window_witness},
         # The end of the previous page in `tei/`, so a reader can see whether this page
         # opens mid-element, as most do. Null when the predecessor has no page: then the
-        # seam is unknown and `harness tei seam` refuses it too.
+        # seam is unknown and `harness ruling answer page_join` refuses it too.
         "prev_tail": seam_tail(ref, root),
         "figures_on_page": figures,
         "figure_line_warnings": _figure_line_warnings(recs, ref, root),

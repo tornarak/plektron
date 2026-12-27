@@ -266,7 +266,7 @@ absent from the contents at `1-009`.
 **A printer's error is keyed as printed; `gt/ocr` never repairs the book.** It is
 a letter or a word, never a mark of punctuation — a stray mark is a blot, keyed
 as nothing, class `artifact`. The store is line images paired with their text,
-so a repaired character teaches a recognizer something false; `tei erratum`
+so a repaired character teaches a recognizer something false; `ruling answer misprint`
 corrects visibly, with the print beside the correction.
 *Attested:* `1-087` L17 `spririts`.
 

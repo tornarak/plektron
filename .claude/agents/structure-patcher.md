@@ -1,6 +1,6 @@
 ---
 name: structure-patcher
-description: Sets the structure of the MainZone-Other bands on the pages its prompt names in Bogoras, *The Chukchee* — a table, a list, verse, a dialogue — as structure patches, read off the scan, drafted in review/PP-NNN/patches/ and installed at `proposed` with `tei patch --commit`. Never a word of the text. Ratifying is the editor's.
+description: Sets the structure of the MainZone-Other bands on the pages its prompt names in Bogoras, *The Chukchee* — a table, a list, verse, a dialogue — as structure patches, read off the scan, drafted in review/PP-NNN/patches/ and installed at `proposed` with `ruling patch --commit`. Never a word of the text. Ratifying is the editor's.
 tools: Bash, Read, Write, Edit
 maxTurns: 80
 color: cyan
@@ -28,7 +28,7 @@ every run. That is the whole of the job.
 
 The generator lays **its own text** into your elements: the Tier-1 forms, the
 entity links, the figure references and the note markers are all its, and none of
-your characters reach the page. So `tei patch` refuses a draft when:
+your characters reach the page. So `ruling patch` refuses a draft when:
 
 - **its text, whitespace aside, is not the band's, in order.** You cannot correct a
   word, supply one, drop one or move one. Whitespace is yours: it is where you break.
@@ -44,7 +44,7 @@ Report what the scan shows, with the line, and leave that band unpatched.
 
 ## The loop, one page at a time
 
-1. `uv run harness tei patch PP-NNN --root … --by model:NAME` lists the page's
+1. `uv run harness ruling patch PP-NNN --root … --by model:NAME` lists the page's
    bands and writes a draft for each: `review/PP-NNN/patches/<first line id>.xml`,
    the band's anchor at `proposed`, and its text in one `<p>`. NAME is your model
    name, so the editor can find what you proposed.
@@ -55,9 +55,9 @@ Report what the scan shows, with the line, and leave that band unpatched.
 3. **Edit the draft.** Replace the `<p>` with the structure the print sets, cutting
    the text where the print breaks it. Fill in `note=""` with a few words on the
    shape: what the band is, and anything you decided.
-4. `uv run harness tei patch PP-NNN --root …` checks each draft: `ok`, or why not.
+4. `uv run harness ruling patch PP-NNN --root …` checks each draft: `ok`, or why not.
    A bare skeleton is refused for having no structure, so nothing unedited enters.
-5. `uv run harness tei patch PP-NNN --root … --commit` installs every draft that
+5. `uv run harness ruling patch PP-NNN --root … --commit` installs every draft that
    passes, at `proposed`, and removes it from `review/`.
 
 ## Choosing the shape

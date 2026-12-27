@@ -22,7 +22,7 @@ from ..detectors import (
 from ..ids import glossary
 from ..ipa import rows as ipa_rows
 from ..render import progress
-from ._common import action, arg, group, opt, out, page_refs, refs_arg, verdict, with_key
+from ._common import action, arg, group, opt, out, verdict, with_key
 
 
 def register(cli):
@@ -57,25 +57,6 @@ def register(cli):
              "form the dictionary carries into `sentence_heads` — both "
              "conditions, since either alone loses a real name silently. "
              "Bare, it means 1000 [off]")
-
-
-
-
-
-
-    p = action(g, "pending", run_pending,
-            help="the word agent's worklist: every Tier-1 word of the pages whose language "
-            "nothing rules, or that the dictionary says nothing of, or of which a page's reader "
-            "recorded more than its rows hold. Each with every line it stands on (two either "
-            "side), its page, line @ID and chapter, what is held of it already, and the "
-            "dictionary words spelt much like it. In batches of --size words, in the order "
-            "they first occur")
-    refs_arg(p, all_="every page with a text, and every leaf with a caption")
-    opt(p, "--size", type=int, default=20, metavar="N",
-        help="words per batch [20]")
-    opt(p, "--batch", type=int, default=None, metavar="K",
-        help="emit batch K only, 1-based; the summary counts them all [all]")
-
 
     p = action(g, "counterpart", run_counterpart,
                help="each FORM's counterpart in the text the manifest's "
@@ -377,43 +358,6 @@ def run_misses(a) -> int:
         rep = suggest_lexicon(a.root, common=a.common, tick=tick)
     out(a, rep)
     return 0
-
-
-def run_pending(a) -> int:
-    from ..paths import all_refs
-    from ..readings import text_refs
-    from ..rulings import alike, words_pending
-    # A plate has captions and no page of text.
-    refs = page_refs(a) or sorted({*text_refs(a.root), *all_refs(a.root, "gt/fig")})
-    with progress("reading the pages") as tick:
-        rows = words_pending(a.root, refs, tick=tick)
-    size = max(1, a.size)
-    batches = [rows[i:i + size] for i in range(0, len(rows), size)]
-    out(a, {"words": len(rows), "no_language": sum(not r["lang"] for r in rows),
-            "occurrences": sum(r["count"] for r in rows),
-            "batches": len(batches), "size": size})
-    if a.batch is not None:
-        if not 1 <= a.batch <= len(batches):
-            raise click.UsageError(f"--batch {a.batch}: there are {len(batches)}")
-        batch = batches[a.batch - 1]
-        near = alike(a.root, [r["form"] for r in batch])
-        out(a, [{**_worklist_row(r, a.root),
-                 "alike": with_key(near.get(r["form"], []), a.root)} for r in batch], "words")
-    return 0
-
-
-def _worklist_row(r: dict, root) -> dict:
-    """A form to be ruled on, named by its key wherever it is shown: the lines are quoted
-    from, so they carry `{key}` where the page has the form."""
-    from ..names import key_of, keyed
-    row, = with_key([r], root)
-    row["spellings"] = [f"{f} {{{key_of(f, root)}}}" for f in row["spellings"]]
-    row["note"] = keyed(row["note"], root)
-    row["occurrences"] = [
-        {**o, "text": keyed(o["text"], root), "spelling": key_of(o["spelling"], root),
-         "said": "; ".join(f"{f}: {keyed(v, root)}" for f, v in o["said"].items())}
-        for o in row["occurrences"]]
-    return row
 
 
 def _emit(a, fn, form: str = "") -> int:

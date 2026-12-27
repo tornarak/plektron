@@ -117,8 +117,12 @@ def built(ref: str, root: Path = Path(".")) -> str:
 def draw(ref: str, index: int | str, root: Path) -> float:
     """This line's place in [0, 1), fixed by its name. A hash and not a random
     draw, so the sample is the same on every run and nobody can redraw it."""
-    h = hashlib.sha256(f"{stem_for(ref, root)}:{index}".encode()).digest()
-    return int.from_bytes(h[:8], "big") / 2**64
+    return drawn_at(f"{stem_for(ref, root)}:{index}")
+
+
+def drawn_at(name: str) -> float:
+    """A name's place in [0, 1), the same on every run."""
+    return int.from_bytes(hashlib.sha256(name.encode()).digest()[:8], "big") / 2**64
 
 
 def wilson(k: int, n: int) -> tuple[float, float]:

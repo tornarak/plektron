@@ -2,17 +2,14 @@
 
 The group's domain is `tei/`, which the generator writes and nothing else does
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"): how a
-page is built (`generate`), what it joins and what is still unanswered
-(`blocks`, `rulings`), what gates it (`validate`, `header`), what names the
-elements inside it (`ids`), and what crosses a page boundary (`seam`, `state`,
-`ledger`).
+page is built (`generate`), what gates it (`validate`, `header`), what names the
+elements inside it (`ids`), and what crosses a page boundary (`state`, `ledger`).
+What it joins, and what is still unanswered, is `harness ruling`'s.
 """
 from __future__ import annotations
 
 import sys
 from pathlib import Path
-
-import click
 
 from ..context import build_context
 from ..emit import emit_lines
@@ -27,17 +24,13 @@ from ..text import held
 from ..validate import check_corpus_header, validate
 from ._common import (
     action,
-    arg,
     group,
     opt,
     out,
     out_per_ref,
     page_refs,
-    prose,
     refs_arg,
-    require_exactly_one,
     say_unread,
-    with_key,
 )
 
 
@@ -56,84 +49,6 @@ def register(cli):
                "every judgement no store answers yet left as a comment naming "
                "itself. Written where the page built differs from the file on disk")
     refs_arg(p, all_="every page with a text, published unreviewed or keyed")
-
-    p = action(g, "blocks", run_blocks, section="The edition",
-               help="the MainZone-Other bands no ruling answers — each with the "
-               "first and last line @ID and the `seen` hash a rulings/band row "
-               "is written against, and its text. The generator's own list: a band "
-               "the ToC or a ruling resolved is not on it. Writes nothing")
-    refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
-
-    p = action(g, "compounds", run_compounds, section="The edition",
-               help="the first pass over compounds the print sets half in English "
-               "(keˊlᴇ-husband): every hyphenated Tier-1 form with a part the "
-               "English lexicon holds, that rulings/compound does not "
-               "rule yet. A flag, not a verdict — Chukchi has `ran` and `Ot` too. "
-               "Writes nothing")
-    refs_arg(p, all_="every generated page")
-
-    p = action(g, "patch", run_patch, section="The edition",
-               help="the MainZone-Other bands a structure patch could set — each "
-               "band's patch in tei/patches/ and whether the generator spliced it, "
-               "and its draft in review/PP-NNN/patches/, checked the same way: it "
-               "loads, and its text is the band's with nothing the generator marked "
-               "cut in two. --by writes a skeleton draft for each band with none; "
-               "--commit installs each draft that passes. Exit 1 on a refused draft")
-    refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
-    opt(p, "--by", type=str, default=None, metavar="WHO",
-        help="write a skeleton draft for each band holding neither a spliced "
-             "patch nor a draft, as `ed` or `model:NAME` — a refused patch's file "
-             "is copied for revision [none]")
-    opt(p, "--commit", is_flag=True,
-        help="install each draft that passes into tei/patches/ and remove it "
-             "from review/; a model's at proposed only")
-
-    p = action(g, "erratum", run_erratum, section="The edition",
-               help="correct the source's own misprint, as the editor, in "
-               "rulings/misprint: the page keeps the print in <sic> and sets the "
-               "correction in <corr>, and the reading view gives the print in a "
-               "lettered note. Without --line, lists the page's lines that print "
-               "the string, with their @ID. Preview unless --commit")
-    arg(p, "ref", metavar="PP-NNN")
-    opt(p, "--printed", type=str, required=True, metavar="TEXT",
-        help="the string as the page prints it; it must stand once on the line")
-    opt(p, "--line", type=str, default=None, metavar="ID",
-        help="the line's ALTO @ID; omitted, the lines printing the string are "
-             "listed [none]")
-    opt(p, "--corrected", type=str, default=None, metavar="TEXT",
-        help="what it should read; required with --line")
-    opt(p, "--note", type=str, default="", metavar="TEXT",
-        help="why, for the editor; the reader sees the print, not this [none]")
-    opt(p, "--commit", is_flag=True,
-        help="write rulings/misprint; without it, report what would change")
-
-    p = action(g, "transpose", run_transpose, section="The edition",
-               help="rule that the print sets two consecutive lines the wrong way "
-               "round, as the editor, in rulings/line_swap: the page keeps "
-               "the print's order, each line in a <seg>, with a <listTranspose> "
-               "giving the reading order, and the reading view sets the lines in "
-               "that order with a lettered note giving the print's. Preview unless "
-               "--commit")
-    arg(p, "ref", metavar="PP-NNN")
-    opt(p, "--first", type=str, required=True, metavar="ID",
-        help="the ALTO @ID of the line the print sets above")
-    opt(p, "--second", type=str, required=True, metavar="ID",
-        help="the ALTO @ID of the line the print sets below it, which the text "
-             "reads first")
-    opt(p, "--note", type=str, default="", metavar="TEXT",
-        help="why, for the editor [none]")
-    opt(p, "--commit", is_flag=True,
-        help="write rulings/line_swap; without it, report what would change")
-
-    action(g, "rulings", run_rulings, section="The edition",
-           help="every ruling `tei generate` joins whose anchor no longer "
-           "resolves — a hyphen no line-end break reaches, a note line that heads "
-           "no markerless note, a form no handle is, a ruling on a place whose line no "
-           "longer carries its form, a band, page join, patch, misprint, line swap "
-           "or entity link whose anchor is gone. Builds every generatable "
-           "page in memory and asks the generator which rulings it consulted; "
-           "writes nothing. Exit 1 on a dead ruling on a place, misprint or line swap, "
-           "which answer differently rather than ask again")
 
     p = action(g, "validate", run_validate, section="The edition",
                help="the gate on a page's TEI. Exit 1 on FAIL. Checks "
@@ -167,44 +82,6 @@ def register(cli):
                "neighbours' @prev/@next that name the old id. Writes nothing: the "
                "generator mints these ids, so a move is a generator defect")
     refs_arg(p, all_="every page in tei/")
-
-    p = action(g, "gaps", run_gaps, section="Seam state",
-               help="the gaps between text pages that neither the two witnesses "
-               "nor a ruling settle — the measured first-line indent "
-               "(data/opens.json) and the zone label disagree, or only the label "
-               "speaks and it says continued. Each row is the page after the gap, "
-               "its predecessor, and both witnesses. Measurement: always exit 0")
-    refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
-    opt(p, "--edges", is_flag=True,
-        help="instead, every gap, settled or not, with the band the page before "
-             "closes on and the page after opens on — MainZone-Other by what the "
-             "generator resolved it to — the verdict and its basis, and whether "
-             "both sides are bands the witnesses read")
-
-    p = action(g, "seam", run_seam, section="Seam state",
-               constraints=(require_exactly_one("continues", "resumes", "fresh"),),
-               help="rule whether an element runs across the gap BEFORE this page, "
-               "in rulings/page_join — for a gap `tei gaps` lists. The generator "
-               "writes @part on a paragraph and @next on a quotation, list or table "
-               "from the ruling. Preview unless --commit")
-    # No `--all`: `--continues`/`--fresh` is an assertion about *this* seam.
-    refs_arg(p, extra=" — each the page AFTER its gap, e.g. 1-100 for the "
-                      "1-099/1-100 seam")
-    # Separate flags under the constraint above, never click's own `--continues/--fresh`
-    # pair, which makes giving *both* legal, last one wins.
-    opt(p, "--continues", is_flag=True,
-        help="an element carries across: this page opens mid-element")
-    opt(p, "--resumes", is_flag=True,
-        help="an element carries across and this page opens a new unit of it: a "
-             "list at its next item, a table at its next row, a quotation at a "
-             "new paragraph")
-    opt(p, "--fresh", is_flag=True,
-        help="clean break: this page opens a new element")
-    opt(p, "--note", type=str, default="", metavar="TEXT",
-        help="why — a ruling overrides the witnesses, so it says what the page "
-             "shows; required")
-    opt(p, "--commit", is_flag=True,
-        help="write rulings/page_join; without it, report what would change")
 
     p = action(g, "ledger", run_ledger, section="Seam state",
                help="the seam table across every scan — folio, heading "
@@ -274,7 +151,7 @@ def run_generate(a) -> int:
     """Report per ref. A page it cannot build is `Unready` with the verb that fixes it:
     a row, with the rest still built, and exit 1.
 
-    A full build also lists the rulings no page reached (`tei rulings`, which gates)."""
+    A full build also lists the rulings no page reached (`ruling check`, which gates)."""
     from ..text import held
     with held():
         code = _generate(a)
@@ -309,11 +186,11 @@ def _generate(a) -> int:
         # What only an unbuilt page reaches would read as dead.
         print(f"rulings not checked: {unready} page(s) could not be built", file=sys.stderr)
     elif used is not None:
-        _dead_and_moved(a, unreached(a.root, refs, used, []))
+        dead_and_moved(a, unreached(a.root, refs, used, []))
     return 1 if unready else 0
 
 
-def _dead_and_moved(a, r: dict) -> None:
+def dead_and_moved(a, r: dict) -> None:
     """The rulings no page reached, and those whose text has changed since."""
     if r["dead"]:
         # A row names its anchor in `key`; the form in it, where it has one, comes last.
@@ -323,131 +200,6 @@ def _dead_and_moved(a, r: dict) -> None:
                  if d["kind"] in forms else ""} for d in r["dead"]], "dead", heading=True)
     if r["moved"]:
         out(a, r["moved"], "moved", heading=True)
-
-
-def run_blocks(a) -> int:
-    """Measurement: always exit 0. The worklist a block ruling is written from."""
-    from ..rulings import bands_pending
-
-    refs = page_refs(a) or _generatable(a.root)
-    with progress("reading bands") as tick:
-        rows, notes = bands_pending(a.root, refs, tick)
-    out(a, rows, "bands")
-    out(a, notes, "notes with no marker")
-    return 0
-
-
-def run_compounds(a) -> int:
-    """Measurement: always exit 0. The worklist a compound row is written from."""
-    from ..rulings import compound_candidates
-    from ..tei_html import readable
-
-    refs = page_refs(a) or readable(a.root)
-    with progress("reading compounds") as tick:
-        rows = compound_candidates(a.root, refs, tick)
-    out(a, with_key(rows, a.root))
-    return 0
-
-
-def run_patch(a) -> int:
-    """Exit 1 where a draft is refused: it is the gate a draft passes to enter
-    the store. A refused *installed* patch is `tei rulings`' report."""
-    from ..patch import report
-    from ..rulings import _BY, Malformed
-    from ._common import verdict
-
-    if a.by is not None and not _BY.fullmatch(a.by):
-        raise click.UsageError(f"--by {a.by!r}: `ed`, or `model:NAME`")
-    refs = page_refs(a) or _generatable(a.root)
-    try:
-        with progress("reading bands") as tick:
-            rows = report(a.root, refs, by=a.by, commit=a.commit, tick=tick)
-    except Malformed as e:
-        out(a, [{"error": str(e)}], "errors", heading=True)
-        return verdict(a, 1, "a patch in tei/patches/ does not load")
-    out(a, rows)
-    bad = [r for r in rows if r["check"] not in ("", "ok")]
-    return verdict(a, 1 if bad else 0,
-                   f"{len(bad)} draft(s) refused" if bad else "every draft passes")
-
-
-def _ruled(a, table: str, rows: list[dict]) -> list[dict]:
-    """The editor's rows put in the rulings database; a refusal is a usage error."""
-    from .. import rulings_db as db
-    from ..rulings import Malformed
-    try:
-        return [db.rule(a.root, table, r, commit=a.commit) for r in rows]
-    except Malformed as e:
-        raise click.UsageError(str(e)) from None
-
-
-def run_erratum(a) -> int:
-    """A usage error where the row could not apply: a line that does not print
-    the string once is refused here rather than written and reported dead."""
-    from ..refs import norm_ref
-    from ..rulings_db import misplaced, misprint_lines
-
-    ref = norm_ref(a.ref)
-    if not (a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml").exists():
-        raise click.UsageError(f"{ref} has no gt/ocr/ page")
-    # What is ruled on an earlier row is still named as the print has it.
-    printed = prose(a, a.printed.strip(), "--printed",
-                    line=(ref, a.line) if a.line else None)
-    if a.line is None:
-        out(a, misprint_lines(a.root, ref, printed))
-        return 0
-    if a.corrected is None:
-        raise click.UsageError("--line needs --corrected")
-    row = {"line": a.line, "printed": printed,
-           "corrected": prose(a, a.corrected.strip(), "--corrected", allowed=printed),
-           "note": prose(a, a.note, "--note", allowed=printed)}
-    if why := misplaced(a.root, "misprint", row):
-        raise click.UsageError(why)
-    got = _ruled(a, "misprint", [row])
-    out(a, [{"ref": ref, **r, "was": r["was"]["corrected"] if r["was"] else ""} for r in got])
-    return 0
-
-
-def run_transpose(a) -> int:
-    """A usage error where the row could not apply: two lines that are not the
-    page's, or not consecutive in its reading order, are refused here rather
-    than written and reported dead."""
-    from ..refs import norm_ref, ref_of_line
-    from ..rulings_db import misplaced
-
-    ref = norm_ref(a.ref)
-    if not (a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml").exists():
-        raise click.UsageError(f"{ref} has no gt/ocr/ page")
-    row = {"first": a.first, "second": a.second, "note": prose(a, a.note, "--note")}
-    if other := next((n for n in (a.first, a.second) if ref_of_line(n) not in ("", ref)), ""):
-        raise click.UsageError(f"{ref} has no line {other}")
-    if why := misplaced(a.root, "line_swap", row):
-        raise click.UsageError(why)
-    got = _ruled(a, "line_swap", [row])
-    out(a, [{"ref": ref, **r, "was": bool(r["was"])} for r in got])
-    return 0
-
-
-def run_rulings(a) -> int:
-    """Corpus-wide by nature: a ruling is consulted on whichever page reaches it,
-    so a scope narrower than every generatable page would read live rows as dead."""
-    from ..rulings import Malformed, dead
-    from ._common import verdict
-
-    refs = _generatable(a.root)
-    try:
-        with progress("consulting") as tick:
-            r = dead(a.root, refs, tick)
-    except (Malformed, ValueError) as e:
-        out(a, [{"error": str(e)}], "errors", heading=True)
-        return verdict(a, 1, "a ruling table does not parse")
-    out(a, r["summary"])
-    _dead_and_moved(a, r)
-    if r["unbuilt"]:
-        out(a, r["unbuilt"], "unbuilt", heading=True)
-    return verdict(a, 0 if r["ok"] else 1,
-                   "every ruling that answers differently when dead still applies"
-                   if r["ok"] else "a dead ruling answers differently from the one written")
 
 
 def run_validate(a) -> int:
@@ -489,47 +241,6 @@ def run_ids(a) -> int:
     with progress("checking") as tick:
         rows = [(r, check_ids(r, a.root)) for r in ptrack(refs, tick)]
     out_per_ref(a, rows)
-    return 0
-
-
-def run_seam(a) -> int:
-    # The parser has made sure exactly one of the three is set.
-    ruling = "continues" if a.continues else "resumes" if a.resumes else "fresh"
-    refs, note = page_refs(a), prose(a, a.note, "--note")
-    got = _ruled(a, "page_join", [{"page": r, "ruling": ruling, "note": note} for r in refs])
-    out_per_ref(a, [(r, {"ref": r, **row, "was": row["was"]["ruling"] if row["was"] else ""})
-                    for r, row in zip(refs, got, strict=True)])
-    return 0
-
-
-def run_gaps(a) -> int:
-    """Measurement: always exit 0. One rule with the generator: `seam_verdict`."""
-    from ..generate import _zone_opens, seam_verdict, text_neighbour
-    from ..seam import OPENS_MEANS
-    from ..text import book
-    from ..zones import load_splits
-
-    refs = page_refs(a) or _generatable(a.root)
-    if a.edges:
-        from ..rulings import seam_edges
-        with progress("reading page edges") as tick:
-            out(a, seam_edges(a.root, refs, tick))
-        return 0
-    text, splits = book(a.root), load_splits(a.root)
-    rows = []
-    with progress("judging gaps") as tick:
-        for ref in ptrack(refs, tick):
-            prev = text_neighbour(ref, a.root, -1, splits)
-            if prev is None:
-                continue
-            verdict, basis = seam_verdict(ref, a.root, text)
-            if verdict:
-                continue
-            ink = (text.opens.get(ref) or {}).get("opens", "")
-            rows.append({"ref": ref, "prev": prev, "opens": ink or "unmeasured",
-                         "means": OPENS_MEANS.get(ink, "—"),
-                         "label": _zone_opens(ref, a.root, text) or "none"})
-    out(a, rows)
     return 0
 
 

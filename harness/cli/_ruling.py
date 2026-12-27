@@ -3,25 +3,166 @@ where it is kept (`harness/rulings_db.py`)."""
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import click
 
 from .. import rulings_db as db
-from ._common import action, arg, group, opt, out, prose, with_key
+from ..questions import KINDS
+from ..render import progress
+from ..rounds import ROWS
+from ._common import (
+    action,
+    arg,
+    exclusive,
+    group,
+    opt,
+    out,
+    page_refs,
+    prose,
+    refs_arg,
+    say_unread,
+    verdict,
+    with_key,
+)
 
 _TABLES = click.Choice(tuple(db.TABLES))
 
 
 def register(cli):
     g = group(cli, "ruling", "the rulings database: every judgement about the book, "
-              "each row saying who made it and who has read it over", section="The passes")
+              "each row saying who made it and who has read it over, and every question "
+              "the text leaves open for one",
+              sections=("The pass", "The editor's answers", "The database"),
+              section="The passes")
     commit = lambda p, what: opt(p, "--commit", is_flag=True, help=f"{what}; report otherwise")
     by = lambda p: opt(p, "--by", required=True, metavar="WHO",
                        help="whose rows these are: `model:NAME`, or `ed` for the editor's own, "
                        "which a dispatched agent never gives")
 
-    p = action(g, "create", run_create,
+    p = action(g, "open", run_open, section="The pass",
+               help="what the text leaves open for a ruling, counted by kind: what an "
+               "unlabelled block is, what runs across a page turn, which note runs over, "
+               "which half of a compound is English, what a native word is and means, whether "
+               "a line-end hyphen belongs, and which words no dictionary has. With --kind, "
+               "those questions; and what is doubted, and what nobody has read over. Always "
+               "exits 0")
+    refs_arg(p, all_="every page with a text, and every leaf with a caption")
+    opt(p, "--kind", type=click.Choice(tuple(KINDS)), default=None,
+        help="list the questions of this kind, each by the name its answer goes by [counts]")
+
+    p = action(g, "queue", run_queue, section="The pass",
+               help="cut the open questions of these pages into batches for a new round of "
+               "agents, and print the prompt to send to each. The batches are kept as cut, so "
+               "an agent may start at any time; a question another round has out is left to it. "
+               "Any number of rounds may run at once. Report by default"
+               "\n\nROUND: a name for the round, new to this book.")
+    arg(p, "round_", metavar="ROUND")
+    refs_arg(p, all_="every page with a text, and every leaf with a caption")
+    opt(p, "--what", required=True, metavar="TEXT", help="what the round is sent to do")
+    by(p)
+    commit(p, "open the round and queue it")
+
+    p = action(g, "claim", run_claim, section="The pass",
+               help="an agent's: take the round's next batch and print it whole, its questions "
+               "and where their answers go. Exit 1 when every batch is taken")
+    arg(p, "round_", metavar="ROUND")
+    arg(p, "agent", type=click.Choice(("layout", "word")))
+
+    p = action(g, "reconcile", run_reconcile, section="The pass",
+               help="what came back of a round: each batch waiting, out with an agent or back, "
+               "what of it is open still, and how many of its rows nobody has read over. Bare, "
+               "every round. Exit 1 where a batch was taken and has not come back, or a row is "
+               "unread: the round is not finished")
+    arg(p, "round_", required=False, metavar="[ROUND]")
+    opt(p, "--faults", default=None, metavar="TEXT",
+        help="say what kept going wrong in the round")
+    opt(p, "--release", is_flag=True,
+        help="offer again each batch that was taken and has not come back, once its agent is "
+        "known to be gone")
+    commit(p, "write the faults, or release")
+
+    p = action(g, "review", run_review, section="The pass",
+               help="a coordinator's reading of what a round wrote. Bare, hands over the next "
+               "rows nobody has read, the doubtful first, each with the places it rests on; "
+               "with --answers, takes in what the coordinator says of them. Each row is "
+               "answered by name: `right` or `drop` in a table of `table | row | says`, a row "
+               "of its own table where it should say something else, a row of `doubt` where it "
+               "is the editor's to say. A row nobody names stays unread. Never run by a "
+               "dispatched agent"
+               "\n\nROUND: without one, every unread row of the book.")
+    arg(p, "round_", required=False, metavar="[ROUND]")
+    opt(p, "--by", required=True, metavar="WHO",
+        help="who is reading, `model:NAME`. Nobody is handed a row they wrote")
+    opt(p, "--answers", default=None, metavar="FILE", help="what they say of the rows [none]")
+    opt(p, "--share", default="1/1", metavar="K/N",
+        help="this coordinator's part of the rows, where N read a round between them [1/1]")
+    opt(p, "--size", type=click.IntRange(1), default=ROWS, metavar="N",
+        help=f"how many rows to hand over [{ROWS}]")
+    commit(p, "write the answers")
+
+    p = action(g, "twice", run_twice, section="The pass",
+               help="the words drawn to be ruled twice, by an agent that sees nothing of the "
+               "first ruling: `read_twice` in project.json is their share of the words a model "
+               "ruled and a coordinator read. Where the two differ is a doubt for the editor, "
+               "and the editor's answers give the rate of errors that got past the "
+               "coordinator. Holds nothing up; always exits 0")
+    opt(p, "--by", default="", metavar="WHO",
+        help="what the second agents run on, `model:NAME`; wanted to lay a round out")
+    opt(p, "--commit", is_flag=True, help="bring in the second rulings once every batch is "
+        "back; where none is out, lay out a copy of the book with the drawn words unruled and "
+        "print the prompt to send. Report otherwise")
+
+    p = action(g, "doubts", run_doubts, section="The editor's answers",
+               help="what the agents and the coordinator leave for the editor: each row, what "
+               "stands, what each of them would say and why, and the places it rests on. "
+               "Always exits 0")
+
+    p = action(g, "answer", run_answer, section="The editor's answers",
+               constraints=(exclusive("set_", "dismiss"), exclusive("note", "dismiss")),
+               help="the editor's answer, in any table. Bare, the row is right as it stands; "
+               "with --set, it says that, and is made where there was none. What was doubted "
+               "of it is settled. Run on the editor's word, never by a dispatched agent. "
+               "Report by default"
+               "\n\nROW: as `ruling list`, `ruling open` and `ruling doubts` name it. A "
+               "misprint may be named PP-NNN/PRINTED where one line of the page prints it.")
+    arg(p, "table", type=_TABLES)
+    arg(p, "names", nargs=-1, required=True, metavar="ROW...")
+    opt(p, "--set", "set_", multiple=True, metavar="COLUMN=VALUE",
+        help="what a column should say; may be given several times. `ruling about TABLE` "
+        "lists them [as it stands]")
+    opt(p, "--note", default=None, metavar="TEXT", help="kept with the row [as it stands]")
+    opt(p, "--dismiss", is_flag=True,
+        help="take away what is doubted of it, and rule nothing")
+    commit(p, "write it")
+
+    p = refs_arg(action(g, "patch", run_patch, section="The editor's answers",
+               help="the MainZone-Other bands a structure patch could set — each "
+               "band's patch in tei/patches/ and whether the generator spliced it, "
+               "and its draft in review/PP-NNN/patches/, checked the same way: it "
+               "loads, and its text is the band's with nothing the generator marked "
+               "cut in two. --by writes a skeleton draft for each band with none; "
+               "--commit installs each draft that passes. Exit 1 on a refused draft"),
+               all_="every page holding both gt/ocr/ and gt/zones/")
+    opt(p, "--by", type=str, default=None, metavar="WHO",
+        help="write a skeleton draft for each band holding neither a spliced "
+             "patch nor a draft, as `ed` or `model:NAME` — a refused patch's file "
+             "is copied for revision [none]")
+    opt(p, "--commit", is_flag=True,
+        help="install each draft that passes into tei/patches/ and remove it "
+             "from review/; a model's at proposed only")
+
+    action(g, "check", run_check, section="The editor's answers",
+           help="every ruling whose place in the text is gone: a hyphen no line-end break "
+           "reaches, a note line that heads no markerless note, a form no handle is, a ruling "
+           "on a place whose line no longer carries its form, a band, page join, patch, "
+           "misprint, line swap or entity link whose anchor is gone. Builds every generatable "
+           "page in memory and asks the generator which rulings it consulted; writes nothing. "
+           "Exit 1 on a dead ruling on a place, misprint or line swap, which answer "
+           "differently rather than ask again")
+
+    p = action(g, "create", run_create, section="The database",
                help="fetch the workspace's database into rulings/ from the git remote "
                "`origin`, all a clone runs; make one where there is no remote; or bring one "
                "that is there up to date")
@@ -36,14 +177,14 @@ def register(cli):
             ("change", run_change, "replace rows already there, whole or not at all; a column "
              "the batch's table leaves out stays as it is. A ratified row changes only "
              "`--by ed`. The old answer stays in `ruling log`")):
-        p = action(g, name, fn, help=what)
+        p = action(g, name, fn, section="The database", help=what)
         arg(p, "batches", nargs=-1, required=True, metavar="FILE...")
         by(p)
         opt(p, "--round", "round_", default="", metavar="ID",
-            help="the round this batch belongs to, which `ruling round` opened [none]")
+            help="the round this batch belongs to, which `ruling queue` opened [none]")
         commit(p, "write the rows")
 
-    p = action(g, "withdraw", run_withdraw,
+    p = action(g, "withdraw", run_withdraw, section="The database",
                help="take rows out, so that their questions are asked again; a ratified one "
                "only `--by ed`")
     arg(p, "table", type=_TABLES)
@@ -51,26 +192,7 @@ def register(cli):
     by(p)
     commit(p, "take them out")
 
-    p = action(g, "review", run_review,
-               help="say that a coordinator has read rows over: those named, or every one a "
-               "round put in or changed. Read them first. Never run by a dispatched agent. A "
-               "row the editor has ratified stays the editor's, and the rank on the page "
-               "stays as it was")
-    arg(p, "table", type=_TABLES, required=False)
-    arg(p, "names", nargs=-1, metavar="[ROW...]")
-    opt(p, "--round", "round_", default="", metavar="ID",
-        help="this book's rows of the round, of TABLE alone where it is named [none]")
-    opt(p, "--by", required=True, metavar="WHO", help="who read them, `model:NAME`")
-    commit(p, "mark them read")
-
-    p = action(g, "ratify", run_ratify,
-               help="the editor's yes to rows as they stand. Run on the editor's word, never by "
-               "a dispatched agent. Who proposed each row stays")
-    arg(p, "table", type=_TABLES)
-    arg(p, "names", nargs=-1, required=True, metavar="ROW...")
-    commit(p, "ratify them")
-
-    p = action(g, "list", run_list, help="this book's rows of one table")
+    p = action(g, "list", run_list, section="The database", help="this book's rows of one table")
     arg(p, "table", type=_TABLES)
     opt(p, "--review", type=click.Choice(("mz", "model", "ed")), default=None,
         help="only the rows nobody has read over, a coordinator has, or the editor has "
@@ -78,38 +200,25 @@ def register(cli):
     opt(p, "--round", "round_", default="", metavar="ID",
         help="only the rows this round put in or changed [all]")
 
-    p = action(g, "query", run_query,
+    p = action(g, "query", run_query, section="The database",
                help="one SQL `select` over the rulings of every book: a table as in `ruling "
                "list`, its columns those `ruling about` gives with `book` before them. A "
                "form is named by its key, `'{ke'let}'`, and answered by it")
     arg(p, "sql", metavar="SQL")
 
-    p = action(g, "log", run_log, help="everything one row has said, oldest first")
+    p = action(g, "log", run_log, section="The database", help="everything one row has said, oldest first")
     arg(p, "table", type=_TABLES)
     arg(p, "name", metavar="ROW")
 
-    p = action(g, "round", run_round,
-               help="the rounds, one a dispatch of agents, with how many rows of each nobody has "
-               "read over (`ruling review`); or open one with `--what`, or say with "
-               "`--faults` what went wrong in it")
-    arg(p, "id", required=False, metavar="[ID]")
-    opt(p, "--what", default=None, metavar="TEXT", help="what the round was sent to do")
-    opt(p, "--faults", default=None, metavar="TEXT", help="what kept going wrong")
-    opt(p, "--audit", is_flag=True,
-        help="the coordinator's nets over the languages the round put in: a `ckt` ruling on "
-        "a form holding a sort rare among forms ruled Chukchee, a `ckt` ruling beside another "
-        "people's name, and every quote more than three rows share. Questions, not verdicts")
-    commit(p, "write the round")
-
-    p = action(g, "about", run_about, help="what a table's rows judge, and what each column says")
+    p = action(g, "about", run_about, section="The database", help="what a table's rows judge, and what each column says")
     arg(p, "table", type=_TABLES, required=False)
 
-    p = action(g, "push", run_push,
+    p = action(g, "push", run_push, section="The database",
                help="put the database, history and all, in the git remote `origin`, under a ref "
                "no branch shows. The editor's to run, like any push")
     commit(p, "push")
 
-    p = action(g, "pull", run_pull,
+    p = action(g, "pull", run_pull, section="The database",
                help="take in the rulings the git remote has and this database has not; where the "
                "two rule one thing differently, nothing")
     commit(p, "take them in")
@@ -158,6 +267,9 @@ def _batch(a, change: bool) -> int:
 
     def put() -> dict:
         rep = db.write(a.root, rows, a.by, a.round_, change, commit=a.commit and not errors)
+        if a.round_ and a.commit and not (errors or rep["errors"]):
+            from ..rounds import came_back
+            came_back(a.root, a.round_, [Path(b) for b in a.batches])
         return {**rep, "errors": errors + rep["errors"]}
     return _reported(a, put())
 
@@ -174,19 +286,9 @@ def run_withdraw(a) -> int:
     return _reported(a, db.withdraw(a.root, a.table, list(a.names), a.by, a.commit))
 
 
-def run_review(a) -> int:
-    if bool(a.names) == bool(a.round_):
-        raise click.UsageError("name the rows of a TABLE, or a --round")
-    return _reported(a, db.review(a.root, a.by, a.table or "", list(a.names), a.round_,
-                                         a.commit))
-
-
-def run_ratify(a) -> int:
-    return _reported(a, db.ratify(a.root, a.table, list(a.names), a.commit))
-
-
 def run_list(a) -> int:
-    rows = (db.in_round(a.root, a.table, a.round_) if a.round_ else db.read(a.root, a.table))
+    rows = (db.in_round(a.root, a.round_).get(a.table, []) if a.round_
+            else db.read(a.root, a.table))
     out(a, [{k: v for k, v in r.items() if k != "book"}
             for r in db.named(a.root, a.table, [r for r in rows
                                                 if a.review in (
@@ -223,24 +325,222 @@ def run_log(a) -> int:
     return 0
 
 
-def run_round(a) -> int:
-    cells = {"what": a.what, "faults": a.faults}
-    if a.id is None:
-        if any(v is not None for v in cells.values()):
-            raise click.UsageError("name the round")
-        out(a, db.rounds(a.root))
+def run_open(a) -> int:
+    from .. import questions as Q
+    refs = page_refs(a) or Q.pages(a.root)
+    with progress("asking") as tick:
+        got = Q.ask(a.root, refs, (a.kind,) if a.kind else tuple(Q.KINDS), tick)
+    if a.kind:
+        out(a, [Q.short(a.kind, r, a.root) for r in got[a.kind]], a.kind)
         return 0
-    if a.audit:
-        from ..rulings import audit
-        # Measurement for the coordinator; it never changes the exit code.
-        for name, rows in audit(a.root, db.in_round(a.root, "language", a.id)).items():
-            out(a, with_key(rows, a.root), name, heading=True)
-        if all(v is None for v in cells.values()):
-            return 0
-    if all(v is None for v in cells.values()):
-        raise click.UsageError("--what opens a round, --faults says what went wrong in it")
-    for c in ("what", "faults"):
-        if cells[c]:
-            cells[c] = prose(a, cells[c], f"--{c}")
-    out(a, db.set_round(a.root, a.id, commit=a.commit, **cells))
+    rows = [{"kind": k, "open": len(rs), "pages": len({r["ref"] for r in rs}),
+             "first": rs[0]["ref"] if rs else "", "asks": Q.KINDS[k].asks}
+            for k, rs in got.items()]
+    out(a, rows, "open")
+    doubted = {(r["about"], r["named"]) for r in db.stored(a.root, db.DOUBT)}
+    out(a, {"doubted": len(doubted), "unread": db.unread(a.root)}, "answered", heading=True)
     return 0
+
+
+def _new_round(a, commit: bool, **cells) -> dict:
+    return db.set_round(a.root, a.round_, commit=commit,
+                        **{k: prose(a, v, f"--{k}") for k, v in cells.items() if v})
+
+
+def run_queue(a) -> int:
+    from .. import questions as Q
+    from ..dispatch import Unready
+    from ..rounds import NoRound, cut, folder, queue
+    if a.by == "ed" or not db.MAKER.fullmatch(a.by):
+        raise click.UsageError(f"--by {a.by!r}: `model:NAME`, what the agents run on")
+    try:
+        if (folder(a.root, a.round_) / "queue.json").exists():
+            raise NoRound(f"round {a.round_} is queued already: name another")
+        with progress("asking") as tick:
+            got = cut(a.root, a.round_, page_refs(a) or Q.pages(a.root), a.by, tick)
+        out(a, [{"batch": b["id"], "questions": sum(map(len, b["asks"].values())),
+                 **{k: len(b["asks"].get(k, ())) for k in
+                    ("band", "page_join", "note_runover", "compound", "word", "hyphen")}}
+                for b in got["batches"]], "batches")
+        if got["elsewhere"]:
+            print(f"{got['elsewhere']} question(s) another round has out", file=sys.stderr)
+        if not a.commit or not got["batches"]:
+            return 0
+        _new_round(a, True, what=a.what)
+        queue(a.root, got)
+        _prompts(a.root, a.round_, got["batches"], a.by)
+    except (NoRound, Unready) as e:
+        raise click.ClickException(str(e)) from None
+    return 0
+
+
+def _prompts(root: Path, id_: str, batches: list[dict], by: str) -> None:
+    """What to send, on stderr: the same words to every agent of a kind."""
+    from ..dispatch import repo_root, template
+    for agent in dict.fromkeys(b["agent"] for b in batches):
+        text = template(repo_root(), (f"<!-- CLAIM:{agent} -->", f"<!-- /CLAIM:{agent} -->"),
+                        Path(".claude/skills/rule-pages/dispatch.md")).format(
+            root=Path(root).resolve(), round=id_, by=by)
+        n = sum(b["agent"] == agent for b in batches)
+        click.echo(f"\nTo each of {n} `{agent}-agent`(s), unedited:\n\n{text}", err=True)
+
+
+def run_twice(a) -> int:
+    from .. import rounds as R
+    from .. import rulings_twice as W
+    from ..readings import wilson
+    if a.commit and not a.by and not W.laid(a.root):
+        raise click.UsageError("--by: what the second agents run on, `model:NAME`")
+    got = W.take(a.root) if a.commit else {
+        "state": "being ruled" if W.laid(a.root) else "none out"}
+    m, words = W.measure(a.root), W.drawn(a.root)
+    todo = [f for f in words if f not in W.load(a.root)]
+    settled = m["twice"] - m["open"]
+    lo, hi = wilson(m["wrong"], settled)
+    out(a, {"drawn": len(words), **m, "to_rule": len(todo), "now": got["state"],
+            "wrong_per_1000": round(1000 * m["wrong"] / settled, 1) if settled else "",
+            "between": f"{1000 * lo:.0f} and {1000 * hi:.0f}" if settled else ""})
+    if a.commit and todo and got["state"] != "being ruled" and a.by:
+        with progress("asking") as tick:
+            copy, id_ = W.lay(todo, a.root, a.by, tick)
+        _prompts(copy, id_, R.load(copy, id_)["batches"], a.by)
+        click.echo(f"\nThe book is at {copy}. Run this again when they are done.", err=True)
+    return 0
+
+
+def run_claim(a) -> int:
+    from ..rounds import NoRound, claim
+    try:
+        b = claim(a.root, a.round_, a.agent)
+    except NoRound as e:
+        raise click.ClickException(str(e)) from None
+    if b is None:
+        click.echo("nothing left to claim: every batch of the round is taken")
+        return 1
+    root = Path(a.root).resolve()
+    out(a, {"batch": b["id"], "round": b["round"], "write": b["file"],
+            "then": f"uv run harness ruling add {b['file']} --by {b['by']} --round {b['round']} "
+                    f"--commit --root {root}"}, "batch")
+    for kind, rows in b["questions"].items():
+        out(a, rows, kind, heading=True)
+    return 0
+
+
+def run_reconcile(a) -> int:
+    from .. import rounds as R
+    if a.round_ is None:
+        if a.faults or a.release:
+            raise click.UsageError("name the round")
+        here = set(R.here(a.root))
+        out(a, [{**r, "queued_here": r["id"] in here} for r in db.rounds(a.root)])
+        return 0
+    try:
+        if a.faults:
+            _new_round(a, a.commit, faults=a.faults)
+        gone = R.release(a.root, a.round_) if a.release and a.commit else []
+        with progress("asking") as tick:
+            rows = R.reconcile(a.root, a.round_, tick)
+    except R.NoRound as e:
+        raise click.ClickException(str(e)) from None
+    out(a, rows, "batches")
+    n = len(R.unread(a.root, a.round_))
+    waits = [r["batch"] for r in rows if r["state"] != "back"]
+    if gone:
+        print(f"offered again: {', '.join(gone)}", file=sys.stderr)
+    return verdict(a, 1 if n or waits else 0,
+                   "; ".join(filter(None, (
+                       f"not back: {', '.join(waits)}" if waits else "",
+                       f"{n} row(s) nobody has read over (`ruling review {a.round_}`)"
+                       if n else ""))) or "finished: every batch is back and every row read")
+
+
+def run_review(a) -> int:
+    from .. import rounds as R
+    if a.answers:
+        path = [Path(a.answers)]
+        rows, errors = db.parse(a.root, path, reading=True)
+        says = db.verdicts(path)
+        if not (rows or says or errors):
+            raise click.UsageError(f"{a.answers} answers nothing: tables of "
+                                   f"{' | '.join(db.VERDICTS)}, or of the rows changed")
+        got = db.read_over(a.root, a.by, rows, says, a.round_ or "", a.commit and not errors)
+        return _reported(a, {**got, "errors": errors + got["errors"]})
+    if a.commit:
+        raise click.UsageError("--commit writes --answers; there are none")
+    m = re.fullmatch(r"([1-9]\d*)/([1-9]\d*)", a.share)
+    if not m or int(m[1]) > int(m[2]):
+        raise click.UsageError(f"--share {a.share!r}: K/N, K from 1 to N")
+    with progress("gathering what they rest on"):
+        got = R.to_read(a.root, a.round_ or "", a.by, (int(m[1]), int(m[2])), a.size)
+    rows = got.pop("rows")
+    out(a, {**got, "here": len(rows)}, "left")
+    out(a, rows, "rows", heading=True)
+    return 0
+
+
+def run_doubts(a) -> int:
+    from ..answers import doubts
+    with progress("gathering what they rest on"):
+        rows = doubts(a.root)
+    out(a, rows)
+    say_unread(a.root)
+    return 0
+
+
+def run_answer(a) -> int:
+    from ..answers import answer, dismiss
+    if a.dismiss:
+        return _reported(a, dismiss(a.root, a.table, list(a.names), a.commit))
+    given = {}
+    for s in a.set_:
+        col, eq, val = s.partition("=")
+        if not eq:
+            raise click.UsageError(f"--set {s!r}: COLUMN=VALUE")
+        given[col.strip()] = val.strip()
+    if a.note is not None:
+        given["note"] = a.note
+    return _reported(a, answer(a.root, a.table, list(a.names), given, a.commit))
+
+
+def run_patch(a) -> int:
+    """Exit 1 where a draft is refused: it is the gate a draft passes to enter
+    the store. A refused *installed* patch is `ruling check`'s report."""
+    from ..patch import report
+    from ..rulings import _BY, Malformed
+
+    if a.by is not None and not _BY.fullmatch(a.by):
+        raise click.UsageError(f"--by {a.by!r}: `ed`, or `model:NAME`")
+    from ._tei import _generatable
+    refs = page_refs(a) or _generatable(a.root)
+    try:
+        with progress("reading bands") as tick:
+            rows = report(a.root, refs, by=a.by, commit=a.commit, tick=tick)
+    except Malformed as e:
+        out(a, [{"error": str(e)}], "errors", heading=True)
+        return verdict(a, 1, "a patch in tei/patches/ does not load")
+    out(a, rows)
+    bad = [r for r in rows if r["check"] not in ("", "ok")]
+    return verdict(a, 1 if bad else 0,
+                   f"{len(bad)} draft(s) refused" if bad else "every draft passes")
+
+
+def run_check(a) -> int:
+    """Corpus-wide by nature: a ruling is consulted on whichever page reaches it,
+    so a scope narrower than every generatable page would read live rows as dead."""
+    from ..rulings import Malformed, dead
+    from ._tei import _generatable, dead_and_moved
+
+    refs = _generatable(a.root)
+    try:
+        with progress("consulting") as tick:
+            r = dead(a.root, refs, tick)
+    except (Malformed, ValueError) as e:
+        out(a, [{"error": str(e)}], "errors", heading=True)
+        return verdict(a, 1, "a ruling table does not parse")
+    out(a, r["summary"])
+    dead_and_moved(a, r)
+    if r["unbuilt"]:
+        out(a, r["unbuilt"], "unbuilt", heading=True)
+    return verdict(a, 0 if r["ok"] else 1,
+                   "every ruling that answers differently when dead still applies"
+                   if r["ok"] else "a dead ruling answers differently from the one written")

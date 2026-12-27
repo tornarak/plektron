@@ -384,7 +384,7 @@ def _measured(tmp_path: Path, ref: str, opens: str, digest: str | None = None) -
 
 
 def test_an_unmeasured_page_gets_no_opens_witness(tmp_path):
-    """It is never derived from the zone label: `tei seam` would compare a value
+    """It is never derived from the zone label: `ruling answer page_join` would compare a value
     with itself."""
     blocks = [("MainZone-Continued", lines_at(["...continuing from the last page."]))]
     doc, _ = page(tmp_path, "1-021", blocks)

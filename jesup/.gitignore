@@ -58,7 +58,7 @@
 /*/review/*/blind/
 /*/review/*/redrawn/
 /*/review/*/review.html
-# A structure patch's draft, until `tei patch --commit` installs it in tei/patches/,
+# A structure patch's draft, until `ruling patch --commit` installs it in tei/patches/,
 # the tracked store. Ignored but kept, as `*.prev` is — work, which `paths.clean` must
 # not remove — so it is not in `paths.DERIVED`, and `**` keeps it out of the
 # `review/*/NAME` shape `test_layout.py` holds to that list.
@@ -104,6 +104,8 @@
 # The leaf pass's pair, the same.
 /*/review/_leaf_queue.txt
 /*/review/_leaf_claims/
+# The rounds of rulings, each its batches and who took which.
+/*/review/_rounds/
 # The retired collation pass's pair. Kept ignored so a stray file from an old
 # batch never shows up as authored; nothing writes them now.
 /*/tei/_queue.txt

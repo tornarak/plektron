@@ -270,12 +270,6 @@ SINGLE_REF_OK = {
     ("reading", "set"):
         "LINE/--field/--value name one entry of one proposal, and a line index is "
         "an identity belonging to exactly one page",
-    ("tei", "transpose"):
-        "--first and --second name two lines of one page, which a second ref "
-        "could not hold",
-    ("tei", "erratum"):
-        "--line/--printed/--corrected name one string on one line of one page; a "
-        "second ref would need its own line and correction, which is a second call",
     ("reading", "split"):
         "LINE/--at/--before name one cut in one line of one page; a second ref "
         "would need its own line, x and text, which is a second call",
@@ -327,9 +321,6 @@ NO_ALL_OK = {
     ("tei", "state"):
         "`tei ledger` IS the corpus form, and a second spelling of one report is "
         "how two answers to one question start to drift",
-    ("tei", "seam"):
-        "--continues/--fresh asserts something about THIS seam; a corpus-wide "
-        "'everything continues' is not a claim anyone could mean",
     ("reading", "queue"):
         "a batch is what you are about to spend that many agents on, so it is "
         "named page by page and never implied. `--all` here would deal out every "

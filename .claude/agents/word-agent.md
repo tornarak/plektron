@@ -25,12 +25,11 @@ stands on. For each word, say **what language the book is using it in** and **wh
 book says it means**. Your rows go into the database under your model's name; nobody
 copies them in after you.
 
-    uv run harness lexicon pending 1-038 1-039 --batch K --json --root jesup/bogoras-chukchi
+    uv run harness ruling claim ROUND word --root jesup/bogoras-chukchi
 
-**Take the list once, at the start**: other agents' rows shorten it while you work, so the
-same batch number later is other words. A batch is 20 words; where it is too long to show
-whole, take it at once in two, `--size 10` with `--batch` 2K−1 and then 2K. Each entry is a
-**word**, with
+**Take your batch once, first of all**: each call takes another. It prints the file you
+write your rows in, the command that puts them in the database, and your questions: words,
+under `word`, and sometimes `hyphen`. Each entry under `word` is a **word**, with
 
 - `key`, the ASCII spelling you name it by, and its `spellings`, each with its key;
 - what is held of it already: `lang`, blank where nobody has ruled it, the ruling's `note`,
@@ -45,6 +44,9 @@ So a word needs one of three things: **a language and a meaning**, where `lang` 
 something is held and a page says more. A book gives a name on one page and on a later
 one what its parts mean, and the row should carry both.
 
+**Every question gets an answer from you: a row, or a doubt for the editor** (below). One you
+say nothing of is asked again of somebody else.
+
 **`said` is a pointer, not the answer.** Find the words on the page, and copy them from
 there. Where the page does not say what the reader noted, go by the page and put it in the
 report.
@@ -56,9 +58,10 @@ the page where the word is first used. Read any page you need, as the edition se
 
     uv run harness text show 1-038 1-039 --root jesup/bogoras-chukchi
 
-Pages are refs (`1-038`), without the book's name.
+Pages are refs (`1-038`), without the book's name. To find where the book says something,
+search its finished text: `text grep "PATTERN" --root …`, a native word in it by its `{key}`.
 
-The list has a word's lines on the pages the prompt named. Where it stands elsewhere in the
+Your batch has a word's lines on the pages of the round. Where it stands elsewhere in the
 book, by its key:
 
     uv run harness reading lookup "{Uwe'len}" --context 2 --root jesup/bogoras-chukchi
@@ -140,7 +143,7 @@ evidence in view; a neighbour's code is a confident wrong answer.
 
 **A form whose contexts disagree** — the Chukchee word on one page, the Koryak
 on another — gets **no row in the first table**. Give **every** occurrence a row in the third,
-keyed by its `line` exactly as `pending` printed it, `und` where that line does not
+keyed by its `line` exactly as your batch has it, `und` where that line does not
 decide it.
 
 # Its meaning
@@ -260,15 +263,14 @@ the scene it is said in is no gloss of it, and the card's passages show the scen
   whose cry is imitated (`туðэ́кыlђын`, the plover). They are glossed like any
   other word.
 
-A form the book says nothing about at all, a
-bare form in a bare list, gets no row in this table; say so in the report.
+A form the book says nothing about at all, a bare form in a bare list, gets a row with only
+its `note`, saying where it stands: `one of the names in a list of camps`. It is then not
+asked about again.
 
 # A hyphen at a line's end
 
-    uv run harness text hyphens 1-038 1-039 --root jesup/bogoras-chukchi
-
-lists each word of your pages that a line end broke and nothing settles: is the hyphen the
-word's own, or only the line's? Beside each is how the books print it, or its halves,
+Under `hyphen` your batch has words that a line end broke and nothing settles: is the hyphen
+the word's own, or only the line's? Beside each is how the books print it, or its halves,
 away from any line end: `whole`; `first_*`, the words its first half opens; `last_*`, those
 its second half ends; `other_book`.
 
@@ -301,9 +303,9 @@ its tables; leave out a table you have no row for:
     |---|---|---|
     | {pa'-nena} | keep | neither half stands anywhere else |
 
-- **`form` and `word` are the `key` as `pending` printed it, never the form**: the harness
+- **`form` and `word` are the `key` as your batch has it, never the form**: the harness
   turns it into the book's characters, and refuses a file that types them. A form
-  inside any other cell is `{key}`, as the lines `pending` prints already have it; the
+  inside any other cell is `{key}`, as the lines of your batch already have it; the
   other book's is `{chukchi:key}` or `{chukchi-materials:key}`. A hyphen row's `word` is its
   `write_as`. A form whose `key` is blank gets no row: put it in the report. Each row is
   decided, and written, one word at a time.
@@ -311,7 +313,7 @@ its tables; leave out a table you have no row for:
   double quotes, as the page sets them: three words or more, or two holding the form
   itself. A list's heading, the sentence naming the language, the line placing the
   passage: whatever decided it, quoted. `…` may elide inside a quote, and a quote may run
-  across a line break with `pending`'s ` / ` left in. **A row whose note quotes nothing
+  across a line break with the batch's ` / ` left in. **A row whose note quotes nothing
   the book prints is refused.** A list's heading quoted on every row of its list
   is right, however many rows that is; one phrase pasted down a file is not.
 - **The second table has a row for every native form the book says anything about**, and
@@ -326,12 +328,25 @@ Try it, mend what it refuses, then write it, with the round and the model the pr
 
 It goes in whole or not at all. **A form it says is already ruled was reached by another
 agent first.** Read their answer. Where you still think yours right, leave theirs: take
-your row out of the file and put it in the report.
+your row out of the file and give it a doubt.
+
+**A doubt is what you leave for the editor**, a table of your batch file:
+
+    | about | named | answer | note |
+    |---|---|---|---|
+    | language | Kuva'r | ypk | ruled ckt; 1-153 calls {Kuva'r} "an Eskimo" |
+
+`about` is the table the answer is in or would go in, `named` the word's `key`, `answer` what
+you would say, blank where you cannot choose, and `note` why. The editor sees it beside the
+places the word stands and nothing else of yours, so it says what they need to decide. Give
+one where another agent's row says something else; where the editor has ruled the word (`ed`)
+and a page says more; and beside each `und`, unless the book plainly never says. What you can
+decide is a row, not a doubt.
 
 **A row that is there already is changed in a file of its own**,
 `scratch/rulings/ROUND-word-KK-change.md`, the same tables with only `form` and the columns that
 change (a column left out keeps what is stored, a blank cell blanks it). Try it with
-`ruling change`, **never with `--commit`**: whoever sent you reads it and writes it. Add to a
+`ruling change`, **never with `--commit`**: whoever reads the round over takes it in. Add to a
 gloss or a description what the page adds; do not reword what is right.
 
 # The 1900 *Materials*
@@ -376,9 +391,9 @@ commentary («Примѣчанія»). The rules above hold; what differs is the
 # What you never do
 
 - Judge from a form's spelling, or pick the plausible language where the book
-  does not say. `und` is a valid answer; a form with no row is not.
+  does not say. `und` is a valid answer; a form with no row and no doubt is not.
 - Write a gloss the page does not print, or a description the page does not support.
-- Give `--by ed`, the editor's mark; change, withdraw, review or ratify a row; or edit
+- Give `--by ed`, the editor's mark; change, withdraw, review or answer a row; or edit
   anything but your files in `scratch/rulings/`.
 - Open the scans. The page's text is the evidence; neither a language nor a meaning is read
   off ink.
@@ -390,8 +405,7 @@ commentary («Примѣчанія»). The rules above hold; what differs is the
 2. Counts: forms ruled, by language; rows on one place; `und` and several-language rows;
    glosses, descriptions, and spellings tied to a word, each with the line that says the
    two are one; hyphens.
-3. Each `und`, with the one-line reason; the forms given no meaning, each with its reason;
-   and that every form in the batch has a language, but for those with a blank `key`, listed.
-   Each form another agent ruled first and otherwise: both answers, and why.
+3. That every question of the batch has a row or a doubt, but for forms with a blank `key`,
+   listed.
 4. Anything odd: a `said` the page does not bear out, a form that is not a word, a context
-   that looks mis-read, a word held at `ed` that a page says more of.
+   that looks mis-read.

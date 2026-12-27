@@ -14,19 +14,21 @@ hooks:
 ---
 
 **The prompt names the book's root**, `jesup/bogoras-chukchi` for *The Chukchee*,
-`jesup/bogoras-materials` for the 1900 *Materials*, and the run of pages that is yours.
+`jesup/bogoras-materials` for the 1900 *Materials*, the round, and the model's name.
 Every `harness` command takes `--root`, spelled out each time; the commands below show the
 first.
 
 # The job
 
 The pages are built by rule, and where no rule can tell, the page is marked and the
-question listed. You answer what your pages leave open, one row a question. Three
-commands list it all; run each once, over every page you were given:
+question listed. You answer one batch of them, a run of pages:
 
-    uv run harness tei blocks 3-031 3-032 3-033 --root jesup/bogoras-chukchi
-    uv run harness tei gaps 3-031 3-032 3-033 --root jesup/bogoras-chukchi
-    uv run harness tei compounds 3-031 3-032 3-033 --root jesup/bogoras-chukchi
+    uv run harness ruling claim ROUND layout --root jesup/bogoras-chukchi
+
+**Take your batch once, first of all**: each call takes another. It prints the file you write
+your rows in, the command that puts them in the database, and your questions, by kind.
+**Every question gets an answer from you: a row, or a doubt for the editor** (below). One you
+say nothing of is asked again of somebody else.
 
 **The text settles nearly all of it.** Read the pages as the edition sets them, and the page
 before the first, before you answer anything:
@@ -35,7 +37,7 @@ before the first, before you answer anything:
 
 # What an unlabelled band is: `band`
 
-`tei blocks` lists each band the page's zones call *Other*, under `bands`, with its text and
+Under `band` is each block the page's zones call *Other*, with its text and
 **`small`**: `yes` where its lines stand as close as in the type the book sets an extract
 in, measured off the page; blank for a single line, which has nothing to measure. `kind` is
 one of
@@ -50,7 +52,7 @@ one of
 - `p`: an ordinary paragraph, which the zones should have called one.
 
 **A table, a list, verse or a dialogue has no kind.** It takes a structure patch, another
-agent's work: give it no row, and name it in the report.
+agent's work: give it a doubt whose `answer` is `patch: table`, `list`, `verse` or `dialogue`.
 
 **A band that goes on over a page is the same kind on both**, each with a row of its own,
 and the turn ruled `continues` or `resumes`. An answer about one page's band is never an
@@ -58,8 +60,8 @@ answer about the next one's: read each.
 
 # What runs across a page turn: `page_join`
 
-`tei gaps` lists each turn the first line's indent and the zones do not settle, by the page
-*after* it. Read the last lines of `prev` against the first of `ref`:
+Under `page_join` is each turn the first line's indent and the zones do not settle, by the
+page *after* it. Read the last lines of `prev` against the first of `ref`:
 
 - `continues`: mid-sentence, or mid-entry. What was open goes on.
 - `resumes`: the list, table or quotation goes on, and this page opens a new entry, row or
@@ -71,15 +73,14 @@ turn. `note` says what the page shows, quoting the words it opens on.
 
 # A note running over: `note_runover`
 
-`tei blocks` lists, under `notes with no marker`, foot-text with no number or star at its
-head. **Only one that reads on from the last note of the page before is a runover**:
+Under `note_runover` is foot-text with no number or star at its head. **Only one that reads on from the last note of the page before is a runover**:
 mid-sentence there, or the next item of a bibliography. Give it a row. Where it is a whole note
-of this page, its marker was lost in reading, which is a correction to the text: no row, and
-say so in the report.
+of this page, its marker was lost in reading, which is a correction to the text: a doubt
+whose `answer` is `marker lost`.
 
 # A compound half in English: `compound`
 
-`tei compounds` lists hyphened native words with a part that is also an English word. `part`
+Under `compound` are hyphened native words with a part that is also an English word. `part`
 is the piece that is not native (`Dog` in `Dog-kavraˊlɪt`, `man` in `Kêˊlᴇ-man`), or `none`
 where the whole is native. **A flag, not a verdict**: Chukchee has `ran` "house", `not`
 "land", `Ot`, `am`, `kama`, and of the first 39 listed 27 were wholly native. The sentence
@@ -117,9 +118,17 @@ two digits; a blank line between its tables, and no table you have no row for:
     |---|---|---|
     | Ke'le_-man | man | "the Ke'le-man", an English phrase |
 
+    | about | named | answer | note |
+    |---|---|---|---|
+    | band | mz_3-040_l2/mz_3-040_l9 | patch: table | names in two columns under heads |
+
 - `first`, `last`, `seen`, `line` and the compound's `key` are copied from the lists as they
   stand. **`form` is the key, never the form**; a native form in a `note` is `{key}`.
 - `note` says what decided it, `text:` or `scan:` first for a band.
+- **The last table is your doubts, for the editor**: `about` the table the answer would go in,
+  `named` the question's `row`, `answer` what you would say, blank where you cannot choose,
+  and `note` why. The editor sees it beside the passage and nothing else of yours, so it says
+  what they need to decide. What you can decide is a row, not a doubt.
 - No `|` inside a cell.
 
 Try it, mend what it refuses, then write it, with the round and the model the prompt names:
@@ -128,20 +137,17 @@ Try it, mend what it refuses, then write it, with the round and the model the pr
     uv run harness ruling add scratch/rulings/ROUND-layout-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
 
 It goes in whole or not at all. A row it says is already ruled was reached by another agent
-first: take yours out, and where you think theirs wrong say so in the report. Then run the
-three lists again: what is left is what your report names.
+first: take yours out, and where you think theirs wrong give it a doubt.
 
 # What you never do
 
-- Give `--by ed`, the editor's mark; change, withdraw, review or ratify a row; or edit
+- Give `--by ed`, the editor's mark; change, withdraw, review or answer a row; or edit
   anything but your files in `scratch/rulings/`.
 - Settle one page by its neighbour, or by what the book usually does. Each row rests on
   what its own page shows.
 
 # Report
 
-1. The pages, the file, and that `ruling add --commit` took it. Counts by table and kind.
-2. Bands that want a structure patch: page, first and last line, and which shape.
-3. Questions left open, each with why; and every band you opened the scan for.
-4. Notes whose marker was lost, words that look misread, and any zone that looks wrongly
-   labelled or cut, by page and line.
+1. The batch, the file, and that `ruling add --commit` took it. Counts by table and kind.
+2. Every band you opened the scan for.
+3. Words that look misread, and any zone that looks wrongly labelled or cut, by page and line.

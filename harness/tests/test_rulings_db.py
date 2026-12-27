@@ -30,6 +30,10 @@ A = "model:a"
 
 @pytest.fixture
 def book(tmp_path: Path) -> Path:
+    return made(tmp_path)
+
+
+def made(tmp_path: Path) -> Path:
     """A workspace of one book, `chukchi`, with its database made."""
     (tmp_path / "workspace.json").write_text("{}")
     root = tmp_path / "one"
@@ -67,6 +71,13 @@ MEANS = '''| form | word | gloss | description | note |
 
 def add(root: Path, *tables: str, by: str = A) -> int:
     return run(root, "add", batch(root, *tables), "--by", by, "--commit")
+
+
+def right(root: Path, *names: str, by: str = "model:c") -> int:
+    """A coordinator reads these language rows over and finds them right."""
+    said = "| table | row | says |\n" + "\n".join(f"| language | {n} | right |" for n in names)
+    return run(root, "review", "--answers", batch(root, said, name="read.md"), "--by", by,
+               "--commit")
 
 
 def rows(root: Path, table: str) -> dict:
@@ -188,16 +199,6 @@ def test_a_word_the_encyclopedia_gives_a_language_may_be_given_a_meaning(book, c
     assert rows(book, "dictionary")[nfd("Uweˊlen")]["description"] == "a village"
 
 
-def test_a_rounds_nets_are_cast_over_its_own_rows(book, capsys):
-    (book / "edition").mkdir(exist_ok=True)
-    assert run(book, "round", "r1", "--what", "a trial", "--commit") == 0
-    assert run(book, "add", batch(book, UWELEN), "--by", A, "--round", "r1", "--commit") == 0
-    capsys.readouterr()
-    assert run(book, "round", "r1", "--audit") == 0
-    out = capsys.readouterr().out
-    assert "rare_sorts" in out and "shared_quotes" in out
-
-
 def test_a_row_that_says_nothing_yet_is_filled_not_disputed(book):
     """A word has a row as soon as a spelling points at it, its meaning still to come."""
     head = "| form | word | gloss | description | note |\n"
@@ -311,21 +312,22 @@ def test_a_ruling_whose_text_has_moved_is_listed_until_it_is_made_again(two):
     assert moved() == []
 
 
-def test_the_editors_single_rulings_go_in_at_once(two):
-    """`tei erratum`, `transpose` and `seam`: the row, ratified."""
-    tei = lambda *argv: main(["tei", *argv, "--root", str(two)])
-    say = ["erratum", "1-020", "--printed", "teh", "--line", "mz_1-020_l1_1", "--corrected"]
-    assert tei(*say, "the") == 0
+def test_the_editors_single_rulings_go_in_at_once(two, capsys):
+    """A misprint, a page turn and a swap of lines: the row, ratified."""
+    teh = lambda to, *more: run(two, "answer", "misprint", "1-020/teh", "--set",
+                                f"corrected={to}", *more)
+    assert teh("the") == 0
     assert not rulings.errata(two)                                     # only shown
-    assert tei(*say, "the", "--commit") == 0
-    assert tei(*say, "ten", "--commit") == 0                           # ruled again
+    assert teh("the", "--commit") == 0
+    assert teh("ten", "--commit") == 0                                 # ruled again
     (e,) = rulings.errata(two).values()
     assert (e.corrected, e.rank, e.by) == ("ten", "#gt", "ed")
-    assert tei("seam", "1-021", "--fresh", "--note", "a new sentence", "--commit") == 0
+    assert run(two, "answer", "page_join", "1-021", "--set", "ruling=fresh", "--note",
+               "a new sentence", "--commit") == 0
     assert rulings.seams(two) == {"1-021": ("fresh", "ed", "a new sentence")}
-    pair = ["--first", "mz_1-021_l1_1", "--second", "mz_1-021_l1_2"]
-    assert tei("transpose", "1-021", *pair, "--commit") == 0
-    assert list(rulings.transpositions(two)) == [("1-021", *pair[1::2])]
+    pair = ("mz_1-021_l1_1", "mz_1-021_l1_2")
+    assert run(two, "answer", "line_swap", "/".join(pair), "--set", "note=", "--commit") == 0
+    assert list(rulings.transpositions(two)) == [("1-021", *pair)]
 
 
 @pytest.mark.parametrize("table, batch_, name", [
@@ -340,7 +342,7 @@ def test_a_row_of_any_table_is_named_as_it_is_listed(two, capsys, table, batch_,
     assert add(two, batch_) == 0
     capsys.readouterr()
     assert run(two, "list", table) == 0 and name in capsys.readouterr().out
-    assert run(two, "ratify", table, name, "--commit") == 0
+    assert run(two, "answer", table, name, "--commit") == 0
     assert run(two, "log", table, name) == 0
     assert "ratified" in capsys.readouterr().out
     assert run(two, "withdraw", table, name, "--by", "ed", "--commit") == 0
@@ -374,7 +376,7 @@ def test_change_of_a_row_not_there_is_refused(book, capsys):
 
 def test_ratifying_leaves_who_made_it_and_shuts_the_row_to_models(book, capsys):
     assert add(book, UWELEN) == 0
-    assert run(book, "ratify", "language", "Uwe'len", "--commit") == 0
+    assert run(book, "answer", "language", "Uwe'len", "--commit") == 0
     r = rows(book, "language")[nfd("Uweˊlen")]
     assert (r["by"], r["review"]) == (A, "ed")
     new = batch(book, UWELEN.replace("ckt", "ypk"))
@@ -441,7 +443,7 @@ def shared(book: Path, tmp_path_factory) -> tuple[Path, Path]:
 def test_a_clone_fetches_the_rulings_with_their_history(shared, capsys):
     book, clone = shared
     assert add(book, UWELEN, SPIRITS, MEANS) == 0
-    assert run(book, "ratify", "language", "Uwe'len", "--commit") == 0
+    assert run(book, "answer", "language", "Uwe'len", "--commit") == 0
     branch = git(book, "rev-parse", "HEAD")
     assert run(book, "push") == 0                          # only says what would go
     assert "refs/dolt" not in git(book, "ls-remote", "origin")
@@ -500,26 +502,6 @@ def test_every_table_says_what_it_judges(book, capsys):
     assert run(book, "about") == 0
     said = capsys.readouterr().out
     assert all(t in said for t in db.TABLES) and "one ruling per form" in said
-
-
-def test_a_round_is_listed_until_it_is_checked(book, capsys):
-    assert run(book, "add", batch(book, UWELEN), "--by", A, "--round", "r1", "--commit") == 2
-    for _ in range(2):                                     # opened again, no news
-        assert run(book, "round", "r1", "--what", "forms of 1-021", "--commit") == 0
-    assert run(book, "add", batch(book, UWELEN), "--by", A, "--round", "r1", "--commit") == 0
-    assert add(book, SPIRITS) == 0
-    capsys.readouterr()
-    assert main(["ruling", "list", "language", "--round", "r1", "--json", "--root", str(book)]) == 0
-    assert [r["row"] for r in json.loads(capsys.readouterr().out)] == ["Uwe'len"]
-    assert main(["ruling", "round", "--json", "--root", str(book)]) == 0
-    r, = json.loads(capsys.readouterr().out)
-    assert (r["id"], r["rows"], r["unread"]) == ("r1", 1, 1)
-    assert run(book, "review", "--round", "r1", "--by", "model:c", "--commit") == 0
-    got = rows(book, "language")
-    assert (got[nfd("Uweˊlen")]["review"], got[nfd("keˊlet")]["review"]) == ("model:c", "mz")
-    assert run(book, "round", "r1", "--faults", "none", "--commit") == 0
-    r, = db.rounds(book)
-    assert (r["rows"], r["unread"], r["faults"]) == (1, 0, "none")
 
 
 def test_another_book_has_its_own_answer_and_is_shown_the_first(book, capsys):
@@ -592,7 +574,7 @@ def test_an_odd_spelling_is_ruled_where_it_stands(book):
     assert add(book, ODD.format("Uwe'len")) == 1
     assert add(book, ODD.format(odd)) == 0
     assert (one(book, "as_printed")["form"], one(book, "as_printed")["by"]) == (odd, A)
-    assert run(book, "ratify", "as_printed", f"mz_1-020_l1_2/{odd}", "--commit") == 0
+    assert run(book, "answer", "as_printed", f"mz_1-020_l1_2/{odd}", "--commit") == 0
     assert one(book, "as_printed")["review"] == "ed"
     assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == []
     stores(book, "1-020", [("MainZone-P", lines_at(["They are", "called kin; each"]))])
@@ -717,18 +699,17 @@ def test_a_query_that_is_no_sql_says_what_is_wrong(book, capsys):
 
 def test_a_review_is_the_highest_a_row_has_had_and_a_change_undoes_it(book, capsys):
     now = lambda f="Uweˊlen": rows(book, "language")[nfd(f)]["review"]
-    read = lambda *names, by="model:c": run(book, "review", "language", *names, "--by", by,
-                                            "--commit")
+    read = lambda *names, by="model:c": right(book, *names, by=by)
     assert add(book, UWELEN, SPIRITS) == 0
     assert read("Uwe'len", "ke'let") == 0
     assert (now(), now("keˊlet"), now("Keˊlet")) == ("model:c", "model:c", "mz")
-    assert run(book, "ratify", "language", "Uwe'len", "--commit") == 0
+    assert run(book, "answer", "language", "Uwe'len", "--commit") == 0
     assert read("Uwe'len") == 0 and now() == "ed"           # never lowered
     ypk = batch(book, SPIRITS.replace("ckt", "ypk"))
     assert run(book, "change", ypk, "--by", "model:c", "--commit") == 0
     assert now("keˊlet") == "mz"
-    assert read("Uwe'len", by="ed") == 2                    # the editor's yes is `ratify`
-    assert "ratify" in capsys.readouterr().err
+    assert read("Uwe'len", by="ed") == 2                    # the editor's yes is `answer`
+    assert "ruling answer" in capsys.readouterr().err
     assert read("no'body") == 1
 
 
@@ -738,9 +719,9 @@ def test_reading_over_leaves_the_page_as_it_was(book):
     assert add(book, UWELEN) == 0
     was = build()
     assert b'resp="#llm"' in was
-    assert run(book, "review", "language", "Uwe'len", "--by", "model:c", "--commit") == 0
+    assert right(book, "Uwe'len") == 0
     assert build() == was
-    assert run(book, "ratify", "language", "Uwe'len", "--commit") == 0
+    assert run(book, "answer", "language", "Uwe'len", "--commit") == 0
     assert build() != was
 
 

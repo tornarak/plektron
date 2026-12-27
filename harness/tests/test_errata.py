@@ -191,19 +191,12 @@ def test_an_erratum_touching_a_tier1_form_is_refused(tmp_path):
 
 def test_a_word_broken_across_a_line_is_ruled_on_the_line_it_starts_on(tmp_path):
     """The generator sets such a word whole on its first line («спу-» / «скающемся»,
-    1-031), and the verb reads the lines as the edition sets them."""
-    import json
-
-    from click.testing import CliRunner
-
-    from harness.cli import build_parser
+    1-031), and a misprint is found on the lines as the edition sets them."""
+    from harness.answers import place
+    from harness.rulings_db import DbError, misprint_lines
     ids = _page(tmp_path, [("MainZone-P", lines_at(["The herdsmen car-",
                                                      "rying teh lamp with them."]))])
-    r = CliRunner().invoke(build_parser(), ["tei", "erratum", "1-021", "--printed",
-                                            "rying", "--root", str(tmp_path), "--json"])
-    assert r.exit_code == 0, r.output
-    assert [row["line"] for row in json.loads(r.output)] == [ids[0]]
-    r = CliRunner().invoke(build_parser(), ["tei", "erratum", "1-021", "--printed",
-                                            "rying", "--line", ids[1], "--corrected",
-                                            "x", "--root", str(tmp_path)])
-    assert r.exit_code == 2
+    assert [x["line"] for x in misprint_lines(tmp_path, "1-021", "rying")] == [ids[0]]
+    assert place(tmp_path, "misprint", "1-021/rying") == f"{ids[0]}/rying"
+    with pytest.raises(DbError, match="on no line"):
+        place(tmp_path, "misprint", "1-021/lantern")

@@ -152,7 +152,7 @@ def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
 
     Keyed by the line and the printed string, so re-cutting a band moves nothing, and
     a line corrected in `gt/ocr/` until it does not print the string leaves the row
-    dead, which `tei rulings` reports. The printed string must stand once on its line:
+    dead, which `ruling check` reports. The printed string must stand once on its line:
     twice, and the row could mean either."""
     return {(ref_of_line(r["line"]), r["line"], r["printed"]):
             Erratum(r["corrected"], status_of(r), r["by"], r["note"])
@@ -181,7 +181,7 @@ def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transpo
 
     `first` is the line the print sets above, `second` the one below it, and the text
     reads `second` then `first`. They must be consecutive lines of one block, which
-    the generator checks; a row whose lines are not is dead, and `tei rulings` says
+    the generator checks; a row whose lines are not is dead, and `ruling check` says
     so."""
     return {(ref_of_line(r["first"]), r["first"], r["second"]):
             Transposition(status_of(r), r["by"], r["note"])
@@ -255,7 +255,7 @@ def band_seen(lines: list[tuple[str, str]]) -> str:
 
     Not the anchor, which is the first and last `@ID` and decides whether a ruling
     applies. This decides whether someone looks again: a ruling whose band has moved
-    still applies, and `tei rulings` lists it as moved."""
+    still applies, and `ruling check` lists it as moved."""
     import hashlib
     h = hashlib.sha256()
     for line_id, text in lines:
@@ -543,7 +543,7 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
         if r["kind"] not in BLOCK_KINDS:
             raise no(f"kind {r['kind']!r} — one of {', '.join(BLOCK_KINDS)}")
         if not r["seen"]:
-            raise no("seen is required: `tei blocks` prints it")
+            raise no("seen is required: `ruling open --kind band` prints it")
     elif table == "hyphen":
         if r["ruling"] not in (*HYPHEN_RULINGS, "join") or not r["word"] or (
                 r["ruling"] != "join" and "-" not in r["word"]):
@@ -558,6 +558,13 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
             raise no(f"ruling {r['ruling']!r} — one of {', '.join(SEAM_RULINGS)}")
         if not r["note"]:
             raise no("a seam ruling overrides the witnesses, so it says why")
+    elif table == "doubt":
+        from .rulings_db import TABLES
+        if r["about"] not in TABLES or r["about"] == table or not r["named"]:
+            raise no(f"about {r['about']!r} named {r['named']!r} — a table and the row of it "
+                     "that is doubted")
+        if not r["note"]:
+            raise no("a doubt says why, for the editor")
     elif table in ("as_printed", "figure_number", "editorial_note"):
         if "page" in r:
             try:
@@ -773,8 +780,10 @@ def words_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     languages shows itself. **By word, once its language is ruled**: a spelling's
     occurrences join its word's, each saying which `spelling` it is, so a word is read once.
 
-    Not asked about: a form ruled to be no native word (`rôle`, `Hälfte`), nor one that a
-    ratified alias gives a language, whose entry says what it is."""
+    Not asked about: a word whose dictionary row says, in its note, that the book says
+    nothing of it, unless a reader recorded something after all; a form ruled to be no native
+    word (`rôle`, `Hälfte`); nor one that a ratified alias gives a language, whose entry says
+    what it is."""
     from .entities import alias_index, alias_langs, load
     from .generate import phrase_matcher
     from .judgements import said_of_words
@@ -786,6 +795,9 @@ def words_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     aliases = alias_langs(alias_index(load(root)))
     held = {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
             for r in stored(root, "dictionary")}
+    # Somebody has looked, and the book says nothing of these.
+    silent = {r["form"]: held[r["form"]] for r in stored(root, "dictionary")
+              if r["note"] and not r["word"]}
     said: dict[tuple[str, str], dict[str, str]] = {}
     for ref in refs:
         said |= said_of_words(ref, root)
@@ -796,7 +808,8 @@ def words_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
             return form not in aliases
         if not any(is_tier1(c, native) for c in r["lang"].split()):
             return False
-        return (m := meaning(held, form)) is None or _news(said.get((lid, form)), r["lang"], m)
+        m = meaning(held, form) or silent.get(form)
+        return m is None or _news(said.get((lid, form)), r["lang"], m)
 
     matcher = phrase_matcher({f: (r["lang"], status_of(r)) for f, r in rows.items()
                               if is_phrase(f) and meaning(held, f) is None
@@ -963,7 +976,7 @@ def _book_text(root: Path) -> tuple[str, str, str]:
     return tuple(_norm(" ".join(t)) for t in (spaced, closed, kept))
 
 
-#: `lexicon pending` joins a line to its neighbours with ` / `, so a reader quoting
+#: `ruling open --kind word` joins a line to its neighbours with ` / `, so a reader quoting
 #: across a line break copies the marker. It is not the book's; read it as the
 #: space the book text joins lines with.
 _LINE_MARK = re.compile(r"\s+/\s+")
@@ -1149,15 +1162,11 @@ class Consulted:
     #: and what it holds today, against the `seen` it was ruled on.
     blocks: dict[tuple[str, str, str], str] = field(default_factory=dict)
     #: The bands the generator left unresolved, with the anchor and `seen` a
-    #: ruling on each would be written against: `tei blocks`' worklist.
+    #: ruling on each would be written against: `ruling open --kind band` lists them.
     asked: list[dict] = field(default_factory=list)
-    #: `{ref: (verdict, basis)}` for every gap the generator judged, keyed by the
-    #: page after it: `tei gaps`' worklist, and `rulings/page_join`'s anchors.
+    #: `{ref: (verdict, basis)}` for every gap the generator judged, keyed by the page
+    #: after it: what `ruling open --kind page_join` asks, `rulings/page_join`'s anchors.
     gaps: dict[str, tuple[str, str]] = field(default_factory=dict)
-    #: `{ref: (first, last)}` — what the page's first and last text-setting band
-    #: resolved to: a prose label, or for `MainZone-Other` the ruled kind,
-    #: `heading`, `patch` or `unresolved`. `tei gaps --edges`' census.
-    edges: dict[str, tuple[str, str]] = field(default_factory=dict)
     #: `{(ref, first, last): band_seen now}` — the band a patch was spliced into.
     patches: dict[tuple[str, str, str], str] = field(default_factory=dict)
     #: `{(ref, first, last): why}` — a patch whose band the generator reached and
@@ -1165,7 +1174,7 @@ class Consulted:
     refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
     #: `{(ref, first, last): (marked-up text, band_seen)}` for every band no
     #: block ruling answered — what a patch for it is checked against
-    #: (`tei patch`).
+    #: (`ruling patch`).
     bands: dict[tuple[str, str, str], tuple[str, str]] = field(default_factory=dict)
     #: `{ref, line, text}` for every foot-text the generator found no marker at the head
     #: of, by its first line: a note running over from the page before, or a marker lost.
@@ -1266,41 +1275,6 @@ def _steps(lines: list[dict]) -> list[float]:
         ys.append(sum(n[1::2]) / len(n[1::2]) if n else None)
     got = [b - a for a, b in pairwise(ys) if a is not None and b is not None and b > a]
     return [g for g in got if g < 1.5 * median(got)]
-
-
-#: The edge kinds a seam's witnesses read. `zones opens` measures, and
-#: `generate._zone_opens` reads the label of, the first band among these; a page
-#: opening on anything else is one neither witness looks at.
-WITNESSED = frozenset({"MainZone-P", "MainZone-Continued", "MainZone-Quote"})
-
-
-def seam_edges(root: Path, refs: list[str], tick=None) -> list[dict]:
-    """Every gap with the bands either side of it: what the page before closes on
-    and the page after opens on — a prose label, or for `MainZone-Other` what the
-    generator resolved it to — with the seam's verdict and basis, and `witnessed`
-    false where either side is a band the witnesses do not read. Settled gaps are
-    included: this exists to show a `fresh` by the label alone, where the label is that
-    of a band further down."""
-    from .generate import text_neighbour
-    from .zones import load_splits
-    splits = load_splits(root)
-    prevs = {ref: text_neighbour(ref, root, -1, splits) for ref in refs}
-    # A named page's predecessor is built too: its last band is half the gap.
-    used, _ = _consult(root, sorted(set(refs) | {p for p in prevs.values() if p}),
-                       tick)
-    rows = []
-    for ref in refs:
-        if ref not in used.gaps:
-            continue
-        prev = prevs[ref]
-        closes = used.edges.get(prev, ("", ""))[1] if prev else ""
-        opens = used.edges.get(ref, ("", ""))[0]
-        verdict, basis = used.gaps[ref]
-        rows.append({"ref": ref, "prev": prev, "prev_closes": closes or "—",
-                     "opens_on": opens or "—",
-                     "witnessed": closes in WITNESSED and opens in WITNESSED,
-                     "verdict": verdict or "unsettled", "basis": basis})
-    return rows
 
 
 def dead(root: Path, refs: list[str], tick=None) -> dict:

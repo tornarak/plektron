@@ -12,7 +12,7 @@ phrase the note is never dropped: it sets at the unit's end, and `check` lists i
 `unplaced`, for the editor to re-anchor.
 
 **Ranked as the rulings are.** A ratified note renders `⟦Ed. …⟧`; a proposed one, a
-model's draft, `⟦Ed? …⟧`, marked as awaiting the editor (`ruling ratify`).
+model's draft, `⟦Ed? …⟧`, marked as awaiting the editor (`ruling answer`).
 """
 from __future__ import annotations
 

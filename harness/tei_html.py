@@ -309,7 +309,7 @@ def page_opens(body) -> str:
        the raster.
     3. `<!-- zone-opens: … -->`, off the keyed zone label: `MainZone-Continued` or not.
 
-    `tei seam` rules a disagreement; deciding one is not a renderer's business. Where
+    `ruling answer page_join` rules a disagreement; deciding one is not a renderer's business. Where
     none speaks, `unwitnessed`, which the stylesheet sets flush, because most pages
     continue and an indent claims a break the print may not have.
     """
@@ -499,7 +499,7 @@ def _lang_title(tag: str) -> str:
 def _proposed_band(el) -> str | None:
     """The band a model set this block in, or None for a block nobody proposed.
 
-    Two stores put `#llm` on a block. A structure patch (`tei patch`) stamps it, with
+    Two stores put `#llm` on a block. A structure patch (`ruling patch`) stamps it, with
     `@source`, on every top-level element it lays out, and the patch's path is the key
     they share. A `rulings/band` row stamps the one element it writes (for a
     heading, the `<label>` inside the `<p>`). Its key is `""`, which `blocks` never

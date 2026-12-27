@@ -523,7 +523,7 @@ def _opening_witness(body, q, r) -> None:
         r.errors.append(
             f"<!-- opens: {value} --> is not one of the three "
             f"({', '.join(sorted(OPENS))}). The set is closed because a coordinator "
-            "batches `tei seam --continues/--fresh` off these, and a free-text "
+            "batches rulings on page turns off these, and a free-text "
             "witness has to be read one page at a time — which is the thing "
             "dispatching the pass was meant to stop.")
 
