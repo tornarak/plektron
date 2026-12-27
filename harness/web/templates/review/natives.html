@@ -1,0 +1,5 @@
+{#- A page's native words against the corpus, to set into its lines (`reading.js`). -#}
+{% from "review/_native.html" import native_tags, cp_lines %}
+{% for b in blocks %}<div data-line="{{ b.idx }}"><span class=natives>{{ native_tags(b) }}</span>
+<div class=other>{{ cp_lines(b) }}</div></div>
+{% endfor %}

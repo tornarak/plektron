@@ -1,4 +1,3 @@
-{% from "review/_native.html" import native_tags, cp_lines %}
 {#- One line of the reading screen: its cut of the scan, the box for what it reads, and what is
     asked about it. `alone` is a line shown without its page: the lines either side of it come
     with it, and a link to the page. -#}
@@ -29,8 +28,8 @@
 {% macro line(b, base, alone=False) -%}
 <div class="ln{{ ' yours' if b.yours }}" id="l-{{ b.ref }}-{{ b.idx }}" data-ref="{{ b.ref }}" data-line="{{ b.idx }}"{{ ' data-waits' if b.waits }}>
 <div class=tags>{% if alone %}<a href="{{ base }}/page/{{ b.ref }}#l-{{ b.ref }}-{{ b.idx }}">{{ b.ref }} line {{ b.idx }}</a>{% else %}line {{ b.idx }}{% endif %}<b class=whose>{{ ' · yours' if b.yours }}</b>
-{{ native_tags(b) }}</div>
-{{- cp_lines(b) }}
+{% if b.typed %}<span class='nb nb-corpus'>CORPUS</span>{% endif %}<span class=natives></span></div>
+<div class=other></div>
 <div class=asks>{% for q in b.asks %}{{ question(q) }}{% endfor %}</div>
 {% if alone and b.before %}<div class=ctx>{{ b.before.text }}</div>{% endif %}
 <img class=crop src="{{ b.crop }}" width="{{ b.w }}" height="{{ b.h }}" loading=lazy alt="scan of {{ b.ref }} line {{ b.idx }}">

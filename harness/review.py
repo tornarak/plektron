@@ -738,6 +738,13 @@ def parse_issues(text: str) -> list[dict]:
     return items
 
 
+def native_blocks(ref: str, root: Path) -> list[dict]:
+    """What the lines' native words are against the corpus, by line. Apart from
+    `line_blocks`: it asks for the words of the whole book, and of the other text."""
+    prop = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
+    return [{"idx": i, "native_status": s} for i, s in _native_status(ref, prop, root).items()]
+
+
 def line_blocks(ref: str, lines: list[dict], store: str, root: Path, crop_base: str,
                 only: set[int] | None = None) -> list[dict]:
     """A page's lines (`hand.page`) as the reading screen draws them, or `only` some: each
@@ -752,7 +759,7 @@ def line_blocks(ref: str, lines: list[dict], store: str, root: Path, crop_base: 
     from .lines import write_line_crops
     recs = {r["index"]: r for r in write_line_crops(ref, crops_dir(ref, root), root, store)}
     prop = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
-    natives, out = _native_status(ref, prop, root), []
+    out = []
     for n, x in enumerate(lines):
         idx, text = x["index"], x["text"]
         if only is not None and idx not in only:
@@ -771,7 +778,6 @@ def line_blocks(ref: str, lines: list[dict], store: str, root: Path, crop_base: 
             "w": round(w * scale), "h": round(ht * scale),
             "note": mine.get("note", ""), "nclass": mine.get("class", ""),
             "marks": codepoints("".join(dict.fromkeys(notable(text, keying.rules(root))))),
-            "native_status": natives.get(idx, []),
             "typed": typed, "typed_html": typed_html,
         })
     return out

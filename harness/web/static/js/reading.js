@@ -38,6 +38,8 @@ const open = l => asksOf(l).filter(a => !a.dataset.said);
 const shown = () => all('.ln').filter(l => l.offsetParent);
 const name = l => `${l.dataset.ref} line ${l.dataset.line}`;
 const fin = document.getElementById('fin');
+// What is looked up in the whole book once the lines are drawn, one at a time.
+let looking = Promise.resolve();
 // `at` is the line the keys are on; `show` the one kind of question listed, or all.
 let at = null, show = sessionStorage.getItem('readingShow') || '';
 
@@ -271,11 +273,34 @@ function init(root) {
     t.value = t.dataset.text;
     if (t.tagName === 'TEXTAREA') grow(t);
   }
+  for (const ref of new Set(all('.ln', root).map(l => l.dataset.ref))) natives(ref);
   for (const a of all('.ask', root)) if (!a.dataset.said) where(a);
 }
-// How the rest of the book spells the two forms a question is between, under it. One at a
-// time: the first waits for the whole text to be gathered.
-let looking = Promise.resolve();
+// What comes in above the line the editor is on does not move it, and what comes in on it
+// does not push its box out of sight.
+function steady(put) {
+  const was = at && at.getBoundingClientRect();
+  put();
+  if (!at) return;
+  const up = at.getBoundingClientRect().top - was.top;
+  if (up) scrollBy(0, up);
+  else if (was.top >= 0 && was.top < innerHeight) at.scrollIntoView({block: 'nearest'});
+}
+// What the page's native words are against the corpus, set beside its lines.
+function natives(ref) {
+  looking = looking.then(async () => {
+    const r = await fetch(`${B}/natives/${ref}`), got = document.createElement('div');
+    if (!r.ok) return;
+    got.innerHTML = await r.text();
+    steady(() => {
+      for (const d of got.children) {
+        const l = document.getElementById(`l-${ref}-${d.dataset.line}`);
+        if (l) for (const c of ['.natives', '.other']) l.querySelector(c).replaceWith(d.querySelector(c));
+      }
+    });
+  }).catch(() => {});
+}
+// How the rest of the book spells the two forms a question is between, under it.
 function where(a) {
   const w = a.querySelector('.where'), l = a.closest('.ln'), fix = a.querySelector('.fix');
   if (!w) return;
@@ -287,12 +312,8 @@ function where(a) {
   looking = looking.then(async () => {
     if (w.dataset.for !== `${q}`) return;
     const r = await fetch(`${B}/forms/${l.dataset.ref}/${l.dataset.line}?${q}`);
-    const said = r.ok ? await r.text() : '', was = at && at.getBoundingClientRect();
-    w.innerHTML = said;
-    // What comes in above the line the editor is on does not move it, and what comes in on
-    // it does not push its box out of sight.
-    if (at && at !== l) scrollBy(0, at.getBoundingClientRect().top - was.top);
-    else if (at && was.top >= 0 && was.top < innerHeight) at.scrollIntoView({block: 'nearest'});
+    const said = r.ok ? await r.text() : '';
+    steady(() => { w.innerHTML = said; });
   }).catch(() => { w.textContent = ''; });
 }
 const coming = new Map();

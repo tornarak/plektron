@@ -2,7 +2,6 @@
     An editor who reads no Russian needs to be told which words are the question. -#}
 
 {% macro native_tags(ln) -%}
-{%- if ln.typed %}<span class='nb nb-corpus'>CORPUS</span>{% endif %}
 {%- if ln.native_status %}<span class=badge>NATIVE</span>
 {#- Each form against the ratified corpus, other pages only (`review._native_status`):
     seen is a spelling another page ratified; ≠ is one that nearly matches a ratified

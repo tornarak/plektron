@@ -108,7 +108,7 @@ def test_both_halves_of_the_comparison_select_the_same_way():
     import inspect
 
     from harness import detectors, marks
-    prior = inspect.getsource(detectors.native_corpus_context)
+    prior = inspect.getsource(detectors._native_rows)
     batch = inspect.getsource(marks.page_tokens)
     for src in (prior, batch):
         assert "bears_inventory(tok, rules)" in src

@@ -13,17 +13,18 @@ from .atomic import write_atomic
 
 
 def gathered(root: Path, rel: str, seen: str, step: str, label: str,
-             compute: Callable[[], Any]) -> Any:
+             compute: Callable[[], Any], also: str = "") -> Any:
     """What `compute` gives, which JSON must hold, out of `root / rel` where that is still
     good. `seen` is `text.glance`, which settles most calls; where it has moved the file
-    still holds if the text it was gathered from does, and the code."""
+    still holds if the text it was gathered from does, and the code. `also` stands for
+    whatever `compute` reads that no text is built from."""
     from .text import _stamp
     p = root / rel
     try:
         rec = json.loads(p.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         rec = {}
-    code = _code()
+    code = _code() + also
     if (rec.get("glance"), rec.get("code")) != (seen, code):
         if (now := _stamp(root), code) != (rec.get("text"), rec.get("code")):
             rec = {"of": compute()}

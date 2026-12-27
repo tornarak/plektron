@@ -1063,8 +1063,44 @@ def native_corpus_lines(root: Path = Path("."), tick: Callable | None = None
             for r in native_corpus_context(root, tick)]
 
 
+#: The native words of the text, kept because gathering them reads every page.
+NATIVE = "mz/native.json"
+
+
 def native_corpus_context(root: Path = Path("."),
                           tick: Callable | None = None) -> list[dict]:
+    """Every native token a human answers for, **with the line it was printed on**
+    (`_native_rows`), built or kept: every lookup of a word asks for them."""
+    return _native_kept(root, tick)["checked"]
+
+
+def _native_kept(root: Path, tick: Callable | None = None) -> dict:
+    """`{checked, read}`: `native_corpus_context`'s rows, and `unconfirmed_context`'s for
+    each page that is in the text on a model's word. Besides the text they are read off
+    those pages' readings and the editor's answers on them."""
+    from .kept import gathered
+    from .paths import all_refs, proposal_path
+    from .readings import LLM_STORE
+    from .review import decisions_path
+    from .text import _digest, glance
+    root = Path(root).resolve()
+    models = all_refs(root, LLM_STORE)
+    beside = [*(proposal_path(r, root) for r in {*all_refs(root, "gt/ocr"), *models}),
+              *(decisions_path(r, root) for r in models)]
+    seen = []
+    for p in beside:
+        try:
+            st = p.stat()
+        except FileNotFoundError:
+            continue
+        seen.append((p.parent.name, p.name, st.st_size, st.st_mtime_ns))
+    return gathered(root, NATIVE, glance(root), "harness.detectors",
+                    "the native words of the text, with their lines",
+                    lambda: {"checked": _native_rows(root, tick), "read": _read_rows(root)},
+                    also=_digest(sorted(seen)))
+
+
+def _native_rows(root: Path, tick: Callable | None = None) -> list[dict]:
     """Every native token a human answers for, **with the line it was printed on**: a page
     of `gt/ocr/`, or one answered line of a page a model read (`readings.checked`).
 
@@ -1145,34 +1181,55 @@ def unconfirmed_context(root: Path = Path("."), batch: bool = False) -> list[dic
     from .dispatch import batch_refs
     from .marks import stemmer
     from .paths import page_refs_under
+    from .review import load_proposal, proposal_path
+    rules, cut, kept = keying.rules(root), stemmer(root), _native_kept(root)["read"]
+    skip = {*_restored_refs(root), *(() if batch else batch_refs(root))}
+    out = []
+    for ref in sorted({*kept, *page_refs_under(root)} - skip):
+        if ref in kept:
+            out += kept[ref]
+            continue
+        read = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
+        lines, broken = [], False
+        for i, v in sorted(read.items()):
+            words = unicodedata.normalize("NFD", v.get("text") or "").split()
+            whole = words[broken:]
+            broken = bool(words) and words[-1].endswith("-")
+            lines.append((i, whole[:-1] if broken else whole))
+        out += _native_in(ref, lines, read, rules, cut)
+    return out
+
+
+def _read_rows(root: Path) -> dict[str, list[dict]]:
+    """`unconfirmed_context`'s rows for each page of the text nobody has checked."""
+    from .marks import stemmer
     from .readings import checked
     from .review import load_proposal, proposal_path
     from .text import book
     rules, cut, text = keying.rules(root), stemmer(root), book(root)
-    skip = {*_restored_refs(root), *(() if batch else batch_refs(root))}
-    out = []
-    for ref in sorted({*text.refs, *page_refs_under(root)} - skip):
+    out = {}
+    for ref in sorted({*text.refs} - {*_restored_refs(root)}):
+        done = checked(ref, root) or ()
         read = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
-        listed = {i: {cut(unicodedata.normalize("NFD", f).strip(EDGE_PUNCT))
-                      for f in (v.get("native") or "").split()} for i, v in read.items()}
-        if ref in text.refs:
-            done = checked(ref, root) or ()
-            lines = [(i, [w["text"] for w in ws]) for i, ws in text.by_line(ref)
-                     if i not in done]
-        else:
-            lines, broken = [], False
-            for i, v in sorted(read.items()):
-                words = unicodedata.normalize("NFD", v.get("text") or "").split()
-                whole = words[broken:]
-                broken = bool(words) and words[-1].endswith("-")
-                lines.append((i, whole[:-1] if broken else whole))
-        for i, words in lines:
-            for w in words:
-                tok = cut(w.strip(EDGE_PUNCT))
-                if tok and not tier2(tok, rules) and (
-                        bears_inventory(tok, rules) or tok in listed.get(i, ())):
-                    out.append({"ref": ref, "line": str(i), "token": tok,
-                                "text": " ".join(words)})
+        out[ref] = _native_in(ref, [(i, [w["text"] for w in ws])
+                                    for i, ws in text.by_line(ref) if i not in done],
+                              read, rules, cut)
+    return out
+
+
+def _native_in(ref: str, lines: list[tuple[int, list[str]]], read: dict, rules: Rules,
+               cut: Callable[[str], str]) -> list[dict]:
+    """The native words of these lines: those that say so, and those the reading lists."""
+    listed = {i: {cut(unicodedata.normalize("NFD", f).strip(EDGE_PUNCT))
+                  for f in (v.get("native") or "").split()} for i, v in read.items()}
+    out = []
+    for i, words in lines:
+        for w in words:
+            tok = cut(w.strip(EDGE_PUNCT))
+            if tok and not tier2(tok, rules) and (
+                    bears_inventory(tok, rules) or tok in listed.get(i, ())):
+                out.append({"ref": ref, "line": str(i), "token": tok,
+                            "text": " ".join(words)})
     return out
 
 

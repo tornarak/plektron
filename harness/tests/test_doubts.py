@@ -244,9 +244,11 @@ def test_the_screen_shows_the_two_readings_and_the_native_words(root):
     path.write_text(json.dumps(said), encoding="utf-8")
     second(root, 2, "Uweˊlen", "the Uwaˊlen line")
     with Session([], root) as s:
-        html = s.get(f"/questions/{REF}")
+        html, tags = s.get(f"/questions/{REF}"), s.get(f"/natives/{REF}")
     assert "or Uwaˊlen" in html and "second reader: <b>the Uwaˊlen line</b>" in html
-    assert ">NATIVE<" in html and "ns-new" in html
+    # What its native words are takes the whole book to say, and comes after the lines.
+    assert ">NATIVE<" not in html and 'data-line="2"' in tags
+    assert ">NATIVE<" in tags and "ns-new" in tags
     # Where the letters came from a key, the page says so and shows it.
     assert ">CORPUS<" in html and "<b>{uwe&#39;len}</b>" in html.replace("'", "&#39;")
 

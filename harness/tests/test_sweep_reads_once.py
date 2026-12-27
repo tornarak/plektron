@@ -193,3 +193,26 @@ def test_a_plates_captions_do_not_each_read_every_entity(tmp_path, monkeypatch):
     for _ in range(3):
         web.captions_html("1-049", tmp_path, "/edition")
     assert n["parse"] <= 1
+
+
+def test_the_native_words_are_kept_until_what_they_are_read_off_changes(tmp_path, monkeypatch):
+    """The text, and beside it a reading's list of the words that say nothing themselves."""
+    import json
+
+    from harness import detectors
+    write_stores(tmp_path, REFS[0], [("MainZone-P", lines_at(["the Keˊlet and pilak"]))])
+    n: Counter = Counter()
+    real = detectors._native_rows
+    monkeypatch.setattr(detectors, "_native_rows",
+                        lambda *a: (n.update(["built"]), real(*a))[1])
+
+    def words() -> list[str]:
+        return [r["token"] for r in detectors.native_corpus_context(tmp_path)]
+    assert words() == words() == ["Keˊlet"] and n["built"] == 1
+    p = tmp_path / "review" / REFS[0] / "proposal.json"
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"lines": {"0": {"text": "the Keˊlet and pilak",
+                                             "native": "pilak"}}}), encoding="utf-8")
+    assert words() == ["Keˊlet", "pilak"] and n["built"] == 2
+    write_stores(tmp_path, REFS[0], [("MainZone-P", lines_at(["the Keˊlet"]))])
+    assert words() == ["Keˊlet"] and n["built"] == 3

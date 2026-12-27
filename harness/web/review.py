@@ -105,6 +105,14 @@ def page_questions(request: Request, ref: str):
         "blocks": _drawn(got, root, only), "base": BASE})
 
 
+@router.get("/natives/{ref}")
+def natives(request: Request, ref: str):
+    """What each native word of the page is against the corpus. Asked for once the lines are
+    drawn, since after a change to the text it takes the whole book to say."""
+    return templates.TemplateResponse(request, "review/natives.html", {
+        "blocks": rv.native_blocks(_ref(ref), _root(request))})
+
+
 @router.get("/forms/{ref}/{line}")
 def forms(request: Request, ref: str, line: int, form: str = "", other: str = "",
           show: bool = False):
