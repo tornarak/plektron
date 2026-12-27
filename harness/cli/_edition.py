@@ -20,6 +20,7 @@ from ._common import (
     out,
     page_refs,
     refs_arg,
+    say_unread,
 )
 
 
@@ -142,6 +143,7 @@ def run_build(a) -> int:
     if site.worker_log.get("stderr_lines"):
         print(f"the workers wrote {site.worker_log['stderr_lines']} line(s) to "
               f"stderr: {site.worker_log['stderr_log']}", file=sys.stderr)
+    say_unread(a.root)
     return 1 if site.rows else 0
 
 

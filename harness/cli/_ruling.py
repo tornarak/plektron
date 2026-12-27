@@ -14,7 +14,7 @@ _TABLES = click.Choice(tuple(db.TABLES))
 
 def register(cli):
     g = group(cli, "ruling", "the rulings database: every judgement about the book, "
-              "each row proposed by a model or said yes to by the editor, and "
+              "each row saying who made it and who has read it over, and "
               "the files git holds of them", section="The passes")
     commit = lambda p, what: opt(p, "--commit", is_flag=True, help=f"{what}; report otherwise")
     by = lambda p: opt(p, "--by", required=True, metavar="WHO",
@@ -48,6 +48,18 @@ def register(cli):
     by(p)
     commit(p, "take them out")
 
+    p = action(g, "review", run_review,
+               help="say that a coordinator has read rows over: those named, or every one a "
+               "round put in or changed. Read them first. Never run by a dispatched agent. A "
+               "row the editor has ratified stays the editor's, and the rank on the page "
+               "stays as it was")
+    arg(p, "table", type=_TABLES, required=False)
+    arg(p, "names", nargs=-1, metavar="[ROW...]")
+    opt(p, "--round", "round_", default="", metavar="ID",
+        help="this book's rows of the round, of TABLE alone where it is named [none]")
+    opt(p, "--by", required=True, metavar="WHO", help="who read them, `model:NAME`")
+    commit(p, "mark them read")
+
     p = action(g, "ratify", run_ratify,
                help="the editor's yes to rows as they stand. Run on the editor's word, never by "
                "a dispatched agent. Who proposed each row stays")
@@ -57,8 +69,9 @@ def register(cli):
 
     p = action(g, "list", run_list, help="this book's rows of one table")
     arg(p, "table", type=_TABLES)
-    opt(p, "--status", type=click.Choice(db.STATUSES), default=None,
-        help="only the rows of this status [both]")
+    opt(p, "--review", type=click.Choice(("mz", "model", "ed")), default=None,
+        help="only the rows nobody has read over, a coordinator has, or the editor has "
+        "ratified [all]")
     opt(p, "--round", "round_", default="", metavar="ID",
         help="only the rows this round put in or changed [all]")
 
@@ -73,15 +86,11 @@ def register(cli):
     arg(p, "name", metavar="ROW")
 
     p = action(g, "round", run_round,
-               help="the rounds, one a dispatch of agents; or open one with `--what`, or record "
-               "that one was read over with `--checked-by`. A check raises no row's status")
+               help="the rounds, one a dispatch of agents, with how many rows of each nobody has "
+               "read over (`ruling review`); or open one with `--what`, or say with "
+               "`--faults` what went wrong in it")
     arg(p, "id", required=False, metavar="[ID]")
     opt(p, "--what", default=None, metavar="TEXT", help="what the round was sent to do")
-    opt(p, "--checked-by", default=None, metavar="WHO", help="who read it over")
-    opt(p, "--read", "rows_read", type=click.IntRange(min=0), default=None, metavar="N",
-        help="how many rows they read")
-    opt(p, "--changed", "rows_changed", type=click.IntRange(min=0), default=None, metavar="N",
-        help="how many they changed or took out")
     opt(p, "--faults", default=None, metavar="TEXT", help="what kept going wrong")
     opt(p, "--audit", is_flag=True,
         help="the coordinator's nets over the languages the round put in: a `ckt` ruling on "
@@ -122,12 +131,18 @@ def _unlevel(a, fn) -> int:
 def run_create(a) -> int:
     d = db.home(a.root)
     there = (d / ".dolt").is_dir()
-    done, errors = [], []
+    done, errors, stray = [], [], []
     if a.commit:
         db.create(a.root)
-        done, errors = db.load(a.root, new=True)
+        done, errors = db.load(a.root, new=True, stray=stray)
     out(a, {"database": str(d), "was_there": there, "files_loaded": 0 if errors else len(done),
             "committed": a.commit})
+    return _loaded(a, errors, stray)
+
+
+def _loaded(a, errors: list[str], stray: list[str]) -> int:
+    if stray:
+        out(a, [{"row": s} for s in stray], "loaded, though its place is gone", heading=True)
     if errors:
         out(a, [{"error": e} for e in errors], "errors", heading=True)
     return 1 if errors else 0
@@ -154,6 +169,13 @@ def run_withdraw(a) -> int:
     return _unlevel(a, lambda: db.withdraw(a.root, a.table, list(a.names), a.by, a.commit))
 
 
+def run_review(a) -> int:
+    if bool(a.names) == bool(a.round_):
+        raise click.UsageError("name the rows of a TABLE, or a --round")
+    return _unlevel(a, lambda: db.review(a.root, a.by, a.table or "", list(a.names), a.round_,
+                                         a.commit))
+
+
 def run_ratify(a) -> int:
     return _unlevel(a, lambda: db.ratify(a.root, a.table, list(a.names), a.commit))
 
@@ -162,7 +184,8 @@ def run_list(a) -> int:
     rows = (db.in_round(a.root, a.table, a.round_) if a.round_ else db.read(a.root, a.table))
     out(a, [{k: v for k, v in r.items() if k != "book"}
             for r in db.named(a.root, a.table, [r for r in rows
-                                                if a.status in (None, r["status"])])])
+                                                if a.review in (
+                                                    None, r["review"].split(":")[0])])])
     return 0
 
 
@@ -182,8 +205,7 @@ def run_log(a) -> int:
 
 
 def run_round(a) -> int:
-    cells = {"what": a.what, "checked_by": a.checked_by, "rows_read": a.rows_read,
-             "rows_changed": a.rows_changed, "faults": a.faults}
+    cells = {"what": a.what, "faults": a.faults}
     if a.id is None:
         if any(v is not None for v in cells.values()):
             raise click.UsageError("name the round")
@@ -197,7 +219,7 @@ def run_round(a) -> int:
         if all(v is None for v in cells.values()):
             return 0
     if all(v is None for v in cells.values()):
-        raise click.UsageError("--what opens a round, --checked-by records its check")
+        raise click.UsageError("--what opens a round, --faults says what went wrong in it")
     for c in ("what", "faults"):
         if cells[c]:
             cells[c] = prose(a, cells[c], f"--{c}")
@@ -210,9 +232,9 @@ def run_files(a) -> int:
         raise click.UsageError("--write and --load go opposite ways; name one")
     if a.force and not a.write:
         raise click.UsageError("--force goes with --write")
-    errors: list[str] = []
+    errors, stray = [], []
     if a.load:
-        done, errors = db.load(a.root, commit=a.commit)
+        done, errors = db.load(a.root, commit=a.commit, stray=stray)
     elif a.write:
         try:
             done = db.write_files(a.root, a.force, commit=a.commit)
@@ -224,6 +246,4 @@ def run_files(a) -> int:
         out(a, rows, "rows")
         return 1 if files else 0
     out(a, {"files": done, "committed": bool(a.commit and done and not errors)}, "wrote")
-    if errors:
-        out(a, [{"error": e} for e in errors], "errors", heading=True)
-    return 1 if errors else 0
+    return _loaded(a, errors, stray)

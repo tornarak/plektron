@@ -83,7 +83,7 @@ BAND = {"first": "mz_1-021_l1", "last": "mz_1-021_l2", "seen": "0123456789"}
 
 @pytest.mark.parametrize("cells,why", [
     ({"kind": "verse"}, "kind"),
-    ({"status": "maybe"}, "status"),
+    ({"status": "maybe"}, "review"),
     ({"by": "claude"}, "by"),
     ({"by": "ed", "status": "proposed"}, "human's act"),
     ({"a": BAND | {"first": "l1"}}, "its page"),

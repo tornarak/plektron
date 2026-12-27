@@ -1,8 +1,8 @@
 """The rulings in one Dolt database for the workspace, and the markdown files git holds.
 
 A ruling is one answer about a book, so the book is in every key. Each table has its own
-columns (`TABLES`), and each row also says who made it (`by`), whether the editor has said
-yes (`status`), and why (`note`). The design is
+columns (`TABLES`), and each row also says who made it (`by`), who has read it over
+(`review`), and why (`note`). The design is
 `docs/superpowers/specs/2026-12-26-process-and-rulings-design.md`.
 
     a batch of rows -> the database (`rulings/.dolt`, not in git) -> every reader
@@ -40,9 +40,8 @@ from typing import NamedTuple
 from . import layout
 from .atomic import write_atomic
 from .refs import ref_of_line
-from .rulings import DIR, Malformed, check_row, clash, seen_now, stands
+from .rulings import DIR, UNREAD, Malformed, check_row, clash, seen_now, stands
 
-STATUSES = ("proposed", "ratified")
 #: Who may make a row; only a file's may be older (`rulings.MADE_BY`).
 MAKER = re.compile(r"ed|model:[^\s:|]+")
 #: The tables that keep a fingerprint of the text judged, taken when a row is written, so
@@ -191,17 +190,17 @@ Set inline in a translation, where each applies: `src` is the unit's digest
 revision of the English loses the phrase the note goes to the unit's end, and `translation
 check` lists it."""),
 }
-_SHARED = ("by", "status", "note")
-_ROUND = ("id", "what", "checked_by", "rows_read", "rows_changed", "faults")
+_SHARED = ("by", "review", "note")
+_ROUND = ("id", "what", "faults")
 _ROUND_HEAD = """\
-# Rounds: each dispatch of agents, and who read it over
+# Rounds: each dispatch of agents
 
-A blank `checked_by` is a round nobody has read over. Checking raises no row's status."""
+`faults` is what kept going wrong, as whoever read the round over found it. Who read which
+row is the row's own `review`."""
 
 _BASE = """
 create table if not exists `written` (file varchar(255) primary key, sha varchar(64) not null);
 create table if not exists `round` (id varchar(80) primary key, what text not null,
-  checked_by varchar(80) not null default '', rows_read int, rows_changed int,
   faults text not null, check (id <> '')) collate utf8mb4_0900_bin;
 """
 
@@ -209,6 +208,33 @@ create table if not exists `round` (id varchar(80) primary key, what text not nu
 def columns(table: str) -> tuple[str, ...]:
     t = TABLES[table]
     return (*t.key, *t.answer, *_SHARED)
+
+
+_REVIEWS = f"review in ('{UNREAD}','ed') or review like 'model:_%'"
+#: What a row's `status` meant, before 2026-12-27, when `review` took its place: one
+#: coordinator had read every round. Its commit is where `log` changes from one to the other.
+_BEFORE = {"ratified": "ed", "proposed": "model:claude-opus-5-5"}
+_CHANGED = "review in place of status: who has read each row over"
+
+
+def _bring_up(d: Path) -> bool:
+    """An older database's tables in today's shape; whether any was not."""
+    old = [r["t"] for r in _sql(d, "select table_name as t from information_schema.columns "
+                                   "where table_schema = database() and column_name = 'status' "
+                                   f"and table_name in ({', '.join(map(_q, TABLES))});")]
+    sql = []
+    for t in old:
+        sql += [f"alter table `{t}` add column review varchar(80) not null default '{UNREAD}' "
+                "after `by`;",
+                *(f"update `{t}` set review = {_q(new)} where status = {_q(was)};"
+                  for was, new in _BEFORE.items()),
+                f"alter table `{t}` drop column status;",
+                f"alter table `{t}` add constraint `{t}_review` check ({_REVIEWS});"]
+    if old:
+        sql += [f"alter table `round` drop column {c};"
+                for c in ("checked_by", "rows_read", "rows_changed")]
+        _sql(d, "\n".join([*sql, f"call dolt_commit('-Am', {_q(_CHANGED)});"]))
+    return bool(old)
 
 
 def _schema() -> str:
@@ -219,9 +245,10 @@ def _schema() -> str:
         for c in t.answer:
             cols.append("word varchar(255)" if c == "word" else f"`{c}` text not null")
         cols += ["`by` varchar(80) not null",
-                 "status enum('proposed','ratified') not null", "note text not null",
+                 f"review varchar(80) not null default '{UNREAD}'", "note text not null",
                  f"primary key (book, {', '.join(t.key)})",
-                 "check (`by` in ('ed','unrecorded') or `by` like 'model:_%')"]
+                 "check (`by` in ('ed','unrecorded') or `by` like 'model:_%')",
+                 f"constraint `{name}_review` check ({_REVIEWS})"]
         if "word" in t.answer:
             cols += ["foreign key (book, word) references dictionary (book, form)",
                      "check (word is null or word <> form)"]
@@ -321,12 +348,13 @@ def _q(v: object) -> str:
 
 def _commit(statements: list[str], message: str, by: str) -> str:
     return "\n".join(["start transaction;", *statements,
-                      f"call dolt_commit('-Am', {_q(message)}, '--author', "
+                      f"call dolt_commit('-Am', {_q(message)}, '--skip-empty', '--author', "
                       f"{_q(by + ' <harness@example.invalid>')});"])
 
 
 def create(root: Path) -> bool:
-    """Make the database, or add the tables it lacks. True if it was not there."""
+    """Make the database, or bring one up to date: the tables it lacks, and an older one's
+    columns. True if it was not there."""
     d = home(root)
     new = not (d / ".dolt").is_dir()
     if new:
@@ -337,9 +365,13 @@ def create(root: Path) -> bool:
         if got.returncode != 0:
             raise DbError(got.stderr.strip() or got.stdout.strip())
     with _alone(root):
+        moved = _bring_up(d)
         _sql(d, _schema())
         if _sql(d, "select table_name from dolt_status;"):
             _sql(d, "call dolt_commit('-Am', 'tables');")
+        if moved:
+            c = _fresh(d)
+            _put(d, root, [p for p, s in _states(c, root) if s == "behind"])
     return new
 
 
@@ -386,8 +418,8 @@ def _take(d: Path) -> Copy:
         got = _answers(d, "\n".join([*asked, "select * from `round` order by id;",
                                      "select * from `written`;"]))
     except DbError as e:
-        raise DbError(f"{e}: `harness ruling create --commit` adds any table the database "
-                      "lacks") from None
+        raise DbError(f"{e}: `harness ruling create --commit` brings an older database up to "
+                      "date") from None
     rows: dict[tuple[str, str], list[dict]] = {}
     for table, part in zip(TABLES, got, strict=False):
         cols = ("book", *columns(table))
@@ -486,7 +518,27 @@ def read(root: Path, table: str) -> list[dict]:
 
 
 def rounds(root: Path) -> list[dict]:
-    return _made(root).rounds
+    """The rounds, each with how many of its rows stand in any book and how many of those
+    nobody has read over."""
+    c = _made(root)
+    if not c.rounds:
+        return []
+    with _alone(root) as d:
+        at, c = _by_round(d), _fresh(d)
+    now = {(t, b, key(t, r)): r["review"] for (t, b), rows in c.rows.items() for r in rows}
+    out = []
+    for r in c.rounds:
+        reviews = [now[k] for k in at.get(r["id"], ()) if k in now]
+        out.append({"id": r["id"], "what": r["what"], "rows": len(reviews),
+                    "unread": reviews.count(UNREAD), "faults": r["faults"]})
+    return out
+
+
+def unread(root: Path) -> int:
+    """How many of this book's rows nobody has read over."""
+    c = _copy(root)
+    return sum(r["review"] == UNREAD for t in TABLES
+               for r in c.of(t, layout.stem(root))) if c else 0
 
 
 def _made(root: Path) -> Copy:
@@ -761,10 +813,10 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
     A row for a spot nobody has ruled goes in. The same answer again is no news. A
     different one is refused, unless this is a `change`, which must find a row there and
     may touch a ratified one only as `ed`. `put` is either, as the row is there or not.
-    What `ed` writes is ratified."""
+    What `ed` writes is reviewed by `ed`; any other write is one nobody has read over."""
     if not MAKER.fullmatch(by):
         raise DbError(f"--by {by!r}: `ed`, or `model:NAME`")
-    book, status = layout.stem(root), "ratified" if by == "ed" else "proposed"
+    book, review_ = layout.stem(root), "ed" if by == "ed" else UNREAD
     rep: dict = {"new": 0, "changed": 0, "same": 0, "errors": [], "elsewhere": [],
                  "committed": False}
     errors, sql = rep["errors"], []
@@ -791,11 +843,11 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                 if change and was is None:
                     errors.append(f"{what}: no such row to change")
                     continue
-                if replaces and was["status"] == "ratified" and by != "ed":
+                if replaces and was["review"] == "ed" and by != "ed":
                     errors.append(f"{what}: ratified, so only the editor changes it")
                     continue
                 new = {**(was or dict.fromkeys(columns(t), "")), "book": book, **given,
-                       "by": by, "status": status}
+                       "by": by, "review": review_}
                 if was:                              # a hyphen's word in other capitals
                     new |= {c: was[c] for c in TABLES[t].key}
                 if t in FINGERPRINTED:
@@ -809,15 +861,16 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                     c != "description" or not was or not was[c])]
                 if was and all(new[c] == was[c] for c in judged) and (
                         not replaces or (new["note"], by == "ed")
-                        == (was["note"], was["status"] == "ratified")):
+                        == (was["note"], was["review"] == "ed")):
                     rep["same"] += 1
                     continue
-                empty = t == "dictionary" and was and was["status"] == "proposed" and not any(
+                empty = t == "dictionary" and was and was["review"] != "ed" and not any(
                     was[c] for c in TABLES[t].answer)      # there for its spellings' sake
                 if was and not replaces and not empty:
                     said = "; ".join(f"{c} {was[c]!r}" for c in answer)
-                    errors.append(f"{what}: already ruled {said} by {was['by']}, "
-                                  f"{was['status']}. `ruling change` replaces a proposed row")
+                    errors.append(f"{what}: already ruled {said} by {was['by']}, review "
+                                  f"{was['review']}. `ruling change` replaces a row the "
+                                  "editor has not ratified")
                     continue
                 if replaces and touched[t].get(k):
                     errors.append(f"{what}: changed twice in this batch")
@@ -849,7 +902,7 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             rep["changed"] += len(old)
             sql += _insert(t, new) + [_update(t, r) for r in old]
         if new_forms := [k[0] for k, there in touched.get("language", {}).items() if not there]:
-            rep["elsewhere"] = _sql(d, "select form, book, lang, status from language where "
+            rep["elsewhere"] = _sql(d, "select form, book, lang, review from language where "
                                        f"book <> {_q(book)} and form in "
                                        f"({', '.join(map(_q, new_forms))}) order by form, book;")
         if commit and sql and not errors:
@@ -872,7 +925,7 @@ def rule(root: Path, table: str, row: dict, by: str = "ed", commit: bool = True,
     rep = write(root, {table: [row]}, by, commit=commit, put=put)
     if rep["errors"]:
         raise Malformed("; ".join(rep["errors"]))
-    return {**row, "by": by, "status": "ratified" if by == "ed" else "proposed",
+    return {**row, "by": by, "review": "ed" if by == "ed" else UNREAD,
             "was": was, "committed": commit}
 
 
@@ -954,13 +1007,46 @@ def ratify(root: Path, table: str, names: list[str], commit: bool = True) -> dic
         c = _fresh(d)
         _level(c, root)
         rows, errors = _named(c, root, table, names)
-        rows = [{**r, "status": "ratified"} for r in rows if r["status"] != "ratified"]
+        rows = [{**r, "review": "ed"} for r in rows if r["review"] != "ed"]
         done = bool(commit and rows and not errors)
         if done:
             _sql(d, _commit([_update(table, r) for r in rows],
                             f"ratify {layout.stem(root)} {table} {len(rows)}", "ed"))
             _put_out(d, root, layout.stem(root), [table])
     return {"ratified": len(rows), "errors": errors, "committed": done}
+
+
+def review(root: Path, by: str, table: str = "", names: list[str] | None = None,
+           round_: str = "", commit: bool = True) -> dict:
+    """Say that `by`, a coordinator, has read rows over: those named, or all a round put in
+    or changed. One the editor has ratified stays theirs."""
+    if by == "ed":
+        raise DbError("--by ed: the editor's yes is `ruling ratify`")
+    if not MAKER.fullmatch(by):
+        raise DbError(f"--by {by!r}: `model:NAME`")
+    book = layout.stem(root)
+    with _alone(root) as d:
+        c = _fresh(d)
+        _level(c, root)
+        errors: list[str] = []
+        if round_:
+            if round_ not in {r["id"] for r in c.rounds}:
+                raise DbError(f"no round {round_!r}")
+            keys = _by_round(d).get(round_, set())
+            rows = [(t, r) for t in ([table] if table else TABLES)
+                    for r in c.of(t, book) if (t, book, key(t, r)) in keys]
+        else:
+            named_, errors = _named(c, root, table, names or [])
+            rows = [(table, r) for r in named_]
+        kept = sum(r["review"] == "ed" for _, r in rows)
+        rows = [(t, {**r, "review": by}) for t, r in rows if r["review"] not in ("ed", by)]
+        done = bool(commit and rows and not errors)
+        if done:
+            _sql(d, _commit([_update(t, r) for t, r in rows],
+                            f"review {book} {round_ or table} {len(rows)}", by))
+            _put_out(d, root, book, list(dict.fromkeys(t for t, _ in rows)))
+    return {"reviewed": len(rows), "ratified_already": kept, "errors": errors,
+            "committed": done}
 
 
 def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = True) -> dict:
@@ -973,7 +1059,7 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
         rows, errors = _named(c, root, table, names)
         errors += [f"{table} {_name(root, table, r)}: ratified, so only the editor "
                    "withdraws it"
-                   for r in rows if r["status"] == "ratified" and by != "ed"]
+                   for r in rows if r["review"] == "ed" and by != "ed"]
         if table == "dictionary":
             gone = {r["form"] for r in rows}
             errors += [f"dictionary {_name(root, table, r)} is a spelling of {r['word']}: "
@@ -992,15 +1078,15 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
 def log(root: Path, table: str, name: str) -> list[dict]:
     """What one row has said, oldest first, one entry a change."""
     t = TABLES[table]
-    name, at = _unbraced(name), t.key[0]
+    name = _unbraced(name)
     with _alone(root) as d:
-        sel = ", ".join(f"d.`{side}_{c}`" for side in ("to", "from")
-                        for c in (*t.key, *t.answer, *_SHARED))
-        got = _sql(d, f"select d.diff_type, l.date, l.message, {sel} from `dolt_diff_{table}` d "
-                      "join dolt_log l on l.commit_hash = d.to_commit where "
-                      f"coalesce(d.to_book, d.from_book) = {_q(layout.stem(root))} "
-                      + (f"and coalesce(d.to_{at}, d.from_{at}) = {_q(name.split('/')[0])} "
-                         if at in _PLACES else "") + "order by l.commit_order, l.date;")
+        got = _entries(d, root, table, name, "review")
+        cut = _sql(d, "select l.commit_order n, a.parent_hash p, database() db from dolt_log l "
+                      "join dolt_commit_ancestors a on a.commit_hash = l.commit_hash "
+                      f"where l.message = {_q(_CHANGED)};")
+        if cut:                                 # before it, Dolt shows no `status`: ask there
+            got = _entries(d, root, table, name, "status", f"{cut[0]['db']}/{cut[0]['p']}") + [
+                r for r in got if r["commit_order"] >= cut[0]["n"]]
     out = []
     for r in got:
         side = "from" if r["diff_type"] == "removed" else "to"
@@ -1011,47 +1097,68 @@ def log(root: Path, table: str, name: str) -> list[dict]:
     return out
 
 
+def _entries(d: Path, root: Path, table: str, name: str, review_: str,
+             at: str = "") -> list[dict]:
+    """The changes that may be one row's, `review_` the column that said who had read it, in
+    the database or as it stood at a commit."""
+    t, first = TABLES[table], TABLES[table].key[0]
+    sel = ", ".join(f"d.`{side}_{review_ if c == 'review' else c}` as `{side}_{c}`"
+                    for side in ("to", "from") for c in (*t.key, *t.answer, *_SHARED))
+    return _sql(d, (f"use `{at}`; " if at else "")
+                + f"select d.diff_type, l.date, l.message, l.commit_order, {sel} from "
+                  f"`dolt_diff_{table}` d join dolt_log l on l.commit_hash = d.to_commit where "
+                  f"coalesce(d.to_book, d.from_book) = {_q(layout.stem(root))} "
+                + (f"and coalesce(d.to_{first}, d.from_{first}) = {_q(name.split('/')[0])} "
+                   if first in _PLACES else "") + "order by l.commit_order, l.date;")
+
+
 # --- rounds --------------------------------------------------------------------------
 
 def set_round(root: Path, id_: str, by: str = "harness", commit: bool = True,
               **cells) -> dict:
-    """Open a round (`what`), or record its check (`checked_by` and the rest)."""
+    """Open a round (`what`), or say what kept going wrong in it (`faults`)."""
     if not re.fullmatch(r"[\w.-]+", id_):
         raise DbError(f"round {id_!r}: letters, digits, `.`, `_` and `-`")
     given = {k: v for k, v in cells.items() if v is not None}
     if bad := next((k for k, v in given.items() if "|" in str(v) or "\n" in str(v)), ""):
         raise DbError(f"{bad} holds a | or a line break, which the file cannot")
-    if "checked_by" in given and not MAKER.fullmatch(given["checked_by"]):
-        raise DbError(f"--checked-by {given['checked_by']!r}: `ed`, or `model:NAME`")
     with _alone(root) as d:
         c = _fresh(d)
         _level(c, root)
         was = next((r for r in c.rounds if r["id"] == id_), None)
         if was is None and not given.get("what"):
             raise DbError(f"no round {id_!r}: --what says what it is and opens it")
-        row = {"id": id_, "what": "", "checked_by": "", "rows_read": None,
-               "rows_changed": None, "faults": "", **{k: (None if v == "" and
-               k.startswith("rows") else v) for k, v in (was or {}).items()}, **given}
-        shown = {c: "" if row[c] is None else row[c] for c in _ROUND}
-        done = commit and shown != was
+        row = {"id": id_, "what": "", "faults": "", **(was or {}), **given}
+        done = commit and row != was
         if done:
             _sql(d, _commit([f"replace into `round` ({', '.join(_ROUND)}) values "
                              f"({', '.join(_q(row[c]) for c in _ROUND)});"],
-                            f"{'check' if was else 'open'} round {id_}", by))
+                            f"{'faults of' if was else 'open'} round {id_}", by))
             _put_out(d, root, "", ["round"])
-    return {**shown, "committed": bool(done)}
+    return {**row, "committed": bool(done)}
 
 
 def in_round(root: Path, table: str, id_: str) -> list[dict]:
     """This book's rows that a round put in or changed, as they stand now."""
-    t = TABLES[table]
+    book = layout.stem(root)
     with _alone(root) as d:
-        got = _sql(d, f"select distinct {', '.join(f'd.`to_{c}`' for c in t.key)} from "
-                      f"`dolt_diff_{table}` d join dolt_log l on l.commit_hash = d.to_commit "
-                      f"where d.to_book = {_q(layout.stem(root))} and "
-                      f"left(l.message, {len(id_) + 7}) = {_q(f'round {id_}:')};")
-        keys = {key(table, {c: r[f"to_{c}"] for c in t.key}) for r in got}
-        return [r for r in _fresh(d).of(table, layout.stem(root)) if key(table, r) in keys]
+        keys = _by_round(d).get(id_, set())
+        return [r for r in _fresh(d).of(table, book) if (table, book, key(table, r)) in keys]
+
+
+def _by_round(d: Path) -> dict[str, set[tuple[str, str, tuple[str, ...]]]]:
+    """`{round: the (table, book, key) of every row it put in or changed}`, off the message
+    each batch was committed with."""
+    got = _answers(d, "\n".join(
+        f"select distinct l.message, d.to_book, {', '.join(f'd.`to_{c}`' for c in x.key)} from "
+        f"`dolt_diff_{t}` d join dolt_log l on l.commit_hash = d.to_commit "
+        "where l.message like 'round %' and d.to_book is not null;" for t, x in TABLES.items()))
+    out: dict[str, set] = {}
+    for (t, x), rows in zip(TABLES.items(), got, strict=True):
+        for r in rows:
+            out.setdefault(r["message"][6:].split(":")[0], set()).add(
+                (t, r["to_book"], key(t, {c: r[f"to_{c}"] for c in x.key})))
+    return out
 
 
 # --- the files in git -------------------------------------------------------------------
@@ -1116,12 +1223,24 @@ class Unlevel(DbError):
     """A file and the database disagree, and someone must say which is right."""
 
 
+def _brought_up(head: tuple[str, ...], body: list[list[str]]
+                ) -> tuple[tuple[str, ...], list[list[str]]]:
+    """An older commit's file in today's columns."""
+    gone = {i for i, c in enumerate(head) if c in ("checked_by", "rows_read", "rows_changed")}
+    status = head.index("status") if "status" in head else -1
+    return (tuple("review" if c == "status" else c for i, c in enumerate(head) if i not in gone),
+            [[_BEFORE.get(v, v) if i == status else v for i, v in enumerate(r) if i not in gone]
+             for r in body])
+
+
 def _file_rows(path: Path, table: str, book: str) -> tuple[list[dict], list[str]]:
     """A file's rows, and what is wrong with any."""
     cols = _ROUND if table == "round" else columns(table)
     rows: list[dict] = []
     errors: list[str] = []
     for head, body in _tables(_split(path)[1]):
+        if "status" in head or "checked_by" in head:          # from before `review`
+            head, body = _brought_up(head, body)
         if head != cols:
             return [], [f"{path.name}: header {' | '.join(head)!r}, not {' | '.join(cols)!r}"]
         for cells in body:
@@ -1226,10 +1345,14 @@ def _wrote(root: Path, path: Path, grid: str) -> str:
     return f"replace into `written` values ({_q(_rel(root, path))}, {_q(_sha(grid))});"
 
 
-def load(root: Path, commit: bool = True, new: bool = False) -> tuple[list[str], list[str]]:
+def load(root: Path, commit: bool = True, new: bool = False,
+         stray: list[str] | None = None) -> tuple[list[str], list[str]]:
     """Make the database say what the files that were edited say: `(files, errors)`. A file
     the database has only gone on from is left alone, so nothing newer is undone. `new` takes
-    only the files the database has never seen, which is what filling it is."""
+    only the files the database has never seen, which is what filling it is.
+
+    A row whose place is gone from the text goes in all the same, as it would have stayed,
+    and is named in `stray`: a clone must fill, whatever the text has become."""
     errors: list[str] = []
     sql: list[str] = []
     done = []
@@ -1245,15 +1368,19 @@ def load(root: Path, commit: bool = True, new: bool = False) -> tuple[list[str],
                 continue
             if table == "round":
                 sql.append("delete from `round`;")
-                sql += ["insert into `round` values ("
-                        + ", ".join(_q(None if c.startswith("rows") and not r[c] else r[c])
-                                    for c in _ROUND) + ");" for r in rows]
+                sql += [f"insert into `round` ({', '.join(_ROUND)}) values "
+                        f"({', '.join(_q(r[x]) for x in _ROUND)});" for r in rows]
             else:
                 here = f"delete from `{table}` where book = {_q(book)}"
                 sql += [f"{here} and word is not null;"] if table == "dictionary" else []
                 sql += [f"{here};", *_insert(table, rows)]
-            sql.append(_wrote(root, path, _split(path)[1]))
-            done.append(_rel(root, path))
-        if commit and sql and not errors:
-            _sql(d, _commit(sql, f"load {', '.join(done)}"[:200], "harness"))
-    return done, errors
+                at = _books(root)[book]
+                if stray is not None:
+                    stray += [f"{table} {_name(at, table, r)}: {why}" for r in rows
+                              if (why := misplaced(at, table, r))]
+            done.append(path)
+        if commit and done and not errors:
+            _sql(d, _commit(sql, f"load {', '.join(_rel(root, p) for p in done)}"[:200],
+                            "harness"))
+            _put(d, root, done)
+    return [_rel(root, p) for p in done], errors

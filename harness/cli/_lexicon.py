@@ -12,6 +12,8 @@ load. See `harness/lexicon.py`.
 """
 from __future__ import annotations
 
+import sys
+
 import click
 
 from .. import lexicon as lex
@@ -465,9 +467,13 @@ def run_pending(a) -> int:
     from ..rulings import alike, gloss_pending, language_pending
     # A plate has captions and no page of text.
     refs = page_refs(a) or sorted({*text_refs(a.root), *all_refs(a.root, "gt/fig")})
-    pending = gloss_pending if a.glosses else language_pending
+    waiting: list[str] = []
     with progress("reading the pages") as tick:
-        rows = pending(a.root, refs, tick=tick)
+        rows = (gloss_pending(a.root, refs, tick=tick, waiting=waiting) if a.glosses
+                else language_pending(a.root, refs, tick=tick))
+    if waiting:
+        print(f"{len(waiting)} forms left out: nobody has read their language over "
+              "(`ruling review`)", file=sys.stderr)
     size = max(1, a.size)
     batches = [rows[i:i + size] for i in range(0, len(rows), size)]
     out(a, {"forms": len(rows), "occurrences": sum(r["count"] for r in rows),

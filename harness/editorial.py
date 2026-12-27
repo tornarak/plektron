@@ -37,9 +37,9 @@ class Note:
 
 def load(root: Path, ref: str) -> list[Note]:
     """One page's editor's notes, in the order the table holds them. `[]` where there are none."""
-    from .rulings import stored
+    from .rulings import status_of, stored
     ref = norm_ref(ref)
-    return [Note(r["src"], r["after"], r["status"], r["by"], r["says"])
+    return [Note(r["src"], r["after"], status_of(r), r["by"], r["says"])
             for r in stored(root, "editorial_note") if r["page"] == ref]
 
 
@@ -81,6 +81,7 @@ def add(root: Path, ref: str, src: str, after: str, text: str, by: str,
     """Put one note in the database, `ratified` for `ed` and `proposed` for a model. The
     phrase must be in the unit's English now."""
     from . import rulings_db as db
+    from .rulings import status_of
     row = {"page": norm_ref(ref), "src": src, "after": after, "says": text}
     if not db.MAKER.fullmatch(by):
         raise ValueError(f"by {by!r} — `ed`, or `model:NAME`")
@@ -88,5 +89,5 @@ def add(root: Path, ref: str, src: str, after: str, text: str, by: str,
     if why := db.misplaced(root, "editorial_note", row):
         raise ValueError(why)
     got = db.rule(root, "editorial_note", row, by=by, commit=commit, put=False)
-    return {"ref": row["page"], "src": src, "after": row["after"], "status": got["status"],
+    return {"ref": row["page"], "src": src, "after": row["after"], "status": status_of(got),
             "commit": commit}

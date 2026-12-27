@@ -27,7 +27,8 @@ between stages is what stops an early mistake from setting hard.
 
 - The process is written as it should be, and the present books are brought to it.
 - Decisions live in a tracked database, Dolt. Issues live in beads.
-- A decision is `proposed` or `ratified`. No finer grades. The editor's yes ratifies.
+- A decision says who made it and who has read it over. The editor's yes ratifies, and
+  nothing else raises its rank.
 - Rows that exist keep the status they have.
 - After the ground truth, a model names a book form by its key and never types it. The
   ground truth sets which keys exist; where a book's text is published unreviewed, that
@@ -72,7 +73,7 @@ each stage stays under it; what repeats the table goes. The skill keeps the judg
 shape. Each now has the columns its answer depends on, and the book is in every key.*
 
 One database for all the books. Every row has its key, its answer, `by` (`ed`, or
-`model:NAME`), `status` (`proposed` or `ratified`) and `note`.
+`model:NAME`), `review` (`mz`, `model:NAME` or `ed`) and `note`.
 
 | table | key, after the book | the answer |
 |---|---|---|
@@ -188,12 +189,13 @@ The scheme gains what is the book's; the rest stay unnameable and are listed.
 
 - Before a batch goes in, the command checks what a rule can: the key is on its line, the
   answer is one the kind allows, the quoted words are in the book.
-- Afterwards the coordinator reads over the round. It is a model too, so its check raises
-  nothing: a row it changes stays `proposed`, `by` names the coordinator's model, and the
-  first answer stays in the history.
-- The check is recorded once for the round, not on its rows: how many were read, how many
-  changed, what kept going wrong. Rounds are a small table of their own, exported like the
-  rest, and each batch's commit names its round. A round nobody has checked is listed.
+- Afterwards the coordinator reads over the round, always: usually a stronger model, reading
+  on the editor's behalf. Each row says so itself, in `review` (`mz`, then `model:NAME`, then
+  `ed`), which replaced `status` on 2026-12-27. Its rank on the page is raised by `ed` alone.
+- Rounds run side by side. A row nobody has read holds back only what builds on it: its
+  form's meaning is not asked for yet.
+- What a round was for and what kept going wrong in it are a small table of their own,
+  exported like the rest, and each batch's commit names its round.
 
 **A throwaway index** beside it makes questions cheap: every form on every line, with its
 key, and which decisions each page's build used. It is SQLite, never in git, and rebuilt

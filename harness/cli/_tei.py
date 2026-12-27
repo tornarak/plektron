@@ -37,6 +37,7 @@ from ._common import (
     prose,
     refs_arg,
     require_exactly_one,
+    say_unread,
     with_key,
 )
 
@@ -295,6 +296,7 @@ def run_generate(a) -> int:
         code = _generate(a)
     if files := out_of_step(a.root):
         out(a, files, "rulings files not as the database has them", heading=True)
+    say_unread(a.root)
     return code
 
 

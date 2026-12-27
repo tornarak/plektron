@@ -1860,7 +1860,12 @@ run: a build keeps the rulings it started with, whoever writes meanwhile. A text
 only where there is no database, as in a clone without Dolt. This reference names a table by
 that file.
 
-A row is `proposed`, or `ratified` by the editor, and `by` says who made it. A TABLE is one
+`by` says who made a row, and `review` the highest reading over it has had: `mz`, only the
+checks every row must pass to get in; `model:NAME`, a coordinator's; `ed`, the editor's yes.
+Changing a row sets it back to `mz`. Only `ed` raises a row's rank on the page, `#llm` to
+`#gt`; nothing is held back for being unread but a meaning asked of a form whose language is
+(`lexicon pending --glosses`). A row is called `ratified` where `review` is `ed`, else
+`proposed`. A TABLE is one
 of those named above. A ROW is what it judges, `/` between the parts, a form by its key:
 `ke'let`; `mz_1-147_l8/Toy`; `ruling list` prints each one's.
 
@@ -1872,8 +1877,8 @@ first one's database.
 or another commit's file: exit 1, until `ruling files` has been told which side is right.
 
 ### ruling create
-**Does** makes the database, or adds the tables it lacks, and fills it from the files in git it has never seen: all a clone runs. A file it has written before is left alone, edited or not (`ruling files --load`).
-**Reads** the files. **Writes** `rulings/.dolt`, with `--commit`; not in git. **Exit** 0; 1 where a file's row is refused, and then nothing is loaded.
+**Does** makes the database, or brings one up to date (the tables it lacks, an older one's columns), and fills it from the files in git it has never seen: all a clone runs. A file it has written before is left alone, edited or not (`ruling files --load`).
+**Reads** the files. **Writes** `rulings/.dolt`, with `--commit`; not in git. **Exit** 0; 1 where a file's row is refused, and then nothing is loaded. A row whose place the text no longer has is loaded, and named.
 ```
 --commit  make and fill it; report otherwise
 --root --json --toon --pager
@@ -1910,6 +1915,17 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 --root --json --toon --pager
 ```
 
+### ruling review [TABLE] [ROW...]
+**Does** says that a coordinator has read rows over: those named, or with `--round` every one the round put in or changed. Put right what is wrong first (`ruling change`), since a change sets a row back. A ratified row stays the editor's and is counted `ratified_already`. Never run by a dispatched agent.
+**Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where a row is not there, and then none is marked; 2 for `--by ed`, whose yes is `ruling ratify`.
+```
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note
+--round ID  this book's rows of the round, of TABLE alone where it is named [none]
+--by WHO    who read them, `model:NAME` (required)
+--commit    mark them read; report otherwise
+--root --json --toon --pager
+```
+
 ### ruling ratify TABLE ROW...
 **Does** the editor's yes to rows as they stand; `by` goes on saying who proposed each. Run on the editor's word, never by a dispatched agent.
 **Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where a row is not there, and then none is ratified.
@@ -1924,8 +1940,8 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Reads** the database. **Writes** nothing. **Exit** 0.
 ```
 TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note
---status {proposed,ratified}  only the rows of this status [both]
---round ID                    only the rows this round put in or changed [all]
+--review {mz,model,ed}  only the rows nobody has read over, a coordinator has, or the editor has ratified [all]
+--round ID              only the rows this round put in or changed [all]
 --root --json --toon --pager
 ```
 
@@ -1945,14 +1961,11 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 ```
 
 ### ruling round [ID]
-**Does** lists the rounds, one a dispatch of agents, a blank `checked_by` being one nobody has read over; with an ID, opens it (`--what`) or records its check. A check raises no row's status.
+**Does** lists the rounds, one a dispatch of agents, each with how many of its rows stand and how many nobody has read over (`ruling review --round`); with an ID, opens it (`--what`) or says what went wrong in it (`--faults`). Any number may be open at once.
 **Reads** the database. **Writes** it, with `--commit`. **Exit** 0.
 **Note** **`--audit` is the coordinator's nets**, each a second witness that looks where a reader may not, and none of them a ruling: `rare_sorts`, a `ckt` ruling on a form holding a sort of the p. 10 key that at most two forms ruled Chukchee carry and other languages carry more — a census of the readers' own rulings, so it singles out an outlier and proves no pattern; `beside_another_people`, a `ckt` ruling where a context names another people or language from `langs.py` (often right, the neighbour's form being given beside the Chukchee); and `shared_quotes`, a quote more than three rows carry — a list's heading, or a phrase pasted down a file. Measurement; it never changes the exit code. **A reader is not shown it**: shown the shared quotes, readers took them for a fault and cut list headings out of the rows they decided.
 ```
 --what TEXT       what the round was sent to do
---checked-by WHO  who read it over
---read N          how many rows they read
---changed N       how many they changed or took out
 --faults TEXT     what kept going wrong
 --audit         the coordinator's nets over the languages the round put in
 --commit          write the round; report otherwise
@@ -2440,7 +2453,7 @@ design is `docs/multitext.md`, "The English translation".
 ### translation note PP-NNN
 **Does** adds an editor's note to one unit's English, inline after a phrase of it: an `editorial_note` row in the rulings database, `ratified` as `ed` and `proposed` as a model; one a place, and a second is refused (`ruling change` replaces it). The view sets it below the paragraph its phrase is in, quoting the phrase, as **Ed.**, or, a model's draft, marked as awaiting the editor; the translation file is never touched, so no revision of the English drops it. A translator's note is set below its paragraph the same way (the editor, 2026-12-24: inline was too distracting).
 **Reads** `edition/translations/`, the rulings database. **Writes** the database and `rulings/editorial_note.md`, with `--commit`. **Exit** 0; 1 where a rulings file was edited by hand (`ruling files`); 2 where the unit has no English, the phrase is not in it, or `--by` is neither `ed` nor `model:NAME`.
-**Note** **`ed` writes `ratified`, a model `proposed`**, as the rulings' tables do; ratifying is changing the word in the file. Not an annotation: those link a page to something outside it, a source or the state of a question. This is the editor's reading of the story, set where it applies.
+**Note** **`ed` writes `ratified`, a model `proposed`**, as the rulings' tables do; ratifying is `ruling ratify`. Not an annotation: those link a page to something outside it, a source or the state of a question. This is the editor's reading of the story, set where it applies.
 ```
 --unit SRC   the unit's digest, as `translation units` gives it
 --after TEXT the English the note follows; it must be in the unit's English now [the unit's end]

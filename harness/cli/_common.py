@@ -318,6 +318,14 @@ def prose(a, text: str, what: str = "", allowed: str = "",
     return e.text
 
 
+def say_unread(root: Path) -> None:
+    """On stderr, how many of the book's rulings nobody has read over."""
+    from ..rulings_db import unread
+    if n := unread(root):
+        print(f"{n} ruling{'s' * (n > 1)} nobody has read over (`ruling list TABLE --review mz`)",
+              file=sys.stderr)
+
+
 def verdict(a, code: int, means: str) -> int:
     """Emit a gating action's exit code as a row, and return it.
 

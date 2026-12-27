@@ -1464,10 +1464,12 @@ def test_an_english_possessive_stays_outside_the_tier1_span(tmp_path):
 
 def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "",
           note: str = "") -> None:
-    """One of the rulings database's files, whole: each row its key and answer cells."""
+    """One of the rulings database's files, whole: each row its key and answer cells. A
+    model's row, `proposed`, has been read over by a coordinator."""
     from harness.rulings_db import columns
     cols = columns(table)
-    tail = f"{by} | {status or ('ratified' if by == 'ed' else 'proposed')} | {note}"
+    status = status or ("ratified" if by == "ed" else "proposed")
+    tail = f"{by} | {({'ratified': 'ed', 'proposed': 'model:c'}).get(status, status)} | {note}"
     d = root / "rulings"
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{table}.md").write_text(nfd("\n".join(

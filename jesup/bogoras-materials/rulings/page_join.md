@@ -11,7 +11,7 @@ across a turn only by this table: the same kind on both pages (`band.md`) and th
 `continues` here. `note` says what the page shows, since a ruling overrides the witnesses;
 `seen` is a fingerprint of the line either side of the turn as ruled.
 
-| page | ruling | seen | by | status | note |
+| page | ruling | seen | by | review | note |
 |---|---|---|---|---|---|
-| 1-163 | fresh |  | ed | ratified | opens note 14 (стр. 44), indented; 1-162 closes note 13 with a full stop. The measured flush is the speck in the left margin before 14 (the editor, 2026-12-23) |
-| 1-362 | fresh |  | ed | ratified | opens the song 1-361 introduces with «запѣлъ:», a verse block set in with no first-line indent of its own (the editor, 2026-12-23) |
+| 1-163 | fresh |  | ed | ed | opens note 14 (стр. 44), indented; 1-162 closes note 13 with a full stop. The measured flush is the speck in the left margin before 14 (the editor, 2026-12-23) |
+| 1-362 | fresh |  | ed | ed | opens the song 1-361 introduces with «запѣлъ:», a verse block set in with no first-line indent of its own (the editor, 2026-12-23) |

@@ -384,6 +384,7 @@ def test_a_plural_action_has_a_corpus_form_unless_declared_otherwise(parser_surf
 # Actions whose empty invocation is a cheap default and not a sweep of the corpus.
 STAR_WITHOUT_ALL_OK = {
     ("verbs", "show"): "lists the action names; touches no store",
+    ("ruling", "review"): "refused: it takes named rows or a --round",
     ("find", "authority"): "lists edition/authorities.json; walks no store",
 }
 

@@ -15,7 +15,8 @@ comes back on the page (`DEAD_COSTS` has the exceptions).
 Malformed tables raise rather than skip a row: a ruling silently dropped reads like a
 question nobody answered.
 
-A form of several words is a phrase (`phrases`). The rank the TEI carries follows `status`;
+A form of several words is a phrase (`phrases`). The rank the TEI carries follows `review`,
+which only the editor's yes raises;
 a model's row stands at `#llm` with no review coming (`docs/decisions.md`, "A model's
 language ruling stands"). A language ruling's `lang` is one of:
 
@@ -55,6 +56,15 @@ LANG_STATUSES = ("proposed", "ratified")
 #: The rank a ruling carries in the TEI. `validate` re-derives a `#gt` from this store
 #: on every run.
 LANG_RANK = {"proposed": "#llm", "ratified": "#gt"}
+
+
+#: What `review` says of a row only the checks every row must pass have looked at.
+UNREAD = "mz"
+
+
+def status_of(row: dict) -> str:
+    """Whether the editor has said yes to a row, which alone raises its rank on the page."""
+    return "ratified" if row["review"] == "ed" else "proposed"
 
 
 class Malformed(ValueError):
@@ -141,7 +151,7 @@ def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
     dead, which `tei rulings` reports. The printed string must stand once on its line:
     twice, and the row could mean either."""
     return {(ref_of_line(r["line"]), r["line"], r["printed"]):
-            Erratum(r["corrected"], r["status"], r["by"], r["note"])
+            Erratum(r["corrected"], status_of(r), r["by"], r["note"])
             for r in stored(root, "misprint")}
 
 
@@ -170,7 +180,7 @@ def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transpo
     the generator checks; a row whose lines are not is dead, and `tei rulings` says
     so."""
     return {(ref_of_line(r["first"]), r["first"], r["second"]):
-            Transposition(r["status"], r["by"], r["note"])
+            Transposition(status_of(r), r["by"], r["note"])
             for r in stored(root, "line_swap")}
 
 
@@ -205,7 +215,7 @@ def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence
     """`{(ref, line @ID, form): Occurrence}` from `rulings/entity_link.md`. A form that
     starts on one line and runs onto the next is keyed by the line it starts on."""
     return {(ref_of_line(r["line"]), r["line"], occurrence_form(r["form"])):
-            Occurrence(r["entity"], r["status"], r["by"], r["note"])
+            Occurrence(r["entity"], status_of(r), r["by"], r["note"])
             for r in stored(root, "entity_link")}
 
 
@@ -256,7 +266,7 @@ def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
     and the ruling applies to nothing, and the band asks again. A zone's own id is
     re-minted on every save and is no anchor."""
     return {(ref_of_line(r["first"]), r["first"], r["last"]):
-            BlockRuling(r["kind"], r["status"], r["by"], r["seen"])
+            BlockRuling(r["kind"], status_of(r), r["by"], r["seen"])
             for r in stored(root, "band")}
 
 
@@ -500,12 +510,12 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
     """Refuse a full row that cannot stand by itself, whoever reads or writes it."""
     def no(why: str) -> Malformed:
         return Malformed(f"{where}: {why}")
-    if r["status"] not in LANG_STATUSES:
-        raise no(f"status {r['status']!r} — one of {', '.join(LANG_STATUSES)}")
+    if not re.fullmatch(rf"{UNREAD}|ed|model:[^\s:|]+", r["review"]):
+        raise no(f"review {r['review']!r} — `{UNREAD}`, `model:NAME` or `ed`")
     if not MADE_BY.fullmatch(r["by"]):
         raise no(f"by {r['by']!r} — `ed`, or `model:NAME`")
-    if r["by"] == "ed" and r["status"] != "ratified":
-        raise no("a ruling by `ed` is a human's act, so ratified")
+    if r["by"] == "ed" and r["review"] != "ed":
+        raise no("a ruling by `ed` is a human's act, so reviewed by `ed`")
     for c in ("line", "first", "second", "last"):
         if c in r and not ref_of_line(r[c]):
             raise no(f"line {r[c]!r} does not say its page")
@@ -655,13 +665,13 @@ def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
 
     The form is the lexicon's identity — the exact surface form, NFD, case kept —
     so `Keˊlet` and `keˊlet` are two rulings, as they are two cards."""
-    return {r["form"]: (r["lang"], r["status"]) for r in stored(root, "language")}
+    return {r["form"]: (r["lang"], status_of(r)) for r in stored(root, "language")}
 
 
 def languages_here(root: Path = Path(".")) -> dict[tuple[str, str], tuple[str, str]]:
     """`{(line @ID, form): (lang, status)}` from `language_here.md`: a form ruled on one
     line apart from its own row. An `@ID` says its page and is the book's only one."""
-    return {(r["line"], r["form"]): (r["lang"], r["status"])
+    return {(r["line"], r["form"]): (r["lang"], status_of(r))
             for r in stored(root, "language_here")}
 
 
@@ -759,7 +769,8 @@ def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
         near=1, tick=tick)
 
 
-def gloss_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
+def gloss_pending(root: Path, refs: list[str], tick=None,
+                  waiting: list[str] | None = None) -> list[dict]:
     """The meanings nobody has given: every form with a language ruling that stands on
     `refs` and that neither its own dictionary row nor its word's says anything of, with
     every place it stands, as `language_pending` gives them, and its ruling's `lang`,
@@ -768,6 +779,9 @@ def gloss_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
 
     **Only a form whose ruling names a Tier-1 language is asked about**: the book
     glosses no `rôle` (`none`), nor `Hälfte` in a German title.
+
+    **Nor one whose language nobody has read over** (`review` still `mz`): a mistake there
+    would go into its meaning. Those that stand on `refs` are named in `waiting`.
 
     **By word, not by spelling.** A spelling's occurrences join its word's, each saying
     which `spelling` it is, so the word is glossed once. The word is listed even where
@@ -784,15 +798,19 @@ def gloss_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
         return (form in rows or (lid, form) in here) and meaning(said, form) is None
 
     from .generate import phrase_matcher
-    matcher = phrase_matcher({f: (r["lang"], r["status"]) for f, r in rows.items()
+    matcher = phrase_matcher({f: (r["lang"], status_of(r)) for f, r in rows.items()
                               if is_phrase(f) and meaning(said, f) is None})
     out: dict[str, dict] = {}
     for f in _occurrences(root, refs, wanted, near=2, tick=tick, phrases=matcher):
         head = headword(said, f["form"])
         r = rows.get(head) or rows.get(f["form"]) or here[
             next((o["line"], f["form"]) for o in f["occurrences"])]
+        if r["review"] == UNREAD:
+            if waiting is not None:
+                waiting.append(f["form"])
+            continue
         w = out.setdefault(head, {"form": head, "spellings": [], "occurrences": [],
-                                  "lang": r["lang"], "status": r["status"],
+                                  "lang": r["lang"], "status": status_of(r),
                                   "note": r["note"]})
         w["spellings"].append(f["form"])
         w["occurrences"] += [{**o, "spelling": f["form"]} for o in f["occurrences"]]
@@ -1337,7 +1355,7 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
             now = seen_now(root, table, r) if r["seen"] else ""
             if now and now != r["seen"]:
                 moved.append({"kind": table, "key": " ".join(key(table, r)),
-                              "ruled": r.get("ruling", ""), "status": r["status"],
+                              "ruled": r.get("ruling", ""), "status": status_of(r),
                               "seen": f"{r['seen']} -> {now}"})
     counts = {"hyphen": len(_hyphen_table(root)), "note_runover": len(note_runovers(root)),
               "language": len(languages(root)),

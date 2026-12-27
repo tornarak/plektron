@@ -59,7 +59,7 @@ L1, L2, L3, L4 = (f"mz_1-021_l1_{n}" for n in (1, 2, 3, 4))
 @pytest.mark.parametrize("rows,status,why", [
     ([(L1, L1)], "", "with itself"),
     ([(L1, L2)], "proposed", "a human's act"),
-    ([(L1, L2)], "maybe", "status"),
+    ([(L1, L2)], "maybe", "review"),
     ([(L1, L2), (L2, L3)], "", "transposed twice"),
 ])
 def test_a_malformed_row_raises(tmp_path, rows, status, why):

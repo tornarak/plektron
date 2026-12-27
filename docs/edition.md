@@ -2739,7 +2739,7 @@ of them forms set once.
 each with a copy in the book's `rulings/` that nobody edits: `language.md` rules a form wherever the book
 prints it, and `language_here.md` on one line, keyed by the line's ALTO `@ID`, for a form
 the book sets in two languages or one only its places can be ruled for. `by` says who
-made the row, `ed` or `model:NAME`; `status`, whether the editor has said yes. `lang` is a
+made the row, `ed` or `model:NAME`; `review`, who has read it over, `ed` being the editor's yes. `lang` is a
 `langs.py` code; or **several**, space-separated, for a form the book gives as a
 word of each (`taˊn˙ñɪtan`, which "both tribes call each other"), which the page
 writes as BCP-47's `mul` because `xml:lang` holds one tag; or **`und`**, the
@@ -2841,9 +2841,13 @@ over from glyphs. A form the reader cannot decide stays unjudged.
 **A round is one dispatch of readers.** The coordinator opens it (`ruling round ID --what`),
 sends every reader at once, each with its batch number, the round and the model it is, and
 when they are done reads their rows (`ruling list --round ID`) beside `ruling round ID
---audit`, puts right what is wrong with `ruling change`, records the check (`--checked-by`,
-how many rows were read and changed, what kept going wrong). A check raises no row's status. A round to try the
-readers out runs on a clone, which has a database of its own.
+--audit`, puts right what is wrong with `ruling change`, marks the rows it read
+(`ruling review`, singly or `--round ID`) and says what kept going wrong (`--faults`).
+**Every round is read over**, by a stronger model than its readers where there is one, on the
+editor's behalf; rounds on separate matters run side by side, and only a meaning waits, for
+its form's language to have been read. The rank on the page is not raised by it: that is the
+editor's (`ruling ratify`). A round to try the readers out runs on a clone, which has a
+database of its own.
 
 ### The address, and why it is not the key
 

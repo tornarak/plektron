@@ -2010,8 +2010,11 @@ numbers no caption gives, and the editor's notes in the English. **What two fact
 table**: a meaning is the form's, so it has one row a form and is not repeated beside every
 place the form is ruled.
 
-**A reader writes its own rows.** Who made a row and whether the editor has said yes are two
-columns, and no batch waits on a coordinator to copy it. An answer already there is never
+**A reader writes its own rows.** Who made a row and who has read it over are two columns
+(`by`; `review`: `mz`, a model, `ed`), and no batch waits on a coordinator to copy it. The
+reading over was first to be one record a round, and then a gate between rounds; the first
+could not say which rows were read, and the second would have queued the part that runs best
+side by side. An answer already there is never
 overwritten: the second reader is shown it.
 
 **Everything reads the database; the files are git's copy.** For a day it was the other way

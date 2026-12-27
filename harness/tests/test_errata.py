@@ -71,7 +71,7 @@ def test_a_row_whose_line_no_longer_prints_it_is_an_error(tmp_path):
 @pytest.mark.parametrize("cells,why", [
     ({"corrected": "teh lamp"}, "the correction is the printed text"),
     ({"by": "ed", "status": "proposed"}, "a human's act"),
-    ({"status": "maybe"}, "status"),
+    ({"status": "maybe"}, "review"),
     ({"corrected": ""}, "required"),
 ])
 def test_a_malformed_row_raises(tmp_path, cells, why):
