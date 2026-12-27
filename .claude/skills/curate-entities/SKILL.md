@@ -81,7 +81,7 @@ how much the entity matters. Decide in this order:
 |---|---|---|
 | `yes` | the corpus uses the form for this entity and nothing else. **Every hapax legomenon and every binomial is `yes`** | `Gulo gulo`, `Uweˊlen`, `carrion-flies` |
 | `once` | a generic, oft-set term with one referent in the store; links the first occurrence per page and leaves the rest bare | *reindeer*, *fungus*, *seaweed*, *moss* |
-| `no` | **genuine doubt only**: the form names this entity in some sentences and nothing the store holds in others. It costs a `<!-- entity candidate -->`, and a row of `rulings/entity_link.md` to answer it, on every page; spend it where no rule can decide, never as a default — and where the other sense is a thing the book names, mint it instead (below) | *black bear* on `taxon:ursus` |
+| `no` | **genuine doubt only**: the form names this entity in some sentences and nothing the store holds in others. It costs a `<!-- entity candidate -->`, and a row of `rulings/entity_link` to answer it, on every page; spend it where no rule can decide, never as a default — and where the other sense is a thing the book names, mint it instead (below) | *black bear* on `taxon:ursus` |
 
 **Every mode is a claim that the form names this entry somewhere in the book.** A
 form that only ever names something else — a tale's hero under the tale's entry, the

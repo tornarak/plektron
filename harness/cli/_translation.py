@@ -81,7 +81,7 @@ def register(cli):
     opt(p, "--by", required=True, metavar="WHO",
         help="`ed` for the editor's own, or `model:NAME` for a model's draft")
     opt(p, "--commit", is_flag=True,
-        help="write the database and rulings/editorial_note.md; report otherwise")
+        help="write the row; report otherwise")
 
 
 def _pages(a) -> list[str]:
@@ -205,13 +205,9 @@ def run_note(a) -> int:
 
     from .. import editorial
     from ..refs import norm_ref
-    from ..rulings_db import Unlevel
     try:
         rep = editorial.add(a.root, norm_ref(a.ref), a.src, a.after, a.text, a.by,
                             a.commit)
-    except Unlevel as e:
-        out(a, [{"error": str(e)}], "errors", heading=True)
-        return 1
     except ValueError as e:
         raise click.UsageError(str(e)) from e
     out(a, rep)

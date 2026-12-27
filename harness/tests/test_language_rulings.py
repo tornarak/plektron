@@ -1,6 +1,6 @@
 """Language rulings: a form's language from the store, nested apart from its glyphs.
 
-`rulings/language.md` rules a form, `language_here.md` one occurrence of it; an entity
+`rulings/language` rules a form, `rulings/language_here` one occurrence of it; an entity
 alias's language is the fallback. In the page's
 `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>` the outer rank is the
 language's and the inner the glyphs'; `validate` re-derives both. What goes into the
@@ -88,33 +88,19 @@ def test_a_form_ruled_not_foreign_is_set_as_text(tmp_path):
 
 @pytest.mark.parametrize("row", [
     "Uweˊlen | xx",          # not a langs.py code
-    "Uweˊlen",               # a cell short
     "Uweˊlen | ckt mul",     # `mul` stands alone, translingual
     "Uweˊlen | ckt und",     # `und` stands alone
     "Uweˊlen | ckt none",    # so does `none`
     "Uweˊlen | ckt ckt",     # a code twice
 ])
 def test_a_malformed_language_row_raises(tmp_path, row):
-    ruled(tmp_path, "language", row)
     with pytest.raises(rulings.Malformed):
-        rulings.languages(tmp_path)
+        ruled(tmp_path, "language", row)
 
 
-def test_a_form_ruled_twice_or_of_no_known_status_raises(tmp_path):
-    ruled(tmp_path, "language", "Uweˊlen | ckt", "Uweˊlen | kpy")
-    with pytest.raises(rulings.Malformed, match="ruled twice"):
-        rulings.languages(tmp_path)
-    ruled(tmp_path, "language", "Uweˊlen | ckt", status="maybe")
+def test_a_form_of_no_known_status_raises(tmp_path):
     with pytest.raises(rulings.Malformed, match="maybe"):
-        rulings.languages(tmp_path)
-
-
-def test_a_table_of_other_columns_is_refused(tmp_path):
-    ruled(tmp_path, "language", "Uweˊlen | ckt")
-    p = tmp_path / "rulings" / "language.md"
-    p.write_text(p.read_text().replace("lang", "tongue"))
-    with pytest.raises(rulings.Malformed, match="header"):
-        rulings.languages(tmp_path)
+        ruled(tmp_path, "language", "Uweˊlen | ckt", status="maybe")
 
 
 # --- validate re-derives the language's rank ---------------------------------
@@ -202,9 +188,8 @@ def test_a_gt_phrase_the_table_no_longer_ratifies_fails(tmp_path):
 
 
 def test_a_phrase_spaced_twice_is_refused(tmp_path):
-    ruled(tmp_path, "language", "Qoˊrên  vaˊɪrg̣ɪn | ckt")
     with pytest.raises(rulings.Malformed, match="one space"):
-        rulings.languages(tmp_path)
+        ruled(tmp_path, "language", "Qoˊrên  vaˊɪrg̣ɪn | ckt")
 
 
 # --- the pass: pending, and a reader's batch merged ---------------------------
@@ -223,7 +208,7 @@ def test_pending_skips_a_ruled_form_and_an_alias_language(tmp_path):
     stores(tmp_path, "1-021", BLOCKS)
     ruled(tmp_path, "language", "Uweˊlen | ckt")
     assert rulings.language_pending(tmp_path, ["1-021"]) == []
-    (tmp_path / "rulings" / "language.md").unlink()
+    ruled(tmp_path, "language")
     entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
     assert rulings.language_pending(tmp_path, ["1-021"]) == []
 

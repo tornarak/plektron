@@ -38,26 +38,6 @@ def test_the_scan_actually_reached_the_corpus(report):
         "edition/entities/ is out of scope — the store where the last drift appeared"
     assert any(s.startswith("gt/ocr/") for s in scoped), \
         "gt/ocr/ is out of scope — the store the NFD rule is chiefly about"
-    assert "rulings/language.md" in scoped and "rulings/hyphen.md" in scoped, \
-        "the ruling stores are out of scope — the language table held four precomposed rows " \
-        "while this sweep reported clean"
-
-
-def test_a_ruling_store_is_held_to_nfd_alone(tmp_path):
-    """A ruling names the marks it rules on: an erratum quoting a straight apostrophe or a
-    lookalike is evidence, not a defect."""
-    from harness.normalize import convert
-    (tmp_path / "project.json").write_text('{"stem": "chukchi"}', encoding="utf-8")
-    p = tmp_path / "rulings" / "misprint.md"
-    p.parent.mkdir(parents=True)
-    p.write_text("| 1-001 | l1 | it's  done | ê |\n", encoding="utf-8")
-    rep = scan(tmp_path)
-    assert [o["path"] for o in rep["nfd_offenders"]] == ["rulings/misprint.md"]
-    assert not [w for w in rep["lookalikes"] if w["path"] == "rulings/misprint.md"]
-    assert not [s for s in rep["spacing_offenders"] if s["path"] == "rulings/misprint.md"]
-    convert(tmp_path)
-    assert p.read_text(encoding="utf-8") == "| 1-001 | l1 | it's  done | e\u0302 |\n", (
-        "NFD applied, the double space and the straight apostrophe kept")
 
 
 def test_the_corpus_is_nfd(report):

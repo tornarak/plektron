@@ -2,16 +2,16 @@
 
 **A file holds only what nothing can derive**: an editor's note, and an editor's links to
 other forms. The pronunciation (`ipa.impute`), the attestations (`lookup.index`), the
-language (`rulings/language.md`) and the book's own gloss (`ids.glossary`) are derived on
+language (`rulings/language`) and the book's own gloss (`ids.glossary`) are derived on
 every load and must never be copied in, where they would go stale unseen. **A form with
 no file is not missing**: nobody has written about it, and its card renders in full from
 the derived half.
 
 **The identity is the exact surface form, NFD, and carries no language.** The book sets
 one word two ways (`Čeˊwɪn` on 1-042, `Čeˊwin` on 1-052, ruled a real ambiguity in
-`rulings/as_printed.md`); these are two entries, and `see:` may point one at the other
+`rulings/as_printed`); these are two entries, and `see:` may point one at the other
 without asserting they are one word. A language in the id would leave every form
-`rulings/language.md` has not ruled unaddressable.
+`rulings/language` has not ruled unaddressable.
 
 **A file is named by its form's address** (`addresses.lexicon_name`), the `<stem>-<hash8>`
 its card is served at, and `check` refuses any other name. Not by its typeable key: keys

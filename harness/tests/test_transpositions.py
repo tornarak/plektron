@@ -1,4 +1,4 @@
-"""`rulings/line_swap.md`: two lines the print sets the wrong way round.
+"""`rulings/line_swap`: two lines the print sets the wrong way round.
 
 The page keeps the print's order, each line in a `<seg type="transposed">`; a
 `<listTranspose>` gives the reading order at the row's rank; the reading view
@@ -63,9 +63,8 @@ L1, L2, L3, L4 = (f"mz_1-021_l1_{n}" for n in (1, 2, 3, 4))
     ([(L1, L2), (L2, L3)], "", "transposed twice"),
 ])
 def test_a_malformed_row_raises(tmp_path, rows, status, why):
-    _rule(tmp_path, *rows, status=status)
     with pytest.raises(rulings.Malformed, match=why):
-        rulings.transpositions(tmp_path)
+        _rule(tmp_path, *rows, status=status)
 
 
 def _errors(tmp_path: Path, doc: str) -> list[str]:

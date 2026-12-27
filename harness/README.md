@@ -29,8 +29,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `llm/ocr/` `llm/zones/` `llm/fig/` | published unreviewed, under the manifest's `*_publish` rulings only, and never ground truth (`readings.py`). Tracked | `ocr publish`, `zones publish`, `leaf publish` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
-| `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked, written out of the database and never edited; the workspace's holds `round.md` | every `ruling` write, `ruling files --write --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, `translation note --commit` |
-| `rulings/.dolt` | the rulings database, the workspace's (`rulings_db.py`). Not in git; the files above are its copy there. Every reader reads this, and those only where it is missing | `ruling add --commit`, `ruling change --commit`, `ruling withdraw --commit`, `ruling ratify --commit`, `ruling create --commit`, `ruling files --load --commit` |
+| `rulings/.dolt` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, `translation note --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
 | `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
 | `edition/translations/` | a non-English text's English at `#llm` | the translator agent |
@@ -456,7 +455,7 @@ pattern and **deliberately thin**: an entry holds an editor's note and nothing
 else, because the pronunciation, the attesting pages and the printed glosses are
 all derived on every load and a copy of one would go stale while still reading as
 an entry. The identity is the **exact surface form**, NFD, carrying no language —
-a form only becomes `ckt` when a `rulings/language.md` row says so, and an id
+a form only becomes `ckt` when a `rulings/language` row says so, and an id
 holding one would leave every unruled form unaddressable. A file is named by its form's address
 (`addresses.lexicon_name`), not by the form's `handle_key`: that key yields pairs
 differing only in case, one file apiece on a case-insensitive filesystem, and keys
@@ -587,7 +586,7 @@ creates: it is not the printed item number, since `1-100`'s item 4 holds two ter
 across it — and that fact lands on two elements, one per page, as `@part`: two
 independent bits (begins-before, runs-past) spelled as nothing/`I`/`M`/`F`. The
 generator writes it (`generate.seam_verdict`, `_mark_seams`) where the measured
-indent and the zone label agree, and from `rulings/page_join.md` where they do not.
+indent and the zone label agree, and from `rulings/page_join` where they do not.
 What stays here is the flow elements a seam marks, the neighbouring refs, and
 `tail()`, which `context` surfaces as `prev_tail` — the previous page's last element
 as *markup*, since a flattened excerpt loses the `@n` and `xml:lang` that are the
@@ -1204,8 +1203,8 @@ sent identical prompts must open at the same number, so a disagreement says some
 byte ahead of the shared block varied. Measurement; never gates.
 
 **`rulings.py`** — reading the rulings: one function a table over `stored`, which reads
-the database (`rulings_db.py`, whose `TABLES` has each one's columns and what it says) or,
-where there is none, a text's `rulings/<table>.md`. The whole database is one query and is
+the database (`rulings_db.py`, whose `TABLES` has each one's columns and what it says).
+Where there is none it raises: a page without its rulings is not a page. The whole database is one query and is
 kept until it changes, so ask as often as you like; inside `rulings_db.pinned` it is kept
 regardless. Key a cache of anything derived from a table on `rulings_db.digest`. A row is checked by itself (`check_row`) and beside
 the others (`clash`), by the same two whether it is read or written. A model's row enters at
@@ -1215,10 +1214,10 @@ anchor no longer resolves applies to nothing and the question returns; a malform
 table raises rather than drop a row. `dead` (`tei rulings`) lists those rows, by
 building every page with a `Consulted` collector, so the generator itself says
 which rulings it reached. A dead override is an error, because it does not ask
-again: it falls through to the form table's answer. `misprint.md` corrects the
+again: it falls through to the form table's answer. `rulings/misprint` corrects the
 source's own misprints, keyed by line `@ID` and printed string: the page
 keeps the print in `<sic>` beside the `<corr>` (`generate._errata_spans`), and a
-dead row is an error for the override's reason. `line_swap.md` says two consecutive lines are printed the wrong way round: the page keeps the print's order, each line in a `<seg>`, with a `<listTranspose>` giving the reading order (`generate._transpose_spans`), and the reading view sets them so (`tei_html.el_seg`). `entity_link.md` says what one
+dead row is an error for the override's reason. `rulings/line_swap` says two consecutive lines are printed the wrong way round: the page keeps the print's order, each line in a `<seg>`, with a `<listTranspose>` giving the reading order (`generate._transpose_spans`), and the reading view sets them so (`tei_html.el_seg`). `rulings/entity_link` says what one
 occurrence of an entity's form means where no rule may (an `auto: no` alias,
 several claimants, a form inside a longer native name): an entry, linked at the
 row's rank, or `none`, left bare. Keyed as an override is, by line `@ID`

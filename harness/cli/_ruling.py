@@ -1,5 +1,5 @@
 """`harness ruling` — the rulings database: who puts a row in, who says yes to it, and
-the files git holds (`harness/rulings_db.py`)."""
+where it is kept (`harness/rulings_db.py`)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -14,17 +14,19 @@ _TABLES = click.Choice(tuple(db.TABLES))
 
 def register(cli):
     g = group(cli, "ruling", "the rulings database: every judgement about the book, "
-              "each row saying who made it and who has read it over, and "
-              "the files git holds of them", section="The passes")
+              "each row saying who made it and who has read it over", section="The passes")
     commit = lambda p, what: opt(p, "--commit", is_flag=True, help=f"{what}; report otherwise")
     by = lambda p: opt(p, "--by", required=True, metavar="WHO",
                        help="whose rows these are: `model:NAME`, or `ed` for the editor's own, "
                        "which a dispatched agent never gives")
 
     p = action(g, "create", run_create,
-               help="make the workspace's database at rulings/.dolt, or add the tables it "
-               "lacks, and fill it from the files in git it has never seen. All a clone runs")
-    commit(p, "make and fill it")
+               help="fetch the workspace's database into rulings/.dolt from the git remote "
+               "`origin`, all a clone runs; make one where there is no remote; or bring one "
+               "that is there up to date")
+    opt(p, "--empty", is_flag=True,
+        help="make one with no rulings in it, for a new workspace whose remote has none")
+    commit(p, "fetch or make it")
 
     for name, fn, what in (
             ("add", run_add, "put a batch of new rows in, whole or not at all. The same answer "
@@ -77,7 +79,7 @@ def register(cli):
 
     p = action(g, "query", run_query,
                help="one SQL `select` over the rulings of every book: a table as in `ruling "
-               "list`, its columns those at the head of its file with `book` before them. A "
+               "list`, its columns those `ruling about` gives with `book` before them. A "
                "form is named by its key, `'{ke'let}'`, and answered by it")
     arg(p, "sql", metavar="SQL")
 
@@ -98,15 +100,18 @@ def register(cli):
         "people's name, and every quote more than three rows share. Questions, not verdicts")
     commit(p, "write the round")
 
-    p = action(g, "files", run_files,
-               help="the files git holds, against the database: which are behind it and which "
-               "were edited, row by row. Every write puts its own files out, so this is for "
-               "repairs: `--write` brings the files level, `--load` the database")
-    opt(p, "--write", is_flag=True, help="write out every file the database has gone on from")
-    opt(p, "--load", is_flag=True, help="take the rows of every file that was edited")
-    opt(p, "--force", is_flag=True,
-        help="with --write, write over a file that was edited, losing the edit")
-    commit(p, "write that side")
+    p = action(g, "about", run_about, help="what a table's rows judge, and what each column says")
+    arg(p, "table", type=_TABLES, required=False)
+
+    p = action(g, "push", run_push,
+               help="put the database, history and all, in the git remote `origin`, under a ref "
+               "no branch shows. The editor's to run, like any push")
+    commit(p, "push")
+
+    p = action(g, "pull", run_pull,
+               help="take in the rulings the git remote has and this database has not; where the "
+               "two rule one thing differently, nothing")
+    commit(p, "take them in")
 
 
 def _reported(a, rep: dict) -> int:
@@ -119,33 +124,32 @@ def _reported(a, rep: dict) -> int:
     return 1 if rep["errors"] else 0
 
 
-def _unlevel(a, fn) -> int:
-    """`fn`'s report; a file out of step with the database is a refusal, not a slip."""
-    try:
-        return _reported(a, fn())
-    except db.Unlevel as e:
-        out(a, [{"error": str(e)}], "errors", heading=True)
-        return 1
-
-
 def run_create(a) -> int:
     d = db.home(a.root)
-    there = (d / ".dolt").is_dir()
-    done, errors, stray = [], [], []
     if a.commit:
-        db.create(a.root)
-        done, errors = db.load(a.root, new=True, stray=stray)
-    out(a, {"database": str(d), "was_there": there, "files_loaded": 0 if errors else len(done),
-            "committed": a.commit})
-    return _loaded(a, errors, stray)
+        how = db.create(a.root, a.empty)
+    elif (d / ".dolt").is_dir():
+        how = "there"
+    else:
+        how = "fetched" if not a.empty and db.origin(a.root) else "empty"
+    out(a, {"database": str(d), "was": how, "committed": a.commit})
+    return 0
 
 
-def _loaded(a, errors: list[str], stray: list[str]) -> int:
-    if stray:
-        out(a, [{"row": s} for s in stray], "loaded, though its place is gone", heading=True)
-    if errors:
-        out(a, [{"error": e} for e in errors], "errors", heading=True)
-    return 1 if errors else 0
+def run_about(a) -> int:
+    for t in (a.table,) if a.table else db.TABLES:
+        out(a, {"table": t, "columns": " ".join(db.columns(t)), "about": db.TABLES[t].about})
+    return 0
+
+
+def run_push(a) -> int:
+    out(a, db.push(a.root, a.commit))
+    return 0
+
+
+def run_pull(a) -> int:
+    out(a, db.pull(a.root, a.commit))
+    return 0
 
 
 def _batch(a, change: bool) -> int:
@@ -154,7 +158,7 @@ def _batch(a, change: bool) -> int:
     def put() -> dict:
         rep = db.write(a.root, rows, a.by, a.round_, change, commit=a.commit and not errors)
         return {**rep, "errors": errors + rep["errors"]}
-    return _unlevel(a, put)
+    return _reported(a, put())
 
 
 def run_add(a) -> int:
@@ -166,18 +170,18 @@ def run_change(a) -> int:
 
 
 def run_withdraw(a) -> int:
-    return _unlevel(a, lambda: db.withdraw(a.root, a.table, list(a.names), a.by, a.commit))
+    return _reported(a, db.withdraw(a.root, a.table, list(a.names), a.by, a.commit))
 
 
 def run_review(a) -> int:
     if bool(a.names) == bool(a.round_):
         raise click.UsageError("name the rows of a TABLE, or a --round")
-    return _unlevel(a, lambda: db.review(a.root, a.by, a.table or "", list(a.names), a.round_,
+    return _reported(a, db.review(a.root, a.by, a.table or "", list(a.names), a.round_,
                                          a.commit))
 
 
 def run_ratify(a) -> int:
-    return _unlevel(a, lambda: db.ratify(a.root, a.table, list(a.names), a.commit))
+    return _reported(a, db.ratify(a.root, a.table, list(a.names), a.commit))
 
 
 def run_list(a) -> int:
@@ -225,25 +229,3 @@ def run_round(a) -> int:
             cells[c] = prose(a, cells[c], f"--{c}")
     out(a, db.set_round(a.root, a.id, commit=a.commit, **cells))
     return 0
-
-
-def run_files(a) -> int:
-    if a.write and a.load:
-        raise click.UsageError("--write and --load go opposite ways; name one")
-    if a.force and not a.write:
-        raise click.UsageError("--force goes with --write")
-    errors, stray = [], []
-    if a.load:
-        done, errors = db.load(a.root, commit=a.commit, stray=stray)
-    elif a.write:
-        try:
-            done = db.write_files(a.root, a.force, commit=a.commit)
-        except db.Unlevel as e:
-            done, errors = [], [str(e)]
-    else:
-        files, rows = db.differences(a.root)
-        out(a, files, "files")
-        out(a, rows, "rows")
-        return 1 if files else 0
-    out(a, {"files": done, "committed": bool(a.commit and done and not errors)}, "wrote")
-    return _loaded(a, errors, stray)

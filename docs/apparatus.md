@@ -135,7 +135,7 @@ the box turned out to be dirt the segmenter had boxed, and it was withdrawn by a
 human. Had it been an error the page would have been ungateable until someone
 did that — which is the same act, extracted under duress and at the wrong moment.
 
-### `rulings/figure_number.md`: where a printer beat the derivation
+### `rulings/figure_number`: where a printer beat the derivation
 
 Two rules stand between a picture and its printed number. `refs.figure_number`
 reads the number off the caption, and the pairing decides from the page's geometry
@@ -448,7 +448,7 @@ goes stale.
 **The store was `ed/` when the argument above was written, and the rename to
 `edition/` does not touch it.** What changed is the axis the folder is named on:
 `#ed` is a *rank* and lives in `@resp`, where it also covers rulings a reader
-never sees (`rulings/as_printed.md`), while the folder holds a *layer* — what
+never sees (`rulings/as_printed`), while the folder holds a *layer* — what
 is served. A retouched crop is both, which is why it did not move.
 `docs/edition.md` owns the layer; this file keeps the figure track.
 

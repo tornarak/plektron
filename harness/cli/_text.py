@@ -26,7 +26,7 @@ def register(cli):
     p = action(g, "hyphens", run_hyphens,
                help="the words a line end broke whose hyphen nothing has settled, each "
                "with how the project's books print its two halves elsewhere: the "
-               "evidence for a row in rulings/hyphen.md. Writes nothing")
+               "evidence for a row in rulings/hyphen. Writes nothing")
     refs_arg(p, all_="every page with a text")
     p = action(g, "expand", run_expand,
                help="turn the names in a file edited by hand into the forms they name: "

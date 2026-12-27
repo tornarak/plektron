@@ -1,4 +1,4 @@
-"""Block rulings: what a `MainZone-Other` band is, answered in `rulings/band.md`.
+"""Block rulings: what a `MainZone-Other` band is, answered in `rulings/band`.
 
 A ruling is keyed by the band's first and last line `@ID`, carries the `seen`
 hash of what it was ruled on, and names who proposed it. The generator writes
@@ -90,16 +90,8 @@ BAND = {"first": "mz_1-021_l1", "last": "mz_1-021_l2", "seen": "0123456789"}
     ({"seen": ""}, "required"),
 ])
 def test_a_malformed_band_row_raises(tmp_path, cells, why):
-    _rule(tmp_path, **{"a": BAND, **cells})
     with pytest.raises(rulings.Malformed, match=why):
-        rulings.blocks(tmp_path)
-
-
-def test_a_band_ruled_twice_raises(tmp_path):
-    row = "mz_1-021_l1 | mz_1-021_l2 | quote | 0123456789"
-    ruled(tmp_path, "band", row, row.replace("quote", "p"))
-    with pytest.raises(rulings.Malformed, match="twice"):
-        rulings.blocks(tmp_path)
+        _rule(tmp_path, **{"a": BAND, **cells})
 
 
 @pytest.mark.parametrize("held", ["as-printed", "in-place"])
@@ -205,7 +197,7 @@ def _opening(tmp_path: Path) -> dict:
 @pytest.mark.parametrize("kind", ["quote", "paraphrase", "p", "attribution"])
 def test_a_page_opening_on_a_ruled_flow_band_has_no_label_witness(tmp_path, kind):
     """The label of the paragraph below the band says nothing about the gap. Ruled as
-    flow, the band may be a continuation, so the gap waits for `rulings/page_join.md`.
+    flow, the band may be a continuation, so the gap waits for `rulings/page_join`.
     `3-055` is such a page."""
     a = _opening(tmp_path)
     assert gen.seam_verdict("1-021", tmp_path) == ("fresh", "label")

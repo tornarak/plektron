@@ -151,7 +151,7 @@ _CURLY_POSSESSIVE = re.compile("\u2019s$")
 def prose_cut(root: Path = Path(".")) -> Callable[[str], str]:
     """A token without the English the print attached to it, in every text: the curly `’s`
     of `Kereˊtkun’s`, and the half of `keˊlᴇ-husband` that a row of
-    `rulings/compound.md` names as not native.
+    `rulings/compound` names as not native.
 
     **One cut for every reader of a native form**: `tier1_terms` draws the page's spans
     with it and `stemmer` gives it to the corpus walk the lexicon is built from, and the
@@ -947,7 +947,7 @@ def gt_conflicts(root: Path = Path("."),
 
     A conflict in a proposal records a **reader's** disagreement; one in `gt/ocr/` is a
     claim about the **corpus**, either a keying slip to repair or the book setting one
-    word two ways. Only the second can be ruled on, in `rulings/as_printed.md`.
+    word two ways. Only the second can be ruled on, in `rulings/as_printed`.
 
     Over `gt/ocr/` alone, never a machine-read page, whose spellings nobody keyed. Ruled
     rows are **kept and flagged**, never dropped.

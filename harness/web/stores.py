@@ -614,8 +614,7 @@ def _not_native(root: str, _key: bytes) -> frozenset[str]:
 def _ruled(root: Path, *tables: str) -> bytes:
     """The part of a key that says what this book's rulings of `tables` are now."""
     from .. import rulings_db
-    return b"".join(rulings_db.digest(Path(root), t)
-                    or stamp([Path(root) / "rulings" / f"{t}.md"]) for t in tables)
+    return b"".join(rulings_db.digest(Path(root), t) for t in tables)
 
 
 def _dictionary_roots(root: Path) -> list[Path]:
@@ -833,7 +832,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
     """One page's HTML, memoised on the page and on every other file that decides its
     bytes: the ToC (a `<milestone>` carries an id, and its words come from
     `edition/toc.json`), the page's translation and editor's notes, the counterpart
-    table, the lexicon notes, the entities, and `dictionary.md`. `base` is in
+    table, the lexicon notes, the entities, and `rulings/dictionary`. `base` is in
     the key too, since every link names the mount.
 
     **Never the figure geometry**, which the route joins (see `_render`).

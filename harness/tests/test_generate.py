@@ -291,7 +291,7 @@ def _ruled_runover(tmp_path: Path, line: str) -> None:
 
 
 def test_a_note_ruled_a_runover_is_no_longer_asked_about(tmp_path):
-    """`rulings/note_runover.md` is keyed by the note's first line."""
+    """`rulings/note_runover` is keyed by the note's first line."""
     blocks = [("MainZone-P", lines_at(["Body text.¹"])),
               ("MarginTextZone-Notes",
                lines_at(["Jackson, II, p. 17.", "¹ A real one."], 245))]
@@ -785,7 +785,7 @@ def _asked_lines(doc: str) -> list[str]:
 
 
 def test_an_occurrence_ruling_links_the_animal_and_leaves_the_verb_bare(tmp_path):
-    """*bear* is `auto: no`. A row of `rulings/entity_link.md` links it at the row's
+    """*bear* is `auto: no`. A row of `rulings/entity_link` links it at the row's
     rank, or `none` leaves it bare, and neither asks again."""
     from harness import rulings
     from harness.validate import validate
@@ -1464,22 +1464,30 @@ def test_an_english_possessive_stays_outside_the_tier1_span(tmp_path):
 
 def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "",
           note: str = "") -> None:
-    """One of the rulings database's files, whole: each row its key and answer cells. A
-    model's row, `proposed`, has been read over by a coordinator."""
-    from harness.rulings_db import columns
-    cols = columns(table)
+    """One table of a fixture's rulings, whole: each row its key and answer cells. A model's
+    row, `proposed`, has been read over by a coordinator. Held to what the database would
+    take, which the fixture has none of (`conftest.RULED`)."""
+    from conftest import RULED
+
+    from harness import rulings, rulings_db
+    from harness.layout import stem
+    cols = rulings_db.columns(table)
     status = status or ("ratified" if by == "ed" else "proposed")
-    tail = f"{by} | {({'ratified': 'ed', 'proposed': 'model:c'}).get(status, status)} | {note}"
-    d = root / "rulings"
-    d.mkdir(parents=True, exist_ok=True)
-    (d / f"{table}.md").write_text(nfd("\n".join(
-        ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols),
-         *(f"| {r} | {tail} |" for r in rows)]) + "\n"), encoding="utf-8")
+    tail = [by, {"ratified": "ed", "proposed": "model:c"}.get(status, status), note]
+    got = [dict(zip(cols, [nfd(c.strip()) for c in [*r.split("|"), *tail]], strict=True))
+           for r in rows]
+    for r in got:
+        rulings.check_row(table, table, r)
+    if why := rulings.clash(table, got):
+        raise rulings.Malformed(f"{table}: {why}")
+    d = rulings_db.home(root)
+    was = RULED.get(d)
+    RULED[d] = rulings_db.Copy(b"", {**(was.rows if was else {}), (table, stem(root)): got}, [])
 
 
 def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
     """`keˊlᴇ-husband` is one printed token and half English; a row of
-    `rulings/compound.md` names the English half. A `none` row records a
+    `rulings/compound` names the English half. A `none` row records a
     compound read as wholly native (`lɪˊê-ran`, "house"), and takes it off the
     candidate list."""
     from harness import rulings

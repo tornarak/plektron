@@ -408,7 +408,7 @@ class TestBlockKinds:
         r = Report()
         _rule_block_kinds(page(f"<pb n='1'/><quote resp='{ADOPTED}'><p>Q.</p></quote>"),
                           q, None, r, False)
-        assert "rulings/band.md" in only(r)
+        assert "rulings/band" in only(r)
 
 
 class TestErrata:
@@ -450,7 +450,7 @@ class TestPhrases:
         r = Report()
         _rule_phrases(page(f"<pb n='1'/><p><phr resp='{ADOPTED}'>a b</phr></p>"),
                       q, None, r, False)
-        assert "language.md" in only(r)
+        assert "rulings/language" in only(r)
 
     def test_a_ratified_phrase_holding_an_erratum_reads_as_printed(self, tmp_path):
         """The row matched the print, so the phrase is read without the erratum's

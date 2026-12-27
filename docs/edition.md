@@ -17,7 +17,7 @@ The store holds what is served to a reader, and that is the whole of its
 membership test. It is **not** the set of files carrying `#ed`.
 
 The two look identical until they diverge, and they diverge in one direction
-only: an editor's ruling that never reaches a reader. `rulings/as_printed.md`
+only: an editor's ruling that never reaches a reader. `rulings/as_printed`
 rules a keying ambiguity real, `config/lexicon_extra.txt` accounts for a coinage no
 dictionary carries — both are a human's own act, both are `#ed`, and neither is
 anything a reader is shown. Neither sits here.
@@ -563,7 +563,7 @@ are mechanical:
 Everything failing the second or third is still surfaced — as an `<!-- entity
 candidate -->` comment in the generated page and a row in `tei context` — and the
 comment names what answers it: `entity ratify` for an unaudited entry, else a row
-of `rulings/entity_link.md` against its line, naming the entry or `none`, which
+of `rulings/entity_link` against its line, naming the entry or `none`, which
 links at the row's rank. What is refused is the *silent* link. **Failing the
 first is not a question any more: it is a link to the form's disambiguation**,
 below.
@@ -1030,7 +1030,7 @@ run-in depths in small caps and italics.
 | amend an existing entry | a human | by hand, or the browser |
 | name a form in any of these | whoever writes | its key, `{key}`; after an edit by hand, `text expand FILE --commit` |
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
-| rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link.md`: `#llm` while `proposed`, `#gt` once ratified |
+| rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link`: `#llm` while `proposed`, `#gt` once ratified |
 
 **An entity is ratified once; its aliases per text.** Whether `river:kolyma` is the Kolyma is one fact, whichever book is open, so `- status:` is the workspace's. What a form means is a fact about a book, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, ratified for that text by its own `- status:` line. `entities.for_text` hands each text the shared rows and its own, its own at the table's status and never above the entity's; another text's table is not there at all. So a new text starts with only the shared forms licensed, and `entity ratify` run from it ratifies the entity and that text's table in one act. A form stands in one table of a card: a form two texts share is one row, in `## aliases`. This replaced a status line naming its texts (`ratified chukchi`), which made the *identity* per text and so ratified every row of a card at once: from the *Materials*, licensing «Колыма» [the Kolyma] would have licensed `place:paren`'s «Парень» [lad] with it. On 2026-12-24 every card's rows went to `## aliases: chukchi` en bloc, the store being *The Chukchee*'s; the four cards ratified for both texts kept theirs in `## aliases`.
 
@@ -1166,7 +1166,7 @@ inside a page is marked span by span, on its `@resp`.
 dashed underline. `#llm` gets a dashed frame and a fill, because a reader who
 cannot tell the two apart will trust a model's guess as much as a checked list.
 A band a model set is framed whole and badged *proposed*: a structure patch's
-elements share one frame by their `@source`, and a `rulings/band.md` block has
+elements share one frame by their `@source`, and a `rulings/band` block has
 a frame of its own. Ratifying the patch or the row removes the frame. **A
 language span is the exception**. It is titled with its language ("Chukchi-language
 text") and unframed at any rank, because no row-by-row review of the language
@@ -1255,7 +1255,7 @@ firewall forbids. With one store there is nothing for a view to blend.
 
 **Attestations come from the page's ruled languages.** An attestation says a
 form was read in a language on a page; that language is a row in
-`rulings/language.md`, at its rank, joined into every page by the
+`rulings/language`, at its rank, joined into every page by the
 generator.
 
 ### The index is the Contents, with the rest of the binding between
@@ -1638,7 +1638,7 @@ printed list poses, and each is **omitted rather than guessed** where it cannot.
   links for it. A number resolving to more than one zone still prints plain,
   since choosing among a collision's candidates would invent the answer the
   collision is reporting. **All 302 resolve** — three of them through
-  `rulings/figure_number.md`, the table `docs/apparatus.md`
+  `rulings/figure_number`, the table `docs/apparatus.md`
   describes, because the leaves that defeat the derivation are the printer's
   oddities and not rules waiting to be widened. This is emphatically **not** the LoI reconciliation
   `plektron-wbo` defers — it links, and it gates nothing.
@@ -2179,7 +2179,7 @@ shape `entities.match` is held to for the same reason.
 `1-033` sets `(Lhê-qoˊya-` at the end of one line and `yo-yêˊᵋḷhɪn).` at the
 start of the next. The page and the lexicon both take their words from the one text
 (`docs/text.md`), so the form is one handle on the line it starts on, and no half of
-it is offered anywhere. **Its hyphen is `rulings/hyphen.md`'s to settle**: closed
+it is offered anywhere. **Its hyphen is `rulings/hyphen`'s to settle**: closed
 under `close`, whole under `keep`, and as printed where nobody has ruled. Marking the
 word native says nothing about the hyphen, which stays recorded as unsettled (the
 word's `join` is `tier1`). Until 2026-12-26 an unruled break got no handle at all, and
@@ -2692,7 +2692,7 @@ lines it occurs on, captions included.
 things follow, both wanted. A form only becomes `ckt` when a ruling says so, so
 an id holding a language would leave every unruled form unaddressable. And
 the book sets one word two ways — `Čeˊwɪn` on 1-042, `Čeˊwin` on 1-052, ruled a
-real ambiguity in `rulings/as_printed.md` — where a headword scheme would have
+real ambiguity in `rulings/as_printed` — where a headword scheme would have
 to pick a side, which is exactly what that ruling says not to do. Here they are
 two entries, and `see:` may point one at the other without claiming they are one
 word. The inverse of `see:` is derived at render time, as `contains` is: a
@@ -2736,8 +2736,8 @@ a pass"). Asked per page it was 2,997 questions on 492 pages (2026-12-17), most
 of them forms set once.
 
 **The rulings are the book's**, four tables of the rulings database (`harness ruling`),
-each with a copy in the book's `rulings/` that nobody edits: `language.md` rules a form wherever the book
-prints it, and `language_here.md` on one line, keyed by the line's ALTO `@ID`, for a form
+`rulings/language` rules a form wherever the book
+prints it, and `rulings/language_here` on one line, keyed by the line's ALTO `@ID`, for a form
 the book sets in two languages or one only its places can be ruled for. `by` says who
 made the row, `ed` or `model:NAME`; `review`, who has read it over, `ed` being the editor's yes. `lang` is a
 `langs.py` code; or **several**, space-separated, for a form the book gives as a
@@ -2748,7 +2748,7 @@ nobody has looked; or `none` for a form that is not foreign at all — `Döring`
 whose diaeresis the detector rightly fires on. The form is the lexicon's own
 identity, exact and NFD. `lexicon check` gates them.
 
-**What a form means is a table of its own**, `dictionary.md`, one row a form. `gloss` is
+**What a form means is a table of its own**, `rulings/dictionary`, one row a form. `gloss` is
 the page's words for the form, copied as printed:
 one piece bare (`rich in reindeer`), several with the page's own marks round each
 so they stay apart (`“people,” “folk”`), pieces the page gives apart joined by `…`.
@@ -2760,7 +2760,7 @@ round the form: whose self-name, which month, a man's name, a root. Where the gl
 suffices it is blank, except that a Russian gloss always takes its English there,
 the editor reading no Russian. A form is **glossed** when either is filled. The dog-driving
 calls of 1-147 (`Ho`, `Tax`), English words elsewhere, have a meaning here and their
-language only in `language_here.md`.
+language only in `rulings/language_here`.
 
 **A sound word's description opens with its kind**: `interjection:`,
 `onomatopoeia:` or `vocable:`, then what it expresses or imitates, never the scene
@@ -2785,7 +2785,7 @@ found by its words in order over the page's lines, on the line it opens.
 card sets its gloss in quotes and its description after, its own where its row
 says anything and its word's where not (`rulings.meaning`), tagged `#llm`
 at every rank, with the word it is a spelling of and the word's other spellings. A page's link and a phrase's span carry the same line on hover
-(`rulings.gloss_line`); the page render is keyed on `dictionary.md`, so a change to it
+(`rulings.gloss_line`); the page render is keyed on `rulings/dictionary`, so a change to it
 re-renders rather than serving a stale gloss.
 
 **A spelling that is another spelling of a word names it, in the same table.**
@@ -2795,7 +2795,7 @@ chain, and the variant is glossed by its word's gloss. It is one word set two wa
 not two words meaning the same (`Leˊutti`, `Naˊs˙kut`). It does not say which
 spelling is right: the headword is whichever the book uses most or glosses, and
 the editor's ruling that `Čeˊwɪn` / `Čeˊwin` is a real two-way spelling
-(`rulings/as_printed.md`) stands beside it. The gloss pass asks by word, both
+(`rulings/as_printed`) stands beside it. The gloss pass asks by word, both
 spellings' lines under the headword.
 
 **A meaning is `#llm`, whatever its language's row carries.** Nobody proofreads the

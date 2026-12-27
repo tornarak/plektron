@@ -1,5 +1,5 @@
 """The rulings database (`harness/rulings_db.py`): what goes in, what is refused, and that
-the files in git and the database hold the same rows."""
+it goes to the git remote and back whole."""
 from __future__ import annotations
 
 import json
@@ -142,11 +142,9 @@ def test_a_spelling_that_repeats_its_words_gloss_is_blanked_without_a_word(book,
 def test_a_word_with_no_meaning_yet_may_stand_for_its_spellings(book, capsys):
     head = "| form | word | gloss | description | note |\n"
     assert add(book, SPIRITS, head + "| ke'let | | | | |\n| Ke'let | ke'let | | | |") == 0
-    assert run(book, "files", "--write", "--commit") == 0
-    p = book / "rulings" / "dictionary.md"
-    p.write_text(p.read_text(encoding="utf-8").replace(
-        nfd("| keˊlet |  |"), nfd("| keˊlet | Keˊlet |")), encoding="utf-8")
-    assert run(book, "files", "--load", "--commit") == 1
+    capsys.readouterr()
+    assert run(book, "change", batch(book, head + "| ke'let | Ke'let | | | |"), "--by", A,
+               "--commit") == 1
     assert "itself a spelling" in capsys.readouterr().out
 
 
@@ -266,7 +264,6 @@ def test_each_of_the_other_tables_takes_a_batch(two):
     assert one(two, "hyphen")["ruling"] == "keep"
     for table in db.FINGERPRINTED:
         assert len(one(two, table)["seen"]) == 10, table
-    assert run(two, "files", "--write", "--commit") == 0
     assert rulings.errata(two) and rulings.transpositions(two) and rulings.blocks(two)
     assert rulings.hyphens(two) == {"to-day": False} and rulings.seams(two)["1-021"]
     assert rulings.note_runovers(two) and rulings.occurrences(two)
@@ -306,7 +303,7 @@ def test_a_ruling_whose_text_has_moved_is_listed_until_it_is_made_again(two):
     from harness.text import book
     row = "| first | second | note |\n| mz_1-021_l1_1 | mz_1-021_l1_2 | |"
     moved = lambda: [m["kind"] for m in rulings.dead(two, ["1-020", "1-021"])["moved"]]
-    assert add(two, row) == 0 and run(two, "files", "--write", "--commit") == 0
+    assert add(two, row) == 0
     assert moved() == []
     alto = next((two / "gt" / "ocr").glob("*1-021.xml"))
     alto.write_text(alto.read_text().replace("in the spring", "in the autumn"))
@@ -314,15 +311,15 @@ def test_a_ruling_whose_text_has_moved_is_listed_until_it_is_made_again(two):
     assert moved() == ["line_swap"]
     assert add(two, row, by="model:b") == 0 and moved() == ["line_swap"]   # no new answer
     assert run(two, "change", batch(two, row), "--by", "model:b", "--commit") == 0
-    assert run(two, "files", "--write", "--commit") == 0 and moved() == []
+    assert moved() == []
 
 
-def test_the_editors_single_rulings_write_their_file(two):
-    """`tei erratum`, `transpose` and `seam`: the row, ratified, and its file at once."""
+def test_the_editors_single_rulings_go_in_at_once(two):
+    """`tei erratum`, `transpose` and `seam`: the row, ratified."""
     tei = lambda *argv: main(["tei", *argv, "--root", str(two)])
     say = ["erratum", "1-020", "--printed", "teh", "--line", "mz_1-020_l1_1", "--corrected"]
     assert tei(*say, "the") == 0
-    assert not (two / "rulings" / "misprint.md").exists()              # only shown
+    assert not rulings.errata(two)                                     # only shown
     assert tei(*say, "the", "--commit") == 0
     assert tei(*say, "ten", "--commit") == 0                           # ruled again
     (e,) = rulings.errata(two).values()
@@ -332,15 +329,6 @@ def test_the_editors_single_rulings_write_their_file(two):
     pair = ["--first", "mz_1-021_l1_1", "--second", "mz_1-021_l1_2"]
     assert tei("transpose", "1-021", *pair, "--commit") == 0
     assert list(rulings.transpositions(two)) == [("1-021", *pair[1::2])]
-
-
-def test_a_single_ruling_stops_at_a_file_edited_by_hand(two, capsys):
-    seam = ["tei", "seam", "1-021", "--fresh", "--note", "x", "--commit", "--root", str(two)]
-    assert main(seam) == 0
-    p = two / "rulings" / "page_join.md"
-    p.write_text(p.read_text().replace("| fresh |", "| continues |"))
-    assert main(seam) == 1
-    assert "not as the database last wrote it" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("table, batch_, name", [
@@ -415,116 +403,106 @@ def test_only_ed_or_a_named_model_may_be_the_maker(book):
     assert run(book, "add", batch(book, UWELEN), "--by", "model:", "--commit") == 2
 
 
-def test_the_files_hold_every_row_and_load_back(book, capsys):
-    # Its place is looked for in the text, which is built with the rulings.
-    here = "| line | form | note |\n| mz_1-021_l1_1 | Uwe'len | as he has it |"
-    assert add(book, SPIRITS, UWELEN, MEANS, here) == 0
-    assert run(book, "files") == 0                         # each write writes its files
-    text = (book / "rulings" / "language.md").read_text(encoding="utf-8")
-    assert nfd("| Uweˊlen | ckt | model:a | mz |") in text
-    before = {t: db.read(book, t) for t in db.TABLES}
-    shutil.rmtree(db.home(book) / ".dolt")                 # a clone: the files alone
-    assert run(book, "create", "--commit") == 0            # filled as it is made
-    assert {t: db.read(book, t) for t in db.TABLES} == before
-    assert run(book, "files") == 0
-
-
-def test_every_write_brings_its_own_files_level(book):
-    level = lambda: run(book, "files") == 0
-    text = lambda t: (book / "rulings" / f"{t}.md").read_text(encoding="utf-8")
-    assert run(book, "round", "r1", "--what", "a trial", "--commit") == 0 and level()
-    assert "| r1 | a trial |" in (db.home(book) / "round.md").read_text(encoding="utf-8")
-    assert add(book, SPIRITS, UWELEN, MEANS) == 0 and level()
-    assert "| spirits |" in text("dictionary")
-    assert run(book, "change", batch(book, UWELEN.replace("ckt", "ypk")), "--by", A,
-               "--commit") == 0 and level()
-    assert nfd("| Uweˊlen | ypk |") in text("language")
-    assert run(book, "ratify", "language", "Uwe'len", "--commit") == 0 and level()
-    assert "| model:a | ed |" in text("language")
-    assert run(book, "withdraw", "dictionary", "Ke'let", "ke'let", "--by", A,
-               "--commit") == 0 and level()
-    assert "| form |" not in text("dictionary")            # its last rows are gone
-
-
-def test_nothing_is_put_in_a_file_without_commit_or_by_a_refused_batch(book):
-    assert run(book, "add", batch(book, UWELEN), "--by", A) == 0
-    assert add(book, SPIRITS, UWELEN.replace("ckt", "chukchee")) == 1
-    assert not (book / "rulings" / "language.md").exists()
-
-
-def test_a_write_cut_off_before_its_file_is_made_good_by_the_next(book, monkeypatch):
-    """The database first, then the file: so a file is behind, never taken for an edit."""
-    def cut(*_a, **_k):
-        raise OSError("killed")
-    with monkeypatch.context() as m:
-        m.setattr(db, "write_atomic", cut)
-        with pytest.raises(OSError):
-            db.write(book, {"language": [{"form": "x", "lang": "ckt", "note": ""}]}, A)
-    assert [f["state"] for f in db.differences(book)[0]] == ["behind"]
+def test_making_the_tables_a_database_lacks_leaves_the_rest(book):
     assert add(book, UWELEN) == 0
-    assert run(book, "files") == 0
-
-
-def test_making_the_tables_a_database_lacks_loads_their_files_and_no_edit(book):
-    assert add(book, UWELEN, SPIRITS, MEANS) == 0
     with db._alone(book) as d:
-        db._sql(d, "drop table dictionary; delete from `written` where file like "
-                   "'%dictionary.md'; call dolt_commit('-Am', 'an older database');")
-    p = book / "rulings" / "language.md"
-    p.write_text(p.read_text(encoding="utf-8").replace("ckt", "ypk"), encoding="utf-8")
+        db._sql(d, "drop table hyphen; call dolt_commit('-Am', 'an older database');")
+    with pytest.raises(db.DbError, match="ruling create"):
+        rulings.languages(book)
     assert run(book, "create", "--commit") == 0
-    assert len(db.read(book, "dictionary")) == 2
-    assert {r["lang"] for r in db.read(book, "language")} == {"ckt"}
+    assert db.read(book, "hyphen") == [] and len(db.read(book, "language")) == 1
 
 
-def test_a_database_that_cannot_be_filled_says_so(book, capsys):
+def test_a_key_in_another_form_of_unicode_is_the_same_key(book):
+    row = lambda f: {"language": [{"form": f, "lang": "ckt", "note": ""}]}
+    assert db.write(book, row("\u00ea"), A)["new"] == 1
+    assert db.write(book, row("e\u0302"), A)["same"] == 1
+    assert list(rows(book, "language")) == ["e\u0302"]
+
+
+# --- the copy in the git repository ------------------------------------------------------
+
+def git(at: Path, *argv: str) -> str:
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                           *argv], cwd=at, check=True, capture_output=True, text=True).stdout
+
+
+@pytest.fixture
+def shared(book: Path, tmp_path_factory) -> tuple[Path, Path]:
+    """The book in a git repository with a remote, and a clone of it elsewhere."""
+    top, at = book.parent, tmp_path_factory.mktemp("remote")
+    git(at, "init", "-q", "--bare", "hub.git")
+    (top / ".gitignore").write_text(".dolt/\n")
+    for argv in (["init", "-q"], ["add", "."], ["commit", "-qm", "x"],
+                 ["remote", "add", "origin", str(at / "hub.git")],
+                 ["push", "-q", "origin", "HEAD"]):
+        git(top, *argv)
+    git(at, "clone", "-q", "hub.git", "clone")
+    return book, at / "clone" / "one"
+
+
+def test_a_clone_fetches_the_rulings_with_their_history(shared, capsys):
+    book, clone = shared
+    assert add(book, UWELEN, SPIRITS, MEANS) == 0
+    assert run(book, "ratify", "language", "Uwe'len", "--commit") == 0
+    branch = git(book, "rev-parse", "HEAD")
+    assert run(book, "push") == 0                          # only says what would go
+    assert "refs/dolt" not in git(book, "ls-remote", "origin")
+    assert run(book, "push", "--commit") == 0
+    assert git(book, "rev-parse", "HEAD") == branch and not git(book, "status", "--short",
+                                                                "--untracked-files=no")
+    assert run(clone, "create", "--commit") == 0
+    assert {t: db.read(clone, t) for t in db.TABLES} == {t: db.read(book, t)
+                                                         for t in db.TABLES}
+    assert [e["review"] for e in db.log(clone, "language", "Uwe'len")] == ["mz", "ed"]
+
+
+@pytest.mark.no_rulings_stand_in
+def test_a_clone_is_never_given_an_empty_database_for_a_missing_one(shared, capsys):
+    """Nobody has pushed: a book built now would look like a book with no rulings."""
+    _, clone = shared
+    assert main(["tei", "generate", "1-021", "--root", str(clone)]) != 0
+    assert run(clone, "create", "--commit") == 2
+    assert "holds no rulings" in capsys.readouterr().err
+    assert not (db.home(clone) / ".dolt").exists()
+    assert run(clone, "create", "--empty", "--commit") == 0
+    assert db.read(clone, "language") == []
+
+
+def test_two_copies_take_in_each_others_rows(shared, capsys):
+    book, clone = shared
     assert add(book, UWELEN) == 0
-    p = book / "rulings" / "language.md"
-    p.write_text(p.read_text(encoding="utf-8").replace("| mz |", "| certain |"),
-                 encoding="utf-8")
-    shutil.rmtree(db.home(book) / ".dolt")
+    assert run(book, "push", "--commit") == 0 and run(clone, "create", "--commit") == 0
+    assert add(book, SPIRITS) == 0 and add(clone, ODD.format("Uwe'len").replace(
+        "mz_1-020_l1_2", "mz_1-021_l1_1")) == 0
+    assert run(clone, "push", "--commit") == 0
     capsys.readouterr()
-    assert run(book, "create", "--commit") == 1
-    assert "certain" in capsys.readouterr().out
+    assert run(book, "push", "--commit") == 2              # it would lose the other's
+    assert "ruling pull" in capsys.readouterr().err
+    assert db.pull(book, commit=False)["changes"] == 1 and not db.read(book, "as_printed")
+    assert run(book, "pull", "--commit") == 0
+    assert len(db.read(book, "as_printed")) == 1 and len(db.read(book, "language")) == 3
+    assert run(book, "push", "--commit") == 0
 
 
-def test_a_hand_edit_stops_every_write_until_someone_chooses(book, capsys):
+def test_two_answers_to_one_question_are_not_merged(shared, capsys):
+    book, clone = shared
     assert add(book, UWELEN) == 0
-    assert run(book, "files", "--write", "--commit") == 0
-    p = book / "rulings" / "language.md"
-    p.write_text(p.read_text(encoding="utf-8").replace("ckt", "ypk"), encoding="utf-8")
-    capsys.readouterr()
-    assert add(book, SPIRITS) == 1
-    assert "language.md" in capsys.readouterr().out
-    assert run(book, "files", "--write", "--commit") == 1
-    assert run(book, "files") == 1
-    said = capsys.readouterr().out
-    assert "Uwe'len" in said and "ypk" in said and "ckt" in said
-    assert run(book, "files", "--load", "--commit") == 0
+    assert run(book, "push", "--commit") == 0 and run(clone, "create", "--commit") == 0
+    for at, lang in ((book, "ypk"), (clone, "kpy")):
+        assert run(at, "change", batch(at, UWELEN.replace("ckt", lang)), "--by", A,
+                   "--commit") == 0
+    assert run(clone, "push", "--commit") == 0
+    assert run(book, "pull", "--commit") == 2
+    assert "differently" in capsys.readouterr().err
     assert rows(book, "language")[nfd("Uweˊlen")]["lang"] == "ypk"
-    assert add(book, SPIRITS) == 0
+    assert add(book, SPIRITS) == 0                         # and it is left fit to use
 
 
-def test_prose_at_the_head_of_a_file_is_kept_and_is_no_edit(book):
-    assert add(book, UWELEN) == 0
-    assert run(book, "files", "--write", "--commit") == 0
-    p = book / "rulings" / "language.md"
-    p.write_text("# Mine\n\nA word.\n\n" + p.read_text(encoding="utf-8").split("\n\n", 2)[-1],
-                 encoding="utf-8")
-    assert add(book, SPIRITS) == 0
-    assert run(book, "files", "--write", "--commit") == 0
-    assert p.read_text(encoding="utf-8").startswith("# Mine\n\nA word.\n\n| form |")
-
-
-def test_a_bad_row_in_a_file_is_not_loaded(book, capsys):
-    assert add(book, UWELEN) == 0
-    assert run(book, "files", "--write", "--commit") == 0
-    p = book / "rulings" / "language.md"
-    p.write_text(p.read_text(encoding="utf-8").replace("| mz |", "| certain |"),
-                 encoding="utf-8")
-    assert run(book, "files", "--load", "--commit") == 1
-    assert "certain" in capsys.readouterr().out
-    assert rows(book, "language")[nfd("Uweˊlen")]["review"] == "mz"
+def test_every_table_says_what_it_judges(book, capsys):
+    assert run(book, "about") == 0
+    said = capsys.readouterr().out
+    assert all(t in said for t in db.TABLES) and "one ruling per form" in said
 
 
 def test_a_round_is_listed_until_it_is_checked(book, capsys):
@@ -594,6 +572,7 @@ def test_a_quote_mark_and_a_backslash_go_in_as_they_are(book):
     assert db.read(book, "language")[0]["note"] == note
 
 
+@pytest.mark.no_rulings_stand_in
 def test_no_database_is_said_plainly(tmp_path, capsys):
     (tmp_path / "project.json").write_text('{"stem": "chukchi"}')
     assert run(tmp_path, "list", "language") == 2
@@ -618,7 +597,6 @@ def test_an_odd_spelling_is_ruled_where_it_stands(book):
     assert (one(book, "as_printed")["form"], one(book, "as_printed")["by"]) == (odd, A)
     assert run(book, "ratify", "as_printed", f"mz_1-020_l1_2/{odd}", "--commit") == 0
     assert one(book, "as_printed")["review"] == "ed"
-    assert run(book, "files", "--write", "--commit") == 0
     assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == []
     stores(book, "1-020", [("MainZone-P", lines_at(["They are", "called kin; each"]))])
     assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == ["as_printed"]
@@ -646,11 +624,6 @@ def test_an_editors_note_goes_in_with_a_batch(book, monkeypatch):
 
 # --- everything reads the database --------------------------------------------------------
 
-def tamper(root: Path, table: str, a: str, b: str) -> None:
-    p = root / "rulings" / f"{table}.md"
-    p.write_text(p.read_text(encoding="utf-8").replace(a, b), encoding="utf-8")
-
-
 def elsewhere(root: Path, form: str) -> None:
     """A row put in by another process, as an agent's is."""
     code = ("import sys; from harness import rulings_db as db; from pathlib import Path;"
@@ -658,17 +631,6 @@ def elsewhere(root: Path, form: str) -> None:
             " note='')]}, 'model:b')")
     subprocess.run([sys.executable, "-c", code, str(root), form], check=True,
                    cwd=Path(__file__).resolve().parents[2])
-
-
-def test_a_ruling_is_read_from_the_database_and_never_from_a_file_edited_since(book, capsys):
-    assert add(book, UWELEN) == 0
-    tamper(book, "language", "ckt", "ypk")
-    assert rulings.languages(book) == {nfd("Uweˊlen"): ("ckt", "proposed")}
-    capsys.readouterr()
-    assert main(["tei", "generate", "1-021", "--root", str(book)]) == 0
-    said = capsys.readouterr().out
-    assert "language.md" in said and "edited" in said
-    assert 'xml:lang="ckt"' in (book / "tei" / "chukchi-1-021.xml").read_text(encoding="utf-8")
 
 
 def test_a_run_keeps_the_rulings_it_started_with_but_sees_its_own(book):
@@ -699,19 +661,6 @@ def test_a_worker_takes_over_the_copy_it_is_given(book):
         db.adopt(given)
         assert len(rulings.languages(book)) == 1
     assert len(rulings.languages(book)) == 2
-
-
-def test_a_database_short_of_a_table_or_of_a_file_says_what_to_run(book):
-    assert add(book, UWELEN) == 0
-    shutil.copy(book / "rulings" / "language.md", book / "rulings" / "hyphen.md")
-    with pytest.raises(db.DbError, match="hyphen.md.*ruling create"):
-        rulings.languages(book)
-    (book / "rulings" / "hyphen.md").unlink()
-    assert rulings.languages(book)
-    with db._alone(book) as d:
-        db._sql(d, "drop table hyphen;")
-    with pytest.raises(db.DbError, match="ruling create"):
-        rulings.languages(book)
 
 
 def test_a_new_ruling_reaches_whatever_an_open_server_has_cached(book):
@@ -817,28 +766,9 @@ def test_an_older_database_is_brought_up_to_date_with_its_history(book, capsys):
     assert run(book, "create", "--commit") == 0
     assert {f: r["review"] for f, r in rows(book, "language").items()} == {
         nfd("Uweˊlen"): "ed", "old": "model:claude-opus-5-5"}
-    assert run(book, "files") == 0
     assert [(e["did"], e["review"]) for e in db.log(book, "language", "old")] == [
         ("added", "proposed"), ("modified", "model:claude-opus-5-5")]
     assert run(book, "create", "--commit") == 0             # and once is enough
     assert len(db.log(book, "language", "old")) == 2
 
 
-def test_a_file_from_an_older_commit_still_loads(book):
-    assert add(book, UWELEN) == 0
-    tamper(book, "language", "| review |", "| status |")
-    tamper(book, "language", "| mz |", "| ratified |")
-    assert run(book, "files", "--load", "--commit") == 0
-    assert rows(book, "language")[nfd("Uweˊlen")]["review"] == "ed"
-    assert run(book, "files") == 0
-    assert "| review |" in (book / "rulings" / "language.md").read_text(encoding="utf-8")
-
-
-def test_a_loaded_row_whose_place_is_gone_goes_in_and_is_named(book, capsys):
-    odd = "| line | form | lang | note |\n| mz_1-021_l1_1 | Uwe'len | ckt | \"They came to\" |"
-    assert add(book, UWELEN, odd) == 0
-    tamper(book, "language_here", "mz_1-021_l1_1", "mz_1-021_l9_9")
-    capsys.readouterr()
-    assert run(book, "files", "--load", "--commit") == 0
-    assert "has no line mz_1-021_l9_9" in capsys.readouterr().out
-    assert db.read(book, "language_here")[0]["line"] == "mz_1-021_l9_9"

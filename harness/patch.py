@@ -35,7 +35,7 @@ def _nfd(s: str) -> str:
     return unicodedata.normalize("NFD", s)
 
 
-#: An erratum's correction (`rulings/misprint.md`). Not the band's text: a patch is
+#: An erratum's correction (`rulings/misprint`). Not the band's text: a patch is
 #: written against what the page prints, which `<sic>` keeps.
 _CORR = f"{{{TEI_NS}}}corr"
 

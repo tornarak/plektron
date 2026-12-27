@@ -110,7 +110,7 @@ def test_a_dangling_see_is_an_error(tmp_path):
 
 def test_a_resolving_see_is_not(tmp_path):
     """A `see` is a pointer, not a claim that the two are one word:
-    `rulings/as_printed.md` rules this pair's difference real."""
+    `rulings/as_printed` rules this pair's difference real."""
     entry(tmp_path, "Čeˊwɪn", see="Čeˊwin")
     entry(tmp_path, "Čeˊwin")
     assert lex.check(tmp_path)["ok"]

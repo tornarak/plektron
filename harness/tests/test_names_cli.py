@@ -115,7 +115,8 @@ def test_a_seams_and_a_transpositions_note_take_names(root):
     assert run(root, "ruling", "create", "--commit") == 0
     assert run(root, "tei", "transpose", REF, "--first", a, "--second", b,
                "--note", "of {Uwe'len}", "--commit") == 0
-    assert nfd("of Uweˊlen") in (root / "rulings/line_swap.md").read_text()
+    from harness import rulings_db
+    assert rulings_db.read(root, "line_swap")[0]["note"] == nfd("of Uweˊlen")
     assert run(root, "tei", "transpose", REF, "--first", a, "--second", b,
                "--note", "of Uweˊlen") == 2
     assert run(root, "tei", "seam", REF, "--fresh", "--note", "Uweˊlen") == 2

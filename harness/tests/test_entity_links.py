@@ -101,7 +101,7 @@ def test_a_ruled_name_is_refused_outside_the_geographic_classes(tmp_path):
 
 def test_a_human_may_still_mark_a_name_outside_geography(tmp_path):
     """The refusal is about the rank, not the tag. An `#llm` link re-derives from
-    `rulings/entity_link.md`, so the reading is a row there."""
+    `rulings/entity_link`, so the reading is a row there."""
     entry(tmp_path, "people:chukchi", status="ratified",
           aliases=[("Reindeer people", True)])
     ruled(tmp_path, "entity_link", "mz_1-021_l1 | Reindeer people | people:chukchi")

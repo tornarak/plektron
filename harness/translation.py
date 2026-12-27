@@ -41,7 +41,7 @@ DIR = "edition/translations"
 #: its own, and a `<label>` is rendered by rule (a commentary note's `21 (стр.
 #: 81).`, a heading the ToC's `title_en` covers).
 _NOT_SOURCE = {"note", "label"}
-#: **Except a band `rulings/band.md` rules a heading or a title**: no ToC entry covers
+#: **Except a band `rulings/band` rules a heading or a title**: no ToC entry covers
 #: it, and it keeps the digest it had as a paragraph, so ruling it orphans no English.
 _RULED_HEADS = {"heading", "title"}
 
@@ -310,14 +310,10 @@ def _has_prose(text: str, native: list[str]) -> bool:
 
 
 def _not_native(root: Path) -> frozenset[str]:
-    """The forms `rulings/language.md` rules `none`: not native, whatever their
+    """The forms `rulings/language` rules `none`: not native, whatever their
     glyphs (`бо̀льшимъ`, an accent on a Russian word)."""
     from .rulings_db import digest
-    if (key := digest(root, "language")) is None:
-        path = Path(root) / "rulings" / "language.md"
-        st = path.stat() if path.exists() else None
-        key = st and (st.st_mtime_ns, st.st_size)
-    return _ruled_none(Path(root).resolve(), key)
+    return _ruled_none(Path(root).resolve(), digest(root, "language"))
 
 
 @lru_cache(maxsize=8)

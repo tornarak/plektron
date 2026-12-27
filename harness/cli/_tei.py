@@ -69,7 +69,7 @@ def register(cli):
 
     p = action(g, "blocks", run_blocks, section="The edition",
                help="the MainZone-Other bands no ruling answers — each with the "
-               "first and last line @ID and the `seen` hash a rulings/band.md row "
+               "first and last line @ID and the `seen` hash a rulings/band row "
                "is written against, and its text. The generator's own list: a band "
                "the ToC or a ruling resolved is not on it. Writes nothing")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
@@ -77,7 +77,7 @@ def register(cli):
     p = action(g, "compounds", run_compounds, section="The edition",
                help="the first pass over compounds the print sets half in English "
                "(keˊlᴇ-husband): every hyphenated Tier-1 form with a part the "
-               "English lexicon holds, that rulings/compound.md does not "
+               "English lexicon holds, that rulings/compound does not "
                "rule yet. A flag, not a verdict — Chukchi has `ran` and `Ot` too. "
                "Writes nothing")
     refs_arg(p, all_="every generated page")
@@ -100,7 +100,7 @@ def register(cli):
 
     p = action(g, "erratum", run_erratum, section="The edition",
                help="correct the source's own misprint, as the editor, in "
-               "rulings/misprint.md: the page keeps the print in <sic> and sets the "
+               "rulings/misprint: the page keeps the print in <sic> and sets the "
                "correction in <corr>, and the reading view gives the print in a "
                "lettered note. Without --line, lists the page's lines that print "
                "the string, with their @ID. Preview unless --commit")
@@ -115,11 +115,11 @@ def register(cli):
     opt(p, "--note", type=str, default="", metavar="TEXT",
         help="why, for the editor; the reader sees the print, not this [none]")
     opt(p, "--commit", is_flag=True,
-        help="write rulings/misprint.md; without it, report what would change")
+        help="write rulings/misprint; without it, report what would change")
 
     p = action(g, "transpose", run_transpose, section="The edition",
                help="rule that the print sets two consecutive lines the wrong way "
-               "round, as the editor, in rulings/line_swap.md: the page keeps "
+               "round, as the editor, in rulings/line_swap: the page keeps "
                "the print's order, each line in a <seg>, with a <listTranspose> "
                "giving the reading order, and the reading view sets the lines in "
                "that order with a lettered note giving the print's. Preview unless "
@@ -133,7 +133,7 @@ def register(cli):
     opt(p, "--note", type=str, default="", metavar="TEXT",
         help="why, for the editor [none]")
     opt(p, "--commit", is_flag=True,
-        help="write rulings/line_swap.md; without it, report what would change")
+        help="write rulings/line_swap; without it, report what would change")
 
     action(g, "rulings", run_rulings, section="The edition",
            help="every ruling `tei generate` joins whose anchor no longer "
@@ -194,7 +194,7 @@ def register(cli):
     p = action(g, "seam", run_seam, section="Seam state",
                constraints=(require_exactly_one("continues", "resumes", "fresh"),),
                help="rule whether an element runs across the gap BEFORE this page, "
-               "in rulings/page_join.md — for a gap `tei gaps` lists. The generator "
+               "in rulings/page_join — for a gap `tei gaps` lists. The generator "
                "writes @part on a paragraph and @next on a quotation, list or table "
                "from the ruling. Preview unless --commit")
     # No `--all`: `--continues`/`--fresh` is an assertion about *this* seam.
@@ -214,7 +214,7 @@ def register(cli):
         help="why — a ruling overrides the witnesses, so it says what the page "
              "shows; required")
     opt(p, "--commit", is_flag=True,
-        help="write rulings/page_join.md; without it, report what would change")
+        help="write rulings/page_join; without it, report what would change")
 
     p = action(g, "ledger", run_ledger, section="Seam state",
                help="the seam table across every scan — folio, heading "
@@ -289,13 +289,10 @@ def run_generate(a) -> int:
     """Report per ref. A page it cannot build is `Unready` with the verb that fixes it:
     a row, with the rest still built, and exit 1.
 
-    A full build also lists the rulings no page reached (`tei rulings`, which gates). Any
-    build names the rulings files that differ from the database, which is what it read."""
-    from ..rulings_db import out_of_step, pinned
+    A full build also lists the rulings no page reached (`tei rulings`, which gates)."""
+    from ..rulings_db import pinned
     with pinned():
         code = _generate(a)
-    if files := out_of_step(a.root):
-        out(a, files, "rulings files not as the database has them", heading=True)
     say_unread(a.root)
     return code
 
@@ -388,17 +385,12 @@ def run_patch(a) -> int:
                    f"{len(bad)} draft(s) refused" if bad else "every draft passes")
 
 
-def _ruled(a, table: str, rows: list[dict]) -> list[dict] | None:
-    """The editor's rows put in the rulings database, their file with them. `None` where a
-    file is out of step with it, which is said and is exit 1; any other refusal is a usage
-    error."""
+def _ruled(a, table: str, rows: list[dict]) -> list[dict]:
+    """The editor's rows put in the rulings database; a refusal is a usage error."""
     from .. import rulings_db as db
     from ..rulings import Malformed
     try:
         return [db.rule(a.root, table, r, commit=a.commit) for r in rows]
-    except db.Unlevel as e:
-        out(a, [{"error": str(e)}], "errors", heading=True)
-        return None
     except Malformed as e:
         raise click.UsageError(str(e)) from None
 
@@ -425,8 +417,7 @@ def run_erratum(a) -> int:
            "note": prose(a, a.note, "--note", allowed=printed)}
     if why := misplaced(a.root, "misprint", row):
         raise click.UsageError(why)
-    if (got := _ruled(a, "misprint", [row])) is None:
-        return 1
+    got = _ruled(a, "misprint", [row])
     out(a, [{"ref": ref, **r, "was": r["was"]["corrected"] if r["was"] else ""} for r in got])
     return 0
 
@@ -446,8 +437,7 @@ def run_transpose(a) -> int:
         raise click.UsageError(f"{ref} has no line {other}")
     if why := misplaced(a.root, "line_swap", row):
         raise click.UsageError(why)
-    if (got := _ruled(a, "line_swap", [row])) is None:
-        return 1
+    got = _ruled(a, "line_swap", [row])
     out(a, [{"ref": ref, **r, "was": bool(r["was"])} for r in got])
     return 0
 
@@ -521,8 +511,6 @@ def run_seam(a) -> int:
     ruling = "continues" if a.continues else "resumes" if a.resumes else "fresh"
     refs, note = page_refs(a), prose(a, a.note, "--note")
     got = _ruled(a, "page_join", [{"page": r, "ruling": ruling, "note": note} for r in refs])
-    if got is None:
-        return 1
     out_per_ref(a, [(r, {"ref": r, **row, "was": row["was"]["ruling"] if row["was"] else ""})
                     for r, row in zip(refs, got, strict=True)])
     return 0

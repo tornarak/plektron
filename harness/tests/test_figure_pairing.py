@@ -277,10 +277,8 @@ def test_a_patch_naming_a_zone_the_store_lost_fails_rather_than_goes_stale(
     (["2-068 | 002 | two"], "x", "its figure's number"),
     (["2-068 | 002 | 240", "3-006 | 001 | 240"], "x", "figure 240 is on 2-068 and 3-006")])
 def test_a_row_that_cannot_stand_is_refused(tmp_path, rows, note, why):
-    from harness import figures as F
-    ruled(tmp_path, "figure_number", *rows, note=note)
     with pytest.raises(Malformed, match=why):
-        F.number_patches(tmp_path)
+        ruled(tmp_path, "figure_number", *rows, note=note)
 
 
 def test_a_figure_in_several_boxes_has_a_row_for_each(tmp_path):

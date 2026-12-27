@@ -152,8 +152,9 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             is the notation's tables: the workspace's, with a text's attested
             overrides laid over key by key (`docs/multitext.md`).
     rulings/ judgements about the book, keyed by what each judges, saying who
-            made it, joined into every page by `tei generate`. All are read from the
-            workspace's database (`harness ruling`); the files are git's copy: never edit one.
+            made it, joined into every page by `tei generate`. All are in one
+            database, the workspace's (`harness ruling`), which Dolt tracks in the git remote.
+            No branch holds it: a clone runs `ruling create`. `ruling push` is the editor's.
             Not gt/: a row may be a model's.
     data/   machine receipts: pdf_images.json _migrated.json.
     review/ one directory per page: proposal.json (a reading, not truth) and
@@ -263,7 +264,7 @@ What crosses a page boundary is folded by `harness tei ledger` out of `tei/`. A 
 carries `<!-- opens: … -->`, the first line's indent as `zones opens` measured it
 off the raster, beside the keyed label's `zone-opens:`. Where the two agree the
 generator writes the seam (`@part`) on both pages; `tei gaps` lists the gaps they
-do not settle, and `tei seam` rules one in `rulings/page_join.md`.
+do not settle, and `tei seam` rules one in `rulings/page_join`.
 
 # Current pipeline
 

@@ -161,25 +161,25 @@ store keyed by what it judges and joined by `tei generate` on every run
 Nobody edits a page. An edit to a generated page would go stale at the next
 upstream change; a ruling keyed by what it judges outlives regeneration by
 construction. The judgements and their keys (formats in `harness/rulings.py`):
-- a form's language: the form, `rulings/language.md`, with `language_here.md` for
-  one line that sets it otherwise and `compound.md` for a compound half in English
+- a form's language: the form, `rulings/language`, with `rulings/language_here` for
+  one line that sets it otherwise and `rulings/compound` for a compound half in English
   (`tei compounds`); `lexicon pending` lists the forms no row answers. What each
-  means is `dictionary.md`. All of these, and the files below but the patches, are the
-  rulings database's (`harness ruling`), never edited;
+  means is `rulings/dictionary`. All of these, and all below but the patches, are the
+  rulings database's (`harness ruling`);
 - a line-end hyphen the corpus cannot decide, or a break with no hyphen
-  printed: the word, `rulings/hyphen.md`;
-- foot-text with no marker: its first line's `@ID`, `rulings/note_runover.md`;
+  printed: the word, `rulings/hyphen`;
+- foot-text with no marker: its first line's `@ID`, `rulings/note_runover`;
 - a gap between pages the two witnesses do not settle: the page after it,
-  `rulings/page_join.md` (`tei gaps`, `tei seam`); the ink witness is measured by
+  `rulings/page_join` (`tei gaps`, `tei seam`); the ink witness is measured by
   `zones opens` into `data/opens.json`;
 - what a `MainZone-Other` band is: its first and last line `@ID`,
-  `rulings/band.md` (`tei blocks`);
+  `rulings/band` (`tei blocks`);
 - an entity hit no alias may link: page, line `@ID` and form,
-  `rulings/entity_link.md` (below);
-- a misprint, and two lines set the wrong way round: `rulings/misprint.md` and
-  `rulings/line_swap.md` (`tei erratum`, `tei transpose`), the editor's;
-- a figure its caption does not number: its box, `rulings/figure_number.md`;
-- a spelling that looks like a slip and is not: line and form, `rulings/as_printed.md`.
+  `rulings/entity_link` (below);
+- a misprint, and two lines set the wrong way round: `rulings/misprint` and
+  `rulings/line_swap` (`tei erratum`, `tei transpose`), the editor's;
+- a figure its caption does not number: its box, `rulings/figure_number`;
+- a spelling that looks like a slip and is not: line and form, `rulings/as_printed`.
 
 **Keyed by line, never by zone.** A line's ALTO `@ID` is minted at
 segmentation and no act renumbers or deletes one — an unwanted line is kept
@@ -223,7 +223,7 @@ entry).
 TEI. `edition/entities/` holds one markdown record per entity; `tei generate`
 links the unambiguous forms by rule at `#mz`, a form several ratified entries
 claim links to its disambiguation card, and a hit no alias may license stays a
-candidate comment until a `rulings/entity_link.md` row answers it — an entry,
+candidate comment until a `rulings/entity_link` row answers it — an entry,
 linked at the row's rank, or `none`.
 
 **The store is the unit of work, not the page.** `harness lexicon misses
@@ -239,7 +239,7 @@ failure mode — a careless alias propagates just as widely, which is what
 `auto: no` and `licensed: false` are for, and why a proposal is inert until a
 human ratifies it.
 
-**What a form means** is its row in `rulings/dictionary.md`, at `#llm`: the
+**What a form means** is its row in `rulings/dictionary`, at `#llm`: the
 `lang-reader` agent's with its language, or the `gloss-reader`'s after it.
 `edition/lexicon/` holds the forms an editor has noted.
 
@@ -293,7 +293,7 @@ both — so the generator does them, and the reading view gets one clickable
 marker instead of a single `<note>` carrying three notes' text. A marker printed
 twice is two references to one note. A note whose head carries no marker is the one
 it asks about: the recognizer dropped the marker, or the text runs over from the
-page before (`rulings/note_runover.md`).
+page before (`rulings/note_runover`).
 
 **Figures are placed by geometry, and the placement is final.** The box's
 position is real evidence and puts the figure on the right part of the right
@@ -347,6 +347,6 @@ nothing — but it is where the edition is now read.
    version; the page is its own freshness witness, rebuilt and compared byte for
    byte on every run. `harness tei ledger` folds the pages into the per-ref seam ledger;
    the seam (`@part`) is the generator's, from the two witnesses where they agree
-   and `rulings/page_join.md` where they do not.
+   and `rulings/page_join` where they do not.
 6. ???
 7. PROFIT!

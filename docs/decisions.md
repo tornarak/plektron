@@ -1711,7 +1711,7 @@ hand-edited pages, and collation as a pass that writes them, are retired.
 **How it was reached: by subtraction, one judgement at a time.** The collator
 used to answer every question a page raised, on a copy of the generated page.
 Each question turned out to have a key outside the page:
-- a form's language, the form (`rulings/language.md`);
+- a form's language, the form (`rulings/language`);
 - a line-end hyphen, or a break with no hyphen printed, the word (`rulings/hyphens.md`);
 - a markerless note, its first line's `@ID` (`rulings/notes.md`);
 - the seam's ink witness, a measurement (`data/opens.json`);
@@ -1992,7 +1992,7 @@ not say how. The languages agreed with the stored rows on 19 of 20; the other is
 the editor's that no page states. The trial also found that a form with a footnote's number
 against it was listed without its key.
 
-## The rulings are a database, and git holds its files
+## The rulings are a database, and Dolt tracks it
 
 *2026-12-26. The commands are `harness/VERBS.md`, `ruling`; the design is
 `docs/superpowers/specs/2026-12-26-process-and-rulings-design.md`.*
@@ -2017,13 +2017,19 @@ could not say which rows were read, and the second would have queued the part th
 side by side. An answer already there is never
 overwritten: the second reader is shown it.
 
-**Everything reads the database; the files are git's copy.** For a day it was the other way
-about, pages built from the files so that a clone needed no Dolt. The editor asked what a
-database is for that nothing queries. Reading all of it takes 0.15 seconds, once a run, and a
-clone with no database still reads the files. The price: going back to an older commit does
-not bring its rulings back until its files are loaded, and a file edited by hand is not read,
-only named. The database's history is this machine's alone; the files hold every ruling that
-stands.
+**Everything reads the database, and no file mirrors it.** It had markdown files beside it
+for two days: first what pages were built from, so that a clone needed no Dolt; then "git's
+copy", written with every change, checked before every write, loaded back into a clone. The
+editor asked each time what the database was for. The mirror rested on one belief nobody had
+tested, that Dolt could be tracked only on a server of its own: it keeps a database, history
+and all, in any git remote, under a ref beside the branches. So the files went, with the code
+that held them level.
+
+The price: a change to a ruling is in no git commit and no diff (`ruling log` has it), going
+back to an older commit does not bring its rulings back, and a clone needs Dolt. **A missing
+database is refused and never read as an empty one**, in a build as in `ruling create`: a
+book built without its rulings carries no sign of it. Until `ruling push` has run, the
+database is this machine's alone; the last files are in git's history, at `2421424b`.
 
 **The page is not stored beside a line**, whose id says it (every line of both books was
 checked), and a page join, a swapped pair and a note running over now keep a fingerprint of

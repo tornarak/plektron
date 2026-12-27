@@ -356,7 +356,7 @@ class Book:
         return v
 
     def _row(self, token: str) -> str | None:
-        """The `hyphen.md` row for a broken word: its own, else its stem's, so a ruling
+        """The `rulings/hyphen` row for a broken word: its own, else its stem's, so a ruling
         on `Kereˊt-kun` holds for `Kereˊt-kun’s`."""
         return next((k for k in (_fold(token), _fold(self.stem(token.strip(EDGE_PUNCT))))
                      if k in self.ruled), None)
@@ -370,7 +370,7 @@ class Book:
 
     def _native(self, token: str) -> bool:
         """Does the notation's own glyph test take this word for a native form, with no
-        ruling in `language.md` that it is not one?"""
+        ruling in `rulings/language` that it is not one?"""
         form = token.strip(EDGE_PUNCT)
         ruled = self.languages.get(form)
         return (not tier2(form, self.rules) and bears_inventory(form, self.rules)
@@ -516,7 +516,7 @@ class Book:
                      for v in verdicts if v["at"] in index]
 
     def reached(self, ref: str) -> set[str]:
-        """The `hyphen.md` rows that decided a word of this page, as the table keys
+        """The `rulings/hyphen` rows that decided a word of this page, as the table keys
         them. A row reaches the page its word starts on."""
         out = set()
         for b in self.cut(ref)["blocks"]:
@@ -585,14 +585,13 @@ _SOURCES = ("project.json", "gt/ocr", "gt/zones", "gt/fig", "gt/lines", "llm/ocr
 
 def _stamp(root: Path) -> int:
     """The state of all a text is built from: the files' names, sizes and times, and the
-    rulings, of the database or of the files where there is none."""
+    rulings."""
     from . import rulings_db
     from .layout import workspace_root
     ruled = tuple(rulings_db.digest(root, t) for t in rulings_db.TABLES)
-    sources = _SOURCES if ruled[0] else (*_SOURCES, "rulings/*.md")
     seen = []
     for base in {root, workspace_root(root) or root}:
-        for pattern in sources:
+        for pattern in _SOURCES:
             for at in base.glob(pattern):
                 files = [at] if at.is_file() else os.scandir(at)
                 seen += [(str(f.name), st.st_size, st.st_mtime_ns, str(at))

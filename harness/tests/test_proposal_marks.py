@@ -520,7 +520,7 @@ def test_every_cell_is_scalar_so_the_toon_tables_stay_tabular(tmp_path):
 # --- the ground-truth arm, and the ruling it can consult ----------------------
 
 def _printed_so(root, *rows):
-    """`line | form` rows of `rulings/as_printed.md`."""
+    """`line | form` rows of `rulings/as_printed`."""
     ruled(root, "as_printed", *rows, note="the book's own (139135f)")
 
 
@@ -580,13 +580,11 @@ def test_a_word_in_a_caption_is_compared_and_ruled_on_too(tmp_path):
 
 
 def test_a_ruling_without_a_reason_is_refused(tmp_path):
-    from harness.marks import gt_conflicts
 
     _config(tmp_path)
     _gt(tmp_path, "2-030", ["neˊlyiᵋ", "neˊlyɪᵋ"])
-    ruled(tmp_path, "as_printed", "mz_2-030_l0 | neˊlyiᵋ")
     with pytest.raises(Malformed, match="a note is required"):
-        gt_conflicts(tmp_path)
+        ruled(tmp_path, "as_printed", "mz_2-030_l0 | neˊlyiᵋ")
 
 
 def test_proposal_marks_never_consults_the_rulings(tmp_path):

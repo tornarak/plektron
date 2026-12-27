@@ -307,7 +307,7 @@ def test_a_language_span_says_its_language_and_is_not_framed(tmp_path, tag, titl
 
 def test_a_patch_is_one_proposed_band_and_a_ruling_is_one_each(tmp_path):
     """Elements sharing a patch's `@source` are framed together, across a comment; two
-    `rulings/band.md` blocks in a row are two frames; a ratified patch is none."""
+    `rulings/band` blocks in a row are two frames; a ratified patch is none."""
     src = 'source="patches/mz_1-021_l3.xml"'
     got = render(tmp_path, (
         f'<p>before</p><p resp="#llm" {src}>a</p><!-- unresolved: x -->'
@@ -1838,7 +1838,7 @@ def test_an_editors_note_reaches_the_card(server):
 
 
 def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
-    """The gloss and description out of `dictionary.md`, tagged `#llm`;
+    """The gloss and description out of `rulings/dictionary`, tagged `#llm`;
     a spelling shows its word's, and each card names the other."""
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the", "Kuluˊčɪ shore"])

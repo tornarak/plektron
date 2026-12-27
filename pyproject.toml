@@ -110,6 +110,7 @@ dev = [
 # the slow corpus walks, a few tests each, started last and the run waited on them.
 [tool.pytest.ini_options]
 addopts = "--durations=10 --no-loadscope-reorder"
+markers = ["no_rulings_stand_in: a text with no rulings database is refused, as outside the tests"]
 
 # ---------------------------------------------------------------------- ruff
 #

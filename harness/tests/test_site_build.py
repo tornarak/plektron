@@ -217,11 +217,11 @@ def test_a_refused_build_leaves_no_stamp_and_the_next_run_retries(
         s = real(*a, **k)
         s.rows.append({"url": "/ws/x", "why": "a test's refusal", "from": []})
         return s
-    monkeypatch.setattr(site, "build", refusing)
-    rep = build_site(repo, out, jobs=1)
+    with monkeypatch.context() as m:
+        m.setattr(site, "build", refusing)
+        rep = build_site(repo, out, jobs=1)
     assert set(_states(rep).values()) == {"refused"} and len(rep.refused) == 2
     assert not (out / ONE / STAMP).exists()
-    monkeypatch.undo()
     assert _states(build_site(repo, out, jobs=1)) == {ONE: "built", TWO: "built"}
 
 

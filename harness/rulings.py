@@ -7,7 +7,7 @@ generator reads every one on each run, so a regenerated page carries it
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass").
 
 Each kind is one table of the rulings database (`harness/rulings_db.py`), whose `TABLES`
-has its columns, and which keeps a markdown copy for git, `rulings/<table>.md`. What each judges is said over its reader below.
+has its columns and what its rows say. `rulings/language` is the table `language`.
 
 **An anchor that does not resolve applies to nothing**, and the question it answered
 comes back on the page (`DEAD_COSTS` has the exceptions).
@@ -42,8 +42,7 @@ from typing import NamedTuple
 from .langs import LANGS
 from .refs import norm_ref, ref_of_line
 
-#: A text's rulings directory, beside `gt/` and `config/`; the workspace's holds the
-#: database and its rounds.
+#: The workspace's directory the database is in.
 DIR = "rulings"
 HYPHEN_RULINGS = ("close", "keep")
 
@@ -71,36 +70,20 @@ class Malformed(ValueError):
     """A ruling table the loader will not guess about."""
 
 
-def _table_rows(text: str, name: str, width: int) -> list[tuple[int, list[str]]]:
-    out, seen_rule = [], False
-    for no, line in enumerate(text.splitlines(), 1):
-        s = line.strip()
-        if not s.startswith("|"):
-            continue
-        cells = [c.strip() for c in s.strip("|").split("|")]
-        if not seen_rule:
-            seen_rule = set(s) <= set("|-: ")
-            continue                                  # the header, then the rule
-        if len(cells) != width:
-            raise Malformed(f"{name}:{no}: {len(cells)} cells, expected {width}")
-        out.append((no, [unicodedata.normalize("NFD", c) for c in cells]))
-    return out
-
-
 def _hyphen_table(root: Path) -> dict[str, str]:
     return {r["word"].lower(): r["ruling"]           # as `detectors._fold` keys it
             for r in stored(root, "hyphen")}
 
 
 def hyphens(root: Path = Path(".")) -> dict[str, bool]:
-    """`{casefolded word: close?}` from `rulings/hyphen.md`: its `close` and
+    """`{casefolded word: close?}` from `rulings/hyphen`: its `close` and
     `keep` rows, a hyphen the line end holds that neither the corpus nor the scan can
     decide. The ruling is about the word and holds wherever it breaks."""
     return {k: r == "close" for k, r in _hyphen_table(root).items() if r != "join"}
 
 
 def hyphen_joins(root: Path = Path(".")) -> frozenset[str]:
-    """The casefolded words `rulings/hyphen.md` rules `join`: broken at a line end
+    """The casefolded words `rulings/hyphen` rules `join`: broken at a line end
     **with no hyphen at all**, `ђоон` / `каlе́` (1-370). `detectors.joined_words`
     rejoins each as the row spells it, its own hyphen and all."""
     return frozenset(k for k, r in _hyphen_table(root).items() if r == "join")
@@ -108,7 +91,7 @@ def hyphen_joins(root: Path = Path(".")) -> frozenset[str]:
 
 def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
     """`{(ref, line @ID)}` for every note ruled foot-text running over from the
-    previous page, by its first line, from `rulings/note_runover.md`."""
+    previous page, by its first line, from `rulings/note_runover`."""
     return {(ref_of_line(r["line"]), r["line"]) for r in stored(root, "note_runover")}
 
 
@@ -119,7 +102,7 @@ SEAM_RULINGS = ("continues", "resumes", "fresh")
 
 
 def seams(root: Path = Path(".")) -> dict[str, tuple[str, str, str]]:
-    """`{ref: (ruling, by, note)}` from `rulings/page_join.md`, keyed by the page *after*
+    """`{ref: (ruling, by, note)}` from `rulings/page_join`, keyed by the page *after*
     the gap. A ruling settles a gap the two witnesses do not — the measured indent
     (`data/opens.json`) and the zone label — and so must say why (`note`)."""
     return {r["page"]: (r["ruling"], r["by"], r["note"])
@@ -144,7 +127,7 @@ class Erratum:
 
 
 def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
-    """`{(ref, line @ID, printed): Erratum}` from `rulings/misprint.md`.
+    """`{(ref, line @ID, printed): Erratum}` from `rulings/misprint`.
 
     Keyed by the line and the printed string, so re-cutting a band moves nothing, and
     a line corrected in `gt/ocr/` until it does not print the string leaves the row
@@ -173,7 +156,7 @@ class Transposition:
 
 
 def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transposition]:
-    """`{(ref, first @ID, second @ID): Transposition}` from `rulings/line_swap.md`.
+    """`{(ref, first @ID, second @ID): Transposition}` from `rulings/line_swap`.
 
     `first` is the line the print sets above, `second` the one below it, and the text
     reads `second` then `first`. They must be consecutive lines of one block, which
@@ -212,7 +195,7 @@ def occurrence_form(text: str) -> str:
 
 
 def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence]:
-    """`{(ref, line @ID, form): Occurrence}` from `rulings/entity_link.md`. A form that
+    """`{(ref, line @ID, form): Occurrence}` from `rulings/entity_link`. A form that
     starts on one line and runs onto the next is keyed by the line it starts on."""
     return {(ref_of_line(r["line"]), r["line"], occurrence_form(r["form"])):
             Occurrence(r["entity"], status_of(r), r["by"], r["note"])
@@ -260,7 +243,7 @@ def band_seen(lines: list[tuple[str, str]]) -> str:
 
 
 def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
-    """`{(ref, first line @ID, last line @ID): BlockRuling}` from `rulings/band.md`.
+    """`{(ref, first line @ID, last line @ID): BlockRuling}` from `rulings/band`.
 
     Keyed by the band's two end lines, which `gt/ocr/` never renumbers: re-cut the band
     and the ruling applies to nothing, and the band asks again. A zone's own id is
@@ -317,7 +300,7 @@ def stands(root: Path, line: str, form: str) -> bool:
 PATCHES = "tei/patches"
 TEI_NS = "http://www.tei-c.org/ns/1.0"
 #: What a patch may set at its top. At least one must be structure: a band that is only
-#: a paragraph, a quotation or a heading is a `band.md` row. `closer` is what a preface
+#: a paragraph, a quotation or a heading is a `rulings/band` row. `closer` is what a preface
 #: closes with, its `signed` name and `dateline` (`1-016`); it must end the page's body.
 PATCH_STRUCTURE = ("table", "list", "lg", "sp", "closer")
 PATCH_TOP = (*PATCH_STRUCTURE, "p", "quote")
@@ -330,7 +313,7 @@ PATCH_ELEMENTS = frozenset((*PATCH_TOP, "row", "cell", "head", "item", "label",
 #: `xml:id`, in Clark notation, as lxml keys it.
 PATCH_XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 #: Attributes a patch may write. No `@resp` or `@source`, which the generator writes from
-#: the patch's `status` and file; no `@xml:lang`, which is `rulings/language.md`'s. An id
+#: the patch's `status` and file; no `@xml:lang`, which is `rulings/language`'s. An id
 #: and a pointer at it stand on a `<seg>` only: an interlinear gloss is a
 #: `<seg corresp="#w4">` under the source word `<seg xml:id="w4">`. The id is local to
 #: the patch; the generator makes it the page's (`ids`' scheme).
@@ -426,7 +409,7 @@ def load_patch(path: Path, where: str) -> tuple[tuple[str, str, str], Patch]:
                         f"{', '.join(PATCH_TOP)}")
     if not any(n in PATCH_STRUCTURE for n in names):
         raise Malformed(f"{where}: no {', '.join(PATCH_STRUCTURE)} — a band that "
-                        "is only paragraphs or quotations is a rulings/band.md row")
+                        "is only paragraphs or quotations is a rulings/band row")
     for el in (e for k in els for e in k.iter()):
         if not isinstance(el.tag, str):
             continue
@@ -473,33 +456,9 @@ def _check_pointers(els, where: str) -> None:
 
 
 def stored(root: Path, table: str) -> list[dict[str, str]]:
-    """This book's rows of one table: the database's, or its file's where there is none."""
+    """This book's rows of one table."""
     from . import rulings_db
-    rows = rulings_db.stored(root, table)
-    return _filed(root, table) if rows is None else rows
-
-
-def _filed(root: Path, table: str) -> list[dict[str, str]]:
-    """The rows of one of the files in git."""
-    from .rulings_db import columns, key
-    path, cols = Path(root) / DIR / f"{table}.md", columns(table)
-    if not path.exists():
-        return []
-    text = path.read_text(encoding="utf-8")
-    head = next((ln for ln in text.splitlines() if ln.startswith("|")), "")
-    if head and tuple(c.strip() for c in head.strip("|").split("|")) != cols:
-        raise Malformed(f"{path.name}: header {head!r}, not {' | '.join(cols)}")
-    out, seen = [], set()
-    for no, cells in _table_rows(text, path.name, len(cols)):
-        where, row = f"{path.name}:{no}", dict(zip(cols, cells, strict=True))
-        check_row(where, table, row)
-        if (k := key(table, row)) in seen:
-            raise Malformed(f"{where}: {' '.join(k)!r} is ruled twice")
-        seen.add(k)
-        out.append(row)
-    if why := clash(table, out):
-        raise Malformed(f"{path.name}: {why}")
-    return out
+    return rulings_db.stored(root, table)
 
 
 #: Who may have made a stored row; `unrecorded` is for those older than the database.
@@ -619,7 +578,7 @@ def tei_lang(lang: str) -> str:
 
 
 class Meaning(NamedTuple):
-    """What a form means, a row of `dictionary.md`. `word` names the form this one is a
+    """What a form means, a row of `rulings/dictionary`. `word` names the form this one is a
     spelling of (`Kukuˊlpɪn` for `Kukuˊlpin`), whose own `word` is blank. `gloss` is the
     page's words for it, copied as printed: one piece bare (`rich in reindeer`), several
     with the page's marks round each (`“people,” “folk”`). `description` says what the form
@@ -632,7 +591,7 @@ class Meaning(NamedTuple):
 
 
 def dictionary(root: Path = Path(".")) -> dict[str, Meaning]:
-    """`{form: Meaning}` from `dictionary.md`."""
+    """`{form: Meaning}` from `rulings/dictionary`."""
     return {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
             for r in stored(root, "dictionary")}
 
@@ -661,7 +620,7 @@ def gloss_line(row: Meaning) -> str:
 
 
 def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
-    """`{form: (lang, status)}` from `language.md`.
+    """`{form: (lang, status)}` from `rulings/language`.
 
     The form is the lexicon's identity — the exact surface form, NFD, case kept —
     so `Keˊlet` and `keˊlet` are two rulings, as they are two cards."""
@@ -669,7 +628,7 @@ def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
 
 
 def languages_here(root: Path = Path(".")) -> dict[tuple[str, str], tuple[str, str]]:
-    """`{(line @ID, form): (lang, status)}` from `language_here.md`: a form ruled on one
+    """`{(line @ID, form): (lang, status)}` from `rulings/language_here`: a form ruled on one
     line apart from its own row. An `@ID` says its page and is the book's only one."""
     return {(r["line"], r["form"]): (r["lang"], status_of(r))
             for r in stored(root, "language_here")}
@@ -681,7 +640,7 @@ def is_phrase(form: str) -> bool:
 
 
 def phrases(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
-    """`{phrase: (lang, status)}`, the rows of `language.md` whose form is several
+    """`{phrase: (lang, status)}`, the rows of `rulings/language` whose form is several
     words. No token is one, so none rules a word's language; `generate` sets the
     phrase round the words wherever the page prints them in that order, and its
     gloss is the phrase's, not any word's."""
@@ -712,7 +671,7 @@ def native_part(form: str, other: str) -> str:
 
 
 def compounds(root: Path = Path(".")) -> dict[str, str]:
-    """`{printed compound: native form}` from `compound.md`, at either status: the row
+    """`{printed compound: native form}` from `rulings/compound`, at either status: the row
     moves no rank, only where the handle ends."""
     return {r["form"]: native_part(r["form"], r["part"])
             for r in stored(root, "compound")}
@@ -1130,7 +1089,7 @@ class Consulted:
     #: ruling on each would be written against: `tei blocks`' worklist.
     asked: list[dict] = field(default_factory=list)
     #: `{ref: (verdict, basis)}` for every gap the generator judged, keyed by the
-    #: page after it: `tei gaps`' worklist, and `rulings/page_join.md`'s anchors.
+    #: page after it: `tei gaps`' worklist, and `rulings/page_join`'s anchors.
     gaps: dict[str, tuple[str, str]] = field(default_factory=dict)
     #: `{ref: (first, last)}` — what the page's first and last text-setting band
     #: resolved to: a prose label, or for `MainZone-Other` the ruled kind,
@@ -1193,7 +1152,7 @@ def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[di
 
 def block_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     """The `MainZone-Other` bands no ruling answers, each with the `first`,
-    `last` and `seen` a `rulings/band.md` row is written against. The generator's
+    `last` and `seen` a `rulings/band` row is written against. The generator's
     own list: a band it resolved by the ToC, or by a ruling, is not here."""
     used, _ = _consult(root, refs, tick)
     return used.asked
@@ -1276,7 +1235,7 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
             rows.append({"kind": "language_here", "key": f"{line} {form}",
                          "cost": DEAD_COSTS["language_here"],
                          "why": "the form stands on no such line; lookup falls "
-                                "through to its row in language.md"})
+                                "through to its row in rulings/language"})
     ruled_seams = seams(root)
     for ref in sorted(ruled_seams):
         if used.gaps.get(ref, ("", ""))[1] != "ruled":
@@ -1309,7 +1268,7 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
                          "why": used.refused[key]})
         elif key not in used.patches:
             rows.append({"kind": "patch", "key": label, "cost": DEAD_COSTS["patch"],
-                         "why": "a rulings/band.md row rules this band"
+                         "why": "a rulings/band row rules this band"
                                 if key in ruled_blocks else
                                 "no MainZone-Other band runs from this line to that "
                                 "one; the band asks again"})

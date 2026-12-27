@@ -559,7 +559,7 @@ that book's conventions for everyone's. Each is now the text's to declare, and
   their text: each is marked where the print sets it, as `<p rend="attribution
   in-place">`, and does not move (91 lines, 2026-12-23). Section III's
   «Разсказано …», «Отъ разныхъ лицъ.» and «То-же, что и предыдущая.» match no
-  pattern, and are `rulings/band.md` rows.
+  pattern, and are `rulings/band` rows.
 - **The «Примѣчанія»** are `<note type="commentary">`, each with its opener as
   `<label>`, by two patterns in `generate.commentary`. The heading is a `<label
   type="notes">` in a `<p>`. A page file is div-less, and TEI has no mid-body

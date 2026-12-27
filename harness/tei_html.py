@@ -502,7 +502,7 @@ def _proposed_band(el) -> str | None:
 
     Two stores put `#llm` on a block. A structure patch (`tei patch`) stamps it, with
     `@source`, on every top-level element it lays out, and the patch's path is the key
-    they share. A `rulings/band.md` row stamps the one element it writes (for a
+    they share. A `rulings/band` row stamps the one element it writes (for a
     heading, the `<label>` inside the `<p>`). Its key is `""`, which `blocks` never
     joins to the block before it, so two rulings in a row stay two."""
     if el.get("resp") != PROPOSED:
@@ -519,7 +519,7 @@ def _band_wrap(key: str, html: list[str]) -> str:
     if key.startswith("patches/"):
         what = f"a model set this band's structure (tei/{key})"
     else:
-        what = "a model ruled what kind of block this is (rulings/band.md)"
+        what = "a model ruled what kind of block this is (rulings/band)"
     return (f'<div class="proposed-band" title="proposed — {escape(what)}; '
             f'not yet checked">' + "\n".join(x for x in html if x) + "</div>")
 
@@ -551,7 +551,7 @@ class Renderer:
         #: The encyclopedia, for an inline note's `[[class:slug]]` links, set as an
         #: entry's description sets them (`edition_ui.inline_html`). None: unlinked.
         self.entity_store = None
-        #: `{form: one line}` out of `dictionary.md` (`rulings.gloss_line`), shown on
+        #: `{form: one line}` out of `rulings/dictionary` (`rulings.gloss_line`), shown on
         #: a form's or a phrase's hover. The caller's cache names the table.
         self.glosses: dict[str, str] = {}
         #: Notes `_english_noted` took out of the paragraph it is setting, for
@@ -578,7 +578,7 @@ class Renderer:
         #: The page's errata, lettered, for the foot after the book's own notes.
         self.errata: list[dict] = []
         #: `{seg @xml:id: its partner's}` for each pair a `<listTranspose>` reorders
-        #: (`rulings/line_swap.md`), the segments by id, and the ids the print
+        #: (`rulings/line_swap`), the segments by id, and the ids the print
         #: sets first, which carry the lettered note. `render` fills them.
         self.transposed: dict[str, str] = {}
         self.transposed_segs: dict[str, object] = {}
@@ -964,7 +964,7 @@ class Renderer:
 
     def el_seg(self, el) -> str:
         """A line the print sets transposed with the next (`rulings/
-        line_swap.md`), set in the reading order: each segment of a pair renders
+        rulings/line_swap`), set in the reading order: each segment of a pair renders
         its partner's content. The one the print sets first carries a lettered note, an
         erratum's, giving the print's order. Any other segment is its content."""
         xid = el.get(XML_ID)
@@ -992,7 +992,7 @@ class Renderer:
         return ""
 
     def el_choice(self, el) -> str:
-        """An erratum (`rulings/misprint.md`): the correction in the text, at its
+        """An erratum (`rulings/misprint`): the correction in the text, at its
         rank, and a lettered note at the foot giving what the page prints.
 
         **Letters, not numbers**: the book numbers its own notes from 1 on every
@@ -1081,7 +1081,7 @@ class Renderer:
         if "attribution" in rend:
             # Where and from whom the text was taken down, set after the translation
             # (`generate`); a run moves it on to where the text ends. **A ruled one stays
-            # where the print sets it** (`rulings/band.md`, its `@resp` naming the
+            # where the print sets it** (`rulings/band`, its `@resp` naming the
             # ruling), and so does one the rule found at its text's end (`in-place`).
             cls = ("attribution as-printed" if el.get("resp") else
                    "attribution in-place" if "in-place" in rend else "attribution")
@@ -1098,7 +1098,7 @@ class Renderer:
             return (f'<h3 class="notes-head"><span lang="en">{escape(en)}</span>{src}</h3>'
                     if en else f'<h3 class="notes-head">{self.head_inline(only)}</h3>')
         if only is not None and only.get("type") == "heading":
-            # A heading `rulings/band.md` ruled, outside the ToC (the
+            # A heading `rulings/band` ruled, outside the ToC (the
             # incantations' numbered heads): set as one, with no title supplied.
             return f'<h3 class="block-head">{self.ruled_head(el, only)}</h3>'
         if only is not None and only.get("type") == "title":
@@ -1469,7 +1469,7 @@ class Renderer:
 
     def el_quote(self, el) -> str:
         # `type="indirect"`: another author's matter in Bogoras's words
-        # (`rulings/band.md`'s `paraphrase`), set off as the print sets it but
+        # (`rulings/band`'s `paraphrase`), set off as the print sets it but
         # marked, so it is never taken for the source's own.
         if el.get("type") == "indirect":
             return f'<blockquote class="indirect">{self.blocks(el)}</blockquote>'

@@ -11,7 +11,7 @@ independent reading: a reader that copies a corpus spelling is not a second witn
 
 **A word the book sets more than one way yields no handle at all**: `Čeˊwɪn` (1-042) and
 `Čeˊwin` (1-052) are one word in two settings, and answering with one would erase the
-other. An exemption in `rulings/as_printed.md` does not restore the handle: it rules
+other. An exemption in `rulings/as_printed` does not restore the handle: it rules
 that the ambiguity is real.
 
 **The floor**, `--min-pages`, counts pages *per bucket*, over all its forms together. It

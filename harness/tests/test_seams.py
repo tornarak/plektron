@@ -1,7 +1,7 @@
 """Seams by rule: the generator writes `@part`, from witnesses or a ruling.
 
 A gap's verdict is the two witnesses' where they agree (the first line's measured
-indent and the zone label) and `rulings/page_join.md`'s where they do not. Both sides are
+indent and the zone label) and `rulings/page_join`'s where they do not. Both sides are
 marked, stepping over a footnote or figure at the foot and a plate between the pages.
 """
 from __future__ import annotations
@@ -175,9 +175,8 @@ def test_a_text_page_nobody_has_read_stops_the_join(tmp_path):
 # --- the store -------------------------------------------------------------------
 
 def test_a_ruling_without_a_reason_raises(tmp_path):
-    ruled(tmp_path, "page_join", "1-022 | continues | ", by="ed")
     with pytest.raises(rulings.Malformed, match="says why"):
-        rulings.seams(tmp_path)
+        ruled(tmp_path, "page_join", "1-022 | continues | ", by="ed")
 
 
 def test_a_ruling_with_no_page_to_join_is_dead(tmp_path):

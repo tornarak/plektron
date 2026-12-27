@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from harness.rulings_db import TABLES
+
 REPO = Path(__file__).resolve().parent.parent.parent
 PROJECT = REPO / "jesup" / "bogoras-chukchi"
 WORKSPACE = PROJECT.parent
@@ -96,13 +98,11 @@ EXPECTED_ABSENT = {
     "gt/zones/_columns.json",
     "gt/zones/_order.json",
     "gt/lines/chukchi-1-097.xml",
-    # Retired ("The rulings are a database, and git holds its files").
+    # Retired ("The rulings are a database, and Dolt tracks it").
     "rulings/languages",
     "config/marks_exempt.json", "edition/figure_numbers.json", "edition/editorial",
     *(f"rulings/{t}.md" for t in ("hyphens", "notes", "blocks", "seams", "errata",
                                   "transpositions", "occurrences")),
-    # Written with the first round of agents; remove then.
-    "rulings/round.md",
     # Placeholders in worked examples, not files.
     "mz_1-147_l8/Toy",
     "review/PP-NNN/proposal.json",
@@ -165,6 +165,8 @@ def named_paths(doc: str) -> set[str]:
 def _looks_like_a_path(tok: str) -> bool:
     """Drops the classes of token that have a slash and are not paths. A single token
     no class covers goes in `EXPECTED_ABSENT` instead."""
+    if tok in {f"rulings/{t}" for t in TABLES} | {"rulings/.dolt"}:
+        return False  # a table of the rulings database, and where it is
     if not any("a" <= c.lower() <= "z" for c in tok):
         return False  # an accession number, `70/7867`, or Cyrillic, `-аго/-яго`
     if "." in tok.split("/", 1)[0]:

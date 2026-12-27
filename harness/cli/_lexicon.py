@@ -2,7 +2,7 @@
 
 **The reports** are frequency arms over restored ground truth in `gt/ocr/`, plus
 `glosses`, which reads `tei/`. They are report-only and exit 0. `conflicts` is the only
-one that consults a *ruling*, `rulings/as_printed.md`; it is not beside `proposal
+one that consults a *ruling*, `rulings/as_printed`; it is not beside `proposal
 marks` because what may be exempted is the corpus's spelling, never a reader's.
 
 **The store** is `new` / `check` / `show` / `ratify` / `link`, over `edition/lexicon/`.
@@ -123,7 +123,7 @@ def register(cli):
                "substring of the key, the fold, the form or the key's bare "
                "reduction, so `kulu` finds it. **A word the book spells more than "
                "one way yields no key at all**, and a ruling in "
-               "rulings/as_printed.md does not restore it: that ruling says the "
+               "rulings/as_printed does not restore it: that ruling says the "
                "ambiguity is real. The key is what a reader writes in braces for "
                "`proposal set` to expand. Reports; never gates"
                "\n\nQUERY: any substring; several are an OR, and a page's whole "
@@ -202,7 +202,7 @@ def register(cli):
                help="scaffold an entry at `status: proposed`. **The identity is "
                "the form itself** — the exact string as the page sets it, NFD, "
                "with no language: a form's language is a ruling in "
-               "rulings/language.md, not part of the form, so a key holding a "
+               "rulings/language, not part of the form, so a key holding a "
                "language would leave an unruled form unaddressable. The file is "
                "named by the form's address (`addresses.lexicon_name`), the "
                "same `<stem>-<hash8>` its card is served at, so nobody names it"

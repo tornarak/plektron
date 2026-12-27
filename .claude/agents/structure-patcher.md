@@ -95,7 +95,7 @@ as a compositor set it.
   line printed after it.
 - **`<p>` or `<quote>`** beside these, for a paragraph the band also holds. A band
   that is only paragraphs or quotations is not a patch; report it, and the editor
-  rules it in `rulings/band.md`.
+  rules it in `rulings/band`.
 
 **Never force a shape.** A band you cannot read as one of these stays unpatched,
 and your report says what it looks like. An unresolved band is honest; a wrong

@@ -118,7 +118,7 @@ def test_plain_is_the_text_a_draft_starts_from():
     ({"by": "someone"}, DIALOGUE, "`ed`, or `model:NAME`"),
     ({"name": "mz_elsewhere"}, DIALOGUE, "named for its band's first line"),
     ({}, "<p>Mother. What are you doing? Raven. I am digging a hole.</p>",
-     "a rulings/band.md row"),
+     "a rulings/band row"),
     ({}, "<sp><speaker>Mother.</speaker> <p>What <foreign>are</foreign></p></sp>",
      "is not a patch's"),
     ({}, '<sp resp="#gt"><speaker>Mother.</speaker></sp>', "a patch writes only"),

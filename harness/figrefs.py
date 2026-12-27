@@ -409,7 +409,7 @@ def resolve(span: dict, by_number: dict, by_plate: dict,
       caption must resolve to nothing, not to its neighbour.
     - **a text figure**: `by_number`, only where it holds exactly one *after the plate
       leaves come out*, since a number on a plate is never cited without the plate.
-      `Fig. 1` resolves only through `rulings/figure_number.md`: the map on `1-037`
+      `Fig. 1` resolves only through `rulings/figure_number`: the map on `1-037`
       sets its number after the title, where no caption parses it.
     """
     if span["kind"] == "plate":

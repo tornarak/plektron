@@ -152,6 +152,23 @@ def _memoised_corpus_index():
         L.index = real
 
 
+#: The rulings of the fixture texts that have no database, by where one would be
+#: (`test_generate.ruled`): a database each would take a second to make.
+RULED: dict = {}
+
+
+@pytest.fixture(autouse=True)
+def _rulings_without_a_database(request, monkeypatch):
+    """A fixture text with no database has the rulings its test gave it, or none; outside
+    the tests a text with no database is refused. `no_rulings_stand_in` leaves that so."""
+    if "no_rulings_stand_in" not in request.keywords:
+        from harness import rulings_db
+        monkeypatch.setattr(rulings_db, "_absent",
+                            lambda d: RULED.get(d) or rulings_db.Copy(b"", {}, []))
+    yield
+    RULED.clear()
+
+
 @pytest.fixture(autouse=True)
 def _a_text_at_tmp_path(request):
     """Every `tmp_path` root is a text's stores, as the harness requires of a root."""

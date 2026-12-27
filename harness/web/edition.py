@@ -1004,7 +1004,7 @@ def _decorate(entry: dict, kind: str, root: Path, index: dict,
         # restart at 1 on every plate, and this list enumerates the text series. A plate
         # `by_plate` fails to locate stays in the pool and its numbers print plain, which
         # is the safe direction. Numbers no rule reaches are hand-keyed in
-        # `rulings/figure_number.md`, which `by_number` applies.
+        # `rulings/figure_number`, which `by_number` applies.
         #
         # `pair` is comma-joined because **a figure is not a box**: some are drawn in
         # two, lettered a and b under one caption (`figures.crop_keys`). `openFigure`
@@ -2423,7 +2423,7 @@ def annotation_card(request: Request, cls: str, slug: str):
 def lexicon_index(request: Request):
     """Every attested Tier-1 form, grouped by the language its pages set.
 
-    A form's language is a row in `rulings/language.md`, which `tei generate` joins into
+    A form's language is a row in `rulings/language`, which `tei generate` joins into
     every page; a form no row rules sits in the last branch, which is the language
     worklist. Every Tier-1 code appears whether or not it holds anything.
     """
@@ -2450,7 +2450,7 @@ def _forms(root: Path) -> list[dict]:
     """The lexicon's population: every form `gt/ocr/` attests, in one list.
 
     The forms and their counts come from adjudicated ground truth, the language and
-    attesting pages from `tei/` where a `rulings/language.md` row rules one, the note from
+    attesting pages from `tei/` where a `rulings/language` row rules one, the note from
     `edition/lexicon/` where an editor has written one. Most forms have no entry, and are
     listed all the same.
     """

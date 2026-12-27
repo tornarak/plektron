@@ -169,13 +169,9 @@ SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
                # in `gt/fig/`, and nothing else folds it (`proposal fix` only swaps one
                # mark against `resolved`).
                "review/captions/proposal.json",
-               "review/captions/decision.json",
-               # The ruling stores, a text's and the workspace's. A row is keyed by the
-               # form it judges, so a precomposed form is a row that silently matches
-               # nothing. **NFD only** (`_nfd_only`): a ruling names the very marks it
-               # rules on, so the folds and the spacing fix would rewrite the evidence a
-               # row stands on.
-               "rulings/*.md", "rulings/*/*.md")
+               "review/captions/decision.json")
+# Not the rulings: `rulings_db.write` puts each row in NFD, and a ruling names the very marks
+# it rules on, so nothing else here may touch one.
 
 # `proposal.json` is a model's reading before adjudication, checked mid-pass by an explicit
 # `--path` and never by the corpus walk: on a page already restored its worklist findings
@@ -218,7 +214,7 @@ def scoped_files(root: Path = Path("."), include_path_only: bool = False) -> lis
     ws = workspace_root(root)
     for pat, base in [(pat, b) for pat in globs for b in (root, ws)
                       if b == root or (b is not None
-                                       and pat.startswith(("edition/", "rulings/")))]:
+                                       and pat.startswith("edition/"))]:
         for p in sorted(base.glob(pat)):
             # A directory can hold both `mets.xml` and `METS.xml`; neither is corpus,
             # and a manifest has no text to normalize.
@@ -479,8 +475,6 @@ def scan(root: Path = Path("."), paths: list[Path] | None = None,
         if nfd != text:
             offenders.append({"path": rel, "delta": len(nfd) - len(text),
                               "chars": _precomposed(text)})
-        if _nfd_only(p, root):
-            continue
         # Checked against the NFD form, so a precomposed lookalike and its decomposed twin
         # report identically.
         rules = keying.rules_for(p, root)
@@ -505,11 +499,6 @@ def scan(root: Path = Path("."), paths: list[Path] | None = None,
             "unlicensed_marks": unlicensed, "lookalikes": worklist,
             "spacing_offenders": spacing, "footnote_markers": footnotes,
             "fold_offenders": folds}
-
-
-def _nfd_only(p: Path, root: Path) -> bool:
-    """A ruling store's file, held to NFD and nothing else (`SCOPE_GLOBS`)."""
-    return "rulings" in Path(_rel(p, root)).parts
 
 
 def _folds_apply(p: Path, root: Path) -> bool:
@@ -593,10 +582,9 @@ def convert(root: Path = Path("."), dry_run: bool = False,
         except (OSError, UnicodeDecodeError):
             continue
         nfd = unicodedata.normalize("NFD", before)
-        nfd_only = _nfd_only(p, root)
-        if _folds_apply(p, root) and not nfd_only:
+        if _folds_apply(p, root):
             nfd = _fold_outside_description(nfd, p, keying.rules_for(p, root))
-        after = nfd if nfd_only else _fix_spacing(nfd, commentary=p.suffix == ".json")
+        after = _fix_spacing(nfd, commentary=p.suffix == ".json")
         if after == before:
             continue
 

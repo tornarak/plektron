@@ -97,7 +97,7 @@ def _figures_on_page(ref: str, root: Path = Path(".")) -> list[dict]:
     **It is the generator's own source.** `figures.figure_boxes` gives both this list and
     the page's `<figure n>`, so `validate` checking one against the other is one witness,
     not two. Never derive the number from the caption here: `figure_boxes` also reads the
-    editor's patches in `rulings/figure_number.md`.
+    editor's patches in `rulings/figure_number`.
 
     `n` is null where the caption prints no number or there is no caption, and neither is
     an error: the build places such a figure by page. Plates restart their numbering, reach
@@ -212,7 +212,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
 
     # **The words are the text's own** (`text.Book.rows`), so a form broken by a line end
     # or a page turn is one form, on the line it starts on. Its hyphen is whatever
-    # `rulings/hyphen.md` says; where nobody has ruled, it stands as printed, and the
+    # `rulings/hyphen` says; where nobody has ruled, it stands as printed, and the
     # word's `join` says `tier1`: marking a word as native settles nothing about its hyphen
     # (the editor, 2026-12-26).
     text = text or book(root)
@@ -231,7 +231,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # **An override selects its token, glyph or none.** `Toy`, `Mra` and `Q!x!` are
     # dog-driving calls (`1-147`) with no notation mark, and `Toy` is an English word
     # elsewhere, so no corpus-wide form row may name it. A row of
-    # `rulings/language_here.md` is one occurrence, by line `@ID` and form.
+    # `rulings/language_here` is one occurrence, by line `@ID` and form.
     overridden: dict[str, set[str]] = {}
     for (line_id, f) in text.languages_here:
         overridden.setdefault(line_id, set()).add(f)

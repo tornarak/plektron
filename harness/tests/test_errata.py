@@ -1,4 +1,4 @@
-"""Errata: the source's own misprints, corrected in `rulings/misprint.md`.
+"""Errata: the source's own misprints, corrected in `rulings/misprint`.
 
 A row is keyed by the page, the line's ALTO `@ID` and the printed string, which must
 stand once on that line. The page keeps the print in `<sic>` and the correction beside
@@ -75,9 +75,8 @@ def test_a_row_whose_line_no_longer_prints_it_is_an_error(tmp_path):
     ({"corrected": ""}, "required"),
 ])
 def test_a_malformed_row_raises(tmp_path, cells, why):
-    _rule(tmp_path, "mz_1-021_l1_1", **cells)
     with pytest.raises(rulings.Malformed, match=why):
-        rulings.errata(tmp_path)
+        _rule(tmp_path, "mz_1-021_l1_1", **cells)
 
 
 # --- a patch is written against the print --------------------------------------

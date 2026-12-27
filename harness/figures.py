@@ -1726,7 +1726,7 @@ def paired(ref: str, root: Path = Path("."),
     `unpaired_captions` is a FigDesc no picture claimed. It should always be empty, and
     `reconcile` reports it; nothing here refuses.
 
-    **`rulings/figure_number.md` outranks the geometry.** A patch names which picture a
+    **`rulings/figure_number` outranks the geometry.** A patch names which picture a
     printed number belongs to, and the caption printing that number is then that
     picture's (`2-068`).
     """
@@ -1963,7 +1963,7 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
 
     Numbers are strings, as `refs.figure_number` read them off the caption.
 
-    **Then `rulings/figure_number.md` overrides**, for a page the printer set his own
+    **Then `rulings/figure_number` overrides**, for a page the printer set his own
     way: `1-037`'s number after the title, `2-068`'s two pictures above two stacked
     captions. Widening a derivation to admit those would misfire on ordinary leaves. A
     patch **replaces** its number's derived entries, or a corrected number would be
@@ -1982,7 +1982,7 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
 
 
 def number_patches(root: Path = Path(".")) -> list[dict]:
-    """The figures `rulings/figure_number.md` numbers: which boxes on which leaf a printed
+    """The figures `rulings/figure_number` numbers: which boxes on which leaf a printed
     number names, and `why`, what the rule saw instead."""
     out: dict[str, dict] = {}
     for r in _numbered(root):
@@ -1993,7 +1993,7 @@ def number_patches(root: Path = Path(".")) -> list[dict]:
 
 
 def unnumbered(root: Path = Path(".")) -> list[dict]:
-    """Artwork `rulings/figure_number.md` says the book numbers nowhere, an entry a box.
+    """Artwork `rulings/figure_number` says the book numbers nowhere, an entry a box.
 
     That is an answer and not a parse that failed, so the generator stops asking about it
     (`3-006`'s kinship charts).
