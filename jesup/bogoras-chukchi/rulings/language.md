@@ -1087,7 +1087,7 @@ what decided it.
 | oˊčɪtkɵk | ckt | model:unrecorded | proposed | "The Chukchee / have a special word for these exclamations, — oˊčɪtkɵk (“to give answering / calls”)" |
 | oˊkkal | ckt | model:unrecorded | proposed | "A game which is called oˊkkal" in the Chukchee children's games chapter |
 | oˊrwu-qaˊa-raˊmkɪt | ckt | model:unrecorded | proposed | Chukchee name list for Tungus and Yukaghir |
-| oˊshtol | ru itl | model:unrecorded | proposed | "used by the Russians in northeastern Siberia" and "are both of Kamchadal origin" |
+| oˊshtol | ru | ed | ratified | "used by the Russians in northeastern Siberia" and "are both of Kamchadal origin" |
 | pag̣čêˊm-vaˊɪrg̣ɪt | ckt | model:unrecorded | proposed | "The last name is given chiefly to the" |
 | pag̣g̣oˊlhɪn | ckt | model:unrecorded | proposed | "called pag̣g̣oˊlhɪn" in the Chukchee lamp passage |
 | palaˊwkun | ckt | model:unrecorded | proposed | unmarked: "“enclosure of the dead one” (palaˊwkun)" |
