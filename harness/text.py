@@ -356,7 +356,7 @@ class Book:
         return v
 
     def _row(self, token: str) -> str | None:
-        """The `hyphens.md` row for a broken word: its own, else its stem's, so a ruling
+        """The `hyphen.md` row for a broken word: its own, else its stem's, so a ruling
         on `Kereˊt-kun` holds for `Kereˊt-kun’s`."""
         return next((k for k in (_fold(token), _fold(self.stem(token.strip(EDGE_PUNCT))))
                      if k in self.ruled), None)
@@ -516,7 +516,7 @@ class Book:
                      for v in verdicts if v["at"] in index]
 
     def reached(self, ref: str) -> set[str]:
-        """The `hyphens.md` rows that decided a word of this page, as the table keys
+        """The `hyphen.md` rows that decided a word of this page, as the table keys
         them. A row reaches the page its word starts on."""
         out = set()
         for b in self.cut(ref)["blocks"]:

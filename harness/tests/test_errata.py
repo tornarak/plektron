@@ -1,4 +1,4 @@
-"""Errata: the source's own misprints, corrected in `rulings/errata.md`.
+"""Errata: the source's own misprints, corrected in `rulings/misprint.md`.
 
 A row is keyed by the page, the line's ALTO `@ID` and the printed string, which must
 stand once on that line. The page keeps the print in `<sic>` and the correction beside
@@ -15,11 +15,10 @@ from harness import rulings
 from harness.layout import stem_for
 from harness.lines import page_lines
 from harness.patch import plain, splice
-from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_generate import lines_at, ruled, stores
 
 TEXT = ["The herdsmen carry teh lamp with them,", "and teh fire is kept alive."]
 BLOCKS = [("MainZone-P", lines_at(TEXT))]
-HEADER = "| ref | line | printed | corrected | status | by | note |"
 
 
 def _page(tmp_path: Path, blocks=BLOCKS) -> list[str]:
@@ -29,21 +28,14 @@ def _page(tmp_path: Path, blocks=BLOCKS) -> list[str]:
     return [r["line_id"] for r in page_lines(alto, tmp_path, ref="1-021")]
 
 
-def _rule(tmp_path: Path, *rows: str) -> None:
-    d = tmp_path / rulings.DIR
-    d.mkdir(parents=True, exist_ok=True)
-    (d / rulings.ERRATA).write_text(HEADER + "\n|---|---|---|---|---|---|---|\n"
-                                    + "\n".join(rows) + "\n", encoding="utf-8")
-
-
-def _row(line: str, printed="teh lamp", corrected="the lamp", status="proposed",
-         by="model:x") -> str:
-    return f"| 1-021 | {line} | {printed} | {corrected} | {status} | {by} | |"
+def _rule(tmp_path: Path, line: str, printed="teh lamp", corrected="the lamp", status="",
+          by="model:x") -> None:
+    ruled(tmp_path, "misprint", f"{line} | {printed} | {corrected}", by=by, status=status)
 
 
 def test_a_misprint_keeps_its_print_beside_the_correction(tmp_path):
     ids = _page(tmp_path)
-    _rule(tmp_path, _row(ids[0]))
+    _rule(tmp_path, ids[0])
     doc, rep = gen.build("1-021", tmp_path)
     assert ('<choice><sic>teh lamp</sic><corr resp="#llm">the lamp</corr></choice>'
             in doc)
@@ -54,46 +46,38 @@ def test_a_misprint_keeps_its_print_beside_the_correction(tmp_path):
 
 def test_a_ratified_correction_is_gt(tmp_path):
     ids = _page(tmp_path)
-    _rule(tmp_path, _row(ids[0], status="ratified", by="ed"))
+    _rule(tmp_path, ids[0], status="ratified", by="ed")
     doc, _ = gen.build("1-021", tmp_path)
     assert '<corr resp="#gt">the lamp</corr>' in doc
 
 
 def test_a_string_twice_on_its_line_is_refused_and_dead(tmp_path):
     ids = _page(tmp_path, [("MainZone-P", lines_at(["teh one and teh other."]))])
-    _rule(tmp_path, _row(ids[0], printed="teh", corrected="the"))
+    _rule(tmp_path, ids[0], printed="teh", corrected="the")
     doc, _ = gen.build("1-021", tmp_path)
     assert "<choice>" not in doc
     (d,) = rulings.dead(tmp_path, ["1-021"])["dead"]
-    assert (d["kind"], d["cost"]) == ("erratum", "error") and "2 times" in d["why"]
+    assert (d["kind"], d["cost"]) == ("misprint", "error") and "2 times" in d["why"]
 
 
 def test_a_row_whose_line_no_longer_prints_it_is_an_error(tmp_path):
     """The misprint would read as printed, and nothing would ask about it again."""
     ids = _page(tmp_path)
-    _rule(tmp_path, _row(ids[1]))           # line 2 prints `teh fire`, not `teh lamp`
+    _rule(tmp_path, ids[1])           # line 2 prints `teh fire`, not `teh lamp`
     r = rulings.dead(tmp_path, ["1-021"])
-    assert [d["kind"] for d in r["dead"]] == ["erratum"] and not r["ok"]
+    assert [d["kind"] for d in r["dead"]] == ["misprint"] and not r["ok"]
 
 
-@pytest.mark.parametrize("row,why", [
-    (_row("l1", corrected="teh lamp"), "the correction is the printed text"),
-    (_row("l1", by="ed"), "a human's act"),
-    (_row("l1", status="maybe"), "status"),
-    ("| 1-021 | l1 | teh lamp | | proposed | model:x | |", "required"),
+@pytest.mark.parametrize("cells,why", [
+    ({"corrected": "teh lamp"}, "the correction is the printed text"),
+    ({"by": "ed", "status": "proposed"}, "a human's act"),
+    ({"status": "maybe"}, "status"),
+    ({"corrected": ""}, "required"),
 ])
-def test_a_malformed_row_raises(tmp_path, row, why):
-    _rule(tmp_path, row)
+def test_a_malformed_row_raises(tmp_path, cells, why):
+    _rule(tmp_path, "mz_1-021_l1_1", **cells)
     with pytest.raises(rulings.Malformed, match=why):
         rulings.errata(tmp_path)
-
-
-def test_set_erratum_writes_the_editors_ratified_row(tmp_path):
-    got = rulings.set_erratum(tmp_path, "1-021", "l1", "teh lamp", "the lamp",
-                              "a misprint", commit=True)
-    assert got["status"] == "ratified" and got["by"] == "ed"
-    (e,) = rulings.errata(tmp_path).values()
-    assert e.corrected == "the lamp" and e.rank == "#gt"
 
 
 # --- a patch is written against the print --------------------------------------
@@ -126,7 +110,7 @@ def _errors(tmp_path: Path, doc: str) -> list[str]:
 
 def test_a_corrections_rank_re_derives_from_its_row(tmp_path):
     ids = _page(tmp_path)
-    _rule(tmp_path, _row(ids[0]))
+    _rule(tmp_path, ids[0])
     doc, _ = gen.build("1-021", tmp_path)
     assert not _errors(tmp_path, doc)
     forged = doc.replace('<corr resp="#llm">', '<corr resp="#gt">')
@@ -140,7 +124,7 @@ def test_a_corrections_rank_re_derives_from_its_row(tmp_path):
 def test_the_reader_sees_the_correction_and_a_lettered_note(tmp_path):
     from harness.tei_html import render
     ids = _page(tmp_path)
-    _rule(tmp_path, _row(ids[0]))
+    _rule(tmp_path, ids[0])
     doc, _ = gen.build("1-021", tmp_path)
     p = tmp_path / "tei" / "chukchi-1-021.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -155,12 +139,12 @@ def test_the_reader_sees_the_correction_and_a_lettered_note(tmp_path):
 def test_an_erratum_touching_a_tier1_form_is_refused(tmp_path):
     """The corpus header: a Tier-1 form is never corrected, normalized or emended."""
     ids = _page(tmp_path, [("MainZone-P", lines_at(["the word Uweˊlen is old."]))])
-    _rule(tmp_path, _row(ids[0], printed="Uweˊlen is", corrected="Uweˊlin is"))
+    _rule(tmp_path, ids[0], printed="Uweˊlen is", corrected="Uweˊlin is")
     doc, rep = gen.build("1-021", tmp_path)
     assert "<foreign" in doc, "the fixture must carry a Tier-1 form"
     assert "<choice>" not in doc and rep["errata"] == 0
     (d,) = rulings.dead(tmp_path, ["1-021"])["dead"]
-    assert (d["kind"], d["cost"]) == ("erratum", "error")
+    assert (d["kind"], d["cost"]) == ("misprint", "error")
     assert "never emended" in d["why"]
 
 

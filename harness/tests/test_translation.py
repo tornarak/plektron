@@ -334,7 +334,7 @@ HEAD = nfd("Разсказъ (буквально: правдивая вѣсть)
 
 
 def test_ruling_a_band_a_heading_keeps_its_english(tmp_path):
-    """A `rulings/blocks.md` heading keeps the digest it had as a paragraph. A bare
+    """A `rulings/band.md` heading keeps the digest it had as a paragraph. A bare
     `<label>`, the head the ToC joined, is not source."""
     text(tmp_path, PAGE.replace("<pb n=\"5\"/>", f"<pb n=\"5\"/><p>{HEAD}</p>"))
     store(tmp_path, english(translation.units(tmp_path, "1-061")))

@@ -419,7 +419,7 @@ def _zone_opens(ref: str, root: Path, text: Book | None = None) -> str:
     (the editor, 2026-12-24), the kind stated on each page and never inferred from the
     neighbour. Such a band may be that continuation, and the label of the prose band
     *below* it says nothing about the gap (3-055's quotation). The band is ruled when a
-    `rulings/blocks.md` row or a patch starts on its first line; a heading, a title, or
+    `rulings/band.md` row or a patch starts on its first line; a heading, a title, or
     an Other band nothing rules yet is passed over."""
     from .text import book
     text = text or book(root)
@@ -466,7 +466,7 @@ def text_neighbour(ref: str, root: Path, step: int,
         return nxt if ocr.exists() and zones.exists() else None
 
 
-#: A `rulings/seams.md` ruling → the verdict the generator marks by.
+#: A `rulings/page_join.md` ruling → the verdict the generator marks by.
 SEAM_VERDICTS = {"continues": "continued", "resumes": "resumed", "fresh": "fresh"}
 #: The verdicts under which an element runs across the gap.
 RUNS_ON = ("continued", "resumed")
@@ -484,7 +484,7 @@ def seam_verdict(ref: str, root: Path, text: Book | None = None) -> tuple[str, s
     witness` where a model set the label). With no measurable indent (a page opening on
     a heading) the label alone may say `fresh`, which is what an unwritten seam means
     anyway (`label`); it may not alone say `continued`, which writes markup on two
-    pages. Anything else is `unsettled` until `rulings/seams.md` rules it
+    pages. Anything else is `unsettled` until `rulings/page_join.md` rules it
     (`ruled`), and `tei gaps` lists it. `seam.OPENS_MEANS` reads the indent.
     """
     from .seam import OPENS_MEANS
@@ -602,7 +602,7 @@ def _mark_seams(body: list[str], before: str, after: str, ref: str = "",
     count of the kind, which this page's build does not have. **Its unit runs on
     under `continued` alone** (`seam.UNITS`): a quotation's paragraph parted as
     above, a list's item or a table's row linked the same way as its container.
-    Same kind on both sides is the convention (`rulings/blocks.md`); a link that
+    Same kind on both sides is the convention (`rulings/band.md`); a link that
     meets another kind resolves to nothing, and `validate` says so."""
     def edge(order) -> int | None:
         for i in order:
@@ -843,7 +843,7 @@ def _phrase_spans(full: str, matcher: re.Pattern | None,
 
 def block_anchor(ref: str, rows: list[tuple[int, str]], by_index: dict[int, dict]
                  ) -> tuple[tuple[str, str, str], str]:
-    """A band's `rulings/blocks.md` key — `(ref, first line @ID, last line @ID)` —
+    """A band's `rulings/band.md` key — `(ref, first line @ID, last line @ID)` —
     and its `rulings.band_seen`, over the lines the band sets.
 
     The generator and the worklist both use this, so a ruling is looked up by the anchor
@@ -1108,7 +1108,7 @@ def _emit(full: str, spans: list, indent: str) -> str:
 def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                   by_index: dict[int, dict], page_errata: dict, others: list
                   ) -> tuple[list, set, dict]:
-    """The `<choice>` each `rulings/errata.md` row sets over its printed string:
+    """The `<choice>` each `rulings/misprint.md` row sets over its printed string:
     `(spans, applied keys, {key: why refused})`.
 
     **The print stays, in `<sic>`, and keeps every span the rule set inside it.** The
@@ -1155,7 +1155,7 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
 def _transpose_spans(ref: str, rows: list[tuple[int, str]], offsets: list[int],
                      by_index: dict[int, dict], page_rulings: dict, others: list
                      ) -> tuple[list, str, set, dict]:
-    """The `<seg>` round each line of a `rulings/transpositions.md` row, and the
+    """The `<seg>` round each line of a `rulings/line_swap.md` row, and the
     `<listTranspose>` that says the text reads the second first:
     `(spans, metadata, applied keys, {key: why refused})`.
 
@@ -1206,7 +1206,7 @@ _NUMBER_LINE = re.compile(r"\s*(\d{1,3})\.\s*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+\)
 #: page**, since nobody edits one.
 def _occurrence(line: str) -> str:
     """Where the answer to an entity candidate goes: a row keyed by its line."""
-    return (f"What this occurrence means is a row of rulings/occurrences.md "
+    return (f"What this occurrence means is a row of rulings/entity_link.md "
             f"against line {line}: the entry it names, or `none`")
 
 
@@ -1528,12 +1528,12 @@ def build(ref: str, root: Path = Path("."),
                        f'{v["hyphenated"]}× {escape(v["token"])!r} against '
                        f'{v["joined"]}× {escape(v["resolved"])!r} — so nothing '
                        f'mechanical decides this one. Rule the word close or '
-                       f'keep in rulings/hyphens.md')
+                       f'keep in rulings/hyphen.md')
             else:
                 say = (f'the corpus sets neither {escape(v["token"])!r} nor '
                        f'{escape(v["resolved"])!r} away from a line end, so no '
                        f'page witnesses the spelling. Rule the word close or '
-                       f'keep in rulings/hyphens.md')
+                       f'keep in rulings/hyphen.md')
             body.append(f'      <!-- line-end hyphen, line {v["line"]}: '
                         f'{comment_safe(say)} -->')
         hyph_open[:] = [h for h in hyph_open if not take(h)]
@@ -1863,7 +1863,7 @@ def build(ref: str, root: Path = Path("."),
             key, seen = block_anchor(ref, rows, by_index)
             ruled = block_rulings.get(key)
             if ruled is not None:
-                # Answered in `rulings/blocks.md`. The band's two end lines are the
+                # Answered in `rulings/band.md`. The band's two end lines are the
                 # anchor, so a re-cut band finds nothing here and asks again.
                 if consulted is not None:
                     consulted.blocks[key] = seen
@@ -1917,7 +1917,7 @@ def build(ref: str, root: Path = Path("."),
             body.append('      <!-- unresolved zone (MainZone-Other): a heading, a '
                         'table, verse, or a caption — the store does not '
                         'distinguish them. A paragraph, quotation or heading is '
-                        'a rulings/blocks.md row (`harness tei blocks`); a table, '
+                        'a rulings/band.md row (`harness tei blocks`); a table, '
                         'list, verse or dialogue a structure patch (`harness tei '
                         'patch`). A milestone above it means the ToC recognized a '
                         'head at its front, and not that the whole block is one -->')
@@ -2019,7 +2019,7 @@ def build(ref: str, root: Path = Path("."),
                     'note. Either the recognizer dropped it, which is a gt/ocr/ '
                     'correction, or this is foot-text running over from the '
                     'previous page — which the book does once or twice, and '
-                    'which rulings/notes.md rules by its first line, '
+                    'which rulings/note_runover.md rules by its first line, '
                     f'{line_ids.get(head) or "#" + str(head)} -->')
             body.append(f'      <note{f' n="{n}"' if n else ""} '
                         f'place="bottom">{text}</note>')

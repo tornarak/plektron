@@ -13,8 +13,8 @@ _TABLES = click.Choice(tuple(db.TABLES))
 
 
 def register(cli):
-    g = group(cli, "ruling", "the rulings database: the languages, the dictionary and the "
-              "compounds, each row proposed by a model or said yes to by the editor, and "
+    g = group(cli, "ruling", "the rulings database: every judgement about the book, "
+              "each row proposed by a model or said yes to by the editor, and "
               "the files git holds of them", section="The passes")
     commit = lambda p, what: opt(p, "--commit", is_flag=True, help=f"{what}; report otherwise")
     by = lambda p: opt(p, "--by", required=True, metavar="WHO",
@@ -149,8 +149,9 @@ def run_ratify(a) -> int:
 
 def run_list(a) -> int:
     rows = (db.in_round(a.root, a.table, a.round_) if a.round_ else db.read(a.root, a.table))
-    out(a, with_key([{k: v for k, v in r.items() if k != "book"} for r in rows
-                     if a.status in (None, r["status"])], a.root))
+    out(a, [{k: v for k, v in r.items() if k != "book"}
+            for r in db.named(a.root, a.table, [r for r in rows
+                                                if a.status in (None, r["status"])])])
     return 0
 
 

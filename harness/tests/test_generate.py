@@ -41,7 +41,7 @@ def alto(tmp_path: Path, ref: str, blocks: list[tuple[str, list[tuple[str, int]]
     for i, (label, lines) in enumerate(blocks, start=1):
         tags.append(f'<OtherTag ID="T{i}" TYPE="type" LABEL="{label}"/>')
         tl = "".join(
-            f'<TextLine ID="l{i}_{j}" HPOS="{X0}" VPOS="{v}" WIDTH="1700" '
+            f'<TextLine ID="mz_{ref}_l{i}_{j}" HPOS="{X0}" VPOS="{v}" WIDTH="1700" '
             f'HEIGHT="{LINE_H}"><String CONTENT="{t}"/></TextLine>'
             for j, (t, v) in enumerate(lines, start=1))
         body.append(f'<TextBlock ID="b{i}" HPOS="{X0}" VPOS="{lines[0][1]}" '
@@ -287,19 +287,16 @@ def test_a_note_whose_marker_did_not_read_gets_no_n(tmp_path):
 
 
 def _ruled_runover(tmp_path: Path, line: str) -> None:
-    (tmp_path / "rulings").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "rulings" / "notes.md").write_text(
-        "| ref | line | ruling | note |\n|---|---|---|---|\n"
-        f"| 1-021 | {line} | continues | |\n", encoding="utf-8")
+    ruled(tmp_path, "note_runover", f"{line} | ")
 
 
 def test_a_note_ruled_a_runover_is_no_longer_asked_about(tmp_path):
-    """`rulings/notes.md` is keyed by the note's first line."""
+    """`rulings/note_runover.md` is keyed by the note's first line."""
     blocks = [("MainZone-P", lines_at(["Body text.¹"])),
               ("MarginTextZone-Notes",
                lines_at(["Jackson, II, p. 17.", "¹ A real one."], 245))]
     stores(tmp_path, "1-021", blocks)
-    _ruled_runover(tmp_path, "l2_1")
+    _ruled_runover(tmp_path, "mz_1-021_l2_1")
     doc, rep = gen.build("1-021", tmp_path)
     assert '<note place="bottom">Jackson, II, p. 17.</note>' in doc
     assert "the recognizer dropped it" not in doc
@@ -311,7 +308,7 @@ def test_a_runover_ruling_on_another_line_applies_to_nothing(tmp_path):
               ("MarginTextZone-Notes",
                lines_at(["Jackson, II, p. 17.", "¹ A real one."], 245))]
     stores(tmp_path, "1-021", blocks)
-    _ruled_runover(tmp_path, "l2_2")
+    _ruled_runover(tmp_path, "mz_1-021_l2_2")
     doc, _ = gen.build("1-021", tmp_path)
     assert "the recognizer dropped it" in doc
 
@@ -480,10 +477,7 @@ def test_a_draft_is_rewritten_exactly_when_its_output_moves(tmp_path):
     again = gen.generate("1-021", tmp_path)
     assert again["written"] is False and again["why"] == "unchanged"
     before = gen.gen_path("1-021", tmp_path).read_text(encoding="utf-8")
-    (tmp_path / "rulings").mkdir(exist_ok=True)
-    (tmp_path / "rulings" / "hyphens.md").write_text(
-        "| token | ruling | note |\n|---|---|---|\n| to-day | keep | |\n",
-        encoding="utf-8")
+    ruled(tmp_path, "hyphen", "to-day | keep")
     moved = gen.generate("1-021", tmp_path)
     assert moved["written"] is True
     assert gen.gen_path("1-021", tmp_path).read_text(encoding="utf-8") != before
@@ -494,10 +488,7 @@ def test_a_ruling_that_moves_nothing_rewrites_nothing(tmp_path):
     blocks = [("MainZone-P", lines_at(["Body."]))]
     stores(tmp_path, "1-021", blocks)
     gen.generate("1-021", tmp_path)
-    (tmp_path / "rulings").mkdir(exist_ok=True)
-    (tmp_path / "rulings" / "hyphens.md").write_text(
-        "| token | ruling | note |\n|---|---|---|\n| to-day | keep | |\n",
-        encoding="utf-8")
+    ruled(tmp_path, "hyphen", "to-day | keep")
     assert gen.generate("1-021", tmp_path)["why"] == "unchanged"
 
 
@@ -785,12 +776,7 @@ def test_a_partial_overlap_is_refused_and_leaves_the_question(tmp_path):
 
 
 def _occurrence_rows(tmp_path, rows: list[tuple[str, str, str, str]]) -> None:
-    d = tmp_path / "rulings"
-    d.mkdir(parents=True, exist_ok=True)
-    (d / "occurrences.md").write_text(
-        "| ref | line | form | entity | status | by | note |\n|---|---|---|---|---|---|---|\n"
-        + "".join(f"| {r} | {ln} | {f} | {e} | proposed | model:x | |\n"
-                  for r, ln, f, e in rows), encoding="utf-8")
+    ruled(tmp_path, "entity_link", *(f"{ln} | {f} | {e}" for _, ln, f, e in rows))
 
 
 def _asked_lines(doc: str) -> list[str]:
@@ -799,7 +785,7 @@ def _asked_lines(doc: str) -> list[str]:
 
 
 def test_an_occurrence_ruling_links_the_animal_and_leaves_the_verb_bare(tmp_path):
-    """*bear* is `auto: no`. A row of `rulings/occurrences.md` links it at the row's
+    """*bear* is `auto: no`. A row of `rulings/entity_link.md` links it at the row's
     rank, or `none` leaves it bare, and neither asks again."""
     from harness import rulings
     from harness.validate import validate
@@ -823,7 +809,7 @@ def test_an_occurrence_ruling_links_the_animal_and_leaves_the_verb_bare(tmp_path
     out.write_text(doc.replace('ref="taxon:ursus" resp="#llm"',
                                'ref="taxon:ursus" resp="#gt"'), encoding="utf-8")
     assert any("does not re-derive" in e for e in validate(out, ctx).errors)
-    assert rulings.dead(tmp_path, ["1-021"])["summary"]["occurrence"] == "2/2 live"
+    assert rulings.dead(tmp_path, ["1-021"])["summary"]["entity_link"] == "2/2 live"
 
 
 def test_an_entry_ruled_on_a_form_inside_a_longer_name_is_refused(tmp_path):
@@ -840,7 +826,7 @@ def test_an_entry_ruled_on_a_form_inside_a_longer_name_is_refused(tmp_path):
     doc, _ = page(tmp_path, "1-021", blocks)
     assert "straddles a Tier-1 handle" in doc and "<rs" not in doc
     (dead,) = rulings.dead(tmp_path, ["1-021"])["dead"]
-    assert dead["kind"] == "occurrence" and "longer native name" in dead["why"]
+    assert dead["kind"] == "entity_link" and "longer native name" in dead["why"]
     _occurrence_rows(tmp_path, [("1-021", line, nfd("Keiˊñu"), "none")])
     doc, _ = page(tmp_path, "1-021", blocks)
     assert "entity candidate" not in doc
@@ -1476,11 +1462,12 @@ def test_an_english_possessive_stays_outside_the_tier1_span(tmp_path):
     assert nfd(">Kereˊtkun's</foreign> own") in doc
 
 
-def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "") -> None:
+def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "",
+          note: str = "") -> None:
     """One of the rulings database's files, whole: each row its key and answer cells."""
     from harness.rulings_db import columns
     cols = columns(table)
-    tail = f"{by} | {status or ('ratified' if by == 'ed' else 'proposed')} | "
+    tail = f"{by} | {status or ('ratified' if by == 'ed' else 'proposed')} | {note}"
     d = root / "rulings"
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{table}.md").write_text(nfd("\n".join(

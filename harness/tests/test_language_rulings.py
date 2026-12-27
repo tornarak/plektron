@@ -62,7 +62,7 @@ def test_the_table_outranks_the_alias_and_an_override_outranks_both(tmp_path):
     entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
     ruled(tmp_path, "language", "Uweˊlen | kpy")
     assert _claim(_page(tmp_path)) == ("kpy", "#llm")
-    ruled(tmp_path, "language_here", "l1_1 | Uweˊlen | ypk", by="ed")
+    ruled(tmp_path, "language_here", "mz_1-021_l1_1 | Uweˊlen | ypk", by="ed")
     assert _claim(_page(tmp_path)) == ("ypk", "#gt")
 
 
@@ -70,13 +70,13 @@ def test_an_override_selects_a_token_with_no_notation_mark(tmp_path):
     """1-147's dog calls `Toy` and `Q!x!` carry no mark, so the glyph test misses them.
     An override is one occurrence and may name an unmarked token on its line."""
     assert '<foreign xml:lang="mul"' not in _page(tmp_path)
-    ruled(tmp_path, "language_here", "l1_1 | came | mul", by="ed")
+    ruled(tmp_path, "language_here", "mz_1-021_l1_1 | came | mul", by="ed")
     assert ('<foreign xml:lang="mul" resp="#gt"><seg resp="#gt">came</seg>'
             '</foreign> to') in _page(tmp_path)
 
 
 def test_an_override_on_another_line_applies_to_nothing(tmp_path):
-    ruled(tmp_path, "language_here", "l9_9 | Uweˊlen | ypk", by="ed")
+    ruled(tmp_path, "language_here", "mz_1-021_l9_9 | Uweˊlen | ypk", by="ed")
     assert _claim(_page(tmp_path)) is None
 
 
@@ -215,7 +215,7 @@ def test_pending_lists_an_unruled_form_with_its_line(tmp_path):
     got = rulings.language_pending(tmp_path, ["1-021"])
     assert [f["form"] for f in got] == [FORM]
     occ = got[0]["occurrences"][0]
-    assert occ["page"] == "chukchi-1-021" and occ["line"] == "l1_1"
+    assert occ["page"] == "chukchi-1-021" and occ["line"] == "mz_1-021_l1_1"
     assert "came to" in occ["text"]
 
 
@@ -240,7 +240,7 @@ def test_pending_lists_what_the_dictionary_says_nothing_of(tmp_path):
 
 def test_a_form_ruled_only_at_its_place_is_asked_its_meaning_there(tmp_path):
     stores(tmp_path, "1-021", BLOCKS)
-    ruled(tmp_path, "language_here", "l1_1 | came | ckt", by="ed")
+    ruled(tmp_path, "language_here", "mz_1-021_l1_1 | came | ckt", by="ed")
     got = rulings.gloss_pending(tmp_path, ["1-021"])
     assert [(f["form"], f["lang"], f["status"]) for f in got] == [("came", "ckt", "ratified")]
 
@@ -420,14 +420,6 @@ def test_the_peoples_net_names_every_language_but_the_chukchee(tmp_path):
 
 # ------------------------------------------------------------ what still applies
 
-def _rulings_file(tmp_path: Path, name: str, header: str, rows: list[str]) -> None:
-    d = tmp_path / rulings.DIR
-    d.mkdir(parents=True, exist_ok=True)
-    cols = header.count("|") - 1
-    (d / name).write_text(header + "\n|" + "---|" * cols + "\n" + "\n".join(rows) + "\n",
-                          encoding="utf-8")
-
-
 def _dead(tmp_path: Path) -> dict:
     r = rulings.dead(tmp_path, ["1-021"])
     return {(d["kind"], d["key"]): d["cost"] for d in r["dead"]} | {"ok": r["ok"]}
@@ -437,9 +429,8 @@ def test_a_ruling_the_generator_reached_is_live(tmp_path):
     stores(tmp_path, "1-021", [("MainZone-P", lines_at(
         [nfd("They came to Uweˊlen to-"), "day in the spring."]))])
     ruled(tmp_path, "language", "Uweˊlen | ckt")
-    ruled(tmp_path, "language_here", "l1_1 | Uweˊlen | ypk", by="ed")
-    _rulings_file(tmp_path, rulings.HYPHENS, "| token | ruling | note |",
-                  ["| to-day | keep | |"])
+    ruled(tmp_path, "language_here", "mz_1-021_l1_1 | Uweˊlen | ypk", by="ed")
+    ruled(tmp_path, "hyphen", "to-day | keep")
     r = rulings.dead(tmp_path, ["1-021"])
     assert r["dead"] == [] and r["ok"]
     assert r["summary"]["language_here"] == "1/1 live"
@@ -450,14 +441,12 @@ def test_a_dead_row_is_listed_and_only_a_dead_place_gates(tmp_path):
     through to the form's row, the answer it was written to correct."""
     stores(tmp_path, "1-021", BLOCKS)
     ruled(tmp_path, "language", "Uweˊlen | ckt", "Qoˊla | ckt")
-    _rulings_file(tmp_path, rulings.HYPHENS, "| token | ruling | note |",
-                  ["| light-gray | keep | |"])
-    _rulings_file(tmp_path, rulings.NOTES, "| ref | line | ruling | note |",
-                  ["| 1-021 | l1_1 | continues | |"])
+    ruled(tmp_path, "hyphen", "light-gray | keep")
+    ruled(tmp_path, "note_runover", "mz_1-021_l1_1 | ")
     assert _dead(tmp_path) == {("language", nfd("Qoˊla")): "report",
                                ("hyphen", "light-gray"): "report",
-                               ("note", "1-021 l1_1"): "report", "ok": True}
-    ruled(tmp_path, "language_here", "l1_9 | Uweˊlen | ypk", by="ed")
+                               ("note_runover", "1-021 mz_1-021_l1_1"): "report", "ok": True}
+    ruled(tmp_path, "language_here", "mz_1-021_l1_9 | Uweˊlen | ypk", by="ed")
     got = _dead(tmp_path)
-    assert got[("language_here", nfd("l1_9 Uweˊlen"))] == "error"
+    assert got[("language_here", nfd("mz_1-021_l1_9 Uweˊlen"))] == "error"
     assert got["ok"] is False

@@ -9,11 +9,11 @@ the line or in a ruling.
     gt/ocr, gt/fig (llm/ where published)  ->  1 load the lines
                                                2 set aside page numbers, running
                                                  titles, margin line numbers
-    gt/zones, seams.md, notes.md           ->  3 group into blocks
+    gt/zones, page_join, note_runover      ->  3 group into blocks
                                                4 cut into words
-    hyphens.md, the book's own whole
+    hyphen, the book's own whole
       words, the dictionaries              ->  5 join the broken words
-    errata.md, transpositions.md           ->  6 apply the corrections
+    misprint, line_swap                    ->  6 apply the corrections
                                                       |
                                                   THE TEXT  -> check, against the lines
                                                       |

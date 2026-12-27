@@ -98,6 +98,8 @@ EXPECTED_ABSENT = {
     "gt/lines/chukchi-1-097.xml",
     # Retired ("The rulings are a database, and git holds its files").
     "rulings/languages",
+    *(f"rulings/{t}.md" for t in ("hyphens", "notes", "blocks", "seams", "errata",
+                                  "transpositions", "occurrences")),
     # Written with the first round of agents; remove then.
     "rulings/round.md",
     # Placeholders in worked examples, not files.

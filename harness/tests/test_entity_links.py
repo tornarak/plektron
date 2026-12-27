@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from test_entities import entry
+from test_generate import ruled
 
 from harness.validate import RESP_RANKS, validate
 
@@ -100,14 +101,10 @@ def test_a_ruled_name_is_refused_outside_the_geographic_classes(tmp_path):
 
 def test_a_human_may_still_mark_a_name_outside_geography(tmp_path):
     """The refusal is about the rank, not the tag. An `#llm` link re-derives from
-    `rulings/occurrences.md`, so the reading is a row there."""
+    `rulings/entity_link.md`, so the reading is a row there."""
     entry(tmp_path, "people:chukchi", status="ratified",
           aliases=[("Reindeer people", True)])
-    (tmp_path / "rulings").mkdir(exist_ok=True)
-    (tmp_path / "rulings" / "occurrences.md").write_text(
-        "| ref | line | form | entity | status | by | note |\n|---|---|---|---|---|---|---|\n"
-        "| 1-021 | mz_1-021_l1 | Reindeer people | people:chukchi | proposed | model:x | |\n",
-        encoding="utf-8")
+    ruled(tmp_path, "entity_link", "mz_1-021_l1 | Reindeer people | people:chukchi")
     assert not gate(tmp_path, body='<p><name type="ethnonym" '
                                    'ref="people:chukchi" resp="#llm">Reindeer '
                                    "people</name></p>")

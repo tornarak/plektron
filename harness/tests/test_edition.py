@@ -307,7 +307,7 @@ def test_a_language_span_says_its_language_and_is_not_framed(tmp_path, tag, titl
 
 def test_a_patch_is_one_proposed_band_and_a_ruling_is_one_each(tmp_path):
     """Elements sharing a patch's `@source` are framed together, across a comment; two
-    `rulings/blocks.md` blocks in a row are two frames; a ratified patch is none."""
+    `rulings/band.md` blocks in a row are two frames; a ratified patch is none."""
     src = 'source="patches/mz_1-021_l3.xml"'
     got = render(tmp_path, (
         f'<p>before</p><p resp="#llm" {src}>a</p><!-- unresolved: x -->'

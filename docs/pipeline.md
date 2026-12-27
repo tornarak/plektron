@@ -163,20 +163,21 @@ upstream change; a ruling keyed by what it judges outlives regeneration by
 construction. The judgements and their keys (formats in `harness/rulings.py`):
 - a form's language: the form, `rulings/language.md`, with `language_here.md` for
   one line that sets it otherwise and `compound.md` for a compound half in English
-  (`tei compounds`); `lexicon pending` lists the forms no row answers. These and
-  `dictionary.md` are the rulings database's files (`harness ruling`), never edited;
+  (`tei compounds`); `lexicon pending` lists the forms no row answers. What each
+  means is `dictionary.md`. All of these, and the files below but the patches, are the
+  rulings database's (`harness ruling`), never edited;
 - a line-end hyphen the corpus cannot decide, or a break with no hyphen
-  printed: the word, `rulings/hyphens.md`;
-- foot-text with no marker: its first line's `@ID`, `rulings/notes.md`;
+  printed: the word, `rulings/hyphen.md`;
+- foot-text with no marker: its first line's `@ID`, `rulings/note_runover.md`;
 - a gap between pages the two witnesses do not settle: the page after it,
-  `rulings/seams.md` (`tei gaps`, `tei seam`); the ink witness is measured by
+  `rulings/page_join.md` (`tei gaps`, `tei seam`); the ink witness is measured by
   `zones opens` into `data/opens.json`;
 - what a `MainZone-Other` band is: its first and last line `@ID`,
-  `rulings/blocks.md` (`tei blocks`);
+  `rulings/band.md` (`tei blocks`);
 - an entity hit no alias may link: page, line `@ID` and form,
-  `rulings/occurrences.md` (below);
-- a misprint, and two lines set the wrong way round: `rulings/errata.md` and
-  `rulings/transpositions.md` (`tei erratum`, `tei transpose`), the editor's;
+  `rulings/entity_link.md` (below);
+- a misprint, and two lines set the wrong way round: `rulings/misprint.md` and
+  `rulings/line_swap.md` (`tei erratum`, `tei transpose`), the editor's;
 - an unnumbered figure: its zones, `edition/figure_numbers.json`.
 
 **Keyed by line, never by zone.** A line's ALTO `@ID` is minted at
@@ -196,7 +197,7 @@ patch also records `seen`, a hash of its band, and is listed when the band has
 moved since.
 
 **Rank is the row's.** A model's row enters at `proposed`, names its producer
-in `by`, and renders `#llm`; a human ratifies by changing the word, and the
+in `by`, and renders `#llm`; a human ratifies (`ruling ratify`), and the
 page renders `#gt`, which `tei validate` re-derives from the store. The
 language rows are the `lang-reader` agent's, which writes them with `ruling add`, and
 stand at `#llm` with no row-by-row review (`docs/decisions.md`, "A model's
@@ -221,7 +222,7 @@ entry).
 TEI. `edition/entities/` holds one markdown record per entity; `tei generate`
 links the unambiguous forms by rule at `#mz`, a form several ratified entries
 claim links to its disambiguation card, and a hit no alias may license stays a
-candidate comment until a `rulings/occurrences.md` row answers it — an entry,
+candidate comment until a `rulings/entity_link.md` row answers it — an entry,
 linked at the row's rank, or `none`.
 
 **The store is the unit of work, not the page.** `harness lexicon misses
@@ -291,7 +292,7 @@ both — so the generator does them, and the reading view gets one clickable
 marker instead of a single `<note>` carrying three notes' text. A marker printed
 twice is two references to one note. A note whose head carries no marker is the one
 it asks about: the recognizer dropped the marker, or the text runs over from the
-page before (`rulings/notes.md`).
+page before (`rulings/note_runover.md`).
 
 **Figures are placed by geometry, and the placement is final.** The box's
 position is real evidence and puts the figure on the right part of the right
@@ -345,6 +346,6 @@ nothing — but it is where the edition is now read.
    version; the page is its own freshness witness, rebuilt and compared byte for
    byte on every run. `harness tei ledger` folds the pages into the per-ref seam ledger;
    the seam (`@part`) is the generator's, from the two witnesses where they agree
-   and `rulings/seams.md` where they do not.
+   and `rulings/page_join.md` where they do not.
 6. ???
 7. PROFIT!

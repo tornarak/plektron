@@ -6,19 +6,9 @@ judgement about the book, at the rank of whoever made it, and may be a model's. 
 generator reads every one on each run, so a regenerated page carries it
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass").
 
-Each kind is one markdown table, keyed by what it judges:
-
-- `hyphens.md` — `| token | ruling | note |`, ruling `close` or `keep`: a line-end
-  hyphen neither the corpus nor the scan can decide. The ruling is about the *word*,
-  case ignored, and holds wherever it breaks. `join` is a word broken at a line end
-  with no hyphen printed; the row spells it whole.
-- `notes.md` — `| ref | line | ruling | note |`, ruling `continues`: foot-text running
-  over from the previous page, keyed by its first line's ALTO `@ID`, which `gt/ocr/`
-  never renumbers.
-- `blocks.md` — `| ref | first | last | kind | status | by | seen | note |`: what a
-  `MainZone-Other` band is (`BLOCK_KINDS`), keyed by its first and last line `@ID`.
-  `status` is its rank, `#llm` or `#gt` on the page; `by` says who proposed it; `seen`
-  hashes what the band held when it was ruled (`band_seen`).
+Each kind is one markdown table, `rulings/<table>.md`, **the rulings database's copy**:
+`harness/rulings_db.py` writes it and nothing else does, and its `TABLES` has each one's
+columns. What each judges is said over its reader below.
 
 **An anchor that does not resolve applies to nothing**, and the question it answered
 comes back on the page (`DEAD_COSTS` has the exceptions).
@@ -26,12 +16,9 @@ comes back on the page (`DEAD_COSTS` has the exceptions).
 Malformed tables raise rather than skip a row: a ruling silently dropped reads like a
 question nobody answered.
 
-**Four tables are the rulings database's copy** (`harness/rulings_db.py`, which writes them
-and nothing else does): `language.md`, a form's language wherever this book prints it;
-`language_here.md`, on one line; `dictionary.md`, what a form means; `compound.md`, a
-compound set half in English. A form of several words is a phrase (`phrases`). The rank the
-TEI carries follows `status`; a model's row stands at `#llm` with no review coming
-(`docs/decisions.md`, "A model's language ruling stands"). `lang` is one of:
+A form of several words is a phrase (`phrases`). The rank the TEI carries follows `status`;
+a model's row stands at `#llm` with no review coming (`docs/decisions.md`, "A model's
+language ruling stands"). A language ruling's `lang` is one of:
 
 - a `langs.py` code — the form is a word of that language;
 - **several codes, space-separated** (`ckt kpy`) — the book gives it as a word of each,
@@ -53,15 +40,12 @@ from pathlib import Path
 from typing import NamedTuple
 
 from .langs import LANGS
-from .refs import norm_ref
+from .refs import norm_ref, ref_of_line
 
 #: A text's rulings directory, beside `gt/` and `config/`; the workspace's holds the
 #: database and its rounds.
 DIR = "rulings"
-HYPHENS = "hyphens.md"
-NOTES = "notes.md"
 HYPHEN_RULINGS = ("close", "keep")
-NOTE_RULINGS = ("continues",)
 
 #: The ruling that a detected form is not foreign: the generator sets it as text.
 NOT_FOREIGN = "none"
@@ -76,13 +60,6 @@ LANG_RANK = {"proposed": "#llm", "ratified": "#gt"}
 
 class Malformed(ValueError):
     """A ruling table the loader will not guess about."""
-
-
-def _rows(path: Path, width: int) -> list[tuple[int, list[str]]]:
-    """A markdown table's body rows as `(line number, cells)`; none if absent."""
-    if not path.exists():
-        return []
-    return _table_rows(path.read_text(encoding="utf-8"), path.name, width)
 
 
 def _table_rows(text: str, name: str, width: int) -> list[tuple[int, list[str]]]:
@@ -102,30 +79,19 @@ def _table_rows(text: str, name: str, width: int) -> list[tuple[int, list[str]]]
 
 
 def _hyphen_table(root: Path) -> dict[str, str]:
-    """`{casefolded token: ruling}`, every row of `rulings/hyphens.md`."""
-    path = Path(root) / DIR / HYPHENS
-    out: dict[str, str] = {}
-    for no, (token, ruling, _note) in _rows(path, 3):
-        if ruling not in (*HYPHEN_RULINGS, "join") or (
-                ruling != "join" and "-" not in token):
-            raise Malformed(f"{path.name}:{no}: {token!r} {ruling!r} — a hyphenated "
-                            f"token and one of {', '.join(HYPHEN_RULINGS)}, or a "
-                            f"word and join")
-        key = token.lower()                        # as `detectors._fold` keys it
-        if key in out:
-            raise Malformed(f"{path.name}:{no}: {token!r} is ruled twice")
-        out[key] = ruling
-    return out
+    return {r["word"].lower(): r["ruling"]           # as `detectors._fold` keys it
+            for _, r in _stored(root, "hyphen")}
 
 
 def hyphens(root: Path = Path(".")) -> dict[str, bool]:
-    """`{casefolded token: close?}` from `rulings/hyphens.md`: its `close` and
-    `keep` rows, a hyphen the line end holds."""
+    """`{casefolded word: close?}` from `rulings/hyphen.md`: its `close` and
+    `keep` rows, a hyphen the line end holds that neither the corpus nor the scan can
+    decide. The ruling is about the word and holds wherever it breaks."""
     return {k: r == "close" for k, r in _hyphen_table(root).items() if r != "join"}
 
 
 def hyphen_joins(root: Path = Path(".")) -> frozenset[str]:
-    """The casefolded words `rulings/hyphens.md` rules `join`: broken at a line end
+    """The casefolded words `rulings/hyphen.md` rules `join`: broken at a line end
     **with no hyphen at all**, `ђоон` / `каlе́` (1-370). `detectors.joined_words`
     rejoins each as the row spells it, its own hyphen and all."""
     return frozenset(k for k, r in _hyphen_table(root).items() if r == "join")
@@ -133,88 +99,27 @@ def hyphen_joins(root: Path = Path(".")) -> frozenset[str]:
 
 def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
     """`{(ref, line @ID)}` for every note ruled foot-text running over from the
-    previous page, from `rulings/notes.md`. Match both halves: an `@ID` alone names
-    no page."""
-    path = Path(root) / DIR / NOTES
-    out: set[tuple[str, str]] = set()
-    for no, (ref, line, ruling, _note) in _rows(path, 4):
-        if not ref or not line or ruling not in NOTE_RULINGS:
-            raise Malformed(f"{path.name}:{no}: needs ref, line and one of "
-                            f"{', '.join(NOTE_RULINGS)}")
-        out.add((ref, line))
-    return out
+    previous page, by its first line, from `rulings/note_runover.md`."""
+    return {(ref_of_line(r["line"]), r["line"]) for _, r in _stored(root, "note_runover")}
 
 
-SEAMS = "seams.md"
 #: `continues`: an element and its unit run across; `resumes`: the element runs
 #: across and the page opens a new unit of it — a list at its next item, a
 #: quotation at a new paragraph; `fresh`: nothing runs across.
 SEAM_RULINGS = ("continues", "resumes", "fresh")
-_SEAM_HEADER = "| ref | ruling | by | note |"
 
 
 def seams(root: Path = Path(".")) -> dict[str, tuple[str, str, str]]:
-    """`{ref: (ruling, by, note)}` from `rulings/seams.md`, keyed by the page *after*
+    """`{ref: (ruling, by, note)}` from `rulings/page_join.md`, keyed by the page *after*
     the gap. A ruling settles a gap the two witnesses do not — the measured indent
     (`data/opens.json`) and the zone label — and so must say why (`note`)."""
-    path = Path(root) / DIR / SEAMS
-    out: dict[str, tuple[str, str, str]] = {}
-    for no, (ref, ruling, by, note) in _rows(path, 4):
-        where = f"{path.name}:{no}"
-        try:
-            ref = norm_ref(ref)
-        except ValueError as e:
-            raise Malformed(f"{where}: {e}") from e
-        if ruling not in SEAM_RULINGS:
-            raise Malformed(f"{where}: ruling {ruling!r} — one of "
-                            f"{', '.join(SEAM_RULINGS)}")
-        if not _BY.fullmatch(by):
-            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
-        if not note:
-            raise Malformed(f"{where}: a seam ruling overrides the witnesses, so it "
-                            "says why")
-        if ref in out:
-            raise Malformed(f"{where}: {ref} is ruled twice")
-        out[ref] = (ruling, by, note)
-    return out
-
-
-def set_seam(root: Path, ref: str, ruling: str, note: str, by: str = "ed",
-             commit: bool = False) -> dict:
-    """Write (or replace) the ruling on the gap before `ref` in `rulings/seams.md`.
-    Report-only unless `commit`; the table is checked whole before it is written."""
-    ref = norm_ref(ref)
-    if ruling not in SEAM_RULINGS:
-        raise Malformed(f"ruling {ruling!r} — one of {', '.join(SEAM_RULINGS)}")
-    note = " ".join(note.split()).replace("|", "/")
-    if not note:
-        raise Malformed("a seam ruling overrides the witnesses, so it says why")
-    path = Path(root) / DIR / SEAMS
-    before = seams(root)
-    was = before.get(ref)
-    rows = {**before, ref: (ruling, by, note)}
-    if commit:
-        text = (path.read_text(encoding="utf-8") if path.exists() else
-                "# The seams the witnesses do not settle: the editor's rulings\n\n"
-                "Keyed by the page *after* the gap. `continues`: a paragraph or "
-                "quotation runs across it, and the generator writes `@part` on both "
-                "sides; `fresh`: it does not. A gap the measured indent and the zone "
-                "label agree on needs no row. Written by `harness tei seam`.\n\n")
-        head = text.split(_SEAM_HEADER)[0].rstrip("\n") + "\n\n"
-        body = "\n".join(f"| {r} | {g} | {b} | {n} |" for r, (g, b, n) in sorted(rows.items()))
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(f"{head}{_SEAM_HEADER}\n|---|---|---|---|\n{body}\n",
-                        encoding="utf-8")
-        seams(root)
-    return {"ref": ref, "ruling": ruling, "was": was[0] if was else "",
-            "by": by, "note": note, "committed": commit}
+    return {r["page"]: (r["ruling"], r["by"], r["note"])
+            for _, r in _stored(root, "page_join")}
 
 
 #: The source's own errors, corrected. **Not a misread**, which is a `gt/ocr/`
 #: correction; `gt/` keeps what the page prints. The misprint stays in `<sic>`, the
 #: correction beside it in `<corr>` at the row's rank.
-ERRATA = "errata.md"
-_ERRATA_HEADER = "| ref | line | printed | corrected | status | by | note |"
 
 
 @dataclass(frozen=True)
@@ -230,92 +135,21 @@ class Erratum:
 
 
 def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
-    """`{(ref, line @ID, printed): Erratum}` from `rulings/errata.md` —
-    `| ref | line | printed | corrected | status | by | note |`.
+    """`{(ref, line @ID, printed): Erratum}` from `rulings/misprint.md`.
 
     Keyed by the line and the printed string, so re-cutting a band moves nothing, and
     a line corrected in `gt/ocr/` until it does not print the string leaves the row
     dead, which `tei rulings` reports. The printed string must stand once on its line:
     twice, and the row could mean either."""
-    path = Path(root) / DIR / ERRATA
-    return _errata_table(path.read_text(encoding="utf-8") if path.exists() else "",
-                         path.name)
-
-
-def _errata_table(text: str, name: str) -> dict[tuple[str, str, str], Erratum]:
-    """`errata`'s rows, parsed out of the table's text rather than its file, so a
-    writer can check a table before anything is on disk."""
-    out: dict[tuple[str, str, str], Erratum] = {}
-    for no, (ref, line, printed, corrected, status, by, note) in _table_rows(text, name, 7):
-        where = f"{name}:{no}"
-        if not (ref and line and printed and corrected):
-            raise Malformed(f"{where}: ref, line, printed and corrected are required")
-        try:
-            ref = norm_ref(ref)
-        except ValueError as e:
-            raise Malformed(f"{where}: {e}") from e
-        if printed == corrected:
-            raise Malformed(f"{where}: the correction is the printed text")
-        if status not in LANG_STATUSES:
-            raise Malformed(f"{where}: status {status!r} — one of "
-                            f"{', '.join(LANG_STATUSES)}")
-        if not _BY.fullmatch(by):
-            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
-        if by == "ed" and status != "ratified":
-            raise Malformed(f"{where}: a correction by `ed` is a human's act, so "
-                            "ratified")
-        key = (ref, line, printed)
-        if key in out:
-            raise Malformed(f"{where}: {printed!r} on {ref} {line} is corrected twice")
-        out[key] = Erratum(corrected, status, by, note)
-    return out
-
-
-def set_erratum(root: Path, ref: str, line: str, printed: str, corrected: str,
-                note: str = "", by: str = "ed", commit: bool = False) -> dict:
-    """Write (or replace) the correction of `printed` on `line` in
-    `rulings/errata.md`, as the editor's (`ed`, ratified). Report-only unless
-    `commit`; the table is checked whole before it is written."""
-    ref = norm_ref(ref)
-    printed, corrected = (unicodedata.normalize("NFD", s.strip())
-                          for s in (printed, corrected))
-    if "|" in printed + corrected:
-        raise Malformed("a `|` cannot stand in a table cell")
-    note = unicodedata.normalize("NFD", " ".join(note.split())).replace("|", "/")
-    status = "ratified" if by == "ed" else "proposed"
-    path = Path(root) / DIR / ERRATA
-    before = errata(root)
-    key = (ref, line, printed)
-    was = before.get(key)
-    rows = {**before, key: Erratum(corrected, status, by, note)}
-    text = (path.read_text(encoding="utf-8") if path.exists() else
-            "# The source's own errors, corrected\n\n"
-            "Keyed by the page, the line's ALTO `@ID` and the printed string, "
-            "which must stand once on that line. The page keeps the print in "
-            "`<sic>` and sets the correction beside it in `<corr>` at the row's "
-            "rank; the reading view shows the correction with a lettered note "
-            "giving the printed reading. A recognizer's misread is not an "
-            "erratum: it is a `gt/ocr/` correction. Written by `harness tei "
-            "erratum`.\n\n")
-    head = text.split(_ERRATA_HEADER)[0].rstrip("\n") + "\n\n"
-    body = "\n".join(f"| {r} | {ln} | {p} | {e.corrected} | {e.status} | {e.by} "
-                     f"| {e.note} |" for (r, ln, p), e in sorted(rows.items()))
-    new = f"{head}{_ERRATA_HEADER}\n|---|---|---|---|---|---|---|\n{body}\n"
-    _errata_table(new, path.name)          # raises before anything is written
-    if commit:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(new, encoding="utf-8")
-    return {"ref": ref, "line": line, "printed": printed, "corrected": corrected,
-            "was": was.corrected if was else "", "status": status, "by": by,
-            "note": note, "committed": commit}
+    return {(ref_of_line(r["line"]), r["line"], r["printed"]):
+            Erratum(r["corrected"], r["status"], r["by"], r["note"])
+            for _, r in _stored(root, "misprint")}
 
 
 #: Two printed lines the compositor set the wrong way round. **Not a misread**:
 #: `gt/ocr/` and the page both keep the print's order, each line in a `<seg>`, and a
 #: `<listTranspose>` says the text reads the second first; the reading view sets them
 #: so, with a lettered note giving the print's order.
-TRANSPOSITIONS = "transpositions.md"
-_TRANSPOSE_HEADER = "| ref | first | second | status | by | note |"
 
 
 @dataclass(frozen=True)
@@ -330,89 +164,23 @@ class Transposition:
 
 
 def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transposition]:
-    """`{(ref, first @ID, second @ID): Transposition}` from
-    `rulings/transpositions.md`: `| ref | first | second | status | by | note |`.
+    """`{(ref, first @ID, second @ID): Transposition}` from `rulings/line_swap.md`.
 
     `first` is the line the print sets above, `second` the one below it, and the text
     reads `second` then `first`. They must be consecutive lines of one block, which
     the generator checks; a row whose lines are not is dead, and `tei rulings` says
     so."""
-    path = Path(root) / DIR / TRANSPOSITIONS
-    return _transpositions_table(
-        path.read_text(encoding="utf-8") if path.exists() else "", path.name)
-
-
-def _transpositions_table(text: str, name: str
-                          ) -> dict[tuple[str, str, str], Transposition]:
-    """`transpositions`' rows, parsed out of the table's text, so a writer can check a
-    table before anything is on disk."""
-    out: dict[tuple[str, str, str], Transposition] = {}
-    for no, (ref, first, second, status, by, note) in _table_rows(text, name, 6):
-        where = f"{name}:{no}"
-        if not (ref and first and second):
-            raise Malformed(f"{where}: ref, first and second are required")
-        try:
-            ref = norm_ref(ref)
-        except ValueError as e:
-            raise Malformed(f"{where}: {e}") from e
-        if first == second:
-            raise Malformed(f"{where}: a line is not transposed with itself")
-        if status not in LANG_STATUSES:
-            raise Malformed(f"{where}: status {status!r} — one of "
-                            f"{', '.join(LANG_STATUSES)}")
-        if not _BY.fullmatch(by):
-            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
-        if by == "ed" and status != "ratified":
-            raise Malformed(f"{where}: a transposition by `ed` is a human's act, so "
-                            "ratified")
-        key = (ref, first, second)
-        if key in out or any(k[0] == ref and {first, second} & {k[1], k[2]} for k in out):
-            raise Malformed(f"{where}: a line of {ref} is transposed twice")
-        out[key] = Transposition(status, by, note)
-    return out
-
-
-def set_transposition(root: Path, ref: str, first: str, second: str, note: str = "",
-                      by: str = "ed", commit: bool = False) -> dict:
-    """Write (or replace) the ruling that `first` and `second` on `ref` are
-    printed transposed, as the editor's (`ed`, ratified). Report-only unless
-    `commit`; the table is checked whole before it is written."""
-    ref = norm_ref(ref)
-    note = unicodedata.normalize("NFD", " ".join(note.split())).replace("|", "/")
-    status = "ratified" if by == "ed" else "proposed"
-    path = Path(root) / DIR / TRANSPOSITIONS
-    before = transpositions(root)
-    key = (ref, first, second)
-    rows = {**before, key: Transposition(status, by, note)}
-    text = (path.read_text(encoding="utf-8") if path.exists() else
-            "# Lines the print sets the wrong way round\n\n"
-            "Keyed by the page and the two lines' ALTO `@ID`s: `first` is the line "
-            "the print sets above, `second` the one below it, and the text reads "
-            "`second` then `first`. They must be consecutive lines of one block. "
-            "`gt/ocr/` keeps the print's order; the page keeps it too, each line "
-            "in a `<seg>`, with a `<listTranspose>` giving the reading order, and "
-            "the reading view sets the lines in that order with a lettered note "
-            "giving the print's. Written by `harness tei transpose`.\n\n")
-    head = text.split(_TRANSPOSE_HEADER)[0].rstrip("\n") + "\n\n"
-    body = "\n".join(f"| {r} | {a} | {b} | {t.status} | {t.by} | {t.note} |"
-                     for (r, a, b), t in sorted(rows.items()))
-    new = f"{head}{_TRANSPOSE_HEADER}\n|---|---|---|---|---|---|\n{body}\n"
-    _transpositions_table(new, path.name)  # raises before anything is written
-    if commit:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(new, encoding="utf-8")
-    return {"ref": ref, "first": first, "second": second, "status": status, "by": by,
-            "note": note, "was": key in before, "committed": commit}
+    return {(ref_of_line(r["first"]), r["first"], r["second"]):
+            Transposition(r["status"], r["by"], r["note"])
+            for _, r in _stored(root, "line_swap")}
 
 
 #: **What one occurrence of an entity's form means**, where no rule may say: the
 #: alias is `auto: no` (*bear*, the animal or the verb), several entries claim it,
-#: or the form stands inside a longer native name. Keyed by the page, the line's
-#: `@ID` and the form as the page sets it. `entity` is the entry it means
+#: or the form stands inside a longer native name. Keyed by the line's `@ID`
+#: and the form as the page sets it. `entity` is the entry it means
 #: (`class:slug`), or `none`: not a mention of anything the store holds (the verb
 #: *to bear*, *Mäˊᵋmi* inside *Mäˊᵋmi-piˊlhɪn*).
-OCCURRENCES = "occurrences.md"
-_OCCURRENCES_HEADER = "| ref | line | form | entity | status | by | note |"
 _ENTITY_ID = re.compile(r"[a-z]+:[a-z0-9][a-z0-9-]*")
 
 
@@ -435,37 +203,13 @@ def occurrence_form(text: str) -> str:
 
 
 def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence]:
-    """`{(ref, line @ID, form): Occurrence}` from `rulings/occurrences.md` —
-    `| ref | line | form | entity | status | by | note |`. A form that starts on
-    one line and runs onto the next is keyed by the line it starts on."""
-    path = Path(root) / DIR / OCCURRENCES
-    out: dict[tuple[str, str, str], Occurrence] = {}
-    for no, (ref, line, form, entity, status, by, note) in _rows(path, 7):
-        where = f"{path.name}:{no}"
-        if not (ref and line and form and entity):
-            raise Malformed(f"{where}: ref, line, form and entity are required")
-        try:
-            ref = norm_ref(ref)
-        except ValueError as e:
-            raise Malformed(f"{where}: {e}") from e
-        if entity != "none" and not _ENTITY_ID.fullmatch(entity):
-            raise Malformed(f"{where}: entity {entity!r} — an entry, `class:slug`, "
-                            "or `none`")
-        if status not in LANG_STATUSES:
-            raise Malformed(f"{where}: status {status!r} — one of "
-                            f"{', '.join(LANG_STATUSES)}")
-        if not _BY.fullmatch(by):
-            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
-        if by == "ed" and status != "ratified":
-            raise Malformed(f"{where}: a ruling by `ed` is a human's act, so ratified")
-        key = (ref, line, occurrence_form(form))
-        if key in out:
-            raise Malformed(f"{where}: {form!r} on {ref} {line} is ruled twice")
-        out[key] = Occurrence(entity, status, by, " ".join(note.split()))
-    return out
+    """`{(ref, line @ID, form): Occurrence}` from `rulings/entity_link.md`. A form that
+    starts on one line and runs onto the next is keyed by the line it starts on."""
+    return {(ref_of_line(r["line"]), r["line"], occurrence_form(r["form"])):
+            Occurrence(r["entity"], r["status"], r["by"], r["note"])
+            for _, r in _stored(root, "entity_link")}
 
 
-BLOCKS = "blocks.md"
 #: What a `MainZone-Other` band may be ruled: the shapes a rule can write without
 #: reading the page. `attribution` is the informant line a text is told by (`Told by
 #: Qoˊtêrg̣ɪn (man) …`). `paraphrase` is another author's matter in Bogoras's words, set
@@ -507,38 +251,36 @@ def band_seen(lines: list[tuple[str, str]]) -> str:
 
 
 def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
-    """`{(ref, first line @ID, last line @ID): BlockRuling}` from
-    `rulings/blocks.md` — `| ref | first | last | kind | status | by | seen | note |`.
+    """`{(ref, first line @ID, last line @ID): BlockRuling}` from `rulings/band.md`.
 
     Keyed by the band's two end lines, which `gt/ocr/` never renumbers: re-cut the band
     and the ruling applies to nothing, and the band asks again. A zone's own id is
-    re-minted on every save and is no anchor. `ed` is a human's act and so is never
-    `proposed`.
-    """
-    path = Path(root) / DIR / BLOCKS
-    out: dict[tuple[str, str, str], BlockRuling] = {}
-    for no, (ref, first, last, kind, status, by, seen, _note) in _rows(path, 8):
-        where = f"{path.name}:{no}"
-        if not (ref and first and last and seen):
-            raise Malformed(f"{where}: ref, first, last and seen are required")
-        try:
-            ref = norm_ref(ref)
-        except ValueError as e:
-            raise Malformed(f"{where}: {e}") from e
-        if kind not in BLOCK_KINDS:
-            raise Malformed(f"{where}: kind {kind!r} — one of {', '.join(BLOCK_KINDS)}")
-        if status not in LANG_STATUSES:
-            raise Malformed(f"{where}: status {status!r} — one of "
-                            f"{', '.join(LANG_STATUSES)}")
-        if not _BY.fullmatch(by):
-            raise Malformed(f"{where}: by {by!r} — `ed`, or `model:NAME`")
-        if by == "ed" and status != "ratified":
-            raise Malformed(f"{where}: a ruling by `ed` is a human's act, so ratified")
-        key = (ref, first, last)
-        if key in out:
-            raise Malformed(f"{where}: {ref} {first}…{last} is ruled twice")
-        out[key] = BlockRuling(kind, status, by, seen)
-    return out
+    re-minted on every save and is no anchor."""
+    return {(ref_of_line(r["first"]), r["first"], r["last"]):
+            BlockRuling(r["kind"], r["status"], r["by"], r["seen"])
+            for _, r in _stored(root, "band")}
+
+
+def seen_now(root: Path, table: str, row: dict) -> str:
+    """The fingerprint of what a page join, a swap or a runover judges, as the text now
+    stands (`band_seen`): the two lines either side of the turn, the two swapped, the one.
+    `""` where they are not there to read."""
+    from .generate import text_neighbour
+    from .text import book
+    b = book(root)
+    if table == "page_join":
+        before = text_neighbour(row["page"], root, -1)
+        if before is None or not {before, row["page"]} <= set(b.refs):
+            return ""
+        ends, opens = (b._flow(b.cut(r)["blocks"]) for r in (before, row["page"]))
+        if not (ends and opens):
+            return ""
+        ids = [ends[-1]["words"][-1]["at"][-1][0], opens[0]["words"][0]["at"][0][0]]
+    else:
+        ids = [row[c] for c in ("line", "first", "second") if c in row]
+    pages = {r for i in ids if (r := ref_of_line(i)) in b.refs}
+    text = {r["line_id"]: r.get("text") or "" for p in pages for r in b.lines(p)}
+    return band_seen([(i, text[i]) for i in ids]) if set(ids) <= set(text) else ""
 
 
 #: Structure patches: a `MainZone-Other` band's table, list, verse or dialogue,
@@ -547,7 +289,7 @@ def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
 PATCHES = "tei/patches"
 TEI_NS = "http://www.tei-c.org/ns/1.0"
 #: What a patch may set at its top. At least one must be structure: a band that is only
-#: a paragraph, a quotation or a heading is a `blocks.md` row. `closer` is what a preface
+#: a paragraph, a quotation or a heading is a `band.md` row. `closer` is what a preface
 #: closes with, its `signed` name and `dateline` (`1-016`); it must end the page's body.
 PATCH_STRUCTURE = ("table", "list", "lg", "sp", "closer")
 PATCH_TOP = (*PATCH_STRUCTURE, "p", "quote")
@@ -656,7 +398,7 @@ def load_patch(path: Path, where: str) -> tuple[tuple[str, str, str], Patch]:
                         f"{', '.join(PATCH_TOP)}")
     if not any(n in PATCH_STRUCTURE for n in names):
         raise Malformed(f"{where}: no {', '.join(PATCH_STRUCTURE)} — a band that "
-                        "is only paragraphs or quotations is a rulings/blocks.md row")
+                        "is only paragraphs or quotations is a rulings/band.md row")
     for el in (e for k in els for e in k.iter()):
         if not isinstance(el.tag, str):
             continue
@@ -704,7 +446,7 @@ def _check_pointers(els, where: str) -> None:
 
 def _stored(root: Path, table: str) -> list[tuple[str, dict[str, str]]]:
     """One of the database's files as `(where, row)`, each row a dict by column."""
-    from .rulings_db import TABLES, columns
+    from .rulings_db import columns, key
     path, cols = Path(root) / DIR / f"{table}.md", columns(table)
     if not path.exists():
         return []
@@ -712,18 +454,84 @@ def _stored(root: Path, table: str) -> list[tuple[str, dict[str, str]]]:
     head = next((ln for ln in text.splitlines() if ln.startswith("|")), "")
     if head and tuple(c.strip() for c in head.strip("|").split("|")) != cols:
         raise Malformed(f"{path.name}: header {head!r}, not {' | '.join(cols)}")
-    out, seen, width = [], set(), len(TABLES[table].key)
+    out, seen = [], set()
     for no, cells in _table_rows(text, path.name, len(cols)):
-        where, key = f"{path.name}:{no}", tuple(cells[:width])
-        if key in seen:
-            raise Malformed(f"{where}: {' '.join(key)!r} is ruled twice")
-        seen.add(key)
-        row = dict(zip(cols, cells, strict=True))
-        if row["status"] not in LANG_STATUSES:
-            raise Malformed(f"{where}: status {row['status']!r} — one of "
-                            f"{', '.join(LANG_STATUSES)}")
+        where, row = f"{path.name}:{no}", dict(zip(cols, cells, strict=True))
+        check_row(where, table, row)
+        if (k := key(table, row)) in seen:
+            raise Malformed(f"{where}: {' '.join(k)!r} is ruled twice")
+        seen.add(k)
         out.append((where, row))
+    if why := clash(table, [r for _, r in out]):
+        raise Malformed(f"{path.name}: {why}")
     return out
+
+
+#: Who may have made a stored row; `unrecorded` is for those older than the database.
+MADE_BY = re.compile(r"ed|(?:model:)?unrecorded|model:[^\s:|]+")
+
+
+def check_row(where: str, table: str, r: dict[str, str]) -> None:
+    """Refuse a full row that cannot stand by itself, whoever reads or writes it."""
+    def no(why: str) -> Malformed:
+        return Malformed(f"{where}: {why}")
+    if r["status"] not in LANG_STATUSES:
+        raise no(f"status {r['status']!r} — one of {', '.join(LANG_STATUSES)}")
+    if not MADE_BY.fullmatch(r["by"]):
+        raise no(f"by {r['by']!r} — `ed`, or `model:NAME`")
+    if r["by"] == "ed" and r["status"] != "ratified":
+        raise no("a ruling by `ed` is a human's act, so ratified")
+    for c in ("line", "first", "second", "last"):
+        if c in r and not ref_of_line(r[c]):
+            raise no(f"line {r[c]!r} does not say its page")
+    if "lang" in r:
+        r["lang"] = _lang_row(where, r["form"], r["lang"])
+    elif table == "compound":
+        try:
+            native_part(r["form"], r["part"])
+        except Malformed as e:
+            raise no(str(e)) from e
+    elif table == "entity_link":
+        if not r["form"]:
+            raise no("the form is required")
+        if r["entity"] != "none" and not _ENTITY_ID.fullmatch(r["entity"]):
+            raise no(f"entity {r['entity']!r} — an entry, `class:slug`, or `none`")
+    elif table == "misprint":
+        if not (r["printed"] and r["corrected"]):
+            raise no("printed and corrected are required")
+        if r["printed"] == r["corrected"]:
+            raise no("the correction is the printed text")
+    elif table == "line_swap":
+        if r["first"] == r["second"]:
+            raise no("a line is not transposed with itself")
+    elif table == "band":
+        if r["kind"] not in BLOCK_KINDS:
+            raise no(f"kind {r['kind']!r} — one of {', '.join(BLOCK_KINDS)}")
+        if not r["seen"]:
+            raise no("seen is required: `tei blocks` prints it")
+    elif table == "hyphen":
+        if r["ruling"] not in (*HYPHEN_RULINGS, "join") or not r["word"] or (
+                r["ruling"] != "join" and "-" not in r["word"]):
+            raise no(f"{r['word']!r} {r['ruling']!r} — a hyphenated word and one of "
+                     f"{', '.join(HYPHEN_RULINGS)}, or a word and join")
+    elif table == "page_join":
+        try:
+            r["page"] = norm_ref(r["page"])
+        except ValueError as e:
+            raise no(str(e)) from e
+        if r["ruling"] not in SEAM_RULINGS:
+            raise no(f"ruling {r['ruling']!r} — one of {', '.join(SEAM_RULINGS)}")
+        if not r["note"]:
+            raise no("a seam ruling overrides the witnesses, so it says why")
+
+
+def clash(table: str, rows: list[dict]) -> str:
+    """Why these rows cannot stand together, their keys being all different, or `""`."""
+    if table == "line_swap":
+        lines = [r[c] for r in rows for c in ("first", "second")]
+        if twice := next((n for n in lines if lines.count(n) > 1), ""):
+            return f"line {twice} is transposed twice"
+    return ""
 
 
 def _lang_row(where: str, form: str, lang: str) -> str:
@@ -797,15 +605,14 @@ def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
 
     The form is the lexicon's identity — the exact surface form, NFD, case kept —
     so `Keˊlet` and `keˊlet` are two rulings, as they are two cards."""
-    return {r["form"]: (_lang_row(where, r["form"], r["lang"]), r["status"])
-            for where, r in _stored(root, "language")}
+    return {r["form"]: (r["lang"], r["status"]) for _, r in _stored(root, "language")}
 
 
 def languages_here(root: Path = Path(".")) -> dict[tuple[str, str], tuple[str, str]]:
     """`{(line @ID, form): (lang, status)}` from `language_here.md`: a form ruled on one
     line apart from its own row. An `@ID` says its page and is the book's only one."""
-    return {(r["line"], r["form"]): (_lang_row(where, r["form"], r["lang"]), r["status"])
-            for where, r in _stored(root, "language_here")}
+    return {(r["line"], r["form"]): (r["lang"], r["status"])
+            for _, r in _stored(root, "language_here")}
 
 
 def is_phrase(form: str) -> bool:
@@ -847,13 +654,8 @@ def native_part(form: str, other: str) -> str:
 def compounds(root: Path = Path(".")) -> dict[str, str]:
     """`{printed compound: native form}` from `compound.md`, at either status: the row
     moves no rank, only where the handle ends."""
-    out: dict[str, str] = {}
-    for where, r in _stored(root, "compound"):
-        try:
-            out[r["form"]] = native_part(r["form"], r["part"])
-        except Malformed as e:
-            raise Malformed(f"{where}: {e}") from e
-    return out
+    return {r["form"]: native_part(r["form"], r["part"])
+            for _, r in _stored(root, "compound")}
 
 
 def compound_candidates(root: Path, refs: list[str], tick=None) -> list[dict]:
@@ -1265,7 +1067,7 @@ class Consulted:
     #: ruling on each would be written against: `tei blocks`' worklist.
     asked: list[dict] = field(default_factory=list)
     #: `{ref: (verdict, basis)}` for every gap the generator judged, keyed by the
-    #: page after it: `tei gaps`' worklist, and `rulings/seams.md`'s anchors.
+    #: page after it: `tei gaps`' worklist, and `rulings/page_join.md`'s anchors.
     gaps: dict[str, tuple[str, str]] = field(default_factory=dict)
     #: `{ref: (first, last)}` — what the page's first and last text-setting band
     #: resolved to: a prose label, or for `MainZone-Other` the ruled kind,
@@ -1302,10 +1104,10 @@ class Consulted:
 #: `error` where nothing asks again: a dead `language_here` row falls through to the form's own,
 #: the answer it was written to correct, and a dead erratum or transposition leaves the
 #: text reading as printed, unmarked.
-DEAD_COSTS = {"hyphen": "report", "note": "report", "language": "report",
-              "language_here": "error", "block": "report",
-              "seam": "report", "patch": "report", "erratum": "error",
-              "occurrence": "report", "transposition": "error"}
+DEAD_COSTS = {"hyphen": "report", "note_runover": "report", "language": "report",
+              "language_here": "error", "band": "report",
+              "page_join": "report", "patch": "report", "misprint": "error",
+              "entity_link": "report", "line_swap": "error"}
 
 
 def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[dict]]:
@@ -1327,7 +1129,7 @@ def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[di
 
 def block_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     """The `MainZone-Other` bands no ruling answers, each with the `first`,
-    `last` and `seen` a `rulings/blocks.md` row is written against. The generator's
+    `last` and `seen` a `rulings/band.md` row is written against. The generator's
     own list: a band it resolved by the ToC, or by a ruling, is not here."""
     used, _ = _consult(root, refs, tick)
     return used.asked
@@ -1394,8 +1196,8 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                      "why": "no line break without a hyphen splits this word"})
     for ref, line in sorted(note_runovers(root)):
         if (ref, line) not in used.notes:
-            rows.append({"kind": "note", "key": f"{ref} {line}",
-                         "cost": DEAD_COSTS["note"],
+            rows.append({"kind": "note_runover", "key": f"{ref} {line}",
+                         "cost": DEAD_COSTS["note_runover"],
                          "why": "this line heads no markerless note"})
     for form in languages(root):
         if form not in used.forms:
@@ -1410,7 +1212,7 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     ruled_seams = seams(root)
     for ref in sorted(ruled_seams):
         if used.gaps.get(ref, ("", ""))[1] != "ruled":
-            rows.append({"kind": "seam", "key": ref, "cost": DEAD_COSTS["seam"],
+            rows.append({"kind": "page_join", "key": ref, "cost": DEAD_COSTS["page_join"],
                          "why": "no generated page has a text page before it to "
                                 "join; the ruling applies to nothing"})
     ruled_blocks = blocks(root)
@@ -1418,14 +1220,14 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     for key, b in ruled_blocks.items():
         ref, first, last = key
         if key not in used.blocks:
-            rows.append({"kind": "block", "key": f"{ref} {first}…{last}",
-                         "cost": DEAD_COSTS["block"],
+            rows.append({"kind": "band", "key": f"{ref} {first}…{last}",
+                         "cost": DEAD_COSTS["band"],
                          "why": "no MainZone-Other band left unresolved runs from "
                                 "this line to that one; the band asks again"})
         elif used.blocks[key] != b.seen:
             # Moved is not dead: the generator still applies the ruling, but the
             # band's text is not what it was ruled on (`band_seen`).
-            moved.append({"kind": "block", "key": f"{ref} {first}…{last}",
+            moved.append({"kind": "band", "key": f"{ref} {first}…{last}",
                           "ruled": b.kind, "status": b.status,
                           "seen": f"{b.seen} -> {used.blocks[key]}"})
     ruled_patches = patches(root)
@@ -1439,7 +1241,7 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
                          "why": used.refused[key]})
         elif key not in used.patches:
             rows.append({"kind": "patch", "key": label, "cost": DEAD_COSTS["patch"],
-                         "why": "a rulings/blocks.md row rules this band"
+                         "why": "a rulings/band.md row rules this band"
                                 if key in ruled_blocks else
                                 "no MainZone-Other band runs from this line to that "
                                 "one; the band asks again"})
@@ -1451,33 +1253,41 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
     for key in ruled_errata:
         ref, line, printed = key
         if key not in used.errata:
-            rows.append({"kind": "erratum", "key": f"{ref} {line} {printed}",
-                         "cost": DEAD_COSTS["erratum"],
+            rows.append({"kind": "misprint", "key": f"{ref} {line} {printed}",
+                         "cost": DEAD_COSTS["misprint"],
                          "why": used.errata_refused.get(
                              key, "the line does not print this string")})
     ruled_occurrences = occurrences(root)
     for key in ruled_occurrences:
         if key not in used.occurrences:
             ref, line, form = key
-            rows.append({"kind": "occurrence", "key": f"{ref} {line} {form}",
-                         "cost": DEAD_COSTS["occurrence"],
+            rows.append({"kind": "entity_link", "key": f"{ref} {line} {form}",
+                         "cost": DEAD_COSTS["entity_link"],
                          "why": used.occurrences_refused.get(
                              key, "no unlinked hit of this form starts on this line")})
     ruled_transpositions = transpositions(root)
     for key in ruled_transpositions:
         if key not in used.transpositions:
             ref, first, second = key
-            rows.append({"kind": "transposition", "key": f"{ref} {first} {second}",
-                         "cost": DEAD_COSTS["transposition"],
+            rows.append({"kind": "line_swap", "key": f"{ref} {first} {second}",
+                         "cost": DEAD_COSTS["line_swap"],
                          "why": used.transpositions_refused.get(
                              key, "the page does not set these two lines")})
-    counts = {"hyphen": len(_hyphen_table(root)), "note": len(note_runovers(root)),
+    from .rulings_db import FINGERPRINTED, key
+    for table in FINGERPRINTED:
+        for _, r in _stored(root, table):
+            now = seen_now(root, table, r) if r["seen"] else ""
+            if now and now != r["seen"]:
+                moved.append({"kind": table, "key": " ".join(key(table, r)),
+                              "ruled": r.get("ruling", ""), "status": r["status"],
+                              "seen": f"{r['seen']} -> {now}"})
+    counts = {"hyphen": len(_hyphen_table(root)), "note_runover": len(note_runovers(root)),
               "language": len(languages(root)),
               "language_here": len(languages_here(root)),
-              "block": len(ruled_blocks), "seam": len(ruled_seams),
-              "patch": len(ruled_patches), "erratum": len(ruled_errata),
-              "occurrence": len(ruled_occurrences),
-              "transposition": len(ruled_transpositions)}
+              "band": len(ruled_blocks), "page_join": len(ruled_seams),
+              "patch": len(ruled_patches), "misprint": len(ruled_errata),
+              "entity_link": len(ruled_occurrences),
+              "line_swap": len(ruled_transpositions)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

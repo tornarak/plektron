@@ -212,7 +212,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
 
     # **The words are the text's own** (`text.Book.rows`), so a form broken by a line end
     # or a page turn is one form, on the line it starts on. Its hyphen is whatever
-    # `rulings/hyphens.md` says; where nobody has ruled, it stands as printed, and the
+    # `rulings/hyphen.md` says; where nobody has ruled, it stands as printed, and the
     # word's `join` says `tier1`: marking a word as native settles nothing about its hyphen
     # (the editor, 2026-12-26).
     text = text or book(root)

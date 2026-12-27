@@ -41,7 +41,7 @@ DIR = "edition/translations"
 #: its own, and a `<label>` is rendered by rule (a commentary note's `21 (стр.
 #: 81).`, a heading the ToC's `title_en` covers).
 _NOT_SOURCE = {"note", "label"}
-#: **Except a band `rulings/blocks.md` rules a heading or a title**: no ToC entry covers
+#: **Except a band `rulings/band.md` rules a heading or a title**: no ToC entry covers
 #: it, and it keeps the digest it had as a paragraph, so ruling it orphans no English.
 _RULED_HEADS = {"heading", "title"}
 

@@ -9,7 +9,7 @@ from conftest import write_captions
 from harness.context import tier1_terms
 from harness.detectors import _is_listed
 from harness.tests.test_figure_pairing import _fig_alto
-from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_generate import lines_at, ruled, stores
 from harness.tests.test_lexicon_tokens import nfd
 from harness.text import Book, raw_lines, unaccounted
 
@@ -23,13 +23,6 @@ def _page(root, texts, label="MainZone-P"):
 
 def _words(page, block=0):
     return [w["text"] for w in page["blocks"][block]["words"]]
-
-
-def _rule(root, name, header, row):
-    d = root / "rulings"
-    d.mkdir(exist_ok=True)
-    n = header.count("|") - 1
-    (d / name).write_text(f"{header}\n{'|---' * n}|\n{row}\n", encoding="utf-8")
 
 
 def test_a_word_cut_by_the_line_is_one_word_that_knows_both_its_places(tmp_path):
@@ -51,17 +44,13 @@ def test_a_word_cut_by_the_page_turn_is_on_the_page_it_starts_on(tmp_path):
     stores(tmp_path, "1-047", [("MainZone-P", lines_at(["a reindeer. They drove rein-"]))])
     stores(tmp_path, "1-046", [("MainZone-P", lines_at(["one reindeer."]))])
     stores(tmp_path, REF, [("MainZone-Continued", lines_at(["deer away."]))])
-    _rule(tmp_path, "seams.md", "| ref | ruling | by | note |",
-          f"| {REF} | continues | ed | mid-word |")
+    ruled(tmp_path, "page_join", f"{REF} | continues | ", by="ed", note="mid-word")
     book = Book(tmp_path)
     first, second = book.page("1-047"), book.page(REF)
     assert _words(first)[-1] == "reindeer" and first["blocks"][0]["runs_on"]
     assert _words(second) == ["away."] and second["turns"][0]["from"] == "1-047"
     assert unaccounted(first, raw_lines("1-047", tmp_path), raw_lines(REF, tmp_path)) == []
     assert unaccounted(second, raw_lines(REF, tmp_path)) == []
-
-
-ERRATA = "| ref | line | printed | corrected | status | by | note |"
 
 
 @pytest.mark.parametrize("printed, corrected, reads", [
@@ -73,8 +62,7 @@ def test_the_text_reads_the_correction_and_keeps_the_print(
         tmp_path, printed, corrected, reads):
     book = _page(tmp_path, ["saw teh old man."])
     line = book.lines(REF)[0]["line_id"]
-    _rule(tmp_path, "errata.md", ERRATA,
-          f"| {REF} | {line} | {printed} | {corrected} | ratified | ed | |")
+    ruled(tmp_path, "misprint", f"{line} | {printed} | {corrected}", by="ed")
     page = Book(tmp_path).page(REF)
     assert _words(page) == reads
     assert [w["sic"] for w in page["blocks"][0]["words"] if "sic" in w] == [printed]
@@ -84,8 +72,7 @@ def test_the_text_reads_the_correction_and_keeps_the_print(
 def test_a_native_form_is_never_emended(tmp_path):
     book = _page(tmp_path, ["saw qeˊlᴇ there."])
     line = book.lines(REF)[0]["line_id"]
-    _rule(tmp_path, "errata.md", ERRATA,
-          f"| {REF} | {line} | qeˊlᴇ | qeˊle | ratified | ed | |")
+    ruled(tmp_path, "misprint", f"{line} | qeˊlᴇ | qeˊle", by="ed")
     page = Book(tmp_path).page(REF)
     assert "qeˊlᴇ" in _words(page) and len(page["refused"]) == 1
 
@@ -108,13 +95,11 @@ def test_the_commands_show_the_text_and_fail_on_a_correction_not_applied(
     line = _page(tmp_path, ["saw teh old man."]).lines(REF)[0]["line_id"]
     root = ["--root", str(tmp_path)]
     assert main(["text", "check", REF, *root]) == 0
-    _rule(tmp_path, "errata.md", ERRATA,
-          f"| {REF} | {line} | teh | the | ratified | ed | |")
+    ruled(tmp_path, "misprint", f"{line} | teh | the", by="ed")
     for words in ([], ["--words"]):
         assert main(["text", "show", REF, *words, *root]) == 0
         assert "the" in capsys.readouterr().out
-    _rule(tmp_path, "errata.md", ERRATA,
-          f"| {REF} | {line} | gone | the | ratified | ed | |")
+    ruled(tmp_path, "misprint", f"{line} | gone | the", by="ed")
     assert main(["text", "check", REF, *root]) == 1
 
 
@@ -138,11 +123,8 @@ def test_a_changed_line_rebuilds_the_book(tmp_path):
     assert _words(book(tmp_path).page(REF)) == ["one", "two", "three."]
 
 
-HYPHENS = "| token | ruling | note |"
-
-
 @pytest.mark.parametrize("row, whole", [
-    (None, "Kereˊt-kun"), ("| Kereˊt-kun | close | |", "Kereˊtkun")])
+    (None, "Kereˊt-kun"), ("Kereˊt-kun | close", "Kereˊtkun")])
 def test_a_native_word_a_page_turn_cuts_is_one_form_on_the_page_it_starts_on(
         tmp_path, row, whole):
     """No half is offered on either page. A ruling on the word holds for it with an
@@ -150,10 +132,9 @@ def test_a_native_word_a_page_turn_cuts_is_one_form_on_the_page_it_starts_on(
     stores(tmp_path, "1-046", [("MainZone-P", lines_at(["one reindeer."]))])
     stores(tmp_path, "1-047", [("MainZone-P", lines_at([nfd("known as Kereˊt-")]))])
     stores(tmp_path, REF, [("MainZone-Continued", lines_at([nfd("kun’s helper. Taˊaq")]))])
-    _rule(tmp_path, "seams.md", "| ref | ruling | by | note |",
-          f"| {REF} | continues | ed | mid-word |")
+    ruled(tmp_path, "page_join", f"{REF} | continues | ", by="ed", note="mid-word")
     if row:
-        _rule(tmp_path, "hyphens.md", HYPHENS, nfd(row))
+        ruled(tmp_path, "hyphen", nfd(row))
     forms = {r: [t["text"] for t in tier1_terms(r, tmp_path, keys=False)]
              for r in ("1-047", REF)}
     assert forms == {"1-047": [nfd(whole)], REF: [nfd("Taˊaq")]}
