@@ -358,7 +358,7 @@ where an upright caption's place below the picture lands once the sheet is turne
 a quarter anticlockwise. So the pairing already implies a picture whose foot is to
 the right, and `suggest_turns` says so. Over the store on 2026-12-25 that is **65
 pictures on 26 pages, every one suggesting 90**. It is drawn on the box in the
-editor as a question (`↻90°?`) and listed by `fig turns`, and nothing writes it:
+editor as a question (`↻90°?`) and listed by `leaf doubts`, and nothing writes it:
 `1-154`'s fig. 35 is a sideways caption beside a drawing whose own lettering reads
 upright, which is the case a rule that wrote its suggestion would turn wrongly.
 A picture is ruled in the editor with `R`, a quarter clockwise per press from

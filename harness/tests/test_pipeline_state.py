@@ -242,7 +242,8 @@ def test_next_walks_a_text_a_human_checks(tmp_path):
     assert page_state("1-151", tmp_path)["next"] == "leaf queue"
     _leaf(tmp_path, pictures=[{"keep": "P1"}])
     both = _walk(tmp_path, "mz/ocr/chukchi-1-151.xml", "mz/zones/chukchi-1-151.xml")
-    assert both == ["ocr predict", "zones predict", "zones queue"]
+    assert both == ["leaf accept"] * 3
+    touch(tmp_path, "llm/fig/chukchi-1-151.xml")
     assert page_state("1-151", tmp_path)["skipped"] == ""     # nobody has reviewed it yet
     assert _walk(tmp_path, "review/1-151/zones.json", "gt/zones/chukchi-1-151.xml",
                  "review/1-151/proposal.json", "review/1-151/decision.json",
@@ -252,27 +253,27 @@ def test_next_walks_a_text_a_human_checks(tmp_path):
 
 
 def test_next_walks_a_text_that_publishes_and_nothing_reads_as_skipped(tmp_path):
-    _rule(tmp_path, "figures_publish", "zones_publish")
+    _rule(tmp_path, "zones_publish")
     scanned(tmp_path)
     _leaf(tmp_path, pictures=[{"keep": "P1"}])
     assert _walk(tmp_path, "llm/fig/chukchi-1-151.xml", "mz/ocr/chukchi-1-151.xml",
                  "mz/zones/chukchi-1-151.xml", "review/1-151/zones.json",
                  "llm/zones/chukchi-1-151.xml", "review/1-151/proposal.json",
                  "llm/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
-        "leaf publish", "ocr predict", "zones predict", "zones queue", "zones publish",
+        "leaf accept", "ocr predict", "zones predict", "zones queue", "zones publish",
         "reading queue", "reading accept", "tei generate", ""]
     row = page_state("1-151", tmp_path)
     assert (row["fig"], row["zones"], row["ocr"]) == ("llm", "llm", "llm")
     assert (row["stage"], row["skipped"]) == ("generated", "")
 
 
-def test_a_models_kind_waits_on_the_editor(tmp_path):
-    _rule(tmp_path, "figures_publish")
+def test_no_open_question_holds_a_leaf(tmp_path):
+    _rule(tmp_path)
     scanned(tmp_path)
     _leaf(tmp_path, kind="blank")
-    row = page_state("1-151", tmp_path)
-    assert row["next"] == "leaf mark (editor)"
-    assert {"stage": "next: leaf mark (editor)", "pages": 1} in tally([row])
+    assert page_state("1-151", tmp_path)["next"] == "leaf accept"
+    touch(tmp_path, "llm/fig/_none.lst").write_text("chukchi-1-151.xml\n", encoding="utf-8")
+    assert page_state("1-151", tmp_path)["next"] == "ocr predict"
 
 
 def test_unreviewed_work_without_its_ruling_is_not_reported_as_standing(tmp_path):

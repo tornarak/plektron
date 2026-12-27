@@ -94,6 +94,7 @@ EXPECTED_ABSENT = {
     "gt/zones/_ink_cache.json",
     # An agent's own batch, in git-ignored scratch.
     "scratch/pages",
+    "scratch/leaves",
     "scratch/rulings/ROUND-layout-KK.md",
     "scratch/rulings/ROUND-word-KK.md",
     "scratch/rulings/ROUND-word-KK-change.md",
@@ -125,8 +126,9 @@ EXPECTED_ABSENT = {
     "review/_zones_queue.txt",
     "review/_leaf_queue.txt",
     "review/_leaf_claims",
-    # Written by `leaf mark --text`, once an editor overrules a model's kind.
-    "config/leaf_text.txt",
+    # Written the first time an editor says of a leaf that it is text, or has no picture.
+    "gt/zones/_text.lst",
+    "gt/fig/_none.lst",
     "review/_zones_claims",
     # Removed on purpose: a committed METS manifest is a second copy of its store's
     # shape, and goes stale. `corpus mets STORE --out DIR` builds one on demand.

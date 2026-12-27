@@ -323,10 +323,7 @@ NO_ALL_OK = {
     ("zones", "mark"):
         "one kind for the whole book is not a ruling anyone means, and a leaf "
         "kind clears every keyed page it names — `zones delete`'s reason",
-    ("fig", "delete"):
-        "`zones delete`'s reason, and one more: withdrawing a figure page takes "
-        "the ratified captions on its blocks with it, so a corpus form would "
-        "strand all 395 of them in one keystroke",
+    ("leaf", "answer"): "the editor's word on leaves they have looked at",
     ("tei", "state"):
         "`tei ledger` IS the corpus form, and a second spelling of one report is "
         "how two answers to one question start to drift",

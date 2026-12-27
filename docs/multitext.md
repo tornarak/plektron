@@ -21,11 +21,10 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `witnesses` | none | second copies, `{id, pdf, label}`, under `pdfs/witness/` |
 | `omit` | none | leaves the *digitizer* added, never cut |
 | `masterless` | none | leaves taken at their own size; the copy's, not the digitizer's |
-| `zones_publish` | every page waits for a human | the same ruling for the page's zones: they may stand on a model's correction of the machine's bands, at `#llm`. `{ruling, sample, max_error}`, the shares being of pages (`docs/decisions.md`, "Unreviewed zones publish, marked") |
-| `figures_publish` | every page waits for a human | the same for figure boxes and caption text, off the scan (`harness leaf`). What a leaf *is* stays a human's ruling under it (`docs/decisions.md`, "Unreviewed figures publish, marked; a leaf's kind never does") |
+| `zones_publish` | every page waits for a human | the ruling that a page's zones may stand on a model's correction of the machine's bands, at `#llm`. `{ruling, sample, max_error}`, the shares being of pages (`docs/decisions.md`, "Unreviewed zones publish, marked") |
 | `image` | no picture | the editor's picture for the text, on the landing page, its index and link previews. One source, with a `caption`: `fig` (`PP-NNN/key`, the figure's crop), `leaf` (`PP-NNN`, the whole raster) or `file` (a path inside the text's tree, with the `source` it came from) |
 | `hyphen_leads` | false | the printer sets a compound broken at its own hyphen with the hyphen opening the next line (`тен` / `-ко́јӈын`), so the line join takes the `-`-opened token whole and records no cut (`detectors.joined_words`), `tier1_terms` offers the compound on the line it starts on, and a hyphen at both ends is one printed twice (`Чело-` / `-вѣкъ`). The *Materials*' print, read off `1-091`'s scan: 20 compounds, each given a language row and its readers' `native` lists rejoined when it was set (2026-12-23). The Chukchee sets a cited suffix there instead (`the word` / `-ret`) |
-| `read_twice` | 0.05 | the share of the pages a model reads that a second reader reads too, told nothing of the first (`reading twice`): what the book's error rate is measured on. It stops nothing |
+| `read_twice` | 0.05 | the share of the pages a model reads that a second reader reads too, told nothing of the first (`reading twice`), and of the leaves (`leaf twice`): what the book's error rate is measured on. It stops nothing |
 | `reader` | `groundtruth-reader` | the agent `reading queue`, `reading claim` and `reading reconcile` dispatch for this text, which a pass's own `dispatch.md` names in a `<!-- reader: NAME -->` line (`dispatch.reading_tracks`) |
 
 `omit` and `masterless` are two rules, not one with two names. A QR code or a

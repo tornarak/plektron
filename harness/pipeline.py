@@ -17,7 +17,7 @@ their own rulings. The human rungs an accepted reading stands in for are not ski
 
 **`next` is the command the page waits on**, and `(editor)` after it where only a human's
 act moves the page. It is read off the files alone, so it names the step and never says
-the step will pass: a verdict that fails its gate still reads `leaf publish`.
+the step will pass: a verdict that fails its gate still reads `leaf accept`.
 
 **One terminus off the side of it**, `zoned-exempt`: a leaf a human ruled a plate, blank,
 cover, map or apparatus is *finished*, not pending, and climbs no further rung.
@@ -80,25 +80,19 @@ def english(ref: str, root: Path) -> tuple[str, int, int]:
 
 
 #: The steps that are the editor's, as `next` names them. No session takes one for them.
-EDITORS = {s: f"{s} (editor)" for s in ("leaf mark", "zones edit")}
+EDITORS = {s: f"{s} (editor)" for s in ("zones edit",)}
 
 
 def _next(ref: str, root: Path, row: dict, has: dict) -> str:
     """The first step this page's files do not show done; `""` where it is finished."""
-    from . import leaves
-    from .layout import figures_publish, zones_publish
+    from .figures import accepted, saved
+    from .layout import zones_publish
     if not row["scan"]:
         return "scans extract"
     if row["built"] == "current":
         return ""
-    if row["zones"] in ("", "mz") and row["fig"] != "gt":
-        if not leaf_path(ref, root).exists():
-            return "leaf queue"
-        if leaves.unsettled(ref, root):
-            return EDITORS["leaf mark"]
-        if (figures_publish(root) and not row["fig"]
-                and (leaves.load(ref, root) or {}).get("pictures")):
-            return "leaf publish"
+    if row["zones"] in ("", "mz") and not (saved(ref, root) or accepted(ref, root)):
+        return "leaf accept" if leaf_path(ref, root).exists() else "leaf queue"
     if not has["ocr-mz"] and row["ocr"] not in ("gt", "llm"):
         return "ocr predict"
     if row["zones"] == "":

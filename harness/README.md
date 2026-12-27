@@ -26,7 +26,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
 | `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `leaf predict` |
-| `llm/ocr/` `llm/zones/` `llm/fig/` | unreviewed, and never ground truth (`readings.py`): text once its reading is accepted, zones and figures under the manifest's `*_publish` rulings. Tracked | `reading accept`, `zones publish`, `leaf publish` |
+| `llm/ocr/` `llm/zones/` `llm/fig/` | unreviewed, and never ground truth (`readings.py`): text and figures once their reading is accepted, zones under the manifest's `zones_publish` ruling. `llm/zones/`'s lists are the leaves out of the text on agents' word alone. Tracked | `reading accept`, `zones publish`, `leaf accept` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
 | `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, `translation note --commit` |
@@ -752,8 +752,13 @@ Every reader of a *page's* text goes through `text_source`; every *corpus* count
 through it, and `figures.zones` never does.
 
 **`leaves.py`** — what is on each leaf, before anything is read: the leaf pass's grid,
-the gate on its verdicts, and `llm/fig/`. A model's boxes and captions may publish; its
-*kind* waits for `leaf mark`, a human's act. `dispatch.LEAVES` is its track.
+the gate on its verdicts, and what takes one into `llm/fig/` (`accept`). A reader's boxes and
+captions stand at once; its *kind* takes a second witness (`agents_say`). `asked` is what is
+left to ask, `answer` one thing the editor's, `save` the whole leaf. `dispatch.LEAVES` is its
+track.
+
+**`leaves_twice.py`** — the leaves a second reader sees (`leaf twice`), in `twice`'s manner:
+which they are, the copy they are read in, and what the random ones say of the rest.
 
 **`zones_publish.py`** — unreviewed zones: the machine's bands with the review agent's
 verdict applied, laid in `llm/zones/`; what holds a page back, which pages a human
@@ -850,7 +855,7 @@ Two caller invariants are this module's alone, and both are silent when broken:
 - **An empty figure ALTO is never written.** Absence of the file is how this store
   records "no figures on this page", and `zones.blot_one`, `lines.line_gaps` and
   `dispatch.survey` all read an existing file as the opposite. `save_figs` refuses
-  and names `fig delete`; the empty region sets a segmenter needs are synthesized
+  and names `leaf answer --no-pictures`, which lists the leaf in `gt/fig/_none.lst`; the empty region sets a segmenter needs are synthesized
   in `assemble` and land only in `train/`.
 
 **`captions.py`** — the editor's captions: one flat reading and one flat

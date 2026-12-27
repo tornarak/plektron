@@ -644,7 +644,7 @@ re-asserted by making it again, while a box drawn over unrecognised ink exists
 nowhere else.
 
 The two existing precedents were already right and were not generalised in time.
-`figures.save_figs` refuses an empty page and names `harness fig delete`;
+`figures.save_figs` refuses an empty page and names `harness leaf answer --no-pictures`;
 `zones.save_zones` refuses one and names three verbs that say different things.
 Both could refuse outright because both stores have a withdrawal verb.
 `gt/lines/` has none — the editor *is* how a correction is withdrawn — so the
@@ -1949,9 +1949,30 @@ whole. The segmenter left one on 6 of the 138, each real; the editor's zones on 
 and the label agreeing, and a model judged the label off that ink. The verdict stands,
 its basis reads `one witness`, and the page is `#llm`.
 
-**What still waits for a human.** Which leaves are plates, blanks or covers (next).
+**What still waited for a human** was which leaves are plates, blanks or covers (next).
 
-## Unreviewed figures publish, marked; a leaf's kind never does (2026-12-26)
+## A leaf leaves the text on two witnesses, and no question holds a page (2026-12-27)
+
+**The ruling**, reversing part of the next entry: agents may settle what a leaf is, every
+step being one that can be done whole by hand and whole by agents. A leaf called a plate
+still leaves the text without a trace, so one reader's word is not enough: a second, who
+works in a copy of the book without the first answer, must also say it isn't text. For a
+blank, a scan with no ink on it will do. Where they disagree it stays text, since a plate
+read as a page shows and a page taken for a plate does not.
+
+**Kept apart from the editor's.** An agent's kind goes into `llm/zones/`'s lists and never
+`gt/zones/`'s, deletes nothing, and is shown as `plate?` wherever leaves are listed.
+
+**The switch and the stop went.** `figures_publish` turned a book's unreviewed boxes on or
+off, and its sample could stop the rest. Now an accepted leaf stands, what is doubtful is
+asked (`leaf doubts`) while the work goes on, and the random leaves read twice measure the
+error rate and stop nothing.
+
+**No ink** means no connected mark of 30 square pixels at 300 dpi further than 3% of the
+short side in from the edge, on a bitonal scan. It knows 39 of *The Chukchee*'s 42 blanks
+and 4 of the *Materials*' 12, and calls no other leaf blank.
+
+## Unreviewed figures publish, marked; a leaf's kind never does (2026-12-26; the kind reversed above)
 
 **The ruling.** Under a text's `figures_publish`, the figure boxes and captions a model
 read off the scan may stand, in `llm/fig/` and marked on each `<figure>`. What a leaf

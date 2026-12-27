@@ -420,11 +420,11 @@ def leaf_prompt(root: Path = Path(".")) -> str:
 def leaf_build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
     """The page block for one leaf, its grid drawn; or `Unready` naming the remedy."""
     from . import leaves
-    from .figures import alto_for
+    from .figures import saved
     from .paths import scan_for
     r = norm_ref(ref)
-    if alto_for(r, root).exists():
-        raise Unready(f"{r}: a human has boxed its figures in gt/fig/.")
+    if saved(r, root):
+        raise Unready(f"{r}: the editor has been through its pictures.")
     if not scan_for(r, root).exists():
         raise Unready(f"{r}: no raster in scans/. `harness scans extract` cuts them.")
     sha = leaves.boxes_sha(r, root)

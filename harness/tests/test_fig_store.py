@@ -133,7 +133,7 @@ def test_an_empty_page_is_refused_and_names_the_way_out(root):
     F.save_figs("1-191", EXISTING, root)
     with pytest.raises(ValueError) as e:
         F.save_figs("1-191", [], root)
-    assert "fig delete" in str(e.value)
+    assert "--no-pictures" in str(e.value)
 
 
 def test_a_body_zone_label_is_refused(root):

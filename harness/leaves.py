@@ -5,13 +5,14 @@ the pictures painted out, so a picture nobody boxed is read as type. A `leaf-rea
 looks at the leaf (`review/PP-NNN/grid.png`: the scan under a ruler, `mz/fig/`'s boxes
 numbered) and writes `review/PP-NNN/leaf.json`, `#llm`. Two things come of it:
 
-- **Its boxes and caption text publish unreviewed** into `llm/fig/`, under the text's
-  `figures_publish` ruling, and stand wherever `gt/fig/` holds no page
-  (`readings.fig_source`).
-- **Its kind never does.** A leaf called blank or a plate leaves the text whole, and
-  nothing downstream could say a page is missing. So such a leaf waits: a human looks at
-  the contact sheet (`leaf sheet`) and `leaf mark` records their ruling (the editor,
-  2026-12-26).
+- **Its boxes and caption text go in unreviewed** (`accept`), into `llm/fig/`, and stand
+  wherever the editor has not saved the leaf (`readings.fig_source`).
+- **Its kind counts once a second reader agrees** (`agents_say`): a leaf called blank or a
+  plate leaves the text whole, and nothing downstream could say a page is missing. Until
+  then it is text (the editor, 2026-12-27).
+
+What is left to ask is `asked`'s; `answer` makes one thing the editor's, `save` the whole
+leaf.
 
 Measured blind against *The Chukchee*'s own keying on 24 unseen leaves (2026-12-26): every
 kind right, 27 of 27 pictures and 23 of 23 captions found, none invented.
@@ -27,16 +28,16 @@ from pathlib import Path
 from . import figures as F
 from . import provenance
 from . import zones as zmod
-from .layout import figures_publish, px
+from .layout import px, stem_for
 from .paths import all_refs, all_scans, leaf_path, review_dir, scan_for
-from .readings import LLM_FIGS, draw, judge
+from .readings import LLM_FIGS
 from .refs import norm_ref
 
-STEP = "harness leaf publish"
+STEP = "harness leaf accept"
 KINDS = ("text", *zmod.LEAF_KINDS)
-CLASSES = ("held", "kind", "noted", "native", "sample", "plain")
-#: The editor's rulings that a leaf a model called something else is text.
-TEXT_RULED = Path("config/leaf_text.txt")
+#: Beside `leaf.json` in `review/PP-NNN/`: a second reader's verdict, and what the editor has
+#: said of single pictures and captions.
+SECOND, ANSWERS = "leaf_second.json", "leaf_answers.json"
 #: Px added round a caption box, whose edges the readers clip: of 51 captions 17 lost ink
 #: at 0, none at 8 (2026-12-26).
 CAPTION_PAD = 10
@@ -46,8 +47,6 @@ _SCALE = re.compile(r"(?<![\d/?])\d{1,2}/\d{1,2}(?![\d/?])")
 _FRACTIONS = {"1/2": "½", "1/3": "⅓", "2/3": "⅔", "1/4": "¼", "3/4": "¾", "1/5": "⅕",
               "2/5": "⅖", "3/5": "⅗", "4/5": "⅘", "1/6": "⅙", "5/6": "⅚", "1/7": "⅐",
               "1/8": "⅛", "3/8": "⅜", "5/8": "⅝", "7/8": "⅞", "1/9": "⅑", "1/10": "⅒"}
-NO_RULING = ("this text carries no `figures_publish` ruling in project.json, so no page "
-             "of it may stand on figure boxes nobody has keyed")
 
 
 def machine_boxes(ref: str, root: Path = Path(".")) -> list[dict]:
@@ -114,24 +113,17 @@ def look(ref: str, box: list[int], root: Path = Path(".")) -> Path:
     return d / "look.png"
 
 
-def load(ref: str, root: Path = Path(".")) -> dict | None:
-    p = leaf_path(ref, root)
+def load(ref: str, root: Path = Path("."), name: str = "leaf.json") -> dict | None:
+    p = review_dir(ref, root) / name
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def candidates(root: Path = Path(".")) -> list[str]:
-    """Every leaf a human has neither boxed nor ruled to hold no picture."""
-    splits, keyed = zmod.load_splits(root), set(all_refs(root, F.FIGDIR))
+    """Every leaf the editor has neither saved nor ruled to hold no picture."""
+    splits = zmod.own_splits(root)
+    keyed = {*all_refs(root, F.FIGDIR), *F.none_refs(root)}
     return [r for r in all_scans(root) if r not in keyed
             and splits.get(r) not in ("blank", "cover", "apparatus")]
-
-
-def text_ruled(root: Path = Path(".")) -> set[str]:
-    p = Path(root) / TEXT_RULED
-    if not p.exists():
-        return set()
-    return {norm_ref(s) for ln in p.read_text(encoding="utf-8").splitlines()
-            if (s := ln.split("#")[0].strip())}
 
 
 def as_keyed(line: str) -> str:
@@ -166,19 +158,21 @@ def _box(v, size: tuple[int, int]) -> list[int] | None:
             else None)
 
 
-def issues(ref: str, root: Path = Path(".")) -> dict:
-    """`{ref, verdict, blocks, errors, open}`. `errors` are the verdict's own faults and
-    fail the gate; `open` is what a sound verdict still leaves for a human."""
+def issues(ref: str, root: Path = Path("."), name: str = "leaf.json") -> dict:
+    """`{ref, verdict, blocks, errors, open, photographs, hung}`. `errors` are the verdict's
+    own faults and fail the gate; `open` is where a sound one and a second witness differ, in
+    words, and the last two the same as boxes. `name` is `SECOND` for the second reading."""
     ref = norm_ref(ref)
-    out = {"ref": ref, "verdict": None, "blocks": [], "errors": [], "open": []}
+    out = {"ref": ref, "verdict": None, "blocks": [], "errors": [], "open": [],
+           "photographs": [], "hung": []}
     err = out["errors"].append
     try:
-        v = load(ref, root)
+        v = load(ref, root, name)
     except ValueError as e:
         err(f"not JSON: {e}")
         return out
     if v is None:
-        err(f"no review/{ref}/leaf.json")
+        err(f"no review/{ref}/{name}")
         return out
     if not isinstance(v, dict):
         err("not an object")
@@ -251,7 +245,9 @@ def issues(ref: str, root: Path = Path(".")) -> dict:
             "label": F.FIGDESC, "lines": lines,
             "x0": max(0, b[0] - pad), "y0": max(0, b[1] - pad),
             "x1": min(size[0], b[2] + pad), "y1": min(size[1], b[3] + pad)})
-    out["open"] = _open(ref, root, out["blocks"], [of for of, _ in named])
+    out["photographs"], out["hung"] = _open(ref, root, out["blocks"], [o for o, _ in named])
+    out["open"] = [*(f"the PDF sets a photograph at {','.join(map(str, r))} and no picture "
+                     "touches it" for r in out["photographs"]), *(w for _, w in out["hung"])]
     return out
 
 
@@ -265,191 +261,432 @@ def _hung(pic: dict, blocks: list[dict]) -> dict | None:
     return min(reach)[2] if reach else None
 
 
-def _open(ref: str, root: Path, blocks: list[dict], of: list[set]) -> list[str]:
-    """Where a second witness disagrees: the PDF's photographs, and the page's geometry."""
+def _open(ref: str, root: Path, blocks: list[dict], of: list[set]) -> tuple[list, list]:
+    """Where a second witness disagrees: the PDF's photographs, and the page's geometry, each
+    of these with the picture's box."""
     pics = [b for b in blocks if b["label"] == F.GRAPHIC]
     caps = [b for b in blocks if b["label"] == F.FIGDESC]
+    missed = [im["rect"] for im in F.pdf_images_for(ref, root).get("images") or []
+              if not any(F._overlaps(im["rect"], tuple(xy(p))) for p in pics)]
     out = []
-    for im in F.pdf_images_for(ref, root).get("images") or []:
-        if not any(F._overlaps(im["rect"], (p["x0"], p["y0"], p["x1"], p["y1"]))
-                   for p in pics):
-            out.append("the PDF sets a photograph at "
-                       f"{','.join(map(str, im['rect']))} and no picture touches it")
     # `figures.paired` hangs captions by geometry, so the edition would show the picture
     # under the caption that picks, whatever the reader said.
     for i, p in enumerate(pics, 1):
         hung = [j for j, c in enumerate(caps, 1) if c is _hung(p, blocks)]
         said = [j for j, names in enumerate(of, 1) if i in names]
         if hung != said:
-            out.append(f"picture {i}: the reader gives it caption {said or 'none'} and "
-                       f"its place on the page {hung or 'none'}")
-    return out
+            out.append((xy(p), f"picture {i}: the reader gives it caption {said or 'none'} "
+                        f"and its place on the page {hung or 'none'}"))
+    return missed, out
 
 
 def unsettled(ref: str, root: Path = Path("."), splits: dict | None = None,
               ruled: set[str] | None = None) -> str:
-    """The kind a model gave this leaf that no human has answered, or `""`."""
-    v = load(ref, root) or {}
-    kind = v.get("kind") or "text"
-    if (kind == "text" or zmod.is_exempt(ref, root, splits)
-            or ref in (text_ruled(root) if ruled is None else ruled)):
+    """The kind but text a reader gave this leaf, which the editor has said nothing of; or
+    `""`. `splits` is an `own_splits` the caller holds, `ruled` a `text_ruled`."""
+    kind = (load(ref, root) or {}).get("kind") or "text"
+    if (kind == "text" or ref in (zmod.own_splits(root) if splits is None else splits)
+            or ref in (zmod.text_ruled(root) if ruled is None else ruled)):
         return ""
     return kind
 
 
-def mark(refs: list[str], root: Path = Path("."), text: list[str] = (),
-         commit: bool = False) -> list[dict]:
-    """The human's answer to the contact sheet: each leaf in `refs` is what the model
-    called it, each in `text` is a text page after all."""
-    text = [norm_ref(r) for r in text]
-    rows = []
-    for ref in dict.fromkeys([*map(norm_ref, refs), *text]):
-        kind = unsettled(ref, root)
-        if not kind:
-            raise ValueError(f"{ref}: no model's kind is waiting on it")
-        rows.append({"ref": ref, "called": kind, "now": "text" if ref in text else kind})
-    if commit:
-        for kind in {r["now"] for r in rows} - {"text"}:
-            zmod.mark([r["ref"] for r in rows if r["now"] == kind], kind, root, commit=True)
-        if text:
-            p = Path(root) / TEXT_RULED
-            p.parent.mkdir(parents=True, exist_ok=True)
-            head = "" if p.exists() else ("# Leaves a model called something else and the "
-                                          "editor ruled text (`harness leaf mark --text`).\n")
-            with p.open("a", encoding="utf-8") as fh:
-                fh.write(head + "".join(f"{r}\n" for r in text))
-    return rows
+#: The least mark that counts as ink, in square px at 300 dpi, and the share of the page's
+#: short side at each edge that is the scanner's.
+SPECK, EDGE = 30, 0.03
 
 
-def check(ref: str, root: Path = Path(".")) -> dict:
-    """`issues`, and `held`: why the page may not publish, empty where it may."""
+def no_ink(ref: str, root: Path = Path(".")) -> bool:
+    """Is there nothing at all on the scan? Bitonal leaves only: a photograph of paper is
+    never empty. Of the two finished books' 54 blanks it knows 43 and calls nothing else one
+    (2026-12-27); a blank with a stray mark on it goes to a second reader."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+
+    from .layout import dpi
+    with Image.open(scan_for(norm_ref(ref), root)) as im:
+        if im.mode != "1":
+            return False
+        dark = ~np.asarray(im)
+    h, w = dark.shape
+    m = int(EDGE * min(h, w))
+    marks, n = ndimage.label(dark, structure=np.ones((3, 3)))
+    if not n:
+        return True
+    size, least = np.bincount(marks.ravel())[1:], SPECK * (dpi(root) / 300) ** 2
+    return not any(size[i] >= least and y.start > m and x.start > m
+                   and y.stop < h - m and x.stop < w - m
+                   for i, (y, x) in enumerate(ndimage.find_objects(marks)))
+
+
+def agents_say(ref: str, root: Path = Path(".")) -> tuple[str, str]:
+    """`(kind, why)`: what agents make of this leaf. **Anything but text takes two**: a
+    second reader told nothing of the first (`leaves_twice`), or, for a blank, a scan with no
+    ink on it. Until then, and where the two disagree, it is text."""
+    first = (load(ref, root) or {}).get("kind") or "text"
+    if first == "text":
+        return "text", ""
+    second = (load(ref, root, SECOND) or {}).get("kind")
+    if second and second != "text":
+        return first, "" if second == first else f"or {second}: two readers differ"
+    if second:
+        return "text", f"called {first}, and text by a second reader"
+    if first == "blank" and no_ink(ref, root):
+        return "blank", ""
+    return "text", f"called {first}; waits for a second reader"
+
+
+# --- the editor's answers, an item at a time ---------------------------------
+
+def answers(ref: str, root: Path = Path(".")) -> dict:
+    """`{blocks, notes}`: what the editor has said of single pictures and captions of a leaf
+    whose rest is a reader's. A block is `{id, label, over, gone, box, lines, turn}`: it
+    stands in place of what a reader boxed at `over`, whatever reading that is."""
+    p = review_dir(ref, root) / ANSWERS
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"blocks": [],
+                                                                        "notes": False}
+
+
+def answered(ref: str, root: Path = Path(".")) -> set[str]:
+    """The block numbers of the leaf that are the editor's."""
+    return {b["id"] for b in answers(ref, root)["blocks"] if not b["gone"]}
+
+
+def xy(b: dict) -> list[int]:
+    return [b[k] for k in ("x0", "y0", "x1", "y1")]
+
+
+def same_box(a: list[int], b: list[int]) -> bool:
+    """Are these two boxes one picture? They share half their area."""
+    return F._iou(*(dict(zip(("x0", "y0", "x1", "y1"), v, strict=True)) for v in (a, b))) >= 0.5
+
+
+def _over(blk: dict, said: list[dict]) -> dict | None:
+    return next((a for a in said if a["label"] == blk["label"] and a["over"]
+                 and same_box(a["over"], xy(blk))), None)
+
+
+def items(ref: str, root: Path = Path("."), rec: dict | None = None) -> list[dict]:
+    """The leaf's pictures and captions as they stand: `{id, label, x0 … y1, lines, turn,
+    by}`, the reader's numbered down the page, the editor's answers in place of theirs."""
     ref = norm_ref(ref)
-    if F.alto_for(ref, root).exists():
-        return {"ref": ref, "verdict": None, "blocks": [], "errors": [], "open": [],
-                "held": ["a human keyed it in gt/fig/"]}
-    rec = issues(ref, root)
-    held = rec["errors"] + rec["open"]
-    if kind := unsettled(ref, root):
-        held = [*held, f"called {kind}: a human settles that (`harness leaf sheet`)"]
-    return {**rec, "held": held}
+    if F.saved(ref, root):
+        text, turned = F._caption_text(ref, root, F.FIGDIR), F.turns(ref, root)
+        return [{**F.to_rect(b), "id": (z := F.zone_suffix(b["id"])), "label": b["label"],
+                 "lines": (text.get(z) or {}).get("lines") or [],
+                 "turn": turned.get(b["id"]), "by": "editor"} for b in F.zones(ref, root)]
+    rec = issues(ref, root) if rec is None else rec
+    said = answers(ref, root)["blocks"]
+    base = [dict(b, id=f"{n:03d}") for n, b in enumerate(
+        sorted(rec["blocks"], key=lambda b: (b["y0"], b["x0"])), 1)]
+    for b in base:
+        # A picture whose caption is set on its side stands up with a quarter turn
+        # (`figures.suggest_turns`' rule): its caption is the one its place gives it.
+        c = _hung(b, base) if b["label"] == F.GRAPHIC else None
+        b |= {"lines": b.get("lines") or [], "by": "reader",
+              "turn": 90 if c and c["y1"] - c["y0"] > c["x1"] - c["x0"] else None}
+    taken = {a["id"] for a in said}
+    free = max((int(i) for i in {*taken, *(b["id"] for b in base)}), default=0)
+    out = []
+    for b in base:
+        if _over(b, said):
+            continue
+        if b["id"] in taken:                # another reading's numbers
+            free += 1
+            b["id"] = f"{free:03d}"
+        out.append(b)
+    out += [{"id": a["id"], "label": a["label"], "lines": a["lines"], "turn": a["turn"],
+             "by": "editor", **dict(zip(("x0", "y0", "x1", "y1"), a["box"], strict=True))}
+            for a in said if not a["gone"]]
+    return sorted(out, key=lambda b: (b["y0"], b["x0"]))
 
 
-def publish(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
-    """Lay one leaf's boxes and captions into `llm/fig/`. A held leaf is a `ValueError`.
+def _keep(ref: str, root: Path, said: dict) -> None:
+    from .atomic import write_atomic
+    write_atomic(review_dir(ref, root) / ANSWERS,
+                 json.dumps(said, ensure_ascii=False, indent=1) + "\n")
 
-    **A leaf with no picture gets no file**, the store's own way of saying so, and one
-    left from an earlier verdict is removed."""
-    if not figures_publish(root):
-        raise ValueError(NO_RULING)
-    rec = check(ref, root)
-    ref, blocks = rec["ref"], [dict(b) for b in rec["blocks"]]
-    if rec["held"]:
-        raise ValueError(f"{ref}: {'; '.join(rec['held'])}")
-    row = {"ref": ref, "pictures": sum(b["label"] == F.GRAPHIC for b in blocks),
-           "captions": sum(b["label"] == F.FIGDESC for b in blocks),
-           "notes": len(rec["verdict"]["notes"])}
+
+def answer_kind(refs: list[str], kind: str, root: Path = Path("."),
+                commit: bool = False) -> list[dict]:
+    """The editor's word on what these leaves are. A leaf that is not text loses its zone
+    files, `.prev` kept (`zones.clear_leaf`)."""
+    refs = [norm_ref(r) for r in refs]
+    if kind != "text":
+        return zmod.mark(refs, kind, root, commit=commit)
+    was = zmod.load_splits(root)
+    if commit:
+        zmod.rule_text(refs, root)
+    return [{"ref": r, "was": was.get(r, ""), "now": "text", "dropped": 0} for r in refs]
+
+
+def answer(ref: str, item: str, root: Path = Path("."), box: list[int] | None = None,
+           lines: list[str] | None = None, turn: int | None = None, gone: bool = False,
+           commit: bool = False) -> dict:
+    """Make one picture or caption the editor's, the rest of the leaf left as it was. With
+    nothing changed, it is right as it stands. `item` is its number (`items`),
+    `+picture` or `+caption` for one nobody boxed, or `notes`: the reader's notes are dealt
+    with."""
+    ref, saved = norm_ref(ref), F.saved(ref, root)
+    rec = {"errors": [], "blocks": []} if saved else issues(ref, root)
+    if rec["errors"]:
+        raise ValueError(f"{ref}: {'; '.join(rec['errors'])}")
+    said = answers(ref, root)
+    if item == "notes":
+        if commit:
+            _keep(ref, root, said | {"notes": True})
+        return {"ref": ref, "item": item, "now": "dealt with"}
+    size, have = zmod.raster_size(ref, root), items(ref, root, rec)
+    if box is not None and (box := _box(box, size)) is None:
+        raise ValueError(f"not a box on the {size[0]}x{size[1]} page")
+    if item in ("+picture", "+caption"):
+        if box is None:
+            raise ValueError(f"{item}: where is it? --box")
+        old = {"label": F.GRAPHIC if item == "+picture" else F.FIGDESC, "lines": [],
+               "turn": None, "id": f"{_free(ref, root, have, said):03d}"}
+        over = box if gone else None
+    else:
+        old = next((b for b in have if b["id"] == item), None)
+        if old is None:
+            raise ValueError(f"{ref} has no {item}: it holds "
+                             f"{', '.join(b['id'] for b in have) or 'no picture'}")
+        was = next((a for a in said["blocks"] if a["id"] == item and not a["gone"]), None)
+        over = was["over"] if was else xy(old)
+    caption = old["label"] == F.FIGDESC
+    if lines is not None:
+        if not caption:
+            raise ValueError(f"{item} is a picture: only a caption has text")
+        lines = [_typed(s, root) for s in lines]
+    if turn is not None and (caption or turn not in F.TURNS):
+        raise ValueError(f"a turn is one of {', '.join(map(str, F.TURNS))}, and a picture's")
+    new = {"id": old["id"], "label": old["label"], "over": over, "gone": gone,
+           "box": box or xy(old), "lines": old["lines"] if lines is None else lines,
+           "turn": old["turn"] if turn is None else turn}
+    if caption and not gone and not any(new["lines"]):
+        raise ValueError(f"{item}: a caption says something. --text, a line at a time")
+    row = {"ref": ref, "item": new["id"], "what": "caption" if caption else "picture",
+           "now": "gone" if gone else ",".join(map(str, new["box"])),
+           "turn": new["turn"] or "", "text": " / ".join(new["lines"]),
+           "read off the old picture": ""}
     if not commit:
         return row
-    dest = F.alto_for(ref, root, LLM_FIGS)
-    if not blocks:
-        dest.unlink(missing_ok=True)
+    if saved:
+        rest = [b for b in have if b["id"] != new["id"]]
+        if not gone:
+            rest.append(new | dict(zip(("x0", "y0", "x1", "y1"), new["box"], strict=True)))
+        row["read off the old picture"] = save(ref, rest, root)
         return row
-    for n, b in enumerate(sorted(blocks, key=lambda b: (b["y0"], b["x0"])), 1):
-        b["id"] = f"fig_{ref}_{n:03d}"
-    text = {b["id"]: b["lines"] for b in blocks if "lines" in b}
-    # A picture whose caption is set on its side stands up with a quarter turn
-    # (`figures.suggest_turns`' rule): its caption is the one its place gives it.
-    turned = {b["id"] for b in blocks if b["label"] == F.GRAPHIC
-              and (c := _hung(b, blocks)) and c["y1"] - c["y0"] > c["x1"] - c["x0"]}
-    tree = zmod.build_alto(ref, blocks, zmod.raster_size(ref, root), id_prefix="fig_",
-                           root=root)
-    for blk in tree.iter("{*}TextBlock"):
-        if blk.get("ID") in text:
-            F._add_text_line(blk, text[blk.get("ID")])
-        if blk.get("ID") in turned:
-            blk.set("ROTATION", "90")
-    desc = tree.getroot().find(f"{{{zmod.ALTO_NS}}}Description")
-    desc.append(provenance.alto_processing(provenance.Producer(
-        step=STEP, label="a model's verdict applied", kind="rule", version="1",
-        inputs={"boxes_sha256": rec["verdict"]["boxes_sha256"],
-                "verdict": f"review/{ref}/leaf.json",
-                "verdict_sha256": provenance.digest(leaf_path(ref, root))})))
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = zmod.tmp_for(dest)
-    tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", pretty_print=True)
-    tmp.replace(dest)
+    kept = [a for a in said["blocks"] if a["id"] != new["id"]]
+    _keep(ref, root, said | {"blocks": [*kept, new]})
+    if F.accepted(ref, root):
+        row["read off the old picture"] = accept(ref, root, commit=True)["read off the old picture"]
     return row
 
 
-def unready(ref: str, root: Path = Path(".")) -> str:
-    """Why this page's figures are not settled enough to build on, or `""`. Asked by
-    `zones publish`, for a text under the ruling: a page nobody looked at for pictures
-    was read with them still in it."""
+def _free(ref: str, root: Path, have: list[dict], said: dict) -> int:
+    return max((int(i) for i in {*(b["id"] for b in have), *(a["id"] for a in said["blocks"])}),
+               default=0) + 1
+
+
+def _typed(line: str, root: Path) -> str:
+    """A caption line as the editor types it: `{key}` and `{?key}` made their forms."""
+    from .lookup import expand
+    line, refused = expand(line, root) if "{" in line or "}" in line else (line, [])
+    if refused:
+        raise ValueError("; ".join(refused))
+    return unicodedata.normalize("NFD", line.strip())
+
+
+def save(ref: str, blocks: list[dict], root: Path = Path(".")) -> str:
+    """The editor's word on the whole of a leaf's pictures and captions, none among them:
+    into `gt/fig/`, its painted page and crops redone. Returns `accept`'s last column."""
     ref = norm_ref(ref)
-    if not figures_publish(root) or F.alto_for(ref, root).exists():
+    was = drawn(ref, root)
+    if blocks:
+        F.save_figs(ref, [b | {"id": f"fig_{ref}_{b['id']}"} if b.get("id") else b
+                          for b in blocks], root, drop_text=True)
+    else:
+        F.rule_none(ref, root)
+    return redraw(ref, root, was)
+
+
+# --- into the text -----------------------------------------------------------
+
+def drawn(ref: str, root: Path) -> list:
+    return sorted((b["label"], b["hpos"], b["vpos"], b["width"], b["height"])
+                  for b in F.page_zones(ref, root))
+
+
+def redraw(ref: str, root: Path, was: list) -> str:
+    """Paint the leaf's boxes out of its raster and cut its pictures again, and say which of
+    its lines were read off the raster as it was before."""
+    zmod.blot_one(ref, root)
+    crops = Path(root) / F.CROPDIR
+    F.write_crops(ref, crops, root)
+    want = {F.crop_name(ref, F.zone_suffix(b["id"]), root)
+            for b in F.page_zones(ref, root) if b["label"] == F.GRAPHIC}
+    for p in crops.glob(f"{stem_for(ref, root)}-*.png"):
+        if p.name not in want:
+            p.unlink()
+    if was == drawn(ref, root):
         return ""
-    if held := check(ref, root)["held"]:
-        return f"its figures: {'; '.join(held)}"
-    if check(ref, root)["blocks"] and not F.alto_for(ref, root, LLM_FIGS).exists():
-        return "its figure boxes are not published (`harness leaf publish`)"
-    return ""
+    return " ".join(s for s in ("mz/ocr", "llm/ocr", "gt/ocr", "mz/zones")
+                    if (Path(root) / s / f"{stem_for(ref, root)}.xml").exists())
 
 
-def _sampled(ref: str, root: Path) -> bool:
-    ruling = figures_publish(root)
-    return bool(ruling) and draw(ref, "figures", root) < ruling["sample"]
+def accept(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
+    """Take a reader's leaf as it stands, `#llm`, the editor's answers in it: its boxes and
+    captions into `llm/fig/`, what it is into `llm/zones/`'s lists. **No question holds it**
+    (`asked` lists them); a verdict that fails its gate is a `ValueError`, as is a leaf the
+    editor has saved."""
+    ref = norm_ref(ref)
+    if F.saved(ref, root):
+        raise ValueError(f"{ref}: the editor has saved it")
+    rec = issues(ref, root)
+    if rec["errors"]:
+        raise ValueError(f"{ref}: {'; '.join(rec['errors'])}")
+    kind, why = agents_say(ref, root)
+    own = zmod.own_splits(root).get(ref) or ("text" if ref in zmod.text_ruled(root) else "")
+    blocks = items(ref, root, rec)
+    row = {"ref": ref, "kind": own or kind, "by": "editor" if own else "agents",
+           "why": "" if own else why,
+           "pictures": sum(b["label"] == F.GRAPHIC for b in blocks),
+           "captions": sum(b["label"] == F.FIGDESC for b in blocks),
+           "read off the old picture": ""}
+    if not commit:
+        return row
+    if own != kind:
+        zmod.set_agents_kinds({ref: "" if kind == "text" else kind}, root)
+    was, new = drawn(ref, root), not F.accepted(ref, root)
+    if _lay(ref, root, rec, blocks) or new:
+        row["read off the old picture"] = redraw(ref, root, was)
+    return row
 
 
-def triage(refs: list[str], root: Path = Path("."), tick=None) -> list[dict]:
-    """`{ref, class, why}` for each leaf. `native` is a caption bearing inventory notation,
-    which a model's reading never settles. **The sample is of leaves with a picture**: a
-    save cannot record that a human looked and found none, and a picture missed is ink
-    outside every band, which holds the page at `zones publish`."""
+def _lay(ref: str, root: Path, rec: dict, blocks: list[dict]) -> bool:
+    """Write `llm/fig/`'s page, or its name in the list of leaves with no picture. False
+    where the page already said so."""
+    dest = F.alto_for(ref, root, LLM_FIGS)
+    F.set_none(ref, root, LLM_FIGS, not blocks)
+    if not blocks:
+        had = dest.exists()
+        dest.unlink(missing_ok=True)
+        return had
+    blocks = [b | {"id": f"fig_{ref}_{b['id']}"} for b in blocks]
+    by = {b["id"]: b for b in blocks}
+    tree = zmod.build_alto(ref, blocks, zmod.raster_size(ref, root), id_prefix="fig_",
+                           root=root)
+    for blk in tree.iter("{*}TextBlock"):
+        b = by[blk.get("ID")]
+        if b["label"] == F.FIGDESC:
+            F._add_text_line(blk, b["lines"])
+        elif b["turn"] is not None:
+            blk.set("ROTATION", str(b["turn"]))
+    desc = tree.getroot().find(f"{{{zmod.ALTO_NS}}}Description")
+    said = review_dir(ref, root) / ANSWERS
+    desc.append(provenance.alto_processing(provenance.Producer(
+        step=STEP, label="a model's verdict applied", kind="rule", version="2",
+        inputs={"boxes_sha256": rec["verdict"]["boxes_sha256"],
+                "verdict": f"review/{ref}/leaf.json",
+                "verdict_sha256": provenance.digest(leaf_path(ref, root)),
+                **({"answers_sha256": provenance.digest(said)} if said.exists() else {})})))
+    from lxml import etree
+    doc = etree.tostring(tree, xml_declaration=True, encoding="UTF-8", pretty_print=True)
+    if dest.exists() and dest.read_bytes() == doc:
+        return False
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = zmod.tmp_for(dest)
+    tmp.write_bytes(doc)
+    tmp.replace(dest)
+    return True
+
+
+def unready(ref: str, root: Path = Path(".")) -> str:
+    """Why this page may not be zoned yet, or `""`. Asked by `zones publish`: a page nobody
+    has looked at for pictures was read with them still in it. An open question is no
+    reason."""
+    ref = norm_ref(ref)
+    if (F.saved(ref, root) or F.accepted(ref, root)
+            or zmod.alto_for(ref, root, "llm/zones").exists()):
+        return ""
+    return ("its leaf is read and not accepted (`harness leaf accept`)"
+            if leaf_path(ref, root).exists() else
+            "nobody has looked for pictures on it (`harness leaf queue`)")
+
+
+# --- what is asked of the editor ---------------------------------------------
+
+ASKS = ("kind", "photograph", "read twice", "whose caption", "turn", "note")
+
+
+def native(ref: str, root: Path = Path("."), rec: dict | None = None) -> list[str]:
+    """The numbers of the leaf's captions that hold a native word nobody but one reader has
+    read: letters a model's reading never settles alone."""
     from . import keying
-    from .parallel import ptrack
     from .review import tier1_glyphs
-    rules, rows = keying.rules(root), []
-    for ref in ptrack(refs, tick):
-        rec, kind = check(ref, root), unsettled(ref, root)
-        notes = (rec["verdict"] or {}).get("notes") or []
-        native = [s for b in rec["blocks"] for s in b.get("lines", ())
-                  if tier1_glyphs(s, rules)]
-        if rec["errors"] or rec["open"] or (rec["held"] and not kind):
-            cls, why = "held", "; ".join(rec["errors"] + rec["open"] or rec["held"])
-        elif kind:
-            cls, why = "kind", f"called {kind}"
-        elif notes:
-            cls, why = "noted", "; ".join(notes)
-        elif native:
-            cls, why = "native", "; ".join(native)
-        else:
-            cls, why = ("sample" if rec["blocks"] and _sampled(rec["ref"], root)
-                        else "plain"), ""
-        rows.append({"ref": rec["ref"], "class": cls, "why": why})
-    return rows
+    rules = keying.rules(root)
+    return [b["id"] for b in items(ref, root, rec) if b["by"] == "reader"
+            and any(tier1_glyphs(s, rules) for s in b["lines"])]
 
 
-def differs(ref: str, root: Path = Path(".")) -> bool:
-    """Did the human's save add, drop or move a box the model published? An edge nudged
-    is not an error: two boxes are one while they share half their area."""
-    a, b = (F.zones(ref, root, s) for s in (LLM_FIGS, F.FIGDIR))
-    for label in (F.GRAPHIC, F.FIGDESC):
-        x, y = ([F.to_rect(z) for z in s if z["label"] == label] for s in (a, b))
-        if len(x) != len(y) or any(max(F._iou(p, q) for q in y) < 0.5 for p in x):
-            return True
-    return False
+def asked(ref: str, root: Path = Path(".")) -> list[dict]:
+    """The leaf's open questions: `{ref, ask, item, said, other}`. An item the editor has
+    answered is asked of no more, nor anything of a leaf they have saved but its turns."""
+    ref, out = norm_ref(ref), []
+
+    def ask(kind: str, item: str, said: str, other: str = "") -> None:
+        out.append({"ref": ref, "ask": kind, "item": item, "said": said, "other": other})
+    if F.saved(ref, root):
+        ruled = F.turns(ref, root)
+        for zid, hint in F.suggest_turns(ref, root).items():
+            if ruled.get(zid) is None:
+                ask("turn", F.zone_suffix(zid), hint["why"], str(hint["turn"]))
+        return out
+    first = issues(ref, root)
+    if first["errors"]:
+        return out
+    second = issues(ref, root, SECOND) if (review_dir(ref, root) / SECOND).exists() else None
+    if ref not in zmod.own_splits(root) and ref not in zmod.text_ruled(root) and second:
+        a, b = first["verdict"]["kind"], (second["verdict"] or {}).get("kind")
+        if b and a != b:
+            ask("kind", "", a, b)
+    said, now = answers(ref, root), items(ref, root, first)
+    mine = {b["id"]: b for b in now if b["by"] == "reader"}
+    shut = [a["over"] for a in said["blocks"] if a["over"]] + [a["box"] for a in said["blocks"]]
+    for rect in first["photographs"]:
+        if not any(F._overlaps(rect, tuple(s)) for s in shut):
+            ask("photograph", "+picture", ",".join(map(str, rect)),
+                "the PDF sets one here, and no picture touches it")
+    for box, why in first["hung"]:
+        got = next((i for i, b in mine.items() if xy(b) == box), "")
+        if got:
+            ask("whose caption", got, why)
+    if second and not second["errors"]:
+        apart(ask, mine, second["blocks"], shut)
+    if not said["notes"]:
+        for n in first["verdict"]["notes"]:
+            ask("note", "notes", n)
+    return sorted(out, key=lambda q: ASKS.index(q["ask"]))
 
 
-def estimate(root: Path = Path(".")) -> dict:
-    """What the sampled leaves a human has since saved say of the ones nobody opens."""
-    ruling = figures_publish(root)
-    if not ruling:
-        raise ValueError(NO_RULING)
-    drawn = n = k = 0
-    for ref in all_refs(root, LLM_FIGS):
-        if (load(ref, root) or {}).get("notes") or not _sampled(ref, root):
+def apart(ask, mine: dict, theirs: list[dict], shut: list) -> None:
+    """Ask of each box one reader of two drew, and each caption they read differently."""
+    left = [dict(b) for b in theirs]
+    for i, b in mine.items():
+        hit = next((t for t in left if t["label"] == b["label"] and same_box(xy(t), xy(b))), None)
+        if hit is None:
+            ask("read twice", i, ",".join(map(str, xy(b))), "a second reader has nothing here")
             continue
-        drawn += 1
-        if F.alto_for(ref, root).exists():
-            n, k = n + 1, k + differs(ref, root)
-    return judge(k, n, drawn, ruling["max_error"])
+        left.remove(hit)
+        if b["label"] == F.FIGDESC and words(b["lines"]) != words(hit["lines"]):
+            ask("read twice", i, " / ".join(b["lines"]), " / ".join(hit["lines"]))
+    for t in left:
+        if not any(same_box(xy(t), s) for s in shut):
+            ask("read twice", "+caption" if t["label"] == F.FIGDESC else "+picture",
+                "the first reader has nothing here",
+                " ".join([",".join(map(str, xy(t))), " / ".join(t.get("lines") or [])]).strip())
+
+
+def words(lines: list[str]) -> str:
+    return " ".join(" ".join(lines).split())

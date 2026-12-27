@@ -31,7 +31,7 @@ SECOND = "second.json"
 #: At the copy's top: the pages it was laid out for, each with a digest of its first reading.
 PAGES = "pages.json"
 #: What of a drawn page's `review/` directory is no part of its reading.
-_BEFORE = ("leaf.json", "zones.json")
+_BEFORE = ("leaf.json", "leaf_second.json", "leaf_answers.json", "zones.json")
 
 
 def drawn(root: Path) -> list[str]:
@@ -45,17 +45,17 @@ def second_path(ref: str, root: Path) -> Path:
     return review_dir(ref, root) / SECOND
 
 
-def copy_of(root: Path) -> Path:
+def copy_of(root: Path, what: str = "pages") -> Path:
     """Where the second readers' copy of this book is laid out: one a book, so that the
-    books of a workspace are out at once."""
+    books of a workspace are out at once, and one for leaves (`leaves_twice`) beside it."""
     ws, book = workspace_root(root), Path(root).resolve()
     if not ws:
-        return book.parent / "scratch" / "pages" / book.name
+        return book.parent / "scratch" / what / book.name
     ws = ws.resolve()
-    return ws.parent / "scratch" / "pages" / book.name / ws.name / book.name
+    return ws.parent / "scratch" / what / book.name / ws.name / book.name
 
 
-def _top(copy: Path, root: Path) -> Path:
+def top_of(copy: Path, root: Path) -> Path:
     return copy.parent if workspace_root(root) else copy
 
 
@@ -70,7 +70,7 @@ def _digest(ref: str, root: Path) -> str:
                           .encode()).hexdigest()
 
 
-def _link(src: Path, dst: Path, skip=lambda name: False) -> None:
+def link(src: Path, dst: Path, skip=lambda name: False) -> None:
     dst.mkdir(parents=True, exist_ok=True)
     for p in src.iterdir() if src.is_dir() else ():
         if not skip(p.name):
@@ -82,20 +82,20 @@ def lay(refs: list[str], root: Path) -> Path:
     them left anywhere is not in it."""
     from . import rulings_db as db
     root, out, copy = Path(root), set(refs), copy_of(root)
-    top, ws = _top(copy, root), workspace_root(root)
+    top, ws = top_of(copy, root), workspace_root(root)
     if top.exists():
         raise ValueError(f"{top} is laid out already")
     if ws:
-        _link(ws, top, lambda n: n in (root.resolve().name, db.DIR))
-    _link(root, copy, lambda n: n in ("review", "llm", "mz", db.DIR))
+        link(ws, top, lambda n: n in (root.resolve().name, db.DIR))
+    link(root, copy, lambda n: n in ("review", "llm", "mz", db.DIR))
     # The names of the book's words, gathered from its text: the copy's text is another.
-    _link(root / "mz", copy / "mz", lambda n: n.endswith(".json"))
-    _link(root / "llm", copy / "llm", lambda n: n == "ocr")
+    link(root / "mz", copy / "mz", lambda n: n.endswith(".json"))
+    link(root / "llm", copy / "llm", lambda n: n == "ocr")
     hidden = {f"{stem_for(r, root)}.xml" for r in out}
-    _link(root / LLM_STORE, copy / LLM_STORE, hidden.__contains__)
-    _link(root / "review", copy / "review", lambda n: n in out or n.startswith("_"))
+    link(root / LLM_STORE, copy / LLM_STORE, hidden.__contains__)
+    link(root / "review", copy / "review", lambda n: n in out or n.startswith("_"))
     for r in refs:
-        _link(review_dir(r, root), review_dir(r, copy), lambda n: n not in _BEFORE)
+        link(review_dir(r, root), review_dir(r, copy), lambda n: n not in _BEFORE)
     if db.exists(root):
         db.copy_without(root, copy, out)
     (copy / PAGES).write_text(json.dumps({r: _digest(r, root) for r in refs}, indent=1),
@@ -129,7 +129,7 @@ def take(root: Path, store: str = "mz/ocr") -> list[dict]:
                 why = str(e)
         out.append({"ref": ref, "state": "being read" if why else "read twice", "why": why})
     if out and not any(r["why"] for r in out):
-        top = _top(copy, root)
+        top = top_of(copy, root)
         shutil.rmtree(top)                          # links and all; nothing they point at
         if workspace_root(root):
             top.parent.rmdir()

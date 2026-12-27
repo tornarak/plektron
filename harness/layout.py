@@ -125,8 +125,7 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
                 and not isinstance(v, bool) and v > 0 for k, v in wmap.items())):
             _refuse(p, f"witness {w['id']!r}: `map` is {{\"PP-NNN\": witness page}}; "
                        f"got {wmap!r}")
-    for field, unit in (("zones_publish", "unquestioned pages"),
-                        ("figures_publish", "unquestioned leaves with a picture")):
+    for field, unit in (("zones_publish", "unquestioned pages"),):
         pub = rec.get(field)
         if pub is not None and not (
                 isinstance(pub, dict) and set(pub) == {"ruling", "sample", "max_error"}
@@ -258,12 +257,6 @@ def zones_publish(root: Path) -> dict | None:
     machine's bands, at `#llm`: `{ruling, sample, max_error}`, or None. See the module
     `zones_publish`."""
     return project(root).get("zones_publish")
-
-
-def figures_publish(root: Path) -> dict | None:
-    """The same ruling for figure boxes and caption text, a model's off the scan
-    (`leaves`). What a leaf is stays a human's under it."""
-    return project(root).get("figures_publish")
 
 
 def dpi(root: Path) -> int:

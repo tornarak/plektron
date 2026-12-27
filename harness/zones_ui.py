@@ -457,9 +457,12 @@ def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
         return {"fig_error": (
             "no figure boxes left on this page. Absence of the file is how this "
             "store records 'no figures here', so an empty one would say the "
-            f"opposite — withdraw the page instead: harness fig delete {ref} "
+            f"opposite — say it has none: harness leaf answer {ref} --no-pictures "
             "--commit")}
+    from .leaves import drawn, redraw
+    was = drawn(ref, root)
     res = fg.save_figs(ref, blocks, root, rules=rules)
+    stale = redraw(ref, root, was)
     check = fg.validate_fig_page(ref, root, cfg)
     return {
         "figs_saved": res["blocks"],
@@ -473,9 +476,8 @@ def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
             if b["label"] == fg.FIGDESC
             and fg.zone_suffix(b["id"]) not in {
                 r["zone_suffix"] for r in fg.readings_for(ref, root).values()}],
-        # `views build w-figs-blotted` paints this page's raster from these boxes, so the zone
-        # segmenter's input is stale. Nothing else will say so.
-        "blot_stale": True,
+        # The stores holding lines or zones read off the raster as it was painted before.
+        "read_off_old": stale,
     }
 
 

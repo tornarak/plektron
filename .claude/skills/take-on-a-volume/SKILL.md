@@ -86,7 +86,7 @@ Say how many pages you opened. "Checked" without a number is not a report.
 
 Theirs alone, whatever the book:
 
-- what a leaf is, off the contact sheet (`leaf mark`)
+- what a leaf is, where two readers differ (`leaf doubts`)
 - every `*_publish` ruling, its sample and its error rate
 - anything that would write `gt/`, or raise a rank
 - a new letter, sound or convention of the notation

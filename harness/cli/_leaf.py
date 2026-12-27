@@ -5,8 +5,6 @@ first: `ocr predict` and `zones predict` read a raster with these boxes painted 
 """
 from __future__ import annotations
 
-from collections import Counter
-
 import click
 
 from .. import leaves
@@ -18,7 +16,7 @@ from ._common import action, arg, group, opt, out, page_refs, refs_arg, verdict
 def register(cli):
     g = group(cli, "leaf", "what is on each leaf, before anything is read: its kind, its "
               "pictures and its captions, off the scan by a model", section="The passes",
-              sections=("The pass", "The human's share", "The segmenter"))
+              sections=("The pass", "Into the text", "The editor's", "The segmenter"))
 
     p = action(g, "queue", run_queue, section="The pass",
                help="validate a batch of leaves, give each the picture boxes its PDF "
@@ -53,40 +51,58 @@ def register(cli):
                "verdict, or unclaimed. Exit 1 naming those that produced nothing")
     refs_arg(p)
 
-    p = action(g, "sheet", run_sheet, section="The human's share",
+    p = action(g, "sheet", run_sheet, section="The editor's",
                help="whole leaves, downscaled and tiled onto contact sheets, each labelled "
                "with its ref and its kind: `plate` where the editor ruled it, `plate?` where "
-               "a model called it so and nobody has answered. For what a leaf is, never for "
-               "what it says")
+               "it is out of the text on agents' word alone, `called plate` where it is still "
+               "in. For what a leaf is, never for what it says")
     refs_arg(p, all_="every leaf of the book")
     opt(p, "--unanswered", is_flag=True,
-        help="only the leaves waiting on the editor, grouped by what they were called")
+        help="only the leaves a reader called something but text and the editor has said "
+             "nothing of, grouped by what they were called")
     opt(p, "--out", metavar="DIR", help="write elsewhere [review/leaves/sheets]")
 
-    p = action(g, "mark", run_mark, section="The human's share",
-               help="record the human's answer to the sheet: each leaf is the kind it was "
-               "called, except those under --text. Report by default")
-    refs_arg(p, all_="every leaf the sheet shows")
-    opt(p, "--text", multiple=True, metavar="PP-NNN",
-        help="a leaf on the sheet that is a text page after all; repeatable")
-    opt(p, "--commit", is_flag=True, help="write the marks; report otherwise")
+    p = action(g, "accept", run_accept, section="Into the text",
+               help="take each leaf as its reader left it, unreviewed: boxes and captions "
+               "into llm/fig/, and out of the text where a second reader agrees it isn't one "
+               "or the scan has no ink. Repaints the leaf and cuts its pictures again. An "
+               "open question holds nothing. Report by default. Exit 1 when a verdict fails "
+               "its gate")
+    refs_arg(p, all_="every leaf read and not saved by the editor; a failing one is listed "
+                     "and the rest go in")
+    opt(p, "--commit", is_flag=True, help="write them; report otherwise")
 
-    p = action(g, "publish", run_publish, section="The human's share",
-               help="lay a leaf's boxes and captions into llm/fig/, to be built on at "
-               "#llm: only under the text's `figures_publish` ruling, never into gt/fig/, "
-               "and never once the checked sample says stop. Report by default. Exit 1 "
-               "when a leaf is held or the sample says stop")
-    refs_arg(p, all_="every leaf holding a verdict and no human's boxes; a held one is "
-                     "listed and the rest are written")
-    opt(p, "--commit", is_flag=True, help="write llm/fig/; report otherwise")
+    p = action(g, "twice", run_twice, section="Into the text",
+               help="the leaves a second reader sees: those called something but text, those "
+               "with a native word in a caption, and a random share, which alone says how "
+               "often a reader is wrong. --commit lays out a copy of the book without the "
+               "first answers and prints the readers' prompt; again, it brings them home")
+    opt(p, "--commit", is_flag=True, help="lay the copy out, or bring it home")
 
-    p = action(g, "triage", run_triage, section="The human's share",
-               help="the leaves a human still owes a `figures_publish` text, and what the "
-               "sampled ones saved so far say of the ones nobody opens. Exit 1 on `stop`")
-    refs_arg(p, all_="every leaf holding a verdict and no human's boxes")
-    opt(p, "--refs", is_flag=True,
-        help="the waiting refs alone, one a line, to hand to `zones edit`; those waiting "
-             "on their kind are the sheet's and left out")
+    p = action(g, "doubts", run_doubts, section="The editor's",
+               help="what is still asked about these leaves: two readers who differ, a "
+               "photograph the PDF sets and nobody boxed, a picture that may lie on its "
+               "side, a reader's note; and every leaf out of the text on agents' word alone")
+    refs_arg(p, all_="every leaf read or saved")
+
+    p = action(g, "answer", run_answer, section="The editor's",
+               help="the editor's word on one thing: what leaves are (--kind), that a leaf "
+               "has no picture (--no-pictures), or one picture or caption by its number "
+               "(--item), the rest of the leaf left as it was. With none of the three it "
+               "lists the leaf's pictures and captions with their numbers. With --item and nothing else, it is right as it stands. Report by "
+               "default")
+    refs_arg(p, extra="; more than one only with --kind")
+    opt(p, "--kind", type=click.Choice(leaves.KINDS), help="what these leaves are")
+    opt(p, "--no-pictures", is_flag=True, help="there is no picture on this leaf")
+    opt(p, "--item", metavar="N", help="a picture's or caption's number; `+picture` or "
+        "`+caption` for one nobody boxed; `notes`, the reader's notes are dealt with")
+    opt(p, "--box", metavar="X0,Y0,X1,Y1", help="where it is, in page pixels")
+    opt(p, "--text", multiple=True, metavar="LINE",
+        help="what a caption says, once for each printed line")
+    opt(p, "--turn", type=int, metavar="DEGREES",
+        help="the quarter turn clockwise that stands a picture up: 0, 90, 180 or 270")
+    opt(p, "--gone", is_flag=True, help="there is no such thing on the leaf")
+    opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
     p = action(g, "predict", run_predict, section="The segmenter",
                help="run the figure segmenter over the raw scans into mz/fig/, for a book "
@@ -99,14 +115,13 @@ def register(cli):
     opt(p, "--device", metavar="D", default="auto", help="torch device [auto]")
 
 
-def _judged(a) -> list[str]:
-    from ..figures import FIGDIR
-    from ..paths import all_refs, leaf_path, page_refs_under
-    if refs := page_refs(a):
-        return refs
-    keyed = set(all_refs(a.root, FIGDIR))
-    return [r for r in page_refs_under(a.root)
-            if r not in keyed and leaf_path(r, a.root).exists()]
+def _read(a) -> list[str]:
+    """The leaves named, or every one a reader has been through and the editor has not
+    saved."""
+    from ..figures import saved
+    from ..paths import leaf_path, page_refs_under
+    return page_refs(a) or [r for r in page_refs_under(a.root)
+                            if leaf_path(r, a.root).exists() and not saved(r, a.root)]
 
 
 def run_queue(a) -> int:
@@ -158,16 +173,20 @@ def run_claim(a) -> int:
     return 0
 
 
-def run_look(a) -> int:
-    from ..refs import norm_ref
+def _corners(said: str) -> list[int]:
     try:
-        box = [int(n) for n in a.box.split(",")]
+        box = [int(n) for n in said.split(",")]
         if len(box) != 4:
             raise ValueError
     except ValueError:
         raise click.UsageError("a box is X0,Y0,X1,Y1 in page pixels") from None
+    return box
+
+
+def run_look(a) -> int:
+    from ..refs import norm_ref
     try:
-        path = leaves.look(norm_ref(a.ref), box, a.root)
+        path = leaves.look(norm_ref(a.ref), _corners(a.box), a.root)
     except (ValueError, OSError) as e:
         raise click.ClickException(str(e)) from None
     click.echo(path.resolve())
@@ -180,12 +199,12 @@ def run_check(a) -> int:
     from ..zones_config import load_config
     refs, cfg, tables = page_refs(a), None, {k: [] for k in ("errors", "open", "warnings")}
     if a.all:
-        refs = sorted({*F.fig_refs(a.root), *(r for r in page_refs_under(a.root)
+        refs = sorted({*F.fig_refs(a.root), *F.none_refs(a.root), *(r for r in page_refs_under(a.root)
                                              if leaf_path(r, a.root).exists())})
     rows = []
     with progress("checking") as tick:
         for r in ptrack(refs, tick):
-            if F.alto_for(r, a.root).exists():
+            if F.saved(r, a.root):
                 cfg = cfg or load_config(a.root)
                 rep = F.validate_fig_page(r, a.root, cfg)
                 row = {"by": "editor", "kind": "", "pictures": rep["figures"],
@@ -220,6 +239,13 @@ def run_check(a) -> int:
                    else f"{len(refs)} leaves sound")
 
 
+def _item(ref: str, b: dict) -> dict:
+    return {"ref": ref, "item": b["id"],
+            "what": "picture" if b["label"].endswith("GraphicZone") else "caption",
+            "box": ",".join(str(round(b[k])) for k in ("x0", "y0", "x1", "y1")),
+            "turn": b["turn"] or "", "by": b["by"], "text": " / ".join(b["lines"])}
+
+
 def run_reconcile(a) -> int:
     from ..dispatch import LEAVES, reconcile
     rows = reconcile(page_refs(a), a.root, LEAVES)
@@ -231,9 +257,11 @@ def run_reconcile(a) -> int:
 
 
 def _unsettled(a) -> dict[str, str]:
-    from ..zones import load_splits
-    splits, ruled = load_splits(a.root), leaves.text_ruled(a.root)
-    return {r: k for r in _judged(a) if (k := leaves.unsettled(r, a.root, splits, ruled))}
+    from ..paths import leaf_path, page_refs_under
+    from ..zones import own_splits, text_ruled
+    own, text = own_splits(a.root), text_ruled(a.root)
+    return {r: k for r in page_refs_under(a.root) if leaf_path(r, a.root).exists()
+            and (k := leaves.unsettled(r, a.root, own, text))}
 
 
 def run_sheet(a) -> int:
@@ -241,92 +269,123 @@ def run_sheet(a) -> int:
 
     from ..paths import all_scans
     from ..scans import leaf_sheets
-    from ..zones import LEAF_KINDS, load_splits
-    called = _unsettled(a)
+    from ..zones import LEAF_KINDS, agents_kinds, own_splits
+    named, called = page_refs(a), _unsettled(a)
     if a.unanswered:
         if not called:
             return verdict(a, 0, "no leaf is waiting on its kind")
         # Grouped by what they were called, so the odd one out stands among its likes.
         refs = sorted(called, key=lambda r: (leaves.KINDS.index(called[r]), r))
     else:
-        refs = page_refs(a) or all_scans(a.root)
-    kinds = {r: k for r, k in load_splits(a.root).items() if k in LEAF_KINDS}
-    kinds |= {r: f"{k}?" for r, k in called.items()}
+        refs = named or all_scans(a.root)
+    kinds = {r: k for r, k in own_splits(a.root).items() if k in LEAF_KINDS}
+    kinds |= {r: f"called {k}" for r, k in called.items()}
+    kinds |= {r: f"{k}?" for r, k in agents_kinds(a.root).items()}
     with progress("sheets") as tick:
         rows = leaf_sheets(refs, a.root, Path(a.out) if a.out else None, tick, kinds=kinds)
     out(a, rows, name="sheets")
-    return verdict(a, 0, f"{len(called)} leaves wait on the editor. `leaf mark --all --text "
-                         "PP-NNN … --commit` records which of them are text after all"
-                   if called else f"{len(refs)} leaves")
+    if called:
+        by = {k: [r for r in refs if called.get(r) == k] for k in leaves.KINDS}
+        out(a, [{"called": k, "refs": " ".join(rs)} for k, rs in by.items() if rs], "called",
+            heading=True)
+    return verdict(a, 0, f"{len(refs)} leaves. `leaf answer PP-NNN … --kind K --commit` says "
+                         "what they are")
 
 
-def run_mark(a) -> int:
-    from ..refs import norm_ref
-    text = [norm_ref(r) for r in a.text]
-    refs = page_refs(a) or list(_unsettled(a))
-    try:
-        with progress("marking"):
-            rows = leaves.mark(refs, a.root, text, commit=a.commit)
-    except ValueError as e:
-        raise click.ClickException(str(e)) from None
-    out(a, rows, name="leaves")
-    return verdict(a, 0, f"{len(rows)} "
-                         + ("marked" if a.commit else "to mark; --commit writes them"))
-
-
-def _estimate(a) -> dict:
-    try:
-        est = leaves.estimate(a.root)
-    except ValueError as e:
-        raise click.UsageError(str(e)) from None
-    return est
-
-
-def run_publish(a) -> int:
-    est = _estimate(a)
-    out(a, est, "sample")
-    if est["state"] == "stop":
-        return verdict(a, 1, "the checked sample is worse than `max_error` allows: nothing "
-                             "is published until the boxes are better")
-    refs, rows, held = _judged(a), [], []
+def run_accept(a) -> int:
+    refs, ready, refused = _read(a), [], []
     with progress("checking") as tick:
         for r in ptrack(refs, tick):
             try:
-                rows.append(leaves.publish(r, a.root))
+                ready.append(leaves.accept(r, a.root))
             except (ValueError, OSError) as e:
-                held.append({"ref": r, "why": str(e)})
-    if a.commit and (not held or a.all):
-        for row in rows:
-            leaves.publish(row["ref"], a.root, commit=True)
-    if rows:
-        out(a, rows, "pages")
-    if held:
-        out(a, held, "held", heading=True)
-        return verdict(a, 1, f"{len(held)} of {len(refs)} leaves held")
-    return verdict(a, 0, f"{len(rows)} leaves "
-                         + ("published" if a.commit else "ready; --commit writes them"))
+                refused.append({"ref": r, "why": str(e)})
+    if a.commit and (a.all or not refused):
+        with progress("accepting") as tick:
+            ready = [leaves.accept(row["ref"], a.root, commit=True)
+                     for row in ptrack(ready, tick)]
+    if ready:
+        out(a, ready, name="leaves")
+    if refused:
+        out(a, refused, name="refused", heading=True)
+        return verdict(a, 1, f"{len(refused)} of {len(refs)} leaves refused")
+    stale = sum(bool(r["read off the old picture"]) for r in ready)
+    return verdict(a, 0, f"{len(ready)} leaves " + ("accepted" if a.commit else
+                   "ready; --commit writes them") + (
+                   f". {stale} were read with other pictures painted out: read them again "
+                   "(`ocr predict PP-NNN --force`)" if stale else ""))
 
 
-def run_triage(a) -> int:
-    est = _estimate(a)
-    with progress("judging") as tick:
-        rows = leaves.triage(_judged(a), a.root, tick)
-    waiting = [r for r in rows if r["class"] != "plain"]
-    if a.refs:
-        for r in waiting:
-            if r["class"] != "kind":
-                print(r["ref"])
-        return 1 if est["state"] == "stop" else 0
-    n = Counter(r["class"] for r in rows)
-    out(a, {"leaves": len(rows), **{c: n[c] for c in leaves.CLASSES},
-            "waiting": len(waiting)})
-    out(a, est, "sample")
-    if waiting:
-        out(a, waiting, "waiting", heading=True)
-    if est["state"] == "stop":
-        return verdict(a, 1, "the sample's error rate is over `max_error`")
-    return verdict(a, 0, "the sample is within `max_error`" if est["state"] == "pass"
-                   else "too few sampled leaves are saved to say")
+def run_twice(a) -> int:
+    from .. import leaves_twice as T
+    from ..dispatch import LEAVES, Unready, queue_refs
+    if a.commit:
+        with progress("bringing the second readings in"):
+            held = {r["ref"]: r for r in T.take(a.root)}
+    else:
+        held = {r: {"state": "being read", "why": ""} for r in T.laid(a.root)}
+    with progress("choosing") as tick:
+        wanted = T.wanted(a.root, tick)
+    rows = [{"ref": r, "for": why, "state": "read twice" if T.second_path(r, a.root).exists()
+             else held.get(r, {}).get("state", "to be read"),
+             "why": held.get(r, {}).get("why", "")} for r, why in wanted.items()]
+    out(a, T.measure(a.root))
+    out(a, rows, "leaves", heading=True)
+    todo = [r["ref"] for r in rows if r["state"] == "to be read"]
+    if not a.commit or not todo or any(r["state"] == "being read" for r in rows):
+        return 0
+    copy = T.lay(todo, a.root)
+    try:
+        prompt = queue_refs(todo, copy, track=LEAVES)["prompt"]
+    except Unready as e:
+        raise click.ClickException(str(e)) from None
+    click.echo(prompt)
+    click.echo(f"\n{len(todo)} leaves laid out in {copy}. Send the prompt above, unedited, to "
+               f"{-(-len(todo) // 8)} readers, and run this again when they are done.", err=True)
+    return 0
+
+
+def run_doubts(a) -> int:
+    from ..figures import fig_refs
+    from ..zones import agents_kinds
+    refs = page_refs(a) or sorted({*_read(a), *fig_refs(a.root)})
+    rows = []
+    with progress("reading the leaves") as tick:
+        for r in ptrack(refs, tick):
+            rows += leaves.asked(r, a.root)
+    out(a, rows, name="asked", heading=True)
+    if alone := {r: k for r, k in agents_kinds(a.root).items() if r in refs or a.all}:
+        out(a, [{"ref": r, "kind": k} for r, k in sorted(alone.items())],
+            "out of the text on agents' word alone", heading=True)
+    return 0
+
+
+def run_answer(a) -> int:
+    from ..refs import norm_ref
+    said = [n for n, v in (("--kind", a.kind), ("--no-pictures", a.no_pictures),
+                           ("--item", a.item)) if v]
+    if len(said) > 1:
+        raise click.UsageError("say one thing: --kind, --no-pictures or --item")
+    if (a.box or a.text or a.turn is not None or a.gone) and not a.item:
+        raise click.UsageError("--box, --text, --turn and --gone say what --item is")
+    refs = page_refs(a)
+    if len(refs) > 1 and not a.kind:
+        raise click.UsageError("one leaf at a time, but for --kind")
+    if not said:
+        if a.commit:
+            raise click.UsageError("--commit what? Say --kind, --no-pictures or --item")
+        out(a, [_item(refs[0], b) for b in leaves.items(refs[0], a.root)], "items")
+    elif a.kind:
+        out(a, leaves.answer_kind(refs, a.kind, a.root, a.commit), "answer")
+    elif a.no_pictures:
+        ref = norm_ref(refs[0])
+        off = leaves.save(ref, [], a.root) if a.commit else ""
+        out(a, [{"ref": ref, "now": "no picture", "read off the old picture": off}], "answer")
+    else:
+        box = _corners(a.box) if a.box else None
+        out(a, [leaves.answer(refs[0], a.item, a.root, box, list(a.text) or None, a.turn,
+                              a.gone, a.commit)], "answer")
+    return 0
 
 
 def run_predict(a) -> int:

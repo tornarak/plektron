@@ -11,7 +11,6 @@ from __future__ import annotations
 import click
 
 from .. import figures as F
-from ..parallel import ptrack
 from ..render import progress
 from ._common import (
     action,
@@ -29,29 +28,6 @@ def register(cli):
               "block carrying its adjudicated text, and the "
               "segmenter trained on them",
               sections=("The store", "The segmenter"), section="The passes")
-
-    p = action(g, "delete", run_delete, section="The store",
-               help="withdraw a page from the figure store: its ALTO, its split "
-               "mark and its rule exemptions. The counterpart to the store's "
-               "refusal of an empty page — absence of a file is how this store "
-               "records 'no figures here', so an emptied page has no other way "
-               "to say so. Withdrawing a block withdraws the caption on it, which "
-               "is why `save_figs` refuses a geometry save that would drop "
-               "ratified text unless the caller says it means to")
-    _refs(p)
-    opt(p, "--commit", is_flag=True,
-        help="actually delete. Without it the row is a preview and nothing is "
-             "written")
-
-    p = action(g, "turns", run_turns, section="The store",
-               help="every picture that records a turn, or whose caption "
-               "suggests one, and how the two stand: open (suggested, nobody has "
-               "ruled), ruled, agrees, differs. A picture set sideways records "
-               "the quarter turn clockwise that stands it up, as ALTO's own "
-               "ROTATION, keyed in `zones edit` and never by rule; the suggestion "
-               "reads a caption set on its side beside its picture, and is a "
-               "question for the editor, not a record. Measurement: exits 0")
-    _refs(p, "every page the figure store holds")
 
     p = action(g, "restore", run_restore, section="The store",
                help="write the adjudicated captions into gt/fig/ as "
@@ -86,24 +62,6 @@ def register(cli):
 
 def _refs(p, all_: str | None = None):
     return refs_arg(p, all_=all_)
-
-
-def run_delete(a) -> int:
-    with progress("deleting") as tick:
-        rows = [F.delete_figs(r, a.root, commit=a.commit)
-                for r in ptrack(page_refs(a), tick)]
-    out(a, rows)
-    return 0
-
-
-def run_turns(a) -> int:
-    with progress("reading turns") as tick:
-        rep = F.turn_census(page_refs(a) or None, a.root, tick)
-    rows, open_refs = rep.pop("rows"), rep.pop("open_refs")
-    out(a, {**rep, "open_refs": " ".join(open_refs)})
-    if rows:
-        out(a, rows, "pictures")
-    return 0
 
 
 def run_restore(a) -> int:

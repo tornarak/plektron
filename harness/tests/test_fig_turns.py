@@ -100,24 +100,15 @@ def test_a_caption_below_suggests_nothing(root):
     assert F.suggest_turns("1-227", root) == {}
 
 
-def test_a_suggestion_is_never_written(root):
+def test_a_suggestion_is_asked_and_never_written(root):
+    from harness.leaves import asked
+    write_scan(root, "1-227", size=(2781, 3866))
     F.save_figs("1-227", [PIC, CAP], root)
-    F.suggest_turns("1-227", root)
-    F.turn_census(["1-227"], root)
-    assert F.turns("1-227", root) == {}
-
-
-def test_the_census_says_how_ruling_and_suggestion_stand(root):
-    F.save_figs("1-227", [PIC, CAP], root)
-    rep = F.turn_census(["1-227"], root)
-    assert (rep["open"], rep["open_refs"]) == (1, ["1-227"])
-    F.save_figs("1-227", [PIC | {"turn": 90}, CAP], root)
-    assert F.turn_census(["1-227"], root)["agrees"] == 1
-    F.save_figs("1-227", [PIC | {"turn": 0}, CAP], root)
-    rep = F.turn_census(["1-227"], root)
-    assert rep["differs"] == 1 and rep["open_refs"] == [], (
-        "a human ruling against the caption closes the question; it is listed, "
-        "not overruled")
+    q, = asked("1-227", root)
+    assert (q["ask"], q["other"]) == ("turn", "90") and F.turns("1-227", root) == {}
+    for turn in (90, 0):                                  # a ruling against it closes it too
+        F.save_figs("1-227", [PIC | {"turn": turn}, CAP], root)
+        assert asked("1-227", root) == []
 
 
 # --- the crop ------------------------------------------------------------------
@@ -155,22 +146,14 @@ def test_a_turn_change_recuts_the_crop(root):
 
 
 def test_a_models_picture_is_turned_and_its_crop_names_the_models_store(tmp_path):
-    """Under `figures_publish`: `leaves.publish` writes the turn into `llm/fig/`."""
-    import json
-
+    """`leaves.accept` writes the turn into `llm/fig/`."""
     from harness import provenance
-    from harness.layout import _project
     from harness.readings import LLM_FIGS
     write_scan(tmp_path, "1-227", size=(2781, 3866))
     F.save_figs("1-227", [PIC | {"turn": 90}, CAP], tmp_path)
     model = F.alto_for("1-227", tmp_path, LLM_FIGS)
     model.parent.mkdir(parents=True)
     F.alto_for("1-227", tmp_path).rename(model)
-    p = tmp_path / "project.json"
-    p.write_text(json.dumps(json.loads(p.read_text("utf-8")) | {
-        "figures_publish": {"ruling": "x", "sample": 0.1, "max_error": 0.1}}),
-        encoding="utf-8")
-    _project.cache_clear()
     rec = F.write_crops("1-227", tmp_path / "out", tmp_path)[0]
     assert rec["turn"] == 90
     made = provenance.read_producer(tmp_path / "out" / rec["name"])

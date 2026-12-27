@@ -1298,7 +1298,7 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 **Reads** `dispatch.md`, `.claude/agents/leaf-reader.md`, `scans/`, `mz/fig/`, `gt/fig/`, `review/`, the split marks.
 **Writes** `mz/fig/`, `review/_leaf_queue.txt`, and clears `review/_leaf_claims/`. Prompt to stdout, everything operational to stderr.
 **Exit** 0 with a prompt; 1 when a named leaf is refused, or `--all` leaves nothing.
-**Note** refuses a leaf boxed in `gt/fig/`, one with no raster, and one already holding a verdict against the boxes `mz/fig/` holds now. Under `--all` a refused leaf is left out and listed.
+**Note** refuses a leaf the editor has saved, one with no raster, and one already holding a verdict against the boxes `mz/fig/` holds now. Under `--all` a refused leaf is left out and listed.
 ```
 --all        every leaf a human has neither boxed nor ruled blank, a cover or apparatus
 --note TEXT  a sentence appended to every page block in this batch
@@ -1322,10 +1322,11 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 ```
 
 ### leaf check [REF ...]
-**Does** the gate on what is said of a leaf. Where the editor has boxed it, `gt/fig/`'s boxes against the rules in `config/zones.json`. Else a reader's `review/PP-NNN/leaf.json`: it must quote the digest of the boxes `mz/fig/` holds now, name a declared kind, and give every picture as a machine box or a box on the page, and every caption its box, its pictures and its printed lines, a `{key}` or `{?key}` in one naming a form that resolves. `--all` also holds `gt/fig/` to itself (a caption box with no text) and to the PDF's own photographs, in both directions.
+**Does** the gate on what is said of a leaf. Where the editor has saved it, `gt/fig/`'s boxes against the rules in `config/zones.json`. Else a reader's `review/PP-NNN/leaf.json`: it must quote the digest of the boxes `mz/fig/` holds now, name a declared kind, and give every picture as a machine box or a box on the page, and every caption its box, its pictures and its printed lines, a `{key}` or `{?key}` in one naming a form that resolves. `--all` also holds `gt/fig/` to itself (a caption box with no text) and to the PDF's own photographs, in both directions.
 **Reads** `review/PP-NNN/leaf.json`, `gt/fig/` and its `_rule_exempt.json`, `mz/fig/`, `scans/`, `data/pdf_images.json`, `config/zones.json`, `rulings/figure_number`. **Writes** —
 **Exit** 1 when any leaf has an error, or a named one has neither boxes nor a verdict; 0 otherwise.
-**Note** **`open`** is where a second witness disagrees with a sound verdict: the PDF sets a photograph no picture touches, or `figures.paired` hangs a caption on another picture than the reader named. It fails nothing here and holds the leaf from `leaf publish`.
+**Note** says of a leaf that it is sound and never what is on it: a second reader runs this. `leaf answer PP-NNN` lists that.
+**Note** **`open`** is where a second witness disagrees with a sound verdict: the PDF sets a photograph no picture touches, or `figures.paired` hangs a caption on another picture than the reader named. It fails nothing and holds nothing: `leaf doubts` asks it.
 **Note** **four errors, and the list is short on purpose.** A label the store does not declare; a `Shape/Polygon` that is not the rectangle its own bbox claims; a box off the raster; a `ROTATION` that is not a quarter turn or sits on a caption (`bad-turn`). Each is unarguable — nothing could read the first, nothing does read the second, the third describes part of a page that does not exist, and the fourth is a turn the crop cannot draw.
 **Note** everything else is a **warning**: configured in `config/zones.json`, exemptable per page, never gating. `captions-lte-figures` is a fact about *this book* (414 pictures to 395 captions, and every caption-heavy page this store ever held turned out to be a segmentation fault). `picture-overlap` and `tiny-picture` were briefly written as errors, on the zone track's model, and that was importing a rule from a geometry regime that does not apply: zones partition the page and form a chain, so an overlap there is unrepresentable and can be refused, while figures are freely placed — an inset sits inside the frame it insets, two pictures on a plate may abut, and a 14×38 px box is suspicious rather than impossible. Over the migrated store the two produce exactly three findings (`1-189`, `1-334`, `2-085`), every one a real thing to look at and not one a thing the store must refuse to hold.
 **Note** `--all` also checks `rulings/figure_number`, the hand-keyed table for the figures whose number no rule can derive, and for the ones the book numbers nowhere (`docs/apparatus.md`). Each entry names picture zones on a leaf, so it is a claim about *this* store and is verified against it rather than trusted — re-box that leaf and the patch must fail, not go stale.
@@ -1345,49 +1346,70 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 ```
 
 ### leaf sheet [REF ...]
-**Does** whole leaves, downscaled and tiled 6×4 onto contact sheets, each labelled with its ref and its kind: `plate` where the editor ruled it, `plate?` where a model called it so and nobody has answered.
-**Reads** `scans/`, `gt/zones/`'s leaf lists, `review/PP-NNN/leaf.json`, `config/leaf_text.txt`. **Writes** `review/leaves/sheets/` (derived), or `--out`.
+**Does** whole leaves, downscaled and tiled 6×4 onto contact sheets, each labelled with its ref and its kind: `plate` where the editor ruled it, `plate?` where it is out of the text on agents' word alone, `called plate` where a reader called it so and it is still in.
+**Reads** `scans/`, the leaf lists of `gt/zones/` and `llm/zones/`, `review/PP-NNN/leaf.json`. **Writes** `review/leaves/sheets/` (derived), or `--out`.
 **Exit** always 0.
 **Note** **for what a leaf is, never for what it says.** Blank, cover, title, contents and prose are told apart at a glance; nothing on a sheet is legible at type size, and `reading sheets`/`reading zoom` are the rungs for type.
 **Note** **6×4 at 300×430** comes to ~1870×1890 px, inside the size `reading sheets` measured as the largest image delivered unresampled. A sheet is named for its first and last ref. A raster missing from `scans/` is a tile saying so, never a gap, which would shift every later leaf one tile along.
 ```
 --all         every leaf of the book
---unanswered  only the leaves waiting on the editor, grouped by what they were called
+--unanswered  only the leaves a reader called something but text and the editor has said
+              nothing of, grouped by what they were called
 --out DIR     write elsewhere [review/leaves/sheets]
 --root --json --toon --pager
 ```
 
-### leaf mark [REF ...]
-**Does** records the human's answer to the sheet: each leaf becomes the kind it was called, and each under `--text` is ruled a text page after all.
-**Reads** `review/PP-NNN/leaf.json`, the split marks. **Writes** the leaf-kind lists in `gt/zones/` and `config/leaf_text.txt`, under `--commit`.
-**Exit** 1 when a named leaf has no kind waiting; 0 otherwise.
-**Note** **a human's act and nobody else's.** A leaf that is not text leaves the edition whole and nothing downstream can say so, which is why no ruling lets a model's kind stand.
+### leaf accept [REF ...]
+**Does** takes each leaf as its reader left it, at `#llm`: boxes and captions into `llm/fig/` (a leaf with no picture is named in its `_none.lst`), the editor's single answers in their place. A caption's box is grown 10 px a side and its text put in the editor's keying (`leaves.as_keyed`), **every digit of a catalogue number becoming `?`**; a picture beside a caption set on its side is recorded as turned. The leaf's painted page and cut-out pictures are redone.
+**Reads** `review/PP-NNN/leaf.json`, `leaf_second.json` and `leaf_answers.json`, `mz/fig/`, `gt/fig/`, `scans/`, `data/pdf_images.json`, `gt/zones/`'s leaf lists. **Writes** under `--commit`, `llm/fig/`, `llm/zones/`'s lists, `scans/w-figs-blotted/`, `scans/fig-crops/`. Never `gt/`.
+**Exit** 1 when a verdict fails its gate, or a leaf is one the editor saved; 0 otherwise. Under `--all` the rest go in; with refs named, one refused leaf writes nothing.
+**Note** **a leaf leaves the text only on two witnesses**: a second reader told nothing of the first also says it isn't text, or, for a blank, the scan has no ink on it (`leaves.no_ink`). Until then, and where the two disagree, it is text; `why` says which.
+**Note** **an open question holds nothing.** `leaf doubts` lists them.
+**Note** `read off the old picture` names the stores holding lines or zones read while other pictures were painted out: `ocr predict PP-NNN --force` reads them again.
 ```
---all          every leaf the sheet shows
---text PP-NNN  a leaf on the sheet that is a text page; repeatable
---commit       write the marks [off]
+--all     every leaf read and not saved by the editor
+--commit  write them; report otherwise [off]
 --root --json --toon --pager
 ```
 
-### leaf publish [REF ...]
-**Does** lays a leaf's boxes and caption text into `llm/fig/`, to be painted out, cropped and built on at `#llm`. A caption's box is grown 10 px a side and its text put in the editor's keying (`leaves.as_keyed`), **every digit of a catalogue number becoming `?`**; a picture beside a caption set on its side is recorded as turned. A leaf with no picture gets no file. **Held** instead: a failing or missing verdict, anything `open`, a kind no human has answered, a leaf boxed in `gt/fig/`.
-**Reads** `project.json`'s `figures_publish`, `review/PP-NNN/leaf.json`, `mz/fig/`, `gt/fig/`, `scans/`, `data/pdf_images.json`. **Writes** `llm/fig/` under `--commit`. Never `gt/fig/`.
-**Exit** 1 when the checked sample says `stop`, and nothing is written; 1 when any leaf is held; 2 for a text without the ruling; 0 otherwise. Under `--all` the rest are written; with refs named, one held leaf writes nothing.
-**Note** rebuild `w-figs-blotted` after it: every later pass reads that raster. A human's save in `zones edit` outranks the published file, and a caption they have not read keeps the model's text at `#llm`.
+### leaf twice
+**Does** sends a share of the accepted leaves to a second reader, who works in a copy of the book holding nothing anyone has made of them. Three kinds go: a leaf called something but text (a blank with no ink on it aside), a leaf with a native word in a caption, and a random share of the rest. `--commit` lays the copy out and prints the readers' prompt; run again, it brings the readings home, takes those leaves again as `leaf accept` does, and removes the copy.
+**Reads** `read_twice` in `project.json` (0.05 unless the book says otherwise), `llm/fig/`, `review/PP-NNN/`. **Writes** under `--commit`, `review/PP-NNN/leaf_second.json`, what `leaf accept` writes, and the copy, `scratch/leaves/`.
+**Emits** `drawn`, `read_twice`, `differ`, `open` and `wrong` over the random leaves alone, `between` being the 95% interval on a first reading the editor changed; then every leaf sent, what for and how it stands.
+**Exit** always 0: a measurement, and it stops nothing.
+**Note** **the rate is a floor**: a mistake both readers make is never seen.
 ```
---all     every leaf holding a verdict and no human's boxes
---commit  write llm/fig/ [off]
+--commit  lay the copy out, or bring it home [off]
 --root --json --toon --pager
 ```
 
-### leaf triage [REF ...]
-**Does** sorts each leaf of a `figures_publish` text into `held`, `kind` (waiting on the sheet), `noted` (the reader left a doubt), `native` (a caption bears inventory notation), `sample` (the random draw) or `plain`, and says what the sampled leaves saved so far show about the plain ones: `pass`, `stop` or `undecided`.
-**Reads** as `leaf publish`, and `llm/fig/`. **Writes** —
-**Exit** 1 on `stop`; 2 for a text without the ruling; 0 otherwise.
-**Note** **the sample is of leaves with a picture**: a save cannot record that a human looked and found none. A picture the reader missed is ink outside every band, which holds the page at `zones publish`.
+### leaf doubts [REF ...]
+**Does** what is still asked of the editor about each leaf: `kind` (two readers differ), `photograph` (the PDF sets one and no picture touches it), `read twice` (one reader of two drew a box, or they read a caption differently), `whose caption` (it hangs by its place on another picture than the reader said), `turn` (on a leaf the editor saved, a caption set on its side suggests one and nobody has ruled), `note` (the reader's). Then every leaf out of the text on agents' word alone.
+**Reads** as `leaf accept`, and `gt/fig/`. **Writes** —
+**Exit** always 0.
+**Note** `item` is what `leaf answer --item` takes. An answered item is asked of no more, and a leaf the editor saved is asked only its turns.
+**Note** **the turn is a question, not a record.** The only sideways pairing `figures.paired` makes implies a picture whose foot is to the right, so 90 is suggested. `1-154`'s fig. 35 is a sideways caption beside a drawing whose own lettering reads upright.
 ```
---all   every leaf holding a verdict and no human's boxes
---refs  the waiting refs alone, one a line, for `zones edit`; those waiting on a kind are left out
+--all  every leaf read or saved
+--root --json --toon --pager
+```
+
+### leaf answer REF [REF ...]
+**Does** the editor's word on one thing, the rest of the leaf left at its rank: `--kind`, what these leaves are; `--no-pictures`, that one has none; `--item`, one picture or caption by its number, moved, turned, retyped, or `--gone`. **With none of the three it lists the leaf's pictures and captions with their numbers. With `--item` and nothing else it is right as it stands.** Redoes the painted page and pictures.
+**Reads** as `leaf accept`. **Writes** under `--commit`: a kind into the leaf lists in `gt/zones/` (`gt/zones/_text.lst` for text); an item into `review/PP-NNN/leaf_answers.json` and the leaf's `llm/fig/` page, or into `gt/fig/` where the editor saved the leaf; `--no-pictures` into `gt/fig/_none.lst`, withdrawing the page `gt/fig/` holds (`.prev` kept).
+**Exit** 1 when the leaf has no such item or the answer cannot be drawn; 0 otherwise.
+**Note** **a human's act and nobody else's**: what it writes is `#ed`'s, and outlives another reading of the leaf.
+**Note** a leaf ruled not text loses its zone files (`.prev` kept), since the mark is the record.
+```
+--kind {text,plate,blank,cover,map,apparatus}  what these leaves are
+--no-pictures    there is no picture on this leaf
+--item N         its number; +picture or +caption for one nobody boxed; notes for
+                 the reader's notes, dealt with
+--box X0,Y0,X1,Y1  where it is, in page pixels
+--text LINE      what a caption says, once for each printed line; {key} makes a form
+--turn DEGREES   the quarter turn clockwise that stands a picture up: 0, 90, 180, 270
+--gone           there is no such thing on the leaf
+--commit         write it; report otherwise [off]
 --root --json --toon --pager
 ```
 
@@ -1566,7 +1588,7 @@ opinion of which pages are held out.
 ```
 
 ### zones publish [REF ...]
-**Does** lays a page's bands, the review agent's verdict applied, into `llm/zones/`, for the page to be read and built on at `#llm` (`harness/zones_publish.py`). **Held** instead: a page with no verdict, a failing or stale one, a zone error, or any text outside every band; a page whose figures are not settled, for a text with a `figures_publish` ruling; one a human keyed in `gt/zones/`; a ruled leaf.
+**Does** lays a page's bands, the review agent's verdict applied, into `llm/zones/`, for the page to be read and built on at `#llm` (`harness/zones_publish.py`). **Held** instead: a page with no verdict, a failing or stale one, a zone error, or any text outside every band; a page whose leaf is neither accepted nor saved; one a human keyed in `gt/zones/`; a ruled leaf.
 **Reads** `project.json`'s `zones_publish`, `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/`, `gt/fig/`, `scans/`, `config/zones.json`. **Writes** `llm/zones/` under `--commit`. Never `gt/zones/`, which the segmenter trains on.
 **Exit** 1 when the checked sample says `stop`, and nothing is written; 1 when any page is held; 2 for a text without the ruling; 0 otherwise. Under `--all` a held page is listed and the rest are written; with refs named, one held page writes nothing.
 **Note** a human's save in `zones edit` outranks the published file and leaves it standing, since the pair is what `zones triage` scores. Run `zones opens --commit` on what was published: the page's seam reads it.
@@ -1600,7 +1622,7 @@ opinion of which pages are held out.
 ```
 
 ### zones mark SPLIT REF [REF ...]
-**Does** puts each named page in the segmenter's `train` or `eval` list. What a leaf *is* — text, a plate, blank — is `leaf mark`'s.
+**Does** puts each named page in the segmenter's `train` or `eval` list. What a leaf *is* — text, a plate, blank — is `leaf answer --kind`'s.
 **Reads** `gt/zones/` split lists. **Writes** them under `--commit`.
 **Exit** always 0.
 **Emits** `marks` — `ref`, `was` (the mark it held, or empty), `now`, `dropped` (always 0 here).
@@ -2463,7 +2485,7 @@ reason the gates do: no single store can answer them.
 **Reads** `project.json`'s rulings, and the presence of paths — `scans/`, `gt/zones/` + `mz/zones/` + the split lists, `gt/ocr/` + `mz/ocr/`, `gt/fig/`, `llm/`, `review/PP-NNN/`, `tei/`; what a leaf's verdict calls it, for a page not yet zoned — and, for a text that keeps translations, the page's TEI and `edition/translations/`. Otherwise never a file's contents, which is what makes it ~0.4 s over 832 pages and also why it cannot say whether a page's zoning is any *good*: that is `zones check`, and it costs a raster.
 **Writes** —
 **Exit** always 0. A census is measurement, not a gate.
-**Note** **`next` is the command the page waits on**, with `(editor)` after it where only a human's act moves the page: `leaf queue`, `leaf mark (editor)`, `leaf publish`, `ocr predict`, `zones predict`, `zones queue`, `zones publish` or `zones edit (editor)`, `reading queue`, `reading accept`, `tei generate`; blank for a finished page. The text's `*_publish` rulings decide which of a pair it is. Read off which files exist, so it names the step and never says the step will pass. `--tally` counts them. `zones`, `ocr` and `fig` say `llm` for work that stands unreviewed, and the human rungs such a page goes without are not in `skipped`.
+**Note** **`next` is the command the page waits on**, with `(editor)` after it where only a human's act moves the page: `leaf queue`, `leaf accept`, `ocr predict`, `zones predict`, `zones queue`, `zones publish` or `zones edit (editor)`, `reading queue`, `reading accept`, `tei generate`; blank for a finished page. The text's `*_publish` rulings decide which of a pair it is. Read off which files exist, so it names the step and never says the step will pass. `--tally` counts them. `zones`, `ocr` and `fig` say `llm` for work that stands unreviewed, and the human rungs such a page goes without are not in `skipped`.
 **Note** **the English is a track off the ladder, as `zoned-exempt` is.** A text that keeps translations (the 1900 *Materials*) has a second track after `generated`: `english` is `done`, `partial`, `none` or `stale` (a unit's source changed under its English, which outranks the rest), or `unreadable` for a file that is not JSON, which `translation check` fails, with `en_missing` and `en_stale` the unit counts `translation pending` sums; blank for a text that keeps none, or a page with nothing to translate. `--tally` adds the pages in each state. It is the one column that reads contents — a unit is a digest of the text — and costs ~1.2 s over the *Materials*.
 **Note** **`--all` enumerates `scans/`, not any store.** A page no store holds is the most interesting row this verb has, and enumerating a store would hide exactly those — which is also why `absent` is a stage rather than an omission.
 **Note** **`generated` is the top rung**: a page in `tei/` that is `current`. `built` says how the page stands to its own files: `current`; `stale`, its text, zones or figure boxes written since; `orphan`, its text or zones gone. The last two drop to the rung their files reach, and `next` names the step. A changed ruling is not seen here, since it moves pages this cannot name without building them: `tei generate --all` rewrites whatever moved. It is the only rung one command fills corpus-wide, so a count below it at `ocr-gt` is a to-do rather than a finding.
@@ -2561,40 +2583,12 @@ two tracks share one editor and one keyboard (`harness zones edit`); they share
 no geometry, no split lists and no exemption files.
 
 **There is no view over `gt/fig/` and `mz/fig/`**, deliberately. A consumer of
-figure geometry reads `gt/fig/`, or `llm/fig/` where the text publishes it
-unreviewed, and never `mz/fig/`; the one thing a view would buy is the one thing
+figure geometry reads `gt/fig/`, or `llm/fig/` where a leaf was
+accepted unreviewed, and never `mz/fig/`; the one thing a view would buy is the one thing
 that must not happen: `views build`
 painting `scans/w-figs-blotted/` from *machine* figure claims, and the zone
 segmenter then training on them. A proposal reaches a human through the editor,
 which asks, or not at all.
-
-### fig delete PP-NNN ...
-**Does** withdraws pages from the figure store: the ALTO, the split mark, the rule exemptions.
-**Reads** `gt/fig/` and its sidecars.
-**Writes** with `--commit`: removes `gt/fig/chukchi-PP-NNN.xml`, keeping one `.xml.prev` deep, and appends to `gt/fig/_journal.jsonl`. Without it, nothing.
-**Exit** always 0; deleting what is not there is a row saying so, not a failure.
-```
-PP-NNN...     which pages; several may be given
---commit      actually delete; without it the row is a preview
---root --json --toon --pager
-```
-**Note** **the counterpart to the store's refusal of an empty page.** Absence of a file is how this store records "no figures here" — read that way by `views build w-figs-blotted`, `reading gaps` and the reader dispatch alike — so an empty ALTO would assert the opposite of what it means, and a page whose last box was deleted has no other way to say so.
-**Note** **withdrawing a block withdraws the caption on it**, the two being one file now. That is why `save_figs` refuses a geometry save that would drop a block holding ratified text unless the caller says it means to: the quietest destructive path in this store is a well-formed save that deletes every caption and breaks no check.
-**Note** no `--all`, for `zones delete`'s reason and one more: a corpus form would strand all 395 hand-read captions in one keystroke.
-
-### fig turns [PP-NNN ...]
-**Does** every picture that records a turn, or whose caption suggests one, and how the two stand: `open` (suggested, nobody has ruled), `ruled` (no suggestion), `agrees`, `differs`.
-**Reads** `gt/fig/`, its captions.
-**Writes** —
-**Exit** always 0: a measurement.
-**Emits** the counts, `open_refs` (the pages still open, space-separated — several refs are an itinerary, so `zones edit` takes the list as it stands), and `pictures` (ref, zone, n, turn, suggested, state).
-**Note** **the record is ALTO's own `ROTATION`** on the picture's block — degrees counterclockwise the content sits at, which is the quarter turn clockwise that stands it up, so the attribute and the turn are one number. Absent is "nobody has said"; `0` is a human ruling it upright as printed. Keyed in `zones edit` on the figure track (`R`, a quarter clockwise; an arrow points at the edge it calls the picture's top), carried through every geometry save that does not mention it, and never written by a rule.
-**Note** **the suggestion is a question, not a record.** A caption set on its side to its picture's right — the only sideways pairing `figures.paired` makes — implies a picture whose foot is to the right, so it suggests 90. It is drawn on the box in the editor and listed here, and moves into the store only by a keystroke. `1-154`'s fig. 35 is why: a sideways caption beside a drawing whose own lettering reads upright. `differs` is that case ruled, listed so a ruling against a witness gets a second look, never overruled.
-```
-PP-NNN...     which pages; several may be given
---all         every page the figure store holds
---root --json --toon --pager
-```
 
 ### fig restore [PP-NNN ...]
 **Does** writes the adjudicated caption text into `gt/fig/` — one `<String>` per printed line, inside one `<TextLine>` carrying the FigDesc block's own bbox. **This is the migration.**

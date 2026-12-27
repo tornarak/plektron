@@ -33,7 +33,6 @@ from . import paths, provenance, train
 from .atomic import tmp_for, write_atomic
 from .corrections import read_rulings
 from .layout import (
-    figures_publish,
     page_files,
     px,
     ref_of,
@@ -287,39 +286,6 @@ def suggest_turns(ref: str, root: Path = Path(".")) -> dict[str, dict]:
     return out
 
 
-def turn_census(refs: list[str] | None = None, root: Path = Path("."),
-                tick: Callable | None = None) -> dict:
-    """Every picture that records a turn or has one suggested, and how the two stand.
-
-    `state` per picture: `open` — suggested, nobody has ruled; `ruled` — a human
-    recorded a turn and nothing suggested one; `agrees` / `differs` — both, and
-    whether they match. **`differs` is not a fault**: the human read the picture and
-    outranks the suggestion; it is listed for a second look.
-
-    `open_refs` is a work-list `zones edit` takes as it stands.
-    """
-    from .parallel import ptrack
-    todo = [norm_ref(r) for r in refs] if refs else fig_refs(root)
-    rows = []
-    for ref in ptrack(todo, tick):
-        ruled, hint = turns(ref, root), suggest_turns(ref, root)
-        nums = {z: f["n"] for f in figure_boxes(ref, root) for z in f["zone_ids"]}
-        for zid in sorted(set(ruled) | set(hint)):
-            t, h = ruled.get(zid), hint.get(zid)
-            state = ("open" if t is None else "ruled" if h is None
-                     else "agrees" if t == h["turn"] else "differs")
-            rows.append({"ref": ref, "zone": zone_suffix(zid),
-                         "n": nums.get(zid) or "",
-                         "turn": "" if t is None else t,
-                         "suggested": "" if h is None else h["turn"],
-                         "state": state})
-    states = ("open", "ruled", "agrees", "differs")
-    return {"pages": len(todo),
-            **{s: sum(1 for r in rows if r["state"] == s) for s in states},
-            "rows": rows,
-            "open_refs": sorted({r["ref"] for r in rows if r["state"] == "open"})}
-
-
 def fig_refs(root: Path = Path("."), store: str = FIGDIR) -> list[str]:
     """Every ref with a figure-track ALTO, in (part, scan index) order."""
     refs = []
@@ -353,10 +319,43 @@ def page_alto(ref: str, root: Path = Path(".")) -> Path:
 
 def page_refs(root: Path = Path(".")) -> list[str]:
     from .readings import LLM_FIGS
-    refs = set(fig_refs(root))
-    if figures_publish(root):
-        refs |= set(fig_refs(root, LLM_FIGS))
+    refs = set(fig_refs(root)) | (set(fig_refs(root, LLM_FIGS)) - none_refs(root))
     return sorted(refs, key=parse_ref)
+
+
+NONE_LST = "_none.lst"
+
+
+def none_refs(root: Path = Path("."), store: str = FIGDIR) -> set[str]:
+    """The leaves of this store somebody looked at and found no picture on: the editor's in
+    `gt/fig/`, an accepted reading's in `llm/fig/`. No file says only that nothing is boxed."""
+    return {ref_of(Path(n).stem, root) for n in _read_lst(fig_dir(root, store) / NONE_LST)}
+
+
+def set_none(ref: str, root: Path = Path("."), store: str = FIGDIR, none: bool = True) -> None:
+    ref, held = norm_ref(ref), none_refs(root, store)
+    now = held | {ref} if none else held - {ref}
+    if now != held:
+        fig_dir(root, store).mkdir(parents=True, exist_ok=True)
+        write_atomic(fig_dir(root, store) / NONE_LST,
+                     "".join(f"{stem_for(r, root)}.xml\n" for r in sorted(now, key=parse_ref)))
+
+
+def rule_none(ref: str, root: Path = Path(".")) -> None:
+    """The editor's word that the leaf has no picture; what `gt/fig/` held of it goes."""
+    delete_figs(ref, root, commit=True)
+    set_none(ref, root)
+
+
+def saved(ref: str, root: Path = Path(".")) -> bool:
+    """Has the editor been through this leaf's pictures, whether or not it has any?"""
+    return alto_for(ref, root).exists() or norm_ref(ref) in none_refs(root)
+
+
+def accepted(ref: str, root: Path = Path(".")) -> bool:
+    """Has a reader's leaf been taken as it stands (`leaves.accept`)?"""
+    from .readings import LLM_FIGS
+    return alto_for(ref, root, LLM_FIGS).exists() or norm_ref(ref) in none_refs(root, LLM_FIGS)
 
 
 def fig_dir(root: Path = Path("."), store: str = FIGDIR) -> Path:
@@ -1162,7 +1161,8 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
               stamp: str | None = None, drop_text: bool = False) -> dict:
     """Write one page's figure and caption boxes, atomically, and record the save.
 
-    `blocks` are `{label, x0, y0, x1, y1}` and optionally `id` and `turn`. The durability
+    `blocks` are `{label, x0, y0, x1, y1}` and optionally `id`, `turn`, and a caption's
+    `lines`, which take the place of the text it holds. The durability
     shape is `save_zones`': copy to `.prev`, write `.tmp`, `replace()`, append to an
     append-only journal.
 
@@ -1189,7 +1189,7 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
             "records 'no figures on this page', and every reader of it — the "
             "reader dispatch survey, the blot, the dropped-line detector — takes "
             "an existing file as 'this page has figures'. If the page has none, "
-            f"withdraw it: `harness fig delete {ref} --commit`.")
+            f"say so: `harness leaf answer {ref} --no-pictures --commit`.")
     for b in blocks:
         if b["label"] not in (GRAPHIC, FIGDESC):
             raise ValueError(
@@ -1230,13 +1230,14 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
                 for blk in old.iter("{*}TextBlock")
                 if _block_label(blk, old_labels) == FIGDESC
                 and (lines := block_text(blk))}
+    said = {b["id"]: b["lines"] for b in blocks if b.get("lines")}
     keeping = {b.get("id") for b in blocks}
     dropped = sorted(k for k in held if k not in keeping)
     if dropped and not drop_text:
         raise ValueError(
             f"{ref}: this save drops {len(dropped)} block(s) that hold ratified "
             f"caption text ({', '.join(dropped[:4])}). Withdrawing a picture is "
-            f"`fig delete`; withdrawing a caption whose text a human ruled on is "
+            f"`leaf answer --gone`; withdrawing a caption whose text a human ruled on is "
             f"not something a geometry save should do silently. Pass "
             f"`drop_text=True` if that is really meant.")
 
@@ -1251,7 +1252,7 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
     tree = build_alto(ref, blocks, raster_size(ref, root), id_prefix="fig_", root=root)
     labels = _labels(tree)
     for blk in tree.iter("{*}TextBlock"):
-        lines = held.get(blk.get("ID"))
+        lines = said.get(blk.get("ID")) or held.get(blk.get("ID"))
         if lines and _block_label(blk, labels) == FIGDESC:
             _add_text_line(blk, lines)
         t = turn_of.get(blk.get("ID"))
@@ -1265,6 +1266,7 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
     tree.write(str(tmp), xml_declaration=True, encoding="UTF-8",
                standalone=None, pretty_print=True)
     tmp.replace(p)
+    set_none(ref, root, none=False)
 
     if rules is not None:
         set_rule_exempt(ref, rules, root)
@@ -1341,10 +1343,12 @@ def _page_readings(ref: str, root: Path) -> dict[str, dict]:
     store = fig_source(ref, root)[0]
     out = _caption_text(ref, root, store)
     if store == LLM_FIGS:
-        return {k: v | {"resp": LLM_RANK} for k, v in out.items()}
+        from .leaves import answered
+        mine = answered(ref, root)
+        return {k: v if k in mine else v | {"resp": LLM_RANK} for k, v in out.items()}
     # **A human who saved the boxes has not read the captions**, so one with no text
     # keeps the model's, at the model's rank, rather than losing it to the save.
-    if figures_publish(root) and alto_for(ref, root, LLM_FIGS).exists():
+    if alto_for(ref, root, LLM_FIGS).exists():
         said = _caption_text(ref, root, LLM_FIGS)
         theirs = [(to_rect(b), said[s]) for b in zones(ref, root, LLM_FIGS)
                   if (s := zone_suffix(b["id"])) in said]
@@ -1624,7 +1628,10 @@ def paired(ref: str, root: Path = Path("."),
                for key in p.get("keys") or []}
 
     from .readings import GT_RANK, fig_source
-    rank = fig_source(ref, root)[1]
+    rank, mine = fig_source(ref, root)[1], set()
+    if rank != GT_RANK:
+        from .leaves import answered
+        mine = answered(ref, root)              # one picture's answer is the editor's
     from .text import book
     captions = book(root).captions(ref) if texts else {}
     claimed, figures = set(), []
@@ -1644,7 +1651,8 @@ def paired(ref: str, root: Path = Path("."),
             "caption_zone": cap["id"] if cap is not None else "",
             "caption": captions[suffix]["text"] if reading else "",
             # `#llm` where the box or the words are a model's.
-            "resp": rank if rank != GT_RANK else (reading or {}).get("resp", GT_RANK),
+            "resp": rank if rank != GT_RANK and zone_suffix(g["id"]) not in mine
+            else (reading or {}).get("resp", GT_RANK),
         })
     return {
         "figures": figures,
@@ -2032,7 +2040,7 @@ def reconcile(root: Path = Path("."), tick: Callable | None = None) -> dict:
     """
     from .parallel import ptrack
 
-    # The store's own gate: a published page is not in it (`leaves.check` is its).
+    # The store's own gate: an accepted page is not in it (`leaves.issues` is its).
     keyed = set(fig_refs(root))
     known = {k: v for k, v in readings(root).items()
              if v["ref"] in keyed and "resp" not in v}

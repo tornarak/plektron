@@ -20,6 +20,14 @@ from harness.layout import ProjectError, _project, project
 from harness.lines import page_lines
 from harness.validate import Report, _rule_provenance
 
+
+@pytest.fixture(autouse=True)
+def _leaf_accepted(root):  # noqa: F811
+    """A reader has been over the leaf and found no picture on it."""
+    from harness.figures import set_none
+    set_none(REF, root, R.LLM_FIGS)
+
+
 ABSORB = {"op": "absorb", "line": 6, "into": "above", "why": "fused"}
 
 

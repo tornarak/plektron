@@ -254,7 +254,7 @@ def register(cli):
 
     p = action(g, "mark", run_mark, section="The store", help="put each named page in the "
             "segmenter's `train` or `eval` list. What a leaf is, plate or blank or text, "
-            "is `leaf mark`'s to say")
+            "is `leaf answer --kind`'s to say")
     from ..zones import TEXT_SPLITS
     arg(p, "split", type=click.Choice(TEXT_SPLITS), metavar="SPLIT")
     # No `--all`: it would put every page in one list.

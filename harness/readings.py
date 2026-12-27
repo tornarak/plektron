@@ -2,7 +2,7 @@
 
 A page's text is `gt/ocr/`'s where a human has checked it and **`llm/ocr/`**'s, at `#llm`,
 where it stands on a model's reading (`accept`). Zones and figure boxes have the same pair
-of stores, under the text's `zones_publish` and `figures_publish`.
+of stores, under the text's `zones_publish`.
 
 **A store of its own, never a flag on `gt/ocr/`**: every frequency table, training split
 and attestation count names `gt/ocr/`, and would cite a reading in there as ground truth.
@@ -15,7 +15,7 @@ import hashlib
 import math
 from pathlib import Path
 
-from .layout import figures_publish, stem_for, zones_publish
+from .layout import stem_for, zones_publish
 from .paths import all_refs
 from .refs import norm_ref
 
@@ -82,14 +82,15 @@ def zone_refs(root: Path = Path(".")) -> list[str]:
 
 
 def fig_source(ref: str, root: Path = Path(".")) -> tuple[str, str]:
-    """`(store, rank)` of the figure boxes this page is built from: `zone_source`'s rule,
-    under `figures_publish`. **A leaf in neither has no figure**, or nobody has looked;
-    `leaves.unready` tells the two apart. A plate keeps its figures, so unlike zones no
+    """`(store, rank)` of the figure boxes this page is built from: the
+    editor's, else those of an accepted reading (`leaves.accept`). **A leaf in neither has no
+    figure**, or nobody has looked; `figures.none_refs` tells the two apart. A plate keeps its figures, so unlike zones no
     ruling on the leaf withdraws them."""
     root, name = Path(root), f"{stem_for(norm_ref(ref), root)}.xml"
-    if (not (root / GT_FIGS / name).exists() and figures_publish(root)
-            and (root / LLM_FIGS / name).exists()):
-        return LLM_FIGS, LLM_RANK
+    if not (root / GT_FIGS / name).exists() and (root / LLM_FIGS / name).exists():
+        from .figures import none_refs
+        if norm_ref(ref) not in none_refs(root):
+            return LLM_FIGS, LLM_RANK
     return GT_FIGS, GT_RANK
 
 

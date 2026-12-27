@@ -472,13 +472,19 @@ def test_no_figs_key_leaves_the_figure_store_untouched(tmp_path):
     before = p.stat().st_mtime_ns
     res = _save(tmp_path)
     assert p.stat().st_mtime_ns == before
-    assert "figs_saved" not in res and "blot_stale" not in res
+    assert "figs_saved" not in res and "read_off_old" not in res
 
 
-def test_a_figure_save_says_the_blot_is_stale(tmp_path):
+def test_a_figure_save_paints_the_page_and_says_what_was_read_before(tmp_path):
     scans(tmp_path, "1-048")
-    res = _save(tmp_path, figs=[_fig(G, 400, 900, 2200, 2500)])
-    assert res["blot_stale"] is True and res["figs_saved"] == 1
+    mz = tmp_path / "mz" / "ocr" / "chukchi-1-048.xml"
+    mz.parent.mkdir(parents=True)
+    mz.write_text("x")
+    figs = [_fig(G, 400, 900, 2200, 2500)]
+    res = _save(tmp_path, figs=figs)
+    assert res["read_off_old"] == "mz/ocr" and res["figs_saved"] == 1
+    assert not (zn.blot_dir(tmp_path) / "chukchi-1-048.png").is_symlink()
+    assert _save(tmp_path, figs=figs)["read_off_old"] == ""
 
 
 def test_gt_ids_round_trip_and_machine_ids_do_not(tmp_path):
@@ -509,7 +515,7 @@ def test_emptying_the_layer_is_refused_and_routes_to_fig_delete(tmp_path):
     scans(tmp_path, "1-048")
     fg.save_figs("1-048", [_fig(G, 400, 900, 2200, 2500)], tmp_path)
     res = _save(tmp_path, figs=[])
-    assert "fig delete 1-048" in res["fig_error"]
+    assert "leaf answer 1-048 --no-pictures" in res["fig_error"]
     assert fg.alto_for("1-048", tmp_path).exists()
 
 

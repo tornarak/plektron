@@ -150,7 +150,7 @@ and `mz/fig/`, even while the zone and OCR pairs had one.
 - Do not run the training command yourself.
 - Do not link the blotted rasters into `train/fig-seg/data/`.
 - Do not write an empty ALTO into `gt/fig/` to mean "no figures" — that is what
-  `harness fig delete` is for, and what `assemble` synthesizes.
+  `harness leaf answer PP-NNN --no-pictures` is for, and what `assemble` synthesizes.
 - Do not treat a page with unaccounted or excused ink as a negative.
 - Do not read a clean `train score fig` on the positives as a working model until
   `spurious_on_empty` has been read too.
