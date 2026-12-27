@@ -18,6 +18,7 @@ from test_entities import entry
 
 from harness import addresses, edition_ui, entities, langs, speech, tei_html
 from harness.entities import DISAMBIG, ENTITY_CLASSES
+from harness.tests.test_generate import ruled
 
 
 def lex(form: str) -> str:
@@ -1836,24 +1837,13 @@ def test_an_editors_note_reaches_the_card(server):
     assert "A bay on the" in got
 
 
-def _forms(root: Path, rows: list[str]) -> None:
-    from harness import rulings
-    d = root / rulings.LANG_DIR
-    d.mkdir(parents=True, exist_ok=True)
-    (d / rulings.LANG_FORMS).write_text(
-        "| form | lang | by | word | gloss | gloss-note | note |\n"
-        "|---|---|---|---|---|---|---|\n"
-        + "".join(unicodedata.normalize("NFD", r) + "\n" for r in rows),
-        encoding="utf-8")
-
-
 def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
-    """The gloss and gloss-note out of `forms.md`, tagged `#llm`;
+    """The gloss and description out of `dictionary.md`, tagged `#llm`;
     a spelling shows its word's, and each card names the other."""
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the", "Kuluˊčɪ shore"])
-    _forms(root, ["| Kuluˊči | ckt | llm |  | bay | a bay on the coast |  |",
-                  "| Kuluˊčɪ | ckt | llm | Kuluˊči |  |  |  |"])
+    ruled(root, "language", "Kuluˊči | ckt", "Kuluˊčɪ | ckt")
+    ruled(root, "dictionary", "Kuluˊči | | bay | a bay on the coast", "Kuluˊčɪ | Kuluˊči | |")
     head = unicodedata.normalize("NFC", get(base + "/partial" + lex("Kuluˊči")))
     assert "“bay” — a bay on the coast" in head and ">#llm</span>" in head
     assert "also spelled" in head
@@ -1861,19 +1851,18 @@ def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
     assert "“bay”" in spelt and "another spelling of" in spelt
 
 
-def test_a_form_only_an_override_glosses_reads_it_on_its_card(tmp_path):
-    from harness import rulings
+def test_a_noted_form_this_book_never_prints_has_the_other_books_meaning(tmp_path):
+    """The notes are the workspace's, so `Toy` has a card in every book of it."""
     from harness.web import edition, stores
-    d = tmp_path / rulings.LANG_DIR
-    d.mkdir(parents=True, exist_ok=True)
-    (d / rulings.LANG_OVERRIDES).write_text(
-        "| page | line | form | lang | by | gloss | gloss-note | note |\n"
-        "|---|---|---|---|---|---|---|---|\n"
-        "| chukchi-1-147 | l20 | Ho | mul | ed | Go ahead! | interjection |  |\n",
-        encoding="utf-8")
-    assert edition._reading(tmp_path, "Ho")["reading"] == {"gloss": "Go ahead!",
-                                                          "note": "interjection"}
-    assert stores.glosses(tmp_path)["Ho"] == "“Go ahead!” — interjection"
+    (tmp_path / "workspace.json").write_text("{}")
+    for b in ("one", "two"):
+        (tmp_path / b).mkdir()
+        (tmp_path / b / "project.json").write_text(f'{{"stem": "{b}"}}')
+    ruled(tmp_path / "two", "dictionary", "Toy | | Stop! | a call", "Mra | | right |")
+    one = tmp_path / "one"
+    note(one, "Toy")
+    assert edition._reading(one, "Toy")["reading"] == {"gloss": "Stop!", "note": "a call"}
+    assert stores.glosses(one) == {"Toy": "“Stop!” — a call"}
 
 
 def test_a_form_and_a_phrase_show_their_gloss_on_hover(tmp_path):

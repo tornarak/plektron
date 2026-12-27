@@ -17,7 +17,7 @@ from harness.tests.test_generate import lines_at
 from harness.tests.test_generate import stores as write_stores
 
 REFS = ("1-021", "1-022", "1-023")
-RULINGS = ("languages", "language_overrides", "blocks", "patches", "errata",
+RULINGS = ("languages", "languages_here", "blocks", "patches", "errata",
            "transpositions", "occurrences", "seams", "note_runovers")
 
 

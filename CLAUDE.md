@@ -155,7 +155,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             overrides laid over key by key (`docs/multitext.md`).
     rulings/ judgements about the book, keyed by what each judges, saying who
             made it, joined into every page by `tei generate`. The workspace's
-            holds languages/. Not gt/: a row may be a model's.
+            holds the database (`harness ruling`); never edit its files.
+            Not gt/: a row may be a model's.
     data/   machine receipts: pdf_images.json _migrated.json.
     review/ one directory per page: proposal.json (a reading, not truth) and
             decision.json (adjudicated) are tracked; the images are derived and
@@ -184,14 +185,14 @@ modules are open.
 directory: `--root`, else the one the cwd is in.
 
 **Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `proposal`, `leaf`, `zones`, `fig`,
-`scans`, `views`, `train`, `lexicon`, `entity`, `annotation`, `geo`, `edition`,
+`scans`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
 **`harness/VERBS.md` is the reference** — one entry per action: what it does,
 what it reads, what it writes, what its exit code means, and every flag with
 its default. Its Conventions section carries the rules that hold across every
-group. Neither is duplicated here, and the reference cannot go stale unnoticed:
+group. The reference cannot go stale unnoticed:
 `harness/tests/test_cli_surface.py` walks the click command tree and fails on any
 action or flag present in one and not the other, in both directions.
 
@@ -205,8 +206,7 @@ flag name; argument validation is the parser's.
 **No ad-hoc Python for anything the harness already does** — not `python3 -c`
 for a codepoint (`proposal codepoints`), not a crop script (`ocr zoom`), not a
 heredoc onto a JSON field (`proposal set`). A one-off script is a tell that a
-tool is missing or under-used; reach for the verb, or extend it, never route
-around it. The cases are in the `groundtruth-reader` agent.
+tool is missing or under-used; reach for the verb, or extend it. The cases are in the `groundtruth-reader` agent.
 
 **Doc precedence.** This file is authoritative on the project's invariants and
 is the router to everything else. It is deliberately **not** the place for how
@@ -279,8 +279,8 @@ validate`) → `harness edition serve`, the reading view.
 
 **A model never authors structure a store already holds.** It proposes what no
 rule can decide — what language a form is, what a `MainZone-Other` band is — as a
-row in that judgement's store, at `proposed`; a human ratifies by changing the
-word, and `tei rulings` says which rows no longer reach anything. The stores are
+row in that judgement's store, at `proposed`; a human ratifies,
+and `tei rulings` says which rows no longer reach anything. The stores are
 `harness/rulings.py`'s; here, the detector formula and the measurements that
 shaped the tools.
 

@@ -151,7 +151,7 @@ _CURLY_POSSESSIVE = re.compile("\u2019s$")
 def prose_cut(root: Path = Path(".")) -> Callable[[str], str]:
     """A token without the English the print attached to it, in every text: the curly `’s`
     of `Kereˊtkun’s`, and the half of `keˊlᴇ-husband` that a row of
-    `rulings/languages/compounds.md` names as not native.
+    `rulings/compound.md` names as not native.
 
     **One cut for every reader of a native form**: `tier1_terms` draws the page's spans
     with it and `stemmer` gives it to the corpus walk the lexicon is built from, and the

@@ -25,6 +25,8 @@ from pathlib import Path
 from lxml import etree
 from PIL import Image
 
+from harness import rulings
+
 REPO = Path(__file__).resolve().parent.parent
 TEXT = REPO / "jesup" / "bogoras-chukchi"
 STEM, REF = "chukchi-2-036", "2-036"
@@ -123,17 +125,13 @@ def panel_lines(scan) -> str:
 
 
 def panel_rulings() -> str:
-    names = {"ckt": "Chukchi"}
-    head, rows = None, ""
-    for ln in (REPO / "jesup/rulings/languages/forms.md").read_text("utf-8").splitlines():
-        cells = [c.strip() for c in ln.strip("|").split("|")]
-        if ln.startswith("|") and head is None:
-            head = cells
-        rec = dict(zip(head or [], cells, strict=False))
-        if cells[0] in FORMS:
-            rows += (f'<tr><td class="native">{cells[0]}</td><td>{names[rec["lang"]]}</td>'
-                     f'<td>{html.escape(rec.get("gloss", ""))}</td>'
-                     f'<td>{rank("#" + rec["by"])}</td></tr>')
+    names, rows = {"ckt": "Chukchi"}, ""
+    means = rulings.dictionary(TEXT)
+    for form, (lang, status) in rulings.languages(TEXT).items():
+        if form in FORMS:
+            rows += (f'<tr><td class="native">{form}</td><td>{names[lang]}</td>'
+                     f'<td>{html.escape(means[form].gloss)}</td>'
+                     f'<td>{rank(rulings.LANG_RANK[status])}</td></tr>')
     return f"<table>{rows}</table>"
 
 

@@ -1476,9 +1476,21 @@ def test_an_english_possessive_stays_outside_the_tier1_span(tmp_path):
     assert nfd(">Kereˊtkun's</foreign> own") in doc
 
 
+def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "") -> None:
+    """One of the rulings database's files, whole: each row its key and answer cells."""
+    from harness.rulings_db import columns
+    cols = columns(table)
+    tail = f"{by} | {status or ('ratified' if by == 'ed' else 'proposed')} | "
+    d = root / "rulings"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{table}.md").write_text(nfd("\n".join(
+        ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols),
+         *(f"| {r} | {tail} |" for r in rows)]) + "\n"), encoding="utf-8")
+
+
 def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
     """`keˊlᴇ-husband` is one printed token and half English; a row of
-    `rulings/languages/compounds.md` names the English half. A `none` row records a
+    `rulings/compound.md` names the English half. A `none` row records a
     compound read as wholly native (`lɪˊê-ran`, "house"), and takes it off the
     candidate list."""
     from harness import rulings
@@ -1487,12 +1499,7 @@ def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
     assert nfd(">keˊlᴇ-husband</foreign>") in doc
     assert [r["form"] for r in rulings.compound_candidates(tmp_path, ["1-021"])] == [
         nfd("keˊlᴇ-husband"), nfd("lɪˊê-ran")]
-    d = rulings.lang_dir(tmp_path)
-    d.mkdir(parents=True, exist_ok=True)
-    (d / "compounds.md").write_text(nfd(
-        "| form | non-native | by | note |\n|---|---|---|---|\n"
-        "| keˊlᴇ-husband | husband | llm | |\n"
-        "| lɪˊê-ran | none | llm | |\n"), encoding="utf-8")
+    ruled(tmp_path, "compound", "keˊlᴇ-husband | husband", "lɪˊê-ran | none")
     doc, _ = page(tmp_path, "1-021", blocks)
     assert nfd(">keˊlᴇ</foreign>-husband") in doc
     assert nfd(">lɪˊê-ran</foreign>") in doc
@@ -1502,13 +1509,8 @@ def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
 def test_the_lexicons_corpus_walk_cuts_what_the_page_cuts(tmp_path):
     """`tier1_terms` and the lexicon's walk (`marks.stemmer`) share one cut,
     `marks.prose_cut`."""
-    from harness import rulings
     from harness.marks import stemmer
-    d = rulings.lang_dir(tmp_path)
-    d.mkdir(parents=True, exist_ok=True)
-    (d / "compounds.md").write_text(nfd(
-        "| form | non-native | by | note |\n|---|---|---|---|\n"
-        "| keˊlᴇ-husband | husband | llm | |\n"), encoding="utf-8")
+    ruled(tmp_path, "compound", "keˊlᴇ-husband | husband")
     cut = stemmer(tmp_path)
     assert cut(nfd("Kereˊtkun’s")) == nfd("Kereˊtkun")
     assert cut(nfd("Kereˊtkun's")) == nfd("Kereˊtkun's")

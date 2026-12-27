@@ -1255,7 +1255,7 @@ firewall forbids. With one store there is nothing for a view to blend.
 
 **Attestations come from the page's ruled languages.** An attestation says a
 form was read in a language on a page; that language is a row in
-`rulings/languages/`, at its rank, joined into every page by the
+`rulings/language.md`, at its rank, joined into every page by the
 generator.
 
 ### The index is the Contents, with the rest of the binding between
@@ -2735,35 +2735,34 @@ it by construction (`docs/decisions.md`, "The TEI is a join, and collation is no
 a pass"). Asked per page it was 2,997 questions on 492 pages (2026-12-17), most
 of them forms set once.
 
-**The rulings are the workspace's**, in `rulings/languages/`: `forms.md`
-rules a form wherever it stands (`| form | lang | by | word | gloss | gloss-note | note |`, `by` saying whose
-ruling the row is: `llm` a model's, `ed` the editor's), and
-`overrides.md` one occurrence of it, keyed by its book-qualified page and its
-line's ALTO `@ID`, for a form the book sets in two languages. `lang` is a
+**The rulings are the book's**, in its `rulings/`, four files the rulings database
+writes (`harness ruling`) and nobody edits: `language.md` rules a form wherever the book
+prints it, and `language_here.md` on one line, keyed by the line's ALTO `@ID`, for a form
+the book sets in two languages or one only its places can be ruled for. `by` says who
+made the row, `ed` or `model:NAME`; `status`, whether the editor has said yes. `lang` is a
 `langs.py` code; or **several**, space-separated, for a form the book gives as a
 word of each (`taˊn˙ñɪtan`, which "both tribes call each other"), which the page
 writes as BCP-47's `mul` because `xml:lang` holds one tag; or **`und`**, the
 contexts read and the book not settling it — an answer, where no row means
 nobody has looked; or `none` for a form that is not foreign at all — `Döring`,
 whose diaeresis the detector rightly fires on. The form is the lexicon's own
-identity, exact and NFD. A subdirectory, so the store's per-form note files and
-the two tables never meet in one glob. `lexicon check` gates them.
+identity, exact and NFD. `lexicon check` gates them.
 
-**What a form means sits beside its language, in two cells, and the note
-keeps the rest.** `gloss` is the page's words for the form, copied as printed:
+**What a form means is a table of its own**, `dictionary.md`, one row a form. `gloss` is
+the page's words for the form, copied as printed:
 one piece bare (`rich in reindeer`), several with the page's own marks round each
 so they stay apart (`“people,” “folk”`), pieces the page gives apart joined by `…`.
 It holds a quote only where the quote means the form standing alone: `Keliˊlhu`
 is the name of one beast of one legend, so "large beast" is no gloss of it.
-`gloss-note` is for what `gloss` cannot carry — no gloss, or one that makes no
+`description` is for what `gloss` cannot carry — no gloss, or one that makes no
 sense out of its context — in the row-writer's own words, from what the page says
 round the form: whose self-name, which month, a man's name, a root. Where the gloss
 suffices it is blank, except that a Russian gloss always takes its English there,
-the editor reading no Russian. A form is **glossed** when either is filled.
-`note` keeps the quotes that decided the language and any context no definition
-needs. The columns are optional, the header saying whether a table has them.
+the editor reading no Russian. A form is **glossed** when either is filled. The dog-driving
+calls of 1-147 (`Ho`, `Tax`), English words elsewhere, have a meaning here and their
+language only in `language_here.md`.
 
-**A sound word's gloss-note opens with its kind**: `interjection:`,
+**A sound word's description opens with its kind**: `interjection:`,
 `onomatopoeia:` or `vocable:`, then what it expresses or imitates, never the scene
 it is said in, which the card's passages already show. The kind is a lead word in
 the cell, not a column of its own: nothing reads it yet, and a column is earned by
@@ -2778,21 +2777,16 @@ page says of it. No token is a phrase, so the row rules no word's language;
 order, across a line too, with each word's own `<foreign>` inside, and the rank
 re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the
 words carry theirs. The words' rows still hold the phrase as "a word of …" in
-their gloss-notes, from before phrases had rows; moving those onto phrase rows is
+their descriptions, from before phrases had rows; moving those onto phrase rows is
 the proofreaders'. `lexicon pending --glosses` asks about an unglossed phrase row,
 found by its words in order over the page's lines, on the line it opens.
 
-**An override may carry `gloss` and `gloss-note` too**, for a form no `forms.md`
-row may name: the plain-ASCII dog-driving calls of 1-147 (`Ho`, `Tax`) are English
-words elsewhere, so only their occurrences are ruled, and the meaning goes on the
-occurrence. The card and the hover read it where the table has no row for the form.
-
-**The reading view shows what the table says, as a model's reading.** A form's
-card sets its gloss in quotes and its gloss-note after, its own where its row
-says anything and its word's where not (`rulings.glossing_row`), tagged `#llm`
+**The reading view shows what the dictionary says, as a model's reading.** A form's
+card sets its gloss in quotes and its description after, its own where its row
+says anything and its word's where not (`rulings.meaning`), tagged `#llm`
 at every rank, with the word it is a spelling of and the word's other spellings. A page's link and a phrase's span carry the same line on hover
-(`rulings.gloss_line`); the page render is keyed on `forms.md`, so an edit to the
-table re-renders rather than serving a stale gloss.
+(`rulings.gloss_line`); the page render is keyed on `dictionary.md`, so a change to it
+re-renders rather than serving a stale gloss.
 
 **A spelling that is another spelling of a word names it, in the same table.**
 `word` is blank on a headword and names the headword on a variant (`Kukuˊlpɪn`
@@ -2804,27 +2798,22 @@ the editor's ruling that `Čeˊwɪn` / `Čeˊwin` is a real two-way spelling
 (`config/marks_exempt.json`) stands beside it. The gloss pass asks by word, both
 spellings' lines under the headword.
 
-**A word, a gloss and a gloss-note are `#llm`, whoever the row is `by`.** An `ed`
-row rules its language and nothing more rises with it; nobody proofreads the
-meanings row by row, and the rank says so. `lexicon propose` refuses a gloss
+**A meaning is `#llm`, whatever its language's row carries.** Nobody proofreads the
+meanings row by row, and the rank says so. `ruling add` refuses a gloss
 whose words `gt/ocr/` does not print. That check is a floor: the book printing
 the words does not prove they gloss this form, and the pairing stays a reading.
 
 **The gloss pass reads; nothing detects.** A gloss stands before the form or
 after it, in parentheses, quotes, an apposition or a sentence ("signifies
 literally"), or a paragraph away in a list's heading, and no pattern finds them
-all without finding much else. `lexicon pending --glosses` lists every ruled
-form not yet glossed with its contexts, a reader under
-`.claude/agents/gloss-reader.md` reads a batch
-into a gloss table (`| form | word | gloss | gloss-note | note |`), and `lexicon propose`
-lays it over the rows: a blank cell keeps the stored one, the language is never
-touched, every quote the note held stays in it, and a ratified row's note is the
-editor's.
+all without finding much else. The `lang-reader` gives a form's meaning with its
+language; `lexicon pending --glosses` lists every ruled form still without one, for a
+reader under `.claude/agents/gloss-reader.md`.
 
 **Where no ruling stands, the entity store may answer.** An alias already says
 what language a name is in; where every claim on a form is ratified and names
-one language (`entities.alias_langs`), the generator writes it at `#mz`. An
-override outranks a form's row, and a row outranks an alias.
+one language (`entities.alias_langs`), the generator writes it at `#mz`. A
+ruling on one line outranks a form's row, and a row outranks an alias.
 
 **The language and the glyphs are two claims, so they are two elements.**
 
@@ -2842,13 +2831,20 @@ their stores on every run, so a ruling withdrawn or an alias un-ratified fails
 the page rather than standing.
 
 **The proposals come by form, from a reader that sees every context.**
-`lexicon pending` lists every form nothing rules yet with each line it stands on;
-the `lang-reader` agent (`.claude/agents/lang-reader.md`) takes one batch and
-writes its proposals to a file of its own; `lexicon propose` merges a batch
-`by: llm`, refused whole on any defect. The evidence is the book's — the
-sentence that names the language, the people the passage is about — and never a
-form's shape: deciding from spelling is the firewall's failure one category over
-from glyphs. A form the reader cannot decide stays unjudged.
+`lexicon pending` lists every form nothing rules yet with each line it stands on, and the
+dictionary words spelt like it; the `lang-reader` agent (`.claude/agents/lang-reader.md`)
+takes one batch and puts its rows in with `ruling add`, whole or not at all. The evidence
+is the book's — the sentence that names the language, the people the passage is about —
+and never a form's shape: deciding from spelling is the firewall's failure one category
+over from glyphs. A form the reader cannot decide stays unjudged.
+
+**A round is one dispatch of readers.** The coordinator opens it (`ruling round ID --what`),
+sends every reader at once, each with its batch number, the round and the model it is, and
+when they are done reads their rows (`ruling list --round ID`) beside `ruling round ID
+--audit`, puts right what is wrong with `ruling change`, records the check (`--checked-by`,
+how many rows were read and changed, what kept going wrong), and writes the files out
+(`ruling files --write --commit`). A check raises no row's status. A round to try the
+readers out runs on a clone, which has a database of its own.
 
 ### The address, and why it is not the key
 

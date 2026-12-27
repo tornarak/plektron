@@ -96,7 +96,12 @@ EXPECTED_ABSENT = {
     "gt/zones/_columns.json",
     "gt/zones/_order.json",
     "gt/lines/chukchi-1-097.xml",
+    # Retired ("The rulings are a database, and git holds its files").
+    "rulings/languages",
+    # Written with the first round of agents; remove then.
+    "rulings/round.md",
     # Placeholders in worked examples, not files.
+    "mz_1-147_l8/Toy",
     "review/PP-NNN/proposal.json",
     "review/PP-NNN/decision.json",
     "tei/chukchi-1-100.xml",

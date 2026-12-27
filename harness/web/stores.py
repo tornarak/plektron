@@ -586,20 +586,18 @@ def native(root: Path) -> dict:
 def _native_key(root: Path) -> bytes:
     """`gt/ocr/`, and every file that decides what a token's form is or whether
     it is native at all: the marks config, the key table, and the two language
-    tables (`marks.prose_cut` reads compounds.md, `not_native` forms.md)."""
+    tables (`marks.prose_cut` reads compound.md, `not_native` language.md)."""
     from ..layout import shared
     from ..marks import CONFIG, HANDLE
-    from ..rulings import LANG_COMPOUNDS, LANG_FORMS, lang_dir
-    lang = lang_dir(Path(root))
     return stamp(_gt_ocr_files(root) + [Path(root) / CONFIG, shared(Path(root), HANDLE),
-                                        lang / LANG_COMPOUNDS, lang / LANG_FORMS])
+                                        _ruling(root, "compound"), _ruling(root, "language")])
 
 
 def not_native(root: Path) -> frozenset[str]:
     """The forms a language ruling says are not native: ruled `none`, or only
     languages outside Tier-1 (`bâton`, `Hälfte`, `s˙uda`). A glyph selected them from
     `gt/ocr/`, which is no verdict, and the lexicon holds no card for them. A page that
-    sets one as Tier-1 all the same (an override) brings it back, through
+    sets one as Tier-1 all the same (a `language_here` row) brings it back, through
     `attestations`."""
     return _not_native(str(root), _native_key(root))
 
@@ -612,55 +610,48 @@ def _not_native(root: str, _key: bytes) -> frozenset[str]:
                      if lang == NOT_FOREIGN or not any(is_tier1(c) for c in lang.split()))
 
 
-def _forms_path(root: Path) -> Path:
-    from ..rulings import LANG_FORMS, lang_dir
-    return lang_dir(Path(root)) / LANG_FORMS
+def _ruling(root: Path, table: str) -> Path:
+    return Path(root) / "rulings" / f"{table}.md"
 
 
-def _overrides_path(root: Path) -> Path:
-    from ..rulings import LANG_OVERRIDES, lang_dir
-    return lang_dir(Path(root)) / LANG_OVERRIDES
+def _dictionary_files(root: Path) -> list[Path]:
+    """This book's dictionary, then those of the workspace's other books."""
+    from ..layout import PROJECT_JSON, workspace_root
+    ws = workspace_root(root)
+    others = sorted(p.parent for p in ws.glob(f"*/{PROJECT_JSON}")
+                    if p.parent.resolve() != Path(root).resolve()) if ws else []
+    return [_ruling(r, "dictionary") for r in (Path(root), *others)]
 
 
-def override_glosses(root: Path) -> dict:
-    """The forms an `overrides.md` row glosses (`rulings.override_glosses`): the
-    dog-driving calls no `forms.md` row may name."""
-    return _override_glosses(str(root), stamp([_overrides_path(root)]))
-
-
-@lru_cache(maxsize=MAXSIZE)
-def _override_glosses(root: str, _key: bytes) -> dict:
-    from ..rulings import override_glosses as og
-    return og(Path(root))
-
-
-def form_table(root: Path) -> dict:
-    """`forms.md`'s rows by form, every column (`rulings.form_rows`), keyed on the
-    one file: what a card reads for what its form means."""
-    return _form_table(str(root), stamp([_forms_path(root)]))
+def dictionary(root: Path) -> dict:
+    """What each form means (`rulings.dictionary`). **A form the note store holds and this
+    book has no row for is read out of the book that has one**: the notes are the
+    workspace's, so such a form has a card here though only the other book prints it."""
+    return _dictionary(str(root), stamp(_dictionary_files(root) + _lexicon_files(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _form_table(root: str, _key: bytes) -> dict:
-    from ..rulings import form_rows
-    return form_rows(Path(root))
+def _dictionary(root: str, _key: bytes) -> dict:
+    from ..rulings import dictionary as read
+    own, *others = (read(p.parent.parent) for p in _dictionary_files(Path(root)))
+    noted = lexicon.load(Path(root))
+    for rows in others:
+        own.update({f: rows[f] for f in noted if f in rows and f not in own})
+    return own
 
 
 def glosses(root: Path) -> dict[str, str]:
-    """`{form: one line}` for every form the table glosses, a spelling with no
-    cells of its own by its word's (`rulings.glossing_row`), and every form an
-    override glosses that the table does not: what a page's link shows on hover."""
-    return _glosses(str(root), stamp([_forms_path(root), _overrides_path(root)]))
+    """`{form: one line}` for every form the dictionary says anything of, a spelling with
+    no cells of its own by its word's (`rulings.meaning`): what a page's link shows on
+    hover."""
+    return _glosses(str(root), stamp(_dictionary_files(root) + _lexicon_files(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
 def _glosses(root: str, _key: bytes) -> dict[str, str]:
-    from ..rulings import gloss_line, glossing_row
-    rows = form_table(Path(root))
-    out = {f: gloss_line(g) for f in rows if (g := glossing_row(rows, f))}
-    for f, r in override_glosses(Path(root)).items():
-        out.setdefault(f, gloss_line(r))
-    return out
+    from ..rulings import gloss_line, meaning
+    rows = dictionary(Path(root))
+    return {f: gloss_line(m) for f in rows if (m := meaning(rows, f))}
 
 
 class AddressCollision(ValueError):
@@ -833,7 +824,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
     """One page's HTML, memoised on the page and on every other file that decides its
     bytes: the ToC (a `<milestone>` carries an id, and its words come from
     `edition/toc.json`), the page's translation and editor's notes, the counterpart
-    table, the lexicon notes, the entities, `forms.md` and `overrides.md`. `base` is in
+    table, the lexicon notes, the entities, and `dictionary.md`. `base` is in
     the key too, since every link names the mount.
 
     **Never the figure geometry**, which the route joins (see `_render`).
@@ -845,8 +836,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
                  editorial.path_for(Path(root), ref_in(Path(path).stem)),
                  Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root)),
-                 *_entity_files(Path(root)), _forms_path(Path(root)),
-                 _overrides_path(Path(root))])
+                 *_entity_files(Path(root)), *_dictionary_files(Path(root))])
     page = file_digest(Path(path))
     if page is None:
         # A missing file is never cached: the answer would outlive the build that makes

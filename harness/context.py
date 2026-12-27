@@ -230,13 +230,11 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     cut = (lambda t: t) if printed else stemmer(root)
     # **An override selects its token, glyph or none.** `Toy`, `Mra` and `Q!x!` are
     # dog-driving calls (`1-147`) with no notation mark, and `Toy` is an English word
-    # elsewhere, so no corpus-wide form row may name it. An override in
-    # `rulings/languages/overrides.md` is one occurrence, by page, line `@ID` and form.
-    page = stem_for(ref, root)
+    # elsewhere, so no corpus-wide form row may name it. A row of
+    # `rulings/language_here.md` is one occurrence, by line `@ID` and form.
     overridden: dict[str, set[str]] = {}
-    for (pg, line_id, f) in text.overrides:
-        if pg == page:
-            overridden.setdefault(line_id, set()).add(f)
+    for (line_id, f) in text.languages_here:
+        overridden.setdefault(line_id, set()).add(f)
     for index, line in text.body(ref) if keyed else ():
         for printed_tok in TOKEN.findall(line):
             tok = printed_tok.strip(EDGE_PUNCT)

@@ -30,6 +30,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
 | `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked; `languages/` is the workspace's | `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, and by hand |
+| `rulings/.dolt` | the rulings database, the workspace's, which holds the languages, dictionary and compounds and will take the tables above over (`rulings_db.py`). Not in git; its files, a text's `rulings/{language,dictionary,language_here,compound}.md`, are, and pages are built from those | `ruling add --commit`, `ruling change --commit`, `ruling withdraw --commit`, `ruling ratify --commit`, `ruling files --load --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
 | `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
 | `edition/translations/` `edition/editorial/` | a non-English text's English at `#llm`, and the editor's notes in it | the translator agent, `translation note --commit` |
@@ -77,7 +78,7 @@ report is measurement and always exits 0, because nothing there is ratified.
 ## Modules
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _ocr
-_proposal _leaf _zones _fig _lexicon _entity _annotation _geo _edition _site _find _corpus
+_proposal _leaf _zones _fig _lexicon _ruling _entity _annotation _geo _edition _site _find _corpus
 _scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
@@ -455,7 +456,7 @@ pattern and **deliberately thin**: an entry holds an editor's note and nothing
 else, because the pronunciation, the attesting pages and the printed glosses are
 all derived on every load and a copy of one would go stale while still reading as
 an entry. The identity is the **exact surface form**, NFD, carrying no language —
-a form only becomes `ckt` when a `rulings/languages/` row says so, and an id
+a form only becomes `ckt` when a `rulings/language.md` row says so, and an id
 holding one would leave every unruled form unaddressable. A file is named by its form's address
 (`addresses.lexicon_name`), not by the form's `handle_key`: that key yields pairs
 differing only in case, one file apiece on a case-insensitive filesystem, and keys
@@ -1209,9 +1210,9 @@ page, by its first line's `@ID`) and `blocks.md` (what a `MainZone-Other` band
 is, by its first and last line `@ID`, at a rank, with who proposed it and a
 `seen` hash of what it was ruled on) and `seams.md` (whether a paragraph runs
 across the gap before a page, where the measured indent and the zone label do
-not settle it); and, in the workspace's `rulings/languages/`, `forms.md` (a form's
-language wherever it stands, and its gloss), `overrides.md` (one occurrence's) and
-`compounds.md`. A model's row enters at `proposed` and renders `#llm`; a human
+not settle it). It reads four more that the rulings database writes (`rulings_db.py`):
+`language.md` (a form's language wherever it stands), `language_here.md` (on one line),
+`dictionary.md` (what a form means) and `compound.md`. A model's row enters at `proposed` and renders `#llm`; a human
 ratifies by changing the word. Each is answered once and read on every run, so
 regeneration carries it. A ruling whose
 anchor no longer resolves applies to nothing and the question returns; a malformed

@@ -276,8 +276,8 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 (`tei patch`).
 
 ### tei generate [REF ...]
-**Does** builds the edition's TEI page into `tei/`, by rule — the join of the stores, which no one edits afterwards (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). Paragraph boundaries from the keyed `MainZone-P`/`MainZone-Continued` labels and from nothing else; `<pb n>` from the running title's folio; each ToC heading the printed folio opens here, and whose title a block prints at its front, marked `<milestone unit n resp="#mz">`; apparatus zones and caption lines dropped; a `DiscardZone` (printed, not transcribed) as `<gap reason="not transcribed" unit="line" quantity="N"/>`, closing the paragraph; `MarginTextZone-Notes` split at its printed markers, each note emitted at the foot with its `@n` and each printed marker in the prose wrapped in `<ref type="note" n resp="#mz">`; figures emitted as `<figure n><figDesc>` where their boxes sit; `MainZone-Quote` → `<quote>`; every ratified `tier1_terms` hit wrapped in place — where `rulings/languages/` or an alias rules its language, as `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>`, the language at its ruling's rank and the adjudicated glyphs at `#gt`, which `validate` re-derives from `gt/ocr/`; where nothing rules it, as `<foreign index="N">…</foreign>`, the language absent; every printed cross-reference marked as `<ref type n cRef resp="#mz">` over the numeral alone.
-**Reads** `gt/ocr/` (its lines in the order they are read), `gt/zones/`, `gt/lines/`, `gt/fig/` (geometry and captions both) — or `llm/`'s copy of the text, zones or figures where the text's manifest publishes them unreviewed — `edition/toc.json`, `edition/authorities.json`, `edition/figure_numbers.json`, `data/opens.json` (the measured opening), the editor's rulings in `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/errata.md`, `rulings/transpositions.md` and `rulings/occurrences.md` (`harness/rulings.py`), `tei/patches/`, the keying rules, the entity and lexicon stores and the language rulings in `rulings/languages/` — every one of them tracked, and no raster.
+**Does** builds the edition's TEI page into `tei/`, by rule — the join of the stores, which no one edits afterwards (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). Paragraph boundaries from the keyed `MainZone-P`/`MainZone-Continued` labels and from nothing else; `<pb n>` from the running title's folio; each ToC heading the printed folio opens here, and whose title a block prints at its front, marked `<milestone unit n resp="#mz">`; apparatus zones and caption lines dropped; a `DiscardZone` (printed, not transcribed) as `<gap reason="not transcribed" unit="line" quantity="N"/>`, closing the paragraph; `MarginTextZone-Notes` split at its printed markers, each note emitted at the foot with its `@n` and each printed marker in the prose wrapped in `<ref type="note" n resp="#mz">`; figures emitted as `<figure n><figDesc>` where their boxes sit; `MainZone-Quote` → `<quote>`; every ratified `tier1_terms` hit wrapped in place — where `rulings/language.md`, `language_here.md` or an alias rules its language, as `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>`, the language at its ruling's rank and the adjudicated glyphs at `#gt`, which `validate` re-derives from `gt/ocr/`; where nothing rules it, as `<foreign index="N">…</foreign>`, the language absent; every printed cross-reference marked as `<ref type n cRef resp="#mz">` over the numeral alone.
+**Reads** `gt/ocr/` (its lines in the order they are read), `gt/zones/`, `gt/lines/`, `gt/fig/` (geometry and captions both) — or `llm/`'s copy of the text, zones or figures where the text's manifest publishes them unreviewed — `edition/toc.json`, `edition/authorities.json`, `edition/figure_numbers.json`, `data/opens.json` (the measured opening), the editor's rulings in `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/errata.md`, `rulings/transpositions.md` and `rulings/occurrences.md` (`harness/rulings.py`), `tei/patches/`, the keying rules, the entity and lexicon stores and the rulings database's files (`rulings/language.md`, `language_here.md`, `compound.md`) — every one of them tracked, and no raster.
 **Writes** `tei/chukchi-PP-NNN.xml` — derived, gitignored — wherever the page built differs from the file on disk; `written: false, why: unchanged` where it does not.
 **Exit** 1 when any page could not be built, reported `written: false` with the verb that fixes it, the rest still built; 0 otherwise. `--all` is every page with text, so one whose zones are missing is refused by name; zones with no text yet are not asked for.
 **Note** **no `--commit`.** The conventions reserve it for the authored stores, and this writes a derived one: same inputs, same bytes. Nothing guards a page against regeneration, since nothing in it is anybody's work but the stores'.
@@ -305,7 +305,7 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 
 **Note** **a page cross-reference is scanned on the deictic, not on the locator**, and it is the one kind that has to prove itself before the guard rather than after. 268 page locators are printed across the generated corpus and only about a quarter are this book's — the rest close a citation, and `p. 24` carries nothing for the authority guard to read: scanned permissively, 155 of the 268 survived it, and every survivor would have opened a real leaf of this book under prose that reads correctly there. So the *construction* is matched — a cue (`See`, `Compare`, `cf.`) opening its own clause and reaching the locator with nothing between — and anything richer prints plain, including page references that are this book's (`See Fig. 110, p. 190`, `Compare the Oˊnmɪlɪn Group, p. 26`). 71 marked, `type="page"` and no `@cRef`, resolving through `apparatus.folio_index` at serve time as every other folio link does. `harness/figrefs.py`'s `_PAGE_HEAD` has the measurement and the two near-misses that shaped the rule.
 **Note** **the `opens:` witness is transcribed, never derived from the label.** `zones opens --commit` measures the first prose line's indent off the raster into `data/opens.json` with the `gt/zones` digest it measured against, and this writes it after `<pb>` as `<!-- opens: VALUE (measured off the raster: data/opens.json) -->`. Deriving it from the zone label would leave `tei seam` comparing a value with itself; the label goes in as `<!-- zone-opens: … -->`, the *other* witness. A page never measured, or re-keyed since, gets no `opens:` and a comment saying so, and `validate` refuses it — a stale measurement would stand beside the label as a second opinion it no longer is.
-**Note** **a lang-less `<foreign>` is deliberate and is a `validate` error.** `tier1_terms` is a floor over inventory marks with no language awareness — it fires on a German surname carrying a combining diaeresis exactly as on a Chukchee form — so naming a language would be inferring one from the shape of a word. The wrap says only "a ratified token sits here", and the gate turns each into a question with two answers: rule the form's language in `rulings/languages/` and the generator writes the adjudicated glyphs at `#gt`, or rule it `none` because it was never a foreign form.
+**Note** **a lang-less `<foreign>` is deliberate and is a `validate` error.** `tier1_terms` is a floor over inventory marks with no language awareness — it fires on a German surname carrying a combining diaeresis exactly as on a Chukchee form — so naming a language would be inferring one from the shape of a word. The wrap says only "a ratified token sits here", and the gate turns each into a question with two answers: rule the form's language (`ruling add`) and the generator writes the adjudicated glyphs at `#gt`, or rule it `none` because it was never a foreign form.
 **Note** **the page is a pure function of the tracked stores, and reads no raster.** `zones.paragraph_starts` reads first-line indents off the scan and used to split a keyed band it read as holding two paragraphs — a measurement adding structure on top of a human's assertion, in a file that recorded no difference between them; on `1-160` a speck of dirt in the gutter took the page's margin, every line then measured as indented, and 20 paragraphs appeared the keying never had. Reporting them as comments instead of cutting failed the same test one level up: every finding that check makes is answered by editing `gt/zones/`, so a ruling had nowhere to live and returned on every run, and the generated page depended on a derived, untracked tree — a fresh clone built *different TEI* from identical stores. The check is `zones paragraphs` now. What is left here depends on the tracked stores **Reads** lists and nothing else, so the same inputs give the same bytes.
 ```
 --all     every page with text, one whose zones are missing refused by name
@@ -325,8 +325,8 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 ```
 
 ### tei compounds [REF ...]
-**Does** lists the first pass over compounds the print sets half in English (`keˊlᴇ-husband`, `Dog-kavraˊlɪt`): every hyphenated Tier-1 form with a part the English lexicon holds, which `rulings/languages/compounds.md` does not rule yet, with how often it stands, the English-looking part and the pages. A row there names the non-native part, a hyphen-joined prefix or suffix, and `tier1_terms` cuts the handle to the rest, so the page, the language rulings and the lexicon all see the native form. A row whose non-native part is `none` records a compound read as wholly native.
-**Reads** `gt/ocr/`, `rulings/languages/compounds.md`, the English lexicon.
+**Does** lists the first pass over compounds the print sets half in English (`keˊlᴇ-husband`, `Dog-kavraˊlɪt`): every hyphenated Tier-1 form with a part the English lexicon holds, which `rulings/compound.md` does not rule yet, with how often it stands, the English-looking part and the pages. A row there names the non-native part, a hyphen-joined prefix or suffix, and `tier1_terms` cuts the handle to the rest, so the page, the language rulings and the lexicon all see the native form. A row whose non-native part is `none` records a compound read as wholly native.
+**Reads** `gt/ocr/`, `rulings/compound.md`, the English lexicon.
 **Writes** —
 **Exit** always 0.
 **Note** **a flag, not a verdict.** Chukchi has `ran` ("house"), `not` ("land"), `Ot`, `kama`: of the first 39 flagged, 12 were half English. Which part is English is a reading of the sentence, and the row is the reading's record.
@@ -381,7 +381,7 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 
 ### tei rulings
 **Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, an occurrence ruling no unlinked hit of its form starts on its line, or one naming an entry for a form inside a longer native name. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
-**Reads** `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/errata.md`, `rulings/transpositions.md`, `rulings/occurrences.md`, `rulings/languages/`, `tei/patches/`, and every store `tei generate` reads.
+**Reads** `rulings/hyphens.md`, `rulings/notes.md`, `rulings/blocks.md`, `rulings/seams.md`, `rulings/errata.md`, `rulings/transpositions.md`, `rulings/occurrences.md`, `rulings/language.md`, `rulings/language_here.md`, `tei/patches/`, and every store `tei generate` reads.
 **Writes** —
 **Exit** 1 on a dead override, erratum or transposition, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
 **Note** **the generator is the witness of "applies".** Every generatable page is built in memory with a collector, and a ruling is live where the rule that reads it reached it. A second derivation of the same question here could agree with itself and not with the page. That is also why it takes no refs: a ruling is consulted on whichever page reaches it, and a narrower scope would read live rows as dead.
@@ -531,7 +531,7 @@ The one text of a book, built from its lines (`harness/text.py`; the design is
 ```
 
 ### text expand FILE [FILE ...]
-**Does** turns the names in a file edited by hand into the forms they name (Conventions), and lists each with its line: for an article, an annotation, a lexicon note, and the ruling tables no command writes (`occurrences.md`, `compounds.md`, `hyphens.md`, `notes.md`, `blocks.md`).
+**Does** turns the names in a file edited by hand into the forms they name (Conventions), and lists each with its line: for an article, an annotation, a lexicon note, and the ruling tables no command writes (`occurrences.md`, `hyphens.md`, `notes.md`, `blocks.md`).
 **Reads** the files, their last commit, every text of the workspace. **Writes** the files, with `--commit`. **Exit** 0; 1 if anything is refused, and that file is not written; 2 on a `.json` file.
 **Note** **a typed form passes where a book prints exactly it**, or where the file's last commit holds it, or where an earlier run wrote it from `{=…}` (kept in `.git/harness-expanded.json`, this checkout's alone): the forms this wrote last time look the same as typed ones. So a garbled form is caught here and a correctly typed one is not.
 ```
@@ -1652,7 +1652,7 @@ frequency arms over the native corpus in restored `gt/ocr/`, plus `glosses`,
 which reads `tei/` instead; those are report-only and exit 0.
 
 An entry is deliberately thin. The identity is the **exact surface form**, NFD,
-carrying no language — a form's language is a ruling in `rulings/languages/`,
+carrying no language — a form's language is a ruling in `rulings/language.md`,
 not part of the form, so an id holding a language would leave an unruled form
 unaddressable in a store whose premise is that Americanist notation is
 phonetic and a form is readable before anyone knows its language. Everything a
@@ -1683,26 +1683,15 @@ entry.
 ```
 
 ### lexicon pending [REF ...]
-**Does** the language pass's worklist: every Tier-1 form on the named pages, their captions and a plate's included, that no ruling in `rulings/languages/`, no override at that occurrence and no ratified single-language alias covers, each with every line it stands on — the line and its neighbours, the page, the line's ALTO `@ID` and the chapter — in the order the forms first occur, cut into batches of `--size`.
-**Reads** `gt/ocr/`, `gt/fig/`, `rulings/languages/`, the entity store, `edition/toc.json`. **Writes** — **Exit** 0.
-**Note** **by form, because the question is the form's.** Three quarters of the untagged forms are set once, and where a form recurs the reader sees every context at once — which is also how a form set in two languages shows itself, and why each occurrence carries the line an override would be keyed by.
-**Note** **`--glosses` is the gloss pass's worklist, by word**: the native forms `forms.md` rules (a Tier-1 language; not `none`, German, Russian) that stand on the named pages and are not glossed — neither `gloss` nor `gloss-note`, on the row or on its `word`'s — two lines either side because a gloss is often the sentence before the form, each with its row's `lang`, `status` and `note`. A spelling whose `word` names a headword is listed under that word, its occurrences joined to the headword's with the `spelling` each is, so a word is read once. A ruled form on none of this text's pages is another text's to read. A phrase row (several words) is listed too, found by its words in order over the page's lines and placed on the line it opens, since no handle is ever a phrase.
+**Does** the language pass's worklist: every Tier-1 form on the named pages, their captions and a plate's included, that no `language` row, no `language_here` row on that line and no ratified single-language alias covers, each with every line it stands on — the line and its neighbours, the page, the line's ALTO `@ID` and the chapter — in the order the forms first occur, cut into batches of `--size`. Under `--batch`, each form also has `alike`: the dictionary words spelt most like it, marks and case dropped, for the reader to say whether it is one of them.
+**Reads** `gt/ocr/`, `gt/fig/`, the entity store, `edition/toc.json`, and the rulings database where there is one, else its files: a round's rows count at once. **Writes** — **Exit** 0.
+**Note** **by form, because the question is the form's.** Three quarters of the untagged forms are set once, and where a form recurs the reader sees every context at once — which is also how a form set in two languages shows itself, and why each occurrence carries the line a `language_here` row would be keyed by.
+**Note** **`--glosses` is the gloss pass's worklist, by word**: the native forms with a language ruling (a Tier-1 language; not `none`, German, Russian), everywhere or on that line, that stand on the named pages and that the dictionary says nothing of, on their row or their `word`'s — two lines either side because a gloss is often the sentence before the form, each with its ruling's `lang`, `status` and `note`. A spelling is listed under its word, its occurrences joined to the word's with the `spelling` each is, so a word is read once. A phrase row (several words) is listed too, found by its words in order over the page's lines and placed on the line it opens, since no handle is ever a phrase. A name the entity store gives a language is not asked about: its entry says what it is.
 ```
 --all      every page gt/ocr/ holds, and every leaf with a caption
 --size N   forms per batch [50]
 --batch K  emit batch K's forms, 1-based [none — the summary alone, which counts them all]
 --glosses  the gloss pass's worklist instead of the language pass's
---root --json --toon --pager
-```
-
-### lexicon propose FILE...
-**Does** merges a language reader's or a gloss reader's batch files into `rulings/languages/forms.md` and `overrides.md`, every row `by: llm`. **A batch names each form by its key and the tables hold the form**: `form` and `word` take the `key` as `lexicon pending` printed it, an override's looked for on its own line, and a form inside a gloss or a note is `{key}`. A form typed outright refuses the file, and the error says what to write. A table is known by its header, never its width: `| form | lang | by | word | gloss | gloss-note | note |` new form rows (any of `word`, `gloss`, `gloss-note`, in that order), `| page | line | form | lang | by | note |` overrides, and `| form | word | gloss | gloss-note | note |` a gloss batch (any of the middle three), laid over rows `forms.md` already holds. In a gloss batch a blank cell keeps the stored one, and `lang` and `by` are never touched: a word, a gloss and a gloss-note are `#llm` whatever the row's `by`. A `word` names the headword row a spelling is a variant of; that row's own `word` must be blank, so a word is one step away and never a chain.
-**Reads** the batch files, `rulings/languages/`. **Writes** those two tables, with `--commit`. **Exit** 0, or 1 if anything was refused.
-**Note** **refused whole, not row by row**: a malformed row, a row `by: ed` — a reader's row is `llm`, and only the editor writes `ed` — a form the store or another batch already rules, or **a note that quotes nothing the book prints** (straight-quoted, three words or two holding the form, each piece between ellipses found in `gt/ocr/`, case ignored), or a gloss whose words `gt/ocr/` does not print, or a column a row fills that the store's header lacks — and, in a gloss batch, a form `forms.md` does not rule, a row with every cell blank, a note that drops a straight-quoted span the stored note held (the quotes that decided the language), or any new note on a row `by: ed` — and nothing is written. The quote rule was measured: in the first wave five readers of seven wrote every row by script, `ckt` and one stock note for fifty forms, and reported rulings the file did not hold. It raises a floor and proves nothing. A batch per reader is what lets readers work in parallel without writing one file, and lets what a reader proposed be read whole before it lands.
-**Note** **`--audit` is the coordinator's nets**, each a second witness that looks where a reader may not, and none of them a ruling: `rare_sorts`, a `ckt` row on a form holding a sort of the p. 10 key that at most two forms ruled Chukchee carry and other languages carry more — a census of every ruling, store and batches together, the frequency check the ground-truth pass leaned on (the *Mythology* key's absences were tried first and were wrong: it glosses no plain `g`, which Chukchee uses, uncommonly; and the census is the readers' own rulings, so it singles out an outlier and proves no pattern); `beside_another_people`, a `ckt` row whose context names another people or language from `langs.py` (often right, the neighbour's form being given beside the Chukchee); and `shared_quotes`, a quote more than three rows carry — a list's heading, or a phrase pasted down a file. **Kept out of the default report on purpose**: the shared-quote list stood there once, and readers took it for a fault and cut list headings out of the rows they decided. Measurement; it never changes the exit code.
-```
---commit  write the rows; report otherwise
---audit   also run the coordinator's nets (rare sorts, another people near, shared quotes)
 --root --json --toon --pager
 ```
 
@@ -1856,6 +1845,117 @@ An exempt row is **kept and flagged** (`exempt: true`, carrying its `note`), nev
 ```
 
 ---
+
+## ruling
+
+The rulings database, one for the workspace, at `rulings/.dolt` (`harness/rulings_db.py`):
+`language`, `dictionary`, `language_here` and `compound`, the book in every key, and the
+rounds of agents. **Pages and the lexicon are built from its files in git**, a text's
+`rulings/<table>.md`, which `ruling files --write` brings level at a round's end; only
+`lexicon pending` and a round's `--audit` ask the database.
+
+A row is `proposed`, or `ratified` by the editor, and `by` says who made it. A TABLE is one
+of those four. A ROW is a form's key, `ke'let`; in `language_here`, its line's id before it,
+`mz_1-147_l8/Toy`.
+
+**One caller at a time.** Every action queues on a lock, so any number of agents may write at
+once and each waits its turn. From a second checkout of the repository, all write to the
+first one's database.
+
+**A write stops where a file in git holds rows the database never wrote there**, a hand edit
+or another commit's file: exit 1, until `ruling files` has been told which side is right.
+
+### ruling create
+**Does** makes the database, or adds the tables it lacks. In a clone, `ruling files --load --commit` then fills it.
+**Reads** nothing. **Writes** `rulings/.dolt`, with `--commit`; not in git. **Exit** 0.
+```
+--commit  make it; report otherwise
+--root --json --toon --pager
+```
+
+### ruling add FILE...
+**Does** puts a batch in, whole or not at all, `proposed` unless `--by ed`. A FILE is markdown tables, each known by its header: `form | lang | note`; `form | word | gloss | description | note`; `line | form | lang | note`; `form | part | note`. A form is its key and prose takes `{key}` (Conventions). `lang` needs a note quoting the book in straight double quotes; `gloss` is the book's own words; a meaning needs its form's language ruled, here, in the batch or by a ratified alias, and a `word` that has a row and is no spelling itself.
+**Reads** the files, the book's text. **Writes** the database, with `--commit`: one commit under the maker's name. **Exit** 0; 1 where any row is refused, and then none is written.
+**Note** the same answer as a row already there is counted `same` and is no error; a description in other words is the same answer, and the first stays. A dictionary row that says nothing yet, there because spellings name it, is filled. A different one is refused with the row that is there. `elsewhere` lists what another book rules for the same letters: to be looked at, never applied.
+```
+--by WHO    whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
+--round ID  the round this batch belongs to, which `ruling round` opened [none]
+--commit    write the rows; report otherwise
+--root --json --toon --pager
+```
+
+### ruling change FILE...
+**Does** replaces rows already there, from the same tables `ruling add` takes. A column the table leaves out stays as it is; a blank cell blanks it. The row's `by` becomes WHO. A ratified row changes only `--by ed`.
+**Reads** and **Writes** as `ruling add`. **Exit** 0; 1 where any row is refused or not there, and then none is written.
+```
+--by WHO    whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
+--round ID  the round this batch belongs to, which `ruling round` opened [none]
+--commit    write the rows; report otherwise
+--root --json --toon --pager
+```
+
+### ruling withdraw TABLE ROW...
+**Does** takes rows out, so that their questions are asked again; the log keeps them. A ratified row goes only `--by ed`, and a word only with the spellings that name it.
+**Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where any row is refused or not there, and then none is taken out.
+```
+TABLE  language, dictionary, language_here, compound
+--by WHO  whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
+--commit  take them out; report otherwise
+--root --json --toon --pager
+```
+
+### ruling ratify TABLE ROW...
+**Does** the editor's yes to rows as they stand; `by` goes on saying who proposed each. Run on the editor's word, never by a dispatched agent.
+**Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where a row is not there, and then none is ratified.
+```
+TABLE  language, dictionary, language_here, compound
+--commit  ratify them; report otherwise
+--root --json --toon --pager
+```
+
+### ruling list TABLE
+**Does** this book's rows of one table, each with its key.
+**Reads** the database. **Writes** nothing. **Exit** 0.
+```
+TABLE  language, dictionary, language_here, compound
+--status {proposed,ratified}  only the rows of this status [both]
+--round ID                    only the rows this round put in or changed [all]
+--root --json --toon --pager
+```
+
+### ruling log TABLE ROW
+**Does** everything one row has said, oldest first: when, what was done, the answer, who made it, and the commit's message.
+**Reads** the database's history, which is this machine's alone. **Writes** nothing. **Exit** 0; 2 where there is and was no such row.
+```
+TABLE  language, dictionary, language_here, compound
+--root --json --toon --pager
+```
+
+### ruling round [ID]
+**Does** lists the rounds, one a dispatch of agents, a blank `checked_by` being one nobody has read over; with an ID, opens it (`--what`) or records its check. A check raises no row's status.
+**Reads** the database. **Writes** it, with `--commit`. **Exit** 0.
+**Note** **`--audit` is the coordinator's nets**, each a second witness that looks where a reader may not, and none of them a ruling: `rare_sorts`, a `ckt` ruling on a form holding a sort of the p. 10 key that at most two forms ruled Chukchee carry and other languages carry more — a census of the readers' own rulings, so it singles out an outlier and proves no pattern; `beside_another_people`, a `ckt` ruling where a context names another people or language from `langs.py` (often right, the neighbour's form being given beside the Chukchee); and `shared_quotes`, a quote more than three rows carry — a list's heading, or a phrase pasted down a file. Measurement; it never changes the exit code. **A reader is not shown it**: shown the shared quotes, readers took them for a fault and cut list headings out of the rows they decided.
+```
+--what TEXT       what the round was sent to do
+--checked-by WHO  who read it over
+--read N          how many rows they read
+--changed N       how many they changed or took out
+--faults TEXT     what kept going wrong
+--audit         the coordinator's nets over the languages the round put in
+--commit          write the round; report otherwise
+--root --json --toon --pager
+```
+
+### ruling files
+**Does** the files git holds, `rulings/<table>.md` in each text and `rulings/round.md` in the workspace, against the database: `behind`, the database having gone on since, or `edited`, holding what it never wrote; and each row they part on. `--write` brings the files level, run when a round ends; `--load` the database, from the edited files alone. The prose above a table is the file's own, and is kept.
+**Reads** the files, the database. **Writes** the files (`--write`) or the database (`--load`), with `--commit`. **Exit** 0; 1 where any file is out of step, a file's row is refused, or `--write` meets an edited file.
+```
+--write   write out every file the database has gone on from
+--load    take the rows of every file that was edited
+--force   with --write, write over a file that was edited, losing the edit
+--commit  write that side; report otherwise
+--root --json --toon --pager
+```
 
 ## entity
 
@@ -2415,7 +2515,7 @@ reason the gates do: no single store can answer them.
 
 ### corpus normalize REF|PATH [REF|PATH ...]
 **Does** NFD conformance, §2.9 spacing, §2.10 marker spacing (a body reference sets tight, a note opener sets marker-space-text), and the lookalike census across every store. It prints the census **and** what a `--commit` would rewrite — two tables, because they are two code paths and a preview agreeing with itself is no preview.
-**Scope of the census** the codepoint table sweeps every store whole; the **straight-quote and straight-apostrophe arms skip `edition/entities/` entirely**, because an entry is the editor's own voice and not a reproduction of the print, so "the book sets curly quotes" is not a premise that holds over it. NFD, marks and spacing still sweep that store — an alias spelled precomposed silently fails to match a page that spells it decomposed, which is the miss the whole gate exists for. **The ruling stores — a text's `rulings/` and the workspace's `rulings/languages/` — are held to NFD alone**: a ruling names the very marks it rules on, so a fold, a lookalike or a spacing fix there would rewrite the evidence a row stands on.
+**Scope of the census** the codepoint table sweeps every store whole; the **straight-quote and straight-apostrophe arms skip `edition/entities/` entirely**, because an entry is the editor's own voice and not a reproduction of the print, so "the book sets curly quotes" is not a premise that holds over it. NFD, marks and spacing still sweep that store — an alias spelled precomposed silently fails to match a page that spells it decomposed, which is the miss the whole gate exists for. **The ruling stores — a text's `rulings/` — are held to NFD alone**: a ruling names the very marks it rules on, so a fold, a lookalike or a spacing fix there would rewrite the evidence a row stands on.
 **Reads** every corpus store, deduped by real path, so a file two globs reach is read once.
 **Writes** corpus files in place under `--commit` — raw source, never a parsed tree, so element and attribute order cannot move.
 **Exit** 1 on NFD drift, an unlicensed mark, spacing drift, or an unwritten fold (`fold_offenders`: a codepoint the text's `folds` ruling rewrites, located by line and token; `--commit` writes the sort, everywhere but `config/`). The lookalike census does **not** gate: it is a worklist needing a human ruling on what the page prints. `--commit` always exits 0. Exit 2 for nothing named, for targets together with `--all`, or for a **named path that does not exist**. **Also printed, as a closing `verdict` section** — see `proposal check`; a clean scan and one whose findings do not block but which `--commit` would still rewrite are both exit 0 and are not the same result.

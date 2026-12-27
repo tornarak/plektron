@@ -2423,7 +2423,7 @@ def annotation_card(request: Request, cls: str, slug: str):
 def lexicon_index(request: Request):
     """Every attested Tier-1 form, grouped by the language its pages set.
 
-    A form's language is a row in `rulings/languages/`, which `tei generate` joins into
+    A form's language is a row in `rulings/language.md`, which `tei generate` joins into
     every page; a form no row rules sits in the last branch, which is the language
     worklist. Every Tier-1 code appears whether or not it holds anything.
     """
@@ -2450,7 +2450,7 @@ def _forms(root: Path) -> list[dict]:
     """The lexicon's population: every form `gt/ocr/` attests, in one list.
 
     The forms and their counts come from adjudicated ground truth, the language and
-    attesting pages from `tei/` where a `rulings/languages/` row rules one, the note from
+    attesting pages from `tei/` where a `rulings/language.md` row rules one, the note from
     `edition/lexicon/` where an editor has written one. Most forms have no entry, and are
     listed all the same.
     """
@@ -2521,25 +2521,18 @@ def _form_at(request: Request, name: str) -> str:
 
 
 def _reading(root: Path, form: str) -> dict:
-    """What `forms.md` says the form means, for its card: the gloss and gloss-note
-    (`reading`, its word's where its own row has none), the word it is a
+    """What the dictionary says the form means, for its card: the gloss and description
+    (`reading`, its word's where its own row has neither), the word it is a
     spelling of, and the word's other spellings that have a card. All `#llm`."""
-    from ..rulings import glossing_row
-    rows = stores.form_table(root)
-    r = rows.get(form)
-    if r is None:
-        g = stores.override_glosses(root).get(form)
-        return {"reading": {"gloss": g.gloss, "note": g.gloss_note} if g else None,
-                "word": "", "spellings": []}
-    g = glossing_row(rows, form)
-    head = r.word or form
+    from ..rulings import headword, meaning
+    rows = stores.dictionary(root)
+    m, head = meaning(rows, form), headword(rows, form)
     carded = set(stores.lexicon_addresses(root).values())
     return {
-        "reading": {"gloss": g.gloss, "note": g.gloss_note} if g else None,
-        "word": r.word if r.word in carded else "",
-        "spellings": sorted(f for f, x in rows.items()
-                            if f != form and f in carded
-                            and (x.word == head or f == head) and f != r.word),
+        "reading": {"gloss": m.gloss, "note": m.description} if m else None,
+        "word": head if head != form and head in carded else "",
+        "spellings": sorted(f for f in rows if f not in (form, head) and f in carded
+                            and headword(rows, f) == head),
     }
 
 
