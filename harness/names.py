@@ -88,11 +88,11 @@ class _Script:
             return form if self.ordinary(form) else ""
 
     def names(self, form: str) -> set[str]:
-        """Every way to name `form`: its key, and plain Russian as itself."""
-        out = {self.key(form)} - {""}
-        if not form.isascii() and self.ordinary(form):
-            out.add(form)
-        return out
+        """Every way to name `form`: its key, and plain Russian as itself. A form with no
+        key is typed exactly as printed."""
+        k = self.key(form)
+        return {k, form} if k and not form.isascii() and self.ordinary(form) \
+            else {k or form}
 
     def segments(self, text: str) -> list[tuple[int, int]]:
         """The spans of `text` that could be a form: letters, marks, digits, `-` and `!`,
@@ -121,7 +121,8 @@ def _script_at(root: Path) -> _Script:
 
 
 def _script(root: Path) -> _Script:
-    return _script_at(Path(root).resolve())
+    root = Path(root)
+    return _script_at(root if root.is_absolute() else root.resolve())
 
 
 def ordinary(text: str, root: Path) -> bool:
@@ -201,10 +202,32 @@ def _match(words: list[str], at: int, name: list[str], root: Path) -> set[str]:
     return {" ".join([first, *middle, e]) for e in ends if name[-1] in _names(e, root)}
 
 
-def _bare(name: str) -> str:
-    """The name out of its braces, which a field holding nothing but a form may omit."""
-    name = " ".join(_nfd(name).split())
-    return name[1:-1].strip() if name.startswith("{") and name.endswith("}") else name
+def _openings(b) -> dict[str, list[tuple[list[str], int]]]:
+    """`{name: [(words, at)]}`: where a run of words could start."""
+    if "openings" not in b.__dict__:
+        out: dict[str, list[tuple[list[str], int]]] = {}
+        named: dict[str, str] = {}
+        for _, ws in _runs(b):
+            for i, w in enumerate(ws):
+                if w not in named:
+                    named[w] = _whole_name(w.lstrip(_PUNCT), b.root)
+                out.setdefault(named[w], []).append((ws, i))
+        b.__dict__["openings"] = out
+    return b.__dict__["openings"]
+
+
+def _unbraced(name: str) -> str:
+    """A name out of its braces, which a field holding nothing but a form may omit. A run
+    of words copied off a line has them round each: `{ke'let} {va'i_rg.i_n}`."""
+    return " ".join(re.sub(r"[{}]", "", _nfd(name)).split())
+
+
+def _bare(name: str, root: Path) -> str:
+    """The name in a field, which may not be a form typed outright."""
+    name = _unbraced(name)
+    if why := _typed_in(name, root):
+        raise Unnamed("; ".join(why))
+    return name
 
 
 def _one(name: str, forms: set[str], where: str) -> str:
@@ -221,7 +244,7 @@ def on_line(root: Path, ref: str, line: str, name: str, printed: bool = False) -
     zone. A run of words may go on past the line. `printed` reads a corrected word as the
     print has it."""
     from .text import book
-    b, name = book(root), _bare(name)
+    b, name = book(root), _bare(name, root)
     ref = norm_ref(ref.removeprefix(layout.stem(root) + "-"))
     if line.startswith("fig:"):
         cap = b.captions(ref).get(line.removeprefix("fig:"))
@@ -249,11 +272,11 @@ def on_line(root: Path, ref: str, line: str, name: str, printed: bool = False) -
 def anywhere(root: Path, name: str) -> str:
     """The form `name` names in the book, wherever it stands."""
     from .text import book
-    name = _bare(name)
+    name = _bare(name, root)
     parts = name.split(" ")
     where = layout.stem(root)
     if len(parts) > 1:
-        return _one(name, {f for _, ws in _runs(book(root)) for i in range(len(ws))
+        return _one(name, {f for ws, i in _openings(book(root)).get(parts[0], ())
                            for f in _match(ws, i, parts, root)}, where)
     forms = _vocabulary(root).get(name, set())
     if not forms and name.isascii() and name:
@@ -297,46 +320,57 @@ class Expansion:
 def _near(word: str, root: Path) -> str:
     """The key of a book form that `word` differs from in its marks alone, or `""`."""
     from .lookup import bare
-    table = handle_table(root)
-    vocab = _vocabulary(root)
-    red = (lambda s: reduction(s, table)) if table.reduces else bare
-    want = red(word)
-    if len(want) < _NEAR_MIN:
-        return ""
-    return next((n for n, forms in vocab.items() for f in forms
-                 if n.isascii() and not ordinary(f, root) and red(f) == want), "")
-
-
-def _typed(seg: str, root: Path, printed_ok: bool) -> str:
-    """Why a form typed outright is refused, or `""`."""
-    core = seg.strip("-!")
-    k = key_of(core, root)
-    if any(core in _vocabulary(r).get(key_of(core, r) or core, ())
-           for r in ([root] if not printed_ok else _books(root).values())):
-        if printed_ok:
-            return ""
-        return f"{core} is typed: write {{{k}}}"
-    for stem, r in _books(root).items():
-        if stem != layout.stem(root) and core in _vocabulary(r).get(key_of(core, r), ()):
-            return f"{core} is typed: write {{{stem}:{key_of(core, r)}}}"
-    if not k and any(core in _pieces(w, root) for w in _keyless(root)):
-        return ""
-    near = _near(core, root)
-    return (f"{core} is typed, and no book here prints it"
-            + (f"; the book has {{{near}}}" if near else
-               f"; if it is a name from elsewhere write {{={core}}}"))
-
-
-def _keyless(root: Path) -> list[str]:
-    """The printed words holding a form no key spells."""
     from .text import book
-    b = book(root)
-    if "keyless" not in b.__dict__:
-        b.__dict__["keyless"] = [
-            w for w in {t for _, ws in _runs(b) for t in ws}
-            if any(not key_of(w[i:j].strip("-!") or "-", root)
-                   for i, j in _segments(w, root))]
-    return b.__dict__["keyless"]
+    table = handle_table(root)
+
+    def red(s: str) -> str:
+        return (reduction(s, table) if table.reduces else bare(s)).casefold()
+    kept = book(root).__dict__
+    if "reduced" not in kept:
+        kept["reduced"] = {}
+        for n, forms in _vocabulary(root).items():
+            for f in forms:
+                if n.isascii() and not ordinary(f, root):
+                    kept["reduced"].setdefault(red(f), n)
+    want = red(word)
+    return kept["reduced"].get(want, "") if len(want) >= _NEAR_MIN else ""
+
+
+def _printed(form: str, root: Path) -> bool:
+    return any(form in _vocabulary(root).get(n, ()) for n in _names(form, root))
+
+
+def _typed(form: str, root: Path, printed_ok: bool) -> str:
+    """Why a form typed outright is refused, or `""`."""
+    for r in [root, *(r for r in _books(root).values() if layout.stem(r) != layout.stem(root))]:
+        if _printed(form, r):
+            k = key_of(form, r)
+            if printed_ok or not k:
+                return ""
+            book_ = "" if layout.stem(r) == layout.stem(root) else layout.stem(r) + ":"
+            return f"{form} is typed: write {{{book_}{k}}}"
+    near = _near(form, root)
+    return (f"{form} is typed, and no book here prints it"
+            + (f"; the book has {{{near}}}" if near else
+               f"; if it is a name from elsewhere write {{={form}}}"))
+
+
+def _typed_in(text: str, root: Path, printed_ok: bool = False,
+              old: frozenset[str] = frozenset()) -> list[str]:
+    """Why each form typed outright in `text` is refused, but for those in `old`."""
+    out = []
+    for a, b in _segments(text, root):
+        form = text[a:b].strip("-!")
+        if not ordinary(form, root) and form not in old and (
+                why := _typed(form, root, printed_ok)):
+            out.append(why)
+    return out
+
+
+def form(root: Path, name: str) -> str:
+    """The form a field holds the name of: this book's, or `chukchi:key`, braces or none."""
+    name = _unbraced(name)
+    return _resolve(name, root)[0]
 
 
 def _resolve(name: str, root: Path) -> tuple[str, bool]:
@@ -367,6 +401,13 @@ def expand(text: str, root: Path, allowed: str = "", markers: bool = False,
     as it is. `markers` lets the English's `{{printed|English}}` stand. `in_place` is for a
     file edited where it lives, in which a form this wrote last time cannot be told from a
     typed one: a form some book prints exactly is let through."""
+    from .text import held
+    with held():
+        return _expand(text, root, allowed, markers, in_place)
+
+
+def _expand(text: str, root: Path, allowed: str, markers: bool,
+            in_place: bool) -> Expansion:
     was = text
     text = _nfd(text)
     refused: list[str] = []
@@ -391,12 +432,8 @@ def expand(text: str, root: Path, allowed: str = "", markers: bool = False,
     rest.append(text[at:])
     typed = "".join(rest)
     stands = _nfd(allowed)
-    old = {stands[a:b].strip("-!") for a, b in _segments(stands, root)}
-    for a, b in _segments(typed, root):
-        seg = typed[a:b]
-        if not ordinary(seg, root) and seg.strip("-!") not in old:
-            if why := _typed(seg, root, in_place):
-                refused.append(why)
+    old = frozenset(stands[a:b].strip("-!") for a, b in _segments(stands, root))
+    refused += _typed_in(typed, root, in_place, old)
     for w in re.findall(r"[^\s\0{}|\[\]\"“”«»]+", typed):
         w = w.strip(EDGE_PUNCT)
         if w.isascii() and any(c in MARK_TOKENS + "_" for c in w) and w not in allowed:

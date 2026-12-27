@@ -21,8 +21,9 @@ has looked yet, and you have. You write a file; you change no store.
 
     uv run harness lexicon pending --all --size 50 --batch K --json --root jesup/bogoras-chukchi
 
-Each form carries `occurrences`: `page`, `line` (an ALTO `@ID`), `chapter`, and
-`text` — the line with its neighbours, ` / ` between them.
+Each form carries its `key`, the ASCII spelling you name it by, and `occurrences`:
+`page`, `line` (an ALTO `@ID`), `chapter`, and `text` — the line with its
+neighbours, ` / ` between them, every native form in it as `{key}`.
 
 **Read the page, not just the lines.** The lines are a pointer; the sentence that
 decides a form often stands a paragraph earlier — a list headed "The names given by
@@ -113,15 +114,17 @@ line does not decide it.
 
     | form | lang | by | gloss | note |
     |---|---|---|---|---|
-    | čauˊču | ckt | llm | rich in reindeer | "the Chukchee word" |
+    | c^au'c^u | ckt | llm | rich in reindeer | "the Chukchee word" |
 
     | page | line | form | lang | by | note |
     |---|---|---|---|---|---|
-    | chukchi-P-NNN | mz_P-NNN_lN | (the form) | kpy | llm | "the Koryak call it" |
+    | chukchi-P-NNN | mz_P-NNN_lN | (the key) | kpy | llm | "the Koryak call it" |
 
-- **The form exactly as `pending` printed it**, every mark kept. Never retype one
-  from memory or from the scan; copy it. A script may copy the forms — **and
-  nothing else**: no script, loop or template may set a `lang` or write a `note`.
+- **`form` is the `key` as `pending` printed it, never the form**: the harness turns
+  it into the book's characters, and refuses a file that types them. A form
+  inside a gloss or a note is `{key}`, as the lines `pending` prints already have
+  it. A form whose `key` is blank gets no row: put it in the report. A script may
+  copy the keys — **and nothing else**: no script, loop or template may set a `lang` or write a `note`.
   Each row is decided, and written, one form at a time.
 - **`note` quotes the words that decided the row**, in straight double quotes, as
   the page sets them: three words or more, or two holding the form itself. A list's
@@ -188,5 +191,5 @@ what differs is the evidence:
 1. The batch, the file, and that `lexicon propose` reported no errors.
 2. Counts: forms ruled, by language; overrides; `und` and several-language rows.
 3. Each `und`, with the one-line reason; and that every form in the batch has a
-   row or override rows.
+   row or override rows, but for those with a blank `key`, listed.
 4. Anything odd — a form that is not a word, a context that looks mis-read.

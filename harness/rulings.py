@@ -1232,11 +1232,59 @@ def unquoted(note: str, form: str, book: tuple[str, ...]) -> bool:
     return True
 
 
+def _named_tables(root: Path, path: Path) -> tuple[list[str], list[str]]:
+    """A batch file's tables with every name turned into its form, and why each row that
+    could not be is refused; such a row is left out.
+
+    A reader writes keys and no form (`harness/names.py`). The form cells hold a bare key:
+    an override's names a word of its own line, any other a word of the book. The rest is
+    prose, `{key}` in it; what the stored row's note already says may stand in a new one."""
+    from .text import held
+    with held():                    # one look at the stores for the whole file
+        return _name_rows(root, Path(path))
+
+
+def _name_rows(root: Path, path: Path) -> tuple[list[str], list[str]]:
+    from .names import expand, form, on_line
+    stored = form_rows(root)
+    tables, errors = [], []
+    for tbl in path.read_text(encoding="utf-8").split("\n\n"):
+        if not (tbl := tbl.lstrip()).startswith("|"):
+            continue
+        cols, out = _header(tbl), []
+        for no, line in enumerate(tbl.splitlines()):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if no < 2 or not line.strip().startswith("|") or len(cells) != len(cols):
+                out.append(line)
+                continue
+            row, bad = dict(zip(cols, cells, strict=True)), []
+            for c in ("form", "word"):
+                if not row.get(c):
+                    continue
+                try:
+                    row[c] = (on_line(root, row["page"], row["line"], row[c])
+                              if c == "form" and "page" in row and "line" in row
+                              else form(root, row[c]))
+                except ValueError as e:
+                    bad.append(f"{path.name}: {c} {row[c]!r}: {e}")
+            was = stored.get(row.get("form", ""))
+            for c in ("gloss", "gloss-note", "note"):
+                e = expand(row.get(c, ""), root, allowed=was.note if was else "")
+                bad += [f"{path.name}: {c} of {row.get('form')!r}: {w}" for w in e.refused]
+                if c in row:
+                    row[c] = e.text
+            errors += bad
+            if not bad:
+                out.append("| " + " | ".join(row[c] for c in cols) + " |")
+        tables.append("\n".join(out))
+    return tables, errors
+
+
 def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) -> dict:
     """A reader's batch files into the store, at `proposed` and nothing higher.
 
     A batch is one reader's file, holding tables of the store's own shape or a gloss
-    table (`_gloss_row`). **Refused whole, not row by row**, and nothing written, on: a
+    table (`_gloss_row`), its forms named by key (`_named_tables`). **Refused whole, not row by row**, and nothing written, on: a
     malformed row; a row by `ed` (a reader cannot ratify); a form the store or another
     batch already rules; a note that quotes nothing the book prints (`unquoted`), since
     readers have otherwise written fifty rows by script; a gloss that is not the book's
@@ -1253,8 +1301,8 @@ def merge_language_batches(root: Path, paths: list[Path], commit: bool = False) 
     errors: list[str] = []
     for p in paths:
         p = Path(p)
-        text = p.read_text(encoding="utf-8")
-        tables = [t.lstrip() for t in text.split("\n\n") if t.lstrip().startswith("|")]
+        tables, unnamed = _named_tables(root, p)
+        errors += unnamed
         for tbl in tables:
             cols = _header(tbl)
             try:
@@ -1352,12 +1400,12 @@ _UNPRINTED = ("{}: {!r}: the gloss is not the book's words — copy it as the pa
               "prints it, put your own words in gloss-note, or leave it blank")
 
 
-def _batch_lang_rows(p: Path) -> list[tuple[str, str, str]]:
+def _batch_lang_rows(root: Path, p: Path) -> list[tuple[str, str, str]]:
     """`(form, lang, note)` for every language row of a batch file, its forms
     and overrides tables told apart by header, never by width. Unchecked, and a table
     it cannot read is skipped: this is for the nets, and the merge is the gate."""
     out = []
-    for tbl in (t.lstrip() for t in p.read_text(encoding="utf-8").split("\n\n")):
+    for tbl in _named_tables(root, p)[0]:
         cols = _header(tbl)
         try:
             if _is_forms(cols):
@@ -1436,7 +1484,7 @@ def _gloss_row(name: str, row: FormRow, stored: dict, new_g: dict,
     return []
 
 
-def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
+def shared_quotes(root: Path, paths: list[Path], over: int = 3) -> list[dict]:
     """Every quote more than `over` rows of the batch files carry, most first.
 
     A quote many rows share is either a list's heading, which is right, or a
@@ -1445,7 +1493,7 @@ def shared_quotes(paths: list[Path], over: int = 3) -> list[dict]:
     and cuts the heading out of the rows it decided."""
     seen: dict[str, int] = {}
     for p in paths:
-        for _form, _lang, note in _batch_lang_rows(Path(p)):
+        for _form, _lang, note in _batch_lang_rows(root, Path(p)):
             for q in set(quotes(note)):
                 seen[q] = seen.get(q, 0) + 1
     return [{"quote": q, "rows": n}
@@ -1536,7 +1584,7 @@ def audit(root: Path, paths: list[Path]) -> dict:
     - `shared_quotes` — a quote more than three rows carry.
     """
     sorts, peoples = key_sorts(root), _peoples()
-    rows = [r for p in paths for r in _batch_lang_rows(Path(p))]
+    rows = [r for p in paths for r in _batch_lang_rows(root, Path(p))]
     nfd = lambda s: unicodedata.normalize("NFD", s)  # noqa: E731
     ruled: dict[str, set[str]] = {}
     for f, (lang, _st) in languages(root).items():
@@ -1566,7 +1614,7 @@ def audit(root: Path, paths: list[Path]) -> dict:
                 near.append({"form": f["form"], "names": " ".join(named),
                              "contexts": f["count"]})
     return {"rare_sorts": by_sort, "beside_another_people": near,
-            "shared_quotes": shared_quotes(paths)}
+            "shared_quotes": shared_quotes(root, paths)}
 
 
 # ------------------------------------------------------------- what still applies

@@ -14,6 +14,7 @@ import pytest
 
 from harness import generate as gen
 from harness import rulings
+from harness.names import keyed
 from harness.tests.test_entities import entry
 from harness.tests.test_generate import lines_at, stores
 from harness.tests.test_lexicon_tokens import nfd
@@ -229,8 +230,12 @@ def test_a_phrase_spaced_twice_is_refused(tmp_path):
 
 def _batch(tmp_path: Path, forms: list[str], overrides: list[str] = (),
            head: str = FORMS) -> Path:
+    """A reader's file: rows given here as printed, and written as a reader writes them,
+    each form by its key."""
     p = tmp_path / "batch-01.md"
     cols = head.count("|") - 1
+    forms = [keyed(r, tmp_path) for r in forms]
+    overrides = [keyed(r, tmp_path) for r in overrides]
     text = head + "\n|" + "---|" * cols + "\n" + "\n".join(nfd(r) for r in forms) + "\n"
     if overrides:
         text += "\n" + OVER + "\n|---|---|---|---|---|---|\n" + \
@@ -262,8 +267,11 @@ QUOTED = '"They came to Uweˊlen"'
 
 
 @pytest.fixture
-def book(monkeypatch):
-    """The book a note must quote, stubbed: a tmp root has no `gt/ocr/`."""
+def book(tmp_path, monkeypatch):
+    """The book a batch names its forms in, on one line; and what a note must quote,
+    stubbed to a few words of it."""
+    stores(tmp_path, "1-021", [("MainZone-P", lines_at([nfd(
+        "They came to Uweˊlen in the spring. (Eskimo, Iqaˊluwhak) Keˊlet Uweˊlɪn")]))])
     monkeypatch.setattr(rulings, "_book_text", lambda root: BOOK)
 
 
@@ -601,15 +609,62 @@ def test_a_note_must_quote_what_the_book_prints(note, form, ok):
     assert rulings.unquoted(nfd(note), nfd(form), BOOK) is (not ok)
 
 
+@pytest.mark.parametrize("row, why", [
+    ("| Uweˊlen | ckt | llm | {} |", "write {Uwe'len}"),
+    ("| Uwe'lon | ckt | llm | {} |", "no word"),
+    ("| Uwe'len | ckt | llm | {} said of Uweˊlen |", "write {Uwe'len}")])
+def test_a_batch_that_types_a_form_is_refused_with_its_key(tmp_path, book, row, why):
+    b = _batch(tmp_path, ["| Keˊlet | ckt | llm | " + QUOTED + " |"])
+    b.write_text(b.read_text() + nfd(row.format(keyed(QUOTED, tmp_path))) + "\n")
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any(why in e for e in rep["errors"]) and not rep["committed"]
+    assert rulings.languages(tmp_path) == {}
+
+
+def test_an_override_names_a_form_on_its_own_line(tmp_path, book):
+    stores(tmp_path, "1-022", [("MainZone-P", lines_at(["Nobody was there."]))])
+    b = _batch(tmp_path, [], [f"| chukchi-1-022 | l1_1 | Keˊlet | ckt | llm | {QUOTED} |"])
+    rep = rulings.merge_language_batches(tmp_path, [b], commit=True)
+    assert any("not on 1-022 l1_1" in e for e in rep["errors"]) and not rep["committed"]
+
+
+def test_the_nets_read_the_same_forms_the_merge_does(tmp_path, book):
+    b = _batch(tmp_path, [f"| Uweˊlen | ckt | llm | {QUOTED} |"])
+    assert [f for f, _, _ in rulings._batch_lang_rows(tmp_path, b)] == [FORM]
+
+
+@pytest.mark.parametrize("name", ["bogoras-chukchi", "bogoras-materials"])
+def test_every_stored_row_comes_through_a_batch_byte_for_byte(tmp_path, name):
+    """The rows the store holds, written as a reader now writes them."""
+    from harness import names
+    root = Path(__file__).resolve().parents[2] / "jesup" / name
+    known = names._vocabulary(root)
+    rows = [r for r in rulings.form_rows(root).values()
+            if names.key_of(r.form, root) in known]
+    assert len(rows) > 500
+    head = "| " + " | ".join(rulings._FULL) + " |"
+    want = [rulings._form_line(r, rulings._FULL) for r in rows]
+    p = tmp_path / "batch-01.md"
+    p.write_text("\n".join([head, "|" + "---|" * len(rulings._FULL),
+                            *(keyed(w, root) for w in want)]) + "\n")
+    tables, errors = rulings._named_tables(root, p)
+    got = [ln for t in tables for ln in t.splitlines()[2:]]
+    lost = len(want) - len(got)
+    assert len(set(got) - set(want)) == 0
+    assert lost <= len(want) // 20, (lost, len(want), errors[:8])
+
+
 def test_shared_quotes_are_the_coordinators_not_the_merges(tmp_path, monkeypatch):
     """Left out of the merge's report, where readers take a shared quote for a fault
     and cut it from rows it decides."""
     monkeypatch.setattr(rulings, "_book_text", lambda root: BOOK)
-    rows = [f'| F{i}ˊa | ckt | llm | "They came to Uweˊlen" |' for i in range(5)]
+    stores(tmp_path, "1-021", [("MainZone-P", lines_at(
+        [nfd("They came to Uweˊlen Baˊ Daˊ Faˊ Gaˊ Haˊ")]))])
+    rows = [f'| {c}aˊ | ckt | llm | "They came to Uweˊlen" |' for c in "BDFGH"]
     b = _batch(tmp_path, rows)
     rep = rulings.merge_language_batches(tmp_path, [b])
     assert rep["errors"] == [] and "shared_quotes" not in rep
-    assert rulings.shared_quotes([b]) == [
+    assert rulings.shared_quotes(tmp_path, [b]) == [
         {"quote": rulings._norm("They came to Uweˊlen"), "rows": 5}]
 
 

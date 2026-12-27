@@ -20,10 +20,11 @@ change no store.
 
     uv run harness lexicon pending --all --glosses --size 50 --batch K --json --root jesup/bogoras-chukchi
 
-Each entry is a **word**: its headword `form`, the row's `lang`, `status` and
-`note`, its `spellings` (every form the table already counts as this word), and
-`occurrences`: `page`, `line`, `chapter`, `spelling`, and `text`, the line with two
-either side, ` / ` between them. Gloss the word once, on its headword.
+Each entry is a **word**: its headword `form`, the `key` you name it by, the row's
+`lang`, `status` and `note`, its `spellings` (every form the table already counts as
+this word, each with its key), and `occurrences`: `page`, `line`, `chapter`,
+`spelling` (a key), and `text`, the line with two either side, ` / ` between them,
+every native form in it as `{key}`. Gloss the word once, on its headword.
 
 **Read the page, not just the lines.** A gloss is often a sentence away: the list's
 heading says what every item in it is, a footnote explains the word, the form is
@@ -166,14 +167,18 @@ bare form in a bare list, gets no row; say so in the report.
 
     | form | word | gloss | gloss-note | note |
     |---|---|---|---|---|
-    | kɪˊnmen |  | rear side | the back of the sleeping-room in the Chukchee tent |  |
-    | Kelhɪˊm |  |  | a man's name: an acquaintance of the author's on the Dry Anui |  |
-    | Kukuˊlpɪn | Kukuˊlpin |  |  |  |
+    | ki_'nmen |  | rear side | the back of the sleeping-room in the Chukchee tent |  |
+    | Kelhi_'m |  |  | a man's name: an acquaintance of the author's on the Dry Anui |  |
+    | Kuku'lpi_n | Kuku'lpin |  |  |  |
 
-- **The form exactly as `pending` printed it**, every mark kept. Copy it; never
-  retype one. A script may copy the forms **and nothing else**: each row is read,
-  and written, one form at a time.
-- A Tier-1 form inside a cell is copied the same way.
+- **`form` and `word` are keys as `pending` printed them, never the form**: the
+  harness turns each into the book's characters, and refuses a file that types
+  them. A form whose `key` is blank gets no row: put it in the report. A script may
+  copy the keys **and nothing else**: each row is read, and written, one form at a
+  time.
+- A native form inside a cell is `{key}`, the other book's `{chukchi:key}` or
+  `{chukchi-materials:key}`. The examples above show the page's characters; in the
+  file they are keys.
 - No `|` inside a cell.
 - **Your working files go in `scratch/glosses/work-KK/`** (the Materials:
   `scratch/glosses-materials/work-KK/`), never in a shared scratchpad or under a
@@ -226,7 +231,8 @@ lines of `jesup/rulings/languages/forms.md`, there is no `pending` batch. Instea
    gloss it.
 3. Write a row only where the treatment above changes a cell: the lead word, a
    gloss-note that told the scene, a gloss the footnote gives, a `word` for a
-   lengthened form. A row already right gets no row.
+   lengthened form. A row already right gets no row. **The `key` for each form**
+   stands beside it in `uv run harness lexicon native --root …`, that book's root.
 
 Two files, one per book, each one table with the gloss-batch header:
 `scratch/glosses/sound-SS.md` for *The Chukchee*'s forms and
