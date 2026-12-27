@@ -87,6 +87,7 @@
     "Q25243": "Illustration_Betula_pendula0.jpg",
     "Q25306": "Carnivora.jpg",
     "Q25312": "Bessenbandzweefvlieg_Vrouwtje_(2).JPG",
+    "Q25326": "Mollusca.jpg",
     "Q25345": "Røyskatt_(Mustela_erminea_erminea),_Lista,_Norway.jpg",
     "Q25356": "PopulusNigra3.jpg",
     "Q25357": "Corvus_corax_ad_berlin_090516.jpg",
@@ -1433,6 +1434,18 @@
       "artist": "Daderot",
       "attribution_required": false,
       "retrieved": "2026-10-13"
+    },
+    "Mollusca.jpg": {
+      "page": "https://commons.wikimedia.org/wiki/File:Mollusca.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Mollusca.jpg/330px-Mollusca.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 330,
+      "height": 554,
+      "sha1": "fd5078bffb80f142a5d0b5352643eede261e47e5",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Veronidae",
+      "attribution_required": true,
+      "retrieved": "2026-12-26"
     },
     "Mongolian_Family_-_Western_Region.jpg": {
       "page": "https://commons.wikimedia.org/wiki/File:Mongolian_Family_-_Western_Region.jpg",
