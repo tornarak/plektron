@@ -183,7 +183,7 @@ modules are open.
 `harness/` is a console script; every path resolves against the text's
 directory: `--root`, else the one the cwd is in.
 
-**Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `reading`, `leaf`, `zones`, `fig`,
+**Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `reading`, `leaf`, `zones`,
 `scans`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.

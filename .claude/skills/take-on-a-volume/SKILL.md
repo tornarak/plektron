@@ -50,7 +50,7 @@ numbers are its.
 
 | | stage | how | why there |
 |---|---|---|---|
-| 2 | what each leaf is; pictures, captions | `/read-leaves` | OCR and zoning read a raster with the pictures painted out |
+| 2 | what each leaf is; pictures, captions | `/read-leaves`, or by hand `leaf edit` | OCR and zoning read a raster with the pictures painted out |
 | 2 | the painted raster | `views build w-figs-blotted` | everything after reads it |
 | 3, 4 | lines and bands | `ocr predict`, `zones predict` | a zone reviewer works against both |
 | 4 | zones | `/review-zones` | zone labels are the page's paragraphs |
@@ -86,7 +86,7 @@ Say how many pages you opened. "Checked" without a number is not a report.
 
 Theirs alone, whatever the book:
 
-- what a leaf is, where two readers differ (`leaf doubts`)
+- what `leaf doubts` asks: a leaf two readers call differently, a photograph nobody boxed
 - every `*_publish` ruling, its sample and its error rate
 - anything that would write `gt/`, or raise a rank
 - a new letter, sound or convention of the notation

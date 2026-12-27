@@ -39,14 +39,19 @@ Nothing waits for the second readers but the leaves they were sent: go on to `oc
     uv run harness leaf sheet --unanswered      those and every other leaf a reader called
                                                 something but text, to look over
 
-`leaf answer` records what they say, and is run only on their word.
+`leaf edit` shows them the same questions on the leaves themselves; `leaf answer` records what
+they say here, and is run only on their word.
+
+**The editor may do any leaf, or the whole book, by hand** in `leaf edit`, before the readers
+or after them. A leaf they have marked done is refused to the queue.
 
 ## After the batch
 
 1. A failing verdict is the agent's to fix only while it is running; afterwards delete the
    file and queue the leaf again.
 2. **Read a few verdicts against the scan yourself**, and every row of `leaf doubts`.
-3. A caption's text cannot be corrected in `zones edit`; `leaf answer --item N --text` does it.
+3. A caption's text cannot be corrected in `zones edit`, only in `leaf edit` or by
+   `leaf answer --item N --text`.
 
 **A book that comes as flat scans** has no photographs to propose from and no bitonal
 layer; `.claude/skills/train-figures/SKILL.md` says what is kept for it.

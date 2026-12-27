@@ -12,7 +12,7 @@ says what a change to that stage's result puts in doubt.
 | stage | needs | makes | takes for granted | the editor | look again |
 |---|---|---|---|---|---|
 | 1. Cut the scans | the PDFs, the manifest | a raster a page, the photographs apart | type is a black-and-white layer; 300 dpi, or the manifest says | the manifest | everything |
-| 2. Leaves | rasters | each leaf's kind; boxes for pictures and captions; caption text; the raster with pictures painted out | pictures are rectangles; a caption is below or beside its picture | what each leaf is; whether boxes may stand unreviewed | 3 to 5 on that page |
+| 2. Leaves | rasters | each leaf's kind; boxes for pictures and captions; caption text; the raster with pictures painted out | pictures are rectangles; a caption is below or beside its picture | any leaf by hand; what two readers call a leaf differently, a photograph nobody boxed | 3 to 5 on that page |
 | 3. Lines | painted rasters | line boxes with fixed ids; a rough reading | lines run straight across; the recognizer knows no notation | nothing | **every decision on that page**: they are keyed by line |
 | 4. Zones | painted rasters, lines | labelled bands | seven labels are enough; the page looks like *The Chukchee*'s, the only book the model has seen | corrects them, or lets them stand unreviewed | paragraphs, notes, block decisions |
 | 5. Reading | 2 to 4, the scan, a second witness if there is one | each line as printed, and beside it what only the page can tell: a misprint, a spelling that is meant, what the page says of a word | the notation is written down, every letter with a key | answers the lines two readers left in doubt; any new letter | every decision that saw the line |
@@ -41,7 +41,10 @@ book's `volume.md`. A stage whose assumption fails is changed, not worked around
 
 ### 2. Leaves
 
-`/read-leaves`.
+`/read-leaves` with agents, `harness leaf edit` by hand, or both on the one book. Agents' boxes
+and captions stand unreviewed; a leaf leaves the text when two of them, or the editor, say it
+is not text (`docs/decisions.md`, "A leaf leaves the text on two witnesses, and no question
+holds a page").
 
 ### 3. Lines
 

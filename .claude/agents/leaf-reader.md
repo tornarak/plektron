@@ -1,6 +1,6 @@
 ---
 name: leaf-reader
-description: Says what is on a leaf of a scanned book before anything reads it — its kind (text, plate, map, blank, cover, apparatus), a box round each picture and each caption, and the caption's text — into review/PP-NNN/leaf.json, against the boxes a machine proposed. Works on any text. Stops there — never writes a figure or zone store, and what a leaf is stays a human's to settle. Takes its leaves off the queue `harness leaf queue` writes.
+description: Says what is on a leaf of a scanned book before anything reads it — its kind (text, plate, map, blank, cover, apparatus), a box round each picture and each caption, and the caption's text — into review/PP-NNN/leaf.json, against the boxes a machine proposed. Works on any text. Stops there — never writes a figure or zone store. Takes its leaves off the queue `harness leaf queue` writes.
 tools: Bash, Read, Write
 model: sonnet
 maxTurns: 90
@@ -46,8 +46,8 @@ scaled down, so **take every coordinate from the ruler**, never from the image a
    - `apparatus`: contents, a list of authorities or abbreviations, a list of plates or
      illustrations, plate explanations, errata, advertisements: matter about the book
 
-   A leaf that is not `text` drops out of the book's text once a human agrees, so where it
-   carries running prose, it is `text`.
+   A leaf that is not `text` drops out of the book's text when a second reader agrees, and
+   no human need see it first. Where it carries running prose, it is `text`.
 2. **`pictures`**: a box round each photograph, drawing or diagram, with the lettering that
    belongs inside it. A tree or chart drawn with rules and braces is a picture, whatever the
    book calls it; rows and columns of type are a table and are not.
@@ -89,8 +89,8 @@ caption off such a crop, never off the whole leaf.
  "notes": []}
 ```
 
-A note is a string: a doubt you could not settle by looking. A leaf with one goes to a
-human, so write none to describe what you did. Then run
+A note is a string: a doubt you could not settle by looking. Each one is put to
+a human, so write none to describe what you did. Then run
 
     uv run harness leaf check PP-NNN --root ROOT
 

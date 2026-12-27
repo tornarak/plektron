@@ -41,7 +41,8 @@ being invisible to the thing most able to see it.
 
 ## Writing it: the editor's figure track
 
-`harness zones edit` carries a second layer, toggled with `b`. Figures and
+`harness leaf edit` draws the boxes and takes the captions' text; `harness zones edit` carries
+the boxes alone as a second layer, toggled with `b`. One script draws both. Figures and
 captions are **freely-placed rectangles**, not the zone track's fixed-width bands,
 and the difference is the whole reason they are a separate store: a zone's width
 is a property of the book, so a hand-drawn one is a small lie the trainer learns,
