@@ -69,7 +69,7 @@ class _Script:
                 self.bases[mark] = self.bases.get(mark, frozenset()) | frozenset(on)
         marks = re.escape("".join(sorted(c for c in self.tokens if not c.isalnum())))
         self._segs = re.compile(
-            f"(?:[-!0-9{marks}]|[^\\W_]|[\u0300-\u036f\u0483-\u0489])+")
+            f"(?:[-!0-9{marks}]|[^\\W_\u00b2\u00b3\u00b9\u2070-\u2079]|[\u0300-\u036f\u0483-\u0489])+")
 
     def ordinary(self, text: str) -> bool:
         if text.isascii():
@@ -98,7 +98,7 @@ class _Script:
     def segments(self, text: str) -> list[tuple[int, int]]:
         """The spans of `text` that could be a form: letters, marks, digits, `-` and `!`,
         cut at anything else. An apostrophe cuts, so an ending stands apart from its
-        form."""
+        form, and so does a footnote's raised number."""
         return [m.span() for m in self._segs.finditer(text)]
 
     def pieces(self, word: str) -> set[str]:

@@ -225,3 +225,14 @@ def test_a_small_cap_typed_as_its_letter_is_told_the_books_word():
     spellings share no reduction."""
     from harness.names import _near
     assert _near(unicodedata.normalize("NFD", "Kavraˊlit"), CHUKCHEE) == "Kavra'li_t"
+
+
+def test_a_footnote_mark_is_no_part_of_the_word_it_hangs_on():
+    """A small model met `(peneˊelɪn⁵)` in its listing with every other form in keys, and
+    had no key to copy."""
+    line = unicodedata.normalize("NFD", "“the ancient one” (peneˊelɪn⁵) or")
+    shown = names.keyed(line, CHUKCHEE)
+    assert shown == "“the ancient one” ({pene'eli_n}⁵) or"
+    back = names.expand(shown, CHUKCHEE)
+    assert (back.text, back.refused) == (line, [])
+    assert names.expand("peneˊelɪn⁵", CHUKCHEE).refused

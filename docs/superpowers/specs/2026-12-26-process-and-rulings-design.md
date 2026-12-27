@@ -1,6 +1,7 @@
 # The process, and one record for every decision
 
-Agreed with the editor, 2026-12-26. Nothing here is built.
+Agreed with the editor, 2026-12-26. Steps 1 and 2 of the order of work are built; the rest
+is not.
 
 ## Why
 
@@ -235,8 +236,9 @@ maker. With no server, 5 of the 60 went in and the rest were refused.
 
 ## Order of work
 
-1. The process table into `docs/pipeline.md`, on the editor's yes.
+1. The process table into `docs/pipeline.md`, on the editor's yes. **Built.**
 2. Keys: the missing marks, printed beside forms, `{key}` accepted, typed notation refused.
+   **Built.**
 3. The record and the database, with languages as the first kind over.
 4. The other kinds, a kind at a time, each old table and its reader deleted as it goes.
 5. The index, and `tei rulings` answered from it.

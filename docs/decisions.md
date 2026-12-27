@@ -1966,3 +1966,28 @@ embedded image, type and all, and `zones blot` painted that image out: every ras
 segmenter trained on and the recognizer read was blank there, found only because a reader
 rejected the box. A rect the figure boxes do not account for is now left standing
 (`lines.WHOLE_LEAF_SHARE`).
+
+## Past the ground truth, a model names a form and never types it (2026-12-26)
+
+**The ruling.** The two key schemes were built so that a reader need not output `ɪ`, `ˊ` or
+a hook, and then every later pass was left to type them into table cells. Now only the page
+reader and the editor may. Whatever else writes gives `{key}`, code sets the form
+(`harness/names.py`), and notation typed outright is refused with the key to write. The
+good models rarely garble a form; the rule is for the weaker ones a large run would use.
+
+**The ground truth sets what a key can name**, so nothing is a key until its page is read.
+While one is being read keys are optional (the editor): typed characters are taken, `{?key}`
+spells a new word, and a word close to a known one is reported. On 60 of *The Chukchee*'s
+readings that report came up 7 times.
+
+**What still gets through.** A wrong word spelled perfectly: a key proves the word is in the
+book, never that it is the word on this line's scan. And in a file edited in place, a form
+typed outright that matches a printed one exactly, since the file already holds such forms.
+
+**Tried on a small model** (Haiku, 20 of *The Chukchee*'s language rows, on a copy). Told to
+copy the keys, it typed all 20 forms anyway, and the first check refused 43 of its cells,
+each with the key to write; it mended every one from the message. It then dropped a
+footnote's number from a quotation and took two tries to see it, the one message that did
+not say how. The languages agreed with the stored rows on 19 of 20; the other is a ruling of
+the editor's that no page states. The trial also found that a form with a footnote's number
+against it was listed without its key.
