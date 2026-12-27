@@ -127,10 +127,12 @@ def test_an_annotations_title_takes_a_name(root):
     assert run(root, "annotation", "new", "notice:y", "--title", "On Uweˊlen") == 2
 
 
+@needs_dolt
 def test_an_editors_note_takes_names_and_quotes_its_english(root, monkeypatch):
     from harness import translation
     monkeypatch.setattr(translation, "lookup",
                         lambda *_: {"u1": nfd("He went to Zoˊñɪk by sled.")})
+    assert run(root, "ruling", "create", "--commit") == 0
     rep = editorial.add(root, REF, "u1", "to Zoˊñɪk", "not {Uwe'len}", "ed", commit=True)
     assert rep["after"] == nfd("to Zoˊñɪk")
     assert editorial.load(root, REF)[0].text == nfd("not Uweˊlen")

@@ -251,7 +251,7 @@ BOXES = {"1-287": [{"n": "1", "key": "003", "caption": "Fig. 1. Ke´lE.",
 
 # Every caption a leaf prints, whether or not the geometry paired it to a picture. On
 # `2-068` both pictures are paired with Fig. 239's caption, so Fig. 240's is in no box
-# record and `figure_numbers.json` names the zones by hand. `1-313` prints one number
+# record and `rulings/figure_number.md` names the boxes by hand. `1-313` prints one number
 # twice.
 CAPTIONS = {ref: [b["caption"] for b in boxes if b.get("caption")]
             for ref, boxes in BOXES.items()}

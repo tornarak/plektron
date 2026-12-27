@@ -135,7 +135,7 @@ the box turned out to be dirt the segmenter had boxed, and it was withdrawn by a
 human. Had it been an error the page would have been ungateable until someone
 did that — which is the same act, extracted under duress and at the wrong moment.
 
-### `edition/figure_numbers.json`: where a printer beat the derivation
+### `rulings/figure_number.md`: where a printer beat the derivation
 
 Two rules stand between a picture and its printed number. `refs.figure_number`
 reads the number off the caption, and the pairing decides from the page's geometry
@@ -143,8 +143,8 @@ which picture a caption belongs to. Five figures in this corpus defeat one or th
 other, and **the answer is not to widen the rule**: a derivation loosened to admit
 one odd leaf mis-fires on the several hundred ordinary ones, and it does so
 silently, which is exactly the failure this project is built against. So they are
-keyed by hand instead, one entry per number, each naming the leaf and the picture
-zones it is and recording in `why` what the rule saw.
+ruled instead, a row for each picture box, giving the figure's number and, in `note`,
+what the rule saw.
 
 - **fig. 1** on `1-037`, the distribution map, whose printer set the number after
   the title and the attribution — `… by W. Bogoras and W. Jochelson. Fig. 1.` —
@@ -157,12 +157,11 @@ zones it is and recording in `why` what the rule saw.
   long hatched strap with thongs and beads — the leather ornament.
 - **figs. 117 and 292** on `1-254` and `2-198`, lettered parts set in separate
   boxes over one caption, where the pairing reached the caption from one box and
-  left another standing as a picture with no caption and no number. Each entry
-  names every box, and the figure folds into one.
+  left another standing as a picture with no caption and no number. Each box has
+  its row, and the figure folds into one.
 
-**A figure the book numbers nowhere is an answer too**, and the table's
-`unnumbered` list records it on the same terms — leaf, zones, `why`, checked
-against `gt/fig/`. `3-006`'s and `3-007`'s kinship charts are the two: set in
+**A figure the book numbers nowhere is an answer too**, and a row
+whose number is `none` records it on the same terms, checked against `gt/fig/`. `3-006`'s and `3-007`'s kinship charts are the two: set in
 type, titled inside the box, called "the following table" by the prose. Listed,
 the generator stops asking about them.
 
@@ -449,7 +448,7 @@ goes stale.
 **The store was `ed/` when the argument above was written, and the rename to
 `edition/` does not touch it.** What changed is the axis the folder is named on:
 `#ed` is a *rank* and lives in `@resp`, where it also covers rulings a reader
-never sees (`config/marks_exempt.json`), while the folder holds a *layer* — what
+never sees (`rulings/as_printed.md`), while the folder holds a *layer* — what
 is served. A retouched crop is both, which is why it did not move.
 `docs/edition.md` owns the layer; this file keeps the figure track.
 

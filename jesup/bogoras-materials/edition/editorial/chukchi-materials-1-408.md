@@ -1,3 +1,0 @@
-| src | after | status | by | note |
-|---|---|---|---|---|
-| 40acaf646b9c95fc | He said it at the autumn’s first frost, for that was their former food. | proposed | model:claude-opus-5-5 | The [[people:chukchi]] year begins in autumn. *The Chukchee* gives the autumn month as G̣ɪthaˊ-êˊᵋlhɪn, “autumn month”, also called ɪlv-eiˊñe-yiˊᵋlhɪn, “wild-reindeer rutting month”, and says yawrɪˊna, “in the next year”, of the beginning of the next fall (pp. 51–52). It is the turning of the year that prompts the father's reflection. Autumn carries the whole story: the rut, the readying, the sudden turns of weather; by figure, the season when accounts are settled and the wheat parted from the chaff. |

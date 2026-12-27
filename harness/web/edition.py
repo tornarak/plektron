@@ -1004,7 +1004,7 @@ def _decorate(entry: dict, kind: str, root: Path, index: dict,
         # restart at 1 on every plate, and this list enumerates the text series. A plate
         # `by_plate` fails to locate stays in the pool and its numbers print plain, which
         # is the safe direction. Numbers no rule reaches are hand-keyed in
-        # `edition/figure_numbers.json`, which `by_number` applies.
+        # `rulings/figure_number.md`, which `by_number` applies.
         #
         # `pair` is comma-joined because **a figure is not a box**: some are drawn in
         # two, lettered a and b under one caption (`figures.crop_keys`). `openFigure`

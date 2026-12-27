@@ -123,7 +123,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
     edition/  what is served to a reader, and nothing else — a **layer**, not a
             rank: `#ed` lives in `@resp` and also covers rulings no reader sees.
             Tracked; no rule writes here but the two tools below. `docs/edition.md`.
-            toc/loi/authorities/alphabet/runs/figure_numbers/informants.json — the
+            toc/loi/authorities/alphabet/runs/informants.json — the
               book's apparatus, amended, which is why none of it is `gt/`.
             entities/  the encyclopedia, one file per entity under its class
               (person/, place/ …). An identity is `class:slug`, which is what
@@ -138,8 +138,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
               what `gt/` may not be (`docs/apparatus.md`).
             translations/  a non-English text's English, at `#llm`, by the
               translator agent; `translation check` gates it. `docs/multitext.md`.
-            editorial/  the editor's notes in that English, set inline where
-              each applies; `translation note` writes one. Not annotations.
+              The editor's notes in it are rulings (`translation note`).
             geo/  the atlas — watersheds, language areas, named features,
               coastline. **Derived but tracked**: its sources are outside
               the repo, so a clone cannot rebuild it.
@@ -148,9 +147,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             entity-images.json  the picture ledger, derived but tracked for
               geo/'s reason; tools/entity_images.py writes it.
     config/ what a pass is tuned by, validated at load — zones.json
-            marks.json (lines.json is the workspace's) — and the editor's rulings over
-            one: marks_exempt.json lexicon_extra.txt, `#ed` **rank** but no part
-            of the edition, which is why they sit here and not in it. keying.json
+            marks.json (lines.json is the workspace's) — and lexicon_extra.txt, the
+            words the English check takes on the editor's say. keying.json
             is the notation's tables: the workspace's, with a text's attested
             overrides laid over key by key (`docs/multitext.md`).
     rulings/ judgements about the book, keyed by what each judges, saying who

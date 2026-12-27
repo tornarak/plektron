@@ -35,7 +35,7 @@ from typing import NamedTuple
 from . import layout
 from .atomic import write_atomic
 from .refs import ref_of_line
-from .rulings import DIR, Malformed, check_row, clash, seen_now
+from .rulings import DIR, Malformed, check_row, clash, seen_now, stands
 
 STATUSES = ("proposed", "ratified")
 #: Who may make a row; only a file's may be older (`rulings.MADE_BY`).
@@ -45,7 +45,7 @@ MAKER = re.compile(r"ed|model:[^\s:|]+")
 #: whoever ruled it was shown (`tei blocks`).
 FINGERPRINTED = ("page_join", "line_swap", "note_runover")
 #: The key columns that say where a row stands, not what.
-_PLACES = ("line", "first", "second", "last", "page")
+_PLACES = ("line", "first", "second", "last", "page", "box", "src")
 
 
 class DbError(ValueError):
@@ -163,6 +163,28 @@ across a turn only by this table: the same kind on both pages (`band.md`) and th
 Foot-text with no marker at its head, ruled to be a note running over from the previous page
 and not one whose marker the recognizer dropped. `line` is the note's first; `seen` is a
 fingerprint of it as ruled."""),
+    "as_printed": Table(("line", "form"), (), """\
+# Odd spellings the book does print
+
+`form` stands on `line` just so, however much it looks like a slip: a word the book spells
+two ways, or one quoted in another author's notation. `lexicon conflicts` marks it and
+`tei validate` no longer asks about its lookalikes, on that line alone. `note` says how it
+is known."""),
+    "figure_number": Table(("page", "box"), ("number",), """\
+# Figure numbers a caption cannot give
+
+For a leaf the printer set his own way, where the rule that pairs a picture with its caption
+goes wrong. `box` is a picture's zone in `gt/fig/`; a figure in several boxes has a row for
+each. `number` is the figure's, or `none` for artwork the book numbers nowhere. A number here
+replaces whatever the rule gave it. `note` says what the rule saw."""),
+    "editorial_note": Table(("page", "src", "after"), ("says",), """\
+# The editor's notes in the English
+
+Set inline in a translation, where each applies: `src` is the unit's digest
+(`translation units`), `after` the English the note follows, blank for the unit's end.
+`says` is the note. The editor's own shows as `Ed.`, a model's as `Ed?` until ratified. If a
+revision of the English loses the phrase the note goes to the unit's end, and `translation
+check` lists it."""),
 }
 _SHARED = ("by", "status", "note")
 _ROUND = ("id", "what", "checked_by", "rows_read", "rows_changed", "faults")
@@ -392,13 +414,13 @@ def _parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[s
                 r = dict(zip(cols, cells, strict=True))
                 named, bad = "/".join(key(table, r)), []
                 try:
-                    _name_forms(root, table, r)
+                    name_forms(root, table, r)
                     if why := misplaced(root, table, r):
                         bad.append(why)
                 except ValueError as e:
                     bad.append(str(e))
                 for c in ("gloss", "description", "note"):
-                    if c in r:
+                    if c in r and table != "editorial_note":
                         e = expand(r[c], root)
                         bad += [f"{c}: {w}" for w in e.refused]
                         r[c] = e.text
@@ -414,7 +436,7 @@ def _parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[s
     return rows, errors
 
 
-def _name_forms(root: Path, table: str, r: dict) -> None:
+def name_forms(root: Path, table: str, r: dict) -> None:
     """Make each form a batch's row names by key the form it names."""
     from .names import expand, form, on_line
 
@@ -436,6 +458,21 @@ def _name_forms(root: Path, table: str, r: dict) -> None:
     elif table == "misprint":
         r["printed"] = text(r["printed"], (page, r["line"]))
         r["corrected"] = text(r["corrected"], allowed=r["printed"])
+    elif table == "editorial_note":
+        # Either may quote the English it stands in.
+        english = _unit(root, r)
+        for c in ("after", "says", "note"):
+            if r.get(c):
+                r[c] = text(" ".join(r[c].split()), allowed=english)
+
+
+def _unit(root: Path, r: dict) -> str:
+    """The English an editor's note stands in, as it is now."""
+    from .translation import lookup
+    english = lookup(root, r["page"]) or {}
+    if r["src"] not in english:
+        raise ValueError(f"{r['page']}: no English filed under {r['src']}")
+    return english[r["src"]]
 
 
 def misprint_lines(root: Path, ref: str, printed: str) -> list[dict]:
@@ -465,9 +502,21 @@ def misplaced(root: Path, table: str, r: dict) -> str:
         ref = ref_of_line(line)
         if not ref:
             return f"line {line!r} does not say its page"
+        if line.startswith("fig:") and table != "as_printed":
+            return f"{line}: a caption takes a row of as_printed alone"
         if not line.startswith("fig:") and line not in {
                 x.get("line_id") for x in _page(root, ref)}:
             return f"{ref} has no line {line}"
+    if table == "as_printed" and not stands(root, r["line"], r["form"]):
+        return f"{r['line']} does not print {r['form']}"
+    if table == "figure_number":
+        from .figures import crop_keys, figure_boxes
+        if r["box"] not in {k for f in figure_boxes(r["page"], root) for k in crop_keys(f)}:
+            return f"{r['page']} has no picture box {r['box']}"
+    if table == "editorial_note" and r["after"]:
+        from .translation import end_of
+        if end_of(_unit(root, r), r["after"]) < 0:
+            return f"{r['page']}: {r['after']!r} is not in that unit's English"
     if table == "misprint":
         got = next((x for x in misprint_lines(root, ref_of_line(r["line"]), r["printed"])
                     if x["line"] == r["line"]), None)
@@ -638,14 +687,16 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
     return rep
 
 
-def rule(root: Path, table: str, row: dict, by: str = "ed", commit: bool = True) -> dict:
+def rule(root: Path, table: str, row: dict, by: str = "ed", commit: bool = True,
+         put: bool = True) -> dict:
     """One ruling made or replaced, and its file written: what the commands that rule a
-    single thing do. The row as it now stands, with the one it replaced as `was`."""
+    single thing do. The row as it now stands, with the one it replaced as `was`. Without
+    `put` a row already there is refused, not replaced."""
     k = key(table, row)
     was = next((r for r in read(root, table) if key(table, r) == k), None)
     row = {c: " ".join(unicodedata.normalize("NFD", v).split()).replace("|", "/")
            if c == "note" else unicodedata.normalize("NFD", v) for c, v in row.items()}
-    rep = write(root, {table: [row]}, by, commit=commit, put=True)
+    rep = write(root, {table: [row]}, by, commit=commit, put=put)
     if rep["errors"]:
         raise Malformed("; ".join(rep["errors"]))
     if commit:

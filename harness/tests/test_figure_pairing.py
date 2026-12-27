@@ -6,7 +6,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from conftest import write_captions
+from test_generate import ruled
+
+from harness.rulings import Malformed
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 TEI_NS = "http://www.tei-c.org/ns/1.0"
@@ -217,11 +221,9 @@ def test_a_figure_may_not_carry_a_zone_id(tmp_path):
 # ------------------------------------- the numbers no derivation can supply
 
 
-def _patches(tmp_path: Path, *figs) -> None:
-    import json
-    p = tmp_path / "edition" / "figure_numbers.json"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({"figures": list(figs)}), encoding="utf-8")
+def _patches(tmp_path: Path, *rows: str) -> None:
+    """`page | box | number` rows, each with its note."""
+    ruled(tmp_path, "figure_number", *rows, note="why")
 
 
 def _two_o_six_eight(tmp_path: Path) -> None:
@@ -254,8 +256,7 @@ def test_a_patch_replaces_its_numbers_derived_answer(tmp_path):
     from harness import figures as F
     _two_o_six_eight(tmp_path)
     _patches(tmp_path,
-             {"n": "239", "ref": "2-068", "keys": ["004"], "why": "the lump"},
-             {"n": "240", "ref": "2-068", "keys": ["002"], "why": "the lump"})
+             "2-068 | 002 | 240", "2-068 | 004 | 239")
     idx = F.by_number(tmp_path)
     assert [(h["ref"], h["keys"]) for h in idx["239"]] == [("2-068", ["004"])]
     assert [(h["ref"], h["keys"]) for h in idx["240"]] == [("2-068", ["002"])]
@@ -266,27 +267,27 @@ def test_a_patch_naming_a_zone_the_store_lost_fails_rather_than_goes_stale(
         tmp_path):
     from harness import figures as F
     _two_o_six_eight(tmp_path)
-    _patches(tmp_path,
-             {"n": "240", "ref": "2-068", "keys": ["009"], "why": "the lump"})
+    _patches(tmp_path, "2-068 | 009 | 240")
     assert [b["rule"] for b in F.check_number_patches(tmp_path)] == \
         ["no such picture zone: 009"]
 
 
-def test_a_patch_has_to_say_what_the_rule_saw(tmp_path):
+@pytest.mark.parametrize("rows, note, why", [
+    (["2-068 | 002 | 240"], "", "a note is required"),
+    (["2-068 | 002 | two"], "x", "its figure's number"),
+    (["2-068 | 002 | 240", "3-006 | 001 | 240"], "x", "figure 240 is on 2-068 and 3-006")])
+def test_a_row_that_cannot_stand_is_refused(tmp_path, rows, note, why):
     from harness import figures as F
-    _two_o_six_eight(tmp_path)
-    _patches(tmp_path, {"n": "240", "ref": "2-068", "keys": ["002"]})
-    assert any("no `why`" in b["rule"] for b in F.check_number_patches(tmp_path))
+    ruled(tmp_path, "figure_number", *rows, note=note)
+    with pytest.raises(Malformed, match=why):
+        F.number_patches(tmp_path)
 
 
-def test_two_patches_for_one_number_is_an_error(tmp_path):
+def test_a_figure_in_several_boxes_has_a_row_for_each(tmp_path):
     from harness import figures as F
-    _two_o_six_eight(tmp_path)
-    _patches(tmp_path,
-             {"n": "240", "ref": "2-068", "keys": ["002"], "why": "x"},
-             {"n": "240", "ref": "2-068", "keys": ["004"], "why": "y"})
-    assert any("2 entries patch" in b["rule"]
-               for b in F.check_number_patches(tmp_path))
+    _patches(tmp_path, "1-254 | 001 | 117", "1-254 | 002 | 117")
+    assert [(p["n"], p["keys"]) for p in F.number_patches(tmp_path)] == [
+        ("117", ["001", "002"])]
 
 
 def test_no_patch_table_is_not_an_error(tmp_path):
@@ -305,16 +306,8 @@ def test_a_patch_numbers_the_figure_on_its_own_page(tmp_path):
         ("fig_1-037_002", "GraphicZone-FigDesc", 400, 3020, 1700, 60)])
     _readings(tmp_path, {"1-037|002": "Map showing Ancient Distribution of Tribes. Fig. 1."})
     assert [f["n"] for f in F.figure_boxes("1-037", tmp_path)] == [None]
-    _patches(tmp_path, {"n": "1", "ref": "1-037", "keys": ["001"], "why": "after the title"})
+    _patches(tmp_path, "1-037 | 001 | 1")
     assert [f["n"] for f in F.figure_boxes("1-037", tmp_path)] == ["1"]
-
-
-def _unnumbered(tmp_path: Path, *entries) -> None:
-    import json
-    p = tmp_path / "edition" / "figure_numbers.json"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({"figures": [], "unnumbered": list(entries)}),
-                 encoding="utf-8")
 
 
 def _chart(tmp_path: Path) -> None:
@@ -328,17 +321,16 @@ def test_an_unnumbered_figure_is_an_answer_the_generator_stops_asking(tmp_path):
     from harness.generate import _figures_with_geometry
     _chart(tmp_path)
     assert [f["unnumbered"] for f in _figures_with_geometry("3-006", tmp_path)] == [False]
-    _unnumbered(tmp_path, {"ref": "3-006", "keys": ["001"], "why": "a chart"})
+    _patches(tmp_path, "3-006 | 001 | none")
     assert [f["unnumbered"] for f in _figures_with_geometry("3-006", tmp_path)] == [True]
 
 
-def test_an_unnumbered_entry_is_held_to_a_patchs_terms(tmp_path):
+def test_an_unnumbered_box_that_is_gone_fails_too(tmp_path):
     from harness import figures as F
     _chart(tmp_path)
-    _unnumbered(tmp_path, {"ref": "3-006", "keys": ["001"]},
-                {"ref": "3-006", "keys": ["009"], "why": "a chart"})
+    _patches(tmp_path, "3-006 | 009 | none")
     assert [b["rule"] for b in F.check_number_patches(tmp_path)] == [
-        "an unnumbered entry needs ref, keys and why", "no such picture zone: 009"]
+        "no such picture zone: 009"]
 
 
 def test_the_repositorys_own_patches_hold():

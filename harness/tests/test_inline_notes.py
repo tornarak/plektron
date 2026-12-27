@@ -3,11 +3,16 @@ editor's, in a store of its own, each set where it applies (the editor,
 2026-12-23: locality over the foot)."""
 from __future__ import annotations
 
+import shutil
+
 import pytest
 
 from harness import editorial, tei_html, translation
+from harness import rulings_db as db
 from harness.tests.test_lexicon_tokens import nfd
 from harness.tests.test_translation import FORM, english, store, text
+
+needs_dolt = pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
 
 
 def _english_with(tmp_path, en: str) -> list[dict]:
@@ -47,9 +52,11 @@ def test_a_native_form_in_a_note_does_not_stand_for_the_english(tmp_path):
     assert any(FORM in e and "not in the English verbatim" in e for e in errs)
 
 
+@needs_dolt
 def test_an_editors_note_is_laid_after_its_phrase_and_survives_the_english(tmp_path):
     units = _english_with(tmp_path, "What a marvel, your heart's life.")
     src = units[0]["src"]
+    db.create(tmp_path)
     editorial.add(tmp_path, "1-061", src, "What a marvel", "the year turns in autumn",
                   "ed", commit=True)
     editorial.add(tmp_path, "1-061", src, "", "a model's reading", "model:x",
@@ -62,7 +69,7 @@ def test_an_editors_note_is_laid_after_its_phrase_and_survives_the_english(tmp_p
     units[0]["en"] = "Such a wonder, your heart's life."
     store(tmp_path, units)
     assert translation.lookup_noted(tmp_path, "1-061")[src].endswith(
-        "⟦Ed. ‹What a marvel› the year turns in autumn⟧ ⟦Ed? a model's reading⟧")
+        "⟦Ed? a model's reading⟧ ⟦Ed. ‹What a marvel› the year turns in autumn⟧")
     row = translation.check(tmp_path, "1-061")
     assert row["ed_unplaced"] == [{"src": src, "after": "What a marvel"}]
     assert row["errors"] == []
@@ -106,11 +113,13 @@ def test_a_notes_links_are_explicit_and_checked(tmp_path):
     assert any("[[people:koryak]] resolves to nothing" in e for e in errs)
 
 
+@needs_dolt
 def test_the_view_sets_each_note_in_its_voice(tmp_path):
     page = text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))
     units[0]["en"] = nfd("What a marvel ⟦Tr. Rus. «диво».⟧ your heart's life.")
     store(tmp_path, units)
+    db.create(tmp_path)
     editorial.add(tmp_path, "1-061", units[0]["src"], "your heart's life",
                   "autumn", "ed", commit=True)
     html = tei_html.render(page, translations=translation.lookup_noted(

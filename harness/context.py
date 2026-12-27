@@ -97,7 +97,7 @@ def _figures_on_page(ref: str, root: Path = Path(".")) -> list[dict]:
     **It is the generator's own source.** `figures.figure_boxes` gives both this list and
     the page's `<figure n>`, so `validate` checking one against the other is one witness,
     not two. Never derive the number from the caption here: `figure_boxes` also reads the
-    editor's patches in `edition/figure_numbers.json`.
+    editor's patches in `rulings/figure_number.md`.
 
     `n` is null where the caption prints no number or there is no caption, and neither is
     an error: the build places such a figure by page. Plates restart their numbering, reach

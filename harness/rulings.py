@@ -283,6 +283,25 @@ def seen_now(root: Path, table: str, row: dict) -> str:
     return band_seen([(i, text[i]) for i in ids]) if set(ids) <= set(text) else ""
 
 
+def as_printed(root: Path = Path(".")) -> dict[tuple[str, str], str]:
+    """`{(line @ID, form): note}`: spellings ruled to be what the book prints there."""
+    return {(r["line"], r["form"]): r["note"] for _, r in _stored(root, "as_printed")}
+
+
+def stands(root: Path, line: str, form: str) -> bool:
+    """Does the line, or the caption, still hold the form?"""
+    from .text import book
+    b, ref = book(root), ref_of_line(line)
+    if line.startswith("fig:"):
+        cap = b.captions(ref).get(line.rpartition("/")[2])
+        words = cap["words"] if cap else []
+    else:
+        ids = {r["index"]: r["line_id"] for r in b.lines(ref)} if ref in b.refs else {}
+        words = [w for i, ws in (b.by_line(ref) if ids else ()) if ids.get(i) == line
+                 for w in ws]
+    return form in unicodedata.normalize("NFD", " ".join(w["text"] for w in words))
+
+
 #: Structure patches: a `MainZone-Other` band's table, list, verse or dialogue,
 #: one TEI file each, named by the band's first line `@ID`. Tracked, unlike the pages
 #: beside them in `tei/`.
@@ -523,6 +542,25 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
             raise no(f"ruling {r['ruling']!r} — one of {', '.join(SEAM_RULINGS)}")
         if not r["note"]:
             raise no("a seam ruling overrides the witnesses, so it says why")
+    elif table in ("as_printed", "figure_number", "editorial_note"):
+        if "page" in r:
+            try:
+                r["page"] = norm_ref(r["page"])
+            except ValueError as e:
+                raise no(str(e)) from e
+        if table == "editorial_note":
+            if not (r["src"] and r["says"]):
+                raise no("src and says are required")
+            if set("⟦⟧") & set(r["says"]):
+                raise no("⟦ ⟧ are the note's own frame, not its words")
+        elif not r["note"]:
+            raise no("a note is required: it says how this is known")
+        elif table == "as_printed" and not r["form"]:
+            raise no("the form is required")
+        elif table == "figure_number" and not (
+                r["box"] and re.fullmatch(r"none|\d+", r["number"])):
+            raise no(f"box {r['box']!r} number {r['number']!r} — a box, and its figure's "
+                     "number or `none`")
 
 
 def clash(table: str, rows: list[dict]) -> str:
@@ -531,6 +569,12 @@ def clash(table: str, rows: list[dict]) -> str:
         lines = [r[c] for r in rows for c in ("first", "second")]
         if twice := next((n for n in lines if lines.count(n) > 1), ""):
             return f"line {twice} is transposed twice"
+    if table == "figure_number":
+        pages: dict[str, set[str]] = {}
+        for r in rows:
+            pages.setdefault(r["number"], set()).add(r["page"])
+        if n := next((n for n, on in pages.items() if n != "none" and len(on) > 1), ""):
+            return f"figure {n} is on {' and '.join(sorted(pages[n]))}"
     return ""
 
 
@@ -1107,7 +1151,8 @@ class Consulted:
 DEAD_COSTS = {"hyphen": "report", "note_runover": "report", "language": "report",
               "language_here": "error", "band": "report",
               "page_join": "report", "patch": "report", "misprint": "error",
-              "entity_link": "report", "line_swap": "error"}
+              "entity_link": "report", "line_swap": "error",
+              "as_printed": "report", "figure_number": "error"}
 
 
 def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[dict]]:
@@ -1277,6 +1322,14 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
                          "cost": DEAD_COSTS["line_swap"],
                          "why": used.transpositions_refused.get(
                              key, "the page does not set these two lines")})
+    odd = as_printed(root)
+    rows += [{"kind": "as_printed", "key": f"{line} {form}", "cost": DEAD_COSTS["as_printed"],
+              "why": "the line does not print this form"}
+             for line, form in odd if not stands(root, line, form)]
+    from .figures import check_number_patches
+    rows += [{"kind": "figure_number", "key": f"{b['ref']} {b['box']}",
+              "cost": DEAD_COSTS["figure_number"], "why": b["rule"]}
+             for b in check_number_patches(root)]
     from .rulings_db import FINGERPRINTED, key
     for table in FINGERPRINTED:
         for _, r in _stored(root, table):
@@ -1291,7 +1344,8 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "band": len(ruled_blocks), "page_join": len(ruled_seams),
               "patch": len(ruled_patches), "misprint": len(ruled_errata),
               "entity_link": len(ruled_occurrences),
-              "line_swap": len(ruled_transpositions)}
+              "line_swap": len(ruled_transpositions), "as_printed": len(odd),
+              "figure_number": len(_stored(root, "figure_number"))}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

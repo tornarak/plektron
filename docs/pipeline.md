@@ -178,7 +178,8 @@ construction. The judgements and their keys (formats in `harness/rulings.py`):
   `rulings/entity_link.md` (below);
 - a misprint, and two lines set the wrong way round: `rulings/misprint.md` and
   `rulings/line_swap.md` (`tei erratum`, `tei transpose`), the editor's;
-- an unnumbered figure: its zones, `edition/figure_numbers.json`.
+- a figure its caption does not number: its box, `rulings/figure_number.md`;
+- a spelling that looks like a slip and is not: line and form, `rulings/as_printed.md`.
 
 **Keyed by line, never by zone.** A line's ALTO `@ID` is minted at
 segmentation and no act renumbers or deletes one — an unwanted line is kept

@@ -1,0 +1,15 @@
+# The editor's notes in the English
+
+Set inline in a translation, where each applies: `src` is the unit's digest
+(`translation units`), `after` the English the note follows, blank for the unit's end.
+`says` is the note. The editor's own shows as `Ed.`, a model's as `Ed?` until ratified. If a
+revision of the English loses the phrase the note goes to the unit's end, and `translation
+check` lists it.
+
+| page | src | after | says | by | status | note |
+|---|---|---|---|---|---|---|
+| 1-395 | b644e1d149b85ff3 | Five brothers, two sisters. | Bogoras retells episodes of this story, abridged, in *Chukchee Mythology*, as a man of an Arctic maritime village told them, to show that the language and its tales are much the same across the [[people:chukchi]] country. | model:claude-opus-5-5 | proposed |  |
+| 1-399 | 278cc9c313ff7ed1 | ceased rutting | The rut is over: it is late autumn, the season of sudden blizzards, and the purga takes the southerly Taˊn˙ñɪt by surprise. See the note at the autumn freeze-up, in part IV. | model:claude-opus-5-5 | proposed |  |
+| 1-399 | db28f7f0bf2afb5b | From beyond that sea I will fetch Aivan the strongman | The story seems set on the Pacific coast between the [[river:opuka]] and [[water:kresta-bay]], where [[people:koryak]] and [[people:eskimo]] are both in reach, with thick forest, wintering in the mountains and treacherous weather; the sea is the [[water:bering-strait]], its crossing a hero's exaggeration, or [[water:kresta-bay]]. The tale belongs to the time of the Chukchi–Koryak wars, in the Little Ice Age; whether the ice made the crossing more tractable then is an open question. Aiˊwan also means the [[people:maritime-chukchi]], and may be a name here. It marks a gradient, of having more or fewer reindeer, rather than a people. This Aivan, though, is of another people outright: an [[people:eskimo]] from across the strait, [[people:yupik]], Siberian or American, or American [[people:inupiat]], which the word alone would not say. | model:claude-opus-5-5 | proposed |  |
+| 1-403 | 82e66bf137a1b763 | an iron rope with a thick handle | The one pan-Siberian preoccupation that carries over: metal versions of things. The [[people:yakut]]s’ iron abaahy, made ugly by their constant brawling and their ductility; the Nganasans' copper and iron clans, each with tents of its metal; the [[people:yupik]] shamans' iron sleeping-quarters. The iron rope, a chain perhaps, is prosaic by comparison. | model:claude-opus-5-5 | proposed |  |
+| 1-408 | 40acaf646b9c95fc | He said it at the autumn’s first frost, for that was their former food. | The [[people:chukchi]] year begins in autumn. *The Chukchee* gives the autumn month as G̣ɪthaˊ-êˊᵋlhɪn, “autumn month”, also called ɪlv-eiˊñe-yiˊᵋlhɪn, “wild-reindeer rutting month”, and says yawrɪˊna, “in the next year”, of the beginning of the next fall (pp. 51–52). It is the turning of the year that prompts the father's reflection. Autumn carries the whole story: the rut, the readying, the sudden turns of weather; by figure, the season when accounts are settled and the wheat parted from the chaff. | model:claude-opus-5-5 | proposed |  |

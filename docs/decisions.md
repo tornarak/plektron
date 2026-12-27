@@ -1999,8 +1999,14 @@ against it was listed without its key.
 
 Every judgement about a book stood in some markdown file, ten kinds in nine shapes, some
 with a rank and some without, a gloss column in two of them; most were edited by hand, and
-each batch of readers was merged by hand. They are now eleven tables of one Dolt database,
-keyed by the book and what the row judges. **What two facts depend on decides whether they are one
+each batch of readers was merged by hand. They are now fourteen tables of one Dolt database,
+keyed by the book and what the row judges.
+
+**What goes in is a short answer about a place or a word in the text.** Positions on the
+scan (the ink and paragraph exemptions, a leaf's kind) and long written pieces
+(translations, structure patches, encyclopedia entries) stay files. By that rule the last
+three came in from `config/` and `edition/`: odd spellings the book does print, figure
+numbers no caption gives, and the editor's notes in the English. **What two facts depend on decides whether they are one
 table**: a meaning is the form's, so it has one row a form and is not repeated beside every
 place the form is ruled.
 

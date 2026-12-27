@@ -434,7 +434,7 @@ def by_number(root: Path) -> dict:
     """Printed figure number -> the zones carrying it. The List of Illustrations
     links through this."""
     return _by_number(str(root), stamp(
-        _fig_files(root)))
+        [*_fig_files(root), _ruling(Path(root), "figure_number")]))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -446,7 +446,8 @@ def figure_boxes(ref: str, root: Path) -> tuple:
     """One leaf's figures, with the numbers their captions print. Keyed on that
     leaf's own `gt/fig/` file, so a re-boxed plate moves only its own pages."""
     return _figure_boxes(str(root), ref, stamp(
-        [figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")]))
+        [*(figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")),
+         _ruling(Path(root), "figure_number")]))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -469,7 +470,8 @@ def captions_on(ref: str, root: Path) -> tuple:
     picture; a reference wants the caption that prints its number whether or not
     the pairing kept it. Keyed on the same file, for the same reason."""
     return _captions_on(str(root), ref, stamp(
-        [figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")]))
+        [*(figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")),
+         _ruling(Path(root), "figure_number")]))
 
 
 def loi_run(root: Path) -> dict:
@@ -834,7 +836,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
 
     key = stamp([Path(root) / "edition" / "toc.json",
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
-                 editorial.path_for(Path(root), ref_in(Path(path).stem)),
+                 editorial.path_for(Path(root)),
                  Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root)),
                  *_entity_files(Path(root)), *_dictionary_files(Path(root))])
     page = file_digest(Path(path))

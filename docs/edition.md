@@ -17,10 +17,10 @@ The store holds what is served to a reader, and that is the whole of its
 membership test. It is **not** the set of files carrying `#ed`.
 
 The two look identical until they diverge, and they diverge in one direction
-only: an editor's ruling that never reaches a reader. `config/marks_exempt.json`
+only: an editor's ruling that never reaches a reader. `rulings/as_printed.md`
 rules a keying ambiguity real, `config/lexicon_extra.txt` accounts for a coinage no
 dictionary carries — both are a human's own act, both are `#ed`, and neither is
-anything a reader is shown. They sit with the pass they rule on.
+anything a reader is shown. Neither sits here.
 
 So the rank stays in `@resp`, where a rank belongs and where `validate`
 re-derives it, and the folder is named for what the folder is for. Everything
@@ -1638,7 +1638,7 @@ printed list poses, and each is **omitted rather than guessed** where it cannot.
   links for it. A number resolving to more than one zone still prints plain,
   since choosing among a collision's candidates would invent the answer the
   collision is reporting. **All 302 resolve** — three of them through
-  `edition/figure_numbers.json`, the hand-keyed patch table `docs/apparatus.md`
+  `rulings/figure_number.md`, the table `docs/apparatus.md`
   describes, because the leaves that defeat the derivation are the printer's
   oddities and not rules waiting to be widened. This is emphatically **not** the LoI reconciliation
   `plektron-wbo` defers — it links, and it gates nothing.
@@ -2692,7 +2692,7 @@ lines it occurs on, captions included.
 things follow, both wanted. A form only becomes `ckt` when a ruling says so, so
 an id holding a language would leave every unruled form unaddressable. And
 the book sets one word two ways — `Čeˊwɪn` on 1-042, `Čeˊwin` on 1-052, ruled a
-real ambiguity in `config/marks_exempt.json` — where a headword scheme would have
+real ambiguity in `rulings/as_printed.md` — where a headword scheme would have
 to pick a side, which is exactly what that ruling says not to do. Here they are
 two entries, and `see:` may point one at the other without claiming they are one
 word. The inverse of `see:` is derived at render time, as `contains` is: a
@@ -2795,7 +2795,7 @@ chain, and the variant is glossed by its word's gloss. It is one word set two wa
 not two words meaning the same (`Leˊutti`, `Naˊs˙kut`). It does not say which
 spelling is right: the headword is whichever the book uses most or glosses, and
 the editor's ruling that `Čeˊwɪn` / `Čeˊwin` is a real two-way spelling
-(`config/marks_exempt.json`) stands beside it. The gloss pass asks by word, both
+(`rulings/as_printed.md`) stands beside it. The gloss pass asks by word, both
 spellings' lines under the headword.
 
 **A meaning is `#llm`, whatever its language's row carries.** Nobody proofreads the

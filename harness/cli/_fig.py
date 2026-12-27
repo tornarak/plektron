@@ -281,7 +281,7 @@ def run_check(a) -> int:
     # Re-box a leaf and a hand-keyed figure number may name a zone that is gone.
     patches = F.check_number_patches(a.root)
     if patches:
-        out(a, patches, "figure_numbers.json")
+        out(a, patches, "figure_number")
     return 1 if (patches or any(r["errors"] for r in rows)) else 0
 
 

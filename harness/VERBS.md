@@ -277,7 +277,7 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 
 ### tei generate [REF ...]
 **Does** builds the edition's TEI page into `tei/`, by rule — the join of the stores, which no one edits afterwards (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). Paragraph boundaries from the keyed `MainZone-P`/`MainZone-Continued` labels and from nothing else; `<pb n>` from the running title's folio; each ToC heading the printed folio opens here, and whose title a block prints at its front, marked `<milestone unit n resp="#mz">`; apparatus zones and caption lines dropped; a `DiscardZone` (printed, not transcribed) as `<gap reason="not transcribed" unit="line" quantity="N"/>`, closing the paragraph; `MarginTextZone-Notes` split at its printed markers, each note emitted at the foot with its `@n` and each printed marker in the prose wrapped in `<ref type="note" n resp="#mz">`; figures emitted as `<figure n><figDesc>` where their boxes sit; `MainZone-Quote` → `<quote>`; every ratified `tier1_terms` hit wrapped in place — where `rulings/language.md`, `language_here.md` or an alias rules its language, as `<foreign xml:lang resp><seg resp="#gt">…</seg></foreign>`, the language at its ruling's rank and the adjudicated glyphs at `#gt`, which `validate` re-derives from `gt/ocr/`; where nothing rules it, as `<foreign index="N">…</foreign>`, the language absent; every printed cross-reference marked as `<ref type n cRef resp="#mz">` over the numeral alone.
-**Reads** `gt/ocr/` (its lines in the order they are read), `gt/zones/`, `gt/lines/`, `gt/fig/` (geometry and captions both) — or `llm/`'s copy of the text, zones or figures where the text's manifest publishes them unreviewed — `edition/toc.json`, `edition/authorities.json`, `edition/figure_numbers.json`, `data/opens.json` (the measured opening), the editor's rulings in `rulings/hyphen.md`, `rulings/note_runover.md`, `rulings/band.md`, `rulings/page_join.md`, `rulings/misprint.md`, `rulings/line_swap.md` and `rulings/entity_link.md` (`harness/rulings.py`), `tei/patches/`, the keying rules, the entity and lexicon stores and the rulings database's files (`rulings/language.md`, `language_here.md`, `compound.md`) — every one of them tracked, and no raster.
+**Reads** `gt/ocr/` (its lines in the order they are read), `gt/zones/`, `gt/lines/`, `gt/fig/` (geometry and captions both) — or `llm/`'s copy of the text, zones or figures where the text's manifest publishes them unreviewed — `edition/toc.json`, `edition/authorities.json`, `rulings/figure_number.md`, `data/opens.json` (the measured opening), the editor's rulings in `rulings/hyphen.md`, `rulings/note_runover.md`, `rulings/band.md`, `rulings/page_join.md`, `rulings/misprint.md`, `rulings/line_swap.md` and `rulings/entity_link.md` (`harness/rulings.py`), `tei/patches/`, the keying rules, the entity and lexicon stores and the rulings database's files (`rulings/language.md`, `language_here.md`, `compound.md`) — every one of them tracked, and no raster.
 **Writes** `tei/chukchi-PP-NNN.xml` — derived, gitignored — wherever the page built differs from the file on disk; `written: false, why: unchanged` where it does not.
 **Exit** 1 when any page could not be built, reported `written: false` with the verb that fixes it, the rest still built; 0 otherwise. `--all` is every page with text, so one whose zones are missing is refused by name; zones with no text yet are not asked for.
 **Note** **a full build ends with the rulings it never reached**, under `dead` and `moved` as `tei rulings` lists them: every page was just built, so it adds about a second. They leave the exit code alone, which is the build's; `tei rulings` is the gate. Not listed for named pages, nor where a page could not be built, since what only that page reaches would read as dead.
@@ -381,10 +381,10 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 ```
 
 ### tei rulings
-**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, an occurrence ruling no unlinked hit of its form starts on its line, or one naming an entry for a form inside a longer native name. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
-**Reads** `rulings/hyphen.md`, `rulings/note_runover.md`, `rulings/band.md`, `rulings/page_join.md`, `rulings/misprint.md`, `rulings/line_swap.md`, `rulings/entity_link.md`, `rulings/language.md`, `rulings/language_here.md`, `tei/patches/`, and every store `tei generate` reads.
+**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, a spelling ruled as printed its line no longer prints, a figure number whose box is gone, an occurrence ruling no unlinked hit of its form starts on its line, or one naming an entry for a form inside a longer native name. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
+**Reads** `rulings/hyphen.md`, `rulings/note_runover.md`, `rulings/band.md`, `rulings/page_join.md`, `rulings/misprint.md`, `rulings/line_swap.md`, `rulings/entity_link.md`, `rulings/language.md`, `rulings/language_here.md`, `rulings/as_printed.md`, `rulings/figure_number.md`, `tei/patches/`, and every store `tei generate` reads.
 **Writes** —
-**Exit** 1 on a dead override, erratum or transposition, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
+**Exit** 1 on a dead override, erratum, transposition or figure number, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
 **Note** **the generator is the witness of "applies".** Every generatable page is built in memory with a collector, and a ruling is live where the rule that reads it reached it. A second derivation of the same question here could agree with itself and not with the page. That is also why it takes no refs: a ruling is consulted on whichever page reaches it, and a narrower scope would read live rows as dead.
 **Note** **what a dead row costs decides whether it gates.** A dead hyphen, note or form row applies to nothing, and its question comes back on its own: `lexicon pending` lists the form again, the note comment returns. **A dead override does not ask again — it answers differently**, because lookup falls through to the form table, which is the answer the override was written to correct. That exits 1.
 ```
@@ -1147,7 +1147,7 @@ Opcodes come from difflib over **NFD** text, so a dropped combining mark ranks a
 
 **One row per (fold, form, page), carrying `lines`** — so two rows sharing a fold *are* the conflict, and each says where to go. The row used to be one per fold with the spellings packed into `batch_forms`/`store_forms` and no line numbers at all, which told an adjudicator a word was keyed two ways and left them to grep for it. `source` is `batch` or `store`; a `store` row has no `lines`, because the prior is `(ref, token)` off the ALTO and carries no line — look it up with `harness ocr lines`, and none is invented. `proposal check` still raises **one issue per fold**, since a word keyed two ways is one fault however many places it surfaces.
 
-**No exemption applies here.** A conflict in a proposal is a *reader's* disagreement and `proposal.json` is the record of what they wrote — never rewritten after adjudication, because `edited` is computed against it. Silencing one would delete the measurement. `config/marks_exempt.json` rules on ground truth and is read only by `lexicon conflicts`.
+**No exemption applies here.** A conflict in a proposal is a *reader's* disagreement and `proposal.json` is the record of what they wrote — never rewritten after adjudication, because `edited` is computed against it. Silencing one would delete the measurement. `rulings/as_printed.md` rules on ground truth and is read only by `lexicon conflicts`.
 
 `ratio[]{scope,contrast,position,types,expected_pct,prior_pct,gt_min_pct,gt_max_pct,band_n,outside}` points and never decides. **Types, not tokens** — the marks are lexical, not independent, and a per-character binomial flags 19 page-base cells over 29 already-adjudicated pages (`2-036`'s 10% `ɪ`-share is `Pehiˊttin` ×4). `outside` is a rank against the band, never a p-value.
 
@@ -1668,7 +1668,7 @@ entry.
 **Reads** `edition/lexicon/`. **Writes** `edition/lexicon/<stem>-<hash8>.md`, with `--commit`.
 **Exit** 0, or 1 if the file exists.
 **Note** the name is **not** the key, and nobody chooses it. `handle_key` yields pairs differing only in case (`Aiˊwan`/`aiˊwan` → `Ai'wan`/`ai'wan`), which a case-insensitive filesystem collapses to one file, and keys containing `:`. An address is lowercase and colon-free, and its hash keeps such a pair two files on any disk.
-**Note** `--see` is a pointer and never a claim that two forms are one word. The book sets `Čeˊwɪn` and `Čeˊwin`, and `config/marks_exempt.json` rules that ambiguity real; nothing in this store overrides that ruling.
+**Note** `--see` is a pointer and never a claim that two forms are one word. The book sets `Čeˊwɪn` and `Čeˊwin`, and `rulings/as_printed.md` rules that ambiguity real; nothing in this store overrides that ruling.
 ```
 --see FORM       another form in the store this one points at
 --commit         write it
@@ -1772,7 +1772,7 @@ QUERY...       any substring; several are an OR, and one call is one index
 **Note** **a lookup is recorded on the page it was for.** `counterpart` always logged what it showed; this logged nothing, so a reader's "the lookup found no key" could be neither checked nor disproved (three readers said it in one batch, 2026-11-16). `--for` is the record, and the guard makes it the only way a reader can call the verb.
 **Emits** `scope` (the queries, the floor, `forms_indexed`, the standing `floor` caveat, how many forms could not be keyed, and `native_unmatched`), `matches` (one row per form: `key`, `form`, `count`, `pages`, `refs`, `ambiguous`, `why`), and `context`.
 **Note** **the key is marked ASCII and deliberately not pretty** — `Kuluˊči` is `Kulu'c^i`, `Kavraˊlɪt` is `Kavra'li_t`. A plain-ASCII key would spell the second `kavralit` and teach an `i` that is not there, to a reader who will key it from memory on a later page: `fold` collapses exactly the axes this pass gets wrong most often, dropped U+0323 being the largest single correction class and `i`/`ɪ`/`I` the largest family. So every character the table does not pass through leaves a visible marker, one per glyph, and the key cannot be read back as a spelling. Case passes through — it is legible at any zoom, unlike the dot-below, and lowercasing collided on 11 of the 499 forms.
-**Note** **a word the book spells more than one way yields no key at all**, and a ruling in `config/marks_exempt.json` does not restore it. That ruling says the ambiguity is *real* — the book setting one word two ways rather than a keyer slipping — which is the strongest possible reason to refuse to pick a side. `Čeˊwɪn` (1-042) and `Čeˊwin` (1-052) are the live instance, and 1-042's reader flagged the disagreement rather than harmonizing to the older page's ground truth; a lookup answering with one spelling is a machine for erasing that.
+**Note** **a word the book spells more than one way yields no key at all**, and a ruling in `rulings/as_printed.md` does not restore it. That ruling says the ambiguity is *real* — the book setting one word two ways rather than a keyer slipping — which is the strongest possible reason to refuse to pick a side. `Čeˊwɪn` (1-042) and `Čeˊwin` (1-052) are the live instance, and 1-042's reader flagged the disagreement rather than harmonizing to the older page's ground truth; a lookup answering with one spelling is a machine for erasing that.
 **Note** **the floor counts pages per fold, over all a word's spellings together, and ambiguity is judged before it applies.** Per-form would delete that same instance rather than refuse it — one page each, both below the default — so a floor could hide a conflict. It may withhold a handle from a form the corpus barely attests; it may never do the other thing.
 **Note** the `floor` row is printed on every run because **an empty result is not a corpus-wide negative**: selection requires an inventory glyph, so a native token carrying no mark at all (a bare `c`, `s`, `j`, `x`, `h`) is invisible here by construction. `unkeyable` counts forms carrying something the key table does not reach, an English possessive on a native name among them.
 
@@ -1826,15 +1826,15 @@ FORM...        a keyed form, NFD or not; several are several rows
 
 ### lexicon conflicts
 **Does** one word spelled two ways across ground truth — the corpus-wide, store-side arm of `proposal marks`' `conflict`.
-**Reads** `gt/ocr/`, `config/marks.json`, `config/marks_exempt.json`. **Writes** — **Exit** 0.
+**Reads** `gt/ocr/`, `config/marks.json`, `rulings/as_printed.md`. **Writes** — **Exit** 0.
 ```
 --root --json --toon --pager
 ```
 **Note** rows are **one per (fold, form, page)** and carry `lines`, so a fold is a worklist rather than a notification: the fold is the word with every contrast axis collapsed, and two rows sharing one mean the corpus spells it two ways. `gt/ocr/` and not the `ocr/` view, on the rule that anything publishing a corpus-wide number names the store — through the view every predicted page would contribute, and CATMuS reads 0% of the inventory, so each of its Tier-1 tokens would be a spelling nobody keyed.
 
-**Where the book itself sets a word two ways, the ruling lives in `config/marks_exempt.json`** — a list of `{fold, refs, note}`, and all three are required. Scoped to a fold **and** the pages it was ruled on, never a fold alone: the same word mis-keyed on a page nobody has examined is exactly what this arm is for, and a fold-wide entry would silence it. That is `gt/zones/_ink_exempt.json`'s reasoning — an exemption narrow enough that it cannot hide the next real finding. `note` is required because without one "the tool complained and I made it stop" is indistinguishable from a judgement, and this file is precisely where a wrong call would hide.
+**Where the book itself sets a word two ways, each spelling takes an `as_printed` row** (`ruling add`), and a reason with it. A row is about one line, never a word everywhere: the same word mis-keyed where nobody has looked is exactly what this arm is for.
 
-An exempt row is **kept and flagged** (`exempt: true`, carrying its `note`), never dropped; an entry whose conflict no longer occurs on a page that *was* read reports under `stale_exemptions`. Both halves are the mechanism `zones check` uses for ink bands.
+A row ruled on every line it stands on is **kept and flagged** (`exempt: true`, carrying its `note`), never dropped. A ruling whose line no longer prints its form is `tei rulings`' to list. A caption is a line too, `fig:002`, ruled on as `fig:2-030/002`.
 
 **`proposal marks` consults none of this, deliberately.** A conflict in a proposal is a *reader's* disagreement, and `proposal.json` is a record of what someone wrote — never rewritten after adjudication, because `edited` is computed against it. There is nothing there to silence: the conflict is the measurement. Only a conflict in ground truth is a claim about the corpus, and only that can be ruled on.
 
@@ -1852,10 +1852,10 @@ An exempt row is **kept and flagged** (`exempt: true`, carrying its `note`), nev
 The rulings database, one for the workspace, at `rulings/.dolt` (`harness/rulings_db.py`):
 every judgement about a book that `tei generate` joins, the book in every key, and the
 rounds of agents. Its tables: `language`, `dictionary`, `language_here`, `compound`,
-`entity_link`, `misprint`, `line_swap`, `band`, `hyphen`, `page_join`, `note_runover`; what
-each says is at the head of its file. **Pages and the lexicon are built from its files in
+`entity_link`, `misprint`, `line_swap`, `band`, `hyphen`, `page_join`, `note_runover`,
+`as_printed`, `figure_number`, `editorial_note`; what each says is at the head of its file. **Pages and the lexicon are built from its files in
 git**, a text's `rulings/<table>.md`, which `ruling files --write` brings level at a round's
-end, and `tei seam`, `tei erratum` and `tei transpose` at once for the one they write; only
+end, and `tei seam`, `tei erratum`, `tei transpose` and `translation note` at once for the one they write; only
 `lexicon pending` and a round's `--audit` ask the database.
 
 A row is `proposed`, or `ratified` by the editor, and `by` says who made it. A TABLE is one
@@ -1878,7 +1878,7 @@ or another commit's file: exit 1, until `ruling files` has been told which side 
 ```
 
 ### ruling add FILE...
-**Does** puts a batch in, whole or not at all, `proposed` unless `--by ed`. A FILE is markdown tables, each known by its header: `form | lang | note`; `form | word | gloss | description | note`; `line | form | lang | note`; `form | part | note`; `line | form | entity | note`; `line | printed | corrected | note`; `first | second | note` (two swapped lines); `first | last | kind | seen | note` (a band, as `tei blocks` lists it); `word | ruling | note`, `close`, `keep` or `join`; `page | ruling | note`, `continues`, `resumes` or `fresh`; `line | note` (a note running over). A form is its key and prose takes `{key}` (Conventions). `lang` needs a note quoting the book in straight double quotes; `gloss` is the book's own words; a meaning needs its form's language ruled, here, in the batch or by a ratified alias, and a `word` that has a row and is no spelling itself. A row whose place could not take it is refused: a line the page has not, a misprint its line does not print once, two lines that do not follow each other, an entity with no entry.
+**Does** puts a batch in, whole or not at all, `proposed` unless `--by ed`. A FILE is markdown tables, each known by its header: `form | lang | note`; `form | word | gloss | description | note`; `line | form | lang | note`; `form | part | note`; `line | form | entity | note`; `line | printed | corrected | note`; `first | second | note` (two swapped lines); `first | last | kind | seen | note` (a band, as `tei blocks` lists it); `word | ruling | note`, `close`, `keep` or `join`; `page | ruling | note`, `continues`, `resumes` or `fresh`; `line | note` (a note running over); `line | form | note` (a spelling as printed); `page | box | number | note` (a picture's figure, or `none`); `page | src | after | says | note` (an editor's note). A form is its key and prose takes `{key}` (Conventions). `lang` needs a note quoting the book in straight double quotes; `gloss` is the book's own words; a meaning needs its form's language ruled, here, in the batch or by a ratified alias, and a `word` that has a row and is no spelling itself. A row whose place could not take it is refused: a line the page has not, a misprint its line does not print once, two lines that do not follow each other, an entity with no entry.
 **Reads** the files, the book's text. **Writes** the database, with `--commit`: one commit under the maker's name. **Exit** 0; 1 where any row is refused, and then none is written.
 **Note** the same answer as a row already there is counted `same` and is no error; a description in other words is the same answer, and the first stays. A dictionary row that says nothing yet, there because spellings name it, is filled. A different one is refused with the row that is there. **A page join, a swap and a runover keep a fingerprint of the lines they were ruled on**, `seen`, taken as the row is written; `tei rulings` lists one whose text has changed since, and the same row through `ruling change` says it was looked at again. `elsewhere` lists what another book rules for the same letters: to be looked at, never applied.
 ```
@@ -1902,7 +1902,7 @@ or another commit's file: exit 1, until `ruling files` has been told which side 
 **Does** takes rows out, so that their questions are asked again; the log keeps them. A ratified row goes only `--by ed`, and a word only with the spellings that name it.
 **Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where any row is refused or not there, and then none is taken out.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note
 --by WHO  whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
 --commit  take them out; report otherwise
 --root --json --toon --pager
@@ -1912,7 +1912,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** the editor's yes to rows as they stand; `by` goes on saying who proposed each. Run on the editor's word, never by a dispatched agent.
 **Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where a row is not there, and then none is ratified.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note
 --commit  ratify them; report otherwise
 --root --json --toon --pager
 ```
@@ -1921,7 +1921,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** this book's rows of one table, `row` being the name the other actions take.
 **Reads** the database. **Writes** nothing. **Exit** 0.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note
 --status {proposed,ratified}  only the rows of this status [both]
 --round ID                    only the rows this round put in or changed [all]
 --root --json --toon --pager
@@ -1931,7 +1931,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** everything one row has said, oldest first: when, what was done, the answer, who made it, and the commit's message.
 **Reads** the database's history, which is this machine's alone. **Writes** nothing. **Exit** 0; 2 where there is and was no such row.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note
 --root --json --toon --pager
 ```
 
@@ -2415,7 +2415,7 @@ design is `docs/multitext.md`, "The English translation".
 --marks-only REV   the same, with entity markers reduced to their English on both sides [off]
 --root --json --toon --pager
 ```
-**Note** **inline notes** (the editor, 2026-12-23: locality over the foot). A translator's note is `⟦Tr. …⟧` inside a unit's `en`, after what it is about, and the gate holds it: one line, no stray `⟦ ⟧`, a Cyrillic word only as this page prints it, and a form in the notation only as this page or *The Chukchee* prints it (that book's ratified forms), so a note cites a form and never writes one. The native-form and Cyrillic checks read the English without its notes. **A note's links are explicit**, an entity description's markup and code (`[[class:slug]]`, `*em*`, `edition_ui.inline_html`): the alias rule does not run inside a note, and a `[[…]]` the entity store does not hold is an error, in a translator's note and an editor's alike. An editor's note is never in this file: `translation note` writes it to `edition/editorial/`, and this lists one whose phrase the English has lost (`unplaced`) or whose unit is gone (`orphaned`) — reported, since the note still shows, at the unit's end.
+**Note** **inline notes** (the editor, 2026-12-23: locality over the foot). A translator's note is `⟦Tr. …⟧` inside a unit's `en`, after what it is about, and the gate holds it: one line, no stray `⟦ ⟧`, a Cyrillic word only as this page prints it, and a form in the notation only as this page or *The Chukchee* prints it (that book's ratified forms), so a note cites a form and never writes one. The native-form and Cyrillic checks read the English without its notes. **A note's links are explicit**, an entity description's markup and code (`[[class:slug]]`, `*em*`, `edition_ui.inline_html`): the alias rule does not run inside a note, and a `[[…]]` the entity store does not hold is an error, in a translator's note and an editor's alike. An editor's note is never in this file: `translation note` writes it to the `editorial_note` rulings, and this lists one whose phrase the English has lost (`unplaced`) or whose unit is gone (`orphaned`) — reported, since the note still shows, at the unit's end.
 
 ### translation put PP-NNN [PP-NNN ...]
 **Does** installs a page's draft, `review/PP-NNN/translation.json`, in `edition/translations/`. Each unit's `en` and `note.text` names a form by its key (Conventions), which is made the form; the result is then held to what `translation check` checks. The draft is removed once installed.
@@ -2429,15 +2429,15 @@ design is `docs/multitext.md`, "The English translation".
 ```
 
 ### translation note PP-NNN
-**Does** adds an editor's note to one unit's English, inline after a phrase of it: a row of `edition/editorial/<stem>-PP-NNN.md` (`| src | after | status | by | note |`). The view sets it below the paragraph its phrase is in, quoting the phrase, as **Ed.**, or, a model's draft, marked as awaiting the editor; the translation file is never touched, so no revision of the English drops it. A translator's note is set below its paragraph the same way (the editor, 2026-12-24: inline was too distracting).
-**Reads** `edition/translations/`, `edition/editorial/`. **Writes** `edition/editorial/`, with `--commit`. **Exit** 0; 2 where the unit has no English, the phrase is not in it, or `--by` is neither `ed` nor `model:NAME`.
+**Does** adds an editor's note to one unit's English, inline after a phrase of it: an `editorial_note` row in the rulings database, `ratified` as `ed` and `proposed` as a model; one a place, and a second is refused (`ruling change` replaces it). The view sets it below the paragraph its phrase is in, quoting the phrase, as **Ed.**, or, a model's draft, marked as awaiting the editor; the translation file is never touched, so no revision of the English drops it. A translator's note is set below its paragraph the same way (the editor, 2026-12-24: inline was too distracting).
+**Reads** `edition/translations/`, the rulings database. **Writes** the database and `rulings/editorial_note.md`, with `--commit`. **Exit** 0; 1 where a rulings file was edited by hand (`ruling files`); 2 where the unit has no English, the phrase is not in it, or `--by` is neither `ed` nor `model:NAME`.
 **Note** **`ed` writes `ratified`, a model `proposed`**, as the rulings' tables do; ratifying is changing the word in the file. Not an annotation: those link a page to something outside it, a source or the state of a question. This is the editor's reading of the story, set where it applies.
 ```
 --unit SRC   the unit's digest, as `translation units` gives it
 --after TEXT the English the note follows; it must be in the unit's English now [the unit's end]
 --note TEXT  the note's words
 --by WHO     `ed`, or `model:NAME`
---commit     write edition/editorial/; report otherwise
+--commit     write the database and rulings/editorial_note.md; report otherwise
 --root --json --toon --pager
 ```
 
@@ -2604,7 +2604,7 @@ which asks, or not at all.
 
 ### fig check [PP-NNN ...]
 **Does** the gate. Named pages give their errors, warnings and exemptions in full; `--all` sweeps the store and lists only the pages with something to say.
-**Reads** `gt/fig/` or `mz/fig/` per `--store`, `gt/fig/_rule_exempt.json`, the split lists, `config/zones.json`, `edition/figure_numbers.json`, and each page's raster for its dimensions.
+**Reads** `gt/fig/` or `mz/fig/` per `--store`, `gt/fig/_rule_exempt.json`, the split lists, `config/zones.json`, `rulings/figure_number.md`, and each page's raster for its dimensions.
 **Writes** —
 **Exit** 1 if any page in `gt/` has an **error**, or if the figure-number patch table names a zone the store does not hold; 0 otherwise. Always 0 for `--store mz`, which is measurement.
 ```
@@ -2615,7 +2615,7 @@ PP-NNN...     which pages; several may be given
 ```
 **Note** **four errors, and the list is short on purpose.** A label the store does not declare; a `Shape/Polygon` that is not the rectangle its own bbox claims; a box off the raster; a `ROTATION` that is not a quarter turn or sits on a caption (`bad-turn`). Each is unarguable — nothing could read the first, nothing does read the second, the third describes part of a page that does not exist, and the fourth is a turn the crop cannot draw.
 **Note** everything else is a **warning**: configured in `config/zones.json`, exemptable per page, never gating. `captions-lte-figures` is a fact about *this book* (414 pictures to 395 captions, and every caption-heavy page this store ever held turned out to be a segmentation fault). `picture-overlap` and `tiny-picture` were briefly written as errors, on the zone track's model, and that was importing a rule from a geometry regime that does not apply: zones partition the page and form a chain, so an overlap there is unrepresentable and can be refused, while figures are freely placed — an inset sits inside the frame it insets, two pictures on a plate may abut, and a 14×38 px box is suspicious rather than impossible. Over the migrated store the two produce exactly three findings (`1-189`, `1-334`, `2-085`), every one a real thing to look at and not one a thing the store must refuse to hold.
-**Note** a corpus sweep of `gt/` also checks `edition/figure_numbers.json`, the hand-keyed table for the figures whose number no rule can derive, and for the ones the book numbers nowhere (`docs/apparatus.md`). Each entry names picture zones on a leaf, so it is a claim about *this* store and is verified against it rather than trusted — re-box that leaf and the patch must fail, not go stale.
+**Note** a corpus sweep of `gt/` also checks `rulings/figure_number.md`, the hand-keyed table for the figures whose number no rule can derive, and for the ones the book numbers nowhere (`docs/apparatus.md`). Each entry names picture zones on a leaf, so it is a claim about *this* store and is verified against it rather than trusted — re-box that leaf and the patch must fail, not go stale.
 **Note** an exempted rule **still reports**, flagged, the way the zone track's do — a warning that vanished when excused would leave no way to notice the excuse had outlived its page. An exemption naming a rule the config does not declare is an *error*, since a typo would otherwise excuse nothing while reading as a considered judgement.
 
 ### fig delete PP-NNN ...

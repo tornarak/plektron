@@ -51,7 +51,7 @@ from .detectors import (
     tier2,
 )
 from .keying import Rules
-from .refs import norm_ref
+from .refs import norm_ref, ref_of_line
 
 CONFIG = "config/marks.json"
 
@@ -185,53 +185,6 @@ def stemmer(root: Path = Path(".")) -> Callable[[str], str]:
         base = "".join(c for c in tail if not unicodedata.category(c).startswith("M"))
         return head if head and base and all(c in letters for c in base) else token
     return cut
-
-
-EXEMPT = "config/marks_exempt.json"
-
-
-def exempt_path(root: Path = Path(".")) -> Path:
-    return root / EXEMPT
-
-
-def load_exemptions(root: Path = Path(".")) -> list[dict]:
-    """Folds a human has ruled the book's own inconsistency, scoped to pages.
-
-    The book does set some words two ways: `2-030`'s `neˊlyiᵋ`/`neˊlyɪᵋ`, both read
-    against the raster and both faithful.
-
-    **Scoped to a fold *and* the refs it was ruled on**, never a fold alone, which would
-    silence the same word mis-keyed on a page nobody has examined. **`note` is required**:
-    without one a ruling cannot be told from a silenced complaint. An absent file is no
-    exemptions.
-    """
-    p = exempt_path(root)
-    if not p.exists():
-        return []
-    try:
-        doc = json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        raise MarksConfigError(f"{p}: {e}") from e
-    if not isinstance(doc, list):
-        raise MarksConfigError(f"{p}: must be a list of "
-                               "{fold, refs, note} entries")
-    out = []
-    for e in doc:
-        if not isinstance(e, dict):
-            raise MarksConfigError(f"{p}: entry is not an object: {e!r}")
-        for field in ("fold", "refs", "note"):
-            if not e.get(field):
-                raise MarksConfigError(
-                    f"{p}: an entry is missing '{field}': {e!r}"
-                    + ("  — the reason is the record, and an entry without one "
-                       "cannot be told from a silenced complaint"
-                       if field == "note" else ""))
-        if not isinstance(e["refs"], list):
-            raise MarksConfigError(f"{p}: 'refs' must be a list: {e!r}")
-        out.append({"fold": _nfd(e["fold"]),
-                    "refs": {norm_ref(r) for r in e["refs"]},
-                    "note": e["note"]})
-    return out
 
 
 def _nfd(s: str) -> str:
@@ -780,7 +733,7 @@ def _conflicts(batch: dict, prior: dict, contrasts: list[dict]) -> list[dict]:
         for form, refs in sorted(forms.items()):
             for ref, idxs in sorted(refs.items()):
                 rows.append({"form": nfc(form), "source": "batch", "ref": ref,
-                             "lines": ",".join(sorted(idxs, key=int)),
+                             "lines": ",".join(_in_order(idxs)),
                              "count": len(idxs)})
         for form, refs in sorted(store_forms.items()):
             for ref in sorted(refs):
@@ -794,34 +747,29 @@ def _conflicts(batch: dict, prior: dict, contrasts: list[dict]) -> list[dict]:
     return out
 
 
-def _apply_exemptions(rows: list[dict], exemptions: list[dict]) -> list[dict]:
-    """Mark the ruled rows with their note; never drop them, or a wrong ruling would be
-    invisible."""
+def _in_order(lines: list[str]) -> list[str]:
+    """Line indexes in order, then the captions (`fig:002`), each once."""
+    return sorted(set(lines), key=lambda i: (not i.isdigit(), int(i) if i.isdigit() else 0, i))
+
+
+def _ruled_as_printed(rows: list[dict], root: Path) -> list[dict]:
+    """Mark each row whose every place is ruled what the book prints, with the ruling's
+    note; never drop one, or a wrong ruling would be invisible."""
+    from .rulings import as_printed
+    odd: dict[tuple[str, str], dict[str, str]] = {}
+    for (line, form), note in as_printed(root).items():
+        odd.setdefault((ref_of_line(line), form), {})[line] = note
+    ids: dict[str, dict[str, str]] = {}
     for r in rows:
-        for e in exemptions:
-            if _nfd(r["fold"]) == e["fold"] and r["ref"] in e["refs"]:
-                r["exempt"], r["note"] = True, e["note"]
-                break
-        else:
-            r["exempt"], r["note"] = False, ""
+        ruled = odd.get((r["ref"], _nfd(r["form"])), {})
+        if ruled and r["ref"] not in ids and r["lines"][:1].isdigit():
+            from .text import book
+            ids[r["ref"]] = {str(x["index"]): x["line_id"] for x in book(root).lines(r["ref"])}
+        at = [f"fig:{r['ref']}/{i[4:]}" if i.startswith("fig:") else ids[r["ref"]][i]
+              for i in r["lines"].split(",")] if ruled else []
+        r["exempt"] = bool(ruled) and all(i in ruled for i in at)
+        r["note"] = ruled[at[0]] if r["exempt"] else ""
     return rows
-
-
-def _stale_exemptions(rows: list[dict], exemptions: list[dict],
-                      under_test: set[str]) -> list[dict]:
-    """Entries that matched nothing on a page this run actually looked at.
-
-    Scoped to `under_test`: only a ref that *was* read and does not carry the conflict
-    says the ruling has outlived what it ruled on.
-    """
-    hit = {(_nfd(r["fold"]), r["ref"]) for r in rows}
-    out = []
-    for e in exemptions:
-        live = e["refs"] & under_test
-        if live and not any((e["fold"], r) in hit for r in live):
-            out.append({"fold": unicodedata.normalize("NFC", e["fold"]),
-                        "refs": " ".join(sorted(live)), "note": e["note"]})
-    return out
 
 
 def _rare(batch: dict, prior_tokens: list[str], contrasts: list[dict],
@@ -999,14 +947,12 @@ def gt_conflicts(root: Path = Path("."),
 
     A conflict in a proposal records a **reader's** disagreement; one in `gt/ocr/` is a
     claim about the **corpus**, either a keying slip to repair or the book setting one
-    word two ways. Only the second can be ruled on, in `config/marks_exempt.json`.
+    word two ways. Only the second can be ruled on, in `rulings/as_printed.md`.
 
-    Over `gt/ocr/` alone, never a machine-read page, whose spellings nobody keyed. Exempt
-    rows are **kept and flagged**, never dropped; `stale_exemptions` lists the entries
-    whose conflict does not occur.
+    Over `gt/ocr/` alone, never a machine-read page, whose spellings nobody keyed. Ruled
+    rows are **kept and flagged**, never dropped.
     """
     contrasts = load_config(root)["contrasts"]
-    exemptions = load_exemptions(root)
 
     buckets: dict[str, dict[str, dict[str, list[str]]]] = {}
     read = set()
@@ -1025,17 +971,14 @@ def gt_conflicts(root: Path = Path("."),
             for ref, idxs in sorted(refs.items()):
                 rows.append({"fold": unicodedata.normalize("NFC", key),
                              "form": unicodedata.normalize("NFC", form),
-                             "ref": ref, "lines": ",".join(sorted(idxs, key=int)),
+                             "ref": ref, "lines": ",".join(_in_order(idxs)),
                              "count": len(idxs)})
-    rows = _apply_exemptions(rows, exemptions)
+    rows = _ruled_as_printed(rows, root)
     return {"store": "gt/ocr", "pages_read": len(read),
             "pages_with_a_conflict": len({r["ref"] for r in rows}),
             "folds": len({r["fold"] for r in rows}),
             "exempt_rows": sum(1 for r in rows if r["exempt"]),
-            "conflict": rows,
-            # Scoped to the pages read, not to the pages with a conflict, on which a stale
-            # entry could never be seen.
-            "stale_exemptions": _stale_exemptions(rows, exemptions, read)}
+            "conflict": rows}
 
 
 def page_issues(path: Path, ref: str, root: Path = Path("."),

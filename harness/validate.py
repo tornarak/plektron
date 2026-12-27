@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -1273,6 +1274,13 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
     tier1_spans = 0
     tier1_adopted = 0
     rules = keying.rules(Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
+    odd: Counter[str] = Counter()           # spellings ruled to be the print's own
+    if ctx and ctx.get("root") and ctx.get("page_ref"):
+        from .refs import norm_ref, ref_of_line
+        from .rulings import as_printed
+        page = norm_ref(ctx["page_ref"])
+        odd.update(form for line, form in as_printed(Path(ctx["root"]))
+                   if ref_of_line(line) == page)
     for el in root.iter():
         if not isinstance(el.tag, str):
             continue
@@ -1287,7 +1295,9 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
                 held = _glyph_child(el)
                 tier1_adopted += 1 if (held if held is not None else el).get(
                     "resp") == ADOPTED else 0
-            for ch_ in own_text:
+            as_ruled = odd[own_text.strip()] > 0
+            odd[own_text.strip()] -= as_ruled
+            for ch_ in own_text if not as_ruled else "":
                 if ch_ in rules.lookalike_greps:
                     r.worklist.append(
                         f"[{lang}] <{etree.QName(el).localname}> "
@@ -1921,7 +1931,7 @@ def _rule_figures(root, q, ctx, r: Report) -> None:
     # figure anchored on the wrong page. **Not a second witness to the generator**:
     # `figures_on_page` and its `<figure n>` both come from `figures.figure_boxes`.
     printed = {f["n"] for f in ctx.get("figures_on_page", []) if f["n"]}
-    # Artwork `edition/figure_numbers.json` rules numbered nowhere (`3-006`'s
+    # Artwork `rulings/figure_number.md` rules numbered nowhere (`3-006`'s
     # kinship chart): an answer, not a parse that failed, so it stands bare.
     none_ruled = 0
     if ctx.get("root") and ctx.get("page_ref"):

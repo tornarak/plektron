@@ -9,7 +9,7 @@ the derived half.
 
 **The identity is the exact surface form, NFD, and carries no language.** The book sets
 one word two ways (`Čeˊwɪn` on 1-042, `Čeˊwin` on 1-052, ruled a real ambiguity in
-`config/marks_exempt.json`); these are two entries, and `see:` may point one at the other
+`rulings/as_printed.md`); these are two entries, and `see:` may point one at the other
 without asserting they are one word. A language in the id would leave every form
 `rulings/language.md` has not ruled unaddressable.
 

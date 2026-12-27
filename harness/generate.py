@@ -1645,12 +1645,12 @@ def build(ref: str, root: Path = Path("."),
             fig_at += 1
             n = f["n"]
             if not n and not f["unnumbered"]:
-                # Answered in `edition/figure_numbers.json`: a patch numbers a picture
+                # Answered in `rulings/figure_number.md`: a patch numbers a picture
                 # its caption does not (`1-037`'s map), and `unnumbered` says the book
                 # numbers it nowhere (`3-006`'s and `3-007`'s kinship charts).
                 out.append(
                     '      <!-- figure with no number: no number parsed from this '
-                    'caption in gt/fig/. Number it in edition/figure_numbers.json, '
+                    'caption in gt/fig/. Number it in rulings/figure_number.md (`ruling add`), '
                     'or mark it unnumbered there if the book numbers it nowhere -->')
             attr = f' n="{escape(n)}"' if n else ""
             if f["resp"] != GT_RANK:

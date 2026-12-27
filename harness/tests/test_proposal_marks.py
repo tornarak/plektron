@@ -14,6 +14,8 @@ import unicodedata
 
 import pytest
 from conftest import jesup_rules
+from test_figure_pairing import _fig_alto, _readings
+from test_generate import ruled
 
 from harness.marks import (
     MarksConfigError,
@@ -23,6 +25,7 @@ from harness.marks import (
     marks,
     sites,
 )
+from harness.rulings import Malformed
 
 R = jesup_rules()
 
@@ -65,7 +68,7 @@ def _gt(root, ref, lines):
     d = root / "gt" / "ocr"
     d.mkdir(parents=True, exist_ok=True)
     body = "".join(
-        f'<TextLine ID="l{i}"><String CONTENT="{nfd(t)}"/></TextLine>'
+        f'<TextLine ID="mz_{ref}_l{i}"><String CONTENT="{nfd(t)}"/></TextLine>'
         for i, t in enumerate(lines))
     (d / f"chukchi-{ref}.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>'
@@ -516,10 +519,9 @@ def test_every_cell_is_scalar_so_the_toon_tables_stay_tabular(tmp_path):
 
 # --- the ground-truth arm, and the ruling it can consult ----------------------
 
-def _exempt(root, entries):
-    (root / "config").mkdir(parents=True, exist_ok=True)
-    (root / "config" / "marks_exempt.json").write_text(
-        json.dumps(entries, ensure_ascii=False), encoding="utf-8")
+def _printed_so(root, *rows):
+    """`line | form` rows of `rulings/as_printed.md`."""
+    ruled(root, "as_printed", *rows, note="the book's own (139135f)")
 
 
 def test_gt_conflicts_finds_a_word_the_store_spells_two_ways(tmp_path):
@@ -535,60 +537,63 @@ def test_gt_conflicts_finds_a_word_the_store_spells_two_ways(tmp_path):
     assert all(r["lines"] for r in rep["conflict"]), "every row says where to look"
 
 
-def test_an_exemption_flags_the_row_and_never_hides_it(tmp_path):
+def test_a_ruling_flags_the_row_and_never_hides_it(tmp_path):
     from harness.marks import gt_conflicts
 
     _config(tmp_path)
     _gt(tmp_path, "2-030", ["neˊlyiᵋ", "neˊlyɪᵋ"])
-    _exempt(tmp_path, [{"fold": "neˊlyiᵋ", "refs": ["2-030"],
-                        "note": "the book's own inconsistency (139135f)"}])
+    _printed_so(tmp_path, "mz_2-030_l0 | neˊlyiᵋ", "mz_2-030_l1 | neˊlyɪᵋ")
     rep = gt_conflicts(tmp_path)
     assert len(rep["conflict"]) == 2, "still reported"
     assert rep["exempt_rows"] == 2
     assert all(r["exempt"] and "139135f" in r["note"] for r in rep["conflict"])
-    assert rep["stale_exemptions"] == [], "it is doing its job, not outliving it"
 
 
-def test_an_exemption_does_not_reach_a_page_it_was_not_ruled_on(tmp_path):
-    """A fold-wide entry would silence the word mis-keyed on a page nobody examined."""
+def test_a_ruling_does_not_reach_a_line_it_was_not_made_on(tmp_path):
+    """The same word mis-keyed on a page, or a line, nobody examined is still asked about."""
     from harness.marks import gt_conflicts
 
     _config(tmp_path)
-    _gt(tmp_path, "2-030", ["neˊlyiᵋ", "neˊlyɪᵋ"])
+    _gt(tmp_path, "2-030", ["neˊlyiᵋ", "neˊlyɪᵋ", "neˊlyɪᵋ"])
     _gt(tmp_path, "3-119", ["neˊlyiᵋ", "neˊlyɪᵋ"])
-    _exempt(tmp_path, [{"fold": "neˊlyiᵋ", "refs": ["2-030"], "note": "ruled"}])
+    _printed_so(tmp_path, "mz_2-030_l0 | neˊlyiᵋ", "mz_2-030_l1 | neˊlyɪᵋ")
     rows = gt_conflicts(tmp_path)["conflict"]
-    assert {r["ref"] for r in rows if r["exempt"]} == {"2-030"}
-    assert {r["ref"] for r in rows if not r["exempt"]} == {"3-119"}
+    assert [(r["ref"], unicodedata.normalize("NFD", r["form"])) for r in rows
+            if r["exempt"]] == [("2-030", nfd("neˊlyiᵋ"))]
 
 
-def test_an_exemption_whose_conflict_is_gone_reports_stale(tmp_path):
+def test_a_word_in_a_caption_is_compared_and_ruled_on_too(tmp_path):
+    """2-030's two spellings both stand in one caption, which has no line number."""
     from harness.marks import gt_conflicts
 
     _config(tmp_path)
-    _gt(tmp_path, "2-030", ["neˊlyiᵋ", "neˊlyiᵋ"])       # repaired: one spelling
-    _exempt(tmp_path, [{"fold": "neˊlyiᵋ", "refs": ["2-030"], "note": "ruled"}])
-    rep = gt_conflicts(tmp_path)
-    assert rep["conflict"] == []
-    assert [e["fold"] for e in rep["stale_exemptions"]] == [
-        unicodedata.normalize("NFC", nfd("neˊlyiᵋ"))]
+    _gt(tmp_path, "2-030", ["neˊlyiᵋ"])
+    _fig_alto(tmp_path, "2-030", [
+        ("fig_2-030_001", "GraphicZone", 400, 600, 1700, 1000),
+        ("fig_2-030_002", "GraphicZone-FigDesc", 400, 1620, 1700, 60)])
+    _readings(tmp_path, {"2-030|002": nfd("Fig. 9. neˊlyɪᵋ, neˊlyɪᵋ.")})
+    rows = gt_conflicts(tmp_path)["conflict"]
+    assert sorted(r["lines"] for r in rows) == ["0", "fig:002"]
+    _printed_so(tmp_path, "fig:2-030/002 | neˊlyɪᵋ")
+    assert {r["lines"] for r in gt_conflicts(tmp_path)["conflict"] if r["exempt"]} == {
+        "fig:002"}
 
 
-def test_an_exemption_without_a_reason_is_refused(tmp_path):
-    from harness.marks import MarksConfigError, gt_conflicts
+def test_a_ruling_without_a_reason_is_refused(tmp_path):
+    from harness.marks import gt_conflicts
 
     _config(tmp_path)
     _gt(tmp_path, "2-030", ["neˊlyiᵋ", "neˊlyɪᵋ"])
-    _exempt(tmp_path, [{"fold": "neˊlyiᵋ", "refs": ["2-030"]}])
-    with pytest.raises(MarksConfigError, match="note"):
+    ruled(tmp_path, "as_printed", "mz_2-030_l0 | neˊlyiᵋ")
+    with pytest.raises(Malformed, match="a note is required"):
         gt_conflicts(tmp_path)
 
 
-def test_proposal_marks_never_consults_the_exemptions(tmp_path):
+def test_proposal_marks_never_consults_the_rulings(tmp_path):
     """In a proposal the conflict is the measurement."""
     _config(tmp_path)
     _proposal(tmp_path, "1-001", ["neˊlyiᵋ", "neˊlyɪᵋ"])
-    _exempt(tmp_path, [{"fold": "neˊlyiᵋ", "refs": ["1-001"], "note": "ruled"}])
+    _printed_so(tmp_path, "mz_1-001_l0 | neˊlyiᵋ")
     rows = marks(["1-001"], tmp_path)["conflict"]
     assert rows, "reported regardless of any ruling"
     assert all("exempt" not in r for r in rows), "and not even marked"

@@ -544,3 +544,41 @@ def test_every_key_shown_can_be_typed_back(book):
     assert add(book, UWELEN) == 0
     form, = rows(book, "language")
     assert key_of(form, book) == "Uwe'len"
+
+
+ODD = "| line | form | note |\n| mz_1-020_l1_2 | {} | a cited author's spelling |"
+
+
+def test_an_odd_spelling_is_ruled_where_it_stands(book):
+    """`kin-ĭ-g’un` (3-070) holds a sort no key spells, so it is typed as printed."""
+    odd = nfd("kin-ĭ-g’un")
+    stores(book, "1-020", [("MainZone-P", lines_at(["They are", f"called {odd}; each"]))])
+    assert add(book, ODD.format("Uwe'len")) == 1
+    assert add(book, ODD.format(odd)) == 0
+    assert (one(book, "as_printed")["form"], one(book, "as_printed")["by"]) == (odd, A)
+    assert run(book, "ratify", "as_printed", f"mz_1-020_l1_2/{odd}", "--commit") == 0
+    assert one(book, "as_printed")["status"] == "ratified"
+    assert run(book, "files", "--write", "--commit") == 0
+    assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == []
+    stores(book, "1-020", [("MainZone-P", lines_at(["They are", "called kin; each"]))])
+    assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == ["as_printed"]
+
+
+def test_a_figure_number_needs_a_box_that_is_there(book, monkeypatch):
+    from harness import figures
+    monkeypatch.setattr(figures, "figure_boxes", lambda *_: [{"keys": ["001"]}])
+    monkeypatch.setattr(figures, "crop_keys", lambda f: f["keys"])
+    head = "| page | box | number | note |\n| 1-021 | {} | 12 | below the title |"
+    assert add(book, head.format("009")) == 1
+    assert add(book, head.format("001")) == 0
+    assert one(book, "figure_number")["number"] == "12"
+
+
+def test_an_editors_note_goes_in_with_a_batch(book, monkeypatch):
+    from harness import translation
+    monkeypatch.setattr(translation, "lookup", lambda *_: {"u1": "He went home."})
+    head = "| page | src | after | says | note |\n| 1-021 | u1 | {} | of {{Uwe'len}} | |"
+    assert add(book, head.format("by sled")) == 1
+    assert add(book, head.format("went")) == 0
+    assert one(book, "editorial_note")["says"] == nfd("of Uweˊlen")
+    assert add(book, head.format("went").replace("of {", "in {")) == 1      # one is there

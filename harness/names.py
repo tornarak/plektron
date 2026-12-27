@@ -261,14 +261,16 @@ def _one(name: str, forms: set[str], where: str) -> str:
 
 
 def on_line(root: Path, ref: str, line: str, name: str, printed: bool = False) -> str:
-    """The form `name` names on one line, `line` being its `@ID`, or `fig:` and a caption's
-    zone. A run of words may go on past the line. `printed` reads a corrected word as the
+    """The form `name` names on one line, `line` being its `@ID`, or a caption's zone after
+    `fig:` (`fig:2-030/002`, or `fig:002` on a page in hand). A run of words may go on past the line. `printed` reads a corrected word as the
     print has it."""
     from .text import book
-    b, name = book(root), _bare(name, root)
+    b, whole = book(root), _unbraced(name)
+    # One no key spells (`kin-ĭ-g’un`) is typed whole, and only as this line prints it.
+    name = whole if whole and not key_of(whole, root) else _bare(name, root)
     ref = norm_ref(ref.removeprefix(layout.stem(root) + "-"))
     if line.startswith("fig:"):
-        cap = b.captions(ref).get(line.removeprefix("fig:"))
+        cap = b.captions(ref).get(line.removeprefix("fig:").rpartition("/")[2])
         words = [(line, w) for w in cap["words"]] if cap else []
     else:
         ids = {r["index"]: r["line_id"] for r in b.lines(ref)}

@@ -163,3 +163,26 @@ def test_the_trap_map_is_not_a_lookalike_table():
     table does not, U+0027 among them."""
     assert set(R.tier1_traps) != R.lookalikes
     assert "'" in R.tier1_traps and "'" not in R.lookalikes
+
+
+def test_a_spelling_ruled_as_printed_is_not_asked_about_there(tmp_path):
+    """Nelson's `kin-ĭ-g’un` (3-070); the same mark in a word nobody ruled still is, and so
+    is a second one beyond the ruling."""
+    from test_generate import ruled
+
+    from harness.validate import validate
+    odd = unicodedata.normalize("NFD", "kin-ĭ-g’un")
+    page = tmp_path / "p.xml"
+    page.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><p>' + "".join(
+        f'<foreign xml:lang="ipk" resp="#ed">{w}</foreign>, ' for w in (odd, "g’un", odd))
+        + "</p></body></text></TEI>", encoding="utf-8")
+    ctx = {"page_ref": "3-070", "root": str(tmp_path), "ocr_lines": [], "toc_window": [],
+           "figures_on_page": []}
+
+    def asked():
+        return [w for w in validate(page, ctx).worklist if "U+2019" in w]
+    assert len(asked()) == 3
+    ruled(tmp_path, "as_printed", f"mz_3-070_l1 | {odd}", note="Nelson")
+    assert len(asked()) == 2
+    ruled(tmp_path, "as_printed", f"mz_3-071_l1 | {odd}", note="Nelson")
+    assert len(asked()) == 3

@@ -1726,7 +1726,7 @@ def paired(ref: str, root: Path = Path("."),
     `unpaired_captions` is a FigDesc no picture claimed. It should always be empty, and
     `reconcile` reports it; nothing here refuses.
 
-    **`edition/figure_numbers.json` outranks the geometry.** A patch names which picture a
+    **`rulings/figure_number.md` outranks the geometry.** A patch names which picture a
     printed number belongs to, and the caption printing that number is then that
     picture's (`2-068`).
     """
@@ -1963,7 +1963,7 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
 
     Numbers are strings, as `refs.figure_number` read them off the caption.
 
-    **Then `edition/figure_numbers.json` overrides**, for a page the printer set his own
+    **Then `rulings/figure_number.md` overrides**, for a page the printer set his own
     way: `1-037`'s number after the title, `2-068`'s two pictures above two stacked
     captions. Widening a derivation to admit those would misfire on ordinary leaves. A
     patch **replaces** its number's derived entries, or a corrected number would be
@@ -1982,68 +1982,39 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
 
 
 def number_patches(root: Path = Path(".")) -> list[dict]:
-    """`edition/figure_numbers.json`'s entries, or none if the file is absent.
-
-    An editor's table, not a derivation: each entry says which zones on which leaf a
-    printed figure number names, and `why` records what the rule saw instead.
-    """
-    return _number_table(root).get("figures") or []
+    """The figures `rulings/figure_number.md` numbers: which boxes on which leaf a printed
+    number names, and `why`, what the rule saw instead."""
+    out: dict[str, dict] = {}
+    for r in _numbered(root):
+        if r["number"] != "none":
+            out.setdefault(r["number"], {"n": r["number"], "ref": r["page"], "keys": [],
+                                         "why": r["note"]})["keys"].append(r["box"])
+    return list(out.values())
 
 
 def unnumbered(root: Path = Path(".")) -> list[dict]:
-    """`edition/figure_numbers.json`'s `unnumbered` list: artwork the book numbers
-    nowhere, each entry naming its leaf and zones and saying `why`.
+    """Artwork `rulings/figure_number.md` says the book numbers nowhere, an entry a box.
 
     That is an answer and not a parse that failed, so the generator stops asking about it
     (`3-006`'s kinship charts).
     """
-    return _number_table(root).get("unnumbered") or []
+    return [{"ref": r["page"], "keys": [r["box"]], "why": r["note"]}
+            for r in _numbered(root) if r["number"] == "none"]
 
 
-def _number_table(root: Path) -> dict:
-    p = Path(root) / "edition" / "figure_numbers.json"
-    if not p.exists():
-        return {}
-    return json.loads(p.read_text(encoding="utf-8"))
+def _numbered(root: Path) -> list[dict]:
+    from .rulings import _stored
+    return [r for _, r in _stored(root, "figure_number")]
 
 
 def check_number_patches(root: Path = Path(".")) -> list[dict]:
-    """What is wrong with the patch table, as a list of rows; empty is clean.
-
-    **A patch must fail rather than go stale**: re-boxing its leaf may remove the zone it
-    names, so the zones are checked against the store on every run.
-    """
-    bad = []
-    for p in number_patches(root):
-        n, ref, keys = str(p.get("n", "")), p.get("ref", ""), p.get("keys") or []
-        if not n or not ref or not keys:
-            bad.append({"n": n, "ref": ref, "rule": "n, ref and keys are required"})
-            continue
-        if not str(p.get("why", "")).strip():
-            bad.append({"n": n, "ref": ref, "rule": "no `why`: a patch has to say "
-                                                    "what the rule saw instead"})
-        have = {k for f in figure_boxes(ref, root) for k in crop_keys(f)}
-        missing = [k for k in keys if k not in have]
-        if missing:
-            bad.append({"n": n, "ref": ref,
-                        "rule": f"no such picture zone: {', '.join(missing)}"})
-    seen: dict[str, int] = {}
-    for p in number_patches(root):
-        seen[str(p.get("n", ""))] = seen.get(str(p.get("n", "")), 0) + 1
-    bad += [{"n": n, "ref": "", "rule": f"{c} entries patch this number"}
-            for n, c in sorted(seen.items()) if c > 1]
-    for u in unnumbered(root):
-        ref, keys = u.get("ref", ""), u.get("keys") or []
-        if not ref or not keys or not str(u.get("why", "")).strip():
-            bad.append({"n": "", "ref": ref,
-                        "rule": "an unnumbered entry needs ref, keys and why"})
-            continue
-        have = {k for f in figure_boxes(ref, root) for k in crop_keys(f)}
-        missing = [k for k in keys if k not in have]
-        if missing:
-            bad.append({"n": "", "ref": ref,
-                        "rule": f"no such picture zone: {', '.join(missing)}"})
-    return bad
+    """The rows whose box is gone: re-boxing a leaf may remove it, so **a row fails rather
+    than going stale**."""
+    have = {ref: {k for f in figure_boxes(ref, root) for k in crop_keys(f)}
+            for ref in {r["page"] for r in _numbered(root)}}
+    return [{"n": r["number"], "ref": r["page"], "box": r["box"],
+             "rule": f"no such picture zone: {r['box']}"}
+            for r in _numbered(root) if r["box"] not in have[r["page"]]]
 
 
 def _match_key(s: str) -> str:

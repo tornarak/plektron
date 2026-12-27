@@ -29,13 +29,13 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `llm/ocr/` `llm/zones/` `llm/fig/` | published unreviewed, under the manifest's `*_publish` rulings only, and never ground truth (`readings.py`). Tracked | `ocr publish`, `zones publish`, `leaf publish` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
-| `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked, written out of the database and never edited; the workspace's holds `round.md` | `ruling files --write --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit` |
+| `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked, written out of the database and never edited; the workspace's holds `round.md` | `ruling files --write --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, `translation note --commit` |
 | `rulings/.dolt` | the rulings database, the workspace's (`rulings_db.py`). Not in git; the files above are, and pages are built from those | `ruling add --commit`, `ruling change --commit`, `ruling withdraw --commit`, `ruling ratify --commit`, `ruling files --load --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
 | `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
-| `edition/translations/` `edition/editorial/` | a non-English text's English at `#llm`, and the editor's notes in it | the translator agent, `translation note --commit` |
-| `edition/` | the book's apparatus, amended and so no part of `gt/`: `edition/toc.json` `edition/loi.json` `edition/authorities.json` `edition/alphabet.json` `edition/runs.json` `edition/figure_numbers.json` `edition/chapter_images.json`, and for a text of recorded folklore `edition/informants.json` | by hand |
-| `config/` | what a pass is tuned by — `config/zones.json` `config/lines.json` (the workspace's, `layout.shared`) `config/marks.json`, validated at load — and the editor's rulings over one, `config/marks_exempt.json` `config/lexicon_extra.txt`, which are `#ed` rank and no part of the edition | by hand |
+| `edition/translations/` | a non-English text's English at `#llm` | the translator agent |
+| `edition/` | the book's apparatus, amended and so no part of `gt/`: `edition/toc.json` `edition/loi.json` `edition/authorities.json` `edition/alphabet.json` `edition/runs.json` `edition/chapter_images.json`, and for a text of recorded folklore `edition/informants.json` | by hand |
+| `config/` | what a pass is tuned by — `config/zones.json` `config/lines.json` (the workspace's, `layout.shared`) `config/marks.json`, validated at load — and the words the English check takes on the editor's say, `config/lexicon_extra.txt` | by hand |
 | `data/` | nothing authored: `data/pdf_images.json`, `data/_migrated.json` and `data/opens.json` are machine receipts, `data/tei_all.rng` the vendored TEI schema | `scans extract --commit`, `zones opens --commit`, and not by hand |
 | `edition/page-img/` | an editor's own version of a whole leaf, `edition/fig-img/`'s doctrine one level up. Resolved by `edition_ui.leaf_source`, **reading view only and ruled leaves only** (any `LEAF_KINDS` member, not `map` alone). **Derived but tracked**, `edition/geo/`'s split: `1-361`'s master is ChaiNNer work no script here rebuilds | by hand |
 | `mz/page-img/` | what a leaf is *delivered* as — an anti-aliased linework PNG over a colour JPEG at a third scale, Mixed Raster Content. Derived and gitignored, `tei/`'s pages' disposition; `edition_ui.leaf_layers` returns both or neither | `tools/build_leaf_layers.py` |
@@ -477,7 +477,7 @@ than leaving it stale in front of a reader; a settled hyphen or an erratum does 
 source must stand verbatim in its English. `translation check` gates it;
 `docs/multitext.md` owns the design.
 
-**`editorial.py`** — the editor's notes in that English, `edition/editorial/`,
+**`editorial.py`** — the editor's notes in that English, the `editorial_note` rulings,
 laid in after a phrase of the unit when the page is drawn, ranked as the rulings
 are. A note whose phrase the English has lost sets at the unit's end and `check`
 lists it `unplaced`. `translation note` writes one.

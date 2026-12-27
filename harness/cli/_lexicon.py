@@ -2,7 +2,7 @@
 
 **The reports** are frequency arms over restored ground truth in `gt/ocr/`, plus
 `glosses`, which reads `tei/`. They are report-only and exit 0. `conflicts` is the only
-one that consults a *ruling*, `config/marks_exempt.json`; it is not beside `proposal
+one that consults a *ruling*, `rulings/as_printed.md`; it is not beside `proposal
 marks` because what may be exempted is the corpus's spelling, never a reader's.
 
 **The store** is `new` / `check` / `show` / `ratify` / `link`, over `edition/lexicon/`.
@@ -89,10 +89,9 @@ def register(cli):
             "of `proposal marks`' conflict check, corpus-wide. Rows are one per "
             "(fold, form, page) and carry the line numbers, so a fold is a "
             "worklist rather than a notification. Where the book itself sets a "
-            "word two ways, a ruling goes in config/marks_exempt.json scoped to "
-            "the fold and the pages it was read on; a ruled row still appears, "
-            "flagged and carrying its reason, and an entry whose conflict no "
-            "longer occurs reports as stale. Nothing here is exempted in "
+            "word two ways, each spelling takes an `as_printed` row for its "
+            "line (`ruling add`); a row ruled on every line it stands on still "
+            "appears, flagged and carrying its reason. Nothing here is exempted in "
             "`proposal marks`: a proposal records what a reader wrote, and that "
             "is the measurement rather than a defect to silence")
 
@@ -122,7 +121,7 @@ def register(cli):
                "substring of the key, the fold, the form or the key's bare "
                "reduction, so `kulu` finds it. **A word the book spells more than "
                "one way yields no key at all**, and a ruling in "
-               "config/marks_exempt.json does not restore it: that ruling says the "
+               "rulings/as_printed.md does not restore it: that ruling says the "
                "ambiguity is real. The key is what a reader writes in braces for "
                "`proposal set` to expand. Reports; never gates"
                "\n\nQUERY: any substring; several are an OR, and a page's whole "
