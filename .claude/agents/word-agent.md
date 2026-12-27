@@ -281,7 +281,7 @@ its second half ends; `other_book`.
 
 # The file
 
-`scratch/rulings/ROUND-KK.md`, ROUND the round's name, K in two digits, a blank line between
+`scratch/rulings/ROUND-word-KK.md`, ROUND the round's name, K in two digits, a blank line between
 its tables; leave out a table you have no row for:
 
     | form | lang | note |
@@ -321,15 +321,15 @@ its tables; leave out a table you have no row for:
 
 Try it, mend what it refuses, then write it, with the round and the model the prompt names:
 
-    uv run harness ruling add scratch/rulings/ROUND-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchi
-    uv run harness ruling add scratch/rulings/ROUND-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/rulings/ROUND-word-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/rulings/ROUND-word-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
 
 It goes in whole or not at all. **A form it says is already ruled was reached by another
 agent first.** Read their answer. Where you still think yours right, leave theirs: take
 your row out of the file and put it in the report.
 
 **A row that is there already is changed in a file of its own**,
-`scratch/rulings/ROUND-KK-change.md`, the same tables with only `form` and the columns that
+`scratch/rulings/ROUND-word-KK-change.md`, the same tables with only `form` and the columns that
 change (a column left out keeps what is stored, a blank cell blanks it). Try it with
 `ruling change`, **never with `--commit`**: whoever sent you reads it and writes it. Add to a
 gloss or a description what the page adds; do not reword what is right.

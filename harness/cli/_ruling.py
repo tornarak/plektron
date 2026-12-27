@@ -2,6 +2,7 @@
 where it is kept (`harness/rulings_db.py`)."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import click
@@ -193,10 +194,24 @@ def run_list(a) -> int:
     return 0
 
 
+def _quoted(sql: str) -> str:
+    """The query with each `{key}` a string of SQL's, whether or not it was written as one,
+    and an apostrophe doubled in a key, as SQL has it, single."""
+    out, inside = [], False
+    for part in re.split(r"(\{[^}]*\})", sql):
+        if part.startswith("{") and part.endswith("}"):
+            key = part.replace("''", "'")
+            out.append(key if inside else f"'{key}'")
+        else:
+            inside ^= part.count("'") % 2 == 1
+            out.append(part)
+    return "".join(out)
+
+
 def run_query(a) -> int:
     # Only a form needs the book's words read, which takes seconds.
     plain = a.sql.isascii() and "{" not in a.sql
-    out(a, db.query(a.root, a.sql if plain else prose(a, a.sql, "SQL")))
+    out(a, db.query(a.root, a.sql if plain else prose(a, _quoted(a.sql), "SQL")))
     return 0
 
 

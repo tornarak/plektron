@@ -204,3 +204,30 @@ def test_a_sweep_looks_for_a_change_once_and_not_once_a_page(tmp_path, monkeypat
     else:
         getattr(rulings, sweep)(tmp_path, refs)
     assert len(looks) <= 3, len(looks)
+
+
+@pytest.mark.parametrize("printed, corrected", [("rien", "rein"), ("riein", "rein")])
+def test_whether_a_broken_misprint_is_one_word_is_asked_of_the_correction(
+        tmp_path, printed, corrected):
+    """`rien-` / `deer`: the book has `reindeer`, never `riendeer`."""
+    stores(tmp_path, "1-047", [("MainZone-P", lines_at(["the reindeer ran home."]))])
+    texts = [f"they drove the {printed}-", "deer away."]
+    line = _page(tmp_path, texts).lines(REF)[0]["line_id"]
+    assert f"{printed}-deer" in _words(Book(tmp_path).page(REF))
+    ruled(tmp_path, "misprint", f"{line} | {printed} | {corrected}", by="model:x")
+    book = Book(tmp_path)
+    page = book.page(REF)
+    w = next(w for w in page["blocks"][0]["words"] if w["text"] == "reindeer")
+    assert w["sic"] == f"{printed}deer" and page["refused"] == []
+    assert unaccounted(page, raw_lines(REF, tmp_path)) == []
+    assert any(f"{printed}deer" in t for _, rows in book.rows(REF)[0] for _, t in rows)
+
+
+def test_a_corrected_misprint_is_the_books_words_too(tmp_path):
+    from harness.rulings import _book_text, unprinted
+    line = _page(tmp_path, ["a village on Cape Vezhnev"]).lines(REF)[0]["line_id"]
+    ruled(tmp_path, "misprint", f"{line} | Vezhnev | Dezhnev", by="model:x")
+    book = _book_text(tmp_path)
+    assert not unprinted("village on Cape Dezhnev", book)
+    assert not unprinted("village on Cape Vezhnev", book)
+    assert unprinted("village on Cape Bezhnev", book)

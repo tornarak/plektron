@@ -1487,6 +1487,17 @@ def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "",
     RULED[d] = rulings_db.Copy(b"", {**(was.rows if was else {}), (table, stem(root)): got}, [])
 
 
+def test_the_compounds_are_the_named_books_wherever_the_command_is_run(tmp_path, monkeypatch):
+    """The word list it asks once read the rulings of the folder it was run in."""
+    from harness import detectors, rulings
+    page(tmp_path, "1-021", [("MainZone-P", lines_at([nfd("the keˊlᴇ-husband")]))])
+    asked = []
+    real = detectors._base_lexicon
+    monkeypatch.setattr(detectors, "_base_lexicon", lambda root: asked.append(root) or real(root))
+    monkeypatch.setattr(detectors, "_ruled_english", lambda root: pytest.fail("asks the rulings"))
+    assert len(rulings.compound_candidates(tmp_path, ["1-021"])) == 1 and asked == [tmp_path]
+
+
 def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
     """`keˊlᴇ-husband` is one printed token and half English; a row of
     `rulings/compound` names the English half. A `none` row records a

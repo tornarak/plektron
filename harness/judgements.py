@@ -182,6 +182,15 @@ def is_native(printed: str, rec: dict, root: Path) -> bool:
             or bool(words & set(_nfd(rec.get("native") or "").split())))
 
 
+def whole_word(printed: str, corrected: str, text: str) -> tuple[str, str]:
+    """A misprint without the hyphen that breaks its word at the line's end: that is no part
+    of the word, and goes once the word is closed."""
+    p, c = _nfd(printed), _nfd(corrected)
+    if p[:-1] and p.endswith("-") and c.endswith("-") and _nfd(text).rstrip().endswith(p):
+        return p[:-1], c[:-1]
+    return p, c
+
+
 def keeps_a_mark(form: str, text: str) -> bool:
     """Is it kept only for the mark that ends its line (`were,`)? That answers
     `reading check`, and is no odd spelling."""
@@ -211,13 +220,15 @@ def rulings(ref: str, root: Path, ids: dict[int, str]) -> tuple[dict[str, list[d
         at = ids[i]
         for printed, corrected in (rec.get("misprint") or {}).items():
             if not is_native(printed, rec, root):
-                row("misprint", line=at, printed=_nfd(printed), corrected=_nfd(corrected))
+                p, c = whole_word(printed, corrected, rec.get("text") or "")
+                row("misprint", line=at, printed=p, corrected=c)
         for form, why in (rec.get("as_printed") or {}).items():
             f = _nfd(form)
             if keeps_a_mark(f, rec.get("text") or "") or seen.get((i, f)) is False:
                 continue
+            agrees, f = seen.get((i, f)), _as_the_text_has_it(root, at, f, rec.get("text") or "")
             row("as_printed", line=at, form=f, note=why)
-            if seen.get((i, f)):
+            if agrees:
                 agreed.add((at, f))
         if rec.get("swapped") and (after := ids.get(int(rec["swapped"]))):
             row("line_swap", first=at, second=after)
@@ -229,6 +240,19 @@ def rulings(ref: str, root: Path, ids: dict[int, str]) -> tuple[dict[str, list[d
                 row("language_here", line=at, form=_nfd(form), lang=code,
                     note="the page names this language for it here")
     return out, agreed
+
+
+def _as_the_text_has_it(root: Path, at: str, form: str, text: str) -> str:
+    """A kept word the line breaks, which the reader wrote closed, with its hyphen where the
+    text keeps that: `Peˊqulñeiˊ` for `Peˊqul-` / `ñeiˊ`."""
+    from .detectors import EDGE_PUNCT
+    from .rulings import stands
+    half = (_nfd(text).split() or [""])[-1].lstrip(EDGE_PUNCT)
+    if len(half) > 1 and half.endswith("-") and form.startswith(half[:-1]) and not stands(
+            root, at, form):
+        kept = half + form[len(half) - 1:]
+        return kept if stands(root, at, kept) else form
+    return form
 
 
 def _another(root: Path, form: str, code: str) -> bool:

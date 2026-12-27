@@ -1883,7 +1883,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 ```
 
 ### ruling query SQL
-**Does** answers one SQL `select` over the rulings of every book, so that one exact question need not load a table: `select l.book, l.lang, count(*) n from language l left join dictionary d using (book, form) where d.form is null group by 1, 2`. The tables are those above, their columns the ones `ruling about` gives, with `book` (a text's stem) before them. A form is written `'{key}'` and answered by its key, in the columns `form`, `word`, `part` and `printed`.
+**Does** answers one SQL `select` over the rulings of every book, so that one exact question need not load a table: `select l.book, l.lang, count(*) n from language l left join dictionary d using (book, form) where d.form is null group by 1, 2`. The tables are those above, their columns the ones `ruling about` gives, with `book` (a text's stem) before them. A form is written `{key}`, quoted or not, and answered by its key, in the columns `form`, `word`, `part` and `printed`.
 **Reads** a copy of the database, so nothing it is asked can change the rulings. **Writes** nothing. **Exit** 0; 2 where it is no `select`, or no SQL.
 ```
 --root --json --toon --pager

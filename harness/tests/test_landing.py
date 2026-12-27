@@ -11,7 +11,7 @@ from harness import rulings as R
 from harness import rulings_db as db
 from harness.accept import accept, land, to_land
 from harness.cli import main
-from harness.doubts import answer, asked
+from harness.doubts import answer, asked, rule
 from harness.generate import build
 from harness.tests.test_doubts import second
 from harness.tests.test_lookup import nfd
@@ -60,6 +60,20 @@ def test_an_ordinary_misprint_goes_in_as_the_readers_and_shows(root):
     assert go(root) == {"landed": {}, "left": []}
 
 
+def test_a_misprint_in_a_word_the_line_breaks_is_kept_without_the_hyphen(root):
+    """The hyphen goes when the word closes; a row holding it would then match nothing."""
+    say(root, 1, text="a plian-", misprint={"plian-": "plain-"})
+    assert go(root)["landed"] == {"misprint": 1}
+    row, = db.read(root, "misprint")
+    assert (row["printed"], row["corrected"]) == ("plian", "plain")
+    assert [(q["ask"], q["form"], q["other"]) for q in asked(REF, root)] == [
+        ("misprint", "plian", "plain")]
+    rule(REF, 1, root, "plian- => plain-", meant=False, commit=True)
+    assert asked(REF, root) == []
+    row, = db.read(root, "misprint")
+    assert (row["printed"], row["review"]) == ("plian", "ed")
+
+
 def test_a_misprint_in_a_native_word_waits(root):
     say(root, 0, misprint={UWELEN: nfd("Uwaˊlen")})
     assert go(root)["landed"] == {}
@@ -78,6 +92,17 @@ def test_a_kept_word_counts_once_a_second_reader_read_the_same(root):
     row, = db.read(root, "as_printed")
     assert row["review"] == f"{M}/blind"
     assert R.meant(root, REF) == {"plian"}
+
+
+def test_a_kept_word_the_line_breaks_goes_in_as_the_text_has_it(root):
+    """A native word keeps its hyphen; the reader writes the word closed."""
+    say(root, 3, text=nfd("on the “Peˊqul-"),
+        resolved=nfd("Peˊqul-: U+02CA after e"),
+        as_printed={nfd("Peˊqulñeiˊ"): "a stress on each half"})
+    say(root, 4, text=nfd("ñeiˊ there"), resolved=nfd("ñeiˊ: U+0303 on n, U+02CA after i"))
+    assert go(root) == {"landed": {"as_printed": 1}, "left": []}
+    row, = db.read(root, "as_printed")
+    assert (row["line"], row["form"]) == (at(3), nfd("Peˊqul-ñeiˊ"))
 
 
 def test_a_word_two_readers_read_differently_makes_no_row(root):

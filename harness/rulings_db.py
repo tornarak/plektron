@@ -350,7 +350,8 @@ def _dolt(d: Path, *args: str, text: str | None = None) -> str:
 def _run(d: Path, *args: str, text: str | None = None) -> str:
     try:
         got = subprocess.run(["dolt", *args], cwd=d, input=text, text=True,
-                             encoding="utf-8", capture_output=True, check=False, env=_ENV)
+                             encoding="utf-8", errors="replace",    # it cuts a letter in an error
+                             capture_output=True, check=False, env=_ENV)
     except FileNotFoundError:
         raise DbError("the rulings are in a Dolt database, and `dolt` is not installed: "
                       "https://docs.dolthub.com") from None
@@ -1089,7 +1090,8 @@ def withdraw_row(root: Path, table: str, r: dict, by: str) -> None:
 
 
 def _unbraced(s: str) -> str:
-    return s.replace("{", "").replace("}", "")
+    """A row's name as it is stored: no braces, and NFD however it was typed."""
+    return unicodedata.normalize("NFD", s.replace("{", "").replace("}", ""))
 
 
 def named(root: Path, table: str, rows: list[dict]) -> list[dict]:

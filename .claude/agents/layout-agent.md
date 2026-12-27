@@ -98,7 +98,7 @@ goes in the report.
 
 # The file
 
-`scratch/rulings/ROUND-KK.md`, ROUND the round's name and K the number the prompt gives, in
+`scratch/rulings/ROUND-layout-KK.md`, ROUND the round's name and K the number the prompt gives, in
 two digits; a blank line between its tables, and no table you have no row for:
 
     | first | last | kind | seen | note |
@@ -124,8 +124,8 @@ two digits; a blank line between its tables, and no table you have no row for:
 
 Try it, mend what it refuses, then write it, with the round and the model the prompt names:
 
-    uv run harness ruling add scratch/rulings/ROUND-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchi
-    uv run harness ruling add scratch/rulings/ROUND-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/rulings/ROUND-layout-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/rulings/ROUND-layout-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
 
 It goes in whole or not at all. A row it says is already ruled was reached by another agent
 first: take yours out, and where you think theirs wrong say so in the report. Then run the

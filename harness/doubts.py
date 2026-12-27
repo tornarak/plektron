@@ -15,7 +15,7 @@ import unicodedata
 from pathlib import Path
 
 from . import keying
-from .judgements import is_native, keeps_a_mark
+from .judgements import is_native, keeps_a_mark, whole_word
 from .proposal_check import _said, _value
 from .readings import text_source
 from .refs import norm_ref
@@ -55,8 +55,9 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
             ask("read twice", d["line"], d["first"], second=d["second"])
     ruled = _ruled(ref, root)
     for i, rec in lines.items():
-        for printed, corrected in (rec.get("misprint") or {}).items():
-            if (i, _nfd(printed)) not in ruled:
+        for said in (rec.get("misprint") or {}).items():
+            printed, corrected = whole_word(*said, rec.get("text") or "")
+            if (i, printed) not in ruled:
                 native = is_native(printed, rec, root)
                 ask("native misprint" if native else "misprint", i, printed, other=corrected)
     return sorted(out, key=lambda q: (ASKS.index(q["ask"]), int(q["line"])))
@@ -194,9 +195,11 @@ def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = ""
     theirs; `form => why`, with `meant`, an `as_printed` one, and takes a misprint row back."""
     from . import rulings_db as db
     ref = norm_ref(ref)
-    line_id = page_line(ref, line, root)["line_id"]
-    out = []
+    rec = page_line(ref, line, root)
+    line_id, out = rec["line_id"], []
     for left, right in _said(said, "as_printed" if meant else "misprint", root).items():
+        if not meant:
+            left, right = whole_word(left, right, rec.get("text") or "")
         old, new = ("misprint", "as_printed") if meant else ("as_printed", "misprint")
         col = {"misprint": "printed", "as_printed": "form"}[old]
         gone = [r for r in db.stored(root, old) if (r["line"], r[col]) == (line_id, left)]

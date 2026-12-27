@@ -95,8 +95,9 @@ EXPECTED_ABSENT = {
     "gt/zones/_ink_cache.json",
     # An agent's own batch, in git-ignored scratch.
     "scratch/pages",
-    "scratch/rulings/ROUND-KK.md",
-    "scratch/rulings/ROUND-KK-change.md",
+    "scratch/rulings/ROUND-layout-KK.md",
+    "scratch/rulings/ROUND-word-KK.md",
+    "scratch/rulings/ROUND-word-KK-change.md",
     # Retired: the store of generated drafts (`docs/decisions.md`, "The TEI is a
     # join") and the collation contract.
     "mz/tei",

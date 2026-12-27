@@ -353,13 +353,29 @@ class Book:
         cuts = w.pop("cuts", None)
         if not cuts:
             return None
-        row = self._row(w["text"])
-        ruled = {_fold(w["text"]): self.ruled[row]} if row else None
-        w["text"], (v,) = resolve_break_hyphens(
-            w["text"], cuts, ref, self.census, self.words, rules=self.rules,
-            ruled=ruled)
+        asked, at = self._meant(w, ref, cuts)
+        row = self._row(asked)
+        ruled = {_fold(asked): self.ruled[row]} if row else None
+        whole, (v,) = resolve_break_hyphens(
+            asked, at, ref, self.census, self.words, rules=self.rules, ruled=ruled)
+        if whole != asked:
+            w["text"] = "".join(c for i, c in enumerate(w["text"]) if i not in cuts)
         w["join"] = v["verdict"]
         return v
+
+    def _meant(self, w: dict, ref: str, cuts: list[int]) -> tuple[str, list[int]]:
+        """The broken word with its misprint put right, and where its hyphens are in it:
+        whether `пастой-чиво` is one word is known of `настойчиво`. The print stays."""
+        text = w["text"]
+        for (_, line, printed), e in self.errata.get(ref, ()):
+            if line not in {p[0] for p in w.get("at", ())} or text.count(printed) != 1:
+                continue
+            lo = text.index(printed)
+            hi, longer = lo + len(printed), len(e.corrected) - len(printed)
+            if not longer or not any(lo <= c < hi for c in cuts):
+                text = text[:lo] + e.corrected + text[hi:]
+                cuts = [c + longer * (c >= hi) for c in cuts]
+        return (text, cuts) if all(text[c:c + 1] == "-" for c in cuts) else (w["text"], cuts)
 
     def _row(self, token: str) -> str | None:
         """The `rulings/hyphen` row for a broken word: its own, else its stem's, so a ruling

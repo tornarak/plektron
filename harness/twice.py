@@ -129,7 +129,10 @@ def take(root: Path, store: str = "mz/ocr") -> list[dict]:
                 why = str(e)
         out.append({"ref": ref, "state": "being read" if why else "read twice", "why": why})
     if out and not any(r["why"] for r in out):
-        shutil.rmtree(_top(copy, root))             # links and all; nothing they point at
+        top = _top(copy, root)
+        shutil.rmtree(top)                          # links and all; nothing they point at
+        if workspace_root(root):
+            top.parent.rmdir()
     return out
 
 

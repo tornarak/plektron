@@ -6,6 +6,7 @@ import json
 import shutil
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -842,3 +843,23 @@ def test_one_row_of_a_kind_is_not_taken_out_alone(book, capsys):
     names = [f"text/{r['name']}" for r in db.read(book, "reference_pattern")]
     assert run(book, "withdraw", "reference_pattern", *names, "--by", A, "--commit") == 0
     assert "text" not in rulings.reference_patterns(book)
+
+
+@pytest.mark.parametrize("sql,made", [
+    ("form = {Ta'n*n~i_t}", "form = '{Ta'n*n~i_t}'"),
+    ("form = '{Ta'n*n~i_t}'", "form = '{Ta'n*n~i_t}'"),
+    ("form = '{Ta''n*n~i_t}' or note like '%{a'b}%'", "form = '{Ta'n*n~i_t}' or note like '%{a'b}%'"),
+    ("note = 'it''s' and form in ({a'b}, {c})", "note = 'it''s' and form in ('{a'b}', '{c}')")])
+def test_a_key_in_a_query_is_a_string_however_it_is_written(sql, made):
+    from harness.cli._ruling import _quoted
+    assert _quoted(sql) == made
+
+
+def test_a_row_is_named_in_either_unicode_form(book):
+    form = nfd("Uweˊlёn")
+    assert unicodedata.normalize("NFC", form) != form
+    db.write(book, {"language": [{"form": form, "lang": "ckt", "note": "a village"}]}, "ed")
+    assert run(book, "log", "language", unicodedata.normalize("NFC", form)) == 0
+    assert run(book, "withdraw", "language", unicodedata.normalize("NFC", form),
+               "--by", "ed", "--commit") == 0
+    assert db.read(book, "language") == []

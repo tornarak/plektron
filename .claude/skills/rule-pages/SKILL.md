@@ -22,7 +22,8 @@ For the pages just accepted, or `--all`:
 
 ## Dispatch
 
-One round, both kinds at once: neither reads the other's rows.
+One round, both kinds at once: neither reads the other's rows. A round is one book's, and its
+name says which: the agents' files are named after it.
 
     uv run harness ruling round ROUND --what "…" --root ROOT
 
@@ -43,7 +44,7 @@ available, the session is older than the file: ask the editor to restart it.
 
 Look at every `und`, every row on one place, each `word` that ties two spellings, and a
 sample of the rest against the page (`text show`). Put right what is wrong (`ruling change`),
-write each `ROUND-KK-change.md` you agree with, then mark the round read
+write each `ROUND-word-KK-change.md` you agree with, then mark the round read
 (`ruling review --round ROUND`), all `--by model:NAME`, yours. Your reading is no
 ratification: the rows stay `#llm` until the editor says yes.
 

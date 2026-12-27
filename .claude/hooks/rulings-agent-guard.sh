@@ -50,7 +50,7 @@ case "$TOOL" in
       *..*) ;;
       "$CLAUDE_PROJECT_DIR"/scratch/rulings/*.md|scratch/rulings/*.md) allow "rulings agent writing its batch" ;;
     esac
-    echo "Blocked: you write your batch, scratch/rulings/ROUND-KK.md, and nothing else. It goes into the database with 'uv run harness ruling add', which checks it first. An error in the text or the zones goes in your report." >&2
+    echo "Blocked: you write your batch, scratch/rulings/ROUND-$WHO-KK.md, and nothing else. It goes into the database with 'uv run harness ruling add', which checks it first. An error in the text or the zones goes in your report." >&2
     exit 2 ;;
 esac
 
@@ -91,7 +91,7 @@ if printf '%s' "$COMMAND" | grep -qE "^uv run harness $VERBS( |\$)"; then
   case "$COMMAND" in
     *--commit*)
       printf '%s' "$COMMAND" | grep -qE '^uv run harness ruling add ' \
-        || { echo "Blocked: --commit is yours only on 'ruling add'. A change to a row that is there goes in ROUND-KK-change.md, tried without --commit; whoever sent you writes it." >&2; exit 2; } ;;
+        || { echo "Blocked: --commit is yours only on 'ruling add'. A change to a row that is there goes in ROUND-$WHO-KK-change.md, tried without --commit; whoever sent you writes it." >&2; exit 2; } ;;
   esac
   allow "rulings agent running a verb from its closed surface"
 fi

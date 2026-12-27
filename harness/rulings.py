@@ -738,9 +738,9 @@ def compound_candidates(root: Path, refs: list[str], tick=None) -> list[dict]:
     a verdict**: Chukchi has `ran`, `Ot`, `not`, `kama`, and a reading decides.
     `{form, count, english, refs}`."""
     from .context import tier1_terms
-    from .detectors import _lexicon
+    from .detectors import _base_lexicon
 
-    lex, ruled = _lexicon(), compounds(root)
+    lex, ruled = _base_lexicon(root), compounds(root)
     acc: dict[str, dict] = {}
     for done, ref in enumerate(refs, 1):
         if tick is not None:
@@ -941,17 +941,25 @@ def _book_text(root: Path) -> tuple[str, str, str]:
     """The book's text, every page, as one string three times: lines joined by a
     space; with a line-end hyphen closed; and with it kept and the space dropped
     (`entrance-` / `room`) — so a quote is found whichever way the reader rejoined a
-    broken word. Normalized by `_norm`, casefolding included: a quote begun
+    broken word. A page with misprints stands twice, as printed and as corrected. Normalized by `_norm`, casefolding included: a quote begun
     mid-sentence with its first word's case changed is not a misquotation."""
     from .lines import page_lines
     from .readings import text_refs, text_source
     spaced, closed, kept = [], [], []
+    wrong: dict[str, list[tuple[str, str]]] = {}
+    for (_, line, printed), e in errata(root).items():
+        wrong.setdefault(line, []).append((printed, e.corrected))
     for ref in text_refs(root):
-        lines = [r.get("text") or ""
-                 for r in page_lines(text_source(ref, root)[0], root, ref=ref)]
-        spaced.append(" ".join(lines))
-        closed.append(re.sub(r"-\s+(?=\S)", "", " ".join(lines)))
-        kept.append(re.sub(r"-\s+(?=\S)", "-", " ".join(lines)))
+        recs = list(page_lines(text_source(ref, root)[0], root, ref=ref))
+        lines, right = [r.get("text") or "" for r in recs], []
+        for r, text in zip(recs, lines, strict=True):
+            for printed, corrected in wrong.get(r["line_id"], ()):
+                text = text.replace(printed, corrected)
+            right.append(text)
+        for page in (lines, right) if right != lines else (lines,):
+            spaced.append(" ".join(page))
+            closed.append(re.sub(r"-\s+(?=\S)", "", " ".join(page)))
+            kept.append(re.sub(r"-\s+(?=\S)", "-", " ".join(page)))
     return tuple(_norm(" ".join(t)) for t in (spaced, closed, kept))
 
 
