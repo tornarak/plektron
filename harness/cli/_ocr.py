@@ -4,8 +4,8 @@
 (`DEFAULT_STORE_NAME`). A closed set and never a free path, which is how a check ends up
 compared against its own input.
 
-Writes name `gt/ocr/` explicitly, under `--commit`: `restore`, and the repairs to
-a restored page's lines (`split`, `move`, `box`). A line the segmenter dropped is
+Writes name `gt/ocr/` explicitly, under `--commit`: the repairs to a finished page's
+lines (`split`, `move`, `box`). A line the segmenter dropped is
 given a box by a human in `edit`, into `gt/lines/`: geometry only, folded over
 whichever store answers for the page.
 """
@@ -50,8 +50,8 @@ STORE_HELP = ("which store to read: 'gt' is what a human has been through, 'mz' 
               "what the recognizer read")
 STORES = {"gt": "gt/ocr", "mz": "mz/ocr"}
 # **The default follows the lifecycle, not the census.** These verbs are used while a page
-# has *only* a machine reading, and `gt/ocr/` is the loop's output; `restore` takes
-# `mz/ocr/` as its skeleton. `--store gt` points one at ratified text, for a revision or for
+# has *only* a machine reading, and `accept` takes `mz/ocr/`
+# as its skeleton. `--store gt` points one at ratified text, for a revision or for
 # crops off ground truth. That a finished corpus is all in `gt/` is no reason to change it.
 DEFAULT_STORE_NAME = "mz"
 OUT_HELP =("write the images somewhere other than the page's own review/PP-NNN/ "

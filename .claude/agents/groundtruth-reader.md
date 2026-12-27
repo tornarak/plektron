@@ -1,6 +1,6 @@
 ---
 name: groundtruth-reader
-description: Reads one page of Bogoras, *The Chukchee*, off the raster into a line-keyed reading proposal at review/PP-NNN/proposal.json. Stops there — adjudication and restore are a human's. Takes its page off the queue `harness reading queue` writes.
+description: Reads one page of Bogoras, *The Chukchee*, off the raster into a line-keyed reading proposal at review/PP-NNN/proposal.json. Stops there — putting it into the text is not its job. Takes its page off the queue `harness reading queue` writes.
 tools: Bash, Read, Write, Edit, Glob
 model: sonnet
 memory: project
@@ -470,7 +470,7 @@ separates them; only the licence does.
 
 **The list is closed and enforced as such.** The workspace's `config/keying.json`
 holds it as `mark_license`; `harness corpus normalize` exits 1, `tei validate`
-raises an ERROR and `reading restore` refuses to write on a violation. No tool
+raises an ERROR and `reading accept` refuses to write on a violation. No tool
 rewrites one — choosing the intended glyph is the editor's act. So a breve above a
 dotless i-form is **ĭ**, never ɪ̆; further bases are licensed only on attestation
 the editor has stamped. *Attested:* `1-074` `Am-g̣roˊkĭ`; `1-073` `Neǰ-` ×3

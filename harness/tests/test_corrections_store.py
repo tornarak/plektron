@@ -64,7 +64,7 @@ def test_the_id_carries_its_provenance_and_where_it_was_found(root):
 
 
 def test_a_line_has_exactly_one_string(root):
-    """`restore` refuses a TextLine with any other count."""
+    """`accept` refuses a TextLine with any other count."""
     corr.save_lines("1-048", [BOX], root)
     for tl in etree.parse(str(corr.lines_path("1-048", root))).iter("{*}TextLine"):
         assert len(tl.findall("{*}String")) == 1

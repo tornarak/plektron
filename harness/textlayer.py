@@ -6,8 +6,7 @@ writes.
 
 **Carried, not trusted.** Another engine inferred the glyphs from a raster, so the file
 says `kind: model` and names the PDF as that model's checkpoint, by path and digest.
-Nothing here promotes a glyph: the page reaches `gt/ocr/` only through `reading review` and
-`reading restore`, like a kraken page.
+Nothing here promotes a glyph: a page is read and accepted like a kraken page.
 
 **The rows are rebuilt by rule.** The layer's own "lines" can be fragments of a baseline
 (three on one row of printed p. 144 in copy A). `rows` joins them, and its threshold is

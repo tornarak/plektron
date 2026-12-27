@@ -1,7 +1,6 @@
 """A decision says what its `gt/ocr/` line says — as a gate over the tree, not a verb.
 
-`restore` writes `gt/ocr/` from `decision.json`, and a revision restore writes it
-again from the same file, so the two are one reading in two files. In November two
+`reading answer` writes both, so the two are one reading in two files. In November two
 commits corrected 23 lines in `gt/ocr/` and none in their decisions (`cdc3af7b`,
 `d7aa647a`). Every one would have been undone by the next restore of its page, and
 nothing said so for seven weeks: the drift has no symptom until the restore that
@@ -58,7 +57,6 @@ def test_a_key_naming_no_line_is_drift(tmp_path):
 
 
 def test_a_line_the_decision_does_not_name_is_no_drift(tmp_path):
-    """Under `prose_stands` a decision holds only what a human ruled on."""
     _page(tmp_path, ["one", "two"], {1: "two"})
     assert decision_drift(REF, tmp_path) == []
 
@@ -85,10 +83,9 @@ def test_every_decision_in_the_tree_says_what_gt_says(root):
     assert refs, f"{root.name}: no decisions found — the walk reached nothing"
     rows = [row for r in refs for row in decision_drift(r, root)]
     assert not rows, (
-        f"{len(rows)} decision(s) differ from gt/ocr/, and the next revision "
-        "restore of their page writes the decision back: "
+        f"{len(rows)} decision(s) differ from gt/ocr/: "
         + "; ".join(f"{r['ref']}:{r['line']} {r['decision']!r} ≠ {r['gt']!r}"
                     for r in rows[:6])
-        + ". `harness reading check --text --all` lists them. Restore the page if the "
-        "decision is the later act; `--commit` if gt/ocr/ is."
+        + ". `harness reading check --text --all` lists them. `reading answer` where "
+        "the decision is right; `--commit` if gt/ocr/ is."
     )

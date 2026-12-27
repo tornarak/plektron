@@ -26,8 +26,8 @@ that page; *every* job leaning the same way points at the prompt or the keying s
 **Everything here is measurement and exits 0.** An outlier is a page to re-read, never a
 page to correct by ratio.
 
-**The prior is leave-one-out, unconditionally.** After `restore`, a page's ground truth
-*is* the adjudicated descendant of its own proposal, so a prior holding the page under
+**The prior is leave-one-out, unconditionally.** A checked page's text
+*is* the descendant of its own proposal, so a prior holding the page under
 test would compare a proposal against its own output.
 """
 from __future__ import annotations
@@ -890,8 +890,7 @@ def marks(refs: list[str], root: Path = Path("."), decisions: bool = False,
           tick: Callable | None = None) -> dict:
     """Character-distribution check over a batch of proposals. Never gates.
 
-    `decisions=True` reads `decision.json` instead, the last state before `restore`
-    writes. See the module docstring for the four arms and the leave-one-out prior.
+    `decisions=True` reads `decision.json` instead, the editor's answers. See the module docstring for the four arms and the leave-one-out prior.
     """
     cfg = load_config(root)
     contrasts = cfg["contrasts"]
@@ -1001,8 +1000,8 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
     rest. Empty when the config is absent, so `reading check` still runs the checks that
     do not need it; a malformed one raises, or it would read as a clean page.
 
-    **`cohort` is the leave-one-out set, and must be the whole batch**: after `restore`
-    every sibling is in `gt/ocr/`, so a form two readers of one pass introduced
+    **`cohort` is the leave-one-out set, and must be the whole batch**: every
+    sibling may be in the text by now, so a form two readers of one pass introduced
     (`Yaˊyaq`, 3-129 and 3-130) would come back as this page's prior. Defaults to
     `{ref}`, right for a single page.
 

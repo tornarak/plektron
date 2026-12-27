@@ -1911,6 +1911,11 @@ alongside. What holds a page back is an open question of `reading check`'s: 99 c
 no scan had gone into finished pages past a check that asked and did not insist. Zones and
 figures keep their rulings, and the paragraph below is about those.
 
+**And no page of lines to sign off.** `reading review`, `reading restore` and the
+*Materials*' `prose_stands` are gone. A line rises by `reading answer`, one at a time, to
+`#ed` on that line and no other, and a finished page is corrected the same way. The pages
+in `gt/ocr/` stay as they are, those read under `prose_stands` included.
+
 **`undecided` is not `pass`.** Forty clean lines are consistent with a 9% error rate.
 Publishing goes on while the sample is undecided, because the pages say what they are.
 

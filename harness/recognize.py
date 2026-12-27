@@ -3,8 +3,8 @@
     gt/ocr/     what a human has been through. Tracked.
     mz/ocr/     what the models emitted. Derived, ignored.
 
-**This module writes `mz/ocr/` and never the ground truth.** Only `restore` writes
-`gt/ocr/`, from an adjudicated `decision.json`.
+**This module writes `mz/ocr/` and never the ground truth.** A page's text is
+`reading accept`'s to write, and the editor's answers'.
 
 ## Bare lines, and no zones at all
 
@@ -341,7 +341,7 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
             device=dev), ident="harness-ocr-predict-text"),
     ]
     # **`sub_line_segmentation=False` because this store must be shaped like `gt/ocr/`**,
-    # one `<String CONTENT>` per `TextLine`: `restore` copies this skeleton into it. The
+    # one `<String CONTENT>` per `TextLine`: `accept` copies this skeleton. The
     # default, True, writes a `<String>` per word and a `<Glyph>` per character.
     xml = serialization.serialize(
         dataclasses.replace(bound, lines=records),
@@ -715,8 +715,8 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         # Counted from the store, to compare with what `ketos compile` reports. Empty
         # lines are excluded because `--skip-empty-lines` is kraken's default.
         #
-        # **`src: "corr"` lines are counted apart and do not train**: until a `restore`
-        # lays a correction into `gt/ocr/`, `page_lines` appends it at read time and it is
+        # **`src: "corr"` lines are counted apart and do not train**: until its text
+        # is laid into `gt/ocr/`, `page_lines` appends it at read time and it is
         # *not* in the ALTO `ketos compile` reads.
         for rec in page_lines(alto_for(ref, root, GTDIR), root, ref):
             text = (rec.get("text") or "").strip()

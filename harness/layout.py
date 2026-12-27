@@ -120,11 +120,6 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
                 and not isinstance(v, bool) and v > 0 for k, v in wmap.items())):
             _refuse(p, f"witness {w['id']!r}: `map` is {{\"PP-NNN\": witness page}}; "
                        f"got {wmap!r}")
-    stands = rec.get("prose_stands")
-    if stands is not None and not (isinstance(stands, str) and stands.strip()):
-        _refuse(p, "`prose_stands` is the editor's ruling that this text's prose may "
-                   "stand on a model's reading, in words, or absent; got "
-                   f"{stands!r}")
     for field, unit in (("zones_publish", "unquestioned pages"),
                         ("figures_publish", "unquestioned leaves with a picture")):
         pub = rec.get(field)
@@ -242,13 +237,6 @@ def hyphen_leads(root: Path) -> bool:
 def reader(root: Path) -> str:
     """The agent this text's reading pass dispatches (`dispatch.reading_tracks`)."""
     return project(root).get("reader", DEFAULT_READER)
-
-
-def prose_stands(root: Path) -> str | None:
-    """The editor's ruling that this text's prose lines may reach `gt/ocr/` on a
-    model's reading, without a decision of their own — or None. Which lines are
-    prose is `detectors.prose_only`'s, under the text's keying rules."""
-    return project(root).get("prose_stands")
 
 
 def zones_publish(root: Path) -> dict | None:

@@ -4,7 +4,7 @@
 last, so a `proposal.json` or `decision.json` already keyed against the page still names
 the same lines. `y_rank` gives the correction its place on the page.
 
-The ref must be passed where the path cannot supply it. `restore` verifies its write by
+The ref must be passed where the path cannot supply it. `accept` verifies its write by
 comparing `page_lines(src)` with `page_lines(tmp)`, and `chukchi-PP-NNN.xml.tmp` parses
 as no ref.
 """
@@ -96,7 +96,7 @@ def test_a_correction_takes_an_index_after_the_altos_last(corrected):
 
 
 def test_several_corrections_take_consecutive_indices(page):
-    """`restore` joins on `range(len(recs))`, so it refuses a page whose indices have
+    """`accept` joins on `range(len(recs))`, so it refuses a page whose indices have
     holes."""
     tmp_path, alto = page
     corr.save_lines("1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340},

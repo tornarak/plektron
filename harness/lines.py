@@ -2,7 +2,7 @@
 
 **Order is presentation; `index` is identity.** `page_lines` returns lines in reading
 order, while `index` is what `proposal.json` and `decision.json` are keyed by and
-`restore` joins on. Anything that renumbers silently mis-maps every adjudicated page.
+`accept` joins on. Anything that renumbers silently mis-maps every adjudicated page.
 
 Three rules keep the join:
 
@@ -311,7 +311,7 @@ def _banded(recs: list[dict]) -> list[dict]:
 
 
 def is_gt_alto(path: Path) -> bool:
-    """Whether `path` is a `gt/ocr/` page (or the temp sibling `restore` writes
+    """Whether `path` is a `gt/ocr/` page (or the temp sibling a write makes
     beside one), whose line order is the file's (`line_order`)."""
     return path.parent.name == "ocr" and path.parent.parent.name == "gt"
 
@@ -333,8 +333,8 @@ def stored_order(recs: list[dict]) -> list[dict]:
 
     A `gt/lines/` correction not yet laid into the file (`src: "corr"`) has no
     place in it, so it takes the one geometry gives: straight after the file line
-    `reading_order` puts before it. That is staging, not a store — the next
-    `restore` lays it into the file, where it stays.
+    `reading_order` puts before it. That is staging, not a store: `reading answer`
+    lays it into the file, where it stays.
     """
     staged = [r for r in recs if r["src"] == "corr"]
     if not staged:
@@ -358,7 +358,7 @@ def renumber(recs: list[dict], gt, ref: str, root: Path) -> list[dict]:
 
     `index` keys the page's `decision.json` and `proposal.json`, and on a page with
     ground truth those are keyed to `gt/ocr/`'s order. So an `mz/` read of it —
-    `reading review`'s and `reading witness`'s default witness — numbers each line by its place
+    `reading witness`'s default witness — numbers each line by its place
     there, and a line the checked page lacks (a caption since moved to `gt/fig/`)
     after every line it holds, where no key names it.
     """
@@ -492,7 +492,7 @@ def _fold_corrections(out: list[dict], root: Path | None, ref: str | None,
     from . import corrections as corr
     if ref is None or page is None:
         return out
-    # A correction a `restore` has already laid into the ALTO is a line of the
+    # A correction already laid into the ALTO is a line of the
     # file now: the fragment is staging, and an id in both is the file's.
     held = {o["line_id"] for o in out}
     recs = [r for r in corr.load_lines(ref, root or Path(".")) if r["id"] not in held]
@@ -501,7 +501,7 @@ def _fold_corrections(out: list[dict], root: Path | None, ref: str | None,
 
     page_zones = zones if zones is not None else _zones_for(ref, root or Path("."))
     aw, ah = float(page.get("WIDTH") or 0), float(page.get("HEIGHT") or 0)
-    # Taken once, since `out` grows in the loop: `restore` refuses a hole in the indices.
+    # Taken once, since `out` grows in the loop: `accept` refuses a hole in the indices.
     base = len(out)
     for j, r in enumerate(recs):
         rw, rh = r["page_w"] or aw, r["page_h"] or ah
@@ -538,11 +538,11 @@ def page_lines(alto_path: Path, root: Path | None = None,
     indices then appear out of sequence in reading order.
 
     **A page's lines are the store's plus `gt/lines/`'s**, and only this decides so. A
-    correction is a box a human drew over ink the segmenter left unboxed; until `restore`
-    lays it into `gt/ocr/` it is appended after the last index with `src: "corr"`.
+    correction is a box a human drew over ink the segmenter left unboxed; until `accept` or
+    `reading answer` lays it into the page it is appended after the last index with `src: "corr"`.
 
     **`ref` and `root` are derived from the path when not given, and the derivation can
-    fail quietly**: no figure marks, no zones, no corrections. `restore` compares a page
+    fail quietly**: no figure marks, no zones, no corrections. `accept` compares a page
     against its `.xml.tmp`, whose stem parses as no ref, so pass `ref` on both sides of
     such a comparison or on neither. A `gt/ocr` or `mz/ocr` path derives `<root>/gt` or
     `<root>/mz` as the root, so pass `root` too.
@@ -572,7 +572,7 @@ def page_lines(alto_path: Path, root: Path | None = None,
         page = tree.getroot().find(".//{*}Page")
         before = len(out)
         # The machine's page of a checked one lacks the lines a human drew, which
-        # `restore` has laid into `gt/ocr/`: they are added here as corrections.
+        # laid into `gt/ocr/` since: they are added here as corrections.
         gt = None if is_gt_alto(alto_path) else _gt_tree(found, at)
         if gt is not None:
             held = {r["line_id"] for r in out}
@@ -1307,7 +1307,7 @@ def write_numbered_page(ref: str, out_path: Path, root: Path,
     """The page raster with every line's ALTO `index` drawn in a left gutter.
 
     The label is the `page_lines` **index**, which `reading sheets`, `reading zoom --only`,
-    `proposal.json` and `restore` all join on, never a position in reading order. So the
+    `proposal.json` and `accept` all join on, never a position in reading order. So the
     numbers may legitimately not be consecutive down the page (docs/segmentation.md).
 
     **The page is banded**, a horizontal rule between neighbours and the number inside its

@@ -12,13 +12,13 @@ from pathlib import Path
 import pytest
 from conftest import write_scan, write_zone_config, write_zones
 from lxml import etree
-from test_mz_to_gt import _mz_page
+from test_accept import _mz_page
 
 from harness import readings as R
 from harness.accept import accept
 from harness.cli import main
+from harness.doubts import answer
 from harness.generate import build
-from harness.review import patch_decisions, restore, save_decisions
 from harness.validate import Report, _rule_provenance
 
 REF = "1-060"
@@ -39,6 +39,13 @@ def _page(root: Path, ref: str = REF, texts=TEXT, flag: int | None = 2) -> None:
     p.write_text(json.dumps({"ref": ref, "lines": lines}), encoding="utf-8")
 
 
+def _checked(root: Path, ref: str = REF) -> None:
+    """The page as one checked whole: its text in `gt/ocr/`."""
+    gt = root / "gt/ocr" / f"chukchi-{ref}.xml"
+    gt.parent.mkdir(parents=True, exist_ok=True)
+    (root / R.LLM_STORE / gt.name).rename(gt)
+
+
 def _accept(root: Path, ref: str = REF) -> dict:
     return accept(ref, root, commit=True)
 
@@ -46,7 +53,7 @@ def _accept(root: Path, ref: str = REF) -> dict:
 def test_an_accepted_page_is_llm_throughout_and_gt_ocr_never_sees_it(tmp_path):
     _page(tmp_path)
     rep = _accept(tmp_path)
-    assert rep["mode"] == "reading" and rep["stood"] == [0, 1, 2]
+    assert rep["read"] == [0, 1, 2]
     assert not (tmp_path / "gt/ocr").exists() or not list((tmp_path / "gt/ocr").iterdir())
     tei, _ = build(REF, tmp_path)
     assert '<body resp="#llm">' in tei and "a plain line of prose" in tei
@@ -64,10 +71,8 @@ def test_a_ruled_form_on_an_unreviewed_page_has_llm_glyphs(tmp_path):
 def test_ground_truth_supersedes_the_reading_and_refuses_another(tmp_path):
     _page(tmp_path)
     _accept(tmp_path)
-    save_decisions(REF, {i: {"text": t} for i, t in enumerate(TEXT)}, tmp_path)
-    restore(REF, tmp_path, "mz/ocr", commit=True)
+    _checked(tmp_path)
     assert R.text_source(REF, tmp_path)[1] == R.GT_RANK
-    assert not (tmp_path / R.LLM_STORE / "chukchi-1-060.xml").exists()
     assert "<body>" in build(REF, tmp_path)[0]
     with pytest.raises(ValueError, match="gt/ocr/ holds this page"):
         _accept(tmp_path)
@@ -81,9 +86,8 @@ def test_validate_holds_the_mark_to_the_store_in_both_directions(tmp_path, have,
     tei, _ = build(REF, tmp_path)
     if have == '<body resp="#llm">':
         tei = tei.replace(have, want)
-    else:                             # restored since, so the page's mark is stale
-        save_decisions(REF, {i: {"text": t} for i, t in enumerate(TEXT)}, tmp_path)
-        restore(REF, tmp_path, "mz/ocr", commit=True)
+    else:                             # checked since, so the page's mark is stale
+        _checked(tmp_path)
     out = tmp_path / "tei" / "chukchi-1-060.xml"
     out.parent.mkdir(exist_ok=True)
     out.write_text(tei, encoding="utf-8")
@@ -93,16 +97,13 @@ def test_validate_holds_the_mark_to_the_store_in_both_directions(tmp_path, have,
     assert any("<body> says" in e for e in r.errors)
 
 
-def test_a_human_ruling_is_laid_over_the_reading_and_leaves_the_page_llm(tmp_path):
-    """A save of listed lines is partial: it rules those and claims no other."""
+def test_an_answer_is_laid_over_the_reading_and_leaves_the_page_llm(tmp_path):
     _page(tmp_path)
-    patch_decisions([{"ref": REF, "index": 2, "prior": TEXT[2],
-                      "text": "a settled line", "note": "read"}], tmp_path)
-    assert 2 not in _accept(tmp_path)["stood"]
+    _accept(tmp_path)
+    answer(REF, 2, tmp_path, text="a settled line", commit=True)
+    assert _accept(tmp_path)["answered"] == [2]
     tei, _ = build(REF, tmp_path)
     assert "a settled line" in tei and '<body resp="#llm">' in tei
-    with pytest.raises(ValueError, match="has not been reviewed whole"):
-        restore(REF, tmp_path, "mz/ocr")
 
 
 def _line_text(root: Path, i: int, text: str, ref: str = REF, **fields) -> None:
@@ -120,7 +121,7 @@ def test_a_question_of_the_checks_left_open_holds_the_page(tmp_path):
         _accept(tmp_path)
     assert R.text_refs(tmp_path) == []
     _line_text(tmp_path, 1, "machine 1 of prose,", as_printed={"prose,": "a comma"})
-    assert _accept(tmp_path)["stood"] == [0, 1, 2]
+    assert _accept(tmp_path)["read"] == [0, 1, 2]
 
 
 def test_accepting_a_page_again_does_not_touch_an_unchanged_file(tmp_path):

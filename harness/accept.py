@@ -5,17 +5,24 @@ attestation names `gt/ocr/`, and would cite a model's reading in there as checke
 
 **Nothing waits for a human, and nothing goes in with a question open.** `reading check`
 asks a reader about a comma the draft lacks, a new word near a known one, a word changed
-from the draft; a page whose reader has not answered is refused, by line. A line a human
-has ruled on is laid over the reading.
+from the draft; a page whose reader has not answered is refused, by line. A line the editor
+has answered for (`doubts.answer`) is laid over the reading.
 """
 from __future__ import annotations
 
+import unicodedata
 from collections.abc import Collection
 from pathlib import Path
 
-from .paths import all_refs, page_refs_under, proposal_path
-from .readings import GT_STORE
-from .refs import norm_ref
+from lxml import etree
+
+from . import keying
+from .atomic import tmp_for
+from .line_order import lay_out
+from .lines import alto_for_lines, missing_print, page_lines
+from .paths import all_refs, page_refs_under, proposal_path, stem_for
+from .readings import GT_STORE, LLM_STORE
+from .refs import DISCARD_ZONES, norm_ref
 
 
 def waiting(root: Path = Path(".")) -> list[str]:
@@ -37,20 +44,114 @@ def questions(ref: str, root: Path = Path("."), cohort: Collection[str] = (),
 
 def accept(ref: str, root: Path = Path("."), store: str = "mz/ocr", commit: bool = False,
            cohort: Collection[str] = (), **indexes) -> dict:
-    """Lay this page's reading into `llm/ocr/`: `review.restore`'s report, with `written`,
-    which is False where the page already said exactly this. Raises where the page may not
-    go in, naming the lines."""
-    from .review import restore
+    """Lay this page's reading into `llm/ocr/`: `_lay`'s report. Raises where the page may
+    not go in, naming the lines."""
     ref = norm_ref(ref)
-    if not proposal_path(ref, root).exists():
-        raise ValueError(f"{ref}: no reading to accept: review/{ref}/proposal.json is "
-                         "not there")
     # The page's own refusals first: a line with no reading is worse than a question.
-    rep = restore(ref, root, store, reading=True)
-    if bad := rep["geometry_drift"] or rep["text_mismatch"]:
-        raise ValueError(f"{ref}: does not read back as laid at {bad[:6]}")
+    rep = _lay(ref, root, store, commit=False)
     if asked := questions(ref, root, cohort, **indexes):
         said = "; ".join(f"line {q['line']}: {q['issue']}" for q in asked[:4])
         raise ValueError(f"{ref}: {len(asked)} question(s) `harness reading check {ref}` "
                          f"asks are not answered: {said}{'; …' if len(asked) > 4 else ''}")
-    return restore(ref, root, store, commit=True, reading=True) if commit else rep
+    return _lay(ref, root, store, commit=True) if commit else rep
+
+
+def _lay(ref: str, root: Path, store: str, commit: bool) -> dict:
+    """Write the page's reading into `llm/ocr/`, keeping `store`'s geometry: every line has
+    exactly one `String`, so this sets `@CONTENT` and no box moves. The report is `{ref,
+    lines, read, answered, written}`: `read` and `answered` name the lines that went in on
+    the reader's word and on the editor's, and `written` is False where the page already said
+    exactly this.
+
+    Without `commit` every check still runs and no store changes. Refuses, never guesses,
+    where `gt/ocr/` holds the page; a line has no reading; a reading names no line, or lies
+    in a DiscardZone; the scan shows print no line holds, or there is no scan; or a mark
+    stands on a base its licence does not cover (keying spec §2.6).
+    """
+    from .detectors import unlicensed_marks
+    from .review import load_decisions, load_proposal
+    stem = f"{stem_for(ref, root)}.xml"
+    if (root / GT_STORE / stem).exists():
+        raise ValueError(f"{ref}: gt/ocr/ holds this page, so it is built from "
+                         "checked text and has no reading to accept")
+    if not proposal_path(ref, root).exists():
+        raise ValueError(f"{ref}: no reading to accept: review/{ref}/proposal.json is "
+                         "not there")
+    answers = {i: v["text"] for i, v in load_decisions(ref, root).items()}
+    texts = {i: v["text"] for i, v in load_proposal(ref, root).items() if "text" in v}
+    read = sorted(set(texts) - set(answers))
+    texts |= answers
+
+    src = alto_for_lines(ref, root, store)
+    # A line boxed in `gt/lines/` is folded in after the ALTO's last index. `ref` is passed
+    # here and in the verification below: the scratch file's stem parses as no ref, and
+    # would fold none.
+    recs = page_lines(src, root, ref=ref)
+
+    # A line in a DiscardZone is written empty and asked for no reading: the edition does
+    # not transcribe it (the 1900 *Materials*' Chukchi stream), and the zone records why.
+    discarded = {r["index"] for r in recs if r["zone"] in DISCARD_ZONES}
+    if keyed := sorted(i for i in discarded if texts.get(i, "").strip()):
+        raise ValueError(
+            f"{ref}: lines {keyed[:12]} lie in a DiscardZone, which is not transcribed, yet "
+            f"carry text. Either the zone is wrong (`harness zones edit {ref}`) or the text "
+            "is, and comes out")
+    texts = {i: unicodedata.normalize("NFD", t)
+             for i, t in (dict.fromkeys(discarded, "") | texts).items()}
+
+    held = {r["index"] for r in recs}
+    if missing := sorted(held - set(texts)):
+        raise ValueError(f"{ref}: {len(missing)} of {len(recs)} lines have no reading "
+                         f"(indices {missing[:12]}): text with holes is worse than none")
+    # Would otherwise be dropped in silence: the write goes by the page's lines.
+    if orphans := sorted(set(texts) - held):
+        raise ValueError(
+            f"{ref}: readings {orphans[:12]} name no line — the page holds {len(recs)} "
+            f"(indices {min(held, default=0)}–{max(held, default=0)}). Print the machine "
+            "missed gets a box with `harness reading add`; otherwise drop the key")
+
+    # Nobody has looked for a line the segmenter missed, and the draft and the reading
+    # lack it together.
+    if lost := missing_print(ref, root, store):
+        at = ", ".join(f"y {b['vpos']} ({b['width']}x{b['height']} px)" for b in lost[:6])
+        raise ValueError(
+            f"{ref}: print no line holds, at {at}{', …' if len(lost) > 6 else ''}. A line may "
+            f"be missing from the text: give it a box with `harness reading add {ref}`, or "
+            "say what the mark is with `reading omit`")
+
+    rules = keying.rules(root)
+    if bad := [f"line {i}: {h['mark']} on {h['base']} (licensed on {h['licensed_on']}) in "
+               f"{h['context']!r}"
+               for i in sorted(texts) for h in unlicensed_marks(texts[i], rules)]:
+        raise ValueError(
+            f"{ref}: {len(bad)} unlicensed mark(s). These are sequences the notation does "
+            "not contain (keying spec 2.6), not readings to weigh, so key them again:\n  "
+            + "\n  ".join(bad))
+
+    # **The source's own line order**, so an index names one line in the reading, the
+    # answer and the page alike.
+    tree = etree.parse(str(src))
+    lay_out(tree, sorted(recs, key=lambda r: r["index"]),
+            {r["line_id"]: texts[r["index"]] for r in recs})
+    target = root / LLM_STORE / stem
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = tmp_for(target)
+    tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", standalone=None)
+    try:
+        # Read back rather than trusted: the same lines in the same places, saying what
+        # the reading says.
+        keep = ("line_id", "hpos", "vpos", "width", "height", "baseline", "points")
+        want = [(*(r[k] for k in keep), texts[r["index"]]) for r in recs]
+        got = [(*(r[k] for k in keep), r["text"]) for r in page_lines(tmp, root, ref=ref)]
+        if got != want:
+            raise ValueError(f"{ref}: the written page does not read back as laid; nothing "
+                             "was written")
+        # A page that already says this is left alone: a new date on it would mark the page
+        # built from it out of date.
+        write = commit and not (target.exists() and target.read_bytes() == tmp.read_bytes())
+        if write:
+            tmp.replace(target)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return {"ref": ref, "lines": len(recs), "read": read,
+            "answered": sorted(answers), "written": write}

@@ -72,19 +72,10 @@ def test_a_classed_note_raises_nothing(tmp_path):
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
 
-def _rendered(root: Path, lines: dict, draft: dict | None = None) -> str:
-    """One page, rendered. Every proposal line agrees with the ALTO, except where
+def _drafted(root: Path, lines: dict, draft: dict | None = None) -> None:
+    """One page with its draft. Every proposal line agrees with the ALTO, except where
     `draft` overrides what the ALTO says."""
     draft = draft or {}
-    from harness.review import page_context
-    from harness.web import templates
-
-    def render_queue_html(ref, store, root, **kw):
-        # The same two steps the server takes.
-        ctx = page_context(ref, root, store, **kw)
-        return templates.get_template("review/page.html").render(
-            **ctx, base="/review", static="/static", request=None)
-
     from harness.tests.conftest import write_scan
     write_scan(root, "1-048")
     body = "".join(
@@ -105,45 +96,11 @@ def _rendered(root: Path, lines: dict, draft: dict | None = None) -> str:
         '<Tags><OtherTag ID="T1" TYPE="type" LABEL="MainZone-P"/></Tags></alto>',
         encoding="utf-8")
     _proposal(root, "1-048", lines)
-    return render_queue_html("1-048", "mz/ocr", root)
-
-
-def test_an_agreeing_line_dims_and_a_noted_one_does_not(tmp_path):
-    """Both lines match the draft exactly."""
-    html = _rendered(tmp_path, {
-        "0": {"text": "the herd was large"},
-        "1": {"text": "the herd was large", "note": "acute on this vowel",
-              "class": "doubt"},
-    })
-    quiet = html.split('id="l0"')[0].rsplit('<div class="', 1)[1]
-    loud = html.split('id="l1"')[0].rsplit('<div class="', 1)[1]
-    assert "agree" in quiet and "noted" not in quiet
-    assert "agree" in loud and "noted" in loud
-
-
-def test_the_badge_names_the_class(tmp_path):
-    html = _rendered(tmp_path, {"0": {"text": "a", "note": "reads oddly",
-                                      "class": "semantic"}})
-    assert "nb-semantic" in html and ">SEMANTIC<" in html
-
-
-def test_an_unclassed_note_still_lifts_the_dimming(tmp_path):
-    html = _rendered(tmp_path, {"0": {"text": "a", "note": "ink speck"}})
-    assert "noted" in html.split('id="l0"')[0].rsplit('<div class="', 1)[1]
-    assert "nb-note" in html
-
-
-def test_an_unknown_class_renders_neutral_rather_than_vanishing(tmp_path):
-    """`check` refuses it; the UI must not also swallow the note."""
-    html = _rendered(tmp_path, {"0": {"text": "a", "note": "something",
-                                      "class": "uncertain"}})
-    assert "nb-note" in html and "something" in html
-    assert "nb-uncertain" not in html
 
 
 def _check_with(root: Path, lines: dict, draft: dict | None = None) -> list[dict]:
-    """Rendered fixture, checked with a `ref` so the draft arms run at all."""
-    _rendered(root, lines, draft=draft)
+    """Checked with a `ref`, so the draft arms run at all."""
+    _drafted(root, lines, draft=draft)
     return check(root / "review" / "1-048" / "proposal.json", "1-048", root)
 
 
@@ -234,8 +191,8 @@ def test_a_note_is_no_answer_and_as_printed_is(tmp_path):
 
 def _finished(root: Path, lines: list[str], draft: list[str]) -> None:
     """A page of `gt/ocr/` over its draft."""
-    _rendered(root, {str(i): {"text": t} for i, t in enumerate(lines)},
-              draft={str(i): t for i, t in enumerate(draft)})
+    _drafted(root, {str(i): {"text": t} for i, t in enumerate(lines)},
+             draft={str(i): t for i, t in enumerate(draft)})
     mz = (root / "mz/ocr/chukchi-1-048.xml").read_text(encoding="utf-8")
     for was, now in zip(draft, lines, strict=True):
         mz = mz.replace(f'CONTENT="{was}"', f'CONTENT="{now}"')

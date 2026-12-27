@@ -2,27 +2,15 @@
 
 <!-- reader: groundtruth-reader -->
 
-The reading half of this pass parallelises cleanly and the adjudication half does
-not. One agent per page, each stopping at a normalized `proposal.json`; the human
-then reviews the pages one at a time. `2-045`/`2-046`/`2-047` were run this way,
-three Sonnet readers at once.
+One agent per page, each stopping at a normalized `proposal.json`; the session that sent
+them has the doubts read again, accepts the pages, and brings the editor what is left
+(`SKILL.md`, "After the batch").
 
-**Hand the whole batch to one server**: `harness reading review 2-046 2-047`.
-One page on screen at a time, Done advancing to the next and stopping the server
-only on the last, so the background task exiting still means the batch is finished.
-A server per page put the human's half back to waiting on the tooling between
-pages, which is what fanning the reading out was meant to stop. `restore` stays per
-ref.
-
-**Restore a batch before dispatching the next one, not after.** The temptation is
-to fan out batch N+1 while the human adjudicates batch N, since the reading half
-does not depend on the adjudication — but the *vocabulary* does. A restored page's
-forms become ratified lexicon handles, and a chapter's names recur across its pages
-within a few leaves of each other: `2-168` resolved `G̣almuˊurg̣ɪn` through the
-handle ratified on `2-159` one batch earlier, instead of hand-keying a name with
-no second witness. Dispatch ahead of the restore and every one of those is keyed
-blind, then flagged `doubt`, then adjudicated by hand — the work the handle exists
-to remove. The reading is parallel; the batches are a queue.
+**Accept a batch before dispatching the next one.** A chapter's names recur across its
+pages within a few leaves of each other, and an accepted page's words are what the next
+reader's lookup finds: `2-168` resolved `G̣almuˊurg̣ɪn` from `2-159`, one batch earlier,
+instead of hand-keying a name with no second witness. They are found as unconfirmed, a hint
+and never a key.
 
 **Predict first, in the parent.** A page with nothing in `mz/ocr/` has no line
 indices, so an agent sent at it has nothing to key against and will either stall or
@@ -53,7 +41,7 @@ free; a `queue` refusal after the fact is not.
   candidate and must be dropped from the batch or dispatched knowingly.** A named
   range will contain one sooner or later: `2-031`–`2-035` contained `2-034`, one of
   the 20 pilot pages, fully keyed. Sending a reader at it puts it on the *revision*
-  branch (`--store gt`, `--force` at restore), and there its ALTO verbs hand it the
+  branch (`--store gt`), and there its ALTO verbs hand it the
   keyed human text — so its proposal is no longer an independent
   reading and the two witnesses the span diff exists to compare have collapsed into
   one. Substitute the next page with zones and no gt, and say in the report that you
@@ -184,7 +172,7 @@ assertion inside it could never catch the case it exists for.
   the default; written out, the call log says which witness the reader read.
 - **Name the deliverable and where it stops.** "Your deliverable is
   `review/PP-NNN/proposal.json`, normalized and clean. STOP THERE." Then bar the
-  rest by name: no `reading review`, no `restore`, no `gt/ocr/` write, no
+  rest by name: no `reading accept`, no `reading answer`, no `gt/ocr/` write, no
   `--all` form of anything, no git commit. A prohibition that names the verb is
   checkable; "don't overstep" is not. `--all` is worth naming as a class now that
   every corpus-wide form is spelled that way: one flag stands between a per-page

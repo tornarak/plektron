@@ -56,8 +56,6 @@ from ..marks import marks as marks_report
 from ..parallel import ptrack
 from ..paths import (
     clean,
-    decisions_path,
-    html_path,
     numbered_path,
     proposal_path,
     sheets_dir,
@@ -76,12 +74,9 @@ from ..review import (
     DEFAULT_FONT,
     DEFAULT_FONT_SIZE,
     corrections,
-    doubt_items,
     group_spans,
-    page_context,
     page_spans,
     parse_issues,
-    restore,
     summary,
 )
 from ._common import (
@@ -519,7 +514,7 @@ def register(cli):
               "text and marked same / spacing / differ / alone, with the native forms "
               "either reads. Without it, the proposal beside the machine's reading, by "
               "kind of difference"))
-    refs_arg(p, all_="every page holding a proposal and no decision; not with --witness")
+    refs_arg(p, all_="every page holding a proposal and no gt/ocr/ page; not with --witness")
     opt(p, "--witness", "wid", metavar="ID", default=None,
         help="a printed copy's id in project.json [the machine's own reading]")
     opt(p, "--differ", is_flag=True,
@@ -528,13 +523,13 @@ def register(cli):
     opt(p, "--spans", is_flag=True,
         help="without --witness, every difference singly, not grouped by kind")
 
-    p = add("blind", help="the words a reader says are meant as printed (`as_printed`), for "
+    p = add("blind", help="the words a reader kept (`as_printed`) or doubts, for "
             "a second reader who is told nothing. Cuts each word nobody has read over out of "
             "its line, prints where each stands and, on stderr, the prompt for one "
             "blind-reader agent a page. With PLACE and --value, that agent's answer: kept "
             "beside the line as `second`, and compared here with what the first wrote"
             "\n\nPLACE: line@percent, as the prompt names it.")
-    refs_arg(p, all_="every page holding a proposal and no decision")
+    refs_arg(p, all_="every page holding a proposal and no gt/ocr/ page")
     opt(p, "--value", default=None, help="what the picture shows at PLACE, the words either "
         "side with it")
     opt(p, "--by", default=None, metavar="model:NAME", help="who read it. Goes with --value")
@@ -634,67 +629,6 @@ def register(cli):
     # Accepting
     add = adder("Accepting")
 
-    # Not paged: it prints a URL and blocks in `serve_forever`.
-    p = _store(add("review", pageable=False,
-               constraints=(exclusive("issues", "html", "doubts"),),
-               help="adjudicate reading proposals in the browser, one or more "
-                    "pages in one session — serves on 127.0.0.1 and accepts "
-                    "saves into review/PP-NNN/decision.json"))
-    refs_arg(p, all_="every page holding a proposal and no decision — the "
-                     "pending-adjudication queue",
-             extra=": walked in the order named, one page on screen at a time")
-    opt(p, "--html", is_flag=True,
-                    help="write the review page to review/PP-NNN/review.html "
-                         "instead of serving it. No destination knob: the page "
-                         "embeds its crops as data URIs, so where it sits is "
-                         "nobody's business but the pass's, and serving is the "
-                         "usual route")
-    # The refs come from the list, so the positional is refused beside it.
-    opt(p, "--issues", default=None, metavar="PATH",
-                    help="serve one document of individually flagged lines instead "
-                         "of a page at a time: `PP-NNN:LINE issue text` per line, "
-                         "read from PATH or from stdin for `-`. Each field gets a "
-                         "context line either side, and every one needs a ruling — "
-                         "the reading is pre-filled and most will not need it "
-                         "changed. It **patches** a decision: a page with none gets a "
-                         "partial one, holding the listed lines alone. Saves whole "
-                         "or not at all")
-    opt(p, "--doubts", is_flag=True,
-                    help="serve the --issues document built from the named pages' "
-                         "`doubt` lines, one cross-page pass before the page-at-"
-                         "a-time go-over. On a page with no decision yet the save "
-                         "is partial, which keeps the page in the queue and off "
-                         "`restore` until it has been reviewed whole")
-    opt(p, "--port", type=int, default=8731, help="this editor's door onto the shared server")
-    # Type, for the two rendered modes: an entry box set in the book's own face is easier
-    # to compare with a crop. These set where the page *starts*; it has live steppers for
-    # the size and the box, remembered per browser.
-    opt(p, "--font", default=None, metavar="NAME",
-        help=f"font family for the entry boxes, prepended to the standing "
-             f"fallbacks so an uninstalled name still renders [{DEFAULT_FONT}]")
-    opt(p, "--font-size", type=int, default=None, metavar="PX",
-        help=f"entry text size [{DEFAULT_FONT_SIZE}]")
-    opt(p, "--box-lines", type=int, default=None, metavar="N",
-        help=f"lines an entry box holds before it grows — a floor, not a cap "
-             f"[{DEFAULT_BOX_LINES}]")
-
-    p = _store(refs_arg(add("restore", help="preview (default) or write adjudicated "
-              "review decisions into gt/ocr/ as ground truth, keeping the source "
-              "geometry — --commit required to write. Reports mode=restoration "
-              "(filled from another store) or mode=revision (the finished page "
-              "re-edited in place)"),
-              all_="every page holding an adjudicated decision.json, skipping "
-                   "those whose ground truth is already newer than it"))
-    opt(p, "--force", is_flag=True,
-                   help="overwrite a target that already holds text. Every page "
-                        "in gt/ocr/ does now that the rebuild is complete, so "
-                        "this is how a revision says it meant it — required for "
-                        "one. Under --all it carries the same intent one step "
-                        "further and ignores the mtime skip as well")
-    opt(p, "--commit", is_flag=True,
-                   help="actually write gt/ocr/ — bare form only previews the "
-                        "report (edits, geometry_drift, text_mismatch)")
-
     p = _store(refs_arg(add("accept", help="put a page's reading into the text, in "
               "llm/ocr/, for `tei generate` to build at #llm. Nothing waits for a human, "
               "and a page is refused while `reading check` has a question its reader has "
@@ -708,9 +642,20 @@ def register(cli):
                 "print stands until answered; `misprint`, which already shows, marked as a "
                 "model's. And the words waiting for that second reader. Always exits 0"),
                 all_="every page whose text is a model's")
+    opt(p, "--browser", is_flag=True, help="show the `letters` lines, each cut from the scan "
+        "with a box to answer in, on 127.0.0.1. Saves as `reading answer` does, all or none")
+    opt(p, "--issues", default=None, metavar="PATH", help="with --browser, these lines "
+        "instead, of any page: `PP-NNN:LINE what to look at` a line, `-` for stdin")
+    opt(p, "--port", type=int, default=8731, help="this page's door onto the shared server")
+    opt(p, "--font", default=None, metavar="NAME", help=f"font of the boxes, before the "
+        f"standing fallbacks [{DEFAULT_FONT}]")
+    opt(p, "--font-size", type=int, default=None, metavar="PX",
+        help=f"size of their text [{DEFAULT_FONT_SIZE}]")
+    opt(p, "--box-lines", type=int, default=None, metavar="N",
+        help=f"lines a box holds before it grows [{DEFAULT_BOX_LINES}]")
 
-    p = add("answer", constraints=(exclusive("text", "misprint", "meant"),), help="the editor's answer about one line. Bare, the line is right as it "
-            "stands; --text gives what it should read. The line is then the editor's, on the "
+    p = add("answer", constraints=(exclusive("text", "misprint", "meant"),),
+            help="the editor's answer about one line. Bare, the line is right as it stands; --text gives what it should read. The line is then the editor's, on the "
             "page and in the confirmed counts, and no other line is. Also how a line of a "
             "finished page is corrected. With --misprint or --meant, the answer is to a "
             "misprint instead, and goes to the rulings. Report by default"
@@ -727,8 +672,7 @@ def register(cli):
 
     p = add("corrections", help="what readers actually get wrong: the "
             "character-level proposal->decision corrections, aggregated across "
-            "every adjudicated page. The pass's own error profile, which nothing "
-            "recorded — restore computes this diff per page and discards it. "
+            "every answered line. The pass's own error profile. "
             "An aggregate: refs scope it, they do not multiply it. Always exits 0")
     refs_arg(p, all_="every review/ page holding both files")
     opt(p, "--since", metavar="DATE", default=None,
@@ -1117,203 +1061,6 @@ def run_key(a) -> int:
     return 0
 
 
-def _pending_review(root: Path) -> list[str]:
-    """The adjudication queue: pages holding a proposal and no decision, and pages whose
-    decision is a doubt pass's alone (`review.is_partial`)."""
-    from ..paths import decisions_path, page_refs_under, proposal_path
-    from ..review import is_partial
-    return [r for r in page_refs_under(root)
-            if proposal_path(r, root).exists()
-            and (not decisions_path(r, root).exists() or is_partial(r, root))]
-
-
-def _review_html(ctx: dict) -> str:
-    """The standalone review page, rendered from the template the server uses so the two
-    cannot drift."""
-    from ..web import STATIC, templates
-
-    return templates.get_template("review/page.html").render(
-        **ctx, base="", static="", request=None, inline={
-            "css": (STATIC / "css" / "review.css").read_text(encoding="utf-8"),
-            # Both halves, in load order: without the shared one there is no keyboard.
-            "js": "\n".join((STATIC / "js" / n).read_text(encoding="utf-8")
-                            for n in ("review-kbd.js", "review.js")),
-        })
-
-
-def run_review(a) -> int:
-    from ..layout import prose_stands
-    from ..line_order import gt_alto
-    from ..web import Sessions
-    from ..web import serve as web
-
-    items = None
-    if getattr(a, "doubts", False):
-        refs = page_refs(a) or _pending_review(a.root)
-        items = doubt_items(refs, a.root)
-        if not items:
-            print(f"no doubt lines on {' '.join(refs)}: nothing for a doubt pass. "
-                  f"Review the pages whole: `harness reading review {' '.join(refs)}`.",
-                  file=sys.stderr)
-            return 0
-    elif getattr(a, "issues", None):
-        # `page_refs` refuses refs alongside `--issues`, and exclusive() refuses `--html`.
-        src = (sys.stdin.read() if a.issues == "-"
-               else Path(a.issues).read_text(encoding="utf-8"))
-        try:
-            items = parse_issues(src)
-        except ValueError as e:
-            print(f"ERROR: {e}", file=sys.stderr)
-            return 2
-    if items:
-        # `patch_decisions`' refusal, made here rather than at the save.
-        bad = [] if prose_stands(a.root) else [
-            r for r in dict.fromkeys(i["ref"] for i in items)
-            if not decisions_path(r, a.root).exists() and gt_alto(r, a.root).exists()]
-        if bad:
-            print("ERROR: no decision.json for " + ", ".join(bad)
-                  + ", in gt/ocr/ already — a save of the listed lines alone would "
-                    "leave a finished page half decided. Adjudicate first: "
-                    f"`harness reading review {bad[0]}`.", file=sys.stderr)
-            return 2
-        refs = list(dict.fromkeys(i["ref"] for i in items))
-    else:
-        refs = page_refs(a) or _pending_review(a.root)
-    if not a.html:
-        for r in refs:
-            _page_link(a, r)
-        # Every ref's ALTO is looked up before the socket is bound: a missing one would
-        # otherwise surface as a 500 on navigation, its traceback in the server's log.
-        queue = list(dict.fromkeys(norm_ref(r) for r in refs))
-        with progress("resolving the queue") as tick:
-            gone = [(r, alto_for_lines(r, a.root, _store_dir(a)))
-                    for r in ptrack(queue, tick)]
-        gone = [(r, p) for r, p in gone if not p.exists()]
-        if gone:
-            other = "gt" if "mz" in _store_dir(a) else "mz"
-            print("ERROR: no ALTO in this store for "
-                  + ", ".join(f"{r} ({p})" for r, p in gone)
-                  + f" — review reads --store mz by default; try --store {other}, "
-                    "or `harness ocr predict` to write the prediction.",
-                  file=sys.stderr)
-            return 2
-        session = {"queue": queue, "store": _store_dir(a), "font": a.font,
-                   "font_size": a.font_size, "box_lines": a.box_lines,
-                   "issues": items or []}
-        # The issue list is a document of its own, so it lands at `/issues`. The URL may
-        # already end in a slash.
-        def _home(url: str) -> str:
-            return f"{url.rstrip('/')}/issues" if items else url
-
-        joined = web.handoff("review", session, port=a.port, root=a.root)
-        if joined:
-            import webbrowser
-
-            what = (f"{len(items)} flagged lines across {len(queue)} pages"
-                    if items else " ".join(queue))
-            print(f"review {what} -> {_home(joined)}   "
-                  "(joined the running server)")
-            webbrowser.open(_home(joined))
-            return 0
-        if items:
-            banner = [f"review {len(items)} flagged lines across "
-                      f"{len(queue)} pages -> "
-                      f"{web.url_for('review', path='/issues', port=a.port)}   "
-                      "(Save all, then ctrl-c)"]
-            banner += [f"  {i['ref']}:{i['index']}  {i['issue']}" for i in items]
-            if getattr(a, "doubts", False):
-                whole = page_refs(a) or _pending_review(a.root)
-                banner += ["then the page go-over: harness reading review "
-                           + " ".join(whole)]
-            # `open_at`, not the editor's registered `home`, which is the page-at-a-time
-            # queue.
-            web.serve("review", a.root,
-                      Sessions(root=a.root, by_editor={"review": session}),
-                      banner=banner, open_at="/issues",
-                      ports={"review": a.port} if a.port else None)
-            return 0
-        banner = [f"review {' '.join(queue)} -> "
-                  f"{web.url_for('review', port=a.port)}   "
-                  "(Done button on the page, or ctrl-c)"]
-        # Say which pages arrive already adjudicated, before the reviewer opens one.
-        banner += [f"decisions -> {decisions_path(r, a.root)}"
-                   f"{'   (already present)' if decisions_path(r, a.root).exists() else ''}"
-                   for r in queue]
-        web.serve("review", a.root,
-                  Sessions(root=a.root, by_editor={"review": session}),
-                  banner=banner, ports={"review": a.port} if a.port else None)
-        return 0
-    if a.html:
-        for r in refs:
-            _page_link(a, r)
-            dest = html_path(r, a.root)
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            # `crop_base` defaults to the directory beside the file, so the page references
-            # its crops as `crops/…` and works opened off the filesystem.
-            dest.write_text(
-                _review_html(page_context(r, a.root, _store_dir(a), font=a.font,
-                                          font_size=a.font_size,
-                                          box_lines=a.box_lines)),
-                encoding="utf-8")
-            print(f"{dest}: review page for {r}")
-    return 0
-
-
-def run_restore(a) -> int:
-    from ..review import restore_skip, standing
-
-    refs = page_refs(a)
-    sweep = getattr(a, "all", False)
-    if sweep:
-        from ..paths import decisions_path, page_refs_under
-        # A page with no decision is still a candidate where its prose stands on
-        # the reading (`prose_stands`); `restore_skip` says whether all of it does.
-        def candidate(r: str) -> bool:
-            try:
-                return decisions_path(r, a.root).exists() or bool(standing(r, a.root))
-            except ValueError:
-                return True             # an unreadable proposal: refused by name below
-        refs = [r for r in page_refs_under(a.root) if candidate(r)]
-    # **Every named page is checked before any page is written**: `restore` with
-    # `commit=False` makes every refusal and touches nothing. In a sweep a refused page is
-    # reported and the rest go on, as in `publish`.
-    if a.commit and len(refs) > 1 and not sweep:
-        with progress("previewing") as tick:
-            for r in ptrack(refs, tick):
-                restore(r, a.root, _store_dir(a), a.force, commit=False)
-    pairs, skipped, refused = [], [], []
-    with progress("restoring" if a.commit else "checking") as tick:
-        for r in ptrack(refs, tick):
-            if not sweep:
-                pairs.append((r, restore(r, a.root, _store_dir(a), a.force, a.commit)))
-                continue
-            # A sweep asks `restore_skip` and passes `force` where it says go, since the
-            # bare guard would refuse every page already in gt/ocr/. A named ref keeps
-            # the guard.
-            try:
-                if why := restore_skip(r, a.root, a.force):
-                    skipped.append({"ref": r, "why": why})
-                    continue
-                pairs.append((r, restore(r, a.root, _store_dir(a), True, a.commit)))
-            except (ValueError, OSError) as e:
-                refused.append({"ref": r, "why": str(e)})
-    # One ref prints two documents, the report and its edits. Several go through the general
-    # split: counts in the row, each list its own ref-keyed table.
-    if len(pairs) == 1 and not sweep:
-        rep = pairs[0][1]
-        out(a, {k: v for k, v in rep.items() if k != "edits"})
-        if rep.get("edits"):
-            out(a, rep["edits"], "edits")
-    else:
-        out_per_ref(a, pairs)
-    if skipped:
-        out(a, skipped, "skipped")
-    if refused:
-        out(a, refused, "refused")
-        return verdict(a, 1, f"{len(refused)} page(s) refused")
-    return 0
-
-
 def run_accept(a) -> int:
     from ..accept import accept, waiting
 
@@ -1341,9 +1088,8 @@ def run_accept(a) -> int:
         with progress("accepting") as tick:
             ready = [(r, lay(r, True)) for r, _ in ptrack(ready, tick)]
     if ready:
-        out(a, [{"ref": r, "lines": rep["lines"], "read": len(rep["stood"]),
-                 "ruled": rep["lines"] - len(rep["stood"]), "written": rep["written"]}
-                for r, rep in ready], "pages")
+        out(a, [rep | {"read": len(rep["read"]), "answered": len(rep["answered"])}
+                for _, rep in ready], "pages")
     if refused:
         out(a, refused, "refused")
         return verdict(a, 1, f"{len(refused)} page(s) refused")
@@ -1354,8 +1100,17 @@ def run_accept(a) -> int:
 def run_doubts(a) -> int:
     from ..doubts import asked, unread
     from ..readings import GT_RANK, text_refs, text_source
+    if a.issues and not a.browser:
+        raise click.UsageError("--issues goes with --browser")
+    if a.issues:
+        return _look(a, parse_issues(sys.stdin.read() if a.issues == "-" else
+                                     Path(a.issues).read_text(encoding="utf-8")))
     refs = page_refs(a) or [r for r in text_refs(a.root)
                             if text_source(r, a.root)[1] != GT_RANK]
+    if a.browser:
+        from ..doubts import to_look_at
+        with progress("reading the proposals") as tick:
+            return _look(a, to_look_at(list(ptrack(refs, tick)), a.root))
     with progress("reading the proposals") as tick:
         rows, second = [], []
         for r in ptrack(refs, tick):
@@ -1365,6 +1120,34 @@ def run_doubts(a) -> int:
     out(a, rows, "asked", heading=True)
     if second:
         out(a, second, "waiting for a second reader (reading blind)", heading=True)
+    return 0
+
+
+def _look(a, items: list[dict]) -> int:
+    """Serve the listed lines, each beside its cut of the scan (`web.review`)."""
+    import webbrowser
+
+    from ..doubts import page_line
+    from ..web import Sessions
+    from ..web import serve as web
+    if not items:
+        return verdict(a, 0, "nothing to look at")
+    for i in items:                     # a line that is not there is said before the socket
+        page_line(i["ref"], i["index"], a.root)
+    refs = list(dict.fromkeys(i["ref"] for i in items))
+    what = f"{len(items)} line(s) on {len(refs)} page(s)"
+    session = {"queue": refs, "issues": items, "font": a.font, "font_size": a.font_size,
+               "box_lines": a.box_lines}
+    if joined := web.handoff("review", session, port=a.port, root=a.root):
+        url = f"{joined.rstrip('/')}/issues"
+        print(f"{what} -> {url}   (joined the running server)")
+        webbrowser.open(url)
+        return 0
+    web.serve("review", a.root, Sessions(root=a.root, by_editor={"review": session}),
+              banner=[f"{what} -> {web.url_for('review', path='/issues', port=a.port)}   "
+                      "(Save all, then ctrl-c)",
+                      *(f"  {i['ref']}:{i['index']}  {i['issue']}" for i in items)],
+              open_at="/issues", ports={"review": a.port} if a.port else None)
     return 0
 
 
@@ -1435,7 +1218,8 @@ def run_context(a) -> int:
 
 
 def _beside_machine(a) -> int:
-    refs = page_refs(a) or _pending_review(a.root)
+    from ..accept import waiting
+    refs = page_refs(a) or waiting(a.root)
     # The span diff measures a proposal against a *second witness*. Where the store
     # resolves to the ground truth the proposal itself produced, it would compare a file
     # with its own source and report a clean page, so refuse (docs/decisions.md, "What the
@@ -1453,8 +1237,7 @@ def _beside_machine(a) -> int:
         print(f"ERROR: {src} resolves to the ground truth for {r} ({gt}), so "
               "a proposal diff against it would compare that reading with "
               "itself and report no differences. The span diff needs an "
-              f"independent witness — `--store mz` is one, or use `harness "
-              f"reading review {r}` to adjudicate.", file=sys.stderr)
+              f"independent witness — `--store mz` is one.", file=sys.stderr)
         return 1
     # Two key sets, two tables, each pooled across refs so it parses as one document.
     sums, queues = [], []
@@ -1541,7 +1324,7 @@ def run_check(a) -> int:
         out(a, rep)
         return 0
     # Every ref in the run is excluded from every page's prior: two pages of one batch
-    # agreeing are one witness, not two, though after `restore` both sit in `gt/ocr/`.
+    # agreeing are one witness, not two, though both sit in the text once accepted.
     # See `proposal_check._named_key_issues`.
     refs = list(_proposals(a))
     cohort = frozenset(refs)
@@ -1608,7 +1391,9 @@ def run_blind(a) -> int:
     from .. import strips
     places = [t for t in a.ref if "@" in t]
     a.ref = [t for t in a.ref if "@" not in t]
-    refs = _proposals(a)
+    # `--all` is over the pages not checked: a finished one is asked about no more.
+    from ..accept import waiting
+    refs = waiting(a.root) if a.all else _proposals(a)
     if a.value is not None or places or a.by:
         if len(refs) != 1 or len(places) != 1 or a.value is None or not a.by:
             raise click.UsageError("an answer is one page, one PLACE, --value and --by")
@@ -1620,11 +1405,11 @@ def run_blind(a) -> int:
         words = [w for r in ptrack(refs, tick) for w in strips.kept(r, a.root)]
     out(a, words, "words")
     for r in refs:
-        if waiting := [w for w in words if w["ref"] == r and w["agrees"] is None]:
-            sheets, drawn = strips.write_blind(r, a.root, waiting)
+        if unread := [w for w in words if w["ref"] == r and w["agrees"] is None]:
+            sheets, drawn = strips.write_blind(r, a.root, unread)
             log_call(r, "blind", a.root, **drawn)
             click.echo(f"\nPROMPT for one blind-reader:\n"
-                       f"{strips.prompt(r, a.root, waiting, sheets)}", err=True)
+                       f"{strips.prompt(r, a.root, unread, sheets)}", err=True)
     return 0
 
 
@@ -1652,8 +1437,8 @@ def _check_text(a) -> int:
     out(a, with_key(twice, a.root), name="spelled two ways", heading=True)
     left = [r for r in rows if not r["synced"]]
     if left:
-        return verdict(a, 1, f"{len(left)} decision(s) differ from gt/ocr/: restore "
-                             "the page if the decision is the later act, else --commit")
+        return verdict(a, 1, f"{len(left)} decision(s) differ from gt/ocr/: "
+                             "`reading answer` where the decision is right, else --commit")
     if commas:
         return verdict(a, 1, f"{len(commas)} line(s) of gt/ocr/ end in a comma the draft "
                              "lacks: look at `reading zoom REF LINE@100` for each")

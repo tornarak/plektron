@@ -176,7 +176,7 @@ def test_a_correction_is_counted_apart_and_does_not_train(root):
     corr.save_lines("1-021", [{"x0": 50, "y0": 400, "x1": 550, "y1": 430}], root)
     R.remark_eval(root, 0.0, commit=True)
     before = R.assemble(root)["train_lines"]
-    # A correction carries text only once `restore` has written it; an empty box is
+    # A correction carries text only once an answer has written it; an empty box is
     # skipped as an empty line is.
     lines = corr.load_lines("1-021", root)
     lines[0]["text"] = "a line the segmenter dropped"

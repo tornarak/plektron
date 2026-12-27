@@ -33,7 +33,7 @@ _FENCE = re.compile(r"^```\n(.*?)^```", re.M | re.S)
 _FLAG = re.compile(r"^(--[\w-]+)", re.M)
 # On every action by construction, and held by test_every_action_takes_the_globals.
 # Only a flag that means something on every action belongs here; `--jobs` does not
-# (`_common.add_jobs`). `--pager` is on `zones edit` and `reading review` too, which
+# (`_common.add_jobs`). `--pager` is on `zones edit` too, which
 # refuse it because they block on a server.
 GLOBALS = {"--root", "--json", "--toon", "--pager"}
 

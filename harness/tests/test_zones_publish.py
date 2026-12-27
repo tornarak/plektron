@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from test_mz_to_gt import _mz_page
+from test_accept import _mz_page
 from test_zones_review import REF, _page, _verdict, root  # noqa: F401
 
 from harness import dispatch, zones

@@ -78,7 +78,7 @@ def _lines(ref: str, root: Path) -> dict[int, dict]:
     return {r["index"]: r for r in page_lines(path, root, ref=ref)} if path.exists() else {}
 
 
-def _line(ref: str, line: int, root: Path) -> dict:
+def page_line(ref: str, line: int, root: Path) -> dict:
     have = _lines(ref, root)
     if not have:
         raise ValueError(f"{ref}: the page is in no text yet: `harness reading accept {ref}` "
@@ -88,36 +88,92 @@ def _line(ref: str, line: int, root: Path) -> dict:
     return have[line]
 
 
+def to_look_at(refs: list[str], root: Path = Path(".")) -> list[dict]:
+    """The `letters` questions of these pages as the browser page takes them
+    (`review.issues_context`): each is settled by looking at the line."""
+    return [{"ref": q["ref"], "index": int(q["line"]),
+             "issue": f"{q['form']} — {q['why']}. A second reader saw: {q['second']}"}
+            for r in refs for q in asked(r, root) if q["ask"] == "letters"]
+
+
+def answer_all(edits: list[dict], root: Path = Path(".")) -> list[dict]:
+    """The browser page's save: `[{ref, index, text, prior, note}, …]`, each answered as
+    `answer` does, and none until every one has passed. A `prior` that is no longer what
+    the line says is refused: the field was filled against another text."""
+    for e in edits:
+        have = page_line(norm_ref(e["ref"]), int(e["index"]), root)["text"]
+        if have != _nfd(e.get("prior", "")):
+            raise ValueError(
+                f"{e['ref']}:{e['index']} changed under this page since it was built. The "
+                f"line says {have!r}; the form was filled against {e.get('prior', '')!r}. "
+                "Nothing was written: reload, and do this line again.")
+        answer(e["ref"], int(e["index"]), root, e["text"], e.get("note", ""))
+    return [answer(e["ref"], int(e["index"]), root, e["text"], e.get("note", ""), commit=True)
+            for e in edits]
+
+
+def _place(ref: str, rec: dict, text: str, root: Path, path: Path) -> int:
+    """Set a line boxed since (`reading add`) into the finished page's file, where it is
+    read, and return its index there. Every key moves with its line."""
+    from lxml import etree
+
+    from . import corrections as corr
+    from .line_order import lay_out, rekey, write_tree
+    from .lines import page_lines
+    recs = page_lines(path, root, ref=ref)
+    old = [r["line_id"] for r in sorted(recs, key=lambda r: r["index"])]
+    laid = [r for r in recs if r["src"] != "corr" or r["line_id"] == rec["line_id"]]
+    tree = etree.parse(str(path))
+    new = lay_out(tree, laid, {rec["line_id"]: text})
+    write_tree(tree, path)
+    # Boxes nobody has answered for stay staged, after the file's own lines.
+    rekey(ref, root, old, new + [i for i in old if i not in new], commit=True)
+    rest = [{k: b[k] for k in ("id", "x0", "y0", "x1", "y1", "text")}
+            for b in corr.load_lines(ref, root) if b["id"] != rec["line_id"]]
+    corr.save_lines(ref, rest, root, withdraw=not rest)
+    return new.index(rec["line_id"])
+
+
 def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
            note: str = "", commit: bool = False) -> dict:
     """The editor's reading of one line, `text` or the line as it stands: into the page's
-    text and onto the line. A `{key}` is written out."""
+    text and onto the line. A `{key}` is written out. A line of a finished page that was
+    boxed since goes into the page with its text, and `line` is then its index there."""
     import time
 
     from lxml import etree
 
     from .detectors import unlicensed_marks
     from .line_order import lay_text, write_tree
+    from .readings import GT_STORE
     ref = norm_ref(ref)
-    rec, path = _line(ref, line, root), text_source(ref, root)[0]
+    rec, path = page_line(ref, line, root), text_source(ref, root)[0]
     was = rec["text"]
     now = was if text is None else _nfd(_value(text, "text", root)[0])
     if bad := unlicensed_marks(now, keying.rules(root)):
         raise ValueError(f"{ref} line {line}: unlicensed mark: " + "; ".join(
             f"{h['mark']} on {h['base']} in {h['context']!r}" for h in bad))
+    boxed = rec["src"] == "corr"
+    if boxed and str(path.parent.relative_to(root)) != GT_STORE:
+        raise ValueError(f"{ref} line {line} was boxed after the page was accepted: a reader "
+                         f"reads it first, then `harness reading accept {ref} --commit`")
     rep = {"ref": ref, "line": line, "was": was, "now": now,
            "store": str(path.parent.relative_to(root)), "written": False}
     if not commit:
         return rep
-    tree = etree.parse(str(path))
-    lay_text(tree, {rec["line_id"]: now})
+    if boxed:
+        line = _place(ref, rec, now, root, path)
+    else:
+        tree = etree.parse(str(path))
+        lay_text(tree, {rec["line_id"]: now})
     held = {str(i): {"text": v["text"], "note": v.get("note", "")}
             for i, v in load_decisions(ref, root).items()}
     held[str(line)] = {"text": now, "note": note}
     save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
     # Written even where the text stands: the page built from it now says whose it is.
-    write_tree(tree, path)
-    return rep | {"written": True}
+    if not boxed:
+        write_tree(tree, path)
+    return rep | {"line": line, "written": True}
 
 
 def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = "",
@@ -126,7 +182,7 @@ def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = ""
     theirs; `form => why`, with `meant`, an `as_printed` one, and takes a misprint row back."""
     from . import rulings_db as db
     ref = norm_ref(ref)
-    line_id = _line(ref, line, root)["line_id"]
+    line_id = page_line(ref, line, root)["line_id"]
     out = []
     for left, right in _said(said, "as_printed" if meant else "misprint", root).items():
         old, new = ("misprint", "as_printed") if meant else ("as_printed", "misprint")

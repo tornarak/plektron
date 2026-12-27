@@ -61,7 +61,7 @@ def index(root: Path = Path("."),
     batch being read; `all`, that batch too. Each form counts its `confirmed` sightings.
 
     `exclude` drops those refs' own rows: leave-one-out, for a caller checking a page
-    against the corpus. After `restore` a page's ground truth *is* the adjudicated
+    against the corpus. A checked page's ground truth *is* the adjudicated
     descendant of its own proposal, so a page in the index would corroborate itself.
     **The whole batch is the unit**: two pages read in one pass that introduce the same
     form (`Yaˊyaq`, `3-129` and `3-130`) do not corroborate each other.

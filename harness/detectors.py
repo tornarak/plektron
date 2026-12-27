@@ -52,7 +52,7 @@ from .russian import lemma
 #   is an entry rather than a "Latin bases only" test, which would skip unforeseen bases
 #   silently.
 #   U+0308 must have **no** row. The licence is a hard gate (`corpus normalize`, `tei
-#   validate`, `reading restore`), and ö/ü/ï are ordinary in the European names the book
+#   validate`, `reading accept`), and ö/ü/ï are ordinary in the European names the book
 #   prints. keying_spec.md at `Nordenskiöld`: "Gate: none."
 #
 # `orthographic_bases`: the bases on which a mark is ordinary European or Russian spelling
@@ -1011,47 +1011,6 @@ def prose_outliers(token: str, rules: Rules) -> list[tuple[int, str]]:
                     i and nfd[i - 1] in rules.orthographic_bases.get(c, "")):
                 out.append((i, c))
     return sorted(set(out))
-
-
-_ROMAN = re.compile(r"[IVXLCDM]+")
-
-
-def prose_only(text: str, rules: Rules) -> bool:
-    """Is every letter on this line a letter of the text's prose alphabet?
-
-    The test a line passes to stand on a model's reading (`layout.prose_stands`).
-    Stricter than `prose_outliers`, which a token in no declared script escapes: here
-    every letter must be in the alphabet, or the line is kept for the editor. Marks count
-    only on a base `orthographic_bases` names. The one allowance is a token whose letters
-    are all capital roman numerals (`II`, `I,1.`). False when the text declares no prose
-    alphabet, so *The Chukchee* has no prose that stands.
-    """
-    if not rules.prose_alphabet:
-        return False
-    letters = frozenset().union(*rules.prose_alphabet.values())
-    for tok in TOKEN.findall(unicodedata.normalize("NFD", text)):
-        lets = "".join(c for c in tok if unicodedata.category(c).startswith("L"))
-        if lets and _ROMAN.fullmatch(lets):
-            continue
-        # A capital after a small letter is an OCR slip (`коммиссіонеровЪ`) or a letter
-        # of the notation misread (`Ӏ` for the tall l). A hyphen ends the run
-        # (`Сѣверо-Тихоокеанской`).
-        prev = ""
-        for c in tok:
-            cat = unicodedata.category(c)
-            if cat.startswith("L"):
-                if prev.islower() and c.isupper():
-                    return False
-                prev = c
-            elif cat != "Mn":
-                prev = ""
-        for i, c in enumerate(tok):
-            cat = unicodedata.category(c)
-            if cat.startswith("L") and c not in letters:
-                return False
-            if cat == "Mn" and not (i and tok[i - 1] in rules.orthographic_bases.get(c, "")):
-                return False
-    return True
 
 
 def bears_inventory(token: str, rules: Rules) -> bool:

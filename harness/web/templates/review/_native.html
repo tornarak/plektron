@@ -1,10 +1,9 @@
 {#- What a line's native forms are, against the ratified corpus and the other text.
-    One macro for both review documents, the page at a time and the issue list: a
-    reviewer who reads no Russian needs to be told which words are the question. -#}
+    An editor who reads no Russian needs to be told which words are the question. -#}
 
-{% macro native_tags(ln, stands_on) -%}
+{% macro native_tags(ln) -%}
 {%- if ln.typed %}<span class='nb nb-corpus'>CORPUS</span>{% endif %}
-{%- if ln.glyphs and stands_on and ln.native_status %}<span class=badge>NATIVE</span>
+{%- if ln.native_status %}<span class=badge>NATIVE</span>
 {#- Each form against the ratified corpus, other pages only (`review._native_status`):
     seen is a spelling another page ratified; ≠ is one that nearly matches a ratified
     spelling, which is where to look on the scan; parts is a compound new whole whose
@@ -23,8 +22,6 @@
     against a misreading, never a source; one the reader was shown is no check. #}
 {%- if s.cp %}<span class="cpx cpx-{{ s.cp }}{{ ' cpx-seen' if s.cp_seen }}" title="{{ s.cp_line }} ({{ s.cp_pages }} p.{{ ', part of a compound' if s.cp_part }}{{ '; the reader was shown this before keying, so agreement is not a check' if s.cp_seen }})">
 {{- '=' if s.cp == 'exact' else '≈' }} {{ s.cp_form }}{{ ' · reader saw it' if s.cp_seen }}</span>{% endif %} {% endfor %}· {% endif %}
-{%- if ln.glyphs and stands_on and not ln.native_status %}<span class=badge>RULE</span><span class=t1glyphs>{{ ln.glyphs }}</span> · {% endif %}
-{%- if ln.glyphs and not stands_on %}<span class=badge>TIER 1</span><span class=t1glyphs>{{ ln.glyphs }}</span> · {% endif %}
 {%- endmacro %}
 
 {% macro cp_lines(ln) -%}

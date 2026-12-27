@@ -177,3 +177,57 @@ def test_the_list_is_over_pages_nobody_has_checked_whole(root, capsys):
     assert main(["reading", "doubts", "--all", "--json", "--root", str(root)]) == 0
     doc = json.loads(capsys.readouterr().out)
     assert "doubtfui" in json.dumps(doc, ensure_ascii=False)
+
+
+def test_a_line_boxed_on_a_finished_page_goes_in_where_it_is_read(root):
+    """It has no text until it is answered; then every key moves with its line."""
+    from harness import corrections as corr
+    (root / "gt/ocr").mkdir(parents=True)
+    accept(REF, root, commit=True)
+    (root / "llm/ocr/chukchi-1-060.xml").rename(root / "gt/ocr/chukchi-1-060.xml")
+    answer(REF, 0, root, note="first", commit=True)
+    # Above every line of the page, and below them all.
+    boxes = [{"x0": 100, "y0": y, "x1": 900, "y1": y + 40} for y in (160, 800)]
+    corr.save_lines(REF, boxes, root)
+    assert answer(REF, 3, root, text="17", commit=True)["line"] == 0
+    assert text(root) == {0: "17", 1: nfd(TEXT[0]), 2: TEXT[1], 3: "a doubtful line", 4: ""}
+    assert {i: v["text"] for i, v in load_decisions(REF, root).items()} == {
+        0: "17", 1: nfd(TEXT[0])}
+    proposal = json.loads((root / "review" / REF / "proposal.json").read_text())
+    assert proposal["lines"]["1"]["text"] == TEXT[0]
+    assert [r["y0"] for r in corr.load_lines(REF, root)] == [800]
+
+
+def test_the_browser_page_shows_the_two_readings_and_the_native_words(root, monkeypatch):
+    from starlette.testclient import TestClient
+
+    from harness.doubts import to_look_at
+    from harness.tests.conftest import PROJECT
+    from harness.web import Sessions, create_app
+    (root / "config").mkdir(exist_ok=True)
+    shutil.copy(PROJECT / "config/marks.json", root / "config")
+    _line_text(root, 2, "the Uweˊlen line", native="Uweˊlen",
+               resolved="ˊ = U+02CA", doubt={"Uweˊlen": "or Uwaˊlen"})
+    accept(REF, root, commit=True)
+    path = root / "review" / REF / "proposal.json"
+    said = json.loads(path.read_text())
+    said["lines"]["2"]["as_typed"] = "the {uwe'len} line"
+    path.write_text(json.dumps(said), encoding="utf-8")
+    second(root, 2, "Uweˊlen", "the Uwaˊlen line")
+    item, = to_look_at([REF], root)
+    app = create_app(root, Sessions(root=root, by_editor={
+        "review": {"queue": [REF], "issues": [item]}}), editor="review")
+    html = TestClient(app).get("/review/issues").text
+    assert "or Uwaˊlen" in html and "A second reader saw: the Uwaˊlen line" in html
+    assert ">NATIVE<" in html and "ns-new" in html
+    # Where the letters came from a key, the page says so and shows it.
+    assert ">CORPUS<" in html and "<b>{uwe'len}</b>" in html
+
+
+def test_the_browser_page_refuses_a_line_that_is_not_there(root, tmp_path, capsys):
+    accept(REF, root, commit=True)
+    todo = tmp_path / "todo.txt"
+    todo.write_text("1-060:9 look\n", encoding="utf-8")
+    assert main(["reading", "doubts", "--browser", "--issues", str(todo),
+                 "--root", str(root)]) == 2
+    assert "no line 9" in capsys.readouterr().err

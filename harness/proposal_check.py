@@ -485,8 +485,8 @@ def _named_key_issues(idx: str, rec: dict, text: str, root: Path,
     A note may name the query rather than the key (`3-142`: `Cepa't` for `C^e^pa't`);
     `_one_key_for` resolves that, on a single hit only.
 
-    **The index must be leave-one-out, and without one this arm does not run.** After
-    `restore` a page's own reading is in `gt/ocr/`, so an index containing it hands the
+    **The index must be leave-one-out, and without one this arm does not run.** A
+    finished page's own reading is in the text, so an index containing it hands the
     page a key it alone created: one witness posing as two. `lex is None` means the caller
     had no ref to exclude.
     """
@@ -1332,7 +1332,7 @@ def _footnote_issues(data: dict, paren_opener: bool = False) -> list[dict]:
     The contract the editor set: markers pass **unexplained** so long as they form a
     continuous run from 1 and each occurs at least twice; a page that fails either wants a
     written reason. Both can fail with nothing miskeyed (a note's reference and text
-    straddling a page seam), so `restore` does not refuse on this.
+    straddling a page seam), so `accept` does not refuse on this.
 
     The reason goes in the proposal's page-level `footnotes` key. It is appended to
     `detail` behind `explained:` rather than deleting the issue, so it still reaches the

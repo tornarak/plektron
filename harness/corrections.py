@@ -99,7 +99,7 @@ def build_fragment(ref: str, boxes: list[dict], size: tuple[int, int]):
     truth can be corrected too.
 
     **Nothing here originates a reading.** The editor draws a box and its `String` is
-    empty; text arrives from `restore`, out of an adjudicated decision.
+    empty; text arrives from `reading answer`, or from a reading once accepted.
     """
     w, h = size
     nsmap = {None: ALTO_NS}
@@ -144,7 +144,7 @@ def save_lines(ref: str, boxes: list[dict], root: Path = Path("."),
     two apart, and some callers have no browser dialog in front of them.
 
     **Text in the store is carried forward by id** where the caller sends none: the editor
-    is geometry-only, and nudging a box must not lose the text `restore` wrote. The id is
+    is geometry-only, and nudging a box must not lose the text it holds. The id is
     minted where the line was first drawn and travels with it.
     """
     from .zones import raster_size
@@ -372,7 +372,7 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
     write_tree(tree, alto)
     rekey(ref, root, old, new, commit=True)
 
-    # The adjudicated record, so a revision restore keeps the split.
+    # The adjudicated record, so the answers keep the split.
     dec = Path(root) / "review" / ref / "decision.json"
     if dec.exists():
         data = json.loads(dec.read_text(encoding="utf-8"))

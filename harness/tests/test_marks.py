@@ -1,6 +1,6 @@
 """Mark–base licensing (keying_spec.md §2.6), and which tokens count as Tier-1.
 
-A licence answers "impossible", not "worth a look", and `restore` refuses on it. It
+A licence answers "impossible", not "worth a look", and `accept` refuses on it. It
 runs over every character in the corpus, Russian too, where NFD makes `й` into `и` +
 U+0306.
 """

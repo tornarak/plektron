@@ -246,36 +246,6 @@ def test_a_named_exempt_page_still_predicts(tmp_path):
         "ruled not a text page"
 
 
-def test_restore_skips_a_page_whose_ground_truth_is_newer(tmp_path):
-    """A named page's `restore` refuses a target already holding text, which would refuse
-    the whole store in a sweep. So `--all` asks whether the decision is newer than the
-    ground truth it produced, and `--force` ignores even that."""
-    import os
-
-    from harness.review import restore_skip
-
-    dec = tmp_path / "review" / "1-048" / "decision.json"
-    dec.parent.mkdir(parents=True)
-    dec.write_text("{}", encoding="utf-8")
-    gt = tmp_path / "gt" / "ocr" / "chukchi-1-048.xml"
-    gt.parent.mkdir(parents=True)
-    gt.write_text("<alto/>", encoding="utf-8")
-
-    os.utime(gt, (2_000_000_000, 2_000_000_000))      # gt newer than the decision
-    assert restore_skip("1-048", tmp_path) == \
-        "ground truth is already newer than the decision"
-    assert restore_skip("1-048", tmp_path, force=True) == ""
-
-    os.utime(dec, (2_100_000_000, 2_100_000_000))     # re-adjudicated since
-    assert restore_skip("1-048", tmp_path) == ""
-
-
-def test_restore_skip_is_silent_about_a_page_with_no_decision(tmp_path):
-    from harness.review import restore_skip
-
-    assert restore_skip("1-048", tmp_path) == "no decisions"
-
-
 # ------------------------------------------------ the mixed positional list
 
 def test_normalize_takes_refs_and_paths_in_one_list(tmp_path, capsys):

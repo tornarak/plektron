@@ -17,15 +17,14 @@ a page yourself, follow it as written, skipping only `reading claim`.
 text's manifest names its reader (`project.json` `reader`), which is how those
 verbs know this track from *The Chukchee*'s.
 
-## Checking a batch, before the editor sees it
+## Checking a batch, before it goes in
 
 The readers cannot see each other, and the editor reads no Russian, so this is
 the last look a Russian line gets. Per page:
 
 - `reading check REF` exits 0, and `corpus normalize` is clean on the batch.
 - `reading blind REF`, its prompt sent unedited to one `blind-reader` a page, reads over
-  every word a reader kept (`as_printed`). Run it again when they return: a row that does
-  not agree goes to the editor with both readings.
+  every word a reader kept (`as_printed`) or doubts (`doubt`). Run it again when they return.
 - Every `doubt` is one the contract allows: a mark or letter the rules do not
   cover, or a native form the scan leaves open. A `doubt` on a ruled letter, or
   on Russian, is the reader handing its work on: settle it at the scan.
@@ -63,7 +62,7 @@ the last look a Russian line gets. Per page:
   form, look up both spellings and the stem, and read the counterpart. A split
   goes to the editor as a `doubt` naming both spellings and their pages, and the
   editor keys what the print sets: the check finds the question, it does not
-  answer it. The first census (2026-11-29, 245 restored pages) raised three:
+  answer it. The first census (2026-11-29, 245 finished pages) raised three:
   `ђрэ́н` 1-163 l13, ruled `ђрэ́п` (1-256 l36, and the plural `ђрэ́пыт` four
   times); `Пэрру́нэр` against `Пэрру́пэр` on one page (1-273 l12, l32), both kept
   as printed; and `һѵні́lыт` 1-257 l36 against 1-086's `ђѵпі́lын`, kept, which
@@ -81,46 +80,21 @@ the last look a Russian line gets. Per page:
   only *half* a line high (`1-387`'s footnotes) has every box on its own line,
   needs no shift, and its bands are ruled covered by the box beside them.
 
-Then the editor reviews the batch **in two passes, doubts first** (the editor,
-2026-11-21):
+Then `reading accept REF … --commit`: the pages go into the text at `#llm`, and nothing
+waits for a human. **Accept a batch before dispatching the next**: the next lookup sees
+its words, as unconfirmed ones.
 
-1. `reading review --doubts REF …` — every `doubt` line of the batch on one
-   document, each under the reader's note, each needing a ruling. A doubt read
-   mid-page is one the editor has to carry through everything else on it; here
-   it is the only question on screen. The save is a *partial* decision.
-2. `reading review REF …` — each page whole, in its natural flow, with the doubt
-   rulings shown as decided. This save completes the decision.
+## What the editor is brought
 
-**Never hand over one pass without the other**, and say in the hand-off which
-one is open. A page with only its doubt pass saved stays in the queue and
-`restore` refuses it.
+`reading doubts --all`: a word two readers read differently, and a misprint in a native
+word, first; misprints in the Russian after them, which already show. The editor reads no
+Russian, so say in English what each word means and what each reader saw. `--browser` puts
+the lines on a page beside the scan, each native word with its standing against the forms
+other pages confirmed: ✓ *seen*, ≠ a near miss with the confirmed spelling beside it (where
+to look on the scan), ⊕ a hyphened compound new whole whose every part another page
+confirmed (two such parts do not confirm the compound), or *new*. Only Bogoras's hyphen
+splits a form: an unhyphened word is never cut into elements (the editor, 2026-11-17).
 
-**After each save, read every note the editor wrote**, not only the edited
-lines: each `decision.json` note that differs from the proposal's (the
-editor, 2026-11-24). A note is often a request — "corpus check again", "check
-graphs", "scan for barred l occurrences" — and one asked in the doubts pass is
-answered before the page pass opens. Report each with what you did about it.
-1-083 l6, 1-107 l16 and 1-146 l9 asked for checks across three batches, and none
-was read until the editor said so. Then `reading restore … --commit` once the
-editor has saved the second pass. **Restore before dispatching the next batch**: the next lookup
-sees only restored pages.
-
-## What the editor does with it
-
-The editor's queue on a page is its `doubt` lines and the forms in `native`,
-nothing else. Each native form is a model's reading until the editor ratifies it
-against the scan (`#llm` until then, whatever both copies say). What a page
-contributes to this text's own dictionary is its `native` list, with the `meaning`
-where the prose gives one.
-
-`harness reading review` shows each line's `native` forms and confines the page's
-queue to those lines, the `doubt` lines and any line outside the prose alphabet;
-the standing prose is shown dimmed and never saved as the editor's. Its keyboard
-is this text's `config/keyboard.json`, phonetic Cyrillic with the notation's
-letters (`>` types the circumflex). Each native form carries its standing against
-the forms other pages ratified: ✓ *seen*, ≠ a near miss with the ratified
-spelling beside it (where to look on the scan), ⊕ a hyphened compound new whole
-whose every part another page ratified (each part's spelling named; two ratified
-parts do not ratify the compound), or *new*. Only Bogoras's hyphen splits a form:
-an unhyphened word is never cut into elements (the editor, 2026-11-17). A page is in the index
-once restored, so restoring after each review session is what grows it.
+`reading answer REF LINE …` records what they said. **Read every note the editor writes**: a
+note is often a request ("corpus check again", "scan for barred l occurrences"), and is
+answered before the next batch (the editor, 2026-11-24).

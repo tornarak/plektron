@@ -24,7 +24,7 @@ group with `review/*/*`-shaped patterns, which keeps it out of
 `harness/tests/test_layout.py`'s `DERIVED == gitignored` check.
 
 A file's role must stay in its *name*, never only in the directory holding it: a proposal
-is not ground truth. Nothing here writes into `gt/`; `restore` does, from `decision.json`.
+is not ground truth. Nothing here writes into `gt/`; `reading answer` does, a line at a time.
 """
 
 import bisect

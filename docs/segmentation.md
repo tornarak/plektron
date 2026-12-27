@@ -269,8 +269,7 @@ Four properties worth knowing before touching any of it:
   produced nothing here" and "nobody has keyed this" are both answers and a selector that silently redirected would merge them. `mz`
   shows as an *unsaved proposal*, opening clean so navigating past it writes nothing;
   promoting it takes an edit or an explicit save, and the save goes to `gt/zones/`
-  whichever store was on screen — the shape `proposal.json` → `decision.json` →
-  `restore` already has.
+  whichever store was on screen.
 - **A prediction never satisfies `has_zones` on the default store.** Otherwise
   `zones predict` over an itinerary would mark the whole list keyed in one command and
   leave the next session with nowhere to resume.

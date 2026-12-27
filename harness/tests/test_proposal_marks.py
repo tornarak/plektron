@@ -3,7 +3,7 @@
 - `g̣` is `g` + U+0323, so every dotted `g` also contains a bare one, which has to be
   subtracted or the `rare` arm switches itself off.
 - Folding case must suppress `äˊmmê`/`Äˊmmê` and must not suppress `I`/`ɪ`.
-- The prior always leaves out the page under test: after `restore` its ground truth
+- The prior always leaves out the page under test: a checked page's ground truth
   descends from its own proposal.
 - Shares count types, not tokens, so one word repeated is not a distribution.
 """

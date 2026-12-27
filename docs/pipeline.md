@@ -83,10 +83,9 @@ The manifest supplements the store; it does not replace it.
 That rule has been derived three times from scratch — for `mz/ocr/`, for
 `reading context`'s `ocr_lines`, and for the reading proposal — so it is stated
 here once. **Which side a thing is on is decided by what it writes, not by what it
-looks like**: the proposal → `decision.json` → `restore` chain *writes*
-`gt/ocr/`, so it is a store path and keys the apparatus like everything else. A
-proposal that omitted it could not restore anyway, since `restore` refuses a
-partial rather than admit ground truth with invisible holes.
+looks like**: `reading accept` *writes* a page's text, so a proposal
+is a store path and keys the apparatus like everything else. One that omitted it could not
+go in anyway, since `accept` refuses a page with a line unread.
 
 So `refs.APPARATUS_ZONES` — running title, quire marks, and the old
 vocabulary's numbering zone — leave the **generated page, not the store**. The

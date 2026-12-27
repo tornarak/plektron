@@ -143,7 +143,7 @@ by key as `config/keying.json` is.
   text's own layer is a full set, not additions to its workspace's: the
   *Materials* set small capitals only in whole running heads, which are the zone's
   (above), so a run of `sc` there would be a slip to refuse.
-- `reading check` and restore refuse a face the text does not declare.
+- `reading check` and `reading accept` refuse a face the text does not declare.
 - `tei generate` writes each run as `<hi rend="…">`.
 - **Superscript is in no set.** Footnote marks stay characters, as §2.10 and the
   *Materials* ruling of 2026-11-16 key them, so one fact never has two encodings.
@@ -155,13 +155,8 @@ by key as `config/keying.json` is.
 A face is read off the scan, so it is a reading, with a rank, ratified as text
 is.
 
-The question is the *Materials*' prose. Under `prose_stands` a Russian line
-reaches ground truth on the model's reading. Should a face the model marked in
-that line stand with it? **Recommended: no. Every styled run comes to the
-editor.** Runs are few, and a face can be checked on the scan without reading
-Russian. Mechanically, a proposal line carrying `⟦` does not stand.
-`detectors.prose_only` looks at letters only and would let one through, so
-`review.standing` needs the explicit test.
+A styled run therefore goes in at `#llm` with its line, and is the editor's where the line
+is.
 
 ## Migration
 
@@ -172,8 +167,8 @@ they stood then; the function names are what to look for):
 |---|---|---|
 | `lines._line_text` (`lines.py:350`), behind `page_lines` and its ~30 callers | joins Strings with `" "`, ignores `<SP>` | kraken's join |
 | `corrections.load_lines` (`corrections.py:105`) | first `String` only | read through `_line_text` |
-| restore (`review.py:738–740`) | refuses a line without exactly one `String` | parse the notation into runs |
-| `corrections.build_fragment` (`corrections.py:152`) | one `String` | runs, as restore writes them: each line's text goes to the store it came from |
+| `accept._lay`, `line_order` | refuses a line without exactly one `String` | parse the notation into runs |
+| `corrections.build_fragment` (`corrections.py:152`) | one `String` | runs |
 | `normalize` quote and apostrophe traps (`normalize.py:479`, `:528`) | per `String`, so a token across a run edge is missed | read lines |
 | `normalize` footnote check (`normalize.py:571`) | joins with `" "` | read lines |
 | captions (`figures.py:3112`, `:3130`) | one `String` per *printed line* | group by `TextLine` before joining |

@@ -76,7 +76,7 @@ docstring. None of it is part of a loop. Live: `build_geo.py`, `gazetteer.py`,
 `ratify_per_text.py`, `rekey_handles.py` and `toc_provenance.py`.
 
 **`flatten_ocr.py`** took the zone labels out of every OCR ALTO. `ocr predict`
-used to bake the keyed zones in as labelled blocks and `restore` copied that
+used to bake the keyed zones in as labelled blocks and `restore` (since gone) copied that
 skeleton into `gt/ocr/`, so both stores held a copy of `gt/zones/`'s content that
 went stale on the first re-cut. The script rewrote all 1,434 pages to one
 unlabelled block each — line ids, boxes and text digested before and after and
@@ -137,7 +137,7 @@ none of them. `harness/farms.py` is the one declaration — `harness views check
 reports them, `harness views build` rebuilds them. **Both name their farms and
 neither has a default**: `views build --all` is a corpus-level sweep costing 252
 repainted page composites, and nothing at the call site said so, so the caller
-who wanted one farm relinked after a `restore` was the one paying for it. In a
+who wanted one farm relinked after one page was the one paying for it. In a
 per-page loop name the farm — `views build w-ocr`, `views build w-figs` —
 the same way a per-page normalize names its page rather than sweeping the corpus.
 
@@ -168,7 +168,7 @@ Three things this settled, each of which had been true and unnoticed:
   was missing `1-060` the day it was restored. **`w-ocr`'s membership is `gt/ocr/`**,
   not every page with OCR: after a corpus `ocr predict` every page has some, and the
   selection would become all 832.
-- **Nothing relinks a farm automatically** after `restore` or `save_zones`, so
+- **Nothing relinks a farm automatically** after a page's text or zones are written, so
   `views check` reporting `stale` is the normal way to find that out.
 - **`.gitkeep` was considered and is wrong**, which is worth recording because it is
   the obvious fix. A tracked placeholder makes a directory *exist and be empty*,

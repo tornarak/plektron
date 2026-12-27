@@ -56,7 +56,7 @@ def text(tmp_path):
     pj = json.loads((MATERIALS / "project.json").read_text(encoding="utf-8"))
     (root / "project.json").write_text(json.dumps(
         {k: pj[k] for k in ("stem", "lang", "prose_langs", "native_langs",
-                             "prose_stands", "parts")}))
+                             "parts")}))
     for name in ("keying.json", "handle.json", "marks.json"):
         shutil.copy(MATERIALS / "config" / name, root / "config" / name)
     gt = root / "gt" / "ocr"
@@ -170,35 +170,6 @@ def test_the_review_page_judges_a_line_broken_form_as_its_whole(text):
     assert got["1"][0]["form"] == nfd("ва́т’омъ")
 
 
-def test_the_review_page_names_the_machine_reading_off_its_provenance(tmp_path):
-    """The *Materials*' `mz/ocr/` is the source PDF's text layer, not a recognizer's."""
-    from harness.ns import ALTO_NS
-    from harness.provenance import Producer, encode
-    from harness.review import ocr_source
-
-    def alto(*ps):
-        steps = "".join(f"<processingStep><processingStepSettings>{encode(p)}"
-                        "</processingStepSettings></processingStep>" for p in ps)
-        f = tmp_path / f"{len(ps)}.xml"
-        f.write_text(f'<alto xmlns="{ALTO_NS}"><Description><Processing>{steps}'
-                     "</Processing></Description></alto>", encoding="utf-8")
-        return f
-    seg = Producer(step="harness ocr predict", label="baseline segmentation",
-                   kind="model", version="7", model="models/blla.mlmodel", sha256="0"*64)
-    rec = Producer(step="harness ocr predict", label="recognition", kind="model",
-                   version="7", model="models/catmus-print-fondue-large.mlmodel",
-                   sha256="0"*64)
-    flat = Producer(step="tools/flatten_ocr.py", label="flatten", kind="rule",
-                    version="1")
-    layer = Producer(step="harness ocr import", label="text layer of the source PDF",
-                     kind="model", version="pymupdf 1", model="pdfs/x.pdf",
-                     sha256="0"*64)
-    assert ocr_source(alto(seg, rec, flat), "mz") == "catmus-print-fondue-large"
-    assert ocr_source(alto(layer), "mz") == "text layer of the source PDF"
-    assert ocr_source(alto(), "mz") == "mz, producer unrecorded"
-    assert ocr_source(alto(layer), "gt") == "gt"
-
-
 def test_the_floor_line_says_the_reading_selects(text):
     assert "listed them as native" in search(["x"], text)["floor"]
 
@@ -243,17 +214,6 @@ def test_a_form_after_the_single_low_quote_is_in_the_text(text):
         ensure_ascii=False), encoding="utf-8")
     assert not any(i["issue"] == "native form not in the line's text"
                    for i in check(p, "1-025", text))
-
-
-def test_a_page_whose_every_line_stands_is_adjudicated_without_a_decision(text):
-    """Such a page posts nothing, so its decision file never appears."""
-    from harness.review import adjudicated
-    rv = text / "review" / "1-025"
-    rv.mkdir(parents=True)
-    (rv / "proposal.json").write_text(json.dumps({"ref": "1-025", "lines": {
-        "0": {"text": nfd("простая строка")}}}, ensure_ascii=False), encoding="utf-8")
-    assert adjudicated("1-025", text)
-    assert not adjudicated(REF, text), "a page with a native form still wants a ruling"
 
 
 def test_a_lookup_for_a_page_is_recorded_on_it(text):
@@ -358,12 +318,3 @@ def test_a_compound_whose_every_part_is_ratified_elsewhere_says_so(text):
     # The page that ratified both parts is not told it has seen them.
     own = _native_status(REF, {0: {"native": nfd("Ајӈан̀ва́т-арм")}}, text)
     assert own[0][0]["status"] == "new"
-
-
-def test_a_readers_list_counts_in_a_book_without_the_prose_ruling(text):
-    """*The Chukchee* carries no `prose_stands`; an unmarked word its reader listed is
-    native there too."""
-    pj = json.loads((text / "project.json").read_text(encoding="utf-8"))
-    del pj["prose_stands"]
-    (text / "project.json").write_text(json.dumps(pj))
-    assert nfd("терк-арм-ора́wеðат") in _forms(text)[0]

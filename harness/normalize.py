@@ -161,7 +161,7 @@ SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
                "edition/translations/*.json",
                "config/*.json",
                "data/*.json",
-               # The adjudicated record that `restore` writes to gt/ocr/. `save_decisions`
+               # The editor's answers. `save_decisions`
                # normalizes on write, so this is a regression check.
                "review/*/decision.json",
                # The caption pass's pair (`captions.py`). **The proposal too, unlike a

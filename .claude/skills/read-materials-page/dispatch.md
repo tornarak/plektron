@@ -21,13 +21,9 @@ back to `--root .` (1-058–062).
    identical; stagger the first by about ten seconds so it writes the cache the
    rest read.
 3. `uv run harness reading reconcile 1-026 …` says which came back.
-4. Check what came back, before the editor sees it (SKILL.md, "Checking a
-   batch").
-5. `uv run harness reading review --doubts 1-026 …`, the batch's doubt lines on one
-   document; once the editor has saved it, `uv run harness reading review 1-026 …`,
-   each page whole (SKILL.md, "Checking a batch" says why in that order). Then
-   `reading restore … --commit`. **Restore a batch before dispatching the next**:
-   a restored page's forms are what the next batch's lookup sees.
+4. Check what came back, then `reading accept … --commit` it and bring the editor what
+   is left (SKILL.md). **Accept a batch before dispatching the next**: its words are what
+   the next batch's lookup sees.
 
 The claim prompt, sent to every reader:
 

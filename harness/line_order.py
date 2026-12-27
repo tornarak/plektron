@@ -2,8 +2,8 @@
 
 `lines.page_lines` reads a `gt/` page in file order and never re-sorts it; only `mz/` is
 ordered by geometry (`lines.reading_order`). Order is changed by writing the file:
-`restore` sets it when it builds the page, `reading move` moves one line, `reading split` sets a
-new line beside its source.
+`reading move` moves one line, `reading split` sets a new line beside its source, and
+`reading answer` sets one boxed since where it is read.
 
 **A line's `index` is its place in that order**, and `index` keys every
 `review/PP-NNN/decision.json` and `proposal.json` line and every `covered_by` in
@@ -101,14 +101,13 @@ def lay_text(tree, texts: dict[str, str]) -> None:
     """Set the text of the lines named by `@ID`, in place, and move nothing."""
     by_id = {tl.get("ID"): tl for tl in tree.iter("{*}TextLine")}
     if gone := [i for i in texts if i not in by_id]:
-        raise ValueError(f"line {gone[0]} is not in the file: it is still a box in "
-                         "gt/lines/")
+        raise ValueError(f"line {gone[0]} is not in the file")
     for i, text in texts.items():
         _set_text(by_id[i], text)
 
 
 def write_tree(tree, path: Path) -> None:
-    """Temp-then-rename, as `restore` writes `gt/ocr/`. No `.prev`: git has the store's
+    """Temp-then-rename. No `.prev`: git has the store's
     pre-image, and nothing ignores one there."""
     tmp = tmp_for(path)
     tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", standalone=None)
@@ -242,9 +241,9 @@ def move_line(ref: str, index: int, side: str, anchor: int, note: str,
                          "geometry's, and a move is a ruling on a checked one")
     from . import corrections as corr
     if corr.load_lines(ref, root):
-        raise ValueError(f"{ref}: gt/lines/ holds corrections not yet laid into the "
-                         f"page; `harness reading restore {ref} --store gt --force "
-                         "--commit` first, so every line has a place in the file")
+        raise ValueError(f"{ref}: gt/lines/ holds a box not yet laid into the page; answer "
+                         f"its line first (`harness reading answer {ref} LINE --text …`), so "
+                         "every line has a place in the file")
     tree = etree.parse(str(path))
     _, lines = _block(tree)
     n = len(lines)

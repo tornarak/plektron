@@ -1,6 +1,6 @@
 ---
 name: rebuild-groundtruth
-description: Dispatch and adjudicate a batch of readers over Bogoras, turning rasters into line-keyed proposals and then into ALTO ground truth in gt/ocr/. Use for the ground-truth rebuild, the correction/review workflow, or /rebuild-groundtruth. The reading contract itself lives in the groundtruth-reader agent, not here. Not the TEI pages — those are generated (`tei generate`).
+description: Dispatch a batch of readers over Bogoras, turning rasters into line-keyed proposals, put the readings into the text unreviewed, and bring the editor what two readers could not settle. Use for reading pages of The Chukchee, answering doubts about them, or /rebuild-groundtruth. The reading contract itself lives in the groundtruth-reader agent, not here. Not the TEI pages — those are generated (`tei generate`).
 ---
 
 # Run a batch of readers over the rebuild
@@ -47,67 +47,28 @@ off the queue atomically and prints that page's survey. Identity of the first tu
 is what caches, so a ref written into a prompt costs every sibling the whole shared
 context.
 
-The reading half parallelises; **the adjudication half does not**, so the human
-takes the pages one at a time afterwards, through one review server for the whole
-batch.
-
-## After the batch: adjudicate and restore
-
-This half is a human's, with you assisting. Nothing here is a reader's job, which
-is why none of it is in the agent body.
+## After the batch
 
 1. **`harness reading check --pool PP-NNN ...` over every ref at once**, the moment the
    agents return, and read the per-ref rows against `scope: ALL`. One page adrift is
    a page to re-read; all of them leaning the same way is *systemic* — the prompt or
    the spec, not the readers. `dispatch.md` holds what each arm means.
 2. **`harness reading blind PP-NNN ...`**, and send each page's prompt to one
-   `blind-reader`, unedited: it reads the words the page's reader kept (`as_printed`),
-   told nothing. Run it again when they return. A row that does not agree goes to the
-   editor with both readings.
-3. **Start the review server yourself** and hand over a URL — don't ask for a
-   command to be run. It serves on loopback and blocks, so run it in the background:
+   `blind-reader`, unedited: it reads the words the page's reader kept (`as_printed`) or
+   doubts (`doubt`), told nothing. Run it again when they return.
+3. **`harness reading accept PP-NNN ... --commit`**: the pages go into the text at `#llm`,
+   and nothing waits for a human. It refuses a page with a question of `check`'s still open
+   or print no line holds; send that page back to a reader rather than answering for it.
+   **Accept a batch before dispatching the next**: the next lookup sees its words.
+4. **`harness reading doubts --all`** is what is left for the editor. Bring it to them in
+   plain words, with what each reader saw: words two readers read differently, and
+   misprints in native words, first. `--browser` puts the lines on a page beside the scan;
+   it blocks, so run it in the background, and hand over the URL.
+5. **`harness reading answer PP-NNN LINE …`** records what they said, one line at a time.
+   Never answer for them, and never on what a reader says.
 
-       uv run harness reading review 2-046 2-047      (run_in_background: true)
-
-   Then give them `http://127.0.0.1:8731/` and report what the readers flagged.
-   **Several pages go in one server**, which is the normal shape after a fan-out.
-   One page is on screen at a time, reached by navigation — the pages are never
-   merged into one document, because a field belonging to a page other than the one
-   the reviewer thinks they are keying is this pass's oldest and worst failure.
-   **Done** advances to the next page wanting a decision and stops the server only
-   on the last, so **the task exiting is the signal that the batch is adjudicated**.
-   A page counts as adjudicated when its `decision.json` exists, read off disk per
-   request, so re-running the command resumes rather than restarts.
-
-   **Never `pkill` it.** That means interrupting the human to confirm a kill, and it
-   is how this loop used to leave a server bound to a page that had since been
-   restored — which is how a later save lands on stale text. Foreground is not an
-   option either: a review outlasts the command timeout.
-3. **`harness corpus normalize review/PP-NNN/decision.json`** before restoring. The
-   adjudicator can introduce the same drift classes typing corrections in the
-   browser — composed accents, French spacing, a stray lookalike — and it is
-   `decision.json`, not the proposal, that becomes ground truth.
-4. **`harness reading restore PP-NNN ... --store mz`** — and run it; **a save is not the
-   end of the pass.** A page can sit adjudicated-but-unwritten and look finished
-   from outside. Bare `restore` previews `edits`, `geometry_drift` and
-   `text_mismatch` and writes nothing; `--commit` writes `gt/ocr/`. `geometry_drift`
-   and `text_mismatch` must both be empty. With more than one ref it dry-runs every
-   page before writing any, so an unadjudicated line on the second cannot arrive
-   with the first already replaced.
-
-   `--force` is for a re-read only: a page already in `gt/ocr/` is refused without
-   it, and a page restored for the first time does not need it.
-
-   **Read `edits` as the page's error profile, not only as a save-check.** It is the
-   full proposal-vs-decision diff, so it names which class from `keying_spec.md` §5
-   each miss belonged to. A recurring class is the signal to strengthen the
-   checklist — §5's own text is the record of past diffs doing exactly that.
-5. **`harness reading clean PP-NNN ...`** last, and only then. The images are the record
-   of what the readers actually looked at.
-
-**Do not rewrite an adjudicated proposal's `text` fields.** `edited` is computed
-against the proposal, so revising it retroactively erases the measurement — which is
-how `1-074`'s was spent.
+**Do not rewrite an accepted proposal's `text` fields.** `reading corrections` measures the
+readers against it, so revising it afterwards erases the measurement.
 
 **Check the returned reports against the raster** where a reader makes a claim about
 a Tier-1 disposition. `dispatch.md` records what a batch has actually got wrong, and

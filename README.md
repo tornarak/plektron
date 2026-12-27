@@ -86,7 +86,7 @@ There are four provenance levels:
 2. Extract images from PDF[s] into `scans/`. This is the base of everything else so it's worth carefully inspecting and migrating with the `harness scans` tool; ask your agent for a more thorough analysis. DJVU, PS TBD. A PDF that carries a usable OCR text layer skips recognition: `harness ocr import` reads it into `mz/ocr/` (see `docs/multitext.md`).
 3. Ask your agent to parse important metadata pages from the front matter, such as the table of contents, list of figures, bibliography, notes, et al.; these are often specific to the document so the format is quite permissive.
 4. Configure your project's zone types and start annotating the pages in `harness zones edit`. The editor is designed to be fast and frictionless to use; please modify it if it becomes a burden! After ~100 representative pages are labelled you'll have enough data to [train a small neural network](.claude/skills/train-zones/SKILL.md) to classify the remainder. The resulting `#mz` drafts can be approved at a glance, with the push of a button. Figures are annotated and [recognized](.claude/skills/train-figures/SKILL.md) by an identical track.
-5. Generate `#mz` OCR, patch segmenter lacunae with `harness reading add`, then [deploy swarms](.claude/skills/rebuild-groundtruth/SKILL.md) of [groundtruth-reader](.claude/agents/groundtruth-reader.md) agents to refine it into adjudicated `#gt`. Difficult lines will be flagged for manual review. As the swarms progress through the document they will build up an internal lexicon and base of domain-knowledge that allow them to make fewer and fewer mistakes as the pass progresses. This is the most stressful, tedious, token- and attention-demanding stage of the pipeline, but if done up to a high standard gets you ~80% of the edition for free.
+5. Generate `#mz` OCR, patch segmenter lacunae with `harness reading add`, then [deploy swarms](.claude/skills/rebuild-groundtruth/SKILL.md) of [groundtruth-reader](.claude/agents/groundtruth-reader.md) agents to read it into the text, line by line. What two readers saw differently is brought to you (`harness reading doubts`), and a line is yours, `#gt`, once you answer for it. As the swarms progress through the document they will build up an internal lexicon and base of domain-knowledge that allow them to make fewer and fewer mistakes as the pass progresses. This is the most stressful, tedious, token- and attention-demanding stage of the pipeline, but if done up to a high standard gets you ~80% of the edition for free.
 6. Generate the TEI. `harness tei generate` builds every page by rule, joining the ground truth with every ruling store below, and `harness tei validate` gates it. Nobody edits a page in `tei/`; it is rebuilt on every run. You will probably want document-specific code to exploit the full structure of your meticulously-worked OCR from the last step (e.g. setting footnotes and figures, auto-linking sources or intra-document citations).
 7. Rule what no rule can decide. The generator marks what it can't settle: what language a form is, whether a line-end hyphen belongs to the word, which note a markerless footnote is, whether a paragraph runs across a page turn, what an odd band of text is. Each answer is one row in `rulings/`, keyed by what it judges (the form, the word, the line), so it survives every regeneration. Agents propose rows at `#llm` ([lang-reader](.claude/agents/lang-reader.md) for languages); you ratify a row by changing one word. Tables, verse and lists are set by [structure-patcher](.claude/agents/structure-patcher.md) agents as patches the generator lays its own text into. Misprints are corrected beside the print with `harness tei erratum`, never over it. `harness tei rulings` lists the rows that no longer reach anything.
 8. Populate the encyclopedia. Read the pages in `harness edition serve`, taking note of the most frequent references to things that require context or explanation, like obscure places or peoples or recondite historical events. Ask your agent to produce entities from the most disproportionately common content-words in the text as produced by `harness lexicon misses [--common N]`. We're not writing XML schemas here - outside of basic top-level coherence checks (unique names, non-circular parent-child relations) the encyclopedia is quite liberal in what it can represent. Perhaps its most important function is its table of aliases that are auto-linked in the text. See [curate-entities](.claude/skills/curate-entities/SKILL.md).
@@ -109,8 +109,8 @@ the one below it — so a page's `stage` is the furthest rung it has reached, an
 | `zoned-gt`     | human has been through the zones                                                    |
 | `ocr-mz`       | lines detected and recognized off the scan                                          |
 | `proposed`     | agent has read the page off the raster into a line-keyed reading proposal           |
-| `decided`      | human has adjudicated that proposal, line by line                                   |
-| `ocr-gt`       | adjudicated text has been written back over the source geometry as ground truth     |
+| `decided`      | the editor has answered for a line of it                                            |
+| `ocr-gt`       | the page's text has been checked whole                                              |
 | `generated`    | the edition's TEI page, built by rule from that ground truth and every ruling store |
 
 #### Stage Transitions
@@ -122,14 +122,12 @@ the one below it — so a page's `stage` is the furthest rung it has reached, an
 | `zones edit`                                                          | `zoned-mz`  | `zoned-gt`  |
 | `ocr predict`                                                         | `zoned-gt`  | `ocr-mz`    |
 | [`/rebuild-groundtruth`](.claude/skills/rebuild-groundtruth/SKILL.md) | `ocr-mz`    | `proposed`  |
-| `reading review`                                                  | `proposed`  | `decided`   |
-| `reading restore --commit`                                                | `decided`   | `ocr-gt`    |
-| `tei generate`                                                        | `ocr-gt`    | `generated` |
+| `reading accept --commit`, then `tei generate`                        | `proposed`  | `generated` |
 
 One rung is worked by an agent swarm rather than by a single verb; the skill that
 dispatches it is linked above. `harness reading add` advances nothing: it gives a box to a line the
-segmenter missed *within* `ocr-mz`, and the recovered lines are adjudicated and
-written by the same two verbs as every other line.
+segmenter missed *within* `ocr-mz`, and the recovered lines are read like
+any other.
 
 ### Web Interfaces
 
@@ -140,7 +138,7 @@ ask your agent about the relevant config files.
 | `harness` verb       | stages                              | what it is                                 | port |
 |----------------------|-------------------------------------|--------------------------------------------|------|
 | `zones edit`         | `scanned`, `zoned-mz` -> `zoned-gt` | segmentation editor                        | 8732 |
-| `reading review` | `proposed` -> `decided`             | adjudicate a reading proposal              | 8731 |
+| `reading doubts --browser` | `proposed`                    | the lines two readers saw differently      | 8731 |
 | `edition serve`      | reads `generated`                   | the reading view                           | 8734 |
 
 They share one server, one door apiece; `--port` moves a door.

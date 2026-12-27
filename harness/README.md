@@ -21,7 +21,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `scans/` | 832 rasters at 300 dpi, bitonal where the page has no photograph, each carrying a PNG `tEXt` chunk naming the PDF it was cut from. **Derived** from `pdfs/`, not in git | `scans extract --all --rasters DIR`, then `scans swap DIR` |
 | `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `reading restore --commit`, and a restored page's repairs: `reading split`, `reading move`, `reading box` |
 | `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all. **Staging, for a page with ground truth**: `restore` lays each correction into `gt/ocr/` as a line and takes it out of here | `reading add` (geometry), `reading restore --commit` (into `gt/ocr/`) |
-| `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `restore` copies this skeleton into it. Derived, ignored | `ocr predict` |
+| `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `accept` copies this skeleton. Derived, ignored | `ocr predict` |
 | `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) for the boxes, `fig restore --commit` for the text |
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
@@ -41,7 +41,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `mz/names.json` | the words of the book's text by key, so that loading a file that names one need not read every page (`names.py`). Derived, ignored | whatever reads a key first |
 | `edition/geo/` | the compiled shape store the atlas draws: watersheds, language areas, coastline, `+ index.json SOURCES.md`. **Derived but tracked** — its sources are outside the repository, so a clone cannot rebuild it | `tools/build_geo.py --commit` |
 | `data/pdf_images.json` | the source PDFs' own embedded-image geometry: each page's master, the photographs on it, the shift from the legacy render space, and `_sources`, which digests the PDFs themselves. **Derived but tracked**, `edition/geo/`'s split and for its reason. The one witness to a figure's place that no person and no model produced | `scans extract --all --commit` |
-| `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `reading review`, `ocr crops`, `reading zoom` |
+| `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `reading set`, `reading answer`, `ocr crops`, `reading zoom` |
 | `scans/w-figs-blotted/` | training rasters: figures painted **white**. Derived, ignored; the 580 figure-less pages are symlinks | `zones blot`, `views build w-figs-blotted` |
 | `scans/w-figs/` | the raster of every page carrying a `gt/fig/` ALTO — a selection, not a view. Derived, ignored | `views build w-figs` |
 | `scans/w-ocr/` | raster beside ALTO for every page a human has been through. Membership is `gt/ocr/`, and so is the ALTO the link names. Derived, ignored | `views build w-ocr` |
@@ -57,8 +57,8 @@ the human file with the machine's would put a blend of ranks in front of the one
 layer whose subject is rank. The OCR library's `store` parameters have no default,
 the `ocr` CLI group defaults to `mz` (every verb there runs while the page has only
 a machine reading), a corpus count names `gt/ocr/`, and a reader of one page's text
-asks `readings.text_source`, which answers with the rank beside the path. `restore`
-writes `gt/ocr/` by name. The one surface that chooses a store for a human — the
+asks `readings.text_source`, which answers with the rank beside the path. `accept`
+writes `llm/ocr/` by name. The one surface that chooses a store for a human — the
 zones editor, opening on `gt` where a page is keyed and `mz` otherwise — reports
 the store it chose and that it was not pinned.
 
@@ -68,8 +68,7 @@ predictor writes `mz/zones/` through its own path and never touches `gt/`, and t
 one route from one store to the other is a human in the editor: a page with no
 ground truth of its own opens on the machine's reading as an *unsaved proposal*,
 labelled as one, and saving it writes `gt/zones/` through the same `save_zones` every
-other page uses. That is the shape `proposal.json` → `decision.json` → `restore`
-already has on the OCR side.
+other page uses.
 
 `zones check --store` is `gt` or `mz`, never a free directory path, because a free
 path is how a check ends up compared against its own input by typo. Over `gt/` errors gate; over `mz/` the identical
@@ -107,10 +106,9 @@ a few hours meant hand-rolled checks in `_namespace` and in `run_seam` — the
 convention's own anti-pattern ("argument validation is the parser's, not an
 if-chain's") with better manners. `exclusive(...)` and `require_exactly_one(...)`
 put it back at the declaration: `--json`/`--toon` on **every** action, `tei seam
---continues`/`--resumes`/`--fresh` (exactly one), `reading review
---issues`/`--html`/`--doubts`, and two in `agents`. The plain-click conversion had
-silently dropped the `reading review` group it replaced, which is the reason to be glad
-of the gate.
+--continues`/`--resumes`/`--fresh` (exactly one), `reading answer
+--text`/`--misprint`/`--meant`, and two in `agents`. The plain-click conversion had
+silently dropped one such group, which is the reason to be glad of the gate.
 
 Two mechanical notes. Click's own paired-flag form (`--continues` with `--fresh` as its off switch) was tried
 first and rejected: it makes giving *both* legal, last one wins, on a verb that
@@ -641,8 +639,8 @@ its line by `@ID` — and `move_line`, `reading move`. Caller invariant: **a wri
 moves a line moves its keys in the same act**; a key left behind names whatever line
 comes to stand at its index, which is what `2-068`'s review held for seven weeks.
 An `mz/` read of a checked page takes the checked page's indices by `@ID`
-(`lines.renumber`), so `reading review`'s and `reading witness`'s default witness joins the
-lines its keys mean.
+(`lines.renumber`), so `reading witness`'s default witness joins the lines its keys
+mean.
 
 **`reading_order.py`** — `reading queue --order`: the unread pages in the order that
 front-loads the lexicon, greedily, re-derived from the stores on every call. Each
@@ -674,7 +672,7 @@ Third, **`serialize`'s `sub_line_segmentation` defaults to `True`** and must be
 turned off: handed `ocr_record`s it emits a `<String>` per word, an `<SP>` per space
 and a `<Glyph>` per character, which is 3375 glyphs and a 1.4 MB file where
 `gt/ocr/` holds 49 strings in 30 KB. The size is the symptom; the rule is that
-`restore` copies this store's skeleton into `gt/ocr/`, so the two must be the same
+`accept` copies this store's skeleton into the page's text, so the two must be the same
 shape. They read alike either way — `page_lines` concatenates a line's `String`s —
 which is how the divergence survives until something reads `String/@CONTENT`
 expecting a line.
@@ -757,25 +755,11 @@ verdict applied, laid in `llm/zones/`; what holds a page back, which pages a hum
 still owes it, and the sampled error rate. The zone editor, the trainer and every
 measurement of the segmenter name `gt/zones/` and must go on doing so.
 
-**`review.py`** — the largest, and it does five things: span diffing, decision
-persistence (temp-then-rename, a `.prev`, and an append-only `.jsonl` journal),
-`restore`, `corrections`, and the review page's own state (`page_context`; the
-markup is `harness/web/templates/review/`). `corrections` lives here rather than in `proposal_check`
-because it reads *both* `proposal.json` and `decision.json`, and only this module
-owns both — it is the pass's own error profile, which `restore` had been computing
-per page and discarding.
-
-**`restore_skip` is `predict_skip`'s shape and exists for the same reason**: one
-rule in one place, with two callers (`--all` and the multi-ref loop) that would
-otherwise each grow a copy of it. It answers a sharper question than `restore`'s
-own `force` guard can, and has to — every page in `gt/ocr/` holds text, so that
-guard would refuse the whole store and a sweep refusing everything is not a sweep.
-The question is *is this decision newer than the ground truth it produced*: if not,
-the page was restored since it was adjudicated; if so, that adjudication is the
-human's own latest act and the sweep carries `force` on its behalf, the timestamps
-establishing the intent the flag would. Deliberately not keyed on the *proposal*'s
-mtime — a proposal is a reading, not an adjudication, and re-authoring one licenses
-no write.
+**`review.py`** — span diffing, the answers' file (`save_decisions`: temp-then-rename, a
+`.prev`, and an append-only `.jsonl` journal), `corrections`, and the page of single lines
+two things share: `reading doubts --browser` and the caption pass. `corrections` lives here
+rather than in `proposal_check` because it reads *both* `proposal.json` and
+`decision.json`.
 
 **`calls.py`** — what a page's reading cost, written by the tool rather than
 recalled: one line per image-producing call, appended to
@@ -1031,8 +1015,8 @@ request bodies. Four things in it are load-bearing:
   * **A test that asserts on behaviour reads the `.js` file, not the page.** The
     scripts are static assets now, so grepping the HTML for a handler finds
     nothing — and the tempting fix is to re-inline the script, which undoes the
-    change. `test_zones_ui.py` and `test_review_session.py` both read
-    `harness/web/static/js/` directly for this reason.
+    change. `test_zones_ui.py` reads `harness/web/static/js/` directly for
+    this reason.
 
 **`harness/web/site.py`** — `site build`: every text whose `project.json` declares
 `publish` (`layout.publish`), built by `harness/web/build.py` at its own prefix, under
@@ -1086,8 +1070,7 @@ opens it. Four arms of unequal strength: `rare` (a form whose character the corp
 almost never sets), `conflict` (one word spelled two ways against the store),
 `ratio`, which points and never decides, and `traps` (a native form keyed with a
 character outside the inventory, which the other three cannot see). Two properties bind callers. The prior is
-**leave-one-out unconditionally** — after `restore` a page's gt *is* the adjudicated
-descendant of its own proposal, so including it is the two-witnesses-that-are-one
+**leave-one-out unconditionally** — a checked page's text *is* the descendant of its own proposal, so including it is the two-witnesses-that-are-one
 collapse — and it is drawn from **density-selected** pages, which every report states
 in `prior_note`. `is_medial` generalises `detectors.medial_cap_positions` to the small caps
 rather than copying its lookbehind class; the two agree on every live position and a
@@ -1337,8 +1320,8 @@ columns and neither has to say so. Four properties bind callers:
   sections through, so every print reaches it, including `tei validate`'s prose,
   which never went through `out()`; `less` renders progressively, so a long
   multi-ref run still shows its first report immediately. An absent pager falls
-  back to printing rather than failing. **`zones edit` and `reading review` refuse it
-  at registration** (`pageable=False`), because they print a URL and block on a
+  back to printing rather than failing. **`zones edit` refuses it
+  at registration** (`pageable=False`), because it prints a URL and blocks on a
   server.
   Consequence that bites: **`mode(a)` is resolved and cached before the
   redirect.** Asked afterwards, `isatty()` is False and every table silently
@@ -1493,7 +1476,7 @@ and 284. A fact stated twice is a defect, and this was the worked example.
 
 Two things worth having at this end, because they are about the code rather than
 the configuration. `ruff` earned its place on the first run: `B905` found
-`restore`'s post-write verification comparing source against written page with a
+the page writer's post-write verification comparing source against written page with a
 bare `zip`, so a write that **dropped a line** would have been checked over the
 common prefix and reported clean — the repo's cardinal failure inside the
 function meant to catch it. And what `ty` found that is not a type error at all:

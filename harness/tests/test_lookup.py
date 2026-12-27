@@ -453,24 +453,6 @@ def test_an_expansion_is_not_a_correction(tmp_path):
     assert corrections(tmp_path)["changes"] == []
 
 
-def test_the_corpus_badge_is_derived_and_the_line_never_dims(tmp_path):
-    """The badge comes from `as_typed`, not from anything the reader opts into, and it
-    keeps a handled line from dimming for agreeing with the draft."""
-    from harness.tests.test_reader_surfacing import _rendered
-
-    html = _rendered(tmp_path, {
-        "0": {"text": nfd("Kuluˊči"), "as_typed": "{Kulu'c^i}"},
-        "1": {"text": "plain english line"},
-    })
-    import re
-    cls = {m.group(2): m.group(1) for m in
-           re.finditer(r'<div class="(ln[^"]*)" id="l(\d+)"', html)}
-    assert "noted" in cls["0"], "the handled line would dim for agreeing"
-    assert "noted" not in cls["1"]
-    assert "nb-corpus" in html.split('id="l0"')[1].split('id="l1"')[0]
-    assert "as typed:" in html
-
-
 def test_a_clean_handled_line_gates_nothing(tmp_path):
     p = tmp_path / "proposal.json"
     p.write_text(json.dumps(

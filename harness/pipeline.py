@@ -7,8 +7,8 @@
     zoned-gt   a human has been through the zones           — gt/zones/
     ocr-mz     baselines + CATMuS ran                       — mz/ocr/
     proposed   a reading proposal exists                    — review/PP-NNN/
-    decided    a human adjudicated it                       — review/PP-NNN/
-    ocr-gt     `restore` wrote the adjudicated text         — gt/ocr/
+    decided    the editor has answered for a line of it     — review/PP-NNN/
+    ocr-gt     its text has been checked whole              — gt/ocr/
     generated  the rules built the page's TEI               — tei/
 
 A page is generated from `llm/ocr/` once its reading is accepted, with nobody having

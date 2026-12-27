@@ -42,11 +42,10 @@ CASES = [
     ("zones /predict (list)", Z.Predict,
      {"ref": "1-097", "force": False}, ("ref", "force")),
     ("zones /delete", Z.Delete, {"ref": "1-097"}, ("ref",)),
-    # static/js/review.js `save()` — `lines` is an object keyed by line number.
-    ("review /save", R.Save,
-     {"ref": "1-080", "lines": {"1": {"text": "a", "note": ""}}},
-     ("ref", "lines", "withdraw")),
-    ("review /done", R.Done, {"ref": "1-080"}, ("ref",)),
+    # static/js/review-issues.js `collect()`.
+    ("review /issues/save", R.PatchBody,
+     {"edits": [{"ref": "1-080", "index": 1, "text": "a", "prior": "a", "note": "fine"}]},
+     ("edits",)),
     # static/js/ratify.js.
     ("edition /ratify", E.Ratify, {"id": "place:markova"}, ("id",)),
     # No JS posts this one today; the fields are `edition_ui._new`'s.

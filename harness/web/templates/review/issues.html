@@ -5,7 +5,7 @@
 {% block styles %}
 <style>:root{--f:{{ font | safe }};--fs:{{ font_size }}px;--bl:{{ box_lines }}}</style>
 <link rel="stylesheet" href="{{ static }}/css/review.css">
-{# The issue list's own rules; everything else is the single-ref page's sheet. #}
+{# The list's own rules; everything else is the shared sheet. #}
 <style>
 .iss{border-top:2px solid #999;margin:2.2em 0 0;padding-top:1.1em}
 .iss:first-of-type{border-top:none}
@@ -37,17 +37,11 @@
 The reading is pre-filled — change it only where the flag turns out to be right.
 What is required is the note, and <i>that's fine</i> is a finding, not a
 non-answer.<br>
-<b>This page holds fields belonging to different files.</b> That is the one thing
-the single-page review exists to prevent, so this one saves <b>whole or not at
+<b>This page holds fields belonging to different files.</b> So it saves <b>whole or not at
 all</b> and checks every box against the text the server sent for it — a form
 refilled by the browser after a crash fails that check instead of writing.
-{% if stands_on %}On a page with no decision yet it saves a <b>partial</b> one,
-holding these lines alone: the page stays open in the page-at-a-time review,
-where they show as decided and the rest of the page is still yours to go over,
-and it cannot be restored until you have.{% else %}It <b>patches</b> adjudicated
-pages and cannot create an adjudication: a ref with no decision is refused,
-because the unlisted lines would be written as though somebody had read
-them.{% endif %}<br>
+Each line you save becomes yours; no other
+line of its page does.<br>
 Context lines above and below each field are read-only and are there for what a
 crop alone cannot settle — whether a wrap took a hyphen, whether a quote opened
 on the line before.
@@ -69,14 +63,14 @@ that page's ALTO has no such line. Nothing on this page will write to them.</div
 
 {% for b in blocks %}
 <div class=iss id="i{{ loop.index }}">
-{# The reader's account sits in the head because the adjudicator must read it *before* the
+{# The reader's account sits in the head because it must be read *before* the
    crop: it says which question the crop is being consulted about. #}
 <div class=isshead><span class=r>{{ b.ref }}</span> line {{ b.idx }}
 <span class=why>⚑ {{ b.issue }}</span>
 {% if b.note or b.nclass %}<div class=rnote>
 {%- if b.nclass %}<span class="nb nb-{{ b.nclass }}">{{ b.nclass | upper }}</span>{% endif %}
 {{- b.note }}</div>{% endif %}</div>
-<div class=tags>{{- native_tags(b, stands_on) }}line {{ b.idx }}</div>
+<div class=tags>{{- native_tags(b) }}line {{ b.idx }}</div>
 {{- cp_lines(b) }}
 
 {% if b.before %}<div class=ctx><span class=n>{{ b.before.idx }}</span>{{ b.before.text }}</div>
@@ -91,7 +85,6 @@ that page's ALTO has no such line. Nothing on this page will write to them.</div
 
 <div class=meta><div class=metaL>
 {% if b.marks %}<div class=cp>{{ b.marks }}</div>{% endif %}
-{% if b.catmus is defined %}<div class=ref>{{ b.source }}: {{ b.catmus or '(empty)' }}</div>{% endif %}
 {% if b.typed %}<div class=astyped>as typed: {{ b.typed_html | safe }}</div>{% endif %}
 {% for k, v in b.extra or [] %}<div class=note>{{ k }}: {{ v }}</div>{% endfor %}
 </div>

@@ -1,6 +1,6 @@
 ---
 name: materials-reader
-description: Reads one page of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into review/PP-NNN/proposal.json — two text-layer copies set side by side, the scan where they part, the Russian keyed as printed, every native form read off the scan and listed for the editor. Stops there — review and restore are a human's. Takes its page off the queue `harness reading queue` writes.
+description: Reads one page of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into review/PP-NNN/proposal.json — two text-layer copies set side by side, the scan where they part, the Russian keyed as printed, every native form read off the scan and listed. Stops there — putting it into the text is not its job. Takes its page off the queue `harness reading queue` writes.
 tools: Bash, Read, Write, Edit, Glob
 model: sonnet
 memory: project
@@ -30,8 +30,8 @@ instant. A second call takes a second page and reads neither. If it prints
 nothing, the queue is empty: say so and stop, never choose a page yourself.
 
 **Your deliverable is `review/PP-NNN/proposal.json`, normalized, and `reading
-check` exiting 0. STOP THERE.** The editor reviews it; `restore` writes ground
-truth. Neither is yours.
+check` exiting 0. STOP THERE.** Putting it into the text (`reading accept`) is not
+yours.
 
 ## What you are asked for
 
@@ -162,7 +162,7 @@ finish.
   speck above a Russian letter is not an accent (1-325 l6, l16).
 - **The copies' `ь` after a finite verb is weak evidence.** Both read the hard
   sign as `ь` (`говоритъ`, `сидятъ`, `сталъ`, `тотъ`) on most pages: readers
-  corrected it some 650 times on 81 of the first 93 restored pages, and the
+  corrected it some 650 times on 81 of the first 93 finished pages, and the
   editor has restored none back. The prior for a finite verb's ending is `ъ`, high
   but not certain; `ь` remains where Russian has it (`говорить`, `жить`, `день`).
   Read it where the sense is not plain.
@@ -182,7 +182,7 @@ finish.
   l29).
 - **The Chukchi stream of a Section I page is not read** (the editor,
   2026-11-16). It is a `DiscardZone`: the witness leaves its lines out
-  (`discarded` counts them), `reading zoom` refuses them, and `restore` keys them
+  (`discarded` counts them), `reading zoom` refuses them, and the page keeps them
   empty. Write no entry for them, not even a note: an entry with no `text` is
   a defect (1-063 l12). A Chukchi row in `b_only` is the other copy's
   reading of one; leave it. Every line outside the zone is read as on any
@@ -284,7 +284,7 @@ note saying whose spelling it is. Spell each form's codepoints in
     a reader who sees the circumflex drops the dots under it — the commonest
     single correction to reach the editor. About a third of the circumflexed `а`
     in `gt/ocr/` carry it (11 of 39 when counted), and that is a floor, since the
-    bare ones were restored before anyone looked: no prior either way, so read it.
+    bare ones went in before anyone looked: no prior either way, so read it.
 - **A layer can read a letter as another one**, which no fold reaches: the forked
   `d` read as `ђ`; the barred `l` as `т` (`єłа́`); the `ҕ`-like `ђ` as `б` or `һ`
   (`нымту́мђын`, 1-024 l11, l15); `w` as `ш`; `ӈ` as `н` or `ц`; the tall `l` as

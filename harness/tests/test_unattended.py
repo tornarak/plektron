@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 from conftest import write_scan
 from test_marginal_ink import _page as ink_page
-from test_mz_to_gt import _mz_page, _proposal
 from test_pipeline_state import touch
 
 from harness import corrections, figures, layout, lines, recognize, textlayer
@@ -145,18 +144,6 @@ def test_a_damaged_review_file_is_named(tmp_path, name):
     touch(tmp_path, f"review/{REF}/{name}").write_text('{"lines": {"0', encoding="utf-8")
     with pytest.raises(ValueError, match=rf"{REF}.*{name}"):
         (load_proposal if name[0] == "p" else load_decisions)(REF, tmp_path)
-
-
-def test_a_restore_sweep_goes_past_a_damaged_decision(tmp_path, capsys):
-    from harness.review import save_decisions
-    for ref in ("1-060", "1-061"):
-        _mz_page(tmp_path, ref)
-        _proposal(tmp_path, ("one", "two"), ref)
-        save_decisions(ref, {0: {"text": "one"}, 1: {"text": "two"}}, tmp_path)
-    (tmp_path / "review/1-060/decision.json").write_text('{"lines": {"0', encoding="utf-8")
-    assert main(["reading", "restore", "--all", "--commit", "--root", str(tmp_path)]) == 1
-    assert (tmp_path / "gt/ocr/chukchi-1-061.xml").exists()
-    assert "decision.json" in capsys.readouterr().out
 
 
 def test_a_damaged_page_file_is_an_error_that_names_it(tmp_path, capsys):
@@ -322,19 +309,6 @@ def test_a_reading_with_no_scan_to_check_it_against_is_not_accepted(tmp_path):
     _reading(tmp_path)
     (tmp_path / "scans/chukchi-1-060.png").unlink(missing_ok=True)
     assert main(["reading", "accept", "--all", "--root", str(tmp_path)]) == 1
-
-
-def test_a_page_that_stands_on_its_reading_alone_is_checked_and_a_reviewed_one_is_not(
-        tmp_path):
-    from test_prose_stands import PAGE, _read, _text
-
-    from harness.review import restore, save_decisions
-    _read(_text(tmp_path), {0: PAGE[0], 1: PAGE[1]}, "1-060")
-    _printed(tmp_path, _line(900))
-    with pytest.raises(ValueError, match="no line holds"):
-        restore("1-060", tmp_path, "mz/ocr")
-    save_decisions("1-060", {i: {"text": PAGE[i]["text"]} for i in (0, 1)}, tmp_path)
-    assert restore("1-060", tmp_path, "mz/ocr")["lines"] == 2
 
 
 @pytest.mark.parametrize("ref, damage", [("1-009", False), ("1-001", True)],

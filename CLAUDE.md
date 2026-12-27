@@ -157,7 +157,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             Not gt/: a row may be a model's.
     data/   machine receipts: pdf_images.json _migrated.json.
     review/ one directory per page: proposal.json (a reading, not truth) and
-            decision.json (adjudicated) are tracked; the images are derived and
+            decision.json (the editor's answers, by line) are tracked; the images are derived and
             ignored. See harness/paths.py.
     models/ recognizers and segmenters; fig-seg is declared, not yet trained.
     pdfs/   symlinks to the three AMNH source PDFs, outside the repo.
@@ -219,7 +219,7 @@ every byte of this file on every page.
 | `keying_spec.md` | the character inventory. Binds both passes and human keying |
 | `.claude/agents/structure-patcher.md` | a band's table, list, verse or dialogue as a patch in `tei/patches/`: the contract, whole |
 | `.claude/agents/groundtruth-reader.md` | the raster→ALTO reading contract, whole — a reader's system prompt, spec transcluded |
-| `.claude/skills/rebuild-groundtruth/` | dispatching and adjudicating a batch of readers |
+| `.claude/skills/rebuild-groundtruth/` | dispatching a batch of readers and accepting what they read |
 | `.claude/skills/read-captions/` | the figure-caption re-read, whole — contact sheets, and the blindness the comparison needs |
 | `.claude/skills/train-zones/` | the zone segmenter's train→score→install loop and its measured state |
 | `.claude/skills/train-figures/` | the same for the figure segmenter, dormant — trains on raw scans; its negatives |

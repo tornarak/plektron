@@ -11,7 +11,7 @@ import pytest
 from conftest import write_zone_config, write_zones
 from lxml import etree
 from PIL import Image
-from test_mz_to_gt import _mz_page
+from test_accept import _mz_page
 
 from harness import figures as F
 from harness import leaves as L
