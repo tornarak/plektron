@@ -110,6 +110,11 @@ TEXT_SPLITS = ("train", "eval")
 #: when it is not.
 SPLITS = (*TEXT_SPLITS, *LEAF_KINDS)
 
+#: Beside them in `gt/zones/`: the leaves the editor says are text.
+TEXT_LST = "_text.lst"
+#: Where the leaves out of the text on agents' word are listed, a list a kind as in `gt/`.
+AGENTS = "llm/zones"
+
 # Two kinds sharing an initial would leave one unreachable from the editor's keyboard.
 assert len({k[0] for k in LEAF_KINDS}) == len(LEAF_KINDS), \
     "leaf kinds must have distinct initials; the editor keys off them"
@@ -260,11 +265,11 @@ def settled_refs(root: Path = Path("."), store: str = ZONEDIR,
     ruled leaf, which holds no file. A machine store has no leaf rulings, so there the
     two agree.
 
-    `splits` is a `load_splits` the caller already holds; loading re-reads every list.
+    `splits` is an `own_splits` the caller already holds; loading re-reads every list.
     """
     refs = set(zone_refs(root, store))
     if store == ZONEDIR:
-        splits = load_splits(root) if splits is None else splits
+        splits = own_splits(root) if splits is None else splits
         refs |= {r for r, v in splits.items() if v in LEAF_KINDS}
     return sorted(refs, key=parse_ref)
 
@@ -280,6 +285,7 @@ def keyed(ref: str, root: Path = Path("."),
     **Never satisfied by a machine**: `has_zones(store=MZDIR)` here would let one
     `zones predict` sweep mark the whole corpus done.
     """
+    splits = own_splits(root) if splits is None else splits
     return has_zones(ref, root) or is_exempt(ref, root, splits)
 
 
@@ -450,8 +456,18 @@ def _read_lst(p: Path) -> list[str]:
             if ln.strip()]
 
 
-def load_splits(root: Path = Path(".")) -> dict[str, str]:
-    """`{ref: split}` over the lists — a text-page split, or what the leaf is.
+def list_files(root: Path = Path(".")) -> list[Path]:
+    """The lists that say which leaves are out of the text: the editor's and the agents'."""
+    return ([_lst_path(root, k) for k in SPLITS] + [zone_dir(root) / TEXT_LST]
+            + [_agents_lst(root, k) for k in LEAF_KINDS])
+
+
+def own_splits(root: Path = Path(".")) -> dict[str, str]:
+    """`{ref: split}` over the editor's lists — a text-page split, or what the leaf is.
+
+    **What writes a store, trains, gates, or says a human has been here asks this**, never
+    `load_splits`: a list rewritten off the two together would take an agent's word in as
+    the editor's.
 
     A ref in more than one file resolves to the **most exclusionary** of them: any
     leaf kind over `eval` over `train`, so a contradiction never trains on a plate.
@@ -473,9 +489,72 @@ def load_splits(root: Path = Path(".")) -> dict[str, str]:
     return out
 
 
+def _agents_lst(root: Path, kind: str) -> Path:
+    return Path(root) / AGENTS / f"_{kind}.lst"
+
+
+def text_ruled(root: Path = Path(".")) -> set[str]:
+    """The leaves the editor has said are text, whatever an agent calls them."""
+    return {ref_of(Path(n).stem, root) for n in _read_lst(zone_dir(root) / TEXT_LST)}
+
+
+def _write_lst(p: Path, refs, root: Path) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(p, "".join(f"{stem_for(r, root)}.xml\n"
+                            for r in sorted(refs, key=parse_ref)))
+
+
+def rule_text(refs: list[str], root: Path = Path(".")) -> None:
+    """The editor's word that these leaves are text: out of the leaf lists, a text split
+    kept."""
+    refs = {norm_ref(r) for r in refs}
+    for kind in LEAF_KINDS:
+        p = _lst_path(root, kind)
+        held = {ref_of(Path(n).stem, root) for n in _read_lst(p)}
+        if held & refs:
+            _write_lst(p, held - refs, root)
+    _write_lst(zone_dir(root) / TEXT_LST, text_ruled(root) | refs, root)
+
+
+def _untext(refs, root: Path) -> None:
+    held = text_ruled(root)
+    if held & set(refs):
+        _write_lst(zone_dir(root) / TEXT_LST, held - set(refs), root)
+
+
+def agents_kinds(root: Path = Path("."), own: dict | None = None) -> dict[str, str]:
+    """`{ref: kind}` for each leaf out of the text on agents' word alone (`leaves.accept`):
+    the editor has said nothing of it."""
+    own = own_splits(root) if own is None else own
+    text = text_ruled(root)
+    return {ref: kind for kind in LEAF_KINDS for n in _read_lst(_agents_lst(root, kind))
+            if (ref := ref_of(Path(n).stem, root)) not in own and ref not in text}
+
+
+def set_agents_kinds(mapping: dict[str, str], root: Path = Path(".")) -> None:
+    """Record what agents settled each leaf is, `""` for text. **It deletes nothing**: a
+    zone file a leaf already has stays, and is not read while the leaf is out."""
+    mapping = {norm_ref(r): k for r, k in mapping.items()}
+    if bad := set(mapping.values()) - {"", *LEAF_KINDS}:
+        raise ValueError(f"a leaf kind is one of {', '.join(LEAF_KINDS)}, not {bad}")
+    for kind in LEAF_KINDS:
+        p = _agents_lst(root, kind)
+        held = {ref_of(Path(n).stem, root) for n in _read_lst(p)}
+        now = (held - set(mapping)) | {r for r, k in mapping.items() if k == kind}
+        if now != held:
+            _write_lst(p, now, root)
+
+
+def load_splits(root: Path = Path(".")) -> dict[str, str]:
+    """`own_splits`, and under it each leaf that is out of the text on agents' word
+    (`agents_kinds`): what builds, rasters or reads the book asks this."""
+    own = own_splits(root)
+    return agents_kinds(root, own) | own
+
+
 def is_exempt(ref: str, root: Path = Path("."),
               splits: dict[str, str] | None = None) -> bool:
-    """Has a human ruled this leaf out of the transcription tracks?
+    """Is this leaf out of the transcription tracks, on the editor's word or agents'?
 
     **Every caller asks this; none spells the test itself.** A caller that looked for a
     filename in a list would fail open: rename the list and the test silently returns
@@ -507,6 +586,8 @@ def set_split(ref: str, split: str, root: Path = Path(".")) -> dict:
         entries = sorted(set(entries),
                          key=lambda e: parse_ref(ref_of(Path(e).stem, root)))
         write_atomic(p, "".join(e + "\n" for e in entries))
+    if split in LEAF_KINDS:
+        _untext([ref], root)
     return {"ref": ref, "split": split}
 
 
@@ -590,7 +671,7 @@ def departures(refs: list[str], root: Path = Path("."),
     22 px). Moving `NUDGE_PX` moves what `remark_eval` selects.
     """
     nudge_px = px(root, NUDGE_PX) if nudge_px is None else nudge_px
-    splits = load_splits(root)
+    splits = own_splits(root)
     out = []
     for ref in ptrack(refs, tick):
         ref = norm_ref(ref)
@@ -648,7 +729,7 @@ def set_splits(mapping: dict[str, str], root: Path = Path(".")) -> dict:
     for split in mapping.values():
         if split not in SPLITS:
             raise ValueError(f"split must be one of {', '.join(SPLITS)}, not {split!r}")
-    current = load_splits(root)
+    current = own_splits(root)
     current.update({norm_ref(r): s for r, s in mapping.items()})
     zone_dir(root).mkdir(parents=True, exist_ok=True)
     counts = {}
@@ -657,6 +738,7 @@ def set_splits(mapping: dict[str, str], root: Path = Path(".")) -> dict:
         counts[split] = len(refs)
         write_atomic(_lst_path(root, split),
                      "".join(f"{stem_for(r, root)}.xml\n" for r in refs))
+    _untext([norm_ref(r) for r, s in mapping.items() if s in LEAF_KINDS], root)
     return counts
 
 
@@ -675,7 +757,7 @@ def mark(refs: list[str], split: str, root: Path = Path("."),
     if split not in SPLITS:
         raise ValueError(f"split must be one of {', '.join(SPLITS)}, not {split!r}")
     refs = [norm_ref(r) for r in refs]
-    before = load_splits(root)
+    before = own_splits(root)
     rows = [{"ref": r, "was": before.get(r, ""), "now": split,
              "dropped": len(read_zones(r, root)) if split in LEAF_KINDS
                         and alto_for(r, root).exists() else 0}
@@ -705,7 +787,7 @@ def remark_eval(root: Path = Path("."), fraction: float = 0.20,
 
     Reports without writing unless `commit`.
     """
-    splits = load_splits(root)
+    splits = own_splits(root)
     train = sorted((r for r, s in splits.items() if s == "train"), key=parse_ref)
     target = round(fraction * len(train))
 
@@ -737,7 +819,7 @@ def remark_eval(root: Path = Path("."), fraction: float = 0.20,
         for ref in picked:
             set_split(ref, "eval", root)
 
-    after = load_splits(root)
+    after = own_splits(root)
     return {"committed": commit, "fraction": fraction,
             "moved": len(picked),
             "eval_before": sum(1 for s in splits.values() if s == "eval"),
@@ -1058,7 +1140,7 @@ def save_zones(ref: str, zones: list[dict], root: Path = Path("."),
     a page keyed *before* it was ruled.
     """
     ref = norm_ref(ref)
-    effective = split or load_splits(root).get(ref) or DEFAULT_SPLIT
+    effective = split or own_splits(root).get(ref) or DEFAULT_SPLIT
     if not zones and effective not in LEAF_KINDS:
         raise ValueError(
             f"{ref} has no zones and is marked {effective!r} — an empty text page "
@@ -1087,7 +1169,7 @@ def save_zones(ref: str, zones: list[dict], root: Path = Path("."),
 
     if exempt is not None:
         set_exempt(ref, exempt, root)
-    marked = load_splits(root).get(ref)
+    marked = own_splits(root).get(ref)
     if split is not None:
         set_split(ref, split, root)
     elif marked is None:
@@ -1125,7 +1207,7 @@ def clear_leaf(ref: str, root: Path = Path("."), split: str = "",
     """
     ref = norm_ref(ref)
     stamp = stamp or time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    split = split or load_splits(root).get(ref) or ""
+    split = split or own_splits(root).get(ref) or ""
     # `save_zones`' key set, so a caller need not know which of the two ran. `zones` is
     # what the page holds *now*, zero, which the editor writes into its store selector;
     # `dropped` is what was taken away. The client keys its redraw off `cleared`.
@@ -1169,7 +1251,7 @@ def delete_zones(ref: str, root: Path = Path("."), commit: bool = False,
     """
     ref = norm_ref(ref)
     p = alto_for(ref, root)
-    splits = load_splits(root)
+    splits = own_splits(root)
     rules = load_exempt(root).get(ref, [])
     ink_ex = load_ink_exempt(root).get(ref, [])
     zones = read_zones(ref, root) if p.exists() else []
@@ -1425,11 +1507,11 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
     cover that ink, never that no line was dropped in it; `harness/corrections.py` holds
     the line layer.
 
-    `splits` is a `load_splits` the caller already holds. A sweep should pass it, the load
+    `splits` is an `own_splits` the caller already holds. A sweep should pass it, the load
     being a large pure-Python cost per page.
     """
     cfg = cfg or zc.load_config(root)
-    splits = load_splits(root) if splits is None else splits
+    splits = own_splits(root) if splits is None else splits
     ref = norm_ref(ref)
     zones = read_zones(ref, root, with_points=True, store=store)
 
@@ -1583,7 +1665,7 @@ def validate_corpus(root: Path = Path("."), cfg: dict | None = None,
     #
     # Pages are measured in the pool; the counters, the census and the cache write stay in
     # one thread and in ref order, so the report is identical whatever `jobs` says.
-    splits = load_splits(root)
+    splits = own_splits(root)
 
     def _measure(ref: str):
         return (ref,
@@ -2715,7 +2797,7 @@ def paragraph_audit(root: Path = Path("."), cfg: dict | None = None,
     min_h = int(spec.get("min_line_h_px", 6))
     min_w = int(spec.get("min_line_w_px", 50))
     margin_pct = int(spec.get("margin_pct", 25))
-    splits = load_splits(root)
+    splits = own_splits(root)
 
     rows: list[dict] = []
     pages = asserted = recovered = internal = fired = 0
@@ -2885,7 +2967,7 @@ def model_splits(model_path: str | Path,
 def _frozen_splits(root: Path = Path(".")) -> dict[str, str] | None:
     """The split the training run actually consumed, from `train/zones-seg/data/*.lst`.
 
-    **Not `load_splits`**: the live lists move, a page keyed after the run defaulting into
+    **Not `own_splits`**: the live lists move, a page keyed after the run defaulting into
     `train`. None when the frozen lists are missing, and the caller must then refuse, not
     substitute.
     """
@@ -3192,7 +3274,7 @@ def score(root: Path = Path("."), cfg: dict | None = None,
     mz_refs = set(zone_refs(root, MZDIR))
     # **A ruled leaf is not scored.** It has no correct segmentation, so every region drawn
     # there would count as spurious and pull the precision down.
-    splits_now = load_splits(root)
+    splits_now = own_splits(root)
     # A model can be asked about every keyed page; a store only about the pages it holds.
     candidates = gt_refs if model_path is not None else (gt_refs & mz_refs)
     skipped_exempt = sorted(r for r in candidates
@@ -3610,7 +3692,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     fills.
     """
     import os
-    splits = load_splits(root)
+    splits = own_splits(root)
     # A corpus with no config declares no folds; `merged` in the report says so.
     try:
         merges = zc.train_merges(zc.load_config(root))

@@ -407,8 +407,8 @@ def watched(root: Path = Path(".")) -> list[Path]:
     """The files a chapter span is a function of, for a cache key: the ToC, every
     page the edition could render, and the leaf rulings, since a cover or blank
     at a span's end comes off it."""
-    from .zones import LEAF_KINDS, zone_dir
+    from .zones import list_files
     root = Path(root)
     return ([root / "edition" / "toc.json"]
             + sorted(page_files(root / "tei", ".xml", root))
-            + [zone_dir(root) / f"_{k}.lst" for k in LEAF_KINDS])
+            + list_files(root))

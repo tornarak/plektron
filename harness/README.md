@@ -865,7 +865,9 @@ declarative order rules. `order_warnings` is pure and is transcribed into the
 editor's JS, with `harness/tests/test_zones_order.py` holding the two together. Every rule
 here is a *warning* — nothing in this config can refuse a save.
 
-**`zones.py`** — the zone stores: the ALTO writer (eScriptorium dialect, no
+**`zones.py`** — the zone stores, and the lists that say what a leaf is: `own_splits` is the
+editor's, `load_splits` those with the agents' under them. What writes, trains or gates asks
+the first. The rest of it: the ALTO writer (eScriptorium dialect, no
 `TextLine`, `mz_` ids, atomic with a `.prev` and a journal), the split lists, the
 exemptions, `validate_page`/`validate_corpus`, the blot sweep, the segtrain
 assembly and the predictor. **Errors are mechanical and set the exit code;

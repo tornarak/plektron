@@ -47,7 +47,7 @@ def repo(tmp_path: Path) -> Path:
 
 class TestASuppliedSplitMapIsUsed:
     def test_it_matches_the_map_built_internally(self, repo, cfg):
-        splits = zn.load_splits(repo)
+        splits = zn.own_splits(repo)
         for ref in ("1-001", "1-002"):
             assert zn.validate_page(ref, repo, cfg, ink=False, splits=splits) == \
                 zn.validate_page(ref, repo, cfg, ink=False)
@@ -55,7 +55,7 @@ class TestASuppliedSplitMapIsUsed:
     def test_the_split_column_still_reports_what_the_lists_say(self, repo, cfg):
         (repo / "gt" / "zones" / "_plate.lst").write_text(
             "chukchi-1-002.xml\n", encoding="utf-8")
-        splits = zn.load_splits(repo)
+        splits = zn.own_splits(repo)
         assert splits["1-002"] == "plate"
         assert zn.validate_page("1-002", repo, cfg, ink=False,
                                 splits=splits)["split"] == "plate"
@@ -104,9 +104,9 @@ class TestTheListItself:
         """Counts the reads, since the rows are identical either way."""
         splits_built: list[int] = []
         cache_read: list[int] = []
-        real_splits, real_cache = zn.load_splits, zn.load_ink_cache
+        real_splits, real_cache = zn.own_splits, zn.load_ink_cache
 
-        monkeypatch.setattr(zn, "load_splits",
+        monkeypatch.setattr(zn, "own_splits",
                             lambda root=Path("."): (splits_built.append(1),
                                                     real_splits(root))[1])
         monkeypatch.setattr(zn, "load_ink_cache",

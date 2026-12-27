@@ -347,7 +347,7 @@ def run_edit(a) -> int:
         # **`keyed`, not `has_zones`**: a leaf ruled `plate` holds no zone file, and the
         # file test would send every session back to the same plate.
         with progress("finding where to resume") as tick:
-            splits = zmod.load_splits(a.root)
+            splits = zmod.own_splits(a.root)
             start = next((r for r in ptrack(itin, tick)
                           if not zmod.keyed(r, a.root, splits)), itin[0])
     if not start:
@@ -374,7 +374,7 @@ def run_edit(a) -> int:
               "   (Done button on the page, or ctrl-c)"]
     if itin:
         with progress("counting the itinerary") as tick:
-            splits = zmod.load_splits(a.root)
+            splits = zmod.own_splits(a.root)
             done = sum(1 for r in ptrack(itin, tick)
                        if zmod.keyed(r, a.root, splits))
         banner.append(

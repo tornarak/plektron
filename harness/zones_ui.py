@@ -280,7 +280,7 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
     # `keyed` and not the file test: a ruled leaf is settled without holding a zone file.
     # The splits are loaded once and handed down, since `keyed` reads every `.lst` file
     # when not given them and the `done` count below asks it per page.
-    _splits = zn.load_splits(root)
+    _splits = zn.own_splits(root)
     keyed = zn.keyed(ref, root, _splits)
     shown = effective_store(ref, root, store)
 
@@ -618,7 +618,7 @@ def list_context(root: Path, cfg: dict, itinerary: list[str] | None = None,
     by_label = zc.types_by_label(cfg)
     # Read once for the whole list and handed to everything below: per row it would
     # re-read every `.lst` file (`test_zones_list_hoisting.py`).
-    _splits = zn.load_splits(root)
+    _splits = zn.own_splits(root)
     # An itinerary overrides the scope. Unscoped, the universe is **both stores**: a page
     # with a prediction and no ground truth is the work this list exists to queue.
     if itinerary is not None:

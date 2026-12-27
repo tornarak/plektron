@@ -273,8 +273,8 @@ def readable(root: Path) -> list[str]:
 def _split_files(root: Path) -> list[Path]:
     """Every list a leaf ruling can be written in, derived from the vocabulary so that a
     new kind cannot be missing from the key."""
-    from ..zones import LEAF_KINDS, zone_dir
-    return [zone_dir(Path(root)) / f"_{k}.lst" for k in LEAF_KINDS]
+    from ..zones import list_files
+    return list_files(Path(root))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -294,7 +294,7 @@ def _leaf_kinds(root: str, _key: bytes) -> dict[str, str]:
 
 
 def leaf_kinds(root: Path) -> dict[str, str]:
-    """`{ref: kind}` for every leaf a human ruled out of the tracks. Keyed as `exempt`."""
+    """`{ref: kind}` for every leaf out of the tracks. Keyed as `exempt`."""
     return _leaf_kinds(str(root), stamp(_split_files(root)))
 
 

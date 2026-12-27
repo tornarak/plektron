@@ -113,20 +113,25 @@ def _next(ref: str, root: Path, row: dict, has: dict) -> str:
 
 
 def page_state(ref: str, root: Path = Path("."),
-               splits: dict[str, str] | None = None) -> dict:
-    """One page's row. `splits` is passed in by `survey` to read the lists once."""
+               splits: dict[str, str] | None = None,
+               agents: dict[str, str] | None = None) -> dict:
+    """One page's row. `splits` and `agents` are passed in by `survey` to read the lists
+    once."""
     from .zones import MZDIR as ZONES_MZ
     from .zones import ZONEDIR as ZONES_GT
+    from .zones import agents_kinds, is_exempt, load_splits, scan_for
     from .zones import alto_for as zone_alto
-    from .zones import is_exempt, load_splits, scan_for
 
     ref = norm_ref(ref)
     if splits is None:
         splits = load_splits(root)
+    if agents is None:
+        agents = agents_kinds(root)
 
     scan = scan_for(ref, root).exists()
     exempt = is_exempt(ref, root, splits)
-    zones = (splits[ref] if exempt else
+    # `plate?`: out of the text on agents' word alone.
+    zones = (splits[ref] + ("?" if ref in agents else "") if exempt else
              "gt" if zone_alto(ref, root, ZONES_GT).exists() else
              "llm" if zone_source(ref, root)[1] == "#llm" else
              "mz" if zone_alto(ref, root, ZONES_MZ).exists() else "")
@@ -189,9 +194,9 @@ def survey(refs: list[str], root: Path = Path("."),
            tick: Callable | None = None) -> list[dict]:
     """`page_state` over many refs, reading the split lists once."""
     from .parallel import ptrack
-    from .zones import load_splits
-    splits = load_splits(root)
-    return [page_state(r, root, splits) for r in ptrack(refs, tick)]
+    from .zones import agents_kinds, load_splits
+    splits, agents = load_splits(root), agents_kinds(root)
+    return [page_state(r, root, splits, agents) for r in ptrack(refs, tick)]
 
 
 def tally(rows: list[dict]) -> list[dict]:
