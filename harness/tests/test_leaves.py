@@ -355,6 +355,24 @@ def test_a_models_catalogue_digits_never_publish(said, keyed):
     assert L.as_keyed(said) == keyed
 
 
+def test_a_caption_goes_in_with_the_books_lookalikes_folded(root):
+    """A dot printed above a `g` is the dot below, whoever writes the caption."""
+    from harness import keying
+    assert keying.rules(root).on("dot_above_g")
+    assert L.caption_line("tn\u0303a\u02ca\u026ar\u0121\u026an", root) == (
+        "tn\u0303a\u02ca\u026arg\u0323\u026an", [])
+    assert L.typed("r\u0121\u026an", root) == "rg\u0323\u026an"
+
+
+def test_a_caption_goes_in_with_the_texts_own_folds(root, monkeypatch):
+    import dataclasses
+
+    from harness import keying
+    rules = dataclasses.replace(keying.rules(root), folds={"\u049b": "\u04c4"})
+    monkeypatch.setattr(keying, "rules", lambda _root: rules)
+    assert L.caption_line("а\u049bа", root)[0] == "а\u04c4а"
+
+
 def _cli(root, capsys, *argv):
     from harness.cli import main
     code = main(["leaf", *argv, "--root", str(root), "--json"])

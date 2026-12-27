@@ -139,14 +139,24 @@ def as_keyed(line: str) -> str:
     return re.sub("(?<=[^\\W\\d_])([\u0300-\u036f]*)[\u2032\u00b4]", "\\1\u02ca", line)
 
 
+def folded(line: str, root: Path) -> str:
+    """`line` (NFD) in the text's own codepoints: its folds, and a dot above a `g` set below
+    where the notation has only that one."""
+    from . import keying
+    from .detectors import DOT_ABOVE_G
+    rules = keying.rules(root)
+    line = rules.fold(line)
+    return DOT_ABOVE_G.sub("g\u0323", line) if rules.on("dot_above_g") else line
+
+
 def caption_line(line: str, root: Path) -> tuple[str, list[str]]:
-    """`as_keyed`, any `{key}` or `{?key}` in the line made the form it names first; and
-    why one could not be."""
+    """`as_keyed` and `folded`, any `{key}` or `{?key}` in the line made the form it names
+    first; and why one could not be."""
     refused: list[str] = []
     if "{" in line or "}" in line:
         from .lookup import expand
         line, refused = expand(line, root)
-    return as_keyed(line), refused
+    return folded(as_keyed(line), root), refused
 
 
 def _box(v, size: tuple[int, int]) -> list[int] | None:
@@ -498,7 +508,7 @@ def typed(line: str, root: Path) -> str:
     line, refused = expand(line, root) if "{" in line or "}" in line else (line, [])
     if refused:
         raise ValueError("; ".join(refused))
-    line = unicodedata.normalize("NFD", line.strip())
+    line = folded(unicodedata.normalize("NFD", line.strip()), root)
     if bad := unlicensed_marks(line, keying.rules(root)):
         raise ValueError("unlicensed mark: " + "; ".join(
             f"{h['mark']} on {h['base']} in {h['context']!r}" for h in bad))

@@ -147,7 +147,7 @@ def _spacing_hits(text: str, commentary: bool = False) -> list[dict]:
 #
 # **When a store moves, its glob moves with it**: a glob left behind stops looking and
 # says nothing. The file count `corpus normalize --all` reports must not change.
-SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
+SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "llm/fig/*.xml", "tei/*.xml",
                # NFD matters here because an alias spelled precomposed silently fails to
                # match the page. **The quote and apostrophe checks do not read this
                # store**: an entry is the editor's own voice, not the print, and holds
