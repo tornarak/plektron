@@ -1,0 +1,37 @@
+{#- The questions of one list, as the screen asks for them (`ruling.js`). A button's
+    `data-set` is what it answers, and a box's `data-text` what stands there now. -#}
+{% macro button(c, n, key) -%}
+<button type=button data-answer data-table="{{ c.table }}" data-row="{{ c.row or n.row }}" data-set='{{ c.set | tojson }}'>
+{{- c.label }}{% if key %} <kbd>alt-{{ key }}</kbd>{% endif %}</button>
+{%- endmacro %}
+
+{% for c in cards %}
+<div class="ln card" id="q-{{ c.kind }}-{{ c.n }}" tabindex=-1 data-kind="{{ c.kind }}" data-n="{{ c.n }}" data-table="{{ c.table }}" data-row="{{ c.row }}" data-ref="{{ c.ref }}" data-at="{{ c.at if c.at is number else -1 }}" data-name="{{ c.form or c.ref }}" data-note="{{ c.note }}" data-forms='{{ c.forms | tojson }}'{% if c.said %} data-doubted{% endif %} data-read="{{ reading }}/page/{{ c.ref }}{% if c.at is number %}#l-{{ c.ref }}-{{ c.at }}{% endif %}">
+<div class=tags>{% if c.ref %}<a href="{{ reading }}/page/{{ c.ref }}{% if c.at is number %}#l-{{ c.ref }}-{{ c.at }}{% endif %}" target=_blank>{{ c.ref }}{% if c.at is number %} line {{ c.at }}{% endif %}</a>{% endif %}<b class=whose></b></div>
+{% for s in c.said %}<div class=doubted>{{ s.by }}{% if s.answer %} would say <b>{{ s.called or s.answer }}</b>{% else %} cannot say{% endif %}: {{ s.why }}</div>{% endfor %}
+{% if c.stands %}<div class=stands>stands now: {% for k, v in c.stands.cells %}{{ k }} <b>{{ v }}</b>{{ ', ' if not loop.last }}{% else %}ruled so{% endfor %}
+<span class=ref>by {{ c.stands.by }}, {{ 'read by nobody' if c.stands.review == 'mz' else 'read by ' ~ c.stands.review }}{% if c.note %}: {{ c.note }}{% endif %}</span></div>{% endif %}
+<ul class="places{{ ' set' if c.lines }}">
+{% for p in c.places %}<li>{% if p.ref %}<a href="{{ reading }}/page/{{ p.ref }}{% if p.line is number %}#l-{{ p.ref }}-{{ p.line }}{% endif %}" target=_blank>{{ p.ref }}</a> {% endif %}<span>{% for t in p.parts %}{% if loop.index0 % 2 %}<b>{{ t }}</b>{% else %}{{ t }}{% endif %}{% endfor %}{% if p.label %} <i>spelled {{ p.label }}</i>{% endif %}</span></li>
+{% endfor %}</ul>
+{% for s in c.strips %}<img class=crop loading=lazy src="{{ base }}/strip/{{ s }}" alt="scan">
+{% endfor %}
+{% for f in c.facts %}<div class=fact>{{ f }}</div>{% endfor %}
+<div class=ask><span class=q>{% if c.form %}<b>{{ c.form }}</b>: {% endif %}{{ c.asks }}</span>
+{% set keys = 'jkuimnbyh' %}
+{% for x in c.choices %}{{ button(x, c, keys[loop.index0] if loop.index0 < keys | length else '') }}
+{% endfor %}
+<button type=button data-dismiss aria-label="dismiss" title="{{ 'dismiss: take the doubt away and leave the row as it is' if c.said else 'leave it open, and take it off the screen' }}">X <kbd>alt-l</kbd></button>
+</div>
+{% if c.boxes %}<div class=boxes>
+{% for b in c.boxes %}<label><span>{{ b.label }}</span>
+<textarea rows=1 class="box{{ ' short' if b.col in ('lang', 'part', 'number') }}" spellcheck=false autocomplete=off data-table="{{ b.table }}" data-row="{{ b.row or c.row }}" data-col="{{ b.col }}" data-text="{{ b.value }}"></textarea>
+{% if b.col == 'lang' and c.fills %}<span class=fills>{% for f in c.fills %}<button type=button data-fill="{{ f.value }}">{{ f.label }}</button>
+{% endfor %}</span>{% endif %}</label>
+{% endfor %}</div>{% endif %}
+<div class=trouble role=alert hidden></div>
+<div class=where></div>
+<div class=acts><button type=button data-act=note>note…</button></div>
+<div class=more hidden>note <input class=hnote autocomplete=off data-text=""></div>
+</div>
+{% endfor %}

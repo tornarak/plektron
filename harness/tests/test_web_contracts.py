@@ -15,6 +15,7 @@ import pytest
 from harness.web import edition as E
 from harness.web import leaf as LF
 from harness.web import review as R
+from harness.web import ruling as RL
 from harness.web import zones as Z
 
 ZONE = {"label": "MainZone-P", "y0": 100, "y1": 200,
@@ -61,6 +62,12 @@ CASES = [
     ("review /save, a line", R.LineSave,
      {"index": 1, "text": "a", "prior": "a", "note": "x", "misprint": "", "meant": "teh => "},
      ("index", "text", "prior", "note", "misprint", "meant")),
+    # static/js/ruling.js `send()`.
+    ("ruling /save", RL.Save,
+     {"kind": "word", "n": 3, "answers": [
+         {"table": "language", "row": "ke'let", "set": {"lang": "ckt", "note": "x"}}],
+      "dismiss": [{"table": "language", "row": "ke'let"}]},
+     ("kind", "n", "answers", "dismiss")),
     # static/js/ratify.js.
     ("edition /ratify", E.Ratify, {"id": "place:markova"}, ("id",)),
     # No JS posts this one today; the fields are `edition_ui._new`'s.

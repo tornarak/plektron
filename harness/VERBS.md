@@ -157,7 +157,7 @@ size", and `test_cli_surface.test_every_corpus_wide_action_reports_progress`
 holds it against the parser, so a new `--all` action cannot arrive silent.
 Several verbs without `--all` report too — `ocr crops`, `reading sheets`, `reading zoom`,
 `reading numbered`, `train score zones`, `train install zones` — which is never a defect; the
-rule is a floor. The exceptions are `leaf edit` and `reading edit`, which open at once
+rule is a floor. The exceptions are `leaf edit`, `reading edit` and `ruling edit`, which open at once
 and read no page before it is reached, and `agents usage` and `agents transcript`, whose
 `--all` enumerates this project's sessions in `/tmp`, reaped between runs: a bar
 whose appearance depends on when the machine last cleared its temp directory is
@@ -241,7 +241,7 @@ A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
 
 **The browser tools share one server.** `reading edit`, `zones edit`, `leaf edit` and
-`edition serve` are one process on four ports, 8731 to 8734, so `--port` names an editor's
+`edition serve` are one process on five ports, 8731 to 8735, so `--port` names an editor's
 door onto it. A second invocation for the same text joins the
 running server, prints `(joined the running server)` and opens a tab; for another
 text it exits 2 naming both roots. **A leftover process holds every port, not just
@@ -1816,7 +1816,8 @@ With `--answers`, takes in the coordinator's file, all of it or none:
 
 **Reads** the database, the book's text. **Writes** the database, with `--commit`. **Exit** 0; 1 where any row is refused, and then none is written.
 **Note** **a misprint is what the compositor got wrong.** The page keeps the print in `<sic>` and sets the correction in `<corr>`. What a recognizer misread is a correction to `gt/ocr/`, and so is a letter the type wore down: `1-046`'s "reguiarly" is an abraded l. `printed` must stand once on its line, read as the edition sets it: a word broken over a line end is whole on the line it starts on. Named by its page, it is found where one line prints it, and otherwise the lines that do are listed.
-**Note** **a page turn has three answers**, for two questions: does the element run across, and does its unit, a quotation's paragraph, a list's item, a table's row? `continues` is yes to both, `resumes` yes and no, `fresh` no. It overrides what the page's own signs say, so it wants a note.
+**Note** **a gloss is the book's own words**, and is refused where the book does not print them, the editor's as an agent's; what the editor says of a word is its `description`.
+**Note** **a page turn has three answers**, for two questions: does the element run across, and does its unit, a quotation's paragraph, a list's item, a table's row? `continues` is yes to both, `resumes` yes and no, `fresh` no. It overrides what the page's own signs say, so a model's wants a note.
 **Note** **two swapped lines are two consecutive lines of one block**, `first` the one the print sets above. The page keeps the print's order and states the reading order beside it (`<listTranspose>`).
 ```
 TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, editorial_note, reference_pattern, doubt
@@ -1824,6 +1825,23 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 --note TEXT         kept with the row [as it stands]
 --dismiss           take away what is doubted of it, and rule nothing
 --commit            write it; report otherwise
+--root --json --toon --pager
+```
+
+### ruling edit [REF ...]
+**Does** the rulings screen, on 127.0.0.1 (`harness/cards.py`, `harness/web/ruling.py`): one question after another, each with the places in the book that decide it, its strip of the scan where that helps, how the rest of the book uses the word, what stands and who made it, and what the agents would say and why. The doubts come first (`ruling doubts`), then everything the text leaves open (`ruling open`), to show whole or a list at a time. **It needs no round before it**: with no agent's row in the database it is the whole step by hand.
+**Reads** the database, the book's text, `scans/`. **Writes** the database, as each question is answered: what `ruling answer` writes. **Exit** 0.
+**Note** **the doubts show at once**, and each list fills as the book is gone through for it; what is on the screen stays where it is.
+**Note** **by key**: up and down move from question to question; `alt` with the letter a button shows gives that answer and goes on; Enter saves what is typed in a question's boxes and goes on; `alt-l` dismisses; `ctrl-s` saves everything typed; `alt-o` opens the page in the reading screen, at the line. Letters are typed as in `reading edit`.
+**Note** **dismissing a doubt takes it away and leaves the row as it is.** A question nobody doubts only goes off the screen: it is still open the next time.
+**Note** an answer that is refused stays on its question with the reason. A word's language and its meaning are two rows and one question, so one can be saved and the other refused.
+**Note** a table, a list, verse or a dialogue is `ruling patch`'s, and a word misread or a note's lost marker is `reading edit`'s: the question says so.
+```
+--all            every page, as with none named
+--kind {doubt,word,band,page_join,note_runover,compound,hyphen,spelling}  this list alone [every one]
+--port N         this page's door onto the shared server [8735]
+--font NAME      font of the boxes, before the standing fallbacks [Brill]
+--font-size PX   size of their text [24]
 --root --json --toon --pager
 ```
 

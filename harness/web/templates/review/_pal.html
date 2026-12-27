@@ -1,0 +1,26 @@
+{#- The bar along the foot of a screen that types native letters, and the letters
+    themselves (`review-kbd.js`). `keys` says what the keys do, `actions` is the screen's own
+    buttons beside Done. -#}
+<div id=pal><div id=pgroups>
+{% for grp in palette %}
+<div class=pgrp><div class=plabel>{{ grp.label }}</div><div class=pkeys>
+{% for k in grp.glyphs %}
+<button class="pk{{ ' mk' if k.combining }}" data-ins="{{ k.glyph }}" title="{{ k.tip }}">
+<b>{{ k.shown }}</b><span>{{ k.key or '&nbsp;' | safe }}</span></button>
+{% endfor %}
+</div></div>
+{% endfor %}
+</div>
+<div id=pctl><div class=pctlrow>
+<span><span id=kb>kbd off</span><span id=st role=status></span></span>
+<span class=type>
+<button class=tb data-var=fs data-by='-1'>A−</button>
+<button class=tb data-var=fs data-by='1'>A+</button>
+<span class=tv id=tvfs></span>
+<button class=tb data-var=bl data-by='-1'>box −</button>
+<button class=tb data-var=bl data-by='1'>box +</button>
+<span class=tv id=tvbl></span>
+<button class=tb id=treset>reset</button></span>
+<span>{{ actions }} <button id=done title="save what is typed and stop the server">Done</button></span></div>
+<div class=keys>{{ keys }}</div>
+</div></div>

@@ -140,6 +140,7 @@ ask your agent about the relevant config files.
 | `leaf edit`          | `scanned`                           | what each leaf is, its pictures, captions  | 8733 |
 | `zones edit`         | `scanned`, `zoned-mz` -> `zoned-gt` | segmentation editor                        | 8732 |
 | `reading edit`       | any, from `ocr-mz` -> `ocr-gt`      | what is asked of a reading; a page by hand | 8731 |
+| `ruling edit`        | `ocr-gt`                            | what the text leaves to rule on, by hand   | 8735 |
 | `edition serve`      | reads `generated`                   | the reading view                           | 8734 |
 
 They share one server, one door apiece; `--port` moves a door.

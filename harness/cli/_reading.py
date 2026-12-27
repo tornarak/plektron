@@ -94,6 +94,7 @@ from ._common import (
     out_per_ref,
     page_refs,
     refs_arg,
+    sit_down,
     verdict,
     with_key,
 )
@@ -1184,23 +1185,6 @@ def run_doubts(a) -> int:
     return 0
 
 
-def _serve(a, session: dict, path: str, what: str, end: str, more: list[str]) -> int:
-    import webbrowser
-
-    from ..web import Sessions
-    from ..web import serve as web
-    session |= {"font": a.font, "font_size": a.font_size, "box_lines": a.box_lines}
-    if joined := web.handoff("review", session, open_at=path, port=a.port, root=a.root):
-        print(f"{what} -> {joined}   (joined the running server)")
-        webbrowser.open(joined)
-        return 0
-    web.serve("review", a.root, Sessions(root=a.root, by_editor={"review": session}),
-              banner=[f"{what} -> {web.url_for('review', path=path, port=a.port)}   ({end})",
-                      *more],
-              open_at=path, ports={"review": a.port} if a.port else None)
-    return 0
-
-
 def run_edit(a) -> int:
     from .. import hand
     from ..doubts import page_line
@@ -1211,14 +1195,14 @@ def run_edit(a) -> int:
         encoding="utf-8")) if a.issues else []
     for i in issues:                    # and so is a line that is not there
         page_line(i["ref"], i["index"], a.root)
+    type_ = {"font": a.font, "font_size": a.font_size, "box_lines": a.box_lines}
     if len(refs) == 1:
-        return _serve(a, {"queue": [], "issues": []}, f"/page/{refs[0]}", refs[0],
-                      "saved as you go; Done when finished", [])
+        return sit_down("review", a, type_ | {"queue": [], "issues": []}, f"/page/{refs[0]}",
+                        refs[0])
     what = (f"{len(issues)} line(s) to look at" if issues else
             f"the questions on {', '.join(refs)}" if refs else "the open questions")
-    return _serve(a, {"queue": refs, "issues": issues}, "/questions", what,
-                  "saved as you go; Done when finished",
-                  [f"  {i['ref']}:{i['index']}  {i['issue']}" for i in issues])
+    return sit_down("review", a, type_ | {"queue": refs, "issues": issues}, "/questions", what,
+                    [f"  {i['ref']}:{i['index']}  {i['issue']}" for i in issues])
 
 
 def run_answer(a) -> int:

@@ -511,6 +511,25 @@ def _pool(a, pairs, name: str | None = None, heading: bool = False) -> None:
     out(a, rows, name, heading)
 
 
+def sit_down(editor: str, a, session: dict, path: str, what: str,
+             more: list[str] | None = None) -> int:
+    """Open a screen that saves as it goes: on the server already running, or one of its
+    own until Done is pressed."""
+    import webbrowser
+
+    from ..web import Sessions
+    from ..web import serve as web
+    if joined := web.handoff(editor, session, open_at=path, port=a.port, root=a.root):
+        print(f"{what} -> {joined}   (joined the running server)")
+        webbrowser.open(joined)
+        return 0
+    web.serve(editor, a.root, Sessions(root=a.root, by_editor={editor: session}),
+              banner=[f"{what} -> {web.url_for(editor, path=path, port=a.port)}   "
+                      "(saved as you go; Done when finished)", *(more or ())],
+              open_at=path, ports={editor: a.port} if a.port else None)
+    return 0
+
+
 # Retired tier-1 verbs -> where each went. Keys are what `argv[1]` used to be.
 RENAMED_VERBS = {
     "context": "reading context REF",

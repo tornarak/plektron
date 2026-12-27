@@ -174,9 +174,10 @@ def test_a_text_page_nobody_has_read_stops_the_join(tmp_path):
 
 # --- the store -------------------------------------------------------------------
 
-def test_a_ruling_without_a_reason_raises(tmp_path):
+def test_a_models_page_turn_says_why_and_the_editors_need_not(tmp_path):
     with pytest.raises(rulings.Malformed, match="says why"):
-        ruled(tmp_path, "page_join", "1-022 | continues | ", by="ed")
+        ruled(tmp_path, "page_join", "1-022 | continues | ")
+    ruled(tmp_path, "page_join", "1-022 | continues | ", by="ed")
 
 
 def test_a_ruling_with_no_page_to_join_is_dead(tmp_path):

@@ -556,7 +556,7 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
             raise no(str(e)) from e
         if r["ruling"] not in SEAM_RULINGS:
             raise no(f"ruling {r['ruling']!r} — one of {', '.join(SEAM_RULINGS)}")
-        if not r["note"]:
+        if not r["note"] and r["by"] != "ed":
             raise no("a seam ruling overrides the witnesses, so it says why")
     elif table == "doubt":
         from .rulings_db import TABLES
@@ -576,7 +576,7 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
                 raise no("src and says are required")
             if set("⟦⟧") & set(r["says"]):
                 raise no("⟦ ⟧ are the note's own frame, not its words")
-        elif not r["note"]:
+        elif not r["note"] and r["by"] != "ed":
             raise no("a note is required: it says how this is known")
         elif table == "as_printed" and not r["form"]:
             raise no("the form is required")
@@ -887,9 +887,12 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
     """`{form, count, occurrences}` for every Tier-1 form on `refs` that
     `wanted(form, page, line @ID)` keeps, `near` lines either side. `phrases` is
     a `generate.phrase_matcher`: a phrase is no handle, so its words are found
-    in order over the page's lines, and it stands on the line it opens on."""
+    in order over the page's lines, and it stands on the line it opens on. A misprint
+    corrected is asked about as the word it should be, where that is a native one."""
+    from . import keying
     from .apparatus import folio_index, folio_of
     from .context import tier1_terms
+    from .detectors import bears_inventory, tier2
     from .layout import stem_for
     from .lines import page_lines
     from .readings import text_source
@@ -899,6 +902,8 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
     toc = load_toc(root)
     titles = {e["id"]: e["title"] for e in toc}
     fidx = folio_index(root)
+    fixed = {(r["line"], r["printed"]): r["corrected"] for r in stored(root, "misprint")}
+    sounds = keying.rules(root)
     acc: dict[str, dict] = {}
     for done, ref in enumerate(refs, 1):
         if tick is not None:
@@ -928,6 +933,10 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
             form = unicodedata.normalize("NFD", t["text"])
             rec = by_idx.get(t["line"])
             lid = rec.get("line_id") if rec else t["line"]
+            if now := fixed.get((lid, form)):
+                if tier2(now, sounds) or not bears_inventory(now, sounds):
+                    continue
+                form = now
             if not wanted(form, page, lid):
                 continue
             at = order.index(t["line"]) if t["line"] in order else -1

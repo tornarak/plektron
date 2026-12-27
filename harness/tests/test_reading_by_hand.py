@@ -453,7 +453,7 @@ def test_one_page_opens_whole_and_anything_else_as_questions(tmp_path, monkeypat
     for r in ("1-060", "1-061"):
         _page(tmp_path, r, flag=None)
     got = []
-    monkeypatch.setattr(_reading, "_serve", lambda a, session, at, *rest:
+    monkeypatch.setattr(_reading, "sit_down", lambda _, a, session, at, *rest:
                         got.append((at, session["queue"])) or 0)
     assert main(["reading", "edit", *named, "--root", str(tmp_path)]) == 0
     assert got == [(path, queue)]

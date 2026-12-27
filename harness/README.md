@@ -1001,7 +1001,7 @@ request bodies. Four things in it are load-bearing:
     so the bodies came across unchanged. One `async def` doing any of that stalls
     the event loop for every editor at once.
   * **`serve()` binds the ports of the editors in `EDITORS`**, and
-    `uvicorn.Server.serve(sockets=[…])` takes them all — so 8731–8734 are four
+    `uvicorn.Server.serve(sockets=[…])` takes them all — so 8731–8735 are five
     doors into one app rather than four servers. That is what lets them share a
     template tree, a store cache and a `Sessions`, and what lets a second
     invocation hand its work to the process already running. Derived from the
@@ -1234,6 +1234,14 @@ occurrence of an entity's form means where no rule may (an `auto: no` alias,
 several claimants, a form inside a longer native name): an entry, linked at the
 row's rank, or `none`, left bare. Keyed as an override is, by line `@ID`
 and form; `validate` re-derives a link at `#llm` or `#gt` from its row.
+
+**The rulings step** is `questions.py`, what the text leaves open (`ruling open`);
+`rounds.py`, those questions cut into batches, claimed, and read over row by row;
+`evidence.py`, the places in the book a row rests on; `answers.py`, the editor's answer in any
+table; `rulings_twice.py`, the share ruled again; and `cards.py`, a question as the rulings
+screen puts it (`ruling edit`), whose routes are `harness/web/ruling.py` and whose keys
+`harness/web/static/js/ruling.js`. A new kind of question is a row of `questions.KINDS` and a
+function in `cards._ABOUT`.
 
 **`patch.py`** — structure patches (`tei/patches/`, loaded by `rulings.patches`):
 a `MainZone-Other` band's table, list, verse or dialogue, one TEI file per band,

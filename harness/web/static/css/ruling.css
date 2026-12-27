@@ -1,0 +1,34 @@
+/* The rulings screen, `harness ruling edit`, over review.css: a question with the places
+   that decide it. */
+.list h2{font:600 17px system-ui,sans-serif;margin:1.6rem 0 .6rem;border-top:2px solid #555;padding-top:.6rem}
+.card:focus{outline-offset:2px}
+.places{list-style:none;margin:.3rem 0;padding:0;font:18px/1.45 var(--f)}
+.places li{display:flex;gap:.7rem;padding:.15rem 0}
+.places li a{font:600 13px/2 ui-monospace,monospace;flex:none}
+.places li b{background:#ffe08a;color:#111;padding:0 .1em}
+.places li i{font:13px system-ui,sans-serif;color:#7a3c00}
+.places.set{border-left:2px solid #999;padding-left:.7rem}
+.places.set li{padding:0}
+.doubted,.stands,.fact{font:15px/1.45 system-ui,sans-serif;color:#111;margin:.25rem 0}
+.doubted{border-left:6px solid #1a5fb4;background:#eaf2fd;padding:.35rem .6rem}
+.doubted b,.stands b{font-family:var(--f);font-size:1.15em}
+.stands .ref{font:14px/1.45 system-ui,sans-serif;color:#333}
+.fact{color:#333;font-size:14px}
+.ask{margin:.5rem 0}
+.boxes{display:grid;gap:.4rem;margin:.5rem 0}
+.boxes label{display:grid;grid-template-columns:11rem 1fr;gap:.2rem .7rem;align-items:center;font:14px system-ui,sans-serif;color:#222}
+.boxes textarea{text-align:left;font-size:17px;min-height:0;padding:.2rem .45rem;border-color:#777}
+.boxes textarea.short{width:10rem}
+.fills{grid-column:2;display:flex;flex-wrap:wrap;gap:.3rem}
+.fills button{font:14px system-ui,sans-serif;color:#111;background:#fff;border:1px solid #777;border-radius:4px;padding:.15rem .5rem;cursor:pointer}
+.fills button.on{background:#111;color:#fff}
+.card .crop{margin:.4rem 0}
+.card .where{font:14px system-ui,sans-serif}
+.card .where:empty{display:none}
+.card.done{border-left-color:#0a6b2c}
+.card.done .ask{border-left-color:#0a6b2c;background:#eef8f0}
+.card.done .q::before{content:"✓ ";color:#0a6b2c;font-weight:700}
+.card .ask kbd{visibility:hidden}
+.card.at .ask kbd{visibility:visible}
+.more-to-come{height:1px}
+@media(prefers-color-scheme:dark){.places li a{color:#8ec7ff}.places li b{background:#6b5200;color:#fff}.places li i{color:#f0b070}.doubted,.stands{color:#f2f2f2}.doubted{background:#10243d;border-left-color:#8ec7ff}.stands .ref,.fact,.boxes label{color:#ddd}.fills button{background:#111;color:#f2f2f2;border-color:#999}.fills button.on{background:#f2f2f2;color:#111}.card.done{border-left-color:#4fd47a}.card.done .ask{background:#12281a;border-left-color:#4fd47a}.card.done .q::before{color:#4fd47a}.boxes textarea{border-color:#888}}

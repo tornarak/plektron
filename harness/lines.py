@@ -718,6 +718,25 @@ def given_crops(ref: str, root: Path, scans: str, boxes: list, drawn: list | Non
         yield {"index": n}, img.crop(tuple(box))
 
 
+def strip(alto: Path, ref: str, root: Path, first: str, last: str):
+    """The page cut from the top of one line to the foot of another, both by `@ID`, as wide
+    as the lines between them; None where either is not on it."""
+    from PIL import Image
+    page = etree.parse(str(alto)).find(".//{*}Page")
+    recs = page_lines(alto, root, ref=ref)
+    ids = [r.get("line_id") for r in recs]
+    if first not in ids or last not in ids:
+        return None
+    img = Image.open(raster_path(ref, root))
+    sx, sy = _scale_for(page, img.size)
+    boxes = [b for r in recs[ids.index(first):ids.index(last) + 1]
+             if (b := line_box(r, sx, sy, img.size, text_dpi(root)))]
+    if not boxes:
+        return None
+    x0, y0, x1, y1 = zip(*boxes, strict=True)
+    return img.crop((min(x0), min(y0), max(x1), max(y1)))
+
+
 def zone_brackets(ref: str, root: Path, store: str) -> list[dict]:
     """The store's zones numbered as `zones bands` numbers them, each with its key."""
     from .zones import MZDIR, ZONEDIR, read_zones

@@ -1,0 +1,104 @@
+"""The rulings screen (`harness.cards`, `ruling edit`): each question comes with the places that
+decide it, and an answer is the editor's row and no question's but its own."""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+
+import pytest
+from starlette.testclient import TestClient
+
+from harness import cards as C
+from harness import rulings_db as db
+from harness.tests.test_lexicon_tokens import nfd
+from harness.tests.test_ruling_rounds import DOUBT
+from harness.tests.test_rulings_db import UWELEN, A, batch, made, rows, run
+from harness.web import Sessions, create_app, load_editors
+
+pytestmark = pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+AT = f"http://127.0.0.1:{load_editors()['ruling'].port}"
+
+
+@pytest.fixture
+def book(tmp_path):
+    return made(tmp_path)
+
+
+def sitting(root, *kinds: str) -> C.Sitting:
+    s = C.Sitting(root, ["1-021"], kinds or tuple(C.LISTS))
+    known = ""
+    while not (got := s.counts(known))["done"]:
+        known = got["mark"]
+    assert got["failed"] == ""
+    return s
+
+
+def screen(root):
+    c = TestClient(create_app(root, Sessions(root=root, by_editor={"ruling": {
+        "refs": ["1-021"]}}), editor="ruling"), base_url=AT,
+        headers={"X-Requested-With": "fetch"})
+    known = ""
+    while not (got := c.get("/ruling/counts", params={"known": known}).json())["done"]:
+        known = got["mark"]
+    return c, got["counts"]
+
+
+def test_each_question_shows_the_places_that_decide_it(book):
+    got = sitting(book).cards("word", 0, 20)
+    q, = [c for c in got if c["form"] == nfd("Uweˊlen")]
+    assert (q["ref"], q["row"]) == ("1-021", "Uwe'len")
+    assert any(nfd("Uweˊlen") in p["parts"] for p in q["places"])
+    assert [b["col"] for b in q["boxes"]] == ["lang", "word", "gloss", "description"]
+
+
+def test_what_is_doubted_comes_first_and_is_asked_once(book):
+    assert run(book, "add", batch(book, UWELEN), "--by", A, "--commit") == 0
+    assert run(book, "add", batch(book, DOUBT), "--by", "model:b", "--commit") == 0
+    s = sitting(book)
+    q, = s.cards("doubt", 0, 20)
+    assert [c["set"] for c in q["choices"][:2]] == [{}, {"lang": "ypk"}]
+    assert "Uwe'len" not in [c["row"] for c in s.cards("word", 0, 20)]
+
+
+def test_a_doubt_about_what_the_text_has_lost_says_so(book):
+    q = C.card(C.Book(book), "doubt", {"table": "language", "row": "gone'", "stands": None,
+                                       "said": []})
+    assert "nothing to rule on" in q["asks"] and q["choices"] == []
+
+
+def test_an_answer_is_the_editors_row_and_leaves_the_list(book):
+    c, had = screen(book)
+    page = html.unescape(c.get("/ruling/cards/word").text)
+    n = int(re.search(r'data-n="(\d+)"[^>]*data-row="Uwe\'len"', page)[1])
+    got = c.post("/ruling/save", content=json.dumps({"kind": "word", "n": n, "answers": [
+        {"table": "language", "row": "Uwe'len", "set": {"lang": "ckt"}},
+        {"table": "dictionary", "row": "Uwe'len", "set": {"description": "a village"}}]}),
+        headers={"Content-Type": "application/json"}).json()
+    assert got == {"took": [0, 1], "refused": [], "open": had["word"] - 1}
+    r = rows(book, "language")[nfd("Uweˊlen")]
+    assert (r["lang"], r["by"], r["review"]) == ("ckt", "ed", "ed")
+    assert "Uwe'len" not in html.unescape(c.get("/ruling/cards/word").text)
+
+
+def test_a_refused_meaning_keeps_its_question_and_the_language_given_with_it(book):
+    c, had = screen(book)
+    got = c.post("/ruling/save", json={"kind": "word", "n": 0, "answers": [
+        {"table": "language", "row": "Uwe'len", "set": {"lang": "ckt"}},
+        {"table": "dictionary", "row": "Uwe'len", "set": {"gloss": "not in the book"}}]}).json()
+    assert got["took"] == [0] and got["open"] == had["word"]
+    assert "not the book's words" in got["refused"][0]
+    assert [r["by"] for r in db.read(book, "language")] == ["ed"]
+
+
+def test_a_dismissed_doubt_leaves_the_row_and_whose_it_is(book):
+    assert run(book, "add", batch(book, UWELEN), "--by", A, "--commit") == 0
+    assert run(book, "add", batch(book, DOUBT), "--by", "model:b", "--commit") == 0
+    c, _ = screen(book)
+    got = c.post("/ruling/save", json={"kind": "doubt", "n": 0, "dismiss": [
+        {"table": "language", "row": "Uwe'len"}]}).json()
+    assert (got["refused"], got["open"]) == ([], 0)
+    assert db.read(book, "doubt") == []
+    r, = db.read(book, "language")
+    assert (r["lang"], r["by"], r["review"]) == ("ckt", A, "mz")

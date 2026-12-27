@@ -210,6 +210,12 @@ def test_pending_lists_an_unruled_form_with_its_line(tmp_path):
     assert "came to" in occ["text"]
 
 
+def test_pending_asks_about_a_corrected_misprint_as_the_word_it_should_be(tmp_path):
+    stores(tmp_path, "1-021", BLOCKS)
+    ruled(tmp_path, "misprint", "mz_1-021_l1_1 | Uweˊlen | Uweˊlɪn", by="ed")
+    assert [w["form"] for w in pending(tmp_path)] == [nfd("Uweˊlɪn")]
+
+
 def test_pending_skips_a_form_an_alias_gives_a_language(tmp_path):
     """The entry says what it is."""
     stores(tmp_path, "1-021", BLOCKS)

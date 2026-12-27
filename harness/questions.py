@@ -7,11 +7,12 @@ them, `ruling queue` deals them out to agents and `ruling edit` puts them to the
 """
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import NamedTuple
 
-from .parallel import pchunks
+from .parallel import cpu_workers, pchunks
 
 
 class Kind(NamedTuple):
@@ -42,15 +43,7 @@ def ask(root: Path, refs: list[str], kinds: tuple[str, ...] = tuple(KINDS),
         tick: Callable | None = None) -> dict[str, list[dict]]:
     """`{kind: its open questions on these pages}`, in the pages' order. Each has `row`, the
     name its answer goes by, and `ref`, the page it is first asked on."""
-    jobs = []
-    for what, of in _TOGETHER.items():
-        if not (mine := tuple(k for k in of if k in kinds)):
-            continue
-        # Building the pages is most of the work, and one page's answer needs no other's.
-        n = 4 if what == "built" and len(refs) > _APART and set(mine) - {"page_join"} else 1
-        size = -(-len(refs) // n) or 1
-        jobs += [(str(root), what, mine, refs[i:i + size])
-                 for i in range(0, max(len(refs), 1), size)]
+    jobs = _jobs(root, refs, kinds)
     out: dict[str, list[dict]] = {k: [] for k in kinds}
     few = len(refs) <= _APART
     named = tick and (lambda job, done, total: tick(job[1], done, total))
@@ -58,6 +51,46 @@ def ask(root: Path, refs: list[str], kinds: tuple[str, ...] = tuple(KINDS),
         for k, rows in got.items():
             out[k] += rows
     return out
+
+
+def arriving(root: Path, refs: list[str], kinds: tuple[str, ...]) -> Iterator[tuple[str, list]]:
+    """`ask` for a screen that is up already: each kind's questions as they come in, a
+    stretch of pages at a time and in the pages' order, then `(kind, None)` once it has no
+    more."""
+    jobs = _jobs(root, refs, kinds, 16)
+    got: dict[int, dict] = {}
+    due = {k: [i for i, j in enumerate(jobs) if k in j[2]] for k in kinds}
+
+    def ready():
+        for k in [*due]:
+            while due[k] and due[k][0] in got:
+                yield k, got[due[k].pop(0)][k]
+            if not due[k]:
+                del due[k]
+                yield k, None
+    if len(refs) <= _APART:
+        for i, j in enumerate(jobs):
+            got[i] = _asked(j)
+            yield from ready()
+        return
+    with ProcessPoolExecutor(cpu_workers(None, len(jobs))) as pool:
+        futures = {pool.submit(_asked, j): i for i, j in enumerate(jobs)}
+        for f in as_completed(futures):
+            got[futures[f]] = f.result()
+            yield from ready()
+
+
+def _jobs(root: Path, refs: list[str], kinds: tuple[str, ...], parts: int = 4) -> list[tuple]:
+    jobs = []
+    for what, of in _TOGETHER.items():
+        if not (mine := tuple(k for k in of if k in kinds)):
+            continue
+        # Building the pages is most of the work, and one page's answer needs no other's.
+        n = parts if what == "built" and len(refs) > _APART and set(mine) - {"page_join"} else 1
+        size = -(-len(refs) // n) or 1
+        jobs += [(str(root), what, mine, refs[i:i + size])
+                 for i in range(0, max(len(refs), 1), size)]
+    return jobs
 
 
 def _asked(job: tuple) -> dict[str, list[dict]]:
@@ -140,7 +173,8 @@ def _hyphens(root: Path, refs: list[str]) -> list[dict]:
 
 def _spellings(root: Path, refs: list[str]) -> list[dict]:
     from .detectors import suggest_lexicon
-    return [{"row": f"/{r['token']}", "ref": r["first_seen"], **r}
+    from .rulings_db import row_name
+    return [{"row": row_name(root, "as_printed", {"line": "", "form": r["token"]}), "ref": r["first_seen"], **r}
             for r in suggest_lexicon(root, refs=refs)["tokens"]]
 
 

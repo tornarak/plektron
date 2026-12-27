@@ -1141,6 +1141,10 @@ def of_name(root: Path, table: str, name: str) -> dict:
                          f"({' / '.join(TABLES[table].key)})")
     r = {**dict.fromkeys(columns(table), ""), **dict(zip(TABLES[table].key, cells,
                                                          strict=True))}
+    if table == "hyphen" and "{" not in name:      # listed bare, it may be a native word's key
+        from .names import expand
+        if expand(name, root).refused:
+            r["word"] = f"{{{name.strip()}}}"
     name_forms(root, table, r)
     return r
 

@@ -9,11 +9,15 @@ from pathlib import Path
 import click
 
 from .. import rulings_db as db
+from ..cards import LISTS
 from ..questions import KINDS
 from ..render import progress
+from ..review import DEFAULT_FONT, DEFAULT_FONT_SIZE
 from ..rounds import ROWS
 from ._common import (
+    REF_HELP,
     action,
+    add_all,
     arg,
     exclusive,
     group,
@@ -23,6 +27,7 @@ from ._common import (
     prose,
     refs_arg,
     say_unread,
+    sit_down,
     verdict,
     with_key,
 )
@@ -136,6 +141,22 @@ def register(cli):
     opt(p, "--dismiss", is_flag=True,
         help="take away what is doubted of it, and rule nothing")
     commit(p, "write it")
+
+    p = action(g, "edit", run_edit, section="The editor's answers",
+               help="the editor's screen, on 127.0.0.1: one question after another, each with "
+               "the places in the book that decide it, its strip of the scan where that helps, "
+               "and its answers. What the agents doubt first, then what the text leaves open. "
+               "Every save is a row of the editor's. By hand alone it needs no round before "
+               f"it\n\nPP-NNN: {REF_HELP}. Several may be given.")
+    arg(p, "ref", metavar="PP-NNN", nargs=-1, required=False)
+    add_all(p, "every page, as with none named")
+    opt(p, "--kind", type=click.Choice(list(LISTS)), default=None,
+        help="this list alone [every one]")
+    opt(p, "--port", type=int, default=8735, help="this page's door onto the shared server")
+    opt(p, "--font", default=None, metavar="NAME", help=f"font of the boxes, before the "
+        f"standing fallbacks [{DEFAULT_FONT}]")
+    opt(p, "--font-size", type=int, default=None, metavar="PX",
+        help=f"size of their text [{DEFAULT_FONT_SIZE}]")
 
     p = refs_arg(action(g, "patch", run_patch, section="The editor's answers",
                help="the MainZone-Other bands a structure patch could set — each "
@@ -500,6 +521,13 @@ def run_answer(a) -> int:
     if a.note is not None:
         given["note"] = a.note
     return _reported(a, answer(a.root, a.table, list(a.names), given, a.commit))
+
+
+def run_edit(a) -> int:
+    refs = page_refs(a) if a.ref else []
+    return sit_down("ruling", a, {"refs": refs, "kinds": [a.kind] if a.kind else [],
+                                  "font": a.font, "font_size": a.font_size}, "/questions",
+                    f"what is open on {', '.join(refs)}" if refs else "what is left to rule on")
 
 
 def run_patch(a) -> int:

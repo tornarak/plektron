@@ -69,7 +69,8 @@ It says how many errors get past you, and stops nothing.
 
 ## What is left
 
-- **`ruling doubts` is the editor's list.** Bring it to them, or they open `ruling edit`.
+- **`ruling doubts` is the editor's list.** Bring it to them, or they open `ruling edit`,
+  which puts it first and then what no agent has answered.
 - **A doubt that wants a table, list, verse or dialogue**: `structure-patcher` first, then
   drop the doubt.
 - **From the reports, a zone wrongly labelled or cut**: `/review-zones`, or the editor in

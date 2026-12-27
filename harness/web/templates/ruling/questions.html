@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}rulings{% endblock %}
+
+{% block styles %}
+<style>:root{--f:{{ font | safe }};--fs:{{ font_size }}px;--bl:1}</style>
+<link rel="stylesheet" href="{{ static }}/css/review.css">
+<link rel="stylesheet" href="{{ static }}/css/ruling.css">
+{% endblock %}
+
+{% block body %}
+<h1>{{ 'Questions on ' ~ refs | join(', ') if refs else 'What is left to rule on' }}</h1>
+<div id=show role=toolbar>
+<button type=button data-show="">all <span class=n></span></button>
+{% for k, called in lists.items() %}
+<button type=button data-show="{{ k }}">{{ called }} <span class=n>…</span></button>
+{% endfor %}</div>
+<p id=wait class=sum role=status>looking through the book for questions…</p>
+{% for k, called in lists.items() %}
+<section class=list data-kind="{{ k }}" hidden><h2>{{ called }}</h2><div class=lines></div>
+<div class=more-to-come></div></section>
+{% endfor %}
+{% set actions %}{% endset %}
+{% set keys %}<kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> save what is typed, and go on ·
+<kbd>alt-j</kbd> <kbd>alt-k</kbd> … the answer that shows the key ·
+<kbd>alt-l</kbd> dismiss, and rule nothing · <kbd>ctrl-s</kbd> save what is typed ·
+<kbd>alt-o</kbd> the page, in the reading screen ·
+<kbd>ctrl-space</kbd> letters by key · <kbd>alt-p</kbd> show them{% endset %}
+{% include "review/_pal.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script>const KEYS={{ kbd_keys | tojson }},REF_BASE={{ base | tojson }},READING={{ reading | tojson }};</script>
+<script src="{{ static }}/js/review-kbd.js"></script>
+<script src="{{ static }}/js/ruling.js"></script>
+{% endblock %}

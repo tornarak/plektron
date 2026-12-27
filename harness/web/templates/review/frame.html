@@ -23,33 +23,13 @@
 <div class=where data-other=""></div>
 </div></template>
 
-<div id=pal><div id=pgroups>
-{% for grp in palette %}
-<div class=pgrp><div class=plabel>{{ grp.label }}</div><div class=pkeys>
-{% for k in grp.glyphs %}
-<button class="pk{{ ' mk' if k.combining }}" data-ins="{{ k.glyph }}" title="{{ k.tip }}">
-<b>{{ k.shown }}</b><span>{{ k.key or '&nbsp;' | safe }}</span></button>
-{% endfor %}
-</div></div>
-{% endfor %}
-</div>
-<div id=pctl><div class=pctlrow>
-<span><span id=kb>kbd off</span><span id=st role=status></span></span>
-<span class=type>
-<button class=tb data-var=fs data-by='-1'>A−</button>
-<button class=tb data-var=fs data-by='1'>A+</button>
-<span class=tv id=tvfs></span>
-<button class=tb data-var=bl data-by='-1'>box −</button>
-<button class=tb data-var=bl data-by='1'>box +</button>
-<span class=tv id=tvbl></span>
-<button class=tb id=treset>reset</button></span>
-<span>{% block actions %}{% endblock %} <button id=done title="save what is typed and stop the server">Done</button></span></div>
-<div class=keys><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> take the line as it reads, and go on ·
+{% set actions %}{% block actions %}{% endblock %}{% endset %}
+{% set keys %}<kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> take the line as it reads, and go on ·
 <kbd>alt-j</kbd> <kbd>alt-k</kbd> the first or the second answer ·
 <kbd>alt-l</kbd> dismiss a misprint · <kbd>ctrl-s</kbd> save what is typed ·
 <kbd>alt-o</kbd> {{ 'back to the questions' if ref else 'the whole page' }} ·
-<kbd>ctrl-space</kbd> letters by key · <kbd>alt-p</kbd> show them</div>
-</div></div>
+<kbd>ctrl-space</kbd> letters by key · <kbd>alt-p</kbd> show them{% endset %}
+{% include "review/_pal.html" %}
 {% endblock %}
 
 {% block scripts %}

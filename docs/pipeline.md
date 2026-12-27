@@ -174,7 +174,9 @@ any later state of it; a page finished there is checked text, in `gt/ocr/`. The 
 ### 7. Decisions
 
 What a page's reader settles lands with the page. What the text alone settles is two agents'
-work off automatic lists, the layout agent's and the word agent's (`/rule-pages`).
+work off automatic lists, the layout agent's and the word agent's, every row read over by a
+coordinator (`/rule-pages`). What they doubt, and anything else still open, the editor answers in
+the rulings screen (`ruling edit`), which is also the whole step by hand.
 
 **Rulings and structure patches** — what no rule decides, answered once in a
 store keyed by what it judges and joined by `tei generate` on every run
@@ -225,7 +227,7 @@ moved since.
 in `by`, and renders `#llm`; a human ratifies (`ruling answer`), and the
 page renders `#gt`, which `tei validate` re-derives from the store. The
 language rows are the word agent's, which writes them with `ruling add`, and
-stand at `#llm` with no row-by-row review (`docs/decisions.md`, "A model's
+stand at `#llm` with no row-by-row ratifying (`docs/decisions.md`, "A model's
 language ruling stands").
 
 **Structure no kind name carries is a patch.** A table, a list with headings

@@ -336,21 +336,24 @@ def test_an_unrouted_path_still_404s_normally(tmp_path, monkeypatch):
     assert r.status_code == 404 and "served on port" not in r.text
 
 
-@pytest.mark.parametrize("path", ["/page/1-101", "/questions"])
-def test_a_reading_tool_that_joins_a_server_opens_its_own_page(tmp_path, monkeypatch, path):
+@pytest.mark.parametrize("editor, port, path", [
+    ("review", 8731, "/page/1-101"), ("review", 8731, "/questions"),
+    ("ruling", 8735, "/questions")])
+def test_a_screen_that_joins_a_server_opens_its_own_page(tmp_path, monkeypatch, editor, port,
+                                                         path):
     """The address printed and opened is the one the running server answered with."""
     import types
     import webbrowser
 
-    from harness.cli import _reading
+    from harness.cli._common import sit_down
     web = TestClient(create_app(tmp_path))
 
     def handoff(editor, session, open_at="", port=None, root=None):
-        return "http://127.0.0.1:8731" + web.post(f"/session/{editor}", json={
+        return f"http://127.0.0.1:{port_}" + web.post(f"/session/{editor}", json={
             "session": session, "open_at": open_at, "root": ""}).json()["open"]
-    opened = []
+    port_, opened = port, []
     monkeypatch.setattr(serve, "handoff", handoff)
     monkeypatch.setattr(webbrowser, "open", opened.append)
-    a = types.SimpleNamespace(root=tmp_path, port=None, font="Brill", font_size=24, box_lines=1)
-    assert _reading._serve(a, {"queue": ["1-101"]}, path, "1-101", "", []) == 0
-    assert opened == [f"http://127.0.0.1:8731/review{path}"]
+    a = types.SimpleNamespace(root=tmp_path, port=None)
+    assert sit_down(editor, a, {"queue": ["1-101"]}, path, "1-101") == 0
+    assert opened == [f"http://127.0.0.1:{port}/{editor}{path}"]
