@@ -29,7 +29,6 @@ DOCS = [
     "docs/apparatus.md",
     "docs/rasters.md",
     "docs/decisions.md",
-    "docs/open-questions.md",
     "docs/edition.md",
     "harness/VERBS.md",
     "concordance.md",

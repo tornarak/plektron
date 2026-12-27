@@ -241,7 +241,7 @@ every byte of this file on every page.
 | `docs/multitext.md` | what a second text added: manifest fields, resolution, the text-layer import, language tags |
 | `docs/rendition.md` | typeface inside a line (italic, small caps, letterspacing): the design, waiting on the editor |
 | `docs/decisions.md` | what was settled the hard way, intact — the reasoning behind the rules |
-| `docs/open-questions.md` | what is deliberately unresolved |
+| `bd list` | issues: what is open or to do. Never `bd dolt push` |
 | `README.md` | the four provenance levels, and the edition for a reader |
 | `.claude/agents/materials-reader.md` | the 1900 *Materials* reading contract, whole: two text-layer copies, the scan, the Russian; native forms listed for the editor |
 | `.claude/skills/read-materials-page/` | dispatching and checking a batch of Materials readers |

@@ -291,7 +291,7 @@ Only the per-entry check catches that. **It is a check somebody ran by hand and
 no code performs** — `figures.reconcile` opens `gt/fig/`
 and never `edition/loi.json`, so nothing re-runs this and nothing would notice it
 ceasing to hold. Writing it waits on chapter assembly, because an LoI entry
-places a figure by *folio*; `docs/open-questions.md` carries the reasoning.
+places a figure by *folio*; `bd show plektron-wbo` carries the reasoning.
 
 What that hand check found, as a record of one moment rather than a live
 result: every LoI text-figure
@@ -711,7 +711,7 @@ carries the printed sigla onto the `source:` entries as aliases, so a siglum lin
 the ordinary alias rule; a bare surname with a page locator after it is resolved by
 `citations.py` among the entries already claiming the name. Both link at `#mz`
 through an entity `@ref`. Nothing draws a reference's *extent* as `<bibl>`
-(`docs/open-questions.md`), and `harness tei validate` refuses `@corresp`, `@ref`,
+(`plektron-6qt`), and `harness tei validate` refuses `@corresp`, `@ref`,
 `@key` and `@sameAs` on `<bibl>`, so a work is named only through its entry.
 
 **The payload is `cited_as`.** The book cites in short form and this list is the only

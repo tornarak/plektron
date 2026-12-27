@@ -42,8 +42,8 @@ finding does not.
 `@ref` was refused outright until this milestone — `validate` errored on
 `@ref`, `@key` and `@nymRef` on any `<name>`, because there was nothing to
 resolve them against and **a pointer to nothing is worse than no pointer: it
-reads as resolved**. The deferral was recorded in `docs/open-questions.md` under
-"Corpus-stable identity", along with the shape the answer would have to take.
+reads as resolved**. The deferral was recorded as an open question, along with
+the shape the answer would have to take.
 
 So the store came first and the lifting followed. `edition/entities/` is the referent,
 `validate` checks every pointer into it on every run, and the refusal survives
@@ -1640,7 +1640,7 @@ printed list poses, and each is **omitted rather than guessed** where it cannot.
   `edition/figure_numbers.json`, the hand-keyed patch table `docs/apparatus.md`
   describes, because the leaves that defeat the derivation are the printer's
   oddities and not rules waiting to be widened. This is emphatically **not** the LoI reconciliation
-  `docs/open-questions.md` defers — it links, and it gates nothing.
+  `plektron-wbo` defers — it links, and it gates nothing.
 - An authority's siglum goes to `edition/entities/source/…` through the entity record's
   own `authority` field, never a match on the printed name: several sigla share a
   name, which would make that a guess.

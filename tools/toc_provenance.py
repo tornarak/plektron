@@ -4,7 +4,7 @@
 `loi.json` and `authorities.json` each open with a `source` block naming the
 scans they were read from, and each entry carries the leaf it was printed on.
 `toc.json` was written as a bare list and so had nowhere to put either, which is
-what `docs/open-questions.md` recorded: *"every other apparatus store is auditable
+what the open questions recorded: *"every other apparatus store is auditable
 back to a page and this one is not."*
 
 This writes it down. The reading, taken off `scans/chukchi-1-00{7..13}.png` at

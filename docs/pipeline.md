@@ -263,7 +263,7 @@ with where to stop and look, is `/take-on-a-volume`'s.
    What is not built is the **published indices** — the toponym gazetteer, the
    species list, the D-PLACE linkage — which are derivable from the stores plus
    the generated TEI and want an ordering nothing has yet chosen. `docs/edition.md`
-   owns the store and the rule; `docs/open-questions.md` carries what is left.
+   owns the store and the rule; `bd list -l entities` is what is left.
 
 6. **Translation** — the 1900 *Materials* only, Russian into English.
    `translation units` cuts a page's TEI into blocks keyed by digest, the

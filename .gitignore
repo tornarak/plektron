@@ -50,3 +50,10 @@ train/
 
 # cf
 .cloudflare/
+
+# Dolt databases and beads' locks. `.beads/issues.jsonl` is the tracked copy.
+.dolt/
+*.gate.lock*
+
+# bv (beads viewer) local config and caches
+.bv/
