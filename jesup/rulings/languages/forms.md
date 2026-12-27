@@ -333,17 +333,17 @@ keeps any context left over. Read by `harness/rulings.py`; gated by
 | taraˊx | mul | ed |  | To the right! | interjection: a dog-driving call (Indighirka Russians and Yakut) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | Taiñm | mul | ed |  | To the left! | interjection: a dog-driving call (Indighirka Russians and Yakut) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | taiñm | mul | ed | Taiñm |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Pošaˊ | mul | ed |  | Go ahead! | interjection: a dog-driving call | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| S˙utaˊ | mul | ed |  | To the right! … here | interjection: a dog-driving call, from the Russian s˙uda | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| s˙utaˊ | mul | ed | S˙utaˊ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Poša | mul | ed | Pošaˊ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| pod˙ | mul | ed |  | Go, go! | interjection: a dog-driving call of Russian origin | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Pod˙ | mul | ed | pod˙ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Pošaˊ | ru | ed |  | Go ahead! | interjection: a dog-driving call, probably the Russian пошёл, “get going!” | the editor's ruling 2026-12-26: a call takes the language of the word it comes from, here Russian пошёл (poshol), “get going”; the book does not say so, and leaves it off its list of calls "of Russian origin" (1-147) |
+| S˙utaˊ | ru | ed |  | To the right! … here | interjection: a dog-driving call, from the Russian s˙uda | the editor's ruling 2026-12-26: a call takes the language of the word it comes from; "Of these calls, S˙utaˊ or Čutaˊ, Pod˙, pod˙, and Toy are of Russian origin" (1-147) |
+| s˙utaˊ | ru | ed | S˙utaˊ |  |  | the editor's ruling 2026-12-26: a call takes the language of the word it comes from; "Of these calls, S˙utaˊ or Čutaˊ, Pod˙, pod˙, and Toy are of Russian origin" (1-147) |
+| Poša | ru | ed | Pošaˊ |  |  | the editor's ruling 2026-12-26: a call takes the language of the word it comes from, here Russian пошёл (poshol), “get going”; the book does not say so, and leaves it off its list of calls "of Russian origin" (1-147) |
+| pod˙ | ru | ed |  | Go, go! | interjection: a dog-driving call of Russian origin | the editor's ruling 2026-12-26: a call takes the language of the word it comes from; "Of these calls, S˙utaˊ or Čutaˊ, Pod˙, pod˙, and Toy are of Russian origin" (1-147) |
+| Pod˙ | ru | ed | pod˙ |  |  | the editor's ruling 2026-12-26: a call takes the language of the word it comes from; "Of these calls, S˙utaˊ or Čutaˊ, Pod˙, pod˙, and Toy are of Russian origin" (1-147) |
 | Huᵋy | mul | ed |  | Go ahead! | interjection: a dog-driving call (Kamchadal and Koryak) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | huᵋy | mul | ed | Huᵋy |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | □ña | mul | ed |  | Stop! | interjection: a dog-driving call (Kamchadal and Koryak), made by drawing the set lips tightly in and quickly opening the mouth | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| Čutaˊ | mul | ed | S˙utaˊ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
-| čutaˊ | mul | ed | S˙utaˊ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
+| Čutaˊ | ru | ed | S˙utaˊ |  |  | the editor's ruling 2026-12-26: a call takes the language of the word it comes from; "Of these calls, S˙utaˊ or Čutaˊ, Pod˙, pod˙, and Toy are of Russian origin" (1-147) |
+| čutaˊ | ru | ed | S˙utaˊ |  |  | the editor's ruling 2026-12-26: a call takes the language of the word it comes from; "Of these calls, S˙utaˊ or Čutaˊ, Pod˙, pod˙, and Toy are of Russian origin" (1-147) |
 | Tɪ | mul | ed |  | To the right! | interjection: a dog-driving call (Asiatic Eskimo) | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | tɪ | mul | ed | Tɪ |  |  | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
 | Añ | mul | ed |  | Go ahead! | interjection: a dog-driving call (Asiatic Eskimo), identical with an urging call of the Point Barrow Eskimo | a dog-driving call (1-147): translingual, the editor's ruling 2026-12-23 |
