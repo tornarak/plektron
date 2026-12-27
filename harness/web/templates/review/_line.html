@@ -1,0 +1,52 @@
+{% from "review/_native.html" import native_tags, cp_lines %}
+{#- One line of the reading screen: its cut of the scan, the box for what it reads, and what is
+    asked about it. `alone` is a line shown without its page: the lines either side of it come
+    with it, and a link to the page. -#}
+
+{% macro ruling(form, corrected, said) -%}
+<button type=button data-say=misprint{% if said == 'misprint' %} class=on{% endif %}>yes, a misprint <kbd>alt-j</kbd></button>
+<button type=button data-say=meant{% if said == 'meant' %} class=on{% endif %}>meant as printed <kbd>alt-k</kbd></button>
+{%- endmacro %}
+
+{% macro question(q) -%}
+<div class="ask{{ ' done' if q.said }}" data-ask="{{ q.ask }}" data-said="{{ q.said }}" data-form="{{ q.form }}" data-to="{{ q.to }}">
+{%- if q.ask == 'to look at' %}<span class=q>To look at: {{ q.why }}</span>
+{%- elif q.ask in ('misprint', 'native misprint') %}
+<span class=q>{{ 'Misprint in a native word' if q.ask == 'native misprint' else 'Misprint' }}?
+<b>{{ q.form }}</b> should be</span>
+<input class=fix value="{{ q.other }}" data-text="{{ q.other }}" autocomplete=off spellcheck=false aria-label="what it should be">
+{{ ruling(q.form, q.other, q.said) }}
+{%- else %}
+<span class=q>{{ 'Two readers read this line differently' if q.ask == 'read twice' else 'Unclear' }}
+{%- if q.why %}: {{ q.why }}{% endif %}</span>
+<button type=button data-say=first>first reader: <b>{{ q.form }}</b> <kbd>alt-j</kbd></button>
+<button type=button data-say=second>second reader: <b>{{ q.second }}</b> <kbd>alt-k</kbd></button>
+{%- endif %}</div>
+{%- endmacro %}
+
+{% macro line(b, base, alone=False) -%}
+<div class="ln{{ ' yours' if b.yours }}" id="l-{{ b.ref }}-{{ b.idx }}" data-ref="{{ b.ref }}" data-line="{{ b.idx }}"{{ ' data-waits' if b.waits }}>
+<div class=tags>{% if alone %}<a href="{{ base }}/page/{{ b.ref }}#l-{{ b.ref }}-{{ b.idx }}">{{ b.ref }} line {{ b.idx }}</a>{% else %}line {{ b.idx }}{% endif %}<b class=whose>{{ ' · yours' if b.yours }}</b>
+{{ native_tags(b) }}</div>
+{{- cp_lines(b) }}
+<div class=asks>{% for q in b.asks %}{{ question(q) }}{% endfor %}</div>
+{% if alone and b.before %}<div class=ctx>{{ b.before.text }}</div>{% endif %}
+<img class=crop src="{{ b.crop }}" width="{{ b.w }}" height="{{ b.h }}" loading=lazy alt="scan of {{ b.ref }} line {{ b.idx }}">
+{# `data-text` is assigned to the box by script, over anything the browser restored, and
+   `data-prior` is what the server checks the save against. #}
+<textarea rows=1 spellcheck=false autocomplete=off data-text="{{ b.text }}" data-prior="{{ b.prior }}"></textarea>
+{% if alone and b.after %}<div class=ctx>{{ b.after.text }}</div>{% endif %}
+<div class=meta><div class=metaL>
+{% if b.marks %}<div class=cp>{{ b.marks }}</div>{% endif %}
+{% if b.typed %}<div class=astyped>as typed: {{ b.typed_html | safe }}</div>{% endif %}
+{% if b.note %}<div class=note>{% if b.nclass %}<span class="nb nb-{{ b.nclass }}">{{ b.nclass | upper }}</span>{% endif %}{{ b.note }}</div>{% endif %}
+<div class=trouble role=alert hidden></div>
+</div>
+<div class=acts>
+<button type=button data-act=misprint>misprint…</button>
+<button type=button data-act=note>note…</button>
+</div></div>
+<div class=more{% if not b.hnote %} hidden{% endif %}>note
+<input class=hnote autocomplete=off data-text="{{ b.hnote }}"></div>
+</div>
+{%- endmacro %}

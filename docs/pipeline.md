@@ -159,12 +159,12 @@ they replaced had none and existed only to impose a reading order.
    (`reading blind`).
 3. `reading accept` puts the page in the text at `#llm`, its judgements in the rulings.
 4. `reading twice` has a share of the pages read again from nothing, for the error rate.
-5. `reading doubts` is what is left for the editor; `reading answer` records what they say, and
-   that line alone becomes `#ed`.
+5. What is left is the editor's: `reading edit` puts each question beside its cut of the scan,
+   and `reading doubts` lists them plainly. A line answered becomes `#ed`, and no other.
 
-Nobody need go through a page. **By hand** the whole step is `reading edit`: the page beside
-its lines, from the recognizer's draft or from any later state of it; a page finished there is
-checked text, in `gt/ocr/`. The reasoning is
+Nobody need go through a page. **By hand** the whole step is the same screen, `reading edit
+PP-NNN`: every line of the page beside its cut of the scan, from the recognizer's draft or from
+any later state of it; a page finished there is checked text, in `gt/ocr/`. The reasoning is
 `docs/superpowers/specs/2026-12-27-reading-and-rulings-design.md`.
 
 ### 6. The text

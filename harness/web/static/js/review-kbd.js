@@ -69,8 +69,7 @@ addEventListener('keydown',e=>{
   const g=KEYS[e.key];
   e.preventDefault(); insert(last,g);
 });
-let dirty=false, timer=null;
-const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};  // 2: its border
 
 // TYPE CONTROLS. The two CSS variables the entry boxes are sized from, moved live and
 // remembered per browser. `reset` goes back to what the server's flags (--font-size) set,
@@ -102,22 +101,3 @@ for(const b of document.querySelectorAll('button.tb[data-var]')){
 }
 {const r=document.getElementById('treset');
  if(r) r.addEventListener('click',()=>{for(const k in TYPE) typeSet(k,typeStart[k])});}
-
-// QUICK VERDICTS: the rulings that recur (`speck`, `fine`), as buttons. The textarea is
-// found by **proximity**, since the two review pages key their notes differently, by line
-// and by ref and line. `input` is fired so that a quick verdict is counted and autosaved
-// as a typed one is.
-for(const b of document.querySelectorAll('button.qn')){
-  b.addEventListener('click',()=>{
-    const box=b.closest('.hn,.rule');
-    const t=box&&box.querySelector('textarea');
-    if(!t) return;
-    t.value=b.dataset.note;
-    t.hidden=false;
-    // Hide the plain `+ note` button, as clicking it does.
-    const plus=box.querySelector('button.hnb:not(.qn)');
-    if(plus) plus.hidden=true;
-    grow(t); last=t;
-    t.dispatchEvent(new Event('input',{bubbles:true}));
-  });
-}

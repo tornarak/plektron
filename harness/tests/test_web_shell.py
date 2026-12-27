@@ -11,7 +11,17 @@ import pytest
 from fastapi import APIRouter
 from starlette.testclient import TestClient
 
-from harness.web import Editor, Sessions, create_app, errors, load_editors, serve
+# `shell` here, though nothing names it: first imported under a test's throwaway registry it
+# would keep that one for good.
+from harness.web import (  # noqa: F401
+    Editor,
+    Sessions,
+    create_app,
+    errors,
+    load_editors,
+    serve,
+    shell,
+)
 
 BANG = "the specific thing that broke"
 
@@ -326,7 +336,7 @@ def test_an_unrouted_path_still_404s_normally(tmp_path, monkeypatch):
     assert r.status_code == 404 and "served on port" not in r.text
 
 
-@pytest.mark.parametrize("path", ["/page/1-101", "/issues"])
+@pytest.mark.parametrize("path", ["/page/1-101", "/questions"])
 def test_a_reading_tool_that_joins_a_server_opens_its_own_page(tmp_path, monkeypatch, path):
     """The address printed and opened is the one the running server answered with."""
     import types

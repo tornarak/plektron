@@ -1,0 +1,25 @@
+{% extends "review/frame.html" %}
+{% block title %}questions{% endblock %}
+
+{% block content %}
+{% if counts %}
+<h1>{{ 'Lines to look at' if listed else 'Open questions' }}</h1>
+<div id=show role=toolbar>
+<button type=button data-show="">all <span class=n></span></button>
+{% for k in kinds if counts.values() | selectattr(k) | list %}
+<button type=button data-show="{{ k }}">{{ k }} <span class=n></span></button>
+{% endfor %}</div>
+{% for r, asks in counts.items() %}
+<section class=pg data-ref="{{ r }}" data-asks='{{ asks | tojson }}' style="--n:{{ asks.values() | sum }}">
+<h2><a href="{{ base }}/page/{{ r }}">{{ r }}</a></h2>
+<div class=lines><p class=wait>loading…</p></div></section>
+{% endfor %}
+{% else %}
+<h1>Nothing is open</h1>
+{% if left %}
+<p class=sum>{{ left | length }} page{{ 's are' if left | length > 1 else ' is' }} not checked yet:</p>
+<p class=left>{% for r in left %}<a href="{{ base }}/page/{{ r }}">{{ r }}</a> {% endfor %}</p>
+{% else %}<p class=sum>Every page of the book is checked text. Any of them can still be opened and
+corrected.</p>{% endif %}
+{% endif %}
+{% endblock %}

@@ -73,9 +73,9 @@ invocation — the pages in `tei/`, crops, sheets, zoom, blots, `mz/` prediction
 `review.html`, the assemble scratch — because there the write *is* the action and the
 same command rebuilds it. `proposal.json` is a working file of a live pass, kept with
 a `.prev` and a journal, and its editors write directly. The browser editors (`zones
-edit`, `reading edit`, `leaf edit`, `reading doubts --browser`, `edition serve`) save without
-`--commit` too: the save click is the human act the flag exists to demand, and a flag
-typed before the page was ever seen would attest nothing.
+edit`, `reading edit`, `leaf edit`, `edition serve`) save without `--commit` too: the save
+is the human act the flag exists to demand, and a flag typed before the page was ever seen
+would attest nothing.
 
 **Every derived raster says what made it, in the file.** The blots, the line and
 figure crops, the numbered page and every contact sheet carry their producer in a
@@ -157,8 +157,8 @@ size", and `test_cli_surface.test_every_corpus_wide_action_reports_progress`
 holds it against the parser, so a new `--all` action cannot arrive silent.
 Several verbs without `--all` report too — `ocr crops`, `reading sheets`, `reading zoom`,
 `reading numbered`, `train score zones`, `train install zones` — which is never a defect; the
-rule is a floor. The exceptions are `leaf edit`, which opens the sheet at once and reads
-no leaf before it, and `agents usage` and `agents transcript`, whose
+rule is a floor. The exceptions are `leaf edit` and `reading edit`, which open at once
+and read no page before it is reached, and `agents usage` and `agents transcript`, whose
 `--all` enumerates this project's sessions in `/tmp`, reaped between runs: a bar
 whose appearance depends on when the machine last cleared its temp directory is
 not a property of the verb.
@@ -240,9 +240,9 @@ precedence standing in for rejection is what the one-tier CLI was retired for.
 A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
 
-**The browser tools share one server.** `reading doubts --browser`, `reading edit`, `zones edit`,
-`leaf edit` and `edition serve` are one process on four ports, 8731 to 8734, so `--port`
-names an editor's door onto it. A second invocation for the same text joins the
+**The browser tools share one server.** `reading edit`, `zones edit`, `leaf edit` and
+`edition serve` are one process on four ports, 8731 to 8734, so `--port` names an editor's
+door onto it. A second invocation for the same text joins the
 running server, prints `(joined the running server)` and opens a tab; for another
 text it exits 2 naming both roots. **A leftover process holds every port, not just
 its own**, and the refusal says which editor is holding it. `harness/README.md` has
@@ -608,7 +608,7 @@ PATTERN          a Python regular expression, normalized to NFD before it compil
 **Reads** the `--store` store, `scans/`.
 **Writes** `review/PP-NNN/crops/` (derived), or `--out`.
 **Exit** always 0; exit 2 for `--out` with more than one ref, since one destination cannot hold two pages' images without the second overwriting the first.
-**Note** **a line with a `covered_by` ruling is cropped wide**: across the print space, over the ruled span as well as its box, since the ruling says the box does not hold all the line's ink. `reading doubts --browser` cuts its crops the same way. Cut from the box alone, `1-363`'s footnote 1 showed the editor three of its nine words. A crop is recut when `gt/lines/_ink_exempt.json` is newer than it.
+**Note** **a line with a `covered_by` ruling is cropped wide**: across the print space, over the ruled span as well as its box, since the ruling says the box does not hold all the line's ink. `reading edit` cuts its crops the same way. Cut from the box alone, `1-363`'s footnote 1 showed the editor three of its nine words. A crop is recut when `gt/lines/_ink_exempt.json` is newer than it.
 **Note** **no `--all`, deliberately.** Crops are expensive in time and disk and are written per page by a pass that is working on that page; a corpus form would be a great many bytes nobody asked for. `zones delete` and `reading sheets` carry the same declared absence, and `test_cli_surface.py` holds each by name.
 ```
 --store {gt,mz}  which store to read [mz]
@@ -1200,20 +1200,12 @@ Exit 1 if any ref's source resolves to the ground truth that proposal produced �
 ```
 
 ### reading doubts [REF ...]
-**Does** lists what is still asked of the editor (`harness/doubts.py`), most pressing first. `letters`: a word the reader gave a `doubt` or kept with `as_printed`, which a second reader told nothing read otherwise (`second`); `why` is what the first said of it. `read twice`: a line of a page read twice (`reading twice`) that its two readers read two ways, `form` the first's words and `second` the other's. `native misprint`: a native word the reader takes for a misprint, whose print stands until answered. `misprint`: one in ordinary prose, which already shows, marked as a model's; `other` is the correction. A second table counts the words still waiting for a second reader. `--browser` shows the `letters` and `read twice` lines instead, each cut from the scan with the lines either side, the reader's note and the standing of its native words, and a box to answer in; `--issues` shows lines of your choosing, on any page.
-**Reads** `review/PP-NNN/proposal.json`, `review/PP-NNN/decision.json`, `rulings/misprint`, `rulings/as_printed`. **Writes** — ; under `--browser`, on save, what `reading answer` writes.
-**Exit** 0; 2 for a listed line that is not there.
+**Does** lists what is still asked of the editor (`harness/doubts.py`), most pressing first. `letters`: a word the reader gave a `doubt` or kept with `as_printed`, which a second reader told nothing read otherwise (`second`); `why` is what the first said of it. `read twice`: a line of a page read twice (`reading twice`) that its two readers read two ways, `form` the first's words and `second` the other's. `native misprint`: a native word the reader takes for a misprint, whose print stands until answered. `misprint`: one in ordinary prose, which already shows, marked as a model's; `other` is the correction. A second table counts the words still waiting for a second reader. `reading edit` shows the same questions beside the scan, to answer there.
+**Reads** `review/PP-NNN/proposal.json`, `review/PP-NNN/decision.json`, `rulings/misprint`, `rulings/as_printed`. **Writes** —
+**Exit** 0.
 **Note** **a question is closed by its answer and by nothing else**: a line by a decision on it, a misprint by a row of the editor's in either table. Nothing is stored as open.
-**Note** **the browser page holds fields of many pages**, so it saves whole or not at all, wants a word on every line ("fine" is one), and refuses a line whose text has changed since the page was made: a browser that refills its boxes by position after a crash puts one page's text in another's.
 ```
 --all            every page whose text is a model's
---browser        show the `letters` and `read twice` lines on 127.0.0.1, to answer there
---issues PATH    with --browser, these lines instead: `PP-NNN:LINE what to look at`
-                 a line, `-` for stdin
---port N         this page's door onto the shared server [8731]
---font NAME      font of the boxes, before the standing fallbacks [Brill]
---font-size PX   size of their text [24]
---box-lines N    lines a box holds before it grows [1]
 --root --json --toon --pager
 ```
 
@@ -1253,14 +1245,19 @@ LINE                             the line's index
 --root --json --toon --pager
 ```
 
-### reading edit PP-NNN ...
-**Does** a page read by hand, whole (`harness/hand.py`): every line beside its cut of the scan, on 127.0.0.1, with a box for what it says, one for a misprint and one for a note. It opens on the page's text; else on a reading nobody has accepted; else on the recognizer's draft.
-**Reads** `gt/ocr/`, else `llm/ocr/`, else `review/PP-NNN/proposal.json` over `mz/ocr/`; `review/PP-NNN/decision.json`, `scans/`. **Writes** on save: for a page in the text, what `reading answer` writes; for one that is not, `decision.json` alone, until it is finished. **Finish page** writes `gt/ocr/` and takes the page out of `llm/ocr/`.
-**Exit** 2 for a page with no lines (`ocr predict` finds them).
-**Note** **a line saved is the editor's and no other line is**: one changed, or ticked as right. Finishing takes the rest as they stand, and the page is checked text, as a page a model read never is. It asks what `reading accept` asks of the scan and the notation, and none of what `reading check` asks a reader.
-**Note** a misprint is a ruling on a line of the text, so on a page not finished yet it waits with its line.
+### reading edit [REF ...]
+**Does** the reading screen, on 127.0.0.1 (`harness/hand.py`, `harness/web/review.py`): each line beside its cut of the scan, with a box for what it reads and whatever is still asked about it (`reading doubts`). With nothing named, or `--all`, every open question of the book, page by page, to show whole or by kind; several pages, the questions on those. **One page opens whole**, whoever read it or nobody: on its text; else on a reading nobody has accepted; else on the recognizer's draft. A question leads to its page and the page back, and any page of the book opens from either. `--issues` lists lines of your choosing instead, on any page.
+**Reads** `gt/ocr/`, else `llm/ocr/`, else `review/PP-NNN/proposal.json` over `mz/ocr/`; `review/PP-NNN/decision.json`, `rulings/misprint`, `rulings/as_printed`, `scans/`. **Writes** as each line is saved: for a page in the text, what `reading answer` writes; for one that is not, `decision.json` alone, until it is finished. **Finish page** writes `gt/ocr/` and takes the page out of `llm/ocr/`.
+**Exit** 2 for a page with no lines (`ocr predict` finds them), or a listed line that is not there.
+**Note** **by key**: up and down move from line to line; Enter takes the line as it reads and goes on; `alt-j` and `alt-k` give the first and the second of the two answers offered; `ctrl-s` saves what is typed; `alt-o` goes to the whole page and back; Escape takes away a misprint box opened by mistake. Choosing an answer saves it. **Enter never answers a misprint**, except from the box its correction is typed in: the keys stay on the line until one of the two is chosen.
+**Note** **each line is saved by itself, and is refused where its text has changed since it was drawn**: a browser that refills its boxes by position after a crash puts one line's text in another's.
+**Note** **a line whose reading is saved is the editor's and no other line is.** An answer about a misprint alone leaves the line whose it was. An answered question stays in view until the page is loaded again, and can be changed.
+**Note** finishing takes the other lines as they stand, and the page is checked text, as a page a model read never is; with questions open it says how many first. It asks what `reading accept` asks of the scan and the notation, and none of what `reading check` asks a reader. It leads to the next page not yet checked.
+**Note** a misprint, or a form meant as printed, is a ruling on a line of the text, so on a page not finished yet it waits with its line, and the line's reading is settled first.
 **Note** a reader's own rulings on a page finished before `reading accept` took it are not brought in: accept it first to keep them.
 ```
+--all            every open question, as with nothing named
+--issues PATH    these lines instead: `PP-NNN:LINE what to look at` a line, `-` for stdin
 --port N         this page's door onto the shared server [8731]
 --font NAME      font of the boxes, before the standing fallbacks [Brill]
 --font-size PX   size of their text [24]
@@ -1792,7 +1789,7 @@ entry.
 ### lexicon counterpart REF FORM...
 **Does** each native FORM's counterpart in the other text by the same author that the text's `config/counterpart.json` names — for the 1900 *Materials*, *The Chukchee* — with that text's pages and the first line it is printed on. `exact` where a spelling the table derives is a ratified form there; `near` where the letters agree once marks, an obscure vowel (*ᴀ ᴇ ɪ*), a hyphen or an ending of up to two letters are set aside, or where only a part of a compound matches; else `none`.
 **Reads** `config/counterpart.json`, the other text's `gt/ocr/` through its ratified index. **Writes** appends what it showed to `review/PP-NNN/counterparts.jsonl`. **Exit** 0; 2 for a text with no table.
-**Note** **a witness against a misreading, never a source.** One author made both books from one set of notes, so a disagreement is where to look on the scan; a reading is still keyed off the scan, and agreement raises no rank. The editor allowed readers to see a counterpart before keying (2026-11-16) on condition that it is recorded, so the log is written by the verb, never by the reader, and `reading doubts --browser` marks every form whose counterpart the page's reader was shown: its agreement is no check. The design is `docs/multitext.md`, "Counterparts in *The Chukchee*".
+**Note** **a witness against a misreading, never a source.** One author made both books from one set of notes, so a disagreement is where to look on the scan; a reading is still keyed off the scan, and agreement raises no rank. The editor allowed readers to see a counterpart before keying (2026-11-16) on condition that it is recorded, so the log is written by the verb, never by the reader, and `reading edit` marks every form whose counterpart the page's reader was shown: its agreement is no check. The design is `docs/multitext.md`, "Counterparts in *The Chukchee*".
 ```
 REF       the page the forms are for; its record is appended to
 FORM...   native forms as printed; a page's forms belong in one call

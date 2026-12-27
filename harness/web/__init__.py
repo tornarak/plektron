@@ -1,7 +1,7 @@
 """The web layer: one app, one process, one socket per editor.
 
 Three browser tools live here: the reading view (`edition serve`) and the two editors
-(`zones edit`, `reading doubts --browser`).
+(`zones edit`, `reading edit`).
 
 **Endpoints are declared `def`, not `async def`.** Every handler body blocks (lxml, PIL, a
 torch forward pass). Starlette runs a *sync* endpoint in a worker thread; the same work in
@@ -105,7 +105,7 @@ def port_editor(app, port: int | None) -> str | None:
 class Sessions:
     """Per-invocation state, the part that is not a store.
 
-    `zones edit` is started with an itinerary, `reading doubts --browser` with a queue:
+    `zones edit` is started with an itinerary, `reading edit` with a queue:
     one slot per editor, which a second invocation can replace.
     """
 

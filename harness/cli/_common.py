@@ -520,7 +520,7 @@ RENAMED_VERBS = {
     "lines": "ocr lines REF  (--gaps/--crops/--sheets/--blot are now `reading gaps`/"
              "`ocr crops`/`reading sheets`/`ocr blot`; --adopt-gap is `reading add`)",
     "zoom": "reading zoom REF",
-    "review": "reading doubts REF",
+    "review": "reading edit [REF]",
     "restore": "reading accept REF",
     "clean": "reading accept REF",
     "proposal-check": "reading check REF  (--set/--fix/--replace are now `reading set`, "
@@ -535,6 +535,8 @@ RENAMED_VERBS = {
 # Retired flag spellings under a group name that survived. Keyed by the group,
 # because `--blot` is a live flag nowhere and an action in two places.
 RENAMED_FLAGS = {
+    ("reading", "--browser"): "reading edit  (lines you list: `reading edit --issues PATH`)",
+    ("reading", "--issues"): "reading edit --issues PATH",
     ("zones", "--serve"): "zones edit [REF]",
     ("zones", "--predict"): "zones predict [REF]",
     ("zones", "--score"): "train score zones",
@@ -620,13 +622,13 @@ RENAMED_ACTIONS = {
     ("ocr", "calls"): "reading calls",
     ("ocr", "zoom"): "reading zoom",
     ("ocr", "key"): "reading key",
-    ("ocr", "review"): "reading doubts",
+    ("ocr", "review"): "reading edit  (a plain list: `reading doubts`)",
     ("ocr", "triage"): "reading doubts",
     ("ocr", "restore"): "reading accept",
     ("ocr", "publish"): "reading accept",
     ("reading", "publish"): "reading accept",
     ("reading", "triage"): "reading doubts",
-    ("reading", "review"): "reading doubts",
+    ("reading", "review"): "reading edit  (a plain list: `reading doubts`)",
     ("reading", "restore"): "reading accept  (a line of a finished page: `reading answer`)",
     ("ocr", "corrections"): "reading corrections",
     ("ocr", "clean"): "reading accept",

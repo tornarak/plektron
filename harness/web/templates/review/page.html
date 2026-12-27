@@ -1,17 +1,9 @@
-{% extends "base.html" %}
-{% from "review/_native.html" import native_tags, cp_lines %}
-{% block title %}{{ ref }} by hand{% endblock %}
+{% extends "review/frame.html" %}
+{% from "review/_line.html" import line %}
+{% block title %}{{ ref }}{% endblock %}
 
-{% block styles %}
-<style>:root{--f:{{ font | safe }};--fs:{{ font_size }}px;--bl:{{ box_lines }}}</style>
-<link rel="stylesheet" href="{{ static }}/css/review.css">
-{% endblock %}
-
-{% block body %}
-{% if queue | length > 1 %}<div class=pages>
-{%- for q in queue %}{% if q == ref %}<b>{{ q }}</b>{% else %}<a href="{{ base }}/page/{{ q }}">{{ q }}</a>{% endif %} {% endfor -%}
-</div>{% endif %}
-<h1>{{ ref }}: {{ count }} lines
+{% block content %}
+<h1>{{ ref }}: {{ blocks | length }} lines
 <a class=scan href="{{ base }}/scan/{{ ref }}" target=_blank rel=noopener>full scan ↗</a></h1>
 <div class=sum>
 {%- if page.checked %}<b>Checked text.</b> A line you change here is corrected in it.
@@ -21,68 +13,16 @@ line against its cut of the scan.
 {%- elif page.store == 'mz/ocr' %}<b>A reader's reading, not yet in the text.</b>
 {%- else %}<b>A model's reading, unreviewed.</b>
 {%- endif %}
-{%- if not page.checked %}
-<br>Changing a line, or ticking it as right, makes it yours when you save. <b>Finish page</b> takes every other line as it stands and makes
-the whole page checked text.{% endif %}</div>
-
-<div class=type><b>Type:</b>
-<button class=tb data-var=fs data-by='-1'>A−</button>
-<button class=tb data-var=fs data-by='1'>A+</button>
-<span class=tv id=tvfs></span>
-<button class=tb data-var=bl data-by='-1'>box −</button>
-<button class=tb data-var=bl data-by='1'>box +</button>
-<span class=tv id=tvbl></span>
-<button class=tb id=treset>reset</button></div>
-
-{% for b in blocks %}
-<div class="ln{{ ' yours' if b.yours }}" id="l{{ b.idx }}">
-<div class=tags>{{- native_tags(b) }}line {{ b.idx }}<b class=whose>{{ ' · yours' if b.yours }}</b></div>
-{{- cp_lines(b) }}
-<img class=crop src="{{ b.crop }}" width="{{ b.w }}" height="{{ b.h }}"
-     loading=lazy alt="scan of line {{ b.idx }}">
-{# `data-text` is assigned to the box by script, over anything the browser restored, and
-   `data-prior` is what the server checks the save against. #}
-<textarea data-line="{{ b.idx }}" rows=1 spellcheck=false autocomplete=off
-  data-text="{{ b.text }}" data-prior="{{ b.prior }}"></textarea>
-<div class=meta><div class=metaL>
-{% if b.marks %}<div class=cp>{{ b.marks }}</div>{% endif %}
-{% if b.note %}<div class=note>{% if b.nclass %}<span class="nb nb-{{ b.nclass }}">{{ b.nclass | upper }}</span>{% endif %}{{ b.note }}</div>{% endif %}
-</div>
-<div class=acts>
-{% if not b.yours %}<label><input type=checkbox data-ok="{{ b.idx }}" autocomplete=off> right as it stands</label>{% endif %}
-<button type=button data-open=misprint>misprint</button>
-<button type=button data-open=note>note</button>
-</div></div>
-<div class=more data-kind=misprint{% if not b.misprint %} hidden{% endif %}>misprint
-<input data-misprint="{{ b.idx }}" autocomplete=off spellcheck=false
-  placeholder="as printed => as it should be" data-text="{{ b.misprint }}"></div>
-<div class=more data-kind=note{% if not b.hnote %} hidden{% endif %}>note
-<input data-note="{{ b.idx }}" autocomplete=off data-text="{{ b.hnote }}"></div>
-</div>
-{% endfor %}
-
-<div id=pal><div id=pgroups>
-{% for grp in palette %}
-<div class=pgrp><div class=plabel>{{ grp.label }}</div><div class=pkeys>
-{% for k in grp.glyphs %}
-<button class="pk{{ ' mk' if k.combining }}" data-ins="{{ k.glyph }}" title="{{ k.tip }}">
-<b>{{ k.shown }}</b><span>{{ k.key or '&nbsp;' | safe }}</span></button>
-{% endfor %}
-</div></div>
+{%- if not page.checked %} A line you take or change is yours at once. <b>Finish page</b> takes
+the rest as they stand and makes the whole page checked text.{% endif %}
+{%- set asked = blocks | selectattr('asks') | list %}
+{%- if asked %}<br><b>Asked about:</b>
+{%- for b in asked %} <a href="#l-{{ ref }}-{{ b.idx }}">line {{ b.idx }}</a>{{ ',' if not loop.last }}{% endfor %}
+{%- endif %}</div>
+<div class=lines>
+{% for b in blocks %}{{ line(b, base) }}
 {% endfor %}
 </div>
-<div id=pctl><div class=pctlrow>
-<span><span id=kb>kbd off</span><span id=st></span></span>
-<span><button id=sv title="ctrl-s">Save</button>
-{% if not page.checked %}<button id=fin>Finish page</button>{% endif %}</span></div>
-<div class=tags>ctrl-s saves · alt-p shows/hides the keyboard panel · ctrl-space toggles
-kbd · off = plain typing</div>
-</div></div>
 {% endblock %}
 
-{% block scripts %}
-<script>const KEYS={{ kbd_keys | tojson }},REF_BASE={{ base | tojson }},
-REF={{ ref | tojson }},QUEUE={{ queue | tojson }};</script>
-<script src="{{ static }}/js/review-kbd.js"></script>
-<script src="{{ static }}/js/review-page.js"></script>
-{% endblock %}
+{% block actions %}{% if not page.checked %}<button id=fin>Finish page</button>{% endif %}{% endblock %}

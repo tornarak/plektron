@@ -738,70 +738,48 @@ def parse_issues(text: str) -> list[dict]:
     return items
 
 
-def issues_context(items: list[dict], root: Path, crop_base: str = "crops",
-                   font: str | None = None, font_size: int | None = None,
-                   box_lines: int | None = None) -> dict:
-    """One document over many pages: every listed line of the text, each with a read-only
-    line either side, its **neighbour in reading order**.
+def line_blocks(ref: str, lines: list[dict], store: str, root: Path, crop_base: str,
+                only: set[int] | None = None) -> list[dict]:
+    """A page's lines (`hand.page`) as the reading screen draws them, or `only` some: each
+    with its cut of the scan out of `store` and its **neighbours in reading order**.
 
-    A browser refilling fields by position after a crash puts one page's text in another's
-    box, and no label catches it, since the labels never moved. So each field carries the
-    text it was sent (`prior`), and the save (`doubts.answer_all`) checks it and takes the
-    whole list or nothing.
-
-    A listed line the page does not have is returned in `missing`, never rendered as an
-    empty box; the CLI reports it before the socket is bound.
-
-    An item may name the `store` its line is cut from and the `text` its box holds, for a
-    page that is in no text yet (`hand.page`).
+    `prior` is the text the server sent. A browser refilling fields by position after a crash
+    puts one line's text in another's box, and no label catches it, since the labels never
+    moved; the save does (`hand.save`).
     """
     from PIL import Image
 
     from .lines import write_line_crops
-    from .readings import text_source
-    blocks, missing = [], []
-    cache: dict[str, tuple] = {}
-    for it in items:
-        ref = it["ref"]
-        if ref not in cache:
-            store = it.get("store") or str(text_source(ref, root)[0].parent.relative_to(root))
-            recs = {r["index"]: r for r in write_line_crops(
-                ref, crops_dir(ref, root), root, store)}
-            prop = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
-            cache[ref] = (recs, sorted(recs, key=lambda i: recs[i]["y_rank"]), prop,
-                          load_decisions(ref, root), _native_status(ref, prop, root))
-        recs, order, prop, saved, nstat = cache[ref]
-        idx = it["index"]
-        if idx not in recs:
-            missing.append(f"{ref}:{idx}")
+    recs = {r["index"]: r for r in write_line_crops(ref, crops_dir(ref, root), root, store)}
+    prop = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
+    natives, out = _native_status(ref, prop, root), []
+    for n, x in enumerate(lines):
+        idx, text = x["index"], x["text"]
+        if only is not None and idx not in only:
             continue
-        at, rec, mine = order.index(idx), recs[idx], prop.get(idx) or {}
-        text = it.get("text", rec["text"])
-        path = Path(rec["crop"])
+        mine, path = prop.get(idx) or {}, Path(recs[idx]["crop"])
         w, ht = Image.open(path).size
         # Full column width (px), never upscaled past 1:1: a magnified bitonal crop
         # invents smoothness.
         scale = min(1.0, 1040 / w)
-        near = {k: {"idx": order[n], "text": recs[order[n]]["text"]}
-                if 0 <= n < len(order) else None
-                for k, n in (("before", at - 1), ("after", at + 1))}
         typed, typed_html = as_typed_html(mine)
-        blocks.append({
-            "ref": ref, "idx": idx, "issue": it["issue"], "field": f"{ref}:{idx}", **near,
-            "text": text, "prior": text,
+        out.append({
+            **x, "ref": ref, "idx": idx, "prior": text, "hnote": x["note"],
+            "before": lines[n - 1] if n else None,
+            "after": lines[n + 1] if n + 1 < len(lines) else None,
             "crop": f"{crop_base}/{ref}/{path.name}",
             "w": round(w * scale), "h": round(ht * scale),
             "note": mine.get("note", ""), "nclass": mine.get("class", ""),
-            "hnote": (saved.get(idx) or {}).get("note", ""),
-            "marks": codepoints("".join(
-                dict.fromkeys(notable(text, keying.rules(root))))),
-            "native_status": nstat.get(idx, []),
+            "marks": codepoints("".join(dict.fromkeys(notable(text, keying.rules(root))))),
+            "native_status": natives.get(idx, []),
             "typed": typed, "typed_html": typed_html,
-            "extra": [(k, mine[k]) for k in ("resolved", "corrected") if mine.get(k)],
         })
-    return {"blocks": blocks, "missing": missing, **kbd_context(root),
-            "refs": list(dict.fromkeys(b["ref"] for b in blocks)),
-            "count": len(blocks),
-            "font": font or DEFAULT_FONT,
+    return out
+
+
+def entry_context(root: Path, font: str | None = None, font_size: int | None = None,
+                  box_lines: int | None = None) -> dict:
+    """What the reading screen's boxes are set in, and the text's keyboard."""
+    return {**kbd_context(root), "font": font_stack(font),
             "font_size": font_size or DEFAULT_FONT_SIZE,
             "box_lines": box_lines or DEFAULT_BOX_LINES}

@@ -93,13 +93,14 @@ readings; run it again when they return. Nothing waits for them.
 
 `reading doubts --all`: a word or a line two readers read differently, and a misprint in a native
 word, first; misprints in the Russian after them, which already show. The editor reads no
-Russian, so say in English what each word means and what each reader saw. `--browser` puts
-the lines on a page beside the scan, each native word with its standing against the forms
+Russian, so say in English what each word means and what each reader saw. `reading edit` shows
+the same questions beside the scan and saves each answer as they give it: run it in the
+background and hand over the URL. Each native word stands there with its standing against the forms
 other pages confirmed: ✓ *seen*, ≠ a near miss with the confirmed spelling beside it (where
 to look on the scan), ⊕ a hyphened compound new whole whose every part another page
 confirmed (two such parts do not confirm the compound), or *new*. Only Bogoras's hyphen
 splits a form: an unhyphened word is never cut into elements (the editor, 2026-11-17).
 
-`reading answer REF LINE …` records what they said. **Read every note the editor writes**: a
+`reading answer REF LINE …` records what they say to you instead. **Read every note the editor writes**: a
 note is often a request ("corpus check again", "scan for barred l occurrences"), and is
 answered before the next batch (the editor, 2026-11-24).

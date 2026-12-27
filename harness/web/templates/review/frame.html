@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "review/_line.html" import ruling %}
+
+{% block styles %}
+<style>:root{--f:{{ font | safe }};--fs:{{ font_size }}px;--bl:{{ box_lines }}}</style>
+<link rel="stylesheet" href="{{ static }}/css/review.css">
+{% endblock %}
+
+{% block body %}
+<nav class=pages>
+{% if ref %}<a id=back href="{{ base }}/questions#l-{{ ref }}-0">Questions</a>{% else %}<b>Questions</b>{% endif %}
+{% if near.before %}<a href="{{ base }}/page/{{ near.before }}">← {{ near.before }}</a>{% endif %}
+{% if near.after %}<a href="{{ base }}/page/{{ near.after }}">{{ near.after }} →</a>{% endif %}
+<form id=go><label>go to page <input list=book autocomplete=off size=8></label>
+<datalist id=book>{% for r in pages %}<option value="{{ r }}">{% endfor %}</datalist></form>
+</nav>
+{% block content %}{% endblock %}
+
+<template id=found><div class=ask data-ask=misprint data-said="" data-form="" data-to="">
+<span class=q>Misprint? <input class=form autocomplete=off spellcheck=false aria-label="as printed"> should be</span>
+<input class=fix data-text="" autocomplete=off spellcheck=false aria-label="what it should be">
+{{ ruling('', '', '') }}
+</div></template>
+
+<div id=pal><div id=pgroups>
+{% for grp in palette %}
+<div class=pgrp><div class=plabel>{{ grp.label }}</div><div class=pkeys>
+{% for k in grp.glyphs %}
+<button class="pk{{ ' mk' if k.combining }}" data-ins="{{ k.glyph }}" title="{{ k.tip }}">
+<b>{{ k.shown }}</b><span>{{ k.key or '&nbsp;' | safe }}</span></button>
+{% endfor %}
+</div></div>
+{% endfor %}
+</div>
+<div id=pctl><div class=pctlrow>
+<span><span id=kb>kbd off</span><span id=st role=status></span></span>
+<span class=type>
+<button class=tb data-var=fs data-by='-1'>A−</button>
+<button class=tb data-var=fs data-by='1'>A+</button>
+<span class=tv id=tvfs></span>
+<button class=tb data-var=bl data-by='-1'>box −</button>
+<button class=tb data-var=bl data-by='1'>box +</button>
+<span class=tv id=tvbl></span>
+<button class=tb id=treset>reset</button></span>
+<span>{% block actions %}{% endblock %}</span></div>
+<div class=keys><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> take the line as it reads, and go on ·
+<kbd>alt-j</kbd> <kbd>alt-k</kbd> the first or the second answer · <kbd>ctrl-s</kbd> save what is typed ·
+<kbd>alt-o</kbd> {{ 'back to the questions' if ref else 'the whole page' }} ·
+<kbd>ctrl-space</kbd> letters by key · <kbd>alt-p</kbd> show them</div>
+</div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>const KEYS={{ kbd_keys | tojson }},REF_BASE={{ base | tojson }},
+PAGE={{ (ref or '') | tojson }},CHECKED={{ (page.checked if page else false) | tojson }};</script>
+<script src="{{ static }}/js/review-kbd.js"></script>
+<script src="{{ static }}/js/reading.js"></script>
+{% endblock %}

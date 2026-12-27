@@ -740,8 +740,10 @@ reader judged beside the lines into the rulings, one batch for all the pages acc
 the editor's answer, kept on its line and written into the page (`reading answer`). A line
 answered on a page a model read is the editor's, and no other line of it is.
 
-**`hand.py`** — a page read by hand, whole (`reading edit`): what it opens on, the lines saved
-as the editor's, and the page finished into `gt/ocr/`, the one way a page gets there now.
+**`hand.py`** — what the reading screen (`reading edit`) shows and saves: which pages have
+questions open, a page whole with its questions on their lines, a line saved as the editor's,
+a misprint ruled on, and the page finished into `gt/ocr/`, the one way a page gets there now.
+Its routes are `harness/web/review.py`, its keys `harness/web/static/js/reading.js`.
 Finishing stores the lines in reading order, so an index may name another line after it.
 
 **`readings.py`** — which store a page is built from and at what rank, and which lines of a
@@ -771,8 +773,8 @@ still owes it, and the sampled error rate. The zone editor, the trainer and ever
 measurement of the segmenter name `gt/zones/` and must go on doing so.
 
 **`review.py`** — span diffing, the answers' file (`save_decisions`: temp-then-rename, a
-`.prev`, and an append-only `.jsonl` journal), `corrections`, and the page of single lines
-two things share: `reading doubts --browser` and the caption pass. `corrections` lives here
+`.prev`, and an append-only `.jsonl` journal), a line as the reading screen draws it
+(`line_blocks`), and `corrections`. `corrections` lives here
 rather than in `proposal_check` because it reads *both* `proposal.json` and
 `decision.json`.
 

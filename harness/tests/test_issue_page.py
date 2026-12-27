@@ -1,5 +1,5 @@
-"""The page of single lines from many pages, and what keeps them apart: one page's text must
-never arrive in another's field."""
+"""What the reading screen's tests stand on: a page to serve and a session to serve it in; and
+the list of lines handed to it, its typeface and its flag for native words."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 from conftest import jesup_rules
 
-from harness.review import decisions_path
 from harness.tests.conftest import write_scan, write_zone_config
 
 R = jesup_rules()
@@ -114,35 +113,6 @@ def two(tmp_path):
     return tmp_path
 
 
-# --- the issue list: the one page that merges refs ---------------------------
-#
-# A browser may refill textareas by position, which puts one page's text in another's
-# field, and naming the ref in the payload cannot catch it. `prior` can.
-
-@pytest.fixture
-def flagged(tmp_path):
-    from harness.accept import accept
-    for r in ("2-046", "2-047"):
-        _page(tmp_path, r)
-        accept(r, tmp_path, commit=True)
-    return tmp_path
-
-
-def _saved(root: Path, ref: str) -> dict:
-    p = decisions_path(ref, root)
-    return json.loads(p.read_text())["lines"] if p.exists() else {}
-
-
-ISSUES = [{"ref": "2-046", "index": 1, "issue": "bare g"},
-          {"ref": "2-047", "index": 1, "issue": "small-cap E"}]
-
-
-def _edits(**over):
-    return [{"ref": i["ref"], "index": i["index"], "text": f"human {i['ref']} {i['index']}",
-             "prior": f"human {i['ref']} {i['index']}", "note": "fine", **over}
-            for i in ISSUES]
-
-
 def test_the_list_parses_and_refuses_what_it_cannot_act_on():
     from harness.review import parse_issues
 
@@ -155,69 +125,16 @@ def test_the_list_parses_and_refuses_what_it_cannot_act_on():
         parse_issues("2-046:1 a\n2-046:1 b")
 
 
-def test_every_flagged_line_shows_its_issue_and_a_neighbour_either_side(flagged):
-    with Session(["2-046", "2-047"], flagged, issues=ISSUES) as s:
-        html = s.get("/issues")
-    assert "bare g" in html and "small-cap E" in html
-    assert "2-046" in html and "2-047" in html
-    # The neighbours are read-only: only the flagged line has an entry box.
-    assert "class=ctx" in html
-    assert html.count("data-ruling") == 2
-
-
-@pytest.mark.parametrize("edits, says", [
-    (_edits()[:1], "whole or not at all"),
-    (_edits(note=""), "no ruling on 2-046:1, 2-047:1"),
-    (_edits(text=" "), "the reading is empty"),
-])
-def test_a_save_that_is_not_an_answer_to_every_line_writes_nothing(flagged, edits, says):
-    with Session(["2-046", "2-047"], flagged, issues=ISSUES) as s:
-        with pytest.raises(HTTPError) as e:
-            s.post("/issues/save", {"edits": edits})
-    assert says in e.value.body
-    assert not _saved(flagged, "2-046") and not _saved(flagged, "2-047")
-
-
-def test_a_stale_prior_is_refused_naming_both_texts(flagged):
-    """A browser that restores textareas by position moves `value` and leaves the
-    server-rendered attributes, so the box no longer matches its own prior."""
-    with Session(["2-046", "2-047"], flagged, issues=ISSUES) as s:
-        edits = _edits()
-        edits[0]["prior"] = "what another page held"
-        with pytest.raises(HTTPError) as e:
-            s.post("/issues/save", {"edits": edits})
-        body = e.value.body
-        assert "changed under this page" in body
-        assert "what another page held" in body
-        assert "Nothing was written" in body
-    assert not _saved(flagged, "2-046") and not _saved(flagged, "2-047")
-
-
-def test_a_save_answers_the_listed_lines_and_no_other(flagged):
-    from harness.lines import page_lines
-    with Session(["2-046", "2-047"], flagged, issues=ISSUES) as s:
-        edits = _edits()
-        edits[0] |= {"text": "human 2-046 1 CORRECTED", "note": "dot below the g, at 4x"}
-        out = s.post("/issues/save", {"edits": edits})
-    assert out["saved"] == [{"ref": "2-046", "changed": 1}, {"ref": "2-047", "changed": 0}]
-    assert _saved(flagged, "2-046") == {"1": {
-        "text": "human 2-046 1 CORRECTED", "edited": True, "note": "dot below the g, at 4x"}}
-    assert _saved(flagged, "2-047") == {
-        "1": {"text": "human 2-047 1", "edited": False, "note": "fine"}}
-    assert [r["text"] for r in page_lines(flagged / "llm/ocr/chukchi-2-046.xml", flagged)
-            ] == ["human 2-046 0", "human 2-046 1 CORRECTED"]
-
-
-def test_a_failed_request_shows_its_reason_and_the_server_stays_up(flagged, monkeypatch):
+def test_a_failed_request_shows_its_reason_and_the_server_stays_up(two, monkeypatch):
     import harness.lines as L
-    with Session(["2-046", "2-047"], flagged, issues=ISSUES) as s:
+    with Session([], two) as s:
         def boom(*a, **kw):
             raise RuntimeError("the crop scaler fell over")
         with monkeypatch.context() as m, pytest.raises(HTTPError) as e:
             m.setattr(L, "write_line_crops", boom)
-            s.get("/issues")
+            s.get("/page/2-046")
         assert e.value.code == 500 and "the crop scaler fell over" in e.value.body
-        assert "2-046" in s.get("/issues")
+        assert "2-046" in s.get("/page/2-046")
 
 
 def test_the_boxes_are_set_in_the_named_face_over_the_standing_fallbacks():

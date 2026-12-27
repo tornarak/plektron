@@ -83,6 +83,7 @@ from ..review import (
 from ._common import (
     REF_HELP,
     action,
+    add_all,
     add_jobs,
     arg,
     exclusive,
@@ -662,17 +663,6 @@ def register(cli):
                 "print stands until answered; `misprint`, which already shows, marked as a "
                 "model's. And the words waiting for that second reader. Always exits 0"),
                 all_="every page whose text is a model's")
-    opt(p, "--browser", is_flag=True, help="show the `letters` and `read twice` lines, each cut from the scan "
-        "with a box to answer in, on 127.0.0.1. Saves as `reading answer` does, all or none")
-    opt(p, "--issues", default=None, metavar="PATH", help="with --browser, these lines "
-        "instead, of any page: `PP-NNN:LINE what to look at` a line, `-` for stdin")
-    opt(p, "--port", type=int, default=8731, help="this page's door onto the shared server")
-    opt(p, "--font", default=None, metavar="NAME", help=f"font of the boxes, before the "
-        f"standing fallbacks [{DEFAULT_FONT}]")
-    opt(p, "--font-size", type=int, default=None, metavar="PX",
-        help=f"size of their text [{DEFAULT_FONT_SIZE}]")
-    opt(p, "--box-lines", type=int, default=None, metavar="N",
-        help=f"lines a box holds before it grows [{DEFAULT_BOX_LINES}]")
 
     p = add("answer", constraints=(exclusive("text", "misprint", "meant"),),
             help="the editor's answer about one line. Bare, the line is right as it stands; --text gives what it should read. The line is then the editor's, on the "
@@ -690,10 +680,16 @@ def register(cli):
     opt(p, "--note", default="", help="kept with the answer")
     opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
-    p = refs_arg(add("edit", help="a page read by hand, whole: every line beside its cut of "
-                 "the scan, on 127.0.0.1. Opens on the page's text; else on a reading "
-                 "nobody accepted; else on the recognizer's draft. A line saved is the "
-                 "editor's and no other is; a page finished is checked text, in gt/ocr/"))
+    p = add("edit", help="the reading screen, on 127.0.0.1: each line beside its cut of the "
+            "scan, with a box for what it reads and what is still asked about it. Bare, or "
+            "with --all, every open question of the book; one page, that page whole, whoever "
+            "read it or nobody; several, the questions on those pages. A line saved is "
+            "the editor's and no other is; a page finished is checked text, in gt/ocr/"
+            f"\n\nPP-NNN: {REF_HELP}. Several may be given.")
+    arg(p, "ref", metavar="PP-NNN", nargs=-1, required=False)
+    add_all(p, "every open question, as with nothing named")
+    opt(p, "--issues", default=None, metavar="PATH", help="these lines to look at instead, "
+        "of any page: `PP-NNN:LINE what to look at` a line, `-` for stdin")
     opt(p, "--port", type=int, default=8731, help="this page's door onto the shared server")
     opt(p, "--font", default=None, metavar="NAME", help=f"font of the boxes, before the "
         f"standing fallbacks [{DEFAULT_FONT}]")
@@ -1171,17 +1167,8 @@ def run_twice(a) -> int:
 def run_doubts(a) -> int:
     from ..doubts import asked, unread
     from ..readings import GT_RANK, text_refs, text_source
-    if a.issues and not a.browser:
-        raise click.UsageError("--issues goes with --browser")
-    if a.issues:
-        return _look(a, parse_issues(sys.stdin.read() if a.issues == "-" else
-                                     Path(a.issues).read_text(encoding="utf-8")))
     refs = page_refs(a) or [r for r in text_refs(a.root)
                             if text_source(r, a.root)[1] != GT_RANK]
-    if a.browser:
-        from ..doubts import to_look_at
-        with progress("reading the proposals") as tick:
-            return _look(a, to_look_at(list(ptrack(refs, tick)), a.root))
     with progress("reading the proposals") as tick:
         rows, second = [], []
         for r in ptrack(refs, tick):
@@ -1192,19 +1179,6 @@ def run_doubts(a) -> int:
     if second:
         out(a, second, "waiting for a second reader (reading blind)", heading=True)
     return 0
-
-
-def _look(a, items: list[dict]) -> int:
-    """Serve the listed lines, each beside its cut of the scan (`web.review`)."""
-    from ..doubts import page_line
-    if not items:
-        return verdict(a, 0, "nothing to look at")
-    for i in items:                     # a line that is not there is said before the socket
-        page_line(i["ref"], i["index"], a.root)
-    refs = list(dict.fromkeys(i["ref"] for i in items))
-    return _serve(a, {"queue": refs, "issues": items}, "/issues",
-                  f"{len(items)} line(s) on {len(refs)} page(s)", "Save all, then ctrl-c",
-                  [f"  {i['ref']}:{i['index']}  {i['issue']}" for i in items])
 
 
 def _serve(a, session: dict, path: str, what: str, end: str, more: list[str]) -> int:
@@ -1226,11 +1200,22 @@ def _serve(a, session: dict, path: str, what: str, end: str, more: list[str]) ->
 
 def run_edit(a) -> int:
     from .. import hand
-    refs = page_refs(a)
+    from ..doubts import page_line
+    refs = page_refs(a) if a.ref or a.all or a.issues else []
     for r in refs:                      # a page with no lines is said before the socket
         hand.page(r, a.root)
-    return _serve(a, {"queue": refs}, f"/page/{refs[0]}", ", ".join(refs),
-                  "save as you go; ctrl-c when done", [])
+    issues = parse_issues(sys.stdin.read() if a.issues == "-" else Path(a.issues).read_text(
+        encoding="utf-8")) if a.issues else []
+    for i in issues:                    # and so is a line that is not there
+        page_line(i["ref"], i["index"], a.root)
+    if len(refs) == 1:
+        return _serve(a, {"queue": [], "issues": []}, f"/page/{refs[0]}", refs[0],
+                      "saved as you go; ctrl-c when done", [])
+    what = (f"{len(issues)} line(s) to look at" if issues else
+            f"the questions on {', '.join(refs)}" if refs else "the open questions")
+    return _serve(a, {"queue": refs, "issues": issues}, "/questions", what,
+                  "saved as you go; ctrl-c when done",
+                  [f"  {i['ref']}:{i['index']}  {i['issue']}" for i in issues])
 
 
 def run_answer(a) -> int:

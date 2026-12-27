@@ -69,10 +69,11 @@ context.
    join the editor's list, and their answers are the book's error rate.
 5. **`harness reading doubts --all`** is what is left for the editor. Bring it to them in
    plain words, with what each reader saw: words and lines two readers read differently, and
-   misprints in native words, first. `--browser` puts the lines on a page beside the scan;
-   it blocks, so run it in the background, and hand over the URL.
-6. **`harness reading answer PP-NNN LINE …`** records what they said, one line at a time.
-   Never answer for them, and never on what a reader says.
+   misprints in native words, first. **`harness reading edit`** shows the same questions beside
+   the scan and saves each answer as they give it; `--issues PATH` shows lines you list. It
+   blocks, so run it in the background, and hand over the URL.
+6. **`harness reading answer PP-NNN LINE …`** records what they say to you instead, one line at
+   a time. Never answer for them, and never on what a reader says.
 
 **Do not rewrite an accepted proposal's `text` fields.** `reading corrections` measures the
 readers against it, so revising it afterwards erases the measurement.

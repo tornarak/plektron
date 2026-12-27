@@ -227,12 +227,9 @@ def test_a_line_boxed_on_a_finished_page_goes_in_where_it_is_read(root):
     assert [r["y0"] for r in corr.load_lines(REF, root)] == [800]
 
 
-def test_the_browser_page_shows_the_two_readings_and_the_native_words(root, monkeypatch):
-    from starlette.testclient import TestClient
-
-    from harness.doubts import to_look_at
+def test_the_screen_shows_the_two_readings_and_the_native_words(root):
     from harness.tests.conftest import PROJECT
-    from harness.web import Sessions, create_app
+    from harness.tests.test_issue_page import Session
     (root / "config").mkdir(exist_ok=True)
     shutil.copy(PROJECT / "config/marks.json", root / "config")
     _line_text(root, 2, "the Uweˊlen line", native="Uweˊlen",
@@ -243,22 +240,21 @@ def test_the_browser_page_shows_the_two_readings_and_the_native_words(root, monk
     said["lines"]["2"]["as_typed"] = "the {uwe'len} line"
     path.write_text(json.dumps(said), encoding="utf-8")
     second(root, 2, "Uweˊlen", "the Uwaˊlen line")
-    item, = to_look_at([REF], root)
-    app = create_app(root, Sessions(root=root, by_editor={
-        "review": {"queue": [REF], "issues": [item]}}), editor="review")
-    html = TestClient(app).get("/review/issues").text
-    assert "or Uwaˊlen" in html and "A second reader saw: the Uwaˊlen line" in html
+    with Session([], root) as s:
+        html = s.get(f"/questions/{REF}")
+    assert "or Uwaˊlen" in html and "second reader: <b>the Uwaˊlen line</b>" in html
     assert ">NATIVE<" in html and "ns-new" in html
     # Where the letters came from a key, the page says so and shows it.
-    assert ">CORPUS<" in html and "<b>{uwe'len}</b>" in html
+    assert ">CORPUS<" in html and "<b>{uwe&#39;len}</b>" in html.replace("'", "&#39;")
 
 
-def test_the_browser_page_refuses_a_line_that_is_not_there(root, tmp_path, capsys):
+def test_a_listed_line_that_is_not_there_is_refused_before_anything_is_served(
+        root, tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr("harness.web.serve.serve", lambda *a, **k: pytest.fail("served"))
     accept(REF, root, commit=True)
     todo = tmp_path / "todo.txt"
     todo.write_text("1-060:9 look\n", encoding="utf-8")
-    assert main(["reading", "doubts", "--browser", "--issues", str(todo),
-                 "--root", str(root)]) == 2
+    assert main(["reading", "edit", "--issues", str(todo), "--root", str(root)]) == 2
     assert "no line 9" in capsys.readouterr().err
 
 

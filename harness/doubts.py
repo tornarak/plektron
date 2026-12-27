@@ -123,31 +123,6 @@ def page_line(ref: str, line: int, root: Path) -> dict:
     return have[line]
 
 
-def to_look_at(refs: list[str], root: Path = Path(".")) -> list[dict]:
-    """The `letters` and `read twice` questions of these pages as the browser page takes
-    them (`review.issues_context`): each is settled by looking at the line."""
-    return [{"ref": q["ref"], "index": int(q["line"]),
-             "issue": f"{q['form']}{q['why'] and ' — ' + q['why']}. "
-                      f"A second reader saw: {q['second']}"}
-            for r in refs for q in asked(r, root) if q["ask"] in ("letters", "read twice")]
-
-
-def answer_all(edits: list[dict], root: Path = Path(".")) -> list[dict]:
-    """The browser page's save: `[{ref, index, text, prior, note}, …]`, each answered as
-    `answer` does, and none until every one has passed. A `prior` that is no longer what
-    the line says is refused: the field was filled against another text."""
-    for e in edits:
-        have = page_line(norm_ref(e["ref"]), int(e["index"]), root)["text"]
-        if have != _nfd(e.get("prior", "")):
-            raise ValueError(
-                f"{e['ref']}:{e['index']} changed under this page since it was built. The "
-                f"line says {have!r}; the form was filled against {e.get('prior', '')!r}. "
-                "Nothing was written: reload, and do this line again.")
-        answer(e["ref"], int(e["index"]), root, e["text"], e.get("note", ""))
-    return [answer(e["ref"], int(e["index"]), root, e["text"], e.get("note", ""), commit=True)
-            for e in edits]
-
-
 def _place(ref: str, rec: dict, text: str, root: Path, path: Path) -> int:
     """Set a line boxed since (`reading add`) into the finished page's file, where it is
     read, and return its index there. Every key moves with its line."""

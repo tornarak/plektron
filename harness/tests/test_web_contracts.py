@@ -53,10 +53,14 @@ CASES = [
      ("mark", "kind", "whole", "figs", "right", "dismissed", "notes", "fig_exempt")),
     ("leaf /kind", LF.Kinds, {"refs": ["1-097"], "kind": "plate", "sure": True},
      ("refs", "kind", "sure")),
-    # static/js/review-issues.js `collect()`.
-    ("review /issues/save", R.PatchBody,
-     {"edits": [{"ref": "1-080", "index": 1, "text": "a", "prior": "a", "note": "fine"}]},
-     ("edits",)),
+    # static/js/reading.js `post()` and `finish()`.
+    ("review /save", R.Save,
+     {"ref": "1-080", "finish": False, "sure": False, "edits": [
+         {"index": 1, "text": "a", "prior": "a", "note": "x", "misprint": "teh => the",
+          "meant": ""}]}, ("ref", "edits", "finish", "sure")),
+    ("review /save, a line", R.LineSave,
+     {"index": 1, "text": "a", "prior": "a", "note": "x", "misprint": "", "meant": "teh => "},
+     ("index", "text", "prior", "note", "misprint", "meant")),
     # static/js/ratify.js.
     ("edition /ratify", E.Ratify, {"id": "place:markova"}, ("id",)),
     # No JS posts this one today; the fields are `edition_ui._new`'s.

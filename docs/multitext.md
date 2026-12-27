@@ -165,7 +165,7 @@ a grave in the other), so neither can inherit from the other.
   follow shape. So the classes are declared, each with its attestation: the hooks,
   the forked `d`, the tall and barred `l`, and the shapes both scripts share.
   `lookup.standing_of` reports a form *seen*, *near* (with the ratified spelling)
-  or *new*, and `reading check` and `reading doubts --browser` show it. The latter adds
+  or *new*, and `reading check` and `reading edit` show it. The latter adds
   *parts* for a hyphened compound new whole whose every part is ratified on
   another page, as a form or as a part of a ratified compound
   (`lookup.parts_standing`). Only the compositor's hyphen splits: Bogoras hyphens a
@@ -214,7 +214,7 @@ stand on your reading"); the pages finished under it are confirmed text and stay
 
 **Built:** the table (`config/counterpart.json`), the match
 (`harness/counterpart.py`), the reader's verb (`lexicon counterpart`, logged per
-page), the flag and context in `reading doubts --browser`, and the confirmed link in the lexicon
+page), the flag and context in `reading edit`, and the confirmed link in the lexicon
 (`lexicon link`, the entry's `counterpart:`).
 
 The 1900 *Materials* and *The Chukchee* are one author's transcriptions, set from
@@ -289,13 +289,13 @@ rank.
 **Candidates are rule output.** A native form is expanded through the table and
 matched against *The Chukchee*'s ratified index, exactly or by the lookup's near
 miss. A candidate is `#mz`, re-derived on every run and stored nowhere. It is
-shown in `reading doubts --browser` beside the reading, with the other text's line, and a
+shown in `reading edit` beside the reading, with the other text's line, and a
 disagreement (≈) is a flag. It is never a key and never enters a proposal.
 
 **A reader may see it before keying, recorded** (the editor, 2026-11-16): the
 English line is the best context a `semantic` note can have. `lexicon counterpart`
 appends what it showed to `review/PP-NNN/counterparts.jsonl`, written by the verb
-and never by the reader, and `reading doubts --browser` marks each form whose counterpart that
+and never by the reader, and `reading edit` marks each form whose counterpart that
 page's reader saw ("reader saw it"). Its agreement is then no check, since a
 reading made with the other spelling in view agrees by construction: two
 witnesses collapsed into one, and the page says so. The reader's contract keeps
