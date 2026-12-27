@@ -664,10 +664,10 @@ def register(cli):
                 "model's. And the words waiting for that second reader. Always exits 0"),
                 all_="every page whose text is a model's")
 
-    p = add("answer", constraints=(exclusive("text", "misprint", "meant"),),
+    p = add("answer", constraints=(exclusive("text", "misprint", "meant", "dismiss"),),
             help="the editor's answer about one line. Bare, the line is right as it stands; --text gives what it should read. The line is then the editor's, on the "
             "page and in the confirmed counts, and no other line is. Also how a line of a "
-            "finished page is corrected. With --misprint or --meant, the answer is to a "
+            "finished page is corrected. With --misprint, --meant or --dismiss, the answer is to a "
             "misprint instead, and goes to the rulings. Report by default"
             "\n\nLINE: the line's index.")
     arg(p, "ref", metavar="PP-NNN")
@@ -677,6 +677,9 @@ def register(cli):
         help="yes, it is a misprint, and what it should be")
     opt(p, "--meant", default=None, metavar="'FORM => WHY'",
         help="no, it is meant as printed. Takes a reader's misprint back")
+    opt(p, "--dismiss", default=None, metavar="PRINTED",
+        help="it is no misprint to rule on: take it away, and any ruling on it, and say "
+        "nothing of the word")
     opt(p, "--note", default="", help="kept with the answer")
     opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
@@ -1219,8 +1222,14 @@ def run_edit(a) -> int:
 
 
 def run_answer(a) -> int:
-    from ..doubts import answer, rule
+    from ..doubts import answer, dismiss, rule
     ref = norm_ref(a.ref)
+    if a.dismiss:
+        got = dismiss(ref, a.line, a.root, a.dismiss, a.commit)
+        if not got[0]["withdrawn"] + got[0]["unsaid"]:
+            raise ValueError(f"{ref} line {a.line} has no misprint {a.dismiss!r} to dismiss")
+        out(a, got, "answer")
+        return 0
     if a.misprint or a.meant:
         out(a, rule(ref, a.line, a.root, a.misprint or a.meant, bool(a.meant), a.note,
                     a.commit), "answer")

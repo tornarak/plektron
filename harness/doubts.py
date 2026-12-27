@@ -200,6 +200,39 @@ def _keep_as_printed(ref: str, line: int, line_id: str, now: str, root: Path) ->
             db.rule(root, "as_printed", {"line": line_id, "form": f, "note": why})
 
 
+def dismiss(ref: str, line: int, root: Path, form: str, commit: bool = False) -> list[dict]:
+    """Take a misprint away, the reader's or the editor's own, and say nothing of the word:
+    its ruling goes, or the editor's that it is meant so, and the reader's word for it, which
+    would bring it back. The journals of both keep what went."""
+    import json
+
+    from . import rulings_db as db
+    from .proposal_check import _form, _write_json
+    ref, form = norm_ref(ref), _form(form.strip(), root)
+    rec = _lines(ref, root).get(line)
+    gone = [(t, r) for t, c in (("misprint", "printed"), ("as_printed", "form"))
+            for r in db.stored(root, t) if rec and (r["line"], r[c]) == (rec["line_id"], form)
+            and (t == "misprint" or r["review"] == "ed")]
+    path, said, src = proposal_path(ref, root), {}, ""
+    if path.exists():
+        src = path.read_text(encoding="utf-8")
+        read = json.loads(src)
+        mine = (read.get("lines") or {}).get(str(line)) or {}
+        said = {p: c for p, c in (mine.get("misprint") or {}).items()
+                if form in (_nfd(p), whole_word(p, c, mine.get("text") or "")[0])}
+    if commit:
+        for t, r in gone:
+            db.withdraw_row(root, t, r, "ed")
+    if commit and said:
+        was = mine["misprint"]
+        left = {p: c for p, c in was.items() if p not in said}
+        mine.update(misprint=left) if left else mine.pop("misprint")
+        _write_json(path, read, src, {"by": "dismissed by the editor", "field": "misprint",
+                                      "edits": [{"line": str(line), "from": was, "to": left}]})
+    return [{"ref": ref, "line": line, "printed": form, "withdrawn": len(gone),
+             "unsaid": len(said), "written": bool(commit and (gone or said))}]
+
+
 def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = "",
          commit: bool = False) -> list[dict]:
     """The editor's yes or no to a misprint: `printed => corrected` makes the `misprint` row

@@ -19,7 +19,7 @@ from pathlib import Path
 
 from . import judgements, keying
 from .accept import _lay
-from .doubts import _nfd, answer, asked, rule
+from .doubts import _nfd, answer, asked, dismiss, rule
 from .proposal_check import _said, _value
 from .readings import GT_RANK, GT_STORE, text_source
 from .refs import DISCARD_ZONES, norm_ref
@@ -31,12 +31,14 @@ RULED = ("misprint", "meant")
 MISPRINTS = ("native misprint", "misprint")
 
 
-def _answered(asks: list[dict], held: dict[str, str]) -> list[dict]:
+def _answered(asks: list[dict], held: dict[str, str],
+              ruled: dict[str, str] | None = None) -> list[dict]:
     """A line's open questions, each with what has been `said` of it: the answers about
     misprints that wait with the line, and as a question of its own each one the editor
-    found."""
-    said = {form: (k, given) for k in RULED
-            for form, given in judgements.parse(held[k]).items()}
+    found, or has `ruled` on."""
+    said = {form: ("misprint", given) for form, given in (ruled or {}).items()}
+    said |= {form: (k, given) for k in RULED
+             for form, given in judgements.parse(held[k]).items()}
     out = []
     for q in asks:
         k, given = said.pop(q["form"], ("", "")) if q["ask"] in MISPRINTS else ("", "")
@@ -51,7 +53,9 @@ def page(ref: str, root: Path = Path(".")) -> dict:
     are a reading nobody has accepted, whether they are checked text, and every line that is
     transcribed, down the page. A line that `waits` is in no text until the page is
     finished; `misprint` and `meant` are the answers waiting with it. `asks` is what is open
-    on it, each with what has been `said`; checked text asks nothing."""
+    on it, each with what has been `said`, and each misprint the editor has ruled on;
+    checked text asks nothing."""
+    from . import rulings_db as db
     from .lines import alto_for_lines, page_lines
     from .paths import proposal_path
     ref, root = norm_ref(ref), Path(root)
@@ -66,6 +70,10 @@ def page(ref: str, root: Path = Path(".")) -> dict:
     asks: dict[int, list[dict]] = {}
     for q in () if final else asked(ref, root):
         asks.setdefault(int(q["line"]), []).append(q)
+    ruled: dict[str, dict[str, str]] = {}
+    for r in db.stored(root, "misprint") if there else ():
+        if r["review"] == "ed":
+            ruled.setdefault(r["line"], {})[r["printed"]] = r["corrected"]
     read = {} if there or not proposal_path(ref, root).exists() else load_proposal(ref, root)
     for r in sorted(page_lines(alto, root, ref=ref), key=lambda r: r["y_rank"]):
         if r["zone"] in DISCARD_ZONES:
@@ -77,7 +85,7 @@ def page(ref: str, root: Path = Path(".")) -> dict:
         out.append({"index": i, "line_id": r["line_id"], "text": _nfd(text), "waits": waits,
                     "yours": final or bool(mine), "note": mine.get("note", ""),
                     **(held := {k: mine.get(k, "") if waits else "" for k in RULED}),
-                    "asks": _answered(asks.get(i, []), held)})
+                    "asks": _answered(asks.get(i, []), held, ruled.get(r["line_id"]))})
     return {"ref": ref, "store": str(path.parent.relative_to(root)) if there else DRAFT,
             "read": bool(read), "checked": final, "lines": out}
 
@@ -132,6 +140,13 @@ def _read(ref: str, edits: list[dict], lines: dict[int, dict], root: Path) -> di
                              "do this line again")
         for k in RULED:
             _said(e.get(k) or "", "as_printed" if k == "meant" else k, root)
+        if gone := e.get("dismiss"):
+            if not any(q["ask"] in MISPRINTS and q["form"] == _nfd(gone)
+                       for q in lines[i]["asks"]) and not dismiss(
+                           ref, i, root, gone)[0]["withdrawn"]:
+                raise ValueError(f"{ref}:{i} has no misprint {gone!r} to dismiss. Nothing was "
+                                 "written")
+            continue
         if given is None and not e.get("note") and not lines[i]["waits"]:
             continue
         if given is None and lines[i]["waits"] and any(
@@ -152,10 +167,27 @@ def _read(ref: str, edits: list[dict], lines: dict[int, dict], root: Path) -> di
     return out
 
 
+def _dismiss(ref: str, edits: list[dict], lines: dict[int, dict], held: dict[int, dict],
+             root: Path) -> None:
+    """Take these misprints away, and out of the answers waiting with their lines (`held`,
+    and `lines`, which finishing reads)."""
+    for e in edits:
+        i, form = int(e["index"]), _nfd(e["dismiss"])
+        dismiss(ref, i, root, form, commit=True)
+        for k in RULED if lines[i]["waits"] else ():
+            left = {p: c for p, c in judgements.parse(lines[i][k]).items() if p != form}
+            lines[i][k] = " | ".join(f"{p} => {c}" for p, c in left.items())
+            if i in held:
+                held[i][k] = lines[i][k]
+    if any(int(e["index"]) in held and lines[int(e["index"])]["waits"] for e in edits):
+        save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+
+
 def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = False) -> dict:
     """Take what the editor says of these lines, `{index, prior, text, note, misprint, meant}`
-    each, all or none. One with no `text` says nothing of how its line reads. With `finish`,
-    every other line is taken as it stands and the page becomes checked text.
+    each, all or none. One with no `text` says nothing of how its line reads. One with
+    `dismiss` takes that misprint away and says nothing else (`doubts.dismiss`). With
+    `finish`, every other line is taken as it stands and the page becomes checked text.
 
     `{ref, lines, texts, changed, finished, refused, moved}`: `texts` is each line given one
     as it was kept, a `{key}` written out; `refused` names each answer about a misprint that
@@ -166,9 +198,10 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
     texts = _read(ref, edits, lines, root)
     # Not stripped: `form => ` is one meant as printed for no reason given.
     said = {int(e["index"]): {k: e.get(k) or "" for k in ("note", *RULED)}
-            for e in edits}
+            for e in edits if not e.get("dismiss")}
     finish = finish and not was["checked"]
     held = {i: dict(v) for i, v in load_decisions(ref, root).items()}
+    _dismiss(ref, [e for e in edits if e.get("dismiss")], lines, held, root)
     if finish:
         whole = {i: texts.get(i, x["text"]) for i, x in lines.items()}
         # Every check of the page, before anything of it is written.

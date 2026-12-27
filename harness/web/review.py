@@ -97,7 +97,8 @@ def page_questions(request: Request, ref: str):
             i = look[x["index"]]
             x["asks"].insert(0, {"ask": LOOK, "form": "", "why": i["issue"], "to": "",
                                  "said": "own" if i.get("done") else ""})
-    only = set(look) if look else {x["index"] for x in got["lines"] if x["asks"]}
+    only = set(look) if look else {x["index"] for x in got["lines"]
+                                   if any(not q["said"] for q in x["asks"])}
     return templates.TemplateResponse(request, "review/lines.html", {
         "blocks": _drawn(got, root, only), "base": BASE})
 
@@ -138,6 +139,8 @@ class LineSave(BaseModel):
     #: `printed => corrected`, and `form => why`.
     misprint: str = ""
     meant: str = ""
+    #: The printed form of a misprint to take away, and nothing else said.
+    dismiss: str = ""
 
 
 class Save(BaseModel):

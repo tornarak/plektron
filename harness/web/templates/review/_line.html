@@ -6,6 +6,7 @@
 {% macro ruling(form, corrected, said) -%}
 <button type=button data-say=misprint{% if said == 'misprint' %} class=on{% endif %}>yes, a misprint <kbd>alt-j</kbd></button>
 <button type=button data-say=meant{% if said == 'meant' %} class=on{% endif %}>meant as printed <kbd>alt-k</kbd></button>
+<button type=button data-say=dismissed aria-label="dismiss" title="dismiss: not a misprint to rule on; take it away and say nothing of the word">X <kbd>alt-l</kbd></button>
 {%- endmacro %}
 
 {% macro question(q) -%}

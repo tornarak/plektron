@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from harness import hand
+from harness import hand, judgements
 from harness import rulings_db as db
 from harness.accept import accept
 from harness.doubts import answer
@@ -215,7 +215,8 @@ def test_a_misprint_answered_is_a_ruling_and_its_line_is_not_the_editors(asking)
     accept(REF, asking, commit=True)
     text = "a (doubtful) line, adn more"
     hand.save(REF, [edit(2, None, text, misprint="adn => and")], asking)
-    assert asks(asking)[2] == [("letters", "doubtful", "")]
+    # What the editor has ruled stays on its line, to be changed or taken away.
+    assert asks(asking)[2] == [("letters", "doubtful", ""), ("misprint", "adn", "misprint")]
     assert checked(REF, asking) == frozenset() and not load_decisions(REF, asking)
     # The other answer takes the first one back.
     hand.save(REF, [edit(2, None, text, meant="adn => ")], asking)
@@ -337,6 +338,56 @@ def test_a_misprint_the_editor_found_waits_as_an_answered_question(root):
     q, = hand.page(REF, root)["lines"][1]["asks"]
     assert (q["ask"], q["form"], q["other"], q["said"]) == (
         "misprint", "teh", "the", "misprint")
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+@pytest.mark.parametrize("first", [{}, {"misprint": "adn => and"}, {"meant": "adn => "}])
+def test_a_misprint_dismissed_leaves_no_ruling_and_is_not_asked_again(asking, first):
+    """The reader's own, or one the editor has said yes or no to."""
+    db.create(asking)
+    accept(REF, asking, commit=True)
+    ids = {x["index"]: x["line_id"] for x in hand.page(REF, asking)["lines"]}
+    rows, _ = judgements.rulings(REF, asking, ids)
+    for row in rows["misprint"]:
+        db.rule(asking, "misprint", row, by="model:test")
+    assert db.read(asking, "misprint")
+    text = "a (doubtful) line, adn more"
+    if first:
+        hand.save(REF, [edit(2, None, text, **first)], asking)
+    hand.save(REF, [edit(2, None, text, dismiss="adn")], asking)
+    assert not db.read(asking, "misprint") and not db.read(asking, "as_printed")
+    assert asks(asking)[2] == [("letters", "doubtful", "")]
+    assert checked(REF, asking) == frozenset(), "it says nothing of how the line reads"
+    # Put into the text again, the page does not bring it back.
+    assert not judgements.rulings(REF, asking, ids)[0].get("misprint")
+
+
+def test_a_misprint_is_dismissed_on_a_page_in_no_text_yet(asking):
+    text = "a (doubtful) line, adn more"
+    hand.save(REF, [edit(2, None, text, dismiss="adn")], asking)
+    assert asks(asking)[2] == [("letters", "doubtful", "")]
+    assert not load_decisions(REF, asking), "the line is not the editor's for it"
+
+
+def test_an_answer_waiting_with_its_line_is_dismissed_and_the_reading_kept(root):
+    hand.save(REF, [edit(1, "teh adn", "machine 1", misprint="teh => the | adn => and")], root)
+    hand.save(REF, [edit(1, None, "teh adn", dismiss="teh")], root)
+    assert asks(root) == {1: [("misprint", "adn", "misprint")]}
+    assert words(root)[1] == "teh adn" and load_decisions(REF, root)[1]["text"] == "teh adn"
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_misprint_ruled_on_checked_text_can_be_dismissed_there(root):
+    db.create(root)
+    hand.save(REF, [edit(1, "teh line", "machine 1", misprint="teh => the")], root, finish=True)
+    assert asks(root) == {1: [("misprint", "teh", "misprint")]}
+    hand.save(REF, [edit(1, None, "teh line", dismiss="teh")], root)
+    assert asks(root) == {} and not db.read(root, "misprint")
+
+
+def test_dismissing_what_is_not_there_is_refused(root):
+    with pytest.raises(ValueError, match="no misprint 'xyz'"):
+        hand.save(REF, [edit(1, None, "machine 1", dismiss="xyz")], root)
 
 
 JS = Path(__file__).parents[1] / "web/static/js/reading.js"

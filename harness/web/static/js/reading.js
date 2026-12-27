@@ -65,6 +65,9 @@ function draw() {
     const next = l === at && open(l)[0];
     for (const a of asksOf(l)) {
       a.classList.toggle('done', !!a.dataset.said); a.classList.toggle('next', a === next);
+      // What has been ruled on is changed by its answers, not renamed under them.
+      const form = a.querySelector('.form');
+      if (form) form.readOnly = !!a.dataset.said && a.dataset.said !== 'dismissed';
       for (const b of all('[data-say]', a)) b.classList.toggle('on', b.dataset.say === a.dataset.said);
     }
   }
@@ -181,6 +184,13 @@ function answer(a, what) {
     return;
   }
   const [form, fix] = pair(a);
+  if (what === 'dismissed') {
+    // One of the editor's own that was never saved is only on the screen.
+    if (a.querySelector('.form') && !was) { a.remove(); goto(l); return; }
+    a.dataset.said = what; draw();
+    send(l, {dismiss: form}, () => { a.dataset.said = was; });
+    return;
+  }
   if (!form || (what === 'misprint' && (!fix || fix === form))) {
     say('say what is printed and what it should be', 'bad'); return;
   }
@@ -199,7 +209,7 @@ function enter() {
   const whole = !!PAGE || asksOf(l).some(a => !isPrint(a));
   if (onItsWay(l)) { /* nothing twice */ }
   else if (typed(l) || (whole && !l.classList.contains('yours')) || open(l).some(a => !isPrint(a))) take(l);
-  if (open(l).length) say(`${name(l)}: a misprint, or meant as printed? alt-j or alt-k`);
+  if (open(l).length) say(`${name(l)}: a misprint, or meant as printed? alt-j or alt-k; alt-l dismisses it`);
   else move(1);
 }
 function choose(n) {
@@ -298,7 +308,8 @@ addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 's') { stop(); saveAll(); return; }
   if (e.ctrlKey || e.metaKey) return;
   if (e.altKey) {
-    if (e.code === 'KeyJ' || e.code === 'KeyK') { stop(); choose(e.code === 'KeyJ' ? 0 : 1); }
+    const n = ['KeyJ', 'KeyK', 'KeyL'].indexOf(e.code);
+    if (n >= 0) { stop(); choose(n); }
     if (e.code === 'KeyO') {
       stop();
       if (PAGE) location.href = `${B}/questions${at ? '#' + at.id : ''}`;

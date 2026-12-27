@@ -190,6 +190,9 @@ def test_a_misprint_is_the_editors_to_approve_or_turn_down(root, capsys):
     assert db.read(root, "misprint") == [] and asked(REF, root) == []
     got, = db.read(root, "as_printed")
     assert (got["form"], got["note"], got["review"]) == ("plian", "his spelling", "ed")
+    # Dismissed: no ruling either way, and it is not asked again.
+    assert main([*argv, "--dismiss", "plian", "--commit"]) == 0
+    assert not db.read(root, "as_printed") and asked(REF, root) == []
 
 
 def test_a_misprint_in_a_native_word_is_asked_about_first_and_by_its_name(root):

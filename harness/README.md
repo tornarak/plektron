@@ -107,7 +107,7 @@ convention's own anti-pattern ("argument validation is the parser's, not an
 if-chain's") with better manners. `exclusive(...)` and `require_exactly_one(...)`
 put it back at the declaration: `--json`/`--toon` on **every** action, `tei seam
 --continues`/`--resumes`/`--fresh` (exactly one), `reading answer
---text`/`--misprint`/`--meant`, and two in `agents`. The plain-click conversion had
+--text`/`--misprint`/`--meant`/`--dismiss`, and two in `agents`. The plain-click conversion had
 silently dropped one such group, which is the reason to be glad of the gate.
 
 Two mechanical notes. Click's own paired-flag form (`--continues` with `--fresh` as its off switch) was tried
