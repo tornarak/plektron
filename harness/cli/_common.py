@@ -289,6 +289,21 @@ def out(a, obj, name: str | None = None, heading: bool = False) -> None:
     print(render(obj, m))
 
 
+def with_key(rows: list[dict], root: Path, form: str = "form",
+             key: str = "key") -> list[dict]:
+    """Each row with the key that names its form beside it, `""` where it has none."""
+    from ..names import key_of
+    out_ = []
+    for r in rows:
+        row = {}
+        for k, v in r.items():
+            row[k] = v
+            if k == form:
+                row[key] = key_of(v, root) if v else ""
+        out_.append(row)
+    return out_
+
+
 def verdict(a, code: int, means: str) -> int:
     """Emit a gating action's exit code as a row, and return it.
 

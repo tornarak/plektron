@@ -42,6 +42,7 @@ from ._common import (
     out,
     require_any,
     verdict,
+    with_key,
 )
 
 
@@ -489,7 +490,7 @@ def run_show(a) -> int:
         out(a, {k: v for k, v in r.items()
                 if k not in ("aliases", "gloss", "dir_class", "stem")},
             name=i, heading=True)
-        out(a, r["aliases"], name=f"{i} aliases", heading=True)
+        out(a, with_key(r["aliases"], a.root), name=f"{i} aliases", heading=True)
     return 0
 
 
@@ -919,5 +920,5 @@ def run_occurrences(a) -> int:
     for kind in ("linked", "unlinked"):
         rows = [r for i in ids for r in got[i][kind]]
         if rows:
-            out(a, rows, kind, heading=True)
+            out(a, with_key(rows, a.root), kind, heading=True)
     return 0

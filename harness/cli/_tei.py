@@ -13,7 +13,6 @@ from pathlib import Path
 
 import click
 
-from .. import lookup
 from ..context import build_context
 from ..emit import emit_lines
 from ..entities import load as load_entities
@@ -36,6 +35,7 @@ from ._common import (
     page_refs,
     refs_arg,
     require_exactly_one,
+    with_key,
 )
 
 
@@ -326,7 +326,7 @@ def run_compounds(a) -> int:
     refs = page_refs(a) or readable(a.root)
     with progress("reading compounds") as tick:
         rows = compound_candidates(a.root, refs, tick)
-    out(a, rows)
+    out(a, with_key(rows, a.root))
     return 0
 
 
@@ -439,7 +439,11 @@ def run_rulings(a) -> int:
         return verdict(a, 1, "a ruling table does not parse")
     out(a, r["summary"])
     if r["dead"]:
-        out(a, r["dead"], "dead", heading=True)
+        # A row names its anchor in `key`; the form in it, where it has one, comes last.
+        from ..names import key_of
+        forms = {"form": 1, "override": 3, "occurrence": 3}
+        out(a, [{**d, "names": key_of(d["key"].split(" ", forms[d["kind"]] - 1)[-1], a.root)
+                 if d["kind"] in forms else ""} for d in r["dead"]], "dead", heading=True)
     if r["moved"]:
         out(a, r["moved"], "moved", heading=True)
     if r["unbuilt"]:
@@ -453,12 +457,6 @@ def run_validate(a) -> int:
     # The one action that does not pool: its payload is a rendered report. Exit is the
     # worst across refs.
     refs = page_refs(a) or _in_tei(a.root)
-    # The lexicon index walks every keyed page, so build it once for the run. Not for a
-    # single ref: a page with no Tier-1 terms never builds it at all. Through the module
-    # and never a bound name: `_with_keys` imports `lookup.index` locally, and a test
-    # spying on one would miss the other.
-    with progress("indexing the corpus") as tick:
-        idx = lookup.index(a.root, tick=tick) if len(refs) > 1 else None
     # The entity store, even for a single ref: `build_context` and `validate` each read it
     # on every page.
     store = load_entities(a.root)
@@ -467,7 +465,7 @@ def run_validate(a) -> int:
     reps = []
     with progress("validating") as tick, held():
         for r in ptrack(refs, tick):
-            ctx = build_context(r, a.root, idx=idx, store=store)
+            ctx = build_context(r, a.root, store=store)
             page = a.root / "tei" / f"{stem_for(ctx['page_ref'], a.root)}.xml"
             reps.append((r if len(refs) > 1 else None,
                          validate(page, ctx, store=store, ratified=a.ratified,

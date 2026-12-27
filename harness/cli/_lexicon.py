@@ -27,7 +27,7 @@ from ..ipa import rows as ipa_rows
 from ..lookup import search
 from ..marks import gt_conflicts
 from ..render import progress
-from ._common import action, arg, group, opt, out, page_refs, refs_arg, verdict
+from ._common import action, arg, group, opt, out, page_refs, refs_arg, verdict, with_key
 
 
 def register(cli):
@@ -65,7 +65,7 @@ def register(cli):
              "conditions, since either alone loses a real name silently. "
              "Bare, it means 1000 [off]")
 
-    add("native", suggest_native_forms,
+    action(g, "native", lambda a: _emit(a, suggest_native_forms, "form"),
         help="invert: the most frequent native (Tier-1) word forms "
             "in restored gt/ocr/, for spotting a likely misspelling by "
             "comparison rather than by dictionary")
@@ -84,7 +84,7 @@ def register(cli):
             "corpus, with marks and the corpus's own top suffixes stripped first "
             "so stems aren't drowned by the suffix family repeating itself")
 
-    add("conflicts", gt_conflicts,
+    action(g, "conflicts", lambda a: _emit(a, gt_conflicts, "form"),
         help="one word spelled two ways in gt/ocr/ — the ground-truth arm "
             "of `proposal marks`' conflict check, corpus-wide. Rows are one per "
             "(fold, form, page) and carry the line numbers, so a fold is a "
@@ -427,12 +427,25 @@ def run_counterpart(a) -> int:
                 {"counterpart": "", "part": False, "pages": 0, "line": ""}),
              "gloss": "; ".join(f"{g['element']} “{g['gloss']}”" for g in r["glosses"])}
             for r in rows]
-    out(a, flat, name="forms")
+    keyed_ = _counterpart_keys(a, t)
+    out(a, keyed_(flat), name="forms")
     more = [{"form": r["form"], "counterpart": m["form"], "pages": m["pages"],
              "line": m["line"]} for r in rows for m in r["matches"][1:]]
     if more:
-        out(a, more, name="also", heading=True)
+        out(a, keyed_(more), name="also", heading=True)
     return 0
+
+
+def _counterpart_keys(a, t):
+    """Rows with each form's key, and its counterpart's as another book's: `chukchi:…`."""
+    from ..layout import stem
+    from ..names import key_of
+    other = t.other_root(a.root)
+
+    def keyed_(rows: list[dict]) -> list[dict]:
+        return [{**r, "counterpart_key": f"{stem(other)}:{key_of(r['counterpart'], other)}"
+                 if r["counterpart"] else ""} for r in with_key(rows, a.root)]
+    return keyed_
 
 
 def run_ipa(a) -> int:
@@ -477,8 +490,23 @@ def run_pending(a) -> int:
     if a.batch is not None:
         if not 1 <= a.batch <= len(batches):
             raise click.UsageError(f"--batch {a.batch}: there are {len(batches)}")
-        out(a, batches[a.batch - 1], "forms")
+        out(a, [_worklist_row(r, a.root) for r in batches[a.batch - 1]], "forms")
     return 0
+
+
+def _worklist_row(r: dict, root) -> dict:
+    """A form to be ruled on, named by its key wherever it is shown: the lines are quoted
+    from, so they carry `{key}` where the page has the form."""
+    from ..names import key_of, keyed
+    row, = with_key([r], root)
+    if "spellings" in row:
+        row["spellings"] = [f"{f} {{{key_of(f, root)}}}" for f in row["spellings"]]
+        row["note"] = keyed(row["note"], root)
+    row["occurrences"] = [
+        {**o, "text": keyed(o["text"], root),
+         **({"spelling": key_of(o["spelling"], root)} if "spelling" in o else {})}
+        for o in row["occurrences"]]
+    return row
 
 
 def run_propose(a) -> int:
@@ -496,11 +524,17 @@ def run_propose(a) -> int:
     return 1 if rep["errors"] else 0
 
 
-def _emit(a, fn) -> int:
+def _emit(a, fn, form: str = "") -> int:
     """The reports registered through `add`, each one call over a whole store.
 
     Every `fn` must take `tick`; nothing here checks it."""
     with progress("reading the corpus") as tick:
         rep = fn(a.root, tick=tick)
+    if form and isinstance(rep, dict):
+        rep = {k: with_key(v, a.root, form) if isinstance(v, list)
+               and v and isinstance(v[0], dict) and form in v[0] else v
+               for k, v in rep.items()}
+    elif form:
+        rep = with_key(rep, a.root, form)
     out(a, rep)
     return 0

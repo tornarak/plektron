@@ -49,6 +49,8 @@ def _built(book, refs, label):
 
 
 def run_show(a) -> int:
+    from ..detectors import EDGE_PUNCT
+    from ..names import key_of
     book, refs = _pages(a)
     rows = []
     for ref, page in _built(book, refs, "building"):
@@ -59,6 +61,7 @@ def run_show(a) -> int:
                              "text": " ".join(w["text"] for w in b["words"])})
                 continue
             rows += [{"ref": ref, "block": i, "text": w["text"],
+                      "key": key_of(w["text"].strip(EDGE_PUNCT), a.root),
                       "at": " + ".join(":".join(str(x) for x in p[:2]) for p in w["at"]),
                       "join": w.get("join", ""), "printed": w.get("sic", "")}
                      for w in b["words"]]

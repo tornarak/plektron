@@ -121,20 +121,22 @@ def _units_of(a, ref: str, order: list[str]) -> list[dict]:
     next_ = translation.units(a.root, order[i + 1]) if 0 <= i < len(order) - 1 else []
     rows = []
     if prev_:
-        rows.append({"ref": order[i - 1], "role": "context", **_row(prev_[-1])})
-    rows += [{"ref": ref, "role": "translate", **_row(u)}
+        rows.append({"ref": order[i - 1], "role": "context", **_row(a.root, prev_[-1])})
+    rows += [{"ref": ref, "role": "translate", **_row(a.root, u)}
              for u in translation.units(a.root, ref)]
     if next_:
-        rows.append({"ref": order[i + 1], "role": "context", **_row(next_[0])})
+        rows.append({"ref": order[i + 1], "role": "context", **_row(a.root, next_[0])})
     return rows
 
 
-def _row(u: dict) -> dict:
+def _row(root, u: dict) -> dict:
     # `mentions`: the printed words of each entity link the source carries, in
-    # order, ` | ` between them, each to be marked `{{words|English}}`.
-    return {"src": u["src"], "kind": u["kind"], "text": u["text"],
-            "native": " ".join(u["native"]),
-            "mentions": " | ".join(u.get("mentions", []))}
+    # order, ` | ` between them, each to be marked `{{words|English}}`. Forms stand as
+    # `{key}`, which is what the English takes; `native` says which form each is.
+    from ..names import key_of, keyed
+    return {"src": u["src"], "kind": u["kind"], "text": keyed(u["text"], root),
+            "native": ", ".join(f"{f} {{{key_of(f, root)}}}" for f in u["native"]),
+            "mentions": " | ".join(keyed(m, root) for m in u.get("mentions", []))}
 
 
 def run_pending(a) -> int:

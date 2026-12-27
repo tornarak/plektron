@@ -180,7 +180,7 @@ def _ocr_lines(ocr_path: Path, root: Path = Path("."),
 
 
 def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
-                idx: dict | None = None, printed: bool = False,
+                printed: bool = False,
                 text: Book | None = None) -> list[dict]:
     """Tier-1 tokens a human has already keyed on this page, with a local handle.
 
@@ -204,12 +204,8 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     `line` is the ALTO line index, the same identity `ocr_lines` and `detector_flags`
     carry, so a term resolves with `harness ocr zoom REF <line> --store gt`.
 
-    **`keys=False` omits the `key` column, and with it the corpus walk that builds it**,
-    which is nearly all of this function's cost. The column is then **absent** rather than
-    empty: `key: ""` is a claim that no key resolves back to the form (`_with_keys`).
-
-    `idx` is a prebuilt `lookup.index`, for a caller looping over pages; it
-    changes nothing about the answer.
+    **`keys=False` omits the `key` column**, which is then absent rather than empty:
+    `key: ""` is a claim that the form has none (`_with_keys`).
     """
     from .detectors import EDGE_PUNCT, TOKEN, bears_inventory, tier2
     from .text import book
@@ -279,53 +275,17 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             tok = w["text"].strip(EDGE_PUNCT)
             if tok and not tier2(tok, rules) and bears_inventory(tok, rules):
                 out.append({"index": len(out) + 1, "line": f"fig:{zone}", "text": cut(tok)})
-    return _with_keys(out, root, idx) if keys else out
+    return _with_keys(out, root) if keys else out
 
 
-def _with_keys(rows: list[dict], root: Path,
-               idx: dict | None = None) -> list[dict]:
-    """Add the lexicon handle to each term, where one resolves back to it.
+def _with_keys(rows: list[dict], root: Path) -> list[dict]:
+    """Add to each term the key that names it (`names.key_of`), `""` where it has none.
 
-    **`index` addresses this page and `key` addresses the corpus.** `{key}` is what
-    `entity alias` and `proposal set` expand, so a reader can name a form without keying a
-    glyph of it.
-
-    **A key is printed only where it resolves back to the very form beside it.** A bucket
-    the book spells two ways refuses, and the cell is empty: "type this one".
-
-    `min_pages=1`: a toponym printed once is still that toponym, and `1-359` is a gazetteer
-    where nearly every form is a hapax.
-
-    `lookup.index` walks the whole ground-truth corpus and is not cached, so a caller
-    looping over pages should build it once and pass `idx`.
-
-    A tree with no lexicon config has no keys, so every cell is empty and nothing raises.
-    **The guard catches that config error and nothing wider**: "the index failed to build"
-    must not reach a reader as the same empty column.
-    """
-    if not rows:
-        return rows
-    from .lookup import index, resolve
-    from .marks import MarksConfigError, handle_key, handle_table
-
-    try:
-        idx = index(root) if idx is None else idx
-    except MarksConfigError:
-        return [{**r, "key": ""} for r in rows]
-    table = handle_table(root)
-    out = []
-    for r in rows:
-        key = ""
-        try:
-            cand = handle_key(r["text"], table)
-        except ValueError:
-            cand = ""
-        if cand:
-            form, _why = resolve(cand, root, min_pages=1, idx=idx)
-            if form == r["text"]:
-                key = cand
-        out.append({**r, "key": key})
-    return out
+    **`index` addresses this page and `key` addresses the corpus**: `{key}` is what a
+    ruling, a note or an alias names the form by. A word the book spells two ways has a
+    key for each spelling; only a page reader's `lexicon lookup` declines to choose."""
+    from .names import key_of
+    return [{**r, "key": key_of(r["text"], root)} for r in rows]
 
 
 def entity_hits(ref: str, root: Path = Path("."),
@@ -385,15 +345,14 @@ def entity_hits(ref: str, root: Path = Path("."),
 
 
 def build_context(ref: str, root: Path = Path("."),
-                  idx: dict | None = None,
                   store: dict | None = None) -> dict:
     """The whole per-page input contract, as one dict.
 
     Precomputed, since a reader that re-derived any of it could disagree with the validator
     that checks it.
 
-    `idx` (a `lookup.index`) and `store` (an `entities.load`) are for a caller looping over
-    pages to build once; neither changes a verdict.
+    `store` (an `entities.load`) is for a caller looping over pages to build once; it
+    changes no verdict.
     """
     from .generate import GENDIR  # local: `generate` imports this module
     from .seam import tail as seam_tail
@@ -427,7 +386,7 @@ def build_context(ref: str, root: Path = Path("."),
     # token alone, so the same form elsewhere stays flagged. The comparison holds only
     # because both sides cut `EDGE_PUNCT`. `t["line"]`, not `t["index"]`, which is the
     # page-local token handle.
-    terms = tier1_terms(ref, root, idx=idx)
+    terms = tier1_terms(ref, root)
     ratified = {(str(t["line"]), t["text"]) for t in terms}
     detected["tokens"] = [f for f in detected["tokens"]
                           if (f["index"], f["token"]) not in ratified]
