@@ -1223,6 +1223,11 @@ aside.ann p.more { margin:.45rem 0 0; font-size:.92em }
    here and sets justify and an indent, and the indent is inherited. */
 aside.ann p.more a { display:block; width:100%; text-decoration:none;
   text-align:center; text-indent:0 }
+/* An annotation's picture, above its text in the block and on its own page. */
+.ann-img { margin:.4rem auto .8rem; max-width:32rem }
+.ann-img img { display:block; max-width:100%; height:auto; margin:0 auto }
+.ann-img figcaption { font-size:.8rem; line-height:1.35; color:var(--dim);
+  margin-top:.3rem; text-align:center }
 aside.ann.unplaced { background:none; border-left:3px dashed var(--dim); padding-left:.9rem;
   color:var(--dim); font-style:italic }
 

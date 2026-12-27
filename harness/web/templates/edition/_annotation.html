@@ -1,5 +1,6 @@
 {# One annotation in full, on a page of its own and as `/partial/annotation/…`. #}
 {% import "edition/_crumbs.html" as crumbs %}
+{% import "edition/_annotations.html" as ann %}
 {% if not rec %}
 <p>No annotation at <code>{{ ident }}</code>.</p>
 {% else %}
@@ -11,6 +12,7 @@
   title='appears on no page, card or section yet, only here'>{{ rec.status }}</span>{% endif %}</{{ h }}>
 <div class='meta'>{% if not static %}<code>{{ ident }}</code> · {% endif %}<span
   title='shown {{ rec.placement }} of what it attaches to'>{{ rec.class }}</span></div>
+{% if image %}{{ ann.picture(image, rec.title) }}{% endif %}
 <div class='gloss'>{{ summary_html | safe }}</div>
 {% if full_html %}<div class='gloss'>{{ full_html | safe }}</div>{% endif %}
 {% if rec.links %}

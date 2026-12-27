@@ -2566,6 +2566,15 @@ asserting something no human signed. Reviewing it before ratifying is exactly
 what the standalone page is for, and a store whose unratified entries were
 unreachable would have no review step at all.
 
+### One picture, kept in the repository
+
+`image:`, `image-source:` and `image-caption:` are the entity store's three fields for
+a kept file, with its meaning, and an annotation takes all three or none. The picture
+stands above the summary, in the block and on the annotation's own page. `commons:` is
+refused: a Commons picture's credit comes from the entity ledger, which is filled from
+entries and holds no row for an annotation. It exists for a person or a scene the book
+does not name, who therefore earns no entry to hang a picture on.
+
 ### The prose points into the links table by alias
 
 A `## links` row is `alias | url | title | note`, and `[[melodiya-1974]]` in the

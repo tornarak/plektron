@@ -19,7 +19,8 @@ import re
 import unicodedata
 from pathlib import Path
 
-from . import addresses, entities, langs
+from . import addresses, entities, langs, pictures
+from .layout import shared
 from .refs import norm_ref
 
 ANNDIR = "edition/annotations"
@@ -42,7 +43,8 @@ SECTIONS = (SUMMARY, FULL, LINKS)
 #: Every key `parse` reads. Any other is refused, or a typo'd `- attachs:` would attach
 #: to less than its author wrote and pass every gate. There is no `link:` field: URLs go
 #: in the `## links` table, which is checked.
-KNOWN_FIELDS = frozenset({"status", "attaches"})
+KNOWN_FIELDS = frozenset({"status", "attaches",
+                          "image", "image-source", "image-caption"})
 
 LINK_FIELDS = ("alias", "url", "title", "note")
 
@@ -258,6 +260,25 @@ def parse(text: str, where: str = "") -> dict:
     if status not in STATUSES:
         raise Malformed(f"{at}status {status!r} — one of {', '.join(STATUSES)}")
 
+    # All three or none, and only a kept file: a Commons picture's credit is the entity
+    # ledger's, which holds no row for an annotation.
+    image, source, caption = one("image"), one("image-source"), one("image-caption")
+    if image or source or caption:
+        if not (image and source and caption):
+            raise Malformed(
+                f"{at}a picture is `image:`, `image-source:` and `image-caption:` "
+                f"together — the block attributes only what the file says")
+        if not pictures.is_file(image):
+            raise Malformed(
+                f"{at}`image: {image}` — an annotation's picture is `file:<path>`, "
+                f"one the repository keeps")
+        try:
+            image = pictures.image_value(image)
+        except ValueError as exc:
+            raise Malformed(f"{at}{exc}") from exc
+        if not source.lower().startswith(LINK_SCHEMES):
+            raise Malformed(f"{at}`image-source: {source}` is not an http or https URL")
+
     attaches, seen = [], set()
     for raw in fields.get("attaches", []):
         target = parse_attach(raw, at)
@@ -308,6 +329,9 @@ def parse(text: str, where: str = "") -> dict:
         "status": status,
         "placement": ANNOTATION_CLASSES[cls],
         "attaches": attaches,
+        "image": image,
+        "image_source": source,
+        "image_caption": caption,
         "summary": summary,
         "full": sections.get(FULL, "").strip(),
         "links": links,
@@ -500,6 +524,10 @@ def check(root: Path = Path("."), tick=None) -> dict:
                 errors.append(
                     f"{where}: `attaches: {t['raw']}` — no such id in "
                     f"edition/toc.json")
+
+        if rec["image"] and not shared(
+                root, rec["image"][len(pictures.FILE_PREFIX):]).is_file():
+            errors.append(f"{where}: `image: {rec['image']}` — no such file")
 
         prose = f"{rec['summary']}\n{rec['full']}"
         for target in entities.WIKILINK.findall(prose):

@@ -4,6 +4,9 @@
 - attaches: toc:front.introductory
 - attaches: entity:person:bogoras
 - attaches: entity:person:axelrod
+- image: file:edition/images/amnh-AN1127379.jpg
+- image-source: https://digitalcollections.amnh.org/asset-management/2URM1THQ3XJP
+- image-caption: Sofia Bogoras, Nicoli Sokolnikoff and Norman Buxton with others outside a house in Markovo. American Museum of Natural History Library, image AN1127379.
 
 ## links
 

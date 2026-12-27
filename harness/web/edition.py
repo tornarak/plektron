@@ -556,12 +556,29 @@ def entity_image(request: Request, cls: str, slug: str, width: int):
     if width not in ENTITY_IMAGE_WIDTHS or rec is None \
             or not pictures.is_file(rec["image"]):
         raise HTTPException(404, f"{cls}:{slug} keeps no picture of its own at {width}")
+    return _kept_picture(root, rec, width, "entity check")
+
+
+@router.get("/annotation/{cls}/{slug}/image-{width}.jpg")
+def annotation_image(request: Request, cls: str, slug: str, width: int):
+    """An annotation's own picture, by `entity_image`'s rule: the path comes from the
+    file, never from the request. Served whatever its status, as its page is."""
+    root = _root(request)
+    rec = stores.annotations(root).get(f"{cls}:{slug}")
+    if width not in ui.ANNOTATION_IMAGE_WIDTHS or rec is None or not rec["image"]:
+        raise HTTPException(404, f"{cls}:{slug} keeps no picture of its own at {width}")
+    return _kept_picture(root, rec, width, "annotation check")
+
+
+def _kept_picture(root: Path, rec: dict, width: int, gate: str) -> Response:
+    """The file a record's `image: file:` names, scaled. `gate` is the verb that
+    reports it missing."""
     path = layout.shared(root, rec["image"][len(pictures.FILE_PREFIX):])
     try:
         data = ui.leaf_thumb(path, width)
     except OSError:
-        raise HTTPException(404, f"{path} — the entry names a file that is not "
-                                 "there; `entity check` says so") from None
+        raise HTTPException(404, f"{path} — the record names a file that is not "
+                                 f"there; `{gate}` says so") from None
     return Response(data, media_type="image/jpeg")
 
 
@@ -2385,6 +2402,7 @@ def annotation_card(request: Request, cls: str, slug: str):
                annots.expand_links(rec["summary"], rec["links"]), store, base)
            if rec else "",
            "full_html": ui.annotation_full_html(rec, store, base) if rec else "",
+           "image": ui.annotation_picture(rec, base) if rec else None,
            "attached": _attached_rows(rec, root, _located(request), base)
            if rec else [],
            "trails": ui.annotation_trail(rec, _ANN_TITLES[rec["class"]], base)
