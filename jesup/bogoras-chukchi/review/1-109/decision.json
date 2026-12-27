@@ -1,7 +1,7 @@
 {
  "ref": "1-109",
  "proposal": "review/1-109/proposal.json",
- "saved_at": "2026-08-06T11:30:43-0400",
+ "saved_at": "2026-12-27T04:59:57-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -97,9 +97,9 @@
    "edited": false
   },
   "23": {
-   "text": "consume it as readily as they would a healthy one. Occasionally they tie up,",
-   "edited": false,
-   "note": "blot"
+   "text": "consume it as readily as they would a healthy one. Occasionally they tie up",
+   "edited": true,
+   "note": "blot; no comma on the scan (2026-12-27)"
   },
   "24": {
    "text": "a fawn’s broken leg in thin boards, or they cut open the swollen penis of a buck",
@@ -155,8 +155,9 @@
    "edited": false
   },
   "37": {
-   "text": "make a joint attack from various points. In such case they may in a single,",
-   "edited": false
+   "text": "make a joint attack from various points. In such case they may in a single",
+   "edited": true,
+   "note": "no comma on the scan (2026-12-27)"
   },
   "38": {
    "text": "night kill several scores of reindeer, and — what is worse — disperse the",

@@ -1,7 +1,7 @@
 {
  "ref": "2-017",
  "proposal": "review/2-017/proposal.json",
- "saved_at": "2026-08-18T04:37:08-0400",
+ "saved_at": "2026-12-27T04:59:57-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -154,8 +154,9 @@
    "note": "that's a t dude. a plain t"
   },
   "37": {
-   "text": "jective from êˊtɪn (“master”). In the same way the Koryak kaˊla corresponds,",
-   "edited": false
+   "text": "jective from êˊtɪn (“master”). In the same way the Koryak kaˊla corresponds",
+   "edited": true,
+   "note": "no comma on the scan (2026-12-27)"
   },
   "38": {
    "text": "to the Chukchee keˊlᴇ.",

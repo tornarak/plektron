@@ -1,7 +1,7 @@
 {
  "ref": "1-044",
  "proposal": "review/1-044/proposal.json",
- "saved_at": "2026-12-23T04:54:47-0500",
+ "saved_at": "2026-12-27T04:59:57-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -52,16 +52,18 @@
    "edited": false
   },
   "12": {
-   "text": "about fifty miles from the seacoast. Shrubby willows of about a man’s height,",
-   "edited": false
+   "text": "about fifty miles from the seacoast. Shrubby willows of about a man’s height",
+   "edited": true,
+   "note": "no comma on the scan (2026-12-27)"
   },
   "13": {
    "text": "are found even twenty miles farther north, and their growth becomes stunted",
    "edited": false
   },
   "14": {
-   "text": "only a few miles from the seacoast. On the Pacific side — in the valley,",
-   "edited": false
+   "text": "only a few miles from the seacoast. On the Pacific side — in the valley",
+   "edited": true,
+   "note": "no comma on the scan (2026-12-27)"
   },
   "15": {
    "text": "of the Anadyr River, for example — the larch-tree is less commonly found",

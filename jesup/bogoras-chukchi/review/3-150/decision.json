@@ -1,7 +1,7 @@
 {
  "ref": "3-150",
  "proposal": "review/3-150/proposal.json",
- "saved_at": "2026-08-22T18:09:06-0400",
+ "saved_at": "2026-12-27T04:59:57-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -48,8 +48,9 @@
    "edited": false
   },
   "11": {
-   "text": "of our men and wounded many with those stakes; and in the 160th year,",
-   "edited": false
+   "text": "of our men and wounded many with those stakes; and in the 160th year",
+   "edited": true,
+   "note": "no comma on the scan (2026-12-27)"
   },
   "12": {
    "text": "(1652), Dec. 7, in a similar fight, they shot at us, and killed Semen Motora,",

@@ -1,11 +1,16 @@
 {
  "ref": "1-205",
  "proposal": "review/1-205/proposal.json",
- "saved_at": "2026-11-24T07:27:56-0500",
+ "saved_at": "2026-12-27T04:59:57-0500",
  "lines": {
   "12": {
    "text": "L. Radloff, Ueber die Sprache der Tschuktschen etc. 1861.",
    "edited": false
+  },
+  "33": {
+   "text": "демъ ѣсть вмѣстѣ! 14. пить хочешь? 15. пріѣзжай къ намъ! 16. завтра",
+   "edited": true,
+   "note": "no comma on the scan (2026-12-27)"
   }
  }
 }
