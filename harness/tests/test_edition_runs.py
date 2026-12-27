@@ -668,11 +668,12 @@ def test_a_refused_mark_still_says_what_the_page_prints(tmp_path):
 def test_the_census_states_are_the_four_and_nothing_else(tmp_path):
     """Callers filter on these names; `a store declined` is the figure track's
     worklist."""
-    from harness.web.edition import FIGREF_STATES, figref_census
-    assert FIGREF_STATES == ("link", "another author's",
+    from harness.targets import STATES
+    from harness.web.edition import figref_census
+    assert STATES == ("link", "another author's",
                              "outside the book's numbers", "a store declined")
     rep = figref_census(tmp_path, [])
-    assert [c["state"] for c in rep["counts"]] == list(FIGREF_STATES)
+    assert [c["state"] for c in rep["counts"]] == list(STATES)
     assert rep["rows"] == [] and rep["pages"] == 0
 
 

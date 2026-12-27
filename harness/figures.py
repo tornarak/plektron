@@ -1622,7 +1622,7 @@ def paired(ref: str, root: Path = Path("."),
         reading = texts.get(zone_suffix(c["id"]))
         if reading and (n := figure_number(reading["text"])):
             printing[str(n)] = c
-    patched = {key: printing[str(p["n"])] for p in number_patches(root)
+    patched = {key: printing[str(p["n"])] for p in reversed(number_patches(root))
                if norm_ref(p.get("ref", "")) == ref and str(p.get("n")) in printing
                for key in p.get("keys") or []}
 
@@ -1693,7 +1693,8 @@ def figure_boxes(ref: str, root: Path = Path("."),
     boxes = {b["id"]: b for b in page_zones(ref, root)}
     # A patch outranks the caption's own number here as it does in `by_number`: `1-037`'s
     # map prints "Fig. 1." after its title, where no number parses.
-    patch_n = {k: str(p["n"]) for p in number_patches(root)
+    # The first, for a box drawn round several figures.
+    patch_n = {k: str(p["n"]) for p in reversed(number_patches(root))
                if norm_ref(p.get("ref", "")) == ref for k in p.get("keys") or []}
     groups: dict[str, list[dict]] = {}
     for f in paired(ref, root, all_readings)["figures"]:
@@ -1705,14 +1706,15 @@ def figure_boxes(ref: str, root: Path = Path("."),
     for members in groups.values():
         pics = [boxes[m["zone_id"]] for m in members if m["zone_id"] in boxes]
         first = members[0]
+        # Two pictures under one caption may be two figures (Plate V): the record then
+        # says no number the caption does not.
+        mine = {patch_n[k] for m in members if (k := zone_suffix(m["zone_id"])) in patch_n}
         # Over the first member's own picture and caption zones, not over the union.
         tops = [boxes[z]["vpos"] for z in (first["zone_id"], first["caption_zone"])
                 if z in boxes]
         rec = {
             "key": zone_suffix(first["zone_id"]),
-            "n": next((patch_n[zone_suffix(m["zone_id"])] for m in members
-                       if zone_suffix(m["zone_id"]) in patch_n), None)
-                 or figure_number(first["caption"]),
+            "n": mine.pop() if len(mine) == 1 else figure_number(first["caption"]),
             "zone_ids": [m["zone_id"] for m in members],
             "caption_zone": first["caption_zone"],
             "caption": first["caption"],
@@ -1858,7 +1860,10 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
             if f.get("n"):
                 out.setdefault(str(f["n"]), []).append(
                     {"ref": ref, "key": f["key"], "keys": crop_keys(f)})
+    plates = plate_leaves(root)
     for p in number_patches(root):
+        if p["ref"] in plates:
+            continue                    # numbered on its own plate (`plate_numbers`)
         out[str(p["n"])] = [{"ref": p["ref"], "key": p["keys"][0],
                              "keys": list(p["keys"])}]
     return out
@@ -1867,12 +1872,24 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
 def number_patches(root: Path = Path(".")) -> list[dict]:
     """The figures `rulings/figure_number` numbers: which boxes on which leaf a printed
     number names, and `why`, what the rule saw instead."""
-    out: dict[str, dict] = {}
+    out: dict[tuple[str, str], dict] = {}
     for r in _numbered(root):
-        if r["number"] != "none":
-            out.setdefault(r["number"], {"n": r["number"], "ref": r["page"], "keys": [],
-                                         "why": r["note"]})["keys"].append(r["box"])
+        for n in r["number"].split() if r["number"] != "none" else ():
+            out.setdefault((r["page"], n), {"n": n, "ref": r["page"], "keys": [],
+                                            "why": r["note"]})["keys"].append(r["box"])
     return list(out.values())
+
+
+def plate_leaves(root: Path = Path(".")) -> frozenset[str]:
+    """The leaves ruled plates, each of which numbers its figures from 1."""
+    from .zones import load_splits
+    return frozenset(r for r, kind in load_splits(root).items() if kind == "plate")
+
+
+def plate_numbers(root: Path = Path(".")) -> dict[tuple[str, str], list[str]]:
+    """`{(leaf, figure number): its boxes}` as `rulings/figure_number` has them, for a
+    plate whose captions do not say which picture is which."""
+    return {(p["ref"], p["n"]): p["keys"] for p in number_patches(root)}
 
 
 def unnumbered(root: Path = Path(".")) -> list[dict]:

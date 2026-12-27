@@ -113,7 +113,7 @@ def shown(e: dict, lang: str = "en") -> dict:
     return {**e, "title": UNTITLED.get(lang, UNTITLED_EN), "title_en": UNTITLED_EN}
 
 
-def _title(e: dict) -> str:
+def title(e: dict) -> str:
     number = e.get("number") or ""
     return f"{number}. {e.get('title') or ''}" if number else e.get("title", "")
 
@@ -124,7 +124,7 @@ def _titles(e: dict, lang: str) -> tuple[str, str]:
     d = shown(e, lang)
     en = (f"{d['number']}. {d['title_en']}" if d.get("number") and d.get("title_en")
           else d.get("title_en") or "")
-    return _title(d), en
+    return title(d), en
 
 
 # ------------------------------------------------------------ readable addresses
@@ -188,7 +188,7 @@ def url(entry: dict) -> str:
     return f"/chapter/{slug(entry)}"
 
 
-def _parents(toc: list[dict]) -> dict[str, str]:
+def parents(toc: list[dict]) -> dict[str, str]:
     """`{id: parent id}`: the nearest preceding entry at a lower level, with level
     0 folded as 1 — the outline's own fold, as `_toc_tree` and `toc_containing`
     do it. Top-level entries have no row."""
@@ -220,7 +220,7 @@ def fragments(toc: list[dict]) -> tuple[dict[str, str], list[dict]]:
     no ancestor left keeps its toc id, which no slug can equal, and is reported.
     """
     entries = [e for e in toc if e.get("id")]
-    parents = _parents(entries)
+    above = parents(entries)
     # A printed number is part of the address, as a chapter's roman is: dozens of the 1900
     # Materials' items are titled only «Сказка.», and no. 168 prints no title at all.
     base = {e["id"]: (heading(e) if e.get("level") == LEVEL
@@ -239,7 +239,7 @@ def fragments(toc: list[dict]) -> tuple[dict[str, str], list[dict]]:
         moved = False
         for ids in clash:
             for i in ids:
-                up = parents.get(climbed[i])
+                up = above.get(climbed[i])
                 if up is not None:
                     climbed[i] = up
                     frag[i] = "-".join(p for p in (base[up], frag[i]) if p)

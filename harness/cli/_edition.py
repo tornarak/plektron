@@ -158,7 +158,7 @@ def run_figrefs(a) -> int:
     shown = [r for r in rows if not a.refused or r["state"] != "link"]
     if a.limit > 0:
         shown = shown[:a.limit]
-    if shown:
+    if shown or a.json:                  # `--json` has the key whether or not it has rows
         out(a, shown, name="figrefs")
     # The counts are over every mark, never over what `--refused` or `--limit` listed.
     out(a, rep["counts"], name="counts", heading=True)

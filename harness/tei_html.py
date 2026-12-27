@@ -556,6 +556,10 @@ class Renderer:
         #: `{form: one line}` out of `rulings/dictionary` (`rulings.gloss_line`), shown on
         #: a form's or a phrase's hover. The caller's cache names the table.
         self.glosses: dict[str, str] = {}
+        #: `{reference: the note it means}`, this page's rows of `rulings/reference_here`.
+        self.means: dict[str, str] = {}
+        #: Inside an erratum's printed reading, whose references are not the text's.
+        self.in_sic = False
         #: Notes `_english_noted` took out of the paragraph it is setting, for
         #: `_notes_after` to set below it.
         self.held_notes: list[str] = []
@@ -697,7 +701,7 @@ class Renderer:
                 f'data-note="{escape(n)}" role="doc-noteref">{body}</a>'
             )
         handle = figrefs.unmark(el.get("type"), el.get("n"), el.get("cRef"))
-        if handle is None or self.in_ref or self.in_figdesc:
+        if handle is None or self.in_ref or self.in_figdesc or self.in_sic:
             return body
         # A page reference is an address, not a join, so it links from here. `/folio/{n}`
         # answers with a refusal page for a folio no leaf witnesses, so no store has to
@@ -723,7 +727,8 @@ class Renderer:
             n = handle.get("text") or handle["number"]
             href = f"{self.base}/text/{n}"
             if handle["kind"] == "commentary":
-                href += f"#c-{handle['number']}"
+                means = self.means.get(figrefs.label(handle))
+                href += f"#{means or 'c-' + handle['number']}"
             return f'<a class="textref" href="{escape(href)}">{body}</a>'
         i = len(self.figrefs)
         self.figrefs.append(dict(handle, before=before))
@@ -1008,9 +1013,11 @@ class Renderer:
             return self.inline(el)
         i = len(self.errata)
         n = "abcdefghijklmnopqrstuvwxyz"[i] if i < 26 else f"e{i + 1}"
+        self.in_sic = True
         self.errata.append({"n": n, "i": 0,
                             "html": f'Printed: <span class="sic">{self.inline(sic)}'
                                     "</span>"})
+        self.in_sic = False
         cls, why = _rank_marks(corr)
         tip = f' title="{escape(why)}"' if why else ""
         return (f'<span class="corr{cls}"{tip}>{self.inline(corr)}</span>'
@@ -1797,8 +1804,11 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r.glosses = glosses or {}
     if text_root is not None:
         from .marks import stem
+        from .rulings import references_here
         r.stem = lambda t: stem(t, text_root)
         r.native = native_langs(text_root)
+        r.means = {label: means for (page, label), means
+                   in references_here(text_root).items() if page == ref}
     for tr in body.iter(f"{{{TEI_NS}}}transpose"):
         order = [(ptr.get("target") or "").lstrip("#")
                  for ptr in tr.iter(f"{{{TEI_NS}}}ptr")]

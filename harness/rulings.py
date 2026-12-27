@@ -35,6 +35,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from bisect import bisect_right
+from collections.abc import Set
 from dataclasses import dataclass, field
 from functools import wraps
 from itertools import pairwise
@@ -248,6 +249,12 @@ class BlockRuling:
     @property
     def rank(self) -> str:
         return LANG_RANK[self.status]
+
+
+def references_here(root: Path = Path(".")) -> dict[tuple[str, str], str]:
+    """`{(page, the reference as `figrefs.label` says it): what it means}`: an id of
+    `targets.note_id`'s, or `none` for another work's."""
+    return {(r["page"], r["cites"]): r["means"] for r in stored(root, "reference_here")}
 
 
 def band_seen(lines: list[tuple[str, str]]) -> str:
@@ -558,7 +565,7 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
             raise no(f"ruling {r['ruling']!r} — one of {', '.join(SEAM_RULINGS)}")
         if not r["note"]:
             raise no("a seam ruling overrides the witnesses, so it says why")
-    elif table in ("as_printed", "figure_number", "editorial_note"):
+    elif table in ("as_printed", "figure_number", "editorial_note", "reference_here"):
         if "page" in r:
             try:
                 r["page"] = norm_ref(r["page"])
@@ -574,13 +581,18 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
         elif table == "as_printed" and not r["form"]:
             raise no("the form is required")
         elif table == "figure_number" and not (
-                r["box"] and re.fullmatch(r"none|\d+", r["number"])):
+                r["box"] and re.fullmatch(r"none|\d+( \d+)*", r["number"])):
             raise no(f"box {r['box']!r} number {r['number']!r} — a box, and its figure's "
-                     "number or `none`")
+                     "number, several with a space between, or `none`")
+        elif table == "reference_here" and not (
+                r["cites"] and re.fullmatch(r"none|note-\d-\d{3}-\d+", r["means"])):
+            raise no(f"cites {r['cites']!r} means {r['means']!r} — a reference as `tei "
+                     "book` lists it, and `note-PP-NNN-N` or `none`")
 
 
-def clash(table: str, rows: list[dict]) -> str:
-    """Why these rows cannot stand together, their keys being all different, or `""`."""
+def clash(table: str, rows: list[dict], plates: Set[str] = frozenset()) -> str:
+    """Why these rows cannot stand together, their keys being all different, or `""`.
+    `plates` are the leaves that number their own figures from 1."""
     if table == "line_swap":
         lines = [r[c] for r in rows for c in ("first", "second")]
         if twice := next((n for n in lines if lines.count(n) > 1), ""):
@@ -588,7 +600,8 @@ def clash(table: str, rows: list[dict]) -> str:
     if table == "figure_number":
         pages: dict[str, set[str]] = {}
         for r in rows:
-            pages.setdefault(r["number"], set()).add(r["page"])
+            for n in r["number"].split() if r["page"] not in plates else ():
+                pages.setdefault(n, set()).add(r["page"])
         if n := next((n for n, on in pages.items() if n != "none" and len(on) > 1), ""):
             return f"figure {n} is on {' and '.join(sorted(pages[n]))}"
     if table == "reference_pattern":
@@ -1186,6 +1199,8 @@ class Consulted:
     #: reached and could not set: not consecutive in one block, or markup crosses
     #: a line's edge.
     transpositions_refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
+    #: `{(ref, the reference as said)}`: every reference the generator read.
+    references: set[tuple[str, str]] = field(default_factory=set)
 
 
 #: What a dead row costs, by kind. `report` where its question comes back on its own.
@@ -1196,7 +1211,8 @@ DEAD_COSTS = {"hyphen": "report", "note_runover": "report", "language": "report"
               "language_here": "error", "band": "report",
               "page_join": "report", "patch": "report", "misprint": "error",
               "entity_link": "report", "line_swap": "error",
-              "as_printed": "report", "figure_number": "error"}
+              "as_printed": "report", "figure_number": "error",
+              "reference_here": "error"}
 
 
 @_sweep
@@ -1419,6 +1435,11 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
     rows += [{"kind": "figure_number", "key": f"{b['ref']} {b['box']}",
               "cost": DEAD_COSTS["figure_number"], "why": b["rule"]}
              for b in check_number_patches(root)]
+    ruled_references = references_here(root)
+    rows += [{"kind": "reference_here", "key": " ".join(k),
+              "cost": DEAD_COSTS["reference_here"],
+              "why": "the page prints no such reference"}
+             for k in ruled_references if k not in used.references]
     from .rulings_db import FINGERPRINTED, key
     for table in FINGERPRINTED:
         for r in stored(root, table):
@@ -1434,7 +1455,8 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "patch": len(ruled_patches), "misprint": len(ruled_errata),
               "entity_link": len(ruled_occurrences),
               "line_swap": len(ruled_transpositions), "as_printed": len(odd),
-              "figure_number": len(stored(root, "figure_number"))}
+              "figure_number": len(stored(root, "figure_number")),
+              "reference_here": len(ruled_references)}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

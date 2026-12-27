@@ -288,6 +288,32 @@ def test_a_figure_in_several_boxes_has_a_row_for_each(tmp_path):
         ("117", ["001", "002"])]
 
 
+def test_a_plate_numbers_its_own_figures(tmp_path):
+    """Two plates may each have a Fig. 1, and neither is the book's Fig. 1."""
+    from harness import figures as F
+    from harness.rulings import clash
+    for ref in ("1-123", "1-141"):
+        _fig_alto(tmp_path, ref, [
+            (f"fig_{ref}_001", "GraphicZone", 100, 100, 900, 400),
+            (f"fig_{ref}_002", "GraphicZone", 100, 600, 900, 400),
+            (f"fig_{ref}_003", "GraphicZone-FigDesc", 100, 1010, 900, 60)])
+    _readings(tmp_path, {"1-123|003": "Chukchee driving Reindeer.",
+                         "1-141|003": "Chukchee Dog-Teams under Way."})
+    zones = tmp_path / "gt" / "zones"
+    zones.mkdir(parents=True, exist_ok=True)
+    (zones / "_plate.lst").write_text("chukchi-1-123.xml\nchukchi-1-141.xml\n")
+    rows = [{"page": r, "box": f"00{n}", "number": n}
+            for r in ("1-123", "1-141") for n in "12"]
+    assert "figure 1 is on" in clash("figure_number", rows)
+    assert clash("figure_number", rows, F.plate_leaves(tmp_path)) == ""
+
+
+def test_a_box_round_several_figures_has_all_their_numbers(tmp_path):
+    from harness import figures as F
+    _patches(tmp_path, "1-287 | 001 | 2 3 4")
+    assert F.plate_numbers(tmp_path) == {("1-287", n): ["001"] for n in "234"}
+
+
 def test_no_patch_table_is_not_an_error(tmp_path):
     from harness import figures as F
     _two_o_six_eight(tmp_path)
@@ -335,6 +361,8 @@ def test_the_repositorys_own_patches_hold():
     """Over the real store."""
     from harness import figures as F
     root = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchi"
-    assert {p["n"] for p in F.number_patches(root)} == {"1", "117", "239", "240", "292"}
+    plates = F.plate_leaves(root)
+    assert {p["n"] for p in F.number_patches(root) if p["ref"] not in plates} == {
+        "1", "117", "239", "240", "292"}
     assert {u["ref"] for u in F.unnumbered(root)} == {"3-006", "3-007"}
     assert F.check_number_patches(root) == []

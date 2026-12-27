@@ -43,7 +43,7 @@ from .layout import DEFAULT_LANG, native_langs, unlisted_langs
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .readings import GT_RANK, checked, text_source, zone_source
 from .reference_patterns import Patterns
-from .rulings import reference_patterns
+from .rulings import reference_patterns, references_here
 from .state import load_toc, toc_starts
 from .tei_text import printed as _printed
 
@@ -324,8 +324,8 @@ def check_corpus_header(root: Path, schema: bool = False) -> Report:
 
     if schema:
         from .schema import check_header
-        # `check_header` wraps the bare <teiHeader> in memory. Never write that container
-        # to disk: it would settle the assembly scheme by accident.
+        # `check_header` wraps the bare <teiHeader> in memory, never on disk: the
+        # document it heads is `tei_book`'s.
         r.errors += check_header(root_el, root)
 
     r.metrics = {"ranks": len(have), "path": str(CORPUS_HEADER)}
@@ -537,10 +537,14 @@ FIGREF_BLOCKS = ("p", "quote", "note", "head", "item", "label", "cell",
 #: A block whose text is **not** scanned, and which still stops the walk: a caption reading
 #: `Fig. 101. Reindeer-Harness` is the picture's own name and not a pointer at it.
 FIGREF_OPAQUE = ("figDesc",)
+#: What is not in the block's text as printed, and as corrected (`rulings/misprint`).
+PRINTED, CORRECTED = FIGREF_OPAQUE + ("corr",), FIGREF_OPAQUE + ("sic",)
 
 
-def _figref_flat(el) -> tuple[str, list[tuple[int, int, object]]]:
-    """One block's own text, and where each `<ref>` in it starts and ends.
+def _figref_flat(el, opaque: tuple[str, ...] = PRINTED
+                 ) -> tuple[str, list[tuple[int, int, object]]]:
+    """One block's own text, and where each `<ref>` in it starts and ends. `opaque` says
+    whether that is the text as printed or as corrected.
 
     It must be the string the generator scanned: this block's text and its inline
     elements', the printed line breaks and note markers kept, without any nested block's.
@@ -552,7 +556,7 @@ def _figref_flat(el) -> tuple[str, list[tuple[int, int, object]]]:
     def walk(node, top: bool) -> None:
         nonlocal at
         if not top and etree.QName(node).localname in (
-                FIGREF_BLOCKS + FIGREF_OPAQUE):
+                FIGREF_BLOCKS + opaque):
             return
         start = at
         if node.text:
@@ -621,6 +625,10 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
     text_root = Path(ctx["root"]) if ctx and ctx.get("root") else Path(".")
     cited = apparatus.authority_names(text_root)
     pats = reference_patterns(text_root)
+    from .refs import norm_ref
+    page = (ctx or {}).get("page_ref") or ""
+    ruled = {label for (ref, label), means in references_here(text_root).items()
+             if means == "none" and page and ref == norm_ref(page)}
     marked = unmarked = 0
     # **The elements, never their `id()`s.** An lxml element is a proxy made on demand: once
     # freed, its address may be reused, so an id set would pass or fail on heap state.
@@ -632,10 +640,25 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
         if etree.QName(block).localname not in FIGREF_BLOCKS:
             continue
         flat, marks = _figref_flat(block)
-        seen.update(el for _, _, el in marks)
+
+        def wanted(flat: str, spans: list[dict]) -> dict[tuple[int, int], dict]:
+            return {(s["start"], s["end"]): s for s in spans
+                    if figrefs.label(s) not in ruled
+                    and not figrefs.foreign_citation(flat[:s["start"]], cited, pats)}
+
         printed_here = figrefs.scan(flat, pats)
-        want = {(s["start"], s["end"]): s for s in printed_here
-                if not figrefs.foreign_citation(flat[:s["start"]], cited, pats)}
+        want = wanted(flat, printed_here)
+        # The same, for a correction's own references: they stand in the text as corrected.
+        if next(block.iter(f"{{{TEI_NS}}}corr"), None) is not None:
+            fixed, every = _figref_flat(block, CORRECTED)
+            mended = [(-1 - a, -1 - b, el) for a, b, el in every
+                      if any(True for _ in el.iterancestors(f"{{{TEI_NS}}}corr"))]
+            derived = wanted(fixed, figrefs.scan(fixed, pats))
+            # Keyed apart from the print's own places, which they would collide with.
+            want |= {(a, b): derived[-1 - a, -1 - b] for a, b, _ in mended
+                     if (-1 - a, -1 - b) in derived}
+            marks = marks + mended
+        seen.update(el for _, _, el in marks)
         # **A footnote reference is re-derived here too, by its own rule**: it is a `#mz`
         # `<ref>`, but no cross-reference, so `figrefs.unmark` refuses it. The mark must
         # wrap exactly the marker `@n` names (`keying_spec.md` §2.10), and must not fall

@@ -39,7 +39,12 @@ def _figrefs_cli(*argv):
 
 @pytest.fixture(scope="module")
 def figrefs_all():
-    return _figrefs_cli("--all")
+    """The walk with the plates' ruled numbers left out, so that the book, every one of
+    whose references is answered, has some that are not."""
+    from harness import figures
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(figures, "plate_numbers", lambda root: {})
+        yield _figrefs_cli("--all")
 
 
 def test_the_counts_are_over_every_mark_and_not_over_the_listing(figrefs_all):

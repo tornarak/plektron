@@ -26,7 +26,6 @@ from .. import (
     apparatus,
     chapters,
     entities,
-    figrefs,
     geo,
     intertext,
     ipa,
@@ -36,6 +35,7 @@ from .. import (
     lookup,
     pictures,
     speech,
+    targets,
     tei_html,
 )
 
@@ -54,8 +54,8 @@ from ..entities import (
     split_id,
 )
 from ..refs import parse_ref
-from ..rulings import reference_patterns
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
+from ..validate import CORPUS_HEADER
 from . import Editor, mapshots, register, stores, templates
 from . import meta as M
 from .cache import frozen
@@ -401,9 +401,25 @@ def index(request: Request):
         "edition/index.html",
         _ctx(request, refs=refs, here=here,
              rows=_outline(request), cover=cover,
+             tei=(f"{_base(request)}/{layout.stem(root)}.xml"
+                  if generated and (root / CORPUS_HEADER).exists() else ""),
              meta={"title": work["title"], "kind": "book", "description": desc,
                    "image": preview(root)}),
     )
+
+
+@router.get("/{name}.xml")
+def tei_book(request: Request, name: str):
+    """The whole book as one TEI file, under the text's own name."""
+    root = _root(request)
+    if name != layout.stem(root) or not (root / CORPUS_HEADER).exists():
+        raise HTTPException(404, f"no {name}.xml: this text is {layout.stem(root)}")
+    try:
+        body = stores.tei_book(root)
+    except ValueError as e:
+        raise HTTPException(500, str(e)) from None
+    return Response(body, media_type="application/xml", headers={
+        "Content-Disposition": f'attachment; filename="{name}.xml"'})
 
 
 @router.get("/page/{ref}.png")
@@ -669,12 +685,6 @@ def _figures(ref: str, root, doc: dict, base: str = ui.BASE) -> list[dict]:
     return figs
 
 
-#: What became of one cross-reference, in the order a reader meets the states:
-#: it points at a picture, or one of the three things that stopped it.
-FIGREF_STATES = ("link", "another author's", "outside the book's numbers",
-                 "a store declined")
-
-
 def figref_census(root, refs: list[str], tick=None) -> dict:
     """Every cross-reference on the named pages, and what became of it.
 
@@ -708,12 +718,7 @@ def _figref_census(root, refs: list[str], tick) -> dict:
                 "ref": ref,
                 "rank": rank,
                 "prints": r["label"],
-                "state": ("link" if r["pairs"] else
-                          "another author's" if r["why"].endswith(
-                              "not this book's") else
-                          "outside the book's numbers" if r["why"].startswith(
-                              "this book prints no") else
-                          "a store declined"),
+                "state": r["state"],
                 # The handle, not a URL: it is what `openFigure` is given and what
                 # `views build fig-crops` writes, so a row can be chased into either store.
                 "points_at": " ".join(r["pairs"]),
@@ -722,79 +727,31 @@ def _figref_census(root, refs: list[str], tick) -> dict:
     return {"rows": rows, "pages": pages,
             "counts": [{"state": s,
                         "marks": sum(1 for r in rows if r["state"] == s)}
-                       for s in FIGREF_STATES]}
+                       for s in targets.STATES]}
 
 
 def figref_rows(doc: dict, root, base: str = ui.BASE) -> list[dict]:
     """Where each cross-reference in the prose points, joined here and not in the
     renderer for `_figures`' reason.
 
-    One row per handle, positional to `doc["figrefs"]`, carrying what the anchor
-    is built from: `pairs` (`ref/key`, the id a card is built from), `url` (a real
-    crop, so the anchor is a working link before any script and middle-clicks),
-    the label the card is titled with, the `caption` it reads under, and `why`
-    where nothing resolved.
+    One row per handle, positional to `doc["figrefs"]`: the resolver's answer
+    (`targets.Targets.picture`) and `url`, a real crop, so the anchor is a working link
+    before any script and middle-clicks.
 
     **An unresolved reference is left as text, and says so on hover**, naming the store
     that declined. Never link to the nearest candidate: on a page of near-identical
     harnesses that is invisible when wrong.
-
-    **Another author's plate is not a link at all.** Bogoras cites Nelson, Schrenck,
-    Murdoch and Sauer by plate number in the words he uses for his own, and `Sauer,
-    Plate XIV` collides with this book's. `tei generate` refuses to *mark* one; this is
-    the second guard.
     """
     handles = doc.get("figrefs") or []
     if not handles:
         return []
-    names, pats = stores.authority_names(root), reference_patterns(root)
-    loi = stores.loi_run(root)
-    by_plate = stores.by_plate(root, loi)
-    by_number = stores.by_number(root)
-    # **A plate's caption is the printed list's, and a figure's is the one under the
-    # picture.** `resolve` reads the second off `gt/fig/` and leaves the first empty: a
-    # plate is several pictures under several captions, none of them the plate's own.
-    plate_captions = {str(e.get("number")): e.get("caption") or ""
-                      for e in stores.run_store(root, loi)["entries"]
-                      if e.get("kind") == "plate"} if loi else {}
-    plates, figs = stores.printed_numbers(root)
+    resolver = stores.targets(root)
     out = []
     for h in handles:
-        # Computed before the guards, so a refused row carries it too: the census prints
-        # it.
-        label = (f"Plate {h['number']}" if h["kind"] == "plate" else
-                 f"Plate {h['plate']}, Fig. {h['number']}" if h["plate"] else
-                 f"Fig. {h['number']}")
-        who = figrefs.foreign_citation(h.get("before") or "", names, pats)
-        if who:
-            # `Ibid.` stands where a name would and cannot take a possessive.
-            what = "plate" if h["kind"] == "plate" else "figure"
-            out.append({"pairs": [], "url": "", "label": label, "caption": "",
-                        "why": ("the work last cited, not this book's"
-                                if who == "Ibid." else
-                                f"{who}'s {what}, not this book's")})
-            continue
-        # **The second witness**: whether the book prints such a picture at all, where
-        # `foreign_citation` reads the prose before the numeral. Both must pass before a
-        # reference is treated as this book's.
-        off = figrefs.outside_the_book(h, plates, figs)
-        if off:
-            out.append({"pairs": [], "url": "", "label": label, "caption": "",
-                        "why": off})
-            continue
-        r = figrefs.resolve(h, by_number, by_plate,
-                            lambda leaf: stores.figure_boxes(leaf, root),
-                            lambda leaf: stores.captions_on(leaf, root))
-        caption = r["caption"] or (plate_captions.get(h["number"], "")
-                                   if h["kind"] == "plate" else "")
+        r = resolver.picture(h)
         first = r["pairs"][0].split("/") if r["pairs"] else None
-        out.append({
-            "pairs": r["pairs"],
-            "url": f"{base}/fig/{first[0]}/{first[1]}.png" if first else "",
-            "label": label,
-            "caption": caption,
-            "why": r["why"],
-        })
+        out.append(r | {
+            "url": f"{base}/fig/{first[0]}/{first[1]}.png" if first else ""})
     return out
 
 
@@ -1732,9 +1689,7 @@ def chapter(request: Request, roman: str, title: str):
                     and r.get("slug") == f"{roman}/{title}"), None)
         if run is not None:
             return _chapter_page(request, run, root)
-    entry = next((e for e in load_toc(root)
-                  if (e.get("chapter") or "").lower() == roman.lower()
-                  and e.get("level") == chapters.LEVEL and e.get("id")), None)
+    entry = targets.chapter_entry(load_toc(root), roman)
     if entry is None:
         return _refusal(request, {"nearest": []}, f"Chapter {roman}")
     run = next((r for r in stores.runs(root)
@@ -1764,9 +1719,7 @@ def text_by_number(request: Request, n: str):
     with no run goes through `locate`, and lands on its heading.
     """
     root = _root(request)
-    entry = next((e for e in load_toc(root)
-                  if e.get("number") == n and e.get("id")
-                  and e.get("level") == chapters.level(root)), None)
+    entry = targets.text_entry(load_toc(root), n, chapters.level(root))
     if entry is None:
         return _refusal(request, {"nearest": []}, f"№ {n}")
     run = next((r for r in stores.runs(root)

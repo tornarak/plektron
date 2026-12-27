@@ -605,7 +605,7 @@ project rule there is expressible in conformant TEI, so a file can satisfy all o
 them while using an attribute TEI never defined. Neither subsumes the other.
 `check()` for a page, `check_header()` for the bare `<teiHeader>`, which has no
 conformant container and is wrapped in a minimal `<TEI>` in memory — never on
-disk, since inventing one would settle the assembly scheme by accident. The
+disk: the document it heads is `tei_book`'s. The
 page goes first to the grammar **cut** to the elements it holds, which gives the
 same verdict in milliseconds; what that refuses goes to the whole of `tei_all`,
 ~12 s to compile, once per process. `validate()` and `check_corpus_header()`
@@ -807,13 +807,24 @@ source a link to wherever that edition places folio N, through its own
 `figrefs`' reason: where the other text places a folio is its stores' answer.
 `site.upstream` reads the cited text for the same reason.
 
+**`targets.py`** — what a marked reference points at, as an id or the reason there is none,
+never an address: a page, a chapter, a numbered text and its notes, a footnote, a plate, a
+figure. `Targets` holds a text's lookups; `of` fills them off the stores and
+`web/stores.targets` off the server's caches. The reading view makes a URL of the answer and
+`tei_book` a `@target`, so the two cannot part.
+
+**`tei_book.py`** — the pages joined into one TEI document (`tei book`; the site's
+`/STEM.xml`): page turns closed, the Contents' divisions, ids and targets, entity records.
+It decides nothing: where two pages do not meet it leaves them and says so in
+`Book.problems`. Never read back.
+
 **`figrefs.py`** — the cross-references the prose sets at its own pictures:
 `(Plate XXVII, Fig. 3)`, `Fig. 87 represents a knife`. `scan` reads a string and
 reports what the page prints; `resolve` takes those spans plus `figures.by_number`
 and `figures.by_plate` and says which crop each names. **The two halves never
 meet in one caller by accident** — `tei_html` calls only the first, because
 `stores.render` is cached on the TEI's bytes and a crop handle baked into that
-HTML would outlive the box it named. The join is `figref_rows`'s, in
+HTML would outlive the box it named. The join is `targets.py`'s, asked by `figref_rows` in
 `harness/web/edition.py`, as `<figure>`'s is `_figures`'s; `_hang_pictures`
 renders both into the served page, so the cut is a cache boundary and not a
 no-script one.

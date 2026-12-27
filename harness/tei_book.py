@@ -1,0 +1,974 @@
+"""One book as one TEI document, joined out of its pages.
+
+`tei/` holds a file per page, each saying what its page prints. This joins them for a
+reader who has only the file: what a page turn cut is whole again, the Contents nests the
+text into divisions, everything a reference can point at has an id and the reference says
+which, and each entity the book names has its record. The header is the text's own
+(`tei/corpus-header.xml`).
+
+**Nothing is decided here.** Whether an element runs over a page turn is `@part` and
+`@next` on the pages, what a reference points at is `targets`, which picture hangs on a
+figure is `figures.resolve_figures`. Where two of them do not meet, nothing is guessed:
+the pages stand as they are and `Book.problems` says so.
+
+**The page file is not touched, and this file is never read back**: it is made whole on
+every run. The editor's own notices and the *Materials*' English are not in it.
+
+    leaf       a scan, its blocks and its footnotes, ids and targets written
+    join       the leaves' blocks in one stream, every page turn closed
+    divide     the stream under the Contents' divisions
+    build      the whole document, with the header and the entity records
+"""
+from __future__ import annotations
+
+import copy
+import re
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from lxml import etree
+
+from . import apparatus, chapters, entities, figrefs, figures, targets
+from .layout import lang as prose_lang
+from .layout import site_base, stem
+from .ns import TEI_NS
+from .refs import norm_ref
+from .seam import NOT_FLOW, UNITS
+from .state import MILESTONE_UNITS, load_toc
+from .validate import CORPUS_HEADER
+
+_T = f"{{{TEI_NS}}}"
+_ID = "{http://www.w3.org/XML/1998/namespace}id"
+_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
+
+#: Where `tei book` writes it. Derived, and ignored by git.
+FILE = Path("tei") / "book.xml"
+
+#: The `@type` of a heading whose words are set from the printed lists because the page
+#: prints none there.
+SUPPLIED = "supplied"
+
+
+def _name(el) -> str:
+    return etree.QName(el).localname
+
+
+def _make(tag: str, text: str = "", **attrs):
+    el = etree.Element(_T + tag, nsmap={None: TEI_NS})
+    el.text = text or None
+    for k, v in attrs.items():
+        if v:
+            el.set(_ID if k == "id" else _LANG if k == "lang" else k.rstrip("_"), v)
+    return el
+
+
+@dataclass
+class Leaf:
+    """One scan. `blocks` opens with its `<pb>`; `cut` is the end of a word that this
+    page prints and the page before began (`text.Book.page`'s `turns`)."""
+
+    ref: str
+    blocks: list
+    cut: str = ""
+    notes: list = field(default_factory=list)
+
+
+@dataclass
+class Book:
+    doc: etree._Element
+    #: `{page, what, why}` for each thing left as the pages have it.
+    problems: list[dict]
+    counts: dict[str, int]
+
+
+# ------------------------------------------------------------------- the page turn
+
+
+def _flows(el) -> bool:
+    return _name(el) not in NOT_FLOW | {"pb", "milestone"}
+
+
+def _unit(el, last: bool):
+    """The part of a container a page turn can cut: its last or first `seam.UNITS`
+    child."""
+    unit = UNITS.get(_name(el))
+    kids = [k for k in el if isinstance(k.tag, str) and _name(k) == unit]
+    return (kids[-1] if last else kids[0]) if kids else None
+
+
+def _runs_out(el) -> bool:
+    if _name(el) in UNITS:
+        return bool(el.get("next"))
+    return el.get("part") in ("I", "M")
+
+
+def _runs_in(el, before) -> bool:
+    """Whether `el` goes on from `before`, by what the two pages say."""
+    if _name(el) != _name(before):
+        return False
+    if _name(el) in UNITS:
+        return before.get("next") == f"#{el.get(_ID)}"
+    return el.get("part") in ("F", "M")
+
+
+def _append(into, nodes: list, text: str | None) -> None:
+    """`nodes`, then `text`, at the end of `into`, parted from what stands there."""
+    if len(into):
+        into[-1].tail = (into[-1].tail or "").rstrip() + "\n"
+    else:
+        into.text = (into.text or "").rstrip() + "\n"
+    for n in nodes:
+        n.tail = None
+        into.append(n)
+    if nodes:
+        nodes[-1].tail = (text or "").lstrip() or None
+    elif text:
+        if len(into):
+            into[-1].tail += text.lstrip()
+        else:
+            into.text += text.lstrip()
+
+
+def _texts(el) -> Iterator[tuple]:
+    """`(element, "text" | "tail")` of every printing text in `el`, last first."""
+    for kid in reversed(el):
+        if (kid.tail or "").strip():
+            yield kid, "tail"
+        if isinstance(kid.tag, str):
+            yield from _texts(kid)
+    if (el.text or "").strip():
+        yield el, "text"
+
+
+def _mark_cut(el, pb, cut: str) -> bool:
+    """Set `pb` inside the word that ends `el`, before its `cut`, which may run over
+    several elements (a native word and the full stop after it). False where the text
+    there does not end so."""
+    left, last = cut, True
+    for owner, where in _texts(el):
+        text = getattr(owner, where)
+        text = text.rstrip() if last else text
+        last = False
+        if len(text) < len(left) and left.endswith(text):
+            left = left[:-len(text)]
+            continue
+        if not text.endswith(left):
+            return False
+        pb.set("break", "no")
+        pb.tail = text[len(text) - len(left):]
+        setattr(owner, where, text[:len(text) - len(left)])
+        if where == "text":
+            owner.insert(0, pb)
+        else:
+            up = owner.getparent()
+            up.insert(up.index(owner) + 1, pb)
+        return True
+    return False
+
+
+def _uncut(ref: str, cut: str) -> dict:
+    return {"page": ref, "what": f"the word ending {cut!r}",
+            "why": "the page before does not end with it, so the page mark stands after "
+                   "the word"}
+
+
+def _splice(a, b, floats: list, cut: str, ref: str, problems: list[dict]) -> None:
+    """Join `b`, the next page's half, onto `a`, with what stood between them."""
+    if _name(a) in UNITS:
+        ua, ub = _unit(a, last=True), _unit(b, last=False)
+        on = (ua is not None and ub is not None
+              and (ua.get("part") in ("I", "M") and ub.get("part") in ("F", "M")
+                   or ua.get("next") and ua.get("next") == f"#{ub.get(_ID)}"))
+        if on:
+            _splice(ua, ub, floats, cut, ref, problems)
+            b.remove(ub)
+        else:
+            _append(a, floats, None)
+        for kid in list(b):
+            a.append(kid)
+        _carry(a, b)
+        return
+    if cut:
+        pb = next((f for f in reversed(floats) if _name(f) == "pb"), None)
+        if pb is not None and _mark_cut(a, pb, cut):
+            floats = [f for f in floats if f is not pb]
+        else:
+            problems.append(_uncut(ref, cut))
+    _append(a, floats, b.text)
+    for kid in list(b):
+        a.append(kid)
+    _carry(a, b)
+
+
+def _carry(a, b) -> None:
+    """What the joined element still says of the page after `b`."""
+    a.attrib.pop("part", None)
+    a.attrib.pop("next", None)
+    if b.get("part") == "M":
+        a.set("part", "I")
+    if b.get("next"):
+        a.set("next", b.get("next"))
+
+
+def _heading(el) -> bool:
+    """A heading that ends a text: a division's, or the commentary's own."""
+    if _name(el) == "milestone":
+        return True
+    label = _only_label(el)
+    return label is not None and label.get("type") == "notes"
+
+
+def _held(el) -> bool:
+    """An attribution the generator set after the translation on its own page, which
+    belongs at the end of its text. One a ruling placed, or the rule found there, is in
+    its place already."""
+    return ((el.get("rend") or "").split() == ["attribution"] and _name(el) == "p"
+            and not el.get("resp"))
+
+
+def join(leaves: list[Leaf], problems: list[dict]) -> list:
+    """The leaves' blocks as one stream. What stood between the halves of a paragraph (a
+    page mark, a plate's leaf, a figure) stands inside it, where the page turned."""
+    stream: list = []
+    running = None                # the element the last page left unfinished
+    before = None                 # the last element of the text so far
+    for leaf in leaves:
+        lead = next((i for i, el in enumerate(leaf.blocks) if _flows(el)), None)
+        if lead is None:          # a plate, a blank: whatever runs, runs past it
+            stream.extend(leaf.blocks)
+            continue
+        first, floats = leaf.blocks[lead], leaf.blocks[:lead]
+        joined = False
+        if running is not None:
+            since = stream[stream.index(running) + 1:]
+            if (_runs_in(first, running)
+                    and not any(_name(f) == "milestone" for f in since + floats)):
+                del stream[len(stream) - len(since):]
+                _splice(running, first, since + floats, leaf.cut, leaf.ref, problems)
+                stream.extend(leaf.blocks[lead + 1:])
+                joined = True
+            else:
+                problems.append({"page": leaf.ref, "what": f"<{_name(running)}>",
+                                 "why": "the page before leaves it unfinished and this "
+                                        "page does not go on with it"})
+        if not joined:
+            pb = next((f for f in floats if _name(f) == "pb"), None)
+            if leaf.cut and pb is not None and before is not None:
+                # The end of the word was all that ran over: nothing here goes on.
+                at = leaf.blocks.index(pb)
+                if _mark_cut(before, pb, leaf.cut):
+                    leaf.blocks = leaf.blocks[:at] + leaf.blocks[at + 1:]
+                else:
+                    problems.append(_uncut(leaf.ref, leaf.cut))
+            stream.extend(leaf.blocks)
+        ends = next((el for el in reversed(leaf.blocks) if _flows(el)), None)
+        ends = running if joined and ends is first else ends
+        running = ends if ends is not None and _runs_out(ends) else None
+        before = ends if ends is not None else before
+    if running is not None:
+        problems.append({"page": leaves[-1].ref, "what": f"<{_name(running)}>",
+                         "why": "the text ends with it unfinished"})
+    out, held = [], []
+    for el in stream:
+        if _held(el):
+            held.append(el)
+            continue
+        if held and _heading(el):
+            # Before the page mark that brings the heading in, not after it.
+            at = len(out)
+            while at and _name(out[at - 1]) == "pb":
+                at -= 1
+            out[at:at] = held
+            held = []
+        out.append(el)
+    return out + held
+
+
+# ------------------------------------------------------------------- the divisions
+
+
+def _only_label(el):
+    from .tei_html import _only_label as only
+    return only(el) if _name(el) == "p" else None
+
+
+def _as_heads(items: list, at: int) -> tuple[list, bool]:
+    """`(the printed heading's lines from items[at], whether the next block opens with a
+    run-in head)`. A line is a text's number (`4.`), or a label with nothing beside it
+    but a note's marker."""
+    from .tei_html import _front_labels, _number_line
+    lines = []
+    for el in items[at:]:
+        if _name(el) in ("gap", "figure", "pb"):
+            continue
+        if _name(el) != "p":
+            return lines, False
+        kids = [k for k in el if isinstance(k.tag, str)]
+        label = _only_label(el)
+        alone = label is not None or (
+            _front_labels(el) == 1 and len(kids) > 1 and not (kids[0].tail or "").strip()
+            and all(_name(k) == "ref" and k.get("type") == "note"
+                    and not (k.tail or "").strip() for k in kids[1:]))
+        if _number_line(el) or (alone and kids[0].get("type") != "notes"):
+            lines.append(el)
+            continue
+        return lines, _front_labels(el) > 0
+    return lines, False
+
+
+def _to_head(p) -> None:
+    """A printed heading's paragraph as a `<head>`, its label's words its own."""
+    p.tag = _T + "head"
+    label = p.find(_T + "label")
+    if label is not None and not (p.text or "").strip():
+        if label.get("resp"):
+            p.set("resp", label.get("resp"))
+        label.attrib.clear()
+        etree.strip_tags(p, _T + "label")
+
+
+def _title(entry: dict, lang: str) -> str:
+    return chapters.title(chapters.shown(entry, lang))
+
+
+def divide(items: list, toc: list[dict], level: int, lang: str = "en",
+           opens: dict[str, dict] | None = None) -> tuple:
+    """`(front, body)`: the stream under the divisions its milestones open.
+
+    The Contents nests them. A division no page opens, over ones that are opened, is made
+    for them (the 1900 *Materials*' Sections). What comes before the first milestone is
+    the front matter, unless there is none and it is all the text; `opens` is `{leaf id: {id, title}}` for a part of it that begins on
+    that leaf and no milestone opens.
+
+    **A heading is said once.** The page's own lines are the `<head>` where it sets one;
+    one run into its paragraph stays there as `<label>`; a page that prints neither gets
+    the Contents' title, marked `SUPPLIED`.
+    """
+    by_id = {e["id"]: e for e in toc if e.get("id")}
+    parents = chapters.parents(toc)
+    front, body = _make("front"), _make("body")
+    stack: list[tuple] = []                       # (toc id, div), outermost first
+
+    def open_div(ident: str, into, supply: bool):
+        e = by_id.get(ident) or {"id": ident, "title": ident}
+        div = _make("div", id=ident, n=e.get("number") or "",
+                    type=MILESTONE_UNITS.get(e.get("level") or 0, "section"))
+        div.tail = "\n"
+        into.append(div)
+        if supply:
+            head = _make("head", _title(e, lang), resp="#mz", type=SUPPLIED)
+            head.tail = "\n"
+            div.append(head)
+        return div
+
+    here = front
+    loose = None                                  # front matter under no ToC entry
+    for i, el in enumerate(items):
+        if _name(el) != "milestone":
+            if here is front or loose is not None:
+                if (e := (opens or {}).get(el.get(_ID) or "")) is not None:
+                    by_id.setdefault(e["id"], e)
+                    lines, run_in = _as_heads(items, i + 1)
+                    here = loose = open_div(e["id"], front, not (lines or run_in))
+                    loose.set("type", "introduction")
+                    for p in lines:
+                        _to_head(p)
+                elif here is front and _name(el) not in ("pb", "figure", "gap"):
+                    here = loose = _make("div", type="preface")
+                    loose.tail = "\n"
+                    front.append(loose)
+            here.append(el)
+            continue
+        ident = el.get("n") or ""
+        chain = [ident]
+        while chain[0] in parents:
+            chain.insert(0, parents[chain[0]])
+        keep = 0
+        while (keep < len(stack) and keep < len(chain) - 1
+               and stack[keep][0] == chain[keep]):
+            keep += 1
+        # The mark of the page the heading is on belongs with it; a blank or a list's
+        # leaf before that one does not.
+        mark = None
+        if len(here) and _name(here[-1]) == "pb" and not here[-1].get("type"):
+            mark = here[-1]
+            here.remove(mark)
+        del stack[keep:]
+        loose = None
+        outer = stack[-1][1] if stack else body
+        for up in chain[keep:-1]:
+            outer = open_div(up, outer, True)
+            stack.append((up, outer))
+        lines, run_in = _as_heads(items, i + 1)
+        here = open_div(ident, outer, not (lines or run_in))
+        stack.append((ident, here))
+        for p in lines:
+            _to_head(p)
+        if mark is not None:
+            stack[keep][1].insert(0, mark)
+    if not len(body):
+        # No page opens a heading: there is no front matter to tell from the text.
+        body.extend(list(front))
+    for el in (*front.iter(_T + "div"), *body.iter(_T + "div")):
+        for kid in el:
+            kid.tail = "\n"
+    return front, body
+
+
+# ------------------------------------------------------------------------ the leaf
+
+
+class _Pages:
+    """Reads each scan into a `Leaf`: ids on, targets written, comments off."""
+
+    def __init__(self, root: Path, store: dict, problems: list[dict]):
+        from . import tei_html
+        from .text import book
+        from .zones import LEAF_KINDS, load_splits
+        self.root, self.store, self.problems = root, store, problems
+        self.to = targets.of(root)
+        self.text = book(root)
+        self.read_pages = frozenset(self.text.refs)
+        self.site = _origin(root) + site_base(root)
+        self.plates = {h["ref"]: n for n, h in self.to.by_plate.items()}
+        self.source = lambda ref: tei_html.page_source(ref, root)[0]
+        self.kinds = {r: k for r, k in load_splits(root).items() if k in LEAF_KINDS}
+        self.lang = ""
+        self.last_note = None
+
+    def read(self, ref: str) -> Leaf:
+        path = self.source(ref)
+        if path is None:
+            return self.bare(ref)
+        doc = etree.parse(str(path)).getroot()
+        self.lang = self.lang or doc.find(f"{_T}text").get(_LANG) or ""
+        body = doc.find(f".//{_T}body")
+        etree.strip_tags(body, etree.Comment, etree.ProcessingInstruction)
+        self.pictures(ref, body)
+        self.references(ref, body)
+        for el in body.iter(etree.Element):
+            # A path in the repository, which the file does not come with.
+            if (el.get("source") or "").startswith("patches/"):
+                del el.attrib["source"]
+        leaf = Leaf(ref, [])
+        if ref in self.read_pages:
+            turns = self.text.page(ref)["turns"]
+            leaf.cut = turns[0]["at"][2] if turns else ""
+        else:
+            self.problems.append({"page": ref, "what": "the page's opening word",
+                                  "why": "the page has no lines and zones here, so a "
+                                         "word the page turn cut is not marked"})
+        for el in list(body):
+            if _name(el) == "note":
+                self.note(leaf, el)
+            else:
+                leaf.blocks.append(el)
+        pb = next((b for b in leaf.blocks if _name(b) == "pb"), None)
+        if pb is None:
+            pb = _make("pb")
+            leaf.blocks.insert(0, pb)
+        pb.set(_ID, targets.leaf_id(ref))
+        return leaf
+
+    def note(self, leaf: Leaf, el) -> None:
+        """A note with no number is the rest of the last one, run over from the page
+        before; with none before it, it is a note of its own."""
+        n = el.get("n")
+        if not n and self.last_note is not None:
+            _append(self.last_note, [], el.text)
+            for kid in list(el):
+                self.last_note.append(kid)
+            return
+        el.set(_ID, targets.note_id(leaf.ref, n or f"u{len(leaf.notes) + 1}"))
+        el.set("corresp", f"#{targets.leaf_id(leaf.ref)}")
+        el.tail = "\n"
+        leaf.notes.append(el)
+        self.last_note = el
+
+    def graphic(self, ref: str, key: str):
+        return _make("graphic", url=f"{self.site}/fig/{ref}/{key}.png")
+
+    def pictures(self, ref: str, body) -> None:
+        figs = list(body.iter(_T + "figure"))
+        if not figs:
+            return
+        handles = [{"n": f.get("n") or "", "i": i} for i, f in enumerate(figs)]
+        for el, row in zip(figs, figures.resolve_figures(
+                handles, list(self.to.figures_on(ref))), strict=True):
+            if row["figure"] is None:
+                self.problems.append({"page": ref, "what": f"Fig. {row['n']}".strip(". "),
+                                      "why": row["why"]})
+                continue
+            keys = figures.crop_keys(row["figure"])
+            el.set(_ID, targets.figure_id(f"{ref}/{keys[0]}"))
+            el.extend(self.graphic(ref, k) for k in keys)
+
+    def references(self, ref: str, body) -> None:
+        for block in body:
+            for el in block.iter(_T + "ref"):
+                kind, n = el.get("type"), el.get("n")
+                if kind != "note" and next(el.iterancestors(_T + "sic"), None) is not None:
+                    continue            # the misprint's; the correction has its own
+                if kind == "note":
+                    h = {"kind": "note", "number": n or "", "plate": ""}
+                else:
+                    h = figrefs.unmark(kind, n, el.get("cRef"))
+                    if h is None:
+                        continue
+                    h = dict(h, before=_before(el, block))
+                ident, why = self.to.where(h, ref)
+                if ident:
+                    el.set("target", f"#{ident}")
+                    # TEI takes one or the other.
+                    el.attrib.pop("cRef", None)
+                else:
+                    self.problems.append(
+                        {"page": ref, "what": figrefs.label(h), "why": why})
+
+    def bare(self, ref: str) -> Leaf:
+        """A leaf with no page of its own: what kind it was ruled, and its pictures."""
+        from .generate import captions_marked
+        kind = self.kinds.get(ref, "")
+        pb = _make("pb", id=targets.leaf_id(ref), type=kind)
+        if not kind:
+            return Leaf(ref, [pb, _make("gap", reason="not transcribed", unit="page")])
+        figs = figures.in_printed_order(list(self.to.figures_on(ref)))
+        if not figs:
+            return Leaf(ref, [pb])
+        marked = captions_marked(ref, self.root, store=self.store)
+        made = []
+        for f in figs:
+            keys = figures.crop_keys(f)
+            el = _make("figure", id=targets.figure_id(f"{ref}/{keys[0]}"),
+                       n=str(f.get("n") or ""))
+            said = marked.get(figures.zone_suffix(f.get("caption_zone") or ""))
+            if said:
+                desc = etree.fromstring(f'<figDesc xmlns="{TEI_NS}">{said}</figDesc>')
+                el.append(desc)
+            el.extend(self.graphic(ref, k) for k in keys)
+            for k, g in zip(keys[1:], list(el.iter(_T + "graphic"))[1:], strict=True):
+                # Its own id: a plate's second picture may be a figure of its own.
+                g.set(_ID, targets.figure_id(f"{ref}/{k}"))
+            made.append(el)
+        number = self.plates.get(ref)
+        if number is not None:
+            plate = _make("figure", id=targets.plate_id(number), type="plate", n=number)
+            if title := self.to.plate_captions.get(number):
+                plate.append(_make("head", title, resp="#mz", type=SUPPLIED))
+            plate.extend(made)
+            made = [plate]
+        self.references(ref, made)
+        return Leaf(ref, [pb, *made])
+
+
+def _before(el, block) -> str:
+    """The prose in front of `el` in its block, which says whose plate it is."""
+    out: list[str] = []
+
+    def walk(node) -> bool:
+        if node is el:
+            return True
+        out.append(node.text or "")
+        for kid in node:
+            if walk(kid):
+                return True
+            out.append(kid.tail or "")
+        return False
+    walk(block)
+    return "".join(out)[-160:]
+
+
+# --------------------------------------------------------------- the entity records
+
+#: How each class is listed: the list, one record in it, and the element its name is in.
+#: A class TEI has no list of its own for is a plain list.
+_RECORDS = {
+    "person": ("listPerson", "person", "persName"),
+    "people": ("listOrg", "org", "orgName"),
+    "institution": ("listOrg", "org", "orgName"),
+    "place": ("listPlace", "place", "placeName"),
+    "land": ("listPlace", "place", "placeName"),
+    "river": ("listPlace", "place", "placeName"),
+    "water": ("listPlace", "place", "placeName"),
+    "source": ("listBibl", "bibl", "title"),
+    "event": ("listEvent", "event", "label"),
+}
+_PLAIN = ("list", "item", "name")
+
+#: `edition_ui.gloss_html`'s closed set of elements, in TEI.
+_FROM_HTML = {"p": "p", "ul": "list", "li": "item", "blockquote": "quote", "strong": "hi",
+              "em": "hi", "code": "code", "h5": "label", "h6": "label"}
+
+
+def _gloss(rec: dict, store: dict, held: set[str], own: str) -> list:
+    """An entry's gloss as TEI blocks, through the reading view's own reading of it."""
+    from lxml import html as LH
+
+    from .edition_ui import gloss_html
+    cited = re.compile(rf"\b{re.escape(own)}-(\d-\d{{3}})\b")
+
+    def words(into, text: str | None) -> None:
+        at = 0
+        text = text or ""
+        for m in cited.finditer(text):
+            _say(into, text[at:m.start()])
+            into.append(_make("ref", m[1], target=f"#{targets.leaf_id(m[1])}"))
+            at = m.end()
+        _say(into, text[at:])
+
+    def turn(node, into) -> None:
+        if node.tag == "a":
+            ident, href = node.get("data-ref"), node.get("href") or ""
+            aim = (f"#{targets.entity_id(ident)}" if ident in held else
+                   href if not ident and href.startswith("http") else "")
+            el = (_make("ref", target=aim) if aim else
+                  _make("foreign", lang=node.get("lang")) if node.get("lang") else
+                  _make("seg"))
+        else:
+            el = _make(_FROM_HTML[node.tag])
+            if node.tag in ("strong", "em"):
+                el.set("rend", "bold" if node.tag == "strong" else "italic")
+        into.append(el)
+        words(el, node.text)
+        for kid in node:
+            turn(kid, el)
+            words(el, kid.tail)
+
+    out = _make("note", type="gloss")
+    for block in LH.fragments_fromstring(gloss_html(rec["gloss"], store)):
+        if block.tag in ("h5", "h6"):
+            p = _make("p")
+            out.append(p)
+            turn(block, p)
+        else:
+            turn(block, out)
+    return [out]
+
+
+def _say(into, text: str) -> None:
+    if not text:
+        return
+    if len(into):
+        into[-1].tail = (into[-1].tail or "") + text
+    else:
+        into.text = (into.text or "") + text
+
+
+def _record(rec: dict, store: dict, held: set[str], own: str):
+    """One entity's record: its name, the forms this book has for it, what the edition
+    says of it, where it is, what it belongs to and who else describes it."""
+    _, tag, naming = _RECORDS.get(rec["class"], _PLAIN)
+    el = _make(tag, id=targets.entity_id(rec["id"]),
+               resp="#ed" if rec["status"] == "ratified" else "#llm")
+    if tag in ("org", "place"):
+        el.set("type", rec["class"])
+    forms = {(a["form"], a["lang"]) for a in rec["aliases"] if a["text"] == own}
+    # The name the entry goes by is often a form the book prints, said once.
+    same = [lang for form, lang in forms if form == rec["canonical"]]
+    el.append(_make(naming, rec["canonical"], lang=same[0] if len(same) == 1 else ""))
+    for form, lang in sorted(forms):
+        if form != rec["canonical"]:
+            el.append(_make(naming, form, type="form", lang=lang))
+    for g in rec["geo"]:
+        if g["kind"] == "point" and tag == "place":
+            loc = _make("location")
+            loc.append(_make("geo", f"{g['lat']} {g['lon']}"))
+            el.append(loc)
+    for what in ("within", "part_of"):
+        if rec.get(what) in held:
+            note = _make("note", type=what.replace("_", "-"))
+            note.append(_make("ref", store[rec[what]]["canonical"],
+                              target=f"#{targets.entity_id(rec[what])}"))
+            el.append(note)
+    if rec["gloss"].strip() and rec["gloss"].strip() != entities.UNWRITTEN:
+        el.extend(_gloss(rec, store, held, own))
+    from .edition_ui import LINK_KINDS
+    for link in rec["links"]:
+        kind, _, rest = link.partition(":")
+        if fmt := LINK_KINDS.get(kind, ("",))[0]:
+            note = _make("note", type="see")
+            note.append(_make("ref", kind, target=fmt.format(rest).replace(" ", "_")))
+            el.append(note)
+    if tag == "place":
+        # TEI fixes the order inside a place: its names, its location, then notes.
+        el[:] = sorted(el, key=lambda k: {"placeName": 0, "location": 1}.get(_name(k), 2))
+    return el
+
+
+def _word(card: dict, store: dict, held: set[str], own: str, authored: dict):
+    """A form more than one entity claims: the word, and what it may mean."""
+    el = _make("item", id=targets.entity_id(card["id"]), resp="#mz")
+    title = (authored or {}).get("title") or " / ".join(card["forms"])
+    el.append(_make("name", title))
+    members = _make("list", type="may-mean")
+    for i in card["ids"]:
+        item = _make("item")
+        item.append(_make("ref", store[i]["canonical"], target=f"#{targets.entity_id(i)}"))
+        members.append(item)
+    if authored and authored.get("gloss", "").strip() not in ("", entities.UNWRITTEN):
+        el.extend(_gloss(authored, store, held, own))
+    el.append(members)
+    return el
+
+
+def records(named: dict[str, str], root: Path, store: dict, problems: list[dict]):
+    """`<standOff>`: a record for everything `named` (`{id: the words it is said in}`),
+    and for what those records rest on (what a place is within, what a word may mean).
+
+    A Russian form can be contested only where it declines (`Якутскомъ`, the town's or
+    the people's), and no list of the store's own spellings has it. What it may mean is
+    asked of the form itself, as `tei generate` asked."""
+    index = entities.alias_index(store)
+    words = entities.disambiguations(index)
+    for i, said in named.items():
+        if i not in words and i.startswith(f"{entities.DISAMBIG}:"):
+            hit = next((h for h in entities.match(said, index) if h["disambig"] == i), None)
+            if hit is not None:
+                words[i] = {"id": i, "forms": [hit["text"]], "ids": sorted(hit["ids"])}
+    held: set[str] = set()
+    todo = sorted(named)
+    while todo:
+        i = todo.pop()
+        if i in held:
+            continue
+        if i in words:
+            held.add(i)
+            todo += words[i]["ids"]
+        elif i in store:
+            held.add(i)
+            todo += [p for p in (store[i]["within"], store[i]["part_of"]) if p in store]
+        else:
+            problems.append({"page": "", "what": i, "why": "the encyclopedia has no entry"})
+    if not held:
+        return None
+    cards, own = entities.cards(root), stem(root)
+    out = _make("standOff")
+    for cls in entities.ENTITY_CLASSES:
+        mine = sorted(i for i in held if i.split(":")[0] == cls)
+        if not mine:
+            continue
+        box = _make(_RECORDS.get(cls, _PLAIN)[0], type=cls)
+        for i in mine:
+            box.append(_word(words[i], store, held, own, cards.get(i) or {})
+                       if i in words else _record(store[i], store, held, own))
+            box[-1].tail = "\n"
+        box.tail = "\n"
+        out.append(box)
+    return out
+
+
+# ----------------------------------------------------------------------- the book
+
+
+def _origin(root: Path) -> str:
+    """Where the edition is published, off the header's own `<ptr>`."""
+    head = etree.parse(str(Path(root) / CORPUS_HEADER))
+    ptr = head.find(f".//{_T}publicationStmt/{_T}ptr")
+    return "" if ptr is None else (ptr.get("target") or "").rstrip("/")
+
+
+def _header(root: Path):
+    """The text's header, its working comments off, an entity's prefix pointing at the
+    record here and not at a file in the repository."""
+    head = etree.parse(str(Path(root) / CORPUS_HEADER)).getroot()
+    head = copy.deepcopy(head)
+    etree.strip_tags(head, etree.Comment, etree.ProcessingInstruction)
+    for p in head.iter(_T + "prefixDef"):
+        p.set("replacementPattern", f"#{p.get('ident')}.$1")
+    return head
+
+
+def _contents(toc: list[dict], title: str, lang: str, ids: set[str]):
+    """The book's Contents as a list, each entry pointing at its division."""
+    div = _make("div", type="contents", id="contents")
+    div.append(_make("head", title))
+    top = _make("list")
+    div.append(top)
+    stack: list[tuple] = [(0, top)]
+    for e in toc:
+        depth = max(e.get("level") or 0, 1)
+        while stack[-1][0] >= depth:
+            stack.pop()
+        into = stack[-1][1]
+        if _name(into) == "item":
+            box = into.find(_T + "list")
+            if box is None:
+                box = _make("list")
+                into.append(box)
+            into = box
+        item = _make("item")
+        if e.get("id") in ids:
+            item.append(_make("ref", _title(e, lang), target=f"#{e['id']}"))
+        else:
+            item.text = _title(e, lang)
+        into.append(item)
+        stack.append((depth, item))
+    return div
+
+
+def _notes_home(text, notes: list, level: int) -> None:
+    """Each footnote at the end of the division a text is read in that holds its mark,
+    else that holds its page."""
+    unit = MILESTONE_UNITS[level]
+    marks: dict[str, object] = {}
+    for r in text.iter(_T + "ref"):
+        if r.get("type") == "note" and r.get("target"):
+            marks.setdefault(r.get("target")[1:], r)
+    leaves = {p.get(_ID): p for p in text.iter(_T + "pb")}
+    for note in notes:
+        at = marks.get(note.get(_ID))
+        if at is None:
+            at = leaves[note.get("corresp")[1:]]
+        divs = list(at.iterancestors(_T + "div"))
+        home = next((d for d in divs if d.get("type") == unit),
+                    divs[-1] if divs else None)
+        if home is None:
+            home = at.getparent()
+        home.append(note)
+
+
+def _commentary(text, level: int, problems: list[dict]) -> None:
+    """An id on each of the book's own end-notes, by the text it is on."""
+    unit = MILESTONE_UNITS[level]
+    seen: set[str] = set()
+    for note in text.iter(_T + "note"):
+        if note.get("type") != "commentary" or note.find(_T + "label") is None:
+            continue
+        home = next((d for d in note.iterancestors(_T + "div")
+                     if d.get("type") == unit), None)
+        if home is None or not note.get("n"):
+            continue
+        ident = targets.commentary_id(home.get(_ID), note.get("n"))
+        if ident in seen:
+            problems.append({"page": "", "what": ident,
+                             "why": "two notes of one text have this number"})
+            continue
+        seen.add(ident)
+        note.set(_ID, ident)
+
+
+def _drop_dangling(text, problems: list[dict]) -> None:
+    """A target nothing in the file answers to is taken off, and said."""
+    ids = set(text.xpath("//@xml:id"))
+    for r in text.iter(_T + "ref"):
+        aim = r.get("target") or ""
+        if aim.startswith("#") and aim[1:] not in ids:
+            del r.attrib["target"]
+            problems.append({"page": "", "what": f"{r.get('type')} {r.get('n')}",
+                             "why": f"nothing in the book is {aim[1:]}"})
+
+
+def _front_parts(root: Path, toc: list[dict], leaves: list[Leaf]) -> dict[str, dict]:
+    """`{leaf id: {id, title}}`: where each piece of front matter begins, by the editor's
+    declaration (`edition/runs.json` `text_runs`), else by the page the Contents gives
+    it."""
+    by_id = {e["id"]: e for e in toc if e.get("id")}
+    folios: dict[str, list[str]] = {}
+    for leaf in leaves:
+        for b in leaf.blocks:
+            if _name(b) == "pb" and b.get("n"):
+                folios.setdefault(b.get("n"), []).append(b.get(_ID))
+    out = {at[0]: e for e in toc if (e.get("level") or 0) == 0 and e.get("id")
+           and len(at := folios.get(str(e.get("page_start")), [])) == 1}
+    for r in chapters.declared(root):
+        out[targets.leaf_id(r["refs"][0])] = (
+            by_id.get(r["toc_id"]) or {"id": r["id"], "title": r["title"]})
+    return out
+
+
+def _leaves(root: Path, problems: list[dict]) -> list[str]:
+    from . import tei_html
+    from .paths import all_scans
+    refs = {*tei_html.readable(root), *tei_html.exempt(root)}
+    try:
+        refs |= set(all_scans(root))
+    except FileNotFoundError:                 # a clone: `scans/` is not in git
+        problems.append({"page": "", "what": "scans/",
+                         "why": "not here, so a page nobody has transcribed is not "
+                                "marked as missing"})
+    return sorted(map(norm_ref, refs))
+
+
+def build(root: Path, tick: Callable | None = None) -> Book:
+    """The whole book, made from the stores as they stand."""
+    from .parallel import ptrack
+    from .text import held as text_held
+    root = Path(root)
+    problems: list[dict] = []
+    store, toc = entities.load(root), load_toc(root)
+    with text_held():
+        pages = _Pages(root, store, problems)
+        leaves = [pages.read(r) for r in ptrack(_leaves(root, problems), tick)]
+    level, lang = pages.to.level, prose_lang(root)
+    notes = [n for leaf in leaves for n in leaf.notes]
+    opens = _front_parts(root, toc, leaves)
+    front, body = divide(join(leaves, problems), toc, level, lang, opens)
+    text = _make("text", lang=pages.lang or lang)
+    if len(front):
+        text.append(front)
+    text.append(body)
+    _notes_home(text, notes, level)
+    _commentary(text, level, problems)
+    run = next((r for r in apparatus.load_runs(root) if r.get("kind") == "toc"), None)
+    if run is not None and toc:
+        listed = _contents(toc, run.get("title") or "Contents", lang,
+                           set(text.xpath("//@xml:id")))
+        at = next((p for p in front if p.get(_ID) == targets.leaf_id(run["refs"][0])), None)
+        front.insert(0 if at is None else front.index(at) + 1, listed)
+    doc = etree.Element(_T + "TEI", nsmap={None: TEI_NS})
+    doc.append(_header(root))
+    named: dict[str, str] = {}
+    for el in text.xpath("//*[@ref]"):
+        for i in el.get("ref").split():
+            named.setdefault(i, " ".join("".join(el.itertext()).split()))
+    if (stand := records(named, root, store, problems)) is not None:
+        doc.append(stand)
+    doc.append(text)
+    _drop_dangling(doc, problems)
+    count = lambda path: int(doc.xpath(f"count({path})", namespaces={"t": TEI_NS}))
+    return Book(doc, problems, {
+        "leaves": count("//t:text//t:pb"), "divisions": count("//t:text//t:div"),
+        "notes": len(notes), "figures": count("//t:text//t:figure"),
+        "references": count("//t:text//t:ref[not(ancestor::t:sic)]"),
+        "resolved": count("//t:text//t:ref[@target]"),
+        "records": count("//t:standOff/*/*")})
+
+
+def remove(el) -> None:
+    """Take `el` out and leave the text that follows it, which lxml would take too."""
+    up, i = el.getparent(), el.getparent().index(el)
+    if el.tail:
+        if i:
+            up[i - 1].tail = (up[i - 1].tail or "") + el.tail
+        else:
+            up.text = (up.text or "") + el.tail
+    el.tail = None
+    up.remove(el)
+
+
+def spaced(el) -> Iterator[str]:
+    """`el`'s words as text, a page mark inside a word parting nothing and every block
+    parting what it stands between."""
+    inline = {"pb", "ref", "rs", "name", "foreign", "seg", "hi", "label", "unclear",
+              "sic", "corr", "choice", "gloss", "term", "bibl", "title", "supplied",
+              "date", "num", "q", "persName", "placeName", "orig", "reg", "emph"}
+    gap = "" if _name(el) in inline else " "
+    yield gap + (el.text or "")
+    for kid in el:
+        if isinstance(kid.tag, str):
+            yield from spaced(kid)
+        yield kid.tail or ""
+    yield gap
+
+
+def errors(book: Book, root: Path) -> list[str]:
+    """Why this is not TEI, empty where it is: the schema's own words. The one gate, and
+    both the command and the site ask it before a byte leaves."""
+    from . import schema
+    return schema.check(book.doc, root)
+
+
+def serialize(book: Book) -> str:
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            + etree.tostring(book.doc, encoding="unicode") + "\n")

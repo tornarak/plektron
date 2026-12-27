@@ -200,6 +200,8 @@ construction. The judgements and their keys (formats in `harness/rulings.py`):
 - a misprint, and two lines set the wrong way round: `rulings/misprint` and
   `rulings/line_swap` (`tei erratum`, `tei transpose`), the editor's;
 - a figure its caption does not number: its box, `rulings/figure_number`;
+- a reference that means something its words do not say, a footnote or another work's
+  picture: the page and the reference, `rulings/reference_here`;
 - a spelling that looks like a slip and is not: line and form, or the form alone for the
   whole book, `rulings/as_printed`;
 - how the book prints a reference to itself or to another's work: the kind and which part
@@ -345,12 +347,31 @@ with the page, and the set of those comments is stage 7's worklist.
 
 ### Beside the stages
 
-**Compilation** — TBD for epub and print. The **reading view exists**:
-`harness edition serve` renders `tei/` in two columns with the entities, notes
-and scan crops beside it, and `harness edition build` writes the same routes out
-as a static site; it is the surface the eventual export has to match. It is not
-a compiler — nothing is assembled, and the corpus teiHeader is spliced by
-nothing — but it is where the edition is now read.
+**Compilation** — `harness tei book` joins a text's pages into one TEI document,
+`tei/book.xml` (derived, ignored), and the site serves the same as `/STEM.xml`. The
+**reading view** is the other surface: `harness edition serve` renders `tei/` in two
+columns with the entities, notes and scan crops beside it, and `harness edition build`
+writes the same routes out as a static site. An epub is to be made from the joined
+document; print is TBD.
+
+What the join does (`harness/tei_book.py`):
+
+- **What a page turn cut is whole**, by the pages' own `@part` and `@next`, with the
+  `<pb>` where the page turned, inside a cut word where it cut one (`break="no"`). What
+  stood between the halves, a plate's leaf or a figure, stands there. Halves that do not
+  meet are left as the pages have them and listed.
+- **The Contents nests the divisions**, and a heading is said once: the page's own lines,
+  else the run-in `<label>`, else the Contents' title at `type="supplied"`.
+- **Everything a reference can point at has an id, and the reference names it.** The page
+  files keep only what the print says (`docs/edition.md`, "What is in the page is the
+  scan; what is not is the resolution"); `harness/targets.py` resolves it, for the reading
+  view and for this file, and `test_tei_book.py` holds the two to one answer.
+- **Footnotes stand at the end of the division a text is read in**, each with its page; one
+  that ran over is one note.
+- **Each entity named has a record** in `<standOff>`, with what it rests on: what a place
+  is within, what a contested word may mean.
+
+Not in it: the editor's notices and supplements, the lexicon, and the *Materials*' English.
 
 ## Final Product
 
